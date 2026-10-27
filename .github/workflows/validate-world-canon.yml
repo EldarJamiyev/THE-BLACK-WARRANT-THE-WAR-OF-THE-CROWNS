@@ -1,0 +1,32 @@
+name: Validate world canon
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scenario-HR_uSFV2w1N8-story-cards-64.json"
+      - "black_warrant_fandom_ultimate.html"
+      - "README.md"
+      - "WORLD_ATLAS_SEVEN_EMPIRES.md"
+      - "index.html"
+      - "scripts/validate-world-canon.mjs"
+      - ".github/workflows/validate-world-canon.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-canon:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate Story Cards, archive index, and JavaScript
+        run: node scripts/validate-world-canon.mjs
