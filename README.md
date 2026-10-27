@@ -3,260 +3,315 @@
 # ♜ THE BLACK WARRANT
 
 ### THE WAR OF THE CROWNS
-#### The Valedorn Chronicle · A Grounded Medieval Political Saga
 
-<p><em>Honour without vanity. Loyalty without blindness. Victory without forgetting its cost.</em></p>
+**The Valedorn Chronicle · A grounded medieval political saga**
+
+*Honour without vanity. Loyalty without blindness. Victory without forgetting its cost.*
 
 [![Story Cards](https://img.shields.io/badge/STORY_CARDS-233-D4B36E?style=for-the-badge&labelColor=111619)](./scenario-HR_uSFV2w1N8-story-cards-64.json)
-![Living Empires](https://img.shields.io/badge/LIVING_EMPIRES-7-8CA89C?style=for-the-badge&labelColor=111619)
-![World Atlas](https://img.shields.io/badge/WORLD_ATLAS-INTERACTIVE-88AFC1?style=for-the-badge&labelColor=111619)
-![Offline](https://img.shields.io/badge/ARCHIVE-OFFLINE_READY-7A9C82?style=for-the-badge&labelColor=111619)
-![No Build](https://img.shields.io/badge/BUILD-NOT_REQUIRED-BB9771?style=for-the-badge&labelColor=111619)
+[![Living Empires](https://img.shields.io/badge/LIVING_EMPIRES-7-8CA89C?style=for-the-badge&labelColor=111619)](#the-seven-living-empires)
+[![Atlas](https://img.shields.io/badge/WORLD_ATLAS-INTERACTIVE-88AFC1?style=for-the-badge&labelColor=111619)](./black_warrant_fandom_ultimate.html#worldmap)
+[![Offline archive](https://img.shields.io/badge/ARCHIVE-OFFLINE_READY-7A9C82?style=for-the-badge&labelColor=111619)](#run-the-archive)
+[![No build](https://img.shields.io/badge/BUILD-NOT_REQUIRED-BB9771?style=for-the-badge&labelColor=111619)](#run-the-archive)
 
-**[ENTER THE ARCHIVE](./black_warrant_fandom_ultimate.html)**
-<br>
-[Explore the World Atlas](./black_warrant_fandom_ultimate.html) · [Read the AI Dungeon Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json) · [Open the Canon Atlas](./WORLD_ATLAS_SEVEN_EMPIRES.md)
+[**ENTER THE ARCHIVE ↗**](./black_warrant_fandom_ultimate.html) · [**EXPLORE THE WORLD ATLAS**](./black_warrant_fandom_ultimate.html#worldmap) · [**PLAY IN AI DUNGEON**](https://play.aidungeon.com/adventure/zYkFTGCwFvp5/the-black-warrant-the-war-of-the-crowns/play)
+
+[Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json) · [Atlas reference](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [Map runtime](./world-map.js) · [Validation](./scripts/validate-world-canon.mjs)
 
 </div>
 
 ---
 
-> *A king is dead. Five claims reach for the Lion Crown. Seven empires calculate the cost of intervention. Beyond the known order, a fortress preserves a past that no living court can agree upon.*
+> [!IMPORTANT]
+> **The source of truth for AI Dungeon is the Story Card JSON.** The website, README, and map help readers navigate the setting, but facts that the Dungeon AI must remember belong in Story Cards. The JSON contains **233 visible, searchable cards**; the map links locations, routes and proposed frontiers to their dedicated entries.
 
-## At a glance
+## The chronicle at a glance
 
 <table>
 <tr>
 <td width="33%" valign="top">
 
-### ♜ The Crown
+### ♛ The Crown
 
-**Seven living empires.** Valedorn is a kingdom in succession crisis—not an eighth empire. The crowned golden Lion signifies the Crown as an institution, not ownership by any single claimant.
+**King Aldric III is dead.** Five principal claims reach for Valedorn's Lion Crown. Four of the Seven Electors are required for formal recognition—but recognition alone cannot force loyalty or end a war.
 
 </td>
 <td width="34%" valign="top">
 
 ### ⚔ The Warrant
 
-**Two separate chains of command.** Garam's conventional army serves King Rovan III. Eldar's elite Black Banner answers directly to Eldar Garamov.
+**Two separate chains of command.** King Rovan III commands Garam's conventional Imperial Army. Eldar Garamov commands the elite Black Banner, which answers directly to him.
 
 </td>
 <td width="33%" valign="top">
 
 ### 🗺 The Atlas
 
-**A world shaped by roads and terrain.** Strongholds, marsh crossings, high passes, river routes, grain stores and sea lanes have practical consequences—not decorative labels.
+**Geography has consequences.** A high pass, flooded causeway, broken bridge, disputed toll, empty granary or late courier can matter as much as a battle plan.
 
 </td>
 </tr>
 </table>
 
-## Navigate the repository
+## Enter the world
 
-| Destination | What it contains |
+| Destination | Open it for |
 |---|---|
-| **[Interactive Fandom Archive](./black_warrant_fandom_ultimate.html)** | Searchable dossiers, character profiles, editorial rankings, comparison desk, relationships, timeline, quiz, watchlist, notes, exports and interactive atlas. |
-| **[AI Dungeon Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json)** | The runtime knowledge source: **233 Story Cards**, including 52 additions for atlas geography, frontiers, routes, travel, and map landmarks. |
-| **[World Atlas — Canon Reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)** | Political geography, proposed frontier register, route concepts, terrain and cartographic caveats in a compact text reference. |
-| **[Interactive Map Runtime](./world-map.js)** | SVG map, selectable locations, search, pan/zoom, layer controls, route focus and direct links to Story Cards. |
-| **[Map Design System](./world-map.css)** | Responsive cartographic styles, readable markers, frontier cards and the route gazetteer. |
-| **[Canon Validator](./scripts/validate-world-canon.mjs)** | Zero-dependency validation of the Story Card source, archive index, canon roster and map references. |
+| **[Interactive Archive](./black_warrant_fandom_ultimate.html)** | Searchable dossiers, characters, institutions, sites, laws, historical records, rankings, comparisons, relationship navigation, timeline, quiz, notes and export tools. |
+| **[The World Atlas](./black_warrant_fandom_ultimate.html#worldmap)** | The illustrated map, clickable places, empire layers, search, route focus, frontier register, field gazetteer and location dossiers. |
+| **[AI Dungeon Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json)** | The runtime memory source: **233 cards** covering the cast, political institutions, wars, laws, locations, mysteries, routes, terrain and logistics. |
+| **[Canon Atlas Reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)** | The text-first geographic and political reference, including explicit notes on unresolved borders and schematic routes. |
+| **[Validation Script](./scripts/validate-world-canon.mjs)** | Cross-checks the Story Cards, archive index, atlas links and map references. |
 
-## The world in seven powers
+## The seven living empires
 
-The setting is shaped by **seven living empires**, the Kingdom of Valedorn, independent Veyrmark, and a contested legacy of ancient history.
+The world has **seven living empires**. Valedorn is a kingdom, while Veyrmark is an independent polity. Vhalzareth's Hollow Crown Citadel is an ancient stronghold—not an eighth empire.
 
-Each empire has a distinctive strategic advantage—and a real constraint. None can solve every problem with force alone.
+<table>
+<tr>
+<th width="19%">Realm</th>
+<th width="23%">Heraldry</th>
+<th width="33%">Strategic identity</th>
+<th>What limits it</th>
+</tr>
+<tr>
+<td><strong>Garam Empire</strong></td>
+<td>🐺 Direwolf · ice, midnight blue, weathered iron</td>
+<td>Winter endurance, disciplined defence, duty and hard-won resilience.</td>
+<td>Severe climate, costly transport and limited agricultural surplus.</td>
+</tr>
+<tr>
+<td><strong>Avarran High Empire</strong></td>
+<td>🦅 Falcon · sky blue, white, steel</td>
+<td>Cliff fortresses, guarded passes, engineers and elite knights.</td>
+<td>Narrow approaches and difficult terrain slow defenders and invaders alike.</td>
+</tr>
+<tr>
+<td><strong>Eastern Steppe Empire</strong></td>
+<td>☀ Sun & Spear · gold, rust red, dark leather</td>
+<td>Mounted mobility, reconnaissance, clan networks and open-country warfare.</td>
+<td>Horses need water, pasture, rest and seasonal planning.</td>
+</tr>
+<tr>
+<td><strong>Ashen Empire</strong></td>
+<td>🔥 Phoenix & Quill · ivory, charcoal, burnt copper</td>
+<td>Scholarship, administration, engineering, roads and organised campaigns.</td>
+<td>Infrastructure and bureaucracy cannot automatically produce consent or loyalty.</td>
+</tr>
+<tr>
+<td><strong>Ordel River Empire</strong></td>
+<td>🐟 Trout · river blue, red, silver</td>
+<td>Grain, timber, iron, barges, mills, bridges and trade.</td>
+<td>Floods, damaged crossings and blockades can interrupt supply.</td>
+</tr>
+<tr>
+<td><strong>Skeld Maritime Empire</strong></td>
+<td>🐙 Kraken · sea green, iron grey, salt white</td>
+<td>Shipyards, salt works, sea lanes, coastal trade and exploration.</td>
+<td>Ships consume materials, provisions, maintenance and skilled labour.</td>
+</tr>
+<tr>
+<td><strong>Thornwald Empire</strong></td>
+<td>🦌 Stag · forest green, storm silver, antler gold</td>
+<td>Heavy infantry, forest defence, local guides and guest-right.</td>
+<td>Forest roads constrain movement; rival houses can weaken unity.</td>
+</tr>
+</table>
 
-| Realm | Heraldic identity | Strategic character | Limitation that matters |
-|---|---|---|---|
-| **Garam Empire** | The Direwolf · ice, midnight blue, weathered iron | Winter endurance, strict honour, disciplined defence | Harsh climate, costly logistics and limited agricultural surplus |
-| **Ashen Empire** | The Phoenix and Quill · ivory, charcoal, burnt copper | Scholarship, administration, engineering, roads and organised campaigns | Infrastructure and control cannot automatically produce consent |
-| **Eastern Steppe Empire** | The Sun and Spear · gold, rust red, dark leather | Mounted mobility, reconnaissance, clan networks and open-country warfare | Horses require water, pasture, rest and seasonal planning |
-| **Avarran High Empire** | The Falcon · sky blue, white, steel | Highland fortresses, guarded passes, elite knights and defensive engineering | Narrow approaches and difficult terrain can slow its own movement |
-| **Ordel River Empire** | The Trout · river blue, red, silver | Floodplains, grain, bridges, barges, mills and trade | Floods, damaged crossings and blockades interrupt supply |
-| **Skeld Maritime Empire** | The Kraken · sea green, iron grey, salt white | Shipbuilding, sea lanes, coastal trade, exploration and amphibious operations | Ships consume material, repairs, provisions and skilled labour |
-| **Thornwald Empire** | The Stag · forest green, storm silver, antler gold | Heavy infantry, forest defence, local guides and difficult ground | Forest roads constrain movement; rival houses can weaken unity |
+### Valedorn · the Lion Crown
 
-### Valedorn: the Lion Crown
-
-Valedorn is the kingdom at the centre of the succession crisis. Five principal claims compete: **Queen Isolde Valemont, Prince Edric Aldricson, Duke Roderic Vael, Lady Maerwynn Solmere, and Eldar Garamov**. The Law of the Seven Electors requires **four affirmative votes** for formal recognition. Recognition can strengthen legitimacy; it does not guarantee obedience or automatically end civil war.
+Valedorn is the kingdom at the centre of the succession crisis—not an eighth empire. The five principal claims are **Queen Isolde Valemont**, **Prince Edric Aldricson**, **Duke Roderic Vael**, **Lady Maerwynn Solmere**, and **Eldar Garamov**. The crowned golden Lion represents the Crown as an institution, not a claimant's private emblem. Four of the Seven Electors are required for formal recognition.
 
 ### The ancient threat
 
-Vhalzareth's Hollow Crown Citadel is an ancient hostile stronghold—not an eighth living empire. The Forgotten First Empire belongs to history. The ancient Ashen Host associated with Vhalzareth is distinct from the modern Ashen Empire ruled by Darius Varkhan. The Seven Seals are an evidence-driven historical mystery: records, inscriptions, sites, witnesses and old agreements may contradict one another. No supernatural explanation is assumed as fact.
+Vhalzareth's Hollow Crown Citadel is a remote ancient hostile stronghold. The Forgotten First Empire belongs to the past. The ancient Ashen Host associated with Vhalzareth is distinct from the modern Ashen Empire ruled by Emperor Darius Varkhan. The Seven Seals are an evidence-driven historical mystery; conflicting records, witnesses, inscriptions and old agreements must be examined rather than treated as automatic proof of a supernatural answer.
 
-## Eldar Garamov · sovereignty and command
+## Eldar Garamov · sovereignty, law and command
 
-**His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov**, rules a self-governing sovereign domain *within* the formal borders of the Garam Empire. An ancient compact recognises the domain's internal courts, laws, revenue, coinage, administration and security. This does **not** make Eldar King of Garam or commander of the regular Imperial Army.
+**His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov**, rules a self-governing sovereign domain *inside the formal borders of the Garam Empire*. An ancient compact recognises the domain's internal courts, laws, revenue, coinage, administration and security. Eldar is not King of Garam and does not command its regular Imperial Army.
 
-<details>
-<summary><strong>Understand the two chains of command</strong></summary>
+<table>
+<tr>
+<th>Formation</th>
+<th>Chain of command</th>
+<th>Role</th>
+</tr>
+<tr>
+<td><strong>Garam Imperial Army</strong></td>
+<td>King Rovan III, through Grand Constable Hadran Keld</td>
+<td>The conventional force: professional soldiers and provincial levies, normally deployed first in ordinary wars.</td>
+</tr>
+<tr>
+<td><strong>The Black Banner</strong></td>
+<td>Eldar Garamov directly</td>
+<td>A separate elite standing force for existential threats, difficult sieges, decisive breakthroughs and severe defensive crises.</td>
+</tr>
+</table>
 
-| Formation | Authority | Normal role |
-|---|---|---|
-| **Garam Imperial Army** | King Rovan III, through Grand Constable Hadran Keld | Conventional army, professional soldiers and provincial levies; deployed first in ordinary wars |
-| **Black Banner** | Eldar Garamov directly | Separate elite standing force for existential threats, difficult sieges, breakthroughs and severe defensive crises |
+King Rovan III is stoic, honourable, dutiful and principled. He and Eldar maintain mutual respect and an armed peace; neither is automatically subordinate to the other. When Eldar invokes the Black Warrant, he personally leads the Banner's operation. The setting does not grant any army limitless supplies, effortless victories or freedom from consequences.
 
-When Eldar invokes the Black Warrant, he personally commands the Banner's operation. The Grand Constable cannot command the Black Banner; Eldar does not command the conventional Imperial Army. These are separate authorities, not interchangeable titles.
+## The World Atlas · a map built for stories
 
-King Rovan III is stoic, dutiful, honourable and principled. He and Eldar respect one another as sovereign counterparts. Their relationship is an armed peace founded on distinct authority—not obedience disguised as friendship.
+The map is an illustrated, interactive atlas—not a modern street map or a surveyed geographical instrument. The new wide-layout design gives realm names, location plaques and routes separate visual roles so readers can scan the geography before opening individual dossiers.
 
-**Aliya Jamiyeva** is Eldar's wife and Grand Duchess by marriage. She has independent judgment and consequential choices; she is not a passive accessory to the main character.
+### Atlas features
 
-</details>
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## The World Atlas · map, borders and roads
+**⌖ Readable place labels**
 
-**[Open the full interactive archive and choose “The World Atlas.”](./black_warrant_fandom_ultimate.html)**
+Major seats and strongholds use dedicated nameplates. Smaller landmarks stay selectable and reveal their names on hover or keyboard focus, rather than filling the map with overlapping text.
 
-The atlas is designed as a working cartographic interface: select a place for its dossier, search by location or route, pan across the map, zoom, and toggle terrain, borders, and roads. The expanded gazetteer records the small things that make geography matter: road markers, ferry ledgers, toll rolls, grain measures, waystations, beacon duties and dispatch handovers.
+**⌁ Layered geography**
 
-### How to read the map
+Toggle empires, frontiers, cities, strongholds, sites, roads and terrain. Use the search field to jump to a named place or route.
 
-| Symbol / line | Meaning |
+</td>
+<td width="50%" valign="top">
+
+**⟷ Route register**
+
+Follow the Northern Crown Corridor, Ashen Southern Supply Road, Avarran Passchain and Skeld Maritime Approaches. Route focus highlights the line and links to its Story Card.
+
+**▤ Frontier register**
+
+Twelve proposed adjacency pairs link to their dedicated frontier cards. Each row distinguishes a working cartographic proposal from a measured border or a guaranteed right of passage.
+
+</td>
+</tr>
+</table>
+
+### Map legend
+
+| Symbol / treatment | Meaning |
 |---|---|
-| Settlement / seat | A named or descriptive political centre; the marker does not establish population or city scale |
-| Fortress / sovereign holding | A keep, stronghold or sovereign holding; House Garamov's domain remains inside Garam |
-| Archive / landmark | A record repository, family vault, garden, depot or proposed field site |
-| Solid / dashed route | A working route concept; not surveyed mileage or guaranteed transit |
-| Dashed frontier | Proposed adjacency, not a treaty boundary |
-| Terrain contours | Broad illustrative terrain, not surveyed elevation or exact topography |
+| **Gold settlement pin** | City, seat or settlement |
+| **Red-centred pin** | Fortress, keep or sovereign holding |
+| **Sea-green pin** | Archive, landmark or secondary site |
+| **Gold dashed line** | Major overland route |
+| **Pale dashed line** | Mountain pass or minor track |
+| **Blue-green dashed line** | Conceptual maritime connection |
+| **Gold dashed frontier** | Proposed adjacency; not a surveyed treaty border |
+| **Realm nameplate** | Clickable political region; Valedorn is explicitly labelled as a kingdom |
 
 ### Frontier register · proposed, not surveyed
 
-The map presents the following working land-neighbour relationships. They are a **schematic geography proposal**, not established treaty lines. The details can become firm canon through a reliable record, treaty, charter, boundary walk or narrated event.
+These relationships are the atlas's current working arrangement. The adjacency is a navigational proposal, **not proof of a precise boundary course, treaty wording, ownership of every crossing, or permission for an army to pass**.
 
 | Realm | Proposed land neighbours |
 |---|---|
-| Garam Empire | Avarran High Empire · Valedorn · Eastern Steppe Empire |
-| Avarran High Empire | Garam Empire · Valedorn · Ashen Empire |
-| Valedorn (kingdom) | Garam Empire · Avarran High Empire · Ashen Empire · Eastern Steppe Empire · Ordel River Empire · Thornwald Empire |
-| Ashen Empire | Avarran High Empire · Valedorn · Thornwald Empire |
-| Eastern Steppe Empire | Garam Empire · Valedorn · Ordel River Empire |
-| Ordel River Empire | Valedorn · Eastern Steppe Empire · Thornwald Empire |
-| Thornwald Empire | Ashen Empire · Valedorn · Ordel River Empire |
-| Skeld Maritime Empire | No land frontier assigned in this draft; its connections are maritime |
-| Veyrmark | Independent polity; precise contiguous neighbours remain unresolved |
-| Hollow Crown Citadel | A separate ancient stronghold, not a frontier state |
+| **Garam Empire** | Avarran High Empire · Kingdom of Valedorn · Eastern Steppe Empire |
+| **Avarran High Empire** | Garam Empire · Kingdom of Valedorn · Ashen Empire |
+| **Kingdom of Valedorn** | Garam · Avarran · Ashen · Eastern Steppe · Ordel River · Thornwald |
+| **Ashen Empire** | Avarran · Valedorn · Thornwald |
+| **Eastern Steppe Empire** | Garam · Valedorn · Ordel River |
+| **Ordel River Empire** | Valedorn · Eastern Steppe · Thornwald |
+| **Thornwald Empire** | Ashen · Valedorn · Ordel River |
+| **Skeld Maritime Empire** | No land frontier assigned in this working map; maritime connections instead |
+| **Veyrmark** | Sovereign independent polity; exact contiguous neighbours unresolved |
+| **Hollow Crown Citadel** | Ancient stronghold, not an empire or separate frontier state |
 
 ### Route book
 
-```mermaid
-flowchart LR
-    A["Garam Imperial Capital"] --> B["Garamov Sovereign Domain"]
-    B --> C["Blackthorne Keep"]
-    C --> D["Royal City of Valedorn"]
-    D --> E["Blackfen Crossing"]
-    E --> F["Goldmere Grain Markets"]
-    G["Ashen Imperial Capital"] --> H["Ironvale"]
-    H --> I["Imperial Depot"]
-    I --> E
-    J["Avarran High Seat"] -. "Passchain proposal" .-> K["Guarded Mountain Approaches"]
-    L["Skeld Safe Harbour"] -. "Sea lanes · conceptual" .-> M["Coastal and Overseas Approaches"]
-    classDef seat fill:#172b30,stroke:#d4b36e,color:#f3e6c7,stroke-width:1.5px
-    classDef crossing fill:#342b22,stroke:#c6a06e,color:#f3e6c7,stroke-width:1.5px
-    class A,B,C,D,G,H,I,J,L seat
-    class E,F,K,M crossing
-```
-
-| Route concept | Sequence | What constrains it |
+| Route | Working itinerary | Why it matters |
 |---|---|---|
-| **Northern Crown Corridor** | Garam Capital → Sovereign Domain → Blackthorne → Royal City of Valedorn → Blackfen → Goldmere | Jurisdiction, road condition, tolls, mud, weather, wheels and bridge repair |
-| **Ashen Southern Supply Road** | Ashen Capital → Ironvale → Imperial Depot → Blackfen → Goldmere | Ore weight, fuel, equipment, cargo manifests, stock loss and crossing capacity |
-| **Avarran Passchain** | Avarran High Seat → guarded approaches → proposed beacon network | Pass closure, rockfall, snow, narrow turns, the condition of bridges and local authority |
-| **Skeld Maritime Approaches** | Skeld Safe Harbour → coastal approaches → overseas trading lanes | Weather, navigation, safe anchorage, repairs, provisioning and crew readiness |
+| **Northern Crown Corridor** | Garam Imperial Capital → Sovereign Domain → Blackthorne Keep → Royal City of Valedorn → Blackfen → Goldmere | Links imperial authority, House Garamov, the Lion Crown, the marsh crossing and grain markets. |
+| **Ashen Southern Supply Road** | Ashen Imperial Capital → Ironvale → Imperial Depot → Blackfen → Goldmere | Connects industrial output, stores, the crossing and food supply. |
+| **Avarran Passchain** | Avarran High Seat → guarded mountain approaches → beacon/watchpost network | Passes, weather, rockfall, garrisons and wagon limits determine access. |
+| **Skeld Maritime Approaches** | Skeld Safe Harbour → coastal approaches → overseas trading lanes | Navigation, anchorage, harbour repair, customs and cargo handling shape maritime power. |
 
-*All four route families are schematic working concepts. They establish no exact mileage, travel time, surveyed course, automatic passage rights or authority to move an army across another ruler's land. The Salt Road remains a distinct established trade route.*
+These routes are schematic. Their displayed sequence does not establish a surveyed road, exact mileage, travel time or automatic transit rights. Weather, road damage, ferry capacity, fodder, permissions, cargo weight and local law all affect movement.
 
 ### Places that change the outcome
 
-| Place | Strategic function |
-|---|---|
-| **Blackthorne Keep** | Eldar's ancestral seat, sovereign residence and military headquarters |
-| **Sovereign Domain of House Garamov** | Internal self-governing jurisdiction within Garam—not an independent foreign empire |
-| **Blackfen** | Marshland territory and fortified crossing; control of the bridge and intersecting roads influences movement and tolls |
-| **Ironvale** | Mining and foundry town; labour, fuel, tools and transport determine what becomes usable equipment |
-| **Goldmere** | Grain-producing district and market centre; harvest, storage, measures, losses and requisition affect armies and households |
-| **Royal Archives of Valedorn** | Records, legal documents and history relevant to the Crown's legitimacy |
-| **Garamov Family Vault** | Ancestral remains and House Garamov records |
-| **Aliya's Rose Garden** | Private garden at Blackthorne Keep |
-| **Island of Exiles** | Remote prison settlement whose security depends on transport, supply and communication |
-| **Skeld Safe Harbour** | Schematic maritime stronghold for ship repair, navigation, coastal supply and customs |
-| **Hollow Crown Citadel** | Ancient hostile stronghold tied to Vhalzareth's historical legacy—not an eighth empire |
-
-Atlas supplements are explicitly marked as proposals rather than silently promoted to established history: **Blackfen Causeway and Toll Bar, Ordel Ferry Ledger, Goldmere Weighhouse, Thornwald Guest Wayhouse, North Crown Waystation, Avarran Beacon Tower, Skeld Sounding Post, Crown Road Milepost, and Imperial Relay Station.**
+- **Blackthorne Keep** — House Garamov's ancestral seat, sovereign residence and military headquarters.
+- **Blackfen** — marshland and fortified crossing associated with Baroness Mirelle Ashcombe; its bridge and intersecting roads shape movement and tolls.
+- **Ironvale** — mining and foundry town; ore, fuel, skilled labour, tools and transport constrain production.
+- **Goldmere** — grain-producing district and market centre; harvest, storage, spoilage, seed reserves and requisition all matter.
+- **Royal Archives of Valedorn** — legal and historical records relevant to claims to the Crown.
+- **Garamov Family Vault** and **Aliya's Rose Garden** — private and family sites at the House Garamov seat.
+- **Island of Exiles** — isolated prison settlement where transport, provisioning and communication are consequential.
+- **Skeld Safe Harbour** — a schematic maritime stronghold whose shipyards, provisions, repairs and customs give it strategic value.
+- **Hollow Crown Citadel** — a remote ancient stronghold tied to the disputed history of Vhalzareth and the Ashen Host.
+- **Atlas supplements** — proposed causeways, waystations, mileposts, beacons, ferry ledgers, weighhouses, sounding posts and relay stations add practical travel detail without being silently promoted to established towns.
 
 <details>
-<summary><strong>Cartographer's notes: what the map does not claim</strong></summary>
+<summary><strong>Cartographer's notes · what the map does not claim</strong></summary>
 
-- Map coordinates are illustrative drawing coordinates, not latitude or measured distance.
+- Map coordinates are drawing positions, not latitude, acreage or measured distance.
 - Veyrmark's exact adjoining borders are not fixed here.
-- Formal names for several capital/seat labels remain unestablished.
+- Several imperial seat labels are descriptive; their proper city names remain unestablished.
 - The Grey Sea, Southern Ocean and Northern Reach are schematic water labels, not surveyed nautical regions.
-- A road does not guarantee lawful passage. Ownership, sovereignty, occupation, jurisdiction, customary use, tolls and safe conduct are distinct.
-- Terrain constrains movement but does not, on its own, establish a political border.
-- A proposed waystation or beacon becomes established setting fact only when canon evidence establishes it.
+- A road does not grant an automatic right of passage. Sovereignty, ownership, occupation, jurisdiction, custom, tolls and safe conduct are different matters.
+- Terrain constrains movement but does not by itself settle a political border.
+- Proposed waystations, beacons and minor landmarks become established setting facts only when supported by canon evidence.
+- The map and archive are reader-facing aids. Any fact the Dungeon AI must remember belongs in Story Cards.
 
 </details>
 
-## Design principles for play and canon
+## Rules that keep the story grounded
 
 <table>
-<tr><td width="50%" valign="top">
+<tr>
+<td width="50%" valign="top">
 
 ### Player agency
 
 - The player controls Eldar's actions, words, decisions, thoughts and emotions.
-- Other characters keep their own aims, loyalties, doubts, agency and consequences.
-- Praise, intimacy, allegiance or respect must arise from established characterisation and events.
+- Other characters retain their own objectives, loyalties, doubts and agency.
+- Respect, allegiance, romance or praise must emerge from established characterisation and events.
 
-</td><td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
-### Grounded consequences
+### Logistics have weight
 
 - Armies need food, water, rest, pay, medicine, equipment, routes and time.
 - A crossing can fail; a message can arrive late; a storehouse can be empty.
-- Civilians, law, evidence, weather and local custom are not scenery.
+- Civilian safety, law and local custom are part of the conflict, not decoration.
 
-</td></tr>
-<tr><td width="50%" valign="top">
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
 ### Evidence over convenient certainty
 
 - Rumour, intelligence, witness testimony, documents and proven events are different kinds of evidence.
-- Historical sources can conflict; the narrative must earn an answer.
-- An unresolved name, border or treaty remains unresolved until established.
+- Historical records can conflict. An unresolved name, border or treaty remains unresolved until established.
+- The mystery must earn its answer.
 
-</td><td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
 ### Power has limits
 
-- Every empire has strengths, liabilities and competing interests.
+- Each empire has strengths, liabilities and competing interests.
 - The Black Banner is elite but not limitless; the regular army remains a separate institution.
 - Victory has material, political and human costs.
 
-</td></tr>
+</td>
+</tr>
 </table>
 
 ## Run the archive
 
 ### Open locally
 
-1. Download **black_warrant_fandom_ultimate.html** and keep **world-map.js** and **world-map.css** alongside it.
-2. Open the HTML file in a current browser.
-3. Enter **The World Atlas** to explore the interactive map, search locations and open dossiers.
+1. Download `black_warrant_fandom_ultimate.html`, `world-map.js` and `world-map.css`.
+2. Keep all three files in the same directory.
+3. Open the HTML file in a modern browser and choose **The World Atlas**.
 
-The archive has no package installation, build step, backend or login requirement. Core browsing works offline after the files are downloaded.
+No package installation or build step is required. The map uses a custom SVG and does not rely on a third-party map API.
 
-### Publish on GitHub Pages
+### Publish with GitHub Pages
 
-1. Open **Settings → Pages** in this repository.
+1. Open **Settings → Pages** for the repository.
 2. Select **Deploy from a branch**.
-3. Choose **main** and **/(root)**, then save.
-4. Open the Pages URL after deployment completes.
-
-The existence of **index.html** alone does not guarantee that Pages has been enabled.
+3. Choose `main` and `/(root)`, then save.
+4. Open the Pages URL once deployment completes.
 
 ### Validate canon and map links
 
@@ -266,37 +321,29 @@ Requires Node.js 20 or later. From the repository root:
 node scripts/validate-world-canon.mjs
 ```
 
-The validator checks the Story Card JSON against the HTML archive index, verifies key canon identities and champions, confirms atlas card coverage and route/frontier references, and syntax-checks JavaScript. GitHub Actions runs relevant checks on repository changes.
-
-## Archive tools
-
-| Tool | Use |
-|---|---|
-| **Dossiers** | Search people, institutions, places, laws, secrets and events |
-| **Power index** | Compare six editorial dimensions; ratings are interpretive, not in-world measurements |
-| **Comparison desk** | Compare up to three entries across capabilities, resources and limitations |
-| **Relationship finder** | Explore possible links; suggestions are navigation aids, not definitive canon |
-| **Maester's Challenge** | Test knowledge and revisit relevant cards |
-| **Watchlist and notes** | Save entries, personal ratings and theories in the current browser |
-| **Export** | Download card data and back up personal watchlist information |
-| **Print / PDF** | Use the browser's print dialog to save or print archive pages |
+The validator checks Story Card JSON and archive-index alignment, core canon distinctions, new atlas-card coverage, frontier/route links, map references and JavaScript syntax. GitHub Actions runs the repository checks on relevant changes.
 
 ## Repository file guide
 
-| File | Purpose |
+| File | Role |
 |---|---|
-| **scenario-HR_uSFV2w1N8-story-cards-64.json** | Authoritative AI Dungeon source · 233 visible, searchable Story Cards |
-| **black_warrant_fandom_ultimate.html** | Standalone archive UI and embedded archive index |
-| **world-map.js** | Interactive SVG map runtime, location markers, routes, search and map interactions |
-| **world-map.css** | Atlas styling, responsive sizing, marker clarity and frontier/route register |
-| **WORLD_ATLAS_SEVEN_EMPIRES.md** | Text reference for the atlas and political geography |
-| **scripts/validate-world-canon.mjs** | Canon and cross-file consistency checks |
-| **.github/workflows/validate-world-canon.yml** | Automated validation workflow |
-| **index.html** | Root entry point / redirect to the full archive |
+| [`scenario-HR_uSFV2w1N8-story-cards-64.json`](./scenario-HR_uSFV2w1N8-story-cards-64.json) | **AI Dungeon runtime source** · 233 visible, searchable Story Cards |
+| [`black_warrant_fandom_ultimate.html`](./black_warrant_fandom_ultimate.html) | Searchable character and lore archive; hosts the World Atlas |
+| [`world-map.js`](./world-map.js) | Interactive SVG map, place registry, label plaques, layers, route focus and card links |
+| [`world-map.css`](./world-map.css) | Atlas art direction, responsive map canvas, label plaques and registers |
+| [`WORLD_ATLAS_SEVEN_EMPIRES.md`](./WORLD_ATLAS_SEVEN_EMPIRES.md) | Text-first political and geographic reference |
+| [`scripts/validate-world-canon.mjs`](./scripts/validate-world-canon.mjs) | Canon and cross-file consistency checks |
+| [`.github/workflows/validate-world-canon.yml`](./.github/workflows/validate-world-canon.yml) | Automated validation |
+| [`index.html`](./index.html) | Root entry point to the archive |
 
-## Contributing to the setting
+## Expanding the world without breaking canon
 
-When adding a new location, route, institution or custom, add its knowledge to the Story Cards first. Give it a distinct title and retrieval keys, define the owner or jurisdiction, describe its purpose and constraints, and state whether it is established or proposed. Then update the relevant map marker and atlas reference. Never make the website the only home of a fact that the AI Dungeon runtime needs to know.
+When adding a location, route, institution, law or custom:
+
+1. **Add the Story Card first.** Give it a distinct title, retrieval keys, clear ownership or jurisdiction, purpose, limits and a canon-status note.
+2. **Link the map to the card.** A marker or route should open the corresponding dossier instead of creating a separate, unremembered fact.
+3. **Label uncertainty honestly.** Proposed geography is marked as proposed; do not invent formal city names, exact distances or passage rights to fill visual gaps.
+4. **Validate before committing.** Keep the JSON, HTML index, map references and documentation aligned.
 
 ---
 
