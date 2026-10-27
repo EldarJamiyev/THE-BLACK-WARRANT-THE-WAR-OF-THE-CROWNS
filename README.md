@@ -7,148 +7,126 @@
 *Honor without vanity · Loyalty without blindness · Victory without forgetting its cost*
 
 <p>
-  <a href="./black_warrant_fandom_ultimate.html"><img alt="138 story cards" src="https://img.shields.io/badge/STORY_CARDS-138-D4B36E?style=for-the-badge&labelColor=101116"></a>
+  <a href="./black_warrant_fandom_ultimate.html"><img alt="181 story cards" src="https://img.shields.io/badge/STORY_CARDS-181-D4B36E?style=for-the-badge&labelColor=101116"></a>
+  <img alt="Seven living empires" src="https://img.shields.io/badge/LIVING_EMPIRES-7-90A8C8?style=for-the-badge&labelColor=101116">
   <img alt="Offline ready" src="https://img.shields.io/badge/READY-OFFLINE-739780?style=for-the-badge&labelColor=101116">
-  <img alt="Single file" src="https://img.shields.io/badge/FORMAT-SINGLE_HTML-90A8C8?style=for-the-badge&labelColor=101116">
   <img alt="No build step" src="https://img.shields.io/badge/BUILD-NOT_REQUIRED-A8424D?style=for-the-badge&labelColor=101116">
 </p>
 
-**A dead king. Five principal claims. An independent brotherhood. A court of hidden interests. An ancient enemy waiting beyond remembered history.**
+**A dead king. Five principal claims. Seven rival empires. Seven champions measuring themselves against Eldar Garamov. An ancient fortress whose history refuses to stay buried.**
 
-[Browse the archive file](./black_warrant_fandom_ultimate.html) · [Repository source](https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS)
+[Enter the interactive archive](./black_warrant_fandom_ultimate.html) · [Open the Story Cards JSON](./scenario-HR_uSFV2w1N8-story-cards-64.json) · [Read the World Atlas](./WORLD_ATLAS_SEVEN_EMPIRES.md)
 
 </div>
 
 ---
 
-## ✦ Inside the chronicle
+## The world at a glance
 
-The Black Warrant Wiki is a standalone, interactive fandom archive for **The Black Warrant: The War of the Crowns**. It brings the world's characters, political institutions, military formations, locations, laws, mysteries, and historical events into one searchable reference.
+The Black Warrant is a grounded medieval political and military chronicle. Its conflicts are driven by law, legitimacy, geography, loyalties, family, money, trade, military logistics, intelligence, and the human cost of power. Its mysteries are revealed through evidence and disputed history rather than convenient supernatural explanations.
 
-The interface uses a restrained **black, crimson, and antique-gold** visual language inspired by medieval chronicles. It runs as a single HTML file: no package installation, build pipeline, backend, or account is needed.
+The world has **seven living empires**. Valedorn is a kingdom in succession crisis—not an eighth empire—and Vhalzareth's Keep is an isolated ancient fortress, not a normal empire. Veyrmark, the Pontiff-King's theocratic state, the Marcher League and other political entities remain distinct from this count.
 
-> [!IMPORTANT]
-> The archive preserves the supplied story-card descriptions. Ranking scores and inferred relationship suggestions are tools for exploration, not immutable canon. Open questions remain open unless the source cards establish an answer.
+## The seven empires and their defining champions
 
-## ⚔ Archive features
+| Power | Heraldry | Its distinctive strength | Champion |
+|---|---|---|---|
+| **Garam Empire** | The Direwolf — ice white, midnight blue, weathered iron | Extreme winter, strict honour, brutal endurance, disciplined defence; low agricultural surplus and expensive logistics | **Torvan Keld**, *The Wolf at the Gate* |
+| **Ashen Empire** | The Phoenix and Quill — parchment ivory, charcoal, burnt copper | Scholarship, science, calligraphy, engineering, administration, roads, trade and conquest | **Mahir Qadren**, *The Sword That Reads* |
+| **Eastern Steppe Empire** | The Sun and Spear — sun gold, rust red, dark leather | Mounted mobility, reconnaissance, caravan routes, clan autonomy and open-country warfare | **Khasar Tegin**, *The Spear of the Open Sky* |
+| **Avarran High Empire** | The Falcon — sky blue, white, steel | Mountain fortresses, elite knights, narrow passes and defensive engineering | **Dame Caelia Varden**, *The Falcon's Last Wall* |
+| **Ordel River Empire** | The Trout — river blue, banner red, silver | Fertile floodplains, grain, river trade, bridges and supply movement | **Dain Orrow**, *The Bridge That Held* |
+| **Skeld Maritime Empire** | The Kraken — deep sea green, iron grey, salt white | Longships, shipbuilding, maritime trade, exploration and amphibious warfare | **Haakon Greywake**, *The Storm's Debt* |
+| **Thornwald Empire** | The Stag — forest green, storm silver, antler gold | Forest warfare, heavy infantry, defensive endurance and difficult terrain | **Garran Veld**, *The Thunder Stag* |
 
-| Feature | What it does |
-|---|---|
-| **138-card archive** | Search and filter people, bonds, factions, institutions, places, assets, lore, secrets, and events. |
-| **Character dossiers** | Open an entry for its summary, affiliations, relationships, capabilities, assets, tensions, and narrative role. |
-| **Rankings & power index** | Explore martial strength, political influence, strategic ability, intrigue and intelligence, resources and logistics, and resilience. |
-| **Character comparison** | Compare up to three entries and consider their strengths, assets, and limitations side by side. |
-| **Relationship finder** | Explore shared affiliations, named references, related themes, and wider power structures. Suggested links are not presented as definitive canon. |
-| **Maester’s Challenge** | Take a ten-question lore quiz, track the score, and revisit source entries to learn from an answer. |
-| **My watchlist** | Bookmark entries, assign personal ratings, and keep private annotations in the current browser. |
-| **Timeline & events** | Follow the known sequence of events while keeping unspecific dates and unresolved outcomes clearly uncertain. |
-| **Factions & institutions** | Explore the Black Banner, House Garamov, Valedorn’s competing claims, the Ashen Empire, frontier powers, and the ancient threat. |
-| **Places & assets** | Browse strongholds, routes, archives, signature equipment, supply systems, and other material sources of power. |
-| **Vibeshot** | Explore the setting’s motifs and atmosphere through a matching visual index. |
-| **Data export & backup** | Export the card index as JSON or CSV; export and restore personal watchlist data using a JSON backup. |
-| **Print / PDF** | Use your browser’s print dialog to print pages or save them as PDF. |
+Every empire has a genuine advantage and a meaningful constraint. Garam can endure a winter campaign, but courage cannot create food. Ashen can organise an immense administration, but cannot buy consent from every conquered province. The Steppe can choose the time and place of many battles, but horses need water and grazing. Avarra's passes are difficult to invade, but slow mobilisation creates risk. Ordel feeds armies, but floods and blockades can disrupt transport. Skeld rules sea lanes, but ships demand constant repair. Thornwald is dangerous in forests, but feuding houses can undermine its command.
 
-## 🗝 Open the archive
+The champions are **not seven copies of Eldar**. Each has a speciality, a human weakness, a personal obligation and an independent story. Eldar remains exceptional in the complete combination of physical prowess, swordsmanship, strategy, discipline, leadership and personal authority.
 
-### Option A — Run it locally
+### The Lion Crown belongs to Valedorn
 
-1. Open the repository and download **black_warrant_fandom_ultimate.html**.
-2. Open the downloaded file in a current browser such as Chrome, Edge, Firefox, or Safari.
-3. Use the navigation to search cards, open dossiers, compare entries, take the quiz, and build a watchlist.
+Valedorn's crowned golden Lion on crimson represents the Crown as an institution—royal authority, law, inheritance and public duty. It does not belong automatically to any claimant. Queen Isolde, Prince Edric, Duke Roderic, Lady Maerwynn and Eldar contest who should hold the Crown.
 
-The application is self-contained. After the HTML file has been downloaded, its core archive and interactive features can be used without an internet connection.
+The Law of the Seven Electors requires **four affirmative votes** for formal recognition. Recognition affects legitimacy, but does not guarantee universal obedience or end civil war.
 
-### Option B — Clone the repository
+### Vhalzareth's Keep — beyond the seven
 
-Download the repository ZIP from GitHub, extract it, and open the HTML file. There is no build command or dependency installation.
+The Keep bears a proposed Fractured Hollow Crown emblem and remains separate from the seven living empires. The Forgotten First Empire is a collapsed historical civilisation; the ancient Ashen Host associated with Vhalzareth is not the modern Ashen Empire ruled by Darius Varkhan.
 
-### Option C — Publish with GitHub Pages
+The Seven Seals are an evidence-driven historical mystery. Conflicting chronicles, physical sites, records, inscriptions, and old agreements may clarify their purpose. No confirmed supernatural mechanism is assumed.
 
-A root **index.html** entry point is included and redirects visitors to the full fandom archive.
+---
 
-To publish it:
-
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then save.
-4. Wait for GitHub Pages to finish publishing. Use the URL displayed in the Pages settings.
-
-GitHub Pages is not assumed to be enabled merely because the repository contains the required files.
-
-## 👑 Power index & rankings
-
-The power index supports more nuanced discussion than a single “strongest character” list.
-
-| Dimension | Helps explore |
-|---|---|
-| **Martial strength** | Individual combat capability or the military strength described for a faction. |
-| **Political influence** | Legitimacy, alliances, institutional authority, and access to decision-makers. |
-| **Strategic ability** | Planning, operational judgment, diplomacy, and the use of available information. |
-| **Intrigue & intelligence** | Informants, counterintelligence, deception, and the ability to discover or protect secrets. |
-| **Resources & logistics** | Money, grain, metal, transport, personnel, routes, and the ability to sustain action. |
-| **Resilience** | Staying power under pressure, institutional continuity, defensive depth, and recovery capacity. |
-
-**Ranking policy:** initial scores are editorial assessments on a 10–100 scale, derived from the supplied roles, resources, authority, and capabilities. They are adjustable for personal use and should not be mistaken for objective in-world statistics. Not every metric applies equally to a person, institution, location, or artifact.
-
-A high score in one dimension does not guarantee victory. Geography, readiness, evidence, loyalty, political recognition, timing, supply, and the choices made during play can change an outcome.
-
-## 🏰 Major powers and story pillars
-
-| Pillar | Key entries |
-|---|---|
-| **The Black Banner** | Eldar Garamov, Aldwin Crowe, Lucien Veyne, Odran Voss, Kael Draven, Seraphine Ashford, Torren Reed, Harlan Wycliffe, and the brotherhood’s command and ethical charters. |
-| **House Garamov** | Eldar, Lady Serella, Aliya, Cassian, Blackthorne Keep, the household, and the structures supporting family and estate life. |
-| **The succession crisis** | Queen Isolde, Prince Edric, Duke Roderic, Lady Maerwynn, Eldar’s possible Crown of Steel, the Seven Electors, and the contested Last Testament. |
-| **Institutions & law** | The High Justiciar, Court of Heralds, Interregnum Protocol, First Coronation Charter, continuing offices, and the Law of the Seven Electors. |
-| **Economic power** | Goldmere’s grain, Ironvale’s foundries, the Salt Road, the Imperial Depot and Road Network, and the Marcher League’s crossings. |
-| **Hidden conflicts** | The Veiled Court, compromised insiders, disputed evidence, the Seven Seals, the Forgotten First Empire, and Vhalzareth’s Ashen Host. |
-| **Human cost** | The People’s Rising, the Winter of Broken Granaries, the Chronicle of Fallen Names, family support, occupation conduct, and reconstruction proposals. |
-
-These groupings are navigation aids, not claims that every listed person or faction shares the same goals.
-
-## 🧭 Canon, uncertainty & roleplay
-
-- **The Black Banner is not House Garamov.** The Banner is an independent military brotherhood; House Garamov is Eldar’s noble family and household.
-- **Recognition is not obedience.** A four-vote decision by the Seven Electors provides formal recognition under the supplied constitutional framework; it does not automatically command every army or lord.
-- **Information is not proof.** Rumors, witness accounts, correspondence, and intelligence reports must be corroborated.
-- **Proposals are not outcomes.** The Treaty of Blackthorne, the Fallen Crown, and the Reconstruction Commission remain potential futures rather than automatic resolutions.
-- **The player controls Eldar.** The narrator should not decide Eldar’s actions, dialogue, thoughts, or feelings for the player.
-
-The archive distinguishes established material from potential futures and spoiler-sensitive entries when that distinction is supplied. Where exact dates, motives, votes, or outcomes are unspecified, the archive should not invent certainty.
-
-## 💾 Personal data & privacy
-
-- Bookmarks, personal scores, and notes are saved locally in the browser.
-- The watchlist backup lets you export and restore those personal choices across browsers or devices.
-- Story-card canon is separate from private annotations and customized ratings.
-- Clearing browser site data can remove locally stored choices. Export a backup before changing browsers or clearing storage.
-
-The archive does not require an account or a server to display the included story cards.
-
-## 📁 Repository map
+## What's in the repository
 
 | File | Purpose |
 |---|---|
-| **black_warrant_fandom_ultimate.html** | Main, self-contained fandom application and complete 138-card index. |
-| **index.html** | Root entry point for GitHub Pages; redirects to the main archive. |
-| **README.md** | Project overview, feature guide, launch instructions, and canon conventions. |
+| **`scenario-HR_uSFV2w1N8-story-cards-64.json`** | Source Story Cards for the scenario; updated to 181 cards with the seven-empires canon, champions, supporting cast, customs, and history. |
+| **`black_warrant_fandom_ultimate.html`** | Main offline archive with search, dossiers, character rankings, comparison, relationship suggestions, timeline, quiz, watchlist, local notes, export, and a dedicated Seven Empires & Champions atlas. |
+| **`WORLD_ATLAS_SEVEN_EMPIRES.md`** | Compact canon reference for heraldry, strengths, limitations, heroes, Valedorn, and Vhalzareth's Keep. |
+| **`index.html`** | Root landing page and redirect to the full archive for GitHub Pages. |
+| **`README.md`** | Project overview, canon guide, setup instructions, and archive features. |
 
-## ✧ Suggested ways to explore
+## Open the archive
 
-- **Start with power:** rank Eldar, the rival claimants, the Seven Electors, and the major military powers.
-- **Follow the evidence:** connect the Last Testament, Corvin Hale, the Royal Archives, Edwyn Marr, and the Court of Heralds.
-- **Test a campaign:** compare an army with a supply compact and a strategic crossing.
-- **Trace the hidden war:** investigate Odran’s intelligence, Cassian’s compromise, the Veiled Court, and the unresolved ancient threat.
-- **Build your own canon companion:** create a watchlist, add personal ratings, write annotations, and export a backup.
+### Run locally
+
+1. Download `black_warrant_fandom_ultimate.html` from this repository.
+2. Open it in a current browser such as Chrome, Edge, Firefox, or Safari.
+3. Use **Seven Empires & Champions** to explore the realms and open their card dossiers.
+
+The archive is a standalone HTML application. No package installation, build command, backend, login, or account is needed. Core viewing and exploration work offline after the file is downloaded.
+
+### Publish with GitHub Pages
+
+1. Open **Settings → Pages** in the repository.
+2. Choose **Deploy from a branch**.
+3. Select branch **main** and folder **/(root)**, then save.
+4. Use the URL GitHub shows after publication completes.
+
+The presence of `index.html` does not by itself mean GitHub Pages is enabled.
+
+## Archive tools
+
+- **181 indexed Story Cards:** searchable people, empires, military organisations, relationships, places, law, lore, and events.
+- **Dossiers:** open entries for summaries, affiliations, related cards, editorial statistics, and personal notes.
+- **Rankings and comparison:** examine different forms of power instead of treating one ranking as decisive.
+- **Relationship finder:** explore possible connections. Suggested relationships are navigation aids, not definitive canon.
+- **Maester's Challenge:** answer lore questions and revisit relevant records.
+- **Watchlist:** save entries, add personal notes, and customise editorial scores in the current browser.
+- **Export:** download the searchable card index in JSON or CSV and back up personal watchlist data.
+- **Print / PDF:** use the browser's print dialog to print or save the archive pages as PDF.
+
+Editorial rankings are exploratory assessments, not in-world measurements. Geography, preparation, alliances, evidence, supply, timing and choices can change an outcome.
+
+## Canon guardrails
+
+- **Seven living empires:** Garam, Ashen, Eastern Steppe, Avarran, Ordel, Skeld, and Thornwald.
+- **Garam is formidable, not rich.** Its people are hardened by winter, scarcity, discipline and honour. Grain, fuel, medical supplies, transport and imports remain real strategic constraints.
+- **Valedorn is a kingdom.** The crowned Lion belongs to its Crown as an institution; no claimant owns it automatically.
+- **Garam's command structure remains separate.** The Garam Imperial Army answers through the Crown and Grand Constable. Eldar's Black Banner answers directly to Eldar and is not a conventional imperial unit.
+- **The Ashen powers are distinct.** Darius Varkhan rules the modern Ashen Empire; the ancient Ashen Host is associated with Vhalzareth and is not automatically the same force.
+- **The Keep is not an eighth empire.** The Forgotten First Empire belongs to history; Vhalzareth's Keep is a separate ancient fortress and command centre.
+- **Evidence is not rumour.** Claims, witness accounts, intelligence and historical records should be corroborated. Unresolved questions remain unresolved until the story earns an answer.
+- **The player controls Eldar.** Narration may describe the world reacting to Eldar, but must not decide the player's actions, dialogue, thoughts, emotions or choices.
+- **Consequences matter.** Armies need food, rest, pay, equipment, routes, intelligence and time. Victories can be costly; defeats should change conditions. No hero or institution is limitless.
+
+## Suggested routes through the archive
+
+- **Meet the powers:** open the Seven Empires & Champions atlas and compare each empire with its champion.
+- **Follow the succession:** connect the Five Crowns, the Seven Electors, the Last Testament, the Royal Archives, and the Court of Heralds.
+- **Test a campaign:** compare a commander, a supply network, and a strategic crossing before judging an operation.
+- **Investigate the older threat:** trace Vhalzareth, the Pale Marshal, the Seven Seals, and the Forgotten First Empire through corroborated clues.
+- **Build a personal field guide:** bookmark useful entries, annotate theories, and export a local backup.
 
 ---
 
 <div align="center">
 
-### ♜ HONOR WITHOUT VANITY · LOYALTY WITHOUT BLINDNESS
+### ♜ HONOUR WITHOUT VANITY · LOYALTY WITHOUT BLINDNESS
 
-*The question is not merely who deserves the crown. It is what kind of world will remain when the war is over.*
+*The question is not merely who deserves the Crown. It is what kind of world will remain when the war is over.*
 
-<sub>The Black Warrant Wiki · The War of the Crowns · A standalone lore archive</sub>
+<sub>The Black Warrant Wiki · The War of the Crowns · 181 Story Cards · Seven Living Empires</sub>
 
 </div>
