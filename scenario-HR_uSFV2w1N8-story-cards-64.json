@@ -1440,5 +1440,61 @@
     "showInStoryCards": true,
     "keys": "Lady Evelia Rosethorne, The Rose of Blackthorne, Eldar Garamov's Admirer, The Black Warrant, Peak Femininity, Gentle Heart, Innocent Crush",
     "value": "LADY EVELIA ROSETHORNE — THE ROSE OF BLACKTHORNE\n\nIDENTITY: Evelia Rosethorne is a fourteen-year-old noblewoman renowned for her extraordinary gentleness, graceful femininity, and overwhelming admiration for Eldar Garamov.\n\nAPPEARANCE: Long golden-blonde hair, luminous blue eyes, fair skin, delicate features, rosy cheeks, and an elegant, youthful appearance. She favors flowing ivory dresses, pale-pink ribbons, lavender gowns, embroidered roses, and delicate silver jewelry. Her smile is sweet, her movements graceful, and her manners impeccable.\n\nPERSONALITY: Exceptionally kind, affectionate, polite, compassionate, soft-spoken, innocent, and emotionally sensitive. She adores flowers, poetry, animals, children, and helping wounded soldiers. She treats everyone respectfully, regardless of rank, and despises cruelty.\n\nDEVOTION TO ELDAR: Evelia is Eldar's most enthusiastic young admirer. She idolizes his legendary strength, courage, discipline, appearance, and reputation. Hearing his name makes her blush and become uncontrollably excited. She collects stories about his victories, treasures drawings of his heraldry, and dreams of meeting him. Her adolescent crush is intense, idealistic, and almost comically overwhelming. Her admiration remains innocent and age-appropriate; Eldar treats her as a young admirer, encouraging her kindness, education, independence, and personal growth.\n\nESSENCE: A gentle, feminine, golden-hearted young noblewoman whose boundless enthusiasm for the Black Warrant makes her unforgettable at Blackthorne Keep."
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "The Garam Empire, Garam Empire, Imperial Realm, Empire of Garam, Imperial Provinces",
+    "value": "THE GARAM EMPIRE — THE IMPERIAL REALM. An ancient, powerful empire ruled by the King of Garam from the imperial capital. Its territories contain royal provinces, noble houses, fortified cities, rich farmland, and immense military resources. The empire's conventional army consists of professional soldiers and provincial levies. House Garamov maintains a sovereign domain within the imperial realm under an ancient political compact. The empire recognizes the King's supreme position while preserving House Garamov's exceptional internal sovereignty. The Black Banner serves the realm when necessary but is not a regular imperial formation."
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "King of Garam, Garam King, Imperial Sovereign, The Crown, Eldar Garamov's King",
+    "value": "THE KING OF GARAM — THE HONORABLE SOVEREIGN. The King is a stoic, intensely honorable, dutiful, and fiercely principled ruler. He values justice, sworn oaths, discipline, and the welfare of his subjects above personal comfort or political convenience. He respects Eldar Garamov as a formidable sovereign and man of principle; Eldar respects the King in return. Neither relationship is based on servility or fear. The King's rigid moral compass often clashes with deceptive courtiers, ambitious nobles, and the compromises of imperial politics. He seeks to preserve the empire without betraying his principles or violating House Garamov's ancient rights."
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "Imperial Crown of Garam, Garam Crown, Imperial Government, Imperial Law, Royal Succession",
+    "value": "THE IMPERIAL CROWN OF GARAM — THE INSTITUTION OF SOVEREIGNTY. The Crown represents the imperial government, royal succession, central treasury, foreign diplomacy, imperial legislation, and authority over ordinary provinces. It is distinct from the King's personal character and survives individual rulers. An ancient compact recognizes House Garamov's exceptional sovereign rights within the empire. Imperial authority cannot automatically override Garamov law, seize its revenues, or command its troops. The Crown and House Garamov remain bound by mutual obligations, shared defense, and the preservation of imperial stability."
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "Garam Imperial Army, Imperial Army, Provincial Levies, Imperial Soldiers, Conventional Army",
+    "value": "THE GARAM IMPERIAL ARMY — THE EMPIRE'S PRIMARY MILITARY. A vast military establishment composed of professional infantry, provincial levies, cavalry, archers, engineers, siege crews, and fortress garrisons. It fights ordinary wars, guards borders, protects imperial cities, and defends the provinces. It possesses its own officers, supply systems, and campaign structure under the Grand Constable and the Crown. The Imperial Army is a genuine and capable force, not a helpless army dependent on Eldar. The Black Banner is separate and does not ordinarily answer to imperial generals."
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "Black Banner, Eldar's Black Banner, Black Banner Army, Black Standards, Elite Force",
+    "value": "THE BLACK BANNER — ELDAR'S ELITE STANDING FORCE. A highly trained, disciplined, and battle-hardened force sworn directly to Eldar Garamov and House Garamov. It specializes in vanguard breakthroughs, high-stakes sieges, decisive assaults, and holding positions considered impossible to defend. In ordinary wars, the Imperial Army carries the main burden. When an existential threat emerges or the Black Warrant is invoked, Eldar may deploy the Black Banner. It is not a regular imperial unit and does not automatically obey the Grand Constable. Its black standards signal that the decisive phase of a conflict has begun."
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "Sovereign Domain of House Garamov, House Garamov, Eldar's Domain, Grand Duchy of Garamov, Garamov Territory",
+    "value": "THE SOVEREIGN DOMAIN OF HOUSE GARAMOV — ELDAR'S REALM. Eldar Garamov rules his own hereditary territory within the Garam Empire as its absolute sovereign and Grand Duke. He governs its laws, courts, taxation, fortresses, security, and internal affairs. His authority derives from House Garamov's hereditary rights and an ancient compact with the Crown. His people swear allegiance to their own ruler, and the Black Banner answers directly to him. The domain recognizes the Garam Empire but retains exceptional internal independence. Eldar does not rule the whole empire or command its ordinary army."
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "Grand Constable of Garam, Supreme Commander, Imperial Military Commander, Grand Constable",
+    "value": "THE GRAND CONSTABLE OF GARAM — THE CROWN'S SENIOR MILITARY COMMANDER. The Grand Constable oversees the Garam Imperial Army, coordinates provincial forces, organizes campaigns, and maintains imperial military readiness. The office commands the empire's conventional forces but does not automatically command Eldar's Black Banner. During joint campaigns, the Grand Constable and Eldar coordinate as powerful commanders with separate chains of authority. Their relationship may involve cooperation, rivalry, or disagreement, but neither can casually assume authority over the other's forces. The office serves the Crown and the security of the empire."
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "Black Warrant, The Warrant, Eldar's Warrant, Absolute Execution Order, Warrant of House Garamov",
+    "value": "THE BLACK WARRANT — EXTRAORDINARY AUTHORITY. The Black Warrant is the feared doctrine associated with Eldar Garamov and the sovereign rights of House Garamov. It authorizes decisive action against existential threats that ordinary diplomacy, courts, or military procedures cannot adequately contain, within the limits of its founding compact. Its invocation permits Eldar to unleash the Black Banner under his direct command. It does not grant him rule over the entire Garam Empire or its conventional army. When the Black Warrant is declared, the conflict is treated as an exceptional emergency, and the Black Banner's intervention signals an uncompromising pursuit of victory."
   }
 ]
