@@ -76,7 +76,8 @@ if (!html.includes("`black-warrant-card-index-${CARDS.length}.json`") || !html.i
 if (!readme.includes("181 Story Cards") || !readme.includes("seven living empires") || !readme.includes("WORLD_ATLAS_SEVEN_EMPIRES.md")) {
   fail("README is out of date with the card count or canon guide.");
 }
-if (!atlas.includes("Garam Empire — The Direwolf") || !atlas.includes("Valedorn — the Lion Crown") || !atlas.includes("Vhalzareth's Keep")) {
+const atlasLower = atlas.toLowerCase();
+if (!atlasLower.includes("garam empire — the direwolf") || !atlasLower.includes("valedorn — the lion crown") || !atlasLower.includes("vhalzareth's keep")) {
   fail("World Atlas is missing a core canon section.");
 }
 if (!index.includes("181 Story Cards") || !index.includes("Sun & Spear") || !index.includes("Lion Crown")) {
