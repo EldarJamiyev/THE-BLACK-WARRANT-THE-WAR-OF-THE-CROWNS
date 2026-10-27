@@ -64,6 +64,8 @@
 
 ## The world in seven powers
 
+The setting is shaped by **seven living empires**, the Kingdom of Valedorn, independent Veyrmark, and a contested legacy of ancient history.
+
 Each empire has a distinctive strategic advantage—and a real constraint. None can solve every problem with force alone.
 
 | Realm | Heraldic identity | Strategic character | Limitation that matters |

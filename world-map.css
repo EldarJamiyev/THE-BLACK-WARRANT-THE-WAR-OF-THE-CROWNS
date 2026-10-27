@@ -29,7 +29,7 @@
 @media(max-width:900px){#worldmap .wm-intro{grid-template-columns:58px minmax(0,1fr)}#worldmap .wm-map-stats{grid-column:1/-1;border-left:0;border-top:1px solid #ffffff18;padding:12px 0 0;justify-content:flex-start}#worldmap .wm-map-toolbar{align-items:stretch}#worldmap .wm-search{max-width:none;flex-basis:100%}#worldmap .wm-map-actions{justify-content:flex-end;flex-wrap:wrap}#worldmap .wm-map-sidebar{grid-template-columns:1fr}}
 @media(max-width:600px){#worldmap .wm-intro{grid-template-columns:1fr;padding:17px}#worldmap .wm-intro-mark{width:48px;height:48px;font-size:27px}#worldmap .wm-map-shell{aspect-ratio:4/3;min-height:360px}#worldmap .wm-map-overlay{font-size:7px;letter-spacing:.08em}#worldmap .wm-map-overlay-bottom span:last-child{display:none}#worldmap .wm-map-actions button{padding:7px 9px}#worldmap .wm-map-actions #worldMapReset{font-size:10px}#worldmap .wm-map-footer{gap:8px}#worldmap .wm-map-sidebar{padding:13px}#worldmap.is-focus-mode{inset:5px;padding:13px}#worldmap.is-focus-mode .wm-workspace{grid-template-columns:1fr}#worldmap.is-focus-mode .wm-map-shell{height:65vh;min-height:380px}}
 /* THE GRAND ATLAS — cartographic hierarchy, readable pins and responsive field register */
-#worldmap .wm-map-shell{position:relative;overflow:hidden;background:#14272b;touch-action:pan-y;cursor:grab;aspect-ratio:16/9;min-height:0;max-height:none}
+#worldmap .wm-map-shell{position:relative;overflow:hidden;background:#14272b;touch-action:none;cursor:grab;aspect-ratio:16/9;min-height:0;max-height:none}
 #worldmap .wm-map-shell.is-dragging{cursor:grabbing}
 #worldmap #worldMapSvg{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none;object-fit:contain}
 #worldmap #worldMapSvg text{font-family:var(--sans)}
