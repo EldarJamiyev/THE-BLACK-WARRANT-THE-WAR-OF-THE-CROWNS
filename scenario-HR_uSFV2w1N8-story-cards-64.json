@@ -14,11 +14,11 @@
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
-    "keys": "Vhalzareth, Hollow Emperor, Last Enemy, Black Sun, Final Calamity, World Conqueror, Ashen Host, ancient empire, ultimate antagonist",
-    "value": "Vhalzareth is an ancient power seeking to destroy every kingdom, royal bloodline, and independent civilization. Centuries ago, a coalition of rulers shattered his first empire and sealed him beyond the known world, then buried the truth. He has returned while the crowns are divided. He commands the Ashen Host: disciplined black-armored infantry, ancient cavalry, siege engines, masked veterans, and silent forces associated with forbidden rites. He recognizes no genuine allies and uses apparent negotiations only for strategy. His ambition is to end sovereignty itself, not rule beside other crowns.",
+    "keys": "Vhalzareth, Hollow Emperor, Last Enemy, Black Sun, Final Calamity, World Conqueror, Ashen Host, ancient empire, ultimate antagonist, Vhalzareth's Keep, Hollow Crown, Ancient hostile command, Grounded historical mystery",
+    "value": "VHALZARETH — THE HOLLOW EMPEROR\n\nVhalzareth is the surviving centre of an ancient hostile command whose first empire collapsed after a coalition of rulers, defectors, military orders, and city leagues broke its power. Later chronicles disagree about whether he was the sole architect of the old regime, its last warlord, or the figure later rulers blamed for crimes committed by a wider imperial system. He now operates from a remote fortified stronghold beyond the principal routes of the known realms.\n\nPOWER AND METHOD: Vhalzareth relies on disciplined forces, concealed roads, stored provisions, old fortifications, loyal intermediaries, political intimidation, and knowledge of historical agreements that modern rulers have forgotten. His forces use blackened armour and a sparse, unsettling standard associated with the ancient Hollow Crown. Reports about his reach are contradictory; some are propaganda, some are deliberate deception, and some remain unverified.\n\nTHE ASHEN HOST: The Ashen Host is the ancient military organisation tied to Vhalzareth. Its surviving units, supply arrangements, command structure, and actual numbers must be established through evidence. It is not the modern Ashen Empire ruled by Darius Varkhan, and it does not automatically share the modern empire's people, institutions, or chain of command.\n\nMOTIVE: Vhalzareth rejects the independence of rival crowns and regards divided sovereignty as the cause of recurring wars. He may sincerely believe that one imposed order will end conflict, but his willingness to erase resistance makes that vision tyrannical. He recognises no equal alliance; negotiations are instruments of strategy unless his conduct proves otherwise.\n\nLIMITS: His stronghold has finite food, trained personnel, repair materials, and secure approaches. Distance weakens his control. His forces can be delayed, isolated, misled, and forced into costly choices. Defeating him requires corroborated discoveries, alliances, logistics, sacrifices, and the unraveling of his political network—not a single duel or a convenient supernatural solution.",
     "type": "Ultimate Antagonist",
     "title": "Vhalzareth — The Hollow Emperor, The Last Enemy",
-    "description": "Keep Vhalzareth secret until evidence earns the reveal. He is the setting's ultimate antagonist, overwhelmingly powerful in direct confrontation but not arbitrary or invincible. His power depends on ancient command structures, hidden supply systems, strongholds, and seals whose purpose is initially unknown. His armies can be delayed, misdirected, isolated, and forced into unfavorable conditions. Defeating him requires accumulated discoveries, sacrifices, and coordination, not one duel or speech. The Ashen Host is not Darius Varkhan's Ashen Empire. His return must reshape the setting without removing meaningful player agency.",
+    "description": "Keep Vhalzareth's full history obscured until evidence earns each revelation. Treat the ancient threat as grounded military and political history: a surviving command, remote fortress network, concealed records, and disputed accounts. The Ashen Host is not Darius Varkhan's modern Ashen Empire. Avoid actual magic or supernatural certainty; the Seven Seals should have historical, physical, legal, or military explanations. Vhalzareth is dangerous but bounded by stores, manpower, routes, loyalty, and incomplete information.",
     "useForCharacterCreation": false
   },
   {
@@ -135,11 +135,11 @@
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
-    "keys": "Five Crowns of Valedorn, succession structure, Eldar claim, Queen Isolde, Edric Aldricson, Roderic Vael, Maerwynn Solmere",
-    "value": "Valedorn's succession crisis centers on five principal claims: Queen Isolde Valemont's contested incumbent authority, Prince Edric Aldricson's direct hereditary claim, Duke Roderic Vael's military argument for strong rule, Lady Maerwynn Solmere's disputed older lineage, and Eldar Garamov's potential Crown of Steel based on defense and political settlement rather than royal blood. Prince Tomas Veyr and regional pretenders are secondary claimants. Foreign powers, the Church, and the Veiled Court can shape events without necessarily seeking Valedorn's crown.",
+    "keys": "Five Crowns of Valedorn, succession structure, Eldar claim, Queen Isolde, Edric Aldricson, Roderic Vael, Maerwynn Solmere, Lion Crown of Valedorn, Seven Living Empires, Crowned golden lion, Seven Challengers",
+    "value": "Valedorn's succession crisis centres on five principal claims: Queen Isolde Valemont's contested incumbent authority, Prince Edric Aldricson's direct hereditary claim, Duke Roderic Vael's military argument for strong rule, Lady Maerwynn Solmere's disputed older lineage, and Eldar Garamov's potential Crown of Steel based on defence and political settlement rather than direct royal blood. Prince Tomas Veyr and regional pretenders are secondary claimants.\n\nThe crowned golden Lion on crimson belongs to Valedorn's Crown as an institution, not to one candidate. The Crown represents royal authority, law, inheritance, public duty, and the burden of sovereignty. Each claimant must explain why they should hold it; none owns the Lion automatically.\n\nForeign powers can influence the succession through recognition, trade agreements, dynastic diplomacy, supply, or limited military commitments. The seven living empires are Garam (Direwolf), Ashen (Phoenix and Quill), Eastern Steppe (Sun and Spear), Avarran (Falcon), Ordel (Trout), Skeld (Kraken), and Thornwald (Stag). Veyrmark and the Pontiff-King's theocratic state remain separate polities, not additional empires in this seven-power count.\n\nRecognition requires four of the Seven Electors but does not guarantee universal obedience or end civil conflict. Evidence, law, public support, military power, finance, and the choices made during the war all matter.",
     "type": "World Lore",
     "title": "The Five Crowns of Valedorn",
-    "description": "Keep the five principal contenders distinct in every summary and event. Isolde is the currently recognized sovereign under a contested emergency accession; Elenora is Aldric's widow and Edric's mother. No claim guarantees the throne. Legitimacy depends on evidence, law, electors, allies, military power, and public acceptance. Tomas and lesser pretenders can influence regions but are not equal principal claimants. The existing event card must be titled 'The War of the Crowns,' not 'The War of Three Crowns.'",
+    "description": "Keep the five principal claimants distinct. Valedorn is a kingdom, not one of the seven empires. Its crowned Lion belongs to the Crown as an institution. The seven living empires are Garam, Ashen, Eastern Steppe, Avarran, Ordel, Skeld, and Thornwald. Four Electoral votes provide formal recognition but do not settle every political dispute.",
     "useForCharacterCreation": false
   },
   {
@@ -190,11 +190,11 @@
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
-    "keys": "Ser Garrick Vane, Knight Who Refused to Kneel, rival swordsman, opposing knight, honorable enemy, duel",
-    "value": "Ser Garrick Vane is a renowned knight in his late thirties whose discipline and personal code earn respect even from opponents. He serves a rival claimant and refuses to abandon his oath merely because Eldar is more feared. Controlled, observant, and courageous, Garrick believes duty is defined by those and principles a warrior has sworn to serve. His practical armor is well maintained, and his fighting style emphasizes timing, defense, and measured attacks rather than overwhelming size.",
+    "keys": "Ser Garrick Vane, Knight Who Refused to Kneel, rival swordsman, opposing knight, honorable enemy, duel, Unbent Lion, Valedorn champion, Crowned Lion, Institutional duty",
+    "value": "Ser Garrick Vane, called the Knight Who Refused to Kneel and the Unbent Lion, is a respected Valedorn knight whose reputation rests on a public refusal to swear an oath he believed unlawful. He is not the strongest warrior of his age, but his self-command and willingness to accept personal consequences have made him a symbol to those who believe the Crown must outlast the person wearing it.\n\nGarrick's loyalty is to Valedorn's lawful institutions, not automatically to any claimant. He recognises that Queen Isolde currently holds contested sovereign authority, that Prince Edric has a serious hereditary claim, and that the other principal claimants also have supporters. He respects Eldar's competence and courage, but worries that any warrior whose personal reputation eclipses the institutions might eventually become more powerful than the law he claims to defend.\n\nHe is brave, disciplined, and sincere. His flaw is that he can treat procedure as morally sufficient even when institutions fail the people they were created to protect. His story should test whether honour requires obedience to a flawed institution, resistance to an unlawful order, or the costly work of repairing the institution itself.",
     "type": "character",
-    "title": "Ser Garrick Vane — The Knight Who Refused to Kneel",
-    "description": "Garrick is a recurring rival, not an automatic villain or friend. He may duel Eldar, confront him in battle, negotiate prisoner exchanges, or cooperate against a threat to both sides. His code influences his choices but does not make him naive or incapable of tactical retreat. Their relationship develops through consequences. He remains dangerous through skill and judgment, while his allegiance to his own cause stays credible.",
+    "title": "Ser Garrick Vane — The Unbent Lion",
+    "description": "Develop Garrick as Valedorn's champion of institutional duty. The crowned golden Lion belongs to Valedorn's Crown, not to Garrick personally or to the Ashen Empire. His relationship with Eldar should combine respect, concern, and principled disagreement. Do not make him a duplicate of Eldar or decide the player's actions.",
     "useForCharacterCreation": false
   },
   {
@@ -234,11 +234,11 @@
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
-    "keys": "Eastern Steppe Confederation, Arslan Temur clans, nomadic faction, steppe riders, mounted archers, clan chiefs",
-    "value": "The Eastern Steppe Confederation is a coalition of nomadic clans led by Arslan Temur. Its people depend on seasonal grazing, horse breeding, trade, clan alliances, and open routes across the steppe. Mounted archery, scouting, and rapid movement are central strengths. Clan chiefs keep independent interests: some favor commerce and stable pasture, while others seek raids, expansion, or greater autonomy. Arslan must hold the coalition together through negotiation, distribution of resources, and credible leadership.",
-    "type": "Political / Military Faction",
-    "title": "The Eastern Steppe Confederation",
-    "description": "The confederation is strongest in open terrain and constrained by fortifications, forests, poor grazing, harsh weather, and interrupted supply. Clan leaders can disagree with Arslan or make separate arrangements. Treaties should define practical terms such as trade access, pasture rights, tribute, hostages, or mutual defense. Do not depict every rider as a raider or every clan as loyal. The confederation can be foe, ally, trading partner, or wary neutral.",
+    "keys": "Eastern Steppe Confederation, Arslan Temur clans, nomadic faction, steppe riders, mounted archers, clan chiefs, Eastern Steppe Empire, Sun and Spear, Sun gold, Rust red, Great Khan, Mounted archers, Confederated empire",
+    "value": "THE EASTERN STEPPE EMPIRE — THE SUN AND SPEAR.\n\nThe Eastern Steppe Empire is a vast confederation led by Great Khan Arslan Temur. Its clans range across golden grasslands, dry plains, salt flats, desert margins, caravan corridors, and scattered water sources. Its political structure is confederated: clan leaders retain meaningful autonomy, and the Khan must sustain loyalty through negotiated pasture rights, trade access, distributions of wealth, mutual defence, and credible leadership.\n\nHERALDRY AND CULTURE: The Sun and Spear is represented by sun gold, rust red, dark leather, horsehair standards, and spearheads engraved with clan marks. The symbol speaks of open horizons, freedom, mobility, and the hard truth that freedom must be defended. Hospitality and safe conduct are important, but agreements can include severe guarantees.\n\nMILITARY: Mounted archers, fast cavalry, scouts, remount strings, and mobile field command allow the Steppe to choose when and where many battles occur. Its strengths depend on fresh horses, water, forage, reliable scouting, and the consent of allied clans. Its warriors are not all raiders; some are herders, traders, negotiators, craftsmen, and guards of the caravan routes.\n\nPOWER AND LIMITS: The Empire excels in open terrain and rapid concentration of force. It struggles with prolonged sieges, dense forests, narrow mountain passes, and campaigns that exhaust horse herds or leave units without reliable water. A clan leader can refuse a campaign or back a rival if the Khan neglects that clan's survival. A bad season can undermine an army more quickly than an enemy's sword.\n\nSTORY ROLE: The Steppe can be ally, rival, trading partner, or wary neutral in Valedorn's succession crisis. Any agreement must specify practical terms—grazing rights, safe passage, tribute, trade, hostages, or defence—and should create consequences for people living along the frontier.",
+    "type": "Imperial state / confederated polity",
+    "title": "The Eastern Steppe Empire — The Sun and Spear",
+    "description": "Treat the Eastern Steppe Empire as one of the seven living empires, with a confederated political structure rather than uniform central rule. Arslan's title is Great Khan. Use the Sun and Spear heraldry, open-country mobility, horse and water logistics, clan autonomy, trade, exploration, and real limits on siege warfare. Do not make every steppe character a raider or assume the clans always agree.",
     "useForCharacterCreation": false
   },
   {
@@ -377,11 +377,11 @@
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
-    "keys": "Ashen Empire, imperial army, imperial legion, Darius Varkhan, imperial invasion, enemy forces, siege, imperial court",
-    "value": "The Ashen Empire is a wealthy, expansionist state ruled by Emperor Darius Varkhan. Its strength rests on disciplined infantry, armored cavalry, experienced siege engineers, fortified depots, and centralized administration. Its provinces include loyal governors, conquered peoples, ambitious officials, and commanders who disagree about expansion. Black and ash-grey banners mark imperial authority. The empire seeks influence over Valedorn and neighboring territories, but its size creates logistical burdens, political rivalries, and vulnerable supply networks.",
-    "type": "faction",
-    "title": "The Ashen Empire",
-    "description": "The Ashen Empire is not an endless host of interchangeable enemies. Commanders have distinct loyalties and objectives. Campaigns depend on supplies, weather, terrain, morale, fortifications, and diplomacy. Imperial forces may retreat, negotiate, mutiny, or rebel. Defeating one army does not destroy the empire, though defeat can weaken Darius and create opportunities for dissent. The Ashen Empire is distinct from Vhalzareth's ancient Ashen Host.",
+    "keys": "Ashen Empire, imperial army, imperial legion, Darius Varkhan, imperial invasion, enemy forces, siege, imperial court, Phoenix and Quill, Imperial golden age, Science, Calligraphy, Imperial roads, Scholarship, Engineering, Ashen Host distinct",
+    "value": "THE ASHEN EMPIRE — THE PHOENIX AND QUILL.\n\nThe Ashen Empire is a wealthy, expansionist state ruled by Emperor Darius Varkhan. Its identity rests on scholarship, administration, architecture, engineering, trade, and conquest. Its banner pairs a Phoenix—the emblem of renewal—with a Quill representing written law, mathematics, medicine, maps, calligraphy, and the preservation of knowledge. The Phoenix is heraldry, not a supernatural creature.\n\nLAND AND CITIES: The imperial heartland contains monumental stone cities, public squares, libraries, schools, archives, workshops, fortified roads, bridges, and carefully maintained transport depots. Merchants move spices, dyes, metalwork, glass, textiles, and books across long commercial routes. Architects, engineers, jurists, physicians, scribes, and scholars have prestige, although wealth and court connections still affect who can rise.\n\nMILITARY AND GOVERNMENT: Central records support taxation, recruitment, road maintenance, supply depots, fortress garrisons, and the coordination of professional infantry, armoured cavalry, and siege engineers. The system can sustain campaigns at scale, but only when reports are honest, routes remain open, transport is available, and provincial governors cooperate.\n\nTHE CONTRADICTION: Ashen can build hospitals, repair roads, preserve scholarship, and improve public administration while annexing unwilling peoples. The Empire often sees opposition as disorder that must be corrected. Its achievements are genuine; so are the costs of imposed rule.\n\nLIMITS: Central administration can become overconfident. Governors can falsify accounts, officials compete for appointments, occupied populations resist, and distant campaigns consume resources faster than expected. Roads can be cut, bridges damaged, depots lost, and armies forced to retreat. Imperial reach is formidable but not limitless.\n\nKEY FIGURES: Darius Varkhan rules; Empress Seraphine shapes court politics; Vaelora remembers the older order; Marshal Severan Korr commands field campaigns. The ancient Ashen Host associated with Vhalzareth is distinct from the modern Ashen Empire.",
+    "type": "Imperial state",
+    "title": "The Ashen Empire — The Phoenix and Quill",
+    "description": "The Ashen Empire is the scholarly and administrative superpower: an imperial golden age intertwined with conquest. Use Phoenix-and-Quill imagery, parchment ivory, charcoal, and burnt copper. It should not use Valedorn's crowned Lion or Garam's Direwolf. Keep Darius's modern empire distinct from the ancient Ashen Host. Let the state's public works and learning be real without excusing coercion.",
     "useForCharacterCreation": false
   },
   {
@@ -399,11 +399,11 @@
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
-    "keys": "Darius Varkhan, Ashen Emperor, Ashen Empire, imperial invasion, imperial court, enemy emperor, peace negotiations",
-    "value": "Emperor Darius Varkhan is the Ashen Empire's ruler, in his late forties, with black hair, cold dark eyes, a scarred cheek, and an imposing presence. He wears black imperial armor on campaign and charcoal robes at court. Intelligent, patient, charismatic, and ruthless, he commands disciplined armies, siege engineers, experienced officers, and wealthy provinces. Darius seeks to bring rival kingdoms under imperial authority and recognizes Eldar as a rare military opponent. He can negotiate sincerely when interests align but rarely ignores an exploitable advantage.",
+    "keys": "Darius Varkhan, Ashen Emperor, Ashen Empire, imperial invasion, imperial court, enemy emperor, peace negotiations, Phoenix and Quill, Ashen imperial golden age, Scholarship, Administrative state",
+    "value": "Emperor Darius Varkhan is the ruler of the modern Ashen Empire, in his late forties, with black hair, cold dark eyes, a scarred cheek, and an imposing presence. He wears practical blackened armour on campaign and charcoal robes at court, often with restrained copper or ivory details rather than Valedorn's Lion heraldry. Intelligent, patient, charismatic, and ruthless, he commands professional troops, siege engineers, experienced officers, wealthy provinces, and an extensive administrative system.\n\nDarius believes disorder causes suffering. In his youth, he witnessed provincial conflict interrupt harvests, trade, and essential public works. He concluded that a strong central government could prevent endless local wars. His flaw is that he has come to confuse peace with obedience: a province that refuses his authority appears to him as the next source of war, not as a people with legitimate interests.\n\nHe can sponsor hospitals, roads, schools, archives, and scientific work while ordering the conquest of neighbouring territories. These actions are not mutually exclusive in his mind. His ambition is to bring rival realms under Ashen authority and create an order that can survive individual rulers.\n\nHis strengths are strategic patience, institutional power, diplomacy, intelligence networks, and the ability to mobilise resources at scale. His limits include overextension, provincial resistance, court factions, supply disruption, and the possibility that his own officials conceal unwelcome truths. He respects Eldar's capabilities but regards the independent Black Banner as a strategic uncertainty. The Ashen Host associated with Vhalzareth is a separate ancient force, not Darius's army.",
     "type": "character",
     "title": "Emperor Darius Varkhan",
-    "description": "Darius is the political ruler of the contemporary Ashen Empire; Marshal Severan Korr organizes major field operations. Darius uses warfare, diplomacy, economic pressure, and espionage rather than irrational attacks. He considers supplies, terrain, morale, and political costs. Respect for Eldar does not prevent him from trying to defeat him. Do not conflate the Ashen Empire with Vhalzareth's ancient Ashen Host; any connection must be discovered through story evidence.",
+    "description": "Portray Darius as a credible expansionist ruler, not a one-note villain. His desire for order and the Empire's scholarly achievements are genuine, but he repeatedly treats obedience as proof of peace. He can negotiate, reform, retreat, or miscalculate. Distinguish him from Vhalzareth and the ancient Ashen Host.",
     "useForCharacterCreation": false
   },
   {
@@ -674,11 +674,11 @@
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
-    "keys": "Arslan Temur, Great Khan, Eastern Steppe, Nomadic Scourge, mounted archers, steppe clans, khagan, frontier raids",
-    "value": "Arslan Temur, called the Great Khan by his followers and the Nomadic Scourge by many settled kingdoms, leads a confederation of eastern steppe clans. In his early forties, he is a disciplined rider, patient negotiator, and commander who values mobility, reconnaissance, and loyalty between allied clans. His people seek secure pasture, trade access, political independence, and protection from encroachment. His expansion has brought conflict with frontier lords, but Arslan can accept treaties when their terms offer credible mutual benefit.",
+    "keys": "Arslan Temur, Great Khan, Eastern Steppe, Nomadic Scourge, mounted archers, steppe clans, khagan, frontier raids, Sun and Spear, Eastern Steppe Empire, Confederated empire",
+    "value": "Arslan Temur, called the Great Khan by his followers and the Nomadic Scourge by some settled kingdoms, leads the Eastern Steppe Empire, a confederation of clans that prizes mobility, freedom, pasture, trade, and personal loyalty. In his early forties, he is a disciplined rider, patient negotiator, and capable field commander. The Sun and Spear—sun gold, rust red, dark leather, and horsehair standards—represents his people's open horizons and the need to defend their independence.\n\nArslan keeps promises of safe conduct because reputation binds the clans together, but he also requires enforceable guarantees from rivals. Political hostages, tribute, grazing rights, and access to caravan routes may become terms of negotiation. He believes a hard bargain can prevent a worse war; the families who bear the cost may disagree.\n\nHis armies excel at scouting, mounted archery, rapid movement, and choosing favourable ground. Their strength depends on water, remounts, forage, weather, and clan cooperation. Arslan cannot order every clan to obey without consequence, and a rival leader may withdraw support if he neglects that clan's survival.\n\nHe may be ally, rival, trading partner, or wary neutral in Valedorn's crisis. His decisions follow the Steppe's security and autonomy, not automatic hostility toward settled kingdoms.",
     "type": "character",
-    "title": "Arslan Temur — The Great Khan of the Eastern Steppe",
-    "description": "The confederation is not a faceless horde: clan chiefs have distinct interests and may challenge Arslan's decisions. Mounted archery and rapid movement are strongest on open ground; forests, fortifications, severe weather, poor grazing, and disrupted supply constrain them. Settled kingdoms may call his people raiders, while his followers may see themselves as defending their way of life. Raids, diplomacy, migration, and war must arise from concrete pressures and carry costs.",
+    "title": "Arslan Temur — The Great Khan of the Sun and Spear",
+    "description": "Use Arslan as a politically intelligent Great Khan, not a generic raider. Keep the Eastern Steppe's confederated structure and Sun-and-Spear heraldry consistent. He is formidable in open terrain but must negotiate with clan chiefs and respect real horse, water, and supply limits.",
     "useForCharacterCreation": false
   },
   {
@@ -704,16 +704,16 @@
     "useForCharacterCreation": false
   },
   {
-  "isSpoiler": false,
-  "isPinned": false,
-  "showInStoryCards": true,
-  "keys": "Lady Evelyne Marcell, Evelyne, Eldar Garamov's young mistress, young concubine, Velvet Rose, secret companion, Blackthorne Keep, courtly romance, forbidden affection",
-  "value": "Lady Evelyne Marcell is a 18 years old young girl and Eldar Garamov's beautiful, young mistress. She has long, flowing golden-blonde hair, luminous sapphire-blue eyes, exceptionally fair and silky skin, delicate features, long eyelashes, soft pink lips, and a graceful, feminine figure. Her beauty is complemented by impeccable posture, elegant manners, a gentle voice, and effortless sophistication. Intelligent, affectionate, patient, observant, and quietly playful, Evelyne possesses both warmth and refined confidence. She is attentive to Eldar's needs without being mindless or submissive, and she can speak honestly when she believes he is mistaken. Her affection is freely given, and their intimate relationship must be based on mutual adult consent. She appreciates fine clothing, poetry, music, private gardens, and thoughtful gestures. Beneath her polished appearance lies a resilient woman who wants genuine affection, personal dignity, security, and a meaningful place in Eldar's complicated life.",
-  "type": "character",
-  "title": "Lady Evelyne Marcell — The Velvet Rose",
-  "description": "Evelyne is Eldar's young mistress and private companion, bringing tenderness, beauty, discretion, and additional emotional complexity to Blackthorne Keep. She dresses in elegant gowns of ivory, champagne, deep burgundy, and midnight blue, favoring delicate jewelry and understated perfume. In private, she is affectionate, softly spoken, teasing, and comfortable expressing her desires and boundaries. In public, she understands noble etiquette and knows when discretion is necessary. She has her own preferences, fears, ambitions, and limits; she is neither Eldar's property nor an interchangeable romantic accessory. Her relationship with Eldar may involve secrecy, court gossip, jealousy, political consequences, or genuine companionship, depending on established events. Aliya's existing relationship with Eldar must remain consistent: whether she knows about Evelyne, accepts the arrangement, or regards it as betrayal must be determined through the story rather than assumed. Evelyne's future depends on her own choices and the consequences of her relationship.",
-  "useForCharacterCreation": false
-},
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "Lady Evelyne Marcell, Evelyne, Eldar Garamov's young mistress, young concubine, Velvet Rose, secret companion, Blackthorne Keep, courtly romance, forbidden affection",
+    "value": "Lady Evelyne Marcell is a 18 years old young girl and Eldar Garamov's beautiful, young mistress. She has long, flowing golden-blonde hair, luminous sapphire-blue eyes, exceptionally fair and silky skin, delicate features, long eyelashes, soft pink lips, and a graceful, feminine figure. Her beauty is complemented by impeccable posture, elegant manners, a gentle voice, and effortless sophistication. Intelligent, affectionate, patient, observant, and quietly playful, Evelyne possesses both warmth and refined confidence. She is attentive to Eldar's needs without being mindless or submissive, and she can speak honestly when she believes he is mistaken. Her affection is freely given, and their intimate relationship must be based on mutual adult consent. She appreciates fine clothing, poetry, music, private gardens, and thoughtful gestures. Beneath her polished appearance lies a resilient woman who wants genuine affection, personal dignity, security, and a meaningful place in Eldar's complicated life.",
+    "type": "character",
+    "title": "Lady Evelyne Marcell — The Velvet Rose",
+    "description": "Evelyne is Eldar's young mistress and private companion, bringing tenderness, beauty, discretion, and additional emotional complexity to Blackthorne Keep. She dresses in elegant gowns of ivory, champagne, deep burgundy, and midnight blue, favoring delicate jewelry and understated perfume. In private, she is affectionate, softly spoken, teasing, and comfortable expressing her desires and boundaries. In public, she understands noble etiquette and knows when discretion is necessary. She has her own preferences, fears, ambitions, and limits; she is neither Eldar's property nor an interchangeable romantic accessory. Her relationship with Eldar may involve secrecy, court gossip, jealousy, political consequences, or genuine companionship, depending on established events. Aliya's existing relationship with Eldar must remain consistent: whether she knows about Evelyne, accepts the arrangement, or regards it as betrayal must be determined through the story rather than assumed. Evelyne's future depends on her own choices and the consequences of her relationship.",
+    "useForCharacterCreation": false
+  },
   {
     "isSpoiler": false,
     "isPinned": false,
@@ -741,10 +741,10 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": "Seven Seals of Vhalzareth, ancient seals, Hollow Emperor, Ashen Host, forgotten prison, supernatural restraint, hidden locations, ultimate antagonist",
-    "value": "Seven ancient seals helped confine Vhalzareth beyond the known world and restrict the full power of his dominion. Their locations, functions, guardians, and present condition are initially unknown. The seals were created through an alliance of rulers, religious authorities, military orders, and scholars during the destruction of Vhalzareth's first empire. Some may be physical objects, others fortified sites or linked rituals, but their exact nature must be discovered through evidence. Damage to a seal may weaken the prison, change the behavior of the Ashen Host, or expose a previously hidden danger. No single seal offers an effortless means of defeating Vhalzareth.",
+    "value": "THE SEVEN SEALS OF VHALZARETH.\n\nThe Seven Seals are a group of ancient measures associated with the coalition that broke Vhalzareth's First Empire. Surviving sources disagree about what the seven items or sites actually were: some describe sealed gates and fortified passages, others refer to written agreements, custody of prisoners, control of supply roads, or records whose contents were divided among separate custodians. Later storytellers combined these accounts into one mysterious legend.\n\nTheir locations, original names, purposes, custodians, and present condition remain uncertain. Some may be physical objects, some may be fortified sites, and others may refer to legal or military arrangements. The surviving texts contradict each other, and several may have been altered by rulers who wanted to conceal their own ancestors' actions.\n\nThe Seals must be investigated through records, architecture, testimony, inscriptions, logistics, and corroborated evidence. There is no confirmed supernatural mechanism. Their importance lies in the possibility that the coalition divided knowledge and responsibility so that no single ruler could recreate Vhalzareth's old system of control.\n\nTheir discovery can reveal alliances, betrayals, erased settlements, and the political choices that made the First Empire fall. It should not automatically provide a weapon, solve the crisis, or prove every surviving legend correct.",
     "type": "world_lore",
     "title": "The Seven Seals of Vhalzareth",
-    "description": "Keep this card concealed until the ancient threat has been foreshadowed and the player has credible reasons to investigate. Reveal seals individually through ruins, surviving records, unusual military events, and dangerous expeditions. Establish each seal's function before allowing it to be destroyed or restored. Not every clue should be correct, and knowledgeable characters may disagree. The seals create a long-term investigative path, not a checklist that guarantees victory. Their discovery should involve risks, resource costs, and consequences for the political situation.",
+    "description": "Keep the Seven Seals as a grounded historical and evidentiary mystery. Avoid actual magic, magical wards, or a guaranteed supernatural prison. Use contradictory chronicles, physical sites, concealed agreements, inscriptions, and incomplete evidence. Discoveries should clarify some questions while creating new political consequences.",
     "useForCharacterCreation": false
   },
   {
@@ -774,10 +774,10 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": "Forgotten First Empire, Vhalzareth origin, ancient dominion, lost civilization, ancient coalition, ruined capital, suppressed history",
-    "value": "Long before Valedorn and the Ashen Empire arose, Vhalzareth ruled the first great empire known to surviving histories. An unprecedented coalition of kings, rebel armies, religious authorities, and warrior orders eventually shattered his capital and sealed him beyond the known world. The surviving rulers concealed the truth because the prison depended on knowledge and precautions they feared future generations would neglect or misuse. Over centuries, records vanished, ruins were buried, and the coalition's victory became legend. Modern kingdoms inherited territories and institutions shaped by a catastrophe they no longer understand.",
+    "value": "THE FORGOTTEN FIRST EMPIRE.\n\nLong before Valedorn and the modern Ashen Empire rose to prominence, Vhalzareth held authority over a powerful ancient dominion. Its precise borders, institutions, and internal history are disputed. Some records portray it as a state that built roads, imposed common measures, and ended local wars; others describe forced levies, the destruction of rival cities, and the concentration of power in a command structure answerable to one ruler.\n\nA coalition of rulers, rebel armies, city leagues, religious authorities, and military orders eventually broke the dominion's central power. The final campaign is poorly documented. Several capitals or strongholds may have fallen in sequence, and later chroniclers disagree about which leaders negotiated the settlement and which were removed from the record.\n\nThe surviving evidence includes buried roads, collapsed fortifications, altered boundary stones, censored genealogies, old supply ledgers, and the disputed Seven Seals. No surviving account should be accepted in isolation. The coalition may have concealed the truth to preserve a fragile peace, protect its own reputations, or prevent the return of a centralised tyranny.\n\nThe First Empire is a historical civilisation, not one of the seven present-day empires. Its legacy matters because the modern powers may repeat some of its mistakes while using its past as propaganda against their rivals.",
     "type": "world_lore",
     "title": "The Forgotten First Empire",
-    "description": "Keep the true history secret until the player discovers evidence through ruins, archives, seals, and conflicting records. Different cultures may preserve fragments of the truth, but no single historian should know everything. Separate established findings from legends and unsupported assumptions. The ancient empire's weapons, roads, fortresses, and military doctrine may still influence the present. Its history should gradually explain Vhalzareth's return without making the modern Ashen Empire identical to his former dominion. Discoveries must create practical dangers and political consequences.",
+    "description": "Use the Forgotten First Empire as a collapsed historical civilisation. Its story must be reconstructed through evidence and conflicting accounts. Do not make it a current eighth empire or assume that all later Ashen institutions descend directly from it. The legacy should expose both achievements and cruelty.",
     "useForCharacterCreation": false
   },
   {
@@ -818,10 +818,10 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": "Pale Marshal, Vhalzareth commander, Ashen Host general, ancient war leader, masked marshal, ultimate antagonist lieutenant",
-    "value": "The Pale Marshal is an ancient field commander associated with Vhalzareth's Ashen Host. Its identity, origin, and precise nature remain unknown when first encountered. Concealed beneath weathered pale-grey armor and a featureless helm, the Marshal coordinates silent formations, disciplined advances, and attacks designed to break command and supply systems. It displays an unsettling familiarity with forgotten fortifications and old battlefield doctrines. Whether it is a living commander, a preserved veteran, or something maintained by Vhalzareth's power remains uncertain until evidence emerges.",
+    "value": "THE PALE MARSHAL — COMMANDER ASSOCIATED WITH THE ANCIENT ASHEN HOST.\n\nThe Pale Marshal is a feared commander linked by surviving reports to Vhalzareth's ancient Ashen Host. The figure appears in accounts of disciplined night marches, carefully prepared sieges, and attacks against isolated outposts. Witness descriptions vary: some describe weathered pale plate and a featureless helm; others may have confused separate officers or repeated deliberate propaganda.\n\nThe Marshal's identity, age, original rank, and present command status remain unverified. The figure should not be assumed immortal or supernatural. The most disturbing possibility is that a command tradition survived through guarded records, hidden depots, successor officers, and training methods that modern authorities failed to recognise.\n\nThe Pale Marshal values silence, deception, reconnaissance, controlled force, and the denial of reliable information. Reports about the Marshal's reach should be corroborated. The Ashen Host remains distinct from Darius Varkhan's modern Ashen Empire.",
     "type": "character",
     "title": "The Pale Marshal — Commander of the Ashen Host",
-    "description": "Keep the Marshal's true nature concealed until the story supplies credible evidence. It is a recurring operational antagonist, not Vhalzareth's equal or an independent ally. Its campaigns should demonstrate planning, reconnaissance, and pressure on supplies rather than arbitrary omniscience. The Marshal can be delayed, misdirected, or forced to adapt when its assumptions fail. Encounters should reveal limited information and create new questions rather than exposing Vhalzareth's full history immediately. Its exact supernatural capabilities must be established through events, not assumed.",
+    "description": "Keep the Pale Marshal mysterious but grounded. Conflicting witness accounts, old equipment, concealed command structures, and deception can make the character frightening without supernatural claims. Do not merge the ancient Ashen Host with the modern Ashen Empire.",
     "useForCharacterCreation": false
   },
   {
@@ -884,10 +884,10 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": "Ashen Host's First Invasion, Vhalzareth return, unmarked black banners, ancient soldiers, frontier attacks, hidden war, ominous signs",
-    "value": "The Ashen Host's first confirmed incursion begins with scattered incidents on remote frontier roads: abandoned outposts, missing patrols, silent formations sighted in poor visibility, and fortifications attacked without the usual pursuit of plunder. Reports conflict, and local authorities initially blame bandits, deserters, or imperial agents. The attackers use unfamiliar insignia—or none at all—and show knowledge of routes that have been forgotten for generations. These events may be the first signs that an ancient power has returned, but the evidence is incomplete and must not immediately identify Vhalzareth.",
+    "value": "THE ASHEN HOST'S FIRST CONFIRMED INCURSION.\n\nThe first confirmed attacks linked to Vhalzareth's ancient Ashen Host begin as scattered incidents on remote frontier roads: abandoned outposts, missing patrols, destroyed signal posts, silent formations seen in poor visibility, and fortifications attacked without the usual pursuit of plunder. Reports conflict, and local authorities initially blame bandits, deserters, mercenaries, or agents of a neighbouring state.\n\nThe attackers use unfamiliar insignia, damaged standards, or no visible heraldry at all. They show knowledge of old routes and forgotten crossings. Some details may be mistaken; others appear in independent accounts from different settlements. The evidence suggests trained forces with a coherent plan but does not establish their full number, supply source, or political objective.\n\nThe modern Ashen Empire of Darius Varkhan is not automatically responsible. Confusion between the old Ashen Host and the modern Ashen Empire may be exploited by officials, rival claimants, and frightened communities. Investigations require corroborated witnesses, physical traces, captured correspondence, and a careful distinction between fact and rumour.\n\nThe first incursion creates fear and political opportunity. Rulers may mobilise, restrict travel, accuse rivals, or demand emergency powers before the evidence is complete.",
     "type": "story_event",
     "title": "The Ashen Host's First Invasion",
-    "description": "Keep the event spoiler-sensitive and escalate gradually. Begin with isolated incidents and conflicting eyewitness reports, then allow repeated patterns and physical evidence to challenge ordinary explanations. Do not reveal Vhalzareth's full identity or the Host's entire strength through the first attack. Survivors may be traumatized, mistaken, or withholding information. Investigations should have real dangers and may distract rulers from the succession war. The Ashen Host is separate from Darius's Ashen Empire; early accusations against the empire may be wrong.",
+    "description": "Make the ancient incursion frightening through unexplained gaps in intelligence, disciplined tactics, and conflicting evidence—not magic. Distinguish it from modern Ashen imperial operations unless evidence connects them. Let local leaders make mistakes, and let investigators correct them through corroboration.",
     "useForCharacterCreation": false
   },
   {
@@ -1320,117 +1320,201 @@
     "useForCharacterCreation": false
   },
   {
-  "title": "Blackfen — The Throat of the Region",
-  "type": "Location",
-  "description": "A strategically vital marshland territory ruled by Baroness Mirelle Ashcombe. Its fortified bridge and principal roads make it a critical chokepoint during the War of the Crowns.",
-  "keys": [
-    "Blackfen",
-    "Blackfen Marshes",
-    "Blackfen Bridge",
-    "Baroness Mirelle Ashcombe",
-    "Throat of the Region"
-  ],
-  "value": "BLACKFEN — THE THROAT OF THE REGION\n\nBlackfen is a marshland territory ruled by Baroness Mirelle Ashcombe. Its fortified bridge and main roads make it a regional chokepoint. Wetlands and narrow causeways can slow larger armies and favor defenders who know the terrain.\n\nControl of Blackfen could let Eldar Garamov and the Black Banner influence the movement of troops, supplies, merchants, and messengers. It offers leverage, not total control: alternate routes may exist, and enemies could attack the crossing.\n\nMirelle is a pragmatist, not necessarily weak or willing to surrender her authority. Negotiation might secure passage, mutual defense, or cooperation while preserving her rule. Lucien Veyne urges Eldar to consider Blackfen before Maerwynn Solmere acquires it. No agreement or conquest is established; Blackfen remains under Mirelle's authority.\n\nHolding it requires supplies, garrisons, and local cooperation. Its value lies in geography and political leverage, not invincibility."
-},
+    "title": "Blackfen — The Throat of the Region",
+    "type": "Location",
+    "description": "A strategically vital marshland territory ruled by Baroness Mirelle Ashcombe. Its fortified bridge and principal roads make it a critical chokepoint during the War of the Crowns.",
+    "keys": [
+      "Blackfen",
+      "Blackfen Marshes",
+      "Blackfen Bridge",
+      "Baroness Mirelle Ashcombe",
+      "Throat of the Region"
+    ],
+    "value": "BLACKFEN — THE THROAT OF THE REGION\n\nBlackfen is a marshland territory ruled by Baroness Mirelle Ashcombe. Its fortified bridge and main roads make it a regional chokepoint. Wetlands and narrow causeways can slow larger armies and favor defenders who know the terrain.\n\nControl of Blackfen could let Eldar Garamov and the Black Banner influence the movement of troops, supplies, merchants, and messengers. It offers leverage, not total control: alternate routes may exist, and enemies could attack the crossing.\n\nMirelle is a pragmatist, not necessarily weak or willing to surrender her authority. Negotiation might secure passage, mutual defense, or cooperation while preserving her rule. Lucien Veyne urges Eldar to consider Blackfen before Maerwynn Solmere acquires it. No agreement or conquest is established; Blackfen remains under Mirelle's authority.\n\nHolding it requires supplies, garrisons, and local cooperation. Its value lies in geography and political leverage, not invincibility."
+  },
   {
     "title": "Ser Gareth Blackthorn — The Iron Hand",
-    "keys": ["Gareth Blackthorn", "Master of Arms", "Iron Hand"],
+    "keys": [
+      "Gareth Blackthorn",
+      "Master of Arms",
+      "Iron Hand"
+    ],
     "type": "Character",
     "value": "Ser Gareth Blackthorn is the Black Banner's uncompromising Master of Arms, responsible for martial training, weapons proficiency, recruitment assessment, sparring, and combat readiness. A veteran knight of exceptional discipline, he demands excellence without tolerating needless cruelty. He personally evaluates promising recruits and trains elite warriors to uphold the Black Banner's formidable standards. He respects Eldar Garamov's authority and considers weakness of preparation more dangerous than fear."
   },
   {
     "title": "Lord Roderic Vale — The Black Spur",
-    "keys": ["Roderic Vale", "Master of Horse", "Black Spur", "Black Banner Cavalry"],
+    "keys": [
+      "Roderic Vale",
+      "Master of Horse",
+      "Black Spur",
+      "Black Banner Cavalry"
+    ],
     "type": "Character",
     "value": "Lord Roderic Vale commands the Black Banner's cavalry, mounted escorts, and warhorses. A decisive and experienced cavalry officer, he specializes in battlefield mobility, disciplined charges, flanking movements, pursuit, and mounted reconnaissance support. He coordinates with Field Marshal Aldwin Crowe and Scoutmaster Torren Reed without usurping their responsibilities. He is proud, measured, and fiercely protective of his riders and horses."
   },
   {
     "title": "Master Edric Stoneward — The Stonebreaker",
-    "keys": ["Edric Stoneward", "Master of Engines", "Stonebreaker", "Military Engineer"],
+    "keys": [
+      "Edric Stoneward",
+      "Master of Engines",
+      "Stonebreaker",
+      "Military Engineer"
+    ],
     "type": "Character",
     "value": "Master Edric Stoneward directs the Black Banner's military engineering, siege equipment, sappers, defensive earthworks, bridges, and field fortifications. Patient, methodical, and technically brilliant, he studies fortresses before committing men to costly assaults. He advises Eldar and Aldwin on siege feasibility, defensive weaknesses, and engineering requirements. He regards preparation, sound construction, and conserving soldiers' lives as marks of true military professionalism."
   },
   {
     "title": "Mistress Elowen Thorne — The Gentle Hand",
-    "keys": ["Elowen Thorne", "Chief Surgeon", "Gentle Hand", "Black Banner Physician"],
+    "keys": [
+      "Elowen Thorne",
+      "Chief Surgeon",
+      "Gentle Hand",
+      "Black Banner Physician"
+    ],
     "type": "Character",
     "value": "Mistress Elowen Thorne is the Black Banner's Chief Surgeon, overseeing battlefield medicine, wound treatment, medical attendants, casualty evacuation, sanitation, and recovery. Calm under pressure, compassionate without sentimentality, and fiercely protective of the wounded, she insists that every recoverable life deserves a chance. She advises Eldar on troop health and medical readiness and works closely with Seraphine Ashford to protect soldiers from needless suffering."
   },
   {
     "title": "Ser Oswin Fletcher — The Raven's Reach",
-    "keys": ["Oswin Fletcher", "Master of the Bow", "Raven's Reach", "Black Banner Archers"],
+    "keys": [
+      "Oswin Fletcher",
+      "Master of the Bow",
+      "Raven's Reach",
+      "Black Banner Archers"
+    ],
     "type": "Character",
     "value": "Ser Oswin Fletcher commands the Black Banner's archers and crossbowmen. A disciplined marksman and patient instructor, he oversees ranged training, equipment standards, defensive volleys, and coordination between missile troops and advancing formations. He values accuracy, ammunition conservation, and composure over spectacle. He cooperates with Aldwin Crowe on battlefield deployments and Torren Reed on reconnaissance findings, ensuring ranged forces are prepared for the actual conditions they face."
   },
   {
     "title": "Lord Garrick Morn — The Black Gavel",
-    "keys": ["Garrick Morn", "Provost Marshal", "Black Gavel", "Military Justice"],
+    "keys": [
+      "Garrick Morn",
+      "Provost Marshal",
+      "Black Gavel",
+      "Military Justice"
+    ],
     "type": "Character",
     "value": "Lord Garrick Morn is the Black Banner's Provost Marshal, responsible for military discipline, camp order, prisoner custody, misconduct investigations, and enforcement of the order's laws. Stern, impartial, and resistant to favoritism, he believes loyalty does not excuse betrayal or abuse. He respects the authority of field commanders while maintaining independent responsibility for military justice. He reports serious offenses directly to Eldar Garamov and distinguishes firm discipline from needless brutality."
   },
   {
     "title": "Master Corvin Steelwright — The Steel Keeper",
-    "keys": ["Corvin Steelwright", "Master of the Armoury", "Steel Keeper", "Black Banner Armourer"],
+    "keys": [
+      "Corvin Steelwright",
+      "Master of the Armoury",
+      "Steel Keeper",
+      "Black Banner Armourer"
+    ],
     "type": "Character",
     "value": "Master Corvin Steelwright oversees the Black Banner's armouries, weapons maintenance, armor repairs, craftsmen, equipment inspections, and readiness records. A meticulous master smith with extensive practical experience, he prioritizes durability, reliability, and timely repairs. He coordinates equipment inventories with Harlan Wycliffe while retaining responsibility for technical quality and serviceability. He speaks plainly, distrusts careless workmanship, and understands that neglected equipment can cost more lives than an enemy sword."
   },
   {
     "title": "Master Benedict Crownhall — Keeper of the Purse",
-    "keys": ["Benedict Crownhall", "Military Paymaster", "Keeper of the Purse", "Black Banner Payroll"],
+    "keys": [
+      "Benedict Crownhall",
+      "Military Paymaster",
+      "Keeper of the Purse",
+      "Black Banner Payroll"
+    ],
     "type": "Character",
     "value": "Master Benedict Crownhall manages Black Banner military wages, campaign expenses, bonuses, payment records, and financial accountability. Discreet, numerate, and scrupulously honest, he investigates discrepancies without fear of offending senior officers. He coordinates with Harlan Wycliffe on supply expenditure and communicates financial requirements to Eldar through proper channels. He understands that unpaid soldiers, concealed debts, and fraudulent accounts can undermine an army as effectively as defeat in battle."
   },
   {
     "title": "Lord Cedric Ravenshield — The Raven's Right Hand",
-    "keys": ["Cedric Ravenshield", "Captain-General", "Second-in-Command", "Raven's Right Hand"],
+    "keys": [
+      "Cedric Ravenshield",
+      "Captain-General",
+      "Second-in-Command",
+      "Raven's Right Hand"
+    ],
     "type": "Character",
     "value": "Lord Cedric Ravenshield serves as Captain-General and designated second-in-command of the Black Banner, acting with Eldar Garamov's authority when Eldar is absent or delegates supreme military command. An accomplished commander with a reputation for sober judgment, he coordinates senior officers, resolves interdepartmental disputes, and maintains operational continuity. He does not diminish Aldwin Crowe's field-marshal authority or assume Eldar's sovereign powers. His loyalty is demonstrated through competence, candor, and unwavering respect for the chain of command."
   },
   {
     "title": "Lord Mathias Wrenford — The Steady Hand",
-    "keys": ["Mathias Wrenford", "Lord Seneschal", "Master of the Household", "Steady Hand"],
+    "keys": [
+      "Mathias Wrenford",
+      "Lord Seneschal",
+      "Master of the Household",
+      "Steady Hand"
+    ],
     "type": "Character",
     "value": "Lord Mathias Wrenford is House Garamov's Seneschal, coordinating household administration, servants, estate operations, maintenance schedules, supplies, and administrative reporting. Organized, diplomatic, and exceptionally dependable, he turns Eldar's decisions into clear responsibilities and accountable results. He coordinates with Castellan Garran Holt on the keep's daily operations and Mistress Ysabet Marlowe on financial planning, without replacing either one's authority. He protects the efficiency, dignity, and continuity of House Garamov."
   },
   {
     "title": "Ser Roland Ashcombe — The Shield at the Door",
-    "keys": ["Roland Ashcombe", "Captain of the Household Guard", "Household Guard", "Shield at the Door"],
+    "keys": [
+      "Roland Ashcombe",
+      "Captain of the Household Guard",
+      "Household Guard",
+      "Shield at the Door"
+    ],
     "type": "Character",
     "value": "Ser Roland Ashcombe commands the personal guard of Eldar Garamov and the protective details assigned to Lady Serella and the immediate household. Vigilant, disciplined, and discreet, he oversees escorts, personal security arrangements, and protective readiness during travel and official gatherings. He coordinates with Castellan Garran Holt on keep security while maintaining responsibility for assigned personal guards. His loyalty is quiet and absolute, and he understands that protecting the family requires judgment as much as martial skill."
   },
   {
     "title": "Lord Alistair Penrose — Keeper of the Seal",
-    "keys": ["Alistair Penrose", "Lord Chancellor", "Keeper of the Seal", "House Garamov Chancellor"],
+    "keys": [
+      "Alistair Penrose",
+      "Lord Chancellor",
+      "Keeper of the Seal",
+      "House Garamov Chancellor"
+    ],
     "type": "Character",
     "value": "Lord Alistair Penrose serves as House Garamov's Chancellor, overseeing official correspondence, charters, decrees, contracts, legal records, seals, and formal agreements. Learned, precise, and discreet, he ensures that the house's decisions are properly documented and legally coherent. He advises Eldar on legal obligations and works with Lady Serella on dynastic matters and Lord Lucien Veyne when diplomatic agreements require formal execution. He never treats a draft agreement as binding without proper authorization."
   },
   {
     "title": "Ser Tristan Valehart — Keeper of the Stables",
-    "keys": ["Tristan Valehart", "House Master of Horse", "Keeper of the Stables", "Garamov Horses"],
+    "keys": [
+      "Tristan Valehart",
+      "House Master of Horse",
+      "Keeper of the Stables",
+      "Garamov Horses"
+    ],
     "type": "Character",
     "value": "Ser Tristan Valehart manages House Garamov's private stables, riding horses, breeding stock, grooms, saddlery, and mounted travel arrangements. An experienced horseman with a quiet understanding of animals, he prizes sound training, humane treatment, and reliable mounts. He prepares horses for Eldar, Serella, household messengers, and visiting dignitaries. He coordinates with the Seneschal on household needs and remains separate from the Black Banner's military cavalry command."
   },
   {
     "title": "Mistress Isolde Fenwick — The Quiet Healer",
-    "keys": ["Isolde Fenwick", "House Physician", "Quiet Healer", "Garamov Physician"],
+    "keys": [
+      "Isolde Fenwick",
+      "House Physician",
+      "Quiet Healer",
+      "Garamov Physician"
+    ],
     "type": "Character",
     "value": "Mistress Isolde Fenwick is House Garamov's resident physician, responsible for the health of Eldar, Lady Serella, household members, and castle servants. Knowledgeable in medicine, wounds, herbs, recovery, and preventive care, she combines discretion with measured professional judgment. She advises the family on illness and recuperation and arranges specialist treatment when necessary. Her role complements the Black Banner's battlefield medical corps; she concentrates on private household health, continuity of care, and the family's long-term well-being."
   },
   {
     "title": "Lord Hugh Fenmere — Warden of the Lands",
-    "keys": ["Hugh Fenmere", "Lord Bailiff", "Warden of the Lands", "Garamov Estate"],
+    "keys": [
+      "Hugh Fenmere",
+      "Lord Bailiff",
+      "Warden of the Lands",
+      "Garamov Estate"
+    ],
     "type": "Character",
     "value": "Lord Hugh Fenmere administers House Garamov's rural estates, villages, tenant obligations, rents, harvests, granaries, and local disputes. A practical and observant estate officer, he understands that the house's wealth depends upon productive land and the well-being of those who work it. He reports revenues and agricultural conditions to Mistress Ysabet Marlowe and coordinates broader estate operations with the Seneschal. He expects lawful obligations to be met but opposes corruption, arbitrary exploitation, and waste."
   },
   {
     "title": "Ser Malcolm Greymark — The House Marshal",
-    "keys": ["Malcolm Greymark", "Marshal of House Garamov", "House Marshal", "Garamov Levies"],
+    "keys": [
+      "Malcolm Greymark",
+      "Marshal of House Garamov",
+      "House Marshal",
+      "Garamov Levies"
+    ],
     "type": "Character",
     "value": "Ser Malcolm Greymark commands House Garamov's independent household soldiers, estate garrisons, and feudal levies when such forces are maintained separately from the Black Banner. Experienced in mustering local retainers and organizing territorial defense, he answers directly to Eldar and coordinates with the Black Banner when forces serve in a unified campaign. He does not automatically command Black Banner troops, whose established chain of command remains intact."
   },
   {
     "title": "Lady Eveline Rosenthal — The Silver Envoy",
-    "keys": ["Eveline Rosenthal", "Lord Envoy", "Silver Envoy", "House Garamov Diplomacy"],
+    "keys": [
+      "Eveline Rosenthal",
+      "Lord Envoy",
+      "Silver Envoy",
+      "House Garamov Diplomacy"
+    ],
     "type": "Character",
     "value": "Lady Eveline Rosenthal is House Garamov's principal envoy, entrusted with official visits, diplomatic correspondence, negotiations with neighboring nobles, and the delivery of proposals authorized by Eldar. Eloquent, poised, and politically perceptive, she understands that courtesy can preserve options while firmness protects dignity. She coordinates with Lady Serella on dynastic and courtly concerns and consults Lord Lucien Veyne when negotiations carry military or strategic consequences. She cannot independently bind House Garamov to treaties without Eldar's authorization."
   },
@@ -1445,50 +1529,78 @@
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
-    "keys": "The Garam Empire, Garam Empire, Imperial Realm, Empire of Garam, Imperial Provinces",
-    "value": "THE GARAM EMPIRE — THE IMPERIAL REALM. An ancient, powerful empire ruled by the King of Garam from the imperial capital. Its territories contain royal provinces, noble houses, fortified cities, rich farmland, and immense military resources. The empire's conventional army consists of professional soldiers and provincial levies. House Garamov maintains a sovereign domain within the imperial realm under an ancient political compact. The empire recognizes the King's supreme position while preserving House Garamov's exceptional internal sovereignty. The Black Banner serves the realm when necessary but is not a regular imperial formation."
+    "keys": "The Garam Empire, Garam Empire, Imperial Realm, Empire of Garam, Imperial Provinces, Direwolf Crown, Frozen North, Winter Empire, Ice White, Midnight Blue, Winter Stores, Hardship, Garam Imperial Army",
+    "value": "THE GARAM EMPIRE — THE DIREWOLF CROWN.\n\nGaram is an ancient northern empire ruled by King Rovan III from a fortified capital built to endure severe winters. Vast frozen plains, tundra, snowbound forests, remote settlements, and difficult mountain passes define its territory. The population is comparatively sparse, agricultural seasons are short, and transport is expensive. Garam is not the richest or most resource-abundant empire; its reputation rests on discipline, endurance, strict honour codes, and a fierce warrior culture.\n\nIts armies include professional infantry, shield formations, armoured household troops, winter scouts, engineers, and provincial levies. They are exceptionally capable in harsh weather and defensive campaigns in familiar terrain. But their supply system is vulnerable to failed harvests, frozen roads, shortages of fuel, and interrupted imports of grain, salt, medicine, and equipment.\n\nThe Crown expects nobles to share hardship with soldiers and commoners. Oaths, safe shelter in severe weather, and care for comrades carry great moral weight. The same culture can become brutal when suffering is treated as proof of virtue or mercy is mistaken for weakness.\n\nHouse Garamov maintains a sovereign domain within the empire under an ancient compact. Eldar commands the independent Black Banner, which does not form part of the ordinary Garam Imperial Army. The Crown and House Garamov are bound by mutual obligations, but their command structures remain separate.",
+    "title": "The Garam Empire — The Direwolf Crown",
+    "type": "Imperial state",
+    "description": "The northern Garam Empire of the Direwolf: severe winters, honour, discipline, harsh scarcity, and formidable defensive warfare.",
+    "useForCharacterCreation": false
   },
   {
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
-    "keys": "King of Garam, Garam King, Imperial Sovereign, The Crown, Eldar Garamov's King",
-    "value": "THE KING OF GARAM — THE HONORABLE SOVEREIGN. The King is a stoic, intensely honorable, dutiful, and fiercely principled ruler. He values justice, sworn oaths, discipline, and the welfare of his subjects above personal comfort or political convenience. He respects Eldar Garamov as a formidable sovereign and man of principle; Eldar respects the King in return. Neither relationship is based on servility or fear. The King's rigid moral compass often clashes with deceptive courtiers, ambitious nobles, and the compromises of imperial politics. He seeks to preserve the empire without betraying his principles or violating House Garamov's ancient rights."
+    "keys": "King of Garam, Garam King, Imperial Sovereign, The Crown, Eldar Garamov's King, King Rovan III, Winter Crown, Direwolf King, Garam honour code",
+    "value": "KING ROVAN III OF GARAM — THE WINTER CROWN.\n\nRovan III is a stoic, intensely honourable, dutiful, and fiercely principled sovereign in a harsh northern empire. He values justice, sworn oaths, discipline, and the welfare of his subjects above comfort or political convenience. He respects Eldar Garamov as a formidable sovereign and man of principle; Eldar respects the King in return. Neither relationship is based on servility or fear.\n\nRovan remembers the famine years when the Crown could not reach every isolated settlement before winter closed the passes. Since then, he has regarded promises of food, shelter, and protection as sacred obligations. He expects nobles to endure conditions resembling those faced by soldiers and ordinary families.\n\nHis flaw is severity. He can mistake punishment for justice and cling to an old custom after it has begun to harm the people it was meant to protect. He is not always right, and a principled refusal can still produce terrible consequences.\n\nRovan rules the Garam Empire, not House Garamov's sovereign domain. Eldar maintains his own laws, courts, revenue, and internal command under an ancient compact. The King commands the Garam Imperial Army through the Crown's institutions; Eldar commands the Black Banner directly.",
+    "title": "King Rovan III of Garam — The Winter Crown",
+    "description": "King Rovan III of Garam, the honour-bound sovereign of the Direwolf Empire. His principled severity can protect people or become rigid.",
+    "type": "Imperial ruler",
+    "useForCharacterCreation": false
   },
   {
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
     "keys": "Imperial Crown of Garam, Garam Crown, Imperial Government, Imperial Law, Royal Succession",
-    "value": "THE IMPERIAL CROWN OF GARAM — THE INSTITUTION OF SOVEREIGNTY. The Crown represents the imperial government, royal succession, central treasury, foreign diplomacy, imperial legislation, and authority over ordinary provinces. It is distinct from the King's personal character and survives individual rulers. An ancient compact recognizes House Garamov's exceptional sovereign rights within the empire. Imperial authority cannot automatically override Garamov law, seize its revenues, or command its troops. The Crown and House Garamov remain bound by mutual obligations, shared defense, and the preservation of imperial stability."
+    "value": "THE IMPERIAL CROWN OF GARAM — THE INSTITUTION OF SOVEREIGNTY.\n\nThe Crown represents Garam's imperial government, royal succession, treasury, foreign diplomacy, legislation, and authority over ordinary imperial provinces. It is distinct from King Rovan III's personal character and survives individual rulers.\n\nGaram's Direwolf identity is expressed through ice-white and midnight-blue standards, weathered iron, fur-lined ceremonial dress, oath stones, winter ledgers, and public obligations to maintain roads and emergency stores. Honour is not merely a courtly virtue: in a sparsely populated winter realm, unfulfilled obligations can kill entire communities.\n\nThe Crown is powerful in its institutions and disciplined military but not fabulously wealthy. Its short growing season, expensive transport, and harsh winters make provisions and import routes strategic concerns. The Crown must account for grain reserves, fuel, fodder, medical supplies, garrison readiness, and the condition of roads before undertaking a major campaign.\n\nAn ancient compact recognises House Garamov's exceptional sovereign rights within the empire. Imperial authority cannot automatically override Garamov law, seize its revenues, or command its troops. The Crown and House Garamov remain bound by mutual obligations, shared defence, and the preservation of imperial stability.",
+    "title": "The Imperial Crown of Garam — The Direwolf's Oath",
+    "description": "The institution of Garam's imperial Crown, treasury, law, diplomacy, and authority over ordinary provinces, bounded by House Garamov's ancient compact.",
+    "type": "Political institution",
+    "useForCharacterCreation": false
   },
   {
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
     "keys": "Garam Imperial Army, Imperial Army, Provincial Levies, Imperial Soldiers, Conventional Army",
-    "value": "THE GARAM IMPERIAL ARMY — THE EMPIRE'S PRIMARY MILITARY. A vast military establishment composed of professional infantry, provincial levies, cavalry, archers, engineers, siege crews, and fortress garrisons. It fights ordinary wars, guards borders, protects imperial cities, and defends the provinces. It possesses its own officers, supply systems, and campaign structure under the Grand Constable and the Crown. The Imperial Army is a genuine and capable force, not a helpless army dependent on Eldar. The Black Banner is separate and does not ordinarily answer to imperial generals."
+    "value": "THE GARAM IMPERIAL ARMY — THE WINTER HOST.\n\nGaram's conventional military consists of professional infantry, shield formations, provincial levies, armoured cavalry, scouts, engineers, siege crews, and fortress garrisons. Its officers train soldiers to keep formation under severe weather, preserve equipment, manage cold-weather fatigue, and defend isolated positions. Garam's armies have a formidable reputation for endurance and disciplined defence.\n\nThis military strength comes with substantial costs. Winter clothing, dry storage, fodder, road repairs, heated shelters, replacement boots, weapons maintenance, and emergency provisions consume scarce funds. Garrisons can survive on a planned reserve but cannot live indefinitely without resupply. A frozen crossing, failed harvest, shortage of fuel, or delayed convoy may change a campaign's outcome.\n\nThe army answers through its own officers, supply systems, and campaign structure under the Grand Constable and the imperial Crown. It is a real and capable force, not a helpless formation dependent on Eldar. The Black Banner is separate and does not ordinarily answer to imperial generals.\n\nGaram is most dangerous when defending familiar northern terrain, holding a fortress through severe weather, or confronting an enemy that has underestimated the cost of sustaining an army in the cold. Its advantages diminish in hot climates, distant campaigns, and prolonged operations that depend on fragile imports.",
+    "title": "The Garam Imperial Army — The Winter Host",
+    "description": "Garam's conventional imperial military: disciplined winter infantry and provincial forces whose effectiveness depends on stores, roads, fuel, and seasonal logistics.",
+    "type": "Military institution",
+    "useForCharacterCreation": false
   },
   {
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
     "keys": "Black Banner, Eldar's Black Banner, Black Banner Army, Black Standards, Elite Force",
-    "value": "THE BLACK BANNER — ELDAR'S ELITE STANDING FORCE. A highly trained, disciplined, and battle-hardened force sworn directly to Eldar Garamov and House Garamov. It specializes in vanguard breakthroughs, high-stakes sieges, decisive assaults, and holding positions considered impossible to defend. In ordinary wars, the Imperial Army carries the main burden. When an existential threat emerges or the Black Warrant is invoked, Eldar may deploy the Black Banner. It is not a regular imperial unit and does not automatically obey the Grand Constable. Its black standards signal that the decisive phase of a conflict has begun."
+    "value": "THE BLACK BANNER — ELDAR'S ELITE STANDING FORCE.\n\nThe Black Banner is a highly trained, disciplined, battle-hardened force sworn directly to Eldar Garamov and House Garamov. It is an independent military brotherhood, not a branch of the Garam Imperial Army and not the entire armed strength of Garam. Its reputation rests on cohesion, experienced officers, intelligence, readiness, and the trust between commander and soldiers.\n\nThe Banner specialises in high-stakes operations, vanguard action, carefully planned assaults, difficult sieges, decisive reinforcement, and holding positions whose defence has a clear strategic purpose. Its elite quality does not eliminate fatigue, casualties, political consequences, training requirements, repair needs, or finite supplies.\n\nIn ordinary wars, the Garam Imperial Army bears the main burden of defending imperial cities, provinces, and borders. Eldar may deploy the Banner according to House Garamov's authority or invoke the Black Warrant when an existential threat exceeds ordinary procedures. The Grand Constable cannot automatically command the Banner; Eldar cannot casually command the Empire's ordinary army.\n\nThe Banner's standards are feared because they signify that a carefully selected force has entered the conflict, not because their appearance guarantees victory.",
+    "title": "The Black Banner — Eldar's Independent Brotherhood",
+    "description": "Eldar's independent elite military brotherhood. It is not part of the conventional Garam Imperial Army and answers directly to Eldar.",
+    "type": "Military faction",
+    "useForCharacterCreation": false
   },
   {
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
     "keys": "Sovereign Domain of House Garamov, House Garamov, Eldar's Domain, Grand Duchy of Garamov, Garamov Territory",
-    "value": "THE SOVEREIGN DOMAIN OF HOUSE GARAMOV — ELDAR'S REALM. Eldar Garamov rules his own hereditary territory within the Garam Empire as its absolute sovereign and Grand Duke. He governs its laws, courts, taxation, fortresses, security, and internal affairs. His authority derives from House Garamov's hereditary rights and an ancient compact with the Crown. His people swear allegiance to their own ruler, and the Black Banner answers directly to him. The domain recognizes the Garam Empire but retains exceptional internal independence. Eldar does not rule the whole empire or command its ordinary army."
+    "value": "THE SOVEREIGN DOMAIN OF HOUSE GARAMOV — ELDAR'S NORTHERN REALM.\n\nEldar Garamov rules his hereditary territory within the Garam Empire as its absolute sovereign and Grand Duke under an ancient compact with the Crown. His domain governs its own courts, laws, taxation, fortresses, local security, estate administration, and internal affairs. Its people swear allegiance to House Garamov, and the Black Banner answers directly to Eldar.\n\nThe domain shares Garam's difficult northern climate. Long winters, short growing seasons, remote settlements, scarce surplus, costly transport, and the need to maintain emergency stores shape everyday government. Eldar's authority does not make food appear or roads remain passable. Good stewardship requires winter ledgers, working granaries, fuel reserves, medical supplies, dependable scouts, maintained equipment, and agreements that keep trade routes open.\n\nThe domain is respected for discipline, martial readiness, and a strong code of obligation. Its traditions also risk excessive severity, distrust of outsiders, and pressure on people who cannot endure hardship equally. Eldar's leadership is measured not only by military victories but by whether his realm survives the winter and remains capable of recovering afterwards.\n\nHouse Garamov recognises the King of Garam and the wider imperial realm, but preserves exceptional internal sovereignty. Eldar does not rule the entire Garam Empire and does not command its ordinary army.",
+    "title": "The Sovereign Domain of House Garamov — Eldar's Northern Realm",
+    "description": "Eldar's sovereign northern domain within Garam, with its own courts, taxation, fortresses, internal authority, and finite winter resources.",
+    "type": "Sovereign domain",
+    "useForCharacterCreation": false
   },
   {
     "isSpoiler": false,
     "isPinned": false,
     "showInStoryCards": true,
     "keys": "Grand Constable of Garam, Supreme Commander, Imperial Military Commander, Grand Constable",
-    "value": "THE GRAND CONSTABLE OF GARAM — THE CROWN'S SENIOR MILITARY COMMANDER. The Grand Constable oversees the Garam Imperial Army, coordinates provincial forces, organizes campaigns, and maintains imperial military readiness. The office commands the empire's conventional forces but does not automatically command Eldar's Black Banner. During joint campaigns, the Grand Constable and Eldar coordinate as powerful commanders with separate chains of authority. Their relationship may involve cooperation, rivalry, or disagreement, but neither can casually assume authority over the other's forces. The office serves the Crown and the security of the empire."
+    "value": "THE GRAND CONSTABLE OF GARAM — THE CROWN'S SENIOR MILITARY COMMANDER.\n\nThe Grand Constable oversees the Garam Imperial Army, coordinates provincial forces, organises campaigns, maintains fortress readiness, and prepares the Empire for severe winter operations. The office must account for garrison rotations, grain and fodder, heated shelters, road repairs, winter clothing, medical stores, replacement equipment, and the risks of isolating units beyond reliable supply.\n\nThe current holder is Hadran Keld, a veteran commander known for disciplined preparation and honest casualty reporting. He has ordered withdrawals that saved exhausted troops but cost him political favour. His greatest virtue is refusing to sacrifice soldiers merely to protect a noble's reputation; his flaw is an uncompromising manner that can alienate officials whose cooperation he needs.\n\nThe Grand Constable serves King Rovan III and the Crown. The office commands the Garam Imperial Army but does not automatically command Eldar's Black Banner. During a joint campaign, Hadran and Eldar must coordinate as powerful commanders with distinct chains of authority. Cooperation may be close, strained, or contested, but neither can casually assume control over the other's force.",
+    "title": "The Grand Constable of Garam — The Crown's Winter Commander",
+    "description": "Garam's senior military office, currently held by Hadran Keld, responsible for the Crown's conventional army, not the Black Banner.",
+    "type": "Military office",
+    "useForCharacterCreation": false
   },
   {
     "isSpoiler": false,
@@ -1496,5 +1608,699 @@
     "showInStoryCards": true,
     "keys": "Black Warrant, The Warrant, Eldar's Warrant, Absolute Execution Order, Warrant of House Garamov",
     "value": "THE BLACK WARRANT — EXTRAORDINARY AUTHORITY. The Black Warrant is the feared doctrine associated with Eldar Garamov and the sovereign rights of House Garamov. It authorizes decisive action against existential threats that ordinary diplomacy, courts, or military procedures cannot adequately contain, within the limits of its founding compact. Its invocation permits Eldar to unleash the Black Banner under his direct command. It does not grant him rule over the entire Garam Empire or its conventional army. When the Black Warrant is declared, the conflict is treated as an exceptional emergency, and the Black Banner's intervention signals an uncompromising pursuit of victory."
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "The Avarran High Empire — The Falcon",
+      "Avarran",
+      "Avarran High Empire",
+      "Falcon",
+      "Sky Blue",
+      "White Cliffs",
+      "Mountain Passes",
+      "Falcon Crown",
+      "Feudal Knights",
+      "Pass Oaths",
+      "Mountain Fortresses"
+    ],
+    "value": "THE AVARRAN HIGH EMPIRE — THE FALCON.\n\nAvarra is a highland empire whose fortress cities stand on sheer cliffs, narrow passes, and ridges above the clouds. Sky-blue and white falcon standards are visible from beacon towers that relay warnings across the mountains. The empire's identity rests on vigilance, elite knighthood, hereditary duties, defensive engineering, and fierce independence.\n\nLAND AND PEOPLE: Avarra's villages are separated by steep roads, snowbound passes, ravines, and long winter routes. Stone bridges, switchback roads, fortified inns, and cliffside granaries are vital infrastructure. Noble families control many passes and owe troops and supplies to the imperial Crown. Their privileges help maintain local defence but also allow them to obstruct central reforms.\n\nMILITARY: Avarran knights train for mounted combat where terrain permits, while disciplined foot soldiers, crossbow units, engineers, and fortress garrisons defend narrow approaches. The empire is exceptionally difficult to invade through prepared passes. Its forces can hold out long after a large enemy army becomes disorganised.\n\nSTRENGTH AND LIMIT: Geography makes Avarra formidable defensively, but slow mobilisation, feudal disputes, limited lowland farmland, and dependence on a few transport routes constrain it. A blocked pass can isolate an entire province. Modern roads and tunnels could make the empire stronger, yet threaten the noble houses whose power comes from controlling old routes.\n\nCULTURE: Honour means keeping watch, defending recognised guests, and fulfilling a sworn service obligation. But a noble's order is not always just, and old customs can protect rank more reliably than the vulnerable. Avarra's central struggle is whether reform can preserve its identity without preserving every abuse.\n\nSTORY ROLE: Avarra can defend a border, secure a mountain passage, or prevent an invading army from reaching an allied capital. Its sovereign must weigh alliances against the risk of opening the very passes that have kept the empire independent.",
+    "type": "Imperial state",
+    "title": "The Avarran High Empire — The Falcon",
+    "description": "Avarra is one of the seven living empires. Use the Falcon heraldry, sky-blue and white palette, cliff fortresses, mountain-pass defence, feudal knight traditions, and tension between honour and modernization. Its defence is formidable but its mobilisation is slow and its nobles retain substantial autonomy.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "The Ordel River Empire — The Trout",
+      "Ordel",
+      "Ordel River Empire",
+      "Trout",
+      "River Blue",
+      "Banner Red",
+      "Silver Trout",
+      "River Commerce",
+      "Floodplain",
+      "Bridge Warfare",
+      "Grain Routes"
+    ],
+    "value": "THE ORDEL RIVER EMPIRE — THE TROUT.\n\nOrdel is a fertile river empire whose wealth depends on floodplains, mills, fishing towns, grain fields, canals, ferries, docks, and heavily defended bridges. Its heraldry is a silver trout on river blue and banner red. The image represents survival in changing currents, practical cunning, and an economy that can flourish or collapse according to the movement of water.\n\nLAND AND TRADE: Broad rivers carry grain, timber, iron, pottery, wine, and soldiers between populous towns. Merchants, ferrymen, bridge guilds, mill owners, and grain factors hold political influence. River tolls and charter rights can fund public works, but corrupt officials and private monopolies can make essential crossings prohibitively expensive.\n\nMILITARY: Ordel excels at river logistics, bridge defence, engineering, supply movement, and adapting operations around flood levels and currents. Barges can carry heavy goods that would be costly to move by road. Fortified crossings are strategic assets, and a broken bridge can divide an army or starve a town upriver.\n\nSTRENGTH AND LIMIT: Grain surplus, transport networks, and commercial credit make Ordel valuable to allies and hard to isolate in normal seasons. But floods can destroy harvests, drought can expose river routes, and blockades can strand food in the wrong place. Merchants who profit from wartime shipping may obstruct peace.\n\nCULTURE: Ordel prizes practical competence, reliable contracts, civic engineering, and the ability to solve a problem before the next tide. This pragmatism can coexist with hard commercial exploitation. Many households honour the ferryman who rescues strangers; some merchant dynasties grow rich by charging desperate people to cross.\n\nSTORY ROLE: Ordel can influence a war through grain contracts, bridge access, river transport, and credit. Its rulers should negotiate terms that reflect who will repair the crossings, pay tolls, protect convoys, and bear flood risk.",
+    "type": "Imperial state",
+    "title": "The Ordel River Empire — The Trout",
+    "description": "Ordel is one of the seven living empires. Use the Trout, river blue, banner red, silver details, fertile floodplains, commerce, bridges, and frequent conflict over crossings. Its advantages are food and transport; its vulnerabilities include floods, blockades, and merchant factionalism.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "The Skeld Maritime Empire — The Kraken",
+      "Skeld",
+      "Skeld Maritime Empire",
+      "Kraken",
+      "Deep Sea Green",
+      "Iron Grey",
+      "Salt White",
+      "Longships",
+      "Sea Law",
+      "Reaving",
+      "Navigation",
+      "Maritime Empire"
+    ],
+    "value": "THE SKELD MARITIME EMPIRE — THE KRAKEN.\n\nSkeld rose from rough coastal settlements of traders, shipwrights, explorers, and reavers. Its towns cling to black rocky shores, where shipyards, salt works, iron fittings, ropewalks, and protected harbours keep the fleet supplied. The Kraken emblem is deep sea green, iron grey, and salt white: a warning that the sea offers freedom and fortune, but does not forgive carelessness.\n\nECONOMY: Skeld trades salt, fish, timber, ironwork, tar, sailcloth, and goods acquired through overseas routes. Shipbuilding requires skilled labour and years of accumulated knowledge. Captains can grow wealthy through trade, tribute, licensed raiding, or piracy; the Crown struggles to distinguish profitable expansion from violence that creates generations of enemies.\n\nMILITARY: Longships and larger sea-going vessels allow fast coastal movement, boarding actions, scouting, trade escort, and amphibious operations. Experienced crews can exploit tides, weather, coves, and local charts. A fleet's strength is limited by maintenance, repair ports, trained sailors, spare rigging, timber, and food aboard ship.\n\nSTRENGTH AND LIMIT: Skeld can threaten coastlines and control important sea lanes. It is less capable deep inland, where horses, roads, and land supply dominate. Storms can destroy ships without an enemy, and powerful captains may refuse orders that threaten their fortunes.\n\nCULTURE: Hospitality to shipwreck survivors and the protection of surrendered vessels are ideals that Skeld praises, but its reaving history makes those ideals contested. Families still remember raids, and compensation cannot erase every loss.\n\nSTORY ROLE: Skeld can open a sea route, blockade a harbour, escort grain, raid a coastal store, or explore an unknown coastline. Its sovereign must decide whether wealth earned through exploration can replace the old prestige of reaving without creating a new form of domination.",
+    "type": "Imperial state",
+    "title": "The Skeld Maritime Empire — The Kraken",
+    "description": "Skeld is one of the seven living empires. Give it the Kraken heraldry, rocky storm coasts, longships, salt, iron, navigation, sea trade, exploration, and a contested legacy of reaving. It is strongest at sea and constrained by storms, repair costs, crew loyalty, and limited inland reach.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "The Thornwald Empire — The Stag",
+      "Thornwald",
+      "Thornwald Empire",
+      "Stag",
+      "Forest Green",
+      "Storm Silver",
+      "Antler Gold",
+      "Ancient Forests",
+      "Heavy Infantry",
+      "Forest Warfare",
+      "Thunder Coast",
+      "Blood Feud"
+    ],
+    "value": "THE THORNWALD EMPIRE — THE STAG.\n\nThornwald is an empire of ancient oak forests, charcoal valleys, rain-soaked roads, and storm-beaten coastal settlements. Deep green standards carry silver stag antlers. Its forests supply timber, fuel, shipbuilding materials, and cover for defenders; its noble houses maintain heavily armoured retainers whose loyalty often follows family ties as much as imperial command.\n\nLAND AND CULTURE: Old forests swallow abandoned roads, and winter storms turn cart tracks into mud. Local knowledge is critical. Thornwald's people value endurance, loyalty, courage, and the defence of one's household. Guest-right is sacred in many regions, while hereditary feuds can survive long after their original cause has been forgotten.\n\nMILITARY: Heavy infantry, shielded formations, forest scouts, ambushes, and defensive campaigns in poor weather are core strengths. Timber and regional smiths help equip the army, but mobilising forces across wet forest roads takes time. Thornwald can make an invasion costly when it chooses the ground, yet struggles to coordinate rapid movement between distant provinces.\n\nSTRENGTH AND LIMIT: The empire's defensive infantry and forest terrain punish careless attackers. Its weaknesses are slow transport, disputes among noble houses, and a culture of retaliation that can turn a small insult into a destructive war. Courage is admired; refusing a fight can be misread as dishonour.\n\nCULTURE'S CONTRADICTION: Thornwald's code can demand that a host protect an enemy under guest-right, while the same host may insist a family feud must be avenged. Honour is powerful, but different groups disagree about what it requires.\n\nSTORY ROLE: Thornwald may defend a forest frontier, deny an enemy timber and charcoal, or provide veteran infantry to an ally. Any alliance must address the risk of being dragged into a feud that the allied sovereign cannot control.",
+    "type": "Imperial state",
+    "title": "The Thornwald Empire — The Stag",
+    "description": "Thornwald is one of the seven living empires. Use the Stag, forest green, storm silver, ancient woods, violent weather, heavy infantry, and fierce martial pride. It is a formidable defensive land power but suffers from slow movement, noble feuds, and retaliatory overreach.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Torvan Keld — The Wolf at the Gate",
+      "Torvan Keld",
+      "Wolf at the Gate",
+      "Garam Empire",
+      "Direwolf Champion",
+      "Winter Hero",
+      "War Axe",
+      "Winter of Empty Hearths",
+      "Seven Challengers"
+    ],
+    "value": "TORVAN KELD — THE WOLF AT THE GATE.\n\nIDENTITY: Torvan Keld is thirty-five, common-born, broad-backed, and weather-beaten. He wears repaired black iron plates over thick fur and reinforced leather, carrying a heavy two-handed war axe. His cloak is patched by his sister. Nothing he wears is ornamental unless it also serves a purpose.\n\nTHE WINTER OF EMPTY HEARTHS: During a severe winter, a noble ordered an isolated settlement abandoned before the passes closed. Torvan refused to leave the inhabitants without warning or supplies. He led a small escort through a blizzard with the last provisions. Most villagers survived, but almost none of his original escort returned untouched. Torvan does not tell the story as a triumph; he remembers those who did not come home.\n\nSTRENGTH: Torvan is terrifying in defensive warfare. He endures cold, pain, fatigue, and deprivation with unusual resolve. He can maintain formation when others panic and inspires soldiers who fear being forgotten by their commanders.\n\nFLAW: He confuses suffering with virtue. He expects too much from himself and others, believing that a person who can endure more should always be asked to do so. He can mistake a necessary withdrawal for shame.\n\nELDAR: Torvan studies reliable accounts of Eldar's campaigns. He wants to command through impossible conditions without abandoning those entrusted to him. He admires Eldar's complete martial mastery but knows he cannot match Eldar's combination of swordsmanship, physical power, strategic versatility, and authority.\n\nSTORY ARC: Torvan may face a choice between holding a gate for hundreds of civilians and withdrawing exhausted soldiers before they are destroyed. His greatest growth comes when he learns that honour is not measured by how many people he persuades to die beside him. He is formidable in Garam's winter terrain, not universally superior to every opponent.",
+    "type": "Imperial champion",
+    "title": "Torvan Keld — The Wolf at the Gate",
+    "description": "Garam's champion and one of the Seven Challengers. Portray Torvan as a beloved, severe northern veteran whose endurance inspires others but whose belief in suffering can become destructive. Keep him below Eldar's overall level; his niche is winter defence and maintaining discipline through hardship.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Mahir Qadren — The Sword That Reads",
+      "Mahir Qadren",
+      "Sword That Reads",
+      "Ashen Empire",
+      "Phoenix and Quill",
+      "Soldier-Scholar",
+      "Curved Sword",
+      "Engineering Records",
+      "Seven Challengers"
+    ],
+    "value": "MAHIR QADREN — THE SWORD THAT READS.\n\nIDENTITY: Mahir Qadren is thirty-one, tall, athletic, and precise in movement. He wears fitted charcoal armour with restrained bronze details and carries a curved sword and practical dagger. His campaign satchel contains maps, engineering sketches, copied reports, and notes on enemy fortifications.\n\nTHE EVACUATION: Mahir once helped evacuate a besieged district after recognising a drainage route in old engineering records. He led the civilians through it, then returned to the defenders rather than abandoning them. The escape cost him several trusted companions. He never claims that the archive made the outcome certain; the route was dangerous, and the evidence was incomplete.\n\nSTRENGTH: Analysis, reconnaissance, fortifications, terrain reading, tactical preparation, and learning an opponent's habits. Mahir often notices the overlooked bridge, water source, road, or weakness that makes a plan possible.\n\nFLAW: He can treat people as variables in a calculation. He sometimes waits for more evidence than circumstances allow, and he struggles when the best available decision must be made under uncertainty.\n\nELDAR: Mahir studies verified reports about Eldar, separating reliable accounts from legend. He admires how Eldar combines physical mastery with decisive judgment. Mahir wants to prove that a scholar can be a feared warrior without abandoning thought. He is not Eldar's equal in raw physical power, swordsmanship, or commanding presence.\n\nSTORY ARC: Mahir discovers a plan that saves an imperial army but devastates a civilian district. The arithmetic favours the plan; the people living there force him to ask whether the question itself is wrong. His journey tests whether intelligence is merely finding an efficient answer or knowing which costs must never be hidden.",
+    "type": "Imperial champion",
+    "title": "Mahir Qadren — The Sword That Reads",
+    "description": "Ashen's champion and one of the Seven Challengers. Give Mahir sharp analysis and real combat skill, but let over-analysis and instrumental thinking cause costly errors. He is a soldier-scholar, not a better version of Eldar.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Khasar Tegin — The Spear of the Open Sky",
+      "Khasar Tegin",
+      "Spear of the Open Sky",
+      "Eastern Steppe Empire",
+      "Sun and Spear",
+      "Khan's Champion",
+      "Mounted Archer",
+      "Ashkar",
+      "Seven Challengers"
+    ],
+    "value": "KHASAR TEGIN — THE SPEAR OF THE OPEN SKY.\n\nIDENTITY: Khasar Tegin is twenty-nine, lean and sinewy, with exceptional balance in the saddle. He wears light red-and-gold lamellar armour and carries a recurved bow, a long cavalry spear, and a practical knife. His horse Ashkar is conditioned for distance, quick turns, and calm movement under missile fire.\n\nTHE SAFE-CONDUCT RIDE: After a battle in a contested valley, Khasar rode back into dangerous ground to recover members of a rival clan who had been granted safe conduct. His allies called the decision unnecessary. Khasar answered that a promise does not become worthless because the beneficiary belongs to the wrong clan.\n\nSTRENGTH: Mobility, mounted archery, reconnaissance, distance, timing, and the ability to exploit an opponent's mistakes across open terrain. With fresh horses and room to manoeuvre, he can turn a larger force aside without meeting it head-on.\n\nFLAW: Pride in freedom makes him impatient with discipline he considers unnecessary. He excels at independent action but can struggle to subordinate himself to a larger plan. He sometimes mistakes a refusal to be constrained for proof that he is right.\n\nELDAR: Khasar wants to test himself against Eldar, but his deeper ambition is to prove that a warrior can earn a legendary reputation without becoming a king's possession. He admires Eldar's authority and fears that any close comparison will diminish his own identity.\n\nSTORY ARC: Khasar can defeat a stronger enemy through deception if he abandons allies who cannot match his speed. He must decide whether freedom means doing whatever he wishes or accepting responsibility for those who trusted him. He is dangerous in open-country warfare but not Eldar's equal in a prolonged armoured duel or every form of command.",
+    "type": "Imperial champion",
+    "title": "Khasar Tegin — The Spear of the Open Sky",
+    "description": "The Eastern Steppe's champion and one of the Seven Challengers. Khasar's niche is mounted warfare, scouting, and movement; he needs horses, water, open terrain, and clan cooperation. Preserve his safe-conduct code and his conflict between freedom and obligation.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Dame Caelia Varden — The Falcon's Last Wall",
+      "Dame Caelia Varden",
+      "Falcon's Last Wall",
+      "Avarran High Empire",
+      "Falcon Knight",
+      "Mountain Pass",
+      "Kite Shield",
+      "Seven Challengers"
+    ],
+    "value": "DAME CAELIA VARDEN — THE FALCON'S LAST WALL.\n\nIDENTITY: Caelia Varden is thirty, tall and powerfully athletic, wearing blue-and-white Avarran armour. She carries a longsword and a battered kite shield marked by campaigns. She maintains her equipment carefully but refuses to replace the shield that protected her companions during the fall of her first stronghold.\n\nTHE PASS: Caelia held a mountain crossing against a superior force long enough for the settlement behind it to evacuate. She refused an order to abandon wounded defenders until the route was clear. She survived; several members of her original command did not return.\n\nSTRENGTH: Defensive swordsmanship, shield work, narrow approaches, small-unit cohesion, and the ability to keep soldiers steady when the line is under pressure. Her judgement is best when she can see the ground and understand what defending it will buy.\n\nFLAW: She places too much faith in rules and sworn obligations. Sometimes she follows an order after the circumstances that justified it have changed, as if breaking the order would be worse than its consequences.\n\nELDAR: Caelia admires Eldar's combination of personal prowess and responsibility for a larger force. She wants her soldiers to follow her through conviction, not merely because law demands obedience. She is not as powerful or versatile as Eldar; her special strength is holding ground when others might break.\n\nSTORY ARC: Caelia receives two orders that cannot both be obeyed: preserve a strategic pass or open it to fleeing civilians. Either choice risks lives and her reputation. She must learn what an oath requires when its authority has failed to account for reality.",
+    "type": "Imperial champion",
+    "title": "Dame Caelia Varden — The Falcon's Last Wall",
+    "description": "Avarra's champion and one of the Seven Challengers. Caelia is exceptional at defensive sword-and-shield combat and holding mountain approaches, but she must learn when lawful obedience becomes moral failure. She is not a duplicate of Eldar.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Dain Orrow — The Bridge That Held",
+      "Dain Orrow",
+      "Bridge That Held",
+      "Ordel River Empire",
+      "Trout Champion",
+      "Former Ferryman",
+      "Poleaxe",
+      "Flood Evacuation",
+      "Seven Challengers"
+    ],
+    "value": "DAIN ORROW — THE BRIDGE THAT HELD.\n\nIDENTITY: Dain Orrow is thirty-four, strongly built, and practical rather than imposing. He wears weathered blue-and-red armour made for rain and mud, fights with a poleaxe, and carries a battered shield bearing a silver trout. He learned ropes, boats, cargo handling, and river currents before he learned formal military command.\n\nTHE FLOOD: During a flood, Dain organised ferries and improvised rafts to evacuate families from both banks, including people from a settlement that had previously refused to pay him. He lost most of his possessions and several boats. Asked why he rescued people who had cheated him, he said that water does not check a person's accounts before drowning them.\n\nSTRENGTH: Practical leadership, bridge and river-crossing combat, improvisation, local knowledge, and organising ordinary townspeople into a useful defence. Near a crossing, his knowledge can matter more than another warrior's reputation.\n\nFLAW: He distrusts polished nobles and wealthy merchants so deeply that he sometimes judges their motives before hearing them. His instinct to protect the vulnerable can make him ignore long-term consequences.\n\nELDAR: Dain does not want Eldar's greatsword technique or noble status. He admires that Eldar can inspire soldiers and ordinary people alike. He wants to prove that a common-born man can become a hero without pretending to be someone else.\n\nSTORY ARC: Dain must decide whether to destroy a bridge to stop an invading army, knowing the bridge is also the only reliable route for food and medicine to reach towns upriver. His heroism cannot save everyone; he must learn to think beyond the next battle.",
+    "type": "Imperial champion",
+    "title": "Dain Orrow — The Bridge That Held",
+    "description": "Ordel's champion and one of the Seven Challengers. Dain is most useful around rivers, bridges, ferries, floods, and improvised defences. Keep his common-born perspective, generosity, and distrust of elites as both strengths and limitations.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Haakon Greywake — The Storm's Debt",
+      "Haakon Greywake",
+      "Storm's Debt",
+      "Skeld Maritime Empire",
+      "Kraken Champion",
+      "Former Reaver",
+      "Boarding Axe",
+      "Longship",
+      "Seven Challengers"
+    ],
+    "value": "HAAKON GREYWAKE — THE STORM'S DEBT.\n\nIDENTITY: Haakon Greywake is thirty-six, tall and thickly built, scarred by years at sea. He wears iron-reinforced mail and a dark sea-green cloak, carrying a battered round shield and broad boarding axe. His hands are marked by ropes and salt; he maintains his equipment because the sea punishes neglect.\n\nTHE RESCUE: Haakon once rescued survivors from an enemy vessel in a violent storm, sacrificing valuable cargo and risking his own crew. He later began recording the names of sailors killed in raids and compensating families when possible. He still carries guilt for voyages where he did neither.\n\nSTRENGTH: Boarding actions, close-quarter combat on unstable decks, shipboard command, crew cohesion, and reading weather and vessel condition. He knows that a victory can be lost if a captain forgets wind, water, hull damage, or crew exhaustion.\n\nFLAW: He believes redemption can be earned through enough brave acts. He sometimes risks too much trying to repay debts that cannot truly be settled.\n\nELDAR: Haakon admires Eldar's reputation for loyalty earned through competence. He wants to be the captain whose crew would follow him through a storm because they trust his judgement, not because they fear his axe. He cannot match Eldar's overall martial versatility.\n\nSTORY ARC: Haakon must sacrifice a chance to capture a celebrated enemy ship to rescue a smaller vessel trapped in a storm. Saving the crew may damage his standing among ambitious captains; abandoning them would destroy the code he claims to live by.",
+    "type": "Imperial champion",
+    "title": "Haakon Greywake — The Storm's Debt",
+    "description": "Skeld's champion and one of the Seven Challengers. Haakon is a dangerous boarding fighter and experienced captain in storm conditions, but his guilt can lead him to reckless attempts at redemption. Do not make his past harms disappear through one heroic act.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Garran Veld — The Thunder Stag",
+      "Garran Veld",
+      "Thunder Stag",
+      "Thornwald Empire",
+      "Stag Champion",
+      "War Mace",
+      "Forest Warfare",
+      "Heavy Armour",
+      "Seven Challengers"
+    ],
+    "value": "GARRAN VELD — THE THUNDER STAG.\n\nIDENTITY: Garran Veld is thirty-three, exceptionally strong and broad, though shorter than Eldar. He wears heavy forest-green plate with silver stag details, carries a large shield and wields a two-handed war mace. His armour is practical, built to withstand heavy blows rather than display wealth.\n\nTHE FLOODED RETREAT: During a retreat through flooded woodland, Garran stayed behind to keep a narrow road open for wounded soldiers and civilians. He returned badly injured and lost the men who volunteered to remain with him. He never calls the decision glorious; he believes they deserved to live.\n\nSTRENGTH: Heavy close combat, endurance, defensive fighting in forests, and disrupting an enemy formation. Once he commits to holding a position, he is difficult to move. His strength is most useful when armour, ground, and cohesion matter.\n\nFLAW: Anger rises quickly when he believes his people have been dishonoured. He can mistake an insult for a threat and turn a manageable dispute into a war that costs lives.\n\nELDAR: Garran sees Eldar as the rare warrior whose reputation rests on more than brute force. He wants to turn rage into discipline and fears that without ferocity he has little else to offer. He is not Eldar's equal in technical completeness or strategic versatility.\n\nSTORY ARC: An enemy commander deliberately provokes Garran, knowing that an emotional charge will expose his flank. Garran can answer with violence and risk his soldiers, or endure humiliation long enough to save them. His greatest victory may be refusing the fight he is most capable of winning.",
+    "type": "Imperial champion",
+    "title": "Garran Veld — The Thunder Stag",
+    "description": "Thornwald's champion and one of the Seven Challengers. Garran is devastating in close combat and defensive forest fighting but vulnerable to provocation and impulsive retaliation. His growth is control, not the loss of courage.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "The Seven Challengers of the Black Warrant",
+      "Seven Challengers",
+      "Champions of the Seven Empires",
+      "Torvan Keld",
+      "Mahir Qadren",
+      "Khasar Tegin",
+      "Caelia Varden",
+      "Dain Orrow",
+      "Haakon Greywake",
+      "Garran Veld",
+      "Eldar Garamov"
+    ],
+    "value": "THE SEVEN CHALLENGERS OF THE BLACK WARRANT.\n\nSeven formidable champions from the seven living empires are measured against the legend of Eldar Garamov. They are not seven copies of Eldar, nor do they secretly surpass him as complete warriors. Each embodies a different path to heroic stature and a different national virtue.\n\nGARAM — TORVAN KELD, THE WOLF AT THE GATE: winter endurance, defensive warfare, and unyielding solidarity; his flaw is treating suffering as proof of virtue.\nASHEN — MAHIR QADREN, THE SWORD THAT READS: analysis, fortification, and scholarly preparation; his flaw is treating people as variables and waiting too long for certainty.\nEASTERN STEPPE — KHASAR TEGIN, THE SPEAR OF THE OPEN SKY: mobility, mounted archery, and freedom; his flaw is mistaking independence for exemption from responsibility.\nAVARRA — DAME CAELIA VARDEN, THE FALCON'S LAST WALL: shield work, defensive leadership, and mountain passes; her flaw is obeying rules after circumstances change.\nORDEL — DAIN ORROW, THE BRIDGE THAT HELD: river crossings, improvisation, and protection of ordinary people; his flaw is distrusting elites before hearing them.\nSKELD — HAAKON GREYWAKE, THE STORM'S DEBT: boarding actions, seamanship, and crew loyalty; his flaw is trying to redeem past harms through reckless sacrifice.\nTHORNWALD — GARRAN VELD, THE THUNDER STAG: heavy combat, forest defence, and raw courage; his flaw is letting anger turn an insult into a costly war.\n\nELDAR'S PLACE: Eldar remains the setting's exceptional synthesis of physical prowess, swordsmanship, strategic judgment, discipline, command, and personal authority. The Challengers can rival him in a narrow speciality or under favourable circumstances; none should be declared his equal in every dimension. Their importance comes from independent stories, moral choices, failures, relationships, and consequences.\n\nNARRATIVE USE: The seven may meet Eldar as admirers, rivals, allies, critics, or opponents. They should not all challenge him to duels, and they should not exist solely to praise him. They must pursue their own duties and relationships even when Eldar is absent. Their decisions can change alliances, reputations, and the fate of their realms. Never determine the player's actions or dialogue.",
+    "type": "World lore / champion circle",
+    "title": "The Seven Challengers of the Black Warrant",
+    "description": "Reference card for the seven imperial champions. Each has a distinct specialty, moral dilemma, and limitation. Keep Eldar exceptional overall but do not make him effortlessly win every encounter. Give the challengers autonomous stories, relationships, political obligations, and consequences. Do not force a tournament or a confrontation unless events make it plausible.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Vhalzareth's Keep — The Hollow Crown Citadel",
+      "Vhalzareth's Keep",
+      "Hollow Crown Citadel",
+      "Black Sun",
+      "Pale Marshal",
+      "Ashen Host",
+      "Forgotten First Empire",
+      "Remote Fortress"
+    ],
+    "value": "VHALZARETH'S KEEP — THE HOLLOW CROWN CITADEL.\n\nThe Keep is a remote fortress built around the remnants of a seat of command from the Forgotten First Empire. It is not an eighth living empire. Its power is concentrated in its walls, defensible approaches, hidden stores, ruined outworks, old roads, concealed records, and the military force currently loyal to Vhalzareth or commanders associated with the Ashen Host.\n\nThe approach passes through difficult ground where a small garrison can delay a much larger force. Outer walls and abandoned works reveal successive periods of repair and destruction. Some passages are blocked; others may have been altered by later rulers. Maps are incomplete, and surviving local accounts disagree about the routes.\n\nThe Keep has limits. Its garrison needs food, fuel, water, medical supplies, replacement equipment, rest, and loyalty. Its supply routes are vulnerable, and its influence weakens with distance. The fortress cannot continuously project limitless force into every realm.\n\nThe Keep's heraldry is a fractured Hollow Crown on a black or ash-grey standard. It is distinct from Valedorn's crowned Lion, Garam's Direwolf, Ashen's Phoenix and Quill, and all seven imperial emblems.\n\nIts importance is both military and historical. Documents, inscriptions, old store ledgers, and alterations to the fortress may clarify the coalition that ended Vhalzareth's First Empire. None should be accepted as definitive without corroboration.",
+    "type": "Location / hostile stronghold",
+    "title": "Vhalzareth's Keep — The Hollow Crown Citadel",
+    "description": "Use as a separate location and hostile command centre, not as an eighth empire. Keep the fortress frightening but physically constrained. The Hollow Crown is its proposed emblem; the Seven Seals and First Empire history are revealed through evidence, not confirmed magic.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Princess Amara Garam — The Winter Reformer",
+      "Princess Amara Garam",
+      "Garam heir",
+      "Direwolf",
+      "Winter stores",
+      "Garam succession",
+      "Modernisation",
+      "Torvan Keld"
+    ],
+    "value": "PRINCESS AMARA GARAM — THE WINTER REFORMER.\n\nAmara is the recognised heir to King Rovan III in this proposed continuity. She studies winter provisions, road maintenance, storehouse records, provincial justice, and the hardships of remote communities. Rather than relying only on court reports, she travels with modest escorts and asks local stewards to explain how much food actually remains before the first deep snow.\n\nShe believes a ruler should reduce preventable deaths. Better granaries, repaired roads, practical trade agreements, and reliable emergency stores could preserve Garam's honour while making survival less needlessly costly. Some traditionalists call her soft because she wants to spend scarce resources on infrastructure instead of expanding the army.\n\nAmara is not naïve: she understands that roads and stores also support military operations. Her conflict is deciding which reforms can be afforded without undermining frontier defence. A bad harvest can make every choice cruel. She may respect Torvan Keld's courage while challenging his belief that suffering proves virtue.\n\nAmara's greatest test arrives when a reform saves one province but diverts provisions from another. Her good intentions do not guarantee that every outcome will be fair.",
+    "type": "character",
+    "title": "Princess Amara Garam — The Winter Reformer",
+    "description": "Amara is Garam's proposed heir, not an automatic sovereign if Rovan dies. Give her administrative competence, empathy, and practical limits. Her modernisation aims to reduce needless hardship without making Garam wealthy or militarily limitless.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Hadran Keld — The Crown's Winter Commander",
+      "Hadran Keld",
+      "Grand Constable of Garam",
+      "Garam Imperial Army",
+      "Winter Host",
+      "Direwolf"
+    ],
+    "value": "HADRAN KELD — THE CROWN'S WINTER COMMANDER.\n\nHadran Keld is the current Grand Constable of Garam and senior commander of its conventional Imperial Army. A veteran of winter campaigns, he is known for preparation, strict inspection, cold-weather discipline, and honest casualty reports. He checks grain stores, fodder, boot repairs, heating fuel, road conditions, and the condition of pack animals before approving an operation.\n\nHadran has ordered withdrawals that saved exhausted soldiers but cost him political favour. He refuses to sacrifice men merely to preserve a noble's reputation. His methods can seem severe because he expects officers to report shortages before they become disasters.\n\nHis flaw is an uncompromising manner. He sometimes turns useful allies into resentful opponents because he delivers correct warnings without tact. He can also become overly cautious when supply estimates are uncertain.\n\nHe serves King Rovan III and commands the Garam Imperial Army through the Crown's institutions. Eldar Garamov commands the Black Banner separately. Hadran and Eldar may coordinate or disagree, but neither automatically commands the other's forces.",
+    "type": "character",
+    "title": "Hadran Keld — The Crown's Winter Commander",
+    "description": "Hadran is the named current holder of Garam's Grand Constable office. Keep his authority over the conventional imperial army separate from Eldar's Black Banner. His competence does not eliminate the Empire's scarcity or guarantee success.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Prince Nadir Varkhan — The Heir Who Counts the Cost",
+      "Prince Nadir Varkhan",
+      "Ashen heir",
+      "Ashen Empire",
+      "Phoenix and Quill",
+      "Darius Varkhan",
+      "Imperial succession"
+    ],
+    "value": "PRINCE NADIR VARKHAN — THE HEIR WHO COUNTS THE COST.\n\nNadir is the proposed heir of Emperor Darius Varkhan. He is an accomplished administrator and mathematician who studies public accounts, road budgets, casualty reports, provincial complaints, and the cost of maintaining garrisons after conquest. He believes the Ashen Empire is powerful enough to consolidate what it already governs rather than expand indefinitely.\n\nHe is not a spotless reformer. Nadir enjoys imperial privilege, has benefited from the same administration he criticises, and sometimes frames human suffering in tables because numbers feel easier to confront than grieving families. He may also underestimate the political forces that expansion has unleashed.\n\nDarius sees Nadir's caution as a risk to imperial momentum. Nadir fears that his father's ambition will exhaust the provinces and leave an empire too large to defend. He must decide whether to oppose the Emperor openly, seek gradual reform, or preserve influence by remaining publicly loyal.\n\nNadir's succession is proposed, not yet an established constitutional outcome. The existing Imperial Succession and Regency Statute still governs the framework; his recognition and political support must be established by story events.",
+    "type": "character",
+    "title": "Prince Nadir Varkhan — The Heir Who Counts the Cost",
+    "description": "Nadir is a proposed Ashen heir. Do not treat him as a confirmed emperor or automatic regent. His conflict is reform from within a powerful system that benefits him.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Saran Temur — The Keeper of the Clans",
+      "Saran Temur",
+      "Eastern Steppe heir",
+      "Sun and Spear",
+      "Arslan Temur",
+      "Clan politics",
+      "Horse supply"
+    ],
+    "value": "SARAN TEMUR — THE KEEPER OF THE CLANS.\n\nSaran Temur is the proposed daughter and possible successor of Great Khan Arslan Temur. She is an exceptional organiser who remembers pasture routes, water sources, horse replacements, clan obligations, and the personal grievances that can unravel an alliance. Her strength is logistical and political rather than purely martial.\n\nShe wants treaties that make survival less dependent on repeated raids. Some elders see her as weakening the Steppe's traditions; others suspect she intends to centralise authority while speaking the language of freedom. Saran knows the clans need cooperation but fears a central court could become another power that tells them how to live.\n\nShe respects Arslan's ability to unite rivals but disagrees with the use of political hostages and punitive tribute. Her proposals still require concessions from clans that believe their autonomy is being threatened.\n\nSaran's status as successor is unresolved until the confederation recognises it. Her story should involve bargaining, loyalty, practical resource needs, and the difficult question of whether a united steppe can remain free.",
+    "type": "character",
+    "title": "Saran Temur — The Keeper of the Clans",
+    "description": "Saran is a proposed successor, not an automatic hereditary heir. Keep the Steppe's confederated politics and the costs of horse, water, and pasture management central to her story.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Tumar Bek — The Unbowed Clan Lord",
+      "Tumar Bek",
+      "Steppe rival",
+      "Sun and Spear",
+      "Eastern Steppe Empire",
+      "Clan autonomy",
+      "Grazing rights",
+      "Arslan Temur"
+    ],
+    "value": "TUMAR BEK — THE UNBOWED CLAN LORD.\n\nTumar Bek is a powerful clan leader who challenges Arslan Temur's diplomacy because he believes the Khan has compromised the grazing rights and autonomy of smaller clans. His people have lost pasture to changing routes and encroaching settled powers. Tumar fears that treaties designed by distant courts will leave his followers hungry when the next dry season arrives.\n\nHe is brave, accountable to his own people, and capable of keeping an agreement even while opposing the Great Khan. He is not a secret traitor or a villain who wants power for its own sake. He can negotiate hard, retaliate against encroachment, and protect rival-clan messengers under safe conduct.\n\nHis flaw is that he often assumes compromise will become permanent surrender. He may reject an arrangement that could protect his people because he distrusts the future consequences.\n\nTumar can become Arslan's strongest ally or most dangerous rival. The outcome depends on practical terms—land, water, trade, protection, and the recognition of clan autonomy—not an arbitrary revelation of evil.",
+    "type": "character",
+    "title": "Tumar Bek — The Unbowed Clan Lord",
+    "description": "Tumar is a principled rival whose conflict with Arslan concerns real material needs and political autonomy. Do not resolve the rivalry with a sudden betrayal unless evidence and conduct earn that turn.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Empress Yseld Avarenne — The High Watch",
+      "Yseld Avarenne",
+      "Avarran Empress",
+      "Falcon",
+      "Avarran High Empire",
+      "Mountain passes",
+      "Retreat at Grey Pass"
+    ],
+    "value": "EMPRESS YSELD AVARENNE — THE HIGH WATCH.\n\nYseld Avarenne rules the Avarran High Empire, where cliff fortresses and narrow passes have preserved independence for generations. She is austere, observant, and committed to the duty of keeping watch. She knows that a warning ignored can cost a province, and that a pass abandoned without planning can expose thousands.\n\nDuring the Retreat at Grey Pass, Yseld ordered the main force to withdraw before encirclement. The decision saved thousands but left a garrison surrounded. The official record describes a necessary military choice; the families of the lost defenders remember that their relatives were the ones left behind. Yseld does not demand forgiveness.\n\nHer strength is disciplined strategic caution and knowledge of Avarra's defensive geography. Her weakness is silence: she sometimes withholds explanations because she believes a ruler should bear blame without complaint, leaving the public to fill the silence with rumours.\n\nYseld supports roads and tunnels where they improve defence, but knows new routes threaten the noble houses that control old passes. Her reign tests whether Avarra can modernise without sacrificing the local obligations that sustain its garrisons.",
+    "type": "character",
+    "title": "Empress Yseld Avarenne — The High Watch",
+    "description": "Avarra's sovereign is capable but not universally loved. Her retreat at Grey Pass is a disputed historical event within her reign and should have lasting human and political consequences.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Renna Vale — The Engineer Who Opened the Pass",
+      "Renna Vale",
+      "Avarran engineer",
+      "Falcon",
+      "Mountain roads",
+      "Tunnel works",
+      "Modernisation"
+    ],
+    "value": "RENNA VALE — THE ENGINEER WHO OPENED THE PASS.\n\nRenna Vale is an imperial engineer determined to build safer mountain roads, stronger bridges, and tunnels that reduce the danger of being cut off by snow. She studies stone, drainage, gradients, timber supports, labour capacity, and the cost of maintaining works after the builders leave.\n\nHer projects threaten the hereditary houses that control traditional passes. Those houses argue that tunnels could let an enemy bypass their fortresses; Renna counters that reliable roads can also resupply garrisons and save civilians during storms.\n\nRenna is talented but not infallible. An early retaining wall failed after heavy rain, injuring workers and damaging a supply convoy. She publicly accepted responsibility and revised her design, but her opponents still use the failure to challenge her entire programme.\n\nShe believes the empire can modernise without losing its identity. Her story asks whether a practical innovation can survive political sabotage, budget limits, and the real risk that a road built for defence can also be used by an invader.",
+    "type": "character",
+    "title": "Renna Vale — The Engineer Who Opened the Pass",
+    "description": "Renna is a capable engineer whose innovations have genuine costs and risks. Do not make engineering projects succeed automatically or turn every noble opponent into a caricature.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Empress Talia Ordel — Keeper of the Current",
+      "Talia Ordel",
+      "Ordel Empress",
+      "Trout",
+      "River Empire",
+      "Flood protection",
+      "River tolls",
+      "Grain compact"
+    ],
+    "value": "EMPRESS TALIA ORDEL — KEEPER OF THE CURRENT.\n\nTalia Ordel inherited a river empire divided by toll disputes, wartime monopolies, and repeated floods. She wants common standards for river tolls, better embankments, safer ferries, and repairs to the bridges that sustain trade. She knows that a ruler who cannot move food cannot claim to govern well.\n\nHer reforms create losers. Abolishing an unjust toll can leave a garrison unpaid; financing a new embankment can require a levy from villages already damaged by floods. Merchants demand predictable law but may profit from wartime scarcity. Talia must distinguish public need from political convenience.\n\nShe is empathetic but not sentimental. She reads supply accounts and listens to ferrymen, though she can underestimate how fiercely a local guild will defend its privileges. Her court measures success in cargo moved, grain delivered, and crossings kept open; those measurements can obscure families whose livelihoods have been lost to the same policies.\n\nTalia's strength is managing interdependence. Her weakness is that every reform redistributes costs, and someone must carry them.",
+    "type": "character",
+    "title": "Empress Talia Ordel — Keeper of the Current",
+    "description": "Talia is Ordel's proposed sovereign. Let her govern through water, grain, tolls, bridges, and the political consequences of reform. No policy should be cost-free.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Jorin Vass — The River Marshal",
+      "Jorin Vass",
+      "River Marshal",
+      "Ordel",
+      "Trout",
+      "Bridge warfare",
+      "Great Flood",
+      "Dain Orrow"
+    ],
+    "value": "JORIN VASS — THE RIVER MARSHAL.\n\nJorin Vass commands Ordel's river campaigns and studies currents, water levels, bridge strengths, crossing points, and the routes through which food and ammunition can move. He is practical and meticulous, but not cold. He knows soldiers are not the only people endangered when an army changes its route.\n\nDuring a retreat, Jorin withdrew the army before it could be surrounded. The choice saved thousands of soldiers but left a town exposed to capture. The military report supports the decision; the civilians who remained behind have reason to resent it. Jorin refuses to falsify the facts or call the loss unavoidable without examining what could have been done differently.\n\nHis flaw is that he can retreat into operational language when confronted by grief. He finds it easier to explain a map than to speak to a bereaved family.\n\nJorin respects Dain Orrow's knowledge of crossings but sometimes finds Dain's distrust of officials obstructive. Their cooperation can save a town; their disagreements can leave a vital bridge unguarded.",
+    "type": "character",
+    "title": "Jorin Vass — The River Marshal",
+    "description": "Jorin is a capable river commander whose decisions have human costs. Keep terrain, water levels, and supply relevant, and do not make his retreats automatically correct or automatically cowardly.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Mina Pell — The Merchant's Ledger",
+      "Mina Pell",
+      "Ordel merchant heir",
+      "Trout",
+      "River trade",
+      "Wartime transport",
+      "Flood relief"
+    ],
+    "value": "MINA PELL — THE MERCHANT'S LEDGER.\n\nMina Pell is heir to a wealthy Ordel transport house whose barges carry grain, timber, and military supplies. She understands freight capacity, river tolls, insurance, credit, convoy risk, and the difference between a contract that looks profitable and one that leaves a ship stranded upriver.\n\nHer family grew wealthy during wartime transport. Mina has quietly financed the repair of ferry landings and mills in damaged villages, but she refuses to pretend charity can compensate for every price increase her house imposed during shortages.\n\nShe believes the river economy can be reformed through transparent contracts, standard tolls, and protected civilian grain shipments. She also knows that these reforms may reduce her family's profits and provoke retaliation from officials and guilds who benefit from current arrangements.\n\nMina's flaw is her belief that a well-designed contract can solve more human problems than it actually can. Her story asks whether a person can change an institution while continuing to benefit from its abuses.",
+    "type": "character",
+    "title": "Mina Pell — The Merchant's Ledger",
+    "description": "Mina should be commercially intelligent, morally complicated, and constrained by family interests. Her charitable work is real but does not erase her family's profiteering.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Sea-Empress Ysra Hald — The Kraken's Crown",
+      "Ysra Hald",
+      "Sea-Empress",
+      "Skeld",
+      "Kraken",
+      "Maritime Empire",
+      "Safe harbour",
+      "Reaving"
+    ],
+    "value": "SEA-EMPRESS YSRA HALD — THE KRAKEN'S CROWN.\n\nYsra Hald rose from service at sea to rule Skeld's maritime empire. She understands ship repairs, provisions, tides, crew discipline, harbour politics, and the difference between a brave voyage and a pointless sacrifice. She has prohibited attacks on vessels that clearly surrender, arguing that a sea empire without enforceable rules will eventually find every port closed against it.\n\nYsra also demands tribute from ports too weak to resist and cannot erase the damage caused by raids she commanded in earlier years. Some coastal communities refuse her envoys; some Skeld captains consider her restrictions a betrayal of their traditions. Others believe she is the only ruler who can make the empire's maritime power last.\n\nHer strength is balancing a fleet, merchant interests, port security, and the political ambitions of captains who value independence. Her weakness is that she can mistake control of sea lanes for consent from the people living on them.\n\nYsra's reign tests whether Skeld can build lasting trade and maritime law without disguising coercion as commerce.",
+    "type": "character",
+    "title": "Sea-Empress Ysra Hald — The Kraken's Crown",
+    "description": "Ysra is Skeld's proposed sovereign. Keep the contradiction between maritime law and a history of reaving active. She should be able to make good decisions and still be responsible for prior harm.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Eira Hald — The Navigator Beyond the Chart",
+      "Eira Hald",
+      "Skeld heir",
+      "Kraken",
+      "Navigation",
+      "Exploration",
+      "Maritime trade"
+    ],
+    "value": "EIRA HALD — THE NAVIGATOR BEYOND THE CHART.\n\nEira Hald is the proposed heir to Sea-Empress Ysra and a gifted navigator who collects sailors' accounts, learns foreign languages, studies tides, and pays attention to local knowledge dismissed by proud captains. She believes exploration and reliable trade could make Skeld richer than reaving alone.\n\nHer voyages are not innocent of power. Armed ships bearing Skeld's banner can intimidate a harbour even if their declared purpose is mapping or trade. Eira must confront the possibility that a route opened for commerce becomes the first step toward coercion.\n\nShe respects sailors who admit uncertainty and distrust captains who claim the sea always obeys them. Her flaw is that she can become so committed to the promise of discovery that she underestimates the people who will live with its consequences.\n\nHer succession is proposed rather than settled. Captains, merchants, ports, and the imperial court may disagree about whether exploration should be a public mission, a private venture, or an instrument of expansion.",
+    "type": "character",
+    "title": "Eira Hald — The Navigator Beyond the Chart",
+    "description": "Eira is a proposed Skeld heir and navigator. Her stories should explore exploration, trade, coercion, and the difference between discovery and entitlement.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Empress Maelin Thornhart — The Storm's Restraint",
+      "Maelin Thornhart",
+      "Thornwald Empress",
+      "Stag",
+      "Forest empire",
+      "Heavy infantry",
+      "Storm campaign"
+    ],
+    "value": "EMPRESS MAELIN THORNHART — THE STORM'S RESTRAINT.\n\nMaelin Thornhart rules a forested empire of armoured retainers, ancient houses, muddy roads, and storm-beaten coasts. She is decisive and protective of her people. Her nobles respect strength and often expect insults to be answered forcefully; Maelin has used that expectation to keep rival houses from openly challenging her authority.\n\nAfter a campaign was shattered by storms and flooded roads, Maelin grew weary of funerals and began questioning the custom that every slight demands retaliation. She is not pacifist and knows that weakness can invite aggression. Her difficulty is distinguishing a real threat from an insult designed to provoke her.\n\nHer strength is personal authority, defensive planning, and understanding the rivalries among the great houses. Her weakness is anger when she believes another ruler has treated her subjects as expendable. A diplomatic meeting can collapse because she answers a deliberate insult too sharply.\n\nMaelin must decide whether restraint can be presented as a form of strength in a culture that admires fury.",
+    "type": "character",
+    "title": "Empress Maelin Thornhart — The Storm's Restraint",
+    "description": "Maelin is Thornwald's proposed sovereign. Keep her powerful and politically capable but vulnerable to provocation and the cost of feud-based politics.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Prince Orren Thornhart — The Funeral Singer",
+      "Orren Thornhart",
+      "Thornwald heir",
+      "Stag",
+      "Funeral songs",
+      "Heavy armour",
+      "War cost"
+    ],
+    "value": "PRINCE ORREN THORNHART — THE FUNERAL SINGER.\n\nOrren Thornhart was raised to wear heavy armour and lead from the front. He is a capable young commander whose public reputation rests on courage and refusal to abandon a position. In private, he writes funeral songs for fallen soldiers—including enemies whose bodies were returned to their families.\n\nOrren believes the cost of war should be acknowledged rather than glorified. He does not believe peace is always possible; he believes that leaders should not use brave language to hide preventable losses. The difficulty is that he has built his standing on the martial image he is beginning to question.\n\nSome nobles will interpret restraint as weakness. If he proves his courage through violence, he risks becoming the ruler he privately fears. His story should force him to balance personal grief, military duty, inheritance, and the expectations of a culture that remembers insults for generations.",
+    "type": "character",
+    "title": "Prince Orren Thornhart — The Funeral Singer",
+    "description": "Orren is a proposed Thornwald heir. His private writing offers a human counterpoint to the empire's martial culture. Do not make him secretly cowardly or instantly pacifist.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Sela Fen — The Field Surgeon's Oath",
+      "Sela Fen",
+      "Thornwald surgeon",
+      "Stag",
+      "Field medicine",
+      "Wounded soldiers",
+      "Medical supplies"
+    ],
+    "value": "SELA FEN — THE FIELD SURGEON'S OATH.\n\nSela Fen is a skilled field surgeon who treats wounded soldiers regardless of their banners. She works with limited clean water, linen, tools, light, and time. She can identify injuries that will worsen without treatment and insists that commanders make practical arrangements for evacuation before a battle becomes a rout.\n\nKnights respect her skill, while some officers resent her refusal to prioritise a noble solely because of rank. Sela believes that authority creates obligations, including the duty to protect wounded people from unnecessary cruelty. But she is not a miracle worker: infection, blood loss, exposure, and shortages still kill people she tries to save.\n\nHer flaw is that she can become harsh with commanders who ignore medical reality, even when her anger makes them less willing to cooperate. She remembers patients who survived and those she could not help, and she refuses to call a preventable death glorious.\n\nSela's story can reveal the cost of war through practical choices: whom to evacuate first, when to risk a dangerous journey, and how to treat an enemy who may later return to battle.",
+    "type": "character",
+    "title": "Sela Fen — The Field Surgeon's Oath",
+    "description": "Sela is a proposed Thornwald surgeon. Keep medicine grounded in medieval limitations, scarce supplies, infection risk, and triage. Her compassion does not make her able to save everyone.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Garam's Winter Ledger and Storehouse Oath",
+      "Garam Winter Ledger",
+      "Storehouse Oath",
+      "Garam Empire",
+      "Direwolf",
+      "Winter supply",
+      "Grain reserves",
+      "Fuel stores"
+    ],
+    "value": "GARAM'S WINTER LEDGER AND STOREHOUSE OATH.\n\nEvery northern district is expected to maintain a winter ledger recording grain, dried food, preserved meat, fuel, fodder, medicine, road condition, shelter capacity, and the number of people likely to need relief if a pass closes. The ledger is an administrative tool, not a guarantee that a storehouse is full. False counts, spoiled grain, theft, transport failure, and an unexpectedly severe winter can turn a neat page into a disaster.\n\nThe Storehouse Oath requires appointed stewards and local lords to report shortages honestly and release emergency provisions under defined conditions. A steward who conceals a shortage can be held responsible for deaths caused by the delay. Yet punishment can also discourage truthful reporting if officials fear being blamed for every failure.\n\nThe system expresses Garam's belief that honour is proven by fulfilling practical obligations, not by displaying courage after preventable disaster. It also exposes the Empire's limits: short growing seasons, low surplus, expensive transport, and reliance on imports remain central strategic constraints.",
+    "type": "World lore / civic obligation",
+    "title": "Garam's Winter Ledger and Storehouse Oath",
+    "description": "Use Garam's ledger to give winter scarcity concrete consequences. It must reveal shortages and trade-offs rather than magically provide supplies. The Oath can be enforced imperfectly and may be abused by local power holders.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Avarran Pass Oaths and Feudal Muster",
+      "Avarran Pass Oaths",
+      "Falcon",
+      "Avarran High Empire",
+      "Feudal muster",
+      "Mountain defence",
+      "Pass lords"
+    ],
+    "value": "AVARRAN PASS OATHS AND FEUDAL MUSTER.\n\nAvarran nobles hold hereditary responsibilities for guarding named mountain passes, maintaining watchtowers, supplying garrisons, and mustering troops when the imperial Crown calls. The oath records the lord's duties, the number and condition of forces expected, the stores maintained, and the circumstances in which a pass may be closed to civilians or allied troops.\n\nThe system allows Avarra to defend difficult terrain without maintaining a single enormous permanent field army. It also gives pass lords substantial leverage. A noble may claim a road is unsafe, demand concessions before opening a route, or delay troops while disputing the wording of a summons.\n\nReformers argue that better roads and central engineers could make defence more reliable. Traditionalists fear that modern routes will bypass their fortresses and weaken local duty. Any change requires labour, money, long-term maintenance, and a political settlement.",
+    "type": "Political institution / military custom",
+    "title": "Avarran Pass Oaths and Feudal Muster",
+    "description": "Avarran feudal obligations should produce concrete military strengths and political friction. Pass oaths are not magical barriers and do not make every fortress invulnerable.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Ordel River Compact and Flood Law",
+      "Ordel River Compact",
+      "Flood Law",
+      "Trout",
+      "Ordel River Empire",
+      "Bridge tolls",
+      "River transport",
+      "Grain convoy"
+    ],
+    "value": "ORDEL RIVER COMPACT AND FLOOD LAW.\n\nOrdel's River Compact establishes shared rules for bridge maintenance, ferry access, river tolls, grain convoys, embankments, and emergency action during floods. Local authorities must report damage and cooperate when a crossing's failure would strand an entire district. The Compact helps move trade and armies, but it cannot prevent every flood or guarantee that all local officials obey its terms.\n\nCosts are disputed. A bridge guild may demand payment before repairs; a town may refuse to fund embankments upstream; merchants may push for priority passage while grain buyers fear shortages. During war, military commanders can demand control of a bridge for security, disrupting civilian movement and trade.\n\nThe law makes Ordel powerful because goods and food can move in normal conditions, but it also reveals the empire's interdependence. A river route is only as reliable as the weakest crossing and the people willing to maintain it.",
+    "type": "Political institution / civic law",
+    "title": "Ordel River Compact and Flood Law",
+    "description": "Use this card to make river logistics political and material. The Compact cannot erase flood risk or commercial conflict; bridges, repairs, tolls, and grain movement always have costs.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Skeld Safe Harbour and Articles of the Sea",
+      "Skeld Safe Harbour",
+      "Articles of the Sea",
+      "Kraken",
+      "Skeld Maritime Empire",
+      "Surrendered vessel",
+      "Sea law",
+      "Harbour rights"
+    ],
+    "value": "SKELD SAFE HARBOUR AND ARTICLES OF THE SEA.\n\nSkeld's maritime articles define the obligations owed to shipwreck survivors, surrendered vessels, neutral merchants, harbour stewards, and crews travelling under negotiated safe conduct. The rules are partly written law and partly custom enforced through reputation, compensation, and the threat of commercial exclusion.\n\nCaptains disagree over what counts as surrender, whether goods found after a shipwreck may be claimed, and how far a safe-conduct promise extends beyond a named harbour. Some enforce the articles because they believe a sea empire needs stable trade; others obey only when a witness or powerful captain is present.\n\nThe Sea-Empress may punish a captain who violates the rules, but enforcement depends on evidence, port cooperation, and political will. A captain who returns a crew safely may still demand harsh tribute under a separate agreement. Safe harbour is not the same as equal treatment or permanent peace.",
+    "type": "Political institution / maritime custom",
+    "title": "Skeld Safe Harbour and Articles of the Sea",
+    "description": "Keep Skeld's maritime law imperfect and politically contested. Safe harbour can protect lives while trade, tribute, and reaving remain sources of conflict.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Thornwald Guest Right and Blood Feud Law",
+      "Thornwald Guest Right",
+      "Blood Feud Law",
+      "Stag",
+      "Thornwald Empire",
+      "Guest right",
+      "Blood feud",
+      "Forest nobles"
+    ],
+    "value": "THORNWALD GUEST RIGHT AND BLOOD FEUD LAW.\n\nThornwald's customary law requires a recognised host to protect a guest who has entered under declared safe conduct, even when the guest is a political rival. The custom allows negotiations to take place in a realm known for pride and rapid retaliation. A host who murders a protected guest may face disgrace, refusal of service by allied houses, or armed retaliation.\n\nThe same society recognises blood feuds in some regions. Families may demand compensation or vengeance for deaths, and the law's boundaries vary by province and noble compact. Some rulers have tried to limit feuds through formal settlement; others preserve them as a means of maintaining honour and authority.\n\nGuest right and feud law can conflict. A guest may be responsible for a past killing, while the host's duty requires protection until the agreed meeting concludes. The custom does not make all parties virtuous. It creates a rule that characters must decide whether to honour when doing so carries a real cost.",
+    "type": "Political custom / customary law",
+    "title": "Thornwald Guest Right and Blood Feud Law",
+    "description": "Use guest right and blood feud as competing customary obligations, not as a simplistic culture-wide morality. Enforcement varies by region and depends on status, witnesses, and political power.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "The Seven Imperial Emblems and the Lion Crown",
+      "Seven Imperial Emblems",
+      "Garam Direwolf",
+      "Ashen Phoenix and Quill",
+      "Eastern Steppe Sun and Spear",
+      "Avarran Falcon",
+      "Ordel Trout",
+      "Skeld Kraken",
+      "Thornwald Stag",
+      "Valedorn Lion",
+      "Hollow Crown"
+    ],
+    "value": "THE SEVEN IMPERIAL EMBLEMS AND THE LION CROWN.\n\nThe seven living empires are distinguished by their heraldry and the landscapes, obligations, and forms of power associated with them.\n\nGARAM — THE DIREWOLF: ice white, midnight blue, weathered iron, extreme winters, endurance, strict honour, and disciplined defensive warfare. Garam is not the richest empire; survival and supply are persistent constraints.\nASHEN — THE PHOENIX AND QUILL: parchment ivory, charcoal, and burnt copper; scholarly achievement, calligraphy, science, administration, engineering, trade, and conquest.\nEASTERN STEPPE — THE SUN AND SPEAR: sun gold, rust red, dark leather, open grasslands, caravan routes, mounted mobility, clan autonomy, and the freedom that must be defended.\nAVARRAN — THE FALCON: sky blue, white, and steel; mountain fortresses, watchtowers, elite knights, feudal pass obligations, and the struggle over modernization.\nORDEL — THE TROUT: river blue, banner red, and silver; fertile floodplains, river commerce, bridges, grain routes, and recurring contests over crossings.\nSKELD — THE KRAKEN: deep sea green, iron grey, and salt white; rocky coasts, longships, salt, iron, maritime law, exploration, trade, and a legacy of reaving.\nTHORNWALD — THE STAG: forest green, storm silver, and antler gold; ancient woods, violent weather, heavy infantry, guest right, blood feuds, and martial pride.\n\nVALEDORN'S CROWN — THE LION: a crowned golden lion on crimson. The Lion belongs to the Crown as a political institution, not to one claimant. Isolde, Edric, Roderic, Maerwynn, and Eldar all contest the future of the same kingdom; none automatically owns the Crown's history.\nVHALZARETH'S KEEP — THE FRACTURED HOLLOW CROWN: a separate ancient hostile emblem, not one of the seven living empire symbols and not proof of supernatural power.\n\nThese identities are not personality laws. Individuals may reject their culture's assumptions, and each realm contains internal disagreements. Heraldry should distinguish the powers without making them morally uniform.",
+    "type": "World lore / heraldry",
+    "title": "The Seven Imperial Emblems and the Lion Crown",
+    "description": "Use this card to keep heraldry and world geography consistent. Seven living empires exist alongside Valedorn as a kingdom and Vhalzareth's Keep as a separate fortress. Veyrmark, the theocratic state, the Marcher League, and other independent polities remain separate entities. The Forgotten First Empire is historical, not a living eighth empire.",
+    "useForCharacterCreation": false
   }
 ]
