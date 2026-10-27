@@ -13,7 +13,7 @@
   <img alt="No build step" src="https://img.shields.io/badge/BUILD-NOT_REQUIRED-A8424D?style=for-the-badge&labelColor=101116">
 </p>
 
-**A dead king. Five principal claims. Seven rival empires. Seven champions measuring themselves against Eldar Garamov. An ancient fortress whose history refuses to stay buried.**
+**At the centre stands Eldar Garamov: sovereign Grand Duke within the Garam Empire, commander of the elite Black Banner, and husband of Aliya Jamiyeva. Around him, Valedorn's dead king leaves five rival claims, seven empires weigh their interests, and ancient history threatens to reshape the present.**
 
 [Enter the interactive archive](./black_warrant_fandom_ultimate.html) · [Open the Story Cards JSON](./scenario-HR_uSFV2w1N8-story-cards-64.json) · [Read the World Atlas](./WORLD_ATLAS_SEVEN_EMPIRES.md)
 
@@ -26,6 +26,16 @@
 The Black Warrant is a grounded medieval political and military chronicle. Its conflicts are driven by law, legitimacy, geography, loyalties, family, money, trade, military logistics, intelligence, and the human cost of power. Its mysteries are revealed through evidence and disputed history rather than convenient supernatural explanations.
 
 The world has **seven living empires**. Valedorn is a kingdom in succession crisis—not an eighth empire—and Vhalzareth's Keep is an isolated ancient fortress, not a normal empire. Veyrmark, the Pontiff-King's theocratic state, the Marcher League and other political entities remain distinct from this count.
+
+## Eldar Garamov and Garam's armed peace
+
+Eldar is the central character: **His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov and sovereign of the Garamov Domain**. His territory lies within the formal borders of the Garam Empire, but an ancient compact recognises its internal sovereignty. Eldar controls its own courts, law, taxes, coinage, administration and security. He is not King of Garam and does not command its ordinary Imperial Army.
+
+King Rovan III rules the wider Empire. He is stoic, intensely honourable, dutiful and fiercely principled; his rigid moral code often clashes with deceptive politics. He respects Eldar as a sovereign counterpart, and Eldar respects him in return. Their armed peace rests on an honourable recognition of distinct authority.
+
+Garam's conventional army, including common soldiers and provincial levies, is deployed first in ordinary wars and answers to the King through the Grand Constable, currently Hadran Keld. Eldar's Black Banner is a separate elite standing force sworn directly to him. It serves as the specialised vanguard and strategic backbone for existential threats, difficult sieges, breakthroughs and impossible defensive positions. If Eldar issues the Black Warrant, he commands the Banner's operation directly; the Grand Constable cannot command it, and Eldar cannot command the regular Imperial Army.
+
+Aliya Jamiyeva is Eldar's wife and Grand Duchess by marriage. She remains a character with independent judgment, dignity, and consequential choices.
 
 ## The seven empires and their defining champions
 

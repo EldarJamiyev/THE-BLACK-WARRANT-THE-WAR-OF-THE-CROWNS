@@ -22,6 +22,16 @@ Garam is **not the richest empire**. Short growing seasons, sparse settlement, e
 **Champion:** **Torvan Keld — The Wolf at the Gate.** A common-born veteran who rescued an isolated settlement during the Winter of Empty Hearths. He inspires soldiers but must learn that honour is not measured by how many people he persuades to die beside him.  
 **Other key people:** King Rovan III, Princess Amara Garam, Hadran Keld, Grand Constable of the conventional imperial army.
 
+#### The Crown, House Garamov, and the Black Banner
+
+King Rovan III rules the Garam Empire and its ordinary provinces. He is stoic, intensely honourable, dutiful, and fiercely principled; deceptive court politics often clash with his rigid moral compass. He respects Eldar Garamov as a formidable sovereign and man of principle, and Eldar respects the King in return.
+
+House Garamov's domain lies within Garam's formal borders but is self-governing under an ancient compact. **His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov**, rules it as an absolute sovereign: he makes and enforces its laws, maintains its own courts and administration, taxes its people, mints its own coin, and controls internal security. He answers to no imperial official. The King retains the imperial Crown and ordinary army but does not impose routine imperial law inside Eldar's domain. Their relationship is an armed peace founded on mutual respect and recognition of distinct authority—not subordination.
+
+The Garam Imperial Army is Garam's normal primary force, made up of professionals, provincial levies, common soldiers, garrisons, engineers, and cavalry. It is commanded by King Rovan III through the Grand Constable, currently Hadran Keld. In an ordinary war, that army is deployed first.
+
+The **Black Banner** is Eldar's personal elite standing force and a specialised strategic backbone for existential crises, not a generic levy or a branch of the Imperial Army. It serves as the vanguard in high-stakes sieges and breakthroughs and may be committed to positions ordinary forces struggle to hold. When an existential threat arises, or Eldar issues the **Black Warrant** as an absolute execution order, he commands the Banner directly and the battle falls under his tactical control. Its feared maxim is no quarter to the designated enemy force; civilians and unrelated noncombatants are not the target. The Grand Constable cannot command the Banner, and Eldar does not command the ordinary Imperial Army. This separation is a central fact of Garam's political order.
+
 ### 2. Ashen Empire — The Phoenix and Quill
 
 **Heraldry:** parchment ivory, charcoal, burnt copper.  
