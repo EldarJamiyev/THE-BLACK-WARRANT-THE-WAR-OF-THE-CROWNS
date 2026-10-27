@@ -66,6 +66,8 @@ The Seven Seals are an evidence-driven historical mystery. Conflicting chronicle
 | **`WORLD_ATLAS_SEVEN_EMPIRES.md`** | Compact canon reference for heraldry, strengths, limitations, heroes, Valedorn, and Vhalzareth's Keep. |
 | **`index.html`** | Root landing page and redirect to the full archive for GitHub Pages. |
 | **`README.md`** | Project overview, canon guide, setup instructions, and archive features. |
+| **`scripts/validate-world-canon.mjs`** | Zero-dependency Node.js checks for JSON parsing, card-count and ID alignment, canon identities, and inline JavaScript syntax. |
+| **`.github/workflows/validate-world-canon.yml`** | Runs the canon validator on relevant pushes and pull requests. |
 
 ## Open the archive
 
@@ -85,6 +87,16 @@ The archive is a standalone HTML application. No package installation, build com
 4. Use the URL GitHub shows after publication completes.
 
 The presence of `index.html` does not by itself mean GitHub Pages is enabled.
+
+## Canon consistency check
+
+The repository includes a zero-dependency validator. With Node.js 20 or later installed, run:
+
+```bash
+node scripts/validate-world-canon.mjs
+```
+
+It checks that the source JSON and embedded HTML index contain the same 181 sequential card IDs, verifies the seven heraldic identities and champion roster, checks the README/Atlas/landing-page references, and syntax-checks the archive's inline JavaScript. GitHub Actions runs the same check on relevant pushes and pull requests.
 
 ## Archive tools
 
