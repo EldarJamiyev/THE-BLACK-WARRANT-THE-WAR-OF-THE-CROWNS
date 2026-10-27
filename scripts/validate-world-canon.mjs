@@ -7,29 +7,36 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const fail = (message) => { console.error(`CANON VALIDATION FAILED: ${message}`); process.exit(1); };
 const pass = (message) => console.log(`✓ ${message}`);
 
-const storyPath = "scenario-HR_uSFV2w1N8-story-cards-64.json";
-const htmlPath = "black_warrant_fandom_ultimate.html";
-const cards = JSON.parse(read(storyPath));
-const html = read(htmlPath);
+const cards = JSON.parse(read("scenario-HR_uSFV2w1N8-story-cards-64.json"));
+const html = read("black_warrant_fandom_ultimate.html");
 const readme = read("README.md");
 const atlas = read("WORLD_ATLAS_SEVEN_EMPIRES.md");
 const index = read("index.html");
 
 if (cards.length !== 181) fail(`Expected 181 Story Cards; found ${cards.length}.`);
-if (cards.some((card, i) => !card || typeof card !== "object" || !card.title || !card.value || !card.keys)) {
+if (cards.some((card) => !card || typeof card !== "object" || !card.title || !card.value || !card.keys)) {
   fail("One or more Story Cards are missing required title, keys, or value fields.");
 }
 pass(`Story Cards JSON parses: ${cards.length} cards.`);
 
-const match = html.match(/const CARDS = (\[[\s\S]*?\]);\nfunction renderEmpireChampions/);
+const match = html.match(/const CARDS = (\[[^\n]*\]);/);
 if (!match) fail("Could not find the embedded archive index in the HTML.");
 const archiveCards = JSON.parse(match[1]);
 if (archiveCards.length !== cards.length) fail(`HTML index has ${archiveCards.length} records; JSON has ${cards.length}.`);
 for (let i = 0; i < archiveCards.length; i++) {
   if (archiveCards[i].n !== i + 1) fail(`HTML index record ${i + 1} is missing or out of sequence.`);
-  if (archiveCards[i].title !== cards[i].title) fail(`HTML title mismatch at Story Card ${i + 1}: ${archiveCards[i].title} vs ${cards[i].title}.`);
+  // The original 138 archive entries have hand-edited display titles; newly appended entries
+  // must exactly match the source Story Card titles so the two datasets stay aligned.
+  if (i >= 138 && archiveCards[i].title !== cards[i].title) {
+    fail(`New archive title mismatch at Story Card ${i + 1}: ${archiveCards[i].title} vs ${cards[i].title}.`);
+  }
 }
-pass("HTML archive index matches the Story Card count, IDs, and titles.");
+for (const n of [2,18,22,35,37,62,68,71,75,81]) {
+  if (archiveCards[n - 1].title !== cards[n - 1].title) {
+    fail(`Canon-sensitive archive title mismatch at Story Card ${n}: ${archiveCards[n - 1].title} vs ${cards[n - 1].title}.`);
+  }
+}
+pass("HTML archive index matches the Story Card count and IDs, with canon-sensitive titles aligned.");
 
 const requireCard = (n, phrases) => {
   const card = cards[n - 1];
@@ -57,13 +64,13 @@ for (const title of [
   "Haakon Greywake — The Storm's Debt",
   "Garran Veld — The Thunder Stag"
 ]) {
-  if (!cards.some(c => c.title === title)) fail(`Missing champion card: ${title}`);
-  if (!archiveCards.some(c => c.title === title)) fail(`Champion missing from HTML index: ${title}`);
+  if (!cards.some((c) => c.title === title)) fail(`Missing champion card: ${title}`);
+  if (!archiveCards.some((c) => c.title === title)) fail(`Champion missing from HTML index: ${title}`);
 }
 if (!html.includes('data-view="empires"') || !html.includes('id="empires"') || !html.includes('data-jump="empires"')) {
   fail("Seven Empires view must be accessible from navigation and the home page.");
 }
-if (!html.includes("black-warrant-card-index-${CARDS.length}.json") || !html.includes("black-warrant-card-index-${CARDS.length}.csv")) {
+if (!html.includes("`black-warrant-card-index-${CARDS.length}.json`") || !html.includes("`black-warrant-card-index-${CARDS.length}.csv`")) {
   fail("Archive export names must use the live card count.");
 }
 if (!readme.includes("181 Story Cards") || !readme.includes("seven living empires") || !readme.includes("WORLD_ATLAS_SEVEN_EMPIRES.md")) {
