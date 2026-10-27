@@ -23,7 +23,7 @@
 ---
 
 > [!IMPORTANT]
-> **The source of truth for AI Dungeon is the Story Card JSON.** The website, README, and map help readers navigate the setting, but facts that the Dungeon AI must remember belong in Story Cards. The JSON contains **233 visible, searchable cards**; the map links locations, routes and proposed frontiers to their dedicated entries.
+> **The source of truth for AI Dungeon is the Story Card JSON.** This repository contains **233 Story Cards** that AI Dungeon can use as runtime knowledge. The website, README, and map help readers navigate the setting, but facts that the Dungeon AI must remember belong in Story Cards. The JSON contains **233 visible, searchable cards**; the map links locations, routes and proposed frontiers to their dedicated entries.
 
 ## The chronicle at a glance
 
