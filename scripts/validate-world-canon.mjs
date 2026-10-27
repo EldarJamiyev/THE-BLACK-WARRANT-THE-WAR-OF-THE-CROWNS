@@ -119,8 +119,16 @@ for (const title of atlasCardTitles) {
   if (!cards.some((c) => c.title === title)) fail(`Missing required atlas Story Card: ${title}`);
   if (!archiveCards.some((c) => c.title === title)) fail(`Required atlas Story Card missing from HTML index: ${title}`);
 }
-const frontierPairs = [...worldMapJs.matchAll(/\{"a":"[^"]+","b":"[^"]+"/g)];
-if (frontierPairs.length !== 12) fail(`Expected 12 proposed border pairs in the map; found ${frontierPairs.length}.`);
+const borderRegisterMatch = worldMapJs.match(/const borderPairsBW=(\[[^\n]*\]);/);
+if (!borderRegisterMatch) fail("Map frontier register data is missing.");
+const borderRegister = JSON.parse(borderRegisterMatch[1]);
+if (borderRegister.length !== 12) fail(`Expected 12 proposed border pairs in the map; found ${borderRegister.length}.`);
+for (let i = 0; i < borderRegister.length; i++) {
+  const row = borderRegister[i];
+  if (row.card !== 184 + i) fail(`Frontier row ${i + 1} must point to Story Card ${184 + i}.`);
+  if (!cards[row.card - 1]?.title.startsWith("Proposed Frontier:")) fail(`Frontier row ${i + 1} does not open a frontier Story Card.`);
+}
+if (!worldMapJs.includes("data-frontier-card") || !worldMapJs.includes("wm-border-open")) fail("Frontier rows must offer a direct Story Card action.");
 const routeMatch = worldMapJs.match(/const routeDetailsBW=(\[[^\n]*\]);/);
 if (!routeMatch || JSON.parse(routeMatch[1]).length !== 4) fail("The map must expose four Story-Card-linked route families.");
 const mapRefs = [...worldMapJs.matchAll(/card["']?\s*:\s*(\d+)/g)].map((m) => Number(m[1]));
