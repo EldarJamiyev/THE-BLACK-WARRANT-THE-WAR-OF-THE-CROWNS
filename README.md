@@ -7,7 +7,7 @@
 *Honor without vanity · Loyalty without blindness · Victory without forgetting its cost*
 
 <p>
-  <a href="./black_warrant_fandom_ultimate.html"><img alt="181 story cards" src="https://img.shields.io/badge/STORY_CARDS-181-D4B36E?style=for-the-badge&labelColor=101116"></a>
+  <a href="./black_warrant_fandom_ultimate.html"><img alt="233 story cards" src="https://img.shields.io/badge/STORY_CARDS-181-D4B36E?style=for-the-badge&labelColor=101116"></a>
   <img alt="Seven living empires" src="https://img.shields.io/badge/LIVING_EMPIRES-7-90A8C8?style=for-the-badge&labelColor=101116">
   <img alt="Offline ready" src="https://img.shields.io/badge/READY-OFFLINE-739780?style=for-the-badge&labelColor=101116">
   <img alt="No build step" src="https://img.shields.io/badge/BUILD-NOT_REQUIRED-A8424D?style=for-the-badge&labelColor=101116">
@@ -71,13 +71,19 @@ The Seven Seals are an evidence-driven historical mystery. Conflicting chronicle
 
 | File | Purpose |
 |---|---|
-| **`scenario-HR_uSFV2w1N8-story-cards-64.json`** | Source Story Cards for the scenario; updated to 181 cards with the seven-empires canon, champions, supporting cast, customs, and history. |
+| **`scenario-HR_uSFV2w1N8-story-cards-64.json`** | Source Story Cards for the scenario; updated to 233 cards with the seven-empires canon, champions, supporting cast, customs, and history. |
 | **`black_warrant_fandom_ultimate.html`** | Main offline archive with search, dossiers, character rankings, comparison, relationship suggestions, timeline, quiz, watchlist, local notes, export, and a dedicated Seven Empires & Champions atlas. |
 | **`WORLD_ATLAS_SEVEN_EMPIRES.md`** | Compact canon reference for heraldry, strengths, limitations, heroes, Valedorn, and Vhalzareth's Keep. |
 | **`index.html`** | Root landing page and redirect to the full archive for GitHub Pages. |
 | **`README.md`** | Project overview, canon guide, setup instructions, and archive features. |
 | **`scripts/validate-world-canon.mjs`** | Zero-dependency Node.js checks for JSON parsing, card-count and ID alignment, canon identities, and inline JavaScript syntax. |
 | **`.github/workflows/validate-world-canon.yml`** | Runs the canon validator on relevant pushes and pull requests. |
+
+## Story Cards are the runtime canon
+
+AI Dungeon reads Story Cards, not this website. The source JSON now has **233 Story Cards**. Existing cards retain fandom display-title aliases, synopsis details and all 21 quiz explanations. Fifty-two new cards cover proposed frontiers, route families, descriptive seat labels, terrain, minor crossings, waystations, navigation markers, road maintenance, travel limits and cartographic evidence.
+
+Proposed borders remain proposed; Veyrmark's contiguous frontier and the formal names of several seats remain unresolved. New map landmarks are atlas supplements, not silently established history.
 
 ## Open the archive
 
@@ -106,11 +112,11 @@ The repository includes a zero-dependency validator. With Node.js 20 or later in
 node scripts/validate-world-canon.mjs
 ```
 
-It checks that the source JSON and embedded HTML index contain the same 181 sequential card IDs, verifies the seven heraldic identities and champion roster, checks the README/Atlas/landing-page references, and syntax-checks the archive's inline JavaScript. GitHub Actions runs the same check on relevant pushes and pull requests.
+It checks that the source JSON and embedded HTML index contain the same 233 sequential card IDs, verifies the seven heraldic identities and champion roster, checks the README/Atlas/landing-page references, and syntax-checks the archive's inline JavaScript. GitHub Actions runs the same check on relevant pushes and pull requests.
 
 ## Archive tools
 
-- **181 indexed Story Cards:** searchable people, empires, military organisations, relationships, places, law, lore, and events.
+- **233 indexed Story Cards:** searchable people, empires, military organisations, relationships, places, law, lore, and events.
 - **Dossiers:** open entries for summaries, affiliations, related cards, editorial statistics, and personal notes.
 - **Rankings and comparison:** examine different forms of power instead of treating one ranking as decisive.
 - **Relationship finder:** explore possible connections. Suggested relationships are navigation aids, not definitive canon.
@@ -149,6 +155,6 @@ Editorial rankings are exploratory assessments, not in-world measurements. Geogr
 
 *The question is not merely who deserves the Crown. It is what kind of world will remain when the war is over.*
 
-<sub>The Black Warrant Wiki · The War of the Crowns · 181 Story Cards · Seven Living Empires</sub>
+<sub>The Black Warrant Wiki · The War of the Crowns · 233 Story Cards · Seven Living Empires</sub>
 
 </div>

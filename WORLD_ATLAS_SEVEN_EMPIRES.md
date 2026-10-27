@@ -155,3 +155,29 @@ The Forgotten First Empire is historical. The Seven Seals are treated as dispute
 ## Change management
 
 When expanding the Story Cards, update the source JSON and the embedded HTML index together. Keep card numbering aligned, check the archive counters, confirm export filenames, and update this Atlas/README if the canonical count or major political identities change.
+
+
+## Story-Card-first political geography and routes
+
+The runtime knowledge source is `scenario-HR_uSFV2w1N8-story-cards-64.json`. The website illustrates but does not replace Story Cards. Proposed boundaries remain proposed; no map line establishes mileage, treaty status or a right of passage.
+
+### Proposed land-frontier register
+Garam is proposed adjacent to Avarran, Valedorn and Eastern Steppe. Avarran is proposed adjacent to Garam, Valedorn and Ashen. Valedorn (a kingdom, not an empire) is proposed adjacent to Garam, Avarran, Ashen, Eastern Steppe, Ordel River and Thornwald. Ashen is proposed adjacent to Avarran, Valedorn and Thornwald. Eastern Steppe is proposed adjacent to Garam, Valedorn and Ordel River. Ordel River is proposed adjacent to Valedorn, Eastern Steppe and Thornwald. Thornwald is proposed adjacent to Ashen, Valedorn and Ordel River. Skeld is treated as maritime, not assigned a land frontier. Veyrmark's contiguous neighbours are unresolved. Hollow Crown Citadel is a stronghold, not a frontier state or eighth empire.
+
+All twelve adjacency pairs are working proposals. Exact courses, natural markers, patrol duties, tolls and passage rights remain to be established.
+
+### Route register
+- **Northern Crown Corridor:** Garam Imperial Capital → Sovereign Domain → Blackthorne Keep → Royal City of Valedorn → Blackfen → Goldmere.
+- **Ashen Southern Supply Road:** Ashen Imperial Capital → Ironvale → Imperial Depot → Blackfen → Goldmere.
+- **Avarran Passchain:** Avarran High Seat → guarded mountain approaches → proposed beacon/watchpost network.
+- **Skeld Maritime Approaches:** Skeld Safe Harbour → coastal approaches → overseas trading lanes. The Salt Road remains a distinct established trade route.
+
+These are schematic route concepts, not measured travel times or automatic transit rights. Weather, cargo, fodder, rest, road condition, ferry capacity, permissions and intelligence constrain movement.
+
+### Map-only features covered by Story Cards
+Proposed atlas supplements, not established towns: North Crown Waystation; Avarran Beacon Tower; Blackfen Causeway and Toll Bar; Ordel Ferry Ledger; Thornwald Guest Wayhouse; Goldmere Weighhouse; Skeld Sounding Post; Crown Road Milepost; Imperial Relay Station.
+
+### Naming and terrain conventions
+Descriptive seat labels without established formal city names include Garam Imperial Capital, Avarran High Seat, Eastern Steppe Imperial Seat, Ashen Imperial Capital, Ordel River Seat, Thornwald Imperial Hall and Royal City of Valedorn. Skeld Safe Harbour is schematic. The Grey Sea, Southern Ocean and Northern Reach are schematic water labels, not surveyed seas.
+
+Terrain is functional: Avarran Highlands and passes; Blackfen marshes and causeway; Steppe pasture and water; Ordel riverlands and ferries; Thornwald forests and tracks; Skeld maritime approaches and anchorages. New route and landmark details remain atlas supplements until established by evidence.
