@@ -9,6 +9,8 @@ on:
       - "README.md"
       - "WORLD_ATLAS_SEVEN_EMPIRES.md"
       - "index.html"
+      - "world-map.js"
+      - "world-map.css"
       - "scripts/validate-world-canon.mjs"
       - ".github/workflows/validate-world-canon.yml"
   pull_request:
@@ -28,5 +30,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Validate Story Cards, archive index, and JavaScript
+      - name: Validate Story Cards, archive index, atlas links, and JavaScript
         run: node scripts/validate-world-canon.mjs

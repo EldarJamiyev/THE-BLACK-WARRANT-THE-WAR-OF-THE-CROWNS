@@ -87,11 +87,11 @@ if (!index.includes("233 Story Cards") || !index.includes("Sun & Spear") || !ind
 }
 
 const extraCards = cards.slice(181);
-if (extraCards.length !== 52) fail(\`Expected 52 atlas additions; found \${extraCards.length}.\`);
+if (extraCards.length !== 52) fail(`Expected 52 atlas additions; found ${extraCards.length}.`);
 for (const card of extraCards) {
-  if (!Array.isArray(card.keys) || !card.keys.includes(card.title)) fail(\`New Story Card lacks its own retrieval key: \${card.title}\`);
-  if (card.showInStoryCards !== true) fail(\`New Story Card is hidden from the AI Dungeon list: \${card.title}\`);
-  if (card.value.length > 1000) fail(\`New Story Card exceeds the 1,000-character value target: \${card.title}\`);
+  if (!Array.isArray(card.keys) || !card.keys.includes(card.title)) fail(`New Story Card lacks its own retrieval key: ${card.title}`);
+  if (card.showInStoryCards !== true) fail(`New Story Card is hidden from the AI Dungeon list: ${card.title}`);
+  if (card.value.length > 1000) fail(`New Story Card exceeds the 1,000-character value target: ${card.title}`);
 }
 const atlasCardTitles = [
   "The Grand Atlas: Scale, Placement and Canon Status",
@@ -116,17 +116,17 @@ const atlasCardTitles = [
   "Cartographers' Convention: Map Symbols and Their Limits"
 ];
 for (const title of atlasCardTitles) {
-  if (!cards.some((c) => c.title === title)) fail(\`Missing required atlas Story Card: \${title}\`);
-  if (!archiveCards.some((c) => c.title === title)) fail(\`Required atlas Story Card missing from HTML index: \${title}\`);
+  if (!cards.some((c) => c.title === title)) fail(`Missing required atlas Story Card: ${title}`);
+  if (!archiveCards.some((c) => c.title === title)) fail(`Required atlas Story Card missing from HTML index: ${title}`);
 }
 const frontierPairs = [...worldMapJs.matchAll(/\{"a":"[^"]+","b":"[^"]+"/g)];
-if (frontierPairs.length !== 12) fail(\`Expected 12 proposed border pairs in the map; found \${frontierPairs.length}.\`);
+if (frontierPairs.length !== 12) fail(`Expected 12 proposed border pairs in the map; found ${frontierPairs.length}.`);
 const routeMatch = worldMapJs.match(/const routeDetailsBW=(\[[^\n]*\]);/);
 if (!routeMatch || JSON.parse(routeMatch[1]).length !== 4) fail("The map must expose four Story-Card-linked route families.");
 const mapRefs = [...worldMapJs.matchAll(/card["']?\s*:\s*(\d+)/g)].map((m) => Number(m[1]));
 if (!mapRefs.length || mapRefs.some((n) => n < 1 || n > cards.length)) fail("One or more world map entries point to a missing Story Card.");
 for (const pin of ["blackfen-causeway","ordel-ferry","goldmere-weighhouse","thornwald-wayhouse","north-waystation","avarran-beacon","skeld-sounding-post","crown-road-milepost","imperial-relay"]) {
-  if (!worldMapJs.includes(pin)) fail(\`Missing new atlas landmark pin: \${pin}\`);
+  if (!worldMapJs.includes(pin)) fail(`Missing new atlas landmark pin: ${pin}`);
 }
 if (!worldMapJs.includes("worldMapBorderList") || !worldMapJs.includes("worldMapRouteList") || !worldMapJs.includes("mapLayerSeaRoutes")) {
   fail("Interactive border register, route book, or maritime layer is missing.");
@@ -136,7 +136,7 @@ if (!worldMapCss.includes(".wm-atlas-register") || !worldMapCss.includes(".wm-bo
 }
 if (!html.includes('href="./world-map.css"') || !html.includes('src="./world-map.js"')) fail("The Fandom HTML must load its external map stylesheet and script.");
 const quizFactCount = cards.reduce((n, c) => n + ((c.value.match(/QUIZ FACT:/g) || []).length), 0);
-if (quizFactCount < 21) fail(\`Expected all 21 quiz explanations embedded in Story Cards; found \${quizFactCount}.\`);
+if (quizFactCount < 21) fail(`Expected all 21 quiz explanations embedded in Story Cards; found ${quizFactCount}.`);
 pass("233 Story Cards, all 52 atlas additions, 21 quiz facts, route/frontier data, and map-to-card references are aligned.");
 
 pass("README, World Atlas, index landing page, and exports are synchronized.");
