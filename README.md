@@ -7,7 +7,7 @@
 *Honor without vanity · Loyalty without blindness · Victory without forgetting its cost*
 
 <p>
-  <a href="./black_warrant_fandom_ultimate.html"><img alt="233 story cards" src="https://img.shields.io/badge/STORY_CARDS-181-D4B36E?style=for-the-badge&labelColor=101116"></a>
+  <a href="./black_warrant_fandom_ultimate.html"><img alt="233 story cards" src="https://img.shields.io/badge/STORY_CARDS-233-D4B36E?style=for-the-badge&labelColor=101116"></a>
   <img alt="Seven living empires" src="https://img.shields.io/badge/LIVING_EMPIRES-7-90A8C8?style=for-the-badge&labelColor=101116">
   <img alt="Offline ready" src="https://img.shields.io/badge/READY-OFFLINE-739780?style=for-the-badge&labelColor=101116">
   <img alt="No build step" src="https://img.shields.io/badge/BUILD-NOT_REQUIRED-A8424D?style=for-the-badge&labelColor=101116">
@@ -72,11 +72,13 @@ The Seven Seals are an evidence-driven historical mystery. Conflicting chronicle
 | File | Purpose |
 |---|---|
 | **`scenario-HR_uSFV2w1N8-story-cards-64.json`** | Source Story Cards for the scenario; updated to 233 cards with the seven-empires canon, champions, supporting cast, customs, and history. |
-| **`black_warrant_fandom_ultimate.html`** | Main offline archive with search, dossiers, character rankings, comparison, relationship suggestions, timeline, quiz, watchlist, local notes, export, and a dedicated Seven Empires & Champions atlas. |
-| **`WORLD_ATLAS_SEVEN_EMPIRES.md`** | Compact canon reference for heraldry, strengths, limitations, heroes, Valedorn, and Vhalzareth's Keep. |
+| **`black_warrant_fandom_ultimate.html`** | Main offline archive with 233 searchable dossiers, character rankings, comparison, relationship links, chronology, quiz, watchlist, local notes, exports and the expanded interactive atlas. |
+| **`world-map.js`** | Interactive SVG atlas: pan, zoom, search, toggled layers, 12 proposed frontier pairs, four route-focus actions and nine Story-Card-linked landmark pins. |
+| **`world-map.css`** | Responsive atlas design for borders, route cards, location details and the field gazetteer. |
+| **`WORLD_ATLAS_SEVEN_EMPIRES.md`** | Canon reference plus proposed frontier register, route concepts, terrain, waystations, map conventions and unresolved-name caveats. |
 | **`index.html`** | Root landing page and redirect to the full archive for GitHub Pages. |
 | **`README.md`** | Project overview, canon guide, setup instructions, and archive features. |
-| **`scripts/validate-world-canon.mjs`** | Zero-dependency Node.js checks for JSON parsing, card-count and ID alignment, canon identities, and inline JavaScript syntax. |
+| **`scripts/validate-world-canon.mjs`** | Zero-dependency Node.js checks for 233-card JSON/HTML alignment, canonical identities, new atlas-card coverage, map-to-card references, route/frontier controls and JavaScript syntax. |
 | **`.github/workflows/validate-world-canon.yml`** | Runs the canon validator on relevant pushes and pull requests. |
 
 ## Story Cards are the runtime canon
