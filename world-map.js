@@ -104,7 +104,7 @@
   found.forEach(function(p){const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+esc(p.title)+'</span><small>'+esc(p.type)+' · '+esc(p.empire||'')+'</small>';b.addEventListener('click',function(){document.getElementById('worldMapSearch').value=p.title;box.hidden=true;select(p.id,p.isRegion)});box.append(b)});
  }
  function setLayer(layer,on){
-  const ids=layer==='empires'?['mapLayerRegions','mapLayerRegionLabels']:layer==='borders'?['mapLayerBorders']:layer==='terrain'?['mapLayerTerrain']:layer==='roads'?['mapLayerRoads']:layer==='strongholds'?['mapLayerIslands']:[];
+  const ids=layer==='empires'?['mapLayerRegions','mapLayerRegionLabels']:layer==='borders'?['mapLayerBorders']:layer==='terrain'?['mapLayerTerrain']:layer==='roads'?['mapLayerRoads']:[];
   ids.forEach(function(id){const el=document.getElementById(id);if(el)el.classList.toggle('wm-layer-hidden',!on)});
   document.querySelectorAll('#worldMapMarkers [data-layer="'+layer+'"]').forEach(function(el){el.classList.toggle('wm-layer-hidden',!on)});
   document.querySelectorAll('#worldmap .wm-layerbar [data-layer="'+layer+'"]').forEach(function(b){b.classList.toggle('active',on)});
