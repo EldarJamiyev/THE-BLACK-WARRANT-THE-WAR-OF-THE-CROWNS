@@ -11,6 +11,8 @@ on:
       - "index.html"
       - "world-map.js"
       - "world-map.css"
+      - "chronicle-tools.js"
+      - "chronicle-tools.css"
       - "scripts/validate-world-canon.mjs"
       - ".github/workflows/validate-world-canon.yml"
   pull_request:
