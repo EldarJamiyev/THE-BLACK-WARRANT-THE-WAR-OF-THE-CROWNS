@@ -13,6 +13,7 @@ on:
       - "world-map.css"
       - "chronicle-tools.js"
       - "chronicle-tools.css"
+      - "archive-experience.js"
       - "scripts/validate-world-canon.mjs"
       - ".github/workflows/validate-world-canon.yml"
   pull_request:
