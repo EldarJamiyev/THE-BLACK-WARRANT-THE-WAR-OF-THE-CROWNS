@@ -125,3 +125,16 @@
  .dossier-character-heading{grid-template-columns:1fr;align-items:start}
  .portrait-dossier{width:88px;height:108px}
 }
+
+/* Cinematic AI portrait layer: generated per character with a stable seed; SVG remains a graceful offline fallback. */
+.portrait-art{isolation:isolate;background:#10141a;aspect-ratio:4/5}
+.portrait-fallback{position:absolute;inset:0;opacity:1;transition:opacity .38s ease;z-index:0}
+.portrait-fallback svg{display:block;width:100%;height:100%;object-fit:cover}
+.portrait-cinematic-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;opacity:0;transition:opacity .45s ease;z-index:1;background:#10141a}
+.portrait-art.portrait-loaded .portrait-cinematic-image{opacity:1}
+.portrait-art.portrait-loaded .portrait-fallback{opacity:0}
+.portrait-art.portrait-loaded:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#07090d00 45%,#07090db8 100%)}
+.portrait-cinematic-image.portrait-image-failed{display:none!important}
+.portrait-art.portrait-fallback-only:after{display:none}
+.portrait-note{z-index:2;max-width:calc(100% - 14px);letter-spacing:.1em;backdrop-filter:blur(8px)}
+.card-character .portrait-card{aspect-ratio:4/5}
