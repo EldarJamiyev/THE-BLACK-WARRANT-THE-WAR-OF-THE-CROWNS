@@ -1,5 +1,6 @@
 /* Character portrait system and reliable search/filter layer for The Black Warrant.
-   Portraits are original, generated SVG illustrations. They are visual interpretations, not canonical reference art. */
+   Cinematic images are prompted per character at runtime; bespoke SVG portraits remain as a graceful fallback.
+   All artwork is interpretive, not canonical reference art. */
 (function(){
 'use strict';
 if(typeof CARDS==='undefined'||typeof renderArchive!=='function'||typeof renderPeople!=='function')return;
