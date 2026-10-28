@@ -303,3 +303,5 @@
 #worldmap .wm-marker[data-place="banner-march"] .wm-marker-ring{stroke:#f0d28b;stroke-width:3;stroke-dasharray:2 2}
 @media(max-width:900px){.ht-section-head{display:block}.ht-section-head p{max-width:none}.ht-crowns,.ht-minor{grid-template-columns:1fr}}
 @media(max-width:600px){.ht-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ht-electors{grid-template-columns:1fr}.ht-hero,.ht-current{padding:18px}.ht-crowns article,.ht-electors article,.ht-minor article{padding:15px}}
+
+#worldmap .wm-route-banner{stroke:#e8cf91;stroke-width:4;stroke-dasharray:7 5;stroke-opacity:.98;filter:drop-shadow(0 0 3px #d8bc72)}
