@@ -16,7 +16,7 @@
 
 [**ENTER THE ARCHIVE ↗**](./black_warrant_fandom_ultimate.html) · [**EXPLORE THE WORLD ATLAS**](./black_warrant_fandom_ultimate.html#worldmap) · [**PLAY IN AI DUNGEON**](https://play.aidungeon.com/adventure/zYkFTGCwFvp5/the-black-warrant-the-war-of-the-crowns/play)
 
-[Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json) · [Atlas reference](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [Map runtime](./world-map.js) · [Strategy tools runtime](./chronicle-tools.js) · [Strategy tools styles](./chronicle-tools.css) · [Validation](./scripts/validate-world-canon.mjs)
+[Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json) · [Atlas reference](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [Map runtime](./world-map.js) · [Character portraits & search](./archive-experience.js) · [Strategy tools runtime](./chronicle-tools.js) · [Strategy tools styles](./chronicle-tools.css) · [Validation](./scripts/validate-world-canon.mjs)
 
 </div>
 
