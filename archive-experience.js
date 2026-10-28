@@ -147,15 +147,7 @@ function setFacets(){
    renderPeoplePlus();
   });
  }
- // Existing listeners stay attached when option lists are refreshed.
- ['globalSearch','groupFilter','statusFilter','factionFilter','sortFilter'].forEach(id=>{
-  const el=document.getElementById(id);
-  if(el&&!el.dataset.smartFilter){el.dataset.smartFilter='1';el.addEventListener(id==='globalSearch'?'input':'change',renderArchivePlus)}
- });
- ['peopleSearch','peopleFaction','peopleSort'].forEach(id=>{
-  const el=document.getElementById(id);
-  if(el&&!el.dataset.smartFilter){el.dataset.smartFilter='1';el.addEventListener(id==='peopleSearch'?'input':'change',renderPeoplePlus)}
- });
+ // Existing archive listeners resolve the enhanced render functions after they are replaced.
 }
 function renderArchivePlus(){
  const q=document.getElementById('globalSearch').value.trim();
@@ -243,13 +235,6 @@ renderDossier=function(id){
 };
 renderArchive=renderArchivePlus;
 renderPeople=renderPeoplePlus;
-const baseCurrentView=renderCurrentView;
-renderCurrentView=function(){
- baseCurrentView();
- const active=document.querySelector('.view.active');
- if(active&&active.id==='archive')renderArchivePlus();
- if(active&&active.id==='characters')renderPeoplePlus();
-};
 setFacets();
 renderArchivePlus();
 renderPeoplePlus();
