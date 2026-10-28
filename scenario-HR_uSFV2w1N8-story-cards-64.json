@@ -2828,7 +2828,7 @@
       "not to scale",
       "coordinates"
     ],
-    "value": "THE GRAND ATLAS: SCALE, PLACEMENT AND CANON STATUS. The atlas is schematic, not surveyed. Its x/y positions are drawing coordinates, not latitude, distance or travel time. Shapes, lines, islands and pins orient the reader but do not establish acreage, mileage, exact borders or legal access.\n\nPOLITICAL FRAME: Valedorn is the High Capital city and seat of the High Throne of All Crowns, not the entire continent and not an eighth empire. The surrounding Valedorn Crownlands are the direct royal territory. The High Throne holds supreme continental authority; Garam, Ashen, the Eastern Steppe, Avarran, Ordel, Skeld, Thornwald and smaller crowns retain internal government under the Continental Compact. Political borders may divide constituent realms without implying fully independent external sovereignty.\n\nEvery concrete place and route shown needs a Story Card. Proposed features remain proposed until an event, treaty, charter, deed or reliable record establishes them. A line on the map does not automatically establish ownership, passage rights, toll jurisdiction or the right to move an army.",
+    "value": "THE GRAND ATLAS: SCALE, PLACEMENT AND CANON STATUS. The atlas is schematic, not surveyed. Shapes, lines, islands and pins orient the reader but do not establish acreage, mileage, exact borders or legal access.\n\nPOLITICAL FRAME: Valedorn is the High Capital city and seat of the High Throne of All Crowns, not the entire continent and not an eighth empire. The surrounding Valedorn Crownlands are the direct royal territory. The High Throne holds supreme continental authority; Garam, Ashen, the Eastern Steppe, Avarran, Ordel, Skeld, Thornwald and smaller crowns retain internal government under the Continental Compact.\n\nEvery concrete place and route shown needs a Story Card. Proposed features remain proposed until an event, treaty, charter, deed or reliable record establishes them. A line on the map does not automatically establish ownership, passage rights, toll jurisdiction or the right to move an army.",
     "type": "world_lore",
     "title": "The Grand Atlas: Scale, Placement and Canon Status",
     "description": "Master rule for map interpretation. The High Throne in Valedorn has continent-wide supremacy; seven empires and other territories retain internal rulers beneath it. Map placements and frontiers remain schematic until established.",
@@ -3178,6 +3178,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Northern Crown Corridor: Rimegard to Goldmere via Valedorn",
       "Northern Crown Corridor",
       "Rimegard to Goldmere",
       "Rimegard",
@@ -3410,6 +3411,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Rimegard — Imperial Capital of Garam",
       "Rimegard",
       "Garam Imperial Capital",
       "King Rovan III's capital",
@@ -3427,6 +3429,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Falcrest — Avarran High Seat",
       "Falcrest",
       "Avarran High Seat",
       "Avarran capital",
@@ -3444,6 +3447,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Ordu-Tengir — Eastern Steppe Imperial Assembly Seat",
       "Ordu-Tengir",
       "Eastern Steppe Imperial Seat",
       "Steppe capital",
@@ -3461,6 +3465,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Aurevannis — Ashen Imperial Capital",
       "Aurevannis",
       "Ashen Imperial Capital",
       "Ashen capital",
@@ -3478,6 +3483,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Tiravel — Ordel River Capital",
       "Tiravel",
       "Ordel River Seat",
       "Ordel capital",
@@ -3495,6 +3501,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Thornhall — Thornwald Imperial Seat",
       "Thornhall",
       "Thornwald Imperial Hall",
       "Thornwald capital",
@@ -3512,6 +3519,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Kraken's Reach — Skeld Maritime Capital and Safe Harbour",
       "Kraken's Reach",
       "Skeld Safe Harbour",
       "Skeld capital",
