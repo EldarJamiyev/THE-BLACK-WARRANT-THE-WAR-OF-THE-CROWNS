@@ -13,7 +13,7 @@ const factions=[
  {id:'ordel',name:'Ordel River Empire',strength:70,command:72,supply:86,terrain:'river'},
  {id:'skeld',name:'Skeld Maritime Empire',strength:75,command:78,supply:83,terrain:'coast'},
  {id:'thornwald',name:'Thornwald Empire',strength:73,command:79,supply:72,terrain:'forest'},
- {id:'valedorn',name:'Kingdom of Valedorn',strength:68,command:75,supply:66,terrain:'mixed'}
+ {id:'valedorn',name:'Valedorn · High Throne & Crownlands',strength:68,command:75,supply:66,terrain:'mixed'}
 ];
 const candidates=[
  {id:'isolde',name:'Queen Isolde Valemont',claim:'Crown of Thorns',summary:'Emergency sovereign claim'},

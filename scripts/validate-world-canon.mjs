@@ -18,7 +18,7 @@ const chronicleToolsJs = read("chronicle-tools.js");
 const chronicleToolsCss = read("chronicle-tools.css");
 const archiveExperienceJs = read("archive-experience.js");
 
-if (cards.length !== 233) fail(`Expected 233 Story Cards; found ${cards.length}.`);
+if (cards.length !== 241) fail(`Expected 241 Story Cards; found ${cards.length}.`);
 if (cards.some((card) => !card || typeof card !== "object" || !card.title || !card.value || !card.keys)) {
   fail("One or more Story Cards are missing required title, keys, or value fields.");
 }
@@ -78,30 +78,38 @@ if (!html.includes('data-view="empires"') || !html.includes('id="empires"') || !
 if (!html.includes("`black-warrant-card-index-${CARDS.length}.json`") || !html.includes("`black-warrant-card-index-${CARDS.length}.csv`")) {
   fail("Archive export names must use the live card count.");
 }
-if (!readme.includes("233 Story Cards") || !readme.includes("seven living empires") || !readme.includes("WORLD_ATLAS_SEVEN_EMPIRES.md") || !readme.includes("world-map.js") || !readme.includes("world-map.css")) {
+if (!readme.includes("241 Story Cards") || !readme.includes("seven living empires") || !readme.includes("WORLD_ATLAS_SEVEN_EMPIRES.md") || !readme.includes("world-map.js") || !readme.includes("world-map.css")) {
   fail("README is out of date with the card count or canon guide.");
 }
 const atlasLower = atlas.toLowerCase();
 if (!atlasLower.includes("garam empire — the direwolf") || !atlasLower.includes("valedorn — the lion crown") || !atlasLower.includes("vhalzareth's keep")) {
   fail("World Atlas is missing a core canon section.");
 }
-if (!index.includes("233 Story Cards") || !index.includes("Sun & Spear") || !index.includes("Lion Crown")) {
+if (!index.includes("241 Story Cards") || !index.includes("Sun & Spear") || !index.includes("Lion Crown")) {
   fail("Root landing page is out of date.");
 }
 
 const extraCards = cards.slice(181);
-if (extraCards.length !== 52) fail(`Expected 52 atlas additions; found ${extraCards.length}.`);
+if (extraCards.length !== 60) fail(`Expected 60 atlas additions; found ${extraCards.length}.`);
 for (const card of extraCards) {
   if (!Array.isArray(card.keys) || !card.keys.includes(card.title)) fail(`New Story Card lacks its own retrieval key: ${card.title}`);
   if (card.showInStoryCards !== true) fail(`New Story Card is hidden from the AI Dungeon list: ${card.title}`);
   if (card.value.length > 1000) fail(`New Story Card exceeds the 1,000-character value target: ${card.title}`);
 }
 const atlasCardTitles = [
+  "The High Throne of All Crowns — The Lion Seat",
+  "The Continental Compact of Crowns",
+  "The Great Gathering of Crowns at Valedorn",
+  "Capital Register of the High Throne and Constituent Realms",
+  "Lion Square — The Royal Execution Grounds of Valedorn",
+  "The Captivity of Grand Duke Eldar Garamov",
+  "The Black Banner's March on Valedorn",
+  "The Black Banner — Apex of All Combat",
   "The Grand Atlas: Scale, Placement and Canon Status",
   "Frontier Register: Twelve Proposed Adjacencies",
   "Proposed Frontier: Garam Empire ↔ Avarran High Empire",
   "Proposed Frontier: Eastern Steppe Empire ↔ Ordel River Empire",
-  "Northern Crown Corridor: Garam Capital to Goldmere",
+  "Northern Crown Corridor: Rimegard to Goldmere via Valedorn",
   "Ashen Southern Supply Road: Ironvale, Depot, Blackfen and Goldmere",
   "Skeld Maritime Lanes and the Salt Road Connection",
   "Avarran Passchain: Mountain Roads and Closure Orders",
@@ -116,7 +124,14 @@ const atlasCardTitles = [
   "Imperial Relay Station: Sealed Dispatch and Supply Handover",
   "Terrain Gazetteer: Highlands, Marshes, Steppe, Rivers, Forest and Coast",
   "Passage Rights, Toll Charters and Jurisdiction",
-  "Cartographers' Convention: Map Symbols and Their Limits"
+  "Cartographers' Convention: Map Symbols and Their Limits",
+  "Rimegard — Imperial Capital of Garam",
+  "Aurevannis — Ashen Imperial Capital",
+  "Ordu-Tengir — Eastern Steppe Imperial Assembly Seat",
+  "Falcrest — Avarran High Seat",
+  "Tiravel — Ordel River Capital",
+  "Kraken's Reach — Skeld Maritime Capital and Safe Harbour",
+  "Thornhall — Thornwald Imperial Seat",
 ];
 for (const title of atlasCardTitles) {
   if (!cards.some((c) => c.title === title)) fail(`Missing required atlas Story Card: ${title}`);
@@ -133,16 +148,17 @@ for (let i = 0; i < borderRegister.length; i++) {
 }
 if (!worldMapJs.includes("data-frontier-card") || !worldMapJs.includes("wm-border-open")) fail("Frontier rows must offer a direct Story Card action.");
 const routeMatch = worldMapJs.match(/const routeDetailsBW=(\[[^\n]*\]);/);
-if (!routeMatch || JSON.parse(routeMatch[1]).length !== 4) fail("The map must expose four Story-Card-linked route families.");
+if (!routeMatch || JSON.parse(routeMatch[1]).length !== 5) fail("The map must expose five Story-Card-linked route families, including the live rescue march.");
 const mapRefs = [...worldMapJs.matchAll(/card["']?\s*:\s*(\d+)/g)].map((m) => Number(m[1]));
 if (!mapRefs.length || mapRefs.some((n) => n < 1 || n > cards.length)) fail("One or more world map entries point to a missing Story Card.");
-for (const pin of ["blackfen-causeway","ordel-ferry","goldmere-weighhouse","thornwald-wayhouse","north-waystation","avarran-beacon","skeld-sounding-post","crown-road-milepost","imperial-relay"]) {
+for (const pin of ["blackfen-causeway","ordel-ferry","goldmere-weighhouse","thornwald-wayhouse","north-waystation","avarran-beacon","skeld-sounding-post","crown-road-milepost","imperial-relay","silvercross","lumenhold","elyrath"]) {
   if (!worldMapJs.includes(pin)) fail(`Missing new atlas landmark pin: ${pin}`);
 }
+if (!worldMapJs.includes("high-throne") || !worldMapJs.includes("banner-march") || !worldMapJs.includes("Rimegard") || !worldMapJs.includes("Aurevannis")) fail("High Throne, named capitals or rescue-march atlas markers are missing.");
 if (!worldMapJs.includes("worldMapBorderList") || !worldMapJs.includes("worldMapRouteList") || !worldMapJs.includes("mapLayerSeaRoutes")) {
   fail("Interactive border register, route book, or maritime layer is missing.");
 }
-if (!worldMapCss.includes(".wm-atlas-register") || !worldMapCss.includes(".wm-border-grid") || !worldMapCss.includes(".wm-route-card") || !worldMapCss.includes("@media(max-width:600px)")) {
+if (!worldMapCss.includes(".wm-atlas-register") || !worldMapCss.includes(".wm-border-grid") || !worldMapCss.includes(".wm-route-card") || !worldMapCss.includes(".ht-hero") || !worldMapCss.includes("@media(max-width:600px)")) {
   fail("Responsive styling for the new atlas register is missing.");
 }
 if (!html.includes('href="./chronicle-tools.css"') || !html.includes('src="./chronicle-tools.js"')) {
@@ -190,7 +206,7 @@ pass("Character portraits, dossier artwork, searchable aliases/tags, faction fac
 if (!html.includes('href="./world-map.css"') || !html.includes('src="./world-map.js"')) fail("The Fandom HTML must load its external map stylesheet and script.");
 const quizFactCount = cards.reduce((n, c) => n + ((c.value.match(/QUIZ FACT:/g) || []).length), 0);
 if (quizFactCount < 21) fail(`Expected all 21 quiz explanations embedded in Story Cards; found ${quizFactCount}.`);
-pass("233 Story Cards, all 52 atlas additions, 21 quiz facts, route/frontier data, and map-to-card references are aligned.");
+pass("241 Story Cards, all 60 atlas additions, 21 quiz facts, route/frontier data, and map-to-card references are aligned.");
 
 pass("README, World Atlas, index landing page, and exports are synchronized.");
 

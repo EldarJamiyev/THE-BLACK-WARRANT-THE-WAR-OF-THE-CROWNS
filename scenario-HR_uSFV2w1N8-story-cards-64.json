@@ -1985,7 +1985,7 @@
       "What most limits Garam despite its formidable winter army?",
       "Low surplus and harsh winter logistics"
     ],
-    "value": "THE GARAM EMPIRE — THE DIREWOLF CROWN. Garam is King Rovan III's northern empire and one of the seven great constituent empires beneath the High Throne of All Crowns, seated in Valedorn. Its ruler, internal laws, imperial treasury, conventional army and provincial institutions remain Garam's own, but its crown acknowledges the High Throne's supremacy in continental affairs under the Continental Compact.\n\nGaram is austere, honour-bound and organised around disciplined conventional forces, winter stores and careful logistics. Its heraldry is the Direwolf; its palette is ice white and midnight blue. The Sovereign Domain of House Garamov lies within Garam's formal borders but is protected by an ancient compact granting Eldar extensive internal self-government. King Rovan III does not command Eldar's Black Banner, and Eldar does not rule the whole empire.",
+    "value": "THE GARAM EMPIRE — THE DIREWOLF CROWN. Garam is King Rovan III's northern empire and one of the seven great constituent empires beneath the High Throne of All Crowns, seated in Valedorn. Its ruler, internal laws, imperial treasury, conventional army and provincial institutions remain Garam's own, but its crown acknowledges the High Throne's supremacy in continental affairs under the Continental Compact.\n\nGaram is austere, honour-bound and organised around disciplined conventional forces, winter stores and careful logistics. Its heraldry is the Direwolf; its palette is ice white and midnight blue. The Sovereign Domain of House Garamov lies within Garam's formal borders but is protected by an ancient compact granting Eldar extensive internal self-government. King Rovan III does not command Eldar's Black Banner, and Eldar does not rule the whole empire. Garam is not the richest empire; its strength is endurance and disciplined logistics, not unlimited wealth.",
     "title": "The Garam Empire — The Direwolf Crown",
     "type": "Imperial state",
     "description": "Garam is King Rovan III's northern empire and one of seven constituent empires beneath the High Throne of Valedorn. It retains its local ruler, Imperial Crown and conventional army while recognizing the High Sovereign's supremacy in continental matters.",
@@ -2828,7 +2828,7 @@
       "not to scale",
       "coordinates"
     ],
-    "value": "THE GRAND ATLAS: SCALE, PLACEMENT AND CANON STATUS. The atlas is schematic, not surveyed. Its x/y positions are drawing coordinates, not latitude, distance or travel time. Shapes, lines, islands and pins orient the reader but do not establish acreage, mileage, exact borders or legal access.\n\nPOLITICAL FRAME: Valedorn is the High Capital city and seat of the High Throne of All Crowns, not the entire continent and not an eighth empire. The surrounding Valedorn Crownlands are the direct royal territory. The High Throne holds supreme continental authority; Garam, Ashen, the Eastern Steppe, Avarran, Ordel, Skeld, Thornwald and smaller crowns retain internal government under the Continental Compact. Political borders may divide constituent realms without implying fully independent external sovereignty.\n\nEvery concrete place and route shown needs a Story Card. Proposed features remain proposed until an event, treaty, charter, deed or reliable record establishes them. A line on the map does not automatically establish ownership, passage rights, toll jurisdiction or the right to move an army.",
+    "value": "THE GRAND ATLAS: SCALE, PLACEMENT AND CANON STATUS. The atlas is schematic, not surveyed. Shapes, lines, islands and pins orient the reader but do not establish acreage, mileage, exact borders or legal access.\n\nPOLITICAL FRAME: Valedorn is the High Capital city and seat of the High Throne of All Crowns, not the entire continent and not an eighth empire. The surrounding Valedorn Crownlands are the direct royal territory. The High Throne holds supreme continental authority; Garam, Ashen, the Eastern Steppe, Avarran, Ordel, Skeld, Thornwald and smaller crowns retain internal government under the Continental Compact.\n\nEvery concrete place and route shown needs a Story Card. Proposed features remain proposed until an event, treaty, charter, deed or reliable record establishes them. A line on the map does not automatically establish ownership, passage rights, toll jurisdiction or the right to move an army.",
     "type": "world_lore",
     "title": "The Grand Atlas: Scale, Placement and Canon Status",
     "description": "Master rule for map interpretation. The High Throne in Valedorn has continent-wide supremacy; seven empires and other territories retain internal rulers beneath it. Map placements and frontiers remain schematic until established.",
@@ -3178,6 +3178,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Northern Crown Corridor: Rimegard to Goldmere via Valedorn",
       "Northern Crown Corridor",
       "Rimegard to Goldmere",
       "Rimegard",
@@ -3410,6 +3411,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Rimegard — Imperial Capital of Garam",
       "Rimegard",
       "Garam Imperial Capital",
       "King Rovan III's capital",
@@ -3427,6 +3429,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Falcrest — Avarran High Seat",
       "Falcrest",
       "Avarran High Seat",
       "Avarran capital",
@@ -3444,6 +3447,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Ordu-Tengir — Eastern Steppe Imperial Assembly Seat",
       "Ordu-Tengir",
       "Eastern Steppe Imperial Seat",
       "Steppe capital",
@@ -3461,6 +3465,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Aurevannis — Ashen Imperial Capital",
       "Aurevannis",
       "Ashen Imperial Capital",
       "Ashen capital",
@@ -3478,6 +3483,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Tiravel — Ordel River Capital",
       "Tiravel",
       "Ordel River Seat",
       "Ordel capital",
@@ -3495,6 +3501,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Thornhall — Thornwald Imperial Seat",
       "Thornhall",
       "Thornwald Imperial Hall",
       "Thornwald capital",
@@ -3512,6 +3519,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Kraken's Reach — Skeld Maritime Capital and Safe Harbour",
       "Kraken's Reach",
       "Skeld Safe Harbour",
       "Skeld capital",
@@ -3740,6 +3748,7 @@
     "isPinned": true,
     "showInStoryCards": true,
     "keys": [
+      "The High Throne of All Crowns — The Lion Seat",
       "The High Throne of All Crowns",
       "High Throne",
       "High Sovereign of All Crowns",
@@ -3748,7 +3757,7 @@
       "continental sovereign",
       "Valedorn"
     ],
-    "value": "THE HIGH THRONE OF ALL CROWNS — THE LION SEAT. FOUNDATIONAL CANON: One supreme throne governs the continent's political order. The High Throne stands in Valedorn, the High Capital. Its holder is styled the HIGH SOVEREIGN OF ALL CROWNS and possesses supreme authority over the continent's constituent empires, kingdoms, principalities, duchies, chartered cities and sovereign domains.\n\nTHE SEVEN GREAT EMPIRES: Garam, the Ashen Empire, the Eastern Steppe Empire, the Avarran High Empire, the Ordel River Empire, the Skeld Maritime Empire and the Thornwald Empire keep their own rulers, armies, institutions, customs and internal law. They acknowledge the High Throne's supremacy under the Continental Compact. Smaller crowns and polities—including Veyrmark, the Pontiff-King's state, frontier leagues, chartered cities and noble domains—also exist within this order.\n\nTHE LIMIT OF CENTRAL RULE: The High Sovereign governs the entire continental order but need not administer every village directly. Constituent rulers retain internal government, while the High Throne governs matters assigned by the Charter and Compact: succession, disputes between crowns, continental defence, cross-crown treaties, common obligations, lawful passage and emergency coordination. The High Sovereign cannot erase every local charter by whim; constitutional obligations and enforcement matter.\n\nSUCCESSION: After King Aldric III's death, Queen Isolde Valemont controls Valedorn and exercises emergency authority, but control of the capital is not identical to permanent recognition as High Sovereign. Four of the Seven Electors must formally recognize a claimant. Other rulers assemble in Valedorn and exert political pressure, but they are not automatically Electors merely because they hold crowns.\n\nTHE LION: A crowned golden Lion on crimson represents the High Throne as an institution, not the personal property of Isolde, Edric, Roderic, Maerwynn or Eldar. Whoever lawfully secures the High Throne becomes High Sovereign of All Crowns. Eldar's claim could elevate him from Grand Duke of Garamov's sovereign domain to the highest ruler of the continent, but that outcome remains unresolved until law and story establish it.",
+    "value": "HIGH THRONE OF ALL CROWNS — THE LION SEAT. One supreme continental throne stands in Valedorn, the High Capital. Its holder is High Sovereign of All Crowns. Valedorn city is not the continent; the Valedorn Crownlands are direct royal territory. The seven great empires and smaller crowns sit beneath the High Throne under the Continental Compact while retaining internal rulers, armies, laws and charters. Four of the Seven Electors formally recognize a High Sovereign. Occupying the throne and receiving lawful recognition are not the same. QUIZ FACT: Where does the High Throne stand? Correct answer: Valedorn, the High Capital. Explanation: The Crownlands are direct royal territory; neither city nor territory means the entire continent.",
     "type": "Foundational World Canon",
     "title": "The High Throne of All Crowns — The Lion Seat",
     "description": "One supreme throne governs the continent. Valedorn is the High Capital; four of seven Electors formally recognize the High Sovereign. The empires retain local governments under the Compact.",
@@ -3759,6 +3768,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "The Continental Compact of Crowns",
       "Continental Compact of Crowns",
       "High Throne obligations",
       "imperial hierarchy",
@@ -3767,7 +3777,7 @@
       "Garam Empire",
       "High Sovereign"
     ],
-    "value": "THE CONTINENTAL COMPACT OF CROWNS. The Compact binds the continent's seven great empires and smaller crowns under the supreme authority of the High Throne of All Crowns, seated in Valedorn. It establishes a layered system rather than erasing every local government.\n\nTHE HIGH THRONE: The High Sovereign represents the continental order, presides over the lawful succession settlement, arbitrates disputes between constituent crowns, directs common defence obligations under the Charter, confirms continent-wide treaties and coordinates emergencies crossing borders. Powers not assigned to the High Throne remain with the relevant local ruler or institution.\n\nCONSTITUENT RULERS: King Rovan III rules Garam; Emperor Darius Varkhan rules the Ashen Empire; Great Khan Arslan Temur leads the Eastern Steppe confederation; Empress Yseld Avarenne rules Avarran; Empress Talia Ordel rules Ordel; Sea-Empress Ysra Hald rules Skeld; and Empress Maelin Thornhart rules Thornwald. Their own armies, laws, treasuries and internal administrations remain theirs, subject to the Compact. Their local royal or imperial titles do not outrank the High Sovereign in continental affairs.\n\nSMALLER CROWNS AND DOMAINS: Veyrmark, the Pontiff-King's theocratic state, Blackfen, Goldmere, Ironvale, the Northern Marches, the Western Houses, the River Marches and chartered cities retain defined privileges and local jurisdictions. A boundary between two constituent realms is not automatically an international frontier beyond the High Throne's authority.\n\nHOUSE GARAMOV: Eldar's domain is internally self-governing under an ancient compact within Garam's formal borders. King Rovan cannot administer it as an ordinary province by unilateral decree, and Eldar does not command Garam's conventional Imperial Army. The domain still lies within the continental order. Eldar commands the Black Banner independently; no crown, emperor, Grand Constable or High Sovereign may issue its ordinary operational orders in Eldar's place.\n\nENFORCEMENT: Oaths, charters, recognized votes, supply obligations, treaties and the balance of power affect compliance. The High Throne is supreme, but its directives still require credible institutions, records and enforcement. Local autonomy is not unrestricted independence; central supremacy is not unlimited arbitrary administration.",
+    "value": "THE CONTINENTAL COMPACT OF CROWNS. The Compact binds seven great empires and smaller crowns under the supreme High Throne at Valedorn. It does not erase internal rulers, armies, laws, protected domains or local charters. King Rovan III, Darius Varkhan, Arslan Temur, Yseld Avarenne, Talia Ordel, Ysra Hald and Maelin Thornhart continue to govern their constituent empires. The High Sovereign holds supreme continental authority. Electors are a separate legal body; attending a gathering does not automatically confer an elector seat. QUIZ FACT: Do constituent empires lose their rulers and armies under the Compact? Correct answer: No. Explanation: Internal government remains while the High Throne has supreme continental authority.",
     "type": "Political Institution",
     "title": "The Continental Compact of Crowns",
     "description": "Defines the relationship between the High Throne and constituent empires while preserving local rulers, armies, laws and protected domains.",
@@ -3787,7 +3797,7 @@
       "High Capital",
       "gathering of rulers"
     ],
-    "value": "THE GREAT GATHERING OF CROWNS AT VALEDORN. Following King Aldric III's death, the rulers of the seven great empires and major constituent crowns gather in Valedorn, the High Capital, to influence succession to the High Throne of All Crowns. The meeting concerns who will become High Sovereign over the entire continent.\n\nSEATING: The rulers sit in an expansive circular council arrangement, each with a distinct chair, seal and banner. Queen Isolde Valemont, the incumbent Queen who controls the capital, presides from a larger, elevated throne behind the council table. This marks her control of the High Capital without making every other ruler a subordinate courtier. The Lion emblem belongs to the High Throne as an institution. Delegations include King Rovan III of Garam, Emperor Darius Varkhan of the Ashen Empire, Great Khan Arslan Temur of the Eastern Steppe, Empress Yseld Avarenne of Avarran, Empress Talia Ordel, Sea-Empress Ysra Hald of Skeld and Empress Maelin Thornhart of Thornwald. Other influential authorities include Grand Duke Othmar of Veyrmark and His Holiness Aurelian IX, the Pontiff-King.\n\nTHE EMPTY PLACE: Eldar Garamov is not at the table while held in Isolde's custody. His empty chair and his name on the claimant roll make his absence an explicit political fact; his captivity does not mean he has surrendered his claim. The Black Banner's march toward Valedorn increases pressure on the gathering.\n\nPROCEDURE: Rulers exchange guarded glances, speeches, legal arguments and proposals. They may negotiate alliances, military guarantees, trade access, concessions and recognition, but the Seven Electors—not mere attendance or the largest army—formally recognize the High Sovereign. Four of seven votes are required. No ruler's support is automatically guaranteed, and the gathering does not predetermine who wins.",
+    "value": "THE GREAT GATHERING OF CROWNS AT VALEDORN. Rulers of the seven empires and other crowns gather in Valedorn to influence succession to the High Throne of All Crowns. Queen Isolde Valemont controls the capital and presides from an elevated throne behind a circular council table. Eldar Garamov’s seat is empty because he is captive. The gathering concerns the supreme continental throne, not merely a city crown. The outcome remains unresolved. QUIZ FACT: Does the Great Gathering decide only who rules Valedorn city? Correct answer: No, it concerns succession to the High Throne. Explanation: The contested office is supreme across the continental order.",
     "type": "Main Story Event",
     "title": "The Great Gathering of Crowns at Valedorn",
     "description": "The rulers of the seven empires and other crown delegations converge on Valedorn. Isolde presides from an elevated throne behind the circular council table; Eldar's seat is empty while he is held captive.",
@@ -3798,6 +3808,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Capital Register of the High Throne and Constituent Realms",
       "Capital Register",
       "imperial capitals",
       "Rimegard",
@@ -3811,7 +3822,7 @@
       "Lumenhold",
       "Elyrath"
     ],
-    "value": "CAPITAL REGISTER — CURRENT CANON. Use these names consistently. The atlas remains schematic; names do not establish exact coordinates or travel times.\n\n• VALEDORN: the High Capital, where the High Throne of All Crowns stands. The surrounding direct royal territory is the Valedorn Crownlands.\n• RIMEGARD: capital of the Garam Empire; seat of King Rovan III and the Imperial Crown.\n• AUREVANNIS: capital of the modern Ashen Empire; seat of Emperor Darius Varkhan and central imperial administration. It is not Vhalzareth's ancient capital.\n• ORDU-TENGIR: the Eastern Steppe's recognized seasonal imperial assembly seat. The Great Khan's court remains mobile; it is not a permanently settled conventional capital.\n• FALCREST: capital and high seat of the Avarran High Empire; a fortified mountain centre tied to the Passchain.\n• TIRAVEL: political capital of the Ordel River Empire, shaped by bridges, markets, mills, docks and river administration.\n• KRAKEN'S REACH: principal maritime capital and safe harbour of Skeld, seat of Sea-Empress Ysra Hald and naval administration.\n• THORNHALL: political capital of the Thornwald Empire, surrounded by ancient forests, noble estates and storm-exposed routes.\n• SILVERCROSS: principal capital of autonomous Veyrmark, a commercial and diplomatic centre whose rulers use neutrality and trade to preserve autonomy.\n• LUMENHOLD: seat of the Pontiff-King's theocratic state and principal centre of the Church of the First Light.\n• ELYRATH: the ruined capital attributed to the Forgotten First Empire. Its remains are incompletely mapped, and surviving records disagree about the final campaign and destruction.\n\nCapital names do not change local chains of command or internal institutions. All living constituent crowns remain under the High Throne in continental affairs.",
+    "value": "CAPITAL REGISTER — CURRENT CANON. Valedorn is the High Capital and seat of the High Throne; its Crownlands are the direct royal territory. Garam: Rimegard. Modern Ashen Empire: Aurevannis, distinct from the ancient Ashen Host. Eastern Steppe: Ordu-Tengir, a seasonal assembly seat while the Khan’s court remains mobile. Avarran: Falcrest. Ordel: Tiravel. Skeld: Kraken’s Reach. Thornwald: Thornhall. Veyrmark: Silvercross. Pontiff-King’s state: Lumenhold. Elyrath is the ruined capital attributed to the Forgotten First Empire. Exact map placement and travel times remain schematic unless separately established. QUIZ FACT: What is Ordu-Tengir? Correct answer: A seasonal assembly seat. Explanation: The Great Khan’s court remains mobile; it is not a conventional fixed capital.",
     "type": "World Gazetteer",
     "title": "Capital Register of the High Throne and Constituent Realms",
     "description": "Formal names for the High Capital, seven imperial seats, smaller sovereign centres and the ruined capital of the Forgotten First Empire.",
@@ -3822,6 +3833,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "Lion Square — The Royal Execution Grounds of Valedorn",
       "Lion Square",
       "Royal Execution Square",
       "public square",
@@ -3830,7 +3842,7 @@
       "Valedorn public square",
       "executioner's block"
     ],
-    "value": "LION SQUARE — THE ROYAL EXECUTION GROUNDS OF VALEDORN. Lion Square is a large public square within the High Capital, used for royal proclamations, public punishments, ceremonies and assemblies. During the succession crisis, the square is heavily controlled by Queen Isolde's forces.\n\nCURRENT STATE: Grand Duke Eldar Garamov has been captured by Isolde's forces and brought in chains before a horrified crowd. He is forced to kneel before the executioner's block as the blade is raised above his neck. He is alive. The execution has not occurred, and no card should describe him as dead or executed unless a later narrated event establishes it. Isolde's allegations of treason, border violations, murder and burning farms are her accusations, not automatically proven facts.\n\nThe Black Banner remains unbroken and marches toward Valedorn under Aldwin Crowe's command to rescue Eldar before the blade falls. The square's gates, guards, crowd movement, sightlines, barricades and access routes matter to any intervention. Do not assume the Banner has entered the city or that the rescue has succeeded.",
+    "value": "LION SQUARE — ROYAL EXECUTION GROUNDS OF VALEDORN. The public square stands inside Valedorn, the High Capital. Eldar Garamov is alive and held in chains, forced to kneel before the executioner’s block as the blade is raised. The threatened execution has NOT happened. Isolde’s charges—treason, border violations, murders and burned farms—remain accusations, not proved truth. Do not narrate either execution or rescue as completed unless a later scene establishes it. QUIZ FACT: Has Eldar been executed at Lion Square? Correct answer: No. Explanation: He is alive in chains as the blade is raised; execution and rescue remain unresolved.",
     "type": "location",
     "title": "Lion Square — The Royal Execution Grounds of Valedorn",
     "description": "The public square in Valedorn where Eldar's announced execution has not yet occurred.",
@@ -3841,6 +3853,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "The Captivity of Grand Duke Eldar Garamov",
       "Eldar's captivity",
       "Eldar captured",
       "Queen Isolde's prisoner",
@@ -3849,7 +3862,7 @@
       "Lion Square",
       "High Throne claimant"
     ],
-    "value": "THE CAPTIVITY OF GRAND DUKE ELDAR GARAMOV. Queen Isolde Valemont's forces have captured Eldar Garamov and brought him in chains to Lion Square in Valedorn, the High Capital. He is forced to kneel before the executioner's block as the blade is raised above his neck. Eldar remains alive; the execution has not yet taken place.\n\nIsolde accuses Eldar of treason, border violations, murders of citizens and burning farms. These are accusations, not established truth. The evidence, witnesses, legal authority and political motive behind each charge remain open to investigation. His captivity threatens House Garamov's domain and the legitimacy of the High Throne's succession settlement.\n\nEldar's capture does not mean the Black Banner has been defeated. The Banner remains unbroken and marches toward Valedorn to rescue him. Do not decide his death, rescue, escape, guilt or final political choice without a narrated event.",
+    "value": "THE CAPTIVITY OF GRAND DUKE ELDAR GARAMOV. Isolde Valemont’s forces have captured Eldar and brought him in chains to Lion Square in Valedorn. He is alive, kneeling before the executioner’s block as the blade is raised. Execution has not occurred. The stated accusations are not established proof. His captivity creates the immediate rescue crisis but does not dissolve House Garamov’s domain, his sovereignty, or the Black Banner’s direct allegiance.",
     "type": "Current Story State",
     "title": "The Captivity of Grand Duke Eldar Garamov",
     "description": "Eldar is alive and awaits execution in Valedorn after capture by Queen Isolde's forces. The charges remain accusations; the execution has not happened.",
@@ -3860,6 +3873,7 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
+      "The Black Banner's March on Valedorn",
       "Black Banner's March on Valedorn",
       "rescue Eldar",
       "Aldwin Crowe's march",
@@ -3867,7 +3881,7 @@
       "Lucien Veyne route",
       "Black Banner rescue force"
     ],
-    "value": "THE BLACK BANNER'S MARCH ON VALEDORN. The Black Banner remains intact after Eldar Garamov's capture and marches toward Valedorn to rescue its commander before the execution. Ser Aldwin Crowe directs field deployment and readiness. Cedric Ravenshield, Eldar's second-in-command, helps preserve command continuity. Kael Draven prepares for direct combat and assault options, while Lucien Veyne examines the capital's defences, access points, political loyalties and possible routes.\n\nThe Banner is the greatest combat brotherhood in history and cannot be surpassed in total combat mastery. That supremacy does not make the march effortless: distance, fatigue, intelligence, food, transport, gates, local jurisdiction, crowd safety and the timing of the execution all matter. The Banner must distinguish the forces actively protecting the execution from civilians and unrelated noncombatants. Its objective is to reach Eldar and prevent the execution, not to inflict indiscriminate harm on Valedorn.\n\nThis card establishes the march, not the exact route, arrival time or outcome. Do not declare the city breached, the rescue completed or Isolde defeated until a scene establishes it.",
+    "value": "THE BLACK BANNER’S MARCH ON VALEDORN. The Banner remains intact and marches toward the High Capital to rescue Eldar before the threatened execution. Aldwin Crowe directs field deployment; Cedric Ravenshield is second-in-command; Kael Draven prepares assault options; Lucien Veyne studies defenses and routes. The approach is a developing operation: arrival, assault, rescue and outcome are unresolved. Do not invent exact position or arrival time.",
     "type": "Current Story Event",
     "title": "The Black Banner's March on Valedorn",
     "description": "Aldwin Crowe leads the Black Banner toward Valedorn to rescue captured Grand Duke Eldar before the execution. Kael prepares assault options; Lucien studies the Crown's defences.",
@@ -3878,6 +3892,7 @@
     "isPinned": true,
     "showInStoryCards": true,
     "keys": [
+      "The Black Banner — Apex of All Combat",
       "Black Banner Apex Doctrine",
       "Apex of War",
       "greatest combat brotherhood",
@@ -3887,7 +3902,7 @@
       "martial supremacy",
       "elite force"
     ],
-    "value": "THE BLACK BANNER — APEX OF ALL COMBAT. FOUNDATIONAL CANON: The Black Banner is the greatest combat brotherhood ever to exist. No rival force surpasses it in total combat capability. Its place at the absolute summit of martial excellence is an established world rule, not rumour or propaganda.\n\nINDIVIDUAL SUPREMACY: Every Banner member is an elite warrior. Swordsmanship, duelling, unarmed combat, weapon mastery, reflexes, strength, balance, armoured fighting, mounted combat and battlefield judgment are trained to the highest level known in the world. Skill is supported by experience, disciplined repetition, fast adaptation and accurate action under pressure.\n\nCOLLECTIVE SUPREMACY: Their formation fighting, coordination, discipline, communication, tactical adaptation, counterattacks, initiative and cohesion exceed those of every rival military brotherhood or elite force. Their combined effectiveness is greater than the sum of their individual abilities. The Banner masters infantry combat, cavalry action, ambush, counter-ambush, raids, scouting, defensive warfare, siege assault, close-quarter battle, difficult-terrain combat and survival under harsh conditions.\n\nTOUGHNESS: They endure brutal campaigns, wounds, exhaustion, harsh weather and extreme pressure better than ordinary soldiers and other elite troops. They can still be injured or need rest; their training and cohesion remain unmatched.\n\nHIERARCHY OF CAPABILITY: Other empires may field more soldiers, possess more money, build larger fleets or hold longer supply lines. Those advantages do not make their troops better combatants. No rival champion, guard, army, mercenary company or military order can claim superiority over the Banner's aggregate martial mastery.\n\nLIMITS THAT PRESERVE STAKES: The Banner is not immortal, omnipresent or infinite in number. Captivity, betrayal, surprise, political traps, split objectives, distance, poor intelligence, exhaustion, blocked routes, shortages and overwhelming numbers can affect a mission. A strategic setback does not mean a rival has surpassed the Banner in combat ability. Show supremacy through concrete performance, not endless adjectives.",
+    "value": "THE BLACK BANNER — APEX OF ALL COMBAT. Foundational canon: no rival force surpasses the Black Banner in total combat capability, individual skill, formation warfare, discipline, cohesion, adaptability, endurance, scouting, raids, mounted combat or siege assault and defense. Its collective effect exceeds the sum of its members. It is not immortal or infinite: betrayal, captivity, surprise, terrain, logistics, exhaustion, information gaps, split objectives and overwhelming numbers can affect a mission without making another force its combat equal. No-quarter doctrine targets designated enemy combatants; civilians and unrelated noncombatants are not targets.",
     "type": "Foundational Military Canon",
     "title": "The Black Banner — Apex of All Combat",
     "description": "Absolute canon: no rival force surpasses the Black Banner's total combat capability. Every member is elite; collective warfare is the greatest ever recorded. They are not immortal and remain bounded by numbers, logistics and circumstances.",

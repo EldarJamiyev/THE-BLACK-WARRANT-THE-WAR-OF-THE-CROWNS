@@ -1,10 +1,40 @@
 # The Seven Empires — World Atlas
 
-> Canon reference for *The Black Warrant: The War of the Crowns*. Seven living empires coexist with Valedorn's kingdom, other independent polities, and Vhalzareth's separate ancient Keep.
+> Canon reference for *The Black Warrant: The War of the Crowns*. Seven constituent empires coexist beneath the High Throne seated in Valedorn. The High Throne is supreme; the seven empires retain local rulers, armies and internal laws under the Continental Compact, and Vhalzareth's Keep remains a separate ancient stronghold.
 
 ## Counting the powers
 
 The **seven living empires** are Garam, Ashen, the Eastern Steppe, Avarra, Ordel, Skeld, and Thornwald. **Valedorn is a kingdom**, and its crowned Lion represents the Crown as an institution rather than a personal emblem owned by one claimant. **Vhalzareth's Keep is a fortress**, not an eighth living empire. The Forgotten First Empire belongs to the past. Veyrmark, the Pontiff-King's theocratic state, and the Marcher League remain distinct political entities.
+
+## The High Throne and continental order
+
+The **High Throne of All Crowns** is the single supreme throne seated in **Valedorn, the High Capital**. Its holder is the **High Sovereign of All Crowns**. Valedorn city is the capital; the **Valedorn Crownlands** are the surrounding direct royal territory. Neither is synonymous with the whole continent.
+
+The **Continental Compact of Crowns** places the seven great empires and smaller crowns within one continental order without erasing their internal rulers, armies, laws, customs, protected domains or local charters. The seven constituent imperial rulers are: King Rovan III (Garam), Emperor Darius Varkhan (Ashen), Great Khan Arslan Temur (Eastern Steppe), Empress Yseld Avarenne (Avarran), Empress Talia Ordel (Ordel), Sea-Empress Ysra Hald (Skeld), and Empress Maelin Thornhart (Thornwald). They remain rulers of their own empires; merely attending a council does not make them Electors.
+
+Four of the **Seven Electors** formally recognize a High Sovereign. The seven offices are: Church of First Light; Lord Paramount of Western Houses; Marquess of Northern Marches; Countess of Goldmere; Grand Duke of Veyrmark; Lord of Ironvale; and the elected representative of Valedorn's principal chartered cities. Their electoral offices are distinct from the visiting imperial crowns.
+
+### Canonical capital register
+
+| Realm or seat | Canonical name | Status |
+|---|---|---|
+| High Throne | **Valedorn** | High Capital; seat of the Lion Throne |
+| Garam Empire | **Rimegard** | Imperial capital of King Rovan III |
+| Ashen Empire | **Aurevannis** | Modern capital of Darius Varkhan; not the ancient Ashen Host |
+| Eastern Steppe | **Ordu-Tengir** | Seasonal imperial assembly seat; the Great Khan's court remains mobile |
+| Avarran High Empire | **Falcrest** | Avarran High Seat |
+| Ordel River Empire | **Tiravel** | Ordel river capital |
+| Skeld Maritime Empire | **Kraken's Reach** | Maritime capital and safe harbour |
+| Thornwald Empire | **Thornhall** | Thornwald imperial seat |
+| Veyrmark | **Silvercross** | Capital of the constituent principality |
+| Pontiff-King's state | **Lumenhold** | Theocratic capital and ecclesiastical seat |
+| Forgotten First Empire | **Elyrath** | Ruined historical capital, not a living imperial seat |
+
+House Garamov's domain remains a protected self-governing jurisdiction inside Garam under an ancient compact. Eldar controls its internal law, courts, taxes, coinage, administration and security; he does not govern the whole Garam Empire and does not command the Garam Imperial Army. His Black Banner answers directly to Eldar. The Banner remains the canonically unsurpassed combat brotherhood, but is not immortal and cannot erase logistics, captivity, terrain, intelligence gaps or mission constraints.
+
+### Current unresolved story state
+
+The Great Gathering is in Valedorn. Queen Isolde Valemont, who controls the capital, presides from an elevated throne behind a circular council table; Eldar's seat is empty because he is held captive. Eldar is alive in chains at Lion Square, forced to kneel before the executioner's block as the blade is raised. The execution has **not** occurred. The charges against him remain Isolde's accusations, not established proof. The Black Banner remains intact and marches toward Valedorn under Aldwin Crowe, preparing a rescue; Cedric Ravenshield is second-in-command, Kael Draven prepares assault options, and Lucien Veyne studies routes and defences. The outcome is unresolved.
 
 ## The seven empires
 
@@ -17,6 +47,7 @@ Garam is a vast, sparsely populated northern empire of tundra, frozen lakes, sno
 
 Garam is **not the richest empire**. Short growing seasons, sparse settlement, expensive transport, fuel needs, and frequent isolation make grain, salt, medicine, fodder, and replacement equipment strategic resources. Its strength lies in endurance and cohesion, not unlimited wealth or manpower.
 
+**Capital:** **Rimegard**, the imperial capital of King Rovan III.  
 **Advantages:** winter defence, experienced heavy infantry, shield formations, strict discipline, endurance under hardship.  
 **Constraints:** low surplus, famine risk, fragile import routes, costly winter logistics, a culture that can mistake suffering for virtue.  
 **Champion:** **Torvan Keld — The Wolf at the Gate.** A common-born veteran who rescued an isolated settlement during the Winter of Empty Hearths. He inspires soldiers but must learn that honour is not measured by how many people he persuades to die beside him.  
@@ -44,14 +75,14 @@ The Ashen Empire of Emperor Darius Varkhan is a wealthy, expansionist state whos
 **Champion:** **Mahir Qadren — The Sword That Reads.** A soldier-scholar who studies records and fortifications. His analysis can uncover opportunities others miss, but he sometimes treats people as variables in a calculation.  
 **Other key people:** Darius Varkhan, Empress Seraphine Varkhan, Vaelora Varkhan, Marshal Severan Korr, Prince Nadir Varkhan.
 
-The modern Ashen Empire is distinct from Vhalzareth's ancient Ashen Host.
+The modern Ashen Empire's capital is **Aurevannis**. It is distinct from Vhalzareth's ancient Ashen Host.
 
 ### 3. Eastern Steppe Empire — The Sun and Spear
 
 **Heraldry:** sun gold, rust red, dark leather.  
 **Motto:** “The horizon belongs to those who can reach it.”
 
-The Eastern Steppe is a confederated empire led by Great Khan Arslan Temur. Clans move across grasslands, dry plains, salt flats, desert margins, and caravan routes. Pasture, water, horses, and clan autonomy shape the Khan's real power.
+The Eastern Steppe is a confederated empire led by Great Khan Arslan Temur. Its recognized seasonal assembly seat is **Ordu-Tengir**; the Khan's court remains mobile. Clans move across grasslands, dry plains, salt flats, desert margins, and caravan routes. Pasture, water, horses, and clan autonomy shape the Khan's real power.
 
 **Advantages:** mounted archery, reconnaissance, mobility, rapid concentration of force and open-country warfare.  
 **Constraints:** dependence on water, remounts and grazing, internal clan bargaining, and difficulty with prolonged sieges and dense terrain.  
@@ -65,7 +96,7 @@ Not every Steppe character is a raider. The Empire also contains herders, trader
 **Heraldry:** sky blue, white, steel.  
 **Motto:** “The heights are held by those who keep their watch.”
 
-Avarra is a highland empire of cliff fortresses, watchtowers, narrow passes, engineered bridges, hereditary pass lords, and elite knights. Its defensive geography has preserved its independence, while its feudal obligations can frustrate central reform.
+Avarra's capital seat is **Falcrest**. Avarra is a highland empire of cliff fortresses, watchtowers, narrow passes, engineered bridges, hereditary pass lords, and elite knights. Its defensive geography has preserved its independence, while its feudal obligations can frustrate central reform.
 
 **Advantages:** mountain defence, layered fortifications, elite knights, engineers and difficult approaches.  
 **Constraints:** slow mobilisation, divided noble houses, limited transport corridors and political resistance to modernisation.  
@@ -74,6 +105,7 @@ Avarra is a highland empire of cliff fortresses, watchtowers, narrow passes, eng
 
 ### 5. Ordel River Empire — The Trout
 
+**Capital:** **Tiravel**, the Ordel river capital.  
 **Heraldry:** river blue, banner red, silver.  
 **Motto:** “The river remembers every wall built across it.”
 
