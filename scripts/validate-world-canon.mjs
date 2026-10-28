@@ -16,6 +16,7 @@ const worldMapJs = read("world-map.js");
 const worldMapCss = read("world-map.css");
 const chronicleToolsJs = read("chronicle-tools.js");
 const chronicleToolsCss = read("chronicle-tools.css");
+const archiveExperienceJs = read("archive-experience.js");
 
 if (cards.length !== 233) fail(`Expected 233 Story Cards; found ${cards.length}.`);
 if (cards.some((card) => !card || typeof card !== "object" || !card.title || !card.value || !card.keys)) {
@@ -158,6 +159,18 @@ if (!chronicleToolsCss.includes(".ct-view") || !chronicleToolsCss.includes(".ct-
   fail("Responsive strategy desk styling is missing.");
 }
 pass("Twelve interactive strategy desks, runtime links, and responsive styles are present.");
+if (!html.includes('src="./archive-experience.js"')) fail("Character portrait and search enhancement script is not linked.");
+if (!archiveExperienceJs.includes("function portrait(c)") || !archiveExperienceJs.includes("function matches(c,query)")) {
+  fail("Character portrait generation or smart search logic is missing.");
+}
+if (!archiveExperienceJs.includes("const factionFacets=") || !archiveExperienceJs.includes("function renderPeoplePlus()")) {
+  fail("Faction and character-role filter implementation is missing.");
+}
+if (!chronicleToolsCss.includes(".portrait-art") || !chronicleToolsCss.includes(".filter-chip") || !chronicleToolsCss.includes(".portrait-dossier")) {
+  fail("Portraits, filter chips, or dossier visual styles are missing.");
+}
+pass("Character portraits, dossier artwork, searchable aliases/tags, faction facets and filter chips are present.");
+
 
 if (!html.includes('href="./world-map.css"') || !html.includes('src="./world-map.js"')) fail("The Fandom HTML must load its external map stylesheet and script.");
 const quizFactCount = cards.reduce((n, c) => n + ((c.value.match(/QUIZ FACT:/g) || []).length), 0);
@@ -176,5 +189,9 @@ pass(`Inline JavaScript syntax checks passed (${scripts.length} script block(s))
 const toolsSyntax = spawnSync(process.execPath, ["--check"], { input: chronicleToolsJs, encoding: "utf8" });
 if (toolsSyntax.status !== 0) fail("JavaScript syntax check failed for chronicle-tools.js:\n" + (toolsSyntax.stderr || toolsSyntax.stdout));
 pass("External strategy desk JavaScript syntax check passed.");
+const portraitFilterSyntax = spawnSync(process.execPath, ["--check"], { input: archiveExperienceJs, encoding: "utf8" });
+if (portraitFilterSyntax.status !== 0) fail("JavaScript syntax check failed for archive-experience.js:\n" + (portraitFilterSyntax.stderr || portraitFilterSyntax.stdout));
+pass("Character portrait and search/filter JavaScript syntax check passed.");
+
 
 console.log("World canon is internally consistent.");
