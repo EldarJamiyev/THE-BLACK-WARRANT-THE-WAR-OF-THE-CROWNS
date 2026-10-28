@@ -116,8 +116,47 @@ function portrait(c){
  beard+'<path d="M52 77 Q45 99 62 116 L67 94Z M128 77 Q135 99 118 116 L113 94Z" fill="'+hair+'"/>'+crest+'<path d="M31 220 L42 181 L57 167 M149 220 L138 181 L123 167" fill="none" stroke="'+p.trim+'" stroke-opacity=".55" stroke-width="1.5"/><path d="M64 202H116" stroke="'+p.trim+'" stroke-opacity=".55" stroke-width="1.3"/><text x="90" y="211" text-anchor="middle" fill="#efe2c4" font-family="Georgia,serif" font-size="7" letter-spacing="1.8" opacity=".88">'+String(c.n||'').padStart(3,'0')+'</text></svg>';
 }
 function escapeHTML(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function cinematicPortraitPrompt(c){
+ const title=String(c.title||'Unnamed character').replace(/[\\s\\n\\r]+/g,' ').trim();
+ const kind=String(c.kind||'character').replace(/[\\s\\n\\r]+/g,' ').trim();
+ const faction=String(c.faction||'independent').replace(/[\\s\\n\\r]+/g,' ').trim();
+ const lore=String(c.summary||c.short||'').replace(/[\\s\\n\\r]+/g,' ').trim().slice(0,240);
+ const identity=title+' '+kind;
+ let subject='a distinctive human character';
+ if(/animal companion|warhorse/i.test(kind)||/^(vargan|mortuus)$/i.test(title)){
+  subject=/warhorse|mortuus/i.test(kind+' '+title)
+   ?'a powerful, battle-ready warhorse with an expressive intelligent gaze'
+   :'a massive, imposing alpha wolf with individual markings and intelligent eyes';
+ }else if(/relationship|household group|group portrait|the ladies of/i.test(identity)){
+  subject='a carefully composed group portrait of the named characters, each with distinct facial features and clothing';
+ }else if(/queen|empress|duchess|lady|baroness|countess|princess|dame|mistress|wife|woman|female/i.test(identity)){
+  subject='a visually distinctive adult woman whose expression reflects the role and lore';
+ }else if(/king|emperor|duke|lord|prince|knight|marshal|captain|master|voivode|khan|pontiff|ser /i.test(identity)){
+  subject='a visually distinctive adult man whose expression reflects the role and lore';
+ }
+ let palette='weathered medieval textiles, iron, muted stone, restrained antique-gold details';
+ if(/garam|black banner|blackthorne/i.test(faction))palette='blackened steel, raven-black textiles, restrained antique gold and deep charcoal';
+ else if(/ashen|hollow crown|vhalzareth/i.test(faction))palette='ash grey, obsidian, dried-blood burgundy and restrained ember-red accents';
+ else if(/eastern steppe|steppe empire/i.test(faction))palette='sun-gold lamellar, rust-red leather, wind-worn textiles and steppe motifs';
+ else if(/avarra/i.test(faction))palette='blue steel, highland silver, slate-blue cloth and subtle falcon motifs';
+ else if(/ordel/i.test(faction))palette='river-blue cloth, weathered bronze, dark water tones and subtle river heraldry';
+ else if(/skeld/i.test(faction))palette='storm-slate, sea-blue wool, salt-worn leather and subtle maritime motifs';
+ else if(/thornwald/i.test(faction))palette='deep pine-green, aged bronze, charcoal wool and subtle stag motifs';
+ else if(/valedorn|lion crown|queen isolde|aldricson/i.test(faction))palette='deep royal blue, dark crimson, steel and restrained lion or crown heraldry';
+ return 'Create one original, highly detailed, cinematic dark-medieval-fantasy character portrait for an epic political war chronicle. Named subject: '+title+'. Role: '+kind+'. Allegiance and heraldry: '+faction+'. Subject type: '+subject+'. Lore cues: '+lore+'. Wardrobe and material palette: '+palette+'. Give this exact character a distinctive face, age, silhouette, hair, expression and costume design that does not resemble generic reused fantasy stock art. Strong narrative personality, practical historically grounded clothing or armour appropriate to the role, realistic skin texture and metal, dramatic torchlight or overcast cinematic rim light, subtle atmospheric depth, fine film-grain, premium prestige-series production design, three-quarter bust portrait with the full head visible, central readable silhouette, shallow depth of field. No text, no lettering, no labels, no watermark, no collage, no split panels, no modern clothing, no cartoon style.';
+}
+function cinematicPortraitURL(c){
+ const seed=((Math.max(1,Number(c.n)||1)*7919)+(hash(c)%9973))%999983;
+ return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(cinematicPortraitPrompt(c))+
+  '?width=640&height=960&seed='+seed+'&model=flux&nologo=true&enhance=true';
+}
 function portraitHTML(c,cls){
- return person(c)?'<div class="portrait-art '+(cls||'')+'">'+portrait(c)+'<span class="portrait-note">ILLUSTRATIVE PORTRAIT</span></div>':'';
+ if(!person(c))return '';
+ const alt=escapeHTML('Cinematic character portrait: '+String(c.title||'Unnamed character'));
+ return '<div class="portrait-art '+(cls||'')+'">'+
+  '<div class="portrait-fallback" aria-hidden="true">'+portrait(c)+'</div>'+
+  '<img class="portrait-cinematic-image" src="'+cinematicPortraitURL(c)+'" alt="'+alt+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentElement.classList.add(\'portrait-loaded\');this.parentElement.querySelector(\'.portrait-note\').textContent=\'AI CINEMATIC PORTRAIT\'" onerror="this.classList.add(\'portrait-image-failed\');this.parentElement.classList.add(\'portrait-fallback-only\');this.parentElement.querySelector(\'.portrait-note\').textContent=\'ILLUSTRATIVE FALLBACK\'">'+
+  '<span class="portrait-note">LOADING CINEMATIC ART</span></div>';
 }
 function fillSelect(el,values,label){
  if(!el)return;
