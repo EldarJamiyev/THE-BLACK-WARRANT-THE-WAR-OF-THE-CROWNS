@@ -125,6 +125,13 @@ const atlasCardTitles = [
   "Terrain Gazetteer: Highlands, Marshes, Steppe, Rivers, Forest and Coast",
   "Passage Rights, Toll Charters and Jurisdiction",
   "Cartographers' Convention: Map Symbols and Their Limits"
+  "Rimegard — Imperial Capital of Garam",
+  "Aurevannis — Ashen Imperial Capital",
+  "Ordu-Tengir — Eastern Steppe Imperial Assembly Seat",
+  "Falcrest — Avarran High Seat",
+  "Tiravel — Ordel River Capital",
+  "Kraken's Reach — Skeld Maritime Capital and Safe Harbour",
+  "Thornhall — Thornwald Imperial Seat",
 ];
 for (const title of atlasCardTitles) {
   if (!cards.some((c) => c.title === title)) fail(`Missing required atlas Story Card: ${title}`);
@@ -141,7 +148,7 @@ for (let i = 0; i < borderRegister.length; i++) {
 }
 if (!worldMapJs.includes("data-frontier-card") || !worldMapJs.includes("wm-border-open")) fail("Frontier rows must offer a direct Story Card action.");
 const routeMatch = worldMapJs.match(/const routeDetailsBW=(\[[^\n]*\]);/);
-if (!routeMatch || JSON.parse(routeMatch[1]).length !== 4) fail("The map must expose four Story-Card-linked route families.");
+if (!routeMatch || JSON.parse(routeMatch[1]).length !== 5) fail("The map must expose five Story-Card-linked route families, including the live rescue march.");
 const mapRefs = [...worldMapJs.matchAll(/card["']?\s*:\s*(\d+)/g)].map((m) => Number(m[1]));
 if (!mapRefs.length || mapRefs.some((n) => n < 1 || n > cards.length)) fail("One or more world map entries point to a missing Story Card.");
 for (const pin of ["blackfen-causeway","ordel-ferry","goldmere-weighhouse","thornwald-wayhouse","north-waystation","avarran-beacon","skeld-sounding-post","crown-road-milepost","imperial-relay"]) {
@@ -151,7 +158,7 @@ if (!worldMapJs.includes("high-throne") || !worldMapJs.includes("banner-march") 
 if (!worldMapJs.includes("worldMapBorderList") || !worldMapJs.includes("worldMapRouteList") || !worldMapJs.includes("mapLayerSeaRoutes")) {
   fail("Interactive border register, route book, or maritime layer is missing.");
 }
-if (!worldMapCss.includes(".wm-atlas-register") || !worldMapCss.includes(".wm-border-grid") || !worldMapCss.includes(".wm-route-card") || !worldMapCss.includes("@media(max-width:600px)")) {
+if (!worldMapCss.includes(".wm-atlas-register") || !worldMapCss.includes(".wm-border-grid") || !worldMapCss.includes(".wm-route-card") || !worldMapCss.includes(".ht-hero") || !worldMapCss.includes("@media(max-width:600px)")) {
   fail("Responsive styling for the new atlas register is missing.");
 }
 if (!html.includes('href="./chronicle-tools.css"') || !html.includes('src="./chronicle-tools.js"')) {
