@@ -151,7 +151,7 @@ const routeMatch = worldMapJs.match(/const routeDetailsBW=(\[[^\n]*\]);/);
 if (!routeMatch || JSON.parse(routeMatch[1]).length !== 5) fail("The map must expose five Story-Card-linked route families, including the live rescue march.");
 const mapRefs = [...worldMapJs.matchAll(/card["']?\s*:\s*(\d+)/g)].map((m) => Number(m[1]));
 if (!mapRefs.length || mapRefs.some((n) => n < 1 || n > cards.length)) fail("One or more world map entries point to a missing Story Card.");
-for (const pin of ["blackfen-causeway","ordel-ferry","goldmere-weighhouse","thornwald-wayhouse","north-waystation","avarran-beacon","skeld-sounding-post","crown-road-milepost","imperial-relay"]) {
+for (const pin of ["blackfen-causeway","ordel-ferry","goldmere-weighhouse","thornwald-wayhouse","north-waystation","avarran-beacon","skeld-sounding-post","crown-road-milepost","imperial-relay","silvercross","lumenhold","elyrath"]) {
   if (!worldMapJs.includes(pin)) fail(`Missing new atlas landmark pin: ${pin}`);
 }
 if (!worldMapJs.includes("high-throne") || !worldMapJs.includes("banner-march") || !worldMapJs.includes("Rimegard") || !worldMapJs.includes("Aurevannis")) fail("High Throne, named capitals or rescue-march atlas markers are missing.");
