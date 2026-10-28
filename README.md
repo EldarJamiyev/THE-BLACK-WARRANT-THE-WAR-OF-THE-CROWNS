@@ -18,6 +18,11 @@
 
 [Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json) · [Atlas reference](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [Map runtime](./world-map.js) · [Character portraits & search](./archive-experience.js) · [Strategy tools runtime](./chronicle-tools.js) · [Strategy tools styles](./chronicle-tools.css) · [Validation](./scripts/validate-world-canon.mjs)
 
+## Character portrait rendering
+
+Character portraits are requested individually from the character's name, role, allegiance and a short lore excerpt. Each entry uses a stable card-derived seed and lazy loading, so portraits are distinct and images are requested as they enter view. The site keeps its original SVG portrait as a fallback if the external image service is unavailable. These images are cinematic interpretations, not definitive canon reference art. Character text is sent to the image service as part of the image prompt; no API key is embedded in the public site.
+
+
 </div>
 
 ---
