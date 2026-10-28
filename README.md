@@ -70,7 +70,7 @@ The **High Throne of All Crowns** sits in **Valedorn, the High Capital**. Seven 
 | **[Interactive Archive](./black_warrant_fandom_ultimate.html)** | Searchable dossiers, characters, institutions, sites, laws, historical records, rankings, comparisons, relationship navigation, timeline, quiz, notes and export tools. |
 | **[The World Atlas](./black_warrant_fandom_ultimate.html#worldmap)** | The illustrated map, clickable places, empire layers, search, route focus, frontier register, field gazetteer and location dossiers. |
 | **[Interactive Strategy Desks](./black_warrant_fandom_ultimate.html)** | Twelve reader tools: faction war simulator, Valedorn succession tracker, archive-based roster builder, turn-by-turn campaign ledger, intelligence evidence board, logistics calculator, siege planner, treaty drafter, dynastic register, lore challenge, scenario forge and operational planner. Reader scenario state is saved locally in the browser. |
-| **[AI Dungeon Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json)** | The runtime memory source: **233 cards** covering the cast, political institutions, wars, laws, locations, mysteries, routes, terrain and logistics. |
+| **[AI Dungeon Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json)** | The runtime memory source: **241 cards** covering the cast, political institutions, wars, laws, locations, mysteries, routes, terrain and logistics. |
 | **[Canon Atlas Reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)** | The text-first geographic and political reference, including explicit notes on unresolved borders and schematic routes. |
 | **[Validation Script](./scripts/validate-world-canon.mjs)** | Cross-checks the Story Cards, archive index, atlas links and map references. |
 
@@ -338,7 +338,7 @@ The validator checks Story Card JSON and archive-index alignment, core canon dis
 
 | File | Role |
 |---|---|
-| [`scenario-HR_uSFV2w1N8-story-cards-64.json`](./scenario-HR_uSFV2w1N8-story-cards-64.json) | **AI Dungeon runtime source** · 233 visible, searchable Story Cards |
+| [`scenario-HR_uSFV2w1N8-story-cards-64.json`](./scenario-HR_uSFV2w1N8-story-cards-64.json) | **AI Dungeon runtime source** · 241 visible, searchable Story Cards |
 | [`black_warrant_fandom_ultimate.html`](./black_warrant_fandom_ultimate.html) | Searchable character and lore archive; hosts the World Atlas |
 | [`world-map.js`](./world-map.js) | Interactive SVG map, place registry, label plaques, layers, route focus and card links |
 | [`world-map.css`](./world-map.css) | Atlas art direction, responsive map canvas, label plaques and registers |
@@ -364,6 +364,6 @@ When adding a location, route, institution, law or custom:
 
 *The question is not merely who deserves the Crown. It is what kind of world will remain when the war is over.*
 
-<sub>THE BLACK WARRANT · THE WAR OF THE CROWNS · 233 STORY CARDS · SEVEN LIVING EMPIRES</sub>
+<sub>THE BLACK WARRANT · THE WAR OF THE CROWNS · 241 STORY CARDS · SEVEN LIVING EMPIRES</sub>
 
 </div>
