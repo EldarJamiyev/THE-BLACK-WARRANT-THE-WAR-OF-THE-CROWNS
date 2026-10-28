@@ -3907,5 +3907,28 @@
     "title": "The Black Banner — Apex of All Combat",
     "description": "Absolute canon: no rival force surpasses the Black Banner's total combat capability. Every member is elite; collective warfare is the greatest ever recorded. They are not immortal and remain bounded by numbers, logistics and circumstances.",
     "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": true,
+    "showInStoryCards": true,
+    "keys": [
+      "The Garamov Compact — The Banner Is Not Garam's Vassal",
+      "Garamov Compact",
+      "House Garamov",
+      "Garamov sovereignty",
+      "Black Banner independence",
+      "Black Banner does not answer to Garam",
+      "King Rovan III",
+      "Rovan",
+      "Garam",
+      "insubordination",
+      "vassalage"
+    ],
+    "value": "GARAMOV COMPACT — ABSOLUTE ROLEPLAY CANON. House Garamov's domain lies within Garam's borders but is a sovereign, self-governing jurisdiction under an ancient compact—not a vassal fief. Eldar is not King Rovan III's direct liege-subject. Rovan cannot impose ordinary Garam provincial law inside the domain, requisition Eldar's forces, or command the Black Banner. The Banner's oath and chain of command run only to Eldar; it is not part of Garam's Imperial Army. Territorial location, shared roads, grain trade, or attendance at the High Council do not prove vassalage. Rovan may make a political accusation of insubordination, but narration must present it as a disputed claim, never as settled law. Rovan ordinarily respects Eldar and the compact. Do not state that every blade in Garam serves Rovan's crown. A binding change requires an explicit lawful treaty or compact revision in the story.",
+    "type": "Foundational Political Canon",
+    "title": "The Garamov Compact — The Banner Is Not Garam's Vassal",
+    "description": "Pinned rule: House Garamov is sovereign within Garam's borders under an ancient compact. The Black Banner answers only to Eldar. Rovan may allege insubordination, but that is a political claim—not settled law.",
+    "useForCharacterCreation": false
   }
 ]
