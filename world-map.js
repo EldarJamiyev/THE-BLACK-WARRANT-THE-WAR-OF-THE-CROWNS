@@ -132,6 +132,9 @@
    'ordel-seat':{x:1108,y:514,w:168,kicker:'ORDEL · CONSTITUENT CROWN',lines:['Tiravel','River Capital']},
    'thornwald-seat':{x:840,y:659,w:170,kicker:'THORNWALD · CONSTITUENT CROWN',lines:['Thornhall','Imperial Seat']},
    'hollow-crown':{x:1260,y:680,w:154,kicker:'ANCIENT STRONGHOLD',lines:['Hollow Crown','Citadel']},
+   'silvercross':{x:1030,y:371,w:178,kicker:'VEYRmark · CONSTITUENT CROWN',lines:['Silvercross','Veyrmark Capital']},
+   'lumenhold':{x:895,y:460,w:188,kicker:'PONTIFF-KING · THEOCRACY',lines:['Lumenhold','Ecclesiastical Seat']},
+   'elyrath':{x:1265,y:536,w:202,kicker:'FORGOTTEN FIRST EMPIRE',lines:['Elyrath','Ruined Capital']},
    'high-throne':{x:615,y:263,w:244,kicker:'SUPREME CONTINENTAL AUTHORITY',lines:['High Throne of All Crowns','Seat: Valedorn']},
    'great-gathering':{x:850,y:304,w:218,kicker:'CIRCULAR COUNCIL · INTERREGNUM',lines:['Great Gathering of Crowns','Isolde presides']}
   };
