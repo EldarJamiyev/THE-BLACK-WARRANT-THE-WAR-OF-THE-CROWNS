@@ -83,7 +83,7 @@ if (!readme.includes("242 Story Cards") || !readme.includes("seven living empire
   fail("README is out of date with the card count or canon guide.");
 }
 const atlasLower = atlas.toLowerCase();
-if (!atlasLower.includes("garam empire — the direwolf") || !atlasLower.includes("valedorn — the lion crown") || !atlasLower.includes("vhalzareth's keep")) {
+if (!atlasLower.includes("garam empire — the direwolf") || !atlasLower.includes("valedorn — the lion crown") || !atlasLower.includes("vhalzareth's keep") || !atlasLower.includes("ai roleplay legal rule")) {
   fail("World Atlas is missing a core canon section.");
 }
 if (!index.includes("242 Story Cards") || !index.includes("Sun & Spear") || !index.includes("Lion Crown")) {
