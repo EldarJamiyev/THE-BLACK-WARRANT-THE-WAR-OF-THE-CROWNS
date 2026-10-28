@@ -1985,7 +1985,7 @@
       "What most limits Garam despite its formidable winter army?",
       "Low surplus and harsh winter logistics"
     ],
-    "value": "THE GARAM EMPIRE — THE DIREWOLF CROWN. Garam is King Rovan III's northern empire and one of the seven great constituent empires beneath the High Throne of All Crowns, seated in Valedorn. Its ruler, internal laws, imperial treasury, conventional army and provincial institutions remain Garam's own, but its crown acknowledges the High Throne's supremacy in continental affairs under the Continental Compact.\n\nGaram is austere, honour-bound and organised around disciplined conventional forces, winter stores and careful logistics. Its heraldry is the Direwolf; its palette is ice white and midnight blue. The Sovereign Domain of House Garamov lies within Garam's formal borders but is protected by an ancient compact granting Eldar extensive internal self-government. King Rovan III does not command Eldar's Black Banner, and Eldar does not rule the whole empire.",
+    "value": "THE GARAM EMPIRE — THE DIREWOLF CROWN. Garam is King Rovan III's northern empire and one of the seven great constituent empires beneath the High Throne of All Crowns, seated in Valedorn. Its ruler, internal laws, imperial treasury, conventional army and provincial institutions remain Garam's own, but its crown acknowledges the High Throne's supremacy in continental affairs under the Continental Compact.\n\nGaram is austere, honour-bound and organised around disciplined conventional forces, winter stores and careful logistics. Its heraldry is the Direwolf; its palette is ice white and midnight blue. The Sovereign Domain of House Garamov lies within Garam's formal borders but is protected by an ancient compact granting Eldar extensive internal self-government. King Rovan III does not command Eldar's Black Banner, and Eldar does not rule the whole empire. Garam is not the richest empire; its strength is endurance and disciplined logistics, not unlimited wealth.",
     "title": "The Garam Empire — The Direwolf Crown",
     "type": "Imperial state",
     "description": "Garam is King Rovan III's northern empire and one of seven constituent empires beneath the High Throne of Valedorn. It retains its local ruler, Imperial Crown and conventional army while recognizing the High Sovereign's supremacy in continental matters.",
@@ -3757,7 +3757,7 @@
       "continental sovereign",
       "Valedorn"
     ],
-    "value": "HIGH THRONE OF ALL CROWNS — THE LION SEAT. One supreme continental throne stands in Valedorn, the High Capital. Its holder is High Sovereign of All Crowns. Valedorn city is not the continent; the Valedorn Crownlands are direct royal territory. The seven great empires and smaller crowns sit beneath the High Throne under the Continental Compact while retaining internal rulers, armies, laws and charters. Four of the Seven Electors formally recognize a High Sovereign. Occupying the throne and receiving lawful recognition are not the same.",
+    "value": "HIGH THRONE OF ALL CROWNS — THE LION SEAT. One supreme continental throne stands in Valedorn, the High Capital. Its holder is High Sovereign of All Crowns. Valedorn city is not the continent; the Valedorn Crownlands are direct royal territory. The seven great empires and smaller crowns sit beneath the High Throne under the Continental Compact while retaining internal rulers, armies, laws and charters. Four of the Seven Electors formally recognize a High Sovereign. Occupying the throne and receiving lawful recognition are not the same. QUIZ FACT: Where does the High Throne stand? Correct answer: Valedorn, the High Capital. Explanation: The Crownlands are direct royal territory; neither city nor territory means the entire continent.",
     "type": "Foundational World Canon",
     "title": "The High Throne of All Crowns — The Lion Seat",
     "description": "One supreme throne governs the continent. Valedorn is the High Capital; four of seven Electors formally recognize the High Sovereign. The empires retain local governments under the Compact.",
@@ -3777,7 +3777,7 @@
       "Garam Empire",
       "High Sovereign"
     ],
-    "value": "THE CONTINENTAL COMPACT OF CROWNS. The Compact binds seven great empires and smaller crowns under the supreme High Throne at Valedorn. It does not erase internal rulers, armies, laws, protected domains or local charters. King Rovan III, Darius Varkhan, Arslan Temur, Yseld Avarenne, Talia Ordel, Ysra Hald and Maelin Thornhart continue to govern their constituent empires. The High Sovereign holds supreme continental authority. Electors are a separate legal body; attending a gathering does not automatically confer an elector seat.",
+    "value": "THE CONTINENTAL COMPACT OF CROWNS. The Compact binds seven great empires and smaller crowns under the supreme High Throne at Valedorn. It does not erase internal rulers, armies, laws, protected domains or local charters. King Rovan III, Darius Varkhan, Arslan Temur, Yseld Avarenne, Talia Ordel, Ysra Hald and Maelin Thornhart continue to govern their constituent empires. The High Sovereign holds supreme continental authority. Electors are a separate legal body; attending a gathering does not automatically confer an elector seat. QUIZ FACT: Do constituent empires lose their rulers and armies under the Compact? Correct answer: No. Explanation: Internal government remains while the High Throne has supreme continental authority.",
     "type": "Political Institution",
     "title": "The Continental Compact of Crowns",
     "description": "Defines the relationship between the High Throne and constituent empires while preserving local rulers, armies, laws and protected domains.",
@@ -3797,7 +3797,7 @@
       "High Capital",
       "gathering of rulers"
     ],
-    "value": "THE GREAT GATHERING OF CROWNS AT VALEDORN. Rulers of the seven empires and other crowns gather in Valedorn to influence succession to the High Throne of All Crowns. Queen Isolde Valemont controls the capital and presides from an elevated throne behind a circular council table. Eldar Garamov’s seat is empty because he is captive. The gathering concerns the supreme continental throne, not merely a city crown. The outcome remains unresolved.",
+    "value": "THE GREAT GATHERING OF CROWNS AT VALEDORN. Rulers of the seven empires and other crowns gather in Valedorn to influence succession to the High Throne of All Crowns. Queen Isolde Valemont controls the capital and presides from an elevated throne behind a circular council table. Eldar Garamov’s seat is empty because he is captive. The gathering concerns the supreme continental throne, not merely a city crown. The outcome remains unresolved. QUIZ FACT: Does the Great Gathering decide only who rules Valedorn city? Correct answer: No, it concerns succession to the High Throne. Explanation: The contested office is supreme across the continental order.",
     "type": "Main Story Event",
     "title": "The Great Gathering of Crowns at Valedorn",
     "description": "The rulers of the seven empires and other crown delegations converge on Valedorn. Isolde presides from an elevated throne behind the circular council table; Eldar's seat is empty while he is held captive.",
@@ -3822,7 +3822,7 @@
       "Lumenhold",
       "Elyrath"
     ],
-    "value": "CAPITAL REGISTER — CURRENT CANON. Valedorn is the High Capital and seat of the High Throne; its Crownlands are the direct royal territory. Garam: Rimegard. Modern Ashen Empire: Aurevannis, distinct from the ancient Ashen Host. Eastern Steppe: Ordu-Tengir, a seasonal assembly seat while the Khan’s court remains mobile. Avarran: Falcrest. Ordel: Tiravel. Skeld: Kraken’s Reach. Thornwald: Thornhall. Veyrmark: Silvercross. Pontiff-King’s state: Lumenhold. Elyrath is the ruined capital attributed to the Forgotten First Empire. Exact map placement and travel times remain schematic unless separately established.",
+    "value": "CAPITAL REGISTER — CURRENT CANON. Valedorn is the High Capital and seat of the High Throne; its Crownlands are the direct royal territory. Garam: Rimegard. Modern Ashen Empire: Aurevannis, distinct from the ancient Ashen Host. Eastern Steppe: Ordu-Tengir, a seasonal assembly seat while the Khan’s court remains mobile. Avarran: Falcrest. Ordel: Tiravel. Skeld: Kraken’s Reach. Thornwald: Thornhall. Veyrmark: Silvercross. Pontiff-King’s state: Lumenhold. Elyrath is the ruined capital attributed to the Forgotten First Empire. Exact map placement and travel times remain schematic unless separately established. QUIZ FACT: What is Ordu-Tengir? Correct answer: A seasonal assembly seat. Explanation: The Great Khan’s court remains mobile; it is not a conventional fixed capital.",
     "type": "World Gazetteer",
     "title": "Capital Register of the High Throne and Constituent Realms",
     "description": "Formal names for the High Capital, seven imperial seats, smaller sovereign centres and the ruined capital of the Forgotten First Empire.",
@@ -3842,7 +3842,7 @@
       "Valedorn public square",
       "executioner's block"
     ],
-    "value": "LION SQUARE — ROYAL EXECUTION GROUNDS OF VALEDORN. The public square stands inside Valedorn, the High Capital. Eldar Garamov is alive and held in chains, forced to kneel before the executioner’s block as the blade is raised. The threatened execution has NOT happened. Isolde’s charges—treason, border violations, murders and burned farms—remain accusations, not proved truth. Do not narrate either execution or rescue as completed unless a later scene establishes it.",
+    "value": "LION SQUARE — ROYAL EXECUTION GROUNDS OF VALEDORN. The public square stands inside Valedorn, the High Capital. Eldar Garamov is alive and held in chains, forced to kneel before the executioner’s block as the blade is raised. The threatened execution has NOT happened. Isolde’s charges—treason, border violations, murders and burned farms—remain accusations, not proved truth. Do not narrate either execution or rescue as completed unless a later scene establishes it. QUIZ FACT: Has Eldar been executed at Lion Square? Correct answer: No. Explanation: He is alive in chains as the blade is raised; execution and rescue remain unresolved.",
     "type": "location",
     "title": "Lion Square — The Royal Execution Grounds of Valedorn",
     "description": "The public square in Valedorn where Eldar's announced execution has not yet occurred.",
