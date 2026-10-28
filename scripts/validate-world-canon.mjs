@@ -124,7 +124,7 @@ const atlasCardTitles = [
   "Imperial Relay Station: Sealed Dispatch and Supply Handover",
   "Terrain Gazetteer: Highlands, Marshes, Steppe, Rivers, Forest and Coast",
   "Passage Rights, Toll Charters and Jurisdiction",
-  "Cartographers' Convention: Map Symbols and Their Limits"
+  "Cartographers' Convention: Map Symbols and Their Limits",
   "Rimegard — Imperial Capital of Garam",
   "Aurevannis — Ashen Imperial Capital",
   "Ordu-Tengir — Eastern Steppe Imperial Assembly Seat",
