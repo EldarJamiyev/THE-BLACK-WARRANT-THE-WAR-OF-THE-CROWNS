@@ -14,6 +14,8 @@ const atlas = read("WORLD_ATLAS_SEVEN_EMPIRES.md");
 const index = read("index.html");
 const worldMapJs = read("world-map.js");
 const worldMapCss = read("world-map.css");
+const chronicleToolsJs = read("chronicle-tools.js");
+const chronicleToolsCss = read("chronicle-tools.css");
 
 if (cards.length !== 233) fail(`Expected 233 Story Cards; found ${cards.length}.`);
 if (cards.some((card) => !card || typeof card !== "object" || !card.title || !card.value || !card.keys)) {
@@ -142,6 +144,21 @@ if (!worldMapJs.includes("worldMapBorderList") || !worldMapJs.includes("worldMap
 if (!worldMapCss.includes(".wm-atlas-register") || !worldMapCss.includes(".wm-border-grid") || !worldMapCss.includes(".wm-route-card") || !worldMapCss.includes("@media(max-width:600px)")) {
   fail("Responsive styling for the new atlas register is missing.");
 }
+if (!html.includes('href="./chronicle-tools.css"') || !html.includes('src="./chronicle-tools.js"')) {
+  fail("The archive must load the interactive strategy desk assets.");
+}
+const deskIds = [...chronicleToolsJs.matchAll(/\{id:'([^']+)',label:/g)].map((m) => m[1]);
+if (deskIds.length !== 12 || new Set(deskIds).size !== 12) {
+  fail("The strategy runtime must define twelve unique reader desks.");
+}
+for (const id of ["board-room","empty-throne","vanguard-council","war-ledger","council-whispers","quartermaster","siegeworks","treaty-chamber","dynastic-ledger","maesters-challenge","chronicle-forge","campaign-planner"]) {
+  if (!chronicleToolsJs.includes("id:'" + id + "'")) fail("Missing interactive desk definition: " + id);
+}
+if (!chronicleToolsCss.includes(".ct-view") || !chronicleToolsCss.includes(".ct-panel") || !chronicleToolsCss.includes("@media(max-width:650px)")) {
+  fail("Responsive strategy desk styling is missing.");
+}
+pass("Twelve interactive strategy desks, runtime links, and responsive styles are present.");
+
 if (!html.includes('href="./world-map.css"') || !html.includes('src="./world-map.js"')) fail("The Fandom HTML must load its external map stylesheet and script.");
 const quizFactCount = cards.reduce((n, c) => n + ((c.value.match(/QUIZ FACT:/g) || []).length), 0);
 if (quizFactCount < 21) fail(`Expected all 21 quiz explanations embedded in Story Cards; found ${quizFactCount}.`);
@@ -156,4 +173,8 @@ for (let i = 0; i < scripts.length; i++) {
   if (check.status !== 0) fail(`JavaScript syntax check failed for inline script ${i + 1}:\n${check.stderr || check.stdout}`);
 }
 pass(`Inline JavaScript syntax checks passed (${scripts.length} script block(s)).`);
+const toolsSyntax = spawnSync(process.execPath, ["--check"], { input: chronicleToolsJs, encoding: "utf8" });
+if (toolsSyntax.status !== 0) fail("JavaScript syntax check failed for chronicle-tools.js:\n" + (toolsSyntax.stderr || toolsSyntax.stdout));
+pass("External strategy desk JavaScript syntax check passed.");
+
 console.log("World canon is internally consistent.");
