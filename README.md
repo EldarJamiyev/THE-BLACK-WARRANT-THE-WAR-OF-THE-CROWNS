@@ -16,7 +16,7 @@
 
 [**ENTER THE ARCHIVE ↗**](./black_warrant_fandom_ultimate.html) · [**EXPLORE THE WORLD ATLAS**](./black_warrant_fandom_ultimate.html#worldmap) · [**PLAY IN AI DUNGEON**](https://play.aidungeon.com/adventure/zYkFTGCwFvp5/the-black-warrant-the-war-of-the-crowns/play)
 
-[Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json) · [Atlas reference](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [Map runtime](./world-map.js) · [Validation](./scripts/validate-world-canon.mjs)
+[Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json) · [Atlas reference](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [Map runtime](./world-map.js) · [Strategy tools runtime](./chronicle-tools.js) · [Strategy tools styles](./chronicle-tools.css) · [Validation](./scripts/validate-world-canon.mjs)
 
 </div>
 
@@ -59,6 +59,7 @@
 |---|---|
 | **[Interactive Archive](./black_warrant_fandom_ultimate.html)** | Searchable dossiers, characters, institutions, sites, laws, historical records, rankings, comparisons, relationship navigation, timeline, quiz, notes and export tools. |
 | **[The World Atlas](./black_warrant_fandom_ultimate.html#worldmap)** | The illustrated map, clickable places, empire layers, search, route focus, frontier register, field gazetteer and location dossiers. |
+| **[Interactive Strategy Desks](./black_warrant_fandom_ultimate.html)** | Twelve reader tools: faction war simulator, Valedorn succession tracker, archive-based roster builder, turn-by-turn campaign ledger, intelligence evidence board, logistics calculator, siege planner, treaty drafter, dynastic register, lore challenge, scenario forge and operational planner. Reader scenario state is saved locally in the browser. |
 | **[AI Dungeon Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json)** | The runtime memory source: **233 cards** covering the cast, political institutions, wars, laws, locations, mysteries, routes, terrain and logistics. |
 | **[Canon Atlas Reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)** | The text-first geographic and political reference, including explicit notes on unresolved borders and schematic routes. |
 | **[Validation Script](./scripts/validate-world-canon.mjs)** | Cross-checks the Story Cards, archive index, atlas links and map references. |
