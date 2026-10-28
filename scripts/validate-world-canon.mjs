@@ -166,6 +166,21 @@ if (!archiveExperienceJs.includes("function portrait(c)") || !archiveExperienceJ
 if (!archiveExperienceJs.includes("const factionFacets=") || !archiveExperienceJs.includes("function renderPeoplePlus()")) {
   fail("Faction and character-role filter implementation is missing.");
 }
+if (!archiveExperienceJs.includes('src="./assets/character-portraits/') || archiveExperienceJs.includes("image.pollinations.ai")) {
+  fail("Character portraits must use repository-local images, not a quota-limited remote service.");
+}
+const portraitDir = path.join(root, "assets", "character-portraits");
+if (!fs.existsSync(portraitDir)) fail("Repository-local portrait directory is missing.");
+const portraitFiles = fs.readdirSync(portraitDir).filter((name) => name.endsWith(".svg") && /^[0-9]/.test(name));
+const rosterMatch = html.match(/const CARDS\s*=\s*(\[[\s\S]*?\]);/);
+if (!rosterMatch) fail("Could not locate character roster for portrait validation.");
+const personCards = JSON.parse(rosterMatch[1]).filter((card) => card.group === "People" || card.group === "People & Bonds");
+if (portraitFiles.length < personCards.length) fail(`Expected one local portrait per character; found ${portraitFiles.length} for ${personCards.length} people.`);
+for (const card of personCards) {
+ const portraitPath = path.join(portraitDir, `${card.n}.svg`);
+ if (!fs.existsSync(portraitPath) || fs.statSync(portraitPath).size < 500) fail(`Missing local portrait for card ${card.n}: ${card.title}`);
+}
+pass(`Verified ${portraitFiles.length} local character portraits and no remote quota dependency.`);
 if (!chronicleToolsCss.includes(".portrait-art") || !chronicleToolsCss.includes(".filter-chip") || !chronicleToolsCss.includes(".portrait-dossier")) {
   fail("Portraits, filter chips, or dossier visual styles are missing.");
 }

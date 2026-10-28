@@ -20,8 +20,7 @@
 
 ## Character portrait rendering
 
-Character portraits are requested individually from the character's name, role, allegiance and a short lore excerpt. Each entry uses a stable card-derived seed and lazy loading, so portraits are distinct and images are requested as they enter view. The site keeps its original SVG portrait as a fallback if the external image service is unavailable. These images are cinematic interpretations, not definitive canon reference art. Character text is sent to the image service as part of the image prompt; no API key is embedded in the public site.
-
+Every character in the directory has a separate repository-hosted portrait at `assets/character-portraits/{card-id}.svg`. Artwork varies by character identity, role, and faction palette; every portrait is an individual static file. The site makes no third-party runtime image requests, so portraits do not depend on a free quota or remote service. An inline illustration remains as a fallback if a local file is missing. Portraits are original illustrated interpretations, not canonical reference photographs.
 
 </div>
 
