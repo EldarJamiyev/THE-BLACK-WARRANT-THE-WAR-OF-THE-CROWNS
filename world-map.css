@@ -210,3 +210,64 @@
 #worldmap .wm-pin-plaque{pointer-events:all;cursor:pointer}
 #worldmap .wm-pin-card-bg{pointer-events:visiblePainted}
 #worldmap .wm-pin-card-title,#worldmap .wm-pin-kicker{pointer-events:none}
+
+
+/* GRAND-SCALE ATLAS — full-width geography, with the field register beneath the map */
+#worldmap .wm-workspace {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 18px;
+}
+#worldmap .wm-map-panel {
+  width: 100%;
+  min-width: 0;
+}
+#worldmap .wm-map-shell {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: clamp(460px, 48vw, 940px);
+  max-height: none;
+  height: auto;
+}
+#worldmap .wm-map-sidebar {
+  width: 100%;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  padding: 20px 22px;
+}
+#worldmap.is-focus-mode {
+  inset: 8px;
+  padding: 18px;
+}
+#worldmap.is-focus-mode .wm-workspace {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+#worldmap.is-focus-mode .wm-map-shell {
+  width: 100%;
+  height: calc(100vh - 220px);
+  min-height: 560px;
+  max-height: none;
+  aspect-ratio: auto;
+}
+@media (max-width: 900px) {
+  #worldmap .wm-map-shell {
+    aspect-ratio: 16 / 9;
+    min-height: 400px;
+  }
+  #worldmap .wm-map-sidebar {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  #worldmap .wm-map-shell {
+    aspect-ratio: 4 / 3;
+    min-height: 320px;
+  }
+  #worldmap.is-focus-mode {
+    inset: 5px;
+    padding: 12px;
+  }
+  #worldmap.is-focus-mode .wm-map-shell {
+    height: 62vh;
+    min-height: 360px;
+    aspect-ratio: auto;
+  }
+}
