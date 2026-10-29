@@ -716,6 +716,12 @@ if (cards.some((card) => !Array.isArray(card.keys) || !card.keys.includes(card.t
 if (cards[255].value.length > 1000 || cards[262].value.length > 1000) fail("Domain summary Story Cards exceed the 1,000-character value limit.");
 if (cards[240].value.length > 1000) fail("Pinned Banner apex card exceeds the 1,000-character target.");
 
+
+if (!atlas.includes("2,000–3,100 tonnes yearly") || !atlas.includes("2,900–4,100 tonnes") || !atlas.includes("28,750–40,500 SM") || !atlas.includes("2,000–2,600 tonnes of dry-equivalent feed") || !atlas.includes("100–150 loaded cart movements per day across the network in open season")) fail("Domain import, mine revenue, fodder or transport estimates missing from Atlas.");
+if (!cards[257].value.includes("1,000–1,400 horses/mules") || !cards[257].value.includes("2,000–2,600 t dry-equivalent")) fail("Domain herd/fodder estimates missing from Story Card 258.");
+if (!cards[258].value.includes("100–150 loaded cart movements/day")) fail("Domain road throughput missing from Story Card 259.");
+if (!cards[261].value.includes("2,000–3,100 t/year") || !cards[261].value.includes("2,900–4,100 t")) fail("Domain grain-import tonnage missing from Story Card 262.");
+
 pass("Verified 1,000-member Banner establishment, separate Domain and Imperial forces, succession, and quantitative state baselines.");
 
 console.log("World canon is internally consistent.");
