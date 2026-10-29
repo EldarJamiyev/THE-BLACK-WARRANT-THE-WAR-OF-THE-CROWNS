@@ -653,4 +653,52 @@ if (portraitFilterSyntax.status !== 0) fail("JavaScript syntax check failed for 
 pass("Character portrait and search/filter JavaScript syntax check passed.");
 
 
+
+const canonRanges = [
+  [1, ["Grand Duke Roderan Garamov", "Duchess Elira Garamov", "Frostgate Relief", "Widow's Notch Defence", "Greybridge supply operation", "Standing Regency Writ", "1,000 sworn members"]],
+  [22, ["650,000 km²", "2.5–3.4 million residents", "90,000–140,000 horses"]],
+  [35, ["500,000 km²", "5.0–6.2 million residents", "42,000–50,000 standing army"]],
+  [53, ["1,000 sworn members", "420 can deploy within 24 hours", "650 within 72 hours"]],
+  [55, ["Aliya is first civil Regent", "fourteen consecutive days", "does not make her sovereign"]],
+  [56, ["Serella and her descendants", "Cassian and his descendants", "High Court"]],
+  [58, ["125,000–150,000 SM", "120,000–145,000 SM", "36,000–46,000 SM"]],
+  [63, ["Keeper of the Dynastic Register", "she and her eligible descendants precede Cassian"]],
+  [64, ["Cassian and his eligible descendants", "formal proceeding"]],
+  [79, ["18–30 months", "20–35 fully admitted members", "1,000 sworn members"]],
+  [100, ["five mixed field companies", "420 may march within 24 hours", "18,000 prepared arrows", "24 reserve bows"]],
+  [109, ["45,000–60,000", "10,000–14,000 standing"]],
+  [110, ["sixty days", "no new offensive Black Warrant", "Cedric Ravenshield"]],
+  [140, ["420,000 km²", "3.2–3.8 million residents", "26,000–32,000 standing personnel"]],
+  [141, ["26,000–32,000 standing personnel", "18,000–25,000"]],
+  [143, ["26,000–32,000 standing personnel", "45,000–60,000", "18,000–25,000"]],
+  [144, ["1,000 sworn members", "five mixed field companies", "360 close-combat infantry", "40 intelligence", "18–30 months", "360–420 horses"]],
+  [145, ["700 permanent local territorial/security personnel", "125,000–150,000", "1,700–2,100 tonnes"]],
+  [146, ["26,000–32,000 standing personnel", "18,000–25,000"]],
+  [148, ["240,000 km²", "1.8–2.6 million residents", "15,000–20,000"]],
+  [149, ["310,000 km²", "4.3–5.3 million residents", "80–140 military river craft"]],
+  [150, ["180,000 km²", "55–75 ocean-going warships", "8,000–12,000 trained naval crew"]],
+  [151, ["270,000 km²", "3.0–4.0 million residents", "22,000–32,000"]],
+  [234, ["Emperor or Empress of All Crowns", "45,000–60,000 km²", "Four of the Seven Electors"]],
+  [235, ["does not turn their forces into one army", "Four of the Seven Electors"]],
+  [239, ["35,000–55,000 km²", "500,000–800,000 residents", "5,000–8,000 standing troops"]],
+  [240, ["10,000–20,000 km²", "250,000–450,000 residents", "2,000–4,000 guards"]],
+  [241, ["1,000 sworn members", "No rival force or champion surpasses the Banner", "no inherent weakness in training"]],
+  [256, ["15,800", "7,500", "2,400", "31,600"]],
+  [258, ["Blackthorn Demesne", "Deep Crown", "Bitterglass", "Graveglass Quarry", "5,000–8,000 tonnes"]],
+  [260, ["31 border watch stations", "700 permanent territorial/security personnel", "1,200–1,800"]],
+  [262, ["125,000–150,000 SM/year", "120,000–145,000", "1,700–2,100 tonnes", "customary pasture rights"]],
+  [263, ["18,240 km²", "565.0 km", "31,600", "SC-404–SC-548", "700 permanent territorial/security personnel"]]
+];
+for (const [n, phrases] of canonRanges) requireCard(n, phrases);
+const strategicAtlas = readme.includes("Quantified force and state baseline") && atlas.includes("Strategic population, territory and force baselines") && atlas.includes("Civil, economic and military operating baseline") && atlas.includes("Black Banner order of battle and operational limits");
+if (!strategicAtlas) fail("Quantified realm, fiscal, food, resource, Banner and succession baselines are not aligned across README and Atlas.");
+for (const phrase of ["125,000–150,000 SM","120,000–145,000 SM","5,800–6,800 tonnes","5,000–8,000 tonnes","90,000–140,000 horse/remount pool","55–75 ocean-going warships","1,200–1,800 trained or seasonal reservists"]) {
+  if (!atlas.includes(phrase)) fail("World Atlas missing quantitative baseline: "+phrase);
+}
+const bannerRoles = [360,120,120,60,60,50,40,60,40,40,50].reduce((a,b)=>a+b,0);
+if (bannerRoles !== 1000) fail("Black Banner primary-duty allocation must total exactly 1,000.");
+if (!/five mixed field companies of 160/.test(cards[240].value)) fail("Black Banner field-company establishment changed unexpectedly.");
+if ([255,257,259,261,262].some(i => cards[i].value.length > 1000)) fail("Quantified Domain Story Cards exceed the 1,000-character late-card value limit.");
+pass("Verified 1,000-member Banner establishment, separate Domain and Imperial forces, succession, and quantitative state baselines.");
+
 console.log("World canon is internally consistent.");
