@@ -27,7 +27,7 @@ Every character in the directory has a separate repository-hosted portrait at `a
 ---
 
 > [!IMPORTANT]
-> **The source of truth for AI Dungeon is the Story Card JSON.** This repository contains **253 Story Cards** that AI Dungeon can use as runtime knowledge. The website, README, and map help readers navigate the setting, but facts that the Dungeon AI must remember belong in Story Cards. The JSON contains **242 visible, searchable cards**; the map links locations, routes and proposed frontiers to their dedicated entries.
+> **The source of truth for AI Dungeon is the Story Card JSON.** This repository contains **253 Story Cards** that AI Dungeon can use as runtime knowledge. The website, README, and map help readers navigate the setting, but facts that the Dungeon AI must remember belong in Story Cards. The JSON contains **253 visible, searchable cards**; the map links locations, routes and proposed frontiers to their dedicated entries.
 
 ## High Throne canon
 
@@ -338,7 +338,7 @@ The validator checks Story Card JSON and archive-index alignment, core canon dis
 
 | File | Role |
 |---|---|
-| [`scenario-HR_uSFV2w1N8-story-cards-64.json`](./scenario-HR_uSFV2w1N8-story-cards-64.json) | **AI Dungeon runtime source** · 242 visible, searchable Story Cards |
+| [`scenario-HR_uSFV2w1N8-story-cards-64.json`](./scenario-HR_uSFV2w1N8-story-cards-64.json) | **AI Dungeon runtime source** · 253 visible, searchable Story Cards |
 | [`black_warrant_fandom_ultimate.html`](./black_warrant_fandom_ultimate.html) | Searchable character and lore archive; hosts the World Atlas |
 | [`world-map.js`](./world-map.js) | Interactive SVG map, place registry, label plaques, layers, route focus and card links |
 | [`world-map.css`](./world-map.css) | Atlas art direction, responsive map canvas, label plaques and registers |
