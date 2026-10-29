@@ -72,6 +72,18 @@ requireCard(260, ["Blackthorne Keep", "Frostgate Citadel", "31 border watch stat
 requireCard(261, ["No outsider may lawfully enter", "King Rovan III", "express permission"]);
 requireCard(262, ["31,600", "customary pasture rights", "winter"]);
 requireCard(263, ["18,240 km²", "565.0 km", "31,600", "express permission"]);
+requireCard(1, ["Great Garamov Survey", "P-001–P-121", "SC-404–SC-524", "SC-546–SC-548"]);
+requireCard(145, ["18,240 km²", "565.0 km", "31,600", "121 pillars P-001–P-121", "Blackthorne Ward", "express permission"]);
+requireCard(263, ["18,240 km²", "565.0 km", "31,600", "121 pillars P-001–P-121", "387 individually keyed cairns", "SC-404–SC-548", "express permission"]);
+if (cards[67].value.toLowerCase().includes("warding anchors")) fail("Seven Seals quiz contradicts grounded historical canon.");
+if (cards.some((card) => card.value.includes("ADDITIONAL PROFILE DETAIL:"))) fail("Redundant legacy profile labels must be resolved into useful summaries or removed.");
+for (const n of [264, 265, 266, 267, 268]) {
+  if (/\\bthe\\s+the\\b/i.test(cards[n - 1].value)) fail(`Settlement Story Card ${n} still contains a doubled article.`);
+}
+for (const n of [1, 145, 263]) {
+  if (!cards[n - 1].keys.includes("Great Garamov Survey")) fail(`Core Domain card ${n} lacks a Great Garamov Survey retrieval key.`);
+}
+
 requireCard(234, ["Emperor or Empress of All Crowns", "Four of the Seven Electors"]);
 requireCard(241, ["No rival force or champion surpasses the Banner", "no inherent weakness in training"]);
 if (new Set(cards.map((card) => card.title)).size !== cards.length) fail("Duplicate Story Card titles remain.");
