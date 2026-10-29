@@ -359,3 +359,30 @@
 @media(max-width:1000px){#worldmap .gd-survey-layout{grid-template-columns:1fr}}
 @media(max-width:750px){#worldmap .gd-survey-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#worldmap .gd-register-head{display:block}#worldmap .gd-register-head p{max-width:none;margin-top:7px}}
 @media(max-width:600px){#worldmap .gd-survey-heading{align-items:flex-start;gap:12px}#worldmap .gd-survey-seal{width:58px;height:58px;flex-basis:58px}#worldmap .gd-survey-seal span{font-size:24px}#worldmap .gd-survey-seal small{font-size:5.5px}#worldmap .gd-survey-stats b{font-size:24px}#worldmap .gd-ledger-grid{grid-template-columns:1fr}#worldmap .gd-hamlet-list{grid-template-columns:1fr}#worldmap .gd-survey-panel{padding:14px}#worldmap .gd-survey-brief{padding:12px}}
+
+
+/* Individual AI Dungeon records: searchable, categorized, one click from map to Story Card. */
+#worldmap .gd-individual-index{margin-top:28px;padding:20px;border:1px solid #d7c28b2b;border-radius:9px;background:linear-gradient(155deg,#1a1e21,#121519);color:#e6dfce}
+#worldmap .gd-individual-index .gd-register-head{margin-top:0}
+#worldmap .gd-card-search-label{display:block;margin:10px 0 7px;color:#cfbd91;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#worldmap .gd-card-search{box-sizing:border-box;width:100%;padding:12px 14px;border:1px solid #bba16b55;border-radius:6px;background:#0d1114;color:#efe5cf;font:12px/1.5 inherit;outline:none}
+#worldmap .gd-card-search:focus{border-color:#d1b679;box-shadow:0 0 0 2px #d1b6791c}
+#worldmap .gd-card-search::placeholder{color:#878a82}
+#worldmap .gd-card-index-count{margin:10px 0 12px;color:#bbad86;font-size:10px;letter-spacing:.06em}
+#worldmap .gd-card-index-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+#worldmap .gd-card-index-group{border:1px solid #ffffff15;border-radius:6px;overflow:hidden;background:#ffffff02;min-width:0}
+#worldmap .gd-card-index-group[hidden],#worldmap .gd-card-row[hidden]{display:none!important}
+#worldmap .gd-card-index-group summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 13px;cursor:pointer;list-style:none;color:#e8d6a8;font:14px Georgia,serif}
+#worldmap .gd-card-index-group summary::-webkit-details-marker{display:none}
+#worldmap .gd-card-index-group summary:after{content:"＋";color:#b8a577;font:15px Arial,sans-serif}
+#worldmap .gd-card-index-group[open] summary:after{content:"−"}
+#worldmap .gd-card-index-group summary span{font:9px Arial,sans-serif;letter-spacing:.06em;color:#989b91;white-space:nowrap}
+#worldmap .gd-card-index-rows{padding:0 10px 9px;border-top:1px solid #ffffff12}
+#worldmap .gd-card-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid #ffffff0d}
+#worldmap .gd-card-row:last-child{border-bottom:0}
+#worldmap .gd-card-row button{padding:0;border:0;background:transparent;color:#ded8c7;text-align:left;font:11px/1.5 inherit;cursor:pointer;overflow-wrap:anywhere}
+#worldmap .gd-card-row button:hover{color:#f0d7a1;text-decoration:underline;text-underline-offset:3px}
+#worldmap .gd-card-row span{color:#8e938d;font:8px/1.4 Arial,sans-serif;letter-spacing:.04em;text-align:right;white-space:nowrap}
+#worldmap .gd-card-index-note{margin:14px 0 0;padding-top:12px;border-top:1px solid #ffffff11;color:#92968e;font-size:10px;line-height:1.8}
+@media(max-width:850px){#worldmap .gd-card-index-groups{grid-template-columns:1fr}}
+@media(max-width:600px){#worldmap .gd-individual-index{padding:13px}#worldmap .gd-card-index-group summary{align-items:flex-start;font-size:13px}#worldmap .gd-card-row{grid-template-columns:1fr;gap:3px}#worldmap .gd-card-row span{text-align:left}}
