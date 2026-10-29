@@ -664,7 +664,7 @@ const canonRanges = [
   [58, ["125,000–150,000 SM", "120,000–145,000 SM", "36,000–46,000 SM"]],
   [63, ["Keeper of the Dynastic Register", "she and her eligible descendants precede Cassian"]],
   [64, ["Cassian and his eligible descendants", "formal proceeding"]],
-  [79, ["18–30 months", "20–35 fully admitted members", "1,000 sworn members"]],
+  [79, ["18–30 months", "20–35 fully sworn members", "1,000 sworn members"]],
   [100, ["five mixed field companies", "420 may march within 24 hours", "18,000 prepared arrows", "24 reserve bows"]],
   [109, ["45,000–60,000", "10,000–14,000 standing"]],
   [110, ["sixty days", "no new offensive Black Warrant", "Cedric Ravenshield"]],
