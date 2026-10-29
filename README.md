@@ -8,7 +8,7 @@
 
 *Honour without vanity. Loyalty without blindness. Victory without forgetting its cost.*
 
-[![Story Cards](https://img.shields.io/badge/STORY_CARDS-242-D4B36E?style=for-the-badge&labelColor=111619)](./scenario-HR_uSFV2w1N8-story-cards-64.json)
+[![Story Cards](https://img.shields.io/badge/STORY_CARDS-253-D4B36E?style=for-the-badge&labelColor=111619)](./scenario-HR_uSFV2w1N8-story-cards-64.json)
 [![Living Empires](https://img.shields.io/badge/LIVING_EMPIRES-7-8CA89C?style=for-the-badge&labelColor=111619)](#the-seven-living-empires)
 [![Atlas](https://img.shields.io/badge/WORLD_ATLAS-INTERACTIVE-88AFC1?style=for-the-badge&labelColor=111619)](./black_warrant_fandom_ultimate.html#worldmap)
 [![Offline archive](https://img.shields.io/badge/ARCHIVE-OFFLINE_READY-7A9C82?style=for-the-badge&labelColor=111619)](#run-the-archive)
@@ -27,11 +27,11 @@ Every character in the directory has a separate repository-hosted portrait at `a
 ---
 
 > [!IMPORTANT]
-> **The source of truth for AI Dungeon is the Story Card JSON.** This repository contains **242 Story Cards** that AI Dungeon can use as runtime knowledge. The website, README, and map help readers navigate the setting, but facts that the Dungeon AI must remember belong in Story Cards. The JSON contains **242 visible, searchable cards**; the map links locations, routes and proposed frontiers to their dedicated entries.
+> **The source of truth for AI Dungeon is the Story Card JSON.** This repository contains **253 Story Cards** that AI Dungeon can use as runtime knowledge. The website, README, and map help readers navigate the setting, but facts that the Dungeon AI must remember belong in Story Cards. The JSON contains **242 visible, searchable cards**; the map links locations, routes and proposed frontiers to their dedicated entries.
 
 ## High Throne canon
 
-The **High Throne of All Crowns** sits in **Valedorn, the High Capital**. Seven constituent empires retain their own rulers, armies and internal laws under the Continental Compact. Their formal seats are **Rimegard, Aurevannis, Ordu-Tengir, Falcrest, Tiravel, Kraken’s Reach and Thornhall**. Four of the Seven Electors formally recognize a High Sovereign. The current story remains unresolved: Eldar is alive in chains at Lion Square and the Black Banner is marching to rescue him.
+The **High Throne of All Crowns** sits in **Valedorn, the High Capital**. Its holder is formally styled the **Emperor or Empress of All Crowns**, supreme ruler of the known world's constituent realms under the Continental Compact. Seven constituent empires retain their own rulers, armies and internal laws under the Continental Compact. Their formal seats are **Rimegard, Aurevannis, Ordu-Tengir, Falcrest, Tiravel, Kraken’s Reach and Thornhall**. Four of the Seven Electors formally recognize a High Sovereign. The current story remains unresolved: Eldar is alive in chains at Lion Square and the Black Banner is marching to rescue him.
 
 [Open the High Throne and Crowns page](./black_warrant_fandom_ultimate.html#highthrone) · [High Throne dossier](./black_warrant_fandom_ultimate.html#card-234) · [Black Banner march](./black_warrant_fandom_ultimate.html#card-240)
 
@@ -364,6 +364,6 @@ When adding a location, route, institution, law or custom:
 
 *The question is not merely who deserves the Crown. It is what kind of world will remain when the war is over.*
 
-<sub>THE BLACK WARRANT · THE WAR OF THE CROWNS · 242 STORY CARDS · SEVEN LIVING EMPIRES</sub>
+<sub>THE BLACK WARRANT · THE WAR OF THE CROWNS · 253 STORY CARDS · SEVEN LIVING EMPIRES</sub>
 
 </div>
