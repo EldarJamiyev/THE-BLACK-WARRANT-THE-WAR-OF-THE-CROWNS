@@ -89,7 +89,7 @@ const atlasLower = atlas.toLowerCase();
 if (!atlasLower.includes("garam empire — the direwolf") || !atlasLower.includes("valedorn — the lion crown") || !atlasLower.includes("vhalzareth's keep") || !atlasLower.includes("ai roleplay legal rule")) {
   fail("World Atlas is missing a core canon section.");
 }
-if (!index.includes("242 Story Cards") || !index.includes("Sun & Spear") || !index.includes("Lion Crown")) {
+if (!index.includes("253 Story Cards") || !index.includes("Sun & Spear") || !index.includes("Lion Crown")) {
   fail("Root landing page is out of date.");
 }
 
@@ -222,7 +222,7 @@ pass("Character portraits, dossier artwork, searchable aliases/tags, faction fac
 if (!html.includes('href="./world-map.css"') || !html.includes('src="./world-map.js"')) fail("The Fandom HTML must load its external map stylesheet and script.");
 const quizFactCount = cards.reduce((n, c) => n + ((c.value.match(/QUIZ FACT:/g) || []).length), 0);
 if (quizFactCount < 21) fail(`Expected all 21 quiz explanations embedded in Story Cards; found ${quizFactCount}.`);
-pass("242 Story Cards, all 72 late additions, 21 quiz facts, route/frontier data, and map-to-card references are aligned.");
+pass("253 Story Cards, all 72 late additions, 21 quiz facts, route/frontier data, and map-to-card references are aligned.");
 
 pass("README, World Atlas, index landing page, and exports are synchronized.");
 
