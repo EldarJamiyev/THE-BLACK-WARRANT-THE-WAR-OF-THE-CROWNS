@@ -32,6 +32,170 @@ Four of the **Seven Electors** formally recognize a High Sovereign. The seven of
 
 House Garamov's domain remains a protected self-governing jurisdiction inside Garam under an ancient compact. Eldar controls its internal law, courts, taxes, coinage, administration and security; he does not govern the whole Garam Empire and does not command the Garam Imperial Army. His Black Banner answers directly to Eldar. The Banner remains the canonically unsurpassed combat brotherhood, but is not immortal and cannot erase logistics, captivity, terrain, intelligence gaps or mission constraints.
 
+## The Garamov Domain — surveyed mountain sovereignty
+
+The **Garamov Domain** is a self-governing sovereign jurisdiction inside Garam's formal borders, protected by the ancient Garamov Compact. This is a deliberate local exception to the wider atlas: continental borders and long-distance routes remain schematic where the cards say so, while the Domain has a fixed local survey, settlement register, road and crossing register, resource inventory, and fortification list. It is not an eighth empire. Eldar does not rule the whole Garam Empire.
+
+### Surveyed figures
+
+| Measure | Canon value |
+|---|---:|
+| Area | **18,240 km²** |
+| Surveyed perimeter | **565.0 km** |
+| Census | **31,600 residents** |
+| Average density | **about 1.73 residents/km²** |
+| Highest summit | **Night's Crown — 5,460 m** |
+| Urban centres | **5** |
+| Chartered villages | **18** |
+| Hamlets | **12** |
+| Named estates | **7** |
+| Mines / quarries | **9 / 2** |
+| Active principal roads / condemned track | **8 / 1** |
+| Major fortified complexes | **7** |
+| Border watch stations | **31** |
+
+The Great Garamov Survey comprises a 1:200,000 master atlas, fourteen 1:50,000 district sheets, 121 principal survey pillars and 387 subsidiary cairns. Three authenticated copies of the register are held by House Garamov, the Domain's legal archive, and the royal archives at Rimegard. Pillars and cairns mark survey points; they do not form a continuous wall. The overview map is an atlas plate; the sector descriptions and district sheets define the legal course.
+
+### The seven boundary sectors
+
+| Sector, clockwise from the north | Length | Ground |
+|---|---:|---|
+| Crown of Night | 126.4 km | Glaciers, knife-edge summits and sheer ice cliffs |
+| Graveglass Wall | 81.6 km | Black rock, frozen ravines and unstable scree |
+| Frostwall | 105.2 km | Long escarpments and narrow mountain saddles |
+| Frostgate Watershed | 62.8 km | Principal controlled pass and defensive ridges |
+| Blackfang Ridge | 74.3 km | Wind-scoured peaks and difficult approaches |
+| Wolf's Teeth | 53.6 km | Broken ridges, forested gorges and steep paths |
+| Widow's Wall | 61.1 km | Near-vertical cliffs and Crowglass uplands |
+| **Total** | **565.0 km** | |
+
+### Peaks and winter geography
+
+| Summit | Elevation |
+|---|---:|
+| Night's Crown | 5,460 m |
+| The Black Tooth | 5,310 m |
+| Widow's Fang | 5,180 m |
+| Graveglass | 5,020 m |
+| Wolf's Sentinel | 4,880 m |
+| Crowfather Needle | 4,760 m |
+| Sable Crown | 4,690 m |
+| The Hanging King | 4,540 m |
+
+Four landscape zones shape the Domain: the glacial upper Crown of Night; the eastern cliff-and-ice Graveglass Wall; the fogbound western Crowglass Forest; and the inhabited Black Valleys. Above roughly 3,500 m, there are no permanent settlements. Upper valleys commonly endure seven or eight months of winter, while some high passes remain closed for long periods. Blizzards, avalanches, falling ice, crevasses, unstable scree, frozen rivers, fuel shortages and damaged roads shape daily life. The region is hostile, not supernatural. Stores, guides, food preservation, road crews and local knowledge make survival possible.
+
+### Urban centres
+
+| Centre | Population estimate | Principal function |
+|---|---:|---|
+| Blackthorne Ward | 4,400 | Seat-town, court, archive, mint, workshops and stores below Blackthorne Keep |
+| Frostgate | 3,600 | Southern gate-town, inspection yard, controlled trade and road crews |
+| Ironvein | 2,900 | Mine administration, ironworking, smiths and repair workshops |
+| Grimwater | 2,200 | Mills, sawmills, tanneries, warehouses and river trade |
+| Greybridge | 1,350 | Western crossing, bridge maintenance and supply |
+| **Total** | **14,450** | |
+
+The other 17,150 residents live in villages, hamlets, estates, farms, isolated households and seasonal work sites. These are census estimates, not an assertion of equal population across districts. **Blackthorne Keep is the sovereign seat and ancestral fortress; Blackthorne Ward is the settlement below it. Neither alone constitutes the Domain.**
+
+### Eighteen chartered villages
+
+| District | Village | Main function |
+|---|---|---|
+| Blackthorn Vale | Thornwell | Hardy grain and milling |
+| Blackthorn Vale | Vargan's Hollow | Goats, sheep and mountain guides |
+| Blackthorn Vale | Coldmere | Fishing, ice storage and river work |
+| Blackthorn Vale | Bellwether | Livestock and messenger relay |
+| Ironvein Valley | Orestead | Miners' housing and ore transport |
+| Ironvein Valley | Emberfall | Charcoal and fuel |
+| Ironvein Valley | Redstone | Smiths, tools and repairs |
+| Ironvein Valley | Hammer's End | Carts, pack equipment and road crews |
+| Grimwater Basin | Ravenbrook | Mills, timber and water management |
+| Grimwater Basin | Slateford | Roofing slate, stonework and bridge repairs |
+| Grimwater Basin | Wraithfield | Hay, pasture and winter fodder |
+| Frostgate Reach | Whitebarrow | Grain stores and agricultural terraces |
+| Frostgate Reach | Gatewatch | Gate maintenance and frontier families |
+| Frostgate Reach | Snowmere | Fishing, ice cutting and provisions |
+| Frostgate Reach | High Shepherds | Wool and high-pasture herding |
+| Crowglass Forest | Pinefall | Timber and resin |
+| Crowglass Forest | Wolfcross | Hunters, trackers and guides |
+| Crowglass Forest | Ashenstead | Pottery and kiln work |
+
+### Twelve hamlets
+
+Kettlefold (charcoal); Mossvein (herbs and roots); Hearthsward (road maintenance); Longdark (hunters and winter guides); Flintrest (stonecutters); Coldbarrow (herders); Nine Pines (timber and resin); Sablewick (wool and weaving); Hushwater (fishing); Little Cairn (signal post); Fellside (high shepherding); Lantern End (last inhabited stop on Black Stair Road). Hamlets are small and vulnerable; some may be isolated or seasonally abandoned.
+
+### Seven estates, nine mines and two quarries
+
+| Asset | Type / purpose |
+|---|---|
+| Blackthorn Demesne | Direct House lands around the sovereign seat |
+| High Barrow | Grazing, wool, hides and livestock |
+| Frostmeadow | Hay and winter fodder |
+| Alderbreak | Managed woodland and timber |
+| Redwake Hall | Industrial estate and workshops |
+| Stonevein Grange | Stone, quarry rights and building stock |
+| Houndsgate Lodge | Hunting, forestry and road relay |
+| Deep Crown Mine | Iron; principal source |
+| Redvein Mine | Iron; active, exposed to road closure |
+| Crowbone Mine | Iron; seasonal workings |
+| Moonless Vault | Silver; tightly accounted for |
+| Widow's Coin Mine | Silver; smaller deposit |
+| Red Copper Mine | Copper |
+| Black Salt Hollow | Rock salt for food preservation |
+| Coldflame Drift | Anthracite coal; hazardous workings |
+| Bitterglass Mine | Lead; flooded and mostly closed |
+| Slate Widow Quarry | Roofing slate |
+| Graveglass Quarry | Dark construction stone |
+
+These resources are finite. Water ingress, collapse, ventilation, timber, charcoal, skilled labour, transport costs and winter closures constrain output. **Sovereignty does not mean Eldar privately owns every house, field, tenant lease or communal pasture**: residents retain lawful holdings and customary rights, while estates may be held directly or managed under charter.
+
+### Roads and named crossings
+
+| Road or track | Length within the Domain | Function / status |
+|---|---:|---|
+| Rimegate Road | 112 km | Frostgate to Blackthorne Ward; principal route |
+| Iron Road | 74 km | Seat-town to Ironvein |
+| Grimwater Causeway | 49 km | Mills, agricultural settlements and river works |
+| Greybridge Road | 61 km | Western settlements and bridge |
+| Crowglass Track | 83 km | Seasonal forest route |
+| High Shepherd's Way | 37 km | High pastures; often closed |
+| Black Stair Military Road | 28 km | Ashen Stair Fort and reserve stores; steep and avalanche-prone |
+| Chain of Lanterns Road | 44 km | Roadside hamlets and signal posts |
+| Widow's Notch Track | 19 km | Condemned, sealed and not lawful traffic |
+
+These are separate route segments; their distances must not be added into a fictional continuous journey. Five named crossings have individual status: **Frostgate Pass** (principal authorised gate), **Greybridge Crossing** (controlled), **Ashen Stair** (restricted and seasonal), **Wolf's Saddle** (approved pack traffic only), and **Widow's Notch** (sealed). A road, trail or map line does not establish a right of passage.
+
+### Seven fortifications and thirty-one watch stations
+
+| Fortified complex | Primary role |
+|---|---|
+| Blackthorne Keep | Sovereign residence, House seat, archive and strategic stores |
+| Frostgate Citadel | Main authorised entrance |
+| Greybridge Bastion | Western river bridge and crossing |
+| Ironvein Redoubt | Mining district and industrial junction |
+| Ashen Stair Fort | Seasonal high-pass defence |
+| Widow's Notch Sealfort | Guarded, closed frontier |
+| Rimewatch Fort | Northern observation and emergency shelter |
+
+The Domain maintains **31 border watch stations**: eleven permanent signal towers and twenty smaller seasonal observation posts or shelters. They support patrols, weather warnings, boundary inspection and signalling; they are not thirty-one independent castles. Domain Wardens manage gates, entry registers, ordinary patrols and local law enforcement. The Black Banner remains a separate military brotherhood sworn exclusively to Eldar, not the Domain's civil administration.
+
+### The closed frontier: even Rovan needs permission
+
+> **Compact rule:** No outsider may lawfully enter the Garamov Domain without Eldar Garamov's express permission. This binds King Rovan III, his royal household, magistrates, tax collectors, messengers, scouts, officers and the Garam Imperial Army. Royal rank or a royal order is not an entry warrant.
+
+A permission names the entrant or party, purpose, authorised crossing and duration; Eldar may refuse it. There is no public imperial highway through the Domain and no routine right of military transit. Diplomats may be received at the **Outer Hall outside Frostgate**, and goods can be exchanged at external yards without admitting merchants. Physical incursion remains possible, but it is unlawful under the Compact and may trigger a political or military crisis. The law is strict; the mountains are not a magical barrier.
+
+The Compact does not make the Domain an eighth empire or place Eldar over all Garam. King Rovan rules Garam's ordinary provinces and commands the conventional Imperial Army through its command structure. Eldar governs the Domain and commands the Black Banner. The Domain remains within the continental order of the High Throne at Valedorn; its treaty rights deny outside rulers a unilateral routine right of entry while the Compact stands.
+
+### Atlas links and Story Card sources
+
+- [Interactive archive and surveyed map](./black_warrant_fandom_ultimate.html#worldmap)
+- [Survey map SVG](./assets/maps/garamov-domain-survey.svg)
+- [Master domain dossier — Story Card 263](./black_warrant_fandom_ultimate.html#card-263)
+- [Survey register — Story Card 254](./black_warrant_fandom_ultimate.html#card-254)
+- [Closed-frontier law — Story Card 261](./black_warrant_fandom_ultimate.html#card-261)
+
+
 ### Current unresolved story state
 
 The Great Gathering is in Valedorn after King Aldric III's death. Queen Isolde Valemont presides from an elevated throne behind a circular council table. Eldar Garamov is present as sovereign Grand Duke of House Garamov, seated alongside King Rovan III and the rulers of the other six great empires, with Valedorn's principal claimants and selected delegations. The contested office is the supreme Emperor or Empress of All Crowns; four of seven Electors must recognize the lawful High Sovereign. The gathering's outcome remains unresolved, and no captivity, execution or rescue march is active canon for this scene.
