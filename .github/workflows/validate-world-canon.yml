@@ -15,6 +15,7 @@ on:
       - "chronicle-tools.css"
       - "archive-experience.js"
       - "assets/character-portraits/**"
+      - "assets/maps/**"
       - "scripts/validate-world-canon.mjs"
       - ".github/workflows/validate-world-canon.yml"
   pull_request:
