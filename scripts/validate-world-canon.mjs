@@ -659,7 +659,7 @@ const canonRanges = [
   [22, ["650,000 km²", "2.5–3.4 million residents", "90,000–140,000 horses"]],
   [35, ["500,000 km²", "5.0–6.2 million residents", "42,000–50,000 standing army"]],
   [53, ["1,000 sworn members", "420 can deploy within 24 hours", "650 within 72 hours"]],
-  [55, ["Aliya is first civil Regent", "fourteen consecutive days", "does not make her sovereign"]],
+  [55, ["Aliya is first civil Regent", "fourteen consecutive days", "not sovereign by marriage"]],
   [56, ["Serella and her descendants", "Cassian and his descendants", "High Court"]],
   [58, ["125,000–150,000 SM", "120,000–145,000 SM", "36,000–46,000 SM"]],
   [63, ["Keeper of the Dynastic Register", "she and her eligible descendants precede Cassian"]],
