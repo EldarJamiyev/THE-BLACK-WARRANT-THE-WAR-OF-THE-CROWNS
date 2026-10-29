@@ -139,6 +139,19 @@ The world has **seven living empires**. Valedorn is a kingdom, while Veyrmark is
 </tr>
 </table>
 
+### Quantified force and state baseline
+
+The strategic ranges are recorded in the [World Atlas](./WORLD_ATLAS_SEVEN_EMPIRES.md#strategic-population-territory-and-force-baselines), while the Domain's annual budget, food reserve, resource output and civil appeal process are detailed in its operating baseline. The core figures are deliberate ranges for consistent roleplay, not newly surveyed facts.
+
+- **Black Banner:** 1,000 sworn members in five mixed 160-person field companies plus a 200-person central cadre. About 420 can deploy in 24 hours, 650 in 72 hours and up to 800 within seven days in ordinary conditions. The 800 field billets and 200 central billets reconcile with the primary-duty allocation; specialist attachments are not extra troops. It remains the greatest combat brotherhood, but finite manpower and supply prevent simultaneous deployment everywhere.
+- **Garamov Domain:** 31,600 residents, 18,240 km² and a 565.0 km surveyed frontier. Its 700 permanent territorial/security personnel and 1,200–1,800 reservists are separate from the Banner and Garam's Imperial Army; reservists are drawn from the existing workforce, not added to it. A representative normal-year ledger balances 137,000 SM receipts against 132,000 SM spending, leaving a 5,000 SM surplus. Grain stores hold 1,700–2,100 tonnes; normal imports are 2,000–3,100 tonnes/year, rising to 2,900–4,100 tonnes after a poor harvest. Fodder stores hold 2,000–2,600 tonnes, while open-season road capacity is planned at 100–150 loaded cart movements/day.
+- **Garam Imperial Army:** 26,000–32,000 standing personnel and 45,000–60,000 in a major muster, but usually only 18,000–25,000 can be sustained in a single northern theatre.
+- **House succession:** Eldar's eligible descendants precede Serella and her descendants, then Cassian and his descendants, then an eligible adult Garamov dynast confirmed by the Domain High Court. Aliya is first civil Regent under the Standing Regency Writ; military continuity under Cedric is a separate, temporary defensive custody.
+
+Runtime Story Card audit: all **548 existing cards** retain their original titles and order; each card's exact canonical title is now included among its retrieval keys. This adds no duplicate cards and helps exact-name references activate the correct existing card.
+
+These figures do not resolve Valedorn's still-contested High Throne succession, turn Vhalzareth's ancient Ashen Host into the modern Ashen Empire, or alter the Domain's fixed survey and closed-frontier law.
+
 ### Valedorn · the Lion Crown
 
 Valedorn is the kingdom at the centre of the succession crisis—not an eighth empire. The five principal claims are **Queen Isolde Valemont**, **Prince Edric Aldricson**, **Duke Roderic Vael**, **Lady Maerwynn Solmere**, and **Eldar Garamov**. The crowned golden Lion represents the Crown as an institution, not a claimant's private emblem. Four of the Seven Electors are required for formal recognition.
