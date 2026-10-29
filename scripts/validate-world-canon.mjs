@@ -17,8 +17,10 @@ const worldMapCss = read("world-map.css");
 const chronicleToolsJs = read("chronicle-tools.js");
 const chronicleToolsCss = read("chronicle-tools.css");
 const archiveExperienceJs = read("archive-experience.js");
+const workflow = read(".github/workflows/validate-world-canon.yml");
+const surveySvg = read("assets/maps/garamov-domain-survey.svg");
 
-if (cards.length !== 253) fail(`Expected 253 Story Cards; found ${cards.length}.`);
+if (cards.length !== 263) fail(`Expected 263 Story Cards; found ${cards.length}.`);
 if (cards.some((card) => !card || typeof card !== "object" || !card.title || !card.value || !card.keys)) {
   fail("One or more Story Cards are missing required title, keys, or value fields.");
 }
@@ -59,6 +61,17 @@ requireCard(151, ["Thornwald Empire", "Stag"]);
 requireCard(159, ["Torvan Keld", "Mahir Qadren", "Khasar Tegin", "Caelia Varden", "Dain Orrow", "Haakon Greywake", "Garran Veld"]);
 requireCard(160, ["Vhalzareth's Keep", "not an eighth living empire"]);
 requireCard(242, ["not a vassal fief", "disputed claim", "Black Banner", "Rovan ordinarily respects"]);
+requireCard(145, ["18,240 km²", "565.0 km", "31,600", "express permission"]);
+requireCard(254, ["18,240 km²", "565.0 km", "Crown of Night", "121 principal survey pillars"]);
+requireCard(255, ["Night's Crown", "5,460 m", "seven or eight months of winter"]);
+requireCard(256, ["31,600", "Blackthorne Ward", "Frostgate", "Greybridge"]);
+requireCard(257, ["Thornwell", "Ashenstead", "Kettlefold", "Lantern End"]);
+requireCard(258, ["Blackthorn Demesne", "Deep Crown", "Bitterglass", "Graveglass Quarry"]);
+requireCard(259, ["Rimegate Road", "Widow's Notch", "no ordinary public"]);
+requireCard(260, ["Blackthorne Keep", "Frostgate Citadel", "31 border watch stations"]);
+requireCard(261, ["No outsider may lawfully enter", "King Rovan III", "express permission"]);
+requireCard(262, ["31,600", "customary pasture rights", "winter"]);
+requireCard(263, ["18,240 km²", "565.0 km", "31,600", "express permission"]);
 requireCard(234, ["Emperor or Empress of All Crowns", "Four of the Seven Electors"]);
 requireCard(241, ["No rival force or champion surpasses the Banner", "no inherent weakness in training"]);
 if (new Set(cards.map((card) => card.title)).size !== cards.length) fail("Duplicate Story Card titles remain.");
@@ -82,19 +95,19 @@ if (!html.includes('data-view="empires"') || !html.includes('id="empires"') || !
 if (!html.includes("`black-warrant-card-index-${CARDS.length}.json`") || !html.includes("`black-warrant-card-index-${CARDS.length}.csv`")) {
   fail("Archive export names must use the live card count.");
 }
-if (!readme.includes("253 Story Cards") || !readme.includes("seven living empires") || !readme.includes("WORLD_ATLAS_SEVEN_EMPIRES.md") || !readme.includes("world-map.js") || !readme.includes("world-map.css")) {
+if (!readme.includes("263 Story Cards") || !readme.includes("seven living empires") || !readme.includes("WORLD_ATLAS_SEVEN_EMPIRES.md") || !readme.includes("world-map.js") || !readme.includes("world-map.css")) {
   fail("README is out of date with the card count or canon guide.");
 }
 const atlasLower = atlas.toLowerCase();
 if (!atlasLower.includes("garam empire — the direwolf") || !atlasLower.includes("valedorn — the lion crown") || !atlasLower.includes("vhalzareth's keep") || !atlasLower.includes("ai roleplay legal rule")) {
   fail("World Atlas is missing a core canon section.");
 }
-if (!index.includes("253 Story Cards") || !index.includes("Sun & Spear") || !index.includes("Lion Crown")) {
+if (!index.includes("263 Story Cards") || !index.includes("Sun & Spear") || !index.includes("Lion Crown")) {
   fail("Root landing page is out of date.");
 }
 
 const extraCards = cards.slice(181);
-if (extraCards.length !== 72) fail(`Expected 72 late Story Cards; found ${extraCards.length}.`);
+if (extraCards.length !== 82) fail(`Expected 82 late Story Cards; found ${extraCards.length}.`);
 for (const card of extraCards) {
   if (!Array.isArray(card.keys) || !card.keys.includes(card.title)) fail(`New Story Card lacks its own retrieval key: ${card.title}`);
   if (card.showInStoryCards !== true) fail(`New Story Card is hidden from the AI Dungeon list: ${card.title}`);
@@ -138,6 +151,16 @@ const atlasCardTitles = [
   "Kraken's Reach — Skeld Maritime Capital and Safe Harbour",
   "Thornhall — Thornwald Imperial Seat",
   "The Grand Timber Sledge-Ramp of Rimegard",
+  "The Great Garamov Survey — Boundary and Legal Register",
+  "Blackfrost Sovereignty — Peaks, Terrain and Winter",
+  "Garamov Domain — Town and Population Register",
+  "Garamov Domain — Chartered Villages and Hamlets",
+  "Garamov Domain — Estates, Mines and Quarries",
+  "Garamov Domain — Roads, Crossings and Passage Rights",
+  "Garamov Domain — Fortresses and Border Watch",
+  "The Garamov Compact — Closed Frontier and Royal Entry Rights",
+  "Garamov Domain — Civil Government and Winter Economy",
+  "The Garamov Domain — Sovereign Territory Dossier",
   "The Twin Basalt Watchtowers of Moat Ashcombe",
   "The Ironvale Furnace Sluice",
   "The Charcoal Trenches of Thornwald",
@@ -191,6 +214,19 @@ if (!chronicleToolsCss.includes(".ct-view") || !chronicleToolsCss.includes(".ct-
   fail("Responsive strategy desk styling is missing.");
 }
 pass("Twelve interactive strategy desks, runtime links, and responsive styles are present.");
+if (!surveySvg.includes("THE GREAT SURVEY") || !surveySvg.includes("NIGHT'S CROWN") || !surveySvg.includes("FROSTGATE PASS") || !surveySvg.includes("565.0 KM")) {
+  fail("The local Garamov survey SVG is missing key cartographic labels.");
+}
+if (!html.includes('src="./assets/maps/garamov-domain-survey.svg"') || !html.includes('class="gd-ledger-grid"')) {
+  fail("The interactive archive is missing the local Domain survey plate or expandable registers.");
+}
+if (!worldMapJs.includes("18,240 km²") || !worldMapJs.includes("express permission") || !worldMapJs.includes("outside transit")) {
+  fail("The global atlas must expose the Domain's surveyed scale and closed-frontier entry rule.");
+}
+if (!worldMapCss.includes(".gd-survey-panel") || !worldMapCss.includes(".gd-ledger") || !workflow.includes('assets/maps/**')) {
+  fail("Survey map styling or CI validation path for the local map asset is missing.");
+}
+pass("Garamov survey asset, closed-frontier map notes, responsive registers and workflow trigger are present.");
 if (!html.includes('src="./archive-experience.js"')) fail("Character portrait and search enhancement script is not linked.");
 if (!archiveExperienceJs.includes("function portrait(c)") || !archiveExperienceJs.includes("function matches(c,query)")) {
   fail("Character portrait generation or smart search logic is missing.");
@@ -222,7 +258,7 @@ pass("Character portraits, dossier artwork, searchable aliases/tags, faction fac
 if (!html.includes('href="./world-map.css"') || !html.includes('src="./world-map.js"')) fail("The Fandom HTML must load its external map stylesheet and script.");
 const quizFactCount = cards.reduce((n, c) => n + ((c.value.match(/QUIZ FACT:/g) || []).length), 0);
 if (quizFactCount < 21) fail(`Expected all 21 quiz explanations embedded in Story Cards; found ${quizFactCount}.`);
-pass("253 Story Cards, all 72 late additions, 21 quiz facts, route/frontier data, and map-to-card references are aligned.");
+pass("263 Story Cards, all 82 late additions, 21 quiz facts, route/frontier data, and map-to-card references are aligned.");
 
 pass("README, World Atlas, index landing page, and exports are synchronized.");
 
