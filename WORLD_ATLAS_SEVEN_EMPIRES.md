@@ -398,3 +398,228 @@ The following sites now have distinct Story Cards and schematic map references. 
 - **The Grand Timber Sledge-Ramp of Rimegard:** a specialised freight incline moving selected cargo between upper storehouses and a lower mountain road.
 - **Silvercross and Lumenhold:** separate state cards now describe Veyrmark's constituent crown and Aurelian IX's theocratic realm, which already appear in the capital register.
 - **Goldmere's weigh-house, the Royal Archives vault, the courier relay and mileposts** remain integrated into their existing cards rather than duplicated as separate entries.
+
+## Individual AI Dungeon Story Card register — Garamov Domain
+
+**AI Dungeon runtime rule:** the Story Card JSON is the source of truth. A line in the atlas is a navigation aid, not a substitute for an individual card. Every named asset below has a separate, visible, searchable Story Card with its own retrieval keys, and the HTML archive opens each entry directly. These 140 individual records occupy **SC-264 through SC-403**; the full project contains **403 Story Cards**.
+
+Use the links below to open a specific dossier in the interactive archive. The local map remains a cartographic overview rather than a surveyed coordinate grid for every building; the legal boundary is defined by the sector descriptions and authenticated register.
+
+### Urban centres · 5
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-264](./black_warrant_fandom_ultimate.html#card-264) | Town — Blackthorne Ward \| Garamov Domain | Blackthorne Ward: location, population, work, winter risk and story hooks. |
+| [SC-265](./black_warrant_fandom_ultimate.html#card-265) | Town — Frostgate \| Garamov Domain | Frostgate: location, population, work, winter risk and story hooks. |
+| [SC-266](./black_warrant_fandom_ultimate.html#card-266) | Town — Ironvein \| Garamov Domain | Ironvein: location, population, work, winter risk and story hooks. |
+| [SC-267](./black_warrant_fandom_ultimate.html#card-267) | Town — Grimwater \| Garamov Domain | Grimwater: location, population, work, winter risk and story hooks. |
+| [SC-268](./black_warrant_fandom_ultimate.html#card-268) | Town — Greybridge \| Garamov Domain | Greybridge: location, population, work, winter risk and story hooks. |
+
+### Chartered villages · 18
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-269](./black_warrant_fandom_ultimate.html#card-269) | Village — Thornwell \| Blackthorn Vale | Thornwell: village role, charter duty, local risk and useful scene hook. |
+| [SC-270](./black_warrant_fandom_ultimate.html#card-270) | Village — Vargan's Hollow \| Blackthorn Vale | Vargan's Hollow: village role, charter duty, local risk and useful scene hook. |
+| [SC-271](./black_warrant_fandom_ultimate.html#card-271) | Village — Coldmere \| Blackthorn Vale | Coldmere: village role, charter duty, local risk and useful scene hook. |
+| [SC-272](./black_warrant_fandom_ultimate.html#card-272) | Village — Bellwether \| Blackthorn Vale | Bellwether: village role, charter duty, local risk and useful scene hook. |
+| [SC-273](./black_warrant_fandom_ultimate.html#card-273) | Village — Orestead \| Ironvein Valley | Orestead: village role, charter duty, local risk and useful scene hook. |
+| [SC-274](./black_warrant_fandom_ultimate.html#card-274) | Village — Emberfall \| Ironvein Valley | Emberfall: village role, charter duty, local risk and useful scene hook. |
+| [SC-275](./black_warrant_fandom_ultimate.html#card-275) | Village — Redstone \| Ironvein Valley | Redstone: village role, charter duty, local risk and useful scene hook. |
+| [SC-276](./black_warrant_fandom_ultimate.html#card-276) | Village — Hammer's End \| Ironvein Valley | Hammer's End: village role, charter duty, local risk and useful scene hook. |
+| [SC-277](./black_warrant_fandom_ultimate.html#card-277) | Village — Ravenbrook \| Grimwater Basin | Ravenbrook: village role, charter duty, local risk and useful scene hook. |
+| [SC-278](./black_warrant_fandom_ultimate.html#card-278) | Village — Slateford \| Grimwater Basin | Slateford: village role, charter duty, local risk and useful scene hook. |
+| [SC-279](./black_warrant_fandom_ultimate.html#card-279) | Village — Wraithfield \| Grimwater Basin | Wraithfield: village role, charter duty, local risk and useful scene hook. |
+| [SC-280](./black_warrant_fandom_ultimate.html#card-280) | Village — Whitebarrow \| Frostgate Reach | Whitebarrow: village role, charter duty, local risk and useful scene hook. |
+| [SC-281](./black_warrant_fandom_ultimate.html#card-281) | Village — Gatewatch \| Frostgate Reach | Gatewatch: village role, charter duty, local risk and useful scene hook. |
+| [SC-282](./black_warrant_fandom_ultimate.html#card-282) | Village — Snowmere \| Frostgate Reach | Snowmere: village role, charter duty, local risk and useful scene hook. |
+| [SC-283](./black_warrant_fandom_ultimate.html#card-283) | Village — High Shepherds \| Frostgate Reach | High Shepherds: village role, charter duty, local risk and useful scene hook. |
+| [SC-284](./black_warrant_fandom_ultimate.html#card-284) | Village — Pinefall \| Crowglass Forest | Pinefall: village role, charter duty, local risk and useful scene hook. |
+| [SC-285](./black_warrant_fandom_ultimate.html#card-285) | Village — Wolfcross \| Crowglass Forest | Wolfcross: village role, charter duty, local risk and useful scene hook. |
+| [SC-286](./black_warrant_fandom_ultimate.html#card-286) | Village — Ashenstead \| Crowglass Forest | Ashenstead: village role, charter duty, local risk and useful scene hook. |
+
+### Hamlets · 12
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-287](./black_warrant_fandom_ultimate.html#card-287) | Hamlet — Kettlefold \| Garamov Domain | Kettlefold: small settlement, local livelihood, isolation risk and scene details. |
+| [SC-288](./black_warrant_fandom_ultimate.html#card-288) | Hamlet — Mossvein \| Garamov Domain | Mossvein: small settlement, local livelihood, isolation risk and scene details. |
+| [SC-289](./black_warrant_fandom_ultimate.html#card-289) | Hamlet — Hearthsward \| Garamov Domain | Hearthsward: small settlement, local livelihood, isolation risk and scene details. |
+| [SC-290](./black_warrant_fandom_ultimate.html#card-290) | Hamlet — Longdark \| Garamov Domain | Longdark: small settlement, local livelihood, isolation risk and scene details. |
+| [SC-291](./black_warrant_fandom_ultimate.html#card-291) | Hamlet — Flintrest \| Garamov Domain | Flintrest: small settlement, local livelihood, isolation risk and scene details. |
+| [SC-292](./black_warrant_fandom_ultimate.html#card-292) | Hamlet — Coldbarrow \| Garamov Domain | Coldbarrow: small settlement, local livelihood, isolation risk and scene details. |
+| [SC-293](./black_warrant_fandom_ultimate.html#card-293) | Hamlet — Nine Pines \| Garamov Domain | Nine Pines: small settlement, local livelihood, isolation risk and scene details. |
+| [SC-294](./black_warrant_fandom_ultimate.html#card-294) | Hamlet — Sablewick \| Garamov Domain | Sablewick: small settlement, local livelihood, isolation risk and scene details. |
+| [SC-295](./black_warrant_fandom_ultimate.html#card-295) | Hamlet — Hushwater \| Garamov Domain | Hushwater: small settlement, local livelihood, isolation risk and scene details. |
+| [SC-296](./black_warrant_fandom_ultimate.html#card-296) | Hamlet — Little Cairn \| Garamov Domain | Little Cairn: small settlement, local livelihood, isolation risk and scene details. |
+| [SC-297](./black_warrant_fandom_ultimate.html#card-297) | Hamlet — Fellside \| Garamov Domain | Fellside: small settlement, local livelihood, isolation risk and scene details. |
+| [SC-298](./black_warrant_fandom_ultimate.html#card-298) | Hamlet — Lantern End \| Garamov Domain | Lantern End: small settlement, local livelihood, isolation risk and scene details. |
+
+### Estates · 7
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-299](./black_warrant_fandom_ultimate.html#card-299) | Estate — Blackthorn Demesne \| Garamov Domain | Blackthorn Demesne: estate rights, output, stewardship and vulnerability. |
+| [SC-300](./black_warrant_fandom_ultimate.html#card-300) | Estate — High Barrow \| Garamov Domain | High Barrow: estate rights, output, stewardship and vulnerability. |
+| [SC-301](./black_warrant_fandom_ultimate.html#card-301) | Estate — Frostmeadow \| Garamov Domain | Frostmeadow: estate rights, output, stewardship and vulnerability. |
+| [SC-302](./black_warrant_fandom_ultimate.html#card-302) | Estate — Alderbreak \| Garamov Domain | Alderbreak: estate rights, output, stewardship and vulnerability. |
+| [SC-303](./black_warrant_fandom_ultimate.html#card-303) | Estate — Redwake Hall \| Garamov Domain | Redwake Hall: estate rights, output, stewardship and vulnerability. |
+| [SC-304](./black_warrant_fandom_ultimate.html#card-304) | Estate — Stonevein Grange \| Garamov Domain | Stonevein Grange: estate rights, output, stewardship and vulnerability. |
+| [SC-305](./black_warrant_fandom_ultimate.html#card-305) | Estate — Houndsgate Lodge \| Garamov Domain | Houndsgate Lodge: estate rights, output, stewardship and vulnerability. |
+
+### Major mines · 9
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-306](./black_warrant_fandom_ultimate.html#card-306) | Mine — Deep Crown Mine \| Garamov Domain | Deep Crown Mine: resource, operating status, hazard, accounting and plot relevance. |
+| [SC-307](./black_warrant_fandom_ultimate.html#card-307) | Mine — Redvein Mine \| Garamov Domain | Redvein Mine: resource, operating status, hazard, accounting and plot relevance. |
+| [SC-308](./black_warrant_fandom_ultimate.html#card-308) | Mine — Crowbone Mine \| Garamov Domain | Crowbone Mine: resource, operating status, hazard, accounting and plot relevance. |
+| [SC-309](./black_warrant_fandom_ultimate.html#card-309) | Mine — Moonless Vault \| Garamov Domain | Moonless Vault: resource, operating status, hazard, accounting and plot relevance. |
+| [SC-310](./black_warrant_fandom_ultimate.html#card-310) | Mine — Widow's Coin Mine \| Garamov Domain | Widow's Coin Mine: resource, operating status, hazard, accounting and plot relevance. |
+| [SC-311](./black_warrant_fandom_ultimate.html#card-311) | Mine — Red Copper Mine \| Garamov Domain | Red Copper Mine: resource, operating status, hazard, accounting and plot relevance. |
+| [SC-312](./black_warrant_fandom_ultimate.html#card-312) | Mine — Black Salt Hollow \| Garamov Domain | Black Salt Hollow: resource, operating status, hazard, accounting and plot relevance. |
+| [SC-313](./black_warrant_fandom_ultimate.html#card-313) | Mine — Coldflame Drift \| Garamov Domain | Coldflame Drift: resource, operating status, hazard, accounting and plot relevance. |
+| [SC-314](./black_warrant_fandom_ultimate.html#card-314) | Mine — Bitterglass Mine \| Garamov Domain | Bitterglass Mine: resource, operating status, hazard, accounting and plot relevance. |
+
+### Quarries · 2
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-315](./black_warrant_fandom_ultimate.html#card-315) | Quarry — Slate Widow Quarry \| Garamov Domain | Slate Widow Quarry: quarry material, use, transport and safety. |
+| [SC-316](./black_warrant_fandom_ultimate.html#card-316) | Quarry — Graveglass Quarry \| Garamov Domain | Graveglass Quarry: quarry material, use, transport and safety. |
+
+### Roads and tracks · 9
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-317](./black_warrant_fandom_ultimate.html#card-317) | Road — Rimegate Road \| Garamov Domain | Rimegate Road: route length, endpoints, use, maintenance and closure risks. |
+| [SC-318](./black_warrant_fandom_ultimate.html#card-318) | Road — Iron Road \| Garamov Domain | Iron Road: route length, endpoints, use, maintenance and closure risks. |
+| [SC-319](./black_warrant_fandom_ultimate.html#card-319) | Road — Grimwater Causeway \| Garamov Domain | Grimwater Causeway: route length, endpoints, use, maintenance and closure risks. |
+| [SC-320](./black_warrant_fandom_ultimate.html#card-320) | Road — Greybridge Road \| Garamov Domain | Greybridge Road: route length, endpoints, use, maintenance and closure risks. |
+| [SC-321](./black_warrant_fandom_ultimate.html#card-321) | Road — Crowglass Track \| Garamov Domain | Crowglass Track: route length, endpoints, use, maintenance and closure risks. |
+| [SC-322](./black_warrant_fandom_ultimate.html#card-322) | Road — High Shepherd's Way \| Garamov Domain | High Shepherd's Way: route length, endpoints, use, maintenance and closure risks. |
+| [SC-323](./black_warrant_fandom_ultimate.html#card-323) | Road — Black Stair Military Road \| Garamov Domain | Black Stair Military Road: route length, endpoints, use, maintenance and closure risks. |
+| [SC-324](./black_warrant_fandom_ultimate.html#card-324) | Road — Chain of Lanterns Road \| Garamov Domain | Chain of Lanterns Road: route length, endpoints, use, maintenance and closure risks. |
+| [SC-325](./black_warrant_fandom_ultimate.html#card-325) | Road — Widow's Notch Track \| Garamov Domain | Widow's Notch Track: route length, endpoints, use, maintenance and closure risks. |
+
+### Controlled crossings · 5
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-326](./black_warrant_fandom_ultimate.html#card-326) | Crossing — Frostgate Pass \| Garamov Frontier | Frostgate Pass: legal status, crossing procedure and geographic risk. |
+| [SC-327](./black_warrant_fandom_ultimate.html#card-327) | Crossing — Greybridge Crossing \| Garamov Frontier | Greybridge Crossing: legal status, crossing procedure and geographic risk. |
+| [SC-328](./black_warrant_fandom_ultimate.html#card-328) | Crossing — Ashen Stair \| Garamov Frontier | Ashen Stair: legal status, crossing procedure and geographic risk. |
+| [SC-329](./black_warrant_fandom_ultimate.html#card-329) | Crossing — Wolf's Saddle \| Garamov Frontier | Wolf's Saddle: legal status, crossing procedure and geographic risk. |
+| [SC-330](./black_warrant_fandom_ultimate.html#card-330) | Crossing — Widow's Notch \| Garamov Frontier | Widow's Notch: legal status, crossing procedure and geographic risk. |
+
+### Major fortified complexes · 7
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-331](./black_warrant_fandom_ultimate.html#card-331) | Fortress — Blackthorne Keep \| Garamov Domain | Blackthorne Keep: fortification role, features, vulnerability and story use. |
+| [SC-332](./black_warrant_fandom_ultimate.html#card-332) | Fortress — Frostgate Citadel \| Garamov Domain | Frostgate Citadel: fortification role, features, vulnerability and story use. |
+| [SC-333](./black_warrant_fandom_ultimate.html#card-333) | Fortress — Greybridge Bastion \| Garamov Domain | Greybridge Bastion: fortification role, features, vulnerability and story use. |
+| [SC-334](./black_warrant_fandom_ultimate.html#card-334) | Fortress — Ironvein Redoubt \| Garamov Domain | Ironvein Redoubt: fortification role, features, vulnerability and story use. |
+| [SC-335](./black_warrant_fandom_ultimate.html#card-335) | Fortress — Ashen Stair Fort \| Garamov Domain | Ashen Stair Fort: fortification role, features, vulnerability and story use. |
+| [SC-336](./black_warrant_fandom_ultimate.html#card-336) | Fortress — Widow's Notch Sealfort \| Garamov Domain | Widow's Notch Sealfort: fortification role, features, vulnerability and story use. |
+| [SC-337](./black_warrant_fandom_ultimate.html#card-337) | Fortress — Rimewatch Fort \| Garamov Domain | Rimewatch Fort: fortification role, features, vulnerability and story use. |
+
+### Border watch stations · 31
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-338](./black_warrant_fandom_ultimate.html#card-338) | Watch Station — Crownwatch Tower \| Garamov Frontier | Crownwatch Tower: individually named border watch point, sector, duty and limitation. |
+| [SC-339](./black_warrant_fandom_ultimate.html#card-339) | Watch Station — Crowfather Signal Tower \| Garamov Frontier | Crowfather Signal Tower: individually named border watch point, sector, duty and limitation. |
+| [SC-340](./black_warrant_fandom_ultimate.html#card-340) | Watch Station — Rimeglass Beacon \| Garamov Frontier | Rimeglass Beacon: individually named border watch point, sector, duty and limitation. |
+| [SC-341](./black_warrant_fandom_ultimate.html#card-341) | Watch Station — Frostwall Crown Tower \| Garamov Frontier | Frostwall Crown Tower: individually named border watch point, sector, duty and limitation. |
+| [SC-342](./black_warrant_fandom_ultimate.html#card-342) | Watch Station — Frostgate High Beacon \| Garamov Frontier | Frostgate High Beacon: individually named border watch point, sector, duty and limitation. |
+| [SC-343](./black_warrant_fandom_ultimate.html#card-343) | Watch Station — Frostgate Outer Signal \| Garamov Frontier | Frostgate Outer Signal: individually named border watch point, sector, duty and limitation. |
+| [SC-344](./black_warrant_fandom_ultimate.html#card-344) | Watch Station — Blackfang Signal Tower \| Garamov Frontier | Blackfang Signal Tower: individually named border watch point, sector, duty and limitation. |
+| [SC-345](./black_warrant_fandom_ultimate.html#card-345) | Watch Station — Wolf's Teeth Tower \| Garamov Frontier | Wolf's Teeth Tower: individually named border watch point, sector, duty and limitation. |
+| [SC-346](./black_warrant_fandom_ultimate.html#card-346) | Watch Station — Widow's Wall Tower \| Garamov Frontier | Widow's Wall Tower: individually named border watch point, sector, duty and limitation. |
+| [SC-347](./black_warrant_fandom_ultimate.html#card-347) | Watch Station — Graveglass Lookout Tower \| Garamov Frontier | Graveglass Lookout Tower: individually named border watch point, sector, duty and limitation. |
+| [SC-348](./black_warrant_fandom_ultimate.html#card-348) | Watch Station — East Sable Signal Tower \| Garamov Frontier | East Sable Signal Tower: individually named border watch point, sector, duty and limitation. |
+| [SC-349](./black_warrant_fandom_ultimate.html#card-349) | Watch Station — Snowblind Post \| Garamov Frontier | Snowblind Post: individually named border watch point, sector, duty and limitation. |
+| [SC-350](./black_warrant_fandom_ultimate.html#card-350) | Watch Station — Three Cairns Shelter \| Garamov Frontier | Three Cairns Shelter: individually named border watch point, sector, duty and limitation. |
+| [SC-351](./black_warrant_fandom_ultimate.html#card-351) | Watch Station — Pale Antler Watch \| Garamov Frontier | Pale Antler Watch: individually named border watch point, sector, duty and limitation. |
+| [SC-352](./black_warrant_fandom_ultimate.html#card-352) | Watch Station — Ashglass Lean-to \| Garamov Frontier | Ashglass Lean-to: individually named border watch point, sector, duty and limitation. |
+| [SC-353](./black_warrant_fandom_ultimate.html#card-353) | Watch Station — The Split Boulder \| Garamov Frontier | The Split Boulder: individually named border watch point, sector, duty and limitation. |
+| [SC-354](./black_warrant_fandom_ultimate.html#card-354) | Watch Station — White Needle Post \| Garamov Frontier | White Needle Post: individually named border watch point, sector, duty and limitation. |
+| [SC-355](./black_warrant_fandom_ultimate.html#card-355) | Watch Station — Icefall Shelter \| Garamov Frontier | Icefall Shelter: individually named border watch point, sector, duty and limitation. |
+| [SC-356](./black_warrant_fandom_ultimate.html#card-356) | Watch Station — Grey Wolf Station \| Garamov Frontier | Grey Wolf Station: individually named border watch point, sector, duty and limitation. |
+| [SC-357](./black_warrant_fandom_ultimate.html#card-357) | Watch Station — Silent Ridge Post \| Garamov Frontier | Silent Ridge Post: individually named border watch point, sector, duty and limitation. |
+| [SC-358](./black_warrant_fandom_ultimate.html#card-358) | Watch Station — Sable Turn Shelter \| Garamov Frontier | Sable Turn Shelter: individually named border watch point, sector, duty and limitation. |
+| [SC-359](./black_warrant_fandom_ultimate.html#card-359) | Watch Station — Widow's Shelf Post \| Garamov Frontier | Widow's Shelf Post: individually named border watch point, sector, duty and limitation. |
+| [SC-360](./black_warrant_fandom_ultimate.html#card-360) | Watch Station — Cold Echo Shelter \| Garamov Frontier | Cold Echo Shelter: individually named border watch point, sector, duty and limitation. |
+| [SC-361](./black_warrant_fandom_ultimate.html#card-361) | Watch Station — Last Lantern Post \| Garamov Frontier | Last Lantern Post: individually named border watch point, sector, duty and limitation. |
+| [SC-362](./black_warrant_fandom_ultimate.html#card-362) | Watch Station — Black Rill Station \| Garamov Frontier | Black Rill Station: individually named border watch point, sector, duty and limitation. |
+| [SC-363](./black_warrant_fandom_ultimate.html#card-363) | Watch Station — Crow's Rest Shelter \| Garamov Frontier | Crow's Rest Shelter: individually named border watch point, sector, duty and limitation. |
+| [SC-364](./black_warrant_fandom_ultimate.html#card-364) | Watch Station — Broken Spur Post \| Garamov Frontier | Broken Spur Post: individually named border watch point, sector, duty and limitation. |
+| [SC-365](./black_warrant_fandom_ultimate.html#card-365) | Watch Station — High Shepherd's Shelter \| Garamov Frontier | High Shepherd's Shelter: individually named border watch point, sector, duty and limitation. |
+| [SC-366](./black_warrant_fandom_ultimate.html#card-366) | Watch Station — Stone Throat Post \| Garamov Frontier | Stone Throat Post: individually named border watch point, sector, duty and limitation. |
+| [SC-367](./black_warrant_fandom_ultimate.html#card-367) | Watch Station — Nine-Chain Shelter \| Garamov Frontier | Nine-Chain Shelter: individually named border watch point, sector, duty and limitation. |
+| [SC-368](./black_warrant_fandom_ultimate.html#card-368) | Watch Station — North Face Station \| Garamov Frontier | North Face Station: individually named border watch point, sector, duty and limitation. |
+
+### Named mountain peaks · 8
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-369](./black_warrant_fandom_ultimate.html#card-369) | Peak — Night's Crown \| Blackfrost Mountains | Night's Crown: elevation, terrain role, survey use and hazards. |
+| [SC-370](./black_warrant_fandom_ultimate.html#card-370) | Peak — The Black Tooth \| Blackfrost Mountains | The Black Tooth: elevation, terrain role, survey use and hazards. |
+| [SC-371](./black_warrant_fandom_ultimate.html#card-371) | Peak — Widow's Fang \| Blackfrost Mountains | Widow's Fang: elevation, terrain role, survey use and hazards. |
+| [SC-372](./black_warrant_fandom_ultimate.html#card-372) | Peak — Graveglass \| Blackfrost Mountains | Graveglass: elevation, terrain role, survey use and hazards. |
+| [SC-373](./black_warrant_fandom_ultimate.html#card-373) | Peak — Wolf's Sentinel \| Blackfrost Mountains | Wolf's Sentinel: elevation, terrain role, survey use and hazards. |
+| [SC-374](./black_warrant_fandom_ultimate.html#card-374) | Peak — Crowfather Needle \| Blackfrost Mountains | Crowfather Needle: elevation, terrain role, survey use and hazards. |
+| [SC-375](./black_warrant_fandom_ultimate.html#card-375) | Peak — Sable Crown \| Blackfrost Mountains | Sable Crown: elevation, terrain role, survey use and hazards. |
+| [SC-376](./black_warrant_fandom_ultimate.html#card-376) | Peak — The Hanging King \| Blackfrost Mountains | The Hanging King: elevation, terrain role, survey use and hazards. |
+
+### Surveyed boundary sectors · 7
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-377](./black_warrant_fandom_ultimate.html#card-377) | Boundary Sector — Crown of Night \| Great Garamov Survey | Crown of Night: boundary length, terrain, markers, crossing status and inspection risk. |
+| [SC-378](./black_warrant_fandom_ultimate.html#card-378) | Boundary Sector — Graveglass Wall \| Great Garamov Survey | Graveglass Wall: boundary length, terrain, markers, crossing status and inspection risk. |
+| [SC-379](./black_warrant_fandom_ultimate.html#card-379) | Boundary Sector — Frostwall \| Great Garamov Survey | Frostwall: boundary length, terrain, markers, crossing status and inspection risk. |
+| [SC-380](./black_warrant_fandom_ultimate.html#card-380) | Boundary Sector — Frostgate Watershed \| Great Garamov Survey | Frostgate Watershed: boundary length, terrain, markers, crossing status and inspection risk. |
+| [SC-381](./black_warrant_fandom_ultimate.html#card-381) | Boundary Sector — Blackfang Ridge \| Great Garamov Survey | Blackfang Ridge: boundary length, terrain, markers, crossing status and inspection risk. |
+| [SC-382](./black_warrant_fandom_ultimate.html#card-382) | Boundary Sector — Wolf's Teeth \| Great Garamov Survey | Wolf's Teeth: boundary length, terrain, markers, crossing status and inspection risk. |
+| [SC-383](./black_warrant_fandom_ultimate.html#card-383) | Boundary Sector — Widow's Wall \| Great Garamov Survey | Widow's Wall: boundary length, terrain, markers, crossing status and inspection risk. |
+
+### Administrative districts · 5
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-384](./black_warrant_fandom_ultimate.html#card-384) | District — Blackthorn Vale \| Garamov Domain | Blackthorn Vale: district geography, settlements, economy and governance. |
+| [SC-385](./black_warrant_fandom_ultimate.html#card-385) | District — Ironvein Valley \| Garamov Domain | Ironvein Valley: district geography, settlements, economy and governance. |
+| [SC-386](./black_warrant_fandom_ultimate.html#card-386) | District — Grimwater Basin \| Garamov Domain | Grimwater Basin: district geography, settlements, economy and governance. |
+| [SC-387](./black_warrant_fandom_ultimate.html#card-387) | District — Frostgate Reach \| Garamov Domain | Frostgate Reach: district geography, settlements, economy and governance. |
+| [SC-388](./black_warrant_fandom_ultimate.html#card-388) | District — Crowglass Forest \| Garamov Domain | Crowglass Forest: district geography, settlements, economy and governance. |
+
+### Civil institutions and infrastructure · 15
+
+| Story Card | Individual record | Retrieval detail |
+|---:|---|---|
+| [SC-389](./black_warrant_fandom_ultimate.html#card-389) | Institution — Frostgate Outer Hall \| Garamov Domain | Frostgate Outer Hall: location, function, procedure and vulnerability. |
+| [SC-390](./black_warrant_fandom_ultimate.html#card-390) | Institution — Frostgate Exchange Yard \| Garamov Domain | Frostgate Exchange Yard: location, function, procedure and vulnerability. |
+| [SC-391](./black_warrant_fandom_ultimate.html#card-391) | Institution — Great Garamov Survey Office \| Garamov Domain | Great Garamov Survey Office: location, function, procedure and vulnerability. |
+| [SC-392](./black_warrant_fandom_ultimate.html#card-392) | Institution — Hall of Petitions and High Court \| Garamov Domain | Hall of Petitions and High Court: location, function, procedure and vulnerability. |
+| [SC-393](./black_warrant_fandom_ultimate.html#card-393) | Institution — Garamov Mint and Weighhouse \| Garamov Domain | Garamov Mint and Weighhouse: location, function, procedure and vulnerability. |
+| [SC-394](./black_warrant_fandom_ultimate.html#card-394) | Institution — Winter Reserve Granaries \| Garamov Domain | Winter Reserve Granaries: location, function, procedure and vulnerability. |
+| [SC-395](./black_warrant_fandom_ultimate.html#card-395) | Institution — Blackthorn Infirmary and Herb House \| Garamov Domain | Blackthorn Infirmary and Herb House: location, function, procedure and vulnerability. |
+| [SC-396](./black_warrant_fandom_ultimate.html#card-396) | Institution — Black Banner Bastion \| Garamov Domain | Black Banner Bastion: location, function, procedure and vulnerability. |
+| [SC-397](./black_warrant_fandom_ultimate.html#card-397) | Institution — Black Stair Reserve Storehouse \| Garamov Domain | Black Stair Reserve Storehouse: location, function, procedure and vulnerability. |
+| [SC-398](./black_warrant_fandom_ultimate.html#card-398) | Institution — Grimwater Millworks \| Garamov Domain | Grimwater Millworks: location, function, procedure and vulnerability. |
+| [SC-399](./black_warrant_fandom_ultimate.html#card-399) | Institution — Greybridge Stone Bridge \| Garamov Domain | Greybridge Stone Bridge: location, function, procedure and vulnerability. |
+| [SC-400](./black_warrant_fandom_ultimate.html#card-400) | Institution — Frostgate Gateworks \| Garamov Domain | Frostgate Gateworks: location, function, procedure and vulnerability. |
+| [SC-401](./black_warrant_fandom_ultimate.html#card-401) | Institution — Ironvein Forge Row \| Garamov Domain | Ironvein Forge Row: location, function, procedure and vulnerability. |
+| [SC-402](./black_warrant_fandom_ultimate.html#card-402) | Institution — Domain Wardens Registry \| Garamov Domain | Domain Wardens Registry: location, function, procedure and vulnerability. |
+| [SC-403](./black_warrant_fandom_ultimate.html#card-403) | Institution — The Great Survey Archive at Blackthorne Keep \| Garamov Domain | The Great Survey Archive at Blackthorne Keep: location, function, procedure and vulnerability. |
+
+### Canon boundaries and maintenance rules
+
+- The area is **18,240 km²**, the surveyed perimeter **565.0 km**, and the census estimate **31,600**. These are worldbuilding canon values for the local Domain, not measured real-world data.
+- All 31 watch stations have individual cards. They are eleven permanent signal towers and twenty seasonal observation posts or shelters; they are not thirty-one additional castles.
+- All named roads and crossings have individual cards, but a mapped route does not grant lawful entry. The Compact requires Eldar's express permission for outsiders, including King Rovan III and Garam's Imperial Army.
+- The 121 principal survey pillars and 387 subsidiary cairns remain a **counted survey network**, not 508 separately named forts. The seven sector records and the survey-office/archives cards govern their use. A new named pillar can be added as its own Story Card if it becomes plot-relevant.
+- Sovereign jurisdiction does not mean Eldar privately owns every home, field, tenant lease or communal pasture. Local holdings and charter rights remain part of the Domain's law.
+
