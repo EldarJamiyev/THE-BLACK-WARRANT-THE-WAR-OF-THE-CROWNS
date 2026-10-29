@@ -8,7 +8,7 @@ The **seven living empires** are Garam, Ashen, the Eastern Steppe, Avarra, Ordel
 
 ## The High Throne and continental order
 
-The **High Throne of All Crowns** is the single supreme throne seated in **Valedorn, the High Capital**. Its holder is the **High Sovereign of All Crowns**. Valedorn city is the capital; the **Valedorn Crownlands** are the surrounding direct royal territory. Neither is synonymous with the whole continent.
+The **High Throne of All Crowns** is the single supreme throne seated in **Valedorn, the High Capital**. Its holder is the **High Sovereign of All Crowns**, formally styled the **Emperor or Empress of All Crowns**, supreme ruler of the known world's constituent realms under the Compact. Valedorn city is the capital; the **Valedorn Crownlands** are the surrounding direct royal territory. Neither is synonymous with the whole continent.
 
 The **Continental Compact of Crowns** places the seven great empires and smaller crowns within one continental order without erasing their internal rulers, armies, laws, customs, protected domains or local charters. The seven constituent imperial rulers are: King Rovan III (Garam), Emperor Darius Varkhan (Ashen), Great Khan Arslan Temur (Eastern Steppe), Empress Yseld Avarenne (Avarran), Empress Talia Ordel (Ordel), Sea-Empress Ysra Hald (Skeld), and Empress Maelin Thornhart (Thornwald). They remain rulers of their own empires; merely attending a council does not make them Electors.
 
@@ -34,7 +34,7 @@ House Garamov's domain remains a protected self-governing jurisdiction inside Ga
 
 ### Current unresolved story state
 
-The Great Gathering is in Valedorn. Queen Isolde Valemont, who controls the capital, presides from an elevated throne behind a circular council table; Eldar's seat is empty because he is held captive. Eldar is alive in chains at Lion Square, forced to kneel before the executioner's block as the blade is raised. The execution has **not** occurred. The charges against him remain Isolde's accusations, not established proof. The Black Banner remains intact and marches toward Valedorn under Aldwin Crowe, preparing a rescue; Cedric Ravenshield is second-in-command, Kael Draven prepares assault options, and Lucien Veyne studies routes and defences. The outcome is unresolved.
+The Great Gathering is in Valedorn after King Aldric III's death. Queen Isolde Valemont presides from an elevated throne behind a circular council table. Eldar Garamov is present as sovereign Grand Duke of House Garamov, seated alongside King Rovan III and the rulers of the other six great empires, with Valedorn's principal claimants and selected delegations. The contested office is the supreme Emperor or Empress of All Crowns; four of seven Electors must recognize the lawful High Sovereign. The gathering's outcome remains unresolved, and no captivity, execution or rescue march is active canon for this scene.
 
 ## The seven empires
 
@@ -215,3 +215,22 @@ Proposed atlas supplements, not established towns: North Crown Waystation; Avarr
 Descriptive seat labels without established formal city names include Garam Imperial Capital, Avarran High Seat, Eastern Steppe Imperial Seat, Ashen Imperial Capital, Ordel River Seat, Thornwald Imperial Hall and Royal City of Valedorn. Skeld Safe Harbour is schematic. The Grey Sea, Southern Ocean and Northern Reach are schematic water labels, not surveyed seas.
 
 Terrain is functional: Avarran Highlands and passes; Blackfen marshes and causeway; Steppe pasture and water; Ordel riverlands and ferries; Thornwald forests and tracks; Skeld maritime approaches and anchorages. New route and landmark details remain atlas supplements until established by evidence.
+
+
+## Named strategic landmarks added in this audit
+
+The following sites now have distinct Story Cards and schematic map references. Their engineering is grounded: none is magical, indestructible, or capable of impossible effects, and dimensions or exact positions remain approximate unless surveyed.
+
+- **The Monolith (The Great Northern Rampart):** a 300-mile frontier defence zone of rampart sections, forts, earthworks and natural barriers; its masonry sections are roughly 35–50 feet high rather than a continuous 700-foot wall.
+- **The Sun-Dial Citadel of Ordu-Tengir:** a seasonal assembly precinct, gnomon tower, wells and caravan records; dust, night and clan mobility still constrain reconnaissance.
+- **The Broken Arch of Tiravel:** a narrow surviving aqueduct arch adapted into a guarded bridge-gate; a collapse would obstruct local movement as well as an attacker.
+- **The Grand Sounding-Post at Blackfen:** a fog-signal and watch tower using agreed horn codes, not supernatural acoustic surveillance.
+- **The Sea-Wall of Kraken's Reach:** a stone breakwater, defensive harbour approaches and a mechanically raised Iron Boom; storms and harbour closure remain costly.
+- **The Crown Sluice-Gates of the Ordel River:** a lock-and-weir system for barge passage and flood management; uncontrolled releases are dangerous but cannot create impossible continent-wide floods.
+- **The Great Scaffold Citadel of Falcrest:** an Avarran cliffside fortification. The name is deliberately **Falcrest**, not Aurevannis, because Aurevannis is the Ashen capital.
+- **The Charcoal Trenches of Thornwald:** prepared ditches, felled-timber obstacles, observation posts and firebreaks; no instantaneous underground fire weapon exists.
+- **The Ironvale Furnace Sluice:** water-powered foundry infrastructure for Ironvale's workshops and the Ashen Southern Supply Road.
+- **The Twin Basalt Watchtowers of Moat Ashcombe:** fortified towers and a toll gate on a dependable Blackfen crossing; they delay traffic but cannot defeat any number of attackers.
+- **The Grand Timber Sledge-Ramp of Rimegard:** a specialised freight incline moving selected cargo between upper storehouses and a lower mountain road.
+- **Silvercross and Lumenhold:** separate state cards now describe Veyrmark's constituent crown and Aurelian IX's theocratic realm, which already appear in the capital register.
+- **Goldmere's weigh-house, the Royal Archives vault, the courier relay and mileposts** remain integrated into their existing cards rather than duplicated as separate entries.
