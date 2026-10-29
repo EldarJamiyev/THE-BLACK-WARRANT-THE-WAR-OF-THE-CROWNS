@@ -31,7 +31,7 @@ Every character in the directory has a separate repository-hosted portrait at `a
 
 ## High Throne canon
 
-The **High Throne of All Crowns** sits in **Valedorn, the High Capital**. Its holder is formally styled the **Emperor or Empress of All Crowns**, supreme ruler of the known world's constituent realms under the Continental Compact. Seven constituent empires retain their own rulers, armies and internal laws under the Continental Compact. Their formal seats are **Rimegard, Aurevannis, Ordu-Tengir, Falcrest, Tiravel, Kraken’s Reach and Thornhall**. Four of the Seven Electors formally recognize a High Sovereign. The current story remains unresolved: Eldar is alive in chains at Lion Square and the Black Banner is marching to rescue him.
+The **High Throne of All Crowns** sits in **Valedorn, the High Capital**. Its holder is formally styled the **Emperor or Empress of All Crowns**, supreme ruler of the known world's constituent realms under the Continental Compact. Seven constituent empires retain their own rulers, armies and internal laws under the Continental Compact. Their formal seats are **Rimegard, Aurevannis, Ordu-Tengir, Falcrest, Tiravel, Kraken’s Reach and Thornhall**. Four of the Seven Electors formally recognize a High Sovereign. The current story is the Great Gathering: Isolde presides at the council table, Eldar is present as sovereign Grand Duke, and succession to the High Throne remains unresolved.
 
 [Open the High Throne and Crowns page](./black_warrant_fandom_ultimate.html#highthrone) · [High Throne dossier](./black_warrant_fandom_ultimate.html#card-234) · [Black Banner march](./black_warrant_fandom_ultimate.html#card-240)
 
