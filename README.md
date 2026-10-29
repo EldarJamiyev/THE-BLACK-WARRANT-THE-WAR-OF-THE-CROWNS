@@ -148,6 +148,8 @@ The strategic ranges are recorded in the [World Atlas](./WORLD_ATLAS_SEVEN_EMPIR
 - **Garam Imperial Army:** 26,000–32,000 standing personnel and 45,000–60,000 in a major muster, but usually only 18,000–25,000 can be sustained in a single northern theatre.
 - **House succession:** Eldar's eligible descendants precede Serella and her descendants, then Cassian and his descendants, then an eligible adult Garamov dynast confirmed by the Domain High Court. Aliya is first civil Regent under the Standing Regency Writ; military continuity under Cedric is a separate, temporary defensive custody.
 
+Runtime Story Card audit: all **548 existing cards** retain their original titles and order; each card's exact canonical title is now included among its retrieval keys. This adds no duplicate cards and helps exact-name references activate the correct existing card.
+
 These figures do not resolve Valedorn's still-contested High Throne succession, turn Vhalzareth's ancient Ashen Host into the modern Ashen Empire, or alter the Domain's fixed survey and closed-frontier law.
 
 ### Valedorn · the Lion Crown
