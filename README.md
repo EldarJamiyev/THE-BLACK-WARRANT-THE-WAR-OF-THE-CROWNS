@@ -78,7 +78,7 @@ The **High Throne of All Crowns** sits in **Valedorn, the High Capital**. Its ho
 
 Eldar's **Garamov Domain** is specified as an **18,240 km²** mountain sovereignty within Garam, with a **565.0 km surveyed frontier**, a census of **31,600**, and Night's Crown at **5,460 m**. The local boundary is a fixed survey; the wider continental overview remains schematic where canon says borders are unresolved.
 
-The runtime is now **548 Story Cards**. New individual entries **SC-264–SC-548** ensure each named urban centre, village, hamlet, estate, mine, quarry, road, crossing, fortification, border station, mountain peak, boundary sector, district, and civil institution has its own retrieval card. The interactive HTML includes a searchable, collapsible index that opens each specific card directly.
+The runtime is now **548 Story Cards**. Entries **SC-264–SC-548** cover 140 individual named assets plus 121 individual principal survey pillars, seven sector ledgers whose trigger keys cover all 387 subsidiary cairns, fourteen individual 1:50,000 survey-sheet cards, and three authenticated register-copy cards. The interactive HTML includes a searchable, collapsible index that opens each entry directly.
 
 The register covers **5 urban centres, 18 chartered villages, 12 hamlets, 7 estates, 9 mines, 2 quarries, 8 active principal roads plus 1 condemned track, 5 named crossings, 7 major fortifications and 31 border watch stations**. Entry by anyone from outside—including King Rovan III and Garam's army—requires Eldar's express permission under the ancient Compact. Residents retain lawful holdings and customary rights; territorial sovereignty is not the same thing as Eldar personally owning every home and field.
 
