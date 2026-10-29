@@ -4345,5 +4345,2522 @@
     "description": "The single master retrieval entry linking the domain's size, complete inventories, closed frontier, sovereign institutions and relationship to Garam.",
     "type": "Sovereign domain",
     "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Town — Blackthorne Ward | Garamov Domain",
+      "Blackthorne Ward",
+      "Town of Blackthorne Ward",
+      "The seat-town directly below Blackthorne Keep",
+      "seat-town",
+      "Blackthorne Keep",
+      "Garamov Domain"
+    ],
+    "value": "BLACKTHORNE WARD — URBAN REGISTER. Blackthorne Ward is the The seat-town directly below Blackthorne Keep. Estimated residents: 4400. Its principal work is court, mint, archive, skilled workshops and House service. Its steep lanes climb toward the keep; stonecutters, scribes, armourers, bakers and storehouse clerks make this the Domain's administrative heart. Main risk: A blocked Rimegate Road quickly strains its markets and fuel supply. Story use: A petition, missing ledger or winter ration dispute can become a political matter before it reaches Eldar. The town is governed under House Garamov's internal law; it is not an imperial outpost, and no outside official acquires entry rights by visiting its market or road.",
+    "title": "Town — Blackthorne Ward | Garamov Domain",
+    "description": "Blackthorne Ward: location, population, work, winter risk and story hooks.",
+    "type": "Urban settlement",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Town — Frostgate | Garamov Domain",
+      "Frostgate",
+      "Town of Frostgate",
+      "the southern gate valley at the principal authorised approach",
+      "main gate town",
+      "Frostgate Citadel",
+      "Frostgate Pass",
+      "Garamov Domain"
+    ],
+    "value": "FROSTGATE — URBAN REGISTER. Frostgate is the the southern gate valley at the principal authorised approach. Estimated residents: 3600. Its principal work is gate administration, freight inspection, exchange yards and road crews. Gate families, weighers, guards, pack masters and licensed traders work between the Citadel and the outer exchange ground. Main risk: A storm, bridge failure or suspicious manifest can halt the Domain's most important trade route. Story use: No trader or royal officer passes inward merely by claiming urgency; the entry writ is checked here. The town is governed under House Garamov's internal law; it is not an imperial outpost, and no outside official acquires entry rights by visiting its market or road.",
+    "title": "Town — Frostgate | Garamov Domain",
+    "description": "Frostgate: location, population, work, winter risk and story hooks.",
+    "type": "Urban settlement",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Town — Ironvein | Garamov Domain",
+      "Ironvein",
+      "Town of Ironvein",
+      "the central mining valley",
+      "mining town",
+      "Iron Road",
+      "Garamov Domain"
+    ],
+    "value": "IRONVEIN — URBAN REGISTER. Ironvein is the the central mining valley. Estimated residents: 2900. Its principal work is iron administration, smiths, toolmaking and repair workshops. Ore carts, charcoal sledges, forge smoke and mine crews define the town. Its craft guilds keep ploughs, fastenings, armour and road tools working. Main risk: Mine flooding, fuel shortages or a closed Iron Road can idle several trades at once. Story use: A missing ore tally may implicate a foreman, a steward or a smuggling network. The town is governed under House Garamov's internal law; it is not an imperial outpost, and no outside official acquires entry rights by visiting its market or road.",
+    "title": "Town — Ironvein | Garamov Domain",
+    "description": "Ironvein: location, population, work, winter risk and story hooks.",
+    "type": "Urban settlement",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Town — Grimwater | Garamov Domain",
+      "Grimwater",
+      "Town of Grimwater",
+      "the sheltered river basin south-west of the seat",
+      "river town",
+      "Grimwater Causeway",
+      "Garamov Domain"
+    ],
+    "value": "GRIMWATER — URBAN REGISTER. Grimwater is the the sheltered river basin south-west of the seat. Estimated residents: 2200. Its principal work is mills, sawmills, tannery work, warehouses and river trade. Waterwheels and mill races turn grain and timber into goods the mountain settlements can store or carry. River height is watched as carefully as the weather. Main risk: Ice jams and damaged mill sluices threaten flour, lumber and winter stores. Story use: A bridge repair or diversion of water can pit mill owners against upstream villages. The town is governed under House Garamov's internal law; it is not an imperial outpost, and no outside official acquires entry rights by visiting its market or road.",
+    "title": "Town — Grimwater | Garamov Domain",
+    "description": "Grimwater: location, population, work, winter risk and story hooks.",
+    "type": "Urban settlement",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Town — Greybridge | Garamov Domain",
+      "Greybridge",
+      "Town of Greybridge",
+      "the western controlled river crossing",
+      "western crossing town",
+      "Greybridge Crossing",
+      "Greybridge Bastion",
+      "Garamov Domain"
+    ],
+    "value": "GREYBRIDGE — URBAN REGISTER. Greybridge is the the western controlled river crossing. Estimated residents: 1350. Its principal work is bridge maintenance, supply transfer and western road control. Compact and practical, Greybridge houses bridge masons, ferrymen, storekeepers and patrol families who know every change in the river. Main risk: Thaw water can undermine piers; a broken bridge slows the western district even when the road itself is clear. Story use: Its crossing ledger is evidence in disputes over lawful entry and missing cargo. The town is governed under House Garamov's internal law; it is not an imperial outpost, and no outside official acquires entry rights by visiting its market or road.",
+    "title": "Town — Greybridge | Garamov Domain",
+    "description": "Greybridge: location, population, work, winter risk and story hooks.",
+    "type": "Urban settlement",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Thornwell | Blackthorn Vale",
+      "Thornwell",
+      "Village of Thornwell",
+      "Blackthorn Vale",
+      "grain",
+      "Garamov Domain"
+    ],
+    "value": "THORNWELL — CHARTERED VILLAGE. District: Blackthorn Vale. Work: grain, hardy barley and milling. Its mill is a shared asset; the miller's ledger records what each household delivered before winter. Principal vulnerability: An early frost or damaged millstone can leave three hamlets short of flour. Story hook: Village charter and grain tithe. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Thornwell | Blackthorn Vale",
+    "description": "Thornwell: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Vargan's Hollow | Blackthorn Vale",
+      "Vargan's Hollow",
+      "Village of Vargan's Hollow",
+      "Blackthorn Vale",
+      "goats",
+      "Garamov Domain"
+    ],
+    "value": "VARGAN'S HOLLOW — CHARTERED VILLAGE. District: Blackthorn Vale. Work: goats, sheep and local mountain guides. Its families know old herding paths and weather signs better than distant surveyors; guide rights are inherited by charter. Principal vulnerability: A missing guide or disputed pasture line can endanger a patrol. Story hook: Guide families and pasture rights. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Vargan's Hollow | Blackthorn Vale",
+    "description": "Vargan's Hollow: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Coldmere | Blackthorn Vale",
+      "Coldmere",
+      "Village of Coldmere",
+      "Blackthorn Vale",
+      "fishing",
+      "Garamov Domain"
+    ],
+    "value": "COLDMERE — CHARTERED VILLAGE. District: Blackthorn Vale. Work: fishing, ice storage and river work. Fish are cleaned and salted in sheltered sheds; winter ice is cut into marked blocks for food preservation. Principal vulnerability: A thaw or contaminated pool threatens its stored catch. Story hook: Fishing rights and ice ledgers. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Coldmere | Blackthorn Vale",
+    "description": "Coldmere: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Bellwether | Blackthorn Vale",
+      "Bellwether",
+      "Village of Bellwether",
+      "Blackthorn Vale",
+      "livestock and messenger relay",
+      "Garamov Domain"
+    ],
+    "value": "BELLWETHER — CHARTERED VILLAGE. District: Blackthorn Vale. Work: livestock and messenger relay. Its stable yard maintains sure-footed ponies and pack animals used between valley settlements. Principal vulnerability: A disease among animals or a storm-delayed courier isolates the valley. Story hook: Relay stable and animal muster. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Bellwether | Blackthorn Vale",
+    "description": "Bellwether: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Orestead | Ironvein Valley",
+      "Orestead",
+      "Village of Orestead",
+      "Ironvein Valley",
+      "miners' housing and ore transport",
+      "Garamov Domain"
+    ],
+    "value": "ORESTEAD — CHARTERED VILLAGE. District: Ironvein Valley. Work: miners' housing and ore transport. Teamsters weigh baskets and sledges before ore leaves the working slopes; the village's scale is checked against the mine tally. Principal vulnerability: Disputed weights can conceal theft or an honest loss caused by spillage. Story hook: Ore tally and mine traffic. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Orestead | Ironvein Valley",
+    "description": "Orestead: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Emberfall | Ironvein Valley",
+      "Emberfall",
+      "Village of Emberfall",
+      "Ironvein Valley",
+      "charcoal burning and forge fuel",
+      "Garamov Domain"
+    ],
+    "value": "EMBERFALL — CHARTERED VILLAGE. District: Ironvein Valley. Work: charcoal burning and forge fuel. Managed coppice, charcoal clamps and covered fuel sheds supply Ironvein's metalworkers without stripping every hillside. Principal vulnerability: Wet fuel and exhausted woodland reduce forge output for months. Story hook: Charcoal quotas and forest stewardship. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Emberfall | Ironvein Valley",
+    "description": "Emberfall: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Redstone | Ironvein Valley",
+      "Redstone",
+      "Village of Redstone",
+      "Ironvein Valley",
+      "smiths",
+      "Garamov Domain"
+    ],
+    "value": "REDSTONE — CHARTERED VILLAGE. District: Ironvein Valley. Work: smiths, edge tools and repairs. Small forges produce nails, hinges, picks, shovel heads and repair fittings; master smiths inspect tools before the spring road season. Principal vulnerability: A bad batch of iron or a scarce charcoal allotment interrupts essential work. Story hook: Smithing guild and tool marks. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Redstone | Ironvein Valley",
+    "description": "Redstone: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Hammer's End | Ironvein Valley",
+      "Hammer's End",
+      "Village of Hammer's End",
+      "Ironvein Valley",
+      "carts",
+      "Garamov Domain"
+    ],
+    "value": "HAMMER'S END — CHARTERED VILLAGE. District: Ironvein Valley. Work: carts, pack gear, wheelwrights and road crews. Its wheelwrights make narrow carts and sled runners suited to rough mountain tracks; road crews are assembled here after winter. Principal vulnerability: A broken axle shipment or shortage of seasoned timber delays several districts. Story hook: Road-work levy and wagon records. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Hammer's End | Ironvein Valley",
+    "description": "Hammer's End: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Ravenbrook | Grimwater Basin",
+      "Ravenbrook",
+      "Village of Ravenbrook",
+      "Grimwater Basin",
+      "mills",
+      "Garamov Domain"
+    ],
+    "value": "RAVENBROOK — CHARTERED VILLAGE. District: Grimwater Basin. Work: mills, timber sorting and water management. Its mill channels branch from a controlled stream; timber is sorted by size before being sent toward the towns. Principal vulnerability: An upstream blockage can starve mills of water and spark a boundary quarrel. Story hook: Water rights and timber stacks. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Ravenbrook | Grimwater Basin",
+    "description": "Ravenbrook: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Slateford | Grimwater Basin",
+      "Slateford",
+      "Village of Slateford",
+      "Grimwater Basin",
+      "slate cutting",
+      "Garamov Domain"
+    ],
+    "value": "SLATEFORD — CHARTERED VILLAGE. District: Grimwater Basin. Work: slate cutting, masonry and bridge repair. Roofing slate and dressed stone travel from the village by pack train; trained masons are called to inspect bridges after thaw. Principal vulnerability: A rockfall can close the quarry track and damage nearby roofs. Story hook: Mason crews and slate contracts. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Slateford | Grimwater Basin",
+    "description": "Slateford: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Wraithfield | Grimwater Basin",
+      "Wraithfield",
+      "Village of Wraithfield",
+      "Grimwater Basin",
+      "hay",
+      "Garamov Domain"
+    ],
+    "value": "WRAITHFIELD — CHARTERED VILLAGE. District: Grimwater Basin. Work: hay, pasture and winter fodder. The basin's meadows are cut, dried and stored in raised barns; fodder is weighed before being assigned to local animals or Domain pack trains. Principal vulnerability: A wet harvest or barn fire threatens both civilian herds and transport capacity. Story hook: Hay reserve and pasture charter. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Wraithfield | Grimwater Basin",
+    "description": "Wraithfield: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Whitebarrow | Frostgate Reach",
+      "Whitebarrow",
+      "Village of Whitebarrow",
+      "Frostgate Reach",
+      "grain terraces",
+      "Garamov Domain"
+    ],
+    "value": "WHITEBARROW — CHARTERED VILLAGE. District: Frostgate Reach. Work: grain terraces, hardy roots and public stores. Retaining walls protect narrow cultivation strips, while a communal granary records seed, household shares and emergency reserve. Principal vulnerability: Wall failure or a poor harvest can force rationing across the gate district. Story hook: Terrace walls and seed-grain register. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Whitebarrow | Frostgate Reach",
+    "description": "Whitebarrow: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Gatewatch | Frostgate Reach",
+      "Gatewatch",
+      "Village of Gatewatch",
+      "Frostgate Reach",
+      "gate families",
+      "Garamov Domain"
+    ],
+    "value": "GATEWATCH — CHARTERED VILLAGE. District: Frostgate Reach. Work: gate families, repair work and frontier support. Many residents serve as gate carpenters, porters, seal keepers and family stewards attached to Frostgate's routine administration. Principal vulnerability: Rumour about a missing seal or an unregistered visitor spreads quickly here. Story hook: Frontier families and entry procedure. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Gatewatch | Frostgate Reach",
+    "description": "Gatewatch: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Snowmere | Frostgate Reach",
+      "Snowmere",
+      "Village of Snowmere",
+      "Frostgate Reach",
+      "fishing",
+      "Garamov Domain"
+    ],
+    "value": "SNOWMERE — CHARTERED VILLAGE. District: Frostgate Reach. Work: fishing, ice cutting and preserved provisions. Cold water and covered ice stores preserve food through the lean months; the village supplies gate staff during extended closures. Principal vulnerability: A mild winter or dirty runoff can ruin the ice supply and stored fish. Story hook: Ice store and food-preservation duties. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Snowmere | Frostgate Reach",
+    "description": "Snowmere: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — High Shepherds | Frostgate Reach",
+      "High Shepherds",
+      "Village of High Shepherds",
+      "Frostgate Reach",
+      "wool",
+      "Garamov Domain"
+    ],
+    "value": "HIGH SHEPHERDS — CHARTERED VILLAGE. District: Frostgate Reach. Work: wool, high-pasture herding and hardy livestock. Seasonal flocks move between sheltered shelves and lower winter folds; the village maintains markers for routes that disappear under snow. Principal vulnerability: A late storm can trap animals above the safe descent routes. Story hook: Pasture boundary and flock bell register. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — High Shepherds | Frostgate Reach",
+    "description": "High Shepherds: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Pinefall | Crowglass Forest",
+      "Pinefall",
+      "Village of Pinefall",
+      "Crowglass Forest",
+      "timber",
+      "Garamov Domain"
+    ],
+    "value": "PINEFALL — CHARTERED VILLAGE. District: Crowglass Forest. Work: timber, resin and forest craft. Its woodcutters work marked stands and float or sled timber toward Grimwater when weather permits; resin and usable offcuts are recorded separately. Principal vulnerability: Uncontrolled cutting raises avalanche exposure and damages future fuel supply. Story hook: Woodlot charter and timber ration. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Pinefall | Crowglass Forest",
+    "description": "Pinefall: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Wolfcross | Crowglass Forest",
+      "Wolfcross",
+      "Village of Wolfcross",
+      "Crowglass Forest",
+      "hunters",
+      "Garamov Domain"
+    ],
+    "value": "WOLFCROSS — CHARTERED VILLAGE. District: Crowglass Forest. Work: hunters, trackers and licensed mountain guides. Trackers read wind-scoured ground, animal movement and abandoned paths; they are often contracted to locate lost travellers or survey crews. Principal vulnerability: A false guide or disputed trail report can misdirect a patrol into dangerous terrain. Story hook: Trackers' oath and guide licence. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Wolfcross | Crowglass Forest",
+    "description": "Wolfcross: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Village — Ashenstead | Crowglass Forest",
+      "Ashenstead",
+      "Village of Ashenstead",
+      "Crowglass Forest",
+      "pottery",
+      "Garamov Domain"
+    ],
+    "value": "ASHENSTEAD — CHARTERED VILLAGE. District: Crowglass Forest. Work: pottery, kiln work and household ceramics. Kilns use carefully rationed fuel; pots, roof tiles, jars and clay fittings support household storage and the repair of outlying buildings. Principal vulnerability: A fuel shortage or cracked kiln can leave the Domain short of practical goods. Story hook: Kiln rights and clay-pit lease. The village has a local charter under House Garamov; its households retain lawful homes and holdings, while road, store or patrol duties are defined rather than improvised as punishment. In deep winter it may be isolated from the nearest town.",
+    "title": "Village — Ashenstead | Crowglass Forest",
+    "description": "Ashenstead: village role, charter duty, local risk and useful scene hook.",
+    "type": "Chartered village",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Hamlet — Kettlefold | Garamov Domain",
+      "Kettlefold",
+      "Hamlet of Kettlefold",
+      "Blackthorn Vale",
+      "Garamov Domain"
+    ],
+    "value": "KETTLEFOLD — HAMLET REGISTER. Position: Blackthorn Vale. Function: charcoal clamps and kiln fuel. Smoke stains the rocks above the hamlet; families rotate coppice plots to keep fuel production sustainable. The hamlet is small and may be snowbound; its survival depends on food, fuel, shelter and a maintained connection to a larger settlement. Risk: Wet wood can ruin a burn and leave downstream forges short of fuel. Local custom is recorded by the district steward, but criminal jurisdiction and the protected Compact remain House Garamov's responsibility.",
+    "title": "Hamlet — Kettlefold | Garamov Domain",
+    "description": "Kettlefold: small settlement, local livelihood, isolation risk and scene details.",
+    "type": "Hamlet",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Hamlet — Mossvein | Garamov Domain",
+      "Mossvein",
+      "Hamlet of Mossvein",
+      "Blackthorn Vale",
+      "Garamov Domain"
+    ],
+    "value": "MOSSVEIN — HAMLET REGISTER. Position: Blackthorn Vale. Function: herbs, roots and small medicinal stores. Collectors dry roots and bitter herbs in ventilated lofts; the local healer keeps a practical inventory rather than promising cures. The hamlet is small and may be snowbound; its survival depends on food, fuel, shelter and a maintained connection to a larger settlement. Risk: A hard freeze or careless collection destroys the next season's supply. Local custom is recorded by the district steward, but criminal jurisdiction and the protected Compact remain House Garamov's responsibility.",
+    "title": "Hamlet — Mossvein | Garamov Domain",
+    "description": "Mossvein: small settlement, local livelihood, isolation risk and scene details.",
+    "type": "Hamlet",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Hamlet — Hearthsward | Garamov Domain",
+      "Hearthsward",
+      "Hamlet of Hearthsward",
+      "Rimegate Road",
+      "Garamov Domain"
+    ],
+    "value": "HEARTHSWARD — HAMLET REGISTER. Position: Rimegate Road. Function: road crews and snow-clearance labour. Its households maintain stone drains, clear snow where possible and mark washed-out edges on the main road. The hamlet is small and may be snowbound; its survival depends on food, fuel, shelter and a maintained connection to a larger settlement. Risk: A road crew lost or unpaid during a severe winter delays every later repair. Local custom is recorded by the district steward, but criminal jurisdiction and the protected Compact remain House Garamov's responsibility.",
+    "title": "Hamlet — Hearthsward | Garamov Domain",
+    "description": "Hearthsward: small settlement, local livelihood, isolation risk and scene details.",
+    "type": "Hamlet",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Hamlet — Longdark | Garamov Domain",
+      "Longdark",
+      "Hamlet of Longdark",
+      "Crowglass Forest",
+      "Garamov Domain"
+    ],
+    "value": "LONGDARK — HAMLET REGISTER. Position: Crowglass Forest. Function: hunters and winter guides. Hunters know sheltered paths, animal tracks and the safer places to wait out a whiteout. The hamlet is small and may be snowbound; its survival depends on food, fuel, shelter and a maintained connection to a larger settlement. Risk: Fresh snow can erase tracks, including those of a missing traveller. Local custom is recorded by the district steward, but criminal jurisdiction and the protected Compact remain House Garamov's responsibility.",
+    "title": "Hamlet — Longdark | Garamov Domain",
+    "description": "Longdark: small settlement, local livelihood, isolation risk and scene details.",
+    "type": "Hamlet",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Hamlet — Flintrest | Garamov Domain",
+      "Flintrest",
+      "Hamlet of Flintrest",
+      "Grimwater Basin",
+      "Garamov Domain"
+    ],
+    "value": "FLINTREST — HAMLET REGISTER. Position: Grimwater Basin. Function: small stonecutters and tool sharpening. Families cut small building blocks, sharpen picks and make replacement wedges for masonry crews. The hamlet is small and may be snowbound; its survival depends on food, fuel, shelter and a maintained connection to a larger settlement. Risk: A fall of rock can block its only cart track. Local custom is recorded by the district steward, but criminal jurisdiction and the protected Compact remain House Garamov's responsibility.",
+    "title": "Hamlet — Flintrest | Garamov Domain",
+    "description": "Flintrest: small settlement, local livelihood, isolation risk and scene details.",
+    "type": "Hamlet",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Hamlet — Coldbarrow | Garamov Domain",
+      "Coldbarrow",
+      "Hamlet of Coldbarrow",
+      "Blackthorn Vale",
+      "Garamov Domain"
+    ],
+    "value": "COLDBARROW — HAMLET REGISTER. Position: Blackthorn Vale. Function: goats, hardy sheep and isolated herding. Low stone shelters protect animals from wind; families maintain winter fodder caches near the lower pasture. The hamlet is small and may be snowbound; its survival depends on food, fuel, shelter and a maintained connection to a larger settlement. Risk: A storm may separate a flock from its shelter. Local custom is recorded by the district steward, but criminal jurisdiction and the protected Compact remain House Garamov's responsibility.",
+    "title": "Hamlet — Coldbarrow | Garamov Domain",
+    "description": "Coldbarrow: small settlement, local livelihood, isolation risk and scene details.",
+    "type": "Hamlet",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Hamlet — Nine Pines | Garamov Domain",
+      "Nine Pines",
+      "Hamlet of Nine Pines",
+      "Crowglass Forest",
+      "Garamov Domain"
+    ],
+    "value": "NINE PINES — HAMLET REGISTER. Position: Crowglass Forest. Function: timber, resin and salvage wood. Nine old pines mark a maintained woodlot boundary; workers log selected trees and recover fallen timber after storms. The hamlet is small and may be snowbound; its survival depends on food, fuel, shelter and a maintained connection to a larger settlement. Risk: Unlawful cutting can weaken slopes and create a long-running charter dispute. Local custom is recorded by the district steward, but criminal jurisdiction and the protected Compact remain House Garamov's responsibility.",
+    "title": "Hamlet — Nine Pines | Garamov Domain",
+    "description": "Nine Pines: small settlement, local livelihood, isolation risk and scene details.",
+    "type": "Hamlet",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Hamlet — Sablewick | Garamov Domain",
+      "Sablewick",
+      "Hamlet of Sablewick",
+      "Frostgate Reach",
+      "Garamov Domain"
+    ],
+    "value": "SABLEWICK — HAMLET REGISTER. Position: Frostgate Reach. Function: wool cleaning, weaving and mending. Its looms produce warm cloth, blankets, coarse sacks and patched winter garments for workers and families. The hamlet is small and may be snowbound; its survival depends on food, fuel, shelter and a maintained connection to a larger settlement. Risk: A delay in wool or dye deliveries leaves orders unfinished before winter. Local custom is recorded by the district steward, but criminal jurisdiction and the protected Compact remain House Garamov's responsibility.",
+    "title": "Hamlet — Sablewick | Garamov Domain",
+    "description": "Sablewick: small settlement, local livelihood, isolation risk and scene details.",
+    "type": "Hamlet",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Hamlet — Hushwater | Garamov Domain",
+      "Hushwater",
+      "Hamlet of Hushwater",
+      "Grimwater Basin",
+      "Garamov Domain"
+    ],
+    "value": "HUSHWATER — HAMLET REGISTER. Position: Grimwater Basin. Function: small-scale fishing and protected nets. The settlement lies beside a quiet backwater where nets can be repaired under shelter and fish kept cold before preservation. The hamlet is small and may be snowbound; its survival depends on food, fuel, shelter and a maintained connection to a larger settlement. Risk: Ice movement can tear nets or make the landing unsafe. Local custom is recorded by the district steward, but criminal jurisdiction and the protected Compact remain House Garamov's responsibility.",
+    "title": "Hamlet — Hushwater | Garamov Domain",
+    "description": "Hushwater: small settlement, local livelihood, isolation risk and scene details.",
+    "type": "Hamlet",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Hamlet — Little Cairn | Garamov Domain",
+      "Little Cairn",
+      "Hamlet of Little Cairn",
+      "Wolf's Teeth sector",
+      "Garamov Domain"
+    ],
+    "value": "LITTLE CAIRN — HAMLET REGISTER. Position: Wolf's Teeth sector. Function: signal-post family and boundary observation. A small household maintains a cairn, a weather board and a covered message box; it is a hamlet, not one of the numbered principal survey pillars. The hamlet is small and may be snowbound; its survival depends on food, fuel, shelter and a maintained connection to a larger settlement. Risk: If the messenger route closes, a warning may reach the next station too late. Local custom is recorded by the district steward, but criminal jurisdiction and the protected Compact remain House Garamov's responsibility.",
+    "title": "Hamlet — Little Cairn | Garamov Domain",
+    "description": "Little Cairn: small settlement, local livelihood, isolation risk and scene details.",
+    "type": "Hamlet",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Hamlet — Fellside | Garamov Domain",
+      "Fellside",
+      "Hamlet of Fellside",
+      "High Shepherds district",
+      "Garamov Domain"
+    ],
+    "value": "FELLSIDE — HAMLET REGISTER. Position: High Shepherds district. Function: high-pasture shepherding. Low stone pens and an exposed weather shelter support the last useful grazing before the upper slopes become barren. The hamlet is small and may be snowbound; its survival depends on food, fuel, shelter and a maintained connection to a larger settlement. Risk: A late descent in storm conditions risks both people and animals. Local custom is recorded by the district steward, but criminal jurisdiction and the protected Compact remain House Garamov's responsibility.",
+    "title": "Hamlet — Fellside | Garamov Domain",
+    "description": "Fellside: small settlement, local livelihood, isolation risk and scene details.",
+    "type": "Hamlet",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Hamlet — Lantern End | Garamov Domain",
+      "Lantern End",
+      "Hamlet of Lantern End",
+      "Black Stair Military Road",
+      "Garamov Domain"
+    ],
+    "value": "LANTERN END — HAMLET REGISTER. Position: Black Stair Military Road. Function: final road stop, fodder shed and winter shelter. Its locked shelter, emergency fuel and small fodder reserve serve authorised road crews moving toward the Black Stair route. The hamlet is small and may be snowbound; its survival depends on food, fuel, shelter and a maintained connection to a larger settlement. Risk: An unrecorded visitor or emptied emergency store triggers a formal inspection. Local custom is recorded by the district steward, but criminal jurisdiction and the protected Compact remain House Garamov's responsibility.",
+    "title": "Hamlet — Lantern End | Garamov Domain",
+    "description": "Lantern End: small settlement, local livelihood, isolation risk and scene details.",
+    "type": "Hamlet",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Estate — Blackthorn Demesne | Garamov Domain",
+      "Blackthorn Demesne",
+      "Estate of Blackthorn Demesne",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "BLACKTHORN DEMESNE — ESTATE REGISTER. District: House Garamov. Registered rights: direct House lands, gardens, workshops, storeyards and protected pasture. The demesne supplies the keep's immediate needs but remains distinct from the much larger sovereign Domain. Stewardship is governed by a charter or direct House administration; the estate is not proof that Eldar personally owns every tenant cottage, tool or animal on it. Risk and dispute: Accounts distinguish House stores from public winter reserves. The estate's output is recorded before winter so the Domain's civil administration can plan stores, repairs and transport.",
+    "title": "Estate — Blackthorn Demesne | Garamov Domain",
+    "description": "Blackthorn Demesne: estate rights, output, stewardship and vulnerability.",
+    "type": "Estate",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Estate — High Barrow | Garamov Domain",
+      "High Barrow",
+      "Estate of High Barrow",
+      "Blackthorn Vale",
+      "Garamov Domain"
+    ],
+    "value": "HIGH BARROW — ESTATE REGISTER. District: Blackthorn Vale. Registered rights: grazing, wool, cheese, hides and livestock. Pasture rights follow a seasonal charter; fences and snow markers are checked before herds move uphill. Stewardship is governed by a charter or direct House administration; the estate is not proof that Eldar personally owns every tenant cottage, tool or animal on it. Risk and dispute: Overgrazing or a disputed boundary can create winter fodder shortages. The estate's output is recorded before winter so the Domain's civil administration can plan stores, repairs and transport.",
+    "title": "Estate — High Barrow | Garamov Domain",
+    "description": "High Barrow: estate rights, output, stewardship and vulnerability.",
+    "type": "Estate",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Estate — Frostmeadow | Garamov Domain",
+      "Frostmeadow",
+      "Estate of Frostmeadow",
+      "Frostgate Reach",
+      "Garamov Domain"
+    ],
+    "value": "FROSTMEADOW — ESTATE REGISTER. District: Frostgate Reach. Registered rights: hay fields and emergency fodder. Its raised barns and protected stacks are inventoried before the upper roads close; pack animals receive a defined share. Stewardship is governed by a charter or direct House administration; the estate is not proof that Eldar personally owns every tenant cottage, tool or animal on it. Risk and dispute: A wet hay season directly reduces road and patrol capacity. The estate's output is recorded before winter so the Domain's civil administration can plan stores, repairs and transport.",
+    "title": "Estate — Frostmeadow | Garamov Domain",
+    "description": "Frostmeadow: estate rights, output, stewardship and vulnerability.",
+    "type": "Estate",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Estate — Alderbreak | Garamov Domain",
+      "Alderbreak",
+      "Estate of Alderbreak",
+      "Crowglass Forest",
+      "Garamov Domain"
+    ],
+    "value": "ALDERBREAK — ESTATE REGISTER. District: Crowglass Forest. Registered rights: managed woodland, timber and permitted fuel cutting. Foresters mark coppice, mature timber and protected slopes; felling is limited to preserve fuel and reduce erosion. Stewardship is governed by a charter or direct House administration; the estate is not proof that Eldar personally owns every tenant cottage, tool or animal on it. Risk and dispute: Illegal cutting can expose a slope and damage downstream roads. The estate's output is recorded before winter so the Domain's civil administration can plan stores, repairs and transport.",
+    "title": "Estate — Alderbreak | Garamov Domain",
+    "description": "Alderbreak: estate rights, output, stewardship and vulnerability.",
+    "type": "Estate",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Estate — Redwake Hall | Garamov Domain",
+      "Redwake Hall",
+      "Estate of Redwake Hall",
+      "Ironvein Valley",
+      "Garamov Domain"
+    ],
+    "value": "REDWAKE HALL — ESTATE REGISTER. District: Ironvein Valley. Registered rights: industrial estate, workshops and workers' housing. The estate coordinates skilled repair work and storage associated with the mining economy, without owning every worker's home. Stewardship is governed by a charter or direct House administration; the estate is not proof that Eldar personally owns every tenant cottage, tool or animal on it. Risk and dispute: A bad account, fuel dispute or damaged workshop halts production. The estate's output is recorded before winter so the Domain's civil administration can plan stores, repairs and transport.",
+    "title": "Estate — Redwake Hall | Garamov Domain",
+    "description": "Redwake Hall: estate rights, output, stewardship and vulnerability.",
+    "type": "Estate",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Estate — Stonevein Grange | Garamov Domain",
+      "Stonevein Grange",
+      "Estate of Stonevein Grange",
+      "Grimwater Basin",
+      "Garamov Domain"
+    ],
+    "value": "STONEVEIN GRANGE — ESTATE REGISTER. District: Grimwater Basin. Registered rights: stone stockpiles, quarry rights and mason lodging. Cut stone is graded and stored by project so bridges, retaining walls and roof repairs can be supplied through the year. Stewardship is governed by a charter or direct House administration; the estate is not proof that Eldar personally owns every tenant cottage, tool or animal on it. Risk and dispute: Transport costs rise sharply when thaw damages the road. The estate's output is recorded before winter so the Domain's civil administration can plan stores, repairs and transport.",
+    "title": "Estate — Stonevein Grange | Garamov Domain",
+    "description": "Stonevein Grange: estate rights, output, stewardship and vulnerability.",
+    "type": "Estate",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Estate — Houndsgate Lodge | Garamov Domain",
+      "Houndsgate Lodge",
+      "Estate of Houndsgate Lodge",
+      "Crowglass Forest",
+      "Garamov Domain"
+    ],
+    "value": "HOUNDSGATE LODGE — ESTATE REGISTER. District: Crowglass Forest. Registered rights: hunting, forestry, road relay and patrol shelter. The lodge provides a roof, animal shelter, message relay and records for licensed hunting and forest work. Stewardship is governed by a charter or direct House administration; the estate is not proof that Eldar personally owns every tenant cottage, tool or animal on it. Risk and dispute: It is isolated enough that false reports or a missing relay can be serious. The estate's output is recorded before winter so the Domain's civil administration can plan stores, repairs and transport.",
+    "title": "Estate — Houndsgate Lodge | Garamov Domain",
+    "description": "Houndsgate Lodge: estate rights, output, stewardship and vulnerability.",
+    "type": "Estate",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Mine — Deep Crown Mine | Garamov Domain",
+      "Deep Crown Mine",
+      "Mine of Deep Crown Mine",
+      "iron mine",
+      "principal iron source",
+      "Garamov Domain"
+    ],
+    "value": "DEEP CROWN MINE — MINE REGISTER. Resource: iron. Status: principal iron source. Deep galleries descend through hard rock; timber sets, drainage ditches and measured ore baskets are inspected by the mine steward. Principal hazard: Collapse, poor ventilation or water ingress can close the Domain's most important iron source. Story hook: Mine tally and safety inspection. Output is finite and labour-intensive; transport, fuel, skilled labour and weather constrain revenue. The mine falls under Domain law, not Rovan's provincial administration, and no imperial official may enter it without Eldar's permission under the Compact.",
+    "title": "Mine — Deep Crown Mine | Garamov Domain",
+    "description": "Deep Crown Mine: resource, operating status, hazard, accounting and plot relevance.",
+    "type": "Mine",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Mine — Redvein Mine | Garamov Domain",
+      "Redvein Mine",
+      "Mine of Redvein Mine",
+      "iron mine",
+      "active iron workings",
+      "Garamov Domain"
+    ],
+    "value": "REDVEIN MINE — MINE REGISTER. Resource: iron. Status: active iron workings. Its exposed access track is easier to reach in clear weather but vulnerable to snow drift and falling stone. Principal hazard: A blocked track can leave extracted ore stranded even when the workings remain safe. Story hook: Road access and ore consignments. Output is finite and labour-intensive; transport, fuel, skilled labour and weather constrain revenue. The mine falls under Domain law, not Rovan's provincial administration, and no imperial official may enter it without Eldar's permission under the Compact.",
+    "title": "Mine — Redvein Mine | Garamov Domain",
+    "description": "Redvein Mine: resource, operating status, hazard, accounting and plot relevance.",
+    "type": "Mine",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Mine — Crowbone Mine | Garamov Domain",
+      "Crowbone Mine",
+      "Mine of Crowbone Mine",
+      "iron mine",
+      "seasonal iron extraction",
+      "Garamov Domain"
+    ],
+    "value": "CROWBONE MINE — MINE REGISTER. Resource: iron. Status: seasonal iron extraction. Workers reopen shallow and deeper workings when weather and labour allow; output is deliberately lower than Deep Crown. Principal hazard: An early storm can force a rushed evacuation and waste a season's preparation. Story hook: Seasonal labour and stored tools. Output is finite and labour-intensive; transport, fuel, skilled labour and weather constrain revenue. The mine falls under Domain law, not Rovan's provincial administration, and no imperial official may enter it without Eldar's permission under the Compact.",
+    "title": "Mine — Crowbone Mine | Garamov Domain",
+    "description": "Crowbone Mine: resource, operating status, hazard, accounting and plot relevance.",
+    "type": "Mine",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Mine — Moonless Vault | Garamov Domain",
+      "Moonless Vault",
+      "Mine of Moonless Vault",
+      "silver mine",
+      "highest-accountability silver mine",
+      "Garamov Domain"
+    ],
+    "value": "MOONLESS VAULT — MINE REGISTER. Resource: silver. Status: highest-accountability silver mine. Narrow workings and locked weighing rooms require witnessed tallies; high-value ore is sealed before transport. Principal hazard: Missing seals or an unexplained weight difference triggers a House audit. Story hook: Security seals and silver accounting. Output is finite and labour-intensive; transport, fuel, skilled labour and weather constrain revenue. The mine falls under Domain law, not Rovan's provincial administration, and no imperial official may enter it without Eldar's permission under the Compact.",
+    "title": "Mine — Moonless Vault | Garamov Domain",
+    "description": "Moonless Vault: resource, operating status, hazard, accounting and plot relevance.",
+    "type": "Mine",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Mine — Widow's Coin Mine | Garamov Domain",
+      "Widow's Coin Mine",
+      "Mine of Widow's Coin Mine",
+      "silver mine",
+      "smaller silver deposit",
+      "Garamov Domain"
+    ],
+    "value": "WIDOW'S COIN MINE — MINE REGISTER. Resource: silver. Status: smaller silver deposit. This smaller mine produces intermittent loads and cannot sustain the Domain's spending on its own. Principal hazard: Costly transport can erase profit when production falls. Story hook: Production versus haulage cost. Output is finite and labour-intensive; transport, fuel, skilled labour and weather constrain revenue. The mine falls under Domain law, not Rovan's provincial administration, and no imperial official may enter it without Eldar's permission under the Compact.",
+    "title": "Mine — Widow's Coin Mine | Garamov Domain",
+    "description": "Widow's Coin Mine: resource, operating status, hazard, accounting and plot relevance.",
+    "type": "Mine",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Mine — Red Copper Mine | Garamov Domain",
+      "Red Copper Mine",
+      "Mine of Red Copper Mine",
+      "copper mine",
+      "copper ore for fittings and trade",
+      "Garamov Domain"
+    ],
+    "value": "RED COPPER MINE — MINE REGISTER. Resource: copper. Status: copper ore for fittings and trade. Copper is worked into useful fittings, kitchenware, roof parts and mixed-metal goods in the surrounding workshops. Principal hazard: A furnace fuel shortage limits refining even if ore is available. Story hook: Smelting fuel and delivery contracts. Output is finite and labour-intensive; transport, fuel, skilled labour and weather constrain revenue. The mine falls under Domain law, not Rovan's provincial administration, and no imperial official may enter it without Eldar's permission under the Compact.",
+    "title": "Mine — Red Copper Mine | Garamov Domain",
+    "description": "Red Copper Mine: resource, operating status, hazard, accounting and plot relevance.",
+    "type": "Mine",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Mine — Black Salt Hollow | Garamov Domain",
+      "Black Salt Hollow",
+      "Mine of Black Salt Hollow",
+      "rock salt mine",
+      "food preservation and strategic salt reserve",
+      "Garamov Domain"
+    ],
+    "value": "BLACK SALT HOLLOW — MINE REGISTER. Resource: rock salt. Status: food preservation and strategic salt reserve. Salt blocks are stored dry and issued to households, fishers, storehouses and traders under measured allotments. Principal hazard: Water contamination or illicit diversion threatens winter provisions. Story hook: Salt weights and ration stores. Output is finite and labour-intensive; transport, fuel, skilled labour and weather constrain revenue. The mine falls under Domain law, not Rovan's provincial administration, and no imperial official may enter it without Eldar's permission under the Compact.",
+    "title": "Mine — Black Salt Hollow | Garamov Domain",
+    "description": "Black Salt Hollow: resource, operating status, hazard, accounting and plot relevance.",
+    "type": "Mine",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Mine — Coldflame Drift | Garamov Domain",
+      "Coldflame Drift",
+      "Mine of Coldflame Drift",
+      "anthracite coal mine",
+      "hazardous deep fuel workings",
+      "Garamov Domain"
+    ],
+    "value": "COLDFLAME DRIFT — MINE REGISTER. Resource: anthracite coal. Status: hazardous deep fuel workings. The coal seam produces concentrated fuel but requires ventilation, careful fire control and trained crews. Principal hazard: Underground fire or bad air can render a section unusable and endanger miners. Story hook: Ventilation and sealed working sections. Output is finite and labour-intensive; transport, fuel, skilled labour and weather constrain revenue. The mine falls under Domain law, not Rovan's provincial administration, and no imperial official may enter it without Eldar's permission under the Compact.",
+    "title": "Mine — Coldflame Drift | Garamov Domain",
+    "description": "Coldflame Drift: resource, operating status, hazard, accounting and plot relevance.",
+    "type": "Mine",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Mine — Bitterglass Mine | Garamov Domain",
+      "Bitterglass Mine",
+      "Mine of Bitterglass Mine",
+      "lead mine",
+      "flooded and mostly closed workings",
+      "Garamov Domain"
+    ],
+    "value": "BITTERGLASS MINE — MINE REGISTER. Resource: lead. Status: flooded and mostly closed workings. Old galleries stand behind a controlled closure; reopening requires drainage, timber and a formal safety review. Principal hazard: Unauthorised entry risks drowning or collapse and will be treated as trespass into a sealed industrial site. Story hook: Closure order and attempted reopening. Output is finite and labour-intensive; transport, fuel, skilled labour and weather constrain revenue. The mine falls under Domain law, not Rovan's provincial administration, and no imperial official may enter it without Eldar's permission under the Compact.",
+    "title": "Mine — Bitterglass Mine | Garamov Domain",
+    "description": "Bitterglass Mine: resource, operating status, hazard, accounting and plot relevance.",
+    "type": "Mine",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Quarry — Slate Widow Quarry | Garamov Domain",
+      "Slate Widow Quarry",
+      "Quarry of Slate Widow Quarry",
+      "roofing slate",
+      "Garamov Domain"
+    ],
+    "value": "SLATE WIDOW QUARRY — QUARRY REGISTER. Material: roofing slate. Thin, layered stone is cut to standard sizes for roofs, drains and durable outbuildings. Loads are wrapped against breakage and moved by pack train when roads allow. Safety risk: The slate face becomes dangerous after freeze-thaw cycles; an unstable shelf can close the track. Story hook: Slate grades and delivery schedule. Quarry output is tracked by load and destination; the Domain cannot afford to waste skilled stone, pack animals or road capacity.",
+    "title": "Quarry — Slate Widow Quarry | Garamov Domain",
+    "description": "Slate Widow Quarry: quarry material, use, transport and safety.",
+    "type": "Quarry",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Quarry — Graveglass Quarry | Garamov Domain",
+      "Graveglass Quarry",
+      "Quarry of Graveglass Quarry",
+      "dark construction stone",
+      "Garamov Domain"
+    ],
+    "value": "GRAVEGLASS QUARRY — QUARRY REGISTER. Material: dark construction stone. Dense dark stone supplies gate blocks, bridge abutments, fortification repair and important House buildings. Experienced cutters mark each usable face. Safety risk: A quarry blast, rockfall or poorly planned cut can damage neighbouring faces and block access. Story hook: Masonry orders and protected stone faces. Quarry output is tracked by load and destination; the Domain cannot afford to waste skilled stone, pack animals or road capacity.",
+    "title": "Quarry — Graveglass Quarry | Garamov Domain",
+    "description": "Graveglass Quarry: quarry material, use, transport and safety.",
+    "type": "Quarry",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Road — Rimegate Road | Garamov Domain",
+      "Rimegate Road",
+      "Rimegate Road 112 km",
+      "Frostgate to Blackthorne Ward",
+      "Garamov roads",
+      "Garamov Domain"
+    ],
+    "value": "RIMEGATE ROAD — ROAD REGISTER. Registered length within the Domain: 112 km. Route: Frostgate to Blackthorne Ward. Status: Main controlled road. The main controlled route climbs from the southern gate valley toward the seat-town. It has drainage cuts, retaining walls, occasional shelters and passing places where gradients allow. Winter and maintenance issue: The most important winter artery; drifted snow, ice and bridge repairs can interrupt food and ore deliveries. The recorded length describes this road segment only; road lengths must not be added to invent a continuous journey. No public imperial right of passage is created by the road's existence.",
+    "title": "Road — Rimegate Road | Garamov Domain",
+    "description": "Rimegate Road: route length, endpoints, use, maintenance and closure risks.",
+    "type": "Road or track",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Road — Iron Road | Garamov Domain",
+      "Iron Road",
+      "Iron Road 74 km",
+      "Blackthorne Ward to Ironvein and its mining links",
+      "Garamov roads",
+      "Garamov Domain"
+    ],
+    "value": "IRON ROAD — ROAD REGISTER. Registered length within the Domain: 74 km. Route: Blackthorne Ward to Ironvein and its mining links. Status: Industrial road. Ore sledges, tool wagons and charcoal loads dominate this road; maintenance priorities follow mine output and the needs of the smiths. Winter and maintenance issue: A failure can halt iron supply even if all mines remain open. The recorded length describes this road segment only; road lengths must not be added to invent a continuous journey. No public imperial right of passage is created by the road's existence.",
+    "title": "Road — Iron Road | Garamov Domain",
+    "description": "Iron Road: route length, endpoints, use, maintenance and closure risks.",
+    "type": "Road or track",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Road — Grimwater Causeway | Garamov Domain",
+      "Grimwater Causeway",
+      "Grimwater Causeway 49 km",
+      "Grimwater Basin villages, millworks and river crossings",
+      "Garamov roads",
+      "Garamov Domain"
+    ],
+    "value": "GRIMWATER CAUSEWAY — ROAD REGISTER. Registered length within the Domain: 49 km. Route: Grimwater Basin villages, millworks and river crossings. Status: River and mill road. Stone embankments protect the wettest stretches, while short bridges and culverts keep the mills and agricultural settlements connected. Winter and maintenance issue: Ice, floodwater and undercut banks damage the causeway during thaw. The recorded length describes this road segment only; road lengths must not be added to invent a continuous journey. No public imperial right of passage is created by the road's existence.",
+    "title": "Road — Grimwater Causeway | Garamov Domain",
+    "description": "Grimwater Causeway: route length, endpoints, use, maintenance and closure risks.",
+    "type": "Road or track",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Road — Greybridge Road | Garamov Domain",
+      "Greybridge Road",
+      "Greybridge Road 61 km",
+      "western villages to Greybridge Crossing",
+      "Garamov roads",
+      "Garamov Domain"
+    ],
+    "value": "GREYBRIDGE ROAD — ROAD REGISTER. Registered length within the Domain: 61 km. Route: western villages to Greybridge Crossing. Status: Western road. This route links the western district with the controlled bridge and supply town; road crews maintain approaches on both banks. Winter and maintenance issue: A damaged bridge can isolate the western communities despite an intact roadbed. The recorded length describes this road segment only; road lengths must not be added to invent a continuous journey. No public imperial right of passage is created by the road's existence.",
+    "title": "Road — Greybridge Road | Garamov Domain",
+    "description": "Greybridge Road: route length, endpoints, use, maintenance and closure risks.",
+    "type": "Road or track",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Road — Crowglass Track | Garamov Domain",
+      "Crowglass Track",
+      "Crowglass Track 83 km",
+      "Crowglass Forest villages and timber sites",
+      "Garamov roads",
+      "Garamov Domain"
+    ],
+    "value": "CROWGLASS TRACK — ROAD REGISTER. Registered length within the Domain: 83 km. Route: Crowglass Forest villages and timber sites. Status: Seasonal forest track. A narrow, often unpaved forest route used for timber, resin and guided travel; fallen trees can be more troublesome than deep snow. Winter and maintenance issue: Seasonal only in parts; heavy wagons are unsuitable. The recorded length describes this road segment only; road lengths must not be added to invent a continuous journey. No public imperial right of passage is created by the road's existence.",
+    "title": "Road — Crowglass Track | Garamov Domain",
+    "description": "Crowglass Track: route length, endpoints, use, maintenance and closure risks.",
+    "type": "Road or track",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Road — High Shepherd's Way | Garamov Domain",
+      "High Shepherd's Way",
+      "High Shepherd's Way 37 km",
+      "Frostgate Reach high pastures",
+      "Garamov roads",
+      "Garamov Domain"
+    ],
+    "value": "HIGH SHEPHERD'S WAY — ROAD REGISTER. Registered length within the Domain: 37 km. Route: Frostgate Reach high pastures. Status: High pasture route. A pack route joins herding grounds and lower folds with places to shelter livestock during the descent. Winter and maintenance issue: Exposed ridges close first when high winds and snow arrive. The recorded length describes this road segment only; road lengths must not be added to invent a continuous journey. No public imperial right of passage is created by the road's existence.",
+    "title": "Road — High Shepherd's Way | Garamov Domain",
+    "description": "High Shepherd's Way: route length, endpoints, use, maintenance and closure risks.",
+    "type": "Road or track",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Road — Black Stair Military Road | Garamov Domain",
+      "Black Stair Military Road",
+      "Black Stair Military Road 28 km",
+      "Rimegate branches toward Ashen Stair Fort and reserve stores",
+      "Garamov roads",
+      "Garamov Domain"
+    ],
+    "value": "BLACK STAIR MILITARY ROAD — ROAD REGISTER. Registered length within the Domain: 28 km. Route: Rimegate branches toward Ashen Stair Fort and reserve stores. Status: Restricted military road. Reinforced short sections, narrow turns and marked shelters serve authorised Domain movements and supply transfers. Winter and maintenance issue: Steep gradients and avalanche exposure make haste more dangerous than delay. The recorded length describes this road segment only; road lengths must not be added to invent a continuous journey. No public imperial right of passage is created by the road's existence.",
+    "title": "Road — Black Stair Military Road | Garamov Domain",
+    "description": "Black Stair Military Road: route length, endpoints, use, maintenance and closure risks.",
+    "type": "Road or track",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Road — Chain of Lanterns Road | Garamov Domain",
+      "Chain of Lanterns Road",
+      "Chain of Lanterns Road 44 km",
+      "roadside hamlets and signal-post network",
+      "Garamov roads",
+      "Garamov Domain"
+    ],
+    "value": "CHAIN OF LANTERNS ROAD — ROAD REGISTER. Registered length within the Domain: 44 km. Route: roadside hamlets and signal-post network. Status: Signal and hamlet route. Small shelters, marked junctions and maintained message points connect otherwise isolated communities; it is designed for reliable local movement, not fast mass transit. Winter and maintenance issue: A missing lantern, damaged shelter or failed courier can delay a warning. The recorded length describes this road segment only; road lengths must not be added to invent a continuous journey. No public imperial right of passage is created by the road's existence.",
+    "title": "Road — Chain of Lanterns Road | Garamov Domain",
+    "description": "Chain of Lanterns Road: route length, endpoints, use, maintenance and closure risks.",
+    "type": "Road or track",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Road — Widow's Notch Track | Garamov Domain",
+      "Widow's Notch Track",
+      "Widow's Notch Track 19 km",
+      "eastern cliffs toward the sealed Widow's Notch",
+      "Garamov roads",
+      "Garamov Domain"
+    ],
+    "value": "WIDOW'S NOTCH TRACK — ROAD REGISTER. Registered length within the Domain: 19 km. Route: eastern cliffs toward the sealed Widow's Notch. Status: Condemned track. The old track is officially condemned. Its surviving traces are kept on the map to identify danger and unlawful approach, not to advertise a usable route. Winter and maintenance issue: Rockfall, ice shelves and a sealed gate make ordinary passage unlawful and unsafe. The recorded length describes this road segment only; road lengths must not be added to invent a continuous journey. No public imperial right of passage is created by the road's existence.",
+    "title": "Road — Widow's Notch Track | Garamov Domain",
+    "description": "Widow's Notch Track: route length, endpoints, use, maintenance and closure risks.",
+    "type": "Road or track",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Crossing — Frostgate Pass | Garamov Frontier",
+      "Frostgate Pass",
+      "Garamov crossing Frostgate Pass",
+      "principal authorised crossing",
+      "Garamov Compact",
+      "entry permission"
+    ],
+    "value": "FROSTGATE PASS — FRONTIER CROSSING. Legal status: principal authorised crossing. The guarded approach passes through Frostgate Citadel and the inspection yard. Every entrant is checked against an express permission naming party, purpose and duration. Risk or limit: A royal seal alone is not an entry warrant; Eldar may refuse entry. Record used in play: Primary permission checkpoint. This crossing cannot create a right of entry. Foreign merchants and envoys may remain at external exchange ground or the Outer Hall unless Eldar grants an explicit writ; King Rovan III is bound by the same rule.",
+    "title": "Crossing — Frostgate Pass | Garamov Frontier",
+    "description": "Frostgate Pass: legal status, crossing procedure and geographic risk.",
+    "type": "Frontier crossing",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Crossing — Greybridge Crossing | Garamov Frontier",
+      "Greybridge Crossing",
+      "Garamov crossing Greybridge Crossing",
+      "controlled western bridge",
+      "Garamov Compact",
+      "entry permission"
+    ],
+    "value": "GREYBRIDGE CROSSING — FRONTIER CROSSING. Legal status: controlled western bridge. The bridge carries lawful local traffic and separately authorised outside entrants under the Domain's register; cargo and parties are counted at both ends. Risk or limit: High water, damaged piers or an unlisted armed escort can suspend passage. Record used in play: Bridge inspection and crossing ledger. This crossing cannot create a right of entry. Foreign merchants and envoys may remain at external exchange ground or the Outer Hall unless Eldar grants an explicit writ; King Rovan III is bound by the same rule.",
+    "title": "Crossing — Greybridge Crossing | Garamov Frontier",
+    "description": "Greybridge Crossing: legal status, crossing procedure and geographic risk.",
+    "type": "Frontier crossing",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Crossing — Ashen Stair | Garamov Frontier",
+      "Ashen Stair",
+      "Garamov crossing Ashen Stair",
+      "restricted seasonal crossing",
+      "Garamov Compact",
+      "entry permission"
+    ],
+    "value": "ASHEN STAIR — FRONTIER CROSSING. Legal status: restricted seasonal crossing. This high route is opened only when weather and road crews confirm safe conditions; approved movement is escorted and logged. Risk or limit: A pass may be legally authorised yet physically impossible during a blizzard. Record used in play: Seasonal opening order. This crossing cannot create a right of entry. Foreign merchants and envoys may remain at external exchange ground or the Outer Hall unless Eldar grants an explicit writ; King Rovan III is bound by the same rule.",
+    "title": "Crossing — Ashen Stair | Garamov Frontier",
+    "description": "Ashen Stair: legal status, crossing procedure and geographic risk.",
+    "type": "Frontier crossing",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Crossing — Wolf's Saddle | Garamov Frontier",
+      "Wolf's Saddle",
+      "Garamov crossing Wolf's Saddle",
+      "approved pack-traffic route",
+      "Garamov Compact",
+      "entry permission"
+    ],
+    "value": "WOLF'S SADDLE — FRONTIER CROSSING. Legal status: approved pack-traffic route. A narrow saddle is used for small approved pack trains and guided parties, never as an open military highway. Risk or limit: Animals, snow drift and poor visibility limit its capacity sharply. Record used in play: Pack-train permits and local guide. This crossing cannot create a right of entry. Foreign merchants and envoys may remain at external exchange ground or the Outer Hall unless Eldar grants an explicit writ; King Rovan III is bound by the same rule.",
+    "title": "Crossing — Wolf's Saddle | Garamov Frontier",
+    "description": "Wolf's Saddle: legal status, crossing procedure and geographic risk.",
+    "type": "Frontier crossing",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Crossing — Widow's Notch | Garamov Frontier",
+      "Widow's Notch",
+      "Garamov crossing Widow's Notch",
+      "sealed crossing",
+      "Garamov Compact",
+      "entry permission"
+    ],
+    "value": "WIDOW'S NOTCH — FRONTIER CROSSING. Legal status: sealed crossing. The condemned eastern route is closed by the Sealfort and recorded as no ordinary passage. Its mapped trace assists surveyors and patrols in identifying the boundary. Risk or limit: A traveller trying it risks rockfall, ice and lawful interception. Record used in play: Closed route and trespass record. This crossing cannot create a right of entry. Foreign merchants and envoys may remain at external exchange ground or the Outer Hall unless Eldar grants an explicit writ; King Rovan III is bound by the same rule.",
+    "title": "Crossing — Widow's Notch | Garamov Frontier",
+    "description": "Widow's Notch: legal status, crossing procedure and geographic risk.",
+    "type": "Frontier crossing",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Fortress — Blackthorne Keep | Garamov Domain",
+      "Blackthorne Keep",
+      "Fort of Blackthorne Keep",
+      "sovereign seat and ancestral fortress",
+      "Garamov Domain",
+      "House Garamov"
+    ],
+    "value": "BLACKTHORNE KEEP — FORTIFICATION REGISTER. Role: sovereign seat and ancestral fortress. The ridge-top complex holds the House residence, council room, armory, archive, cisterns, granaries, vaults and strategic stores. Black stone, steep approaches and internal courtyards make it a seat of government as much as a fortress. Limitation: It is not the entire Domain, and no wall survives indefinitely without food, water, repair and loyal people. Story use: House authority and wartime seat. The fort belongs to the Domain's defensive and civil system; it does not grant Rovan's officials jurisdiction or place the Black Banner under the imperial command. Each complex requires repair, water, fuel, stores and a reliable commandant.",
+    "title": "Fortress — Blackthorne Keep | Garamov Domain",
+    "description": "Blackthorne Keep: fortification role, features, vulnerability and story use.",
+    "type": "Fortress",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Fortress — Frostgate Citadel | Garamov Domain",
+      "Frostgate Citadel",
+      "Fort of Frostgate Citadel",
+      "main authorised entrance",
+      "Garamov Domain",
+      "House Garamov"
+    ],
+    "value": "FROSTGATE CITADEL — FORTIFICATION REGISTER. Role: main authorised entrance. A layered gatehouse controls the pass, with inspection yard, stores, guard rooms, message station and protected gates that can be closed during danger. Limitation: If the approach road is cut or the outer works damaged, trade and relief are delayed. Story use: Entry writs and frontier command. The fort belongs to the Domain's defensive and civil system; it does not grant Rovan's officials jurisdiction or place the Black Banner under the imperial command. Each complex requires repair, water, fuel, stores and a reliable commandant.",
+    "title": "Fortress — Frostgate Citadel | Garamov Domain",
+    "description": "Frostgate Citadel: fortification role, features, vulnerability and story use.",
+    "type": "Fortress",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Fortress — Greybridge Bastion | Garamov Domain",
+      "Greybridge Bastion",
+      "Fort of Greybridge Bastion",
+      "western river defence",
+      "Garamov Domain",
+      "House Garamov"
+    ],
+    "value": "GREYBRIDGE BASTION — FORTIFICATION REGISTER. Role: western river defence. The bastion watches the bridge approaches, maintains crossing ledgers and stores repair timber, rope and stone for emergencies. Limitation: A flood can make the bridge unusable even when the bastion remains intact. Story use: Bridge control and inspection. The fort belongs to the Domain's defensive and civil system; it does not grant Rovan's officials jurisdiction or place the Black Banner under the imperial command. Each complex requires repair, water, fuel, stores and a reliable commandant.",
+    "title": "Fortress — Greybridge Bastion | Garamov Domain",
+    "description": "Greybridge Bastion: fortification role, features, vulnerability and story use.",
+    "type": "Fortress",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Fortress — Ironvein Redoubt | Garamov Domain",
+      "Ironvein Redoubt",
+      "Fort of Ironvein Redoubt",
+      "mining and industrial junction",
+      "Garamov Domain",
+      "House Garamov"
+    ],
+    "value": "IRONVEIN REDOUBT — FORTIFICATION REGISTER. Role: mining and industrial junction. A fortified position protects key road junctions, ore stores and workshops; it supports security but does not replace mine safety officers. Limitation: It is vulnerable to fuel and food shortage if the Iron Road closes. Story use: Mine traffic and industrial security. The fort belongs to the Domain's defensive and civil system; it does not grant Rovan's officials jurisdiction or place the Black Banner under the imperial command. Each complex requires repair, water, fuel, stores and a reliable commandant.",
+    "title": "Fortress — Ironvein Redoubt | Garamov Domain",
+    "description": "Ironvein Redoubt: fortification role, features, vulnerability and story use.",
+    "type": "Fortress",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Fortress — Ashen Stair Fort | Garamov Domain",
+      "Ashen Stair Fort",
+      "Fort of Ashen Stair Fort",
+      "seasonal high-pass defence",
+      "Garamov Domain",
+      "House Garamov"
+    ],
+    "value": "ASHEN STAIR FORT — FORTIFICATION REGISTER. Role: seasonal high-pass defence. The fort includes snow stores, cisterns, animal shelter and a signal position overlooking the high route toward the Black Stair Road. Limitation: It may be isolated for weeks and must conserve fuel and provisions. Story use: Pass closure and emergency shelter. The fort belongs to the Domain's defensive and civil system; it does not grant Rovan's officials jurisdiction or place the Black Banner under the imperial command. Each complex requires repair, water, fuel, stores and a reliable commandant.",
+    "title": "Fortress — Ashen Stair Fort | Garamov Domain",
+    "description": "Ashen Stair Fort: fortification role, features, vulnerability and story use.",
+    "type": "Fortress",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Fortress — Widow's Notch Sealfort | Garamov Domain",
+      "Widow's Notch Sealfort",
+      "Fort of Widow's Notch Sealfort",
+      "closed frontier route",
+      "Garamov Domain",
+      "House Garamov"
+    ],
+    "value": "WIDOW'S NOTCH SEALFORT — FORTIFICATION REGISTER. Role: closed frontier route. This small, heavily controlled stronghold guards the condemned track. Its records show closure orders, seal changes and authorised inspection visits. Limitation: Its isolated position makes maintenance costly; an abandoned-looking route still remains unlawful to use. Story use: Sealed approaches and survey disputes. The fort belongs to the Domain's defensive and civil system; it does not grant Rovan's officials jurisdiction or place the Black Banner under the imperial command. Each complex requires repair, water, fuel, stores and a reliable commandant.",
+    "title": "Fortress — Widow's Notch Sealfort | Garamov Domain",
+    "description": "Widow's Notch Sealfort: fortification role, features, vulnerability and story use.",
+    "type": "Fortress",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Fortress — Rimewatch Fort | Garamov Domain",
+      "Rimewatch Fort",
+      "Fort of Rimewatch Fort",
+      "northern observation and emergency shelter",
+      "Garamov Domain",
+      "House Garamov"
+    ],
+    "value": "RIMEWATCH FORT — FORTIFICATION REGISTER. Role: northern observation and emergency shelter. The northern fort houses observers, signal equipment, a small reserve of fuel and emergency shelter for patrols caught by weather. Limitation: It cannot monitor every glacier or guarantee detection of every climber. Story use: Weather warnings and patrol reports. The fort belongs to the Domain's defensive and civil system; it does not grant Rovan's officials jurisdiction or place the Black Banner under the imperial command. Each complex requires repair, water, fuel, stores and a reliable commandant.",
+    "title": "Fortress — Rimewatch Fort | Garamov Domain",
+    "description": "Rimewatch Fort: fortification role, features, vulnerability and story use.",
+    "type": "Fortress",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Crownwatch Tower | Garamov Frontier",
+      "Crownwatch Tower",
+      "Garamov watch station Crownwatch Tower",
+      "Crown of Night",
+      "permanent signal tower",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "CROWNWATCH TOWER — FRONTIER WATCH REGISTER. Sector: Crown of Night. Classification: permanent signal tower; one of eleven permanent signal towers. It is the principal staffed signal point at the northern ridge junction; its lantern shutter and horn codes warn of storms and movement along the high route. Operational limit: A blizzard can hide signals from the next tower. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Crownwatch Tower | Garamov Frontier",
+    "description": "Crownwatch Tower: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Crowfather Signal Tower | Garamov Frontier",
+      "Crowfather Signal Tower",
+      "Garamov watch station Crowfather Signal Tower",
+      "Crown of Night",
+      "permanent signal tower",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "CROWFATHER SIGNAL TOWER — FRONTIER WATCH REGISTER. Sector: Crown of Night. Classification: permanent signal tower; one of eleven permanent signal towers. Built near Crowfather Needle's lower saddle, it records weather shifts and sends reports to the survey office rather than pretending to see through cloud. Operational limit: Its approach is vulnerable to icefall. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Crowfather Signal Tower | Garamov Frontier",
+    "description": "Crowfather Signal Tower: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Rimeglass Beacon | Garamov Frontier",
+      "Rimeglass Beacon",
+      "Garamov watch station Rimeglass Beacon",
+      "Crown of Night",
+      "permanent signal tower",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "RIMEGLASS BEACON — FRONTIER WATCH REGISTER. Sector: Crown of Night. Classification: permanent signal tower; one of eleven permanent signal towers. A stone beacon and covered fuel room serve the northern glacier edge; messages are duplicated on slate when wet paper would fail. Operational limit: Stored fuel must be kept dry. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Rimeglass Beacon | Garamov Frontier",
+    "description": "Rimeglass Beacon: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Frostwall Crown Tower | Garamov Frontier",
+      "Frostwall Crown Tower",
+      "Garamov watch station Frostwall Crown Tower",
+      "Frostwall",
+      "permanent signal tower",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "FROSTWALL CROWN TOWER — FRONTIER WATCH REGISTER. Sector: Frostwall. Classification: permanent signal tower; one of eleven permanent signal towers. This tower overlooks a long escarpment and the few saddles where a patrol can cross without technical climbing. Operational limit: Its visibility is excellent in clear weather and nearly useless in whiteout. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Frostwall Crown Tower | Garamov Frontier",
+    "description": "Frostwall Crown Tower: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Frostgate High Beacon | Garamov Frontier",
+      "Frostgate High Beacon",
+      "Garamov watch station Frostgate High Beacon",
+      "Frostgate Watershed",
+      "permanent signal tower",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "FROSTGATE HIGH BEACON — FRONTIER WATCH REGISTER. Sector: Frostgate Watershed. Classification: permanent signal tower; one of eleven permanent signal towers. The beacon sits above the principal pass and relays gate status to the interior road stations. Operational limit: A signal does not itself authorise entry. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Frostgate High Beacon | Garamov Frontier",
+    "description": "Frostgate High Beacon: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Frostgate Outer Signal | Garamov Frontier",
+      "Frostgate Outer Signal",
+      "Garamov watch station Frostgate Outer Signal",
+      "Frostgate Watershed",
+      "permanent signal tower",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "FROSTGATE OUTER SIGNAL — FRONTIER WATCH REGISTER. Sector: Frostgate Watershed. Classification: permanent signal tower; one of eleven permanent signal towers. The outer signal controls messages from the border yard to the citadel and warns if a convoy arrives outside its permitted window. Operational limit: False alarms can freeze trade and require a written report. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Frostgate Outer Signal | Garamov Frontier",
+    "description": "Frostgate Outer Signal: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Blackfang Signal Tower | Garamov Frontier",
+      "Blackfang Signal Tower",
+      "Garamov watch station Blackfang Signal Tower",
+      "Blackfang Ridge",
+      "permanent signal tower",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "BLACKFANG SIGNAL TOWER — FRONTIER WATCH REGISTER. Sector: Blackfang Ridge. Classification: permanent signal tower; one of eleven permanent signal towers. A ridge station watches wind-scoured southern approaches and keeps a record of snow depth at its marker post. Operational limit: High winds damage its roof and signal frame. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Blackfang Signal Tower | Garamov Frontier",
+    "description": "Blackfang Signal Tower: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Wolf's Teeth Tower | Garamov Frontier",
+      "Wolf's Teeth Tower",
+      "Garamov watch station Wolf's Teeth Tower",
+      "Wolf's Teeth",
+      "permanent signal tower",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "WOLF'S TEETH TOWER — FRONTIER WATCH REGISTER. Sector: Wolf's Teeth. Classification: permanent signal tower; one of eleven permanent signal towers. The tower observes broken ridgelines and forested gorges where unmarked paths can appear after rockfall or snowfall. Operational limit: It is not a continuous barrier; foot patrols remain necessary. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Wolf's Teeth Tower | Garamov Frontier",
+    "description": "Wolf's Teeth Tower: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Widow's Wall Tower | Garamov Frontier",
+      "Widow's Wall Tower",
+      "Garamov watch station Widow's Wall Tower",
+      "Widow's Wall",
+      "permanent signal tower",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "WIDOW'S WALL TOWER — FRONTIER WATCH REGISTER. Sector: Widow's Wall. Classification: permanent signal tower; one of eleven permanent signal towers. Its report covers western cliffs, old survey cairns and the approaches leading toward Crowglass uplands. Operational limit: Rockfall may cut the tower's own path. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Widow's Wall Tower | Garamov Frontier",
+    "description": "Widow's Wall Tower: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Graveglass Lookout Tower | Garamov Frontier",
+      "Graveglass Lookout Tower",
+      "Garamov watch station Graveglass Lookout Tower",
+      "Graveglass Wall",
+      "permanent signal tower",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "GRAVEGLASS LOOKOUT TOWER — FRONTIER WATCH REGISTER. Sector: Graveglass Wall. Classification: permanent signal tower; one of eleven permanent signal towers. The lookout faces black cliffs and frozen ravines; observers log falling ice, movement and safe approach conditions. Operational limit: Ice and fog can conceal a path for hours. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Graveglass Lookout Tower | Garamov Frontier",
+    "description": "Graveglass Lookout Tower: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — East Sable Signal Tower | Garamov Frontier",
+      "East Sable Signal Tower",
+      "Garamov watch station East Sable Signal Tower",
+      "Frostwall / Graveglass boundary",
+      "permanent signal tower",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "EAST SABLE SIGNAL TOWER — FRONTIER WATCH REGISTER. Sector: Frostwall / Graveglass boundary. Classification: permanent signal tower; one of eleven permanent signal towers. A junction station forwards messages between the eastern ridge and the Frostgate command, preventing one sector from becoming informationally isolated. Operational limit: If a relay fails, messages must be carried by hand. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — East Sable Signal Tower | Garamov Frontier",
+    "description": "East Sable Signal Tower: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Snowblind Post | Garamov Frontier",
+      "Snowblind Post",
+      "Garamov watch station Snowblind Post",
+      "Crown of Night",
+      "seasonal observation post",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "SNOWBLIND POST — FRONTIER WATCH REGISTER. Sector: Crown of Night. Classification: seasonal observation post; one of twenty seasonal observation posts or shelters. A low stone shelter used during the safer months to observe a glacier tongue and mark new crevasses on the patrol chart. Operational limit: It is abandoned before the worst storms. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Snowblind Post | Garamov Frontier",
+    "description": "Snowblind Post: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Three Cairns Shelter | Garamov Frontier",
+      "Three Cairns Shelter",
+      "Garamov watch station Three Cairns Shelter",
+      "Crown of Night",
+      "seasonal observation shelter",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "THREE CAIRNS SHELTER — FRONTIER WATCH REGISTER. Sector: Crown of Night. Classification: seasonal observation shelter; one of twenty seasonal observation posts or shelters. The shelter stands beside three old cairns, a reliable local reference for patrols when the ridge is visible. Operational limit: It is not one of the 121 principal survey pillars. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Three Cairns Shelter | Garamov Frontier",
+    "description": "Three Cairns Shelter: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Pale Antler Watch | Garamov Frontier",
+      "Pale Antler Watch",
+      "Garamov watch station Pale Antler Watch",
+      "Crown of Night",
+      "seasonal observation post",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "PALE ANTLER WATCH — FRONTIER WATCH REGISTER. Sector: Crown of Night. Classification: seasonal observation post; one of twenty seasonal observation posts or shelters. A small watch position above a herd path records animal movement and unusual tracks near the upper settlement limit. Operational limit: Snow may erase the evidence before a relief patrol arrives. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Pale Antler Watch | Garamov Frontier",
+    "description": "Pale Antler Watch: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Ashglass Lean-to | Garamov Frontier",
+      "Ashglass Lean-to",
+      "Garamov watch station Ashglass Lean-to",
+      "Graveglass Wall",
+      "seasonal observation shelter",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "ASHGLASS LEAN-TO — FRONTIER WATCH REGISTER. Sector: Graveglass Wall. Classification: seasonal observation shelter; one of twenty seasonal observation posts or shelters. A roofed stone lean-to gives survey crews a place to wait out short storms while checking a cliff route. Operational limit: Loose scree makes the approach hazardous. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Ashglass Lean-to | Garamov Frontier",
+    "description": "Ashglass Lean-to: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — The Split Boulder | Garamov Frontier",
+      "The Split Boulder",
+      "Garamov watch station The Split Boulder",
+      "Graveglass Wall",
+      "seasonal observation post",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "THE SPLIT BOULDER — FRONTIER WATCH REGISTER. Sector: Graveglass Wall. Classification: seasonal observation post; one of twenty seasonal observation posts or shelters. Patrols use the split landmark to compare route reports and watch the mouth of a narrow ravine. Operational limit: The landmark is distinctive but not a fortified gate. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — The Split Boulder | Garamov Frontier",
+    "description": "The Split Boulder: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — White Needle Post | Garamov Frontier",
+      "White Needle Post",
+      "Garamov watch station White Needle Post",
+      "Frostwall",
+      "seasonal observation post",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "WHITE NEEDLE POST — FRONTIER WATCH REGISTER. Sector: Frostwall. Classification: seasonal observation post; one of twenty seasonal observation posts or shelters. This post observes a narrow saddle and records when the path becomes unsafe for pack animals. Operational limit: A safe foot route is not necessarily safe for a convoy. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — White Needle Post | Garamov Frontier",
+    "description": "White Needle Post: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Icefall Shelter | Garamov Frontier",
+      "Icefall Shelter",
+      "Garamov watch station Icefall Shelter",
+      "Frostwall",
+      "seasonal observation shelter",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "ICEFALL SHELTER — FRONTIER WATCH REGISTER. Sector: Frostwall. Classification: seasonal observation shelter; one of twenty seasonal observation posts or shelters. A small store of dry fuel and blankets protects two or three patrol members during unexpected closures. Operational limit: The shelter must be checked after every major avalanche. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Icefall Shelter | Garamov Frontier",
+    "description": "Icefall Shelter: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Grey Wolf Station | Garamov Frontier",
+      "Grey Wolf Station",
+      "Garamov watch station Grey Wolf Station",
+      "Frostwall",
+      "seasonal observation post",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "GREY WOLF STATION — FRONTIER WATCH REGISTER. Sector: Frostwall. Classification: seasonal observation post; one of twenty seasonal observation posts or shelters. A staffed seasonal station monitors a route used by guides and herders; reports are cross-checked with nearby villages. Operational limit: A guide's report is evidence, not proof by itself. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Grey Wolf Station | Garamov Frontier",
+    "description": "Grey Wolf Station: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Silent Ridge Post | Garamov Frontier",
+      "Silent Ridge Post",
+      "Garamov watch station Silent Ridge Post",
+      "Frostgate Watershed",
+      "seasonal observation post",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "SILENT RIDGE POST — FRONTIER WATCH REGISTER. Sector: Frostgate Watershed. Classification: seasonal observation post; one of twenty seasonal observation posts or shelters. A quiet ridge position observes the pass approach and supplies a duplicate written record when the beacon is obscured. Operational limit: No signal is ever treated as proof that a path is empty. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Silent Ridge Post | Garamov Frontier",
+    "description": "Silent Ridge Post: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Sable Turn Shelter | Garamov Frontier",
+      "Sable Turn Shelter",
+      "Garamov watch station Sable Turn Shelter",
+      "Frostgate Watershed",
+      "seasonal observation shelter",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "SABLE TURN SHELTER — FRONTIER WATCH REGISTER. Sector: Frostgate Watershed. Classification: seasonal observation shelter; one of twenty seasonal observation posts or shelters. This shelter protects road crews at a sharp bend and stores a small emergency reserve of fuel and fodder. Operational limit: A blocked bend can prevent pack animals turning safely. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Sable Turn Shelter | Garamov Frontier",
+    "description": "Sable Turn Shelter: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Widow's Shelf Post | Garamov Frontier",
+      "Widow's Shelf Post",
+      "Garamov watch station Widow's Shelf Post",
+      "Frostwall / Widow's Wall boundary",
+      "seasonal observation post",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "WIDOW'S SHELF POST — FRONTIER WATCH REGISTER. Sector: Frostwall / Widow's Wall boundary. Classification: seasonal observation post; one of twenty seasonal observation posts or shelters. A narrow ledge post checks the surveyed ridge course and notes new rockfall near a subsidiary cairn. Operational limit: Its old footpath is unsafe after thaw. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Widow's Shelf Post | Garamov Frontier",
+    "description": "Widow's Shelf Post: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Cold Echo Shelter | Garamov Frontier",
+      "Cold Echo Shelter",
+      "Garamov watch station Cold Echo Shelter",
+      "Blackfang Ridge",
+      "seasonal observation shelter",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "COLD ECHO SHELTER — FRONTIER WATCH REGISTER. Sector: Blackfang Ridge. Classification: seasonal observation shelter; one of twenty seasonal observation posts or shelters. A sheltered hollow lets messengers wait for weather to improve before crossing an exposed ridge. Operational limit: A horn echo can be misleading in strong wind. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Cold Echo Shelter | Garamov Frontier",
+    "description": "Cold Echo Shelter: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Last Lantern Post | Garamov Frontier",
+      "Last Lantern Post",
+      "Garamov watch station Last Lantern Post",
+      "Blackfang Ridge",
+      "seasonal observation post",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "LAST LANTERN POST — FRONTIER WATCH REGISTER. Sector: Blackfang Ridge. Classification: seasonal observation post; one of twenty seasonal observation posts or shelters. A marked lantern stand indicates the final regular signal before a less-serviced section of the southern frontier. Operational limit: Fuel rationing may reduce night signals. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Last Lantern Post | Garamov Frontier",
+    "description": "Last Lantern Post: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Black Rill Station | Garamov Frontier",
+      "Black Rill Station",
+      "Garamov watch station Black Rill Station",
+      "Blackfang Ridge",
+      "seasonal observation post",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "BLACK RILL STATION — FRONTIER WATCH REGISTER. Sector: Blackfang Ridge. Classification: seasonal observation post; one of twenty seasonal observation posts or shelters. The post watches a narrow watercourse that can freeze solid and erase tracks by the following morning. Operational limit: Spring runoff can destroy the footbridge. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Black Rill Station | Garamov Frontier",
+    "description": "Black Rill Station: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Crow's Rest Shelter | Garamov Frontier",
+      "Crow's Rest Shelter",
+      "Garamov watch station Crow's Rest Shelter",
+      "Wolf's Teeth",
+      "seasonal observation shelter",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "CROW'S REST SHELTER — FRONTIER WATCH REGISTER. Sector: Wolf's Teeth. Classification: seasonal observation shelter; one of twenty seasonal observation posts or shelters. Its dry roof and stone bench are used by patrols and licensed guides crossing between forest and ridge. Operational limit: It has no garrison capable of holding against a force. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Crow's Rest Shelter | Garamov Frontier",
+    "description": "Crow's Rest Shelter: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Broken Spur Post | Garamov Frontier",
+      "Broken Spur Post",
+      "Garamov watch station Broken Spur Post",
+      "Wolf's Teeth",
+      "seasonal observation post",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "BROKEN SPUR POST — FRONTIER WATCH REGISTER. Sector: Wolf's Teeth. Classification: seasonal observation post; one of twenty seasonal observation posts or shelters. A broken rock spur marks a change in the ridge and the boundary-sector survey description. Operational limit: Storm damage can obscure the identifying mark. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Broken Spur Post | Garamov Frontier",
+    "description": "Broken Spur Post: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — High Shepherd's Shelter | Garamov Frontier",
+      "High Shepherd's Shelter",
+      "Garamov watch station High Shepherd's Shelter",
+      "Wolf's Teeth / Frostgate Reach",
+      "seasonal observation shelter",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "HIGH SHEPHERD'S SHELTER — FRONTIER WATCH REGISTER. Sector: Wolf's Teeth / Frostgate Reach. Classification: seasonal observation shelter; one of twenty seasonal observation posts or shelters. A seasonal refuge supports shepherds and wardens moving flocks down from the upper pastures. Operational limit: A rescue may be more urgent than a border inspection. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — High Shepherd's Shelter | Garamov Frontier",
+    "description": "High Shepherd's Shelter: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Stone Throat Post | Garamov Frontier",
+      "Stone Throat Post",
+      "Garamov watch station Stone Throat Post",
+      "Widow's Wall",
+      "seasonal observation post",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "STONE THROAT POST — FRONTIER WATCH REGISTER. Sector: Widow's Wall. Classification: seasonal observation post; one of twenty seasonal observation posts or shelters. A narrow gorge observation point logs traffic and rock movement on the old western approach. Operational limit: The gorge amplifies noise but does not reliably identify its source. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Stone Throat Post | Garamov Frontier",
+    "description": "Stone Throat Post: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — Nine-Chain Shelter | Garamov Frontier",
+      "Nine-Chain Shelter",
+      "Garamov watch station Nine-Chain Shelter",
+      "Widow's Wall",
+      "seasonal observation shelter",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "NINE-CHAIN SHELTER — FRONTIER WATCH REGISTER. Sector: Widow's Wall. Classification: seasonal observation shelter; one of twenty seasonal observation posts or shelters. A roofed waystation stores chain, rope, wedges and basic repair gear for boundary and road crews. Operational limit: Supply ledgers prevent its stores becoming an untracked private cache. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — Nine-Chain Shelter | Garamov Frontier",
+    "description": "Nine-Chain Shelter: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Watch Station — North Face Station | Garamov Frontier",
+      "North Face Station",
+      "Garamov watch station North Face Station",
+      "Crown of Night",
+      "seasonal observation post",
+      "Domain Wardens",
+      "Garamov frontier"
+    ],
+    "value": "NORTH FACE STATION — FRONTIER WATCH REGISTER. Sector: Crown of Night. Classification: seasonal observation post; one of twenty seasonal observation posts or shelters. The northernmost seasonal post records snow line, wind and glacier changes for the annual survey review. Operational limit: It closes early when exposure threatens the crew. This station supports the Domain Wardens' reports, weather warnings and boundary observation; it is not an independent castle and does not replace the Black Banner. Exact visibility varies with storm, fog and season.",
+    "title": "Watch Station — North Face Station | Garamov Frontier",
+    "description": "North Face Station: individually named border watch point, sector, duty and limitation.",
+    "type": "Border watch station",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Peak — Night's Crown | Blackfrost Mountains",
+      "Night's Crown",
+      "Night's Crown 5460 m",
+      "Garamov peak Night's Crown",
+      "Blackfrost Sovereignty",
+      "Garamov Domain"
+    ],
+    "value": "NIGHT'S CROWN — PEAK REGISTER. Elevation: 5,460 m. Role: the highest summit and principal northern landmark. Its glacial shoulders dominate the upper skyline; survey bearings use its visible summit when weather permits. Hazard: The summit zone is uninhabited and exposed to crevasses, wind and whiteout. Classification: High summit; permanent settlement absent. The summit is a geographic reference and a source of local danger, not a supernatural power. The highest routes are not permanent roads; snow, visibility, local guides and season determine whether approach is possible.",
+    "title": "Peak — Night's Crown | Blackfrost Mountains",
+    "description": "Night's Crown: elevation, terrain role, survey use and hazards.",
+    "type": "Mountain peak",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Peak — The Black Tooth | Blackfrost Mountains",
+      "The Black Tooth",
+      "The Black Tooth 5310 m",
+      "Garamov peak The Black Tooth",
+      "Blackfrost Sovereignty",
+      "Garamov Domain"
+    ],
+    "value": "THE BLACK TOOTH — PEAK REGISTER. Elevation: 5,310 m. Role: a jagged tooth-shaped peak above the northern saddles. Dark rock ribs pierce the snow; local guides use the silhouette to identify the correct ridge from the interior valleys. Hazard: Corniced snow and falling ice make the ridgeline dangerous. Classification: High summit; technical ascent. The summit is a geographic reference and a source of local danger, not a supernatural power. The highest routes are not permanent roads; snow, visibility, local guides and season determine whether approach is possible.",
+    "title": "Peak — The Black Tooth | Blackfrost Mountains",
+    "description": "The Black Tooth: elevation, terrain role, survey use and hazards.",
+    "type": "Mountain peak",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Peak — Widow's Fang | Blackfrost Mountains",
+      "Widow's Fang",
+      "Widow's Fang 5180 m",
+      "Garamov peak Widow's Fang",
+      "Blackfrost Sovereignty",
+      "Garamov Domain"
+    ],
+    "value": "WIDOW'S FANG — PEAK REGISTER. Elevation: 5,180 m. Role: a sheer peak facing the western storms. Its black western face marks the approach to Widow's Wall and can be seen from selected Crowglass clearings. Hazard: Wind shear, loose stone and sudden fog make route-finding difficult. Classification: Western landmark. The summit is a geographic reference and a source of local danger, not a supernatural power. The highest routes are not permanent roads; snow, visibility, local guides and season determine whether approach is possible.",
+    "title": "Peak — Widow's Fang | Blackfrost Mountains",
+    "description": "Widow's Fang: elevation, terrain role, survey use and hazards.",
+    "type": "Mountain peak",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Peak — Graveglass | Blackfrost Mountains",
+      "Graveglass",
+      "Graveglass 5020 m",
+      "Garamov peak Graveglass",
+      "Blackfrost Sovereignty",
+      "Garamov Domain"
+    ],
+    "value": "GRAVEGLASS — PEAK REGISTER. Elevation: 5,020 m. Role: the dark eastern cliff massif. The summit's broken rock and hanging ice define the Graveglass Wall sector and the ravines below it. Hazard: Rockfall can change a path without changing the legal boundary. Classification: Eastern landmark. The summit is a geographic reference and a source of local danger, not a supernatural power. The highest routes are not permanent roads; snow, visibility, local guides and season determine whether approach is possible.",
+    "title": "Peak — Graveglass | Blackfrost Mountains",
+    "description": "Graveglass: elevation, terrain role, survey use and hazards.",
+    "type": "Mountain peak",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Peak — Wolf's Sentinel | Blackfrost Mountains",
+      "Wolf's Sentinel",
+      "Wolf's Sentinel 4880 m",
+      "Garamov peak Wolf's Sentinel",
+      "Blackfrost Sovereignty",
+      "Garamov Domain"
+    ],
+    "value": "WOLF'S SENTINEL — PEAK REGISTER. Elevation: 4,880 m. Role: a high point overlooking western approach routes. Patrol reports use the summit as a reference for the Wolf's Teeth ridges and the paths into forested gorges. Hazard: It cannot reveal everything concealed by forest or cloud. Classification: Western observation landmark. The summit is a geographic reference and a source of local danger, not a supernatural power. The highest routes are not permanent roads; snow, visibility, local guides and season determine whether approach is possible.",
+    "title": "Peak — Wolf's Sentinel | Blackfrost Mountains",
+    "description": "Wolf's Sentinel: elevation, terrain role, survey use and hazards.",
+    "type": "Mountain peak",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Peak — Crowfather Needle | Blackfrost Mountains",
+      "Crowfather Needle",
+      "Crowfather Needle 4760 m",
+      "Garamov peak Crowfather Needle",
+      "Blackfrost Sovereignty",
+      "Garamov Domain"
+    ],
+    "value": "CROWFATHER NEEDLE — PEAK REGISTER. Elevation: 4,760 m. Role: a narrow spire on the northern frontier. The needle appears in survey bearings and local weather lore; the closest permanent signal point is Crowfather Signal Tower below it. Hazard: The exposed spire is a landmark, not a usable road or a fort. Classification: Survey reference peak. The summit is a geographic reference and a source of local danger, not a supernatural power. The highest routes are not permanent roads; snow, visibility, local guides and season determine whether approach is possible.",
+    "title": "Peak — Crowfather Needle | Blackfrost Mountains",
+    "description": "Crowfather Needle: elevation, terrain role, survey use and hazards.",
+    "type": "Mountain peak",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Peak — Sable Crown | Blackfrost Mountains",
+      "Sable Crown",
+      "Sable Crown 4690 m",
+      "Garamov peak Sable Crown",
+      "Blackfrost Sovereignty",
+      "Garamov Domain"
+    ],
+    "value": "SABLE CROWN — PEAK REGISTER. Elevation: 4,690 m. Role: a broken ridge dividing two sheltered valleys. Its uneven crest separates routes that can be open in one valley and blocked in the next. Hazard: A ridge crossing may be difficult even when nearby low ground is clear. Classification: Interior ridge landmark. The summit is a geographic reference and a source of local danger, not a supernatural power. The highest routes are not permanent roads; snow, visibility, local guides and season determine whether approach is possible.",
+    "title": "Peak — Sable Crown | Blackfrost Mountains",
+    "description": "Sable Crown: elevation, terrain role, survey use and hazards.",
+    "type": "Mountain peak",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Peak — The Hanging King | Blackfrost Mountains",
+      "The Hanging King",
+      "The Hanging King 4540 m",
+      "Garamov peak The Hanging King",
+      "Blackfrost Sovereignty",
+      "Garamov Domain"
+    ],
+    "value": "THE HANGING KING — PEAK REGISTER. Elevation: 4,540 m. Role: a sheer summit above the sealed eastern approaches. Its overhanging-looking rock profile is visible from the eastern slopes and helps explain why Widow's Notch remains a poor route. Hazard: The name is descriptive, not evidence of a supernatural presence. Classification: Eastern landmark. The summit is a geographic reference and a source of local danger, not a supernatural power. The highest routes are not permanent roads; snow, visibility, local guides and season determine whether approach is possible.",
+    "title": "Peak — The Hanging King | Blackfrost Mountains",
+    "description": "The Hanging King: elevation, terrain role, survey use and hazards.",
+    "type": "Mountain peak",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Boundary Sector — Crown of Night | Great Garamov Survey",
+      "Crown of Night",
+      "Boundary sector Crown of Night",
+      "126.4 km boundary",
+      "Great Garamov Survey",
+      "Garamov frontier"
+    ],
+    "value": "CROWN OF NIGHT — SURVEYED BOUNDARY SECTOR. Orientation: North. Recorded length: 126.4 km. Terrain: northern arc of glaciers, knife-edge summits and sheer ice cliffs. Legal tracing: Its legal course follows the named ridge and watershed divide rather than a wall; principal landmarks include Night's Crown and Crowfather Needle. Inspection risk: There is no ordinary public crossing; weather shelters and observation posts do not grant passage. The sector is one part of the Domain's 565.0 km surveyed perimeter. Survey pillars and subsidiary cairns mark reference points; they do not create a continuous physical wall. The authenticated register and district sheets govern when weather or erosion changes the visible terrain.",
+    "title": "Boundary Sector — Crown of Night | Great Garamov Survey",
+    "description": "Crown of Night: boundary length, terrain, markers, crossing status and inspection risk.",
+    "type": "Boundary sector",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Boundary Sector — Graveglass Wall | Great Garamov Survey",
+      "Graveglass Wall",
+      "Boundary sector Graveglass Wall",
+      "81.6 km boundary",
+      "Great Garamov Survey",
+      "Garamov frontier"
+    ],
+    "value": "GRAVEGLASS WALL — SURVEYED BOUNDARY SECTOR. Orientation: North-east. Recorded length: 81.6 km. Terrain: north-eastern black cliffs, frozen ravines and unstable scree. Legal tracing: The sector description joins the cliff crest to named ravine heads; survey crews use durable cairns where exposed rock permits. Inspection risk: Icefall and rock movement make physical markers harder to inspect after severe storms. The sector is one part of the Domain's 565.0 km surveyed perimeter. Survey pillars and subsidiary cairns mark reference points; they do not create a continuous physical wall. The authenticated register and district sheets govern when weather or erosion changes the visible terrain.",
+    "title": "Boundary Sector — Graveglass Wall | Great Garamov Survey",
+    "description": "Graveglass Wall: boundary length, terrain, markers, crossing status and inspection risk.",
+    "type": "Boundary sector",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Boundary Sector — Frostwall | Great Garamov Survey",
+      "Frostwall",
+      "Boundary sector Frostwall",
+      "105.2 km boundary",
+      "Great Garamov Survey",
+      "Garamov frontier"
+    ],
+    "value": "FROSTWALL — SURVEYED BOUNDARY SECTOR. Orientation: East. Recorded length: 105.2 km. Terrain: eastern escarpments and narrow saddles. Legal tracing: This long sector contains several high ridges where pack movement is difficult; all usable routes have individual crossing status. Inspection risk: A footpath on the slope is not a lawful entry route. The sector is one part of the Domain's 565.0 km surveyed perimeter. Survey pillars and subsidiary cairns mark reference points; they do not create a continuous physical wall. The authenticated register and district sheets govern when weather or erosion changes the visible terrain.",
+    "title": "Boundary Sector — Frostwall | Great Garamov Survey",
+    "description": "Frostwall: boundary length, terrain, markers, crossing status and inspection risk.",
+    "type": "Boundary sector",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Boundary Sector — Frostgate Watershed | Great Garamov Survey",
+      "Frostgate Watershed",
+      "Boundary sector Frostgate Watershed",
+      "62.8 km boundary",
+      "Great Garamov Survey",
+      "Garamov frontier"
+    ],
+    "value": "FROSTGATE WATERSHED — SURVEYED BOUNDARY SECTOR. Orientation: South-east. Recorded length: 62.8 km. Terrain: the principal controlled pass and its watershed ridges. Legal tracing: The sector includes Frostgate Pass and the approaches controlled by the Citadel; it is the most administratively active frontier section. Inspection risk: Permissions, entry registers and road closure orders are checked here. The sector is one part of the Domain's 565.0 km surveyed perimeter. Survey pillars and subsidiary cairns mark reference points; they do not create a continuous physical wall. The authenticated register and district sheets govern when weather or erosion changes the visible terrain.",
+    "title": "Boundary Sector — Frostgate Watershed | Great Garamov Survey",
+    "description": "Frostgate Watershed: boundary length, terrain, markers, crossing status and inspection risk.",
+    "type": "Boundary sector",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Boundary Sector — Blackfang Ridge | Great Garamov Survey",
+      "Blackfang Ridge",
+      "Boundary sector Blackfang Ridge",
+      "74.3 km boundary",
+      "Great Garamov Survey",
+      "Garamov frontier"
+    ],
+    "value": "BLACKFANG RIDGE — SURVEYED BOUNDARY SECTOR. Orientation: South. Recorded length: 74.3 km. Terrain: wind-scoured southern peaks and exposed approach routes. Legal tracing: The ridge separates the lower southern approaches from the hard interior country and is marked by signal points and winter reference stakes. Inspection risk: High winds can make observation stations unstaffable for a period. The sector is one part of the Domain's 565.0 km surveyed perimeter. Survey pillars and subsidiary cairns mark reference points; they do not create a continuous physical wall. The authenticated register and district sheets govern when weather or erosion changes the visible terrain.",
+    "title": "Boundary Sector — Blackfang Ridge | Great Garamov Survey",
+    "description": "Blackfang Ridge: boundary length, terrain, markers, crossing status and inspection risk.",
+    "type": "Boundary sector",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Boundary Sector — Wolf's Teeth | Great Garamov Survey",
+      "Wolf's Teeth",
+      "Boundary sector Wolf's Teeth",
+      "53.6 km boundary",
+      "Great Garamov Survey",
+      "Garamov frontier"
+    ],
+    "value": "WOLF'S TEETH — SURVEYED BOUNDARY SECTOR. Orientation: South-west. Recorded length: 53.6 km. Terrain: broken ridges, forested gorges and steep footpaths. Legal tracing: The sector follows irregular rock spurs and gorge heads; local guides assist surveyors but do not replace the written register. Inspection risk: Unmapped side paths and rockfall make patrol coverage imperfect. The sector is one part of the Domain's 565.0 km surveyed perimeter. Survey pillars and subsidiary cairns mark reference points; they do not create a continuous physical wall. The authenticated register and district sheets govern when weather or erosion changes the visible terrain.",
+    "title": "Boundary Sector — Wolf's Teeth | Great Garamov Survey",
+    "description": "Wolf's Teeth: boundary length, terrain, markers, crossing status and inspection risk.",
+    "type": "Boundary sector",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Boundary Sector — Widow's Wall | Great Garamov Survey",
+      "Widow's Wall",
+      "Boundary sector Widow's Wall",
+      "61.1 km boundary",
+      "Great Garamov Survey",
+      "Garamov frontier"
+    ],
+    "value": "WIDOW'S WALL — SURVEYED BOUNDARY SECTOR. Orientation: West. Recorded length: 61.1 km. Terrain: near-vertical western cliffs and Crowglass uplands. Legal tracing: The sector closes the loop across western cliffs; Widow's Fang and the Crowglass uplands provide major references. Inspection risk: The old Widow's Notch track remains sealed and does not become legal merely because it is mapped. The sector is one part of the Domain's 565.0 km surveyed perimeter. Survey pillars and subsidiary cairns mark reference points; they do not create a continuous physical wall. The authenticated register and district sheets govern when weather or erosion changes the visible terrain.",
+    "title": "Boundary Sector — Widow's Wall | Great Garamov Survey",
+    "description": "Widow's Wall: boundary length, terrain, markers, crossing status and inspection risk.",
+    "type": "Boundary sector",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "District — Blackthorn Vale | Garamov Domain",
+      "Blackthorn Vale",
+      "Blackthorn Vale district",
+      "Garamov Domain",
+      "village register"
+    ],
+    "value": "BLACKTHORN VALE — DISTRICT DOSSIER. Geography: The inhabited central valley around the House lands, the seat-town's farms and the lower approaches to Blackthorne Keep. Settlements and livelihood: Thornwell, Vargan's Hollow, Coldmere and Bellwether feed the local food chain. Herding, grain, milling and messenger relay bind households to the seat. Governing concern: Stores and pasture rights are politically sensitive; a poor harvest is a governance failure, not only a natural event. The district is administered under House Garamov's law, with local charters and customary holdings. It contributes to roads, food or watch duties under recorded obligations; the duties are not a blank licence for arbitrary confiscation. Seasonal isolation and local priorities shape how the district interacts with Blackthorne Keep.",
+    "title": "District — Blackthorn Vale | Garamov Domain",
+    "description": "Blackthorn Vale: district geography, settlements, economy and governance.",
+    "type": "Administrative district",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "District — Ironvein Valley | Garamov Domain",
+      "Ironvein Valley",
+      "Ironvein Valley district",
+      "Garamov Domain",
+      "village register"
+    ],
+    "value": "IRONVEIN VALLEY — DISTRICT DOSSIER. Geography: The industrial district of mines, ore roads, workshops and charcoal sites below the higher rock faces. Settlements and livelihood: Ironvein, Orestead, Emberfall, Redstone and Hammer's End form the labour and transport chain from raw ore to usable tools. Governing concern: A mine may be productive while the district still fails if fuel, safe workings or cart roads collapse. The district is administered under House Garamov's law, with local charters and customary holdings. It contributes to roads, food or watch duties under recorded obligations; the duties are not a blank licence for arbitrary confiscation. Seasonal isolation and local priorities shape how the district interacts with Blackthorne Keep.",
+    "title": "District — Ironvein Valley | Garamov Domain",
+    "description": "Ironvein Valley: district geography, settlements, economy and governance.",
+    "type": "Administrative district",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "District — Grimwater Basin | Garamov Domain",
+      "Grimwater Basin",
+      "Grimwater Basin district",
+      "Garamov Domain",
+      "village register"
+    ],
+    "value": "GRIMWATER BASIN — DISTRICT DOSSIER. Geography: A sheltered river basin where farms, mills, timber yards and bridge work share the same water system. Settlements and livelihood: Grimwater, Ravenbrook, Slateford, Wraithfield and Hushwater rely on channels, causeways, hay stores and the western route. Governing concern: Flood, ice jam, damaged sluice or upstream disagreement can affect several settlements at once. The district is administered under House Garamov's law, with local charters and customary holdings. It contributes to roads, food or watch duties under recorded obligations; the duties are not a blank licence for arbitrary confiscation. Seasonal isolation and local priorities shape how the district interacts with Blackthorne Keep.",
+    "title": "District — Grimwater Basin | Garamov Domain",
+    "description": "Grimwater Basin: district geography, settlements, economy and governance.",
+    "type": "Administrative district",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "District — Frostgate Reach | Garamov Domain",
+      "Frostgate Reach",
+      "Frostgate Reach district",
+      "Garamov Domain",
+      "village register"
+    ],
+    "value": "FROSTGATE REACH — DISTRICT DOSSIER. Geography: The southern approach district built around the authorised gate, outer exchange and the routes to high pasture. Settlements and livelihood: Frostgate, Whitebarrow, Gatewatch, Snowmere and High Shepherds combine trade control, agriculture, ice storage and herding. Governing concern: It carries the most visible border traffic but no visitor has automatic access beyond the checkpoint. The district is administered under House Garamov's law, with local charters and customary holdings. It contributes to roads, food or watch duties under recorded obligations; the duties are not a blank licence for arbitrary confiscation. Seasonal isolation and local priorities shape how the district interacts with Blackthorne Keep.",
+    "title": "District — Frostgate Reach | Garamov Domain",
+    "description": "Frostgate Reach: district geography, settlements, economy and governance.",
+    "type": "Administrative district",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "District — Crowglass Forest | Garamov Domain",
+      "Crowglass Forest",
+      "Crowglass Forest district",
+      "Garamov Domain",
+      "village register"
+    ],
+    "value": "CROWGLASS FOREST — DISTRICT DOSSIER. Geography: The western highland district of dark conifers, wooded gorges, marked timber stands and guide paths. Settlements and livelihood: Pinefall, Wolfcross, Ashenstead and Houndsgate Lodge support timber, resin, tracking, pottery and forest duties. Governing concern: Poor forestry exposes slopes; fog and seasonal tracks make distance deceptive. The district is administered under House Garamov's law, with local charters and customary holdings. It contributes to roads, food or watch duties under recorded obligations; the duties are not a blank licence for arbitrary confiscation. Seasonal isolation and local priorities shape how the district interacts with Blackthorne Keep.",
+    "title": "District — Crowglass Forest | Garamov Domain",
+    "description": "Crowglass Forest: district geography, settlements, economy and governance.",
+    "type": "Administrative district",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Frostgate Outer Hall | Garamov Domain",
+      "Frostgate Outer Hall",
+      "outside the surveyed Domain, on the external side of the Frostgate approach",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "FROSTGATE OUTER HALL — INSTITUTION REGISTER. Location: outside the surveyed Domain, on the external side of the Frostgate approach. A neutral-looking but House-supervised diplomatic hall receives envoys and royal parties before any possible entry. Its location is deliberately outside the boundary so a delegation can speak without crossing it. Limitation: Rovan may wait here or meet Eldar here; the Hall is not an imperial outpost inside the Domain. Story use: Diplomatic reception. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Frostgate Outer Hall | Garamov Domain",
+    "description": "Frostgate Outer Hall: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Frostgate Exchange Yard | Garamov Domain",
+      "Frostgate Exchange Yard",
+      "outside the Domain boundary beside the authorised trade approach",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "FROSTGATE EXCHANGE YARD — INSTITUTION REGISTER. Location: outside the Domain boundary beside the authorised trade approach. Merchants bring cargo to measured bays, weigh tables and covered inspection sheds. Domain carriers receive approved goods and move them inward after the transaction. Limitation: An exchange agreement is not a travel pass; the merchants remain outside unless individually authorised. Story use: Controlled external trade. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Frostgate Exchange Yard | Garamov Domain",
+    "description": "Frostgate Exchange Yard: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Great Garamov Survey Office | Garamov Domain",
+      "Great Garamov Survey Office",
+      "Blackthorne Ward, near the civil archive",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "GREAT GARAMOV SURVEY OFFICE — INSTITUTION REGISTER. Location: Blackthorne Ward, near the civil archive. Survey clerks maintain the master atlas, district sheets, sector descriptions, revisions and duplicate field notebooks. Boundary changes require documented authority, not a mapmaker's private edit. Limitation: A missing original or forged seal threatens a dispute with Garam or a local landholder. Story use: Boundary records. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Great Garamov Survey Office | Garamov Domain",
+    "description": "Great Garamov Survey Office: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Hall of Petitions and High Court | Garamov Domain",
+      "Hall of Petitions and High Court",
+      "Blackthorne Ward, below the Keep",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "HALL OF PETITIONS AND HIGH COURT — INSTITUTION REGISTER. Location: Blackthorne Ward, below the Keep. Judges and clerks hear local disputes, property cases, charter obligations and criminal matters under the Domain's law. Petitions can be appealed through the recognised House procedure. Limitation: A ruler's personal preference is not a substitute for a written judgement if Eldar expects durable loyalty. Story use: Civil justice. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Hall of Petitions and High Court | Garamov Domain",
+    "description": "Hall of Petitions and High Court: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Garamov Mint and Weighhouse | Garamov Domain",
+      "Garamov Mint and Weighhouse",
+      "Blackthorne Ward",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "GARAMOV MINT AND WEIGHHOUSE — INSTITUTION REGISTER. Location: Blackthorne Ward. The mint issues the Domain's recognised local coin under House authority; the weighhouse calibrates trade scales for ore, salt, grain and bullion. Limitation: Debased coin or false weights can weaken trust in all local contracts. Story use: Coin and measures. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Garamov Mint and Weighhouse | Garamov Domain",
+    "description": "Garamov Mint and Weighhouse: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Winter Reserve Granaries | Garamov Domain",
+      "Winter Reserve Granaries",
+      "Blackthorne Ward and protected satellite storehouses",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "WINTER RESERVE GRANARIES — INSTITUTION REGISTER. Location: Blackthorne Ward and protected satellite storehouses. The House keeps audited stores of grain, salt, dried food and seed; separate public and House accounts prevent private consumption from silently emptying relief stock. Limitation: Mould, pests, theft and poor roads can waste a reserve that looks ample on paper. Story use: Winter logistics. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Winter Reserve Granaries | Garamov Domain",
+    "description": "Winter Reserve Granaries: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Blackthorn Infirmary and Herb House | Garamov Domain",
+      "Blackthorn Infirmary and Herb House",
+      "Blackthorne Ward",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "BLACKTHORN INFIRMARY AND HERB HOUSE — INSTITUTION REGISTER. Location: Blackthorne Ward. A practical infirmary treats injuries, exposure, childbirth complications and common illness. Herb stocks are labelled by use and season; no miraculous cure is assumed. Limitation: A mass accident at a mine or a long pass closure can overwhelm its capacity. Story use: Medical relief. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Blackthorn Infirmary and Herb House | Garamov Domain",
+    "description": "Blackthorn Infirmary and Herb House: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Black Banner Bastion | Garamov Domain",
+      "Black Banner Bastion",
+      "a protected compound within Blackthorne's defensive precinct",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "BLACK BANNER BASTION — INSTITUTION REGISTER. Location: a protected compound within Blackthorne's defensive precinct. The brotherhood maintains its own armour racks, training yard, signal room and readiness stores. Its command hierarchy runs directly to Eldar and its own charters. Limitation: It is distinct from the Keep's household staff and from Garam's Imperial Army; provisioning still limits sustained operations. Story use: Black Banner command. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Black Banner Bastion | Garamov Domain",
+    "description": "Black Banner Bastion: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Black Stair Reserve Storehouse | Garamov Domain",
+      "Black Stair Reserve Storehouse",
+      "beside the restricted Black Stair Military Road, under Ashen Stair Fort's oversight",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "BLACK STAIR RESERVE STOREHOUSE — INSTITUTION REGISTER. Location: beside the restricted Black Stair Military Road, under Ashen Stair Fort's oversight. Dry timber, fodder, fuel, repair tools and winter provisions are rotated through an inventory before the high route opens. Limitation: A missing inventory may become a real operational crisis when snow blocks resupply. Story use: Pass logistics. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Black Stair Reserve Storehouse | Garamov Domain",
+    "description": "Black Stair Reserve Storehouse: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Grimwater Millworks | Garamov Domain",
+      "Grimwater Millworks",
+      "Grimwater, along the controlled river channels",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "GRIMWATER MILLWORKS — INSTITUTION REGISTER. Location: Grimwater, along the controlled river channels. Several water-driven mills process grain and timber; sluice gates regulate working flow, while a ledger records maintenance and downstream obligations. Limitation: A broken wheel or blocked channel can reduce flour output beyond the town itself. Story use: Mill and water infrastructure. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Grimwater Millworks | Garamov Domain",
+    "description": "Grimwater Millworks: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Greybridge Stone Bridge | Garamov Domain",
+      "Greybridge Stone Bridge",
+      "at Greybridge Crossing",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "GREYBRIDGE STONE BRIDGE — INSTITUTION REGISTER. Location: at Greybridge Crossing. The durable bridge uses dressed stone piers, a timber or stone deck according to the current engineering design, inspection ledgers and repair stock staged on both banks. Limitation: Floodwater, ice and undermined foundations may require closure even when the bastion is unthreatened. Story use: Crossing infrastructure. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Greybridge Stone Bridge | Garamov Domain",
+    "description": "Greybridge Stone Bridge: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Frostgate Gateworks | Garamov Domain",
+      "Frostgate Gateworks",
+      "within Frostgate Citadel",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "FROSTGATE GATEWORKS — INSTITUTION REGISTER. Location: within Frostgate Citadel. The entry complex has outer and inner gates, a covered inspection yard, guard rooms, lockable stores, drainage, messenger boards and a controlled visitor holding area. Limitation: An entry writ must be checked even when a guest is royal; gateworks do not function by rank alone. Story use: Entry procedure. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Frostgate Gateworks | Garamov Domain",
+    "description": "Frostgate Gateworks: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Ironvein Forge Row | Garamov Domain",
+      "Ironvein Forge Row",
+      "Ironvein's principal craft street",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "IRONVEIN FORGE ROW — INSTITUTION REGISTER. Location: Ironvein's principal craft street. Smiths, wheelwrights and metalworkers repair tools, hinges, picks, fittings and selected weapons; charcoal and metal allocations are recorded by workshop. Limitation: No single forge can replace a whole mine or supply chain if fuel and ore are unavailable. Story use: Metalwork and repairs. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Ironvein Forge Row | Garamov Domain",
+    "description": "Ironvein Forge Row: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — Domain Wardens Registry | Garamov Domain",
+      "Domain Wardens Registry",
+      "Frostgate's administrative quarter",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "DOMAIN WARDENS REGISTRY — INSTITUTION REGISTER. Location: Frostgate's administrative quarter. The registry holds entry warrants, crossing logs, patrol assignments, missing-person reports, boundary inspections and written closure orders. Limitation: Records may be incomplete after a storm; discrepancies require investigation rather than automatic accusation. Story use: Frontier administration. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — Domain Wardens Registry | Garamov Domain",
+    "description": "Domain Wardens Registry: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": [
+      "Institution — The Great Survey Archive at Blackthorne Keep | Garamov Domain",
+      "The Great Survey Archive at Blackthorne Keep",
+      "within the Keep's protected archive",
+      "House Garamov",
+      "Garamov Domain"
+    ],
+    "value": "THE GREAT SURVEY ARCHIVE AT BLACKTHORNE KEEP — INSTITUTION REGISTER. Location: within the Keep's protected archive. The master atlas and authenticated boundary register are kept under seals, with access logged and copies checked against district sheets. Limitation: A damaged seal or contradictory copy can create a high-stakes constitutional dispute. Story use: Protected legal archive. Its duties belong to the Domain's civil system; an office or building does not grant outside officials a right of entry, nor does it transfer the Black Banner to Rovan's command.",
+    "title": "Institution — The Great Survey Archive at Blackthorne Keep | Garamov Domain",
+    "description": "The Great Survey Archive at Blackthorne Keep: location, function, procedure and vulnerability.",
+    "type": "Institution and infrastructure",
+    "useForCharacterCreation": false
   }
 ]
