@@ -78,10 +78,15 @@ requireCard(263, ["18,240 km²", "565.0 km", "31,600", "121 pillars P-001–P-12
 if (cards[67].value.toLowerCase().includes("warding anchors")) fail("Seven Seals quiz contradicts grounded historical canon.");
 if (cards.some((card) => card.value.includes("ADDITIONAL PROFILE DETAIL:"))) fail("Redundant legacy profile labels must be resolved into useful summaries or removed.");
 for (const n of [264, 265, 266, 267, 268]) {
-  if (/\\bthe\\s+the\\b/i.test(cards[n - 1].value)) fail(`Settlement Story Card ${n} still contains a doubled article.`);
+  if (/\bthe\s+the\b/i.test(cards[n - 1].value)) fail(`Settlement Story Card ${n} still contains a doubled article.`);
 }
 for (const n of [1, 145, 263]) {
   if (!cards[n - 1].keys.includes("Great Garamov Survey")) fail(`Core Domain card ${n} lacks a Great Garamov Survey retrieval key.`);
+}
+for (const card of cards) {
+  const auditText = [card.title, card.description, card.value, ...(Array.isArray(card.keys) ? card.keys : [])].join(" ");
+  const doubledWord = auditText.match(/\b(the|a|an|is|was|in|of|to|and|not)\s+\1\b/i);
+  if (doubledWord) fail(`Doubled word in Story Card "${card.title}": ${doubledWord[0]}.`);
 }
 
 requireCard(234, ["Emperor or Empress of All Crowns", "Four of the Seven Electors"]);
