@@ -401,7 +401,7 @@ The following sites now have distinct Story Cards and schematic map references. 
 
 ## Individual AI Dungeon Story Card register — Garamov Domain
 
-**AI Dungeon runtime rule:** the Story Card JSON is the source of truth. A line in the atlas is a navigation aid, not a substitute for an individual card. Every named asset below has a separate, visible, searchable Story Card with its own retrieval keys, and the HTML archive opens each entry directly. These 140 individual records occupy **SC-264 through SC-403**; the full project contains **403 Story Cards**.
+**AI Dungeon runtime rule:** the Story Card JSON is the source of truth. A line in the atlas is a navigation aid, not a substitute for an individual card. Every named asset below has a separate, visible, searchable Story Card with its own retrieval keys, and the HTML archive opens each entry directly. The 140 individual location-and-asset cards occupy **SC-264 through SC-403**. The survey supplement adds 121 principal-pillar cards, seven sector ledgers whose trigger keys cover all 387 subsidiary cairns, fourteen individual 1:50,000 sheet cards, and three authenticated-copy cards in **SC-404–SC-548**. The full project now contains **548 Story Cards**, including **285 Domain and survey records**.
 
 Use the links below to open a specific dossier in the interactive archive. The local map remains a cartographic overview rather than a surveyed coordinate grid for every building; the legal boundary is defined by the sector descriptions and authenticated register.
 
@@ -622,4 +622,209 @@ Use the links below to open a specific dossier in the interactive archive. The l
 - All named roads and crossings have individual cards, but a mapped route does not grant lawful entry. The Compact requires Eldar's express permission for outsiders, including King Rovan III and Garam's Imperial Army.
 - The 121 principal survey pillars and 387 subsidiary cairns remain a **counted survey network**, not 508 separately named forts. The seven sector records and the survey-office/archives cards govern their use. A new named pillar can be added as its own Story Card if it becomes plot-relevant.
 - Sovereign jurisdiction does not mean Eldar privately owns every home, field, tenant lease or communal pasture. Local holdings and charter rights remain part of the Domain's law.
+
+## Great Garamov Survey — individual markers and authenticated sheets
+
+The survey apparatus is now represented in AI Dungeon, not merely mentioned in the overview card. **Each of the 121 principal pillars has a separate Story Card.** The 387 subsidiary cairns use seven sector-ledger cards; every ID in each ledger's range is included as an individual retrieval key, because these cairns serve as subordinate boundary references rather than independent locations or fortresses. All fourteen district sheets and all three authenticated copies have dedicated Story Cards.
+
+### Principal pillars — Crown of Night (27)
+
+| Marker | Story Card | Recorded position | Field anchor |
+|---|---:|---|---|
+| P-001 | [SC-404](./black_warrant_fandom_ultimate.html#card-404) | 4.5 km in sector · 4.5 km cumulative | North Ice Spur |
+| P-002 | [SC-405](./black_warrant_fandom_ultimate.html#card-405) | 9.0 km in sector · 9.0 km cumulative | Shale Needle |
+| P-003 | [SC-406](./black_warrant_fandom_ultimate.html#card-406) | 13.5 km in sector · 13.5 km cumulative | Blue Crevasse Rim |
+| P-004 | [SC-407](./black_warrant_fandom_ultimate.html#card-407) | 18.1 km in sector · 18.1 km cumulative | Crowfather Shoulder |
+| P-005 | [SC-408](./black_warrant_fandom_ultimate.html#card-408) | 22.6 km in sector · 22.6 km cumulative | Frost Needle Saddle |
+| P-006 | [SC-409](./black_warrant_fandom_ultimate.html#card-409) | 27.1 km in sector · 27.1 km cumulative | Old Glacier Cut |
+| P-007 | [SC-410](./black_warrant_fandom_ultimate.html#card-410) | 31.6 km in sector · 31.6 km cumulative | Wind-Bent Cairn |
+| P-008 | [SC-411](./black_warrant_fandom_ultimate.html#card-411) | 36.1 km in sector · 36.1 km cumulative | White Edge Ledge |
+| P-009 | [SC-412](./black_warrant_fandom_ultimate.html#card-412) | 40.6 km in sector · 40.6 km cumulative | Northward Fang |
+| P-010 | [SC-413](./black_warrant_fandom_ultimate.html#card-413) | 45.1 km in sector · 45.1 km cumulative | Hidden Cornice |
+| P-011 | [SC-414](./black_warrant_fandom_ultimate.html#card-414) | 49.7 km in sector · 49.7 km cumulative | Spiral Ice Shelf |
+| P-012 | [SC-415](./black_warrant_fandom_ultimate.html#card-415) | 54.2 km in sector · 54.2 km cumulative | Three-Needle Saddle |
+| P-013 | [SC-416](./black_warrant_fandom_ultimate.html#card-416) | 58.7 km in sector · 58.7 km cumulative | Snow Lantern Knoll |
+| P-014 | [SC-417](./black_warrant_fandom_ultimate.html#card-417) | 63.2 km in sector · 63.2 km cumulative | Broken Glacier Lip |
+| P-015 | [SC-418](./black_warrant_fandom_ultimate.html#card-418) | 67.7 km in sector · 67.7 km cumulative | Pale Step |
+| P-016 | [SC-419](./black_warrant_fandom_ultimate.html#card-419) | 72.2 km in sector · 72.2 km cumulative | Warden's Shelf |
+| P-017 | [SC-420](./black_warrant_fandom_ultimate.html#card-420) | 76.7 km in sector · 76.7 km cumulative | Night Glass Ridge |
+| P-018 | [SC-421](./black_warrant_fandom_ultimate.html#card-421) | 81.3 km in sector · 81.3 km cumulative | Cold Crown Spur |
+| P-019 | [SC-422](./black_warrant_fandom_ultimate.html#card-422) | 85.8 km in sector · 85.8 km cumulative | Split Ice Head |
+| P-020 | [SC-423](./black_warrant_fandom_ultimate.html#card-423) | 90.3 km in sector · 90.3 km cumulative | Crow Track Ridge |
+| P-021 | [SC-424](./black_warrant_fandom_ultimate.html#card-424) | 94.8 km in sector · 94.8 km cumulative | Avalanche Crown |
+| P-022 | [SC-425](./black_warrant_fandom_ultimate.html#card-425) | 99.3 km in sector · 99.3 km cumulative | White Tomb Shelf |
+| P-023 | [SC-426](./black_warrant_fandom_ultimate.html#card-426) | 103.8 km in sector · 103.8 km cumulative | Lower Needle |
+| P-024 | [SC-427](./black_warrant_fandom_ultimate.html#card-427) | 108.3 km in sector · 108.3 km cumulative | Black Ice Gully Head |
+| P-025 | [SC-428](./black_warrant_fandom_ultimate.html#card-428) | 112.9 km in sector · 112.9 km cumulative | North Basin Rim |
+| P-026 | [SC-429](./black_warrant_fandom_ultimate.html#card-429) | 117.4 km in sector · 117.4 km cumulative | Last Glacier Tooth |
+| P-027 | [SC-430](./black_warrant_fandom_ultimate.html#card-430) | 121.9 km in sector · 121.9 km cumulative | Crown's Eastern Spur |
+
+### Principal pillars — Graveglass Wall (18)
+
+| Marker | Story Card | Recorded position | Field anchor |
+|---|---:|---|---|
+| P-028 | [SC-431](./black_warrant_fandom_ultimate.html#card-431) | 4.3 km in sector · 130.7 km cumulative | First Glass Cliff |
+| P-029 | [SC-432](./black_warrant_fandom_ultimate.html#card-432) | 8.6 km in sector · 135.0 km cumulative | Raven Crack |
+| P-030 | [SC-433](./black_warrant_fandom_ultimate.html#card-433) | 12.9 km in sector · 139.3 km cumulative | Black Throat Turn |
+| P-031 | [SC-434](./black_warrant_fandom_ultimate.html#card-434) | 17.2 km in sector · 143.6 km cumulative | Hanging Ice Shelf |
+| P-032 | [SC-435](./black_warrant_fandom_ultimate.html#card-435) | 21.5 km in sector · 147.9 km cumulative | Crowstone Notch |
+| P-033 | [SC-436](./black_warrant_fandom_ultimate.html#card-436) | 25.8 km in sector · 152.2 km cumulative | Scree Lantern |
+| P-034 | [SC-437](./black_warrant_fandom_ultimate.html#card-437) | 30.1 km in sector · 156.5 km cumulative | Widow's Shadow Cut |
+| P-035 | [SC-438](./black_warrant_fandom_ultimate.html#card-438) | 34.4 km in sector · 160.8 km cumulative | The Shattered Ledge |
+| P-036 | [SC-439](./black_warrant_fandom_ultimate.html#card-439) | 38.7 km in sector · 165.1 km cumulative | Deepglass Ravine Head |
+| P-037 | [SC-440](./black_warrant_fandom_ultimate.html#card-440) | 42.9 km in sector · 169.3 km cumulative | East Raven Shoulder |
+| P-038 | [SC-441](./black_warrant_fandom_ultimate.html#card-441) | 47.2 km in sector · 173.6 km cumulative | Ice Veil Spur |
+| P-039 | [SC-442](./black_warrant_fandom_ultimate.html#card-442) | 51.5 km in sector · 177.9 km cumulative | Slate Knife Bend |
+| P-040 | [SC-443](./black_warrant_fandom_ultimate.html#card-443) | 55.8 km in sector · 182.2 km cumulative | Hollow Echo Crest |
+| P-041 | [SC-444](./black_warrant_fandom_ultimate.html#card-444) | 60.1 km in sector · 186.5 km cumulative | Broken Fang Notch |
+| P-042 | [SC-445](./black_warrant_fandom_ultimate.html#card-445) | 64.4 km in sector · 190.8 km cumulative | The Narrow Shelf |
+| P-043 | [SC-446](./black_warrant_fandom_ultimate.html#card-446) | 68.7 km in sector · 195.1 km cumulative | Old Frostfall Edge |
+| P-044 | [SC-447](./black_warrant_fandom_ultimate.html#card-447) | 73.0 km in sector · 199.4 km cumulative | The Dark Gate Spur |
+| P-045 | [SC-448](./black_warrant_fandom_ultimate.html#card-448) | 77.3 km in sector · 203.7 km cumulative | Last Glass Tooth |
+
+### Principal pillars — Frostwall (22)
+
+| Marker | Story Card | Recorded position | Field anchor |
+|---|---:|---|---|
+| P-046 | [SC-449](./black_warrant_fandom_ultimate.html#card-449) | 4.6 km in sector · 212.6 km cumulative | High Slate Brow |
+| P-047 | [SC-450](./black_warrant_fandom_ultimate.html#card-450) | 9.1 km in sector · 217.1 km cumulative | Seven-Rib Escarpment |
+| P-048 | [SC-451](./black_warrant_fandom_ultimate.html#card-451) | 13.7 km in sector · 221.7 km cumulative | White Saddle Bend |
+| P-049 | [SC-452](./black_warrant_fandom_ultimate.html#card-452) | 18.3 km in sector · 226.3 km cumulative | Wolf-Shadow Ledge |
+| P-050 | [SC-453](./black_warrant_fandom_ultimate.html#card-453) | 22.9 km in sector · 230.9 km cumulative | East Water Divide |
+| P-051 | [SC-454](./black_warrant_fandom_ultimate.html#card-454) | 27.4 km in sector · 235.4 km cumulative | Split Granite Knoll |
+| P-052 | [SC-455](./black_warrant_fandom_ultimate.html#card-455) | 32.0 km in sector · 240.0 km cumulative | Raven's Drop |
+| P-053 | [SC-456](./black_warrant_fandom_ultimate.html#card-456) | 36.6 km in sector · 244.6 km cumulative | Longwall Shoulder |
+| P-054 | [SC-457](./black_warrant_fandom_ultimate.html#card-457) | 41.2 km in sector · 249.2 km cumulative | The Pale Switchback |
+| P-055 | [SC-458](./black_warrant_fandom_ultimate.html#card-458) | 45.7 km in sector · 253.7 km cumulative | Cold Ladder Ridge |
+| P-056 | [SC-459](./black_warrant_fandom_ultimate.html#card-459) | 50.3 km in sector · 258.3 km cumulative | Three Stream Head |
+| P-057 | [SC-460](./black_warrant_fandom_ultimate.html#card-460) | 54.9 km in sector · 262.9 km cumulative | Black Fir Notch |
+| P-058 | [SC-461](./black_warrant_fandom_ultimate.html#card-461) | 59.5 km in sector · 267.5 km cumulative | Narrow King's Saddle |
+| P-059 | [SC-462](./black_warrant_fandom_ultimate.html#card-462) | 64.0 km in sector · 272.0 km cumulative | Frostline Turn |
+| P-060 | [SC-463](./black_warrant_fandom_ultimate.html#card-463) | 68.6 km in sector · 276.6 km cumulative | Shiver Rock |
+| P-061 | [SC-464](./black_warrant_fandom_ultimate.html#card-464) | 73.2 km in sector · 281.2 km cumulative | Eastward Tooth |
+| P-062 | [SC-465](./black_warrant_fandom_ultimate.html#card-465) | 77.8 km in sector · 285.8 km cumulative | The Hanging Shelf |
+| P-063 | [SC-466](./black_warrant_fandom_ultimate.html#card-466) | 82.3 km in sector · 290.3 km cumulative | Blue Chute Head |
+| P-064 | [SC-467](./black_warrant_fandom_ultimate.html#card-467) | 86.9 km in sector · 294.9 km cumulative | The Last Open Saddle |
+| P-065 | [SC-468](./black_warrant_fandom_ultimate.html#card-468) | 91.5 km in sector · 299.5 km cumulative | Stone Vane Point |
+| P-066 | [SC-469](./black_warrant_fandom_ultimate.html#card-469) | 96.1 km in sector · 304.1 km cumulative | Long Echo Crest |
+| P-067 | [SC-470](./black_warrant_fandom_ultimate.html#card-470) | 100.6 km in sector · 308.6 km cumulative | Frostwall's Southern Bend |
+
+### Principal pillars — Frostgate Watershed (13)
+
+| Marker | Story Card | Recorded position | Field anchor |
+|---|---:|---|---|
+| P-068 | [SC-471](./black_warrant_fandom_ultimate.html#card-471) | 4.5 km in sector · 317.7 km cumulative | First Watershed Stone |
+| P-069 | [SC-472](./black_warrant_fandom_ultimate.html#card-472) | 9.0 km in sector · 322.2 km cumulative | Outer Pass Shoulder |
+| P-070 | [SC-473](./black_warrant_fandom_ultimate.html#card-473) | 13.5 km in sector · 326.7 km cumulative | Snow Ledger Knoll |
+| P-071 | [SC-474](./black_warrant_fandom_ultimate.html#card-474) | 17.9 km in sector · 331.1 km cumulative | Gateward Ridge |
+| P-072 | [SC-475](./black_warrant_fandom_ultimate.html#card-475) | 22.4 km in sector · 335.6 km cumulative | Coldwater Divide |
+| P-073 | [SC-476](./black_warrant_fandom_ultimate.html#card-476) | 26.9 km in sector · 340.1 km cumulative | Frostgate Upper Saddle |
+| P-074 | [SC-477](./black_warrant_fandom_ultimate.html#card-477) | 31.4 km in sector · 344.6 km cumulative | Citadel Sightline |
+| P-075 | [SC-478](./black_warrant_fandom_ultimate.html#card-478) | 35.9 km in sector · 349.1 km cumulative | Rimegate Bend |
+| P-076 | [SC-479](./black_warrant_fandom_ultimate.html#card-479) | 40.4 km in sector · 353.6 km cumulative | Packhorse Shelf |
+| P-077 | [SC-480](./black_warrant_fandom_ultimate.html#card-480) | 44.9 km in sector · 358.1 km cumulative | South Watershed Mark |
+| P-078 | [SC-481](./black_warrant_fandom_ultimate.html#card-481) | 49.3 km in sector · 362.5 km cumulative | Three-Rill Junction |
+| P-079 | [SC-482](./black_warrant_fandom_ultimate.html#card-482) | 53.8 km in sector · 367.0 km cumulative | Gatewind Spur |
+| P-080 | [SC-483](./black_warrant_fandom_ultimate.html#card-483) | 58.3 km in sector · 371.5 km cumulative | Last Pass Stone |
+
+### Principal pillars — Blackfang Ridge (16)
+
+| Marker | Story Card | Recorded position | Field anchor |
+|---|---:|---|---|
+| P-081 | [SC-484](./black_warrant_fandom_ultimate.html#card-484) | 4.4 km in sector · 380.4 km cumulative | Blackfang Crown |
+| P-082 | [SC-485](./black_warrant_fandom_ultimate.html#card-485) | 8.7 km in sector · 384.7 km cumulative | South Wind Shoulder |
+| P-083 | [SC-486](./black_warrant_fandom_ultimate.html#card-486) | 13.1 km in sector · 389.1 km cumulative | Redstone Brow |
+| P-084 | [SC-487](./black_warrant_fandom_ultimate.html#card-487) | 17.5 km in sector · 393.5 km cumulative | Windcut Notch |
+| P-085 | [SC-488](./black_warrant_fandom_ultimate.html#card-488) | 21.9 km in sector · 397.9 km cumulative | The Leaning Fang |
+| P-086 | [SC-489](./black_warrant_fandom_ultimate.html#card-489) | 26.2 km in sector · 402.2 km cumulative | Grey Banner Spur |
+| P-087 | [SC-490](./black_warrant_fandom_ultimate.html#card-490) | 30.6 km in sector · 406.6 km cumulative | Dry Snow Knoll |
+| P-088 | [SC-491](./black_warrant_fandom_ultimate.html#card-491) | 35.0 km in sector · 411.0 km cumulative | Long Knife Crest |
+| P-089 | [SC-492](./black_warrant_fandom_ultimate.html#card-492) | 39.3 km in sector · 415.3 km cumulative | Broken Sledge Ridge |
+| P-090 | [SC-493](./black_warrant_fandom_ultimate.html#card-493) | 43.7 km in sector · 419.7 km cumulative | Southern Horn |
+| P-091 | [SC-494](./black_warrant_fandom_ultimate.html#card-494) | 48.1 km in sector · 424.1 km cumulative | Black Ice Slant |
+| P-092 | [SC-495](./black_warrant_fandom_ultimate.html#card-495) | 52.4 km in sector · 428.4 km cumulative | Stormwall Point |
+| P-093 | [SC-496](./black_warrant_fandom_ultimate.html#card-496) | 56.8 km in sector · 432.8 km cumulative | Saltwind Saddle |
+| P-094 | [SC-497](./black_warrant_fandom_ultimate.html#card-497) | 61.2 km in sector · 437.2 km cumulative | Last High Ridge |
+| P-095 | [SC-498](./black_warrant_fandom_ultimate.html#card-498) | 65.6 km in sector · 441.6 km cumulative | The Low Fang |
+| P-096 | [SC-499](./black_warrant_fandom_ultimate.html#card-499) | 69.9 km in sector · 445.9 km cumulative | Blackfang East Gate |
+
+### Principal pillars — Wolf's Teeth (11)
+
+| Marker | Story Card | Recorded position | Field anchor |
+|---|---:|---|---|
+| P-097 | [SC-500](./black_warrant_fandom_ultimate.html#card-500) | 4.5 km in sector · 454.8 km cumulative | First Wolf Tooth |
+| P-098 | [SC-501](./black_warrant_fandom_ultimate.html#card-501) | 8.9 km in sector · 459.2 km cumulative | Pine Gorge Lip |
+| P-099 | [SC-502](./black_warrant_fandom_ultimate.html#card-502) | 13.4 km in sector · 463.7 km cumulative | Broken Jaw Spur |
+| P-100 | [SC-503](./black_warrant_fandom_ultimate.html#card-503) | 17.9 km in sector · 468.2 km cumulative | Three-Wolf Saddle |
+| P-101 | [SC-504](./black_warrant_fandom_ultimate.html#card-504) | 22.3 km in sector · 472.6 km cumulative | Mosscut Ravine Head |
+| P-102 | [SC-505](./black_warrant_fandom_ultimate.html#card-505) | 26.8 km in sector · 477.1 km cumulative | Lantern Fang |
+| P-103 | [SC-506](./black_warrant_fandom_ultimate.html#card-506) | 31.3 km in sector · 481.6 km cumulative | Narrow Howl Notch |
+| P-104 | [SC-507](./black_warrant_fandom_ultimate.html#card-507) | 35.7 km in sector · 486.0 km cumulative | Grey Track Ridge |
+| P-105 | [SC-508](./black_warrant_fandom_ultimate.html#card-508) | 40.2 km in sector · 490.5 km cumulative | Forest Edge Tooth |
+| P-106 | [SC-509](./black_warrant_fandom_ultimate.html#card-509) | 44.7 km in sector · 495.0 km cumulative | Split Jaw Stone |
+| P-107 | [SC-510](./black_warrant_fandom_ultimate.html#card-510) | 49.1 km in sector · 499.4 km cumulative | Wolf's Last Tooth |
+
+### Principal pillars — Widow's Wall (14)
+
+| Marker | Story Card | Recorded position | Field anchor |
+|---|---:|---|---|
+| P-108 | [SC-511](./black_warrant_fandom_ultimate.html#card-511) | 4.1 km in sector · 508.0 km cumulative | Widow's First Ledge |
+| P-109 | [SC-512](./black_warrant_fandom_ultimate.html#card-512) | 8.1 km in sector · 512.0 km cumulative | Ashen Cliff Brow |
+| P-110 | [SC-513](./black_warrant_fandom_ultimate.html#card-513) | 12.2 km in sector · 516.1 km cumulative | Crowglass Rim |
+| P-111 | [SC-514](./black_warrant_fandom_ultimate.html#card-514) | 16.3 km in sector · 520.2 km cumulative | Old Widow's Shelf |
+| P-112 | [SC-515](./black_warrant_fandom_ultimate.html#card-515) | 20.4 km in sector · 524.3 km cumulative | Western Watch Bend |
+| P-113 | [SC-516](./black_warrant_fandom_ultimate.html#card-516) | 24.4 km in sector · 528.3 km cumulative | Black Pine Crest |
+| P-114 | [SC-517](./black_warrant_fandom_ultimate.html#card-517) | 28.5 km in sector · 532.4 km cumulative | The Silent Face |
+| P-115 | [SC-518](./black_warrant_fandom_ultimate.html#card-518) | 32.6 km in sector · 536.5 km cumulative | Fallen Crown Spur |
+| P-116 | [SC-519](./black_warrant_fandom_ultimate.html#card-519) | 36.7 km in sector · 540.6 km cumulative | Stone Widow Notch |
+| P-117 | [SC-520](./black_warrant_fandom_ultimate.html#card-520) | 40.7 km in sector · 544.6 km cumulative | Cold Veil Ledge |
+| P-118 | [SC-521](./black_warrant_fandom_ultimate.html#card-521) | 44.8 km in sector · 548.7 km cumulative | Last Western Spur |
+| P-119 | [SC-522](./black_warrant_fandom_ultimate.html#card-522) | 48.9 km in sector · 552.8 km cumulative | Hidden Track Head |
+| P-120 | [SC-523](./black_warrant_fandom_ultimate.html#card-523) | 53.0 km in sector · 556.9 km cumulative | The Broken Widow |
+| P-121 | [SC-524](./black_warrant_fandom_ultimate.html#card-524) | 57.0 km in sector · 560.9 km cumulative | Return to the North Datum |
+
+### Subsidiary cairn ledgers — all 387 IDs
+
+| Sector | Indexed ID range | Count | Story Card |
+|---|---|---:|---:|
+| Crown of Night | CN-001–CN-086 | 86 | [SC-525](./black_warrant_fandom_ultimate.html#card-525) |
+| Graveglass Wall | GW-001–GW-058 | 58 | [SC-526](./black_warrant_fandom_ultimate.html#card-526) |
+| Frostwall | FW-001–FW-077 | 77 | [SC-527](./black_warrant_fandom_ultimate.html#card-527) |
+| Frostgate Watershed | FG-001–FG-042 | 42 | [SC-528](./black_warrant_fandom_ultimate.html#card-528) |
+| Blackfang Ridge | BF-001–BF-051 | 51 | [SC-529](./black_warrant_fandom_ultimate.html#card-529) |
+| Wolf's Teeth | WT-001–WT-036 | 36 | [SC-530](./black_warrant_fandom_ultimate.html#card-530) |
+| Widow's Wall | WW-001–WW-037 | 37 | [SC-531](./black_warrant_fandom_ultimate.html#card-531) |
+
+Each cairn ID (for example `CN-001`, `FG-042` or `WW-037`) is listed as a trigger key on its sector's ledger. Its record states the field role, mapped sheet, inspection risks, and the rule that a damaged marker does not independently alter the legal boundary.
+
+### Fourteen individual 1:50,000 survey sheets
+
+| Sheet | Coverage | Story Card |
+|---|---|---:|
+| G-01 | G-01: coverage, scale, named features and special survey cautions. | [SC-532](./black_warrant_fandom_ultimate.html#card-532) |
+| G-02 | G-02: coverage, scale, named features and special survey cautions. | [SC-533](./black_warrant_fandom_ultimate.html#card-533) |
+| G-03 | G-03: coverage, scale, named features and special survey cautions. | [SC-534](./black_warrant_fandom_ultimate.html#card-534) |
+| G-04 | G-04: coverage, scale, named features and special survey cautions. | [SC-535](./black_warrant_fandom_ultimate.html#card-535) |
+| G-05 | G-05: coverage, scale, named features and special survey cautions. | [SC-536](./black_warrant_fandom_ultimate.html#card-536) |
+| G-06 | G-06: coverage, scale, named features and special survey cautions. | [SC-537](./black_warrant_fandom_ultimate.html#card-537) |
+| G-07 | G-07: coverage, scale, named features and special survey cautions. | [SC-538](./black_warrant_fandom_ultimate.html#card-538) |
+| G-08 | G-08: coverage, scale, named features and special survey cautions. | [SC-539](./black_warrant_fandom_ultimate.html#card-539) |
+| G-09 | G-09: coverage, scale, named features and special survey cautions. | [SC-540](./black_warrant_fandom_ultimate.html#card-540) |
+| G-10 | G-10: coverage, scale, named features and special survey cautions. | [SC-541](./black_warrant_fandom_ultimate.html#card-541) |
+| G-11 | G-11: coverage, scale, named features and special survey cautions. | [SC-542](./black_warrant_fandom_ultimate.html#card-542) |
+| G-12 | G-12: coverage, scale, named features and special survey cautions. | [SC-543](./black_warrant_fandom_ultimate.html#card-543) |
+| G-13 | G-13: coverage, scale, named features and special survey cautions. | [SC-544](./black_warrant_fandom_ultimate.html#card-544) |
+| G-14 | G-14: coverage, scale, named features and special survey cautions. | [SC-545](./black_warrant_fandom_ultimate.html#card-545) |
+
+### Three authenticated copies of the boundary register
+
+| Custody | Purpose | Story Card |
+|---|---|---:|
+| House Garamov Master Register | House Garamov Master Register: custody, role, legal weight and security risk. | [SC-546](./black_warrant_fandom_ultimate.html#card-546) |
+| Domain Legal Archive Copy | Domain Legal Archive Copy: custody, role, legal weight and security risk. | [SC-547](./black_warrant_fandom_ultimate.html#card-547) |
+| Royal Archives Copy at Rimegard | Royal Archives Copy at Rimegard: custody, role, legal weight and security risk. | [SC-548](./black_warrant_fandom_ultimate.html#card-548) |
+
+### Survey chainage and map convention
+
+Principal pillars P-001 through P-121 follow the surveyed frontier clockwise from the north-west junction between Widow's Wall and the Crown of Night sector. Each individual card identifies its sector, 1:50,000 sheet, named field anchor, sector chainage and cumulative boundary chainage. These are fictional survey measurements set for this canon. The atlas SVG remains a legible overview; the authenticated register and sheet cards govern the legal boundary description. No map, road, pillar or cairn creates an entry right under the Garamov Compact.
 
