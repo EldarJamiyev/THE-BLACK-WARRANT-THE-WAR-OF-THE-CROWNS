@@ -20,7 +20,7 @@ const archiveExperienceJs = read("archive-experience.js");
 const workflow = read(".github/workflows/validate-world-canon.yml");
 const surveySvg = read("assets/maps/garamov-domain-survey.svg");
 
-if (cards.length !== 263) fail(`Expected 263 Story Cards; found ${cards.length}.`);
+if (cards.length !== 403) fail(`Expected 403 Story Cards; found ${cards.length}.`);
 if (cards.some((card) => !card || typeof card !== "object" || !card.title || !card.value || !card.keys)) {
   fail("One or more Story Cards are missing required title, keys, or value fields.");
 }
@@ -95,19 +95,19 @@ if (!html.includes('data-view="empires"') || !html.includes('id="empires"') || !
 if (!html.includes("`black-warrant-card-index-${CARDS.length}.json`") || !html.includes("`black-warrant-card-index-${CARDS.length}.csv`")) {
   fail("Archive export names must use the live card count.");
 }
-if (!readme.includes("263 Story Cards") || !readme.includes("seven living empires") || !readme.includes("WORLD_ATLAS_SEVEN_EMPIRES.md") || !readme.includes("world-map.js") || !readme.includes("world-map.css")) {
+if (!readme.includes("403 Story Cards") || !readme.includes("seven living empires") || !readme.includes("WORLD_ATLAS_SEVEN_EMPIRES.md") || !readme.includes("world-map.js") || !readme.includes("world-map.css")) {
   fail("README is out of date with the card count or canon guide.");
 }
 const atlasLower = atlas.toLowerCase();
 if (!atlasLower.includes("garam empire — the direwolf") || !atlasLower.includes("valedorn — the lion crown") || !atlasLower.includes("vhalzareth's keep") || !atlasLower.includes("ai roleplay legal rule")) {
   fail("World Atlas is missing a core canon section.");
 }
-if (!index.includes("263 Story Cards") || !index.includes("Sun & Spear") || !index.includes("Lion Crown")) {
+if (!index.includes("403 Story Cards") || !index.includes("Sun & Spear") || !index.includes("Lion Crown")) {
   fail("Root landing page is out of date.");
 }
 
 const extraCards = cards.slice(181);
-if (extraCards.length !== 82) fail(`Expected 82 late Story Cards; found ${extraCards.length}.`);
+if (extraCards.length !== 222) fail(`Expected 222 late Story Cards; found ${extraCards.length}.`);
 for (const card of extraCards) {
   if (!Array.isArray(card.keys) || !card.keys.includes(card.title)) fail(`New Story Card lacks its own retrieval key: ${card.title}`);
   if (card.showInStoryCards !== true) fail(`New Story Card is hidden from the AI Dungeon list: ${card.title}`);
@@ -176,6 +176,190 @@ for (const title of atlasCardTitles) {
   if (!cards.some((c) => c.title === title)) fail(`Missing required atlas Story Card: ${title}`);
   if (!archiveCards.some((c) => c.title === title)) fail(`Required atlas Story Card missing from HTML index: ${title}`);
 }
+const domainEntityCardTitles = [
+  "Town — Blackthorne Ward | Garamov Domain",
+  "Town — Frostgate | Garamov Domain",
+  "Town — Ironvein | Garamov Domain",
+  "Town — Grimwater | Garamov Domain",
+  "Town — Greybridge | Garamov Domain",
+  "Village — Thornwell | Blackthorn Vale",
+  "Village — Vargan's Hollow | Blackthorn Vale",
+  "Village — Coldmere | Blackthorn Vale",
+  "Village — Bellwether | Blackthorn Vale",
+  "Village — Orestead | Ironvein Valley",
+  "Village — Emberfall | Ironvein Valley",
+  "Village — Redstone | Ironvein Valley",
+  "Village — Hammer's End | Ironvein Valley",
+  "Village — Ravenbrook | Grimwater Basin",
+  "Village — Slateford | Grimwater Basin",
+  "Village — Wraithfield | Grimwater Basin",
+  "Village — Whitebarrow | Frostgate Reach",
+  "Village — Gatewatch | Frostgate Reach",
+  "Village — Snowmere | Frostgate Reach",
+  "Village — High Shepherds | Frostgate Reach",
+  "Village — Pinefall | Crowglass Forest",
+  "Village — Wolfcross | Crowglass Forest",
+  "Village — Ashenstead | Crowglass Forest",
+  "Hamlet — Kettlefold | Garamov Domain",
+  "Hamlet — Mossvein | Garamov Domain",
+  "Hamlet — Hearthsward | Garamov Domain",
+  "Hamlet — Longdark | Garamov Domain",
+  "Hamlet — Flintrest | Garamov Domain",
+  "Hamlet — Coldbarrow | Garamov Domain",
+  "Hamlet — Nine Pines | Garamov Domain",
+  "Hamlet — Sablewick | Garamov Domain",
+  "Hamlet — Hushwater | Garamov Domain",
+  "Hamlet — Little Cairn | Garamov Domain",
+  "Hamlet — Fellside | Garamov Domain",
+  "Hamlet — Lantern End | Garamov Domain",
+  "Estate — Blackthorn Demesne | Garamov Domain",
+  "Estate — High Barrow | Garamov Domain",
+  "Estate — Frostmeadow | Garamov Domain",
+  "Estate — Alderbreak | Garamov Domain",
+  "Estate — Redwake Hall | Garamov Domain",
+  "Estate — Stonevein Grange | Garamov Domain",
+  "Estate — Houndsgate Lodge | Garamov Domain",
+  "Mine — Deep Crown Mine | Garamov Domain",
+  "Mine — Redvein Mine | Garamov Domain",
+  "Mine — Crowbone Mine | Garamov Domain",
+  "Mine — Moonless Vault | Garamov Domain",
+  "Mine — Widow's Coin Mine | Garamov Domain",
+  "Mine — Red Copper Mine | Garamov Domain",
+  "Mine — Black Salt Hollow | Garamov Domain",
+  "Mine — Coldflame Drift | Garamov Domain",
+  "Mine — Bitterglass Mine | Garamov Domain",
+  "Quarry — Slate Widow Quarry | Garamov Domain",
+  "Quarry — Graveglass Quarry | Garamov Domain",
+  "Road — Rimegate Road | Garamov Domain",
+  "Road — Iron Road | Garamov Domain",
+  "Road — Grimwater Causeway | Garamov Domain",
+  "Road — Greybridge Road | Garamov Domain",
+  "Road — Crowglass Track | Garamov Domain",
+  "Road — High Shepherd's Way | Garamov Domain",
+  "Road — Black Stair Military Road | Garamov Domain",
+  "Road — Chain of Lanterns Road | Garamov Domain",
+  "Road — Widow's Notch Track | Garamov Domain",
+  "Crossing — Frostgate Pass | Garamov Frontier",
+  "Crossing — Greybridge Crossing | Garamov Frontier",
+  "Crossing — Ashen Stair | Garamov Frontier",
+  "Crossing — Wolf's Saddle | Garamov Frontier",
+  "Crossing — Widow's Notch | Garamov Frontier",
+  "Fortress — Blackthorne Keep | Garamov Domain",
+  "Fortress — Frostgate Citadel | Garamov Domain",
+  "Fortress — Greybridge Bastion | Garamov Domain",
+  "Fortress — Ironvein Redoubt | Garamov Domain",
+  "Fortress — Ashen Stair Fort | Garamov Domain",
+  "Fortress — Widow's Notch Sealfort | Garamov Domain",
+  "Fortress — Rimewatch Fort | Garamov Domain",
+  "Watch Station — Crownwatch Tower | Garamov Frontier",
+  "Watch Station — Crowfather Signal Tower | Garamov Frontier",
+  "Watch Station — Rimeglass Beacon | Garamov Frontier",
+  "Watch Station — Frostwall Crown Tower | Garamov Frontier",
+  "Watch Station — Frostgate High Beacon | Garamov Frontier",
+  "Watch Station — Frostgate Outer Signal | Garamov Frontier",
+  "Watch Station — Blackfang Signal Tower | Garamov Frontier",
+  "Watch Station — Wolf's Teeth Tower | Garamov Frontier",
+  "Watch Station — Widow's Wall Tower | Garamov Frontier",
+  "Watch Station — Graveglass Lookout Tower | Garamov Frontier",
+  "Watch Station — East Sable Signal Tower | Garamov Frontier",
+  "Watch Station — Snowblind Post | Garamov Frontier",
+  "Watch Station — Three Cairns Shelter | Garamov Frontier",
+  "Watch Station — Pale Antler Watch | Garamov Frontier",
+  "Watch Station — Ashglass Lean-to | Garamov Frontier",
+  "Watch Station — The Split Boulder | Garamov Frontier",
+  "Watch Station — White Needle Post | Garamov Frontier",
+  "Watch Station — Icefall Shelter | Garamov Frontier",
+  "Watch Station — Grey Wolf Station | Garamov Frontier",
+  "Watch Station — Silent Ridge Post | Garamov Frontier",
+  "Watch Station — Sable Turn Shelter | Garamov Frontier",
+  "Watch Station — Widow's Shelf Post | Garamov Frontier",
+  "Watch Station — Cold Echo Shelter | Garamov Frontier",
+  "Watch Station — Last Lantern Post | Garamov Frontier",
+  "Watch Station — Black Rill Station | Garamov Frontier",
+  "Watch Station — Crow's Rest Shelter | Garamov Frontier",
+  "Watch Station — Broken Spur Post | Garamov Frontier",
+  "Watch Station — High Shepherd's Shelter | Garamov Frontier",
+  "Watch Station — Stone Throat Post | Garamov Frontier",
+  "Watch Station — Nine-Chain Shelter | Garamov Frontier",
+  "Watch Station — North Face Station | Garamov Frontier",
+  "Peak — Night's Crown | Blackfrost Mountains",
+  "Peak — The Black Tooth | Blackfrost Mountains",
+  "Peak — Widow's Fang | Blackfrost Mountains",
+  "Peak — Graveglass | Blackfrost Mountains",
+  "Peak — Wolf's Sentinel | Blackfrost Mountains",
+  "Peak — Crowfather Needle | Blackfrost Mountains",
+  "Peak — Sable Crown | Blackfrost Mountains",
+  "Peak — The Hanging King | Blackfrost Mountains",
+  "Boundary Sector — Crown of Night | Great Garamov Survey",
+  "Boundary Sector — Graveglass Wall | Great Garamov Survey",
+  "Boundary Sector — Frostwall | Great Garamov Survey",
+  "Boundary Sector — Frostgate Watershed | Great Garamov Survey",
+  "Boundary Sector — Blackfang Ridge | Great Garamov Survey",
+  "Boundary Sector — Wolf's Teeth | Great Garamov Survey",
+  "Boundary Sector — Widow's Wall | Great Garamov Survey",
+  "District — Blackthorn Vale | Garamov Domain",
+  "District — Ironvein Valley | Garamov Domain",
+  "District — Grimwater Basin | Garamov Domain",
+  "District — Frostgate Reach | Garamov Domain",
+  "District — Crowglass Forest | Garamov Domain",
+  "Institution — Frostgate Outer Hall | Garamov Domain",
+  "Institution — Frostgate Exchange Yard | Garamov Domain",
+  "Institution — Great Garamov Survey Office | Garamov Domain",
+  "Institution — Hall of Petitions and High Court | Garamov Domain",
+  "Institution — Garamov Mint and Weighhouse | Garamov Domain",
+  "Institution — Winter Reserve Granaries | Garamov Domain",
+  "Institution — Blackthorn Infirmary and Herb House | Garamov Domain",
+  "Institution — Black Banner Bastion | Garamov Domain",
+  "Institution — Black Stair Reserve Storehouse | Garamov Domain",
+  "Institution — Grimwater Millworks | Garamov Domain",
+  "Institution — Greybridge Stone Bridge | Garamov Domain",
+  "Institution — Frostgate Gateworks | Garamov Domain",
+  "Institution — Ironvein Forge Row | Garamov Domain",
+  "Institution — Domain Wardens Registry | Garamov Domain",
+  "Institution — The Great Survey Archive at Blackthorne Keep | Garamov Domain",
+];
+const domainTypeCounts = {
+  "Urban settlement": 5,
+  "Chartered village": 18,
+  "Hamlet": 12,
+  "Estate": 7,
+  "Mine": 9,
+  "Quarry": 2,
+  "Road or track": 9,
+  "Frontier crossing": 5,
+  "Fortress": 7,
+  "Border watch station": 31,
+  "Mountain peak": 8,
+  "Boundary sector": 7,
+  "Administrative district": 5,
+  "Institution and infrastructure": 15,
+};
+if (domainEntityCardTitles.length !== 140) fail(`Expected 140 individually addressable Domain Story Cards; found ${domainEntityCardTitles.length}.`);
+for (let i = 0; i < domainEntityCardTitles.length; i++) {
+  const n = 264 + i;
+  const title = domainEntityCardTitles[i];
+  const card = cards[n - 1];
+  if (!card || card.title !== title) fail(`Individual Domain card sequence mismatch at SC-${n}: ${card?.title || "missing"} vs ${title}.`);
+  if (!archiveCards.some((entry) => entry.n === n && entry.title === title)) fail(`Domain Story Card SC-${n} is absent from the HTML archive.`);
+  if (!html.includes(`data-open-card="${n}"`)) fail(`Domain Story Card SC-${n} has no direct HTML open action.`);
+  if (!atlas.includes(`#card-${n})`)) fail(`Domain Story Card SC-${n} has no direct atlas link.`);
+}
+const domainCards = cards.slice(263);
+for (const [type, expected] of Object.entries(domainTypeCounts)) {
+  const actual = domainCards.filter((card) => card.type === type).length;
+  if (actual !== expected) fail(`Domain card type ${type}: expected ${expected}, found ${actual}.`);
+}
+if (!html.includes('class="gd-individual-index"') || !html.includes('id="gdCardSearch"') || (html.match(/class="gd-card-row"/g) || []).length !== 140) {
+  fail("The interactive map must expose all 140 individual Domain Story Cards in the searchable register.");
+}
+if (!worldMapCss.includes(".gd-individual-index") || !worldMapCss.includes(".gd-card-index-group") || !worldMapCss.includes(".gd-card-search")) {
+  fail("Responsive styling for the individual Domain Story Card register is missing.");
+}
+if (!atlas.includes("SC-264 through SC-403") || !readme.includes("SC-264–SC-403")) {
+  fail("The atlas and README must identify the individual Domain card range.");
+}
+pass("All 140 Domain entities have direct, searchable Story Card links across the JSON, HTML archive and master atlas.");
+
 const borderRegisterMatch = worldMapJs.match(/const borderPairsBW=(\[[^\n]*\]);/);
 if (!borderRegisterMatch) fail("Map frontier register data is missing.");
 const borderRegister = JSON.parse(borderRegisterMatch[1]);
@@ -258,7 +442,7 @@ pass("Character portraits, dossier artwork, searchable aliases/tags, faction fac
 if (!html.includes('href="./world-map.css"') || !html.includes('src="./world-map.js"')) fail("The Fandom HTML must load its external map stylesheet and script.");
 const quizFactCount = cards.reduce((n, c) => n + ((c.value.match(/QUIZ FACT:/g) || []).length), 0);
 if (quizFactCount < 21) fail(`Expected all 21 quiz explanations embedded in Story Cards; found ${quizFactCount}.`);
-pass("263 Story Cards, all 82 late additions, 21 quiz facts, route/frontier data, and map-to-card references are aligned.");
+pass("403 Story Cards, all 222 late additions, 21 quiz facts, route/frontier data, and map-to-card references are aligned.");
 
 pass("README, World Atlas, index landing page, and exports are synchronized.");
 
