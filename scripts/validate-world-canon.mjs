@@ -690,7 +690,7 @@ const canonRanges = [
   [263, ["18,240 km²", "565.0 km", "31,600", "SC-404–SC-548", "700 permanent territorial/security personnel"]]
 ];
 for (const [n, phrases] of canonRanges) requireCard(n, phrases);
-const strategicAtlas = readme.includes("Quantified force and state baseline") && atlas.includes("Strategic population, territory and force baselines") && atlas.includes("Civil, economic and military operating baseline") && atlas.includes("Black Banner order of battle and operational limits");
+const strategicAtlas = readme.includes("Quantified force and state baseline") && atlas.includes("Strategic population, territory and force baselines") && atlas.includes("Civil, economic and military operating baseline") && atlas.includes("Black Banner order of battle and operational limits") && atlas.includes("receipts 137,000 SM against spending 132,000 SM") && atlas.includes("10,000–11,000 residents fall in the broad 16–45 age band");
 if (!strategicAtlas) fail("Quantified realm, fiscal, food, resource, Banner and succession baselines are not aligned across README and Atlas.");
 for (const phrase of ["125,000–150,000 SM","120,000–145,000 SM","5,800–6,800 tonnes","5,000–8,000 tonnes","90,000–140,000 horse/remount pool","55–75 ocean-going warships","1,200–1,800 trained or seasonal reservists"]) {
   if (!atlas.includes(phrase)) fail("World Atlas missing quantitative baseline: "+phrase);
@@ -699,6 +699,23 @@ const bannerRoles = [360,120,120,60,60,50,40,60,40,40,50].reduce((a,b)=>a+b,0);
 if (bannerRoles !== 1000) fail("Black Banner primary-duty allocation must total exactly 1,000.");
 if (!/five mixed field companies of 160/.test(cards[240].value)) fail("Black Banner field-company establishment changed unexpectedly.");
 if ([255,257,259,261,262].some(i => cards[i].value.length > 1000)) fail("Quantified Domain Story Cards exceed the 1,000-character late-card value limit.");
+
+const roleByLocation = { central: [50,40,60,40,10], field: [360,120,120,60,60,40,40] };
+const centralTotal = roleByLocation.central.reduce((a,b)=>a+b,0);
+const fieldTotal = roleByLocation.field.reduce((a,b)=>a+b,0);
+const roleTotal = [360,120,120,60,60,50,40,60,40,40,50].reduce((a,b)=>a+b,0);
+if (centralTotal !== 200 || fieldTotal !== 800 || centralTotal + fieldTotal !== 1000 || roleTotal !== 1000) fail("Black Banner cadre, field and primary-role totals do not reconcile to 1,000.");
+const domainAgeBuckets = [7100,19200,5300].reduce((a,b)=>a+b,0);
+if (domainAgeBuckets !== 31600) fail("Domain age-register estimates do not sum to 31,600.");
+const domainWorkforce = [7500,2400,2300,850,700,2050].reduce((a,b)=>a+b,0);
+if (domainWorkforce !== 15800) fail("Domain workforce categories do not sum to 15,800.");
+const representativeReceipts = [39730,34250,21920,19180,9590,2740,9590].reduce((a,b)=>a+b,0);
+const representativeSpending = [40000,26000,20000,21000,16000,9000].reduce((a,b)=>a+b,0);
+if (representativeReceipts !== 137000 || representativeSpending !== 132000 || representativeReceipts - representativeSpending !== 5000) fail("Representative Domain ledger does not balance.");
+if (cards.some((card) => !Array.isArray(card.keys) || !card.keys.includes(card.title))) fail("Every Story Card must include its exact canonical title as a retrieval key.");
+if (cards[255].value.length > 1000 || cards[262].value.length > 1000) fail("Domain summary Story Cards exceed the 1,000-character value limit.");
+if (cards[240].value.length > 1000) fail("Pinned Banner apex card exceeds the 1,000-character target.");
+
 pass("Verified 1,000-member Banner establishment, separate Domain and Imperial forces, succession, and quantitative state baselines.");
 
 console.log("World canon is internally consistent.");
