@@ -20,7 +20,7 @@ const archiveExperienceJs = read("archive-experience.js");
 const workflow = read(".github/workflows/validate-world-canon.yml");
 const surveySvg = read("assets/maps/garamov-domain-survey.svg");
 
-if (cards.length !== 403) fail(`Expected 403 Story Cards; found ${cards.length}.`);
+if (cards.length !== 548) fail(`Expected 548 Story Cards; found ${cards.length}.`);
 if (cards.some((card) => !card || typeof card !== "object" || !card.title || !card.value || !card.keys)) {
   fail("One or more Story Cards are missing required title, keys, or value fields.");
 }
@@ -95,19 +95,19 @@ if (!html.includes('data-view="empires"') || !html.includes('id="empires"') || !
 if (!html.includes("`black-warrant-card-index-${CARDS.length}.json`") || !html.includes("`black-warrant-card-index-${CARDS.length}.csv`")) {
   fail("Archive export names must use the live card count.");
 }
-if (!readme.includes("403 Story Cards") || !readme.includes("seven living empires") || !readme.includes("WORLD_ATLAS_SEVEN_EMPIRES.md") || !readme.includes("world-map.js") || !readme.includes("world-map.css")) {
+if (!readme.includes("548 Story Cards") || !readme.includes("seven living empires") || !readme.includes("WORLD_ATLAS_SEVEN_EMPIRES.md") || !readme.includes("world-map.js") || !readme.includes("world-map.css")) {
   fail("README is out of date with the card count or canon guide.");
 }
 const atlasLower = atlas.toLowerCase();
 if (!atlasLower.includes("garam empire — the direwolf") || !atlasLower.includes("valedorn — the lion crown") || !atlasLower.includes("vhalzareth's keep") || !atlasLower.includes("ai roleplay legal rule")) {
   fail("World Atlas is missing a core canon section.");
 }
-if (!index.includes("403 Story Cards") || !index.includes("Sun & Spear") || !index.includes("Lion Crown")) {
+if (!index.includes("548 Story Cards") || !index.includes("Sun & Spear") || !index.includes("Lion Crown")) {
   fail("Root landing page is out of date.");
 }
 
 const extraCards = cards.slice(181);
-if (extraCards.length !== 222) fail(`Expected 222 late Story Cards; found ${extraCards.length}.`);
+if (extraCards.length !== 367) fail(`Expected 367 late Story Cards; found ${extraCards.length}.`)
 for (const card of extraCards) {
   if (!Array.isArray(card.keys) || !card.keys.includes(card.title)) fail(`New Story Card lacks its own retrieval key: ${card.title}`);
   if (card.showInStoryCards !== true) fail(`New Story Card is hidden from the AI Dungeon list: ${card.title}`);
@@ -349,16 +349,191 @@ for (const [type, expected] of Object.entries(domainTypeCounts)) {
   const actual = domainCards.filter((card) => card.type === type).length;
   if (actual !== expected) fail(`Domain card type ${type}: expected ${expected}, found ${actual}.`);
 }
-if (!html.includes('class="gd-individual-index"') || !html.includes('id="gdCardSearch"') || (html.match(/class="gd-card-row"/g) || []).length !== 140) {
-  fail("The interactive map must expose all 140 individual Domain Story Cards in the searchable register.");
+if (!html.includes('class="gd-individual-index"') || !html.includes('id="gdCardSearch"') || (html.match(/class="gd-card-row"/g) || []).length !== 285) {
+  fail("The interactive map must expose all 285 Domain and survey Story Cards in the searchable register.");
 }
 if (!worldMapCss.includes(".gd-individual-index") || !worldMapCss.includes(".gd-card-index-group") || !worldMapCss.includes(".gd-card-search")) {
   fail("Responsive styling for the individual Domain Story Card register is missing.");
 }
-if (!atlas.includes("SC-264 through SC-403") || !readme.includes("SC-264–SC-403")) {
+if (!atlas.includes("SC-264 through SC-403") || !readme.includes("SC-264–SC-548")) {
   fail("The atlas and README must identify the individual Domain card range.");
 }
-pass("All 140 Domain entities have direct, searchable Story Card links across the JSON, HTML archive and master atlas.");
+pass("All 140 named Domain assets have direct, searchable Story Card links across the JSON, HTML archive and master atlas.");
+
+const surveyApparatusCardTitles = [
+  "Survey Pillar P-001 — North Ice Spur | Crown of Night",
+  "Survey Pillar P-002 — Shale Needle | Crown of Night",
+  "Survey Pillar P-003 — Blue Crevasse Rim | Crown of Night",
+  "Survey Pillar P-004 — Crowfather Shoulder | Crown of Night",
+  "Survey Pillar P-005 — Frost Needle Saddle | Crown of Night",
+  "Survey Pillar P-006 — Old Glacier Cut | Crown of Night",
+  "Survey Pillar P-007 — Wind-Bent Cairn | Crown of Night",
+  "Survey Pillar P-008 — White Edge Ledge | Crown of Night",
+  "Survey Pillar P-009 — Northward Fang | Crown of Night",
+  "Survey Pillar P-010 — Hidden Cornice | Crown of Night",
+  "Survey Pillar P-011 — Spiral Ice Shelf | Crown of Night",
+  "Survey Pillar P-012 — Three-Needle Saddle | Crown of Night",
+  "Survey Pillar P-013 — Snow Lantern Knoll | Crown of Night",
+  "Survey Pillar P-014 — Broken Glacier Lip | Crown of Night",
+  "Survey Pillar P-015 — Pale Step | Crown of Night",
+  "Survey Pillar P-016 — Warden's Shelf | Crown of Night",
+  "Survey Pillar P-017 — Night Glass Ridge | Crown of Night",
+  "Survey Pillar P-018 — Cold Crown Spur | Crown of Night",
+  "Survey Pillar P-019 — Split Ice Head | Crown of Night",
+  "Survey Pillar P-020 — Crow Track Ridge | Crown of Night",
+  "Survey Pillar P-021 — Avalanche Crown | Crown of Night",
+  "Survey Pillar P-022 — White Tomb Shelf | Crown of Night",
+  "Survey Pillar P-023 — Lower Needle | Crown of Night",
+  "Survey Pillar P-024 — Black Ice Gully Head | Crown of Night",
+  "Survey Pillar P-025 — North Basin Rim | Crown of Night",
+  "Survey Pillar P-026 — Last Glacier Tooth | Crown of Night",
+  "Survey Pillar P-027 — Crown's Eastern Spur | Crown of Night",
+  "Survey Pillar P-028 — First Glass Cliff | Graveglass Wall",
+  "Survey Pillar P-029 — Raven Crack | Graveglass Wall",
+  "Survey Pillar P-030 — Black Throat Turn | Graveglass Wall",
+  "Survey Pillar P-031 — Hanging Ice Shelf | Graveglass Wall",
+  "Survey Pillar P-032 — Crowstone Notch | Graveglass Wall",
+  "Survey Pillar P-033 — Scree Lantern | Graveglass Wall",
+  "Survey Pillar P-034 — Widow's Shadow Cut | Graveglass Wall",
+  "Survey Pillar P-035 — The Shattered Ledge | Graveglass Wall",
+  "Survey Pillar P-036 — Deepglass Ravine Head | Graveglass Wall",
+  "Survey Pillar P-037 — East Raven Shoulder | Graveglass Wall",
+  "Survey Pillar P-038 — Ice Veil Spur | Graveglass Wall",
+  "Survey Pillar P-039 — Slate Knife Bend | Graveglass Wall",
+  "Survey Pillar P-040 — Hollow Echo Crest | Graveglass Wall",
+  "Survey Pillar P-041 — Broken Fang Notch | Graveglass Wall",
+  "Survey Pillar P-042 — The Narrow Shelf | Graveglass Wall",
+  "Survey Pillar P-043 — Old Frostfall Edge | Graveglass Wall",
+  "Survey Pillar P-044 — The Dark Gate Spur | Graveglass Wall",
+  "Survey Pillar P-045 — Last Glass Tooth | Graveglass Wall",
+  "Survey Pillar P-046 — High Slate Brow | Frostwall",
+  "Survey Pillar P-047 — Seven-Rib Escarpment | Frostwall",
+  "Survey Pillar P-048 — White Saddle Bend | Frostwall",
+  "Survey Pillar P-049 — Wolf-Shadow Ledge | Frostwall",
+  "Survey Pillar P-050 — East Water Divide | Frostwall",
+  "Survey Pillar P-051 — Split Granite Knoll | Frostwall",
+  "Survey Pillar P-052 — Raven's Drop | Frostwall",
+  "Survey Pillar P-053 — Longwall Shoulder | Frostwall",
+  "Survey Pillar P-054 — The Pale Switchback | Frostwall",
+  "Survey Pillar P-055 — Cold Ladder Ridge | Frostwall",
+  "Survey Pillar P-056 — Three Stream Head | Frostwall",
+  "Survey Pillar P-057 — Black Fir Notch | Frostwall",
+  "Survey Pillar P-058 — Narrow King's Saddle | Frostwall",
+  "Survey Pillar P-059 — Frostline Turn | Frostwall",
+  "Survey Pillar P-060 — Shiver Rock | Frostwall",
+  "Survey Pillar P-061 — Eastward Tooth | Frostwall",
+  "Survey Pillar P-062 — The Hanging Shelf | Frostwall",
+  "Survey Pillar P-063 — Blue Chute Head | Frostwall",
+  "Survey Pillar P-064 — The Last Open Saddle | Frostwall",
+  "Survey Pillar P-065 — Stone Vane Point | Frostwall",
+  "Survey Pillar P-066 — Long Echo Crest | Frostwall",
+  "Survey Pillar P-067 — Frostwall's Southern Bend | Frostwall",
+  "Survey Pillar P-068 — First Watershed Stone | Frostgate Watershed",
+  "Survey Pillar P-069 — Outer Pass Shoulder | Frostgate Watershed",
+  "Survey Pillar P-070 — Snow Ledger Knoll | Frostgate Watershed",
+  "Survey Pillar P-071 — Gateward Ridge | Frostgate Watershed",
+  "Survey Pillar P-072 — Coldwater Divide | Frostgate Watershed",
+  "Survey Pillar P-073 — Frostgate Upper Saddle | Frostgate Watershed",
+  "Survey Pillar P-074 — Citadel Sightline | Frostgate Watershed",
+  "Survey Pillar P-075 — Rimegate Bend | Frostgate Watershed",
+  "Survey Pillar P-076 — Packhorse Shelf | Frostgate Watershed",
+  "Survey Pillar P-077 — South Watershed Mark | Frostgate Watershed",
+  "Survey Pillar P-078 — Three-Rill Junction | Frostgate Watershed",
+  "Survey Pillar P-079 — Gatewind Spur | Frostgate Watershed",
+  "Survey Pillar P-080 — Last Pass Stone | Frostgate Watershed",
+  "Survey Pillar P-081 — Blackfang Crown | Blackfang Ridge",
+  "Survey Pillar P-082 — South Wind Shoulder | Blackfang Ridge",
+  "Survey Pillar P-083 — Redstone Brow | Blackfang Ridge",
+  "Survey Pillar P-084 — Windcut Notch | Blackfang Ridge",
+  "Survey Pillar P-085 — The Leaning Fang | Blackfang Ridge",
+  "Survey Pillar P-086 — Grey Banner Spur | Blackfang Ridge",
+  "Survey Pillar P-087 — Dry Snow Knoll | Blackfang Ridge",
+  "Survey Pillar P-088 — Long Knife Crest | Blackfang Ridge",
+  "Survey Pillar P-089 — Broken Sledge Ridge | Blackfang Ridge",
+  "Survey Pillar P-090 — Southern Horn | Blackfang Ridge",
+  "Survey Pillar P-091 — Black Ice Slant | Blackfang Ridge",
+  "Survey Pillar P-092 — Stormwall Point | Blackfang Ridge",
+  "Survey Pillar P-093 — Saltwind Saddle | Blackfang Ridge",
+  "Survey Pillar P-094 — Last High Ridge | Blackfang Ridge",
+  "Survey Pillar P-095 — The Low Fang | Blackfang Ridge",
+  "Survey Pillar P-096 — Blackfang East Gate | Blackfang Ridge",
+  "Survey Pillar P-097 — First Wolf Tooth | Wolf's Teeth",
+  "Survey Pillar P-098 — Pine Gorge Lip | Wolf's Teeth",
+  "Survey Pillar P-099 — Broken Jaw Spur | Wolf's Teeth",
+  "Survey Pillar P-100 — Three-Wolf Saddle | Wolf's Teeth",
+  "Survey Pillar P-101 — Mosscut Ravine Head | Wolf's Teeth",
+  "Survey Pillar P-102 — Lantern Fang | Wolf's Teeth",
+  "Survey Pillar P-103 — Narrow Howl Notch | Wolf's Teeth",
+  "Survey Pillar P-104 — Grey Track Ridge | Wolf's Teeth",
+  "Survey Pillar P-105 — Forest Edge Tooth | Wolf's Teeth",
+  "Survey Pillar P-106 — Split Jaw Stone | Wolf's Teeth",
+  "Survey Pillar P-107 — Wolf's Last Tooth | Wolf's Teeth",
+  "Survey Pillar P-108 — Widow's First Ledge | Widow's Wall",
+  "Survey Pillar P-109 — Ashen Cliff Brow | Widow's Wall",
+  "Survey Pillar P-110 — Crowglass Rim | Widow's Wall",
+  "Survey Pillar P-111 — Old Widow's Shelf | Widow's Wall",
+  "Survey Pillar P-112 — Western Watch Bend | Widow's Wall",
+  "Survey Pillar P-113 — Black Pine Crest | Widow's Wall",
+  "Survey Pillar P-114 — The Silent Face | Widow's Wall",
+  "Survey Pillar P-115 — Fallen Crown Spur | Widow's Wall",
+  "Survey Pillar P-116 — Stone Widow Notch | Widow's Wall",
+  "Survey Pillar P-117 — Cold Veil Ledge | Widow's Wall",
+  "Survey Pillar P-118 — Last Western Spur | Widow's Wall",
+  "Survey Pillar P-119 — Hidden Track Head | Widow's Wall",
+  "Survey Pillar P-120 — The Broken Widow | Widow's Wall",
+  "Survey Pillar P-121 — Return to the North Datum | Widow's Wall",
+  "Subsidiary Cairn Ledger — Crown of Night (CN-001–CN-086)",
+  "Subsidiary Cairn Ledger — Graveglass Wall (GW-001–GW-058)",
+  "Subsidiary Cairn Ledger — Frostwall (FW-001–FW-077)",
+  "Subsidiary Cairn Ledger — Frostgate Watershed (FG-001–FG-042)",
+  "Subsidiary Cairn Ledger — Blackfang Ridge (BF-001–BF-051)",
+  "Subsidiary Cairn Ledger — Wolf's Teeth (WT-001–WT-036)",
+  "Subsidiary Cairn Ledger — Widow's Wall (WW-001–WW-037)",
+  "Survey Sheet G-01 — Crown of Night Icefields",
+  "Survey Sheet G-02 — Graveglass Wall",
+  "Survey Sheet G-03 — Frostwall and Eastern Saddles",
+  "Survey Sheet G-04 — Frostgate Watershed and Citadel",
+  "Survey Sheet G-05 — Blackfang Ridge",
+  "Survey Sheet G-06 — Wolf's Teeth and South-west Gorges",
+  "Survey Sheet G-07 — Widow's Wall and Crowglass Uplands",
+  "Survey Sheet G-08 — Blackthorn Vale",
+  "Survey Sheet G-09 — Ironvein Valley",
+  "Survey Sheet G-10 — Grimwater Basin",
+  "Survey Sheet G-11 — Frostgate Reach",
+  "Survey Sheet G-12 — Crowglass Forest",
+  "Survey Sheet G-13 — Blackthorne Ward and Keep",
+  "Survey Sheet G-14 — Roads, Crossings and Watch Network",
+  "Authenticated Survey Copy — House Garamov Master Register",
+  "Authenticated Survey Copy — Domain Legal Archive Copy",
+  "Authenticated Survey Copy — Royal Archives Copy at Rimegard",
+];
+const surveyApparatusTypeCounts = {
+  "Survey pillar": 121,
+  "Subsidiary cairn ledger": 7,
+  "Survey sheet": 14,
+  "Authenticated survey copy": 3,
+};
+if (surveyApparatusCardTitles.length !== 145) fail(`Expected 145 survey apparatus cards; found ${surveyApparatusCardTitles.length}.`);
+for (let i = 0; i < surveyApparatusCardTitles.length; i++) {
+  const n = 404 + i;
+  const title = surveyApparatusCardTitles[i];
+  const card = cards[n - 1];
+  if (!card || card.title !== title) fail(`Survey apparatus sequence mismatch at SC-${n}: ${card?.title || "missing"} vs ${title}.`);
+  if (!archiveCards.some((entry) => entry.n === n && entry.title === title)) fail(`Survey card SC-${n} is absent from the HTML archive.`);
+  if (!html.includes(`data-open-card="${n}"`)) fail(`Survey card SC-${n} has no direct HTML open action.`);
+  if (!atlas.includes(`#card-${n})`)) fail(`Survey card SC-${n} has no direct master-atlas link.`);
+}
+for (const [type, expected] of Object.entries(surveyApparatusTypeCounts)) {
+  const actual = cards.slice(403).filter((card) => card.type === type).length;
+  if (actual !== expected) fail(`Survey apparatus type ${type}: expected ${expected}, found ${actual}.`);
+}
+if (!html.includes("285 Domain and survey Story Cards · SC-264–SC-548") || !atlas.includes("SC-404–SC-548")) {
+  fail("The local index or master atlas does not describe the full SC-264–SC-548 Domain range.");
+}
+if (!surveySvg.includes("P-001–P-121") || !surveySvg.includes("SC-264–548") || !worldMapJs.includes("285 Domain and survey Story Cards")) {
+  fail("Map metadata must expose the principal pillar and full Domain Story Card register ranges.");
+}
+pass("All 121 principal pillars, 387 individually keyed subsidiary cairns, 14 map sheets, and 3 authenticated register copies are retrievable through 145 survey Story Cards.");
 
 const borderRegisterMatch = worldMapJs.match(/const borderPairsBW=(\[[^\n]*\]);/);
 if (!borderRegisterMatch) fail("Map frontier register data is missing.");
@@ -407,7 +582,7 @@ if (!html.includes('src="./assets/maps/garamov-domain-survey.svg"') || !html.inc
 if (!worldMapJs.includes("18,240 km²") || !worldMapJs.includes("express permission") || !worldMapJs.includes("outside transit")) {
   fail("The global atlas must expose the Domain's surveyed scale and closed-frontier entry rule.");
 }
-if (!worldMapCss.includes(".gd-survey-panel") || !worldMapCss.includes(".gd-ledger") || !workflow.includes('assets/maps/**')) {
+if (!worldMapCss.includes(".gd-survey-panel") || !worldMapCss.includes(".gd-ledger") || !worldMapCss.includes(".gd-individual-index") || !workflow.includes('assets/maps/**')) {
   fail("Survey map styling or CI validation path for the local map asset is missing.");
 }
 pass("Garamov survey asset, closed-frontier map notes, responsive registers and workflow trigger are present.");
@@ -442,7 +617,7 @@ pass("Character portraits, dossier artwork, searchable aliases/tags, faction fac
 if (!html.includes('href="./world-map.css"') || !html.includes('src="./world-map.js"')) fail("The Fandom HTML must load its external map stylesheet and script.");
 const quizFactCount = cards.reduce((n, c) => n + ((c.value.match(/QUIZ FACT:/g) || []).length), 0);
 if (quizFactCount < 21) fail(`Expected all 21 quiz explanations embedded in Story Cards; found ${quizFactCount}.`);
-pass("403 Story Cards, all 222 late additions, 21 quiz facts, route/frontier data, and map-to-card references are aligned.");
+pass("548 Story Cards, all 367 late additions, 21 quiz facts, route/frontier data, and map-to-card references are aligned.");
 
 pass("README, World Atlas, index landing page, and exports are synchronized.");
 
