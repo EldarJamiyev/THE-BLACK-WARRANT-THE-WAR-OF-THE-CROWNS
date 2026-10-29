@@ -346,7 +346,7 @@ The validator checks Story Card JSON and archive-index alignment, core canon dis
 
 | File | Role |
 |---|---|
-| [`scenario-HR_uSFV2w1N8-story-cards-64.json`](./scenario-HR_uSFV2w1N8-story-cards-64.json) | **AI Dungeon runtime source** · 253 visible, searchable Story Cards |
+| [`scenario-HR_uSFV2w1N8-story-cards-64.json`](./scenario-HR_uSFV2w1N8-story-cards-64.json) | **AI Dungeon runtime source** · 263 visible, searchable Story Cards |
 | [`black_warrant_fandom_ultimate.html`](./black_warrant_fandom_ultimate.html) | Searchable character and lore archive; hosts the World Atlas |
 | [`world-map.js`](./world-map.js) | Interactive SVG map, place registry, label plaques, layers, route focus and card links |
 | [`world-map.css`](./world-map.css) | Atlas art direction, responsive map canvas, label plaques and registers |
@@ -372,6 +372,6 @@ When adding a location, route, institution, law or custom:
 
 *The question is not merely who deserves the Crown. It is what kind of world will remain when the war is over.*
 
-<sub>THE BLACK WARRANT · THE WAR OF THE CROWNS · 253 STORY CARDS · SEVEN LIVING EMPIRES</sub>
+<sub>THE BLACK WARRANT · THE WAR OF THE CROWNS · 263 STORY CARDS · SEVEN LIVING EMPIRES</sub>
 
 </div>
