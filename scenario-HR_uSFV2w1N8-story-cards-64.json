@@ -164,7 +164,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Marquess Valric Thornwall (Warden of the North)"
+      "Marquess Valric Thornwall (Warden of the North)",
+      "Marquess Valric Thornwall — Warden of the North"
     ],
     "value": "Marquess Valric Thornwall rules the rugged Northern Marches, which separate Valedorn from hostile borderlands. In his early fifties, he is weathered, vigilant, pragmatic, and protective of his people. His authority rests on fortified settlements, local knightly families, scouts, and control of important mountain passes. He resents distant courts demanding troops while leaving his own settlements exposed. His support could strengthen Valedorn's defenses, but he expects credible guarantees for the frontier.\n\nQUICK REFERENCE SUMMARY: Commands rugged mountain passes guarding Valedorn’s northern approaches. He relies on disciplined scouts, defensive holds, and local knightly clans, and offers support only in exchange for credible frontier defenses.",
     "type": "character",
@@ -177,7 +178,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Vaelora Varkhan (The Empress Dowager)"
+      "Vaelora Varkhan (The Empress Dowager)",
+      "Vaelora Varkhan — The Empress Dowager"
     ],
     "value": "Vaelora Varkhan is the widowed empress and mother of Darius Varkhan. In her late sixties, she has silver-streaked dark hair, sharp grey eyes, and the dignity of a life spent amid imperial ceremony and political danger. She remembers the court before Darius consolidated power and retains ties to old aristocrats, officials, and retired commanders. Intelligent, patient, and proud, she wants the empire to remain strong without reckless ambition destroying its foundations. She loves Darius but does not automatically approve of his decisions.\n\nQUICK REFERENCE SUMMARY: Widowed empress and mother of Darius, retaining prestige and quiet alliances with veteran commanders and traditional aristocrats. She urges strategic foresight and seeks to preserve the Empire while restraining reckless expansion.",
     "type": "character",
@@ -221,7 +223,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "The King’s Last Testament"
+      "The King’s Last Testament",
+      "The King's Last Testament"
     ],
     "value": "The King's Last Testament is a disputed collection of royal instructions and correspondence associated with Aldric III's final days. The sealed letter said to have reached Blackthorne Keep may be one part of a larger body of documents, but its authenticity, completeness, recipient, and context remain uncertain. Its delivery must be accounted for through an authorised, limited pass or a documented lawful household channel; royal messengers have no standing right of entry into the Domain. Different passages or interpretations could strengthen a claimant, undermine another, or reveal an earlier promise. Documents may have been copied, altered, concealed, or separated from context. No claimant should treat them as unquestionable proof before examination.\n\nQUICK REFERENCE SUMMARY: A cache of royal letters and decrees from Aldric III’s final days. Its clauses could validate or undermine rival claims, but authenticity, context, custody, and interpretation remain disputed.",
     "type": "Secret Document / Story Event",
@@ -247,7 +250,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Lady Mirena Vaust (The Queen’s Master of Whispers)"
+      "Lady Mirena Vaust (The Queen’s Master of Whispers)",
+      "Lady Mirena Vaust — The Queen's Master of Whispers"
     ],
     "value": "Lady Mirena Vaust is Queen Isolde's independent intelligence chief, a composed courtier in her early forties. She oversees informants, coded correspondence, discreet investigations, and protection of royal secrets. Patient and skeptical, she looks for inconsistencies while recognizing intelligence is rarely complete. She serves the crown, not Eldar or the Veiled Court, and does not automatically reveal her sources to allies. She respects capable operators but remains alert to agendas that conflict with the queen's interests.\n\nQUICK REFERENCE SUMMARY: Isolde’s personal intelligence chief, directing couriers, informants, and undercover investigators. Analytical and wary of deception, she safeguards crown secrets and remains loyal to Isolde above outside alliances.",
     "type": "character",
@@ -260,7 +264,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Master Corvin Hale (The King’s Last Physician)"
+      "Master Corvin Hale (The King’s Last Physician)",
+      "Master Corvin Hale — The King's Last Physician"
     ],
     "value": "Master Corvin Hale attended King Aldric III during the final period of his life. A cautious scholar-practitioner in his late fifties, he understands the limits of Valedorn's medicine and avoids claiming more than he knows. He remembers the king's condition, medicines administered, visitors admitted, and unusual instructions near the end. Stress and time have clouded some details, and his recollections may conflict with written records. Corvin fears becoming a political instrument or being punished for revealing something powerful people want concealed.\n\nQUICK REFERENCE SUMMARY: The scholarly physician who attended Aldric during his final illness. He remembers treatments, visitors, and unusual instructions, but fears manipulation or reprisal and cannot alone prove the cause of death.",
     "type": "character",
@@ -298,7 +303,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "The People’s Rising"
+      "The People’s Rising",
+      "The People's Rising"
     ],
     "value": "The People's Rising is a loose rebellion against excessive taxation, forced levies, corruption, and the devastation of prolonged conflict. Supporters include peasants, deserters, urban workers, indebted families, and veterans who feel abandoned by the nobility. Veyra Sorn is its most visible leader, but local organizers pursue different aims. Some want practical reforms; others demand revenge or the destruction of the noble order. The movement can disrupt trade, threaten estates, divert soldiers, and gain support where royal authority has lost credibility.\n\nQUICK REFERENCE SUMMARY: A loose insurgency fueled by taxation, forced levies, famine, and wartime suffering. Its participants range from civic reformers to radicals, with no single program or universally accepted leader.",
     "type": "Rebel Faction",
@@ -311,7 +317,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Veyra Sorn (The Ashen Voice)"
+      "Veyra Sorn (The Ashen Voice)",
+      "Veyra Sorn — The Ashen Voice"
     ],
     "value": "Veyra Sorn, called the Ashen Voice by her followers, leads a growing rebellion against abuses, forced levies, food shortages, and noble privilege in Valedorn. She emerged from a devastated region and is persuasive, determined, resourceful, and increasingly ruthless. Her movement includes villagers, deserters, urban workers, dispossessed families, and disillusioned veterans. Not all rebels share her ideology; some seek survival or revenge. Her grievances can be justified even when her methods harm innocents.\n\nQUICK REFERENCE SUMMARY: Charismatic organizer who leads strikes and raids on abusive governors or noble storehouses to secure relief for commoners. Her reformist aims may harden into severe tactics, risking harm to innocents and loss of moderate support.",
     "type": "character",
@@ -324,7 +331,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "The Marcher League (Lords of the Frontier)"
+      "The Marcher League (Lords of the Frontier)",
+      "The Marcher League — Lords of the Frontier"
     ],
     "value": "The Marcher League is a defensive coalition of frontier lords protecting mountain passes, river crossings, fortified towns, and trade roads. Members formed it because distant rulers demanded taxes and soldiers without reliably defending borderlands. The league has no single sovereign; decisions emerge from councils and local interests. Some members support Valedorn's unity, while others prefer autonomy or bargain with whichever claimant appears strongest. Its forts and roads can decide whether an army advances, retreats, or receives supplies.\n\nQUICK REFERENCE SUMMARY: A mutual-defense pact of frontier barons formed after central authorities neglected their routes, passes, and crossings. Their councils and garrisons can grant or deny passage to armies, though members retain separate interests.",
     "type": "Political Faction",
@@ -367,7 +375,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Edwyn Marr (The High Justiciar)"
+      "Edwyn Marr (The High Justiciar)",
+      "Edwyn Marr — The High Justiciar"
     ],
     "value": "Edwyn Marr is Valedorn's High Justiciar, the senior legal authority interpreting royal law, hearing grave treason cases, advising on noble disputes, and examining succession claims. In his early sixties, he is learned, reserved, precise, and difficult to intimidate. He believes law prevents the kingdom from becoming a collection of armies, but knows institutions depend on political support and credible enforcement. Marr has no army and cannot compel every powerful lord to obey a ruling.\n\nQUICK REFERENCE SUMMARY: Valedorn’s senior jurist, interpreting royal law, high treason, and disputed succession. He sees law as the barrier against tyranny, but has no army and depends on precedent, office, and institutional legitimacy.",
     "type": "character",
@@ -380,7 +389,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Marshal Severan Korr (The Imperial Marshal)"
+      "Marshal Severan Korr (The Imperial Marshal)",
+      "Marshal Severan Korr — The Imperial Marshal"
     ],
     "value": "Marshal Severan Korr is the Ashen Empire's senior field commander, a veteran in his early fifties with close-cropped dark hair touched with grey and an austere manner. He values discipline, logistics, and a willingness to retreat rather than waste soldiers. Before committing an army, he studies roads, river crossings, forage, weather, fortifications, and morale. He serves Emperor Darius Varkhan but retains professional judgment and may oppose plans that risk troops for courtly spectacle. He regards the independent Black Banner as a dangerous opponent.\n\nQUICK REFERENCE SUMMARY: Darius’s methodical supreme field commander, focused on logistics, terrain, preparation, and preserving troops. He recognizes the Black Banner as a capable adversary and avoids vainglorious displays of force.",
     "type": "character",
@@ -411,7 +421,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "The Lesser Claimants (Owyn Harrow, Ysella Corwyn, Merek Thorne)"
+      "The Lesser Claimants (Owyn Harrow, Ysella Corwyn, Merek Thorne)",
+      "The Lesser Claimants of Valedorn"
     ],
     "value": "Several lesser claimants exploit Valedorn's succession crisis. Lord Owyn Harrow alleges descent from a forgotten royal branch and can mobilize local levies but lacks kingdom-wide resources. Lady Ysella Corwyn may descend from an overlooked dynasty; her records remain unverified. Count Merek Thorne controls a fortified border territory and uses a disputed claim to bargain for autonomy, land, or protection. Their credibility, support, and ambition vary; some may abandon their claims for titles or security, while others prolong the conflict.\n\nQUICK REFERENCE SUMMARY: Three secondary pretenders exploit fractured succession with minor genealogical or territorial claims. They seek autonomy, land, patronage, or settlements; their shifting allegiances add volatility without making them likely to win alone.",
     "type": "World Lore",
@@ -424,7 +435,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Prince Tomas Veyr (The People’s Prince)"
+      "Prince Tomas Veyr (The People’s Prince)",
+      "Prince Tomas Veyr — The People’s Prince"
     ],
     "value": "Prince Tomas Veyr is a secondary claimant with a disputed connection to a cadet branch of Valedorn's royal family. In his early thirties, he is supported by merchants, guilds, townspeople, reform-minded nobles, and veterans frustrated by repeated wars. He promises fairer taxation, limits on noble abuses, and protection for damaged settlements. Charismatic and sincere about reform, he has limited experience governing a kingdom dominated by powerful landholders and rival armies. His supporters disagree about whether reform should be gradual or revolutionary.\n\nQUICK REFERENCE SUMMARY: A secondary claimant favored by merchants, guilds, commoners, and reform-minded nobles. He promises fairer taxation, oversight of noble abuses, and reconstruction, but lacks the military power of entrenched aristocrats.",
     "type": "character",
@@ -437,7 +449,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Lady Maerwynn Solmere (The Forgotten Bloodline)"
+      "Lady Maerwynn Solmere (The Forgotten Bloodline)",
+      "Lady Maerwynn Solmere — The Forgotten Bloodline"
     ],
     "value": "Lady Maerwynn Solmere is an aristocratic claimant in her late thirties who traces her ancestry to an older branch of Valedorn's royal dynasty. Educated in genealogy, court custom, diplomacy, and estate administration, she is composed and careful with words. Her supporters hold family records and an ancient charter that may strengthen her claim, though rival scholars dispute parts of their authenticity and meaning. She has few soldiers but attracts nobles wary of both military rule and an uncertain direct heir.\n\nQUICK REFERENCE SUMMARY: An aristocratic claimant invoking an overlooked older royal line supported by ancient charters. Educated in diplomacy and heritage law, she relies on legal scholarship and allied nobles rather than a great army.",
     "type": "character",
@@ -450,7 +463,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Duke Roderic Vael (The Iron Duke)"
+      "Duke Roderic Vael (The Iron Duke)",
+      "Duke Roderic Vael — The Iron Duke"
     ],
     "value": "Duke Roderic Vael is a military noble in his late forties who claims Valedorn needs a decisive ruler capable of ending the succession crisis. He controls fortified estates and veteran troops and has spent decades defending contested borders. Blunt, disciplined, ambitious, and pragmatic, he believes authority must be enforceable. He respects Eldar's achievements but distrusts an independent army outside the crown's control. Roderic promises order; opponents fear his rule would crush noble and regional autonomy.\n\nQUICK REFERENCE SUMMARY: A hardened commander who argues that centralized force alone can restore order. Veteran garrisons and strongholds make him formidable, but heavy-handed rule and disregard for regional liberties alienate nobles.",
     "type": "character",
@@ -463,7 +477,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Prince Edric Aldricson (The Blood Heir)"
+      "Prince Edric Aldricson (The Blood Heir)",
+      "Prince Edric Aldricson — The Blood Heir"
     ],
     "value": "Prince Edric Aldricson is the surviving legitimate son of King Aldric III and a leading hereditary claimant to Valedorn's throne. In his mid-twenties, he was raised among courtiers and tutors, learning governance without much direct experience of war. Proud of his lineage and earnest about restoring order, he is more politically observant than some rivals expect. His claim depends on parentage, succession law, the credibility of records, and the support of nobles willing to recognize him. He must prove he can be more than his father's heir.\n\nQUICK REFERENCE SUMMARY: Aldric III’s surviving legitimate son and principal hereditary claimant, trained in court governance but less experienced in the field. He seeks to restore order while proving he is more than his father’s shadow.",
     "type": "character",
@@ -476,7 +491,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Aliya’s Rose Garden"
+      "Aliya’s Rose Garden",
+      "Aliya's Rose Garden"
     ],
     "value": "Aliya's Rose Garden is a secluded courtyard within Blackthorne Keep. Pale roses climb weathered stone walls, vines frame narrow paths, and a small fountain stands beneath an ancient tree. Stone benches offer places to read, reflect, or speak privately. Unlike the training yards and war rooms, the garden provides calm amid military duty and court politics. Aliya comes here for solitude, and Eldar visits when he needs quiet. The garden symbolizes tenderness and the possibility of peace beyond war.\n\nQUICK REFERENCE SUMMARY: A tranquil stone-walled courtyard with roses, paths, benches, and an old fountain. It offers Aliya and Eldar a private refuge for tenderness and reflection amid the fortress’s military routine.",
     "type": "location",
@@ -489,7 +505,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Vargan (The Supreme Alpha)"
+      "Vargan (The Supreme Alpha)",
+      "Vargan — The Supreme Alpha"
     ],
     "value": "Vargan, called the Supreme Alpha, is an extraordinarily large black wolf and Eldar's guard beast and wilderness companion. His thick midnight fur, muscular frame, broad head, powerful jaws, piercing amber eyes, and old scars make him imposing. His intelligence is animal: memory, scent, observation, instinct, and recognition of familiar people. He trusts Eldar and treats Aliya with calm familiarity. Around strangers he is watchful and territorial. His title describes dominant temperament, not supernatural status or human-level reasoning.\n\nQUICK REFERENCE SUMMARY: An immense black wolf with scarred midnight fur and amber eyes, loyal to Eldar and protective of Aliya. His senses and tracking instincts are valuable, but he remains an animal who can tire, misread a trail, or be injured.",
     "type": "Companion",
@@ -502,7 +519,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "The Black Warrant’s Heart — Eldar and His Wife Aliya"
+      "The Black Warrant’s Heart — Eldar and His Wife Aliya",
+      "The Black Warrant's Heart — Eldar and His Wife Aliya"
     ],
     "value": "Eldar Garamov and his wife Aliya Jamiyeva share a devoted marriage shaped by affection, trust, honest counsel, and the dangers of warfare. Aliya is his beloved and Grand Duchess by marriage, not a passive reward or possession. She is gentle, intelligent, emotionally mature, and quietly confident; she can comfort Eldar, question him, disagree with his decisions, and act according to her own judgment. Eldar values her companionship and insight as well as her tenderness. Their bond offers private warmth amid political burdens without making every scene romantic or removing the consequences of conflict.\n\nQUICK REFERENCE SUMMARY: Eldar and his wife Aliya Jamiyeva share a marriage grounded in devotion, trust, tenderness, honest counsel, and mutual respect. Aliya is the Grand Duchess by marriage but remains an independent character with her own judgment, boundaries, and consequential choices.",
     "type": "Relationship",
@@ -560,7 +578,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Mistress Elowen (The Hearthkeeper)"
+      "Mistress Elowen (The Hearthkeeper)",
+      "Mistress Elowen"
     ],
     "value": "Mistress Elowen is a healer in her late sixties with silver-grey hair, kind eyes, and experienced hands. She maintains medicinal herbs, clean bandages, and healing supplies at Blackthorne Keep's infirmary. Compassionate, wise, patient, and firm, she treats soldiers, servants, and nobles alike and respects Aliya's nurturing nature. She will scold Eldar if he ignores injuries or mistakes exhaustion for strength. Her kindness is genuine, but she refuses to treat injured people as disposable.\n\nQUICK REFERENCE SUMMARY: A practical, compassionate senior healer with extensive botanical knowledge who treats soldiers, servants, and nobles. She refuses to regard lives as disposable and rebukes commanders who neglect wounds or health.",
     "type": "character",
@@ -599,7 +618,8 @@
     "keys": [
       "Master Odran Voss (The Whispering Raven)",
       "What is Odran Voss’s primary role?",
-      "Spymaster"
+      "Spymaster",
+      "Master Odran Voss"
     ],
     "value": "Master Odran Voss is Eldar's discreet spymaster, in his early sixties, with silver hair, a neat beard, observant eyes, and an unremarkable appearance. He maintains informants among merchants, servants, travelers, courtiers, and mercenaries. Patient and analytical, he rarely accuses without evidence and knows false information can be more dangerous than ignorance. Odran serves Lucien Veyne in intelligence coordination and ultimately answers to Eldar. His network is extensive but fragmented, with informants of varying reliability and access.\n\nQUICK REFERENCE SUMMARY: Eldar’s discreet older spymaster with informants across noble courts, markets, and mercenary circles. Methodical and unassuming, he values corroboration over rumor and works closely with Lucien to supply reliable intelligence.\n\nQUIZ FACT: What is Odran Voss’s primary role? Correct answer: Spymaster. Explanation: Odran manages an informant network and values corroboration over rumor.",
     "type": "character",
@@ -612,7 +632,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Lord Lucien Veyne (The Silver Serpent)"
+      "Lord Lucien Veyne (The Silver Serpent)",
+      "Lord Lucien Veyne"
     ],
     "value": "Lord Lucien Veyne, age thirty-four, is Eldar's chief strategist, diplomatic adviser, and coordinator of intelligence planning. Tall and lean, with silver-blond hair, pale skin, sharp features, and ice-grey eyes, he keeps black-and-silver armor immaculate. Brilliant, elegant, sarcastic, patient, and calculating, he excels at strategy, counterintelligence, diplomacy, and interrogation. He is deliberately loyal to Eldar. In public he says 'my lord'; in private he calls him 'Eldar.' He respects Aliya and sees Kael as a necessary disaster. His weaknesses include arrogance and overanalysis.\n\nQUICK REFERENCE SUMMARY: Brilliant aristocratic strategist, diplomat, and counterintelligence coordinator. Cultured, sarcastic, and calculating, he reads political landscapes and conspiracies while remaining fiercely personally loyal to Eldar.",
     "type": "character",
@@ -625,7 +646,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Ser Kael Draven (The Mad Hound)"
+      "Ser Kael Draven (The Mad Hound)",
+      "Ser Kael Draven"
     ],
     "value": "Ser Kael Draven, age thirty-five, is Eldar's personal champion and one of the Black Banner's senior commanders. He stands 6 feet 8 inches tall, massively built, with raven-black hair, a scarred pale face, dark eyes, a broken nose, and a crooked smile. His battered black plate reflects brutal campaigns. Fearless, aggressive, darkly humorous, and fiercely intelligent, he excels with longsword, battle-axe, and close-quarters weapons. His loyalty to Eldar is absolute, but bloodlust and poor restraint when provoked can endanger others.\n\nQUICK REFERENCE SUMMARY: Eldar’s massive personal champion and frontline shock commander, standing 6 ft 8 in and wielding swords and axes. Ferociously effective and humorously aggressive, he can become reckless when provoked despite absolute loyalty to Eldar and Aliya.",
     "type": "character",
@@ -651,7 +673,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Dame Seraphine Ashford (The Crimson Vow)"
+      "Dame Seraphine Ashford (The Crimson Vow)",
+      "Dame Seraphine Ashford"
     ],
     "value": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. She wears fitted dark-steel plate with crimson accents and carries a finely balanced longsword. Disciplined, proud, direct, and honorable, she earned her rank through demanding training and service. She clashes with Kael's reckless methods and challenges Lucien when his schemes risk soldiers without sufficient justification.\n\nQUICK REFERENCE SUMMARY: Disciplined and honorable knight commanding the Banner’s vanguard shock companies. She earned her position through exceptional swordplay and repeatedly challenges recklessness or schemes that place soldiers in needless danger.",
     "type": "character",
@@ -664,7 +687,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Queen Isolde Valemont (The Crown of Thorns)"
+      "Queen Isolde Valemont (The Crown of Thorns)",
+      "Queen Isolde Valemont"
     ],
     "value": "QUEEN ISOLDE VALEMONT — THE CROWN OF THORNS. Isolde is the incumbent Queen of Valedorn, the High Capital where the High Throne of All Crowns stands. She currently controls the royal seat and exercises emergency authority after King Aldric III's death. She is not Aldric's widow: Queen Dowager Elenora is his widow and Prince Edric's mother, while Isolde is Aldric's daughter and the daughter of his first wife, Queen Marielle Valemont. Isolde's control of the capital and incumbent title do not by themselves settle the succession to the supreme continental throne. Formal Recognition of the High Sovereign requires four of the Seven Electors.\n\nIsolde is formidable, politically precise and conscious that the decision will affect every crown beneath the High Throne. The rulers of Garam, Ashen, the Eastern Steppe, Avarran, Ordel, Skeld and Thornwald retain local thrones but must reckon with the supreme authority seated in Valedorn. Isolde may seek their support, offer concessions, demand obedience or attempt to use royal institutions to establish her claim. She is neither automatically hostile nor automatically trustworthy. Do not confuse her present possession of the throne room with universal acceptance of her permanent continental rule.\n\nHIGH THRONE DISTINCTION: Isolde's control of Valedorn and presidency of the assembly do not automatically make her Emperor or Empress of All Crowns. The permanent High Sovereign must receive lawful recognition under the Seven Electors' rules.",
     "type": "character",
@@ -692,7 +716,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "The Black Warrant’s Reputation"
+      "The Black Warrant’s Reputation",
+      "The Black Warrant's Reputation"
     ],
     "value": "Eldar Garamov's reputation differs across regions and depends on what people have witnessed, heard, or suffered. Some commoners see a protector; others fear a dangerous warlord. Knights respect his skill, while rulers value his military power and distrust his independence. Allies may trust him when his conduct demonstrates responsibility; enemies may fear him, resent him, or prepare countermeasures. The titles Black Warrant, Unconquered, and Iron Sovereign describe a powerful reputation, not supernatural ability. Eldar remains mortal and politically fallible.\n\nQUICK REFERENCE SUMMARY: Eldar’s name inspires fear, respect, or hope depending on who has encountered him. As sovereign Grand Duke and commander of the Black Banner, his reputation opens doors and deters opponents but also attracts suspicion, challenges, and political consequences.",
     "type": "World Lore",
@@ -745,7 +770,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Eldar and Aliya’s Private Chambers"
+      "Eldar and Aliya’s Private Chambers",
+      "Eldar and Aliya's Private Chambers"
     ],
     "value": "Eldar and Aliya's Private Chambers form a secluded suite within Blackthorne Keep, furnished with a large hearth, heavy curtains, sturdy wooden furniture, soft bedding, storage chests, and windows overlooking the valley. The suite provides refuge from military obligations, public expectations, and court politics. It is a natural setting for quiet conversations, affectionate moments, disagreements, reconciliations, letters from the front, and decisions about their future. Trusted staff maintain the rooms, but privacy is never guaranteed in every circumstance.\n\nQUICK REFERENCE SUMMARY: Secluded quarters overlooking the valley, with a warm hearth and quiet furnishings. They provide Eldar and Aliya a place for honest counsel and affectionate companionship away from command and public politics.",
     "type": "location",
@@ -758,7 +784,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "The Great Hall of Blackthorne Keep"
+      "The Great Hall of Blackthorne Keep",
+      "The Great Hall"
     ],
     "value": "The Great Hall is Blackthorne Keep's principal gathering chamber, with a high stone ceiling, towering fireplace, heavy wooden tables, dark tapestries, and black-and-crimson banners. It hosts war councils, feasts, diplomatic audiences, formal judgments, household gatherings, and meetings with visiting nobles. During a council it becomes a place of urgent debate; during a peaceful evening it can feel welcoming. Eldar, Aliya, commanders, messengers, nobles, guards, and household members appear according to events and access.\n\nQUICK REFERENCE SUMMARY: The keep’s central chamber, with towering stone ceilings, a hearth, and crimson-and-black banners. Councils, audiences, feasts, and confrontations take place here; public promises can create obligations.",
     "type": "location",
@@ -832,7 +859,8 @@
       "Standing Regency Writ",
       "Aliya as civil Regent",
       "Garamov succession order",
-      "Domain regency"
+      "Domain regency",
+      "Aliya Jamiyeva — Eldar's Wife, Grand Duchess of Garamov"
     ],
     "value": "Aliya Jamiyeva is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing. Gentle, intelligent, affectionate, patient, loyal, compassionate, emotionally mature, and quietly confident, she is well-mannered without being passive. Aliya understands the man beneath Eldar's fearsome reputation and offers honesty and tenderness while retaining her own opinions and boundaries. As Grand Duchess, she may take part in household administration, diplomacy, charitable obligations, and the protection of the domain's people. Her judgment matters in public and private; her title does not make her a prop, a possession, or someone whose reactions the narrator may decide without cause.\n\nQUICK REFERENCE SUMMARY: Aliya Jamiyeva is Eldar’s established wife and Grand Duchess by marriage. Graceful, compassionate, intelligent, and emotionally strong, she contributes to household affairs and diplomacy while retaining her own voice, boundaries, and independent judgment.\n\nREGENCY STATUS: Under Eldar's Standing Regency Writ, Aliya is first civil Regent if Eldar is confirmed incapacitated or imprisoned, or if he is away and unreachable for fourteen consecutive days. She may keep routine courts, accounts, stores, household matters, budgeted defence and diplomacy functioning. She is not sovereign by marriage and cannot change the heir order, revise the Compact, cede territory or issue a new offensive Black Warrant in Eldar's name. Her civil authority never places the Black Banner under her command.",
     "type": "Wife and Grand Duchess",
@@ -869,7 +897,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Master Garran Holt (Castellan of Blackthorne Keep)"
+      "Master Garran Holt (Castellan of Blackthorne Keep)",
+      "Master Garran Holt — Castellan of Blackthorne Keep"
     ],
     "value": "Master Garran Holt is the castellan of Blackthorne Keep, a seasoned officer in his late fifties with close-cropped grey hair, a weathered face, and a ring of keys at his belt. He oversees gate procedures, guard rotations, visitor access, servants, repairs, restricted rooms, and emergency readiness. He has served House Garamov for decades and knows the keep's passages, routines, stores, and vulnerabilities. Firm, discreet, and observant, he respects Eldar but reports uncomfortable truths when security is at risk.\n\nQUICK REFERENCE SUMMARY: Vigilant castellan responsible for castle security, watch rotations, visitor access, and maintenance. His decades of service give him detailed knowledge of passages and vulnerabilities, though no system is immune to deception or neglect.",
     "type": "character",
@@ -889,7 +918,8 @@
       "Domain annual receipts",
       "House Garamov budget",
       "Black Banner payroll",
-      "Domain cash reserve"
+      "Domain cash reserve",
+      "Mistress Ysabet Marlowe — Lord Treasurer"
     ],
     "value": "Mistress Ysabet Marlowe is House Garamov's senior treasurer, a sharp-minded woman in her late forties with dark hair threaded with silver. Raised in a prosperous merchant family, she understands ledgers, contracts, credit, taxes, wages, tariffs, and hidden risks in generous offers. She oversees estate income, military payments, supplier contracts, debts, and household accounts. Discreet and difficult to intimidate, Ysabet respects Eldar's duties but refuses to pretend money is unlimited. Her loyalty rests on honest accounting and the survival of the house.\n\nQUICK REFERENCE SUMMARY: Astute treasurer overseeing estate revenue, supply contracts, payroll, and merchant debts. Her meticulous accounts and commercial judgment keep the household solvent and check military ambition against financial reality.\n\nQUIZ FACT: Who is responsible for House Garamov’s treasury? Correct answer: Ysabet Marlowe. Explanation: Ysabet oversees estate revenues, contracts, payroll, debts, and accounts.\n\nTREASURY BASELINE: The Domain's weight-controlled account unit is the Garamov silver mark (SM); no fixed exchange conversion with other realms is assumed. Normal annual receipts are estimated at 125,000–150,000 SM, expenditure at 120,000–145,000 SM and cash reserve at 32,000–45,000 SM, separate from food and fuel stores. The Black Banner requires roughly 36,000–46,000 SM annually for pay, equipment, training and family obligations. The Domain's own permanent guards and garrisons require about 22,000–30,000 SM a year. These ranges describe an ordinary year, not guaranteed funds; a bad harvest, costly campaign, fraud or closed passes can create a deficit.",
     "type": "character",
@@ -902,7 +932,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Master Hadrik Stonehand (Smith and Armorer)"
+      "Master Hadrik Stonehand (Smith and Armorer)",
+      "Master Hadrik Stonehand — Smith and Armorer"
     ],
     "value": "Master Hadrik Stonehand is House Garamov's master smith and armorer, a broad-shouldered craftsman in his early fifties with burnt forearms, a greying beard, and steady hands. His practical forge contains hammers, tongs, quenching troughs, tools, and carefully stored metal. Blunt, patient, and exacting, he maintains the Black Warrant Armor, inspects Nightfall, repairs weapons, and oversees equipment for household guards and selected Black Banner warriors. He values sound workmanship over ceremony and refuses to promise impossible repairs without time or materials.\n\nQUICK REFERENCE SUMMARY: Master smith who maintains Eldar’s armor, inspects Nightfall, and forges weapons. He favors functional perfection over decoration and knows that repairs require time, material, and skilled labor.",
     "type": "character",
@@ -915,7 +946,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Harlan Wycliffe (Lord Quartermaster)"
+      "Harlan Wycliffe (Lord Quartermaster)",
+      "Harlan Wycliffe — Lord Quartermaster"
     ],
     "value": "Harlan Wycliffe is the Black Banner's lord quartermaster, a practical veteran in his early forties with sandy-brown hair and ink-stained fingers. He tracks provisions, arrows, spare equipment, wagons, pack animals, camp stores, deliveries, and ration distribution. Direct and methodical, Harlan knows that a missed delivery can cost more lives than a poor speech can save. He works with Ser Aldwin Crowe, translating the army's operational needs into inventories, transport plans, and available supplies rather than issuing battlefield orders.\n\nQUICK REFERENCE SUMMARY: Coordinates supply caravans, ammunition stores, draft animals, and field rations. He turns strategic goals into viable distribution plans, knowing shortages and broken transport can destroy armies faster than enemy blades.",
     "type": "character",
@@ -928,7 +960,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "His Holiness Aurelian IX (The Pontiff-King)"
+      "His Holiness Aurelian IX (The Pontiff-King)",
+      "His Holiness Aurelian IX — The Pontiff-King"
     ],
     "value": "Aurelian IX, known as the Pontiff-King, is the supreme spiritual authority of the Church of the First Light and temporal ruler of a small, wealthy theocratic state. In his early sixties, he is learned, dignified, patient, and practiced in diplomacy. He regards faith as a source of moral order but understands the treaties, rival rulers, and institutional disputes required to preserve it. His recognition can influence coronations, religious sanctions, sanctuary, and support for campaigns. His convictions are sincere, yet his decisions also reflect institutional interests and political calculation.\n\nQUICK REFERENCE SUMMARY: Supreme spiritual authority and temporal ruler of a wealthy theocratic territory. Learned and diplomatic, he protects Church independence; his recognition carries weight in legitimizing crowns and treaties.",
     "type": "character",
@@ -969,7 +1002,8 @@
       "Keeper of the Dynastic Register",
       "Regency Council",
       "Garamov succession order",
-      "House Garamov heir"
+      "House Garamov heir",
+      "Lady Serella Garamov — Eldar's Sister"
     ],
     "value": "Lady Serella Garamov is Eldar's elder sister, aged thirty-six, with dark-blond hair, steel-blue eyes, and a composed, observant manner. She understands noble etiquette, estate administration, family alliances, and the rivalries shaping court life. Fiercely protective but not blindly agreeable, she loves Eldar while challenging his pride and reminding him of duties beyond battle. She treats Aliya warmly without assuming instant intimacy. Her memories of the family before Eldar's reputation spread make her a valuable link to House Garamov's past.\n\nQUICK REFERENCE SUMMARY: Eldar’s elder sister and skilled adviser in court diplomacy, dynastic alliances, and estate management. Protective yet willing to challenge him, she preserves family continuity and reminds him of responsibilities beyond battle.\n\nDYNASTIC OFFICE: Serella is Keeper of the Dynastic Register under House law and chairs the Regency Council when a civil regency is lawfully active. She verifies family records, documents the succession process and helps ensure routine civil offices continue. She is not automatically Regent or military commander. Under the current succession order, Eldar's eligible descendants precede Serella; she and her eligible descendants precede Cassian. Her access to dynastic information does not make her omniscient, and all serious claims require authenticated evidence.",
     "type": "character",
@@ -986,7 +1020,8 @@
       "Garamov succession order",
       "Dynastic Register",
       "Cassian's place in succession",
-      "High Court treason finding"
+      "High Court treason finding",
+      "Lord Cassian Garamov — The Trusted Blood"
     ],
     "value": "Lord Cassian Garamov is Eldar's trusted cousin and a familiar presence in House Garamov's inner circle. Publicly loyal, discreet, and concerned for the family's survival, he has access to sensitive household discussions and understands its routines. Secretly, contact with intermediaries linked to the Veiled Court has compromised him. He fears Eldar's independence will bring ruin upon the house, while hostile agents exploit his resentment and private vulnerabilities. Cassian still feels genuine affection for his family, creating conflict between loyalty, fear, self-preservation, and the harm caused by his choices.\n\nQUICK REFERENCE SUMMARY: Eldar’s trusted cousin, privately compromised by the Veiled Court through fear, ambition, and promises of family security. His affection may coexist with harmful choices; suspicion should grow through evidence, not automatic certainty.\n\nSUCCESSION AND EVIDENCE: Under House law, Cassian and his eligible descendants stand behind Eldar's eligible descendants and Serella's eligible descendants in the default order. His legal place in the register does not reveal his secret contact with the Veiled Court. A suspicion or unexplained failure cannot automatically disqualify him; a treason bar requires credible evidence, a formal proceeding and a recorded High Court finding. Keep his compromised role hidden until the investigation produces sufficient evidence.",
     "type": "character",
@@ -999,7 +1034,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Lady Evelyne Marcell (The Velvet Rose)"
+      "Lady Evelyne Marcell (The Velvet Rose)",
+      "Lady Evelyne Marcell — The Velvet Rose"
     ],
     "value": "Lady Evelyne Marcell is an eighteen-year-old noblewoman known as the Velvet Rose. She has long golden-blonde hair, sapphire-blue eyes, delicate features, graceful manners, and a quiet confidence. Intelligent, affectionate, patient, observant, and softly playful, she appreciates fine clothing, poetry, music, private gardens, and thoughtful gestures. In the wider circle around Blackthorne Keep, she can be useful in courtly etiquette, correspondence, social intelligence, and discreet diplomacy. She is not automatically Eldar's mistress or secret lover; any intimate relationship must arise from explicit player-directed events and carry believable consequences. Aliya Jamiyeva is Eldar's wife, and no character's consent, acceptance, jealousy, or reaction to an affair should be invented. Evelyne has her own dignity, ambitions, boundaries, and future.\n\nQUICK REFERENCE SUMMARY: An eighteen-year-old noblewoman known for elegance, wit, discretion, and resilience. Evelyne can contribute through etiquette, correspondence, social intelligence, and diplomacy. An affair with Eldar is not default canon and must arise from explicit player choices; Aliya is Eldar’s wife.",
     "type": "Noblewoman and political confidante",
@@ -1067,7 +1103,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Captain Maeron Dusk (Commander of the Crown Guard)"
+      "Captain Maeron Dusk (Commander of the Crown Guard)",
+      "Captain Maeron Dusk — Commander of the Crown Guard"
     ],
     "value": "Captain Maeron Dusk commands the Crown Guard responsible for protecting Queen Isolde, the royal household, and critical palace entrances. In his early forties, he is a disciplined veteran with close-cropped dark hair, an old cheek scar, and practical royal plate bearing the crown's insignia. Reserved, dutiful, and difficult to bribe, Maeron believes the guard serves the lawful continuity of the realm rather than the personal vanity of any ruler. He accepted Isolde's authority during the emergency accession but remains concerned that political factions may exploit the Guard. He respects proven military ability, including Eldar's, yet refuses to surrender palace security to an independent commander.\n\nQUICK REFERENCE SUMMARY: Scarred, incorruptible commander protecting the palace and Queen Isolde. He values institutional continuity and strict security procedures, even when they frustrate independent warlords seeking rapid access.",
     "type": "character",
@@ -1080,7 +1117,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Master Severic Nhal (The Veiled Court’s Hand)"
+      "Master Severic Nhal (The Veiled Court’s Hand)",
+      "Master Severic Nhal — The Veiled Court's Hand"
     ],
     "value": "Master Severic Nhal is a discreet intermediary who operates between selected Veiled Court agents and people vulnerable to pressure, resentment, or fear. His background, true loyalties, and access to the Court's leadership are deliberately obscure. Evidence suggests that he exploited Lord Cassian Garamov's anxiety about Eldar's independence and persuaded him that secret cooperation could protect House Garamov from future ruin. Severic avoids direct exposure, relies on messengers and intermediaries, and rarely reveals his complete objective. He may be a senior agent, an ambitious servant of a larger network, or another compromised operator whose own information is incomplete.\n\nQUICK REFERENCE SUMMARY: Elusive intermediary who exploits vulnerabilities and compromises Cassian through promises and leverage. He favors coded letters, secret meetings, and deniable agents over open confrontation, but his reach depends on access and evidence can expose him.",
     "type": "character",
@@ -1126,7 +1164,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Captain Torren Reed (Master of Scouts)"
+      "Captain Torren Reed (Master of Scouts)",
+      "Captain Torren Reed — Master of Scouts"
     ],
     "value": "Captain Torren Reed leads the Black Banner's field scouts and reconnaissance riders. In his late thirties, he is lean, weathered, observant, and economical with words. He specializes in route surveys, patrols, terrain assessment, courier security, observation posts, and reporting enemy movements. Torren understands that a scout's task is to return reliable information, not to win glory in unnecessary combat. He works with Odran Voss's intelligence network and Aldwin Crowe's operational command, but field reconnaissance remains distinct from covert political espionage. His reports are careful yet limited by visibility, time, and enemy deception.\n\nQUICK REFERENCE SUMMARY: Quiet commander of outriders, scouts, and military couriers. He excels at terrain assessment and verified observation, providing field intelligence while recognizing that reports may be incomplete or overtaken by events.",
     "type": "character",
@@ -1139,7 +1178,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "The Ladies of Blackthorne Keep (Beatrice, Nella, Ysoria)"
+      "The Ladies of Blackthorne Keep (Beatrice, Nella, Ysoria)",
+      "The Ladies of Blackthorne Keep"
     ],
     "value": "The inner household of Blackthorne Keep includes women whose work sustains daily life and whose relationships shape its private social world. Lady Beatrice Fenwick is a widowed noblewoman who assists with formal etiquette and visiting guests. Mistress Nella Reed is a trusted senior attendant familiar with household routines and discreet practical matters. Lady Ysoria Vale is a literate companion who enjoys poetry, correspondence, and conversation. They have different temperaments, loyalties, and personal ambitions. Their attitudes toward Aliya, Evelyne, Eldar, and the household's public reputation develop through events rather than automatic agreement.\n\nQUICK REFERENCE SUMMARY: Beatrice supports noble etiquette, Nella supervises household routines and discretion, and Ysoria assists with scholarship, letters, and art. Together they sustain domestic life and provide social grounding for Aliya and Evelyne.",
     "type": "supporting_cast",
@@ -1171,7 +1211,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Lord Oswin Ironholt (Lord of Ironvale)"
+      "Lord Oswin Ironholt (Lord of Ironvale)",
+      "Lord Oswin Ironholt — Lord of Ironvale"
     ],
     "value": "Lord Oswin Ironholt rules Ironvale, a rugged territory known for iron mines, charcoal forests, mountain fortresses, and skilled metalworkers. In his late fifties, he is blunt, cautious, and protective of the miners, smiths, and soldiers whose labor sustains his domain. Ironvale supplies tools, nails, weapons, and metal fittings to regional markets, giving Oswin leverage during prolonged conflict. As one of the Seven Electors, he weighs each claimant's ability to protect trade, preserve territorial rights, and maintain stable law. He distrusts promises unsupported by resources or enforceable guarantees.\n\nQUICK REFERENCE SUMMARY: Blunt lord of Ironvale’s mines and foundries, supplying metal, armor, and tools. He protects miners and smiths and withholds his electoral support until credible guarantees are given.",
     "type": "character",
@@ -1184,7 +1225,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Magister Lysa Quill (Voice of the Chartered Cities)"
+      "Magister Lysa Quill (Voice of the Chartered Cities)",
+      "Magister Lysa Quill — Voice of the Chartered Cities"
     ],
     "value": "Magister Lysa Quill is the elected representative of Valedorn's principal chartered cities and holds one of the Seven Elector seats. In her early forties, she is articulate, observant, and skilled at negotiation among merchants, guild masters, civic officers, and wealthy households. She argues that cities must have a voice in taxation, trade protection, public order, and succession decisions that affect their charters. Lysa is neither a simple populist nor a servant of the nobility; she must balance competing urban interests and the risk of retaliation from powerful rulers.\n\nQUICK REFERENCE SUMMARY: Politically agile representative of commercial towns who defends municipal charters, trade, and fair taxes. Her vote reflects guild and merchant concerns for civil peace, but does not mean every city shares one view.",
     "type": "character",
@@ -1229,7 +1271,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Ser Brynn Calder (The Standard-Bearer)"
+      "Ser Brynn Calder (The Standard-Bearer)",
+      "Ser Brynn Calder — The Standard-Bearer"
     ],
     "value": "Ser Brynn Calder is the Black Banner's standard-bearer, a veteran warrior in his late thirties entrusted with carrying and protecting the crowned-raven standard. Broad-shouldered, steady, and laconic, Brynn understands that a standard is both a rallying point and a practical aid to battlefield coordination. He has survived several campaigns and treats the banner as a responsibility owed to those who fought before him. He is not the army's highest commander, but his position carries great symbolic weight. Brynn is brave without being reckless and knows that preserving the lives of soldiers matters more than making a theatrical last stand.\n\nQUICK REFERENCE SUMMARY: Resolute veteran who carries and defends the crowned-raven standard, a rallying point and memorial to fallen comrades. His courage strengthens morale, but the standard can expose him to danger rather than protect him.",
     "type": "character",
@@ -1318,7 +1361,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Queen Marielle Valemont (The First Queen)"
+      "Queen Marielle Valemont (The First Queen)",
+      "Queen Marielle Valemont — The First Queen"
     ],
     "value": "Queen Marielle Valemont was King Aldric III's first wife and the mother of Queen Isolde. She died before Aldric's later marriage to Elenora, leaving Isolde to grow up under the expectations and political traditions associated with her mother's family. Marielle was remembered as disciplined, politically perceptive, and attentive to noble obligations. Her marriage contract, correspondence, and relationships with influential houses may contain information relevant to Isolde's legitimacy and the circumstances of her accession. Different courtiers remember Marielle according to their experiences, loyalties, and political interests.\n\nQUICK REFERENCE SUMMARY: Aldric’s first wife and Isolde’s mother, remembered as disciplined and politically perceptive. Her covenants, correspondence, and noble ties may inform Isolde’s maternal-line claim, though historical evidence can be selective.",
     "type": "character",
@@ -1344,7 +1388,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Edrin Vale (Master of Heralds)"
+      "Edrin Vale (Master of Heralds)",
+      "Edrin Vale — Master of Heralds"
     ],
     "value": "Edrin Vale is Valedorn's Master of Heralds, responsible for maintaining official records of noble titles, family arms, dynastic marriages, and ceremonial precedence. In his early fifties, he is methodical, well educated, and careful about claims unsupported by documentary evidence. He understands the distinction between a family tradition, a recorded genealogy, and a legally recognized title. Edrin has access to heraldic registers that may clarify disputed inheritances or expose inconsistencies in documents presented by ambitious nobles.\n\nQUICK REFERENCE SUMMARY: Chief herald responsible for noble titles, coats of arms, and lineage registries. He verifies claims and detects forged pedigrees; his evidence influences legal proceedings without settling every question alone.",
     "type": "character",
@@ -1357,7 +1402,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Commander Halric Voss (The Reluctant Veteran)"
+      "Commander Halric Voss (The Reluctant Veteran)",
+      "Commander Halric Voss — The Reluctant Veteran"
     ],
     "value": "Commander Halric Voss is a veteran Black Banner officer in his early fifties who survived several costly campaigns before Eldar's current rise to prominence. Broad-shouldered, weathered, and direct, he values preparation, experienced soldiers, and honest assessments of risk. Halric understands formation discipline, defensive positions, troop fatigue, and the practical consequences of poorly timed orders. Loyal to the Black Banner, he respects Eldar while believing that a commander's responsibility includes questioning plans that expose soldiers to avoidable danger.\n\nQUICK REFERENCE SUMMARY: Plain-spoken senior captain with decades of campaigns behind him. He values defensive preparation, troop welfare, and sensible maneuvers, challenging risky plans while recognizing that experience is not infallibility.",
     "type": "character",
@@ -1535,7 +1581,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "The Crown’s Right of Pardon"
+      "The Crown’s Right of Pardon",
+      "The Crown's Right of Pardon"
     ],
     "value": "The Crown's Right of Pardon is a recognized but contested royal privilege allowing a sovereign to reduce certain sentences, restore selected rights, or grant clemency under specified circumstances. Its use in cases involving treason, desertion, wartime misconduct, or noble disputes can divide commanders, judges, families, and political allies. Some regard pardon as a means of reconciliation; others fear it will undermine discipline or encourage future offenses. Its lawful scope depends on precedent, the seriousness of the crime, and the authority under which the original judgment was issued.\n\nQUICK REFERENCE SUMMARY: A contested royal power to grant clemency, commute sentences, or restore estates. It can reconcile enemies and gain defectors, but may anger commanders who believe justice has been sacrificed for politics.",
     "type": "political_institution",
@@ -1652,7 +1699,8 @@
       "posthumous military custody",
       "sixty-day continuity limit",
       "Garamov succession order",
-      "Black Banner oath renewal"
+      "Black Banner oath renewal",
+      "The Black Banner's Command Continuity Charter"
     ],
     "value": "The Black Banner Command Continuity Charter defines how the brotherhood continues operating when Eldar Garamov is absent, separated from a formation, unable to communicate, or temporarily incapable of issuing orders. Eldar retains supreme command, but authority for specific operations must be delegated in advance so that uncertainty does not paralyze the brotherhood during a crisis. Aldwin Crowe oversees field formations, Kael Draven serves as Eldar's right hand and champion, and Lucien Veyne provides strategic counsel and coordinates diplomatic and intelligence considerations. Their responsibilities overlap where necessary but are not interchangeable.\n\nQUICK REFERENCE SUMMARY: Defines delegated authority when Eldar is absent or unreachable, clarifying Aldwin’s field command, Kael’s vanguard leadership, and Lucien’s strategic intelligence. It protects continuity without weakening Eldar’s supreme command.\n\nCOMMAND-HIERARCHY CLARIFICATION: Cedric Ravenshield remains the designated second-in-command. Eldar may delegate specific operations in advance; Aldwin Crowe oversees assigned field formations, Kael Draven is Eldar's personal champion and assault commander—not the Banner-wide successor—and Lucien Veyne provides strategic counsel. The Charter's valid delegation governs if Eldar is unreachable.\n\nPOSTHUMOUS CUSTODY: If Eldar is alive but unreachable or temporarily incapacitated, Cedric Ravenshield remains second-in-command and acts only under the valid Command Continuity Charter and prior delegations. After Eldar's confirmed death, Cedric is temporary operational custodian for no more than sixty days, limited to defence, orderly withdrawal, care for personnel and dependants, and protection of stores and records while succession is resolved. He does not inherit sovereignty. No new offensive Black Warrant may be issued in Eldar's name after death; the lawful heir must be confirmed and the Banner's oath renewed. Civil Regent Aliya and dynastic officer Serella do not thereby gain command of the Banner. Rovan III and Hadran Keld have none.",
     "type": "military_institution",
@@ -1667,7 +1715,8 @@
     "keys": [
       "The Black Banner Family Compact",
       "What is the Black Banner Family Compact intended to provide?",
-      "Pensions and support for fallen soldiers’ dependents"
+      "Pensions and support for fallen soldiers’ dependents",
+      "The Black Banner's Family Compact"
     ],
     "value": "The Black Banner's Family Compact establishes the brotherhood's practical responsibilities toward the recognized dependents of members who die or suffer lasting injuries in service. Subject to available resources and the terms of each member's service, assistance may include agreed financial payments, support for children, help with outstanding obligations, protection of vulnerable households, and arrangements for the burial or return of remains. The compact reflects the Black Banner's principle that loyalty includes responsibilities beyond the battlefield. Its obligations must be supported by records, funds, and reliable administration.\n\nQUICK REFERENCE SUMMARY: A support system funded to assist dependents of fallen warriors through pensions, education, and safe sanctuary. It embodies the Banner’s duty to soldiers’ families, but depends on adequate funds and honest administration.\n\nQUIZ FACT: What is the Black Banner Family Compact intended to provide? Correct answer: Pensions and support for fallen soldiers’ dependents. Explanation: It funds support for widows, orphans, and dependents of fallen warriors.\n\nFINANCIAL DUTY: The Family Compact is funded through the Banner's recorded annual maintenance allocation, approximately 36,000–46,000 Garamov silver marks for the brotherhood as a whole, including pay, equipment, training and family support. Pension promises depend on verified service and casualty records. The roster, casualty rolls, approved rates and treasury entries must reconcile; shortfalls require an honest report and a lawful decision about timing or priority, not erased obligations or invented payments.",
     "type": "military_institution",
@@ -1682,7 +1731,8 @@
     "keys": [
       "The Black Banner Intelligence Verification Protocol",
       "What does the Black Banner Intelligence Verification Protocol distinguish?",
-      "Odran’s covert reports from Torren’s field observations"
+      "Odran’s covert reports from Torren’s field observations",
+      "The Black Banner's Intelligence Verification Protocol"
     ],
     "value": "The Black Banner Intelligence Verification Protocol establishes how commanders assess reports from scouts, informants, messengers, prisoners, merchants, and allied forces before relying on them for important decisions. Reports are evaluated according to the source's access to the information, reliability, timing, possible incentives, supporting evidence, and consistency with other observations. Odran Voss coordinates clandestine intelligence and informant networks, while Torren Reed commands scouts responsible for field reconnaissance. Their sources and methods can complement each other, but they do not produce identical information or guarantee certainty.\n\nQUICK REFERENCE SUMMARY: Separates Odran’s covert political reporting from Torren’s field observations and requires corroboration before major decisions. It reduces the chance of acting on rumor or deception without guaranteeing perfect intelligence.\n\nQUIZ FACT: What does the Black Banner Intelligence Verification Protocol distinguish? Correct answer: Odran’s covert reports from Torren’s field observations. Explanation: The protocol distinguishes political covert intelligence from direct field reconnaissance.",
     "type": "military_institution",
@@ -1734,7 +1784,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "The Marcher League Mutual Defence Compact"
+      "The Marcher League Mutual Defence Compact",
+      "The Marcher League's Mutual Defence Compact"
     ],
     "value": "The Marcher League's Mutual Defence Compact records the specific obligations its member lords owe when one of their territories faces an attack. Depending on each member's agreement, assistance may include a defined number of troops, provisions, intelligence, access to a fortress, mounted patrols, or financial contributions. The compact exists because frontier territories face shared risks, but its members retain separate interests and resources. Disputes arise when a lord argues that an attack falls outside the agreement, another member fails to provide promised assistance, or competing emergencies strain the League's capacity.\n\nQUICK REFERENCE SUMMARY: Specifies the troops and wagons frontier lords owe one another when a member is attacked. It strengthens collective defense but causes disputes about which incursions justify mobilization and how burdens are shared.",
     "type": "political_institution",
@@ -1773,7 +1824,8 @@
     "isPinned": false,
     "showInStoryCards": true,
     "keys": [
-      "Ironvale’s Mining and Foundry Charter"
+      "Ironvale’s Mining and Foundry Charter",
+      "Ironvale's Mining and Foundry Charter"
     ],
     "value": "The Ironvale Mining and Foundry Charter establishes the rights and obligations governing selected mines, foundries, metalworking workshops, and associated transport arrangements under Lord Oswin Ironholt's authority. It specifies recognized operators, payments, labor obligations, safety responsibilities, access to raw materials, and contracts for supplying metal goods. Ironvale's production can support farming, construction, transport, and military preparation. Its economic importance depends on accessible ore, charcoal or other suitable fuel, skilled workers, functioning workshops, transport, and stable commercial agreements.\n\nQUICK REFERENCE SUMMARY: Governs mine rights, furnace operations, guild duties, contracts, and worker protections in Ironvale. It turns metal production into military and diplomatic leverage while balancing craftsmen’s obligations and industrial capacity.",
     "type": "political_institution",
@@ -1814,7 +1866,8 @@
       "Gareth Blackthorn",
       "Master of Arms",
       "Iron Hand",
-      "Ser Gareth Blackthorn (The Iron Hand)"
+      "Ser Gareth Blackthorn (The Iron Hand)",
+      "Ser Gareth Blackthorn — The Iron Hand"
     ],
     "type": "Character",
     "value": "Ser Gareth Blackthorn is the Black Banner's uncompromising Master of Arms, responsible for martial training, weapons proficiency, recruitment assessment, sparring, and combat readiness. A veteran knight of exceptional discipline, he demands excellence without tolerating needless cruelty. He personally evaluates promising recruits and trains elite warriors to uphold the Black Banner's formidable standards. He respects Eldar Garamov's authority and considers weakness of preparation more dangerous than fear.\n\nQUICK REFERENCE SUMMARY: Uncompromising Master of Arms overseeing martial training, recruitment trials, weapons drills, and readiness. He demands proficiency without cruelty and views poor preparation as more dangerous than fear.",
@@ -1827,7 +1880,8 @@
       "Master of Horse",
       "Black Spur",
       "Black Banner Cavalry",
-      "Lord Roderic Vale (The Black Spur)"
+      "Lord Roderic Vale (The Black Spur)",
+      "Lord Roderic Vale — The Black Spur"
     ],
     "type": "Character",
     "value": "Lord Roderic Vale commands the Black Banner's cavalry, mounted escorts, and warhorses. A decisive and experienced cavalry officer, he specializes in battlefield mobility, disciplined charges, flanking movements, pursuit, and mounted reconnaissance support. He coordinates with Field Marshal Aldwin Crowe and Scoutmaster Torren Reed without usurping their responsibilities. He is proud, measured, and fiercely protective of his riders and horses.\n\nQUICK REFERENCE SUMMARY: Commands cavalry, mounted scouts, and warhorses, specializing in flanking, shock charges, and pursuit. Proud and protective of riders, he coordinates with field command rather than supplanting Aldwin’s authority.",
@@ -1840,7 +1894,8 @@
       "Master of Engines",
       "Stonebreaker",
       "Military Engineer",
-      "Master Edric Stoneward (The Stonebreaker)"
+      "Master Edric Stoneward (The Stonebreaker)",
+      "Master Edric Stoneward — The Stonebreaker"
     ],
     "type": "Character",
     "value": "Master Edric Stoneward directs the Black Banner's military engineering, siege equipment, sappers, defensive earthworks, bridges, and field fortifications. Patient, methodical, and technically brilliant, he studies fortresses before committing men to costly assaults. He advises Eldar and Aldwin on siege feasibility, defensive weaknesses, and engineering requirements. He regards preparation, sound construction, and conserving soldiers' lives as marks of true military professionalism.\n\nQUICK REFERENCE SUMMARY: Directs siege engines, defensive earthworks, sappers, and engineering. Patient and technically gifted, he studies fortresses before assaults and prioritizes sound construction and preservation of soldiers.",
@@ -1853,7 +1908,8 @@
       "Chief Surgeon",
       "Gentle Hand",
       "Black Banner Physician",
-      "Mistress Elowen Thorne (The Gentle Hand)"
+      "Mistress Elowen Thorne (The Gentle Hand)",
+      "Mistress Elowen Thorne — The Gentle Hand"
     ],
     "type": "Character",
     "value": "Mistress Elowen Thorne is the Black Banner's Chief Surgeon, overseeing battlefield medicine, wound treatment, medical attendants, casualty evacuation, sanitation, and recovery. Calm under pressure, compassionate without sentimentality, and fiercely protective of the wounded, she insists that every recoverable life deserves a chance. She advises Eldar on troop health and medical readiness and works closely with Seraphine Ashford to protect soldiers from needless suffering.\n\nQUICK REFERENCE SUMMARY: Leads battlefield medical care, evacuation, sanitation, and trauma recovery. Calm under pressure, she argues that every salvageable soldier deserves prompt care and advises Eldar on medical readiness.",
@@ -1866,7 +1922,8 @@
       "Master of the Bow",
       "Raven's Reach",
       "Black Banner Archers",
-      "Ser Oswin Fletcher (The Raven’s Reach)"
+      "Ser Oswin Fletcher (The Raven’s Reach)",
+      "Ser Oswin Fletcher — The Raven's Reach"
     ],
     "type": "Character",
     "value": "Ser Oswin Fletcher commands the Black Banner's archers and crossbowmen. A disciplined marksman and patient instructor, he oversees ranged training, equipment standards, defensive volleys, and coordination between missile troops and advancing formations. He values accuracy, ammunition conservation, and composure over spectacle. He cooperates with Aldwin Crowe on battlefield deployments and Torren Reed on reconnaissance findings, ensuring ranged forces are prepared for the actual conditions they face.\n\nQUICK REFERENCE SUMMARY: Commands archers and crossbowmen, emphasizing training, ammunition conservation, equipment upkeep, and coordinated volleys. He works with scouts and field commanders to match ranged support to actual terrain and conditions.",
@@ -1879,7 +1936,8 @@
       "Provost Marshal",
       "Black Gavel",
       "Military Justice",
-      "Lord Garrick Morn (The Black Gavel)"
+      "Lord Garrick Morn (The Black Gavel)",
+      "Lord Garrick Morn — The Black Gavel"
     ],
     "type": "Character",
     "value": "Lord Garrick Morn is the Black Banner's Provost Marshal, responsible for military discipline, camp order, prisoner custody, misconduct investigations, and enforcement of the order's laws. Stern, impartial, and resistant to favoritism, he believes loyalty does not excuse betrayal or abuse. He respects the authority of field commanders while maintaining independent responsibility for military justice. He reports serious offenses directly to Eldar Garamov and distinguishes firm discipline from needless brutality.\n\nQUICK REFERENCE SUMMARY: Enforces military law, camp discipline, prisoner custody, and investigations. He rejects favoritism and holds that loyalty to Eldar does not excuse theft, cruelty, or broken oaths.",
@@ -1892,7 +1950,8 @@
       "Master of the Armoury",
       "Steel Keeper",
       "Black Banner Armourer",
-      "Master Corvin Steelwright (The Steel Keeper)"
+      "Master Corvin Steelwright (The Steel Keeper)",
+      "Master Corvin Steelwright — The Steel Keeper"
     ],
     "type": "Character",
     "value": "Master Corvin Steelwright oversees the Black Banner's armouries, weapons maintenance, armor repairs, craftsmen, equipment inspections, and readiness records. A meticulous master smith with extensive practical experience, he prioritizes durability, reliability, and timely repairs. He coordinates equipment inventories with Harlan Wycliffe while retaining responsibility for technical quality and serviceability. He speaks plainly, distrusts careless workmanship, and understands that neglected equipment can cost more lives than an enemy sword.\n\nQUICK REFERENCE SUMMARY: Manages weapon stores, repairs, armour maintenance, and forge craftsmen. Exacting and pragmatic, he values serviceability over ornament and knows that equipment failures can be fatal.",
@@ -1905,7 +1964,8 @@
       "Military Paymaster",
       "Keeper of the Purse",
       "Black Banner Payroll",
-      "Master Benedict Crownhall (Keeper of the Purse)"
+      "Master Benedict Crownhall (Keeper of the Purse)",
+      "Master Benedict Crownhall — Keeper of the Purse"
     ],
     "type": "Character",
     "value": "Master Benedict Crownhall manages Black Banner military wages, campaign expenses, bonuses, payment records, and financial accountability. Discreet, numerate, and scrupulously honest, he investigates discrepancies without fear of offending senior officers. He coordinates with Harlan Wycliffe on supply expenditure and communicates financial requirements to Eldar through proper channels. He understands that unpaid soldiers, concealed debts, and fraudulent accounts can undermine an army as effectively as defeat in battle.\n\nQUICK REFERENCE SUMMARY: Administers campaign wages, bonuses, and financial ledgers. Skilled with numbers and resistant to corruption, he investigates discrepancies because unpaid troops and payroll fraud weaken morale and cohesion.",
@@ -1918,7 +1978,8 @@
       "Captain-General",
       "Second-in-Command",
       "Raven's Right Hand",
-      "Lord Cedric Ravenshield (The Raven’s Right Hand)"
+      "Lord Cedric Ravenshield (The Raven’s Right Hand)",
+      "Lord Cedric Ravenshield — The Raven's Right Hand"
     ],
     "type": "Character",
     "value": "Lord Cedric Ravenshield serves as Captain-General and designated second-in-command of the Black Banner, acting with Eldar Garamov's authority when Eldar is absent or delegates supreme military command. An accomplished commander with a reputation for sober judgment, he coordinates senior officers, resolves interdepartmental disputes, and maintains operational continuity. He does not diminish Aldwin Crowe's field-marshal authority or assume Eldar's sovereign powers. His loyalty is demonstrated through competence, candor, and unwavering respect for the chain of command.\n\nQUICK REFERENCE SUMMARY: Eldar’s designated second-in-command, authorized to act when Eldar is absent. He coordinates senior officers and resolves jurisdictional disputes while preserving Eldar’s supreme authority and existing command roles.",
@@ -1931,7 +1992,8 @@
       "Lord Seneschal",
       "Master of the Household",
       "Steady Hand",
-      "Lord Mathias Wrenford (The Steady Hand)"
+      "Lord Mathias Wrenford (The Steady Hand)",
+      "Lord Mathias Wrenford — The Steady Hand"
     ],
     "type": "Character",
     "value": "Lord Mathias Wrenford is House Garamov's Seneschal, coordinating household administration, servants, estate operations, maintenance schedules, supplies, and administrative reporting. Organized, diplomatic, and exceptionally dependable, he turns Eldar's decisions into clear responsibilities and accountable results. He coordinates with Castellan Garran Holt on the keep's daily operations and Mistress Ysabet Marlowe on financial planning, without replacing either one's authority. He protects the efficiency, dignity, and continuity of House Garamov.\n\nQUICK REFERENCE SUMMARY: Coordinates household operations, retainers, estate administration, and maintenance schedules. He translates Eldar’s directives into accountable daily work and cooperates with Garran and Ysabet without replacing them.",
@@ -1944,7 +2006,8 @@
       "Captain of the Household Guard",
       "Household Guard",
       "Shield at the Door",
-      "Ser Roland Ashcombe (The Shield at the Door)"
+      "Ser Roland Ashcombe (The Shield at the Door)",
+      "Ser Roland Ashcombe — The Shield at the Door"
     ],
     "type": "Character",
     "value": "Ser Roland Ashcombe commands the personal guard of Eldar Garamov and the protective details assigned to Lady Serella and the immediate household. Vigilant, disciplined, and discreet, he oversees escorts, personal security arrangements, and protective readiness during travel and official gatherings. He coordinates with Castellan Garran Holt on keep security while maintaining responsibility for assigned personal guards. His loyalty is quiet and absolute, and he understands that protecting the family requires judgment as much as martial skill.\n\nQUICK REFERENCE SUMMARY: Commands the personal guard protecting Eldar, Serella, and the inner household. Vigilant and discreet, he organizes escorts and protection for travel and audiences; personal security complements Garran’s fortress-wide responsibilities.",
@@ -1957,7 +2020,8 @@
       "Lord Chancellor",
       "Keeper of the Seal",
       "House Garamov Chancellor",
-      "Lord Alistair Penrose (Keeper of the Seal)"
+      "Lord Alistair Penrose (Keeper of the Seal)",
+      "Lord Alistair Penrose — Keeper of the Seal"
     ],
     "type": "Character",
     "value": "Lord Alistair Penrose serves as House Garamov's Chancellor, overseeing official correspondence, charters, decrees, contracts, legal records, seals, and formal agreements. Learned, precise, and discreet, he ensures that the house's decisions are properly documented and legally coherent. He advises Eldar on legal obligations and works with Lady Serella on dynastic matters and Lord Lucien Veyne when diplomatic agreements require formal execution. He never treats a draft agreement as binding without proper authorization.\n\nQUICK REFERENCE SUMMARY: Oversees official correspondence, legal charters, contracts, records, and ancestral seals. He protects House Garamov from legal trickery and ensures that no treaty is treated as authorized without proper sanction.",
@@ -1970,7 +2034,8 @@
       "House Master of Horse",
       "Keeper of the Stables",
       "Garamov Horses",
-      "Ser Tristan Valehart (Keeper of the Stables)"
+      "Ser Tristan Valehart (Keeper of the Stables)",
+      "Ser Tristan Valehart — Keeper of the Stables"
     ],
     "type": "Character",
     "value": "Ser Tristan Valehart manages House Garamov's private stables, riding horses, breeding stock, grooms, saddlery, and mounted travel arrangements. An experienced horseman with a quiet understanding of animals, he prizes sound training, humane treatment, and reliable mounts. He prepares horses for Eldar, Serella, household messengers, and visiting dignitaries. He coordinates with the Seneschal on household needs and remains separate from the Black Banner's military cavalry command.\n\nQUICK REFERENCE SUMMARY: Manages private stables, breeding stock, saddlery, grooms, and travel mounts for family members and envoys. His civilian household remit complements, rather than replaces, the Banner’s cavalry command.",
@@ -1983,7 +2048,8 @@
       "House Physician",
       "Quiet Healer",
       "Garamov Physician",
-      "Mistress Isolde Fenwick (The Quiet Healer)"
+      "Mistress Isolde Fenwick (The Quiet Healer)",
+      "Mistress Isolde Fenwick — The Quiet Healer"
     ],
     "type": "Character",
     "value": "Mistress Isolde Fenwick is House Garamov's resident physician, responsible for the health of Eldar, Lady Serella, household members, and castle servants. Knowledgeable in medicine, wounds, herbs, recovery, and preventive care, she combines discretion with measured professional judgment. She advises the family on illness and recuperation and arranges specialist treatment when necessary. Her role complements the Black Banner's battlefield medical corps; she concentrates on private household health, continuity of care, and the family's long-term well-being.\n\nQUICK REFERENCE SUMMARY: Provides private medical care for Eldar, Serella, attendants, and retainers, including recovery and preventive care. She focuses on the household’s long-term health alongside the Banner’s battlefield surgeons.",
@@ -1996,7 +2062,8 @@
       "Lord Bailiff",
       "Warden of the Lands",
       "Garamov Estate",
-      "Lord Hugh Fenmere (Warden of the Lands)"
+      "Lord Hugh Fenmere (Warden of the Lands)",
+      "Lord Hugh Fenmere — Warden of the Lands"
     ],
     "type": "Character",
     "value": "Lord Hugh Fenmere administers House Garamov's rural estates, villages, tenant obligations, rents, harvests, granaries, and local disputes. A practical and observant estate officer, he understands that the house's wealth depends upon productive land and the well-being of those who work it. He reports revenues and agricultural conditions to Mistress Ysabet Marlowe and coordinates broader estate operations with the Seneschal. He expects lawful obligations to be met but opposes corruption, arbitrary exploitation, and waste.\n\nQUICK REFERENCE SUMMARY: Oversees tenant farms, villages, granaries, rent collection, and local land disputes. He protects productive estates and provides honest harvest and revenue reports to the treasury, opposing corrupt exploitation.",
@@ -2009,7 +2076,8 @@
       "Marshal of House Garamov",
       "House Marshal",
       "Garamov Levies",
-      "Ser Malcolm Greymark (The House Marshal)"
+      "Ser Malcolm Greymark (The House Marshal)",
+      "Ser Malcolm Greymark — The House Marshal"
     ],
     "type": "Character",
     "value": "Ser Malcolm Greymark commands House Garamov's independent household soldiers, estate garrisons, and feudal levies when such forces are maintained separately from the Black Banner. Experienced in mustering local retainers and organizing territorial defense, he answers directly to Eldar and coordinates with the Black Banner when forces serve in a unified campaign. He does not automatically command Black Banner troops, whose established chain of command remains intact.\n\nQUICK REFERENCE SUMMARY: Commands household soldiers, local garrisons, and feudal levies belonging to House Garamov, distinct from the Black Banner. He secures estates and roads and coordinates with the Banner when operations are unified.",
@@ -2022,7 +2090,8 @@
       "Lord Envoy",
       "Silver Envoy",
       "House Garamov Diplomacy",
-      "Lady Eveline Rosenthal (The Silver Envoy)"
+      "Lady Eveline Rosenthal (The Silver Envoy)",
+      "Lady Eveline Rosenthal — The Silver Envoy"
     ],
     "type": "Character",
     "value": "Lady Eveline Rosenthal is House Garamov's principal envoy, entrusted with official visits, diplomatic correspondence, negotiations with neighboring nobles, and the delivery of proposals authorized by Eldar. Eloquent, poised, and politically perceptive, she understands that courtesy can preserve options while firmness protects dignity. She coordinates with Lady Serella on dynastic and courtly concerns and consults Lord Lucien Veyne when negotiations carry military or strategic consequences. She cannot independently bind House Garamov to treaties without Eldar's authorization.\n\nQUICK REFERENCE SUMMARY: Represents House Garamov in noble audiences, embassies, and authorized negotiations. Poised and politically shrewd, she works with Serella and Lucien while ensuring no treaty is finalized without Eldar’s approval.",
@@ -3908,7 +3977,7 @@
       "continental sovereign",
       "Valedorn"
     ],
-    "value": "THE HIGH THRONE OF ALL CROWNS — LION SEAT. One supreme throne stands in Valedorn, the High Capital. Its lawful holder is the Emperor or Empress of All Crowns, supreme authority over constituent realms under the Compact. Valedorn is a kingdom, not an eighth empire; its direct Crownlands cover an estimated 45,000–60,000 km² and hold 1.2–1.8 million residents. The Royal Host keeps 10,000–14,000 standing and may reach 18,000–25,000 in a major crisis; it is not the combined army of the seven empires. The seven living empires retain their own rulers, armies and laws. Four of the Seven Electors formally recognize the lawful High Sovereign. Occupying the throne, controlling Valedorn, presiding over a gathering and receiving recognition are distinct; permanent High Sovereignty remains contested after Aldric III's death.",
+    "value": "THE HIGH THRONE OF ALL CROWNS — LION SEAT. One supreme throne stands in Valedorn, the High Capital. Its lawful holder is the Emperor or Empress of All Crowns, supreme authority over constituent realms under the Compact. Valedorn is a kingdom, not an eighth empire; its direct Crownlands cover an estimated 45,000–60,000 km² and hold 1.2–1.8 million residents. The Royal Host keeps 10,000–14,000 standing and may reach 18,000–25,000 in a major crisis; it is not the combined army of the seven empires. The seven living empires retain their own rulers, armies and laws. A lawful High Sovereign requires formal recognition by at least four of the Seven Electors. Occupying the throne, controlling Valedorn, presiding over a gathering and receiving recognition are distinct; permanent High Sovereignty remains contested after Aldric III's death.",
     "type": "Foundational World Canon",
     "title": "The High Throne of All Crowns — The Lion Seat",
     "description": "One supreme throne governs the continent. Valedorn is the High Capital; four of seven Electors formally recognize the High Sovereign. The empires retain local governments under the Compact.",
