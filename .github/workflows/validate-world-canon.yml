@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "scenario-HR_uSFV2w1N8-story-cards-15.json"
+      - "scenario-HR_uSFV2w1N8-story-cards-10.json"
       - "black_warrant_fandom_ultimate.html"
       - "README.md"
       - "WORLD_ATLAS_SEVEN_EMPIRES.md"
