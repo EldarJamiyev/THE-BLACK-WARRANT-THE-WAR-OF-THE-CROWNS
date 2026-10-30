@@ -8,7 +8,7 @@
 
 *Honour without vanity. Loyalty without blindness. Victory without forgetting its cost.*
 
-[![Story Cards](https://img.shields.io/badge/STORY_CARDS-548-D4B36E?style=for-the-badge&labelColor=111619)](./scenario-HR_uSFV2w1N8-story-cards-64.json)
+[![Story Cards](https://img.shields.io/badge/STORY_CARDS-548-D4B36E?style=for-the-badge&labelColor=111619)](./scenario-HR_uSFV2w1N8-story-cards-50.json)
 [![Living Empires](https://img.shields.io/badge/LIVING_EMPIRES-7-8CA89C?style=for-the-badge&labelColor=111619)](#the-seven-living-empires)
 [![Atlas](https://img.shields.io/badge/WORLD_ATLAS-INTERACTIVE-88AFC1?style=for-the-badge&labelColor=111619)](./black_warrant_fandom_ultimate.html#worldmap)
 [![Offline archive](https://img.shields.io/badge/ARCHIVE-OFFLINE_READY-7A9C82?style=for-the-badge&labelColor=111619)](#run-the-archive)
@@ -16,7 +16,7 @@
 
 [**ENTER THE ARCHIVE ↗**](./black_warrant_fandom_ultimate.html) · [**EXPLORE THE WORLD ATLAS**](./black_warrant_fandom_ultimate.html#worldmap) · [**PLAY IN AI DUNGEON**](https://play.aidungeon.com/adventure/zYkFTGCwFvp5/the-black-warrant-the-war-of-the-crowns/play)
 
-[Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json) · [Atlas reference](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [Domain survey map](./assets/maps/garamov-domain-survey.svg) · [Map runtime](./world-map.js) · [Character portraits & search](./archive-experience.js) · [Strategy tools runtime](./chronicle-tools.js) · [Strategy tools styles](./chronicle-tools.css) · [Validation](./scripts/validate-world-canon.mjs)
+[Story Cards](./scenario-HR_uSFV2w1N8-story-cards-50.json) · [Atlas reference](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [Domain survey map](./assets/maps/garamov-domain-survey.svg) · [Map runtime](./world-map.js) · [Character portraits & search](./archive-experience.js) · [Strategy tools runtime](./chronicle-tools.js) · [Strategy tools styles](./chronicle-tools.css) · [Validation](./scripts/validate-world-canon.mjs)
 
 ## Character portrait rendering
 
@@ -27,7 +27,7 @@ Every character in the directory has a separate repository-hosted portrait at `a
 ---
 
 > [!IMPORTANT]
-> **The source of truth for AI Dungeon is the Story Card JSON.** This repository contains **548 Story Cards** that AI Dungeon can use as runtime knowledge. The website, README, and map help readers navigate the setting, but facts that the Dungeon AI must remember belong in Story Cards. The JSON contains **548 visible, searchable cards**; the map links locations, routes and proposed frontiers to their dedicated entries.
+> **The source of truth for AI Dungeon is the Story Card JSON.** This repository contains **50 Story Cards** that AI Dungeon can use as runtime knowledge. The website, README, and map help readers navigate the setting, but facts that the Dungeon AI must remember belong in Story Cards. The JSON contains **50 concise, grouped cards**; the map links locations, routes and proposed frontiers to their dedicated entries.
 
 ## High Throne canon
 
@@ -70,7 +70,7 @@ The **High Throne of All Crowns** sits in **Valedorn, the High Capital**. Its ho
 | **[Interactive Archive](./black_warrant_fandom_ultimate.html)** | Searchable dossiers, characters, institutions, sites, laws, historical records, rankings, comparisons, relationship navigation, timeline, quiz, notes and export tools. |
 | **[The World Atlas](./black_warrant_fandom_ultimate.html#worldmap)** | The illustrated map, clickable places, empire layers, search, route focus, frontier register, field gazetteer and location dossiers. |
 | **[Interactive Strategy Desks](./black_warrant_fandom_ultimate.html)** | Twelve reader tools: faction war simulator, Valedorn succession tracker, archive-based roster builder, turn-by-turn campaign ledger, intelligence evidence board, logistics calculator, siege planner, treaty drafter, dynastic register, lore challenge, scenario forge and operational planner. Reader scenario state is saved locally in the browser. |
-| **[AI Dungeon Story Cards](./scenario-HR_uSFV2w1N8-story-cards-64.json)** | The runtime memory source: **548 cards** covering the cast, political institutions, wars, laws, locations, mysteries, routes, terrain and logistics. |
+| **[AI Dungeon Story Cards](./scenario-HR_uSFV2w1N8-story-cards-50.json)** | The runtime memory source: **50 cards** covering the cast, political institutions, wars, laws, locations, mysteries, routes, terrain and logistics. |
 | **[Canon Atlas Reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)** | The text-first geographic and political reference, including explicit notes on unresolved borders and schematic routes. |
 | **[Validation Script](./scripts/validate-world-canon.mjs)** | Cross-checks the Story Cards, archive index, atlas links and map references. |
 
@@ -78,7 +78,7 @@ The **High Throne of All Crowns** sits in **Valedorn, the High Capital**. Its ho
 
 Eldar's **Garamov Domain** is specified as an **18,240 km²** mountain sovereignty within Garam, with a **565.0 km surveyed frontier**, a census of **31,600**, and Night's Crown at **5,460 m**. The local boundary is a fixed survey; the wider continental overview remains schematic where canon says borders are unresolved.
 
-The runtime is now **548 Story Cards**. Entries **SC-264–SC-548** cover 140 individual named assets plus 121 individual principal survey pillars, seven sector ledgers whose trigger keys cover all 387 subsidiary cairns, fourteen individual 1:50,000 survey-sheet cards, and three authenticated register-copy cards. The interactive HTML includes a searchable, collapsible index that opens each entry directly.
+The runtime is now **50 Story Cards**. Entries **the grouped survey record** cover 140 individual named assets plus 121 individual principal survey pillars, seven sector ledgers whose trigger keys cover all 387 subsidiary cairns, fourteen individual 1:50,000 survey-sheet cards, and three authenticated register-copy cards. The interactive HTML includes a searchable, collapsible index that opens each entry directly.
 
 The register covers **5 urban centres, 18 chartered villages, 12 hamlets, 7 estates, 9 mines, 2 quarries, 8 active principal roads plus 1 condemned track, 5 named crossings, 7 major fortifications and 31 border watch stations**. Entry by anyone from outside—including King Rovan III and Garam's army—requires Eldar's express permission under the ancient Compact. Residents retain lawful holdings and customary rights; territorial sovereignty is not the same thing as Eldar personally owning every home and field.
 
@@ -361,7 +361,7 @@ The validator checks Story Card JSON and archive-index alignment, core canon dis
 
 | File | Role |
 |---|---|
-| [`scenario-HR_uSFV2w1N8-story-cards-64.json`](./scenario-HR_uSFV2w1N8-story-cards-64.json) | **AI Dungeon runtime source** · 548 visible, searchable Story Cards |
+| [`scenario-HR_uSFV2w1N8-story-cards-50.json`](./scenario-HR_uSFV2w1N8-story-cards-50.json) | **AI Dungeon runtime source** · 548 visible, searchable Story Cards |
 | [`black_warrant_fandom_ultimate.html`](./black_warrant_fandom_ultimate.html) | Searchable character and lore archive; hosts the World Atlas |
 | [`world-map.js`](./world-map.js) | Interactive SVG map, place registry, label plaques, layers, route focus and card links |
 | [`world-map.css`](./world-map.css) | Atlas art direction, responsive map canvas, label plaques and registers |
