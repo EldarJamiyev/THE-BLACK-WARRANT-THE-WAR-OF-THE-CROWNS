@@ -119,11 +119,13 @@ function portrait(c){
 function escapeHTML(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function portraitHTML(c,cls){
  if(!person(c))return '';
- const n=Math.max(1,Number(c.n)||1);
- const alt=escapeHTML('Unique character portrait: '+String(c.title||'Unnamed character'));
- return '<div class="portrait-art '+(cls||'')+'"><div class="portrait-fallback" aria-hidden="true">'+portrait(c)+'</div>'+
- '<img class="portrait-cinematic-image" src="./assets/character-portraits/'+n+'.svg" alt="'+alt+'" loading="lazy" decoding="async" onload="this.parentElement.classList.add(\'portrait-loaded\');this.parentElement.querySelector(\'.portrait-note\').textContent=\'CHARACTER PORTRAIT\'" onerror="this.classList.add(\'portrait-image-failed\');this.parentElement.classList.add(\'portrait-fallback-only\');this.parentElement.querySelector(\'.portrait-note\').textContent=\'LOCAL FALLBACK\'">'+
- '<span class="portrait-note">CHARACTER PORTRAIT</span></div>';
+ const isEldar=String(c.title||'').startsWith('Eldar Garamov');
+ const alt=escapeHTML('Archive illustration: '+String(c.title||'Unnamed character'));
+ const localPortrait=isEldar
+  ? '<img class="portrait-cinematic-image" src="./assets/character-portraits/1.svg" alt="'+alt+'" loading="lazy" decoding="async" onload="this.parentElement.classList.add(\'portrait-loaded\');this.parentElement.querySelector(\'.portrait-note\').textContent=\'CHARACTER PORTRAIT\'">'
+  : '';
+ return '<div class="portrait-art '+(cls||'')+(isEldar?'':' portrait-fallback-only')+'"><div class="portrait-fallback" aria-hidden="true">'+portrait(c)+'</div>'+
+ localPortrait+'<span class="portrait-note">'+(isEldar?'CHARACTER PORTRAIT':'GROUP ILLUSTRATION')+'</span></div>';
 }
 function fillSelect(el,values,label){
  if(!el)return;
