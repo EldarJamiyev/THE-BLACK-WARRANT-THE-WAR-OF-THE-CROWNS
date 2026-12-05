@@ -465,9 +465,9 @@ The following sites now have distinct Story Cards and schematic map references. 
 - **Silvercross and Lumenhold:** separate state cards now describe Veyrmark's constituent crown and Aurelian IX's theocratic realm, which already appear in the capital register.
 - **Goldmere's weigh-house, the Royal Archives vault, the courier relay and mileposts** remain integrated into their existing cards rather than duplicated as separate entries.
 
-## Individual AI Dungeon Story Card register — Garamov Domain
+## Individual Story Card register — Garamov Domain
 
-**AI Dungeon runtime rule:** the Story Card JSON is the source of truth. A line in the atlas is a navigation aid, not a substitute for an individual card. Every named asset below has a separate, visible, searchable Story Card with its own retrieval keys, and the HTML archive opens each entry directly. The 140 individual location-and-asset cards occupy **SC-264 through SC-403**. The survey supplement adds 121 principal-pillar cards, seven sector ledgers whose trigger keys cover all 387 subsidiary cairns, fourteen individual 1:50,000 sheet cards, and three authenticated-copy cards in **SC-404–SC-548**. The full project now contains **548 Story Cards**, including **285 Domain and survey records**.
+**Core canon rule:** the Story Card JSON is the source of truth. A line in the atlas is a navigation aid, not a substitute for an individual card. Every named asset below has a separate, visible, searchable Story Card with its own retrieval keys, and the HTML archive opens each entry directly. The 140 individual location-and-asset cards occupy **SC-264 through SC-403**. The survey supplement adds 121 principal-pillar cards, seven sector ledgers whose trigger keys cover all 387 subsidiary cairns, fourteen individual 1:50,000 sheet cards, and three authenticated-copy cards in **SC-404–SC-548**. The full project now contains **548 Story Cards**, including **285 Domain and survey records**.
 
 Use the links below to open a specific dossier in the interactive archive. The local map remains a cartographic overview rather than a surveyed coordinate grid for every building; the legal boundary is defined by the sector descriptions and authenticated register.
 
@@ -691,7 +691,7 @@ Use the links below to open a specific dossier in the interactive archive. The l
 
 ## Great Garamov Survey — individual markers and authenticated sheets
 
-The survey apparatus is now represented in AI Dungeon, not merely mentioned in the overview card. **Each of the 121 principal pillars has a separate Story Card.** The 387 subsidiary cairns use seven sector-ledger cards; every ID in each ledger's range is included as an individual retrieval key, because these cairns serve as subordinate boundary references rather than independent locations or fortresses. All fourteen district sheets and all three authenticated copies have dedicated Story Cards.
+The survey apparatus is now represented in the archive's canon index, not merely mentioned in the overview record. **Each of the 121 principal pillars has a separate Story Card.** The 387 subsidiary cairns use seven sector-ledger cards; every ID in each ledger's range is included as an individual retrieval key, because these cairns serve as subordinate boundary references rather than independent locations or fortresses. All fourteen district sheets and all three authenticated copies have dedicated Story Cards.
 
 ### Principal pillars — Crown of Night (27)
 

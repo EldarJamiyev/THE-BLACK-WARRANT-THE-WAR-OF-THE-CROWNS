@@ -361,7 +361,7 @@
 @media(max-width:600px){#worldmap .gd-survey-heading{align-items:flex-start;gap:12px}#worldmap .gd-survey-seal{width:58px;height:58px;flex-basis:58px}#worldmap .gd-survey-seal span{font-size:24px}#worldmap .gd-survey-seal small{font-size:5.5px}#worldmap .gd-survey-stats b{font-size:24px}#worldmap .gd-ledger-grid{grid-template-columns:1fr}#worldmap .gd-hamlet-list{grid-template-columns:1fr}#worldmap .gd-survey-panel{padding:14px}#worldmap .gd-survey-brief{padding:12px}}
 
 
-/* Individual AI Dungeon records: searchable, categorized, one click from map to Story Card. */
+/* Individual canon records: searchable, categorized, one click from map to its source entry. */
 #worldmap .gd-individual-index{margin-top:28px;padding:20px;border:1px solid #d7c28b2b;border-radius:9px;background:linear-gradient(155deg,#1a1e21,#121519);color:#e6dfce}
 #worldmap .gd-individual-index .gd-register-head{margin-top:0}
 #worldmap .gd-card-search-label{display:block;margin:10px 0 7px;color:#cfbd91;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
