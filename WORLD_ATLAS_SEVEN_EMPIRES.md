@@ -465,9 +465,9 @@ The following sites have distinct Atlas entries and schematic map references. Th
 - **Silvercross and Lumenhold:** separate state cards now describe Veyrmark's constituent crown and Aurelian IX's theocratic realm, which already appear in the capital register.
 - **Goldmere's weigh-house, the Royal Archives vault, the courier relay and mileposts** remain integrated into their existing cards rather than duplicated as separate entries.
 
-## Consolidated AI Dungeon reference register — Garamov Domain
+## Consolidated canon reference register — Garamov Domain
 
-**AI Dungeon runtime rule:** the 10-card JSON is the source of truth. The Domain card groups sovereignty, settlements and the Great Survey; the Atlas card groups routes and strategic works; the history card groups the First Empire and chronicle. Detailed settlement, pillar, sector, sheet and register tables below are Atlas reference material, not separate runtime Story Cards. The Atlas preserves the larger gazetteer beyond the compact AI Dungeon memory. The local map remains a cartographic overview rather than a surveyed coordinate grid for every building; the legal boundary is defined by the sector descriptions and authenticated register.
+**Core canon rule:** the 10-card JSON is the source of truth. The Domain card groups sovereignty, settlements and the Great Survey; the Atlas card groups routes and strategic works; the history card groups the First Empire and chronicle. Detailed settlement, pillar, sector, sheet and register tables below are Atlas reference material, not separate runtime Story Cards. The Atlas preserves the larger gazetteer beyond the compact canon index. The local map remains a cartographic overview rather than a surveyed coordinate grid for every building; the legal boundary is defined by the sector descriptions and authenticated register.
 
 ### Urban centres · 5
 
@@ -689,7 +689,7 @@ The following sites have distinct Atlas entries and schematic map references. Th
 
 ## Great Garamov Survey — individual markers and authenticated sheets
 
-The survey apparatus is now represented in AI Dungeon, not merely mentioned in the overview card. **Each of the 121 principal pillars has a separate Story Card.** The 387 subsidiary cairns use seven sector-ledger cards; every ID in each ledger's range is included as an individual retrieval key, because these cairns serve as subordinate boundary references rather than independent locations or fortresses. All fourteen district sheets and all three authenticated copies have dedicated Story Cards.
+The survey apparatus is now represented in the archive's canon index, not merely mentioned in the overview record. **Each of the 121 principal pillars has a separate Story Card.** The 387 subsidiary cairns use seven sector-ledger cards; every ID in each ledger's range is included as an individual retrieval key, because these cairns serve as subordinate boundary references rather than independent locations or fortresses. All fourteen district sheets and all three authenticated copies have dedicated Story Cards.
 
 ### Principal pillars — Crown of Night (27)
 
