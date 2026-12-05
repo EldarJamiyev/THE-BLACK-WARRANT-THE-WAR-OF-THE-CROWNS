@@ -28,6 +28,14 @@ for(const stale of ["scenario-HR_uSFV2w1N8-story-cards-15.json","scenario-HR_uSF
 const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(x=>x[1]).filter(x=>x.trim());
 for(let i=0;i<scripts.length;i++){const r=spawnSync(process.execPath,["--check"],{input:scripts[i],encoding:"utf8"});if(r.status!==0)fail("Inline JavaScript syntax error "+(i+1)+": "+(r.stderr||r.stdout))}
 for(const [name,source] of [["world-map.js",map],["archive-experience.js",archiveExperience]]){const r=spawnSync(process.execPath,["--check"],{input:source,encoding:"utf8"});if(r.status!==0)fail(name+" syntax error: "+(r.stderr||r.stdout))}
+const artManifest=JSON.parse(read("assets/art/manifest.json"));
+const artEntries=[...Object.values(artManifest.characters||{}),...Object.values(artManifest.locations||{}),...Object.values(artManifest.factions||{})];
+if(artEntries.length!==18)fail("Expected 18 organized artworks in assets/art/manifest.json; found "+artEntries.length);
+for(const a of artEntries){if(!fs.existsSync(a.path))fail("Missing organized artwork file: "+a.path)}
+const gameHtml=read("game.html");
+if(!gameHtml.includes("./game/main.js")||!index.includes("./game.html"))fail("game.html or index.html campaign entry link missing");
+for(const gf of fs.readdirSync("game").filter(f=>f.endsWith(".js"))){const r=spawnSync(process.execPath,["--check","game/"+gf],{encoding:"utf8"});if(r.status!==0)fail("game/"+gf+" syntax error: "+(r.stderr||r.stdout))}
 pass("Exactly 10 visible Story Cards; every value is at most 1,000 characters.");
 pass("Website open links, retrieval index, map, Atlas anchors, README, landing page, survey plate and CI are synchronized.");
-pass("Inline JavaScript, map runtime and grouped portrait code syntax checks passed.");
+pass("Inline JavaScript, map runtime, grouped portrait code, 18 organized JPG artworks, and all pure-2D game modules passed.");
+

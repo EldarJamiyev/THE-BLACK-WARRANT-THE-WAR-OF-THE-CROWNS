@@ -1,0 +1,964 @@
+/**
+ * Main Bootstrap & Pure-2D Loop Controller for The Black Warrant: The War of the Crowns
+ * Wires:
+ *   - Title Screen -> ?autostart=1 / Enter / Space / Start CTA handshake
+ *   - 60 FPS decoupled Canvas2D WorldMapRenderer + discrete tick accumulator
+ *   - Unified Input Hub (drag pan, wheel zoom, click settlement, war-room pen, all hotkeys)
+ *   - Zero-3D Settlement Hub, 3-Column CRPG Parley Stage, Pure-2D Tactical War-Table, Pause Modal
+ *   - IndexedDB rolling autosaves & JSON save export/import
+ */
+
+import { ART_ASSETS, CANON_CHARACTERS, CANON_SETTLEMENTS } from './canon-data.js';
+import { generateWorldScaleManifest } from './world-scale-manifest.js';
+import { GameSimulation } from './engine-core.js';
+import { WorldMapRenderer } from './map-renderer.js';
+import { TacticalBattleEngine, BATTLE_W, BATTLE_H } from './tactical-battle.js';
+import { RoleplayEngine } from './roleplay-engine.js';
+import {
+  LEFT_DRAWERS,
+  BOTTOM_DOCK,
+  renderTopMetrics,
+  renderOutlinerTimers,
+  renderDrawerContent,
+  renderSettlementHubHTML,
+  renderDialogueStageHTML,
+  renderMapLensesHTML
+} from './ui-hud.js';
+import { saveGameSlot, loadGameSlot, listSaveSlots, triggerJsonExport } from './storage.js';
+import { audio } from './audio.js';
+
+const TUTORIAL_STEPS = [
+  {
+    title: 'Step 1 of 3 — Survey Blackthorne Keep',
+    text: 'Campaign Day 1 opens at Blackthorne Keep. Click Blackthorne Keep on the map (or press the Court button on the left) to inspect your 565 km closed frontier and speak with Grand Duchess Aliya.'
+  },
+  {
+    title: 'Step 2 of 3 — Muster & Unpause the Clock',
+    text: 'Press Space (or click 1× / 2×) to advance the hourly clock. Physical couriers ride north at 55 km/day from Valedorn and Rimegard—they must stop at Frostgate Outer Hall.'
+  },
+  {
+    title: 'Step 3 of 3 — Explore Lenses & War-Table',
+    text: 'Press Q–Y to switch Map Lenses (try 24k Locations or Frontier Writs), zoom in to see all 31 watch stations, or open Military (P) to command the pure-2D Tactical War-Table.'
+  }
+];
+
+class BlackWarrantApp {
+  constructor() {
+    this.world = generateWorldScaleManifest(8420914);
+    this.selectedStartChar = 'eldar_garamov';
+    this.selectedToneMode = 'canon_grounded';
+    this.sim = new GameSimulation({ startCharacterId: this.selectedStartChar, toneMode: this.selectedToneMode });
+    this.roleplay = new RoleplayEngine(this.sim);
+
+    this.canvas = document.getElementById('worldCanvas');
+    this.mapRenderer = new WorldMapRenderer(this.canvas, this.world, this.sim);
+
+    this.activeDrawerId = null;
+    this.activeSettlement = null;
+    this.activeSettlementTab = 'lords_hall';
+    this.activeParley = null;
+    this.activeStance = 'sovereign_law';
+    this.parleyTranscript = [];
+    this.parleyThought = null;
+    this.activeBattle = null;
+    this.saveListCache = [];
+
+    this.dragState = null;
+    this.lastFrameTime = performance.now();
+    this.tickAccumulator = 0;
+    this.feedbackTimer = null;
+
+    this.initTitleScreen();
+    this.initStaticChrome();
+    this.bindMapInteractions();
+    this.bindGlobalDelegatedClicks();
+    this.bindKeyboardShortcuts();
+
+    this.sim.subscribe((type, payload) => {
+      if (type === 'feedback') this.showFeedback(payload.message);
+      if (type === 'alert') {
+        audio.playWarHorn();
+        this.showFeedback(payload.title);
+      }
+      if (type === 'stateChanged' || type === 'tick') {
+        this.refreshHUD();
+      }
+    });
+
+    // Check URL ?autostart=1 for immediate entry into Day 1
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('autostart') === '1') {
+      this.startCampaign();
+    } else {
+      document.body.dataset.state = 'title';
+    }
+
+    this.refreshSaveList();
+    requestAnimationFrame(t => this.loop(t));
+  }
+
+  initTitleScreen() {
+    const playable = CANON_CHARACTERS.filter(c => c.playableStart);
+    const grid = document.getElementById('startRulerGrid');
+    const summaryEl = document.getElementById('startRulerSummary');
+
+    const shortStartMeta = {
+      eldar_garamov: { name: 'Eldar Garamov', sub: 'Blackthorne Keep · Day 1' },
+      rovan_iii: { name: 'King Rovan III', sub: 'Rimegard · Garam Empire' },
+      isolde_valemont: { name: 'Queen Isolde', sub: 'Valedorn · Lion Crown' },
+      darius_varkhan: { name: 'Darius Varkhan', sub: 'Ashenspire · Ashen Empire' }
+    };
+
+    const renderRulers = () => {
+      grid.innerHTML = playable.map(c => {
+        const meta = shortStartMeta[c.id] || { name: c.name, sub: c.title.split('·')[0].trim() };
+        return `
+        <button type="button" class="ruler-choice ${this.selectedStartChar === c.id ? 'active' : ''}" data-start-char="${c.id}">
+          <img src="./${c.art || ART_ASSETS.characters.eldar}" alt="${c.name}" referrerPolicy="no-referrer">
+          <div style="min-width:0">
+            <strong>${meta.name}</strong>
+            <small>${meta.sub}</small>
+          </div>
+        </button>
+      `;
+      }).join('');
+      const chosen = playable.find(c => c.id === this.selectedStartChar) || playable[0];
+      summaryEl.textContent = chosen.startSummary;
+    };
+
+    renderRulers();
+
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-start-char]');
+      if (!btn) return;
+      audio.playClick();
+      this.selectedStartChar = btn.dataset.startChar;
+      renderRulers();
+    });
+
+    document.getElementById('toneSelector').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tone]');
+      if (!btn) return;
+      audio.playClick();
+      this.selectedToneMode = btn.dataset.tone;
+      document.querySelectorAll('#toneSelector .tone-btn').forEach(b => b.classList.toggle('active', b === btn));
+    });
+
+    document.getElementById('startCampaignBtn').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      this.startCampaign();
+    });
+
+    document.getElementById('continueSaveBtn').addEventListener('click', async (e) => {
+      e.currentTarget.blur();
+      const rec = await loadGameSlot('autosave') || (this.saveListCache[0] || null);
+      if (!rec) {
+        this.showFeedback('No saved chronicle found yet. Starting new Day 1 campaign.');
+        this.startCampaign();
+        return;
+      }
+      this.startCampaign();
+      this.sim.importSnapshot(rec.data);
+      this.showFeedback(`Loaded chronicle: ${rec.label}`);
+    });
+  }
+
+  startCampaign() {
+    audio.playSealStamp();
+    this.sim = new GameSimulation({
+      startCharacterId: this.selectedStartChar,
+      toneMode: this.selectedToneMode
+    });
+    this.roleplay = new RoleplayEngine(this.sim);
+    this.mapRenderer.sim = this.sim;
+
+    const startNode = this.sim.graph.getNode(this.sim.state.logistics.playerParty.locationId);
+    if (startNode) {
+      this.mapRenderer.centerOn(startNode.x, startNode.y, 0.38);
+      this.mapRenderer.selectedSettlementId = startNode.id;
+    }
+
+    this.sim.subscribe((type, payload) => {
+      if (type === 'feedback') this.showFeedback(payload.message);
+      if (type === 'alert') {
+        audio.playWarHorn();
+        this.showFeedback(payload.title);
+      }
+      if (type === 'stateChanged' || type === 'tick') {
+        this.refreshHUD();
+      }
+    });
+
+    document.body.dataset.state = 'playing';
+    this.activeDrawerId = null;
+    this.closeDrawer();
+    this.closeModal();
+    this.refreshHUD();
+    this.renderTutorial();
+  }
+
+  initStaticChrome() {
+    // Left 12 Paradox Statecraft Rail
+    const rail = document.getElementById('leftStatecraftRail');
+    rail.innerHTML = LEFT_DRAWERS.map(d => `
+      <button type="button" class="rail-btn" data-drawer="${d.id}" title="${d.label} (${d.hotkey})" aria-label="${d.label}">
+        ${d.icon}
+      </button>
+    `).join('');
+
+    // Bottom Bannerlord RPG Command Dock
+    const dock = document.getElementById('bottomRpgDock');
+    dock.innerHTML = BOTTOM_DOCK.map(b => `
+      <button type="button" class="dock-btn" data-dock="${b.id}" aria-label="${b.label}">
+        <kbd>${b.key}</kbd><span>${b.label}</span>
+      </button>
+    `).join('');
+
+    // Map lenses
+    document.getElementById('mapLensGrid').innerHTML = renderMapLensesHTML(this.mapRenderer.lens);
+
+    // Topbar clock & speed buttons
+    document.getElementById('btnPauseClock').addEventListener('click', (e) => { e.currentTarget.blur(); this.toggleClockPause(); });
+    document.querySelectorAll('[data-speed]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.currentTarget.blur();
+        this.setClockSpeed(Number(btn.dataset.speed));
+      });
+    });
+
+    document.getElementById('btnMuteAudio').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      const muted = audio.toggleMute();
+      e.currentTarget.textContent = muted ? 'Muted' : 'Audio';
+      e.currentTarget.classList.toggle('active', muted);
+    });
+
+    document.getElementById('btnMenuPause').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      this.togglePauseModal();
+    });
+
+    document.getElementById('btnCenterCapital').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      const node = this.sim.graph.getNode(this.sim.state.logistics.playerParty.locationId || 'blackthorne_keep');
+      if (node) {
+        this.mapRenderer.centerOn(node.x, node.y, 1.45);
+        this.openSettlementHub(node);
+      }
+    });
+
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => this.closeDrawer());
+
+    // Outliner collapse & search & war-room pen & PNG snapshot
+    document.getElementById('toggleOutlinerBtn').addEventListener('click', () => {
+      document.getElementById('rightOutliner').classList.toggle('collapsed');
+    });
+
+    document.getElementById('mapSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('mapSearchInput').value.trim().toLowerCase();
+      if (!q) return;
+      const found = CANON_SETTLEMENTS.find(s => s.name.toLowerCase().includes(q) || s.polityId.toLowerCase().includes(q));
+      if (found) {
+        this.mapRenderer.centerOn(found.x, found.y, 1.45);
+        this.mapRenderer.selectedSettlementId = found.id;
+        this.showFeedback(`Centered atlas on ${found.name}.`);
+      } else {
+        this.showFeedback(`No canonical location matched "${q}".`);
+      }
+    });
+
+    document.getElementById('btnWarRoomPen').addEventListener('click', (e) => {
+      this.mapRenderer.penActive = !this.mapRenderer.penActive;
+      e.currentTarget.classList.toggle('gold', this.mapRenderer.penActive);
+      this.canvas.classList.toggle('pen-mode', this.mapRenderer.penActive);
+      this.showFeedback(this.mapRenderer.penActive ? 'War-Room Battle Plan Pen active — drag on map to sketch arrows.' : 'War-Room Pen turned off.');
+    });
+
+    document.getElementById('btnClearPen').addEventListener('click', () => {
+      this.mapRenderer.penStrokes = [];
+      this.showFeedback('War-Room battle sketches cleared.');
+    });
+
+    document.getElementById('btnPngExport').addEventListener('click', () => {
+      this.mapRenderer.exportPngSnapshot();
+      this.showFeedback('Exported Border-Gore PNG map snapshot.');
+    });
+
+    // Pause Modal actions
+    document.getElementById('btnResumeGame').addEventListener('click', () => this.togglePauseModal(false));
+    document.getElementById('btnRestartGame').addEventListener('click', () => this.startCampaign());
+    document.getElementById('btnReturnTitle').addEventListener('click', () => {
+      document.getElementById('pauseModal').classList.remove('open');
+      document.body.dataset.state = 'title';
+    });
+  }
+
+  bindMapInteractions() {
+    this.canvas.addEventListener('pointerdown', (e) => {
+      if (document.body.dataset.state !== 'playing') return;
+      const worldPt = this.mapRenderer.screenToWorld(e.clientX, e.clientY);
+      if (this.mapRenderer.penActive) {
+        this.mapRenderer.activeStroke = [worldPt];
+        this.mapRenderer.penStrokes.push(this.mapRenderer.activeStroke);
+        return;
+      }
+      this.dragState = {
+        startX: e.clientX,
+        startY: e.clientY,
+        lastX: e.clientX,
+        lastY: e.clientY,
+        moved: false
+      };
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (document.body.dataset.state !== 'playing') return;
+      if (this.mapRenderer.activeStroke) {
+        const pt = this.mapRenderer.screenToWorld(e.clientX, e.clientY);
+        this.mapRenderer.activeStroke.push(pt);
+        return;
+      }
+      if (this.dragState) {
+        const dx = e.clientX - this.dragState.lastX;
+        const dy = e.clientY - this.dragState.lastY;
+        if (Math.hypot(e.clientX - this.dragState.startX, e.clientY - this.dragState.startY) > 5) {
+          this.dragState.moved = true;
+        }
+        this.mapRenderer.panBy(dx, dy);
+        this.dragState.lastX = e.clientX;
+        this.dragState.lastY = e.clientY;
+        return;
+      }
+
+      // O(1) Hover Location Lookup across 24,000 locations!
+      if (e.target === this.canvas) {
+        const pt = this.mapRenderer.screenToWorld(e.clientX, e.clientY);
+        const nearSet = this.mapRenderer.findSettlementNear(pt.x, pt.y);
+        this.mapRenderer.hoveredSettlementId = nearSet ? nearSet.id : null;
+        const locId = this.mapRenderer.lookupLocationIdO1(pt.x, pt.y);
+        this.mapRenderer.hoveredLocId = locId;
+        this.updateHoverReadout(nearSet, locId);
+      }
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (this.mapRenderer.activeStroke) {
+        this.mapRenderer.activeStroke = null;
+        return;
+      }
+      if (!this.dragState) return;
+      const wasClick = !this.dragState.moved;
+      this.dragState = null;
+
+      if (wasClick && e.target === this.canvas) {
+        const pt = this.mapRenderer.screenToWorld(e.clientX, e.clientY);
+        const set = this.mapRenderer.findSettlementNear(pt.x, pt.y);
+        if (set) {
+          audio.playClick();
+          this.mapRenderer.selectedSettlementId = set.id;
+          this.openSettlementHub(set);
+        }
+      }
+    });
+
+    this.canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+      this.mapRenderer.zoomAt(factor, e.clientX, e.clientY);
+      this.refreshOutlinerOnly();
+    }, { passive: false });
+  }
+
+  updateHoverReadout(settlement, locId) {
+    const el = document.getElementById('hoverLocationCard');
+    if (!el) return;
+    if (settlement) {
+      el.innerHTML = `
+        <strong>${settlement.name}</strong>
+        <span style="color:var(--ink-muted)">${settlement.kind} · Pop ${settlement.population.toLocaleString()}</span>
+      `;
+      return;
+    }
+    if (locId >= 0) {
+      const info = this.world.describeLocation(locId);
+      if (info) {
+        el.innerHTML = `
+          <strong>${info.name}</strong>
+          <span style="color:var(--ink-muted)">${info.polityName} · ${info.terrain} · Pop ${info.population.toLocaleString()}</span>
+        `;
+      }
+    }
+  }
+
+  bindGlobalDelegatedClicks() {
+    document.addEventListener('click', async (e) => {
+      // Left rail drawer toggle
+      const railBtn = e.target.closest('[data-drawer]');
+      if (railBtn) {
+        audio.playClick();
+        const id = railBtn.dataset.drawer;
+        if (this.activeDrawerId === id) this.closeDrawer();
+        else this.openDrawer(id);
+        return;
+      }
+
+      // Bottom RPG dock
+      const dockBtn = e.target.closest('[data-dock]');
+      if (dockBtn) {
+        audio.playClick();
+        const id = dockBtn.dataset.dock;
+        if (id === 'camp') {
+          this.sim.enqueueCommand({ type: 'MAKE_CAMP' });
+        } else if (id === 'saves') {
+          await this.quickSave();
+          this.openDrawer('saves');
+        } else if (this.activeDrawerId === id) {
+          this.closeDrawer();
+        } else {
+          this.openDrawer(id);
+        }
+        return;
+      }
+
+      // Delegated UI actions
+      const actEl = e.target.closest('[data-action]');
+      if (!actEl) return;
+      const action = actEl.dataset.action;
+
+      if (action === 'close-modal') {
+        audio.playClick();
+        this.closeModal();
+      } else if (action === 'set-lens') {
+        audio.playClick();
+        this.setLens(actEl.dataset.lens);
+      } else if (action === 'settlement-tab') {
+        audio.playClick();
+        this.activeSettlementTab = actEl.dataset.tab;
+        this.renderActiveSettlementHub();
+      } else if (action === 'march-here') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'MARCH_TO', targetNodeId: actEl.dataset.id });
+        this.closeModal();
+      } else if (action === 'muster-banner') {
+        audio.playWarHorn();
+        this.sim.enqueueCommand({ type: 'MUSTER_BANNER', tier: actEl.dataset.tier });
+      } else if (action === 'call-reservists') {
+        audio.playWarHorn();
+        this.sim.enqueueCommand({ type: 'CALL_RESERVISTS', count: Number(actEl.dataset.count) });
+      } else if (action === 'switch-outfit') {
+        audio.playClick();
+        this.sim.enqueueCommand({ type: 'SWITCH_OUTFIT', outfitId: actEl.dataset.id });
+      } else if (action === 'repair-equipment') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'REPAIR_EQUIPMENT' });
+      } else if (action === 'queue-building') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'QUEUE_BUILDING', buildingId: actEl.dataset.id });
+      } else if (action === 'import-grain') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'IMPORT_GRAIN', tonnes: Number(actEl.dataset.tonnes) });
+      } else if (action === 'set-tax') {
+        audio.playClick();
+        this.sim.enqueueCommand({ type: 'SET_TAX_RATE', rate: Number(actEl.dataset.rate) });
+      } else if (action === 'toggle-delegation') {
+        audio.playClick();
+        this.sim.enqueueCommand({ type: 'TOGGLE_DELEGATION', key: actEl.dataset.key });
+      } else if (action === 'toggle-permit') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'TOGGLE_DOMAIN_PERMIT', polityId: actEl.dataset.id });
+      } else if (action === 'court-elector') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'COURT_ELECTOR', electorId: actEl.dataset.id });
+      } else if (action === 'resolve-case') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'RESOLVE_COURT_CASE', caseId: actEl.dataset.case, choiceId: actEl.dataset.choice });
+      } else if (action === 'spy-op') {
+        audio.playClick();
+        this.sim.enqueueCommand({ type: 'SPY_OPERATION', targetId: actEl.dataset.id });
+      } else if (action === 'visit-rose-garden') {
+        audio.playClick();
+        this.sim.enqueueCommand({ type: 'VISIT_ROSE_GARDEN' });
+      } else if (action === 'open-parley') {
+        audio.playClick();
+        this.openParleyStage(actEl.dataset.id);
+      } else if (action === 'pick-stance') {
+        audio.playClick();
+        this.activeStance = actEl.dataset.stance;
+        this.renderActiveParley();
+      } else if (action === 'read-intent') {
+        audio.playClick();
+        this.parleyThought = this.roleplay.brain.readInnerThought(actEl.dataset.id);
+        this.renderActiveParley();
+      } else if (action === 'speak-topic') {
+        audio.playSealStamp();
+        const res = this.roleplay.resolveStanceChoice(actEl.dataset.char, actEl.dataset.topic, this.activeStance);
+        this.parleyTranscript.push(res.reply);
+        this.activeParley = this.roleplay.openParley(actEl.dataset.char);
+        this.renderActiveParley();
+      } else if (action === 'present-evidence') {
+        audio.playSealStamp();
+        const res = this.roleplay.presentEvidenceCard(actEl.dataset.char, actEl.dataset.card);
+        if (res) {
+          this.parleyTranscript.push(res.reply);
+          this.activeParley = this.roleplay.openParley(actEl.dataset.char);
+          this.renderActiveParley();
+        }
+      } else if (action === 'launch-battle') {
+        audio.playWarHorn();
+        this.openBattleTable(actEl.dataset.scenario);
+      } else if (action === 'save-slot') {
+        audio.playSealStamp();
+        const slot = actEl.dataset.slot;
+        const label = `${slot.toUpperCase()} · Day ${this.sim.state.meta.totalDaysElapsed + 1} (${this.sim.getFormattedDate().split('·')[0].trim()})`;
+        await saveGameSlot(slot, label, this.sim.exportSnapshot());
+        await this.refreshSaveList();
+        this.showFeedback(`Saved chronicle to ${slot.toUpperCase()} (IndexedDB).`);
+        if (this.activeDrawerId === 'saves') this.renderDrawer();
+      } else if (action === 'load-slot') {
+        audio.playSealStamp();
+        const rec = await loadGameSlot(actEl.dataset.slot);
+        if (rec) {
+          this.sim.importSnapshot(rec.data);
+          this.showFeedback(`Loaded chronicle: ${rec.label}`);
+          this.refreshHUD();
+        }
+      } else if (action === 'export-save') {
+        triggerJsonExport(`black-warrant-day-${this.sim.state.meta.totalDaysElapsed + 1}.json`, this.sim.exportSnapshot());
+        this.showFeedback('Exported portable JSON chronicle file.');
+      } else if (action === 'tutorial-next') {
+        audio.playClick();
+        this.sim.state.tutorialStep = this.sim.state.tutorialStep >= 2 ? -1 : this.sim.state.tutorialStep + 1;
+        this.renderTutorial();
+      } else if (action === 'tutorial-dismiss') {
+        audio.playClick();
+        this.sim.state.tutorialStep = -1;
+        this.renderTutorial();
+      }
+    });
+
+    // Free-Text Decree form & Import Save file handler
+    document.addEventListener('submit', (e) => {
+      if (e.target && e.target.id === 'decreeForm') {
+        e.preventDefault();
+        const inp = document.getElementById('decreeInput');
+        if (!inp || !inp.value.trim()) return;
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'FREE_TEXT_DECREE', text: inp.value.trim() });
+        inp.value = '';
+        this.renderDrawer();
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      if (e.target && e.target.id === 'importSaveInput' && e.target.files?.[0]) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            this.sim.importSnapshot(reader.result);
+            this.showFeedback('Imported JSON chronicle successfully.');
+            this.refreshHUD();
+          } catch (err) {
+            this.showFeedback(`Import failed: ${err.message}`);
+          }
+        };
+        reader.readAsText(e.target.files[0]);
+      }
+    });
+  }
+
+  bindKeyboardShortcuts() {
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+      // Title screen handshake: Enter / Space starts immediately
+      if (document.body.dataset.state === 'title') {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          this.startCampaign();
+        }
+        return;
+      }
+
+      // Tactical Battle Controls (Mount & Blade F1–F9, 0–4, Space, Backspace, Esc)
+      if (this.activeBattle) {
+        if (e.key === ' ') { e.preventDefault(); this.activeBattle.paused = !this.activeBattle.paused; this.updateBattleToolbar(); return; }
+        if (e.key === 'Backspace') { e.preventDefault(); this.activeBattle.showRadar = !this.activeBattle.showRadar; return; }
+        if (e.key === 'Escape') { e.preventDefault(); this.closeBattleTable(); return; }
+        if (['0', '1', '2', '3', '4'].includes(e.key)) {
+          this.activeBattle.selectDivision(Number(e.key));
+          this.updateBattleToolbar();
+          return;
+        }
+        if (/^F[1-9]$/.test(e.key)) {
+          e.preventDefault();
+          audio.playWarHorn();
+          const line = this.activeBattle.issueOrder(e.key);
+          if (line) this.showFeedback(line);
+          this.updateBattleToolbar();
+          return;
+        }
+        return;
+      }
+
+      // Escape closes modal -> drawer -> Pause Menu
+      if (e.key === 'Escape') {
+        if (document.getElementById('modalBackdrop').classList.contains('open')) {
+          this.closeModal();
+        } else if (this.activeDrawerId) {
+          this.closeDrawer();
+        } else {
+          this.togglePauseModal();
+        }
+        return;
+      }
+
+      if (document.body.dataset.state !== 'playing') return;
+
+      if (e.key === ' ') { e.preventDefault(); this.toggleClockPause(); return; }
+      if (e.key === '1' || e.key === '2' || e.key === '3') { this.setClockSpeed(Number(e.key)); return; }
+      if (e.key === 'F5') { e.preventDefault(); this.quickSave(); return; }
+
+      const k = e.key.toLowerCase();
+      // Map lenses Q W E R T Y
+      const lensMap = { q: 'political', w: 'locations_24k', e: 'frontier_writs', r: 'trade', t: 'supply', y: 'pops_unrest' };
+      if (lensMap[k]) { this.setLens(lensMap[k]); return; }
+
+      // Bannerlord RPG Hotkeys
+      if (k === 'c') this.openDrawer('character');
+      else if (k === 'i') this.openDrawer('inventory');
+      else if (k === 'p') this.openDrawer('military');
+      else if (k === 'j') this.openDrawer('chronicle');
+      else if (k === 'n') this.openDrawer('encyclopedia');
+      else if (k === 'l') this.openDrawer('diplomacy');
+      else if (k === 'm') this.sim.enqueueCommand({ type: 'MAKE_CAMP' });
+    });
+
+    window.addEventListener('blur', () => {
+      this.dragState = null;
+      this.mapRenderer.activeStroke = null;
+    });
+  }
+
+  setLens(lensId) {
+    this.mapRenderer.lens = lensId;
+    document.getElementById('mapLensGrid').innerHTML = renderMapLensesHTML(lensId);
+  }
+
+  toggleClockPause() {
+    this.sim.state.meta.paused = !this.sim.state.meta.paused;
+    this.refreshClockUI();
+  }
+
+  setClockSpeed(spd) {
+    this.sim.state.meta.speed = spd;
+    this.sim.state.meta.paused = false;
+    this.refreshClockUI();
+  }
+
+  togglePauseModal(forceState = null) {
+    const modal = document.getElementById('pauseModal');
+    const shouldOpen = forceState !== null ? forceState : !modal.classList.contains('open');
+    if (shouldOpen) {
+      this.sim.state.meta.paused = true;
+      document.body.dataset.state = 'paused';
+      document.getElementById('pauseDays').textContent = String(this.sim.state.meta.totalDaysElapsed + 1);
+      document.getElementById('pauseTreasury').textContent = `${Math.round(this.sim.state.economy.treasurySM).toLocaleString()} SM`;
+      document.getElementById('pauseElectors').textContent = `${this.sim.getElectorSupportCount()} / 7`;
+      modal.classList.add('open');
+    } else {
+      modal.classList.remove('open');
+      document.body.dataset.state = 'playing';
+    }
+    this.refreshClockUI();
+  }
+
+  openDrawer(id) {
+    this.activeDrawerId = id;
+    const drawer = document.getElementById('statecraftDrawer');
+    drawer.classList.add('open');
+    document.querySelectorAll('.rail-btn').forEach(b => b.classList.toggle('active', b.dataset.drawer === id));
+    document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.dock === id));
+    this.renderDrawer();
+  }
+
+  closeDrawer() {
+    this.activeDrawerId = null;
+    document.getElementById('statecraftDrawer').classList.remove('open');
+    document.querySelectorAll('.rail-btn, .dock-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  renderDrawer() {
+    if (!this.activeDrawerId) return;
+    const def = LEFT_DRAWERS.find(d => d.id === this.activeDrawerId)
+      || BOTTOM_DOCK.find(b => b.id === this.activeDrawerId)
+      || { label: 'Chronicle' };
+    document.getElementById('drawerTitle').textContent = def.label;
+    document.getElementById('drawerBody').innerHTML = renderDrawerContent(this.activeDrawerId, this.sim, this.saveListCache);
+  }
+
+  openSettlementHub(settlement) {
+    this.activeSettlement = settlement;
+    this.activeSettlementTab = 'lords_hall';
+    this.activeParley = null;
+    this.renderActiveSettlementHub();
+  }
+
+  renderActiveSettlementHub() {
+    if (!this.activeSettlement) return;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderSettlementHubHTML(this.activeSettlement, this.activeSettlementTab, this.sim);
+    backdrop.classList.add('open');
+  }
+
+  openParleyStage(charId) {
+    this.activeSettlement = null;
+    this.activeParley = this.roleplay.openParley(charId);
+    this.activeStance = 'sovereign_law';
+    this.parleyTranscript = [this.activeParley.speech];
+    this.parleyThought = null;
+    this.renderActiveParley();
+  }
+
+  renderActiveParley() {
+    if (!this.activeParley) return;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderDialogueStageHTML(this.activeParley, this.activeStance, this.parleyTranscript, this.parleyThought);
+    backdrop.classList.add('open');
+  }
+
+  openBattleTable(scenarioId) {
+    this.closeModal();
+    this.closeDrawer();
+    this.sim.state.meta.paused = true;
+    this.activeBattle = new TacticalBattleEngine({
+      scenarioId,
+      playerStrength: Math.max(220, this.sim.state.logistics.blackBanner.mobilizedStrength)
+    });
+
+    const backdrop = document.getElementById('battleModalBackdrop');
+    backdrop.classList.add('open');
+    document.getElementById('battleScenarioTitle').textContent = this.activeBattle.scenario.title;
+    document.getElementById('battleScenarioSub').textContent = this.activeBattle.scenario.subtitle;
+    this.bindBattleCanvasOnce();
+    this.updateBattleToolbar();
+  }
+
+  bindBattleCanvasOnce() {
+    const bCanvas = document.getElementById('battleCanvas');
+    if (bCanvas.dataset.bound === '1') return;
+    bCanvas.dataset.bound = '1';
+
+    bCanvas.addEventListener('click', (e) => {
+      if (!this.activeBattle) return;
+      const rect = bCanvas.getBoundingClientRect();
+      const scale = Math.min(rect.width / BATTLE_W, rect.height / BATTLE_H);
+      const offX = (rect.width - BATTLE_W * scale) * 0.5;
+      const offY = (rect.height - BATTLE_H * scale) * 0.5;
+      const wx = (e.clientX - rect.left - offX) / scale;
+      const wy = (e.clientY - rect.top - offY) / scale;
+      this.activeBattle.moveSelectedTo(wx, wy);
+      audio.playClick();
+    });
+
+    document.getElementById('btnBattleStart').addEventListener('click', () => {
+      if (!this.activeBattle) return;
+      audio.playWarHorn();
+      this.activeBattle.startBattle();
+      this.updateBattleToolbar();
+    });
+
+    document.getElementById('btnBattleNato').addEventListener('click', (e) => {
+      if (!this.activeBattle) return;
+      audio.playClick();
+      this.activeBattle.useNatoSymbols = !this.activeBattle.useNatoSymbols;
+      e.currentTarget.textContent = this.activeBattle.useNatoSymbols ? 'Counters: 2D NATO' : 'Counters: Heraldic';
+      e.currentTarget.classList.toggle('gold', this.activeBattle.useNatoSymbols);
+    });
+
+    document.getElementById('btnBattleRadar').addEventListener('click', (e) => {
+      if (!this.activeBattle) return;
+      audio.playClick();
+      this.activeBattle.showRadar = !this.activeBattle.showRadar;
+      e.currentTarget.classList.toggle('gold', this.activeBattle.showRadar);
+    });
+
+    document.getElementById('btnBattleExit').addEventListener('click', () => this.closeBattleTable());
+
+    document.querySelectorAll('[data-battle-order]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!this.activeBattle) return;
+        audio.playSteelClash();
+        const line = this.activeBattle.issueOrder(btn.dataset.battleOrder);
+        if (line) this.showFeedback(line);
+        this.updateBattleToolbar();
+      });
+    });
+
+    document.querySelectorAll('[data-battle-div]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!this.activeBattle) return;
+        audio.playClick();
+        this.activeBattle.selectDivision(Number(btn.dataset.battleDiv));
+        this.updateBattleToolbar();
+      });
+    });
+  }
+
+  updateBattleToolbar() {
+    if (!this.activeBattle) return;
+    const b = this.activeBattle;
+    const startBtn = document.getElementById('btnBattleStart');
+    startBtn.style.display = b.phase === 'deployment' ? 'inline-flex' : 'none';
+    document.querySelectorAll('[data-battle-div]').forEach(btn => {
+      btn.classList.toggle('gold', Number(btn.dataset.battleDiv) === b.selectedDivision);
+    });
+    const statusEl = document.getElementById('battleLogLine');
+    if (b.aftermath) {
+      const a = b.aftermath;
+      statusEl.textContent = `${a.outcome === 'victory' ? 'VICTORY' : 'DEFEAT'} · Banner Remaining: ${a.playerRemaining} (Recoverable Wounded: ${a.woundedRecoverable}) · Enemy Losses: ${a.enemyLosses} · Ransoms: ${a.ransomValueSM} SM`;
+    } else {
+      statusEl.textContent = b.battleLog[0] || '';
+    }
+  }
+
+  closeBattleTable() {
+    if (this.activeBattle && this.activeBattle.aftermath) {
+      const a = this.activeBattle.aftermath;
+      this.sim.state.economy.treasurySM += a.ransomValueSM;
+      this.sim.state.logistics.blackBanner.wounded += a.woundedRecoverable;
+      this.sim.awardSkillXp('tactical_cmd', a.outcome === 'victory' ? 25 : 10);
+      this.sim.logChronicle(
+        'Tactical Battle',
+        `${this.activeBattle.scenario.title}: ${a.outcome.toUpperCase()} (${a.enemyLosses} enemy casualties, ${a.ransomValueSM} SM noble ransoms).`
+      );
+      this.refreshHUD();
+    }
+    this.activeBattle = null;
+    document.getElementById('battleModalBackdrop').classList.remove('open');
+  }
+
+  closeModal() {
+    this.activeSettlement = null;
+    this.activeParley = null;
+    document.getElementById('modalBackdrop').classList.remove('open');
+  }
+
+  async quickSave() {
+    const label = `Autosave · Day ${this.sim.state.meta.totalDaysElapsed + 1}`;
+    const res = await saveGameSlot('autosave', label, this.sim.exportSnapshot());
+    await this.refreshSaveList();
+    this.showFeedback(`Quick-saved chronicle (${res.backend}).`);
+  }
+
+  async refreshSaveList() {
+    this.saveListCache = await listSaveSlots();
+    const contBtn = document.getElementById('continueSaveBtn');
+    if (contBtn) contBtn.style.display = this.saveListCache.length ? 'inline-flex' : 'none';
+  }
+
+  showFeedback(msg) {
+    const el = document.getElementById('feedbackBanner');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(this.feedbackTimer);
+    this.feedbackTimer = setTimeout(() => el.classList.remove('show'), 4200);
+  }
+
+  renderTutorial() {
+    const box = document.getElementById('tutorialToast');
+    const step = this.sim.state.tutorialStep;
+    if (step < 0 || step >= TUTORIAL_STEPS.length) {
+      box.style.display = 'none';
+      return;
+    }
+    const t = TUTORIAL_STEPS[step];
+    box.style.display = 'block';
+    box.innerHTML = `
+      <h4>${t.title}</h4>
+      <p>${t.text}</p>
+      <div class="action-row" style="margin-top:0">
+        <button type="button" class="cmd-btn gold" data-action="tutorial-next">${step === 2 ? 'Finish Guide' : 'Next Step'}</button>
+        <button type="button" class="cmd-btn" data-action="tutorial-dismiss">Dismiss</button>
+      </div>
+    `;
+  }
+
+  refreshClockUI() {
+    document.getElementById('clockReadout').textContent = this.sim.getFormattedDate();
+    const pauseBtn = document.getElementById('btnPauseClock');
+    pauseBtn.classList.toggle('active', this.sim.state.meta.paused);
+    pauseBtn.textContent = this.sim.state.meta.paused ? 'Paused' : 'Live';
+    document.querySelectorAll('[data-speed]').forEach(btn => {
+      btn.classList.toggle('active', !this.sim.state.meta.paused && Number(btn.dataset.speed) === this.sim.state.meta.speed);
+    });
+  }
+
+  refreshOutlinerOnly() {
+    document.getElementById('outlinerTimers').innerHTML = renderOutlinerTimers(this.sim, this.mapRenderer);
+  }
+
+  refreshHUD() {
+    document.getElementById('topMetricsStrip').innerHTML = renderTopMetrics(this.sim);
+    this.refreshClockUI();
+    this.refreshOutlinerOnly();
+    if (this.activeDrawerId) this.renderDrawer();
+    if (this.activeSettlement) this.renderActiveSettlementHub();
+  }
+
+  loop(now) {
+    const rawDt = Math.max(0, (now - this.lastFrameTime) / 1000);
+    const dt = Math.min(0.05, rawDt);
+    this.lastFrameTime = now;
+
+    if (document.body.dataset.state === 'playing') {
+      if (this.activeBattle) {
+        if (!this.activeBattle.paused) {
+          this.activeBattle.step(dt);
+        }
+        if (!this.activeBattle.paused || !this._lastBattleIdleRender || (now - this._lastBattleIdleRender) >= 85) {
+          this._lastBattleIdleRender = now;
+          const bCanvas = document.getElementById('battleCanvas');
+          const rect = bCanvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const bw = Math.max(1, Math.floor(rect.width));
+          const bh = Math.max(1, Math.floor(rect.height));
+          if (bCanvas.width !== Math.floor(bw * dpr) || bCanvas.height !== Math.floor(bh * dpr)) {
+            bCanvas.width = Math.floor(bw * dpr);
+            bCanvas.height = Math.floor(bh * dpr);
+          }
+          const bctx = bCanvas.getContext('2d', { alpha: false });
+          bctx.save();
+          bctx.scale(dpr, dpr);
+          this.activeBattle.render(bctx, bw, bh);
+          bctx.restore();
+          if (this.activeBattle.aftermath) this.updateBattleToolbar();
+        }
+      } else {
+        // Advance discrete simulation hours according to selected game speed (1×, 2×, 3×)
+        if (!this.sim.state.meta.paused) {
+          const hoursPerSec = this.sim.state.meta.speed === 3 ? 12 : this.sim.state.meta.speed === 2 ? 4 : 1.25;
+          this.tickAccumulator += dt * hoursPerSec;
+          let steps = 0;
+          while (this.tickAccumulator >= 1 && steps < 4) {
+            this.sim.stepHour();
+            this.tickAccumulator -= 1;
+            steps++;
+          }
+        }
+        // Render world map unless a fullscreen modal covers it (60 FPS live/dragging, gentle ~12 FPS idle when paused)
+        if (!this.activeSettlement && !this.activeParley) {
+          const isActiveView = !this.sim.state.meta.paused || !!this.dragState || !!this.mapRenderer.activeStroke;
+          if (isActiveView || !this._lastIdleRender || (now - this._lastIdleRender) >= 85) {
+            this._lastIdleRender = now;
+            this.mapRenderer.render(dt);
+          }
+        }
+      }
+    }
+
+    requestAnimationFrame(t => this.loop(t));
+  }
+}
+
+window.__BLACK_WARRANT_APP__ = new BlackWarrantApp();

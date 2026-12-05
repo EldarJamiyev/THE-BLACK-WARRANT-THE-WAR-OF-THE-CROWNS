@@ -1,0 +1,1329 @@
+/**
+ * Module 1 & Stage 0: Verified Canon Data Bridge
+ * Reconciles the 10 Core Story Cards, 895-line World Atlas,
+ * 18 organized JPG artworks, and deterministic heraldic SVG fallback portraits.
+ * Strictly zero external dependencies — pure ES6 module for browser & Node.
+ */
+
+export const ART_ASSETS = {
+  characters: {
+    eldar: 'assets/art/characters/eldar-garamov.jpg',
+    aliya: 'assets/art/characters/aliya-jamiyeva.jpg',
+    cedric: 'assets/art/characters/cedric-ravenshield.jpg',
+    eldarAliya: 'assets/art/characters/eldar-and-aliya.jpg',
+    rovan: 'assets/art/characters/king-rovan-iii.jpg',
+    isolde: 'assets/art/characters/queen-isolde-valemont.jpg',
+    serellaCassian: 'assets/art/characters/serella-and-cassian.jpg'
+  },
+  locations: {
+    blackthorneKeep: 'assets/art/locations/blackthorne-keep.jpg',
+    garamovDomain: 'assets/art/locations/garamov-domain.jpg',
+    rimegard: 'assets/art/locations/rimegard.jpg',
+    valedorn: 'assets/art/locations/valedorn.jpg',
+    blackfen: 'assets/art/locations/blackfen.jpg',
+    goldmere: 'assets/art/locations/goldmere.jpg',
+    hollowCrown: 'assets/art/locations/hollow-crown-citadel.jpg'
+  },
+  factions: {
+    blackBanner: 'assets/art/factions/black-banner.jpg',
+    oathOfCrowns: 'assets/art/factions/oath-of-the-crowns.jpg',
+    otherClaimants: 'assets/art/factions/other-claimants.jpg',
+    sevenChallengers: 'assets/art/factions/seven-challengers.jpg'
+  }
+};
+
+export const CANON_ANCHORS = Object.freeze({
+  openingLocationId: 'blackthorne_keep',
+  openingDate: { year: 842, month: 9, day: 14, hour: 6 }, // Late Autumn, Dawn Watch
+  domainAreaKm2: 18240,
+  domainFrontierKm: 565.0,
+  domainSectors: 7,
+  principalPillars: 121,
+  subsidiaryCairns: 387,
+  districtSheets: 14,
+  authenticatedRegisters: 3,
+  domainResidents: 31600,
+  nightsCrownMeters: 5460,
+  urbanCentres: 5,
+  charteredVillages: 18,
+  hamlets: 12,
+  estates: 7,
+  mines: 9,
+  quarries: 2,
+  activeRoads: 8,
+  activeRoadsKm: 488,
+  condemnedTrackKm: 19,
+  controlledCrossings: 5,
+  majorForts: 7,
+  watchStations: 31,
+  signalTowers: 11,
+  seasonalPosts: 20,
+  blackBannerSworn: 1000,
+  blackBannerCompanies: 5,
+  blackBannerCompanySize: 160,
+  blackBannerFieldBillets: 800,
+  blackBannerCentralCadre: 200,
+  blackBannerReadiness24h: 420,
+  blackBannerReadiness72h: 650,
+  blackBannerReadiness7d: 800,
+  domainPermanentSecurity: 700,
+  domainReservistsMin: 1200,
+  domainReservistsMax: 1800,
+  garamStandingMin: 26000,
+  garamStandingMax: 32000,
+  garamTheatreMax: 25000,
+  annualReceiptsSM: 137000,
+  annualSpendingSM: 132000,
+  annualSurplusSM: 5000,
+  startingCashReserveSM: 38500,
+  annualGrainNeedMinT: 5800,
+  annualGrainNeedMaxT: 6800,
+  startingGrainStoresT: 1900,
+  startingFodderStoresT: 2300,
+  openSeasonCartsMin: 100,
+  openSeasonCartsMax: 150,
+  electorRecognitionThreshold: 4,
+  electorTotal: 7
+});
+
+export const STORY_CARDS = Object.freeze([
+  {
+    id: 1,
+    slug: 'eldar-house-story',
+    title: 'Eldar Garamov — The Black Warrant, House and Current Story',
+    type: 'Main Character, House and Regency',
+    evidenceTag: 'Sovereign Standing & Regency Writ',
+    art: ART_ASSETS.characters.eldar,
+    summary: 'Eldar Garamov rules the self-governing Garamov Domain at Blackthorne Keep under the ancient Compact—not Garam\'s king or Rovan III\'s vassal. Aldric III is dead; Eldar begins at Blackthorne Keep, not at Valedorn\'s Great Gathering.',
+    text: 'Eldar Garamov, the Black Warrant/Crown of Steel, is sovereign Grand Duke of House Garamov at Blackthorne Keep—not Garam\'s king or Rovan III\'s vassal. Aldric III is dead; the High Throne is disputed. Eldar remains at home, not automatically at Valedorn\'s Great Gathering; news travels by envoys, letters and witnesses. Aliya Jamiyeva is his independent Grand Duchess wife; Serella advises the house; cousin Cassian has Veiled Court ties. The Standing Regency Writ grants Aliya civil regency on defined incapacity or 14 days unreachable. Succession: descendants, Serella\'s line, Cassian\'s line, then a High Court-confirmed adult dynast.'
+  },
+  {
+    id: 2,
+    slug: 'garamov-domain-survey',
+    title: 'Garamov Domain — Sovereignty, Survey and Administration',
+    type: 'Sovereign Domain and Survey Register',
+    evidenceTag: 'Great Garamov Survey & Closed-Frontier Compact',
+    art: ART_ASSETS.locations.garamovDomain,
+    summary: '18,240 km², 565.0 km closed frontier (121 pillars, 387 cairns), 31,600 residents. No outsider—including King Rovan III—may lawfully enter without Eldar\'s express permission.',
+    text: 'The Garamov Domain is self-governing within Garam\'s borders under the ancient Compact—not an eighth empire or ordinary fief. Its 565.0 km frontier is closed: outsiders, officials and Garam troops need Eldar\'s express permission; royal rank grants no entry. Envoys meet at Frostgate Outer Hall; trade occurs at Frostgate Exchange Yard. Domain: 18,240 km², 31,600 residents; 5 urban centres, 18 chartered villages, 12 hamlets, 7 estates, 9 mines, 2 quarries. Night\'s Crown rises 5,460 m; 8 active roads span 488 km; 7 major forts and 31 watch stations guard the frontier. Annual grain need is 5,800–6,800 t; stores hold 1,700–2,100 t.'
+  },
+  {
+    id: 3,
+    slug: 'black-banner-oath',
+    title: 'The Black Banner — Oath, Strength and Command',
+    type: 'Independent Military Brotherhood',
+    evidenceTag: 'Founding Oath & Command Continuity Charter',
+    art: ART_ASSETS.factions.blackBanner,
+    summary: '1,000 sworn members (five 160-person field companies + 200 central cadre). Readiness: 420 in 24h, 650 in 72h, 800 in 7d. Sworn exclusively to Eldar.',
+    text: 'The Black Banner is sworn exclusively to Eldar and answers to no crown, elector or foreign commander. It holds 1,000 sworn members: 800 field billets in five mixed companies of 160, plus a 200-person central cadre. Ordinary readiness: 420 within 24 hours, 650 within 72 hours, up to 800 within seven days. Eldar commands; Cedric Ravenshield is second. Its Founding Oath demands honour without vanity, strength without arrogance and loyalty without blindness. Unmatched in collective mastery, yet mortal and bound by time, supply and intelligence.'
+  },
+  {
+    id: 4,
+    slug: 'seven-empires-succession',
+    title: 'The Seven Empires — High Throne, Succession and Electors',
+    type: 'Continental Succession and Electors',
+    evidenceTag: 'Law of the Seven Electors & Succession Records',
+    art: ART_ASSETS.locations.valedorn,
+    summary: 'Valedorn is the High Capital, not an eighth empire. Five principal claimants contest the Lion Crown; 4 of 7 Elector votes confer formal Recognition.',
+    text: 'Valedorn is the High Capital and direct Crownlands, seat of the High Throne. Seven living empires retain rulers and armies: Garam (Rovan III, Rimegard), Ashen (Darius Varkhan, Aurevannis), Eastern Steppe (Arslan Temur, Ordu-Tengir), Avarran (Yseld Avarenne, Falcrest), Ordel (Talia Ordel, Tiravel), Skeld (Ysra Hald, Kraken\'s Reach), Thornwald (Maelin Thornhart, Thornhall). Five claims: Isolde Valemont, Edric Aldricson, Roderic Vael, Maerwynn Solmere, Eldar Garamov. Four of Seven Elector votes confer formal Recognition.'
+  },
+  {
+    id: 5,
+    slug: 'other-powers-leverage',
+    title: 'The Other Powers — Factions and Regional Leverage',
+    type: 'Political Powers and Factions',
+    evidenceTag: 'Regional Charters & Granary/Foundry Ledgers',
+    art: ART_ASSETS.locations.goldmere,
+    summary: 'Veyrmark (Othmar), Lumenhold (Aurelian IX), Goldmere grain (Elsbeth), Ironvale foundries (Oswin Ironholt), People\'s Rising (Veyra Sorn), Veiled Court.',
+    text: 'Veyrmark is a sovereign crown-state under Grand Duke Othmar at Silvercross; Lumenhold is the theocratic seat of Pontiff-King Aurelian IX. Countess Elsbeth controls Goldmere\'s grain leverage; Lord Oswin Ironholt oversees Ironvale\'s mines and foundries; Cedric Ashbourne leads Western Houses; Dragomir Vuković governs River Marches; Valric Thornwall watches Northern Marches; Veyra Sorn leads elements of the People\'s Rising; Severic Nhal and Cassian Garamov link to the Veiled Court.'
+  },
+  {
+    id: 6,
+    slug: 'principal-cast-challengers',
+    title: 'The Principal Cast and the Seven Imperial Champions',
+    type: 'Character Register',
+    evidenceTag: 'Imperial Heraldic & Champion Rolls',
+    art: ART_ASSETS.factions.sevenChallengers,
+    summary: 'The Seven Challengers: Torvan Keld, Mahir Qadren, Khasar Tegin, Dame Caelia Varden, Dain Orrow, Haakon Greywake, Garran Veld — plus court figures.',
+    text: 'The Seven Challengers: Torvan Keld (Garam), Mahir Qadren (Ashen), Khasar Tegin (Steppe), Dame Caelia Varden (Avarran), Dain Orrow (Ordel), Haakon Greywake (Skeld), Garran Veld (Thornwald). Court figures include Isolde Valemont, Edric Aldricson, Roderic Vael, Maerwynn Solmere, Hadran Keld, Seraphine Varkhan, Nadir Varkhan, Vaelora Varkhan, Ser Garrick Vane, and Edwyn Marr.'
+  },
+  {
+    id: 7,
+    slug: 'laws-treaties-customs',
+    title: 'Laws, Treaties and Regional Customs',
+    type: 'Legal Framework',
+    evidenceTag: 'Continental Compact & Safe Conduct Statutes',
+    art: ART_ASSETS.factions.oathOfCrowns,
+    summary: 'Continental Compact, Law of the Seven Electors, First Coronation Charter, Interregnum Protocol, Oath of Safe Conduct, and regional customs.',
+    text: 'The legal order spans the Continental Compact, Law of the Seven Electors, First Coronation Charter, Interregnum Protocol, Act of Continuing Offices, Covenant of Vassalage, Oath of Safe Conduct, Veyrmark Neutrality Statute, and Law of Occupation. Treaties require lawful ratification, funding and enforcement; a road grants no automatic entry, and victory does not erase legal liability.'
+  },
+  {
+    id: 8,
+    slug: 'grand-atlas-routes',
+    title: 'The Grand Atlas — Routes, Strongholds and Strategic Works',
+    type: 'World Atlas and Infrastructure Register',
+    evidenceTag: 'Corridor Surveys & Toll Waybills',
+    art: ART_ASSETS.locations.blackfen,
+    summary: 'Northern Crown Corridor, Ashen Southern Supply Road, Blackfen Causeway, Avarran Passchain, The Monolith, Ordel Sluice-Gates, Sea-Wall of Kraken\'s Reach.',
+    text: 'Major corridors: Northern Crown Corridor (Rimegard–Goldmere via Valedorn), Ashen Southern Supply Road (Aurevannis–Ironvale–Blackfen–Goldmere), Skeld sea lanes, Avarran Passchain, Blackfen Causeway. Strategic works: The Monolith (300-mile defence zone), Sun-Dial Citadel, Broken Arch of Tiravel, Kraken\'s Reach Iron Boom, Ordel Sluice-Gates, Falcrest Scaffold Citadel, Charcoal Trenches, Ironvale Furnace Sluice, Moat Ashcombe Twin Watchtowers, Rimegard Timber Sledge-Ramp.'
+  },
+  {
+    id: 9,
+    slug: 'ancient-history-vhalzareth',
+    title: 'Ancient History — First Empire, Host and Chronicle',
+    type: 'Ancient History and Historical Chronicle',
+    evidenceTag: 'Elyrath Survey & Seven Seals Dossier',
+    art: ART_ASSETS.locations.hollowCrown,
+    summary: 'Vhalzareth\'s Hollow Crown Citadel and the ancient Ashen Host (Elyrath) are strictly separate from Darius Varkhan\'s modern Ashen Empire. The Seven Seals are evidence-driven.',
+    text: 'The Forgotten First Empire (capital Elyrath) and its ancient Ashen Host are strictly separate from Darius Varkhan\'s modern Ashen Empire. Vhalzareth, the Pale Marshal and Hollow Crown Citadel appear in conflicting accounts. The Seven Seals remain unresolved physical, legal, or logistical evidence with no confirmed magic. Reconstruct events through corroborated records, patrol logs and supply traces.'
+  },
+  {
+    id: 10,
+    slug: 'story-continuity-realism',
+    title: 'Story Continuity — Logistics, Intelligence and Player Agency',
+    type: 'World Simulation and Narrative Rules',
+    evidenceTag: 'Intelligence Verification Protocol',
+    art: ART_ASSETS.characters.eldarAliya,
+    summary: 'Eldar begins at Blackthorne Keep; news arrives via physical couriers. Food, fodder, pay, weather, medicine and corroborated evidence constrain every campaign.',
+    text: 'The campaign opens with Eldar at Blackthorne Keep after Aldric III\'s death; news travels with physical delay. The player alone controls Eldar\'s speech, actions and choices. Physical limits—food, fodder, pay, morale, medicine, weather, carts, crossings and intelligence—govern every march. No plot armour, effortless victories, or supernatural shortcuts; consequences persist.'
+  }
+]);
+
+export const POLITIES = [
+  {
+    id: 'garamov_domain',
+    name: 'Garamov Domain',
+    shortName: 'Garamov',
+    kind: 'Sovereign Compact Domain',
+    rulerId: 'eldar_garamov',
+    rulerName: 'Grand Duke Eldar Garamov',
+    capitalId: 'blackthorne_keep',
+    capitalName: 'Blackthorne Keep',
+    emblem: 'Black Warrant & Iron Crown',
+    motto: 'Honour without vanity. Strength without arrogance.',
+    color: '#c8a258',
+    tint: 'rgba(200, 162, 88, 0.36)',
+    border: '#ebd294',
+    population: 31600,
+    areaKm2: 18240,
+    standingArmy: 1700, // 1,000 Black Banner + 700 Domain Permanent Security
+    treasurySM: 38500,
+    art: ART_ASSETS.locations.garamovDomain,
+    center: { x: 5650, y: 3100 }
+  },
+  {
+    id: 'garam',
+    name: 'Garam Empire',
+    shortName: 'Garam',
+    kind: 'Constituent Empire (1 of 7)',
+    rulerId: 'rovan_iii',
+    rulerName: 'King Rovan III',
+    capitalId: 'rimegard',
+    capitalName: 'Rimegard',
+    emblem: 'The Direwolf',
+    motto: 'Winter takes the unprepared. Honour judges the survivors.',
+    color: '#5c7c92',
+    tint: 'rgba(92, 124, 146, 0.30)',
+    border: '#9cc0d6',
+    population: 3500000,
+    areaKm2: 420000,
+    standingArmy: 29000,
+    treasurySM: 420000,
+    art: ART_ASSETS.locations.rimegard,
+    center: { x: 4800, y: 2100 }
+  },
+  {
+    id: 'valedorn',
+    name: 'Valedorn Crownlands',
+    shortName: 'Valedorn',
+    kind: 'High Capital & Direct Crownlands',
+    rulerId: 'isolde_valemont',
+    rulerName: 'Queen Isolde Valemont (Contested)',
+    capitalId: 'valedorn_city',
+    capitalName: 'Valedorn',
+    emblem: 'The Lion Crown',
+    motto: 'One High Throne, Seven Crowns Beneath.',
+    color: '#a8474b',
+    tint: 'rgba(168, 71, 75, 0.30)',
+    border: '#df8c8f',
+    population: 1500000,
+    areaKm2: 52000,
+    standingArmy: 12000,
+    treasurySM: 510000,
+    art: ART_ASSETS.locations.valedorn,
+    center: { x: 7150, y: 4050 }
+  },
+  {
+    id: 'ashen',
+    name: 'Ashen Empire',
+    shortName: 'Ashen',
+    kind: 'Constituent Empire (2 of 7)',
+    rulerId: 'darius_varkhan',
+    rulerName: 'Emperor Darius Varkhan',
+    capitalId: 'aurevannis',
+    capitalName: 'Aurevannis',
+    emblem: 'Phoenix & Quill',
+    motto: 'Knowledge builds what the sword takes.',
+    color: '#9b5c43',
+    tint: 'rgba(155, 92, 67, 0.30)',
+    border: '#d6977d',
+    population: 5600000,
+    areaKm2: 500000,
+    standingArmy: 46000,
+    treasurySM: 680000,
+    art: ART_ASSETS.factions.sevenChallengers,
+    center: { x: 4550, y: 5500 }
+  },
+  {
+    id: 'steppe',
+    name: 'Eastern Steppe Empire',
+    shortName: 'Steppe',
+    kind: 'Constituent Empire (3 of 7)',
+    rulerId: 'arslan_temur',
+    rulerName: 'Great Khan Arslan Temur',
+    capitalId: 'ordu_tengir',
+    capitalName: 'Ordu-Tengir',
+    emblem: 'Sun & Spear',
+    motto: 'The horizon belongs to those who can reach it.',
+    color: '#b48b48',
+    tint: 'rgba(180, 139, 72, 0.28)',
+    border: '#e5c683',
+    population: 2950000,
+    areaKm2: 650000,
+    standingArmy: 19000,
+    treasurySM: 310000,
+    art: ART_ASSETS.factions.sevenChallengers,
+    center: { x: 11200, y: 2350 }
+  },
+  {
+    id: 'avarran',
+    name: 'Avarran High Empire',
+    shortName: 'Avarra',
+    kind: 'Constituent Empire (4 of 7)',
+    rulerId: 'yseld_avarenne',
+    rulerName: 'Empress Yseld Avarenne',
+    capitalId: 'falcrest',
+    capitalName: 'Falcrest',
+    emblem: 'The Falcon',
+    motto: 'The heights are held by those who keep their watch.',
+    color: '#5a7396',
+    tint: 'rgba(90, 115, 150, 0.30)',
+    border: '#a5bddf',
+    population: 2200000,
+    areaKm2: 240000,
+    standingArmy: 21000,
+    treasurySM: 340000,
+    art: ART_ASSETS.factions.sevenChallengers,
+    center: { x: 3750, y: 4000 }
+  },
+  {
+    id: 'ordel',
+    name: 'Ordel River Empire',
+    shortName: 'Ordel',
+    kind: 'Constituent Empire (5 of 7)',
+    rulerId: 'talia_ordel',
+    rulerName: 'Empress Talia Ordel',
+    capitalId: 'tiravel',
+    capitalName: 'Tiravel',
+    emblem: 'The Trout',
+    motto: 'The river remembers every wall built across it.',
+    color: '#467c79',
+    tint: 'rgba(70, 124, 121, 0.30)',
+    border: '#8ec4be',
+    population: 4800000,
+    areaKm2: 310000,
+    standingArmy: 24000,
+    treasurySM: 560000,
+    art: ART_ASSETS.factions.sevenChallengers,
+    center: { x: 11250, y: 4700 }
+  },
+  {
+    id: 'skeld',
+    name: 'Skeld Maritime Empire',
+    shortName: 'Skeld',
+    kind: 'Constituent Empire (6 of 7)',
+    rulerId: 'ysra_hald',
+    rulerName: 'Sea-Empress Ysra Hald',
+    capitalId: 'krakens_reach',
+    capitalName: "Kraken's Reach",
+    emblem: 'The Kraken',
+    motto: 'The horizon belongs to whoever dares to cross it.',
+    color: '#3f6c78',
+    tint: 'rgba(63, 108, 120, 0.32)',
+    border: '#84b7c4',
+    population: 2400000,
+    areaKm2: 180000,
+    standingArmy: 19000,
+    treasurySM: 390000,
+    art: ART_ASSETS.factions.sevenChallengers,
+    center: { x: 1950, y: 3100 }
+  },
+  {
+    id: 'thornwald',
+    name: 'Thornwald Empire',
+    shortName: 'Thornwald',
+    kind: 'Constituent Empire (7 of 7)',
+    rulerId: 'maelin_thornhart',
+    rulerName: 'Empress Maelin Thornhart',
+    capitalId: 'thornhall',
+    capitalName: 'Thornhall',
+    emblem: 'The Stag',
+    motto: 'An insult ignored becomes a threat remembered.',
+    color: '#506f49',
+    tint: 'rgba(80, 111, 73, 0.30)',
+    border: '#98ba8e',
+    population: 3500000,
+    areaKm2: 270000,
+    standingArmy: 27000,
+    treasurySM: 370000,
+    art: ART_ASSETS.factions.sevenChallengers,
+    center: { x: 8650, y: 6000 }
+  },
+  {
+    id: 'veyrmark',
+    name: 'Principality of Veyrmark',
+    shortName: 'Veyrmark',
+    kind: 'Autonomous Constituent Crown',
+    rulerId: 'othmar_veyrmark',
+    rulerName: 'Grand Duke Othmar',
+    capitalId: 'silvercross',
+    capitalName: 'Silvercross',
+    emblem: 'Silver Cross',
+    motto: 'Neutral ground keeps its own scales.',
+    color: '#7c768f',
+    tint: 'rgba(124, 118, 143, 0.30)',
+    border: '#bbb5d1',
+    population: 650000,
+    areaKm2: 45000,
+    standingArmy: 6500,
+    treasurySM: 180000,
+    art: ART_ASSETS.factions.otherClaimants,
+    center: { x: 9850, y: 3700 }
+  },
+  {
+    id: 'hollow_crown',
+    name: 'Hollow Crown Citadel',
+    shortName: 'Hollow Crown',
+    kind: 'Ancient Hostile Stronghold (Not an Empire)',
+    rulerId: 'vhalzareth',
+    rulerName: 'Vhalzareth / Pale Marshal (Unconfirmed)',
+    capitalId: 'hollow_crown_citadel',
+    capitalName: 'Hollow Crown Citadel',
+    emblem: 'Fractured Hollow Crown',
+    motto: 'What the records buried still holds the gate.',
+    color: '#593d4a',
+    tint: 'rgba(89, 61, 74, 0.36)',
+    border: '#ad8496',
+    population: 18000,
+    areaKm2: 14000,
+    standingArmy: 4500,
+    treasurySM: 95000,
+    art: ART_ASSETS.locations.hollowCrown,
+    center: { x: 14750, y: 6500 }
+  }
+];
+
+/**
+ * Tier A Canonical Anchor Settlements & Strategic Landmarks on the 16,384 × 8,192 world grid.
+ * Includes the complete surveyed Garamov Domain core + all 7 Imperial Capitals + Valedorn + Strategic Works.
+ */
+export const CANON_SETTLEMENTS = [
+  // === GARAMOV DOMAIN (Self-Governing Surveyed Sovereignty) ===
+  {
+    id: 'blackthorne_keep',
+    name: 'Blackthorne Keep',
+    subtitle: 'Ancestral Seat of House Garamov & Blackthorne Ward',
+    polityId: 'garamov_domain',
+    tier: 'capital',
+    kind: 'Sovereign Fortress & Seat-Town',
+    x: 5680, y: 3120,
+    population: 4400,
+    garrison: 240,
+    fortLevel: 5,
+    terrain: 'mountain_keep',
+    isDomainInterior: true,
+    closedFrontier: true,
+    storyCardId: 1,
+    art: ART_ASSETS.locations.blackthorneKeep,
+    resources: ['iron_ore', 'silver', 'slate', 'timber'],
+    presentCharacters: ['eldar_garamov', 'aliya_jamiyeva', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt'],
+    description: 'Eldar Garamov\'s ancestral mountain fortress above Blackthorne Ward (4,400 residents), housing the Great Survey Archive, Garamov Mint, Winter Reserve Granaries, Black Banner Bastion, and Aliya\'s Rose Garden.'
+  },
+  {
+    id: 'frostgate',
+    name: 'Frostgate Citadel & Outer Hall',
+    subtitle: 'Principal Authorized Crossing & Trade Exchange Yard',
+    polityId: 'garamov_domain',
+    tier: 'city',
+    kind: 'Controlled Frontier Gate-Town',
+    x: 5890, y: 3540,
+    population: 3600,
+    garrison: 180,
+    fortLevel: 4,
+    terrain: 'mountain_pass',
+    isDomainInterior: true,
+    isCrossing: true,
+    closedFrontier: true,
+    storyCardId: 2,
+    art: ART_ASSETS.locations.garamovDomain,
+    resources: ['grain', 'fodder', 'salt'],
+    presentCharacters: ['hadrik_stonehand'],
+    description: 'Southern gate-town guarding Frostgate Pass (3,600 residents). Envoys—including King Rovan III\'s emissaries—meet strictly at the Outer Hall; external caravans trade at the Exchange Yard without entering the Domain.'
+  },
+  {
+    id: 'ironvein',
+    name: 'Ironvein & Redoubt',
+    subtitle: 'Mining District & Deep Crown Ironworks',
+    polityId: 'garamov_domain',
+    tier: 'town',
+    kind: 'Mining & Foundry Centre',
+    x: 5380, y: 3340,
+    population: 2900,
+    garrison: 110,
+    fortLevel: 3,
+    terrain: 'highland_mines',
+    isDomainInterior: true,
+    closedFrontier: true,
+    storyCardId: 2,
+    art: ART_ASSETS.locations.garamovDomain,
+    resources: ['iron_ore', 'coal', 'copper', 'silver'],
+    presentCharacters: ['harlan_wycliffe'],
+    description: 'Industrial heart of the Domain (2,900 residents), tied to Deep Crown Mine, Redvein Mine, Moonless Vault, and Coldflame Drift.'
+  },
+  {
+    id: 'grimwater',
+    name: 'Grimwater Basin',
+    subtitle: 'Millworks, Timber & River Granaries',
+    polityId: 'garamov_domain',
+    tier: 'town',
+    kind: 'Mill & River Trade Town',
+    x: 5980, y: 3180,
+    population: 2200,
+    garrison: 80,
+    fortLevel: 2,
+    terrain: 'valley_river',
+    isDomainInterior: true,
+    closedFrontier: true,
+    storyCardId: 2,
+    art: ART_ASSETS.locations.garamovDomain,
+    resources: ['timber', 'grain', 'fodder', 'wool'],
+    presentCharacters: [],
+    description: 'Valley mills, sawmills, tanneries, and winter fodder terraces along the Grimwater Causeway (2,200 residents).'
+  },
+  {
+    id: 'greybridge',
+    name: 'Greybridge Bastion',
+    subtitle: 'Western Controlled Stone Crossing',
+    polityId: 'garamov_domain',
+    tier: 'town',
+    kind: 'Western Frontier Crossing',
+    x: 5220, y: 3060,
+    population: 1350,
+    garrison: 90,
+    fortLevel: 3,
+    terrain: 'bridge_crossing',
+    isDomainInterior: true,
+    isCrossing: true,
+    closedFrontier: true,
+    storyCardId: 2,
+    art: ART_ASSETS.locations.garamovDomain,
+    resources: ['stone', 'timber', 'fish'],
+    presentCharacters: [],
+    description: 'Western stone bridge and bastion controlling Crowglass Forest timber routes and western entry permits (1,350 residents).'
+  },
+  {
+    id: 'rimewatch_fort',
+    name: 'Rimewatch Fort & Night\'s Crown',
+    subtitle: 'Northern Survey Datum (5,460 m) & Glacier Watch',
+    polityId: 'garamov_domain',
+    tier: 'fort',
+    kind: 'Alpine Observation Fort',
+    x: 5620, y: 2740,
+    population: 480,
+    garrison: 95,
+    fortLevel: 4,
+    terrain: 'glacier_peak',
+    isDomainInterior: true,
+    closedFrontier: true,
+    storyCardId: 2,
+    art: ART_ASSETS.locations.garamovDomain,
+    resources: ['stone', 'fur'],
+    presentCharacters: [],
+    description: 'High observation shelter beneath Night\'s Crown (5,460 m) coordinating the 11 permanent signal towers and 20 seasonal watch posts across the 565.0 km perimeter.'
+  },
+  {
+    id: 'widows_notch',
+    name: "Widow's Notch Sealfort",
+    subtitle: 'Condemned 19 km Track · Sealed Frontier',
+    polityId: 'garamov_domain',
+    tier: 'fort',
+    kind: 'Sealed Frontier Fort',
+    x: 5310, y: 2820,
+    population: 220,
+    garrison: 75,
+    fortLevel: 4,
+    terrain: 'cliff_pass',
+    isDomainInterior: true,
+    isCrossing: true,
+    sealed: true,
+    closedFrontier: true,
+    storyCardId: 2,
+    art: ART_ASSETS.locations.garamovDomain,
+    resources: ['stone'],
+    presentCharacters: [],
+    description: 'Guards the condemned 19 km Widow\'s Notch Track—permanently barred to lawful traffic under Domain law.'
+  },
+
+  // === GARAM EMPIRE ===
+  {
+    id: 'rimegard',
+    name: 'Rimegard',
+    subtitle: 'Imperial Capital of Garam · Seat of King Rovan III',
+    polityId: 'garam',
+    tier: 'capital',
+    kind: 'Imperial Capital',
+    x: 4400, y: 2180,
+    population: 118000,
+    garrison: 4800,
+    fortLevel: 5,
+    terrain: 'winter_city',
+    storyCardId: 4,
+    art: ART_ASSETS.locations.rimegard,
+    resources: ['timber', 'fur', 'iron_ore', 'salt'],
+    presentCharacters: ['rovan_iii', 'hadran_keld', 'torvan_keld'],
+    description: 'Fortified winter capital of the Garam Empire and seat of King Rovan III. Connected to upper mountain stores via the Grand Timber Sledge-Ramp.'
+  },
+  {
+    id: 'the_monolith',
+    name: 'The Monolith (Great Northern Rampart)',
+    subtitle: '300-Mile Frontier Defence Zone',
+    polityId: 'garam',
+    tier: 'fort',
+    kind: 'Frontier Defence Network',
+    x: 6100, y: 1220,
+    population: 14000,
+    garrison: 3200,
+    fortLevel: 5,
+    terrain: 'winter_fort',
+    storyCardId: 8,
+    art: ART_ASSETS.locations.rimegard,
+    resources: ['stone', 'timber'],
+    presentCharacters: ['valric_thornwall'],
+    description: 'Layered northern rampart sections, earthworks, and watch-forts guarding Garam\'s northern reach.'
+  },
+
+  // === VALEDORN CROWNLANDS & CONTESTED KEY CENTRES ===
+  {
+    id: 'valedorn_city',
+    name: 'Valedorn',
+    subtitle: 'High Capital · Seat of the High Throne of All Crowns',
+    polityId: 'valedorn',
+    tier: 'capital',
+    kind: 'High Capital',
+    x: 7040, y: 4050,
+    population: 240000,
+    garrison: 5200,
+    fortLevel: 5,
+    terrain: 'walled_city',
+    storyCardId: 4,
+    art: ART_ASSETS.locations.valedorn,
+    resources: ['silver', 'paper_ink', 'wool', 'grain'],
+    presentCharacters: ['isolde_valemont', 'edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'garrick_vane', 'edwyn_marr'],
+    description: 'High Capital of the known world. Following King Aldric III\'s death, five claimants contest the Lion Crown while the Seven Electors weigh Recognition.'
+  },
+  {
+    id: 'blackfen',
+    name: 'Blackfen',
+    subtitle: 'Fortified Marsh Crossing & Moat Ashcombe Watchtowers',
+    polityId: 'valedorn',
+    tier: 'city',
+    kind: 'Strategic Causeway Barony',
+    x: 7600, y: 4620,
+    population: 28500,
+    garrison: 1850,
+    fortLevel: 4,
+    terrain: 'blackfen_bridge',
+    storyCardId: 5,
+    art: ART_ASSETS.locations.blackfen,
+    resources: ['fish', 'clay', 'hemp', 'timber'],
+    presentCharacters: ['mirelle_ashcombe'],
+    description: 'Marshland barony controlling the fortified stone bridge, causeway toll bar, Twin Basalt Watchtowers, and Grand Sounding-Post between Valedorn, Goldmere, and Ironvale.'
+  },
+  {
+    id: 'goldmere',
+    name: 'Goldmere',
+    subtitle: 'Granary of Power · Electoral Grain Heartland',
+    polityId: 'valedorn',
+    tier: 'city',
+    kind: 'Granary & Market Seat',
+    x: 8720, y: 5150,
+    population: 74000,
+    garrison: 2200,
+    fortLevel: 3,
+    terrain: 'fertile_plains',
+    storyCardId: 5,
+    art: ART_ASSETS.locations.goldmere,
+    resources: ['grain', 'fodder', 'wool', 'draft_oxen'],
+    presentCharacters: ['elsbeth_goldmere'],
+    description: 'Fertile agricultural breadbasket under Countess Elsbeth—whose weighhouses and grain convoys sustain cities and winter realms across the continent.'
+  },
+  {
+    id: 'ironvale',
+    name: 'Ironvale',
+    subtitle: 'Foundry Sluice & Electoral Industrial Seat',
+    polityId: 'valedorn',
+    tier: 'city',
+    kind: 'Foundry & Mining Seat',
+    x: 5820, y: 5050,
+    population: 52000,
+    garrison: 2100,
+    fortLevel: 3,
+    terrain: 'highland_mines',
+    storyCardId: 5,
+    art: ART_ASSETS.locations.blackfen,
+    resources: ['iron_ore', 'coal', 'copper', 'smelted_steel'],
+    presentCharacters: ['oswin_ironholt'],
+    description: 'Water-powered bellows and trip-hammers of Lord Oswin Ironholt—primary source of smelted iron, plate harness repairs, and siege hardware.'
+  },
+  {
+    id: 'lumenhold',
+    name: 'Lumenhold',
+    subtitle: 'Theocratic Seat of Pontiff-King Aurelian IX',
+    polityId: 'valedorn',
+    tier: 'city',
+    kind: 'Ecclesiastical Capital',
+    x: 9040, y: 4120,
+    population: 68000,
+    garrison: 2600,
+    fortLevel: 4,
+    terrain: 'walled_city',
+    storyCardId: 5,
+    art: ART_ASSETS.locations.valedorn,
+    resources: ['herbs', 'paper_ink', 'silver'],
+    presentCharacters: ['aurelian_ix'],
+    description: 'Seat of the Church of First Light, holding one of the Seven Elector votes and authenticating coronation oaths.'
+  },
+
+  // === OTHER LIVING EMPIRES & AUTONOMOUS CROWNS ===
+  {
+    id: 'aurevannis',
+    name: 'Aurevannis',
+    subtitle: 'Imperial Capital of the Modern Ashen Empire',
+    polityId: 'ashen',
+    tier: 'capital',
+    kind: 'Imperial Capital',
+    x: 4410, y: 5490,
+    population: 215000,
+    garrison: 6200,
+    fortLevel: 5,
+    terrain: 'walled_city',
+    storyCardId: 4,
+    art: ART_ASSETS.factions.sevenChallengers,
+    resources: ['copper', 'stone', 'paper_ink', 'siege_engines'],
+    presentCharacters: ['darius_varkhan', 'mahir_qadren'],
+    description: 'Capital of Emperor Darius Varkhan—a centre of scholarship, engineering, and depots, strictly separate from Vhalzareth\'s ancient Ashen Host.'
+  },
+  {
+    id: 'ordu_tengir',
+    name: 'Ordu-Tengir',
+    subtitle: 'Sun-Dial Citadel · Eastern Steppe Assembly Seat',
+    polityId: 'steppe',
+    tier: 'capital',
+    kind: 'Seasonal Imperial Seat',
+    x: 11120, y: 2400,
+    population: 64000,
+    garrison: 3800,
+    fortLevel: 3,
+    terrain: 'steppe_plains',
+    storyCardId: 4,
+    art: ART_ASSETS.factions.sevenChallengers,
+    resources: ['warhorses', 'hides', 'wool', 'salt'],
+    presentCharacters: ['arslan_temur', 'khasar_tegin'],
+    description: 'Recognized seasonal assembly ground of Great Khan Arslan Temur, built around the Sun-Dial Citadel and steppe caravan wells.'
+  },
+  {
+    id: 'falcrest',
+    name: 'Falcrest',
+    subtitle: 'Great Scaffold Citadel · Avarran High Seat',
+    polityId: 'avarran',
+    tier: 'capital',
+    kind: 'Mountain Imperial Capital',
+    x: 3770, y: 4050,
+    population: 82000,
+    garrison: 3900,
+    fortLevel: 5,
+    terrain: 'cliff_pass',
+    storyCardId: 4,
+    art: ART_ASSETS.factions.sevenChallengers,
+    resources: ['stone', 'iron_ore', 'wool', 'warhorses'],
+    presentCharacters: ['yseld_avarenne', 'caelia_varden'],
+    description: 'Terraced cliffside fortress of Empress Yseld Avarenne guarding the Avarran Passchain.'
+  },
+  {
+    id: 'tiravel',
+    name: 'Tiravel',
+    subtitle: 'Ordel River Capital & Broken Arch Crossing',
+    polityId: 'ordel',
+    tier: 'capital',
+    kind: 'River Imperial Capital',
+    x: 11160, y: 4690,
+    population: 165000,
+    garrison: 4200,
+    fortLevel: 4,
+    terrain: 'valley_river',
+    storyCardId: 4,
+    art: ART_ASSETS.factions.sevenChallengers,
+    resources: ['grain', 'fish', 'timber', 'barges'],
+    presentCharacters: ['talia_ordel', 'dain_orrow'],
+    description: 'River capital of Empress Talia Ordel, guarded by the Broken Arch aqueduct-gate and Crown Sluice-Gates.'
+  },
+  {
+    id: 'krakens_reach',
+    name: "Kraken's Reach",
+    subtitle: 'Sea-Wall & Iron Boom · Skeld Maritime Capital',
+    polityId: 'skeld',
+    tier: 'capital',
+    kind: 'Maritime Capital',
+    x: 1990, y: 3040,
+    population: 92000,
+    garrison: 3400,
+    fortLevel: 4,
+    terrain: 'harbour_coast',
+    storyCardId: 4,
+    art: ART_ASSETS.factions.sevenChallengers,
+    resources: ['fish', 'salt', 'timber', 'hemp'],
+    presentCharacters: ['ysra_hald', 'haakon_greywake'],
+    description: 'Safe harbour of Sea-Empress Ysra Hald protected by a stone breakwater and mechanically raised Iron Boom.'
+  },
+  {
+    id: 'thornhall',
+    name: 'Thornhall',
+    subtitle: 'Thornwald Imperial Seat & Charcoal Trenches',
+    polityId: 'thornwald',
+    tier: 'capital',
+    kind: 'Forest Imperial Capital',
+    x: 8410, y: 5940,
+    population: 105000,
+    garrison: 4100,
+    fortLevel: 4,
+    terrain: 'deep_forest',
+    storyCardId: 4,
+    art: ART_ASSETS.factions.sevenChallengers,
+    resources: ['timber', 'coal', 'hides', 'herbs'],
+    presentCharacters: ['maelin_thornhart', 'garran_veld'],
+    description: 'Ancient timber-and-stone seat of Empress Maelin Thornhart, shielded by prepared forest ditches and Guest Right law.'
+  },
+  {
+    id: 'silvercross',
+    name: 'Silvercross',
+    subtitle: 'Capital of Autonomous Veyrmark · Electoral Seat',
+    polityId: 'veyrmark',
+    tier: 'capital',
+    kind: 'Autonomous Principality',
+    x: 10290, y: 3850,
+    population: 76000,
+    garrison: 2500,
+    fortLevel: 4,
+    terrain: 'fertile_plains',
+    storyCardId: 5,
+    art: ART_ASSETS.factions.otherClaimants,
+    resources: ['silver', 'grain', 'wool'],
+    presentCharacters: ['othmar_veyrmark'],
+    description: 'Neutral crown-state of Grand Duke Othmar under the Veyrmark Neutrality Statute, holding one of the Seven Elector votes.'
+  },
+  {
+    id: 'elyrath_ruins',
+    name: 'Elyrath (Ruined First Capital)',
+    subtitle: 'Historical Ruin of the Forgotten First Empire',
+    polityId: 'hollow_crown',
+    tier: 'ruin',
+    kind: 'Ancient Archaeological Site',
+    x: 13310, y: 5560,
+    population: 340,
+    garrison: 180,
+    fortLevel: 2,
+    terrain: 'ruined_steppe',
+    storyCardId: 9,
+    art: ART_ASSETS.locations.hollowCrown,
+    resources: ['stone'],
+    presentCharacters: [],
+    description: 'Ruined historical capital of the Forgotten First Empire—evidence source for the unresolved Seven Seals.'
+  },
+  {
+    id: 'hollow_crown_citadel',
+    name: 'Hollow Crown Citadel',
+    subtitle: "Vhalzareth's Ancient Stronghold (Separate from Modern Ashen)",
+    polityId: 'hollow_crown',
+    tier: 'fort',
+    kind: 'Ancient Hostile Stronghold',
+    x: 14950, y: 6540,
+    population: 4200,
+    garrison: 3100,
+    fortLevel: 5,
+    terrain: 'cliff_pass',
+    storyCardId: 9,
+    art: ART_ASSETS.locations.hollowCrown,
+    resources: ['iron_ore', 'stone'],
+    presentCharacters: ['vhalzareth'],
+    description: 'Remote fortress tied to Vhalzareth, the Pale Marshal, and disputed records of the ancient Ashen Host. Finite garrison and routes; not an eighth living empire.'
+  }
+];
+
+/**
+ * Full Surveyed Garamov Domain Registry (from World Atlas lines 83-204):
+ * 7 sectors, 18 chartered villages, 12 hamlets, 7 estates, 9 mines, 2 quarries,
+ * 8 active roads + 1 condemned track, 31 watch stations (11 signal towers + 20 seasonal posts).
+ */
+export const DOMAIN_SURVEY_REGISTRY = Object.freeze({
+  sectors: [
+    { id: 'crown_of_night', name: 'Crown of Night', lengthKm: 126.4, pillars: 27, cairns: 86, terrain: 'Glaciers & ice cliffs' },
+    { id: 'graveglass_wall', name: 'Graveglass Wall', lengthKm: 81.6, pillars: 18, cairns: 58, terrain: 'Black rock & frozen ravines' },
+    { id: 'frostwall', name: 'Frostwall', lengthKm: 105.2, pillars: 22, cairns: 77, terrain: 'Escarpments & mountain saddles' },
+    { id: 'frostgate_watershed', name: 'Frostgate Watershed', lengthKm: 62.8, pillars: 13, cairns: 42, terrain: 'Principal controlled pass' },
+    { id: 'blackfang_ridge', name: 'Blackfang Ridge', lengthKm: 74.3, pillars: 16, cairns: 51, terrain: 'Wind-scoured peaks' },
+    { id: 'wolfs_teeth', name: "Wolf's Teeth", lengthKm: 53.6, pillars: 11, cairns: 36, terrain: 'Forested gorges & ridges' },
+    { id: 'widows_wall', name: "Widow's Wall", lengthKm: 61.1, pillars: 14, cairns: 37, terrain: 'Near-vertical cliffs' }
+  ],
+  villages: [
+    'Thornwell', "Vargan's Hollow", 'Coldmere', 'Bellwether',
+    'Orestead', 'Emberfall', 'Redstone', "Hammer's End",
+    'Ravenbrook', 'Slateford', 'Wraithfield',
+    'Whitebarrow', 'Gatewatch', 'Snowmere', 'High Shepherds',
+    'Pinefall', 'Wolfcross', 'Ashenstead'
+  ],
+  hamlets: [
+    'Kettlefold', 'Mossvein', 'Hearthsward', 'Longdark', 'Flintrest', 'Coldbarrow',
+    'Nine Pines', 'Sablewick', 'Hushwater', 'Little Cairn', 'Fellside', 'Lantern End'
+  ],
+  estates: [
+    'Blackthorn Demesne', 'High Barrow', 'Frostmeadow', 'Alderbreak',
+    'Redwake Hall', 'Stonevein Grange', 'Houndsgate Lodge'
+  ],
+  mines: [
+    { name: 'Deep Crown Mine', output: 'iron_ore', status: 'Active' },
+    { name: 'Redvein Mine', output: 'iron_ore', status: 'Active (weather-exposed)' },
+    { name: 'Crowbone Mine', output: 'iron_ore', status: 'Seasonal' },
+    { name: 'Moonless Vault', output: 'silver', status: 'Active (audited)' },
+    { name: "Widow's Coin Mine", output: 'silver', status: 'Active' },
+    { name: 'Red Copper Mine', output: 'copper', status: 'Active' },
+    { name: 'Black Salt Hollow', output: 'salt', status: 'Active' },
+    { name: 'Coldflame Drift', output: 'coal', status: 'Hazardous' },
+    { name: 'Bitterglass Mine', output: 'lead', status: 'Mostly Flooded' }
+  ],
+  quarries: [
+    { name: 'Slate Widow Quarry', output: 'slate' },
+    { name: 'Graveglass Quarry', output: 'stone' }
+  ],
+  roads: [
+    { name: 'Rimegate Road', lengthKm: 112, active: true, route: 'Frostgate ↔ Blackthorne Ward' },
+    { name: 'Iron Road', lengthKm: 74, active: true, route: 'Blackthorne Ward ↔ Ironvein' },
+    { name: 'Grimwater Causeway', lengthKm: 49, active: true, route: 'Blackthorne Ward ↔ Grimwater' },
+    { name: 'Greybridge Road', lengthKm: 61, active: true, route: 'Blackthorne Ward ↔ Greybridge' },
+    { name: 'Crowglass Track', lengthKm: 83, active: true, route: 'Western seasonal forest route' },
+    { name: "High Shepherd's Way", lengthKm: 37, active: true, route: 'High pastures (winter-prone)' },
+    { name: 'Black Stair Military Road', lengthKm: 28, active: true, route: 'Ashen Stair Fort & reserve stores' },
+    { name: 'Chain of Lanterns Road', lengthKm: 44, active: true, route: 'Roadside hamlets & signal relays' },
+    { name: "Widow's Notch Track", lengthKm: 19, active: false, route: 'CONDEMNED & SEALED' }
+  ],
+  watchStations: {
+    signalTowers: [
+      'Crownwatch Tower', 'Crowfather Signal Tower', 'Rimeglass Beacon', 'Frostwall Crown Tower',
+      'Frostgate High Beacon', 'Frostgate Outer Signal', 'Blackfang Signal Tower', "Wolf's Teeth Tower",
+      "Widow's Wall Tower", 'Graveglass Lookout Tower', 'East Sable Signal Tower'
+    ],
+    seasonalPosts: [
+      'Snowblind Post', 'Three Cairns Shelter', 'Pale Antler Watch', 'Ashglass Lean-to',
+      'The Split Boulder', 'White Needle Post', 'Icefall Shelter', 'Grey Wolf Station',
+      'Sable Notch Post', 'Coldwater Watch', 'Lantern Spur Post', 'Scree Rim Shelter',
+      'Bitter Wind Post', 'Rime Crest Shelter', 'Pine Gap Watch', 'Moss Ridge Post',
+      'North Datum Shelter', 'Glass Shelf Post', 'Fell Gate Shelter', 'Red Ridge Post'
+    ]
+  }
+});
+
+/**
+ * Principal Characters & Cognitive Seeds (wired directly to organized JPG portraits + SVG fallbacks).
+ */
+export const CANON_CHARACTERS = [
+  {
+    id: 'eldar_garamov',
+    name: 'Eldar Garamov',
+    title: 'Grand Duke of House Garamov · The Black Warrant',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    role: 'protagonist',
+    art: ART_ASSETS.characters.eldar,
+    playableStart: true,
+    startSummary: 'Begin at Blackthorne Keep on Day 1. Command the 1,000-strong Black Banner, enforce the 565 km Closed Frontier, secure winter grain, and weigh your claim to the contested Lion Crown.',
+    personality: { honour: 88, ambition: 55, cynicism: 48, paranoia: 40, mercy: 60, greed: 12, compactLoyalty: 96 },
+    publicStance: 'Sovereign under the Garamov Compact; awaits corroborated evidence from Valedorn.',
+    hiddenThought: 'No crown is worth breaking the people who feed Blackthorne through eight months of snow.'
+  },
+  {
+    id: 'aliya_jamiyeva',
+    name: 'Aliya Jamiyeva',
+    title: 'Grand Duchess of House Garamov · First Civil Regent',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    role: 'companion_spouse',
+    art: ART_ASSETS.characters.aliya,
+    personality: { honour: 86, ambition: 46, cynicism: 42, paranoia: 35, mercy: 78, greed: 15, compactLoyalty: 94 },
+    publicStance: 'Steward of the civil ledgers, winter granary contracts, and the Standing Regency Writ.',
+    hiddenThought: 'If winter seals Frostgate before Goldmere grain clears the yard, no speech in Valedorn will feed our valleys.',
+    initialRelation: { trust: 84, standing: 82, deterrence: 52 }
+  },
+  {
+    id: 'cedric_ravenshield',
+    name: 'Cedric Ravenshield',
+    title: 'Second of the Black Banner',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    role: 'companion_marshal',
+    art: ART_ASSETS.characters.cedric,
+    personality: { honour: 92, ambition: 22, cynicism: 54, paranoia: 58, mercy: 48, greed: 5, compactLoyalty: 95 },
+    publicStance: 'Guards the Founding Oath, readiness rosters (420/650/800), and the 60-day Command Continuity Charter.',
+    hiddenThought: 'Four hundred twenty can ride in twenty-four hours—provided our fodder carts are not bled dry on fool errands.',
+    initialRelation: { trust: 86, standing: 88, deterrence: 76 }
+  },
+  {
+    id: 'serella_garamov',
+    name: 'Serella Garamov',
+    title: 'Keeper of the Dynastic Register & House Adviser',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    role: 'companion_advisor',
+    art: ART_ASSETS.characters.serellaCassian,
+    personality: { honour: 72, ambition: 62, cynicism: 70, paranoia: 64, mercy: 44, greed: 24, compactLoyalty: 88 },
+    publicStance: 'Maintains the Dynastic Register, authenticated Compact copies, and Regency Council chair.',
+    hiddenThought: 'Cassian talks too often to couriers from the south; I must verify every wax seal before it reaches Eldar.',
+    initialRelation: { trust: 68, standing: 76, deterrence: 60 }
+  },
+  {
+    id: 'cassian_garamov',
+    name: 'Cassian Garamov',
+    title: 'Cousin of House Garamov · Envoy with Veiled Court Ties',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    role: 'companion_intrigue',
+    art: ART_ASSETS.characters.serellaCassian,
+    personality: { honour: 40, ambition: 78, cynicism: 84, paranoia: 68, mercy: 36, greed: 52, compactLoyalty: 54 },
+    publicStance: 'Offers quiet intelligence on Valedorn claimants, Elector price-tags, and Veiled Court whispers.',
+    hiddenThought: 'Honour keeps a mountain pass, cousin, but leverage buys four Electors before a single arrow flies.',
+    initialRelation: { trust: 46, standing: 58, deterrence: 64 }
+  },
+  {
+    id: 'rovan_iii',
+    name: 'King Rovan III',
+    title: 'King of Garam · The Direwolf King',
+    polityId: 'garam',
+    locationId: 'rimegard',
+    role: 'ruler',
+    art: ART_ASSETS.characters.rovan,
+    playableStart: true,
+    startSummary: 'Command Garam\'s 29,000-man conventional Imperial Army from Rimegard under winter scarcity while honoring—or testing—the Garamov Compact.',
+    personality: { honour: 91, ambition: 52, cynicism: 46, paranoia: 44, mercy: 52, greed: 18, compactLoyalty: 80 },
+    publicStance: 'Respects Eldar as an equal sovereign under the Compact, yet demands clarity on northern defence.',
+    hiddenThought: 'If Valedorn splinters, Garam cannot survive a winter blockade—I need Eldar at my flank, not behind closed gates.',
+    initialRelation: { trust: 58, standing: 68, deterrence: 74 }
+  },
+  {
+    id: 'isolde_valemont',
+    name: 'Queen Isolde Valemont',
+    title: 'Contested Lion Queen of Valedorn (Incumbent Claimant)',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'claimant',
+    art: ART_ASSETS.characters.isolde,
+    playableStart: true,
+    startSummary: 'Hold Valedorn\'s High Capital and Royal Host against four rival claimants while courting four of the Seven Electors for Recognition.',
+    personality: { honour: 58, ambition: 88, cynicism: 76, paranoia: 72, mercy: 42, greed: 46, compactLoyalty: 62 },
+    publicStance: 'Invokes incumbency and stability at Valedorn while summoning the Great Gathering of Crowns.',
+    hiddenThought: 'If Eldar Garamov marches south with the Black Banner, half the Electors will reconsider every oath they swore me.',
+    initialRelation: { trust: 34, standing: 52, deterrence: 66 }
+  },
+  {
+    id: 'darius_varkhan',
+    name: 'Emperor Darius Varkhan',
+    title: 'Emperor of the Modern Ashen Empire',
+    polityId: 'ashen',
+    locationId: 'aurevannis',
+    role: 'ruler',
+    art: ART_ASSETS.factions.sevenChallengers,
+    playableStart: true,
+    startSummary: 'Direct the 46,000-strong modern Ashen professional army, siege engineers, and southern supply depots from Aurevannis.',
+    personality: { honour: 62, ambition: 90, cynicism: 74, paranoia: 56, mercy: 40, greed: 58, compactLoyalty: 66 },
+    publicStance: 'Champions administrative order, infrastructure, and engineering across the southern supply roads.',
+    hiddenThought: 'Fools confuse my Aurevannis legions with Vhalzareth\'s ancient legends. Let them; fear saves siege powder.',
+    initialRelation: { trust: 38, standing: 54, deterrence: 72 }
+  },
+  {
+    id: 'edric_aldricson',
+    name: 'Prince Edric Aldricson',
+    title: 'Direct Hereditary Claimant to the Lion Crown',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'claimant',
+    art: ART_ASSETS.factions.otherClaimants,
+    personality: { honour: 74, ambition: 78, cynicism: 48, paranoia: 52, mercy: 60, greed: 32, compactLoyalty: 70 },
+    publicStance: 'Asserts direct blood descent from King Aldric III and seeks authentication of the Last Testament.',
+    hiddenThought: 'Isolde holds the city gates, but blood and the Church of First Light can still unseat her.',
+    initialRelation: { trust: 48, standing: 56, deterrence: 58 }
+  },
+  {
+    id: 'roderic_vael',
+    name: 'Duke Roderic Vael',
+    title: 'The Iron Duke · Claimant of Order',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'claimant',
+    art: ART_ASSETS.factions.otherClaimants,
+    personality: { honour: 54, ambition: 84, cynicism: 80, paranoia: 62, mercy: 25, greed: 44, compactLoyalty: 48 },
+    publicStance: 'Argues only decisive military command can prevent continental fracture.',
+    hiddenThought: 'The Black Banner is the only brotherhood that can break my pike squares on open ground.',
+    initialRelation: { trust: 30, standing: 44, deterrence: 78 }
+  },
+  {
+    id: 'maerwynn_solmere',
+    name: 'Lady Maerwynn Solmere',
+    title: 'Claimant of the Disputed Elder Line',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'claimant',
+    art: ART_ASSETS.factions.otherClaimants,
+    personality: { honour: 66, ambition: 74, cynicism: 64, paranoia: 58, mercy: 56, greed: 38, compactLoyalty: 72 },
+    publicStance: 'Presents older archival charters challenging both Isolde\'s incumbency and Edric\'s line.',
+    hiddenThought: 'House Garamov\'s archive discipline could validate my charter—or expose its weakest seal.',
+    initialRelation: { trust: 44, standing: 50, deterrence: 52 }
+  },
+  {
+    id: 'elsbeth_goldmere',
+    name: 'Countess Elsbeth of Goldmere',
+    title: 'Elector of Goldmere · Mistress of the Granaries',
+    polityId: 'valedorn',
+    locationId: 'goldmere',
+    role: 'elector',
+    art: ART_ASSETS.locations.goldmere,
+    personality: { honour: 68, ambition: 62, cynicism: 66, paranoia: 48, mercy: 64, greed: 62, compactLoyalty: 74 },
+    publicStance: 'Controls continental grain exports and holds one of the Seven Elector votes.',
+    hiddenThought: 'Whoever guarantees safe convoys through Blackfen earns my granaries—and my vote.',
+    initialRelation: { trust: 52, standing: 60, deterrence: 56 }
+  },
+  {
+    id: 'oswin_ironholt',
+    name: 'Lord Oswin Ironholt',
+    title: 'Elector of Ironvale · Master of Foundries',
+    polityId: 'valedorn',
+    locationId: 'ironvale',
+    role: 'elector',
+    art: ART_ASSETS.factions.otherClaimants,
+    personality: { honour: 70, ambition: 56, cynicism: 60, paranoia: 50, mercy: 48, greed: 64, compactLoyalty: 76 },
+    publicStance: 'Oversees Ironvale\'s water-powered furnaces, iron road tolls, and Elector seat.',
+    hiddenThought: 'Garamov ore and Ironvale bellows could dictate steel prices from Rimegard to Aurevannis.',
+    initialRelation: { trust: 54, standing: 62, deterrence: 60 }
+  },
+  {
+    id: 'mirelle_ashcombe',
+    name: 'Lady Mirelle Ashcombe',
+    title: 'Warden of Blackfen Causeway & Moat Ashcombe',
+    polityId: 'valedorn',
+    locationId: 'blackfen',
+    role: 'regional_lord',
+    art: ART_ASSETS.locations.blackfen,
+    personality: { honour: 64, ambition: 68, cynicism: 72, paranoia: 66, mercy: 46, greed: 58, compactLoyalty: 66 },
+    publicStance: 'Maintains the Blackfen stone bridge, toll ledgers, and Twin Basalt Watchtowers.',
+    hiddenThought: 'Every army marching to Goldmere must pay my bridge toll—or drown in the black peat.',
+    initialRelation: { trust: 46, standing: 54, deterrence: 64 }
+  },
+  {
+    id: 'hadrik_stonehand',
+    name: 'Captain Hadrik Stonehand',
+    title: 'Warden Commander of Frostgate Citadel',
+    polityId: 'garamov_domain',
+    locationId: 'frostgate',
+    role: 'officer',
+    art: null,
+    personality: { honour: 86, ambition: 24, cynicism: 52, paranoia: 62, mercy: 50, greed: 10, compactLoyalty: 96 },
+    publicStance: 'Enforces Closed-Frontier entry writs at Frostgate Pass and Exchange Yard.',
+    hiddenThought: 'Not a single royal messenger steps past the outer pillar without Eldar\'s waxed writ.',
+    initialRelation: { trust: 80, standing: 84, deterrence: 72 }
+  },
+  {
+    id: 'garran_holt',
+    name: 'Steward Garran Holt',
+    title: 'Chief Steward of Blackthorne Ward & Treasury',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    role: 'officer',
+    art: null,
+    personality: { honour: 82, ambition: 28, cynicism: 56, paranoia: 48, mercy: 58, greed: 12, compactLoyalty: 94 },
+    publicStance: 'Balances the 137,000 SM annual Domain receipts against 132,000 SM obligations.',
+    hiddenThought: 'Thirty days of calling up reservists from the mines will cut our silver minting in half.',
+    initialRelation: { trust: 78, standing: 82, deterrence: 60 }
+  },
+  {
+    id: 'harlan_wycliffe',
+    name: 'Master Harlan Wycliffe',
+    title: 'Master Archivist & Great Survey Keeper',
+    polityId: 'garamov_domain',
+    locationId: 'ironvein',
+    role: 'officer',
+    art: null,
+    personality: { honour: 84, ambition: 20, cynicism: 48, paranoia: 52, mercy: 64, greed: 8, compactLoyalty: 92 },
+    publicStance: 'Safeguards the 14 survey sheets, 121 principal pillar ledgers, and authenticated records.',
+    hiddenThought: 'Forged chronicles win cheap applause; verified seals win high courts.',
+    initialRelation: { trust: 76, standing: 80, deterrence: 54 }
+  },
+  {
+    id: 'torvan_keld',
+    name: 'Torvan Keld',
+    title: 'The Wolf at the Gate · Champion of Garam',
+    polityId: 'garam',
+    locationId: 'rimegard',
+    role: 'challenger',
+    art: ART_ASSETS.factions.sevenChallengers,
+    personality: { honour: 90, ambition: 42, cynicism: 38, paranoia: 35, mercy: 62, greed: 10, compactLoyalty: 76 },
+    publicStance: 'Inspires Garam\'s winter infantry; respects Eldar\'s martial discipline.',
+    hiddenThought: 'Endurance kept our villages alive, yet I wonder when stubbornness stops being virtue.',
+    initialRelation: { trust: 60, standing: 64, deterrence: 68 }
+  },
+  {
+    id: 'othmar_veyrmark',
+    name: 'Grand Duke Othmar',
+    title: 'Ruler & Elector of Autonomous Veyrmark',
+    polityId: 'veyrmark',
+    locationId: 'silvercross',
+    role: 'elector',
+    art: ART_ASSETS.factions.otherClaimants,
+    personality: { honour: 72, ambition: 48, cynicism: 68, paranoia: 56, mercy: 58, greed: 46, compactLoyalty: 84 },
+    publicStance: 'Upholds the Veyrmark Neutrality Statute and mediates trade tariffs.',
+    hiddenThought: 'Eldar Garamov understands compact law better than any claimant in Valedorn.',
+    initialRelation: { trust: 56, standing: 64, deterrence: 58 }
+  },
+  {
+    id: 'aurelian_ix',
+    name: 'Pontiff-King Aurelian IX',
+    title: 'Elector of the Church of First Light · Ruler of Lumenhold',
+    polityId: 'valedorn',
+    locationId: 'lumenhold',
+    role: 'elector',
+    art: ART_ASSETS.factions.otherClaimants,
+    personality: { honour: 76, ambition: 66, cynicism: 54, paranoia: 58, mercy: 62, greed: 30, compactLoyalty: 72 },
+    publicStance: 'Requires solemn Coronation Charter compliance before granting ecclesiastical Recognition.',
+    hiddenThought: 'A sovereign who obeys written law without claiming divinity is rarer than gold.',
+    initialRelation: { trust: 48, standing: 58, deterrence: 54 }
+  },
+  {
+    id: 'vhalzareth',
+    name: 'Vhalzareth (Unconfirmed)',
+    title: 'Castellan of the Hollow Crown Citadel',
+    polityId: 'hollow_crown',
+    locationId: 'hollow_crown_citadel',
+    role: 'ancient_threat',
+    art: ART_ASSETS.locations.hollowCrown,
+    personality: { honour: 30, ambition: 86, cynicism: 94, paranoia: 88, mercy: 10, greed: 20, compactLoyalty: 12 },
+    publicStance: 'Concealed behind fractured records, damaged watch signals, and remote eastern passes.',
+    hiddenThought: 'Divided crowns spend their grain fighting each other while forgetting who mapped the old roads.',
+    initialRelation: { trust: 10, standing: 20, deterrence: 65 }
+  }
+];
+
+export const SEVEN_ELECTORS = [
+  { id: 'church_first_light', name: 'Church of First Light', holder: 'Pontiff-King Aurelian IX', characterId: 'aurelian_ix', seatId: 'lumenhold', leaning: 'edric_aldricson', eldarSupport: 42 },
+  { id: 'western_houses', name: 'Lord Paramount of Western Houses', holder: 'Lord Cedric Ashbourne', characterId: 'edric_aldricson', seatId: 'valedorn_city', leaning: 'isolde_valemont', eldarSupport: 36 },
+  { id: 'northern_marches', name: 'Marquess of Northern Marches', holder: 'Marquess Valric Thornwall', characterId: 'rovan_iii', seatId: 'the_monolith', leaning: 'eldar_garamov', eldarSupport: 64 },
+  { id: 'goldmere_elector', name: 'Countess of Goldmere', holder: 'Countess Elsbeth', characterId: 'elsbeth_goldmere', seatId: 'goldmere', leaning: 'undecided', eldarSupport: 52 },
+  { id: 'veyrmark_elector', name: 'Grand Duke of Veyrmark', holder: 'Grand Duke Othmar', characterId: 'othmar_veyrmark', seatId: 'silvercross', leaning: 'undecided', eldarSupport: 56 },
+  { id: 'ironvale_elector', name: 'Lord of Ironvale', holder: 'Lord Oswin Ironholt', characterId: 'oswin_ironholt', seatId: 'ironvale', leaning: 'undecided', eldarSupport: 54 },
+  { id: 'chartered_cities', name: "Valedorn's Chartered Cities", holder: 'Syndic Council of Valedorn', characterId: 'isolde_valemont', seatId: 'valedorn_city', leaning: 'isolde_valemont', eldarSupport: 38 }
+];
+
+export const COMMODITIES = {
+  raw: [
+    { id: 'grain', name: 'Grain', basePrice: 18, unit: 't' },
+    { id: 'fodder', name: 'Fodder & Hay', basePrice: 9, unit: 't' },
+    { id: 'iron_ore', name: 'Iron Ore', basePrice: 24, unit: 't' },
+    { id: 'coal', name: 'Anthracite Coal', basePrice: 16, unit: 't' },
+    { id: 'timber', name: 'Timber', basePrice: 12, unit: 't' },
+    { id: 'stone', name: 'Graveglass Stone', basePrice: 10, unit: 't' },
+    { id: 'salt', name: 'Rock Salt', basePrice: 28, unit: 't' },
+    { id: 'wool', name: 'Highland Wool', basePrice: 20, unit: 't' },
+    { id: 'hides', name: 'Hides & Leather', basePrice: 22, unit: 't' },
+    { id: 'hemp', name: 'Hemp & Cordage', basePrice: 15, unit: 't' },
+    { id: 'copper', name: 'Refined Copper', basePrice: 36, unit: 't' },
+    { id: 'silver', name: 'Silver Bullion', basePrice: 140, unit: 'kg' },
+    { id: 'herbs', name: 'Medicinal Herbs', basePrice: 34, unit: 'crates' },
+    { id: 'fish', name: 'Salted Fish', basePrice: 14, unit: 't' },
+    { id: 'warhorses', name: 'Campaign Horses', basePrice: 95, unit: 'head' },
+    { id: 'draft_oxen', name: 'Draft Oxen', basePrice: 48, unit: 'head' },
+    { id: 'fur', name: 'Winter Furs', basePrice: 32, unit: 'bales' },
+    { id: 'clay', name: 'Kiln Clay & Slate', basePrice: 11, unit: 't' }
+  ],
+  crafted: [
+    { id: 'smelted_steel', name: 'Smelted Steel', basePrice: 68, unit: 't', inputs: ['iron_ore', 'coal'] },
+    { id: 'plate_armor', name: 'Black Warrant Plate', basePrice: 210, unit: 'sets', inputs: ['smelted_steel', 'hides'] },
+    { id: 'halberds', name: 'Polearms & Blades', basePrice: 72, unit: 'crates', inputs: ['smelted_steel', 'timber'] },
+    { id: 'crossbows', name: 'Service Bows & Bolts', basePrice: 64, unit: 'crates', inputs: ['timber', 'hemp', 'smelted_steel'] },
+    { id: 'siege_engines', name: 'Siege Timber & Engines', basePrice: 320, unit: 'units', inputs: ['timber', 'smelted_steel', 'hemp'] },
+    { id: 'preserved_rations', name: 'Preserved Winter Rations', basePrice: 34, unit: 't', inputs: ['grain', 'salt'] },
+    { id: 'medicine', name: 'Field Medicine & Poultices', basePrice: 78, unit: 'chests', inputs: ['herbs', 'salt'] },
+    { id: 'paper_ink', name: 'Vellum & Seal Wax', basePrice: 44, unit: 'reams', inputs: ['hides', 'clay'] },
+    { id: 'carts', name: 'Reinforced Baggage Carts', basePrice: 85, unit: 'carts', inputs: ['timber', 'smelted_steel'] },
+    { id: 'barges', name: 'River Supply Barges', basePrice: 240, unit: 'hulls', inputs: ['timber', 'hemp'] },
+    { id: 'winter_cloaks', name: 'Frontier Winter Cloaks', basePrice: 54, unit: 'bundles', inputs: ['wool', 'fur'] },
+    { id: 'court_regalia', name: 'Heraldic Court Regalia', basePrice: 180, unit: 'sets', inputs: ['wool', 'silver'] },
+    { id: 'bridles', name: 'Cavalry Tack & Saddles', basePrice: 58, unit: 'sets', inputs: ['hides', 'copper'] },
+    { id: 'lantern_oil', name: 'Signal Lantern Stores', basePrice: 38, unit: 'casks', inputs: ['clay', 'coal'] },
+    { id: 'masonry_kits', name: 'Fortification Masonry', basePrice: 46, unit: 'loads', inputs: ['stone', 'clay'] },
+    { id: 'tools', name: 'Mining & Road Tools', basePrice: 52, unit: 'crates', inputs: ['smelted_steel', 'timber'] },
+    { id: 'minted_marks', name: 'Garamov Silver Marks', basePrice: 165, unit: 'chests', inputs: ['silver', 'copper'] },
+    { id: 'charcoal_fuel', name: 'Smelting Charcoal', basePrice: 22, unit: 't', inputs: ['timber'] }
+  ]
+};
+
+/**
+ * Deterministic inline heraldic SVG portrait generator for characters without dedicated JPG art
+ * and for procedural nobles/officers across the 24,000-location world.
+ */
+export function generateHeraldicPortraitSVG(name, polityId = 'garamov_domain', role = 'officer') {
+  const polity = POLITIES.find(p => p.id === polityId) || POLITIES[0];
+  let h = 2166136261;
+  const s = `${name}|${polityId}|${role}`;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  const n = h >>> 0;
+  const skins = ['#dfba9d', '#caa082', '#edd0b6', '#b78569', '#d5a78a'];
+  const hairs = ['#1f1a18', '#35261e', '#594635', '#877867', '#b4afa8', '#15181e'];
+  const skin = skins[n % skins.length];
+  const hair = hairs[(n >>> 4) % hairs.length];
+  const accent = polity.border || '#d4b36e';
+  const cloak = polity.color || '#385b69';
+  const isRoyal = /king|queen|emperor|empress|duke|duchess|prince|lady|pontiff/i.test(name + ' ' + role);
+  const isMartial = /captain|marshal|warden|champion|knight|banner|general|officer/i.test(name + ' ' + role);
+  const crest = isRoyal
+    ? `<path d="M58 38 L66 20 L78 32 L90 15 L102 32 L114 20 L122 38 Z" fill="${accent}" stroke="#0d1016" stroke-width="1.5"/>`
+    : isMartial
+      ? `<path d="M54 50 Q90 22 126 50 L118 62 Q90 46 62 62 Z" fill="#232a35" stroke="${accent}" stroke-width="2"/>`
+      : '';
+  const initials = String(name || 'GW').split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+  return `<svg viewBox="0 0 180 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heraldic portrait of ${name.replace(/"/g, '')}">
+    <rect width="180" height="210" fill="#12161e"/>
+    <circle cx="90" cy="84" r="64" fill="${cloak}" opacity="0.24"/>
+    <rect x="8" y="8" width="164" height="194" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="1.2"/>
+    <path d="M26 210 L36 156 Q62 138 90 146 Q118 138 144 156 L154 210 Z" fill="${cloak}" stroke="${accent}" stroke-width="1.8"/>
+    <path d="M68 144 L90 172 L112 144 M90 172 V210" fill="none" stroke="${accent}" stroke-opacity="0.7" stroke-width="1.6"/>
+    <rect x="76" y="122" width="28" height="28" rx="8" fill="${skin}"/>
+    <ellipse cx="90" cy="88" rx="34" ry="42" fill="${skin}" stroke="#0d1016" stroke-opacity="0.35" stroke-width="1.4"/>
+    <path d="M54 84 Q52 40 90 38 Q128 40 126 84 Q112 58 90 58 Q68 58 54 84 Z" fill="${hair}"/>
+    <circle cx="76" cy="88" r="3.2" fill="#1b1918"/><circle cx="104" cy="88" r="3.2" fill="#1b1918"/>
+    <path d="M88 92 L85 104 L93 105" fill="none" stroke="#8a604c" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M78 114 Q90 118 102 114" fill="none" stroke="#6c3e3a" stroke-width="2" stroke-linecap="round"/>
+    ${crest}
+    <text x="90" y="196" text-anchor="middle" fill="#e6dcc5" font-family="Georgia,serif" font-size="11" letter-spacing="2.2">${initials}</text>
+  </svg>`;
+}
+
+export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img') {
+  if (character && character.art) {
+    return `<img class="${cssClass}" src="./${character.art}" alt="${character.name}" referrerPolicy="no-referrer" loading="lazy">`;
+  }
+  return generateHeraldicPortraitSVG(character?.name || 'Envoy', character?.polityId || 'garamov_domain', character?.role || 'officer');
+}

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e14">
+  <meta name="description" content="The Black Warrant: The War of the Crowns — A pure-2D medieval grand strategy, overland sandbox RPG, and literary political CRPG across the Seven Empires and the Garamov Domain.">
+  <meta property="og:title" content="The Black Warrant: The War of the Crowns — Pure-2D Strategy RPG">
+  <meta property="og:description" content="Command the Black Banner, enforce the 565 km Garamov Compact, negotiate with the Seven Electors, and fight pure-2D tactical engagements.">
+  <title>The Black Warrant: The War of the Crowns</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./game/game.css">
+</head>
+<body data-state="title">
+
+  <!-- ==========================
+       TITLE SCREEN (Illustrated Key-Art Stage)
+       ========================== -->
+  <section id="titleScreen" aria-label="Main Menu">
+    <div class="title-backdrop" aria-hidden="true">
+      <img src="./assets/art/factions/oath-of-the-crowns.jpg" alt="" referrerPolicy="no-referrer">
+    </div>
+
+    <div class="title-stage-left">
+      <div class="title-emblem-lockup">
+        <!-- Bespoke Inline SVG Heraldic Title Crest -->
+        <svg class="title-emblem-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M40 4L70 16V40C70 58 56 70 40 76C24 70 10 58 10 40V16L40 4Z" fill="#131721" stroke="#d4b36e" stroke-width="2.2"/>
+          <path d="M40 11L63 20V39C63 53 52 63 40 68C28 63 17 53 17 39V20L40 11Z" fill="none" stroke="#d4b36e" stroke-opacity="0.4" stroke-width="1"/>
+          <path d="M27 25H33V31H37V25H43V31H47V25H53V36H49V53H53V58H27V53H31V36H27V25Z" fill="#f1dfb2"/>
+        </svg>
+        <h1 class="title-main-heading">
+          THE BLACK WARRANT
+          <span>THE WAR OF THE CROWNS</span>
+        </h1>
+        <p class="title-subtitle">
+          King Aldric III is dead. Hold the 565 km closed frontier of House Garamov, weigh the Seven Electors of Valedorn, and command the 1,000 sworn Black Banner across a 24,000-location pure-2D world.
+        </p>
+      </div>
+
+      <div class="title-setup-block">
+        <div>
+          <span class="title-field-label">Select Sovereign Start</span>
+          <div id="startRulerGrid" class="start-ruler-grid"></div>
+          <p id="startRulerSummary" style="margin:8px 0 0;font-size:13px;color:#bfb7a6"></p>
+        </div>
+
+        <div>
+          <span class="title-field-label">Campaign Tone</span>
+          <div id="toneSelector" class="tone-segmented" role="group" aria-label="Campaign tone">
+            <button type="button" class="tone-btn active" data-tone="canon_grounded">Canon Grounded</button>
+            <button type="button" class="tone-btn" data-tone="unscripted_court">Court Intrigue</button>
+            <button type="button" class="tone-btn" data-tone="total_sandbox">Total Sandbox</button>
+          </div>
+        </div>
+
+        <div class="title-cta-row">
+          <button type="button" id="startCampaignBtn" class="btn-primary-gold" data-start="true">
+            Begin Day 1 Campaign
+          </button>
+          <button type="button" id="continueSaveBtn" class="btn-secondary-iron" style="display:none">
+            Continue Saved Chronicle
+          </button>
+          <a href="./black_warrant_fandom_ultimate.html" class="btn-secondary-iron">
+            Lore Archive ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="title-controls-hint">
+        Drag Pan · Scroll Zoom · Click Settlement · Space Pause · 1–3 Speed · Q–Y Map Lenses · F5 Save
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================
+       ACTIVE 2D GAME SHELL
+       ========================== -->
+  <div id="gameShell">
+    <canvas id="worldCanvas" data-testid="world-map-canvas" aria-label="Interactive 2D world strategy map of the Seven Empires and Garamov Domain"></canvas>
+
+    <div class="hud-layer">
+      <!-- ZONE 1: Compact Top Sovereign Bar -->
+      <div class="hud-topbar" role="toolbar" aria-label="Sovereign status and clock">
+        <div class="topbar-brand-stat">
+          <button type="button" id="btnCenterCapital" class="topbar-crest" title="Center on Eldar's Company & Open Keep">
+            <img src="./assets/art/characters/eldar-garamov.jpg" alt="" referrerPolicy="no-referrer">
+            <span>House Garamov</span>
+          </button>
+          <div id="topMetricsStrip" class="stat-strip"></div>
+        </div>
+
+        <div class="topbar-clock-controls">
+          <span id="clockReadout" class="clock-readout">14 Frostveil, 842 AC · 06:00</span>
+          <button type="button" id="btnPauseClock" class="speed-btn active" aria-label="Pause or resume clock">Paused</button>
+          <button type="button" class="speed-btn" data-speed="1" aria-label="Normal speed">1×</button>
+          <button type="button" class="speed-btn" data-speed="2" aria-label="Fast speed">2×</button>
+          <button type="button" class="speed-btn" data-speed="3" aria-label="Maximum speed">3×</button>
+          <button type="button" id="btnMuteAudio" class="util-btn" aria-label="Toggle audio">Audio</button>
+          <button type="button" id="btnMenuPause" class="util-btn" aria-label="Open pause menu">Menu</button>
+        </div>
+      </div>
+
+      <!-- ZONE 1B: Left Paradox Statecraft Strip (12 Drawers) -->
+      <nav id="leftStatecraftRail" class="left-statecraft-rail" aria-label="Statecraft drawers"></nav>
+
+      <!-- Active Statecraft Drawer -->
+      <aside id="statecraftDrawer" class="statecraft-drawer" aria-label="Active statecraft panel">
+        <div class="drawer-header">
+          <h2 id="drawerTitle">Statecraft</h2>
+          <button type="button" id="closeDrawerBtn" class="cmd-btn" aria-label="Close panel">Close</button>
+        </div>
+        <div id="drawerBody" class="drawer-body"></div>
+      </aside>
+
+      <!-- ZONE 3: Right Collapsible Outliner & 10 Map Lenses -->
+      <aside id="rightOutliner" class="right-outliner" aria-label="Map lenses and outliner">
+        <div class="outliner-head">
+          <strong>Atlas & Outliner</strong>
+          <button type="button" id="toggleOutlinerBtn" class="cmd-btn" style="padding:3px 7px;font-size:11px" aria-label="Collapse or expand outliner">Toggle</button>
+        </div>
+        <div class="outliner-body">
+          <form id="mapSearchForm" class="map-search-box">
+            <input id="mapSearchInput" type="search" placeholder="Find city, keep, pass…" aria-label="Search locations">
+            <button type="submit" class="cmd-btn">Go</button>
+          </form>
+
+          <div id="hoverLocationCard" class="hover-readout-card">
+            <strong>Blackthorne Keep</strong>
+            <span style="color:var(--ink-muted)">Garamov Domain · 18,240 km² Surveyed</span>
+          </div>
+
+          <div>
+            <span class="title-field-label" style="margin-bottom:4px">10 Map Lenses (Q–Y)</span>
+            <div id="mapLensGrid" class="lens-grid"></div>
+          </div>
+
+          <div class="action-row" style="margin-top:0">
+            <button type="button" id="btnWarRoomPen" class="cmd-btn">War-Room Pen</button>
+            <button type="button" id="btnClearPen" class="cmd-btn">Clear Ink</button>
+            <button type="button" id="btnPngExport" class="cmd-btn">PNG Snapshot</button>
+          </div>
+
+          <div>
+            <span class="title-field-label" style="margin-bottom:4px">Live Timers & Couriers</span>
+            <div id="outlinerTimers" class="timer-list"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ZONE 2: Bottom Bannerlord/Warband RPG Command Dock -->
+      <nav id="bottomRpgDock" class="bottom-rpg-dock" aria-label="Campaign command dock"></nav>
+
+      <!-- Optional 3-Step Live Playable Tutorial -->
+      <div id="tutorialToast" class="tutorial-toast" role="region" aria-label="Campaign tutorial"></div>
+
+      <!-- Feedback Banner -->
+      <div id="feedbackBanner" class="feedback-banner" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Settlement Hub & 3-Column CRPG Dialogue Modal Backdrop -->
+  <div id="modalBackdrop" class="modal-backdrop"></div>
+
+  <!-- Pure-2D Top-Down Tactical War-Table Backdrop -->
+  <div id="battleModalBackdrop" class="modal-backdrop">
+    <div class="battle-shell" role="dialog" aria-label="Pure-2D Tactical War-Table">
+      <div class="battle-topbar">
+        <div>
+          <strong id="battleScenarioTitle" style="font-family:var(--font-display);font-size:16px;color:var(--gold-bright)">Blackfen Causeway</strong>
+          <small id="battleScenarioSub" style="display:block;color:var(--ink-muted);font-size:12px">Pure-2D Top-Down War-Table (1600 × 1000)</small>
+        </div>
+        <div class="action-row" style="margin:0">
+          <button type="button" id="btnBattleStart" class="cmd-btn gold">Start Engagement</button>
+          <button type="button" id="btnBattleNato" class="cmd-btn">Counters: Heraldic</button>
+          <button type="button" id="btnBattleRadar" class="cmd-btn">Radar [Backspace]</button>
+          <button type="button" id="btnBattleExit" class="cmd-btn danger">Return to Map [Esc]</button>
+        </div>
+      </div>
+
+      <div class="battle-canvas-wrap">
+        <canvas id="battleCanvas" data-testid="tactical-battle-canvas"></canvas>
+      </div>
+
+      <div class="battle-bottom-bar">
+        <div class="action-row" style="margin:0">
+          <button type="button" class="cmd-btn gold" data-battle-div="0">[0] All</button>
+          <button type="button" class="cmd-btn" data-battle-div="1">[1] Shieldwall</button>
+          <button type="button" class="cmd-btn" data-battle-div="2">[2] Breach</button>
+          <button type="button" class="cmd-btn" data-battle-div="3">[3] Lancers</button>
+          <button type="button" class="cmd-btn" data-battle-div="4">[4] Archers</button>
+        </div>
+        <div class="action-row" style="margin:0">
+          <button type="button" class="cmd-btn" data-battle-order="F1">F1 Hold</button>
+          <button type="button" class="cmd-btn" data-battle-order="F2">F2 Follow</button>
+          <button type="button" class="cmd-btn gold" data-battle-order="F3">F3 Charge</button>
+          <button type="button" class="cmd-btn" data-battle-order="F4">F4 Fall Back</button>
+          <button type="button" class="cmd-btn" data-battle-order="F5">F5 Shieldwall</button>
+          <button type="button" class="cmd-btn" data-battle-order="F6">F6 Loose</button>
+          <button type="button" class="cmd-btn" data-battle-order="F7">F7 Square</button>
+          <button type="button" class="cmd-btn" data-battle-order="F8">F8 Fire</button>
+          <button type="button" class="cmd-btn" data-battle-order="F9">F9 Hold Fire</button>
+        </div>
+        <div id="battleLogLine" style="width:100%;font-size:12px;color:var(--gold-bright);padding-top:4px;border-top:1px solid rgba(255,255,255,0.06)"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Focused Pause Modal -->
+  <div id="pauseModal" class="modal-backdrop">
+    <div class="pause-card" role="dialog" aria-label="Campaign Paused">
+      <h2>Campaign Paused</h2>
+      <div class="pause-stats">
+        <div class="pause-stat-tile"><small>Day</small><strong id="pauseDays">1</strong></div>
+        <div class="pause-stat-tile"><small>Treasury</small><strong id="pauseTreasury">38,500 SM</strong></div>
+        <div class="pause-stat-tile"><small>Electors</small><strong id="pauseElectors">1 / 7</strong></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button type="button" id="btnResumeGame" class="btn-primary-gold">Resume Campaign</button>
+        <button type="button" id="btnRestartGame" class="btn-secondary-iron" style="justify-content:center">Restart Day 1</button>
+        <button type="button" id="btnReturnTitle" class="btn-secondary-iron" style="justify-content:center">Return to Title Screen</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./game/main.js"></script>
+</body>
+</html>

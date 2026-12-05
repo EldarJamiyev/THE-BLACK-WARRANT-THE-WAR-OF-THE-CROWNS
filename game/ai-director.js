@@ -1,0 +1,274 @@
+/**
+ * Module 4 & Stage 2: Autonomous World Parties, Utility AI, Physical Couriers & Closed-Frontier Enforcement
+ * Implements 5 autonomous map party archetypes:
+ *   1. Imperial Army Column (Garam, Ashen, Valedorn, Steppe, etc.)
+ *   2. Trade Caravan (Goldmere grain & Ironvale steel to Frostgate Exchange Yard)
+ *   3. Diplomatic Courier (55 km/day carrying news of Aldric III's death & Great Gathering writs)
+ *   4. Domain Border Patrol (Cedric's Wardens patrolling the 565 km perimeter)
+ *   5. Frontier Scout / Raider (probing passes or Hollow Crown whispers)
+ */
+
+import { CANON_SETTLEMENTS, POLITIES } from './canon-data.js';
+import { MARCH_RATES_KM_DAY } from './logistics.js';
+
+export function createInitialAutonomousParties(graph) {
+  const byId = id => graph.getNode(id);
+
+  const mkParty = (cfg) => {
+    const start = byId(cfg.startNodeId);
+    const plan = graph.findPath(cfg.startNodeId, cfg.targetNodeId, {
+      polityId: cfg.polityId,
+      hasDomainPermit: !!cfg.hasDomainPermit,
+      forceViolation: !!cfg.forceViolation
+    });
+    return {
+      ...cfg,
+      x: start.x,
+      y: start.y,
+      currentNodeId: cfg.startNodeId,
+      route: plan ? plan.path : [cfg.startNodeId],
+      routeIndex: 0,
+      edgeProgressKm: 0,
+      inSupply: true,
+      alertRaised: false
+    };
+  };
+
+  return [
+    // Physical Courier #1: Valedorn Royal Herald carrying news of King Aldric III's death & Great Gathering invitation (travels at 55 km/day!)
+    mkParty({
+      id: 'courier_valedorn_gathering',
+      name: 'Valedorn Royal Courier',
+      archetype: 'courier',
+      polityId: 'valedorn',
+      color: '#df8c8f',
+      strength: 12,
+      speedKmDay: MARCH_RATES_KM_DAY.courier,
+      startNodeId: 'valedorn_city',
+      targetNodeId: 'frostgate',
+      hasDomainPermit: true, // Authorized to reach Frostgate Outer Hall ONLY
+      payload: {
+        type: 'great_gathering_summons',
+        title: 'Sealed Dispatch at Frostgate Outer Hall: Death of King Aldric III',
+        summary: 'A weary courier bearing the Lion Seal reached Frostgate Outer Hall—waiting outside the frontier per Compact law—with news of King Aldric III\'s death and Queen Isolde\'s summons to the Great Gathering.'
+      }
+    }),
+    // Physical Courier #2: King Rovan III's northern envoy from Rimegard
+    mkParty({
+      id: 'courier_rovan_envoy',
+      name: 'Direwolf Royal Envoy',
+      archetype: 'courier',
+      polityId: 'garam',
+      color: '#9cc0d6',
+      strength: 24,
+      speedKmDay: MARCH_RATES_KM_DAY.courier,
+      startNodeId: 'rimegard',
+      targetNodeId: 'greybridge',
+      hasDomainPermit: true,
+      payload: {
+        type: 'rovan_envoy',
+        title: 'Envoy from King Rovan III Requesting Parley',
+        summary: 'King Rovan III\'s herald requests formal permission to speak with Grand Duke Eldar regarding winter granaries, the Monolith watch, and Valedorn\'s succession.'
+      }
+    }),
+    // Trade Caravan: Goldmere Grain Convoy -> Blackfen -> Frostgate Exchange Yard
+    mkParty({
+      id: 'caravan_goldmere_grain',
+      name: 'Goldmere Grain Convoy',
+      archetype: 'caravan',
+      polityId: 'valedorn',
+      color: '#e5c683',
+      strength: 45,
+      cargo: '320 t Grain',
+      speedKmDay: MARCH_RATES_KM_DAY.caravan,
+      startNodeId: 'goldmere',
+      targetNodeId: 'frostgate',
+      hasDomainPermit: true,
+      loopTargets: ['goldmere', 'blackfen', 'frostgate']
+    }),
+    // Trade Caravan: Ironvale Steel & Foundry Carts -> Blackfen -> Valedorn
+    mkParty({
+      id: 'caravan_ironvale_steel',
+      name: 'Ironvale Foundry Train',
+      archetype: 'caravan',
+      polityId: 'ashen',
+      color: '#d6977d',
+      strength: 60,
+      cargo: 'Smelted Iron & Plate',
+      speedKmDay: MARCH_RATES_KM_DAY.caravan,
+      startNodeId: 'ironvale',
+      targetNodeId: 'valedorn_city',
+      loopTargets: ['ironvale', 'blackfen', 'valedorn_city']
+    }),
+    // Autonomous Imperial Army: Garam Northern Host (separate from Black Banner!)
+    mkParty({
+      id: 'army_garam_constable',
+      name: 'Garam Imperial Host (Hadran Keld)',
+      archetype: 'army',
+      polityId: 'garam',
+      color: '#5c7c92',
+      strength: 18500,
+      speedKmDay: MARCH_RATES_KM_DAY.imperial_column,
+      startNodeId: 'rimegard',
+      targetNodeId: 'the_monolith',
+      loopTargets: ['rimegard', 'the_monolith']
+    }),
+    // Autonomous Imperial Army: Ashen Legion on Southern Supply Road
+    mkParty({
+      id: 'army_ashen_vanguard',
+      name: 'Ashen Third Legion (Darius Varkhan)',
+      archetype: 'army',
+      polityId: 'ashen',
+      color: '#9b5c43',
+      strength: 24000,
+      speedKmDay: MARCH_RATES_KM_DAY.imperial_column,
+      startNodeId: 'aurevannis',
+      targetNodeId: 'ironvale',
+      loopTargets: ['aurevannis', 'ironvale', 'blackfen']
+    }),
+    // Domain Border Patrol: Cedric's Wardens cycling Blackthorne -> Frostgate -> Grimwater -> Greybridge
+    mkParty({
+      id: 'patrol_domain_wardens',
+      name: 'Domain Frontier Wardens',
+      archetype: 'patrol',
+      polityId: 'garamov_domain',
+      color: '#ebd294',
+      strength: 140,
+      speedKmDay: 34,
+      startNodeId: 'frostgate',
+      targetNodeId: 'greybridge',
+      loopTargets: ['frostgate', 'grimwater', 'blackthorne_keep', 'ironvein', 'greybridge']
+    }),
+    // Frontier Scout / Probe: Unidentified Blackfen/Eastern Watch Rider
+    mkParty({
+      id: 'scout_eastern_probe',
+      name: 'Eastern Wastes Outriders',
+      archetype: 'raider',
+      polityId: 'hollow_crown',
+      color: '#ad8496',
+      strength: 180,
+      speedKmDay: 38,
+      startNodeId: 'elyrath_ruins',
+      targetNodeId: 'tiravel',
+      loopTargets: ['elyrath_ruins', 'tiravel', 'hollow_crown_citadel']
+    })
+  ];
+}
+
+/**
+ * Advance all autonomous AI parties by 1 hour along their route graph edges.
+ */
+export function tickPartiesHourly(parties, graph, isWinter, state) {
+  const notifications = [];
+
+  for (const p of parties) {
+    if (!p.route || p.route.length < 2 || p.routeIndex >= p.route.length - 1) {
+      // Handle arrival payload (couriers!) or pick next loop waypoint
+      if (p.payload && !p.payloadDelivered) {
+        p.payloadDelivered = true;
+        notifications.push({
+          kind: 'courier',
+          id: p.payload.type,
+          title: p.payload.title,
+          summary: p.payload.summary,
+          senderPolity: p.polityId
+        });
+      }
+      if (p.loopTargets && p.loopTargets.length > 1) {
+        const currIdx = p.loopTargets.indexOf(p.currentNodeId);
+        const nextTarget = p.loopTargets[(currIdx + 1) % p.loopTargets.length];
+        const plan = graph.findPath(p.currentNodeId, nextTarget, {
+          polityId: p.polityId,
+          hasDomainPermit: !!p.hasDomainPermit,
+          isWinter
+        });
+        if (plan && plan.path.length > 1) {
+          p.route = plan.path;
+          p.routeIndex = 0;
+          p.edgeProgressKm = 0;
+          p.targetNodeId = nextTarget;
+        }
+      }
+      continue;
+    }
+
+    const fromId = p.route[p.routeIndex];
+    const toId = p.route[p.routeIndex + 1];
+    const fromNode = graph.getNode(fromId);
+    const toNode = graph.getNode(toId);
+    const edge = graph.getNeighbors(fromId).find(e => e.target === toId);
+    if (!fromNode || !toNode || !edge) continue;
+
+    // Closed-Frontier Enforcement check!
+    if (!fromNode.isDomainInterior && toNode.isDomainInterior && p.polityId !== 'garamov_domain') {
+      const permitted = state.politics.domainPermits.includes(p.polityId) || !!p.hasDomainPermit;
+      if (!permitted && !p.alertRaised) {
+        p.alertRaised = true;
+        notifications.push({
+          kind: 'frontier_alert',
+          title: `Closed-Frontier Alert: ${p.name} at ${toNode.name}`,
+          summary: `Watchtowers report ${p.name} (${p.strength} strong) approaching ${toNode.name} without Eldar's written entry warrant.`
+        });
+        // Hold outside the crossing unless hostile incursion
+        if (p.archetype !== 'raider') continue;
+      }
+    }
+
+    const winterFactor = isWinter ? (1 / (edge.winterPenalty || 1.3)) : 1.0;
+    const stepKm = (p.speedKmDay / 24) * winterFactor;
+    p.edgeProgressKm += stepKm;
+
+    if (p.edgeProgressKm >= edge.distanceKm) {
+      p.routeIndex++;
+      p.edgeProgressKm = 0;
+      p.currentNodeId = toId;
+      p.x = toNode.x;
+      p.y = toNode.y;
+    } else {
+      const t = Math.min(1, p.edgeProgressKm / Math.max(1, edge.distanceKm));
+      p.x = fromNode.x + (toNode.x - fromNode.x) * t;
+      p.y = fromNode.y + (toNode.y - fromNode.y) * t;
+    }
+  }
+
+  return notifications;
+}
+
+/**
+ * Weekly Utility-AI Grand Strategy Evaluation:
+ * Scores Elector influence shifts, rival military movements, and checks supply encirclements.
+ */
+export function tickUtilityAIWeekly(state, graph, rng) {
+  const events = [];
+
+  // Check supply connections for armies
+  const hostileNodes = new Set();
+  for (const p of state.parties) {
+    if (p.archetype === 'army' || p.archetype === 'raider') {
+      const polity = POLITIES.find(x => x.id === p.polityId);
+      const supplySources = polity ? [polity.capitalId] : ['valedorn_city'];
+      p.inSupply = graph.hasSupplyConnection(p.currentNodeId, supplySources, hostileNodes);
+    }
+  }
+
+  // Slight organic political drift among undecided Electors unless player actively courts them
+  for (const elector of state.politics.electors) {
+    if (elector.leaning === 'undecided') {
+      const drift = Math.round((rng() - 0.48) * 3);
+      elector.eldarSupport = Math.max(10, Math.min(95, elector.eldarSupport + drift));
+      if (elector.eldarSupport >= 72) {
+        elector.leaning = 'eldar_garamov';
+        events.push(`Elector shift: ${elector.name} (${elector.holder}) now leans toward recognizing Eldar Garamov.`);
+      }
+    }
+  }
+
+  // Periodic frontier report if Cedric's auto-patrol is active
+  if (state.economy.delegations.cedricAutoPatrol && rng() < 0.25) {
+    const stations = ['Frostgate High Beacon', 'Crownwatch Tower', "Wolf's Teeth Tower", 'Rimeglass Beacon'];
+    const st = stations[Math.floor(rng() * stations.length)];
+    events.push(`Signal report from ${st}: 565 km perimeter intact; all survey pillars accounted for.`);
+  }
+
+  return events;
+}

@@ -1,0 +1,82 @@
+{
+  "version": "1.0.0",
+  "description": "Organized artwork manifest for The Black Warrant: The War of the Crowns (18 curated illustrations)",
+  "characters": {
+    "eldar-garamov": {
+      "title": "Eldar Garamov — The Black Warrant",
+      "path": "assets/art/characters/eldar-garamov.jpg"
+    },
+    "aliya-jamiyeva": {
+      "title": "Aliya Jamiyeva — The Grand Duchess",
+      "path": "assets/art/characters/aliya-jamiyeva.jpg"
+    },
+    "cedric-ravenshield": {
+      "title": "Cedric Ravenshield — The Second of the Black Banner",
+      "path": "assets/art/characters/cedric-ravenshield.jpg"
+    },
+    "eldar-and-aliya": {
+      "title": "Eldar & Aliya — The Sovereign House",
+      "path": "assets/art/characters/eldar-and-aliya.jpg"
+    },
+    "king-rovan-iii": {
+      "title": "King Rovan III — The Direwolf King",
+      "path": "assets/art/characters/king-rovan-iii.jpg"
+    },
+    "queen-isolde-valemont": {
+      "title": "Queen Isolde Valemont — The Contested Lion Queen",
+      "path": "assets/art/characters/queen-isolde-valemont.jpg"
+    },
+    "serella-and-cassian": {
+      "title": "Serella Garamov & Cassian Garamov — Blood, Legacy and Intrigue",
+      "path": "assets/art/characters/serella-and-cassian.jpg"
+    }
+  },
+  "locations": {
+    "blackthorne-keep": {
+      "title": "Blackthorne Keep — The Seat of House Garamov",
+      "path": "assets/art/locations/blackthorne-keep.jpg"
+    },
+    "garamov-domain": {
+      "title": "The Garamov Domain — Night's Crown and the Mountain Sovereignty",
+      "path": "assets/art/locations/garamov-domain.jpg"
+    },
+    "rimegard": {
+      "title": "Rimegard — The Imperial Capital of Garam",
+      "path": "assets/art/locations/rimegard.jpg"
+    },
+    "valedorn": {
+      "title": "Valedorn — The High Throne of All Crowns",
+      "path": "assets/art/locations/valedorn.jpg"
+    },
+    "blackfen": {
+      "title": "Blackfen — The Fortified Marsh Crossing",
+      "path": "assets/art/locations/blackfen.jpg"
+    },
+    "goldmere": {
+      "title": "Goldmere — The Granary of Power",
+      "path": "assets/art/locations/goldmere.jpg"
+    },
+    "hollow-crown-citadel": {
+      "title": "Vhalzareth's Hollow Crown Citadel — The Ancient Threat",
+      "path": "assets/art/locations/hollow-crown-citadel.jpg"
+    }
+  },
+  "factions": {
+    "black-banner": {
+      "title": "The Black Banner — The Brotherhood of the Black Warrant",
+      "path": "assets/art/factions/black-banner.jpg"
+    },
+    "oath-of-the-crowns": {
+      "title": "The Black Warrant — The Oath of the Crowns",
+      "path": "assets/art/factions/oath-of-the-crowns.jpg"
+    },
+    "other-claimants": {
+      "title": "The Other Claimants — Five Claims, One Throne",
+      "path": "assets/art/factions/other-claimants.jpg"
+    },
+    "seven-challengers": {
+      "title": "The Seven Challengers — Champions of the Empires",
+      "path": "assets/art/factions/seven-challengers.jpg"
+    }
+  }
+}
