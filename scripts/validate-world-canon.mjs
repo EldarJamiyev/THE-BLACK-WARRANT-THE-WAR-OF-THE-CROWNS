@@ -127,7 +127,7 @@ const extraCards = cards.slice(181);
 if (extraCards.length !== 367) fail(`Expected 367 late Story Cards; found ${extraCards.length}.`)
 for (const card of extraCards) {
   if (!Array.isArray(card.keys) || !card.keys.includes(card.title)) fail(`New Story Card lacks its own retrieval key: ${card.title}`);
-  if (card.showInStoryCards !== true) fail(`New Story Card is hidden from the AI Dungeon list: ${card.title}`);
+  if (card.showInStoryCards !== true) fail(`New Story Card is hidden from the archive index: ${card.title}`);
   if (card.title === "The Garamov Compact — The Banner Is Not Garam's Vassal" && card.isPinned !== true) fail("The Garamov Compact rule must remain pinned for roleplay retrieval.");
   if (card.value.length > 1000) fail(`New Story Card exceeds the 1,000-character value target: ${card.title}`);
 }
