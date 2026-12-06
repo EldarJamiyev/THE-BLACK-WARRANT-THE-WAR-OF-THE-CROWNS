@@ -892,3 +892,11 @@ Each cairn ID (for example `CN-001`, `FG-042` or `WW-037`) is listed as a trigge
 
 Principal pillars P-001 through P-121 follow the surveyed frontier clockwise from the north-west junction between Widow's Wall and the Crown of Night sector. Each individual card identifies its sector, 1:50,000 sheet, named field anchor, sector chainage and cumulative boundary chainage. These are fictional survey measurements set for this canon. The atlas SVG remains a legible overview; the authenticated register and sheet cards govern the legal boundary description. No map, road, pillar or cairn creates an entry right under the Garamov Compact.
 
+
+---
+
+## Synchronized Playable Gazetteer (120 Strategic Nodes · 190 Typed Corridors · 13 Polities)
+
+All playable simulation coordinates in [`game/world-gazetteer.js`](./game/world-gazetteer.js) and [`game/province-graph.js`](./game/province-graph.js) synchronize with this Atlas:
+- **13 Unified Polities:** 7 Living Empires (`GARAM`, `ASHEN`, `STEPPE`, `AVARRAN`, `ORDEL`, `SKELD`, `THORNWALD`), `VALEDORN` (High Capital), `GARAM_DOMAIN` (sovereign enclave inside Garam), `VEYRMARK` (`Silvercross`), `LUMENHOLD` (`Lumenhold`, separated from Valedorn), `MARCHER` (The Marcher League), and `HOLLOW` (`Hollow Crown Citadel` & `Elyrath Ruins`).
+- **120 Named Strategic Locations & 190 Typed Corridors:** `14` Garamov Domain nodes (explicitly separating `Blackthorne Keep` from `Blackthorne Ward`, and placing `Frostgate Outer Hall & Exchange Yard` outside the closed frontier), `12` Garam, `11` Valedorn, `11` Avarran, `13` Ashen, `11` Eastern Steppe, `12` Ordel River, `11` Thornwald, `12` Skeld Archipelago, `4` Veyrmark, `4` Lumenhold, `3` Marcher League, and `2` Ancient Ruins—with zero orphan nodes and strict A* Closed-Frontier enforcement.

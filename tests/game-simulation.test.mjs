@@ -521,6 +521,48 @@ test('15. Stage B: Studio-Grade 2D Cartography (38-Island Skeld Archipelago, Ana
   assert.ok(offsetDist > 0.5, 'Road/river edge must follow a natural cubic Bezier curve rather than a ruler-straight line');
 });
 
+test('16. 120-Location Continental Gazetteer, Keep/Ward & Outer Hall Separation', () => {
+  assert.equal(CANON_SETTLEMENTS.length, 120, 'Continental gazetteer must contain exactly 120 strategic nodes');
+  const ids = new Set();
+  for (const s of CANON_SETTLEMENTS) {
+    assert.ok(s.id && !ids.has(s.id), `Duplicate or missing location ID: ${s.id}`);
+    ids.add(s.id);
+    assert.ok(s.x >= 0 && s.x <= WORLD_WIDTH && s.y >= 0 && s.y <= WORLD_HEIGHT, `Out-of-bounds coords for ${s.id}`);
+  }
+  const keep = CANON_SETTLEMENTS.find(s => s.id === 'blackthorne_keep');
+  const ward = CANON_SETTLEMENTS.find(s => s.id === 'blackthorne_ward');
+  const outer = CANON_SETTLEMENTS.find(s => s.id === 'frostgate_outer_hall');
+  assert.ok(keep && ward && keep.id !== ward.id, 'Blackthorne Keep and Blackthorne Ward must be separate nodes');
+  assert.ok(outer && outer.isDomainInterior === false && outer.isOutsideBoundary === true, 'Frostgate Outer Hall must sit strictly outside Closed Frontier');
+});
+
+test('17. 190-Corridor ProvinceGraph Connectivity, Zero Orphans & Sealed Widow\'s Notch', () => {
+  assert.equal(ROUTE_EDGES.length, 190, 'ProvinceGraph must contain all 190 typed transport corridors');
+  const graph = new ProvinceGraph();
+  for (const s of CANON_SETTLEMENTS) {
+    assert.ok(graph.getNeighbors(s.id).length >= 1, `Orphan node detected: ${s.id}`);
+  }
+  const visited = new Set();
+  const stack = ['blackthorne_keep'];
+  while (stack.length) {
+    const cur = stack.pop();
+    if (visited.has(cur)) continue;
+    visited.add(cur);
+    for (const e of graph.getNeighbors(cur)) stack.push(e.target);
+  }
+  assert.equal(visited.size, 120, 'All 120 locations must form a connected continental graph');
+
+  // Widow's Notch is permanently sealed even with a Domain permit
+  const sealedPath = graph.findPath('blackthorne_keep', 'widows_notch', { polityId: 'garamov_domain', hasDomainPermit: true });
+  assert.equal(sealedPath, null, 'Sealed Widow\'s Notch Track must remain impassable');
+
+  // Unauthorized Garam force CAN reach Frostgate Outer Hall (outside boundary) but CANNOT enter Frostgate Citadel or Blackthorne Keep
+  const outerPath = graph.findPath('rimegard', 'frostgate_outer_hall', { polityId: 'garam', hasDomainPermit: false });
+  assert.ok(outerPath && outerPath.path.length >= 2, 'Envoys without writ may still reach Frostgate Outer Hall outside boundary');
+  const denied = graph.findPath('rimegard', 'frostgate', { polityId: 'garam', hasDomainPermit: false });
+  assert.equal(denied, null, 'Unauthorized foreign army must be blocked at Closed Frontier');
+});
+
 test('18. Responsive Fit-to-World Viewport Math & 4-Tier LOD (411×823 Mobile & 1920×1080 Desktop)', () => {
   const mobile = computeResponsiveZoomLimits(411, 823);
   assert.ok(mobile.fitZoom < 0.03 && mobile.minZoom < mobile.fitZoom, 'Mobile 411px must allow full continent fit (< 0.03 zoom)');

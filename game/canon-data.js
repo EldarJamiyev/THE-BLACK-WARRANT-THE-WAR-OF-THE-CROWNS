@@ -5,6 +5,8 @@
  * Strictly zero external dependencies — pure ES6 module for browser & Node.
  */
 
+import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
+
 export const ART_ASSETS = {
   characters: {
     eldar: 'assets/art/characters/eldar-garamov.jpg',
@@ -879,8 +881,8 @@ export const CANON_SETTLEMENTS = [
     id: 'lumenhold',
     name: 'Lumenhold',
     subtitle: 'Theocratic Seat of Pontiff-King Aurelian IX',
-    polityId: 'valedorn',
-    tier: 'city',
+    polityId: 'lumenhold',
+    tier: 'capital',
     kind: 'Ecclesiastical Capital',
     x: 9040, y: 4120,
     population: 68000,
@@ -1058,6 +1060,27 @@ export const CANON_SETTLEMENTS = [
     description: 'Remote fortress tied to Vhalzareth, the Pale Marshal, and disputed records of the ancient Ashen Host. Finite garrison and routes; not an eighth living empire.'
   }
 ];
+
+// Merge all 120 canonical locations from world-gazetteer.js onto the 23 rich anchor records (0 duplicates)
+{
+  const existingById = new Map(CANON_SETTLEMENTS.map(s => [s.id, s]));
+  for (const g of GAZETTEER_LOCATIONS) {
+    if (existingById.has(g.id)) {
+      const anchor = existingById.get(g.id);
+      if (!anchor.masterId) anchor.masterId = g.masterId;
+      if (!anchor.region) anchor.region = g.region;
+      if (!anchor.infrastructure) anchor.infrastructure = g.infrastructure;
+      continue;
+    }
+    const pol = POLITIES.find(p => p.id === g.polityId);
+    CANON_SETTLEMENTS.push({
+      ...g,
+      storyCardId: g.polityId === 'garamov_domain' ? 2 : (g.polityId === 'hollow_crown' ? 9 : 8),
+      art: pol?.art || ART_ASSETS.locations.garamovDomain,
+      presentCharacters: []
+    });
+  }
+}
 
 /**
  * Full Surveyed Garamov Domain Registry (from World Atlas lines 83-204):
