@@ -206,7 +206,15 @@ function safeParseJsonText(rawText) {
       try {
         return JSON.parse(cleaned.slice(start, end + 1));
       } catch {
-        return null;
+        // Fall through to partial reply_text extraction
+      }
+    }
+    const m = cleaned.match(/"reply_text"\s*:\s*"((?:\\.|[^"\\])*)"/);
+    if (m && m[1]) {
+      try {
+        return { reply_text: JSON.parse(`"${m[1]}"`) };
+      } catch {
+        return { reply_text: m[1] };
       }
     }
     return null;
@@ -237,7 +245,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
   const npcId = packet?.speaker?.id || 'npc_unknown';
 
   if (env.GEMINI_API_KEY) {
-    const geminiModels = [requestedModel, 'gemini-flash-latest', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite'].filter(Boolean);
+    const geminiModels = ['gemini-3-flash-preview', requestedModel, 'gemini-flash-latest', 'gemini-3.5-flash-lite'].filter(Boolean);
     for (const model of [...new Set(geminiModels)]) {
       try {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
@@ -248,7 +256,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
             systemInstruction: { parts: [{ text: system }] },
             contents: [{ role: 'user', parts: [{ text: user }] }],
             generationConfig: {
-              maxOutputTokens: 480,
+              maxOutputTokens: 1200,
               temperature: 0.72,
               responseMimeType: 'application/json',
               responseSchema: GEMINI_RESPONSE_SCHEMA
@@ -258,7 +266,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
         if (res.ok) {
           const data = await res.json();
           const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          const parsed = safeParseJsonText(rawText) || (rawText ? { reply_text: rawText } : null);
+          const parsed = safeParseJsonText(rawText) || (rawText && !rawText.trim().startsWith('{') ? { reply_text: rawText } : null);
           const norm = normalizeStructuredReply(parsed, npcId, 'LIVE_GEMINI', 'gemini', model);
           if (norm) return norm;
         }
