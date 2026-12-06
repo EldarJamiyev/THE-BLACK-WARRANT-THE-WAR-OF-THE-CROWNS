@@ -1214,8 +1214,9 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
                 <option value="locally_uncensored::qwen-3.5-9b-abliterated" ${userCfg.preset === 'locally_uncensored' ? 'selected' : ''}>Local Uncensored (8129): Qwen 3.5 9B Abliterated</option>
                 <option value="ollama::qwen2.5-coder:14b" ${userCfg.preset === 'ollama' ? 'selected' : ''}>Ollama (11434)</option>
                 <option value="groq::openai/gpt-oss-120b" ${userCfg.preset === 'groq' ? 'selected' : ''}>Groq: GPT-OSS 120B</option>
+                <option value="mistral::mistral-small-latest" ${userCfg.preset === 'mistral' ? 'selected' : ''}>Mistral Backup: Small Latest</option>
                 <option value="offline::offline-deterministic" ${userCfg.preset === 'offline' ? 'selected' : ''}>Offline Built-In Engine</option>
-                ${(!OPENROUTER_FREE_MODEL_CHOICES.includes(activeModel) && !['locally_uncensored', 'ollama', 'groq', 'offline'].includes(userCfg.preset))
+                ${(!OPENROUTER_FREE_MODEL_CHOICES.includes(activeModel) && !['locally_uncensored', 'ollama', 'groq', 'mistral', 'offline'].includes(userCfg.preset))
                   ? `<option value="custom::${esc(activeModel)}" selected>${esc(activeModel)}</option>` : ''}
               </select>
             </div>
@@ -1489,6 +1490,8 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
               <option value="qwen-3.5-9b-abliterated">
               <option value="qwen2.5-coder:14b">
               <option value="openai/gpt-oss-120b">
+              <option value="mistral-small-latest">
+              <option value="mistral-medium-latest">
             </datalist>
           </label>
           <label style="font-size:12px">

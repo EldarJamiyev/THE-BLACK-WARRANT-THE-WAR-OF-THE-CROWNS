@@ -814,11 +814,13 @@ test('25. Unique Per-Character Voices/Openers Across All 69 NPCs & Character.AI 
 
 test('26. OpenAI-Compatible Universal Adapter, OpenRouter Priority, Unlimited Archive Memory & Error Handling', async () => {
   assert.equal(normalizeOpenAIBaseUrl('https://openrouter.ai'), 'https://openrouter.ai/api/v1');
+  assert.equal(normalizeOpenAIBaseUrl('https://api.mistral.ai'), 'https://api.mistral.ai/v1');
   assert.equal(normalizeOpenAIBaseUrl('http://localhost:8129/v1'), 'http://localhost:8129/v1');
   assert.equal(normalizeOpenAIBaseUrl('http://localhost:11434'), 'http://localhost:11434/v1');
   assert.ok(OPENROUTER_FREE_MODELS.length >= 4 && OPENROUTER_FREE_MODEL_CHOICES.length >= 4);
   assert.equal(AI_ENGINE_PRESETS.locally_uncensored.baseUrl, 'http://localhost:8129/v1');
   assert.equal(AI_ENGINE_PRESETS.ollama.baseUrl, 'http://localhost:11434/v1');
+  assert.equal(AI_ENGINE_PRESETS.mistral.baseUrl, 'https://api.mistral.ai/v1');
 
   // Verify JSON stripping for <think> blocks and markdown code fences + simplified OpenAI keys
   const fenced = safeParseJsonText('<think>internal monologue</think>\n```json\n{"dialogue":"Steel stays dry.","trustDelta":4,"legalDelta":2,"whisperAdvice":"Hold the toll bar."}\n```');
@@ -858,6 +860,18 @@ test('26. OpenAI-Compatible Universal Adapter, OpenRouter Priority, Unlimited Ar
     assert.equal(res.relationship_deltas.standing, 5);
     assert.ok(calledUrls.every(u => u.includes('openrouter.ai/api/v1/chat/completions')), 'Must prioritize OpenRouter ahead of Gemini');
     assert.ok(calledModels.length >= 2, '429 triggers automatic rotation to next :free model');
+
+    // Verify optional Mistral backup routing when selected explicitly
+    calledUrls.length = 0;
+    const mistralRes = await queryProvidersWithFailover(
+      { speaker: { id: 'elsbeth_goldmere', name: 'Countess Elsbeth', title: 'Elector of Goldmere' }, playerPrompt: 'Verify grain ledgers.' },
+      null,
+      { MISTRAL_API_KEY: 'mock-mistral-key', OPENROUTER_API_KEY: 'mock-openrouter-key' },
+      { preset: 'mistral', model: 'mistral-small-latest' }
+    );
+    assert.equal(mistralRes.mode, 'LIVE_MISTRAL');
+    assert.equal(mistralRes.provider, 'mistral');
+    assert.ok(calledUrls.some(u => u.includes('api.mistral.ai/v1/chat/completions')));
   } finally {
     globalThis.fetch = origFetch;
   }

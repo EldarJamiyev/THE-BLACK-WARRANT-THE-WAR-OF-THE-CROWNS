@@ -106,12 +106,19 @@ export const GROQ_OPEN_MODELS = [
   'openai/gpt-oss-20b'
 ];
 
+export const MISTRAL_MODELS = [
+  'mistral-small-latest',
+  'mistral-medium-latest',
+  'ministral-14b-latest'
+];
+
 export function normalizeOpenAIBaseUrl(rawUrl) {
   let clean = String(rawUrl || '').trim().replace(/\/+$/, '');
   if (!clean) return '';
   if (clean.endsWith('/chat/completions')) clean = clean.slice(0, -'/chat/completions'.length);
   if (/^https:\/\/openrouter\.ai$/i.test(clean)) return 'https://openrouter.ai/api/v1';
   if (/^https:\/\/api\.groq\.com$/i.test(clean)) return 'https://api.groq.com/openai/v1';
+  if (/^https:\/\/api\.mistral\.ai$/i.test(clean)) return 'https://api.mistral.ai/v1';
   if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(clean)) return `${clean}/v1`;
   if (!/\/v\d+$/i.test(clean) && !/\/openai\/v1$/i.test(clean) && !/\/api\/v1$/i.test(clean)) {
     return `${clean}/v1`;
@@ -394,7 +401,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
 
   // 1. Explicit runtime or .env OpenAI-compatible / Local endpoint (Locally Uncensored, Ollama, KoboldCpp, Custom)
   const customUrl = cfg.baseUrl || (['openai-compatible', 'local', 'locally_uncensored', 'ollama', 'koboldcpp', 'custom'].includes(preset) ? env.LLM_BASE_URL : '');
-  if (customUrl && preset !== 'openrouter' && preset !== 'groq' && preset !== 'gemini') {
+  if (customUrl && !['openrouter', 'groq', 'gemini', 'mistral'].includes(preset)) {
     const customKey = cfg.apiKey || env.LLM_API_KEY || (customUrl.includes('openrouter.ai') ? env.OPENROUTER_API_KEY : '');
     const customModel = cfg.model || requestedModel || env.LLM_MODEL || env.OPENROUTER_MODEL || (customUrl.includes('openrouter.ai') ? OPENROUTER_FREE_MODELS[0] : 'local-model');
     const isLocal = isLocalBaseUrl(customUrl);
@@ -421,7 +428,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
 
   // 2. OpenRouter Primary :free Open-Weights Rotation (uses OPENROUTER_API_KEY from .env or browser override)
   const orKey = (preset === 'openrouter' && cfg.apiKey) ? cfg.apiKey : env.OPENROUTER_API_KEY;
-  if (orKey && preset !== 'groq' && preset !== 'gemini') {
+  if (orKey && !['groq', 'gemini', 'mistral'].includes(preset)) {
     const envFreeList = env.OPENROUTER_FREE_MODELS
       ? env.OPENROUTER_FREE_MODELS.split(',').map(s => s.trim()).filter(Boolean)
       : [];
@@ -453,7 +460,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
 
   // 3. Groq Fast Open-Weights Overflow (if OpenRouter exhausted or groq selected)
   const groqKey = (preset === 'groq' && cfg.apiKey) ? cfg.apiKey : env.GROQ_API_KEY;
-  if (groqKey && preset !== 'gemini') {
+  if (groqKey && preset !== 'gemini' && preset !== 'mistral') {
     const groqList = [...new Set([preset === 'groq' ? cfg.model : null, ...GROQ_OPEN_MODELS].filter(Boolean))];
     for (const model of groqList) {
       const out = await callOpenAICompatibleEndpoint({
@@ -477,7 +484,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
 
   // 4. Google Gemini Final Fallback
   const geminiKey = (preset === 'gemini' && cfg.apiKey) ? cfg.apiKey : env.GEMINI_API_KEY;
-  if (geminiKey) {
+  if (geminiKey && preset !== 'mistral') {
     const geminiModels = ['gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-3.5-flash-lite'];
     if (requestedModel && /^gemini-/i.test(requestedModel)) geminiModels.unshift(requestedModel);
     for (const model of [...new Set(geminiModels)]) {
@@ -512,6 +519,28 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
     }
   }
 
+  // 5. Mistral AI Optional Backup (when MISTRAL_API_KEY is configured and billing/Experiment tier is active)
+  const mistralKey = (preset === 'mistral' && cfg.apiKey) ? cfg.apiKey : env.MISTRAL_API_KEY;
+  if (mistralKey) {
+    const mistralList = [...new Set([preset === 'mistral' ? cfg.model : null, env.MISTRAL_MODEL, ...MISTRAL_MODELS].filter(Boolean))];
+    for (const model of mistralList) {
+      const out = await callOpenAICompatibleEndpoint({
+        baseUrl: 'https://api.mistral.ai/v1',
+        apiKey: mistralKey,
+        model,
+        system,
+        user,
+        historyMessages,
+        npcId,
+        modeBadge: 'LIVE_MISTRAL',
+        providerLabel: 'mistral'
+      });
+      if (out.result) return out.result;
+      errors.push(`mistral(${model}): ${out.error}`);
+      if (preset === 'mistral' && cfg.strictEndpoint) break;
+    }
+  }
+
   return {
     error: true,
     errorCode: 503,
@@ -539,7 +568,9 @@ const server = http.createServer(async (req, res) => {
           ? 'groq'
           : LOCAL_ENV.GEMINI_API_KEY
             ? 'gemini'
-            : 'offline';
+            : LOCAL_ENV.MISTRAL_API_KEY
+              ? 'mistral'
+              : 'offline';
     const activeBadge = activeProvider === 'local'
       ? 'LIVE_LOCAL'
       : activeProvider === 'openai_compatible'
@@ -550,7 +581,9 @@ const server = http.createServer(async (req, res) => {
             ? 'LIVE_GROQ'
             : activeProvider === 'gemini'
               ? 'LIVE_GEMINI'
-              : 'OFFLINE_FALLBACK';
+              : activeProvider === 'mistral'
+                ? 'LIVE_MISTRAL'
+                : 'OFFLINE_FALLBACK';
     const activeModel = LOCAL_ENV.LLM_MODEL || LOCAL_ENV.OPENROUTER_MODEL || OPENROUTER_FREE_MODELS[0];
 
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
@@ -561,10 +594,12 @@ const server = http.createServer(async (req, res) => {
       activeModel,
       openrouterFreeModels: OPENROUTER_FREE_MODELS,
       groqModels: GROQ_OPEN_MODELS,
+      mistralModels: MISTRAL_MODELS,
       providers: {
         openrouter: Boolean(LOCAL_ENV.OPENROUTER_API_KEY),
         groq: Boolean(LOCAL_ENV.GROQ_API_KEY),
         gemini: Boolean(LOCAL_ENV.GEMINI_API_KEY),
+        mistral: Boolean(LOCAL_ENV.MISTRAL_API_KEY),
         custom: Boolean(LOCAL_ENV.LLM_BASE_URL)
       }
     }));

@@ -63,6 +63,14 @@ export const AI_ENGINE_PRESETS = Object.freeze({
     needsKey: true,
     badge: 'LIVE_GROQ'
   },
+  mistral: {
+    id: 'mistral',
+    label: 'Mistral AI Backup',
+    baseUrl: 'https://api.mistral.ai/v1',
+    model: 'mistral-small-latest',
+    needsKey: true,
+    badge: 'LIVE_MISTRAL'
+  },
   gemini: {
     id: 'gemini',
     label: 'Google Gemini Fallback',
@@ -181,14 +189,14 @@ export async function probeLiveCognitiveProxy() {
         bridgeConfig.serverProviders = info?.providers || null;
         const p = info?.providers || {};
         const hasLocalPreset = ['locally_uncensored', 'ollama', 'koboldcpp', 'custom'].includes(userCfg.preset) && userCfg.baseUrl;
-        const hasAny = hasLocalPreset || Boolean(userCfg.apiKey) || (p.openrouter || p.groq || p.gemini || p.custom);
+        const hasAny = hasLocalPreset || Boolean(userCfg.apiKey) || (p.openrouter || p.groq || p.gemini || p.mistral || p.custom);
         if (hasAny) {
           const presetInfo = AI_ENGINE_PRESETS[userCfg.preset];
           const chosenModel = userCfg.model || info.activeModel || OPENROUTER_FREE_MODEL_CHOICES[0];
           configureGeminiBridge({ endpointUrl: '/api/npc/converse', model: chosenModel });
           bridgeConfig.lastModeBadge = (userCfg.preset !== 'auto' && presetInfo)
             ? presetInfo.badge
-            : (info.activeBadge || (p.openrouter ? 'LIVE_OPENROUTER' : p.groq ? 'LIVE_GROQ' : 'LIVE_GEMINI'));
+            : (info.activeBadge || (p.openrouter ? 'LIVE_OPENROUTER' : p.groq ? 'LIVE_GROQ' : p.mistral ? 'LIVE_MISTRAL' : 'LIVE_GEMINI'));
           bridgeConfig.lastProvider = userCfg.preset !== 'auto' ? userCfg.preset : (info.activeProvider || 'openrouter');
         }
       }
