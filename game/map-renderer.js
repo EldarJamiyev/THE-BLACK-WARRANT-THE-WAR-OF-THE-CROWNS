@@ -30,36 +30,56 @@ import { ROUTE_EDGES, computeCurvedEdgeControlPoints, sampleEdgeCurve } from './
 import { TerrainChunkBaker } from './terrain-baker.js';
 
 export const MAP_LENSES = [
-  { id: 'political',      label: 'Political',     key: 'Q' },
-  { id: 'locations_24k',  label: '24k Locations', key: 'W' },
-  { id: 'frontier_writs', label: 'Frontier Writs',key: 'E' },
-  { id: 'trade',          label: 'Trade',         key: 'R' },
-  { id: 'supply',         label: 'Supply',        key: 'T' },
-  { id: 'pops_unrest',    label: 'POPs / Unrest', key: 'Y' },
-  { id: 'electors',       label: 'Electors',      key: '' },
-  { id: 'terrain',        label: 'Terrain',       key: '' },
-  { id: 'weather',        label: 'Weather',       key: '' },
-  { id: 'fog_of_war',     label: 'Fog of War',    key: '' }
+  { id: 'political',      label: 'Political',       key: 'Q' },
+  { id: 'parchment_atlas',label: 'Parchment Atlas', key: 'P' },
+  { id: 'locations_24k',  label: '24k Locations',   key: 'W' },
+  { id: 'frontier_writs', label: 'Frontier Writs',  key: 'E' },
+  { id: 'trade',          label: 'Trade',           key: 'R' },
+  { id: 'supply',         label: 'Supply',          key: 'T' },
+  { id: 'pops_unrest',    label: 'POPs / Unrest',   key: 'Y' },
+  { id: 'electors',       label: 'Electors',        key: '' },
+  { id: 'terrain',        label: 'Terrain',         key: '' },
+  { id: 'weather',        label: 'Weather',         key: '' },
+  { id: 'fog_of_war',     label: 'Fog of War',      key: '' }
 ];
 
 /**
- * Pole-of-inaccessibility offsets & gentle curvature arcs for the Seven Empires & autonomous polities.
- * Carefully positioned away from capital coordinates (Aurevannis, Valedorn, Rimegard, Tiravel, Ordu-Tengir)
- * and paired with strict AABB collision repulsion so Empire titles never collide with settlement names.
+ * Anchored absolute land/archipelago label poles for the Seven Empires & autonomous polities.
+ * Verified on solid landmasses/islands well inside world margins so zero titles float in open ocean
+ * or clip at map boundaries, with AABB collision avoidance against settlement nameplates.
  */
-const EMPIRE_LABEL_POLES = {
-  garamov_domain: { dx:    0, dy: -640, arc: -0.04 },
-  garam:          { dx: -640, dy: -480, arc: -0.07 },
-  valedorn:       { dx: -560, dy:  440, arc:  0.06 },
-  ashen:          { dx:  540, dy:  440, arc:  0.07 },
-  steppe:         { dx:  580, dy: -410, arc: -0.06 },
-  avarran:        { dx: -480, dy: -400, arc: -0.05 },
-  ordel:          { dx:  520, dy:  420, arc:  0.06 },
-  skeld:          { dx: -360, dy: -430, arc: -0.07 },
-  thornwald:      { dx: -460, dy:  410, arc:  0.05 },
-  veyrmark:       { dx:  380, dy: -330, arc:  0.03 },
-  hollow_crown:   { dx: -380, dy: -360, arc: -0.04 }
+const EMPIRE_LABEL_TARGETS = {
+  garamov_domain: { x: 5640,  y: 2940, arc: -0.04, minTier: 2 },
+  garam:          { x: 4520,  y: 2560, arc: -0.05, minTier: 1 },
+  valedorn:       { x: 7060,  y: 3820, arc:  0.04, minTier: 1 },
+  ashen:          { x: 5060,  y: 5620, arc:  0.05, minTier: 1 },
+  steppe:         { x: 10680, y: 2680, arc: -0.05, minTier: 1 },
+  avarran:        { x: 3740,  y: 4240, arc: -0.04, minTier: 1 },
+  ordel:          { x: 10660, y: 4920, arc:  0.05, minTier: 1 },
+  skeld:          { x: 1960,  y: 3680, arc: -0.06, minTier: 1 },
+  thornwald:      { x: 8820,  y: 5980, arc:  0.04, minTier: 1 },
+  veyrmark:       { x: 7820,  y: 5260, arc:  0.03, minTier: 1 },
+  lumenhold:      { x: 9120,  y: 4460, arc:  0.03, minTier: 2 },
+  marcher:        { x: 7480,  y: 3300, arc: -0.03, minTier: 2 },
+  hollow_crown:   { x: 14580, y: 6160, arc: -0.04, minTier: 1 }
 };
+
+function resolveSettlementSpriteKind(s) {
+  if (s.id === 'blackthorne_keep') return 'blackthorne-keep';
+  if (s.tier === 'capital') {
+    if (s.polityId === 'steppe' || s.id === 'ordu_tengir') return 'steppe-ordu';
+    if (s.id === 'krakens_reach') return 'harbor-port';
+    return 'imperial-capital';
+  }
+  if (s.id === 'hollow_crown_citadel' || s.id === 'elyrath_ruins' || s.id === 'the_monolith') return 'ancient-ruin';
+  if (s.polityId === 'steppe' && s.tier === 'city') return 'steppe-ordu';
+  const terr = String(s.terrain || '').toLowerCase();
+  if (s.id === 'blackfen' || s.id === 'greybridge' || terr.includes('bridge')) return 'stone-bridge';
+  if (terr.includes('harb') || terr.includes('port') || terr.includes('sea_isle')) return 'harbor-port';
+  if (s.id === 'frostgate' || s.isCrossing || s.tier === 'fort') return 'fortress-crossing';
+  if (s.tier === 'city') return 'walled-city';
+  return 'watchtower';
+}
 
 export function computeResponsiveZoomLimits(canvasWidth, canvasHeight) {
   const w = Math.max(320, Number(canvasWidth) || 1280);
@@ -325,13 +345,13 @@ export class WorldMapRenderer {
   /**
    * Render curved serif Empire typography along a quadratic arc with AABB collision repulsion.
    */
-  drawCurvedEmpireLabel(ctx, text, cx, cy, fontSize, arcCurvature, fillStyle) {
+  drawCurvedEmpireLabel(ctx, text, cx, cy, fontSize, arcCurvature, fillStyle, strokeStyle = 'rgba(10, 13, 19, 0.90)') {
     ctx.save();
     ctx.font = `700 ${fontSize}px 'Cinzel', Georgia, serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.strokeStyle = 'rgba(10, 13, 19, 0.88)';
-    ctx.lineWidth = Math.max(2.5, 4.0 / this.scale);
+    ctx.strokeStyle = strokeStyle;
+    ctx.lineWidth = Math.max(2.6, 4.2 / this.scale);
     ctx.fillStyle = fillStyle;
 
     const chars = Array.from(text);
@@ -410,10 +430,56 @@ export class WorldMapRenderer {
     const minWY = Math.max(0, this.camY - (viewH * 0.5) / this.scale - 256);
     const maxWY = Math.min(WORLD_HEIGHT, this.camY + (viewH * 0.5) / this.scale + 256);
 
-    // 1. Base NW-315° Hillshaded Continent + 38 Skeld Islands + 4-Ring Bathymetry
-    const overviewSurface = this.terrainBaker.getOverviewSurface(this.lens, this.sim);
-    if (overviewSurface) {
-      ctx.drawImage(overviewSurface, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+    const isParchment = this.lens === 'parchment_atlas';
+    const hasColorPlates = this.terrainBaker.hasReliefPlates('relief-color');
+    const hasShadePlates = this.terrainBaker.hasReliefPlates('relief-shade');
+
+    // 1. Base 4K Blender Cycles PBR Relief Plates (or Illuminated Parchment Atlas) + CK3 Borders
+    if (isParchment && hasShadePlates) {
+      ctx.fillStyle = '#c8bfaa';
+      ctx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+      this.terrainBaker.drawReliefPlates(ctx, 'relief-shade', minWX, minWY, maxWX, maxWY);
+      ctx.fillStyle = 'rgba(222, 204, 166, 0.34)';
+      ctx.fillRect(minWX, minWY, maxWX - minWX, maxWY - minWY);
+      const polOverlay = this.terrainBaker.getPoliticalOverlaySurface('parchment_atlas', this.sim);
+      if (polOverlay) {
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(polOverlay, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+        ctx.restore();
+      }
+      const parchImg = this.terrainBaker.textures.parchment;
+      if (parchImg && parchImg.complete && parchImg.naturalWidth > 0) {
+        ctx.save();
+        ctx.globalAlpha = 0.20;
+        ctx.globalCompositeOperation = 'multiply';
+        const pat = ctx.createPattern(parchImg, 'repeat');
+        if (pat) {
+          ctx.fillStyle = pat;
+          ctx.fillRect(minWX, minWY, maxWX - minWX, maxWY - minWY);
+        }
+        ctx.restore();
+      }
+    } else if (hasColorPlates) {
+      this.terrainBaker.drawReliefPlates(ctx, 'relief-color', minWX, minWY, maxWX, maxWY);
+      const polOverlay = this.terrainBaker.getPoliticalOverlaySurface(this.lens, this.sim);
+      if (polOverlay) {
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(polOverlay, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+        ctx.restore();
+      }
+    } else {
+      const overviewSurface = this.terrainBaker.getOverviewSurface(this.lens, this.sim);
+      if (overviewSurface) {
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(overviewSurface, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+        ctx.restore();
+      }
     }
 
     // 2. Tier 3 & Tier 4 LRU 512×512 Offscreen Chunk Detail Overlay
@@ -458,10 +524,10 @@ export class WorldMapRenderer {
       ctx.stroke();
     }
 
-    // 4. Cubic Bezier Meandering River Systems & 5-Channel Ordel Estuary Delta (Tapered Source-to-Mouth)
+    // 4. Cubic Bezier Meandering River Systems & 5-Channel Ordel Estuary Delta (Refined over carved channels)
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    const riverScaleNorm = Math.max(0.45, Math.sqrt(this.scale) * 0.95);
+    const riverScaleNorm = Math.max(0.55, Math.sqrt(this.scale) * 1.15);
     for (const river of MAJOR_RIVERS) {
       const pts = river.points;
       if (pts.length < 2) continue;
@@ -473,38 +539,41 @@ export class WorldMapRenderer {
         const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * ((i % 2 === 0 ? 1 : -1) * 0.14);
         const cpy = (p0.y + p1.y) * 0.5 - (p1.x - p0.x) * ((i % 2 === 0 ? 1 : -1) * 0.14);
 
-        // Dark incised river bank shadow
-        ctx.strokeStyle = 'rgba(14, 32, 44, 0.85)';
-        ctx.lineWidth = segW * 1.45;
+        ctx.strokeStyle = isParchment ? 'rgba(38, 46, 48, 0.72)' : 'rgba(10, 24, 34, 0.72)';
+        ctx.lineWidth = segW * 1.25;
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
         ctx.quadraticCurveTo(cpx, cpy, p1.x, p1.y);
         ctx.stroke();
 
-        // Inner azure-teal water channel
-        ctx.strokeStyle = 'rgba(84, 156, 182, 0.84)';
-        ctx.lineWidth = segW * 0.85;
+        ctx.strokeStyle = isParchment ? 'rgba(72, 108, 118, 0.76)' : 'rgba(66, 138, 168, 0.62)';
+        ctx.lineWidth = segW * 0.72;
         ctx.stroke();
       }
     }
 
-    // 5. Baked 2D Mountain Massif & Pine Forest Sprites (culled to visible chunks)
+    // 5. Cartographic Hachure Stickers (Parchment Atlas / Pre-Plate Fallback only — 4K Blender mountains shine cleanly in Dark Prestige)
     const { locX, locY, locTerrain, chunks } = this.world;
-    const stride = tier === 1 ? 10 : tier === 2 ? 6 : 3;
-    const mtnSize = (tier === 1 ? 22 : tier === 2 ? 28 : 34) / Math.max(0.28, this.scale);
-    for (let cy = startCY; cy <= endCY; cy++) {
-      for (let cx = startCX; cx <= endCX; cx++) {
-        const bucket = chunks[cy * CHUNKS_X + cx];
-        for (let bi = 0; bi < bucket.length; bi += stride) {
-          const id = bucket[bi];
-          const t = locTerrain[id];
-          if (t === 1) {
-            this.drawMountainFeature(ctx, locX[id], locY[id], mtnSize, id % 3 === 0);
-          } else if (t === 5 && (bi % (stride * 2) === 0)) {
-            this.drawForestFeature(ctx, locX[id], locY[id], mtnSize * 0.72);
+    if (isParchment || !hasColorPlates) {
+      const stride = tier === 1 ? 10 : tier === 2 ? 6 : 3;
+      const mtnSize = (tier === 1 ? 22 : tier === 2 ? 28 : 34) / Math.max(0.28, this.scale);
+      ctx.save();
+      if (isParchment) ctx.globalAlpha = 0.34;
+      for (let cy = startCY; cy <= endCY; cy++) {
+        for (let cx = startCX; cx <= endCX; cx++) {
+          const bucket = chunks[cy * CHUNKS_X + cx];
+          for (let bi = 0; bi < bucket.length; bi += stride) {
+            const id = bucket[bi];
+            const t = locTerrain[id];
+            if (t === 1) {
+              this.drawMountainFeature(ctx, locX[id], locY[id], mtnSize, id % 3 === 0);
+            } else if (t === 5 && (bi % (stride * 2) === 0)) {
+              this.drawForestFeature(ctx, locX[id], locY[id], mtnSize * 0.72);
+            }
           }
         }
       }
+      ctx.restore();
     }
 
     // Highlight hovered barony from O(1) Color-ID lookup
@@ -534,14 +603,15 @@ export class WorldMapRenderer {
       ctx.setLineDash([]);
 
       if (tier >= 2) {
-        const pillarSprite = this.terrainBaker.getSprite('boundaryPillar');
+        const archPillar = this.terrainBaker.getArchSprite('boundary-pillar');
+        const pillarSprite = archPillar || this.terrainBaker.getSprite('boundaryPillar');
         ctx.fillStyle = '#f6e3ae';
-        const stepPillar = tier >= 3 ? 1 : 3;
+        const stepPillar = tier >= 3 ? 1 : 4;
         for (let pi = 0; pi < vertices.length; pi += stepPillar) {
           const vp = vertices[pi];
           if (pillarSprite && tier >= 3) {
-            const ps = 14 / this.scale;
-            ctx.drawImage(pillarSprite, vp.x - ps * 0.5, vp.y - ps * 0.8, ps, ps * 1.2);
+            const ps = (archPillar ? 24 : 14) / this.scale;
+            ctx.drawImage(pillarSprite, vp.x - ps * 0.5, vp.y - ps * 0.85, ps, ps);
           } else {
             ctx.beginPath();
             ctx.arc(vp.x, vp.y, Math.max(4, 2.4 / this.scale), 0, Math.PI * 2);
@@ -551,7 +621,8 @@ export class WorldMapRenderer {
       }
 
       if (tier >= 3 || this.lens === 'frontier_writs') {
-        const towerSprite = this.terrainBaker.getSprite('watchtower');
+        const archTower = this.terrainBaker.getArchSprite('watchtower');
+        const towerSprite = archTower || this.terrainBaker.getSprite('watchtower');
         for (const ws of watchStations) {
           if (tier >= 4 || this.lens === 'frontier_writs') {
             ctx.fillStyle = ws.kind === 'signal_tower' ? 'rgba(240, 212, 141, 0.10)' : 'rgba(156, 192, 214, 0.08)';
@@ -560,8 +631,8 @@ export class WorldMapRenderer {
             ctx.fill();
           }
           if (towerSprite) {
-            const ts = 18 / this.scale;
-            ctx.drawImage(towerSprite, ws.x - ts * 0.5, ws.y - ts * 0.75, ts, ts * 1.15);
+            const ts = (archTower ? 26 : 18) / this.scale;
+            ctx.drawImage(towerSprite, ws.x - ts * 0.5, ws.y - ts * 0.78, ts, ts);
           } else {
             ctx.fillStyle = ws.kind === 'signal_tower' ? '#f5dc96' : '#9cc0d6';
             ctx.beginPath();
@@ -572,8 +643,11 @@ export class WorldMapRenderer {
       }
     }
 
-    // 7. Cubic Bezier Curved Roads, Sea Lanes & Animated Trade Caravans/Barges
+    // 7. Cubic Bezier Curved Roads, Sea Lanes & Animated Trade Caravans/Barges (Decluttered at L1)
     for (const edge of ROUTE_EDGES) {
+      if (tier === 1 && this.lens !== 'trade' && edge.tier !== 'imperial' && edge.tier !== 'sea') {
+        continue;
+      }
       const a = this.sim.graph.getNode(edge.from);
       const b = this.sim.graph.getNode(edge.to);
       if (!a || !b) continue;
@@ -586,24 +660,26 @@ export class WorldMapRenderer {
       if (edge.sealed) {
         ctx.strokeStyle = 'rgba(214, 92, 92, 0.85)';
         ctx.setLineDash([16, 14]);
-        ctx.lineWidth = Math.max(4, 2.2 / this.scale);
+        ctx.lineWidth = Math.max(3.5, 2.0 / this.scale);
       } else if (edge.tier === 'sea') {
-        ctx.strokeStyle = 'rgba(132, 198, 212, 0.65)';
+        ctx.strokeStyle = isParchment ? 'rgba(46, 56, 62, 0.42)' : 'rgba(132, 198, 212, 0.44)';
         ctx.setLineDash([22, 18]);
-        ctx.lineWidth = Math.max(4, 2 / this.scale);
+        ctx.lineWidth = Math.max(3.0, 1.5 / this.scale);
       } else if (edge.tier === 'river') {
-        ctx.strokeStyle = 'rgba(118, 206, 224, 0.78)';
+        ctx.strokeStyle = isParchment ? 'rgba(48, 86, 98, 0.55)' : 'rgba(118, 206, 224, 0.58)';
         ctx.setLineDash([14, 10]);
-        ctx.lineWidth = Math.max(4.5, 2.2 / this.scale);
+        ctx.lineWidth = Math.max(3.5, 1.8 / this.scale);
       } else if (edge.tier === 'imperial' || this.lens === 'trade') {
-        ctx.strokeStyle = this.lens === 'trade' ? '#f4d27a' : 'rgba(228, 198, 134, 0.72)';
+        ctx.strokeStyle = this.lens === 'trade'
+          ? '#f4d27a'
+          : (isParchment ? 'rgba(104, 54, 34, 0.56)' : 'rgba(218, 186, 118, 0.48)');
         ctx.setLineDash(this.lens === 'trade' ? [18, 10] : []);
         ctx.lineDashOffset = -this.animTime * 48;
-        ctx.lineWidth = Math.max(5.5, 2.6 / this.scale);
+        ctx.lineWidth = Math.max(3.5, (tier === 1 ? 1.5 : 2.2) / this.scale);
       } else {
-        ctx.strokeStyle = 'rgba(212, 198, 168, 0.52)';
+        ctx.strokeStyle = isParchment ? 'rgba(72, 54, 36, 0.42)' : 'rgba(212, 198, 168, 0.40)';
         ctx.setLineDash([]);
-        ctx.lineWidth = Math.max(3.5, 1.8 / this.scale);
+        ctx.lineWidth = Math.max(2.6, 1.4 / this.scale);
       }
       ctx.stroke();
       ctx.setLineDash([]);
@@ -647,127 +723,146 @@ export class WorldMapRenderer {
       ctx.setLineDash([]);
     }
 
-    // 9. Canonical Settlements, Baked 2D Citadel/Bridge/Tower Sprites & Non-Colliding Labels
+    // 9. Canonical Settlements, 2.5D Blender Architectural Miniatures & Heraldic Nameplate Ribbons
     const placedLabelBoxes = [];
     this.lastPlacedLabels = placedLabelBoxes;
-    const keepSprite = this.terrainBaker.getSprite('citadelKeep');
-    const bridgeSprite = this.terrainBaker.getSprite('stoneBridge');
-    const towerSprite = this.terrainBaker.getSprite('watchtower');
-    const ruinSprite = this.terrainBaker.getSprite('ancientRuin');
     const isNarrow = viewW < 700;
-    const uiScale = isNarrow ? 0.56 : 1.0;
+    const uiScale = isNarrow ? 0.58 : 1.0;
 
     for (const s of CANON_SETTLEMENTS) {
       if (s.x < minWX - 260 || s.x > maxWX + 260 || s.y < minWY - 260 || s.y > maxWY + 260) continue;
       const isSelected = s.id === this.selectedSettlementId;
       const isHovered = s.id === this.hoveredSettlementId;
-      const isMajorL1 = s.tier === 'capital' || s.isDomainInterior || s.isCrossing || s.id === 'blackthorne_keep' || s.id === 'frostgate';
-      if (tier === 1 && isNarrow && !isMajorL1 && !isSelected) continue;
-      const rBase = (s.tier === 'capital' ? 12 : s.tier === 'city' ? 9.5 : (tier === 1 ? 4.4 : 7.5)) * uiScale;
-      const r = rBase / this.scale;
-      const pol = POLITIES.find(p => p.id === s.polityId) || POLITIES[0];
+      const isIconicL1 = s.tier === 'capital' || s.id === 'blackthorne_keep' || s.id === 'frostgate' || s.id === 'blackfen' || s.id === 'goldmere' || s.id === 'hollow_crown_citadel' || s.id === 'ironvale';
 
-      // Tier 3+ Architectural Settlement Compound Plates (Curtain wall, districts, NPC pins)
+      if (tier === 1 && !isIconicL1 && !isSelected) continue;
+      if (tier === 2 && !isIconicL1 && s.tier !== 'city' && !s.isDomainInterior && !s.isCrossing && !isSelected) continue;
+
+      const pol = POLITIES.find(p => p.id === s.polityId) || POLITIES[0];
+      const spriteKind = resolveSettlementSpriteKind(s);
+      const archSprite = this.terrainBaker.getArchSprite(spriteKind);
+      const isHeroLandmark = spriteKind === 'blackthorne-keep' || s.tier === 'capital' || s.id === 'hollow_crown_citadel';
+      const basePx = isHeroLandmark
+        ? (tier === 1 ? 38 : tier === 2 ? 48 : 58)
+        : (s.tier === 'city' || s.isCrossing || s.id === 'frostgate')
+          ? (tier === 1 ? 26 : 40)
+          : (tier >= 2 ? 28 : 20);
+      const iconW = (basePx * uiScale) / this.scale;
+      const iconH = iconW;
+
       if (tier >= 3 && (s.tier === 'capital' || s.tier === 'city' || s.isDomainInterior || s.isCrossing)) {
         this.drawSettlementDistrictPlate(ctx, s, pol);
       }
 
       if (isSelected || isHovered) {
         ctx.strokeStyle = '#f7e1a0';
-        ctx.lineWidth = 2.6 / this.scale;
+        ctx.lineWidth = 2.4 / this.scale;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, r * 1.85, 0, Math.PI * 2);
+        ctx.ellipse(s.x, s.y + iconH * 0.08, iconW * 0.56, iconW * 0.30, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      // Colored heraldic base medallion + baked 2D architectural sprite
-      ctx.fillStyle = s.id === 'blackthorne_keep' ? '#d4b36e' : pol.color;
-      ctx.strokeStyle = '#0d1016';
-      ctx.lineWidth = 2.2 / this.scale;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, r * 1.05, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      const iconSprite = (s.id === 'blackfen' || s.id === 'greybridge') ? bridgeSprite
-        : (s.id === 'hollow_crown_citadel' || s.id === 'elyrath_ruins' || s.id === 'the_monolith') ? ruinSprite
-          : (s.tier === 'capital' || s.id === 'blackthorne_keep' || s.id === 'frostgate') ? keepSprite
-            : towerSprite;
-
-      if (iconSprite) {
-        const isz = r * 1.9;
-        ctx.drawImage(iconSprite, s.x - isz * 0.5, s.y - isz * 0.55, isz, isz);
+      if (archSprite) {
+        ctx.drawImage(archSprite, s.x - iconW * 0.5, s.y - iconH * 0.72, iconW, iconH);
+      } else {
+        // Fallback heraldic diamond marker (no polka-dot circles)
+        const dr = (iconW * 0.28);
+        ctx.fillStyle = s.id === 'blackthorne_keep' ? '#d4b36e' : pol.color;
+        ctx.strokeStyle = '#0d1016';
+        ctx.lineWidth = 2 / this.scale;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y - dr);
+        ctx.lineTo(s.x + dr, s.y);
+        ctx.lineTo(s.x, s.y + dr);
+        ctx.lineTo(s.x - dr, s.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
       }
 
-      const showLabel =
-        s.tier === 'capital' ||
-        s.id === 'blackthorne_keep' ||
-        s.id === 'frostgate' ||
-        s.id === 'blackfen' ||
-        s.id === 'goldmere' ||
-        s.id === 'ironvale' ||
-        tier >= 2;
-
+      const showLabel = isIconicL1 || tier >= 2;
       if (showLabel) {
-        const fontSize = Math.round(((s.tier === 'capital' ? 13 : 11) * uiScale) / this.scale);
-        ctx.font = `600 ${fontSize}px Georgia, serif`;
-        ctx.textAlign = 'center';
-        const approxW = s.name.length * fontSize * 0.6;
-        const approxH = fontSize * 1.25;
-        let ly = s.y - r * 1.65;
+        const fontSize = Math.round(((s.tier === 'capital' || s.id === 'blackthorne_keep' ? 11.5 : 10) * uiScale) / this.scale);
+        ctx.font = `600 ${fontSize}px 'Cinzel', Georgia, serif`;
+        const textW = ctx.measureText(s.name).width;
+        const pipR = 2.8 / this.scale;
+        const padX = 7 / this.scale;
+        const padY = 3 / this.scale;
+        const boxW = textW + padX * 2 + pipR * 2.8;
+        const boxH = fontSize + padY * 2;
+        let ly = s.y + iconH * 0.30 + boxH * 0.45;
 
-        // Check collision with already placed settlement labels
         for (const b of placedLabelBoxes) {
-          const overX = (s.x - approxW * 0.55) < b.x2 && (s.x + approxW * 0.55) > b.x1;
-          const overY = (ly - approxH) < b.y2 && (ly + approxH * 0.3) > b.y1;
+          const overX = (s.x - boxW * 0.52) < b.x2 && (s.x + boxW * 0.52) > b.x1;
+          const overY = (ly - boxH * 0.55) < b.y2 && (ly + boxH * 0.55) > b.y1;
           if (overX && overY) {
-            ly = s.y + r * 2.25; // Flip below marker to avoid overlap
+            ly = s.y - iconH * 0.76 - boxH * 0.45;
           }
         }
 
+        const rx = s.x - boxW * 0.5;
+        const ry = ly - boxH * 0.5;
         placedLabelBoxes.push({
           kind: 'settlement',
           id: s.id,
           text: s.name,
-          x1: s.x - approxW * 0.58,
-          y1: ly - approxH,
-          x2: s.x + approxW * 0.58,
-          y2: ly + approxH * 0.35
+          x1: rx,
+          y1: ry,
+          x2: rx + boxW,
+          y2: ry + boxH
         });
 
-        ctx.lineWidth = 3.6 / this.scale;
-        ctx.strokeStyle = 'rgba(10, 12, 18, 0.94)';
-        ctx.strokeText(s.name, s.x, ly);
-        ctx.fillStyle = s.isDomainInterior ? '#f4dfaa' : '#ece5d5';
-        ctx.fillText(s.name, s.x, ly);
+        ctx.save();
+        ctx.fillStyle = isParchment ? 'rgba(240, 229, 198, 0.90)' : 'rgba(11, 14, 20, 0.86)';
+        ctx.strokeStyle = isSelected ? '#f7e1a0' : (pol.border || pol.color || '#8c7444');
+        ctx.lineWidth = (isSelected ? 1.6 : 1.0) / this.scale;
+        ctx.beginPath();
+        ctx.roundRect(rx, ry, boxW, boxH, 3 / this.scale);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = s.id === 'blackthorne_keep' ? '#e5c16c' : pol.color;
+        ctx.beginPath();
+        ctx.arc(rx + padX + pipR, ly, pipR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = isParchment ? '#241a10' : (s.isDomainInterior ? '#f4dfaa' : '#efe7d6');
+        ctx.fillText(s.name, rx + padX + pipR * 2.6, ly);
+        ctx.restore();
       }
     }
 
-    // 10. Pole-of-Inaccessibility Curved Serif Empire Typography (Tier 1 & 2, Strict Collision Culling)
+    // 10. Anchored Curved Serif Empire Typography (Tier 1 & 2, Strictly on Landmasses + AABB Repulsion)
     if (tier <= 2) {
+      const empireFill = isParchment
+        ? (tier === 1 ? 'rgba(42, 28, 16, 0.82)' : 'rgba(42, 28, 16, 0.52)')
+        : (tier === 1 ? 'rgba(246, 232, 198, 0.84)' : 'rgba(246, 232, 198, 0.52)');
+      const empireStroke = isParchment ? 'rgba(242, 232, 206, 0.85)' : 'rgba(10, 13, 19, 0.92)';
+
       for (const p of POLITIES) {
-        if (p.id === 'garamov_domain' && tier === 1) continue;
-        const pole = EMPIRE_LABEL_POLES[p.id] || { dx: 0, dy: -420, arc: 0.04 };
-        const size = Math.round(((p.id === 'garamov_domain' ? 12.5 : 16.0) * (isNarrow ? 0.54 : 1.0)) / this.scale);
+        const pole = EMPIRE_LABEL_TARGETS[p.id];
+        if (!pole) continue;
+        if (tier < (pole.minTier || 1)) continue;
+
+        const size = Math.round(((p.id === 'garamov_domain' || p.id === 'lumenhold' || p.id === 'marcher' ? 12.0 : 15.5) * (isNarrow ? 0.54 : 1.0)) / this.scale);
         const label = p.name.toUpperCase();
-        const boxW = label.length * size * 0.72;
-        const boxH = size * 1.55;
+        const boxW = label.length * size * 0.68;
+        const boxH = size * 1.45;
 
-        // Clamp safely inside world bounds so labels never clip at map edges
-        let lx = Math.max(boxW * 0.6 + 240, Math.min(WORLD_WIDTH - boxW * 0.6 - 240, p.center.x + pole.dx));
-        let ly = Math.max(boxH + 220, Math.min(WORLD_HEIGHT - boxH - 220, p.center.y + pole.dy));
+        let lx = Math.max(boxW * 0.54 + 260, Math.min(WORLD_WIDTH - boxW * 0.54 - 260, pole.x));
+        let ly = Math.max(boxH + 220, Math.min(WORLD_HEIGHT - boxH - 220, pole.y));
 
-        // Multi-pass AABB repulsion against capitals, settlements, and earlier Empire labels
-        for (let pass = 0; pass < 6; pass++) {
+        for (let pass = 0; pass < 5; pass++) {
           let collided = false;
           for (const b of placedLabelBoxes) {
-            const overlapsX = (lx - boxW * 0.56) < b.x2 && (lx + boxW * 0.56) > b.x1;
-            const overlapsY = (ly - boxH * 0.85) < b.y2 && (ly + boxH * 0.85) > b.y1;
+            const overlapsX = (lx - boxW * 0.52) < b.x2 && (lx + boxW * 0.52) > b.x1;
+            const overlapsY = (ly - boxH * 0.68) < b.y2 && (ly + boxH * 0.68) > b.y1;
             if (overlapsX && overlapsY) {
               collided = true;
-              const dir = pole.dy >= 0 ? 1 : -1;
-              ly += dir * (boxH * 1.25);
-              ly = Math.max(boxH + 200, Math.min(WORLD_HEIGHT - boxH - 200, ly));
+              ly += (ly > p.center.y ? 1 : -1) * (boxH * 1.15);
+              ly = Math.max(boxH + 220, Math.min(WORLD_HEIGHT - boxH - 220, ly));
             }
           }
           if (!collided) break;
@@ -777,42 +872,56 @@ export class WorldMapRenderer {
           kind: 'empire',
           id: p.id,
           text: label,
-          x1: lx - boxW * 0.52,
-          y1: ly - boxH * 0.75,
-          x2: lx + boxW * 0.52,
-          y2: ly + boxH * 0.75
+          x1: lx - boxW * 0.5,
+          y1: ly - boxH * 0.65,
+          x2: lx + boxW * 0.5,
+          y2: ly + boxH * 0.65
         });
 
-        const fill = tier === 1 ? 'rgba(244, 231, 198, 0.76)' : 'rgba(244, 231, 198, 0.46)';
-        this.drawCurvedEmpireLabel(ctx, label, lx, ly, size, pole.arc || 0.04, fill);
+        this.drawCurvedEmpireLabel(ctx, label, lx, ly, size, pole.arc || 0.04, empireFill, empireStroke);
       }
     }
 
-    // 11. Autonomous AI Parties (Heraldic Shields or NATO Military Counters)
+    // 11. Autonomous AI Parties (Blender 2.5D Banner/Courier Miniatures or NATO Counters)
+    const armySprite = this.terrainBaker.getArchSprite('army-banner');
+    const courierSprite = this.terrainBaker.getArchSprite('courier-rider');
     for (const party of this.sim.state.parties) {
       if (party.x < minWX - 200 || party.x > maxWX + 200 || party.y < minWY - 200 || party.y > maxWY + 200) continue;
       const pr = (party.archetype === 'army' ? 10 : 7) / this.scale;
-      ctx.fillStyle = party.color || '#d4b36e';
-      ctx.strokeStyle = '#0d1016';
-      ctx.lineWidth = 2 / this.scale;
-      ctx.beginPath();
-      if (this.useNatoCounters) {
-        ctx.rect(party.x - pr * 1.2, party.y - pr * 0.85, pr * 2.4, pr * 1.7);
+      const pSprite = !this.useNatoCounters
+        ? (party.archetype === 'courier' ? courierSprite : armySprite)
+        : null;
+
+      if (pSprite) {
+        const psz = (party.archetype === 'army' ? 28 : 20) / this.scale;
+        ctx.fillStyle = party.color || '#d4b36e';
+        ctx.beginPath();
+        ctx.ellipse(party.x, party.y + psz * 0.10, psz * 0.34, psz * 0.18, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.drawImage(pSprite, party.x - psz * 0.5, party.y - psz * 0.72, psz, psz);
       } else {
-        ctx.arc(party.x, party.y, pr, 0, Math.PI * 2);
+        ctx.fillStyle = party.color || '#d4b36e';
+        ctx.strokeStyle = '#0d1016';
+        ctx.lineWidth = 2 / this.scale;
+        ctx.beginPath();
+        if (this.useNatoCounters) {
+          ctx.rect(party.x - pr * 1.2, party.y - pr * 0.85, pr * 2.4, pr * 1.7);
+        } else {
+          ctx.arc(party.x, party.y, pr, 0, Math.PI * 2);
+        }
+        ctx.fill();
+        ctx.stroke();
       }
-      ctx.fill();
-      ctx.stroke();
 
       if (tier >= 2 || party.archetype === 'courier' || party.archetype === 'army') {
-        const fs = Math.round(10 / this.scale);
+        const fs = Math.round(9.5 / this.scale);
         ctx.font = `600 ${fs}px monospace`;
         ctx.textAlign = 'center';
-        ctx.fillStyle = 'rgba(13, 16, 22, 0.9)';
-        ctx.fillRect(party.x - 58 / this.scale, party.y + pr + 2 / this.scale, 116 / this.scale, 15 / this.scale);
+        ctx.fillStyle = 'rgba(13, 16, 22, 0.88)';
+        ctx.fillRect(party.x - 52 / this.scale, party.y + pr + 4 / this.scale, 104 / this.scale, 14 / this.scale);
         ctx.fillStyle = party.archetype === 'courier' ? '#f8dc94' : '#e6dfd0';
         const tag = party.archetype === 'courier' ? 'COURIER' : `${party.strength.toLocaleString()}`;
-        ctx.fillText(tag, party.x, party.y + pr + 13 / this.scale);
+        ctx.fillText(tag, party.x, party.y + pr + 14 / this.scale);
       }
     }
 
@@ -991,9 +1100,22 @@ export class WorldMapRenderer {
     mctx.fillStyle = '#0b1622';
     mctx.fillRect(0, 0, w, h);
 
-    const overview = this.terrainBaker.getOverviewSurface(this.lens, this.sim);
-    if (overview) {
-      mctx.drawImage(overview, 0, 0, w, h);
+    const pass = this.lens === 'parchment_atlas' ? 'relief-shade' : 'relief-color';
+    if (this.terrainBaker.hasReliefPlates(pass)) {
+      const tileW = w / 4;
+      const tileH = h / 2;
+      const grid = this.terrainBaker.reliefPlates[pass];
+      mctx.imageSmoothingEnabled = true;
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 4; c++) {
+          mctx.drawImage(grid[r][c], c * tileW, r * tileH, tileW + 0.5, tileH + 0.5);
+        }
+      }
+    } else {
+      const overview = this.terrainBaker.getOverviewSurface(this.lens, this.sim);
+      if (overview) {
+        mctx.drawImage(overview, 0, 0, w, h);
+      }
     }
 
     const sx = w / WORLD_WIDTH;

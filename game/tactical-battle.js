@@ -235,7 +235,7 @@ export class TacticalBattleEngine {
     bctx.fillStyle = bg;
     bctx.fillRect(0, 0, BATTLE_W, BATTLE_H);
 
-    // Subtle organic contour lines & turf texture washes (zero rectangular grid lines!)
+    // Layered organic topographic elevation contour lines & atmospheric grain (zero rectangular grid lines!)
     for (let i = 0; i < 65; i++) {
       const cx = ((i * 271) % BATTLE_W);
       const cy = ((i * 193) % BATTLE_H);
@@ -245,6 +245,11 @@ export class TacticalBattleEngine {
       bctx.beginPath();
       bctx.ellipse(cx, cy, rx, ry, (i % 7) * 0.4, 0, Math.PI * 2);
       bctx.fill();
+      if (i % 3 === 0) {
+        bctx.strokeStyle = 'rgba(218, 202, 164, 0.045)';
+        bctx.lineWidth = 1.1;
+        bctx.stroke();
+      }
     }
 
     if (type === 'blackfen_bridge') {
@@ -411,10 +416,22 @@ export class TacticalBattleEngine {
       }
     }
 
-    // Subtle engraved war-table brass frame border
-    bctx.strokeStyle = 'rgba(212, 179, 110, 0.35)';
+    // Dark prestige war-table perimeter vignette + double engraved brass frame border
+    const vig = bctx.createRadialGradient(
+      BATTLE_W * 0.5, BATTLE_H * 0.5, BATTLE_H * 0.36,
+      BATTLE_W * 0.5, BATTLE_H * 0.5, BATTLE_W * 0.62
+    );
+    vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    vig.addColorStop(1, 'rgba(6, 8, 12, 0.36)');
+    bctx.fillStyle = vig;
+    bctx.fillRect(0, 0, BATTLE_W, BATTLE_H);
+
+    bctx.strokeStyle = 'rgba(212, 179, 110, 0.42)';
     bctx.lineWidth = 4;
     bctx.strokeRect(6, 6, BATTLE_W - 12, BATTLE_H - 12);
+    bctx.strokeStyle = 'rgba(212, 179, 110, 0.16)';
+    bctx.lineWidth = 1.5;
+    bctx.strokeRect(14, 14, BATTLE_W - 28, BATTLE_H - 28);
   }
 
   spawnInitialForces() {

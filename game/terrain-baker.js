@@ -1,13 +1,13 @@
 /**
- * Stage B (v3.0): Pure-2D Cartographic Chunk Baker, NW-315° Analytical Hillshader,
- * Static Texture/Sprite Preloader & 24-Bit RGB Color-ID Hit-Test Buffer (game/terrain-baker.js)
+ * Stage B (v4.0): Pure-2D 4K Blender Relief Compositor, Architectural Miniature Preloader,
+ * CK3 Inner-Edge Political Overlay Baker & 24-Bit RGB Color-ID Hit-Test Buffer (game/terrain-baker.js)
  *
  * Strictly Zero-3D: Uses only CanvasRenderingContext2D / OffscreenCanvas.
- *   - Pre-bakes visible 512×512 world chunks into an LRU OffscreenCanvas cache (64 slots)
- *   - Computes analytical NW (315°) 2D hillshading from domain-warped elevation gradients
- *   - Composites baked assets/textures/parchment-grain.webp & 4-ring coastal bathymetry
- *   - Maintains a hidden 24-bit RGB Color-ID buffer for < 0.001 ms O(1) hover/click lookup
- *     across all 24,000 baronies.
+ *   - Preloads 8 offline-baked 4K Blender Cycles PBR terrain plates (4x2 of 1024x1024)
+ *     + 8 clay AO/shadow plates + 12 isometric 256x256 Blender architectural miniature PNGs
+ *   - Composites CK3/Total-War inner-edge political borders, sepia coastlines & Illuminated Parchment Atlas lens
+ *   - Maintains 24-bit RGB Color-ID buffer for < 0.001 ms O(1) hover/click lookup across 24,000 baronies
+ *   - Keeps analytical NW-315° hillshader intact for fast terrain queries & canon tests
  */
 
 import { POLITIES } from './canon-data.js';
@@ -23,6 +23,8 @@ import {
   encodeLocationIdToRGB,
   decodeRGBToLocationId
 } from './world-scale-manifest.js';
+
+export const RELIEF_PLATE_GRID = Object.freeze({ cols: 4, rows: 2 });
 
 export const BAKED_TEXTURE_PATHS = Object.freeze({
   parchment: './assets/textures/parchment-grain.webp',
@@ -48,18 +50,36 @@ export const BAKED_SPRITE_PATHS = Object.freeze({
   compassRose: './assets/sprites/compass-rose.svg'
 });
 
+export const ARCH_SPRITE_PATHS = Object.freeze({
+  'blackthorne-keep': './assets/sprites/architectural/blackthorne-keep.png',
+  'imperial-capital': './assets/sprites/architectural/imperial-capital.png',
+  'ancient-ruin': './assets/sprites/architectural/ancient-ruin.png',
+  'fortress-crossing': './assets/sprites/architectural/fortress-crossing.png',
+  'walled-city': './assets/sprites/architectural/walled-city.png',
+  'stone-bridge': './assets/sprites/architectural/stone-bridge.png',
+  'harbor-port': './assets/sprites/architectural/harbor-port.png',
+  'steppe-ordu': './assets/sprites/architectural/steppe-ordu.png',
+  'watchtower': './assets/sprites/architectural/watchtower.png',
+  'boundary-pillar': './assets/sprites/architectural/boundary-pillar.png',
+  'army-banner': './assets/sprites/architectural/army-banner.png',
+  'courier-rider': './assets/sprites/architectural/courier-rider.png'
+});
+
+// Aligned 1:1 with POLITIES indices [0..12] in game/canon-data.js
 const POLITY_RGB = [
-  [138, 114, 62],  // 0 garamov_domain (burnished gold-bronze)
-  [66, 92, 114],   // 1 garam (northern slate blue)
-  [124, 58, 58],   // 2 valedorn (crimson lion)
-  [116, 66, 48],   // 3 ashen (volcanic ochre-red)
-  [126, 102, 58],  // 4 steppe (sun-bronze)
-  [68, 96, 84],    // 5 avarran (highland pine-slate)
-  [56, 98, 106],   // 6 ordel (river emerald-teal)
-  [52, 76, 102],   // 7 skeld (maritime iron-blue)
-  [58, 92, 64],    // 8 thornwald (deep forest green)
-  [98, 88, 70],    // 9 veyrmark (alder parchment-taupe)
-  [74, 58, 88]     // 10 hollow_crown (obsidian violet)
+  [208, 168, 88],  // 0 garamov_domain (burnished gold)
+  [84, 126, 156],  // 1 garam (northern steel-blue)
+  [172, 68, 72],   // 2 valedorn (royal crimson)
+  [168, 92, 58],   // 3 ashen (volcanic ochre-red)
+  [184, 140, 68],  // 4 steppe (sun-bronze)
+  [86, 118, 158],  // 5 avarran (highland cobalt)
+  [66, 134, 128],  // 6 ordel (river emerald-teal)
+  [62, 112, 132],  // 7 skeld (maritime slate)
+  [76, 122, 72],   // 8 thornwald (deep sylvan green)
+  [124, 88, 168],  // 9 veyrmark (alder plum-violet)
+  [204, 148, 44],  // 10 lumenhold (sacred lantern amber)
+  [96, 136, 66],   // 11 marcher (olive march-green)
+  [136, 64, 98]    // 12 hollow_crown (obsidian magenta-ash)
 ];
 
 const TERRAIN_RGB = [
@@ -95,15 +115,13 @@ function create2DSurface(width, height) {
 export function computeAnalyticalHillshade(wx, wy, delta = 42) {
   const e0 = sampleWorldElevation(wx, wy);
   if (e0 < 0) {
-    // 4-ring bathymetric depth bands
-    if (e0 > -0.06) return 0.85; // Ring 1: Coastal shoal
-    if (e0 > -0.16) return 0.68; // Ring 2: Continental shelf
-    if (e0 > -0.32) return 0.52; // Ring 3: Deep basin
-    return 0.38;                 // Ring 4: Abyssal sea
+    if (e0 > -0.06) return 0.85;
+    if (e0 > -0.16) return 0.68;
+    if (e0 > -0.32) return 0.52;
+    return 0.38;
   }
   const ex = sampleWorldElevation(wx + delta, wy) - sampleWorldElevation(wx - delta, wy);
   const ey = sampleWorldElevation(wx, wy + delta) - sampleWorldElevation(wx, wy - delta);
-  // NW 315° light vector: (-0.7071, -0.7071)
   const slopeLit = (-ex * 0.7071 - ey * 0.7071) * 3.8;
   return Math.max(0.08, Math.min(1.0, 0.72 + slopeLit));
 }
@@ -112,24 +130,30 @@ export class TerrainChunkBaker {
   constructor(worldManifest, options = {}) {
     this.world = worldManifest;
     this.maxCachedChunks = options.maxCachedChunks || 64;
-    this.chunkRenderSize = options.chunkRenderSize || 128; // 128×128 baked pixels per 512×512 world chunk
-    this.chunkCache = new Map(); // LRU Map: key -> OffscreenCanvas/HTMLCanvasElement
+    this.chunkRenderSize = options.chunkRenderSize || 128;
+    this.chunkCache = new Map();
 
     this.textures = {};
     this.sprites = {};
+    this.archSprites = {};
+    this.reliefPlates = { 'relief-color': [], 'relief-shade': [] };
     this.assetsLoaded = false;
 
-    // 1024 × 512 24-bit RGB Color-ID hit-test buffer (< 0.001 ms O(1) lookup)
+    // 1024 x 512 24-bit RGB Color-ID hit-test buffer (< 0.001 ms O(1) lookup)
     this.idMapW = 1024;
     this.idMapH = 512;
     this.idBuffer = new Uint32Array(this.idMapW * this.idMapH);
+    this.elevMask = new Uint8Array(this.idMapW * this.idMapH); // 1 = land, 0 = sea
     this.bakeColorIdBuffer();
 
-    // Global 1024 × 512 overview relief surface for Tier 1–2 instant rendering
+    // Global 1024 x 512 fallback overview relief surface + dedicated CK3 inner-edge political/lens overlay
     this.overviewW = 1024;
     this.overviewH = 512;
     this.overviewCanvas = create2DSurface(this.overviewW, this.overviewH);
     this.overviewKey = '';
+
+    this.polityOverlayCanvas = create2DSurface(this.idMapW, this.idMapH);
+    this.polityOverlayKey = '';
 
     this.preloadStaticAssets();
   }
@@ -162,6 +186,31 @@ export class TerrainChunkBaker {
       img.src = url;
       this.sprites[key] = img;
     }
+
+    for (const [key, url] of Object.entries(ARCH_SPRITE_PATHS)) {
+      pending++;
+      const img = new Image();
+      img.onload = onDone;
+      img.onerror = onDone;
+      img.src = url;
+      this.archSprites[key] = img;
+    }
+
+    for (const pass of ['relief-color', 'relief-shade']) {
+      this.reliefPlates[pass] = [];
+      for (let r = 0; r < RELIEF_PLATE_GRID.rows; r++) {
+        const rowArr = [];
+        for (let c = 0; c < RELIEF_PLATE_GRID.cols; c++) {
+          pending++;
+          const img = new Image();
+          img.onload = onDone;
+          img.onerror = onDone;
+          img.src = `./assets/map-plates/${pass}-r${r}-c${c}.webp`;
+          rowArr.push(img);
+        }
+        this.reliefPlates[pass].push(rowArr);
+      }
+    }
   }
 
   getSprite(key) {
@@ -170,17 +219,58 @@ export class TerrainChunkBaker {
     return null;
   }
 
-  invalidateChunks() {
-    this.chunkCache.clear();
-    this.overviewKey = '';
+  getArchSprite(key) {
+    const img = this.archSprites[key];
+    if (img && img.complete && img.naturalWidth > 0) return img;
+    return null;
+  }
+
+  hasReliefPlates(pass = 'relief-color') {
+    const grid = this.reliefPlates[pass];
+    if (!grid || !grid.length) return false;
+    for (let r = 0; r < RELIEF_PLATE_GRID.rows; r++) {
+      for (let c = 0; c < RELIEF_PLATE_GRID.cols; c++) {
+        const img = grid[r]?.[c];
+        if (!img || !img.complete || img.naturalWidth <= 0) return false;
+      }
+    }
+    return true;
   }
 
   /**
-   * Populate the 24-bit RGB Color-ID buffer across all 24,000 baronies.
-   * Uses a 3×3 grid-accelerated Voronoi tessellation over the 200×120 barony lattice
-   * so 100% of pixels map to their exact nearest barony ID with zero gaps or blocky squares,
-   * while canonical anchor settlements claim their immediate citadel radius.
+   * Draw visible 4K (4096x2048) Blender relief WebP plates directly in world space.
+   * Returns true if plates are ready and drawn, false while fallback overview should render.
    */
+  drawReliefPlates(ctx, pass = 'relief-color', minWX = 0, minWY = 0, maxWX = WORLD_WIDTH, maxWY = WORLD_HEIGHT) {
+    if (!this.hasReliefPlates(pass)) return false;
+    const grid = this.reliefPlates[pass];
+    const tileW = WORLD_WIDTH / RELIEF_PLATE_GRID.cols;
+    const tileH = WORLD_HEIGHT / RELIEF_PLATE_GRID.rows;
+
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    for (let r = 0; r < RELIEF_PLATE_GRID.rows; r++) {
+      const y0 = r * tileH;
+      if (y0 + tileH < minWY || y0 > maxWY) continue;
+      for (let c = 0; c < RELIEF_PLATE_GRID.cols; c++) {
+        const x0 = c * tileW;
+        if (x0 + tileW < minWX || x0 > maxWX) continue;
+        const img = grid[r][c];
+        // Slight 2-world-unit overlap on interior seams avoids sub-pixel alpha hairline gaps
+        ctx.drawImage(img, x0 - 1, y0 - 1, tileW + 2, tileH + 2);
+      }
+    }
+    ctx.restore();
+    return true;
+  }
+
+  invalidateChunks() {
+    this.chunkCache.clear();
+    this.overviewKey = '';
+    this.polityOverlayKey = '';
+  }
+
   bakeColorIdBuffer() {
     const cols = 200;
     const rows = 120;
@@ -217,11 +307,12 @@ export class TerrainChunkBaker {
           }
         }
 
-        this.idBuffer[rowOff + px] = encodeLocationIdToRGB(bestId).int24;
+        const idx = rowOff + px;
+        this.idBuffer[idx] = encodeLocationIdToRGB(bestId).int24;
+        this.elevMask[idx] = sampleWorldElevation(wx, wy) >= 0 ? 1 : 0;
       }
     }
 
-    // Stamp canonical settlement anchor IDs within a 2-pixel citadel radius so clicking an anchor always hits its exact ID
     const sx = this.idMapW / WORLD_WIDTH;
     const sy = this.idMapH / WORLD_HEIGHT;
     for (const [anchorLocId] of settlementByLocId.entries()) {
@@ -240,9 +331,6 @@ export class TerrainChunkBaker {
     }
   }
 
-  /**
-   * O(1) < 0.001 ms barony lookup from world coordinates via the 24-bit RGB Color-ID buffer.
-   */
   lookupLocationIdAtWorld(worldX, worldY) {
     const px = Math.max(0, Math.min(this.idMapW - 1, Math.floor((worldX / WORLD_WIDTH) * this.idMapW)));
     const py = Math.max(0, Math.min(this.idMapH - 1, Math.floor((worldY / WORLD_HEIGHT) * this.idMapH)));
@@ -265,37 +353,175 @@ export class TerrainChunkBaker {
     }
     if (lens === 'frontier_writs') {
       const permits = sim.state.politics.domainPermits;
-      if (pIdx === 0) return [158, 128, 64];
-      return permits.includes(pol.id) ? [64, 118, 86] : [48, 54, 66];
+      if (pIdx === 0) return [208, 168, 88];
+      return permits.includes(pol.id) ? [68, 152, 102] : [48, 54, 66];
     }
     if (lens === 'supply') {
       const sup = locSupply[locId];
-      return sup > 120 ? [62, 118, 84] : sup > 60 ? [132, 108, 58] : [124, 58, 58];
+      return sup > 120 ? [62, 148, 96] : sup > 60 ? [168, 134, 64] : [162, 62, 62];
     }
     if (lens === 'pops_unrest') {
       const u = locUnrest[locId];
-      return u > 30 ? [134, 58, 58] : u > 15 ? [136, 104, 56] : [58, 106, 88];
+      return u > 30 ? [174, 58, 58] : u > 15 ? [172, 126, 56] : [58, 128, 96];
     }
     if (lens === 'electors') {
-      return (pIdx === 2 || pIdx === 9 || pIdx === 0) ? [142, 116, 62] : [52, 58, 70];
+      return (pIdx === 2 || pIdx === 9 || pIdx === 0 || pIdx === 10 || pIdx === 11) ? [196, 152, 68] : [46, 54, 68];
     }
     if (lens === 'weather') {
       const w = locWeather[locId];
-      return w >= 2 ? [138, 168, 188] : w === 1 ? [76, 98, 116] : [82, 96, 76];
+      return w >= 2 ? [156, 198, 224] : w === 1 ? [76, 114, 146] : [82, 112, 76];
     }
     if (lens === 'trade') {
-      return (pIdx === 2 || pIdx === 6 || pIdx === 0) ? [136, 112, 64] : [54, 62, 74];
+      return (pIdx === 2 || pIdx === 6 || pIdx === 0 || pIdx === 7) ? [188, 146, 68] : [48, 58, 72];
     }
     if (lens === 'fog_of_war') {
       const pp = sim.state.logistics.playerParty;
       const d = Math.hypot(locX[locId] - pp.x, locY[locId] - pp.y);
-      return (pIdx === 0 || d < 1650) ? (POLITY_RGB[pIdx] || [90, 86, 74]) : [26, 30, 38];
+      return (pIdx === 0 || d < 1650) ? (POLITY_RGB[pIdx] || [90, 86, 74]) : [16, 20, 28];
     }
     return POLITY_RGB[pIdx] || [90, 86, 74];
   }
 
   /**
-   * Bake or retrieve the global 1024×512 NW-hillshaded cartographic overview surface.
+   * High-craft CK3 / Total War transparent Political/Data Border Overlay (1024x512).
+   * Keeps the 4K Blender mountains and forests sharp underneath while etching crisp
+   * outer hairline borders, saturated inner border bands, and sepia coastline contours.
+   */
+  getPoliticalOverlaySurface(lens, sim) {
+    if (!this.polityOverlayCanvas) return null;
+    const permitsKey = lens === 'frontier_writs' ? sim.state.politics.domainPermits.join(',') : '';
+    const pp = sim.state.logistics.playerParty;
+    const fogKey = lens === 'fog_of_war' ? `${Math.round(pp.x / 256)}:${Math.round(pp.y / 256)}` : '';
+    const key = `${lens}|${permitsKey}|${fogKey}`;
+    if (this.polityOverlayKey === key) return this.polityOverlayCanvas;
+    this.polityOverlayKey = key;
+
+    const w = this.idMapW;
+    const h = this.idMapH;
+    const ctx = this.polityOverlayCanvas.getContext('2d');
+    const imgData = ctx.createImageData(w, h);
+    const data = imgData.data;
+    const { locPolity } = this.world;
+
+    const isParchment = lens === 'parchment_atlas';
+    const isTerrain = lens === 'terrain';
+    const isPolitical = lens === 'political';
+
+    const locIdAt = (px, py) => {
+      const code = this.idBuffer[py * w + px];
+      return code > 0 ? code - 1 : -1;
+    };
+
+    for (let py = 0; py < h; py++) {
+      const rowOff = py * w;
+      for (let px = 0; px < w; px++) {
+        const idx = rowOff + px;
+        const pOff = idx * 4;
+        const isLand = this.elevMask[idx] === 1;
+
+        if (!isLand) {
+          if (isParchment) {
+            // Subtle warm sepia chart wash + wave stipple over sea in Parchment Atlas lens
+            const wave = ((py % 5 === 0) && ((px + py) % 9 < 4)) ? -14 : 0;
+            data[pOff] = 198 + wave;
+            data[pOff + 1] = 188 + wave;
+            data[pOff + 2] = 158 + wave;
+            data[pOff + 3] = 148;
+          } else {
+            data[pOff + 3] = 0;
+          }
+          continue;
+        }
+
+        const locId = locIdAt(px, py);
+        const pol0 = locId >= 0 ? locPolity[locId] : 0;
+
+        // Check coastline edge (adjacent sea pixel)
+        let isCoastEdge = false;
+        let distBorder = 99;
+        for (let r = 1; r <= 2; r++) {
+          const checkPts = [
+            [Math.max(0, px - r), py],
+            [Math.min(w - 1, px + r), py],
+            [px, Math.max(0, py - r)],
+            [px, Math.min(h - 1, py + r)]
+          ];
+          for (let k = 0; k < 4; k++) {
+            const nx = checkPts[k][0];
+            const ny = checkPts[k][1];
+            const nIdx = ny * w + nx;
+            if (this.elevMask[nIdx] === 0) {
+              if (r === 1) isCoastEdge = true;
+            } else {
+              const nId = locIdAt(nx, ny);
+              const nPol = nId >= 0 ? locPolity[nId] : pol0;
+              if (nPol !== pol0 && r < distBorder) {
+                distBorder = r;
+              }
+            }
+          }
+        }
+
+        if (isCoastEdge) {
+          if (isParchment) {
+            data[pOff] = 44; data[pOff + 1] = 32; data[pOff + 2] = 20; data[pOff + 3] = 230;
+          } else {
+            data[pOff] = 14; data[pOff + 1] = 18; data[pOff + 2] = 24; data[pOff + 3] = 205;
+          }
+          continue;
+        }
+
+        if (isParchment) {
+          const baseRGB = POLITY_RGB[pol0] || [140, 120, 88];
+          if (distBorder === 1) {
+            data[pOff] = 52; data[pOff + 1] = 34; data[pOff + 2] = 22; data[pOff + 3] = 215;
+          } else if (distBorder === 2) {
+            data[pOff] = baseRGB[0]; data[pOff + 1] = baseRGB[1]; data[pOff + 2] = baseRGB[2]; data[pOff + 3] = 148;
+          } else {
+            data[pOff] = Math.round(218 * 0.78 + baseRGB[0] * 0.22);
+            data[pOff + 1] = Math.round(198 * 0.78 + baseRGB[1] * 0.22);
+            data[pOff + 2] = Math.round(156 * 0.78 + baseRGB[2] * 0.22);
+            data[pOff + 3] = 118;
+          }
+          continue;
+        }
+
+        if (isTerrain) {
+          if (distBorder === 1) {
+            data[pOff] = 28; data[pOff + 1] = 24; data[pOff + 2] = 18; data[pOff + 3] = 90;
+          } else {
+            data[pOff + 3] = 0;
+          }
+          continue;
+        }
+
+        const rgb = this.resolveLocationRGB(locId, lens, sim);
+        if (distBorder === 1) {
+          // Crisp charcoal outer realm boundary hairline
+          data[pOff] = 12; data[pOff + 1] = 14; data[pOff + 2] = 18; data[pOff + 3] = 218;
+        } else if (distBorder === 2) {
+          // Saturated CK3 inner-edge realm border band
+          data[pOff] = Math.min(255, Math.round(rgb[0] * 1.22));
+          data[pOff + 1] = Math.min(255, Math.round(rgb[1] * 1.22));
+          data[pOff + 2] = Math.min(255, Math.round(rgb[2] * 1.22));
+          data[pOff + 3] = 175;
+        } else {
+          // Delicate translucent interior tint so 4K Blender mountains & valleys shine sharply underneath
+          const interiorAlpha = isPolitical ? 34 : lens === 'locations_24k' ? 42 : lens === 'fog_of_war' && rgb[0] < 30 ? 205 : 112;
+          data[pOff] = rgb[0];
+          data[pOff + 1] = rgb[1];
+          data[pOff + 2] = rgb[2];
+          data[pOff + 3] = interiorAlpha;
+        }
+      }
+    }
+
+    ctx.putImageData(imgData, 0, 0);
+    return this.polityOverlayCanvas;
+  }
+
+  /**
+   * Fallback 1024x512 NW-hillshaded overview surface while 4K plates download or in headless tests.
    */
   getOverviewSurface(lens, sim) {
     if (!this.overviewCanvas) return null;
@@ -319,36 +545,28 @@ export class TerrainChunkBaker {
         const pOff = (rowOff + px) * 4;
 
         if (elev < 0) {
-          // 4-Ring Coastal Bathymetry + Maritime Engraving
           let r = 14, g = 27, b = 38;
           if (elev > -0.05) {
-            r = 34; g = 68; b = 82; // Ring 1: Coastal Shallows
+            r = 34; g = 68; b = 82;
           } else if (elev > -0.14) {
-            r = 25; g = 52; b = 66; // Ring 2: Continental Shelf
+            r = 25; g = 52; b = 66;
           } else if (elev > -0.28) {
-            r = 19; g = 39; b = 52; // Ring 3: Outer Shelf
+            r = 19; g = 39; b = 52;
           }
-          // Subtle horizontal engraved wave hatching
           if ((py % 4 === 0) && ((px + py) % 7 < 3)) {
             r += 5; g += 8; b += 10;
           }
-          data[pOff] = r;
-          data[pOff + 1] = g;
-          data[pOff + 2] = b;
-          data[pOff + 3] = 255;
+          data[pOff] = r; data[pOff + 1] = g; data[pOff + 2] = b; data[pOff + 3] = 255;
         } else {
-          // Land: analytical NW-315° hillshade + illuminated vellum parchment blend
           const locId = this.lookupLocationIdAtWorld(wx, wy);
-          const baseRGB = this.resolveLocationRGB(locId, lens, sim);
+          const baseRGB = this.resolveLocationRGB(locId, lens === 'parchment_atlas' ? 'political' : lens, sim);
           const shade = computeAnalyticalHillshade(wx, wy, 32);
           const moisture = sampleWorldMoisture(wx, wy);
 
-          // Blend warm antique vellum parchment (#d8c7a4) into terrain/polity tint
           let r = (baseRGB[0] * 0.72 + 216 * 0.28) * shade;
           let g = (baseRGB[1] * 0.72 + 198 * 0.28) * shade;
           let b = (baseRGB[2] * 0.72 + 164 * 0.28) * shade;
 
-          // Subtle province border engraving where neighboring pixel belongs to a different polity
           if (px > 0 && py > 0) {
             const leftLoc = this.lookupLocationIdAtWorld(wx - 16, wy);
             const topLoc = this.lookupLocationIdAtWorld(wx, wy - 16);
@@ -361,20 +579,15 @@ export class TerrainChunkBaker {
             }
           }
 
-          // High-altitude snow crown above elev > 0.62 (Night's Crown & Garam Peaks)
           if (elev > 0.62) {
             const snowT = Math.min(0.78, (elev - 0.62) * 1.95);
             r = r * (1 - snowT) + 238 * snowT;
             g = g * (1 - snowT) + 242 * snowT;
             b = b * (1 - snowT) + 248 * snowT;
           } else if (moisture > 0.64 && elev < 0.35) {
-            // Deep Thornwald / Blackfen lush canopy darkening
-            r *= 0.88;
-            g *= 0.95;
-            b *= 0.86;
+            r *= 0.88; g *= 0.95; b *= 0.86;
           }
 
-          // Coastal gold-sepia rim highlight along shoreline
           if (elev < 0.032) {
             r = r * 0.55 + 212 * 0.45;
             g = g * 0.55 + 179 * 0.45;
@@ -390,41 +603,19 @@ export class TerrainChunkBaker {
     }
 
     ctx.putImageData(imgData, 0, 0);
-
-    // Composite baked parchment-grain.webp texture at soft overlay opacity if loaded
-    const parchImg = this.textures.parchment;
-    if (parchImg && parchImg.complete && parchImg.naturalWidth > 0) {
-      ctx.save();
-      ctx.globalAlpha = 0.14;
-      ctx.globalCompositeOperation = 'overlay';
-      for (let y = 0; y < this.overviewH; y += 256) {
-        for (let x = 0; x < this.overviewW; x += 256) {
-          ctx.drawImage(parchImg, x, y, 256, 256);
-        }
-      }
-      ctx.restore();
-    }
-
     return this.overviewCanvas;
   }
 
-  /**
-   * LRU 512×512 Chunk Baker for Tier 3 & Tier 4 high-zoom cartographic detail.
-   * Renders a transparent high-resolution cadastral & contour overlay so adjacent chunks
-   * have zero visible seams over the continuous NW-hillshaded vellum base.
-   */
   getOrBakeChunk(cx, cy, lens, sim) {
     if (cx < 0 || cx >= CHUNKS_X || cy < 0 || cy >= CHUNKS_Y) return null;
     const key = `${cx}:${cy}:${lens}`;
     if (this.chunkCache.has(key)) {
       const hit = this.chunkCache.get(key);
-      // Refresh LRU order
       this.chunkCache.delete(key);
       this.chunkCache.set(key, hit);
       return hit;
     }
 
-    // Evict oldest chunk if over LRU capacity
     if (this.chunkCache.size >= this.maxCachedChunks) {
       const oldestKey = this.chunkCache.keys().next().value;
       this.chunkCache.delete(oldestKey);
@@ -442,9 +633,9 @@ export class TerrainChunkBaker {
     const worldX0 = cx * CHUNK_SIZE;
     const worldY0 = cy * CHUNK_SIZE;
 
-    // Fine engraved cadastral barony parcel rings & central survey ticks
-    ctx.strokeStyle = 'rgba(238, 222, 186, 0.14)';
-    ctx.fillStyle = 'rgba(244, 228, 192, 0.24)';
+    const isParchment = lens === 'parchment_atlas';
+    ctx.strokeStyle = isParchment ? 'rgba(64, 46, 26, 0.20)' : 'rgba(238, 222, 186, 0.14)';
+    ctx.fillStyle = isParchment ? 'rgba(64, 46, 26, 0.30)' : 'rgba(244, 228, 192, 0.24)';
     ctx.lineWidth = 0.85;
     for (let i = 0; i < bucket.length; i++) {
       const id = bucket[i];
@@ -452,10 +643,10 @@ export class TerrainChunkBaker {
       const lx = (this.world.locX[id] - worldX0) * scale;
       const ly = (this.world.locY[id] - worldY0) * scale;
       ctx.beginPath();
-      ctx.arc(lx, ly, 5.2, 0, Math.PI * 2);
+      ctx.arc(lx, ly, 4.6, 0, Math.PI * 2);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(lx, ly, 1.1, 0, Math.PI * 2);
+      ctx.arc(lx, ly, 1.0, 0, Math.PI * 2);
       ctx.fill();
     }
 

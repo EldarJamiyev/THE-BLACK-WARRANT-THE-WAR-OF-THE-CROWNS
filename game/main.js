@@ -1100,14 +1100,13 @@ class BlackWarrantApp {
       if (e.key === 'F5') { e.preventDefault(); this.quickSave(); return; }
 
       const k = e.key.toLowerCase();
-      // Map lenses Q W E R T Y
-      const lensMap = { q: 'political', w: 'locations_24k', e: 'frontier_writs', r: 'trade', t: 'supply', y: 'pops_unrest' };
+      // Map lenses Q W E R T Y P
+      const lensMap = { q: 'political', w: 'locations_24k', e: 'frontier_writs', r: 'trade', t: 'supply', y: 'pops_unrest', p: 'parchment_atlas' };
       if (lensMap[k]) { this.setLens(lensMap[k]); return; }
 
       // Bannerlord RPG Hotkeys
       if (k === 'c') this.openDrawer('character');
       else if (k === 'i') this.openDrawer('inventory');
-      else if (k === 'p') this.openDrawer('military');
       else if (k === 'j') this.openDrawer('chronicle');
       else if (k === 'n') this.openDrawer('encyclopedia');
       else if (k === 'l') this.openDrawer('diplomacy');

@@ -21,7 +21,7 @@ Classify every user request into the narrowest track(s) and read ONLY those `SKI
 | **HUD / Archive UI / Menus / Styling** | `game-ui-ux`, `frontend-design`, `design-taste-frontend` | `game/ui-hud.js`, `game/game.css`, `black_warrant_fandom_ultimate.html`, `chronicle-tools.*` |
 | **NPC AI / Pathfinding / Simulation / Economy / RPG** | `game-ai`, `ai-behavior-trees-utility-ai`, `rpg`, `save-systems` | `game/ai-director.js`, `game/npc-brain.js`, `game/province-graph.js`, `game/economy.js`, `game/logistics.js`, `game/skill-matrix.js`, `game/storage.js` |
 | **Dialogue / Canon / Lore / Story Cards / Dynasty** | `canon-guardian`, `dialogue-systems` | `game/roleplay-engine.js`, `game/gemini-bridge.js`, `game/story-card-bridge.js`, `game/canon-data.js`, `game/dynasty-romance.js` |
-| **2D Assets / Sprites / Textures / Audio / Voices** | `asset-audio-pipeline`, `create-game-assets`, `audio-design` | `scripts/bake-2d-assets.mjs`, `scripts/bake-audio.mjs`, `game/audio.js`, `assets/` |
+| **2D Assets / Sprites / Textures / Audio / Voices** | `asset-audio-pipeline`, `blender-studio`, `create-game-assets`, `audio-design` | `scripts/bake-2d-assets.mjs`, `scripts/blender-bake-world.py`, `scripts/bake-audio.mjs`, `game/audio.js`, `assets/` |
 | **Browser QA / Playwright / Console Check** | `webapp-testing`, `verification-before-completion` | `game.html`, `index.html`, `server.mjs` |
 | **Tests / Bugs / Refactors** | `test-driven-development`, `systematic-debugging`, `code-simplification` | `tests/game-simulation.test.mjs`, `scripts/lint-game.mjs` |
 
