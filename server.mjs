@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -668,9 +669,70 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
+function openBrowserUrl(targetUrl) {
+  try {
+    if (process.platform === 'win32') {
+      spawn('cmd.exe', ['/c', 'start', '', targetUrl], { detached: true, stdio: 'ignore' }).unref();
+    } else if (process.platform === 'darwin') {
+      spawn('open', [targetUrl], { detached: true, stdio: 'ignore' }).unref();
+    } else {
+      spawn('xdg-open', [targetUrl], { detached: true, stdio: 'ignore' }).unref();
+    }
+  } catch {
+    // Non-fatal if headless/CI
+  }
+}
+
+async function isOurServerRunning(port) {
+  try {
+    const res = await fetch(`http://127.0.0.1:${port}/api/cognitive-status`, { signal: AbortSignal.timeout(1200) });
+    if (!res.ok) return false;
+    const data = await res.json();
+    return Boolean(data?.proxyReady);
+  } catch {
+    return false;
+  }
+}
+
+function startCliServer(initialPort = PORT) {
+  const shouldOpen = (process.argv.includes('--open') || process.env.OPEN_BROWSER === '1') && process.env.NO_OPEN !== '1';
+  let currentPort = initialPort;
+
+  const tryListen = (port) => {
+    const onError = async (err) => {
+      if (err && err.code === 'EADDRINUSE') {
+        if (await isOurServerRunning(port)) {
+          const url = `http://localhost:${port}/game.html`;
+          console.log(`The Black Warrant 2D server is already running on ${url}`);
+          if (shouldOpen) openBrowserUrl(url);
+          process.exit(0);
+          return;
+        }
+        if (port < initialPort + 20) {
+          console.log(`Port ${port} is busy, trying port ${port + 1}...`);
+          currentPort = port + 1;
+          tryListen(currentPort);
+          return;
+        }
+      }
+      console.error(`Failed to start server on port ${port}:`, err?.message || err);
+      process.exit(1);
+    };
+
+    server.once('error', onError);
+    server.listen(port, '0.0.0.0', () => {
+      server.off('error', onError);
+      const url = `http://localhost:${port}/game.html`;
+      console.log(`The Black Warrant 2D server listening on http://localhost:${port}`);
+      console.log(`Open in browser: ${url}`);
+      if (shouldOpen) openBrowserUrl(url);
+    });
+  };
+
+  tryListen(currentPort);
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  server.listen(PORT, '0.0.0.0', () => {
-    console.log(`The Black Warrant 2D server listening on http://localhost:${PORT}`);
-  });
+  startCliServer(PORT);
 }
 export { server, loadLocalEnv };
