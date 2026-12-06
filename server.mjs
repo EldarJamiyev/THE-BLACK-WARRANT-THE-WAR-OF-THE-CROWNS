@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { resolveCharacterVoiceCast } from './game/npc-dossiers.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
@@ -746,49 +747,13 @@ const TTS_LRU_CACHE = new Map();
 const TTS_CACHE_MAX = 40;
 
 export const GEMINI_TTS_MODELS = [
-  'gemini-3.8-flash-lite-tts',
   'gemini-2.5-flash-preview-tts',
+  'gemini-3.8-flash-lite-tts',
   'gemini-3.8-flash-tts'
 ];
 
-const GEMINI_FEMALE_VOICES = ['Kore', 'Aoede', 'Leda', 'Zephyr', 'Sulafat', 'Despina'];
-const GEMINI_MALE_VOICES = ['Fenrir', 'Orus', 'Algenib', 'Rasalgethi', 'Puck', 'Iapetus'];
-const GROQ_FEMALE_VOICES = ['autumn', 'diana', 'hannah'];
-const GROQ_MALE_VOICES = ['troy', 'austin', 'daniel'];
-const OPENAI_FEMALE_VOICES = ['nova', 'shimmer', 'alloy'];
-const OPENAI_MALE_VOICES = ['onyx', 'echo', 'fable'];
-
-function hashVoiceSeed(str = '') {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
-  return h >>> 0;
-}
-
-export function resolveTtsVoiceForCharacter({ characterId = 'narrator', voiceRole = 'character', gender = '', pitchHz = 130 } = {}) {
-  if (voiceRole === 'narrator' || characterId === 'narrator') {
-    return {
-      isFemale: false,
-      gemini: 'Charon',
-      groq: 'daniel',
-      openai: 'fable',
-      elevenlabs: '21m00Tcm4TlvDq8ikWAM'
-    };
-  }
-  const lowId = String(characterId || '').toLowerCase();
-  const inferredFemale = gender
-    ? /^f/i.test(gender)
-    : (Number(pitchHz) >= 185 || /\b(aliya|isolde|serella|elsbeth|maerwynn|veyra|elenora|ysabet|lyra|irene|lyria|morgana|helena|mirabel|selene|vivienne)\b/i.test(lowId));
-  const seed = hashVoiceSeed(lowId);
-  const gPool = inferredFemale ? GEMINI_FEMALE_VOICES : GEMINI_MALE_VOICES;
-  const qPool = inferredFemale ? GROQ_FEMALE_VOICES : GROQ_MALE_VOICES;
-  const oPool = inferredFemale ? OPENAI_FEMALE_VOICES : OPENAI_MALE_VOICES;
-  return {
-    isFemale: inferredFemale,
-    gemini: gPool[seed % gPool.length],
-    groq: qPool[seed % qPool.length],
-    openai: oPool[seed % oPool.length],
-    elevenlabs: inferredFemale ? 'EXAVITQu4vr4xnSDxMaL' : 'VR6AewLTigWG4xSOukaG'
-  };
+export function resolveTtsVoiceForCharacter(opts = {}) {
+  return resolveCharacterVoiceCast(opts);
 }
 
 function ensurePlayableWavBuffer(buf, mimeType = '') {
@@ -851,9 +816,10 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
     characterId: params.characterId,
     voiceRole: params.voiceRole,
     gender: params.gender,
-    pitchHz: params.pitchHz
+    pitchHz: params.pitchHz,
+    voiceStyle: params.voiceStyle
   });
-  const cacheKey = `${providerPref}|${voiceCast.gemini}|${voiceCast.groq}|${cleanText}`;
+  const cacheKey = `${providerPref}|${voiceCast.gender}|${voiceCast.gemini}|${voiceCast.groq}|${cleanText}`;
   if (TTS_LRU_CACHE.has(cacheKey)) {
     const cached = TTS_LRU_CACHE.get(cacheKey);
     TTS_LRU_CACHE.delete(cacheKey);
@@ -862,6 +828,9 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
   }
 
   const errors = [];
+  const safeStyle = String(voiceCast.voiceStyle || (voiceCast.isFemale ? 'warm poised adult woman' : 'commanding adult man'))
+    .replace(/[:\r\n]+/g, ';')
+    .slice(0, 120);
 
   // 1. Custom OpenAI-Compatible TTS endpoint (if explicitly configured in .env or Settings)
   const customTtsUrl = cfg.baseUrl || env.TTS_BASE_URL || '';
@@ -898,48 +867,23 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
     }
   }
 
-  // 2. Tier 1 Best Speed + Expressiveness: Groq Orpheus Neural TTS (~0.87s, auto-bypasses if cooled down)
-  const groqKey = cfg.apiKey && providerPref === 'groq' ? cfg.apiKey : env.GROQ_API_KEY;
-  if (groqKey && (providerPref === 'groq' || (providerPref === 'auto' && (!useCooldown || !isCoolingDown('tts:groq'))))) {
-    try {
-      const res = await fetchWithRetry('https://api.groq.com/openai/v1/audio/speech', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${groqKey}` },
-        body: JSON.stringify({
-          model: 'canopylabs/orpheus-v1-english',
-          input: cleanText,
-          voice: voiceCast.groq,
-          response_format: 'wav'
-        })
-      }, 20000, 1);
-      if (res.ok) {
-        const buf = Buffer.from(await res.arrayBuffer());
-        const out = { buffer: buf, contentType: 'audio/wav', provider: 'groq_tts', voice: voiceCast.groq, cached: false };
-        setTtsCache(cacheKey, out);
-        return out;
-      }
-      const errTxt = await res.text().catch(() => '');
-      if (useCooldown) markCooldown('tts:groq', res.status, errTxt);
-      errors.push(`groq_tts: HTTP ${res.status}`);
-    } catch (err) {
-      if (useCooldown) markCooldown('tts:groq', 503, err.message);
-      errors.push(`groq_tts: ${err.message}`);
-    }
-  }
-
-  // 3. Tier 2 Studio Neural Fallback: Gemini Native Neural TTS (auto-rotates healthy models)
+  // 2. Tier 1 Best Studio Realism (30 Distinct Gendered Voices + Acting Direction): Gemini Native Neural TTS
   const geminiKey = cfg.apiKey && providerPref === 'gemini' ? cfg.apiKey : env.GEMINI_API_KEY;
   if (geminiKey && (providerPref === 'auto' || providerPref === 'gemini')) {
     const rawModels = [...new Set([cfg.model && providerPref === 'gemini' ? cfg.model : null, ...GEMINI_TTS_MODELS].filter(Boolean))];
     const models = prioritizeHealthy(rawModels, m => `tts:gemini:${m}`, useCooldown && providerPref === 'auto');
     for (const model of models) {
+      if (useCooldown && providerPref === 'auto' && isCoolingDown(`tts:gemini:${model}`) && models.length === 1) break;
+      const styledPrompt = model.includes('2.5')
+        ? `Say naturally in character (${safeStyle}): ${cleanText}`
+        : cleanText;
       try {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
         const res = await fetchWithRetry(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: cleanText }] }],
+            contents: [{ parts: [{ text: styledPrompt }] }],
             generationConfig: {
               responseModalities: ['AUDIO'],
               speechConfig: {
@@ -971,7 +915,36 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
     }
   }
 
-  // 4. Tier 3 High-Realism Quota Overflow: ElevenLabs Cloud Neural TTS
+  // 3. Tier 2 Fast Cloud Overflow: Groq Orpheus Neural TTS (3M/3F expressive voices, ~0.8s)
+  const groqKey = cfg.apiKey && providerPref === 'groq' ? cfg.apiKey : env.GROQ_API_KEY;
+  if (groqKey && (providerPref === 'groq' || (providerPref === 'auto' && (!useCooldown || !isCoolingDown('tts:groq'))))) {
+    try {
+      const res = await fetchWithRetry('https://api.groq.com/openai/v1/audio/speech', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${groqKey}` },
+        body: JSON.stringify({
+          model: 'canopylabs/orpheus-v1-english',
+          input: cleanText,
+          voice: voiceCast.groq,
+          response_format: 'wav'
+        })
+      }, 20000, 1);
+      if (res.ok) {
+        const buf = Buffer.from(await res.arrayBuffer());
+        const out = { buffer: buf, contentType: 'audio/wav', provider: 'groq_tts', voice: voiceCast.groq, cached: false };
+        setTtsCache(cacheKey, out);
+        return out;
+      }
+      const errTxt = await res.text().catch(() => '');
+      if (useCooldown) markCooldown('tts:groq', res.status, errTxt);
+      errors.push(`groq_tts: HTTP ${res.status}`);
+    } catch (err) {
+      if (useCooldown) markCooldown('tts:groq', 503, err.message);
+      errors.push(`groq_tts: ${err.message}`);
+    }
+  }
+
+  // 4. Tier 3 High-Realism 23-Actor Cinema Overflow: ElevenLabs Cloud Neural TTS
   const elKey = cfg.apiKey && providerPref === 'elevenlabs' ? cfg.apiKey : env.ELEVENLABS_API_KEY;
   if (elKey && (providerPref === 'elevenlabs' || (providerPref === 'auto' && (!useCooldown || !isCoolingDown('tts:elevenlabs'))))) {
     try {
@@ -1018,10 +991,10 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && reqPath === '/api/tts-status') {
     const activeProvider = LOCAL_ENV.TTS_BASE_URL
       ? 'openai_compat'
-      : (LOCAL_ENV.GROQ_API_KEY && !isCoolingDown('tts:groq'))
-        ? 'groq_tts'
-        : LOCAL_ENV.GEMINI_API_KEY
-          ? 'gemini_tts'
+      : LOCAL_ENV.GEMINI_API_KEY
+        ? 'gemini_tts'
+        : (LOCAL_ENV.GROQ_API_KEY && !isCoolingDown('tts:groq'))
+          ? 'groq_tts'
           : LOCAL_ENV.ELEVENLABS_API_KEY
             ? 'elevenlabs'
             : 'browser';

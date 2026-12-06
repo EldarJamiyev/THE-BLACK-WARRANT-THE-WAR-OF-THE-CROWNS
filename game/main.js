@@ -286,8 +286,9 @@ class BlackWarrantApp {
       const pauseBtn = document.getElementById('btnVoicePause');
       if (bar && lbl) {
         bar.classList.toggle('show', Boolean(st.isSpeaking));
+        const actor = st.activeVoice ? ` · ${st.activeVoice}` : '';
         const prov = st.activeProvider ? ` (${st.activeProvider.replace('_tts', '').toUpperCase()})` : '';
-        lbl.textContent = st.isPaused ? `Paused · ${st.activeLabel}` : `${st.activeLabel || 'Speaking…'}${prov}`;
+        lbl.textContent = st.isPaused ? `Paused · ${st.activeLabel}` : `${st.activeLabel || 'Speaking…'}${actor}${prov}`;
       }
       if (pauseBtn) pauseBtn.textContent = st.isPaused ? 'Resume' : 'Pause';
     };
@@ -808,6 +809,27 @@ class BlackWarrantApp {
         if (txt && this.activeParley?.character) {
           voiceNarrator.speakParleyMessage(txt, this.activeParley.character);
         }
+      } else if (action === 'audition-voice') {
+        audio.playClick();
+        const cid = actEl.dataset.char || 'narrator';
+        const form = document.getElementById('aiSettingsForm');
+        if (form) {
+          saveVoiceSettings({
+            provider: String(new FormData(form).get('ttsProvider') || 'auto'),
+            narrateActions: Boolean(new FormData(form).get('narrateActions'))
+          });
+        }
+        if (cid === 'narrator') {
+          voiceNarrator.readText('The snows gather upon Blackthorne Keep, and the High Throne of Valedorn stands empty.', { label: 'Chronicle Narrator' });
+        } else {
+          const ch = this.roleplay.brain.getCharacter(cid);
+          const sample = cid === 'aliya_jamiyeva'
+            ? 'Our granaries hold nineteen hundred tonnes, Eldar. Stand close to the hearth while snow seals the pass.'
+            : (cid === 'ysra_hald'
+              ? 'Skeld warships hold the outer reef at dawn. Name your terms, Grand Duke.'
+              : 'The Direwolf King keeps his own counsel, Garamov. Hold the frost line.');
+          voiceNarrator.speakParleyMessage(sample, ch);
+        }
       } else if (action === 'read-text') {
         const txt = actEl.dataset.readText || '';
         const lbl = actEl.dataset.label || 'Chronicle Narrator';
@@ -934,13 +956,18 @@ class BlackWarrantApp {
         const councilRes = await this.roleplay.conveneWarCouncil(undefined, q);
         backdrop.innerHTML = renderWarCouncilHTML(councilRes, false);
         if (getVoiceSettings().autoVoice && Array.isArray(councilRes?.responses) && councilRes.responses.length) {
-          voiceNarrator.speakSegments(councilRes.responses.map(r => ({
-            text: `${r.name} says: ${r.reply}`,
-            voiceRole: 'character',
-            characterId: r.characterId,
-            pitchHz: 135,
-            label: r.name
-          })));
+          voiceNarrator.speakSegments(councilRes.responses.map(r => {
+            const ch = this.roleplay.brain.getCharacter(r.characterId);
+            return {
+              text: r.reply,
+              voiceRole: 'character',
+              characterId: ch?.id || r.characterId,
+              gender: ch?.gender || 'male',
+              pitchHz: ch?.pitchHz || 130,
+              voiceStyle: ch?.voiceStyle || '',
+              label: ch?.name || r.name
+            };
+          }));
         }
       } else if (e.target && e.target.id === 'writDrafterForm') {
         e.preventDefault();
@@ -970,7 +997,8 @@ class BlackWarrantApp {
         });
         saveVoiceSettings({
           provider: String(fd.get('ttsProvider') || 'auto'),
-          autoVoice: Boolean(fd.get('autoVoice'))
+          autoVoice: Boolean(fd.get('autoVoice')),
+          narrateActions: Boolean(fd.get('narrateActions'))
         });
         this.showFeedback(`AI Engine active: ${status.label}`);
         this.closeModal();
@@ -1191,11 +1219,14 @@ class BlackWarrantApp {
     };
     this.renderActiveParley();
     if (getVoiceSettings().autoVoice) {
-      const interj = this.activeParley.interjection
+      const interj = (getVoiceSettings().narrateActions && this.activeParley.interjection)
         ? `${this.activeParley.interjection.speaker} whispers: ${this.activeParley.interjection.note}`
         : '';
+      const openingText = getVoiceSettings().narrateActions
+        ? `*${this.activeParley.scene}* ${this.activeParley.speech}`
+        : this.activeParley.speech;
       voiceNarrator.speakParleyMessage(
-        `*${this.activeParley.scene}* ${this.activeParley.speech}`,
+        openingText,
         this.activeParley.character,
         interj
       );

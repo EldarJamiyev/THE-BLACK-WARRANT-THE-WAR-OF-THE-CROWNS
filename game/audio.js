@@ -282,9 +282,6 @@ export class MultiChannelAudioEngine {
     return true;
   }
 
-  /**
-   * Speak in-character dialogue using native Web Speech API tuned to the NPC's exact pitch & cadence.
-   */
   speakLineWithTimbre(text, character = {}) {
     if (this.muted || typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
     try {
@@ -292,9 +289,7 @@ export class MultiChannelAudioEngine {
       if (!spoken) return false;
       window.speechSynthesis.cancel();
       const utt = new SpeechSynthesisUtterance(spoken);
-      const hz = Number(character?.pitchHz) || 130;
-      utt.pitch = Math.max(0.65, Math.min(1.45, hz / 145));
-      utt.rate = hz < 120 ? 0.92 : hz > 195 ? 1.02 : 0.97;
+      attachTimbreToUtterance(utt, character, window.speechSynthesis.getVoices() || []);
       utt.volume = Math.max(0, Math.min(1, this.volumes.master * this.volumes.voice));
       this.duckUnderVoice(true, Math.min(8000, Math.max(2000, spoken.length * 65)));
       utt.onend = () => this.duckUnderVoice(false, 0);
@@ -428,6 +423,51 @@ export class MultiChannelAudioEngine {
   playMarchingHooves() {
     this.playBakedFile(AUDIO_PACK.sfx['marching-hooves'], 'sfx', () => this.playClick(), true);
   }
+}
+
+export function selectBestBrowserVoice(voices = [], gender = 'male', characterId = '') {
+  if (!Array.isArray(voices) || !voices.length) return null;
+  const enVoices = voices.filter(v => !v.lang || /^en[-_]/i.test(v.lang));
+  const pool = enVoices.length ? enVoices : voices;
+  const wantFemale = gender === 'female' || /^f/i.test(String(gender || ''));
+  const femaleRe = /\b(aria|sonia|libby|jenny|zira|hazel|susan|samantha|victoria|karen|moira|tessa|serena|fiona|kate|ava|emma|olivia|clara|female|woman)\b/i;
+  const maleRe = /\b(ryan|george|guy|brian|andrew|christopher|eric|roger|steffan|mark|david|daniel|oliver|arthur|thomas|male|man)\b/i;
+  const naturalRe = /\b(natural|online|neural|google|wavenet|studio)\b/i;
+
+  const scored = pool.map(v => {
+    const name = String(v.name || '');
+    const isF = femaleRe.test(name);
+    const isM = maleRe.test(name);
+    let score = 0;
+    if (wantFemale) {
+      if (isF) score += 100;
+      else if (isM) score -= 120;
+    } else {
+      if (isM) score += 100;
+      else if (isF) score -= 120;
+    }
+    if (naturalRe.test(name)) score += 45;
+    if (/uk|great britain|en-gb|en_gb/i.test(`${name} ${v.lang || ''}`)) score += 20;
+    return { v, score };
+  }).sort((a, b) => b.score - a.score);
+
+  const topScore = scored[0]?.score ?? -999;
+  const topCandidates = scored.filter(x => x.score >= topScore - 15).map(x => x.v);
+  let h = 2166136261;
+  const key = String(characterId || 'voice');
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
+  return topCandidates[(h >>> 0) % topCandidates.length] || scored[0]?.v || null;
+}
+
+export function attachTimbreToUtterance(utt, character = {}, voices = []) {
+  const gender = character?.gender || (Number(character?.pitchHz) >= 174 ? 'female' : 'male');
+  const voice = selectBestBrowserVoice(voices, gender, character?.id || '');
+  if (voice) utt.voice = voice;
+  const baseHz = Number(character?.pitchHz) || (gender === 'female' ? 196 : 124);
+  const refHz = gender === 'female' ? 198 : 124;
+  utt.pitch = Math.max(0.92, Math.min(1.10, 1 + ((baseHz - refHz) / 420)));
+  utt.rate = baseHz < 115 ? 0.93 : baseHz > 205 ? 1.01 : 0.97;
+  return utt;
 }
 
 export const audio = new MultiChannelAudioEngine();

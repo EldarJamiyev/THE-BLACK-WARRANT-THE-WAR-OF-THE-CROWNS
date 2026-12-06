@@ -321,11 +321,12 @@ renderDossier=function(id){
   if('speechSynthesis' in window)window.speechSynthesis.cancel();
   if(readBtn.dataset.speaking==='1'){readBtn.dataset.speaking='0';readBtn.textContent='🔊 Read Dossier';return;}
   readBtn.dataset.speaking='1';readBtn.textContent='⏹ Stop Reading';
+  const isFemPerson=person(c)&&/\b(empress|queen|princess|countess|duchess|lady|dame|mistress|wardeness|stewardess|she |her )\b/i.test((c.title||'')+' '+(c.summary||''));
   const fullText=(c.title+'. '+(c.summary||c.short||'')).replace(/\s+/g,' ').trim().slice(0,850);
   const host=window.location?.hostname||'';
   if((host==='localhost'||host==='127.0.0.1')&&typeof fetch==='function'){
    try{
-    const res=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:fullText,characterId:person(c)?c.id||'envoy':'narrator',voiceRole:person(c)?'character':'narrator'})});
+    const res=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:fullText,characterId:person(c)?String(c.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'_'):'narrator',voiceRole:person(c)?'character':'narrator',gender:person(c)?(isFemPerson?'female':'male'):'male'})});
     if(res.ok){
      const url=URL.createObjectURL(await res.blob());
      const au=new Audio(url);window.__archiveAudio=au;
@@ -337,6 +338,12 @@ renderDossier=function(id){
   }
   if('speechSynthesis' in window){
    const u=new SpeechSynthesisUtterance(fullText);
+   const voices=window.speechSynthesis.getVoices()||[];
+   const fRe=/\b(aria|sonia|libby|jenny|zira|hazel|samantha|victoria|female|woman)\b/i;
+   const mRe=/\b(ryan|george|guy|brian|mark|david|daniel|male|man)\b/i;
+   const match=voices.find(v=>(isFemPerson?fRe:mRe).test(v.name));
+   if(match)u.voice=match;
+   u.pitch=isFemPerson?1.02:0.96;
    u.onend=()=>{readBtn.dataset.speaking='0';readBtn.textContent='🔊 Read Dossier';};
    window.speechSynthesis.speak(u);
   }

@@ -997,14 +997,121 @@ export const VOICE_PROFILES = Object.freeze({
   }
 });
 
+export const FEMALE_CHARACTER_IDS = new Set([
+  'aliya_jamiyeva', 'serella_garamov', 'isolde_valemont', 'yseld_avarenne',
+  'talia_ordel', 'ysra_hald', 'maelin_thornhart', 'maerwynn_solmere',
+  'elsbeth_goldmere', 'mirelle_ashcombe', 'ysabet_marlowe', 'mistress_elowen',
+  'seraphine_ashford', 'caelia_varden', 'evelia_rosethorne', 'elenora_valemont',
+  'seraphine_varkhan', 'vaelora_varkhan', 'amara_garam', 'saran_temur',
+  'eira_hald', 'veyra_sorn', 'marielle_valemont', 'maren_coldwell',
+  'hesper_vane', 'astrid_kelp_eye', 'brenna_moss'
+]);
+
+export const VOICE_CAST_POOLS = Object.freeze({
+  female: Object.freeze({
+    gemini: Object.freeze(['Vindemiatrix', 'Leda', 'Kore', 'Aoede', 'Gacrux', 'Sulafat', 'Despina', 'Autonoe', 'Zephyr', 'Laomedeia', 'Callirrhoe', 'Erinome', 'Pulcherrima', 'Achernar']),
+    elevenlabs: Object.freeze(['pFZP5JQG7iQjIQuC4Bku', 'Xb7hH8MSUJpSbSDYk0k2', 'EXAVITQu4vr4xnSDxMaL', 'XrExE9yKIg1WjnnlVkGX', 'hpp4J3VqNfWAUOO0d1Us', 'cgSgspJ2msm6clMCkdW9', 'FGY2WhTYpPnrIDTdsKH5']),
+    groq: Object.freeze(['diana', 'hannah', 'autumn']),
+    openai: Object.freeze(['nova', 'shimmer', 'alloy'])
+  }),
+  male: Object.freeze({
+    gemini: Object.freeze(['Orus', 'Fenrir', 'Alnilam', 'Algieba', 'Umbriel', 'Enceladus', 'Puck', 'Iapetus', 'Rasalgethi', 'Algenib', 'Schedar', 'Achird', 'Zubenelgenubi', 'Sadaltager', 'Sadachbia', 'Charon']),
+    elevenlabs: Object.freeze(['onwK4e9ZLuTAKqWW03F9', 'pNInz6obpgDQGcFmaJgB', 'SOYHLrjzK2X1ezoPC6cr', 'pqHfZKP75CvOlQylNhV4', 'nPczCjzI2devNBz1zQrb', 'N2lVS1w4EtoT3dr4eOWO', 'IKne3meq5aSn9XLyUdCD', 'cjVigY5qzO86Huf0OWal', 'iP95p4xoKVk53GoZ742B', 'CwhRBWXzGAHq8TQ4Fs17', '9UkSzT7q6hHn2816dPE1', 'TX3LPaxmHKxFdv7VOQHJ', 'bIHbv24MWmeRgasZH58o', 'uQPOhlzA94sogqmhGLCI', 'JBFqnCBsd6RMkjVDRZzb']),
+    groq: Object.freeze(['daniel', 'troy', 'austin']),
+    openai: Object.freeze(['onyx', 'echo', 'fable'])
+  }),
+  narrator: Object.freeze({
+    gemini: 'Charon',
+    elevenlabs: 'JBFqnCBsd6RMkjVDRZzb',
+    groq: 'daniel',
+    openai: 'fable'
+  })
+});
+
+const SIGNATURE_VOICE_CASTS = Object.freeze({
+  aliya_jamiyeva: { gemini: 'Vindemiatrix', elevenlabs: 'pFZP5JQG7iQjIQuC4Bku', groq: 'hannah', openai: 'nova' },
+  isolde_valemont: { gemini: 'Gacrux', elevenlabs: 'Xb7hH8MSUJpSbSDYk0k2', groq: 'diana', openai: 'shimmer' },
+  serella_garamov: { gemini: 'Aoede', elevenlabs: 'XrExE9yKIg1WjnnlVkGX', groq: 'diana', openai: 'nova' },
+  yseld_avarenne: { gemini: 'Leda', elevenlabs: 'EXAVITQu4vr4xnSDxMaL', groq: 'hannah', openai: 'shimmer' },
+  talia_ordel: { gemini: 'Despina', elevenlabs: 'hpp4J3VqNfWAUOO0d1Us', groq: 'autumn', openai: 'nova' },
+  ysra_hald: { gemini: 'Pulcherrima', elevenlabs: 'EXAVITQu4vr4xnSDxMaL', groq: 'diana', openai: 'alloy' },
+  maelin_thornhart: { gemini: 'Sulafat', elevenlabs: 'XrExE9yKIg1WjnnlVkGX', groq: 'diana', openai: 'shimmer' },
+  maerwynn_solmere: { gemini: 'Achernar', elevenlabs: 'Xb7hH8MSUJpSbSDYk0k2', groq: 'diana', openai: 'nova' },
+  elsbeth_goldmere: { gemini: 'Kore', elevenlabs: 'hpp4J3VqNfWAUOO0d1Us', groq: 'autumn', openai: 'alloy' },
+  vaelora_varkhan: { gemini: 'Erinome', elevenlabs: 'pFZP5JQG7iQjIQuC4Bku', groq: 'diana', openai: 'shimmer' },
+  evelia_rosethorne: { gemini: 'Zephyr', elevenlabs: 'cgSgspJ2msm6clMCkdW9', groq: 'autumn', openai: 'nova' },
+  amara_garam: { gemini: 'Callirrhoe', elevenlabs: 'FGY2WhTYpPnrIDTdsKH5', groq: 'autumn', openai: 'nova' },
+  veyra_sorn: { gemini: 'Autonoe', elevenlabs: 'EXAVITQu4vr4xnSDxMaL', groq: 'hannah', openai: 'alloy' },
+  eldar_garamov: { gemini: 'Alnilam', elevenlabs: 'pNInz6obpgDQGcFmaJgB', groq: 'troy', openai: 'onyx' },
+  rovan_iii: { gemini: 'Orus', elevenlabs: 'onwK4e9ZLuTAKqWW03F9', groq: 'daniel', openai: 'onyx' },
+  cedric_ravenshield: { gemini: 'Fenrir', elevenlabs: 'SOYHLrjzK2X1ezoPC6cr', groq: 'troy', openai: 'onyx' },
+  cassian_garamov: { gemini: 'Umbriel', elevenlabs: 'N2lVS1w4EtoT3dr4eOWO', groq: 'austin', openai: 'echo' },
+  darius_varkhan: { gemini: 'Iapetus', elevenlabs: 'nPczCjzI2devNBz1zQrb', groq: 'daniel', openai: 'onyx' },
+  arslan_temur: { gemini: 'Algieba', elevenlabs: '9UkSzT7q6hHn2816dPE1', groq: 'troy', openai: 'onyx' },
+  edric_aldricson: { gemini: 'Puck', elevenlabs: 'IKne3meq5aSn9XLyUdCD', groq: 'austin', openai: 'echo' },
+  roderic_vael: { gemini: 'Rasalgethi', elevenlabs: 'pqHfZKP75CvOlQylNhV4', groq: 'daniel', openai: 'onyx' },
+  vhalzareth: { gemini: 'Algenib', elevenlabs: '9UkSzT7q6hHn2816dPE1', groq: 'daniel', openai: 'onyx' },
+  aurelian_ix: { gemini: 'Sadaltager', elevenlabs: 'nPczCjzI2devNBz1zQrb', groq: 'daniel', openai: 'fable' }
+});
+
+function hashVoiceKey(str = '') {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+export function resolveCharacterGender(characterId = '', explicitGender = '') {
+  if (explicitGender === 'female' || /^f/i.test(String(explicitGender || ''))) return 'female';
+  if (explicitGender === 'male' || /^m/i.test(String(explicitGender || ''))) return 'male';
+  const lowId = String(characterId || '').toLowerCase();
+  if (FEMALE_CHARACTER_IDS.has(lowId)) return 'female';
+  return 'male';
+}
+
+export function resolveCharacterVoiceCast({ characterId = 'narrator', voiceRole = 'character', gender = '', pitchHz = 130, voiceStyle = '' } = {}) {
+  if (voiceRole === 'narrator' || characterId === 'narrator') {
+    return {
+      gender: 'male',
+      isFemale: false,
+      ...VOICE_CAST_POOLS.narrator,
+      voiceStyle: voiceStyle || 'Measured, atmospheric dark-fantasy chronicler'
+    };
+  }
+  const cleanId = String(characterId || 'envoy').toLowerCase();
+  const resolvedGender = resolveCharacterGender(cleanId, gender || (Number(pitchHz) >= 185 ? 'female' : ''));
+  const isFemale = resolvedGender === 'female';
+  const pool = isFemale ? VOICE_CAST_POOLS.female : VOICE_CAST_POOLS.male;
+  const sig = SIGNATURE_VOICE_CASTS[cleanId];
+  const seed = hashVoiceKey(cleanId);
+  const prof = VOICE_PROFILES[cleanId];
+  const derivedStyle = voiceStyle || (prof
+    ? `${isFemale ? 'Adult woman' : 'Adult man'}, ${prof.toneTag}: ${prof.voice}`
+    : `${isFemale ? 'Adult woman' : 'Adult man'}, grounded medieval noble voice`);
+  return {
+    gender: resolvedGender,
+    isFemale,
+    gemini: sig ? sig.gemini : pool.gemini[seed % pool.gemini.length],
+    elevenlabs: sig ? sig.elevenlabs : pool.elevenlabs[seed % pool.elevenlabs.length],
+    groq: sig ? sig.groq : pool.groq[seed % pool.groq.length],
+    openai: sig ? sig.openai : pool.openai[seed % pool.openai.length],
+    voiceStyle: derivedStyle
+  };
+}
+
 /**
- * Synthesize a complete 24-trait identity profile for any of the 54 NPCs.
+ * Synthesize a complete 24-trait identity profile for any of the 69 NPCs.
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;
   const p = character.personality || {};
   const custom = VOICE_PROFILES[character.id] || {};
   const exposeSecret = Boolean(simState?.politics?.veiledCourtExposed);
+  const gender = resolveCharacterGender(character.id, character.gender || '');
+  const cast = resolveCharacterVoiceCast({
+    characterId: character.id,
+    gender,
+    pitchHz: custom.pitchHz || (gender === 'female' ? 196 : 124)
+  });
 
   const defaultVoice =
     p.honour >= 80
@@ -1015,9 +1122,12 @@ export function getFullCharacterProfile(character, simState = null) {
 
   return {
     ...character,
+    gender,
     toneTag: custom.toneTag || 'Compact Envoy',
-    pitchHz: custom.pitchHz || 130,
+    pitchHz: custom.pitchHz || (gender === 'female' ? 196 : 124),
     voice: custom.voice || defaultVoice,
+    voiceStyle: cast.voiceStyle,
+    voiceCast: cast,
     vocabulary: custom.vocabulary || 'Compact, ledger, winter, frontier, oath, realm',
     openerAction: custom.openerAction || `*pauses beneath the hall torchlight, studying Eldar Garamov's expression*`,
     openerLine: custom.openerLine || character.publicStance || 'State House Garamov\'s position.',

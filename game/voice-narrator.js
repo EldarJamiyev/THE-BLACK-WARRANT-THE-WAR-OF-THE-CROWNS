@@ -10,15 +10,15 @@
  *   - Falls back cleanly to browser Web Speech API when offline or on static GitHub Pages
  */
 
-import { audio } from './audio.js';
+import { audio, selectBestBrowserVoice, attachTimbreToUtterance } from './audio.js';
 
 const VOICE_STORAGE_KEY = 'bw_voice_settings_v1';
 
 export const TTS_PROVIDER_CHOICES = Object.freeze([
-  { id: 'auto', label: 'Smart Auto Neural (Groq <1s -> Gemini -> ElevenLabs -> Browser)' },
+  { id: 'auto', label: 'Smart Auto Neural (Gemini 30-Voice -> Groq -> ElevenLabs -> Browser)' },
+  { id: 'gemini', label: 'Google Gemini 30-Voice Studio (GEMINI_API_KEY)' },
   { id: 'groq', label: 'Groq Orpheus English (GROQ_API_KEY)' },
-  { id: 'gemini', label: 'Google Gemini Native Neural TTS (GEMINI_API_KEY)' },
-  { id: 'elevenlabs', label: 'ElevenLabs Neural Voice (ELEVENLABS_API_KEY)' },
+  { id: 'elevenlabs', label: 'ElevenLabs 23-Actor Cinema (ELEVENLABS_API_KEY)' },
   { id: 'openai_compat', label: 'Custom OpenAI-Compatible TTS (/audio/speech)' },
   { id: 'browser', label: 'Offline Browser Web Speech (No API Calls)' }
 ]);
@@ -32,16 +32,40 @@ export function stripMarkdownForSpeech(raw = '') {
     .trim();
 }
 
+export function extractSpokenDialogueOnly(raw = '') {
+  const withoutActions = String(raw || '').replace(/\*[^*]+\*/g, ' ');
+  return stripMarkdownForSpeech(withoutActions).replace(/^["“”]+|["“”]+$/g, '').trim();
+}
+
 /**
- * Split narrative/dialogue text into distinct voice roles:
- *   - *action beats / scene descriptions* -> voiceRole: 'narrator'
- *   - "spoken dialogue" or plain speech   -> voiceRole: 'character'
+ * Split narrative/dialogue text cleanly:
+ *   - narrateActions = false (Default CRPG Dialogue Mode): speaks ONLY the character's spoken lines in 1 unified clip (prevents male narrator interrupting female voices mid-reply & eliminates 429 burst spikes).
+ *   - narrateActions = true: splits *action beats* (Chronicle Narrator) from "spoken dialogue" (Character voice).
  */
-export function splitProseSegments(rawText = '', character = null) {
+export function splitProseSegments(rawText = '', character = null, options = {}) {
   const src = String(rawText || '').trim();
   if (!src) return [];
+  const narrateActions = Boolean(options?.narrateActions);
   const charId = character?.id || 'envoy';
-  const pitchHz = Number(character?.pitchHz) || 130;
+  const gender = character?.gender || (Number(character?.pitchHz) >= 174 ? 'female' : 'male');
+  const pitchHz = Number(character?.pitchHz) || (gender === 'female' ? 196 : 124);
+  const voiceStyle = character?.voiceStyle || '';
+
+  if (!narrateActions) {
+    const spoken = extractSpokenDialogueOnly(src);
+    const fallbackText = spoken || stripMarkdownForSpeech(src);
+    if (!fallbackText) return [];
+    return [{
+      text: fallbackText,
+      voiceRole: 'character',
+      characterId: charId,
+      gender,
+      pitchHz,
+      voiceStyle,
+      label: character?.name || 'Envoy'
+    }];
+  }
+
   const parts = [];
   const regex = /\*([^*]+)\*/g;
   let lastIdx = 0;
@@ -50,18 +74,18 @@ export function splitProseSegments(rawText = '', character = null) {
   while ((match = regex.exec(src)) !== null) {
     const before = stripMarkdownForSpeech(src.slice(lastIdx, match.index)).replace(/^["“”]+|["“”]+$/g, '').trim();
     if (before) {
-      parts.push({ text: before, voiceRole: 'character', characterId: charId, pitchHz, label: character?.name || 'Envoy' });
+      parts.push({ text: before, voiceRole: 'character', characterId: charId, gender, pitchHz, voiceStyle, label: character?.name || 'Envoy' });
     }
     const actionBeat = stripMarkdownForSpeech(match[1]);
     if (actionBeat) {
-      parts.push({ text: actionBeat, voiceRole: 'narrator', characterId: 'narrator', pitchHz: 112, label: 'Chronicle Narrator' });
+      parts.push({ text: actionBeat, voiceRole: 'narrator', characterId: 'narrator', gender: 'male', pitchHz: 112, voiceStyle: 'Measured dark-fantasy chronicler', label: 'Chronicle Narrator' });
     }
     lastIdx = regex.lastIndex;
   }
 
   const tail = stripMarkdownForSpeech(src.slice(lastIdx)).replace(/^["“”]+|["“”]+$/g, '').trim();
   if (tail) {
-    parts.push({ text: tail, voiceRole: 'character', characterId: charId, pitchHz, label: character?.name || 'Envoy' });
+    parts.push({ text: tail, voiceRole: 'character', characterId: charId, gender, pitchHz, voiceStyle, label: character?.name || 'Envoy' });
   }
   return parts;
 }
@@ -99,6 +123,7 @@ export function chunkSpeechText(rawText = '', maxLen = 360) {
 export function getVoiceSettings() {
   const def = {
     autoVoice: true,
+    narrateActions: false,
     provider: 'auto',
     baseUrl: '',
     apiKey: '',
@@ -132,6 +157,7 @@ class CloudVoiceNarrator {
     this.isSpeaking = false;
     this.isPaused = false;
     this.activeLabel = '';
+    this.activeVoice = '';
     this.activeProvider = '';
     this.serverTtsInfo = null;
     this.listeners = new Set();
@@ -155,11 +181,13 @@ class CloudVoiceNarrator {
     const cfg = getVoiceSettings();
     return {
       autoVoice: Boolean(cfg.autoVoice),
+      narrateActions: Boolean(cfg.narrateActions),
       providerPref: cfg.provider || 'auto',
       isSpeaking: this.isSpeaking,
       isPaused: this.isPaused,
       remaining: this.queue.length,
       activeLabel: this.activeLabel,
+      activeVoice: this.activeVoice,
       activeProvider: this.activeProvider,
       serverTtsInfo: this.serverTtsInfo
     };
@@ -206,7 +234,7 @@ class CloudVoiceNarrator {
     if (this.serverTtsInfo === null) await this.probeTtsStatus();
     if (this.serverTtsInfo?.activeProvider === 'browser' && !cfg.baseUrl && !cfg.apiKey) return null;
 
-    const cacheKey = `${cfg.provider}|${seg.characterId}|${seg.voiceRole}|${seg.text}`;
+    const cacheKey = `${cfg.provider}|${seg.characterId}|${seg.gender || ''}|${seg.voiceRole}|${seg.text}`;
     if (this.blobUrlCache.has(cacheKey)) {
       return this.blobUrlCache.get(cacheKey);
     }
@@ -219,7 +247,9 @@ class CloudVoiceNarrator {
           text: seg.text,
           characterId: seg.characterId,
           voiceRole: seg.voiceRole,
+          gender: seg.gender || '',
           pitchHz: seg.pitchHz,
+          voiceStyle: seg.voiceStyle || '',
           ttsConfig: {
             provider: cfg.provider,
             baseUrl: cfg.baseUrl,
@@ -232,7 +262,11 @@ class CloudVoiceNarrator {
       if (!res.ok) return null;
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
-      const entry = { url, provider: res.headers.get('X-TTS-Provider') || 'cloud' };
+      const entry = {
+        url,
+        provider: res.headers.get('X-TTS-Provider') || 'cloud',
+        voice: res.headers.get('X-TTS-Voice') || ''
+      };
       this.blobUrlCache.set(cacheKey, entry);
       if (this.blobUrlCache.size > 32) {
         const oldestKey = this.blobUrlCache.keys().next().value;
@@ -252,6 +286,7 @@ class CloudVoiceNarrator {
     this.isSpeaking = false;
     this.isPaused = false;
     this.activeLabel = '';
+    this.activeVoice = '';
     if (this.currentAudio) {
       try {
         this.currentAudio.pause();
@@ -318,6 +353,7 @@ class CloudVoiceNarrator {
 
     if (fetched?.url && typeof Audio !== 'undefined' && audio.hasUserActivation()) {
       this.activeProvider = fetched.provider;
+      this.activeVoice = fetched.voice || '';
       this.notify();
       const played = await new Promise((resolve) => {
         const el = new Audio(fetched.url);
@@ -338,18 +374,18 @@ class CloudVoiceNarrator {
       if (played) return;
     }
 
-    // Fallback to native browser speechSynthesis tuned to character pitch
+    // Fallback to native browser speechSynthesis using strict gender-matched OS/Natural voices
     if (mySeq !== this.playSeq || audio.muted) return;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       this.activeProvider = 'browser';
-      this.notify();
       await new Promise((resolve) => {
         try {
           window.speechSynthesis.cancel();
           const utt = new SpeechSynthesisUtterance(seg.text);
-          const hz = Number(seg.pitchHz) || 130;
-          utt.pitch = Math.max(0.65, Math.min(1.45, hz / 145));
-          utt.rate = seg.voiceRole === 'narrator' ? 0.96 : (hz < 120 ? 0.92 : hz > 195 ? 1.02 : 0.97);
+          const voices = window.speechSynthesis.getVoices() || [];
+          attachTimbreToUtterance(utt, { id: seg.characterId, gender: seg.gender, pitchHz: seg.pitchHz }, voices);
+          this.activeVoice = utt.voice?.name ? utt.voice.name.split(' ')[0] : '';
+          this.notify();
           utt.volume = Math.max(0, Math.min(1, audio.volumes.master * audio.volumes.voice));
           const timer = setTimeout(() => { audio.duckUnderVoice(false, 0); resolve(); }, Math.min(20000, Math.max(2500, seg.text.length * 85)));
           audio.duckUnderVoice(true, 20000);
@@ -366,7 +402,7 @@ class CloudVoiceNarrator {
   async speakSegments(segments = []) {
     const cleanList = (Array.isArray(segments) ? segments : [])
       .filter(s => s && s.text && stripMarkdownForSpeech(s.text))
-      .flatMap(s => chunkSpeechText(s.text, 360).map(chunk => ({ ...s, text: chunk })));
+      .flatMap(s => chunkSpeechText(s.text, 550).map(chunk => ({ ...s, text: chunk })));
 
     if (!cleanList.length || audio.muted) return false;
     this.stop();
@@ -376,20 +412,17 @@ class CloudVoiceNarrator {
     this.isPaused = false;
     this.notify();
 
-    let nextPrefetch = null;
+    // Sequential play avoids parallel /api/tts bursts that trigger free-tier 429 RPM throttling
     while (this.queue.length && mySeq === this.playSeq && !audio.muted) {
       const current = this.queue.shift();
-      const curPrefetch = nextPrefetch;
-      nextPrefetch = this.queue.length
-        ? this.fetchSegmentBlobUrl(this.queue[0]).catch(() => null)
-        : null;
-      await this.playSingleSegment(current, mySeq, curPrefetch);
+      await this.playSingleSegment(current, mySeq, null);
     }
 
     if (mySeq === this.playSeq) {
       this.isSpeaking = false;
       this.isPaused = false;
       this.activeLabel = '';
+      this.activeVoice = '';
       audio.duckUnderVoice(false, 0);
       this.notify();
     }
@@ -397,12 +430,14 @@ class CloudVoiceNarrator {
   }
 
   async speakParleyMessage(rawText, character = null, whisperNote = '') {
-    const segments = splitProseSegments(rawText, character);
-    if (whisperNote) {
+    const cfg = getVoiceSettings();
+    const segments = splitProseSegments(rawText, character, { narrateActions: Boolean(cfg.narrateActions) });
+    if (whisperNote && cfg.narrateActions) {
       segments.push({
         text: stripMarkdownForSpeech(whisperNote),
         voiceRole: 'narrator',
         characterId: 'narrator',
+        gender: 'male',
         pitchHz: 118,
         label: 'Council Whisper'
       });
@@ -411,12 +446,14 @@ class CloudVoiceNarrator {
   }
 
   async readText(text, { label = 'Chronicle Narrator', character = null, voiceRole = 'narrator' } = {}) {
-    const chunks = chunkSpeechText(text, 360);
+    const chunks = chunkSpeechText(text, 550);
     const segments = chunks.map(c => ({
       text: c,
       voiceRole: character ? 'character' : voiceRole,
       characterId: character?.id || 'narrator',
+      gender: character?.gender || 'male',
       pitchHz: character?.pitchHz || 115,
+      voiceStyle: character?.voiceStyle || '',
       label
     }));
     return this.speakSegments(segments);

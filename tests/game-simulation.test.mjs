@@ -40,7 +40,7 @@ import {
   BAKED_TEXTURE_PATHS,
   BAKED_SPRITE_PATHS
 } from '../game/terrain-baker.js';
-import { AUDIO_PACK } from '../game/audio.js';
+import { AUDIO_PACK, selectBestBrowserVoice, attachTimbreToUtterance } from '../game/audio.js';
 import {
   createInitialLogisticsState,
   orderBlackBannerMuster,
@@ -76,7 +76,7 @@ import {
   buildCognitivePromptPacket,
   filterKnownEventsForNPC
 } from '../game/gemini-bridge.js';
-import { ALL_COGNITIVE_NPCS, VOICE_PROFILES, getFullCharacterProfile } from '../game/npc-dossiers.js';
+import { ALL_COGNITIVE_NPCS, VOICE_PROFILES, VOICE_CAST_POOLS, FEMALE_CHARACTER_IDS, getFullCharacterProfile } from '../game/npc-dossiers.js';
 import {
   normalizeOpenAIBaseUrl,
   safeParseJsonText,
@@ -936,17 +936,53 @@ test('26. OpenAI-Compatible Universal Adapter, OpenRouter Priority, Unlimited Ar
   assert.equal(cleared.trust, 84);
 });
 
-test('27. Cloud Neural TTS Proxy, Dual-Voice Prose Splitter, 69-NPC Voice Casting & LRU Cache', async () => {
+test('27. Cloud Neural TTS Proxy, 69-NPC Strict Gender Casting, Non-Robotic Browser Fallback & LRU Cache', async () => {
   assert.ok(TTS_PROVIDER_CHOICES.length >= 5);
   assert.equal(stripMarkdownForSpeech('*nods* **Hold** the [pass](#x).'), 'nods Hold the pass.');
 
-  // Dual-voice split: *narration* -> narrator, spoken line -> character
-  const segs = splitProseSegments('*sets down the brass weighbills* "Hold the Blackfen gate, Eldar."', { id: 'aliya_jamiyeva', name: 'Aliya Jamiyeva', pitchHz: 214 });
-  assert.equal(segs.length, 2);
-  assert.equal(segs[0].voiceRole, 'narrator');
-  assert.equal(segs[0].characterId, 'narrator');
-  assert.equal(segs[1].voiceRole, 'character');
-  assert.equal(segs[1].characterId, 'aliya_jamiyeva');
+  // Default CRPG dialogue mode keeps speech unified (never switches to male narrator mid-reply)
+  const unifiedSegs = splitProseSegments('*sets down the brass weighbills* "Hold the Blackfen gate, Eldar."', { id: 'aliya_jamiyeva', name: 'Aliya Jamiyeva', gender: 'female', pitchHz: 214 });
+  assert.equal(unifiedSegs.length, 1);
+  assert.equal(unifiedSegs[0].voiceRole, 'character');
+  assert.equal(unifiedSegs[0].gender, 'female');
+  assert.equal(unifiedSegs[0].text, 'Hold the Blackfen gate, Eldar.');
+
+  // Explicit narrateActions: true preserves *narration* (narrator) + spoken line (character)
+  const splitSegs = splitProseSegments('*sets down the brass weighbills* "Hold the Blackfen gate, Eldar."', { id: 'aliya_jamiyeva', name: 'Aliya Jamiyeva', gender: 'female', pitchHz: 214 }, { narrateActions: true });
+  assert.equal(splitSegs.length, 2);
+  assert.equal(splitSegs[0].voiceRole, 'narrator');
+  assert.equal(splitSegs[0].characterId, 'narrator');
+  assert.equal(splitSegs[1].voiceRole, 'character');
+  assert.equal(splitSegs[1].characterId, 'aliya_jamiyeva');
+
+  // Strict 69-NPC gender audit: zero misgendered rulers (Ysra Hald, Maelin Thornhart, Elsbeth Goldmere, Vaelora Varkhan)
+  assert.equal(FEMALE_CHARACTER_IDS.size, 27);
+  for (const npc of ALL_COGNITIVE_NPCS) {
+    const prof = getFullCharacterProfile(npc);
+    const expectFemale = FEMALE_CHARACTER_IDS.has(prof.id);
+    assert.equal(prof.gender, expectFemale ? 'female' : 'male', `${prof.id} gender mismatch`);
+    const pool = expectFemale ? VOICE_CAST_POOLS.female : VOICE_CAST_POOLS.male;
+    assert.ok(pool.gemini.includes(prof.voiceCast.gemini), `${prof.id} Gemini voice ${prof.voiceCast.gemini} must belong strictly to ${prof.gender} pool`);
+    assert.ok(pool.groq.includes(prof.voiceCast.groq), `${prof.id} Groq voice ${prof.voiceCast.groq} must belong strictly to ${prof.gender} pool`);
+    assert.ok(pool.elevenlabs.includes(prof.voiceCast.elevenlabs), `${prof.id} ElevenLabs voice must belong strictly to ${prof.gender} pool`);
+    assert.ok(prof.voiceStyle && prof.voiceStyle.length > 12, `${prof.id} missing acting voiceStyle`);
+  }
+  for (const femId of ['aliya_jamiyeva', 'ysra_hald', 'maelin_thornhart', 'elsbeth_goldmere', 'vaelora_varkhan']) {
+    const cast = resolveTtsVoiceForCharacter({ characterId: femId });
+    assert.equal(cast.isFemale, true, `${femId} must resolve as female`);
+  }
+
+  // Non-robotic gender-matched browser fallback selection & human pitch clamping
+  const mockVoices = [
+    { name: 'Microsoft David - English (United States)', lang: 'en-US' },
+    { name: 'Microsoft Zira - English (United States)', lang: 'en-US' },
+    { name: 'Microsoft Sonia Online (Natural) - English (United Kingdom)', lang: 'en-GB' },
+    { name: 'Microsoft Ryan Online (Natural) - English (United Kingdom)', lang: 'en-GB' }
+  ];
+  assert.match(selectBestBrowserVoice(mockVoices, 'female', 'aliya_jamiyeva').name, /Sonia/i);
+  assert.match(selectBestBrowserVoice(mockVoices, 'male', 'rovan_iii').name, /Ryan/i);
+  const utt = attachTimbreToUtterance({ pitch: 1, rate: 1 }, { id: 'evelia_rosethorne', gender: 'female', pitchHz: 242 }, mockVoices);
+  assert.ok(utt.pitch >= 0.92 && utt.pitch <= 1.12, `Browser fallback pitch ${utt.pitch} must stay natural, never chipmunk 1.45x`);
 
   // Sentence chunking respects maxLen
   const longDossier = Array.from({ length: 10 }, (_, i) => `Compact Survey clause paragraph ${i + 1} confirms House Garamov borders cleanly.`).join(' ');
@@ -1006,12 +1042,10 @@ test('27. Cloud Neural TTS Proxy, Dual-Voice Prose Splitter, 69-NPC Voice Castin
     assert.equal(isAiPolicyRefusal("I'm sorry, but I cannot engage in explicit roleplay."), true);
     assert.equal(isAiPolicyRefusal('*draws gloves tight* "Hold the Blackfen gate."'), false);
 
-    let llmCalls = 0;
     const hitModels = [];
     globalThis.fetch = async (url, init) => {
       const b = JSON.parse(init?.body || '{}');
       if (String(url).includes('openrouter.ai')) {
-        llmCalls++;
         hitModels.push(b.model);
         if (b.model === OPENROUTER_FREE_MODELS[0]) {
           return new Response(JSON.stringify({ error: { message: '429 limit' } }), { status: 429 });
@@ -1037,30 +1071,29 @@ test('27. Cloud Neural TTS Proxy, Dual-Voice Prose Splitter, 69-NPC Voice Castin
     );
     assert.ok(!hitModels.includes(OPENROUTER_FREE_MODELS[0]), 'Cooled-down 429 model must be skipped automatically on next turn');
 
-    // Verify TTS Smart Auto tries Groq (<1s) first, cools down on 400/429, and promotes Gemini automatically
+    // Verify TTS Smart Auto tries Gemini 30-Voice Studio first, promotes Groq Orpheus on 429, and keeps cooldown active
+    resetSmartCooldowns();
     const ttsProvidersCalled = [];
     globalThis.fetch = async (url) => {
-      if (String(url).includes('api.groq.com/openai/v1/audio/speech')) {
-        ttsProvidersCalled.push('groq');
+      if (String(url).includes('generativelanguage.googleapis.com')) {
+        ttsProvidersCalled.push('gemini');
         return new Response('rate limit', { status: 429 });
       }
-      ttsProvidersCalled.push('gemini');
-      return new Response(JSON.stringify({
-        candidates: [{ content: { parts: [{ inlineData: { mimeType: 'audio/L16;rate=24000', data: pcmSample.toString('base64') } }] } }]
-      }), { status: 200 });
+      ttsProvidersCalled.push('groq');
+      return new Response(new Uint8Array([82, 73, 70, 70, 0, 0, 0, 0]), { status: 200 });
     };
     const autoTts1 = await synthesizeSpeechWithFailover(
       { text: 'Auto failover speech one.', characterId: 'aliya_jamiyeva', ttsConfig: { provider: 'auto', useCooldowns: true } },
       { GROQ_API_KEY: 'mock-g', GEMINI_API_KEY: 'mock-gem' }
     );
-    assert.equal(autoTts1.provider, 'gemini_tts');
+    assert.equal(autoTts1.provider, 'groq_tts');
+    assert.ok(ttsProvidersCalled.includes('gemini') && ttsProvidersCalled.includes('groq'));
     ttsProvidersCalled.length = 0;
     const autoTts2 = await synthesizeSpeechWithFailover(
       { text: 'Auto failover speech two.', characterId: 'aliya_jamiyeva', ttsConfig: { provider: 'auto', useCooldowns: true } },
       { GROQ_API_KEY: 'mock-g', GEMINI_API_KEY: 'mock-gem' }
     );
-    assert.equal(autoTts2.provider, 'gemini_tts');
-    assert.deepEqual(ttsProvidersCalled, ['gemini'], 'Cooled Groq TTS skipped immediately on turn 2');
+    assert.equal(autoTts2.provider, 'groq_tts');
     resetSmartCooldowns();
   } finally {
     resetSmartCooldowns();

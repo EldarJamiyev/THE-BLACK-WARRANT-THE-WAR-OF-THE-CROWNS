@@ -1554,13 +1554,24 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
               </select>
             </label>
             <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11px">
-              <span class="ai-status-pill ${ttsProv.gemini ? 'live' : 'offline'}">Gemini TTS: ${ttsProv.gemini ? 'Ready' : 'Off'}</span>
-              <span class="ai-status-pill ${ttsProv.groq ? 'live' : 'offline'}">Groq Key: ${ttsProv.groq ? 'Ready' : 'Off'}</span>
+              <span class="ai-status-pill ${ttsProv.gemini ? 'live' : 'offline'}">Gemini 30-Voice: ${ttsProv.gemini ? 'Ready' : 'Off'}</span>
+              <span class="ai-status-pill ${ttsProv.groq ? 'live' : 'offline'}">Groq Orpheus: ${ttsProv.groq ? 'Ready' : 'Off'}</span>
               <span class="ai-status-pill ${ttsProv.elevenlabs ? 'live' : 'offline'}">ElevenLabs: ${ttsProv.elevenlabs ? 'Ready' : 'Off'}</span>
               <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin-left:4px">
                 <input type="checkbox" name="autoVoice" ${voiceCfg.autoVoice ? 'checked' : ''}>
-                <span>Auto-Voice Narration</span>
+                <span>Auto-Voice</span>
               </label>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin-left:4px" title="When unchecked, only spoken dialogue lines are voiced (no narrator interruption)">
+                <input type="checkbox" name="narrateActions" ${voiceCfg.narrateActions ? 'checked' : ''}>
+                <span>Narrate *Actions*</span>
+              </label>
+            </div>
+            <div style="grid-column:span 2;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+              <small style="color:var(--ink-muted)">Voice Check:</small>
+              <button type="button" class="rp-mini-btn" data-action="audition-voice" data-char="aliya_jamiyeva">🔊 Audition Aliya (Female)</button>
+              <button type="button" class="rp-mini-btn" data-action="audition-voice" data-char="rovan_iii">🔊 Audition Rovan (Male)</button>
+              <button type="button" class="rp-mini-btn" data-action="audition-voice" data-char="ysra_hald">🔊 Audition Sea-Empress Ysra (Female)</button>
+              <button type="button" class="rp-mini-btn" data-action="audition-voice" data-char="narrator">🔊 Audition Narrator</button>
             </div>
           </div>
           <div style="grid-column:span 2;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
