@@ -105,7 +105,7 @@ export function computeAnalyticalHillshade(wx, wy, delta = 42) {
   const ey = sampleWorldElevation(wx, wy + delta) - sampleWorldElevation(wx, wy - delta);
   // NW 315° light vector: (-0.7071, -0.7071)
   const slopeLit = (-ex * 0.7071 - ey * 0.7071) * 3.8;
-  return Math.max(0.22, Math.min(1.18, 0.74 + slopeLit));
+  return Math.max(0.08, Math.min(1.0, 0.72 + slopeLit));
 }
 
 export class TerrainChunkBaker {

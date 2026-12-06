@@ -305,35 +305,56 @@ export function sampleWorldElevation(x, y) {
   }
 
   const baseLand = (1.0 + coastHarmonic) - r;
-  const fractalDetail = (fbm2D(wu * 9.5, wv * 9.5, 5, 8420914) - 0.48) * 0.42;
-  let elev = baseLand * 0.85 + fractalDetail;
+  const fractalDetail = (fbm2D(wu * 9.5, wv * 9.5, 5, 8420914) - 0.48) * 0.28;
+  // Smooth continental plateau (eliminates the conical pyramid peak at center cx,cy)
+  const shelf = baseLand >= 0
+    ? 0.06 + 0.22 * (1.0 - Math.exp(-baseLand * 3.8))
+    : baseLand * 0.92;
+  let elev = shelf + fractalDetail * (baseLand >= 0 ? 0.65 : 1.0);
 
   // Combine with Hollow Crown peninsula
   elev = Math.max(elev, hollowElev);
 
   if (elev >= 0) {
-    // Sculpt canonical mountain ranges:
-    // A) Night's Crown (5,460 m) & Garamov Domain 565 km Alpine Ring
-    const dNightsCrown = Math.hypot((x - 5640) / 680, (y - 2950) / 540);
+    // Broad rolling biome undulations across interior plains
+    elev += (fbm2D(u * 18.0, v * 18.0, 4, 202611) - 0.45) * 0.14;
+
+    // A) Night's Crown (5,460 m) & Northern Garam / Garamov Tectonic Alpine Spine
+    const dNightsCrown = Math.hypot((x - 5640) / 1450, (y - 2850) / 620);
     if (dNightsCrown < 1.35) {
-      const alpine = ridgedFbm2D(u * 14, v * 14, 4, 3842) * (1.35 - dNightsCrown) * 0.68;
+      const spine = Math.exp(-Math.pow((y - (2820 + Math.sin(u * 26) * 180)) / 420, 2));
+      const alpine = ridgedFbm2D(u * 16, v * 16, 5, 3842) * (0.42 + 0.36 * spine) * (1.35 - dNightsCrown);
       elev += alpine;
     }
 
-    // B) Avarran Passchain & Falcrest Alpine Spine
-    const dAvarran = Math.hypot((x - 4100) / 820, (y - 4300) / 680);
-    if (dAvarran < 1.2) {
-      elev += ridgedFbm2D(u * 13, v * 13, 4, 4410) * (1.2 - dAvarran) * 0.52;
+    // B) Avarran Passchain & Falcrest Western Highlands
+    const dAvarran = Math.hypot((x - 4100) / 1100, (y - 4250) / 760);
+    if (dAvarran < 1.25) {
+      elev += ridgedFbm2D(u * 14, v * 14, 4, 4410) * (1.25 - dAvarran) * 0.48;
     }
 
-    // C) Ashen Highlands around Aurevannis
-    const dAshen = Math.hypot((x - 5900) / 890, (y - 5950) / 610);
-    if (dAshen < 1.15) {
-      elev += ridgedFbm2D(u * 11, v * 11, 3, 5950) * (1.15 - dAshen) * 0.36;
+    // C) Ashen Highlands & Volcanic Ridge around Aurevannis
+    const dAshen = Math.hypot((x - 5900) / 1080, (y - 5950) / 680);
+    if (dAshen < 1.2) {
+      elev += ridgedFbm2D(u * 12, v * 12, 4, 5950) * (1.2 - dAshen) * 0.38;
     }
 
-    // D) Sunken Blackfen Marsh Basin (depress elevation into low reeded wetland)
-    const dBlackfen = Math.hypot((x - 7450) / 560, (y - 4680) / 420);
+    // D) Steppe Escarpment & Foothills near Ordu-Tengir / Silvercross
+    const dSteppe = Math.hypot((x - 10200) / 1150, (y - 3400) / 860);
+    if (dSteppe < 1.2) {
+      elev += ridgedFbm2D(u * 12, v * 12, 4, 7119) * (1.2 - dSteppe) * 0.32;
+    }
+
+    // E) Hollow Crown Obsidian Crags
+    if (x > 13200 && y > 5400) {
+      const dCrags = Math.hypot((x - 14750) / 1150, (y - 6350) / 820);
+      if (dCrags < 1.2) {
+        elev += ridgedFbm2D(u * 15, v * 15, 4, 9103) * (1.2 - dCrags) * 0.36;
+      }
+    }
+
+    // F) Sunken Blackfen Marsh Basin & Ordel Lowland Valley
+    const dBlackfen = Math.hypot((x - 7450) / 640, (y - 4680) / 460);
     if (dBlackfen < 1.0) {
       elev = Math.min(elev, 0.04 + dBlackfen * 0.14);
     }
