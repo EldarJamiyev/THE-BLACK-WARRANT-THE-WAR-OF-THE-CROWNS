@@ -821,6 +821,7 @@ test('26. OpenAI-Compatible Universal Adapter, OpenRouter Priority, Unlimited Ar
   assert.equal(AI_ENGINE_PRESETS.locally_uncensored.baseUrl, 'http://localhost:8129/v1');
   assert.equal(AI_ENGINE_PRESETS.ollama.baseUrl, 'http://localhost:11434/v1');
   assert.equal(AI_ENGINE_PRESETS.mistral.baseUrl, 'https://api.mistral.ai/v1');
+  assert.equal(AI_ENGINE_PRESETS.openrouter_roleplay.baseUrl, 'https://openrouter.ai/api/v1');
 
   // Verify JSON stripping for <think> blocks and markdown code fences + simplified OpenAI keys
   const fenced = safeParseJsonText('<think>internal monologue</think>\n```json\n{"dialogue":"Steel stays dry.","trustDelta":4,"legalDelta":2,"whisperAdvice":"Hold the toll bar."}\n```');
@@ -831,12 +832,16 @@ test('26. OpenAI-Compatible Universal Adapter, OpenRouter Priority, Unlimited Ar
   const origFetch = globalThis.fetch;
   const calledUrls = [];
   const calledModels = [];
+  const capturedPayloads = [];
+  const capturedHeaders = [];
   try {
     let callIdx = 0;
     globalThis.fetch = async (url, init) => {
       calledUrls.push(String(url));
       const body = JSON.parse(init?.body || '{}');
       calledModels.push(body.model);
+      capturedPayloads.push(body);
+      capturedHeaders.push(init?.headers || {});
       callIdx++;
       if (callIdx === 1) {
         return new Response(JSON.stringify({ error: { message: 'rate limited' } }), { status: 429 });
@@ -872,11 +877,37 @@ test('26. OpenAI-Compatible Universal Adapter, OpenRouter Priority, Unlimited Ar
     assert.equal(mistralRes.mode, 'LIVE_MISTRAL');
     assert.equal(mistralRes.provider, 'mistral');
     assert.ok(calledUrls.some(u => u.includes('api.mistral.ai/v1/chat/completions')));
+
+    // Verify Locally Uncensored (8129) sends thinking-off kwargs, max_tokens <= 420 & Bearer token
+    capturedPayloads.length = 0;
+    capturedHeaders.length = 0;
+    const localRes = await queryProvidersWithFailover(
+      { speaker: { id: 'aliya_jamiyeva', name: 'Aliya Jamiyeva', title: 'Grand Duchess', role: 'companion_spouse' }, playerPrompt: 'Step closer by the hearth.' },
+      null,
+      { LOCAL_LLM_API_KEY: 'mock-local-token' },
+      { preset: 'locally_uncensored', baseUrl: 'http://localhost:8129/v1', model: 'qwen-3.5-9b-abliterated', strictEndpoint: true }
+    );
+    assert.equal(localRes.mode, 'LIVE_LOCAL');
+    assert.equal(capturedPayloads[0].chat_template_kwargs?.enable_thinking, false);
+    assert.ok(capturedPayloads[0].max_tokens <= 420);
+    assert.equal(capturedHeaders[0].Authorization, 'Bearer mock-local-token');
+
+    // Verify OR Roleplay custom slug sends reasoning.effort = 'none'
+    capturedPayloads.length = 0;
+    const rpRes = await queryProvidersWithFailover(
+      { speaker: { id: 'aliya_jamiyeva', name: 'Aliya Jamiyeva', title: 'Grand Duchess', role: 'companion_spouse' }, playerPrompt: 'Speak candidly.' },
+      null,
+      { OPENROUTER_API_KEY: 'mock-openrouter-key' },
+      { preset: 'openrouter_roleplay', openrouterCustomModel: 'cognitivecomputations/dolphin-mistral-24b-venice-edition', strictEndpoint: true }
+    );
+    assert.equal(rpRes.mode, 'LIVE_OPENROUTER');
+    assert.equal(capturedPayloads[0].model, 'cognitivecomputations/dolphin-mistral-24b-venice-edition');
+    assert.equal(capturedPayloads[0].reasoning?.effort, 'none');
   } finally {
     globalThis.fetch = origFetch;
   }
 
-  // Unlimited archiveLog memory recall across > 25 turns
+  // Unlimited archiveLog memory recall across > 25 turns + 1-click Reset Memory
   const sim = new GameSimulation();
   const rp = new RoleplayEngine(sim);
   rp.brain.recordExchange('aliya_jamiyeva', { playerText: 'Store amethyst ring at Ironvein vault for winter bailout', npcReply: 'Locked beneath deep vault stone.', day: 1 });
@@ -888,4 +919,9 @@ test('26. OpenAI-Compatible Universal Adapter, OpenRouter Priority, Unlimited Ar
   assert.equal(rec.archiveLog.length, 25, 'archiveLog stores unlimited turns without truncation');
   const recalled = rp.brain.getRelevantMemories('aliya_jamiyeva', 'Where is the amethyst ring vault?');
   assert.ok(recalled.some(line => line.includes('amethyst ring')), 'Relevant past memory from Day 1 recalled after 25 turns');
+
+  const cleared = rp.resetParleyMemory('aliya_jamiyeva');
+  assert.equal(cleared.shortTerm.length, 0);
+  assert.equal(cleared.archiveLog.length, 0);
+  assert.equal(cleared.trust, 84);
 });

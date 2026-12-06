@@ -31,19 +31,27 @@ export const AI_ENGINE_PRESETS = Object.freeze({
     needsKey: true,
     badge: 'LIVE_OPENROUTER'
   },
+  openrouter_roleplay: {
+    id: 'openrouter_roleplay',
+    label: 'OR Roleplay / Custom Slug (2-3s Uncensored)',
+    baseUrl: 'https://openrouter.ai/api/v1',
+    model: 'cognitivecomputations/dolphin-mistral-24b-venice-edition',
+    needsKey: true,
+    badge: 'LIVE_OPENROUTER'
+  },
+  ollama: {
+    id: 'ollama',
+    label: 'Ollama Unlimited Local (http://localhost:11434/v1 · dolphin-mistral:7b)',
+    baseUrl: 'http://localhost:11434/v1',
+    model: 'dolphin-mistral:7b',
+    needsKey: false,
+    badge: 'LIVE_LOCAL'
+  },
   locally_uncensored: {
     id: 'locally_uncensored',
     label: 'Locally Uncensored (http://localhost:8129/v1 · Qwen 3.5 9B Abliterated)',
     baseUrl: 'http://localhost:8129/v1',
     model: 'qwen-3.5-9b-abliterated',
-    needsKey: false,
-    badge: 'LIVE_LOCAL'
-  },
-  ollama: {
-    id: 'ollama',
-    label: 'Ollama Local (http://localhost:11434/v1)',
-    baseUrl: 'http://localhost:11434/v1',
-    model: 'qwen2.5-coder:14b',
     needsKey: false,
     badge: 'LIVE_LOCAL'
   },
@@ -99,11 +107,20 @@ export const AI_ENGINE_PRESETS = Object.freeze({
 
 export const OPENROUTER_FREE_MODEL_CHOICES = Object.freeze([
   'nvidia/nemotron-3-ultra-550b-a55b:free',
+  'nvidia/nemotron-3.5-super-vl:free',
   'google/gemma-4-31b-it:free',
   'nvidia/nemotron-3.5-lightning:free',
   'recursive/flint-v1.1:free',
   'google/gemma-4-26b-a4b-it:free',
   'openrouter/free'
+]);
+
+export const OPENROUTER_ROLEPLAY_MODEL_SUGGESTIONS = Object.freeze([
+  'cognitivecomputations/dolphin-mistral-24b-venice-edition',
+  'thedrummer/cydonia-24b-v4.1',
+  'gryphe/mythomax-l2-13b',
+  'nousresearch/hermes-4-405b',
+  ...OPENROUTER_FREE_MODEL_CHOICES
 ]);
 
 const bridgeConfig = {
@@ -113,7 +130,8 @@ const bridgeConfig = {
   timeoutMs: 42000,
   lastModeBadge: 'OFFLINE_FALLBACK',
   lastProvider: 'offline',
-  serverProviders: null
+  serverProviders: null,
+  localEngines: null
 };
 
 export function getAIEngineSettings() {
@@ -122,6 +140,7 @@ export function getAIEngineSettings() {
     baseUrl: '',
     apiKey: '',
     model: bridgeConfig.model || OPENROUTER_FREE_MODEL_CHOICES[0],
+    openrouterCustomModel: 'cognitivecomputations/dolphin-mistral-24b-venice-edition',
     strictEndpoint: false
   };
   if (typeof window === 'undefined' || !window.localStorage) return def;
@@ -187,9 +206,10 @@ export async function probeLiveCognitiveProxy() {
       if (res.ok) {
         const info = await res.json();
         bridgeConfig.serverProviders = info?.providers || null;
+        bridgeConfig.localEngines = info?.localEngines || null;
         const p = info?.providers || {};
         const hasLocalPreset = ['locally_uncensored', 'ollama', 'koboldcpp', 'custom'].includes(userCfg.preset) && userCfg.baseUrl;
-        const hasAny = hasLocalPreset || Boolean(userCfg.apiKey) || (p.openrouter || p.groq || p.gemini || p.mistral || p.custom);
+        const hasAny = hasLocalPreset || Boolean(userCfg.apiKey) || (p.openrouter || p.groq || p.gemini || p.mistral || p.ollama || p.locallyUncensored || p.custom);
         if (hasAny) {
           const presetInfo = AI_ENGINE_PRESETS[userCfg.preset];
           const chosenModel = userCfg.model || info.activeModel || OPENROUTER_FREE_MODEL_CHOICES[0];
@@ -226,6 +246,8 @@ export function getGeminiBridgeStatus() {
     onlineConfigured: Boolean(activeEndpoint && userCfg.preset !== 'offline'),
     model: userCfg.model || runtimeCfg?.model || bridgeConfig.model,
     offlineGuaranteed: true,
+    serverProviders: bridgeConfig.serverProviders,
+    localEngines: bridgeConfig.localEngines,
     indexedCards: storyCardBridge.cards.length || storyCardBridge.coreCards.length,
     label: (activeEndpoint && userCfg.preset !== 'offline')
       ? `[${badge.replace(/_/g, ' ')}] ${(userCfg.model || bridgeConfig.model || '').split('/').pop()}`
@@ -317,6 +339,7 @@ export function buildCognitivePromptPacket({
       id: character?.id,
       name: character?.name,
       title: character?.title,
+      role: character?.role || '',
       polityId: character?.polityId,
       toneTag: character?.toneTag || 'Compact Envoy',
       pitchHz: character?.pitchHz || 130,
@@ -522,9 +545,13 @@ export async function generateCognitiveResponse(params) {
     const url = bridgeConfig.endpointUrl || runtimeCfg?.endpointUrl;
     if (url) {
       const isProxyPath = url.startsWith('/api/');
+      const isLocalTarget = ['locally_uncensored', 'ollama', 'koboldcpp'].includes(userCfg.preset)
+        || /localhost|127\.0\.0\.1/i.test(userCfg.baseUrl || (!isProxyPath ? url : ''));
+      const reqTimeoutMs = isLocalTarget ? 185000 : bridgeConfig.timeoutMs;
+      let timer = null;
       try {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), bridgeConfig.timeoutMs);
+        timer = setTimeout(() => controller.abort(new Error(`AI request timed out after ${Math.round(reqTimeoutMs / 1000)}s`)), reqTimeoutMs);
         let resp;
         if (isProxyPath) {
           resp = await fetch(url, {
@@ -548,7 +575,7 @@ export async function generateCognitiveResponse(params) {
                 { role: 'system', content: `You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}. Reply in character with *action* and "dialogue". Return JSON with reply_text, emotional_state, hidden_thought.` },
                 { role: 'user', content: packet.playerPrompt || 'Continue.' }
               ],
-              max_tokens: 680,
+              max_tokens: isLocalTarget ? 420 : 680,
               temperature: 0.8
             }),
             signal: controller.signal
@@ -587,8 +614,9 @@ export async function generateCognitiveResponse(params) {
           return { ok: false, error: true, mode: 'LIVE_ERROR', errorCode: resp.status, errorMessage: errMsg };
         }
       } catch (err) {
+        if (timer) clearTimeout(timer);
         if (!params.allowOfflineFallback) {
-          return { ok: false, error: true, mode: 'LIVE_ERROR', errorCode: 503, errorMessage: err.message || 'Endpoint unreachable' };
+          return { ok: false, error: true, mode: 'LIVE_ERROR', errorCode: 503, errorMessage: err?.message || 'Endpoint unreachable or timed out' };
         }
       }
     }

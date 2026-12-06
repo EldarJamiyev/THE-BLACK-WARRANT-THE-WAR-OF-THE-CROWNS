@@ -180,6 +180,42 @@ export class CognitiveNPCBrain {
     return scored.slice(0, limit).map(x => x.line);
   }
 
+  /**
+   * Reset a single character's accumulated chat transcript/memories back to clean canon Day 1 state
+   * (useful after an out-of-character or aligned cloud reply pollutes a character's ledger).
+   */
+  clearCharacterMemory(charId) {
+    this.ensureInitialized();
+    const base = ALL_COGNITIVE_NPCS.find(c => c.id === charId);
+    const initRel = base?.initialRelation || { trust: 50, standing: 50, deterrence: 50 };
+    const prev = this.state.npcMemories[charId] || {};
+    this.state.npcMemories[charId] = {
+      ...prev,
+      id: charId,
+      trust: initRel.trust,
+      standing: initRel.standing,
+      deterrence: initRel.deterrence,
+      respect: initRel.respect ?? Math.round((initRel.trust + initRel.standing) * 0.5),
+      loyalty: initRel.loyalty ?? (base?.polityId === 'garamov_domain' ? 78 : 42),
+      affection: initRel.affection ?? (charId === 'aliya_jamiyeva' ? 86 : 45),
+      fear: initRel.fear ?? Math.round((initRel.deterrence ?? 50) * 0.5),
+      resentment: initRel.resentment ?? 8,
+      memories: [
+        base?.polityId === 'garamov_domain'
+          ? 'Sworn to House Garamov at Blackthorne Keep.'
+          : 'Received initial reports of King Aldric III\'s death in Valedorn.'
+      ],
+      shortTerm: [],
+      episodic: [],
+      archiveLog: [],
+      longTermSummary: '',
+      turnCount: 0,
+      innerThoughtRevealed: false
+    };
+    this.state.resolvedTopics[charId] = [];
+    return this.state.npcMemories[charId];
+  }
+
   adjustRelations(
     charId,
     { trust = 0, standing = 0, deterrence = 0, respect = 0, loyalty = 0, affection = 0, resentment = 0 },

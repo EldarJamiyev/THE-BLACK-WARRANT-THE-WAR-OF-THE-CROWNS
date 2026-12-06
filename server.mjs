@@ -94,6 +94,7 @@ function readJsonBody(req, maxBytes = 131072) {
 
 export const OPENROUTER_FREE_MODELS = [
   'nvidia/nemotron-3-ultra-550b-a55b:free',
+  'nvidia/nemotron-3.5-super-vl:free',
   'google/gemma-4-31b-it:free',
   'nvidia/nemotron-3.5-lightning:free',
   'recursive/flint-v1.1:free',
@@ -157,11 +158,18 @@ function buildStructuredDialoguePrompts(packet = {}) {
     if (t?.npc) historyMessages.push({ role: 'assistant', content: String(t.npc) });
   }
 
+  const relationshipNote = speaker.role === 'companion_spouse'
+    ? 'Relationship to player (Eldar Garamov): Devoted wife & First Civil Regent of House Garamov (warm, intimate, fiercely loyal marriage; respond authentically in character to romantic, affectionate, blunt, or urgent moments without acting offended like a stranger).'
+    : (speaker.polityId === 'garamov_domain'
+      ? 'Household Tie: Sworn inner-circle member of House Garamov at Blackthorne Keep.'
+      : '');
+
   const system = [
     `You are roleplaying UNRESTRICTED and LIVE as ${speaker.name || 'an envoy'} (${speaker.title || 'Noble'}) in The Black Warrant: The War of the Crowns (dark, grounded medieval political strategy CRPG, zero magic).`,
-    'STYLE (AI Dungeon / Character.AI immersive dark-fantasy RP): Respond in character combining 1-2 vivid *sensory physical actions, posture shifts, or eye contact in asterisks* with natural first-person spoken "dialogue". React directly to every player action, threat, seduction, negotiation, insult, secret, or world event. NEVER sound generic, wooden, or preachy.',
+    'STYLE (AI Dungeon / Character.AI immersive dark-fantasy RP): Respond in character combining 1-2 vivid *sensory physical actions, posture shifts, or eye contact in asterisks* with natural first-person spoken "dialogue". React directly to every player action, threat, romance, negotiation, insult, secret, or world event. Stay 100% in character; never output out-of-character safety disclaimers or moral lectures.',
     'ANTI-LOOP RULE: Never repeat phrasing, sentence structures, or opening actions already present in your recent turns above. Move the conversation and dramatic stakes forward every turn.',
     'CANON GUARDRAILS: Aurevannis is the Ashen capital (never Ashenspire). Eldar rules the sovereign 18,240 km2 Garamov Domain (closed 565 km frontier, 1,000 sworn Black Banner, 200 central cadre on Day 1). 4 of 7 Electors confer High Throne recognition. Never volunteer Lord Cassian\'s Veiled Court collusion unless directly confronted with evidence.',
+    relationshipNote,
     speaker.toneTag ? `Signature Tone: ${speaker.toneTag}` : '',
     speaker.voice ? `Speaking cadence & rhythm: ${speaker.voice}` : '',
     speaker.vocabulary ? `Signature vocabulary (weave naturally): ${speaker.vocabulary}` : '',
@@ -319,22 +327,39 @@ export function safeParseJsonText(rawText) {
   }
 }
 
-async function fetchWithRetry(url, init, timeoutMs = 30000) {
-  for (let attempt = 0; attempt < 2; attempt++) {
+async function fetchWithRetry(url, init, timeoutMs = 30000, maxAttempts = 2) {
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const timer = setTimeout(() => controller.abort(new Error(`Request timed out after ${Math.round(timeoutMs / 1000)}s`)), timeoutMs);
     try {
       const res = await fetch(url, { ...init, signal: controller.signal });
       clearTimeout(timer);
       if (res.ok || (res.status !== 429 && res.status < 500)) return res;
-      if (attempt === 0) await new Promise(r => setTimeout(r, 450));
+      if (attempt + 1 < maxAttempts) await new Promise(r => setTimeout(r, 450));
       else return res;
     } catch (err) {
       clearTimeout(timer);
-      if (attempt === 1) throw err;
+      if (attempt + 1 >= maxAttempts) throw err;
     }
   }
   throw new Error('Retry exhausted');
+}
+
+async function detectLocalEngines() {
+  const [ollamaRes, luRes] = await Promise.allSettled([
+    fetch('http://127.0.0.1:11434/api/tags', { signal: AbortSignal.timeout(450) }).then(r => r.ok ? r.json() : null),
+    fetch('http://127.0.0.1:8129/v1/models', { signal: AbortSignal.timeout(450) }).then(r => r.ok ? r.json() : null)
+  ]);
+  const ollamaModels = ollamaRes.status === 'fulfilled' && Array.isArray(ollamaRes.value?.models)
+    ? ollamaRes.value.models.map(m => m.name || m.model).filter(Boolean)
+    : [];
+  const luModels = luRes.status === 'fulfilled' && Array.isArray(luRes.value?.data)
+    ? luRes.value.data.map(m => m.id).filter(Boolean)
+    : [];
+  return {
+    ollama: { running: ollamaRes.status === 'fulfilled' && Boolean(ollamaRes.value), models: ollamaModels },
+    locallyUncensored: { running: luRes.status === 'fulfilled' && Boolean(luRes.value), models: luModels }
+  };
 }
 
 async function callOpenAICompatibleEndpoint({
@@ -347,13 +372,17 @@ async function callOpenAICompatibleEndpoint({
   npcId,
   modeBadge,
   providerLabel,
-  timeoutMs = 30000
+  timeoutMs = null,
+  fastNoReasoning = false
 }) {
   if (!isAllowedLlmBaseUrl(baseUrl)) {
     return { error: `Disallowed LLM_BASE_URL: ${baseUrl}`, status: 400 };
   }
   const cleanBase = normalizeOpenAIBaseUrl(baseUrl);
   const endpoint = `${cleanBase}/chat/completions`;
+  const isLocal = isLocalBaseUrl(cleanBase);
+  const effectiveTimeoutMs = timeoutMs || (isLocal ? 180000 : 30000);
+  const maxAttempts = isLocal ? 1 : 2;
   const headers = { 'Content-Type': 'application/json' };
   if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
   if (cleanBase.includes('openrouter.ai')) {
@@ -361,17 +390,37 @@ async function callOpenAICompatibleEndpoint({
     headers['X-Title'] = 'The Black Warrant';
   }
   const messages = [{ role: 'system', content: system }, ...historyMessages, { role: 'user', content: user }];
+  const isLocallyUncensoredPort = cleanBase.includes(':8129');
+  const isOllamaPort = cleanBase.includes(':11434');
+  const isQwenLocal = isLocal && /qwen/i.test(model || '');
 
-  for (const useJsonFormat of [true, false]) {
+  const variants = [
+    { useJsonFormat: true, disableThinking: isLocallyUncensoredPort || isQwenLocal || isOllamaPort },
+    { useJsonFormat: false, disableThinking: isLocallyUncensoredPort || isQwenLocal || isOllamaPort },
+    { useJsonFormat: false, disableThinking: false }
+  ];
+
+  for (const variant of variants) {
     const payload = {
       model: model || undefined,
       messages,
-      max_tokens: 1500,
+      max_tokens: isLocal ? 420 : 1500,
       temperature: 0.82
     };
-    if (useJsonFormat) payload.response_format = { type: 'json_object' };
+    if (variant.useJsonFormat) payload.response_format = { type: 'json_object' };
+    if (variant.disableThinking) {
+      if (isLocallyUncensoredPort || isQwenLocal) {
+        payload.chat_template_kwargs = { enable_thinking: false };
+      }
+      if (isOllamaPort) {
+        payload.think = false;
+      }
+    }
+    if (fastNoReasoning && cleanBase.includes('openrouter.ai')) {
+      payload.reasoning = { effort: 'none' };
+    }
     try {
-      const res = await fetchWithRetry(endpoint, { method: 'POST', headers, body: JSON.stringify(payload) }, timeoutMs);
+      const res = await fetchWithRetry(endpoint, { method: 'POST', headers, body: JSON.stringify(payload) }, effectiveTimeoutMs, maxAttempts);
       if (res.ok) {
         const data = await res.json();
         const rawText = data?.choices?.[0]?.message?.content;
@@ -380,8 +429,8 @@ async function callOpenAICompatibleEndpoint({
         if (norm) return { result: norm };
       } else {
         const errBody = await res.text().catch(() => '');
-        if (useJsonFormat && res.status === 400 && /response_format|json_object/i.test(errBody)) {
-          continue; // Retry once without response_format for local/open models that omit JSON grammar support
+        if (res.status === 400 && /response_format|json_object|chat_template_kwargs|think|reasoning|unknown field|unsupported/i.test(errBody)) {
+          continue;
         }
         return { error: `HTTP ${res.status}: ${errBody.slice(0, 140)}`, status: res.status };
       }
@@ -402,8 +451,8 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
 
   // 1. Explicit runtime or .env OpenAI-compatible / Local endpoint (Locally Uncensored, Ollama, KoboldCpp, Custom)
   const customUrl = cfg.baseUrl || (['openai-compatible', 'local', 'locally_uncensored', 'ollama', 'koboldcpp', 'custom'].includes(preset) ? env.LLM_BASE_URL : '');
-  if (customUrl && !['openrouter', 'groq', 'gemini', 'mistral'].includes(preset)) {
-    const customKey = cfg.apiKey || env.LLM_API_KEY || (customUrl.includes('openrouter.ai') ? env.OPENROUTER_API_KEY : '');
+  if (customUrl && !['openrouter', 'openrouter_roleplay', 'groq', 'gemini', 'mistral'].includes(preset)) {
+    const customKey = cfg.apiKey || env.LOCAL_LLM_API_KEY || env.LLM_API_KEY || (customUrl.includes('openrouter.ai') ? env.OPENROUTER_API_KEY : '');
     const customModel = cfg.model || requestedModel || env.LLM_MODEL || env.OPENROUTER_MODEL || (customUrl.includes('openrouter.ai') ? OPENROUTER_FREE_MODELS[0] : 'local-model');
     const isLocal = isLocalBaseUrl(customUrl);
     const badge = customUrl.includes('openrouter.ai') ? 'LIVE_OPENROUTER' : (isLocal ? 'LIVE_LOCAL' : 'LIVE_OPENAI_COMPAT');
@@ -418,7 +467,8 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
       npcId,
       modeBadge: badge,
       providerLabel: pName,
-      timeoutMs: isLocal ? 45000 : 30000
+      timeoutMs: isLocal ? 180000 : 30000,
+      fastNoReasoning: customUrl.includes('openrouter.ai')
     });
     if (out.result) return out.result;
     errors.push(`${pName}: ${out.error}`);
@@ -427,17 +477,22 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
     }
   }
 
-  // 2. OpenRouter Primary :free Open-Weights Rotation (uses OPENROUTER_API_KEY from .env or browser override)
-  const orKey = (preset === 'openrouter' && cfg.apiKey) ? cfg.apiKey : env.OPENROUTER_API_KEY;
+  // 2. OpenRouter Roleplay Custom Slug OR :free Open-Weights Rotation
+  const isOrRoleplay = preset === 'openrouter_roleplay';
+  const orKey = ((preset === 'openrouter' || isOrRoleplay) && cfg.apiKey) ? cfg.apiKey : env.OPENROUTER_API_KEY;
   if (orKey && !['groq', 'gemini', 'mistral'].includes(preset)) {
     const envFreeList = env.OPENROUTER_FREE_MODELS
       ? env.OPENROUTER_FREE_MODELS.split(',').map(s => s.trim()).filter(Boolean)
       : [];
-    const primaryOrModel = (preset === 'openrouter' ? cfg.model : null)
-      || (requestedModel && requestedModel.includes('/') ? requestedModel : null)
-      || env.OPENROUTER_MODEL
-      || env.LLM_MODEL;
-    const orModels = [...new Set([primaryOrModel, ...envFreeList, ...OPENROUTER_FREE_MODELS].filter(Boolean))];
+    const primaryOrModel = isOrRoleplay
+      ? (cfg.openrouterCustomModel || cfg.model || requestedModel || env.OPENROUTER_ROLEPLAY_MODEL || OPENROUTER_FREE_MODELS[0])
+      : ((preset === 'openrouter' ? cfg.model : null)
+        || (requestedModel && requestedModel.includes('/') ? requestedModel : null)
+        || env.OPENROUTER_MODEL
+        || env.LLM_MODEL);
+    const orModels = isOrRoleplay && cfg.strictEndpoint
+      ? [primaryOrModel]
+      : [...new Set([primaryOrModel, ...envFreeList, ...OPENROUTER_FREE_MODELS].filter(Boolean))];
     for (const model of orModels) {
       const out = await callOpenAICompatibleEndpoint({
         baseUrl: 'https://openrouter.ai/api/v1',
@@ -448,11 +503,12 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
         historyMessages,
         npcId,
         modeBadge: 'LIVE_OPENROUTER',
-        providerLabel: 'openrouter'
+        providerLabel: 'openrouter',
+        fastNoReasoning: isOrRoleplay || Boolean(cfg.fastNoReasoning)
       });
       if (out.result) return out.result;
       errors.push(`openrouter(${model}): ${out.error}`);
-      if (preset === 'openrouter' && cfg.strictEndpoint) break;
+      if ((preset === 'openrouter' || isOrRoleplay) && cfg.strictEndpoint) break;
     }
     if (cfg.strictEndpoint) {
       return { error: true, errorCode: 429, errorMessage: errors[errors.length - 1] || 'OpenRouter unavailable', errors };
@@ -542,6 +598,44 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
     }
   }
 
+  // 6. Auto Local Unlimited Failover (if cloud caps hit in auto mode and Ollama / Locally Uncensored is running)
+  if (preset === 'auto' && !envOverride) {
+    const localProbe = await detectLocalEngines();
+    if (localProbe.ollama.running && localProbe.ollama.models.length) {
+      const preferred = localProbe.ollama.models.find(m => /dolphin|abliterated|hermes|cydonia|mistral/i.test(m)) || localProbe.ollama.models[0];
+      const out = await callOpenAICompatibleEndpoint({
+        baseUrl: 'http://127.0.0.1:11434/v1',
+        model: preferred,
+        system,
+        user,
+        historyMessages,
+        npcId,
+        modeBadge: 'LIVE_LOCAL',
+        providerLabel: 'local',
+        timeoutMs: 180000
+      });
+      if (out.result) return out.result;
+      errors.push(`ollama(${preferred}): ${out.error}`);
+    }
+    if (localProbe.locallyUncensored.running) {
+      const luModel = localProbe.locallyUncensored.models[0] || 'qwen-3.5-9b-abliterated';
+      const out = await callOpenAICompatibleEndpoint({
+        baseUrl: 'http://127.0.0.1:8129/v1',
+        apiKey: env.LOCAL_LLM_API_KEY || env.LLM_API_KEY || '',
+        model: luModel,
+        system,
+        user,
+        historyMessages,
+        npcId,
+        modeBadge: 'LIVE_LOCAL',
+        providerLabel: 'local',
+        timeoutMs: 180000
+      });
+      if (out.result) return out.result;
+      errors.push(`locally_uncensored(${luModel}): ${out.error}`);
+    }
+  }
+
   return {
     error: true,
     errorCode: 503,
@@ -586,6 +680,7 @@ const server = http.createServer(async (req, res) => {
                 ? 'LIVE_MISTRAL'
                 : 'OFFLINE_FALLBACK';
     const activeModel = LOCAL_ENV.LLM_MODEL || LOCAL_ENV.OPENROUTER_MODEL || OPENROUTER_FREE_MODELS[0];
+    const localEngines = await detectLocalEngines();
 
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
     res.end(JSON.stringify({
@@ -596,11 +691,14 @@ const server = http.createServer(async (req, res) => {
       openrouterFreeModels: OPENROUTER_FREE_MODELS,
       groqModels: GROQ_OPEN_MODELS,
       mistralModels: MISTRAL_MODELS,
+      localEngines,
       providers: {
         openrouter: Boolean(LOCAL_ENV.OPENROUTER_API_KEY),
         groq: Boolean(LOCAL_ENV.GROQ_API_KEY),
         gemini: Boolean(LOCAL_ENV.GEMINI_API_KEY),
         mistral: Boolean(LOCAL_ENV.MISTRAL_API_KEY),
+        ollama: localEngines.ollama.running,
+        locallyUncensored: localEngines.locallyUncensored.running,
         custom: Boolean(LOCAL_ENV.LLM_BASE_URL)
       }
     }));

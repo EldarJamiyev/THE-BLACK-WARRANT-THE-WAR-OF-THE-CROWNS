@@ -335,10 +335,11 @@ These routes are schematic. Their displayed sequence does not establish a survey
 ### Option A: 1-Click Windows Play (`PLAY_THE_GAME.bat`)
 1. Download or clone this repository (`git clone https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS.git`).
 2. Double-click **`PLAY_THE_GAME.bat`** (auto-creates `.env` if absent, launches `node server.mjs`, and opens `http://localhost:3000/game.html`).
-3. Click **AI** in the top bar (or inside Parley) to choose your AI mode with zero `.env` editing:
-   - **OpenRouter (`:free` Rotation · `$0`)**: Free open-weights RP (`nvidia/nemotron-3-ultra-550b-a55b:free`, `google/gemma-4-31b-it:free`, `recursive/flint-v1.1:free`, `openrouter/free`).
-   - **Locally Uncensored (`http://localhost:8129/v1`)**: 1-click preset for uncensored local GGUF engines (e.g., Qwen 3.5 9B Abliterated) — **100% unlimited, zero cloud filters, zero API keys**.
-   - **Ollama (`http://localhost:11434/v1`)** or **KoboldCpp (`http://localhost:5001/v1`)** or any **Custom OpenAI-Compatible Endpoint**.
+3. Click **AI** in the top bar (or **AI Settings** inside Parley) to choose your AI mode with zero `.env` editing:
+   - **Recommended Auto (`$0` Free Cloud + Automatic Local Failover)**: Runs fast OpenRouter `:free` models (`nvidia/nemotron-3-ultra-550b-a55b:free`, `nvidia/nemotron-3.5-super-vl:free`, `google/gemma-4-31b-it:free`, `recursive/flint-v1.1:free`, `openrouter/free`), overflowing automatically if cloud quotas cap.
+   - **Ollama Unlimited Local (`http://localhost:11434/v1`)**: Run `ollama pull dolphin-mistral:7b` once for **100% unlimited, zero-filter, offline roleplay**.
+   - **Locally Uncensored (`http://localhost:8129/v1`)**: 1-click preset (auto-waits up to 3 min & disables slow thinking tokens for `Qwen 3.5 9B Abliterated` — toggle Local API ON in app Settings).
+   - **OR Roleplay / Custom Slug**: Paste any OpenRouter uncensored slug (`cognitivecomputations/dolphin-mistral-24b-venice-edition`, `thedrummer/cydonia-24b-v4.1`) or custom endpoint (`https://api.featherless.ai/v1`).
    - **100% Offline Built-In Engine**: Works on GitHub Pages or air-gapped PCs with zero external servers or keys.
 
 ### Option B: Manual Terminal Start

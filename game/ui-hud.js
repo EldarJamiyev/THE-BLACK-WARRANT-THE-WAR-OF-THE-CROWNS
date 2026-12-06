@@ -34,6 +34,7 @@ import { COURTSHIP_CANDIDATES } from './dynasty-romance.js';
 import {
   AI_ENGINE_PRESETS,
   OPENROUTER_FREE_MODEL_CHOICES,
+  OPENROUTER_ROLEPLAY_MODEL_SUGGESTIONS,
   getAIEngineSettings,
   getGeminiBridgeStatus
 } from './gemini-bridge.js';
@@ -1196,8 +1197,11 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
             <small style="display:block;color:var(--ink-muted);margin-top:4px">${esc(thoughtInfo.vectorSummary)}</small>
           </div>
         ` : ''}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <strong style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold)">Recorded Memories</strong>
+          <button type="button" class="rp-mini-btn" data-action="clear-npc-memory" data-char="${character.id}" title="Reset this character's chat log &amp; polluted memories">Reset</button>
+        </div>
         <div>
-          <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:5px">Recorded Memories</strong>
           ${record.memories.slice(0, 5).map(m => `<div style="font-size:11px;color:var(--ink-muted);margin-bottom:4px">• ${esc(m)}</div>`).join('')}
         </div>
       </aside>
@@ -1210,13 +1214,15 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
               <span style="font-family:var(--font-display);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold)">Sovereign Parley Stage</span>
               <span class="ai-status-pill ${isLive ? 'live' : 'offline'}" data-testid="ai-mode-badge">${esc(modeBadge.replace(/_/g, ' '))}</span>
               <select id="parleyQuickModelSelect" class="rp-model-select" aria-label="Switch AI model">
-                ${OPENROUTER_FREE_MODEL_CHOICES.map(m => `<option value="openrouter::${esc(m)}" ${activeModel === m ? 'selected' : ''}>OR Free: ${esc(m.split('/').pop().replace(':free', ''))}</option>`).join('')}
+                <option value="auto::${esc(OPENROUTER_FREE_MODEL_CHOICES[0])}" ${userCfg.preset === 'auto' ? 'selected' : ''}>Auto: Free Cloud + Local</option>
+                ${OPENROUTER_FREE_MODEL_CHOICES.map(m => `<option value="openrouter::${esc(m)}" ${(userCfg.preset === 'openrouter' && activeModel === m) ? 'selected' : ''}>OR Free: ${esc(m.split('/').pop().replace(':free', ''))}</option>`).join('')}
+                <option value="openrouter_roleplay::${esc(userCfg.openrouterCustomModel || 'cognitivecomputations/dolphin-mistral-24b-venice-edition')}" ${userCfg.preset === 'openrouter_roleplay' ? 'selected' : ''}>OR Roleplay: ${esc((userCfg.openrouterCustomModel || 'dolphin-mistral-24b-venice-edition').split('/').pop())}</option>
+                <option value="ollama::dolphin-mistral:7b" ${userCfg.preset === 'ollama' ? 'selected' : ''}>Ollama Local (11434): dolphin-mistral:7b</option>
                 <option value="locally_uncensored::qwen-3.5-9b-abliterated" ${userCfg.preset === 'locally_uncensored' ? 'selected' : ''}>Local Uncensored (8129): Qwen 3.5 9B Abliterated</option>
-                <option value="ollama::qwen2.5-coder:14b" ${userCfg.preset === 'ollama' ? 'selected' : ''}>Ollama (11434)</option>
                 <option value="groq::openai/gpt-oss-120b" ${userCfg.preset === 'groq' ? 'selected' : ''}>Groq: GPT-OSS 120B</option>
                 <option value="mistral::mistral-small-latest" ${userCfg.preset === 'mistral' ? 'selected' : ''}>Mistral Backup: Small Latest</option>
                 <option value="offline::offline-deterministic" ${userCfg.preset === 'offline' ? 'selected' : ''}>Offline Built-In Engine</option>
-                ${(!OPENROUTER_FREE_MODEL_CHOICES.includes(activeModel) && !['locally_uncensored', 'ollama', 'groq', 'mistral', 'offline'].includes(userCfg.preset))
+                ${(!OPENROUTER_FREE_MODEL_CHOICES.includes(activeModel) && !['auto', 'openrouter_roleplay', 'locally_uncensored', 'ollama', 'groq', 'mistral', 'offline'].includes(userCfg.preset))
                   ? `<option value="custom::${esc(activeModel)}" selected>${esc(activeModel)}</option>` : ''}
               </select>
             </div>
@@ -1452,22 +1458,32 @@ export function renderWritDrafterHTML(sim) {
 export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), userCfg = getAIEngineSettings(), testResult = null) {
   const activePreset = userCfg.preset || 'auto';
   const presetList = Object.values(AI_ENGINE_PRESETS);
+  const le = status.localEngines || {};
+  const sp = status.serverProviders || {};
+  const ollamaTagList = Array.isArray(le.ollama?.models) && le.ollama.models.length ? le.ollama.models.join(', ') : 'none pulled yet';
 
   return `
-    <div class="settlement-hub" role="dialog" aria-label="AI Engine & Uncensored Model Settings" style="max-width:780px">
+    <div class="settlement-hub" role="dialog" aria-label="AI Engine & Uncensored Model Settings" style="max-width:820px">
       <div class="settlement-banner" style="height:110px">
         <img src="./assets/art/locations/blackthorne-keep.jpg" alt="Blackthorne Chancery">
         <div class="settlement-banner-overlay">
           <div>
-            <h2>Uncensored AI Engine &amp; Model Settings</h2>
-            <small style="color:#d6ceb8">Active Mode: ${esc(status.label)} · Browser localStorage only (never written to git)</small>
+            <h2>AI Engine &amp; Easy Uncensored Setup</h2>
+            <small style="color:#d6ceb8">Active Mode: ${esc(status.label)} · Saved privately in your browser</small>
           </div>
           <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
         </div>
       </div>
-      <div class="settlement-content" style="padding:16px;display:flex;flex-direction:column;gap:12px;max-height:74vh;overflow-y:auto">
+      <div class="settlement-content" style="padding:16px;display:flex;flex-direction:column;gap:12px;max-height:76vh;overflow-y:auto">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;padding:8px 10px;background:#0e121a;border:1px solid var(--border-hairline);border-radius:6px">
+          <strong style="color:var(--gold);margin-right:4px">Detected Engines:</strong>
+          <span class="ai-status-pill ${sp.openrouter ? 'live' : 'offline'}">OpenRouter Free: ${sp.openrouter ? 'Ready' : 'No Key'}</span>
+          <span class="ai-status-pill ${le.ollama?.running ? 'live' : 'offline'}" title="Models: ${esc(ollamaTagList)}">Ollama (11434): ${le.ollama?.running ? `Running (${esc((le.ollama.models || [])[0] || 'ready')})` : 'Stopped'}</span>
+          <span class="ai-status-pill ${le.locallyUncensored?.running ? 'live' : 'offline'}">Locally Uncensored (8129): ${le.locallyUncensored?.running ? 'Connected' : 'Stopped'}</span>
+        </div>
+
         <div>
-          <span class="title-field-label" style="margin-bottom:6px">1-Click Provider Presets (Free Cloud or Unlimited Local)</span>
+          <span class="title-field-label" style="margin-bottom:6px">Step 1 · Pick How You Want to Play (1 Click)</span>
           <div class="action-row" style="margin-top:0">
             ${presetList.map(p => `
               <button type="button" class="cmd-btn ${activePreset === p.id ? 'gold' : ''}" data-action="select-ai-preset" data-preset="${p.id}">
@@ -1476,31 +1492,36 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
             `).join('')}
           </div>
         </div>
+
         <form id="aiSettingsForm" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#10141c;padding:12px;border:1px solid var(--border-hairline);border-radius:6px">
           <input type="hidden" id="aiPresetInput" name="preset" value="${esc(activePreset)}">
           <label style="font-size:12px;grid-column:span 2">
-            <strong>OpenAI-Compatible Base URL</strong> <small style="color:var(--ink-muted)">(Leave blank for Auto / OpenRouter rotation from .env)</small>
-            <input id="aiBaseUrlInput" name="baseUrl" type="text" value="${esc(userCfg.baseUrl || '')}" placeholder="e.g. http://localhost:8129/v1 or http://localhost:11434/v1" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
+            <strong>OpenAI-Compatible Server URL</strong> <small style="color:var(--ink-muted)">(Leave blank for Auto / OpenRouter, or use localhost:11434/v1 · localhost:8129/v1 · https://api.featherless.ai/v1)</small>
+            <input id="aiBaseUrlInput" name="baseUrl" type="text" value="${esc(userCfg.baseUrl || '')}" placeholder="Blank = Auto · or http://localhost:11434/v1 / http://localhost:8129/v1" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
           </label>
           <label style="font-size:12px">
-            <strong>Model ID</strong>
+            <strong>Active Model ID</strong>
             <input id="aiModelInput" name="model" type="text" list="freeModelSuggestions" value="${esc(userCfg.model || 'nvidia/nemotron-3-ultra-550b-a55b:free')}" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
             <datalist id="freeModelSuggestions">
-              ${OPENROUTER_FREE_MODEL_CHOICES.map(m => `<option value="${esc(m)}">`).join('')}
+              ${OPENROUTER_ROLEPLAY_MODEL_SUGGESTIONS.map(m => `<option value="${esc(m)}">`).join('')}
+              <option value="dolphin-mistral:7b">
               <option value="qwen-3.5-9b-abliterated">
               <option value="qwen2.5-coder:14b">
               <option value="openai/gpt-oss-120b">
               <option value="mistral-small-latest">
-              <option value="mistral-medium-latest">
             </datalist>
           </label>
           <label style="font-size:12px">
-            <strong>Optional Browser API Key</strong> <small style="color:var(--ink-muted)">(blank uses .env key cleanly)</small>
-            <input id="aiApiKeyInput" name="apiKey" type="password" value="${esc(userCfg.apiKey || '')}" placeholder="Optional key (not needed for localhost)" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
+            <strong>OR Roleplay / Custom Slug</strong> <small style="color:var(--ink-muted)">(Saved separately for 1-click RP)</small>
+            <input id="aiCustomOrModelInput" name="openrouterCustomModel" type="text" list="freeModelSuggestions" value="${esc(userCfg.openrouterCustomModel || 'cognitivecomputations/dolphin-mistral-24b-venice-edition')}" placeholder="e.g. cognitivecomputations/dolphin-mistral-24b-venice-edition" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
+          </label>
+          <label style="font-size:12px;grid-column:span 2">
+            <strong>Optional API Key or Local Remote Token</strong> <small style="color:var(--ink-muted)">(Blank uses your .env keys automatically; paste Locally Uncensored Remote Token if enabled)</small>
+            <input id="aiApiKeyInput" name="apiKey" type="password" value="${esc(userCfg.apiKey || '')}" placeholder="Optional key or Locally Uncensored Remote Token" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
           </label>
           <label style="font-size:12px;grid-column:span 2;display:flex;align-items:center;gap:8px;cursor:pointer">
             <input type="checkbox" name="strictEndpoint" ${userCfg.strictEndpoint ? 'checked' : ''}>
-            <span>Lock strictly to this endpoint (disable automatic overflow failover)</span>
+            <span>Lock strictly to this model/server (turn off automatic overflow backup)</span>
           </label>
           <div style="grid-column:span 2;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <button type="submit" class="cmd-btn gold">Save &amp; Apply Engine</button>
@@ -1508,8 +1529,12 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
             ${testResult ? `<span style="font-size:12px;color:${testResult.ok ? 'var(--emerald)' : '#e28d57'}">${esc(testResult.message)}</span>` : ''}
           </div>
         </form>
-        <div style="font-size:12px;color:var(--ink-muted);line-height:1.45">
-          <strong>Local Uncensored Quick Guide:</strong> Click <em>Locally Uncensored</em> (<code>http://localhost:8129/v1</code>, e.g. Qwen 3.5 9B Abliterated) or <em>Ollama</em> (<code>http://localhost:11434/v1</code>) for 100% unlimited, zero-rate-limit, zero-filter turns. Or leave <em>Auto Rotation</em> active to use OpenRouter <code>:free</code> models + Groq open-weights at $0 cost.
+
+        <div class="vellum-inlay" style="padding:10px 12px;font-size:12px;line-height:1.5;color:#231b13">
+          <strong>Easy Player Guide (Zero Guesswork):</strong><br>
+          • <strong>Fastest Free Cloud:</strong> Keep <em>Auto Rotation</em> — tries $0 OpenRouter free models first, then overflows cleanly.<br>
+          • <strong>100% Unlimited &amp; Uncensored on Your PC:</strong> Click <em>Ollama Unlimited Local</em> (<code>dolphin-mistral:7b</code> on port <code>11434</code>) or open <em>Locally Uncensored</em> (<code>http://localhost:8129/v1</code>, turn Local API ON &amp; Think OFF — 3 min patient wait included automatically).<br>
+          • <strong>Fastest Cloud Uncensored RP (2–3s):</strong> Choose <em>OR Roleplay / Custom Slug</em> with any OpenRouter roleplay slug or custom API like Featherless (<code>https://api.featherless.ai/v1</code>).
         </div>
       </div>
     </div>

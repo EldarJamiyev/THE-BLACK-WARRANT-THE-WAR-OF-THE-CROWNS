@@ -653,13 +653,14 @@ class BlackWarrantApp {
         if (form) {
           document.getElementById('aiPresetInput').value = p.id;
           document.getElementById('aiBaseUrlInput').value = p.baseUrl;
-          document.getElementById('aiModelInput').value = p.model;
+          const customOrVal = document.getElementById('aiCustomOrModelInput')?.value?.trim();
+          document.getElementById('aiModelInput').value = (p.id === 'openrouter_roleplay' && customOrVal) ? customOrVal : p.model;
           document.querySelectorAll('[data-action="select-ai-preset"]').forEach(btn => {
             btn.classList.toggle('gold', btn.dataset.preset === p.id);
           });
         } else {
           saveAIEngineSettings({ preset: p.id, baseUrl: p.baseUrl, model: p.model });
-          this.openAISettingsModal();
+          await this.openAISettingsModal();
         }
       } else if (action === 'test-ai-connection') {
         audio.playClick();
@@ -670,6 +671,7 @@ class BlackWarrantApp {
             preset: fd.get('preset'),
             baseUrl: String(fd.get('baseUrl') || '').trim(),
             model: String(fd.get('model') || '').trim(),
+            openrouterCustomModel: String(fd.get('openrouterCustomModel') || '').trim(),
             apiKey: String(fd.get('apiKey') || '').trim(),
             strictEndpoint: Boolean(fd.get('strictEndpoint'))
           });
@@ -687,6 +689,14 @@ class BlackWarrantApp {
           ? { ok: false, message: `Failed (${ms} ms): ${out.errorMessage}` }
           : { ok: true, message: `Connected (${ms} ms) · ${out.mode} · ${out.model || out.provider}` };
         document.getElementById('modalBackdrop').innerHTML = renderAISettingsModalHTML(getGeminiBridgeStatus(), getAIEngineSettings(), testRes);
+      } else if (action === 'clear-npc-memory') {
+        audio.playClick();
+        const charId = actEl.dataset.char || this.activeParley?.character?.id;
+        if (charId) {
+          this.roleplay.resetParleyMemory(charId);
+          this.openParleyStage(charId);
+          this.showFeedback(`Cleared polluted memory & chat log for ${this.activeParley?.character?.name || charId}.`);
+        }
       } else if (action === 'retry-parley') {
         if (actEl.dataset.char && this.parleyBridgeState.lastPlayerPrompt) {
           this.parleyBridgeState.lastError = null;
@@ -887,6 +897,7 @@ class BlackWarrantApp {
           preset: fd.get('preset'),
           baseUrl: String(fd.get('baseUrl') || '').trim(),
           model: String(fd.get('model') || '').trim(),
+          openrouterCustomModel: String(fd.get('openrouterCustomModel') || '').trim(),
           apiKey: String(fd.get('apiKey') || '').trim(),
           strictEndpoint: Boolean(fd.get('strictEndpoint'))
         });
@@ -1226,9 +1237,10 @@ class BlackWarrantApp {
     backdrop.classList.add('open');
   }
 
-  openAISettingsModal(testResult = null) {
+  async openAISettingsModal(testResult = null) {
     this.activeSettlement = null;
     this.activeParley = null;
+    await probeLiveCognitiveProxy().catch(() => {});
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderAISettingsModalHTML(getGeminiBridgeStatus(), getAIEngineSettings(), testResult);
     backdrop.classList.add('open');

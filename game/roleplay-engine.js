@@ -57,6 +57,12 @@ export class RoleplayEngine {
     this.brain = new CognitiveNPCBrain(sim.state);
   }
 
+  resetParleyMemory(charId) {
+    const rec = this.brain.clearCharacterMemory(charId);
+    this.sim.emit('stateChanged', this.sim.state);
+    return rec;
+  }
+
   openParley(charId) {
     const character = this.brain.getCharacter(charId);
     const record = this.brain.getRecord(charId);
