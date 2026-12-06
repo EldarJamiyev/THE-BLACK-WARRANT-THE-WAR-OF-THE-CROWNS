@@ -1085,15 +1085,20 @@ body[data-state="paused"] #gameShell {
 }
 
 .dialogue-col-center {
-  padding: 20px 24px;
+  padding: 16px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow-y: auto;
-  gap: 14px;
+  overflow: hidden;
+  min-height: 0;
+  gap: 10px;
 }
 
 .dialogue-prose-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1151,7 +1156,9 @@ body[data-state="paused"] #gameShell {
 .topic-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
+  max-height: 118px;
+  overflow-y: auto;
 }
 
 .topic-choice-btn {
