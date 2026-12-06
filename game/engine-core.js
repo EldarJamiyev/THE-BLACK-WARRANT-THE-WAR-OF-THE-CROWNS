@@ -31,7 +31,9 @@ import {
 import {
   createInitialAutonomousParties,
   tickPartiesHourly,
-  tickUtilityAIWeekly
+  tickDailyFactionAI,
+  tickUtilityAIWeekly,
+  interceptCourierParty
 } from './ai-director.js';
 import {
   createInitialDynastyState,
@@ -405,6 +407,18 @@ export class GameSimulation {
         break;
       }
 
+      case 'INTERCEPT_COURIER': {
+        const doc = interceptCourierParty(s, cmd.partyId);
+        if (doc) {
+          s.morality.legality = Math.max(-100, s.morality.legality - 3);
+          s.morality.dread = Math.min(100, s.morality.dread + 4);
+          this.awardSkillXp('espionage', 14);
+          feedback = `Odran Voss intercepted ${doc.partyName}.`;
+          this.logChronicle('Intelligence', `${feedback} "${doc.summary}"`);
+        }
+        break;
+      }
+
       case 'MAKE_CAMP': {
         s.logistics.playerParty.isEncamped = !s.logistics.playerParty.isEncamped;
         if (s.logistics.playerParty.isEncamped) {
@@ -589,6 +603,9 @@ export class GameSimulation {
 
       const ecoEvents = tickEconomyDaily(s.economy, s.logistics, s.weather.isWinter, this.rng);
       for (const ev of ecoEvents) this.logChronicle('Economy', ev);
+
+      const factionEvents = tickDailyFactionAI(s, this.graph, this.rng);
+      for (const ev of factionEvents) this.logChronicle('Geopolitics', ev);
 
       // 6. Weekly Pulse
       if (s.meta.totalDaysElapsed % 7 === 0) {

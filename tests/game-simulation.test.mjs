@@ -78,6 +78,7 @@ import {
 } from '../game/gemini-bridge.js';
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossiers.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
+import { validateAndExecuteAIActions } from '../game/ai-action-validator.js';
 import { computeResponsiveZoomLimits } from '../game/map-renderer.js';
 import { ALL_18_CANON_JPG_CODEX } from '../game/ui-hud.js';
 
@@ -629,6 +630,31 @@ test('21. Knowledge Fog-of-War Blocks Undelivered Distant News Until Courier Tra
   sim.state.meta.totalHoursElapsed = 720;
   const later = filterKnownEventsForNPC('rimegard', sim.state, sim.graph);
   assert.equal(later.length, 1, 'Event becomes known once courier travel hours elapse');
+});
+
+test('22. Deterministic AI Action Validator Rejects Compact Violations & Executes Lawful Commands', () => {
+  const sim = new GameSimulation();
+  const outcome = validateAndExecuteAIActions(sim, [
+    { command: 'ISSUE_DIPLOMATIC_PERMIT', params: { crossing: 'widows_notch', party: 'garam' } },
+    { command: 'BYPASS_COMPACT_ILLEGALLY', params: {} },
+    { command: 'ORDER_GRAIN_IMPORT', params: { tonnes: 999999 } }, // Too large, capped at 600 -> costs 13,200 SM
+    { command: 'MUSTER_BANNER', params: { tier: '24h' } }
+  ], 'garamov_domain');
+
+  assert.equal(outcome.rejected.length, 2, 'Widow\'s Notch unlock & non-whitelisted commands must be rejected');
+  assert.equal(outcome.accepted.length, 2, 'Lawful grain import & 24h muster execute cleanly');
+  assert.equal(sim.state.logistics.blackBanner.musterStage, '24h');
+});
+
+test('23. 13-Polity Daily Faction AI, Courier Intercept & 30-Day Autonomous Stability', () => {
+  const sim = new GameSimulation({ seed: 8420914 });
+  for (let h = 0; h < 30 * 24; h++) {
+    sim.stepHour();
+  }
+  assert.equal(Object.keys(sim.state.politics.factionPostures).length, 13, 'All 13 polities must update autonomous strategic postures');
+  sim.enqueueCommand({ type: 'INTERCEPT_COURIER', partyId: 'courier_valedorn_gathering' });
+  sim.flushCommandQueue();
+  assert.equal(sim.state.politics.interceptedDispatches.length, 1, 'Courier intercept must capture physical VERIFIED_DOCUMENT evidence');
 });
 
 test('19. Unified 13-Polity Registry, 558-Card Reconciliation & Bidirectional ID Alias Bridge', () => {

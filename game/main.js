@@ -627,6 +627,10 @@ class BlackWarrantApp {
       } else if (action === 'open-writ-drafter') {
         audio.playClick();
         this.openWritDrafterModal();
+      } else if (action === 'intercept-courier') {
+        audio.playClick();
+        this.sim.enqueueCommand({ type: 'INTERCEPT_COURIER', partyId: actEl.dataset.id });
+        this.renderDrawer();
       } else if (action === 'pick-stance') {
         audio.playClick();
         this.activeStance = actEl.dataset.stance;

@@ -235,6 +235,100 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
 }
 
 /**
+ * Tier B — Daily 13-Polity Strategic Utility AI (0 LLM calls).
+ * Updates faction posture, grain/monolith ledgers, sluice/pass states, and Elector campaigning.
+ */
+export function tickDailyFactionAI(state, graph, rng) {
+  if (!state.politics.factionPostures) {
+    state.politics.factionPostures = {};
+  }
+  const events = [];
+  const isWinter = Boolean(state.weather?.isWinter);
+
+  for (const pol of POLITIES) {
+    const prev = state.politics.factionPostures[pol.id] || {
+      doctrine: pol.kind,
+      readiness: 0.65,
+      grainWeeks: 18,
+      lastAction: 'Observing interregnum'
+    };
+
+    if (pol.id === 'garam') {
+      prev.grainWeeks = Math.max(4, prev.grainWeeks - (isWinter ? 0.14 : 0.05));
+      prev.lastAction = prev.grainWeeks < 12 ? 'Winter Ledger audit & Monolith rationing' : 'Garam northern patrol rotation';
+    } else if (pol.id === 'ashen') {
+      prev.readiness = Math.min(1, prev.readiness + 0.01);
+      prev.lastAction = 'Southern Supply Road paving & Aurevannis chancery dispatch';
+    } else if (pol.id === 'steppe') {
+      prev.lastAction = isWinter ? 'Consolidating winter corrals around Kara-Kuduk wells' : 'Rotating Ordu-Tengir cavalry pastures';
+    } else if (pol.id === 'avarran') {
+      prev.lastAction = isWinter ? 'Sealing high switchbacks & lighting Passchain beacons' : 'Escorting Falcrest silver caravans';
+    } else if (pol.id === 'ordel') {
+      prev.lastAction = 'Balancing Crown Sluice-Gates & dispatch of grain barges';
+    } else if (pol.id === 'skeld') {
+      prev.lastAction = 'Patrolling Salt Road sea-lanes & Iron Boom readiness';
+    } else if (pol.id === 'thornwald') {
+      prev.lastAction = 'Maintaining Charcoal Trenches & Guest Right wayhouses';
+    } else if (pol.id === 'valedorn') {
+      prev.lastAction = 'Claimants lobbying Seven Electors in Lion Square';
+    } else if (pol.id === 'lumenhold') {
+      prev.lastAction = 'Pontiff-King auditing Coronation Charter petitions';
+    } else if (pol.id === 'veyrmark') {
+      prev.lastAction = 'Enforcing Veyrmark Neutrality Statute at Silvercross tolls';
+    } else if (pol.id === 'marcher') {
+      prev.lastAction = 'Scouting Ordel & Steppe river crossings';
+    } else if (pol.id === 'hollow_crown') {
+      prev.lastAction = 'Unconfirmed movement near Elyrath ruins';
+    } else {
+      prev.lastAction = 'Enforcing 565 km Garamov Closed Frontier';
+    }
+
+    state.politics.factionPostures[pol.id] = prev;
+  }
+
+  // Occasional world event generated for courier Fog-of-War propagation
+  if (rng() < 0.18) {
+    const sampleEvents = [
+      { title: 'Rimegard Sledge-Ramp Dispatch', summary: 'King Rovan III ordered fresh winter grain tallies for the Monolith.', originNodeId: 'rimegard', reliability: 'VERIFIED_DOCUMENT' },
+      { title: 'Ashen Supply Road Decree', summary: 'Emperor Darius Varkhan reinforced Aurevannis customs depots.', originNodeId: 'aurevannis', reliability: 'VERIFIED_DOCUMENT' },
+      { title: 'Ordel Sluice-Gate Gauge Report', summary: 'Empress Talia Ordel cleared 40 grain barges through Sluicehaven.', originNodeId: 'tiravel', reliability: 'VERIFIED_DOCUMENT' },
+      { title: 'Rumour from Kara-Kuduk Wells', summary: 'Steppe riders report Tumar Bek probing western pastures.', originNodeId: 'kara_kuduk', reliability: 'RUMOR' }
+    ];
+    const picked = sampleEvents[Math.floor(rng() * sampleEvents.length)];
+    if (!state.worldEvents) state.worldEvents = [];
+    state.worldEvents.unshift({
+      id: `wev_${state.meta.totalHoursElapsed}_${state.worldEvents.length}`,
+      ...picked,
+      timestampHour: state.meta.totalHoursElapsed || 0
+    });
+    if (state.worldEvents.length > 30) state.worldEvents.length = 30;
+    events.push(picked.title);
+  }
+
+  return events;
+}
+
+/**
+ * Intercept or shadow a courier party via Master Odran Voss's intelligence network.
+ */
+export function interceptCourierParty(state, partyId) {
+  const party = state.parties.find(p => p.id === partyId);
+  if (!party) return null;
+  if (!state.politics.interceptedDispatches) state.politics.interceptedDispatches = [];
+  const doc = {
+    id: `intel_${Date.now()}`,
+    partyName: party.name,
+    polityId: party.polityId,
+    day: (state.meta.totalDaysElapsed || 0) + 1,
+    reliability: 'VERIFIED_DOCUMENT',
+    summary: party.payload?.summary || `Intercepted sealed waybill from ${party.name} carrying ${party.cargo || 'diplomatic dispatches'}.`
+  };
+  state.politics.interceptedDispatches.unshift(doc);
+  if (state.politics.interceptedDispatches.length > 16) state.politics.interceptedDispatches.length = 16;
+  return doc;
+}
+
+/**
  * Weekly Utility-AI Grand Strategy Evaluation:
  * Scores Elector influence shifts, rival military movements, and checks supply encirclements.
  */

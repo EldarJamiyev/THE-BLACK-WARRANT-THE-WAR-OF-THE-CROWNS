@@ -134,7 +134,10 @@ export function renderTopMetrics(sim) {
   const s = sim.state;
   const bb = s.logistics.blackBanner;
   const electorsFor = sim.getElectorSupportCount();
-  const grainClass = s.economy.grainStoresT < 900 ? 'warn' : 'good';
+  const grain = Math.round(s.economy.grainStoresT);
+  const dailyBurn = 12 + (bb.mobilizedStrength || 200) * 0.015;
+  const grainWeeks = Math.max(0, Math.round((grain / Math.max(1, dailyBurn)) / 7));
+  const grainClass = grain < 900 ? 'warn' : 'good';
   return `
     <div class="hud-metric">
       <small>Treasury</small>
@@ -142,7 +145,7 @@ export function renderTopMetrics(sim) {
     </div>
     <div class="hud-metric">
       <small>Winter Grain</small>
-      <strong class="${grainClass}">${Math.round(s.economy.grainStoresT).toLocaleString()} t</strong>
+      <strong class="${grainClass}">${grain.toLocaleString()} t (${grainWeeks}w)</strong>
     </div>
     <div class="hud-metric">
       <small>Black Banner</small>
@@ -275,6 +278,18 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>Cognitive Dialogue Engine</h3>
         <div class="kv-row"><span>Engine Mode</span><strong style="color:var(--emerald)">${esc(bridgeStatus.label)}</strong></div>
         <div class="kv-row"><span>Story Card Grounding</span><strong>10 Core + ${storyCardBridge.extendedCount || 548} Extended Cards</strong></div>
+      </div>
+      <div class="drawer-section">
+        <h3>Odran Voss · Courier Intercepts</h3>
+        ${sim.state.parties.filter(p => p.archetype === 'courier').map(c => `
+          <div class="kv-row">
+            <span>${esc(c.name)}</span>
+            <button type="button" class="cmd-btn" style="padding:3px 7px;font-size:11px" data-action="intercept-courier" data-id="${c.id}">Shadow / Intercept</button>
+          </div>
+        `).join('')}
+        ${(sim.state.politics.interceptedDispatches || []).slice(0, 3).map(d => `
+          <div class="timer-item" style="margin-top:4px"><strong>${esc(d.partyName)}</strong><small>${esc(d.summary)}</small></div>
+        `).join('')}
       </div>
       <div class="drawer-section">
         <h3>Anti-Tedium Delegation</h3>
