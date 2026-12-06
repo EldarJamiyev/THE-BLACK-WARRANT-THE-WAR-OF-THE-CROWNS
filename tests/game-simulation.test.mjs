@@ -53,8 +53,8 @@ import {
   createInitialEconomyState,
   getTotalDomainPopulation
 } from '../game/economy.js';
-import { GameSimulation } from '../game/engine-core.js';
-import { TacticalBattleEngine } from '../game/tactical-battle.js';
+import { GameSimulation, CAMPAIGN_ENDINGS } from '../game/engine-core.js';
+import { TacticalBattleEngine, mapLocationToTacticalSpec } from '../game/tactical-battle.js';
 import { RoleplayEngine } from '../game/roleplay-engine.js';
 import { storyCardBridge } from '../game/story-card-bridge.js';
 import {
@@ -676,4 +676,62 @@ test('19. Unified 13-Polity Registry, 558-Card Reconciliation & Bidirectional ID
   assert.equal(resolveLocationId('loc_frostgate_citadel'), 'frostgate');
   assert.equal(resolveLocationId('loc_valedorn'), 'valedorn_city');
   assert.equal(resolveLocationId('loc_hollow_crown'), 'hollow_crown_citadel');
+});
+
+test('24. 120-Node Geography Tactical Sync, Mastery Stat Modifiers, Infirmary Recovery & 5 Campaign Endings', () => {
+  assert.equal(CAMPAIGN_ENDINGS.length, 5);
+  assert.equal(mapLocationToTacticalSpec('blackfen').terrainType, 'blackfen_bridge');
+  assert.equal(mapLocationToTacticalSpec('frostgate').terrainType, 'frostgate_pass');
+  assert.equal(mapLocationToTacticalSpec('aurevannis').terrainType, 'walled_siege');
+  assert.equal(mapLocationToTacticalSpec('valedorn_city').terrainType, 'valedorn_field');
+
+  const sim = new GameSimulation();
+  const mods = sim.getActiveSkillModifiers();
+  assert.ok(mods.unlockedNodeCount >= 3, 'Mastery Matrix modifiers compute live from active skills');
+
+  // muster to 420 then apply a battle aftermath with 40 total losses (30 recoverable, 10 slain)
+  sim.enqueueCommand({ type: 'MUSTER_BANNER', tier: '24h' });
+  sim.flushCommandQueue();
+  for (let h = 0; h < 24; h++) sim.stepHour();
+
+  const battle = new TacticalBattleEngine({
+    locationId: 'frostgate',
+    playerStrength: sim.state.logistics.blackBanner.mobilizedStrength,
+    skillModifiers: { ...mods, tacticalDefensePct: 20, bannerMoralePct: 12, personalProwess: 5, woundedRecoveryPct: 20 }
+  });
+  assert.ok(battle.scenario.title.includes('Frostgate'), 'Battle inherits 120-node settlement geography title');
+  assert.ok(battle.units[0].defense > 30, 'tacticalDefensePct Mastery modifier strengthens shieldwall');
+
+  const preMen = sim.state.logistics.blackBanner.mobilizedStrength;
+  const preGold = sim.state.economy.treasurySM;
+  sim.applyBattleAftermath({
+    outcome: 'victory',
+    scenarioId: 'frostgate_pass',
+    locationId: 'frostgate',
+    title: 'Frostgate Pass — Frontier Defence',
+    playerLosses: 40,
+    woundedRecoverable: 30,
+    enemyLosses: 140,
+    ransomValueSM: 700
+  });
+  assert.equal(sim.state.logistics.blackBanner.mobilizedStrength, preMen - 10, 'Fatalities deduct cleanly from active Banner');
+  assert.equal(sim.state.logistics.blackBanner.wounded, 30, 'Recoverable wounded placed in infirmary');
+  assert.equal(sim.state.economy.treasurySM, preGold + 700, 'Ransom silver credited to treasury');
+  assert.equal(sim.state.meta.battlesWon, 1);
+
+  // Infirmary heals wounded over daily ticks
+  for (let h = 0; h < 24 * 3; h++) sim.stepHour();
+  assert.ok(sim.state.logistics.blackBanner.wounded < 30, 'Daily infirmary tick heals Banner wounded');
+
+  // Test 4-of-7 Elector ending + Illuminated Chronicle export
+  for (let i = 0; i < 4; i++) {
+    sim.state.politics.electors[i].leaning = 'eldar_garamov';
+    sim.state.politics.electors[i].eldarSupport = 80;
+  }
+  const destiny = sim.evaluateCampaignEndings();
+  assert.equal(destiny.currentEnding?.id, 'crown_recognition', '4 of 7 Electors unlocks Crown Recognition ending');
+
+  const html = sim.buildIlluminatedChronicleExport();
+  assert.ok(html.includes('The Blackthorne Illuminated Chronicle') && html.includes('18,240 km²') && html.includes('crown_recognition') === false, 'Chronicle contains canon title & survey figures');
+  assert.ok(html.includes('The Black Warrant Ascendant'), 'Chronicle embeds unlocked ending title');
 });

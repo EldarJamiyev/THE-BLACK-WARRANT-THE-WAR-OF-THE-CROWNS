@@ -106,15 +106,23 @@ export function buildBattleTerrain(terrainType) {
 }
 
 export const TERRAIN_TO_SCENARIO_ID = Object.freeze({
+  blackfen_bridge: 'blackfen_bridge',
+  bridge_crossing: 'blackfen_bridge',
+  valley_river: 'blackfen_bridge',
   river_crossing: 'blackfen_bridge',
   swamp_crossing: 'blackfen_bridge',
   port_harbor: 'blackfen_bridge',
+  harbour_coast: 'blackfen_bridge',
   coastal_city: 'blackfen_bridge',
   sea_isle: 'blackfen_bridge',
   mountain_pass: 'frostgate_pass',
   cliff_pass: 'frostgate_pass',
   glacier_peak: 'frostgate_pass',
   mountain_keep: 'frostgate_pass',
+  highland_mines: 'frostgate_pass',
+  walled_city: 'walled_siege',
+  winter_fort: 'walled_siege',
+  winter_city: 'walled_siege',
   capital_citadel: 'walled_siege',
   imperial_city: 'walled_siege',
   fortress: 'walled_siege',
@@ -131,7 +139,14 @@ export function mapLocationToTacticalSpec(locationId, fallbackScenarioId = 'blac
   if (!settlement) {
     return { ...preset, locationId: null, settlementName: preset.title, terrain: preset.terrainType };
   }
-  const baseId = TERRAIN_TO_SCENARIO_ID[settlement.terrain] || 'valedorn_field';
+  const terrainKey = String(settlement.terrain || '').toLowerCase();
+  const baseId = settlement.id === 'valedorn_city'
+    ? 'valedorn_field'
+    : (TERRAIN_TO_SCENARIO_ID[terrainKey]
+      || (terrainKey.includes('bridge') || terrainKey.includes('river') || terrainKey.includes('harb') || terrainKey.includes('swamp') || terrainKey.includes('marsh') ? 'blackfen_bridge'
+      : terrainKey.includes('mount') || terrainKey.includes('pass') || terrainKey.includes('glacier') || terrainKey.includes('cliff') ? 'frostgate_pass'
+      : terrainKey.includes('wall') || terrainKey.includes('fort') || terrainKey.includes('citadel') || terrainKey.includes('keep') ? 'walled_siege'
+      : 'valedorn_field'));
   const base = SCENARIOS[baseId] || preset;
   const fortScale = 1 + Math.max(0, (settlement.fortLevel || 1) - 2) * 0.08;
   return {
