@@ -381,7 +381,7 @@ async function callOpenAICompatibleEndpoint({
   const cleanBase = normalizeOpenAIBaseUrl(baseUrl);
   const endpoint = `${cleanBase}/chat/completions`;
   const isLocal = isLocalBaseUrl(cleanBase);
-  const effectiveTimeoutMs = timeoutMs || (isLocal ? 180000 : 30000);
+  const effectiveTimeoutMs = timeoutMs || (isLocal ? 180000 : 20000);
   const maxAttempts = isLocal ? 1 : 2;
   const headers = { 'Content-Type': 'application/json' };
   if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
@@ -395,9 +395,9 @@ async function callOpenAICompatibleEndpoint({
   const isQwenLocal = isLocal && /qwen/i.test(model || '');
 
   const variants = [
-    { useJsonFormat: true, disableThinking: isLocallyUncensoredPort || isQwenLocal || isOllamaPort },
-    { useJsonFormat: false, disableThinking: isLocallyUncensoredPort || isQwenLocal || isOllamaPort },
-    { useJsonFormat: false, disableThinking: false }
+    { useJsonFormat: true, disableThinking: isLocallyUncensoredPort || isQwenLocal || isOllamaPort, useNoReasoning: fastNoReasoning },
+    { useJsonFormat: false, disableThinking: isLocallyUncensoredPort || isQwenLocal || isOllamaPort, useNoReasoning: fastNoReasoning },
+    { useJsonFormat: false, disableThinking: false, useNoReasoning: false }
   ];
 
   for (const variant of variants) {
@@ -416,7 +416,7 @@ async function callOpenAICompatibleEndpoint({
         payload.think = false;
       }
     }
-    if (fastNoReasoning && cleanBase.includes('openrouter.ai')) {
+    if (variant.useNoReasoning && cleanBase.includes('openrouter.ai')) {
       payload.reasoning = { effort: 'none' };
     }
     try {
@@ -504,7 +504,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
         npcId,
         modeBadge: 'LIVE_OPENROUTER',
         providerLabel: 'openrouter',
-        fastNoReasoning: isOrRoleplay || Boolean(cfg.fastNoReasoning)
+        fastNoReasoning: cfg.fastNoReasoning !== false
       });
       if (out.result) return out.result;
       errors.push(`openrouter(${model}): ${out.error}`);

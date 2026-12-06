@@ -227,6 +227,8 @@ async function main() {
     await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
 
     // Open Prince Edric Aldricson parley, submit *Do* action + free-form RP message, verify LIVE OPENROUTER / live badge & quick model select
+    const hasAutoVoiceBtn = await cdp.eval(`Boolean(document.getElementById('btnAutoVoice'))`);
+    if (!hasAutoVoiceBtn) throw new Error('Top HUD Auto-Voice toggle button missing.');
     await cdp.eval(`window.__BLACK_WARRANT_APP__.openParleyStage('edric_aldricson')`);
     await new Promise(r => setTimeout(r, 350));
     const badgeBefore = await cdp.eval(`document.querySelector('[data-testid="ai-mode-badge"]')?.textContent || ''`);
