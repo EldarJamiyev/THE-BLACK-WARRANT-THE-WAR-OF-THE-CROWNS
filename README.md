@@ -8,7 +8,7 @@
 
 *Honour without vanity. Loyalty without blindness. Victory without forgetting its cost.*
 
-[![Story Cards](https://img.shields.io/badge/STORY_CARDS-10-D4B36E?style=for-the-badge&labelColor=111619)](./scenario-HR_uSFV2w1N8-story-cards-10.json)
+[![Story Cards](https://img.shields.io/badge/STORY_CARDS-10_+_548-D4B36E?style=for-the-badge&labelColor=111619)](./game/canon-data.js)
 [![Living Empires](https://img.shields.io/badge/LIVING_EMPIRES-7-8CA89C?style=for-the-badge&labelColor=111619)](#the-seven-living-empires)
 [![Atlas](https://img.shields.io/badge/WORLD_ATLAS-INTERACTIVE-88AFC1?style=for-the-badge&labelColor=111619)](./black_warrant_fandom_ultimate.html#worldmap)
 [![Offline archive](https://img.shields.io/badge/ARCHIVE-OFFLINE_READY-7A9C82?style=for-the-badge&labelColor=111619)](#run-the-archive)
@@ -16,7 +16,7 @@
 
 [**ENTER THE ARCHIVE ↗**](./black_warrant_fandom_ultimate.html) · [**EXPLORE THE WORLD ATLAS**](./black_warrant_fandom_ultimate.html#worldmap)
 
-[Story Cards](./scenario-HR_uSFV2w1N8-story-cards-10.json) · [Atlas reference](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [Domain survey map](./assets/maps/garamov-domain-survey.svg) · [Map runtime](./world-map.js) · [Character portraits & search](./archive-experience.js) · [Strategy tools runtime](./chronicle-tools.js) · [Strategy tools styles](./chronicle-tools.css) · [Validation](./scripts/validate-world-canon.mjs)
+[Core Story Cards](./game/canon-data.js) · [Extended 548 Cards](./adventure-USN2mtkSgpdm-story-cards-548.json) · [Atlas reference](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [Domain survey map](./assets/maps/garamov-domain-survey.svg) · [Map runtime](./world-map.js) · [Character portraits & search](./archive-experience.js) · [Strategy tools runtime](./chronicle-tools.js) · [Strategy tools styles](./chronicle-tools.css) · [Validation](./scripts/validate-world-canon.mjs)
 
 ## Character portrait rendering
 
@@ -70,7 +70,7 @@ The **High Throne of All Crowns** sits in **Valedorn, the High Capital**. Its ho
 | **[Interactive Archive](./black_warrant_fandom_ultimate.html)** | Searchable dossiers, characters, institutions, sites, laws, historical records, rankings, comparisons, relationship navigation, timeline, quiz, notes and export tools. |
 | **[The World Atlas](./black_warrant_fandom_ultimate.html#worldmap)** | The illustrated map, clickable places, empire layers, search, route focus, frontier register, field gazetteer and location dossiers. |
 | **[Interactive Strategy Desks](./black_warrant_fandom_ultimate.html)** | Twelve reader tools: faction war simulator, Valedorn succession tracker, archive-based roster builder, turn-by-turn campaign ledger, intelligence evidence board, logistics calculator, siege planner, treaty drafter, dynastic register, lore challenge, scenario forge and operational planner. Reader scenario state is saved locally in the browser. |
-| **[Core Story Cards](./scenario-HR_uSFV2w1N8-story-cards-10.json)** | The runtime memory source: **10 cards** covering the cast, political institutions, wars, laws, locations, mysteries, routes, terrain and logistics. |
+| **[Core Story Cards](./game/canon-data.js)** | The runtime memory source: **10 Story Cards** in `game/canon-data.js` reconciled with **548 Extended Story Cards** in [`adventure-USN2mtkSgpdm-story-cards-548.json`](./adventure-USN2mtkSgpdm-story-cards-548.json) (`558` total). |
 | **[Canon Atlas Reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)** | The text-first geographic and political reference, including explicit notes on unresolved borders and schematic routes. |
 | **[Validation Script](./scripts/validate-world-canon.mjs)** | Cross-checks the Story Cards, archive index, atlas links and map references. |
 
@@ -361,7 +361,7 @@ The validator checks Story Card JSON and archive-index alignment, core canon dis
 
 | File | Role |
 |---|---|
-| [`scenario-HR_uSFV2w1N8-story-cards-10.json`](./scenario-HR_uSFV2w1N8-story-cards-10.json) | **Core reference source** · 548 visible, searchable Story Cards |
+| [`game/canon-data.js`](./game/canon-data.js) + [`adventure-USN2mtkSgpdm-story-cards-548.json`](./adventure-USN2mtkSgpdm-story-cards-548.json) | **Core + Extended reference source** · 10 core + 548 extended Story Cards (`558` total) |
 | [`black_warrant_fandom_ultimate.html`](./black_warrant_fandom_ultimate.html) | Searchable character and lore archive; hosts the World Atlas |
 | [`world-map.js`](./world-map.js) | Interactive SVG map, place registry, label plaques, layers, route focus and card links |
 | [`world-map.css`](./world-map.css) | Atlas art direction, responsive map canvas, label plaques and registers |

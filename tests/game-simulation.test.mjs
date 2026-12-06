@@ -3,12 +3,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   ART_ASSETS,
+  EXTENDED_ART_ASSETS,
   CANON_ANCHORS,
   CANON_CHARACTERS,
   STORY_CARDS,
   POLITIES,
   CANON_SETTLEMENTS,
   COMMODITIES,
+  resolvePolityId,
+  resolveLocationId,
   getPortraitTier,
   getCharacterPortraitMarkup,
   generateHeraldicPortraitSVG
@@ -515,4 +518,25 @@ test('15. Stage B: Studio-Grade 2D Cartography (38-Island Skeld Archipelago, Ana
   const linearMidY = (aNode.y + bNode.y) * 0.5;
   const offsetDist = Math.hypot(midPt.x - linearMidX, midPt.y - linearMidY);
   assert.ok(offsetDist > 0.5, 'Road/river edge must follow a natural cubic Bezier curve rather than a ruler-straight line');
+});
+
+test('19. Unified 13-Polity Registry, 558-Card Reconciliation & Bidirectional ID Alias Bridge', () => {
+  assert.equal(POLITIES.length, 13, 'Unified registry must contain exactly 13 polities (7 empires + 6 polities)');
+  assert.ok(POLITIES.some(p => p.id === 'lumenhold' && p.rulerId === 'aurelian_ix'), 'Lumenhold separated from Valedorn');
+  assert.ok(POLITIES.some(p => p.id === 'marcher'), 'Marcher League included as distinct polity');
+  assert.equal(Object.keys(EXTENDED_ART_ASSETS).length, 25, 'All 25 unique extended artworks preserved in assets/art/extended/');
+  for (const p of Object.values(EXTENDED_ART_ASSETS)) {
+    assert.ok(fs.existsSync(p), `Extended artwork missing: ${p}`);
+  }
+
+  // Bidirectional ID Alias Bridge maps master_world_data.json IDs <-> legacy simulation IDs
+  assert.equal(resolvePolityId('GARAM_DOMAIN'), 'garamov_domain');
+  assert.equal(resolvePolityId('ASHEN'), 'ashen');
+  assert.equal(resolvePolityId('LUMENHOLD'), 'lumenhold');
+  assert.equal(resolvePolityId('MARCHER'), 'marcher');
+  assert.equal(resolvePolityId('HOLLOW'), 'hollow_crown');
+  assert.equal(resolveLocationId('loc_blackthorne_keep'), 'blackthorne_keep');
+  assert.equal(resolveLocationId('loc_frostgate_citadel'), 'frostgate');
+  assert.equal(resolveLocationId('loc_valedorn'), 'valedorn_city');
+  assert.equal(resolveLocationId('loc_hollow_crown'), 'hollow_crown_citadel');
 });

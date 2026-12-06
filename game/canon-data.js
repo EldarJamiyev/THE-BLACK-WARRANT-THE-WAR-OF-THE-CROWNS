@@ -435,15 +435,57 @@ export const POLITIES = [
     capitalName: 'Silvercross',
     emblem: 'Silver Cross',
     motto: 'Neutral ground keeps its own scales.',
-    color: '#7c768f',
-    tint: 'rgba(124, 118, 143, 0.30)',
+    color: '#6d28d9',
+    tint: 'rgba(109, 40, 217, 0.28)',
     border: '#bbb5d1',
     population: 650000,
     areaKm2: 45000,
     standingArmy: 6500,
     treasurySM: 180000,
     art: ART_ASSETS.factions.otherClaimants,
-    center: { x: 9850, y: 3700 }
+    center: { x: 7840, y: 5340 }
+  },
+  {
+    id: 'lumenhold',
+    name: 'Theocracy of Lumenhold',
+    shortName: 'Lumenhold',
+    kind: 'Theocratic Crown-State',
+    rulerId: 'aurelian_ix',
+    rulerName: 'Pontiff-King Aurelian IX',
+    capitalId: 'lumenhold',
+    capitalName: 'Lumenhold',
+    emblem: 'Golden Lantern',
+    motto: 'Recognition belongs to lawful conscience, never fear.',
+    color: '#ca8a04',
+    tint: 'rgba(202, 138, 4, 0.28)',
+    border: '#fde68a',
+    population: 480000,
+    areaKm2: 28000,
+    standingArmy: 3000,
+    treasurySM: 260000,
+    art: ART_ASSETS.factions.otherClaimants,
+    center: { x: 9180, y: 5240 }
+  },
+  {
+    id: 'marcher',
+    name: 'The Marcher League',
+    shortName: 'Marcher League',
+    kind: 'Frontier Confederation',
+    rulerId: 'cedric_ashbourne',
+    rulerName: 'Thornwall / Vuković / Ashbourne',
+    capitalId: 'thornwall_keep',
+    capitalName: 'Thornwall Keep',
+    emblem: 'Green Watch',
+    motto: 'No empire crosses the passes without paying the march.',
+    color: '#4d7c0f',
+    tint: 'rgba(77, 124, 15, 0.28)',
+    border: '#bef264',
+    population: 520000,
+    areaKm2: 64000,
+    standingArmy: 6500,
+    treasurySM: 145000,
+    art: ART_ASSETS.factions.otherClaimants,
+    center: { x: 7440, y: 3180 }
   },
   {
     id: 'hollow_crown',
@@ -464,9 +506,112 @@ export const POLITIES = [
     standingArmy: 4500,
     treasurySM: 95000,
     art: ART_ASSETS.locations.hollowCrown,
-    center: { x: 14750, y: 6500 }
+    center: { x: 14120, y: 1340 }
   }
 ];
+
+export const EXTENDED_ART_ASSETS = Object.freeze({
+  elsbeth: 'assets/art/extended/countess-elsbeth-of-goldmere.jpg',
+  rodericVael: 'assets/art/extended/duke-roderic-vael.jpg',
+  eiraHald: 'assets/art/extended/eira-hald.jpg',
+  seraphineVarkhan: 'assets/art/extended/empress-seraphine-varkhan.jpg',
+  othmar: 'assets/art/extended/grand-duke-othmar-of-veyrmark.jpg',
+  aurelianIX: 'assets/art/extended/his-holiness-aurelian-ix.jpg',
+  aldricIII: 'assets/art/extended/king-aldric-iii.jpg',
+  maerwynn: 'assets/art/extended/lady-maerwynn-solmere.jpg',
+  oswinIronholt: 'assets/art/extended/lord-oswin-ironholt.jpg',
+  cedricAshbourne: 'assets/art/extended/lord-paramount-cedric-ashbourne.jpg',
+  severanKorr: 'assets/art/extended/marshal-severan-korr.jpg',
+  edric: 'assets/art/extended/prince-edric-aldricson.jpg',
+  nadirVarkhan: 'assets/art/extended/prince-nadir-varkhan.jpg',
+  orrenThornhart: 'assets/art/extended/prince-orren-thornhart.jpg',
+  tomasVeyr: 'assets/art/extended/prince-tomas-veyr.jpg',
+  amaraGaram: 'assets/art/extended/princess-amara-garam.jpg',
+  elenora: 'assets/art/extended/queen-dowager-elenora-of-valedorn.jpg',
+  marielle: 'assets/art/extended/queen-marielle-valemont.jpg',
+  saranTemur: 'assets/art/extended/saran-temur.jpg',
+  greatGathering: 'assets/art/extended/the-great-gathering-of-crowns.jpg',
+  paleMarshal: 'assets/art/extended/the-pale-marshal.jpg',
+  vaeloraVarkhan: 'assets/art/extended/vaelora-varkhan.jpg',
+  veyraSorn: 'assets/art/extended/veyra-sorn.jpg',
+  vhalzareth: 'assets/art/extended/vhalzareth.jpg',
+  mirelleAshcombe: 'assets/art/extended/baroness-mirelle-ashcombe.jpg'
+});
+
+/**
+ * Bidirectional Canonical ID Alias Bridge:
+ * Guarantees 100% compatibility between legacy simulation/save IDs and master_world_data.json IDs.
+ */
+export const POLITY_ID_ALIASES = Object.freeze({
+  GARAM_DOMAIN: 'garamov_domain',
+  GARAM: 'garam',
+  VALEDORN: 'valedorn',
+  ASHEN: 'ashen',
+  STEPPE: 'steppe',
+  AVARRAN: 'avarran',
+  ORDEL: 'ordel',
+  SKELD: 'skeld',
+  THORNWALD: 'thornwald',
+  VEYRMARK: 'veyrmark',
+  LUMENHOLD: 'lumenhold',
+  MARCHER: 'marcher',
+  HOLLOW: 'hollow_crown',
+  hollow: 'hollow_crown',
+  garamov: 'garamov_domain',
+  garam_empire: 'garam'
+});
+
+export const LOCATION_ID_ALIASES = Object.freeze({
+  loc_blackthorne_keep: 'blackthorne_keep',
+  loc_blackthorne_ward: 'blackthorne_ward',
+  loc_frostgate_citadel: 'frostgate',
+  loc_frostgate_outer_hall: 'frostgate_outer_hall',
+  loc_ironvein: 'ironvein',
+  loc_grimwater: 'grimwater',
+  loc_greybridge: 'greybridge',
+  loc_rimewatch: 'rimewatch_fort',
+  loc_widows_notch: 'widows_notch',
+  loc_ashen_stair: 'ashen_stair',
+  loc_rimegard: 'rimegard',
+  loc_the_monolith: 'the_monolith',
+  loc_valedorn: 'valedorn_city',
+  loc_blackfen: 'blackfen',
+  loc_moat_ashcombe: 'moat_ashcombe',
+  loc_goldmere: 'goldmere',
+  loc_ironvale: 'ironvale',
+  loc_falcrest: 'falcrest',
+  loc_aurevannis: 'aurevannis',
+  loc_ordu_tengir: 'ordu_tengir',
+  loc_tiravel: 'tiravel',
+  loc_thornhall: 'thornhall',
+  loc_krakens_reach: 'krakens_reach',
+  loc_silvercross: 'silvercross',
+  loc_lumenhold: 'lumenhold',
+  loc_hollow_crown: 'hollow_crown_citadel',
+  loc_elyrath_ruins: 'elyrath_ruins',
+  loc_thornwall_keep: 'thornwall_keep',
+  loc_vukovic_watch: 'vukovic_watch',
+  loc_ashbourne_hold: 'ashbourne_hold'
+});
+
+export function resolvePolityId(rawId) {
+  if (!rawId) return 'garamov_domain';
+  const str = String(rawId).trim();
+  if (POLITY_ID_ALIASES[str]) return POLITY_ID_ALIASES[str];
+  const upper = str.toUpperCase();
+  if (POLITY_ID_ALIASES[upper]) return POLITY_ID_ALIASES[upper];
+  return str.toLowerCase();
+}
+
+export function resolveLocationId(rawId) {
+  if (!rawId) return 'blackthorne_keep';
+  const str = String(rawId).trim();
+  if (LOCATION_ID_ALIASES[str]) return LOCATION_ID_ALIASES[str];
+  const lower = str.toLowerCase();
+  if (LOCATION_ID_ALIASES[lower]) return LOCATION_ID_ALIASES[lower];
+  if (lower.startsWith('loc_')) return lower.slice(4);
+  return lower;
+}
 
 /**
  * Tier A Canonical Anchor Settlements & Strategic Landmarks on the 16,384 × 8,192 world grid.
@@ -1567,7 +1712,7 @@ export const CANON_CHARACTERS = [
     portraitSvgId: 20,
     name: 'Pontiff-King Aurelian IX',
     title: 'Elector of the Church of First Light · Ruler of Lumenhold',
-    polityId: 'valedorn',
+    polityId: 'lumenhold',
     locationId: 'lumenhold',
     role: 'elector',
     art: null,

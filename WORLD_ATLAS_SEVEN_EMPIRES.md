@@ -423,7 +423,7 @@ When expanding the Story Cards, update the source JSON and the embedded HTML ind
 
 ## Story-Card-first political geography and routes
 
-The runtime knowledge source is `scenario-HR_uSFV2w1N8-story-cards-10.json`. The website illustrates but does not replace Story Cards. Proposed boundaries remain proposed; no map line establishes mileage, treaty status or a right of passage.
+The runtime knowledge source is `game/canon-data.js` (10 Core Story Cards) reconciled with `adventure-USN2mtkSgpdm-story-cards-548.json` (548 Extended Story Cards = 558 total). The website illustrates but does not replace Story Cards. Proposed boundaries remain proposed; no map line establishes mileage, treaty status or a right of passage.
 
 ### Proposed land-frontier register
 Garam is proposed adjacent to Avarran, Valedorn and Eastern Steppe. Avarran is proposed adjacent to Garam, Valedorn and Ashen. Valedorn (a kingdom, not an empire) is proposed adjacent to Garam, Avarran, Ashen, Eastern Steppe, Ordel River and Thornwald. Ashen is proposed adjacent to Avarran, Valedorn and Thornwald. Eastern Steppe is proposed adjacent to Garam, Valedorn and Ordel River. Ordel River is proposed adjacent to Valedorn, Eastern Steppe and Thornwald. Thornwald is proposed adjacent to Ashen, Valedorn and Ordel River. Skeld is treated as maritime, not assigned a land frontier. Veyrmark's contiguous neighbours are unresolved. Hollow Crown Citadel is a stronghold, not a frontier state or eighth empire.
