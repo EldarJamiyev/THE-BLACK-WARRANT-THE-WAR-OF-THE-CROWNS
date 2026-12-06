@@ -1,10 +1,12 @@
 /**
- * Main Bootstrap & Pure-2D Loop Controller for The Black Warrant: The War of the Crowns
+ * Main Bootstrap & Pure-2D Loop Controller for The Black Warrant: The War of the Crowns (v2.0)
  * Wires:
  *   - Title Screen -> ?autostart=1 / Enter / Space / Start CTA handshake
+ *   - Static boot-time ingestion of all 548 Story Cards from ./adventure-USN2mtkSgpdm-story-cards-548.json
  *   - 60 FPS decoupled Canvas2D WorldMapRenderer + discrete tick accumulator
- *   - Unified Input Hub (drag pan, wheel zoom, click settlement, war-room pen, all hotkeys)
+ *   - Unified Input Hub (drag pan, wheel zoom, click settlement, war-room pen, all hotkeys including Tab & Ctrl+K)
  *   - Zero-3D Settlement Hub, 3-Column CRPG Parley Stage, Pure-2D Tactical War-Table, Pause Modal
+ *   - 1,000-Node Mastery Matrix search/unlock, 548-Card search/filter, Dynasty Marriage Contracts & Royal Weddings
  *   - IndexedDB rolling autosaves & JSON save export/import
  */
 
@@ -14,6 +16,7 @@ import { GameSimulation } from './engine-core.js';
 import { WorldMapRenderer } from './map-renderer.js';
 import { TacticalBattleEngine, BATTLE_W, BATTLE_H } from './tactical-battle.js';
 import { RoleplayEngine } from './roleplay-engine.js';
+import { storyCardBridge } from './story-card-bridge.js';
 import {
   LEFT_DRAWERS,
   BOTTOM_DOCK,
@@ -30,15 +33,15 @@ import { audio } from './audio.js';
 const TUTORIAL_STEPS = [
   {
     title: 'Step 1 of 3 — Survey Blackthorne Keep',
-    text: 'Campaign Day 1 opens at Blackthorne Keep. Click Blackthorne Keep on the map (or press the Court button on the left) to inspect your 565 km closed frontier and speak with Grand Duchess Aliya.'
+    text: 'Campaign Day 1 opens at Blackthorne Keep with 200 / 1,000 Black Banner central cadre on duty. Click Blackthorne Keep on the map (or press Court on the left) to inspect your 565 km closed frontier.'
   },
   {
     title: 'Step 2 of 3 — Muster & Unpause the Clock',
     text: 'Press Space (or click 1× / 2×) to advance the hourly clock. Physical couriers ride north at 55 km/day from Valedorn and Rimegard—they must stop at Frostgate Outer Hall.'
   },
   {
-    title: 'Step 3 of 3 — Explore Lenses & War-Table',
-    text: 'Press Q–Y to switch Map Lenses (try 24k Locations or Frontier Writs), zoom in to see all 31 watch stations, or open Military (P) to command the pure-2D Tactical War-Table.'
+    title: 'Step 3 of 3 — Explore 548 Cards, 1,000 Skills & War-Table',
+    text: 'Press N for the 548 Story Cards & 18-Art Codex, C for the 1,000-Node Mastery Matrix, Q–Y to switch Map Lenses, or P to command the painted Pure-2D Tactical War-Table.'
   }
 ];
 
@@ -63,6 +66,14 @@ class BlackWarrantApp {
     this.activeBattle = null;
     this.saveListCache = [];
 
+    this.uiFilters = {
+      cardQuery: '',
+      cardCategory: 'all',
+      skillQuery: '',
+      skillDiscipline: 'all',
+      onlyCapstones: false
+    };
+
     this.dragState = null;
     this.lastFrameTime = performance.now();
     this.tickAccumulator = 0;
@@ -73,6 +84,11 @@ class BlackWarrantApp {
     this.bindMapInteractions();
     this.bindGlobalDelegatedClicks();
     this.bindKeyboardShortcuts();
+
+    // Load all 548 extended Story Cards statically (100% GitHub Pages compatible)
+    storyCardBridge.loadFromStaticJSON('./adventure-USN2mtkSgpdm-story-cards-548.json').then(() => {
+      this.refreshHUD();
+    });
 
     this.sim.subscribe((type, payload) => {
       if (type === 'feedback') this.showFeedback(payload.message);
@@ -106,7 +122,7 @@ class BlackWarrantApp {
       eldar_garamov: { name: 'Eldar Garamov', sub: 'Blackthorne Keep · Day 1' },
       rovan_iii: { name: 'King Rovan III', sub: 'Rimegard · Garam Empire' },
       isolde_valemont: { name: 'Queen Isolde', sub: 'Valedorn · Lion Crown' },
-      darius_varkhan: { name: 'Darius Varkhan', sub: 'Ashenspire · Ashen Empire' }
+      darius_varkhan: { name: 'Darius Varkhan', sub: 'Aurevannis · Ashen Empire' }
     };
 
     const renderRulers = () => {
@@ -478,7 +494,34 @@ class BlackWarrantApp {
         this.sim.enqueueCommand({ type: 'SPY_OPERATION', targetId: actEl.dataset.id });
       } else if (action === 'visit-rose-garden') {
         audio.playClick();
-        this.sim.enqueueCommand({ type: 'VISIT_ROSE_GARDEN' });
+        this.sim.enqueueCommand({ type: 'VISIT_ROSE_GARDEN', kind: 'rose_garden' });
+      } else if (action === 'send-campaign-letter') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'VISIT_ROSE_GARDEN', kind: 'campaign_letter' });
+      } else if (action === 'draft-marriage-contract') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'DRAFT_MARRIAGE_CONTRACT', candidateId: actEl.dataset.id });
+      } else if (action === 'host-wedding') {
+        audio.playWarHorn();
+        this.sim.enqueueCommand({ type: 'HOST_ROYAL_WEDDING', tier: actEl.dataset.tier });
+      } else if (action === 'set-ordinance') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'SET_ORDINANCE', policy: actEl.dataset.policy });
+      } else if (action === 'unlock-skill-node') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'UNLOCK_SKILL_NODE', nodeId: actEl.dataset.node });
+      } else if (action === 'filter-skills-disc') {
+        audio.playClick();
+        this.uiFilters.skillDiscipline = actEl.dataset.disc;
+        this.renderDrawer();
+      } else if (action === 'toggle-skill-capstones') {
+        audio.playClick();
+        this.uiFilters.onlyCapstones = !this.uiFilters.onlyCapstones;
+        this.renderDrawer();
+      } else if (action === 'filter-cards-cat') {
+        audio.playClick();
+        this.uiFilters.cardCategory = actEl.dataset.cat;
+        this.renderDrawer();
       } else if (action === 'open-parley') {
         audio.playClick();
         this.openParleyStage(actEl.dataset.id);
@@ -537,6 +580,29 @@ class BlackWarrantApp {
       }
     });
 
+    // Live search inputs inside Encyclopedia (548 Story Cards) & Character (1,000 Skills)
+    document.addEventListener('input', (e) => {
+      if (e.target && e.target.id === 'cardSearchInput') {
+        const pos = e.target.selectionStart;
+        this.uiFilters.cardQuery = e.target.value;
+        this.renderDrawer();
+        const restored = document.getElementById('cardSearchInput');
+        if (restored) {
+          restored.focus();
+          restored.setSelectionRange(pos, pos);
+        }
+      } else if (e.target && e.target.id === 'skillSearchInput') {
+        const pos = e.target.selectionStart;
+        this.uiFilters.skillQuery = e.target.value;
+        this.renderDrawer();
+        const restored = document.getElementById('skillSearchInput');
+        if (restored) {
+          restored.focus();
+          restored.setSelectionRange(pos, pos);
+        }
+      }
+    });
+
     // Free-Text Decree form & Import Save file handler
     document.addEventListener('submit', (e) => {
       if (e.target && e.target.id === 'decreeForm') {
@@ -569,6 +635,17 @@ class BlackWarrantApp {
 
   bindKeyboardShortcuts() {
     window.addEventListener('keydown', (e) => {
+      // Ctrl+K opens 1,000-Node Mastery Matrix from anywhere
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (document.body.dataset.state === 'playing') {
+          this.openDrawer('character');
+          const inp = document.getElementById('skillSearchInput');
+          if (inp) inp.focus();
+        }
+        return;
+      }
+
       if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
 
       // Title screen handshake: Enter / Space starts immediately
@@ -615,6 +692,11 @@ class BlackWarrantApp {
 
       if (document.body.dataset.state !== 'playing') return;
 
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        document.getElementById('rightOutliner').classList.toggle('collapsed');
+        return;
+      }
       if (e.key === ' ') { e.preventDefault(); this.toggleClockPause(); return; }
       if (e.key === '1' || e.key === '2' || e.key === '3') { this.setClockSpeed(Number(e.key)); return; }
       if (e.key === 'F5') { e.preventDefault(); this.quickSave(); return; }
@@ -694,7 +776,12 @@ class BlackWarrantApp {
       || BOTTOM_DOCK.find(b => b.id === this.activeDrawerId)
       || { label: 'Chronicle' };
     document.getElementById('drawerTitle').textContent = def.label;
-    document.getElementById('drawerBody').innerHTML = renderDrawerContent(this.activeDrawerId, this.sim, this.saveListCache);
+    document.getElementById('drawerBody').innerHTML = renderDrawerContent(
+      this.activeDrawerId,
+      this.sim,
+      this.saveListCache,
+      this.uiFilters
+    );
   }
 
   openSettlementHub(settlement) {
@@ -733,7 +820,7 @@ class BlackWarrantApp {
     this.sim.state.meta.paused = true;
     this.activeBattle = new TacticalBattleEngine({
       scenarioId,
-      playerStrength: Math.max(220, this.sim.state.logistics.blackBanner.mobilizedStrength)
+      playerStrength: Math.max(200, this.sim.state.logistics.blackBanner.mobilizedStrength)
     });
 
     const backdrop = document.getElementById('battleModalBackdrop');

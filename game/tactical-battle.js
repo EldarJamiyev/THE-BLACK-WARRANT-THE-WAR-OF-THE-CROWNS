@@ -1,14 +1,21 @@
 /**
- * Module 4.3 & Stage 3: Pure-2D Top-Down Tactical War-Table (1600 × 1000 px)
- * Strictly 2D Canvas (zero 3D, zero WebGL). 1 pixel = 1 meter; 40 × 25 terrain tiles (40 px each).
- * Features:
- *   - Overland-matched battlefields: Blackfen Stone Bridge & Deep Mud, Frostgate Pass, Valedorn Field, Walled Siege
- *   - Pre-battle drag-and-drop deployment phase
- *   - Heraldic formation blocks (48×24 close, 80×16 shieldwall, loose, square) + 1-click 2D NATO military symbol toggle
- *   - Mount & Blade controls: Space pause, Backspace tactical radar, 0–4 divisions, F1–F9 orders
- *   - Rear Supply Wagon baggage chest for mid-battle arrow/bolt restock
- *   - Supply-line encirclement debuff math (800 elite Black Banner vs starved superior host)
- *   - Pooled zero-GC arrow/spark particle ring buffer + hitstop & trauma shake
+ * Module 4.3 & Stage 5: Next-Generation Pure-2D Painted Tactical War-Table (1600 × 1000 px)
+ * Strictly 2D Canvas (zero 3D, zero WebGL). 1 pixel = 1 meter; 40 × 25 physics grid kept INVISIBLE.
+ *
+ * Next-Gen v2.0 War-Table Overhaul (Replacing the v1 MS Paint Grid):
+ *   - Pre-baked 1600×1000 Painted Organic Biome Canvas per scenario:
+ *       * Blackfen Causeway: Meandering dark-teal river with foam ripples, organic contoured marsh
+ *         mud shoals with reed clusters, flagstone bridge with Twin Basalt Watchtowers.
+ *       * Frostgate Pass: Layered alpine hypsometric cliff terraces, snow-dusted scree boulders,
+ *         and stone watch beacons.
+ *       * Valedorn Field: Rolling meadow contours, copse tree canopies with soft 2D drop shadows.
+ *       * Walled Siege: Detailed overhead stone curtain wall, crenellated towers, sapper trench,
+ *         and breachable gatehouses.
+ *   - Micro-Soldier Formation Rendering: Each company renders individual shield/helmet soldier pips
+ *     inside the formation block that physically rearrange between Shieldwall, Loose, Square, and Close order,
+ *     plus 1-click 2D NATO military symbol counter toggle.
+ *   - Parabolic dashed crossbow/bow volley arcs, floating combat telemetry callouts, rear Supply Wagon,
+ *     Backspace Tactical Radar, F1–F9 Mount & Blade controls, and -45% Encircled Starvation Debuff.
  */
 
 export const BATTLE_W = 1600;
@@ -18,10 +25,10 @@ export const GRID_COLS = 40;
 export const GRID_ROWS = 25;
 
 export const FORMATIONS = Object.freeze({
-  close:      { id: 'close',      label: 'Close Order', w: 48, h: 24, speedMult: 1.0,  defenseMult: 1.1,  chargeMult: 1.15 },
-  shieldwall: { id: 'shieldwall', label: 'Shieldwall',  w: 80, h: 16, speedMult: 0.58, defenseMult: 1.65, chargeMult: 0.7  },
-  loose:      { id: 'loose',      label: 'Loose Order', w: 64, h: 32, speedMult: 1.12, defenseMult: 0.9,  rangedDodge: 0.45, chargeMult: 0.85 },
-  square:     { id: 'square',     label: 'Square',      w: 34, h: 34, speedMult: 0.45, defenseMult: 1.55, antiCav: 1.85, chargeMult: 0.5 }
+  close:      { id: 'close',      label: 'Close Order', w: 56, h: 28, speedMult: 1.0,  defenseMult: 1.1,  chargeMult: 1.15 },
+  shieldwall: { id: 'shieldwall', label: 'Shieldwall',  w: 88, h: 18, speedMult: 0.58, defenseMult: 1.65, chargeMult: 0.7  },
+  loose:      { id: 'loose',      label: 'Loose Order', w: 72, h: 36, speedMult: 1.12, defenseMult: 0.9,  rangedDodge: 0.45, chargeMult: 0.85 },
+  square:     { id: 'square',     label: 'Square',      w: 40, h: 40, speedMult: 0.45, defenseMult: 1.55, antiCav: 1.85, chargeMult: 0.5 }
 });
 
 export const SCENARIOS = Object.freeze({
@@ -64,7 +71,7 @@ export const SCENARIOS = Object.freeze({
 });
 
 /**
- * Generate the 40 × 25 terrain tile grid for the chosen overland node.
+ * Generate the 40 × 25 terrain physics grid (kept strictly invisible in v2.0).
  * Tile codes: 0=ground, 1=deep_mud (0.48× speed), 2=river/water (impassable), 3=stone_bridge, 4=cliff/wall (impassable), 5=forest/cover
  */
 export function buildBattleTerrain(terrainType) {
@@ -73,25 +80,21 @@ export function buildBattleTerrain(terrainType) {
     for (let c = 0; c < GRID_COLS; c++) {
       let tile = 0;
       if (terrainType === 'blackfen_bridge') {
-        // Horizontal river across center with stone causeway bridge in middle + deep mud banks
         if (c >= 18 && c <= 21) {
-          tile = (r >= 10 && r <= 14) ? 3 : 2; // Stone Bridge at rows 10-14
+          tile = (r >= 10 && r <= 14) ? 3 : 2;
         } else if ((c >= 15 && c <= 17) || (c >= 22 && c <= 24)) {
-          tile = (r >= 9 && r <= 15) ? 0 : 1; // Deep marsh mud outside causeway
+          tile = (r >= 9 && r <= 15) ? 0 : 1;
         } else if (r < 4 || r > 20) {
           tile = 1;
         }
       } else if (terrainType === 'frostgate_pass') {
-        // Sheer alpine cliff walls narrowing the central pass
         if (r <= 4 || r >= 20) tile = 4;
         else if ((c >= 16 && c <= 23) && (r <= 7 || r >= 17)) tile = 4;
-        else if (r === 5 || r === 19) tile = 1; // Deep snowdrifts
+        else if (r === 5 || r === 19) tile = 1;
       } else if (terrainType === 'walled_siege') {
-        // Curtain wall at col 24 with two breaches (rows 7-9 and 15-17)
         if (c === 24 && !(r >= 7 && r <= 9) && !(r >= 15 && r <= 17)) tile = 4;
-        else if (c === 22 && r >= 5 && r <= 19) tile = 1; // Siege sap trench
+        else if (c === 22 && r >= 5 && r <= 19) tile = 1;
       } else {
-        // Valedorn open plains with two copses of trees
         if ((c >= 14 && c <= 17 && r >= 4 && r <= 7) || (c >= 22 && c <= 25 && r >= 17 && r <= 20)) tile = 5;
       }
       grid[r * GRID_COLS + c] = tile;
@@ -107,32 +110,247 @@ export class TacticalBattleEngine {
     this.enemyEncircled = options.enemyEncircled ?? this.scenario.enemyEncircled;
     this.terrain = buildBattleTerrain(this.scenario.terrainType);
 
-    this.phase = 'deployment'; // deployment | active | victory | defeat
+    this.phase = 'deployment';
     this.paused = false;
     this.showRadar = false;
     this.useNatoSymbols = false;
-    this.selectedDivision = 0; // 0 = All, 1..4 specific division
+    this.selectedDivision = 0;
     this.elapsedSec = 0;
     this.hitstop = 0;
     this.shakeTrauma = 0;
 
-    // Rear Supply Wagon baggage chest for bolt/arrow restocking
     this.supplyWagon = { x: 180, y: 500, stockLeft: 4800 };
 
-    // Zero-GC pooled particle ring buffer (arrows, sparks, mud splashes)
-    this.particlePool = Array.from({ length: 160 }, () => ({
-      active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 1, color: '#f1dfb2', kind: 'spark'
+    // Zero-GC pooled particle ring buffer (parabolic arrows, sparks, mud plumes, floating callouts)
+    this.particlePool = Array.from({ length: 180 }, () => ({
+      active: false, x: 0, y: 0, sx: 0, sy: 0, tx: 0, ty: 0, vx: 0, vy: 0,
+      life: 0, maxLife: 1, color: '#f1dfb2', kind: 'spark', text: ''
     }));
     this.particleHead = 0;
 
+    // Pre-baked painted organic 2D battlefield canvas (zero visible grid squares!)
+    this.backdropCanvas = typeof document !== 'undefined' ? document.createElement('canvas') : null;
+    if (this.backdropCanvas) {
+      this.backdropCanvas.width = BATTLE_W;
+      this.backdropCanvas.height = BATTLE_H;
+      this.bakePaintedBattlefield();
+    }
+
     this.units = this.spawnInitialForces();
     this.battleLog = [
-      `Deployment Phase at ${this.scenario.title}. Drag friendly divisions on the west flank or press Start Battle.`,
+      `Deployment Phase at ${this.scenario.title}. Click to position divisions on the west flank or press Start Engagement.`,
       this.enemyEncircled
         ? 'Intelligence confirmed: enemy road line cut! Enemy host suffers -45% encircled starvation penalty & shaken morale.'
         : 'Enemy supply lines remain open. Hold terrain bottlenecks and preserve flank cohesion.'
     ];
     this.aftermath = null;
+  }
+
+  /**
+   * Paint an organic, non-grid 1600×1000 2D War-Table canvas matched to the scenario biome.
+   */
+  bakePaintedBattlefield() {
+    const bctx = this.backdropCanvas.getContext('2d');
+    const type = this.scenario.terrainType;
+
+    // 1. Base NW-lit ground gradient
+    const bg = bctx.createLinearGradient(0, 0, BATTLE_W, BATTLE_H);
+    if (type === 'frostgate_pass') {
+      bg.addColorStop(0, '#363e47');
+      bg.addColorStop(0.5, '#2b323a');
+      bg.addColorStop(1, '#222830');
+    } else if (type === 'blackfen_bridge') {
+      bg.addColorStop(0, '#273026');
+      bg.addColorStop(0.5, '#212920');
+      bg.addColorStop(1, '#1a2119');
+    } else {
+      bg.addColorStop(0, '#2e3829');
+      bg.addColorStop(0.5, '#262f22');
+      bg.addColorStop(1, '#1d241a');
+    }
+    bctx.fillStyle = bg;
+    bctx.fillRect(0, 0, BATTLE_W, BATTLE_H);
+
+    // Subtle organic contour lines & turf texture washes (zero rectangular grid lines!)
+    for (let i = 0; i < 65; i++) {
+      const cx = ((i * 271) % BATTLE_W);
+      const cy = ((i * 193) % BATTLE_H);
+      const rx = 90 + (i % 5) * 35;
+      const ry = 55 + (i % 4) * 25;
+      bctx.fillStyle = (i % 2 === 0) ? 'rgba(235, 224, 194, 0.025)' : 'rgba(10, 12, 16, 0.06)';
+      bctx.beginPath();
+      bctx.ellipse(cx, cy, rx, ry, (i % 7) * 0.4, 0, Math.PI * 2);
+      bctx.fill();
+    }
+
+    if (type === 'blackfen_bridge') {
+      // Organic contoured marsh mud banks along north/south & river margins
+      bctx.fillStyle = 'rgba(34, 27, 20, 0.78)';
+      bctx.beginPath();
+      bctx.ellipse(800, 70, 780, 135, 0, 0, Math.PI * 2);
+      bctx.ellipse(800, 930, 780, 135, 0, 0, Math.PI * 2);
+      bctx.ellipse(660, 260, 140, 180, 0.2, 0, Math.PI * 2);
+      bctx.ellipse(940, 260, 140, 180, -0.2, 0, Math.PI * 2);
+      bctx.ellipse(660, 740, 140, 180, -0.2, 0, Math.PI * 2);
+      bctx.ellipse(940, 740, 140, 180, 0.2, 0, Math.PI * 2);
+      bctx.fill();
+
+      // Marsh reed tufts inside mud shoals
+      bctx.strokeStyle = 'rgba(116, 132, 88, 0.45)';
+      bctx.lineWidth = 1.5;
+      for (let i = 0; i < 48; i++) {
+        const rx = 560 + ((i * 83) % 480);
+        const ry = (i % 2 === 0) ? 70 + ((i * 47) % 280) : 640 + ((i * 53) % 290);
+        bctx.beginPath();
+        bctx.moveTo(rx, ry); bctx.lineTo(rx - 4, ry - 11);
+        bctx.moveTo(rx, ry); bctx.lineTo(rx + 2, ry - 13);
+        bctx.moveTo(rx, ry); bctx.lineTo(rx + 6, ry - 9);
+        bctx.stroke();
+      }
+
+      // Meandering Blackfen River channel with bank foam & deep slate water
+      bctx.fillStyle = '#142b34';
+      bctx.beginPath();
+      bctx.moveTo(710, 0);
+      bctx.bezierCurveTo(735, 320, 695, 680, 725, 1000);
+      bctx.lineTo(885, 1000);
+      bctx.bezierCurveTo(855, 680, 895, 320, 870, 0);
+      bctx.closePath();
+      bctx.fill();
+
+      // Riverbank foam & water current lines
+      bctx.strokeStyle = 'rgba(148, 198, 212, 0.28)';
+      bctx.lineWidth = 3;
+      for (const offset of [725, 765, 835, 872]) {
+        bctx.beginPath();
+        bctx.moveTo(offset, 0);
+        bctx.bezierCurveTo(offset + 20, 320, offset - 18, 680, offset + 10, 1000);
+        bctx.stroke();
+      }
+
+      // Paved Causeway Road leading to the Stone Bridge
+      bctx.fillStyle = '#4e4a40';
+      bctx.fillRect(0, 425, BATTLE_W, 150);
+      bctx.strokeStyle = 'rgba(212, 179, 110, 0.26)';
+      bctx.lineWidth = 2;
+      bctx.beginPath();
+      bctx.moveTo(0, 425); bctx.lineTo(BATTLE_W, 425);
+      bctx.moveTo(0, 575); bctx.lineTo(BATTLE_W, 575);
+      bctx.stroke();
+
+      // Blackfen Flagstone Stone Bridge (cols 18..21, rows 10..14 => x: 700..900, y: 400..600)
+      bctx.fillStyle = '#6c6658';
+      bctx.strokeStyle = '#b9ad94';
+      bctx.lineWidth = 4;
+      bctx.fillRect(700, 400, 200, 200);
+      bctx.strokeRect(700, 400, 200, 200);
+
+      // Flagstone masonry joints & heavy stone parapets
+      bctx.strokeStyle = 'rgba(28, 26, 22, 0.45)';
+      bctx.lineWidth = 1.4;
+      for (let bx = 720; bx < 900; bx += 28) {
+        bctx.beginPath();
+        bctx.moveTo(bx, 406); bctx.lineTo(bx, 594);
+        bctx.stroke();
+      }
+      // Twin Basalt Watchtowers flanking the stone bridge!
+      for (const [tx, ty] of [[694, 392], [694, 608]]) {
+        bctx.fillStyle = '#252932';
+        bctx.strokeStyle = '#d4b36e';
+        bctx.lineWidth = 2.5;
+        bctx.beginPath();
+        bctx.arc(tx, ty, 24, 0, Math.PI * 2);
+        bctx.fill();
+        bctx.stroke();
+        bctx.fillStyle = '#e5ca87';
+        bctx.beginPath();
+        bctx.arc(tx, ty, 6, 0, Math.PI * 2);
+        bctx.fill();
+      }
+    } else if (type === 'frostgate_pass') {
+      // Alpine mountain pass highway
+      bctx.fillStyle = '#4c5056';
+      bctx.fillRect(0, 320, BATTLE_W, 360);
+
+      // Layered hypsometric alpine cliff walls north & south narrowing the central gorge
+      const drawCliffMass = (polys) => {
+        for (let layer = 0; layer < polys.length; layer++) {
+          bctx.fillStyle = layer === 0 ? '#40454e' : layer === 1 ? '#505661' : '#676e7a';
+          bctx.strokeStyle = '#1c2026';
+          bctx.lineWidth = 3;
+          bctx.beginPath();
+          const pts = polys[layer];
+          bctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length; i++) bctx.lineTo(pts[i][0], pts[i][1]);
+          bctx.closePath();
+          bctx.fill();
+          bctx.stroke();
+        }
+      };
+      drawCliffMass([
+        [[0, 0], [1600, 0], [1600, 210], [960, 320], [640, 320], [0, 210]],
+        [[0, 0], [1600, 0], [1600, 145], [930, 250], [670, 250], [0, 145]],
+        [[180, 0], [1420, 0], [1340, 95], [900, 180], [700, 180], [260, 95]]
+      ]);
+      drawCliffMass([
+        [[0, 1000], [1600, 1000], [1600, 790], [960, 680], [640, 680], [0, 790]],
+        [[0, 1000], [1600, 1000], [1600, 855], [930, 750], [670, 750], [0, 855]],
+        [[180, 1000], [1420, 1000], [1340, 905], [900, 820], [700, 820], [260, 905]]
+      ]);
+    } else if (type === 'walled_siege') {
+      // Sapping trench & outer curtain wall with two rubble breaches (rows 7-9 and 15-17)
+      bctx.fillStyle = 'rgba(26, 22, 18, 0.72)';
+      bctx.fillRect(872, 195, 42, 610);
+
+      // Curtain wall segments at col 24 (x = 960)
+      const wallSegments = [[0, 280], [400, 600], [720, 1000]];
+      for (const [y0, y1] of wallSegments) {
+        bctx.fillStyle = '#555a64';
+        bctx.strokeStyle = '#1b1e24';
+        bctx.lineWidth = 3;
+        bctx.fillRect(942, y0, 44, y1 - y0);
+        bctx.strokeRect(942, y0, 44, y1 - y0);
+        // Crenellations
+        bctx.fillStyle = '#737985';
+        for (let cy = y0 + 10; cy < y1 - 16; cy += 28) {
+          bctx.fillRect(938, cy, 14, 16);
+        }
+      }
+      // Rubble breaches
+      for (const by of [340, 660]) {
+        bctx.fillStyle = '#686257';
+        for (let k = 0; k < 14; k++) {
+          bctx.beginPath();
+          bctx.arc(955 + (k % 4) * 10 - 15, by + (k % 5) * 14 - 28, 11, 0, Math.PI * 2);
+          bctx.fill();
+        }
+      }
+    } else {
+      // Valedorn open meadow with painted woodland copses (soft drop shadows + layered canopies)
+      const copses = [
+        [620, 220, 95], [580, 250, 70], [660, 255, 75],
+        [940, 740, 95], [900, 770, 75], [980, 760, 75]
+      ];
+      for (const [cx, cy, r] of copses) {
+        bctx.fillStyle = 'rgba(10, 14, 12, 0.38)';
+        bctx.beginPath();
+        bctx.arc(cx + 12, cy + 12, r, 0, Math.PI * 2);
+        bctx.fill();
+
+        bctx.fillStyle = '#1f3a27';
+        bctx.strokeStyle = '#33593d';
+        bctx.lineWidth = 2;
+        bctx.beginPath();
+        bctx.arc(cx, cy, r, 0, Math.PI * 2);
+        bctx.fill();
+        bctx.stroke();
+      }
+    }
+
+    // Subtle engraved war-table brass frame border
+    bctx.strokeStyle = 'rgba(212, 179, 110, 0.35)';
+    bctx.lineWidth = 4;
+    bctx.strokeRect(6, 6, BATTLE_W - 12, BATTLE_H - 12);
   }
 
   spawnInitialForces() {
@@ -165,7 +383,6 @@ export class TacticalBattleEngine {
       })
     ];
 
-    // Enemy host scaled by scenario; supply encirclement applies canon starvation debuff (-45% effectiveness, -35 morale)
     const enemyBase = Math.round(s * (this.scenario.enemyCountScale || 1.6));
     const supplyMult = this.enemyEncircled ? 0.55 : 1.0;
     const startMorale = this.enemyEncircled ? 56 : 84;
@@ -200,7 +417,7 @@ export class TacticalBattleEngine {
     return {
       ...cfg,
       maxMen: cfg.men,
-      order: 'hold', // hold | follow | charge | retreat
+      order: 'hold',
       targetX: cfg.x,
       targetY: cfg.y,
       routed: false,
@@ -274,27 +491,28 @@ export class TacticalBattleEngine {
     return this.terrain[r * GRID_COLS + c];
   }
 
-  spawnParticle(x, y, vx, vy, color, maxLife = 0.45, kind = 'spark') {
+  spawnParticle(x, y, vx, vy, color, maxLife = 0.45, kind = 'spark', extra = {}) {
     const p = this.particlePool[this.particleHead];
     this.particleHead = (this.particleHead + 1) % this.particlePool.length;
     p.active = true;
     p.x = x;
     p.y = y;
+    p.sx = extra.sx ?? x;
+    p.sy = extra.sy ?? y;
+    p.tx = extra.tx ?? x;
+    p.ty = extra.ty ?? y;
     p.vx = vx;
     p.vy = vy;
     p.life = maxLife;
     p.maxLife = maxLife;
     p.color = color;
     p.kind = kind;
+    p.text = extra.text || '';
   }
 
-  /**
-   * Deterministic simulation step (clamped dt <= 0.05s, hitstop-aware).
-   */
   step(rawDt) {
     const dt = Math.min(0.05, Math.max(0, rawDt));
 
-    // Visual effects always decay in real dt
     this.shakeTrauma = Math.max(0, this.shakeTrauma - dt * 2.2);
     for (const p of this.particlePool) {
       if (!p.active) continue;
@@ -315,7 +533,6 @@ export class TacticalBattleEngine {
 
     this.elapsedSec += dt;
 
-    // Update each unit
     for (const u of this.units) {
       if (u.men <= 0) continue;
       if (u.routed) {
@@ -326,7 +543,6 @@ export class TacticalBattleEngine {
         continue;
       }
 
-      // Rear Supply Wagon automatic arrow/bolt restock within 130 m
       if (u.side === 'player' && u.maxAmmo > 0 && u.ammo < u.maxAmmo && this.supplyWagon.stockLeft > 0) {
         if (Math.hypot(u.x - this.supplyWagon.x, u.y - this.supplyWagon.y) < 130) {
           u.ammo = u.maxAmmo;
@@ -348,7 +564,6 @@ export class TacticalBattleEngine {
         }
       }
 
-      // Distinct Enemy Behavior Policies (shield_front, charger, flanker, kiter)
       let goalX = u.targetX;
       let goalY = u.targetY;
       if (u.side === 'enemy') {
@@ -368,7 +583,6 @@ export class TacticalBattleEngine {
           goalX = nearestDist > 210 ? nearest.x - 40 : nearest.x;
           goalY = nearestDist > 210 ? flankY : nearest.y;
         } else if (u.policy === 'shield_front') {
-          // Hold bridge/center line unless enemy is close
           goalX = this.scenario.terrainType === 'blackfen_bridge' ? 860 : Math.max(660, nearest.x + 20);
           goalY = this.scenario.terrainType === 'blackfen_bridge' ? 480 : nearest.y;
         } else {
@@ -376,7 +590,6 @@ export class TacticalBattleEngine {
           goalY = nearest.y;
         }
       } else {
-        // Player orders
         if (u.order === 'charge') {
           goalX = nearest.x;
           goalY = nearest.y;
@@ -386,7 +599,6 @@ export class TacticalBattleEngine {
         }
       }
 
-      // Movement respecting terrain (mud slows 0.48×, water/walls steer toward bridge/breach)
       const dx = goalX - u.x;
       const dy = goalY - u.y;
       const dist = Math.hypot(dx, dy);
@@ -406,7 +618,6 @@ export class TacticalBattleEngine {
           u.facing = Math.atan2(vy, vx);
           u.stamina = Math.max(15, u.stamina - dt * 1.1);
         } else {
-          // Steer smoothly toward the bridge / pass / breach center row
           const steerY = this.scenario.terrainType === 'walled_siege'
             ? (u.y < 500 ? 340 : 660)
             : 500;
@@ -417,7 +628,7 @@ export class TacticalBattleEngine {
         u.stamina = Math.min(100, u.stamina + dt * 2.5);
       }
 
-      // Ranged Volley
+      // Parabolic Ranged Volley
       if (u.rangedCooldown > 0) u.rangedCooldown -= dt;
       if (u.type === 'archers' && u.fireAtWill && u.ammo > 0 && nearestDist <= 420 && nearestDist > 55 && u.rangedCooldown <= 0) {
         u.rangedCooldown = 2.1;
@@ -426,13 +637,12 @@ export class TacticalBattleEngine {
         const dodge = targetForm.rangedDodge || 0;
         const rawKills = Math.max(1, Math.round((u.men * 0.045 * (u.attack / Math.max(8, nearest.defense))) * (1 - dodge)));
         this.applyCasualties(nearest, rawKills, u.side === 'player');
-        for (let k = 0; k < 5; k++) {
-          const ang = Math.atan2(nearest.y - u.y, nearest.x - u.x) + (k - 2) * 0.06;
-          this.spawnParticle(u.x, u.y, Math.cos(ang) * 320, Math.sin(ang) * 320, '#f3e1b6', 0.42, 'arrow');
-        }
+        this.spawnParticle(u.x, u.y, 0, 0, '#f3e1b6', 0.55, 'volley_arc', {
+          sx: u.x, sy: u.y, tx: nearest.x, ty: nearest.y
+        });
       }
 
-      // Melee Engagement
+      // Melee Clash
       if (u.attackCooldown > 0) u.attackCooldown -= dt;
       if (nearestDist <= 56 && u.attackCooldown <= 0) {
         u.attackCooldown = 0.85;
@@ -455,7 +665,6 @@ export class TacticalBattleEngine {
       }
     }
 
-    // Check battle resolution
     const activePlayers = this.units.filter(u => u.side === 'player' && u.men > 0 && !u.routed);
     const activeEnemies = this.units.filter(u => u.side === 'enemy' && u.men > 0 && !u.routed);
     if (activeEnemies.length === 0) {
@@ -470,9 +679,11 @@ export class TacticalBattleEngine {
     target.hitFlash = 0.11;
     const lossFrac = kills / Math.max(1, target.maxMen);
     target.morale = Math.max(0, target.morale - lossFrac * 95 - (byPlayer ? 2.4 : 1.4));
+    this.spawnParticle(target.x, target.y - 24, 0, -28, '#f0a8a8', 0.75, 'callout', { text: `-${kills}` });
     if (target.morale <= 16 && !target.routed && target.men > 0) {
       target.routed = true;
       this.battleLog.unshift(`${target.name} broke formation and routed!`);
+      this.spawnParticle(target.x, target.y - 34, 0, -20, '#f5d284', 1.2, 'callout', { text: 'ROUTING!' });
     }
   }
 
@@ -498,7 +709,39 @@ export class TacticalBattleEngine {
   }
 
   /**
-   * Pure-2D Canvas War-Table Renderer (zero 3D, zero WebGL).
+   * Render individual micro-soldier shield/helmet pips inside each company block.
+   */
+  drawMicroSoldiers(ctx, u, form, strokeBase) {
+    const ratio = Math.max(0.15, u.men / Math.max(1, u.maxMen));
+    const cols = u.formation === 'shieldwall' ? 10 : u.formation === 'square' ? 5 : 7;
+    const rows = u.formation === 'shieldwall' ? 2 : u.formation === 'square' ? 5 : 3;
+    const maxPips = Math.max(3, Math.round(cols * rows * ratio));
+    const padX = 7;
+    const padY = 5;
+    const usableW = Math.max(10, form.w - padX * 2);
+    const usableH = Math.max(6, form.h - padY * 2);
+
+    let drawn = 0;
+    for (let r = 0; r < rows && drawn < maxPips; r++) {
+      for (let c = 0; c < cols && drawn < maxPips; c++) {
+        const px = -usableW * 0.5 + (cols > 1 ? (c / (cols - 1)) * usableW : 0);
+        const py = -usableH * 0.5 + (rows > 1 ? (r / (rows - 1)) * usableH : 0);
+        // Shield rim + helmet pip
+        ctx.fillStyle = strokeBase;
+        ctx.beginPath();
+        ctx.arc(px + 1.5, py, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = u.side === 'player' ? '#ece5d5' : '#f2c4c6';
+        ctx.beginPath();
+        ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+        drawn++;
+      }
+    }
+  }
+
+  /**
+   * Pure-2D Canvas War-Table Renderer (zero 3D, zero WebGL, zero visible grid squares).
    */
   render(ctx, viewW, viewH) {
     ctx.save();
@@ -511,7 +754,6 @@ export class TacticalBattleEngine {
     ctx.fillStyle = '#0c0f14';
     ctx.fillRect(0, 0, viewW, viewH);
 
-    // Camera trauma shake
     const shake = this.shakeTrauma * this.shakeTrauma * 8;
     const sx = shake > 0.1 ? (Math.sin(this.elapsedSec * 90) * shake) : 0;
     const sy = shake > 0.1 ? (Math.cos(this.elapsedSec * 75) * shake) : 0;
@@ -519,53 +761,23 @@ export class TacticalBattleEngine {
     ctx.translate(offX + sx, offY + sy);
     ctx.scale(scale, scale);
 
-    // 1. Render 40 × 25 terrain tiles
-    const tileColors = ['#293129', '#2b261f', '#1c323a', '#6d6658', '#3c3e45', '#1d3224'];
-    for (let r = 0; r < GRID_ROWS; r++) {
-      for (let c = 0; c < GRID_COLS; c++) {
-        const t = this.terrain[r * GRID_COLS + c];
-        const x = c * TILE_PX;
-        const y = r * TILE_PX;
-        ctx.fillStyle = tileColors[t] || tileColors[0];
-        ctx.fillRect(x, y, TILE_PX, TILE_PX);
-
-        // Tactical grid lines & texture details
-        ctx.strokeStyle = 'rgba(212, 179, 110, 0.06)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(x, y, TILE_PX, TILE_PX);
-
-        if (t === 1) { // Deep mud ripple
-          ctx.fillStyle = 'rgba(18, 14, 10, 0.35)';
-          ctx.fillRect(x + 6, y + 14, 24, 5);
-        } else if (t === 3) { // Stone bridge parapet
-          ctx.strokeStyle = '#a39982';
-          ctx.lineWidth = 2;
-          if (r === 10) { ctx.beginPath(); ctx.moveTo(x, y + 2); ctx.lineTo(x + TILE_PX, y + 2); ctx.stroke(); }
-          if (r === 14) { ctx.beginPath(); ctx.moveTo(x, y + TILE_PX - 2); ctx.lineTo(x + TILE_PX, y + TILE_PX - 2); ctx.stroke(); }
-        } else if (t === 4) { // Wall / Cliff battlements
-          ctx.fillStyle = '#535863';
-          ctx.fillRect(x + 4, y + 4, TILE_PX - 8, TILE_PX - 8);
-        } else if (t === 5) { // Forest trees
-          ctx.fillStyle = '#2d4b34';
-          ctx.beginPath();
-          ctx.arc(x + 20, y + 20, 13, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+    // 1. Draw Pre-Baked Painted Organic Biome Battlefield (zero exposed grid squares!)
+    if (this.backdropCanvas) {
+      ctx.drawImage(this.backdropCanvas, 0, 0);
     }
 
-    // Deployment zone box during deployment
+    // Deployment zone banner during deployment
     if (this.phase === 'deployment') {
-      ctx.fillStyle = 'rgba(212, 179, 110, 0.08)';
+      ctx.fillStyle = 'rgba(212, 179, 110, 0.07)';
       ctx.strokeStyle = 'rgba(212, 179, 110, 0.48)';
-      ctx.setLineDash([8, 6]);
+      ctx.setLineDash([10, 7]);
       ctx.lineWidth = 2;
       ctx.fillRect(80, 120, 560, 760);
       ctx.strokeRect(80, 120, 560, 760);
       ctx.setLineDash([]);
       ctx.fillStyle = '#e7d29d';
-      ctx.font = '600 18px Georgia, serif';
-      ctx.fillText('BLACK BANNER DEPLOYMENT ZONE (Click to reposition)', 105, 152);
+      ctx.font = '600 17px Georgia, serif';
+      ctx.fillText('BLACK BANNER DEPLOYMENT ZONE (Click to reposition divisions)', 105, 152);
     }
 
     // 2. Rear Supply Wagon baggage chest
@@ -573,9 +785,9 @@ export class TacticalBattleEngine {
     ctx.translate(this.supplyWagon.x, this.supplyWagon.y);
     ctx.fillStyle = '#4e3b25';
     ctx.strokeStyle = '#d4b36e';
-    ctx.lineWidth = 2;
-    ctx.fillRect(-20, -13, 40, 26);
-    ctx.strokeRect(-20, -13, 40, 26);
+    ctx.lineWidth = 2.2;
+    ctx.fillRect(-22, -14, 44, 28);
+    ctx.strokeRect(-22, -14, 44, 28);
     ctx.fillStyle = '#f1dfb2';
     ctx.font = '600 11px monospace';
     ctx.textAlign = 'center';
@@ -583,17 +795,16 @@ export class TacticalBattleEngine {
     ctx.fillText(`${this.supplyWagon.stockLeft} bolts`, 0, 26);
     ctx.restore();
 
-    // 3. Formation blocks (Heraldic vs 2D NATO military symbols)
+    // 3. Formation blocks (Micro-Soldier Heraldic Formations vs 2D NATO Military Symbols)
     for (const u of this.units) {
       if (u.men <= 0) continue;
       const form = FORMATIONS[u.formation] || FORMATIONS.close;
       const isSelected = u.side === 'player' && (this.selectedDivision === 0 || this.selectedDivision === u.division);
 
-      // Order waypoint dashed line for player units
       if (u.side === 'player' && !u.routed && Math.hypot(u.targetX - u.x, u.targetY - u.y) > 12) {
-        ctx.strokeStyle = 'rgba(212, 179, 110, 0.42)';
-        ctx.setLineDash([5, 5]);
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(212, 179, 110, 0.45)';
+        ctx.setLineDash([6, 5]);
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.moveTo(u.x, u.y);
         ctx.lineTo(u.targetX, u.targetY);
@@ -604,7 +815,6 @@ export class TacticalBattleEngine {
       ctx.save();
       ctx.translate(u.x, u.y);
 
-      // Selection halo
       if (isSelected) {
         ctx.strokeStyle = '#f1dfb2';
         ctx.lineWidth = 2;
@@ -617,7 +827,7 @@ export class TacticalBattleEngine {
         ? '#f5ead2'
         : u.routed
           ? '#4b4c52'
-          : u.side === 'player' ? '#1c222e' : '#5c262a';
+          : u.side === 'player' ? 'rgba(24, 30, 42, 0.92)' : 'rgba(84, 32, 36, 0.92)';
       const strokeBase = u.side === 'player' ? '#d4b36e' : '#df8c8f';
 
       ctx.fillStyle = fillBase;
@@ -626,19 +836,18 @@ export class TacticalBattleEngine {
       ctx.fillRect(-form.w / 2, -form.h / 2, form.w, form.h);
       ctx.strokeRect(-form.w / 2, -form.h / 2, form.w, form.h);
 
-      // Directional facing chevron
+      // Directional facing banner chevron
       ctx.fillStyle = strokeBase;
       ctx.beginPath();
-      ctx.moveTo(form.w / 2 + 8, 0);
+      ctx.moveTo(form.w / 2 + 9, 0);
       ctx.lineTo(form.w / 2 - 1, -6);
       ctx.lineTo(form.w / 2 - 1, 6);
       ctx.closePath();
       ctx.fill();
 
-      // NATO 2D Military Symbol vs Heraldic Emblem inside counter
-      ctx.strokeStyle = '#f2ead7';
-      ctx.lineWidth = 1.8;
       if (this.useNatoSymbols) {
+        ctx.strokeStyle = '#f2ead7';
+        ctx.lineWidth = 1.9;
         if (u.type === 'infantry' || u.type === 'heavy_infantry') {
           ctx.beginPath();
           ctx.moveTo(-form.w / 2 + 4, -form.h / 2 + 3);
@@ -657,14 +866,12 @@ export class TacticalBattleEngine {
           ctx.stroke();
         }
       } else {
-        // Heraldic stripes & center sigil
-        ctx.fillStyle = strokeBase;
-        ctx.fillRect(-4, -form.h / 2 + 3, 8, form.h - 6);
+        this.drawMicroSoldiers(ctx, u, form, strokeBase);
       }
       ctx.restore();
 
-      // Unit count, morale bar, stamina bar
-      const barW = 54;
+      // Morale bar & troop strength label
+      const barW = 58;
       ctx.fillStyle = '#0c0e12';
       ctx.fillRect(-barW / 2, -form.h / 2 - 14, barW, 5);
       ctx.fillStyle = u.morale > 40 ? '#57b278' : '#d65f5f';
@@ -682,25 +889,44 @@ export class TacticalBattleEngine {
       ctx.restore();
     }
 
-    // 4. Pooled particles (arrows & steel sparks)
+    // 4. Pooled Parabolic Volley Arcs, Sparks & Floating Callouts
     for (const p of this.particlePool) {
       if (!p.active) continue;
-      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-      ctx.strokeStyle = p.color;
-      ctx.fillStyle = p.color;
-      if (p.kind === 'arrow') {
+      const alpha = Math.max(0, p.life / p.maxLife);
+      ctx.globalAlpha = alpha;
+      if (p.kind === 'volley_arc') {
+        const prog = 1 - alpha;
+        const cx = (p.sx + p.tx) * 0.5;
+        const cy = Math.min(p.sy, p.ty) - 75;
+        ctx.strokeStyle = p.color;
         ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
         ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(p.x - p.vx * 0.04, p.y - p.vy * 0.04);
+        ctx.moveTo(p.sx, p.sy);
+        ctx.quadraticCurveTo(cx, cy, p.tx, p.ty);
         ctx.stroke();
+        ctx.setLineDash([]);
+        // Flying arrow head along arc
+        const omt = 1 - prog;
+        const ax = omt * omt * p.sx + 2 * omt * prog * cx + prog * prog * p.tx;
+        const ay = omt * omt * p.sy + 2 * omt * prog * cy + prog * prog * p.ty;
+        ctx.fillStyle = '#fff3cf';
+        ctx.beginPath();
+        ctx.arc(ax, ay, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.kind === 'callout') {
+        ctx.font = '700 13px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, p.x, p.y);
       } else {
+        ctx.fillStyle = p.color;
         ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
       }
     }
     ctx.globalAlpha = 1;
 
-    // 5. Backspace Tactical Radar Overlay (Mount & Blade command map)
+    // 5. Backspace Tactical Radar Overlay
     if (this.showRadar) {
       const rw = 320;
       const rh = 200;

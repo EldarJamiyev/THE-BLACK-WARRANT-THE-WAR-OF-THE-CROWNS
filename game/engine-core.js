@@ -33,12 +33,16 @@ import {
   tickPartiesHourly,
   tickUtilityAIWeekly
 } from './ai-director.js';
+import {
+  createInitialDynastyState,
+  conductMaritalScene,
+  draftMarriageContract,
+  hostRoyalWeddingEvent,
+  setMunicipalOrdinance
+} from './dynasty-romance.js';
+import { MASTERY_MATRIX_1000 } from './skill-matrix.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
-export const MONTH_NAMES = [
-  'Deepfrost', 'Icebreak', 'Thawmoon', 'Firstsow', 'Bloomtide', 'Highsun',
-  'Goldharvest', 'Hearthfall', 'Frostveil', 'Snowmarch', 'Longnight', 'Yearsend'
-];
 
 export class GameSimulation {
   constructor(options = {}) {
@@ -124,6 +128,7 @@ export class GameSimulation {
         aliyaBond: 86,
         successionOrder: ['Eligible Descendants', 'Serella Garamov', 'Cassian Garamov', 'High Court-Confirmed Dynast']
       },
+      dynasty: createInitialDynastyState(),
       morality: {
         honour: 42,    // -100..+100
         legality: 56,  // -100..+100
@@ -133,6 +138,8 @@ export class GameSimulation {
       },
       skills: {
         // 10 Disciplines × 10 Branches × 10 Ranks = 1,000-node Mastery Matrix
+        skillPoints: 6,
+        unlockedNodes: ['black_banner__oath_cohesion__r1', 'compact_law__closed_frontier__r1', 'personal_arms__nightfall_blade__r1'],
         disciplines: [
           { id: 'black_banner', name: 'Black Banner Doctrine', rank: 42, max: 100, xp: 420 },
           { id: 'tactical_cmd', name: 'Tactical Command', rank: 38, max: 100, xp: 380 },
@@ -412,10 +419,59 @@ export class GameSimulation {
       }
 
       case 'VISIT_ROSE_GARDEN': {
-        s.morality.stress = Math.max(0, s.morality.stress - 18);
-        s.politics.aliyaBond = Math.min(100, s.politics.aliyaBond + 4);
-        feedback = 'Private hour with Grand Duchess Aliya in the Rose Garden at Blackthorne Keep (-18 Stress, +4 Bond).';
-        this.logChronicle('House Garamov', feedback);
+        const res = conductMaritalScene(s, cmd.kind || 'rose_garden');
+        feedback = res.message;
+        if (res.ok) this.logChronicle('House Garamov', feedback);
+        break;
+      }
+
+      case 'DRAFT_MARRIAGE_CONTRACT': {
+        const res = draftMarriageContract(s, cmd.candidateId, cmd.terms || {});
+        feedback = res.message;
+        if (res.ok) {
+          this.logChronicle('Dynastic Contract', feedback);
+          this.awardSkillXp('diplomacy', 16);
+        }
+        break;
+      }
+
+      case 'HOST_ROYAL_WEDDING': {
+        const res = hostRoyalWeddingEvent(s, cmd.tier || 'standard');
+        feedback = res.message;
+        if (res.ok) {
+          this.logChronicle('Royal Wedding', feedback);
+          this.awardSkillXp('diplomacy', 22);
+        }
+        break;
+      }
+
+      case 'SET_ORDINANCE': {
+        const res = setMunicipalOrdinance(s, cmd.policy);
+        feedback = res.message;
+        if (res.ok) this.logChronicle('Municipal Law', feedback);
+        break;
+      }
+
+      case 'UNLOCK_SKILL_NODE': {
+        const node = MASTERY_MATRIX_1000.find(n => n.id === cmd.nodeId);
+        if (!node) {
+          feedback = 'Unknown Mastery Matrix node.';
+          break;
+        }
+        if (!Array.isArray(s.skills.unlockedNodes)) s.skills.unlockedNodes = [];
+        if (s.skills.unlockedNodes.includes(node.id)) {
+          feedback = `${node.title} is already mastered.`;
+          break;
+        }
+        if ((s.skills.skillPoints || 0) <= 0) {
+          feedback = 'Earn more Mastery Points through campaign deeds, parleys, and battles.';
+          break;
+        }
+        s.skills.skillPoints -= 1;
+        s.skills.unlockedNodes.push(node.id);
+        this.awardSkillXp(node.disciplineId, 15);
+        feedback = `Mastered ${node.title} (${node.effectLabel}).`;
+        this.logChronicle('Mastery Matrix', feedback);
         break;
       }
     }
@@ -610,10 +666,17 @@ export class GameSimulation {
   }
 
   getFormattedDate() {
-    const { year, month, day, hour } = this.state.clock;
+    const { hour } = this.state.clock;
+    const totalDay = (this.state.meta.totalDaysElapsed || 0) + 1;
+    const campaignYear = Math.floor((totalDay - 1) / 360) + 1;
+    const dayInYear = ((totalDay - 1) % 360) + 1;
     const watch = WATCH_NAMES[Math.floor(hour / 6) % 4];
-    const mName = MONTH_NAMES[(month - 1) % 12];
-    return `${day} ${mName}, ${year} AC · ${String(hour).padStart(2, '0')}:00 (${watch})`;
+    const season = this.state.weather?.season || 'Late Autumn';
+    const hh = String(hour).padStart(2, '0');
+    if (campaignYear === 1) {
+      return `Campaign Day ${dayInYear} · ${season} · ${hh}:00 (${watch})`;
+    }
+    return `Campaign Year ${campaignYear} · Day ${dayInYear} · ${season} · ${hh}:00 (${watch})`;
   }
 
   getPublicEpithet() {

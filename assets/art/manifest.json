@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "description": "Organized artwork manifest for The Black Warrant: The War of the Crowns (18 curated illustrations)",
+  "version": "2.0.0",
+  "description": "Organized artwork manifest for The Black Warrant: The War of the Crowns (52 curated illustrations: 18 core + 34 extended GitHub portraits & landmarks)",
   "characters": {
     "eldar-garamov": {
       "title": "Eldar Garamov — The Black Warrant",
@@ -29,6 +29,114 @@
     "serella-and-cassian": {
       "title": "Serella Garamov & Cassian Garamov — Blood, Legacy and Intrigue",
       "path": "assets/art/characters/serella-and-cassian.jpg"
+    },
+    "darius-varkhan": {
+      "title": "Emperor Darius Varkhan — The Phoenix and Quill (Ashen Empire)",
+      "path": "assets/art/characters/darius-varkhan.jpg"
+    },
+    "arslan-temur": {
+      "title": "Great Khan Arslan Temur — The Sun and Spear (Eastern Steppe Empire)",
+      "path": "assets/art/characters/arslan-temur.jpg"
+    },
+    "yseld-avarenne": {
+      "title": "Empress Yseld Avarenne — The Falcon of the Highlands (Avarran High Empire)",
+      "path": "assets/art/characters/yseld-avarenne.jpg"
+    },
+    "talia-ordel": {
+      "title": "Empress Talia Ordel — The Lady of the Great River (Ordel River Empire)",
+      "path": "assets/art/characters/talia-ordel.jpg"
+    },
+    "ysra-hald": {
+      "title": "Sea-Empress Ysra Hald — The Kraken of the Northern Sea (Skeld Maritime Empire)",
+      "path": "assets/art/characters/ysra-hald.jpg"
+    },
+    "maelin-thornhart": {
+      "title": "Empress Maelin Thornhart — The Stag of the Ancient Forests (Thornwald Empire)",
+      "path": "assets/art/characters/maelin-thornhart.jpg"
+    },
+    "torvan-keld": {
+      "title": "Torvan Keld — The Wolf at the Gate (Garam Empire Champion)",
+      "path": "assets/art/characters/torvan-keld.jpg"
+    },
+    "mahir-qadren": {
+      "title": "Mahir Qadren — The Sword That Read (Ashen Empire Champion)",
+      "path": "assets/art/characters/mahir-qadren.jpg"
+    },
+    "khasar-tegin": {
+      "title": "Khasar Tegin — The Spear of the Open Sky (Eastern Steppe Champion)",
+      "path": "assets/art/characters/khasar-tegin.jpg"
+    },
+    "caelia-varden": {
+      "title": "Dame Caelia Varden — The Falcon's Last Wall (Avarran High Empire Champion)",
+      "path": "assets/art/characters/caelia-varden.jpg"
+    },
+    "dain-orrow": {
+      "title": "Dain Orrow — The Bridge That Held (Ordel River Empire Champion)",
+      "path": "assets/art/characters/dain-orrow.jpg"
+    },
+    "haakon-greywake": {
+      "title": "Haakon Greywake — The Storm's Debt (Skeld Maritime Empire Champion)",
+      "path": "assets/art/characters/haakon-greywake.jpg"
+    },
+    "garran-veld": {
+      "title": "Garran Veld — The Thunder Stag (Thornwald Empire Champion)",
+      "path": "assets/art/characters/garran-veld.jpg"
+    },
+    "serella-garamov": {
+      "title": "Lady Serella Garamov — The Elder Sister (House Garamov)",
+      "path": "assets/art/characters/serella-garamov.jpg"
+    },
+    "cassian-garamov": {
+      "title": "Lord Cassian Garamov — The Shadow Within the House",
+      "path": "assets/art/characters/cassian-garamov.jpg"
+    },
+    "garran-holt": {
+      "title": "Master Garran Holt — The Castellan of Blackthorne Keep",
+      "path": "assets/art/characters/garran-holt.jpg"
+    },
+    "hadrik-stonehand": {
+      "title": "Master Hadrik Stonehand — The Master Armorer",
+      "path": "assets/art/characters/hadrik-stonehand.jpg"
+    },
+    "harlan-wycliffe": {
+      "title": "Harlan Wycliffe — The Lord Quartermaster",
+      "path": "assets/art/characters/harlan-wycliffe.jpg"
+    },
+    "ysabet-marlowe": {
+      "title": "Mistress Ysabet Marlowe — The Lord Treasurer",
+      "path": "assets/art/characters/ysabet-marlowe.jpg"
+    },
+    "mistress-elowen": {
+      "title": "Mistress Elowen — The Keeper of Life",
+      "path": "assets/art/characters/mistress-elowen.jpg"
+    },
+    "lucien-veyne": {
+      "title": "Lord Lucien Veyne — Strategic and Political Counsel",
+      "path": "assets/art/characters/lucien-veyne.jpg"
+    },
+    "odran-voss": {
+      "title": "Master Odran Voss — Intelligence and Informant Network",
+      "path": "assets/art/characters/odran-voss.jpg"
+    },
+    "kael-draven": {
+      "title": "Ser Kael Draven — The Edge of the Black Banner",
+      "path": "assets/art/characters/kael-draven.jpg"
+    },
+    "aldwin-crowe": {
+      "title": "Ser Aldwin Crowe — Black Banner Field Deployments & Drill",
+      "path": "assets/art/characters/aldwin-crowe.jpg"
+    },
+    "seraphine-ashford": {
+      "title": "Dame Seraphine Ashford — The Lady of the Elite Knights",
+      "path": "assets/art/characters/seraphine-ashford.jpg"
+    },
+    "hadran-keld": {
+      "title": "Hadran Keld — Grand Constable of Garam",
+      "path": "assets/art/characters/hadran-keld.jpg"
+    },
+    "garrick-vane": {
+      "title": "Ser Garrick Vane — The Unbent Lion (Champion of Valedorn)",
+      "path": "assets/art/characters/garrick-vane.jpg"
     }
   },
   "locations": {
@@ -59,6 +167,22 @@
     "hollow-crown-citadel": {
       "title": "Vhalzareth's Hollow Crown Citadel — The Ancient Threat",
       "path": "assets/art/locations/hollow-crown-citadel.jpg"
+    },
+    "the-monolith": {
+      "title": "The Monolith — The Great Northern Rampart (Garam Frontier)",
+      "path": "assets/art/locations/the-monolith.jpg"
+    },
+    "sun-dial-citadel-ordu-tengir": {
+      "title": "The Sun-Dial Citadel of Ordu-Tengir — Eastern Steppe Assembly Seat",
+      "path": "assets/art/locations/sun-dial-citadel-ordu-tengir.jpg"
+    },
+    "broken-arch-tiravel": {
+      "title": "The Broken Arch of Tiravel — Ordel River Empire Bridge-Gate",
+      "path": "assets/art/locations/broken-arch-tiravel.jpg"
+    },
+    "sea-wall-krakens-reach": {
+      "title": "The Sea-Wall of Kraken's Reach — The Iron Boom (Skeld Maritime Harbour)",
+      "path": "assets/art/locations/sea-wall-krakens-reach.jpg"
     }
   },
   "factions": {
@@ -77,6 +201,18 @@
     "seven-challengers": {
       "title": "The Seven Challengers — Champions of the Empires",
       "path": "assets/art/factions/seven-challengers.jpg"
+    },
+    "black-banner-war-council": {
+      "title": "The Black Banner War Council — Eldar's Inner Circle",
+      "path": "assets/art/factions/black-banner-war-council.jpg"
+    },
+    "household-blackthorne-keep": {
+      "title": "The Household of Blackthorne Keep — The Family Behind the Crown",
+      "path": "assets/art/factions/household-blackthorne-keep.jpg"
+    },
+    "seven-electors": {
+      "title": "The Seven Electors — The Council That Recognises the Crown",
+      "path": "assets/art/factions/seven-electors.jpg"
     }
   }
 }

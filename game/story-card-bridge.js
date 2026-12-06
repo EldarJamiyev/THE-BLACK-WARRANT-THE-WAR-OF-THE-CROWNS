@@ -1,234 +1,304 @@
 /**
- * Full 548-Card Story Card Ingestion & Constitutional Precedence Bridge
- * Loads all 548 Story Cards from ./adventure-USN2mtkSgpdm-story-cards-548.json
- * (100% static GitHub Pages compatible) while preserving the 10 Core Story Cards
- * as Constitutional Precedence for canonical anchor enforcement.
+ * Module 1B (v2.0): Full 548-Card Extended Story Card Bridge & Survey Index
+ * Ingests and indexes all 548 Story Cards from adventure-USN2mtkSgpdm-story-cards-548.json
+ * alongside the 10 Constitutional Core Story Cards (Precedence Tier 1).
+ * Works 100% statically in browsers (GitHub Pages) and in headless Node tests.
  */
 
 import { STORY_CARDS } from './canon-data.js';
 
-export const STORY_CARD_CATEGORY_LABELS = Object.freeze([
-  { id: 'all',          label: 'All Records (548)' },
-  { id: 'core_10',      label: '10 Core Constitutional' },
-  { id: 'characters',   label: 'Characters & Cast' },
-  { id: 'survey',       label: 'Great Survey (P-001–121 & G-01–14)' },
-  { id: 'settlements',  label: 'Towns, Villages, Hamlets & Estates' },
-  { id: 'forts_watch',  label: 'Forts, Peaks, Watch Stations & Crossings' },
-  { id: 'economy_roads',label: 'Mines, Quarries, Roads & Institutions' },
-  { id: 'politics_law', label: 'Empires, Laws, Treaties & Events' }
-]);
+export const STORY_CARD_CATEGORY_LABELS = Object.freeze({
+  all: 'All 548',
+  pillar: '121 Pillars (P-001–P-121)',
+  gateway: 'Gateways & Crossings (G-01–G-14)',
+  survey: 'Survey Ledgers & Sheets',
+  character: 'Rulers, Champions & Court',
+  settlement: 'Towns, Forts & Landmarks',
+  polity: 'Empires, Compact & Law'
+});
 
-function normalizeText(v) {
-  return String(v == null ? '' : v)
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
+function extractSurveyCode(title = '', keys = '', value = '') {
+  const combined = `${title} ${keys}`;
+  const pillarMatch = combined.match(/\b(P-\d{3})\b/i);
+  if (pillarMatch) return pillarMatch[1].toUpperCase();
+  const gateMatch = combined.match(/\b(G-\d{2})\b/i) || value.match(/\b(G-\d{2})\b/i);
+  if (gateMatch) return gateMatch[1].toUpperCase();
+  const scMatch = combined.match(/\b(SC-\d{3})\b/i);
+  if (scMatch) return scMatch[1].toUpperCase();
+  return null;
 }
 
-export function classifyStoryCardCategory(card) {
-  const type = String(card?.type || '').toLowerCase();
-  const title = String(card?.title || '').toLowerCase();
+function classifyCardCategory(raw, surveyCode) {
+  const t = `${raw.title || ''} ${raw.type || ''} ${raw.keys || ''}`.toLowerCase();
+  if (surveyCode && surveyCode.startsWith('P-')) return 'pillar';
+  if (surveyCode && surveyCode.startsWith('G-')) return 'gateway';
+  if (t.includes('pillar p-') || t.includes('boundary pillar')) return 'pillar';
+  if (t.includes('gateway') || t.includes('crossing') || t.includes('g-0') || t.includes('g-1')) return 'gateway';
+  if (t.includes('ledger') || t.includes('sheet') || t.includes('survey') || t.includes('cairn') || t.includes('register')) return 'survey';
   if (
-    type.includes('character') || type.includes('ruler') || type.includes('champion') ||
-    type.includes('wife') || type.includes('companion') || type.includes('antagonist') ||
-    type.includes('noblewoman') || type.includes('supporting_cast')
+    t.includes('character') ||
+    t.includes('ruler') ||
+    t.includes('challenger') ||
+    t.includes('champion') ||
+    t.includes('elector') ||
+    t.includes('king ') ||
+    t.includes('queen ') ||
+    t.includes('emperor ') ||
+    t.includes('khagan ') ||
+    t.includes('lady ') ||
+    t.includes('lord ') ||
+    t.includes('captain ') ||
+    t.includes('marshal ') ||
+    t.includes('master ')
   ) {
-    return 'characters';
+    return 'character';
   }
   if (
-    type.includes('survey') || type.includes('cairn') || type.includes('boundary sector') ||
-    type.includes('register') || /^p-\d{3}/.test(title) || /^g-\d{2}/.test(title)
+    t.includes('town') ||
+    t.includes('village') ||
+    t.includes('hamlet') ||
+    t.includes('fort') ||
+    t.includes('keep') ||
+    t.includes('watch') ||
+    t.includes('mine') ||
+    t.includes('quarry') ||
+    t.includes('road') ||
+    t.includes('citadel')
   ) {
-    return 'survey';
+    return 'settlement';
   }
-  if (
-    type.includes('settlement') || type.includes('village') || type.includes('hamlet') ||
-    type.includes('estate') || type.includes('administrative district') || type === 'location' ||
-    type === 'main location' || type === 'terrain gazetteer'
-  ) {
-    return 'settlements';
-  }
-  if (
-    type.includes('fortress') || type.includes('watch station') || type.includes('mountain peak') ||
-    type.includes('crossing') || type.includes('stronghold')
-  ) {
-    return 'forts_watch';
-  }
-  if (
-    type.includes('mine') || type.includes('quarry') || type.includes('road') ||
-    type.includes('institution') || type.includes('weapon') || type.includes('equipment')
-  ) {
-    return 'economy_roads';
-  }
-  return 'politics_law';
+  return 'polity';
 }
 
 export class StoryCardBridge {
   constructor() {
-    this.coreCards = STORY_CARDS.map(c => ({
-      ...c,
-      isCoreConstitutional: true,
-      category: 'core_10',
-      searchBlob: normalizeText(`${c.title} ${c.type} ${c.evidenceTag} ${c.summary} ${c.text}`)
-    }));
-    this.cards = [];
-    this.byCategory = new Map();
+    this.coreCards = STORY_CARDS;
+    this.extendedCards = [];
     this.bySurveyCode = new Map();
     this.loaded = false;
-    this.loadError = null;
+  }
+
+  get cards() {
+    return this.extendedCards;
+  }
+
+  get coreCount() {
+    return this.coreCards.length;
+  }
+
+  get extendedCount() {
+    return this.extendedCards.length;
+  }
+
+  get totalCount() {
+    return this.coreCards.length + this.extendedCards.length;
+  }
+
+  getGroundedCanonSnippet(characterName = '', topicOrPrompt = '') {
+    const query = `${characterName || ''} ${topicOrPrompt || ''}`.trim();
+    const matches = this.getCardsForEntity(query, 3);
+    if (matches.length > 0) {
+      return matches.map(c => `${c.title}: ${(c.entry || '').slice(0, 180)}`);
+    }
+    return this.coreCards.slice(0, 2).map(c => `${c.title}: ${(c.summary || '').slice(0, 180)}`);
   }
 
   /**
-   * Populate the bridge from a parsed array of the 548 Story Cards JSON.
+   * Ingest an array of raw story cards from adventure-USN2mtkSgpdm-story-cards-548.json.
    */
-  ingestArray(rawCards) {
-    const arr = Array.isArray(rawCards) ? rawCards : [];
-    this.cards = [];
-    this.byCategory.clear();
+  ingestArray(rawArray = []) {
+    if (!Array.isArray(rawArray)) return 0;
+    this.extendedCards = [];
     this.bySurveyCode.clear();
 
-    for (let i = 0; i < arr.length; i++) {
-      const raw = arr[i] || {};
-      const title = String(raw.title || `Record #${i + 1}`).trim();
-      const type = String(raw.type || 'world_lore').trim();
-      const value = String(raw.value || '').trim();
-      const keys = String(raw.keys || '').trim();
-      const description = String(raw.description || '').trim();
-      const category = classifyStoryCardCategory({ title, type });
+    for (let i = 0; i < rawArray.length; i++) {
+      const raw = rawArray[i] || {};
+      const title = String(raw.title || raw.keys || `Extended Card #${i + 1}`).trim();
+      const entry = String(raw.value || raw.entry || raw.description || '').trim();
+      const keys = String(raw.keys || title).trim();
+      const type = String(raw.type || 'Lore Archive').trim();
+      const description = String(raw.description || entry.slice(0, 180)).trim();
+      const surveyCode = extractSurveyCode(title, keys, entry);
+      const category = classifyCardCategory(raw, surveyCode);
 
-      const rec = {
+      const card = Object.freeze({
+        id: `SC-${String(i + 1).padStart(3, '0')}`,
         index: i + 1,
-        id: `sc548_${i + 1}`,
         title,
-        type,
-        category,
         keys,
-        value,
+        value: entry,
+        entry,
+        type,
         description,
-        isSpoiler: Boolean(raw.isSpoiler),
-        isPinned: Boolean(raw.isPinned),
-        searchBlob: normalizeText(`${title} ${type} ${keys} ${value} ${description}`)
-      };
+        category,
+        surveyCode,
+        searchText: `${title} ${keys} ${type} ${entry}`.toLowerCase()
+      });
 
-      this.cards.push(rec);
-      if (!this.byCategory.has(category)) this.byCategory.set(category, []);
-      this.byCategory.get(category).push(rec);
+      this.extendedCards.push(card);
 
-      // Index survey pillars (P-001..P-121) and district sheets (G-01..G-14)
-      const codeMatch = title.match(/\b(P-\d{3}|G-\d{2})\b/i);
-      if (codeMatch) {
-        this.bySurveyCode.set(codeMatch[1].toUpperCase(), rec);
+      if (surveyCode && !this.bySurveyCode.has(surveyCode)) {
+        this.bySurveyCode.set(surveyCode, card);
+      }
+      // Also index any G-01..G-14 or P-001..P-121 mentioned in title or keys
+      const allCodes = `${title} ${keys}`.match(/\b([PG]-\d{2,3})\b/gi) || [];
+      for (const code of allCodes) {
+        const up = code.toUpperCase();
+        if (!this.bySurveyCode.has(up)) {
+          this.bySurveyCode.set(up, card);
+        }
       }
     }
 
-    this.loaded = this.cards.length > 0;
-    return this.cards.length;
+    this.loaded = this.extendedCards.length > 0;
+    return this.extendedCards.length;
   }
 
   /**
-   * Browser-safe static fetch for GitHub Pages and local dev server.
+   * Load the 548-card JSON from a static relative URL in the browser (or Node fallback).
    */
   async loadFromStaticJSON(url = './adventure-USN2mtkSgpdm-story-cards-548.json') {
-    if (this.loaded) return this.cards.length;
+    return this.loadFromUrl(url);
+  }
+
+  async loadFromUrl(url = './adventure-USN2mtkSgpdm-story-cards-548.json') {
+    if (this.loaded && this.extendedCards.length === 548) {
+      return this.extendedCards.length;
+    }
     try {
-      const resp = await fetch(url, { cache: 'default' });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const data = await resp.json();
-      const arr = Array.isArray(data) ? data : (data.storyCards || data.cards || []);
-      return this.ingestArray(arr);
-    } catch (err) {
-      this.loadError = err?.message || 'Unable to fetch 548 Story Cards JSON';
-      return 0;
+      if (typeof fetch === 'function') {
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          return this.ingestArray(data);
+        }
+      }
+    } catch {
+      // Fall through to Node fs fallback when running in local test environment
     }
-  }
-
-  getCounts() {
-    const counts = {
-      total: this.cards.length,
-      core_10: this.coreCards.length,
-      surveyPillars: 0,
-      surveySheets: 0
-    };
-    for (const [cat, list] of this.byCategory.entries()) {
-      counts[cat] = list.length;
+    try {
+      const fs = await import('node:fs');
+      const cleanPath = url.replace(/^\.\//, '');
+      if (fs.existsSync(cleanPath)) {
+        const raw = JSON.parse(fs.readFileSync(cleanPath, 'utf8'));
+        return this.ingestArray(raw);
+      }
+    } catch {
+      // Static browser environment without Node fs
     }
-    for (const key of this.bySurveyCode.keys()) {
-      if (key.startsWith('P-')) counts.surveyPillars++;
-      else if (key.startsWith('G-')) counts.surveySheets++;
-    }
-    return counts;
-  }
-
-  getSurveyRecord(code) {
-    return this.bySurveyCode.get(String(code || '').toUpperCase().trim()) || null;
+    return this.extendedCards.length;
   }
 
   /**
-   * Search across all 548 Story Cards + 10 Core Constitutional Cards.
+   * Look up a Principal Boundary Pillar (P-001..P-121) or Frontier Gateway (G-01..G-14).
    */
-  search(query = '', category = 'all', limit = 40) {
-    if (category === 'core_10') {
-      const terms = normalizeText(query).split(' ').filter(Boolean);
-      const list = terms.length
-        ? this.coreCards.filter(c => terms.every(t => c.searchBlob.includes(t)))
-        : this.coreCards;
-      return list.slice(0, limit);
+  getSurveyMarkerCard(code) {
+    if (!code) return null;
+    const norm = String(code).trim().toUpperCase();
+    if (this.bySurveyCode.has(norm)) {
+      return this.bySurveyCode.get(norm);
     }
+    const lower = norm.toLowerCase();
+    return this.extendedCards.find(c => c.searchText.includes(lower)) || null;
+  }
 
-    const pool = category === 'all'
-      ? this.cards
-      : (this.byCategory.get(category) || []);
-
-    const terms = normalizeText(query).split(' ').filter(Boolean);
-    if (!terms.length) return pool.slice(0, limit);
+  /**
+   * Retrieve relevant Story Cards for a character, settlement, or polity name.
+   */
+  getCardsForEntity(entityNameOrQuery, limit = 8) {
+    if (!entityNameOrQuery) return [];
+    const q = String(entityNameOrQuery).trim().toLowerCase();
+    if (!q) return [];
+    const tokens = q.split(/\s+/).filter(t => t.length >= 3);
 
     const scored = [];
-    for (let i = 0; i < pool.length; i++) {
-      const rec = pool[i];
-      let matchedAll = true;
+    for (const card of this.extendedCards) {
       let score = 0;
-      const normTitle = normalizeText(rec.title);
-      for (let t = 0; t < terms.length; t++) {
-        const term = terms[t];
-        if (!rec.searchBlob.includes(term)) {
-          matchedAll = false;
-          break;
-        }
-        if (normTitle.includes(term)) score += 10;
-        if (normalizeText(rec.keys).includes(term)) score += 4;
-        score += 1;
+      const titleLower = card.title.toLowerCase();
+      const keysLower = card.keys.toLowerCase();
+      if (titleLower.includes(q)) score += 10;
+      if (keysLower.includes(q)) score += 8;
+      if (card.searchText.includes(q)) score += 4;
+      for (const tok of tokens) {
+        if (titleLower.includes(tok)) score += 3;
+        else if (keysLower.includes(tok)) score += 2;
+        else if (card.searchText.includes(tok)) score += 1;
       }
-      if (matchedAll) scored.push({ rec, score });
+      if (score > 0) {
+        scored.push({ card, score });
+      }
     }
-    scored.sort((a, b) => b.score - a.score || a.rec.index - b.rec.index);
-    return scored.slice(0, limit).map(x => x.rec);
+
+    scored.sort((a, b) => b.score - a.score || a.card.index - b.card.index);
+    return scored.slice(0, limit).map(s => s.card);
   }
 
   /**
-   * Retrieve all relevant Story Cards for a character, settlement, or faction name.
+   * Search across the 548 extended Story Cards (and optionally the 10 Core Cards).
    */
-  getCardsForEntity(entityName, limit = 6) {
-    const clean = String(entityName || '').split('—')[0].split('(')[0].trim();
-    if (!clean) return [];
-    return this.search(clean, 'all', limit);
+  searchCards({ query = '', category = 'all', includeCore = false, limit = 55 } = {}) {
+    const q = String(query || '').trim().toLowerCase();
+    const cat = String(category || 'all').toLowerCase();
+
+    let pool = this.extendedCards;
+    if (cat !== 'all') {
+      pool = pool.filter(c => c.category === cat);
+    }
+
+    let results;
+    if (!q) {
+      results = pool.slice(0, limit);
+    } else {
+      const scored = [];
+      for (const c of pool) {
+        let score = 0;
+        if (c.surveyCode && c.surveyCode.toLowerCase() === q) score += 20;
+        if (c.title.toLowerCase().includes(q)) score += 10;
+        if (c.keys.toLowerCase().includes(q)) score += 6;
+        if (c.searchText.includes(q)) score += 2;
+        if (score > 0) scored.push({ card: c, score });
+      }
+      scored.sort((a, b) => b.score - a.score || a.card.index - b.card.index);
+      results = scored.slice(0, limit).map(s => s.card);
+    }
+
+    if (includeCore) {
+      const coreNormalized = this.coreCards
+        .filter(c => !q || `${c.title} ${c.summary} ${c.evidenceTag}`.toLowerCase().includes(q))
+        .map(c => ({
+          id: `CORE-${c.id}`,
+          index: c.id,
+          title: c.title,
+          keys: c.title,
+          value: c.summary,
+          entry: c.summary,
+          type: c.type,
+          description: c.summary,
+          category: 'core',
+          surveyCode: `CORE-${c.id}`
+        }));
+      return [...coreNormalized, ...results].slice(0, limit);
+    }
+
+    return results;
   }
 
-  /**
-   * Build concise grounded canon context snippets for the Cognitive Dialogue Bridge.
-   */
-  getGroundedCanonSnippet(characterName, topicText = '') {
-    const charCards = this.getCardsForEntity(characterName, 2);
-    const topicCards = topicText ? this.search(topicText, 'all', 2) : [];
-    const seen = new Set();
-    const merged = [];
-    for (const c of [...charCards, ...topicCards]) {
-      if (!c || seen.has(c.id)) continue;
-      seen.add(c.id);
-      merged.push(`${c.title}: ${c.value.slice(0, 220)}`);
+  getCategoryCounts() {
+    const counts = {
+      all: this.extendedCards.length,
+      pillar: 0,
+      gateway: 0,
+      survey: 0,
+      character: 0,
+      settlement: 0,
+      polity: 0
+    };
+    for (const c of this.extendedCards) {
+      if (counts[c.category] !== undefined) {
+        counts[c.category]++;
+      }
     }
-    return merged;
+    return counts;
   }
 }
 

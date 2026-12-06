@@ -13,7 +13,34 @@ export const ART_ASSETS = {
     eldarAliya: 'assets/art/characters/eldar-and-aliya.jpg',
     rovan: 'assets/art/characters/king-rovan-iii.jpg',
     isolde: 'assets/art/characters/queen-isolde-valemont.jpg',
-    serellaCassian: 'assets/art/characters/serella-and-cassian.jpg'
+    serellaCassian: 'assets/art/characters/serella-and-cassian.jpg',
+    darius: 'assets/art/characters/darius-varkhan.jpg',
+    arslan: 'assets/art/characters/arslan-temur.jpg',
+    yseld: 'assets/art/characters/yseld-avarenne.jpg',
+    talia: 'assets/art/characters/talia-ordel.jpg',
+    ysra: 'assets/art/characters/ysra-hald.jpg',
+    maelin: 'assets/art/characters/maelin-thornhart.jpg',
+    torvan: 'assets/art/characters/torvan-keld.jpg',
+    mahir: 'assets/art/characters/mahir-qadren.jpg',
+    khasar: 'assets/art/characters/khasar-tegin.jpg',
+    caelia: 'assets/art/characters/caelia-varden.jpg',
+    dain: 'assets/art/characters/dain-orrow.jpg',
+    haakon: 'assets/art/characters/haakon-greywake.jpg',
+    garranVeld: 'assets/art/characters/garran-veld.jpg',
+    serella: 'assets/art/characters/serella-garamov.jpg',
+    cassian: 'assets/art/characters/cassian-garamov.jpg',
+    garranHolt: 'assets/art/characters/garran-holt.jpg',
+    hadrik: 'assets/art/characters/hadrik-stonehand.jpg',
+    harlan: 'assets/art/characters/harlan-wycliffe.jpg',
+    ysabet: 'assets/art/characters/ysabet-marlowe.jpg',
+    elowen: 'assets/art/characters/mistress-elowen.jpg',
+    lucien: 'assets/art/characters/lucien-veyne.jpg',
+    odran: 'assets/art/characters/odran-voss.jpg',
+    kael: 'assets/art/characters/kael-draven.jpg',
+    aldwin: 'assets/art/characters/aldwin-crowe.jpg',
+    seraphine: 'assets/art/characters/seraphine-ashford.jpg',
+    hadran: 'assets/art/characters/hadran-keld.jpg',
+    garrick: 'assets/art/characters/garrick-vane.jpg'
   },
   locations: {
     blackthorneKeep: 'assets/art/locations/blackthorne-keep.jpg',
@@ -22,19 +49,36 @@ export const ART_ASSETS = {
     valedorn: 'assets/art/locations/valedorn.jpg',
     blackfen: 'assets/art/locations/blackfen.jpg',
     goldmere: 'assets/art/locations/goldmere.jpg',
-    hollowCrown: 'assets/art/locations/hollow-crown-citadel.jpg'
+    hollowCrown: 'assets/art/locations/hollow-crown-citadel.jpg',
+    theMonolith: 'assets/art/locations/the-monolith.jpg',
+    sunDialCitadel: 'assets/art/locations/sun-dial-citadel-ordu-tengir.jpg',
+    brokenArchTiravel: 'assets/art/locations/broken-arch-tiravel.jpg',
+    seaWallKrakensReach: 'assets/art/locations/sea-wall-krakens-reach.jpg'
   },
   factions: {
     blackBanner: 'assets/art/factions/black-banner.jpg',
     oathOfCrowns: 'assets/art/factions/oath-of-the-crowns.jpg',
     otherClaimants: 'assets/art/factions/other-claimants.jpg',
-    sevenChallengers: 'assets/art/factions/seven-challengers.jpg'
+    sevenChallengers: 'assets/art/factions/seven-challengers.jpg',
+    warCouncil: 'assets/art/factions/black-banner-war-council.jpg',
+    householdKeep: 'assets/art/factions/household-blackthorne-keep.jpg',
+    sevenElectors: 'assets/art/factions/seven-electors.jpg'
   }
 };
 
+// Non-enumerable convenience aliases so Object.values(ART_ASSETS.*) stays exact while legacy keys resolve cleanly
+Object.defineProperties(ART_ASSETS.locations, {
+  frostgate: { value: 'assets/art/locations/rimegard.jpg', enumerable: false },
+  hollowCrownCitadel: { value: 'assets/art/locations/hollow-crown-citadel.jpg', enumerable: false }
+});
+Object.defineProperties(ART_ASSETS.factions, {
+  worldPremise: { value: 'assets/art/locations/garamov-domain.jpg', enumerable: false },
+  oathOfTheCrowns: { value: 'assets/art/factions/oath-of-the-crowns.jpg', enumerable: false }
+});
+
 export const CANON_ANCHORS = Object.freeze({
   openingLocationId: 'blackthorne_keep',
-  openingDate: { year: 842, month: 9, day: 14, hour: 6 }, // Late Autumn, Dawn Watch
+  openingDate: { year: 1, month: 9, day: 1, hour: 6 }, // Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)
   domainAreaKm2: 18240,
   domainFrontierKm: 565.0,
   domainSectors: 7,
@@ -260,6 +304,7 @@ export const POLITIES = [
     kind: 'Constituent Empire (2 of 7)',
     rulerId: 'darius_varkhan',
     rulerName: 'Emperor Darius Varkhan',
+    capital: 'Aurevannis',
     capitalId: 'aurevannis',
     capitalName: 'Aurevannis',
     emblem: 'Phoenix & Quill',
@@ -606,9 +651,9 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 5,
     terrain: 'winter_fort',
     storyCardId: 8,
-    art: ART_ASSETS.locations.rimegard,
+    art: ART_ASSETS.locations.theMonolith,
     resources: ['stone', 'timber'],
-    presentCharacters: ['valric_thornwall'],
+    presentCharacters: ['valric_thornwall', 'hadran_keld'],
     description: 'Layered northern rampart sections, earthworks, and watch-forts guarding Garam\'s northern reach.'
   },
 
@@ -736,7 +781,7 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 3,
     terrain: 'steppe_plains',
     storyCardId: 4,
-    art: ART_ASSETS.factions.sevenChallengers,
+    art: ART_ASSETS.locations.sunDialCitadel,
     resources: ['warhorses', 'hides', 'wool', 'salt'],
     presentCharacters: ['arslan_temur', 'khasar_tegin'],
     description: 'Recognized seasonal assembly ground of Great Khan Arslan Temur, built around the Sun-Dial Citadel and steppe caravan wells.'
@@ -772,7 +817,7 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 4,
     terrain: 'valley_river',
     storyCardId: 4,
-    art: ART_ASSETS.factions.sevenChallengers,
+    art: ART_ASSETS.locations.brokenArchTiravel,
     resources: ['grain', 'fish', 'timber', 'barges'],
     presentCharacters: ['talia_ordel', 'dain_orrow'],
     description: 'River capital of Empress Talia Ordel, guarded by the Broken Arch aqueduct-gate and Crown Sluice-Gates.'
@@ -790,7 +835,7 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 4,
     terrain: 'harbour_coast',
     storyCardId: 4,
-    art: ART_ASSETS.factions.sevenChallengers,
+    art: ART_ASSETS.locations.seaWallKrakensReach,
     resources: ['fish', 'salt', 'timber', 'hemp'],
     presentCharacters: ['ysra_hald', 'haakon_greywake'],
     description: 'Safe harbour of Sea-Empress Ysra Hald protected by a stone breakwater and mechanically raised Iron Boom.'
@@ -992,7 +1037,7 @@ export const CANON_CHARACTERS = [
     polityId: 'garamov_domain',
     locationId: 'blackthorne_keep',
     role: 'companion_advisor',
-    art: ART_ASSETS.characters.serellaCassian,
+    art: ART_ASSETS.characters.serella,
     personality: { honour: 72, ambition: 62, cynicism: 70, paranoia: 64, mercy: 44, greed: 24, compactLoyalty: 88 },
     publicStance: 'Maintains the Dynastic Register, authenticated Compact copies, and Regency Council chair.',
     hiddenThought: 'Cassian talks too often to couriers from the south; I must verify every wax seal before it reaches Eldar.',
@@ -1005,7 +1050,7 @@ export const CANON_CHARACTERS = [
     polityId: 'garamov_domain',
     locationId: 'blackthorne_keep',
     role: 'companion_intrigue',
-    art: ART_ASSETS.characters.serellaCassian,
+    art: ART_ASSETS.characters.cassian,
     personality: { honour: 40, ambition: 78, cynicism: 84, paranoia: 68, mercy: 36, greed: 52, compactLoyalty: 54 },
     publicStance: 'Offers quiet intelligence on Valedorn claimants, Elector price-tags, and Veiled Court whispers.',
     hiddenThought: 'Honour keeps a mountain pass, cousin, but leverage buys four Electors before a single arrow flies.',
@@ -1043,12 +1088,14 @@ export const CANON_CHARACTERS = [
   },
   {
     id: 'darius_varkhan',
+    cardId: 'darius_varkhan',
+    portraitSvgId: 'darius_varkhan',
     name: 'Emperor Darius Varkhan',
     title: 'Emperor of the Modern Ashen Empire',
     polityId: 'ashen',
     locationId: 'aurevannis',
     role: 'ruler',
-    art: ART_ASSETS.factions.sevenChallengers,
+    art: ART_ASSETS.characters.darius,
     playableStart: true,
     startSummary: 'Direct the 46,000-strong modern Ashen professional army, siege engineers, and southern supply depots from Aurevannis.',
     personality: { honour: 62, ambition: 90, cynicism: 74, paranoia: 56, mercy: 40, greed: 58, compactLoyalty: 66 },
@@ -1057,13 +1104,81 @@ export const CANON_CHARACTERS = [
     initialRelation: { trust: 38, standing: 54, deterrence: 72 }
   },
   {
+    id: 'arslan_temur',
+    name: 'Great Khan Arslan Temur',
+    title: 'Great Khan of the Eastern Steppe Empire',
+    polityId: 'steppe',
+    locationId: 'ordu_tengir',
+    role: 'ruler',
+    art: ART_ASSETS.characters.arslan,
+    personality: { honour: 80, ambition: 72, cynicism: 50, paranoia: 42, mercy: 46, greed: 28, compactLoyalty: 68 },
+    publicStance: 'Rules from the Sun-Dial Citadel of Ordu-Tengir; values horse-relays and open steppe compacts.',
+    hiddenThought: 'Lowland kings count walls; we count wells and remounts.',
+    initialRelation: { trust: 50, standing: 56, deterrence: 72 }
+  },
+  {
+    id: 'yseld_avarenne',
+    name: 'Empress Yseld Avarenne',
+    title: 'Empress of the Avarran High Empire',
+    polityId: 'avarran',
+    locationId: 'falcrest',
+    role: 'ruler',
+    art: ART_ASSETS.characters.yseld,
+    personality: { honour: 84, ambition: 60, cynicism: 56, paranoia: 50, mercy: 52, greed: 22, compactLoyalty: 82 },
+    publicStance: 'Holds the Great Scaffold Citadel at Falcrest and respects House Garamov\'s mountain jurisdiction.',
+    hiddenThought: 'Two mountain sovereigns understand pass law better than all the lowlands combined.',
+    initialRelation: { trust: 60, standing: 66, deterrence: 68 }
+  },
+  {
+    id: 'talia_ordel',
+    name: 'Empress Talia Ordel',
+    title: 'Empress of the Ordel River Empire',
+    polityId: 'ordel',
+    locationId: 'tiravel',
+    role: 'ruler',
+    art: ART_ASSETS.characters.talia,
+    personality: { honour: 74, ambition: 66, cynicism: 62, paranoia: 52, mercy: 60, greed: 42, compactLoyalty: 76 },
+    publicStance: 'Controls the Broken Arch of Tiravel and the river barge convoys feeding the interior.',
+    hiddenThought: 'Sluice-gates and grain barges decide campaigns faster than cavalry charges.',
+    initialRelation: { trust: 54, standing: 60, deterrence: 62 }
+  },
+  {
+    id: 'ysra_hald',
+    name: 'Sea-Empress Ysra Hald',
+    title: 'Sea-Empress of the Skeld Maritime Empire',
+    polityId: 'skeld',
+    locationId: 'krakens_reach',
+    role: 'ruler',
+    art: ART_ASSETS.characters.ysra,
+    personality: { honour: 68, ambition: 74, cynicism: 66, paranoia: 54, mercy: 42, greed: 46, compactLoyalty: 62 },
+    publicStance: 'Commands the Iron Boom of Kraken\'s Reach and the 35-island western archipelago.',
+    hiddenThought: 'No coastal convoy sails without paying tribute to the Kraken\'s chain.',
+    initialRelation: { trust: 46, standing: 54, deterrence: 70 }
+  },
+  {
+    id: 'maelin_thornhart',
+    name: 'Empress Maelin Thornhart',
+    title: 'Empress of the Thornwald Empire',
+    polityId: 'thornwald',
+    locationId: 'thornhall',
+    role: 'ruler',
+    art: ART_ASSETS.characters.maelin,
+    personality: { honour: 82, ambition: 56, cynicism: 58, paranoia: 54, mercy: 54, greed: 20, compactLoyalty: 78 },
+    publicStance: 'Enforces ancient Guest Right and defends the Charcoal Trenches of Thornhall.',
+    hiddenThought: 'The forest remembers every broken treaty.',
+    initialRelation: { trust: 54, standing: 62, deterrence: 68 }
+  },
+  {
     id: 'edric_aldricson',
+    cardId: 9,
+    portraitSvgId: 9,
     name: 'Prince Edric Aldricson',
     title: 'Direct Hereditary Claimant to the Lion Crown',
     polityId: 'valedorn',
     locationId: 'valedorn_city',
     role: 'claimant',
-    art: ART_ASSETS.factions.otherClaimants,
+    art: null,
+    bannerArt: ART_ASSETS.factions.otherClaimants,
     personality: { honour: 74, ambition: 78, cynicism: 48, paranoia: 52, mercy: 60, greed: 32, compactLoyalty: 70 },
     publicStance: 'Asserts direct blood descent from King Aldric III and seeks authentication of the Last Testament.',
     hiddenThought: 'Isolde holds the city gates, but blood and the Church of First Light can still unseat her.',
@@ -1071,12 +1186,15 @@ export const CANON_CHARACTERS = [
   },
   {
     id: 'roderic_vael',
+    cardId: 10,
+    portraitSvgId: 10,
     name: 'Duke Roderic Vael',
     title: 'The Iron Duke · Claimant of Order',
     polityId: 'valedorn',
     locationId: 'valedorn_city',
     role: 'claimant',
-    art: ART_ASSETS.factions.otherClaimants,
+    art: null,
+    bannerArt: ART_ASSETS.factions.otherClaimants,
     personality: { honour: 54, ambition: 84, cynicism: 80, paranoia: 62, mercy: 25, greed: 44, compactLoyalty: 48 },
     publicStance: 'Argues only decisive military command can prevent continental fracture.',
     hiddenThought: 'The Black Banner is the only brotherhood that can break my pike squares on open ground.',
@@ -1084,12 +1202,15 @@ export const CANON_CHARACTERS = [
   },
   {
     id: 'maerwynn_solmere',
+    cardId: 11,
+    portraitSvgId: 11,
     name: 'Lady Maerwynn Solmere',
     title: 'Claimant of the Disputed Elder Line',
     polityId: 'valedorn',
     locationId: 'valedorn_city',
     role: 'claimant',
-    art: ART_ASSETS.factions.otherClaimants,
+    art: null,
+    bannerArt: ART_ASSETS.factions.otherClaimants,
     personality: { honour: 66, ambition: 74, cynicism: 64, paranoia: 58, mercy: 56, greed: 38, compactLoyalty: 72 },
     publicStance: 'Presents older archival charters challenging both Isolde\'s incumbency and Edric\'s line.',
     hiddenThought: 'House Garamov\'s archive discipline could validate my charter—or expose its weakest seal.',
@@ -1097,12 +1218,15 @@ export const CANON_CHARACTERS = [
   },
   {
     id: 'elsbeth_goldmere',
+    cardId: 12,
+    portraitSvgId: 12,
     name: 'Countess Elsbeth of Goldmere',
     title: 'Elector of Goldmere · Mistress of the Granaries',
     polityId: 'valedorn',
     locationId: 'goldmere',
     role: 'elector',
-    art: ART_ASSETS.locations.goldmere,
+    art: null,
+    bannerArt: ART_ASSETS.locations.goldmere,
     personality: { honour: 68, ambition: 62, cynicism: 66, paranoia: 48, mercy: 64, greed: 62, compactLoyalty: 74 },
     publicStance: 'Controls continental grain exports and holds one of the Seven Elector votes.',
     hiddenThought: 'Whoever guarantees safe convoys through Blackfen earns my granaries—and my vote.',
@@ -1110,12 +1234,15 @@ export const CANON_CHARACTERS = [
   },
   {
     id: 'oswin_ironholt',
+    cardId: 13,
+    portraitSvgId: 13,
     name: 'Lord Oswin Ironholt',
     title: 'Elector of Ironvale · Master of Foundries',
     polityId: 'valedorn',
     locationId: 'ironvale',
     role: 'elector',
-    art: ART_ASSETS.factions.otherClaimants,
+    art: null,
+    bannerArt: ART_ASSETS.factions.otherClaimants,
     personality: { honour: 70, ambition: 56, cynicism: 60, paranoia: 50, mercy: 48, greed: 64, compactLoyalty: 76 },
     publicStance: 'Oversees Ironvale\'s water-powered furnaces, iron road tolls, and Elector seat.',
     hiddenThought: 'Garamov ore and Ironvale bellows could dictate steel prices from Rimegard to Aurevannis.',
@@ -1123,12 +1250,15 @@ export const CANON_CHARACTERS = [
   },
   {
     id: 'mirelle_ashcombe',
+    cardId: 14,
+    portraitSvgId: 14,
     name: 'Lady Mirelle Ashcombe',
     title: 'Warden of Blackfen Causeway & Moat Ashcombe',
     polityId: 'valedorn',
     locationId: 'blackfen',
     role: 'regional_lord',
-    art: ART_ASSETS.locations.blackfen,
+    art: null,
+    bannerArt: ART_ASSETS.locations.blackfen,
     personality: { honour: 64, ambition: 68, cynicism: 72, paranoia: 66, mercy: 46, greed: 58, compactLoyalty: 66 },
     publicStance: 'Maintains the Blackfen stone bridge, toll ledgers, and Twin Basalt Watchtowers.',
     hiddenThought: 'Every army marching to Goldmere must pay my bridge toll—or drown in the black peat.',
@@ -1136,25 +1266,29 @@ export const CANON_CHARACTERS = [
   },
   {
     id: 'hadrik_stonehand',
-    name: 'Captain Hadrik Stonehand',
-    title: 'Warden Commander of Frostgate Citadel',
+    cardId: 15,
+    portraitSvgId: 15,
+    name: 'Master Hadrik Stonehand',
+    title: 'Master Armorer & Warden Commander of Frostgate',
     polityId: 'garamov_domain',
     locationId: 'frostgate',
     role: 'officer',
-    art: null,
+    art: ART_ASSETS.characters.hadrik,
     personality: { honour: 86, ambition: 24, cynicism: 52, paranoia: 62, mercy: 50, greed: 10, compactLoyalty: 96 },
-    publicStance: 'Enforces Closed-Frontier entry writs at Frostgate Pass and Exchange Yard.',
+    publicStance: 'Enforces Closed-Frontier entry writs at Frostgate Pass and maintains Nightfall\'s edge.',
     hiddenThought: 'Not a single royal messenger steps past the outer pillar without Eldar\'s waxed writ.',
     initialRelation: { trust: 80, standing: 84, deterrence: 72 }
   },
   {
     id: 'garran_holt',
-    name: 'Steward Garran Holt',
-    title: 'Chief Steward of Blackthorne Ward & Treasury',
+    cardId: 16,
+    portraitSvgId: 16,
+    name: 'Master Garran Holt',
+    title: 'Castellan of Blackthorne Keep & Chief Steward',
     polityId: 'garamov_domain',
     locationId: 'blackthorne_keep',
     role: 'officer',
-    art: null,
+    art: ART_ASSETS.characters.garranHolt,
     personality: { honour: 82, ambition: 28, cynicism: 56, paranoia: 48, mercy: 58, greed: 12, compactLoyalty: 94 },
     publicStance: 'Balances the 137,000 SM annual Domain receipts against 132,000 SM obligations.',
     hiddenThought: 'Thirty days of calling up reservists from the mines will cut our silver minting in half.',
@@ -1162,38 +1296,266 @@ export const CANON_CHARACTERS = [
   },
   {
     id: 'harlan_wycliffe',
-    name: 'Master Harlan Wycliffe',
-    title: 'Master Archivist & Great Survey Keeper',
+    cardId: 17,
+    portraitSvgId: 17,
+    name: 'Harlan Wycliffe',
+    title: 'The Lord Quartermaster & Great Survey Keeper',
     polityId: 'garamov_domain',
     locationId: 'ironvein',
     role: 'officer',
-    art: null,
+    art: ART_ASSETS.characters.harlan,
     personality: { honour: 84, ambition: 20, cynicism: 48, paranoia: 52, mercy: 64, greed: 8, compactLoyalty: 92 },
-    publicStance: 'Safeguards the 14 survey sheets, 121 principal pillar ledgers, and authenticated records.',
-    hiddenThought: 'Forged chronicles win cheap applause; verified seals win high courts.',
+    publicStance: 'Safeguards the 14 survey sheets, 121 principal pillar ledgers, and campaign provisions.',
+    hiddenThought: 'Forged chronicles win cheap applause; verified seals and stocked wagons win wars.',
     initialRelation: { trust: 76, standing: 80, deterrence: 54 }
   },
   {
+    id: 'ysabet_marlowe',
+    name: 'Mistress Ysabet Marlowe',
+    title: 'The Lord Treasurer of Blackthorne Keep',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    role: 'officer',
+    art: ART_ASSETS.characters.ysabet,
+    personality: { honour: 84, ambition: 32, cynicism: 54, paranoia: 48, mercy: 52, greed: 10, compactLoyalty: 95 },
+    publicStance: 'Audits treasury revenues, silver minting, payroll, and family compact accounts.',
+    hiddenThought: 'Every Silver Mark is a brick in our mountain wall.',
+    initialRelation: { trust: 82, standing: 84, deterrence: 58 }
+  },
+  {
+    id: 'mistress_elowen',
+    name: 'Mistress Elowen',
+    title: 'The Keeper of Life · Chief Physician',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    role: 'officer',
+    art: ART_ASSETS.characters.elowen,
+    personality: { honour: 90, ambition: 18, cynicism: 36, paranoia: 32, mercy: 94, greed: 4, compactLoyalty: 90 },
+    publicStance: 'Oversees Blackthorne infirmaries, field surgery chests, and wounded Banner recovery.',
+    hiddenThought: 'Every veteran saved from infection is a family spared a widow\'s pension.',
+    initialRelation: { trust: 86, standing: 82, deterrence: 48 }
+  },
+  {
+    id: 'lucien_veyne',
+    name: 'Lord Lucien Veyne',
+    title: 'Master of Strategic & Political Counsel',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    role: 'officer',
+    art: ART_ASSETS.characters.lucien,
+    personality: { honour: 76, ambition: 52, cynicism: 68, paranoia: 62, mercy: 48, greed: 18, compactLoyalty: 90 },
+    publicStance: 'Advises Eldar\'s inner circle on continental treaties and Electoral coalitions.',
+    hiddenThought: 'Let the five claimants exhaust their treasuries before Blackthorne tips the scale.',
+    initialRelation: { trust: 78, standing: 82, deterrence: 64 }
+  },
+  {
+    id: 'odran_voss',
+    name: 'Master Odran Voss',
+    title: 'Master of Intelligence & Informant Network',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    role: 'officer',
+    art: ART_ASSETS.characters.odran,
+    personality: { honour: 62, ambition: 44, cynicism: 82, paranoia: 86, mercy: 38, greed: 16, compactLoyalty: 92 },
+    publicStance: 'Directs Blackthorne\'s cipher rings, border watchers, and courier verification.',
+    hiddenThought: 'Trust a wax seal only after you know whose candle melted it.',
+    initialRelation: { trust: 76, standing: 74, deterrence: 76 }
+  },
+  {
+    id: 'kael_draven',
+    name: 'Ser Kael Draven',
+    title: 'The Edge of the Black Banner · Assault Commander',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    role: 'officer',
+    art: ART_ASSETS.characters.kael,
+    personality: { honour: 84, ambition: 48, cynicism: 46, paranoia: 42, mercy: 40, greed: 8, compactLoyalty: 96 },
+    publicStance: 'Leads decisive vanguard breaches and shock assaults under Eldar and Cedric.',
+    hiddenThought: 'When the Black Warrant draws Nightfall, the front rank never hesitates.',
+    initialRelation: { trust: 88, standing: 84, deterrence: 82 }
+  },
+  {
+    id: 'aldwin_crowe',
+    name: 'Ser Aldwin Crowe',
+    title: 'Master of Field Deployments, Readiness & Drill',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    role: 'officer',
+    art: ART_ASSETS.characters.aldwin,
+    personality: { honour: 88, ambition: 26, cynicism: 44, paranoia: 48, mercy: 52, greed: 6, compactLoyalty: 96 },
+    publicStance: 'Maintains the five 160-man company rosters and 200-man central cadre readiness.',
+    hiddenThought: 'Discipline in the courtyard prevents panic at the bridge.',
+    initialRelation: { trust: 86, standing: 84, deterrence: 74 }
+  },
+  {
+    id: 'seraphine_ashford',
+    name: 'Dame Seraphine Ashford',
+    title: 'The Lady of the Elite Knights · Black Banner Cavalry',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    role: 'officer',
+    art: ART_ASSETS.characters.seraphine,
+    personality: { honour: 90, ambition: 40, cynicism: 42, paranoia: 38, mercy: 58, greed: 8, compactLoyalty: 95 },
+    publicStance: 'Commands the Black Banner heavy lancers and mounted escort.',
+    hiddenThought: 'Honour without vanity—our lances ride for the Compact, never for courtly applause.',
+    initialRelation: { trust: 86, standing: 86, deterrence: 78 }
+  },
+  {
+    id: 'hadran_keld',
+    name: 'Hadran Keld',
+    title: 'Grand Constable of Garam · Imperial Army Commander',
+    polityId: 'garam',
+    locationId: 'rimegard',
+    role: 'officer',
+    art: ART_ASSETS.characters.hadran,
+    personality: { honour: 84, ambition: 48, cynicism: 54, paranoia: 52, mercy: 48, greed: 14, compactLoyalty: 78 },
+    publicStance: 'Commands Garam\'s 29,000-strong Imperial Army (strictly separate from the Black Banner).',
+    hiddenThought: 'My brother Torvan admires Eldar\'s brotherhood, and I know better than to test Frostgate\'s walls.',
+    initialRelation: { trust: 56, standing: 64, deterrence: 74 }
+  },
+  {
+    id: 'garrick_vane',
+    name: 'Ser Garrick Vane',
+    title: 'The Unbent Lion · Champion of Valedorn',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'officer',
+    art: ART_ASSETS.characters.garrick,
+    personality: { honour: 88, ambition: 34, cynicism: 48, paranoia: 44, mercy: 56, greed: 10, compactLoyalty: 80 },
+    publicStance: 'Captain of the High Throne household guard; awaits a lawfully recognised sovereign.',
+    hiddenThought: 'Five claimants shout in the streets, yet only one keeps his word in winter.',
+    initialRelation: { trust: 58, standing: 66, deterrence: 70 }
+  },
+  {
     id: 'torvan_keld',
+    cardId: 18,
+    portraitSvgId: 18,
+    challengerOrder: 1,
     name: 'Torvan Keld',
     title: 'The Wolf at the Gate · Champion of Garam',
     polityId: 'garam',
     locationId: 'rimegard',
     role: 'challenger',
-    art: ART_ASSETS.factions.sevenChallengers,
+    art: ART_ASSETS.characters.torvan,
+    bannerArt: ART_ASSETS.factions.sevenChallengers,
     personality: { honour: 90, ambition: 42, cynicism: 38, paranoia: 35, mercy: 62, greed: 10, compactLoyalty: 76 },
     publicStance: 'Inspires Garam\'s winter infantry; respects Eldar\'s martial discipline.',
     hiddenThought: 'Endurance kept our villages alive, yet I wonder when stubbornness stops being virtue.',
     initialRelation: { trust: 60, standing: 64, deterrence: 68 }
   },
   {
+    id: 'mahir_qadren',
+    cardId: 22,
+    portraitSvgId: 22,
+    challengerOrder: 2,
+    name: 'Mahir Qadren',
+    title: 'The Sword That Reads · Champion of the Ashen Empire',
+    polityId: 'ashen',
+    locationId: 'aurevannis',
+    role: 'challenger',
+    art: ART_ASSETS.characters.mahir,
+    bannerArt: ART_ASSETS.factions.sevenChallengers,
+    personality: { honour: 78, ambition: 56, cynicism: 62, paranoia: 45, mercy: 52, greed: 18, compactLoyalty: 70 },
+    publicStance: 'Studies every duelist\'s footwork before drawing steel for Aurevannis.',
+    hiddenThought: 'Eldar Garamov fights without wasted gesture—a mirror I must test cleanly.',
+    initialRelation: { trust: 50, standing: 58, deterrence: 70 }
+  },
+  {
+    id: 'khasar_tegin',
+    cardId: 23,
+    portraitSvgId: 23,
+    challengerOrder: 3,
+    name: 'Khasar Tegin',
+    title: 'The Spear of the Open Sky · Champion of the Eastern Steppe',
+    polityId: 'steppe',
+    locationId: 'ordu_tengir',
+    role: 'challenger',
+    art: ART_ASSETS.characters.khasar,
+    bannerArt: ART_ASSETS.factions.sevenChallengers,
+    personality: { honour: 82, ambition: 54, cynicism: 44, paranoia: 36, mercy: 48, greed: 20, compactLoyalty: 66 },
+    publicStance: 'Leads Ordu-Tengir\'s vanguard lancers across open steppe horizons.',
+    hiddenThought: 'Only mountain men who break horses in snow can read our feints.',
+    initialRelation: { trust: 52, standing: 54, deterrence: 72 }
+  },
+  {
+    id: 'caelia_varden',
+    cardId: 24,
+    portraitSvgId: 24,
+    challengerOrder: 4,
+    name: 'Dame Caelia Varden',
+    title: 'The Falcon\'s Last Wall · Champion of Avarra',
+    polityId: 'avarran',
+    locationId: 'falcrest',
+    role: 'challenger',
+    art: ART_ASSETS.characters.caelia,
+    bannerArt: ART_ASSETS.factions.sevenChallengers,
+    personality: { honour: 88, ambition: 40, cynicism: 50, paranoia: 42, mercy: 56, greed: 10, compactLoyalty: 82 },
+    publicStance: 'Holds the Avarran Passchain and Falcrest high approaches.',
+    hiddenThought: 'If the mountain realms stand together, lowland armies bleed out on our slopes.',
+    initialRelation: { trust: 58, standing: 64, deterrence: 66 }
+  },
+  {
+    id: 'dain_orrow',
+    cardId: 25,
+    portraitSvgId: 25,
+    challengerOrder: 5,
+    name: 'Dain Orrow',
+    title: 'The Bridge That Held · Champion of Ordel',
+    polityId: 'ordel',
+    locationId: 'tiravel',
+    role: 'challenger',
+    art: ART_ASSETS.characters.dain,
+    bannerArt: ART_ASSETS.factions.sevenChallengers,
+    personality: { honour: 84, ambition: 38, cynicism: 48, paranoia: 40, mercy: 64, greed: 14, compactLoyalty: 78 },
+    publicStance: 'Defends the Broken Arch of Tiravel and Ordel\'s river crossings.',
+    hiddenThought: 'A bridge kept open for grain feeds more people than ten glorious charges.',
+    initialRelation: { trust: 62, standing: 64, deterrence: 62 }
+  },
+  {
+    id: 'haakon_greywake',
+    cardId: 26,
+    portraitSvgId: 26,
+    challengerOrder: 6,
+    name: 'Haakon Greywake',
+    title: 'The Storm\'s Debt · Champion of Skeld',
+    polityId: 'skeld',
+    locationId: 'krakens_reach',
+    role: 'challenger',
+    art: ART_ASSETS.characters.haakon,
+    bannerArt: ART_ASSETS.factions.sevenChallengers,
+    personality: { honour: 72, ambition: 60, cynicism: 58, paranoia: 44, mercy: 44, greed: 36, compactLoyalty: 62 },
+    publicStance: 'Commands Kraken\'s Reach iron-boom raiders and western sea lanes.',
+    hiddenThought: 'Landlocked crowns think winter ends at the shore; our keels decide who starves.',
+    initialRelation: { trust: 48, standing: 52, deterrence: 68 }
+  },
+  {
+    id: 'garran_veld',
+    cardId: 27,
+    portraitSvgId: 27,
+    challengerOrder: 7,
+    name: 'Garran Veld',
+    title: 'The Thunder Stag · Champion of Thornwald',
+    polityId: 'thornwald',
+    locationId: 'thornhall',
+    role: 'challenger',
+    art: ART_ASSETS.characters.garranVeld,
+    bannerArt: ART_ASSETS.factions.sevenChallengers,
+    personality: { honour: 80, ambition: 46, cynicism: 52, paranoia: 48, mercy: 54, greed: 16, compactLoyalty: 74 },
+    publicStance: 'Guards Thornhall\'s forest trenches and enforces Guest Right law.',
+    hiddenThought: 'An oath broken beneath our oaks is repaid with cold iron.',
+    initialRelation: { trust: 54, standing: 60, deterrence: 66 }
+  },
+  {
     id: 'othmar_veyrmark',
+    cardId: 19,
+    portraitSvgId: 19,
     name: 'Grand Duke Othmar',
     title: 'Ruler & Elector of Autonomous Veyrmark',
     polityId: 'veyrmark',
     locationId: 'silvercross',
     role: 'elector',
-    art: ART_ASSETS.factions.otherClaimants,
+    art: null,
+    bannerArt: ART_ASSETS.factions.otherClaimants,
     personality: { honour: 72, ambition: 48, cynicism: 68, paranoia: 56, mercy: 58, greed: 46, compactLoyalty: 84 },
     publicStance: 'Upholds the Veyrmark Neutrality Statute and mediates trade tariffs.',
     hiddenThought: 'Eldar Garamov understands compact law better than any claimant in Valedorn.',
@@ -1201,25 +1563,48 @@ export const CANON_CHARACTERS = [
   },
   {
     id: 'aurelian_ix',
+    cardId: 20,
+    portraitSvgId: 20,
     name: 'Pontiff-King Aurelian IX',
     title: 'Elector of the Church of First Light · Ruler of Lumenhold',
     polityId: 'valedorn',
     locationId: 'lumenhold',
     role: 'elector',
-    art: ART_ASSETS.factions.otherClaimants,
+    art: null,
+    bannerArt: ART_ASSETS.factions.otherClaimants,
     personality: { honour: 76, ambition: 66, cynicism: 54, paranoia: 58, mercy: 62, greed: 30, compactLoyalty: 72 },
     publicStance: 'Requires solemn Coronation Charter compliance before granting ecclesiastical Recognition.',
     hiddenThought: 'A sovereign who obeys written law without claiming divinity is rarer than gold.',
     initialRelation: { trust: 48, standing: 58, deterrence: 54 }
   },
   {
+    id: 'evelia_rosethorne',
+    cardId: 28,
+    portraitSvgId: 28,
+    name: 'Lady Evelia Rosethorne',
+    age: 14,
+    minorLocked: true,
+    title: 'Noble Ward & Young Admirer of the Black Banner (Non-Romantic)',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'ward',
+    art: null,
+    personality: { honour: 80, ambition: 35, cynicism: 20, paranoia: 25, mercy: 78, greed: 8, compactLoyalty: 74 },
+    publicStance: 'Studies heraldry and the chronicles of the Black Banner from the galleries of Valedorn.',
+    hiddenThought: 'I want to learn how laws protect ordinary villages when great crowns quarrel.',
+    initialRelation: { trust: 66, standing: 60, deterrence: 40 }
+  },
+  {
     id: 'vhalzareth',
+    cardId: 21,
+    portraitSvgId: 21,
     name: 'Vhalzareth (Unconfirmed)',
     title: 'Castellan of the Hollow Crown Citadel',
     polityId: 'hollow_crown',
     locationId: 'hollow_crown_citadel',
     role: 'ancient_threat',
-    art: ART_ASSETS.locations.hollowCrown,
+    art: null,
+    bannerArt: ART_ASSETS.locations.hollowCrown,
     personality: { honour: 30, ambition: 86, cynicism: 94, paranoia: 88, mercy: 10, greed: 20, compactLoyalty: 12 },
     publicStance: 'Concealed behind fractured records, damaged watch signals, and remote eastern passes.',
     hiddenThought: 'Divided crowns spend their grain fighting each other while forgetting who mapped the old roads.',
@@ -1281,13 +1666,18 @@ export const COMMODITIES = {
 };
 
 /**
- * Deterministic inline heraldic SVG portrait generator for characters without dedicated JPG art
- * and for procedural nobles/officers across the 24,000-location world.
+ * Deterministic inline heraldic SVG portrait generator (Tier 3 fallback)
+ * for characters without dedicated JPG art or for procedural nobles/officers.
  */
-export function generateHeraldicPortraitSVG(name, polityId = 'garamov_domain', role = 'officer') {
-  const polity = POLITIES.find(p => p.id === polityId) || POLITIES[0];
+export function generateHeraldicPortraitSVG(characterOrName, polityId = 'garamov_domain', role = 'officer') {
+  const isObj = characterOrName && typeof characterOrName === 'object';
+  const name = isObj ? (characterOrName.name || 'Envoy') : String(characterOrName || 'Envoy');
+  const polId = isObj ? (characterOrName.polityId || polityId) : polityId;
+  const charRole = isObj ? (characterOrName.role || role) : role;
+
+  const polity = POLITIES.find(p => p.id === polId) || POLITIES[0];
   let h = 2166136261;
-  const s = `${name}|${polityId}|${role}`;
+  const s = `${name}|${polId}|${charRole}`;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   const n = h >>> 0;
   const skins = ['#dfba9d', '#caa082', '#edd0b6', '#b78569', '#d5a78a'];
@@ -1296,8 +1686,8 @@ export function generateHeraldicPortraitSVG(name, polityId = 'garamov_domain', r
   const hair = hairs[(n >>> 4) % hairs.length];
   const accent = polity.border || '#d4b36e';
   const cloak = polity.color || '#385b69';
-  const isRoyal = /king|queen|emperor|empress|duke|duchess|prince|lady|pontiff/i.test(name + ' ' + role);
-  const isMartial = /captain|marshal|warden|champion|knight|banner|general|officer/i.test(name + ' ' + role);
+  const isRoyal = /king|queen|emperor|empress|duke|duchess|prince|lady|pontiff/i.test(name + ' ' + charRole);
+  const isMartial = /captain|marshal|warden|champion|knight|banner|general|officer/i.test(name + ' ' + charRole);
   const crest = isRoyal
     ? `<path d="M58 38 L66 20 L78 32 L90 15 L102 32 L114 20 L122 38 Z" fill="${accent}" stroke="#0d1016" stroke-width="1.5"/>`
     : isMartial
@@ -1321,9 +1711,38 @@ export function generateHeraldicPortraitSVG(name, polityId = 'garamov_domain', r
   </svg>`;
 }
 
-export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img') {
-  if (character && character.art) {
-    return `<img class="${cssClass}" src="./${character.art}" alt="${character.name}" referrerPolicy="no-referrer" loading="lazy">`;
+export function svgToDataUri(svgMarkup) {
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svgMarkup)}`;
+}
+
+export function getPortraitTier(character) {
+  if (character && typeof character.art === 'string' && character.art.startsWith('assets/art/characters/') && character.art.endsWith('.jpg')) {
+    return 1;
   }
-  return generateHeraldicPortraitSVG(character?.name || 'Envoy', character?.polityId || 'garamov_domain', character?.role || 'officer');
+  if (character && (character.cardId != null || character.portraitSvgId != null)) {
+    return 2;
+  }
+  return 3;
+}
+
+/**
+ * 3-Tier Portrait Fallback Chain:
+ *   Tier 1: Local `assets/art/characters/*.jpg` if mapped
+ *   Tier 2: `./assets/character-portraits/{cardId}.svg` if present on GitHub Pages
+ *           (with automatic `onerror` swap to Tier 3 data-URI SVG so missing local SVGs never show broken icons)
+ *   Tier 3: Deterministic `generateHeraldicPortraitSVG()` as final fallback
+ */
+export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img') {
+  const safeName = (character?.name || 'Envoy').replace(/"/g, '&quot;');
+  const tier = getPortraitTier(character);
+  if (tier === 1) {
+    return `<img class="${cssClass}" data-portrait-tier="1" src="./${character.art}" alt="${safeName}" referrerPolicy="no-referrer" loading="lazy">`;
+  }
+  if (tier === 2) {
+    const svgId = character.portraitSvgId ?? character.cardId;
+    const fallbackSvg = generateHeraldicPortraitSVG(character);
+    const fallbackUri = svgToDataUri(fallbackSvg);
+    return `<img class="${cssClass}" data-portrait-tier="2" src="./assets/character-portraits/${svgId}.svg" alt="${safeName}" referrerPolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.dataset.portraitTier='3';this.src='${fallbackUri}';">`;
+  }
+  return generateHeraldicPortraitSVG(character);
 }

@@ -62,9 +62,9 @@ export function createInitialLogisticsState() {
         { id: 'c4', name: '4th Frostbow Company', strength: 160, max: 160, role: 'Archers & Scouts', readiness: 'standby' },
         { id: 'c5', name: '5th Sappers & Banner Guard', strength: 160, max: 160, role: 'Engineers & Signals', readiness: 'standby' }
       ],
-      mobilizedStrength: 220, // Standing vanguard ready at Blackthorne Keep on Day 1
-      targetMuster: 220,
-      musterStage: 'garrison', // garrison | 24h | 72h | 7d
+      mobilizedStrength: CANON_ANCHORS.blackBannerCentralCadre, // 200 standing central cadre ready at Blackthorne Keep on Day 1
+      targetMuster: CANON_ANCHORS.blackBannerCentralCadre,
+      musterStage: 'cadre', // cadre | 24h | 72h | 7d
       musterHoursRemaining: 0,
       mounts: 390, // 360–420 campaign-horse pool
       arrowsStock: 18000,
@@ -116,11 +116,11 @@ export function createInitialLogisticsState() {
 export function orderBlackBannerMuster(logistics, tier) {
   const bb = logistics.blackBanner;
   if (tier === 'stand_down') {
-    bb.musterStage = 'garrison';
-    bb.targetMuster = Math.min(220, bb.fieldBillets);
+    bb.musterStage = 'cadre';
+    bb.targetMuster = CANON_ANCHORS.blackBannerCentralCadre;
     bb.mobilizedStrength = bb.targetMuster;
     bb.musterHoursRemaining = 0;
-    return { ok: true, message: 'Black Banner stood down to 220 ready vanguard at Blackthorne Bastion.' };
+    return { ok: true, message: 'Black Banner stood down to 200 central cadre at Blackthorne Bastion.' };
   }
   const presets = {
     '24h': { target: CANON_ANCHORS.blackBannerReadiness24h, hours: 24, label: '24h Vanguard (420 sworn)' },
@@ -168,7 +168,7 @@ export function tickLogisticsHourly(logistics) {
     bb.musterHoursRemaining = Math.max(0, bb.musterHoursRemaining - 1);
     const totalHours = bb.musterStage === '24h' ? 24 : bb.musterStage === '72h' ? 72 : 168;
     const progress = 1 - bb.musterHoursRemaining / totalHours;
-    const baseline = 220;
+    const baseline = CANON_ANCHORS.blackBannerCentralCadre;
     bb.mobilizedStrength = Math.min(
       bb.targetMuster,
       Math.max(bb.mobilizedStrength, Math.round(baseline + (bb.targetMuster - baseline) * progress))

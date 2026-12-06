@@ -4,10 +4,14 @@ import fs from 'node:fs';
 import {
   ART_ASSETS,
   CANON_ANCHORS,
+  CANON_CHARACTERS,
   STORY_CARDS,
   POLITIES,
   CANON_SETTLEMENTS,
-  COMMODITIES
+  COMMODITIES,
+  getPortraitTier,
+  getCharacterPortraitMarkup,
+  generateHeraldicPortraitSVG
 } from '../game/canon-data.js';
 import {
   WORLD_WIDTH,
@@ -33,15 +37,34 @@ import {
 import { GameSimulation } from '../game/engine-core.js';
 import { TacticalBattleEngine } from '../game/tactical-battle.js';
 import { RoleplayEngine } from '../game/roleplay-engine.js';
+import { storyCardBridge } from '../game/story-card-bridge.js';
+import {
+  MASTERY_MATRIX_1000,
+  EARNED_TRAITS_220,
+  COMPANY_VETERAN_HONOURS,
+  searchMasteryNodes,
+  computeActiveSkillModifiers
+} from '../game/skill-matrix.js';
+import {
+  validateCourtshipEligibility,
+  draftMarriageContract,
+  hostRoyalWeddingEvent,
+  setMunicipalOrdinance
+} from '../game/dynasty-romance.js';
+import {
+  getGeminiBridgeStatus,
+  generateCognitiveResponse
+} from '../game/gemini-bridge.js';
+import { ALL_18_CANON_JPG_CODEX } from '../game/ui-hud.js';
 
-test('1. Organized Artwork Manifest & 18 Local JPG Files Exist', () => {
+test('1. Organized Artwork Manifest & All 52 Local JPG Files Exist and Are Used in UI Codex', () => {
   const manifest = JSON.parse(fs.readFileSync('assets/art/manifest.json', 'utf8'));
   const entries = [
     ...Object.values(manifest.characters || {}),
     ...Object.values(manifest.locations || {}),
     ...Object.values(manifest.factions || {})
   ];
-  assert.equal(entries.length, 18, 'Expected exactly 18 organized JPG artworks');
+  assert.equal(entries.length, 52, 'Expected all 52 organized GitHub JPG artworks');
   for (const item of entries) {
     assert.ok(fs.existsSync(item.path), `Missing artwork file: ${item.path}`);
     assert.ok(item.path.startsWith('assets/art/'), `Artwork must live inside assets/art/: ${item.path}`);
@@ -51,25 +74,40 @@ test('1. Organized Artwork Manifest & 18 Local JPG Files Exist', () => {
     ...Object.values(ART_ASSETS.locations),
     ...Object.values(ART_ASSETS.factions)
   ];
-  assert.equal(assetPaths.length, 18);
+  assert.equal(assetPaths.length, 52);
   for (const rel of assetPaths) {
     const clean = rel.replace(/^\.\//, '');
     assert.ok(fs.existsSync(clean), `ART_ASSETS entry missing on disk: ${clean}`);
   }
+  assert.equal(ALL_18_CANON_JPG_CODEX.length, 52, 'UI Illustrated Codex must showcase all 52 JPG artworks');
 });
 
-test('2. Verified Canon Hard-Locks (Story Cards, Day 1 Start, Survey, POPs, Commodities)', () => {
-  assert.equal(STORY_CARDS.length, 10, 'Exactly 10 canonical Story Cards');
+test('2. Verified Canon Hard-Locks (Aurevannis Capital, Neutral Clock, Day 1 200/1000 Cadre, Survey, POPs)', () => {
+  assert.equal(STORY_CARDS.length, 10, 'Exactly 10 canonical Core Story Cards');
   assert.equal(CANON_ANCHORS.domainAreaKm2, 18240);
   assert.equal(CANON_ANCHORS.domainFrontierKm, 565);
   assert.equal(CANON_ANCHORS.domainResidents, 31600);
   assert.equal(CANON_ANCHORS.blackBannerSworn, 1000);
+  assert.equal(CANON_ANCHORS.blackBannerCentralCadre, 200);
   assert.equal(CANON_ANCHORS.electorRecognitionThreshold, 4);
   assert.equal(CANON_ANCHORS.electorTotal, 7);
 
-  // Day 1 starts at Blackthorne Keep, NEVER automatically at Valedorn
+  // Darius Varkhan capital is Aurevannis everywhere (never Ashenspire)
+  const ashenPolity = POLITIES.find(p => p.id === 'ashen');
+  assert.equal(ashenPolity.capital, 'Aurevannis');
+  const darius = CANON_CHARACTERS.find(c => c.id === 'darius_varkhan');
+  assert.ok(darius.startSummary.includes('Aurevannis'));
+  assert.ok(!darius.startSummary.includes('Ashenspire'));
+
+  // Day 1 starts at Blackthorne Keep with 200 / 1000 active central cadre and neutral Campaign Day 1 clock
   const sim = new GameSimulation();
   assert.equal(sim.state.logistics.playerParty.locationId, 'blackthorne_keep');
+  assert.equal(sim.state.logistics.blackBanner.mobilizedStrength, 200, 'Day 1 active Black Banner must be 200 central cadre');
+  assert.equal(sim.state.logistics.blackBanner.totalSworn, 1000);
+  const dateReadout = sim.getFormattedDate();
+  assert.equal(dateReadout, 'Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)');
+  assert.ok(!dateReadout.includes('842 AC') && !dateReadout.includes('Frostveil'));
+
   const openingQuest = sim.state.quests.find(q => q.id === 'q_opening_couriers');
   assert.equal(openingQuest.status, 'active', 'Day 1 starts before Valedorn courier arrives');
 
@@ -136,9 +174,11 @@ test('4. A* Route Graph Enforces Closed-Frontier Law & Sealed Widow\'s Notch Tra
   assert.ok(sealedEdges.length >= 1, 'Condemned Widow\'s Notch Track must exist and be sealed');
 });
 
-test('5. Logistics: Black Banner 24h/72h/7d Muster Timers, March Physics & 3-Outfit Paper-Doll', () => {
+test('5. Logistics: Day 1 200-Man Cadre, 24h/72h/7d Muster Timers, March Physics & 3-Outfit Paper-Doll', () => {
   const logistics = createInitialLogisticsState();
   const economy = createInitialEconomyState();
+
+  assert.equal(logistics.blackBanner.mobilizedStrength, 200, 'Day 1 starts at 200 central cadre');
 
   // 24h muster reaches 420 mobilized
   orderBlackBannerMuster(logistics, '24h');
@@ -154,6 +194,10 @@ test('5. Logistics: Black Banner 24h/72h/7d Muster Timers, March Physics & 3-Out
   orderBlackBannerMuster(logistics, '7d');
   for (let h = 0; h < 168; h++) tickLogisticsHourly(logistics);
   assert.equal(logistics.blackBanner.mobilizedStrength, 800);
+
+  // Stand down returns to 200 central cadre
+  orderBlackBannerMuster(logistics, 'stand_down');
+  assert.equal(logistics.blackBanner.mobilizedStrength, 200);
 
   // Daily consumption draws grain & fodder
   const grainBefore = economy.grainStoresT;
@@ -227,7 +271,123 @@ test('7. Cognitive NPC Anti-Loop Topic Registry & Story Card #2 Confrontation', 
   assert.equal(ev2.alreadyPresented, true);
 });
 
-test('8. Headless 365-Day Simulation Stress Test (8,760 Hourly Ticks + Snapshot Round-Trip)', () => {
+test('8. 3-Tier Portrait Fallback Chain (Local JPG -> GitHub Pages SVG with Fallback -> Heraldic SVG)', () => {
+  // Tier 1: Mapped local JPG (Eldar Garamov + Darius Varkhan)
+  const eldar = CANON_CHARACTERS.find(c => c.id === 'eldar_garamov');
+  assert.equal(getPortraitTier(eldar), 1);
+  const tier1Html = getCharacterPortraitMarkup(eldar);
+  assert.ok(tier1Html.includes('assets/art/characters/eldar-garamov.jpg'));
+  assert.ok(tier1Html.includes('data-portrait-tier="1"'));
+
+  const darius = CANON_CHARACTERS.find(c => c.id === 'darius_varkhan');
+  assert.equal(getPortraitTier(darius), 1);
+  assert.ok(getCharacterPortraitMarkup(darius).includes('assets/art/characters/darius-varkhan.jpg'));
+
+  // Tier 2: Unmapped JPG with cardId/portraitSvgId checks assets/character-portraits/{cardId}.svg + onerror Tier 3 fallback
+  const edric = CANON_CHARACTERS.find(c => c.id === 'edric_aldricson');
+  assert.equal(getPortraitTier(edric), 2);
+  const tier2Html = getCharacterPortraitMarkup(edric);
+  assert.ok(tier2Html.includes('./assets/character-portraits/9.svg'));
+  assert.ok(tier2Html.includes('data-portrait-tier="2"'));
+  assert.ok(tier2Html.includes('onerror='));
+  assert.ok(tier2Html.includes('data:image/svg+xml;utf8,'));
+
+  // Tier 3: Arbitrary procedural minor lord with no JPG and no cardId falls back directly to generateHeraldicPortraitSVG()
+  const minor = { name: 'Captain Vorn of Greybridge', polityId: 'garamov' };
+  assert.equal(getPortraitTier(minor), 3);
+  const tier3Html = getCharacterPortraitMarkup(minor);
+  assert.ok(tier3Html.startsWith('<svg'));
+  assert.equal(tier3Html, generateHeraldicPortraitSVG(minor));
+});
+
+test('9. Full 548-Card Story Card Ingestion, Survey Pillar/Gateway Indexing & Search', () => {
+  const raw548 = JSON.parse(fs.readFileSync('adventure-USN2mtkSgpdm-story-cards-548.json', 'utf8'));
+  assert.equal(raw548.length, 548);
+  const count = storyCardBridge.ingestArray(raw548);
+  assert.equal(count, 548);
+  assert.equal(storyCardBridge.extendedCount, 548);
+  assert.equal(storyCardBridge.totalCount, 558, '10 Constitutional Core + 548 Extended Story Cards');
+
+  // Verify survey pillars (P-001) and gateways (G-01) and character matching
+  const p001 = storyCardBridge.getSurveyMarkerCard('P-001');
+  assert.ok(p001 && p001.title.includes('P-001'), 'Must index principal boundary pillar P-001');
+  const g01 = storyCardBridge.getSurveyMarkerCard('G-01');
+  assert.ok(g01 && (g01.title.includes('G-01') || g01.keys.includes('G-01')), 'Must index frontier gateway G-01');
+
+  const rovanCards = storyCardBridge.getCardsForEntity('Rovan III', 8);
+  assert.ok(rovanCards.length >= 2, 'Must retrieve relevant Story Cards for King Rovan III');
+});
+
+test('10. 1,000-Node Grounded Mastery Matrix (10 × 10 × 10), 220 Earned Traits & Node Unlock', () => {
+  assert.equal(MASTERY_MATRIX_1000.length, 1000, 'Exact 1,000 grounded skill nodes');
+  assert.equal(EARNED_TRAITS_220.length, 220, 'Exact 220 action-earned Rank I-V traits');
+  assert.equal(COMPANY_VETERAN_HONOURS.length, 5, 'Exact 5 Black Banner company veteran honours');
+
+  const capstones = searchMasteryNodes({ onlyCapstones: true });
+  assert.equal(capstones.length, 100, '10 disciplines × 10 branches = 100 Rank X Capstones');
+
+  const sim = new GameSimulation();
+  const targetNode = MASTERY_MATRIX_1000.find(n => !sim.state.skills.unlockedNodes.includes(n.id));
+  const beforeCount = sim.state.skills.unlockedNodes.length;
+  sim.enqueueCommand({ type: 'UNLOCK_SKILL_NODE', nodeId: targetNode.id });
+  sim.flushCommandQueue();
+  assert.equal(sim.state.skills.unlockedNodes.length, beforeCount + 1);
+
+  const mods = computeActiveSkillModifiers(sim.state.skills.unlockedNodes);
+  assert.ok(Object.keys(mods).length >= 1);
+});
+
+test('11. Dynasty, Consenting-Adult Courtship, Marriage Contracts, Royal Weddings & Hard Guardrails', () => {
+  // Hard block on 14-year-old minor Evelia Rosethorne
+  const minorCheck = validateCourtshipEligibility('evelia_rosethorne');
+  assert.equal(minorCheck.eligible, false);
+  assert.ok(minorCheck.reason.includes('Hard Guardrail'));
+
+  // Hard block on close kin Serella and Cassian Garamov
+  assert.equal(validateCourtshipEligibility('serella_garamov').eligible, false);
+  assert.equal(validateCourtshipEligibility('cassian_garamov').eligible, false);
+
+  // Eligible consenting adult contract
+  const adultCheck = validateCourtshipEligibility('lyra_vayne');
+  assert.equal(adultCheck.eligible, true);
+
+  const sim = new GameSimulation();
+  const contractRes = draftMarriageContract(sim, 'lyra_vayne');
+  assert.equal(contractRes.ok, true);
+  assert.equal(sim.state.dynasty.activeContracts.length, 1);
+
+  // Royal Wedding with 200-man Black Banner central cadre on duty succeeds securely
+  const weddingRes = hostRoyalWeddingEvent(sim, { tier: 'standard' });
+  assert.equal(weddingRes.ok, true);
+  assert.equal(weddingRes.infiltrationBlocked, true, '200-man central cadre must block banquet infiltration');
+
+  // Municipal ordinance toggle
+  const ordRes = setMunicipalOrdinance(sim, 'prohibition');
+  assert.equal(ordRes.ok, true);
+  assert.equal(sim.state.dynasty.municipalOrdinance.mode, 'prohibition');
+});
+
+test('12. Cognitive Dialogue Bridge Operates 100% Free & Offline by Default', async () => {
+  const status = getGeminiBridgeStatus();
+  assert.equal(status.onlineConfigured, false);
+  assert.ok(status.label.includes('100% Offline'));
+
+  const character = CANON_CHARACTERS.find(c => c.id === 'rovan_iii');
+  const result = await generateCognitiveResponse({
+    character,
+    record: { trust: 38, standing: 52, deterrence: 74, memories: [] },
+    stance: { id: 'sovereign_law', label: 'Sovereign Law' },
+    topic: { id: 'topic_compact', label: 'The 565 km Closed Frontier' },
+    worldStateSummary: { day: 1, bannerMobilized: 200, electorVotes: 1 },
+    coreCards: STORY_CARDS.slice(0, 3),
+    extendedCards: storyCardBridge.getCardsForEntity('Rovan III', 3),
+    baselineReply: '"Frostgate stands on our border, Cousin," Rovan says.'
+  });
+  assert.equal(result.source, 'offline_cognitive_engine');
+  assert.ok(result.reply.includes('Frostgate'));
+});
+
+test('13. Headless 365-Day Simulation Stress Test (8,760 Hourly Ticks + Snapshot Round-Trip)', () => {
   const sim = new GameSimulation({ seed: 8420914 });
 
   // Activate Aliya auto-grain & Cedric auto-patrol delegation

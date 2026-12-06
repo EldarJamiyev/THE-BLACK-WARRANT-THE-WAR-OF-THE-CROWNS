@@ -9,6 +9,8 @@
 
 import { STORY_CARDS } from './canon-data.js';
 import { CognitiveNPCBrain } from './npc-brain.js';
+import { buildCognitivePromptPacket, synthesizeOfflineDialogue } from './gemini-bridge.js';
+import { storyCardBridge } from './story-card-bridge.js';
 
 export const ROLEPLAY_STANCES = [
   { id: 'sovereign_law', label: 'Sovereign Law', desc: 'Cite the Garamov Compact, written charters, and formal jurisdiction.' },
@@ -64,6 +66,7 @@ export class RoleplayEngine {
     };
 
     const interjection = this.getCompanionInterjection(charId);
+    const extendedCards = storyCardBridge.getCardsForEntity(character.name, 4);
     return {
       character,
       record,
@@ -72,7 +75,8 @@ export class RoleplayEngine {
       interjection,
       stances: ROLEPLAY_STANCES,
       availableTopics: this.getAvailableTopics(charId),
-      evidenceCards: STORY_CARDS
+      evidenceCards: STORY_CARDS,
+      extendedCards
     };
   }
 
@@ -164,11 +168,22 @@ export class RoleplayEngine {
 
     const updated = this.brain.adjustRelations(charId, { trust: dTrust, standing: dStanding, deterrence: dDeterrence }, `Parley (${stanceId})`);
     this.brain.markTopicResolved(charId, topicId, `Resolved "${topicId.replace('topic_', '')}" via ${stanceId.replace(/_/g, ' ')}.`);
+    const packet = buildCognitivePromptPacket({
+      character,
+      record: updated,
+      simState: this.sim.state,
+      stanceId,
+      topicLabel: topicId.replace('topic_', '').replace(/_/g, ' ')
+    });
+    const bridgeOut = synthesizeOfflineDialogue(packet);
+    const enrichedReply = bridgeOut?.canonCitations?.length
+      ? `${reply} [Archive: ${bridgeOut.canonCitations[0].split(':')[0]}]`
+      : reply;
     this.sim.logChronicle('Parley', `Spoke with ${character.name} (${stanceId.replace(/_/g, ' ')}): Trust ${updated.trust}, Standing ${updated.standing}.`);
     this.sim.emit('stateChanged', this.sim.state);
 
     return {
-      reply,
+      reply: enrichedReply,
       deltas: { trust: dTrust, standing: dStanding, deterrence: dDeterrence },
       record: updated,
       remainingTopics: this.getAvailableTopics(charId)
