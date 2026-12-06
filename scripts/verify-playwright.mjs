@@ -166,15 +166,32 @@ async function main() {
     if (!desktopCheck.clock.includes('Campaign Day 1')) throw new Error(`Unexpected clock: ${desktopCheck.clock}`);
     if (desktopCheck.nodes !== 120) throw new Error(`Expected 120 map nodes, got ${desktopCheck.nodes}`);
 
-    // Click Fit World, L1..L4, Survey, capture clean continental map view, open Chronicle drawer
     await cdp.eval(`(() => {
       document.getElementById('btnFitWorld')?.click();
-      document.querySelector('[data-zoom-tier="3"]')?.click();
-      document.getElementById('btnFitWorld')?.click();
     })()`);
-    await new Promise(r => setTimeout(r, 450));
+    await new Promise(r => setTimeout(r, 900));
     const worldShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-world.png'), Buffer.from(worldShot.data, 'base64'));
+
+    // Capture L3 zoomed Blackthorne Keep / Night's Crown + 1-click Parchment Atlas lens
+    await cdp.eval(`(() => {
+      const app = window.__BLACK_WARRANT_APP__;
+      app.mapRenderer.centerOn(5800, 3250, 1.25, false);
+      app.renderFrame?.();
+    })()`);
+    await new Promise(r => setTimeout(r, 450));
+    const l3Shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync(path.join(OUT_DIR, 'verify-world-l3.png'), Buffer.from(l3Shot.data, 'base64'));
+
+    await cdp.eval(`(() => {
+      const app = window.__BLACK_WARRANT_APP__;
+      app.setLens('parchment_atlas');
+      app.mapRenderer.fitEntireWorld(false);
+    })()`);
+    await new Promise(r => setTimeout(r, 500));
+    const parchShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync(path.join(OUT_DIR, 'verify-world-parchment.png'), Buffer.from(parchShot.data, 'base64'));
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.setLens('political')`);
 
     await cdp.eval(`(() => {
       document.querySelector('[data-drawer="diplomacy"]')?.click();
