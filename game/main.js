@@ -14,6 +14,7 @@ import { ART_ASSETS, CANON_CHARACTERS, CANON_SETTLEMENTS } from './canon-data.js
 import { generateWorldScaleManifest } from './world-scale-manifest.js';
 import { GameSimulation } from './engine-core.js';
 import { WorldMapRenderer } from './map-renderer.js';
+import { WORLD_WIDTH, WORLD_HEIGHT } from './world-scale-manifest.js';
 import { TacticalBattleEngine, BATTLE_W, BATTLE_H } from './tactical-battle.js';
 import { RoleplayEngine } from './roleplay-engine.js';
 import { storyCardBridge } from './story-card-bridge.js';
@@ -189,8 +190,12 @@ class BlackWarrantApp {
     this.mapRenderer.sim = this.sim;
 
     const startNode = this.sim.graph.getNode(this.sim.state.logistics.playerParty.locationId);
-    if (startNode) {
-      this.mapRenderer.centerOn(startNode.x, startNode.y, 0.38);
+    const viewW = this.canvas?.clientWidth || window.innerWidth;
+    if (viewW <= 768) {
+      this.mapRenderer.fitEntireWorld(false);
+    } else if (startNode) {
+      this.mapRenderer.fitEntireWorld(false);
+      this.mapRenderer.centerOn(startNode.x, startNode.y, Math.max(this.mapRenderer.fitScale * 1.45, 0.24), true);
       this.mapRenderer.selectedSettlementId = startNode.id;
     }
 
@@ -301,6 +306,48 @@ class BlackWarrantApp {
       this.showFeedback('Exported Border-Gore PNG map snapshot.');
     });
 
+    // Responsive Fit-to-World, 4-Tier Zoom Pills & Survey Overlay
+    document.getElementById('btnFitWorld')?.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      this.mapRenderer.fitEntireWorld(true);
+      this.syncZoomTierButtons();
+    });
+
+    document.querySelectorAll('[data-zoom-tier]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.currentTarget.blur();
+        this.mapRenderer.setZoomTier(Number(btn.dataset.zoomTier));
+        this.syncZoomTierButtons();
+      });
+    });
+
+    document.getElementById('btnSurveyOverlay')?.addEventListener('click', (e) => {
+      this.mapRenderer.showSurveyOverlay = !this.mapRenderer.showSurveyOverlay;
+      e.currentTarget.classList.toggle('active', this.mapRenderer.showSurveyOverlay);
+      this.showFeedback(this.mapRenderer.showSurveyOverlay ? '565 km Garamov Survey overlay enabled.' : 'Survey overlay hidden.');
+    });
+
+    const minimap = document.getElementById('minimapCanvas');
+    if (minimap) {
+      let miniDragging = false;
+      const jumpMinimap = (ev) => {
+        const r = minimap.getBoundingClientRect();
+        const wx = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * WORLD_WIDTH;
+        const wy = Math.max(0, Math.min(1, (ev.clientY - r.top) / r.height)) * WORLD_HEIGHT;
+        this.mapRenderer.centerOn(wx, wy);
+      };
+      minimap.addEventListener('pointerdown', (ev) => { miniDragging = true; jumpMinimap(ev); });
+      window.addEventListener('pointermove', (ev) => { if (miniDragging) jumpMinimap(ev); });
+      window.addEventListener('pointerup', () => { miniDragging = false; });
+    }
+
+    window.addEventListener('resize', () => {
+      const rect = this.canvas?.getBoundingClientRect?.();
+      if (rect && rect.width > 0 && rect.height > 0) {
+        this.mapRenderer.updateResponsiveLimits(rect.width, rect.height);
+      }
+    });
+
     // Pause Modal actions
     document.getElementById('btnResumeGame').addEventListener('click', () => this.togglePauseModal(false));
     document.getElementById('btnRestartGame').addEventListener('click', () => this.startCampaign());
@@ -382,8 +429,45 @@ class BlackWarrantApp {
       e.preventDefault();
       const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
       this.mapRenderer.zoomAt(factor, e.clientX, e.clientY);
+      this.syncZoomTierButtons();
       this.refreshOutlinerOnly();
     }, { passive: false });
+
+    // Mobile Two-Finger Pinch-to-Zoom
+    let pinchDist = null;
+    this.canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        pinchDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+      }
+    }, { passive: true });
+    this.canvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && pinchDist) {
+        e.preventDefault();
+        const nextDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        const factor = Math.max(0.85, Math.min(1.18, nextDist / pinchDist));
+        const cx = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
+        const cy = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
+        this.mapRenderer.zoomAt(factor, cx, cy);
+        pinchDist = nextDist;
+        this.syncZoomTierButtons();
+      }
+    }, { passive: false });
+    this.canvas.addEventListener('touchend', () => { pinchDist = null; }, { passive: true });
+  }
+
+  syncZoomTierButtons() {
+    const zt = this.mapRenderer.getZoomTier();
+    document.querySelectorAll('[data-zoom-tier]').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.zoomTier) === zt.tier);
+    });
+    const lbl = document.getElementById('minimapTierLabel');
+    if (lbl) lbl.textContent = zt.name;
   }
 
   updateHoverReadout(settlement, locId) {
@@ -1034,12 +1118,14 @@ class BlackWarrantApp {
             steps++;
           }
         }
-        // Render world map unless a fullscreen modal covers it (60 FPS live/dragging, gentle ~12 FPS idle when paused)
+        // Render world map unless a fullscreen modal covers it (60 FPS live/dragging/animating, ~12 FPS idle when paused)
         if (!this.activeSettlement && !this.activeParley) {
-          const isActiveView = !this.sim.state.meta.paused || !!this.dragState || !!this.mapRenderer.activeStroke;
+          const isActiveView = !this.sim.state.meta.paused || !!this.dragState || !!this.mapRenderer.activeStroke || !!this.mapRenderer.cameraAnimating;
           if (isActiveView || !this._lastIdleRender || (now - this._lastIdleRender) >= 85) {
             this._lastIdleRender = now;
             this.mapRenderer.render(dt);
+            this.mapRenderer.renderMinimap(document.getElementById('minimapCanvas'));
+            this.syncZoomTierButtons();
           }
         }
       }

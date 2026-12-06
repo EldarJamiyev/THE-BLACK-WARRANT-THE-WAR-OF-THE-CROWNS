@@ -153,6 +153,21 @@
       <!-- ZONE 2: Bottom Bannerlord/Warband RPG Command Dock -->
       <nav id="bottomRpgDock" class="bottom-rpg-dock" aria-label="Campaign command dock"></nav>
 
+      <!-- Responsive Zoom / 4-Tier LOD Bar + Permanent Minimap HUD -->
+      <div class="map-zoom-controls" role="group" aria-label="Map zoom and tier presets">
+        <button type="button" id="btnFitWorld" class="zoom-pill" title="Fit entire 16,384 × 8,192 continent">Fit World</button>
+        <button type="button" class="zoom-pill" data-zoom-tier="1" title="Tier 1 · Continental Atlas">L1</button>
+        <button type="button" class="zoom-pill" data-zoom-tier="2" title="Tier 2 · Regional Theatre">L2</button>
+        <button type="button" class="zoom-pill" data-zoom-tier="3" title="Tier 3 · Local & Districts">L3</button>
+        <button type="button" class="zoom-pill" data-zoom-tier="4" title="Tier 4 · Tactical Operational">L4</button>
+        <button type="button" id="btnSurveyOverlay" class="zoom-pill active" title="Toggle 565 km Garamov Survey Overlay">Survey</button>
+      </div>
+
+      <div id="minimapHud" class="minimap-hud" title="Click or drag to pan continent">
+        <canvas id="minimapCanvas" width="220" height="110" aria-label="Continental minimap"></canvas>
+        <span id="minimapTierLabel" class="minimap-tier-label">L1 · Continental</span>
+      </div>
+
       <!-- Optional 3-Step Live Playable Tutorial -->
       <div id="tutorialToast" class="tutorial-toast" role="region" aria-label="Campaign tutorial"></div>
 

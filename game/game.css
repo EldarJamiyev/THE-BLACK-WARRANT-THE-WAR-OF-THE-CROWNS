@@ -1269,10 +1269,88 @@ body[data-state="paused"] #gameShell {
 .pause-stat-tile small { display: block; font-size: 10px; color: var(--ink-muted); text-transform: uppercase; }
 .pause-stat-tile strong { font-family: var(--font-mono); font-size: 15px; color: var(--gold-bright); }
 
+/* Interactive Minimap & 4-Tier Zoom Controls */
+.map-zoom-controls {
+  position: fixed;
+  bottom: 64px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  z-index: 21;
+}
+
+.zoom-pill {
+  padding: 5px 8px;
+  background: #141923;
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+.zoom-pill:hover, .zoom-pill.active {
+  background: #2b2418;
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.minimap-hud {
+  position: fixed;
+  bottom: 102px;
+  right: 12px;
+  width: 222px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  z-index: 21;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  cursor: crosshair;
+}
+
+#minimapCanvas {
+  display: block;
+  width: 220px;
+  height: 110px;
+}
+
+.minimap-tier-label {
+  display: block;
+  padding: 3px 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gold-bright);
+  background: rgba(12, 15, 22, 0.94);
+  border-top: 1px solid var(--border-hairline);
+}
+
 /* Responsive adjustments */
 @media (max-width: 960px) {
   #titleScreen { grid-template-columns: 1fr; }
   .right-outliner { display: none; }
   .dialogue-stage { grid-template-columns: 1fr; height: 92vh; overflow-y: auto; }
   .settlement-body { grid-template-columns: 1fr; }
+  .minimap-hud {
+    top: 56px;
+    bottom: auto;
+    right: 8px;
+    width: 142px;
+  }
+  #minimapCanvas {
+    width: 140px;
+    height: 70px;
+  }
+  .map-zoom-controls {
+    bottom: 62px;
+    right: 8px;
+    max-width: calc(100vw - 68px);
+    overflow-x: auto;
+  }
 }

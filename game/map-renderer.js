@@ -61,6 +61,23 @@ const EMPIRE_LABEL_POLES = {
   hollow_crown:   { dx: -380, dy: -360, arc: -0.04 }
 };
 
+export function computeResponsiveZoomLimits(canvasWidth, canvasHeight) {
+  const w = Math.max(320, Number(canvasWidth) || 1280);
+  const h = Math.max(240, Number(canvasHeight) || 720);
+  const fitZoom = Math.min(w / WORLD_WIDTH, h / WORLD_HEIGHT) * 0.94;
+  return {
+    fitZoom,
+    minZoom: fitZoom * 0.90,
+    initialZoom: fitZoom * 1.05,
+    maxZoom: 4.50,
+    tiers: {
+      continentalMax: Math.max(0.28, fitZoom * 2.2),
+      regionalMax: 0.95,
+      localMax: 2.40
+    }
+  };
+}
+
 export class WorldMapRenderer {
   constructor(canvas, worldManifest, sim) {
     this.canvas = canvas;
@@ -68,13 +85,25 @@ export class WorldMapRenderer {
     this.world = worldManifest;
     this.sim = sim;
 
-    this.camX = 6250;
-    this.camY = 3600;
-    this.scale = 0.24;
-    this.minScale = 0.10;
-    this.maxScale = 4.2;
+    const initW = canvas?.clientWidth || (typeof window !== 'undefined' ? window.innerWidth : 1280);
+    const initH = canvas?.clientHeight || (typeof window !== 'undefined' ? window.innerHeight : 720);
+    const limits = computeResponsiveZoomLimits(initW, initH);
+
+    this.camX = WORLD_WIDTH * 0.5;
+    this.camY = WORLD_HEIGHT * 0.5;
+    this.scale = limits.initialZoom;
+    this.fitScale = limits.fitZoom;
+    this.minScale = limits.minZoom;
+    this.maxScale = limits.maxZoom;
+    this.tierLimits = limits.tiers;
+
+    this.targetCamX = this.camX;
+    this.targetCamY = this.camY;
+    this.targetScale = this.scale;
+    this.cameraAnimating = false;
 
     this.lens = 'political';
+    this.showSurveyOverlay = true;
     this.hoveredLocId = -1;
     this.hoveredSettlementId = null;
     this.selectedSettlementId = 'blackthorne_keep';
@@ -117,41 +146,97 @@ export class WorldMapRenderer {
     };
   }
 
+  updateResponsiveLimits(viewW, viewH) {
+    const limits = computeResponsiveZoomLimits(viewW, viewH);
+    this.fitScale = limits.fitZoom;
+    this.minScale = limits.minZoom;
+    this.maxScale = limits.maxZoom;
+    this.tierLimits = limits.tiers;
+    if (this.scale < this.minScale) this.scale = this.minScale;
+    if (this.targetScale < this.minScale) this.targetScale = this.minScale;
+    return limits;
+  }
+
   getZoomTier() {
-    if (this.scale < 0.34) return { tier: 1, name: 'Tier 1 · Continental Atlas' };
-    if (this.scale < 0.95) return { tier: 2, name: 'Tier 2 · Regional Theatre' };
-    if (this.scale < 2.10) return { tier: 3, name: 'Tier 3 · Domain & 24k Frontier' };
-    return { tier: 4, name: 'Tier 4 · Local Operational' };
+    const cMax = this.tierLimits?.continentalMax ?? 0.28;
+    const rMax = this.tierLimits?.regionalMax ?? 0.95;
+    const lMax = this.tierLimits?.localMax ?? 2.40;
+    if (this.scale <= cMax) return { tier: 1, name: 'L1 · Continental Atlas' };
+    if (this.scale <= rMax) return { tier: 2, name: 'L2 · Regional Theatre' };
+    if (this.scale <= lMax) return { tier: 3, name: 'L3 · Local & Districts' };
+    return { tier: 4, name: 'L4 · Tactical Operational' };
   }
 
-  setZoomTier(tierNumber) {
-    const scales = { 1: 0.22, 2: 0.55, 3: 1.35, 4: 2.55 };
-    this.scale = scales[tierNumber] || 0.38;
-    this.clampCamera();
-    return this.getZoomTier();
-  }
-
-  centerOn(worldX, worldY, targetScale = null) {
-    this.camX = Math.max(400, Math.min(WORLD_WIDTH - 400, worldX));
-    this.camY = Math.max(400, Math.min(WORLD_HEIGHT - 400, worldY));
+  animateTo(worldX, worldY, targetScale = null) {
+    this.targetCamX = Math.max(0, Math.min(WORLD_WIDTH, worldX));
+    this.targetCamY = Math.max(0, Math.min(WORLD_HEIGHT, worldY));
     if (targetScale != null) {
-      this.scale = Math.max(this.minScale, Math.min(this.maxScale, targetScale));
+      this.targetScale = Math.max(this.minScale, Math.min(this.maxScale, targetScale));
+    }
+    this.cameraAnimating = true;
+  }
+
+  fitEntireWorld(animate = true) {
+    const rect = this.canvas?.getBoundingClientRect?.();
+    if (rect && rect.width > 0 && rect.height > 0) {
+      this.updateResponsiveLimits(rect.width, rect.height);
+    }
+    if (animate) {
+      this.animateTo(WORLD_WIDTH * 0.5, WORLD_HEIGHT * 0.5, this.fitScale);
+    } else {
+      this.centerOn(WORLD_WIDTH * 0.5, WORLD_HEIGHT * 0.5, this.fitScale);
     }
   }
 
+  setZoomTier(tierNumber) {
+    const scales = {
+      1: this.fitScale || 0.14,
+      2: 0.52,
+      3: 1.45,
+      4: 2.75
+    };
+    const next = Math.max(this.minScale, Math.min(this.maxScale, scales[tierNumber] || this.fitScale));
+    this.animateTo(this.camX, this.camY, next);
+    return this.getZoomTier();
+  }
+
+  centerOn(worldX, worldY, targetScale = null, animate = false) {
+    if (animate) {
+      this.animateTo(worldX, worldY, targetScale);
+      return;
+    }
+    this.camX = Math.max(0, Math.min(WORLD_WIDTH, worldX));
+    this.camY = Math.max(0, Math.min(WORLD_HEIGHT, worldY));
+    if (targetScale != null) {
+      this.scale = Math.max(this.minScale, Math.min(this.maxScale, targetScale));
+    }
+    this.targetCamX = this.camX;
+    this.targetCamY = this.camY;
+    this.targetScale = this.scale;
+    this.cameraAnimating = false;
+  }
+
   zoomAt(factor, clientX, clientY) {
+    this.cameraAnimating = false;
     const before = this.screenToWorld(clientX, clientY);
     this.scale = Math.max(this.minScale, Math.min(this.maxScale, this.scale * factor));
     const after = this.screenToWorld(clientX, clientY);
     this.camX += before.x - after.x;
     this.camY += before.y - after.y;
     this.clampCamera();
+    this.targetCamX = this.camX;
+    this.targetCamY = this.camY;
+    this.targetScale = this.scale;
   }
 
   panBy(dxScreen, dyScreen) {
+    this.cameraAnimating = false;
     this.camX -= dxScreen / this.scale;
     this.camY -= dyScreen / this.scale;
     this.clampCamera();
+    this.targetCamX = this.camX;
+    this.targetCamY = this.camY;
+    this.targetScale = this.scale;
   }
 
   clampCamera() {
@@ -281,6 +366,25 @@ export class WorldMapRenderer {
     const rect = this.canvas.getBoundingClientRect();
     const viewW = Math.max(1, Math.floor(rect.width));
     const viewH = Math.max(1, Math.floor(rect.height));
+    this.updateResponsiveLimits(viewW, viewH);
+
+    if (this.cameraAnimating) {
+      const blend = 1 - Math.exp(-10 * Math.max(0.008, dt));
+      this.camX += (this.targetCamX - this.camX) * blend;
+      this.camY += (this.targetCamY - this.camY) * blend;
+      this.scale += (this.targetScale - this.scale) * blend;
+      if (
+        Math.abs(this.targetCamX - this.camX) < 1.5 &&
+        Math.abs(this.targetCamY - this.camY) < 1.5 &&
+        Math.abs(this.targetScale - this.scale) < 0.002
+      ) {
+        this.camX = this.targetCamX;
+        this.camY = this.targetCamY;
+        this.scale = this.targetScale;
+        this.cameraAnimating = false;
+      }
+      this.clampCamera();
+    }
 
     if (this.canvas.width !== Math.floor(viewW * dpr) || this.canvas.height !== Math.floor(viewH * dpr)) {
       this.canvas.width = Math.floor(viewW * dpr);
@@ -415,53 +519,55 @@ export class WorldMapRenderer {
     }
 
     // 6. Surveyed 565.0 km Garamov Domain Cadastral Frontier (121 Principal Pillars + 14 Gateways + 31 Watch Stations)
-    const { vertices, watchStations } = this.world.garamovSurvey;
-    this.tracePoly(ctx, vertices);
-    ctx.fillStyle = 'rgba(212, 179, 110, 0.12)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(154, 48, 54, 0.62)';
-    ctx.lineWidth = Math.max(10, 6 / this.scale);
-    ctx.stroke();
-    ctx.strokeStyle = '#f0d48d';
-    ctx.lineWidth = Math.max(4.5, 2.8 / this.scale);
-    ctx.setLineDash([24, 12]);
-    ctx.stroke();
-    ctx.setLineDash([]);
+    if (this.showSurveyOverlay || this.lens === 'frontier_writs') {
+      const { vertices, watchStations } = this.world.garamovSurvey;
+      this.tracePoly(ctx, vertices);
+      ctx.fillStyle = 'rgba(212, 179, 110, 0.12)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(154, 48, 54, 0.62)';
+      ctx.lineWidth = Math.max(10, 6 / this.scale);
+      ctx.stroke();
+      ctx.strokeStyle = '#f0d48d';
+      ctx.lineWidth = Math.max(4.5, 2.8 / this.scale);
+      ctx.setLineDash([24, 12]);
+      ctx.stroke();
+      ctx.setLineDash([]);
 
-    if (tier >= 2) {
-      const pillarSprite = this.terrainBaker.getSprite('boundaryPillar');
-      ctx.fillStyle = '#f6e3ae';
-      const stepPillar = tier >= 3 ? 1 : 3;
-      for (let pi = 0; pi < vertices.length; pi += stepPillar) {
-        const vp = vertices[pi];
-        if (pillarSprite && tier >= 3) {
-          const ps = 14 / this.scale;
-          ctx.drawImage(pillarSprite, vp.x - ps * 0.5, vp.y - ps * 0.8, ps, ps * 1.2);
-        } else {
-          ctx.beginPath();
-          ctx.arc(vp.x, vp.y, Math.max(4, 2.4 / this.scale), 0, Math.PI * 2);
-          ctx.fill();
+      if (tier >= 2) {
+        const pillarSprite = this.terrainBaker.getSprite('boundaryPillar');
+        ctx.fillStyle = '#f6e3ae';
+        const stepPillar = tier >= 3 ? 1 : 3;
+        for (let pi = 0; pi < vertices.length; pi += stepPillar) {
+          const vp = vertices[pi];
+          if (pillarSprite && tier >= 3) {
+            const ps = 14 / this.scale;
+            ctx.drawImage(pillarSprite, vp.x - ps * 0.5, vp.y - ps * 0.8, ps, ps * 1.2);
+          } else {
+            ctx.beginPath();
+            ctx.arc(vp.x, vp.y, Math.max(4, 2.4 / this.scale), 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
       }
-    }
 
-    if (tier >= 3 || this.lens === 'frontier_writs') {
-      const towerSprite = this.terrainBaker.getSprite('watchtower');
-      for (const ws of watchStations) {
-        if (tier >= 4 || this.lens === 'frontier_writs') {
-          ctx.fillStyle = ws.kind === 'signal_tower' ? 'rgba(240, 212, 141, 0.10)' : 'rgba(156, 192, 214, 0.08)';
-          ctx.beginPath();
-          ctx.arc(ws.x, ws.y, ws.sightRadius, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        if (towerSprite) {
-          const ts = 18 / this.scale;
-          ctx.drawImage(towerSprite, ws.x - ts * 0.5, ws.y - ts * 0.75, ts, ts * 1.15);
-        } else {
-          ctx.fillStyle = ws.kind === 'signal_tower' ? '#f5dc96' : '#9cc0d6';
-          ctx.beginPath();
-          ctx.arc(ws.x, ws.y, Math.max(8, 4.5 / this.scale), 0, Math.PI * 2);
-          ctx.fill();
+      if (tier >= 3 || this.lens === 'frontier_writs') {
+        const towerSprite = this.terrainBaker.getSprite('watchtower');
+        for (const ws of watchStations) {
+          if (tier >= 4 || this.lens === 'frontier_writs') {
+            ctx.fillStyle = ws.kind === 'signal_tower' ? 'rgba(240, 212, 141, 0.10)' : 'rgba(156, 192, 214, 0.08)';
+            ctx.beginPath();
+            ctx.arc(ws.x, ws.y, ws.sightRadius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (towerSprite) {
+            const ts = 18 / this.scale;
+            ctx.drawImage(towerSprite, ws.x - ts * 0.5, ws.y - ts * 0.75, ts, ts * 1.15);
+          } else {
+            ctx.fillStyle = ws.kind === 'signal_tower' ? '#f5dc96' : '#9cc0d6';
+            ctx.beginPath();
+            ctx.arc(ws.x, ws.y, Math.max(8, 4.5 / this.scale), 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
       }
     }
@@ -555,6 +661,11 @@ export class WorldMapRenderer {
       const isHovered = s.id === this.hoveredSettlementId;
       const r = (s.tier === 'capital' ? 12 : s.tier === 'city' ? 9.5 : 7.5) / this.scale;
       const pol = POLITIES.find(p => p.id === s.polityId) || POLITIES[0];
+
+      // Tier 3+ Architectural Settlement Compound Plates (Curtain wall, districts, NPC pins)
+      if (tier >= 3 && (s.tier === 'capital' || s.tier === 'city' || s.isDomainInterior || s.isCrossing)) {
+        this.drawSettlementDistrictPlate(ctx, s, pol);
+      }
 
       if (isSelected || isHovered) {
         ctx.strokeStyle = '#f7e1a0';
@@ -814,5 +925,107 @@ export class WorldMapRenderer {
     ctx.restore();
     const tEnd = typeof performance !== 'undefined' ? performance.now() : Date.now();
     this.lastFrameRenderMs = Math.round((tEnd - tStart) * 100) / 100;
+  }
+
+  /**
+   * Level-3 Architectural District Plate: draws hand-inked 2D overhead curtain walls,
+   * Keep/Ward/Outer Hall districts, and live NPC presence pins when zoomed in (Tier 3+).
+   */
+  drawSettlementDistrictPlate(ctx, s, pol) {
+    const pad = s.tier === 'capital' ? 54 : 38;
+    ctx.save();
+    ctx.translate(s.x, s.y);
+    ctx.fillStyle = 'rgba(20, 24, 34, 0.72)';
+    ctx.strokeStyle = pol?.border || '#d4b36e';
+    ctx.lineWidth = Math.max(1.8, 1.5 / this.scale);
+    ctx.beginPath();
+    ctx.roundRect(-pad, -pad * 0.75, pad * 2, pad * 1.5, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    // Inner stone curtain wall & market/granary blocks
+    ctx.strokeStyle = 'rgba(235, 223, 194, 0.45)';
+    ctx.lineWidth = Math.max(1.0, 0.9 / this.scale);
+    ctx.strokeRect(-pad * 0.72, -pad * 0.52, pad * 1.44, pad * 1.04);
+    ctx.fillStyle = 'rgba(212, 179, 110, 0.25)';
+    ctx.fillRect(-pad * 0.56, -pad * 0.36, pad * 0.42, pad * 0.34);
+    ctx.fillRect(pad * 0.14, -pad * 0.36, pad * 0.42, pad * 0.34);
+    ctx.fillRect(-pad * 0.56, pad * 0.08, pad * 1.12, pad * 0.28);
+
+    // NPC Presence Pips inside the settlement
+    const npcs = Array.isArray(s.presentCharacters) ? s.presentCharacters : [];
+    if (npcs.length > 0) {
+      const pipR = Math.max(3.5, 4 / this.scale);
+      const maxPips = Math.min(5, npcs.length);
+      for (let i = 0; i < maxPips; i++) {
+        const px = -((maxPips - 1) * pipR * 1.3) + i * pipR * 2.6;
+        const py = pad * 0.56;
+        ctx.fillStyle = '#f5d98e';
+        ctx.strokeStyle = '#0d1016';
+        ctx.lineWidth = 1 / this.scale;
+        ctx.beginPath();
+        ctx.arc(px, py, pipR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  /**
+   * Render persistent interactive 220x110 corner Minimap HUD showing continent,
+   * settlements, player company, and live camera viewport rectangle.
+   */
+  renderMinimap(minimapCanvas) {
+    if (!minimapCanvas) return;
+    const w = minimapCanvas.width;
+    const h = minimapCanvas.height;
+    const mctx = minimapCanvas.getContext('2d');
+    if (!mctx) return;
+
+    mctx.fillStyle = '#0b1622';
+    mctx.fillRect(0, 0, w, h);
+
+    const overview = this.terrainBaker.getOverviewSurface(this.lens, this.sim);
+    if (overview) {
+      mctx.drawImage(overview, 0, 0, w, h);
+    }
+
+    const sx = w / WORLD_WIDTH;
+    const sy = h / WORLD_HEIGHT;
+
+    for (const s of CANON_SETTLEMENTS) {
+      mctx.fillStyle = s.isDomainInterior ? '#f4d58d' : (s.tier === 'capital' ? '#e8dfd0' : 'rgba(220,210,190,0.55)');
+      const r = s.tier === 'capital' ? 2.2 : 1.3;
+      mctx.beginPath();
+      mctx.arc(s.x * sx, s.y * sy, r, 0, Math.PI * 2);
+      mctx.fill();
+    }
+
+    const pp = this.sim?.state?.logistics?.playerParty;
+    if (pp) {
+      mctx.fillStyle = '#f5dc92';
+      mctx.strokeStyle = '#0c0f15';
+      mctx.lineWidth = 1;
+      mctx.beginPath();
+      mctx.arc(pp.x * sx, pp.y * sy, 3.2, 0, Math.PI * 2);
+      mctx.fill();
+      mctx.stroke();
+    }
+
+    // Live Camera Viewport Box
+    const rect = this.canvas?.getBoundingClientRect?.();
+    const viewW = Math.max(1, rect?.width || 1280);
+    const viewH = Math.max(1, rect?.height || 720);
+    const halfWorldW = (viewW * 0.5) / this.scale;
+    const halfWorldH = (viewH * 0.5) / this.scale;
+    const vx = Math.max(0, (this.camX - halfWorldW) * sx);
+    const vy = Math.max(0, (this.camY - halfWorldH) * sy);
+    const vw = Math.min(w - vx, halfWorldW * 2 * sx);
+    const vh = Math.min(h - vy, halfWorldH * 2 * sy);
+
+    mctx.strokeStyle = '#f2d382';
+    mctx.lineWidth = 1.5;
+    mctx.strokeRect(vx, vy, Math.max(4, vw), Math.max(4, vh));
   }
 }

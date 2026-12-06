@@ -74,6 +74,7 @@ import {
   getGeminiBridgeStatus,
   generateCognitiveResponse
 } from '../game/gemini-bridge.js';
+import { computeResponsiveZoomLimits } from '../game/map-renderer.js';
 import { ALL_18_CANON_JPG_CODEX } from '../game/ui-hud.js';
 
 test('1. Organized Artwork Manifest & All 52 Local JPG Files Exist and Are Used in UI Codex', () => {
@@ -518,6 +519,17 @@ test('15. Stage B: Studio-Grade 2D Cartography (38-Island Skeld Archipelago, Ana
   const linearMidY = (aNode.y + bNode.y) * 0.5;
   const offsetDist = Math.hypot(midPt.x - linearMidX, midPt.y - linearMidY);
   assert.ok(offsetDist > 0.5, 'Road/river edge must follow a natural cubic Bezier curve rather than a ruler-straight line');
+});
+
+test('18. Responsive Fit-to-World Viewport Math & 4-Tier LOD (411×823 Mobile & 1920×1080 Desktop)', () => {
+  const mobile = computeResponsiveZoomLimits(411, 823);
+  assert.ok(mobile.fitZoom < 0.03 && mobile.minZoom < mobile.fitZoom, 'Mobile 411px must allow full continent fit (< 0.03 zoom)');
+  assert.ok(WORLD_WIDTH * mobile.fitZoom <= 411, '100% continent width must fit inside 411px mobile viewport');
+
+  const desktop = computeResponsiveZoomLimits(1920, 1080);
+  assert.ok(desktop.fitZoom > 0.10 && desktop.fitZoom < 0.13, 'Desktop 1920x1080 fitZoom must match ~0.11');
+  assert.ok(WORLD_WIDTH * desktop.fitZoom <= 1920 && WORLD_HEIGHT * desktop.fitZoom <= 1080, '100% continent fits 1920x1080 desktop');
+  assert.ok(desktop.tiers.continentalMax < desktop.tiers.regionalMax && desktop.tiers.regionalMax < desktop.tiers.localMax);
 });
 
 test('19. Unified 13-Polity Registry, 558-Card Reconciliation & Bidirectional ID Alias Bridge', () => {
