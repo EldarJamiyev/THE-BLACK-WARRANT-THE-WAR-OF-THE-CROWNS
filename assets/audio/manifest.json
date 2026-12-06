@@ -1,120 +1,121 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
+  "ffmpegNormalized": true,
   "voices": {
     "eldar-greeting": {
       "id": "eldar-greeting",
       "path": "assets/audio/voices/eldar-greeting.mp3",
       "line": "The Black Warrant stands. No crown crosses our frontier without a signed writ.",
-      "source": "elevenlabs_tts_baked"
+      "source": "cached_baked_audio"
     },
     "aliya-greeting": {
       "id": "aliya-greeting",
       "path": "assets/audio/voices/aliya-greeting.mp3",
       "line": "The winter granaries and the Great Seal are accounted for, Eldar.",
-      "source": "elevenlabs_tts_baked"
+      "source": "cached_baked_audio"
     },
     "rovan-greeting": {
       "id": "rovan-greeting",
       "path": "assets/audio/voices/rovan-greeting.mp3",
       "line": "Rimegard watches the northern passes, Cousin. Winter tests every compact.",
-      "source": "elevenlabs_tts_baked"
+      "source": "cached_baked_audio"
     },
     "isolde-greeting": {
       "id": "isolde-greeting",
       "path": "assets/audio/voices/isolde-greeting.mp3",
       "line": "Valedorn holds the High Throne. Let the Seven Electors weigh the realm.",
-      "source": "acoustic_formant_fallback"
+      "source": "cached_baked_audio"
     },
     "darius-greeting": {
       "id": "darius-greeting",
       "path": "assets/audio/voices/darius-greeting.mp3",
       "line": "From Aurevannis, the Ashen legions measure empires by steel and road.",
-      "source": "elevenlabs_tts_baked"
+      "source": "cached_baked_audio"
     },
     "cedric-greeting": {
       "id": "cedric-greeting",
       "path": "assets/audio/voices/cedric-greeting.mp3",
       "line": "Two hundred central cadre stand ready at the Bastion, Grand Duke.",
-      "source": "acoustic_formant_fallback"
+      "source": "cached_baked_audio"
     },
     "courier-frostgate": {
       "id": "courier-frostgate",
       "path": "assets/audio/voices/courier-frostgate.mp3",
       "line": "My Lord! A sworn rider has reached the Frostgate Outer Hall!",
-      "source": "acoustic_formant_fallback"
+      "source": "cached_baked_audio"
     },
     "order-shieldwall": {
       "id": "order-shieldwall",
       "path": "assets/audio/voices/order-shieldwall.mp3",
       "line": "Lock shields! Hold the line!",
-      "source": "elevenlabs_tts_baked"
+      "source": "cached_baked_audio"
     },
     "order-volley": {
       "id": "order-volley",
       "path": "assets/audio/voices/order-volley.mp3",
       "line": "Frostbows—draw and loose!",
-      "source": "elevenlabs_tts_baked"
+      "source": "cached_baked_audio"
     },
     "order-charge": {
       "id": "order-charge",
       "path": "assets/audio/voices/order-charge.mp3",
       "line": "Sound the horn! Black Banner—advance!",
-      "source": "elevenlabs_tts_baked"
+      "source": "cached_baked_audio"
     },
     "order-retreat": {
       "id": "order-retreat",
       "path": "assets/audio/voices/order-retreat.mp3",
       "line": "Reform ranks! Fall back in good order!",
-      "source": "elevenlabs_tts_baked"
+      "source": "cached_baked_audio"
     }
   },
   "ambience": {
     "mountain-blizzard": {
       "id": "mountain-blizzard",
       "path": "assets/audio/ambience/mountain-blizzard.mp3",
-      "source": "acoustic_ambience_fallback"
+      "source": "cached_baked_audio"
     },
     "blackfen-marsh": {
       "id": "blackfen-marsh",
       "path": "assets/audio/ambience/blackfen-marsh.mp3",
-      "source": "acoustic_ambience_fallback"
+      "source": "cached_baked_audio"
     },
     "great-hall-hearth": {
       "id": "great-hall-hearth",
       "path": "assets/audio/ambience/great-hall-hearth.mp3",
-      "source": "freesound_cc_baked"
+      "source": "cached_baked_audio"
     }
   },
   "sfx": {
     "wax-seal": {
       "id": "wax-seal",
       "path": "assets/audio/sfx/wax-seal.mp3",
-      "source": "acoustic_foley_fallback"
+      "source": "cached_baked_audio"
     },
     "parchment-unfold": {
       "id": "parchment-unfold",
       "path": "assets/audio/sfx/parchment-unfold.mp3",
-      "source": "acoustic_foley_fallback"
+      "source": "cached_baked_audio"
     },
     "war-horn": {
       "id": "war-horn",
       "path": "assets/audio/sfx/war-horn.mp3",
-      "source": "acoustic_foley_fallback"
+      "source": "cached_baked_audio"
     },
     "marching-hooves": {
       "id": "marching-hooves",
       "path": "assets/audio/sfx/marching-hooves.mp3",
-      "source": "acoustic_foley_fallback"
+      "source": "cached_baked_audio"
     },
     "crossbow-volley": {
       "id": "crossbow-volley",
       "path": "assets/audio/sfx/crossbow-volley.mp3",
-      "source": "freesound_cc_baked"
+      "source": "cached_baked_audio"
     },
     "shieldwall-clash": {
       "id": "shieldwall-clash",
       "path": "assets/audio/sfx/shieldwall-clash.mp3",
-      "source": "freesound_cc_baked"
+      "source": "cached_baked_audio"
     }
   }
 }

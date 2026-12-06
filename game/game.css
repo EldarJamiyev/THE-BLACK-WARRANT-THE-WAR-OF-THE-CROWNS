@@ -1394,20 +1394,32 @@ body[data-state="paused"] #gameShell {
   .right-outliner { display: none; }
   .dialogue-stage { grid-template-columns: 1fr; height: 92vh; overflow-y: auto; }
   .settlement-body { grid-template-columns: 1fr; }
+  .hud-topbar { padding: 0 8px; gap: 8px; }
+  .topbar-crest span { display: none; }
+  .stat-strip { gap: 10px; scrollbar-width: none; }
+  .left-statecraft-rail { top: 54px; left: 6px; }
+  .rail-btn { min-width: 44px; min-height: 36px; }
+  .cmd-btn, .speed-btn, .util-btn, .dock-btn { min-height: 40px; }
+  .statecraft-drawer {
+    top: 54px;
+    left: 56px;
+    width: calc(100vw - 64px);
+    max-height: calc(100vh - 122px);
+  }
   .minimap-hud {
     top: 56px;
     bottom: auto;
     right: 8px;
-    width: 142px;
+    width: 128px;
   }
   #minimapCanvas {
-    width: 140px;
-    height: 70px;
+    width: 126px;
+    height: 63px;
   }
   .map-zoom-controls {
-    bottom: 62px;
+    bottom: 66px;
     right: 8px;
-    max-width: calc(100vw - 68px);
+    max-width: calc(100vw - 72px);
     overflow-x: auto;
   }
 }

@@ -1,11 +1,16 @@
 /**
- * Stage A (v3.0): Multi-Channel Medieval Soundscape, Voice Acting & Foley Mixer
+ * Stage A (v3.1) & Sprint 8: 5-Bus WebAudio Mixer, Voice Acting & Foley Engine
  *
  * Plays pre-baked static offline audio from assets/audio/{voices,sfx,ambience}/*.mp3
- * across four independent mixing channels (Master, Ambience, SFX, Voice) with
- * crossfading seasonal/scene ambience and instantaneous Web Audio API synth fallback.
+ * across five gain-routed buses (Master, Music, Ambience, Voice, SFX) with
+ * automatic -8 dB music/ambience ducking under dialogue, dB gain curves,
+ * pitch/gain randomization on repeated foley, and WebAudio procedural fallback.
  * Strictly zero runtime API calls — 100% static GitHub Pages compatible.
  */
+
+export function dbToGain(db) {
+  return Math.pow(10, Number(db || 0) / 20);
+}
 
 export const AUDIO_PACK = Object.freeze({
   voices: {
@@ -48,9 +53,13 @@ const CHARACTER_VOICE_MAP = {
 export class MultiChannelAudioEngine {
   constructor() {
     this.ctx = null;
+    this.buses = null;
     this.muted = false;
+    this.isDucked = false;
+    this.duckTimer = null;
     this.volumes = {
       master: 0.85,
+      music: 0.42,
       ambience: 0.45,
       sfx: 0.8,
       voice: 0.95
@@ -73,11 +82,55 @@ export class MultiChannelAudioEngine {
     if (this.muted || !this.hasUserActivation()) return null;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return null;
-    if (!this.ctx) this.ctx = new AudioCtx();
+    if (!this.ctx) {
+      this.ctx = new AudioCtx();
+      const master = this.ctx.createGain();
+      const music = this.ctx.createGain();
+      const ambience = this.ctx.createGain();
+      const voice = this.ctx.createGain();
+      const sfx = this.ctx.createGain();
+      music.connect(master);
+      ambience.connect(master);
+      voice.connect(master);
+      sfx.connect(master);
+      master.connect(this.ctx.destination);
+      this.buses = { master, music, ambience, voice, sfx };
+      this.syncBusGains();
+    }
     if (this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
     }
     return this.ctx;
+  }
+
+  syncBusGains() {
+    const duckMult = this.isDucked ? dbToGain(-8) : 1.0;
+    if (this.activeAmbienceEl) {
+      this.activeAmbienceEl.volume = Math.max(0, Math.min(1, this.volumes.master * this.volumes.ambience * duckMult));
+    }
+    if (!this.ctx || !this.buses) return;
+    const now = this.ctx.currentTime;
+    const rampTime = this.isDucked ? 0.14 : 0.35;
+    this.buses.master.gain.setTargetAtTime(this.muted ? 0 : this.volumes.master, now, 0.04);
+    this.buses.music.gain.setTargetAtTime(this.volumes.music * duckMult, now, rampTime);
+    this.buses.ambience.gain.setTargetAtTime(this.volumes.ambience * duckMult, now, rampTime);
+    this.buses.voice.gain.setTargetAtTime(this.volumes.voice, now, 0.04);
+    this.buses.sfx.gain.setTargetAtTime(this.volumes.sfx, now, 0.04);
+  }
+
+  duckUnderVoice(active, autoReleaseMs = 4500) {
+    if (this.duckTimer) {
+      clearTimeout(this.duckTimer);
+      this.duckTimer = null;
+    }
+    this.isDucked = Boolean(active);
+    this.syncBusGains();
+    if (this.isDucked && autoReleaseMs > 0) {
+      this.duckTimer = setTimeout(() => {
+        this.isDucked = false;
+        this.syncBusGains();
+      }, autoReleaseMs);
+    }
   }
 
   toggleMute() {
@@ -85,15 +138,14 @@ export class MultiChannelAudioEngine {
     if (this.activeAmbienceEl) {
       this.activeAmbienceEl.muted = this.muted;
     }
+    this.syncBusGains();
     return this.muted;
   }
 
   setVolume(channel, value) {
     if (channel in this.volumes) {
       this.volumes[channel] = Math.max(0, Math.min(1, Number(value) || 0));
-      if (this.activeAmbienceEl) {
-        this.activeAmbienceEl.volume = this.volumes.master * this.volumes.ambience;
-      }
+      this.syncBusGains();
     }
     return { ...this.volumes };
   }
@@ -105,7 +157,7 @@ export class MultiChannelAudioEngine {
   /**
    * Play a pre-baked static audio file with graceful fallback to procedural synth.
    */
-  playBakedFile(url, channel = 'sfx', fallbackFn = null) {
+  playBakedFile(url, channel = 'sfx', fallbackFn = null, varyPitch = false) {
     if (this.muted || !this.hasUserActivation() || typeof Audio === 'undefined') {
       return false;
     }
@@ -117,21 +169,30 @@ export class MultiChannelAudioEngine {
         this.clipCache.set(url, baseEl);
       }
       const el = baseEl.cloneNode();
-      el.volume = Math.max(0, Math.min(1, this.volumes.master * (this.volumes[channel] ?? 0.8)));
+      const gainJitter = varyPitch ? (0.92 + Math.random() * 0.16) : 1.0;
+      el.volume = Math.max(0, Math.min(1, this.volumes.master * (this.volumes[channel] ?? 0.8) * gainJitter));
+      if (varyPitch && 'playbackRate' in el) {
+        el.playbackRate = 0.96 + Math.random() * 0.08;
+      }
       if (channel === 'voice') {
         if (this.activeVoiceEl) {
           try { this.activeVoiceEl.pause(); } catch {}
         }
         this.activeVoiceEl = el;
+        this.duckUnderVoice(true, 4800);
+        el.addEventListener('ended', () => this.duckUnderVoice(false, 0), { once: true });
+        el.addEventListener('error', () => this.duckUnderVoice(false, 0), { once: true });
       }
       const p = el.play();
       if (p && typeof p.catch === 'function') {
         p.catch(() => {
+          if (channel === 'voice') this.duckUnderVoice(false, 0);
           if (typeof fallbackFn === 'function') fallbackFn();
         });
       }
       return true;
     } catch {
+      if (channel === 'voice') this.duckUnderVoice(false, 0);
       if (typeof fallbackFn === 'function') fallbackFn();
       return false;
     }
@@ -268,28 +329,28 @@ export class MultiChannelAudioEngine {
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      const vol = 0.05 * this.volumes.master * this.volumes.sfx;
+      const vol = 0.05 * (0.9 + Math.random() * 0.2) * this.volumes.master * this.volumes.sfx;
       osc.type = 'square';
       osc.frequency.setValueAtTime(1180 + Math.random() * 280, now);
       osc.frequency.exponentialRampToValueAtTime(340, now + 0.09);
       gain.gain.setValueAtTime(Math.max(0.001, vol), now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(this.buses?.sfx || ctx.destination);
       osc.start(now);
       osc.stop(now + 0.11);
     };
-    if (!this.playBakedFile(AUDIO_PACK.sfx['shieldwall-clash'], 'sfx', synthFallback)) {
+    if (!this.playBakedFile(AUDIO_PACK.sfx['shieldwall-clash'], 'sfx', synthFallback, true)) {
       synthFallback();
     }
   }
 
   playCrossbowVolley() {
-    this.playBakedFile(AUDIO_PACK.sfx['crossbow-volley'], 'sfx', () => this.playSteelClash());
+    this.playBakedFile(AUDIO_PACK.sfx['crossbow-volley'], 'sfx', () => this.playSteelClash(), true);
   }
 
   playMarchingHooves() {
-    this.playBakedFile(AUDIO_PACK.sfx['marching-hooves'], 'sfx', () => this.playClick());
+    this.playBakedFile(AUDIO_PACK.sfx['marching-hooves'], 'sfx', () => this.playClick(), true);
   }
 }
 

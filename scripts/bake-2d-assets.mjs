@@ -159,6 +159,44 @@ function bakeProceduralTexture(spec) {
   return encodeRGBAtoPNG(size, size, rgba);
 }
 
+async function tryFalTexture(falKey, prompt) {
+  if (!falKey) return null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const resp = await fetch('https://fal.run/fal-ai/flux/schnell', {
+      method: 'POST',
+      headers: {
+        Authorization: `Key ${falKey}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        prompt,
+        image_size: { width: 256, height: 256 },
+        num_inference_steps: 4,
+        num_images: 1
+      }),
+      signal: controller.signal
+    });
+    if (resp.ok) {
+      const data = await resp.json();
+      const imgUrl = data?.images?.[0]?.url;
+      if (imgUrl) {
+        const imgResp = await fetch(imgUrl, { signal: controller.signal });
+        if (imgResp.ok) {
+          const ab = await imgResp.arrayBuffer();
+          if (ab.byteLength > 512) return Buffer.from(ab);
+        }
+      }
+    }
+  } catch {
+    // Graceful failover to next provider or procedural baker
+  } finally {
+    clearTimeout(timer);
+  }
+  return null;
+}
+
 async function tryHuggingFaceTexture(hfToken, prompt) {
   if (!hfToken) return null;
   const controller = new AbortController();
@@ -399,22 +437,31 @@ const SPRITE_SVGS = {
 
 async function main() {
   const env = loadLocalEnv();
+  const force = process.argv.includes('--force');
+  const falKey = env.FAL_KEY || process.env.FAL_KEY || null;
   const hfToken = env.HF_TOKEN || process.env.HF_TOKEN || null;
 
   fs.mkdirSync('assets/textures', { recursive: true });
   fs.mkdirSync('assets/sprites', { recursive: true });
 
-  const textureManifest = { version: '3.0.0', textures: {} };
+  const textureManifest = { version: '3.1.0', textures: {} };
   for (const spec of TEXTURE_SPECS) {
-    let buf = await tryHuggingFaceTexture(hfToken, spec.prompt);
-    const source = buf ? 'huggingface_flux_2d' : 'procedural_2d_cartography_baker';
-    if (!buf) {
-      buf = bakeProceduralTexture(spec);
-    }
     const pngPath = path.join('assets/textures', `${spec.id}.png`);
     const webpPath = path.join('assets/textures', `${spec.id}.webp`);
-    fs.writeFileSync(pngPath, buf);
-    fs.writeFileSync(webpPath, buf);
+    let source = 'existing_baked_cache';
+    if (force || !fs.existsSync(pngPath) || !fs.existsSync(webpPath)) {
+      let buf = await tryFalTexture(falKey, spec.prompt);
+      source = buf ? 'fal_flux_2d' : null;
+      if (!buf) {
+        buf = await tryHuggingFaceTexture(hfToken, spec.prompt);
+        source = buf ? 'huggingface_flux_2d' : 'procedural_2d_cartography_baker';
+      }
+      if (!buf) {
+        buf = bakeProceduralTexture(spec);
+      }
+      fs.writeFileSync(pngPath, buf);
+      fs.writeFileSync(webpPath, buf);
+    }
     textureManifest.textures[spec.id] = {
       id: spec.id,
       png: `assets/textures/${spec.id}.png`,

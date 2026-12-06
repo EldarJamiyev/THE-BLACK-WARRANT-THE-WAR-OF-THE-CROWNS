@@ -10,6 +10,34 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+function hasFfmpeg() {
+  try {
+    const r = spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' });
+    return r.status === 0;
+  } catch {
+    return false;
+  }
+}
+
+function normalizeAudioToMp3(rawBuf, outPath, useFfmpeg) {
+  if (!useFfmpeg) {
+    fs.writeFileSync(outPath, rawBuf);
+    return;
+  }
+  const tmpIn = `${outPath}.raw.tmp`;
+  fs.writeFileSync(tmpIn, rawBuf);
+  const res = spawnSync('ffmpeg', [
+    '-y', '-v', 'error', '-i', tmpIn,
+    '-ar', '22050', '-ac', '1', '-b:a', '64k',
+    outPath
+  ], { stdio: 'ignore' });
+  try { fs.unlinkSync(tmpIn); } catch {}
+  if (res.status !== 0 || !fs.existsSync(outPath)) {
+    fs.writeFileSync(outPath, rawBuf);
+  }
+}
 
 function loadLocalEnv() {
   const env = {};
@@ -250,6 +278,8 @@ const SFX_TRACKS = [
 
 async function main() {
   const env = loadLocalEnv();
+  const force = process.argv.includes('--force');
+  const ffmpegAvailable = hasFfmpeg();
   const elevenKeys = [
     env.ELEVENLABS_API_KEY || process.env.ELEVENLABS_API_KEY,
     env.ELEVENLABS_BACKUP_KEY || process.env.ELEVENLABS_BACKUP_KEY
@@ -261,7 +291,8 @@ async function main() {
   fs.mkdirSync('assets/audio/sfx', { recursive: true });
 
   const manifest = {
-    version: '3.0.0',
+    version: '3.1.0',
+    ffmpegNormalized: ffmpegAvailable,
     voices: {},
     ambience: {},
     sfx: {}
@@ -269,37 +300,46 @@ async function main() {
 
   for (let i = 0; i < VOICE_LINES.length; i++) {
     const v = VOICE_LINES[i];
-    let buf = await tryElevenLabsTTS(elevenKeys, v.voiceId, v.text);
-    const source = buf ? 'elevenlabs_tts_baked' : 'acoustic_formant_fallback';
-    if (!buf) {
-      buf = synthesizeAcousticClip({ durationSec: 1.2, baseFreq: v.baseFreq, mode: 'voice', seed: i + 11 });
-    }
     const relPath = `assets/audio/voices/${v.id}.mp3`;
-    fs.writeFileSync(relPath, buf);
+    let source = 'cached_baked_audio';
+    if (force || !fs.existsSync(relPath) || fs.statSync(relPath).size < 1024) {
+      let buf = await tryElevenLabsTTS(elevenKeys, v.voiceId, v.text);
+      source = buf ? 'elevenlabs_tts_baked' : 'acoustic_formant_fallback';
+      if (!buf) {
+        buf = synthesizeAcousticClip({ durationSec: 1.2, baseFreq: v.baseFreq, mode: 'voice', seed: i + 11 });
+      }
+      normalizeAudioToMp3(buf, relPath, ffmpegAvailable);
+    }
     manifest.voices[v.id] = { id: v.id, path: relPath, line: v.text, source };
   }
 
   for (let i = 0; i < AMBIENCE_TRACKS.length; i++) {
     const a = AMBIENCE_TRACKS[i];
-    let buf = await tryFreesoundDownload(freesoundKey, a.query);
-    const source = buf ? 'freesound_cc_baked' : 'acoustic_ambience_fallback';
-    if (!buf) {
-      buf = synthesizeAcousticClip({ durationSec: a.durationSec, baseFreq: a.baseFreq, mode: a.mode, seed: i + 101 });
-    }
     const relPath = `assets/audio/ambience/${a.id}.mp3`;
-    fs.writeFileSync(relPath, buf);
+    let source = 'cached_baked_audio';
+    if (force || !fs.existsSync(relPath) || fs.statSync(relPath).size < 1024) {
+      let buf = await tryFreesoundDownload(freesoundKey, a.query);
+      source = buf ? 'freesound_cc_baked' : 'acoustic_ambience_fallback';
+      if (!buf) {
+        buf = synthesizeAcousticClip({ durationSec: a.durationSec, baseFreq: a.baseFreq, mode: a.mode, seed: i + 101 });
+      }
+      normalizeAudioToMp3(buf, relPath, ffmpegAvailable);
+    }
     manifest.ambience[a.id] = { id: a.id, path: relPath, source };
   }
 
   for (let i = 0; i < SFX_TRACKS.length; i++) {
     const s = SFX_TRACKS[i];
-    let buf = await tryFreesoundDownload(freesoundKey, s.query);
-    const source = buf ? 'freesound_cc_baked' : 'acoustic_foley_fallback';
-    if (!buf) {
-      buf = synthesizeAcousticClip({ durationSec: s.durationSec, baseFreq: s.baseFreq, mode: s.mode, seed: i + 201 });
-    }
     const relPath = `assets/audio/sfx/${s.id}.mp3`;
-    fs.writeFileSync(relPath, buf);
+    let source = 'cached_baked_audio';
+    if (force || !fs.existsSync(relPath) || fs.statSync(relPath).size < 1024) {
+      let buf = await tryFreesoundDownload(freesoundKey, s.query);
+      source = buf ? 'freesound_cc_baked' : 'acoustic_foley_fallback';
+      if (!buf) {
+        buf = synthesizeAcousticClip({ durationSec: s.durationSec, baseFreq: s.baseFreq, mode: s.mode, seed: i + 201 });
+      }
+      normalizeAudioToMp3(buf, relPath, ffmpegAvailable);
+    }
     manifest.sfx[s.id] = { id: s.id, path: relPath, source };
   }
 
