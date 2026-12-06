@@ -2148,7 +2148,7 @@ export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img')
   const safeName = (character?.name || 'Envoy').replace(/"/g, '&quot;');
   const tier = getPortraitTier(character);
   if (tier === 1) {
-    return `<img class="${cssClass}" data-portrait-tier="1" src="./${character.art}" alt="${safeName}" referrerPolicy="no-referrer" loading="lazy">`;
+    return `<img class="${cssClass}" data-portrait-tier="1" src="./${character.art}" alt="${safeName}" referrerPolicy="no-referrer" decoding="async">`;
   }
   if (tier === 2) {
     const svgId = character.portraitSvgId ?? character.cardId;

@@ -179,16 +179,22 @@ async function main() {
     await cdp.eval(`(() => {
       document.querySelector('[data-drawer="diplomacy"]')?.click();
     })()`);
-    await new Promise(r => setTimeout(r, 450));
-    const diplomacyPortraitCheck = await cdp.eval(`(() => {
+    await new Promise(r => setTimeout(r, 400));
+    const diplomacyPortraitCheck = await cdp.eval(`(async () => {
       const imgs = Array.from(document.querySelectorAll('#drawerBody img[data-portrait-tier="1"]'));
+      await Promise.all(imgs.map(i => (i.complete ? Promise.resolve() : new Promise(res => {
+        i.addEventListener('load', res, { once: true });
+        i.addEventListener('error', res, { once: true });
+      }))));
+      const claimHeading = Array.from(document.querySelectorAll('#drawerBody h3')).find(h => h.textContent.includes('Five Claims'));
+      claimHeading?.scrollIntoView({ block: 'start' });
       const srcs = imgs.map(i => i.getAttribute('src') || '');
       return {
         count: imgs.length,
         hasEdric: srcs.some(s => s.includes('prince-edric-aldricson.jpg')),
         hasRoderic: srcs.some(s => s.includes('duke-roderic-vael.jpg')),
         hasMaerwynn: srcs.some(s => s.includes('lady-maerwynn-solmere.jpg')),
-        brokenCount: imgs.filter(i => i.complete && i.naturalWidth === 0).length
+        brokenCount: imgs.filter(i => !i.complete || i.naturalWidth === 0).length
       };
     })()`);
     if (!diplomacyPortraitCheck.hasEdric || !diplomacyPortraitCheck.hasRoderic || !diplomacyPortraitCheck.hasMaerwynn) {
@@ -197,6 +203,7 @@ async function main() {
     if (diplomacyPortraitCheck.brokenCount > 0) {
       throw new Error(`Broken images detected in Diplomacy drawer: ${diplomacyPortraitCheck.brokenCount}`);
     }
+    await new Promise(r => setTimeout(r, 200));
     const diploShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-portraits.png'), Buffer.from(diploShot.data, 'base64'));
 

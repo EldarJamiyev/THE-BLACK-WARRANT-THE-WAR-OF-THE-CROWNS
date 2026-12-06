@@ -975,6 +975,15 @@ body[data-state="paused"] #gameShell {
   height: 34px;
   border-radius: 4px;
   object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.portrait-thumb, .portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
 }
 
 .portrait-chip:hover { background: #292218; border-color: var(--gold-bright); }
