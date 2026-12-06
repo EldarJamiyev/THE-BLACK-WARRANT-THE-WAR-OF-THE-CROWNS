@@ -1,0 +1,93 @@
+{
+  "version": "3.0.0",
+  "sprites": {
+    "mountain-peak": {
+      "id": "mountain-peak",
+      "svg": "assets/sprites/mountain-peak.svg"
+    },
+    "mountain-ridge": {
+      "id": "mountain-ridge",
+      "svg": "assets/sprites/mountain-ridge.svg"
+    },
+    "pine-cluster": {
+      "id": "pine-cluster",
+      "svg": "assets/sprites/pine-cluster.svg"
+    },
+    "citadel-keep": {
+      "id": "citadel-keep",
+      "svg": "assets/sprites/citadel-keep.svg"
+    },
+    "watchtower": {
+      "id": "watchtower",
+      "svg": "assets/sprites/watchtower.svg"
+    },
+    "stone-bridge": {
+      "id": "stone-bridge",
+      "svg": "assets/sprites/stone-bridge.svg"
+    },
+    "mine-wheel": {
+      "id": "mine-wheel",
+      "svg": "assets/sprites/mine-wheel.svg"
+    },
+    "granary-mill": {
+      "id": "granary-mill",
+      "svg": "assets/sprites/granary-mill.svg"
+    },
+    "harbor-anchor": {
+      "id": "harbor-anchor",
+      "svg": "assets/sprites/harbor-anchor.svg"
+    },
+    "ancient-ruin": {
+      "id": "ancient-ruin",
+      "svg": "assets/sprites/ancient-ruin.svg"
+    },
+    "boundary-pillar": {
+      "id": "boundary-pillar",
+      "svg": "assets/sprites/boundary-pillar.svg"
+    },
+    "compass-rose": {
+      "id": "compass-rose",
+      "svg": "assets/sprites/compass-rose.svg"
+    },
+    "weapon-nightfall": {
+      "id": "weapon-nightfall",
+      "svg": "assets/sprites/weapon-nightfall.svg"
+    },
+    "outfit-war-harness": {
+      "id": "outfit-war-harness",
+      "svg": "assets/sprites/outfit-war-harness.svg"
+    },
+    "outfit-court-regalia": {
+      "id": "outfit-court-regalia",
+      "svg": "assets/sprites/outfit-court-regalia.svg"
+    },
+    "outfit-winter-cloak": {
+      "id": "outfit-winter-cloak",
+      "svg": "assets/sprites/outfit-winter-cloak.svg"
+    },
+    "commodity-grain": {
+      "id": "commodity-grain",
+      "svg": "assets/sprites/commodity-grain.svg"
+    },
+    "commodity-steel": {
+      "id": "commodity-steel",
+      "svg": "assets/sprites/commodity-steel.svg"
+    },
+    "commodity-silver": {
+      "id": "commodity-silver",
+      "svg": "assets/sprites/commodity-silver.svg"
+    },
+    "commodity-timber": {
+      "id": "commodity-timber",
+      "svg": "assets/sprites/commodity-timber.svg"
+    },
+    "commodity-horses": {
+      "id": "commodity-horses",
+      "svg": "assets/sprites/commodity-horses.svg"
+    },
+    "commodity-salt": {
+      "id": "commodity-salt",
+      "svg": "assets/sprites/commodity-salt.svg"
+    }
+  }
+}

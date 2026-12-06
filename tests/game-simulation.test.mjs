@@ -19,9 +19,25 @@ import {
   CHUNKS_X,
   CHUNKS_Y,
   TOTAL_LOCATIONS,
+  SKELD_ARCHIPELAGO_ISLANDS,
+  MAJOR_RIVERS,
+  encodeLocationIdToRGB,
+  decodeRGBToLocationId,
   generateWorldScaleManifest
 } from '../game/world-scale-manifest.js';
-import { ProvinceGraph, ROUTE_EDGES } from '../game/province-graph.js';
+import {
+  ProvinceGraph,
+  ROUTE_EDGES,
+  computeCurvedEdgeControlPoints,
+  sampleEdgeCurve
+} from '../game/province-graph.js';
+import {
+  TerrainChunkBaker,
+  computeAnalyticalHillshade,
+  BAKED_TEXTURE_PATHS,
+  BAKED_SPRITE_PATHS
+} from '../game/terrain-baker.js';
+import { AUDIO_PACK } from '../game/audio.js';
 import {
   createInitialLogisticsState,
   orderBlackBannerMuster,
@@ -416,4 +432,87 @@ test('13. Headless 365-Day Simulation Stress Test (8,760 Hourly Ticks + Snapshot
   assert.equal(restored.state.meta.totalDaysElapsed, sim.state.meta.totalDaysElapsed);
   assert.equal(restored.state.economy.treasurySM, sim.state.economy.treasurySM);
   assert.equal(restored.state.chronicleLog.length, sim.state.chronicleLog.length);
+});
+
+test('14. Stage A: Zero Root Bloat, 95+ Tier-2 SVG Portraits, Baked 2D Textures/Sprites & Pre-Baked Voice/Ambience/SFX Pack', () => {
+  // 1. Zero loose root JPGs or duplicate root PDF
+  const rootEntries = fs.readdirSync('.');
+  const looseRootJpgs = rootEntries.filter(f => f.toLowerCase().endsWith('.jpg'));
+  assert.equal(looseRootJpgs.length, 0, `Expected 0 loose .jpg files in root, found: ${looseRootJpgs.join(', ')}`);
+  assert.ok(!fs.existsSync('The Black Warrant — 2D Game Architecture & Execution Plan.pdf'), 'Duplicate root PDF must be removed');
+
+  // 2. All 95 numbered Tier-2 SVG portraits exist on disk so Tier 2 never 404s
+  for (let id = 1; id <= 95; id++) {
+    assert.ok(fs.existsSync(`assets/character-portraits/${id}.svg`), `Missing Tier-2 SVG portrait: assets/character-portraits/${id}.svg`);
+  }
+
+  // 3. Baked 2D seamless textures (6 PNG + 6 WebP + manifest)
+  const texManifest = JSON.parse(fs.readFileSync('assets/textures/manifest.json', 'utf8'));
+  const texList = Object.values(texManifest.textures || {});
+  assert.equal(texList.length, 6);
+  for (const t of texList) {
+    assert.ok(fs.existsSync(t.png), `Missing texture PNG: ${t.png}`);
+    assert.ok(fs.existsSync(t.webp), `Missing texture WebP: ${t.webp}`);
+  }
+  assert.equal(Object.keys(BAKED_TEXTURE_PATHS).length, 6);
+
+  // 4. Baked 2D transparent map & UI sprites (22 SVGs + manifest)
+  const spriteManifest = JSON.parse(fs.readFileSync('assets/sprites/manifest.json', 'utf8'));
+  const spriteList = Object.values(spriteManifest.sprites || {});
+  assert.equal(spriteList.length, 22);
+  for (const s of spriteList) {
+    const p = s.svg || s.path;
+    assert.ok(fs.existsSync(p), `Missing baked 2D sprite: ${p}`);
+  }
+  assert.equal(Object.keys(BAKED_SPRITE_PATHS).length, 12);
+
+  // 5. Baked voice acting, seasonal ambience & foley SFX pack
+  const audioManifest = JSON.parse(fs.readFileSync('assets/audio/manifest.json', 'utf8'));
+  const voiceList = Object.values(audioManifest.voices || {});
+  const ambienceList = Object.values(audioManifest.ambience || {});
+  const sfxList = Object.values(audioManifest.sfx || {});
+  assert.equal(voiceList.length, 11);
+  assert.equal(ambienceList.length, 3);
+  assert.equal(sfxList.length, 6);
+  for (const v of voiceList) assert.ok(fs.existsSync(v.path), `Missing voice file: ${v.path}`);
+  for (const a of ambienceList) assert.ok(fs.existsSync(a.path), `Missing ambience file: ${a.path}`);
+  for (const s of sfxList) assert.ok(fs.existsSync(s.path), `Missing sfx file: ${s.path}`);
+  assert.equal(Object.keys(AUDIO_PACK.voices).length, 11);
+});
+
+test('15. Stage B: Studio-Grade 2D Cartography (38-Island Skeld Archipelago, Analytical NW Hillshading, 24-Bit RGB Picking & Cubic Bezier Routes)', () => {
+  assert.ok(SKELD_ARCHIPELAGO_ISLANDS.length >= 35, `Expected >= 35 Skeld islands, got ${SKELD_ARCHIPELAGO_ISLANDS.length}`);
+  assert.ok(MAJOR_RIVERS.length >= 5, `Expected >= 5 major river/delta channels, got ${MAJOR_RIVERS.length}`);
+
+  // 24-bit RGB Color-ID round-trip across 24,000 baronies
+  for (const testId of [0, 1, 19, 420, 12345, 23999]) {
+    const { r, g, b } = encodeLocationIdToRGB(testId);
+    assert.equal(decodeRGBToLocationId(r, g, b), testId);
+  }
+  assert.equal(decodeRGBToLocationId(0, 0, 0), -1);
+
+  // Analytical 315-degree NW hillshading produces bounded [0..1] relief around Night's Crown (5700, 3100)
+  const world = generateWorldScaleManifest(8420914);
+  const baker = new TerrainChunkBaker(world);
+  const nwSlopeLight = computeAnalyticalHillshade(5580, 2980, 42);
+  const seSlopeLight = computeAnalyticalHillshade(5820, 3220, 42);
+  assert.ok(nwSlopeLight >= 0 && nwSlopeLight <= 1 && seSlopeLight >= 0 && seSlopeLight <= 1);
+  assert.notEqual(nwSlopeLight, seSlopeLight, 'Analytical 315° hillshading must differentiate NW vs SE alpine slopes');
+
+  // O(1) 24-bit RGB Color-ID lookup at Blackthorne Keep coordinates (5640, 3150)
+  const pickedLocId = baker.lookupLocationIdAtWorld(5640, 3150);
+  assert.ok(pickedLocId >= 0 && pickedLocId < TOTAL_LOCATIONS, `Expected valid location ID at Blackthorne Keep, got ${pickedLocId}`);
+
+  // Cubic Bezier curved road control points are non-collinear
+  const graph = new ProvinceGraph();
+  const sampleEdge = ROUTE_EDGES[0];
+  const curve = graph.getCurvedControlPoints(sampleEdge.from, sampleEdge.to);
+  assert.ok(curve && curve.cp1 && typeof curve.cp1.x === 'number');
+  const midPt = graph.sampleRoutePosition(sampleEdge.from, sampleEdge.to, 0.5);
+  const aNode = graph.getNode(sampleEdge.from);
+  const bNode = graph.getNode(sampleEdge.to);
+  const linearMidX = (aNode.x + bNode.x) * 0.5;
+  const linearMidY = (aNode.y + bNode.y) * 0.5;
+  const offsetDist = Math.hypot(midPt.x - linearMidX, midPt.y - linearMidY);
+  assert.ok(offsetDist > 0.5, 'Road/river edge must follow a natural cubic Bezier curve rather than a ruler-straight line');
 });

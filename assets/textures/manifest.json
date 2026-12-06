@@ -1,0 +1,41 @@
+{
+  "version": "3.0.0",
+  "textures": {
+    "parchment-grain": {
+      "id": "parchment-grain",
+      "png": "assets/textures/parchment-grain.png",
+      "webp": "assets/textures/parchment-grain.webp",
+      "source": "procedural_2d_cartography_baker"
+    },
+    "ocean-bathymetry": {
+      "id": "ocean-bathymetry",
+      "png": "assets/textures/ocean-bathymetry.png",
+      "webp": "assets/textures/ocean-bathymetry.webp",
+      "source": "procedural_2d_cartography_baker"
+    },
+    "alpine-snow": {
+      "id": "alpine-snow",
+      "png": "assets/textures/alpine-snow.png",
+      "webp": "assets/textures/alpine-snow.webp",
+      "source": "procedural_2d_cartography_baker"
+    },
+    "blackfen-marsh": {
+      "id": "blackfen-marsh",
+      "png": "assets/textures/blackfen-marsh.png",
+      "webp": "assets/textures/blackfen-marsh.webp",
+      "source": "procedural_2d_cartography_baker"
+    },
+    "thornwald-canopy": {
+      "id": "thornwald-canopy",
+      "png": "assets/textures/thornwald-canopy.png",
+      "webp": "assets/textures/thornwald-canopy.webp",
+      "source": "procedural_2d_cartography_baker"
+    },
+    "basalt-masonry": {
+      "id": "basalt-masonry",
+      "png": "assets/textures/basalt-masonry.png",
+      "webp": "assets/textures/basalt-masonry.webp",
+      "source": "procedural_2d_cartography_baker"
+    }
+  }
+}

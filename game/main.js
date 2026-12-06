@@ -804,6 +804,7 @@ class BlackWarrantApp {
     this.activeStance = 'sovereign_law';
     this.parleyTranscript = [this.activeParley.speech];
     this.parleyThought = null;
+    audio.playCharacterGreeting(charId);
     this.renderActiveParley();
   }
 
@@ -875,7 +876,7 @@ class BlackWarrantApp {
     document.querySelectorAll('[data-battle-order]').forEach(btn => {
       btn.addEventListener('click', () => {
         if (!this.activeBattle) return;
-        audio.playSteelClash();
+        audio.playBattleOrderVoice(btn.dataset.battleOrder);
         const line = this.activeBattle.issueOrder(btn.dataset.battleOrder);
         if (line) this.showFeedback(line);
         this.updateBattleToolbar();
@@ -1049,3 +1050,4 @@ class BlackWarrantApp {
 }
 
 window.__BLACK_WARRANT_APP__ = new BlackWarrantApp();
+window.blackWarrantApp = window.__BLACK_WARRANT_APP__;

@@ -1,20 +1,76 @@
 /**
- * Module 2.3 & Stage 5: Zero-Asset Web Audio API Procedural Soundscape
- * Synthesizes parchment clicks, wax seal stamps, war-horn musters, marching drums,
- * tactical steel clashes, and victory/defeat stings with zero external audio files.
+ * Stage A (v3.0): Multi-Channel Medieval Soundscape, Voice Acting & Foley Mixer
+ *
+ * Plays pre-baked static offline audio from assets/audio/{voices,sfx,ambience}/*.mp3
+ * across four independent mixing channels (Master, Ambience, SFX, Voice) with
+ * crossfading seasonal/scene ambience and instantaneous Web Audio API synth fallback.
+ * Strictly zero runtime API calls — 100% static GitHub Pages compatible.
  */
 
-class ProceduralAudio {
+export const AUDIO_PACK = Object.freeze({
+  voices: {
+    'eldar-greeting': './assets/audio/voices/eldar-greeting.mp3',
+    'aliya-greeting': './assets/audio/voices/aliya-greeting.mp3',
+    'rovan-greeting': './assets/audio/voices/rovan-greeting.mp3',
+    'isolde-greeting': './assets/audio/voices/isolde-greeting.mp3',
+    'darius-greeting': './assets/audio/voices/darius-greeting.mp3',
+    'cedric-greeting': './assets/audio/voices/cedric-greeting.mp3',
+    'courier-frostgate': './assets/audio/voices/courier-frostgate.mp3',
+    'order-shieldwall': './assets/audio/voices/order-shieldwall.mp3',
+    'order-volley': './assets/audio/voices/order-volley.mp3',
+    'order-charge': './assets/audio/voices/order-charge.mp3',
+    'order-retreat': './assets/audio/voices/order-retreat.mp3'
+  },
+  ambience: {
+    'mountain-blizzard': './assets/audio/ambience/mountain-blizzard.mp3',
+    'blackfen-marsh': './assets/audio/ambience/blackfen-marsh.mp3',
+    'great-hall-hearth': './assets/audio/ambience/great-hall-hearth.mp3'
+  },
+  sfx: {
+    'wax-seal': './assets/audio/sfx/wax-seal.mp3',
+    'parchment-unfold': './assets/audio/sfx/parchment-unfold.mp3',
+    'war-horn': './assets/audio/sfx/war-horn.mp3',
+    'marching-hooves': './assets/audio/sfx/marching-hooves.mp3',
+    'crossbow-volley': './assets/audio/sfx/crossbow-volley.mp3',
+    'shieldwall-clash': './assets/audio/sfx/shieldwall-clash.mp3'
+  }
+});
+
+const CHARACTER_VOICE_MAP = {
+  eldar_garamov: 'eldar-greeting',
+  aliya_jamiyeva: 'aliya-greeting',
+  rovan_iii: 'rovan-greeting',
+  isolde_valemont: 'isolde-greeting',
+  darius_varkhan: 'darius-greeting',
+  cedric_ravenshield: 'cedric-greeting'
+};
+
+export class MultiChannelAudioEngine {
   constructor() {
     this.ctx = null;
     this.muted = false;
+    this.volumes = {
+      master: 0.85,
+      ambience: 0.45,
+      sfx: 0.8,
+      voice: 0.95
+    };
+    this.activeAmbienceId = null;
+    this.activeAmbienceEl = null;
+    this.activeVoiceEl = null;
+    this.clipCache = new Map();
+  }
+
+  hasUserActivation() {
+    if (typeof window === 'undefined') return false;
+    if (typeof navigator !== 'undefined' && navigator.userActivation) {
+      return Boolean(navigator.userActivation.hasBeenActive);
+    }
+    return true;
   }
 
   ensureContext() {
-    if (this.muted || typeof window === 'undefined') return null;
-    if (typeof navigator !== 'undefined' && navigator.userActivation && !navigator.userActivation.hasBeenActive) {
-      return null;
-    }
+    if (this.muted || !this.hasUserActivation()) return null;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return null;
     if (!this.ctx) this.ctx = new AudioCtx();
@@ -26,7 +82,107 @@ class ProceduralAudio {
 
   toggleMute() {
     this.muted = !this.muted;
+    if (this.activeAmbienceEl) {
+      this.activeAmbienceEl.muted = this.muted;
+    }
     return this.muted;
+  }
+
+  setVolume(channel, value) {
+    if (channel in this.volumes) {
+      this.volumes[channel] = Math.max(0, Math.min(1, Number(value) || 0));
+      if (this.activeAmbienceEl) {
+        this.activeAmbienceEl.volume = this.volumes.master * this.volumes.ambience;
+      }
+    }
+    return { ...this.volumes };
+  }
+
+  getVolumes() {
+    return { ...this.volumes, muted: this.muted };
+  }
+
+  /**
+   * Play a pre-baked static audio file with graceful fallback to procedural synth.
+   */
+  playBakedFile(url, channel = 'sfx', fallbackFn = null) {
+    if (this.muted || !this.hasUserActivation() || typeof Audio === 'undefined') {
+      return false;
+    }
+    try {
+      let baseEl = this.clipCache.get(url);
+      if (!baseEl) {
+        baseEl = new Audio(url);
+        baseEl.preload = 'auto';
+        this.clipCache.set(url, baseEl);
+      }
+      const el = baseEl.cloneNode();
+      el.volume = Math.max(0, Math.min(1, this.volumes.master * (this.volumes[channel] ?? 0.8)));
+      if (channel === 'voice') {
+        if (this.activeVoiceEl) {
+          try { this.activeVoiceEl.pause(); } catch {}
+        }
+        this.activeVoiceEl = el;
+      }
+      const p = el.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          if (typeof fallbackFn === 'function') fallbackFn();
+        });
+      }
+      return true;
+    } catch {
+      if (typeof fallbackFn === 'function') fallbackFn();
+      return false;
+    }
+  }
+
+  setAmbience(ambienceId) {
+    if (this.activeAmbienceId === ambienceId) return;
+    this.activeAmbienceId = ambienceId;
+    if (this.activeAmbienceEl) {
+      try {
+        this.activeAmbienceEl.pause();
+      } catch {}
+      this.activeAmbienceEl = null;
+    }
+    const url = AUDIO_PACK.ambience[ambienceId];
+    if (!url || this.muted || !this.hasUserActivation() || typeof Audio === 'undefined') return;
+    try {
+      const el = new Audio(url);
+      el.loop = true;
+      el.volume = Math.max(0, Math.min(1, this.volumes.master * this.volumes.ambience));
+      this.activeAmbienceEl = el;
+      const p = el.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch {}
+  }
+
+  playVoice(voiceClipId) {
+    const url = AUDIO_PACK.voices[voiceClipId];
+    if (!url) return false;
+    return this.playBakedFile(url, 'voice', () => this.playClick());
+  }
+
+  playCharacterGreeting(charId) {
+    const clipId = CHARACTER_VOICE_MAP[charId] || 'eldar-greeting';
+    return this.playVoice(clipId);
+  }
+
+  playBattleOrderVoice(orderCode) {
+    const map = {
+      F1: 'order-charge',
+      F3: 'order-charge',
+      F4: 'order-volley',
+      F5: 'order-shieldwall',
+      F7: 'order-shieldwall',
+      F9: 'order-retreat'
+    };
+    const clipId = map[orderCode];
+    if (clipId) {
+      this.playVoice(clipId);
+    }
+    this.playWarHorn();
   }
 
   playClick() {
@@ -35,10 +191,11 @@ class ProceduralAudio {
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
+    const vol = 0.06 * this.volumes.master * this.volumes.sfx;
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(520 + (Math.random() - 0.5) * 40, now);
     osc.frequency.exponentialRampToValueAtTime(190, now + 0.045);
-    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.setValueAtTime(Math.max(0.001, vol), now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
     osc.connect(gain);
     gain.connect(ctx.destination);
@@ -46,64 +203,94 @@ class ProceduralAudio {
     osc.stop(now + 0.055);
   }
 
+  playParchmentUnfold() {
+    this.playBakedFile(AUDIO_PACK.sfx['parchment-unfold'], 'sfx', () => this.playClick());
+  }
+
   playSealStamp() {
-    const ctx = this.ensureContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(160, now);
-    osc.frequency.exponentialRampToValueAtTime(58, now + 0.14);
-    gain.gain.setValueAtTime(0.14, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.17);
+    const synthFallback = () => {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const vol = 0.14 * this.volumes.master * this.volumes.sfx;
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(58, now + 0.14);
+      gain.gain.setValueAtTime(Math.max(0.001, vol), now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    };
+    if (!this.playBakedFile(AUDIO_PACK.sfx['wax-seal'], 'sfx', synthFallback)) {
+      synthFallback();
+    }
   }
 
   playWarHorn() {
-    const ctx = this.ensureContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    [130.81, 196.0].forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const filter = ctx.createBiquadFilter();
-      const gain = ctx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(freq * 0.96, now);
-      osc.frequency.linearRampToValueAtTime(freq, now + 0.18);
-      osc.frequency.linearRampToValueAtTime(freq * 0.99, now + 0.95);
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(520, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(i === 0 ? 0.09 : 0.05, now + 0.14);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 1.1);
-    });
+    const synthFallback = () => {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [130.81, 196.0].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        const vol = (i === 0 ? 0.09 : 0.05) * this.volumes.master * this.volumes.sfx;
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq * 0.96, now);
+        osc.frequency.linearRampToValueAtTime(freq, now + 0.18);
+        osc.frequency.linearRampToValueAtTime(freq * 0.99, now + 0.95);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(Math.max(0.001, vol), now + 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.1);
+      });
+    };
+    if (!this.playBakedFile(AUDIO_PACK.sfx['war-horn'], 'sfx', synthFallback)) {
+      synthFallback();
+    }
   }
 
   playSteelClash() {
-    const ctx = this.ensureContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(1180 + Math.random() * 280, now);
-    osc.frequency.exponentialRampToValueAtTime(340, now + 0.09);
-    gain.gain.setValueAtTime(0.05, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.11);
+    const synthFallback = () => {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const vol = 0.05 * this.volumes.master * this.volumes.sfx;
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(1180 + Math.random() * 280, now);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.09);
+      gain.gain.setValueAtTime(Math.max(0.001, vol), now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.11);
+    };
+    if (!this.playBakedFile(AUDIO_PACK.sfx['shieldwall-clash'], 'sfx', synthFallback)) {
+      synthFallback();
+    }
+  }
+
+  playCrossbowVolley() {
+    this.playBakedFile(AUDIO_PACK.sfx['crossbow-volley'], 'sfx', () => this.playSteelClash());
+  }
+
+  playMarchingHooves() {
+    this.playBakedFile(AUDIO_PACK.sfx['marching-hooves'], 'sfx', () => this.playClick());
   }
 }
 
-export const audio = new ProceduralAudio();
+export const audio = new MultiChannelAudioEngine();
