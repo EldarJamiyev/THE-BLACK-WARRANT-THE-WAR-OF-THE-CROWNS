@@ -1,15 +1,17 @@
 /**
- * Module 5.1 & Stage 4: Always-On Offline Cognitive NPC Engine (Tier 1)
- * Zero external API keys or servers required — 100% deterministic & offline-capable.
- * Stores:
- *   - 7-axis Personality Vectors (Honour, Ambition, Cynicism, Paranoia, Mercy, Greed, Compact Loyalty)
- *   - Public Stance vs. Hidden Inner Thoughts ("Read Intent")
- *   - EU4-style decaying Opinion Modifiers
- *   - CK3-style permanent Character Memories, Secrets & Weak/Strong Leverage Hooks
- *   - Anti-Loop Topic Registry so resolved conversations never repeat
+ * Module 5.1 & Stage 4 (v2.0): Cognitive NPC Engine (54 Profiles · 7 Axes · 3-Tier Memory)
+ * Zero external API keys required for deterministic offline play; seamlessly pairs
+ * with live multi-provider AI when running locally.
+ *   - Supports all 42 Canonical NPCs + 12 Regional Leaders (54 total)
+ *   - Isolated Per-NPC 3-Tier Memory:
+ *       1. Short-Term Buffer (last 8 verbatim exchanges)
+ *       2. Episodic Promise & Event Ledger (promises, deadlines, disputes, evidence)
+ *       3. Long-Term Rolling Summary (auto-compressed every 12 turns)
+ *   - 7-Axis Relationships: trust, standing, deterrence, respect, loyalty, affection, resentment
+ *   - Anti-Loop Topic Registry so resolved conversations never repeat verbatim
  */
 
-import { CANON_CHARACTERS } from './canon-data.js';
+import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from './npc-dossiers.js';
 
 export class CognitiveNPCBrain {
   constructor(simState) {
@@ -21,7 +23,7 @@ export class CognitiveNPCBrain {
     if (!this.state.npcMemories) this.state.npcMemories = {};
     if (!this.state.resolvedTopics) this.state.resolvedTopics = {};
 
-    for (const c of CANON_CHARACTERS) {
+    for (const c of ALL_COGNITIVE_NPCS) {
       if (!this.state.npcMemories[c.id]) {
         const initRel = c.initialRelation || { trust: 50, standing: 50, deterrence: 50 };
         this.state.npcMemories[c.id] = {
@@ -29,6 +31,11 @@ export class CognitiveNPCBrain {
           trust: initRel.trust,
           standing: initRel.standing,
           deterrence: initRel.deterrence,
+          respect: initRel.respect ?? Math.round((initRel.trust + initRel.standing) * 0.5),
+          loyalty: initRel.loyalty ?? (c.polityId === 'garamov_domain' ? 78 : 42),
+          affection: initRel.affection ?? (c.id === 'aliya_jamiyeva' ? 86 : 45),
+          fear: initRel.fear ?? Math.round((initRel.deterrence ?? 50) * 0.5),
+          resentment: initRel.resentment ?? 8,
           opinionModifiers: [
             { label: 'Garamov Compact Standing', value: c.polityId === 'garamov_domain' ? 20 : 8, decayPerMonth: 0 }
           ],
@@ -37,9 +44,24 @@ export class CognitiveNPCBrain {
               ? 'Sworn to House Garamov at Blackthorne Keep.'
               : 'Received initial reports of King Aldric III\'s death in Valedorn.'
           ],
+          shortTerm: [],
+          episodic: [],
+          longTermSummary: '',
+          turnCount: 0,
           innerThoughtRevealed: false,
           leverageHook: c.id === 'cassian_garamov' ? { strength: 'Weak', detail: 'Veiled Court correspondence' } : null
         };
+      } else {
+        const rec = this.state.npcMemories[c.id];
+        if (!Array.isArray(rec.shortTerm)) rec.shortTerm = [];
+        if (!Array.isArray(rec.episodic)) rec.episodic = [];
+        if (typeof rec.longTermSummary !== 'string') rec.longTermSummary = '';
+        if (typeof rec.turnCount !== 'number') rec.turnCount = 0;
+        if (rec.respect == null) rec.respect = rec.standing ?? 50;
+        if (rec.loyalty == null) rec.loyalty = 50;
+        if (rec.affection == null) rec.affection = 45;
+        if (rec.fear == null) rec.fear = Math.round((rec.deterrence ?? 50) * 0.5);
+        if (rec.resentment == null) rec.resentment = 10;
       }
       if (!this.state.resolvedTopics[c.id]) {
         this.state.resolvedTopics[c.id] = [];
@@ -48,12 +70,17 @@ export class CognitiveNPCBrain {
   }
 
   getCharacter(charId) {
-    return CANON_CHARACTERS.find(c => c.id === charId) || CANON_CHARACTERS[1];
+    const base = ALL_COGNITIVE_NPCS.find(c => c.id === charId) || ALL_COGNITIVE_NPCS[1];
+    return getFullCharacterProfile(base, this.state);
+  }
+
+  getAllCharacters() {
+    return ALL_COGNITIVE_NPCS.map(c => getFullCharacterProfile(c, this.state));
   }
 
   getRecord(charId) {
     this.ensureInitialized();
-    return this.state.npcMemories[charId];
+    return this.state.npcMemories[charId] || this.state.npcMemories.aliya_jamiyeva;
   }
 
   isTopicResolved(charId, topicKey) {
@@ -63,21 +90,82 @@ export class CognitiveNPCBrain {
 
   markTopicResolved(charId, topicKey, memoryLine) {
     this.ensureInitialized();
+    if (!this.state.resolvedTopics[charId]) this.state.resolvedTopics[charId] = [];
     if (!this.state.resolvedTopics[charId].includes(topicKey)) {
       this.state.resolvedTopics[charId].push(topicKey);
     }
     if (memoryLine) {
-      const rec = this.state.npcMemories[charId];
+      const rec = this.getRecord(charId);
       rec.memories.unshift(memoryLine);
-      if (rec.memories.length > 16) rec.memories.length = 16;
+      if (rec.memories.length > 20) rec.memories.length = 20;
     }
   }
 
-  adjustRelations(charId, { trust = 0, standing = 0, deterrence = 0 }, modifierLabel = null) {
+  /**
+   * Append an exchange into per-NPC 3-tier persistent memory.
+   * Compresses short-term history into longTermSummary automatically every 12 turns.
+   */
+  recordExchange(charId, { playerText = '', npcReply = '', day = 1, episodicWrites = [] } = {}) {
     const rec = this.getRecord(charId);
-    rec.trust = Math.max(0, Math.min(100, rec.trust + trust));
-    rec.standing = Math.max(0, Math.min(100, rec.standing + standing));
-    rec.deterrence = Math.max(0, Math.min(100, rec.deterrence + deterrence));
+    rec.turnCount = (rec.turnCount || 0) + 1;
+
+    if (playerText) {
+      rec.shortTerm.push({ day, speaker: 'Eldar', text: String(playerText).slice(0, 220) });
+    }
+    if (npcReply) {
+      rec.shortTerm.push({ day, speaker: charId, text: String(npcReply).slice(0, 260) });
+    }
+
+    // Compress older entries into Long-Term Rolling Summary every 12 turns or when buffer exceeds 8
+    while (rec.shortTerm.length > 8) {
+      const evicted = rec.shortTerm.shift();
+      const snippet = `${evicted.speaker === 'Eldar' ? 'Eldar' : 'Reply'} (D${evicted.day}): ${evicted.text.slice(0, 90)}`;
+      rec.longTermSummary = rec.longTermSummary
+        ? `${rec.longTermSummary} | ${snippet}`.slice(-900)
+        : snippet;
+    }
+    if (rec.turnCount % 12 === 0 && rec.shortTerm.length) {
+      const digest = rec.shortTerm.slice(0, 2).map(x => x.text.slice(0, 60)).join(' / ');
+      rec.longTermSummary = `${rec.longTermSummary} [T${rec.turnCount}: ${digest}]`.trim().slice(-900);
+    }
+
+    if (Array.isArray(episodicWrites)) {
+      for (const ew of episodicWrites.slice(0, 3)) {
+        if (!ew?.summary) continue;
+        rec.episodic.unshift({
+          id: `ep_${rec.turnCount}_${rec.episodic.length}`,
+          kind: String(ew.kind || 'NOTE').toUpperCase(),
+          summary: String(ew.summary).slice(0, 180),
+          issuedDay: day,
+          deadlineDay: ew.deadline_days ? day + Number(ew.deadline_days) : null,
+          resolved: false,
+          importance: Number(ew.importance ?? 0.6)
+        });
+        rec.memories.unshift(`[${String(ew.kind || 'NOTE').toUpperCase()}] ${String(ew.summary).slice(0, 140)}`);
+      }
+      if (rec.episodic.length > 32) rec.episodic.length = 32;
+      if (rec.memories.length > 24) rec.memories.length = 24;
+    }
+
+    return rec;
+  }
+
+  adjustRelations(
+    charId,
+    { trust = 0, standing = 0, deterrence = 0, respect = 0, loyalty = 0, affection = 0, resentment = 0 },
+    modifierLabel = null
+  ) {
+    const rec = this.getRecord(charId);
+    const clamp = (v) => Math.max(0, Math.min(100, Math.round(v)));
+    rec.trust = clamp(rec.trust + trust);
+    rec.standing = clamp(rec.standing + standing);
+    rec.deterrence = clamp(rec.deterrence + deterrence);
+    rec.respect = clamp((rec.respect ?? 50) + (respect || Math.round(standing * 0.5)));
+    rec.loyalty = clamp((rec.loyalty ?? 50) + loyalty);
+    rec.affection = clamp((rec.affection ?? 45) + affection);
+    rec.fear = clamp(Math.round(rec.deterrence * 0.65));
+    rec.resentment = clamp((rec.resentment ?? 10) + resentment);
+
     if (modifierLabel) {
       const delta = trust + standing;
       rec.opinionModifiers.unshift({ label: modifierLabel, value: delta, decayPerMonth: 1 });

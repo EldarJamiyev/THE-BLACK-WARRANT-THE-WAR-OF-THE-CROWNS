@@ -9,6 +9,8 @@
  */
 
 import { storyCardBridge } from './story-card-bridge.js';
+import { MARCH_RATES_KM_DAY } from './logistics.js';
+import { resolveLocationId } from './canon-data.js';
 
 const bridgeConfig = {
   mode: 'offline_local', // 'offline_local' | 'external_endpoint'
@@ -73,13 +75,45 @@ export function getGeminiBridgeStatus() {
 }
 
 /**
+ * Knowledge Fog-of-War Filter:
+ * Events travel over ProvinceGraph via physical couriers (~55 km/day = 2.29 km/hr).
+ * An NPC cannot know about a distant world event until courier travel time has elapsed
+ * OR the player explicitly informs/presents evidence of it.
+ */
+export function filterKnownEventsForNPC(npcLocationId, simState, graph = null) {
+  const events = Array.isArray(simState?.worldEvents) ? simState.worldEvents : [];
+  if (!events.length) return [];
+  const npcLoc = resolveLocationId(npcLocationId || 'blackthorne_keep');
+  const currentHour = simState?.meta?.totalHoursElapsed || 0;
+  const courierKmPerHour = (MARCH_RATES_KM_DAY?.courier || 55) / 24;
+
+  return events.filter(ev => {
+    const origin = resolveLocationId(ev.originNodeId || 'valedorn_city');
+    if (origin === npcLoc || ev.globalBroadcast) return true;
+    let distKm = 320;
+    if (graph) {
+      const route = graph.findPath(origin, npcLoc, { hasDomainPermit: true, forceViolation: true });
+      if (route && Number.isFinite(route.totalKm)) distKm = route.totalKm;
+      else {
+        const a = graph.getNode(origin);
+        const b = graph.getNode(npcLoc);
+        if (a && b) distKm = Math.round(Math.hypot(a.x - b.x, a.y - b.y) * 0.18);
+      }
+    }
+    const requiredHours = Math.ceil(distKm / Math.max(1.5, courierKmPerHour));
+    return (currentHour - (ev.timestampHour || 0)) >= requiredHours;
+  });
+}
+
+/**
  * Assemble grounded structured prompt packet combining 558-card canon,
- * episodic NPC memories, 4-axis morality, attached evidence, and live world state.
+ * 3-tier per-NPC memories, Knowledge Fog-of-War, 4-axis morality, and live world state.
  */
 export function buildCognitivePromptPacket({
   character,
   record,
   simState,
+  graph = null,
   worldStateSummary,
   stance,
   stanceId,
@@ -100,6 +134,9 @@ export function buildCognitivePromptPacket({
   const mor = simState?.morality || {};
   const weather = simState?.weather || {};
 
+  const knownEvents = filterKnownEventsForNPC(character?.locationId, simState, graph);
+  const eventLines = knownEvents.slice(0, 4).map(e => `[${e.reliability || 'VERIFIED_DOCUMENT'}] ${e.title}: ${e.summary}`);
+
   return {
     speaker: {
       id: character?.id,
@@ -107,8 +144,10 @@ export function buildCognitivePromptPacket({
       title: character?.title,
       polityId: character?.polityId,
       voice: character?.voice || '',
+      vocabulary: character?.vocabulary || '',
       publicStance: character?.publicStance,
       hiddenThought: character?.hiddenThought,
+      coreSecret: character?.coreSecret || '',
       redLines: character?.redLines || '',
       personality: character?.personality || {}
     },
@@ -118,8 +157,12 @@ export function buildCognitivePromptPacket({
       deterrence: record?.deterrence ?? 50,
       respect: record?.respect ?? 50,
       loyalty: record?.loyalty ?? 50,
+      affection: record?.affection ?? 45,
       resentment: record?.resentment ?? 10,
-      recentMemories: (record?.memories || []).slice(0, 6)
+      recentMemories: (record?.memories || []).slice(0, 6),
+      shortTermTurns: (record?.shortTerm || []).slice(-8),
+      episodicPromises: (record?.episodic || []).slice(0, 5),
+      longTermSummary: record?.longTermSummary || ''
     },
     worldContext: {
       day: worldStateSummary?.day || (simState?.meta?.totalDaysElapsed || 0) + 1,
@@ -139,7 +182,7 @@ export function buildCognitivePromptPacket({
     playerPrompt,
     attachedEvidence,
     baselineReply,
-    canonSnippets
+    canonSnippets: [...eventLines, ...canonSnippets]
   };
 }
 

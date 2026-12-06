@@ -72,8 +72,12 @@ import {
 } from '../game/dynasty-romance.js';
 import {
   getGeminiBridgeStatus,
-  generateCognitiveResponse
+  generateCognitiveResponse,
+  buildCognitivePromptPacket,
+  filterKnownEventsForNPC
 } from '../game/gemini-bridge.js';
+import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossiers.js';
+import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { computeResponsiveZoomLimits } from '../game/map-renderer.js';
 import { ALL_18_CANON_JPG_CODEX } from '../game/ui-hud.js';
 
@@ -572,6 +576,59 @@ test('18. Responsive Fit-to-World Viewport Math & 4-Tier LOD (411×823 Mobile & 
   assert.ok(desktop.fitZoom > 0.10 && desktop.fitZoom < 0.13, 'Desktop 1920x1080 fitZoom must match ~0.11');
   assert.ok(WORLD_WIDTH * desktop.fitZoom <= 1920 && WORLD_HEIGHT * desktop.fitZoom <= 1080, '100% continent fits 1920x1080 desktop');
   assert.ok(desktop.tiers.continentalMax < desktop.tiers.regionalMax && desktop.tiers.regionalMax < desktop.tiers.localMax);
+});
+
+test('20. 54 Cognitive NPCs (24-Trait Profiles), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
+  assert.equal(ALL_COGNITIVE_NPCS.length, 54, '42 canonical NPCs + 12 regional leaders = 54 cognitive brains');
+  const sim = new GameSimulation();
+  const brain = new CognitiveNPCBrain(sim.state);
+
+  const aliya = brain.getCharacter('aliya_jamiyeva');
+  const rovan = brain.getCharacter('rovan_iii');
+  const darius = brain.getCharacter('darius_varkhan');
+  const cassian = brain.getCharacter('cassian_garamov');
+  assert.equal(aliya.traitCount, 24);
+  assert.notEqual(aliya.voice, rovan.voice);
+  assert.notEqual(rovan.voice, darius.voice);
+  assert.ok(cassian.coreSecret.includes('REDACTED'), 'Cassian Veiled Court secret must stay protected without verified exposure');
+
+  // 14 turns push shortTerm (max 8) into longTermSummary + preserve episodic promises across Save/Load
+  for (let i = 1; i <= 14; i++) {
+    brain.recordExchange('aliya_jamiyeva', {
+      playerText: `Turn ${i}: hold Frostgate grain reserves`,
+      npcReply: `Noted for turn ${i}`,
+      day: i,
+      episodicWrites: i === 1 ? [{ kind: 'PROMISE', summary: 'Deliver 200t Ironvein tools', deadline_days: 30, importance: 0.9 }] : []
+    });
+  }
+  const rec = brain.getRecord('aliya_jamiyeva');
+  assert.equal(rec.shortTerm.length, 8, 'Short-term memory buffer must stay capped at 8 verbatim turns');
+  assert.ok(rec.longTermSummary.length > 20, 'Long-term rolling summary must compress evicted turns');
+  assert.equal(rec.episodic[0].kind, 'PROMISE');
+
+  const snapshot = sim.exportSnapshot();
+  const restoredSim = new GameSimulation();
+  restoredSim.importSnapshot(snapshot);
+  const restoredBrain = new CognitiveNPCBrain(restoredSim.state);
+  const restoredRec = restoredBrain.getRecord('aliya_jamiyeva');
+  assert.equal(restoredRec.shortTerm.length, 8);
+  assert.equal(restoredRec.episodic[0].summary, 'Deliver 200t Ironvein tools');
+  assert.equal(restoredRec.longTermSummary, rec.longTermSummary);
+});
+
+test('21. Knowledge Fog-of-War Blocks Undelivered Distant News Until Courier Travel Time Elapses', () => {
+  const sim = new GameSimulation();
+  sim.state.worldEvents = [
+    { id: 'ev_aurevannis_edict', title: 'Ashen Road Tax Edict', summary: 'Darius raised bridge tolls in Aurevannis.', originNodeId: 'aurevannis', timestampHour: 0, reliability: 'VERIFIED_DOCUMENT' }
+  ];
+  // On Hour 1, Rovan III at Rimegard cannot yet know about an Aurevannis event
+  const early = filterKnownEventsForNPC('rimegard', sim.state, sim.graph);
+  assert.equal(early.length, 0, 'Distant event must NOT leak before physical courier arrives');
+
+  // After 720 hours (~30 days at 55 km/day), the courier has crossed the continent
+  sim.state.meta.totalHoursElapsed = 720;
+  const later = filterKnownEventsForNPC('rimegard', sim.state, sim.graph);
+  assert.equal(later.length, 1, 'Event becomes known once courier travel hours elapse');
 });
 
 test('19. Unified 13-Polity Registry, 558-Card Reconciliation & Bidirectional ID Alias Bridge', () => {

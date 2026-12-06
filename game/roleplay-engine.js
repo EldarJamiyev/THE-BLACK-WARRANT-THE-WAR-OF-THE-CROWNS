@@ -211,6 +211,7 @@ export class RoleplayEngine {
       character,
       record,
       simState: this.sim.state,
+      graph: this.sim.graph,
       stanceId,
       topicLabel: 'Free-Form Sovereign Parley',
       playerPrompt: cleanText,
@@ -222,19 +223,23 @@ export class RoleplayEngine {
     const dTrust = clampDelta(deltas.trust);
     const dStanding = clampDelta(deltas.standing);
     const dDeterrence = clampDelta(deltas.deterrence);
+    const dRespect = clampDelta(deltas.respect);
+    const dLoyalty = clampDelta(deltas.loyalty);
+    const dResentment = clampDelta(deltas.resentment);
 
     const updated = this.brain.adjustRelations(
       charId,
-      { trust: dTrust, standing: dStanding, deterrence: dDeterrence },
+      { trust: dTrust, standing: dStanding, deterrence: dDeterrence, respect: dRespect, loyalty: dLoyalty, resentment: dResentment },
       `Free parley: "${cleanText.slice(0, 48)}"`
     );
 
-    if (Array.isArray(aiOut.memory_writes)) {
-      for (const mw of aiOut.memory_writes.slice(0, 2)) {
-        if (mw?.summary) updated.memories.unshift(`[${mw.kind || 'NOTE'}] ${String(mw.summary).slice(0, 140)}`);
-      }
-      updated.memories = updated.memories.slice(0, 24);
-    }
+    const replyText = aiOut.reply_text || aiOut.text;
+    this.brain.recordExchange(charId, {
+      playerText: cleanText,
+      npcReply: replyText,
+      day: (this.sim.state.meta.totalDaysElapsed || 0) + 1,
+      episodicWrites: aiOut.memory_writes || []
+    });
 
     const elector = this.sim.state.politics.electors.find(e => e.characterId === charId);
     if (elector && (dTrust + dStanding) > 0) {
