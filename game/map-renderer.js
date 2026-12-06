@@ -550,6 +550,23 @@ export class WorldMapRenderer {
         ctx.lineWidth = segW * 0.72;
         ctx.stroke();
       }
+      // Living-world river & estuary current glints (Tier 2+)
+      if (tier >= 2) {
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i];
+          const p1 = pts[i + 1];
+          const phase = ((this.animTime * 0.24) + i * 0.37) % 1;
+          const ip = 1 - phase;
+          const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * ((i % 2 === 0 ? 1 : -1) * 0.14);
+          const cpy = (p0.y + p1.y) * 0.5 - (p1.x - p0.x) * ((i % 2 === 0 ? 1 : -1) * 0.14);
+          const gx = ip * ip * p0.x + 2 * ip * phase * cpx + phase * phase * p1.x;
+          const gy = ip * ip * p0.y + 2 * ip * phase * cpy + phase * phase * p1.y;
+          ctx.fillStyle = isParchment ? 'rgba(248, 240, 218, 0.35)' : 'rgba(182, 232, 248, 0.42)';
+          ctx.beginPath();
+          ctx.arc(gx, gy, Math.max(2.0, 1.5 / this.scale), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
     }
 
     // 5. Cartographic Hachure Stickers (Parchment Atlas / Pre-Plate Fallback only — 4K Blender mountains shine cleanly in Dark Prestige)
@@ -633,6 +650,14 @@ export class WorldMapRenderer {
           if (towerSprite) {
             const ts = (archTower ? 26 : 18) / this.scale;
             ctx.drawImage(towerSprite, ws.x - ts * 0.5, ws.y - ts * 0.78, ts, ts);
+            // Warm flickering signal brazier amber glow
+            if (ws.kind === 'signal_tower') {
+              const pulse = 0.28 + 0.16 * Math.sin(this.animTime * 4.4 + ws.x * 0.01);
+              ctx.fillStyle = `rgba(255, 168, 62, ${pulse.toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(ws.x, ws.y - ts * 0.58, ts * 0.34, 0, Math.PI * 2);
+              ctx.fill();
+            }
           } else {
             ctx.fillStyle = ws.kind === 'signal_tower' ? '#f5dc96' : '#9cc0d6';
             ctx.beginPath();
@@ -908,6 +933,16 @@ export class WorldMapRenderer {
       const psz = (party.archetype === 'army' ? 26 : 18) / this.scale;
 
       if (pSprite) {
+        // Subtle marching hoof/dust trail behind active parties
+        if (party.route && party.route.length > 1) {
+          ctx.fillStyle = 'rgba(218, 198, 152, 0.28)';
+          for (let ti = 1; ti <= 3; ti++) {
+            const ox = Math.sin(this.animTime * 2 + ti) * (3 / this.scale);
+            ctx.beginPath();
+            ctx.arc(drawX - ti * (7 / this.scale) + ox, drawY + psz * 0.14, (3.6 - ti * 0.8) / this.scale, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
         ctx.fillStyle = party.color || '#d4b36e';
         ctx.beginPath();
         ctx.ellipse(drawX, drawY + psz * 0.10, psz * 0.34, psz * 0.18, 0, 0, Math.PI * 2);
@@ -1065,38 +1100,55 @@ export class WorldMapRenderer {
   }
 
   /**
-   * Level-3 Architectural District Plate: draws hand-inked 2D overhead curtain walls,
-   * Keep/Ward/Outer Hall districts, and live NPC presence pins when zoomed in (Tier 3+).
+   * Level-3 Architectural Estate Ring: draws organic medieval circular/octagonal curtain walls,
+   * bastion turrets, radial ward lanes & NPC presence pins instead of plain boxes.
    */
   drawSettlementDistrictPlate(ctx, s, pol) {
-    const pad = s.tier === 'capital' ? 54 : 38;
+    const rOuter = s.tier === 'capital' ? 58 : (s.tier === 'city' ? 44 : 34);
+    const sides = s.tier === 'capital' ? 10 : (s.tier === 'city' ? 8 : 6);
     ctx.save();
     ctx.translate(s.x, s.y);
-    ctx.fillStyle = 'rgba(20, 24, 34, 0.72)';
+
+    // Subtle stone glacis shadow & radial ward floor
+    ctx.fillStyle = 'rgba(14, 17, 24, 0.62)';
     ctx.strokeStyle = pol?.border || '#d4b36e';
     ctx.lineWidth = Math.max(1.8, 1.5 / this.scale);
     ctx.beginPath();
-    ctx.roundRect(-pad, -pad * 0.75, pad * 2, pad * 1.5, 8);
+    for (let i = 0; i < sides; i++) {
+      const a = (i / sides) * Math.PI * 2 + (Math.PI / sides);
+      const px = Math.cos(a) * rOuter;
+      const py = Math.sin(a) * rOuter * 0.78;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    // Inner stone curtain wall & market/granary blocks
-    ctx.strokeStyle = 'rgba(235, 223, 194, 0.45)';
-    ctx.lineWidth = Math.max(1.0, 0.9 / this.scale);
-    ctx.strokeRect(-pad * 0.72, -pad * 0.52, pad * 1.44, pad * 1.04);
-    ctx.fillStyle = 'rgba(212, 179, 110, 0.25)';
-    ctx.fillRect(-pad * 0.56, -pad * 0.36, pad * 0.42, pad * 0.34);
-    ctx.fillRect(pad * 0.14, -pad * 0.36, pad * 0.42, pad * 0.34);
-    ctx.fillRect(-pad * 0.56, pad * 0.08, pad * 1.12, pad * 0.28);
+    // Corner bastion turrets along the polygon vertices
+    ctx.fillStyle = 'rgba(212, 179, 110, 0.48)';
+    for (let i = 0; i < sides; i++) {
+      const a = (i / sides) * Math.PI * 2 + (Math.PI / sides);
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * rOuter, Math.sin(a) * rOuter * 0.78, Math.max(2.2, 2.5 / this.scale), 0, Math.PI * 2);
+      ctx.fill();
+    }
 
-    // NPC Presence Pips inside the settlement
+    // Inner stone ward ring
+    ctx.strokeStyle = 'rgba(235, 223, 194, 0.34)';
+    ctx.lineWidth = Math.max(0.9, 0.9 / this.scale);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rOuter * 0.62, rOuter * 0.48, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // NPC Presence Pips inside the lower ward arc
     const npcs = Array.isArray(s.presentCharacters) ? s.presentCharacters : [];
     if (npcs.length > 0) {
-      const pipR = Math.max(3.5, 4 / this.scale);
+      const pipR = Math.max(3.2, 3.6 / this.scale);
       const maxPips = Math.min(5, npcs.length);
       for (let i = 0; i < maxPips; i++) {
-        const px = -((maxPips - 1) * pipR * 1.3) + i * pipR * 2.6;
-        const py = pad * 0.56;
+        const px = -((maxPips - 1) * pipR * 1.35) + i * pipR * 2.7;
+        const py = rOuter * 0.56;
         ctx.fillStyle = '#f5d98e';
         ctx.strokeStyle = '#0d1016';
         ctx.lineWidth = 1 / this.scale;

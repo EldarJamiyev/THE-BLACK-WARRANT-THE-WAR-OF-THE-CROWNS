@@ -65,6 +65,13 @@ export const ARCH_SPRITE_PATHS = Object.freeze({
   'courier-rider': './assets/sprites/architectural/courier-rider.png'
 });
 
+export const BATTLEFIELD_PLATE_PATHS = Object.freeze({
+  frostgate_pass: './assets/battlefields/frostgate-pass.webp',
+  blackfen_bridge: './assets/battlefields/blackfen-bridge.webp',
+  valedorn_field: './assets/battlefields/valedorn-field.webp',
+  walled_siege: './assets/battlefields/walled-siege.webp'
+});
+
 // Aligned 1:1 with POLITIES indices [0..12] in game/canon-data.js
 const POLITY_RGB = [
   [208, 168, 88],  // 0 garamov_domain (burnished gold)
@@ -136,6 +143,7 @@ export class TerrainChunkBaker {
     this.textures = {};
     this.sprites = {};
     this.archSprites = {};
+    this.battlePlates = {};
     this.reliefPlates = { 'relief-color': [], 'relief-shade': [] };
     this.assetsLoaded = false;
 
@@ -147,13 +155,15 @@ export class TerrainChunkBaker {
     this.elevMask = new Uint8Array(this.idMapW * this.idMapH); // 1 = land, 0 = sea
     this.bakeColorIdBuffer();
 
-    // Global 1024 x 512 fallback overview relief surface + dedicated CK3 inner-edge political/lens overlay
+    // Global 1024 x 512 fallback overview + crisp 2048 x 1024 L3/L4 inner-edge political/lens overlay
     this.overviewW = 1024;
     this.overviewH = 512;
     this.overviewCanvas = create2DSurface(this.overviewW, this.overviewH);
     this.overviewKey = '';
 
-    this.polityOverlayCanvas = create2DSurface(this.idMapW, this.idMapH);
+    this.polityOverlayW = 2048;
+    this.polityOverlayH = 1024;
+    this.polityOverlayCanvas = create2DSurface(this.polityOverlayW, this.polityOverlayH);
     this.polityOverlayKey = '';
 
     this.preloadStaticAssets();
@@ -197,6 +207,15 @@ export class TerrainChunkBaker {
       this.archSprites[key] = img;
     }
 
+    for (const [key, url] of Object.entries(BATTLEFIELD_PLATE_PATHS)) {
+      pending++;
+      const img = new Image();
+      img.onload = onDone;
+      img.onerror = onDone;
+      img.src = url;
+      this.battlePlates[key] = img;
+    }
+
     for (const pass of ['relief-color', 'relief-shade']) {
       this.reliefPlates[pass] = [];
       for (let r = 0; r < RELIEF_PLATE_GRID.rows; r++) {
@@ -222,6 +241,12 @@ export class TerrainChunkBaker {
 
   getArchSprite(key) {
     const img = this.archSprites[key];
+    if (img && img.complete && img.naturalWidth > 0) return img;
+    return null;
+  }
+
+  getBattlefieldPlate(key) {
+    const img = this.battlePlates[key];
     if (img && img.complete && img.naturalWidth > 0) return img;
     return null;
   }
@@ -385,9 +410,9 @@ export class TerrainChunkBaker {
   }
 
   /**
-   * High-craft CK3 / Total War transparent Political/Data Border Overlay (1024x512).
-   * Keeps the 4K Blender mountains and forests sharp underneath while etching crisp
-   * outer hairline borders, saturated inner border bands, and sepia coastline contours.
+   * High-craft CK3 / Total War 2048x1024 anti-aliased Political/Data Border Overlay.
+   * Keeps 4K Blender terrain sharp underneath while computing razor-sharp L3/L4 borders
+   * via fast 2x2 uniform culling + exact high-res boundary sampling on border strips.
    */
   getPoliticalOverlaySurface(lens, sim) {
     if (!this.polityOverlayCanvas) return null;
@@ -398,19 +423,99 @@ export class TerrainChunkBaker {
     if (this.polityOverlayKey === key) return this.polityOverlayCanvas;
     this.polityOverlayKey = key;
 
-    const w = this.idMapW;
-    const h = this.idMapH;
+    const cw = this.idMapW;
+    const ch = this.idMapH;
+    const w = this.polityOverlayW;
+    const h = this.polityOverlayH;
     const ctx = this.polityOverlayCanvas.getContext('2d');
     const imgData = ctx.createImageData(w, h);
     const data = imgData.data;
-    const { locPolity } = this.world;
 
     const isParchment = lens === 'parchment_atlas';
     const isTerrain = lens === 'terrain';
     const isPolitical = lens === 'political';
 
-    const locIdAt = (px, py) => {
-      const code = this.idBuffer[py * w + px];
+    // Exact 3x3 Voronoi barony + land mask evaluator at 2048x1024 for border strips
+    const cols = 200;
+    const rows = 120;
+    const { locX, locY, locPolity, totalLocations } = this.world;
+
+    // Step 1: Build crisp 2048x1024 land & polity masks using coarse uniformity skip (~15ms total)
+    const hrLand = new Uint8Array(w * h);
+    const hrPolity = new Int8Array(w * h);
+
+    const exactSampleAt = (wx, wy) => {
+      const land = sampleWorldElevation(wx, wy) >= 0 ? 1 : 0;
+      const gx = Math.min(cols - 1, Math.max(0, Math.floor((wx / WORLD_WIDTH) * cols)));
+      const gy = Math.min(rows - 1, Math.max(0, Math.floor((wy / WORLD_HEIGHT) * rows)));
+      let bestId = gy * cols + gx;
+      let bestDistSq = Infinity;
+      for (let dy = -1; dy <= 1; dy++) {
+        const ngy = gy + dy;
+        if (ngy < 0 || ngy >= rows) continue;
+        const baseRow = ngy * cols;
+        for (let dx = -1; dx <= 1; dx++) {
+          const ngx = gx + dx;
+          if (ngx < 0 || ngx >= cols) continue;
+          const cid = baseRow + ngx;
+          if (cid >= totalLocations) continue;
+          const ddx = locX[cid] - wx;
+          const ddy = locY[cid] - wy;
+          const d2 = ddx * ddx + ddy * ddy;
+          if (d2 < bestDistSq) { bestDistSq = d2; bestId = cid; }
+        }
+      }
+      return { land, pol: locPolity[bestId], locId: bestId };
+    };
+
+    for (let cy = 0; cy < ch; cy++) {
+      const py0 = cy * 2;
+      const cRow = cy * cw;
+      const yMin = Math.max(0, cy - 1);
+      const yMax = Math.min(ch - 1, cy + 1);
+      for (let cx = 0; cx < cw; cx++) {
+        const cIdx = cRow + cx;
+        const cLand = this.elevMask[cIdx];
+        const cPol = this.polityMask[cIdx];
+        let uniform = true;
+        const xMin = Math.max(0, cx - 1);
+        const xMax = Math.min(cw - 1, cx + 1);
+        for (let ny = yMin; ny <= yMax && uniform; ny++) {
+          const nRow = ny * cw;
+          for (let nx = xMin; nx <= xMax; nx++) {
+            const ni = nRow + nx;
+            if (this.elevMask[ni] !== cLand || this.polityMask[ni] !== cPol) {
+              uniform = false;
+              break;
+            }
+          }
+        }
+        if (uniform) {
+          for (let dy = 0; dy < 2; dy++) {
+            const o = (py0 + dy) * w + cx * 2;
+            hrLand[o] = cLand; hrLand[o + 1] = cLand;
+            hrPolity[o] = cPol; hrPolity[o + 1] = cPol;
+          }
+        } else {
+          for (let dy = 0; dy < 2; dy++) {
+            const py = py0 + dy;
+            const wy = ((py + 0.5) / h) * WORLD_HEIGHT;
+            for (let dx = 0; dx < 2; dx++) {
+              const px = cx * 2 + dx;
+              const wx = ((px + 0.5) / w) * WORLD_WIDTH;
+              const s = exactSampleAt(wx, wy);
+              const idx = py * w + px;
+              hrLand[idx] = s.land;
+              hrPolity[idx] = s.pol;
+            }
+          }
+        }
+      }
+    }
+
+    // Step 2: Paint razor-sharp L3/L4 inner-edge borders, sepia coastlines & interior tint
+    const locIdAtCoarse = (px, py) => {
+      const code = this.idBuffer[(py >> 1) * cw + (px >> 1)];
       return code > 0 ? code - 1 : -1;
     };
 
@@ -419,29 +524,22 @@ export class TerrainChunkBaker {
       for (let px = 0; px < w; px++) {
         const idx = rowOff + px;
         const pOff = idx * 4;
-        const isLand = this.elevMask[idx] === 1;
 
-        if (!isLand) {
+        if (hrLand[idx] === 0) {
           if (isParchment) {
-            // Subtle warm sepia chart wash + wave stipple over sea in Parchment Atlas lens
-            const wave = ((py % 5 === 0) && ((px + py) % 9 < 4)) ? -14 : 0;
-            data[pOff] = 198 + wave;
-            data[pOff + 1] = 188 + wave;
-            data[pOff + 2] = 158 + wave;
-            data[pOff + 3] = 148;
+            const wave = ((py % 8 === 0) && ((px + py) % 14 < 6)) ? -14 : 0;
+            data[pOff] = 198 + wave; data[pOff + 1] = 188 + wave; data[pOff + 2] = 158 + wave; data[pOff + 3] = 148;
           } else {
             data[pOff + 3] = 0;
           }
           continue;
         }
 
-        const locId = locIdAt(px, py);
-        const pol0 = this.polityMask[idx] >= 0 ? this.polityMask[idx] : 0;
-
-        // Check coastline edge (adjacent sea pixel)
+        const pol0 = hrPolity[idx] >= 0 ? hrPolity[idx] : 0;
         let isCoastEdge = false;
         let distBorder = 99;
-        for (let r = 1; r <= 2; r++) {
+
+        for (let r = 1; r <= 3; r++) {
           const checkPts = [
             [Math.max(0, px - r), py],
             [Math.min(w - 1, px + r), py],
@@ -449,25 +547,21 @@ export class TerrainChunkBaker {
             [px, Math.min(h - 1, py + r)]
           ];
           for (let k = 0; k < 4; k++) {
-            const nx = checkPts[k][0];
-            const ny = checkPts[k][1];
-            const nIdx = ny * w + nx;
-            if (this.elevMask[nIdx] === 0) {
-              if (r === 1) isCoastEdge = true;
+            const nIdx = checkPts[k][1] * w + checkPts[k][0];
+            if (hrLand[nIdx] === 0) {
+              if (r <= 2) isCoastEdge = true;
             } else {
-              const nPol = this.polityMask[nIdx] >= 0 ? this.polityMask[nIdx] : pol0;
-              if (nPol !== pol0 && r < distBorder) {
-                distBorder = r;
-              }
+              const nPol = hrPolity[nIdx] >= 0 ? hrPolity[nIdx] : pol0;
+              if (nPol !== pol0 && r < distBorder) distBorder = r;
             }
           }
         }
 
         if (isCoastEdge) {
           if (isParchment) {
-            data[pOff] = 44; data[pOff + 1] = 32; data[pOff + 2] = 20; data[pOff + 3] = 230;
+            data[pOff] = 44; data[pOff + 1] = 32; data[pOff + 2] = 20; data[pOff + 3] = 228;
           } else {
-            data[pOff] = 14; data[pOff + 1] = 18; data[pOff + 2] = 24; data[pOff + 3] = 205;
+            data[pOff] = 12; data[pOff + 1] = 16; data[pOff + 2] = 22; data[pOff + 3] = 200;
           }
           continue;
         }
@@ -475,14 +569,14 @@ export class TerrainChunkBaker {
         if (isParchment) {
           const baseRGB = POLITY_RGB[pol0] || [140, 120, 88];
           if (distBorder === 1) {
-            data[pOff] = 52; data[pOff + 1] = 34; data[pOff + 2] = 22; data[pOff + 3] = 215;
-          } else if (distBorder === 2) {
-            data[pOff] = baseRGB[0]; data[pOff + 1] = baseRGB[1]; data[pOff + 2] = baseRGB[2]; data[pOff + 3] = 148;
+            data[pOff] = 48; data[pOff + 1] = 32; data[pOff + 2] = 20; data[pOff + 3] = 225;
+          } else if (distBorder <= 3) {
+            data[pOff] = baseRGB[0]; data[pOff + 1] = baseRGB[1]; data[pOff + 2] = baseRGB[2]; data[pOff + 3] = distBorder === 2 ? 156 : 96;
           } else {
             data[pOff] = Math.round(218 * 0.78 + baseRGB[0] * 0.22);
             data[pOff + 1] = Math.round(198 * 0.78 + baseRGB[1] * 0.22);
             data[pOff + 2] = Math.round(156 * 0.78 + baseRGB[2] * 0.22);
-            data[pOff + 3] = 118;
+            data[pOff + 3] = 114;
           }
           continue;
         }
@@ -496,23 +590,18 @@ export class TerrainChunkBaker {
           continue;
         }
 
+        const locId = locIdAtCoarse(px, py);
         const rgb = this.resolveLocationRGB(locId, lens, sim);
         if (distBorder === 1) {
-          // Crisp charcoal outer realm boundary hairline
-          data[pOff] = 12; data[pOff + 1] = 14; data[pOff + 2] = 18; data[pOff + 3] = 218;
-        } else if (distBorder === 2) {
-          // Saturated CK3 inner-edge realm border band
-          data[pOff] = Math.min(255, Math.round(rgb[0] * 1.22));
-          data[pOff + 1] = Math.min(255, Math.round(rgb[1] * 1.22));
-          data[pOff + 2] = Math.min(255, Math.round(rgb[2] * 1.22));
-          data[pOff + 3] = 175;
+          data[pOff] = 11; data[pOff + 1] = 13; data[pOff + 2] = 17; data[pOff + 3] = 226;
+        } else if (distBorder === 2 || distBorder === 3) {
+          data[pOff] = Math.min(255, Math.round(rgb[0] * 1.24));
+          data[pOff + 1] = Math.min(255, Math.round(rgb[1] * 1.24));
+          data[pOff + 2] = Math.min(255, Math.round(rgb[2] * 1.24));
+          data[pOff + 3] = distBorder === 2 ? 185 : 108;
         } else {
-          // Delicate translucent interior tint so 4K Blender mountains & valleys shine sharply underneath
-          const interiorAlpha = isPolitical ? 34 : lens === 'locations_24k' ? 42 : lens === 'fog_of_war' && rgb[0] < 30 ? 205 : 112;
-          data[pOff] = rgb[0];
-          data[pOff + 1] = rgb[1];
-          data[pOff + 2] = rgb[2];
-          data[pOff + 3] = interiorAlpha;
+          const interiorAlpha = isPolitical ? 32 : lens === 'locations_24k' ? 40 : lens === 'fog_of_war' && rgb[0] < 30 ? 205 : 112;
+          data[pOff] = rgb[0]; data[pOff + 1] = rgb[1]; data[pOff + 2] = rgb[2]; data[pOff + 3] = interiorAlpha;
         }
       }
     }

@@ -68,6 +68,9 @@ export class MultiChannelAudioEngine {
     this.activeAmbienceEl = null;
     this.activeVoiceEl = null;
     this.clipCache = new Map();
+    this.musicMood = 'world';
+    this.musicTimer = null;
+    this.musicStep = 0;
   }
 
   hasUserActivation() {
@@ -422,6 +425,101 @@ export class MultiChannelAudioEngine {
 
   playMarchingHooves() {
     this.playBakedFile(AUDIO_PACK.sfx['marching-hooves'], 'sfx', () => this.playClick(), true);
+  }
+
+  /**
+   * Adaptive Dark-Medieval WebAudio Soundtrack routed cleanly through `this.buses.music`
+   * so the -8 dB automatic voice ducking and Music slider control it live.
+   */
+  setMusicMood(mood = 'world') {
+    const next = ['world', 'parley', 'battle'].includes(mood) ? mood : 'world';
+    if (this.musicMood === next && this.musicTimer) return;
+    this.musicMood = next;
+    this.ensureMusicScheduler();
+  }
+
+  stopMusic() {
+    if (this.musicTimer) {
+      clearInterval(this.musicTimer);
+      this.musicTimer = null;
+    }
+  }
+
+  ensureMusicScheduler() {
+    if (typeof window === 'undefined' || this.musicTimer) return;
+    const playStep = () => {
+      if (this.muted || !this.hasUserActivation() || this.volumes.music <= 0.01) return;
+      const ctx = this.ensureContext();
+      if (!ctx || !this.buses?.music) return;
+
+      const mood = this.musicMood || 'world';
+      const step = this.musicStep++;
+      const now = ctx.currentTime;
+
+      // Dark D-Dorian modal intervals (Northern Watch / Court Lute / Battle Iron)
+      const worldScale = [146.83, 174.61, 196.0, 220.0, 261.63, 293.66];
+      const parleyScale = [220.0, 246.94, 261.63, 329.63, 392.0, 440.0];
+      const battleScale = [110.0, 146.83, 164.81, 220.0, 261.63];
+
+      // 1) Deep Bowed Cello Drone every 4 beats
+      if (step % 4 === 0) {
+        const droneFreq = mood === 'battle' ? 73.42 : (step % 8 === 0 ? 73.42 : 110.0);
+        const osc = ctx.createOscillator();
+        const filt = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(droneFreq, now);
+        filt.type = 'lowpass';
+        filt.frequency.setValueAtTime(mood === 'battle' ? 320 : 210, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(mood === 'battle' ? 0.14 : 0.09, now + 0.65);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 4.4);
+        osc.connect(filt);
+        filt.connect(g);
+        g.connect(this.buses.music);
+        osc.start(now);
+        osc.stop(now + 4.5);
+      }
+
+      // 2) Sparse Plucked Lute / Winter Harp Motif
+      if (step % 2 === 0 || mood === 'battle') {
+        const scale = mood === 'parley' ? parleyScale : mood === 'battle' ? battleScale : worldScale;
+        const idx = (step * 5 + (mood === 'parley' ? 2 : 0)) % scale.length;
+        const noteFreq = scale[idx];
+        const osc = ctx.createOscillator();
+        const filt = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(noteFreq, now);
+        filt.type = 'lowpass';
+        filt.frequency.setValueAtTime(mood === 'parley' ? 1100 : 850, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(mood === 'parley' ? 0.08 : 0.06, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 1.85);
+        osc.connect(filt);
+        filt.connect(g);
+        g.connect(this.buses.music);
+        osc.start(now);
+        osc.stop(now + 1.9);
+      }
+
+      // 3) Battle Frame-Drum Pulse
+      if (mood === 'battle') {
+        const kick = ctx.createOscillator();
+        const kg = ctx.createGain();
+        kick.type = 'sine';
+        kick.frequency.setValueAtTime(step % 2 === 0 ? 92 : 68, now);
+        kick.frequency.exponentialRampToValueAtTime(34, now + 0.22);
+        kg.gain.setValueAtTime(0.18, now);
+        kg.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        kick.connect(kg);
+        kg.connect(this.buses.music);
+        kick.start(now);
+        kick.stop(now + 0.30);
+      }
+    };
+
+    this.musicTimer = setInterval(playStep, 1150);
   }
 }
 

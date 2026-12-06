@@ -44,6 +44,7 @@ import {
   setMunicipalOrdinance
 } from './dynasty-romance.js';
 import { MASTERY_MATRIX_1000, computeActiveSkillModifiers } from './skill-matrix.js';
+import { DILEMMA_EVENTS, pickNextTriggeredDilemma } from './events-deck.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
 
@@ -165,7 +166,10 @@ export class GameSimulation {
         },
         regencyWritActive: true,
         aliyaBond: 86,
-        successionOrder: ['Eligible Descendants', 'Serella Garamov', 'Cassian Garamov', 'High Court-Confirmed Dynast']
+        successionOrder: ['Eligible Descendants', 'Serella Garamov', 'Cassian Garamov', 'High Court-Confirmed Dynast'],
+        resolvedEventIds: [],
+        lastEventDay: 0,
+        activeDilemma: null
       },
       dynasty: createInitialDynastyState(),
       morality: {
@@ -534,6 +538,47 @@ export class GameSimulation {
         feedback = res.message;
         break;
       }
+
+      case 'RESOLVE_DILEMMA': {
+        const ev = s.politics.activeDilemma || DILEMMA_EVENTS.find(d => d.id === cmd.eventId);
+        const choice = ev?.choices?.find(c => c.id === cmd.choiceId);
+        if (ev && choice) {
+          const eff = choice.effects || {};
+          if (eff.treasurySM) s.economy.treasurySM += eff.treasurySM;
+          if (eff.grainStoresT) s.economy.grainStoresT = Math.max(0, (s.economy.grainStoresT || 0) + eff.grainStoresT);
+          if (eff.honour) s.morality.honour = Math.max(-100, Math.min(100, s.morality.honour + eff.honour));
+          if (eff.legality) s.morality.legality = Math.max(-100, Math.min(100, s.morality.legality + eff.legality));
+          if (eff.dread) s.morality.dread = Math.max(-100, Math.min(100, s.morality.dread + eff.dread));
+          if (eff.mercy) s.morality.mercy = Math.max(-100, Math.min(100, s.morality.mercy + eff.mercy));
+          if (eff.bannerMorale) s.logistics.blackBanner.morale = Math.max(10, Math.min(100, s.logistics.blackBanner.morale + eff.bannerMorale));
+          if (eff.skillPoints) s.skills.skillPoints = (s.skills.skillPoints || 0) + eff.skillPoints;
+          if (eff.aliyaBond) s.politics.aliyaBond = Math.min(100, (s.politics.aliyaBond || 86) + eff.aliyaBond);
+          if (eff.exposeVeiledLead) s.politics.veiledCourtExposed = true;
+          if (eff.spyBoost) {
+            const net = s.roguery.spyNetworks.find(n => n.targetId === eff.spyBoost.targetId);
+            if (net) { net.active = true; net.strength = Math.min(100, net.strength + eff.spyBoost.amount); }
+          }
+          if (eff.npcDelta) {
+            const rec = (s.npcMemories[eff.npcDelta.id] ||= { trust: 50, standing: 50, deterrence: 50, interactions: 0, memories: [] });
+            rec.trust = Math.max(0, Math.min(100, (rec.trust ?? 50) + (eff.npcDelta.trust || 0)));
+            rec.standing = Math.max(0, Math.min(100, (rec.standing ?? 50) + (eff.npcDelta.standing || 0)));
+            rec.deterrence = Math.max(0, Math.min(100, (rec.deterrence ?? 50) + (eff.npcDelta.deterrence || 0)));
+          }
+          if (eff.boostElectorId) {
+            const el = s.politics.electors.find(x => x.id === eff.boostElectorId);
+            if (el) el.leaning = 'eldar_garamov';
+          }
+          if (!Array.isArray(s.politics.resolvedEventIds)) s.politics.resolvedEventIds = [];
+          if (!s.politics.resolvedEventIds.includes(ev.id)) s.politics.resolvedEventIds.push(ev.id);
+          s.politics.lastEventDay = (s.meta.totalDaysElapsed || 0) + 1;
+          s.politics.activeDilemma = null;
+          feedback = eff.chronicle || `${ev.title}: ${choice.label}`;
+          this.logChronicle('Royal Dilemma', feedback);
+          this.awardSkillXp('compact_law', 10);
+          this.evaluateCampaignEndings();
+        }
+        break;
+      }
     }
 
     if (feedback) {
@@ -658,6 +703,16 @@ export class GameSimulation {
       const factionEvents = tickDailyFactionAI(s, this.graph, this.rng);
       for (const ev of factionEvents) this.logChronicle('Geopolitics', ev);
 
+      // Dynamic Illustrated Royal Court & Frontier Dilemma trigger
+      if (!s.politics.activeDilemma) {
+        const nextDilemma = pickNextTriggeredDilemma(s);
+        if (nextDilemma) {
+          s.politics.activeDilemma = nextDilemma;
+          s.meta.paused = true;
+          this.emit('dilemma', nextDilemma);
+        }
+      }
+
       // 6. Weekly Pulse
       if (s.meta.totalDaysElapsed % 7 === 0) {
         const aiEvents = tickUtilityAIWeekly(s, this.graph, this.rng);
@@ -762,6 +817,18 @@ export class GameSimulation {
 
   getElectorSupportCount() {
     return this.state.politics.electors.filter(e => e.leaning === 'eldar_garamov').length;
+  }
+
+  triggerDilemma(eventId = null) {
+    const ev = eventId
+      ? DILEMMA_EVENTS.find(d => d.id === eventId)
+      : (DILEMMA_EVENTS.find(d => !(this.state.politics.resolvedEventIds || []).includes(d.id)) || DILEMMA_EVENTS[0]);
+    if (!ev) return null;
+    this.state.politics.activeDilemma = ev;
+    this.state.meta.paused = true;
+    this.emit('dilemma', ev);
+    this.emit('stateChanged', this.state);
+    return ev;
   }
 
   getActiveSkillModifiers() {

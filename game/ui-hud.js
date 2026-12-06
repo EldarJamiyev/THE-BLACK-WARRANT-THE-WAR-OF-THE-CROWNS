@@ -161,6 +161,31 @@ export const LEFT_DRAWERS = [
   { id: 'chronicle',    icon: '▤', label: 'Chronicle & Decrees',    hotkey: 'F12' }
 ];
 
+export function renderLeftRailHTML(sim, activeDrawerId = null) {
+  const s = sim?.state || {};
+  const openCases = (s.politics?.highCourtCases || []).filter(c => !c.resolved).length;
+  const activeBuilds = (s.economy?.constructionQueue || []).length;
+  const musterActive = (s.logistics?.blackBanner?.musterHoursRemaining || 0) > 0 ? '!' : 0;
+  const activeHooks = (s.roguery?.hooks || []).length;
+  const unreadAlerts = (s.alerts || []).filter(a => !a.read).length;
+  const badges = {
+    court: openCases,
+    construction: activeBuilds,
+    military: musterActive,
+    intrigue: activeHooks,
+    diplomacy: unreadAlerts > 0 ? unreadAlerts : (sim?.getElectorSupportCount?.() < 4 ? 0 : 0)
+  };
+  return LEFT_DRAWERS.map(d => {
+    const b = badges[d.id];
+    const badgeHtml = b ? `<span class="rail-badge">${esc(b)}</span>` : '';
+    return `
+      <button type="button" class="rail-btn ${activeDrawerId === d.id ? 'active' : ''}" data-drawer="${d.id}" data-tooltip="${esc(d.label)} (${esc(d.hotkey)})" title="${esc(d.label)} (${esc(d.hotkey)})" aria-label="${esc(d.label)}">
+        ${d.icon}${badgeHtml}
+      </button>
+    `;
+  }).join('');
+}
+
 export const BOTTOM_DOCK = [
   { id: 'character',    key: 'C',  label: '1,000 Skills' },
   { id: 'inventory',    key: 'I',  label: '3-Outfits' },
@@ -1171,6 +1196,10 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
   const isLoading = Boolean(bridgeState.isLoading);
   const rpMode = bridgeState.rpMode || 'say';
   const lastError = bridgeState.lastError || null;
+  const topicsExpanded = Boolean(bridgeState.topicsExpanded);
+  const lastDelta = bridgeState.lastDelta || null;
+  const isSpeakingNow = Boolean(voiceNarrator.getPlaybackState().isSpeaking);
+  const locArt = CANON_SETTLEMENTS.find(s => s.id === character.locationId)?.art || ART_ASSETS.locations.blackthorneKeep;
   const userCfg = getAIEngineSettings();
   const activeModel = userCfg.model || getGeminiBridgeStatus().model || OPENROUTER_FREE_MODEL_CHOICES[0];
 
@@ -1187,13 +1216,24 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
       <!-- LEFT COLUMN: Portrait, Voice Tone, Relationship Gauges & Memories -->
       <aside class="dialogue-col-left">
         <div class="dialogue-portrait-frame">
+          <img class="dialogue-portrait-backdrop" src="./${esc(locArt)}" alt="" referrerPolicy="no-referrer">
           ${getCharacterPortraitMarkup(character, 'dialogue-portrait-img')}
         </div>
         <div>
           <h3 style="margin:0;font-family:var(--font-display);font-size:16px;color:var(--gold-bright)">${esc(character.name)}</h3>
           <small style="display:block;color:var(--ink-muted)">${esc(character.title)}</small>
-          <span class="rp-voice-pill" title="${esc(character.voice || '')}">${esc(character.toneTag || 'Compact Envoy')} · ${Math.round(character.pitchHz || 130)} Hz</span>
+          <span class="rp-voice-pill" title="${esc(character.voice || '')}">
+            ${esc(character.toneTag || 'Compact Envoy')} · ${Math.round(character.pitchHz || 130)} Hz
+            ${isSpeakingNow ? '<span class="voice-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}
+          </span>
         </div>
+        ${lastDelta ? `
+          <div class="rel-delta-row">
+            ${lastDelta.trust ? `<span class="rel-delta-pill ${lastDelta.trust < 0 ? 'neg' : ''}">${lastDelta.trust > 0 ? '+' : ''}${lastDelta.trust} Trust</span>` : ''}
+            ${lastDelta.standing ? `<span class="rel-delta-pill ${lastDelta.standing < 0 ? 'neg' : ''}">${lastDelta.standing > 0 ? '+' : ''}${lastDelta.standing} Standing</span>` : ''}
+            ${lastDelta.deterrence ? `<span class="rel-delta-pill ${lastDelta.deterrence < 0 ? 'neg' : ''}">${lastDelta.deterrence > 0 ? '+' : ''}${lastDelta.deterrence} Deterrence</span>` : ''}
+          </div>
+        ` : ''}
         <div class="rel-gauge">
           <div style="display:flex;justify-content:space-between"><span>Trust</span><strong class="tabular">${record.trust}</strong></div>
           <div class="rel-bar-track"><div class="rel-bar-fill" style="width:${record.trust}%;background:#57b278"></div></div>
@@ -1322,25 +1362,33 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
               `).join('')}
             </div>
           ` : ''}
-          <div>
-            <div class="stance-bar">
-              ${stances.map(st => `
-                <button type="button" class="stance-btn ${activeStanceId === st.id ? 'active' : ''}" data-action="pick-stance" data-stance="${st.id}" title="${esc(st.desc)}">
-                  ${esc(st.label)}
-                </button>
-              `).join('')}
-            </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <button type="button" class="cmd-btn" style="font-size:11px;padding:4px 9px" data-action="toggle-parley-topics">
+              ${topicsExpanded ? 'Hide Diplomacy Topics ▴' : `Suggested Diplomacy Topics (${availableTopics.length}) ▾`}
+            </button>
+            <span style="font-size:11px;color:var(--ink-muted)">Stance: <strong>${esc(stances.find(s => s.id === activeStanceId)?.label || activeStanceId)}</strong></span>
           </div>
-          <div class="topic-list">
-            ${availableTopics.length
-              ? availableTopics.map(t => `
-                  <button type="button" class="topic-choice-btn" data-action="speak-topic" data-char="${character.id}" data-topic="${t.id}">
-                    ${esc(t.label)}
+          ${topicsExpanded ? `
+            <div class="parley-topics-drawer">
+              <div class="stance-bar">
+                ${stances.map(st => `
+                  <button type="button" class="stance-btn ${activeStanceId === st.id ? 'active' : ''}" data-action="pick-stance" data-stance="${st.id}" title="${esc(st.desc)}">
+                    ${esc(st.label)}
                   </button>
-                `).join('')
-              : '<div style="padding:8px;color:var(--ink-muted);font-size:12px">Structured council topics settled. Speak freely above or present Story Card evidence on the right.</div>'
-            }
-          </div>
+                `).join('')}
+              </div>
+              <div class="topic-list">
+                ${availableTopics.length
+                  ? availableTopics.map(t => `
+                      <button type="button" class="topic-choice-btn" data-action="speak-topic" data-char="${character.id}" data-topic="${t.id}">
+                        ${esc(t.label)}
+                      </button>
+                    `).join('')
+                  : '<div style="padding:8px;color:var(--ink-muted);font-size:12px">Structured council topics settled. Speak freely above or present Story Card evidence on the right.</div>'
+                }
+              </div>
+            </div>
+          ` : ''}
         </div>
       </section>
 
@@ -1598,4 +1646,33 @@ export function renderMapLensesHTML(activeLens) {
       ${l.key ? `<span class="tabular" style="color:var(--gold)">[${l.key}]</span> ` : ''}${esc(l.label)}
     </button>
   `).join('');
+}
+
+export function renderDilemmaModalHTML(dilemma, sim) {
+  if (!dilemma) return '';
+  const day = (sim?.state?.meta?.totalDaysElapsed || 0) + 1;
+  return `
+    <div class="dilemma-card" role="dialog" aria-label="${esc(dilemma.title)}">
+      <div class="dilemma-banner">
+        <img src="./${esc(dilemma.art || ART_ASSETS.factions.warCouncil)}" alt="${esc(dilemma.title)}" referrerPolicy="no-referrer">
+        <div class="dilemma-banner-caption">
+          <small style="color:var(--gold);letter-spacing:0.12em;text-transform:uppercase">Campaign Day ${day} · ${esc(dilemma.category)}</small>
+          <h2 style="margin:4px 0 0;font-family:var(--font-display);font-size:20px;color:var(--gold-bright)">${esc(dilemma.title)}</h2>
+        </div>
+      </div>
+      <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+        <div class="vellum-inlay" style="padding:14px 16px;font-size:15px;line-height:1.58;color:#231b13">
+          ${esc(dilemma.summary)}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${(dilemma.choices || []).map(ch => `
+            <button type="button" class="dilemma-choice-btn" data-action="resolve-dilemma" data-event="${esc(dilemma.id)}" data-choice="${esc(ch.id)}">
+              <strong style="color:var(--gold-bright);font-size:14px">${esc(ch.label)}</strong>
+              <small style="color:#8ec8a2;font-family:var(--font-mono);font-size:11px">${esc(ch.preview)}</small>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
 }

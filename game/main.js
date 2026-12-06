@@ -21,6 +21,7 @@ import { storyCardBridge } from './story-card-bridge.js';
 import {
   LEFT_DRAWERS,
   BOTTOM_DOCK,
+  renderLeftRailHTML,
   renderTopMetrics,
   renderOutlinerTimers,
   renderDrawerContent,
@@ -29,7 +30,8 @@ import {
   renderWarCouncilHTML,
   renderWritDrafterHTML,
   renderAISettingsModalHTML,
-  renderMapLensesHTML
+  renderMapLensesHTML,
+  renderDilemmaModalHTML
 } from './ui-hud.js';
 import {
   AI_ENGINE_PRESETS,
@@ -118,6 +120,11 @@ class BlackWarrantApp {
       if (type === 'alert') {
         audio.playWarHorn();
         this.showFeedback(payload.title);
+      }
+      if (type === 'dilemma' && payload) {
+        audio.playSealStamp();
+        audio.setMusicMood('parley');
+        this.openDilemmaModal(payload);
       }
       if (type === 'stateChanged' || type === 'tick') {
         this.refreshHUD();
@@ -227,6 +234,11 @@ class BlackWarrantApp {
         audio.playWarHorn();
         this.showFeedback(payload.title);
       }
+      if (type === 'dilemma' && payload) {
+        audio.playSealStamp();
+        audio.setMusicMood('parley');
+        this.openDilemmaModal(payload);
+      }
       if (type === 'stateChanged' || type === 'tick') {
         this.refreshHUD();
       }
@@ -236,18 +248,15 @@ class BlackWarrantApp {
     this.activeDrawerId = null;
     this.closeDrawer();
     this.closeModal();
+    audio.setMusicMood('world');
     this.refreshHUD();
     this.renderTutorial();
   }
 
   initStaticChrome() {
-    // Left 12 Paradox Statecraft Rail
+    // Left 12 Paradox Statecraft Rail with tooltips & live badges
     const rail = document.getElementById('leftStatecraftRail');
-    rail.innerHTML = LEFT_DRAWERS.map(d => `
-      <button type="button" class="rail-btn" data-drawer="${d.id}" title="${d.label} (${d.hotkey})" aria-label="${d.label}">
-        ${d.icon}
-      </button>
-    `).join('');
+    rail.innerHTML = renderLeftRailHTML(this.sim, this.activeDrawerId);
 
     // Bottom Bannerlord RPG Command Dock
     const dock = document.getElementById('bottomRpgDock');
@@ -770,6 +779,19 @@ class BlackWarrantApp {
         audio.playClick();
         this.sim.enqueueCommand({ type: 'INTERCEPT_COURIER', partyId: actEl.dataset.id });
         this.renderDrawer();
+      } else if (action === 'toggle-parley-topics') {
+        audio.playClick();
+        this.parleyBridgeState.topicsExpanded = !this.parleyBridgeState.topicsExpanded;
+        this.renderActiveParley();
+      } else if (action === 'resolve-dilemma') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({
+          type: 'RESOLVE_DILEMMA',
+          eventId: actEl.dataset.event,
+          choiceId: actEl.dataset.choice
+        });
+        this.closeModal();
+        this.refreshHUD();
       } else if (action === 'pick-stance') {
         audio.playClick();
         this.activeStance = actEl.dataset.stance;
@@ -843,19 +865,35 @@ class BlackWarrantApp {
         this.renderActiveParley();
       } else if (action === 'speak-topic') {
         audio.playSealStamp();
-        const res = this.roleplay.resolveStanceChoice(actEl.dataset.char, actEl.dataset.topic, this.activeStance);
+        const cid = actEl.dataset.char;
+        const prev = this.sim.state.npcMemories?.[cid] || { trust: 50, standing: 50, deterrence: 50 };
+        const res = this.roleplay.resolveStanceChoice(cid, actEl.dataset.topic, this.activeStance);
+        const nextRec = this.sim.state.npcMemories?.[cid] || prev;
+        this.parleyBridgeState.lastDelta = {
+          trust: Math.round((nextRec.trust ?? 50) - (prev.trust ?? 50)),
+          standing: Math.round((nextRec.standing ?? 50) - (prev.standing ?? 50)),
+          deterrence: Math.round((nextRec.deterrence ?? 50) - (prev.deterrence ?? 50))
+        };
         this.parleyTranscript.push(res.reply);
-        this.activeParley = this.roleplay.openParley(actEl.dataset.char);
+        this.activeParley = this.roleplay.openParley(cid);
         this.renderActiveParley();
         if (getVoiceSettings().autoVoice && res.reply) {
           voiceNarrator.speakParleyMessage(res.reply, this.activeParley?.character);
         }
       } else if (action === 'present-evidence') {
         audio.playSealStamp();
-        const res = this.roleplay.presentEvidenceCard(actEl.dataset.char, actEl.dataset.card);
+        const cid = actEl.dataset.char;
+        const prev = this.sim.state.npcMemories?.[cid] || { trust: 50, standing: 50, deterrence: 50 };
+        const res = this.roleplay.presentEvidenceCard(cid, actEl.dataset.card);
         if (res) {
+          const nextRec = this.sim.state.npcMemories?.[cid] || prev;
+          this.parleyBridgeState.lastDelta = {
+            trust: Math.round((nextRec.trust ?? 50) - (prev.trust ?? 50)),
+            standing: Math.round((nextRec.standing ?? 50) - (prev.standing ?? 50)),
+            deterrence: Math.round((nextRec.deterrence ?? 50) - (prev.deterrence ?? 50))
+          };
           this.parleyTranscript.push(res.reply);
-          this.activeParley = this.roleplay.openParley(actEl.dataset.char);
+          this.activeParley = this.roleplay.openParley(cid);
           this.renderActiveParley();
           if (getVoiceSettings().autoVoice && res.reply) {
             voiceNarrator.speakParleyMessage(res.reply, this.activeParley?.character);
@@ -1073,6 +1111,14 @@ class BlackWarrantApp {
           this.updateBattleToolbar();
           return;
         }
+        const abMap = { q: 'rally', w: 'brace', e: 'volley', r: 'wedge' };
+        const abId = abMap[e.key.toLowerCase()];
+        if (abId && this.activeBattle.phase === 'active') {
+          if (this.activeBattle.triggerAbility(abId)) {
+            audio.playWarHorn();
+            this.updateBattleToolbar();
+          }
+        }
         return;
       }
 
@@ -1200,6 +1246,7 @@ class BlackWarrantApp {
     this.activeSettlement = null;
     this.activeParley = this.roleplay.openParley(charId);
     this.activeStance = 'sovereign_law';
+    audio.setMusicMood('parley');
     this.parleyTranscript = [{
       speaker: this.activeParley.character.name,
       text: this.activeParley.speech,
@@ -1215,6 +1262,8 @@ class BlackWarrantApp {
       rpMode: 'say',
       lastPlayerPrompt: null,
       variationCount: 0,
+      topicsExpanded: false,
+      lastDelta: null,
       isLoading: false
     };
     this.renderActiveParley();
@@ -1253,6 +1302,8 @@ class BlackWarrantApp {
     }
     this.parleyBridgeState.lastError = null;
     this.parleyBridgeState.isLoading = true;
+    const prevRec = this.sim.state.npcMemories?.[charId] || { trust: 50, standing: 50, deterrence: 50 };
+    const prevSnap = { trust: prevRec.trust ?? 50, standing: prevRec.standing ?? 50, deterrence: prevRec.deterrence ?? 50 };
     this.renderActiveParley();
     const res = await this.roleplay.submitPlayerMessage(
       charId,
@@ -1269,6 +1320,13 @@ class BlackWarrantApp {
     if (res?.error) {
       this.parleyBridgeState.lastError = { code: res.errorCode, message: res.errorMessage };
     } else if (res) {
+      const nextRec = this.sim.state.npcMemories?.[charId] || prevSnap;
+      const dtTrust = Math.round((nextRec.trust ?? 50) - prevSnap.trust);
+      const dtStand = Math.round((nextRec.standing ?? 50) - prevSnap.standing);
+      const dtDet = Math.round((nextRec.deterrence ?? 50) - prevSnap.deterrence);
+      this.parleyBridgeState.lastDelta = (dtTrust || dtStand || dtDet)
+        ? { trust: dtTrust, standing: dtStand, deterrence: dtDet }
+        : null;
       this.parleyTranscript.push({
         speaker: this.activeParley?.character?.name || 'Envoy',
         text: res.reply,
@@ -1343,8 +1401,18 @@ class BlackWarrantApp {
   openWarCouncilModal() {
     this.activeSettlement = null;
     this.activeParley = null;
+    audio.setMusicMood('parley');
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderWarCouncilHTML(null, false);
+    backdrop.classList.add('open');
+  }
+
+  openDilemmaModal(dilemma) {
+    if (!dilemma) return;
+    this.activeSettlement = null;
+    this.activeParley = null;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderDilemmaModalHTML(dilemma, this.sim);
     backdrop.classList.add('open');
   }
 
@@ -1385,12 +1453,16 @@ class BlackWarrantApp {
     this.closeModal();
     this.closeDrawer();
     this.sim.state.meta.paused = true;
+    audio.setMusicMood('battle');
     this.activeBattle = new TacticalBattleEngine({
       scenarioId,
       locationId,
       playerStrength: Math.max(200, this.sim.state.logistics.blackBanner.mobilizedStrength),
       skillModifiers: this.sim.getActiveSkillModifiers()
     });
+    const plateKey = this.activeBattle.scenario.terrainType || this.activeBattle.scenario.baseScenarioId || scenarioId;
+    const plateImg = this.mapRenderer?.terrainBaker?.getBattlefieldPlate?.(plateKey) || null;
+    if (plateImg) this.activeBattle.setBackdropImage(plateImg);
 
     const backdrop = document.getElementById('battleModalBackdrop');
     backdrop.classList.add('open');
@@ -1459,6 +1531,19 @@ class BlackWarrantApp {
         this.updateBattleToolbar();
       });
     });
+
+    document.querySelectorAll('[data-battle-ability]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!this.activeBattle || this.activeBattle.phase !== 'active') {
+          this.showFeedback('Click Start Engagement before triggering Commander Abilities.');
+          return;
+        }
+        if (this.activeBattle.triggerAbility(btn.dataset.battleAbility)) {
+          audio.playWarHorn();
+          this.updateBattleToolbar();
+        }
+      });
+    });
   }
 
   updateBattleToolbar() {
@@ -1468,6 +1553,14 @@ class BlackWarrantApp {
     startBtn.style.display = b.phase === 'deployment' ? 'inline-flex' : 'none';
     document.querySelectorAll('[data-battle-div]').forEach(btn => {
       btn.classList.toggle('gold', Number(btn.dataset.battleDiv) === b.selectedDivision);
+    });
+    const states = b.getAbilityStates();
+    document.querySelectorAll('[data-battle-ability]').forEach(btn => {
+      const st = states.find(s => s.id === btn.dataset.battleAbility);
+      if (!st) return;
+      const isReady = b.phase === 'active' && st.ready;
+      btn.classList.toggle('gold', isReady);
+      btn.textContent = st.ready ? `[${st.key}] ${st.label}` : `[${st.key}] ${Math.ceil(st.cd)}s`;
     });
     const statusEl = document.getElementById('battleLogLine');
     if (b.aftermath) {
@@ -1485,12 +1578,14 @@ class BlackWarrantApp {
       this.refreshHUD();
     }
     this.activeBattle = null;
+    audio.setMusicMood('world');
     document.getElementById('battleModalBackdrop').classList.remove('open');
   }
 
   closeModal() {
     this.activeSettlement = null;
     this.activeParley = null;
+    audio.setMusicMood('world');
     document.getElementById('modalBackdrop').classList.remove('open');
   }
 
@@ -1550,6 +1645,8 @@ class BlackWarrantApp {
 
   refreshHUD() {
     document.getElementById('topMetricsStrip').innerHTML = renderTopMetrics(this.sim);
+    const rail = document.getElementById('leftStatecraftRail');
+    if (rail) rail.innerHTML = renderLeftRailHTML(this.sim, this.activeDrawerId);
     this.refreshClockUI();
     this.refreshOutlinerOnly();
     if (this.activeDrawerId) this.renderDrawer();

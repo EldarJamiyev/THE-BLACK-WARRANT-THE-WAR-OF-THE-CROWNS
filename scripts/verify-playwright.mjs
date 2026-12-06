@@ -208,9 +208,9 @@ async function main() {
       const srcs = imgs.map(i => i.getAttribute('src') || '');
       return {
         count: imgs.length,
-        hasEdric: srcs.some(s => s.includes('prince-edric-aldricson.jpg')),
-        hasRoderic: srcs.some(s => s.includes('duke-roderic-vael.jpg')),
-        hasMaerwynn: srcs.some(s => s.includes('lady-maerwynn-solmere.jpg')),
+        hasEdric: srcs.some(s => s.includes('prince-edric-aldricson.')),
+        hasRoderic: srcs.some(s => s.includes('duke-roderic-vael.')),
+        hasMaerwynn: srcs.some(s => s.includes('lady-maerwynn-solmere.')),
         brokenCount: imgs.filter(i => !i.complete || i.naturalWidth === 0).length
       };
     })()`);
@@ -291,6 +291,14 @@ async function main() {
     const battleShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-battle.png'), Buffer.from(battleShot.data, 'base64'));
     await cdp.eval(`window.__BLACK_WARRANT_APP__.closeBattleTable()`);
+
+    // Trigger & screenshot Illustrated Royal Court Dilemma Modal, then resolve cleanly
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.sim.triggerDilemma('evt_rovan_winter_ultimatum')`);
+    await new Promise(r => setTimeout(r, 350));
+    const dilemmaShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync(path.join(OUT_DIR, 'verify-dilemma.png'), Buffer.from(dilemmaShot.data, 'base64'));
+    await cdp.eval(`document.querySelector('[data-action="resolve-dilemma"]')?.click()`);
+    await new Promise(r => setTimeout(r, 200));
 
     // Save IndexedDB quickSave and reload page
     await cdp.eval(`window.__BLACK_WARRANT_APP__.quickSave()`);

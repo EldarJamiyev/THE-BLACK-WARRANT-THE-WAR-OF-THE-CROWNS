@@ -157,24 +157,32 @@ for (let py = 0; py < H; py++) {
     const u = wx / WORLD_WIDTH;
     const idx = py * W + px;
 
-    const canonElev = sampleWorldElevation(wx, wy);
+    const canonRaw = sampleWorldElevation(wx, wy);
     const moist = sampleWorldMoisture(wx, wy);
+
+    // Give Hollow Crown obsidian island jagged dark-volcanic peninsula fingers & coves
+    let canonElev = canonRaw;
+    if (wx > 13400 && wy > 5300) {
+      const hx = (wx - 14850) / 720;
+      const hy = (wy - 6540) / 560;
+      const hdist = Math.hypot(hx, hy);
+      if (hdist < 1.5) {
+        const hang = Math.atan2(hy, hx);
+        const jagged = (Math.sin(hang * 5 + 0.8) * 0.14 + Math.cos(hang * 9 - 1.1) * 0.09 + (organicFbm(u * 24, v * 24, 3, 9109) - 0.5) * 0.24);
+        canonElev = canonRaw + jagged * Math.max(0, 1.3 - hdist);
+      }
+    }
 
     let elev = canonElev;
     let steppeDryness = 0.0;
     let forestCanopy = 0.0;
 
     if (canonElev < 0.0) {
-      // Smooth northern ocean bathymetry without vertical repeating wave bands
-      const oceanNoise = (organicFbm(u * 12, v * 12, 3, 5591) - 0.5) * 0.06;
-      if (wy < 2200 && wx > 4000 && wx < 11800) {
-        // Blend away repetitive canonElev sinusoidal ocean trenches far north of shore
-        const deepFade = smoothstep(-0.04, -0.22, canonElev);
-        const shelfBase = -Math.min(0.65, Math.hypot((wx - 8200) / 7200, (wy - 3900) / 3600) - 0.45);
-        elev = Math.min(-0.005, canonElev * (1 - deepFade) + Math.min(canonElev, shelfBase) * deepFade + oceanNoise * 0.5);
-      } else {
-        elev = Math.max(-1.0, Math.min(-0.004, canonElev + oceanNoise * 0.35));
-      }
+      // Smooth global northern fjord & open-sea bathymetry fade (eliminates vertical streaks at top edge)
+      const oceanNoise = (organicFbm(u * 12, v * 12, 3, 5591) - 0.5) * 0.045;
+      const fjordMask = smoothstep(-0.002, -0.085, canonElev);
+      const radialOcean = -Math.max(0.08, Math.min(0.75, Math.hypot((wx - 8200) / 7600, (wy - 3950) / 3750) - 0.35));
+      elev = Math.min(-0.004, canonElev * (1 - fjordMask * 0.85) + radialOcean * (fjordMask * 0.85) + oceanNoise * 0.35);
     } else {
       const coastFade = smoothstep(0.0, 0.095, canonElev);
       // Varied piedmont rolling hills across interior continent (never flat play-doh)
@@ -229,10 +237,12 @@ for (let py = 0; py < H; py++) {
       const sculpted = interiorRolling + mountainAdd * 0.92;
       elev = Math.min(1.0, canonElev * (1 - coastFade) + sculpted * coastFade);
 
-      // Keep Blackfen Marsh & Ordel alluvial floodplains lower than uplands
-      const dBlackfen = Math.hypot((wx - 7450) / 720, (wy - 4680) / 520);
-      if (dBlackfen < 1.0) {
-        elev = Math.min(elev, 0.045 + dBlackfen * 0.14);
+      // Smooth organic Blackfen Marsh depression (no sharp circular bowl rim!)
+      const blackfenJitter = (organicFbm(u * 16.0, v * 16.0, 3, 4567) - 0.5) * 0.35;
+      const dBlackfen = Math.hypot((wx - 7450) / 760, (wy - 4680) / 560) + blackfenJitter;
+      if (dBlackfen < 1.1) {
+        const marshBlend = 1.0 - smoothstep(0.25, 1.1, dBlackfen);
+        elev = elev * (1.0 - marshBlend * 0.72) + (0.04 + organicFbm(u * 20, v * 20, 3, 771) * 0.04) * (marshBlend * 0.72);
       }
 
       // Rich continuous biome weights for Blender shader

@@ -182,6 +182,14 @@ export class TacticalBattleEngine {
     this.elapsedSec = 0;
     this.hitstop = 0;
     this.shakeTrauma = 0;
+    this.battlePlateImg = options.battlePlateImg || null;
+    this.abilities = {
+      rally:  { id: 'rally',  key: 'Q', label: 'Banner Rally',    cd: 0, maxCd: 18 },
+      brace:  { id: 'brace',  key: 'W', label: 'Ironwatch Brace', cd: 0, maxCd: 20 },
+      volley: { id: 'volley', key: 'E', label: 'Bolt Storm',      cd: 0, maxCd: 15 },
+      wedge:  { id: 'wedge',  key: 'R', label: 'Lancer Wedge',    cd: 0, maxCd: 22 }
+    };
+    this.battleMarks = [];
 
     this.supplyWagon = { x: 180, y: 500, stockLeft: 4800 };
 
@@ -596,6 +604,59 @@ export class TacticalBattleEngine {
     return this.terrain[r * GRID_COLS + c];
   }
 
+  setBackdropImage(img) {
+    this.battlePlateImg = img || null;
+  }
+
+  getAbilityStates() {
+    return Object.values(this.abilities).map(a => ({ ...a, ready: a.cd <= 0.01 }));
+  }
+
+  triggerAbility(abilityId) {
+    const ab = this.abilities[abilityId];
+    if (!ab || ab.cd > 0.01) return false;
+    const players = this.units.filter(u => u.side === 'player' && u.men > 0 && !u.routed);
+    if (!players.length) return false;
+    ab.cd = ab.maxCd;
+
+    if (abilityId === 'rally') {
+      for (const u of players) {
+        u.morale = Math.min(100, u.morale + 22);
+        this.spawnParticle(u.x, u.y - 22, 0, -24, '#f5d284', 0.9, 'callout', { text: '+22 MORALE' });
+      }
+      this.battleLog.unshift('Black Banner Rally sounded! All divisions regain +22 Morale.');
+    } else if (abilityId === 'brace') {
+      for (const u of players) {
+        u.bracedSec = 8.0;
+        this.spawnParticle(u.x, u.y - 22, 0, -22, '#9ec9f2', 0.9, 'callout', { text: 'BRACED +45% DEF' });
+      }
+      this.battleLog.unshift('Ironwatch Brace ordered! Shieldwalls lock spears (+45% Defense for 8s).');
+    } else if (abilityId === 'volley') {
+      const enemies = this.units.filter(u => u.side === 'enemy' && u.men > 0 && !u.routed);
+      for (const u of players) {
+        if (u.type === 'archers' && enemies.length && u.ammo > 0) {
+          u.rangedCooldown = 0;
+          const target = enemies.reduce((best, e) =>
+            Math.hypot(e.x - u.x, e.y - u.y) < Math.hypot(best.x - u.x, best.y - u.y) ? e : best, enemies[0]);
+          const kills = Math.max(2, Math.round(u.men * 0.075 * (u.attack / Math.max(8, target.defense))));
+          this.applyCasualties(target, kills, true);
+          u.ammo = Math.max(0, u.ammo - 1);
+          this.spawnParticle(u.x, u.y, 0, 0, '#ffe49e', 0.65, 'volley_arc', { sx: u.x, sy: u.y, tx: target.x, ty: target.y });
+          this.spawnParticle(u.x, u.y - 24, 0, -22, '#ffe49e', 0.9, 'callout', { text: 'BOLT STORM!' });
+        }
+      }
+      this.battleLog.unshift('Frostbow Bolt Storm loosed at maximum draw!');
+    } else if (abilityId === 'wedge') {
+      for (const u of players) {
+        u.wedgeSec = 7.0;
+        this.spawnParticle(u.x, u.y - 22, 0, -24, '#e8a472', 0.9, 'callout', { text: 'WEDGE CHARGE!' });
+      }
+      this.shakeTrauma = Math.min(0.65, this.shakeTrauma + 0.18);
+      this.battleLog.unshift('Ravenshield Wedge ordered! Charge speed & shock impact surged for 7s.');
+    }
+    return true;
+  }
+
   spawnParticle(x, y, vx, vy, color, maxLife = 0.45, kind = 'spark', extra = {}) {
     const p = this.particlePool[this.particleHead];
     this.particleHead = (this.particleHead + 1) % this.particlePool.length;
@@ -626,8 +687,13 @@ export class TacticalBattleEngine {
       p.life -= dt;
       if (p.life <= 0) p.active = false;
     }
+    for (const ab of Object.values(this.abilities)) {
+      if (ab.cd > 0) ab.cd = Math.max(0, ab.cd - dt);
+    }
     for (const u of this.units) {
       if (u.hitFlash > 0) u.hitFlash = Math.max(0, u.hitFlash - dt);
+      if (u.bracedSec > 0) u.bracedSec = Math.max(0, u.bracedSec - dt);
+      if (u.wedgeSec > 0) u.wedgeSec = Math.max(0, u.wedgeSec - dt);
     }
 
     if (this.phase !== 'active' || this.paused) return;
@@ -712,8 +778,9 @@ export class TacticalBattleEngine {
       const terrainSpeedMult = curTile === 1 ? 0.48 : curTile === 5 ? 0.78 : 1.0;
 
       if (dist > 6) {
-        const vx = (dx / dist) * u.speed * form.speedMult * terrainSpeedMult;
-        const vy = (dy / dist) * u.speed * form.speedMult * terrainSpeedMult;
+        const wedgeSpeedMult = u.wedgeSec > 0 ? 1.45 : 1.0;
+        const vx = (dx / dist) * u.speed * form.speedMult * terrainSpeedMult * wedgeSpeedMult;
+        const vy = (dy / dist) * u.speed * form.speedMult * terrainSpeedMult * wedgeSpeedMult;
         const nextX = Math.max(40, Math.min(BATTLE_W - 40, u.x + vx * dt));
         const nextY = Math.max(40, Math.min(BATTLE_H - 40, u.y + vy * dt));
         const nextTile = this.getTileAt(nextX, nextY);
@@ -722,6 +789,9 @@ export class TacticalBattleEngine {
           u.y = nextY;
           u.facing = Math.atan2(vy, vx);
           u.stamina = Math.max(15, u.stamina - dt * 1.1);
+          if ((u.type === 'cavalry' || u.wedgeSec > 0) && Math.floor(this.elapsedSec * 12) % 3 === 0) {
+            this.spawnParticle(u.x - Math.cos(u.facing) * 18, u.y - Math.sin(u.facing) * 18, -vx * 0.15, -vy * 0.15, 'rgba(186, 174, 146, 0.45)', 0.45, 'dust');
+          }
         } else {
           const steerY = this.scenario.terrainType === 'walled_siege'
             ? (u.y < 500 ? 340 : 660)
@@ -745,9 +815,12 @@ export class TacticalBattleEngine {
         this.spawnParticle(u.x, u.y, 0, 0, '#f3e1b6', 0.55, 'volley_arc', {
           sx: u.x, sy: u.y, tx: nearest.x, ty: nearest.y
         });
+        if (this.battleMarks.length < 80) {
+          this.battleMarks.push({ x: nearest.x + (Math.random() - 0.5) * 32, y: nearest.y + (Math.random() - 0.5) * 24, angle: Math.atan2(nearest.y - u.y, nearest.x - u.x) });
+        }
       }
 
-      // Melee Clash
+      // Melee Clash (with directional Flanking & Rear-Attack Morale Shock + Mud Traction Modifier)
       if (u.attackCooldown > 0) u.attackCooldown -= dt;
       if (nearestDist <= 56 && u.attackCooldown <= 0) {
         u.attackCooldown = 0.85;
@@ -755,10 +828,29 @@ export class TacticalBattleEngine {
         const enForm = FORMATIONS[nearest.formation] || FORMATIONS.close;
         const staminaMult = 0.65 + 0.35 * (u.stamina / 100);
         const antiCavBonus = (nearest.type === 'cavalry' && myForm.antiCav) ? myForm.antiCav : 1.0;
-        const effectiveAtk = u.attack * myForm.chargeMult * staminaMult * antiCavBonus;
-        const effectiveDef = Math.max(8, nearest.defense * enForm.defenseMult);
+        const wedgeAtk = u.wedgeSec > 0 ? 1.35 : 1.0;
+        const bracedDef = nearest.bracedSec > 0 ? (1.45 * (u.type === 'cavalry' ? 1.35 : 1.0)) : 1.0;
+        const targetMud = this.getTileAt(nearest.x, nearest.y) === 1 ? 0.82 : 1.0;
+
+        // Flanking check: compare attacker position angle against defender's facing vector
+        const angToAtk = Math.atan2(u.y - nearest.y, u.x - nearest.x);
+        const facingDot = Math.cos(angToAtk - nearest.facing);
+        let flankMult = 1.0;
+        let extraMoraleShock = 0;
+        if (facingDot < -0.55) {
+          flankMult = 1.85;
+          extraMoraleShock = 10;
+          this.spawnParticle(nearest.x, nearest.y - 36, 0, -24, '#f5c278', 0.8, 'callout', { text: 'REAR SHOCK!' });
+        } else if (facingDot < 0.25) {
+          flankMult = 1.40;
+          extraMoraleShock = 5;
+          this.spawnParticle(nearest.x, nearest.y - 34, 0, -22, '#f1dfb2', 0.75, 'callout', { text: 'FLANKED!' });
+        }
+
+        const effectiveAtk = u.attack * myForm.chargeMult * staminaMult * antiCavBonus * wedgeAtk * flankMult;
+        const effectiveDef = Math.max(8, nearest.defense * enForm.defenseMult * bracedDef * targetMud);
         const kills = Math.max(1, Math.round((u.men * 0.048) * (effectiveAtk / effectiveDef)));
-        this.applyCasualties(nearest, kills, u.side === 'player');
+        this.applyCasualties(nearest, kills, u.side === 'player', extraMoraleShock);
         this.hitstop = 0.032;
         this.shakeTrauma = Math.min(0.65, this.shakeTrauma + 0.22);
         const mx = (u.x + nearest.x) * 0.5;
@@ -779,11 +871,11 @@ export class TacticalBattleEngine {
     }
   }
 
-  applyCasualties(target, kills, byPlayer) {
+  applyCasualties(target, kills, byPlayer, extraMoraleShock = 0) {
     target.men = Math.max(0, target.men - kills);
     target.hitFlash = 0.11;
     const lossFrac = kills / Math.max(1, target.maxMen);
-    target.morale = Math.max(0, target.morale - lossFrac * 95 - (byPlayer ? 2.4 : 1.4));
+    target.morale = Math.max(0, target.morale - lossFrac * 95 - (byPlayer ? 2.4 : 1.4) - extraMoraleShock);
     this.spawnParticle(target.x, target.y - 24, 0, -28, '#f0a8a8', 0.75, 'callout', { text: `-${kills}` });
     if (target.morale <= 16 && !target.routed && target.men > 0) {
       target.routed = true;
@@ -872,9 +964,26 @@ export class TacticalBattleEngine {
     ctx.translate(offX + sx, offY + sy);
     ctx.scale(scale, scale);
 
-    // 1. Draw Pre-Baked Painted Organic Biome Battlefield (zero exposed grid squares!)
-    if (this.backdropCanvas) {
+    // 1. Draw 2K Blender PBR Battlefield Plate (or fallback painted canvas while loading)
+    if (this.battlePlateImg && this.battlePlateImg.complete && this.battlePlateImg.naturalWidth > 0) {
+      ctx.drawImage(this.battlePlateImg, 0, 0, BATTLE_W, BATTLE_H);
+      ctx.strokeStyle = 'rgba(212, 179, 110, 0.44)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(6, 6, BATTLE_W - 12, BATTLE_H - 12);
+    } else if (this.backdropCanvas) {
       ctx.drawImage(this.backdropCanvas, 0, 0);
+    }
+
+    // Persistent spent arrow shafts from volleys
+    if (this.battleMarks.length) {
+      ctx.strokeStyle = 'rgba(232, 218, 184, 0.34)';
+      ctx.lineWidth = 1.4;
+      for (const m of this.battleMarks) {
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - Math.cos(m.angle) * 10, m.y - Math.sin(m.angle) * 10);
+        ctx.stroke();
+      }
     }
 
     // Deployment zone banner during deployment
@@ -947,7 +1056,7 @@ export class TacticalBattleEngine {
       ctx.fillRect(-form.w / 2, -form.h / 2, form.w, form.h);
       ctx.strokeRect(-form.w / 2, -form.h / 2, form.w, form.h);
 
-      // Directional facing banner chevron
+      // Directional facing banner chevron + fluttering war pennant
       ctx.fillStyle = strokeBase;
       ctx.beginPath();
       ctx.moveTo(form.w / 2 + 9, 0);
@@ -955,6 +1064,25 @@ export class TacticalBattleEngine {
       ctx.lineTo(form.w / 2 - 1, 6);
       ctx.closePath();
       ctx.fill();
+
+      const wave = Math.sin(this.elapsedSec * 7.5 + u.division) * 3.0;
+      ctx.fillStyle = u.side === 'player' ? '#d4b36e' : '#b84a4e';
+      ctx.beginPath();
+      ctx.moveTo(0, -form.h / 2 - 2);
+      ctx.lineTo(-14, -form.h / 2 - 8 + wave);
+      ctx.lineTo(-10, -form.h / 2 + 1);
+      ctx.closePath();
+      ctx.fill();
+
+      if (u.bracedSec > 0) {
+        ctx.strokeStyle = 'rgba(130, 195, 245, 0.78)';
+        ctx.lineWidth = 2.4;
+        ctx.strokeRect(-form.w / 2 - 3, -form.h / 2 - 3, form.w + 6, form.h + 6);
+      } else if (u.wedgeSec > 0) {
+        ctx.strokeStyle = 'rgba(244, 178, 96, 0.84)';
+        ctx.lineWidth = 2.4;
+        ctx.strokeRect(-form.w / 2 - 3, -form.h / 2 - 3, form.w + 6, form.h + 6);
+      }
 
       if (this.useNatoSymbols) {
         ctx.strokeStyle = '#f2ead7';

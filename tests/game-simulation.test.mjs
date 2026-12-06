@@ -38,9 +38,11 @@ import {
   TerrainChunkBaker,
   computeAnalyticalHillshade,
   BAKED_TEXTURE_PATHS,
-  BAKED_SPRITE_PATHS
+  BAKED_SPRITE_PATHS,
+  BATTLEFIELD_PLATE_PATHS
 } from '../game/terrain-baker.js';
-import { AUDIO_PACK, selectBestBrowserVoice, attachTimbreToUtterance } from '../game/audio.js';
+import { AUDIO_PACK, audio, selectBestBrowserVoice, attachTimbreToUtterance } from '../game/audio.js';
+import { DILEMMA_EVENTS, pickNextTriggeredDilemma } from '../game/events-deck.js';
 import {
   createInitialLogisticsState,
   orderBlackBannerMuster,
@@ -1099,4 +1101,67 @@ test('27. Cloud Neural TTS Proxy, 69-NPC Strict Gender Casting, Non-Robotic Brow
     resetSmartCooldowns();
     globalThis.fetch = origFetch;
   }
+});
+
+test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 16 Dilemma Events, WebP Portrait Thumbs & Adaptive Music', () => {
+  // 1) All 4 Blender Cycles battlefields exist & are non-empty
+  for (const [id, url] of Object.entries(BATTLEFIELD_PLATE_PATHS)) {
+    const rel = url.replace(/^\.\//, '');
+    assert.ok(fs.existsSync(rel), `Missing Blender battlefield WebP plate (${id}): ${rel}`);
+    assert.ok(fs.statSync(rel).size > 8000, `Battlefield plate unexpectedly small: ${rel}`);
+  }
+
+  // 2) Instant 160x160 portrait WebP thumbnails exist & wire cleanly on thumb classes with .jpg fallback
+  const edric = CANON_CHARACTERS.find(c => c.id === 'edric_aldricson');
+  const thumbHtml = getCharacterPortraitMarkup(edric, 'portrait-thumb');
+  assert.ok(thumbHtml.includes('assets/art/thumbs/prince-edric-aldricson.webp'));
+  assert.ok(thumbHtml.includes("onerror="), 'Thumb markup must keep automatic JPG fallback');
+  assert.ok(fs.existsSync('assets/art/thumbs/mahir-qadren.webp'), 'Missing fast WebP thumb for Mahir Qadren');
+
+  // 3) Tactical Battle Commander Abilities & Directional Flanking Shock
+  const battle = new TacticalBattleEngine({ scenarioId: 'valedorn_field', playerStrength: 400 });
+  battle.startBattle();
+  assert.equal(battle.triggerAbility('rally'), true, 'Banner Rally ability must trigger on active engagement');
+  assert.equal(battle.triggerAbility('rally'), false, 'Cooldown must prevent double trigger');
+  assert.equal(battle.triggerAbility('brace'), true, 'Ironwatch Brace ability must trigger');
+  assert.equal(battle.triggerAbility('volley'), true, 'Bolt Storm Volley ability must trigger');
+  assert.equal(battle.triggerAbility('wedge'), true, 'Lancer Wedge ability must trigger');
+  assert.ok(battle.units.some(u => u.side === 'player' && u.bracedSec > 0 && u.wedgeSec > 0));
+
+  // Verify Rear Shock flanking bonus cuts enemy morale faster than frontal hit
+  const enemy = battle.units.find(u => u.side === 'enemy');
+  const playerInf = battle.units.find(u => u.side === 'player' && u.type === 'infantry');
+  enemy.facing = 0; // facing East (+X)
+  playerInf.x = enemy.x - 30; // positioned West (-X = directly behind enemy!)
+  playerInf.y = enemy.y;
+  playerInf.attackCooldown = 0;
+  const moraleBefore = enemy.morale;
+  battle.step(0.04);
+  assert.ok(enemy.morale < moraleBefore - 8, `Expected rear attack shock morale drop, got ${moraleBefore} -> ${enemy.morale}`);
+
+  // 4) 16 Illustrated Dilemma Events & Deterministic Trigger/Resolution
+  assert.equal(DILEMMA_EVENTS.length, 16, 'Expected all 16 Royal Court & Frontier dilemma events');
+  for (const ev of DILEMMA_EVENTS) {
+    assert.ok(fs.existsSync(ev.art), `Missing canonical art for dilemma ${ev.id}: ${ev.art}`);
+    assert.equal(ev.choices.length, 3, `Dilemma ${ev.id} must offer 3 choices`);
+  }
+  const sim = new GameSimulation();
+  sim.state.meta.totalDaysElapsed = 2; // Day 3
+  const nextEv = pickNextTriggeredDilemma(sim.state);
+  assert.ok(nextEv && nextEv.id === 'evt_rovan_winter_ultimatum', 'Day 3 must trigger Rovan dispatch dilemma cleanly');
+  const triggered = sim.triggerDilemma('evt_goldmere_grain_convoy');
+  assert.ok(triggered && sim.state.politics.activeDilemma?.id === 'evt_goldmere_grain_convoy');
+  const grainBefore = sim.state.economy.grainStoresT;
+  sim.enqueueCommand({ type: 'RESOLVE_DILEMMA', eventId: 'evt_goldmere_grain_convoy', choiceId: 'escort_vanguard' });
+  assert.equal(sim.state.economy.grainStoresT, grainBefore + 220);
+  assert.equal(sim.state.politics.activeDilemma, null);
+  assert.ok(sim.state.politics.resolvedEventIds.includes('evt_goldmere_grain_convoy'));
+
+  // 5) Adaptive Music Mood setter
+  audio.setMusicMood('parley');
+  assert.equal(audio.musicMood, 'parley');
+  audio.setMusicMood('battle');
+  assert.equal(audio.musicMood, 'battle');
+  audio.setMusicMood('world');
+  assert.equal(audio.musicMood, 'world');
 });

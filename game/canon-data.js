@@ -2148,7 +2148,13 @@ export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img')
   const safeName = (character?.name || 'Envoy').replace(/"/g, '&quot;');
   const tier = getPortraitTier(character);
   if (tier === 1) {
-    return `<img class="${cssClass}" data-portrait-tier="1" src="./${character.art}" alt="${safeName}" referrerPolicy="no-referrer" decoding="async">`;
+    const isSmallThumb = cssClass.includes('thumb') || cssClass.includes('chip');
+    const thumbSrc = isSmallThumb
+      ? `./${character.art.replace('assets/art/characters/', 'assets/art/thumbs/').replace(/\.jpg$/i, '.webp')}`
+      : `./${character.art}`;
+    const decoding = isSmallThumb ? 'sync' : 'async';
+    const onErr = isSmallThumb ? ` onerror="this.onerror=null;this.src='./${character.art}'"` : '';
+    return `<img class="${cssClass}" data-portrait-tier="1" data-full-art="./${character.art}" src="${thumbSrc}" alt="${safeName}" referrerPolicy="no-referrer" decoding="${decoding}"${onErr}>`;
   }
   if (tier === 2) {
     const svgId = character.portraitSvgId ?? character.cardId;
