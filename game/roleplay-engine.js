@@ -7,9 +7,9 @@
  *   - Strict Anti-Loop Topic Registry: once a topic or evidence confrontation is resolved, it never repeats verbatim
  */
 
-import { STORY_CARDS } from './canon-data.js';
+import { STORY_CARDS, resolveLocationId } from './canon-data.js';
 import { CognitiveNPCBrain } from './npc-brain.js';
-import { buildCognitivePromptPacket, synthesizeOfflineDialogue } from './gemini-bridge.js';
+import { buildCognitivePromptPacket, synthesizeOfflineDialogue, generateCognitiveResponse } from './gemini-bridge.js';
 import { storyCardBridge } from './story-card-bridge.js';
 
 export const ROLEPLAY_STANCES = [
@@ -173,21 +173,153 @@ export class RoleplayEngine {
       record: updated,
       simState: this.sim.state,
       stanceId,
-      topicLabel: topicId.replace('topic_', '').replace(/_/g, ' ')
+      topicLabel: topicId.replace('topic_', '').replace(/_/g, ' '),
+      baselineReply: reply
     });
     const bridgeOut = synthesizeOfflineDialogue(packet);
-    const enrichedReply = bridgeOut?.canonCitations?.length
-      ? `${reply} [Archive: ${bridgeOut.canonCitations[0].split(':')[0]}]`
-      : reply;
+    const enrichedReply = bridgeOut?.reply_text || reply;
     this.sim.logChronicle('Parley', `Spoke with ${character.name} (${stanceId.replace(/_/g, ' ')}): Trust ${updated.trust}, Standing ${updated.standing}.`);
     this.sim.emit('stateChanged', this.sim.state);
 
     return {
       reply: enrichedReply,
+      mode: bridgeOut?.mode || 'OFFLINE_FALLBACK',
+      followUpHooks: bridgeOut?.follow_up_hooks || [],
       deltas: { trust: dTrust, standing: dStanding, deterrence: dDeterrence },
       record: updated,
       remainingTopics: this.getAvailableTopics(charId)
     };
+  }
+
+  /**
+   * Free-form live AI conversation pipeline: sends unrestricted player text + evidence
+   * to generateCognitiveResponse() (/api/npc/converse with Gemini->Groq->OpenRouter->Offline)
+   * and renders the actual validated response without hardcoded overrides.
+   */
+  async submitPlayerMessage(charId, playerText, attachedEvidenceIds = [], stanceId = 'sovereign_law') {
+    const cleanText = String(playerText || '').trim();
+    if (!cleanText) return null;
+    const character = this.brain.getCharacter(charId);
+    const record = this.brain.getRecord(charId);
+
+    const attachedEvidence = (attachedEvidenceIds || [])
+      .map(cid => STORY_CARDS.find(c => c.id === Number(cid)))
+      .filter(Boolean)
+      .map(c => `Card #${c.id} (${c.evidenceTag}): ${c.summary}`);
+
+    const aiOut = await generateCognitiveResponse({
+      character,
+      record,
+      simState: this.sim.state,
+      stanceId,
+      topicLabel: 'Free-Form Sovereign Parley',
+      playerPrompt: cleanText,
+      attachedEvidence
+    });
+
+    const deltas = aiOut.relationship_deltas || {};
+    const clampDelta = (v) => Math.max(-12, Math.min(12, Math.round(Number(v) || 0)));
+    const dTrust = clampDelta(deltas.trust);
+    const dStanding = clampDelta(deltas.standing);
+    const dDeterrence = clampDelta(deltas.deterrence);
+
+    const updated = this.brain.adjustRelations(
+      charId,
+      { trust: dTrust, standing: dStanding, deterrence: dDeterrence },
+      `Free parley: "${cleanText.slice(0, 48)}"`
+    );
+
+    if (Array.isArray(aiOut.memory_writes)) {
+      for (const mw of aiOut.memory_writes.slice(0, 2)) {
+        if (mw?.summary) updated.memories.unshift(`[${mw.kind || 'NOTE'}] ${String(mw.summary).slice(0, 140)}`);
+      }
+      updated.memories = updated.memories.slice(0, 24);
+    }
+
+    const elector = this.sim.state.politics.electors.find(e => e.characterId === charId);
+    if (elector && (dTrust + dStanding) > 0) {
+      elector.eldarSupport = Math.min(100, elector.eldarSupport + Math.max(1, Math.round((dTrust + dStanding) * 0.4)));
+      if (elector.eldarSupport >= 70) elector.leaning = 'eldar_garamov';
+    }
+
+    this.sim.awardSkillXp('diplomacy', 8);
+    this.sim.logChronicle('Parley', `Free parley with ${character.name} [${aiOut.mode}]: "${cleanText.slice(0, 60)}"`);
+    this.sim.emit('stateChanged', this.sim.state);
+
+    return {
+      reply: aiOut.reply_text || aiOut.text,
+      mode: aiOut.mode || 'OFFLINE_FALLBACK',
+      provider: aiOut.provider || 'offline',
+      emotionalState: aiOut.emotional_state,
+      hiddenThought: aiOut.hidden_thought || '',
+      followUpHooks: aiOut.follow_up_hooks || [],
+      proposedActions: aiOut.proposed_actions || [],
+      deltas: { trust: dTrust, standing: dStanding, deterrence: dDeterrence },
+      record: updated
+    };
+  }
+
+  /**
+   * Multi-NPC War Council Group Parley: queries 2-5 advisors on one strategic question.
+   */
+  async conveneWarCouncil(memberIds = ['aliya_jamiyeva', 'cedric_ravenshield', 'lucien_veyne', 'odran_voss'], playerQuestion = '') {
+    const cleanQ = String(playerQuestion || '').trim() || 'Advise House Garamov on our winter frontier, granary margin, and Valedorn posture.';
+    const responses = await Promise.all(
+      memberIds.slice(0, 5).map(async (cid) => {
+        const ch = this.brain.getCharacter(cid);
+        const rec = this.brain.getRecord(cid);
+        const out = await generateCognitiveResponse({
+          character: ch,
+          record: rec,
+          simState: this.sim.state,
+          stanceId: cid === 'cedric_ravenshield' ? 'black_warrant' : 'sovereign_law',
+          topicLabel: 'Blackthorne War Council',
+          playerPrompt: cleanQ
+        });
+        return {
+          characterId: ch.id,
+          name: ch.name,
+          title: ch.title,
+          mode: out.mode || 'OFFLINE_FALLBACK',
+          reply: out.reply_text || out.text
+        };
+      })
+    );
+    this.sim.logChronicle('War Council', `Convened ${responses.length} advisors: "${cleanQ.slice(0, 70)}"`);
+    return { question: cleanQ, responses };
+  }
+
+  /**
+   * Interactive Compact Writ & Wax-Seal Stamper: grants or revokes Domain frontier transit.
+   */
+  stampFrontierWrit({ recipientName = 'King Rovan III Envoy', polityId = 'garam', crossingId = 'frostgate', durationDays = 14, tariffPct = 3, grantAccess = true } = {}) {
+    const cleanCrossing = resolveLocationId(crossingId);
+    if (!this.sim.state.politics.writs) this.sim.state.politics.writs = [];
+    const writ = {
+      id: `writ_${Date.now()}`,
+      recipientName,
+      polityId,
+      crossingId: cleanCrossing,
+      durationDays: Number(durationDays) || 14,
+      tariffPct: Number(tariffPct) || 0,
+      granted: Boolean(grantAccess),
+      issuedDay: this.sim.state.meta.totalDaysElapsed + 1
+    };
+    this.sim.state.politics.writs.unshift(writ);
+
+    // Update matching courier/party Domain permit directly
+    for (const party of this.sim.state.parties) {
+      if (party.polityId === polityId) {
+        party.hasDomainPermit = Boolean(grantAccess);
+      }
+    }
+    this.sim.enqueueCommand({
+      type: 'FREE_TEXT_DECREE',
+      text: grantAccess
+        ? `Stamped Black Seal Entry Writ for ${recipientName} via ${cleanCrossing} (${durationDays}d, ${tariffPct}% toll).`
+        : `Sealed Closed-Frontier Denial against ${recipientName} at ${cleanCrossing} under the Garamov Compact.`
+    });
+    return writ;
   }
 
   /**

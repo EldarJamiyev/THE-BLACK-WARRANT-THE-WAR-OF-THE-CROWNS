@@ -1269,6 +1269,63 @@ body[data-state="paused"] #gameShell {
 .pause-stat-tile small { display: block; font-size: 10px; color: var(--ink-muted); text-transform: uppercase; }
 .pause-stat-tile strong { font-family: var(--font-mono); font-size: 15px; color: var(--gold-bright); }
 
+/* Free-Form AI Parley HUD, Status Pills & Wax Seal Styling */
+.ai-status-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 3px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ai-status-pill.live {
+  background: rgba(45, 138, 86, 0.24);
+  border: 1px solid #57b278;
+  color: #8ee5ae;
+}
+.ai-status-pill.offline {
+  background: rgba(180, 122, 32, 0.22);
+  border: 1px solid #d49638;
+  color: #f3c87d;
+}
+.parley-chat-form {
+  display: flex;
+  gap: 6px;
+}
+.parley-chat-form input {
+  flex: 1;
+  padding: 8px 10px;
+  background: #0d1119;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.player-speech-block {
+  padding: 8px 12px;
+  background: rgba(212, 179, 110, 0.12);
+  border-right: 3px solid var(--gold);
+  border-radius: 4px;
+  font-size: 13.5px;
+  color: #f4ead2;
+  align-self: flex-end;
+  max-width: 90%;
+}
+.ai-typing-indicator {
+  padding: 8px 10px;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--gold-bright);
+  border-left: 2px dashed var(--gold);
+}
+.ai-evidence-chip {
+  padding: 2px 6px;
+  background: rgba(212, 179, 110, 0.18);
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+}
+
 /* Interactive Minimap & 4-Tier Zoom Controls */
 .map-zoom-controls {
   position: fixed;

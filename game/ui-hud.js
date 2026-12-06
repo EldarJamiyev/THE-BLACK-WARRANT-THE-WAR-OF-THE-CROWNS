@@ -249,7 +249,11 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       </div>
       <div class="drawer-section">
         <h3>Sovereign Council & Literary Parley (${council.length} Sworn Officers)</h3>
-        <p style="margin:0 0 10px;font-size:13px;color:var(--ink-muted)">Select any adviser or officer for a 3-column literary parley grounded in the 548-card archive.</p>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--ink-muted)">Select any adviser for a 3-column free-form parley, convene the War Council roundtable, or stamp a Closed-Frontier Entry Writ.</p>
+        <div class="action-row" style="margin-bottom:10px">
+          <button type="button" class="cmd-btn gold" data-action="open-war-council">Convene War Council</button>
+          <button type="button" class="cmd-btn" data-action="open-writ-drafter">Stamp Frontier Writ</button>
+        </div>
         <div style="display:flex;flex-direction:column;gap:8px">
           ${council.map(c => `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;background:#10141d;border:1px solid var(--border-hairline);border-radius:5px">
@@ -1018,12 +1022,17 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
 /**
  * Render 3-Column Literary CRPG Dialogue Stage (Suzerain / Pentiment style).
  */
-export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, thoughtInfo) {
+export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, thoughtInfo, bridgeState = {}) {
   const { character, record, scene, interjection, stances, availableTopics, evidenceCards, extendedCards = [] } = parleyData;
+  const modeBadge = bridgeState.modeBadge || getGeminiBridgeStatus().modeBadge || 'OFFLINE_FALLBACK';
+  const isLive = modeBadge.startsWith('LIVE_');
+  const attachedIds = bridgeState.attachedEvidenceIds || [];
+  const followUpHooks = bridgeState.followUpHooks || [];
+  const isLoading = Boolean(bridgeState.isLoading);
 
   return `
     <div class="dialogue-stage" role="dialog" aria-label="Parley with ${esc(character.name)}">
-      <!-- LEFT COLUMN: Portrait, 3-Axis Relationship Gauges & Memories -->
+      <!-- LEFT COLUMN: Portrait, Relationship Gauges & Memories -->
       <aside class="dialogue-col-left">
         <div class="dialogue-portrait-frame">
           ${getCharacterPortraitMarkup(character, 'dialogue-portrait-img')}
@@ -1054,21 +1063,32 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
         ` : ''}
         <div>
           <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:5px">Recorded Memories</strong>
-          ${record.memories.slice(0, 4).map(m => `<div style="font-size:11px;color:var(--ink-muted);margin-bottom:4px">• ${esc(m)}</div>`).join('')}
+          ${record.memories.slice(0, 5).map(m => `<div style="font-size:11px;color:var(--ink-muted);margin-bottom:4px">• ${esc(m)}</div>`).join('')}
         </div>
       </aside>
 
-      <!-- CENTER COLUMN: Novel Prose, Companion Interjection, 5 Stances & Non-Looping Topics -->
+      <!-- CENTER COLUMN: Novel Prose, Free-Form AI Input, 5 Stances & Non-Looping Topics -->
       <section class="dialogue-col-center">
-        <div class="dialogue-prose-scroll">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <span style="font-family:var(--font-display);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold)">Sovereign Parley Stage · 548 Cards Grounded</span>
-            <button type="button" id="btnConcludeParley" class="cmd-btn" data-action="close-modal">Conclude Parley [Esc]</button>
+        <div class="dialogue-prose-scroll" id="parleyScrollPane">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="font-family:var(--font-display);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold)">Sovereign Parley Stage</span>
+              <span class="ai-status-pill ${isLive ? 'live' : 'offline'}" data-testid="ai-mode-badge">${esc(modeBadge.replace('_', ' '))}</span>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="cmd-btn" data-action="open-writ-drafter">Writ Seal</button>
+              <button type="button" id="btnConcludeParley" class="cmd-btn" data-action="close-modal">Conclude Parley [Esc]</button>
+            </div>
           </div>
           <p class="scene-narration">${esc(scene)}</p>
-          ${transcript.map(entry => `
-            <blockquote class="npc-speech-block">${esc(entry)}</blockquote>
-          `).join('')}
+          ${transcript.map(entry => {
+            if (entry && typeof entry === 'object' && entry.speaker === 'Eldar') {
+              return `<div class="player-speech-block"><strong>Eldar Garamov:</strong> ${esc(entry.text)}</div>`;
+            }
+            const text = typeof entry === 'string' ? entry : (entry?.text || '');
+            return `<blockquote class="npc-speech-block">${esc(text)}</blockquote>`;
+          }).join('')}
+          ${isLoading ? `<div class="ai-typing-indicator">Dipping quill into iron-gall ink — awaiting ${esc(character.name)}…</div>` : ''}
           ${interjection ? `
             <div class="companion-interjection">
               <strong>${esc(interjection.speaker)} whispers:</strong> ${esc(interjection.note)}
@@ -1076,9 +1096,25 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           ` : ''}
         </div>
 
-        <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border-hairline);padding-top:12px">
+        <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border-hairline);padding-top:10px">
+          <form id="parleyFreeTextForm" class="parley-chat-form" data-char="${character.id}">
+            <input id="parleyFreeTextInput" type="text" placeholder="Speak freely as Grand Duke Eldar Garamov (e.g. ask terms, confront evidence, issue warning)…" aria-label="Free-form dialogue input" ${isLoading ? 'disabled' : ''}>
+            <button type="submit" class="cmd-btn gold" ${isLoading ? 'disabled' : ''}>Speak</button>
+          </form>
+          ${attachedIds.length ? `
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--gold-bright)">
+              <span>Attached Evidence:</span>
+              ${attachedIds.map(cid => `<span class="ai-evidence-chip">Card #${cid}</span>`).join('')}
+            </div>
+          ` : ''}
+          ${followUpHooks.length ? `
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              ${followUpHooks.map(hook => `
+                <button type="button" class="cmd-btn" style="font-size:11px;padding:3px 7px" data-action="use-followup-hook" data-char="${character.id}" data-hook="${esc(hook)}">${esc(hook)}</button>
+              `).join('')}
+            </div>
+          ` : ''}
           <div>
-            <span style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:6px">Choose Roleplay Stance</span>
             <div class="stance-bar">
               ${stances.map(st => `
                 <button type="button" class="stance-btn ${activeStanceId === st.id ? 'active' : ''}" data-action="pick-stance" data-stance="${st.id}" title="${esc(st.desc)}">
@@ -1094,7 +1130,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
                     ${esc(t.label)}
                   </button>
                 `).join('')
-              : '<div style="padding:10px;color:var(--ink-muted);font-size:13px">All open council topics with this figure have been settled on the record (Anti-Loop Registry active). Present Story Card evidence on the right or conclude the parley.</div>'
+              : '<div style="padding:8px;color:var(--ink-muted);font-size:12px">Structured council topics settled. Speak freely above or present Story Card evidence on the right.</div>'
             }
           </div>
         </div>
@@ -1103,7 +1139,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
       <!-- RIGHT COLUMN: Interactive Evidence & 10-Core + 548-Extended Story Card Table -->
       <aside class="dialogue-col-right">
         <strong style="font-family:var(--font-display);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold)">Evidence & Story Card Table</strong>
-        <small style="color:var(--ink-muted);font-size:11px;margin-bottom:4px">Present authenticated records mid-parley to enforce Compact law or challenge claims.</small>
+        <small style="color:var(--ink-muted);font-size:11px;margin-bottom:4px">Present records directly or attach to your next free-form question.</small>
         ${extendedCards.length ? `
           <div style="margin-bottom:6px">
             <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-bright);margin-bottom:4px">Matched 548-Archive Dossiers (${extendedCards.length})</span>
@@ -1116,12 +1152,114 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           </div>
         ` : ''}
         ${evidenceCards.map(card => `
-          <button type="button" class="evidence-card-btn" data-action="present-evidence" data-char="${character.id}" data-card="${card.id}">
+          <div class="evidence-card-btn" style="gap:5px">
             <strong>Card #${card.id} · ${esc(card.evidenceTag)}</strong>
-            <small>${esc(card.summary.slice(0, 92))}…</small>
-          </button>
+            <small>${esc(card.summary.slice(0, 88))}…</small>
+            <div style="display:flex;gap:6px;margin-top:2px">
+              <button type="button" class="cmd-btn" style="padding:3px 7px;font-size:11px" data-action="present-evidence" data-char="${character.id}" data-card="${card.id}">Present</button>
+              <button type="button" class="cmd-btn ${attachedIds.includes(card.id) ? 'gold' : ''}" style="padding:3px 7px;font-size:11px" data-action="toggle-attach-evidence" data-card="${card.id}">
+                ${attachedIds.includes(card.id) ? 'Attached ✓' : 'Attach'}
+              </button>
+            </div>
+          </div>
         `).join('')}
       </aside>
+    </div>
+  `;
+}
+
+export function renderWarCouncilHTML(councilData = null, isLoading = false) {
+  const responses = councilData?.responses || [];
+  return `
+    <div class="settlement-hub" role="dialog" aria-label="Blackthorne War Council Roundtable" style="max-width:960px">
+      <div class="settlement-banner" style="height:130px">
+        <img src="./assets/art/factions/black-banner-war-council.jpg" alt="War Council">
+        <div class="settlement-banner-overlay">
+          <div>
+            <h2>Blackthorne Keep — Inner Circle War Council</h2>
+            <small style="color:#d6ceb8">Multi-NPC Roundtable Parley · Aliya, Cedric, Lucien, Odran & Serella</small>
+          </div>
+          <button type="button" class="cmd-btn" data-action="close-modal">Adjourn [Esc]</button>
+        </div>
+      </div>
+      <div class="settlement-content" style="display:flex;flex-direction:column;gap:12px;padding:16px">
+        <form id="warCouncilForm" class="parley-chat-form">
+          <input id="warCouncilInput" type="text" placeholder="Pose a strategic question to your Inner Circle (e.g. Blackfen Bridge, Winter Grain, Rovan's envoy)…" ${isLoading ? 'disabled' : ''}>
+          <button type="submit" class="cmd-btn gold" ${isLoading ? 'disabled' : ''}>Ask Council</button>
+        </form>
+        ${isLoading ? `<div class="ai-typing-indicator">Council advisors are weighing the survey ledgers…</div>` : ''}
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;max-height:46vh;overflow-y:auto">
+          ${responses.length ? responses.map(r => `
+            <div style="padding:10px;background:#10141d;border:1px solid var(--border-hairline);border-radius:6px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                <strong style="color:var(--gold-bright);font-size:13px">${esc(r.name)}</strong>
+                <span class="ai-status-pill ${r.mode.startsWith('LIVE_') ? 'live' : 'offline'}">${esc(r.mode.replace('_',' '))}</span>
+              </div>
+              <small style="display:block;color:var(--ink-muted);margin-bottom:6px">${esc(r.title)}</small>
+              <p style="margin:0;font-size:13px;line-height:1.45">${esc(r.reply)}</p>
+            </div>
+          `).join('') : '<p style="color:var(--ink-muted);margin:0">Ask any question above to hear contrasting counsel from Aliya, Cedric, Lucien, and Odran simultaneously.</p>'}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderWritDrafterHTML(sim) {
+  const writs = sim?.state?.politics?.writs || [];
+  return `
+    <div class="settlement-hub" role="dialog" aria-label="Garamov Compact Wax-Seal Writ Drafter" style="max-width:720px">
+      <div class="settlement-banner" style="height:110px">
+        <img src="./assets/art/locations/garamov-domain.jpg" alt="Garamov Frontier">
+        <div class="settlement-banner-overlay">
+          <div>
+            <h2>Compact Entry Writ & Wax-Seal Table</h2>
+            <small style="color:#d6ceb8">565.0 km Closed Frontier · No outsider enters without Eldar's seal</small>
+          </div>
+          <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
+        </div>
+      </div>
+      <div class="settlement-content" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+        <form id="writDrafterForm" class="vellum-inlay" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px">
+          <label style="font-size:12px"><strong>Recipient / Envoy</strong>
+            <input name="recipientName" value="King Rovan III Royal Envoy" style="width:100%;margin-top:4px;padding:6px;background:#f8f3e6;color:#1c1610;border:1px solid #8c6d2f">
+          </label>
+          <label style="font-size:12px"><strong>Polity</strong>
+            <select name="polityId" style="width:100%;margin-top:4px;padding:6px;background:#f8f3e6;color:#1c1610;border:1px solid #8c6d2f">
+              <option value="garam">Garam Empire (King Rovan III)</option>
+              <option value="valedorn">Valedorn Royal Courier</option>
+              <option value="ashen">Ashen Empire Envoy</option>
+              <option value="avarran">Avarran High Empire</option>
+              <option value="ordel">Ordel River Grain Guild</option>
+            </select>
+          </label>
+          <label style="font-size:12px"><strong>Authorized Gate</strong>
+            <select name="crossingId" style="width:100%;margin-top:4px;padding:6px;background:#f8f3e6;color:#1c1610;border:1px solid #8c6d2f">
+              <option value="frostgate">Frostgate Citadel (South Pass)</option>
+              <option value="greybridge">Greybridge Bastion (West Span)</option>
+              <option value="ashen_stair">Ashen Stair Fort (East Pass)</option>
+            </select>
+          </label>
+          <label style="font-size:12px"><strong>Duration & Tariff</strong>
+            <div style="display:flex;gap:6px;margin-top:4px">
+              <input name="durationDays" type="number" min="1" max="90" value="14" style="width:50%;padding:6px;background:#f8f3e6;color:#1c1610;border:1px solid #8c6d2f">
+              <input name="tariffPct" type="number" min="0" max="25" value="3" style="width:50%;padding:6px;background:#f8f3e6;color:#1c1610;border:1px solid #8c6d2f">
+            </div>
+          </label>
+          <div style="grid-column:1 / -1;display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+            <button type="submit" name="decision" value="deny" class="cmd-btn danger">Deny Entry (Enforce Closed Frontier)</button>
+            <button type="submit" name="decision" value="grant" class="cmd-btn gold">Stamp Black Wax Seal (Grant Writ)</button>
+          </div>
+        </form>
+        <div>
+          <strong style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold)">Issued Frontier Writs (${writs.length})</strong>
+          <div style="max-height:160px;overflow-y:auto;margin-top:6px;display:flex;flex-direction:column;gap:5px">
+            ${writs.length ? writs.slice(0, 6).map(w => `
+              <div class="timer-item">${w.granted ? '✓ GRANTED' : '✖ DENIED'} · <strong>${esc(w.recipientName)}</strong> via ${esc(w.crossingId)} (${w.durationDays}d · ${w.tariffPct}% toll · Day ${w.issuedDay})</div>
+            `).join('') : '<div style="font-size:12px;color:var(--ink-muted)">No writs issued yet. Closed-Frontier Law blocks all unpermitted outsiders.</div>'}
+          </div>
+        </div>
+      </div>
     </div>
   `;
 }

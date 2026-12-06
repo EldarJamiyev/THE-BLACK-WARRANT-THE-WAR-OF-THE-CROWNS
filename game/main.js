@@ -26,8 +26,11 @@ import {
   renderDrawerContent,
   renderSettlementHubHTML,
   renderDialogueStageHTML,
+  renderWarCouncilHTML,
+  renderWritDrafterHTML,
   renderMapLensesHTML
 } from './ui-hud.js';
+import { probeLiveCognitiveProxy, getGeminiBridgeStatus } from './gemini-bridge.js';
 import { saveGameSlot, loadGameSlot, listSaveSlots, triggerJsonExport } from './storage.js';
 import { audio } from './audio.js';
 
@@ -64,8 +67,17 @@ class BlackWarrantApp {
     this.activeStance = 'sovereign_law';
     this.parleyTranscript = [];
     this.parleyThought = null;
+    this.parleyBridgeState = {
+      modeBadge: 'OFFLINE_FALLBACK',
+      attachedEvidenceIds: [],
+      followUpHooks: [],
+      isLoading: false
+    };
     this.activeBattle = null;
     this.saveListCache = [];
+    probeLiveCognitiveProxy().then(st => {
+      this.parleyBridgeState.modeBadge = st.modeBadge;
+    }).catch(() => {});
 
     this.uiFilters = {
       cardQuery: '',
@@ -609,10 +621,29 @@ class BlackWarrantApp {
       } else if (action === 'open-parley') {
         audio.playClick();
         this.openParleyStage(actEl.dataset.id);
+      } else if (action === 'open-war-council') {
+        audio.playClick();
+        this.openWarCouncilModal();
+      } else if (action === 'open-writ-drafter') {
+        audio.playClick();
+        this.openWritDrafterModal();
       } else if (action === 'pick-stance') {
         audio.playClick();
         this.activeStance = actEl.dataset.stance;
         this.renderActiveParley();
+      } else if (action === 'toggle-attach-evidence') {
+        audio.playClick();
+        const cid = Number(actEl.dataset.card);
+        const list = this.parleyBridgeState.attachedEvidenceIds;
+        const idx = list.indexOf(cid);
+        if (idx >= 0) list.splice(idx, 1);
+        else if (list.length < 3) list.push(cid);
+        this.renderActiveParley();
+      } else if (action === 'use-followup-hook') {
+        const hook = actEl.dataset.hook || '';
+        if (hook && actEl.dataset.char) {
+          await this.handleFreeTextParley(actEl.dataset.char, hook);
+        }
       } else if (action === 'read-intent') {
         audio.playClick();
         this.parleyThought = this.roleplay.brain.readInnerThought(actEl.dataset.id);
@@ -687,8 +718,8 @@ class BlackWarrantApp {
       }
     });
 
-    // Free-Text Decree form & Import Save file handler
-    document.addEventListener('submit', (e) => {
+    // Free-Text Decree, Parley Chat, War Council & Writ Drafter submit handlers
+    document.addEventListener('submit', async (e) => {
       if (e.target && e.target.id === 'decreeForm') {
         e.preventDefault();
         const inp = document.getElementById('decreeInput');
@@ -697,6 +728,38 @@ class BlackWarrantApp {
         this.sim.enqueueCommand({ type: 'FREE_TEXT_DECREE', text: inp.value.trim() });
         inp.value = '';
         this.renderDrawer();
+      } else if (e.target && e.target.id === 'parleyFreeTextForm') {
+        e.preventDefault();
+        const charId = e.target.dataset.char;
+        const inp = document.getElementById('parleyFreeTextInput');
+        if (!inp || !inp.value.trim() || !charId) return;
+        const msg = inp.value.trim();
+        inp.value = '';
+        await this.handleFreeTextParley(charId, msg);
+      } else if (e.target && e.target.id === 'warCouncilForm') {
+        e.preventDefault();
+        const inp = document.getElementById('warCouncilInput');
+        const q = inp?.value?.trim();
+        if (!q) return;
+        const backdrop = document.getElementById('modalBackdrop');
+        backdrop.innerHTML = renderWarCouncilHTML(null, true);
+        const councilRes = await this.roleplay.conveneWarCouncil(undefined, q);
+        backdrop.innerHTML = renderWarCouncilHTML(councilRes, false);
+      } else if (e.target && e.target.id === 'writDrafterForm') {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const grantAccess = e.submitter?.value !== 'deny';
+        audio.playSealStamp();
+        this.roleplay.stampFrontierWrit({
+          recipientName: fd.get('recipientName'),
+          polityId: fd.get('polityId'),
+          crossingId: fd.get('crossingId'),
+          durationDays: Number(fd.get('durationDays')),
+          tariffPct: Number(fd.get('tariffPct')),
+          grantAccess
+        });
+        document.getElementById('modalBackdrop').innerHTML = renderWritDrafterHTML(this.sim);
+        this.showFeedback(grantAccess ? 'Stamped Black Wax Seal Entry Writ.' : 'Enforced Closed-Frontier denial.');
       }
     });
 
@@ -888,14 +951,65 @@ class BlackWarrantApp {
     this.activeStance = 'sovereign_law';
     this.parleyTranscript = [this.activeParley.speech];
     this.parleyThought = null;
+    this.parleyBridgeState = {
+      modeBadge: getGeminiBridgeStatus().modeBadge || 'OFFLINE_FALLBACK',
+      attachedEvidenceIds: [],
+      followUpHooks: [],
+      isLoading: false
+    };
     audio.playCharacterGreeting(charId);
     this.renderActiveParley();
+  }
+
+  async handleFreeTextParley(charId, playerText) {
+    this.parleyTranscript.push({ speaker: 'Eldar', text: playerText });
+    this.parleyBridgeState.isLoading = true;
+    this.renderActiveParley();
+    const res = await this.roleplay.submitPlayerMessage(
+      charId,
+      playerText,
+      this.parleyBridgeState.attachedEvidenceIds,
+      this.activeStance
+    );
+    this.parleyBridgeState.isLoading = false;
+    if (res) {
+      this.parleyTranscript.push(res.reply);
+      this.parleyBridgeState.modeBadge = res.mode || 'OFFLINE_FALLBACK';
+      this.parleyBridgeState.followUpHooks = res.followUpHooks || [];
+      this.parleyBridgeState.attachedEvidenceIds = [];
+      this.activeParley = this.roleplay.openParley(charId);
+    }
+    this.renderActiveParley();
+    const pane = document.getElementById('parleyScrollPane');
+    if (pane) pane.scrollTop = pane.scrollHeight;
+  }
+
+  openWarCouncilModal() {
+    this.activeSettlement = null;
+    this.activeParley = null;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderWarCouncilHTML(null, false);
+    backdrop.classList.add('open');
+  }
+
+  openWritDrafterModal() {
+    this.activeSettlement = null;
+    this.activeParley = null;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderWritDrafterHTML(this.sim);
+    backdrop.classList.add('open');
   }
 
   renderActiveParley() {
     if (!this.activeParley) return;
     const backdrop = document.getElementById('modalBackdrop');
-    backdrop.innerHTML = renderDialogueStageHTML(this.activeParley, this.activeStance, this.parleyTranscript, this.parleyThought);
+    backdrop.innerHTML = renderDialogueStageHTML(
+      this.activeParley,
+      this.activeStance,
+      this.parleyTranscript,
+      this.parleyThought,
+      this.parleyBridgeState
+    );
     backdrop.classList.add('open');
   }
 

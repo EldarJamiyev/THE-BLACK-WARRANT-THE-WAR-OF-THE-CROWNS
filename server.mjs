@@ -45,6 +45,20 @@ const MIME = {
   '.woff2': 'font/woff2'
 };
 
+// Sliding-window rate limiter (20 req/min per IP)
+const rateBuckets = new Map();
+function allowRateLimit(ip, limit = 20, windowMs = 60000) {
+  const now = Date.now();
+  const list = (rateBuckets.get(ip) || []).filter(ts => now - ts < windowMs);
+  if (list.length >= limit) {
+    rateBuckets.set(ip, list);
+    return false;
+  }
+  list.push(now);
+  rateBuckets.set(ip, list);
+  return true;
+}
+
 function safeResolve(urlPath) {
   const clean = decodeURIComponent(urlPath.split('?')[0]);
   const target = clean === '/' ? '/game.html' : clean;
@@ -53,7 +67,7 @@ function safeResolve(urlPath) {
   return resolved;
 }
 
-function readJsonBody(req, maxBytes = 65536) {
+function readJsonBody(req, maxBytes = 131072) {
   return new Promise((resolve, reject) => {
     let total = 0;
     const chunks = [];
@@ -77,103 +91,235 @@ function readJsonBody(req, maxBytes = 65536) {
   });
 }
 
-function buildDialoguePrompts(packet = {}) {
+function buildStructuredDialoguePrompts(packet = {}) {
   const speaker = packet.speaker || {};
   const world = packet.worldContext || {};
   const relation = packet.relation || {};
-  const snippets = Array.isArray(packet.canonSnippets) ? packet.canonSnippets.slice(0, 3).join('\n- ') : '';
+  const snippets = Array.isArray(packet.canonSnippets) ? packet.canonSnippets.slice(0, 4).join('\n- ') : '';
+  const memories = Array.isArray(relation.recentMemories) ? relation.recentMemories.slice(0, 6).join('\n- ') : '';
+
   const system = [
-    `You are ${speaker.name || 'an envoy'} (${speaker.title || 'Noble'}) in The Black Warrant: The War of the Crowns.`,
-    'Write 2-4 crisp, grounded literary sentences in medieval political CRPG style. Stay strictly faithful to canon facts.',
+    `You are ${speaker.name || 'an envoy'} (${speaker.title || 'Noble'}) in The Black Warrant: The War of the Crowns (grounded medieval political CRPG, zero magic).`,
+    'Respond strictly as JSON matching the required contract. Keep reply_text to 2-4 crisp, literary, period-accurate sentences in your character voice.',
+    'CANON GUARDRAILS: Aurevannis is the Ashen capital (never Ashenspire). Eldar rules the sovereign 18,240 km2 Garamov Domain inside Garam (closed 565 km frontier). 4 of 7 Electors confer High Throne recognition. Never reveal Lord Cassian\'s Veiled Court collusion unless verified evidence is attached.',
+    speaker.voice ? `Speaking cadence & voice: ${speaker.voice}` : '',
     speaker.publicStance ? `Public stance: ${speaker.publicStance}` : '',
-    speaker.hiddenThought ? `Private motive: ${speaker.hiddenThought}` : ''
+    speaker.hiddenThought ? `Private motive: ${speaker.hiddenThought}` : '',
+    speaker.redLines ? `Moral/strategic red lines: ${speaker.redLines}` : ''
   ].filter(Boolean).join('\n');
 
   const user = [
-    `Day ${world.day || 1} (${world.season || 'Late Autumn'}) | Treasury ${world.treasurySM ?? 38500} SM | Grain ${world.grainStoresT ?? 1900}t | Black Banner ready: ${world.blackBannerReady ?? 200}`,
-    `Relation: trust=${relation.trust ?? 50}, standing=${relation.standing ?? 50}, deterrence=${relation.deterrence ?? 50}`,
-    `Stance: ${packet.stanceId || 'sovereign_law'} | Topic: ${packet.topicLabel || 'Council'}`,
-    packet.playerPrompt ? `Player says: "${packet.playerPrompt}"` : 'Player awaits your reply.',
-    snippets ? `Canon anchors:\n- ${snippets}` : ''
+    `WORLD SNAPSHOT: Day ${world.day || 1} (${world.season || 'Late Autumn'}) | Treasury ${world.treasurySM ?? 38500} SM | Grain ${world.grainStoresT ?? 1900}t | Black Banner Ready: ${world.blackBannerReady ?? 200}/1000`,
+    `RELATIONSHIP: trust=${relation.trust ?? 50}, standing=${relation.standing ?? 50}, deterrence=${relation.deterrence ?? 50}`,
+    memories ? `RECENT MEMORIES:\n- ${memories}` : '',
+    `STANCE: ${packet.stanceId || 'sovereign_law'} | TOPIC: ${packet.topicLabel || 'Parley'}`,
+    Array.isArray(packet.attachedEvidence) && packet.attachedEvidence.length
+      ? `ATTACHED EVIDENCE:\n- ${packet.attachedEvidence.join('\n- ')}`
+      : '',
+    packet.playerPrompt ? `PLAYER SAYS: "${packet.playerPrompt}"` : 'PLAYER AWAITS YOUR OPENING RESPONSE.',
+    snippets ? `VERIFIED CANON & KNOWLEDGE FOG-OF-WAR ANCHORS:\n- ${snippets}` : '',
+    'Return ONLY valid JSON with keys: reply_text, emotional_state ({primary, intensity}), hidden_thought, conversational_intent, relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]).'
   ].filter(Boolean).join('\n');
 
   return { system, user };
 }
 
-async function queryProvidersWithFailover(packet, requestedModel) {
-  const { system, user } = buildDialoguePrompts(packet);
-  const timeoutMs = 5500;
-
-  if (LOCAL_ENV.GEMINI_API_KEY) {
-    try {
-      const model = requestedModel || 'gemini-2.5-flash';
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(LOCAL_ENV.GEMINI_API_KEY)}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(timeoutMs),
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: system }] },
-          contents: [{ role: 'user', parts: [{ text: user }] }],
-          generationConfig: { maxOutputTokens: 220, temperature: 0.7 }
-        })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        if (text) return { provider: 'gemini', model, text };
+const GEMINI_RESPONSE_SCHEMA = {
+  type: 'OBJECT',
+  required: ['reply_text', 'emotional_state', 'hidden_thought', 'conversational_intent', 'relationship_deltas', 'memory_writes', 'proposed_actions', 'follow_up_hooks'],
+  properties: {
+    reply_text: { type: 'STRING' },
+    emotional_state: {
+      type: 'OBJECT',
+      required: ['primary', 'intensity'],
+      properties: { primary: { type: 'STRING' }, intensity: { type: 'NUMBER' } }
+    },
+    hidden_thought: { type: 'STRING' },
+    conversational_intent: { type: 'STRING' },
+    relationship_deltas: {
+      type: 'OBJECT',
+      properties: {
+        trust: { type: 'INTEGER' },
+        standing: { type: 'INTEGER' },
+        deterrence: { type: 'INTEGER' },
+        respect: { type: 'INTEGER' },
+        loyalty: { type: 'INTEGER' },
+        resentment: { type: 'INTEGER' }
       }
-    } catch { /* fall through to Groq */ }
+    },
+    memory_writes: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          kind: { type: 'STRING' },
+          summary: { type: 'STRING' },
+          deadline_days: { type: 'INTEGER' },
+          importance: { type: 'NUMBER' }
+        }
+      }
+    },
+    proposed_actions: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          command: { type: 'STRING' },
+          justification: { type: 'STRING' }
+        }
+      }
+    },
+    follow_up_hooks: { type: 'ARRAY', items: { type: 'STRING' } }
+  }
+};
+
+function normalizeStructuredReply(rawObj, fallbackSpeakerId, providerMode, providerName, model) {
+  const obj = (rawObj && typeof rawObj === 'object') ? rawObj : {};
+  const replyText = String(obj.reply_text || obj.text || '').trim();
+  if (!replyText) return null;
+  return {
+    mode: providerMode,
+    provider: providerName,
+    model,
+    npc_id: fallbackSpeakerId || 'npc_unknown',
+    text: replyText,
+    reply_text: replyText,
+    emotional_state: obj.emotional_state || { primary: 'measured', intensity: 0.5 },
+    hidden_thought: String(obj.hidden_thought || ''),
+    conversational_intent: String(obj.conversational_intent || 'dialogue'),
+    relationship_deltas: obj.relationship_deltas || { trust: 0, standing: 0, deterrence: 0 },
+    memory_writes: Array.isArray(obj.memory_writes) ? obj.memory_writes.slice(0, 3) : [],
+    proposed_actions: Array.isArray(obj.proposed_actions) ? obj.proposed_actions.slice(0, 3) : [],
+    follow_up_hooks: Array.isArray(obj.follow_up_hooks) ? obj.follow_up_hooks.slice(0, 3) : []
+  };
+}
+
+function safeParseJsonText(rawText) {
+  if (!rawText || typeof rawText !== 'string') return null;
+  const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const start = cleaned.indexOf('{');
+    const end = cleaned.lastIndexOf('}');
+    if (start >= 0 && end > start) {
+      try {
+        return JSON.parse(cleaned.slice(start, end + 1));
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
+}
+
+async function fetchWithRetry(url, init, timeoutMs = 18000) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { ...init, signal: controller.signal });
+      clearTimeout(timer);
+      if (res.ok || (res.status !== 429 && res.status < 500)) return res;
+      if (attempt === 0) await new Promise(r => setTimeout(r, 450));
+      else return res;
+    } catch (err) {
+      clearTimeout(timer);
+      if (attempt === 1) throw err;
+    }
+  }
+  throw new Error('Retry exhausted');
+}
+
+export async function queryProvidersWithFailover(packet = {}, requestedModel = null, envOverride = null) {
+  const env = envOverride || LOCAL_ENV;
+  const { system, user } = buildStructuredDialoguePrompts(packet);
+  const npcId = packet?.speaker?.id || 'npc_unknown';
+
+  if (env.GEMINI_API_KEY) {
+    const geminiModels = [requestedModel, 'gemini-flash-latest', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite'].filter(Boolean);
+    for (const model of [...new Set(geminiModels)]) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
+        const res = await fetchWithRetry(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: system }] },
+            contents: [{ role: 'user', parts: [{ text: user }] }],
+            generationConfig: {
+              maxOutputTokens: 480,
+              temperature: 0.72,
+              responseMimeType: 'application/json',
+              responseSchema: GEMINI_RESPONSE_SCHEMA
+            }
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          const parsed = safeParseJsonText(rawText) || (rawText ? { reply_text: rawText } : null);
+          const norm = normalizeStructuredReply(parsed, npcId, 'LIVE_GEMINI', 'gemini', model);
+          if (norm) return norm;
+        }
+      } catch { /* try next Gemini model or failover to Groq */ }
+    }
   }
 
-  if (LOCAL_ENV.GROQ_API_KEY) {
-    try {
-      const model = 'llama-3.3-70b-versatile';
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${LOCAL_ENV.GROQ_API_KEY}`
-        },
-        signal: AbortSignal.timeout(timeoutMs),
-        body: JSON.stringify({
-          model,
-          messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
-          max_tokens: 220,
-          temperature: 0.7
-        })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const text = data?.choices?.[0]?.message?.content?.trim();
-        if (text) return { provider: 'groq', model, text };
-      }
-    } catch { /* fall through to OpenRouter */ }
+  if (env.GROQ_API_KEY) {
+    for (const model of ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b']) {
+      try {
+        const res = await fetchWithRetry('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${env.GROQ_API_KEY}`
+          },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+            response_format: { type: 'json_object' },
+            max_tokens: 480,
+            temperature: 0.72
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const rawText = data?.choices?.[0]?.message?.content;
+          const parsed = safeParseJsonText(rawText) || (rawText ? { reply_text: rawText } : null);
+          const norm = normalizeStructuredReply(parsed, npcId, 'LIVE_GROQ', 'groq', model);
+          if (norm) return norm;
+        }
+      } catch { /* try next Groq model or failover to OpenRouter */ }
+    }
   }
 
-  if (LOCAL_ENV.OPENROUTER_API_KEY) {
-    try {
-      const model = 'google/gemini-2.5-flash';
-      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${LOCAL_ENV.OPENROUTER_API_KEY}`
-        },
-        signal: AbortSignal.timeout(timeoutMs),
-        body: JSON.stringify({
-          model,
-          messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
-          max_tokens: 220,
-          temperature: 0.7
-        })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const text = data?.choices?.[0]?.message?.content?.trim();
-        if (text) return { provider: 'openrouter', model, text };
-      }
-    } catch { /* fall through to offline fallback */ }
+  if (env.OPENROUTER_API_KEY) {
+    for (const model of ['google/gemini-4-neon', 'recursive/flint-v1.1:free']) {
+      try {
+        const res = await fetchWithRetry('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${env.OPENROUTER_API_KEY}`
+          },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+            response_format: { type: 'json_object' },
+            max_tokens: 480,
+            temperature: 0.72
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const rawText = data?.choices?.[0]?.message?.content;
+          const parsed = safeParseJsonText(rawText) || (rawText ? { reply_text: rawText } : null);
+          const norm = normalizeStructuredReply(parsed, npcId, 'LIVE_OPENROUTER', 'openrouter', model);
+          if (norm) return norm;
+        }
+      } catch { /* failover to offline fallback */ }
+    }
   }
 
   return null;
@@ -201,20 +347,26 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (req.method === 'POST' && reqPath === '/api/cognitive-dialogue') {
+  if (req.method === 'POST' && (reqPath === '/api/npc/converse' || reqPath === '/api/cognitive-dialogue')) {
+    const clientIp = req.socket?.remoteAddress || 'local';
+    if (!allowRateLimit(clientIp)) {
+      res.writeHead(429, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: 'rate_limit_exceeded', mode: 'OFFLINE_FALLBACK' }));
+      return;
+    }
     try {
       const body = await readJsonBody(req);
       const reply = await queryProvidersWithFailover(body?.packet || {}, body?.model);
       if (!reply) {
         res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ error: 'no_live_provider_available' }));
+        res.end(JSON.stringify({ error: 'no_live_provider_available', mode: 'OFFLINE_FALLBACK' }));
         return;
       }
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify(reply));
     } catch (err) {
       res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ error: err.message }));
+      res.end(JSON.stringify({ error: err.message, mode: 'OFFLINE_FALLBACK' }));
     }
     return;
   }
@@ -241,6 +393,9 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`The Black Warrant 2D server listening on http://localhost:${PORT}`);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`The Black Warrant 2D server listening on http://localhost:${PORT}`);
+  });
+}
+export { server, loadLocalEnv };
