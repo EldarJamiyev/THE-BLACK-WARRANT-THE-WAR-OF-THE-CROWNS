@@ -117,15 +117,80 @@ function portrait(c){
  beard+'<path d="M52 77 Q45 99 62 116 L67 94Z M128 77 Q135 99 118 116 L113 94Z" fill="'+hair+'"/>'+crest+'<path d="M31 220 L42 181 L57 167 M149 220 L138 181 L123 167" fill="none" stroke="'+p.trim+'" stroke-opacity=".55" stroke-width="1.5"/><path d="M64 202H116" stroke="'+p.trim+'" stroke-opacity=".55" stroke-width="1.3"/><text x="90" y="211" text-anchor="middle" fill="#efe2c4" font-family="Georgia,serif" font-size="7" letter-spacing="1.8" opacity=".88">'+String(c.n||'').padStart(3,'0')+'</text></svg>';
 }
 function escapeHTML(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const ARCHIVE_CHAR_ART = [
+ ['eldar garamov', 'assets/art/characters/eldar-garamov.jpg'],
+ ['aliya jamiyeva', 'assets/art/characters/aliya-jamiyeva.jpg'],
+ ['cedric ravenshield', 'assets/art/characters/cedric-ravenshield.jpg'],
+ ['king rovan', 'assets/art/characters/king-rovan-iii.jpg'],
+ ['queen isolde', 'assets/art/characters/queen-isolde-valemont.jpg'],
+ ['darius varkhan', 'assets/art/characters/darius-varkhan.jpg'],
+ ['arslan temur', 'assets/art/characters/arslan-temur.jpg'],
+ ['yseld avarenne', 'assets/art/characters/yseld-avarenne.jpg'],
+ ['talia ordel', 'assets/art/characters/talia-ordel.jpg'],
+ ['ysra hald', 'assets/art/characters/ysra-hald.jpg'],
+ ['maelin thornhart', 'assets/art/characters/maelin-thornhart.jpg'],
+ ['torvan keld', 'assets/art/characters/torvan-keld.jpg'],
+ ['mahir qadren', 'assets/art/characters/mahir-qadren.jpg'],
+ ['khasar tegin', 'assets/art/characters/khasar-tegin.jpg'],
+ ['caelia varden', 'assets/art/characters/caelia-varden.jpg'],
+ ['dain orrow', 'assets/art/characters/dain-orrow.jpg'],
+ ['haakon greywake', 'assets/art/characters/haakon-greywake.jpg'],
+ ['garran veld', 'assets/art/characters/garran-veld.jpg'],
+ ['serella garamov', 'assets/art/characters/serella-garamov.jpg'],
+ ['cassian garamov', 'assets/art/characters/cassian-garamov.jpg'],
+ ['garran holt', 'assets/art/characters/garran-holt.jpg'],
+ ['hadrik stonehand', 'assets/art/characters/hadrik-stonehand.jpg'],
+ ['harlan wycliffe', 'assets/art/characters/harlan-wycliffe.jpg'],
+ ['ysabet marlowe', 'assets/art/characters/ysabet-marlowe.jpg'],
+ ['mistress elowen', 'assets/art/characters/mistress-elowen.jpg'],
+ ['lucien veyne', 'assets/art/characters/lucien-veyne.jpg'],
+ ['odran voss', 'assets/art/characters/odran-voss.jpg'],
+ ['kael draven', 'assets/art/characters/kael-draven.jpg'],
+ ['aldwin crowe', 'assets/art/characters/aldwin-crowe.jpg'],
+ ['seraphine ashford', 'assets/art/characters/seraphine-ashford.jpg'],
+ ['hadran keld', 'assets/art/characters/hadran-keld.jpg'],
+ ['garrick vane', 'assets/art/characters/garrick-vane.jpg'],
+ ['prince edric aldricson', 'assets/art/characters/prince-edric-aldricson.jpg'],
+ ['duke roderic vael', 'assets/art/characters/duke-roderic-vael.jpg'],
+ ['lady maerwynn solmere', 'assets/art/characters/lady-maerwynn-solmere.jpg'],
+ ['countess elsbeth', 'assets/art/characters/countess-elsbeth-of-goldmere.jpg'],
+ ['lord oswin ironholt', 'assets/art/characters/lord-oswin-ironholt.jpg'],
+ ['mirelle ashcombe', 'assets/art/characters/baroness-mirelle-ashcombe.jpg'],
+ ['grand duke othmar', 'assets/art/characters/grand-duke-othmar-of-veyrmark.jpg'],
+ ['aurelian ix', 'assets/art/characters/his-holiness-aurelian-ix.jpg'],
+ ['cedric ashbourne', 'assets/art/characters/lord-paramount-cedric-ashbourne.jpg'],
+ ['eira hald', 'assets/art/characters/eira-hald.jpg'],
+ ['seraphine varkhan', 'assets/art/characters/empress-seraphine-varkhan.jpg'],
+ ['king aldric iii', 'assets/art/characters/king-aldric-iii.jpg'],
+ ['severan korr', 'assets/art/characters/marshal-severan-korr.jpg'],
+ ['nadir varkhan', 'assets/art/characters/prince-nadir-varkhan.jpg'],
+ ['orren thornhart', 'assets/art/characters/prince-orren-thornhart.jpg'],
+ ['tomas veyr', 'assets/art/characters/prince-tomas-veyr.jpg'],
+ ['amara garam', 'assets/art/characters/princess-amara-garam.jpg'],
+ ['queen dowager elenora', 'assets/art/characters/queen-dowager-elenora-of-valedorn.jpg'],
+ ['marielle valemont', 'assets/art/characters/queen-marielle-valemont.jpg'],
+ ['saran temur', 'assets/art/characters/saran-temur.jpg'],
+ ['the pale marshal', 'assets/art/characters/the-pale-marshal.jpg'],
+ ['vaelora varkhan', 'assets/art/characters/vaelora-varkhan.jpg'],
+ ['veyra sorn', 'assets/art/characters/veyra-sorn.jpg'],
+ ['vhalzareth', 'assets/art/characters/vhalzareth.jpg']
+];
+function matchArchivePortrait(c){
+ const t=String(c.title||'').toLowerCase();
+ for(let i=0;i<ARCHIVE_CHAR_ART.length;i++){
+  if(t.includes(ARCHIVE_CHAR_ART[i][0])) return './'+ARCHIVE_CHAR_ART[i][1];
+ }
+ return '';
+}
 function portraitHTML(c,cls){
  if(!person(c))return '';
- const isEldar=String(c.title||'').startsWith('Eldar Garamov');
+ const jpgSrc=matchArchivePortrait(c);
  const alt=escapeHTML('Archive illustration: '+String(c.title||'Unnamed character'));
- const localPortrait=isEldar
-  ? '<img class="portrait-cinematic-image" src="./assets/character-portraits/1.svg" alt="'+alt+'" loading="lazy" decoding="async" onload="this.parentElement.classList.add(\'portrait-loaded\');this.parentElement.querySelector(\'.portrait-note\').textContent=\'CHARACTER PORTRAIT\'">'
+ const localPortrait=jpgSrc
+  ? '<img class="portrait-cinematic-image" src="'+jpgSrc+'" alt="'+alt+'" loading="lazy" decoding="async" onload="this.parentElement.classList.add(\'portrait-loaded\');this.parentElement.querySelector(\'.portrait-note\').textContent=\'CHARACTER PORTRAIT\'" onerror="this.remove()">'
   : '';
- return '<div class="portrait-art '+(cls||'')+(isEldar?'':' portrait-fallback-only')+'"><div class="portrait-fallback" aria-hidden="true">'+portrait(c)+'</div>'+
- localPortrait+'<span class="portrait-note">'+(isEldar?'CHARACTER PORTRAIT':'GROUP ILLUSTRATION')+'</span></div>';
+ return '<div class="portrait-art '+(cls||'')+(jpgSrc?'':' portrait-fallback-only')+'"><div class="portrait-fallback" aria-hidden="true">'+portrait(c)+'</div>'+
+ localPortrait+'<span class="portrait-note">'+(jpgSrc?'CHARACTER PORTRAIT':'HERALDIC ILLUSTRATION')+'</span></div>';
 }
 function fillSelect(el,values,label){
  if(!el)return;

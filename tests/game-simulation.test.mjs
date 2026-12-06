@@ -80,7 +80,7 @@ import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossier
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { validateAndExecuteAIActions } from '../game/ai-action-validator.js';
 import { computeResponsiveZoomLimits } from '../game/map-renderer.js';
-import { ALL_18_CANON_JPG_CODEX } from '../game/ui-hud.js';
+import { ALL_18_CANON_JPG_CODEX, ALL_77_CANON_JPG_CODEX } from '../game/ui-hud.js';
 
 test('1. Organized Artwork Manifest & All 52 Local JPG Files Exist and Are Used in UI Codex', () => {
   const manifest = JSON.parse(fs.readFileSync('assets/art/manifest.json', 'utf8'));
@@ -308,11 +308,19 @@ test('8. 3-Tier Portrait Fallback Chain (Local JPG -> GitHub Pages SVG with Fall
   assert.equal(getPortraitTier(darius), 1);
   assert.ok(getCharacterPortraitMarkup(darius).includes('assets/art/characters/darius-varkhan.jpg'));
 
-  // Tier 2: Unmapped JPG with cardId/portraitSvgId checks assets/character-portraits/{cardId}.svg + onerror Tier 3 fallback
-  const edric = CANON_CHARACTERS.find(c => c.id === 'edric_aldricson');
-  assert.equal(getPortraitTier(edric), 2);
-  const tier2Html = getCharacterPortraitMarkup(edric);
-  assert.ok(tier2Html.includes('./assets/character-portraits/9.svg'));
+  // Tier 1: Claimants & regional lords now resolve cleanly from official assets/art/characters/*.jpg
+  for (const cid of ['edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'elsbeth_goldmere', 'oswin_ironholt', 'mirelle_ashcombe', 'cedric_ashbourne']) {
+    const ch = CANON_CHARACTERS.find(c => c.id === cid);
+    assert.ok(ch, `Missing canon character: ${cid}`);
+    assert.equal(getPortraitTier(ch), 1, `${cid} must use Tier 1 official assets/art/characters/*.jpg portrait`);
+    assert.ok(getCharacterPortraitMarkup(ch).includes('assets/art/characters/'));
+  }
+
+  // Tier 2: Unmapped character with cardId/portraitSvgId falls back cleanly with onerror Tier 3 SVG
+  const unmappedWithCard = CANON_CHARACTERS.find(c => c.id === 'evelia_rosethorne');
+  assert.equal(getPortraitTier(unmappedWithCard), 2);
+  const tier2Html = getCharacterPortraitMarkup(unmappedWithCard);
+  assert.ok(tier2Html.includes('./assets/character-portraits/28.svg'));
   assert.ok(tier2Html.includes('data-portrait-tier="2"'));
   assert.ok(tier2Html.includes('onerror='));
   assert.ok(tier2Html.includes('data:image/svg+xml;utf8,'));
@@ -579,8 +587,8 @@ test('18. Responsive Fit-to-World Viewport Math & 4-Tier LOD (411×823 Mobile & 
   assert.ok(desktop.tiers.continentalMax < desktop.tiers.regionalMax && desktop.tiers.regionalMax < desktop.tiers.localMax);
 });
 
-test('20. 54 Cognitive NPCs (24-Trait Profiles), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 54, '42 canonical NPCs + 12 regional leaders = 54 cognitive brains');
+test('20. 69 Cognitive NPCs (24-Trait Profiles), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
+  assert.equal(ALL_COGNITIVE_NPCS.length, 69, '57 canonical NPCs + 12 regional leaders = 69 cognitive brains');
   const sim = new GameSimulation();
   const brain = new CognitiveNPCBrain(sim.state);
 
@@ -588,9 +596,12 @@ test('20. 54 Cognitive NPCs (24-Trait Profiles), Cassian Secret Guard & 3-Tier M
   const rovan = brain.getCharacter('rovan_iii');
   const darius = brain.getCharacter('darius_varkhan');
   const cassian = brain.getCharacter('cassian_garamov');
+  const edric = brain.getCharacter('edric_aldricson');
   assert.equal(aliya.traitCount, 24);
+  assert.equal(edric.traitCount, 24);
   assert.notEqual(aliya.voice, rovan.voice);
   assert.notEqual(rovan.voice, darius.voice);
+  assert.notEqual(edric.voice, darius.voice);
   assert.ok(cassian.coreSecret.includes('REDACTED'), 'Cassian Veiled Court secret must stay protected without verified exposure');
 
   // 14 turns push shortTerm (max 8) into longTermSummary + preserve episodic promises across Save/Load
@@ -661,9 +672,29 @@ test('19. Unified 13-Polity Registry, 558-Card Reconciliation & Bidirectional ID
   assert.equal(POLITIES.length, 13, 'Unified registry must contain exactly 13 polities (7 empires + 6 polities)');
   assert.ok(POLITIES.some(p => p.id === 'lumenhold' && p.rulerId === 'aurelian_ix'), 'Lumenhold separated from Valedorn');
   assert.ok(POLITIES.some(p => p.id === 'marcher'), 'Marcher League included as distinct polity');
-  assert.equal(Object.keys(EXTENDED_ART_ASSETS).length, 25, 'All 25 unique extended artworks preserved in assets/art/extended/');
-  for (const p of Object.values(EXTENDED_ART_ASSETS)) {
+  assert.equal(Object.keys(EXTENDED_ART_ASSETS).length, 25, 'All 25 extended artworks integrated across characters/factions');
+  for (const [k, p] of Object.entries(EXTENDED_ART_ASSETS)) {
     assert.ok(fs.existsSync(p), `Extended artwork missing: ${p}`);
+    if (k !== 'greatGathering') {
+      assert.ok(p.startsWith('assets/art/characters/'), `Character artwork must live in assets/art/characters/: ${p}`);
+    }
+  }
+  assert.equal(ALL_77_CANON_JPG_CODEX.length, 77, 'Complete Illustrated Codex must include all 77 JPG artworks');
+  // Every JPG inside assets/art/ must be referenced by ART_ASSETS or EXTENDED_ART_ASSETS (zero unused JPGs)
+  const diskJpgs = [
+    ...fs.readdirSync('assets/art/characters').filter(f => f.endsWith('.jpg')).map(f => `assets/art/characters/${f}`),
+    ...fs.readdirSync('assets/art/locations').filter(f => f.endsWith('.jpg')).map(f => `assets/art/locations/${f}`),
+    ...fs.readdirSync('assets/art/factions').filter(f => f.endsWith('.jpg')).map(f => `assets/art/factions/${f}`)
+  ];
+  const allMappedPaths = new Set([
+    ...Object.values(ART_ASSETS.characters),
+    ...Object.values(ART_ASSETS.locations),
+    ...Object.values(ART_ASSETS.factions),
+    ...Object.values(EXTENDED_ART_ASSETS)
+  ]);
+  assert.equal(diskJpgs.length, 77, 'All 77 unique JPG artworks consolidated inside assets/art/{characters,locations,factions}');
+  for (const dp of diskJpgs) {
+    assert.ok(allMappedPaths.has(dp), `Unused or unreferenced JPG artwork on disk: ${dp}`);
   }
 
   // Bidirectional ID Alias Bridge maps master_world_data.json IDs <-> legacy simulation IDs

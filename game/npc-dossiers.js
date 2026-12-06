@@ -286,6 +286,86 @@ export const VOICE_PROFILES = Object.freeze({
     fears: 'United living realms sealing the eastern approaches before winter deepens.',
     rivalries: 'All modern crowns',
     politicalGoal: 'Exploit continental division from the far northeast.'
+  },
+  edric_aldricson: {
+    voice: 'Earnest, royal-born, proud of Aldric III\'s bloodline yet testing who respects legitimate oaths.',
+    vocabulary: 'Last Testament, birthright, Lion Crown, Aldric, Church of First Light, honour',
+    redLines: 'Refuses backroom bribes that nullify royal succession law.',
+    fears: 'Isolde holding Valedorn\'s citadel long enough to buy off Four of Seven Electors.',
+    rivalries: 'Queen Isolde Valemont, Duke Roderic Vael',
+    politicalGoal: 'Authenticate Aldric III\'s Last Testament and claim Lion Crown Recognition.'
+  },
+  roderic_vael: {
+    voice: 'Clipped, martial, unsentimental; speaks in spear ratios, muster discipline, and iron order.',
+    vocabulary: 'pike squares, garrisons, order, Blackfen, iron, leverage',
+    redLines: 'Despises soft court flattery and hollow threats unsupported by steel.',
+    fears: 'The Black Banner breaking his centre across Blackfen mud.',
+    rivalries: 'Queen Isolde Valemont, Pontiff-King Aurelian IX',
+    politicalGoal: 'Forge a strongman crown regime anchored on military command.'
+  },
+  maerwynn_solmere: {
+    voice: 'Precise, archival, formidable; argues elder Solmere charters clause by clause.',
+    vocabulary: 'elder charter, seal roll, Valedorn archive, precedent, bloodline, writ',
+    redLines: 'Will not yield older charter priority to unproven decrees.',
+    fears: 'Burned registries in Lion Square erasing Solmere lineage proof.',
+    rivalries: 'Queen Isolde Valemont, Prince Edric Aldricson',
+    politicalGoal: 'Secure archival authentication from Garamov and Lumenhold jurists.'
+  },
+  cedric_ashbourne: {
+    voice: 'Weighted, feudal, patriarchal; measures every pledge in western knights and house obligations.',
+    vocabulary: 'Western Houses, fealty, Elector seat, shields, vassal oath, precedent',
+    redLines: 'Never commits western shields to an unvetted adventuring banner.',
+    fears: 'Veyra Sorn\'s peasant uprising spreading west out of ravaged Valedorn baronies.',
+    rivalries: 'Prince Tomas Veyr, Veyra Sorn',
+    politicalGoal: 'Broker a constitutional western settlement with Four Electors.'
+  },
+  mirelle_ashcombe: {
+    voice: 'Cool, calculating, watchful; quotes Blackfen bridge tolls and water depths with icy clarity.',
+    vocabulary: 'Causeway, toll bar, basalt watchtowers, Goldmere convoys, silver, mud',
+    redLines: 'No army crosses Blackfen Causeway rent-free without written alliance.',
+    fears: 'Ashen columns seizing the causeway before Garamov treaties close.',
+    rivalries: 'Veyra Sorn, predatory grain factors',
+    politicalGoal: 'Keep Blackfen sovereign and profitable as the continental bottleneck.'
+  },
+  elsbeth_goldmere: {
+    voice: 'Crisp, practical, mercantile-aristocratic; weighs promises strictly in winter grain tonnage.',
+    vocabulary: 'harvest weighhouse, barges, barley, convoy security, Goldmere, price',
+    redLines: 'Never dispatches undefended winter grain convoys into ambush roads.',
+    fears: 'Crop freezes or blockade cutting Goldmere exports.',
+    rivalries: 'Price-gouging southern brokers',
+    politicalGoal: 'Trade grain and her Elector vote for road protection and fair gold.'
+  },
+  oswin_ironholt: {
+    voice: 'Gruff, industrial, plainspoken; smells of forge smoke and counts hammers, coal, and steel.',
+    vocabulary: 'bellows, smelter, plate harness, Ironvale road, ingots, ore',
+    redLines: 'Refuses forced requisitioning of Ironvale smithies.',
+    fears: 'Fuel coal depletion mid-winter.',
+    rivalries: 'Unregulated western customs collectors',
+    politicalGoal: 'Align Ironvale steel furnaces with lawful Garamov stability.'
+  },
+  amara_garam: {
+    voice: 'Quiet, clear-eyed, reform-minded; prefers grain tally sheets over royal banquets.',
+    vocabulary: 'sledge roads, barley ration, alpine parishes, equity, Rimegard, accountability',
+    redLines: 'Condemns sacrificing northern villages to vanity sieges.',
+    fears: 'Deep-winter famine isolating Rimegard\'s outer valleys.',
+    rivalries: 'Warmongering court lords in Garam',
+    politicalGoal: 'Build quiet grain cooperation between Garam and House Garamov.'
+  },
+  nadir_varkhan: {
+    voice: 'Analytical, mathematical, restrained; speaks in road mileage, silver interest, and casualty ratios.',
+    vocabulary: 'road budget, legion upkeep, ledger, Aurevannis, margin, restraint',
+    redLines: 'Opposes bankrupting the Ashen treasury on winter mountain campaigns.',
+    fears: 'Overextension sparking provincial mutiny.',
+    rivalries: 'Hawkish Ashen courtiers',
+    politicalGoal: 'Balance Aurevannis budgets through commerce rather than ruinous sieges.'
+  },
+  veyra_sorn: {
+    voice: 'Urgent, eloquent, uncompromising; speaks for hungry villages and broken levies.',
+    vocabulary: 'bread price, forced levy, Ashen Voice, commons, granary lock, dignity',
+    redLines: 'Refuses empty aristocratic pardons that keep peasants starving.',
+    fears: 'Mercenary cavalry crushing rural assemblies.',
+    rivalries: 'Valedorn tax bailiffs, Baroness Mirelle Ashcombe',
+    politicalGoal: 'Force feudal grain redistribution and dismantle predatory levies.'
   }
 });
 

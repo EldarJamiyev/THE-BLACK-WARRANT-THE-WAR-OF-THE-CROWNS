@@ -7,6 +7,7 @@
 
 import {
   ART_ASSETS,
+  EXTENDED_ART_ASSETS,
   CANON_ANCHORS,
   CANON_SETTLEMENTS,
   CANON_CHARACTERS,
@@ -103,6 +104,36 @@ export const ALL_18_CANON_JPG_CODEX = [
 ];
 
 export const ALL_CANON_JPG_CODEX = ALL_18_CANON_JPG_CODEX;
+
+export const EXTENDED_JPG_CODEX = [
+  { id: 'edric', path: EXTENDED_ART_ASSETS.edric, title: 'Prince Edric Aldricson — The Blood Heir', category: 'Characters', caption: 'Direct hereditary claimant to the Lion Crown asserting King Aldric III\'s Last Testament.' },
+  { id: 'rodericVael', path: EXTENDED_ART_ASSETS.rodericVael, title: 'Duke Roderic Vael — The Iron Duke', category: 'Characters', caption: 'Claimant of Order commanding southern pike squares and Valedorn military factions.' },
+  { id: 'maerwynn', path: EXTENDED_ART_ASSETS.maerwynn, title: 'Lady Maerwynn Solmere — The Forgotten Bloodline', category: 'Characters', caption: 'Claimant of the Disputed Elder Line wielding older Solmere archival charters.' },
+  { id: 'tomasVeyr', path: EXTENDED_ART_ASSETS.tomasVeyr, title: 'Prince Tomas Veyr — The People\'s Prince', category: 'Characters', caption: 'Secondary claimant backed by chartered guilds, merchants, and town councils.' },
+  { id: 'elsbeth', path: EXTENDED_ART_ASSETS.elsbeth, title: 'Countess Elsbeth of Goldmere — Keeper of the Harvest', category: 'Characters', caption: 'One of the Seven Electors; controls continental grain convoys from Goldmere.' },
+  { id: 'oswinIronholt', path: EXTENDED_ART_ASSETS.oswinIronholt, title: 'Lord Oswin Ironholt — Lord of Ironvale', category: 'Characters', caption: 'Elector of Ironvale overseeing smelters, foundry bellows, and iron tolls.' },
+  { id: 'cedricAshbourne', path: EXTENDED_ART_ASSETS.cedricAshbourne, title: 'Lord Paramount Cedric Ashbourne — Western Houses', category: 'Characters', caption: 'Senior Elector of the Western Houses at Lion Square.' },
+  { id: 'othmar', path: EXTENDED_ART_ASSETS.othmar, title: 'Grand Duke Othmar — Guardian of Veyrmark', category: 'Characters', caption: 'Elector and sovereign of neutral Veyrmark seated at Silvercross.' },
+  { id: 'aurelianIX', path: EXTENDED_ART_ASSETS.aurelianIX, title: 'Pontiff-King Aurelian IX — Church of First Light', category: 'Characters', caption: 'Ecclesiastical Elector seated at Lumenhold presiding over Coronation Charters.' },
+  { id: 'mirelleAshcombe', path: EXTENDED_ART_ASSETS.mirelleAshcombe, title: 'Baroness Mirelle Ashcombe — Lady of Blackfen', category: 'Characters', caption: 'Custodian of the Blackfen Causeway toll gates and Twin Basalt Watchtowers.' },
+  { id: 'seraphineVarkhan', path: EXTENDED_ART_ASSETS.seraphineVarkhan, title: 'Empress Seraphine Varkhan — Ashen Court', category: 'Characters', caption: 'Patroness and political architect behind the Aurevannis imperial court.' },
+  { id: 'nadirVarkhan', path: EXTENDED_ART_ASSETS.nadirVarkhan, title: 'Prince Nadir Varkhan — The Heir Who Counts the Cost', category: 'Characters', caption: 'Ashen heir balancing road construction budgets against winter survival.' },
+  { id: 'severanKorr', path: EXTENDED_ART_ASSETS.severanKorr, title: 'Marshal Severan Korr — Imperial Marshal', category: 'Characters', caption: 'Senior commander of the Ashen Empire\'s field legions.' },
+  { id: 'vaeloraVarkhan', path: EXTENDED_ART_ASSETS.vaeloraVarkhan, title: 'Empress Dowager Vaelora Varkhan', category: 'Characters', caption: 'Senior matriarch of House Varkhan in Aurevannis.' },
+  { id: 'amaraGaram', path: EXTENDED_ART_ASSETS.amaraGaram, title: 'Princess Amara Garam — The Winter Reformer', category: 'Characters', caption: 'Heir to King Rovan III championing northern granaries and sledge justice.' },
+  { id: 'orrenThornhart', path: EXTENDED_ART_ASSETS.orrenThornhart, title: 'Prince Orren Thornhart — The Funeral Singer', category: 'Characters', caption: 'Thornwald royal heir and vanguard warrior.' },
+  { id: 'saranTemur', path: EXTENDED_ART_ASSETS.saranTemur, title: 'Saran Temur — Keeper of the Clans', category: 'Characters', caption: 'Steppe organizer and heir-apparent at Ordu-Tengir.' },
+  { id: 'eiraHald', path: EXTENDED_ART_ASSETS.eiraHald, title: 'Eira Hald — Navigator Beyond the Chart', category: 'Characters', caption: 'Skeld heir and tide-scholar charting northern sea lanes.' },
+  { id: 'elenora', path: EXTENDED_ART_ASSETS.elenora, title: 'Queen Dowager Elenora of Valedorn', category: 'Characters', caption: 'Widow of King Aldric III and defender of Prince Edric\'s claim.' },
+  { id: 'veyraSorn', path: EXTENDED_ART_ASSETS.veyraSorn, title: 'Veyra Sorn — The Ashen Voice', category: 'Characters', caption: 'Leader of the People\'s Rising across food-scarce Valedorn marches.' },
+  { id: 'vhalzareth', path: EXTENDED_ART_ASSETS.vhalzareth, title: 'Vhalzareth — Castellan of Hollow Crown Citadel', category: 'Characters', caption: 'Masked master of the eastern wastes and pre-imperial pass ruins.' },
+  { id: 'paleMarshal', path: EXTENDED_ART_ASSETS.paleMarshal, title: 'The Pale Marshal — Commander of the Ashen Host', category: 'Characters', caption: 'Disputed commander of the ancient eastern host.' },
+  { id: 'aldricIII', path: EXTENDED_ART_ASSETS.aldricIII, title: 'King Aldric III — The Late Lion King', category: 'Characters', caption: 'Deceased monarch of Valedorn whose death sparked the War of the Crowns.' },
+  { id: 'marielle', path: EXTENDED_ART_ASSETS.marielle, title: 'Queen Marielle Valemont — The First Queen', category: 'Characters', caption: 'Late mother of Queen Isolde Valemont and emblem of older Valedorn dignity.' },
+  { id: 'greatGathering', path: EXTENDED_ART_ASSETS.greatGathering, title: 'The Great Gathering of Crowns — Valedorn Conclave', category: 'Factions', caption: 'Imperial delegates, Electors, and claimants assembled beneath Valedorn\'s Lion Banners.' }
+];
+
+export const ALL_77_CANON_JPG_CODEX = [...ALL_18_CANON_JPG_CODEX, ...EXTENDED_JPG_CODEX];
 
 export const LEFT_DRAWERS = [
   { id: 'court',        icon: '♛', label: 'Court & Council',        hotkey: 'Shift+1' },
@@ -386,13 +417,21 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           ${COURTSHIP_CANDIDATES.map(cand => {
             const existingContract = (dyn.activeContracts || []).find(ct => ct.candidateId === cand.id);
             const isKinOrMinorLocked = !cand.romanceEligible || cand.kinLocked || cand.minorLocked || cand.age < 18;
+            const charObj = CANON_CHARACTERS.find(c => c.id === cand.id) || { id: cand.id, name: cand.name, polityId: cand.polityId, role: 'noble' };
             return `
               <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-                  <strong style="font-size:12px;color:var(--gold-bright)">${esc(cand.name)} (Age ${cand.age})</strong>
-                  <span style="font-size:11px;color:${isKinOrMinorLocked ? '#d98a6c' : 'var(--emerald)'}">
-                    ${cand.minorLocked ? 'Minor Ward (Protected · Non-Romantic)' : cand.kinLocked ? 'House Garamov Kin (Non-Romantic)' : cand.alreadySpouse ? 'Sovereign Spouse' : 'Consenting Adult Alliance'}
-                  </span>
+                <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px">
+                  <div style="width:36px;height:36px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--gold)">
+                    ${getCharacterPortraitMarkup(charObj, 'portrait-thumb')}
+                  </div>
+                  <div style="flex:1;min-width:0">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                      <strong style="font-size:12px;color:var(--gold-bright)">${esc(cand.name)} (Age ${cand.age})</strong>
+                      <span style="font-size:11px;color:${isKinOrMinorLocked ? '#d98a6c' : 'var(--emerald)'}">
+                        ${cand.minorLocked ? 'Minor Ward (Protected · Non-Romantic)' : cand.kinLocked ? 'House Garamov Kin (Non-Romantic)' : cand.alreadySpouse ? 'Sovereign Spouse' : 'Consenting Adult Alliance'}
+                      </span>
+                    </div>
+                  </div>
                 </div>
                 <small style="display:block;color:var(--ink-muted);margin:2px 0 6px">${esc(cand.summary)}</small>
                 ${(!isKinOrMinorLocked && !cand.alreadySpouse)
@@ -567,9 +606,16 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
   if (drawerId === 'diplomacy') {
     const votes = sim.getElectorSupportCount();
     const challengers = CANON_CHARACTERS.filter(c => c.challengerOrder).sort((a, b) => a.challengerOrder - b.challengerOrder);
+    const claimantsAndPeers = [
+      'edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'tomas_veyr', 'elenora_valemont',
+      'amara_garam', 'nadir_varkhan', 'seraphine_varkhan', 'severan_korr', 'vaelora_varkhan',
+      'orren_thornhart', 'saran_temur', 'eira_hald', 'mirelle_ashcombe', 'veyra_sorn',
+      'vhalzareth', 'pale_marshal'
+    ].map(id => CANON_CHARACTERS.find(c => c.id === id)).filter(Boolean);
+
     return `
       <div class="drawer-hero-banner">
-        <img src="./${ART_ASSETS.factions.otherClaimants}" alt="Five Claims, One Throne" referrerPolicy="no-referrer">
+        <img src="./${EXTENDED_ART_ASSETS.greatGathering}" alt="The Great Gathering of Crowns" referrerPolicy="no-referrer">
         <div class="drawer-hero-caption">
           <strong>The High Throne of Valedorn (${votes} / 4 Electors)</strong>
           <small>Four of Seven Elector Votes Confer Constitutional Recognition</small>
@@ -579,21 +625,48 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>The Seven Electors of the High Throne (${votes} / 4 Needed)</h3>
         <img src="./${ART_ASSETS.factions.sevenElectors}" alt="The Seven Electors of the High Throne" referrerPolicy="no-referrer" style="width:100%;height:115px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-bottom:8px">
         <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Four of Seven Elector votes confer formal Recognition at Valedorn. Electors are distinct from the seven imperial rulers.</p>
-        ${s.politics.electors.map(e => `
+        ${s.politics.electors.map(e => {
+          const electorChar = CANON_CHARACTERS.find(c => c.id === e.characterId);
+          return `
           <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:6px">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <strong style="font-size:12px;color:var(--gold-bright)">${esc(e.name)}</strong>
-              <span class="tabular" style="font-size:11px;color:${e.leaning === 'eldar_garamov' ? 'var(--emerald)' : 'var(--ink-muted)'}">
-                ${e.leaning === 'eldar_garamov' ? 'BACKS ELDAR' : esc(e.leaning.replace(/_/g, ' '))} (${e.eldarSupport}%)
-              </span>
+            <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+              ${electorChar ? `<div style="width:36px;height:36px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--gold)">${getCharacterPortraitMarkup(electorChar, 'portrait-thumb')}</div>` : ''}
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+                  <strong style="font-size:12px;color:var(--gold-bright)">${esc(e.name)}</strong>
+                  <span class="tabular" style="font-size:11px;color:${e.leaning === 'eldar_garamov' ? 'var(--emerald)' : 'var(--ink-muted)'}">
+                    ${e.leaning === 'eldar_garamov' ? 'BACKS ELDAR' : esc(e.leaning.replace(/_/g, ' '))} (${e.eldarSupport}%)
+                  </span>
+                </div>
+                <small style="display:block;color:var(--ink-muted)">${esc(e.holder)}</small>
+              </div>
             </div>
-            <small style="display:block;color:var(--ink-muted);margin:2px 0 6px">${esc(e.holder)}</small>
             <div class="action-row" style="margin-top:0">
               <button type="button" class="cmd-btn" data-action="court-elector" data-id="${e.id}">Send Embassy (1,200 SM)</button>
               <button type="button" class="cmd-btn" data-action="open-parley" data-id="${e.characterId}">Parley</button>
             </div>
-          </div>
-        `).join('')}
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="drawer-section">
+        <h3>Five Claims, Royal Heirs &amp; Continental Figures</h3>
+        <img src="./${ART_ASSETS.factions.otherClaimants}" alt="Five Claims, One Throne" referrerPolicy="no-referrer" style="width:100%;height:110px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-bottom:8px">
+        <div style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto;padding-right:2px">
+          ${claimantsAndPeers.map(ch => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:4px">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0">
+                <div style="width:36px;height:36px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--gold)">
+                  ${getCharacterPortraitMarkup(ch, 'portrait-thumb')}
+                </div>
+                <div style="min-width:0">
+                  <strong style="display:block;font-size:12px;color:var(--gold-bright)">${esc(ch.name)}</strong>
+                  <small style="display:block;font-size:10px;color:var(--ink-muted)">${esc(ch.title)}</small>
+                </div>
+              </div>
+              <button type="button" class="cmd-btn" data-action="open-parley" data-id="${ch.id}">Parley</button>
+            </div>
+          `).join('')}
+        </div>
       </div>
       <div class="drawer-section">
         <h3>The Seven Challengers of the Empires (Card #6)</h3>
@@ -840,9 +913,9 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         `).join('')}
       </div>
       <div class="drawer-section">
-        <h3>Complete 52-Artwork Illustrated Canon Codex (All GitHub Artworks)</h3>
+        <h3>Complete ${ALL_77_CANON_JPG_CODEX.length}-Artwork Illustrated Canon Codex</h3>
         <div class="codex-art-grid">
-          ${ALL_18_CANON_JPG_CODEX.map(art => `
+          ${ALL_77_CANON_JPG_CODEX.map(art => `
             <figure class="codex-art-card">
               <img src="./${art.path}" alt="${esc(art.title)}" referrerPolicy="no-referrer" loading="lazy">
               <figcaption>
