@@ -89,12 +89,12 @@ def build_dem_images():
     tex_rgba[:, :, 2] = masks_flipped[:, :, 0].astype(np.float32) / 255.0
     tex_rgba[:, :, 3] = masks_flipped[:, :, 1].astype(np.float32) / 255.0
 
-    # R=terrainId/10, G=moisture, B=riverFactor, A=1
+    # R=terrain/steppeDryness (0..1), G=moisture (0..1), B=steppeDryness (0..1), A=forestCanopy (0..1)
     biome_rgba = np.zeros((DEM_H, DEM_W, 4), dtype=np.float32)
-    biome_rgba[:, :, 0] = masks_flipped[:, :, 2].astype(np.float32) / 10.0
+    biome_rgba[:, :, 0] = masks_flipped[:, :, 2].astype(np.float32) / 255.0
     biome_rgba[:, :, 1] = masks_flipped[:, :, 0].astype(np.float32) / 255.0
-    biome_rgba[:, :, 2] = masks_flipped[:, :, 1].astype(np.float32) / 255.0
-    biome_rgba[:, :, 3] = 1.0
+    biome_rgba[:, :, 2] = masks_flipped[:, :, 2].astype(np.float32) / 255.0
+    biome_rgba[:, :, 3] = masks_flipped[:, :, 3].astype(np.float32) / 255.0
 
     img_dem = load_non_color_image('BW_DEM_Data', tex_rgba, float_buffer=False)
     img_biome = load_non_color_image('BW_Biome_Data', biome_rgba, float_buffer=False)
@@ -110,10 +110,10 @@ def build_terrain_mesh(dem, masks):
     ys = np.linspace(WORLD_BU_H * 0.5, -WORLD_BU_H * 0.5, gh, dtype=np.float32)
     gx, gy = np.meshgrid(xs, ys)
 
-    # Smooth tanh coastal shelf (eliminates sawtooth binary jumps at shoreline)
-    land_z = 0.012 + 0.020 * np.tanh(np.maximum(0.0, dem_ds) * 26.0) + np.power(np.clip(dem_ds, 0.0, 1.0), 1.06) * 0.56
+    # Strong sculpted CK3 alpine Z relief (0.012 BU coast -> 0.72 BU alpine snow crests)
+    land_z = 0.010 + 0.022 * np.tanh(np.maximum(0.0, dem_ds) * 26.0) + np.power(np.clip(dem_ds, 0.0, 1.0), 1.12) * 0.72
     sea_z = dem_ds * 0.14
-    gz = np.where(dem_ds >= 0.0, land_z, sea_z) - river_ds * 0.026
+    gz = np.where(dem_ds >= 0.0, land_z, sea_z) - river_ds * 0.024
 
     verts = np.stack([gx, gy, gz], axis=-1).reshape(-1, 3).astype(np.float32)
 
@@ -246,55 +246,45 @@ def build_relief_color_material(img_dem, img_biome):
     ramp_land.color_ramp.elements[-1].color = (0.86, 0.89, 0.94, 1.0)  # Glacial snow crown
     links.new(sep_dem.outputs['Red'], ramp_land.inputs['Fac'])
 
-    # 3. Moisture -> Lush Forest Emerald Canopy (attenuated above alpine line)
-    low_alt_mask = nodes.new('ShaderNodeMapRange')
-    low_alt_mask.inputs['From Min'].default_value = 0.34
-    low_alt_mask.inputs['From Max'].default_value = 0.58
-    low_alt_mask.inputs['To Min'].default_value = 0.58
-    low_alt_mask.inputs['To Max'].default_value = 0.0
-    links.new(sep_dem.outputs['Red'], low_alt_mask.inputs['Value'])
+    # 3. Forest Canopy (deep Thornwald & Garam evergreen emerald driven by biome Alpha mask)
+    col_forest = mix_rgba(nt, biome_node.outputs['Alpha'], ramp_land.outputs['Color'], (0.042, 0.118, 0.058, 1.0))
 
-    forest_fac = nodes.new('ShaderNodeMath')
-    forest_fac.operation = 'MULTIPLY'
-    links.new(sep_bio.outputs['Green'], forest_fac.inputs[0])
-    links.new(low_alt_mask.outputs['Result'], forest_fac.inputs[1])
-
-    col_forest = mix_rgba(nt, forest_fac.outputs['Value'], ramp_land.outputs['Color'], (0.055, 0.132, 0.072, 1.0))
-
-    # 4. Dry Eastern Steppe Warm Ochre Amber Tint
-    dry_sub = nodes.new('ShaderNodeMath')
-    dry_sub.operation = 'SUBTRACT'
-    dry_sub.inputs[0].default_value = 0.68
-    links.new(sep_bio.outputs['Green'], dry_sub.inputs[1])
-    dry_clamp = nodes.new('ShaderNodeClamp')
-    links.new(dry_sub.outputs['Value'], dry_clamp.inputs['Value'])
-
-    col_steppe = mix_rgba(nt, dry_clamp.outputs['Result'], col_forest, (0.31, 0.23, 0.12, 1.0))
+    # 4. Dry Eastern Steppe & Volcanic Ashen Ochre driven by smooth steppeDryness mask (no seam!)
+    col_steppe = mix_rgba(nt, sep_bio.outputs['Red'], col_forest, (0.31, 0.22, 0.11, 1.0))
 
     # 4b. Macro terrain & forest/scrubland albedo mottling (breaks flat planes into organic CK3 biome washes)
     mottle_ramp = nodes.new('ShaderNodeValToRGB')
-    mottle_ramp.color_ramp.elements[0].position = 0.28
-    mottle_ramp.color_ramp.elements[0].color = (0.045, 0.085, 0.048, 1.0)
+    mottle_ramp.color_ramp.elements[0].position = 0.26
+    mottle_ramp.color_ramp.elements[0].color = (0.045, 0.088, 0.048, 1.0)
     mottle_ramp.color_ramp.elements[1].position = 0.74
-    mottle_ramp.color_ramp.elements[1].color = (0.24, 0.20, 0.13, 1.0)
+    mottle_ramp.color_ramp.elements[1].color = (0.25, 0.20, 0.12, 1.0)
     links.new(macro_noise.outputs['Fac'], mottle_ramp.inputs['Fac'])
-    col_mottled = mix_rgba(nt, 0.34, col_steppe, mottle_ramp.outputs['Color'])
+    col_mottled = mix_rgba(nt, 0.36, col_steppe, mottle_ramp.outputs['Color'])
 
     # 5. Slope-Based Cliff Exposure (steep Normal.Z < 0.90 reveals craggy dark basalt stone)
     cliff_ramp = nodes.new('ShaderNodeValToRGB')
-    cliff_ramp.color_ramp.elements[0].position = 0.74
+    cliff_ramp.color_ramp.elements[0].position = 0.70
     cliff_ramp.color_ramp.elements[0].color = (1.0, 1.0, 1.0, 1.0)   # Steep cliff -> 100% basalt
-    cliff_ramp.color_ramp.elements[1].position = 0.94
+    cliff_ramp.color_ramp.elements[1].position = 0.93
     cliff_ramp.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1.0)   # Gentle slope -> 0%
     links.new(sep_norm.outputs['Z'], cliff_ramp.inputs['Fac'])
 
     col_with_cliffs = mix_rgba(nt, cliff_ramp.outputs['Color'], col_mottled, (0.14, 0.14, 0.15, 1.0))
 
+    # Re-apply pure glacial snow crown strictly above elev > 0.68 so snow sits crisply on highest peaks
+    snow_mask = nodes.new('ShaderNodeMapRange')
+    snow_mask.inputs['From Min'].default_value = 0.66
+    snow_mask.inputs['From Max'].default_value = 0.84
+    snow_mask.inputs['To Min'].default_value = 0.0
+    snow_mask.inputs['To Max'].default_value = 0.92
+    links.new(sep_dem.outputs['Red'], snow_mask.inputs['Value'])
+    col_snow = mix_rgba(nt, snow_mask.outputs['Result'], col_with_cliffs, (0.86, 0.89, 0.94, 1.0))
+
     # 6. Ambient Occlusion Valley Darkening
     ao = nodes.new('ShaderNodeAmbientOcclusion')
     ao.samples = 8
-    ao.inputs['Distance'].default_value = 0.24
-    links.new(col_with_cliffs, ao.inputs['Color'])
+    ao.inputs['Distance'].default_value = 0.28
+    links.new(col_snow, ao.inputs['Color'])
 
     ao_shadowed = mix_rgba(nt, ao.outputs['AO'], (0.04, 0.045, 0.05, 1.0), ao.outputs['Color'])
 

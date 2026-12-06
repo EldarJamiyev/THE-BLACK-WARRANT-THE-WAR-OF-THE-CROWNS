@@ -372,8 +372,9 @@ export function sampleWorldMoisture(x, y) {
   if (dBlackfen < 1.1) m = Math.min(1, m + (1.1 - dBlackfen) * 0.45);
   const dThornwald = Math.hypot((x - 9600) / 920, (y - 5650) / 720);
   if (dThornwald < 1.15) m = Math.min(1, m + (1.15 - dThornwald) * 0.38);
-  // Dry out the Eastern Steppe and Ashen Wastes
-  if (x > 11200) m *= 0.58;
+  // Smoothly transition into the dry Eastern Steppe and Ashen Wastes (no vertical seam)
+  const aridT = Math.max(0, Math.min(1, (x - 9800) / 3400));
+  m *= (1.0 - aridT * 0.44);
   return Math.max(0, Math.min(1, m));
 }
 
