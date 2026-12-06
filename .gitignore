@@ -8,3 +8,5 @@ dist/
 .playwright-cli/
 artifacts/verify-*.png
 *.log
+__pycache__/
+*.pyc
