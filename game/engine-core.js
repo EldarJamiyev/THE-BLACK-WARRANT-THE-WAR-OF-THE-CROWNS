@@ -19,7 +19,8 @@ import {
   tickLogisticsHourly,
   tickLogisticsDaily,
   switchOutfit,
-  repairEquipment
+  repairEquipment,
+  applyTacticalAftermath
 } from './logistics.js';
 import {
   createInitialEconomyState,
@@ -42,9 +43,42 @@ import {
   hostRoyalWeddingEvent,
   setMunicipalOrdinance
 } from './dynasty-romance.js';
-import { MASTERY_MATRIX_1000 } from './skill-matrix.js';
+import { MASTERY_MATRIX_1000, computeActiveSkillModifiers } from './skill-matrix.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
+
+export const CAMPAIGN_ENDINGS = Object.freeze([
+  {
+    id: 'crown_recognition',
+    title: 'The Black Warrant Ascendant (4+ of 7 Electors)',
+    tier: 'Sovereign Ending I',
+    epilogue: 'Four of the Seven Electors affixed their counter-seals at Lion Square. Eldar Garamov claims High Throne Recognition without yielding a single pillar of the 18,240 km² Garamov Compact.'
+  },
+  {
+    id: 'northern_bastion',
+    title: 'Unbroken Shield of Night\'s Crown',
+    tier: 'Sovereign Ending II',
+    epilogue: 'Through ninety winter watches, the 565.0 km frontier held unbroken against snow, scarcity, and foreign columns. Blackthorne Keep remains sovereign beyond every crown war.'
+  },
+  {
+    id: 'shadow_reckoning',
+    title: 'The Blood-Ledger Unmasked',
+    tier: 'Sovereign Ending III',
+    epilogue: 'Master Odran Voss and Eldar\'s High Court exposed Cassian Garamov\'s Veiled Court ciphers before the realm, purging treason without fracturing the Black Banner.'
+  },
+  {
+    id: 'velden_compact',
+    title: 'Arbiter of the Northern Trade Peace',
+    tier: 'Sovereign Ending IV',
+    epilogue: 'With Goldmere granaries full and treasury surpluses past 150,000 SM, southern monarchs accept Eldar\'s Compact weighbridges as the counterweight between Valedorn and Aurevannis.'
+  },
+  {
+    id: 'winter_famine_collapse',
+    title: 'The Frozen Keep (Tragic Collapse)',
+    tier: 'Tragic Ending V',
+    epilogue: 'Empty granaries, shattered coffers, and broken Black Banner morale forced Blackthorne Keep\'s winter gates to open to external receivership.'
+  }
+]);
 
 export class GameSimulation {
   constructor(options = {}) {
@@ -80,6 +114,9 @@ export class GameSimulation {
         playerPolityId: startChar.polityId,
         totalHoursElapsed: 0,
         totalDaysElapsed: 0,
+        battlesWon: 0,
+        battlesLost: 0,
+        ending: null,
         paused: true,
         speed: 1 // 1, 2, 3
       },
@@ -350,15 +387,18 @@ export class GameSimulation {
             break;
           }
           s.economy.treasurySM -= costSM;
+          const mods = this.getActiveSkillModifiers();
           const regaliaBonus = s.logistics.equipment.activeOutfit === 'court_regalia' ? 6 : 0;
-          const gain = 10 + regaliaBonus;
+          const masteryDiplomacyBonus = Math.floor((mods.electorPersuasionPct || 0) / 8);
+          const gain = 10 + regaliaBonus + masteryDiplomacyBonus;
           elector.eldarSupport = Math.min(100, elector.eldarSupport + gain);
           if (elector.eldarSupport >= 70) {
             elector.leaning = 'eldar_garamov';
           }
           this.awardSkillXp('diplomacy', 16);
-          feedback = `Embassy dispatched to ${elector.name} (+${gain} Support${regaliaBonus ? ', incl. Court Regalia bonus' : ''}).`;
+          feedback = `Embassy dispatched to ${elector.name} (+${gain} Support${regaliaBonus ? ', incl. Court Regalia' : ''}${masteryDiplomacyBonus ? `, +${masteryDiplomacyBonus} Mastery` : ''}).`;
           this.logChronicle('High Throne', feedback);
+          this.evaluateCampaignEndings();
         }
         break;
       }
@@ -488,6 +528,12 @@ export class GameSimulation {
         this.logChronicle('Mastery Matrix', feedback);
         break;
       }
+
+      case 'APPLY_BATTLE_AFTERMATH': {
+        const res = this.applyBattleAftermath(cmd.aftermath);
+        feedback = res.message;
+        break;
+      }
     }
 
     if (feedback) {
@@ -596,12 +642,17 @@ export class GameSimulation {
     // 5. Daily Midnight Pulse (00:00)
     if (newDay) {
       this.updateSeasonAndWeather();
+      const mods = this.getActiveSkillModifiers();
       const loc = this.graph.getNode(s.logistics.playerParty.locationId);
       const isMountain = loc ? ['mountain_keep', 'mountain_pass', 'glacier_peak', 'cliff_pass'].includes(loc.terrain) : true;
-      const logDaily = tickLogisticsDaily(s.logistics, s.economy, s.weather.isWinter, isMountain);
+      const logDaily = tickLogisticsDaily(s.logistics, s.economy, s.weather.isWinter, isMountain, mods);
       for (const ev of logDaily.events) this.logChronicle('Supply', ev);
 
       const ecoEvents = tickEconomyDaily(s.economy, s.logistics, s.weather.isWinter, this.rng);
+      if ((mods.taxEfficiencyPct || 0) > 0) {
+        const mintBonus = Math.round((mods.taxEfficiencyPct || 0) * 12);
+        s.economy.treasurySM += mintBonus;
+      }
       for (const ev of ecoEvents) this.logChronicle('Economy', ev);
 
       const factionEvents = tickDailyFactionAI(s, this.graph, this.rng);
@@ -618,6 +669,8 @@ export class GameSimulation {
         const ledgerMsg = tickEconomyMonthly(s.economy, s.logistics);
         this.logChronicle('Treasury', ledgerMsg);
       }
+
+      this.evaluateCampaignEndings();
     }
 
     this.emit('tick', s);
@@ -635,7 +688,9 @@ export class GameSimulation {
     if (!fromNode || !toNode || !edge) return;
 
     const isMountain = ['mountain_keep', 'mountain_pass', 'glacier_peak', 'cliff_pass'].includes(toNode.terrain);
-    const kmPerDay = computeMarchSpeedKmDay(this.state.logistics, this.state.weather.isWinter, isMountain);
+    const mods = this.getActiveSkillModifiers();
+    const speedBoost = 1 + Math.min(0.35, (mods.marchSpeedPct || 0) / 100);
+    const kmPerDay = computeMarchSpeedKmDay(this.state.logistics, this.state.weather.isWinter, isMountain) * speedBoost;
     pp.edgeProgressKm += kmPerDay / 24;
 
     if (pp.edgeProgressKm >= edge.distanceKm) {
@@ -707,6 +762,122 @@ export class GameSimulation {
 
   getElectorSupportCount() {
     return this.state.politics.electors.filter(e => e.leaning === 'eldar_garamov').length;
+  }
+
+  getActiveSkillModifiers() {
+    return computeActiveSkillModifiers(this.state.skills);
+  }
+
+  applyBattleAftermath(aftermath) {
+    if (!aftermath) return { ok: false, message: 'No battle aftermath recorded.' };
+    const s = this.state;
+    const lossSync = applyTacticalAftermath(s.logistics, aftermath);
+    s.economy.treasurySM += aftermath.ransomValueSM || 0;
+    s.meta.battlesWon = (s.meta.battlesWon || 0) + (aftermath.outcome === 'victory' ? 1 : 0);
+    s.meta.battlesLost = (s.meta.battlesLost || 0) + (aftermath.outcome === 'victory' ? 0 : 1);
+    this.awardSkillXp('tactical_cmd', aftermath.outcome === 'victory' ? 25 : 10);
+    if (aftermath.outcome === 'victory') {
+      s.skills.skillPoints = (s.skills.skillPoints || 0) + 1;
+    }
+    const label = aftermath.title || aftermath.scenarioId || 'Field Engagement';
+    const message = `${label}: ${String(aftermath.outcome || 'resolved').toUpperCase()} (${lossSync.fatalities} slain, ${lossSync.woundedAdded} wounded in infirmary, ${aftermath.enemyLosses || 0} enemy casualties, +${aftermath.ransomValueSM || 0} SM ransoms).`;
+    this.logChronicle('Tactical Battle', message);
+    this.evaluateCampaignEndings();
+    this.emit('stateChanged', s);
+    return { ok: true, message, lossSync };
+  }
+
+  evaluateCampaignEndings() {
+    const s = this.state;
+    const electorVotes = this.getElectorSupportCount();
+    const days = s.meta.totalDaysElapsed || 0;
+    const closedPermits = (s.politics.domainPermits || []).length === 0;
+    const cassianRec = s.npcMemories?.cassian_garamov;
+    const cassianExposed = Boolean(s.politics.veiledCourtExposed) && (cassianRec?.trust ?? 50) <= 30;
+    const grain = s.economy.grainStoresT || 0;
+    const treasury = s.economy.treasurySM || 0;
+
+    let unlocked = null;
+    if (grain <= 0 && (s.logistics.blackBanner.morale || 0) <= 18 && treasury < -15000) {
+      unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'winter_famine_collapse');
+    } else if (electorVotes >= 4) {
+      unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'crown_recognition');
+    } else if (cassianExposed) {
+      unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'shadow_reckoning');
+    } else if (treasury >= 150000 && grain >= 2200) {
+      unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'velden_compact');
+    } else if (days >= 90 && closedPermits && grain >= 1500 && treasury >= 0) {
+      unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'northern_bastion');
+    }
+
+    if (unlocked && !s.meta.ending) {
+      s.meta.ending = {
+        ...unlocked,
+        unlockedDay: days + 1,
+        electorVotes
+      };
+      this.logChronicle('Campaign Destiny', `${unlocked.title} — ${unlocked.epilogue}`);
+      this.emit('endingUnlocked', s.meta.ending);
+    }
+
+    return {
+      currentEnding: s.meta.ending || null,
+      progress: [
+        { id: 'crown_recognition', label: 'High Throne Recognition', status: `${electorVotes} / 4 Electors`, met: electorVotes >= 4 },
+        { id: 'northern_bastion', label: 'Northern Bastion (90d Compact)', status: `Day ${days + 1} / 90`, met: days >= 90 && closedPermits && grain >= 1500 },
+        { id: 'shadow_reckoning', label: 'Blood-Ledger Unmasked', status: cassianExposed ? 'Exposed' : 'Hidden', met: cassianExposed },
+        { id: 'velden_compact', label: 'Sea-Trade Arbiter', status: `${Math.round(treasury).toLocaleString()} / 150,000 SM`, met: treasury >= 150000 && grain >= 2200 },
+        { id: 'winter_famine_collapse', label: 'Winter Famine Risk', status: grain > 1200 ? 'Secure' : 'Critical', met: false }
+      ]
+    };
+  }
+
+  buildIlluminatedChronicleExport() {
+    const s = this.state;
+    const escHtml = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const electorVotes = this.getElectorSupportCount();
+    const unlockedCount = (s.skills.unlockedNodes || []).length;
+    const ending = s.meta.ending || null;
+    const rows = (s.chronicleLog || []).map(entry =>
+      `<tr><td class="num">Day ${entry.day} (${escHtml(entry.watch)})</td><td><strong>${escHtml(entry.category)}</strong></td><td>${escHtml(entry.text)}</td></tr>`
+    ).join('');
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blackthorne Illuminated Chronicle — Day ${(s.meta.totalDaysElapsed || 0) + 1}</title>
+<style>
+  body { background:#12100d; color:#e9dfc8; font-family:Georgia,serif; max-width:920px; margin:28px auto; padding:28px; border:2px solid #b8944f; }
+  h1, h2 { color:#e6c67e; font-variant:small-caps; letter-spacing:0.06em; }
+  .seal { border:1px solid #b8944f; background:#1b1712; padding:14px 18px; margin-bottom:18px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:18px; font-size:14px; }
+  .stat { background:#181410; border:1px solid rgba(184,148,79,0.45); padding:10px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border-bottom:1px solid rgba(184,148,79,0.28); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { color:#e6c67e; }
+  .num { white-space:nowrap; color:#cbb37b; }
+</style>
+</head>
+<body>
+  <div class="seal">
+    <h1>The Blackthorne Illuminated Chronicle</h1>
+    <p><strong>Sovereign:</strong> Eldar Garamov · <em>${escHtml(this.getPublicEpithet())}</em></p>
+    <p><strong>Recorded Watch:</strong> ${escHtml(this.getFormattedDate())} · <strong>Garamov Survey:</strong> 18,240 km² · 565 km frontier · 121 pillars · 387 cairns</p>
+    ${ending ? `<p><strong>Destiny Seal:</strong> ${escHtml(ending.title)} — ${escHtml(ending.epilogue)}</p>` : ''}
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>High Throne Electors:</strong><br>${electorVotes} / 7 Supporting (${Math.max(0, 4 - electorVotes)} needed)</div>
+    <div class="stat"><strong>Black Banner &amp; Treasury:</strong><br>${s.logistics.blackBanner.mobilizedStrength} / ${s.logistics.blackBanner.totalSworn} Sworn · ${Math.round(s.economy.treasurySM).toLocaleString()} SM</div>
+    <div class="stat"><strong>Mastery &amp; Field Record:</strong><br>${unlockedCount} / 1,000 Nodes · ${s.meta.battlesWon || 0}W / ${s.meta.battlesLost || 0}L</div>
+  </div>
+  <h2>Annals of Blackthorne Keep (${(s.chronicleLog || []).length} Entries)</h2>
+  <table>
+    <thead><tr><th>Watch</th><th>Category</th><th>Recorded Entry</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>
+</body>
+</html>`;
   }
 
   exportSnapshot() {

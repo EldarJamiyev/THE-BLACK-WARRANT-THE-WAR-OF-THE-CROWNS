@@ -18,6 +18,8 @@
  *     Backspace Tactical Radar, F1–F9 Mount & Blade controls, and -45% Encircled Starvation Debuff.
  */
 
+import { CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
+
 export const BATTLE_W = 1600;
 export const BATTLE_H = 1000;
 export const TILE_PX = 40;
@@ -103,9 +105,56 @@ export function buildBattleTerrain(terrainType) {
   return grid;
 }
 
+export const TERRAIN_TO_SCENARIO_ID = Object.freeze({
+  river_crossing: 'blackfen_bridge',
+  swamp_crossing: 'blackfen_bridge',
+  port_harbor: 'blackfen_bridge',
+  coastal_city: 'blackfen_bridge',
+  sea_isle: 'blackfen_bridge',
+  mountain_pass: 'frostgate_pass',
+  cliff_pass: 'frostgate_pass',
+  glacier_peak: 'frostgate_pass',
+  mountain_keep: 'frostgate_pass',
+  capital_citadel: 'walled_siege',
+  imperial_city: 'walled_siege',
+  fortress: 'walled_siege',
+  hill_fort: 'walled_siege'
+});
+
+/**
+ * Resolve any canonical 120-node world settlement into a geography-matched pure-2D War-Table spec.
+ */
+export function mapLocationToTacticalSpec(locationId, fallbackScenarioId = 'blackfen_bridge') {
+  const canonicalId = locationId ? resolveLocationId(locationId) : null;
+  const settlement = canonicalId ? CANON_SETTLEMENTS.find(s => s.id === canonicalId) : null;
+  const preset = SCENARIOS[fallbackScenarioId] || SCENARIOS.blackfen_bridge;
+  if (!settlement) {
+    return { ...preset, locationId: null, settlementName: preset.title, terrain: preset.terrainType };
+  }
+  const baseId = TERRAIN_TO_SCENARIO_ID[settlement.terrain] || 'valedorn_field';
+  const base = SCENARIOS[baseId] || preset;
+  const fortScale = 1 + Math.max(0, (settlement.fortLevel || 1) - 2) * 0.08;
+  return {
+    ...base,
+    id: `${base.id}@${settlement.id}`,
+    baseScenarioId: base.id,
+    locationId: settlement.id,
+    settlementName: settlement.name,
+    title: `${settlement.name} — ${base.title.split('—')[0].trim()}`,
+    subtitle: `${settlement.subtitle} (${String(settlement.terrain || '').replace(/_/g, ' ')})`,
+    enemyName: `${settlement.name} Hostile Column`,
+    enemyEncircled: Boolean(settlement.closedFrontier || base.enemyEncircled),
+    enemyCountScale: Math.round((base.enemyCountScale * fortScale) * 100) / 100
+  };
+}
+
 export class TacticalBattleEngine {
   constructor(options = {}) {
-    this.scenario = SCENARIOS[options.scenarioId] || SCENARIOS.blackfen_bridge;
+    this.scenario = options.locationId
+      ? mapLocationToTacticalSpec(options.locationId, options.scenarioId || 'blackfen_bridge')
+      : (SCENARIOS[options.scenarioId] || SCENARIOS.blackfen_bridge);
+    this.locationId = this.scenario.locationId || options.locationId || null;
+    this.skillModifiers = options.skillModifiers || {};
     this.playerStrength = Math.max(160, options.playerStrength || 420);
     this.enemyEncircled = options.enemyEncircled ?? this.scenario.enemyEncircled;
     this.terrain = buildBattleTerrain(this.scenario.terrainType);
@@ -360,26 +409,32 @@ export class TacticalBattleEngine {
     const cav  = Math.round(s * 0.20);
     const arch = Math.max(20, s - inf1 - inf2 - cav);
 
+    const mods = this.skillModifiers || {};
+    const atkMult = 1 + Math.min(0.30, (mods.personalProwess || 0) * 0.012);
+    const defMult = 1 + Math.min(0.35, (mods.tacticalDefensePct || 0) / 100);
+    const spdMult = 1 + Math.min(0.25, (mods.marchSpeedPct || 0) / 100);
+    const moraleBonus = Math.min(12, Math.round((mods.bannerMoralePct || 0) * 0.45));
+
     const playerUnits = [
       this.makeUnit({
         id: 'p_1', side: 'player', division: 1, name: '1st Ironwatch Shieldwall',
         type: 'infantry', men: inf1, x: 420, y: 430, facing: 0,
-        formation: 'shieldwall', attack: 26, defense: 30, speed: 58, morale: 96, stamina: 100
+        formation: 'shieldwall', attack: Math.round(26 * atkMult), defense: Math.round(30 * defMult), speed: Math.round(58 * spdMult), morale: Math.min(100, 96 + moraleBonus), stamina: 100
       }),
       this.makeUnit({
         id: 'p_2', side: 'player', division: 2, name: '2nd Nightfall Breach',
         type: 'heavy_infantry', men: inf2, x: 420, y: 570, facing: 0,
-        formation: 'close', attack: 32, defense: 26, speed: 56, morale: 96, stamina: 100
+        formation: 'close', attack: Math.round(32 * atkMult), defense: Math.round(26 * defMult), speed: Math.round(56 * spdMult), morale: Math.min(100, 96 + moraleBonus), stamina: 100
       }),
       this.makeUnit({
         id: 'p_3', side: 'player', division: 3, name: '3rd Ravenshield Lancers',
         type: 'cavalry', men: cav, x: 340, y: 310, facing: 0,
-        formation: 'close', attack: 34, defense: 20, speed: 108, morale: 94, stamina: 100
+        formation: 'close', attack: Math.round(34 * atkMult), defense: Math.round(20 * defMult), speed: Math.round(108 * spdMult), morale: Math.min(100, 94 + moraleBonus), stamina: 100
       }),
       this.makeUnit({
         id: 'p_4', side: 'player', division: 4, name: '4th Frostbow Archers',
         type: 'archers', men: arch, x: 290, y: 500, facing: 0,
-        formation: 'loose', attack: 24, defense: 12, speed: 62, morale: 92, stamina: 100, ammo: 24, maxAmmo: 24, fireAtWill: true
+        formation: 'loose', attack: Math.round(24 * atkMult), defense: Math.round(12 * defMult), speed: Math.round(62 * spdMult), morale: Math.min(100, 92 + moraleBonus), stamina: 100, ammo: 24, maxAmmo: 24, fireAtWill: true
       })
     ];
 
@@ -696,12 +751,18 @@ export class TacticalBattleEngine {
     const playerLosses = pStart - pRemaining;
     const enemyLosses = eStart - eRemaining;
 
+    const triageBonus = Math.min(0.23, ((this.skillModifiers?.woundedRecoveryPct || 0) / 100) * 0.5);
+    const recoverFrac = Math.min(0.88, 0.65 + triageBonus);
+
     this.aftermath = {
       outcome,
+      scenarioId: this.scenario.baseScenarioId || this.scenario.id,
+      locationId: this.locationId || null,
+      title: this.scenario.title,
       elapsedSec: Math.round(this.elapsedSec),
       playerRemaining: pRemaining,
       playerLosses,
-      woundedRecoverable: Math.round(playerLosses * 0.65),
+      woundedRecoverable: Math.round(playerLosses * recoverFrac),
       enemyLosses,
       prisonersTaken: outcome === 'victory' ? Math.round(eRemaining * 0.35 + enemyLosses * 0.15) : 0,
       ransomValueSM: outcome === 'victory' ? Math.round((eRemaining * 0.35 + enemyLosses * 0.15) * 14) : 0

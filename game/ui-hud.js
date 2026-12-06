@@ -19,7 +19,7 @@ import {
 import { OUTFITS } from './logistics.js';
 import { BUILDING_CATALOG, getTotalDomainPopulation } from './economy.js';
 import { MAP_LENSES } from './map-renderer.js';
-import { SCENARIOS } from './tactical-battle.js';
+import { SCENARIOS, mapLocationToTacticalSpec } from './tactical-battle.js';
 import { storyCardBridge, STORY_CARD_CATEGORY_LABELS } from './story-card-bridge.js';
 import {
   DISCIPLINE_BLUEPRINTS,
@@ -680,10 +680,13 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       <div class="drawer-section">
         <h3>Painted Pure-2D Tactical War-Table (1600 × 1000)</h3>
         <img src="./${ART_ASSETS.factions.warCouncil}" alt="The Black Banner War Council" referrerPolicy="no-referrer" style="width:100%;height:115px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-bottom:8px">
-        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Command organic 2D battlefields with micro-soldier ranks, parabolic archer volleys, Heraldic/NATO counters, and F1–F9 orders.</p>
+        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Command organic 2D battlefields shaped by your current node's terrain, with micro-soldier ranks, parabolic volleys, Heraldic/NATO counters, and F1–F9 orders.</p>
+        <div class="action-row" style="margin-bottom:6px">
+          <button type="button" class="cmd-btn gold" data-action="launch-battle" data-location="${esc(log.playerParty.locationId || 'blackthorne_keep')}">Engage at Current Location (${esc(mapLocationToTacticalSpec(log.playerParty.locationId || 'blackthorne_keep').settlementName)})</button>
+        </div>
         <div class="action-row">
           ${Object.values(SCENARIOS).map(sc => `
-            <button type="button" class="cmd-btn gold" data-action="launch-battle" data-scenario="${sc.id}">${esc(sc.title.split('—')[0].trim())}</button>
+            <button type="button" class="cmd-btn" data-action="launch-battle" data-scenario="${sc.id}">${esc(sc.title.split('—')[0].trim())}</button>
           `).join('')}
         </div>
       </div>
@@ -888,8 +891,19 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     `;
   }
 
-  // Default: Chronicle, Quests & Offline Free-Text Decree Composer
+  // Default: Chronicle, Campaign Destiny & Offline Free-Text Decree Composer
+  const destiny = typeof sim.evaluateCampaignEndings === 'function'
+    ? sim.evaluateCampaignEndings()
+    : { currentEnding: s.meta.ending || null, progress: [] };
+
   return `
+    ${destiny.currentEnding ? `
+      <div class="drawer-section" style="border-color:var(--gold-bright);background:rgba(212,179,110,0.12)">
+        <h3 style="color:var(--gold-bright)">${esc(destiny.currentEnding.tier)} — ${esc(destiny.currentEnding.title)}</h3>
+        <p style="margin:0 0 8px;font-size:12.5px;line-height:1.45">${esc(destiny.currentEnding.epilogue)}</p>
+        <button type="button" class="cmd-btn gold" data-action="export-illuminated-chronicle">Export Illuminated Chronicle (.html)</button>
+      </div>
+    ` : ''}
     <div class="drawer-section">
       <h3>Free-Text Sovereign Decree Composer (Offline)</h3>
       <p style="margin:0 0 6px;font-size:12px;color:var(--ink-muted)">Issue custom orders directly onto the live map (e.g., "Muster 800 Banner", "Import grain from Goldmere", "March to Frostgate", "Seal the border").</p>
@@ -897,6 +911,18 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <input id="decreeInput" type="text" placeholder="Draft sovereign decree…" aria-label="Sovereign decree" style="flex:1;padding:7px 9px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:13px">
         <button type="submit" class="cmd-btn gold">Seal</button>
       </form>
+    </div>
+    <div class="drawer-section">
+      <h3>Five Paths to Destiny (Campaign Endings)</h3>
+      ${(destiny.progress || []).map(p => `
+        <div class="kv-row">
+          <span style="color:${p.met ? 'var(--emerald)' : 'var(--ink-muted)'}">${p.met ? '✓ ' : ''}${esc(p.label)}</span>
+          <strong>${esc(p.status)}</strong>
+        </div>
+      `).join('')}
+      <div class="action-row" style="margin-top:8px">
+        <button type="button" class="cmd-btn gold" data-action="export-illuminated-chronicle">Export Illuminated Chronicle (.html)</button>
+      </div>
     </div>
     <div class="drawer-section">
       <h3>Active Campaign Objectives</h3>
@@ -990,13 +1016,11 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
   } else if (activeTab === 'construction') {
     tabBody = renderDrawerContent('construction', sim);
   } else {
-    const scenId = settlement.id === 'blackfen' ? 'blackfen_bridge'
-      : settlement.id === 'frostgate' || settlement.id === 'blackthorne_keep' ? 'frostgate_pass'
-        : settlement.id === 'valedorn_city' ? 'valedorn_field' : 'walled_siege';
+    const spec = mapLocationToTacticalSpec(settlement.id);
     tabBody = `
-      <h3 style="margin-top:0;font-family:var(--font-display);color:var(--gold-bright)">Tactical War-Table Readiness</h3>
-      <p style="color:var(--ink-muted)">Launch a painted pure-2D 1600×1000 top-down tactical engagement matched to ${esc(settlement.name)}'s terrain.</p>
-      <button type="button" class="cmd-btn gold" data-action="launch-battle" data-scenario="${scenId}">Open Pure-2D War-Table</button>
+      <h3 style="margin-top:0;font-family:var(--font-display);color:var(--gold-bright)">Tactical War-Table Readiness — ${esc(settlement.name)}</h3>
+      <p style="color:var(--ink-muted)">Launch a painted pure-2D 1600×1000 top-down tactical engagement matched to ${esc(settlement.name)}'s geography (${esc(String(settlement.terrain || '').replace(/_/g, ' '))} · Tier ${settlement.fortLevel} defenses).</p>
+      <button type="button" class="cmd-btn gold" data-action="launch-battle" data-scenario="${esc(spec.baseScenarioId || 'blackfen_bridge')}" data-location="${esc(settlement.id)}">Open Pure-2D War-Table</button>
     `;
   }
 

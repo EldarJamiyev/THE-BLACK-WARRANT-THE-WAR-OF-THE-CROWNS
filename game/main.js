@@ -668,7 +668,18 @@ class BlackWarrantApp {
         }
       } else if (action === 'launch-battle') {
         audio.playWarHorn();
-        this.openBattleTable(actEl.dataset.scenario);
+        this.openBattleTable(actEl.dataset.scenario, actEl.dataset.location || null);
+      } else if (action === 'export-illuminated-chronicle') {
+        audio.playSealStamp();
+        const html = this.sim.buildIlluminatedChronicleExport();
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `blackthorne-chronicle-day-${this.sim.state.meta.totalDaysElapsed + 1}.html`;
+        a.click();
+        URL.revokeObjectURL(url);
+        this.showFeedback('Exported Blackthorne Illuminated Chronicle (.html).');
       } else if (action === 'save-slot') {
         audio.playSealStamp();
         const slot = actEl.dataset.slot;
@@ -1017,13 +1028,15 @@ class BlackWarrantApp {
     backdrop.classList.add('open');
   }
 
-  openBattleTable(scenarioId) {
+  openBattleTable(scenarioId, locationId = null) {
     this.closeModal();
     this.closeDrawer();
     this.sim.state.meta.paused = true;
     this.activeBattle = new TacticalBattleEngine({
       scenarioId,
-      playerStrength: Math.max(200, this.sim.state.logistics.blackBanner.mobilizedStrength)
+      locationId,
+      playerStrength: Math.max(200, this.sim.state.logistics.blackBanner.mobilizedStrength),
+      skillModifiers: this.sim.getActiveSkillModifiers()
     });
 
     const backdrop = document.getElementById('battleModalBackdrop');
@@ -1114,14 +1127,8 @@ class BlackWarrantApp {
 
   closeBattleTable() {
     if (this.activeBattle && this.activeBattle.aftermath) {
-      const a = this.activeBattle.aftermath;
-      this.sim.state.economy.treasurySM += a.ransomValueSM;
-      this.sim.state.logistics.blackBanner.wounded += a.woundedRecoverable;
-      this.sim.awardSkillXp('tactical_cmd', a.outcome === 'victory' ? 25 : 10);
-      this.sim.logChronicle(
-        'Tactical Battle',
-        `${this.activeBattle.scenario.title}: ${a.outcome.toUpperCase()} (${a.enemyLosses} enemy casualties, ${a.ransomValueSM} SM noble ransoms).`
-      );
+      const res = this.sim.applyBattleAftermath(this.activeBattle.aftermath);
+      if (res?.message) this.showFeedback(res.message);
       this.refreshHUD();
     }
     this.activeBattle = null;

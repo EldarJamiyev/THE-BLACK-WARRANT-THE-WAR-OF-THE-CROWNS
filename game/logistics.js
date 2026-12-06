@@ -195,7 +195,7 @@ export function tickLogisticsHourly(logistics) {
  * - Winter cold attrition (mitigated -50% by Frontier Winter Cloak)
  * - Reservist economic-strain tracker (>30 days disrupts farms/mines)
  */
-export function tickLogisticsDaily(logistics, economy, isWinter = false, isMountain = false) {
+export function tickLogisticsDaily(logistics, economy, isWinter = false, isMountain = false, skillMods = {}) {
   const bb = logistics.blackBanner;
   const df = logistics.domainForces;
   const events = [];
@@ -244,6 +244,20 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
     }
   }
 
+  // Infirmary wounded recovery under Mistress Elowen & Field Medicine Mastery
+  if (bb.wounded > 0) {
+    const inKeep = logistics.playerParty.locationId === 'blackthorne_keep';
+    const triageBonus = Math.floor((skillMods?.woundedRecoveryPct || 0) / 10);
+    const dailyHeal = Math.min(bb.wounded, 2 + (inKeep ? 2 : 0) + triageBonus);
+    if (dailyHeal > 0) {
+      bb.wounded = Math.max(0, bb.wounded - dailyHeal);
+      bb.mobilizedStrength = Math.min(bb.totalSworn, bb.mobilizedStrength + dailyHeal);
+      if (dailyHeal >= 3) {
+        events.push(`Blackthorne Infirmary returned ${dailyHeal} recovered veterans to active Banner rolls.`);
+      }
+    }
+  }
+
   // Track reservist disruption beyond 30 days (per World Atlas canon)
   if (df.reservistsCalled > 0) {
     df.reservistDaysActive++;
@@ -261,6 +275,42 @@ export function switchOutfit(logistics, outfitId) {
   if (!OUTFITS[outfitId]) return { ok: false, message: 'Unknown outfit.' };
   logistics.equipment.activeOutfit = outfitId;
   return { ok: true, message: `Eldar equipped ${OUTFITS[outfitId].name}.` };
+}
+
+/**
+ * Sync Tactical War-Table casualties, infirmary wounded, and company muster rolls
+ * directly back into campaign logistics.
+ */
+export function applyTacticalAftermath(logistics, aftermath) {
+  const bb = logistics.blackBanner;
+  const totalLosses = Math.max(0, Math.round(aftermath?.playerLosses || 0));
+  const recoverable = Math.max(0, Math.min(totalLosses, Math.round(aftermath?.woundedRecoverable || 0)));
+  const fatalities = Math.max(0, totalLosses - recoverable);
+
+  // Deduct permanent fatalities across companies proportionally (preserving >= 40 cadre minimum)
+  const minFloor = 40;
+  const maxDeduct = Math.max(0, bb.mobilizedStrength - minFloor);
+  const actualDeduct = Math.min(fatalities, maxDeduct);
+  bb.mobilizedStrength = Math.max(minFloor, bb.mobilizedStrength - actualDeduct);
+
+  let remainingToDeduct = actualDeduct;
+  for (const co of (bb.companies || [])) {
+    if (remainingToDeduct <= 0) break;
+    const take = Math.min(Math.max(0, (co.strength || 0) - 10), Math.ceil(remainingToDeduct / 2));
+    co.strength = Math.max(10, (co.strength || 0) - take);
+    remainingToDeduct -= take;
+  }
+
+  bb.wounded = (bb.wounded || 0) + recoverable;
+  bb.morale = aftermath?.outcome === 'victory'
+    ? Math.min(100, bb.morale + 7)
+    : Math.max(15, bb.morale - 10);
+
+  return {
+    fatalities: actualDeduct,
+    woundedAdded: recoverable,
+    remainingStrength: bb.mobilizedStrength
+  };
 }
 
 export function repairEquipment(logistics, economy) {
