@@ -366,6 +366,24 @@ export class TacticalBattleEngine {
         [[0, 1000], [1600, 1000], [1600, 855], [930, 750], [670, 750], [0, 855]],
         [[180, 1000], [1420, 1000], [1340, 905], [900, 820], [700, 820], [260, 905]]
       ]);
+
+      // Alpine scree boulders & NW-lit snowdrifts along cliff ridges
+      bctx.fillStyle = 'rgba(222, 232, 242, 0.22)';
+      for (let i = 0; i < 24; i++) {
+        const bx = 90 + ((i * 137) % 1420);
+        const by = i % 2 === 0 ? (95 + (i % 5) * 32) : (720 + (i % 5) * 42);
+        bctx.beginPath();
+        bctx.ellipse(bx, by, 14 + (i % 3) * 8, 6 + (i % 2) * 3, (i % 4) * 0.4, 0, Math.PI * 2);
+        bctx.fill();
+      }
+      bctx.fillStyle = '#5c6370';
+      for (let i = 0; i < 18; i++) {
+        const rx = 120 + ((i * 199) % 1360);
+        const ry = i % 2 === 0 ? 290 + (i % 4) * 12 : 695 - (i % 4) * 10;
+        bctx.beginPath();
+        bctx.arc(rx, ry, 5 + (i % 4) * 2, 0, Math.PI * 2);
+        bctx.fill();
+      }
     } else if (type === 'walled_siege') {
       // Sapping trench & outer curtain wall with two rubble breaches (rows 7-9 and 15-17)
       bctx.fillStyle = 'rgba(26, 22, 18, 0.72)';

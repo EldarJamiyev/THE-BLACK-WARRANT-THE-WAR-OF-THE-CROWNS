@@ -55,7 +55,7 @@ const TUTORIAL_STEPS = [
   },
   {
     title: 'Step 3 of 3 — Explore 548 Cards, 1,000 Skills & War-Table',
-    text: 'Press N for the 548 Story Cards & 18-Art Codex, C for the 1,000-Node Mastery Matrix, Q–Y to switch Map Lenses, or P to command the painted Pure-2D Tactical War-Table.'
+    text: 'Press N for the 548 Story Cards & 18-Art Codex, C for the 1,000-Node Mastery Matrix, Q–Y or P to switch Map Lenses, or B to muster & command the Black Banner.'
   }
 ];
 
@@ -1107,6 +1107,7 @@ class BlackWarrantApp {
       // Bannerlord RPG Hotkeys
       if (k === 'c') this.openDrawer('character');
       else if (k === 'i') this.openDrawer('inventory');
+      else if (k === 'b') this.openDrawer('military');
       else if (k === 'j') this.openDrawer('chronicle');
       else if (k === 'n') this.openDrawer('encyclopedia');
       else if (k === 'l') this.openDrawer('diplomacy');

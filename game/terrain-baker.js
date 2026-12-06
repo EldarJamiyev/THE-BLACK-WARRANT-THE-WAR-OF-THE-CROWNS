@@ -143,6 +143,7 @@ export class TerrainChunkBaker {
     this.idMapW = 1024;
     this.idMapH = 512;
     this.idBuffer = new Uint32Array(this.idMapW * this.idMapH);
+    this.polityMask = new Int8Array(this.idMapW * this.idMapH);
     this.elevMask = new Uint8Array(this.idMapW * this.idMapH); // 1 = land, 0 = sea
     this.bakeColorIdBuffer();
 
@@ -309,6 +310,7 @@ export class TerrainChunkBaker {
 
         const idx = rowOff + px;
         this.idBuffer[idx] = encodeLocationIdToRGB(bestId).int24;
+        this.polityMask[idx] = this.world.locPolity[bestId];
         this.elevMask[idx] = sampleWorldElevation(wx, wy) >= 0 ? 1 : 0;
       }
     }
@@ -434,7 +436,7 @@ export class TerrainChunkBaker {
         }
 
         const locId = locIdAt(px, py);
-        const pol0 = locId >= 0 ? locPolity[locId] : 0;
+        const pol0 = this.polityMask[idx] >= 0 ? this.polityMask[idx] : 0;
 
         // Check coastline edge (adjacent sea pixel)
         let isCoastEdge = false;
@@ -453,8 +455,7 @@ export class TerrainChunkBaker {
             if (this.elevMask[nIdx] === 0) {
               if (r === 1) isCoastEdge = true;
             } else {
-              const nId = locIdAt(nx, ny);
-              const nPol = nId >= 0 ? locPolity[nId] : pol0;
+              const nPol = this.polityMask[nIdx] >= 0 ? this.polityMask[nIdx] : pol0;
               if (nPol !== pol0 && r < distBorder) {
                 distBorder = r;
               }
@@ -634,6 +635,10 @@ export class TerrainChunkBaker {
     const worldY0 = cy * CHUNK_SIZE;
 
     const isParchment = lens === 'parchment_atlas';
+    if (lens !== 'locations_24k' && this.hasReliefPlates('relief-color')) {
+      this.chunkCache.set(key, surface);
+      return surface;
+    }
     ctx.strokeStyle = isParchment ? 'rgba(64, 46, 26, 0.20)' : 'rgba(238, 222, 186, 0.14)';
     ctx.fillStyle = isParchment ? 'rgba(64, 46, 26, 0.30)' : 'rgba(244, 228, 192, 0.24)';
     ctx.lineWidth = 0.85;

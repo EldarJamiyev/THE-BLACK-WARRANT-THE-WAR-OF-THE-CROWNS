@@ -31,7 +31,7 @@ import { TerrainChunkBaker } from './terrain-baker.js';
 
 export const MAP_LENSES = [
   { id: 'political',      label: 'Political',       key: 'Q' },
-  { id: 'parchment_atlas',label: 'Parchment Atlas', key: 'P' },
+  { id: 'parchment_atlas',label: 'Parchment',       key: 'P' },
   { id: 'locations_24k',  label: '24k Locations',   key: 'W' },
   { id: 'frontier_writs', label: 'Frontier Writs',  key: 'E' },
   { id: 'trade',          label: 'Trade',           key: 'R' },
@@ -61,7 +61,7 @@ const EMPIRE_LABEL_TARGETS = {
   veyrmark:       { x: 7820,  y: 5260, arc:  0.03, minTier: 1 },
   lumenhold:      { x: 9120,  y: 4460, arc:  0.03, minTier: 2 },
   marcher:        { x: 7480,  y: 3300, arc: -0.03, minTier: 2 },
-  hollow_crown:   { x: 14580, y: 6160, arc: -0.04, minTier: 1 }
+  hollow_crown:   { x: 13680, y: 6160, arc: -0.04, minTier: 1 }
 };
 
 function resolveSettlementSpriteKind(s) {
@@ -780,7 +780,9 @@ export class WorldMapRenderer {
         ctx.stroke();
       }
 
-      const showLabel = isIconicL1 || tier >= 2;
+      const showLabel = isNarrow && tier === 1
+        ? (s.id === 'blackthorne_keep' || s.id === 'valedorn_city' || s.id === 'rimegard' || s.id === 'aurevannis' || s.id === 'ordu_tengir')
+        : (isIconicL1 || tier >= 2);
       if (showLabel) {
         const fontSize = Math.round(((s.tier === 'capital' || s.id === 'blackthorne_keep' ? 11.5 : 10) * uiScale) / this.scale);
         ctx.font = `600 ${fontSize}px 'Cinzel', Georgia, serif`;
@@ -835,7 +837,7 @@ export class WorldMapRenderer {
     }
 
     // 10. Anchored Curved Serif Empire Typography (Tier 1 & 2, Strictly on Landmasses + AABB Repulsion)
-    if (tier <= 2) {
+    if (tier <= 2 && !(isNarrow && tier === 1)) {
       const empireFill = isParchment
         ? (tier === 1 ? 'rgba(42, 28, 16, 0.82)' : 'rgba(42, 28, 16, 0.52)')
         : (tier === 1 ? 'rgba(246, 232, 198, 0.84)' : 'rgba(246, 232, 198, 0.52)');
@@ -851,7 +853,8 @@ export class WorldMapRenderer {
         const boxW = label.length * size * 0.68;
         const boxH = size * 1.45;
 
-        let lx = Math.max(boxW * 0.54 + 260, Math.min(WORLD_WIDTH - boxW * 0.54 - 260, pole.x));
+        const maxRightX = WORLD_WIDTH - boxW * 0.54 - (tier === 1 ? 2450 : 260);
+        let lx = Math.max(boxW * 0.54 + 260, Math.min(maxRightX, pole.x));
         let ly = Math.max(boxH + 220, Math.min(WORLD_HEIGHT - boxH - 220, pole.y));
 
         for (let pass = 0; pass < 5; pass++) {
@@ -882,46 +885,66 @@ export class WorldMapRenderer {
       }
     }
 
-    // 11. Autonomous AI Parties (Blender 2.5D Banner/Courier Miniatures or NATO Counters)
+    // 11. Autonomous AI Parties (Offset clear of settlement citadels, non-colliding strength tags)
     const armySprite = this.terrainBaker.getArchSprite('army-banner');
     const courierSprite = this.terrainBaker.getArchSprite('courier-rider');
     for (const party of this.sim.state.parties) {
       if (party.x < minWX - 200 || party.x > maxWX + 200 || party.y < minWY - 200 || party.y > maxWY + 200) continue;
+
+      let drawX = party.x;
+      let drawY = party.y;
+      for (const s of CANON_SETTLEMENTS) {
+        if (Math.hypot(party.x - s.x, party.y - s.y) < 140) {
+          drawX += 18 / this.scale;
+          drawY -= 14 / this.scale;
+          break;
+        }
+      }
+
       const pr = (party.archetype === 'army' ? 10 : 7) / this.scale;
       const pSprite = !this.useNatoCounters
         ? (party.archetype === 'courier' ? courierSprite : armySprite)
         : null;
+      const psz = (party.archetype === 'army' ? 26 : 18) / this.scale;
 
       if (pSprite) {
-        const psz = (party.archetype === 'army' ? 28 : 20) / this.scale;
         ctx.fillStyle = party.color || '#d4b36e';
         ctx.beginPath();
-        ctx.ellipse(party.x, party.y + psz * 0.10, psz * 0.34, psz * 0.18, 0, 0, Math.PI * 2);
+        ctx.ellipse(drawX, drawY + psz * 0.10, psz * 0.34, psz * 0.18, 0, 0, Math.PI * 2);
         ctx.fill();
-        ctx.drawImage(pSprite, party.x - psz * 0.5, party.y - psz * 0.72, psz, psz);
+        ctx.drawImage(pSprite, drawX - psz * 0.5, drawY - psz * 0.72, psz, psz);
       } else {
         ctx.fillStyle = party.color || '#d4b36e';
         ctx.strokeStyle = '#0d1016';
         ctx.lineWidth = 2 / this.scale;
         ctx.beginPath();
         if (this.useNatoCounters) {
-          ctx.rect(party.x - pr * 1.2, party.y - pr * 0.85, pr * 2.4, pr * 1.7);
+          ctx.rect(drawX - pr * 1.2, drawY - pr * 0.85, pr * 2.4, pr * 1.7);
         } else {
-          ctx.arc(party.x, party.y, pr, 0, Math.PI * 2);
+          ctx.arc(drawX, drawY, pr, 0, Math.PI * 2);
         }
         ctx.fill();
         ctx.stroke();
       }
 
-      if (tier >= 2 || party.archetype === 'courier' || party.archetype === 'army') {
-        const fs = Math.round(9.5 / this.scale);
-        ctx.font = `600 ${fs}px monospace`;
-        ctx.textAlign = 'center';
-        ctx.fillStyle = 'rgba(13, 16, 22, 0.88)';
-        ctx.fillRect(party.x - 52 / this.scale, party.y + pr + 4 / this.scale, 104 / this.scale, 14 / this.scale);
-        ctx.fillStyle = party.archetype === 'courier' ? '#f8dc94' : '#e6dfd0';
-        const tag = party.archetype === 'courier' ? 'COURIER' : `${party.strength.toLocaleString()}`;
-        ctx.fillText(tag, party.x, party.y + pr + 14 / this.scale);
+      if ((tier >= 2 || party.archetype === 'courier' || party.archetype === 'army') && !(isNarrow && tier === 1)) {
+        const tagW = 86 / this.scale;
+        const tagH = 14 / this.scale;
+        const tagX = drawX - tagW * 0.5;
+        const tagY = drawY - psz * 0.88 - tagH;
+        const collidesSettlement = placedLabelBoxes.some(b =>
+          tagX < b.x2 && (tagX + tagW) > b.x1 && tagY < b.y2 && (tagY + tagH) > b.y1
+        );
+        if (!collidesSettlement) {
+          const fs = Math.round(9.5 / this.scale);
+          ctx.font = `600 ${fs}px monospace`;
+          ctx.textAlign = 'center';
+          ctx.fillStyle = 'rgba(13, 16, 22, 0.88)';
+          ctx.fillRect(tagX, tagY, tagW, tagH);
+          ctx.fillStyle = party.archetype === 'courier' ? '#f8dc94' : '#e6dfd0';
+          const tag = party.archetype === 'courier' ? 'COURIER' : `${party.strength.toLocaleString()}`;
+          ctx.fillText(tag, drawX, tagY + tagH * 0.76);
+        }
       }
     }
 

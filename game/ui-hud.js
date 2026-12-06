@@ -164,7 +164,7 @@ export const LEFT_DRAWERS = [
 export const BOTTOM_DOCK = [
   { id: 'character',    key: 'C',  label: '1,000 Skills' },
   { id: 'inventory',    key: 'I',  label: '3-Outfits' },
-  { id: 'military',     key: 'P',  label: 'Black Banner' },
+  { id: 'military',     key: 'B',  label: 'Black Banner' },
   { id: 'chronicle',    key: 'J',  label: 'Chronicle' },
   { id: 'encyclopedia', key: 'N',  label: '548 Cards & Art' },
   { id: 'diplomacy',    key: 'L',  label: 'Electors' },
