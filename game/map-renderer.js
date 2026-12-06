@@ -654,12 +654,17 @@ export class WorldMapRenderer {
     const bridgeSprite = this.terrainBaker.getSprite('stoneBridge');
     const towerSprite = this.terrainBaker.getSprite('watchtower');
     const ruinSprite = this.terrainBaker.getSprite('ancientRuin');
+    const isNarrow = viewW < 700;
+    const uiScale = isNarrow ? 0.56 : 1.0;
 
     for (const s of CANON_SETTLEMENTS) {
       if (s.x < minWX - 260 || s.x > maxWX + 260 || s.y < minWY - 260 || s.y > maxWY + 260) continue;
       const isSelected = s.id === this.selectedSettlementId;
       const isHovered = s.id === this.hoveredSettlementId;
-      const r = (s.tier === 'capital' ? 12 : s.tier === 'city' ? 9.5 : 7.5) / this.scale;
+      const isMajorL1 = s.tier === 'capital' || s.isDomainInterior || s.isCrossing || s.id === 'blackthorne_keep' || s.id === 'frostgate';
+      if (tier === 1 && isNarrow && !isMajorL1 && !isSelected) continue;
+      const rBase = (s.tier === 'capital' ? 12 : s.tier === 'city' ? 9.5 : (tier === 1 ? 4.4 : 7.5)) * uiScale;
+      const r = rBase / this.scale;
       const pol = POLITIES.find(p => p.id === s.polityId) || POLITIES[0];
 
       // Tier 3+ Architectural Settlement Compound Plates (Curtain wall, districts, NPC pins)
@@ -704,7 +709,7 @@ export class WorldMapRenderer {
         tier >= 2;
 
       if (showLabel) {
-        const fontSize = Math.round((s.tier === 'capital' ? 13 : 11) / this.scale);
+        const fontSize = Math.round(((s.tier === 'capital' ? 13 : 11) * uiScale) / this.scale);
         ctx.font = `600 ${fontSize}px Georgia, serif`;
         ctx.textAlign = 'center';
         const approxW = s.name.length * fontSize * 0.6;
@@ -743,7 +748,7 @@ export class WorldMapRenderer {
       for (const p of POLITIES) {
         if (p.id === 'garamov_domain' && tier === 1) continue;
         const pole = EMPIRE_LABEL_POLES[p.id] || { dx: 0, dy: -420, arc: 0.04 };
-        const size = Math.round((p.id === 'garamov_domain' ? 12.5 : 16.0) / this.scale);
+        const size = Math.round(((p.id === 'garamov_domain' ? 12.5 : 16.0) * (isNarrow ? 0.54 : 1.0)) / this.scale);
         const label = p.name.toUpperCase();
         const boxW = label.length * size * 0.72;
         const boxH = size * 1.55;

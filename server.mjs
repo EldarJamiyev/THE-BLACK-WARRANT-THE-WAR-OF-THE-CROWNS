@@ -379,6 +379,15 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (req.method === 'GET' && reqPath === '/favicon.ico') {
+    const iconPath = path.join(__dirname, 'assets', 'sprites', 'black-banner-wax-seal.png');
+    if (fs.existsSync(iconPath)) {
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=3600' });
+      fs.createReadStream(iconPath).pipe(res);
+      return;
+    }
+  }
+
   const filePath = safeResolve(req.url);
   if (!filePath) {
     res.writeHead(403);

@@ -385,7 +385,10 @@ body[data-state="paused"] #gameShell {
   align-items: center;
   gap: 14px;
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
 }
+.stat-strip::-webkit-scrollbar { display: none; }
 
 .hud-metric {
   display: flex;
@@ -1394,32 +1397,66 @@ body[data-state="paused"] #gameShell {
   .right-outliner { display: none; }
   .dialogue-stage { grid-template-columns: 1fr; height: 92vh; overflow-y: auto; }
   .settlement-body { grid-template-columns: 1fr; }
-  .hud-topbar { padding: 0 8px; gap: 8px; }
+  .hud-topbar {
+    height: auto;
+    min-height: 44px;
+    flex-wrap: wrap;
+    padding: 4px 8px;
+    gap: 4px;
+  }
+  .topbar-brand-stat { width: 100%; justify-content: space-between; gap: 6px; }
+  .topbar-crest { padding-right: 6px; border-right: 0; }
   .topbar-crest span { display: none; }
-  .stat-strip { gap: 10px; scrollbar-width: none; }
-  .left-statecraft-rail { top: 54px; left: 6px; }
-  .rail-btn { min-width: 44px; min-height: 36px; }
-  .cmd-btn, .speed-btn, .util-btn, .dock-btn { min-height: 40px; }
+  .stat-strip { gap: 10px; max-width: calc(100vw - 56px); }
+  .topbar-clock-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 3px;
+    flex-wrap: nowrap;
+  }
+  .clock-readout {
+    flex: 1;
+    min-width: 0;
+    padding: 0 2px;
+    font-size: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .speed-btn, .util-btn {
+    height: 28px;
+    min-width: 28px;
+    padding: 0 5px;
+    font-size: 11px;
+  }
+  .left-statecraft-rail { top: 72px; left: 6px; }
+  .rail-btn { min-width: 40px; min-height: 32px; }
+  .cmd-btn, .dock-btn { min-height: 38px; }
   .statecraft-drawer {
-    top: 54px;
-    left: 56px;
-    width: calc(100vw - 64px);
-    max-height: calc(100vh - 122px);
+    top: 72px;
+    left: 52px;
+    width: calc(100vw - 60px);
+    max-height: calc(100vh - 140px);
   }
   .minimap-hud {
-    top: 56px;
+    top: 72px;
     bottom: auto;
     right: 8px;
-    width: 128px;
+    width: 116px;
   }
   #minimapCanvas {
-    width: 126px;
-    height: 63px;
+    width: 114px;
+    height: 57px;
   }
   .map-zoom-controls {
-    bottom: 66px;
+    bottom: 62px;
     right: 8px;
-    max-width: calc(100vw - 72px);
+    max-width: calc(100vw - 64px);
     overflow-x: auto;
+  }
+  .tutorial-toast {
+    bottom: 106px;
+    left: 54px;
+    width: calc(100vw - 64px);
+    padding: 10px 12px;
   }
 }
