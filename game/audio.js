@@ -225,9 +225,85 @@ export class MultiChannelAudioEngine {
     return this.playBakedFile(url, 'voice', () => this.playClick());
   }
 
-  playCharacterGreeting(charId) {
-    const clipId = CHARACTER_VOICE_MAP[charId] || 'eldar-greeting';
-    return this.playVoice(clipId);
+  playCharacterGreeting(charOrId) {
+    const charId = typeof charOrId === 'string' ? charOrId : (charOrId?.id || 'eldar_garamov');
+    const clipId = CHARACTER_VOICE_MAP[charId];
+    if (clipId) {
+      return this.playVoice(clipId);
+    }
+    return this.playCharacterFormantCue(charOrId);
+  }
+
+  /**
+   * Deterministic multi-syllable WebAudio vocal formant signature unique to each of the 69 NPCs
+   * so unbaked characters never share a cloned greeting voice.
+   */
+  playCharacterFormantCue(charOrId) {
+    const ctx = this.ensureContext();
+    if (!ctx) return false;
+    const isObj = charOrId && typeof charOrId === 'object';
+    const charId = isObj ? (charOrId.id || 'envoy') : String(charOrId || 'envoy');
+    let h = 2166136261;
+    for (let i = 0; i < charId.length; i++) h = Math.imul(h ^ charId.charCodeAt(i), 16777619);
+    const seed = h >>> 0;
+    const basePitch = isObj && Number.isFinite(charOrId.pitchHz)
+      ? charOrId.pitchHz
+      : (102 + (seed % 116));
+
+    this.duckUnderVoice(true, 950);
+    const now = ctx.currentTime;
+    const syllables = 3 + (seed % 2);
+    for (let s = 0; s < syllables; s++) {
+      const t0 = now + s * 0.14;
+      const dur = 0.11 + ((seed >> (s * 3)) % 4) * 0.015;
+      const osc = ctx.createOscillator();
+      const formant = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      osc.type = basePitch < 145 ? 'sawtooth' : 'triangle';
+      const stepFactor = [1.0, 1.08, 0.94, 1.03][(s + (seed % 3)) % 4];
+      osc.frequency.setValueAtTime(basePitch * stepFactor, t0);
+      osc.frequency.linearRampToValueAtTime(basePitch * stepFactor * (s === syllables - 1 ? 0.89 : 1.04), t0 + dur);
+
+      formant.type = 'bandpass';
+      formant.Q.setValueAtTime(3.2, t0);
+      formant.frequency.setValueAtTime(basePitch * 3.4 + ((seed >> (s * 5)) % 480), t0);
+
+      const amp = Math.max(0.001, 0.11 * this.volumes.master * this.volumes.voice);
+      gain.gain.setValueAtTime(0.001, t0);
+      gain.gain.linearRampToValueAtTime(amp, t0 + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+
+      osc.connect(formant);
+      formant.connect(gain);
+      gain.connect(this.buses?.voice || ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+    return true;
+  }
+
+  /**
+   * Speak in-character dialogue using native Web Speech API tuned to the NPC's exact pitch & cadence.
+   */
+  speakLineWithTimbre(text, character = {}) {
+    if (this.muted || typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
+    try {
+      const spoken = String(text || '').replace(/\*[^*]+\*/g, '').replace(/["“”]/g, '').trim();
+      if (!spoken) return false;
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(spoken);
+      const hz = Number(character?.pitchHz) || 130;
+      utt.pitch = Math.max(0.65, Math.min(1.45, hz / 145));
+      utt.rate = hz < 120 ? 0.92 : hz > 195 ? 1.02 : 0.97;
+      utt.volume = Math.max(0, Math.min(1, this.volumes.master * this.volumes.voice));
+      this.duckUnderVoice(true, Math.min(8000, Math.max(2000, spoken.length * 65)));
+      utt.onend = () => this.duckUnderVoice(false, 0);
+      utt.onerror = () => this.duckUnderVoice(false, 0);
+      window.speechSynthesis.speak(utt);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   playBattleOrderVoice(orderCode) {

@@ -121,7 +121,9 @@ export function buildCognitivePromptPacket({
   topicLabel,
   playerPrompt = '',
   attachedEvidence = [],
-  baselineReply = ''
+  baselineReply = '',
+  rpMode = 'say',
+  variationSeed = 0
 }) {
   const resolvedStanceId = stanceId || stance?.id || 'sovereign_law';
   const resolvedTopicLabel = topicLabel || topic?.label || '';
@@ -143,12 +145,17 @@ export function buildCognitivePromptPacket({
       name: character?.name,
       title: character?.title,
       polityId: character?.polityId,
+      toneTag: character?.toneTag || 'Compact Envoy',
+      pitchHz: character?.pitchHz || 130,
       voice: character?.voice || '',
       vocabulary: character?.vocabulary || '',
+      openerAction: character?.openerAction || '',
       publicStance: character?.publicStance,
       hiddenThought: character?.hiddenThought,
       coreSecret: character?.coreSecret || '',
       redLines: character?.redLines || '',
+      fears: character?.fears || '',
+      rivalries: character?.rivalries || '',
       personality: character?.personality || {}
     },
     relation: {
@@ -180,70 +187,135 @@ export function buildCognitivePromptPacket({
     stanceId: resolvedStanceId,
     topicLabel: resolvedTopicLabel,
     playerPrompt,
+    rpMode,
+    variationSeed,
     attachedEvidence,
     baselineReply,
     canonSnippets: [...eventLines, ...canonSnippets]
   };
 }
 
+function hashSpeakerSeed(str = '', salt = 0) {
+  let h = 2166136261 ^ salt;
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
 /**
- * Deterministic 100% Offline Literary Combinatorial Synthesis Engine.
+ * Deterministic 100% Offline Character.AI-style Reactive Roleplay Synthesis Engine.
+ * Produces character-specific *action beats*, lexicon-colored voice cadence, and intent reactivity.
  */
 export function synthesizeOfflineDialogue(packet) {
-  const { speaker, relation, worldContext, stanceId, topicLabel, playerPrompt, baselineReply, canonSnippets } = packet;
+  const { speaker, relation, worldContext, stanceId, topicLabel, playerPrompt, baselineReply, canonSnippets, rpMode = 'say', variationSeed = 0 } = packet;
   const name = speaker.name || 'The Envoy';
+  const firstName = name.split(' ')[0];
   const p = speaker.personality || {};
   const grain = worldContext.grainStoresT;
   const banner = worldContext.blackBannerReady;
   const season = worldContext.season;
+  const turnSalt = (relation?.shortTermTurns?.length || 0) + (Number(variationSeed) || 0) * 17;
+  const seed = hashSpeakerSeed(`${speaker.id || name}|${playerPrompt || topicLabel || ''}|${stanceId}`, turnSalt);
+  const pick = (arr) => arr[seed % arr.length];
 
-  const grainNote = grain < 1200
-    ? `Every granary clerk knows Blackthorne's winter reserve has dipped to ${grain.toLocaleString()} tonnes.`
-    : `With ${grain.toLocaleString()} tonnes still sealed in the mountain granaries, you speak from material strength rather than desperation.`;
+  const vocabTerms = String(speaker.vocabulary || 'Compact, winter, seal, charter, levy')
+    .split(',')
+    .map(w => w.trim())
+    .filter(Boolean);
+  const v0 = vocabTerms[seed % vocabTerms.length] || 'charter';
+  const v1 = vocabTerms[(seed + 1) % vocabTerms.length] || 'winter';
 
-  const bannerNote = banner >= 650
-    ? `With ${banner} sworn Black Banner fighters already under harness, no council room south of Frostgate treats your seal lightly.`
-    : banner >= 400
-      ? `The 24-hour vanguard (${banner} sworn) gives your words unmistakable weight along the corridors.`
-      : `Even with only the 200-man central cadre standing watch at Blackthorne Bastion, the reputation of the Black Warrant fills the silence.`;
+  const rawPrompt = String(playerPrompt || '').trim();
+  const low = rawPrompt.toLowerCase();
+  const isContinue = !rawPrompt || /^(\*?(continue|wait|silence|nods)\*?)$/i.test(rawPrompt);
+  const isNarrate = rpMode === 'narrate';
+  const isActionOnly = rpMode === 'do' || (rawPrompt.startsWith('*') && rawPrompt.endsWith('*') && !rawPrompt.slice(1, -1).includes('"'));
+  const hasQuestion = rawPrompt.includes('?') || /^(who|what|where|when|why|how|will|do|are|can)\b/i.test(low);
+  const hasThreat = /\b(war|kill|blade|sword|hang|crush|siege|march|army|banner|force|warn|threat|blood)\b/.test(low) || stanceId === 'black_warrant';
+  const hasGrainTrade = /\b(grain|food|bread|barley|wheat|starv|trade|toll|gold|silver|coin|sm|wagon|convoy|iron|steel)\b/.test(low);
+  const hasCrownOrElector = /\b(crown|throne|elector|valedorn|isolde|edric|roderic|maerwynn|aldric|vote|gathering|king|queen)\b/.test(low);
+  const hasSecretOrBetray = /\b(secret|veiled|cassian|spy|betray|lie|treason|whisper|letter|evidence|proof)\b/.test(low);
+  const hasPersonal = /\b(aliya|wife|family|love|trust|friend|past|afraid|fear|dream|sorry|thank|respect)\b/.test(low) || stanceId === 'private_candor';
+
+  const openerBeat = speaker.openerAction || `*studies Eldar with sharp attention beneath ${season} lamplight*`;
+  const altBeats = [
+    openerBeat,
+    p.paranoia > 65
+      ? `*glances once toward the shuttered alcove before folding stiff fingers over the parchment margin*`
+      : p.honour > 75
+        ? `*stands straighter, meeting Eldar Garamov's eyes without blinking*`
+        : `*tilts their chin slightly, weighing the shifting tone across the table*`,
+    `*taps two fingers softly against their ink-stained signet, mulling the exact phrasing of your words*`
+  ];
+  const beat = isContinue ? pick(altBeats) : (hasThreat ? `*tenses along the jaw, resting a steady palm closer to their pommel*` : pick(altBeats));
+
+  let emotionPrimary = 'measured';
+  let intensity = 0.55;
+  let dTrust = 1;
+  let dStanding = 1;
+  let dDeterrence = 0;
+
+  let line = '';
+  if (isNarrate && rawPrompt) {
+    emotionPrimary = 'startled_alert';
+    intensity = 0.72;
+    line = `${beat} "${firstName} reacts at once as the shift in the room registers. Every factor watching ${v0} and ${v1} just changed weight—speak quickly, Eldar: how does Blackthorne turn this turn of events to your Compact's favour?"`;
+  } else if (isContinue) {
+    emotionPrimary = p.paranoia > 65 ? 'suspicious' : 'expectant';
+    intensity = 0.52;
+    line = `${beat} "${speaker.hiddenThought ? speaker.hiddenThought : speaker.publicStance} Remember what looms before midwinter: ${speaker.fears || `${grain.toLocaleString()} tonnes of grain will not stretch forever`}. Well—are we signing concrete terms on ${v0}, or standing on ceremony?"`;
+  } else if (hasSecretOrBetray) {
+    emotionPrimary = 'guarded_edge';
+    intensity = 0.78;
+    dTrust += stanceId === 'archive_evidence' ? 4 : -1;
+    dDeterrence += 3;
+    const red = speaker.redLines || 'Never act on uncorroborated whispers.';
+    line = `${beat} "${speaker.id === 'cassian_garamov' ? 'Mind whose desk ink you impugn, cousin—court rumours hang innocent kin as easily as spies.' : `Whispered ink cuts deeper than arrows in an interregnum, Grand Duke.`} My line stands fixed: ${red} Bring authenticated seals touching ${v0}, not tavern conjecture."`;
+  } else if (hasThreat) {
+    emotionPrimary = p.deterrence > 60 || (p.courage ?? 70) > 65 ? 'defiant' : 'tense';
+    intensity = 0.82;
+    dDeterrence += 6;
+    dTrust -= p.paranoia > 60 ? 3 : 0;
+    line = `${beat} "${banner >= 400 ? `${banner} armed Black Banner veterans earn anyone's cold calculation.` : `Two hundred central cadre still guard frost passes cleanly, I know.`} Even so, hear ${name}'s counter-weight before shouting at ${v0}: ${speaker.rivalries ? `I already watch ${speaker.rivalries.split(',')[0].trim()}` : `force alone buys fragile compliance`}—test my patience carelessly and you trigger what neither of us wants: ${speaker.redLines || 'a closed road across midwinter'}."`;
+  } else if (hasGrainTrade) {
+    emotionPrimary = 'calculating';
+    intensity = 0.64;
+    dStanding += 4;
+    dTrust += 3;
+    line = `${beat} "${grain.toLocaleString()} tonnes in Blackthorne's stone vaults buys breathing room through ${season}, not endless indulgence. Keep every wagon tariff clean on ${v0} and protect ${v1}, and you will see numbers move faster than any Lion Square promise."`;
+  } else if (hasCrownOrElector) {
+    emotionPrimary = 'strategic';
+    intensity = 0.70;
+    dStanding += 4;
+    line = `${beat} "Valedorn counts four Elector hands before anyone wears Gold safely, Grand Duke. ${speaker.politicalGoal || speaker.publicStance} Watch ${speaker.rivalries || 'quiet rivals at court'} carefully—one misstep over ${v0} hands the initiative away before spring."`;
+  } else if (hasPersonal || isActionOnly) {
+    emotionPrimary = p.mercy > 60 ? 'earnest' : 'candid';
+    intensity = 0.68;
+    dTrust += 5;
+    line = `${beat} "${isActionOnly ? 'I read your gesture plainly without scribes staring over my collar. ' : ''}Speaking openly past gilded ink: ${speaker.hiddenThought || speaker.publicStance} What keeps me awake across ${season} is simple—${speaker.fears || `keeping ${v0} unbroken`}."`;
+  } else if (hasQuestion) {
+    emotionPrimary = 'attentive';
+    intensity = 0.60;
+    dStanding += 3;
+    dTrust += 2;
+    line = `${beat} "${speaker.publicStance} Weigh every promise I make by ${v0} and ${v1}—and by my open stake: ${speaker.politicalGoal || 'maintaining real order before deep snow hits'}."`;
+  } else {
+    emotionPrimary = 'measured';
+    intensity = 0.56;
+    dTrust += stanceId === 'honour_without_vanity' ? 5 : 2;
+    dStanding += stanceId === 'sovereign_law' ? 5 : 2;
+    line = `${beat} "${pick([
+      `Words carry weight here only where ${v0} and ${v1} match reality. ${speaker.publicStance}`,
+      `${speaker.politicalGoal || speaker.publicStance} Guard ${v0} closely across ${season}—${speaker.fears || 'every frontier cracks fastest from neglect'}.`
+    ])}"`;
+  }
 
   const canonAnchor = canonSnippets.length
     ? ` [Archive cross-check: ${canonSnippets[0].split(':')[0]}]`
     : '';
 
-  const customLine = playerPrompt
-    ? ` Addressing your words ("${playerPrompt.slice(0, 110)}"), `
-    : ' ';
-
-  let prose = '';
-  let dTrust = 2;
-  let dStanding = 2;
-  let dDeterrence = 0;
-
-  if (stanceId === 'sovereign_law') {
-    dStanding = 5;
-    prose = `${name} traces the waxed Compact seal before answering.${customLine}"Written law survives louder lords, Grand Duke. Under the Garamov Compact and the Law of the Seven Electors, jurisdiction is proven by pillars and charters—not rumour. ${grainNote}"`;
-  } else if (stanceId === 'black_warrant') {
-    dDeterrence = 6;
-    prose = `A chill settles across the oak council table as ${name} weighs the silence.${customLine}"${bannerNote} If you mean to enforce your position across ${season}, state your terms plainly—deterrence works best when both sides count the wagons honestly."`;
-  } else if (stanceId === 'honour_without_vanity') {
-    dTrust = 5;
-    prose = `${name}'s shoulders relax slightly at the measured restraint in your tone.${customLine}"Honour without vanity is rare while the Lion Crown sits empty. Keep the roads lawful through ${season}, and you will find allies who remember deeds longer than court flattery."`;
-  } else if (stanceId === 'archive_evidence') {
-    dStanding = 4;
-    dTrust = 3;
-    prose = `${name} draws a ledger folio closer and checks the seal marks.${customLine}"Good—let authenticated records settle '${topicLabel || 'this dispute'}'. Waybills, survey sheets, and sworn witnesses weigh heavier than whisperers from Lion Square."`;
-  } else {
-    dTrust = 5;
-    const inner = p.paranoia > 65 && relation.trust < 55
-      ? `"Candor is a luxury in an interregnum, Eldar—yet I will grant you this much: ${speaker.hiddenThought || 'everyone in Valedorn counts grain carts before crowns.'}"`
-      : `"Between us, without scribes at the door: ${speaker.hiddenThought || 'winter will judge every claimant harsher than any Elector.'}"`;
-    prose = `${name} glances toward the closed lancet shutters and lowers their voice.${customLine}${inner}`;
-  }
-
   const fullText = baselineReply
-    ? `${baselineReply} ${prose}${canonAnchor}`
-    : `${prose}${canonAnchor}`;
+    ? `${baselineReply} ${line}${canonAnchor}`
+    : `${line}${canonAnchor}`;
 
   return {
     source: 'offline_cognitive_engine',
@@ -252,14 +324,15 @@ export function synthesizeOfflineDialogue(packet) {
     text: fullText,
     reply: fullText,
     reply_text: fullText,
-    emotional_state: { primary: 'guarded_attention', intensity: 0.55 },
+    emotional_state: { primary: emotionPrimary, intensity },
     hidden_thought: speaker.hiddenThought || '',
     relationship_deltas: { trust: dTrust, standing: dStanding, deterrence: dDeterrence },
-    memory_writes: playerPrompt ? [{ kind: 'EXCHANGE', summary: `Discussed "${playerPrompt.slice(0, 70)}"`, importance: 0.5 }] : [],
+    memory_writes: rawPrompt && !isContinue ? [{ kind: 'EXCHANGE', summary: `Discussed "${rawPrompt.slice(0, 70)}"`, importance: 0.5 }] : [],
     proposed_actions: [],
     follow_up_hooks: [
-      `Ask ${name} about winter grain & Blackfen tolls`,
-      `Sound out ${name}'s stance on the Seven Electors`
+      `Press ${firstName} on ${v0}`,
+      hasPersonal ? `*Offer ${firstName} an unspoken pledge*` : `Ask ${firstName} what they fear most about ${season}`,
+      speaker.rivalries ? `Sound out ${firstName}'s feud with ${speaker.rivalries.split(',')[0].trim()}` : `Ask ${firstName}'s price for a signed pact`
     ],
     canonCitations: canonSnippets.slice(0, 2)
   };

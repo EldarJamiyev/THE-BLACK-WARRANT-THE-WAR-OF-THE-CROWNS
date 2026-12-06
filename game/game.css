@@ -1337,6 +1337,85 @@ body[data-state="paused"] #gameShell {
   border: 1px solid var(--gold);
   border-radius: 3px;
 }
+.rp-action {
+  color: #dbc89c;
+  font-style: italic;
+}
+.rp-voice-pill {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--gold-bright);
+  background: rgba(212, 179, 110, 0.12);
+  border: 1px solid rgba(212, 179, 110, 0.45);
+  border-radius: 3px;
+}
+.rp-mode-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.rp-mode-btn {
+  padding: 3px 8px;
+  font-size: 11px;
+  background: #121722;
+  color: var(--ink-muted);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.rp-mode-btn.active {
+  background: #2b2316;
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  font-weight: 700;
+}
+.npc-msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+.npc-emotion-pill {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #b7c6db;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+.rp-mini-btn {
+  padding: 1px 6px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  background: #141923;
+  color: var(--ink-muted);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.rp-mini-btn:hover { color: var(--gold-bright); border-color: var(--gold); }
+.rp-swipe-controls { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 10px; color: var(--ink-muted); }
+.rp-msg-tag {
+  display: inline-block;
+  padding: 1px 5px;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  border-radius: 3px;
+  background: rgba(120, 175, 220, 0.22);
+  color: #a9d5f5;
+  margin-right: 4px;
+}
+.rp-msg-tag.story {
+  background: rgba(180, 120, 210, 0.22);
+  color: #dfb4f7;
+}
 
 /* Interactive Minimap & 4-Tier Zoom Controls */
 .map-zoom-controls {

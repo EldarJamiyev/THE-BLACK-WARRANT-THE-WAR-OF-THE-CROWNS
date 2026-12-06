@@ -76,7 +76,7 @@ import {
   buildCognitivePromptPacket,
   filterKnownEventsForNPC
 } from '../game/gemini-bridge.js';
-import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossiers.js';
+import { ALL_COGNITIVE_NPCS, VOICE_PROFILES, getFullCharacterProfile } from '../game/npc-dossiers.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { validateAndExecuteAIActions } from '../game/ai-action-validator.js';
 import { computeResponsiveZoomLimits } from '../game/map-renderer.js';
@@ -765,4 +765,38 @@ test('24. 120-Node Geography Tactical Sync, Mastery Stat Modifiers, Infirmary Re
   const html = sim.buildIlluminatedChronicleExport();
   assert.ok(html.includes('The Blackthorne Illuminated Chronicle') && html.includes('18,240 km²') && html.includes('crown_recognition') === false, 'Chronicle contains canon title & survey figures');
   assert.ok(html.includes('The Black Warrant Ascendant'), 'Chronicle embeds unlocked ending title');
+});
+
+test('25. Unique Per-Character Voices/Openers Across All 69 NPCs & Character.AI / AI-Dungeon Reactive RP Chat', async () => {
+  assert.equal(ALL_COGNITIVE_NPCS.length, 69);
+  const voices = new Set();
+  const openers = new Set();
+  for (const base of ALL_COGNITIVE_NPCS) {
+    const profile = VOICE_PROFILES[base.id];
+    assert.ok(profile, `Missing dedicated VOICE_PROFILES entry for ${base.id}`);
+    assert.ok(profile.toneTag && profile.pitchHz && profile.openerAction && profile.openerLine, `Incomplete voice fields on ${base.id}`);
+    voices.add(profile.voice);
+    openers.add(profile.openerLine);
+  }
+  assert.equal(voices.size, 69, 'All 69 NPCs must have unique voice descriptions');
+  assert.equal(openers.size, 69, 'All 69 NPCs must have unique opening speeches');
+
+  const sim = new GameSimulation();
+  const rp = new RoleplayEngine(sim);
+  const pairs = ['edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'veyra_sorn', 'aurelian_ix', 'vhalzareth'];
+  const parleySpeeches = new Set(pairs.map(id => rp.openParley(id).speech));
+  assert.equal(parleySpeeches.size, pairs.length, 'Every character must open Parley with unique scene & speech');
+
+  const stanceReplies = new Set(pairs.map(id => rp.resolveStanceChoice(id, 'topic_compact', 'sovereign_law').reply));
+  assert.equal(stanceReplies.size, pairs.length, 'Stance responses must be voiced uniquely per character rather than shared boilerplate');
+
+  // Character.AI / AI-Dungeon RP modes: *Do* emote + Say + Story narration + Regenerate variation
+  const actReply = await rp.submitPlayerMessage('roderic_vael', '*tosses Black Banner company slates onto the war map* Count carefully.', [], 'black_warrant', { rpMode: 'do', variationSeed: 0 });
+  const altReply = await rp.submitPlayerMessage('roderic_vael', '*tosses Black Banner company slates onto the war map* Count carefully.', [], 'black_warrant', { rpMode: 'do', variationSeed: 1 });
+  const storyReply = await rp.submitPlayerMessage('maerwynn_solmere', 'A Valedorn courier bursts in with torn Lion seals.', [], 'archive_evidence', { rpMode: 'narrate' });
+  assert.ok(actReply.reply.includes('*'), 'RP response includes *action beat* prose formatting');
+  assert.ok(actReply.emotionalState?.primary, 'Emotional state mood tag attached');
+  assert.ok(Array.isArray(actReply.followUpHooks) && actReply.followUpHooks.length >= 2);
+  assert.notEqual(actReply.reply, storyReply.reply);
+  assert.ok(altReply.reply.length > 25);
 });

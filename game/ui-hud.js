@@ -1134,6 +1134,11 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
 /**
  * Render 3-Column Literary CRPG Dialogue Stage (Suzerain / Pentiment style).
  */
+function formatRoleplayProse(rawText) {
+  const safe = esc(rawText);
+  return safe.replace(/\*([^*\n]+)\*/g, '<em class="rp-action">*$1*</em>');
+}
+
 export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, thoughtInfo, bridgeState = {}) {
   const { character, record, scene, interjection, stances, availableTopics, evidenceCards, extendedCards = [] } = parleyData;
   const modeBadge = bridgeState.modeBadge || getGeminiBridgeStatus().modeBadge || 'OFFLINE_FALLBACK';
@@ -1141,17 +1146,27 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
   const attachedIds = bridgeState.attachedEvidenceIds || [];
   const followUpHooks = bridgeState.followUpHooks || [];
   const isLoading = Boolean(bridgeState.isLoading);
+  const rpMode = bridgeState.rpMode || 'say';
+
+  const lastNpcIdx = (() => {
+    for (let i = transcript.length - 1; i >= 0; i--) {
+      const e = transcript[i];
+      if (!e || typeof e === 'string' || e.speaker !== 'Eldar') return i;
+    }
+    return -1;
+  })();
 
   return `
     <div class="dialogue-stage" role="dialog" aria-label="Parley with ${esc(character.name)}">
-      <!-- LEFT COLUMN: Portrait, Relationship Gauges & Memories -->
+      <!-- LEFT COLUMN: Portrait, Voice Tone, Relationship Gauges & Memories -->
       <aside class="dialogue-col-left">
         <div class="dialogue-portrait-frame">
           ${getCharacterPortraitMarkup(character, 'dialogue-portrait-img')}
         </div>
         <div>
           <h3 style="margin:0;font-family:var(--font-display);font-size:16px;color:var(--gold-bright)">${esc(character.name)}</h3>
-          <small style="color:var(--ink-muted)">${esc(character.title)}</small>
+          <small style="display:block;color:var(--ink-muted)">${esc(character.title)}</small>
+          <span class="rp-voice-pill" title="${esc(character.voice || '')}">${esc(character.toneTag || 'Compact Envoy')} · ${Math.round(character.pitchHz || 130)} Hz</span>
         </div>
         <div class="rel-gauge">
           <div style="display:flex;justify-content:space-between"><span>Trust</span><strong class="tabular">${record.trust}</strong></div>
@@ -1192,15 +1207,37 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
               <button type="button" id="btnConcludeParley" class="cmd-btn" data-action="close-modal">Conclude Parley [Esc]</button>
             </div>
           </div>
-          <p class="scene-narration">${esc(scene)}</p>
-          ${transcript.map(entry => {
+          <p class="scene-narration">${formatRoleplayProse(scene)}</p>
+          ${transcript.map((entry, idx) => {
             if (entry && typeof entry === 'object' && entry.speaker === 'Eldar') {
-              return `<div class="player-speech-block"><strong>Eldar Garamov:</strong> ${esc(entry.text)}</div>`;
+              const modeTag = entry.rpMode === 'do' ? '<span class="rp-msg-tag">DO</span> ' : entry.rpMode === 'narrate' ? '<span class="rp-msg-tag story">STORY</span> ' : '';
+              return `<div class="player-speech-block">${modeTag}<strong>Eldar Garamov:</strong> ${formatRoleplayProse(entry.text)}</div>`;
             }
-            const text = typeof entry === 'string' ? entry : (entry?.text || '');
-            return `<blockquote class="npc-speech-block">${esc(text)}</blockquote>`;
+            const obj = typeof entry === 'string'
+              ? { text: entry, variants: [entry], variantIdx: 0 }
+              : (entry || { text: '', variants: [''], variantIdx: 0 });
+            const variants = Array.isArray(obj.variants) && obj.variants.length ? obj.variants : [obj.text || ''];
+            const vIdx = Math.max(0, Math.min(variants.length - 1, obj.variantIdx || 0));
+            const shownText = variants[vIdx] || obj.text || '';
+            const emo = obj.emotion?.primary ? String(obj.emotion.primary).replace(/_/g, ' ') : (character.toneTag || '');
+            const isLatestNpc = idx === lastNpcIdx && idx > 0;
+            return `
+              <blockquote class="npc-speech-block">
+                <div class="npc-msg-meta">
+                  ${emo ? `<span class="npc-emotion-pill">${esc(emo)}</span>` : ''}
+                  <button type="button" class="rp-mini-btn" data-action="speak-message" data-msg-idx="${idx}" title="Speak aloud in ${esc(character.name)}'s pitch">Voice</button>
+                  ${isLatestNpc ? `
+                    <span class="rp-swipe-controls">
+                      ${variants.length > 1 ? `<button type="button" class="rp-mini-btn" data-action="swipe-variant" data-dir="-1" aria-label="Previous reply">◀</button><span class="tabular">${vIdx + 1}/${variants.length}</span><button type="button" class="rp-mini-btn" data-action="swipe-variant" data-dir="1" aria-label="Next reply">▶</button>` : ''}
+                      <button type="button" class="rp-mini-btn" data-action="regenerate-parley" data-char="${character.id}" ${isLoading ? 'disabled' : ''}>↻ Regenerate</button>
+                    </span>
+                  ` : ''}
+                </div>
+                <div>${formatRoleplayProse(shownText)}</div>
+              </blockquote>
+            `;
           }).join('')}
-          ${isLoading ? `<div class="ai-typing-indicator">Dipping quill into iron-gall ink — awaiting ${esc(character.name)}…</div>` : ''}
+          ${isLoading ? `<div class="ai-typing-indicator">${esc(character.name)} is composing a reply…</div>` : ''}
           ${interjection ? `
             <div class="companion-interjection">
               <strong>${esc(interjection.speaker)} whispers:</strong> ${esc(interjection.note)}
@@ -1209,9 +1246,15 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
         </div>
 
         <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border-hairline);padding-top:10px">
+          <div class="rp-mode-bar" role="group" aria-label="Roleplay input mode">
+            <button type="button" class="rp-mode-btn ${rpMode === 'say' ? 'active' : ''}" data-action="set-rp-mode" data-mode="say">Say</button>
+            <button type="button" class="rp-mode-btn ${rpMode === 'do' ? 'active' : ''}" data-action="set-rp-mode" data-mode="do">*Do / Action*</button>
+            <button type="button" class="rp-mode-btn ${rpMode === 'narrate' ? 'active' : ''}" data-action="set-rp-mode" data-mode="narrate">Story Event</button>
+            <button type="button" class="cmd-btn" style="margin-left:auto;padding:3px 9px;font-size:11px" data-action="continue-parley" data-char="${character.id}" ${isLoading ? 'disabled' : ''}>▶ Continue</button>
+          </div>
           <form id="parleyFreeTextForm" class="parley-chat-form" data-char="${character.id}">
-            <input id="parleyFreeTextInput" type="text" placeholder="Speak freely as Grand Duke Eldar Garamov (e.g. ask terms, confront evidence, issue warning)…" aria-label="Free-form dialogue input" ${isLoading ? 'disabled' : ''}>
-            <button type="submit" class="cmd-btn gold" ${isLoading ? 'disabled' : ''}>Speak</button>
+            <input id="parleyFreeTextInput" type="text" placeholder="${rpMode === 'do' ? 'Describe physical action (e.g. slides sealed charter across table)…' : rpMode === 'narrate' ? 'Narrate a scene turn or courier interrupting the room…' : `Speak freely or use *actions* with ${esc(character.name)}…`}" aria-label="Free-form dialogue input" ${isLoading ? 'disabled' : ''}>
+            <button type="submit" class="cmd-btn gold" ${isLoading ? 'disabled' : ''}>Send</button>
           </form>
           ${attachedIds.length ? `
             <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--gold-bright)">

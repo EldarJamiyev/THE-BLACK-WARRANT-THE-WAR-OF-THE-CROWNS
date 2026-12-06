@@ -216,18 +216,32 @@ async function main() {
     await cdp.eval(`document.getElementById('closeDrawerBtn')?.click()`);
     await new Promise(r => setTimeout(r, 200));
 
-    // Open Aliya parley and send a chat message (tests structured AI proxy + UI rendering)
-    await cdp.eval(`window.__BLACK_WARRANT_APP__.openParleyStage('aliya_jamiyeva')`);
+    // Open Prince Edric Aldricson parley, submit *Do* action + free-form RP message, test Continue & Regenerate swipe
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.openParleyStage('edric_aldricson')`);
     await new Promise(r => setTimeout(r, 350));
-    const badgeBefore = await cdp.eval(`document.querySelector('.ai-mode-badge')?.textContent || ''`);
+    const badgeBefore = await cdp.eval(`document.querySelector('[data-testid="ai-mode-badge"]')?.textContent || ''`);
     await cdp.eval(`(() => {
-      const input = document.getElementById('parleyChatInput');
+      document.querySelector('[data-action="set-rp-mode"][data-mode="do"]')?.click();
+      const input = document.getElementById('parleyFreeTextInput');
       if (input) {
-        input.value = 'Report Blackthorne Keep grain reserves before winter.';
-        document.getElementById('parleyChatForm')?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        input.value = "slides Aldric III's sealed survey charter across the cedar desk";
+        document.getElementById('parleyFreeTextForm')?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
       }
     })()`);
-    await new Promise(r => setTimeout(r, 2800));
+    let chatCheck = { msgs: 0, hasItalicBeat: false, voicePill: '' };
+    for (let t = 0; t < 28; t++) {
+      await new Promise(r => setTimeout(r, 500));
+      chatCheck = await cdp.eval(`(() => ({
+        msgs: document.querySelectorAll('.npc-speech-block').length,
+        hasItalicBeat: document.querySelectorAll('.rp-action').length > 0,
+        voicePill: document.querySelector('.rp-voice-pill')?.textContent || '',
+        isLoading: Boolean(document.querySelector('.ai-typing-indicator'))
+      }))()`);
+      if (chatCheck.msgs >= 2 && !chatCheck.isLoading) break;
+    }
+    if (chatCheck.msgs < 2 || !chatCheck.hasItalicBeat || !chatCheck.voicePill) {
+      throw new Error(`RP chat failed to render rich response: ${JSON.stringify(chatCheck)}`);
+    }
 
     const desktopShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-desktop.png'), Buffer.from(desktopShot.data, 'base64'));

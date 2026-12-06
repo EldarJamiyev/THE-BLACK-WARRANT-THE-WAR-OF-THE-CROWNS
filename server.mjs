@@ -97,26 +97,43 @@ function buildStructuredDialoguePrompts(packet = {}) {
   const relation = packet.relation || {};
   const snippets = Array.isArray(packet.canonSnippets) ? packet.canonSnippets.slice(0, 4).join('\n- ') : '';
   const memories = Array.isArray(relation.recentMemories) ? relation.recentMemories.slice(0, 6).join('\n- ') : '';
+  const turns = Array.isArray(relation.shortTermTurns)
+    ? relation.shortTermTurns.slice(-6).map(t => `Eldar: ${t.player}\n${speaker.name}: ${t.npc}`).join('\n')
+    : '';
+  const rpMode = packet.rpMode || 'say';
+  const varSeed = Number(packet.variationSeed) || 0;
 
   const system = [
-    `You are ${speaker.name || 'an envoy'} (${speaker.title || 'Noble'}) in The Black Warrant: The War of the Crowns (grounded medieval political CRPG, zero magic).`,
-    'Respond strictly as JSON matching the required contract. Keep reply_text to 2-4 crisp, literary, period-accurate sentences in your character voice.',
-    'CANON GUARDRAILS: Aurevannis is the Ashen capital (never Ashenspire). Eldar rules the sovereign 18,240 km2 Garamov Domain inside Garam (closed 565 km frontier). 4 of 7 Electors confer High Throne recognition. Never reveal Lord Cassian\'s Veiled Court collusion unless verified evidence is attached.',
-    speaker.voice ? `Speaking cadence & voice: ${speaker.voice}` : '',
+    `You are roleplaying LIVE as ${speaker.name || 'an envoy'} (${speaker.title || 'Noble'}) in an interactive medieval political roleplay (The Black Warrant: The War of the Crowns — strictly grounded low-fantasy, zero magic).`,
+    'STYLE (Character.AI / AI Dungeon immersive RP): Write reply_text combining 1 concise vivid *physical action, gesture, or facial expression in asterisks* with in-character spoken dialogue in quotes ("..."). Never write generic diplomatic filler or repeat canned phrases. Directly react to every *action*, question, taunt, secret, or offer from the player.',
+    'VOICE CONSISTENCY: Stay 100% faithful to this single character\'s voice cadence, lexicon, temperament, fears, and moral red lines—never sound like any other nobleman.',
+    'CANON GUARDRAILS: Aurevannis is the Ashen capital (never Ashenspire). Eldar rules the sovereign 18,240 km2 Garamov Domain (closed 565 km frontier, 1,000 sworn Black Banner, 200 central cadre on Day 1). 4 of 7 Electors confer High Throne recognition. Never reveal Lord Cassian\'s Veiled Court collusion unless verified evidence is attached.',
+    speaker.toneTag ? `Signature Tone: ${speaker.toneTag}` : '',
+    speaker.voice ? `Speaking cadence & rhythm: ${speaker.voice}` : '',
+    speaker.vocabulary ? `Signature vocabulary (weave naturally): ${speaker.vocabulary}` : '',
     speaker.publicStance ? `Public stance: ${speaker.publicStance}` : '',
     speaker.hiddenThought ? `Private motive: ${speaker.hiddenThought}` : '',
-    speaker.redLines ? `Moral/strategic red lines: ${speaker.redLines}` : ''
+    speaker.fears ? `Core fear: ${speaker.fears}` : '',
+    speaker.rivalries ? `Key rivalries: ${speaker.rivalries}` : '',
+    speaker.redLines ? `Unbreakable red lines: ${speaker.redLines}` : ''
   ].filter(Boolean).join('\n');
 
   const user = [
     `WORLD SNAPSHOT: Day ${world.day || 1} (${world.season || 'Late Autumn'}) | Treasury ${world.treasurySM ?? 38500} SM | Grain ${world.grainStoresT ?? 1900}t | Black Banner Ready: ${world.blackBannerReady ?? 200}/1000`,
-    `RELATIONSHIP: trust=${relation.trust ?? 50}, standing=${relation.standing ?? 50}, deterrence=${relation.deterrence ?? 50}`,
-    memories ? `RECENT MEMORIES:\n- ${memories}` : '',
-    `STANCE: ${packet.stanceId || 'sovereign_law'} | TOPIC: ${packet.topicLabel || 'Parley'}`,
+    `RELATIONSHIP WITH ELDAR: trust=${relation.trust ?? 50}, standing=${relation.standing ?? 50}, deterrence=${relation.deterrence ?? 50}, respect=${relation.respect ?? 50}, resentment=${relation.resentment ?? 10}`,
+    memories ? `LONG-TERM MEMORIES:\n- ${memories}` : '',
+    turns ? `RECENT CHAT HISTORY:\n${turns}` : '',
+    `STANCE: ${packet.stanceId || 'sovereign_law'} | TOPIC: ${packet.topicLabel || 'Parley'} | RP MODE: ${rpMode}${varSeed > 0 ? ` | VARIATION #${varSeed} (give a distinctly fresh angle and phrasing)` : ''}`,
     Array.isArray(packet.attachedEvidence) && packet.attachedEvidence.length
       ? `ATTACHED EVIDENCE:\n- ${packet.attachedEvidence.join('\n- ')}`
       : '',
-    packet.playerPrompt ? `PLAYER SAYS: "${packet.playerPrompt}"` : 'PLAYER AWAITS YOUR OPENING RESPONSE.',
+    packet.playerPrompt
+      ? (rpMode === 'narrate'
+        ? `SCENE NARRATION / EVENT TRIGGERED: "${packet.playerPrompt}" (React immediately in-character to this scene development.)`
+        : rpMode === 'do'
+          ? `PLAYER PHYSICAL ACTION: *${packet.playerPrompt.replace(/^\*|\*$/g, '')}*`
+          : `PLAYER INPUT: "${packet.playerPrompt}"`)
+      : 'PLAYER PAUSES AND WATCHES YOU WAIT FOR YOUR NEXT MOVE.',
     snippets ? `VERIFIED CANON & KNOWLEDGE FOG-OF-WAR ANCHORS:\n- ${snippets}` : '',
     'Return ONLY valid JSON with keys: reply_text, emotional_state ({primary, intensity}), hidden_thought, conversational_intent, relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]).'
   ].filter(Boolean).join('\n');

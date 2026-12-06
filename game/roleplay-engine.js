@@ -61,11 +61,11 @@ export class RoleplayEngine {
     const character = this.brain.getCharacter(charId);
     const record = this.brain.getRecord(charId);
     const intro = OPENING_PROSE[charId] || {
-      scene: `A formal parley convenes under strict Compact protocol with ${character.name} (${character.title}).`,
-      speech: `"Grand Duke Eldar Garamov. ${character.publicStance} State House Garamov's position clearly."`
+      scene: `${character.title} meets you under Compact protocol. ${character.openerAction || ''}`.trim(),
+      speech: `${character.openerAction ? character.openerAction + ' ' : ''}"${character.openerLine || character.publicStance}"`
     };
 
-    const interjection = this.getCompanionInterjection(charId);
+    const interjection = this.getCompanionInterjection(charId, character);
     const extendedCards = storyCardBridge.getCardsForEntity(character.name, 4);
     return {
       character,
@@ -80,20 +80,32 @@ export class RoleplayEngine {
     };
   }
 
-  getCompanionInterjection(charId) {
-    if (charId === 'aliya_jamiyeva') {
-      return { speaker: 'Steward Garran Holt', note: 'Yearly receipts stand at 137,000 SM against 132,000 SM spending—our 5,000 SM surplus leaves zero room for unbudgeted vanity.' };
+  getCompanionInterjection(charId, characterObj = null) {
+    const ch = characterObj || this.brain.getCharacter(charId);
+    const custom = {
+      aliya_jamiyeva: { speaker: 'Steward Garran Holt', note: 'Yearly receipts stand at 137,000 SM against 132,000 SM spending—our 5,000 SM surplus leaves zero room for unbudgeted vanity.' },
+      rovan_iii: { speaker: 'Serella Garamov', note: 'Remind his envoy gently: geographic inclusion within Garam never makes House Garamov a vassal fief.' },
+      isolde_valemont: { speaker: 'Cedric Ravenshield', note: 'Her writ assumes you will ride south immediately. Never move the Banner before verifying who holds Blackfen Bridge.' },
+      cassian_garamov: { speaker: 'Grand Duchess Aliya', note: 'Listen to Cassian\'s intelligence, Eldar, but corroborate every Veiled Court whisper before acting.' },
+      edric_aldricson: { speaker: 'Serella Garamov', note: 'Prince Edric carries Aldric III\'s legitimate name—yet ask cleanly whether his western captains obey him or Cedric Ashbourne.' },
+      roderic_vael: { speaker: 'Cedric Ravenshield', note: 'Roderic respects only pike ratios and closed flanks. Never speak vague threats where steel can back them up.' },
+      maerwynn_solmere: { speaker: 'Lady Ysabet Marlowe', note: 'Her elder Solmere charter predates two royal seals—let Blackthorne\'s archive clerk weigh every wax stamp.' },
+      veyra_sorn: { speaker: 'Master Lucien Veyne', note: 'Every sack of spoiled wheat north of Blackfen puts twenty more angry villagers behind the Ashen Voice.' },
+      vhalzareth: { speaker: 'Master Odran Voss', note: 'Speak carefully: Vhalzareth exploits divided southern kings far faster than border patrols.' },
+      pale_marshal: { speaker: 'Cedric Ravenshield', note: 'Note every route name he lets slip—his strength lies in ambush logistics, never open fair ground.' },
+      darius_varkhan: { speaker: 'Master Lucien Veyne', note: 'Remember: Aurevannis builds roads and tax bureaus, completely separate from Vhalzareth\'s eastern wastes.' }
+    };
+    if (custom[charId]) return custom[charId];
+    if (ch?.polityId === 'garamov_domain') {
+      return { speaker: 'Serella Garamov', note: `${ch.name} answers to your Black Hawthorne household roll; bind any order cleanly to ${(ch.vocabulary || 'domain duty').split(',')[0].trim()}.` };
     }
-    if (charId === 'rovan_iii') {
-      return { speaker: 'Serella Garamov', note: 'Remind his envoy gently: geographic inclusion within Garam never makes House Garamov a vassal fief.' };
+    if (ch?.role === 'elector') {
+      return { speaker: 'Grand Duchess Aliya', note: `${ch.name} holds one of the Seven Elector hands (${ch.toneTag || 'Elector'})—weigh their fear cleanly: ${ch.fears || 'stability'}.` };
     }
-    if (charId === 'isolde_valemont') {
-      return { speaker: 'Cedric Ravenshield', note: 'Her writ assumes you will ride south immediately. Never move the Banner before verifying who holds Blackfen Bridge.' };
+    if (ch?.role === 'champion') {
+      return { speaker: 'Ser Kael Draven', note: `${ch.name} tests steel and nerve before words; watch their ${(ch.vocabulary || 'pride').split(',')[0].trim()}.` };
     }
-    if (charId === 'cassian_garamov') {
-      return { speaker: 'Grand Duchess Aliya', note: 'Listen to Cassian\'s intelligence, Eldar, but corroborate every Veiled Court whisper before acting.' };
-    }
-    return { speaker: 'Grand Duchess Aliya', note: 'Check the Evidence Table on the right—authenticated Story Cards carry decisive legal weight.' };
+    return { speaker: 'Master Odran Voss', note: `Keep an eye on ${ch?.name}'s main lever—${ch?.fears || 'their political rivals'}. Story Card evidence carries weight.` };
   }
 
   getAvailableTopics(charId) {
@@ -122,32 +134,35 @@ export class RoleplayEngine {
     let reply = '';
     let moralityDelta = {};
 
+    const firstVocab = String(character.vocabulary || 'Compact, ledger, oath').split(',')[0].trim();
+    const secondVocab = (String(character.vocabulary || 'Compact, winter, seal').split(',')[1] || 'winter').trim();
+
     if (stanceId === 'sovereign_law') {
       dStanding = 8 + regaliaBonus;
       dTrust = p.compactLoyalty > 70 ? 6 : 2;
       moralityDelta = { legality: 5, honour: 2 };
-      reply = `${character.name} studies your seal in silence before nodding. "Your citation of written law is exact, Grand Duke. Few lords south of Frostgate still honour ink over steel."`;
+      reply = `${character.openerAction || `*studies your wax seal in silent appraisal*`} "${firstVocab} binds both houses more reliably than court whispers, Grand Duke—though mind ${character.fears || `how winter tests every promise around ${secondVocab}`}."`;
     } else if (stanceId === 'black_warrant') {
       dDeterrence = 12;
       dTrust = p.paranoia > 60 ? -4 : 1;
       dStanding = 3;
       moralityDelta = { dread: 6 };
-      reply = `The room cools as you invoke the Black Warrant. ${character.name} weighs the silence carefully: "No commander on this continent mistakes eight hundred sworn Banner fighters for a bluff. Your warning is recorded."`;
+      reply = `*The air turns flint-cold as ${character.name} weighs the Black Banner muster count.* "Nobody south of Night's Crown mistakes your armed columns for bluffing—yet remember my line before forcing ${firstVocab}: ${character.redLines || 'iron cuts both hands if pushed too hard'}."`;
     } else if (stanceId === 'honour_without_vanity') {
       dTrust = 9;
       dStanding = 5 + regaliaBonus;
       moralityDelta = { honour: 6, mercy: 2 };
-      reply = `${character.name}'s posture eases noticeably. "Practical words without courtly boasting—that is the House Garamov I can deal with in winter."`;
+      reply = `*${character.name}'s shoulders drop an inch, welcoming plain honesty over court parade.* "Spoken with restraint rare in this crisis. Guard ${firstVocab} and ${secondVocab} cleanly, and you earn steady deeds rather than hollow praise."`;
     } else if (stanceId === 'archive_evidence') {
       dStanding = 7 + regaliaBonus;
       dTrust = 5;
       moralityDelta = { legality: 4 };
-      reply = `${character.name} accepts your request for authenticated verification. "Very well. Let the weighbills, survey sheets, and witness seals decide the matter rather than tavern rumours."`;
+      reply = `*${character.name} draws the ledger folio closer under the lamp, checking ink and date.* "Let verified rolls over ${firstVocab} settle this cleanly—${character.rivalries ? `${character.rivalries.split(',')[0].trim()} relies too much on gossip` : 'verified charters outlast loud rumours'}."`;
     } else {
       // private_candor
       dTrust = p.cynicism > 75 ? 4 : 10;
       moralityDelta = { mercy: 3 };
-      reply = `Lowering their voice, ${character.name} drops the ceremonial mask: "${character.hiddenThought}"`;
+      reply = `*Lowering their voice far below any scribe's earshot, ${character.name} drops courtly guard:* "${character.hiddenThought}"`;
       this.brain.getRecord(charId).innerThoughtRevealed = true;
     }
 
@@ -196,9 +211,11 @@ export class RoleplayEngine {
    * to generateCognitiveResponse() (/api/npc/converse with Gemini->Groq->OpenRouter->Offline)
    * and renders the actual validated response without hardcoded overrides.
    */
-  async submitPlayerMessage(charId, playerText, attachedEvidenceIds = [], stanceId = 'sovereign_law') {
+  async submitPlayerMessage(charId, playerText, attachedEvidenceIds = [], stanceId = 'sovereign_law', options = {}) {
     const cleanText = String(playerText || '').trim();
-    if (!cleanText) return null;
+    const rpMode = options.rpMode || 'say';
+    const variationSeed = Number(options.variationSeed) || 0;
+    if (!cleanText && !options.allowEmptyContinue) return null;
     const character = this.brain.getCharacter(charId);
     const record = this.brain.getRecord(charId);
 
@@ -213,8 +230,10 @@ export class RoleplayEngine {
       simState: this.sim.state,
       graph: this.sim.graph,
       stanceId,
-      topicLabel: 'Free-Form Sovereign Parley',
+      topicLabel: options.topicLabel || 'Free-Form Sovereign Parley',
       playerPrompt: cleanText,
+      rpMode,
+      variationSeed,
       attachedEvidence
     });
 
@@ -255,6 +274,7 @@ export class RoleplayEngine {
       reply: aiOut.reply_text || aiOut.text,
       mode: aiOut.mode || 'OFFLINE_FALLBACK',
       provider: aiOut.provider || 'offline',
+      toneTag: character.toneTag || 'Compact Envoy',
       emotionalState: aiOut.emotional_state,
       hiddenThought: aiOut.hidden_thought || '',
       followUpHooks: aiOut.follow_up_hooks || [],

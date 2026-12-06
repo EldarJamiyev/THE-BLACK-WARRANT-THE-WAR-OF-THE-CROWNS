@@ -648,6 +648,28 @@ class BlackWarrantApp {
         if (hook && actEl.dataset.char) {
           await this.handleFreeTextParley(actEl.dataset.char, hook);
         }
+      } else if (action === 'set-rp-mode') {
+        audio.playClick();
+        this.parleyBridgeState.rpMode = actEl.dataset.mode || 'say';
+        this.renderActiveParley();
+      } else if (action === 'continue-parley') {
+        if (actEl.dataset.char && !this.parleyBridgeState.isLoading) {
+          await this.handleFreeTextParley(actEl.dataset.char, '', { allowEmptyContinue: true });
+        }
+      } else if (action === 'regenerate-parley') {
+        if (actEl.dataset.char && !this.parleyBridgeState.isLoading) {
+          await this.handleRegenerateParley(actEl.dataset.char);
+        }
+      } else if (action === 'swipe-variant') {
+        const dir = Number(actEl.dataset.dir) || 1;
+        this.swipeParleyVariant(dir);
+      } else if (action === 'speak-message') {
+        const idx = Number(actEl.dataset.msgIdx);
+        const item = this.parleyTranscript[idx];
+        const txt = typeof item === 'string' ? item : (item?.variants?.[item?.variantIdx || 0] || item?.text || '');
+        if (txt && this.activeParley?.character) {
+          audio.speakLineWithTimbre(txt, this.activeParley.character);
+        }
       } else if (action === 'read-intent') {
         audio.playClick();
         this.parleyThought = this.roleplay.brain.readInnerThought(actEl.dataset.id);
@@ -964,31 +986,58 @@ class BlackWarrantApp {
     this.activeSettlement = null;
     this.activeParley = this.roleplay.openParley(charId);
     this.activeStance = 'sovereign_law';
-    this.parleyTranscript = [this.activeParley.speech];
+    this.parleyTranscript = [{
+      speaker: this.activeParley.character.name,
+      text: this.activeParley.speech,
+      emotion: { primary: this.activeParley.character.toneTag || 'composed', intensity: 0.6 },
+      variants: [this.activeParley.speech],
+      variantIdx: 0
+    }];
     this.parleyThought = null;
     this.parleyBridgeState = {
       modeBadge: getGeminiBridgeStatus().modeBadge || 'OFFLINE_FALLBACK',
       attachedEvidenceIds: [],
       followUpHooks: [],
+      rpMode: 'say',
+      lastPlayerPrompt: null,
+      variationCount: 0,
       isLoading: false
     };
-    audio.playCharacterGreeting(charId);
+    audio.playCharacterGreeting(this.activeParley.character);
     this.renderActiveParley();
   }
 
-  async handleFreeTextParley(charId, playerText) {
-    this.parleyTranscript.push({ speaker: 'Eldar', text: playerText });
+  async handleFreeTextParley(charId, playerText, extraOpts = {}) {
+    const rpMode = this.parleyBridgeState.rpMode || 'say';
+    const isContinue = Boolean(extraOpts.allowEmptyContinue);
+    const trimmed = String(playerText || '').trim();
+    if (!isContinue && !trimmed) return;
+
+    if (!isContinue) {
+      this.parleyTranscript.push({ speaker: 'Eldar', text: trimmed, rpMode });
+      this.parleyBridgeState.lastPlayerPrompt = { text: trimmed, rpMode };
+      this.parleyBridgeState.variationCount = 0;
+    } else {
+      this.parleyBridgeState.lastPlayerPrompt = { text: '*waits quietly, watching their reaction*', rpMode: 'do' };
+    }
     this.parleyBridgeState.isLoading = true;
     this.renderActiveParley();
     const res = await this.roleplay.submitPlayerMessage(
       charId,
-      playerText,
+      isContinue ? '*waits quietly, watching how they continue*' : trimmed,
       this.parleyBridgeState.attachedEvidenceIds,
-      this.activeStance
+      this.activeStance,
+      { rpMode: isContinue ? 'do' : rpMode, allowEmptyContinue: isContinue }
     );
     this.parleyBridgeState.isLoading = false;
     if (res) {
-      this.parleyTranscript.push(res.reply);
+      this.parleyTranscript.push({
+        speaker: this.activeParley?.character?.name || 'Envoy',
+        text: res.reply,
+        emotion: res.emotionalState || { primary: res.toneTag || 'measured', intensity: 0.6 },
+        variants: [res.reply],
+        variantIdx: 0
+      });
       this.parleyBridgeState.modeBadge = res.mode || 'OFFLINE_FALLBACK';
       this.parleyBridgeState.followUpHooks = res.followUpHooks || [];
       this.parleyBridgeState.attachedEvidenceIds = [];
@@ -997,6 +1046,54 @@ class BlackWarrantApp {
     this.renderActiveParley();
     const pane = document.getElementById('parleyScrollPane');
     if (pane) pane.scrollTop = pane.scrollHeight;
+  }
+
+  async handleRegenerateParley(charId) {
+    let lastNpcIdx = -1;
+    for (let i = this.parleyTranscript.length - 1; i > 0; i--) {
+      if (this.parleyTranscript[i]?.speaker !== 'Eldar') { lastNpcIdx = i; break; }
+    }
+    if (lastNpcIdx < 1) return;
+    const lastInput = this.parleyBridgeState.lastPlayerPrompt || { text: '', rpMode: 'say' };
+    this.parleyBridgeState.variationCount = (this.parleyBridgeState.variationCount || 0) + 1;
+    this.parleyBridgeState.isLoading = true;
+    this.renderActiveParley();
+    const res = await this.roleplay.submitPlayerMessage(
+      charId,
+      lastInput.text || '*pauses for another angle*',
+      [],
+      this.activeStance,
+      { rpMode: lastInput.rpMode || 'say', variationSeed: this.parleyBridgeState.variationCount, allowEmptyContinue: true }
+    );
+    this.parleyBridgeState.isLoading = false;
+    if (res) {
+      const target = this.parleyTranscript[lastNpcIdx];
+      if (target && typeof target === 'object') {
+        if (!Array.isArray(target.variants)) target.variants = [target.text];
+        target.variants.push(res.reply);
+        target.variantIdx = target.variants.length - 1;
+        target.text = res.reply;
+        target.emotion = res.emotionalState || target.emotion;
+      }
+      this.parleyBridgeState.modeBadge = res.mode || this.parleyBridgeState.modeBadge;
+      this.parleyBridgeState.followUpHooks = res.followUpHooks || [];
+    }
+    this.renderActiveParley();
+    const pane = document.getElementById('parleyScrollPane');
+    if (pane) pane.scrollTop = pane.scrollHeight;
+  }
+
+  swipeParleyVariant(dir) {
+    for (let i = this.parleyTranscript.length - 1; i > 0; i--) {
+      const item = this.parleyTranscript[i];
+      if (item && typeof item === 'object' && item.speaker !== 'Eldar' && Array.isArray(item.variants) && item.variants.length > 1) {
+        const len = item.variants.length;
+        item.variantIdx = ((item.variantIdx || 0) + dir + len) % len;
+        item.text = item.variants[item.variantIdx];
+        this.renderActiveParley();
+        return;
+      }
+    }
   }
 
   openWarCouncilModal() {
