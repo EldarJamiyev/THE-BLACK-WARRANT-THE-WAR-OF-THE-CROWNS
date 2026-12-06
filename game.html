@@ -100,6 +100,7 @@
           <button type="button" class="speed-btn" data-speed="2" aria-label="Fast speed">2×</button>
           <button type="button" class="speed-btn" data-speed="3" aria-label="Maximum speed">3×</button>
           <button type="button" id="btnAISettings" class="util-btn" aria-label="Configure AI Engine">AI</button>
+          <button type="button" id="btnAutoVoice" class="util-btn" title="Auto-Voice Neural Narration (ON/OFF)" aria-label="Toggle auto voice narration">Voice: ON</button>
           <button type="button" id="btnMuteAudio" class="util-btn" aria-label="Toggle audio">Audio</button>
           <button type="button" id="btnMenuPause" class="util-btn" aria-label="Open pause menu">Menu</button>
         </div>
@@ -130,7 +131,10 @@
           </form>
 
           <div id="hoverLocationCard" class="hover-readout-card">
-            <strong>Blackthorne Keep</strong>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <strong>Blackthorne Keep</strong>
+              <button type="button" class="rp-mini-btn" data-action="read-text" data-label="Blackthorne Keep" data-read-text="Blackthorne Keep. Garamov Domain, 18,240 square kilometers surveyed.">🔊</button>
+            </div>
             <span style="color:var(--ink-muted)">Garamov Domain · 18,240 km² Surveyed</span>
           </div>
 
@@ -175,6 +179,14 @@
 
       <!-- Feedback Banner -->
       <div id="feedbackBanner" class="feedback-banner" role="status" aria-live="polite"></div>
+
+      <!-- Compact Voice Narration Transport Bar (visible while speaking) -->
+      <div id="voicePlayerBar" class="voice-player-bar" role="region" aria-label="Voice narration controls">
+        <span id="voicePlayerLabel" class="voice-player-label">Speaking…</span>
+        <button type="button" id="btnVoicePause" class="rp-mini-btn">Pause</button>
+        <button type="button" id="btnVoiceSkip" class="rp-mini-btn">Skip</button>
+        <button type="button" id="btnVoiceStop" class="rp-mini-btn">Stop</button>
+      </div>
     </div>
   </div>
 

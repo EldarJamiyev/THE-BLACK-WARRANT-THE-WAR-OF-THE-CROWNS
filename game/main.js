@@ -42,6 +42,7 @@ import {
 } from './gemini-bridge.js';
 import { saveGameSlot, loadGameSlot, listSaveSlots, triggerJsonExport } from './storage.js';
 import { audio } from './audio.js';
+import { voiceNarrator, getVoiceSettings, saveVoiceSettings } from './voice-narrator.js';
 
 const TUTORIAL_STEPS = [
   {
@@ -274,9 +275,44 @@ class BlackWarrantApp {
       this.openAISettingsModal();
     });
 
+    const syncVoiceHUD = (st = voiceNarrator.getPlaybackState()) => {
+      const autoBtn = document.getElementById('btnAutoVoice');
+      if (autoBtn) {
+        autoBtn.textContent = st.autoVoice ? 'Voice: ON' : 'Voice: OFF';
+        autoBtn.classList.toggle('voice-on', st.autoVoice);
+      }
+      const bar = document.getElementById('voicePlayerBar');
+      const lbl = document.getElementById('voicePlayerLabel');
+      const pauseBtn = document.getElementById('btnVoicePause');
+      if (bar && lbl) {
+        bar.classList.toggle('show', Boolean(st.isSpeaking));
+        const prov = st.activeProvider ? ` (${st.activeProvider.replace('_tts', '').toUpperCase()})` : '';
+        lbl.textContent = st.isPaused ? `Paused · ${st.activeLabel}` : `${st.activeLabel || 'Speaking…'}${prov}`;
+      }
+      if (pauseBtn) pauseBtn.textContent = st.isPaused ? 'Resume' : 'Pause';
+    };
+    voiceNarrator.subscribe(syncVoiceHUD);
+    voiceNarrator.probeTtsStatus().then(() => syncVoiceHUD()).catch(() => {});
+    syncVoiceHUD();
+
+    document.getElementById('btnAutoVoice')?.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      audio.playClick();
+      const on = voiceNarrator.toggleAutoVoice();
+      this.showFeedback(`Auto-Voice Narration: ${on ? 'ON' : 'OFF'}`);
+    });
+    document.getElementById('btnVoicePause')?.addEventListener('click', () => {
+      const st = voiceNarrator.getPlaybackState();
+      if (st.isPaused) voiceNarrator.resume();
+      else voiceNarrator.pause();
+    });
+    document.getElementById('btnVoiceSkip')?.addEventListener('click', () => voiceNarrator.skip());
+    document.getElementById('btnVoiceStop')?.addEventListener('click', () => voiceNarrator.stop());
+
     document.getElementById('btnMuteAudio').addEventListener('click', (e) => {
       e.currentTarget.blur();
       const muted = audio.toggleMute();
+      if (muted) voiceNarrator.stop();
       e.currentTarget.textContent = muted ? 'Muted' : 'Audio';
       e.currentTarget.classList.toggle('active', muted);
     });
@@ -500,19 +536,28 @@ class BlackWarrantApp {
   updateHoverReadout(settlement, locId) {
     const el = document.getElementById('hoverLocationCard');
     if (!el) return;
+    const escAttr = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     if (settlement) {
+      const readLine = `${settlement.name}, ${settlement.kind}, population ${settlement.population.toLocaleString()}. ${settlement.description || ''}`;
       el.innerHTML = `
-        <strong>${settlement.name}</strong>
-        <span style="color:var(--ink-muted)">${settlement.kind} · Pop ${settlement.population.toLocaleString()}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <strong>${escAttr(settlement.name)}</strong>
+          <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(settlement.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
+        </div>
+        <span style="color:var(--ink-muted)">${escAttr(settlement.kind)} · Pop ${settlement.population.toLocaleString()}</span>
       `;
       return;
     }
     if (locId >= 0) {
       const info = this.world.describeLocation(locId);
       if (info) {
+        const readLine = `${info.name} in ${info.polityName}. Terrain: ${info.terrain}. Population ${info.population.toLocaleString()}.`;
         el.innerHTML = `
-          <strong>${info.name}</strong>
-          <span style="color:var(--ink-muted)">${info.polityName} · ${info.terrain} · Pop ${info.population.toLocaleString()}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <strong>${escAttr(info.name)}</strong>
+            <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(info.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
+          </div>
+          <span style="color:var(--ink-muted)">${escAttr(info.polityName)} · ${escAttr(info.terrain)} · Pop ${info.population.toLocaleString()}</span>
         `;
       }
     }
@@ -761,7 +806,14 @@ class BlackWarrantApp {
         const item = this.parleyTranscript[idx];
         const txt = typeof item === 'string' ? item : (item?.variants?.[item?.variantIdx || 0] || item?.text || '');
         if (txt && this.activeParley?.character) {
-          audio.speakLineWithTimbre(txt, this.activeParley.character);
+          voiceNarrator.speakParleyMessage(txt, this.activeParley.character);
+        }
+      } else if (action === 'read-text') {
+        const txt = actEl.dataset.readText || '';
+        const lbl = actEl.dataset.label || 'Chronicle Narrator';
+        const ch = actEl.dataset.char ? this.roleplay.brain.getCharacter(actEl.dataset.char) : null;
+        if (txt) {
+          voiceNarrator.readText(txt, { label: lbl, character: ch });
         }
       } else if (action === 'read-intent') {
         audio.playClick();
@@ -773,6 +825,9 @@ class BlackWarrantApp {
         this.parleyTranscript.push(res.reply);
         this.activeParley = this.roleplay.openParley(actEl.dataset.char);
         this.renderActiveParley();
+        if (getVoiceSettings().autoVoice && res.reply) {
+          voiceNarrator.speakParleyMessage(res.reply, this.activeParley?.character);
+        }
       } else if (action === 'present-evidence') {
         audio.playSealStamp();
         const res = this.roleplay.presentEvidenceCard(actEl.dataset.char, actEl.dataset.card);
@@ -780,6 +835,9 @@ class BlackWarrantApp {
           this.parleyTranscript.push(res.reply);
           this.activeParley = this.roleplay.openParley(actEl.dataset.char);
           this.renderActiveParley();
+          if (getVoiceSettings().autoVoice && res.reply) {
+            voiceNarrator.speakParleyMessage(res.reply, this.activeParley?.character);
+          }
         }
       } else if (action === 'launch-battle') {
         audio.playWarHorn();
@@ -875,6 +933,15 @@ class BlackWarrantApp {
         backdrop.innerHTML = renderWarCouncilHTML(null, true);
         const councilRes = await this.roleplay.conveneWarCouncil(undefined, q);
         backdrop.innerHTML = renderWarCouncilHTML(councilRes, false);
+        if (getVoiceSettings().autoVoice && Array.isArray(councilRes?.responses) && councilRes.responses.length) {
+          voiceNarrator.speakSegments(councilRes.responses.map(r => ({
+            text: `${r.name} says: ${r.reply}`,
+            voiceRole: 'character',
+            characterId: r.characterId,
+            pitchHz: 135,
+            label: r.name
+          })));
+        }
       } else if (e.target && e.target.id === 'writDrafterForm') {
         e.preventDefault();
         const fd = new FormData(e.target);
@@ -900,6 +967,10 @@ class BlackWarrantApp {
           openrouterCustomModel: String(fd.get('openrouterCustomModel') || '').trim(),
           apiKey: String(fd.get('apiKey') || '').trim(),
           strictEndpoint: Boolean(fd.get('strictEndpoint'))
+        });
+        saveVoiceSettings({
+          provider: String(fd.get('ttsProvider') || 'auto'),
+          autoVoice: Boolean(fd.get('autoVoice'))
         });
         this.showFeedback(`AI Engine active: ${status.label}`);
         this.closeModal();
@@ -1118,8 +1189,19 @@ class BlackWarrantApp {
       variationCount: 0,
       isLoading: false
     };
-    audio.playCharacterGreeting(this.activeParley.character);
     this.renderActiveParley();
+    if (getVoiceSettings().autoVoice) {
+      const interj = this.activeParley.interjection
+        ? `${this.activeParley.interjection.speaker} whispers: ${this.activeParley.interjection.note}`
+        : '';
+      voiceNarrator.speakParleyMessage(
+        `*${this.activeParley.scene}* ${this.activeParley.speech}`,
+        this.activeParley.character,
+        interj
+      );
+    } else {
+      audio.playCharacterGreeting(this.activeParley.character);
+    }
   }
 
   async handleFreeTextParley(charId, playerText, extraOpts = {}) {
@@ -1171,6 +1253,9 @@ class BlackWarrantApp {
     this.renderActiveParley();
     const pane = document.getElementById('parleyScrollPane');
     if (pane) pane.scrollTop = pane.scrollHeight;
+    if (res && !res.error && getVoiceSettings().autoVoice) {
+      voiceNarrator.speakParleyMessage(res.reply, this.activeParley?.character);
+    }
   }
 
   async handleRegenerateParley(charId) {
@@ -1206,6 +1291,9 @@ class BlackWarrantApp {
     this.renderActiveParley();
     const pane = document.getElementById('parleyScrollPane');
     if (pane) pane.scrollTop = pane.scrollHeight;
+    if (res && !res.error && getVoiceSettings().autoVoice) {
+      voiceNarrator.speakParleyMessage(res.reply, this.activeParley?.character);
+    }
   }
 
   swipeParleyVariant(dir) {
@@ -1240,7 +1328,10 @@ class BlackWarrantApp {
   async openAISettingsModal(testResult = null) {
     this.activeSettlement = null;
     this.activeParley = null;
-    await probeLiveCognitiveProxy().catch(() => {});
+    await Promise.all([
+      probeLiveCognitiveProxy().catch(() => {}),
+      voiceNarrator.probeTtsStatus().catch(() => {})
+    ]);
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderAISettingsModalHTML(getGeminiBridgeStatus(), getAIEngineSettings(), testResult);
     backdrop.classList.add('open');

@@ -1572,3 +1572,35 @@ body[data-state="paused"] #gameShell {
     padding: 10px 12px;
   }
 }
+
+.util-btn.voice-on {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: rgba(212, 179, 110, 0.14);
+}
+
+.voice-player-bar {
+  position: fixed;
+  top: 52px;
+  right: 12px;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: rgba(14, 18, 26, 0.96);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  z-index: 42;
+}
+.voice-player-bar.show {
+  display: inline-flex;
+}
+.voice-player-label {
+  font-size: 11px;
+  color: var(--gold-bright);
+  max-width: 190px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

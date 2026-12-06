@@ -38,6 +38,11 @@ import {
   getAIEngineSettings,
   getGeminiBridgeStatus
 } from './gemini-bridge.js';
+import {
+  TTS_PROVIDER_CHOICES,
+  getVoiceSettings,
+  voiceNarrator
+} from './voice-narrator.js';
 
 function esc(v) {
   return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({
@@ -901,7 +906,10 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             <div class="vellum-inlay">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
                 <strong style="font-size:12px;color:#231b13">${esc(card.title)}</strong>
-                <span class="tabular" style="font-size:10px;color:#781f27;font-weight:700">${esc(card.surveyCode || card.category.toUpperCase())}</span>
+                <div style="display:flex;align-items:center;gap:5px">
+                  <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${esc(card.title)}" data-read-text="${esc(`${card.title}. ${card.entry || ''}`)}" aria-label="Read dossier aloud">🔊 Read</button>
+                  <span class="tabular" style="font-size:10px;color:#781f27;font-weight:700">${esc(card.surveyCode || card.category.toUpperCase())}</span>
+                </div>
               </div>
               <p style="margin:4px 0 0;font-size:11.5px;color:#3d3024;line-height:1.42">${esc((card.entry || '').slice(0, 220))}${(card.entry || '').length > 220 ? '…' : ''}</p>
             </div>
@@ -912,7 +920,10 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>10 Verified Constitutional Core Story Cards</h3>
         ${STORY_CARDS.map(c => `
           <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:6px">
-            <strong style="display:block;color:var(--gold-bright);font-size:12px">#${c.id}. ${esc(c.title)}</strong>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <strong style="color:var(--gold-bright);font-size:12px">#${c.id}. ${esc(c.title)}</strong>
+              <button type="button" class="rp-mini-btn" data-action="read-text" data-label="Story Card #${c.id}" data-read-text="${esc(`${c.title}. ${c.evidenceTag}. ${c.summary}`)}" aria-label="Read core card aloud">🔊 Read</button>
+            </div>
             <small style="display:block;color:var(--gold);font-size:11px;margin:2px 0">${esc(c.evidenceTag)}</small>
             <p style="margin:3px 0 0;font-size:11.5px;color:var(--ink-muted)">${esc(c.summary)}</p>
           </div>
@@ -1019,7 +1030,10 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       <div style="display:flex;flex-direction:column;gap:5px">
         ${s.chronicleLog.slice(0, 18).map(entry => `
           <div style="font-size:12px;padding:6px 8px;background:#10141c;border:1px solid rgba(255,255,255,0.06);border-radius:4px">
-            <span class="tabular" style="color:var(--gold)">Day ${entry.day} · ${esc(entry.category)}</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <span class="tabular" style="color:var(--gold)">Day ${entry.day} · ${esc(entry.category)}</span>
+              <button type="button" class="rp-mini-btn" data-action="read-text" data-label="Day ${entry.day} Chronicle" data-read-text="${esc(`Day ${entry.day}, ${entry.category}. ${entry.text}`)}">🔊 Read</button>
+            </div>
             <div style="color:var(--ink);margin-top:2px">${esc(entry.text)}</div>
           </div>
         `).join('')}
@@ -1051,7 +1065,10 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
   let tabBody = '';
   if (activeTab === 'lords_hall') {
     tabBody = `
-      <h3 style="margin-top:0;font-family:var(--font-display);color:var(--gold-bright)">${esc(settlement.name)} — ${esc(settlement.kind)}</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+        <h3 style="margin:0;font-family:var(--font-display);color:var(--gold-bright)">${esc(settlement.name)} — ${esc(settlement.kind)}</h3>
+        <button type="button" class="cmd-btn" style="padding:4px 9px;font-size:11px" data-action="read-text" data-label="${esc(settlement.name)}" data-read-text="${esc(`${settlement.name}, ${settlement.kind} of ${pol.name}. Population ${settlement.population.toLocaleString()}, Garrison ${settlement.garrison.toLocaleString()}. ${settlement.description}`)}">🔊 Read Dispatch</button>
+      </div>
       <p style="margin:0 0 14px;color:#d6cfc0">${esc(settlement.description)}</p>
       <div class="kv-row"><span>Sovereign Polity</span><strong>${esc(pol.name)}</strong></div>
       <div class="kv-row"><span>Resident Population</span><strong>${settlement.population.toLocaleString()}</strong></div>
@@ -1384,7 +1401,10 @@ export function renderWarCouncilHTML(councilData = null, isLoading = false) {
             <div style="padding:10px;background:#10141d;border:1px solid var(--border-hairline);border-radius:6px">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
                 <strong style="color:var(--gold-bright);font-size:13px">${esc(r.name)}</strong>
-                <span class="ai-status-pill ${r.mode.startsWith('LIVE_') ? 'live' : 'offline'}">${esc(r.mode.replace('_',' '))}</span>
+                <div style="display:flex;gap:5px;align-items:center">
+                  <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${esc(r.name)}" data-char="${esc(r.characterId)}" data-read-text="${esc(r.reply)}">🔊 Read</button>
+                  <span class="ai-status-pill ${r.mode.startsWith('LIVE_') ? 'live' : 'offline'}">${esc(r.mode.replace('_',' '))}</span>
+                </div>
               </div>
               <small style="display:block;color:var(--ink-muted);margin-bottom:6px">${esc(r.title)}</small>
               <p style="margin:0;font-size:13px;line-height:1.45">${esc(r.reply)}</p>
@@ -1460,6 +1480,9 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
   const presetList = Object.values(AI_ENGINE_PRESETS);
   const le = status.localEngines || {};
   const sp = status.serverProviders || {};
+  const voiceCfg = getVoiceSettings();
+  const ttsState = voiceNarrator.getPlaybackState().serverTtsInfo || {};
+  const ttsProv = ttsState.providers || {};
   const ollamaTagList = Array.isArray(le.ollama?.models) && le.ollama.models.length ? le.ollama.models.join(', ') : 'none pulled yet';
 
   return `
@@ -1523,6 +1546,23 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
             <input type="checkbox" name="strictEndpoint" ${userCfg.strictEndpoint ? 'checked' : ''}>
             <span>Lock strictly to this model/server (turn off automatic overflow backup)</span>
           </label>
+          <div style="grid-column:span 2;border-top:1px solid var(--border-hairline);padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end">
+            <label style="font-size:12px">
+              <strong>Cloud Neural Voice Engine (Zero Desktop Apps)</strong>
+              <select id="ttsProviderSelect" name="ttsProvider" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
+                ${TTS_PROVIDER_CHOICES.map(ch => `<option value="${ch.id}" ${voiceCfg.provider === ch.id ? 'selected' : ''}>${esc(ch.label)}</option>`).join('')}
+              </select>
+            </label>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11px">
+              <span class="ai-status-pill ${ttsProv.gemini ? 'live' : 'offline'}">Gemini TTS: ${ttsProv.gemini ? 'Ready' : 'Off'}</span>
+              <span class="ai-status-pill ${ttsProv.groq ? 'live' : 'offline'}">Groq Key: ${ttsProv.groq ? 'Ready' : 'Off'}</span>
+              <span class="ai-status-pill ${ttsProv.elevenlabs ? 'live' : 'offline'}">ElevenLabs: ${ttsProv.elevenlabs ? 'Ready' : 'Off'}</span>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin-left:4px">
+                <input type="checkbox" name="autoVoice" ${voiceCfg.autoVoice ? 'checked' : ''}>
+                <span>Auto-Voice Narration</span>
+              </label>
+            </div>
+          </div>
           <div style="grid-column:span 2;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <button type="submit" class="cmd-btn gold">Save &amp; Apply Engine</button>
             <button type="button" class="cmd-btn" data-action="test-ai-connection">Test Live Connection</button>

@@ -305,6 +305,42 @@ renderDossier=function(id){
  const slot=heading.querySelector('#dossierPortrait');
  slot.innerHTML=portraitHTML(c,'portrait-dossier');
  if(!person(c))slot.innerHTML='';
+ const heroTop=hero.querySelector('.dossier-hero-top');
+ let readBtn=document.getElementById('dossierReadAloudBtn');
+ if(!readBtn&&heroTop){
+  readBtn=document.createElement('button');
+  readBtn.id='dossierReadAloudBtn';
+  readBtn.type='button';
+  readBtn.className='btn secondary';
+  heroTop.insertBefore(readBtn,heroTop.lastElementChild);
+ }
+ if(!readBtn)return;
+ readBtn.textContent='🔊 Read Dossier';
+ readBtn.onclick=async()=>{
+  if(window.__archiveAudio){try{window.__archiveAudio.pause();}catch{}window.__archiveAudio=null;}
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  if(readBtn.dataset.speaking==='1'){readBtn.dataset.speaking='0';readBtn.textContent='🔊 Read Dossier';return;}
+  readBtn.dataset.speaking='1';readBtn.textContent='⏹ Stop Reading';
+  const fullText=(c.title+'. '+(c.summary||c.short||'')).replace(/\s+/g,' ').trim().slice(0,850);
+  const host=window.location?.hostname||'';
+  if((host==='localhost'||host==='127.0.0.1')&&typeof fetch==='function'){
+   try{
+    const res=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:fullText,characterId:person(c)?c.id||'envoy':'narrator',voiceRole:person(c)?'character':'narrator'})});
+    if(res.ok){
+     const url=URL.createObjectURL(await res.blob());
+     const au=new Audio(url);window.__archiveAudio=au;
+     au.onended=()=>{readBtn.dataset.speaking='0';readBtn.textContent='🔊 Read Dossier';URL.revokeObjectURL(url);};
+     au.play().catch(()=>{});
+     return;
+    }
+   }catch{}
+  }
+  if('speechSynthesis' in window){
+   const u=new SpeechSynthesisUtterance(fullText);
+   u.onend=()=>{readBtn.dataset.speaking='0';readBtn.textContent='🔊 Read Dossier';};
+   window.speechSynthesis.speak(u);
+  }
+ };
 };
 renderArchive=renderArchivePlus;
 renderPeople=renderPeoplePlus;

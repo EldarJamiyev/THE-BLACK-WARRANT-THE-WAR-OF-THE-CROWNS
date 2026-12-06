@@ -81,8 +81,16 @@ import {
   normalizeOpenAIBaseUrl,
   safeParseJsonText,
   queryProvidersWithFailover,
+  resolveTtsVoiceForCharacter,
+  synthesizeSpeechWithFailover,
   OPENROUTER_FREE_MODELS
 } from '../server.mjs';
+import {
+  splitProseSegments,
+  chunkSpeechText,
+  stripMarkdownForSpeech,
+  TTS_PROVIDER_CHOICES
+} from '../game/voice-narrator.js';
 import {
   AI_ENGINE_PRESETS,
   OPENROUTER_FREE_MODEL_CHOICES
@@ -924,4 +932,73 @@ test('26. OpenAI-Compatible Universal Adapter, OpenRouter Priority, Unlimited Ar
   assert.equal(cleared.shortTerm.length, 0);
   assert.equal(cleared.archiveLog.length, 0);
   assert.equal(cleared.trust, 84);
+});
+
+test('27. Cloud Neural TTS Proxy, Dual-Voice Prose Splitter, 69-NPC Voice Casting & LRU Cache', async () => {
+  assert.ok(TTS_PROVIDER_CHOICES.length >= 5);
+  assert.equal(stripMarkdownForSpeech('*nods* **Hold** the [pass](#x).'), 'nods Hold the pass.');
+
+  // Dual-voice split: *narration* -> narrator, spoken line -> character
+  const segs = splitProseSegments('*sets down the brass weighbills* "Hold the Blackfen gate, Eldar."', { id: 'aliya_jamiyeva', name: 'Aliya Jamiyeva', pitchHz: 214 });
+  assert.equal(segs.length, 2);
+  assert.equal(segs[0].voiceRole, 'narrator');
+  assert.equal(segs[0].characterId, 'narrator');
+  assert.equal(segs[1].voiceRole, 'character');
+  assert.equal(segs[1].characterId, 'aliya_jamiyeva');
+
+  // Sentence chunking respects maxLen
+  const longDossier = Array.from({ length: 10 }, (_, i) => `Compact Survey clause paragraph ${i + 1} confirms House Garamov borders cleanly.`).join(' ');
+  const chunks = chunkSpeechText(longDossier, 220);
+  assert.ok(chunks.length >= 4 && chunks.every(c => c.length <= 220));
+
+  // Distinct gender/role voice mapping
+  const narVoice = resolveTtsVoiceForCharacter({ characterId: 'narrator', voiceRole: 'narrator' });
+  const aliyaVoice = resolveTtsVoiceForCharacter({ characterId: 'aliya_jamiyeva', pitchHz: 214 });
+  const rovanVoice = resolveTtsVoiceForCharacter({ characterId: 'rovan_iii', pitchHz: 112 });
+  assert.equal(narVoice.gemini, 'Charon');
+  assert.notEqual(aliyaVoice.gemini, rovanVoice.gemini);
+  assert.equal(aliyaVoice.isFemale, true);
+  assert.equal(rovanVoice.isFemale, false);
+
+  // Mocked Gemini PCM -> RIFF WAV synthesis + LRU Cache hit + Groq failover
+  const origFetch = globalThis.fetch;
+  let fetchCount = 0;
+  try {
+    const pcmSample = Buffer.alloc(64, 1);
+    globalThis.fetch = async (url) => {
+      fetchCount++;
+      if (String(url).includes('generativelanguage.googleapis.com')) {
+        return new Response(JSON.stringify({
+          candidates: [{ content: { parts: [{ inlineData: { mimeType: 'audio/L16;rate=24000', data: pcmSample.toString('base64') } }] } }]
+        }), { status: 200 });
+      }
+      return new Response(new Uint8Array([82, 73, 70, 70, 0, 0, 0, 0]), { status: 200 });
+    };
+
+    const first = await synthesizeSpeechWithFailover(
+      { text: 'Unique TTS cache test sentence one.', characterId: 'aliya_jamiyeva', pitchHz: 214 },
+      { GEMINI_API_KEY: 'mock-tts-gemini' }
+    );
+    assert.equal(first.provider, 'gemini_tts');
+    assert.equal(first.cached, false);
+    assert.equal(first.buffer.subarray(0, 4).toString('ascii'), 'RIFF');
+    assert.equal(fetchCount, 1);
+
+    const second = await synthesizeSpeechWithFailover(
+      { text: 'Unique TTS cache test sentence one.', characterId: 'aliya_jamiyeva', pitchHz: 214 },
+      { GEMINI_API_KEY: 'mock-tts-gemini' }
+    );
+    assert.equal(second.cached, true);
+    assert.equal(fetchCount, 1, 'Repeated line must hit LRU cache with 0 API calls');
+
+    // Groq fallback when Gemini absent
+    const groqOut = await synthesizeSpeechWithFailover(
+      { text: 'Test Groq speech failover sentence.', characterId: 'rovan_iii', pitchHz: 112 },
+      { GROQ_API_KEY: 'mock-tts-groq' }
+    );
+    assert.equal(groqOut.provider, 'groq_tts');
+    assert.equal(groqOut.contentType, 'audio/wav');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });

@@ -644,6 +644,263 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
   };
 }
 
+// Separate rate bucket map for TTS so rapid narration segments do not block chat
+const ttsRateBuckets = new Map();
+const TTS_LRU_CACHE = new Map();
+const TTS_CACHE_MAX = 40;
+
+export const GEMINI_TTS_MODELS = [
+  'gemini-3.8-flash-lite-tts',
+  'gemini-2.5-flash-preview-tts',
+  'gemini-3.8-flash-tts'
+];
+
+const GEMINI_FEMALE_VOICES = ['Kore', 'Aoede', 'Leda', 'Zephyr', 'Sulafat', 'Despina'];
+const GEMINI_MALE_VOICES = ['Fenrir', 'Orus', 'Algenib', 'Rasalgethi', 'Puck', 'Iapetus'];
+const GROQ_FEMALE_VOICES = ['autumn', 'diana', 'hannah'];
+const GROQ_MALE_VOICES = ['troy', 'austin', 'daniel'];
+const OPENAI_FEMALE_VOICES = ['nova', 'shimmer', 'alloy'];
+const OPENAI_MALE_VOICES = ['onyx', 'echo', 'fable'];
+
+function hashVoiceSeed(str = '') {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+export function resolveTtsVoiceForCharacter({ characterId = 'narrator', voiceRole = 'character', gender = '', pitchHz = 130 } = {}) {
+  if (voiceRole === 'narrator' || characterId === 'narrator') {
+    return {
+      isFemale: false,
+      gemini: 'Charon',
+      groq: 'daniel',
+      openai: 'fable',
+      elevenlabs: '21m00Tcm4TlvDq8ikWAM'
+    };
+  }
+  const lowId = String(characterId || '').toLowerCase();
+  const inferredFemale = gender
+    ? /^f/i.test(gender)
+    : (Number(pitchHz) >= 185 || /\b(aliya|isolde|serella|elsbeth|maerwynn|veyra|elenora|ysabet|lyra|irene|lyria|morgana|helena|mirabel|selene|vivienne)\b/i.test(lowId));
+  const seed = hashVoiceSeed(lowId);
+  const gPool = inferredFemale ? GEMINI_FEMALE_VOICES : GEMINI_MALE_VOICES;
+  const qPool = inferredFemale ? GROQ_FEMALE_VOICES : GROQ_MALE_VOICES;
+  const oPool = inferredFemale ? OPENAI_FEMALE_VOICES : OPENAI_MALE_VOICES;
+  return {
+    isFemale: inferredFemale,
+    gemini: gPool[seed % gPool.length],
+    groq: qPool[seed % qPool.length],
+    openai: oPool[seed % oPool.length],
+    elevenlabs: inferredFemale ? 'EXAVITQu4vr4xnSDxMaL' : 'VR6AewLTigWG4xSOukaG'
+  };
+}
+
+function ensurePlayableWavBuffer(buf, mimeType = '') {
+  if (buf.length >= 12 && buf.subarray(0, 4).toString('ascii') === 'RIFF') {
+    return { buffer: buf, contentType: 'audio/wav' };
+  }
+  if (/mp3|mpeg/i.test(mimeType)) {
+    return { buffer: buf, contentType: 'audio/mpeg' };
+  }
+  if (/ogg|opus/i.test(mimeType)) {
+    return { buffer: buf, contentType: 'audio/ogg' };
+  }
+  // Wrap raw PCM L16 chunks in a standard 44-byte RIFF WAV header
+  const rateMatch = String(mimeType || '').match(/rate=(\d+)/i);
+  const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+  const numChannels = 1;
+  const bitsPerSample = 16;
+  const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+  const blockAlign = numChannels * (bitsPerSample / 8);
+  const header = Buffer.alloc(44);
+  header.write('RIFF', 0, 'ascii');
+  header.writeUInt32LE(36 + buf.length, 4);
+  header.write('WAVE', 8, 'ascii');
+  header.write('fmt ', 12, 'ascii');
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(numChannels, 22);
+  header.writeUInt32LE(sampleRate, 24);
+  header.writeUInt32LE(byteRate, 28);
+  header.writeUInt16LE(blockAlign, 32);
+  header.writeUInt16LE(bitsPerSample, 34);
+  header.write('data', 36, 'ascii');
+  header.writeUInt32LE(buf.length, 40);
+  return { buffer: Buffer.concat([header, buf]), contentType: 'audio/wav' };
+}
+
+function setTtsCache(key, entry) {
+  if (TTS_LRU_CACHE.has(key)) TTS_LRU_CACHE.delete(key);
+  TTS_LRU_CACHE.set(key, entry);
+  while (TTS_LRU_CACHE.size > TTS_CACHE_MAX) {
+    const oldest = TTS_LRU_CACHE.keys().next().value;
+    TTS_LRU_CACHE.delete(oldest);
+  }
+}
+
+export async function synthesizeSpeechWithFailover(params = {}, envOverride = null) {
+  const env = envOverride || LOCAL_ENV;
+  const cleanText = String(params.text || '').replace(/\s+/g, ' ').trim().slice(0, 900);
+  if (!cleanText) {
+    return { error: true, errorCode: 400, errorMessage: 'TTS text is empty.' };
+  }
+  const cfg = (params.ttsConfig && typeof params.ttsConfig === 'object') ? params.ttsConfig : {};
+  const providerPref = String(cfg.provider || env.TTS_PROVIDER || 'auto').toLowerCase();
+  if (providerPref === 'browser' || providerPref === 'offline') {
+    return { error: true, errorCode: 503, errorMessage: 'Browser offline speech mode selected.' };
+  }
+
+  const voiceCast = resolveTtsVoiceForCharacter({
+    characterId: params.characterId,
+    voiceRole: params.voiceRole,
+    gender: params.gender,
+    pitchHz: params.pitchHz
+  });
+  const cacheKey = `${providerPref}|${voiceCast.gemini}|${voiceCast.groq}|${cleanText}`;
+  if (TTS_LRU_CACHE.has(cacheKey)) {
+    const cached = TTS_LRU_CACHE.get(cacheKey);
+    TTS_LRU_CACHE.delete(cacheKey);
+    TTS_LRU_CACHE.set(cacheKey, cached);
+    return { ...cached, cached: true };
+  }
+
+  const errors = [];
+
+  // 1. Custom OpenAI-Compatible TTS endpoint (TTS_BASE_URL / browser custom)
+  const customTtsUrl = cfg.baseUrl || env.TTS_BASE_URL || '';
+  if (customTtsUrl && providerPref !== 'gemini' && providerPref !== 'groq' && providerPref !== 'elevenlabs') {
+    if (!isAllowedLlmBaseUrl(customTtsUrl)) {
+      errors.push('tts_custom: Disallowed URL');
+    } else {
+      const cleanBase = normalizeOpenAIBaseUrl(customTtsUrl);
+      const endpoint = cleanBase.endsWith('/audio/speech') ? cleanBase : `${cleanBase}/audio/speech`;
+      const headers = { 'Content-Type': 'application/json' };
+      const apiKey = cfg.apiKey || env.TTS_API_KEY || '';
+      if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
+      try {
+        const res = await fetchWithRetry(endpoint, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            model: cfg.model || env.TTS_MODEL || 'tts-1',
+            input: cleanText,
+            voice: voiceCast.openai,
+            response_format: 'mp3'
+          })
+        }, 25000, 1);
+        if (res.ok) {
+          const buf = Buffer.from(await res.arrayBuffer());
+          const out = { buffer: buf, contentType: res.headers.get('content-type') || 'audio/mpeg', provider: 'openai_compat', voice: voiceCast.openai, cached: false };
+          setTtsCache(cacheKey, out);
+          return out;
+        }
+        errors.push(`openai_compat: HTTP ${res.status}`);
+      } catch (err) {
+        errors.push(`openai_compat: ${err.message}`);
+      }
+    }
+  }
+
+  // 2. Gemini Native Neural TTS (GEMINI_API_KEY - works out of the box with zero extra signup)
+  const geminiKey = cfg.apiKey && providerPref === 'gemini' ? cfg.apiKey : env.GEMINI_API_KEY;
+  if (geminiKey && (providerPref === 'auto' || providerPref === 'gemini')) {
+    const models = [...new Set([cfg.model && providerPref === 'gemini' ? cfg.model : null, ...GEMINI_TTS_MODELS].filter(Boolean))];
+    for (const model of models) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+        const res = await fetchWithRetry(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: cleanText }] }],
+            generationConfig: {
+              responseModalities: ['AUDIO'],
+              speechConfig: {
+                voiceConfig: {
+                  prebuiltVoiceConfig: { voiceName: voiceCast.gemini }
+                }
+              }
+            }
+          })
+        }, 25000, 1);
+        if (res.ok) {
+          const data = await res.json();
+          const inline = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+          if (inline?.data) {
+            const rawBuf = Buffer.from(inline.data, 'base64');
+            const wrapped = ensurePlayableWavBuffer(rawBuf, inline.mimeType || '');
+            const out = { buffer: wrapped.buffer, contentType: wrapped.contentType, provider: 'gemini_tts', voice: voiceCast.gemini, model, cached: false };
+            setTtsCache(cacheKey, out);
+            return out;
+          }
+        } else {
+          errors.push(`gemini_tts(${model}): HTTP ${res.status}`);
+        }
+      } catch (err) {
+        errors.push(`gemini_tts(${model}): ${err.message}`);
+      }
+    }
+  }
+
+  // 3. Groq Orpheus Neural TTS (GROQ_API_KEY)
+  const groqKey = cfg.apiKey && providerPref === 'groq' ? cfg.apiKey : env.GROQ_API_KEY;
+  if (groqKey && (providerPref === 'auto' || providerPref === 'groq')) {
+    try {
+      const res = await fetchWithRetry('https://api.groq.com/openai/v1/audio/speech', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${groqKey}` },
+        body: JSON.stringify({
+          model: 'canopylabs/orpheus-v1-english',
+          input: cleanText,
+          voice: voiceCast.groq,
+          response_format: 'wav'
+        })
+      }, 20000, 1);
+      if (res.ok) {
+        const buf = Buffer.from(await res.arrayBuffer());
+        const out = { buffer: buf, contentType: 'audio/wav', provider: 'groq_tts', voice: voiceCast.groq, cached: false };
+        setTtsCache(cacheKey, out);
+        return out;
+      }
+      errors.push(`groq_tts: HTTP ${res.status}`);
+    } catch (err) {
+      errors.push(`groq_tts: ${err.message}`);
+    }
+  }
+
+  // 4. ElevenLabs Cloud Neural TTS (only when selected or when explicit EL key is primary fallback)
+  const elKey = cfg.apiKey && providerPref === 'elevenlabs' ? cfg.apiKey : env.ELEVENLABS_API_KEY;
+  if (elKey && (providerPref === 'elevenlabs' || (providerPref === 'auto' && errors.length))) {
+    try {
+      const res = await fetchWithRetry(`https://api.elevenlabs.io/v1/text-to-speech/${voiceCast.elevenlabs}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'xi-api-key': elKey },
+        body: JSON.stringify({
+          text: cleanText,
+          model_id: 'eleven_multilingual_v2',
+          voice_settings: { stability: 0.55, similarity_boost: 0.78 }
+        })
+      }, 25000, 1);
+      if (res.ok) {
+        const buf = Buffer.from(await res.arrayBuffer());
+        const out = { buffer: buf, contentType: 'audio/mpeg', provider: 'elevenlabs', voice: voiceCast.elevenlabs, cached: false };
+        setTtsCache(cacheKey, out);
+        return out;
+      }
+      errors.push(`elevenlabs: HTTP ${res.status}`);
+    } catch (err) {
+      errors.push(`elevenlabs: ${err.message}`);
+    }
+  }
+
+  return {
+    error: true,
+    errorCode: 503,
+    errorMessage: errors.length ? errors[0] : 'No live cloud TTS key configured; using browser speech fallback.',
+    errors
+  };
+}
+
 const server = http.createServer(async (req, res) => {
   if (!req.url) {
     res.writeHead(400);
@@ -652,6 +909,68 @@ const server = http.createServer(async (req, res) => {
   }
 
   const reqPath = req.url.split('?')[0];
+
+  if (req.method === 'GET' && reqPath === '/api/tts-status') {
+    const activeProvider = LOCAL_ENV.TTS_BASE_URL
+      ? 'openai_compat'
+      : LOCAL_ENV.GEMINI_API_KEY
+        ? 'gemini_tts'
+        : LOCAL_ENV.GROQ_API_KEY
+          ? 'groq_tts'
+          : LOCAL_ENV.ELEVENLABS_API_KEY
+            ? 'elevenlabs'
+            : 'browser';
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
+    res.end(JSON.stringify({
+      ready: true,
+      activeProvider,
+      cacheSize: TTS_LRU_CACHE.size,
+      providers: {
+        gemini: Boolean(LOCAL_ENV.GEMINI_API_KEY),
+        groq: Boolean(LOCAL_ENV.GROQ_API_KEY),
+        elevenlabs: Boolean(LOCAL_ENV.ELEVENLABS_API_KEY),
+        custom: Boolean(LOCAL_ENV.TTS_BASE_URL)
+      }
+    }));
+    return;
+  }
+
+  if (req.method === 'POST' && reqPath === '/api/tts') {
+    const clientIp = req.socket?.remoteAddress || 'local';
+    const now = Date.now();
+    const list = (ttsRateBuckets.get(clientIp) || []).filter(ts => now - ts < 60000);
+    if (list.length >= 45) {
+      res.writeHead(429, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: true, errorMessage: 'TTS rate limit exceeded temporarily.' }));
+      return;
+    }
+    list.push(now);
+    ttsRateBuckets.set(clientIp, list);
+
+    try {
+      const body = await readJsonBody(req);
+      const out = await synthesizeSpeechWithFailover(body || {});
+      if (!out || out.error) {
+        const status = Number(out?.errorCode) || 503;
+        res.writeHead(status >= 400 ? status : 503, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: true, errorCode: status, errorMessage: out?.errorMessage || 'TTS unavailable' }));
+        return;
+      }
+      res.writeHead(200, {
+        'Content-Type': out.contentType || 'audio/wav',
+        'Content-Length': String(out.buffer.length),
+        'Cache-Control': 'no-store',
+        'X-TTS-Provider': String(out.provider || 'cloud'),
+        'X-TTS-Voice': String(out.voice || ''),
+        'X-TTS-Cache': out.cached ? 'HIT' : 'MISS'
+      });
+      res.end(out.buffer);
+    } catch (err) {
+      res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: true, errorMessage: err.message }));
+    }
+    return;
+  }
 
   if (req.method === 'GET' && reqPath === '/api/cognitive-status') {
     const hasCustomBase = Boolean(LOCAL_ENV.LLM_BASE_URL);
