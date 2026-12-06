@@ -83,6 +83,8 @@ import {
   queryProvidersWithFailover,
   resolveTtsVoiceForCharacter,
   synthesizeSpeechWithFailover,
+  resetSmartCooldowns,
+  isAiPolicyRefusal,
   OPENROUTER_FREE_MODELS
 } from '../server.mjs';
 import {
@@ -998,7 +1000,70 @@ test('27. Cloud Neural TTS Proxy, Dual-Voice Prose Splitter, 69-NPC Voice Castin
     );
     assert.equal(groqOut.provider, 'groq_tts');
     assert.equal(groqOut.contentType, 'audio/wav');
+
+    // Smart Auto Cooldown & Policy Refusal Bypass
+    resetSmartCooldowns();
+    assert.equal(isAiPolicyRefusal("I'm sorry, but I cannot engage in explicit roleplay."), true);
+    assert.equal(isAiPolicyRefusal('*draws gloves tight* "Hold the Blackfen gate."'), false);
+
+    let llmCalls = 0;
+    const hitModels = [];
+    globalThis.fetch = async (url, init) => {
+      const b = JSON.parse(init?.body || '{}');
+      if (String(url).includes('openrouter.ai')) {
+        llmCalls++;
+        hitModels.push(b.model);
+        if (b.model === OPENROUTER_FREE_MODELS[0]) {
+          return new Response(JSON.stringify({ error: { message: '429 limit' } }), { status: 429 });
+        }
+        return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ reply_text: '*nods* "Pass opens at dawn."' }) } }] }), { status: 200 });
+      }
+      return new Response(new Uint8Array([82, 73, 70, 70, 0, 0, 0, 0]), { status: 200 });
+    };
+
+    const envMock = { OPENROUTER_API_KEY: 'mock-or-key', GROQ_API_KEY: 'mock-groq-key' };
+    await queryProvidersWithFailover(
+      { speaker: { id: 'rovan_iii', name: 'Rovan III' }, playerPrompt: 'Hold the gate.' },
+      null,
+      envMock,
+      { preset: 'auto', useCooldowns: true }
+    );
+    hitModels.length = 0;
+    await queryProvidersWithFailover(
+      { speaker: { id: 'rovan_iii', name: 'Rovan III' }, playerPrompt: 'Confirm watch.' },
+      null,
+      envMock,
+      { preset: 'auto', useCooldowns: true }
+    );
+    assert.ok(!hitModels.includes(OPENROUTER_FREE_MODELS[0]), 'Cooled-down 429 model must be skipped automatically on next turn');
+
+    // Verify TTS Smart Auto tries Groq (<1s) first, cools down on 400/429, and promotes Gemini automatically
+    const ttsProvidersCalled = [];
+    globalThis.fetch = async (url) => {
+      if (String(url).includes('api.groq.com/openai/v1/audio/speech')) {
+        ttsProvidersCalled.push('groq');
+        return new Response('rate limit', { status: 429 });
+      }
+      ttsProvidersCalled.push('gemini');
+      return new Response(JSON.stringify({
+        candidates: [{ content: { parts: [{ inlineData: { mimeType: 'audio/L16;rate=24000', data: pcmSample.toString('base64') } }] } }]
+      }), { status: 200 });
+    };
+    const autoTts1 = await synthesizeSpeechWithFailover(
+      { text: 'Auto failover speech one.', characterId: 'aliya_jamiyeva', ttsConfig: { provider: 'auto', useCooldowns: true } },
+      { GROQ_API_KEY: 'mock-g', GEMINI_API_KEY: 'mock-gem' }
+    );
+    assert.equal(autoTts1.provider, 'gemini_tts');
+    ttsProvidersCalled.length = 0;
+    const autoTts2 = await synthesizeSpeechWithFailover(
+      { text: 'Auto failover speech two.', characterId: 'aliya_jamiyeva', ttsConfig: { provider: 'auto', useCooldowns: true } },
+      { GROQ_API_KEY: 'mock-g', GEMINI_API_KEY: 'mock-gem' }
+    );
+    assert.equal(autoTts2.provider, 'gemini_tts');
+    assert.deepEqual(ttsProvidersCalled, ['gemini'], 'Cooled Groq TTS skipped immediately on turn 2');
+    resetSmartCooldowns();
   } finally {
+    resetSmartCooldowns();
     globalThis.fetch = origFetch;
   }
 });

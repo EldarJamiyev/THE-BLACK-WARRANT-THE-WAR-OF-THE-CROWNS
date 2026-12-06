@@ -17,7 +17,7 @@ const ENGINE_STORAGE_KEY = 'bw_ai_engine_settings_v1';
 export const AI_ENGINE_PRESETS = Object.freeze({
   auto: {
     id: 'auto',
-    label: 'Auto Rotation (OpenRouter Free -> Groq -> Gemini)',
+    label: 'Smart Auto (Best -> Next -> Unlimited Local)',
     baseUrl: '',
     model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
     needsKey: false,

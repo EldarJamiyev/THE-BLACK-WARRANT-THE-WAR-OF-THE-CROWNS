@@ -15,9 +15,9 @@ import { audio } from './audio.js';
 const VOICE_STORAGE_KEY = 'bw_voice_settings_v1';
 
 export const TTS_PROVIDER_CHOICES = Object.freeze([
-  { id: 'auto', label: 'Auto Cloud Neural (Gemini -> Groq -> Browser)' },
-  { id: 'gemini', label: 'Google Gemini Native Neural TTS (GEMINI_API_KEY)' },
+  { id: 'auto', label: 'Smart Auto Neural (Groq <1s -> Gemini -> ElevenLabs -> Browser)' },
   { id: 'groq', label: 'Groq Orpheus English (GROQ_API_KEY)' },
+  { id: 'gemini', label: 'Google Gemini Native Neural TTS (GEMINI_API_KEY)' },
   { id: 'elevenlabs', label: 'ElevenLabs Neural Voice (ELEVENLABS_API_KEY)' },
   { id: 'openai_compat', label: 'Custom OpenAI-Compatible TTS (/audio/speech)' },
   { id: 'browser', label: 'Offline Browser Web Speech (No API Calls)' }

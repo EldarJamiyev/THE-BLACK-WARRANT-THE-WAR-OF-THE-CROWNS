@@ -92,6 +92,77 @@ function readJsonBody(req, maxBytes = 131072) {
   });
 }
 
+const PROVIDER_COOLDOWNS = new Map();
+
+export function resetSmartCooldowns() {
+  PROVIDER_COOLDOWNS.clear();
+}
+
+export function isCoolingDown(bucketKey) {
+  const entry = PROVIDER_COOLDOWNS.get(bucketKey);
+  if (!entry) return false;
+  if (Date.now() >= entry.until) {
+    PROVIDER_COOLDOWNS.delete(bucketKey);
+    return false;
+  }
+  return true;
+}
+
+export function markCooldown(bucketKey, statusCode = 429, reason = '') {
+  const msg = String(reason || '').toLowerCase();
+  let durationMs = 90 * 1000;
+  if (statusCode === 402 || /billing|budget|credit|insufficient|daily|exhausted|quota/i.test(msg)) {
+    durationMs = 60 * 60 * 1000;
+  } else if (statusCode === 401 || (statusCode === 400 && /terms|invalid_api_key/i.test(msg))) {
+    durationMs = 60 * 60 * 1000;
+  } else if (statusCode === 451 || /refusal/i.test(msg)) {
+    durationMs = 10 * 60 * 1000;
+  } else if (statusCode >= 500 || statusCode === 503) {
+    durationMs = 60 * 1000;
+  }
+  PROVIDER_COOLDOWNS.set(bucketKey, {
+    until: Date.now() + durationMs,
+    statusCode,
+    reason: String(reason || '').slice(0, 90)
+  });
+}
+
+function prioritizeHealthy(items = [], keyFn, useCooldown = true) {
+  if (!useCooldown || items.length <= 1) return [...items];
+  const fresh = [];
+  const cooled = [];
+  for (const item of items) {
+    if (isCoolingDown(keyFn(item))) cooled.push(item);
+    else fresh.push(item);
+  }
+  return fresh.length ? fresh : cooled;
+}
+
+export function getCooldownSnapshot() {
+  const now = Date.now();
+  const active = [];
+  for (const [key, entry] of PROVIDER_COOLDOWNS.entries()) {
+    if (now >= entry.until) {
+      PROVIDER_COOLDOWNS.delete(key);
+      continue;
+    }
+    active.push({
+      key,
+      remainingSec: Math.ceil((entry.until - now) / 1000),
+      statusCode: entry.statusCode,
+      reason: entry.reason
+    });
+  }
+  return active;
+}
+
+export function isAiPolicyRefusal(text = '') {
+  const s = String(text || '').trim();
+  if (!s || s.length > 520) return false;
+  return /^(sorry,?\s+)?(i\s+(cannot|can't|won't|am unable to|must decline to)\s+(fulfill|generate|engage|create|continue|respond|roleplay|comply)|as an ai\b|i'm sorry,?\s+but\s+i)/i.test(s)
+    || /\b(against my (safety|content)?\s*(guidelines|policies)|cannot engage in (explicit|sexual|nsfw)|ai safety policy)\b/i.test(s);
+}
+
 export const OPENROUTER_FREE_MODELS = [
   'nvidia/nemotron-3-ultra-550b-a55b:free',
   'nvidia/nemotron-3.5-super-vl:free',
@@ -447,6 +518,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
   const npcId = packet?.speaker?.id || 'npc_unknown';
   const cfg = (engineConfig && typeof engineConfig === 'object') ? engineConfig : {};
   const preset = String(cfg.preset || env.LLM_PROVIDER || 'auto').toLowerCase();
+  const useCooldown = !envOverride || Boolean(cfg.useCooldowns);
   const errors = [];
 
   // 1. Explicit runtime or .env OpenAI-compatible / Local endpoint (Locally Uncensored, Ollama, KoboldCpp, Custom)
@@ -467,7 +539,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
       npcId,
       modeBadge: badge,
       providerLabel: pName,
-      timeoutMs: isLocal ? 180000 : 30000,
+      timeoutMs: isLocal ? 180000 : 20000,
       fastNoReasoning: customUrl.includes('openrouter.ai')
     });
     if (out.result) return out.result;
@@ -477,7 +549,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
     }
   }
 
-  // 2. OpenRouter Roleplay Custom Slug OR :free Open-Weights Rotation
+  // 2. Tier 1 Best Cloud: OpenRouter Roleplay Custom Slug OR :free Open-Weights Rotation
   const isOrRoleplay = preset === 'openrouter_roleplay';
   const orKey = ((preset === 'openrouter' || isOrRoleplay) && cfg.apiKey) ? cfg.apiKey : env.OPENROUTER_API_KEY;
   if (orKey && !['groq', 'gemini', 'mistral'].includes(preset)) {
@@ -490,9 +562,10 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
         || (requestedModel && requestedModel.includes('/') ? requestedModel : null)
         || env.OPENROUTER_MODEL
         || env.LLM_MODEL);
-    const orModels = isOrRoleplay && cfg.strictEndpoint
+    const rawOrModels = isOrRoleplay && cfg.strictEndpoint
       ? [primaryOrModel]
       : [...new Set([primaryOrModel, ...envFreeList, ...OPENROUTER_FREE_MODELS].filter(Boolean))];
+    const orModels = prioritizeHealthy(rawOrModels, m => `llm:openrouter:${m}`, useCooldown && preset === 'auto');
     for (const model of orModels) {
       const out = await callOpenAICompatibleEndpoint({
         baseUrl: 'https://openrouter.ai/api/v1',
@@ -506,7 +579,15 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
         providerLabel: 'openrouter',
         fastNoReasoning: cfg.fastNoReasoning !== false
       });
-      if (out.result) return out.result;
+      if (out.result) {
+        if (preset === 'auto' && isAiPolicyRefusal(out.result.reply_text)) {
+          if (useCooldown) markCooldown(`llm:openrouter:${model}`, 451, 'policy_refusal');
+          errors.push(`openrouter(${model}): policy refusal bypassed`);
+          continue;
+        }
+        return out.result;
+      }
+      if (useCooldown) markCooldown(`llm:openrouter:${model}`, out.status, out.error);
       errors.push(`openrouter(${model}): ${out.error}`);
       if ((preset === 'openrouter' || isOrRoleplay) && cfg.strictEndpoint) break;
     }
@@ -515,10 +596,11 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
     }
   }
 
-  // 3. Groq Fast Open-Weights Overflow (if OpenRouter exhausted or groq selected)
+  // 3. Tier 2 Fast Cloud Overflow: Groq Open-Weights
   const groqKey = (preset === 'groq' && cfg.apiKey) ? cfg.apiKey : env.GROQ_API_KEY;
   if (groqKey && preset !== 'gemini' && preset !== 'mistral') {
-    const groqList = [...new Set([preset === 'groq' ? cfg.model : null, ...GROQ_OPEN_MODELS].filter(Boolean))];
+    const rawGroqList = [...new Set([preset === 'groq' ? cfg.model : null, ...GROQ_OPEN_MODELS].filter(Boolean))];
+    const groqList = prioritizeHealthy(rawGroqList, m => `llm:groq:${m}`, useCooldown && preset === 'auto');
     for (const model of groqList) {
       const out = await callOpenAICompatibleEndpoint({
         baseUrl: 'https://api.groq.com/openai/v1',
@@ -531,7 +613,15 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
         modeBadge: 'LIVE_GROQ',
         providerLabel: 'groq'
       });
-      if (out.result) return out.result;
+      if (out.result) {
+        if (preset === 'auto' && isAiPolicyRefusal(out.result.reply_text)) {
+          if (useCooldown) markCooldown(`llm:groq:${model}`, 451, 'policy_refusal');
+          errors.push(`groq(${model}): policy refusal bypassed`);
+          continue;
+        }
+        return out.result;
+      }
+      if (useCooldown) markCooldown(`llm:groq:${model}`, out.status, out.error);
       errors.push(`groq(${model}): ${out.error}`);
     }
     if (cfg.strictEndpoint) {
@@ -539,12 +629,53 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
     }
   }
 
-  // 4. Google Gemini Final Fallback
+  // 4. Tier 3 Unlimited Uncensored Local Failover (runs BEFORE aligned cloud safety nets so RP stays unrestricted)
+  if (preset === 'auto' && !envOverride) {
+    const localProbe = await detectLocalEngines();
+    if (localProbe.ollama.running && localProbe.ollama.models.length && (!useCooldown || !isCoolingDown('llm:local:ollama'))) {
+      const preferred = localProbe.ollama.models.find(m => /dolphin|abliterated|hermes|cydonia|mistral/i.test(m)) || localProbe.ollama.models[0];
+      const out = await callOpenAICompatibleEndpoint({
+        baseUrl: 'http://127.0.0.1:11434/v1',
+        model: preferred,
+        system,
+        user,
+        historyMessages,
+        npcId,
+        modeBadge: 'LIVE_LOCAL',
+        providerLabel: 'local',
+        timeoutMs: 180000
+      });
+      if (out.result) return out.result;
+      if (useCooldown) markCooldown('llm:local:ollama', out.status, out.error);
+      errors.push(`ollama(${preferred}): ${out.error}`);
+    }
+    if (localProbe.locallyUncensored.running && (!useCooldown || !isCoolingDown('llm:local:8129'))) {
+      const luModel = localProbe.locallyUncensored.models[0] || 'qwen-3.5-9b-abliterated';
+      const out = await callOpenAICompatibleEndpoint({
+        baseUrl: 'http://127.0.0.1:8129/v1',
+        apiKey: env.LOCAL_LLM_API_KEY || env.LLM_API_KEY || '',
+        model: luModel,
+        system,
+        user,
+        historyMessages,
+        npcId,
+        modeBadge: 'LIVE_LOCAL',
+        providerLabel: 'local',
+        timeoutMs: 180000
+      });
+      if (out.result) return out.result;
+      if (useCooldown) markCooldown('llm:local:8129', out.status, out.error);
+      errors.push(`locally_uncensored(${luModel}): ${out.error}`);
+    }
+  }
+
+  // 5. Tier 4 Cloud Backup: Google Gemini
   const geminiKey = (preset === 'gemini' && cfg.apiKey) ? cfg.apiKey : env.GEMINI_API_KEY;
   if (geminiKey && preset !== 'mistral') {
-    const geminiModels = ['gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-3.5-flash-lite'];
-    if (requestedModel && /^gemini-/i.test(requestedModel)) geminiModels.unshift(requestedModel);
-    for (const model of [...new Set(geminiModels)]) {
+    const geminiModelsRaw = ['gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-3.5-flash-lite'];
+    if (requestedModel && /^gemini-/i.test(requestedModel)) geminiModelsRaw.unshift(requestedModel);
+    const geminiModels = prioritizeHealthy([...new Set(geminiModelsRaw)], m => `llm:gemini:${m}`, useCooldown && preset === 'auto');
+    for (const model of geminiModels) {
       try {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
         const res = await fetchWithRetry(url, {
@@ -568,17 +699,19 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
           const norm = normalizeStructuredReply(parsed, npcId, 'LIVE_GEMINI', 'gemini', model);
           if (norm) return norm;
         } else {
+          if (useCooldown) markCooldown(`llm:gemini:${model}`, res.status, `HTTP ${res.status}`);
           errors.push(`gemini(${model}): HTTP ${res.status}`);
         }
       } catch (err) {
+        if (useCooldown) markCooldown(`llm:gemini:${model}`, 503, err.message);
         errors.push(`gemini(${model}): ${err.message}`);
       }
     }
   }
 
-  // 5. Mistral AI Optional Backup (when MISTRAL_API_KEY is configured and billing/Experiment tier is active)
+  // 6. Tier 5 Optional Backup: Mistral AI (auto-skipped cleanly once cooled down if 402 billing unset)
   const mistralKey = (preset === 'mistral' && cfg.apiKey) ? cfg.apiKey : env.MISTRAL_API_KEY;
-  if (mistralKey) {
+  if (mistralKey && (!useCooldown || preset === 'mistral' || !isCoolingDown('llm:mistral'))) {
     const mistralList = [...new Set([preset === 'mistral' ? cfg.model : null, env.MISTRAL_MODEL, ...MISTRAL_MODELS].filter(Boolean))];
     for (const model of mistralList) {
       const out = await callOpenAICompatibleEndpoint({
@@ -593,46 +726,9 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
         providerLabel: 'mistral'
       });
       if (out.result) return out.result;
+      if (useCooldown) markCooldown('llm:mistral', out.status, out.error);
       errors.push(`mistral(${model}): ${out.error}`);
-      if (preset === 'mistral' && cfg.strictEndpoint) break;
-    }
-  }
-
-  // 6. Auto Local Unlimited Failover (if cloud caps hit in auto mode and Ollama / Locally Uncensored is running)
-  if (preset === 'auto' && !envOverride) {
-    const localProbe = await detectLocalEngines();
-    if (localProbe.ollama.running && localProbe.ollama.models.length) {
-      const preferred = localProbe.ollama.models.find(m => /dolphin|abliterated|hermes|cydonia|mistral/i.test(m)) || localProbe.ollama.models[0];
-      const out = await callOpenAICompatibleEndpoint({
-        baseUrl: 'http://127.0.0.1:11434/v1',
-        model: preferred,
-        system,
-        user,
-        historyMessages,
-        npcId,
-        modeBadge: 'LIVE_LOCAL',
-        providerLabel: 'local',
-        timeoutMs: 180000
-      });
-      if (out.result) return out.result;
-      errors.push(`ollama(${preferred}): ${out.error}`);
-    }
-    if (localProbe.locallyUncensored.running) {
-      const luModel = localProbe.locallyUncensored.models[0] || 'qwen-3.5-9b-abliterated';
-      const out = await callOpenAICompatibleEndpoint({
-        baseUrl: 'http://127.0.0.1:8129/v1',
-        apiKey: env.LOCAL_LLM_API_KEY || env.LLM_API_KEY || '',
-        model: luModel,
-        system,
-        user,
-        historyMessages,
-        npcId,
-        modeBadge: 'LIVE_LOCAL',
-        providerLabel: 'local',
-        timeoutMs: 180000
-      });
-      if (out.result) return out.result;
-      errors.push(`locally_uncensored(${luModel}): ${out.error}`);
+      if (out.status === 402 || (preset === 'mistral' && cfg.strictEndpoint)) break;
     }
   }
 
@@ -749,6 +845,7 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
   if (providerPref === 'browser' || providerPref === 'offline') {
     return { error: true, errorCode: 503, errorMessage: 'Browser offline speech mode selected.' };
   }
+  const useCooldown = !envOverride || Boolean(cfg.useCooldowns);
 
   const voiceCast = resolveTtsVoiceForCharacter({
     characterId: params.characterId,
@@ -766,9 +863,9 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
 
   const errors = [];
 
-  // 1. Custom OpenAI-Compatible TTS endpoint (TTS_BASE_URL / browser custom)
+  // 1. Custom OpenAI-Compatible TTS endpoint (if explicitly configured in .env or Settings)
   const customTtsUrl = cfg.baseUrl || env.TTS_BASE_URL || '';
-  if (customTtsUrl && providerPref !== 'gemini' && providerPref !== 'groq' && providerPref !== 'elevenlabs') {
+  if (customTtsUrl && !['gemini', 'groq', 'elevenlabs'].includes(providerPref)) {
     if (!isAllowedLlmBaseUrl(customTtsUrl)) {
       errors.push('tts_custom: Disallowed URL');
     } else {
@@ -801,10 +898,40 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
     }
   }
 
-  // 2. Gemini Native Neural TTS (GEMINI_API_KEY - works out of the box with zero extra signup)
+  // 2. Tier 1 Best Speed + Expressiveness: Groq Orpheus Neural TTS (~0.87s, auto-bypasses if cooled down)
+  const groqKey = cfg.apiKey && providerPref === 'groq' ? cfg.apiKey : env.GROQ_API_KEY;
+  if (groqKey && (providerPref === 'groq' || (providerPref === 'auto' && (!useCooldown || !isCoolingDown('tts:groq'))))) {
+    try {
+      const res = await fetchWithRetry('https://api.groq.com/openai/v1/audio/speech', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${groqKey}` },
+        body: JSON.stringify({
+          model: 'canopylabs/orpheus-v1-english',
+          input: cleanText,
+          voice: voiceCast.groq,
+          response_format: 'wav'
+        })
+      }, 20000, 1);
+      if (res.ok) {
+        const buf = Buffer.from(await res.arrayBuffer());
+        const out = { buffer: buf, contentType: 'audio/wav', provider: 'groq_tts', voice: voiceCast.groq, cached: false };
+        setTtsCache(cacheKey, out);
+        return out;
+      }
+      const errTxt = await res.text().catch(() => '');
+      if (useCooldown) markCooldown('tts:groq', res.status, errTxt);
+      errors.push(`groq_tts: HTTP ${res.status}`);
+    } catch (err) {
+      if (useCooldown) markCooldown('tts:groq', 503, err.message);
+      errors.push(`groq_tts: ${err.message}`);
+    }
+  }
+
+  // 3. Tier 2 Studio Neural Fallback: Gemini Native Neural TTS (auto-rotates healthy models)
   const geminiKey = cfg.apiKey && providerPref === 'gemini' ? cfg.apiKey : env.GEMINI_API_KEY;
   if (geminiKey && (providerPref === 'auto' || providerPref === 'gemini')) {
-    const models = [...new Set([cfg.model && providerPref === 'gemini' ? cfg.model : null, ...GEMINI_TTS_MODELS].filter(Boolean))];
+    const rawModels = [...new Set([cfg.model && providerPref === 'gemini' ? cfg.model : null, ...GEMINI_TTS_MODELS].filter(Boolean))];
+    const models = prioritizeHealthy(rawModels, m => `tts:gemini:${m}`, useCooldown && providerPref === 'auto');
     for (const model of models) {
       try {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
@@ -834,43 +961,19 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
             return out;
           }
         } else {
+          if (useCooldown) markCooldown(`tts:gemini:${model}`, res.status, `HTTP ${res.status}`);
           errors.push(`gemini_tts(${model}): HTTP ${res.status}`);
         }
       } catch (err) {
+        if (useCooldown) markCooldown(`tts:gemini:${model}`, 503, err.message);
         errors.push(`gemini_tts(${model}): ${err.message}`);
       }
     }
   }
 
-  // 3. Groq Orpheus Neural TTS (GROQ_API_KEY)
-  const groqKey = cfg.apiKey && providerPref === 'groq' ? cfg.apiKey : env.GROQ_API_KEY;
-  if (groqKey && (providerPref === 'auto' || providerPref === 'groq')) {
-    try {
-      const res = await fetchWithRetry('https://api.groq.com/openai/v1/audio/speech', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${groqKey}` },
-        body: JSON.stringify({
-          model: 'canopylabs/orpheus-v1-english',
-          input: cleanText,
-          voice: voiceCast.groq,
-          response_format: 'wav'
-        })
-      }, 20000, 1);
-      if (res.ok) {
-        const buf = Buffer.from(await res.arrayBuffer());
-        const out = { buffer: buf, contentType: 'audio/wav', provider: 'groq_tts', voice: voiceCast.groq, cached: false };
-        setTtsCache(cacheKey, out);
-        return out;
-      }
-      errors.push(`groq_tts: HTTP ${res.status}`);
-    } catch (err) {
-      errors.push(`groq_tts: ${err.message}`);
-    }
-  }
-
-  // 4. ElevenLabs Cloud Neural TTS (only when selected or when explicit EL key is primary fallback)
+  // 4. Tier 3 High-Realism Quota Overflow: ElevenLabs Cloud Neural TTS
   const elKey = cfg.apiKey && providerPref === 'elevenlabs' ? cfg.apiKey : env.ELEVENLABS_API_KEY;
-  if (elKey && (providerPref === 'elevenlabs' || (providerPref === 'auto' && errors.length))) {
+  if (elKey && (providerPref === 'elevenlabs' || (providerPref === 'auto' && (!useCooldown || !isCoolingDown('tts:elevenlabs'))))) {
     try {
       const res = await fetchWithRetry(`https://api.elevenlabs.io/v1/text-to-speech/${voiceCast.elevenlabs}`, {
         method: 'POST',
@@ -887,8 +990,10 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
         setTtsCache(cacheKey, out);
         return out;
       }
+      if (useCooldown) markCooldown('tts:elevenlabs', res.status, `HTTP ${res.status}`);
       errors.push(`elevenlabs: HTTP ${res.status}`);
     } catch (err) {
+      if (useCooldown) markCooldown('tts:elevenlabs', 503, err.message);
       errors.push(`elevenlabs: ${err.message}`);
     }
   }
@@ -913,10 +1018,10 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && reqPath === '/api/tts-status') {
     const activeProvider = LOCAL_ENV.TTS_BASE_URL
       ? 'openai_compat'
-      : LOCAL_ENV.GEMINI_API_KEY
-        ? 'gemini_tts'
-        : LOCAL_ENV.GROQ_API_KEY
-          ? 'groq_tts'
+      : (LOCAL_ENV.GROQ_API_KEY && !isCoolingDown('tts:groq'))
+        ? 'groq_tts'
+        : LOCAL_ENV.GEMINI_API_KEY
+          ? 'gemini_tts'
           : LOCAL_ENV.ELEVENLABS_API_KEY
             ? 'elevenlabs'
             : 'browser';
@@ -925,9 +1030,10 @@ const server = http.createServer(async (req, res) => {
       ready: true,
       activeProvider,
       cacheSize: TTS_LRU_CACHE.size,
+      cooldowns: getCooldownSnapshot().filter(c => c.key.startsWith('tts:')),
       providers: {
-        gemini: Boolean(LOCAL_ENV.GEMINI_API_KEY),
         groq: Boolean(LOCAL_ENV.GROQ_API_KEY),
+        gemini: Boolean(LOCAL_ENV.GEMINI_API_KEY),
         elevenlabs: Boolean(LOCAL_ENV.ELEVENLABS_API_KEY),
         custom: Boolean(LOCAL_ENV.TTS_BASE_URL)
       }
@@ -1011,6 +1117,7 @@ const server = http.createServer(async (req, res) => {
       groqModels: GROQ_OPEN_MODELS,
       mistralModels: MISTRAL_MODELS,
       localEngines,
+      cooldowns: getCooldownSnapshot().filter(c => c.key.startsWith('llm:')),
       providers: {
         openrouter: Boolean(LOCAL_ENV.OPENROUTER_API_KEY),
         groq: Boolean(LOCAL_ENV.GROQ_API_KEY),
