@@ -234,8 +234,18 @@ export class RoleplayEngine {
       playerPrompt: cleanText,
       rpMode,
       variationSeed,
-      attachedEvidence
+      attachedEvidence,
+      allowOfflineFallback: Boolean(options.allowOfflineFallback)
     });
+
+    if (aiOut?.error) {
+      return {
+        error: true,
+        errorCode: aiOut.errorCode || 503,
+        errorMessage: aiOut.errorMessage || 'Upstream AI provider unavailable.',
+        mode: 'LIVE_ERROR'
+      };
+    }
 
     const deltas = aiOut.relationship_deltas || {};
     const clampDelta = (v) => Math.max(-12, Math.min(12, Math.round(Number(v) || 0)));

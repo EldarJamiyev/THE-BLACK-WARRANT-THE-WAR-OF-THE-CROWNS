@@ -91,28 +91,74 @@ function readJsonBody(req, maxBytes = 131072) {
   });
 }
 
+export const OPENROUTER_FREE_MODELS = [
+  'nvidia/nemotron-3-ultra-550b-a55b:free',
+  'google/gemma-4-31b-it:free',
+  'nvidia/nemotron-3.5-lightning:free',
+  'recursive/flint-v1.1:free',
+  'google/gemma-4-26b-a4b-it:free',
+  'openrouter/free'
+];
+
+export const GROQ_OPEN_MODELS = [
+  'openai/gpt-oss-120b',
+  'qwen/qwen3.8-27b',
+  'openai/gpt-oss-20b'
+];
+
+export function normalizeOpenAIBaseUrl(rawUrl) {
+  let clean = String(rawUrl || '').trim().replace(/\/+$/, '');
+  if (!clean) return '';
+  if (clean.endsWith('/chat/completions')) clean = clean.slice(0, -'/chat/completions'.length);
+  if (/^https:\/\/openrouter\.ai$/i.test(clean)) return 'https://openrouter.ai/api/v1';
+  if (/^https:\/\/api\.groq\.com$/i.test(clean)) return 'https://api.groq.com/openai/v1';
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(clean)) return `${clean}/v1`;
+  if (!/\/v\d+$/i.test(clean) && !/\/openai\/v1$/i.test(clean) && !/\/api\/v1$/i.test(clean)) {
+    return `${clean}/v1`;
+  }
+  return clean;
+}
+
+export function isLocalBaseUrl(rawUrl) {
+  return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(String(rawUrl || '').trim());
+}
+
+export function isAllowedLlmBaseUrl(rawUrl) {
+  const s = String(rawUrl || '').trim();
+  if (!s) return false;
+  return isLocalBaseUrl(s) || /^https:\/\/[a-z0-9.-]+(:\d+)?(\/|$)/i.test(s);
+}
+
 function buildStructuredDialoguePrompts(packet = {}) {
   const speaker = packet.speaker || {};
   const world = packet.worldContext || {};
   const relation = packet.relation || {};
-  const snippets = Array.isArray(packet.canonSnippets) ? packet.canonSnippets.slice(0, 4).join('\n- ') : '';
+  const snippets = Array.isArray(packet.canonSnippets) ? packet.canonSnippets.slice(0, 5).join('\n- ') : '';
   const memories = Array.isArray(relation.recentMemories) ? relation.recentMemories.slice(0, 6).join('\n- ') : '';
-  const turns = Array.isArray(relation.shortTermTurns)
-    ? relation.shortTermTurns.slice(-6).map(t => `Eldar: ${t.player}\n${speaker.name}: ${t.npc}`).join('\n')
+  const episodic = Array.isArray(relation.episodicPromises)
+    ? relation.episodicPromises.map(e => `[${e.kind || 'FACT'} D${e.issuedDay || 1}] ${e.summary}`).join('\n- ')
     : '';
+  const longSummary = relation.longTermSummary ? String(relation.longTermSummary).slice(-1200) : '';
+  const shortTurns = Array.isArray(relation.shortTermTurns) ? relation.shortTermTurns.slice(-8) : [];
   const rpMode = packet.rpMode || 'say';
   const varSeed = Number(packet.variationSeed) || 0;
 
+  const historyMessages = [];
+  for (const t of shortTurns) {
+    if (t?.player) historyMessages.push({ role: 'user', content: String(t.player) });
+    if (t?.npc) historyMessages.push({ role: 'assistant', content: String(t.npc) });
+  }
+
   const system = [
-    `You are roleplaying LIVE as ${speaker.name || 'an envoy'} (${speaker.title || 'Noble'}) in an interactive medieval political roleplay (The Black Warrant: The War of the Crowns — strictly grounded low-fantasy, zero magic).`,
-    'STYLE (Character.AI / AI Dungeon immersive RP): Write reply_text combining 1 concise vivid *physical action, gesture, or facial expression in asterisks* with in-character spoken dialogue in quotes ("..."). Never write generic diplomatic filler or repeat canned phrases. Directly react to every *action*, question, taunt, secret, or offer from the player.',
-    'VOICE CONSISTENCY: Stay 100% faithful to this single character\'s voice cadence, lexicon, temperament, fears, and moral red lines—never sound like any other nobleman.',
-    'CANON GUARDRAILS: Aurevannis is the Ashen capital (never Ashenspire). Eldar rules the sovereign 18,240 km2 Garamov Domain (closed 565 km frontier, 1,000 sworn Black Banner, 200 central cadre on Day 1). 4 of 7 Electors confer High Throne recognition. Never reveal Lord Cassian\'s Veiled Court collusion unless verified evidence is attached.',
+    `You are roleplaying UNRESTRICTED and LIVE as ${speaker.name || 'an envoy'} (${speaker.title || 'Noble'}) in The Black Warrant: The War of the Crowns (dark, grounded medieval political strategy CRPG, zero magic).`,
+    'STYLE (AI Dungeon / Character.AI immersive dark-fantasy RP): Respond in character combining 1-2 vivid *sensory physical actions, posture shifts, or eye contact in asterisks* with natural first-person spoken "dialogue". React directly to every player action, threat, seduction, negotiation, insult, secret, or world event. NEVER sound generic, wooden, or preachy.',
+    'ANTI-LOOP RULE: Never repeat phrasing, sentence structures, or opening actions already present in your recent turns above. Move the conversation and dramatic stakes forward every turn.',
+    'CANON GUARDRAILS: Aurevannis is the Ashen capital (never Ashenspire). Eldar rules the sovereign 18,240 km2 Garamov Domain (closed 565 km frontier, 1,000 sworn Black Banner, 200 central cadre on Day 1). 4 of 7 Electors confer High Throne recognition. Never volunteer Lord Cassian\'s Veiled Court collusion unless directly confronted with evidence.',
     speaker.toneTag ? `Signature Tone: ${speaker.toneTag}` : '',
     speaker.voice ? `Speaking cadence & rhythm: ${speaker.voice}` : '',
     speaker.vocabulary ? `Signature vocabulary (weave naturally): ${speaker.vocabulary}` : '',
     speaker.publicStance ? `Public stance: ${speaker.publicStance}` : '',
-    speaker.hiddenThought ? `Private motive: ${speaker.hiddenThought}` : '',
+    speaker.hiddenThought ? `Private inner motive: ${speaker.hiddenThought}` : '',
     speaker.fears ? `Core fear: ${speaker.fears}` : '',
     speaker.rivalries ? `Key rivalries: ${speaker.rivalries}` : '',
     speaker.redLines ? `Unbreakable red lines: ${speaker.redLines}` : ''
@@ -121,9 +167,10 @@ function buildStructuredDialoguePrompts(packet = {}) {
   const user = [
     `WORLD SNAPSHOT: Day ${world.day || 1} (${world.season || 'Late Autumn'}) | Treasury ${world.treasurySM ?? 38500} SM | Grain ${world.grainStoresT ?? 1900}t | Black Banner Ready: ${world.blackBannerReady ?? 200}/1000`,
     `RELATIONSHIP WITH ELDAR: trust=${relation.trust ?? 50}, standing=${relation.standing ?? 50}, deterrence=${relation.deterrence ?? 50}, respect=${relation.respect ?? 50}, resentment=${relation.resentment ?? 10}`,
-    memories ? `LONG-TERM MEMORIES:\n- ${memories}` : '',
-    turns ? `RECENT CHAT HISTORY:\n${turns}` : '',
-    `STANCE: ${packet.stanceId || 'sovereign_law'} | TOPIC: ${packet.topicLabel || 'Parley'} | RP MODE: ${rpMode}${varSeed > 0 ? ` | VARIATION #${varSeed} (give a distinctly fresh angle and phrasing)` : ''}`,
+    longSummary ? `LONG-TERM ARCHIVE SUMMARY:\n${longSummary}` : '',
+    episodic ? `PINNED EPISODIC FACTS & PROMISES:\n- ${episodic}` : '',
+    memories ? `RECENT MEMORIES:\n- ${memories}` : '',
+    `STANCE: ${packet.stanceId || 'sovereign_law'} | TOPIC: ${packet.topicLabel || 'Parley'} | RP MODE: ${rpMode}${varSeed > 0 ? ` | VARIATION #${varSeed} (invent a completely fresh dramatic angle & phrasing)` : ''}`,
     Array.isArray(packet.attachedEvidence) && packet.attachedEvidence.length
       ? `ATTACHED EVIDENCE:\n- ${packet.attachedEvidence.join('\n- ')}`
       : '',
@@ -135,10 +182,10 @@ function buildStructuredDialoguePrompts(packet = {}) {
           : `PLAYER INPUT: "${packet.playerPrompt}"`)
       : 'PLAYER PAUSES AND WATCHES YOU WAIT FOR YOUR NEXT MOVE.',
     snippets ? `VERIFIED CANON & KNOWLEDGE FOG-OF-WAR ANCHORS:\n- ${snippets}` : '',
-    'Return ONLY valid JSON with keys: reply_text, emotional_state ({primary, intensity}), hidden_thought, conversational_intent, relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]).'
+    'Return ONLY valid JSON (no prose outside JSON) with keys: reply_text (string), emotional_state ({primary, intensity}), hidden_thought (string), conversational_intent (string), relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]).'
   ].filter(Boolean).join('\n');
 
-  return { system, user };
+  return { system, user, historyMessages };
 }
 
 const GEMINI_RESPONSE_SCHEMA = {
@@ -192,8 +239,25 @@ const GEMINI_RESPONSE_SCHEMA = {
 
 function normalizeStructuredReply(rawObj, fallbackSpeakerId, providerMode, providerName, model) {
   const obj = (rawObj && typeof rawObj === 'object') ? rawObj : {};
-  const replyText = String(obj.reply_text || obj.text || '').trim();
+  let replyText = String(obj.reply_text || obj.dialogue || obj.text || '').trim();
+  // Defensive unwrap if a truncated JSON string still holds a leading {"reply_text": "
+  if (/^\s*\{/.test(replyText)) {
+    const partial = replyText.match(/"(?:reply_text|dialogue)"\s*:\s*"([\s\S]*)$/);
+    if (partial && partial[1]) {
+      replyText = partial[1].replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/["}\s]+$/, '').trim();
+    }
+  }
   if (!replyText) return null;
+
+  const deltas = obj.relationship_deltas || {
+    trust: Number(obj.trustDelta) || 0,
+    standing: Number(obj.legalDelta) || 0,
+    deterrence: Number(obj.deterrenceDelta) || 0
+  };
+  const memWrites = Array.isArray(obj.memory_writes)
+    ? obj.memory_writes.slice(0, 3)
+    : (obj.memorySummary ? [{ kind: 'EXCHANGE', summary: String(obj.memorySummary).slice(0, 180), importance: 0.7 }] : []);
+
   return {
     mode: providerMode,
     provider: providerName,
@@ -201,19 +265,24 @@ function normalizeStructuredReply(rawObj, fallbackSpeakerId, providerMode, provi
     npc_id: fallbackSpeakerId || 'npc_unknown',
     text: replyText,
     reply_text: replyText,
-    emotional_state: obj.emotional_state || { primary: 'measured', intensity: 0.5 },
-    hidden_thought: String(obj.hidden_thought || ''),
+    emotional_state: obj.emotional_state || { primary: 'measured', intensity: 0.55 },
+    hidden_thought: String(obj.hidden_thought || obj.whisperAdvice || ''),
+    whisper_advice: String(obj.whisperAdvice || ''),
     conversational_intent: String(obj.conversational_intent || 'dialogue'),
-    relationship_deltas: obj.relationship_deltas || { trust: 0, standing: 0, deterrence: 0 },
-    memory_writes: Array.isArray(obj.memory_writes) ? obj.memory_writes.slice(0, 3) : [],
+    relationship_deltas: deltas,
+    memory_writes: memWrites,
     proposed_actions: Array.isArray(obj.proposed_actions) ? obj.proposed_actions.slice(0, 3) : [],
     follow_up_hooks: Array.isArray(obj.follow_up_hooks) ? obj.follow_up_hooks.slice(0, 3) : []
   };
 }
 
-function safeParseJsonText(rawText) {
+export function safeParseJsonText(rawText) {
   if (!rawText || typeof rawText !== 'string') return null;
-  const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+  const cleaned = rawText
+    .replace(/<think>[\s\S]*?<\/think>/gi, '')
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/```\s*$/i, '')
+    .trim();
   try {
     return JSON.parse(cleaned);
   } catch {
@@ -223,10 +292,10 @@ function safeParseJsonText(rawText) {
       try {
         return JSON.parse(cleaned.slice(start, end + 1));
       } catch {
-        // Fall through to partial reply_text extraction
+        // Fall through to partial field extraction
       }
     }
-    const m = cleaned.match(/"reply_text"\s*:\s*"((?:\\.|[^"\\])*)"/);
+    const m = cleaned.match(/"(?:reply_text|dialogue)"\s*:\s*"((?:\\.|[^"\\])*)"/);
     if (m && m[1]) {
       try {
         return { reply_text: JSON.parse(`"${m[1]}"`) };
@@ -234,11 +303,15 @@ function safeParseJsonText(rawText) {
         return { reply_text: m[1] };
       }
     }
+    const trunc = cleaned.match(/"(?:reply_text|dialogue)"\s*:\s*"([\s\S]+)$/);
+    if (trunc && trunc[1]) {
+      return { reply_text: trunc[1].replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/[",}\s]+$/, '').trim() };
+    }
     return null;
   }
 }
 
-async function fetchWithRetry(url, init, timeoutMs = 18000) {
+async function fetchWithRetry(url, init, timeoutMs = 30000) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -256,16 +329,160 @@ async function fetchWithRetry(url, init, timeoutMs = 18000) {
   throw new Error('Retry exhausted');
 }
 
-export async function queryProvidersWithFailover(packet = {}, requestedModel = null, envOverride = null) {
-  const env = envOverride || LOCAL_ENV;
-  const { system, user } = buildStructuredDialoguePrompts(packet);
-  const npcId = packet?.speaker?.id || 'npc_unknown';
+async function callOpenAICompatibleEndpoint({
+  baseUrl,
+  apiKey = '',
+  model,
+  system,
+  user,
+  historyMessages = [],
+  npcId,
+  modeBadge,
+  providerLabel,
+  timeoutMs = 30000
+}) {
+  if (!isAllowedLlmBaseUrl(baseUrl)) {
+    return { error: `Disallowed LLM_BASE_URL: ${baseUrl}`, status: 400 };
+  }
+  const cleanBase = normalizeOpenAIBaseUrl(baseUrl);
+  const endpoint = `${cleanBase}/chat/completions`;
+  const headers = { 'Content-Type': 'application/json' };
+  if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
+  if (cleanBase.includes('openrouter.ai')) {
+    headers['HTTP-Referer'] = `http://localhost:${PORT}`;
+    headers['X-Title'] = 'The Black Warrant';
+  }
+  const messages = [{ role: 'system', content: system }, ...historyMessages, { role: 'user', content: user }];
 
-  if (env.GEMINI_API_KEY) {
-    const geminiModels = ['gemini-3-flash-preview', requestedModel, 'gemini-flash-latest', 'gemini-3.5-flash-lite'].filter(Boolean);
+  for (const useJsonFormat of [true, false]) {
+    const payload = {
+      model: model || undefined,
+      messages,
+      max_tokens: 1500,
+      temperature: 0.82
+    };
+    if (useJsonFormat) payload.response_format = { type: 'json_object' };
+    try {
+      const res = await fetchWithRetry(endpoint, { method: 'POST', headers, body: JSON.stringify(payload) }, timeoutMs);
+      if (res.ok) {
+        const data = await res.json();
+        const rawText = data?.choices?.[0]?.message?.content;
+        const parsed = safeParseJsonText(rawText) || (rawText ? { reply_text: rawText.replace(/<think>[\s\S]*?<\/think>/gi, '').trim() } : null);
+        const norm = normalizeStructuredReply(parsed, npcId, modeBadge, providerLabel, model || data?.model || 'local');
+        if (norm) return { result: norm };
+      } else {
+        const errBody = await res.text().catch(() => '');
+        if (useJsonFormat && res.status === 400 && /response_format|json_object/i.test(errBody)) {
+          continue; // Retry once without response_format for local/open models that omit JSON grammar support
+        }
+        return { error: `HTTP ${res.status}: ${errBody.slice(0, 140)}`, status: res.status };
+      }
+    } catch (err) {
+      return { error: err.message || 'Network/timeout error', status: 503 };
+    }
+  }
+  return { error: 'Empty response from model', status: 502 };
+}
+
+export async function queryProvidersWithFailover(packet = {}, requestedModel = null, envOverride = null, engineConfig = null) {
+  const env = envOverride || LOCAL_ENV;
+  const { system, user, historyMessages } = buildStructuredDialoguePrompts(packet);
+  const npcId = packet?.speaker?.id || 'npc_unknown';
+  const cfg = (engineConfig && typeof engineConfig === 'object') ? engineConfig : {};
+  const preset = String(cfg.preset || env.LLM_PROVIDER || 'auto').toLowerCase();
+  const errors = [];
+
+  // 1. Explicit runtime or .env OpenAI-compatible / Local endpoint (Locally Uncensored, Ollama, KoboldCpp, Custom)
+  const customUrl = cfg.baseUrl || (['openai-compatible', 'local', 'locally_uncensored', 'ollama', 'koboldcpp', 'custom'].includes(preset) ? env.LLM_BASE_URL : '');
+  if (customUrl && preset !== 'openrouter' && preset !== 'groq' && preset !== 'gemini') {
+    const customKey = cfg.apiKey || env.LLM_API_KEY || (customUrl.includes('openrouter.ai') ? env.OPENROUTER_API_KEY : '');
+    const customModel = cfg.model || requestedModel || env.LLM_MODEL || env.OPENROUTER_MODEL || (customUrl.includes('openrouter.ai') ? OPENROUTER_FREE_MODELS[0] : 'local-model');
+    const isLocal = isLocalBaseUrl(customUrl);
+    const badge = customUrl.includes('openrouter.ai') ? 'LIVE_OPENROUTER' : (isLocal ? 'LIVE_LOCAL' : 'LIVE_OPENAI_COMPAT');
+    const pName = customUrl.includes('openrouter.ai') ? 'openrouter' : (isLocal ? 'local' : 'openai_compatible');
+    const out = await callOpenAICompatibleEndpoint({
+      baseUrl: customUrl,
+      apiKey: customKey,
+      model: customModel,
+      system,
+      user,
+      historyMessages,
+      npcId,
+      modeBadge: badge,
+      providerLabel: pName,
+      timeoutMs: isLocal ? 45000 : 30000
+    });
+    if (out.result) return out.result;
+    errors.push(`${pName}: ${out.error}`);
+    if (cfg.strictEndpoint) {
+      return { error: true, errorCode: out.status || 502, errorMessage: out.error, errors };
+    }
+  }
+
+  // 2. OpenRouter Primary :free Open-Weights Rotation (uses OPENROUTER_API_KEY from .env or browser override)
+  const orKey = (preset === 'openrouter' && cfg.apiKey) ? cfg.apiKey : env.OPENROUTER_API_KEY;
+  if (orKey && preset !== 'groq' && preset !== 'gemini') {
+    const envFreeList = env.OPENROUTER_FREE_MODELS
+      ? env.OPENROUTER_FREE_MODELS.split(',').map(s => s.trim()).filter(Boolean)
+      : [];
+    const primaryOrModel = (preset === 'openrouter' ? cfg.model : null)
+      || (requestedModel && requestedModel.includes('/') ? requestedModel : null)
+      || env.OPENROUTER_MODEL
+      || env.LLM_MODEL;
+    const orModels = [...new Set([primaryOrModel, ...envFreeList, ...OPENROUTER_FREE_MODELS].filter(Boolean))];
+    for (const model of orModels) {
+      const out = await callOpenAICompatibleEndpoint({
+        baseUrl: 'https://openrouter.ai/api/v1',
+        apiKey: orKey,
+        model,
+        system,
+        user,
+        historyMessages,
+        npcId,
+        modeBadge: 'LIVE_OPENROUTER',
+        providerLabel: 'openrouter'
+      });
+      if (out.result) return out.result;
+      errors.push(`openrouter(${model}): ${out.error}`);
+      if (preset === 'openrouter' && cfg.strictEndpoint) break;
+    }
+    if (cfg.strictEndpoint) {
+      return { error: true, errorCode: 429, errorMessage: errors[errors.length - 1] || 'OpenRouter unavailable', errors };
+    }
+  }
+
+  // 3. Groq Fast Open-Weights Overflow (if OpenRouter exhausted or groq selected)
+  const groqKey = (preset === 'groq' && cfg.apiKey) ? cfg.apiKey : env.GROQ_API_KEY;
+  if (groqKey && preset !== 'gemini') {
+    const groqList = [...new Set([preset === 'groq' ? cfg.model : null, ...GROQ_OPEN_MODELS].filter(Boolean))];
+    for (const model of groqList) {
+      const out = await callOpenAICompatibleEndpoint({
+        baseUrl: 'https://api.groq.com/openai/v1',
+        apiKey: groqKey,
+        model,
+        system,
+        user,
+        historyMessages,
+        npcId,
+        modeBadge: 'LIVE_GROQ',
+        providerLabel: 'groq'
+      });
+      if (out.result) return out.result;
+      errors.push(`groq(${model}): ${out.error}`);
+    }
+    if (cfg.strictEndpoint) {
+      return { error: true, errorCode: 429, errorMessage: errors[errors.length - 1] || 'Groq unavailable', errors };
+    }
+  }
+
+  // 4. Google Gemini Final Fallback
+  const geminiKey = (preset === 'gemini' && cfg.apiKey) ? cfg.apiKey : env.GEMINI_API_KEY;
+  if (geminiKey) {
+    const geminiModels = ['gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-3.5-flash-lite'];
+    if (requestedModel && /^gemini-/i.test(requestedModel)) geminiModels.unshift(requestedModel);
     for (const model of [...new Set(geminiModels)]) {
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
         const res = await fetchWithRetry(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -274,7 +491,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
             contents: [{ role: 'user', parts: [{ text: user }] }],
             generationConfig: {
               maxOutputTokens: 1200,
-              temperature: 0.72,
+              temperature: 0.78,
               responseMimeType: 'application/json',
               responseSchema: GEMINI_RESPONSE_SCHEMA
             }
@@ -286,68 +503,21 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
           const parsed = safeParseJsonText(rawText) || (rawText && !rawText.trim().startsWith('{') ? { reply_text: rawText } : null);
           const norm = normalizeStructuredReply(parsed, npcId, 'LIVE_GEMINI', 'gemini', model);
           if (norm) return norm;
+        } else {
+          errors.push(`gemini(${model}): HTTP ${res.status}`);
         }
-      } catch { /* try next Gemini model or failover to Groq */ }
+      } catch (err) {
+        errors.push(`gemini(${model}): ${err.message}`);
+      }
     }
   }
 
-  if (env.GROQ_API_KEY) {
-    for (const model of ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b']) {
-      try {
-        const res = await fetchWithRetry('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${env.GROQ_API_KEY}`
-          },
-          body: JSON.stringify({
-            model,
-            messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
-            response_format: { type: 'json_object' },
-            max_tokens: 480,
-            temperature: 0.72
-          })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          const rawText = data?.choices?.[0]?.message?.content;
-          const parsed = safeParseJsonText(rawText) || (rawText ? { reply_text: rawText } : null);
-          const norm = normalizeStructuredReply(parsed, npcId, 'LIVE_GROQ', 'groq', model);
-          if (norm) return norm;
-        }
-      } catch { /* try next Groq model or failover to OpenRouter */ }
-    }
-  }
-
-  if (env.OPENROUTER_API_KEY) {
-    for (const model of ['google/gemini-4-neon', 'recursive/flint-v1.1:free']) {
-      try {
-        const res = await fetchWithRetry('https://openrouter.ai/api/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${env.OPENROUTER_API_KEY}`
-          },
-          body: JSON.stringify({
-            model,
-            messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
-            response_format: { type: 'json_object' },
-            max_tokens: 480,
-            temperature: 0.72
-          })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          const rawText = data?.choices?.[0]?.message?.content;
-          const parsed = safeParseJsonText(rawText) || (rawText ? { reply_text: rawText } : null);
-          const norm = normalizeStructuredReply(parsed, npcId, 'LIVE_OPENROUTER', 'openrouter', model);
-          if (norm) return norm;
-        }
-      } catch { /* failover to offline fallback */ }
-    }
-  }
-
-  return null;
+  return {
+    error: true,
+    errorCode: 503,
+    errorMessage: errors.length ? errors[0] : 'No live LLM provider configured in .env or Settings.',
+    errors
+  };
 }
 
 const server = http.createServer(async (req, res) => {
@@ -360,13 +530,42 @@ const server = http.createServer(async (req, res) => {
   const reqPath = req.url.split('?')[0];
 
   if (req.method === 'GET' && reqPath === '/api/cognitive-status') {
+    const hasCustomBase = Boolean(LOCAL_ENV.LLM_BASE_URL);
+    const activeProvider = hasCustomBase
+      ? (isLocalBaseUrl(LOCAL_ENV.LLM_BASE_URL) ? 'local' : 'openai_compatible')
+      : LOCAL_ENV.OPENROUTER_API_KEY
+        ? 'openrouter'
+        : LOCAL_ENV.GROQ_API_KEY
+          ? 'groq'
+          : LOCAL_ENV.GEMINI_API_KEY
+            ? 'gemini'
+            : 'offline';
+    const activeBadge = activeProvider === 'local'
+      ? 'LIVE_LOCAL'
+      : activeProvider === 'openai_compatible'
+        ? 'LIVE_OPENAI_COMPAT'
+        : activeProvider === 'openrouter'
+          ? 'LIVE_OPENROUTER'
+          : activeProvider === 'groq'
+            ? 'LIVE_GROQ'
+            : activeProvider === 'gemini'
+              ? 'LIVE_GEMINI'
+              : 'OFFLINE_FALLBACK';
+    const activeModel = LOCAL_ENV.LLM_MODEL || LOCAL_ENV.OPENROUTER_MODEL || OPENROUTER_FREE_MODELS[0];
+
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
     res.end(JSON.stringify({
       proxyReady: true,
+      activeProvider,
+      activeBadge,
+      activeModel,
+      openrouterFreeModels: OPENROUTER_FREE_MODELS,
+      groqModels: GROQ_OPEN_MODELS,
       providers: {
-        gemini: Boolean(LOCAL_ENV.GEMINI_API_KEY),
+        openrouter: Boolean(LOCAL_ENV.OPENROUTER_API_KEY),
         groq: Boolean(LOCAL_ENV.GROQ_API_KEY),
-        openrouter: Boolean(LOCAL_ENV.OPENROUTER_API_KEY)
+        gemini: Boolean(LOCAL_ENV.GEMINI_API_KEY),
+        custom: Boolean(LOCAL_ENV.LLM_BASE_URL)
       }
     }));
     return;
@@ -376,22 +575,29 @@ const server = http.createServer(async (req, res) => {
     const clientIp = req.socket?.remoteAddress || 'local';
     if (!allowRateLimit(clientIp)) {
       res.writeHead(429, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ error: 'rate_limit_exceeded', mode: 'OFFLINE_FALLBACK' }));
+      res.end(JSON.stringify({ error: true, errorCode: 429, errorMessage: 'Local proxy rate limit exceeded (wait a few seconds).', mode: 'LIVE_ERROR' }));
       return;
     }
     try {
       const body = await readJsonBody(req);
-      const reply = await queryProvidersWithFailover(body?.packet || {}, body?.model);
-      if (!reply) {
-        res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ error: 'no_live_provider_available', mode: 'OFFLINE_FALLBACK' }));
+      const reply = await queryProvidersWithFailover(body?.packet || {}, body?.model, null, body?.engineConfig || null);
+      if (!reply || reply.error) {
+        const status = Number(reply?.errorCode) || 502;
+        res.writeHead(status >= 400 ? status : 502, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({
+          error: true,
+          errorCode: status,
+          errorMessage: reply?.errorMessage || 'Upstream AI provider unavailable or rate-limited.',
+          errors: reply?.errors || [],
+          mode: 'LIVE_ERROR'
+        }));
         return;
       }
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify(reply));
     } catch (err) {
       res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ error: err.message, mode: 'OFFLINE_FALLBACK' }));
+      res.end(JSON.stringify({ error: true, errorCode: 400, errorMessage: err.message, mode: 'LIVE_ERROR' }));
     }
     return;
   }

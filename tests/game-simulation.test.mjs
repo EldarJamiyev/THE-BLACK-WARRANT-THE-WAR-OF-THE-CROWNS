@@ -77,6 +77,16 @@ import {
   filterKnownEventsForNPC
 } from '../game/gemini-bridge.js';
 import { ALL_COGNITIVE_NPCS, VOICE_PROFILES, getFullCharacterProfile } from '../game/npc-dossiers.js';
+import {
+  normalizeOpenAIBaseUrl,
+  safeParseJsonText,
+  queryProvidersWithFailover,
+  OPENROUTER_FREE_MODELS
+} from '../server.mjs';
+import {
+  AI_ENGINE_PRESETS,
+  OPENROUTER_FREE_MODEL_CHOICES
+} from '../game/gemini-bridge.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { validateAndExecuteAIActions } from '../game/ai-action-validator.js';
 import { computeResponsiveZoomLimits } from '../game/map-renderer.js';
@@ -799,4 +809,69 @@ test('25. Unique Per-Character Voices/Openers Across All 69 NPCs & Character.AI 
   assert.ok(Array.isArray(actReply.followUpHooks) && actReply.followUpHooks.length >= 2);
   assert.notEqual(actReply.reply, storyReply.reply);
   assert.ok(altReply.reply.length > 25);
+  assert.ok(!actReply.reply.includes('[Archive cross-check:'), 'Dialogue prose never injects raw debug citation suffixes');
+});
+
+test('26. OpenAI-Compatible Universal Adapter, OpenRouter Priority, Unlimited Archive Memory & Error Handling', async () => {
+  assert.equal(normalizeOpenAIBaseUrl('https://openrouter.ai'), 'https://openrouter.ai/api/v1');
+  assert.equal(normalizeOpenAIBaseUrl('http://localhost:8129/v1'), 'http://localhost:8129/v1');
+  assert.equal(normalizeOpenAIBaseUrl('http://localhost:11434'), 'http://localhost:11434/v1');
+  assert.ok(OPENROUTER_FREE_MODELS.length >= 4 && OPENROUTER_FREE_MODEL_CHOICES.length >= 4);
+  assert.equal(AI_ENGINE_PRESETS.locally_uncensored.baseUrl, 'http://localhost:8129/v1');
+  assert.equal(AI_ENGINE_PRESETS.ollama.baseUrl, 'http://localhost:11434/v1');
+
+  // Verify JSON stripping for <think> blocks and markdown code fences + simplified OpenAI keys
+  const fenced = safeParseJsonText('<think>internal monologue</think>\n```json\n{"dialogue":"Steel stays dry.","trustDelta":4,"legalDelta":2,"whisperAdvice":"Hold the toll bar."}\n```');
+  assert.equal(fenced.dialogue, 'Steel stays dry.');
+  assert.equal(fenced.trustDelta, 4);
+
+  // Mock fetch to verify OPENROUTER_API_KEY takes priority over Gemini and auto-rotates on 429
+  const origFetch = globalThis.fetch;
+  const calledUrls = [];
+  const calledModels = [];
+  try {
+    let callIdx = 0;
+    globalThis.fetch = async (url, init) => {
+      calledUrls.push(String(url));
+      const body = JSON.parse(init?.body || '{}');
+      calledModels.push(body.model);
+      callIdx++;
+      if (callIdx === 1) {
+        return new Response(JSON.stringify({ error: { message: 'rate limited' } }), { status: 429 });
+      }
+      return new Response(JSON.stringify({
+        choices: [{
+          message: {
+            content: '```json\n{"reply_text":"*nods slowly* \\"Count your barley carts before speaking of Valedorn.\\"","trustDelta":3,"legalDelta":5,"memorySummary":"Pledged winter grain escort"}\n```'
+          }
+        }]
+      }), { status: 200 });
+    };
+
+    const res = await queryProvidersWithFailover(
+      { speaker: { id: 'elsbeth_goldmere', name: 'Countess Elsbeth', title: 'Elector of Goldmere' }, playerPrompt: 'Keep wagons moving.' },
+      null,
+      { OPENROUTER_API_KEY: 'mock-openrouter-key', OPENROUTER_MODEL: OPENROUTER_FREE_MODELS[0], GEMINI_API_KEY: 'mock-gemini-key-unused' }
+    );
+    assert.equal(res.mode, 'LIVE_OPENROUTER');
+    assert.equal(res.provider, 'openrouter');
+    assert.equal(res.relationship_deltas.standing, 5);
+    assert.ok(calledUrls.every(u => u.includes('openrouter.ai/api/v1/chat/completions')), 'Must prioritize OpenRouter ahead of Gemini');
+    assert.ok(calledModels.length >= 2, '429 triggers automatic rotation to next :free model');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+
+  // Unlimited archiveLog memory recall across > 25 turns
+  const sim = new GameSimulation();
+  const rp = new RoleplayEngine(sim);
+  rp.brain.recordExchange('aliya_jamiyeva', { playerText: 'Store amethyst ring at Ironvein vault for winter bailout', npcReply: 'Locked beneath deep vault stone.', day: 1 });
+  for (let d = 2; d <= 25; d++) {
+    rp.brain.recordExchange('aliya_jamiyeva', { playerText: `Routine turn ${d}`, npcReply: `Routine reply ${d}`, day: d });
+  }
+  const rec = rp.brain.getRecord('aliya_jamiyeva');
+  assert.equal(rec.shortTerm.length, 8, 'shortTerm window remains clean at 8');
+  assert.equal(rec.archiveLog.length, 25, 'archiveLog stores unlimited turns without truncation');
+  const recalled = rp.brain.getRelevantMemories('aliya_jamiyeva', 'Where is the amethyst ring vault?');
+  assert.ok(recalled.some(line => line.includes('amethyst ring')), 'Relevant past memory from Day 1 recalled after 25 turns');
 });

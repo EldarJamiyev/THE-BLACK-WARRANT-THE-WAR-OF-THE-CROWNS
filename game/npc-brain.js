@@ -46,6 +46,7 @@ export class CognitiveNPCBrain {
           ],
           shortTerm: [],
           episodic: [],
+          archiveLog: [],
           longTermSummary: '',
           turnCount: 0,
           innerThoughtRevealed: false,
@@ -55,6 +56,7 @@ export class CognitiveNPCBrain {
         const rec = this.state.npcMemories[c.id];
         if (!Array.isArray(rec.shortTerm)) rec.shortTerm = [];
         if (!Array.isArray(rec.episodic)) rec.episodic = [];
+        if (!Array.isArray(rec.archiveLog)) rec.archiveLog = [];
         if (typeof rec.longTermSummary !== 'string') rec.longTermSummary = '';
         if (typeof rec.turnCount !== 'number') rec.turnCount = 0;
         if (rec.respect == null) rec.respect = rec.standing ?? 50;
@@ -108,46 +110,74 @@ export class CognitiveNPCBrain {
   recordExchange(charId, { playerText = '', npcReply = '', day = 1, episodicWrites = [] } = {}) {
     const rec = this.getRecord(charId);
     rec.turnCount = (rec.turnCount || 0) + 1;
+    if (!Array.isArray(rec.archiveLog)) rec.archiveLog = [];
 
     if (playerText) {
-      rec.shortTerm.push({ day, speaker: 'Eldar', text: String(playerText).slice(0, 220) });
+      rec.shortTerm.push({ day, speaker: 'Eldar', text: String(playerText).slice(0, 260) });
     }
     if (npcReply) {
-      rec.shortTerm.push({ day, speaker: charId, text: String(npcReply).slice(0, 260) });
+      rec.shortTerm.push({ day, speaker: charId, text: String(npcReply).slice(0, 320) });
+    }
+    if (playerText || npcReply) {
+      rec.archiveLog.push({
+        turn: rec.turnCount,
+        day,
+        player: String(playerText || '').slice(0, 320),
+        npc: String(npcReply || '').slice(0, 380)
+      });
     }
 
-    // Compress older entries into Long-Term Rolling Summary every 12 turns or when buffer exceeds 8
+    // Compress older entries into Long-Term Rolling Summary cleanly while keeping unlimited archiveLog intact
     while (rec.shortTerm.length > 8) {
       const evicted = rec.shortTerm.shift();
-      const snippet = `${evicted.speaker === 'Eldar' ? 'Eldar' : 'Reply'} (D${evicted.day}): ${evicted.text.slice(0, 90)}`;
+      const snippet = `${evicted.speaker === 'Eldar' ? 'Eldar' : 'Reply'} (D${evicted.day}): ${evicted.text.slice(0, 100)}`;
       rec.longTermSummary = rec.longTermSummary
-        ? `${rec.longTermSummary} | ${snippet}`.slice(-900)
+        ? `${rec.longTermSummary} | ${snippet}`.slice(-3600)
         : snippet;
     }
     if (rec.turnCount % 12 === 0 && rec.shortTerm.length) {
-      const digest = rec.shortTerm.slice(0, 2).map(x => x.text.slice(0, 60)).join(' / ');
-      rec.longTermSummary = `${rec.longTermSummary} [T${rec.turnCount}: ${digest}]`.trim().slice(-900);
+      const digest = rec.shortTerm.slice(0, 2).map(x => x.text.slice(0, 70)).join(' / ');
+      rec.longTermSummary = `${rec.longTermSummary} [T${rec.turnCount}: ${digest}]`.trim().slice(-3600);
     }
 
     if (Array.isArray(episodicWrites)) {
-      for (const ew of episodicWrites.slice(0, 3)) {
+      for (const ew of episodicWrites.slice(0, 4)) {
         if (!ew?.summary) continue;
         rec.episodic.unshift({
           id: `ep_${rec.turnCount}_${rec.episodic.length}`,
           kind: String(ew.kind || 'NOTE').toUpperCase(),
-          summary: String(ew.summary).slice(0, 180),
+          summary: String(ew.summary).slice(0, 220),
           issuedDay: day,
           deadlineDay: ew.deadline_days ? day + Number(ew.deadline_days) : null,
           resolved: false,
           importance: Number(ew.importance ?? 0.6)
         });
-        rec.memories.unshift(`[${String(ew.kind || 'NOTE').toUpperCase()}] ${String(ew.summary).slice(0, 140)}`);
+        rec.memories.unshift(`[${String(ew.kind || 'NOTE').toUpperCase()}] ${String(ew.summary).slice(0, 160)}`);
       }
-      if (rec.episodic.length > 32) rec.episodic.length = 32;
-      if (rec.memories.length > 24) rec.memories.length = 24;
+      if (rec.episodic.length > 500) rec.episodic.length = 500;
+      if (rec.memories.length > 100) rec.memories.length = 100;
     }
 
     return rec;
+  }
+
+  /**
+   * Retrieve keyword-matched memories across the unlimited historical archiveLog & episodic ledger
+   * so events from hundreds of turns/days ago remain recallable.
+   */
+  getRelevantMemories(charId, queryText = '', limit = 5) {
+    const rec = this.getRecord(charId);
+    const terms = String(queryText || '').toLowerCase().split(/\W+/).filter(w => w.length >= 4);
+    if (!terms.length || !Array.isArray(rec.archiveLog) || !rec.archiveLog.length) {
+      return (rec.memories || []).slice(0, limit);
+    }
+    const scored = rec.archiveLog.map((entry, idx) => {
+      const hay = `${entry.player} ${entry.npc}`.toLowerCase();
+      let score = 0;
+      for (const t of terms) if (hay.includes(t)) score += 2;
+      return { idx, score, line: `Day ${entry.day} (Turn ${entry.turn}): Eldar "${entry.player.slice(0, 80)}" -> ${entry.npc.slice(0, 110)}` };
+    }).filter(x => x.score > 0).sort((a, b) => b.score - a.score || b.idx - a.idx);
+    return scored.slice(0, limit).map(x => x.line);
   }
 
   adjustRelations(

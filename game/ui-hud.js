@@ -31,7 +31,12 @@ import {
   computeActiveSkillModifiers
 } from './skill-matrix.js';
 import { COURTSHIP_CANDIDATES } from './dynasty-romance.js';
-import { getGeminiBridgeStatus } from './gemini-bridge.js';
+import {
+  AI_ENGINE_PRESETS,
+  OPENROUTER_FREE_MODEL_CHOICES,
+  getAIEngineSettings,
+  getGeminiBridgeStatus
+} from './gemini-bridge.js';
 
 function esc(v) {
   return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({
@@ -1147,6 +1152,9 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
   const followUpHooks = bridgeState.followUpHooks || [];
   const isLoading = Boolean(bridgeState.isLoading);
   const rpMode = bridgeState.rpMode || 'say';
+  const lastError = bridgeState.lastError || null;
+  const userCfg = getAIEngineSettings();
+  const activeModel = userCfg.model || getGeminiBridgeStatus().model || OPENROUTER_FREE_MODEL_CHOICES[0];
 
   const lastNpcIdx = (() => {
     for (let i = transcript.length - 1; i >= 0; i--) {
@@ -1198,13 +1206,23 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
       <section class="dialogue-col-center">
         <div class="dialogue-prose-scroll" id="parleyScrollPane">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
               <span style="font-family:var(--font-display);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold)">Sovereign Parley Stage</span>
-              <span class="ai-status-pill ${isLive ? 'live' : 'offline'}" data-testid="ai-mode-badge">${esc(modeBadge.replace('_', ' '))}</span>
+              <span class="ai-status-pill ${isLive ? 'live' : 'offline'}" data-testid="ai-mode-badge">${esc(modeBadge.replace(/_/g, ' '))}</span>
+              <select id="parleyQuickModelSelect" class="rp-model-select" aria-label="Switch AI model">
+                ${OPENROUTER_FREE_MODEL_CHOICES.map(m => `<option value="openrouter::${esc(m)}" ${activeModel === m ? 'selected' : ''}>OR Free: ${esc(m.split('/').pop().replace(':free', ''))}</option>`).join('')}
+                <option value="locally_uncensored::qwen-3.5-9b-abliterated" ${userCfg.preset === 'locally_uncensored' ? 'selected' : ''}>Local Uncensored (8129): Qwen 3.5 9B Abliterated</option>
+                <option value="ollama::qwen2.5-coder:14b" ${userCfg.preset === 'ollama' ? 'selected' : ''}>Ollama (11434)</option>
+                <option value="groq::openai/gpt-oss-120b" ${userCfg.preset === 'groq' ? 'selected' : ''}>Groq: GPT-OSS 120B</option>
+                <option value="offline::offline-deterministic" ${userCfg.preset === 'offline' ? 'selected' : ''}>Offline Built-In Engine</option>
+                ${(!OPENROUTER_FREE_MODEL_CHOICES.includes(activeModel) && !['locally_uncensored', 'ollama', 'groq', 'offline'].includes(userCfg.preset))
+                  ? `<option value="custom::${esc(activeModel)}" selected>${esc(activeModel)}</option>` : ''}
+              </select>
             </div>
-            <div style="display:flex;gap:6px">
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <button type="button" class="cmd-btn" data-action="open-ai-settings">AI Settings</button>
               <button type="button" class="cmd-btn" data-action="open-writ-drafter">Writ Seal</button>
-              <button type="button" id="btnConcludeParley" class="cmd-btn" data-action="close-modal">Conclude Parley [Esc]</button>
+              <button type="button" id="btnConcludeParley" class="cmd-btn" data-action="close-modal">Conclude [Esc]</button>
             </div>
           </div>
           <p class="scene-narration">${formatRoleplayProse(scene)}</p>
@@ -1238,6 +1256,17 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
             `;
           }).join('')}
           ${isLoading ? `<div class="ai-typing-indicator">${esc(character.name)} is composing a reply…</div>` : ''}
+          ${lastError ? `
+            <div class="ai-error-banner" role="alert">
+              <div><strong>Live AI Notice (${esc(lastError.code || 'Notice')}):</strong> ${esc(lastError.message)}</div>
+              <div class="action-row" style="margin-top:6px">
+                <button type="button" class="cmd-btn gold" data-action="retry-parley" data-char="${character.id}">↻ Retry</button>
+                <button type="button" class="cmd-btn" data-action="switch-free-model" data-char="${character.id}">Switch Free Model</button>
+                <button type="button" class="cmd-btn" data-action="offline-turn-fallback" data-char="${character.id}">Offline Turn</button>
+                <button type="button" class="cmd-btn" data-action="open-ai-settings">AI Settings</button>
+              </div>
+            </div>
+          ` : ''}
           ${interjection ? `
             <div class="companion-interjection">
               <strong>${esc(interjection.speaker)} whispers:</strong> ${esc(interjection.note)}
@@ -1413,6 +1442,71 @@ export function renderWritDrafterHTML(sim) {
               <div class="timer-item">${w.granted ? '✓ GRANTED' : '✖ DENIED'} · <strong>${esc(w.recipientName)}</strong> via ${esc(w.crossingId)} (${w.durationDays}d · ${w.tariffPct}% toll · Day ${w.issuedDay})</div>
             `).join('') : '<div style="font-size:12px;color:var(--ink-muted)">No writs issued yet. Closed-Frontier Law blocks all unpermitted outsiders.</div>'}
           </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), userCfg = getAIEngineSettings(), testResult = null) {
+  const activePreset = userCfg.preset || 'auto';
+  const presetList = Object.values(AI_ENGINE_PRESETS);
+
+  return `
+    <div class="settlement-hub" role="dialog" aria-label="AI Engine & Uncensored Model Settings" style="max-width:780px">
+      <div class="settlement-banner" style="height:110px">
+        <img src="./assets/art/locations/blackthorne-keep.jpg" alt="Blackthorne Chancery">
+        <div class="settlement-banner-overlay">
+          <div>
+            <h2>Uncensored AI Engine &amp; Model Settings</h2>
+            <small style="color:#d6ceb8">Active Mode: ${esc(status.label)} · Browser localStorage only (never written to git)</small>
+          </div>
+          <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
+        </div>
+      </div>
+      <div class="settlement-content" style="padding:16px;display:flex;flex-direction:column;gap:12px;max-height:74vh;overflow-y:auto">
+        <div>
+          <span class="title-field-label" style="margin-bottom:6px">1-Click Provider Presets (Free Cloud or Unlimited Local)</span>
+          <div class="action-row" style="margin-top:0">
+            ${presetList.map(p => `
+              <button type="button" class="cmd-btn ${activePreset === p.id ? 'gold' : ''}" data-action="select-ai-preset" data-preset="${p.id}">
+                ${esc(p.label.split('(')[0].trim())}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <form id="aiSettingsForm" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#10141c;padding:12px;border:1px solid var(--border-hairline);border-radius:6px">
+          <input type="hidden" id="aiPresetInput" name="preset" value="${esc(activePreset)}">
+          <label style="font-size:12px;grid-column:span 2">
+            <strong>OpenAI-Compatible Base URL</strong> <small style="color:var(--ink-muted)">(Leave blank for Auto / OpenRouter rotation from .env)</small>
+            <input id="aiBaseUrlInput" name="baseUrl" type="text" value="${esc(userCfg.baseUrl || '')}" placeholder="e.g. http://localhost:8129/v1 or http://localhost:11434/v1" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
+          </label>
+          <label style="font-size:12px">
+            <strong>Model ID</strong>
+            <input id="aiModelInput" name="model" type="text" list="freeModelSuggestions" value="${esc(userCfg.model || 'nvidia/nemotron-3-ultra-550b-a55b:free')}" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
+            <datalist id="freeModelSuggestions">
+              ${OPENROUTER_FREE_MODEL_CHOICES.map(m => `<option value="${esc(m)}">`).join('')}
+              <option value="qwen-3.5-9b-abliterated">
+              <option value="qwen2.5-coder:14b">
+              <option value="openai/gpt-oss-120b">
+            </datalist>
+          </label>
+          <label style="font-size:12px">
+            <strong>Optional Browser API Key</strong> <small style="color:var(--ink-muted)">(blank uses .env key cleanly)</small>
+            <input id="aiApiKeyInput" name="apiKey" type="password" value="${esc(userCfg.apiKey || '')}" placeholder="Optional key (not needed for localhost)" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
+          </label>
+          <label style="font-size:12px;grid-column:span 2;display:flex;align-items:center;gap:8px;cursor:pointer">
+            <input type="checkbox" name="strictEndpoint" ${userCfg.strictEndpoint ? 'checked' : ''}>
+            <span>Lock strictly to this endpoint (disable automatic overflow failover)</span>
+          </label>
+          <div style="grid-column:span 2;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button type="submit" class="cmd-btn gold">Save &amp; Apply Engine</button>
+            <button type="button" class="cmd-btn" data-action="test-ai-connection">Test Live Connection</button>
+            ${testResult ? `<span style="font-size:12px;color:${testResult.ok ? 'var(--emerald)' : '#e28d57'}">${esc(testResult.message)}</span>` : ''}
+          </div>
+        </form>
+        <div style="font-size:12px;color:var(--ink-muted);line-height:1.45">
+          <strong>Local Uncensored Quick Guide:</strong> Click <em>Locally Uncensored</em> (<code>http://localhost:8129/v1</code>, e.g. Qwen 3.5 9B Abliterated) or <em>Ollama</em> (<code>http://localhost:11434/v1</code>) for 100% unlimited, zero-rate-limit, zero-filter turns. Or leave <em>Auto Rotation</em> active to use OpenRouter <code>:free</code> models + Groq open-weights at $0 cost.
         </div>
       </div>
     </div>

@@ -12,14 +12,144 @@ import { storyCardBridge } from './story-card-bridge.js';
 import { MARCH_RATES_KM_DAY } from './logistics.js';
 import { resolveLocationId } from './canon-data.js';
 
+const ENGINE_STORAGE_KEY = 'bw_ai_engine_settings_v1';
+
+export const AI_ENGINE_PRESETS = Object.freeze({
+  auto: {
+    id: 'auto',
+    label: 'Auto Rotation (OpenRouter Free -> Groq -> Gemini)',
+    baseUrl: '',
+    model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+    needsKey: false,
+    badge: 'LIVE_OPENROUTER'
+  },
+  openrouter: {
+    id: 'openrouter',
+    label: 'OpenRouter ($0 Free Open-Weights Rotation)',
+    baseUrl: 'https://openrouter.ai/api/v1',
+    model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+    needsKey: true,
+    badge: 'LIVE_OPENROUTER'
+  },
+  locally_uncensored: {
+    id: 'locally_uncensored',
+    label: 'Locally Uncensored (http://localhost:8129/v1 · Qwen 3.5 9B Abliterated)',
+    baseUrl: 'http://localhost:8129/v1',
+    model: 'qwen-3.5-9b-abliterated',
+    needsKey: false,
+    badge: 'LIVE_LOCAL'
+  },
+  ollama: {
+    id: 'ollama',
+    label: 'Ollama Local (http://localhost:11434/v1)',
+    baseUrl: 'http://localhost:11434/v1',
+    model: 'qwen2.5-coder:14b',
+    needsKey: false,
+    badge: 'LIVE_LOCAL'
+  },
+  koboldcpp: {
+    id: 'koboldcpp',
+    label: 'KoboldCpp Local (http://localhost:5001/v1)',
+    baseUrl: 'http://localhost:5001/v1',
+    model: 'koboldcpp',
+    needsKey: false,
+    badge: 'LIVE_LOCAL'
+  },
+  groq: {
+    id: 'groq',
+    label: 'Groq Fast Open-Weights',
+    baseUrl: 'https://api.groq.com/openai/v1',
+    model: 'openai/gpt-oss-120b',
+    needsKey: true,
+    badge: 'LIVE_GROQ'
+  },
+  gemini: {
+    id: 'gemini',
+    label: 'Google Gemini Fallback',
+    baseUrl: '',
+    model: 'gemini-3-flash-preview',
+    needsKey: true,
+    badge: 'LIVE_GEMINI'
+  },
+  custom: {
+    id: 'custom',
+    label: 'Custom OpenAI-Compatible Endpoint',
+    baseUrl: 'http://localhost:8000/v1',
+    model: 'local-model',
+    needsKey: false,
+    badge: 'LIVE_OPENAI_COMPAT'
+  },
+  offline: {
+    id: 'offline',
+    label: '100% Offline Built-In Engine',
+    baseUrl: '',
+    model: 'offline-deterministic',
+    needsKey: false,
+    badge: 'OFFLINE_FALLBACK'
+  }
+});
+
+export const OPENROUTER_FREE_MODEL_CHOICES = Object.freeze([
+  'nvidia/nemotron-3-ultra-550b-a55b:free',
+  'google/gemma-4-31b-it:free',
+  'nvidia/nemotron-3.5-lightning:free',
+  'recursive/flint-v1.1:free',
+  'google/gemma-4-26b-a4b-it:free',
+  'openrouter/free'
+]);
+
 const bridgeConfig = {
   mode: 'offline_local', // 'offline_local' | 'external_endpoint'
   endpointUrl: null,
-  model: 'gemini-flash-latest',
-  timeoutMs: 18000,
+  model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+  timeoutMs: 42000,
   lastModeBadge: 'OFFLINE_FALLBACK',
-  lastProvider: 'offline'
+  lastProvider: 'offline',
+  serverProviders: null
 };
+
+export function getAIEngineSettings() {
+  const def = {
+    preset: 'auto',
+    baseUrl: '',
+    apiKey: '',
+    model: bridgeConfig.model || OPENROUTER_FREE_MODEL_CHOICES[0],
+    strictEndpoint: false
+  };
+  if (typeof window === 'undefined' || !window.localStorage) return def;
+  try {
+    const raw = window.localStorage.getItem(ENGINE_STORAGE_KEY);
+    if (!raw) return def;
+    const parsed = JSON.parse(raw);
+    return { ...def, ...(parsed && typeof parsed === 'object' ? parsed : {}) };
+  } catch {
+    return def;
+  }
+}
+
+export function saveAIEngineSettings(next = {}) {
+  const merged = { ...getAIEngineSettings(), ...(next || {}) };
+  if (typeof window !== 'undefined' && window.localStorage) {
+    try {
+      window.localStorage.setItem(ENGINE_STORAGE_KEY, JSON.stringify(merged));
+    } catch {}
+  }
+  if (merged.preset === 'offline') {
+    configureGeminiBridge({ mode: 'offline_local', endpointUrl: null });
+    bridgeConfig.lastModeBadge = 'OFFLINE_FALLBACK';
+    bridgeConfig.lastProvider = 'offline';
+  } else {
+    const p = AI_ENGINE_PRESETS[merged.preset] || AI_ENGINE_PRESETS.auto;
+    bridgeConfig.model = merged.model || p.model;
+    bridgeConfig.lastModeBadge = p.badge;
+    if (typeof window !== 'undefined' && (window.location?.hostname === 'localhost' || window.location?.hostname === '127.0.0.1')) {
+      configureGeminiBridge({ endpointUrl: '/api/npc/converse', model: bridgeConfig.model });
+    } else if (merged.baseUrl) {
+      configureGeminiBridge({ endpointUrl: merged.baseUrl, model: bridgeConfig.model });
+    }
+  }
+  return getGeminiBridgeStatus();
+}
 
 export function configureGeminiBridge(opts = {}) {
   if (opts.endpointUrl && typeof opts.endpointUrl === 'string') {
@@ -35,41 +165,62 @@ export function configureGeminiBridge(opts = {}) {
 }
 
 export async function probeLiveCognitiveProxy() {
+  const userCfg = getAIEngineSettings();
+  if (userCfg.preset === 'offline') {
+    configureGeminiBridge({ mode: 'offline_local', endpointUrl: null });
+    bridgeConfig.lastModeBadge = 'OFFLINE_FALLBACK';
+    return getGeminiBridgeStatus();
+  }
   if (typeof window === 'undefined' || typeof fetch !== 'function') return getGeminiBridgeStatus();
   const host = window.location?.hostname || '';
   if (host === 'localhost' || host === '127.0.0.1') {
     try {
-      const res = await fetch('/api/cognitive-status', { signal: AbortSignal.timeout(1800) });
+      const res = await fetch('/api/cognitive-status', { signal: AbortSignal.timeout(2000) });
       if (res.ok) {
         const info = await res.json();
-        const hasAny = info?.providers && (info.providers.gemini || info.providers.groq || info.providers.openrouter);
+        bridgeConfig.serverProviders = info?.providers || null;
+        const p = info?.providers || {};
+        const hasLocalPreset = ['locally_uncensored', 'ollama', 'koboldcpp', 'custom'].includes(userCfg.preset) && userCfg.baseUrl;
+        const hasAny = hasLocalPreset || Boolean(userCfg.apiKey) || (p.openrouter || p.groq || p.gemini || p.custom);
         if (hasAny) {
-          configureGeminiBridge({ endpointUrl: '/api/npc/converse' });
-          bridgeConfig.lastModeBadge = info.providers.gemini ? 'LIVE_GEMINI' : (info.providers.groq ? 'LIVE_GROQ' : 'LIVE_OPENROUTER');
-          bridgeConfig.lastProvider = info.providers.gemini ? 'gemini' : (info.providers.groq ? 'groq' : 'openrouter');
+          const presetInfo = AI_ENGINE_PRESETS[userCfg.preset];
+          const chosenModel = userCfg.model || info.activeModel || OPENROUTER_FREE_MODEL_CHOICES[0];
+          configureGeminiBridge({ endpointUrl: '/api/npc/converse', model: chosenModel });
+          bridgeConfig.lastModeBadge = (userCfg.preset !== 'auto' && presetInfo)
+            ? presetInfo.badge
+            : (info.activeBadge || (p.openrouter ? 'LIVE_OPENROUTER' : p.groq ? 'LIVE_GROQ' : 'LIVE_GEMINI'));
+          bridgeConfig.lastProvider = userCfg.preset !== 'auto' ? userCfg.preset : (info.activeProvider || 'openrouter');
         }
       }
     } catch {
-      // Static server without /api/cognitive-status -> stay cleanly offline
+      // Static server without /api/cognitive-status
     }
+  } else if (userCfg.baseUrl) {
+    const presetInfo = AI_ENGINE_PRESETS[userCfg.preset] || AI_ENGINE_PRESETS.custom;
+    configureGeminiBridge({ endpointUrl: userCfg.baseUrl, model: userCfg.model || presetInfo.model });
+    bridgeConfig.lastModeBadge = presetInfo.badge;
   }
   return getGeminiBridgeStatus();
 }
 
 export function getGeminiBridgeStatus() {
   const runtimeCfg = (typeof window !== 'undefined' && window.__BLACK_WARRANT_GEMINI_CONFIG__) || null;
+  const userCfg = getAIEngineSettings();
   const activeEndpoint = bridgeConfig.endpointUrl || runtimeCfg?.endpointUrl || null;
-  const badge = activeEndpoint ? bridgeConfig.lastModeBadge : 'OFFLINE_FALLBACK';
+  const badge = userCfg.preset === 'offline'
+    ? 'OFFLINE_FALLBACK'
+    : (activeEndpoint ? bridgeConfig.lastModeBadge : 'OFFLINE_FALLBACK');
   return {
-    mode: activeEndpoint ? 'external_endpoint' : 'offline_local',
+    mode: activeEndpoint && userCfg.preset !== 'offline' ? 'external_endpoint' : 'offline_local',
     modeBadge: badge,
-    provider: activeEndpoint ? bridgeConfig.lastProvider : 'offline',
-    onlineConfigured: Boolean(activeEndpoint),
-    model: runtimeCfg?.model || bridgeConfig.model,
+    provider: activeEndpoint && userCfg.preset !== 'offline' ? bridgeConfig.lastProvider : 'offline',
+    preset: userCfg.preset || 'auto',
+    onlineConfigured: Boolean(activeEndpoint && userCfg.preset !== 'offline'),
+    model: userCfg.model || runtimeCfg?.model || bridgeConfig.model,
     offlineGuaranteed: true,
     indexedCards: storyCardBridge.cards.length || storyCardBridge.coreCards.length,
-    label: activeEndpoint
-      ? `[${badge.replace('_', ' ')}] Live Cognitive Proxy (Offline Fallback Ready)`
+    label: (activeEndpoint && userCfg.preset !== 'offline')
+      ? `[${badge.replace(/_/g, ' ')}] ${(userCfg.model || bridgeConfig.model || '').split('/').pop()}`
       : '[OFFLINE FALLBACK] 100% Offline Local Cognitive Engine'
   };
 }
@@ -139,6 +290,20 @@ export function buildCognitivePromptPacket({
   const knownEvents = filterKnownEventsForNPC(character?.locationId, simState, graph);
   const eventLines = knownEvents.slice(0, 4).map(e => `[${e.reliability || 'VERIFIED_DOCUMENT'}] ${e.title}: ${e.summary}`);
 
+  // Pull keyword-matched long-past archive turns for unlimited cross-session memory recall
+  const terms = String(playerPrompt || '').toLowerCase().split(/\W+/).filter(w => w.length >= 4);
+  const archive = Array.isArray(record?.archiveLog) ? record.archiveLog : [];
+  const recalledLines = [];
+  if (terms.length && archive.length > 4) {
+    for (let i = archive.length - 5; i >= 0 && recalledLines.length < 4; i--) {
+      const a = archive[i];
+      const hay = `${a.player} ${a.npc}`.toLowerCase();
+      if (terms.some(t => hay.includes(t))) {
+        recalledLines.push(`Day ${a.day} (Turn ${a.turn}): Eldar said "${a.player.slice(0, 75)}" -> Replied "${a.npc.slice(0, 95)}"`);
+      }
+    }
+  }
+
   return {
     speaker: {
       id: character?.id,
@@ -166,9 +331,9 @@ export function buildCognitivePromptPacket({
       loyalty: record?.loyalty ?? 50,
       affection: record?.affection ?? 45,
       resentment: record?.resentment ?? 10,
-      recentMemories: (record?.memories || []).slice(0, 6),
+      recentMemories: [...recalledLines, ...(record?.memories || []).slice(0, 5)],
       shortTermTurns: (record?.shortTerm || []).slice(-8),
-      episodicPromises: (record?.episodic || []).slice(0, 5),
+      episodicPromises: (record?.episodic || []).slice(0, 10),
       longTermSummary: record?.longTermSummary || ''
     },
     worldContext: {
@@ -309,13 +474,9 @@ export function synthesizeOfflineDialogue(packet) {
     ])}"`;
   }
 
-  const canonAnchor = canonSnippets.length
-    ? ` [Archive cross-check: ${canonSnippets[0].split(':')[0]}]`
-    : '';
-
   const fullText = baselineReply
-    ? `${baselineReply} ${line}${canonAnchor}`
-    : `${line}${canonAnchor}`;
+    ? `${baselineReply} ${line}`
+    : `${line}`;
 
   return {
     source: 'offline_cognitive_engine',
@@ -330,43 +491,70 @@ export function synthesizeOfflineDialogue(packet) {
     memory_writes: rawPrompt && !isContinue ? [{ kind: 'EXCHANGE', summary: `Discussed "${rawPrompt.slice(0, 70)}"`, importance: 0.5 }] : [],
     proposed_actions: [],
     follow_up_hooks: [
-      `Press ${firstName} on ${v0}`,
+      `Ask ${firstName} about ${v0}`,
       hasPersonal ? `*Offer ${firstName} an unspoken pledge*` : `Ask ${firstName} what they fear most about ${season}`,
-      speaker.rivalries ? `Sound out ${firstName}'s feud with ${speaker.rivalries.split(',')[0].trim()}` : `Ask ${firstName}'s price for a signed pact`
+      speaker.rivalries ? `Ask ${firstName} about ${speaker.rivalries.split(',')[0].trim()}` : `Ask ${firstName}'s price for a signed pact`
     ],
     canonCitations: canonSnippets.slice(0, 2)
   };
 }
 
 /**
- * Primary async dialogue bridge: tries configured external endpoint (/api/npc/converse),
- * otherwise falls back transparently to offline synthesis with zero errors.
+ * Primary async dialogue bridge: sends structured request to /api/npc/converse (or direct OpenAI-compatible URL)
+ * when online mode is active; returns clean LIVE_ERROR when upstream fails unless allowOfflineFallback is true,
+ * and falls back seamlessly to deterministic offline synthesis when mode is offline_local.
  */
 export async function generateCognitiveResponse(params) {
   const packet = buildCognitivePromptPacket(params);
   const status = getGeminiBridgeStatus();
+  const userCfg = getAIEngineSettings();
 
   if (status.mode === 'external_endpoint' && typeof fetch === 'function') {
     const runtimeCfg = (typeof window !== 'undefined' && window.__BLACK_WARRANT_GEMINI_CONFIG__) || null;
     const url = bridgeConfig.endpointUrl || runtimeCfg?.endpointUrl;
     if (url) {
+      const isProxyPath = url.startsWith('/api/');
       try {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), bridgeConfig.timeoutMs);
-        const resp = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: status.model, packet }),
-          signal: controller.signal
-        });
+        let resp;
+        if (isProxyPath) {
+          resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ model: status.model, packet, engineConfig: userCfg }),
+            signal: controller.signal
+          });
+        } else {
+          // Direct OpenAI-compatible browser call (when opened statically with a CORS-enabled URL)
+          const clean = url.replace(/\/+$/, '');
+          const chatUrl = clean.endsWith('/chat/completions') ? clean : `${clean}/chat/completions`;
+          const headers = { 'Content-Type': 'application/json' };
+          if (userCfg.apiKey) headers.Authorization = `Bearer ${userCfg.apiKey}`;
+          resp = await fetch(chatUrl, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              model: status.model,
+              messages: [
+                { role: 'system', content: `You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}. Reply in character with *action* and "dialogue". Return JSON with reply_text, emotional_state, hidden_thought.` },
+                { role: 'user', content: packet.playerPrompt || 'Continue.' }
+              ],
+              max_tokens: 680,
+              temperature: 0.8
+            }),
+            signal: controller.signal
+          });
+        }
         clearTimeout(timer);
-        if (resp.ok) {
-          const data = await resp.json();
-          const text = String(data?.reply_text || data?.text || '').trim();
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && !data.error) {
+          const text = String(data?.reply_text || data?.dialogue || data?.text || data?.choices?.[0]?.message?.content || '').trim();
           if (text) {
-            bridgeConfig.lastModeBadge = data.mode || 'LIVE_GEMINI';
-            bridgeConfig.lastProvider = data.provider || 'gemini';
+            bridgeConfig.lastModeBadge = data.mode || bridgeConfig.lastModeBadge || 'LIVE_OPENROUTER';
+            bridgeConfig.lastProvider = data.provider || userCfg.preset || 'openrouter';
             return {
+              ok: true,
               source: 'external_endpoint',
               mode: bridgeConfig.lastModeBadge,
               provider: bridgeConfig.lastProvider,
@@ -375,7 +563,8 @@ export async function generateCognitiveResponse(params) {
               reply: text,
               reply_text: text,
               emotional_state: data.emotional_state || { primary: 'composed', intensity: 0.6 },
-              hidden_thought: data.hidden_thought || '',
+              hidden_thought: data.hidden_thought || data.whisper_advice || '',
+              whisper_advice: data.whisper_advice || '',
               conversational_intent: data.conversational_intent || 'parley',
               relationship_deltas: data.relationship_deltas || { trust: 0, standing: 0, deterrence: 0 },
               memory_writes: Array.isArray(data.memory_writes) ? data.memory_writes : [],
@@ -385,9 +574,14 @@ export async function generateCognitiveResponse(params) {
             };
           }
         }
-      } catch {
-        bridgeConfig.lastModeBadge = 'OFFLINE_FALLBACK';
-        bridgeConfig.lastProvider = 'offline';
+        const errMsg = data?.errorMessage || data?.error?.message || `HTTP ${resp.status}`;
+        if (!params.allowOfflineFallback) {
+          return { ok: false, error: true, mode: 'LIVE_ERROR', errorCode: resp.status, errorMessage: errMsg };
+        }
+      } catch (err) {
+        if (!params.allowOfflineFallback) {
+          return { ok: false, error: true, mode: 'LIVE_ERROR', errorCode: 503, errorMessage: err.message || 'Endpoint unreachable' };
+        }
       }
     }
   }

@@ -216,10 +216,22 @@ async function main() {
     await cdp.eval(`document.getElementById('closeDrawerBtn')?.click()`);
     await new Promise(r => setTimeout(r, 200));
 
-    // Open Prince Edric Aldricson parley, submit *Do* action + free-form RP message, test Continue & Regenerate swipe
+    // Verify AI Engine Settings Modal opens cleanly with OpenRouter Free + Locally Uncensored (8129) + Ollama (11434) presets
+    await cdp.eval(`document.getElementById('btnAISettings')?.click()`);
+    await new Promise(r => setTimeout(r, 250));
+    const settingsOk = await cdp.eval(`(() => {
+      const txt = document.getElementById('modalBackdrop')?.textContent || '';
+      return txt.includes('Locally Uncensored') && txt.includes('Ollama') && txt.includes('OpenRouter');
+    })()`);
+    if (!settingsOk) throw new Error('AI Settings Modal missing expected OpenRouter / Locally Uncensored / Ollama presets.');
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
+
+    // Open Prince Edric Aldricson parley, submit *Do* action + free-form RP message, verify LIVE OPENROUTER / live badge & quick model select
     await cdp.eval(`window.__BLACK_WARRANT_APP__.openParleyStage('edric_aldricson')`);
     await new Promise(r => setTimeout(r, 350));
     const badgeBefore = await cdp.eval(`document.querySelector('[data-testid="ai-mode-badge"]')?.textContent || ''`);
+    const hasQuickModelSelect = await cdp.eval(`Boolean(document.getElementById('parleyQuickModelSelect'))`);
+    if (!hasQuickModelSelect) throw new Error('Parley quick model switcher missing.');
     await cdp.eval(`(() => {
       document.querySelector('[data-action="set-rp-mode"][data-mode="do"]')?.click();
       const input = document.getElementById('parleyFreeTextInput');
@@ -229,14 +241,19 @@ async function main() {
       }
     })()`);
     let chatCheck = { msgs: 0, hasItalicBeat: false, voicePill: '' };
-    for (let t = 0; t < 28; t++) {
+    for (let t = 0; t < 80; t++) {
       await new Promise(r => setTimeout(r, 500));
       chatCheck = await cdp.eval(`(() => ({
         msgs: document.querySelectorAll('.npc-speech-block').length,
         hasItalicBeat: document.querySelectorAll('.rp-action').length > 0,
         voicePill: document.querySelector('.rp-voice-pill')?.textContent || '',
-        isLoading: Boolean(document.querySelector('.ai-typing-indicator'))
+        isLoading: Boolean(document.querySelector('.ai-typing-indicator')),
+        hasErr: Boolean(document.querySelector('.ai-error-banner'))
       }))()`);
+      if (chatCheck.hasErr) {
+        const errTxt = await cdp.eval(`document.querySelector('.ai-error-banner')?.textContent || ''`);
+        throw new Error(`Parley showed AI error banner: ${errTxt}`);
+      }
       if (chatCheck.msgs >= 2 && !chatCheck.isLoading) break;
     }
     if (chatCheck.msgs < 2 || !chatCheck.hasItalicBeat || !chatCheck.voicePill) {

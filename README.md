@@ -330,6 +330,22 @@ These routes are schematic. Their displayed sequence does not establish a survey
 </tr>
 </table>
 
+## Play the 2D Strategy RPG (Quick Start — 0 Build Steps)
+
+### Option A: 1-Click Windows Play (`PLAY_THE_GAME.bat`)
+1. Download or clone this repository (`git clone https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS.git`).
+2. Double-click **`PLAY_THE_GAME.bat`** (auto-creates `.env` if absent, launches `node server.mjs`, and opens `http://localhost:3000/game.html`).
+3. Click **AI** in the top bar (or inside Parley) to choose your AI mode with zero `.env` editing:
+   - **OpenRouter (`:free` Rotation · `$0`)**: Free open-weights RP (`nvidia/nemotron-3-ultra-550b-a55b:free`, `google/gemma-4-31b-it:free`, `recursive/flint-v1.1:free`, `openrouter/free`).
+   - **Locally Uncensored (`http://localhost:8129/v1`)**: 1-click preset for uncensored local GGUF engines (e.g., Qwen 3.5 9B Abliterated) — **100% unlimited, zero cloud filters, zero API keys**.
+   - **Ollama (`http://localhost:11434/v1`)** or **KoboldCpp (`http://localhost:5001/v1`)** or any **Custom OpenAI-Compatible Endpoint**.
+   - **100% Offline Built-In Engine**: Works on GitHub Pages or air-gapped PCs with zero external servers or keys.
+
+### Option B: Manual Terminal Start
+```bash
+npm start   # opens on http://localhost:3000/game.html
+```
+
 ## Run the archive
 
 ### Open locally

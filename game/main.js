@@ -28,9 +28,18 @@ import {
   renderDialogueStageHTML,
   renderWarCouncilHTML,
   renderWritDrafterHTML,
+  renderAISettingsModalHTML,
   renderMapLensesHTML
 } from './ui-hud.js';
-import { probeLiveCognitiveProxy, getGeminiBridgeStatus } from './gemini-bridge.js';
+import {
+  AI_ENGINE_PRESETS,
+  OPENROUTER_FREE_MODEL_CHOICES,
+  getAIEngineSettings,
+  saveAIEngineSettings,
+  probeLiveCognitiveProxy,
+  getGeminiBridgeStatus,
+  generateCognitiveResponse
+} from './gemini-bridge.js';
 import { saveGameSlot, loadGameSlot, listSaveSlots, triggerJsonExport } from './storage.js';
 import { audio } from './audio.js';
 
@@ -257,6 +266,12 @@ class BlackWarrantApp {
         e.currentTarget.blur();
         this.setClockSpeed(Number(btn.dataset.speed));
       });
+    });
+
+    document.getElementById('btnAISettings')?.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      audio.playClick();
+      this.openAISettingsModal();
     });
 
     document.getElementById('btnMuteAudio').addEventListener('click', (e) => {
@@ -627,6 +642,74 @@ class BlackWarrantApp {
       } else if (action === 'open-writ-drafter') {
         audio.playClick();
         this.openWritDrafterModal();
+      } else if (action === 'open-ai-settings') {
+        audio.playClick();
+        this.openAISettingsModal();
+      } else if (action === 'select-ai-preset') {
+        audio.playClick();
+        const presetId = actEl.dataset.preset;
+        const p = AI_ENGINE_PRESETS[presetId] || AI_ENGINE_PRESETS.auto;
+        const form = document.getElementById('aiSettingsForm');
+        if (form) {
+          document.getElementById('aiPresetInput').value = p.id;
+          document.getElementById('aiBaseUrlInput').value = p.baseUrl;
+          document.getElementById('aiModelInput').value = p.model;
+          document.querySelectorAll('[data-action="select-ai-preset"]').forEach(btn => {
+            btn.classList.toggle('gold', btn.dataset.preset === p.id);
+          });
+        } else {
+          saveAIEngineSettings({ preset: p.id, baseUrl: p.baseUrl, model: p.model });
+          this.openAISettingsModal();
+        }
+      } else if (action === 'test-ai-connection') {
+        audio.playClick();
+        const form = document.getElementById('aiSettingsForm');
+        if (form) {
+          const fd = new FormData(form);
+          saveAIEngineSettings({
+            preset: fd.get('preset'),
+            baseUrl: String(fd.get('baseUrl') || '').trim(),
+            model: String(fd.get('model') || '').trim(),
+            apiKey: String(fd.get('apiKey') || '').trim(),
+            strictEndpoint: Boolean(fd.get('strictEndpoint'))
+          });
+        }
+        const t0 = Date.now();
+        const out = await generateCognitiveResponse({
+          character: this.sim ? { id: 'rovan_iii', name: 'King Rovan III', title: 'King of Garam', voice: 'Direct winter ruler', publicStance: 'Guard northern roads' } : {},
+          record: { trust: 50, standing: 50, deterrence: 50, shortTerm: [] },
+          simState: this.sim.state,
+          stanceId: 'sovereign_law',
+          playerPrompt: 'Report north frontier readiness briefly.'
+        });
+        const ms = Date.now() - t0;
+        const testRes = out?.error
+          ? { ok: false, message: `Failed (${ms} ms): ${out.errorMessage}` }
+          : { ok: true, message: `Connected (${ms} ms) · ${out.mode} · ${out.model || out.provider}` };
+        document.getElementById('modalBackdrop').innerHTML = renderAISettingsModalHTML(getGeminiBridgeStatus(), getAIEngineSettings(), testRes);
+      } else if (action === 'retry-parley') {
+        if (actEl.dataset.char && this.parleyBridgeState.lastPlayerPrompt) {
+          this.parleyBridgeState.lastError = null;
+          await this.handleFreeTextParley(actEl.dataset.char, this.parleyBridgeState.lastPlayerPrompt.text, { isRetry: true });
+        }
+      } else if (action === 'switch-free-model') {
+        const cur = getAIEngineSettings().model;
+        const idx = OPENROUTER_FREE_MODEL_CHOICES.indexOf(cur);
+        const nextModel = OPENROUTER_FREE_MODEL_CHOICES[(idx + 1) % OPENROUTER_FREE_MODEL_CHOICES.length];
+        saveAIEngineSettings({ preset: 'openrouter', baseUrl: '', model: nextModel });
+        this.parleyBridgeState.modeBadge = 'LIVE_OPENROUTER';
+        this.parleyBridgeState.lastError = null;
+        this.showFeedback(`Switched OpenRouter :free model -> ${nextModel}`);
+        if (actEl.dataset.char && this.parleyBridgeState.lastPlayerPrompt) {
+          await this.handleFreeTextParley(actEl.dataset.char, this.parleyBridgeState.lastPlayerPrompt.text, { isRetry: true });
+        } else {
+          this.renderActiveParley();
+        }
+      } else if (action === 'offline-turn-fallback') {
+        if (actEl.dataset.char && this.parleyBridgeState.lastPlayerPrompt) {
+          this.parleyBridgeState.lastError = null;
+          await this.handleFreeTextParley(actEl.dataset.char, this.parleyBridgeState.lastPlayerPrompt.text, { isRetry: true, allowOfflineFallback: true });
+        }
       } else if (action === 'intercept-courier') {
         audio.playClick();
         this.sim.enqueueCommand({ type: 'INTERCEPT_COURIER', partyId: actEl.dataset.id });
@@ -797,10 +880,31 @@ class BlackWarrantApp {
         });
         document.getElementById('modalBackdrop').innerHTML = renderWritDrafterHTML(this.sim);
         this.showFeedback(grantAccess ? 'Stamped Black Wax Seal Entry Writ.' : 'Enforced Closed-Frontier denial.');
+      } else if (e.target && e.target.id === 'aiSettingsForm') {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const status = saveAIEngineSettings({
+          preset: fd.get('preset'),
+          baseUrl: String(fd.get('baseUrl') || '').trim(),
+          model: String(fd.get('model') || '').trim(),
+          apiKey: String(fd.get('apiKey') || '').trim(),
+          strictEndpoint: Boolean(fd.get('strictEndpoint'))
+        });
+        this.showFeedback(`AI Engine active: ${status.label}`);
+        this.closeModal();
       }
     });
 
     document.addEventListener('change', (e) => {
+      if (e.target && e.target.id === 'parleyQuickModelSelect') {
+        const [preset, model] = String(e.target.value || '').split('::');
+        const p = AI_ENGINE_PRESETS[preset] || AI_ENGINE_PRESETS.openrouter;
+        saveAIEngineSettings({ preset: p.id, baseUrl: p.baseUrl, model: model || p.model });
+        this.parleyBridgeState.modeBadge = getGeminiBridgeStatus().modeBadge;
+        this.renderActiveParley();
+        this.showFeedback(`Switched AI model -> ${model || p.label}`);
+        return;
+      }
       if (e.target && e.target.id === 'importSaveInput' && e.target.files?.[0]) {
         const reader = new FileReader();
         reader.onload = () => {
@@ -1010,16 +1114,20 @@ class BlackWarrantApp {
   async handleFreeTextParley(charId, playerText, extraOpts = {}) {
     const rpMode = this.parleyBridgeState.rpMode || 'say';
     const isContinue = Boolean(extraOpts.allowEmptyContinue);
+    const isRetry = Boolean(extraOpts.isRetry);
     const trimmed = String(playerText || '').trim();
     if (!isContinue && !trimmed) return;
 
-    if (!isContinue) {
-      this.parleyTranscript.push({ speaker: 'Eldar', text: trimmed, rpMode });
-      this.parleyBridgeState.lastPlayerPrompt = { text: trimmed, rpMode };
-      this.parleyBridgeState.variationCount = 0;
-    } else {
-      this.parleyBridgeState.lastPlayerPrompt = { text: '*waits quietly, watching their reaction*', rpMode: 'do' };
+    if (!isRetry) {
+      if (!isContinue) {
+        this.parleyTranscript.push({ speaker: 'Eldar', text: trimmed, rpMode });
+        this.parleyBridgeState.lastPlayerPrompt = { text: trimmed, rpMode };
+        this.parleyBridgeState.variationCount = 0;
+      } else {
+        this.parleyBridgeState.lastPlayerPrompt = { text: '*waits quietly, watching their reaction*', rpMode: 'do' };
+      }
     }
+    this.parleyBridgeState.lastError = null;
     this.parleyBridgeState.isLoading = true;
     this.renderActiveParley();
     const res = await this.roleplay.submitPlayerMessage(
@@ -1027,10 +1135,16 @@ class BlackWarrantApp {
       isContinue ? '*waits quietly, watching how they continue*' : trimmed,
       this.parleyBridgeState.attachedEvidenceIds,
       this.activeStance,
-      { rpMode: isContinue ? 'do' : rpMode, allowEmptyContinue: isContinue }
+      {
+        rpMode: isContinue ? 'do' : rpMode,
+        allowEmptyContinue: isContinue,
+        allowOfflineFallback: Boolean(extraOpts.allowOfflineFallback)
+      }
     );
     this.parleyBridgeState.isLoading = false;
-    if (res) {
+    if (res?.error) {
+      this.parleyBridgeState.lastError = { code: res.errorCode, message: res.errorMessage };
+    } else if (res) {
       this.parleyTranscript.push({
         speaker: this.activeParley?.character?.name || 'Envoy',
         text: res.reply,
@@ -1109,6 +1223,14 @@ class BlackWarrantApp {
     this.activeParley = null;
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderWritDrafterHTML(this.sim);
+    backdrop.classList.add('open');
+  }
+
+  openAISettingsModal(testResult = null) {
+    this.activeSettlement = null;
+    this.activeParley = null;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderAISettingsModalHTML(getGeminiBridgeStatus(), getAIEngineSettings(), testResult);
     backdrop.classList.add('open');
   }
 

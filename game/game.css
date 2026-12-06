@@ -1423,6 +1423,23 @@ body[data-state="paused"] #gameShell {
   background: rgba(180, 120, 210, 0.22);
   color: #dfb4f7;
 }
+.rp-model-select {
+  background: #101520;
+  color: var(--ink);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  max-width: 195px;
+}
+.ai-error-banner {
+  padding: 10px 12px;
+  background: rgba(160, 52, 42, 0.22);
+  border: 1px solid #c76266;
+  border-radius: 5px;
+  font-size: 12px;
+  color: #f6c9cb;
+}
 
 /* Interactive Minimap & 4-Tier Zoom Controls */
 .map-zoom-controls {
