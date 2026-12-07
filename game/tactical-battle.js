@@ -995,8 +995,11 @@ export class TacticalBattleEngine {
       ctx.fillRect(80, 120, 560, 760);
       ctx.strokeRect(80, 120, 560, 760);
       ctx.setLineDash([]);
-      ctx.fillStyle = '#e7d29d';
       ctx.font = '600 17px Georgia, serif';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(10, 13, 19, 0.92)';
+      ctx.strokeText('BLACK BANNER DEPLOYMENT ZONE (Click to reposition divisions)', 105, 152);
+      ctx.fillStyle = '#f4dfaa';
       ctx.fillText('BLACK BANNER DEPLOYMENT ZONE (Click to reposition divisions)', 105, 152);
     }
 
