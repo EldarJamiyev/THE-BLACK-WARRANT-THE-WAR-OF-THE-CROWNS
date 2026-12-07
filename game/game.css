@@ -923,7 +923,7 @@ body[data-state="paused"] #gameShell {
   border-radius: 5px;
   color: var(--gold-bright);
   font-size: 13px;
-  z-index: 75;
+  z-index: 105;
   display: none;
   max-width: min(620px, 90vw);
   text-align: center;
@@ -938,7 +938,7 @@ body[data-state="paused"] #gameShell {
   position: fixed;
   inset: 0;
   background: rgba(6, 8, 12, 0.84);
-  z-index: 45;
+  z-index: 95;
   display: none;
   align-items: center;
   justify-content: center;
@@ -1771,7 +1771,7 @@ body[data-state="paused"] #gameShell {
   border: 1px solid var(--gold);
   border-radius: 6px;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
-  z-index: 42;
+  z-index: 102;
 }
 .voice-player-bar.show {
   display: inline-flex;
@@ -1784,3 +1784,183 @@ body[data-state="paused"] #gameShell {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ==========================
+   BOOK I NOVEL READER MODAL
+   ========================== */
+.chronicle-book-shell {
+  width: min(1160px, 100%);
+  height: min(820px, 92vh);
+  background: #11151d;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+}
+
+.chronicle-book-head {
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #171c27 0%, #10141c 100%);
+  border-bottom: 1px solid var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.chronicle-book-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chronicle-book-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  overflow: hidden;
+}
+
+.chronicle-book-sidebar {
+  background: #141923;
+  border-right: 1px solid var(--border-hairline);
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chronicle-book-toc-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  background: #10141c;
+  border: 1px solid var(--border-hairline);
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chronicle-book-toc-btn:hover,
+.chronicle-book-toc-btn.active {
+  background: #241f16;
+  border-color: var(--gold-bright);
+}
+
+.chronicle-book-toc-btn.active {
+  border-left: 3px solid var(--gold-bright);
+}
+
+.chronicle-book-toc-btn small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+
+.chronicle-book-toc-btn strong {
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.chronicle-book-prose {
+  padding: 22px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chronicle-book-article {
+  max-width: 72ch;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.chronicle-book-article p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.72;
+  color: #e6dfd0;
+}
+
+.book-epigraph-box {
+  padding: 12px 15px;
+  background: linear-gradient(180deg, #efe5d0 0%, #e4d6b8 100%);
+  color: #231b13;
+  border: 1px solid #8c6d2f;
+  border-left: 3px solid #8c2d36;
+  border-radius: 4px;
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.book-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  background: #0f131b;
+}
+
+.book-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.book-data-table th,
+.book-data-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: left;
+  vertical-align: top;
+}
+
+.book-data-table th {
+  background: #171c26;
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.book-entity-tag {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #181e2a;
+  border: 1px solid var(--border-hairline);
+  color: var(--gold-bright);
+}
+
+@media (max-width: 960px) {
+  .chronicle-book-shell { height: 94vh; }
+  .chronicle-book-head { padding: 10px 12px; gap: 6px; }
+  .chronicle-book-head h2 { font-size: 15px !important; }
+  .chronicle-book-layout {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .chronicle-book-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-hairline);
+    max-height: 138px;
+    padding: 8px 10px;
+  }
+  .chronicle-book-prose { padding: 14px; }
+}
+

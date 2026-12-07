@@ -6,6 +6,7 @@
  */
 
 import { STORY_CARDS } from './canon-data.js';
+import { getChronicleContextForEntity } from './chronicle-book.js';
 
 export const OVERSIZED_CARD_THRESHOLD = 4000;
 export const DEFAULT_CARD_CHUNK_CHARS = 3500;
@@ -207,11 +208,12 @@ export class StoryCardBridge {
 
   getGroundedCanonSnippet(characterName = '', topicOrPrompt = '') {
     const query = `${characterName || ''} ${topicOrPrompt || ''}`.trim();
-    const matches = this.getCardsForEntity(query, 3);
-    if (matches.length > 0) {
-      return matches.map(c => `${c.title}: ${getCardExcerpt(c, query, 240)}`);
-    }
-    return this.coreCards.slice(0, 2).map(c => `${c.title}: ${getCardExcerpt(c.summary || '', query, 220)}`);
+    const matches = this.getCardsForEntity(query, 2);
+    const cardSnippets = matches.length > 0
+      ? matches.map(c => `${c.title}: ${getCardExcerpt(c, query, 220)}`)
+      : this.coreCards.slice(0, 2).map(c => `${c.title}: ${getCardExcerpt(c.summary || '', query, 200)}`);
+    const bookSnippets = getChronicleContextForEntity(characterName, topicOrPrompt, 2);
+    return [...cardSnippets, ...bookSnippets];
   }
 
   /**

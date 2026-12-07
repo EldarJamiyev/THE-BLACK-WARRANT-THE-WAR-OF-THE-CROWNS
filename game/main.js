@@ -31,7 +31,8 @@ import {
   renderWritDrafterHTML,
   renderAISettingsModalHTML,
   renderMapLensesHTML,
-  renderDilemmaModalHTML
+  renderDilemmaModalHTML,
+  renderChronicleBookModalHTML
 } from './ui-hud.js';
 import {
   AI_ENGINE_PRESETS,
@@ -98,6 +99,13 @@ class BlackWarrantApp {
       skillDiscipline: 'all',
       onlyCapstones: false
     };
+    this.bookReaderState = {
+      tab: 'novel',
+      chapterNum: 1,
+      partId: 'all',
+      query: '',
+      dramatisQuery: ''
+    };
 
     this.dragState = null;
     this.lastFrameTime = performance.now();
@@ -137,6 +145,9 @@ class BlackWarrantApp {
       this.startCampaign();
     } else {
       document.body.dataset.state = 'title';
+    }
+    if (params.get('chronicle') === '1') {
+      this.openChronicleBookModal({ tab: 'novel', chapterNum: Number(params.get('chapter')) || 1 });
     }
 
     this.refreshSaveList();
@@ -207,6 +218,14 @@ class BlackWarrantApp {
       this.sim.importSnapshot(rec.data);
       this.showFeedback(`Loaded chronicle: ${rec.label}`);
     });
+
+    const titleBookBtn = document.getElementById('openTitleBookBtn');
+    if (titleBookBtn) {
+      titleBookBtn.addEventListener('click', () => {
+        audio.playClick();
+        this.openChronicleBookModal({ tab: 'novel', chapterNum: 1 });
+      });
+    }
   }
 
   startCampaign() {
@@ -942,10 +961,30 @@ class BlackWarrantApp {
         audio.playClick();
         this.sim.state.tutorialStep = -1;
         this.renderTutorial();
+      } else if (action === 'open-chronicle-book') {
+        audio.playClick();
+        this.openChronicleBookModal({ tab: actEl.dataset.bookTab || 'novel' });
+      } else if (action === 'book-tab') {
+        audio.playClick();
+        this.bookReaderState.tab = actEl.dataset.tab || 'novel';
+        this.renderActiveBookReader();
+      } else if (action === 'book-chapter') {
+        audio.playClick();
+        this.bookReaderState.chapterNum = Math.max(1, Math.min(18, Number(actEl.dataset.chapter) || 1));
+        this.renderActiveBookReader();
+      } else if (action === 'book-part-filter') {
+        audio.playClick();
+        this.bookReaderState.partId = actEl.dataset.part || 'all';
+        this.renderActiveBookReader();
+      } else if (action === 'book-prev-next') {
+        audio.playClick();
+        const dir = Number(actEl.dataset.dir) || 0;
+        this.bookReaderState.chapterNum = Math.max(1, Math.min(18, (this.bookReaderState.chapterNum || 1) + dir));
+        this.renderActiveBookReader();
       }
     });
 
-    // Live search inputs inside Encyclopedia (548 Story Cards) & Character (1,000 Skills)
+    // Live search inputs inside Encyclopedia (548 Story Cards), Character (1,000 Skills) & Book I Reader
     document.addEventListener('input', (e) => {
       if (e.target && e.target.id === 'cardSearchInput') {
         const pos = e.target.selectionStart;
@@ -961,6 +1000,24 @@ class BlackWarrantApp {
         this.uiFilters.skillQuery = e.target.value;
         this.renderDrawer();
         const restored = document.getElementById('skillSearchInput');
+        if (restored) {
+          restored.focus();
+          restored.setSelectionRange(pos, pos);
+        }
+      } else if (e.target && e.target.id === 'bookSearchInput') {
+        const pos = e.target.selectionStart;
+        this.bookReaderState.query = e.target.value;
+        this.renderActiveBookReader();
+        const restored = document.getElementById('bookSearchInput');
+        if (restored) {
+          restored.focus();
+          restored.setSelectionRange(pos, pos);
+        }
+      } else if (e.target && e.target.id === 'dramatisSearchInput') {
+        const pos = e.target.selectionStart;
+        this.bookReaderState.dramatisQuery = e.target.value;
+        this.renderActiveBookReader();
+        const restored = document.getElementById('dramatisSearchInput');
         if (restored) {
           restored.focus();
           restored.setSelectionRange(pos, pos);
@@ -1435,6 +1492,20 @@ class BlackWarrantApp {
     ]);
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderAISettingsModalHTML(getGeminiBridgeStatus(), getAIEngineSettings(), testResult);
+    backdrop.classList.add('open');
+  }
+
+  openChronicleBookModal(opts = {}) {
+    this.activeSettlement = null;
+    this.activeParley = null;
+    if (opts.tab) this.bookReaderState.tab = opts.tab;
+    if (opts.chapterNum) this.bookReaderState.chapterNum = Math.max(1, Math.min(18, Number(opts.chapterNum) || 1));
+    this.renderActiveBookReader();
+  }
+
+  renderActiveBookReader() {
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderChronicleBookModalHTML(this.bookReaderState);
     backdrop.classList.add('open');
   }
 

@@ -639,7 +639,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.blackthorneKeep,
     resources: ['iron_ore', 'silver', 'slate', 'timber'],
     presentCharacters: ['eldar_garamov', 'aliya_jamiyeva', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt'],
-    description: 'Eldar Garamov\'s ancestral mountain fortress above Blackthorne Ward (4,400 residents), housing the Great Survey Archive, Garamov Mint, Winter Reserve Granaries, Black Banner Bastion, and Aliya\'s Rose Garden.'
+    description: 'Eldar Garamov\'s ancestral fortress built of Graveglass Quarry stone and Slate Widow roofing above Blackthorne Ward (4,400 residents), housing the Great Survey Archive, Garamov Mint, Garamov Family Vault, Winter Reserve Granaries, Blackthorne Infirmary, Black Banner Bastion, and Aliya\'s Rose Garden.'
   },
   {
     id: 'frostgate',
@@ -660,7 +660,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.garamovDomain,
     resources: ['grain', 'fodder', 'salt'],
     presentCharacters: ['hadrik_stonehand'],
-    description: 'Southern gate-town guarding Frostgate Pass (3,600 residents). Envoys—including King Rovan III\'s emissaries—meet strictly at the Outer Hall; external caravans trade at the Exchange Yard without entering the Domain.'
+    description: 'Southern gate-town guarding Frostgate Watershed (3,600 residents) along the climbing Rimegate Road and Gatewatch. Site of Eldar\'s 14-hour Frostgate Relief rescue at age 18; envoys meet strictly at the Outer Hall while caravans trade at the external Exchange Yard.'
   },
   {
     id: 'ironvein',
@@ -721,7 +721,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.garamovDomain,
     resources: ['stone', 'timber', 'fish'],
     presentCharacters: [],
-    description: 'Western stone bridge and bastion controlling Crowglass Forest timber routes and western entry permits (1,350 residents).'
+    description: 'Western stone bridge and bastion controlling Crowglass Forest timber routes and western entry permits (1,350 residents). Site of the four-day Greybridge Supply Operation (Eldar age 28), prompting Marshal Severan Korr\'s note: "He chose the bridge over the glory."'
   },
   {
     id: 'rimewatch_fort',
@@ -763,7 +763,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.garamovDomain,
     resources: ['stone'],
     presentCharacters: [],
-    description: 'Guards the condemned 19 km Widow\'s Notch Track—permanently barred to lawful traffic under Domain law.'
+    description: 'Guards Pillar P-116 and the condemned 19 km Widow\'s Notch Track—permanently barred to lawful traffic under Domain law. Site of the brutal 9-hour night defence (Eldar age 24) memorialized in the Chronicle of Fallen Names.'
   },
 
   // === GARAM EMPIRE ===
@@ -783,7 +783,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.rimegard,
     resources: ['timber', 'fur', 'iron_ore', 'salt'],
     presentCharacters: ['rovan_iii', 'amara_garam', 'hadran_keld', 'torvan_keld'],
-    description: 'Fortified winter capital of the Garam Empire and seat of King Rovan III. Connected to upper mountain stores via the Grand Timber Sledge-Ramp.'
+    description: 'Fortified winter capital of the Garam Empire and seat of King Rovan III, Princess Amara Garam, and Grand Constable Hadran Keld. Anchored by the Grand Timber Sledge-Ramp, Storehouse Oath granaries, and the third authenticated copy of the Great Garamov Survey.'
   },
   {
     id: 'the_monolith',
@@ -821,7 +821,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.valedorn,
     resources: ['silver', 'paper_ink', 'wool', 'grain'],
     presentCharacters: ['isolde_valemont', 'edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'tomas_veyr', 'elenora_valemont', 'cedric_ashbourne', 'garrick_vane'],
-    description: 'High Capital of the known world. Following King Aldric III\'s death, five claimants contest the Lion Crown while the Seven Electors weigh Recognition.'
+    description: 'High Capital of the known world—framing Lion Square, Redmill Market, the Cathedral of the First Light, and High Justiciar Edwyn Marr\'s Court of Heralds. Upon King Aldric III\'s death at Dawn Watch, five claimants contest the Lion Crown while the Seven Electors weigh Recognition.'
   },
   {
     id: 'blackfen',
@@ -913,7 +913,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.factions.sevenChallengers,
     resources: ['copper', 'stone', 'paper_ink', 'siege_engines'],
     presentCharacters: ['darius_varkhan', 'seraphine_varkhan', 'nadir_varkhan', 'severan_korr', 'vaelora_varkhan', 'mahir_qadren'],
-    description: 'Capital of Emperor Darius Varkhan—a centre of scholarship, engineering, and depots, strictly separate from Vhalzareth\'s ancient Ashen Host.'
+    description: 'Capital of Emperor Darius Varkhan, Empress Seraphine Varkhan, Prince Nadir, and Marshal Severan Korr—ivory stone, copper-lit avenues, medical academy, and paved supply depots, wholly distinct from Vhalzareth\'s ancient Ashen Host.'
   },
   {
     id: 'ordu_tengir',
@@ -1003,7 +1003,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.factions.sevenChallengers,
     resources: ['timber', 'coal', 'hides', 'herbs'],
     presentCharacters: ['maelin_thornhart', 'orren_thornhart', 'garran_veld'],
-    description: 'Ancient timber-and-stone seat of Empress Maelin Thornhart, shielded by prepared forest ditches and Guest Right law.'
+    description: 'Ancient oak-and-stone seat of Empress Maelin Thornhart, Prince Orren Thornhart, and field surgeon Sela Fen, shielded by the flooded ditches and timber obstacles of the Charcoal Trenches and sacred Guest-Right law.'
   },
   {
     id: 'silvercross',
@@ -1039,7 +1039,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.hollowCrown,
     resources: ['stone'],
     presentCharacters: [],
-    description: 'Ruined historical capital of the Forgotten First Empire—evidence source for the unresolved Seven Seals.'
+    description: 'Shattered terraced capital of Vhalzareth\'s Forgotten First Empire, broken after eleven winters of coalition attrition led in part by river-captain Orren of the Low Fords—primary evidence source for the unresolved Seven Seals.'
   },
   {
     id: 'hollow_crown_citadel',

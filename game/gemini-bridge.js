@@ -11,6 +11,7 @@
 import { storyCardBridge } from './story-card-bridge.js';
 import { MARCH_RATES_KM_DAY } from './logistics.js';
 import { resolveLocationId } from './canon-data.js';
+import { getChronicleContextForEntity } from './chronicle-book.js';
 
 const ENGINE_STORAGE_KEY = 'bw_ai_engine_settings_v1';
 
@@ -429,7 +430,8 @@ export function synthesizeOfflineDialogue(packet) {
   const hasThreat = /\b(war|kill|blade|sword|hang|crush|siege|march|army|banner|force|warn|threat|blood)\b/.test(low) || stanceId === 'black_warrant';
   const hasGrainTrade = /\b(grain|food|bread|barley|wheat|starv|trade|toll|gold|silver|coin|sm|wagon|convoy|iron|steel)\b/.test(low);
   const hasCrownOrElector = /\b(crown|throne|elector|valedorn|isolde|edric|roderic|maerwynn|aldric|vote|gathering|king|queen)\b/.test(low);
-  const hasSecretOrBetray = /\b(secret|veiled|cassian|spy|betray|lie|treason|whisper|letter|evidence|proof)\b/.test(low);
+  const hasSecretOrBetray = /\b(secret|veiled|cassian|spy|betray|lie|treason|whisper|letter|evidence|proof|severic|nhal)\b/.test(low);
+  const hasHistoryOrChronicle = /\b(elyrath|seven seals|three lanterns|frostgate relief|greybridge|widow'?s notch|corvin hale|maeron dusk|othric pell|roderan|elira|garrick vane|unbent lion|empty hearths|grey pass|river marches|broken granaries|first incursion|pale marshal|crimson seal|regency writ|continuity charter|rose garden|hadrik|orren of the low fords|sledge-ramp|sun-dial|scaffold|sluice-gates|iron boom|charcoal trenches|storehouse oath|chronicle of fallen|ashkar|vhalzareth)\b/.test(low);
   const hasPersonal = /\b(aliya|wife|family|love|trust|friend|past|afraid|fear|dream|sorry|thank|respect)\b/.test(low) || stanceId === 'private_candor';
 
   const openerBeat = speaker.openerAction || `*studies Eldar with sharp attention beneath ${season} lamplight*`;
@@ -478,6 +480,14 @@ export function synthesizeOfflineDialogue(packet) {
     dStanding += 4;
     dTrust += 3;
     line = `${beat} "${grain.toLocaleString()} tonnes in Blackthorne's stone vaults buys breathing room through ${season}, not endless indulgence. Keep every wagon tariff clean on ${v0} and protect ${v1}, and you will see numbers move faster than any Lion Square promise."`;
+  } else if (hasHistoryOrChronicle) {
+    const bookHits = getChronicleContextForEntity(name, rawPrompt, 1);
+    const refSnippet = (bookHits[0] || canonSnippets.find(s => s.includes('Book I')) || canonSnippets[0] || '').replace(/^\[[^\]]+\]\s*/, '');
+    emotionPrimary = 'reflective';
+    intensity = 0.71;
+    dStanding += 4;
+    dTrust += 3;
+    line = `${beat} "You reach deep into the chronicle ledger, Grand Duke. ${refSnippet ? refSnippet + ' ' : ''}Measure today's oath on ${v0} against what that history already cost in blood and ink: ${speaker.publicStance}"`;
   } else if (hasCrownOrElector) {
     emotionPrimary = 'strategic';
     intensity = 0.70;

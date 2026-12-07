@@ -77,8 +77,24 @@ import {
   getGeminiBridgeStatus,
   generateCognitiveResponse,
   buildCognitivePromptPacket,
-  filterKnownEventsForNPC
+  filterKnownEventsForNPC,
+  synthesizeOfflineDialogue
 } from '../game/gemini-bridge.js';
+import {
+  CHRONICLE_BOOK_META,
+  CHRONICLE_BOOK_PARTS,
+  CHRONICLE_BOOK_CHAPTERS,
+  CHRONICLE_DRAMATIS_PERSONAE,
+  CHRONICLE_CONTINENTAL_GAZETTEER,
+  CHRONICLE_SURVEY_SECTORS,
+  HISTORICAL_MILESTONES_CODEX,
+  DOMAIN_AND_CONTINENTAL_LANDMARKS,
+  getChronicleChapter,
+  searchChronicleChapters,
+  searchDramatisPersonae,
+  getChronicleContextForEntity,
+  getChronicleBookStats
+} from '../game/chronicle-book.js';
 import { ALL_COGNITIVE_NPCS, VOICE_PROFILES, VOICE_CAST_POOLS, FEMALE_CHARACTER_IDS, getFullCharacterProfile } from '../game/npc-dossiers.js';
 import {
   server,
@@ -1406,3 +1422,92 @@ test('31. Forensic Asset Integrity (MPEG-Only Unique MP3s, Rich SVGs, Scene WebP
   const excerpt = getCardExcerpt(eldarCard, 'Blackthorne sovereign survey', 320);
   assert.ok(excerpt.length <= 325 && excerpt.endsWith('…'));
 });
+
+test('32. Complete Book I Integration (18 Chapters, 6 Parts, Appendices I & II Survey Totals, AI Recall & Chronicle Export)', () => {
+  const stats = getChronicleBookStats();
+  assert.equal(CHRONICLE_BOOK_PARTS.length, 6);
+  assert.equal(CHRONICLE_BOOK_CHAPTERS.length, 18);
+  assert.equal(stats.chapters, 18);
+  assert.equal(stats.parts, 6);
+  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 10);
+  assert.equal(DOMAIN_AND_CONTINENTAL_LANDMARKS.length, 8);
+  assert.equal(CHRONICLE_CONTINENTAL_GAZETTEER.length, 10);
+  assert.equal(CHRONICLE_SURVEY_SECTORS.length, 7);
+
+  // Appendix II Great Garamov Survey totals: 565.0 km, 121 pillars, 387 cairns
+  assert.equal(stats.surveyKm, 565.0);
+  assert.equal(stats.surveyPillars, 121);
+  assert.equal(stats.surveyCairns, 387);
+
+  // Every chapter I-XVIII has non-empty epigraph, entity anchors, and multiple full prose paragraphs
+  for (let n = 1; n <= 18; n++) {
+    const ch = getChronicleChapter(n);
+    assert.ok(ch, `Missing Chapter ${n}`);
+    assert.ok(ch.epigraph && ch.epigraph.length >= 12);
+    assert.ok(Array.isArray(ch.paragraphs) && ch.paragraphs.length >= 11, `Chapter ${n} must retain full narrative paragraphs`);
+    assert.ok(ch.paragraphs.join('').length >= 4000, `Chapter ${n} must retain full narrative text`);
+    assert.ok(Array.isArray(ch.entities) && ch.entities.length >= 3);
+  }
+
+  // Verify every named Book I historical element is preserved verbatim across chapters/appendices
+  const fullCorpus = [
+    CHRONICLE_BOOK_META.motto,
+    CHRONICLE_BOOK_META.editionNote,
+    ...CHRONICLE_BOOK_PARTS.map(p => `${p.title} ${p.subtitle} ${p.epigraph}`),
+    ...CHRONICLE_BOOK_CHAPTERS.map(c => `${c.title} ${c.epigraph} ${c.paragraphs.join(' ')}`),
+    ...CHRONICLE_DRAMATIS_PERSONAE.flatMap(g => g.entries.map(e => `${e.name} ${e.summary}`)),
+    ...HISTORICAL_MILESTONES_CODEX.map(m => `${m.title} ${m.summary}`),
+    ...DOMAIN_AND_CONTINENTAL_LANDMARKS.map(l => `${l.name} ${l.note}`)
+  ].join('\n');
+
+  for (const requiredTerm of [
+    'Orren of the Low Fords',
+    'Frostgate Relief',
+    'Greybridge Supply Operation',
+    'Master Corvin Hale',
+    'Captain Maeron Dusk',
+    'Battle of Three Lanterns',
+    'Ser Garrick Vane',
+    'Standing Regency Writ',
+    'Command Continuity Charter',
+    'Retreat at Grey Pass',
+    'Winter of Empty Hearths',
+    'Great Flood of the River Marches',
+    'Winter of Broken Granaries',
+    'Roderan Garamov',
+    'Elira Garamov',
+    'Othric Pell',
+    'Storehouse Oath',
+    'Chronicle of Fallen Names',
+    'First Confirmed Incursion',
+    'Night’s Crown'
+  ]) {
+    assert.ok(fullCorpus.includes(requiredTerm), `Missing Book I canonical anchor: ${requiredTerm}`);
+  }
+
+  // Verify search helpers & Story Card Bridge Book I injection
+  assert.ok(searchChronicleChapters('Greybridge').some(c => c.number === 12));
+  assert.ok(searchDramatisPersonae('Corvin Hale').length >= 1);
+  const hits = getChronicleContextForEntity('Aliya Jamiyeva', 'Greybridge bridge', 3);
+  assert.ok(hits.length >= 1 && hits.some(h => h.includes('[Book I ·')));
+  const combinedSnippet = storyCardBridge.getGroundedCanonSnippet('Blackthorne Keep', 'Widow Notch Chronicle');
+  assert.ok(Array.isArray(combinedSnippet) && combinedSnippet.some(s => s.includes('[Book I ·')));
+
+  // Verify Offline AI Dialogue weaves Book I historical memory naturally
+  const npc = ALL_COGNITIVE_NPCS.find(c => c.id === 'cedric_ravenshield') || ALL_COGNITIVE_NPCS[0];
+  const sim = new GameSimulation();
+  const packet = buildCognitivePromptPacket({
+    character: npc,
+    simState: sim.state,
+    stanceId: 'sovereign_law',
+    playerPrompt: 'Tell me the history of Elyrath and the Battle of Three Lanterns.'
+  });
+  assert.ok(packet.canonSnippets.some(s => s.includes('[Book I ·')));
+  const rpRes = synthesizeOfflineDialogue(packet);
+  assert.ok(rpRes && rpRes.emotional_state?.primary === 'reflective' && rpRes.reply.includes('chronicle ledger'));
+
+  // Verify Illuminated Chronicle export embeds Book I Pre-War Milestones & 7-Sector Survey
+  const exported = sim.buildIlluminatedChronicleExport();
+  assert.ok(exported.includes('Book I Pre-War Historical Annals') && exported.includes('Crown of Night') && exported.includes('565.0 km'));
+});
+

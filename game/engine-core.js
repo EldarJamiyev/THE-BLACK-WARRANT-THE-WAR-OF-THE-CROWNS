@@ -10,6 +10,7 @@
  */
 
 import { CANON_ANCHORS, CANON_SETTLEMENTS, SEVEN_ELECTORS, POLITIES, CANON_CHARACTERS } from './canon-data.js';
+import { CHRONICLE_BOOK_META, CHRONICLE_SURVEY_SECTORS, HISTORICAL_MILESTONES_CODEX } from './chronicle-book.js';
 import { createSeededRng } from './world-scale-manifest.js';
 import { ProvinceGraph } from './province-graph.js';
 import {
@@ -955,6 +956,12 @@ export class GameSimulation {
     const rows = (s.chronicleLog || []).map(entry =>
       `<tr><td class="num">Day ${entry.day} (${escHtml(entry.watch)})</td><td><strong>${escHtml(entry.category)}</strong></td><td>${escHtml(entry.text)}</td></tr>`
     ).join('');
+    const milestoneRows = HISTORICAL_MILESTONES_CODEX.map(ms =>
+      `<tr><td class="num">${escHtml(ms.era)}</td><td><strong>${escHtml(ms.title)}</strong></td><td>${escHtml(ms.summary)}</td></tr>`
+    ).join('');
+    const sectorRows = CHRONICLE_SURVEY_SECTORS.map(sec =>
+      `<tr><td><strong>${escHtml(sec.sector)}</strong></td><td class="num">${sec.lengthKm.toFixed(1)} km</td><td class="num">${escHtml(sec.pillars)} (${sec.pillarCount})</td><td class="num">${escHtml(sec.cairns)} (${sec.cairnCount})</td><td>${escHtml(sec.notes)}</td></tr>`
+    ).join('');
 
     return `<!DOCTYPE html>
 <html lang="en">
@@ -962,12 +969,14 @@ export class GameSimulation {
 <meta charset="utf-8">
 <title>Blackthorne Illuminated Chronicle — Day ${(s.meta.totalDaysElapsed || 0) + 1}</title>
 <style>
-  body { background:#12100d; color:#e9dfc8; font-family:Georgia,serif; max-width:920px; margin:28px auto; padding:28px; border:2px solid #b8944f; }
+  body { background:#12100d; color:#e9dfc8; font-family:Georgia,serif; max-width:960px; margin:28px auto; padding:28px; border:2px solid #b8944f; line-height:1.55; }
   h1, h2 { color:#e6c67e; font-variant:small-caps; letter-spacing:0.06em; }
-  .seal { border:1px solid #b8944f; background:#1b1712; padding:14px 18px; margin-bottom:18px; }
+  h2 { margin-top:26px; border-bottom:1px solid rgba(184,148,79,0.35); padding-bottom:6px; }
+  .seal { border:1px solid #b8944f; background:#1b1712; padding:16px 20px; margin-bottom:18px; }
+  .motto { color:#cbb37b; font-style:italic; margin:6px 0 10px; }
   .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:18px; font-size:14px; }
   .stat { background:#181410; border:1px solid rgba(184,148,79,0.45); padding:10px; }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:14px; }
   th, td { border-bottom:1px solid rgba(184,148,79,0.28); padding:8px 10px; text-align:left; vertical-align:top; }
   th { color:#e6c67e; }
   .num { white-space:nowrap; color:#cbb37b; }
@@ -976,8 +985,10 @@ export class GameSimulation {
 <body>
   <div class="seal">
     <h1>The Blackthorne Illuminated Chronicle</h1>
+    <p class="motto">“${escHtml(CHRONICLE_BOOK_META.motto)}”</p>
+    <p><strong>${escHtml(CHRONICLE_BOOK_META.seriesTitle)} · ${escHtml(CHRONICLE_BOOK_META.title)}</strong><br>${escHtml(CHRONICLE_BOOK_META.arcSpan)}</p>
     <p><strong>Sovereign:</strong> Eldar Garamov · <em>${escHtml(this.getPublicEpithet())}</em></p>
-    <p><strong>Recorded Watch:</strong> ${escHtml(this.getFormattedDate())} · <strong>Garamov Survey:</strong> 18,240 km² · 565 km frontier · 121 pillars · 387 cairns</p>
+    <p><strong>Recorded Watch:</strong> ${escHtml(this.getFormattedDate())} · <strong>Garamov Survey:</strong> 18,240 km² · 565.0 km frontier · 121 pillars · 387 cairns</p>
     ${ending ? `<p><strong>Destiny Seal:</strong> ${escHtml(ending.title)} — ${escHtml(ending.epilogue)}</p>` : ''}
   </div>
   <div class="stats">
@@ -989,6 +1000,16 @@ export class GameSimulation {
   <table>
     <thead><tr><th>Watch</th><th>Category</th><th>Recorded Entry</th></tr></thead>
     <tbody>${rows}</tbody>
+  </table>
+  <h2>Book I Pre-War Historical Annals (${HISTORICAL_MILESTONES_CODEX.length} Canonical Milestones)</h2>
+  <table>
+    <thead><tr><th>Epoch</th><th>Historical Event</th><th>Canonical Record</th></tr></thead>
+    <tbody>${milestoneRows}</tbody>
+  </table>
+  <h2>Great Garamov Survey Baseline (7 Clockwise Sectors · 565.0 km)</h2>
+  <table>
+    <thead><tr><th>Sector</th><th>Length</th><th>Pillars</th><th>Cairns</th><th>Baseline Notes</th></tr></thead>
+    <tbody>${sectorRows}</tbody>
   </table>
 </body>
 </html>`;
