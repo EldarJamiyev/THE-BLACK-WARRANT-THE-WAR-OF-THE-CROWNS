@@ -9,6 +9,7 @@ import {
   CANON_CHARACTERS,
   STORY_CARDS,
   POLITIES,
+  SEVEN_ELECTORS,
   CANON_SETTLEMENTS,
   COMMODITIES,
   resolvePolityId,
@@ -43,7 +44,14 @@ import {
   BATTLEFIELD_PLATE_PATHS
 } from '../game/terrain-baker.js';
 import { AUDIO_PACK, audio, selectBestBrowserVoice, attachTimbreToUtterance } from '../game/audio.js';
-import { DILEMMA_EVENTS, pickNextTriggeredDilemma, formatChoiceEffectsPreview } from '../game/events-deck.js';
+import {
+  DILEMMA_EVENTS,
+  STORY_ARC_CHAINS,
+  pickNextTriggeredDilemma,
+  formatChoiceEffectsPreview,
+  buildChoicePreview,
+  hasRequiredStoryFlag
+} from '../game/events-deck.js';
 import {
   createInitialLogisticsState,
   orderBlackBannerMuster,
@@ -54,7 +62,10 @@ import {
 } from '../game/logistics.js';
 import {
   createInitialEconomyState,
-  getTotalDomainPopulation
+  getTotalDomainPopulation,
+  computeReservistLaborPenalty,
+  recalculateBudgetProjection,
+  tickEconomyWeekly
 } from '../game/economy.js';
 import { GameSimulation, CAMPAIGN_ENDINGS } from '../game/engine-core.js';
 import { TacticalBattleEngine, mapLocationToTacticalSpec } from '../game/tactical-battle.js';
@@ -122,8 +133,18 @@ import {
 } from '../game/gemini-bridge.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { validateAndExecuteAIActions } from '../game/ai-action-validator.js';
-import { computeResponsiveZoomLimits } from '../game/map-renderer.js';
-import { ALL_18_CANON_JPG_CODEX, ALL_77_CANON_JPG_CODEX } from '../game/ui-hud.js';
+import { computeResponsiveZoomLimits, MAP_LENSES } from '../game/map-renderer.js';
+import {
+  ALL_18_CANON_JPG_CODEX,
+  ALL_77_CANON_JPG_CODEX,
+  BOTTOM_DOCK,
+  LEFT_DRAWERS,
+  renderDrawerContent,
+  renderSettlementHubHTML,
+  renderChronicleBookModalHTML,
+  renderBattleAftermathModalHTML,
+  renderOverlandSiegeModalHTML
+} from '../game/ui-hud.js';
 
 test('1. Organized Artwork Manifest & All 77 Local JPG Files + 77 WebPs Exist and Are Used in UI Codex', () => {
   const manifest = JSON.parse(fs.readFileSync('assets/art/manifest.json', 'utf8'));
@@ -632,8 +653,8 @@ test('18. Responsive Fit-to-World Viewport Math & 4-Tier LOD (411×823 Mobile & 
   assert.ok(desktop.tiers.continentalMax < desktop.tiers.regionalMax && desktop.tiers.regionalMax < desktop.tiers.localMax);
 });
 
-test('19. 69 Cognitive NPCs (24-Trait Profiles), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 69, '57 canonical NPCs + 12 regional leaders = 69 cognitive brains');
+test('19. 84 Cognitive NPCs (24-Trait Profiles), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
+  assert.equal(ALL_COGNITIVE_NPCS.length, 84, '72 canonical NPCs + 12 regional leaders = 84 cognitive brains');
   const sim = new GameSimulation();
   const brain = new CognitiveNPCBrain(sim.state);
 
@@ -812,8 +833,8 @@ test('24. 120-Node Geography Tactical Sync, Mastery Stat Modifiers, Infirmary Re
   assert.ok(html.includes('The Black Warrant Ascendant'), 'Chronicle embeds unlocked ending title');
 });
 
-test('25. Unique Per-Character Voices/Openers Across All 69 NPCs & Character.AI / AI-Dungeon Reactive RP Chat', async () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 69);
+test('25. Unique Per-Character Voices/Openers Across All 84 NPCs & Character.AI / AI-Dungeon Reactive RP Chat', async () => {
+  assert.equal(ALL_COGNITIVE_NPCS.length, 84);
   const voices = new Set();
   const openers = new Set();
   for (const base of ALL_COGNITIVE_NPCS) {
@@ -823,8 +844,8 @@ test('25. Unique Per-Character Voices/Openers Across All 69 NPCs & Character.AI 
     voices.add(profile.voice);
     openers.add(profile.openerLine);
   }
-  assert.equal(voices.size, 69, 'All 69 NPCs must have unique voice descriptions');
-  assert.equal(openers.size, 69, 'All 69 NPCs must have unique opening speeches');
+  assert.equal(voices.size, 84, 'All 84 NPCs must have unique voice descriptions');
+  assert.equal(openers.size, 84, 'All 84 NPCs must have unique opening speeches');
 
   const sim = new GameSimulation();
   const rp = new RoleplayEngine(sim);
@@ -961,7 +982,7 @@ test('26. OpenAI-Compatible Universal Adapter, OpenRouter Priority, Unlimited Ar
   assert.equal(cleared.trust, 84);
 });
 
-test('27. Cloud Neural TTS Proxy, 69-NPC Strict Gender Casting, Non-Robotic Browser Fallback & LRU Cache', async () => {
+test('27. Cloud Neural TTS Proxy, 84-NPC Strict Gender Casting, Non-Robotic Browser Fallback & LRU Cache', async () => {
   assert.ok(TTS_PROVIDER_CHOICES.length >= 5);
   assert.equal(stripMarkdownForSpeech('*nods* **Hold** the [pass](#x).'), 'nods Hold the pass.');
 
@@ -980,8 +1001,8 @@ test('27. Cloud Neural TTS Proxy, 69-NPC Strict Gender Casting, Non-Robotic Brow
   assert.equal(splitSegs[1].voiceRole, 'character');
   assert.equal(splitSegs[1].characterId, 'aliya_jamiyeva');
 
-  // Strict 69-NPC gender audit: zero misgendered rulers (Ysra Hald, Maelin Thornhart, Elsbeth Goldmere, Vaelora Varkhan)
-  assert.equal(FEMALE_CHARACTER_IDS.size, 27);
+  // Strict 84-NPC gender audit: zero misgendered rulers (Ysra Hald, Maelin Thornhart, Elsbeth Goldmere, Vaelora Varkhan, Lysa Quill, Mirena Vaust)
+  assert.equal(FEMALE_CHARACTER_IDS.size, 32);
   for (const npc of ALL_COGNITIVE_NPCS) {
     const prof = getFullCharacterProfile(npc);
     const expectFemale = FEMALE_CHARACTER_IDS.has(prof.id);
@@ -992,7 +1013,7 @@ test('27. Cloud Neural TTS Proxy, 69-NPC Strict Gender Casting, Non-Robotic Brow
     assert.ok(pool.elevenlabs.includes(prof.voiceCast.elevenlabs), `${prof.id} ElevenLabs voice must belong strictly to ${prof.gender} pool`);
     assert.ok(prof.voiceStyle && prof.voiceStyle.length > 12, `${prof.id} missing acting voiceStyle`);
   }
-  for (const femId of ['aliya_jamiyeva', 'ysra_hald', 'maelin_thornhart', 'elsbeth_goldmere', 'vaelora_varkhan']) {
+  for (const femId of ['aliya_jamiyeva', 'ysra_hald', 'maelin_thornhart', 'elsbeth_goldmere', 'vaelora_varkhan', 'lysa_quill', 'mirena_vaust']) {
     const cast = resolveTtsVoiceForCharacter({ characterId: femId });
     assert.equal(cast.isFemale, true, `${femId} must resolve as female`);
   }
@@ -1162,8 +1183,8 @@ test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 16 Dilem
   battle.step(0.04);
   assert.ok(enemy.morale < moraleBefore - 8, `Expected rear attack shock morale drop, got ${moraleBefore} -> ${enemy.morale}`);
 
-  // 4) 16 Illustrated Dilemma Events & Deterministic Trigger/Resolution
-  assert.equal(DILEMMA_EVENTS.length, 16, 'Expected all 16 Royal Court & Frontier dilemma events');
+  // 4) 28 Illustrated Dilemma Events (16 Core + 12 Multi-Stage Arcs) & Deterministic Trigger/Resolution
+  assert.equal(DILEMMA_EVENTS.length, 28, 'Expected all 28 Royal Court, Frontier & Multi-Stage Arc dilemma events');
   for (const ev of DILEMMA_EVENTS) {
     assert.ok(fs.existsSync(ev.art), `Missing canonical art for dilemma ${ev.id}: ${ev.art}`);
     assert.equal(ev.choices.length, 3, `Dilemma ${ev.id} must offer 3 choices`);
@@ -1295,9 +1316,9 @@ test('29. P0 Server Security: 127.0.0.1 Bind, Per-Launch Token, Origin/Referer G
   }
 });
 
-test('30. P1 Dilemma Idempotency, 48-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
-  // 1) 100% deterministic preview-to-effect parity across all 16 dilemmas / 48 choices
-  assert.equal(DILEMMA_EVENTS.length, 16);
+test('30. P1 Dilemma Idempotency, 84-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
+  // 1) 100% deterministic preview-to-effect parity across all 28 dilemmas / 84 choices
+  assert.equal(DILEMMA_EVENTS.length, 28);
   let choiceCount = 0;
   for (const ev of DILEMMA_EVENTS) {
     assert.equal(ev.choices.length, 3);
@@ -1308,9 +1329,14 @@ test('30. P1 Dilemma Idempotency, 48-Choice Effect-to-Preview Parity & Rovan Win
         formatChoiceEffectsPreview(ch.effects),
         `Preview drift on ${ev.id}.${ch.id}`
       );
+      assert.equal(
+        ch.preview,
+        buildChoicePreview(ch.effects),
+        `buildChoicePreview drift on ${ev.id}.${ch.id}`
+      );
     }
   }
-  assert.equal(choiceCount, 48);
+  assert.equal(choiceCount, 84);
 
   // 2) Rovan's Winter Dispatch fixes (no Clause IV, aligned cost/cart grain import, Rimegard counter-ciphers + 48h envoy delay + 2 Skill Pts)
   const rovanEv = DILEMMA_EVENTS.find(e => e.id === 'evt_rovan_winter_ultimatum');
@@ -1510,4 +1536,213 @@ test('32. Complete Book I Integration (18 Chapters, 6 Parts, Appendices I & II S
   const exported = sim.buildIlluminatedChronicleExport();
   assert.ok(exported.includes('Book I Pre-War Historical Annals') && exported.includes('Crown of Night') && exported.includes('565.0 km'));
 });
+
+test('33. Sprint 1 Audit: Modular HUD Barrel, [P]/[O] Hotkey Separation, Elector Wiring & Unique Portrait IDs', () => {
+  // 1) Barrel re-exports & modular submodules intact
+  assert.equal(LEFT_DRAWERS.length, 12);
+  assert.equal(typeof renderDrawerContent, 'function');
+  assert.equal(typeof renderSettlementHubHTML, 'function');
+  assert.equal(typeof renderChronicleBookModalHTML, 'function');
+
+  // 2) [P] / [O] hotkey conflict resolved cleanly
+  const militaryDock = BOTTOM_DOCK.find(b => b.id === 'military');
+  const parchmentLens = MAP_LENSES.find(l => l.id === 'parchment_atlas');
+  assert.equal(militaryDock?.key, 'P', 'Black Banner dock shortcut must be [P]');
+  assert.equal(parchmentLens?.key, 'O', 'Parchment lens shortcut must be [O] (not conflicting with [P])');
+
+  // 3) Elector wiring & zero duplicate portraitSvgId across CANON_CHARACTERS
+  const northElector = SEVEN_ELECTORS.find(e => e.id === 'northern_marches');
+  const cityElector = SEVEN_ELECTORS.find(e => e.id === 'chartered_cities');
+  assert.equal(northElector?.characterId, 'valric_thornwall', 'Northern Marches Elector must wire to Marquess Valric Thornwall');
+  assert.equal(cityElector?.characterId, 'lysa_quill', 'Chartered Cities Elector must wire to Magister Lysa Quill');
+
+  const svgIds = CANON_CHARACTERS.map(c => c.portraitSvgId ?? c.cardId).filter(v => v != null);
+  assert.equal(new Set(svgIds).size, svgIds.length, 'Every CANON_CHARACTERS portraitSvgId must be strictly unique');
+  for (let n = 38; n <= 58; n++) {
+    assert.ok(svgIds.includes(n), `Missing updated/new portraitSvgId ${n}`);
+    assert.ok(fs.statSync(`assets/character-portraits/${n}.svg`).size >= 4000, `Missing rich SVG ${n}.svg`);
+  }
+
+  // 4) Settlement Hub renders ALL_COGNITIVE_NPCS including regional leaders & newly added Book I NPCs
+  const sim = new GameSimulation();
+  const valedornHtml = renderSettlementHubHTML(CANON_SETTLEMENTS.find(s => s.id === 'valedorn_city'), 'lords_hall', sim);
+  assert.ok(valedornHtml.includes('Master Corvin Hale') && valedornHtml.includes('High Justiciar Edwyn Marr'));
+  const wolfhavenHtml = renderSettlementHubHTML(CANON_SETTLEMENTS.find(s => s.id === 'wolfhaven'), 'lords_hall', sim);
+  assert.ok(wolfhavenHtml.includes('Castellan Boren Kael'), 'Settlement Hub must also display 12 regional leaders');
+});
+
+test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Black Banner Replacement Pipeline, 4 Multi-Stage Story Chains & Post-Battle Aftermath / Overland Siege', () => {
+  // 1) Reservist Workforce Trade-Off (0-1,800 reservists -> up to -22% mine/quarry/mill receipts + visible in Budget & Military drawers)
+  const sim = new GameSimulation();
+  assert.equal(sim.state.economy.activeLaborPenaltyPct, 0);
+  const baseAnnualReceipts = sim.state.economy.annualReceiptsSM;
+  const baseWeeklyReceipts = sim.state.economy.weeklyReceiptsSM;
+
+  sim.executeCommand({ type: 'CALL_RESERVISTS', count: 1200 });
+  assert.equal(sim.state.logistics.domainForces.reservistsCalled, 1200);
+  assert.ok(Math.abs(sim.state.economy.activeLaborPenaltyPct - 14.7) <= 0.1, `Expected ~14.7% penalty at 1,200 reservists, got ${sim.state.economy.activeLaborPenaltyPct}`);
+  assert.ok(sim.state.economy.annualReceiptsSM < baseAnnualReceipts, 'Mobilizing reservists must reduce annual receipts');
+  assert.ok(sim.state.economy.weeklyLaborLossSM > 0, 'Weekly labor loss SM must be positive when reservists are mobilized');
+
+  sim.executeCommand({ type: 'CALL_RESERVISTS', count: 1800 });
+  assert.equal(sim.state.logistics.domainForces.reservistsCalled, 1800);
+  assert.equal(sim.state.economy.activeLaborPenaltyPct, 22, 'Full 1,800 reservist callout must apply exact -22.0% labor penalty');
+  assert.ok(sim.state.economy.weeklyReceiptsSM < baseWeeklyReceipts);
+
+  const budgetHtml = renderDrawerContent('budget', sim);
+  const militaryHtml = renderDrawerContent('military', sim);
+  assert.ok(budgetHtml.includes('-22.0%') && budgetHtml.includes('Reservist Workforce Penalty'), 'Budget drawer must display exact active labor penalty');
+  assert.ok(militaryHtml.includes('-22.0%') && militaryHtml.includes('Fallen Veterans / Canon Replacement Pipeline'), 'Military drawer must display active labor penalty & replacement pipeline');
+
+  const treasuryBeforeWeek = sim.state.economy.treasurySM;
+  const expectedLoss = sim.state.economy.weeklyLaborLossSM;
+  const weekMsg = tickEconomyWeekly(sim.state.economy, sim.state.logistics);
+  assert.ok(weekMsg && weekMsg.includes('-22%'));
+  assert.equal(sim.state.economy.treasurySM, treasuryBeforeWeek - expectedLoss);
+
+  // 2) >30-Day Field March Attrition (and >18-Day Winter threshold) + Live NPC Parley Warning Injection
+  const marchSim = new GameSimulation();
+  const pp = marchSim.state.logistics.playerParty;
+  pp.locationId = 'valedorn_city'; // outside FRIENDLY_DEPOTS
+  pp.continuousFieldDays = 30;
+  const moraleBeforeAttrition = marchSim.state.logistics.blackBanner.morale;
+  const strengthBeforeAttrition = marchSim.state.logistics.blackBanner.mobilizedStrength;
+
+  tickLogisticsDaily(marchSim.state.logistics, marchSim.state.economy, false);
+  assert.equal(pp.continuousFieldDays, 31);
+  assert.ok(marchSim.state.logistics.blackBanner.morale < moraleBeforeAttrition, 'Exceeding 30 continuous field days must reduce Black Banner morale');
+  assert.ok(marchSim.state.logistics.blackBanner.mobilizedStrength < strengthBeforeAttrition, 'Exceeding 30 continuous field days must cause straggler attrition');
+  assert.ok(pp.stragglerAttritionTotal >= 1);
+  assert.ok(pp.fieldAttritionWarning && pp.fieldAttritionWarning.includes('31 continuous days'));
+
+  const npc = ALL_COGNITIVE_NPCS.find(c => c.id === 'cedric_ravenshield') || ALL_COGNITIVE_NPCS[0];
+  const promptPacket = buildCognitivePromptPacket({
+    character: npc,
+    simState: marchSim.state,
+    stanceId: 'marshal_discipline',
+    playerPrompt: 'Report on the column.'
+  });
+  assert.equal(promptPacket.worldContext.continuousFieldDays, 31);
+  assert.ok(promptPacket.worldContext.logisticsWarning.includes('31 continuous days'));
+  assert.ok(promptPacket.canonSnippets[0].startsWith('[LOGISTICS_ATTRITION_WARNING]'), 'Parley context must inject live field attrition warning');
+
+  // Resupplying at a friendly depot resets continuousFieldDays and clears warning
+  pp.locationId = 'blackthorne_keep';
+  pp.continuousFieldDays = 5;
+  pp.daysWithoutSupply = 5;
+  tickLogisticsDaily(marchSim.state.logistics, marchSim.state.economy, false);
+  assert.equal(pp.continuousFieldDays, 0);
+  assert.equal(pp.fieldAttritionWarning, null);
+
+  // 3) Black Banner Replacement Pipeline & 5) Post-Battle Aftermath Modal (Permanent veteran deaths vs wounded, 28/yr = 1 recruit per 13 days)
+  const pipeSim = new GameSimulation();
+  const bb = pipeSim.state.logistics.blackBanner;
+  assert.equal(bb.permanentDeaths, 0);
+  assert.equal(bb.replacementPoolYear, 28);
+
+  pipeSim.applyBattleAftermath({
+    victory: true,
+    playerCasualties: 10, // 3 permanent deaths (30%), 7 wounded
+    enemyCasualties: 140,
+    enemyPrisoners: 35,
+    battleTitle: 'Vanguard Clash at Red Fords'
+  });
+  assert.equal(bb.permanentDeaths, 3, 'Permanent veteran deaths must be recorded separately from wounded');
+  assert.equal(bb.wounded, 7, 'Recoverable wounded must be recorded separately from permanent deaths');
+  assert.equal(bb.totalSworn, 997);
+
+  // Verify Post-Battle Aftermath Modal & Field Triage before daily ticks
+  assert.ok(pipeSim.state.politics.pendingBattleAftermath, 'Completing a battle must populate pendingBattleAftermath');
+  assert.equal(pipeSim.state.politics.pendingBattleAftermath.choices.length, 4);
+  const aftermathHtml = renderBattleAftermathModalHTML(pipeSim);
+  assert.ok(
+    aftermathHtml.includes('Field Triage') &&
+    aftermathHtml.includes('Ransom Noble Captives') &&
+    aftermathHtml.includes('Parole Common Levies on Sworn Oath') &&
+    aftermathHtml.includes('Execute Oathbreakers Under Compact Law'),
+    'Post-Battle Aftermath Modal must render all 4 grounded decisions with previews'
+  );
+
+  const woundedBeforeTriage = pipeSim.state.logistics.blackBanner.wounded;
+  const activeBeforeTriage = pipeSim.state.logistics.blackBanner.mobilizedStrength;
+  assert.equal(pipeSim.executeCommand({ type: 'RESOLVE_BATTLE_AFTERMATH', choiceId: 'field_triage' }), true);
+  assert.equal(pipeSim.state.politics.pendingBattleAftermath, null, 'Resolving aftermath clears pendingBattleAftermath');
+  assert.ok(pipeSim.state.logistics.blackBanner.wounded < woundedBeforeTriage, 'Field Triage must return wounded veterans to active duty');
+  assert.ok(pipeSim.state.logistics.blackBanner.mobilizedStrength > activeBeforeTriage);
+
+  for (let d = 0; d < 13; d++) {
+    tickLogisticsDaily(pipeSim.state.logistics, pipeSim.state.economy, false);
+  }
+  assert.equal(bb.permanentDeaths, 2, 'After 13 days, 1 sworn replacement must graduate from the canon pipeline');
+  assert.equal(bb.replacementsInductedTotal, 1);
+  assert.equal(bb.totalSworn, 998);
+
+  // 4) 4 Multi-Part Branching Story Chains (12 cohesive stages, requiresFlag / setsFlag, strict idempotency)
+  assert.equal(STORY_ARC_CHAINS.length, 4);
+  for (const chain of STORY_ARC_CHAINS) {
+    assert.equal(chain.stages.length, 3, `Story chain ${chain.id} must have 3 linked stages`);
+  }
+
+  const arcSim = new GameSimulation();
+  // Stage 2 must be blocked before Stage 1 sets its flag
+  assert.equal(arcSim.triggerDilemma('evt_chain_crimson_2_challenge'), null, 'Stage 2 must not trigger before Stage 1 flag is set');
+  assert.ok(arcSim.triggerDilemma('evt_chain_crimson_1_courier'), 'Stage 1 must trigger when no flag is required');
+  assert.equal(
+    arcSim.executeCommand({
+      type: 'RESOLVE_DILEMMA',
+      eventId: 'evt_chain_crimson_1_courier',
+      choiceId: 'authenticate_vault_wax'
+    }),
+    true
+  );
+  assert.equal(arcSim.state.politics.storyFlags.flag_crimson_stage_1, true, 'Resolving Stage 1 must persist setsFlag in storyFlags');
+
+  // Now Stage 2 unlocks via hasRequiredStoryFlag
+  assert.equal(
+    hasRequiredStoryFlag(
+      arcSim.state.politics.storyFlags,
+      DILEMMA_EVENTS.find(e => e.id === 'evt_chain_crimson_2_challenge').requiresFlag
+    ),
+    true
+  );
+  assert.ok(arcSim.triggerDilemma('evt_chain_crimson_2_challenge'), 'Stage 2 must unlock after Stage 1 flag is set');
+  assert.equal(
+    arcSim.executeCommand({
+      type: 'RESOLVE_DILEMMA',
+      eventId: 'evt_chain_crimson_2_challenge',
+      choiceId: 'invoke_continuity_charter'
+    }),
+    true
+  );
+  assert.equal(arcSim.state.politics.storyFlags.flag_crimson_stage_2, true);
+  assert.ok(arcSim.triggerDilemma('evt_chain_crimson_3_caucus'), 'Stage 3 must unlock after Stage 2 flag is set');
+
+  // 6) Overland Fortress Siege State & Modal UI
+  const siegeSim = new GameSimulation();
+  assert.equal(siegeSim.executeCommand({ type: 'START_SIEGE', locationId: 'hollow_crown_citadel' }), true);
+  const siege = siegeSim.state.logistics.activeSieges.hollow_crown_citadel;
+  assert.ok(siege && siege.settlementId === 'hollow_crown_citadel');
+  const initialWalls = siege.wallIntegrityPct;
+  const initialGranary = siege.defenderGranaryDays;
+
+  assert.equal(siegeSim.executeCommand({ type: 'ADVANCE_SIEGE_WORKS', locationId: 'hollow_crown_citadel' }), true);
+  assert.equal(siege.timberSiegeWorksPct, 40);
+  assert.ok(siege.wallIntegrityPct < initialWalls, 'Advancing siege-works must weaken wall integrity');
+
+  siegeSim.tickActiveSiegesDaily();
+  assert.equal(siege.daysElapsed, 1);
+  assert.ok(siege.defenderGranaryDays < initialGranary, 'Daily siege tick must deplete defender granary days');
+
+  const siegeModalHtml = renderOverlandSiegeModalHTML(siegeSim, 'hollow_crown_citadel');
+  assert.ok(
+    siegeModalHtml.includes('Overland Fortress Siege') &&
+    siegeModalHtml.includes('Defender Granary Days Remaining') &&
+    siegeModalHtml.includes('Timber Siege-Works Progress'),
+    'Overland Siege Modal must render defender granary days, timber siege-works, and wall integrity'
+  );
+
+  assert.equal(siegeSim.executeCommand({ type: 'LIFT_SIEGE', locationId: 'hollow_crown_citadel' }), true);
+  assert.equal(siegeSim.state.logistics.activeSieges.hollow_crown_citadel, undefined);
+});
+
 

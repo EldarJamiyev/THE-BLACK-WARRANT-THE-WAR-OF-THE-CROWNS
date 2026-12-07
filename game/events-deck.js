@@ -28,6 +28,7 @@ const ELECTOR_SHORT_LABELS = {
 const NPC_SHORT_LABELS = {
   rovan_iii: 'Rovan III',
   cassian_garamov: 'Cassian',
+  serella_garamov: 'Serella',
   elsbeth_goldmere: 'Elsbeth',
   harlan_wycliffe: 'Harlan',
   isolde_valemont: 'Isolde',
@@ -35,9 +36,35 @@ const NPC_SHORT_LABELS = {
   aurelian_ix: 'Aurelian IX',
   ysra_hald: 'Ysra Hald',
   edric_aldricson: 'Edric',
+  roderic_vael: 'Roderic Vael',
+  maerwynn_solmere: 'Maerwynn',
   arslan_temur: 'Arslan',
   talia_ordel: 'Talia',
-  mahir_qadren: 'Mahir'
+  mahir_qadren: 'Mahir',
+  odran_voss: 'Odran Voss',
+  severic_nhal: 'Severic Nhal',
+  corvin_hale: 'Corvin Hale',
+  maeron_dusk: 'Maeron Dusk',
+  othric_pell: 'Othric Pell',
+  mirelle_ashcombe: 'Mirelle Ashcombe',
+  cedric_ashbourne: 'Ashbourne',
+  oswin_ironholt: 'Ironholt',
+  othmar_veyrmark: 'Othmar'
+};
+
+const STORY_FLAG_LABELS = {
+  flag_crimson_stage_1: 'Unlocks Conclave Challenge (Stage II)',
+  flag_crimson_stage_2: 'Unlocks Elector Caucus Vote (Stage III)',
+  flag_crimson_stage_3: 'Concludes Crimson Letter Arc',
+  flag_cipher_stage_1: 'Unlocks Voss Cipher Trace (Stage II)',
+  flag_cipher_stage_2: 'Unlocks Shadow Reckoning (Stage III)',
+  flag_cipher_stage_3: 'Concludes Shadow Cipher Arc',
+  flag_seals_stage_1: 'Unlocks Royal Archives Check (Stage II)',
+  flag_seals_stage_2: 'Unlocks Corroborated Finding (Stage III)',
+  flag_seals_stage_3: 'Concludes Seven Seals Inquiry',
+  flag_blackfen_stage_1: 'Unlocks Winter Convoy Escort (Stage II)',
+  flag_blackfen_stage_2: 'Unlocks Mid-Winter Granary Leverage (Stage III)',
+  flag_blackfen_stage_3: 'Concludes Blackfen Granary Arc'
 };
 
 function fmtSigned(n, unit = '') {
@@ -48,7 +75,10 @@ function fmtSigned(n, unit = '') {
 /**
  * Single source of truth: deterministically derives choice preview copy directly from `effects`.
  */
-export function formatChoiceEffectsPreview(effects = {}) {
+export function formatChoiceEffectsPreview(effectsOrChoice = {}) {
+  const effects = (effectsOrChoice && typeof effectsOrChoice === 'object' && effectsOrChoice.effects && typeof effectsOrChoice.effects === 'object')
+    ? effectsOrChoice.effects
+    : (effectsOrChoice || {});
   const parts = [];
   if (effects.treasurySM) {
     const sign = effects.treasurySM > 0 ? '+' : '';
@@ -86,7 +116,21 @@ export function formatChoiceEffectsPreview(effects = {}) {
       parts.push(`${who}: ${sub.join(', ')}`);
     }
   }
+  const flagKey = effects.setsFlag || effectsOrChoice?.setsFlag;
+  if (flagKey) {
+    parts.push(STORY_FLAG_LABELS[flagKey] || `Flag: ${flagKey}`);
+  }
   return parts.length ? parts.join(' · ') : 'Hold Current Position';
+}
+
+export const buildChoicePreview = formatChoiceEffectsPreview;
+
+export function hasRequiredStoryFlag(storyFlags = {}, requiresFlag = null) {
+  if (!requiresFlag) return true;
+  if (Array.isArray(requiresFlag)) {
+    return requiresFlag.some(f => Boolean(storyFlags && storyFlags[f]));
+  }
+  return Boolean(storyFlags && storyFlags[requiresFlag]);
 }
 
 const RAW_DILEMMA_EVENTS = [
@@ -730,17 +774,673 @@ const RAW_DILEMMA_EVENTS = [
         }
       }
     ]
+  },
+
+  // ============================================================================
+  // CHAIN A: THE CRIMSON-SEALED LETTER & ELECTOR CONCLAVE (3 STAGES)
+  // ============================================================================
+  {
+    id: 'evt_chain_crimson_1_courier',
+    chainId: 'crimson_letter_conclave',
+    stage: 1,
+    requiresFlag: null,
+    title: 'Arc I · Stage I: The Crimson-Sealed Letter at Frostgate',
+    category: 'Crimson-Sealed Letter & Conclave',
+    art: EXTENDED_ART_ASSETS.aldricIII,
+    minDay: 3,
+    summary: 'Exhausted Royal Herald Edwyn Marr arrives at Frostgate Outer Hall bearing King Aldric III’s Crimson-Sealed Letter and the duplicate Continuity Charter countersigned before Dawn Watch. Queen Isolde’s riders pursue two leagues behind to reclaim or suppress the packet.',
+    choices: [
+      {
+        id: 'authenticate_vault_wax',
+        label: 'Authenticate the Crimson Seal Against Blackthorne’s Vault Exemplar',
+        setsFlag: 'flag_crimson_stage_1',
+        effects: {
+          legality: 8,
+          honour: 6,
+          npcDelta: { id: 'serella_garamov', trust: 6, standing: 8 },
+          setsFlag: 'flag_crimson_stage_1',
+          chronicle: 'Lady Serella verified King Aldric III’s Crimson Seal impression against Blackthorne Keep’s constitutional register.'
+        }
+      },
+      {
+        id: 'shelter_royal_herald',
+        label: 'Grant Herald Edwyn Marr Armed Sanctuary Inside Blackthorne Keep',
+        setsFlag: 'flag_crimson_stage_1',
+        effects: {
+          treasurySM: -400,
+          honour: 8,
+          bannerMorale: 4,
+          npcDelta: { id: 'isolde_valemont', trust: -6, standing: 4, deterrence: 8 },
+          setsFlag: 'flag_crimson_stage_1',
+          chronicle: 'Granted armed sanctuary at Blackthorne Keep to the royal courier bearing Aldric III’s final dispatch.'
+        }
+      },
+      {
+        id: 'transcribe_seven_copies',
+        label: 'Have Scriptorium Strike Seven Certified Vellum Copies for the Electors',
+        setsFlag: 'flag_crimson_stage_1',
+        effects: {
+          treasurySM: -600,
+          legality: 10,
+          skillPoints: 1,
+          setsFlag: 'flag_crimson_stage_1',
+          chronicle: 'Dispatched certified notarized transcripts of the Crimson-Sealed Letter to all Seven Electors.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'evt_chain_crimson_2_challenge',
+    chainId: 'crimson_letter_conclave',
+    stage: 2,
+    requiresFlag: 'flag_crimson_stage_1',
+    title: 'Arc I · Stage II: The Valedorn Legitimacy Challenge',
+    category: 'Crimson-Sealed Letter & Conclave',
+    art: ART_ASSETS.factions.oathOfCrowns,
+    minDay: 6,
+    summary: 'At Lion Square in Valedorn, Queen Isolde Valemont and Duke Roderic Vael challenge the Crimson-Sealed Letter’s Continuity Charter, arguing that an absent northern Grand Duke cannot claim Regency or Recognition without surrendering the 200-man Black Banner cadre to High Throne command.',
+    choices: [
+      {
+        id: 'invoke_continuity_charter',
+        label: 'Present the Unbroken Continuity Charter & Refuse Banner Subordination',
+        setsFlag: 'flag_crimson_stage_2',
+        effects: {
+          legality: 10,
+          honour: 6,
+          npcDelta: { id: 'cedric_ashbourne', trust: 8, standing: 10 },
+          setsFlag: 'flag_crimson_stage_2',
+          chronicle: 'Upheld both the Crimson-Sealed Continuity Charter and the autonomous Black Banner articles before Lion Square.'
+        }
+      },
+      {
+        id: 'pledge_winter_grain_bond',
+        label: 'Back the Legal Brief with a 1,200 SM Winter Security Bond for Neutral Electors',
+        setsFlag: 'flag_crimson_stage_2',
+        effects: {
+          treasurySM: -1200,
+          legality: 6,
+          npcDelta: { id: 'othmar_veyrmark', trust: 10, standing: 8 },
+          setsFlag: 'flag_crimson_stage_2',
+          chronicle: 'Posted a 1,200 SM constitutional surety with Veyrmark’s chancery to anchor the Conclave docket.'
+        }
+      },
+      {
+        id: 'expose_vael_garrison_orders',
+        label: 'Produce Intercepted Pike-Muster Writs Showing Vael’s Coercion of the Docket',
+        setsFlag: 'flag_crimson_stage_2',
+        effects: {
+          dread: 6,
+          legality: 6,
+          npcDelta: { id: 'roderic_vael', trust: -8, standing: -4, deterrence: 10 },
+          setsFlag: 'flag_crimson_stage_2',
+          chronicle: 'Exposed Duke Roderic Vael’s attempt to pack the outer court gates prior to the Elector caucus.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'evt_chain_crimson_3_caucus',
+    chainId: 'crimson_letter_conclave',
+    stage: 3,
+    requiresFlag: 'flag_crimson_stage_2',
+    title: 'Arc I · Stage III: The Elector Caucus Vote at Valedorn',
+    category: 'Crimson-Sealed Letter & Conclave',
+    art: EXTENDED_ART_ASSETS.greatGathering,
+    minDay: 10,
+    summary: 'With the Crimson-Sealed Letter authenticated on the Conclave table, the Western Houses and neutral Electors convene in closed caucus to cast their preliminary recognition ballot toward the four-of-seven constitutional threshold.',
+    choices: [
+      {
+        id: 'seal_western_houses_compact',
+        label: 'Ratify the Constitutional Recognition Protocol with Lord Ashbourne',
+        setsFlag: 'flag_crimson_stage_3',
+        effects: {
+          legality: 10,
+          honour: 8,
+          boostElectorId: 'western_houses',
+          npcDelta: { id: 'cedric_ashbourne', trust: 10, standing: 12 },
+          setsFlag: 'flag_crimson_stage_3',
+          chronicle: 'Secured the Western Houses Elector vote through strict adherence to the Crimson-Sealed Continuity Charter.'
+        }
+      },
+      {
+        id: 'underwrite_veyrmark_neutrality',
+        label: 'Guarantee Veyrmark’s Silvercross Toll Immunity for Grand Duke Othmar’s Vote',
+        setsFlag: 'flag_crimson_stage_3',
+        effects: {
+          treasurySM: -1500,
+          legality: 6,
+          boostElectorId: 'veyrmark_elector',
+          npcDelta: { id: 'othmar_veyrmark', trust: 12, standing: 10 },
+          setsFlag: 'flag_crimson_stage_3',
+          chronicle: 'Won Veyrmark’s Elector ballot at the Conclave caucus by guaranteeing Silvercross border neutrality.'
+        }
+      },
+      {
+        id: 'demand_ironvale_charter_audit',
+        label: 'Bind Ironvale’s Elector Vote via Joint Foundry & Escort Guarantees',
+        setsFlag: 'flag_crimson_stage_3',
+        effects: {
+          treasurySM: -900,
+          honour: 6,
+          boostElectorId: 'ironvale_elector',
+          npcDelta: { id: 'oswin_ironholt', trust: 10, standing: 10 },
+          setsFlag: 'flag_crimson_stage_3',
+          chronicle: 'Locked in Lord Oswin Ironholt’s Elector ballot through a joint frontier foundry protection covenant.'
+        }
+      }
+    ]
+  },
+
+  // ============================================================================
+  // CHAIN B: THE SHADOW CIPHER (3 STAGES)
+  // ============================================================================
+  {
+    id: 'evt_chain_cipher_1_intercept',
+    chainId: 'shadow_cipher',
+    stage: 1,
+    requiresFlag: null,
+    title: 'Arc II · Stage I: The Shadow Cipher in the Upper Keep',
+    category: 'The Shadow Cipher',
+    art: ART_ASSETS.characters.odran,
+    minDay: 4,
+    summary: 'Master of Intelligence Odran Voss intercepts a double-salted tallow cylinder leaving Blackthorne’s upper rookery. The parchment inside uses a transposed seven-column numeral cipher reporting Black Banner patrol rotations and Frostgate gatehouse shifts.',
+    choices: [
+      {
+        id: 'silent_book_key_audit',
+        label: 'Authorize Odran Voss to Run a Silent Ink & Book-Key Audit',
+        setsFlag: 'flag_cipher_stage_1',
+        effects: {
+          treasurySM: -500,
+          spyBoost: { targetId: 'valedorn_city', amount: 10 },
+          npcDelta: { id: 'odran_voss', trust: 8, standing: 8 },
+          setsFlag: 'flag_cipher_stage_1',
+          chronicle: 'Ordered Odran Voss to trace the seven-column tallow cipher without alerting the Upper Keep.'
+        }
+      },
+      {
+        id: 'seed_canary_schedule',
+        label: 'Replace the Cylinder with a Canary Patrol Schedule to Trap the Handler',
+        setsFlag: 'flag_cipher_stage_1',
+        effects: {
+          legality: 4,
+          skillPoints: 1,
+          spyBoost: { targetId: 'blackfen', amount: 8 },
+          setsFlag: 'flag_cipher_stage_1',
+          chronicle: 'Planted marked patrol tables inside the outgoing cylinder to identify the southern relay desk.'
+        }
+      },
+      {
+        id: 'double_keep_night_watch',
+        label: 'Place 200 Central Cadre Sentries on Every Scriptorium & Rookery Stair',
+        setsFlag: 'flag_cipher_stage_1',
+        effects: {
+          dread: 6,
+          bannerMorale: 4,
+          legality: 4,
+          setsFlag: 'flag_cipher_stage_1',
+          chronicle: 'Locked down Blackthorne Keep’s upper corridors while Odran Voss decoded the intercepted cylinder.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'evt_chain_cipher_2_trace',
+    chainId: 'shadow_cipher',
+    stage: 2,
+    requiresFlag: 'flag_cipher_stage_1',
+    title: 'Arc II · Stage II: Odran Voss Traces Cassian & Master Severic Nhal',
+    category: 'The Shadow Cipher',
+    art: ART_ASSETS.characters.serellaCassian,
+    minDay: 8,
+    summary: 'Odran Voss lays two matching ink-blotter impressions before Eldar: thecanary numerals passed from Lord Cassian Garamov’s private study to a Veiled Court debt-broker in Valedorn run by Master Severic Nhal, who holds Cassian’s old gaming and surety notes.',
+    choices: [
+      {
+        id: 'turn_channel_against_nhal',
+        label: 'Feed Severic Nhal Forged Frostgate Weakness Reports Through Cassian’s Desk',
+        setsFlag: 'flag_cipher_stage_2',
+        effects: {
+          spyBoost: { targetId: 'valedorn_city', amount: 12 },
+          npcDelta: { id: 'severic_nhal', trust: -6, standing: -4, deterrence: 10 },
+          skillPoints: 1,
+          setsFlag: 'flag_cipher_stage_2',
+          chronicle: 'Turned Severic Nhal’s cipher conduit into a controlled deception channel under Odran Voss.'
+        }
+      },
+      {
+        id: 'seize_nhal_debt_ledgers',
+        label: 'Dispatch Cipher Agents to Buy Out & Seize Nhal’s Debt Ledgers in Valedorn',
+        setsFlag: 'flag_cipher_stage_2',
+        effects: {
+          treasurySM: -1100,
+          legality: 6,
+          exposeVeiledLead: true,
+          npcDelta: { id: 'odran_voss', trust: 10, standing: 8 },
+          setsFlag: 'flag_cipher_stage_2',
+          chronicle: 'Seized Master Severic Nhal’s Valedorn debt book to sever Veiled Court leverage over House Garamov.'
+        }
+      },
+      {
+        id: 'summon_serella_witness',
+        label: 'Bring Lady Serella & Grand Duchess Aliya to Witness the Cipher Proof',
+        setsFlag: 'flag_cipher_stage_2',
+        effects: {
+          legality: 8,
+          honour: 6,
+          aliyaBond: 6,
+          npcDelta: { id: 'serella_garamov', trust: 8, standing: 8 },
+          setsFlag: 'flag_cipher_stage_2',
+          chronicle: 'Convened a sealed family evidentiary review with Aliya and Serella before confronting Cassian.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'evt_chain_cipher_3_reckoning',
+    chainId: 'shadow_cipher',
+    stage: 3,
+    requiresFlag: 'flag_cipher_stage_2',
+    title: 'Arc II · Stage III: Confrontation or Quiet Containment in the Vault',
+    category: 'The Shadow Cipher',
+    art: ART_ASSETS.characters.cassian,
+    minDay: 13,
+    summary: 'Summoned beneath the iron lamps of Blackthorne’s Vault Chamber, Lord Cassian Garamov pales as Odran Voss sets the decoded tallow cylinder and Master Severic Nhal’s counter-signet upon the slate table.',
+    choices: [
+      {
+        id: 'formal_compact_tribunal',
+        label: 'Strip Cassian’s Signet in Open Family Council & Blacklist Severic Nhal',
+        setsFlag: 'flag_cipher_stage_3',
+        effects: {
+          legality: 10,
+          honour: 8,
+          dread: 6,
+          exposeVeiledLead: true,
+          npcDelta: { id: 'cassian_garamov', trust: -10, standing: -8, deterrence: 14 },
+          setsFlag: 'flag_cipher_stage_3',
+          chronicle: 'Placed Cassian under formal Blackthorne ward supervision and broke Severic Nhal’s spy ring.'
+        }
+      },
+      {
+        id: 'quiet_containment_double_agent',
+        label: 'Spare Cassian Public Ruin on Oath to Serve as Voss’s Monitored Double-Courier',
+        setsFlag: 'flag_cipher_stage_3',
+        effects: {
+          mercy: 8,
+          honour: 4,
+          spyBoost: { targetId: 'valedorn_city', amount: 14 },
+          npcDelta: { id: 'cassian_garamov', trust: 14, standing: 6, deterrence: 8 },
+          setsFlag: 'flag_cipher_stage_3',
+          chronicle: 'Contained the Upper Keep leak quietly, binding a repentant Cassian under Odran Voss’s counter-cipher watch.'
+        }
+      },
+      {
+        id: 'ransom_nhal_network',
+        label: 'Roll Up Nhal’s Valedorn Factors & Confiscate Their Silver Escrow',
+        setsFlag: 'flag_cipher_stage_3',
+        effects: {
+          treasurySM: 1800,
+          dread: 8,
+          legality: 4,
+          npcDelta: { id: 'severic_nhal', trust: -12, standing: -10, deterrence: 14 },
+          setsFlag: 'flag_cipher_stage_3',
+          chronicle: 'Confiscated 1,800 SM from Master Severic Nhal’s Valedorn escrow while shutting down his courier drop.'
+        }
+      }
+    ]
+  },
+
+  // ============================================================================
+  // CHAIN C: THE SEVEN SEALS INQUIRY (3 STAGES)
+  // ============================================================================
+  {
+    id: 'evt_chain_seals_1_anomaly',
+    chainId: 'seven_seals_inquiry',
+    stage: 1,
+    requiresFlag: null,
+    title: 'Arc III · Stage I: Master Corvin Hale’s Medical & Archive Anomaly',
+    category: 'The Seven Seals Inquiry',
+    art: ART_ASSETS.locations.hollowCrown,
+    minDay: 5,
+    summary: 'Royal Physician Master Corvin Hale smuggles his private infirmary ledger out of Valedorn: King Aldric III’s final night-draught contained grey ash-salts matching mineral residue catalogued in the pre-imperial Seven Seals survey rolls.',
+    choices: [
+      {
+        id: 'commission_elowen_assay',
+        label: 'Have Mistress Elowen & Corvin Hale Run a Chemical Assay in Blackthorne Infirmary',
+        setsFlag: 'flag_seals_stage_1',
+        effects: {
+          treasurySM: -500,
+          legality: 6,
+          honour: 6,
+          npcDelta: { id: 'corvin_hale', trust: 10, standing: 8 },
+          setsFlag: 'flag_seals_stage_1',
+          chronicle: 'Commissioned a grounded apothecary assay of Aldric III’s cup residue with Master Corvin Hale and Mistress Elowen.'
+        }
+      },
+      {
+        id: 'compare_three_lanterns_folio',
+        label: 'Cross-Reference Hale’s Notes Against Blackthorne’s First Compact Survey Plates',
+        setsFlag: 'flag_seals_stage_1',
+        effects: {
+          legality: 8,
+          skillPoints: 1,
+          npcDelta: { id: 'corvin_hale', trust: 6, standing: 8 },
+          setsFlag: 'flag_seals_stage_1',
+          chronicle: 'Matched the mineral salts in Corvin Hale’s medical notes to the eastern basalt strata beyond the Monolith.'
+        }
+      },
+      {
+        id: 'seal_medical_deposition',
+        label: 'Record Corvin Hale’s Sworn Deposition Under High Court Evidentiary Lock',
+        setsFlag: 'flag_seals_stage_1',
+        effects: {
+          legality: 10,
+          honour: 4,
+          dread: 4,
+          setsFlag: 'flag_seals_stage_1',
+          chronicle: 'Placed Master Corvin Hale’s medical deposition under witnessed High Court seal at Blackthorne Keep.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'evt_chain_seals_2_archives',
+    chainId: 'seven_seals_inquiry',
+    stage: 2,
+    requiresFlag: 'flag_seals_stage_1',
+    title: 'Arc III · Stage II: The Royal Archives Cross-Check',
+    category: 'The Seven Seals Inquiry',
+    art: ART_ASSETS.locations.theMonolith,
+    minDay: 9,
+    summary: 'Archivist Maeron Dusk and Keeper Othric Pell uncover a missing folio index in the Royal Archives: three frontier boundary tablets from the Seven Seals survey were quietly requisitioned by eastern caravan factors six weeks before King Aldric III fell ill.',
+    choices: [
+      {
+        id: 'fund_archive_collation',
+        label: 'Fund Maeron Dusk & Othric Pell to Reconstruct the Requisition Chain',
+        setsFlag: 'flag_seals_stage_2',
+        effects: {
+          treasurySM: -800,
+          legality: 8,
+          npcDelta: { id: 'maeron_dusk', trust: 10, standing: 8 },
+          setsFlag: 'flag_seals_stage_2',
+          chronicle: 'Reconstructed the Royal Archives requisition ledger with Archivist Maeron Dusk and Keeper Othric Pell.'
+        }
+      },
+      {
+        id: 'dispatch_hollow_crown_scouts',
+        label: 'Send 4th Frostbow Outriders to Audit the Eastern Cairn & Monolith Passes',
+        setsFlag: 'flag_seals_stage_2',
+        effects: {
+          bannerMorale: 6,
+          spyBoost: { targetId: 'hollow_crown_citadel', amount: 12 },
+          npcDelta: { id: 'othric_pell', trust: 8, standing: 6 },
+          setsFlag: 'flag_seals_stage_2',
+          chronicle: 'Verified physical survey tamper marks along the eastern boundary stones facing Hollow Crown Citadel.'
+        }
+      },
+      {
+        id: 'subpoena_customs_manifests',
+        label: 'Match Archive Requisition Dates Against Frostgate & Goldmere Wagon Manifests',
+        setsFlag: 'flag_seals_stage_2',
+        effects: {
+          legality: 8,
+          skillPoints: 1,
+          spyBoost: { targetId: 'valedorn_city', amount: 8 },
+          setsFlag: 'flag_seals_stage_2',
+          chronicle: 'Linked the missing Seven Seals survey tablets to an unlicensed eastern baggage train.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'evt_chain_seals_3_finding',
+    chainId: 'seven_seals_inquiry',
+    stage: 3,
+    requiresFlag: 'flag_seals_stage_2',
+    title: 'Arc III · Stage III: Corroborated Finding of the Seven Seals Inquiry',
+    category: 'The Seven Seals Inquiry',
+    art: ART_ASSETS.factions.sevenElectors,
+    minDay: 15,
+    summary: 'Without rumour or superstition, Master Corvin Hale, Maeron Dusk, and Mistress Elowen deliver a fully corroborated evidentiary dossier: the Seven Seals tablets are engineered geological pass-keys and aqueduct survey markers, and the poison that killed Aldric III came from eastern pass contraband.',
+    choices: [
+      {
+        id: 'publish_corroborated_dossier',
+        label: 'Publish the Corroborated Medical & Survey Dossier Before the Seven Electors',
+        setsFlag: 'flag_seals_stage_3',
+        effects: {
+          legality: 12,
+          honour: 10,
+          boostElectorId: 'church_first_light',
+          npcDelta: { id: 'corvin_hale', trust: 12, standing: 12 },
+          setsFlag: 'flag_seals_stage_3',
+          chronicle: 'Published the corroborated Seven Seals forensic dossier, winning constitutional credibility across Valedorn.'
+        }
+      },
+      {
+        id: 'fortify_eastern_survey_locks',
+        label: 'Use the Reconstructed Survey Coordinates to Reinforce the 31 Frontier Watch Stations',
+        setsFlag: 'flag_seals_stage_3',
+        effects: {
+          treasurySM: -900,
+          bannerMorale: 10,
+          skillPoints: 1,
+          spyBoost: { targetId: 'hollow_crown_citadel', amount: 14 },
+          setsFlag: 'flag_seals_stage_3',
+          chronicle: 'Used the corroborated Seven Seals survey maps to harden Blackthorne’s eastern pass defenses.'
+        }
+      },
+      {
+        id: 'leverage_dossier_in_chancery',
+        label: 'Hold the Signed Original in Blackthorne’s Vault as Constitutional Leverage',
+        setsFlag: 'flag_seals_stage_3',
+        effects: {
+          legality: 8,
+          dread: 8,
+          skillPoints: 1,
+          npcDelta: { id: 'maeron_dusk', trust: 8, standing: 10, deterrence: 8 },
+          setsFlag: 'flag_seals_stage_3',
+          chronicle: 'Archived the corroborated Seven Seals inquiry under sovereign lock as unassailable legal leverage.'
+        }
+      }
+    ]
+  },
+
+  // ============================================================================
+  // CHAIN D: BLACKFEN & THE WINTER GRANARY (3 STAGES)
+  // ============================================================================
+  {
+    id: 'evt_chain_blackfen_1_toll',
+    chainId: 'blackfen_winter_granary',
+    stage: 1,
+    requiresFlag: null,
+    title: 'Arc IV · Stage I: Baroness Mirelle Ashcombe’s Causeway Toll Dispute',
+    category: 'Blackfen & The Winter Granary',
+    art: EXTENDED_ART_ASSETS.mirelleAshcombe,
+    minDay: 4,
+    summary: 'At the Twin Basalt Watchtowers of Blackfen Causeway, Baroness Mirelle Ashcombe imposes an emergency 14% axle-weight surcharge on Goldmere grain wagons bound for Frostgate, claiming southern pike requisitions have stripped her marsh causeway repair fund.',
+    choices: [
+      {
+        id: 'negotiate_compact_rebate',
+        label: 'Cite the Three-Survey Road Charter & Offer Ironvale Bridge-Spikes in Lieu of Coin',
+        setsFlag: 'flag_blackfen_stage_1',
+        effects: {
+          treasurySM: -400,
+          legality: 8,
+          honour: 4,
+          npcDelta: { id: 'mirelle_ashcombe', trust: 8, standing: 8 },
+          setsFlag: 'flag_blackfen_stage_1',
+          chronicle: 'Settled the Blackfen Causeway toll dispute with Baroness Mirelle Ashcombe using Ironvale hardware and charter precedent.'
+        }
+      },
+      {
+        id: 'prepay_sealed_transit_bond',
+        label: 'Pre-Pay a 1,100 SM Priority Transit Bond for Unhindered Grain Convoys',
+        setsFlag: 'flag_blackfen_stage_1',
+        effects: {
+          treasurySM: -1100,
+          pendingGrainImportsT: 120,
+          npcDelta: { id: 'mirelle_ashcombe', trust: 10, standing: 6 },
+          setsFlag: 'flag_blackfen_stage_1',
+          chronicle: 'Secured priority grain lane passage across Blackfen Causeway before the first marsh freeze.'
+        }
+      },
+      {
+        id: 'audit_blackfen_weighhouse',
+        label: 'Send Harlan Wycliffe’s Weigh-Clerks to Audit Blackfen’s Custom Scales',
+        setsFlag: 'flag_blackfen_stage_1',
+        effects: {
+          legality: 6,
+          dread: 6,
+          npcDelta: { id: 'mirelle_ashcombe', trust: -4, standing: 4, deterrence: 10 },
+          setsFlag: 'flag_blackfen_stage_1',
+          chronicle: 'Enforced strict weighbill audits at Blackfen’s Twin Basalt Watchtowers under Harlan Wycliffe.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'evt_chain_blackfen_2_convoy',
+    chainId: 'blackfen_winter_granary',
+    stage: 2,
+    requiresFlag: 'flag_blackfen_stage_1',
+    title: 'Arc IV · Stage II: The Late-Autumn Grain Convoy Escort & Reroute',
+    category: 'Blackfen & The Winter Granary',
+    art: ART_ASSETS.locations.blackfen,
+    minDay: 7,
+    summary: 'Early sleet slicks the flagstone causeway north of Goldmere as a 280-tonne grain convoy approaches the marsh crossings. Outriders report desperate foraging bands and unbadged toll-collectors shadowing the rear wagons.',
+    choices: [
+      {
+        id: 'escort_with_ravenshield_lancers',
+        label: 'Detail 3rd Ravenshield Outriders to Escort the Convoy Directly to Frostgate Yard',
+        setsFlag: 'flag_blackfen_stage_2',
+        effects: {
+          treasurySM: -500,
+          grainStoresT: 240,
+          bannerMorale: 6,
+          honour: 6,
+          setsFlag: 'flag_blackfen_stage_2',
+          chronicle: 'Escorted 240 tonnes of Goldmere grain safely into Blackthorne’s granaries without a single lost sack.'
+        }
+      },
+      {
+        id: 'reroute_via_greybridge_barges',
+        label: 'Reroute the Heavy Wagons Over Greybridge’s Stone Arches Under Armed Relay',
+        setsFlag: 'flag_blackfen_stage_2',
+        effects: {
+          treasurySM: -700,
+          pendingGrainImportsT: 280,
+          legality: 6,
+          npcDelta: { id: 'harlan_wycliffe', trust: 8, standing: 8 },
+          setsFlag: 'flag_blackfen_stage_2',
+          chronicle: 'Rerouted the 280-tonne winter grain convoy safely across Greybridge under Quartermaster Harlan Wycliffe.'
+        }
+      },
+      {
+        id: 'joint_ashcombe_marsh_patrol',
+        label: 'Share Escort Duties with Baroness Mirelle Ashcombe’s Causeway Wardens',
+        setsFlag: 'flag_blackfen_stage_2',
+        effects: {
+          treasurySM: -350,
+          grainStoresT: 180,
+          npcDelta: { id: 'mirelle_ashcombe', trust: 10, standing: 10 },
+          setsFlag: 'flag_blackfen_stage_2',
+          chronicle: 'Established a joint Blackfen-Frostgate convoy patrol with Baroness Mirelle Ashcombe.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'evt_chain_blackfen_3_granary',
+    chainId: 'blackfen_winter_granary',
+    stage: 3,
+    requiresFlag: 'flag_blackfen_stage_2',
+    title: 'Arc IV · Stage III: Mid-Winter Granary Rationing or Surplus Leverage',
+    category: 'Blackfen & The Winter Granary',
+    art: ART_ASSETS.locations.goldmere,
+    minDay: 12,
+    summary: 'Deep snows lock the high passes while Blackthorne’s stone granaries stand tallied by Grand Duchess Aliya and Harlan Wycliffe. Food-short southern marches and Goldmere factors petition for either emergency winter relief or binding Elector supply covenants.',
+    choices: [
+      {
+        id: 'leverage_surplus_for_goldmere_vote',
+        label: 'Sign a Binding Winter Buffer Covenant with Countess Elsbeth of Goldmere',
+        setsFlag: 'flag_blackfen_stage_3',
+        effects: {
+          grainStoresT: -150,
+          treasurySM: 1600,
+          boostElectorId: 'goldmere_elector',
+          npcDelta: { id: 'elsbeth_goldmere', trust: 12, standing: 12 },
+          setsFlag: 'flag_blackfen_stage_3',
+          chronicle: 'Leveraged Blackthorne’s secured winter granary buffer into a formal Elector compact with Countess Elsbeth of Goldmere.'
+        }
+      },
+      {
+        id: 'double_domain_hearth_reserves',
+        label: 'Commit the Granary Surplus to Domain Villages, Mine Kitchens & Banner Depots',
+        setsFlag: 'flag_blackfen_stage_3',
+        effects: {
+          grainStoresT: 160,
+          mercy: 12,
+          honour: 8,
+          bannerMorale: 8,
+          aliyaBond: 6,
+          setsFlag: 'flag_blackfen_stage_3',
+          chronicle: 'Fortified all 5 towns, 18 villages, and 9 mine kitchens with guaranteed mid-winter grain rations.'
+        }
+      },
+      {
+        id: 'charter_blackfen_winter_staple',
+        label: 'Establish a Permanent Regulated Winter Staple Yard with Baroness Ashcombe',
+        setsFlag: 'flag_blackfen_stage_3',
+        effects: {
+          treasurySM: 2100,
+          legality: 8,
+          npcDelta: { id: 'mirelle_ashcombe', trust: 10, standing: 12 },
+          setsFlag: 'flag_blackfen_stage_3',
+          chronicle: 'Chartered a lucrative winter staple exchange between Blackfen Causeway and Frostgate Yard (+2,100 SM).'
+        }
+      }
+    ]
   }
 ];
+
+export const STORY_ARC_CHAINS = Object.freeze([
+  {
+    id: 'crimson_letter_conclave',
+    title: 'The Crimson-Sealed Letter & Elector Conclave',
+    stages: ['evt_chain_crimson_1_courier', 'evt_chain_crimson_2_challenge', 'evt_chain_crimson_3_caucus']
+  },
+  {
+    id: 'shadow_cipher',
+    title: 'The Shadow Cipher',
+    stages: ['evt_chain_cipher_1_intercept', 'evt_chain_cipher_2_trace', 'evt_chain_cipher_3_reckoning']
+  },
+  {
+    id: 'seven_seals_inquiry',
+    title: 'The Seven Seals Inquiry',
+    stages: ['evt_chain_seals_1_anomaly', 'evt_chain_seals_2_archives', 'evt_chain_seals_3_finding']
+  },
+  {
+    id: 'blackfen_winter_granary',
+    title: 'Blackfen & The Winter Granary',
+    stages: ['evt_chain_blackfen_1_toll', 'evt_chain_blackfen_2_convoy', 'evt_chain_blackfen_3_granary']
+  }
+]);
 
 export const DILEMMA_EVENTS = Object.freeze(
   RAW_DILEMMA_EVENTS.map(ev => Object.freeze({
     ...ev,
+    requiresFlag: ev.requiresFlag || null,
     choices: Object.freeze(
-      ev.choices.map(ch => Object.freeze({
-        ...ch,
-        preview: formatChoiceEffectsPreview(ch.effects)
-      }))
+      ev.choices.map(ch => {
+        const flag = ch.setsFlag || ch.effects?.setsFlag || null;
+        const normalizedEffects = flag && !ch.effects?.setsFlag
+          ? Object.freeze({ ...ch.effects, setsFlag: flag })
+          : Object.freeze({ ...ch.effects });
+        return Object.freeze({
+          ...ch,
+          setsFlag: flag,
+          effects: normalizedEffects,
+          preview: formatChoiceEffectsPreview(normalizedEffects)
+        });
+      })
     )
   }))
 );
@@ -748,11 +1448,12 @@ export const DILEMMA_EVENTS = Object.freeze(
 export function pickNextTriggeredDilemma(simState) {
   const days = (simState?.meta?.totalDaysElapsed || 0) + 1;
   const seen = new Set(simState?.politics?.resolvedEventIds || []);
+  const storyFlags = simState?.politics?.storyFlags || {};
   const lastDay = simState?.politics?.lastEventDay || 0;
   // Never spam player: space organic events by >= 2 days, unless triggered cleanly
   if (days - lastDay < 2 && lastDay > 0) return null;
   for (const ev of DILEMMA_EVENTS) {
-    if (!seen.has(ev.id) && days >= ev.minDay) {
+    if (!seen.has(ev.id) && days >= ev.minDay && hasRequiredStoryFlag(storyFlags, ev.requiresFlag)) {
       return ev;
     }
   }

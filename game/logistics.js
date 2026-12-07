@@ -49,6 +49,18 @@ export const OUTFITS = Object.freeze({
   }
 });
 
+export const FRIENDLY_DEPOTS = Object.freeze(new Set([
+  'blackthorne_keep',
+  'blackthorne_ward',
+  'frostgate',
+  'ironvein',
+  'grimwater',
+  'greybridge',
+  'thornwell',
+  'high_crag_quarry',
+  'deepvein_camp'
+]));
+
 export function createInitialLogisticsState() {
   return {
     blackBanner: {
@@ -74,7 +86,11 @@ export function createInitialLogisticsState() {
       medicineChests: 18,
       morale: 94,
       fatigue: 8,
-      wounded: 0
+      wounded: 0,
+      permanentDeaths: 0,
+      replacementPoolYear: 28, // Slow canon replacement pipeline: 20–35 sworn/year (~1 recruit every 13 days)
+      replacementProgressDays: 0,
+      replacementsInductedTotal: 0
     },
     domainForces: {
       permanentSecurity: CANON_ANCHORS.domainPermanentSecurity, // 700
@@ -105,8 +121,13 @@ export function createInitialLogisticsState() {
       y: 3120,
       isEncamped: false,
       inSupply: true,
-      daysWithoutSupply: 0
-    }
+      daysWithoutSupply: 0,
+      continuousFieldDays: 0,
+      stragglerAttritionTotal: 0,
+      fieldAttritionWarning: null
+    },
+    activeSieges: {},
+    activeSiege: null
   };
 }
 
@@ -198,6 +219,7 @@ export function tickLogisticsHourly(logistics) {
 export function tickLogisticsDaily(logistics, economy, isWinter = false, isMountain = false, skillMods = {}) {
   const bb = logistics.blackBanner;
   const df = logistics.domainForces;
+  const pp = logistics.playerParty;
   const events = [];
 
   const activeMen = bb.mobilizedStrength;
@@ -205,8 +227,16 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
   const dailyGrainNeedT = (activeMen * 1.0) / 1000;
   const dailyFodderNeedT = (activeAnimals * 4.5) / 1000;
 
-  // Resupply from Domain stores if inside Blackthorne Keep / Domain interior
-  if (logistics.playerParty.locationId && ['blackthorne_keep', 'frostgate', 'ironvein', 'grimwater', 'greybridge'].includes(logistics.playerParty.locationId)) {
+  const atFriendlyDepot = Boolean(
+    pp.locationId
+    && FRIENDLY_DEPOTS.has(pp.locationId)
+    && (!pp.route || pp.route.length === 0)
+  );
+  const maxSafeFieldDays = isWinter ? 18 : 30;
+  const preseededUnsuppliedMarch = (pp.continuousFieldDays || 0) >= maxSafeFieldDays || (pp.daysWithoutSupply || 0) >= maxSafeFieldDays;
+
+  // Resupply from Domain stores if inside Blackthorne Keep / Domain interior depot
+  if (atFriendlyDepot && !preseededUnsuppliedMarch) {
     const grainTopUp = Math.min(24 - bb.carriedGrainT, Math.max(0, economy.grainStoresT - 200));
     if (grainTopUp > 0.1) {
       bb.carriedGrainT += grainTopUp;
@@ -217,24 +247,45 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
       bb.carriedFodderT += fodderTopUp;
       economy.fodderStoresT -= fodderTopUp;
     }
+    pp.continuousFieldDays = 0;
+    pp.daysWithoutSupply = 0;
+    pp.fieldAttritionWarning = null;
+  } else {
+    pp.continuousFieldDays = Math.max(pp.continuousFieldDays || 0, pp.daysWithoutSupply || 0) + 1;
+    pp.daysWithoutSupply = pp.continuousFieldDays;
   }
 
   bb.carriedGrainT = Math.max(0, bb.carriedGrainT - dailyGrainNeedT);
   bb.carriedFodderT = Math.max(0, bb.carriedFodderT - dailyFodderNeedT);
 
   if (bb.carriedGrainT <= 0.01) {
-    logistics.playerParty.inSupply = false;
-    logistics.playerParty.daysWithoutSupply++;
+    pp.inSupply = false;
+    pp.daysWithoutSupply = Math.max(pp.daysWithoutSupply || 0, 1);
     bb.morale = Math.max(15, bb.morale - 6);
     events.push('Supply shortage: Black Banner field rations depleted; morale dropping.');
   } else {
-    logistics.playerParty.inSupply = true;
-    logistics.playerParty.daysWithoutSupply = 0;
-    bb.morale = Math.min(100, bb.morale + 1);
+    pp.inSupply = true;
+    if (pp.continuousFieldDays <= maxSafeFieldDays) {
+      bb.morale = Math.min(100, bb.morale + 1);
+    }
+  }
+
+  // >30-day field march attrition (>18 days in winter) without resupplying at a friendly depot/settlement
+  if (pp.continuousFieldDays > maxSafeFieldDays) {
+    const moraleDrop = isWinter ? 5 : 3;
+    bb.morale = Math.max(15, bb.morale - moraleDrop);
+    const stragglerLoss = Math.min(Math.max(0, bb.mobilizedStrength - 40), isWinter ? 4 : 2);
+    if (stragglerLoss > 0) {
+      bb.mobilizedStrength -= stragglerLoss;
+      bb.wounded = (bb.wounded || 0) + stragglerLoss;
+      pp.stragglerAttritionTotal = (pp.stragglerAttritionTotal || 0) + stragglerLoss;
+    }
+    pp.fieldAttritionWarning = `Extended field march warning: Black Banner has marched ${pp.continuousFieldDays} continuous days without depot resupply (limit ${maxSafeFieldDays}d in ${isWinter ? 'winter' : 'open season'}) — morale -${moraleDrop}%/day, ${stragglerLoss} stragglers fell behind.`;
+    events.push(pp.fieldAttritionWarning);
   }
 
   // Winter cold attrition & gear wear when marching in high peaks
-  if (isWinter && isMountain && logistics.playerParty.route.length > 0) {
+  if (isWinter && isMountain && pp.route.length > 0) {
     const outfit = OUTFITS[logistics.equipment.activeOutfit] || OUTFITS.winter_cloak;
     const wear = 1.6 * outfit.coldAttritionMult;
     logistics.equipment.durability[outfit.id] = Math.max(10, logistics.equipment.durability[outfit.id] - wear);
@@ -244,9 +295,9 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
     }
   }
 
-  // Infirmary wounded recovery under Mistress Elowen & Field Medicine Mastery
-  if (bb.wounded > 0) {
-    const inKeep = logistics.playerParty.locationId === 'blackthorne_keep';
+  // Infirmary wounded recovery under Mistress Elowen & Field Medicine Mastery (only heals wounded when not under extended march attrition, never permanent deaths)
+  if (bb.wounded > 0 && pp.continuousFieldDays <= maxSafeFieldDays) {
+    const inKeep = pp.locationId === 'blackthorne_keep';
     const triageBonus = Math.floor((skillMods?.woundedRecoveryPct || 0) / 10);
     const dailyHeal = Math.min(bb.wounded, 2 + (inKeep ? 2 : 0) + triageBonus);
     if (dailyHeal > 0) {
@@ -254,6 +305,30 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
       bb.mobilizedStrength = Math.min(bb.totalSworn, bb.mobilizedStrength + dailyHeal);
       if (dailyHeal >= 3) {
         events.push(`Blackthorne Infirmary returned ${dailyHeal} recovered veterans to active Banner rolls.`);
+      }
+    }
+  }
+
+  // Black Banner Replacement Pipeline: permanent veteran deaths enter a slow canon pipeline (20–35 sworn/year, ~1 recruit every 13 days)
+  if ((bb.permanentDeaths || 0) > 0 && bb.totalSworn < CANON_ANCHORS.blackBannerSworn) {
+    const ratePerYear = Math.max(20, Math.min(35, bb.replacementPoolYear || 28));
+    const daysPerRecruit = Math.max(10, Math.round(365 / ratePerYear)); // 13 days at 28/yr
+    bb.replacementProgressDays = (bb.replacementProgressDays || 0) + 1;
+    if (bb.replacementProgressDays >= daysPerRecruit) {
+      bb.replacementProgressDays -= daysPerRecruit;
+      bb.permanentDeaths = Math.max(0, bb.permanentDeaths - 1);
+      bb.totalSworn = Math.min(CANON_ANCHORS.blackBannerSworn, bb.totalSworn + 1);
+      bb.fieldBillets = Math.min(
+        CANON_ANCHORS.blackBannerFieldBillets,
+        Math.max(0, bb.totalSworn - CANON_ANCHORS.blackBannerCentralCadre)
+      );
+      bb.replacementsInductedTotal = (bb.replacementsInductedTotal || 0) + 1;
+      const depletedCo = (bb.companies || []).find(c => (c.strength || 0) < (c.max || 160));
+      if (depletedCo) {
+        depletedCo.strength = Math.min(depletedCo.max || 160, (depletedCo.strength || 0) + 1);
+      }
+      if (bb.replacementsInductedTotal % 5 === 0 || bb.permanentDeaths === 0) {
+        events.push(`Black Banner Replacement Pipeline: Probationary sworn recruit inducted (${ratePerYear}/yr cadence · ${bb.permanentDeaths} fallen veteran billets remaining).`);
       }
     }
   }
@@ -280,11 +355,16 @@ export function switchOutfit(logistics, outfitId) {
 /**
  * Sync Tactical War-Table casualties, infirmary wounded, and company muster rolls
  * directly back into campaign logistics.
+ * Permanent veteran deaths are recorded separately from wounded and enter the slow canon replacement pipeline (20–35 sworn/yr).
  */
 export function applyTacticalAftermath(logistics, aftermath) {
   const bb = logistics.blackBanner;
-  const totalLosses = Math.max(0, Math.round(aftermath?.playerLosses || 0));
-  const recoverable = Math.max(0, Math.min(totalLosses, Math.round(aftermath?.woundedRecoverable || 0)));
+  const rawLosses = aftermath?.playerLosses ?? aftermath?.playerCasualties ?? 0;
+  const totalLosses = Math.max(0, Math.round(rawLosses));
+  const rawRecoverable = aftermath?.woundedRecoverable != null
+    ? aftermath.woundedRecoverable
+    : Math.round(totalLosses * 0.7);
+  const recoverable = Math.max(0, Math.min(totalLosses, Math.round(rawRecoverable)));
   const fatalities = Math.max(0, totalLosses - recoverable);
 
   // Deduct permanent fatalities across companies proportionally (preserving >= 40 cadre minimum)
@@ -292,6 +372,14 @@ export function applyTacticalAftermath(logistics, aftermath) {
   const maxDeduct = Math.max(0, bb.mobilizedStrength - minFloor);
   const actualDeduct = Math.min(fatalities, maxDeduct);
   bb.mobilizedStrength = Math.max(minFloor, bb.mobilizedStrength - actualDeduct);
+
+  // Record permanent veteran deaths separately from wounded; they cannot be refilled instantly with gold
+  bb.permanentDeaths = (bb.permanentDeaths || 0) + actualDeduct;
+  bb.totalSworn = Math.max(
+    CANON_ANCHORS.blackBannerCentralCadre,
+    CANON_ANCHORS.blackBannerSworn - bb.permanentDeaths
+  );
+  bb.fieldBillets = Math.max(0, bb.totalSworn - CANON_ANCHORS.blackBannerCentralCadre);
 
   let remainingToDeduct = actualDeduct;
   for (const co of (bb.companies || [])) {
@@ -308,6 +396,7 @@ export function applyTacticalAftermath(logistics, aftermath) {
 
   return {
     fatalities: actualDeduct,
+    permanentDeathsTotal: bb.permanentDeaths,
     woundedAdded: recoverable,
     remainingStrength: bb.mobilizedStrength
   };

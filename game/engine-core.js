@@ -14,6 +14,7 @@ import { CHRONICLE_BOOK_META, CHRONICLE_SURVEY_SECTORS, HISTORICAL_MILESTONES_CO
 import { createSeededRng } from './world-scale-manifest.js';
 import { ProvinceGraph } from './province-graph.js';
 import {
+  FRIENDLY_DEPOTS,
   createInitialLogisticsState,
   orderBlackBannerMuster,
   computeMarchSpeedKmDay,
@@ -25,6 +26,8 @@ import {
 } from './logistics.js';
 import {
   createInitialEconomyState,
+  recalculateBudgetProjection,
+  tickEconomyWeekly,
   queueBuilding,
   orderGrainImport,
   tickEconomyDaily,
@@ -45,7 +48,12 @@ import {
   setMunicipalOrdinance
 } from './dynasty-romance.js';
 import { MASTERY_MATRIX_1000, computeActiveSkillModifiers } from './skill-matrix.js';
-import { DILEMMA_EVENTS, pickNextTriggeredDilemma } from './events-deck.js';
+import {
+  DILEMMA_EVENTS,
+  pickNextTriggeredDilemma,
+  hasRequiredStoryFlag,
+  formatChoiceEffectsPreview
+} from './events-deck.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
 
@@ -105,6 +113,7 @@ export class GameSimulation {
     logistics.playerParty.y = startNode.y;
 
     const economy = createInitialEconomyState();
+    recalculateBudgetProjection(economy, logistics);
     const parties = createInitialAutonomousParties(this.graph);
 
     return {
@@ -169,8 +178,11 @@ export class GameSimulation {
         aliyaBond: 86,
         successionOrder: ['Eligible Descendants', 'Serella Garamov', 'Cassian Garamov', 'High Court-Confirmed Dynast'],
         resolvedEventIds: [],
+        storyFlags: {},
         lastEventDay: 0,
-        activeDilemma: null
+        activeDilemma: null,
+        pendingBattleAftermath: null,
+        lastResolvedBattleAftermath: null
       },
       dynasty: createInitialDynastyState(),
       morality: {
@@ -313,9 +325,10 @@ export class GameSimulation {
       case 'CALL_RESERVISTS': {
         const target = Math.max(0, Math.min(s.logistics.domainForces.reservistsMax, cmd.count));
         s.logistics.domainForces.reservistsCalled = target;
+        recalculateBudgetProjection(s.economy, s.logistics);
         feedback = target > 0
-          ? `Domain emergency reservists mobilized: ${target.toLocaleString()} militia (economic disruption begins after 30 days).`
-          : 'Domain emergency reservists dismissed back to farms and mines.';
+          ? `Domain emergency reservists mobilized: ${target.toLocaleString()} militia (mine, quarry & mill output -${s.economy.activeLaborPenaltyPct.toFixed(1)}% · -${s.economy.weeklyLaborLossSM.toLocaleString()} SM/wk).`
+          : 'Domain emergency reservists dismissed back to farms, quarries, and mines (0.0% labor penalty).';
         this.logChronicle('Domain Defence', feedback);
         break;
       }
@@ -355,6 +368,7 @@ export class GameSimulation {
 
       case 'SET_TAX_RATE': {
         s.economy.taxRatePct = Math.max(6, Math.min(16, Number(cmd.rate) || 10));
+        recalculateBudgetProjection(s.economy, s.logistics);
         feedback = `Domain hearth & land assessment set to ${s.economy.taxRatePct}%.`;
         break;
       }
@@ -542,6 +556,34 @@ export class GameSimulation {
         break;
       }
 
+      case 'RESOLVE_BATTLE_AFTERMATH': {
+        const res = this.resolveBattleAftermath(cmd.choiceId);
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        break;
+      }
+
+      case 'START_SIEGE': {
+        const res = this.startOverlandSiege(cmd.settlementId || cmd.locationId || s.logistics.playerParty.locationId);
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        break;
+      }
+
+      case 'ADVANCE_SIEGE_WORKS': {
+        const res = this.advanceOverlandSiegeWorks(cmd.settlementId || cmd.locationId || s.logistics.playerParty.locationId, cmd.workType || 'timber_engines');
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        break;
+      }
+
+      case 'LIFT_SIEGE': {
+        const res = this.liftOverlandSiege(cmd.settlementId || cmd.locationId || s.logistics.playerParty.locationId);
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        break;
+      }
+
       case 'RESOLVE_DILEMMA': {
         const active = s.politics.activeDilemma;
         if (!active || cmd.eventId !== active.id) {
@@ -554,6 +596,11 @@ export class GameSimulation {
           s.politics.activeDilemma = null;
           commandApplied = false;
           feedback = 'Dilemma already resolved.';
+          break;
+        }
+        if (!hasRequiredStoryFlag(s.politics.storyFlags, active.requiresFlag)) {
+          commandApplied = false;
+          feedback = 'Prerequisite story arc stage not yet completed.';
           break;
         }
         const choice = active.choices?.find(c => c.id === cmd.choiceId);
@@ -612,6 +659,14 @@ export class GameSimulation {
             el.leaning = 'eldar_garamov';
           }
         }
+        if (!s.politics.storyFlags || typeof s.politics.storyFlags !== 'object') {
+          s.politics.storyFlags = {};
+        }
+        const flagKey = choice.setsFlag || eff.setsFlag || null;
+        if (flagKey) {
+          s.politics.storyFlags[flagKey] = true;
+        }
+        s.politics.storyFlags[`${active.id}:${choice.id}`] = true;
         s.politics.resolvedEventIds.push(active.id);
         s.politics.lastEventDay = (s.meta.totalDaysElapsed || 0) + 1;
         s.politics.activeDilemma = null;
@@ -743,6 +798,9 @@ export class GameSimulation {
       }
       for (const ev of ecoEvents) this.logChronicle('Economy', ev);
 
+      const siegeEvents = this.tickActiveSiegesDaily();
+      for (const ev of siegeEvents) this.logChronicle('Siege Works', ev);
+
       const factionEvents = tickDailyFactionAI(s, this.graph, this.rng);
       for (const ev of factionEvents) this.logChronicle('Geopolitics', ev);
 
@@ -758,6 +816,10 @@ export class GameSimulation {
 
       // 6. Weekly Pulse
       if (s.meta.totalDaysElapsed % 7 === 0) {
+        const weeklyLedgerMsg = tickEconomyWeekly(s.economy, s.logistics);
+        if ((s.logistics.domainForces.reservistsCalled || 0) > 0) {
+          this.logChronicle('Treasury', weeklyLedgerMsg);
+        }
         const aiEvents = tickUtilityAIWeekly(s, this.graph, this.rng);
         for (const ev of aiEvents) this.logChronicle('Intelligence', ev);
       }
@@ -801,6 +863,11 @@ export class GameSimulation {
       if (pp.routeIndex >= pp.route.length - 1) {
         pp.route = [];
         pp.targetNodeId = null;
+        if (FRIENDLY_DEPOTS.has(toId)) {
+          pp.continuousFieldDays = 0;
+          pp.daysWithoutSupply = 0;
+          pp.fieldAttritionWarning = null;
+        }
         this.logChronicle('Arrival', `Grand Duke Eldar's company arrived at ${toNode.name}.`);
         this.emit('arrived', toNode);
       }
@@ -864,14 +931,15 @@ export class GameSimulation {
 
   triggerDilemma(eventId = null) {
     const seen = new Set(this.state.politics.resolvedEventIds || []);
+    const storyFlags = this.state.politics.storyFlags || {};
     if (eventId && seen.has(eventId)) return null;
     if (this.state.politics.activeDilemma && (!eventId || this.state.politics.activeDilemma.id === eventId)) {
       return this.state.politics.activeDilemma;
     }
     const ev = eventId
       ? DILEMMA_EVENTS.find(d => d.id === eventId)
-      : DILEMMA_EVENTS.find(d => !seen.has(d.id));
-    if (!ev) return null;
+      : DILEMMA_EVENTS.find(d => !seen.has(d.id) && hasRequiredStoryFlag(storyFlags, d.requiresFlag));
+    if (!ev || !hasRequiredStoryFlag(storyFlags, ev.requiresFlag)) return null;
     this.state.politics.activeDilemma = ev;
     this.state.meta.paused = true;
     this.emit('dilemma', ev);
@@ -895,11 +963,235 @@ export class GameSimulation {
       s.skills.skillPoints = (s.skills.skillPoints || 0) + 1;
     }
     const label = aftermath.title || aftermath.scenarioId || 'Field Engagement';
-    const message = `${label}: ${String(aftermath.outcome || 'resolved').toUpperCase()} (${lossSync.fatalities} slain, ${lossSync.woundedAdded} wounded in infirmary, ${aftermath.enemyLosses || 0} enemy casualties, +${aftermath.ransomValueSM || 0} SM ransoms).`;
+    const enemyLosses = Math.max(0, Math.round(aftermath.enemyLosses || 120));
+    const prisonersCaptured = Math.max(16, Math.round(enemyLosses * (aftermath.outcome === 'victory' ? 0.35 : 0.12)));
+    const nobleCaptives = Math.max(2, Math.round(prisonersCaptured * 0.14));
+    const triageSaveCount = Math.max(4, Math.min(s.logistics.blackBanner.wounded || 8, Math.ceil(Math.max(8, lossSync.woundedAdded) * 0.5)));
+    const nobleRansomBonusSM = nobleCaptives * 220;
+
+    s.politics.pendingBattleAftermath = {
+      id: `aftermath_${s.meta.totalHoursElapsed}_${(s.meta.battlesWon || 0) + (s.meta.battlesLost || 0)}`,
+      title: label,
+      outcome: aftermath.outcome || 'victory',
+      fatalities: lossSync.fatalities,
+      permanentDeathsTotal: lossSync.permanentDeathsTotal,
+      woundedAdded: lossSync.woundedAdded,
+      currentWounded: s.logistics.blackBanner.wounded,
+      enemyLosses,
+      prisonersCaptured,
+      nobleCaptives,
+      baseRansomCollectedSM: aftermath.ransomValueSM || 0,
+      resolved: false,
+      choices: [
+        {
+          id: 'field_triage',
+          label: 'Field Triage (Mistress Elowen & Blackthorne Infirmary)',
+          description: `Spend 2 Medicine Chests and 240 SM in boiled spirits & suture linen to save ${triageSaveCount} wounded veterans back into active Black Banner rolls.`,
+          effects: {
+            treasurySM: -240,
+            medicineChests: -2,
+            woundedRecovered: triageSaveCount,
+            honour: 4,
+            mercy: 8
+          },
+          preview: `-240 SM · -2 Medicine Chests · -${triageSaveCount} Wounded (+${triageSaveCount} Active Banner) · +4 Honour · +8 Mercy`
+        },
+        {
+          id: 'ransom_captives',
+          label: 'Ransom Noble Captives Under Heralds’ Seal',
+          description: `Exchange ${nobleCaptives} captured bannerets and knights through neutral chancery factors for silver indemnity.`,
+          effects: {
+            treasurySM: nobleRansomBonusSM,
+            honour: 0,
+            legality: 4
+          },
+          preview: `+${nobleRansomBonusSM.toLocaleString()} SM · +0 Honour (Neutral) · +4 Legality`
+        },
+        {
+          id: 'parole_levies',
+          label: 'Parole Common Levies on Sworn Oath',
+          description: `Release ${prisonersCaptured} conscripted footmen on sworn oath never to bear arms north of Frostgate or Greybridge again.`,
+          effects: {
+            honour: 10,
+            mercy: 12,
+            legality: 4
+          },
+          preview: '+10 Honour · +12 Mercy · +4 Legality'
+        },
+        {
+          id: 'execute_oathbreakers',
+          label: 'Execute Oathbreakers Under Compact Law',
+          description: 'Enforce the iron border articles of the Black Warrant against armed trespassers who crossed the closed frontier.',
+          effects: {
+            dread: 14,
+            mercy: -10,
+            legality: 4
+          },
+          preview: '+14 Dread · -10 Mercy · +4 Legality'
+        }
+      ]
+    };
+
+    const message = `${label}: ${String(aftermath.outcome || 'resolved').toUpperCase()} (${lossSync.fatalities} slain, ${lossSync.woundedAdded} wounded in infirmary, ${enemyLosses} enemy casualties, ${prisonersCaptured} prisoners captured, +${aftermath.ransomValueSM || 0} SM ransoms).`;
     this.logChronicle('Tactical Battle', message);
     this.evaluateCampaignEndings();
+    this.emit('battleAftermath', s.politics.pendingBattleAftermath);
     this.emit('stateChanged', s);
-    return { ok: true, message, lossSync };
+    return { ok: true, message, lossSync, pendingAftermath: s.politics.pendingBattleAftermath };
+  }
+
+  resolveBattleAftermath(choiceId) {
+    const s = this.state;
+    const pending = s.politics.pendingBattleAftermath;
+    if (!pending || pending.resolved) {
+      return { ok: false, message: 'No pending battle aftermath decision.' };
+    }
+    const choice = (pending.choices || []).find(c => c.id === choiceId);
+    if (!choice) {
+      return { ok: false, message: 'Invalid post-battle aftermath decision.' };
+    }
+    const eff = choice.effects || {};
+    const bb = s.logistics.blackBanner;
+    if ((eff.treasurySM || 0) < 0 && s.economy.treasurySM + eff.treasurySM < 0) {
+      return { ok: false, message: `Insufficient treasury (${Math.abs(eff.treasurySM)} SM required for field triage).` };
+    }
+    if ((eff.medicineChests || 0) < 0 && (bb.medicineChests || 0) + eff.medicineChests < 0) {
+      return { ok: false, message: 'Insufficient Medicine Chests in baggage train for field triage.' };
+    }
+
+    if (eff.treasurySM) s.economy.treasurySM = Math.max(0, s.economy.treasurySM + eff.treasurySM);
+    if (eff.medicineChests) bb.medicineChests = Math.max(0, (bb.medicineChests || 0) + eff.medicineChests);
+    if (eff.woundedRecovered) {
+      const actualSaved = Math.min(bb.wounded || 0, eff.woundedRecovered);
+      bb.wounded = Math.max(0, (bb.wounded || 0) - actualSaved);
+      bb.mobilizedStrength = Math.min(bb.totalSworn, bb.mobilizedStrength + actualSaved);
+      this.awardSkillXp('medicine', 18);
+    }
+    if (eff.honour) s.morality.honour = Math.max(-100, Math.min(100, s.morality.honour + eff.honour));
+    if (eff.legality) s.morality.legality = Math.max(-100, Math.min(100, s.morality.legality + eff.legality));
+    if (eff.dread) s.morality.dread = Math.max(-100, Math.min(100, s.morality.dread + eff.dread));
+    if (eff.mercy) s.morality.mercy = Math.max(-100, Math.min(100, s.morality.mercy + eff.mercy));
+
+    pending.resolved = true;
+    pending.chosenChoiceId = choice.id;
+    s.politics.lastResolvedBattleAftermath = { ...pending };
+    s.politics.pendingBattleAftermath = null;
+
+    const msg = `Post-Battle Aftermath (${pending.title}): ${choice.label} (${choice.preview}).`;
+    this.logChronicle('Battle Aftermath', msg);
+    this.evaluateCampaignEndings();
+    this.emit('stateChanged', s);
+    return { ok: true, message: msg, choice };
+  }
+
+  startOverlandSiege(settlementId) {
+    const s = this.state;
+    const targetId = settlementId || s.logistics.playerParty.locationId || 'frostgate';
+    const node = this.graph.getNode(targetId) || CANON_SETTLEMENTS.find(x => x.id === targetId) || { id: targetId, name: targetId, polityId: 'valedorn' };
+    if (!s.logistics.activeSieges || typeof s.logistics.activeSieges !== 'object') {
+      s.logistics.activeSieges = {};
+    }
+    if (s.logistics.activeSieges[targetId] && s.logistics.activeSieges[targetId].active) {
+      s.logistics.activeSiege = s.logistics.activeSieges[targetId];
+      return { ok: true, message: `Siege lines are already established around ${node.name}.`, siege: s.logistics.activeSiege };
+    }
+    const siege = {
+      settlementId: targetId,
+      settlementName: node.name || targetId,
+      polityId: node.polityId || 'valedorn',
+      active: true,
+      daysElapsed: 0,
+      defenderGranaryDays: s.weather.isWinter ? 21 : 28,
+      timberSiegeWorksPct: 15,
+      wallIntegrityPct: 92,
+      defenderMoralePct: 84,
+      timberSpentT: 12,
+      assaultReady: false,
+      status: 'encircled'
+    };
+    s.logistics.activeSieges[targetId] = siege;
+    s.logistics.activeSiege = siege;
+    const msg = `Overland Fortress Siege initiated at ${siege.settlementName}: circumvallation lines dug (${siege.defenderGranaryDays}d defender granary stores remaining).`;
+    this.logChronicle('Overland Siege', msg);
+    this.awardSkillXp('tactical_cmd', 12);
+    this.emit('stateChanged', s);
+    return { ok: true, message: msg, siege };
+  }
+
+  advanceOverlandSiegeWorks(settlementId, workType = 'timber_engines') {
+    const s = this.state;
+    const targetId = settlementId || s.logistics.activeSiege?.settlementId || s.logistics.playerParty.locationId || 'frostgate';
+    if (!s.logistics.activeSieges?.[targetId]) {
+      this.startOverlandSiege(targetId);
+    }
+    const siege = s.logistics.activeSieges[targetId];
+    const costSM = workType === 'heavy_trebuchets' ? 600 : 300;
+    if (s.economy.treasurySM < costSM) {
+      return { ok: false, message: `Constructing siege works requires ${costSM} SM.` };
+    }
+    s.economy.treasurySM -= costSM;
+    siege.timberSpentT = (siege.timberSpentT || 0) + (workType === 'heavy_trebuchets' ? 20 : 12);
+    siege.timberSiegeWorksPct = Math.min(100, (siege.timberSiegeWorksPct || 0) + (workType === 'heavy_trebuchets' ? 35 : 25));
+    siege.wallIntegrityPct = Math.max(15, (siege.wallIntegrityPct || 100) - (workType === 'heavy_trebuchets' ? 22 : 14));
+    siege.defenderMoralePct = Math.max(15, (siege.defenderMoralePct || 85) - (workType === 'heavy_trebuchets' ? 16 : 10));
+    siege.assaultReady = Boolean(
+      siege.wallIntegrityPct <= 65
+      || siege.defenderMoralePct <= 55
+      || siege.timberSiegeWorksPct >= 50
+      || siege.defenderGranaryDays <= 10
+    );
+    siege.status = siege.assaultReady ? 'breach_ready' : 'encircled';
+    s.logistics.activeSiege = siege;
+    const msg = `5th Sappers advanced timber siege-works at ${siege.settlementName} to ${siege.timberSiegeWorksPct}% (Wall Integrity ${siege.wallIntegrityPct}%, Defender Morale ${siege.defenderMoralePct}%${siege.assaultReady ? ' · BREACH ASSAULT READY' : ''}).`;
+    this.logChronicle('Overland Siege', msg);
+    this.awardSkillXp('tactical_cmd', 14);
+    this.emit('stateChanged', s);
+    return { ok: true, message: msg, siege };
+  }
+
+  liftOverlandSiege(settlementId) {
+    const s = this.state;
+    const targetId = settlementId || s.logistics.activeSiege?.settlementId || s.logistics.playerParty.locationId;
+    const siege = s.logistics.activeSieges?.[targetId];
+    if (!siege) {
+      return { ok: false, message: 'No active overland siege at that fortress.' };
+    }
+    delete s.logistics.activeSieges[targetId];
+    const remainingKeys = Object.keys(s.logistics.activeSieges || {});
+    s.logistics.activeSiege = remainingKeys.length ? s.logistics.activeSieges[remainingKeys[0]] : null;
+    const msg = `Lifted overland siege lines around ${siege.settlementName}.`;
+    this.logChronicle('Overland Siege', msg);
+    this.emit('stateChanged', s);
+    return { ok: true, message: msg };
+  }
+
+  tickActiveSiegesDaily() {
+    const s = this.state;
+    const events = [];
+    const sieges = s.logistics.activeSieges || {};
+    for (const key of Object.keys(sieges)) {
+      const sg = sieges[key];
+      if (!sg || !sg.active) continue;
+      sg.daysElapsed = (sg.daysElapsed || 0) + 1;
+      sg.defenderGranaryDays = Math.max(0, (sg.defenderGranaryDays ?? 24) - 1);
+      sg.timberSiegeWorksPct = Math.min(100, (sg.timberSiegeWorksPct || 0) + 8);
+      const wallDrop = sg.timberSiegeWorksPct >= 50 ? 6 : 3;
+      sg.wallIntegrityPct = Math.max(10, (sg.wallIntegrityPct ?? 92) - wallDrop);
+      const starvationPenalty = sg.defenderGranaryDays <= 5 ? 8 : sg.defenderGranaryDays <= 12 ? 5 : 3;
+      sg.defenderMoralePct = Math.max(10, (sg.defenderMoralePct ?? 84) - starvationPenalty);
+      sg.assaultReady = Boolean(
+        sg.wallIntegrityPct <= 65
+        || sg.defenderMoralePct <= 55
+        || sg.timberSiegeWorksPct >= 50
+        || sg.defenderGranaryDays <= 10
+      );
+      sg.status = sg.defenderGranaryDays === 0 ? 'starved_out' : sg.assaultReady ? 'breach_ready' : 'encircled';
+      s.logistics.activeSiege = sg;
+      if (sg.assaultReady && sg.daysElapsed === 3) {
+        events.push(`Siege of ${sg.settlementName}: outer curtain walls weakened (${sg.wallIntegrityPct}% integrity, ${sg.defenderGranaryDays}d defender grain left) — 2D Walled Siege assault ready.`);
+      }
+    }
+    return events;
   }
 
   evaluateCampaignEndings() {

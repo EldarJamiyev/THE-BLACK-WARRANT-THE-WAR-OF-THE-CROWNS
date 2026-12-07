@@ -315,11 +315,23 @@ export function buildCognitivePromptPacket({
   );
   const eco = simState?.economy || {};
   const log = simState?.logistics?.blackBanner || {};
+  const pp = simState?.logistics?.playerParty || {};
   const mor = simState?.morality || {};
   const weather = simState?.weather || {};
 
+  const maxSafeFieldDays = weather.isWinter ? 18 : 30;
+  const continuousFieldDays = Math.max(pp.continuousFieldDays || 0, pp.daysWithoutSupply || 0);
+  const liveFieldWarning = pp.fieldAttritionWarning || (
+    continuousFieldDays > maxSafeFieldDays
+      ? `LOGISTICS ATTRITION WARNING: Black Banner has marched ${continuousFieldDays} days in the field without depot resupply (safe limit ${maxSafeFieldDays}d) — morale is dropping and stragglers are falling behind.`
+      : null
+  );
+
   const knownEvents = filterKnownEventsForNPC(character?.locationId, simState, graph);
   const eventLines = knownEvents.slice(0, 4).map(e => `[${e.reliability || 'VERIFIED_DOCUMENT'}] ${e.title}: ${e.summary}`);
+  if (liveFieldWarning) {
+    eventLines.unshift(`[LOGISTICS_ATTRITION_WARNING] ${liveFieldWarning}`);
+  }
 
   // Pull keyword-matched long-past archive turns for unlimited cross-session memory recall
   const terms = String(playerPrompt || '').toLowerCase().split(/\W+/).filter(w => w.length >= 4);
@@ -374,6 +386,8 @@ export function buildCognitivePromptPacket({
       treasurySM: Math.round(eco.treasurySM || 38500),
       grainStoresT: Math.round(eco.grainStoresT || 1900),
       blackBannerReady: worldStateSummary?.bannerMobilized || log.mobilizedStrength || 200,
+      continuousFieldDays,
+      logisticsWarning: liveFieldWarning,
       morality: {
         honour: mor.honour ?? 42,
         legality: mor.legality ?? 56,

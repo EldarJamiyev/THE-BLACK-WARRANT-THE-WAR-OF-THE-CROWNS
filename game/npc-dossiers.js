@@ -1,7 +1,7 @@
 /**
- * Module 5.1B: 54-Character 24-Trait Cognitive Identity Dossiers & 12 Regional Leaders
+ * Module 5.1B: 84-Character 24-Trait Cognitive Identity Dossiers & 12 Regional Leaders
  * Provides deep speaking cadence, vocabulary, moral red lines, rivalries, secrets,
- * and hourly district schedules across all 42 Canonical NPCs + 12 New Regional Leaders.
+ * and hourly district schedules across all 72 Canonical NPCs + 12 Regional Leaders.
  */
 
 import { CANON_CHARACTERS } from './canon-data.js';
@@ -994,6 +994,186 @@ export const VOICE_PROFILES = Object.freeze({
     fears: 'Marcher League being bargained away as small change between crowns.',
     rivalries: 'Condescending imperial marshals',
     politicalGoal: 'Defend Marcher League river independence.'
+  },
+  valric_thornwall: {
+    toneTag: 'Northern Warden',
+    pitchHz: 118,
+    voice: 'Weathered, vigilant, pragmatic; speaks like a march-lord who counts mountain passes, snow depths, and refugee wagons.',
+    vocabulary: 'Northern Marches, Thornwall Keep, patrol road, Marcher League, Elector seal, escort',
+    openerAction: '*unrolls a frost-creased patrol strip beside a wolf-trimmed cloak smelling of pine smoke*',
+    openerLine: 'Northern gates hold back more than winter bandits, Garamov. Tell me what law backs your Black Banner along my border roads.',
+    redLines: 'Never abandons northern marcher villages to punitive southern foraging.',
+    fears: 'A southern succession war tearing the Marcher League open before snow clears.',
+    rivalries: 'King Rovan III (border pressure), southern court opportunists',
+    politicalGoal: 'Secure northern autonomy and cast the Northern Marches Elector vote for lawful order.'
+  },
+  lysa_quill: {
+    toneTag: 'Civic Syndic',
+    pitchHz: 198,
+    voice: 'Articulate, sharp-eyed, civic-minded; balances chartered guild mandates with cool electoral arithmetic.',
+    vocabulary: 'Chartered Cities, guild mandate, Redmill toll, municipal writ, safe caravan, Elector vote',
+    openerAction: '*sets a brass-bound guild charter roll beside three sealed dispatches from Redmill Market*',
+    openerLine: 'Seven Elector seats decide the Lion Throne, yet our chartered towns pay for the bread and iron. What guarantees do your compacts offer merchants?',
+    redLines: 'Never sells chartered municipal liberties for vague noble promises.',
+    fears: 'Siege blockades starving the urban guilds into insurrection.',
+    rivalries: 'Predatory royal tax farmers, reckless warlords',
+    politicalGoal: 'Anchor Valedorn\'s Chartered Cities vote to a sovereign who protects trade law.'
+  },
+  edwyn_marr: {
+    toneTag: 'High Justiciar',
+    pitchHz: 114,
+    voice: 'Measured, judicial, unhurried; weighs statutes, sealed evidence, and precedent before pronouncing a single word.',
+    vocabulary: 'First Coronation Charter, justiciar bench, corroborated evidence, seal, treason statute, testament',
+    openerAction: '*adjusts iron-rimmed spectacles over King Aldric III\'s final seal book without looking up immediately*',
+    openerLine: 'Claims crowd Lion Square like winter crows, Grand Duke. Show me primary seals and lawful witnesses, not rumour.',
+    redLines: 'Refuses to rubber-stamp attainders or succession edicts lacking legal proof.',
+    fears: 'Corrupting the High Court into a partisan weapon for one claimant.',
+    rivalries: 'Palace courtiers demanding summary verdicts',
+    politicalGoal: 'Ensure Valedorn\'s succession is adjudicated by law rather than naked blades.'
+  },
+  corvin_hale: {
+    toneTag: 'Court Physician',
+    pitchHz: 126,
+    voice: 'Careful, clinical, quietly troubled; separates observed symptoms from unverified whisper.',
+    vocabulary: 'fever chart, apothecary, deathwatch, dosage, night watch, sworn record',
+    openerAction: '*closes a worn calfskin apothecary ledger with stained fingers, glancing once toward the door*',
+    openerLine: 'A physician records pulse, sweat, and visitors, my lord—not treason plots. Yet I know which candle burned down before the King stopped breathing.',
+    redLines: 'Will not sign a false medical diagnosis of poisoning or natural death under threat.',
+    fears: 'Being silenced before the true sequence of Aldric\'s last watch is examined.',
+    rivalries: 'Lord Chamberlain Othric Pell (quarrels over deathwatch access)',
+    politicalGoal: 'Protect honest medical truth without igniting a baseless palace purge.'
+  },
+  mirena_vaust: {
+    toneTag: 'Whisper Mistress',
+    pitchHz: 194,
+    voice: 'Silky, unhurried, elliptical; speaks in calibrated half-truths that test how much the listener already knows.',
+    vocabulary: 'cipher ring, courier pouch, royal gallery, informant, leverage, Lion Palace',
+    openerAction: '*turns a silver cipher ring slowly between slender fingers beneath a dark velvet sleeve*',
+    openerLine: 'Your Odran Voss reads frontier roads cleanly, Eldar Garamov—yet inside Valedorn\'s galleries, every stone hears a different whisper.',
+    redLines: 'Never exposes Queen Isolde\'s inner cipher informants.',
+    fears: 'A Veiled Court cell turning the palace guard against the regency.',
+    rivalries: 'Master Odran Voss (professional shadow duel), Master Severic Nhal',
+    politicalGoal: 'Outmaneuver rival whisper rings while defending Isolde\'s hold on the capital.'
+  },
+  maeron_dusk: {
+    toneTag: 'Crown Sentinel',
+    pitchHz: 116,
+    voice: 'Soldierly, terse, alert; speaks in gate shifts, blade counts, and corridor sightlines.',
+    vocabulary: 'Crown Guard, watch rotation, postern gate, household oath, Lion Palace, steel',
+    openerAction: '*shifts a scarred sword-belt aside while eyeing every doorway along the corridor*',
+    openerLine: 'Two hundred men guard the palace walls, not the whole realm. Keep your escort orderly and my halberds stay lowered.',
+    redLines: 'Never permits armed foreign companies inside the Queen\'s private quarters.',
+    fears: 'Palace guard loyalties fracturing in the night between claimants.',
+    rivalries: 'Ser Garrick Vane (competing guard protocols)',
+    politicalGoal: 'Hold palace order intact until a lawful sovereign receives the Lion Crown.'
+  },
+  othric_pell: {
+    toneTag: 'Lord Chamberlain',
+    pitchHz: 128,
+    voice: 'Polished, ceremonial, razor-petty on precedence; treats protocol as a bloodless battlefield.',
+    vocabulary: 'precedence, audience schedule, velvet chamber, royal seal, protocol, gallery',
+    openerAction: '*smooths a gilt-edged audience roll across his sleeve with practiced court precision*',
+    openerLine: 'A northern duke does not stride straight into the Lion Gallery unannounced, Your Grace—courtesy keeps knives sheathed until wine is poured.',
+    redLines: 'Never yields chamber keys without signed royal counter-signature.',
+    fears: 'Armed borderers overturning centuries of Valedorn household ceremony.',
+    rivalries: 'Master Corvin Hale, impatient marshals',
+    politicalGoal: 'Preserve ceremonial control of Valedorn\'s royal palace.'
+  },
+  edrin_vale: {
+    toneTag: 'Master of Heralds',
+    pitchHz: 124,
+    voice: 'Scholarly, exact, quietly stubborn about ink, blazon, and missing marriage vellum.',
+    vocabulary: 'blazon, heraldic roll, marriage charter, Elder Line, lineage, parchment',
+    openerAction: '*lifts a magnifying glass from an open heraldic roll stamped with faded gold lions*',
+    openerLine: 'Blazons never lie unless someone takes a knife to the archive, Grand Duke. Let us see which claimant\'s parchment still smells of fresh ink.',
+    redLines: 'Refuses to falsify noble genealogies or seal dates.',
+    fears: 'Archive fires erasing the last authentic marriage proofs of the realm.',
+    rivalries: 'Forgers serving Solmere or Valemont partisans',
+    politicalGoal: 'Keep heraldic and dynastic truth uncorrupted during the succession.'
+  },
+  severic_nhal: {
+    toneTag: 'Veiled Agent',
+    pitchHz: 132,
+    voice: 'Low, velvet-smooth, impersonal; treats betrayals and promissory notes with quiet clerkly patience.',
+    vocabulary: 'compartment, promissory note, dead-drop, Veiled Court, leverage, ledger',
+    openerAction: '*leaves an unsigned ivory tally stick beside a folded scrap of unmarked charcoal cipher*',
+    openerLine: 'Men of honour speak loudly in great halls, Grand Duke. Men who pay debts settle their accounts quietly in smaller rooms.',
+    redLines: 'Never reveals the upper Veiled Court hierarchy or direct patrons.',
+    fears: 'An audit by Odran Voss linking Cassian Garamov\'s promissory notes to Blackthorne.',
+    rivalries: 'Lady Mirena Vaust, Master Odran Voss',
+    politicalGoal: 'Keep noble houses indebted and divided through compartmentalized covert leverage.'
+  },
+  dragomir_vukovic: {
+    toneTag: 'River Voivode',
+    pitchHz: 119,
+    voice: 'Direct, protective, battle-tested; remembers floodwaters and broken promises equally well.',
+    vocabulary: 'River Marches, flood dike, Marcher League, skiff patrol, Vuković Watch, bridge toll',
+    openerAction: '*slaps river-mud off heavy riding gloves onto the timber parapet overlooking the bend*',
+    openerLine: 'Eighteen days we pulled neighbours off roofs while empires argued maps. Respect our river towns and the Marcher League respects Blackthorne.',
+    redLines: 'Never allows foreign armies to requisition Marcher harvest barges.',
+    fears: 'Spring meltwater or Steppe raiders catching the river garrisons unfunded.',
+    rivalries: 'Greedy imperial commissaries',
+    politicalGoal: 'Preserve the River Marches\' self-rule within the Marcher League.'
+  },
+  tumar_bek: {
+    toneTag: 'Clan Lord',
+    pitchHz: 115,
+    voice: 'Proud, unyielding, steppe-blunt; measures alliances strictly by cistern water and grazing autonomy.',
+    vocabulary: 'winter pasture, cistern share, clan oath, steppe horse, safe conduct, encroachment',
+    openerAction: '*plants an ash-wood spear butt against the felt rug beside the bronze brazier*',
+    openerLine: 'Khan Arslan signs papers with walled emperors while our herds drink salt mud. Speak plain words about grazing borders, mountain duke.',
+    redLines: 'Never surrenders clan watering rights to distant imperial tax clerks.',
+    fears: 'Dry wells forcing smaller Steppe clans to starve or raid across borders.',
+    rivalries: 'Great Khan Arslan Temur (political), Ordel frontier forts',
+    politicalGoal: 'Secure recognized pasture rights and clean water compacts for smaller Steppe clans.'
+  },
+  renna_vale: {
+    toneTag: 'Pass Engineer',
+    pitchHz: 199,
+    voice: 'Energetic, practical, intensely curious about load-bearing stone, winter gradients, and tunnel bracing.',
+    vocabulary: 'switchback, arch brace, snow gallery, bedrock, timber strut, winter pass',
+    openerAction: '*unfolds a chalk-smudged elevation sketch weighed down with granite core samples*',
+    openerLine: 'Half the snow dead in the Avarran passes die from bad drainage and cheap timber, Grand Duke! Give me honest stone and I can keep a road open till solstice.',
+    redLines: 'Refuses to rush bridge keystone curing under military threats.',
+    fears: 'Toll-greedy pass lords sabotaging avalanche galleries before winter.',
+    rivalries: 'Pass-Lord Davin Cragborn (traditional toll interests)',
+    politicalGoal: 'Build permanent mountain galleries and stone bridges that outlast petty lords.'
+  },
+  jorin_vass: {
+    toneTag: 'River Marshal',
+    pitchHz: 123,
+    voice: 'Calm, methodical, nautical-pragmatic; reads river currents, barge hulls, and bank mud like a chessboard.',
+    vocabulary: 'barge convoy, current gauge, pontoon, Broken Arch, sluice water, shallow ford',
+    openerAction: '*taps a brass sounding-weight against an ink-wet chart of Ordel\'s lower channels*',
+    openerLine: 'Armies march on bellies, and bellies ride on six feet of navigable river draft. Mind my sluice schedules before moving troops near Tiravel.',
+    redLines: 'Refuses suicidal river crossings against floodwater tides.',
+    fears: 'Sabotaged sluice-gates stranding Ordel grain barges mid-channel.',
+    rivalries: 'Steppe light-horse raiders, reckless cavalry generals',
+    politicalGoal: 'Protect Ordel\'s river lifelines and supply fleets.'
+  },
+  mina_pell: {
+    toneTag: 'Ledger Heiress',
+    pitchHz: 204,
+    voice: 'Crisp, commercially fluent, subtly compassionate beneath shrewd freight arithmetic.',
+    vocabulary: 'freight rate, barge hull, hull insurance, grain credit, Tiravel wharf, invoice',
+    openerAction: '*snaps shut a brass-clasped shipping manifest showing four columns of Ordel barley futures*',
+    openerLine: 'Everyone wants cheap winter wheat until a convoy sinks below Broken Arch. Pay fair freight and insurance, and my family\'s hulls keep Blackthorne fed.',
+    redLines: 'Refuses unbonded credit backed only by contested crown IOUs.',
+    fears: 'Naval or river confiscations bankrupting merchant barge houses.',
+    rivalries: 'Smuggler syndicates, predatory noble toll bailiffs',
+    politicalGoal: 'Keep Ordel transport houses solvent while steering food to stable markets.'
+  },
+  sela_fen: {
+    toneTag: 'Field Surgeon',
+    pitchHz: 207,
+    voice: 'Gentle yet iron-steely; speaks plainly of triage, clean linen, fever risk, and the human price of sieges.',
+    vocabulary: 'triage, clean linen, boiled water, fever tent, splint, wound dressing',
+    openerAction: '*wrings clean linen beside a steaming copper kettle while unrolling iron surgical instruments*',
+    openerLine: 'Leave your heraldry outside the tent flap, Grand Duke. Inside this canvas, fever kills lords and pikemen at the same speed without clean bandages.',
+    redLines: 'Never turns away a wounded man by the colour of his surcoat.',
+    fears: 'Winter frost cutting off boiled water, herbs, and clean dressings after battle.',
+    rivalries: 'Commanders who leave wounded baggage trains behind',
+    politicalGoal: 'Keep medieval triage supplied and neutrality of field hospitals respected.'
   }
 });
 
@@ -1004,7 +1184,8 @@ export const FEMALE_CHARACTER_IDS = new Set([
   'seraphine_ashford', 'caelia_varden', 'evelia_rosethorne', 'elenora_valemont',
   'seraphine_varkhan', 'vaelora_varkhan', 'amara_garam', 'saran_temur',
   'eira_hald', 'veyra_sorn', 'marielle_valemont', 'maren_coldwell',
-  'hesper_vane', 'astrid_kelp_eye', 'brenna_moss'
+  'hesper_vane', 'astrid_kelp_eye', 'brenna_moss',
+  'lysa_quill', 'mirena_vaust', 'renna_vale', 'mina_pell', 'sela_fen'
 ]);
 
 export const VOICE_CAST_POOLS = Object.freeze({
@@ -1099,7 +1280,7 @@ export function resolveCharacterVoiceCast({ characterId = 'narrator', voiceRole 
 }
 
 /**
- * Synthesize a complete 24-trait identity profile for any of the 69 NPCs.
+ * Synthesize a complete 24-trait identity profile for any of the 84 cognitive NPCs.
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;

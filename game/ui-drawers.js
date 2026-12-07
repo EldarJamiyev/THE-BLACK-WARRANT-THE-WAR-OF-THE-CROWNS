@@ -1,0 +1,948 @@
+/**
+ * UI Drawers: All 12 Paradox Statecraft Drawers, 1,000-Node Mastery Matrix,
+ * 548-Card Survey Encyclopedia, and 77-Artwork Canon Codex.
+ */
+
+import {
+  ART_ASSETS,
+  EXTENDED_ART_ASSETS,
+  CANON_ANCHORS,
+  CANON_CHARACTERS,
+  DOMAIN_SURVEY_REGISTRY,
+  POLITIES,
+  STORY_CARDS,
+  COMMODITIES,
+  getCharacterPortraitMarkup
+} from './canon-data.js';
+import { OUTFITS } from './logistics.js';
+import { BUILDING_CATALOG, getTotalDomainPopulation } from './economy.js';
+import { SCENARIOS, mapLocationToTacticalSpec } from './tactical-battle.js';
+import { storyCardBridge, STORY_CARD_CATEGORY_LABELS, getCardExcerpt } from './story-card-bridge.js';
+import {
+  DISCIPLINE_BLUEPRINTS,
+  MASTERY_MATRIX_1000,
+  EARNED_TRAITS_220,
+  COMPANY_VETERAN_HONOURS,
+  searchMasteryNodes,
+  computeActiveSkillModifiers
+} from './skill-matrix.js';
+import { COURTSHIP_CANDIDATES } from './dynasty-romance.js';
+import { getGeminiBridgeStatus } from './gemini-bridge.js';
+import { esc } from './ui-chrome.js';
+
+/**
+ * Complete registry of all local canonical JPG artworks (Core + Extended portraits/landmarks)
+ * showcased in-game across drawers, settlement hubs, and the Illustrated Codex.
+ */
+export const ALL_18_CANON_JPG_CODEX = [
+  // 34 Character & Sovereign Portraits
+  { id: 'eldar', path: ART_ASSETS.characters.eldar, title: 'Eldar Garamov — The Black Warrant', category: 'Characters', caption: 'Grand Duke of the Garamov Domain, Commander of the 1,000 sworn Black Banner, and Claim-Holder to the Lion Crown.' },
+  { id: 'eldarAliya', path: ART_ASSETS.characters.eldarAliya, title: 'Eldar & Aliya — The Sovereign House', category: 'Characters', caption: 'The joint sovereign pillars of Blackthorne Keep: field command and high civil statecraft.' },
+  { id: 'aliya', path: ART_ASSETS.characters.aliya, title: 'Aliya Jamiyeva — The Grand Duchess', category: 'Characters', caption: 'First Civil Regent, Keeper of the Great Seal, Treasury & Winter Granaries.' },
+  { id: 'cedric', path: ART_ASSETS.characters.cedric, title: 'Cedric Ravenshield — Second of the Black Banner', category: 'Characters', caption: 'Sworn Second-in-Command and 60-day Defensive Charter Custodian.' },
+  { id: 'serellaCassian', path: ART_ASSETS.characters.serellaCassian, title: 'Serella & Cassian Garamov — Blood, Legacy & Intrigue', category: 'Characters', caption: 'Lady Envoy Serella and Lord Castellan Cassian of House Garamov.' },
+  { id: 'rovan', path: ART_ASSETS.characters.rovan, title: 'King Rovan III — The Direwolf King', category: 'Characters', caption: 'Monarch of the Garam Empire at Rimegard; cousin to Eldar who covetously eyes the mountain sovereignty.' },
+  { id: 'isolde', path: ART_ASSETS.characters.isolde, title: 'Queen Isolde Valemont — The Contested Lion Queen', category: 'Characters', caption: 'Dowager Regent holding the capital gates of Valedorn after King Aldric III’s death.' },
+  { id: 'darius', path: ART_ASSETS.characters.darius, title: 'Emperor Darius Varkhan — The Iron Sun', category: 'Characters', caption: 'Autocrat of the Ashen Empire ruling from the volcanic citadel of Aurevannis.' },
+  { id: 'arslan', path: ART_ASSETS.characters.arslan, title: 'Khagan Arslan Temur — The Sky-Wolf', category: 'Characters', caption: 'Great Khagan of the Eastern Steppe at Ordu-Tengir.' },
+  { id: 'yseld', path: ART_ASSETS.characters.yseld, title: 'Empress Yseld Avarenne — The White Alder', category: 'Characters', caption: 'Sovereign of the Avarran High Empire at Falcrest.' },
+  { id: 'talia', path: ART_ASSETS.characters.talia, title: 'Empress Talia Ordel — The Emerald Ledger', category: 'Characters', caption: 'River-Empress of Ordel presiding over the Broken Arch of Tiravel.' },
+  { id: 'ysra', path: ART_ASSETS.characters.ysra, title: 'Sea-Empress Ysra Hald — The Iron Kraken', category: 'Characters', caption: 'Maritime sovereign holding the breakwater and iron boom of Kraken’s Reach.' },
+  { id: 'maelin', path: ART_ASSETS.characters.maelin, title: 'Empress Maelin Thornhart — The Silver Stag', category: 'Characters', caption: 'Sovereign of Thornwald seated beneath the ancient oaks of Thornhall.' },
+  { id: 'torvan', path: ART_ASSETS.characters.torvan, title: 'Torvan Keld — The Wolf at the Gate', category: 'Characters', caption: 'Champion #1 of the Empires: heroic winter defender of Garam at Rimegard.' },
+  { id: 'mahir', path: ART_ASSETS.characters.mahir, title: 'Mahir Qadren — The Sword That Reads', category: 'Characters', caption: 'Champion #2 of the Empires: Imperial Champion of the Ashen Empire.' },
+  { id: 'khasar', path: ART_ASSETS.characters.khasar, title: 'Khasar Tegin — The Spear of the Open Sky', category: 'Characters', caption: 'Champion #3 of the Empires: vanguard lancer of the Eastern Steppe.' },
+  { id: 'caelia', path: ART_ASSETS.characters.caelia, title: 'Dame Caelia Varden — The Falcon’s Last Wall', category: 'Characters', caption: 'Champion #4 of the Empires: guardian of the Avarran Passchain.' },
+  { id: 'dain', path: ART_ASSETS.characters.dain, title: 'Dain Orrow — The Bridge That Held', category: 'Characters', caption: 'Champion #5 of the Empires: river champion of Ordel at Tiravel.' },
+  { id: 'haakon', path: ART_ASSETS.characters.haakon, title: 'Haakon Greywake — The Storm’s Debt', category: 'Characters', caption: 'Champion #6 of the Empires: iron-boom champion of Skeld.' },
+  { id: 'garranVeld', path: ART_ASSETS.characters.garranVeld, title: 'Garran Veld — The Thunder Stag', category: 'Characters', caption: 'Champion #7 of the Empires: forest champion of Thornwald.' },
+  { id: 'serella', path: ART_ASSETS.characters.serella, title: 'Lady Serella Garamov — The Velvet Signet', category: 'Characters', caption: 'Keeper of the Dynastic Register and Chief Diplomatic Envoy of House Garamov.' },
+  { id: 'cassian', path: ART_ASSETS.characters.cassian, title: 'Lord Cassian Garamov — Master of the Upper Keep', category: 'Characters', caption: 'Cousin of House Garamov and envoy shadowed by Veiled Court entanglements.' },
+  { id: 'garranHolt', path: ART_ASSETS.characters.garranHolt, title: 'Master Garran Holt — Castellan of Blackthorne Keep', category: 'Characters', caption: 'Chief Steward guarding Blackthorne Keep’s daily domestic order.' },
+  { id: 'hadrik', path: ART_ASSETS.characters.hadrik, title: 'Master Hadrik Stonehand — Warden of Frostgate', category: 'Characters', caption: 'Master Armorer and Warden Commander of the Frostgate Crossing.' },
+  { id: 'harlan', path: ART_ASSETS.characters.harlan, title: 'Harlan Wycliffe — The Lord Quartermaster', category: 'Characters', caption: 'Great Survey Keeper and Master of Ironvein and Domain Supply.' },
+  { id: 'ysabet', path: ART_ASSETS.characters.ysabet, title: 'Mistress Ysabet Marlowe — The Lord Treasurer', category: 'Characters', caption: 'Custodian of the Garamov Mint, Weighbills, and Reserve Coin.' },
+  { id: 'elowen', path: ART_ASSETS.characters.elowen, title: 'Mistress Elowen — The Keeper of Life', category: 'Characters', caption: 'Chief Physician of the Blackthorne Infirmary and Alpine Apothecary.' },
+  { id: 'lucien', path: ART_ASSETS.characters.lucien, title: 'Lord Lucien Veyne — Master of Strategic Counsel', category: 'Characters', caption: 'Chief Political Counsellor of House Garamov.' },
+  { id: 'odran', path: ART_ASSETS.characters.odran, title: 'Master Odran Voss — Master of Intelligence', category: 'Characters', caption: 'Director of the Blackthorne Cipher Ring and Frontier Informants.' },
+  { id: 'kael', path: ART_ASSETS.characters.kael, title: 'Ser Kael Draven — The Edge of the Black Banner', category: 'Characters', caption: 'Assault Commander of the Black Banner Vanguard.' },
+  { id: 'aldwin', path: ART_ASSETS.characters.aldwin, title: 'Ser Aldwin Crowe — Master of Field Readiness', category: 'Characters', caption: 'Commander of Field Deployments, Readiness & Drill.' },
+  { id: 'seraphine', path: ART_ASSETS.characters.seraphine, title: 'Dame Seraphine Ashford — Lady of the Elite Knights', category: 'Characters', caption: 'Commander of the Black Banner Heavy Cavalry.' },
+  { id: 'hadran', path: ART_ASSETS.characters.hadran, title: 'Hadran Keld — Grand Constable of Garam', category: 'Characters', caption: 'Commander of Garam’s 29,000-strong Imperial Army.' },
+  { id: 'garrick', path: ART_ASSETS.characters.garrick, title: 'Ser Garrick Vane — The Unbent Lion', category: 'Characters', caption: 'Captain of the High Throne household guard at Valedorn.' },
+
+  // 11 Canonical Location & Landmark Plates
+  { id: 'blackthorneKeep', path: ART_ASSETS.locations.blackthorneKeep, title: 'Blackthorne Keep — Seat of House Garamov', category: 'Locations', caption: 'High mountain citadel beneath Night’s Crown and heart of the 18,240 km² Domain.' },
+  { id: 'garamovDomain', path: ART_ASSETS.locations.garamovDomain, title: "The Garamov Domain — Night's Crown & Mountain Sovereignty", category: 'Locations', caption: '565.0 km closed perimeter marked by 121 principal pillars and 387 subsidiary cairns.' },
+  { id: 'rimegard', path: ART_ASSETS.locations.rimegard, title: 'Rimegard & Frostgate Frontier', category: 'Locations', caption: 'Northern imperial architecture and the double-curtain gateway enforcing the closed frontier.' },
+  { id: 'valedorn', path: ART_ASSETS.locations.valedorn, title: 'Valedorn — The High Throne of All Crowns', category: 'Locations', caption: 'Seat of the contested Lion Crown and the Seven Electors.' },
+  { id: 'blackfen', path: ART_ASSETS.locations.blackfen, title: 'Blackfen — The Fortified Marsh Crossing', category: 'Locations', caption: 'Twin basalt watchtowers guarding the southern flagstone causeway.' },
+  { id: 'goldmere', path: ART_ASSETS.locations.goldmere, title: 'Goldmere — The Granary of Power', category: 'Locations', caption: 'River market city whose grain barges feed the winter reserves of the North.' },
+  { id: 'hollowCrown', path: ART_ASSETS.locations.hollowCrown, title: "Vhalzareth's Hollow Crown Citadel — The Ancient Threat", category: 'Locations', caption: 'Pre-imperial obsidian ruin beyond the Whispering Wastes (Card #9).' },
+  { id: 'theMonolith', path: ART_ASSETS.locations.theMonolith, title: 'The Monolith of the First Compact', category: 'Locations', caption: '300-mile northern defensive barrier and ancient frontier watchworks.' },
+  { id: 'sunDialCitadel', path: ART_ASSETS.locations.sunDialCitadel, title: 'The Sun-Dial Citadel of Ordu-Tengir', category: 'Locations', caption: 'Bronze-domed steppe capital of Great Khan Arslan Temur.' },
+  { id: 'brokenArchTiravel', path: ART_ASSETS.locations.brokenArchTiravel, title: 'The Broken Arch of Tiravel', category: 'Locations', caption: 'Ancient river crossing and sluice threshold at the heart of Ordel.' },
+  { id: 'seaWallKrakensReach', path: ART_ASSETS.locations.seaWallKrakensReach, title: "The Sea-Wall of Kraken's Reach", category: 'Locations', caption: 'Storm-lashed iron harbours of Sea-Empress Ysra Hald in Skeld.' },
+
+  // 7 Faction & Constitutional Plates
+  { id: 'blackBanner', path: ART_ASSETS.factions.blackBanner, title: 'The Black Banner — Brotherhood of the Black Warrant', category: 'Factions', caption: '1,000 sworn veterans answerable solely to Eldar Garamov: 800 field billets and 200 central cadre.' },
+  { id: 'oathOfCrowns', path: ART_ASSETS.factions.oathOfCrowns, title: 'The Black Warrant — The Oath of the Crowns', category: 'Factions', caption: 'The constitutional compact binding the High Throne and the autonomous Garamov sovereignty.' },
+  { id: 'otherClaimants', path: ART_ASSETS.factions.otherClaimants, title: 'The Other Claimants — Five Claims, One Throne', category: 'Factions', caption: 'The rival imperial claimants contending for the Lion Crown of Valedorn.' },
+  { id: 'sevenChallengers', path: ART_ASSETS.factions.sevenChallengers, title: 'The Seven Challengers — Champions of the Empires', category: 'Factions', caption: 'Martial champions of the seven rival realms: Torvan, Mahir Qadren, Khasar Tegin, Caelia Varden, Dain Orrow, Haakon Greywake, and Garran Veld.' },
+  { id: 'warCouncil', path: ART_ASSETS.factions.warCouncil, title: 'The Black Banner War Council', category: 'Factions', caption: 'Eldar Garamov, Cedric Ravenshield, and the five Company Captains around the Blackthorne slate table.' },
+  { id: 'householdKeep', path: ART_ASSETS.factions.householdKeep, title: 'The Sovereign Household of Blackthorne Keep', category: 'Factions', caption: 'The inner court, archivists, engineers, and sworn officers of House Garamov.' },
+  { id: 'sevenElectors', path: ART_ASSETS.factions.sevenElectors, title: 'The Seven Electors of the High Throne', category: 'Factions', caption: 'The constitutional college at Valedorn whose four-vote majority confers lawful Recognition.' }
+];
+
+export const ALL_CANON_JPG_CODEX = ALL_18_CANON_JPG_CODEX;
+
+export const EXTENDED_JPG_CODEX = [
+  { id: 'edric', path: EXTENDED_ART_ASSETS.edric, title: 'Prince Edric Aldricson — The Blood Heir', category: 'Characters', caption: 'Direct hereditary claimant to the Lion Crown asserting King Aldric III\'s Last Testament.' },
+  { id: 'rodericVael', path: EXTENDED_ART_ASSETS.rodericVael, title: 'Duke Roderic Vael — The Iron Duke', category: 'Characters', caption: 'Claimant of Order commanding southern pike squares and Valedorn military factions.' },
+  { id: 'maerwynn', path: EXTENDED_ART_ASSETS.maerwynn, title: 'Lady Maerwynn Solmere — The Forgotten Bloodline', category: 'Characters', caption: 'Claimant of the Disputed Elder Line wielding older Solmere archival charters.' },
+  { id: 'tomasVeyr', path: EXTENDED_ART_ASSETS.tomasVeyr, title: 'Prince Tomas Veyr — The People\'s Prince', category: 'Characters', caption: 'Secondary claimant backed by chartered guilds, merchants, and town councils.' },
+  { id: 'elsbeth', path: EXTENDED_ART_ASSETS.elsbeth, title: 'Countess Elsbeth of Goldmere — Keeper of the Harvest', category: 'Characters', caption: 'One of the Seven Electors; controls continental grain convoys from Goldmere.' },
+  { id: 'oswinIronholt', path: EXTENDED_ART_ASSETS.oswinIronholt, title: 'Lord Oswin Ironholt — Lord of Ironvale', category: 'Characters', caption: 'Elector of Ironvale overseeing smelters, foundry bellows, and iron tolls.' },
+  { id: 'cedricAshbourne', path: EXTENDED_ART_ASSETS.cedricAshbourne, title: 'Lord Paramount Cedric Ashbourne — Western Houses', category: 'Characters', caption: 'Senior Elector of the Western Houses at Lion Square.' },
+  { id: 'othmar', path: EXTENDED_ART_ASSETS.othmar, title: 'Grand Duke Othmar — Guardian of Veyrmark', category: 'Characters', caption: 'Elector and sovereign of neutral Veyrmark seated at Silvercross.' },
+  { id: 'aurelianIX', path: EXTENDED_ART_ASSETS.aurelianIX, title: 'Pontiff-King Aurelian IX — Church of First Light', category: 'Characters', caption: 'Ecclesiastical Elector seated at Lumenhold presiding over Coronation Charters.' },
+  { id: 'mirelleAshcombe', path: EXTENDED_ART_ASSETS.mirelleAshcombe, title: 'Baroness Mirelle Ashcombe — Lady of Blackfen', category: 'Characters', caption: 'Custodian of the Blackfen Causeway toll gates and Twin Basalt Watchtowers.' },
+  { id: 'seraphineVarkhan', path: EXTENDED_ART_ASSETS.seraphineVarkhan, title: 'Empress Seraphine Varkhan — Ashen Court', category: 'Characters', caption: 'Patroness and political architect behind the Aurevannis imperial court.' },
+  { id: 'nadirVarkhan', path: EXTENDED_ART_ASSETS.nadirVarkhan, title: 'Prince Nadir Varkhan — The Heir Who Counts the Cost', category: 'Characters', caption: 'Ashen heir balancing road construction budgets against winter survival.' },
+  { id: 'severanKorr', path: EXTENDED_ART_ASSETS.severanKorr, title: 'Marshal Severan Korr — Imperial Marshal', category: 'Characters', caption: 'Senior commander of the Ashen Empire\'s field legions.' },
+  { id: 'vaeloraVarkhan', path: EXTENDED_ART_ASSETS.vaeloraVarkhan, title: 'Empress Dowager Vaelora Varkhan', category: 'Characters', caption: 'Senior matriarch of House Varkhan in Aurevannis.' },
+  { id: 'amaraGaram', path: EXTENDED_ART_ASSETS.amaraGaram, title: 'Princess Amara Garam — The Winter Reformer', category: 'Characters', caption: 'Heir to King Rovan III championing northern granaries and sledge justice.' },
+  { id: 'orrenThornhart', path: EXTENDED_ART_ASSETS.orrenThornhart, title: 'Prince Orren Thornhart — The Funeral Singer', category: 'Characters', caption: 'Thornwald royal heir and vanguard warrior.' },
+  { id: 'saranTemur', path: EXTENDED_ART_ASSETS.saranTemur, title: 'Saran Temur — Keeper of the Clans', category: 'Characters', caption: 'Steppe organizer and heir-apparent at Ordu-Tengir.' },
+  { id: 'eiraHald', path: EXTENDED_ART_ASSETS.eiraHald, title: 'Eira Hald — Navigator Beyond the Chart', category: 'Characters', caption: 'Skeld heir and tide-scholar charting northern sea lanes.' },
+  { id: 'elenora', path: EXTENDED_ART_ASSETS.elenora, title: 'Queen Dowager Elenora of Valedorn', category: 'Characters', caption: 'Widow of King Aldric III and defender of Prince Edric\'s claim.' },
+  { id: 'veyraSorn', path: EXTENDED_ART_ASSETS.veyraSorn, title: 'Veyra Sorn — The Ashen Voice', category: 'Characters', caption: 'Leader of the People\'s Rising across food-scarce Valedorn marches.' },
+  { id: 'vhalzareth', path: EXTENDED_ART_ASSETS.vhalzareth, title: 'Vhalzareth — Castellan of Hollow Crown Citadel', category: 'Characters', caption: 'Masked master of the eastern wastes and pre-imperial pass ruins.' },
+  { id: 'paleMarshal', path: EXTENDED_ART_ASSETS.paleMarshal, title: 'The Pale Marshal — Commander of the Ashen Host', category: 'Characters', caption: 'Disputed commander of the ancient eastern host.' },
+  { id: 'aldricIII', path: EXTENDED_ART_ASSETS.aldricIII, title: 'King Aldric III — The Late Lion King', category: 'Characters', caption: 'Deceased monarch of Valedorn whose death sparked the War of the Crowns.' },
+  { id: 'marielle', path: EXTENDED_ART_ASSETS.marielle, title: 'Queen Marielle Valemont — The First Queen', category: 'Characters', caption: 'Late mother of Queen Isolde Valemont and emblem of older Valedorn dignity.' },
+  { id: 'greatGathering', path: EXTENDED_ART_ASSETS.greatGathering, title: 'The Great Gathering of Crowns — Valedorn Conclave', category: 'Factions', caption: 'Imperial delegates, Electors, and claimants assembled beneath Valedorn\'s Lion Banners.' }
+];
+
+export const ALL_77_CANON_JPG_CODEX = [...ALL_18_CANON_JPG_CODEX, ...EXTENDED_JPG_CODEX];
+
+/**
+ * Render content for any of the 12 Paradox Statecraft Drawers + Bannerlord RPG Drawers.
+ */
+export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}) {
+  const s = sim.state;
+  const eco = s.economy;
+  const log = s.logistics;
+  const bb = log.blackBanner;
+
+  if (drawerId === 'court') {
+    const council = [
+      'aliya_jamiyeva',
+      'cedric_ravenshield',
+      'serella_garamov',
+      'cassian_garamov',
+      'garran_holt',
+      'hadrik_stonehand',
+      'harlan_wycliffe',
+      'ysabet_marlowe',
+      'mistress_elowen',
+      'lucien_veyne',
+      'odran_voss',
+      'kael_draven',
+      'aldwin_crowe',
+      'seraphine_ashford'
+    ]
+      .map(id => CANON_CHARACTERS.find(c => c.id === id))
+      .filter(Boolean);
+    const bridgeStatus = getGeminiBridgeStatus();
+    return `
+      <div class="drawer-hero-banner">
+        <img src="./${ART_ASSETS.factions.householdKeep}" alt="The Sovereign Household of Blackthorne Keep" referrerPolicy="no-referrer">
+        <div class="drawer-hero-caption">
+          <strong>High Council & Household of Blackthorne Keep</strong>
+          <small>Constitutional Precedence: 10 Core Cards + ${storyCardBridge.extendedCount || 548} Extended Survey Cards</small>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Sovereign Council & Literary Parley (${council.length} Sworn Officers)</h3>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--ink-muted)">Select any adviser for a 3-column free-form parley, convene the War Council roundtable, or stamp a Closed-Frontier Entry Writ.</p>
+        <div class="action-row" style="margin-bottom:10px">
+          <button type="button" class="cmd-btn gold" data-action="open-war-council">Convene War Council</button>
+          <button type="button" class="cmd-btn" data-action="open-writ-drafter">Stamp Frontier Writ</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${council.map(c => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;background:#10141d;border:1px solid var(--border-hairline);border-radius:5px">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                <div style="width:42px;height:42px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--gold)">
+                  ${getCharacterPortraitMarkup(c, 'portrait-thumb')}
+                </div>
+                <div style="min-width:0">
+                  <strong style="display:block;font-size:13px;color:var(--gold-bright)">${esc(c.name)}</strong>
+                  <small style="display:block;font-size:11px;color:var(--ink-muted)">${esc(c.title)}</small>
+                </div>
+              </div>
+              <button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${c.id}">Parley</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Cognitive Dialogue Engine</h3>
+        <div class="kv-row"><span>Engine Mode</span><strong style="color:var(--emerald)">${esc(bridgeStatus.label)}</strong></div>
+        <div class="kv-row"><span>Story Card Grounding</span><strong>10 Core + ${storyCardBridge.extendedCount || 548} Extended Cards</strong></div>
+      </div>
+      <div class="drawer-section">
+        <h3>Odran Voss · Courier Intercepts</h3>
+        ${sim.state.parties.filter(p => p.archetype === 'courier').map(c => `
+          <div class="kv-row">
+            <span>${esc(c.name)}</span>
+            <button type="button" class="cmd-btn" style="padding:3px 7px;font-size:11px" data-action="intercept-courier" data-id="${c.id}">Shadow / Intercept</button>
+          </div>
+        `).join('')}
+        ${(sim.state.politics.interceptedDispatches || []).slice(0, 3).map(d => `
+          <div class="timer-item" style="margin-top:4px"><strong>${esc(d.partyName)}</strong><small>${esc(d.summary)}</small></div>
+        `).join('')}
+      </div>
+      <div class="drawer-section">
+        <h3>Anti-Tedium Delegation</h3>
+        <div class="action-row">
+          <button type="button" class="cmd-btn ${eco.delegations.aliyaAutoGrain ? 'gold' : ''}" data-action="toggle-delegation" data-key="aliyaAutoGrain">
+            Aliya Auto-Grain Imports: ${eco.delegations.aliyaAutoGrain ? 'ON' : 'OFF'}
+          </button>
+          <button type="button" class="cmd-btn ${eco.delegations.cedricAutoPatrol ? 'gold' : ''}" data-action="toggle-delegation" data-key="cedricAutoPatrol">
+            Cedric Auto-Frontier Patrols: ${eco.delegations.cedricAutoPatrol ? 'ON' : 'OFF'}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (drawerId === 'realm') {
+    return `
+      <div class="drawer-hero-banner">
+        <img src="./${ART_ASSETS.factions.worldPremise}" alt="The Garamov Domain — Night's Crown" referrerPolicy="no-referrer">
+        <div class="drawer-hero-caption">
+          <strong>The Surveyed Garamov Domain</strong>
+          <small>18,240 km² · 565.0 km Closed Perimeter · 121 Principal Pillars · 387 Cairns</small>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Great Survey Canon Anchors</h3>
+        <div class="kv-row"><span>Surveyed Area</span><strong>${CANON_ANCHORS.domainAreaKm2.toLocaleString()} km²</strong></div>
+        <div class="kv-row"><span>Closed Frontier Perimeter</span><strong>${CANON_ANCHORS.domainFrontierKm.toFixed(1)} km (7 sectors)</strong></div>
+        <div class="kv-row"><span>Boundary Markers</span><strong>${CANON_ANCHORS.principalPillars} Pillars (P-001–P-121) · ${CANON_ANCHORS.subsidiaryCairns} Cairns</strong></div>
+        <div class="kv-row"><span>Highest Summit</span><strong>Night's Crown (${CANON_ANCHORS.nightsCrownMeters.toLocaleString()} m)</strong></div>
+        <div class="kv-row"><span>Settlements</span><strong>5 Towns · 18 Villages · 12 Hamlets</strong></div>
+        <div class="kv-row"><span>Defences</span><strong>7 Forts · 31 Watch Stations · 14 Gateways (G-01–G-14)</strong></div>
+        <div class="kv-row"><span>Active Roads / Condemned</span><strong>8 Roads (488 km) · Widow's Notch Sealed</strong></div>
+      </div>
+      <div class="drawer-section">
+        <h3>Closed-Frontier Entry Permits</h3>
+        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">No outsider—including King Rovan III—may lawfully cross Frostgate or Greybridge without Eldar's signed writ.</p>
+        <div class="action-row">
+          ${['garam', 'valedorn', 'ashen', 'veyrmark'].map(pid => {
+            const pol = POLITIES.find(p => p.id === pid);
+            const active = s.politics.domainPermits.includes(pid);
+            return `<button type="button" class="cmd-btn ${active ? 'gold' : ''}" data-action="toggle-permit" data-id="${pid}">
+              ${esc(pol.shortName)}: ${active ? 'Permit Granted' : 'Border Closed'}
+            </button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Domain High Court Docket (Illuminated Vellum Rulings)</h3>
+        ${s.politics.highCourtCases.map(k => `
+          <div class="${k.resolved ? 'vellum-inlay' : ''}" style="${k.resolved ? 'margin-bottom:8px' : 'padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:8px'}">
+            <strong style="display:block;color:${k.resolved ? '#231b13' : 'var(--gold-bright)'};font-size:13px">${esc(k.title)}</strong>
+            <p style="margin:4px 0 8px;font-size:12px;color:${k.resolved ? '#4a3b2c' : 'var(--ink-muted)'}">${esc(k.summary)}</p>
+            ${k.resolved
+              ? `<small style="color:#781f27;font-weight:700">Sealed High Court Writ: ${esc(k.ruling)}</small>`
+              : `<div class="action-row">${k.choices.map(ch => `
+                  <button type="button" class="cmd-btn" data-action="resolve-case" data-case="${k.id}" data-choice="${ch.id}">${esc(ch.label)}</button>
+                `).join('')}</div>`
+            }
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  if (drawerId === 'dynasty') {
+    const dyn = s.dynasty || {};
+    return `
+      <div class="drawer-hero-banner">
+        <img src="./${ART_ASSETS.characters.eldarAliya}" alt="Eldar and Aliya of House Garamov" referrerPolicy="no-referrer">
+        <div class="drawer-hero-caption">
+          <strong>House Garamov — Sovereign House & Regency</strong>
+          <small>Grand Duke Eldar Garamov & Grand Duchess Aliya Jamiyeva</small>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Marital Partnership & Standing Regency Writ</h3>
+        <div class="kv-row"><span>Grand Duke</span><strong>Eldar Garamov</strong></div>
+        <div class="kv-row"><span>Grand Duchess & First Civil Regent</span><strong>Aliya Jamiyeva (Bond ${s.politics.aliyaBond}/100)</strong></div>
+        <div class="kv-row"><span>Standing Regency Writ</span><strong>Active (14-Day Absence / Incapacity)</strong></div>
+        <div class="kv-row"><span>Banner Defensive Custody</span><strong>Cedric Ravenshield (60-Day Charter)</strong></div>
+        <div class="kv-row"><span>Dynastic Legitimacy / Cohesion</span><strong>${dyn.dynasticLegitimacy || 84}% · ${dyn.familyCohesion || 82}%</strong></div>
+        <div class="action-row">
+          <button type="button" class="cmd-btn gold" data-action="visit-rose-garden">Walk in Aliya's Rose Garden (-18 Stress)</button>
+          <button type="button" class="cmd-btn" data-action="send-campaign-letter">Send 55 km/day Sealed Letter (-8 Stress)</button>
+          <button type="button" class="cmd-btn" data-action="open-parley" data-id="aliya_jamiyeva">Parley with Aliya</button>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>House Garamov Bloodline & Consenting-Adult Dynastic Pacts</h3>
+        <img src="./${ART_ASSETS.characters.serellaCassian}" alt="Serella and Cassian Garamov" referrerPolicy="no-referrer" style="width:100%;height:115px;object-fit:cover;border-radius:5px;border:1px solid var(--border-hairline);margin-bottom:8px">
+        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Negotiate consenting-adult diplomatic marriage contracts or inspect canonical kin/ward protections.</p>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          ${COURTSHIP_CANDIDATES.map(cand => {
+            const existingContract = (dyn.activeContracts || []).find(ct => ct.candidateId === cand.id);
+            const isKinOrMinorLocked = !cand.romanceEligible || cand.kinLocked || cand.minorLocked || cand.age < 18;
+            const charObj = CANON_CHARACTERS.find(c => c.id === cand.id) || { id: cand.id, name: cand.name, polityId: cand.polityId, role: 'noble' };
+            return `
+              <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+                <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px">
+                  <div style="width:36px;height:36px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--gold)">
+                    ${getCharacterPortraitMarkup(charObj, 'portrait-thumb')}
+                  </div>
+                  <div style="flex:1;min-width:0">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                      <strong style="font-size:12px;color:var(--gold-bright)">${esc(cand.name)} (Age ${cand.age})</strong>
+                      <span style="font-size:11px;color:${isKinOrMinorLocked ? '#d98a6c' : 'var(--emerald)'}">
+                        ${cand.minorLocked ? 'Minor Ward (Protected · Non-Romantic)' : cand.kinLocked ? 'House Garamov Kin (Non-Romantic)' : cand.alreadySpouse ? 'Sovereign Spouse' : 'Consenting Adult Alliance'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <small style="display:block;color:var(--ink-muted);margin:2px 0 6px">${esc(cand.summary)}</small>
+                ${(!isKinOrMinorLocked && !cand.alreadySpouse)
+                  ? existingContract
+                    ? `<small style="color:var(--gold-bright)">✓ Sealed Contract (${esc(existingContract.termsSummary)})</small>`
+                    : `<button type="button" class="cmd-btn gold" data-action="draft-marriage-contract" data-id="${cand.id}">Seal Alliance Contract (${cand.dowrySM.toLocaleString()} SM)</button>`
+                  : ''
+                }
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>2D Royal Wedding & State Banquet (200-Man Cadre Security Check)</h3>
+        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Host a state banquet or wedding celebration at Blackthorne Keep. Requires ≥200 Black Banner central cadre on duty to prevent hostile infiltration.</p>
+        <div class="action-row">
+          <button type="button" class="cmd-btn" data-action="host-wedding" data-tier="modest">Keep Vigil Feast (900 SM)</button>
+          <button type="button" class="cmd-btn gold" data-action="host-wedding" data-tier="standard">High Hall Banquet (2,400 SM)</button>
+          <button type="button" class="cmd-btn" data-action="host-wedding" data-tier="grand">Grand Sovereign Feast (5,200 SM)</button>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Municipal Tavern & Bathhouse Ordinances</h3>
+        <div class="action-row">
+          <button type="button" class="cmd-btn ${(dyn.municipalOrdinance?.mode || 'regulated') === 'regulated' ? 'gold' : ''}" data-action="set-ordinance" data-policy="regulated">
+            Regulated Licensing (+1,450 SM/yr)
+          </button>
+          <button type="button" class="cmd-btn ${dyn.municipalOrdinance?.mode === 'prohibition' ? 'gold' : ''}" data-action="set-ordinance" data-policy="prohibition">
+            Strict Frontier Prohibition (+6 Legality)
+          </button>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Canonical Succession Order</h3>
+        <ol style="margin:0;padding-left:18px;font-size:13px;color:var(--ink-muted)">
+          ${s.politics.successionOrder.map(line => `<li style="margin:4px 0"><span style="color:var(--ink)">${esc(line)}</span></li>`).join('')}
+        </ol>
+      </div>
+    `;
+  }
+
+  if (drawerId === 'pops') {
+    const total = getTotalDomainPopulation(eco);
+    return `
+      <div class="drawer-section">
+        <h3>Garamov Domain Census (${total.toLocaleString()} Residents · 10 POP Strata)</h3>
+        ${eco.pops.map(p => `
+          <div class="kv-row">
+            <span>${esc(p.name)}</span>
+            <strong>${p.count.toLocaleString()} · Sat ${p.satisfaction}%</strong>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  if (drawerId === 'budget') {
+    const annualNet = eco.annualReceiptsSM - eco.annualSpendingSM;
+    const laborPenaltyPct = Number(eco.activeLaborPenaltyPct || 0);
+    const weeklyLaborLossSM = Number(eco.weeklyLaborLossSM || 0);
+    const reservistsCalled = Number(log.domainForces.reservistsCalled || 0);
+    return `
+      <div class="drawer-section">
+        <h3>Garamov Silver Mark (SM) Treasury</h3>
+        <div class="kv-row"><span>Cash Reserve</span><strong style="color:var(--gold-bright)">${Math.round(eco.treasurySM).toLocaleString()} SM</strong></div>
+        <div class="kv-row"><span>Representative Annual Receipts</span><strong>${eco.annualReceiptsSM.toLocaleString()} SM (${(eco.weeklyReceiptsSM || Math.round(eco.annualReceiptsSM / 52)).toLocaleString()} SM/wk)</strong></div>
+        <div class="kv-row"><span>Reservist Workforce Penalty</span><strong style="color:${laborPenaltyPct > 0 ? '#e27b7e' : 'var(--emerald)'}">${laborPenaltyPct > 0 ? `-${laborPenaltyPct.toFixed(1)}% Mine/Quarry/Mill Output (-${weeklyLaborLossSM.toLocaleString()} SM/wk · ${reservistsCalled.toLocaleString()} mobilized)` : '0.0% (Full Mine, Quarry & Mill Workforce)'}</strong></div>
+        <div class="kv-row"><span>Representative Annual Spending</span><strong>${eco.annualSpendingSM.toLocaleString()} SM</strong></div>
+        <div class="kv-row"><span>Annual Balance</span><strong style="color:${annualNet >= 0 ? 'var(--emerald)' : '#e27b7e'}">${annualNet >= 0 ? '+' : ''}${annualNet.toLocaleString()} SM/yr</strong></div>
+        <div class="kv-row"><span>Hearth & Land Assessment</span><strong>${eco.taxRatePct}% (Standard 8–12%)</strong></div>
+        <div class="action-row">
+          <button type="button" class="cmd-btn" data-action="set-tax" data-rate="8">Low Tax (8%)</button>
+          <button type="button" class="cmd-btn gold" data-action="set-tax" data-rate="10">Compact Standard (10%)</button>
+          <button type="button" class="cmd-btn" data-action="set-tax" data-rate="12">High Levy (12%)</button>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Annual Expenditure Ledger</h3>
+        <div class="kv-row"><span>Black Banner Pay & Family Compact</span><strong>${eco.spendingBreakdown.blackBanner.toLocaleString()} SM</strong></div>
+        <div class="kv-row"><span>Domain Wardens & 7 Fort Garrisons</span><strong>${eco.spendingBreakdown.domainForces.toLocaleString()} SM</strong></div>
+        <div class="kv-row"><span>Roads, Bridges & 9 Mines</span><strong>${eco.spendingBreakdown.roadsMines.toLocaleString()} SM</strong></div>
+        <div class="kv-row"><span>Grain Imports & Winter Reserves</span><strong>${eco.spendingBreakdown.importsReserves.toLocaleString()} SM</strong></div>
+        <div class="kv-row"><span>Civil Courts, Relief & Archives</span><strong>${(eco.spendingBreakdown.civilCourts + eco.spendingBreakdown.archivesDiplomacy).toLocaleString()} SM</strong></div>
+      </div>
+    `;
+  }
+
+  if (drawerId === 'production') {
+    return `
+      <div class="drawer-hero-banner">
+        <img src="./${ART_ASSETS.locations.blackthorneKeep}" alt="Blackthorne Keep Mines & Works" referrerPolicy="no-referrer">
+        <div class="drawer-hero-caption">
+          <strong>9 Surveyed Mines, 2 Quarries & 36 Grounded Commodities</strong>
+          <small>Ironvale Steelworks · Deepvein Silver · High Crag Granite</small>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>9 Mines & 2 Quarries (Surveyed Assets)</h3>
+        ${DOMAIN_SURVEY_REGISTRY.mines.map(m => `
+          <div class="kv-row"><span>${esc(m.name)} (${esc(m.output)})</span><strong>${esc(m.status)}</strong></div>
+        `).join('')}
+      </div>
+      <div class="drawer-section">
+        <h3>36 Grounded Commodities (Live Market Prices)</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px">
+          ${[...COMMODITIES.raw.slice(0, 10), ...COMMODITIES.crafted.slice(0, 10)].map(c => `
+            <div style="padding:5px 7px;background:#10141d;border:1px solid rgba(255,255,255,0.06);border-radius:4px;display:flex;justify-content:space-between">
+              <span>${esc(c.name)}</span>
+              <strong class="tabular">${eco.prices[c.id]} SM</strong>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  if (drawerId === 'trade') {
+    return `
+      <div class="drawer-hero-banner">
+        <img src="./${ART_ASSETS.locations.goldmere}" alt="Goldmere — The Granary of Power" referrerPolicy="no-referrer">
+        <div class="drawer-hero-caption">
+          <strong>Goldmere Grain Exchange & Frostgate Yard</strong>
+          <small>Annual Domain Grain Need: 5,800 – 6,800 t · Open-Season Capacity: ${eco.roadCartCapacityDay} carts/day</small>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Winter Granary & Frostgate Exchange Yard</h3>
+        <div class="kv-row"><span>Grain Stores / Capacity</span><strong>${Math.round(eco.grainStoresT).toLocaleString()} / ${eco.grainCapacityT.toLocaleString()} t</strong></div>
+        <div class="kv-row"><span>Annual Domain Grain Need</span><strong>5,800 – 6,800 t</strong></div>
+        <div class="kv-row"><span>Fodder Stores (Herds & Mounts)</span><strong>${Math.round(eco.fodderStoresT).toLocaleString()} t</strong></div>
+        <div class="kv-row"><span>Goldmere Grain Spot Price</span><strong>${eco.marketHistory.goldmereGrainPrice} SM / t</strong></div>
+        <div class="kv-row"><span>Ironvale Smelted Steel Price</span><strong>${eco.marketHistory.ironvaleSteelPrice} SM / t</strong></div>
+        <div class="kv-row"><span>Open-Season Road Throughput</span><strong>${eco.roadCartCapacityDay} carts/day</strong></div>
+        <div class="action-row">
+          <button type="button" class="cmd-btn gold" data-action="import-grain" data-tonnes="350">Import 350 t Grain (${(350 * eco.marketHistory.goldmereGrainPrice).toLocaleString()} SM)</button>
+          <button type="button" class="cmd-btn" data-action="import-grain" data-tonnes="700">Emergency 700 t Convoy</button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (drawerId === 'construction') {
+    return `
+      <div class="drawer-section">
+        <h3>Active Construction Queue (${eco.constructionQueue.length})</h3>
+        ${eco.constructionQueue.length
+          ? eco.constructionQueue.map(q => `<div class="kv-row"><span>${esc(q.name)}</span><strong>${q.daysRemaining}d left</strong></div>`).join('')
+          : '<p style="margin:0;font-size:12px;color:var(--ink-muted)">No active charters under construction.</p>'}
+      </div>
+      <div class="drawer-section">
+        <h3>Domain Works & Charter Projects</h3>
+        ${BUILDING_CATALOG.map(b => {
+          const done = eco.buildingsCompleted.includes(b.name);
+          const queued = eco.constructionQueue.some(q => q.id === b.id);
+          return `
+            <div style="padding:9px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:7px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <strong style="font-size:13px;color:var(--gold-bright)">${esc(b.name)}</strong>
+                <span class="tabular" style="font-size:12px">${b.costSM.toLocaleString()} SM · ${b.buildDays}d</span>
+              </div>
+              <small style="display:block;color:var(--ink-muted);margin:3px 0 7px">${esc(b.effect)}</small>
+              ${done
+                ? '<small style="color:var(--emerald)">Completed & Operational</small>'
+                : queued
+                  ? '<small style="color:var(--gold)">Under Construction</small>'
+                  : `<button type="button" class="cmd-btn gold" data-action="queue-building" data-id="${b.id}">Commission Work</button>`
+              }
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  if (drawerId === 'diplomacy') {
+    const votes = sim.getElectorSupportCount();
+    const challengers = CANON_CHARACTERS.filter(c => c.challengerOrder).sort((a, b) => a.challengerOrder - b.challengerOrder);
+    const claimantsAndPeers = [
+      'edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'tomas_veyr', 'elenora_valemont',
+      'edwyn_marr', 'corvin_hale', 'mirena_vaust', 'maeron_dusk', 'othric_pell', 'edrin_vale', 'severic_nhal',
+      'dragomir_vukovic', 'tumar_bek', 'renna_vale', 'jorin_vass', 'mina_pell', 'sela_fen',
+      'amara_garam', 'nadir_varkhan', 'seraphine_varkhan', 'severan_korr', 'vaelora_varkhan',
+      'orren_thornhart', 'saran_temur', 'eira_hald', 'mirelle_ashcombe', 'veyra_sorn',
+      'vhalzareth', 'pale_marshal'
+    ].map(id => CANON_CHARACTERS.find(c => c.id === id)).filter(Boolean);
+
+    return `
+      <div class="drawer-hero-banner">
+        <img src="./${EXTENDED_ART_ASSETS.greatGathering}" alt="The Great Gathering of Crowns" referrerPolicy="no-referrer">
+        <div class="drawer-hero-caption">
+          <strong>The High Throne of Valedorn (${votes} / 4 Electors)</strong>
+          <small>Four of Seven Elector Votes Confer Constitutional Recognition</small>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>The Seven Electors of the High Throne (${votes} / 4 Needed)</h3>
+        <img src="./${ART_ASSETS.factions.sevenElectors}" alt="The Seven Electors of the High Throne" referrerPolicy="no-referrer" style="width:100%;height:115px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-bottom:8px">
+        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Four of Seven Elector votes confer formal Recognition at Valedorn. Electors are distinct from the seven imperial rulers.</p>
+        ${s.politics.electors.map(e => {
+          const electorChar = CANON_CHARACTERS.find(c => c.id === e.characterId);
+          return `
+          <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:6px">
+            <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+              ${electorChar ? `<div style="width:36px;height:36px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--gold)">${getCharacterPortraitMarkup(electorChar, 'portrait-thumb')}</div>` : ''}
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+                  <strong style="font-size:12px;color:var(--gold-bright)">${esc(e.name)}</strong>
+                  <span class="tabular" style="font-size:11px;color:${e.leaning === 'eldar_garamov' ? 'var(--emerald)' : 'var(--ink-muted)'}">
+                    ${e.leaning === 'eldar_garamov' ? 'BACKS ELDAR' : esc(e.leaning.replace(/_/g, ' '))} (${e.eldarSupport}%)
+                  </span>
+                </div>
+                <small style="display:block;color:var(--ink-muted)">${esc(e.holder)}</small>
+              </div>
+            </div>
+            <div class="action-row" style="margin-top:0">
+              <button type="button" class="cmd-btn" data-action="court-elector" data-id="${e.id}">Send Embassy (1,200 SM)</button>
+              <button type="button" class="cmd-btn" data-action="open-parley" data-id="${e.characterId}">Parley</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="drawer-section">
+        <h3>Valedorn Court, Claimants &amp; Continental Figures</h3>
+        <img src="./${ART_ASSETS.factions.otherClaimants}" alt="Five Claims, One Throne" referrerPolicy="no-referrer" style="width:100%;height:110px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-bottom:8px">
+        <div style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto;padding-right:2px">
+          ${claimantsAndPeers.map(ch => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:4px">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0">
+                <div style="width:36px;height:36px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--gold)">
+                  ${getCharacterPortraitMarkup(ch, 'portrait-thumb')}
+                </div>
+                <div style="min-width:0">
+                  <strong style="display:block;font-size:12px;color:var(--gold-bright)">${esc(ch.name)}</strong>
+                  <small style="display:block;font-size:10px;color:var(--ink-muted)">${esc(ch.title)}</small>
+                </div>
+              </div>
+              <button type="button" class="cmd-btn" data-action="open-parley" data-id="${ch.id}">Parley</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>The Seven Challengers of the Empires (Card #6)</h3>
+        <img src="./${ART_ASSETS.factions.sevenChallengers}" alt="The Seven Challengers" referrerPolicy="no-referrer" style="width:100%;height:115px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-bottom:8px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${challengers.map(ch => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:4px">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0">
+                <div style="width:32px;height:32px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--gold)">
+                  ${getCharacterPortraitMarkup(ch, 'portrait-thumb')}
+                </div>
+                <div style="min-width:0">
+                  <strong style="display:block;font-size:12px;color:var(--gold-bright)">#${ch.challengerOrder}. ${esc(ch.name)}</strong>
+                  <small style="display:block;font-size:10px;color:var(--ink-muted)">${esc(ch.title)}</small>
+                </div>
+              </div>
+              <button type="button" class="cmd-btn" data-action="open-parley" data-id="${ch.id}">Parley</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  if (drawerId === 'intrigue') {
+    return `
+      <div class="drawer-hero-banner">
+        <img src="./${ART_ASSETS.locations.hollowCrown}" alt="Vhalzareth's Hollow Crown Citadel" referrerPolicy="no-referrer">
+        <div class="drawer-hero-caption">
+          <strong>Espionage, Ciphers & Whispering Wastes Watch</strong>
+          <small>Blackthorne Cipher Ring & Pre-Imperial Surveillance</small>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Espionage, Ciphers & Leverage Hooks</h3>
+        ${s.roguery.spyNetworks.map(n => `
+          <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:7px">
+            <div class="kv-row"><span>${esc(n.name)}</span><strong>${n.strength}%</strong></div>
+            <button type="button" class="cmd-btn" data-action="spy-op" data-id="${n.targetId}">Expand Cipher Ring (800 SM)</button>
+          </div>
+        `).join('')}
+      </div>
+      <div class="drawer-section">
+        <h3>Recorded Secrets & Hooks</h3>
+        ${s.roguery.hooks.map(h => `
+          <div class="timer-item"><strong>${esc(h.target)} (${esc(h.strength)} Hook)</strong><small>${esc(h.detail)}</small></div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  if (drawerId === 'military') {
+    const laborPenaltyPct = Number(eco.activeLaborPenaltyPct || 0);
+    const weeklyLaborLossSM = Number(eco.weeklyLaborLossSM || 0);
+    const maxSafeDays = s.weather?.isWinter ? 18 : 30;
+    const fieldDays = Math.max(log.playerParty.continuousFieldDays || 0, log.playerParty.daysWithoutSupply || 0);
+    return `
+      <div class="drawer-hero-banner">
+        <img src="./${ART_ASSETS.factions.blackBanner}" alt="The Black Banner" referrerPolicy="no-referrer">
+        <div class="drawer-hero-caption">
+          <strong>The Black Banner (1,000 Sworn Brotherhood)</strong>
+          <small>200 Central Cadre Ready Day 1 · 800 Field Billets via Timed Muster</small>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Black Banner Mobilization & Logistics</h3>
+        <div class="kv-row"><span>Active Mobilized Strength</span><strong style="color:var(--gold-bright)">${bb.mobilizedStrength} / ${bb.totalSworn} (200 central cadre · ${bb.fieldBillets} field)</strong></div>
+        <div class="kv-row"><span>Readiness Status</span><strong>${bb.musterHoursRemaining > 0 ? `${bb.musterStage} (${bb.musterHoursRemaining}h left → ${bb.targetMuster})` : bb.musterStage}</strong></div>
+        <div class="kv-row"><span>Campaign Mounts / Carts</span><strong>${bb.mounts} horses · ${bb.baggageCarts} carts</strong></div>
+        <div class="kv-row"><span>Field Rations / Fodder</span><strong>${bb.carriedGrainT.toFixed(1)} t · ${bb.carriedFodderT.toFixed(1)} t</strong></div>
+        <div class="kv-row"><span>Morale / Infirmary Wounded</span><strong>${bb.morale}% · ${bb.wounded} wounded</strong></div>
+        <div class="kv-row"><span>Fallen Veterans / Canon Replacement Pipeline</span><strong style="color:${(bb.permanentDeaths || 0) > 0 ? '#e27b7e' : 'var(--emerald)'}">${bb.permanentDeaths || 0} fallen (${bb.replacementPoolYear || 28} sworn/yr replacement cadence · ${bb.replacementsInductedTotal || 0} inducted)</strong></div>
+        <div class="kv-row"><span>Continuous Field March (Without Depot)</span><strong style="color:${fieldDays > maxSafeDays ? '#e27b7e' : 'var(--ink)'}">${fieldDays} / ${maxSafeDays} safe days${fieldDays > maxSafeDays ? ' (Attrition Active!)' : ''}</strong></div>
+        <div class="action-row">
+          <button type="button" class="cmd-btn gold" data-action="muster-banner" data-tier="24h">24h Vanguard (420)</button>
+          <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="72h">72h Force (650)</button>
+          <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="7d">7d Full Field (800)</button>
+          <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="stand_down">Stand Down (200 Cadre)</button>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Domain Permanent Security (Separate from Banner & Garam)</h3>
+        <div class="kv-row"><span>Permanent Wardens & Fort Garrisons</span><strong>${log.domainForces.permanentSecurity}</strong></div>
+        <div class="kv-row"><span>Emergency Reservists Called</span><strong>${log.domainForces.reservistsCalled} / ${log.domainForces.reservistsMax} (${log.domainForces.reservistDaysActive}d)</strong></div>
+        <div class="kv-row"><span>Active Mine / Quarry / Mill Labor Penalty</span><strong style="color:${laborPenaltyPct > 0 ? '#e27b7e' : 'var(--emerald)'}">${laborPenaltyPct > 0 ? `-${laborPenaltyPct.toFixed(1)}% (-${weeklyLaborLossSM.toLocaleString()} SM/wk)` : '0.0% (No Labor Penalty)'}</strong></div>
+        <div class="action-row">
+          <button type="button" class="cmd-btn" data-action="call-reservists" data-count="1200">Call 1,200 Reservists (-14.7%)</button>
+          <button type="button" class="cmd-btn" data-action="call-reservists" data-count="1800">Call 1,800 Full Reserve (-22.0%)</button>
+          <button type="button" class="cmd-btn" data-action="call-reservists" data-count="0">Dismiss Reservists</button>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Painted Pure-2D Tactical War-Table (1600 × 1000)</h3>
+        <img src="./${ART_ASSETS.factions.warCouncil}" alt="The Black Banner War Council" referrerPolicy="no-referrer" style="width:100%;height:115px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-bottom:8px">
+        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Command organic 2D battlefields shaped by your current node's terrain, with micro-soldier ranks, parabolic volleys, Heraldic/NATO counters, and F1–F9 orders.</p>
+        <div class="action-row" style="margin-bottom:6px">
+          <button type="button" class="cmd-btn gold" data-action="launch-battle" data-location="${esc(log.playerParty.locationId || 'blackthorne_keep')}">Engage at Current Location (${esc(mapLocationToTacticalSpec(log.playerParty.locationId || 'blackthorne_keep').settlementName)})</button>
+        </div>
+        <div class="action-row">
+          ${Object.values(SCENARIOS).map(sc => `
+            <button type="button" class="cmd-btn" data-action="launch-battle" data-scenario="${sc.id}">${esc(sc.title.split('—')[0].trim())}</button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  if (drawerId === 'character') {
+    const m = s.morality;
+    const unlockedSet = new Set(s.skills.unlockedNodes || []);
+    const activeMods = computeActiveSkillModifiers(unlockedSet);
+    const skillQuery = uiFilters.skillQuery || '';
+    const skillDisc = uiFilters.skillDiscipline || 'all';
+    const onlyCapstones = Boolean(uiFilters.onlyCapstones);
+    const matchingNodes = searchMasteryNodes({
+      query: skillQuery,
+      disciplineId: skillDisc,
+      onlyCapstones,
+      unlockedSet
+    }).slice(0, 40);
+
+    return `
+      <div class="drawer-section">
+        <h3>Eldar Garamov — 4-Axis Morality & Sovereign Stress</h3>
+        <div class="kv-row"><span>Public Epithet</span><strong style="color:var(--gold-bright)">${esc(sim.getPublicEpithet())}</strong></div>
+        <div class="kv-row"><span>Honour / Chivalry</span><strong>${m.honour > 0 ? '+' : ''}${m.honour}</strong></div>
+        <div class="kv-row"><span>Compact Legality</span><strong>${m.legality > 0 ? '+' : ''}${m.legality}</strong></div>
+        <div class="kv-row"><span>Dread / Deterrence</span><strong>${m.dread > 0 ? '+' : ''}${m.dread}</strong></div>
+        <div class="kv-row"><span>Mercy / Severity</span><strong>${m.mercy > 0 ? '+' : ''}${m.mercy}</strong></div>
+        <div class="kv-row"><span>Campaign Stress</span><strong>${m.stress} / 100</strong></div>
+        <div class="kv-row"><span>Available Mastery Points</span><strong style="color:var(--emerald)">${s.skills.skillPoints ?? 3} pts (${unlockedSet.size} / ${MASTERY_MATRIX_1000.length} Nodes Unlocked)</strong></div>
+      </div>
+      <div class="drawer-section">
+        <h3>1,000-Node Grounded Mastery Matrix (10 × 10 × 10)</h3>
+        <div style="display:flex;gap:6px;margin-bottom:8px">
+          <input id="skillSearchInput" type="search" value="${esc(skillQuery)}" placeholder="Search 1,000 skill nodes (e.g., shieldwall, frostgate, grain)…" aria-label="Search 1,000 mastery nodes" style="flex:1;padding:6px 8px;background:#0d1017;border:1px solid var(--border-hairline);border-radius:4px;font-size:12px">
+          <button type="button" class="cmd-btn ${onlyCapstones ? 'gold' : ''}" data-action="toggle-skill-capstones">Capstones Only</button>
+        </div>
+        <div class="action-row" style="margin-top:0;margin-bottom:8px">
+          <button type="button" class="cmd-btn ${skillDisc === 'all' ? 'gold' : ''}" data-action="filter-skills-disc" data-disc="all">All (1,000)</button>
+          ${DISCIPLINE_BLUEPRINTS.map(d => `
+            <button type="button" class="cmd-btn ${skillDisc === d.id ? 'gold' : ''}" data-action="filter-skills-disc" data-disc="${d.id}">${esc(d.name.split(' ')[0])}</button>
+          `).join('')}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto;padding-right:2px">
+          ${matchingNodes.map(node => {
+            const isUnlocked = unlockedSet.has(node.id);
+            return `
+              <div style="padding:7px 9px;background:#10141c;border:1px solid ${isUnlocked ? 'var(--gold-bright)' : 'var(--border-hairline)'};border-radius:5px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <div style="min-width:0">
+                  <strong style="display:block;font-size:12px;color:${node.isCapstone ? 'var(--gold-bright)' : 'var(--ink)'}">
+                    ${node.isCapstone ? '★ ' : ''}${esc(node.title)} <span class="tabular" style="font-size:10px;color:var(--ink-muted)">[${esc(node.id)}]</span>
+                  </strong>
+                  <small style="display:block;font-size:11px;color:var(--ink-muted)">${esc(node.disciplineName)} · ${esc(node.branchName)} · ${esc(node.effectLabel)}</small>
+                </div>
+                ${isUnlocked
+                  ? '<span style="font-size:11px;color:var(--emerald);font-weight:700;flex-shrink:0">Unlocked</span>'
+                  : `<button type="button" class="cmd-btn gold" data-action="unlock-skill-node" data-node="${node.id}">Unlock</button>`
+                }
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Active Mastery Modifiers & 220 Action-Earned Traits</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px;font-size:11px">
+          ${Object.entries(activeMods).slice(0, 6).map(([k, v]) => `
+            <div style="padding:4px 6px;background:#10141d;border:1px solid rgba(255,255,255,0.06);border-radius:4px;display:flex;justify-content:space-between">
+              <span>${esc(k.replace(/_/g, ' '))}</span>
+              <strong class="tabular" style="color:var(--gold-bright)">+${Number(v).toFixed(1)}</strong>
+            </div>
+          `).join('')}
+        </div>
+        ${s.skills.earnedTraits.map(t => `
+          <div class="timer-item" style="margin-bottom:5px"><strong>${esc(t.name)} (Rank ${t.rank})</strong><small>${esc(t.effect)}</small></div>
+        `).join('')}
+        <small style="display:block;color:var(--ink-muted);font-size:11px;margin-top:4px">${EARNED_TRAITS_220.length} Rank I–V Earned Traits & ${COMPANY_VETERAN_HONOURS.length} Black Banner Company Honours tracked.</small>
+      </div>
+    `;
+  }
+
+  if (drawerId === 'inventory') {
+    const activeId = log.equipment.activeOutfit;
+    return `
+      <div class="drawer-section">
+        <h3>3-Outfit Sovereign Paper-Doll Loadout</h3>
+        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Switch outfits for combat, royal courts (+15% Elector standing), or Night's Crown winter marches (-50% cold attrition).</p>
+        ${Object.values(OUTFITS).map(o => `
+          <div style="padding:10px;background:#10141c;border:1px solid ${activeId === o.id ? 'var(--gold-bright)' : 'var(--border-hairline)'};border-radius:5px;margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="color:var(--gold-bright);font-size:13px">${esc(o.name)}</strong>
+              <span class="tabular" style="font-size:12px">Condition ${Math.round(log.equipment.durability[o.id])}%</span>
+            </div>
+            <small style="display:block;color:var(--ink-muted);margin:4px 0 8px">${esc(o.description)}</small>
+            <button type="button" class="cmd-btn ${activeId === o.id ? 'gold' : ''}" data-action="switch-outfit" data-id="${o.id}">
+              ${activeId === o.id ? 'Currently Equipped' : 'Equip ' + esc(o.shortName)}
+            </button>
+          </div>
+        `).join('')}
+        <button type="button" class="cmd-btn" data-action="repair-equipment">Repair Active Outfit at Ironvale Forge</button>
+      </div>
+    `;
+  }
+
+  if (drawerId === 'encyclopedia') {
+    const cardQuery = uiFilters.cardQuery || '';
+    const cardCat = uiFilters.cardCategory || 'all';
+    const counts = storyCardBridge.getCategoryCounts();
+    const matchedExtended = storyCardBridge.searchCards({
+      query: cardQuery,
+      category: cardCat,
+      includeCore: false,
+      limit: 55
+    });
+
+    return `
+      <div class="drawer-section" style="border-color:var(--gold);background:rgba(212,179,110,0.08)">
+        <h3 style="color:var(--gold-bright)">Book I: The Valedorn Chronicle (Pre-War Epic Novel)</h3>
+        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">6 Parts · 18 Chapters (Elyrath &amp; the Seven Seals to Dawn Watch) · Appendix I Dramatis Personae · Appendix II Gazetteer &amp; 7-Sector Survey.</p>
+        <div class="action-row" style="margin-top:0">
+          <button type="button" class="cmd-btn gold" data-action="open-chronicle-book" data-book-tab="novel">Read Book I (18 Chapters)</button>
+          <button type="button" class="cmd-btn" data-action="open-chronicle-book" data-book-tab="dramatis">Dramatis Personae</button>
+          <button type="button" class="cmd-btn" data-action="open-chronicle-book" data-book-tab="gazetteer">Gazetteer &amp; Survey</button>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>548 Extended Story Cards + 10 Constitutional Core Cards</h3>
+        <div class="kv-row"><span>Constitutional Core</span><strong>10 Cards (Precedence Tier 1)</strong></div>
+        <div class="kv-row"><span>Extended Survey Archive</span><strong style="color:var(--gold-bright)">${storyCardBridge.extendedCount || 548} Cards Indexed</strong></div>
+        <div style="margin:8px 0">
+          <input id="cardSearchInput" type="search" value="${esc(cardQuery)}" placeholder="Search 548 Story Cards (e.g., P-001, G-01, Rovan, Blackfen, Pillar)…" aria-label="Search 548 story cards" style="width:100%;padding:7px 9px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
+        </div>
+        <div class="action-row" style="margin-top:0;margin-bottom:8px">
+          ${Object.entries(STORY_CARD_CATEGORY_LABELS).map(([catId, label]) => `
+            <button type="button" class="cmd-btn ${cardCat === catId ? 'gold' : ''}" data-action="filter-cards-cat" data-cat="${catId}">
+              ${esc(label)} (${counts[catId] ?? 0})
+            </button>
+          `).join('')}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;max-height:270px;overflow-y:auto;padding-right:2px">
+          ${matchedExtended.map(card => {
+            const excerpt = getCardExcerpt(card, cardQuery, 240);
+            const readSnippet = getCardExcerpt(card, cardQuery, 700);
+            return `
+            <div class="vellum-inlay">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <strong style="font-size:12px;color:#231b13">${esc(card.title)}</strong>
+                <div style="display:flex;align-items:center;gap:5px">
+                  <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${esc(card.title)}" data-read-text="${esc(`${card.title}. ${readSnippet}`)}" aria-label="Read dossier aloud">🔊 Read</button>
+                  <span class="tabular" style="font-size:10px;color:#781f27;font-weight:700">${esc(card.surveyCode || card.category.toUpperCase())}${card.isOversized ? ` · ${card.chunks.length} parts` : ''}</span>
+                </div>
+              </div>
+              <p style="margin:4px 0 0;font-size:11.5px;color:#3d3024;line-height:1.42">${esc(excerpt)}</p>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>10 Verified Constitutional Core Story Cards</h3>
+        ${STORY_CARDS.map(c => `
+          <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <strong style="color:var(--gold-bright);font-size:12px">#${c.id}. ${esc(c.title)}</strong>
+              <button type="button" class="rp-mini-btn" data-action="read-text" data-label="Story Card #${c.id}" data-read-text="${esc(`${c.title}. ${c.evidenceTag}. ${c.summary}`)}" aria-label="Read core card aloud">🔊 Read</button>
+            </div>
+            <small style="display:block;color:var(--gold);font-size:11px;margin:2px 0">${esc(c.evidenceTag)}</small>
+            <p style="margin:3px 0 0;font-size:11.5px;color:var(--ink-muted)">${esc(c.summary)}</p>
+          </div>
+        `).join('')}
+      </div>
+      <div class="drawer-section">
+        <h3>Complete ${ALL_77_CANON_JPG_CODEX.length}-Artwork Illustrated Canon Codex</h3>
+        <div class="codex-art-grid">
+          ${ALL_77_CANON_JPG_CODEX.map(art => `
+            <figure class="codex-art-card">
+              <img src="./${art.path}" alt="${esc(art.title)}" referrerPolicy="no-referrer" loading="lazy">
+              <figcaption>
+                <strong>${esc(art.title)}</strong>
+                <small>${esc(art.caption)}</small>
+              </figcaption>
+            </figure>
+          `).join('')}
+        </div>
+        <a href="./black_warrant_fandom_ultimate.html" class="cmd-btn" style="display:inline-block;text-decoration:none;margin-top:8px">Open Full Lore Archive ↗</a>
+      </div>
+    `;
+  }
+
+  if (drawerId === 'saves') {
+    return `
+      <div class="drawer-section">
+        <h3>Offline IndexedDB Saves (5 Manual Slots + Autosave)</h3>
+        <div class="action-row" style="margin-bottom:10px">
+          ${['slot_1', 'slot_2', 'slot_3', 'slot_4', 'slot_5'].map((slot, i) => `
+            <button type="button" class="cmd-btn gold" data-action="save-slot" data-slot="${slot}">Save Slot ${i + 1}</button>
+          `).join('')}
+        </div>
+        <div class="action-row">
+          <button type="button" class="cmd-btn" data-action="export-save">Export JSON File</button>
+          <label class="cmd-btn" style="cursor:pointer">
+            Import JSON File
+            <input type="file" id="importSaveInput" accept=".json" style="display:none">
+          </label>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Saved Chronicles (${saveList.length})</h3>
+        ${saveList.length
+          ? saveList.map(rec => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px;background:#10141c;border:1px solid var(--border-hairline);border-radius:4px;margin-bottom:6px">
+                <div>
+                  <strong style="display:block;font-size:12px;color:var(--gold-bright)">${esc(rec.label || rec.slotId)}</strong>
+                  <small style="font-size:11px;color:var(--ink-muted)">${esc((rec.savedAt || '').slice(0, 19).replace('T', ' '))}</small>
+                </div>
+                <button type="button" class="cmd-btn" data-action="load-slot" data-slot="${rec.slotId}">Load</button>
+              </div>
+            `).join('')
+          : '<p style="margin:0;font-size:12px;color:var(--ink-muted)">No saved slots yet. Press F5 or click Save Slot 1 above.</p>'}
+      </div>
+    `;
+  }
+
+  // Default: Chronicle, Campaign Destiny & Offline Free-Text Decree Composer
+  const destiny = typeof sim.evaluateCampaignEndings === 'function'
+    ? sim.evaluateCampaignEndings()
+    : { currentEnding: s.meta.ending || null, progress: [] };
+
+  return `
+    ${destiny.currentEnding ? `
+      <div class="drawer-section" style="border-color:var(--gold-bright);background:rgba(212,179,110,0.12)">
+        <h3 style="color:var(--gold-bright)">${esc(destiny.currentEnding.tier)} — ${esc(destiny.currentEnding.title)}</h3>
+        <p style="margin:0 0 8px;font-size:12.5px;line-height:1.45">${esc(destiny.currentEnding.epilogue)}</p>
+        <button type="button" class="cmd-btn gold" data-action="export-illuminated-chronicle">Export Illuminated Chronicle (.html)</button>
+      </div>
+    ` : ''}
+    <div class="drawer-section" style="border-color:var(--gold);background:rgba(212,179,110,0.08)">
+      <h3 style="color:var(--gold-bright)">The Valedorn Chronicle · Book I</h3>
+      <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Read the full 18-chapter historical epic preceding King Aldric III’s death at Dawn Watch (06:00), plus Milestones and Survey appendices.</p>
+      <div class="action-row" style="margin-top:0">
+        <button type="button" class="cmd-btn gold" data-action="open-chronicle-book" data-book-tab="novel">Open Book I Reader</button>
+        <button type="button" class="cmd-btn" data-action="open-chronicle-book" data-book-tab="milestones">10 Milestones</button>
+      </div>
+    </div>
+    <div class="drawer-section">
+      <h3>Free-Text Sovereign Decree Composer (Offline)</h3>
+      <p style="margin:0 0 6px;font-size:12px;color:var(--ink-muted)">Issue custom orders directly onto the live map (e.g., "Muster 800 Banner", "Import grain from Goldmere", "March to Frostgate", "Seal the border").</p>
+      <form id="decreeForm" style="display:flex;gap:6px">
+        <input id="decreeInput" type="text" placeholder="Draft sovereign decree…" aria-label="Sovereign decree" style="flex:1;padding:7px 9px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:13px">
+        <button type="submit" class="cmd-btn gold">Seal</button>
+      </form>
+    </div>
+    <div class="drawer-section">
+      <h3>Five Paths to Destiny (Campaign Endings)</h3>
+      ${(destiny.progress || []).map(p => `
+        <div class="kv-row">
+          <span style="color:${p.met ? 'var(--emerald)' : 'var(--ink-muted)'}">${p.met ? '✓ ' : ''}${esc(p.label)}</span>
+          <strong>${esc(p.status)}</strong>
+        </div>
+      `).join('')}
+      <div class="action-row" style="margin-top:8px">
+        <button type="button" class="cmd-btn gold" data-action="export-illuminated-chronicle">Export Illuminated Chronicle (.html)</button>
+      </div>
+    </div>
+    <div class="drawer-section">
+      <h3>Active Campaign Objectives</h3>
+      ${s.quests.map(q => `
+        <div class="timer-item" style="margin-bottom:6px">
+          <strong style="color:${q.status === 'completed' ? 'var(--emerald)' : 'var(--gold-bright)'}">
+            ${q.status === 'completed' ? '✓ ' : ''}${esc(q.title)}
+          </strong>
+          <small>${esc(q.summary)}</small>
+        </div>
+      `).join('')}
+    </div>
+    <div class="drawer-section">
+      <h3>Campaign Chronicle Ledger</h3>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        ${s.chronicleLog.slice(0, 18).map(entry => `
+          <div style="font-size:12px;padding:6px 8px;background:#10141c;border:1px solid rgba(255,255,255,0.06);border-radius:4px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <span class="tabular" style="color:var(--gold)">Day ${entry.day} · ${esc(entry.category)}</span>
+              <button type="button" class="rp-mini-btn" data-action="read-text" data-label="Day ${entry.day} Chronicle" data-read-text="${esc(`Day ${entry.day}, ${entry.category}. ${entry.text}`)}">🔊 Read</button>
+            </div>
+            <div style="color:var(--ink);margin-top:2px">${esc(entry.text)}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}

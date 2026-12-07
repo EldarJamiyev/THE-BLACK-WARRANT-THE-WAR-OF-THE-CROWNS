@@ -80,7 +80,71 @@ export function createInitialEconomyState() {
       cedricAutoPatrol: true
     },
     pendingGrainImportsT: 0,
+    activeLaborPenaltyPct: 0,
+    weeklyLaborLossSM: 0,
+    weeklyReceiptsSM: Math.round(CANON_ANCHORS.annualReceiptsSM / 52),
     lastMonthlyNetSM: Math.round(5000 / 12)
+  };
+}
+
+/**
+ * Compute proportional Domain workforce penalty when emergency reservists (0–1,800) are called away
+ * from surveyed mines, quarries, and timber mills (up to -22% at 1,800 reservists).
+ */
+export function computeReservistLaborPenalty(logistics) {
+  const maxRes = Number(logistics?.domainForces?.reservistsMax || 1800);
+  const called = Math.max(0, Math.min(maxRes, Number(logistics?.domainForces?.reservistsCalled || 0)));
+  const penaltyRatio = (called / 1800) * 0.22;
+  const penaltyPct = Math.round(penaltyRatio * 1000) / 10;
+  const multiplier = Math.max(0.78, 1 - penaltyRatio);
+  return { called, penaltyRatio, penaltyPct, multiplier };
+}
+
+/**
+ * Recalculate annual & weekly SM receipts and spending accounting for active reservist workforce penalty.
+ */
+export function recalculateBudgetProjection(economy, logistics) {
+  const penalty = computeReservistLaborPenalty(logistics);
+  const taxMult = (economy.taxRatePct || 10) / 10;
+  const tollMult = (economy.cargoTollPct || 3) / 3;
+  const baseMineQuarryMillSM = (economy.revenueBreakdown.mineRoyalties || 34250) + (economy.revenueBreakdown.forestryMills || 19180);
+  const penalizedMineQuarryMillSM = Math.round(baseMineQuarryMillSM * penalty.multiplier);
+  const annualLaborLossSM = Math.max(0, baseMineQuarryMillSM - penalizedMineQuarryMillSM);
+  const weeklyLaborLossSM = Math.round(annualLaborLossSM / 52);
+
+  const annualReceipts = Math.round(
+    economy.revenueBreakdown.landHearth * taxMult +
+    penalizedMineQuarryMillSM +
+    economy.revenueBreakdown.tradeCrossings * tollMult +
+    economy.revenueBreakdown.courtMintFees +
+    economy.revenueBreakdown.grantsIndemnities +
+    economy.revenueBreakdown.miscRents
+  );
+
+  const reservistExtraSpend = penalty.called * 12;
+  const annualSpending = Math.round(
+    economy.spendingBreakdown.blackBanner +
+    economy.spendingBreakdown.domainForces +
+    economy.spendingBreakdown.roadsMines +
+    economy.spendingBreakdown.importsReserves +
+    economy.spendingBreakdown.civilCourts +
+    economy.spendingBreakdown.archivesDiplomacy +
+    reservistExtraSpend
+  );
+
+  economy.activeLaborPenaltyPct = penalty.penaltyPct;
+  economy.weeklyLaborLossSM = weeklyLaborLossSM;
+  economy.annualReceiptsSM = annualReceipts;
+  economy.annualSpendingSM = annualSpending;
+  economy.weeklyReceiptsSM = Math.round(annualReceipts / 52);
+
+  return {
+    ...penalty,
+    annualLaborLossSM,
+    weeklyLaborLossSM,
+    annualReceipts,
+    annualSpending,
+    weeklyReceiptsSM: economy.weeklyReceiptsSM
   };
 }
 
@@ -131,6 +195,7 @@ export function orderGrainImport(economy, tonnes = 350) {
  */
 export function tickEconomyDaily(economy, logistics, isWinter, rng) {
   const events = [];
+  recalculateBudgetProjection(economy, logistics);
 
   // Daily civilian grain consumption (6,200 t/yr = ~17.0 t/day; local harvest supplies ~60% in open season)
   const dailyNeedT = economy.annualGrainNeedT / 365;
@@ -186,35 +251,23 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng) {
 }
 
 /**
+ * Weekly workforce & mine/quarry/mill receipt pulse.
+ */
+export function tickEconomyWeekly(economy, logistics) {
+  const proj = recalculateBudgetProjection(economy, logistics);
+  if (proj.called > 0 && proj.weeklyLaborLossSM > 0) {
+    economy.treasurySM = Math.max(0, economy.treasurySM - proj.weeklyLaborLossSM);
+    return `Weekly Workforce Assize: ${proj.called.toLocaleString()} mobilized reservists reduced mine, quarry & mill receipts by -${proj.penaltyPct}% (-${proj.weeklyLaborLossSM.toLocaleString()} SM this week).`;
+  }
+  return null;
+}
+
+/**
  * Monthly budget reconciliation (137,000 SM annual receipts vs 132,000 SM spending baseline).
  */
 export function tickEconomyMonthly(economy, logistics) {
-  const reservistPenalty = logistics.domainForces.reservistDaysActive > 30 ? 0.84 : 1.0;
-  const taxMult = economy.taxRatePct / 10;
-
-  const annualReceipts = Math.round(
-    (economy.revenueBreakdown.landHearth * taxMult +
-      economy.revenueBreakdown.mineRoyalties * reservistPenalty +
-      economy.revenueBreakdown.tradeCrossings * (economy.cargoTollPct / 3) +
-      economy.revenueBreakdown.forestryMills +
-      economy.revenueBreakdown.courtMintFees +
-      economy.revenueBreakdown.grantsIndemnities +
-      economy.revenueBreakdown.miscRents)
-  );
-  const reservistExtraSpend = logistics.domainForces.reservistsCalled * 12;
-  const annualSpending = Math.round(
-    economy.spendingBreakdown.blackBanner +
-    economy.spendingBreakdown.domainForces +
-    economy.spendingBreakdown.roadsMines +
-    economy.spendingBreakdown.importsReserves +
-    economy.spendingBreakdown.civilCourts +
-    economy.spendingBreakdown.archivesDiplomacy +
-    reservistExtraSpend
-  );
-
-  economy.annualReceiptsSM = annualReceipts;
-  economy.annualSpendingSM = annualSpending;
-  const monthlyNet = Math.round((annualReceipts - annualSpending) / 12);
+  const proj = recalculateBudgetProjection(economy, logistics);
+  const monthlyNet = Math.round((proj.annualReceipts - proj.annualSpending) / 12);
   economy.lastMonthlyNetSM = monthlyNet;
   economy.treasurySM = Math.max(0, economy.treasurySM + monthlyNet);
 
@@ -225,5 +278,5 @@ export function tickEconomyMonthly(economy, logistics) {
     pop.satisfaction = Math.max(20, Math.min(98, pop.satisfaction + satDelta));
   }
 
-  return `Monthly Domain Ledger reconciled: ${monthlyNet >= 0 ? '+' : ''}${monthlyNet.toLocaleString()} SM (Treasury: ${economy.treasurySM.toLocaleString()} SM).`;
+  return `Monthly Domain Ledger reconciled: ${monthlyNet >= 0 ? '+' : ''}${monthlyNet.toLocaleString()} SM (Treasury: ${economy.treasurySM.toLocaleString()} SM${proj.penaltyPct > 0 ? ` · Reservist Labor Penalty -${proj.penaltyPct}%` : ''}).`;
 }

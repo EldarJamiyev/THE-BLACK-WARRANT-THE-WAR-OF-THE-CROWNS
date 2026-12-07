@@ -820,7 +820,7 @@ export const CANON_SETTLEMENTS = [
     storyCardId: 4,
     art: ART_ASSETS.locations.valedorn,
     resources: ['silver', 'paper_ink', 'wool', 'grain'],
-    presentCharacters: ['isolde_valemont', 'edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'tomas_veyr', 'elenora_valemont', 'cedric_ashbourne', 'garrick_vane'],
+    presentCharacters: ['isolde_valemont', 'edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'tomas_veyr', 'elenora_valemont', 'cedric_ashbourne', 'garrick_vane', 'lysa_quill', 'edwyn_marr', 'corvin_hale', 'mirena_vaust', 'maeron_dusk', 'othric_pell', 'edrin_vale', 'severic_nhal'],
     description: 'High Capital of the known world—framing Lion Square, Redmill Market, the Cathedral of the First Light, and High Justiciar Edwyn Marr\'s Court of Heralds. Upon King Aldric III\'s death at Dawn Watch, five claimants contest the Lion Crown while the Seven Electors weigh Recognition.'
   },
   {
@@ -930,7 +930,7 @@ export const CANON_SETTLEMENTS = [
     storyCardId: 4,
     art: ART_ASSETS.locations.sunDialCitadel,
     resources: ['warhorses', 'hides', 'wool', 'salt'],
-    presentCharacters: ['arslan_temur', 'saran_temur', 'khasar_tegin'],
+    presentCharacters: ['arslan_temur', 'saran_temur', 'khasar_tegin', 'tumar_bek'],
     description: 'Recognized seasonal assembly ground of Great Khan Arslan Temur, built around the Sun-Dial Citadel and steppe caravan wells.'
   },
   {
@@ -948,7 +948,7 @@ export const CANON_SETTLEMENTS = [
     storyCardId: 4,
     art: ART_ASSETS.factions.sevenChallengers,
     resources: ['stone', 'iron_ore', 'wool', 'warhorses'],
-    presentCharacters: ['yseld_avarenne', 'caelia_varden'],
+    presentCharacters: ['yseld_avarenne', 'caelia_varden', 'renna_vale'],
     description: 'Terraced cliffside fortress of Empress Yseld Avarenne guarding the Avarran Passchain.'
   },
   {
@@ -966,7 +966,7 @@ export const CANON_SETTLEMENTS = [
     storyCardId: 4,
     art: ART_ASSETS.locations.brokenArchTiravel,
     resources: ['grain', 'fish', 'timber', 'barges'],
-    presentCharacters: ['talia_ordel', 'dain_orrow'],
+    presentCharacters: ['talia_ordel', 'dain_orrow', 'jorin_vass', 'mina_pell'],
     description: 'River capital of Empress Talia Ordel, guarded by the Broken Arch aqueduct-gate and Crown Sluice-Gates.'
   },
   {
@@ -1002,7 +1002,7 @@ export const CANON_SETTLEMENTS = [
     storyCardId: 4,
     art: ART_ASSETS.factions.sevenChallengers,
     resources: ['timber', 'coal', 'hides', 'herbs'],
-    presentCharacters: ['maelin_thornhart', 'orren_thornhart', 'garran_veld'],
+    presentCharacters: ['maelin_thornhart', 'orren_thornhart', 'garran_veld', 'sela_fen'],
     description: 'Ancient oak-and-stone seat of Empress Maelin Thornhart, Prince Orren Thornhart, and field surgeon Sela Fen, shielded by the flooded ditches and timber obstacles of the Charcoal Trenches and sacred Guest-Right law.'
   },
   {
@@ -1073,11 +1073,26 @@ export const CANON_SETTLEMENTS = [
       continue;
     }
     const pol = POLITIES.find(p => p.id === g.polityId);
+    const extraPresence = {
+      thornwall_keep: ['valric_thornwall'],
+      vukovic_watch: ['dragomir_vukovic', 'sorin_blackwater'],
+      wolfhaven: ['boren_kael'],
+      frostgate_outer_hall: ['maren_coldwell'],
+      quillspire: ['qadir_al_senn'],
+      cinderforge: ['varek_ironlung'],
+      kara_kuduk: ['aga_baysal'],
+      grey_pass_bastion: ['davin_cragborn'],
+      crown_sluice: ['hesper_vane'],
+      saltspire: ['torbjorn_saltbeard'],
+      reefwatch_light: ['astrid_kelp_eye'],
+      hearth_oath: ['brenna_moss'],
+      redmill_market: ['aldric_bell', 'lysa_quill']
+    };
     CANON_SETTLEMENTS.push({
       ...g,
       storyCardId: g.polityId === 'garamov_domain' ? 2 : (g.polityId === 'hollow_crown' ? 9 : 8),
       art: pol?.art || ART_ASSETS.locations.garamovDomain,
-      presentCharacters: []
+      presentCharacters: extraPresence[g.id] || []
     });
   }
 }
@@ -1781,7 +1796,7 @@ export const CANON_CHARACTERS = [
   {
     id: 'cedric_ashbourne',
     cardId: 22,
-    portraitSvgId: 22,
+    portraitSvgId: 38,
     name: 'Lord Paramount Cedric Ashbourne',
     title: 'Elector · Master of the Western Houses',
     polityId: 'valedorn',
@@ -1797,7 +1812,7 @@ export const CANON_CHARACTERS = [
   {
     id: 'tomas_veyr',
     cardId: 23,
-    portraitSvgId: 23,
+    portraitSvgId: 39,
     name: 'Prince Tomas Veyr',
     title: 'The People\'s Prince · Guild & Town Claimant',
     polityId: 'valedorn',
@@ -1813,7 +1828,7 @@ export const CANON_CHARACTERS = [
   {
     id: 'elenora_valemont',
     cardId: 24,
-    portraitSvgId: 24,
+    portraitSvgId: 40,
     name: 'Queen Dowager Elenora of Valedorn',
     title: 'Widow of King Aldric III · Mother of Prince Edric',
     polityId: 'valedorn',
@@ -1829,7 +1844,7 @@ export const CANON_CHARACTERS = [
   {
     id: 'seraphine_varkhan',
     cardId: 25,
-    portraitSvgId: 25,
+    portraitSvgId: 41,
     name: 'Empress Seraphine Varkhan',
     title: 'Empress Behind the Ashen Throne',
     polityId: 'ashen',
@@ -1845,7 +1860,7 @@ export const CANON_CHARACTERS = [
   {
     id: 'nadir_varkhan',
     cardId: 26,
-    portraitSvgId: 26,
+    portraitSvgId: 42,
     name: 'Prince Nadir Varkhan',
     title: 'The Heir Who Counts the Cost · Ashen Treasury Heir',
     polityId: 'ashen',
@@ -1861,7 +1876,7 @@ export const CANON_CHARACTERS = [
   {
     id: 'severan_korr',
     cardId: 27,
-    portraitSvgId: 27,
+    portraitSvgId: 43,
     name: 'Marshal Severan Korr',
     title: 'Imperial Marshal of the Ashen Legions',
     polityId: 'ashen',
@@ -2021,17 +2036,242 @@ export const CANON_CHARACTERS = [
     publicStance: 'Remembered across Valedorn for court dignity and the high Valemont tradition inherited by Queen Isolde.',
     hiddenThought: 'True statecraft endures through institutions long after the crown leaves one brow.',
     initialRelation: { trust: 60, standing: 66, deterrence: 50 }
+  },
+  {
+    id: 'valric_thornwall',
+    portraitSvgId: 44,
+    name: 'Marquess Valric Thornwall',
+    title: 'Warden of the North · Elector of the Northern Marches',
+    polityId: 'garam',
+    locationId: 'the_monolith',
+    role: 'elector',
+    art: null,
+    bannerArt: ART_ASSETS.locations.theMonolith,
+    personality: { honour: 82, ambition: 46, cynicism: 58, paranoia: 54, mercy: 56, greed: 14, compactLoyalty: 84 },
+    publicStance: 'Controls northern patrol roads and refugee corridors from Thornwall Keep; co-founder of the Marcher League.',
+    hiddenThought: 'The North remembers who guards the frostpasses when southern crowns trade empty parchment.',
+    initialRelation: { trust: 62, standing: 68, deterrence: 64 }
+  },
+  {
+    id: 'lysa_quill',
+    portraitSvgId: 45,
+    name: 'Magister Lysa Quill',
+    title: 'Voice of the Chartered Cities · Elector of Valedorn',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'elector',
+    art: null,
+    bannerArt: ART_ASSETS.locations.valedorn,
+    personality: { honour: 74, ambition: 54, cynicism: 66, paranoia: 50, mercy: 60, greed: 28, compactLoyalty: 80 },
+    publicStance: 'Wields the Chartered Cities Elector vote on negotiated municipal mandates, guild tolls, and safe caravan roads.',
+    hiddenThought: 'Cities pay the crown\'s bills; whichever claimant keeps Redmill loaves cheap and roads unburned earns our seal.',
+    initialRelation: { trust: 50, standing: 62, deterrence: 52 }
+  },
+  {
+    id: 'edwyn_marr',
+    portraitSvgId: 46,
+    name: 'High Justiciar Edwyn Marr',
+    title: 'High Justiciar of Valedorn · Senior Jurist of the High Throne',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'jurist',
+    art: null,
+    bannerArt: ART_ASSETS.factions.oathOfCrowns,
+    personality: { honour: 88, ambition: 28, cynicism: 62, paranoia: 48, mercy: 54, greed: 8, compactLoyalty: 94 },
+    publicStance: 'Examines royal testaments, treason indictments, and succession claims strictly by written seal and statute.',
+    hiddenThought: 'Every claimant begs for a ruling without evidence; only corroborated parchment binds the Seven Crowns.',
+    initialRelation: { trust: 54, standing: 72, deterrence: 60 }
+  },
+  {
+    id: 'corvin_hale',
+    portraitSvgId: 47,
+    name: 'Master Corvin Hale',
+    title: 'The King\'s Last Physician · Senior Scholar-Practitioner',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'physician',
+    art: null,
+    bannerArt: ART_ASSETS.locations.valedorn,
+    personality: { honour: 84, ambition: 22, cynicism: 58, paranoia: 64, mercy: 74, greed: 10, compactLoyalty: 78 },
+    publicStance: 'Attended King Aldric III\'s final watch; records fever symptoms, visitor logs, and apothecary limits faithfully.',
+    hiddenThought: 'I cannot swear poison killed the King without an assay—yet those who rushed the funeral watch lied about the hour.',
+    initialRelation: { trust: 56, standing: 60, deterrence: 42 }
+  },
+  {
+    id: 'mirena_vaust',
+    portraitSvgId: 48,
+    name: 'Lady Mirena Vaust',
+    title: 'The Queen\'s Master of Whispers · Royal Intelligence Chief',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'intelligence',
+    art: null,
+    bannerArt: ART_ASSETS.locations.valedorn,
+    personality: { honour: 56, ambition: 64, cynicism: 86, paranoia: 78, mercy: 42, greed: 24, compactLoyalty: 70 },
+    publicStance: 'Directs Queen Isolde\'s palace informants, cipher couriers, and counter-espionage networks independently.',
+    hiddenThought: 'Lucien Veyne and Odran Voss run cleaner northern lines than my own clerks admit; trade truths only drop by drop.',
+    initialRelation: { trust: 42, standing: 54, deterrence: 68 }
+  },
+  {
+    id: 'maeron_dusk',
+    portraitSvgId: 49,
+    name: 'Captain Maeron Dusk',
+    title: 'Commander of the Crown Guard · Royal Palace Defence',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'officer',
+    art: null,
+    bannerArt: ART_ASSETS.locations.valedorn,
+    personality: { honour: 82, ambition: 34, cynicism: 54, paranoia: 62, mercy: 50, greed: 12, compactLoyalty: 84 },
+    publicStance: 'Commands Valedorn\'s palace gate rotations, royal escorts, and immediate ward security.',
+    hiddenThought: 'My oath shields the Lion Palace stone and living household—not street mobs or claimants buying captains at midnight.',
+    initialRelation: { trust: 50, standing: 60, deterrence: 70 }
+  },
+  {
+    id: 'othric_pell',
+    portraitSvgId: 50,
+    name: 'Lord Chamberlain Othric Pell',
+    title: 'Lord Chamberlain · Master of the Valedorn Household',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'official',
+    art: null,
+    bannerArt: ART_ASSETS.factions.greatGathering,
+    personality: { honour: 68, ambition: 46, cynicism: 72, paranoia: 56, mercy: 48, greed: 30, compactLoyalty: 76 },
+    publicStance: 'Controls palace precedence, audience schedules, sealing wax inventories, and diplomatic housing at Valedorn.',
+    hiddenThought: 'An empty seat at Lion Square shouts louder than ten spears if protocol omits the right duke\'s title.',
+    initialRelation: { trust: 48, standing: 60, deterrence: 48 }
+  },
+  {
+    id: 'edrin_vale',
+    portraitSvgId: 51,
+    name: 'Edrin Vale',
+    title: 'Master of Heralds · Keeper of Noble Charters',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'official',
+    art: null,
+    bannerArt: ART_ASSETS.factions.oathOfCrowns,
+    personality: { honour: 84, ambition: 30, cynicism: 50, paranoia: 44, mercy: 56, greed: 12, compactLoyalty: 88 },
+    publicStance: 'Maintains official lineage rolls, coats of arms, dynastic marriage instruments, and precedence tables.',
+    hiddenThought: 'Three pages of Aldric\'s earlier marriage roll went missing ten years ago—and someone forged fresh vellum to hide it.',
+    initialRelation: { trust: 54, standing: 66, deterrence: 46 }
+  },
+  {
+    id: 'severic_nhal',
+    portraitSvgId: 52,
+    name: 'Master Severic Nhal',
+    title: 'The Veiled Court\'s Hand · Discreet Intermediary',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    role: 'operative',
+    art: null,
+    bannerArt: ART_ASSETS.locations.hollowCrown,
+    personality: { honour: 28, ambition: 72, cynicism: 92, paranoia: 86, mercy: 22, greed: 38, compactLoyalty: 24 },
+    publicStance: 'Moves unseen between commercial syndics, desperate debtors, and compartmentalized whisper cells.',
+    hiddenThought: 'A proud cousin\'s debt is sharper than poison—let Cassian think he holds the reins while our ledgers tighten.',
+    initialRelation: { trust: 22, standing: 36, deterrence: 64 }
+  },
+  {
+    id: 'dragomir_vukovic',
+    portraitSvgId: 53,
+    name: 'Voivode Dragomir Vuković',
+    title: 'Voivode of the River Marches · League Co-Founder',
+    polityId: 'marcher',
+    locationId: 'vukovic_watch',
+    role: 'regional_leader',
+    art: null,
+    bannerArt: ART_ASSETS.factions.otherClaimants,
+    personality: { honour: 78, ambition: 48, cynicism: 64, paranoia: 58, mercy: 60, greed: 20, compactLoyalty: 82 },
+    publicStance: 'Guards contested river crossings and Marcher League frontier towns after leading the 18-day flood rescue.',
+    hiddenThought: 'Every emperor demands river taxes in good years and vanishes behind stone walls when autumn floods break the dikes.',
+    initialRelation: { trust: 58, standing: 62, deterrence: 66 }
+  },
+  {
+    id: 'tumar_bek',
+    portraitSvgId: 54,
+    name: 'Tumar Bek',
+    title: 'The Unbowed Clan Lord · Eastern Steppe Grazing League',
+    polityId: 'steppe',
+    locationId: 'ordu_tengir',
+    role: 'clan_lord',
+    art: null,
+    bannerArt: ART_ASSETS.locations.sunDialCitadel,
+    personality: { honour: 80, ambition: 56, cynicism: 60, paranoia: 62, mercy: 52, greed: 18, compactLoyalty: 66 },
+    publicStance: 'Defends smaller Steppe clans\' winter cisterns and grazing rights against settled border encroachment.',
+    hiddenThought: 'Arslan\'s court treaties never feed my herds when southern wells turn bitter—show me grass and safe conduct, not silk.',
+    initialRelation: { trust: 44, standing: 50, deterrence: 70 }
+  },
+  {
+    id: 'renna_vale',
+    portraitSvgId: 55,
+    name: 'Renna Vale',
+    title: 'The Engineer Who Opened the Pass · Imperial Roadwright',
+    polityId: 'avarran',
+    locationId: 'falcrest',
+    role: 'engineer',
+    art: null,
+    bannerArt: ART_ASSETS.factions.sevenChallengers,
+    personality: { honour: 82, ambition: 52, cynicism: 48, paranoia: 40, mercy: 68, greed: 14, compactLoyalty: 76 },
+    publicStance: 'Designs avalanche galleries, retaining arches, and safer switchbacks across the Avarran high passes.',
+    hiddenThought: 'Pass lords cling to narrow chokepoint tolls while winter snow buries honest caravans; strong stonework saves lives.',
+    initialRelation: { trust: 56, standing: 60, deterrence: 50 }
+  },
+  {
+    id: 'jorin_vass',
+    portraitSvgId: 56,
+    name: 'Jorin Vass',
+    title: 'The River Marshal · Commander of Ordel Flotillas',
+    polityId: 'ordel',
+    locationId: 'tiravel',
+    role: 'marshal',
+    art: null,
+    bannerArt: ART_ASSETS.locations.brokenArchTiravel,
+    personality: { honour: 80, ambition: 42, cynicism: 58, paranoia: 48, mercy: 60, greed: 14, compactLoyalty: 82 },
+    publicStance: 'Calculates Ordel river currents, barge drafts, pontoon bridge loads, and flood-gate timings for Talia Ordel.',
+    hiddenThought: 'Dry-land kings stare at maps of roads while forgetting three hundred tonnes of grain ride deeper on one river keel.',
+    initialRelation: { trust: 54, standing: 62, deterrence: 64 }
+  },
+  {
+    id: 'mina_pell',
+    portraitSvgId: 57,
+    name: 'Mina Pell',
+    title: 'The Merchant\'s Ledger · Heir of Ordel Transport Guilds',
+    polityId: 'ordel',
+    locationId: 'tiravel',
+    role: 'merchant',
+    art: null,
+    bannerArt: ART_ASSETS.locations.brokenArchTiravel,
+    personality: { honour: 68, ambition: 62, cynicism: 68, paranoia: 50, mercy: 62, greed: 54, compactLoyalty: 72 },
+    publicStance: 'Manages Ordel barge charters, river toll insurance, grain freight rates, and winter harbour credit.',
+    hiddenThought: 'Charity feeds twenty orphans today; keeping barge insurers solvent feeds twenty thousand next frost.',
+    initialRelation: { trust: 50, standing: 58, deterrence: 46 }
+  },
+  {
+    id: 'sela_fen',
+    portraitSvgId: 58,
+    name: 'Sela Fen',
+    title: 'The Field Surgeon\'s Oath · Thornwald Triage Surgeon',
+    polityId: 'thornwald',
+    locationId: 'thornhall',
+    role: 'physician',
+    art: null,
+    bannerArt: ART_ASSETS.factions.sevenChallengers,
+    personality: { honour: 90, ambition: 24, cynicism: 44, paranoia: 40, mercy: 94, greed: 6, compactLoyalty: 76 },
+    publicStance: 'Treats wounded soldiers regardless of crown banner under sacred field triage and clean-linen discipline.',
+    hiddenThought: 'Marshals talk of crimson glory; I spend my nights counting boiling water, bone saws, and boys who never asked for crowns.',
+    initialRelation: { trust: 64, standing: 62, deterrence: 42 }
   }
 ];
 
 export const SEVEN_ELECTORS = [
   { id: 'church_first_light', name: 'Church of First Light', holder: 'Pontiff-King Aurelian IX', characterId: 'aurelian_ix', seatId: 'lumenhold', leaning: 'edric_aldricson', eldarSupport: 42 },
   { id: 'western_houses', name: 'Lord Paramount of Western Houses', holder: 'Lord Cedric Ashbourne', characterId: 'cedric_ashbourne', seatId: 'valedorn_city', leaning: 'isolde_valemont', eldarSupport: 36 },
-  { id: 'northern_marches', name: 'Marquess of Northern Marches', holder: 'Marquess Valric Thornwall', characterId: 'rovan_iii', seatId: 'the_monolith', leaning: 'eldar_garamov', eldarSupport: 64 },
+  { id: 'northern_marches', name: 'Marquess of Northern Marches', holder: 'Marquess Valric Thornwall', characterId: 'valric_thornwall', seatId: 'the_monolith', leaning: 'eldar_garamov', eldarSupport: 64 },
   { id: 'goldmere_elector', name: 'Countess of Goldmere', holder: 'Countess Elsbeth', characterId: 'elsbeth_goldmere', seatId: 'goldmere', leaning: 'undecided', eldarSupport: 52 },
   { id: 'veyrmark_elector', name: 'Grand Duke of Veyrmark', holder: 'Grand Duke Othmar', characterId: 'othmar_veyrmark', seatId: 'silvercross', leaning: 'undecided', eldarSupport: 56 },
   { id: 'ironvale_elector', name: 'Lord of Ironvale', holder: 'Lord Oswin Ironholt', characterId: 'oswin_ironholt', seatId: 'ironvale', leaning: 'undecided', eldarSupport: 54 },
-  { id: 'chartered_cities', name: "Valedorn's Chartered Cities", holder: 'Syndic Council of Valedorn', characterId: 'isolde_valemont', seatId: 'valedorn_city', leaning: 'isolde_valemont', eldarSupport: 38 }
+  { id: 'chartered_cities', name: "Valedorn's Chartered Cities", holder: 'Magister Lysa Quill (Chartered Cities)', characterId: 'lysa_quill', seatId: 'valedorn_city', leaning: 'isolde_valemont', eldarSupport: 38 }
 ];
 
 export const COMMODITIES = {

@@ -31,7 +31,7 @@ import { TerrainChunkBaker } from './terrain-baker.js';
 
 export const MAP_LENSES = [
   { id: 'political',      label: 'Political',       key: 'Q' },
-  { id: 'parchment_atlas',label: 'Parchment',       key: 'P' },
+  { id: 'parchment_atlas',label: 'Parchment',       key: 'O' },
   { id: 'locations_24k',  label: '24k Locations',   key: 'W' },
   { id: 'frontier_writs', label: 'Frontier Writs',  key: 'E' },
   { id: 'trade',          label: 'Trade',           key: 'R' },
@@ -51,7 +51,7 @@ export const MAP_LENSES = [
 const EMPIRE_LABEL_TARGETS = {
   garamov_domain: { x: 5640,  y: 2940, arc: -0.04, minTier: 2 },
   garam:          { x: 4520,  y: 2560, arc: -0.05, minTier: 1 },
-  valedorn:       { x: 7060,  y: 3820, arc:  0.04, minTier: 1 },
+  valedorn:       { x: 7420,  y: 4280, arc:  0.04, minTier: 1 },
   ashen:          { x: 5060,  y: 5620, arc:  0.05, minTier: 1 },
   steppe:         { x: 10680, y: 2680, arc: -0.05, minTier: 1 },
   avarran:        { x: 3740,  y: 4240, arc: -0.04, minTier: 1 },
@@ -869,6 +869,9 @@ export class WorldMapRenderer {
       const empireStroke = isParchment ? 'rgba(242, 232, 206, 0.85)' : 'rgba(10, 13, 19, 0.92)';
 
       for (const p of POLITIES) {
+        if (p.id === 'hollow_crown' && placedLabelBoxes.some(b => b.kind === 'settlement' && b.id === 'hollow_crown_citadel')) {
+          continue;
+        }
         const pole = EMPIRE_LABEL_TARGETS[p.id];
         if (!pole) continue;
         if (tier < (pole.minTier || 1)) continue;
@@ -963,22 +966,39 @@ export class WorldMapRenderer {
       }
 
       if ((tier >= 2 || party.archetype === 'courier' || party.archetype === 'army') && !(isNarrow && tier === 1)) {
-        const tagW = 86 / this.scale;
-        const tagH = 14 / this.scale;
+        const tagW = 88 / this.scale;
+        const tagH = 18 / this.scale;
         const tagX = drawX - tagW * 0.5;
-        const tagY = drawY - psz * 0.88 - tagH;
-        const collidesSettlement = placedLabelBoxes.some(b =>
-          tagX < b.x2 && (tagX + tagW) > b.x1 && tagY < b.y2 && (tagY + tagH) > b.y1
+        let tagY = drawY - psz * 0.88 - tagH;
+        const hasCollision = (y) => placedLabelBoxes.some(b =>
+          tagX < b.x2 && (tagX + tagW) > b.x1 && y < b.y2 && (y + tagH) > b.y1
         );
-        if (!collidesSettlement) {
+        for (let step = 0; step < 3 && hasCollision(tagY); step++) {
+          tagY -= tagH + (4 / this.scale);
+        }
+        if (!hasCollision(tagY)) {
           const fs = Math.round(9.5 / this.scale);
+          ctx.save();
           ctx.font = `600 ${fs}px monospace`;
           ctx.textAlign = 'center';
-          ctx.fillStyle = 'rgba(13, 16, 22, 0.88)';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = 'rgba(13, 16, 22, 0.90)';
+          ctx.strokeStyle = party.archetype === 'courier' ? 'rgba(248, 220, 148, 0.55)' : 'rgba(212, 179, 110, 0.35)';
+          ctx.lineWidth = 1 / this.scale;
           ctx.fillRect(tagX, tagY, tagW, tagH);
+          ctx.strokeRect(tagX, tagY, tagW, tagH);
           ctx.fillStyle = party.archetype === 'courier' ? '#f8dc94' : '#e6dfd0';
           const tag = party.archetype === 'courier' ? 'COURIER' : `${party.strength.toLocaleString()}`;
-          ctx.fillText(tag, drawX, tagY + tagH * 0.76);
+          ctx.fillText(tag, drawX, tagY + tagH * 0.52);
+          ctx.restore();
+          placedLabelBoxes.push({
+            kind: 'party',
+            id: party.id,
+            x1: tagX,
+            y1: tagY,
+            x2: tagX + tagW,
+            y2: tagY + tagH
+          });
         }
       }
     }

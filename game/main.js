@@ -32,6 +32,8 @@ import {
   renderAISettingsModalHTML,
   renderMapLensesHTML,
   renderDilemmaModalHTML,
+  renderBattleAftermathModalHTML,
+  renderOverlandSiegeModalHTML,
   renderChronicleBookModalHTML
 } from './ui-hud.js';
 import {
@@ -813,6 +815,41 @@ class BlackWarrantApp {
           this.closeModal();
         }
         this.refreshHUD();
+      } else if (action === 'resolve-battle-aftermath') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({
+          type: 'RESOLVE_BATTLE_AFTERMATH',
+          choiceId: actEl.dataset.choice
+        });
+        if (!this.sim.state.politics.pendingBattleAftermath) {
+          this.closeModal();
+        }
+        this.refreshHUD();
+      } else if (action === 'open-siege-modal') {
+        audio.playClick();
+        this.openOverlandSiegeModal(actEl.dataset.location || this.activeSettlement?.id);
+      } else if (action === 'start-siege') {
+        audio.playWarHorn();
+        const locId = actEl.dataset.location || this.activeSettlement?.id || this.sim.state.logistics.playerParty.locationId;
+        this.sim.enqueueCommand({ type: 'START_SIEGE', settlementId: locId });
+        if (this.activeSettlement) this.renderActiveSettlementHub();
+        else this.openOverlandSiegeModal(locId);
+      } else if (action === 'advance-siege-works') {
+        audio.playSealStamp();
+        const locId = actEl.dataset.location || this.activeSettlement?.id || this.sim.state.logistics.playerParty.locationId;
+        this.sim.enqueueCommand({
+          type: 'ADVANCE_SIEGE_WORKS',
+          settlementId: locId,
+          workType: actEl.dataset.work || 'timber_engines'
+        });
+        if (this.activeSettlement) this.renderActiveSettlementHub();
+        else this.openOverlandSiegeModal(locId);
+      } else if (action === 'lift-siege') {
+        audio.playClick();
+        const locId = actEl.dataset.location || this.activeSettlement?.id || this.sim.state.logistics.playerParty.locationId;
+        this.sim.enqueueCommand({ type: 'LIFT_SIEGE', settlementId: locId });
+        if (this.activeSettlement) this.renderActiveSettlementHub();
+        else this.openOverlandSiegeModal(locId);
       } else if (action === 'pick-stance') {
         audio.playClick();
         this.activeStance = actEl.dataset.stance;
@@ -1205,14 +1242,14 @@ class BlackWarrantApp {
       if (e.key === 'F5') { e.preventDefault(); this.quickSave(); return; }
 
       const k = e.key.toLowerCase();
-      // Map lenses Q W E R T Y P
-      const lensMap = { q: 'political', w: 'locations_24k', e: 'frontier_writs', r: 'trade', t: 'supply', y: 'pops_unrest', p: 'parchment_atlas' };
+      // Map lenses Q W E R T Y O
+      const lensMap = { q: 'political', w: 'locations_24k', e: 'frontier_writs', r: 'trade', t: 'supply', y: 'pops_unrest', o: 'parchment_atlas' };
       if (lensMap[k]) { this.setLens(lensMap[k]); return; }
 
       // Bannerlord RPG Hotkeys
       if (k === 'c') this.openDrawer('character');
       else if (k === 'i') this.openDrawer('inventory');
-      else if (k === 'b') this.openDrawer('military');
+      else if (k === 'p' || k === 'b') this.openDrawer('military');
       else if (k === 'j') this.openDrawer('chronicle');
       else if (k === 'n') this.openDrawer('encyclopedia');
       else if (k === 'l') this.openDrawer('diplomacy');
@@ -1475,6 +1512,25 @@ class BlackWarrantApp {
     backdrop.classList.add('open');
   }
 
+  openBattleAftermathModal(aftermath = this.sim.state.politics.pendingBattleAftermath) {
+    if (!aftermath) return;
+    this.activeSettlement = null;
+    this.activeParley = null;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderBattleAftermathModalHTML(aftermath, this.sim);
+    backdrop.classList.add('open');
+  }
+
+  openOverlandSiegeModal(settlementId = null) {
+    const locId = settlementId || this.activeSettlement?.id || this.sim.state.logistics.playerParty.locationId || 'frostgate';
+    const siege = this.sim.state.logistics.activeSieges?.[locId] || null;
+    this.activeSettlement = null;
+    this.activeParley = null;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderOverlandSiegeModalHTML(siege || { settlementId: locId }, this.sim);
+    backdrop.classList.add('open');
+  }
+
   openWritDrafterModal() {
     this.activeSettlement = null;
     this.activeParley = null;
@@ -1645,14 +1701,19 @@ class BlackWarrantApp {
   }
 
   closeBattleTable() {
+    let concludedAftermath = null;
     if (this.activeBattle && this.activeBattle.aftermath) {
       const res = this.sim.applyBattleAftermath(this.activeBattle.aftermath);
       if (res?.message) this.showFeedback(res.message);
+      concludedAftermath = this.sim.state.politics.pendingBattleAftermath || null;
       this.refreshHUD();
     }
     this.activeBattle = null;
     audio.setMusicMood('world');
     document.getElementById('battleModalBackdrop').classList.remove('open');
+    if (concludedAftermath) {
+      this.openBattleAftermathModal(concludedAftermath);
+    }
   }
 
   closeModal() {
