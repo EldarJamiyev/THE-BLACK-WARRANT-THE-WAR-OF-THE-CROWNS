@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import {
   ART_ASSETS,
@@ -42,7 +43,7 @@ import {
   BATTLEFIELD_PLATE_PATHS
 } from '../game/terrain-baker.js';
 import { AUDIO_PACK, audio, selectBestBrowserVoice, attachTimbreToUtterance } from '../game/audio.js';
-import { DILEMMA_EVENTS, pickNextTriggeredDilemma } from '../game/events-deck.js';
+import { DILEMMA_EVENTS, pickNextTriggeredDilemma, formatChoiceEffectsPreview } from '../game/events-deck.js';
 import {
   createInitialLogisticsState,
   orderBlackBannerMuster,
@@ -58,7 +59,7 @@ import {
 import { GameSimulation, CAMPAIGN_ENDINGS } from '../game/engine-core.js';
 import { TacticalBattleEngine, mapLocationToTacticalSpec } from '../game/tactical-battle.js';
 import { RoleplayEngine } from '../game/roleplay-engine.js';
-import { storyCardBridge } from '../game/story-card-bridge.js';
+import { storyCardBridge, chunkCardText, getCardExcerpt } from '../game/story-card-bridge.js';
 import {
   MASTERY_MATRIX_1000,
   EARNED_TRAITS_220,
@@ -80,6 +81,10 @@ import {
 } from '../game/gemini-bridge.js';
 import { ALL_COGNITIVE_NPCS, VOICE_PROFILES, VOICE_CAST_POOLS, FEMALE_CHARACTER_IDS, getFullCharacterProfile } from '../game/npc-dossiers.js';
 import {
+  server,
+  getApiAuthToken,
+  isAllowedLlmBaseUrl,
+  ALLOWED_CLOUD_LLM_HOSTS,
   normalizeOpenAIBaseUrl,
   safeParseJsonText,
   queryProvidersWithFailover,
@@ -104,17 +109,18 @@ import { validateAndExecuteAIActions } from '../game/ai-action-validator.js';
 import { computeResponsiveZoomLimits } from '../game/map-renderer.js';
 import { ALL_18_CANON_JPG_CODEX, ALL_77_CANON_JPG_CODEX } from '../game/ui-hud.js';
 
-test('1. Organized Artwork Manifest & All 52 Local JPG Files Exist and Are Used in UI Codex', () => {
+test('1. Organized Artwork Manifest & All 77 Local JPG Files + 77 WebPs Exist and Are Used in UI Codex', () => {
   const manifest = JSON.parse(fs.readFileSync('assets/art/manifest.json', 'utf8'));
   const entries = [
     ...Object.values(manifest.characters || {}),
     ...Object.values(manifest.locations || {}),
     ...Object.values(manifest.factions || {})
   ];
-  assert.equal(entries.length, 52, 'Expected all 52 organized GitHub JPG artworks');
+  assert.equal(entries.length, 77, 'Expected all 77 organized JPG artworks (58 char + 11 loc + 8 fac)');
   for (const item of entries) {
     assert.ok(fs.existsSync(item.path), `Missing artwork file: ${item.path}`);
     assert.ok(item.path.startsWith('assets/art/'), `Artwork must live inside assets/art/: ${item.path}`);
+    assert.ok(item.webp && fs.existsSync(item.webp), `Missing WebP variant: ${item.webp}`);
   }
   const assetPaths = [
     ...Object.values(ART_ASSETS.characters),
@@ -126,7 +132,8 @@ test('1. Organized Artwork Manifest & All 52 Local JPG Files Exist and Are Used 
     const clean = rel.replace(/^\.\//, '');
     assert.ok(fs.existsSync(clean), `ART_ASSETS entry missing on disk: ${clean}`);
   }
-  assert.equal(ALL_18_CANON_JPG_CODEX.length, 52, 'UI Illustrated Codex must showcase all 52 JPG artworks');
+  assert.equal(ALL_18_CANON_JPG_CODEX.length, 52, 'UI core codex showcases 52 core JPG artworks');
+  assert.equal(ALL_77_CANON_JPG_CODEX.length, 77, 'UI Complete Illustrated Codex showcases all 77 JPG artworks');
 });
 
 test('2. Verified Canon Hard-Locks (Aurevannis Capital, Neutral Clock, Day 1 200/1000 Cadre, Survey, POPs)', () => {
@@ -609,7 +616,7 @@ test('18. Responsive Fit-to-World Viewport Math & 4-Tier LOD (411×823 Mobile & 
   assert.ok(desktop.tiers.continentalMax < desktop.tiers.regionalMax && desktop.tiers.regionalMax < desktop.tiers.localMax);
 });
 
-test('20. 69 Cognitive NPCs (24-Trait Profiles), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
+test('19. 69 Cognitive NPCs (24-Trait Profiles), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
   assert.equal(ALL_COGNITIVE_NPCS.length, 69, '57 canonical NPCs + 12 regional leaders = 69 cognitive brains');
   const sim = new GameSimulation();
   const brain = new CognitiveNPCBrain(sim.state);
@@ -650,7 +657,7 @@ test('20. 69 Cognitive NPCs (24-Trait Profiles), Cassian Secret Guard & 3-Tier M
   assert.equal(restoredRec.longTermSummary, rec.longTermSummary);
 });
 
-test('21. Knowledge Fog-of-War Blocks Undelivered Distant News Until Courier Travel Time Elapses', () => {
+test('20. Knowledge Fog-of-War Blocks Undelivered Distant News Until Courier Travel Time Elapses', () => {
   const sim = new GameSimulation();
   sim.state.worldEvents = [
     { id: 'ev_aurevannis_edict', title: 'Ashen Road Tax Edict', summary: 'Darius raised bridge tolls in Aurevannis.', originNodeId: 'aurevannis', timestampHour: 0, reliability: 'VERIFIED_DOCUMENT' }
@@ -665,7 +672,7 @@ test('21. Knowledge Fog-of-War Blocks Undelivered Distant News Until Courier Tra
   assert.equal(later.length, 1, 'Event becomes known once courier travel hours elapse');
 });
 
-test('22. Deterministic AI Action Validator Rejects Compact Violations & Executes Lawful Commands', () => {
+test('21. Deterministic AI Action Validator Rejects Compact Violations & Executes Lawful Commands', () => {
   const sim = new GameSimulation();
   const outcome = validateAndExecuteAIActions(sim, [
     { command: 'ISSUE_DIPLOMATIC_PERMIT', params: { crossing: 'widows_notch', party: 'garam' } },
@@ -679,7 +686,7 @@ test('22. Deterministic AI Action Validator Rejects Compact Violations & Execute
   assert.equal(sim.state.logistics.blackBanner.musterStage, '24h');
 });
 
-test('23. 13-Polity Daily Faction AI, Courier Intercept & 30-Day Autonomous Stability', () => {
+test('22. 13-Polity Daily Faction AI, Courier Intercept & 30-Day Autonomous Stability', () => {
   const sim = new GameSimulation({ seed: 8420914 });
   for (let h = 0; h < 30 * 24; h++) {
     sim.stepHour();
@@ -690,7 +697,7 @@ test('23. 13-Polity Daily Faction AI, Courier Intercept & 30-Day Autonomous Stab
   assert.equal(sim.state.politics.interceptedDispatches.length, 1, 'Courier intercept must capture physical VERIFIED_DOCUMENT evidence');
 });
 
-test('19. Unified 13-Polity Registry, 558-Card Reconciliation & Bidirectional ID Alias Bridge', () => {
+test('23. Unified 13-Polity Registry, 558-Card Reconciliation & Bidirectional ID Alias Bridge', () => {
   assert.equal(POLITIES.length, 13, 'Unified registry must contain exactly 13 polities (7 empires + 6 polities)');
   assert.ok(POLITIES.some(p => p.id === 'lumenhold' && p.rulerId === 'aurelian_ix'), 'Lumenhold separated from Valedorn');
   assert.ok(POLITIES.some(p => p.id === 'marcher'), 'Marcher League included as distinct polity');
@@ -896,7 +903,7 @@ test('26. OpenAI-Compatible Universal Adapter, OpenRouter Priority, Unlimited Ar
     const localRes = await queryProvidersWithFailover(
       { speaker: { id: 'aliya_jamiyeva', name: 'Aliya Jamiyeva', title: 'Grand Duchess', role: 'companion_spouse' }, playerPrompt: 'Step closer by the hearth.' },
       null,
-      { LOCAL_LLM_API_KEY: 'mock-local-token' },
+      { LOCAL_LLM_API_KEY: 'mock-local-token', ALLOW_LOCAL_LLM: '1' },
       { preset: 'locally_uncensored', baseUrl: 'http://localhost:8129/v1', model: 'qwen-3.5-9b-abliterated', strictEndpoint: true }
     );
     assert.equal(localRes.mode, 'LIVE_LOCAL');
@@ -1164,4 +1171,238 @@ test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 16 Dilem
   assert.equal(audio.musicMood, 'battle');
   audio.setMusicMood('world');
   assert.equal(audio.musicMood, 'world');
+});
+
+test('29. P0 Server Security: 127.0.0.1 Bind, Per-Launch Token, Origin/Referer Gate, SSRF Allowlist & Cache-Control', async () => {
+  // 1) Default host bind invariant & URL allowlist checks
+  const serverSource = fs.readFileSync('server.mjs', 'utf8');
+  assert.ok(serverSource.includes("ALLOW_LAN ? (process.env.HOST || '0.0.0.0') : '127.0.0.1'"));
+  assert.ok(ALLOWED_CLOUD_LLM_HOSTS.includes('openrouter.ai') && ALLOWED_CLOUD_LLM_HOSTS.includes('api.groq.com'));
+
+  assert.equal(isAllowedLlmBaseUrl('https://openrouter.ai/api/v1'), true);
+  assert.equal(isAllowedLlmBaseUrl('https://api.groq.com/openai/v1'), true);
+  assert.equal(isAllowedLlmBaseUrl('http://openrouter.ai/api/v1'), false, 'Non-HTTPS cloud URL must be rejected');
+  assert.equal(isAllowedLlmBaseUrl('https://169.254.169.254/latest/meta-data'), false, 'Cloud metadata IP must be rejected');
+  assert.equal(isAllowedLlmBaseUrl('https://evil.attacker.invalid/v1'), false, 'Unlisted host must be rejected');
+  assert.equal(isAllowedLlmBaseUrl('https://user:pass@openrouter.ai/api/v1'), false, 'Embedded credentials must be rejected');
+  assert.equal(isAllowedLlmBaseUrl('http://127.0.0.1:8129/v1'), false, 'Local LLM URL disabled unless explicitly opted in');
+  assert.equal(isAllowedLlmBaseUrl('http://127.0.0.1:8129/v1', { allowLocal: true }), true);
+  assert.equal(isAllowedLlmBaseUrl('http://localhost:11434/v1', { allowLocal: true }), true);
+
+  // Local URL query must return 403 when ALLOW_LOCAL_LLM is unset
+  const blockedLocal = await queryProvidersWithFailover(
+    { speaker: { id: 'rovan_iii', name: 'Rovan III' }, playerPrompt: 'Hold the gate.' },
+    null,
+    { LOCAL_LLM_API_KEY: 'tok' },
+    { preset: 'locally_uncensored', baseUrl: 'http://localhost:8129/v1', strictEndpoint: true }
+  );
+  assert.equal(blockedLocal.error, true);
+  assert.equal(blockedLocal.errorCode, 403);
+
+  // 2) Live HTTP checks on ephemeral loopback port
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const port = server.address().port;
+    const base = `http://127.0.0.1:${port}`;
+    const token = getApiAuthToken();
+    assert.ok(token && token.length >= 32, 'Per-launch auth token must be cryptographically random');
+
+    const htmlRes = await fetch(`${base}/game.html`);
+    assert.equal(htmlRes.status, 200);
+    assert.equal(htmlRes.headers.get('cache-control'), 'no-store');
+    const htmlBody = await htmlRes.text();
+    assert.ok(htmlBody.includes(`<meta name="bw-token" content="${token}">`), 'Served HTML injects per-launch auth token');
+
+    for (const mediaPath of [
+      '/assets/art/thumbs/eldar-garamov.webp',
+      '/assets/audio/voices/cedric-greeting.mp3',
+      '/assets/character-portraits/28.svg',
+      '/assets/art/locations/blackthorne-keep.jpg'
+    ]) {
+      const mRes = await fetch(`${base}${mediaPath}`);
+      assert.equal(mRes.status, 200, `Media failed: ${mediaPath}`);
+      assert.equal(mRes.headers.get('cache-control'), 'public, max-age=86400', `Missing cache-control on ${mediaPath}`);
+      await mRes.arrayBuffer();
+    }
+
+    for (const endpoint of ['/api/npc/converse', '/api/cognitive-dialogue', '/api/tts']) {
+      // Missing token with valid origin -> 401
+      const noTok = await fetch(`${base}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: base },
+        body: JSON.stringify({ packet: {}, text: 'hi' })
+      });
+      assert.equal(noTok.status, 401, `${endpoint} must return 401 without X-BW-Token`);
+
+      // Wrong token -> 401
+      const badTok = await fetch(`${base}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: base, 'X-BW-Token': 'wrong-token' },
+        body: JSON.stringify({ packet: {}, text: 'hi' })
+      });
+      assert.equal(badTok.status, 401, `${endpoint} must return 401 with invalid X-BW-Token`);
+
+      // Disallowed Origin even with valid token -> 403
+      const badOrigin = await fetch(`${base}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example', 'X-BW-Token': token },
+        body: JSON.stringify({ packet: {}, text: 'hi' })
+      });
+      assert.equal(badOrigin.status, 403, `${endpoint} must return 403 for disallowed Origin`);
+
+      // Cross-site Sec-Fetch-Site -> 403
+      const crossSite = await fetch(`${base}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: base, 'Sec-Fetch-Site': 'cross-site', 'X-BW-Token': token },
+        body: JSON.stringify({ packet: {}, text: 'hi' })
+      });
+      assert.equal(crossSite.status, 403, `${endpoint} must return 403 for Sec-Fetch-Site: cross-site`);
+
+      // Missing Origin & Referer even with valid token -> 403
+      const noOrigin = await fetch(`${base}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-BW-Token': token },
+        body: JSON.stringify({ packet: {}, text: 'hi' })
+      });
+      assert.equal(noOrigin.status, 403, `${endpoint} must return 403 when Origin & Referer are absent`);
+
+      // Valid Origin + valid X-BW-Token passes auth (returns non-401/403 status)
+      const validReq = await fetch(`${base}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: base, 'X-BW-Token': token },
+        body: JSON.stringify({ packet: {}, text: '' })
+      });
+      assert.ok(validReq.status !== 401 && validReq.status !== 403, `${endpoint} must allow valid token + same-origin (got ${validReq.status})`);
+    }
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test('30. P1 Dilemma Idempotency, 48-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
+  // 1) 100% deterministic preview-to-effect parity across all 16 dilemmas / 48 choices
+  assert.equal(DILEMMA_EVENTS.length, 16);
+  let choiceCount = 0;
+  for (const ev of DILEMMA_EVENTS) {
+    assert.equal(ev.choices.length, 3);
+    for (const ch of ev.choices) {
+      choiceCount++;
+      assert.equal(
+        ch.preview,
+        formatChoiceEffectsPreview(ch.effects),
+        `Preview drift on ${ev.id}.${ch.id}`
+      );
+    }
+  }
+  assert.equal(choiceCount, 48);
+
+  // 2) Rovan's Winter Dispatch fixes (no Clause IV, aligned cost/cart grain import, Rimegard counter-ciphers + 48h envoy delay + 2 Skill Pts)
+  const rovanEv = DILEMMA_EVENTS.find(e => e.id === 'evt_rovan_winter_ultimatum');
+  assert.ok(rovanEv);
+  const rovanCorpus = JSON.stringify(rovanEv);
+  assert.ok(!/Clause\s+IV/i.test(rovanCorpus), 'Rovan event must not cite invented Clause IV');
+  assert.ok(rovanEv.choices[0].label.includes('Garamov Compact'), 'Choice 1 cites canonical Garamov Compact');
+  assert.equal(rovanEv.choices[1].effects.treasurySM, -2880);
+  assert.equal(rovanEv.choices[1].effects.pendingGrainImportsT, 160);
+  assert.equal(rovanEv.choices[2].effects.spyBoost.targetId, 'rimegard');
+  assert.equal(rovanEv.choices[2].effects.delayParty.partyId, 'courier_rovan_envoy');
+  assert.equal(rovanEv.choices[2].effects.delayParty.hours, 48);
+  assert.equal(rovanEv.choices[2].effects.skillPoints, 2);
+
+  // 3) Idempotency, active event mismatch, invalid choiceId, affordability & granary clamp
+  const sim = new GameSimulation();
+  assert.ok(sim.triggerDilemma('evt_rovan_winter_ultimatum'));
+
+  // Wrong eventId rejected while keeping active dilemma intact
+  const wrongEvRes = sim.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: 'evt_blackfen_toll_dispute', choiceId: 'pay_toll' });
+  assert.equal(wrongEvRes, false);
+  assert.equal(sim.state.politics.activeDilemma?.id, 'evt_rovan_winter_ultimatum');
+
+  // Invalid choiceId rejected
+  const badChoiceRes = sim.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: 'evt_rovan_winter_ultimatum', choiceId: 'nonexistent_choice' });
+  assert.equal(badChoiceRes, false);
+  assert.equal(sim.state.politics.activeDilemma?.id, 'evt_rovan_winter_ultimatum');
+
+  // Unaffordable treasurySM choice rejected cleanly
+  sim.state.economy.treasurySM = 100;
+  const unaffordableRes = sim.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: 'evt_rovan_winter_ultimatum', choiceId: 'exchange_levy' });
+  assert.equal(unaffordableRes, false);
+  assert.equal(sim.state.economy.treasurySM, 100);
+  assert.equal(sim.state.politics.activeDilemma?.id, 'evt_rovan_winter_ultimatum');
+
+  // Resolve Choice 3 (secret_counter): boosts Rimegard spy network (+12%), delays envoy 48h, grants +2 Skill Pts
+  const spBefore = sim.state.skills.skillPoints;
+  const rimegardBefore = sim.state.roguery.spyNetworks.find(n => n.targetId === 'rimegard')?.strength || 0;
+  const okRes = sim.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: 'evt_rovan_winter_ultimatum', choiceId: 'secret_counter' });
+  assert.equal(okRes, true);
+  assert.equal(sim.state.politics.activeDilemma, null);
+  assert.equal(sim.state.skills.skillPoints, spBefore + 2);
+  const rimegardNet = sim.state.roguery.spyNetworks.find(n => n.targetId === 'rimegard');
+  assert.equal(rimegardNet.strength, rimegardBefore + 12);
+  assert.equal(rimegardNet.active, true);
+  const envoy = sim.state.parties.find(p => p.id === 'courier_rovan_envoy');
+  assert.equal(envoy.delayedHours, 48);
+
+  // Double-resolution strictly rejected & triggerDilemma on already-resolved ID returns null
+  const spAfterResolve = sim.state.skills.skillPoints;
+  assert.equal(sim.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: 'evt_rovan_winter_ultimatum', choiceId: 'secret_counter' }), false);
+  assert.equal(sim.state.skills.skillPoints, spAfterResolve, 'Duplicate dilemma resolution must not stack skill points');
+  assert.equal(sim.triggerDilemma('evt_rovan_winter_ultimatum'), null, 'Already resolved eventId must not re-trigger');
+
+  // Grain reward clamps strictly to grainCapacityT
+  sim.state.economy.treasurySM = 2000;
+  sim.state.economy.grainStoresT = sim.state.economy.grainCapacityT - 40;
+  assert.ok(sim.triggerDilemma('evt_goldmere_grain_convoy'));
+  assert.equal(sim.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: 'evt_goldmere_grain_convoy', choiceId: 'escort_vanguard' }), true);
+  assert.equal(sim.state.economy.grainStoresT, sim.state.economy.grainCapacityT, 'Positive grain reward must clamp to granary capacity');
+
+  // When all 16 dilemmas are resolved, triggerDilemma() returns null rather than cycling fallback
+  sim.state.politics.resolvedEventIds = DILEMMA_EVENTS.map(e => e.id);
+  assert.equal(sim.triggerDilemma(), null);
+});
+
+test('31. Forensic Asset Integrity (MPEG-Only Unique MP3s, Rich SVGs, Scene WebPs & Normalized 548 Story Cards)', () => {
+  // 1) All 20 audio MP3s are valid MPEG Layer III (no RIFF WAV stubs) and have unique SHA-256 & sizes
+  const audioManifest = JSON.parse(fs.readFileSync('assets/audio/manifest.json', 'utf8'));
+  const allAudio = [
+    ...Object.values(audioManifest.voices || {}),
+    ...Object.values(audioManifest.ambience || {}),
+    ...Object.values(audioManifest.sfx || {})
+  ];
+  assert.equal(allAudio.length, 20);
+  const hashes = new Set();
+  const sizes = new Set();
+  for (const a of allAudio) {
+    const buf = fs.readFileSync(a.path);
+    assert.notEqual(buf.subarray(0, 4).toString('ascii'), 'RIFF', `WAV stub disguised as MP3: ${a.path}`);
+    hashes.add(crypto.createHash('sha256').update(buf).digest('hex'));
+    sizes.add(buf.length);
+  }
+  assert.equal(hashes.size, 20, 'All 20 audio tracks must have distinct audio payloads');
+  assert.equal(sizes.size, 20, 'All 20 audio tracks must have distinct file sizes');
+
+  // 2) Rich character SVGs (>= 4 KB) & Evelia Rosethorne portrait synchronization
+  for (let id = 1; id <= 95; id++) {
+    assert.ok(fs.statSync(`assets/character-portraits/${id}.svg`).size >= 4000, `Undersized SVG: ${id}.svg`);
+  }
+  const svg28 = fs.readFileSync('assets/character-portraits/28.svg', 'utf8');
+  const svgEvelia = fs.readFileSync('assets/character-portraits/evelia_rosethorne.svg', 'utf8');
+  assert.equal(svg28, svgEvelia, '28.svg and evelia_rosethorne.svg must be synchronized');
+  assert.ok(svgEvelia.includes('Lady Evelia Rosethorne') && svgEvelia.includes('#f7df94') && !svgEvelia.includes('>LE<'));
+
+  // 3) Normalized Story Card types & smart excerpting/chunking for Eldar's 26k card
+  const raw548 = JSON.parse(fs.readFileSync('adventure-USN2mtkSgpdm-story-cards-548.json', 'utf8'));
+  assert.equal(raw548.length, 548);
+  const exactTypes = new Set(raw548.map(c => c.type));
+  const lowerTypes = new Set(raw548.map(c => String(c.type || '').toLowerCase()));
+  assert.equal(exactTypes.size, lowerTypes.size, 'Story Card types must have zero case collisions');
+  assert.ok(![...exactTypes].some(t => t.includes('_')), 'Story Card types must not contain raw snake_case underscores');
+
+  storyCardBridge.ingestArray(raw548);
+  const eldarCard = storyCardBridge.extendedCards.find(c => c.title.startsWith('Eldar Garamov — The Black Warrant'));
+  assert.ok(eldarCard && eldarCard.isOversized === true && eldarCard.chunks.length >= 6);
+  assert.ok(eldarCard.chunks.every(ch => ch.length <= 3500), 'Every chunk stays within 3,500 chars');
+  assert.equal(chunkCardText(eldarCard.entry, 3500).join('\n\n').replace(/\s+/g, ' '), eldarCard.entry.replace(/\s+/g, ' '));
+  const excerpt = getCardExcerpt(eldarCard, 'Blackthorne sovereign survey', 320);
+  assert.ok(excerpt.length <= 325 && excerpt.endsWith('…'));
 });

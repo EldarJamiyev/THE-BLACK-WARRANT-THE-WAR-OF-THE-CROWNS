@@ -1,32 +1,64 @@
 /**
- * Offline Portrait Thumbnail Baker (scripts/bake-portrait-thumbs.mjs)
- * Bakes crisp 160x160 top-weighted (50% 18%) WebP thumbnails for all canonical character
- * portraits into assets/art/thumbs/*.webp using headless Chromium Canvas2D (zero dependencies).
- * Preserves all 52 canonical JPG files untouched.
+ * Offline Portrait & Scene WebP Baker (scripts/bake-portrait-thumbs.mjs)
+ * Bakes crisp 160x160 top-weighted (50% 18%) WebP thumbnails for all 58 character
+ * portraits into assets/art/thumbs/*.webp using headless Chromium Canvas2D,
+ * plus compressed WebP variants for all 19 location & faction JPG plates.
+ * Cross-platform (Linux & Windows) on Node 20+; preserves all 77 canonical JPG files untouched.
  */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 
 const ROOT_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
-const SRC_DIR = path.join(ROOT_DIR, 'assets', 'art', 'characters');
+const CHAR_DIR = path.join(ROOT_DIR, 'assets', 'art', 'characters');
+const LOC_DIR = path.join(ROOT_DIR, 'assets', 'art', 'locations');
+const FAC_DIR = path.join(ROOT_DIR, 'assets', 'art', 'factions');
 const THUMBS_DIR = path.join(ROOT_DIR, 'assets', 'art', 'thumbs');
 fs.mkdirSync(THUMBS_DIR, { recursive: true });
 
-function findChromiumBinary() {
-  const base = path.join(process.env.LOCALAPPDATA || '', 'ms-playwright');
-  if (fs.existsSync(base)) {
-    const dirs = fs.readdirSync(base).filter(d => d.startsWith('chromium-')).sort().reverse();
+export function findChromiumBinary() {
+  if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
+    return process.env.CHROME_PATH;
+  }
+  const playwrightBases = [
+    path.join(process.env.LOCALAPPDATA || '', 'ms-playwright'),
+    '/ms-playwright',
+    path.join(os.homedir(), '.cache', 'ms-playwright')
+  ].filter(Boolean);
+
+  for (const base of playwrightBases) {
+    if (!fs.existsSync(base)) continue;
+    const dirs = fs.readdirSync(base)
+      .filter(d => d.startsWith('chromium-') || d.startsWith('chromium_headless_shell-'))
+      .sort()
+      .reverse();
     for (const d of dirs) {
-      const exe = path.join(base, d, 'chrome-win64', 'chrome.exe');
-      if (fs.existsSync(exe)) return exe;
+      const candidates = [
+        path.join(base, d, 'chrome-win64', 'chrome.exe'),
+        path.join(base, d, 'chrome-linux', 'chrome'),
+        path.join(base, d, 'chrome-linux64', 'chrome'),
+        path.join(base, d, 'chrome-headless-shell-linux64', 'chrome-headless-shell'),
+        path.join(base, d, 'chrome-headless-shell-win64', 'chrome-headless-shell.exe')
+      ];
+      for (const c of candidates) {
+        if (fs.existsSync(c)) return c;
+      }
     }
   }
-  const edge = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-  if (fs.existsSync(edge)) return edge;
-  throw new Error('No headless Chromium binary found.');
+
+  const systemCandidates = [
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
+  ];
+  for (const c of systemCandidates) {
+    if (fs.existsSync(c)) return c;
+  }
+  throw new Error('No headless Chromium binary found across CHROME_PATH, ms-playwright, or standard system paths.');
 }
 
 async function waitForHttp(url, timeoutMs = 10000) {
@@ -77,9 +109,28 @@ class CDPSession {
   close() { try { this.ws.close(); } catch {} }
 }
 
+function bakeSceneWebpsWithFfmpeg() {
+  const r = spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' });
+  if (r.status !== 0) return 0;
+  let baked = 0;
+  for (const dir of [LOC_DIR, FAC_DIR]) {
+    for (const file of fs.readdirSync(dir).filter(f => f.toLowerCase().endsWith('.jpg'))) {
+      const src = path.join(dir, file);
+      const dst = path.join(dir, file.replace(/\.jpg$/i, '.webp'));
+      const res = spawnSync('ffmpeg', [
+        '-y', '-v', 'error', '-i', src,
+        '-vf', "scale='min(1280,iw)':-2",
+        '-c:v', 'libwebp', '-q:v', '82', dst
+      ], { stdio: 'ignore' });
+      if (res.status === 0 && fs.existsSync(dst)) baked++;
+    }
+  }
+  return baked;
+}
+
 async function main() {
-  const files = fs.readdirSync(SRC_DIR).filter(f => f.toLowerCase().endsWith('.jpg'));
-  if (!files.length) throw new Error(`No character JPGs found in ${SRC_DIR}`);
+  const charFiles = fs.readdirSync(CHAR_DIR).filter(f => f.toLowerCase().endsWith('.jpg'));
+  if (!charFiles.length) throw new Error(`No character JPGs found in ${CHAR_DIR}`);
 
   const serverProc = spawn('node', ['server.mjs'], {
     env: { ...process.env, PORT: '3198', HOST: '127.0.0.1' },
@@ -92,7 +143,7 @@ async function main() {
   try {
     await waitForHttp('http://127.0.0.1:3198/game.html', 8000);
     chromeProc = spawn(findChromiumBinary(), [
-      '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+      '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
       '--remote-debugging-port=9236', `--user-data-dir=${userDataDir}`, 'about:blank'
     ], { stdio: 'ignore' });
 
@@ -107,7 +158,7 @@ async function main() {
     await new Promise(r => setTimeout(r, 700));
 
     let baked = 0;
-    for (const file of files) {
+    for (const file of charFiles) {
       const slug = file.replace(/\.jpg$/i, '');
       const dataUrl = await cdp.eval(`(async () => {
         const img = new Image();
@@ -130,7 +181,11 @@ async function main() {
       fs.writeFileSync(path.join(THUMBS_DIR, `${slug}.webp`), Buffer.from(base64, 'base64'));
       baked++;
     }
+    const sceneBaked = bakeSceneWebpsWithFfmpeg();
     console.log(`✓ Baked ${baked} crisp 160x160 portrait WebP thumbnails -> assets/art/thumbs/`);
+    if (sceneBaked > 0) {
+      console.log(`✓ Baked ${sceneBaked} scene WebP plates -> assets/art/{locations,factions}/`);
+    }
   } finally {
     if (cdp) cdp.close();
     try { chromeProc?.kill(); } catch {}
@@ -139,7 +194,9 @@ async function main() {
   }
 }
 
-main().catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('bake-portrait-thumbs.mjs')) {
+  main().catch(err => {
+    console.error(err);
+    process.exit(1);
+  });
+}

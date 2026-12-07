@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolveCharacterVoiceCast } from './game/npc-dossiers.js';
@@ -26,6 +27,26 @@ function loadLocalEnv() {
 }
 
 const LOCAL_ENV = loadLocalEnv();
+const ALLOW_LAN = (process.env.ALLOW_LAN || LOCAL_ENV.ALLOW_LAN) === '1';
+const BIND_HOST = ALLOW_LAN ? (process.env.HOST || '0.0.0.0') : '127.0.0.1';
+const API_AUTH_TOKEN = process.env.BW_API_TOKEN || crypto.randomBytes(32).toString('hex');
+
+export function getApiAuthToken() {
+  return API_AUTH_TOKEN;
+}
+
+export const ALLOWED_CLOUD_LLM_HOSTS = Object.freeze([
+  'openrouter.ai',
+  'api.groq.com',
+  'api.mistral.ai',
+  'generativelanguage.googleapis.com',
+  'api.openai.com',
+  'api.featherless.ai',
+  'api.together.xyz',
+  'api.deepseek.com',
+  'api.anthropic.com',
+  'api.x.ai'
+]);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -201,13 +222,51 @@ export function normalizeOpenAIBaseUrl(rawUrl) {
 }
 
 export function isLocalBaseUrl(rawUrl) {
-  return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(String(rawUrl || '').trim());
+  try {
+    const u = new URL(String(rawUrl || '').trim());
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+    const h = u.hostname.toLowerCase();
+    return h === 'localhost' || h === '127.0.0.1' || h === '::1' || h === '[::1]';
+  } catch {
+    return false;
+  }
 }
 
-export function isAllowedLlmBaseUrl(rawUrl) {
+export function isAllowedLlmBaseUrl(rawUrl, options = {}) {
   const s = String(rawUrl || '').trim();
   if (!s) return false;
-  return isLocalBaseUrl(s) || /^https:\/\/[a-z0-9.-]+(:\d+)?(\/|$)/i.test(s);
+  let parsed;
+  try {
+    parsed = new URL(s);
+  } catch {
+    return false;
+  }
+  if (parsed.username || parsed.password || parsed.search || parsed.hash) return false;
+
+  const opts = typeof options === 'boolean' ? { allowLocal: options } : (options || {});
+  const env = opts.env || LOCAL_ENV;
+  const allowLocal = opts.allowLocal === true || process.env.ALLOW_LOCAL_LLM === '1' || env?.ALLOW_LOCAL_LLM === '1';
+
+  if (isLocalBaseUrl(s)) {
+    return allowLocal;
+  }
+  if (parsed.protocol !== 'https:') return false;
+  if (parsed.port && parsed.port !== '443') return false;
+
+  const host = parsed.hostname.toLowerCase();
+  if (ALLOWED_CLOUD_LLM_HOSTS.includes(host)) return true;
+
+  // Also permit exact HTTPS host explicitly configured in server-side .env
+  const serverEnvUrls = [env?.LLM_BASE_URL, env?.TTS_BASE_URL].filter(Boolean);
+  for (const envRaw of serverEnvUrls) {
+    try {
+      const eu = new URL(String(envRaw).trim());
+      if (eu.protocol === 'https:' && eu.hostname.toLowerCase() === host) return true;
+    } catch {
+      // Ignore malformed env url
+    }
+  }
+  return false;
 }
 
 function buildStructuredDialoguePrompts(packet = {}) {
@@ -445,10 +504,12 @@ async function callOpenAICompatibleEndpoint({
   modeBadge,
   providerLabel,
   timeoutMs = null,
-  fastNoReasoning = false
+  fastNoReasoning = false,
+  allowLocal = false,
+  env = LOCAL_ENV
 }) {
-  if (!isAllowedLlmBaseUrl(baseUrl)) {
-    return { error: `Disallowed LLM_BASE_URL: ${baseUrl}`, status: 400 };
+  if (!isAllowedLlmBaseUrl(baseUrl, { allowLocal, env })) {
+    return { error: `Disallowed LLM_BASE_URL: ${baseUrl}`, status: 403 };
   }
   const cleanBase = normalizeOpenAIBaseUrl(baseUrl);
   const endpoint = `${cleanBase}/chat/completions`;
@@ -525,6 +586,15 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
   // 1. Explicit runtime or .env OpenAI-compatible / Local endpoint (Locally Uncensored, Ollama, KoboldCpp, Custom)
   const customUrl = cfg.baseUrl || (['openai-compatible', 'local', 'locally_uncensored', 'ollama', 'koboldcpp', 'custom'].includes(preset) ? env.LLM_BASE_URL : '');
   if (customUrl && !['openrouter', 'openrouter_roleplay', 'groq', 'gemini', 'mistral'].includes(preset)) {
+    const allowLocal = (env.ALLOW_LOCAL_LLM === '1' || process.env.ALLOW_LOCAL_LLM === '1');
+    if (!isAllowedLlmBaseUrl(customUrl, { allowLocal, env })) {
+      return {
+        error: true,
+        errorCode: 403,
+        errorMessage: `Disallowed LLM baseUrl (${customUrl}). Enable ALLOW_LOCAL_LLM=1 for localhost or use an allowlisted HTTPS provider host.`,
+        errors: [`Disallowed LLM baseUrl: ${customUrl}`]
+      };
+    }
     const customKey = cfg.apiKey || env.LOCAL_LLM_API_KEY || env.LLM_API_KEY || (customUrl.includes('openrouter.ai') ? env.OPENROUTER_API_KEY : '');
     const customModel = cfg.model || requestedModel || env.LLM_MODEL || env.OPENROUTER_MODEL || (customUrl.includes('openrouter.ai') ? OPENROUTER_FREE_MODELS[0] : 'local-model');
     const isLocal = isLocalBaseUrl(customUrl);
@@ -541,7 +611,9 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
       modeBadge: badge,
       providerLabel: pName,
       timeoutMs: isLocal ? 180000 : 20000,
-      fastNoReasoning: customUrl.includes('openrouter.ai')
+      fastNoReasoning: customUrl.includes('openrouter.ai'),
+      allowLocal,
+      env
     });
     if (out.result) return out.result;
     errors.push(`${pName}: ${out.error}`);
@@ -630,8 +702,9 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
     }
   }
 
-  // 4. Tier 3 Unlimited Uncensored Local Failover (runs BEFORE aligned cloud safety nets so RP stays unrestricted)
-  if (preset === 'auto' && !envOverride) {
+  // 4. Tier 3 Unlimited Uncensored Local Failover (runs ONLY when ALLOW_LOCAL_LLM=1 is explicitly enabled)
+  const localFailoverEnabled = (env.ALLOW_LOCAL_LLM === '1' || process.env.ALLOW_LOCAL_LLM === '1');
+  if (preset === 'auto' && !envOverride && localFailoverEnabled) {
     const localProbe = await detectLocalEngines();
     if (localProbe.ollama.running && localProbe.ollama.models.length && (!useCooldown || !isCoolingDown('llm:local:ollama'))) {
       const preferred = localProbe.ollama.models.find(m => /dolphin|abliterated|hermes|cydonia|mistral/i.test(m)) || localProbe.ollama.models[0];
@@ -644,7 +717,9 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
         npcId,
         modeBadge: 'LIVE_LOCAL',
         providerLabel: 'local',
-        timeoutMs: 180000
+        timeoutMs: 180000,
+        allowLocal: true,
+        env
       });
       if (out.result) return out.result;
       if (useCooldown) markCooldown('llm:local:ollama', out.status, out.error);
@@ -662,7 +737,9 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
         npcId,
         modeBadge: 'LIVE_LOCAL',
         providerLabel: 'local',
-        timeoutMs: 180000
+        timeoutMs: 180000,
+        allowLocal: true,
+        env
       });
       if (out.result) return out.result;
       if (useCooldown) markCooldown('llm:local:8129', out.status, out.error);
@@ -835,8 +912,10 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
   // 1. Custom OpenAI-Compatible TTS endpoint (if explicitly configured in .env or Settings)
   const customTtsUrl = cfg.baseUrl || env.TTS_BASE_URL || '';
   if (customTtsUrl && !['gemini', 'groq', 'elevenlabs'].includes(providerPref)) {
-    if (!isAllowedLlmBaseUrl(customTtsUrl)) {
+    const allowLocal = (env.ALLOW_LOCAL_LLM === '1' || process.env.ALLOW_LOCAL_LLM === '1');
+    if (!isAllowedLlmBaseUrl(customTtsUrl, { allowLocal, env })) {
       errors.push('tts_custom: Disallowed URL');
+      return { error: true, errorCode: 403, errorMessage: `Disallowed TTS baseUrl: ${customTtsUrl}`, errors };
     } else {
       const cleanBase = normalizeOpenAIBaseUrl(customTtsUrl);
       const endpoint = cleanBase.endsWith('/audio/speech') ? cleanBase : `${cleanBase}/audio/speech`;
@@ -979,6 +1058,66 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
   };
 }
 
+const CACHEABLE_MEDIA_EXTS = new Set(['.webp', '.mp3', '.svg', '.jpg', '.jpeg', '.png', '.woff2']);
+
+function verifySameOriginHeaders(req) {
+  const secFetchSite = String(req.headers['sec-fetch-site'] || '').toLowerCase();
+  if (secFetchSite === 'cross-site') {
+    return { ok: false, status: 403, reason: 'Cross-site request rejected.' };
+  }
+  const hostHeader = String(req.headers.host || '').toLowerCase();
+  const hostName = hostHeader.split(':')[0];
+  const localPort = String(req.socket?.localPort || PORT);
+  const checkUrl = (raw) => {
+    try {
+      const u = new URL(raw);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+      const uh = u.hostname.toLowerCase();
+      const up = u.port || (u.protocol === 'https:' ? '443' : '80');
+      const isLoopback = ['localhost', '127.0.0.1', '::1', '[::1]'].includes(uh);
+      const hostMatches = ALLOW_LAN && hostName && uh === hostName;
+      if (!isLoopback && !hostMatches) return false;
+      const expectedPort = (hostHeader.includes(':') ? hostHeader.split(':')[1] : localPort);
+      if (up !== expectedPort && up !== localPort) return false;
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const origin = req.headers.origin;
+  const referer = req.headers.referer;
+  if (origin && !checkUrl(String(origin))) {
+    return { ok: false, status: 403, reason: 'Disallowed Origin header.' };
+  }
+  if (referer && !checkUrl(String(referer))) {
+    return { ok: false, status: 403, reason: 'Disallowed Referer header.' };
+  }
+  if (!origin && !referer) {
+    return { ok: false, status: 403, reason: 'Missing Origin or Referer header.' };
+  }
+  return { ok: true };
+}
+
+function verifyProtectedApiRequest(req) {
+  const originCheck = verifySameOriginHeaders(req);
+  const presented = String(req.headers['x-bw-token'] || '');
+  const expectedBuf = Buffer.from(API_AUTH_TOKEN, 'utf8');
+  const presentedBuf = Buffer.from(presented, 'utf8');
+  const tokenValid = presentedBuf.length === expectedBuf.length && crypto.timingSafeEqual(presentedBuf, expectedBuf);
+
+  // Explicit cross-origin/evil Origin or Referer always yields 403 Forbidden
+  if (!originCheck.ok && (req.headers.origin || req.headers.referer || String(req.headers['sec-fetch-site'] || '').toLowerCase() === 'cross-site')) {
+    return originCheck;
+  }
+  if (!tokenValid) {
+    return { ok: false, status: 401, reason: 'Missing or invalid X-BW-Token header.' };
+  }
+  if (!originCheck.ok) {
+    return originCheck;
+  }
+  return { ok: true };
+}
+
 const server = http.createServer(async (req, res) => {
   if (!req.url) {
     res.writeHead(400);
@@ -1015,6 +1154,12 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === 'POST' && reqPath === '/api/tts') {
+    const auth = verifyProtectedApiRequest(req);
+    if (!auth.ok) {
+      res.writeHead(auth.status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({ error: true, errorCode: auth.status, errorMessage: auth.reason }));
+      return;
+    }
     const clientIp = req.socket?.remoteAddress || 'local';
     const now = Date.now();
     const list = (ttsRateBuckets.get(clientIp) || []).filter(ts => now - ts < 60000);
@@ -1105,6 +1250,12 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === 'POST' && (reqPath === '/api/npc/converse' || reqPath === '/api/cognitive-dialogue')) {
+    const auth = verifyProtectedApiRequest(req);
+    if (!auth.ok) {
+      res.writeHead(auth.status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({ error: true, errorCode: auth.status, errorMessage: auth.reason, mode: 'LIVE_ERROR' }));
+      return;
+    }
     const clientIp = req.socket?.remoteAddress || 'local';
     if (!allowRateLimit(clientIp)) {
       res.writeHead(429, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -1126,7 +1277,7 @@ const server = http.createServer(async (req, res) => {
         }));
         return;
       }
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify(reply));
     } catch (err) {
       res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -1138,7 +1289,7 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && reqPath === '/favicon.ico') {
     const iconPath = path.join(__dirname, 'assets', 'sprites', 'black-banner-wax-seal.png');
     if (fs.existsSync(iconPath)) {
-      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=3600' });
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' });
       fs.createReadStream(iconPath).pipe(res);
       return;
     }
@@ -1158,9 +1309,30 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const ext = path.extname(filePath).toLowerCase();
+    if (ext === '.html') {
+      fs.readFile(filePath, 'utf8', (readErr, html) => {
+        if (readErr) {
+          res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end('Internal Error');
+          return;
+        }
+        const metaTag = `<meta name="bw-token" content="${API_AUTH_TOKEN}">`;
+        const injected = /<head[^>]*>/i.test(html)
+          ? html.replace(/<head[^>]*>/i, (m) => `${m}\n  ${metaTag}`)
+          : `${metaTag}\n${html}`;
+        res.writeHead(200, {
+          'Content-Type': MIME[ext],
+          'Cache-Control': 'no-store',
+          'X-Content-Type-Options': 'nosniff'
+        });
+        res.end(injected);
+      });
+      return;
+    }
     res.writeHead(200, {
       'Content-Type': MIME[ext] || 'application/octet-stream',
-      'Cache-Control': ext === '.jpg' || ext === '.png' ? 'public, max-age=3600' : 'no-cache'
+      'Cache-Control': CACHEABLE_MEDIA_EXTS.has(ext) ? 'public, max-age=86400' : 'no-cache',
+      'X-Content-Type-Options': 'nosniff'
     });
     fs.createReadStream(filePath).pipe(res);
   });
@@ -1217,10 +1389,11 @@ function startCliServer(initialPort = PORT) {
     };
 
     server.once('error', onError);
-    server.listen(port, '0.0.0.0', () => {
+    server.listen(port, BIND_HOST, () => {
       server.off('error', onError);
-      const url = `http://localhost:${port}/game.html`;
-      console.log(`The Black Warrant 2D server listening on http://localhost:${port}`);
+      const displayHost = BIND_HOST === '0.0.0.0' ? 'localhost' : BIND_HOST;
+      const url = `http://${displayHost}:${port}/game.html`;
+      console.log(`The Black Warrant 2D server listening on http://${BIND_HOST}:${port}${ALLOW_LAN ? ' (LAN enabled)' : ' (loopback only)'}`);
       console.log(`Open in browser: ${url}`);
       if (shouldOpen) openBrowserUrl(url);
     });

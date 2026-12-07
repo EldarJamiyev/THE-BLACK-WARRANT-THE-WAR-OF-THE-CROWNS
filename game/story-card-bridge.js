@@ -7,6 +7,117 @@
 
 import { STORY_CARDS } from './canon-data.js';
 
+export const OVERSIZED_CARD_THRESHOLD = 4000;
+export const DEFAULT_CARD_CHUNK_CHARS = 3500;
+export const DEFAULT_CARD_EXCERPT_CHARS = 1200;
+
+/**
+ * Cleanly splits oversized Story Card text (>4,000 chars, e.g. Eldar's 26k dossier)
+ * along paragraph, sentence, or word boundaries without mid-word truncation.
+ */
+export function chunkCardText(text = '', maxChunkChars = DEFAULT_CARD_CHUNK_CHARS) {
+  const clean = String(text || '').replace(/\r\n/g, '\n').trim();
+  if (!clean) return [];
+  if (clean.length <= maxChunkChars) return [clean];
+
+  const paragraphs = clean.split(/\n{2,}/);
+  const chunks = [];
+  let current = '';
+
+  const pushPart = (part) => {
+    if (!part) return;
+    if (!current) {
+      current = part;
+    } else if (current.length + 2 + part.length <= maxChunkChars) {
+      current = `${current}\n\n${part}`;
+    } else {
+      chunks.push(current.trim());
+      current = part;
+    }
+  };
+
+  for (const rawPara of paragraphs) {
+    const para = rawPara.trim();
+    if (!para) continue;
+    if (para.length <= maxChunkChars) {
+      pushPart(para);
+      continue;
+    }
+    // Split oversized single paragraph by sentences, then spaces
+    const sentences = para.match(/[^.!?]+(?:[.!?]+|$)/g) || [para];
+    let seg = '';
+    for (const rawSent of sentences) {
+      const sent = rawSent.trim();
+      if (!sent) continue;
+      if (sent.length > maxChunkChars) {
+        if (seg) {
+          pushPart(seg);
+          seg = '';
+        }
+        let rest = sent;
+        while (rest.length > maxChunkChars) {
+          let cut = rest.lastIndexOf(' ', maxChunkChars);
+          if (cut < Math.floor(maxChunkChars * 0.5)) cut = maxChunkChars;
+          pushPart(rest.slice(0, cut).trim());
+          rest = rest.slice(cut).trim();
+        }
+        if (rest) seg = rest;
+      } else if (!seg) {
+        seg = sent;
+      } else if (seg.length + 1 + sent.length <= maxChunkChars) {
+        seg = `${seg} ${sent}`;
+      } else {
+        pushPart(seg);
+        seg = sent;
+      }
+    }
+    if (seg) pushPart(seg);
+  }
+  if (current.trim()) chunks.push(current.trim());
+  return chunks;
+}
+
+/**
+ * Selects the most query-relevant chunk of a card and excerpts cleanly up to maxChars.
+ */
+export function getCardExcerpt(cardOrText, query = '', maxChars = DEFAULT_CARD_EXCERPT_CHARS) {
+  const rawText = typeof cardOrText === 'string'
+    ? cardOrText
+    : String(cardOrText?.entry || cardOrText?.value || cardOrText?.summary || '');
+  const clean = rawText.trim();
+  if (!clean) return '';
+  if (clean.length <= maxChars) return clean;
+
+  const chunks = Array.isArray(cardOrText?.chunks) && cardOrText.chunks.length > 0
+    ? cardOrText.chunks
+    : chunkCardText(clean, Math.max(maxChars, 1400));
+
+  let chosen = chunks[0] || clean;
+  const tokens = String(query || '').toLowerCase().split(/\s+/).filter(t => t.length >= 3);
+  if (tokens.length > 0 && chunks.length > 1) {
+    let bestScore = -1;
+    for (const chunk of chunks) {
+      const lower = chunk.toLowerCase();
+      let score = 0;
+      for (const tok of tokens) {
+        if (lower.includes(tok)) score++;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        chosen = chunk;
+      }
+    }
+  }
+
+  if (chosen.length <= maxChars) return chosen;
+  const slice = chosen.slice(0, maxChars);
+  const sentenceBreak = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('\n'));
+  const cut = sentenceBreak >= Math.floor(maxChars * 0.55)
+    ? sentenceBreak + 1
+    : Math.max(slice.lastIndexOf(' '), Math.floor(maxChars * 0.75));
+  return `${chosen.slice(0, cut).trim()}…`;
+}
+
 export const STORY_CARD_CATEGORY_LABELS = Object.freeze({
   all: 'All 548',
   pillar: '121 Pillars (P-001–P-121)',
@@ -98,9 +209,9 @@ export class StoryCardBridge {
     const query = `${characterName || ''} ${topicOrPrompt || ''}`.trim();
     const matches = this.getCardsForEntity(query, 3);
     if (matches.length > 0) {
-      return matches.map(c => `${c.title}: ${(c.entry || '').slice(0, 180)}`);
+      return matches.map(c => `${c.title}: ${getCardExcerpt(c, query, 240)}`);
     }
-    return this.coreCards.slice(0, 2).map(c => `${c.title}: ${(c.summary || '').slice(0, 180)}`);
+    return this.coreCards.slice(0, 2).map(c => `${c.title}: ${getCardExcerpt(c.summary || '', query, 220)}`);
   }
 
   /**
@@ -117,9 +228,12 @@ export class StoryCardBridge {
       const entry = String(raw.value || raw.entry || raw.description || '').trim();
       const keys = String(raw.keys || title).trim();
       const type = String(raw.type || 'Lore Archive').trim();
-      const description = String(raw.description || entry.slice(0, 180)).trim();
+      const description = String(raw.description || getCardExcerpt(entry, '', 180)).trim();
       const surveyCode = extractSurveyCode(title, keys, entry);
       const category = classifyCardCategory(raw, surveyCode);
+      const isOversized = entry.length > OVERSIZED_CARD_THRESHOLD;
+      const chunks = Object.freeze(isOversized ? chunkCardText(entry, DEFAULT_CARD_CHUNK_CHARS) : [entry]);
+      const excerpt = getCardExcerpt({ entry, chunks }, '', 420);
 
       const card = Object.freeze({
         id: `SC-${String(i + 1).padStart(3, '0')}`,
@@ -130,6 +244,9 @@ export class StoryCardBridge {
         entry,
         type,
         description,
+        excerpt,
+        isOversized,
+        chunks,
         category,
         surveyCode,
         searchText: `${title} ${keys} ${type} ${entry}`.toLowerCase()

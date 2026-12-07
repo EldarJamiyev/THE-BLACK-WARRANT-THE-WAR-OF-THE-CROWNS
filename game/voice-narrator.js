@@ -240,9 +240,12 @@ class CloudVoiceNarrator {
     }
 
     try {
+      const bwToken = (typeof document !== 'undefined' && document.querySelector('meta[name="bw-token"]')?.getAttribute('content')) || '';
+      const ttsHeaders = { 'Content-Type': 'application/json' };
+      if (bwToken) ttsHeaders['X-BW-Token'] = bwToken;
       const res = await fetch('/api/tts', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: ttsHeaders,
         body: JSON.stringify({
           text: seg.text,
           characterId: seg.characterId,

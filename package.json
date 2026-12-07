@@ -4,12 +4,16 @@
   "private": true,
   "type": "module",
   "description": "Pure-2D overland strategy RPG, grand strategy simulation, and literary political CRPG for The Black Warrant: The War of the Crowns.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
     "build": "node scripts/validate-world-canon.mjs && node --test tests/game-simulation.test.mjs",
     "lint": "node scripts/lint-game.mjs",
     "test": "node --test tests/game-simulation.test.mjs",
+    "verify:e2e": "node scripts/verify-playwright.mjs",
     "test:gemini-smoke": "node scripts/test-gemini-smoke.mjs"
   }
 }

@@ -204,6 +204,7 @@ export class GameSimulation {
       roguery: {
         spyNetworks: [
           { targetId: 'valedorn_city', name: 'Valedorn Royal Archives Ring', strength: 34, active: true },
+          { targetId: 'rimegard', name: 'Rimegard Royal Court Ring', strength: 18, active: false },
           { targetId: 'blackfen', name: 'Blackfen Causeway Watchers', strength: 22, active: false },
           { targetId: 'hollow_crown_citadel', name: 'Eastern Wastes Scouts', strength: 15, active: false }
         ],
@@ -271,6 +272,7 @@ export class GameSimulation {
   executeCommand(cmd) {
     const s = this.state;
     let feedback = null;
+    let commandApplied = true;
 
     switch (cmd.type) {
       case 'MARCH_TO': {
@@ -540,43 +542,82 @@ export class GameSimulation {
       }
 
       case 'RESOLVE_DILEMMA': {
-        const ev = s.politics.activeDilemma || DILEMMA_EVENTS.find(d => d.id === cmd.eventId);
-        const choice = ev?.choices?.find(c => c.id === cmd.choiceId);
-        if (ev && choice) {
-          const eff = choice.effects || {};
-          if (eff.treasurySM) s.economy.treasurySM += eff.treasurySM;
-          if (eff.grainStoresT) s.economy.grainStoresT = Math.max(0, (s.economy.grainStoresT || 0) + eff.grainStoresT);
-          if (eff.honour) s.morality.honour = Math.max(-100, Math.min(100, s.morality.honour + eff.honour));
-          if (eff.legality) s.morality.legality = Math.max(-100, Math.min(100, s.morality.legality + eff.legality));
-          if (eff.dread) s.morality.dread = Math.max(-100, Math.min(100, s.morality.dread + eff.dread));
-          if (eff.mercy) s.morality.mercy = Math.max(-100, Math.min(100, s.morality.mercy + eff.mercy));
-          if (eff.bannerMorale) s.logistics.blackBanner.morale = Math.max(10, Math.min(100, s.logistics.blackBanner.morale + eff.bannerMorale));
-          if (eff.skillPoints) s.skills.skillPoints = (s.skills.skillPoints || 0) + eff.skillPoints;
-          if (eff.aliyaBond) s.politics.aliyaBond = Math.min(100, (s.politics.aliyaBond || 86) + eff.aliyaBond);
-          if (eff.exposeVeiledLead) s.politics.veiledCourtExposed = true;
-          if (eff.spyBoost) {
-            const net = s.roguery.spyNetworks.find(n => n.targetId === eff.spyBoost.targetId);
-            if (net) { net.active = true; net.strength = Math.min(100, net.strength + eff.spyBoost.amount); }
-          }
-          if (eff.npcDelta) {
-            const rec = (s.npcMemories[eff.npcDelta.id] ||= { trust: 50, standing: 50, deterrence: 50, interactions: 0, memories: [] });
-            rec.trust = Math.max(0, Math.min(100, (rec.trust ?? 50) + (eff.npcDelta.trust || 0)));
-            rec.standing = Math.max(0, Math.min(100, (rec.standing ?? 50) + (eff.npcDelta.standing || 0)));
-            rec.deterrence = Math.max(0, Math.min(100, (rec.deterrence ?? 50) + (eff.npcDelta.deterrence || 0)));
-          }
-          if (eff.boostElectorId) {
-            const el = s.politics.electors.find(x => x.id === eff.boostElectorId);
-            if (el) el.leaning = 'eldar_garamov';
-          }
-          if (!Array.isArray(s.politics.resolvedEventIds)) s.politics.resolvedEventIds = [];
-          if (!s.politics.resolvedEventIds.includes(ev.id)) s.politics.resolvedEventIds.push(ev.id);
-          s.politics.lastEventDay = (s.meta.totalDaysElapsed || 0) + 1;
-          s.politics.activeDilemma = null;
-          feedback = eff.chronicle || `${ev.title}: ${choice.label}`;
-          this.logChronicle('Royal Dilemma', feedback);
-          this.awardSkillXp('compact_law', 10);
-          this.evaluateCampaignEndings();
+        const active = s.politics.activeDilemma;
+        if (!active || cmd.eventId !== active.id) {
+          commandApplied = false;
+          feedback = 'No matching active dilemma to resolve.';
+          break;
         }
+        if (!Array.isArray(s.politics.resolvedEventIds)) s.politics.resolvedEventIds = [];
+        if (s.politics.resolvedEventIds.includes(active.id)) {
+          s.politics.activeDilemma = null;
+          commandApplied = false;
+          feedback = 'Dilemma already resolved.';
+          break;
+        }
+        const choice = active.choices?.find(c => c.id === cmd.choiceId);
+        if (!choice) {
+          commandApplied = false;
+          feedback = 'Invalid dilemma choice.';
+          break;
+        }
+        const eff = choice.effects || {};
+        if ((eff.treasurySM || 0) < 0 && s.economy.treasurySM + eff.treasurySM < 0) {
+          commandApplied = false;
+          feedback = `Insufficient treasury (${s.economy.treasurySM.toLocaleString()} SM available; ${Math.abs(eff.treasurySM).toLocaleString()} SM required).`;
+          break;
+        }
+        if (eff.treasurySM) s.economy.treasurySM = Math.max(0, s.economy.treasurySM + eff.treasurySM);
+        if (eff.grainStoresT) {
+          const cap = s.economy.grainCapacityT || 2600;
+          s.economy.grainStoresT = Math.max(0, Math.min(cap, (s.economy.grainStoresT || 0) + eff.grainStoresT));
+        }
+        if (eff.pendingGrainImportsT) {
+          s.economy.pendingGrainImportsT = Math.max(0, (s.economy.pendingGrainImportsT || 0) + eff.pendingGrainImportsT);
+        }
+        if (eff.honour) s.morality.honour = Math.max(-100, Math.min(100, s.morality.honour + eff.honour));
+        if (eff.legality) s.morality.legality = Math.max(-100, Math.min(100, s.morality.legality + eff.legality));
+        if (eff.dread) s.morality.dread = Math.max(-100, Math.min(100, s.morality.dread + eff.dread));
+        if (eff.mercy) s.morality.mercy = Math.max(-100, Math.min(100, s.morality.mercy + eff.mercy));
+        if (eff.bannerMorale) s.logistics.blackBanner.morale = Math.max(10, Math.min(100, s.logistics.blackBanner.morale + eff.bannerMorale));
+        if (eff.skillPoints) s.skills.skillPoints = (s.skills.skillPoints || 0) + eff.skillPoints;
+        if (eff.aliyaBond) s.politics.aliyaBond = Math.min(100, (s.politics.aliyaBond || 86) + eff.aliyaBond);
+        if (eff.exposeVeiledLead) s.politics.veiledCourtExposed = true;
+        if (eff.spyBoost) {
+          let net = s.roguery.spyNetworks.find(n => n.targetId === eff.spyBoost.targetId);
+          if (!net) {
+            net = { targetId: eff.spyBoost.targetId, name: `${eff.spyBoost.targetId} Cipher Ring`, strength: 0, active: true };
+            s.roguery.spyNetworks.push(net);
+          }
+          net.active = true;
+          net.strength = Math.min(100, net.strength + eff.spyBoost.amount);
+        }
+        if (eff.delayParty && Array.isArray(s.parties)) {
+          const p = s.parties.find(x => x.id === eff.delayParty.partyId);
+          if (p) {
+            p.delayedHours = (p.delayedHours || 0) + (eff.delayParty.hours || 24);
+          }
+        }
+        if (eff.npcDelta) {
+          const rec = (s.npcMemories[eff.npcDelta.id] ||= { trust: 50, standing: 50, deterrence: 50, interactions: 0, memories: [] });
+          rec.trust = Math.max(0, Math.min(100, (rec.trust ?? 50) + (eff.npcDelta.trust || 0)));
+          rec.standing = Math.max(0, Math.min(100, (rec.standing ?? 50) + (eff.npcDelta.standing || 0)));
+          rec.deterrence = Math.max(0, Math.min(100, (rec.deterrence ?? 50) + (eff.npcDelta.deterrence || 0)));
+        }
+        if (eff.boostElectorId) {
+          const el = s.politics.electors.find(x => x.id === eff.boostElectorId || x.characterId === eff.boostElectorId);
+          if (el) {
+            el.eldarSupport = Math.min(100, (el.eldarSupport || 50) + 18);
+            el.leaning = 'eldar_garamov';
+          }
+        }
+        s.politics.resolvedEventIds.push(active.id);
+        s.politics.lastEventDay = (s.meta.totalDaysElapsed || 0) + 1;
+        s.politics.activeDilemma = null;
+        feedback = eff.chronicle || `${active.title}: ${choice.label}`;
+        this.logChronicle('Royal Dilemma', feedback);
+        this.awardSkillXp('compact_law', 10);
+        this.evaluateCampaignEndings();
         break;
       }
     }
@@ -585,6 +626,7 @@ export class GameSimulation {
       this.emit('feedback', { message: feedback, cmd });
     }
     this.emit('stateChanged', this.state);
+    return commandApplied;
   }
 
   /**
@@ -820,9 +862,14 @@ export class GameSimulation {
   }
 
   triggerDilemma(eventId = null) {
+    const seen = new Set(this.state.politics.resolvedEventIds || []);
+    if (eventId && seen.has(eventId)) return null;
+    if (this.state.politics.activeDilemma && (!eventId || this.state.politics.activeDilemma.id === eventId)) {
+      return this.state.politics.activeDilemma;
+    }
     const ev = eventId
       ? DILEMMA_EVENTS.find(d => d.id === eventId)
-      : (DILEMMA_EVENTS.find(d => !(this.state.politics.resolvedEventIds || []).includes(d.id)) || DILEMMA_EVENTS[0]);
+      : DILEMMA_EVENTS.find(d => !seen.has(d.id));
     if (!ev) return null;
     this.state.politics.activeDilemma = ev;
     this.state.meta.paused = true;

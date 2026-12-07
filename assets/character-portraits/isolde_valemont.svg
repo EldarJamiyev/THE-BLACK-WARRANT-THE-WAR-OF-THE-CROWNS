@@ -1,15 +1,134 @@
-<svg viewBox="0 0 180 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heraldic portrait of Queen Isolde Valemont">
-    <rect width="180" height="210" fill="#12161e"/>
-    <circle cx="90" cy="84" r="64" fill="#a8474b" opacity="0.24"/>
-    <rect x="8" y="8" width="164" height="194" fill="none" stroke="#df8c8f" stroke-opacity="0.45" stroke-width="1.2"/>
-    <path d="M26 210 L36 156 Q62 138 90 146 Q118 138 144 156 L154 210 Z" fill="#a8474b" stroke="#df8c8f" stroke-width="1.8"/>
-    <path d="M68 144 L90 172 L112 144 M90 172 V210" fill="none" stroke="#df8c8f" stroke-opacity="0.7" stroke-width="1.6"/>
-    <rect x="76" y="122" width="28" height="28" rx="8" fill="#d5a78a"/>
-    <ellipse cx="90" cy="88" rx="34" ry="42" fill="#d5a78a" stroke="#0d1016" stroke-opacity="0.35" stroke-width="1.4"/>
-    <path d="M54 84 Q52 40 90 38 Q128 40 126 84 Q112 58 90 58 Q68 58 54 84 Z" fill="#15181e"/>
-    <circle cx="76" cy="88" r="3.2" fill="#1b1918"/><circle cx="104" cy="88" r="3.2" fill="#1b1918"/>
-    <path d="M88 92 L85 104 L93 105" fill="none" stroke="#8a604c" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M78 114 Q90 118 102 114" fill="none" stroke="#6c3e3a" stroke-width="2" stroke-linecap="round"/>
-    <path d="M58 38 L66 20 L78 32 L90 15 L102 32 L114 20 L122 38 Z" fill="#df8c8f" stroke="#0d1016" stroke-width="1.5"/>
-    <text x="90" y="196" text-anchor="middle" fill="#e6dcc5" font-family="Georgia,serif" font-size="11" letter-spacing="2.2">QI</text>
-  </svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 180 220" width="360" height="440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated portrait of Queen Isolde Valemont">
+  <defs>
+    <linearGradient id="pibba_bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#331d24"/>
+      <stop offset="58%" stop-color="#1d1417"/>
+      <stop offset="100%" stop-color="#090c11"/>
+    </linearGradient>
+    <radialGradient id="pibba_halo" cx="50%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#883a44" stop-opacity="0.58"/>
+      <stop offset="55%" stop-color="#883a44" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1d1417" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pibba_skin" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#f8decb"/>
+      <stop offset="55%" stop-color="#e2b99f"/>
+      <stop offset="100%" stop-color="#b6856c"/>
+    </linearGradient>
+    <linearGradient id="pibba_hair" x1="0.25" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#7a3529"/>
+      <stop offset="50%" stop-color="#532018"/>
+      <stop offset="100%" stop-color="#31110c"/>
+    </linearGradient>
+    <linearGradient id="pibba_cloth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#591e28"/>
+      <stop offset="100%" stop-color="#2d1016"/>
+    </linearGradient>
+    <linearGradient id="pibba_trim" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#fff0c4"/>
+      <stop offset="50%" stop-color="#dfbc74"/>
+      <stop offset="100%" stop-color="#8a6d36"/>
+    </linearGradient>
+    <linearGradient id="pibba_metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9ca8b8"/>
+      <stop offset="50%" stop-color="#5a6575"/>
+      <stop offset="100%" stop-color="#2c333e"/>
+    </linearGradient>
+    <pattern id="pibba_hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#dfbc74" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Illuminated Backdrop & Heraldic Seal -->
+  <rect width="180" height="220" fill="url(#pibba_bg)"/>
+  <rect width="180" height="220" fill="url(#pibba_hatch)"/>
+  <circle cx="90" cy="84" r="82" fill="url(#pibba_halo)"/>
+  <circle cx="90" cy="84" r="61" fill="none" stroke="#dfbc74" stroke-opacity="0.22" stroke-width="1"/>
+  <circle cx="90" cy="84" r="55" fill="none" stroke="#dfbc74" stroke-opacity="0.12" stroke-dasharray="3 4" stroke-width="0.9"/>
+  <g opacity="0.17" stroke="#dfbc74" stroke-width="1.3" fill="none">
+        <circle cx="90" cy="74" r="44" stroke-dasharray="5 3"/>
+        <path d="M62 42 L74 28 L90 36 L106 28 L118 42 L130 62 L120 88 L104 108 L90 116 L76 108 L60 88 L50 62 Z"/>
+        <path d="M72 68 Q90 56 108 68 M78 86 Q90 96 102 86"/>
+      </g>
+
+  <!-- Manuscript Border Filigree -->
+  <rect x="7" y="7" width="166" height="206" rx="4" fill="none" stroke="#dfbc74" stroke-opacity="0.52" stroke-width="1.3"/>
+  <rect x="12" y="12" width="156" height="196" rx="2" fill="none" stroke="#dfbc74" stroke-opacity="0.24" stroke-width="0.8"/>
+  <path d="M12 28 L28 12 M168 28 L152 12 M12 192 L28 208 M168 192 L152 208" stroke="#dfbc74" stroke-opacity="0.5" stroke-width="1.1"/>
+  <circle cx="15" cy="15" r="2" fill="#dfbc74" opacity="0.65"/>
+  <circle cx="165" cy="15" r="2" fill="#dfbc74" opacity="0.65"/>
+  <circle cx="15" cy="205" r="2" fill="#dfbc74" opacity="0.65"/>
+  <circle cx="165" cy="205" r="2" fill="#dfbc74" opacity="0.65"/>
+
+  <!-- Back Hair Volume -->
+  <path d="M43 86 Q36 122 39 164 Q58 174 72 152 L108 152 Q122 174 141 164 Q144 122 137 86 Q130 34 90 32 Q50 34 43 86 Z" fill="url(#pibba_hair)"/>
+
+  <!-- Attire, Cloak, Collar & Jewellery -->
+  <g id="court-vestments">
+          <path d="M22 220 L30 166 Q46 142 70 139 L90 155 L110 139 Q134 142 150 166 L158 220 Z" fill="url(#pibba_cloth)" stroke="#dfbc74" stroke-width="1.5"/>
+          <path d="M36 166 Q58 196 90 196 Q122 196 144 166" fill="none" stroke="url(#pibba_trim)" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M62 145 L90 184 L118 145 M90 184 V218" fill="none" stroke="#dfbc74" stroke-opacity="0.8" stroke-width="1.7"/>
+          <polygon points="90,157 96,165 90,173 84,165" fill="#c92a3b" stroke="#fff0c4" stroke-width="1"/>
+        </g>
+
+  <!-- Neck & Collarbone Chiaroscuro -->
+  <path d="M78 118 L76 145 Q90 163 90 163 Q90 163 104 145 L102 118 Z" fill="url(#pibba_skin)"/>
+  <path d="M80 124 Q90 139 100 124 L98 134 Q90 144 82 134 Z" fill="#b6856c" opacity="0.48"/>
+
+  <!-- Ears & Rim Highlights -->
+  <ellipse cx="52" cy="94" rx="5.2" ry="9.5" fill="#e2b99f" stroke="#b6856c" stroke-width="0.9"/>
+  <ellipse cx="128" cy="94" rx="5.2" ry="9.5" fill="#e2b99f" stroke="#b6856c" stroke-width="0.9"/>
+  <circle cx="52" cy="105" r="2.1" fill="#fff0c4"/><circle cx="128" cy="105" r="2.1" fill="#fff0c4"/>
+
+  <!-- Head & Jawline Silhouette -->
+  <path d="M53 68 Q50 93 56 112 Q64 134 90 139 Q116 134 124 112 Q130 93 127 68 Q122 39 90 38 Q58 39 53 68 Z" fill="url(#pibba_skin)" stroke="#b6856c" stroke-opacity="0.55" stroke-width="1.2"/>
+  <path d="M58 96 Q59 116 74 128 Q62 118 56 97 Z" fill="#b6856c" opacity="0.24"/>
+  <path d="M122 96 Q121 116 106 128 Q118 118 124 97 Z" fill="#b6856c" opacity="0.34"/>
+  <ellipse cx="67" cy="103" rx="8.5" ry="4.5" fill="#d47c7e" opacity="0.16"/>
+  <ellipse cx="113" cy="103" rx="8.5" ry="4.5" fill="#d47c7e" opacity="0.16"/>
+
+  <!-- Sculpted Brows & Expressive Multi-Part Eyes -->
+  <path d="M62 82 Q72 77 82 82" fill="none" stroke="#31110c" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M98 82 Q108 77 118 82" fill="none" stroke="#31110c" stroke-width="2.2" stroke-linecap="round"/>
+
+  <g id="eyes">
+    <path d="M63 90 Q73 84.8 82 90 Q73 94.4 63 90 Z" fill="#f7f2ec" stroke="#b6856c" stroke-width="0.9"/>
+    <circle cx="72.5" cy="90" r="3.4" fill="#486c7a"/>
+    <circle cx="72.5" cy="90" r="1.65" fill="#121215"/>
+    <circle cx="73.8" cy="88.8" r="1.05" fill="#ffffff" opacity="0.92"/>
+    <path d="M63 90 Q73 84.4 82 90" fill="none" stroke="#1b1514" stroke-width="1.7" stroke-linecap="round"/>
+
+    <path d="M98 90 Q107 84.8 117 90 Q107 94.4 98 90 Z" fill="#f7f2ec" stroke="#b6856c" stroke-width="0.9"/>
+    <circle cx="107.5" cy="90" r="3.4" fill="#486c7a"/>
+    <circle cx="107.5" cy="90" r="1.65" fill="#121215"/>
+    <circle cx="108.8" cy="88.8" r="1.05" fill="#ffffff" opacity="0.92"/>
+    <path d="M98 90 Q107 84.4 117 90" fill="none" stroke="#1b1514" stroke-width="1.7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Nose, Philtrum & Lips -->
+  <path d="M90 89 L86.5 104 Q90 107.5 94 104.5" fill="none" stroke="#b6856c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 106 Q90 108 92 106" fill="none" stroke="#b6856c" stroke-opacity="0.7" stroke-width="1.2"/>
+  <path d="M79 116 Q85 113 90 115 Q95 113 101 116 Q90 122 79 116 Z" fill="#a8515c" opacity="0.88"/>
+  <path d="M79 116 Q90 117.5 101 116" fill="none" stroke="#4f2523" stroke-opacity="0.65" stroke-width="1.15" stroke-linecap="round"/>
+
+  <!-- Facial Hair (appropriately gated) -->
+  
+
+  <!-- Foreground Hair Strands & Locks -->
+  <path d="M48 88 Q44 50 74 36 Q92 29 110 36 Q136 52 132 88 Q121 63 102 56 Q88 66 72 56 Q56 66 48 88 Z" fill="url(#pibba_hair)" stroke="#31110c" stroke-opacity="0.45" stroke-width="0.9"/>
+  <path d="M55 72 Q68 48 90 46 Q112 48 125 72" fill="none" stroke="#7a3529" stroke-opacity="0.34" stroke-width="1.6"/>
+  
+
+  <!-- Regalia / Crown / Circlet / Ribbons -->
+  <g id="sovereign-crown">
+          <path d="M53 49 L59 24 L73 37 L90 15 L107 37 L121 24 L127 49 Q90 42 53 49 Z" fill="url(#pibba_trim)" stroke="#1d1417" stroke-width="1.4"/>
+          <path d="M55 48 Q90 42 125 48 L124 53 Q90 47 56 53 Z" fill="#fff0c4" opacity="0.8"/>
+          <circle cx="90" cy="37" r="3.4" fill="#c92a3b" stroke="#1d1417" stroke-width="0.9"/>
+          <circle cx="71" cy="42" r="2.2" fill="#c92a3b"/><circle cx="109" cy="42" r="2.2" fill="#c92a3b"/>
+        </g>
+
+  <!-- Lower Cartouche Plate -->
+  <path d="M36 198 H144 L138 212 H42 Z" fill="#1d1417" fill-opacity="0.92" stroke="#dfbc74" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="90" y="207.5" text-anchor="middle" fill="#fff0c4" font-family="Georgia,serif" font-size="7.2" letter-spacing="1.8">GARAMOV</text>
+</svg>

@@ -21,7 +21,7 @@ import { OUTFITS } from './logistics.js';
 import { BUILDING_CATALOG, getTotalDomainPopulation } from './economy.js';
 import { MAP_LENSES } from './map-renderer.js';
 import { SCENARIOS, mapLocationToTacticalSpec } from './tactical-battle.js';
-import { storyCardBridge, STORY_CARD_CATEGORY_LABELS } from './story-card-bridge.js';
+import { storyCardBridge, STORY_CARD_CATEGORY_LABELS, getCardExcerpt } from './story-card-bridge.js';
 import {
   DISCIPLINE_BLUEPRINTS,
   MASTERY_MATRIX_1000,
@@ -927,18 +927,21 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           `).join('')}
         </div>
         <div style="display:flex;flex-direction:column;gap:7px;max-height:270px;overflow-y:auto;padding-right:2px">
-          ${matchedExtended.map(card => `
+          ${matchedExtended.map(card => {
+            const excerpt = getCardExcerpt(card, cardQuery, 240);
+            const readSnippet = getCardExcerpt(card, cardQuery, 700);
+            return `
             <div class="vellum-inlay">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
                 <strong style="font-size:12px;color:#231b13">${esc(card.title)}</strong>
                 <div style="display:flex;align-items:center;gap:5px">
-                  <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${esc(card.title)}" data-read-text="${esc(`${card.title}. ${card.entry || ''}`)}" aria-label="Read dossier aloud">🔊 Read</button>
-                  <span class="tabular" style="font-size:10px;color:#781f27;font-weight:700">${esc(card.surveyCode || card.category.toUpperCase())}</span>
+                  <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${esc(card.title)}" data-read-text="${esc(`${card.title}. ${readSnippet}`)}" aria-label="Read dossier aloud">🔊 Read</button>
+                  <span class="tabular" style="font-size:10px;color:#781f27;font-weight:700">${esc(card.surveyCode || card.category.toUpperCase())}${card.isOversized ? ` · ${card.chunks.length} parts` : ''}</span>
                 </div>
               </div>
-              <p style="margin:4px 0 0;font-size:11.5px;color:#3d3024;line-height:1.42">${esc((card.entry || '').slice(0, 220))}${(card.entry || '').length > 220 ? '…' : ''}</p>
-            </div>
-          `).join('')}
+              <p style="margin:4px 0 0;font-size:11.5px;color:#3d3024;line-height:1.42">${esc(excerpt)}</p>
+            </div>`;
+          }).join('')}
         </div>
       </div>
       <div class="drawer-section">

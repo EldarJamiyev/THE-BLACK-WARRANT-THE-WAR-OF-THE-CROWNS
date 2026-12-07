@@ -326,7 +326,9 @@ renderDossier=function(id){
   const host=window.location?.hostname||'';
   if((host==='localhost'||host==='127.0.0.1')&&typeof fetch==='function'){
    try{
-    const res=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:fullText,characterId:person(c)?String(c.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'_'):'narrator',voiceRole:person(c)?'character':'narrator',gender:person(c)?(isFemPerson?'female':'male'):'male'})});
+    const bwToken=(typeof document!=='undefined'&&document.querySelector('meta[name="bw-token"]')?.getAttribute('content'))||'';
+    const headers={'Content-Type':'application/json'};if(bwToken)headers['X-BW-Token']=bwToken;
+    const res=await fetch('/api/tts',{method:'POST',headers,body:JSON.stringify({text:fullText,characterId:person(c)?String(c.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'_'):'narrator',voiceRole:person(c)?'character':'narrator',gender:person(c)?(isFemPerson?'female':'male'):'male'})});
     if(res.ok){
      const url=URL.createObjectURL(await res.blob());
      const au=new Audio(url);window.__archiveAudio=au;

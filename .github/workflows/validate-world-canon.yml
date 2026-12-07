@@ -4,11 +4,14 @@ on:
   push:
     branches: [main]
     paths:
+      - "server.mjs"
+      - "package.json"
       - "adventure-USN2mtkSgpdm-story-cards-548.json"
       - "black_warrant_fandom_ultimate.html"
       - "README.md"
       - "WORLD_ATLAS_SEVEN_EMPIRES.md"
       - "index.html"
+      - "game.html"
       - "world-map.js"
       - "world-map.css"
       - "chronicle-tools.js"
@@ -16,9 +19,8 @@ on:
       - "archive-experience.js"
       - "game/**"
       - "tests/**"
-      - "assets/character-portraits/**"
-      - "assets/maps/**"
-      - "scripts/validate-world-canon.mjs"
+      - "scripts/**"
+      - "assets/**"
       - ".github/workflows/validate-world-canon.yml"
   pull_request:
     branches: [main]
@@ -37,5 +39,32 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Validate Story Cards, archive index, atlas links, and simulation tests
+      - name: Validate Story Cards, assets, canon integrity, security, and simulation tests
         run: npm run lint && npm run build
+
+  playwright-e2e:
+    runs-on: ubuntu-latest
+    needs: validate-canon
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Ensure Chromium headless browser is available
+        run: |
+          if [ -z "$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)" ]; then
+            npx --yes playwright@1.51.0 install chromium --with-deps
+          fi
+      - name: Run zero-dependency Playwright CDP end-to-end verification
+        env:
+          VERIFY_OUT_DIR: ${{ runner.temp }}/bw-verify
+        run: npm run verify:e2e
+      - name: Upload Playwright screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-e2e-screenshots
+          path: ${{ runner.temp }}/bw-verify/*.png
+          if-no-files-found: ignore

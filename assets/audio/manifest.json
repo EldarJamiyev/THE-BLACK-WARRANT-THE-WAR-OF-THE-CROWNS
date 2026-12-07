@@ -1,5 +1,5 @@
 {
-  "version": "3.1.0",
+  "version": "3.2.0",
   "ffmpegNormalized": true,
   "voices": {
     "eldar-greeting": {
@@ -24,7 +24,7 @@
       "id": "isolde-greeting",
       "path": "assets/audio/voices/isolde-greeting.mp3",
       "line": "Valedorn holds the High Throne. Let the Seven Electors weigh the realm.",
-      "source": "cached_baked_audio"
+      "source": "acoustic_formant_mp3_baked"
     },
     "darius-greeting": {
       "id": "darius-greeting",
@@ -36,13 +36,13 @@
       "id": "cedric-greeting",
       "path": "assets/audio/voices/cedric-greeting.mp3",
       "line": "Two hundred central cadre stand ready at the Bastion, Grand Duke.",
-      "source": "cached_baked_audio"
+      "source": "acoustic_formant_mp3_baked"
     },
     "courier-frostgate": {
       "id": "courier-frostgate",
       "path": "assets/audio/voices/courier-frostgate.mp3",
       "line": "My Lord! A sworn rider has reached the Frostgate Outer Hall!",
-      "source": "cached_baked_audio"
+      "source": "acoustic_formant_mp3_baked"
     },
     "order-shieldwall": {
       "id": "order-shieldwall",
@@ -73,12 +73,12 @@
     "mountain-blizzard": {
       "id": "mountain-blizzard",
       "path": "assets/audio/ambience/mountain-blizzard.mp3",
-      "source": "cached_baked_audio"
+      "source": "acoustic_ambience_mp3_baked"
     },
     "blackfen-marsh": {
       "id": "blackfen-marsh",
       "path": "assets/audio/ambience/blackfen-marsh.mp3",
-      "source": "cached_baked_audio"
+      "source": "acoustic_ambience_mp3_baked"
     },
     "great-hall-hearth": {
       "id": "great-hall-hearth",
@@ -90,22 +90,22 @@
     "wax-seal": {
       "id": "wax-seal",
       "path": "assets/audio/sfx/wax-seal.mp3",
-      "source": "cached_baked_audio"
+      "source": "acoustic_foley_mp3_baked"
     },
     "parchment-unfold": {
       "id": "parchment-unfold",
       "path": "assets/audio/sfx/parchment-unfold.mp3",
-      "source": "cached_baked_audio"
+      "source": "acoustic_foley_mp3_baked"
     },
     "war-horn": {
       "id": "war-horn",
       "path": "assets/audio/sfx/war-horn.mp3",
-      "source": "cached_baked_audio"
+      "source": "acoustic_foley_mp3_baked"
     },
     "marching-hooves": {
       "id": "marching-hooves",
       "path": "assets/audio/sfx/marching-hooves.mp3",
-      "source": "cached_baked_audio"
+      "source": "acoustic_foley_mp3_baked"
     },
     "crossbow-volley": {
       "id": "crossbow-volley",

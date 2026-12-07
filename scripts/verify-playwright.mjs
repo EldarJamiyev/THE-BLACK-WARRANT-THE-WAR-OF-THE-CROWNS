@@ -1,11 +1,12 @@
 /**
  * Zero-Dependency Headless Chromium End-to-End QA Harness (scripts/verify-playwright.mjs)
  *
- * Uses Node v24 native WebSocket + DevTools Protocol against the installed
- * ms-playwright Chromium binary (chromium-1255) on isolated port 3199.
+ * Uses Node.js 20+ native WebSocket / CDP against a local Chromium binary
+ * (cross-platform Linux & Windows discovery) on isolated port 3199.
  * Verifies:
- *   1. Desktop (1920x1080): Title screen, Day 1 launch, Fit World, L1-L4 LOD, Survey toggle,
- *      Settlement Hub, Live/Offline Parley chat, Tactical War-Table, Chronicle drawer, IndexedDB reload.
+ *   1. Desktop (1920x1080): Title screen, Day 1 launch, Fit World, L1-L4 LOD, Parchment Atlas lens,
+ *      Tier-1 Diplomacy portraits, Chronicle export, AI Settings presets, explicit AI mode badge,
+ *      Live/Offline Parley chat, Tactical War-Table, Dilemma Modal, IndexedDB reload.
  *   2. Mobile (411x823): Touch metrics, drawer fit, zero horizontal overflow.
  *   3. Zero console errors, zero uncaught page exceptions, zero HTTP >= 400 responses.
  */
@@ -16,23 +17,66 @@ import os from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
 
+const NODE_MAJOR = Number(process.versions.node.split('.')[0] || 0);
+if (NODE_MAJOR < 20) {
+  throw new Error(`Node.js 20+ is required for verify-playwright.mjs (running ${process.versions.node}).`);
+}
+
 const TEST_PORT = Number(process.env.VERIFY_PORT || 3199);
 const CDP_PORT = Number(process.env.VERIFY_CDP_PORT || 9235);
-const OUT_DIR = process.env.VERIFY_OUT_DIR
-  || path.join(os.homedir(), '.gemini', 'antigravity', 'brain', '96ff49a2-a4d1-4945-a2a9-d9de2ea46ac3');
+const OUT_DIR = process.env.VERIFY_OUT_DIR || path.join(os.tmpdir(), 'bw-verify');
 
-function findChromiumBinary() {
-  const base = path.join(process.env.LOCALAPPDATA || '', 'ms-playwright');
-  if (fs.existsSync(base)) {
-    const dirs = fs.readdirSync(base).filter(d => d.startsWith('chromium-')).sort().reverse();
+export function findChromiumBinary() {
+  if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
+    return process.env.CHROME_PATH;
+  }
+
+  const playwrightBases = [
+    path.join(process.env.LOCALAPPDATA || '', 'ms-playwright'),
+    '/ms-playwright',
+    path.join(os.homedir(), '.cache', 'ms-playwright')
+  ].filter(Boolean);
+
+  for (const base of playwrightBases) {
+    if (!fs.existsSync(base)) continue;
+    const dirs = fs.readdirSync(base)
+      .filter(d => d.startsWith('chromium-') || d.startsWith('chromium_headless_shell-'))
+      .sort()
+      .reverse();
     for (const d of dirs) {
-      const exe = path.join(base, d, 'chrome-win64', 'chrome.exe');
-      if (fs.existsSync(exe)) return exe;
+      const candidates = [
+        path.join(base, d, 'chrome-win64', 'chrome.exe'),
+        path.join(base, d, 'chrome-linux', 'chrome'),
+        path.join(base, d, 'chrome-linux64', 'chrome'),
+        path.join(base, d, 'chrome-headless-shell-linux64', 'chrome-headless-shell'),
+        path.join(base, d, 'chrome-headless-shell-win64', 'chrome-headless-shell.exe')
+      ];
+      for (const candidate of candidates) {
+        if (fs.existsSync(candidate)) return candidate;
+      }
     }
   }
-  const edge = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-  if (fs.existsSync(edge)) return edge;
-  throw new Error('No headless Chromium binary found in LOCALAPPDATA\\ms-playwright.');
+
+  const systemCandidates = [
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
+  ];
+  for (const c of systemCandidates) {
+    if (fs.existsSync(c)) return c;
+  }
+  throw new Error('No headless Chromium binary found across CHROME_PATH, ms-playwright, or standard OS paths.');
+}
+
+export function classifyAiModeBadge(badgeText = '') {
+  const txt = String(badgeText || '').trim();
+  if (/LIVE\s+(LOCAL|OLLAMA)/i.test(txt)) return 'live_local';
+  if (/LIVE\s+(OPENROUTER|GEMINI|GROQ|MISTRAL|ANTHROPIC|CUSTOM|CLOUD)/i.test(txt)) return 'live_cloud';
+  if (/100%\s*OFFLINE|OFFLINE/i.test(txt)) return 'offline';
+  return 'unknown';
 }
 
 async function waitForHttp(url, timeoutMs = 10000) {
@@ -110,11 +154,16 @@ async function main() {
   let cdp = null;
 
   try {
-    await waitForHttp(`http://127.0.0.1:${TEST_PORT}/api/cognitive-status`, 8000);
+    const statusResp = await waitForHttp(`http://127.0.0.1:${TEST_PORT}/api/cognitive-status`, 8000);
+    const serverStatus = await statusResp.json();
+    const expectedAiMode = process.env.VERIFY_AI_MODE
+      || (serverStatus.mode === 'LIVE_LOCAL' ? 'live_local' : serverStatus.onlineConfigured ? 'live_cloud' : 'offline');
+
     const chromeExe = findChromiumBinary();
     chromeProc = spawn(chromeExe, [
       '--headless=new',
       '--disable-gpu',
+      '--no-sandbox',
       '--no-first-run',
       '--no-default-browser-check',
       `--remote-debugging-port=${CDP_PORT}`,
@@ -141,6 +190,11 @@ async function main() {
     await cdp.send('Page.navigate', { url: `http://127.0.0.1:${TEST_PORT}/game.html` });
     await new Promise(r => setTimeout(r, 1400));
 
+    const tokenMeta = await cdp.eval(`document.querySelector('meta[name="bw-token"]')?.getAttribute('content') || ''`);
+    if (!tokenMeta || tokenMeta.length < 16) {
+      throw new Error('Server did not inject per-launch meta[name="bw-token"] into game.html.');
+    }
+
     const titleBtnExists = await cdp.eval(`Boolean(document.getElementById('startCampaignBtn'))`);
     if (!titleBtnExists) throw new Error('#startCampaignBtn not found on game.html');
 
@@ -166,14 +220,11 @@ async function main() {
     if (!desktopCheck.clock.includes('Campaign Day 1')) throw new Error(`Unexpected clock: ${desktopCheck.clock}`);
     if (desktopCheck.nodes !== 120) throw new Error(`Expected 120 map nodes, got ${desktopCheck.nodes}`);
 
-    await cdp.eval(`(() => {
-      document.getElementById('btnFitWorld')?.click();
-    })()`);
+    await cdp.eval(`document.getElementById('btnFitWorld')?.click()`);
     await new Promise(r => setTimeout(r, 900));
     const worldShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-world.png'), Buffer.from(worldShot.data, 'base64'));
 
-    // Capture L3 zoomed Blackthorne Keep / Night's Crown + 1-click Parchment Atlas lens
     await cdp.eval(`(() => {
       const app = window.__BLACK_WARRANT_APP__;
       app.mapRenderer.centerOn(5800, 3250, 1.25, false);
@@ -193,9 +244,7 @@ async function main() {
     fs.writeFileSync(path.join(OUT_DIR, 'verify-world-parchment.png'), Buffer.from(parchShot.data, 'base64'));
     await cdp.eval(`window.__BLACK_WARRANT_APP__.setLens('political')`);
 
-    await cdp.eval(`(() => {
-      document.querySelector('[data-drawer="diplomacy"]')?.click();
-    })()`);
+    await cdp.eval(`document.querySelector('[data-drawer="diplomacy"]')?.click()`);
     await new Promise(r => setTimeout(r, 400));
     const diplomacyPortraitCheck = await cdp.eval(`(async () => {
       const imgs = Array.from(document.querySelectorAll('#drawerBody img[data-portrait-tier="1"]'));
@@ -224,16 +273,14 @@ async function main() {
     const diploShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-portraits.png'), Buffer.from(diploShot.data, 'base64'));
 
-    await cdp.eval(`(() => {
-      document.querySelector('[data-drawer="chronicle"]')?.click();
-    })()`);
+    await cdp.eval(`document.querySelector('[data-drawer="chronicle"]')?.click()`);
     await new Promise(r => setTimeout(r, 350));
     const exportBtnOk = await cdp.eval(`Boolean(document.querySelector('[data-action="export-illuminated-chronicle"]'))`);
     if (!exportBtnOk) throw new Error('Chronicle export button missing from Chronicle drawer.');
     await cdp.eval(`document.getElementById('closeDrawerBtn')?.click()`);
     await new Promise(r => setTimeout(r, 200));
 
-    // Verify AI Engine Settings Modal opens cleanly with OpenRouter Free + Locally Uncensored (8129) + Ollama (11434) presets
+    // Verify AI Engine Settings Modal opens cleanly with OpenRouter + Locally Uncensored + Ollama presets
     await cdp.eval(`document.getElementById('btnAISettings')?.click()`);
     await new Promise(r => setTimeout(r, 250));
     const settingsOk = await cdp.eval(`(() => {
@@ -243,12 +290,19 @@ async function main() {
     if (!settingsOk) throw new Error('AI Settings Modal missing expected OpenRouter / Locally Uncensored / Ollama presets.');
     await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
 
-    // Open Prince Edric Aldricson parley, submit *Do* action + free-form RP message, verify LIVE OPENROUTER / live badge & quick model select
+    // Open Prince Edric Aldricson parley, explicitly assert AI mode, and submit *Do* action
     const hasAutoVoiceBtn = await cdp.eval(`Boolean(document.getElementById('btnAutoVoice'))`);
     if (!hasAutoVoiceBtn) throw new Error('Top HUD Auto-Voice toggle button missing.');
     await cdp.eval(`window.__BLACK_WARRANT_APP__.openParleyStage('edric_aldricson')`);
-    await new Promise(r => setTimeout(r, 350));
+    await new Promise(r => setTimeout(r, 400));
     const badgeBefore = await cdp.eval(`document.querySelector('[data-testid="ai-mode-badge"]')?.textContent || ''`);
+    const resolvedAiMode = classifyAiModeBadge(badgeBefore);
+    if (resolvedAiMode === 'unknown') {
+      throw new Error(`Unrecognized Parley AI mode badge: "${badgeBefore}"`);
+    }
+    if (expectedAiMode && resolvedAiMode !== expectedAiMode) {
+      throw new Error(`AI mode mismatch: expected ${expectedAiMode}, got ${resolvedAiMode} (badge="${badgeBefore}")`);
+    }
     const hasQuickModelSelect = await cdp.eval(`Boolean(document.getElementById('parleyQuickModelSelect'))`);
     if (!hasQuickModelSelect) throw new Error('Parley quick model switcher missing.');
     await cdp.eval(`(() => {
@@ -300,7 +354,7 @@ async function main() {
     await cdp.eval(`document.querySelector('[data-action="resolve-dilemma"]')?.click()`);
     await new Promise(r => setTimeout(r, 200));
 
-    // Save IndexedDB quickSave and reload page
+    // Save IndexedDB quickSave and verify mobile layout
     await cdp.eval(`window.__BLACK_WARRANT_APP__.quickSave()`);
     await new Promise(r => setTimeout(r, 350));
 
@@ -341,9 +395,9 @@ async function main() {
       throw new Error(`HTTP >=400 errors: ${badHttp.join(', ')}`);
     }
 
-    console.log(`✓ Playwright Chromium Desktop (1920x1080) passed · nodes=${desktopCheck.nodes} · edges=${desktopCheck.edges} · parleyBadge=${badgeBefore}`);
+    console.log(`✓ Playwright Chromium Desktop (1920x1080) passed · nodes=${desktopCheck.nodes} · edges=${desktopCheck.edges} · aiMode=${resolvedAiMode} (${badgeBefore})`);
     console.log(`✓ Playwright Chromium Mobile (411x823) passed · scrollWidth=${mobileCheck.scrollWidth}/${mobileCheck.innerWidth}`);
-    console.log(`✓ Screenshots saved: verify-desktop.png, verify-battle.png, verify-mobile.png`);
+    console.log(`✓ Screenshots saved in ${OUT_DIR}: verify-world.png, verify-desktop.png, verify-battle.png, verify-mobile.png`);
     console.log('✓ Zero console errors, zero uncaught exceptions, zero HTTP >=400 responses.');
   } finally {
     if (cdp) cdp.close();
@@ -353,7 +407,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error('PLAYWRIGHT_VERIFY_FAILED:', err);
-  process.exit(1);
-});
+if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('verify-playwright.mjs')) {
+  main().catch((err) => {
+    console.error('PLAYWRIGHT_VERIFY_FAILED:', err);
+    process.exit(1);
+  });
+}

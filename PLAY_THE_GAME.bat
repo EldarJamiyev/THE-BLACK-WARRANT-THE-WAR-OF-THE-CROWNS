@@ -17,15 +17,15 @@ if not exist ".env" if exist ".env.example" (
 
 if defined NODE_EXE goto :start_node
 
-echo [!] Node.js 18+ was not found on PATH. Checking Python fallback server...
+echo [!] Node.js 20+ was not found on PATH. Checking Python fallback server...
 where py >nul 2>nul
 if %errorlevel%==0 goto :start_py
 where python >nul 2>nul
 if %errorlevel%==0 goto :start_python
 
 echo.
-echo [ERROR] Node.js 18+ or Python 3 is required to serve the game ES6 modules cleanly.
-echo Please download Node.js LTS from https://nodejs.org/ and run PLAY_THE_GAME.bat again.
+echo [ERROR] Node.js 20+ or Python 3 is required to serve the game ES6 modules cleanly.
+echo Please download Node.js 20+ LTS from https://nodejs.org/ and run PLAY_THE_GAME.bat again.
 echo.
 pause
 exit /b 1

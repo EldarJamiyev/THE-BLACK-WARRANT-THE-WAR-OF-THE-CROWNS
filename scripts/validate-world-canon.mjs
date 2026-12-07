@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { STORY_CARDS, POLITIES } from "../game/canon-data.js";
@@ -64,7 +65,7 @@ for (const p of ["18,240 km²", "31,600 residents", "565.0 km", "121 pillars", "
 }
 
 const combined = html + map + index + readme + atlas;
-for (const stale of ["scenario-HR_uSFV2w1N8-story-cards-15.json", "scenario-HR_uSFV2w1N8-story-cards-64.json", "15 Story Cards", "15 Core Story Cards", "242 Story cards indexed", "Eldar Garamov is seated among the rulers", "The Great Gathering is in Valedorn"]) {
+for (const stale of ["scenario-HR_uSFV2w1N8-story-cards-15.json", "scenario-HR_uSFV2w1N8-story-cards-64.json", "15 Story Cards", "15 Core Story Cards", "15 core cards", "242 Story cards indexed", "Eldar Garamov is seated among the rulers", "The Great Gathering is in Valedorn"]) {
   if (combined.includes(stale)) fail("Stale reference: " + stale);
 }
 
@@ -82,12 +83,56 @@ for (const [name, source] of [["world-map.js", map], ["archive-experience.js", a
   const r = spawnSync(process.execPath, ["--check"], { input: source, encoding: "utf8" });
   if (r.status !== 0) fail(name + " syntax error: " + (r.stderr || r.stdout));
 }
+{
+  const r = spawnSync(process.execPath, ["--check", "server.mjs"], { encoding: "utf8" });
+  if (r.status !== 0) fail("server.mjs syntax error: " + (r.stderr || r.stdout));
+}
 
 const artManifest = JSON.parse(read("assets/art/manifest.json"));
-const artEntries = [...Object.values(artManifest.characters || {}), ...Object.values(artManifest.locations || {}), ...Object.values(artManifest.factions || {})];
-if (artEntries.length !== 52) fail("Expected 52 organized artworks in assets/art/manifest.json; found " + artEntries.length);
+const charEntries = Object.values(artManifest.characters || {});
+const locEntries = Object.values(artManifest.locations || {});
+const facEntries = Object.values(artManifest.factions || {});
+const artEntries = [...charEntries, ...locEntries, ...facEntries];
+if (charEntries.length !== 58 || locEntries.length !== 11 || facEntries.length !== 8 || artEntries.length !== 77) {
+  fail(`Expected 77 organized artworks (58 char + 11 loc + 8 fac) in assets/art/manifest.json; found ${charEntries.length}/${locEntries.length}/${facEntries.length}`);
+}
 for (const a of artEntries) {
   if (!fs.existsSync(a.path)) fail("Missing organized artwork file: " + a.path);
+  if (!a.webp || !fs.existsSync(a.webp)) fail("Missing compressed WebP artwork variant: " + a.webp);
+}
+
+// Check rich character SVG portraits & synchronized Evelia naming
+for (let id = 1; id <= 95; id++) {
+  const svgPath = `assets/character-portraits/${id}.svg`;
+  if (!fs.existsSync(svgPath)) fail("Missing character SVG portrait: " + svgPath);
+  if (fs.statSync(svgPath).size < 4000) fail("Character SVG portrait is an undersized placeholder: " + svgPath);
+}
+if (!fs.existsSync("assets/character-portraits/evelia_rosethorne.svg")) {
+  fail("Missing assets/character-portraits/evelia_rosethorne.svg");
+}
+if (read("assets/character-portraits/28.svg") !== read("assets/character-portraits/evelia_rosethorne.svg")) {
+  fail("28.svg and evelia_rosethorne.svg must stay synchronized");
+}
+
+// Check audio manifest & MP3 container integrity (zero RIFF WAV stubs, zero duplicate tracks)
+const audioManifest = JSON.parse(read("assets/audio/manifest.json"));
+const audioEntries = [
+  ...Object.values(audioManifest.voices || {}),
+  ...Object.values(audioManifest.ambience || {}),
+  ...Object.values(audioManifest.sfx || {})
+];
+if (audioEntries.length !== 20) fail("Expected 20 baked audio files in assets/audio/manifest.json; found " + audioEntries.length);
+const audioHashes = new Set();
+const audioSizes = new Set();
+for (const item of audioEntries) {
+  if (!fs.existsSync(item.path)) fail("Missing audio asset: " + item.path);
+  const buf = fs.readFileSync(item.path);
+  if (buf.subarray(0, 4).toString("ascii") === "RIFF") fail("RIFF WAV stub disguised as MP3: " + item.path);
+  const hash = crypto.createHash("sha256").update(buf).digest("hex");
+  if (audioHashes.has(hash)) fail("Duplicate audio SHA-256 detected: " + item.path);
+  if (audioSizes.has(buf.length)) fail("Duplicate audio file size detected: " + item.path);
+  audioHashes.add(hash);
+  audioSizes.add(buf.length);
 }
 
 const gameHtml = read("game.html");
@@ -102,7 +147,18 @@ for (const gf of fs.readdirSync("game").filter(f => f.endsWith(".js"))) {
 
 const ext548 = JSON.parse(read("adventure-USN2mtkSgpdm-story-cards-548.json"));
 if (!Array.isArray(ext548) || ext548.length !== 548) fail("Expected 548 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
+const typeSet = new Set();
+const lowerTypeSet = new Set();
+for (const card of ext548) {
+  const t = String(card.type || "").trim();
+  if (!t || t.includes("_")) fail(`Unnormalized snake_case or empty type on "${card.title}": "${t}"`);
+  typeSet.add(t);
+  lowerTypeSet.add(t.toLowerCase());
+}
+if (typeSet.size !== lowerTypeSet.size) {
+  fail("Case-colliding Story Card types detected in adventure-USN2mtkSgpdm-story-cards-548.json");
+}
 
-pass("Exactly 10 Core Story Cards (game/canon-data.js) + 548 Extended Story Cards = 558 verified cards.");
+pass("Exactly 10 Core Story Cards (game/canon-data.js) + 548 Extended Story Cards = 558 verified cards (normalized types).");
 pass("Unified 13-Polity registry, website open links, retrieval index, map, Atlas anchors, README, landing page, survey plate and CI are synchronized.");
-pass("Inline JavaScript, map runtime, grouped portrait code, 52 organized JPG artworks, and all pure-2D game modules passed.");
+pass("77 organized JPG artworks + 77 WebP variants, 137 rich SVG portraits, 20 unique MPEG Layer III MP3s, and all pure-2D modules passed.");

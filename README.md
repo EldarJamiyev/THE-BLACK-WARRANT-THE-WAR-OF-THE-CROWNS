@@ -330,21 +330,21 @@ These routes are schematic. Their displayed sequence does not establish a survey
 </tr>
 </table>
 
-## Play the 2D Strategy RPG (Quick Start — 0 Build Steps)
+## Play the 2D Strategy RPG (Quick Start — Node.js 20+, 0 Build Steps)
 
-### Option A: 1-Click Windows Play (`PLAY_THE_GAME.bat`)
+### Option A: 1-Click Play (`PLAY_THE_GAME.bat` on Windows / `./play-the-game.sh` on Linux & macOS)
 1. Download or clone this repository (`git clone https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS.git`).
-2. Double-click **`PLAY_THE_GAME.bat`** (auto-creates `.env` if absent, launches `node server.mjs`, and opens `http://localhost:3000/game.html`).
+2. Requires **Node.js 20+** (or Python 3 static fallback). On Windows double-click **`PLAY_THE_GAME.bat`**; on Linux/macOS run **`./play-the-game.sh`** (auto-creates `.env` if absent, binds `server.mjs` strictly to `127.0.0.1:3000`, and opens `http://127.0.0.1:3000/game.html`). Set `ALLOW_LAN=1` only if intentionally hosting over a local network, and `ALLOW_LOCAL_LLM=1` when using localhost Ollama / Local LLM endpoints.
 3. Click **AI** in the top bar (or **AI Settings** inside Parley) to choose your AI mode with zero `.env` editing:
    - **Recommended Auto (`$0` Free Cloud + Automatic Local Failover)**: Runs fast OpenRouter `:free` models (`nvidia/nemotron-3-ultra-550b-a55b:free`, `nvidia/nemotron-3.5-super-vl:free`, `google/gemma-4-31b-it:free`, `recursive/flint-v1.1:free`, `openrouter/free`), overflowing automatically if cloud quotas cap.
-   - **Ollama Unlimited Local (`http://localhost:11434/v1`)**: Run `ollama pull dolphin-mistral:7b` once for **100% unlimited, zero-filter, offline roleplay**.
-   - **Locally Uncensored (`http://localhost:8129/v1`)**: 1-click preset (auto-waits up to 3 min & disables slow thinking tokens for `Qwen 3.5 9B Abliterated` — toggle Local API ON in app Settings).
-   - **OR Roleplay / Custom Slug**: Paste any OpenRouter uncensored slug (`cognitivecomputations/dolphin-mistral-24b-venice-edition`, `thedrummer/cydonia-24b-v4.1`) or custom endpoint (`https://api.featherless.ai/v1`).
+   - **Ollama Unlimited Local (`http://localhost:11434/v1`)**: Run `ollama pull dolphin-mistral:7b` once and launch with `ALLOW_LOCAL_LLM=1` for **100% unlimited, zero-filter, offline roleplay**.
+   - **Locally Uncensored (`http://localhost:8129/v1`)**: 1-click preset (requires `ALLOW_LOCAL_LLM=1`; auto-waits up to 3 min & disables slow thinking tokens for `Qwen 3.5 9B Abliterated`).
+   - **OR Roleplay / Custom Slug**: Paste any OpenRouter uncensored slug (`cognitivecomputations/dolphin-mistral-24b-venice-edition`, `thedrummer/cydonia-24b-v4.1`) or allowlisted HTTPS endpoint (`https://api.featherless.ai/v1`).
    - **100% Offline Built-In Engine**: Works on GitHub Pages or air-gapped PCs with zero external servers or keys.
 
-### Option B: Manual Terminal Start
+### Option B: Manual Terminal Start (Node.js 20+)
 ```bash
-npm start   # opens on http://localhost:3000/game.html
+npm start   # opens on http://127.0.0.1:3000/game.html
 ```
 
 ## Run the archive

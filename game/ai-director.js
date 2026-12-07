@@ -162,6 +162,10 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
   const notifications = [];
 
   for (const p of parties) {
+    if ((p.delayedHours || 0) > 0) {
+      p.delayedHours--;
+      continue;
+    }
     if (!p.route || p.route.length < 2 || p.routeIndex >= p.route.length - 1) {
       // Handle arrival payload (couriers!) or pick next loop waypoint
       if (p.payload && !p.payloadDelivered) {

@@ -1,218 +1,403 @@
 {
-  "version": "2.0.0",
-  "description": "Organized artwork manifest for The Black Warrant: The War of the Crowns (52 curated illustrations: 18 core + 34 extended GitHub portraits & landmarks)",
+  "version": "3.0.0",
+  "description": "Organized artwork manifest for The Black Warrant: The War of the Crowns (77 curated JPGs: 58 characters, 11 locations, 8 factions + 58 character portrait WebP thumbs + 19 scene WebP variants)",
+  "totals": {
+    "jpg": 77,
+    "characters": 58,
+    "locations": 11,
+    "factions": 8,
+    "characterThumbsWebp": 58,
+    "sceneWebp": 19
+  },
   "characters": {
-    "eldar-garamov": {
-      "title": "Eldar Garamov — The Black Warrant",
-      "path": "assets/art/characters/eldar-garamov.jpg"
+    "aldwin-crowe": {
+      "title": "Chronicler Aldwin Crowe — Master of the Annals",
+      "path": "assets/art/characters/aldwin-crowe.jpg",
+      "webp": "assets/art/thumbs/aldwin-crowe.webp"
     },
     "aliya-jamiyeva": {
       "title": "Aliya Jamiyeva — The Grand Duchess",
-      "path": "assets/art/characters/aliya-jamiyeva.jpg"
+      "path": "assets/art/characters/aliya-jamiyeva.jpg",
+      "webp": "assets/art/thumbs/aliya-jamiyeva.webp"
+    },
+    "arslan-temur": {
+      "title": "Khagan Arslan Temur — The Sky-Wolf",
+      "path": "assets/art/characters/arslan-temur.jpg",
+      "webp": "assets/art/thumbs/arslan-temur.webp"
+    },
+    "baroness-mirelle-ashcombe": {
+      "title": "Baroness Mirelle Ashcombe — Lady of Blackfen",
+      "path": "assets/art/characters/baroness-mirelle-ashcombe.jpg",
+      "webp": "assets/art/thumbs/baroness-mirelle-ashcombe.webp"
+    },
+    "caelia-varden": {
+      "title": "Warden-General Caelia Varden — The Thorn-Blade",
+      "path": "assets/art/characters/caelia-varden.jpg",
+      "webp": "assets/art/thumbs/caelia-varden.webp"
+    },
+    "cassian-garamov": {
+      "title": "Lord Cassian Garamov — Master of the Upper Keep",
+      "path": "assets/art/characters/cassian-garamov.jpg",
+      "webp": "assets/art/thumbs/cassian-garamov.webp"
     },
     "cedric-ravenshield": {
-      "title": "Cedric Ravenshield — The Second of the Black Banner",
-      "path": "assets/art/characters/cedric-ravenshield.jpg"
+      "title": "Cedric Ravenshield — Second of the Black Banner",
+      "path": "assets/art/characters/cedric-ravenshield.jpg",
+      "webp": "assets/art/thumbs/cedric-ravenshield.webp"
+    },
+    "countess-elsbeth-of-goldmere": {
+      "title": "Countess Elsbeth of Goldmere — Keeper of the Harvest",
+      "path": "assets/art/characters/countess-elsbeth-of-goldmere.jpg",
+      "webp": "assets/art/thumbs/countess-elsbeth-of-goldmere.webp"
+    },
+    "dain-orrow": {
+      "title": "Captain-General Dain Orrow — The Gilded Pike",
+      "path": "assets/art/characters/dain-orrow.jpg",
+      "webp": "assets/art/thumbs/dain-orrow.webp"
+    },
+    "darius-varkhan": {
+      "title": "Emperor Darius Varkhan — The Iron Sun",
+      "path": "assets/art/characters/darius-varkhan.jpg",
+      "webp": "assets/art/thumbs/darius-varkhan.webp"
+    },
+    "duke-roderic-vael": {
+      "title": "Duke Roderic Vael — The Iron Duke",
+      "path": "assets/art/characters/duke-roderic-vael.jpg",
+      "webp": "assets/art/thumbs/duke-roderic-vael.webp"
+    },
+    "eira-hald": {
+      "title": "Eira Hald — Navigator Beyond the Chart",
+      "path": "assets/art/characters/eira-hald.jpg",
+      "webp": "assets/art/thumbs/eira-hald.webp"
     },
     "eldar-and-aliya": {
       "title": "Eldar & Aliya — The Sovereign House",
-      "path": "assets/art/characters/eldar-and-aliya.jpg"
+      "path": "assets/art/characters/eldar-and-aliya.jpg",
+      "webp": "assets/art/thumbs/eldar-and-aliya.webp"
+    },
+    "eldar-garamov": {
+      "title": "Eldar Garamov — The Black Warrant",
+      "path": "assets/art/characters/eldar-garamov.jpg",
+      "webp": "assets/art/thumbs/eldar-garamov.webp"
+    },
+    "empress-seraphine-varkhan": {
+      "title": "Empress Seraphine Varkhan — Ashen Court",
+      "path": "assets/art/characters/empress-seraphine-varkhan.jpg",
+      "webp": "assets/art/thumbs/empress-seraphine-varkhan.webp"
+    },
+    "garran-holt": {
+      "title": "Marshal Garran Holt — Warden of Frostgate",
+      "path": "assets/art/characters/garran-holt.jpg",
+      "webp": "assets/art/thumbs/garran-holt.webp"
+    },
+    "garran-veld": {
+      "title": "Lord-Marshal Garran Veld — The Lion’s Shield",
+      "path": "assets/art/characters/garran-veld.jpg",
+      "webp": "assets/art/thumbs/garran-veld.webp"
+    },
+    "garrick-vane": {
+      "title": "Grand Marshal Garrick Vane — Elector of the Marches",
+      "path": "assets/art/characters/garrick-vane.jpg",
+      "webp": "assets/art/thumbs/garrick-vane.webp"
+    },
+    "grand-duke-othmar-of-veyrmark": {
+      "title": "Grand Duke Othmar — Guardian of Veyrmark",
+      "path": "assets/art/characters/grand-duke-othmar-of-veyrmark.jpg",
+      "webp": "assets/art/thumbs/grand-duke-othmar-of-veyrmark.webp"
+    },
+    "haakon-greywake": {
+      "title": "Jarl Haakon Greywake — The Salt-Cleaver",
+      "path": "assets/art/characters/haakon-greywake.jpg",
+      "webp": "assets/art/thumbs/haakon-greywake.webp"
+    },
+    "hadran-keld": {
+      "title": "High Justiciar Hadran Keld — Elector of the Compact",
+      "path": "assets/art/characters/hadran-keld.jpg",
+      "webp": "assets/art/thumbs/hadran-keld.webp"
+    },
+    "hadrik-stonehand": {
+      "title": "Master Hadrik Stonehand — Chief Engineer",
+      "path": "assets/art/characters/hadrik-stonehand.jpg",
+      "webp": "assets/art/thumbs/hadrik-stonehand.webp"
+    },
+    "harlan-wycliffe": {
+      "title": "Chancellor Harlan Wycliffe — High Jurist",
+      "path": "assets/art/characters/harlan-wycliffe.jpg",
+      "webp": "assets/art/thumbs/harlan-wycliffe.webp"
+    },
+    "his-holiness-aurelian-ix": {
+      "title": "Pontiff-King Aurelian IX — Church of First Light",
+      "path": "assets/art/characters/his-holiness-aurelian-ix.jpg",
+      "webp": "assets/art/thumbs/his-holiness-aurelian-ix.webp"
+    },
+    "kael-draven": {
+      "title": "Captain Kael Draven — Commander of the Vanguard",
+      "path": "assets/art/characters/kael-draven.jpg",
+      "webp": "assets/art/thumbs/kael-draven.webp"
+    },
+    "khasar-tegin": {
+      "title": "Noyan Khasar Tegin — The Gale-Bow",
+      "path": "assets/art/characters/khasar-tegin.jpg",
+      "webp": "assets/art/thumbs/khasar-tegin.webp"
+    },
+    "king-aldric-iii": {
+      "title": "King Aldric III — The Late Lion King",
+      "path": "assets/art/characters/king-aldric-iii.jpg",
+      "webp": "assets/art/thumbs/king-aldric-iii.webp"
     },
     "king-rovan-iii": {
       "title": "King Rovan III — The Direwolf King",
-      "path": "assets/art/characters/king-rovan-iii.jpg"
+      "path": "assets/art/characters/king-rovan-iii.jpg",
+      "webp": "assets/art/thumbs/king-rovan-iii.webp"
+    },
+    "lady-maerwynn-solmere": {
+      "title": "Lady Maerwynn Solmere — The Forgotten Bloodline",
+      "path": "assets/art/characters/lady-maerwynn-solmere.jpg",
+      "webp": "assets/art/thumbs/lady-maerwynn-solmere.webp"
+    },
+    "lord-oswin-ironholt": {
+      "title": "Lord Oswin Ironholt — Lord of Ironvale",
+      "path": "assets/art/characters/lord-oswin-ironholt.jpg",
+      "webp": "assets/art/thumbs/lord-oswin-ironholt.webp"
+    },
+    "lord-paramount-cedric-ashbourne": {
+      "title": "Lord Paramount Cedric Ashbourne — Western Houses",
+      "path": "assets/art/characters/lord-paramount-cedric-ashbourne.jpg",
+      "webp": "assets/art/thumbs/lord-paramount-cedric-ashbourne.webp"
+    },
+    "lucien-veyne": {
+      "title": "Master Lucien Veyne — Whisper-Master of the Keep",
+      "path": "assets/art/characters/lucien-veyne.jpg",
+      "webp": "assets/art/thumbs/lucien-veyne.webp"
+    },
+    "maelin-thornhart": {
+      "title": "Queen Maelin Thornhart — The Silver Stag",
+      "path": "assets/art/characters/maelin-thornhart.jpg",
+      "webp": "assets/art/thumbs/maelin-thornhart.webp"
+    },
+    "mahir-qadren": {
+      "title": "Prince-Marshal Mahir Qadren — The Sun-Lance",
+      "path": "assets/art/characters/mahir-qadren.jpg",
+      "webp": "assets/art/thumbs/mahir-qadren.webp"
+    },
+    "marshal-severan-korr": {
+      "title": "Marshal Severan Korr — Imperial Marshal",
+      "path": "assets/art/characters/marshal-severan-korr.jpg",
+      "webp": "assets/art/thumbs/marshal-severan-korr.webp"
+    },
+    "mistress-elowen": {
+      "title": "Mistress Elowen — Chief Chirurgeon & Herbalist",
+      "path": "assets/art/characters/mistress-elowen.jpg",
+      "webp": "assets/art/thumbs/mistress-elowen.webp"
+    },
+    "odran-voss": {
+      "title": "Quartermaster Odran Voss — Master of Stores",
+      "path": "assets/art/characters/odran-voss.jpg",
+      "webp": "assets/art/thumbs/odran-voss.webp"
+    },
+    "prince-edric-aldricson": {
+      "title": "Prince Edric Aldricson — The Blood Heir",
+      "path": "assets/art/characters/prince-edric-aldricson.jpg",
+      "webp": "assets/art/thumbs/prince-edric-aldricson.webp"
+    },
+    "prince-nadir-varkhan": {
+      "title": "Prince Nadir Varkhan — The Heir Who Counts the Cost",
+      "path": "assets/art/characters/prince-nadir-varkhan.jpg",
+      "webp": "assets/art/thumbs/prince-nadir-varkhan.webp"
+    },
+    "prince-orren-thornhart": {
+      "title": "Prince Orren Thornhart — The Funeral Singer",
+      "path": "assets/art/characters/prince-orren-thornhart.jpg",
+      "webp": "assets/art/thumbs/prince-orren-thornhart.webp"
+    },
+    "prince-tomas-veyr": {
+      "title": "Prince Tomas Veyr — The People's Prince",
+      "path": "assets/art/characters/prince-tomas-veyr.jpg",
+      "webp": "assets/art/thumbs/prince-tomas-veyr.webp"
+    },
+    "princess-amara-garam": {
+      "title": "Princess Amara Garam — The Winter Reformer",
+      "path": "assets/art/characters/princess-amara-garam.jpg",
+      "webp": "assets/art/thumbs/princess-amara-garam.webp"
+    },
+    "queen-dowager-elenora-of-valedorn": {
+      "title": "Queen Dowager Elenora of Valedorn",
+      "path": "assets/art/characters/queen-dowager-elenora-of-valedorn.jpg",
+      "webp": "assets/art/thumbs/queen-dowager-elenora-of-valedorn.webp"
     },
     "queen-isolde-valemont": {
       "title": "Queen Isolde Valemont — The Contested Lion Queen",
-      "path": "assets/art/characters/queen-isolde-valemont.jpg"
+      "path": "assets/art/characters/queen-isolde-valemont.jpg",
+      "webp": "assets/art/thumbs/queen-isolde-valemont.webp"
     },
-    "serella-and-cassian": {
-      "title": "Serella Garamov & Cassian Garamov — Blood, Legacy and Intrigue",
-      "path": "assets/art/characters/serella-and-cassian.jpg"
+    "queen-marielle-valemont": {
+      "title": "Queen Marielle Valemont — The First Queen",
+      "path": "assets/art/characters/queen-marielle-valemont.jpg",
+      "webp": "assets/art/thumbs/queen-marielle-valemont.webp"
     },
-    "darius-varkhan": {
-      "title": "Emperor Darius Varkhan — The Phoenix and Quill (Ashen Empire)",
-      "path": "assets/art/characters/darius-varkhan.jpg"
-    },
-    "arslan-temur": {
-      "title": "Great Khan Arslan Temur — The Sun and Spear (Eastern Steppe Empire)",
-      "path": "assets/art/characters/arslan-temur.jpg"
-    },
-    "yseld-avarenne": {
-      "title": "Empress Yseld Avarenne — The Falcon of the Highlands (Avarran High Empire)",
-      "path": "assets/art/characters/yseld-avarenne.jpg"
-    },
-    "talia-ordel": {
-      "title": "Empress Talia Ordel — The Lady of the Great River (Ordel River Empire)",
-      "path": "assets/art/characters/talia-ordel.jpg"
-    },
-    "ysra-hald": {
-      "title": "Sea-Empress Ysra Hald — The Kraken of the Northern Sea (Skeld Maritime Empire)",
-      "path": "assets/art/characters/ysra-hald.jpg"
-    },
-    "maelin-thornhart": {
-      "title": "Empress Maelin Thornhart — The Stag of the Ancient Forests (Thornwald Empire)",
-      "path": "assets/art/characters/maelin-thornhart.jpg"
-    },
-    "torvan-keld": {
-      "title": "Torvan Keld — The Wolf at the Gate (Garam Empire Champion)",
-      "path": "assets/art/characters/torvan-keld.jpg"
-    },
-    "mahir-qadren": {
-      "title": "Mahir Qadren — The Sword That Read (Ashen Empire Champion)",
-      "path": "assets/art/characters/mahir-qadren.jpg"
-    },
-    "khasar-tegin": {
-      "title": "Khasar Tegin — The Spear of the Open Sky (Eastern Steppe Champion)",
-      "path": "assets/art/characters/khasar-tegin.jpg"
-    },
-    "caelia-varden": {
-      "title": "Dame Caelia Varden — The Falcon's Last Wall (Avarran High Empire Champion)",
-      "path": "assets/art/characters/caelia-varden.jpg"
-    },
-    "dain-orrow": {
-      "title": "Dain Orrow — The Bridge That Held (Ordel River Empire Champion)",
-      "path": "assets/art/characters/dain-orrow.jpg"
-    },
-    "haakon-greywake": {
-      "title": "Haakon Greywake — The Storm's Debt (Skeld Maritime Empire Champion)",
-      "path": "assets/art/characters/haakon-greywake.jpg"
-    },
-    "garran-veld": {
-      "title": "Garran Veld — The Thunder Stag (Thornwald Empire Champion)",
-      "path": "assets/art/characters/garran-veld.jpg"
-    },
-    "serella-garamov": {
-      "title": "Lady Serella Garamov — The Elder Sister (House Garamov)",
-      "path": "assets/art/characters/serella-garamov.jpg"
-    },
-    "cassian-garamov": {
-      "title": "Lord Cassian Garamov — The Shadow Within the House",
-      "path": "assets/art/characters/cassian-garamov.jpg"
-    },
-    "garran-holt": {
-      "title": "Master Garran Holt — The Castellan of Blackthorne Keep",
-      "path": "assets/art/characters/garran-holt.jpg"
-    },
-    "hadrik-stonehand": {
-      "title": "Master Hadrik Stonehand — The Master Armorer",
-      "path": "assets/art/characters/hadrik-stonehand.jpg"
-    },
-    "harlan-wycliffe": {
-      "title": "Harlan Wycliffe — The Lord Quartermaster",
-      "path": "assets/art/characters/harlan-wycliffe.jpg"
-    },
-    "ysabet-marlowe": {
-      "title": "Mistress Ysabet Marlowe — The Lord Treasurer",
-      "path": "assets/art/characters/ysabet-marlowe.jpg"
-    },
-    "mistress-elowen": {
-      "title": "Mistress Elowen — The Keeper of Life",
-      "path": "assets/art/characters/mistress-elowen.jpg"
-    },
-    "lucien-veyne": {
-      "title": "Lord Lucien Veyne — Strategic and Political Counsel",
-      "path": "assets/art/characters/lucien-veyne.jpg"
-    },
-    "odran-voss": {
-      "title": "Master Odran Voss — Intelligence and Informant Network",
-      "path": "assets/art/characters/odran-voss.jpg"
-    },
-    "kael-draven": {
-      "title": "Ser Kael Draven — The Edge of the Black Banner",
-      "path": "assets/art/characters/kael-draven.jpg"
-    },
-    "aldwin-crowe": {
-      "title": "Ser Aldwin Crowe — Black Banner Field Deployments & Drill",
-      "path": "assets/art/characters/aldwin-crowe.jpg"
+    "saran-temur": {
+      "title": "Saran Temur — Keeper of the Clans",
+      "path": "assets/art/characters/saran-temur.jpg",
+      "webp": "assets/art/thumbs/saran-temur.webp"
     },
     "seraphine-ashford": {
-      "title": "Dame Seraphine Ashford — The Lady of the Elite Knights",
-      "path": "assets/art/characters/seraphine-ashford.jpg"
+      "title": "Lady Seraphine Ashford — Envoy of the River Marches",
+      "path": "assets/art/characters/seraphine-ashford.jpg",
+      "webp": "assets/art/thumbs/seraphine-ashford.webp"
     },
-    "hadran-keld": {
-      "title": "Hadran Keld — Grand Constable of Garam",
-      "path": "assets/art/characters/hadran-keld.jpg"
+    "serella-and-cassian": {
+      "title": "Serella & Cassian Garamov — Blood, Legacy & Intrigue",
+      "path": "assets/art/characters/serella-and-cassian.jpg",
+      "webp": "assets/art/thumbs/serella-and-cassian.webp"
     },
-    "garrick-vane": {
-      "title": "Ser Garrick Vane — The Unbent Lion (Champion of Valedorn)",
-      "path": "assets/art/characters/garrick-vane.jpg"
+    "serella-garamov": {
+      "title": "Lady Serella Garamov — The Velvet Signet",
+      "path": "assets/art/characters/serella-garamov.jpg",
+      "webp": "assets/art/thumbs/serella-garamov.webp"
+    },
+    "talia-ordel": {
+      "title": "Archon-Queen Talia Ordel — The Emerald Ledger",
+      "path": "assets/art/characters/talia-ordel.jpg",
+      "webp": "assets/art/thumbs/talia-ordel.webp"
+    },
+    "the-pale-marshal": {
+      "title": "The Pale Marshal — Commander of the Ashen Host",
+      "path": "assets/art/characters/the-pale-marshal.jpg",
+      "webp": "assets/art/thumbs/the-pale-marshal.webp"
+    },
+    "torvan-keld": {
+      "title": "High King Torvan Keld — The Obsidian Anvil",
+      "path": "assets/art/characters/torvan-keld.jpg",
+      "webp": "assets/art/thumbs/torvan-keld.webp"
+    },
+    "vaelora-varkhan": {
+      "title": "Empress Dowager Vaelora Varkhan",
+      "path": "assets/art/characters/vaelora-varkhan.jpg",
+      "webp": "assets/art/thumbs/vaelora-varkhan.webp"
+    },
+    "veyra-sorn": {
+      "title": "Veyra Sorn — The Ashen Voice",
+      "path": "assets/art/characters/veyra-sorn.jpg",
+      "webp": "assets/art/thumbs/veyra-sorn.webp"
+    },
+    "vhalzareth": {
+      "title": "Vhalzareth — Castellan of Hollow Crown Citadel",
+      "path": "assets/art/characters/vhalzareth.jpg",
+      "webp": "assets/art/thumbs/vhalzareth.webp"
+    },
+    "ysabet-marlowe": {
+      "title": "Lady Ysabet Marlowe — Keeper of the Seal Roll",
+      "path": "assets/art/characters/ysabet-marlowe.jpg",
+      "webp": "assets/art/thumbs/ysabet-marlowe.webp"
+    },
+    "yseld-avarenne": {
+      "title": "High Queen Yseld Avarenne — The White Alder",
+      "path": "assets/art/characters/yseld-avarenne.jpg",
+      "webp": "assets/art/thumbs/yseld-avarenne.webp"
+    },
+    "ysra-hald": {
+      "title": "Sea-King Ysra Hald — The Iron Kraken",
+      "path": "assets/art/characters/ysra-hald.jpg",
+      "webp": "assets/art/thumbs/ysra-hald.webp"
     }
   },
   "locations": {
-    "blackthorne-keep": {
-      "title": "Blackthorne Keep — The Seat of House Garamov",
-      "path": "assets/art/locations/blackthorne-keep.jpg"
-    },
-    "garamov-domain": {
-      "title": "The Garamov Domain — Night's Crown and the Mountain Sovereignty",
-      "path": "assets/art/locations/garamov-domain.jpg"
-    },
-    "rimegard": {
-      "title": "Rimegard — The Imperial Capital of Garam",
-      "path": "assets/art/locations/rimegard.jpg"
-    },
-    "valedorn": {
-      "title": "Valedorn — The High Throne of All Crowns",
-      "path": "assets/art/locations/valedorn.jpg"
-    },
     "blackfen": {
       "title": "Blackfen — The Fortified Marsh Crossing",
-      "path": "assets/art/locations/blackfen.jpg"
+      "path": "assets/art/locations/blackfen.jpg",
+      "webp": "assets/art/locations/blackfen.webp"
+    },
+    "blackthorne-keep": {
+      "title": "Blackthorne Keep — Seat of House Garamov",
+      "path": "assets/art/locations/blackthorne-keep.jpg",
+      "webp": "assets/art/locations/blackthorne-keep.webp"
+    },
+    "broken-arch-tiravel": {
+      "title": "The Broken Arch of Tiravel",
+      "path": "assets/art/locations/broken-arch-tiravel.jpg",
+      "webp": "assets/art/locations/broken-arch-tiravel.webp"
+    },
+    "garamov-domain": {
+      "title": "The Garamov Domain — Night's Crown & Mountain Sovereignty",
+      "path": "assets/art/locations/garamov-domain.jpg",
+      "webp": "assets/art/locations/garamov-domain.webp"
     },
     "goldmere": {
       "title": "Goldmere — The Granary of Power",
-      "path": "assets/art/locations/goldmere.jpg"
+      "path": "assets/art/locations/goldmere.jpg",
+      "webp": "assets/art/locations/goldmere.webp"
     },
     "hollow-crown-citadel": {
       "title": "Vhalzareth's Hollow Crown Citadel — The Ancient Threat",
-      "path": "assets/art/locations/hollow-crown-citadel.jpg"
+      "path": "assets/art/locations/hollow-crown-citadel.jpg",
+      "webp": "assets/art/locations/hollow-crown-citadel.webp"
     },
-    "the-monolith": {
-      "title": "The Monolith — The Great Northern Rampart (Garam Frontier)",
-      "path": "assets/art/locations/the-monolith.jpg"
-    },
-    "sun-dial-citadel-ordu-tengir": {
-      "title": "The Sun-Dial Citadel of Ordu-Tengir — Eastern Steppe Assembly Seat",
-      "path": "assets/art/locations/sun-dial-citadel-ordu-tengir.jpg"
-    },
-    "broken-arch-tiravel": {
-      "title": "The Broken Arch of Tiravel — Ordel River Empire Bridge-Gate",
-      "path": "assets/art/locations/broken-arch-tiravel.jpg"
+    "rimegard": {
+      "title": "Rimegard & Frostgate Frontier",
+      "path": "assets/art/locations/rimegard.jpg",
+      "webp": "assets/art/locations/rimegard.webp"
     },
     "sea-wall-krakens-reach": {
-      "title": "The Sea-Wall of Kraken's Reach — The Iron Boom (Skeld Maritime Harbour)",
-      "path": "assets/art/locations/sea-wall-krakens-reach.jpg"
+      "title": "The Sea-Wall of Kraken's Reach",
+      "path": "assets/art/locations/sea-wall-krakens-reach.jpg",
+      "webp": "assets/art/locations/sea-wall-krakens-reach.webp"
+    },
+    "sun-dial-citadel-ordu-tengir": {
+      "title": "The Sun-Dial Citadel of Ordu-Tengir",
+      "path": "assets/art/locations/sun-dial-citadel-ordu-tengir.jpg",
+      "webp": "assets/art/locations/sun-dial-citadel-ordu-tengir.webp"
+    },
+    "the-monolith": {
+      "title": "The Monolith of the First Compact",
+      "path": "assets/art/locations/the-monolith.jpg",
+      "webp": "assets/art/locations/the-monolith.webp"
+    },
+    "valedorn": {
+      "title": "Valedorn — The High Throne of All Crowns",
+      "path": "assets/art/locations/valedorn.jpg",
+      "webp": "assets/art/locations/valedorn.webp"
     }
   },
   "factions": {
+    "black-banner-war-council": {
+      "title": "The Black Banner War Council",
+      "path": "assets/art/factions/black-banner-war-council.jpg",
+      "webp": "assets/art/factions/black-banner-war-council.webp"
+    },
     "black-banner": {
-      "title": "The Black Banner — The Brotherhood of the Black Warrant",
-      "path": "assets/art/factions/black-banner.jpg"
+      "title": "The Black Banner — Brotherhood of the Black Warrant",
+      "path": "assets/art/factions/black-banner.jpg",
+      "webp": "assets/art/factions/black-banner.webp"
+    },
+    "household-blackthorne-keep": {
+      "title": "The Sovereign Household of Blackthorne Keep",
+      "path": "assets/art/factions/household-blackthorne-keep.jpg",
+      "webp": "assets/art/factions/household-blackthorne-keep.webp"
     },
     "oath-of-the-crowns": {
       "title": "The Black Warrant — The Oath of the Crowns",
-      "path": "assets/art/factions/oath-of-the-crowns.jpg"
+      "path": "assets/art/factions/oath-of-the-crowns.jpg",
+      "webp": "assets/art/factions/oath-of-the-crowns.webp"
     },
     "other-claimants": {
       "title": "The Other Claimants — Five Claims, One Throne",
-      "path": "assets/art/factions/other-claimants.jpg"
+      "path": "assets/art/factions/other-claimants.jpg",
+      "webp": "assets/art/factions/other-claimants.webp"
     },
     "seven-challengers": {
       "title": "The Seven Challengers — Champions of the Empires",
-      "path": "assets/art/factions/seven-challengers.jpg"
-    },
-    "black-banner-war-council": {
-      "title": "The Black Banner War Council — Eldar's Inner Circle",
-      "path": "assets/art/factions/black-banner-war-council.jpg"
-    },
-    "household-blackthorne-keep": {
-      "title": "The Household of Blackthorne Keep — The Family Behind the Crown",
-      "path": "assets/art/factions/household-blackthorne-keep.jpg"
+      "path": "assets/art/factions/seven-challengers.jpg",
+      "webp": "assets/art/factions/seven-challengers.webp"
     },
     "seven-electors": {
-      "title": "The Seven Electors — The Council That Recognises the Crown",
-      "path": "assets/art/factions/seven-electors.jpg"
+      "title": "The Seven Electors of the High Throne",
+      "path": "assets/art/factions/seven-electors.jpg",
+      "webp": "assets/art/factions/seven-electors.webp"
+    },
+    "the-great-gathering-of-crowns": {
+      "title": "The Great Gathering of Crowns — Valedorn Conclave",
+      "path": "assets/art/factions/the-great-gathering-of-crowns.jpg",
+      "webp": "assets/art/factions/the-great-gathering-of-crowns.webp"
     }
   }
 }

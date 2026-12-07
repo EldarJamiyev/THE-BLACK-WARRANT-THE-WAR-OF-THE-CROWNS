@@ -554,9 +554,12 @@ export async function generateCognitiveResponse(params) {
         timer = setTimeout(() => controller.abort(new Error(`AI request timed out after ${Math.round(reqTimeoutMs / 1000)}s`)), reqTimeoutMs);
         let resp;
         if (isProxyPath) {
+          const bwToken = (typeof document !== 'undefined' && document.querySelector('meta[name="bw-token"]')?.getAttribute('content')) || '';
+          const proxyHeaders = { 'Content-Type': 'application/json' };
+          if (bwToken) proxyHeaders['X-BW-Token'] = bwToken;
           resp = await fetch(url, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: proxyHeaders,
             body: JSON.stringify({ model: status.model, packet, engineConfig: userCfg }),
             signal: controller.signal
           });

@@ -1,15 +1,140 @@
-<svg viewBox="0 0 180 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heraldic portrait of Lady Evelia Rosethorne #41">
-    <rect width="180" height="210" fill="#12161e"/>
-    <circle cx="90" cy="84" r="64" fill="#a8474b" opacity="0.24"/>
-    <rect x="8" y="8" width="164" height="194" fill="none" stroke="#df8c8f" stroke-opacity="0.45" stroke-width="1.2"/>
-    <path d="M26 210 L36 156 Q62 138 90 146 Q118 138 144 156 L154 210 Z" fill="#a8474b" stroke="#df8c8f" stroke-width="1.8"/>
-    <path d="M68 144 L90 172 L112 144 M90 172 V210" fill="none" stroke="#df8c8f" stroke-opacity="0.7" stroke-width="1.6"/>
-    <rect x="76" y="122" width="28" height="28" rx="8" fill="#d5a78a"/>
-    <ellipse cx="90" cy="88" rx="34" ry="42" fill="#d5a78a" stroke="#0d1016" stroke-opacity="0.35" stroke-width="1.4"/>
-    <path d="M54 84 Q52 40 90 38 Q128 40 126 84 Q112 58 90 58 Q68 58 54 84 Z" fill="#877867"/>
-    <circle cx="76" cy="88" r="3.2" fill="#1b1918"/><circle cx="104" cy="88" r="3.2" fill="#1b1918"/>
-    <path d="M88 92 L85 104 L93 105" fill="none" stroke="#8a604c" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M78 114 Q90 118 102 114" fill="none" stroke="#6c3e3a" stroke-width="2" stroke-linecap="round"/>
-    <path d="M58 38 L66 20 L78 32 L90 15 L102 32 L114 20 L122 38 Z" fill="#df8c8f" stroke="#0d1016" stroke-width="1.5"/>
-    <text x="90" y="196" text-anchor="middle" fill="#e6dcc5" font-family="Georgia,serif" font-size="11" letter-spacing="2.2">LE</text>
-  </svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 180 220" width="360" height="440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated portrait of Lady Evelia Rosethorne">
+  <defs>
+    <linearGradient id="pldsl_bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#292234"/>
+      <stop offset="58%" stop-color="#171d29"/>
+      <stop offset="100%" stop-color="#090c11"/>
+    </linearGradient>
+    <radialGradient id="pldsl_halo" cx="50%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#c78ea1" stop-opacity="0.58"/>
+      <stop offset="55%" stop-color="#c78ea1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#171d29" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pldsl_skin" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#fae1d3"/>
+      <stop offset="55%" stop-color="#e5b7a3"/>
+      <stop offset="100%" stop-color="#c88c79"/>
+    </linearGradient>
+    <linearGradient id="pldsl_hair" x1="0.25" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#f7df94"/>
+      <stop offset="50%" stop-color="#dfb452"/>
+      <stop offset="100%" stop-color="#a87d28"/>
+    </linearGradient>
+    <linearGradient id="pldsl_cloth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ede5dc"/>
+      <stop offset="100%" stop-color="#cbbdb4"/>
+    </linearGradient>
+    <linearGradient id="pldsl_trim" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#fff4f6"/>
+      <stop offset="50%" stop-color="#e6a5b6"/>
+      <stop offset="100%" stop-color="#8a6d36"/>
+    </linearGradient>
+    <linearGradient id="pldsl_metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9ca8b8"/>
+      <stop offset="50%" stop-color="#5a6575"/>
+      <stop offset="100%" stop-color="#2c333e"/>
+    </linearGradient>
+    <pattern id="pldsl_hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#e6a5b6" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Illuminated Backdrop & Heraldic Seal -->
+  <rect width="180" height="220" fill="url(#pldsl_bg)"/>
+  <rect width="180" height="220" fill="url(#pldsl_hatch)"/>
+  <circle cx="90" cy="84" r="82" fill="url(#pldsl_halo)"/>
+  <circle cx="90" cy="84" r="61" fill="none" stroke="#e6a5b6" stroke-opacity="0.22" stroke-width="1"/>
+  <circle cx="90" cy="84" r="55" fill="none" stroke="#e6a5b6" stroke-opacity="0.12" stroke-dasharray="3 4" stroke-width="0.9"/>
+  <g opacity="0.18" stroke="#e6a5b6" stroke-width="1.2" fill="none">
+        <circle cx="90" cy="74" r="40"/><circle cx="90" cy="74" r="26"/>
+        <path d="M90 34 C110 46 116 68 90 90 C64 68 70 46 90 34 Z M52 74 C66 56 88 64 90 90 C92 64 114 56 128 74"/>
+      </g>
+
+  <!-- Manuscript Border Filigree -->
+  <rect x="7" y="7" width="166" height="206" rx="4" fill="none" stroke="#e6a5b6" stroke-opacity="0.52" stroke-width="1.3"/>
+  <rect x="12" y="12" width="156" height="196" rx="2" fill="none" stroke="#e6a5b6" stroke-opacity="0.24" stroke-width="0.8"/>
+  <path d="M12 28 L28 12 M168 28 L152 12 M12 192 L28 208 M168 192 L152 208" stroke="#e6a5b6" stroke-opacity="0.5" stroke-width="1.1"/>
+  <circle cx="15" cy="15" r="2" fill="#e6a5b6" opacity="0.65"/>
+  <circle cx="165" cy="15" r="2" fill="#e6a5b6" opacity="0.65"/>
+  <circle cx="15" cy="205" r="2" fill="#e6a5b6" opacity="0.65"/>
+  <circle cx="165" cy="205" r="2" fill="#e6a5b6" opacity="0.65"/>
+
+  <!-- Back Hair Volume -->
+  <path d="M43 86 Q36 122 39 164 Q58 174 72 152 L108 152 Q122 174 141 164 Q144 122 137 86 Q130 34 90 32 Q50 34 43 86 Z" fill="url(#pldsl_hair)"/>
+
+  <!-- Attire, Cloak, Collar & Jewellery -->
+  <g id="evelia-attire">
+        <path d="M22 220 L32 166 Q44 148 70 144 L90 158 L110 144 Q136 148 148 166 L158 220 Z" fill="url(#pldsl_cloth)" stroke="#d99aaa" stroke-width="1.4"/>
+        <path d="M40 168 Q65 186 90 186 Q115 186 140 168" fill="none" stroke="#e9a9b8" stroke-width="2.2"/>
+        <path d="M52 154 L90 182 L128 154" fill="none" stroke="#c8d0dc" stroke-width="1.6"/>
+        <path d="M68 148 Q90 168 112 148" fill="none" stroke="#dbe1ea" stroke-width="1.4"/>
+        <circle cx="90" cy="161" r="4.2" fill="#e5e9f0" stroke="#9aa5b5" stroke-width="1"/>
+        <circle cx="90" cy="161" r="1.8" fill="#5b8ec9"/>
+        <circle cx="52" cy="182" r="4.5" fill="#d9526b" opacity="0.88"/><circle cx="128" cy="182" r="4.5" fill="#d9526b" opacity="0.88"/>
+        <path d="M90 182 V216" stroke="#e6a5b6" stroke-opacity="0.7" stroke-width="1.5"/>
+      </g>
+
+  <!-- Neck & Collarbone Chiaroscuro -->
+  <path d="M78 118 L76 145 Q90 163 90 163 Q90 163 104 145 L102 118 Z" fill="url(#pldsl_skin)"/>
+  <path d="M80 124 Q90 139 100 124 L98 134 Q90 144 82 134 Z" fill="#c88c79" opacity="0.48"/>
+
+  <!-- Ears & Rim Highlights -->
+  <ellipse cx="52" cy="94" rx="5.2" ry="9.5" fill="#e5b7a3" stroke="#c88c79" stroke-width="0.9"/>
+  <ellipse cx="128" cy="94" rx="5.2" ry="9.5" fill="#e5b7a3" stroke="#c88c79" stroke-width="0.9"/>
+  <circle cx="52" cy="105" r="2.1" fill="#fff4f6"/><circle cx="128" cy="105" r="2.1" fill="#fff4f6"/>
+
+  <!-- Head & Jawline Silhouette -->
+  <path d="M53 68 Q50 93 56 112 Q64 134 90 139 Q116 134 124 112 Q130 93 127 68 Q122 39 90 38 Q58 39 53 68 Z" fill="url(#pldsl_skin)" stroke="#c88c79" stroke-opacity="0.55" stroke-width="1.2"/>
+  <path d="M58 96 Q59 116 74 128 Q62 118 56 97 Z" fill="#c88c79" opacity="0.24"/>
+  <path d="M122 96 Q121 116 106 128 Q118 118 124 97 Z" fill="#c88c79" opacity="0.34"/>
+  <ellipse cx="67" cy="103" rx="8.5" ry="4.5" fill="#e88b98" opacity="0.32"/>
+  <ellipse cx="113" cy="103" rx="8.5" ry="4.5" fill="#e88b98" opacity="0.32"/>
+
+  <!-- Sculpted Brows & Expressive Multi-Part Eyes -->
+  <path d="M62 84 Q72 79 82 84" fill="none" stroke="#a87d28" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M98 84 Q108 79 118 84" fill="none" stroke="#a87d28" stroke-width="2.2" stroke-linecap="round"/>
+
+  <g id="eyes">
+    <path d="M63 91 Q73 85.8 82 91 Q73 95.4 63 91 Z" fill="#f7f2ec" stroke="#c88c79" stroke-width="0.9"/>
+    <circle cx="72.5" cy="91" r="3.4" fill="#3d7bb8"/>
+    <circle cx="72.5" cy="91" r="1.65" fill="#121215"/>
+    <circle cx="73.8" cy="89.8" r="1.05" fill="#ffffff" opacity="0.92"/>
+    <path d="M63 91 Q73 85.4 82 91" fill="none" stroke="#1b1514" stroke-width="1.7" stroke-linecap="round"/>
+
+    <path d="M98 91 Q107 85.8 117 91 Q107 95.4 98 91 Z" fill="#f7f2ec" stroke="#c88c79" stroke-width="0.9"/>
+    <circle cx="107.5" cy="91" r="3.4" fill="#3d7bb8"/>
+    <circle cx="107.5" cy="91" r="1.65" fill="#121215"/>
+    <circle cx="108.8" cy="89.8" r="1.05" fill="#ffffff" opacity="0.92"/>
+    <path d="M98 91 Q107 85.4 117 91" fill="none" stroke="#1b1514" stroke-width="1.7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Nose, Philtrum & Lips -->
+  <path d="M90 89 L86.5 104 Q90 107.5 94 104.5" fill="none" stroke="#c88c79" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 106 Q90 108 92 106" fill="none" stroke="#c88c79" stroke-opacity="0.7" stroke-width="1.2"/>
+  <path d="M79 116 Q85 113 90 115 Q95 113 101 116 Q90 122 79 116 Z" fill="#c76878" opacity="0.88"/>
+  <path d="M79 116 Q90 118.5 101 116" fill="none" stroke="#4f2523" stroke-opacity="0.65" stroke-width="1.15" stroke-linecap="round"/>
+
+  <!-- Facial Hair (appropriately gated) -->
+  
+
+  <!-- Foreground Hair Strands & Locks -->
+  <path d="M50 86 Q45 52 72 37 Q90 30 108 37 Q135 52 130 86 Q123 64 108 55 Q92 64 72 56 Q58 64 50 86 Z" fill="url(#pldsl_hair)" stroke="#a87d28" stroke-opacity="0.45" stroke-width="0.9"/>
+  <path d="M55 72 Q68 48 90 46 Q112 48 125 72" fill="none" stroke="#f7df94" stroke-opacity="0.34" stroke-width="1.6"/>
+  <path d="M47 88 Q41 124 44 156 M133 88 Q139 124 136 156" fill="none" stroke="#f7df94" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Regalia / Crown / Circlet / Ribbons -->
+  <g id="floral-ribbons">
+        <path d="M52 72 Q90 48 128 72" fill="none" stroke="#f0a8b8" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="57" cy="68" r="5.5" fill="#d9526b" stroke="#fff0f3" stroke-width="0.9"/>
+        <circle cx="57" cy="68" r="2.3" fill="#f7a1b3"/>
+        <circle cx="123" cy="68" r="5.5" fill="#d9526b" stroke="#fff0f3" stroke-width="0.9"/>
+        <circle cx="123" cy="68" r="2.3" fill="#f7a1b3"/>
+        <path d="M51 74 Q45 96 48 120" fill="none" stroke="#f0a8b8" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M129 74 Q135 96 132 120" fill="none" stroke="#f0a8b8" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+
+  <!-- Lower Cartouche Plate -->
+  <path d="M36 198 H144 L138 212 H42 Z" fill="#171d29" fill-opacity="0.92" stroke="#e6a5b6" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="90" y="207.5" text-anchor="middle" fill="#fff4f6" font-family="Georgia,serif" font-size="7.2" letter-spacing="1.8">#041</text>
+</svg>

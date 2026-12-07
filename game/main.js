@@ -790,7 +790,9 @@ class BlackWarrantApp {
           eventId: actEl.dataset.event,
           choiceId: actEl.dataset.choice
         });
-        this.closeModal();
+        if (!this.sim.state.politics.activeDilemma) {
+          this.closeModal();
+        }
         this.refreshHUD();
       } else if (action === 'pick-stance') {
         audio.playClick();
