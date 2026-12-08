@@ -202,24 +202,30 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng) {
   const events = [];
   recalculateBudgetProjection(economy, logistics);
 
-  // Daily civilian grain consumption (6,200 t/yr = ~17.0 t/day; local harvest supplies ~60% in open season)
+  // Daily civilian grain consumption (6,200 t/yr = ~17.0 t/day; local harvest supplies ~62% in open season, 18% in winter)
   const dailyNeedT = economy.annualGrainNeedT / 365;
   const localProductionT = isWinter ? dailyNeedT * 0.18 : dailyNeedT * 0.62;
-  const netGrainDelta = localProductionT - dailyNeedT;
+  // Granary storage spoilage (~0.08% daily in winter/damp unless mitigated by Winter Reserve Granary Vault)
+  const hasGranaryVault = Array.isArray(economy.buildingsCompleted) && economy.buildingsCompleted.some(b => /granary/i.test(b));
+  const spoilageRate = hasGranaryVault ? 0.0002 : (isWinter ? 0.0008 : 0.0004);
+  const dailySpoilageT = Number((economy.grainStoresT * spoilageRate).toFixed(2));
+  const netGrainDelta = localProductionT - dailyNeedT - dailySpoilageT;
   economy.grainStoresT = Math.max(0, Math.min(economy.grainCapacityT, economy.grainStoresT + netGrainDelta));
 
   // Fodder consumption & grazing
   const fodderDelta = isWinter ? -9.5 : 4.2;
   economy.fodderStoresT = Math.max(0, Math.min(2800, economy.fodderStoresT + fodderDelta));
 
-  // Deliver contracted grain imports gradually respecting road cart capacity (0.8 t/cart)
-  const effectiveCarts = isWinter
+  // Deliver contracted grain imports gradually respecting road cart capacity (0.8 t/cart), winter snows, AND live trade corridor throughput
+  const corridorFlow = Math.max(0.15, Math.min(1.0, Number(economy.tradeFlowMultiplier ?? 1.0)));
+  const seasonalCarts = isWinter
     ? Math.round(economy.roadCartCapacityDay * 0.35)
     : economy.roadCartCapacityDay;
+  const effectiveCarts = Math.max(2, Math.round(seasonalCarts * corridorFlow));
   if (economy.pendingGrainImportsT > 0) {
-    const delivered = Math.min(economy.pendingGrainImportsT, effectiveCarts * 0.8);
-    economy.pendingGrainImportsT = Math.max(0, economy.pendingGrainImportsT - delivered);
-    economy.grainStoresT = Math.min(economy.grainCapacityT, economy.grainStoresT + delivered);
+    const delivered = Math.min(economy.pendingGrainImportsT, Number((effectiveCarts * 0.8).toFixed(1)));
+    economy.pendingGrainImportsT = Math.max(0, Number((economy.pendingGrainImportsT - delivered).toFixed(1)));
+    economy.grainStoresT = Math.min(economy.grainCapacityT, Number((economy.grainStoresT + delivered).toFixed(1)));
   }
 
   // Aliya's Auto-Grain Import Delegation (keeps reserves healthy above 1,350 t)
@@ -228,13 +234,17 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng) {
     if (res.ok) events.push(`Grand Duchess Aliya executed standing granary contract: ${res.message}`);
   }
 
-  // Dynamic Goldmere grain & Ironvale steel prices
-  const winterGrainBump = isWinter ? 1.24 : 0.96;
-  const jitter = 0.95 + rng() * 0.1;
-  economy.prices.grain = Math.max(12, Math.min(34, Math.round(18 * winterGrainBump * jitter)));
-  economy.prices.smelted_steel = Math.max(52, Math.min(96, Math.round(68 * (0.94 + rng() * 0.14))));
-  economy.marketHistory.goldmereGrainPrice = economy.prices.grain;
-  economy.marketHistory.ironvaleSteelPrice = economy.prices.smelted_steel;
+  // Fallback baseline price initialization if Living Realm pass has not yet run today
+  if (!Number.isFinite(economy.marketHistory?.goldmereGrainPrice)) {
+    const winterGrainBump = isWinter ? 1.24 : 0.96;
+    const jitter = 0.95 + rng() * 0.1;
+    economy.prices.grain = Math.max(12, Math.min(34, Math.round(18 * winterGrainBump * jitter)));
+    economy.marketHistory.goldmereGrainPrice = economy.prices.grain;
+  }
+  if (!Number.isFinite(economy.marketHistory?.ironvaleSteelPrice)) {
+    economy.prices.smelted_steel = Math.max(52, Math.min(96, Math.round(68 * (0.94 + rng() * 0.14))));
+    economy.marketHistory.ironvaleSteelPrice = economy.prices.smelted_steel;
+  }
 
   // Construction progress
   for (let i = economy.constructionQueue.length - 1; i >= 0; i--) {
@@ -257,11 +267,14 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng) {
 
 /**
  * Weekly workforce & mine/quarry/mill receipt pulse.
+ * Authoritative weekly deduction of reservist labor loss; recorded on economy.monthlyLaborDeductedSM
+ * so tickEconomyMonthly() never double-deducts the same workforce penalty.
  */
 export function tickEconomyWeekly(economy, logistics) {
   const proj = recalculateBudgetProjection(economy, logistics);
   if (proj.called > 0 && proj.weeklyLaborLossSM > 0) {
     economy.treasurySM = Math.max(0, economy.treasurySM - proj.weeklyLaborLossSM);
+    economy.monthlyLaborDeductedSM = (economy.monthlyLaborDeductedSM || 0) + proj.weeklyLaborLossSM;
     return `Weekly Workforce Assize: ${proj.called.toLocaleString()} mobilized reservists reduced mine, quarry & mill receipts by -${proj.penaltyPct}% (-${proj.weeklyLaborLossSM.toLocaleString()} SM this week).`;
   }
   return null;
@@ -269,19 +282,25 @@ export function tickEconomyWeekly(economy, logistics) {
 
 /**
  * Monthly budget reconciliation (137,000 SM annual receipts vs 132,000 SM spending baseline).
+ * Credits back any weeklyLaborLossSM already deducted during the month so reservist labor cost is counted exactly once.
  */
 export function tickEconomyMonthly(economy, logistics) {
   const proj = recalculateBudgetProjection(economy, logistics);
-  const monthlyNet = Math.round((proj.annualReceipts - proj.annualSpending) / 12);
-  economy.lastMonthlyNetSM = monthlyNet;
+  const alreadyDeducted = Number(economy.monthlyLaborDeductedSM || 0);
+  economy.monthlyLaborDeductedSM = 0;
+  const rawMonthlyNet = Math.round((proj.annualReceipts - proj.annualSpending) / 12);
+  const monthlyNet = rawMonthlyNet + alreadyDeducted;
+  economy.lastMonthlyNetSM = rawMonthlyNet;
   economy.treasurySM = Math.max(0, economy.treasurySM + monthlyNet);
 
-  // Subtle POP satisfaction adjustment based on tax rate and grain security
+  // Monthly tax & winter-granary fiscal confidence check (bounded so daily unrest coupling doesn't double-penalize)
   const grainOk = economy.grainStoresT > 800;
-  const satDelta = (economy.taxRatePct <= 10 ? 1 : -2) + (grainOk ? 1 : -4);
-  for (const pop of economy.pops) {
-    pop.satisfaction = Math.max(20, Math.min(98, pop.satisfaction + satDelta));
+  const satDelta = (economy.taxRatePct <= 10 ? 1 : -1) + (grainOk ? 0 : -2);
+  if (satDelta !== 0) {
+    for (const pop of economy.pops) {
+      pop.satisfaction = Math.max(20, Math.min(98, pop.satisfaction + satDelta));
+    }
   }
 
-  return `Monthly Domain Ledger reconciled: ${monthlyNet >= 0 ? '+' : ''}${monthlyNet.toLocaleString()} SM (Treasury: ${economy.treasurySM.toLocaleString()} SM${proj.penaltyPct > 0 ? ` · Reservist Labor Penalty -${proj.penaltyPct}%` : ''}).`;
+  return `Monthly Domain Ledger reconciled: ${rawMonthlyNet >= 0 ? '+' : ''}${rawMonthlyNet.toLocaleString()} SM (Treasury: ${economy.treasurySM.toLocaleString()} SM${proj.penaltyPct > 0 ? ` · Reservist Labor Penalty -${proj.penaltyPct}%` : ''}).`;
 }

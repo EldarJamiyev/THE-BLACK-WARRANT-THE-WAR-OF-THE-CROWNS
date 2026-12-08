@@ -875,6 +875,22 @@ class BlackWarrantApp {
           senderId: actEl.dataset.sender || null
         });
         this.renderDrawer();
+      } else if (action === 'respond-pact') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({
+          type: 'RESPOND_TO_PACT',
+          pactId: actEl.dataset.pactId,
+          decision: actEl.dataset.decision || 'accept'
+        });
+        this.renderDrawer();
+      } else if (action === 'breach-pact') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({
+          type: 'BREACH_PACT',
+          pactId: actEl.dataset.pactId,
+          polityId: 'garamov_domain'
+        });
+        this.renderDrawer();
       } else if (action === 'open-drawer') {
         audio.playClick();
         const targetDrawer = actEl.dataset.drawer;

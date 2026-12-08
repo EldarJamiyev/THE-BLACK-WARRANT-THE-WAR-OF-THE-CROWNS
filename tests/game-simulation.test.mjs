@@ -3018,3 +3018,362 @@ test('49. All 91 New Artworks (28 Char/Animal + 62 Location + 1 Faction), Compan
   assert.ok(chronicleCss.includes('aspect-ratio:3/4'), 'chronicle-tools.css enforces 3:4 portrait aspect ratio');
 });
 
+test('50. Priority 1 Atomic World-State Transitions, Cooldown Guards & Honest Causal Root Attribution', async () => {
+  const { isEventOnCooldown, appendCausalEvent, runLivingRealmDailyPasses } = await import('../game/living-realm.js');
+  const sim = new GameSimulation({ seed: 901234 });
+  const s = sim.state;
+  const lr = s.livingRealm;
+
+  // 1) Cooldown guard prevents partial state mutation when an event key is on cooldown
+  const evFirst = appendCausalEvent(s, sim.graph, {
+    type: 'RELIEF_CONVOY_DISPATCHED',
+    title: 'Relief Convoy Dispatched',
+    summary: 'Initial relief convoy dispatched.',
+    primaryEntityId: 'blackthorne_keep',
+    involvedPolityIds: ['garamov_domain'],
+    involvedCharacterIds: ['aliya_jamiyeva'],
+    involvedLocationIds: ['blackthorne_keep'],
+    cooldownKey: 'npc_act:aliya_jamiyeva:SEND_RELIEF_CONVOY:blackthorne_keep',
+    cooldownDays: 6
+  });
+  assert.ok(evFirst && evFirst.id);
+  assert.equal(isEventOnCooldown(s, 'npc_act:aliya_jamiyeva:SEND_RELIEF_CONVOY:blackthorne_keep'), true);
+
+  // Blocked appendCausalEvent returns null and adds zero duplicate causal events
+  const beforeCount = lr.causalEvents.length;
+  const evBlocked = appendCausalEvent(s, sim.graph, {
+    type: 'RELIEF_CONVOY_DISPATCHED',
+    title: 'Blocked Relief Convoy',
+    summary: 'Blocked duplicate relief convoy.',
+    primaryEntityId: 'blackthorne_keep',
+    involvedPolityIds: ['garamov_domain'],
+    involvedCharacterIds: ['aliya_jamiyeva'],
+    involvedLocationIds: ['blackthorne_keep'],
+    cooldownKey: 'npc_act:aliya_jamiyeva:SEND_RELIEF_CONVOY:blackthorne_keep',
+    cooldownDays: 6
+  });
+  assert.equal(evBlocked, null);
+  assert.equal(lr.causalEvents.length, beforeCount);
+
+  // 2) Pre-seed cooldowns for causal consequence passes and verify zero partial state mutation occurs while on cooldown
+  const day = (s.meta.totalDaysElapsed || 0) + 1;
+  const bf = lr.settlementStates.blackfen;
+  bf.scarcityLevel = 80;
+  bf.unrest = 72;
+  lr.eventCooldowns['consequence:bread_riot:blackfen'] = day + 10;
+  lr.eventCooldowns['consequence:garrison_mutiny:blackfen'] = day + 10;
+  const loyaltyBefore = lr.polityPolitics.valedorn.vassalLoyaltyAvg;
+  runLivingRealmDailyPasses(s, sim.graph, sim.rng, (cat, txt) => sim.logChronicle(cat, txt));
+  assert.equal(
+    lr.causalEvents.some(e => e.type === 'BREAD_RIOT' && (e.involvedLocationIds || []).includes('blackfen')),
+    false,
+    'On-cooldown bread riot must not emit or partially mutate state'
+  );
+  assert.ok(lr.polityPolitics.valedorn.vassalLoyaltyAvg >= loyaltyBefore - 1, 'Polity vassal loyalty must not suffer bread-riot penalty while on cooldown');
+
+  // 3) Causal events without a matching upstream trigger have causeEventId === null rather than a fabricated ev_canon_dawn_watch link
+  const orphanEvents = lr.causalEvents.filter(e => e.id !== 'ev_canon_dawn_watch' && e.causeEventId === 'ev_canon_dawn_watch');
+  assert.equal(orphanEvents.length, 0, 'Non-opening events must never fall back blindly to ev_canon_dawn_watch');
+});
+
+test('51. Priorities 2 & 3 Diplomatic Pact Lifecycle & Elector Endorsement Protection', async () => {
+  const { VALID_PACT_STATUSES } = await import('../game/living-realm.js');
+
+  assert.deepEqual(VALID_PACT_STATUSES, [
+    'proposed',
+    'pending_response',
+    'accepted',
+    'active',
+    'rejected',
+    'expired',
+    'breached',
+    'cancelled'
+  ]);
+
+  const sim = new GameSimulation({ seed: 774411 });
+  const s = sim.state;
+  const lr = s.livingRealm;
+
+  // 1) Inject a pending_response pact proposal from Skeld to Garamov Domain
+  lr.diplomaticPacts.push({
+    id: 'pact_skeld_garamov_day_2',
+    type: 'trade_accord',
+    label: 'Northern Timber-Salt Accord (Skeld Maritime Confederacy / Garamov Domain)',
+    parties: ['skeld', 'garamov_domain'],
+    proposedBy: 'ysra_hald',
+    proposedDay: 2,
+    responseDeadlineDay: 8,
+    expiresDay: 62,
+    terms: 'Mutual tariff relief and convoy safe-conduct along shared trade corridors (+4% corridor efficiency while active).',
+    status: 'pending_response'
+  });
+
+  // Verify Court Dashboard renders Ratify / Decline buttons for pending_response pact involving player
+  const courtHtmlBefore = renderDrawerContent('court', sim, [], { courtTab: 'realm_intel' });
+  assert.ok(courtHtmlBefore.includes('data-action="respond-pact"'));
+  assert.ok(courtHtmlBefore.includes('data-pact-id="pact_skeld_garamov_day_2"'));
+
+  // 2) Ratify the pact via EngineCore RESPOND_TO_PACT command -> status becomes 'active'
+  sim.enqueueCommand({ type: 'RESPOND_TO_PACT', pactId: 'pact_skeld_garamov_day_2', decision: 'accept' });
+  sim.flushCommandQueue();
+  const ratifiedPact = lr.diplomaticPacts.find(p => p.id === 'pact_skeld_garamov_day_2');
+  assert.equal(ratifiedPact.status, 'active');
+  assert.ok(lr.causalEvents.some(e => e.type === 'DIPLOMATIC_PACT_ACCEPTED'));
+
+  // 3) Breach the active pact via EngineCore BREACH_PACT command -> status becomes 'breached' with honour/legality/trust penalties
+  const honourBefore = s.morality.honour;
+  const legalityBefore = s.morality.legality;
+  sim.enqueueCommand({ type: 'BREACH_PACT', pactId: 'pact_skeld_garamov_day_2', polityId: 'garamov_domain' });
+  sim.flushCommandQueue();
+  assert.equal(ratifiedPact.status, 'breached');
+  assert.ok(s.morality.honour < honourBefore, 'Breaching an active pact must reduce Honour');
+  assert.ok(s.morality.legality < legalityBefore, 'Breaching an active pact must reduce Legality');
+  assert.ok(lr.causalEvents.some(e => e.type === 'DIPLOMATIC_PACT_BREACHED'));
+
+  // 4) Unanswered proposal expires automatically after responseDeadlineDay
+  lr.diplomaticPacts.push({
+    id: 'pact_ordel_garamov_unanswered',
+    type: 'trade_accord',
+    label: 'Unanswered Ordel River Proposal',
+    parties: ['ordel', 'garamov_domain'],
+    proposedBy: 'matthias_ordel',
+    proposedDay: 1,
+    responseDeadlineDay: 1,
+    expiresDay: 45,
+    terms: 'River grain toll reduction.',
+    status: 'pending_response'
+  });
+  sim.stepDay(2);
+  const expiredProposal = lr.diplomaticPacts.find(p => p.id === 'pact_ordel_garamov_unanswered');
+  assert.equal(expiredProposal.status, 'expired');
+
+  // 5) Elector endorsement protection: casual parley, free-chat, and single evidence card clicks never auto-flip leaning to eldar_garamov
+  const rp = new RoleplayEngine(sim);
+  const targetElector = s.politics.electors.find(e => e.leaning !== 'eldar_garamov' && e.characterId);
+  assert.ok(targetElector, 'Found non-pledged Elector with characterId');
+  const charId = targetElector.characterId;
+  for (let i = 0; i < 6; i++) {
+    rp.resolveStanceChoice(charId, 'opening_counsel', 'compact_law');
+    rp.presentEvidenceCard(charId, 1);
+  }
+  assert.ok(targetElector.eldarSupport <= 68, `Casual parley/evidence must cap unpledged Elector sympathy at 68 (got ${targetElector.eldarSupport})`);
+  assert.notEqual(targetElector.leaning, 'eldar_garamov', 'Casual parley/evidence must never flip Elector leaning to eldar_garamov');
+
+  // Formal COURT_ELECTOR embassy with sufficient support & legitimacy does flip leaning
+  s.economy.treasurySM = 25000;
+  targetElector.eldarSupport = 64;
+  sim.enqueueCommand({ type: 'COURT_ELECTOR', electorId: targetElector.id });
+  sim.flushCommandQueue();
+  assert.ok(targetElector.eldarSupport >= 70);
+  assert.equal(targetElector.leaning, 'eldar_garamov');
+});
+
+test('52. Priority 4 Complete AI Action Validator & Multi-Tier NPC Memory Ranking / Clean Reset', async () => {
+  const { ALLOWED_AI_COMMANDS, validateAndExecuteAIActions } = await import('../game/ai-action-validator.js');
+  const { CognitiveNPCBrain } = await import('../game/npc-brain.js');
+
+  assert.deepEqual(ALLOWED_AI_COMMANDS, [
+    'ISSUE_DIPLOMATIC_PERMIT',
+    'REVOKE_DIPLOMATIC_PERMIT',
+    'MUSTER_BANNER',
+    'ORDER_GRAIN_IMPORT',
+    'COURT_ELECTOR',
+    'SET_ORDINANCE',
+    'RESPOND_TO_PACT'
+  ]);
+
+  const sim = new GameSimulation({ seed: 662288 });
+  sim.state.economy.treasurySM = 30000;
+  sim.state.livingRealm.diplomaticPacts.push({
+    id: 'pact_test_ai_ratify',
+    type: 'trade_accord',
+    label: 'Test AI Ratification Accord',
+    parties: ['ordel', 'garamov_domain'],
+    status: 'pending_response'
+  });
+
+  const pendingBefore = sim.state.economy.pendingGrainImportsT || 0;
+  const res = validateAndExecuteAIActions(sim, [
+    { command: 'ISSUE_DIPLOMATIC_PERMIT', params: { party: 'ordel', crossing: 'frostgate' } },
+    { command: 'ORDER_GRAIN_IMPORT', params: { tonnes: 150 } },
+    { command: 'SET_ORDINANCE', params: { taxRatePct: 12 } },
+    { command: 'RESPOND_TO_PACT', params: { pactId: 'pact_test_ai_ratify', decision: 'accept' } },
+    { command: 'REVOKE_DIPLOMATIC_PERMIT', params: { party: 'ordel' } }
+  ]);
+  assert.equal(res.accepted.length, 5);
+  assert.equal(res.rejected.length, 0);
+  assert.equal(sim.state.economy.pendingGrainImportsT, pendingBefore + 150, 'ORDER_GRAIN_IMPORT must enqueue IMPORT_GRAIN and increment pendingGrainImportsT');
+  assert.equal(sim.state.economy.taxRatePct, 12);
+  assert.equal(sim.state.politics.domainPermits.includes('ordel'), false, 'REVOKE_DIPLOMATIC_PERMIT must remove the permit via EngineCore');
+  assert.equal(sim.state.livingRealm.diplomaticPacts.find(p => p.id === 'pact_test_ai_ratify').status, 'active');
+
+  // Multi-Tier NPC Memory Ranking & Epistemic Filtering via CognitiveNPCBrain
+  const brain = new CognitiveNPCBrain(sim.state);
+  brain.recordExchange('rovan_iii', {
+    playerText: 'I pledge 200 tonnes of iron ore by winter watch.',
+    npcReply: 'Rimegard will remember that winter iron oath, Eldar.',
+    day: 2,
+    episodicWrites: [
+      {
+        kind: 'PROMISE',
+        summary: 'Eldar promised 200 tonnes of iron ore by winter watch.',
+        salience: 0.92,
+        tags: ['promise', 'oath', 'trade']
+      }
+    ]
+  });
+  const ranked = brain.getRelevantMemories('rovan_iii', 'winter iron promise oath', 6);
+  assert.ok(ranked.length >= 1, 'getRelevantMemories must return scored episodic/semantic/archive memories');
+  assert.ok(ranked.some(m => m.includes('promised 200 tonnes of iron ore')), 'Highest-salience promise memory must be retrieved');
+
+  // Clean Reset via clearCharacterMemory
+  brain.adjustRelations('rovan_iii', { trust: 10, standing: 6 }, 'Iron Oath');
+  brain.clearCharacterMemory('rovan_iii');
+  const recAfter = sim.state.npcMemories.rovan_iii;
+  assert.equal(recAfter.episodic.length, 0);
+  assert.equal(recAfter.semanticMemories.length, 0);
+  assert.equal(recAfter.archiveLog.length, 0);
+  const edgeAfter = sim.state.livingRealm.directedRelationships['rovan_iii->eldar_garamov'];
+  assert.equal(edgeAfter.activeModifiers.length, 0, 'clearCharacterMemory must clear directedRelationship activeModifiers');
+});
+
+test('53. Priorities 5 & 6 Economic Corridor Coupling, Single Reservist Labor Deduction & Post-Battle Operational Fatigue', async () => {
+  const { tickEconomyDaily, tickEconomyMonthly } = await import('../game/economy.js');
+  const { applyTacticalAftermath } = await import('../game/logistics.js');
+
+  // 1) Disrupted tradeFlowMultiplier reduces daily grain delivery
+  const simOpen = new GameSimulation({ seed: 112233 });
+  const simDisrupted = new GameSimulation({ seed: 112233 });
+  simOpen.state.economy.pendingGrainImportsT = 300;
+  simDisrupted.state.economy.pendingGrainImportsT = 300;
+  simOpen.state.economy.tradeFlowMultiplier = 1.0;
+  simDisrupted.state.economy.tradeFlowMultiplier = 0.35;
+
+  tickEconomyDaily(simOpen.state.economy, simOpen.state.logistics, false, simOpen.rng);
+  tickEconomyDaily(simDisrupted.state.economy, simDisrupted.state.logistics, false, simDisrupted.rng);
+  const deliveredOpen = 300 - simOpen.state.economy.pendingGrainImportsT;
+  const deliveredDisrupted = 300 - simDisrupted.state.economy.pendingGrainImportsT;
+  assert.ok(deliveredDisrupted < deliveredOpen, `Disrupted tradeFlowMultiplier must reduce daily grain cart delivery (${deliveredDisrupted} < ${deliveredOpen})`);
+
+  // 2) Weekly + monthly ticks do not double-deduct reservist labor loss
+  const simRes = new GameSimulation({ seed: 445566 });
+  simRes.state.logistics.domainForces.reservistsCalled = 900;
+  recalculateBudgetProjection(simRes.state.economy, simRes.state.logistics);
+  const beforeSM = simRes.state.economy.treasurySM;
+  for (let w = 0; w < 4; w++) {
+    tickEconomyWeekly(simRes.state.economy, simRes.state.logistics);
+  }
+  tickEconomyMonthly(simRes.state.economy, simRes.state.logistics);
+  const expectedSingleDeductNet = Math.round((simRes.state.economy.annualReceiptsSM - simRes.state.economy.annualSpendingSM) / 12);
+  assert.equal(
+    simRes.state.economy.treasurySM,
+    beforeSM + expectedSingleDeductNet,
+    '4 weekly ticks + 1 monthly tick must deduct reservist labor loss exactly once across the month'
+  );
+
+  // 3) Post-battle operational fatigue and equipment wear persist after battle victory and recover when encamped/at depot
+  const log = simRes.state.logistics;
+  const durBefore = log.equipment.durability[log.equipment.activeOutfit];
+  const sync = applyTacticalAftermath(log, { outcome: 'victory', playerLosses: 18, woundedRecoverable: 12 });
+  assert.ok(sync.operationalFatigue >= 12, 'Battle victory must still add operationalFatigue');
+  assert.ok(log.blackBanner.fatigue >= 14, 'Battle victory must add campaign fatigue');
+  assert.ok(log.equipment.durability[log.equipment.activeOutfit] < durBefore, 'Battle must apply combat equipment durability wear');
+
+  const opFatigueBeforeRest = log.blackBanner.operationalFatigue;
+  tickLogisticsDaily(log, simRes.state.economy, false, false, {});
+  assert.ok(log.blackBanner.operationalFatigue < opFatigueBeforeRest, 'operationalFatigue must recover when stationed at a friendly depot');
+});
+
+test('54. Priorities 7 & 8 Tactical Determinism & Strict Battle Aftermath Idempotency', () => {
+  const tacticalSrc = fs.readFileSync('game/tactical-battle.js', 'utf8');
+  assert.equal(tacticalSrc.includes('Math.random('), false, 'game/tactical-battle.js must contain zero Math.random() calls');
+
+  const sim = new GameSimulation({ seed: 334455 });
+  const battle = new TacticalBattleEngine({ scenarioId: 'frostgate_pass', locationId: 'frostgate' });
+  battle.finishBattle('victory');
+  assert.ok(battle.aftermath && battle.aftermath.battleId, 'finishBattle must attach a deterministic battleId');
+
+  const treasuryBefore = sim.state.economy.treasurySM;
+  const strengthBefore = sim.state.logistics.blackBanner.mobilizedStrength;
+  const winsBefore = sim.state.meta.battlesWon;
+  const spBefore = sim.state.skills.skillPoints;
+
+  const customAftermath = {
+    ...battle.aftermath,
+    playerLosses: 20,
+    woundedRecoverable: 14,
+    ransomValueSM: 500
+  };
+
+  // First application succeeds
+  const firstRes = sim.applyBattleAftermath(customAftermath);
+  assert.equal(firstRes.ok, true);
+  assert.equal(sim.state.meta.battlesWon, winsBefore + 1);
+  assert.equal(sim.state.economy.treasurySM, treasuryBefore + 500);
+  assert.equal(sim.state.skills.skillPoints, spBefore + 1);
+  const strengthAfterFirst = sim.state.logistics.blackBanner.mobilizedStrength;
+  assert.ok(strengthAfterFirst < strengthBefore);
+
+  // Second application with identical battleId is rejected as duplicate and mutates nothing
+  const secondRes = sim.applyBattleAftermath(customAftermath);
+  assert.equal(secondRes.ok, false);
+  assert.equal(secondRes.duplicate, true);
+  assert.equal(sim.state.meta.battlesWon, winsBefore + 1, 'Duplicate battle aftermath must not increment battlesWon twice');
+  assert.equal(sim.state.economy.treasurySM, treasuryBefore + 500, 'Duplicate battle aftermath must not award ransom SM twice');
+  assert.equal(sim.state.skills.skillPoints, spBefore + 1, 'Duplicate battle aftermath must not award skill points twice');
+  assert.equal(sim.state.logistics.blackBanner.mobilizedStrength, strengthAfterFirst, 'Duplicate battle aftermath must not deduct casualties twice');
+});
+
+test('55. Priorities 9 & 10 Save/Load Quota & Parse Failure Handling + Extended Simulation Invariant Checks', async () => {
+  const { saveGameSlot, loadGameSlot } = await import('../game/storage.js');
+  const { validateSimulationInvariants } = await import('../game/living-realm.js');
+
+  // 1) QuotaExceededError during saveGameSlot returns { ok: false, error } instead of throwing
+  const quotaMockStorage = {
+    getItem() { return null; },
+    setItem() {
+      const err = new Error('QuotaExceededError: localStorage quota exceeded');
+      err.name = 'QuotaExceededError';
+      throw err;
+    }
+  };
+  const saveFailRes = await saveGameSlot('slot_1', 'Quota Test', '{"meta":{}}', { storageOverride: quotaMockStorage });
+  assert.equal(saveFailRes.ok, false);
+  assert.ok(saveFailRes.error.includes('QuotaExceededError'));
+
+  // 2) Corrupted JSON in loadGameSlot returns { ok: false, error } without fabricating a default state
+  const corruptMockStorage = {
+    getItem() { return '{corrupted_json:::'; },
+    setItem() {}
+  };
+  const loadFailRes = await loadGameSlot('slot_1', { storageOverride: corruptMockStorage });
+  assert.equal(loadFailRes.ok, false);
+  assert.equal(loadFailRes.record, null);
+  assert.ok(loadFailRes.error.includes('Corrupted save data'));
+
+  // 3) Extended validateSimulationInvariants catches invalid pact status, invalid causal causeEventId, and out-of-bounds manpower
+  const sim = new GameSimulation({ seed: 998877 });
+  assert.equal(validateSimulationInvariants(sim.state, sim.graph).ok, true);
+
+  const brokenState = JSON.parse(sim.exportSnapshot());
+  brokenState.livingRealm.diplomaticPacts.push({
+    id: 'bad_pact',
+    status: 'invalid_fabricated_status',
+    parties: ['unknown_polity']
+  });
+  brokenState.livingRealm.causalEvents.push({
+    id: 'ev_bad_ref',
+    day: 1,
+    causeEventId: 'ev_non_existent_parent',
+    rootCauses: ['ev_non_existent_root']
+  });
+  brokenState.logistics.blackBanner.mobilizedStrength = 2500; // exceeds 1,000 sworn cap
+
+  const invRes = validateSimulationInvariants(brokenState, sim.graph);
+  assert.equal(invRes.ok, false);
+  assert.ok(invRes.errors.some(e => e.includes('Invalid diplomatic pact status "invalid_fabricated_status"')));
+  assert.ok(invRes.errors.some(e => e.includes('missing causeEventId "ev_non_existent_parent"')));
+  assert.ok(invRes.errors.some(e => e.includes('logistics.blackBanner.mobilizedStrength')));
+});
+
+

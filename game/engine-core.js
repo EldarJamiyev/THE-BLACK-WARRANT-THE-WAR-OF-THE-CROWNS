@@ -60,6 +60,9 @@ import {
   runLivingRealmDailyPasses,
   recordBattleCausalImpact,
   recordPermitChangeCausalImpact,
+  recordSiegeCausalImpact,
+  respondToDiplomaticPact,
+  breachDiplomaticPact,
   migrateSaveStateToV4,
   validateSimulationInvariants
 } from './living-realm.js';
@@ -153,6 +156,7 @@ export class GameSimulation {
         totalDaysElapsed: 0,
         battlesWon: 0,
         battlesLost: 0,
+        appliedBattleIds: [],
         ending: null,
         paused: true,
         speed: 1 // 1, 2, 3
@@ -340,8 +344,10 @@ export class GameSimulation {
         break;
       }
 
-      case 'MUSTER_BANNER': {
+      case 'MUSTER_BANNER':
+      case 'MUSTER_BLACK_BANNER': {
         const res = orderBlackBannerMuster(s.logistics, cmd.tier);
+        commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) {
           this.logChronicle('Black Banner', res.message);
@@ -412,6 +418,42 @@ export class GameSimulation {
         break;
       }
 
+      case 'ISSUE_DIPLOMATIC_PERMIT': {
+        const pol = POLITIES.find(p => p.id === cmd.polityId);
+        if (!cmd.polityId || !pol || cmd.polityId === 'garamov_domain') {
+          commandApplied = false;
+          feedback = 'Invalid polity for entry permit.';
+          break;
+        }
+        if (!s.politics.domainPermits.includes(cmd.polityId)) {
+          s.politics.domainPermits.push(cmd.polityId);
+          feedback = `Issued signed Entry Warrant for ${pol.name} at Frostgate Pass.`;
+          recordPermitChangeCausalImpact(s, this.graph, cmd.polityId, true);
+          this.logChronicle('Compact Law', feedback);
+          this.awardSkillXp('compact_law', 10);
+        } else {
+          commandApplied = false;
+          feedback = `Entry Warrant is already active for ${pol.name}.`;
+        }
+        break;
+      }
+
+      case 'REVOKE_DIPLOMATIC_PERMIT': {
+        const idx = s.politics.domainPermits.indexOf(cmd.polityId);
+        const pol = POLITIES.find(p => p.id === cmd.polityId);
+        if (idx >= 0) {
+          s.politics.domainPermits.splice(idx, 1);
+          feedback = `Revoked Closed-Frontier entry permit for ${pol?.name || cmd.polityId}.`;
+          recordPermitChangeCausalImpact(s, this.graph, cmd.polityId, false);
+          this.logChronicle('Compact Law', feedback);
+          this.awardSkillXp('compact_law', 10);
+        } else {
+          commandApplied = false;
+          feedback = `No active entry permit found for ${pol?.name || cmd.polityId}.`;
+        }
+        break;
+      }
+
       case 'TOGGLE_DOMAIN_PERMIT': {
         const idx = s.politics.domainPermits.indexOf(cmd.polityId);
         const pol = POLITIES.find(p => p.id === cmd.polityId);
@@ -430,11 +472,33 @@ export class GameSimulation {
         break;
       }
 
+      case 'RESPOND_TO_PACT': {
+        const res = respondToDiplomaticPact(s, this.graph, cmd.pactId, cmd.decision);
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        if (res.ok) {
+          this.logChronicle('Diplomacy', res.message);
+          this.awardSkillXp('diplomacy', 14);
+        }
+        break;
+      }
+
+      case 'BREACH_PACT': {
+        const res = breachDiplomaticPact(s, this.graph, cmd.pactId, cmd.polityId || 'garamov_domain');
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        if (res.ok) {
+          this.logChronicle('Diplomacy', res.message);
+        }
+        break;
+      }
+
       case 'COURT_ELECTOR': {
         const elector = s.politics.electors.find(e => e.id === cmd.electorId);
         if (elector) {
-          const costSM = 1200;
+          const costSM = Number(cmd.budgetSM) > 0 ? Number(cmd.budgetSM) : 1200;
           if (s.economy.treasurySM < costSM) {
+            commandApplied = false;
             feedback = `Dispatching a formal Electoral Embassy requires ${costSM.toLocaleString()} SM.`;
             break;
           }
@@ -444,13 +508,16 @@ export class GameSimulation {
           const masteryDiplomacyBonus = Math.floor((mods.electorPersuasionPct || 0) / 8);
           const gain = 10 + regaliaBonus + masteryDiplomacyBonus;
           elector.eldarSupport = Math.min(100, elector.eldarSupport + gain);
-          if (elector.eldarSupport >= 70) {
+          const domainLegitimacy = s.livingRealm?.polityPolitics?.garamov_domain?.legitimacy ?? 84;
+          if (elector.eldarSupport >= 70 && domainLegitimacy >= 65) {
             elector.leaning = 'eldar_garamov';
           }
           this.awardSkillXp('diplomacy', 16);
           feedback = `Embassy dispatched to ${elector.name} (+${gain} Support${regaliaBonus ? ', incl. Court Regalia' : ''}${masteryDiplomacyBonus ? `, +${masteryDiplomacyBonus} Mastery` : ''}).`;
           this.logChronicle('High Throne', feedback);
           this.evaluateCampaignEndings();
+        } else {
+          commandApplied = false;
         }
         break;
       }
@@ -1123,6 +1190,22 @@ export class GameSimulation {
   applyBattleAftermath(aftermath) {
     if (!aftermath) return { ok: false, message: 'No battle aftermath recorded.' };
     const s = this.state;
+    const battleId = aftermath.battleId || aftermath.id || null;
+    if (!Array.isArray(s.meta.appliedBattleIds)) {
+      s.meta.appliedBattleIds = [];
+    }
+    if (battleId && s.meta.appliedBattleIds.includes(battleId)) {
+      return {
+        ok: false,
+        duplicate: true,
+        message: `Battle aftermath (${battleId}) has already been applied.`,
+        pendingAftermath: s.politics.pendingBattleAftermath
+      };
+    }
+    if (battleId) {
+      s.meta.appliedBattleIds.push(battleId);
+    }
+
     const lossSync = applyTacticalAftermath(s.logistics, aftermath);
     s.economy.treasurySM += aftermath.ransomValueSM || 0;
     s.meta.battlesWon = (s.meta.battlesWon || 0) + (aftermath.outcome === 'victory' ? 1 : 0);
@@ -1139,7 +1222,8 @@ export class GameSimulation {
     const nobleRansomBonusSM = nobleCaptives * 220;
 
     s.politics.pendingBattleAftermath = {
-      id: `aftermath_${s.meta.totalHoursElapsed}_${(s.meta.battlesWon || 0) + (s.meta.battlesLost || 0)}`,
+      id: battleId || `aftermath_${s.meta.totalHoursElapsed}_${(s.meta.battlesWon || 0) + (s.meta.battlesLost || 0)}`,
+      battleId: battleId || null,
       title: label,
       outcome: aftermath.outcome || 'victory',
       fatalities: lossSync.fatalities,
@@ -1281,6 +1365,7 @@ export class GameSimulation {
     };
     s.logistics.activeSieges[targetId] = siege;
     s.logistics.activeSiege = siege;
+    recordSiegeCausalImpact(s, this.graph, siege);
     const msg = `Overland Fortress Siege initiated at ${siege.settlementName}: circumvallation lines dug (${siege.defenderGranaryDays}d defender granary stores remaining).`;
     this.logChronicle('Overland Siege', msg);
     this.awardSkillXp('tactical_cmd', 12);
@@ -1626,7 +1711,13 @@ export class GameSimulation {
     this.state.pendingBattleAftermath = hydratedPendingAftermath;
     this.state.lastResolvedBattleAftermath = hydratedLastAftermath;
 
-    this.state.meta = { ...this.state.meta, ...parsed.meta, schemaVersion: SAVE_SCHEMA_VERSION, version: '4.0.0' };
+    this.state.meta = {
+      ...this.state.meta,
+      ...parsed.meta,
+      appliedBattleIds: Array.isArray(parsed.meta?.appliedBattleIds) ? [...parsed.meta.appliedBattleIds] : [],
+      schemaVersion: SAVE_SCHEMA_VERSION,
+      version: '4.0.0'
+    };
     if (parsed.clock) this.state.clock = { ...this.state.clock, ...parsed.clock };
     if (parsed.weather) this.state.weather = { ...this.state.weather, ...parsed.weather };
     if (parsed.morality) this.state.morality = { ...this.state.morality, ...parsed.morality };

@@ -12,6 +12,7 @@
  */
 
 import { CANON_SETTLEMENTS, POLITIES, CANON_CHARACTERS } from './canon-data.js';
+import { REGIONAL_LEADERS_12 } from './npc-dossiers.js';
 import { FRIENDLY_DEPOTS } from './logistics.js';
 
 export const SAVE_SCHEMA_VERSION = 4;
@@ -1180,7 +1181,7 @@ function resolveCauseEventId(state, candidateEventIds = []) {
   return null;
 }
 
-function appendCausalEvent(state, graph, ev) {
+export function appendCausalEvent(state, graph, ev) {
   const lr = state.livingRealm;
   const day = (state.meta?.totalDaysElapsed || 0) + 1;
   const key = ev.cooldownKey || `${ev.type}_${ev.primaryEntityId || 'realm'}`;
@@ -2612,6 +2613,7 @@ export function validateSimulationInvariants(state, graph = null) {
   const validPolityIds = new Set(POLITIES.map(p => p.id));
   const validCharacterIds = new Set([
     ...CANON_CHARACTERS.map(c => c.id),
+    ...REGIONAL_LEADERS_12.map(c => c.id),
     ...Object.keys(lr.npcAgents || {}),
     ...Object.keys(lr.epistemicKnowledge || {})
   ]);

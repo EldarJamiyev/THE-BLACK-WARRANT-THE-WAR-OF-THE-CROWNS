@@ -51,7 +51,8 @@ function getCacheKey(sim, name, extra = '') {
   const s = sim?.state;
   const lr = s?.livingRealm;
   const respSig = Object.entries(s?.dispatchResponses || {}).map(([k, v]) => `${k}:${v?.action}`).join(',');
-  return `${name}::${s?.meta?.totalDaysElapsed ?? 0}:${s?.meta?.hour ?? 0}:${lr?.tickCounter ?? 0}:${(s?.chronicleLog || s?.chronicle || []).length}:${(lr?.causalEvents || []).length}:${(lr?.pendingDispatches || []).length}:${Object.keys(s?.logistics?.activeSieges || {}).length}:${s?.economy?.treasurySM ?? 0}:${respSig}:${extra}`;
+  const pactSig = (lr?.diplomaticPacts || []).map(p => `${p.id}:${p.status}`).join(',');
+  return `${name}::${s?.meta?.totalDaysElapsed ?? 0}:${s?.meta?.hour ?? 0}:${lr?.tickCounter ?? 0}:${(s?.chronicleLog || s?.chronicle || []).length}:${(lr?.causalEvents || []).length}:${(lr?.pendingDispatches || []).length}:${Object.keys(s?.logistics?.activeSieges || {}).length}:${s?.economy?.treasurySM ?? 0}:${respSig}:${pactSig}:${extra}`;
 }
 
 function memoize(sim, name, extra, computeFn) {
@@ -513,7 +514,15 @@ export function selectPoliticalSituation(sim) {
       label: p.label,
       parties: p.parties || [],
       partyNames: (p.parties || []).map(pid => POLITY_BY_ID.get(pid)?.name || pid),
-      status: p.status || 'active'
+      status: p.status || 'active',
+      proposedBy: p.proposedBy || null,
+      proposedDay: p.proposedDay || null,
+      responseDeadlineDay: p.responseDeadlineDay || null,
+      expiresDay: p.expiresDay || null,
+      terms: p.terms || null,
+      isPending: p.status === 'pending_response' || p.status === 'proposed',
+      isActive: p.status === 'active',
+      involvesPlayer: Array.isArray(p.parties) && p.parties.includes('garamov_domain')
     }));
 
     // Real rivalries derived directly from directedRelationships (rivalry >= 50)
@@ -531,14 +540,19 @@ export function selectPoliticalSituation(sim) {
         bondType: e.bondType || 'rival'
       }));
 
-    const electors = (s.politics?.electors || []).map(el => ({
-      id: el.id,
-      name: el.name,
-      seat: el.seat || el.title || '',
-      characterId: el.characterId || null,
-      support: Math.round(el.support ?? 0),
-      status: (el.support ?? 0) >= 65 ? 'Pledged' : (el.support ?? 0) >= 45 ? 'Weighing' : 'Withheld'
-    }));
+    const electors = (s.politics?.electors || []).map(el => {
+      const support = Math.round(el.eldarSupport ?? el.support ?? 0);
+      const isPledged = el.leaning === 'eldar_garamov';
+      return {
+        id: el.id,
+        name: el.name,
+        seat: el.seat || el.title || '',
+        characterId: el.characterId || null,
+        support,
+        leaning: el.leaning || 'undecided',
+        status: isPledged ? 'Pledged' : support >= 45 ? 'Weighing' : 'Withheld'
+      };
+    });
 
     return {
       available: true,

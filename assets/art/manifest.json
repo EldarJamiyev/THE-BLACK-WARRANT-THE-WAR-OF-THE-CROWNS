@@ -1,15 +1,32 @@
 {
-  "version": "3.0.0",
-  "description": "Organized artwork manifest for The Black Warrant: The War of the Crowns (77 curated JPGs: 58 characters, 11 locations, 8 factions + 58 character portrait WebP thumbs + 19 scene WebP variants)",
+  "version": "4.0.0",
+  "description": "Complete artwork manifest for The Black Warrant: The War of the Crowns (238 original JPG/JPEG plates: 106 characters & fauna, 123 locations & scenes, 9 factions; plus 77 derived WebP variants: 58 character portrait thumbs, 11 location WebPs, 8 faction WebPs; 119/120 canonical settlements illustrated, saints_rest uses fallback plate).",
   "totals": {
-    "jpg": 77,
-    "characters": 58,
-    "locations": 11,
-    "factions": 8,
+    "originalArtworks": 238,
+    "jpg": 238,
+    "characters": 106,
+    "locations": 123,
+    "factions": 9,
+    "derivedWebpTotal": 77,
     "characterThumbsWebp": 58,
-    "sceneWebp": 19
+    "locationWebp": 11,
+    "factionWebp": 8,
+    "sceneWebp": 19,
+    "canonicalSettlementsTotal": 120,
+    "canonicalSettlementsIllustrated": 119,
+    "missingDedicatedSettlementPlates": [
+      "saints_rest"
+    ]
   },
   "characters": {
+    "abbess-celeste-morn": {
+      "title": "Abbess Celeste Morn",
+      "path": "assets/art/characters/Abbess Celeste Morn.jpg"
+    },
+    "aga-baysal-of-the-wells": {
+      "title": "Aga Baysal of the Wells",
+      "path": "assets/art/characters/Aga Baysal of the Wells.jpg"
+    },
     "aldwin-crowe": {
       "title": "Chronicler Aldwin Crowe — Master of the Annals",
       "path": "assets/art/characters/aldwin-crowe.jpg",
@@ -19,6 +36,14 @@
       "title": "Aliya Jamiyeva — The Grand Duchess",
       "path": "assets/art/characters/aliya-jamiyeva.jpg",
       "webp": "assets/art/thumbs/aliya-jamiyeva.webp"
+    },
+    "arch-prelate-solon-vane-senior-canonist-of-the-orthodox-lantern-wing-lumenhold": {
+      "title": "Arch Prelate Solon Vane — Senior Canonist of the Orthodox Lantern Wing · Lumenhold",
+      "path": "assets/art/characters/Arch-Prelate Solon Vane — Senior Canonist of the Orthodox Lantern Wing · Lumenhold.jpg"
+    },
+    "archivist-qadir-al-senn": {
+      "title": "Archivist Qadir al Senn",
+      "path": "assets/art/characters/Archivist Qadir al-Senn.jpg"
     },
     "arslan-temur": {
       "title": "Khagan Arslan Temur — The Sky-Wolf",
@@ -35,15 +60,35 @@
       "path": "assets/art/characters/caelia-varden.jpg",
       "webp": "assets/art/thumbs/caelia-varden.webp"
     },
+    "captain-astrid-kelp-eye-mist-pilot-reefwatch-shoal-lighthouse": {
+      "title": "Captain Astrid Kelp Eye — Mist Pilot · Reefwatch Shoal Lighthouse",
+      "path": "assets/art/characters/Captain Astrid Kelp-Eye — Mist-Pilot · Reefwatch Shoal Lighthouse.jpg"
+    },
+    "captain-maeron-dusk-commander-of-the-crown-guard-royal-palace-defence": {
+      "title": "Captain Maeron Dusk — Commander of the Crown Guard · Royal Palace Defence",
+      "path": "assets/art/characters/Captain Maeron Dusk — Commander of the Crown Guard · Royal Palace Defence.jpg"
+    },
     "cassian-garamov": {
       "title": "Lord Cassian Garamov — Master of the Upper Keep",
       "path": "assets/art/characters/cassian-garamov.jpg",
       "webp": "assets/art/thumbs/cassian-garamov.webp"
     },
+    "castellan-boren-kael": {
+      "title": "Castellan Boren Kael",
+      "path": "assets/art/characters/Castellan Boren Kael.jpg"
+    },
     "cedric-ravenshield": {
       "title": "Cedric Ravenshield — Second of the Black Banner",
       "path": "assets/art/characters/cedric-ravenshield.jpg",
       "webp": "assets/art/thumbs/cedric-ravenshield.webp"
+    },
+    "chancellor-lady-mira-solen-imperial-chancellor-of-avarra-chair-of-the-pass-council": {
+      "title": "Chancellor Lady Mira Solen — Imperial Chancellor of Avarra · Chair of the Pass Council",
+      "path": "assets/art/characters/Chancellor Lady Mira Solen — Imperial Chancellor of Avarra · Chair of the Pass Council.jpg"
+    },
+    "commander-sorin-blackwater": {
+      "title": "Commander Sorin Blackwater",
+      "path": "assets/art/characters/Commander Sorin Blackwater.jpg"
     },
     "countess-elsbeth-of-goldmere": {
       "title": "Countess Elsbeth of Goldmere — Keeper of the Harvest",
@@ -60,10 +105,22 @@
       "path": "assets/art/characters/darius-varkhan.jpg",
       "webp": "assets/art/thumbs/darius-varkhan.webp"
     },
+    "duchess-consort-helena-of-veyrmark-mistress-of-the-neutrality-chancery-silvercross": {
+      "title": "Duchess Consort Helena of Veyrmark — Mistress of the Neutrality Chancery · Silvercross",
+      "path": "assets/art/characters/Duchess-Consort Helena of Veyrmark — Mistress of the Neutrality Chancery · Silvercross.jpeg"
+    },
     "duke-roderic-vael": {
       "title": "Duke Roderic Vael — The Iron Duke",
       "path": "assets/art/characters/duke-roderic-vael.jpg",
       "webp": "assets/art/thumbs/duke-roderic-vael.webp"
+    },
+    "edrin-vale-master-of-heralds-keeper-of-noble-charters": {
+      "title": "Edrin Vale — Master of Heralds · Keeper of Noble Charters",
+      "path": "assets/art/characters/Edrin Vale — Master of Heralds · Keeper of Noble Charters.jpg"
+    },
+    "edwyn-marr-the-high-justiciar-senior-jurist-of-the-high-throne": {
+      "title": "Edwyn Marr — The High Justiciar · Senior Jurist of the High Throne",
+      "path": "assets/art/characters/Edwyn Marr — The High Justiciar · Senior Jurist of the High Throne.jpg"
     },
     "eira-hald": {
       "title": "Eira Hald — Navigator Beyond the Chart",
@@ -85,6 +142,10 @@
       "path": "assets/art/characters/empress-seraphine-varkhan.jpg",
       "webp": "assets/art/thumbs/empress-seraphine-varkhan.webp"
     },
+    "foreman-varek-ironlung": {
+      "title": "Foreman Varek Ironlung",
+      "path": "assets/art/characters/Foreman Varek Ironlung.jpg"
+    },
     "garran-holt": {
       "title": "Marshal Garran Holt — Warden of Frostgate",
       "path": "assets/art/characters/garran-holt.jpg",
@@ -105,6 +166,10 @@
       "path": "assets/art/characters/grand-duke-othmar-of-veyrmark.jpg",
       "webp": "assets/art/thumbs/grand-duke-othmar-of-veyrmark.webp"
     },
+    "guildmistress-verena-bargewell-chair-of-the-five-mouths-delta-syndicate": {
+      "title": "Guildmistress Verena Bargewell — Chair of the Five Mouths Delta Syndicate",
+      "path": "assets/art/characters/Guildmistress Verena Bargewell — Chair of the Five-Mouths Delta Syndicate.jpg"
+    },
     "haakon-greywake": {
       "title": "Jarl Haakon Greywake — The Salt-Cleaver",
       "path": "assets/art/characters/haakon-greywake.jpg",
@@ -120,15 +185,35 @@
       "path": "assets/art/characters/hadrik-stonehand.jpg",
       "webp": "assets/art/thumbs/hadrik-stonehand.webp"
     },
+    "harbormaster-torbjorn-saltbeard": {
+      "title": "Harbormaster Torbjorn Saltbeard",
+      "path": "assets/art/characters/Harbormaster Torbjorn Saltbeard.jpg"
+    },
     "harlan-wycliffe": {
       "title": "Chancellor Harlan Wycliffe — High Jurist",
       "path": "assets/art/characters/harlan-wycliffe.jpg",
       "webp": "assets/art/thumbs/harlan-wycliffe.webp"
     },
+    "high-admiral-hakon-strom-commander-of-the-iron-boom-fleet-skeld-admiralty": {
+      "title": "High Admiral Hakon Strom — Commander of the Iron Boom Fleet · Skeld Admiralty",
+      "path": "assets/art/characters/High Admiral Hakon Strom — Commander of the Iron-Boom Fleet · Skeld Admiralty.jpg"
+    },
+    "high-steward-cassander-ordel-imperial-high-steward-brother-to-empress-talia-ordel": {
+      "title": "High Steward Cassander Ordel — Imperial High Steward · Brother to Empress Talia Ordel",
+      "path": "assets/art/characters/High Steward Cassander Ordel — Imperial High Steward · Brother to Empress Talia Ordel.jpeg"
+    },
     "his-holiness-aurelian-ix": {
       "title": "Pontiff-King Aurelian IX — Church of First Light",
       "path": "assets/art/characters/his-holiness-aurelian-ix.jpg",
       "webp": "assets/art/thumbs/his-holiness-aurelian-ix.webp"
+    },
+    "jarl-torsten-frostmane": {
+      "title": "Jarl Torsten Frostmane",
+      "path": "assets/art/characters/Jarl Torsten Frostmane.jpg"
+    },
+    "jorin-vass-the-river-marshal-commander-of-ordel-flotillas": {
+      "title": "Jorin Vass — The River Marshal · Commander of Ordel Flotillas",
+      "path": "assets/art/characters/Jorin Vass — The River Marshal · Commander of Ordel Flotillas.jpg"
     },
     "kael-draven": {
       "title": "Captain Kael Draven — Commander of the Vanguard",
@@ -150,10 +235,38 @@
       "path": "assets/art/characters/king-rovan-iii.jpg",
       "webp": "assets/art/thumbs/king-rovan-iii.webp"
     },
+    "lady-evelia-rosethorne-the-rose-of-blackthorne": {
+      "title": "Lady Evelia Rosethorne — The Rose of Blackthorne",
+      "path": "assets/art/characters/Lady Evelia Rosethorne — The Rose of Blackthorne.jpg"
+    },
+    "lady-eveline-rosenthal-the-silver-envoy": {
+      "title": "Lady Eveline Rosenthal — The Silver Envoy",
+      "path": "assets/art/characters/Lady Eveline Rosenthal — The Silver Envoy.jpg"
+    },
+    "lady-lyra-vayne-of-high-crag-the-lady-of-the-mountain-crest": {
+      "title": "Lady Lyra Vayne of High Crag — The Lady of the Mountain Crest",
+      "path": "assets/art/characters/Lady Lyra Vayne of High Crag — The Lady of the Mountain Crest.jpg"
+    },
+    "lady-mirena-vaust-the-queen-s-master-of-whispers-royal-intelligence-chief": {
+      "title": "Lady Mirena Vaust — The Queen's Master of Whispers · Royal Intelligence Chief",
+      "path": "assets/art/characters/Lady Mirena Vaust — The Queen's Master of Whispers · Royal Intelligence Chief.jpg"
+    },
     "lady-maerwynn-solmere": {
       "title": "Lady Maerwynn Solmere — The Forgotten Bloodline",
       "path": "assets/art/characters/lady-maerwynn-solmere.jpg",
       "webp": "assets/art/thumbs/lady-maerwynn-solmere.webp"
+    },
+    "lock-master-hesper-vane": {
+      "title": "Lock Master Hesper Vane",
+      "path": "assets/art/characters/Lock-Master Hesper Vane.jpg"
+    },
+    "lord-brennan-oakhart": {
+      "title": "Lord Brennan Oakhart",
+      "path": "assets/art/characters/Lord Brennan Oakhart.jpg"
+    },
+    "lord-chamberlain-othric-pell-master-of-the-valedorn-household": {
+      "title": "Lord Chamberlain Othric Pell — Master of the Valedorn Household",
+      "path": "assets/art/characters/Lord Chamberlain Othric Pell — Master of the Valedorn Household.jpg"
     },
     "lord-oswin-ironholt": {
       "title": "Lord Oswin Ironholt — Lord of Ironvale",
@@ -175,25 +288,69 @@
       "path": "assets/art/characters/maelin-thornhart.jpg",
       "webp": "assets/art/thumbs/maelin-thornhart.webp"
     },
+    "magister-lysa-quill-voice-of-the-chartered-cities-elector-of-valedorn": {
+      "title": "MAGISTER LYSA QUILL ; Voice of the Chartered Cities · Elector of Valedorn",
+      "path": "assets/art/characters/MAGISTER LYSA QUILL ; Voice of the Chartered Cities · Elector of Valedorn.jpg"
+    },
     "mahir-qadren": {
       "title": "Prince-Marshal Mahir Qadren — The Sun-Lance",
       "path": "assets/art/characters/mahir-qadren.jpg",
       "webp": "assets/art/thumbs/mahir-qadren.webp"
+    },
+    "marquess-valric-thornwall-warden-of-the-north": {
+      "title": "MARQUESS VALRIC THORNWALL ; Warden of the North",
+      "path": "assets/art/characters/MARQUESS VALRIC THORNWALL ; Warden of the North.jpg"
     },
     "marshal-severan-korr": {
       "title": "Marshal Severan Korr — Imperial Marshal",
       "path": "assets/art/characters/marshal-severan-korr.jpg",
       "webp": "assets/art/thumbs/marshal-severan-korr.webp"
     },
+    "master-banker-albrecht-silvermint-senior-assayist-of-the-silvercross-banking-guild": {
+      "title": "Master Banker Albrecht Silvermint — Senior Assayist of the Silvercross Banking Guild",
+      "path": "assets/art/characters/Master Banker Albrecht Silvermint — Senior Assayist of the Silvercross Banking Guild.jpg"
+    },
+    "master-corvin-hale-the-king-s-last-physician-senior-scholar-practitioner": {
+      "title": "Master Corvin Hale — The King's Last Physician · Senior Scholar Practitioner",
+      "path": "assets/art/characters/Master Corvin Hale — The King's Last Physician · Senior Scholar-Practitioner.jpg"
+    },
+    "master-severic-nhal-the-veiled-court-s-hand-discreet-intermediary": {
+      "title": "Master Severic Nhal — The Veiled Court's Hand · Discreet Intermediary",
+      "path": "assets/art/characters/Master Severic Nhal — The Veiled Court's Hand · Discreet Intermediary.jpg"
+    },
+    "mina-pell-the-merchant-s-ledger-heir-of-ordel-transport-guilds": {
+      "title": "Mina Pell — The Merchant's Ledger · Heir of Ordel Transport Guilds",
+      "path": "assets/art/characters/Mina Pell — The Merchant's Ledger · Heir of Ordel Transport Guilds.jpg"
+    },
+    "mistress-rowena-briar-factor-general-of-the-thornwald-timber-charcoal-guild": {
+      "title": "Mistress Rowena Briar — Factor General of the Thornwald Timber & Charcoal Guild",
+      "path": "assets/art/characters/Mistress Rowena Briar — Factor-General of the Thornwald Timber & Charcoal Guild.jpg"
+    },
     "mistress-elowen": {
       "title": "Mistress Elowen — Chief Chirurgeon & Herbalist",
       "path": "assets/art/characters/mistress-elowen.jpg",
       "webp": "assets/art/thumbs/mistress-elowen.webp"
     },
+    "mortuus": {
+      "title": "Mortuus",
+      "path": "assets/art/characters/Mortuus.jpg"
+    },
+    "nightfall-and-the-black-warrant-armor-the-weapons-and-armour-of-the-black-warrant": {
+      "title": "NIGHTFALL AND THE BLACK WARRANT ARMOR ; The Weapons and Armour of the Black Warrant",
+      "path": "assets/art/characters/NIGHTFALL AND THE BLACK WARRANT ARMOR ; The Weapons and Armour of the Black Warrant.jpg"
+    },
     "odran-voss": {
       "title": "Quartermaster Odran Voss — Master of Stores",
       "path": "assets/art/characters/odran-voss.jpg",
       "webp": "assets/art/thumbs/odran-voss.webp"
+    },
+    "pass-lord-davin-cragborn": {
+      "title": "Pass Lord Davin Cragborn",
+      "path": "assets/art/characters/Pass-Lord Davin Cragborn.jpg"
+    },
+    "prince-corin-avarenne-highland-heir-of-falcrest-warden-of-the-pass-guard": {
+      "title": "Prince Corin Avarenne — Highland Heir of Falcrest · Warden of the Pass Guard",
+      "path": "assets/art/characters/Prince Corin Avarenne — Highland Heir of Falcrest · Warden of the Pass-Guard.jpg"
     },
     "prince-edric-aldricson": {
       "title": "Prince Edric Aldricson — The Blood Heir",
@@ -220,6 +377,14 @@
       "path": "assets/art/characters/princess-amara-garam.jpg",
       "webp": "assets/art/thumbs/princess-amara-garam.webp"
     },
+    "provost-aldric-bell": {
+      "title": "Provost Aldric Bell",
+      "path": "assets/art/characters/Provost Aldric Bell.jpg"
+    },
+    "provost-gideon-of-the-river-ford-speaker-of-the-marcher-free-towns-league-assembly": {
+      "title": "Provost Gideon of the River Ford — Speaker of the Marcher Free Towns · League Assembly",
+      "path": "assets/art/characters/Provost Gideon of the River Ford — Speaker of the Marcher Free Towns · League Assembly.jpg"
+    },
     "queen-dowager-elenora-of-valedorn": {
       "title": "Queen Dowager Elenora of Valedorn",
       "path": "assets/art/characters/queen-dowager-elenora-of-valedorn.jpg",
@@ -235,10 +400,18 @@
       "path": "assets/art/characters/queen-marielle-valemont.jpg",
       "webp": "assets/art/thumbs/queen-marielle-valemont.webp"
     },
+    "renna-vale-the-engineer-who-opened-the-pass-imperial-roadwright": {
+      "title": "Renna Vale — The Engineer Who Opened the Pass · Imperial Roadwright",
+      "path": "assets/art/characters/Renna Vale — The Engineer Who Opened the Pass · Imperial Roadwright.jpg"
+    },
     "saran-temur": {
       "title": "Saran Temur — Keeper of the Clans",
       "path": "assets/art/characters/saran-temur.jpg",
       "webp": "assets/art/thumbs/saran-temur.webp"
+    },
+    "sela-fen-the-field-surgeon-s-oath-thornwald-triage-surgeon": {
+      "title": "Sela Fen — The Field Surgeon's Oath · Thornwald Triage Surgeon",
+      "path": "assets/art/characters/Sela Fen — The Field Surgeon's Oath · Thornwald Triage Surgeon.jpg"
     },
     "seraphine-ashford": {
       "title": "Lady Seraphine Ashford — Envoy of the River Marches",
@@ -255,6 +428,14 @@
       "path": "assets/art/characters/serella-garamov.jpg",
       "webp": "assets/art/thumbs/serella-garamov.webp"
     },
+    "shipwright-matron-freya-skarsdottir-master-of-the-saltspire-slipways-skeld-hull-guild": {
+      "title": "Shipwright Matron Freya Skarsdottir — Master of the Saltspire Slipways · Skeld Hull Guild",
+      "path": "assets/art/characters/Shipwright-Matron Freya Skarsdottir — Master of the Saltspire Slipways · Skeld Hull Guild.jpg"
+    },
+    "stewardess-maren-coldwell-the-outer-hall-clerk-frostgate-exterior-threshold": {
+      "title": "Stewardess Maren Coldwell — The Outer Hall Clerk · Frostgate Exterior Threshold",
+      "path": "assets/art/characters/Stewardess Maren Coldwell — The Outer-Hall Clerk · Frostgate Exterior Threshold.jpg"
+    },
     "talia-ordel": {
       "title": "Archon-Queen Talia Ordel — The Emerald Ledger",
       "path": "assets/art/characters/talia-ordel.jpg",
@@ -270,10 +451,18 @@
       "path": "assets/art/characters/torvan-keld.jpg",
       "webp": "assets/art/thumbs/torvan-keld.webp"
     },
+    "tumar-bek-the-unbowed-clan-lord-eastern-steppe-grazing-league": {
+      "title": "Tumar Bek — The Unbowed Clan Lord · Eastern Steppe Grazing League",
+      "path": "assets/art/characters/Tumar Bek — The Unbowed Clan Lord · Eastern Steppe Grazing League.jpg"
+    },
     "vaelora-varkhan": {
       "title": "Empress Dowager Vaelora Varkhan",
       "path": "assets/art/characters/vaelora-varkhan.jpg",
       "webp": "assets/art/thumbs/vaelora-varkhan.webp"
+    },
+    "vargan": {
+      "title": "Vargan",
+      "path": "assets/art/characters/Vargan.jpg"
     },
     "veyra-sorn": {
       "title": "Veyra Sorn — The Ashen Voice",
@@ -284,6 +473,18 @@
       "title": "Vhalzareth — Castellan of Hollow Crown Citadel",
       "path": "assets/art/characters/vhalzareth.jpg",
       "webp": "assets/art/thumbs/vhalzareth.webp"
+    },
+    "vizier-zahra-al-khalid-grand-vizier-of-the-aurevannis-chancery-ashen-treasury": {
+      "title": "Vizier Zahra al Khalid — Grand Vizier of the Aurevannis Chancery · Ashen Treasury",
+      "path": "assets/art/characters/Vizier Zahra al-Khalid — Grand Vizier of the Aurevannis Chancery · Ashen Treasury.jpeg"
+    },
+    "voivode-dragomir-vukovi-the-warden-of-the-river-marches": {
+      "title": "VOIVODE DRAGOMIR VUKOVIĆ ; The Warden of the River Marches",
+      "path": "assets/art/characters/VOIVODE DRAGOMIR VUKOVIĆ ; The Warden of the River Marches.jpg"
+    },
+    "wardeness-brenna-moss-keeper-of-the-hearth-oath-thornwald-guest-wayhouse": {
+      "title": "Wardeness Brenna Moss — Keeper of the Hearth Oath · Thornwald Guest Wayhouse",
+      "path": "assets/art/characters/Wardeness Brenna Moss — Keeper of the Hearth-Oath · Thornwald Guest Wayhouse.jpg"
     },
     "ysabet-marlowe": {
       "title": "Lady Ysabet Marlowe — Keeper of the Seal Roll",
@@ -302,63 +503,515 @@
     }
   },
   "locations": {
+    "altai-bazar-eastern-steppe-the-great-caravan-and-horse-market": {
+      "title": "Altai Bazar — Eastern Steppe · The Great Caravan and Horse Market",
+      "path": "assets/art/locations/Altai-Bazar — Eastern Steppe · The Great Caravan and Horse Market.jpeg"
+    },
+    "ashbourne-hold-the-western-frontier-seat": {
+      "title": "Ashbourne Hold — The Western Frontier Seat",
+      "path": "assets/art/locations/Ashbourne Hold — The Western Frontier Seat.jpeg"
+    },
+    "ashen-stair-fort-seasonal-high-pass-defence-keeper-of-the-black-stair-road": {
+      "title": "Ashen Stair Fort — Seasonal High Pass Defence · Keeper of the Black Stair Road",
+      "path": "assets/art/locations/Ashen Stair Fort — Seasonal High-Pass Defence · Keeper of the Black Stair Road.jpeg"
+    },
+    "ashmarket-the-brass-scales": {
+      "title": "Ashmarket — The Brass Scales",
+      "path": "assets/art/locations/Ashmarket — The Brass Scales.jpeg"
+    },
+    "ashpine-vale-the-woodcutters-ring": {
+      "title": "Ashpine Vale — The Woodcutters' Ring",
+      "path": "assets/art/locations/Ashpine Vale — The Woodcutters' Ring.jpeg"
+    },
+    "bargehaven-the-rope-yards": {
+      "title": "Bargehaven — The Rope Yards",
+      "path": "assets/art/locations/Bargehaven — The Rope-Yards.jpeg"
+    },
+    "bell-tower-vale-the-tithe-grange": {
+      "title": "Bell Tower Vale — The Tithe Grange",
+      "path": "assets/art/locations/Bell-Tower Vale — The Tithe-Grange.jpeg"
+    },
+    "black-hull-yards-the-tar-pits": {
+      "title": "Black Hull Yards — The Tar Pits",
+      "path": "assets/art/locations/Black-Hull Yards — The Tar-Pits.jpeg"
+    },
     "blackfen": {
       "title": "Blackfen — The Fortified Marsh Crossing",
       "path": "assets/art/locations/blackfen.jpg",
       "webp": "assets/art/locations/blackfen.webp"
+    },
+    "blackthorne-ward-the-seat-town-below": {
+      "title": "Blackthorne Ward — The Seat Town Below",
+      "path": "assets/art/locations/Blackthorne Ward — The Seat-Town Below.jpeg"
     },
     "blackthorne-keep": {
       "title": "Blackthorne Keep — Seat of House Garamov",
       "path": "assets/art/locations/blackthorne-keep.jpg",
       "webp": "assets/art/locations/blackthorne-keep.webp"
     },
+    "briarwatch-fort-the-thornwood-sentinel": {
+      "title": "Briarwatch Fort — The Thornwood Sentinel",
+      "path": "assets/art/locations/Briarwatch Fort — The Thornwood Sentinel.jpeg"
+    },
     "broken-arch-tiravel": {
       "title": "The Broken Arch of Tiravel",
       "path": "assets/art/locations/broken-arch-tiravel.jpg",
       "webp": "assets/art/locations/broken-arch-tiravel.webp"
+    },
+    "charcoal-line-the-woodland-defensive-belt": {
+      "title": "Charcoal Line — The Woodland Defensive Belt",
+      "path": "assets/art/locations/Charcoal Line — The Woodland Defensive Belt.jpeg"
+    },
+    "cinderforge-ashen-empire-the-great-foundry-settlement": {
+      "title": "Cinderforge — Ashen Empire · The Great Foundry Settlement",
+      "path": "assets/art/locations/Cinderforge — Ashen Empire · The Great Foundry Settlement.jpeg"
+    },
+    "cliffhaven-the-cold-anchorage": {
+      "title": "Cliffhaven — The Cold Anchorage",
+      "path": "assets/art/locations/Cliffhaven — The Cold Anchorage.jpeg"
+    },
+    "cloudbridge-avarran-high-empire-the-city-above-the-ravine": {
+      "title": "Cloudbridge — Avarran High Empire · The City Above the Ravine",
+      "path": "assets/art/locations/Cloudbridge — Avarran High Empire · The City Above the Ravine.jpeg"
+    },
+    "coldbrook-gorge-the-iron-span": {
+      "title": "Coldbrook Gorge — The Iron Span",
+      "path": "assets/art/locations/Coldbrook Gorge — The Iron Span.jpeg"
+    },
+    "copperhaven-the-burnt-copper-port": {
+      "title": "Copperhaven — The Burnt Copper Port",
+      "path": "assets/art/locations/Copperhaven — The Burnt-Copper Port.jpeg"
+    },
+    "crownbridge-the-royal-span": {
+      "title": "Crownbridge — The Royal Span",
+      "path": "assets/art/locations/Crownbridge — The Royal Span.jpeg"
+    },
+    "deepwood-mill-the-great-felling": {
+      "title": "Deepwood Mill — The Great Felling",
+      "path": "assets/art/locations/Deepwood Mill — The Great Felling.jpeg"
+    },
+    "direwatch-garam-empire-the-northern-sentinel-city": {
+      "title": "Direwatch — Garam Empire · The Northern Sentinel City",
+      "path": "assets/art/locations/Direwatch — Garam Empire · The Northern Sentinel City.jpeg"
+    },
+    "driftwood-bay-the-salvage-market": {
+      "title": "Driftwood Bay — The Salvage Market",
+      "path": "assets/art/locations/Driftwood Bay — The Salvage Market.jpeg"
+    },
+    "dustgate-fort-the-fortified-frontier-road": {
+      "title": "Dustgate Fort — The Fortified Frontier Road",
+      "path": "assets/art/locations/Dustgate Fort — The Fortified Frontier Road.jpeg"
+    },
+    "eagle-roost-beacon-the-mountain-signal-tower": {
+      "title": "Eagle Roost Beacon — The Mountain Signal Tower",
+      "path": "assets/art/locations/Eagle-Roost Beacon — The Mountain Signal Tower.jpeg"
+    },
+    "eastwind-ridge-the-exposed-steppe-signal-position": {
+      "title": "Eastwind Ridge — The Exposed Steppe Signal Position",
+      "path": "assets/art/locations/Eastwind Ridge — The Exposed Steppe Signal Position.jpeg"
+    },
+    "elyrath-ruins-sunken-first-seat": {
+      "title": "Elyrath Ruins — Sunken First Seat",
+      "path": "assets/art/locations/Elyrath Ruins — Sunken First Seat.jpeg"
+    },
+    "emberwatch-citadel-the-furnace-ridge-defence": {
+      "title": "Emberwatch Citadel — The Furnace Ridge Defence",
+      "path": "assets/art/locations/Emberwatch Citadel — The Furnace-Ridge Defence.jpeg"
+    },
+    "falcon-s-nest-the-high-eyrie-fortress": {
+      "title": "Falcon's Nest — The High Eyrie Fortress",
+      "path": "assets/art/locations/Falcon's Nest — The High-Eyrie Fortress.jpeg"
+    },
+    "falcrest-avarran-high-empire-the-fortress-capital-of-the-mountain-passes": {
+      "title": "Falcrest — Avarran High Empire · The Fortress Capital of the Mountain Passes",
+      "path": "assets/art/locations/Falcrest — Avarran High Empire · The Fortress Capital of the Mountain Passes.jpeg"
+    },
+    "five-mouths-port-ordel-empire-the-great-estuary-and-river-junction": {
+      "title": "Five Mouths Port — Ordel Empire · The Great Estuary and River Junction",
+      "path": "assets/art/locations/Five-Mouths Port — Ordel Empire · The Great Estuary and River Junction.jpeg"
+    },
+    "floodgate-keep-the-guardian-of-the-river-gates": {
+      "title": "Floodgate Keep — The Guardian of the River Gates",
+      "path": "assets/art/locations/Floodgate Keep — The Guardian of the River Gates.jpeg"
+    },
+    "frostgate-citadel-the-main-authorized-entrance-mountain-pass-inspection-fortress": {
+      "title": "Frostgate Citadel — The Main Authorized Entrance · Mountain Pass Inspection Fortress",
+      "path": "assets/art/locations/Frostgate Citadel — The Main Authorized Entrance · Mountain-Pass Inspection Fortress.jpeg"
+    },
+    "frostgate-outer-hall-the-uncrossed-threshold": {
+      "title": "Frostgate Outer Hall — The Uncrossed Threshold",
+      "path": "assets/art/locations/Frostgate Outer Hall — The Uncrossed Threshold.jpeg"
+    },
+    "frostspire-bastion-the-frozen-mountain-stronghold": {
+      "title": "Frostspire Bastion — The Frozen Mountain Stronghold",
+      "path": "assets/art/locations/Frostspire Bastion — The Frozen Mountain Stronghold.jpeg"
     },
     "garamov-domain": {
       "title": "The Garamov Domain — Night's Crown & Mountain Sovereignty",
       "path": "assets/art/locations/garamov-domain.jpg",
       "webp": "assets/art/locations/garamov-domain.webp"
     },
+    "golden-stirrup-the-horse-breeders-vale": {
+      "title": "Golden Stirrup — The Horse Breeders' Vale",
+      "path": "assets/art/locations/Golden Stirrup — The Horse-Breeders' Vale.jpeg"
+    },
     "goldmere": {
       "title": "Goldmere — The Granary of Power",
       "path": "assets/art/locations/goldmere.jpg",
       "webp": "assets/art/locations/goldmere.webp"
+    },
+    "grainlock-the-dry-silos": {
+      "title": "Grainlock — The Dry Silos",
+      "path": "assets/art/locations/Grainlock — The Dry Silos.jpeg"
+    },
+    "grey-pass-bastion-the-stone-gate-of-the-high-mountains": {
+      "title": "Grey Pass Bastion — The Stone Gate of the High Mountains",
+      "path": "assets/art/locations/Grey Pass Bastion — The Stone Gate of the High Mountains.jpeg"
+    },
+    "greybridge-bastion-western-river-defence-guardian-of-the-crossing": {
+      "title": "Greybridge Bastion — Western River Defence · Guardian of the Crossing",
+      "path": "assets/art/locations/Greybridge Bastion — Western River Defence · Guardian of the Crossing.jpeg"
+    },
+    "greysea-watch-the-northern-coastal-sentinel": {
+      "title": "Greysea Watch — The Northern Coastal Sentinel",
+      "path": "assets/art/locations/Greysea Watch — The Northern Coastal Sentinel.jpeg"
+    },
+    "greywake-haven-haakon-s-anchorage": {
+      "title": "Greywake Haven — Haakon's Anchorage",
+      "path": "assets/art/locations/Greywake Haven — Haakon's Anchorage.jpeg"
+    },
+    "grimwater-basin-the-mill-sluice": {
+      "title": "Grimwater Basin — The Mill Sluice",
+      "path": "assets/art/locations/Grimwater Basin — The Mill-Sluice.jpeg"
+    },
+    "hearth-oath-wayhouse-the-guest-sanctuary": {
+      "title": "Hearth Oath Wayhouse — The Guest Sanctuary",
+      "path": "assets/art/locations/Hearth-Oath Wayhouse — The Guest-Sanctuary.jpeg"
+    },
+    "herring-s-rest-the-smokehouse-isle": {
+      "title": "Herring's Rest — The Smokehouse Isle",
+      "path": "assets/art/locations/Herring's Rest — The Smokehouse Isle.jpeg"
+    },
+    "high-wind-wayhouse-the-sheltered-turn": {
+      "title": "High Wind Wayhouse — The Sheltered Turn",
+      "path": "assets/art/locations/High-Wind Wayhouse — The Sheltered Turn.jpeg"
+    },
+    "highmeadow-the-king-s-pasture": {
+      "title": "Highmeadow — The King's Pasture",
+      "path": "assets/art/locations/Highmeadow — The King's Pasture.jpeg"
     },
     "hollow-crown-citadel": {
       "title": "Vhalzareth's Hollow Crown Citadel — The Ancient Threat",
       "path": "assets/art/locations/hollow-crown-citadel.jpg",
       "webp": "assets/art/locations/hollow-crown-citadel.webp"
     },
+    "huntsman-s-rest-the-antler-shrine": {
+      "title": "Huntsman's Rest — The Antler Shrine",
+      "path": "assets/art/locations/Huntsman's Rest — The Antler Shrine.jpeg"
+    },
+    "iron-arch-the-passwrights-town": {
+      "title": "Iron Arch — The Passwrights' Town",
+      "path": "assets/art/locations/Iron-Arch — The Passwrights' Town.jpeg"
+    },
+    "iron-hoof-ford-the-ordel-approach": {
+      "title": "Iron Hoof Ford — The Ordel Approach",
+      "path": "assets/art/locations/Iron-Hoof Ford — The Ordel Approach.jpeg"
+    },
+    "iron-tide-fortress-the-iron-coast-defence": {
+      "title": "Iron Tide Fortress — The Iron Coast Defence",
+      "path": "assets/art/locations/Iron-Tide Fortress — The Iron Coast Defence.jpeg"
+    },
+    "ironbark-hollow-the-charcoal-vale": {
+      "title": "Ironbark Hollow — The Charcoal Vale",
+      "path": "assets/art/locations/Ironbark Hollow — The Charcoal Vale.jpeg"
+    },
+    "ironcrag-garam-empire-the-mountain-stronghold-of-the-iron-ridges": {
+      "title": "Ironcrag — Garam Empire · The Mountain Stronghold of the Iron Ridges",
+      "path": "assets/art/locations/Ironcrag — Garam Empire · The Mountain Stronghold of the Iron Ridges.jpeg"
+    },
+    "ironvale-elector-territory-under-the-high-throne-the-mining-and-foundry-centre": {
+      "title": "Ironvale — Elector Territory under the High Throne · The Mining and Foundry Centre",
+      "path": "assets/art/locations/Ironvale — Elector Territory under the High Throne · The Mining and Foundry Centre.jpeg"
+    },
+    "ironvein-redoubt-garamov-domain-mining-and-industrial-junction": {
+      "title": "Ironvein Redoubt — Garamov Domain · Mining and Industrial Junction",
+      "path": "assets/art/locations/Ironvein Redoubt — Garamov Domain · Mining and Industrial Junction.jpeg"
+    },
+    "kara-kuduk-the-seven-deep-cisterns": {
+      "title": "Kara Kuduk — The Seven Deep Cisterns",
+      "path": "assets/art/locations/Kara-Kuduk — The Seven Deep Cisterns.jpeg"
+    },
+    "keld-s-ford-the-wolf-s-crossing": {
+      "title": "Keld's Ford — The Wolf's Crossing",
+      "path": "assets/art/locations/Keld's Ford — The Wolf's Crossing.jpeg"
+    },
+    "king-s-reach-the-lion-s-pier": {
+      "title": "King's Reach — The Lion's Pier",
+      "path": "assets/art/locations/King's Reach — The Lion's Pier.jpeg"
+    },
+    "kraken-s-reach-skeld-maritime-empire-the-great-northern-harbour-capital": {
+      "title": "Kraken's Reach — Skeld Maritime Empire · The Great Northern Harbour Capital",
+      "path": "assets/art/locations/Kraken's Reach — Skeld Maritime Empire · The Great Northern Harbour Capital.jpeg"
+    },
+    "lion-s-rest-the-old-testament-cloister": {
+      "title": "Lion's Rest — The Old Testament Cloister",
+      "path": "assets/art/locations/Lion's Rest — The Old Testament Cloister.jpeg"
+    },
+    "lumenhold-the-theocratic-crown-state-seat-of-the-pontiff-king": {
+      "title": "Lumenhold — The Theocratic Crown State · Seat of the Pontiff King",
+      "path": "assets/art/locations/Lumenhold — The Theocratic Crown-State · Seat of the Pontiff-King.jpeg"
+    },
+    "markstone-the-estate-hold": {
+      "title": "Markstone — The Estate Hold",
+      "path": "assets/art/locations/Markstone — The Estate-Hold.jpeg"
+    },
+    "millreach-the-hundred-wheels": {
+      "title": "Millreach — The Hundred Wheels",
+      "path": "assets/art/locations/Millreach — The Hundred Wheels.jpeg"
+    },
+    "moat-ashcombe-the-twin-basalt-watchtowers-blackfen-marsh-causeway": {
+      "title": "Moat Ashcombe — The Twin Basalt Watchtowers · Blackfen Marsh Causeway",
+      "path": "assets/art/locations/Moat Ashcombe — The Twin Basalt Watchtowers · Blackfen Marsh Causeway.jpeg"
+    },
+    "mossbridge-the-green-span": {
+      "title": "Mossbridge — The Green Span",
+      "path": "assets/art/locations/Mossbridge — The Green Span.jpeg"
+    },
+    "northmark-depot-the-frozen-pantry": {
+      "title": "Northmark Depot — The Frozen Pantry",
+      "path": "assets/art/locations/Northmark Depot — The Frozen Pantry.jpeg"
+    },
+    "oarsman-s-rest-the-reed-hamlet": {
+      "title": "Oarsman's Rest — The Reed Hamlet",
+      "path": "assets/art/locations/Oarsman's Rest — The Reed-Hamlet.jpeg"
+    },
+    "ordu-tengir-eastern-steppe-imperial-assembly-seat-the-city-that-moves-with-the-seasons": {
+      "title": "Ordu Tengir — Eastern Steppe Imperial Assembly Seat · The City That Moves with the Seasons",
+      "path": "assets/art/locations/Ordu-Tengir — Eastern Steppe Imperial Assembly Seat · The City That Moves with the Seasons.jpeg"
+    },
+    "othmar-s-ford-the-old-charter-span": {
+      "title": "Othmar's Ford — The Old Charter Span",
+      "path": "assets/art/locations/Othmar's Ford — The Old Charter Span.jpeg"
+    },
+    "outer-sounding-the-chart-rock": {
+      "title": "Outer Sounding — The Chart Rock",
+      "path": "assets/art/locations/Outer Sounding — The Chart-Rock.jpeg"
+    },
+    "palehorn-crossing-gate-of-the-south": {
+      "title": "Palehorn Crossing — Gate of the South",
+      "path": "assets/art/locations/Palehorn Crossing — Gate of the South.jpeg"
+    },
+    "pilgrim-s-crossing-the-sanctuary-ford": {
+      "title": "Pilgrim's Crossing — The Sanctuary Ford",
+      "path": "assets/art/locations/Pilgrim's Crossing — The Sanctuary Ford.jpeg"
+    },
+    "pinefall-the-resin-stand": {
+      "title": "Pinefall — The Resin Stand",
+      "path": "assets/art/locations/Pinefall — The Resin Stand.jpeg"
+    },
+    "qara-tash-the-black-stone-stronghold": {
+      "title": "Qara Tash — The Black Stone Stronghold",
+      "path": "assets/art/locations/Qara-Tash — The Black Stone Stronghold.jpeg"
+    },
+    "quillspire-ashen-empire-the-city-of-scholars-and-imperial-records": {
+      "title": "Quillspire — Ashen Empire · The City of Scholars and Imperial Records",
+      "path": "assets/art/locations/Quillspire — Ashen Empire · The City of Scholars and Imperial Records.jpeg"
+    },
+    "rainshadow-thornwald-empire-the-sheltered-forest-city": {
+      "title": "Rainshadow — Thornwald Empire · The Sheltered Forest City",
+      "path": "assets/art/locations/Rainshadow — Thornwald Empire · The Sheltered Forest City.jpeg"
+    },
+    "red-grass-encampment-tumar-bek-s-pasture": {
+      "title": "Red Grass Encampment — Tumar Bek's Pasture",
+      "path": "assets/art/locations/Red-Grass Encampment — Tumar Bek's Pasture.jpeg"
+    },
+    "redbank-the-clay-dyke": {
+      "title": "Redbank — The Clay Dyke",
+      "path": "assets/art/locations/Redbank — The Clay-Dyke.jpeg"
+    },
+    "redmill-market-the-charter-crossroads": {
+      "title": "Redmill Market — The Charter Crossroads",
+      "path": "assets/art/locations/Redmill Market — The Charter Crossroads.jpeg"
+    },
+    "redstone-the-builders-pit": {
+      "title": "Redstone — The Builders' Pit",
+      "path": "assets/art/locations/Redstone — The Builders' Pit.jpeg"
+    },
+    "reefwatch-the-sounding-lantern": {
+      "title": "Reefwatch — The Sounding Lantern",
+      "path": "assets/art/locations/Reefwatch — The Sounding-Lantern.jpeg"
+    },
     "rimegard": {
       "title": "Rimegard & Frostgate Frontier",
       "path": "assets/art/locations/rimegard.jpg",
       "webp": "assets/art/locations/rimegard.webp"
+    },
+    "rimewatch-fort-northern-observation-and-emergency-shelter": {
+      "title": "Rimewatch Fort — Northern Observation and Emergency Shelter",
+      "path": "assets/art/locations/Rimewatch Fort — Northern Observation and Emergency Shelter.jpeg"
+    },
+    "saltpan-waystation-the-white-wells": {
+      "title": "Saltpan Waystation — The White Wells",
+      "path": "assets/art/locations/Saltpan Waystation — The White Wells.jpeg"
+    },
+    "saltspire-port-skeld-empire-the-great-salt-and-maritime-trading-port": {
+      "title": "Saltspire Port — Skeld Empire · The Great Salt and Maritime Trading Port",
+      "path": "assets/art/locations/Saltspire Port — Skeld Empire · The Great Salt and Maritime Trading Port.jpeg"
+    },
+    "scholars-ford-the-ink-bridge": {
+      "title": "Scholars' Ford — The Ink Bridge",
+      "path": "assets/art/locations/Scholars' Ford — The Ink-Bridge.jpeg"
     },
     "sea-wall-krakens-reach": {
       "title": "The Sea-Wall of Kraken's Reach",
       "path": "assets/art/locations/sea-wall-krakens-reach.jpg",
       "webp": "assets/art/locations/sea-wall-krakens-reach.webp"
     },
+    "sea-wolf-cove-the-reavers-shelf": {
+      "title": "Sea Wolf Cove — The Reavers' Shelf",
+      "path": "assets/art/locations/Sea-Wolf Cove — The Reavers' Shelf.jpeg"
+    },
+    "silvercross-sovereign-crown-of-veyrmark-the-grand-duke-s-seat": {
+      "title": "Silvercross — Sovereign Crown of Veyrmark · The Grand Duke's Seat",
+      "path": "assets/art/locations/Silvercross — Sovereign Crown of Veyrmark · The Grand Duke's Seat.jpeg"
+    },
+    "silverford-the-guarded-river-crossing": {
+      "title": "Silverford — The Guarded River Crossing",
+      "path": "assets/art/locations/Silverford — The Guarded River Crossing.jpeg"
+    },
+    "slatepeak-the-silver-vein": {
+      "title": "Slatepeak — The Silver Vein",
+      "path": "assets/art/locations/Slatepeak — The Silver Vein.jpeg"
+    },
+    "sluicehaven-ordel-empire-the-great-waterworks-city": {
+      "title": "Sluicehaven — Ordel Empire · The Great Waterworks City",
+      "path": "assets/art/locations/Sluicehaven — Ordel Empire · The Great Waterworks City.jpeg"
+    },
+    "snowveil-abbey-hospice-of-the-cold": {
+      "title": "Snowveil Abbey — Hospice of the Cold",
+      "path": "assets/art/locations/Snowveil Abbey — Hospice of the Cold.jpeg"
+    },
+    "solis-vane-ashen-empire-the-sunward-city-of-the-high-plateau": {
+      "title": "Solis Vane — Ashen Empire · The Sunward City of the High Plateau",
+      "path": "assets/art/locations/Solis-Vane — Ashen Empire · The Sunward City of the High Plateau.jpeg"
+    },
+    "southcape-beacon-the-southern-lantern": {
+      "title": "Southcape Beacon — The Southern Lantern",
+      "path": "assets/art/locations/Southcape Beacon — The Southern Lantern.jpeg"
+    },
+    "southwatch-keep-the-southern-royal-approach": {
+      "title": "Southwatch Keep — The Southern Royal Approach",
+      "path": "assets/art/locations/Southwatch Keep — The Southern Royal Approach.jpeg"
+    },
+    "stag-s-leap-keep-thornwald-empire-the-forest-cliff-stronghold": {
+      "title": "Stag's Leap Keep — Thornwald Empire · The Forest Cliff Stronghold",
+      "path": "assets/art/locations/Stag's Leap Keep — Thornwald Empire · The Forest Cliff Stronghold.jpeg"
+    },
+    "stoneherd-the-goat-terraces": {
+      "title": "Stoneherd — The Goat Terraces",
+      "path": "assets/art/locations/Stoneherd — The Goat-Terraces.jpeg"
+    },
+    "stormcoast-cove-the-timber-slip": {
+      "title": "Stormcoast Cove — The Timber Slip",
+      "path": "assets/art/locations/Stormcoast Cove — The Timber-Slip.jpeg"
+    },
+    "stormkeel-skeld-empire-the-northern-shipbuilding-city": {
+      "title": "Stormkeel — Skeld Empire · The Northern Shipbuilding City",
+      "path": "assets/art/locations/Stormkeel — Skeld Empire · The Northern Shipbuilding City.jpeg"
+    },
     "sun-dial-citadel-ordu-tengir": {
       "title": "The Sun-Dial Citadel of Ordu-Tengir",
       "path": "assets/art/locations/sun-dial-citadel-ordu-tengir.jpg",
       "webp": "assets/art/locations/sun-dial-citadel-ordu-tengir.webp"
+    },
+    "sunwell-the-cistern-hamlet": {
+      "title": "Sunwell — The Cistern Hamlet",
+      "path": "assets/art/locations/Sunwell — The Cistern-Hamlet.jpeg"
+    },
+    "temur-s-stand-the-fortified-steppe-encampment": {
+      "title": "Temur's Stand — The Fortified Steppe Encampment",
+      "path": "assets/art/locations/Temur's Stand — The Fortified Steppe Encampment.jpeg"
+    },
+    "the-island-of-exiles-remote-penal-island-and-guarded-landing": {
+      "title": "The Island of Exiles — Remote Penal Island and Guarded Landing",
+      "path": "assets/art/locations/The Island of Exiles — Remote Penal Island and Guarded Landing.jpeg"
     },
     "the-monolith": {
       "title": "The Monolith of the First Compact",
       "path": "assets/art/locations/the-monolith.jpg",
       "webp": "assets/art/locations/the-monolith.webp"
     },
+    "thornhall-thornwald-empire-the-capital-beneath-the-ancient-forest": {
+      "title": "Thornhall — Thornwald Empire · The Capital Beneath the Ancient Forest",
+      "path": "assets/art/locations/Thornhall — Thornwald Empire · The Capital Beneath the Ancient Forest.jpeg"
+    },
+    "thornwall-keep-the-frontier-council-stronghold": {
+      "title": "Thornwall Keep — The Frontier Council Stronghold",
+      "path": "assets/art/locations/Thornwall Keep — The Frontier Council Stronghold.jpeg"
+    },
+    "thornwell-vale-of-barley": {
+      "title": "Thornwell — Vale of Barley",
+      "path": "assets/art/locations/Thornwell — Vale of Barley.jpeg"
+    },
+    "tiravel-ordel-river-empire-the-great-river-capital": {
+      "title": "Tiravel — Ordel River Empire · The Great River Capital",
+      "path": "assets/art/locations/Tiravel — Ordel River Empire · The Great River Capital.jpeg"
+    },
+    "troutmarket-ordel-empire-the-river-fisheries-and-grain-exchange": {
+      "title": "Troutmarket — Ordel Empire · The River Fisheries and Grain Exchange",
+      "path": "assets/art/locations/Troutmarket — Ordel Empire · The River Fisheries and Grain Exchange.jpeg"
+    },
+    "valedorn-the-high-capital-exterior-panorama-of-the-high-throne": {
+      "title": "Valedorn — The High Capital · Exterior Panorama of the High Throne",
+      "path": "assets/art/locations/Valedorn — The High Capital · Exterior Panorama of the High Throne.jpeg"
+    },
     "valedorn": {
       "title": "Valedorn — The High Throne of All Crowns",
       "path": "assets/art/locations/valedorn.jpg",
       "webp": "assets/art/locations/valedorn.webp"
+    },
+    "varkhan-s-crossing-the-paved-ford": {
+      "title": "Varkhan's Crossing — The Paved Ford",
+      "path": "assets/art/locations/Varkhan's Crossing — The Paved Ford.jpeg"
+    },
+    "vukovi-riverwatch-the-river-marches-fortified-crossing": {
+      "title": "Vuković Riverwatch — The River Marches' Fortified Crossing",
+      "path": "assets/art/locations/Vuković Riverwatch — The River Marches' Fortified Crossing.jpeg"
+    },
+    "whitebarrow-terrace-of-seed": {
+      "title": "Whitebarrow — Terrace of Seed",
+      "path": "assets/art/locations/Whitebarrow — Terrace of Seed.jpeg"
+    },
+    "whitebridge-the-quarry-crossing": {
+      "title": "Whitebridge — The Quarry Crossing",
+      "path": "assets/art/locations/Whitebridge — The Quarry Crossing.jpeg"
+    },
+    "widow-s-notch-sealfort-the-closed-frontier-and-condemned-track": {
+      "title": "Widow's Notch Sealfort — The Closed Frontier and Condemned Track",
+      "path": "assets/art/locations/Widow's Notch Sealfort — The Closed Frontier and Condemned Track.jpeg"
+    },
+    "willowbend-ferries-the-broad-crossing": {
+      "title": "Willowbend Ferries — The Broad Crossing",
+      "path": "assets/art/locations/Willowbend Ferries — The Broad Crossing.jpeg"
+    },
+    "windhorse-ford-the-dust-gate": {
+      "title": "Windhorse Ford — The Dust Gate",
+      "path": "assets/art/locations/Windhorse Ford — The Dust-Gate.jpeg"
+    },
+    "wolfcross-trackers-oath": {
+      "title": "Wolfcross — Trackers' Oath",
+      "path": "assets/art/locations/Wolfcross — Trackers' Oath.jpeg"
+    },
+    "wolfhaven-the-sledge-town": {
+      "title": "Wolfhaven — The Sledge Town",
+      "path": "assets/art/locations/Wolfhaven — The Sledge-Town.jpeg"
     }
   },
   "factions": {
+    "aurevannis-modern-ashen-empire-the-imperial-seat-of-darius-varkhan": {
+      "title": "Aurevannis — Modern Ashen Empire · The Imperial Seat of Darius Varkhan",
+      "path": "assets/art/factions/Aurevannis — Modern Ashen Empire · The Imperial Seat of Darius Varkhan.jpg"
+    },
     "black-banner-war-council": {
       "title": "The Black Banner War Council",
       "path": "assets/art/factions/black-banner-war-council.jpg",

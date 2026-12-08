@@ -343,6 +343,16 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
     df.reservistDaysActive = 0;
   }
 
+  // Post-battle operational fatigue recovery & high-fatigue strain
+  if (typeof bb.operationalFatigue === 'number' && bb.operationalFatigue > 0) {
+    const recovery = (atFriendlyDepot || pp.isEncamped) ? 6 : 2;
+    bb.operationalFatigue = Math.max(0, bb.operationalFatigue - recovery);
+    if (bb.operationalFatigue >= 55 && !atFriendlyDepot && !pp.isEncamped) {
+      bb.morale = Math.max(15, bb.morale - 2);
+      events.push(`Post-battle exhaustion (${bb.operationalFatigue}% operational fatigue) weighs on Black Banner ranks.`);
+    }
+  }
+
   return { dailyGrainNeedT, dailyFodderNeedT, events };
 }
 
@@ -394,11 +404,23 @@ export function applyTacticalAftermath(logistics, aftermath) {
     ? Math.min(100, bb.morale + 7)
     : Math.max(15, bb.morale - 10);
 
+  // Persist post-battle operational fatigue and combat equipment wear so battle victories still incur physical strain
+  const fatigueAdded = aftermath?.outcome === 'victory' ? 14 : 22;
+  bb.fatigue = Math.min(100, (bb.fatigue || 0) + fatigueAdded);
+  bb.operationalFatigue = Math.min(100, (bb.operationalFatigue || 0) + (aftermath?.outcome === 'victory' ? 12 : 20));
+  if (logistics.equipment?.durability && logistics.equipment.activeOutfit) {
+    const activeOutfit = logistics.equipment.activeOutfit;
+    const wear = aftermath?.outcome === 'victory' ? 4 : 7;
+    logistics.equipment.durability[activeOutfit] = Math.max(10, (logistics.equipment.durability[activeOutfit] ?? 100) - wear);
+  }
+
   return {
     fatalities: actualDeduct,
     permanentDeathsTotal: bb.permanentDeaths,
     woundedAdded: recoverable,
-    remainingStrength: bb.mobilizedStrength
+    remainingStrength: bb.mobilizedStrength,
+    fatigueAdded,
+    operationalFatigue: bb.operationalFatigue
   };
 }
 

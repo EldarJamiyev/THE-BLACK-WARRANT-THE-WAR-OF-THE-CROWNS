@@ -147,15 +147,22 @@ export function validateAndExecuteAIActions(sim, proposedActions = [], actorPoli
         rejected.push({ command: cmd, reason: 'Only Grand Duke Eldar may decree Garamov Domain ordinances.' });
         continue;
       }
+      const policy = String(params.policy || params.ordinance || '').trim();
+      if (['regulated', 'prohibition', 'strict_compact', 'open_trade_yard'].includes(policy)) {
+        sim.enqueueCommand({ type: 'SET_ORDINANCE', policy });
+        sim.flushCommandQueue();
+        accepted.push({ command: cmd, summary: `Decreed Garamov Domain municipal ordinance: ${policy}.` });
+        continue;
+      }
       const taxRate = Number(params.taxRatePct ?? params.rate);
       if (Number.isFinite(taxRate)) {
-        const bounded = Math.max(5, Math.min(20, Math.round(taxRate)));
+        const bounded = Math.max(6, Math.min(16, Math.round(taxRate)));
         sim.enqueueCommand({ type: 'SET_TAX_RATE', rate: bounded });
         sim.flushCommandQueue();
         accepted.push({ command: cmd, summary: `Decreed Garamov Domain tax ordinance at ${bounded}%.` });
         continue;
       }
-      rejected.push({ command: cmd, reason: 'SET_ORDINANCE requires a numeric taxRatePct/rate parameter (5-20%).' });
+      rejected.push({ command: cmd, reason: 'SET_ORDINANCE requires a valid municipal policy or numeric taxRatePct/rate parameter.' });
       continue;
     }
 

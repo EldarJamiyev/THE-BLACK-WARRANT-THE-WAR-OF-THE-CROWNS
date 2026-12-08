@@ -816,7 +816,10 @@ export class TacticalBattleEngine {
           sx: u.x, sy: u.y, tx: nearest.x, ty: nearest.y
         });
         if (this.battleMarks.length < 80) {
-          this.battleMarks.push({ x: nearest.x + (Math.random() - 0.5) * 32, y: nearest.y + (Math.random() - 0.5) * 24, angle: Math.atan2(nearest.y - u.y, nearest.x - u.x) });
+          const markSeed = this.battleMarks.length * 37 + Math.round(u.x) * 13 + Math.round(nearest.y) * 7 + Math.round(this.elapsedSec * 10);
+          const jx = (((markSeed * 1103515245 + 12345) & 0x7fffffff) % 100) / 100 - 0.5;
+          const jy = (((markSeed * 214013 + 2531011) & 0x7fffffff) % 100) / 100 - 0.5;
+          this.battleMarks.push({ x: nearest.x + jx * 32, y: nearest.y + jy * 24, angle: Math.atan2(nearest.y - u.y, nearest.x - u.x) });
         }
       }
 
@@ -895,10 +898,12 @@ export class TacticalBattleEngine {
 
     const triageBonus = Math.min(0.23, ((this.skillModifiers?.woundedRecoveryPct || 0) / 100) * 0.5);
     const recoverFrac = Math.min(0.88, 0.65 + triageBonus);
+    const scenarioId = this.scenario.baseScenarioId || this.scenario.id;
 
     this.aftermath = {
+      battleId: `battle_${scenarioId}_${this.locationId || 'field'}_${Math.round(this.elapsedSec * 10)}_${pRemaining}_${eRemaining}`,
       outcome,
-      scenarioId: this.scenario.baseScenarioId || this.scenario.id,
+      scenarioId,
       locationId: this.locationId || null,
       title: this.scenario.title,
       elapsedSec: Math.round(this.elapsedSec),

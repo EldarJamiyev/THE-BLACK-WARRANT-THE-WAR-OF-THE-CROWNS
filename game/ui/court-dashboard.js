@@ -288,11 +288,24 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
             ` : ''}
 
             ${politics.pacts.length ? `
-              <div class="intel-subhead">Active Diplomatic Pacts (${politics.pacts.length})</div>
-              ${politics.pacts.slice(0, 5).map(pt => `
-                <div class="kv-row">
-                  <span>${esc(pt.label)}</span>
-                  <strong class="tabular">${esc(pt.status.toUpperCase())}</strong>
+              <div class="intel-subhead">Diplomatic Pacts &amp; Proposals (${politics.pacts.length})</div>
+              ${politics.pacts.slice(0, 6).map(pt => `
+                <div class="intel-row-item" style="padding:6px 0">
+                  <div class="kv-row">
+                    <span>${esc(pt.label)}</span>
+                    <strong class="tabular" style="color:${pt.status === 'active' ? 'var(--emerald)' : pt.isPending ? 'var(--gold-bright)' : 'var(--crimson)'}">${esc(pt.status.toUpperCase())}</strong>
+                  </div>
+                  ${pt.terms ? `<div class="intel-row-sub">${esc(pt.terms)}${pt.responseDeadlineDay && pt.isPending ? ` · Reply by Day ${pt.responseDeadlineDay}` : ''}</div>` : ''}
+                  ${pt.isPending && pt.involvesPlayer ? `
+                    <div class="intel-dispatch-actions" style="margin-top:4px">
+                      <button type="button" class="cmd-btn gold intel-action-sm" data-action="respond-pact" data-pact-id="${esc(pt.id)}" data-decision="accept">Ratify Pact</button>
+                      <button type="button" class="cmd-btn intel-action-sm" data-action="respond-pact" data-pact-id="${esc(pt.id)}" data-decision="reject">Decline</button>
+                    </div>
+                  ` : (pt.isActive && pt.involvesPlayer && pt.id !== 'pact_ancient_garamov_compact' ? `
+                    <div class="intel-dispatch-actions" style="margin-top:4px">
+                      <button type="button" class="cmd-btn intel-action-sm" data-action="breach-pact" data-pact-id="${esc(pt.id)}">Renounce / Breach Pact</button>
+                    </div>
+                  ` : '')}
                 </div>
               `).join('')}
             ` : ''}

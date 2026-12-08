@@ -1,28 +1,26 @@
 /**
- * Module 2.3 & Stage 1: Unlimited 100% Offline IndexedDB Save System + JSON Export/Import
- * Supports rolling autosaves, 5 manual save slots, and portable JSON file export/import.
- * Falls back gracefully to localStorage if IndexedDB is unavailable in restricted contexts.
+ * Module 10: IndexedDB Save Persistence, Autosave, Manual Slots & JSON Export/Import
+ *
+ * Truthful Persistence Guarantee:
+ * - Never reports `{ ok: true }` if IndexedDB or localStorage write fails (e.g. QuotaExceededError).
+ * - Never silently fabricates a default state when loading a corrupted or unreadable save payload.
  */
 
-const DB_NAME = 'black_warrant_chronicle_db';
-const DB_VERSION = 2;
-const STORE_SAVES = 'saves';
-const STORE_NPC_MEMORY = 'npcMemories';
+const DB_NAME = 'black_warrant_campaign_db';
+const DB_VERSION = 1;
+const STORE_NAME = 'save_slots';
 
 function openDB() {
   return new Promise((resolve, reject) => {
     if (typeof indexedDB === 'undefined') {
-      reject(new Error('IndexedDB unavailable'));
+      resolve(null);
       return;
     }
     const req = indexedDB.open(DB_NAME, DB_VERSION);
     req.onupgradeneeded = () => {
       const db = req.result;
-      if (!db.objectStoreNames.contains(STORE_SAVES)) {
-        db.createObjectStore(STORE_SAVES, { keyPath: 'slotId' });
-      }
-      if (!db.objectStoreNames.contains(STORE_NPC_MEMORY)) {
-        db.createObjectStore(STORE_NPC_MEMORY, { keyPath: 'npcId' });
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME, { keyPath: 'slotId' });
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -30,81 +28,216 @@ function openDB() {
   });
 }
 
-export async function saveGameSlot(slotId, label, snapshotJson) {
-  const record = {
-    slotId,
-    label,
-    savedAt: new Date().toISOString(),
-    data: snapshotJson
-  };
-  try {
-    const db = await openDB();
-    await new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_SAVES, 'readwrite');
-      tx.objectStore(STORE_SAVES).put(record);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-    return { ok: true, backend: 'IndexedDB', record };
-  } catch {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(`bw_save_${slotId}`, JSON.stringify(record));
-      return { ok: true, backend: 'localStorage', record };
-    }
-    return { ok: false, backend: 'none' };
+function resolveStorageOverride(optionsOrStorage) {
+  if (!optionsOrStorage) return null;
+  if (typeof optionsOrStorage.setItem === 'function' || typeof optionsOrStorage.getItem === 'function') {
+    return optionsOrStorage;
   }
-}
-
-export async function loadGameSlot(slotId) {
-  try {
-    const db = await openDB();
-    const rec = await new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_SAVES, 'readonly');
-      const req = tx.objectStore(STORE_SAVES).get(slotId);
-      req.onsuccess = () => resolve(req.result || null);
-      req.onerror = () => reject(req.error);
-    });
-    if (rec) return rec;
-  } catch {
-    // Fallback below
-  }
-  if (typeof localStorage !== 'undefined') {
-    const raw = localStorage.getItem(`bw_save_${slotId}`);
-    if (raw) return JSON.parse(raw);
+  if (optionsOrStorage.storageOverride) {
+    return optionsOrStorage.storageOverride;
   }
   return null;
 }
 
-export async function listSaveSlots() {
-  const slots = [];
-  try {
-    const db = await openDB();
-    const all = await new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_SAVES, 'readonly');
-      const req = tx.objectStore(STORE_SAVES).getAll();
-      req.onsuccess = () => resolve(req.result || []);
-      req.onerror = () => reject(req.error);
-    });
-    return all.sort((a, b) => (b.savedAt || '').localeCompare(a.savedAt || ''));
-  } catch {
-    if (typeof localStorage !== 'undefined') {
-      for (const id of ['autosave', 'slot_1', 'slot_2', 'slot_3', 'slot_4', 'slot_5']) {
-        const raw = localStorage.getItem(`bw_save_${id}`);
-        if (raw) slots.push(JSON.parse(raw));
-      }
+export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStorage = null) {
+  const storageOverride = resolveStorageOverride(optionsOrStorage);
+  let simState = simStateOrJson;
+  let stateJson = null;
+
+  if (typeof simStateOrJson === 'string') {
+    stateJson = simStateOrJson;
+    try {
+      simState = JSON.parse(simStateOrJson);
+    } catch (err) {
+      return { ok: false, slotId, error: `Failed to parse campaign JSON string: ${err?.message || String(err)}` };
     }
-    return slots;
+  }
+
+  if (!simState || typeof simState !== 'object' || !simState.meta) {
+    return { ok: false, slotId, error: 'Invalid simulation state provided to saveGameSlot.' };
+  }
+
+  if (!stateJson) {
+    try {
+      stateJson = JSON.stringify(simState);
+    } catch (err) {
+      return { ok: false, slotId, error: `Failed to serialize campaign state: ${err?.message || String(err)}` };
+    }
+  }
+
+  const record = {
+    slotId,
+    label: label || slotId,
+    timestamp: new Date().toISOString(),
+    day: (simState.meta?.totalDaysElapsed || 0) + 1,
+    season: simState.weather?.season || 'Late Autumn',
+    treasurySM: Math.round(simState.economy?.treasurySM || 0),
+    bannerMobilized: simState.logistics?.blackBanner?.mobilizedStrength || 200,
+    schemaVersion: simState.meta?.schemaVersion || 4,
+    stateJson,
+    data: stateJson
+  };
+
+  if (!storageOverride) {
+    try {
+      const db = await openDB();
+      if (db) {
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('IndexedDB transaction failed'));
+          tx.onabort = () => reject(tx.error || new Error('IndexedDB transaction aborted'));
+        });
+        return { ok: true, slotId, timestamp: record.timestamp, backend: 'indexeddb' };
+      }
+    } catch {
+      // Fall through to localStorage fallback, which is strictly try/catch guarded below
+    }
+  }
+
+  const store = storageOverride || (typeof localStorage !== 'undefined' ? localStorage : null);
+  if (!store || typeof store.setItem !== 'function') {
+    return { ok: false, slotId, error: 'No persistent storage backend available (IndexedDB and localStorage unavailable).' };
+  }
+
+  try {
+    store.setItem(`bw_save_${slotId}`, JSON.stringify(record));
+    return { ok: true, slotId, timestamp: record.timestamp, backend: 'localStorage' };
+  } catch (err) {
+    return {
+      ok: false,
+      slotId,
+      error: `Storage write failed (${err?.name || 'StorageError'}): ${err?.message || 'Quota exceeded or storage blocked.'}`
+    };
   }
 }
 
-export function triggerJsonExport(filename, jsonString) {
-  const blob = new Blob([jsonString], { type: 'application/json' });
+export async function loadGameSlot(slotId, optionsOrStorage = null) {
+  const storageOverride = resolveStorageOverride(optionsOrStorage);
+  if (!storageOverride) {
+    try {
+      const db = await openDB();
+      if (db) {
+        const rec = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(slotId);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        if (rec && typeof rec.stateJson === 'string') {
+          try {
+            const state = JSON.parse(rec.stateJson);
+            if (!state || typeof state !== 'object' || !state.meta) {
+              return { ok: false, slotId, record: null, error: 'Saved campaign archive is incomplete or missing meta header.' };
+            }
+            return { ...rec, ok: true, state, data: rec.stateJson };
+          } catch (parseErr) {
+            return { ok: false, slotId, record: null, error: `Corrupted save data in IndexedDB: ${parseErr?.message || 'Invalid JSON'}` };
+          }
+        }
+      }
+    } catch {
+      // Fall through to localStorage
+    }
+  }
+
+  const store = storageOverride || (typeof localStorage !== 'undefined' ? localStorage : null);
+  if (store && typeof store.getItem === 'function') {
+    let raw = null;
+    try {
+      raw = store.getItem(`bw_save_${slotId}`);
+    } catch (err) {
+      return { ok: false, slotId, record: null, error: `Storage read failed: ${err?.message || String(err)}` };
+    }
+    if (raw) {
+      try {
+        const rec = JSON.parse(raw);
+        const state = typeof rec?.stateJson === 'string' ? JSON.parse(rec.stateJson) : rec?.state;
+        if (!state || typeof state !== 'object' || !state.meta) {
+          return { ok: false, slotId, record: null, error: 'Corrupted save data: missing valid campaign state.' };
+        }
+        const dataStr = typeof rec?.stateJson === 'string' ? rec.stateJson : JSON.stringify(state);
+        return { ...rec, ok: true, state, data: dataStr };
+      } catch (parseErr) {
+        return { ok: false, slotId, record: null, error: `Corrupted save data in slot "${slotId}": ${parseErr?.message || 'Parse error'}` };
+      }
+    }
+  }
+  return null;
+}
+
+export async function listSaveSlots(storageOverride = null) {
+  const slots = [];
+  if (!storageOverride) {
+    try {
+      const db = await openDB();
+      if (db) {
+        const all = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+        for (const r of all) {
+          slots.push({
+            slotId: r.slotId,
+            label: r.label,
+            timestamp: r.timestamp,
+            day: r.day,
+            season: r.season,
+            treasurySM: r.treasurySM,
+            bannerMobilized: r.bannerMobilized
+          });
+        }
+        return slots.sort((a, b) => String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
+      }
+    } catch {}
+  }
+
+  const store = storageOverride || (typeof localStorage !== 'undefined' ? localStorage : null);
+  if (store && typeof store.length === 'number') {
+    for (let i = 0; i < store.length; i++) {
+      const k = store.key(i);
+      if (k && k.startsWith('bw_save_')) {
+        try {
+          const r = JSON.parse(store.getItem(k));
+          if (r && r.slotId) {
+            slots.push({
+              slotId: r.slotId,
+              label: r.label,
+              timestamp: r.timestamp,
+              day: r.day,
+              season: r.season,
+              treasurySM: r.treasurySM,
+              bannerMobilized: r.bannerMobilized
+            });
+          }
+        } catch {
+          // Ignore unreadable slot key during listing without crashing
+        }
+      }
+    }
+  }
+  return slots;
+}
+
+export function exportSaveToJSONFile(simStateOrJson, filename = null) {
+  const payload = typeof simStateOrJson === 'string'
+    ? simStateOrJson
+    : JSON.stringify(simStateOrJson, null, 2);
+  const blob = new Blob([payload], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
+  const day = typeof simStateOrJson === 'object' && simStateOrJson?.meta
+    ? (simStateOrJson.meta.totalDaysElapsed || 0) + 1
+    : 1;
   a.href = url;
-  a.download = filename;
+  a.download = filename || `black-warrant-day-${day}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  URL.revokeObjectURL(url);
 }
+
+export const triggerJsonExport = exportSaveToJSONFile;
