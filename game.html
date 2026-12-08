@@ -134,14 +134,20 @@
           </form>
 
           <div id="hoverLocationCard" class="hover-readout-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-              <strong>Blackthorne Keep</strong>
-              <button type="button" class="rp-mini-btn" data-action="read-text" data-label="Blackthorne Keep" data-read-text="Blackthorne Keep. Garamov Domain, 18,240 square kilometers surveyed.">🔊</button>
+            <div class="hover-readout-flex">
+              <img class="hover-readout-thumb" src="./assets/art/locations/blackthorne-keep.jpg" alt="Blackthorne Keep" referrerPolicy="no-referrer">
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                  <strong>Blackthorne Keep</strong>
+                  <button type="button" class="rp-mini-btn" data-action="read-text" data-label="Blackthorne Keep" data-read-text="Blackthorne Keep. Garamov Domain, 18,240 square kilometers surveyed.">🔊</button>
+                </div>
+                <span style="color:var(--ink-muted)">Garamov Domain · 18,240 km² Surveyed</span>
+              </div>
             </div>
-            <span style="color:var(--ink-muted)">Garamov Domain · 18,240 km² Surveyed</span>
           </div>
 
           <div id="locationDossierHost"></div>
+          <div id="locationBrowserHost"></div>
 
           <div>
             <span class="title-field-label" style="margin-bottom:4px">Living Atlas Overlays</span>

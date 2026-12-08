@@ -19,6 +19,8 @@ export {
   ALL_77_CANON_JPG_CODEX,
   NEW_20_CHARACTER_ART_CODEX,
   ALL_97_CANON_JPG_CODEX,
+  NEW_50_LOCATION_ART_CODEX,
+  ALL_147_CANON_JPG_CODEX,
   renderDrawerContent
 } from './ui-drawers.js';
 
@@ -39,7 +41,8 @@ export { renderCharacterDossierModalHTML } from './ui/character-dossier.js';
 export {
   DEFAULT_ATLAS_OVERLAYS,
   renderAtlasOverlayControlsHTML,
-  renderLocationDossierPanelHTML
+  renderLocationDossierPanelHTML,
+  renderLocationBrowserPanelHTML
 } from './ui/atlas-overlays.js';
 export { renderWorldChronicleDrawerHTML } from './ui/world-chronicle.js';
 export { EntityNavigator } from './ui/entity-navigation.js';

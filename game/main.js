@@ -10,7 +10,7 @@
  *   - IndexedDB rolling autosaves & JSON save export/import
  */
 
-import { ART_ASSETS, CANON_CHARACTERS, CANON_SETTLEMENTS } from './canon-data.js';
+import { ART_ASSETS, CANON_CHARACTERS, CANON_SETTLEMENTS, POLITIES, formatArtUrl, resolveLocationId } from './canon-data.js';
 import { generateWorldScaleManifest } from './world-scale-manifest.js';
 import { GameSimulation } from './engine-core.js';
 import { WorldMapRenderer } from './map-renderer.js';
@@ -38,6 +38,7 @@ import {
   renderCharacterDossierModalHTML,
   renderAtlasOverlayControlsHTML,
   renderLocationDossierPanelHTML,
+  renderLocationBrowserPanelHTML,
   EntityNavigator
 } from './ui-hud.js';
 import {
@@ -79,6 +80,7 @@ class BlackWarrantApp {
 
     this.canvas = document.getElementById('worldCanvas');
     this.mapRenderer = new WorldMapRenderer(this.canvas, this.world, this.sim);
+    this.mapRenderer.onAssetLoad = () => this.markMapDirty();
 
     this.activeDrawerId = null;
     this.activeSettlement = null;
@@ -112,7 +114,13 @@ class BlackWarrantApp {
       chronicleLocation: 'all',
       chronicleCategory: 'all',
       chronicleVerification: 'all',
-      highlightEventId: null
+      highlightEventId: null,
+      locBrowserQuery: '',
+      locBrowserPolity: 'all',
+      locBrowserIllustratedOnly: true,
+      encLocationQuery: '',
+      encLocationPolity: 'all',
+      encLocationIllustratedOnly: true
     };
     this.activeDossierCharId = null;
     this.selectedLocationDossierId = 'blackthorne_keep';
@@ -423,15 +431,24 @@ class BlackWarrantApp {
 
     document.getElementById('mapSearchForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const q = document.getElementById('mapSearchInput').value.trim().toLowerCase();
+      const raw = document.getElementById('mapSearchInput').value.trim();
+      const q = raw.toLowerCase();
       if (!q) return;
-      const found = CANON_SETTLEMENTS.find(s => s.name.toLowerCase().includes(q) || s.polityId.toLowerCase().includes(q));
+      const aliasId = resolveLocationId(q.replace(/[\s-]+/g, '_'));
+      const found = CANON_SETTLEMENTS.find(s => s.id === q || s.id === aliasId)
+        || CANON_SETTLEMENTS.find(s => s.name.toLowerCase() === q)
+        || CANON_SETTLEMENTS.find(s =>
+          s.name.toLowerCase().includes(q) ||
+          (s.plateTitle || '').toLowerCase().includes(q) ||
+          (s.subtitle || '').toLowerCase().includes(q) ||
+          (s.region || '').toLowerCase().includes(q) ||
+          s.polityId.toLowerCase().includes(q)
+        );
       if (found) {
-        this.mapRenderer.centerOn(found.x, found.y, 1.45);
-        this.mapRenderer.selectedSettlementId = found.id;
-        this.showFeedback(`Centered atlas on ${found.name}.`);
+        this.focusLocationOnAtlas(found.id, { openLocationDossier: true });
+        this.updateHoverReadout(found, -1);
       } else {
-        this.showFeedback(`No canonical location matched "${q}".`);
+        this.showFeedback(`No canonical location matched "${raw}".`);
       }
     });
 
@@ -637,13 +654,20 @@ class BlackWarrantApp {
     if (!el) return;
     const escAttr = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     if (settlement) {
-      const readLine = `${settlement.name}, ${settlement.kind}, population ${settlement.population.toLocaleString()}. ${settlement.description || ''}`;
+      const pol = POLITIES.find(p => p.id === settlement.polityId);
+      const artSrc = settlement.art ? formatArtUrl(settlement.art) : (pol?.art ? formatArtUrl(pol.art) : '');
+      const readLine = `${settlement.name}, ${settlement.kind} in ${pol?.name || settlement.polityId}, population ${settlement.population.toLocaleString()}. ${settlement.description || ''}`;
       el.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-          <strong>${escAttr(settlement.name)}</strong>
-          <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(settlement.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
+        <div class="hover-readout-flex">
+          ${artSrc ? `<img class="hover-readout-thumb" src="${escAttr(artSrc)}" alt="${escAttr(settlement.name)}" referrerPolicy="no-referrer">` : ''}
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <strong>${escAttr(settlement.name)}</strong>
+              <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(settlement.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
+            </div>
+            <span style="color:var(--ink-muted)">${escAttr(pol?.shortName || settlement.polityId)} · ${escAttr(settlement.kind)} · Pop ${settlement.population.toLocaleString()}</span>
+          </div>
         </div>
-        <span style="color:var(--ink-muted)">${escAttr(settlement.kind)} · Pop ${settlement.population.toLocaleString()}</span>
       `;
       return;
     }
@@ -817,6 +841,14 @@ class BlackWarrantApp {
           this.markMapDirty();
           this.refreshOutlinerOnly();
         }
+      } else if (action === 'toggle-location-browser-scope') {
+        audio.playClick();
+        this.uiFilters.locBrowserIllustratedOnly = !this.uiFilters.locBrowserIllustratedOnly;
+        this.refreshOutlinerOnly();
+      } else if (action === 'toggle-enc-location-scope') {
+        audio.playClick();
+        this.uiFilters.encLocationIllustratedOnly = !this.uiFilters.encLocationIllustratedOnly;
+        this.renderDrawer();
       } else if (action === 'reset-chronicle-filters') {
         audio.playClick();
         this.uiFilters.chronicleQuery = '';
@@ -1215,6 +1247,24 @@ class BlackWarrantApp {
           restored.focus();
           restored.setSelectionRange(pos, pos);
         }
+      } else if (e.target && e.target.id === 'locationBrowserSearch') {
+        const pos = e.target.selectionStart;
+        this.uiFilters.locBrowserQuery = e.target.value;
+        this.refreshOutlinerOnly(true);
+        const restored = document.getElementById('locationBrowserSearch');
+        if (restored) {
+          restored.focus();
+          restored.setSelectionRange(pos, pos);
+        }
+      } else if (e.target && e.target.id === 'encyclopediaLocationSearch') {
+        const pos = e.target.selectionStart;
+        this.uiFilters.encLocationQuery = e.target.value;
+        this.renderDrawer();
+        const restored = document.getElementById('encyclopediaLocationSearch');
+        if (restored) {
+          restored.focus();
+          restored.setSelectionRange(pos, pos);
+        }
       }
     });
 
@@ -1332,6 +1382,16 @@ class BlackWarrantApp {
       if (e.target && e.target.id === 'chronicleLocationSelect') {
         this.uiFilters.chronicleLocation = e.target.value;
         this.uiFilters.highlightEventId = null;
+        this.renderDrawer();
+        return;
+      }
+      if (e.target && e.target.id === 'locationBrowserPolity') {
+        this.uiFilters.locBrowserPolity = e.target.value;
+        this.refreshOutlinerOnly(true);
+        return;
+      }
+      if (e.target && e.target.id === 'encyclopediaLocationPolity') {
+        this.uiFilters.encLocationPolity = e.target.value;
         this.renderDrawer();
         return;
       }
@@ -1776,7 +1836,8 @@ class BlackWarrantApp {
   }
 
   focusLocationOnAtlas(locationId, opts = {}) {
-    const loc = CANON_SETTLEMENTS.find(s => s.id === locationId);
+    const resolved = resolveLocationId(locationId);
+    const loc = CANON_SETTLEMENTS.find(s => s.id === locationId || s.id === resolved);
     if (!loc) return;
     this.closeModal();
     this.mapRenderer.selectedSettlementId = loc.id;
@@ -1787,6 +1848,7 @@ class BlackWarrantApp {
     if (outliner && outliner.classList.contains('collapsed')) {
       outliner.classList.remove('collapsed');
     }
+    this.updateHoverReadout(loc, -1);
     this.refreshOutlinerOnly();
     this.showFeedback(`Focused Atlas on ${loc.name}.`);
     if (opts.openHub) this.openSettlementHub(loc);
@@ -2041,14 +2103,31 @@ class BlackWarrantApp {
     });
   }
 
-  refreshOutlinerOnly() {
-    document.getElementById('outlinerTimers').innerHTML = renderOutlinerTimers(this.sim, this.mapRenderer);
-    const ovEl = document.getElementById('atlasOverlayGrid');
-    if (ovEl) ovEl.innerHTML = renderAtlasOverlayControlsHTML(this.sim, this.mapRenderer.overlayToggles);
-    const locHost = document.getElementById('locationDossierHost');
-    if (locHost) {
-      const targetId = this.selectedLocationDossierId || this.mapRenderer.selectedSettlementId || 'blackthorne_keep';
-      locHost.innerHTML = renderLocationDossierPanelHTML(this.sim, targetId);
+  refreshOutlinerOnly(browserOnly = false) {
+    if (!browserOnly) {
+      document.getElementById('outlinerTimers').innerHTML = renderOutlinerTimers(this.sim, this.mapRenderer);
+      const ovEl = document.getElementById('atlasOverlayGrid');
+      if (ovEl) ovEl.innerHTML = renderAtlasOverlayControlsHTML(this.sim, this.mapRenderer.overlayToggles);
+      const locHost = document.getElementById('locationDossierHost');
+      if (locHost) {
+        const targetId = this.selectedLocationDossierId || this.mapRenderer.selectedSettlementId || 'blackthorne_keep';
+        locHost.innerHTML = renderLocationDossierPanelHTML(this.sim, targetId);
+      }
+    }
+    const browserHost = document.getElementById('locationBrowserHost');
+    if (browserHost) {
+      const searchFocused = !browserOnly && document.activeElement?.id === 'locationBrowserSearch';
+      if (!searchFocused) {
+        browserHost.innerHTML = renderLocationBrowserPanelHTML(
+          this.sim,
+          {
+            query: this.uiFilters.locBrowserQuery,
+            polityId: this.uiFilters.locBrowserPolity,
+            illustratedOnly: this.uiFilters.locBrowserIllustratedOnly
+          },
+          this.selectedLocationDossierId || this.mapRenderer.selectedSettlementId || 'blackthorne_keep'
+        );
+      }
     }
   }
 

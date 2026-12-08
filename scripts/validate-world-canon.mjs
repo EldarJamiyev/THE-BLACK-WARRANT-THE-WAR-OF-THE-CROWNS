@@ -2,6 +2,15 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { STORY_CARDS, POLITIES } from "../game/canon-data.js";
+import { GAZETTEER_LOCATIONS } from "../game/world-gazetteer.js";
+import {
+  WORLD_WIDTH,
+  WORLD_HEIGHT,
+  sampleWorldElevation,
+  resolveOuterPolityIdAt,
+  resolvePolityIdAt,
+  getCalibratedPolityVisualPoles
+} from "../game/world-scale-manifest.js";
 
 const read = p => fs.readFileSync(p, "utf8");
 const fail = m => { console.error("CANON VALIDATION FAILED: " + m); process.exit(1); };
@@ -159,6 +168,204 @@ if (typeSet.size !== lowerTypeSet.size) {
   fail("Case-colliding Story Card types detected in adventure-USN2mtkSgpdm-story-cards-548.json");
 }
 
+// Check World Map Territorial Scale, Geometric Partition & Canon Consistency
+const manifestSrc = read("game/world-scale-manifest.js");
+if (/\bnearestPolityIdx\b|return\s+10;\s*\/\/\s*hollow_crown|\bpolityIdx\s*===/.test(manifestSrc)) {
+  fail("game/world-scale-manifest.js still contains fragile hardcoded numeric polity index logic");
+}
+for (const reqSvgRegion of ['data-region="veyrmark"', 'data-region="lumenhold"', 'data-region="marcher-league"', 'data-region="garamov-domain"', 'data-region="hollow-crown-shore"']) {
+  if (!map.includes(reqSvgRegion)) {
+    fail("world-map.js missing schematic territorial polygon: " + reqSvgRegion);
+  }
+}
+
+// 1. Sample 200x120 land grid for actual measured areas, nested Garamov Domain containment, and adjacency graph
+const GRID_C = 200;
+const GRID_R = 120;
+const outerCounts = Object.create(null);
+const finalCounts = Object.create(null);
+const adjacency = Object.create(null);
+const gridOuter = new Array(GRID_C * GRID_R).fill(null);
+const gridFinal = new Array(GRID_C * GRID_R).fill(null);
+let totalLandSamples = 0;
+
+for (let r = 0; r < GRID_R; r++) {
+  const y = ((r + 0.5) / GRID_R) * WORLD_HEIGHT;
+  for (let c = 0; c < GRID_C; c++) {
+    const x = ((c + 0.5) / GRID_C) * WORLD_WIDTH;
+    if (sampleWorldElevation(x, y) < 0) continue;
+    totalLandSamples++;
+    const outerId = resolveOuterPolityIdAt(x, y);
+    const finalId = resolvePolityIdAt(x, y);
+    if (finalId === "garamov_domain" && outerId !== "garam") {
+      fail(`Garamov Domain sample at (${Math.round(x)}, ${Math.round(y)}) was not nested inside Garam (outer=${outerId})`);
+    }
+    gridOuter[r * GRID_C + c] = outerId;
+    gridFinal[r * GRID_C + c] = finalId;
+    outerCounts[outerId] = (outerCounts[outerId] || 0) + 1;
+    finalCounts[finalId] = (finalCounts[finalId] || 0) + 1;
+  }
+}
+
+for (let r = 0; r < GRID_R; r++) {
+  for (let c = 0; c < GRID_C; c++) {
+    const a = gridOuter[r * GRID_C + c];
+    if (!a) continue;
+    const right = c + 1 < GRID_C ? gridOuter[r * GRID_C + (c + 1)] : null;
+    const down = r + 1 < GRID_R ? gridOuter[(r + 1) * GRID_C + c] : null;
+    for (const b of [right, down]) {
+      if (b && b !== a) {
+        (adjacency[a] ||= new Set()).add(b);
+        (adjacency[b] ||= new Set()).add(a);
+      }
+    }
+  }
+}
+
+function measureMainComponentShare(grid, polityId) {
+  const vis = new Uint8Array(GRID_C * GRID_R);
+  let total = 0;
+  let largest = 0;
+  let comps = 0;
+  for (let i = 0; i < GRID_C * GRID_R; i++) {
+    if (grid[i] !== polityId || vis[i]) continue;
+    comps++;
+    const q = [i];
+    vis[i] = 1;
+    let sz = 0;
+    for (let h = 0; h < q.length; h++) {
+      const u = q[h];
+      sz++;
+      const r = Math.floor(u / GRID_C);
+      const c = u % GRID_C;
+      const nbrs = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]];
+      for (let k = 0; k < 4; k++) {
+        const nr = nbrs[k][0];
+        const nc = nbrs[k][1];
+        if (nr < 0 || nr >= GRID_R || nc < 0 || nc >= GRID_C) continue;
+        const v = nr * GRID_C + nc;
+        if (!vis[v] && grid[v] === polityId) {
+          vis[v] = 1;
+          q.push(v);
+        }
+      }
+    }
+    total += sz;
+    if (sz > largest) largest = sz;
+  }
+  return { comps, largest, total, share: total > 0 ? largest / total : 0 };
+}
+
+const TOTAL_CANON_KM2 = POLITIES
+  .filter(p => p.id !== "garamov_domain")
+  .reduce((acc, p) => acc + (p.areaKm2 || 0), 0);
+
+console.log("\n=== MEASURED WORLD PARTITION AREA TABLE (200x120 Land Grid) ===");
+console.log("Polity ID        | Samples | Land Share | Est. Area (km²) | Canon Area (km²) | Note");
+console.log("-----------------|---------|------------|-----------------|------------------|------------------------");
+for (const p of POLITIES) {
+  const isNested = p.id === "garamov_domain";
+  const samples = isNested ? (finalCounts[p.id] || 0) : (outerCounts[p.id] || 0);
+  const sharePct = ((samples / totalLandSamples) * 100).toFixed(2);
+  const estKm2 = Math.round((samples / totalLandSamples) * TOTAL_CANON_KM2);
+  const note = isNested
+    ? "Nested inside Garam"
+    : p.id === "garam"
+      ? "Incl. Garamov Domain"
+      : p.id === "skeld"
+        ? "Maritime / Island-Only"
+        : p.id === "veyrmark"
+          ? "Provisional / Schematic"
+          : "";
+  console.log(
+    `${p.id.padEnd(16)} | ${String(samples).padStart(7)} | ${sharePct.padStart(9)}% | ${estKm2.toLocaleString("en-US").padStart(15)} | ${(p.areaKm2 || 0).toLocaleString("en-US").padStart(16)} | ${note}`
+  );
+}
+console.log("");
+
+// 2. Assert canonical mainland empire area ranking, Garam > Veyrmark margin, and zero-blister contiguity
+const empireRankOrder = ["steppe", "ashen", "garam", "ordel", "thornwald", "avarran"];
+for (let i = 0; i < empireRankOrder.length - 1; i++) {
+  const hi = empireRankOrder[i];
+  const lo = empireRankOrder[i + 1];
+  if (!((outerCounts[hi] || 0) > (outerCounts[lo] || 0))) {
+    fail(`Territorial scale hierarchy violated: expected ${hi} (${outerCounts[hi] || 0}) > ${lo} (${outerCounts[lo] || 0})`);
+  }
+}
+if (!((outerCounts.garam || 0) > (outerCounts.veyrmark || 0) * 3)) {
+  fail(`Garam (${outerCounts.garam}) must exceed Veyrmark (${outerCounts.veyrmark}) by a wide margin (>3x)`);
+}
+if ((finalCounts.garamov_domain || 0) <= 0 || (finalCounts.garamov_domain || 0) >= (outerCounts.garam || 0)) {
+  fail("Garamov Domain must occupy a non-empty strict subset of Garam");
+}
+for (const pid of ["steppe", "ashen", "garam", "ordel", "thornwald", "avarran", "valedorn", "veyrmark", "lumenhold"]) {
+  const cc = measureMainComponentShare(gridOuter, pid);
+  if (cc.share < 0.98) {
+    fail(`Polity ${pid} is fragmented (main component share ${(cc.share * 100).toFixed(1)}%, comps=${cc.comps}); borders must remain contiguous without circular blisters`);
+  }
+}
+{
+  const gCc = measureMainComponentShare(gridFinal, "garamov_domain");
+  if (gCc.comps !== 1) {
+    fail(`Garamov Domain must form 1 contiguous enclave inside Garam; found ${gCc.comps} components`);
+  }
+}
+
+// 3. Assert 100% Settlement Containment across all 120 settlements
+const settlementMismatches = [];
+for (const s of GAZETTEER_LOCATIONS) {
+  const resolved = resolvePolityIdAt(s.x, s.y);
+  if (resolved !== s.polityId) {
+    settlementMismatches.push(`${s.id} (${s.name}) expected=${s.polityId} got=${resolved} at (${s.x},${s.y})`);
+  }
+}
+if (settlementMismatches.length > 0) {
+  fail("Settlement containment failures:\n  - " + settlementMismatches.join("\n  - "));
+}
+if (resolvePolityIdAt(14950, 6540) !== "hollow_crown" || resolvePolityIdAt(13310, 5560) !== "hollow_crown") {
+  fail("Hollow Crown Citadel / Elyrath Ruins must resolve to hollow_crown (never lumenhold)");
+}
+
+// 4. Assert Mainland Political Adjacency Register (12 pairs + Skeld = 0 mainland land borders)
+const requiredLandAdjacencies = [
+  ["garam", "avarran"],
+  ["garam", "valedorn"],
+  ["garam", "steppe"],
+  ["avarran", "valedorn"],
+  ["avarran", "ashen"],
+  ["valedorn", "ashen"],
+  ["valedorn", "steppe"],
+  ["valedorn", "ordel"],
+  ["valedorn", "thornwald"],
+  ["ashen", "thornwald"],
+  ["steppe", "ordel"],
+  ["ordel", "thornwald"]
+];
+for (const [a, b] of requiredLandAdjacencies) {
+  if (!adjacency[a]?.has(b)) {
+    fail(`Missing required mainland land border: ${a} <-> ${b}`);
+  }
+}
+const skeldNeighbors = [...(adjacency.skeld || [])];
+if (skeldNeighbors.length > 0) {
+  fail("Skeld Maritime Empire must have 0 mainland land borders; found: " + skeldNeighbors.join(", "));
+}
+
+// 5. Assert calibrated visual poles sit on solid land inside their own polity
+const visualPoles = getCalibratedPolityVisualPoles();
+for (const p of POLITIES) {
+  const pole = visualPoles[p.id];
+  if (!pole) fail("Missing visual label pole for polity: " + p.id);
+  if (sampleWorldElevation(pole.x, pole.y) < 0) {
+    fail(`Visual pole for ${p.id} at (${pole.x},${pole.y}) sits in open water`);
+  }
+  const polePolity = resolvePolityIdAt(pole.x, pole.y);
+  if (polePolity !== p.id) {
+    fail(`Visual pole for ${p.id} at (${pole.x},${pole.y}) resolved to ${polePolity}`);
+  }
+}
+
 pass("Exactly 10 Core Story Cards (game/canon-data.js) + 548 Extended Story Cards = 558 verified cards (normalized types).");
 pass("Unified 13-Polity registry, website open links, retrieval index, map, Atlas anchors, README, landing page, survey plate and CI are synchronized.");
 pass("77 organized JPG artworks + 77 WebP variants, 137 rich SVG portraits, 20 unique MPEG Layer III MP3s, and all pure-2D modules passed.");
+pass(`World partition verified: Steppe > Ashen > Garam > Ordel > Thornwald > Avarran, 12/12 required adjacencies, 0 Skeld mainland borders, ${GAZETTEER_LOCATIONS.length}/${GAZETTEER_LOCATIONS.length} settlements contained.`);

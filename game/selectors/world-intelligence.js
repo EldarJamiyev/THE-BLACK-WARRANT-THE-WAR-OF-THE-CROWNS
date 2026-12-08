@@ -15,7 +15,8 @@ import {
   CANON_CHARACTERS,
   CANON_SETTLEMENTS,
   POLITIES,
-  STORY_CARDS
+  STORY_CARDS,
+  resolveLocationId
 } from '../canon-data.js';
 import { ALL_COGNITIVE_NPCS } from '../npc-dossiers.js';
 import { ROUTE_EDGES } from '../province-graph.js';
@@ -1098,7 +1099,8 @@ export function selectAtlasLayerState(sim) {
 export function selectLocationDossier(sim, locationId) {
   return memoize(sim, 'locationDossier', String(locationId || ''), () => {
     const s = sim?.state;
-    const settlement = SETTLEMENT_BY_ID.get(locationId);
+    const resolvedId = resolveLocationId(locationId);
+    const settlement = SETTLEMENT_BY_ID.get(locationId) || SETTLEMENT_BY_ID.get(resolvedId);
     if (!settlement) return unavailable(`No surveyed settlement record for "${locationId}".`);
 
     const lr = s?.livingRealm;
@@ -1179,7 +1181,16 @@ export function selectLocationDossier(sim, locationId) {
       id: settlement.id,
       name: settlement.name,
       subtitle: settlement.subtitle || '',
+      plateTitle: settlement.plateTitle || '',
       kind: settlement.kind || settlement.tier || 'Settlement',
+      tier: settlement.tier || 'town',
+      region: settlement.region || pol.name,
+      terrain: settlement.terrain || 'highlands',
+      infrastructure: settlement.infrastructure || '',
+      art: settlement.art || pol.art || '',
+      hasIllustratedPlate: Boolean(settlement.hasIllustratedPlate),
+      x: settlement.x,
+      y: settlement.y,
       description: settlement.description || '',
       polityId: pol.id,
       polityName: pol.name,
@@ -1202,6 +1213,77 @@ export function selectLocationDossier(sim, locationId) {
       presentCharacters,
       forces,
       linkedEvents
+    };
+  });
+}
+
+/**
+ * Priority 4C: Searchable & Empire-Filterable Locations Browser Selector
+ * Surfaces the 50 Illustrated Canon Locations (with toggle to all 120 continental locations).
+ */
+export function selectLocationsBrowser(sim, filters = {}) {
+  const q = String(filters.query || '').trim().toLowerCase();
+  const polityFilter = filters.polityId || 'all';
+  const illustratedOnly = filters.illustratedOnly !== false;
+  const cacheExtra = `${q}|${polityFilter}|${illustratedOnly ? '1' : '0'}`;
+
+  return memoize(sim, 'locationsBrowser', cacheExtra, () => {
+    const lr = sim?.state?.livingRealm;
+    const allItems = CANON_SETTLEMENTS.map(set => {
+      const pol = POLITY_BY_ID.get(set.polityId) || POLITIES[0];
+      const st = lr?.settlementStates?.[set.id] || null;
+      return {
+        id: set.id,
+        name: set.name,
+        subtitle: set.subtitle || '',
+        plateTitle: set.plateTitle || '',
+        kind: set.kind || set.tier || 'Settlement',
+        tier: set.tier || 'town',
+        region: set.region || pol.name,
+        infrastructure: set.infrastructure || '',
+        description: set.description || '',
+        polityId: pol.id,
+        polityName: pol.name,
+        polityShortName: pol.shortName || pol.name,
+        polityColor: pol.color,
+        population: set.population || 0,
+        garrison: set.garrison || 0,
+        fortLevel: set.fortLevel || 1,
+        x: set.x,
+        y: set.y,
+        art: set.art || pol.art || '',
+        hasIllustratedPlate: Boolean(set.hasIllustratedPlate),
+        underSiege: Boolean(st?.underSiege || sim?.state?.logistics?.activeSieges?.[set.id])
+      };
+    });
+
+    const filtered = allItems
+      .filter(item => {
+        if (illustratedOnly && !item.hasIllustratedPlate) return false;
+        if (polityFilter !== 'all' && item.polityId !== polityFilter) return false;
+        if (q) {
+          const hay = `${item.id} ${item.name} ${item.subtitle} ${item.plateTitle} ${item.kind} ${item.region} ${item.infrastructure} ${item.polityName} ${item.description}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        if (a.hasIllustratedPlate !== b.hasIllustratedPlate) return a.hasIllustratedPlate ? -1 : 1;
+        const tierOrder = { capital: 0, city: 1, town: 2, fort: 3, crossing: 4, ruin: 5 };
+        const ta = tierOrder[a.tier] ?? 9;
+        const tb = tierOrder[b.tier] ?? 9;
+        if (ta !== tb) return ta - tb;
+        return a.name.localeCompare(b.name);
+      });
+
+    return {
+      available: true,
+      totalCanonCount: allItems.length,
+      illustratedCount: allItems.filter(x => x.hasIllustratedPlate).length,
+      matchedCount: filtered.length,
+      illustratedOnly,
+      locations: filtered,
+      polities: POLITIES.map(p => ({ id: p.id, name: p.name, shortName: p.shortName }))
     };
   });
 }

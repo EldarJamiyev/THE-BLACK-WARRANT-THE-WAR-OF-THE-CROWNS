@@ -6,12 +6,15 @@
 import {
   ART_ASSETS,
   EXTENDED_ART_ASSETS,
+  LOCATION_50_ART_ASSETS,
   CANON_ANCHORS,
   CANON_CHARACTERS,
+  CANON_SETTLEMENTS,
   DOMAIN_SURVEY_REGISTRY,
   POLITIES,
   STORY_CARDS,
   COMMODITIES,
+  formatArtUrl,
   getCharacterPortraitMarkup
 } from './canon-data.js';
 import { OUTFITS } from './logistics.js';
@@ -31,6 +34,7 @@ import { getGeminiBridgeStatus } from './gemini-bridge.js';
 import { esc } from './ui-chrome.js';
 import { renderRoyalCourtDashboardHTML } from './ui/court-dashboard.js';
 import { renderWorldChronicleDrawerHTML } from './ui/world-chronicle.js';
+import { selectLocationsBrowser } from './selectors/world-intelligence.js';
 
 /**
  * Complete registry of all local canonical JPG artworks (Core + Extended portraits/landmarks)
@@ -152,6 +156,23 @@ export const NEW_20_CHARACTER_ART_CODEX = [
 ];
 
 export const ALL_97_CANON_JPG_CODEX = [...ALL_77_CANON_JPG_CODEX, ...NEW_20_CHARACTER_ART_CODEX];
+
+export const NEW_50_LOCATION_ART_CODEX = Object.entries(LOCATION_50_ART_ASSETS).map(([settlementId, path]) => {
+  const s = CANON_SETTLEMENTS.find(loc => loc.id === settlementId);
+  const pol = POLITIES.find(p => p.id === s?.polityId);
+  const cleanFile = path.replace(/^assets\/art\/locations\//, '').replace(/\.jpeg$/i, '');
+  return {
+    id: `loc50_${settlementId}`,
+    settlementId,
+    polityId: s?.polityId || 'garamov_domain',
+    path,
+    title: s?.plateTitle || cleanFile,
+    category: 'Locations',
+    caption: `${pol?.name || 'Continental Seat'} · ${s?.kind || 'Landmark'} · ${s?.description || cleanFile}`
+  };
+});
+
+export const ALL_147_CANON_JPG_CODEX = [...ALL_97_CANON_JPG_CODEX, ...NEW_50_LOCATION_ART_CODEX];
 
 /**
  * Render content for any of the 12 Paradox Statecraft Drawers + Bannerlord RPG Drawers.
@@ -788,6 +809,14 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       includeCore: false,
       limit: 55
     });
+    const locQuery = uiFilters.encLocationQuery || '';
+    const locPolity = uiFilters.encLocationPolity || 'all';
+    const locScopeIllustrated = uiFilters.encLocationIllustratedOnly !== false;
+    const locBrowser = selectLocationsBrowser(sim, {
+      query: locQuery,
+      polityId: locPolity,
+      illustratedOnly: locScopeIllustrated
+    });
 
     return `
       <div class="drawer-section" style="border-color:var(--gold);background:rgba(212,179,110,0.08)">
@@ -797,6 +826,40 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           <button type="button" class="cmd-btn gold" data-action="open-chronicle-book" data-book-tab="novel">Read Book I (18 Chapters)</button>
           <button type="button" class="cmd-btn" data-action="open-chronicle-book" data-book-tab="dramatis">Dramatis Personae</button>
           <button type="button" class="cmd-btn" data-action="open-chronicle-book" data-book-tab="gazetteer">Gazetteer &amp; Survey</button>
+        </div>
+      </div>
+      <div class="drawer-section" data-testid="encyclopedia-locations-browser">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <h3 style="margin:0">Illustrated Continental Gazetteer (${locBrowser.matchedCount} / ${locScopeIllustrated ? locBrowser.illustratedCount : locBrowser.totalCanonCount})</h3>
+          <button type="button" class="cmd-btn ${locScopeIllustrated ? 'gold' : ''}" style="padding:3px 8px;font-size:11px" data-action="toggle-enc-location-scope">
+            ${locScopeIllustrated ? '50 Illustrated' : 'All 120 Nodes'}
+          </button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
+          <input id="encyclopediaLocationSearch" type="search" value="${esc(locQuery)}" placeholder="Search 50 illustrated locations…" aria-label="Search illustrated locations" style="padding:6px 8px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
+          <select id="encyclopediaLocationPolity" aria-label="Filter illustrated locations by empire" style="padding:6px 8px;background:#0d1017;border:1px solid var(--border-hairline);border-radius:4px;font-size:12px;color:var(--ink)">
+            <option value="all" ${locPolity === 'all' ? 'selected' : ''}>All Empires &amp; Realms</option>
+            ${locBrowser.polities.map(p => `<option value="${esc(p.id)}" ${locPolity === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="enc-loc-grid">
+          ${locBrowser.locations.map(loc => `
+            <article class="enc-loc-card">
+              ${loc.art ? `<img src="${esc(formatArtUrl(loc.art))}" alt="${esc(loc.name)}" referrerPolicy="no-referrer" loading="lazy">` : ''}
+              <div class="enc-loc-body">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:4px">
+                  <strong>${esc(loc.name)}</strong>
+                  <span style="font-size:10px;color:var(--gold)">${esc(loc.polityShortName)}</span>
+                </div>
+                <small style="display:block;color:var(--ink-muted);font-size:10.5px">${esc(loc.kind)} · ${esc(loc.region)}</small>
+                <p style="margin:4px 0 6px;font-size:11px;color:#cfc7b8;line-height:1.35">${esc(loc.description)}</p>
+                <div class="action-row" style="margin-top:0">
+                  <button type="button" class="cmd-btn" style="padding:3px 7px;font-size:10.5px" data-action="focus-location" data-id="${esc(loc.id)}">Locate on Map</button>
+                  <button type="button" class="cmd-btn gold" style="padding:3px 7px;font-size:10.5px" data-action="open-settlement-hub" data-id="${esc(loc.id)}">Enter Seat</button>
+                </div>
+              </div>
+            </article>
+          `).join('')}
         </div>
       </div>
       <div class="drawer-section">
@@ -845,14 +908,16 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         `).join('')}
       </div>
       <div class="drawer-section">
-        <h3>Complete ${ALL_97_CANON_JPG_CODEX.length}-Artwork Illustrated Canon Codex</h3>
+        <h3>Complete ${ALL_147_CANON_JPG_CODEX.length}-Artwork Illustrated Canon Codex</h3>
+        <p style="margin:0 0 8px;font-size:11.5px;color:var(--ink-muted)">97-Artwork Illustrated Canon Codex (Characters, Landmarks &amp; Factions) plus 50 Continental Location Plates.</p>
         <div class="codex-art-grid">
-          ${ALL_97_CANON_JPG_CODEX.map(art => `
+          ${ALL_147_CANON_JPG_CODEX.map(art => `
             <figure class="codex-art-card">
-              <img src="./${art.path}" alt="${esc(art.title)}" referrerPolicy="no-referrer" loading="lazy">
+              <img src="${esc(formatArtUrl(art.path))}" alt="${esc(art.title)}" referrerPolicy="no-referrer" loading="lazy">
               <figcaption>
                 <strong>${esc(art.title)}</strong>
                 <small>${esc(art.caption)}</small>
+                ${art.settlementId ? `<button type="button" class="cmd-btn" style="margin-top:5px;padding:2px 7px;font-size:10px" data-action="focus-location" data-id="${esc(art.settlementId)}">Locate on Map →</button>` : ''}
               </figcaption>
             </figure>
           `).join('')}

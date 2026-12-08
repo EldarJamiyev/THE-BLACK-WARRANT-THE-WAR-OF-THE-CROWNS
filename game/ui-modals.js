@@ -7,6 +7,7 @@ import {
   ART_ASSETS,
   CANON_SETTLEMENTS,
   POLITIES,
+  formatArtUrl,
   getCharacterPortraitMarkup
 } from './canon-data.js';
 import { ALL_COGNITIVE_NPCS } from './npc-dossiers.js';
@@ -52,6 +53,8 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
       </div>
       <p style="margin:0 0 14px;color:#d6cfc0">${esc(settlement.description)}</p>
       <div class="kv-row"><span>Sovereign Polity</span><strong>${esc(pol.name)}</strong></div>
+      ${settlement.region ? `<div class="kv-row"><span>Canon Region</span><strong>${esc(settlement.region)}</strong></div>` : ''}
+      ${settlement.infrastructure ? `<div class="kv-row"><span>Surveyed Works</span><strong>${esc(settlement.infrastructure)}</strong></div>` : ''}
       <div class="kv-row"><span>Resident Population</span><strong>${settlement.population.toLocaleString()}</strong></div>
       <div class="kv-row"><span>Garrison Strength</span><strong>${settlement.garrison.toLocaleString()}</strong></div>
       <div class="kv-row"><span>Fortification Level</span><strong>Tier ${settlement.fortLevel} / 5</strong></div>
@@ -134,7 +137,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
   return `
     <div class="settlement-hub" role="dialog" aria-label="${esc(settlement.name)}">
       <div class="settlement-hero">
-        <img src="./${settlement.art || ART_ASSETS.locations.blackthorneKeep}" alt="${esc(settlement.name)}" referrerPolicy="no-referrer">
+        <img src="${esc(formatArtUrl(settlement.art || ART_ASSETS.locations.blackthorneKeep))}" alt="${esc(settlement.name)}" referrerPolicy="no-referrer">
         <div class="settlement-hero-content">
           <div class="settlement-hero-top">
             <div class="portrait-strip">
@@ -222,7 +225,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
     <div class="dialogue-stage" role="dialog" aria-label="Parley with ${esc(character.name)}">
       <aside class="dialogue-col-left">
         <div class="dialogue-portrait-frame">
-          <img class="dialogue-portrait-backdrop" src="./${esc(locArt)}" alt="" referrerPolicy="no-referrer">
+          <img class="dialogue-portrait-backdrop" src="${esc(formatArtUrl(locArt))}" alt="" referrerPolicy="no-referrer">
           ${getCharacterPortraitMarkup(character, 'dialogue-portrait-img')}
         </div>
         <div>

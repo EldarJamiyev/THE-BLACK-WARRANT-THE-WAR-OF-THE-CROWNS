@@ -6,6 +6,10 @@ import {
   ART_ASSETS,
   EXTENDED_ART_ASSETS,
   NEW_20_CHARACTER_ARTWORKS,
+  LOCATION_50_ART_ASSETS,
+  NEW_50_LOCATION_ARTWORKS,
+  LOCATION_50_IDS,
+  formatArtUrl,
   CANON_ANCHORS,
   CANON_CHARACTERS,
   STORY_CARDS,
@@ -19,6 +23,7 @@ import {
   getCharacterPortraitMarkup,
   generateHeraldicPortraitSVG
 } from '../game/canon-data.js';
+import { GAZETTEER_LOCATIONS } from '../game/world-gazetteer.js';
 import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
@@ -164,10 +169,13 @@ import {
   ALL_77_CANON_JPG_CODEX,
   NEW_20_CHARACTER_ART_CODEX,
   ALL_97_CANON_JPG_CODEX,
+  NEW_50_LOCATION_ART_CODEX,
+  ALL_147_CANON_JPG_CODEX,
   BOTTOM_DOCK,
   LEFT_DRAWERS,
   renderDrawerContent,
   renderSettlementHubHTML,
+  renderLocationBrowserPanelHTML,
   renderChronicleBookModalHTML,
   renderBattleAftermathModalHTML,
   renderOverlandSiegeModalHTML,
@@ -2577,6 +2585,95 @@ test('45. Sprint 5B Actionable Intelligence: Dispatch Responses, Persistence, Sp
   assert.ok(dossierHtml.includes('data-action="open-writ-drafter"'));
   assert.ok(dossierHtml.includes('data-action="open-drawer" data-drawer="espionage"'));
 });
+
+test('46. All 50 Illustrated Location JPEGs Integrated 1-to-1 Across Canon DB, Gazetteer, Selectors & UI', async () => {
+  const { selectLocationDossier, selectLocationsBrowser } = await import('../game/selectors/world-intelligence.js');
+  const { renderLocationDossierPanelHTML } = await import('../game/ui/atlas-overlays.js');
+
+  // 1) All 50 .jpeg files on disk in assets/art/locations/ are mapped 1-to-1 with zero duplicates or missing files
+  const diskJpegs = fs.readdirSync('assets/art/locations')
+    .filter(f => /\.jpeg$/i.test(f))
+    .map(f => `assets/art/locations/${f}`)
+    .sort();
+  assert.equal(diskJpegs.length, 50, 'Expected exactly 50 unique .jpeg location plates on disk');
+  assert.equal(NEW_50_LOCATION_ARTWORKS.length, 50);
+  assert.equal(LOCATION_50_IDS.length, 50);
+  assert.equal(new Set(NEW_50_LOCATION_ARTWORKS).size, 50);
+  assert.equal(new Set(LOCATION_50_IDS).size, 50);
+  assert.deepEqual([...NEW_50_LOCATION_ARTWORKS].sort(), diskJpegs);
+  for (const rel of diskJpegs) {
+    assert.ok(fs.existsSync(rel), `Missing location JPEG on disk: ${rel}`);
+    assert.ok(fs.statSync(rel).size > 10_000, `Location JPEG unexpectedly small: ${rel}`);
+  }
+
+  // 2) CANON_SETTLEMENTS and GAZETTEER_LOCATIONS preserve 120-node counts, zero duplicates, and wire all 50 plates
+  assert.equal(CANON_SETTLEMENTS.length, 120);
+  assert.equal(GAZETTEER_LOCATIONS.length, 120);
+  assert.equal(NEW_50_LOCATION_ART_CODEX.length, 50);
+  assert.equal(ALL_147_CANON_JPG_CODEX.length, 147);
+
+  for (const [id, expectedArt] of Object.entries(LOCATION_50_ART_ASSETS)) {
+    const settlement = CANON_SETTLEMENTS.find(s => s.id === id);
+    const gaz = GAZETTEER_LOCATIONS.find(g => g.id === id);
+    assert.ok(settlement, `Missing settlement ${id} in CANON_SETTLEMENTS`);
+    assert.ok(gaz, `Missing location ${id} in GAZETTEER_LOCATIONS`);
+    assert.equal(settlement.hasIllustratedPlate, true, `${id} must have hasIllustratedPlate: true`);
+    assert.equal(gaz.hasIllustratedPlate, true, `${id} in gazetteer must have hasIllustratedPlate: true`);
+    assert.equal(settlement.art, expectedArt, `${id} art mismatch in CANON_SETTLEMENTS`);
+    assert.equal(gaz.art, expectedArt, `${id} art mismatch in GAZETTEER_LOCATIONS`);
+  }
+
+  // 3) Alias resolution & formatArtUrl Unicode/punctuation encoding without double-encoding
+  assert.equal(resolveLocationId('vukovic_riverwatch'), 'vukovic_watch');
+  assert.equal(resolveLocationId('the_island_of_exiles'), 'island_of_exiles');
+  assert.equal(resolveLocationId('frostgate_citadel'), 'frostgate');
+  assert.equal(resolveLocationId('sluicehaven'), 'crown_sluice');
+  const encodedVukovic = formatArtUrl(LOCATION_50_ART_ASSETS.vukovic_watch);
+  assert.ok(encodedVukovic.includes('Vukovi%C4%87'), 'Unicode ć in Vuković must be safely URL-encoded');
+  assert.ok(encodedVukovic.includes('%E2%80%94'), 'Em-dash must be safely URL-encoded');
+  assert.equal(formatArtUrl(encodedVukovic), encodedVukovic, 'formatArtUrl must not double-encode');
+
+  // 4) Selectors & UI panels expose the 50 location plates, metadata, and actions cleanly
+  const sim = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
+  const browser50 = selectLocationsBrowser(sim, { illustratedOnly: true });
+  const browser120 = selectLocationsBrowser(sim, { illustratedOnly: false });
+  assert.equal(browser50.available, true);
+  assert.equal(browser50.matchedCount, 50);
+  assert.equal(browser120.matchedCount, 120);
+
+  const ordel50 = selectLocationsBrowser(sim, { illustratedOnly: true, polityId: 'ordel', query: 'Sluicehaven' });
+  assert.equal(ordel50.matchedCount, 1);
+  assert.equal(ordel50.locations[0].id, 'crown_sluice');
+
+  const dossierVuk = selectLocationDossier(sim, 'vukovic_riverwatch');
+  assert.equal(dossierVuk.available, true);
+  assert.equal(dossierVuk.id, 'vukovic_watch');
+  assert.equal(dossierVuk.hasIllustratedPlate, true);
+  assert.equal(dossierVuk.art, LOCATION_50_ART_ASSETS.vukovic_watch);
+
+  const panelHtml = renderLocationDossierPanelHTML(sim, 'quillspire');
+  assert.ok(panelHtml.includes('loc-dossier-plate'));
+  assert.ok(panelHtml.includes('Illustrated Seat'));
+  assert.ok(panelHtml.includes('Quillspire'));
+  assert.ok(panelHtml.includes('Key Works:'));
+
+  const browserHtml = renderLocationBrowserPanelHTML(sim, { illustratedOnly: true, query: 'Frostgate' }, 'frostgate');
+  assert.ok(browserHtml.includes('Frostgate'));
+  assert.ok(browserHtml.includes('loc-browser-thumb'));
+
+  const ironveinNode = CANON_SETTLEMENTS.find(s => s.id === 'ironvein');
+  const hubHtml = renderSettlementHubHTML(ironveinNode, 'lords_hall', sim);
+  assert.ok(hubHtml.includes('Ironvein'));
+  assert.ok(hubHtml.includes('Canon Region'));
+  assert.ok(hubHtml.includes('Surveyed Works'));
+  assert.ok(hubHtml.includes('Ironvein%20Redoubt'));
+
+  const encHtml = renderDrawerContent('encyclopedia', sim, [], { encLocationPolity: 'garamov_domain', encLocationIllustratedOnly: true });
+  assert.ok(encHtml.includes('Illustrated Continental Gazetteer'));
+  assert.ok(encHtml.includes('Complete 147-Artwork Illustrated Canon Codex'));
+  assert.ok(encHtml.includes('Frostgate'));
+});
+
 
 
 

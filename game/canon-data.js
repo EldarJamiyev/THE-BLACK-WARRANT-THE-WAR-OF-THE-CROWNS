@@ -445,7 +445,7 @@ export const POLITIES = [
     standingArmy: 6500,
     treasurySM: 180000,
     art: ART_ASSETS.factions.otherClaimants,
-    center: { x: 7840, y: 5340 }
+    center: { x: 10196, y: 3870 }
   },
   {
     id: 'lumenhold',
@@ -466,7 +466,7 @@ export const POLITIES = [
     standingArmy: 3000,
     treasurySM: 260000,
     art: ART_ASSETS.factions.otherClaimants,
-    center: { x: 9180, y: 5240 }
+    center: { x: 9138, y: 4133 }
   },
   {
     id: 'marcher',
@@ -508,7 +508,7 @@ export const POLITIES = [
     standingArmy: 4500,
     treasurySM: 95000,
     art: ART_ASSETS.locations.hollowCrown,
-    center: { x: 14120, y: 1340 }
+    center: { x: 14250, y: 6150 }
   }
 ];
 
@@ -583,6 +583,72 @@ export const NEW_20_CHARACTER_ARTWORKS = Object.freeze([
   EXTENDED_ART_ASSETS.othricPell
 ]);
 
+export function formatArtUrl(relPath) {
+  if (!relPath) return '';
+  const clean = String(relPath).replace(/^\.\//, '');
+  try {
+    return './' + encodeURI(decodeURI(clean));
+  } catch {
+    return './' + encodeURI(clean);
+  }
+}
+
+export const LOCATION_50_ART_ASSETS = Object.freeze({
+  altai_bazar: 'assets/art/locations/Altai-Bazar — Eastern Steppe · The Great Caravan and Horse Market.jpeg',
+  ashbourne_hold: 'assets/art/locations/Ashbourne Hold — The Western Frontier Seat.jpeg',
+  ashen_stair: 'assets/art/locations/Ashen Stair Fort — Seasonal High-Pass Defence · Keeper of the Black Stair Road.jpeg',
+  briarwatch: 'assets/art/locations/Briarwatch Fort — The Thornwood Sentinel.jpeg',
+  charcoal_line: 'assets/art/locations/Charcoal Line — The Woodland Defensive Belt.jpeg',
+  cinderforge: 'assets/art/locations/Cinderforge — Ashen Empire · The Great Foundry Settlement.jpeg',
+  cloudbridge_city: 'assets/art/locations/Cloudbridge — Avarran High Empire · The City Above the Ravine.jpeg',
+  direwatch_city: 'assets/art/locations/Direwatch — Garam Empire · The Northern Sentinel City.jpeg',
+  dustgate_fort: 'assets/art/locations/Dustgate Fort — The Fortified Frontier Road.jpeg',
+  eagle_roost: 'assets/art/locations/Eagle-Roost Beacon — The Mountain Signal Tower.jpeg',
+  eastwind_beacon: 'assets/art/locations/Eastwind Ridge — The Exposed Steppe Signal Position.jpeg',
+  emberwatch: 'assets/art/locations/Emberwatch Citadel — The Furnace-Ridge Defence.jpeg',
+  falcons_nest: "assets/art/locations/Falcon's Nest — The High-Eyrie Fortress.jpeg",
+  falcrest: 'assets/art/locations/Falcrest — Avarran High Empire · The Fortress Capital of the Mountain Passes.jpeg',
+  five_mouths: 'assets/art/locations/Five-Mouths Port — Ordel Empire · The Great Estuary and River Junction.jpeg',
+  floodgate_keep: 'assets/art/locations/Floodgate Keep — The Guardian of the River Gates.jpeg',
+  frostgate: 'assets/art/locations/Frostgate Citadel — The Main Authorized Entrance · Mountain-Pass Inspection Fortress.jpeg',
+  frostspire_bastion: 'assets/art/locations/Frostspire Bastion — The Frozen Mountain Stronghold.jpeg',
+  grey_pass_bastion: 'assets/art/locations/Grey Pass Bastion — The Stone Gate of the High Mountains.jpeg',
+  greybridge: 'assets/art/locations/Greybridge Bastion — Western River Defence · Guardian of the Crossing.jpeg',
+  greysea_rampart: 'assets/art/locations/Greysea Watch — The Northern Coastal Sentinel.jpeg',
+  iron_tide: 'assets/art/locations/Iron-Tide Fortress — The Iron Coast Defence.jpeg',
+  ironcrag_hold: 'assets/art/locations/Ironcrag — Garam Empire · The Mountain Stronghold of the Iron Ridges.jpeg',
+  ironvale: 'assets/art/locations/Ironvale — Elector Territory under the High Throne · The Mining and Foundry Centre.jpeg',
+  ironvein: 'assets/art/locations/Ironvein Redoubt — Garamov Domain · Mining and Industrial Junction.jpeg',
+  krakens_reach: "assets/art/locations/Kraken's Reach — Skeld Maritime Empire · The Great Northern Harbour Capital.jpeg",
+  lumenhold: 'assets/art/locations/Lumenhold — The Theocratic Crown-State · Seat of the Pontiff-King.jpeg',
+  moat_ashcombe: 'assets/art/locations/Moat Ashcombe — The Twin Basalt Watchtowers · Blackfen Marsh Causeway.jpeg',
+  ordu_tengir: 'assets/art/locations/Ordu-Tengir — Eastern Steppe Imperial Assembly Seat · The City That Moves with the Seasons.jpeg',
+  qara_tash: 'assets/art/locations/Qara-Tash — The Black Stone Stronghold.jpeg',
+  quillspire: 'assets/art/locations/Quillspire — Ashen Empire · The City of Scholars and Imperial Records.jpeg',
+  rainshadow: 'assets/art/locations/Rainshadow — Thornwald Empire · The Sheltered Forest City.jpeg',
+  rimewatch_fort: 'assets/art/locations/Rimewatch Fort — Northern Observation and Emergency Shelter.jpeg',
+  saltspire: 'assets/art/locations/Saltspire Port — Skeld Empire · The Great Salt and Maritime Trading Port.jpeg',
+  silvercross: "assets/art/locations/Silvercross — Sovereign Crown of Veyrmark · The Grand Duke's Seat.jpeg",
+  silverford: 'assets/art/locations/Silverford — The Guarded River Crossing.jpeg',
+  crown_sluice: 'assets/art/locations/Sluicehaven — Ordel Empire · The Great Waterworks City.jpeg',
+  solis_vane: 'assets/art/locations/Solis-Vane — Ashen Empire · The Sunward City of the High Plateau.jpeg',
+  southwatch_keep: 'assets/art/locations/Southwatch Keep — The Southern Royal Approach.jpeg',
+  stags_leap: "assets/art/locations/Stag's Leap Keep — Thornwald Empire · The Forest Cliff Stronghold.jpeg",
+  stormkeel: 'assets/art/locations/Stormkeel — Skeld Empire · The Northern Shipbuilding City.jpeg',
+  temurs_stand: "assets/art/locations/Temur's Stand — The Fortified Steppe Encampment.jpeg",
+  island_of_exiles: 'assets/art/locations/The Island of Exiles — Remote Penal Island and Guarded Landing.jpeg',
+  thornhall: 'assets/art/locations/Thornhall — Thornwald Empire · The Capital Beneath the Ancient Forest.jpeg',
+  thornwall_keep: 'assets/art/locations/Thornwall Keep — The Frontier Council Stronghold.jpeg',
+  tiravel: 'assets/art/locations/Tiravel — Ordel River Empire · The Great River Capital.jpeg',
+  troutmarket: 'assets/art/locations/Troutmarket — Ordel Empire · The River Fisheries and Grain Exchange.jpeg',
+  valedorn_city: 'assets/art/locations/Valedorn — The High Capital · Exterior Panorama of the High Throne.jpeg',
+  vukovic_watch: "assets/art/locations/Vuković Riverwatch — The River Marches' Fortified Crossing.jpeg",
+  widows_notch: "assets/art/locations/Widow's Notch Sealfort — The Closed Frontier and Condemned Track.jpeg"
+});
+
+export const NEW_50_LOCATION_ARTWORKS = Object.freeze(Object.values(LOCATION_50_ART_ASSETS));
+export const LOCATION_50_IDS = Object.freeze(Object.keys(LOCATION_50_ART_ASSETS));
+
 /**
  * Bidirectional Canonical ID Alias Bridge:
  * Guarantees 100% compatibility between legacy simulation/save IDs and master_world_data.json IDs.
@@ -636,7 +702,16 @@ export const LOCATION_ID_ALIASES = Object.freeze({
   loc_elyrath_ruins: 'elyrath_ruins',
   loc_thornwall_keep: 'thornwall_keep',
   loc_vukovic_watch: 'vukovic_watch',
-  loc_ashbourne_hold: 'ashbourne_hold'
+  loc_ashbourne_hold: 'ashbourne_hold',
+  frostgate_citadel: 'frostgate',
+  ironvein_redoubt: 'ironvein',
+  sluicehaven: 'crown_sluice',
+  greysea_watch: 'greysea_rampart',
+  eastwind_ridge: 'eastwind_beacon',
+  valedorn: 'valedorn_city',
+  hollow_crown: 'hollow_crown_citadel',
+  the_island_of_exiles: 'island_of_exiles',
+  vukovic_riverwatch: 'vukovic_watch'
 });
 
 export function resolvePolityId(rawId) {
@@ -700,7 +775,8 @@ export const CANON_SETTLEMENTS = [
     isCrossing: true,
     closedFrontier: true,
     storyCardId: 2,
-    art: ART_ASSETS.locations.garamovDomain,
+    art: LOCATION_50_ART_ASSETS.frostgate,
+    hasIllustratedPlate: true,
     resources: ['grain', 'fodder', 'salt'],
     presentCharacters: ['hadrik_stonehand'],
     description: 'Southern gate-town guarding Frostgate Watershed (3,600 residents) along the climbing Rimegate Road and Gatewatch. Site of Eldar\'s 14-hour Frostgate Relief rescue at age 18; envoys meet strictly at the Outer Hall while caravans trade at the external Exchange Yard.'
@@ -720,7 +796,8 @@ export const CANON_SETTLEMENTS = [
     isDomainInterior: true,
     closedFrontier: true,
     storyCardId: 2,
-    art: ART_ASSETS.locations.garamovDomain,
+    art: LOCATION_50_ART_ASSETS.ironvein,
+    hasIllustratedPlate: true,
     resources: ['iron_ore', 'coal', 'copper', 'silver'],
     presentCharacters: ['harlan_wycliffe'],
     description: 'Industrial heart of the Domain (2,900 residents), tied to Deep Crown Mine, Redvein Mine, Moonless Vault, and Coldflame Drift.'
@@ -761,7 +838,8 @@ export const CANON_SETTLEMENTS = [
     isCrossing: true,
     closedFrontier: true,
     storyCardId: 2,
-    art: ART_ASSETS.locations.garamovDomain,
+    art: LOCATION_50_ART_ASSETS.greybridge,
+    hasIllustratedPlate: true,
     resources: ['stone', 'timber', 'fish'],
     presentCharacters: [],
     description: 'Western stone bridge and bastion controlling Crowglass Forest timber routes and western entry permits (1,350 residents). Site of the four-day Greybridge Supply Operation (Eldar age 28), prompting Marshal Severan Korr\'s note: "He chose the bridge over the glory."'
@@ -781,7 +859,8 @@ export const CANON_SETTLEMENTS = [
     isDomainInterior: true,
     closedFrontier: true,
     storyCardId: 2,
-    art: ART_ASSETS.locations.garamovDomain,
+    art: LOCATION_50_ART_ASSETS.rimewatch_fort,
+    hasIllustratedPlate: true,
     resources: ['stone', 'fur'],
     presentCharacters: [],
     description: 'High observation shelter beneath Night\'s Crown (5,460 m) coordinating the 11 permanent signal towers and 20 seasonal watch posts across the 565.0 km perimeter.'
@@ -803,7 +882,8 @@ export const CANON_SETTLEMENTS = [
     sealed: true,
     closedFrontier: true,
     storyCardId: 2,
-    art: ART_ASSETS.locations.garamovDomain,
+    art: LOCATION_50_ART_ASSETS.widows_notch,
+    hasIllustratedPlate: true,
     resources: ['stone'],
     presentCharacters: [],
     description: 'Guards Pillar P-116 and the condemned 19 km Widow\'s Notch Track—permanently barred to lawful traffic under Domain law. Site of the brutal 9-hour night defence (Eldar age 24) memorialized in the Chronicle of Fallen Names.'
@@ -861,7 +941,8 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 5,
     terrain: 'walled_city',
     storyCardId: 4,
-    art: ART_ASSETS.locations.valedorn,
+    art: LOCATION_50_ART_ASSETS.valedorn_city,
+    hasIllustratedPlate: true,
     resources: ['silver', 'paper_ink', 'wool', 'grain'],
     presentCharacters: ['isolde_valemont', 'edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'tomas_veyr', 'elenora_valemont', 'cedric_ashbourne', 'garrick_vane', 'lysa_quill', 'edwyn_marr', 'corvin_hale', 'mirena_vaust', 'maeron_dusk', 'othric_pell', 'edrin_vale', 'severic_nhal'],
     description: 'High Capital of the known world—framing Lion Square, Redmill Market, the Cathedral of the First Light, and High Justiciar Edwyn Marr\'s Court of Heralds. Upon King Aldric III\'s death at Dawn Watch, five claimants contest the Lion Crown while the Seven Electors weigh Recognition.'
@@ -915,7 +996,8 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 3,
     terrain: 'highland_mines',
     storyCardId: 5,
-    art: ART_ASSETS.locations.blackfen,
+    art: LOCATION_50_ART_ASSETS.ironvale,
+    hasIllustratedPlate: true,
     resources: ['iron_ore', 'coal', 'copper', 'smelted_steel'],
     presentCharacters: ['oswin_ironholt'],
     description: 'Water-powered bellows and trip-hammers of Lord Oswin Ironholt—primary source of smelted iron, plate harness repairs, and siege hardware.'
@@ -933,7 +1015,8 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 4,
     terrain: 'walled_city',
     storyCardId: 5,
-    art: ART_ASSETS.locations.valedorn,
+    art: LOCATION_50_ART_ASSETS.lumenhold,
+    hasIllustratedPlate: true,
     resources: ['herbs', 'paper_ink', 'silver'],
     presentCharacters: ['aurelian_ix'],
     description: 'Seat of the Church of First Light, holding one of the Seven Elector votes and authenticating coronation oaths.'
@@ -971,7 +1054,8 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 3,
     terrain: 'steppe_plains',
     storyCardId: 4,
-    art: ART_ASSETS.locations.sunDialCitadel,
+    art: LOCATION_50_ART_ASSETS.ordu_tengir,
+    hasIllustratedPlate: true,
     resources: ['warhorses', 'hides', 'wool', 'salt'],
     presentCharacters: ['arslan_temur', 'saran_temur', 'khasar_tegin', 'tumar_bek'],
     description: 'Recognized seasonal assembly ground of Great Khan Arslan Temur, built around the Sun-Dial Citadel and steppe caravan wells.'
@@ -989,7 +1073,8 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 5,
     terrain: 'cliff_pass',
     storyCardId: 4,
-    art: ART_ASSETS.factions.sevenChallengers,
+    art: LOCATION_50_ART_ASSETS.falcrest,
+    hasIllustratedPlate: true,
     resources: ['stone', 'iron_ore', 'wool', 'warhorses'],
     presentCharacters: ['yseld_avarenne', 'caelia_varden', 'renna_vale'],
     description: 'Terraced cliffside fortress of Empress Yseld Avarenne guarding the Avarran Passchain.'
@@ -1007,7 +1092,8 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 4,
     terrain: 'valley_river',
     storyCardId: 4,
-    art: ART_ASSETS.locations.brokenArchTiravel,
+    art: LOCATION_50_ART_ASSETS.tiravel,
+    hasIllustratedPlate: true,
     resources: ['grain', 'fish', 'timber', 'barges'],
     presentCharacters: ['talia_ordel', 'dain_orrow', 'jorin_vass', 'mina_pell'],
     description: 'River capital of Empress Talia Ordel, guarded by the Broken Arch aqueduct-gate and Crown Sluice-Gates.'
@@ -1025,7 +1111,8 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 4,
     terrain: 'harbour_coast',
     storyCardId: 4,
-    art: ART_ASSETS.locations.seaWallKrakensReach,
+    art: LOCATION_50_ART_ASSETS.krakens_reach,
+    hasIllustratedPlate: true,
     resources: ['fish', 'salt', 'timber', 'hemp'],
     presentCharacters: ['ysra_hald', 'eira_hald', 'haakon_greywake'],
     description: 'Safe harbour of Sea-Empress Ysra Hald protected by a stone breakwater and mechanically raised Iron Boom.'
@@ -1043,7 +1130,8 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 4,
     terrain: 'deep_forest',
     storyCardId: 4,
-    art: ART_ASSETS.factions.sevenChallengers,
+    art: LOCATION_50_ART_ASSETS.thornhall,
+    hasIllustratedPlate: true,
     resources: ['timber', 'coal', 'hides', 'herbs'],
     presentCharacters: ['maelin_thornhart', 'orren_thornhart', 'garran_veld', 'sela_fen'],
     description: 'Ancient oak-and-stone seat of Empress Maelin Thornhart, Prince Orren Thornhart, and field surgeon Sela Fen, shielded by the flooded ditches and timber obstacles of the Charcoal Trenches and sacred Guest-Right law.'
@@ -1061,7 +1149,8 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 4,
     terrain: 'fertile_plains',
     storyCardId: 5,
-    art: ART_ASSETS.factions.otherClaimants,
+    art: LOCATION_50_ART_ASSETS.silvercross,
+    hasIllustratedPlate: true,
     resources: ['silver', 'grain', 'wool'],
     presentCharacters: ['othmar_veyrmark'],
     description: 'Neutral crown-state of Grand Duke Othmar under the Veyrmark Neutrality Statute, holding one of the Seven Elector votes.'
@@ -1108,11 +1197,17 @@ export const CANON_SETTLEMENTS = [
 {
   const existingById = new Map(CANON_SETTLEMENTS.map(s => [s.id, s]));
   for (const g of GAZETTEER_LOCATIONS) {
+    const mappedArt = LOCATION_50_ART_ASSETS[g.id] || g.art || null;
     if (existingById.has(g.id)) {
       const anchor = existingById.get(g.id);
       if (!anchor.masterId) anchor.masterId = g.masterId;
       if (!anchor.region) anchor.region = g.region;
       if (!anchor.infrastructure) anchor.infrastructure = g.infrastructure;
+      if (g.plateTitle && !anchor.plateTitle) anchor.plateTitle = g.plateTitle;
+      if (mappedArt && LOCATION_50_ART_ASSETS[g.id]) {
+        anchor.art = mappedArt;
+        anchor.hasIllustratedPlate = true;
+      }
       continue;
     }
     const pol = POLITIES.find(p => p.id === g.polityId);
@@ -1134,7 +1229,8 @@ export const CANON_SETTLEMENTS = [
     CANON_SETTLEMENTS.push({
       ...g,
       storyCardId: g.polityId === 'garamov_domain' ? 2 : (g.polityId === 'hollow_crown' ? 9 : 8),
-      art: pol?.art || ART_ASSETS.locations.garamovDomain,
+      art: mappedArt || pol?.art || ART_ASSETS.locations.garamovDomain,
+      hasIllustratedPlate: Boolean(LOCATION_50_ART_ASSETS[g.id] || g.hasIllustratedPlate),
       presentCharacters: extraPresence[g.id] || []
     });
   }

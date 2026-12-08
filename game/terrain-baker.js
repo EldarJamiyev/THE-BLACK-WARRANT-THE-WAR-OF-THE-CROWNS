@@ -21,7 +21,9 @@ import {
   sampleWorldElevation,
   sampleWorldMoisture,
   encodeLocationIdToRGB,
-  decodeRGBToLocationId
+  decodeRGBToLocationId,
+  resolvePolityIndexAt,
+  getPolityIndexById
 } from './world-scale-manifest.js';
 
 export const RELIEF_PLATE_GRID = Object.freeze({ cols: 4, rows: 2 });
@@ -72,22 +74,30 @@ export const BATTLEFIELD_PLATE_PATHS = Object.freeze({
   walled_siege: './assets/battlefields/walled-siege.webp'
 });
 
-// Aligned 1:1 with POLITIES indices [0..12] in game/canon-data.js
-const POLITY_RGB = [
-  [208, 168, 88],  // 0 garamov_domain (burnished gold)
-  [84, 126, 156],  // 1 garam (northern steel-blue)
-  [172, 68, 72],   // 2 valedorn (royal crimson)
-  [168, 92, 58],   // 3 ashen (volcanic ochre-red)
-  [184, 140, 68],  // 4 steppe (sun-bronze)
-  [86, 118, 158],  // 5 avarran (highland cobalt)
-  [66, 134, 128],  // 6 ordel (river emerald-teal)
-  [62, 112, 132],  // 7 skeld (maritime slate)
-  [76, 122, 72],   // 8 thornwald (deep sylvan green)
-  [124, 88, 168],  // 9 veyrmark (alder plum-violet)
-  [204, 148, 44],  // 10 lumenhold (sacred lantern amber)
-  [96, 136, 66],   // 11 marcher (olive march-green)
-  [136, 64, 98]    // 12 hollow_crown (obsidian magenta-ash)
-];
+// Keyed by stable polity string ID (zero fragile positional assumptions)
+const POLITY_RGB_BY_ID = Object.freeze({
+  garamov_domain: [208, 168, 88],  // burnished gold
+  garam:          [84, 126, 156],  // northern steel-blue
+  valedorn:       [172, 68, 72],   // royal crimson
+  ashen:          [168, 92, 58],   // volcanic ochre-red
+  steppe:         [184, 140, 68],  // sun-bronze
+  avarran:        [86, 118, 158],  // highland cobalt
+  ordel:          [66, 134, 128],  // river emerald-teal
+  skeld:          [62, 112, 132],  // maritime slate
+  thornwald:      [76, 122, 72],   // deep sylvan green
+  veyrmark:       [124, 88, 168],  // alder plum-violet
+  lumenhold:      [204, 148, 44],  // sacred lantern amber
+  marcher:        [96, 136, 66],   // olive march-green
+  hollow_crown:   [136, 64, 98]    // obsidian magenta-ash
+});
+
+const ELECTOR_POLITY_IDS = new Set(['garamov_domain', 'valedorn', 'veyrmark', 'lumenhold', 'marcher']);
+const TRADE_HUB_POLITY_IDS = new Set(['garamov_domain', 'valedorn', 'ordel', 'skeld']);
+
+function getPolityRGBByIndex(pIdx) {
+  const pol = POLITIES[pIdx];
+  return (pol && POLITY_RGB_BY_ID[pol.id]) || [90, 86, 74];
+}
 
 const TERRAIN_RGB = [
   [86, 106, 118],  // 0 Tundra
@@ -374,14 +384,15 @@ export class TerrainChunkBaker {
     const { locPolity, locTerrain, locSupply, locUnrest, locWeather, locX, locY } = this.world;
     const pIdx = locPolity[locId];
     const pol = POLITIES[pIdx] || POLITIES[0];
+    const pid = pol.id;
 
     if (lens === 'terrain') {
       return TERRAIN_RGB[locTerrain[locId]] || [96, 112, 92];
     }
     if (lens === 'frontier_writs') {
       const permits = sim.state.politics.domainPermits;
-      if (pIdx === 0) return [208, 168, 88];
-      return permits.includes(pol.id) ? [68, 152, 102] : [48, 54, 66];
+      if (pid === 'garamov_domain') return POLITY_RGB_BY_ID.garamov_domain;
+      return permits.includes(pid) ? [68, 152, 102] : [48, 54, 66];
     }
     if (lens === 'supply') {
       const sup = locSupply[locId];
@@ -392,21 +403,21 @@ export class TerrainChunkBaker {
       return u > 30 ? [174, 58, 58] : u > 15 ? [172, 126, 56] : [58, 128, 96];
     }
     if (lens === 'electors') {
-      return (pIdx === 2 || pIdx === 9 || pIdx === 0 || pIdx === 10 || pIdx === 11) ? [196, 152, 68] : [46, 54, 68];
+      return ELECTOR_POLITY_IDS.has(pid) ? [196, 152, 68] : [46, 54, 68];
     }
     if (lens === 'weather') {
       const w = locWeather[locId];
       return w >= 2 ? [156, 198, 224] : w === 1 ? [76, 114, 146] : [82, 112, 76];
     }
     if (lens === 'trade') {
-      return (pIdx === 2 || pIdx === 6 || pIdx === 0 || pIdx === 7) ? [188, 146, 68] : [48, 58, 72];
+      return TRADE_HUB_POLITY_IDS.has(pid) ? [188, 146, 68] : [48, 58, 72];
     }
     if (lens === 'fog_of_war') {
       const pp = sim.state.logistics.playerParty;
       const d = Math.hypot(locX[locId] - pp.x, locY[locId] - pp.y);
-      return (pIdx === 0 || d < 1650) ? (POLITY_RGB[pIdx] || [90, 86, 74]) : [16, 20, 28];
+      return (pid === 'garamov_domain' || d < 1650) ? getPolityRGBByIndex(pIdx) : [16, 20, 28];
     }
-    return POLITY_RGB[pIdx] || [90, 86, 74];
+    return getPolityRGBByIndex(pIdx);
   }
 
   /**
@@ -440,32 +451,17 @@ export class TerrainChunkBaker {
     const rows = 120;
     const { locX, locY, locPolity, totalLocations } = this.world;
 
-    // Step 1: Build crisp 2048x1024 land & polity masks using coarse uniformity skip (~15ms total)
+    const skeldIdx = getPolityIndexById('skeld');
+    const veyrmarkIdx = getPolityIndexById('veyrmark');
+
+    // Step 1: Build crisp 2048x1024 land & polity masks using coarse uniformity skip
     const hrLand = new Uint8Array(w * h);
     const hrPolity = new Int8Array(w * h);
 
     const exactSampleAt = (wx, wy) => {
       const land = sampleWorldElevation(wx, wy) >= 0 ? 1 : 0;
-      const gx = Math.min(cols - 1, Math.max(0, Math.floor((wx / WORLD_WIDTH) * cols)));
-      const gy = Math.min(rows - 1, Math.max(0, Math.floor((wy / WORLD_HEIGHT) * rows)));
-      let bestId = gy * cols + gx;
-      let bestDistSq = Infinity;
-      for (let dy = -1; dy <= 1; dy++) {
-        const ngy = gy + dy;
-        if (ngy < 0 || ngy >= rows) continue;
-        const baseRow = ngy * cols;
-        for (let dx = -1; dx <= 1; dx++) {
-          const ngx = gx + dx;
-          if (ngx < 0 || ngx >= cols) continue;
-          const cid = baseRow + ngx;
-          if (cid >= totalLocations) continue;
-          const ddx = locX[cid] - wx;
-          const ddy = locY[cid] - wy;
-          const d2 = ddx * ddx + ddy * ddy;
-          if (d2 < bestDistSq) { bestDistSq = d2; bestId = cid; }
-        }
-      }
-      return { land, pol: locPolity[bestId], locId: bestId };
+      const pol = land ? resolvePolityIndexAt(wx, wy) : skeldIdx;
+      return { land, pol };
     };
 
     for (let cy = 0; cy < ch; cy++) {
@@ -567,9 +563,14 @@ export class TerrainChunkBaker {
         }
 
         if (isParchment) {
-          const baseRGB = POLITY_RGB[pol0] || [140, 120, 88];
+          const baseRGB = getPolityRGBByIndex(pol0);
           if (distBorder === 1) {
-            data[pOff] = 48; data[pOff + 1] = 32; data[pOff + 2] = 20; data[pOff + 3] = 225;
+            const dashGap = pol0 === veyrmarkIdx && ((px + py) % 10 >= 6);
+            if (dashGap) {
+              data[pOff] = baseRGB[0]; data[pOff + 1] = baseRGB[1]; data[pOff + 2] = baseRGB[2]; data[pOff + 3] = 110;
+            } else {
+              data[pOff] = 48; data[pOff + 1] = 32; data[pOff + 2] = 20; data[pOff + 3] = 225;
+            }
           } else if (distBorder <= 3) {
             data[pOff] = baseRGB[0]; data[pOff + 1] = baseRGB[1]; data[pOff + 2] = baseRGB[2]; data[pOff + 3] = distBorder === 2 ? 156 : 96;
           } else {
@@ -591,16 +592,24 @@ export class TerrainChunkBaker {
         }
 
         const locId = locIdAtCoarse(px, py);
-        const rgb = this.resolveLocationRGB(locId, lens, sim);
+        const rgb = isPolitical ? getPolityRGBByIndex(pol0) : this.resolveLocationRGB(locId, lens, sim);
         if (distBorder === 1) {
-          data[pOff] = 11; data[pOff + 1] = 13; data[pOff + 2] = 17; data[pOff + 3] = 226;
+          const dashGap = pol0 === veyrmarkIdx && ((px + py) % 10 >= 6);
+          if (dashGap) {
+            data[pOff] = Math.min(255, Math.round(rgb[0] * 1.15));
+            data[pOff + 1] = Math.min(255, Math.round(rgb[1] * 1.15));
+            data[pOff + 2] = Math.min(255, Math.round(rgb[2] * 1.15));
+            data[pOff + 3] = 128;
+          } else {
+            data[pOff] = 11; data[pOff + 1] = 13; data[pOff + 2] = 17; data[pOff + 3] = 226;
+          }
         } else if (distBorder === 2 || distBorder === 3) {
           data[pOff] = Math.min(255, Math.round(rgb[0] * 1.24));
           data[pOff + 1] = Math.min(255, Math.round(rgb[1] * 1.24));
           data[pOff + 2] = Math.min(255, Math.round(rgb[2] * 1.24));
           data[pOff + 3] = distBorder === 2 ? 185 : 108;
         } else {
-          const interiorAlpha = isPolitical ? 32 : lens === 'locations_24k' ? 40 : lens === 'fog_of_war' && rgb[0] < 30 ? 205 : 112;
+          const interiorAlpha = isPolitical ? 46 : lens === 'locations_24k' ? 40 : lens === 'fog_of_war' && rgb[0] < 30 ? 205 : 112;
           data[pOff] = rgb[0]; data[pOff + 1] = rgb[1]; data[pOff + 2] = rgb[2]; data[pOff + 3] = interiorAlpha;
         }
       }

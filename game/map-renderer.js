@@ -15,7 +15,7 @@
  *     particles, and smooth 4-tier semantic zoom morphing.
  */
 
-import { POLITIES, CANON_SETTLEMENTS } from './canon-data.js';
+import { POLITIES, CANON_SETTLEMENTS, formatArtUrl } from './canon-data.js';
 import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
@@ -24,7 +24,8 @@ import {
   CHUNKS_Y,
   LOCATION_CLASS,
   MAJOR_RIVERS,
-  SKELD_ARCHIPELAGO_ISLANDS
+  SKELD_ARCHIPELAGO_ISLANDS,
+  getCalibratedPolityVisualPoles
 } from './world-scale-manifest.js';
 import { ROUTE_EDGES, computeCurvedEdgeControlPoints, sampleEdgeCurve } from './province-graph.js';
 import { TerrainChunkBaker } from './terrain-baker.js';
@@ -44,25 +45,53 @@ export const MAP_LENSES = [
 ];
 
 /**
- * Anchored absolute land/archipelago label poles for the Seven Empires & autonomous polities.
- * Verified on solid landmasses/islands well inside world margins so zero titles float in open ocean
- * or clip at map boundaries, with AABB collision avoidance against settlement nameplates.
+ * Style metadata for curved Empire/Polity typography.
+ * Actual (x, y) placement is derived dynamically from calibrated visual interior poles
+ * (getCalibratedPolityVisualPoles()) so every title sits inside its true territory.
  */
-const EMPIRE_LABEL_TARGETS = {
-  garamov_domain: { x: 5640,  y: 2940, arc: -0.04, minTier: 2 },
-  garam:          { x: 4520,  y: 2560, arc: -0.05, minTier: 1 },
-  valedorn:       { x: 7420,  y: 4280, arc:  0.04, minTier: 1 },
-  ashen:          { x: 5060,  y: 5620, arc:  0.05, minTier: 1 },
-  steppe:         { x: 10680, y: 2680, arc: -0.05, minTier: 1 },
-  avarran:        { x: 3740,  y: 4240, arc: -0.04, minTier: 1 },
-  ordel:          { x: 10660, y: 4920, arc:  0.05, minTier: 1 },
-  skeld:          { x: 1960,  y: 3680, arc: -0.06, minTier: 1 },
-  thornwald:      { x: 8820,  y: 5980, arc:  0.04, minTier: 1 },
-  veyrmark:       { x: 7820,  y: 5260, arc:  0.03, minTier: 1 },
-  lumenhold:      { x: 9120,  y: 4460, arc:  0.03, minTier: 2 },
-  marcher:        { x: 7480,  y: 3300, arc: -0.03, minTier: 2 },
-  hollow_crown:   { x: 13680, y: 6160, arc: -0.04, minTier: 1 }
-};
+const EMPIRE_LABEL_STYLE = Object.freeze({
+  garamov_domain: { arc: -0.04, minTier: 2, shortAtL1: 'GARAMOV DOMAIN' },
+  garam:          { arc: -0.05, minTier: 1, shortAtL1: 'GARAM EMPIRE' },
+  valedorn:       { arc:  0.03, minTier: 1, shortAtL1: 'VALEDORN' },
+  ashen:          { arc:  0.05, minTier: 1, shortAtL1: 'ASHEN EMPIRE' },
+  steppe:         { arc: -0.05, minTier: 1, shortAtL1: 'EASTERN STEPPE EMPIRE' },
+  avarran:        { arc: -0.04, minTier: 1, shortAtL1: 'AVARRAN EMPIRE' },
+  ordel:          { arc:  0.05, minTier: 1, shortAtL1: 'ORDEL RIVER EMPIRE' },
+  skeld:          { arc: -0.06, minTier: 1, shortAtL1: 'SKELD EMPIRE' },
+  thornwald:      { arc:  0.04, minTier: 1, shortAtL1: 'THORNWALD EMPIRE' },
+  veyrmark:       { arc:  0.03, minTier: 2, shortAtL1: 'VEYRMARK' },
+  lumenhold:      { arc:  0.02, minTier: 2, shortAtL1: 'LUMENHOLD' },
+  marcher:        { arc: -0.03, minTier: 2, shortAtL1: 'MARCHER LEAGUE' },
+  hollow_crown:   { arc: -0.04, minTier: 1, shortAtL1: 'HOLLOW CROWN' }
+});
+
+const PRIORITY_SETTLEMENT_IDS = new Set([
+  'blackthorne_keep',
+  'frostgate',
+  'rimegard',
+  'valedorn_city',
+  'aurevannis',
+  'thornhall',
+  'silvercross',
+  'lumenhold',
+  'hollow_crown_citadel',
+  'tiravel',
+  'falcrest',
+  'ordu_tengir',
+  'krakens_reach'
+]);
+
+function settlementLabelPriority(s) {
+  if (s.id === 'blackthorne_keep') return 100;
+  if (s.id === 'valedorn_city') return 98;
+  if (s.id === 'rimegard' || s.id === 'aurevannis' || s.id === 'thornhall') return 95;
+  if (s.id === 'silvercross' || s.id === 'lumenhold' || s.id === 'hollow_crown_citadel') return 92;
+  if (s.id === 'frostgate') return 90;
+  if (s.tier === 'capital') return 85;
+  if (s.isDomainInterior) return 70;
+  if (s.tier === 'city') return 60;
+  return 40;
+}
 
 function resolveSettlementSpriteKind(s) {
   if (s.id === 'blackthorne_keep') return 'blackthorne-keep';
@@ -148,6 +177,30 @@ export class WorldMapRenderer {
     this.animTime = 0;
     this.lastFrameRenderMs = 0.8;
     this.lastPlacedLabels = [];
+    this.locationImageCache = new Map();
+    this.onAssetLoad = null;
+  }
+
+  getLocationArtworkImage(artPath) {
+    if (!artPath || typeof Image === 'undefined') return null;
+    const url = formatArtUrl(artPath);
+    if (!url) return null;
+    let rec = this.locationImageCache.get(url);
+    if (!rec) {
+      const img = new Image();
+      img.decoding = 'async';
+      rec = { img, loaded: false, failed: false };
+      img.onload = () => {
+        rec.loaded = true;
+        if (typeof this.onAssetLoad === 'function') this.onAssetLoad();
+      };
+      img.onerror = () => {
+        rec.failed = true;
+      };
+      img.src = url;
+      this.locationImageCache.set(url, rec);
+    }
+    return rec.loaded && !rec.failed && rec.img.naturalWidth > 0 ? rec.img : null;
   }
 
   /**
@@ -779,15 +832,32 @@ export class WorldMapRenderer {
     const isNarrow = viewW < 700;
     const uiScale = isNarrow ? 0.58 : 1.0;
 
+    const boxesOverlap = (x1, y1, x2, y2, pad = 0) => {
+      for (let bi = 0; bi < placedLabelBoxes.length; bi++) {
+        const b = placedLabelBoxes[bi];
+        if ((x1 - pad) < b.x2 && (x2 + pad) > b.x1 && (y1 - pad) < b.y2 && (y2 + pad) > b.y1) {
+          return true;
+        }
+      }
+      return false;
+    };
+
     if (showSettlementOverlay) {
+      const visibleSettlements = [];
       for (const s of CANON_SETTLEMENTS) {
         if (s.x < minWX - 260 || s.x > maxWX + 260 || s.y < minWY - 260 || s.y > maxWY + 260) continue;
         const isSelected = s.id === this.selectedSettlementId;
-        const isHovered = s.id === this.hoveredSettlementId;
-        const isIconicL1 = s.tier === 'capital' || s.id === 'blackthorne_keep' || s.id === 'frostgate' || s.id === 'blackfen' || s.id === 'goldmere' || s.id === 'hollow_crown_citadel' || s.id === 'ironvale';
-
+        const isIconicL1 = PRIORITY_SETTLEMENT_IDS.has(s.id) || s.tier === 'capital' || s.id === 'blackfen' || s.id === 'goldmere' || s.id === 'ironvale';
         if (tier === 1 && !isIconicL1 && !isSelected) continue;
-        if (tier === 2 && !isIconicL1 && s.tier !== 'city' && !s.isDomainInterior && !s.isCrossing && !isSelected) continue;
+        if (tier === 2 && !isIconicL1 && !s.hasIllustratedPlate && s.tier !== 'city' && !s.isDomainInterior && !s.isCrossing && !isSelected) continue;
+        visibleSettlements.push(s);
+      }
+      visibleSettlements.sort((a, b) => settlementLabelPriority(b) - settlementLabelPriority(a));
+
+      for (const s of visibleSettlements) {
+        const isSelected = s.id === this.selectedSettlementId;
+        const isHovered = s.id === this.hoveredSettlementId;
+        const isIconicL1 = PRIORITY_SETTLEMENT_IDS.has(s.id) || s.tier === 'capital' || s.id === 'blackfen' || s.id === 'goldmere' || s.id === 'ironvale';
 
         const pol = POLITIES.find(p => p.id === s.polityId) || POLITIES[0];
         const spriteKind = resolveSettlementSpriteKind(s);
@@ -816,86 +886,140 @@ export class WorldMapRenderer {
           ctx.setLineDash([]);
         }
 
-      if (isSelected || isHovered) {
-        ctx.strokeStyle = '#f7e1a0';
-        ctx.lineWidth = 2.4 / this.scale;
-        ctx.beginPath();
-        ctx.ellipse(s.x, s.y + iconH * 0.08, iconW * 0.56, iconW * 0.30, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
+        if (isSelected || isHovered) {
+          ctx.strokeStyle = '#f7e1a0';
+          ctx.lineWidth = 2.4 / this.scale;
+          ctx.beginPath();
+          ctx.ellipse(s.x, s.y + iconH * 0.08, iconW * 0.56, iconW * 0.30, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
 
-      if (archSprite) {
-        ctx.drawImage(archSprite, s.x - iconW * 0.5, s.y - iconH * 0.72, iconW, iconH);
-      } else {
-        // Fallback heraldic diamond marker (no polka-dot circles)
-        const dr = (iconW * 0.28);
-        ctx.fillStyle = s.id === 'blackthorne_keep' ? '#d4b36e' : pol.color;
-        ctx.strokeStyle = '#0d1016';
-        ctx.lineWidth = 2 / this.scale;
-        ctx.beginPath();
-        ctx.moveTo(s.x, s.y - dr);
-        ctx.lineTo(s.x + dr, s.y);
-        ctx.lineTo(s.x, s.y + dr);
-        ctx.lineTo(s.x - dr, s.y);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      }
+        if (archSprite) {
+          ctx.drawImage(archSprite, s.x - iconW * 0.5, s.y - iconH * 0.72, iconW, iconH);
+        } else {
+          // Fallback heraldic diamond marker (no polka-dot circles)
+          const dr = (iconW * 0.28);
+          ctx.fillStyle = s.id === 'blackthorne_keep' ? '#d4b36e' : pol.color;
+          ctx.strokeStyle = '#0d1016';
+          ctx.lineWidth = 2 / this.scale;
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y - dr);
+          ctx.lineTo(s.x + dr, s.y);
+          ctx.lineTo(s.x, s.y + dr);
+          ctx.lineTo(s.x - dr, s.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
 
-      const showLabel = isNarrow && tier === 1
-        ? (s.id === 'blackthorne_keep' || s.id === 'valedorn_city' || s.id === 'rimegard' || s.id === 'aurevannis' || s.id === 'ordu_tengir')
-        : (isIconicL1 || tier >= 2);
-      if (showLabel) {
-        const fontSize = Math.round(((s.tier === 'capital' || s.id === 'blackthorne_keep' ? 11.5 : 10) * uiScale) / this.scale);
-        ctx.font = `600 ${fontSize}px 'Cinzel', Georgia, serif`;
-        const textW = ctx.measureText(s.name).width;
-        const pipR = 2.8 / this.scale;
-        const padX = 7 / this.scale;
-        const padY = 3 / this.scale;
-        const boxW = textW + padX * 2 + pipR * 2.8;
-        const boxH = fontSize + padY * 2;
-        let ly = s.y + iconH * 0.30 + boxH * 0.45;
+        // Framed pure-2D circular JPEG artwork cameo for the 50 illustrated locations (Tier 2+ or selected/hovered)
+        if (s.hasIllustratedPlate && s.art && (tier >= 2 || isSelected || isHovered)) {
+          const cameoImg = this.getLocationArtworkImage(s.art);
+          if (cameoImg) {
+            const cameoR = ((isSelected || isHovered ? 13 : (tier >= 3 ? 11.5 : 9)) * uiScale) / this.scale;
+            const cameoX = s.x + iconW * 0.42;
+            const cameoY = s.y - iconH * 0.46;
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cameoX, cameoY, cameoR, 0, Math.PI * 2);
+            ctx.fillStyle = '#0e1118';
+            ctx.fill();
+            ctx.clip();
+            // Center-crop square fit from landscape JPEG
+            const iw = cameoImg.naturalWidth;
+            const ih = cameoImg.naturalHeight;
+            const side = Math.min(iw, ih);
+            const sx = (iw - side) * 0.5;
+            const sy = (ih - side) * 0.5;
+            ctx.drawImage(cameoImg, sx, sy, side, side, cameoX - cameoR, cameoY - cameoR, cameoR * 2, cameoR * 2);
+            ctx.restore();
 
-        for (const b of placedLabelBoxes) {
-          const overX = (s.x - boxW * 0.52) < b.x2 && (s.x + boxW * 0.52) > b.x1;
-          const overY = (ly - boxH * 0.55) < b.y2 && (ly + boxH * 0.55) > b.y1;
-          if (overX && overY) {
-            ly = s.y - iconH * 0.76 - boxH * 0.45;
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cameoX, cameoY, cameoR, 0, Math.PI * 2);
+            ctx.strokeStyle = (isSelected || isHovered) ? '#f7e1a0' : (pol.border || '#d4b36e');
+            ctx.lineWidth = (isSelected || isHovered ? 2.2 : 1.5) / this.scale;
+            ctx.stroke();
+            ctx.restore();
           }
         }
 
-        const rx = s.x - boxW * 0.5;
-        const ry = ly - boxH * 0.5;
-        placedLabelBoxes.push({
-          kind: 'settlement',
-          id: s.id,
-          text: s.name,
-          x1: rx,
-          y1: ry,
-          x2: rx + boxW,
-          y2: ry + boxH
-        });
+        const showLabel = isNarrow && tier === 1
+          ? (s.id === 'blackthorne_keep' || s.id === 'valedorn_city' || s.id === 'rimegard' || s.id === 'aurevannis' || s.id === 'ordu_tengir')
+          : (isIconicL1 || tier >= 2);
+        if (showLabel) {
+          const isKey = PRIORITY_SETTLEMENT_IDS.has(s.id) || isSelected;
+          const fontSize = Math.round(((s.tier === 'capital' || s.id === 'blackthorne_keep' ? 11.0 : 9.8) * uiScale) / this.scale);
+          ctx.font = `600 ${fontSize}px 'Cinzel', Georgia, serif`;
+          const textW = ctx.measureText(s.name).width;
+          const pipR = 2.8 / this.scale;
+          const padX = 6.5 / this.scale;
+          const padY = 2.8 / this.scale;
+          const boxW = textW + padX * 2 + pipR * 2.8;
+          const boxH = fontSize + padY * 2;
+          const padGap = 4 / this.scale;
 
-        ctx.save();
-        ctx.fillStyle = isParchment ? 'rgba(240, 229, 198, 0.90)' : 'rgba(11, 14, 20, 0.86)';
-        ctx.strokeStyle = isSelected ? '#f7e1a0' : (pol.border || pol.color || '#8c7444');
-        ctx.lineWidth = (isSelected ? 1.6 : 1.0) / this.scale;
-        ctx.beginPath();
-        ctx.roundRect(rx, ry, boxW, boxH, 3 / this.scale);
-        ctx.fill();
-        ctx.stroke();
+          // Multi-candidate anchor offsets around settlement pin (below, above, right, left, diagonal)
+          const candidates = [
+            { cx: s.x, cy: s.y + iconH * 0.30 + boxH * 0.52 },
+            { cx: s.x, cy: s.y - iconH * 0.78 - boxH * 0.52 },
+            { cx: s.x + iconW * 0.52 + boxW * 0.52, cy: s.y - iconH * 0.14 },
+            { cx: s.x - iconW * 0.52 - boxW * 0.52, cy: s.y - iconH * 0.14 },
+            { cx: s.x + iconW * 0.44 + boxW * 0.44, cy: s.y + iconH * 0.36 + boxH * 0.52 },
+            { cx: s.x - iconW * 0.44 - boxW * 0.44, cy: s.y - iconH * 0.74 - boxH * 0.52 },
+            { cx: s.x, cy: s.y + iconH * 0.30 + boxH * 1.62 },
+            { cx: s.x, cy: s.y - iconH * 0.78 - boxH * 1.62 }
+          ];
 
-        ctx.fillStyle = s.id === 'blackthorne_keep' ? '#e5c16c' : pol.color;
-        ctx.beginPath();
-        ctx.arc(rx + padX + pipR, ly, pipR, 0, Math.PI * 2);
-        ctx.fill();
+          let chosen = null;
+          for (let ci = 0; ci < candidates.length; ci++) {
+            const cand = candidates[ci];
+            const rx0 = cand.cx - boxW * 0.5;
+            const ry0 = cand.cy - boxH * 0.5;
+            if (!boxesOverlap(rx0, ry0, rx0 + boxW, ry0 + boxH, padGap)) {
+              chosen = cand;
+              break;
+            }
+          }
+          // Skip non-priority secondary settlement labels if crowded at low zoom; always place priority capitals
+          if (!chosen && !isKey && tier <= 2) {
+            continue;
+          }
+          if (!chosen) chosen = candidates[0];
 
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = isParchment ? '#241a10' : (s.isDomainInterior ? '#f4dfaa' : '#efe7d6');
-        ctx.fillText(s.name, rx + padX + pipR * 2.6, ly);
-        ctx.restore();
-      }
+          const rx = chosen.cx - boxW * 0.5;
+          const ry = chosen.cy - boxH * 0.5;
+          const ly = chosen.cy;
+          placedLabelBoxes.push({
+            kind: 'settlement',
+            id: s.id,
+            text: s.name,
+            x1: rx,
+            y1: ry,
+            x2: rx + boxW,
+            y2: ry + boxH
+          });
+
+          ctx.save();
+          ctx.fillStyle = isParchment ? 'rgba(240, 229, 198, 0.90)' : 'rgba(11, 14, 20, 0.86)';
+          ctx.strokeStyle = isSelected ? '#f7e1a0' : (pol.border || pol.color || '#8c7444');
+          ctx.lineWidth = (isSelected ? 1.6 : 1.0) / this.scale;
+          ctx.beginPath();
+          ctx.roundRect(rx, ry, boxW, boxH, 3 / this.scale);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = s.id === 'blackthorne_keep' ? '#e5c16c' : pol.color;
+          ctx.beginPath();
+          ctx.arc(rx + padX + pipR, ly, pipR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = isParchment ? '#241a10' : (s.isDomainInterior ? '#f4dfaa' : '#efe7d6');
+          ctx.fillText(s.name, rx + padX + pipR * 2.6, ly);
+          ctx.restore();
+        }
       }
     }
 
@@ -935,43 +1059,61 @@ export class WorldMapRenderer {
       }
     }
 
-    // 10. Anchored Curved Serif Empire Typography (Tier 1 & 2, Strictly on Landmasses + AABB Repulsion)
+    // 10. Anchored Curved Serif Empire Typography (Calibrated Visual Poles + Radial AABB De-Collision)
     if (tier <= 2 && !(isNarrow && tier === 1)) {
+      const visualPoles = getCalibratedPolityVisualPoles();
       const empireFill = isParchment
         ? (tier === 1 ? 'rgba(42, 28, 16, 0.82)' : 'rgba(42, 28, 16, 0.52)')
-        : (tier === 1 ? 'rgba(246, 232, 198, 0.84)' : 'rgba(246, 232, 198, 0.52)');
+        : (tier === 1 ? 'rgba(246, 232, 198, 0.86)' : 'rgba(246, 232, 198, 0.56)');
       const empireStroke = isParchment ? 'rgba(242, 232, 206, 0.85)' : 'rgba(10, 13, 19, 0.92)';
 
       for (const p of POLITIES) {
         if (p.id === 'hollow_crown' && placedLabelBoxes.some(b => b.kind === 'settlement' && b.id === 'hollow_crown_citadel')) {
           continue;
         }
-        const pole = EMPIRE_LABEL_TARGETS[p.id];
-        if (!pole) continue;
-        if (tier < (pole.minTier || 1)) continue;
-
-        const size = Math.round(((p.id === 'garamov_domain' || p.id === 'lumenhold' || p.id === 'marcher' ? 12.0 : 15.5) * (isNarrow ? 0.54 : 1.0)) / this.scale);
-        const label = p.name.toUpperCase();
-        const boxW = label.length * size * 0.68;
-        const boxH = size * 1.45;
-
-        const maxRightX = WORLD_WIDTH - boxW * 0.54 - (tier === 1 ? 2450 : 260);
-        let lx = Math.max(boxW * 0.54 + 260, Math.min(maxRightX, pole.x));
-        let ly = Math.max(boxH + 220, Math.min(WORLD_HEIGHT - boxH - 220, pole.y));
-
-        for (let pass = 0; pass < 5; pass++) {
-          let collided = false;
-          for (const b of placedLabelBoxes) {
-            const overlapsX = (lx - boxW * 0.52) < b.x2 && (lx + boxW * 0.52) > b.x1;
-            const overlapsY = (ly - boxH * 0.68) < b.y2 && (ly + boxH * 0.68) > b.y1;
-            if (overlapsX && overlapsY) {
-              collided = true;
-              ly += (ly > p.center.y ? 1 : -1) * (boxH * 1.15);
-              ly = Math.max(boxH + 220, Math.min(WORLD_HEIGHT - boxH - 220, ly));
-            }
-          }
-          if (!collided) break;
+        if (p.id === 'lumenhold' && tier === 1 && placedLabelBoxes.some(b => b.kind === 'settlement' && b.id === 'lumenhold')) {
+          continue;
         }
+        const style = EMPIRE_LABEL_STYLE[p.id];
+        const pole = visualPoles[p.id] || p.center;
+        if (!style || !pole) continue;
+        if (tier < (style.minTier || 1)) continue;
+
+        const isMinorPolity = p.id === 'garamov_domain' || p.id === 'lumenhold' || p.id === 'marcher' || p.id === 'veyrmark';
+        const size = Math.round(((isMinorPolity ? 11.2 : 14.5) * (isNarrow ? 0.54 : 1.0)) / this.scale);
+        const label = tier === 1 && style.shortAtL1 ? style.shortAtL1 : p.name.toUpperCase();
+        const boxW = label.length * size * 0.68;
+        const boxH = size * 1.42;
+
+        const maxRightX = WORLD_WIDTH - boxW * 0.54 - (tier === 1 ? 1850 : 260);
+        const clampX = (x) => Math.max(boxW * 0.54 + 260, Math.min(maxRightX, x));
+        const clampY = (y) => Math.max(boxH + 220, Math.min(WORLD_HEIGHT - boxH - 220, y));
+
+        const baseX = clampX(pole.x);
+        const baseY = clampY(pole.y);
+        const stepX = Math.max(120, boxW * 0.28);
+        const stepY = Math.max(90, boxH * 1.12);
+        const offsets = [
+          [0, 0], [0, -1], [0, 1], [1, 0], [-1, 0],
+          [0, -2], [0, 2], [1, -1], [-1, -1], [1, 1], [-1, 1],
+          [2, 0], [-2, 0], [0, -3], [0, 3]
+        ];
+
+        let lx = baseX;
+        let ly = baseY;
+        let placed = false;
+        for (let oi = 0; oi < offsets.length; oi++) {
+          const cx = clampX(baseX + offsets[oi][0] * stepX);
+          const cy = clampY(baseY + offsets[oi][1] * stepY);
+          if (!boxesOverlap(cx - boxW * 0.52, cy - boxH * 0.65, cx + boxW * 0.52, cy + boxH * 0.65, 6 / this.scale)) {
+            lx = cx;
+            ly = cy;
+            placed = true;
+            break;
+          }
+        }
+        // Always render major empires; skip minor regional labels only if completely blocked at L1
+        if (!placed && isMinorPolity && tier === 1) continue;
 
         placedLabelBoxes.push({
           kind: 'empire',
@@ -983,7 +1125,7 @@ export class WorldMapRenderer {
           y2: ly + boxH * 0.65
         });
 
-        this.drawCurvedEmpireLabel(ctx, label, lx, ly, size, pole.arc || 0.04, empireFill, empireStroke);
+        this.drawCurvedEmpireLabel(ctx, label, lx, ly, size, style.arc || 0.04, empireFill, empireStroke);
       }
     }
 

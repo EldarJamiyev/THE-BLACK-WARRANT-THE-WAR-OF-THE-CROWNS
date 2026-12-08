@@ -89,7 +89,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Frostgate Gateworks, Domain Wardens Registry, High Beacon",
     "canonStatus": "CANON",
-    "description": "Frostgate Citadel (The Closed Gate) — Fort in Frostgate Reach. Pop 3,600, Garrison 160. Frostgate Gateworks, Domain Wardens Registry, High Beacon."
+    "description": "Frostgate Citadel (The Closed Gate) — Fort in Frostgate Reach. Pop 3,600, Garrison 160. Frostgate Gateworks, Domain Wardens Registry, High Beacon.",
+    "art": "assets/art/locations/Frostgate Citadel — The Main Authorized Entrance · Mountain-Pass Inspection Fortress.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Frostgate Citadel — The Main Authorized Entrance · Mountain-Pass Inspection Fortress"
   },
   {
     "id": "frostgate_outer_hall",
@@ -145,7 +148,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Ironvein Redoubt, Forge Row, Deep Crown & Moonless Vault Mines",
     "canonStatus": "CANON",
-    "description": "Ironvein & Redoubt (The Cold Anvil) — Town in Ironvein Valley. Pop 2,900, Garrison 90. Ironvein Redoubt, Forge Row, Deep Crown & Moonless Vault Mines."
+    "description": "Ironvein & Redoubt (The Cold Anvil) — Town in Ironvein Valley. Pop 2,900, Garrison 90. Ironvein Redoubt, Forge Row, Deep Crown & Moonless Vault Mines.",
+    "art": "assets/art/locations/Ironvein Redoubt — Garamov Domain · Mining and Industrial Junction.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Ironvein Redoubt — Garamov Domain · Mining and Industrial Junction"
   },
   {
     "id": "grimwater",
@@ -202,7 +208,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Greybridge Stone Bridge, Crossing Ledger, Bastion",
     "canonStatus": "CANON",
-    "description": "Greybridge Bastion (The Western Span) — Fort in Grimwater Basin. Pop 1,350, Garrison 75. Greybridge Stone Bridge, Crossing Ledger, Bastion."
+    "description": "Greybridge Bastion (The Western Span) — Fort in Grimwater Basin. Pop 1,350, Garrison 75. Greybridge Stone Bridge, Crossing Ledger, Bastion.",
+    "art": "assets/art/locations/Greybridge Bastion — Western River Defence · Guardian of the Crossing.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Greybridge Bastion — Western River Defence · Guardian of the Crossing"
   },
   {
     "id": "rimewatch_fort",
@@ -230,7 +239,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "High-Alpine Shelter, Crownwatch Signal Tower (below 5,460m peak)",
     "canonStatus": "CANON",
-    "description": "Rimewatch Fort (Watch of Night's Crown) — Fort in Crown of Night. Pop 140, Garrison 55. High-Alpine Shelter, Crownwatch Signal Tower (below 5,460m peak)."
+    "description": "Rimewatch Fort (Watch of Night's Crown) — Fort in Crown of Night. Pop 140, Garrison 55. High-Alpine Shelter, Crownwatch Signal Tower (below 5,460m peak).",
+    "art": "assets/art/locations/Rimewatch Fort — Northern Observation and Emergency Shelter.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Rimewatch Fort — Northern Observation and Emergency Shelter"
   },
   {
     "id": "widows_notch",
@@ -257,7 +269,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Sealfort, Condemned Widow's Notch Track (SEALED)",
     "canonStatus": "CANON",
-    "description": "Widow's Notch Sealfort (The Condemned Lock) — Fort in Widow's Wall. Pop 90, Garrison 45. Sealfort, Condemned Widow's Notch Track (SEALED)."
+    "description": "Widow's Notch Sealfort (The Condemned Lock) — Fort in Widow's Wall. Pop 90, Garrison 45. Sealfort, Condemned Widow's Notch Track (SEALED).",
+    "art": "assets/art/locations/Widow's Notch Sealfort — The Closed Frontier and Condemned Track.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Widow's Notch Sealfort — The Closed Frontier and Condemned Track"
   },
   {
     "id": "ashen_stair",
@@ -284,7 +299,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Black Stair Reserve Storehouse, Seasonal Crossing Gate",
     "canonStatus": "CANON-PROMOTED",
-    "description": "Ashen Stair Fort (The High-Pass Lock) — Fort in Frostwall. Pop 160, Garrison 50. Black Stair Reserve Storehouse, Seasonal Crossing Gate."
+    "description": "Ashen Stair Fort (The High-Pass Lock) — Fort in Frostwall. Pop 160, Garrison 50. Black Stair Reserve Storehouse, Seasonal Crossing Gate.",
+    "art": "assets/art/locations/Ashen Stair Fort — Seasonal High-Pass Defence · Keeper of the Black Stair Road.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Ashen Stair Fort — Seasonal High-Pass Defence · Keeper of the Black Stair Road"
   },
   {
     "id": "thornwell",
@@ -482,7 +500,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Monolith West Terminus, Beacon Chain, Mountain Garrison",
     "canonStatus": "NEW",
-    "description": "Frostspire Bastion (The Western Anchor) — Fort in Frost-Spire Mountains. Pop 3,100, Garrison 1,400. Monolith West Terminus, Beacon Chain, Mountain Garrison."
+    "description": "Frostspire Bastion (The Western Anchor) — Fort in Frost-Spire Mountains. Pop 3,100, Garrison 1,400. Monolith West Terminus, Beacon Chain, Mountain Garrison.",
+    "art": "assets/art/locations/Frostspire Bastion — The Frozen Mountain Stronghold.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Frostspire Bastion — The Frozen Mountain Stronghold"
   },
   {
     "id": "greysea_rampart",
@@ -510,7 +531,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Monolith East Terminus, Grave-Watch Naval Pier",
     "canonStatus": "NEW",
-    "description": "Greysea Watch (Salt-Frost Terminus) — Fort in Eastern Monolith. Pop 3,400, Garrison 1,500. Monolith East Terminus, Grave-Watch Naval Pier."
+    "description": "Greysea Watch (Salt-Frost Terminus) — Fort in Eastern Monolith. Pop 3,400, Garrison 1,500. Monolith East Terminus, Grave-Watch Naval Pier.",
+    "art": "assets/art/locations/Greysea Watch — The Northern Coastal Sentinel.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Greysea Watch — The Northern Coastal Sentinel"
   },
   {
     "id": "direwatch_city",
@@ -539,7 +563,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Grand Constable Hadran Keld's Muster Yard, Winter Ledger Hall",
     "canonStatus": "NEW",
-    "description": "Direwatch (The Constable's Seat) — Secondary City in Central Garam. Pop 34,000, Garrison 3,000. Grand Constable Hadran Keld's Muster Yard, Winter Ledger Hall."
+    "description": "Direwatch (The Constable's Seat) — Secondary City in Central Garam. Pop 34,000, Garrison 3,000. Grand Constable Hadran Keld's Muster Yard, Winter Ledger Hall.",
+    "art": "assets/art/locations/Direwatch — Garam Empire · The Northern Sentinel City.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Direwatch — Garam Empire · The Northern Sentinel City"
   },
   {
     "id": "ironcrag_hold",
@@ -568,7 +595,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Imperial Foundry, Mountain Pass Arsenal",
     "canonStatus": "NEW",
-    "description": "Ironcrag (Hammer of the North) — Secondary City in Frost-Spire Foothills. Pop 24,000, Garrison 1,800. Imperial Foundry, Mountain Pass Arsenal."
+    "description": "Ironcrag (Hammer of the North) — Secondary City in Frost-Spire Foothills. Pop 24,000, Garrison 1,800. Imperial Foundry, Mountain Pass Arsenal.",
+    "art": "assets/art/locations/Ironcrag — Garam Empire · The Mountain Stronghold of the Iron Ridges.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Ironcrag — Garam Empire · The Mountain Stronghold of the Iron Ridges"
   },
   {
     "id": "kelds_ford",
@@ -769,7 +799,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "High Throne of All Crowns, Lion Square, Royal Archives, Crown Guard",
     "canonStatus": "CANON",
-    "description": "Valedorn (The Lion's Heart) — High Capital in Royal Heartland. Pop 240,000, Garrison 6,500. High Throne of All Crowns, Lion Square, Royal Archives, Crown Guard."
+    "description": "Valedorn (The Lion's Heart) — High Capital in Royal Heartland. Pop 240,000, Garrison 6,500. High Throne of All Crowns, Lion Square, Royal Archives, Crown Guard.",
+    "art": "assets/art/locations/Valedorn — The High Capital · Exterior Panorama of the High Throne.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Valedorn — The High Capital · Exterior Panorama of the High Throne"
   },
   {
     "id": "blackfen",
@@ -826,7 +859,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Twin Basalt Watchtowers, Drawbridge, Baroness Ashcombe's Seat",
     "canonStatus": "CANON-PROMOTED",
-    "description": "Moat Ashcombe (The Twin Basalt Fangs) — Fort in Blackfen Marshes. Pop 4,200, Garrison 850. Twin Basalt Watchtowers, Drawbridge, Baroness Ashcombe's Seat."
+    "description": "Moat Ashcombe (The Twin Basalt Fangs) — Fort in Blackfen Marshes. Pop 4,200, Garrison 850. Twin Basalt Watchtowers, Drawbridge, Baroness Ashcombe's Seat.",
+    "art": "assets/art/locations/Moat Ashcombe — The Twin Basalt Watchtowers · Blackfen Marsh Causeway.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Moat Ashcombe — The Twin Basalt Watchtowers · Blackfen Marsh Causeway"
   },
   {
     "id": "goldmere",
@@ -883,7 +919,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Ironvale Furnace Sluice, Lord Oswin Ironholt's Elector Seat",
     "canonStatus": "CANON",
-    "description": "Ironvale (The Sluice-Anvil) — Secondary City in Western Crownlands. Pop 42,000, Garrison 1,900. Ironvale Furnace Sluice, Lord Oswin Ironholt's Elector Seat."
+    "description": "Ironvale (The Sluice-Anvil) — Secondary City in Western Crownlands. Pop 42,000, Garrison 1,900. Ironvale Furnace Sluice, Lord Oswin Ironholt's Elector Seat.",
+    "art": "assets/art/locations/Ironvale — Elector Territory under the High Throne · The Mining and Foundry Centre.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Ironvale — Elector Territory under the High Throne · The Mining and Foundry Centre"
   },
   {
     "id": "crownbridge",
@@ -1056,7 +1095,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Thornwald Approach Citadel, Signal Tower",
     "canonStatus": "NEW",
-    "description": "Southwatch Keep (The Green Gate) — Fort in South Crownlands. Pop 5,100, Garrison 900. Thornwald Approach Citadel, Signal Tower."
+    "description": "Southwatch Keep (The Green Gate) — Fort in South Crownlands. Pop 5,100, Garrison 900. Thornwald Approach Citadel, Signal Tower.",
+    "art": "assets/art/locations/Southwatch Keep — The Southern Royal Approach.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Southwatch Keep — The Southern Royal Approach"
   },
   {
     "id": "falcrest",
@@ -1085,7 +1127,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Great Scaffold Citadel, Imperial Hoists, Empress Yseld's Seat",
     "canonStatus": "CANON",
-    "description": "Falcrest (The Falcon's Eyrie) — Imperial Capital in High Spine. Pop 78,000, Garrison 5,200. Great Scaffold Citadel, Imperial Hoists, Empress Yseld's Seat."
+    "description": "Falcrest (The Falcon's Eyrie) — Imperial Capital in High Spine. Pop 78,000, Garrison 5,200. Great Scaffold Citadel, Imperial Hoists, Empress Yseld's Seat.",
+    "art": "assets/art/locations/Falcrest — Avarran High Empire · The Fortress Capital of the Mountain Passes.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Falcrest — Avarran High Empire · The Fortress Capital of the Mountain Passes"
   },
   {
     "id": "grey_pass_bastion",
@@ -1113,7 +1158,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Pass-Lord Fortress, Renna Vale's New Switchbacks, Beacon Tower",
     "canonStatus": "CANON-LORE",
-    "description": "Grey Pass Bastion (Yseld's Scar) — Fort in Eastern Passchain. Pop 6,800, Garrison 2,200. Pass-Lord Fortress, Renna Vale's New Switchbacks, Beacon Tower."
+    "description": "Grey Pass Bastion (Yseld's Scar) — Fort in Eastern Passchain. Pop 6,800, Garrison 2,200. Pass-Lord Fortress, Renna Vale's New Switchbacks, Beacon Tower.",
+    "art": "assets/art/locations/Grey Pass Bastion — The Stone Gate of the High Mountains.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Grey Pass Bastion — The Stone Gate of the High Mountains"
   },
   {
     "id": "cloudbridge_city",
@@ -1142,7 +1190,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Suspended Stone Viaducts, Engineering Guildhall",
     "canonStatus": "NEW",
-    "description": "Cloudbridge (City of Nine Arches) — Secondary City in Central Avarra. Pop 36,000, Garrison 2,400. Suspended Stone Viaducts, Engineering Guildhall."
+    "description": "Cloudbridge (City of Nine Arches) — Secondary City in Central Avarra. Pop 36,000, Garrison 2,400. Suspended Stone Viaducts, Engineering Guildhall.",
+    "art": "assets/art/locations/Cloudbridge — Avarran High Empire · The City Above the Ravine.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Cloudbridge — Avarran High Empire · The City Above the Ravine"
   },
   {
     "id": "cliffhaven",
@@ -1228,7 +1279,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Order of the Falcon Training Citadel, Dame Caelia's Seat",
     "canonStatus": "NEW",
-    "description": "Falcon's Nest (The Knights' Roost) — Fort in South-West Spine. Pop 7,400, Garrison 1,900. Order of the Falcon Training Citadel, Dame Caelia's Seat."
+    "description": "Falcon's Nest (The Knights' Roost) — Fort in South-West Spine. Pop 7,400, Garrison 1,900. Order of the Falcon Training Citadel, Dame Caelia's Seat.",
+    "art": "assets/art/locations/Falcon's Nest — The High-Eyrie Fortress.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Falcon's Nest — The High-Eyrie Fortress"
   },
   {
     "id": "highwind_inn",
@@ -1312,7 +1366,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Primary Passchain Beacon Tower, Courier Stables",
     "canonStatus": "NEW",
-    "description": "Eagle-Roost Beacon (The Cloud-Eye) — Fort in East Ridge. Pop 1,800, Garrison 600. Primary Passchain Beacon Tower, Courier Stables."
+    "description": "Eagle-Roost Beacon (The Cloud-Eye) — Fort in East Ridge. Pop 1,800, Garrison 600. Primary Passchain Beacon Tower, Courier Stables.",
+    "art": "assets/art/locations/Eagle-Roost Beacon — The Mountain Signal Tower.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Eagle-Roost Beacon — The Mountain Signal Tower"
   },
   {
     "id": "stoneherd_village",
@@ -1430,7 +1487,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Imperial Chancery, Central Relay Hub, Great Library",
     "canonStatus": "NEW",
-    "description": "Quillspire (City of Nine Ledgers) — Secondary City in North Ashen. Pop 84,000, Garrison 4,200. Imperial Chancery, Central Relay Hub, Great Library."
+    "description": "Quillspire (City of Nine Ledgers) — Secondary City in North Ashen. Pop 84,000, Garrison 4,200. Imperial Chancery, Central Relay Hub, Great Library.",
+    "art": "assets/art/locations/Quillspire — Ashen Empire · The City of Scholars and Imperial Records.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Quillspire — Ashen Empire · The City of Scholars and Imperial Records"
   },
   {
     "id": "cinderforge",
@@ -1459,7 +1519,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Foundry Guilds, Imperial Armory, Road-Pavers' Yard",
     "canonStatus": "NEW",
-    "description": "Cinderforge (The Smokestack City) — Secondary City in Ashen Foundry Belt. Pop 64,000, Garrison 3,800. Foundry Guilds, Imperial Armory, Road-Pavers' Yard."
+    "description": "Cinderforge (The Smokestack City) — Secondary City in Ashen Foundry Belt. Pop 64,000, Garrison 3,800. Foundry Guilds, Imperial Armory, Road-Pavers' Yard.",
+    "art": "assets/art/locations/Cinderforge — Ashen Empire · The Great Foundry Settlement.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Cinderforge — Ashen Empire · The Great Foundry Settlement"
   },
   {
     "id": "solis_vane",
@@ -1489,7 +1552,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Imperial Grain Warehouses, Agricultural Irrigation Canals",
     "canonStatus": "NEW",
-    "description": "Solis-Vane (The Southern Granary) — Secondary City in Sunlit Plains. Pop 58,000, Garrison 2,800. Imperial Grain Warehouses, Agricultural Irrigation Canals."
+    "description": "Solis-Vane (The Southern Granary) — Secondary City in Sunlit Plains. Pop 58,000, Garrison 2,800. Imperial Grain Warehouses, Agricultural Irrigation Canals.",
+    "art": "assets/art/locations/Solis-Vane — Ashen Empire · The Sunward City of the High Plateau.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Solis-Vane — Ashen Empire · The Sunward City of the High Plateau"
   },
   {
     "id": "copper_bay",
@@ -1545,7 +1611,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Ashen Third Legion Camp, Southern Supply Road Depot",
     "canonStatus": "NEW",
-    "description": "Emberwatch Citadel (Marshal Korr's Gate) — Fort in North-East Frontier. Pop 12,000, Garrison 4,500. Ashen Third Legion Camp, Southern Supply Road Depot."
+    "description": "Emberwatch Citadel (Marshal Korr's Gate) — Fort in North-East Frontier. Pop 12,000, Garrison 4,500. Ashen Third Legion Camp, Southern Supply Road Depot.",
+    "art": "assets/art/locations/Emberwatch Citadel — The Furnace-Ridge Defence.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Emberwatch Citadel — The Furnace-Ridge Defence"
   },
   {
     "id": "varkhans_crossing",
@@ -1659,7 +1728,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Border Legion Garrison, Watchtower Chain",
     "canonStatus": "NEW",
-    "description": "Dustgate Fort (The Thorn-Shield) — Fort in Thornwald Frontier. Pop 8,400, Garrison 3,100. Border Legion Garrison, Watchtower Chain."
+    "description": "Dustgate Fort (The Thorn-Shield) — Fort in Thornwald Frontier. Pop 8,400, Garrison 3,100. Border Legion Garrison, Watchtower Chain.",
+    "art": "assets/art/locations/Dustgate Fort — The Fortified Frontier Road.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Dustgate Fort — The Fortified Frontier Road"
   },
   {
     "id": "scholars_ford",
@@ -1775,7 +1847,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Sun-Dial Citadel, Deep Wells, Seasonal Clan Assembly Ground",
     "canonStatus": "CANON",
-    "description": "Ordu-Tengir (Seat of the Sun-Dial) — Imperial Capital in Heart of the Steppe. Pop 45,000, Garrison 5,500. Sun-Dial Citadel, Deep Wells, Seasonal Clan Assembly Ground."
+    "description": "Ordu-Tengir (Seat of the Sun-Dial) — Imperial Capital in Heart of the Steppe. Pop 45,000, Garrison 5,500. Sun-Dial Citadel, Deep Wells, Seasonal Clan Assembly Ground.",
+    "art": "assets/art/locations/Ordu-Tengir — Eastern Steppe Imperial Assembly Seat · The City That Moves with the Seasons.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Ordu-Tengir — Eastern Steppe Imperial Assembly Seat · The City That Moves with the Seasons"
   },
   {
     "id": "kara_kuduk",
@@ -1834,7 +1909,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Permanent Caravan City, Clan Exchange Yards, Ordel Trade Gate",
     "canonStatus": "NEW",
-    "description": "Altai-Bazar (Market of Ten Banners) — Secondary City in South-West Steppe. Pop 32,000, Garrison 2,400. Permanent Caravan City, Clan Exchange Yards, Ordel Trade Gate."
+    "description": "Altai-Bazar (Market of Ten Banners) — Secondary City in South-West Steppe. Pop 32,000, Garrison 2,400. Permanent Caravan City, Clan Exchange Yards, Ordel Trade Gate.",
+    "art": "assets/art/locations/Altai-Bazar — Eastern Steppe · The Great Caravan and Horse Market.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Altai-Bazar — Eastern Steppe · The Great Caravan and Horse Market"
   },
   {
     "id": "temurs_stand",
@@ -1862,7 +1940,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Northern Steppe Rampart, Garam Border Watch",
     "canonStatus": "NEW",
-    "description": "Temur's Stand (The Spear-Mound) — Fort in North-West Steppe. Pop 9,200, Garrison 2,600. Northern Steppe Rampart, Garam Border Watch."
+    "description": "Temur's Stand (The Spear-Mound) — Fort in North-West Steppe. Pop 9,200, Garrison 2,600. Northern Steppe Rampart, Garam Border Watch.",
+    "art": "assets/art/locations/Temur's Stand — The Fortified Steppe Encampment.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Temur's Stand — The Fortified Steppe Encampment"
   },
   {
     "id": "red_grass_camp",
@@ -1947,7 +2028,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Hilltop Stone Watchfort facing Hollow Crown Approaches",
     "canonStatus": "NEW",
-    "description": "Qara-Tash (Black-Stone Fort) — Fort in North-East Steppe. Pop 6,400, Garrison 1,900. Hilltop Stone Watchfort facing Hollow Crown Approaches."
+    "description": "Qara-Tash (Black-Stone Fort) — Fort in North-East Steppe. Pop 6,400, Garrison 1,900. Hilltop Stone Watchfort facing Hollow Crown Approaches.",
+    "art": "assets/art/locations/Qara-Tash — The Black Stone Stronghold.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Qara-Tash — The Black Stone Stronghold"
   },
   {
     "id": "saltpan_station",
@@ -2060,7 +2144,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Easternmost Steppe Scout Post, Courier Station",
     "canonStatus": "NEW",
-    "description": "Eastwind Ridge (Horizon's Edge) — Fort in Far Eastern Rim. Pop 3,800, Garrison 950. Easternmost Steppe Scout Post, Courier Station."
+    "description": "Eastwind Ridge (Horizon's Edge) — Fort in Far Eastern Rim. Pop 3,800, Garrison 950. Easternmost Steppe Scout Post, Courier Station.",
+    "art": "assets/art/locations/Eastwind Ridge — The Exposed Steppe Signal Position.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Eastwind Ridge — The Exposed Steppe Signal Position"
   },
   {
     "id": "tiravel",
@@ -2089,7 +2176,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Empress Talia's Palace, Broken Arch Gatehouse, Grand Docks",
     "canonStatus": "CANON",
-    "description": "Tiravel (City of the Broken Arch) — Imperial Capital in Mid-Ordel Valley. Pop 145,000, Garrison 6,200. Empress Talia's Palace, Broken Arch Gatehouse, Grand Docks."
+    "description": "Tiravel (City of the Broken Arch) — Imperial Capital in Mid-Ordel Valley. Pop 145,000, Garrison 6,200. Empress Talia's Palace, Broken Arch Gatehouse, Grand Docks.",
+    "art": "assets/art/locations/Tiravel — Ordel River Empire · The Great River Capital.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Tiravel — Ordel River Empire · The Great River Capital"
   },
   {
     "id": "crown_sluice",
@@ -2117,7 +2207,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Crown Sluice-Gates of the Ordel River, Water-Warden Citadel",
     "canonStatus": "CANON-LORE",
-    "description": "Sluicehaven (Gate of the Current) — Secondary City in Upper Ordel. Pop 44,000, Garrison 2,800. Crown Sluice-Gates of the Ordel River, Water-Warden Citadel."
+    "description": "Sluicehaven (Gate of the Current) — Secondary City in Upper Ordel. Pop 44,000, Garrison 2,800. Crown Sluice-Gates of the Ordel River, Water-Warden Citadel.",
+    "art": "assets/art/locations/Sluicehaven — Ordel Empire · The Great Waterworks City.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Sluicehaven — Ordel Empire · The Great Waterworks City"
   },
   {
     "id": "five_mouths",
@@ -2145,7 +2238,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Five-Channel Estuary Docks, Sea-Barge Shipyards, Lighthouses",
     "canonStatus": "NEW",
-    "description": "Five-Mouths Port (The Delta Crown) — Secondary City in Ordel Estuary. Pop 76,000, Garrison 3,400. Five-Channel Estuary Docks, Sea-Barge Shipyards, Lighthouses."
+    "description": "Five-Mouths Port (The Delta Crown) — Secondary City in Ordel Estuary. Pop 76,000, Garrison 3,400. Five-Channel Estuary Docks, Sea-Barge Shipyards, Lighthouses.",
+    "art": "assets/art/locations/Five-Mouths Port — Ordel Empire · The Great Estuary and River Junction.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Five-Mouths Port — Ordel Empire · The Great Estuary and River Junction"
   },
   {
     "id": "troutmarket",
@@ -2174,7 +2270,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Mina Pell's Merchant Guildhall, River Exchange",
     "canonStatus": "NEW",
-    "description": "Troutmarket (The Silver Scales) — Secondary City in Central Delta. Pop 52,000, Garrison 2,100. Mina Pell's Merchant Guildhall, River Exchange."
+    "description": "Troutmarket (The Silver Scales) — Secondary City in Central Delta. Pop 52,000, Garrison 2,100. Mina Pell's Merchant Guildhall, River Exchange.",
+    "art": "assets/art/locations/Troutmarket — Ordel Empire · The River Fisheries and Grain Exchange.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Troutmarket — Ordel Empire · The River Fisheries and Grain Exchange"
   },
   {
     "id": "silverford",
@@ -2202,7 +2301,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Fortified Stone Bridge, River Marshal Jorin Vass's Garrison",
     "canonStatus": "NEW",
-    "description": "Silverford (Marshal Vass's Bridge) — Fort in West Ordel. Pop 14,800, Garrison 2,600. Fortified Stone Bridge, River Marshal Jorin Vass's Garrison."
+    "description": "Silverford (Marshal Vass's Bridge) — Fort in West Ordel. Pop 14,800, Garrison 2,600. Fortified Stone Bridge, River Marshal Jorin Vass's Garrison.",
+    "art": "assets/art/locations/Silverford — The Guarded River Crossing.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Silverford — The Guarded River Crossing"
   },
   {
     "id": "millreach",
@@ -2288,7 +2390,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "River-Gauge Citadel, Dain Orrow's Bridgehead",
     "canonStatus": "NEW",
-    "description": "Floodgate Keep (Dain's Span) — Fort in Upper Crossing. Pop 8,600, Garrison 1,700. River-Gauge Citadel, Dain Orrow's Bridgehead."
+    "description": "Floodgate Keep (Dain's Span) — Fort in Upper Crossing. Pop 8,600, Garrison 1,700. River-Gauge Citadel, Dain Orrow's Bridgehead.",
+    "art": "assets/art/locations/Floodgate Keep — The Guardian of the River Gates.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Floodgate Keep — The Guardian of the River Gates"
   },
   {
     "id": "willowbend",
@@ -2433,7 +2538,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Empress Maelin's Timber-Stone Keep, Hall of Guest-Right",
     "canonStatus": "CANON",
-    "description": "Thornhall (The Antler Court) — Imperial Capital in Ancient Deepwood. Pop 86,000, Garrison 6,400. Empress Maelin's Timber-Stone Keep, Hall of Guest-Right."
+    "description": "Thornhall (The Antler Court) — Imperial Capital in Ancient Deepwood. Pop 86,000, Garrison 6,400. Empress Maelin's Timber-Stone Keep, Hall of Guest-Right.",
+    "art": "assets/art/locations/Thornhall — Thornwald Empire · The Capital Beneath the Ancient Forest.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Thornhall — Thornwald Empire · The Capital Beneath the Ancient Forest"
   },
   {
     "id": "charcoal_line",
@@ -2461,7 +2569,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Charcoal Trenches of Thornwald, Concealed Listening Posts",
     "canonStatus": "CANON-LORE",
-    "description": "Charcoal Line (The Scorched Ditch) — Fort in Western Forest Border. Pop 7,600, Garrison 2,900. Charcoal Trenches of Thornwald, Concealed Listening Posts."
+    "description": "Charcoal Line (The Scorched Ditch) — Fort in Western Forest Border. Pop 7,600, Garrison 2,900. Charcoal Trenches of Thornwald, Concealed Listening Posts.",
+    "art": "assets/art/locations/Charcoal Line — The Woodland Defensive Belt.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Charcoal Line — The Woodland Defensive Belt"
   },
   {
     "id": "stags_leap",
@@ -2490,7 +2601,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Garran Veld's Muster Citadel, Valedorn Approach",
     "canonStatus": "NEW",
-    "description": "Stag's Leap Keep (The Thunder-Hold) — Secondary City in Northern Deepwood. Pop 34,000, Garrison 3,200. Garran Veld's Muster Citadel, Valedorn Approach."
+    "description": "Stag's Leap Keep (The Thunder-Hold) — Secondary City in Northern Deepwood. Pop 34,000, Garrison 3,200. Garran Veld's Muster Citadel, Valedorn Approach.",
+    "art": "assets/art/locations/Stag's Leap Keep — Thornwald Empire · The Forest Cliff Stronghold.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Stag's Leap Keep — Thornwald Empire · The Forest Cliff Stronghold"
   },
   {
     "id": "rainshadow",
@@ -2520,7 +2634,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Covered Timber Market, River-Track Junction",
     "canonStatus": "NEW",
-    "description": "Rainshadow (The Wet Market) — Secondary City in South-East Woods. Pop 38,000, Garrison 2,400. Covered Timber Market, River-Track Junction."
+    "description": "Rainshadow (The Wet Market) — Secondary City in South-East Woods. Pop 38,000, Garrison 2,400. Covered Timber Market, River-Track Junction.",
+    "art": "assets/art/locations/Rainshadow — Thornwald Empire · The Sheltered Forest City.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Rainshadow — Thornwald Empire · The Sheltered Forest City"
   },
   {
     "id": "hearth_oath",
@@ -2634,7 +2751,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Southern Border Palisade, Ranger Barracks",
     "canonStatus": "NEW",
-    "description": "Briarwatch Fort (The Root-Wall) — Fort in South-West Border. Pop 6,800, Garrison 2,100. Southern Border Palisade, Ranger Barracks."
+    "description": "Briarwatch Fort (The Root-Wall) — Fort in South-West Border. Pop 6,800, Garrison 2,100. Southern Border Palisade, Ranger Barracks.",
+    "art": "assets/art/locations/Briarwatch Fort — The Thornwood Sentinel.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Briarwatch Fort — The Thornwood Sentinel"
   },
   {
     "id": "stormcoast_cove",
@@ -2750,7 +2870,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Sea-Wall Breakwater, Iron Boom Chain, Admiralty, Sea-Empress Ysra's Seat",
     "canonStatus": "CANON",
-    "description": "Kraken's Reach (The Iron-Boom Harbour) — Imperial Capital in Great Kraken Isle. Pop 96,000, Garrison 5,400. Sea-Wall Breakwater, Iron Boom Chain, Admiralty, Sea-Empress Ysra's Seat."
+    "description": "Kraken's Reach (The Iron-Boom Harbour) — Imperial Capital in Great Kraken Isle. Pop 96,000, Garrison 5,400. Sea-Wall Breakwater, Iron Boom Chain, Admiralty, Sea-Empress Ysra's Seat.",
+    "art": "assets/art/locations/Kraken's Reach — Skeld Maritime Empire · The Great Northern Harbour Capital.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Kraken's Reach — Skeld Maritime Empire · The Great Northern Harbour Capital"
   },
   {
     "id": "island_of_exiles",
@@ -2778,7 +2901,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Exile Citadel, Storm-Cliff Anchorage, Watch-Beacon",
     "canonStatus": "CANON-LORE",
-    "description": "Island of Exiles (The Salt-Chain Rock) — Fort in Outer Western Sea. Pop 3,400, Garrison 1,100. Exile Citadel, Storm-Cliff Anchorage, Watch-Beacon."
+    "description": "Island of Exiles (The Salt-Chain Rock) — Fort in Outer Western Sea. Pop 3,400, Garrison 1,100. Exile Citadel, Storm-Cliff Anchorage, Watch-Beacon.",
+    "art": "assets/art/locations/The Island of Exiles — Remote Penal Island and Guarded Landing.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "The Island of Exiles — Remote Penal Island and Guarded Landing"
   },
   {
     "id": "stormkeel",
@@ -2807,7 +2933,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Imperial Drydocks, Ropewalks, Navigator's Hall (Eira Hald)",
     "canonStatus": "NEW",
-    "description": "Stormkeel (The Great Slipways) — Secondary City in North-East Sound. Pop 38,000, Garrison 2,600. Imperial Drydocks, Ropewalks, Navigator's Hall (Eira Hald)."
+    "description": "Stormkeel (The Great Slipways) — Secondary City in North-East Sound. Pop 38,000, Garrison 2,600. Imperial Drydocks, Ropewalks, Navigator's Hall (Eira Hald).",
+    "art": "assets/art/locations/Stormkeel — Skeld Empire · The Northern Shipbuilding City.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Stormkeel — Skeld Empire · The Northern Shipbuilding City"
   },
   {
     "id": "saltspire",
@@ -2836,7 +2965,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Salt-Evaporation Pans, Salt Road Maritime Terminal",
     "canonStatus": "NEW",
-    "description": "Saltspire Port (Head of the Salt Road) — Secondary City in East Skeld Isle. Pop 34,000, Garrison 2,200. Salt-Evaporation Pans, Salt Road Maritime Terminal."
+    "description": "Saltspire Port (Head of the Salt Road) — Secondary City in East Skeld Isle. Pop 34,000, Garrison 2,200. Salt-Evaporation Pans, Salt Road Maritime Terminal.",
+    "art": "assets/art/locations/Saltspire Port — Skeld Empire · The Great Salt and Maritime Trading Port.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Saltspire Port — Skeld Empire · The Great Salt and Maritime Trading Port"
   },
   {
     "id": "iron_tide",
@@ -2864,7 +2996,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Coastal Artillery Towers, Sea-Lane Checkpoint",
     "canonStatus": "NEW",
-    "description": "Iron-Tide Fortress (The Strait-Chain) — Fort in Central Strait. Pop 8,200, Garrison 2,400. Coastal Artillery Towers, Sea-Lane Checkpoint."
+    "description": "Iron-Tide Fortress (The Strait-Chain) — Fort in Central Strait. Pop 8,200, Garrison 2,400. Coastal Artillery Towers, Sea-Lane Checkpoint.",
+    "art": "assets/art/locations/Iron-Tide Fortress — The Iron Coast Defence.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Iron-Tide Fortress — The Iron Coast Defence"
   },
   {
     "id": "greywake_haven",
@@ -3094,7 +3229,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Grand Duke Othmar's Citadel, Elector's Chancery, Charter Market",
     "canonStatus": "CANON",
-    "description": "Silvercross (The Elector's Toll) — Capital-City in Veyrmark Core. Pop 48,000, Garrison 3,200. Grand Duke Othmar's Citadel, Elector's Chancery, Charter Market."
+    "description": "Silvercross (The Elector's Toll) — Capital-City in Veyrmark Core. Pop 48,000, Garrison 3,200. Grand Duke Othmar's Citadel, Elector's Chancery, Charter Market.",
+    "art": "assets/art/locations/Silvercross — Sovereign Crown of Veyrmark · The Grand Duke's Seat.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Silvercross — Sovereign Crown of Veyrmark · The Grand Duke's Seat"
   },
   {
     "id": "othmars_ford",
@@ -3210,7 +3348,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Pontiff-King Aurelian IX's Basilica, Ecclesiastical Courts & Archives",
     "canonStatus": "CANON-FIXED",
-    "description": "Lumenhold (Lantern of Aurelian) — Theocratic Capital in Sacred Precinct. Pop 62,000, Garrison 2,200. Pontiff-King Aurelian IX's Basilica, Ecclesiastical Courts & Archives."
+    "description": "Lumenhold (Lantern of Aurelian) — Theocratic Capital in Sacred Precinct. Pop 62,000, Garrison 2,200. Pontiff-King Aurelian IX's Basilica, Ecclesiastical Courts & Archives.",
+    "art": "assets/art/locations/Lumenhold — The Theocratic Crown-State · Seat of the Pontiff-King.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Lumenhold — The Theocratic Crown-State · Seat of the Pontiff-King"
   },
   {
     "id": "pilgrims_crossing",
@@ -3324,7 +3465,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Marquess Valric Thornwall's Seat, Marcher Patrols & Supply Road",
     "canonStatus": "CANON-LORE",
-    "description": "Thornwall Keep (The North March Gate) — Fort in Northern Marches. Pop 11,500, Garrison 2,200. Marquess Valric Thornwall's Seat, Marcher Patrols & Supply Road."
+    "description": "Thornwall Keep (The North March Gate) — Fort in Northern Marches. Pop 11,500, Garrison 2,200. Marquess Valric Thornwall's Seat, Marcher Patrols & Supply Road.",
+    "art": "assets/art/locations/Thornwall Keep — The Frontier Council Stronghold.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Thornwall Keep — The Frontier Council Stronghold"
   },
   {
     "id": "vukovic_watch",
@@ -3353,7 +3497,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Voivode Dragomir Vuković's Frontier Fort, Reconnaissance Boats",
     "canonStatus": "CANON-LORE",
-    "description": "Vuković Riverwatch (The Voivode's Bend) — Fort in Eastern River Marches. Pop 9,800, Garrison 1,900. Voivode Dragomir Vuković's Frontier Fort, Reconnaissance Boats."
+    "description": "Vuković Riverwatch (The Voivode's Bend) — Fort in Eastern River Marches. Pop 9,800, Garrison 1,900. Voivode Dragomir Vuković's Frontier Fort, Reconnaissance Boats.",
+    "art": "assets/art/locations/Vuković Riverwatch — The River Marches' Fortified Crossing.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Vuković Riverwatch — The River Marches' Fortified Crossing"
   },
   {
     "id": "ashbourne_hold",
@@ -3382,7 +3529,10 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Lord Paramount Cedric Ashbourne's Seat, Marcher Council Hall",
     "canonStatus": "CANON-LORE",
-    "description": "Ashbourne Hold (The Paramount's Table) — Fort in Western Marches. Pop 13,400, Garrison 2,400. Lord Paramount Cedric Ashbourne's Seat, Marcher Council Hall."
+    "description": "Ashbourne Hold (The Paramount's Table) — Fort in Western Marches. Pop 13,400, Garrison 2,400. Lord Paramount Cedric Ashbourne's Seat, Marcher Council Hall.",
+    "art": "assets/art/locations/Ashbourne Hold — The Western Frontier Seat.jpeg",
+    "hasIllustratedPlate": true,
+    "plateTitle": "Ashbourne Hold — The Western Frontier Seat"
   },
   {
     "id": "hollow_crown_citadel",

@@ -6,7 +6,8 @@
  */
 
 import { esc } from '../ui-chrome.js';
-import { selectAtlasLayerState, selectLocationDossier } from '../selectors/world-intelligence.js';
+import { formatArtUrl } from '../canon-data.js';
+import { selectAtlasLayerState, selectLocationDossier, selectLocationsBrowser } from '../selectors/world-intelligence.js';
 
 export const DEFAULT_ATLAS_OVERLAYS = Object.freeze({
   settlements: true,
@@ -73,9 +74,19 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
   }
 
   const cond = loc.conditions?.available !== false ? loc.conditions : null;
+  const artSrc = loc.art ? formatArtUrl(loc.art) : '';
 
   return `
     <div class="location-dossier-card" data-testid="location-dossier-panel">
+      ${artSrc ? `
+        <div class="loc-dossier-plate">
+          <img src="${esc(artSrc)}" alt="${esc(loc.name)}" referrerPolicy="no-referrer" decoding="async">
+          <div class="loc-dossier-plate-cap">
+            <span>${esc(loc.region || loc.polityName)}</span>
+            ${loc.hasIllustratedPlate ? '<span class="loc-plate-tag">Illustrated Seat</span>' : ''}
+          </div>
+        </div>
+      ` : ''}
       <div class="loc-dossier-head">
         <div style="min-width:0">
           <div class="intel-meta-line">
@@ -84,8 +95,9 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
             <span>${esc(loc.kind)}</span>
           </div>
           <h4 class="loc-dossier-title">${esc(loc.name)}</h4>
+          ${loc.subtitle ? `<small class="loc-dossier-sub">${esc(loc.subtitle)}</small>` : ''}
         </div>
-        <button type="button" class="cmd-btn gold" style="padding:4px 8px;font-size:11px" data-action="open-settlement-hub" data-id="${esc(loc.id)}">Enter Seat</button>
+        <button type="button" class="cmd-btn gold" style="padding:4px 8px;font-size:11px;flex-shrink:0" data-action="open-settlement-hub" data-id="${esc(loc.id)}">Enter Seat</button>
       </div>
 
       <div class="intel-section-actions" style="margin-bottom:8px">
@@ -101,6 +113,7 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
       </div>
 
       ${loc.description ? `<p class="loc-dossier-desc">${esc(loc.description)}</p>` : ''}
+      ${loc.infrastructure ? `<div class="loc-dossier-infra"><strong>Key Works:</strong> ${esc(loc.infrastructure)}</div>` : ''}
 
       <div class="loc-kv-grid tabular">
         <div><small>Population</small><strong>${loc.population.toLocaleString()}</strong></div>
@@ -164,3 +177,48 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
     </div>
   `;
 }
+
+export function renderLocationBrowserPanelHTML(sim, filters = {}, selectedId = null) {
+  const illustratedOnly = filters.illustratedOnly !== false;
+  const polityId = filters.polityId || 'all';
+  const query = filters.query || '';
+  const data = selectLocationsBrowser(sim, { query, polityId, illustratedOnly });
+  if (!data.available) return '';
+
+  return `
+    <div class="location-browser-box" data-testid="location-browser-panel">
+      <div class="loc-browser-head">
+        <span class="title-field-label" style="margin:0">Canon Locations (${data.matchedCount} / ${illustratedOnly ? data.illustratedCount : data.totalCanonCount})</span>
+        <button type="button" class="cmd-btn ${illustratedOnly ? 'gold' : ''}" style="padding:2px 7px;font-size:10px" data-action="toggle-location-browser-scope">
+          ${illustratedOnly ? `${data.illustratedCount} Plates` : `All ${data.totalCanonCount}`}
+        </button>
+      </div>
+      <div class="loc-browser-controls">
+        <input id="locationBrowserSearch" type="search" value="${esc(query)}" placeholder="Filter by city, fort, region…" aria-label="Filter canonical locations">
+        <select id="locationBrowserPolity" aria-label="Filter locations by empire">
+          <option value="all" ${polityId === 'all' ? 'selected' : ''}>All Empires &amp; Realms</option>
+          ${data.polities.map(p => `<option value="${esc(p.id)}" ${polityId === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="loc-browser-list">
+        ${data.locations.length ? data.locations.map(loc => {
+          const isSel = selectedId === loc.id;
+          const thumbSrc = loc.art ? formatArtUrl(loc.art) : '';
+          return `
+            <div class="loc-browser-row ${isSel ? 'selected' : ''}">
+              <button type="button" class="loc-browser-pick" data-action="focus-location" data-id="${esc(loc.id)}" title="${esc(loc.plateTitle || loc.subtitle || loc.name)}">
+                ${thumbSrc ? `<img class="loc-browser-thumb" src="${esc(thumbSrc)}" alt="${esc(loc.name)}" referrerPolicy="no-referrer" loading="lazy">` : ''}
+                <div class="loc-browser-meta">
+                  <strong>${esc(loc.name)}</strong>
+                  <small>${esc(loc.polityShortName)} · ${esc(loc.kind)}</small>
+                </div>
+              </button>
+              <button type="button" class="cmd-btn" style="padding:3px 6px;font-size:10px;flex-shrink:0" data-action="open-settlement-hub" data-id="${esc(loc.id)}" aria-label="Open ${esc(loc.name)}">Enter</button>
+            </div>
+          `;
+        }).join('') : '<div class="intel-empty">No canonical locations match this filter.</div>'}
+      </div>
+    </div>
+  `;
+}
+

@@ -450,15 +450,435 @@ export function buildGaramovSurveyPerimeter() {
 }
 
 /**
+ * Stable string-ID lookup tables for the 13 authoritative polities.
+ * Eliminates all fragile hardcoded numeric polity indices.
+ */
+export const POLITY_INDEX_BY_ID = Object.freeze(
+  Object.fromEntries(POLITIES.map((p, idx) => [p.id, idx]))
+);
+
+export function getPolityIndexById(polityId) {
+  const idx = POLITY_INDEX_BY_ID[polityId];
+  return typeof idx === 'number' ? idx : 0;
+}
+
+export function getPolityById(polityId) {
+  return POLITIES[getPolityIndexById(polityId)] || POLITIES[0];
+}
+
+/**
+ * Determine if a point lies on the western Skeld Maritime Archipelago
+ * strictly separated from the mainland by open ocean (zero mainland land borders).
+ */
+export function isSkeldMaritimeZone(x, y) {
+  return y >= 1950 && y <= 4360 && x <= 2850;
+}
+
+/**
+ * Determine if a point lies on the southeastern Hollow Crown volcanic island.
+ */
+export function isHollowCrownIsland(x, y) {
+  return x >= 13900 && y >= 5750;
+}
+
+/**
+ * Determine if a point sits within the surveyed Garamov Domain enclave (18,240 km² inside Garam),
+ * smoothly uniting its two canonical frontier perimeter thresholds (Widow's Notch & Frostgate Outer Hall)
+ * into a single unbroken contiguous territory.
+ */
+export function isInsideGaramovEnclave(x, y) {
+  if (isInsideGaramovDomain(x, y)) return true;
+  const dxFrost = (x - 5940) / 210;
+  const dyFrost = (y - 3570) / 210;
+  if (dxFrost * dxFrost + dyFrost * dyFrost <= 1.0) return true;
+  const dxWidow = (x - 5380) / 200;
+  const dyWidow = (y - 2890) / 190;
+  if (dxWidow * dxWidow + dyWidow * dyWidow <= 1.0) return true;
+  return false;
+}
+
+// Target mainland canonical calibration weights (km² scale) for Pass-1 Projected Power Diagram.
+// Guarantees Steppe > Ashen > Garam (incl. Garamov Domain) > Ordel > Thornwald > Avarran > Valedorn
+// with contiguous single-component borders and zero circular settlement blisters.
+// Skeld (180,000 km²) is maritime/island-only; Hollow Crown occupies the SE volcanic island + Elyrath shore.
+const MAINLAND_POWER_TARGETS_KM2 = Object.freeze({
+  steppe:    825000,
+  ashen:     465000,
+  garam:     305000,
+  ordel:     280000,
+  thornwald: 240000,
+  avarran:   195000,
+  valedorn:  130000,
+  marcher:    62000,
+  veyrmark:   46000,
+  lumenhold:  34000
+});
+
+const MAINLAND_POWER_IDS = Object.freeze(Object.keys(MAINLAND_POWER_TARGETS_KM2));
+
+// Wilderness hinterland anchors allow the 6 large mainland empires to fill their true
+// continental expanses cleanly while settlement sites preserve 100% city containment.
+const HINTERLAND_ANCHORS_BY_POLITY = Object.freeze({
+  steppe:    [{ x: 13600, y: 2700 }, { x: 14600, y: 3600 }, { x: 12200, y: 1500 }, { x: 8600, y: 1400 }, { x: 5650, y: 1300 }, { x: 6350, y: 2050 }],
+  ashen:     [{ x: 3200,  y: 5400 }, { x: 3500,  y: 6200 }, { x: 4700,  y: 6900 }, { x: 6100, y: 7100 }, { x: 7150, y: 7050 }, { x: 7120, y: 6500 }, { x: 7020, y: 5950 }, { x: 6850, y: 5450 }, { x: 6350, y: 5750 }],
+  garam:     [{ x: 4400,  y: 1350 }, { x: 3800,  y: 2300 }, { x: 3300,  y: 1800 }],
+  ordel:     [{ x: 13200, y: 4700 }, { x: 12400, y: 5700 }, { x: 9650,  y: 4860 }],
+  thornwald: [{ x: 8950,  y: 6600 }, { x: 9700,  y: 6300 }],
+  avarran:   [{ x: 3500,  y: 4100 }, { x: 3800,  y: 3450 }, { x: 4950,  y: 4150 }],
+  valedorn:  [{ x: 8960,  y: 4860 }, { x: 6050,  y: 4720 }, { x: 5960,  y: 4160 }, { x: 8400,  y: 4950 }]
+});
+
+// Detached Marcher border forts & offshore coastal forts receive compact local holding precincts
+// tucked within their citadel footprint so they never create artificial rings or bridge Skeld to mainland.
+const LOCAL_HOLDING_GUARDS = Object.freeze([
+  { id: 'vukovic_watch',   polityId: 'marcher',      x: 9540,  y: 4120, rSq: 32 * 32 },
+  { id: 'ashbourne_hold',  polityId: 'marcher',      x: 5740,  y: 3960, rSq: 32 * 32 },
+  { id: 'ironcrag_hold',   polityId: 'garam',        x: 2384,  y: 2310, rSq: 30 * 30 },
+  { id: 'snowveil_abbey',  polityId: 'garam',        x: 2571,  y: 2641, rSq: 22 * 22 },
+  { id: 'reefwatch_light', polityId: 'skeld',        x: 2978,  y: 2741, rSq: 30 * 30 },
+  { id: 'cliffhaven',      polityId: 'avarran',      x: 2560,  y: 4223, rSq: 30 * 30 }
+]);
+
+function isElyrathCoastalHeadland(x, y) {
+  if (x < 13040 || y < 5380) return false;
+  const dx = (x - 13520) / 470;
+  const dy = (y - 5740) / 360;
+  return dx * dx + dy * dy <= 1.0;
+}
+
+const DETACHED_POWER_SITE_IDS = new Set([
+  'ironcrag_hold', 'snowveil_abbey', 'vukovic_watch', 'ashbourne_hold'
+]);
+
+let cachedPowerModel = null;
+
+function ensurePowerDiagramModel() {
+  if (cachedPowerModel) return cachedPowerModel;
+
+  const sites = [];
+  for (let i = 0; i < CANON_SETTLEMENTS.length; i++) {
+    const s = CANON_SETTLEMENTS[i];
+    const outerId = s.polityId === 'garamov_domain' ? 'garam' : s.polityId;
+    if (outerId === 'skeld' || outerId === 'hollow_crown') continue;
+    if (DETACHED_POWER_SITE_IDS.has(s.id)) continue;
+    const pIdx = MAINLAND_POWER_IDS.indexOf(outerId);
+    if (pIdx >= 0) {
+      sites.push({ x: s.x, y: s.y, pIdx, isSettlement: true });
+    }
+  }
+  for (let pIdx = 0; pIdx < MAINLAND_POWER_IDS.length; pIdx++) {
+    const extras = HINTERLAND_ANCHORS_BY_POLITY[MAINLAND_POWER_IDS[pIdx]];
+    if (extras) {
+      for (let k = 0; k < extras.length; k++) {
+        sites.push({ x: extras[k].x, y: extras[k].y, pIdx, isSettlement: false });
+      }
+    }
+  }
+
+  // Fixed deterministic land sample grid (160 x 96) for one-time Projected Power Diagram calibration
+  const GRID_C = 160;
+  const GRID_R = 96;
+  const nPol = MAINLAND_POWER_IDS.length;
+  const nSites = sites.length;
+  const samplePts = [];
+  for (let r = 0; r < GRID_R; r++) {
+    const y = ((r + 0.5) / GRID_R) * WORLD_HEIGHT;
+    for (let c = 0; c < GRID_C; c++) {
+      const x = ((c + 0.5) / GRID_C) * WORLD_WIDTH;
+      if (sampleWorldElevation(x, y) < 0) continue;
+      if (isSkeldMaritimeZone(x, y) || isHollowCrownIsland(x, y)) continue;
+      samplePts.push(x, y);
+    }
+  }
+
+  const nPts = samplePts.length / 2;
+  const d2Table = new Float32Array(nPts * nSites);
+  for (let p = 0; p < nPts; p++) {
+    const x = samplePts[p * 2];
+    const y = samplePts[p * 2 + 1];
+    const off = p * nSites;
+    for (let s = 0; s < nSites; s++) {
+      const dx = x - sites[s].x;
+      const dy = y - sites[s].y;
+      d2Table[off + s] = dx * dx + dy * dy;
+    }
+  }
+
+  // Precompute pairwise foreign-settlement distances so projected per-site scalar weights
+  // satisfy w[s] <= w[f] + 0.94 * distSq(s, f), guaranteeing 100% settlement containment
+  // with crisp straight-bisector Power Diagram borders and zero circular blisters.
+  const foreignConstraints = new Array(nSites);
+  for (let s = 0; s < nSites; s++) {
+    const list = [];
+    for (let f = 0; f < nSites; f++) {
+      if (!sites[f].isSettlement || sites[f].pIdx === sites[s].pIdx) continue;
+      const dx = sites[s].x - sites[f].x;
+      const dy = sites[s].y - sites[f].y;
+      list.push([f, dx * dx + dy * dy]);
+    }
+    foreignConstraints[s] = list;
+  }
+
+  const totalTarget = MAINLAND_POWER_IDS.reduce((acc, id) => acc + MAINLAND_POWER_TARGETS_KM2[id], 0);
+  const targetShares = MAINLAND_POWER_IDS.map(id => MAINLAND_POWER_TARGETS_KM2[id] / totalTarget);
+  const polW = new Float64Array(nPol);
+  const siteW = new Float64Array(nSites);
+  const counts = new Int32Array(nPol);
+
+  for (let iter = 0; iter < 240; iter++) {
+    counts.fill(0);
+    for (let p = 0; p < nPts; p++) {
+      const off = p * nSites;
+      let bestP = 0;
+      let bestScore = Infinity;
+      for (let s = 0; s < nSites; s++) {
+        const sc = d2Table[off + s] - siteW[s];
+        if (sc < bestScore) {
+          bestScore = sc;
+          bestP = sites[s].pIdx;
+        }
+      }
+      counts[bestP]++;
+    }
+
+    const lr = iter < 80 ? 2.5e6 : iter < 160 ? 1.0e6 : 3e5;
+    let pMean = 0;
+    for (let i = 0; i < nPol; i++) {
+      polW[i] = Math.max(-2.8e6, Math.min(2.8e6, polW[i] + (targetShares[i] - counts[i] / nPts) * lr));
+      pMean += polW[i];
+    }
+    pMean /= nPol;
+    for (let i = 0; i < nPol; i++) polW[i] -= pMean;
+
+    for (let s = 0; s < nSites; s++) {
+      siteW[s] = polW[sites[s].pIdx];
+    }
+    for (let pass = 0; pass < 6; pass++) {
+      for (let s = 0; s < nSites; s++) {
+        const fList = foreignConstraints[s];
+        let cap = siteW[s];
+        for (let k = 0; k < fList.length; k++) {
+          const maxAllow = siteW[fList[k][0]] + 0.94 * fList[k][1];
+          if (cap > maxAllow) cap = maxAllow;
+        }
+        siteW[s] = cap;
+      }
+    }
+    let sMean = 0;
+    for (let s = 0; s < nSites; s++) sMean += siteW[s];
+    sMean /= nSites;
+    for (let s = 0; s < nSites; s++) siteW[s] -= sMean;
+  }
+
+  const siteX = new Float32Array(nSites);
+  const siteY = new Float32Array(nSites);
+  const sitePIdx = new Uint8Array(nSites);
+  for (let s = 0; s < nSites; s++) {
+    siteX[s] = sites[s].x;
+    siteY[s] = sites[s].y;
+    sitePIdx[s] = sites[s].pIdx;
+  }
+
+  cachedPowerModel = {
+    nSites,
+    siteX,
+    siteY,
+    sitePIdx,
+    siteW,
+    visualPoles: null
+  };
+  return cachedPowerModel;
+}
+
+/**
+ * Pass 1 (Outer Partition): Resolve one of the 12 outer polities (excluding nested Garamov Domain)
+ * using the calibrated Projected Pure Power Diagram (score_s = distSq(x, y, site_s) - siteW[s]).
+ */
+export function resolveOuterPolityIdAt(x, y) {
+  if (isHollowCrownIsland(x, y) || isElyrathCoastalHeadland(x, y)) return 'hollow_crown';
+  for (let i = 0; i < LOCAL_HOLDING_GUARDS.length; i++) {
+    const g = LOCAL_HOLDING_GUARDS[i];
+    const dx = x - g.x;
+    const dy = y - g.y;
+    if (dx * dx + dy * dy <= g.rSq) return g.polityId;
+  }
+  if (isSkeldMaritimeZone(x, y)) return 'skeld';
+  if (isInsideGaramovEnclave(x, y)) return 'garam';
+
+  const { nSites, siteX, siteY, sitePIdx, siteW } = ensurePowerDiagramModel();
+  let bestP = 0;
+  let bestScore = Infinity;
+  for (let s = 0; s < nSites; s++) {
+    const dx = x - siteX[s];
+    const dy = y - siteY[s];
+    const sc = dx * dx + dy * dy - siteW[s];
+    if (sc < bestScore) {
+      bestScore = sc;
+      bestP = sitePIdx[s];
+    }
+  }
+  return MAINLAND_POWER_IDS[bestP];
+}
+
+/**
+ * Pass 2 (Nested Enclave Clipping): Carve Garamov Domain (18,240 km²) strictly inside
+ * tiles already assigned to Garam in Pass 1 so its area is never double-counted.
+ */
+export function resolvePolityIdAt(x, y) {
+  const outerId = resolveOuterPolityIdAt(x, y);
+  if (outerId === 'garam' && isInsideGaramovEnclave(x, y)) {
+    return 'garamov_domain';
+  }
+  return outerId;
+}
+
+/**
+ * Resolve stable POLITIES array index at world coordinate (x, y) via string ID lookup.
+ */
+export function resolvePolityIndexAt(x, y) {
+  return getPolityIndexById(resolvePolityIdAt(x, y));
+}
+
+/**
+ * Compute deterministic interior visual label poles (pole of inaccessibility inside each
+ * polity's land footprint, gently biased away from its capital pin) for all 13 polities.
+ */
+export function getCalibratedPolityVisualPoles() {
+  const model = ensurePowerDiagramModel();
+  if (model.visualPoles) return model.visualPoles;
+
+  const COLS = 160;
+  const ROWS = 96;
+  const grid = new Array(COLS * ROWS).fill(null);
+  const landMask = new Uint8Array(COLS * ROWS);
+
+  for (let r = 0; r < ROWS; r++) {
+    const y = ((r + 0.5) / ROWS) * WORLD_HEIGHT;
+    for (let c = 0; c < COLS; c++) {
+      const x = ((c + 0.5) / COLS) * WORLD_WIDTH;
+      if (sampleWorldElevation(x, y) < 0) continue;
+      const idx = r * COLS + c;
+      landMask[idx] = 1;
+      grid[idx] = resolvePolityIdAt(x, y);
+    }
+  }
+
+  // Multi-source BFS interior distance from polity/coast boundaries
+  const dist = new Int16Array(COLS * ROWS).fill(-1);
+  const q = [];
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const idx = r * COLS + c;
+      const pid = grid[idx];
+      if (!pid) continue;
+      let isBorder = (r === 0 || r === ROWS - 1 || c === 0 || c === COLS - 1);
+      if (!isBorder) {
+        if (grid[(r - 1) * COLS + c] !== pid || grid[(r + 1) * COLS + c] !== pid ||
+            grid[r * COLS + (c - 1)] !== pid || grid[r * COLS + (c + 1)] !== pid) {
+          isBorder = true;
+        }
+      }
+      if (isBorder) {
+        dist[idx] = 0;
+        q.push(idx);
+      }
+    }
+  }
+  let head = 0;
+  while (head < q.length) {
+    const u = q[head++];
+    const r = Math.floor(u / COLS);
+    const c = u % COLS;
+    const pid = grid[u];
+    const nd = dist[u] + 1;
+    const nbrs = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]];
+    for (let k = 0; k < 4; k++) {
+      const nr = nbrs[k][0];
+      const nc = nbrs[k][1];
+      if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) continue;
+      const v = nr * COLS + nc;
+      if (grid[v] === pid && dist[v] === -1) {
+        dist[v] = nd;
+        q.push(v);
+      }
+    }
+  }
+
+  const capitalByPolity = new Map();
+  for (const p of POLITIES) {
+    const cap = CANON_SETTLEMENTS.find(s => s.id === p.capitalId);
+    if (cap) capitalByPolity.set(p.id, cap);
+  }
+
+  const bestByPolity = {};
+  for (let r = 0; r < ROWS; r++) {
+    const y = ((r + 0.5) / ROWS) * WORLD_HEIGHT;
+    for (let c = 0; c < COLS; c++) {
+      const idx = r * COLS + c;
+      const pid = grid[idx];
+      if (!pid) continue;
+      const cap = capitalByPolity.get(pid);
+      const capDist = cap ? Math.hypot(xCoord(c, COLS) - cap.x, y - cap.y) : 400;
+      // Prefer deep interior cells that are clear of the capital's immediate sprite & nameplate
+      const capPenalty = capDist < 280 ? (280 - capDist) / 140 : 0;
+      const score = dist[idx] - capPenalty;
+      if (!bestByPolity[pid] || score > bestByPolity[pid].score) {
+        bestByPolity[pid] = {
+          x: Math.round(xCoord(c, COLS)),
+          y: Math.round(y),
+          depth: dist[idx],
+          score
+        };
+      }
+    }
+  }
+
+  const poles = {};
+  for (const p of POLITIES) {
+    const hit = bestByPolity[p.id];
+    poles[p.id] = hit
+      ? { x: hit.x, y: hit.y, depth: hit.depth }
+      : { x: p.center.x, y: p.center.y, depth: 0 };
+  }
+  model.visualPoles = Object.freeze(poles);
+  return model.visualPoles;
+}
+
+function xCoord(c, cols) {
+  return ((c + 0.5) / cols) * WORLD_WIDTH;
+}
+
+function inferTerrainByPolityId(polityId, x, y, elev, moisture) {
+  if (elev < 0) return 8; // Coastal Sea
+  switch (polityId) {
+    case 'garamov_domain': return elev > 0.52 ? 1 : 2; // Alpine Peak / Highland Pass
+    case 'garam':          return y < 1850 ? 0 : 1;    // Tundra / Northern Peaks
+    case 'valedorn':       return (x > 7000 && x < 8250 && y > 4200 && y < 5100) ? 4 : 3; // Blackfen Marsh / Crown Plains
+    case 'ashen':          return elev > 0.45 ? 1 : 2; // Ashen Highlands
+    case 'steppe':         return 7;                   // Open Steppe
+    case 'avarran':        return 1;                   // Avarran Peaks
+    case 'ordel':          return 6;                   // Ordel River Valley & Delta
+    case 'skeld':          return 8;                   // Skeld Maritime Archipelago
+    case 'thornwald':      return 5;                   // Thornwald Ancient Forest
+    case 'veyrmark':       return 3;                   // Veyrmark Plains
+    case 'lumenhold':      return 3;                   // Lumenhold Abbey Uplands
+    case 'marcher':        return elev > 0.36 ? 2 : 3; // Frontier Marches
+    case 'hollow_crown':   return 9;                   // Hollow Crown / Elyrath Ruined Wastes
+    default:               return moisture > 0.66 ? 5 : 3;
+  }
+}
+
+/**
  * Build the 24,000-location TypedArray world manifest deterministically.
  */
 export function generateWorldScaleManifest(seed = 8420914) {
   const rng = createSeededRng(seed);
+  ensurePowerDiagramModel();
 
   // Flat TypedArrays for all 24,000 locations (< 1.8 MB raw)
   const locX = new Uint16Array(TOTAL_LOCATIONS);
   const locY = new Uint16Array(TOTAL_LOCATIONS);
-  const locPolity = new Uint8Array(TOTAL_LOCATIONS);    // index into POLITIES
+  const locPolity = new Uint8Array(TOTAL_LOCATIONS);    // index into POLITIES resolved by string ID
   const locRegion = new Uint8Array(TOTAL_LOCATIONS);    // 0..67 (68 Regions)
   const locCounty = new Uint16Array(TOTAL_LOCATIONS);   // 0..419 (420 Counties)
   const locClass = new Uint8Array(TOTAL_LOCATIONS);     // LOCATION_CLASS
@@ -473,46 +893,6 @@ export function generateWorldScaleManifest(seed = 8420914) {
 
   // Spatial chunk index: 512 buckets (32 × 16) holding location indices for O(visible chunks) culling
   const chunkBuckets = Array.from({ length: CHUNKS_X * CHUNKS_Y }, () => []);
-
-  const polityCenters = POLITIES.map((p, idx) => ({
-    idx,
-    id: p.id,
-    x: p.center.x,
-    y: p.center.y,
-    weight: p.id === 'garamov_domain' ? 0.25 : p.id === 'hollow_crown' ? 0.5 : 1.0
-  }));
-
-  function nearestPolityIdx(x, y) {
-    if (isInsideGaramovDomain(x, y)) return 0; // garamov_domain hard-locked!
-    if (x > 13000 && y > 5000) return 10; // hollow_crown
-    if (x < 3100 && y > 1700 && y < 4850) return 7; // skeld maritime archipelago
-    let best = 1;
-    let bestDist = Infinity;
-    for (let i = 1; i < polityCenters.length; i++) {
-      const c = polityCenters[i];
-      const d = Math.hypot(x - c.x, y - c.y) / c.weight;
-      if (d < bestDist) {
-        bestDist = d;
-        best = c.idx;
-      }
-    }
-    return best;
-  }
-
-  function inferTerrain(polityIdx, x, y, elev, moisture) {
-    if (elev < 0) return 8; // Coastal Sea
-    if (polityIdx === 0) return elev > 0.52 ? 1 : 2; // Garamov Domain Alpine Peak / Highland Pass
-    if (polityIdx === 1) return y < 1850 ? 0 : 1; // Garam Tundra / Peaks
-    if (polityIdx === 2) return (x > 7000 && x < 8250 && y > 4200 && y < 5100) ? 4 : 3; // Valedorn / Blackfen Marsh
-    if (polityIdx === 3) return elev > 0.45 ? 1 : 2; // Ashen Highlands
-    if (polityIdx === 4) return 7; // Eastern Steppe
-    if (polityIdx === 5) return 1; // Avarran Peaks
-    if (polityIdx === 6) return 6; // Ordel River Valley & Delta
-    if (polityIdx === 7) return 8; // Skeld Maritime Archipelago
-    if (polityIdx === 8 || moisture > 0.66) return 5; // Thornwald Ancient Forest
-    if (polityIdx === 9) return 3; // Veyrmark Plains
-    return 9; // Hollow Crown / Elyrath Ruined Wastes
-  }
 
   const HABITABLE_END = 19500;
   const CORRIDOR_END = 21300;
@@ -537,8 +917,9 @@ export function generateWorldScaleManifest(seed = 8420914) {
     const elev = sampleWorldElevation(x, y);
     const moisture = sampleWorldMoisture(x, y);
     const land = elev >= 0;
-    const pIdx = land ? nearestPolityIdx(x, y) : 7;
-    const terrain = inferTerrain(pIdx, x, y, elev, moisture);
+    const polityId = land ? resolvePolityIdAt(x, y) : 'skeld';
+    const pIdx = getPolityIndexById(polityId);
+    const terrain = inferTerrainByPolityId(polityId, x, y, elev, moisture);
 
     let cls;
     if (!land && watCount < 1500) {
@@ -577,13 +958,13 @@ export function generateWorldScaleManifest(seed = 8420914) {
     locElevationM[i] = land ? Math.min(5460, Math.round(elev * 5200)) : Math.max(-800, Math.round(elev * 600));
     locColorId[i] = encodeLocationIdToRGB(i).int24;
     locPop[i] = cls === LOCATION_CLASS.HABITABLE
-      ? (pIdx === 0 ? Math.floor(120 + rng() * 480) : Math.floor(450 + rng() * 2400))
+      ? (polityId === 'garamov_domain' ? Math.floor(120 + rng() * 480) : Math.floor(450 + rng() * 2400))
       : cls === LOCATION_CLASS.CORRIDOR
         ? Math.floor(30 + rng() * 140)
         : 0;
     locDev[i] = cls === LOCATION_CLASS.HABITABLE ? Math.floor(12 + rng() * 65) : 5;
     locSupply[i] = cls === LOCATION_CLASS.HABITABLE ? Math.floor(45 + rng() * 110) : cls === LOCATION_CLASS.CORRIDOR ? 35 : 10;
-    locUnrest[i] = pIdx === 2 ? Math.floor(18 + rng() * 28) : Math.floor(4 + rng() * 16);
+    locUnrest[i] = polityId === 'valedorn' ? Math.floor(18 + rng() * 28) : Math.floor(4 + rng() * 16);
     locWeather[i] = y < 2900 ? (rng() < 0.45 ? 2 : 0) : (rng() < 0.14 ? 1 : 0);
 
     const cx = Math.min(CHUNKS_X - 1, Math.floor(x / CHUNK_SIZE));
@@ -595,7 +976,7 @@ export function generateWorldScaleManifest(seed = 8420914) {
   const settlementByLocId = new Map();
   const locIdBySettlementId = new Map();
   CANON_SETTLEMENTS.forEach((s, idx) => {
-    const pIdx = Math.max(0, POLITIES.findIndex(p => p.id === s.polityId));
+    const pIdx = getPolityIndexById(s.polityId);
     locX[idx] = s.x;
     locY[idx] = s.y;
     locPolity[idx] = pIdx;
