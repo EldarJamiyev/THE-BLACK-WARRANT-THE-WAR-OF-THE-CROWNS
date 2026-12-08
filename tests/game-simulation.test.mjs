@@ -6,9 +6,16 @@ import {
   ART_ASSETS,
   EXTENDED_ART_ASSETS,
   NEW_20_CHARACTER_ARTWORKS,
+  FACTION_NEW_ART_ASSETS,
+  CHARACTER_28_ART_ASSETS,
+  COMPANION_ANIMALS,
   LOCATION_50_ART_ASSETS,
   NEW_50_LOCATION_ARTWORKS,
   LOCATION_50_IDS,
+  LOCATION_62_ART_ASSETS,
+  NEW_62_LOCATION_ARTWORKS,
+  LOCATION_62_IDS,
+  LOCATION_112_ART_ASSETS,
   formatArtUrl,
   CANON_ANCHORS,
   CORE_CHARACTERS_72,
@@ -187,6 +194,10 @@ import {
   ALL_97_CANON_JPG_CODEX,
   NEW_50_LOCATION_ART_CODEX,
   ALL_147_CANON_JPG_CODEX,
+  NEW_28_CHARACTER_ART_CODEX,
+  NEW_1_FACTION_ART_CODEX,
+  NEW_62_LOCATION_ART_CODEX,
+  ALL_238_CANON_JPG_CODEX,
   BOTTOM_DOCK,
   LEFT_DRAWERS,
   renderDrawerContent,
@@ -806,22 +817,27 @@ test('23. Unified 13-Polity Registry, 558-Card Reconciliation & Bidirectional ID
     }
   }
   assert.equal(ALL_77_CANON_JPG_CODEX.length, 77, 'Complete Illustrated Codex base set must include all 77 JPG artworks');
-  assert.equal(ALL_97_CANON_JPG_CODEX.length, 97, 'Full Illustrated Codex must include all 97 JPG artworks (77 base + 20 new characters)');
-  // Every JPG inside assets/art/ must be referenced by ART_ASSETS or EXTENDED_ART_ASSETS (zero unused JPGs)
-  const diskJpgs = [
-    ...fs.readdirSync('assets/art/characters').filter(f => f.endsWith('.jpg')).map(f => `assets/art/characters/${f}`),
-    ...fs.readdirSync('assets/art/locations').filter(f => f.endsWith('.jpg')).map(f => `assets/art/locations/${f}`),
-    ...fs.readdirSync('assets/art/factions').filter(f => f.endsWith('.jpg')).map(f => `assets/art/factions/${f}`)
+  assert.equal(ALL_97_CANON_JPG_CODEX.length, 97, 'Legacy 97-item Illustrated Codex export preserved for compatibility');
+  assert.equal(ALL_238_CANON_JPG_CODEX.length, 238, 'Complete Illustrated Codex must include all 238 artworks (106 char + 123 loc + 9 fac)');
+  // Every JPG/JPEG inside assets/art/ must be referenced by the canonical art registries (zero unused files)
+  const isImg = f => /\.(jpe?g)$/i.test(f);
+  const diskImgs = [
+    ...fs.readdirSync('assets/art/characters').filter(isImg).map(f => `assets/art/characters/${f}`),
+    ...fs.readdirSync('assets/art/locations').filter(isImg).map(f => `assets/art/locations/${f}`),
+    ...fs.readdirSync('assets/art/factions').filter(isImg).map(f => `assets/art/factions/${f}`)
   ];
   const allMappedPaths = new Set([
     ...Object.values(ART_ASSETS.characters),
     ...Object.values(ART_ASSETS.locations),
     ...Object.values(ART_ASSETS.factions),
-    ...Object.values(EXTENDED_ART_ASSETS)
+    ...Object.values(EXTENDED_ART_ASSETS),
+    ...Object.values(CHARACTER_28_ART_ASSETS),
+    ...Object.values(FACTION_NEW_ART_ASSETS),
+    ...Object.values(LOCATION_112_ART_ASSETS)
   ]);
-  assert.equal(diskJpgs.length, 97, 'All 97 unique JPG artworks consolidated inside assets/art/{characters,locations,factions}');
-  for (const dp of diskJpgs) {
-    assert.ok(allMappedPaths.has(dp), `Unused or unreferenced JPG artwork on disk: ${dp}`);
+  assert.equal(diskImgs.length, 238, 'All 238 unique artworks consolidated inside assets/art/{characters,locations,factions}');
+  for (const dp of diskImgs) {
+    assert.ok(allMappedPaths.has(dp), `Unused or unreferenced artwork on disk: ${dp}`);
   }
 
   // Bidirectional ID Alias Bridge maps master_world_data.json IDs <-> legacy simulation IDs
@@ -1918,7 +1934,7 @@ test('35. Sprint 3: Full Save/Load Round-Trip for Sprint 2 State, Cognitive Cont
     assert.ok(cand.art && fs.existsSync(cand.art), `Courtship candidate ${cand.id} must have a valid Tier-1 JPG portrait`);
   }
   const invHtml = renderDrawerContent('inventory', restoredSim);
-  assert.ok(invHtml.includes('NIGHTFALL AND THE BLACK WARRANT ARMOR'), 'Inventory drawer must feature Nightfall Armor of House Garamov plate');
+  assert.ok(invHtml.includes('NIGHTFALL%20AND%20THE%20BLACK%20WARRANT%20ARMOR') || invHtml.includes('NIGHTFALL AND THE BLACK WARRANT ARMOR'), 'Inventory drawer must feature Nightfall Armor of House Garamov plate');
   const encHtml = renderDrawerContent('encyclopedia', restoredSim);
   assert.ok(encHtml.includes('97-Artwork Illustrated Canon Codex'), 'Encyclopedia drawer must advertise all 97 canonical artworks');
 
@@ -2605,33 +2621,38 @@ test('45. Sprint 5B Actionable Intelligence: Dispatch Responses, Persistence, Sp
   assert.ok(dossierHtml.includes('data-action="open-drawer" data-drawer="espionage"'));
 });
 
-test('46. All 50 Illustrated Location JPEGs Integrated 1-to-1 Across Canon DB, Gazetteer, Selectors & UI', async () => {
+test('46. All 112 Location JPEGs + 7 Anchors (119/120 Illustrated) Integrated 1-to-1 Across Canon DB, Gazetteer, Selectors & UI', async () => {
   const { selectLocationDossier, selectLocationsBrowser } = await import('../game/selectors/world-intelligence.js');
   const { renderLocationDossierPanelHTML } = await import('../game/ui/atlas-overlays.js');
 
-  // 1) All 50 .jpeg files on disk in assets/art/locations/ are mapped 1-to-1 with zero duplicates or missing files
+  // 1) All 112 .jpeg files on disk in assets/art/locations/ are mapped 1-to-1 with zero duplicates or missing files
   const diskJpegs = fs.readdirSync('assets/art/locations')
     .filter(f => /\.jpeg$/i.test(f))
     .map(f => `assets/art/locations/${f}`)
     .sort();
-  assert.equal(diskJpegs.length, 50, 'Expected exactly 50 unique .jpeg location plates on disk');
+  assert.equal(diskJpegs.length, 112, 'Expected 112 unique .jpeg location plates on disk (50 + 62 new)');
   assert.equal(NEW_50_LOCATION_ARTWORKS.length, 50);
   assert.equal(LOCATION_50_IDS.length, 50);
-  assert.equal(new Set(NEW_50_LOCATION_ARTWORKS).size, 50);
-  assert.equal(new Set(LOCATION_50_IDS).size, 50);
-  assert.deepEqual([...NEW_50_LOCATION_ARTWORKS].sort(), diskJpegs);
+  assert.equal(NEW_62_LOCATION_ARTWORKS.length, 62);
+  assert.equal(LOCATION_62_IDS.length, 62);
+  const all112Paths = Object.values(LOCATION_112_ART_ASSETS);
+  assert.equal(all112Paths.length, 112);
+  assert.equal(new Set(all112Paths).size, 112);
+  assert.deepEqual([...all112Paths].sort(), diskJpegs);
   for (const rel of diskJpegs) {
     assert.ok(fs.existsSync(rel), `Missing location JPEG on disk: ${rel}`);
     assert.ok(fs.statSync(rel).size > 10_000, `Location JPEG unexpectedly small: ${rel}`);
   }
 
-  // 2) CANON_SETTLEMENTS and GAZETTEER_LOCATIONS preserve 120-node counts, zero duplicates, and wire all 50 plates
+  // 2) CANON_SETTLEMENTS and GAZETTEER_LOCATIONS preserve 120-node counts, zero duplicates, and wire all 112 JPEG + 7 JPG plates (119/120)
   assert.equal(CANON_SETTLEMENTS.length, 120);
   assert.equal(GAZETTEER_LOCATIONS.length, 120);
   assert.equal(NEW_50_LOCATION_ART_CODEX.length, 50);
+  assert.equal(NEW_62_LOCATION_ART_CODEX.length, 62);
   assert.equal(ALL_147_CANON_JPG_CODEX.length, 147);
+  assert.equal(ALL_238_CANON_JPG_CODEX.length, 238);
 
-  for (const [id, expectedArt] of Object.entries(LOCATION_50_ART_ASSETS)) {
+  for (const [id, expectedArt] of Object.entries(LOCATION_112_ART_ASSETS)) {
     const settlement = CANON_SETTLEMENTS.find(s => s.id === id);
     const gaz = GAZETTEER_LOCATIONS.find(g => g.id === id);
     assert.ok(settlement, `Missing settlement ${id} in CANON_SETTLEMENTS`);
@@ -2652,17 +2673,17 @@ test('46. All 50 Illustrated Location JPEGs Integrated 1-to-1 Across Canon DB, G
   assert.ok(encodedVukovic.includes('%E2%80%94'), 'Em-dash must be safely URL-encoded');
   assert.equal(formatArtUrl(encodedVukovic), encodedVukovic, 'formatArtUrl must not double-encode');
 
-  // 4) Selectors & UI panels expose the 50 location plates, metadata, and actions cleanly
+  // 4) Selectors & UI panels expose all 119 illustrated location plates (leaving only saints_rest on fallback), metadata & actions
   const sim = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
-  const browser50 = selectLocationsBrowser(sim, { illustratedOnly: true });
+  const browserIllustrated = selectLocationsBrowser(sim, { illustratedOnly: true });
   const browser120 = selectLocationsBrowser(sim, { illustratedOnly: false });
-  assert.equal(browser50.available, true);
-  assert.equal(browser50.matchedCount, 50);
+  assert.equal(browserIllustrated.available, true);
+  assert.equal(browserIllustrated.matchedCount, 119);
   assert.equal(browser120.matchedCount, 120);
 
-  const ordel50 = selectLocationsBrowser(sim, { illustratedOnly: true, polityId: 'ordel', query: 'Sluicehaven' });
-  assert.equal(ordel50.matchedCount, 1);
-  assert.equal(ordel50.locations[0].id, 'crown_sluice');
+  const ordelLoc = selectLocationsBrowser(sim, { illustratedOnly: true, polityId: 'ordel', query: 'Sluicehaven' });
+  assert.equal(ordelLoc.matchedCount, 1);
+  assert.equal(ordelLoc.locations[0].id, 'crown_sluice');
 
   const dossierVuk = selectLocationDossier(sim, 'vukovic_riverwatch');
   assert.equal(dossierVuk.available, true);
@@ -2689,7 +2710,7 @@ test('46. All 50 Illustrated Location JPEGs Integrated 1-to-1 Across Canon DB, G
 
   const encHtml = renderDrawerContent('encyclopedia', sim, [], { encLocationPolity: 'garamov_domain', encLocationIllustratedOnly: true });
   assert.ok(encHtml.includes('Illustrated Continental Gazetteer'));
-  assert.ok(encHtml.includes('Complete 147-Artwork Illustrated Canon Codex'));
+  assert.ok(encHtml.includes('Complete 238-Artwork Illustrated Canon Codex'));
   assert.ok(encHtml.includes('Frostgate'));
 });
 
@@ -2726,12 +2747,13 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 99-N
   assert.equal(rodericCanon.locationId, 'valedorn_city');
   assert.equal(rodericAgent.locationId, 'valedorn_city', 'Roderic Vael location mismatch resolved to valedorn_city');
 
-  // All 15 expanded characters use valid deterministic Tier-3 heraldic SVG portraits (no fake portrait files)
+  // All 15 expanded characters now resolve Tier-1 portraits (.jpg / .jpeg) cleanly via formatArtUrl
   for (const c of EXPANDED_POLITICAL_CAST_15) {
     const tier = getPortraitTier(c);
-    assert.equal(tier, 3, `Expanded cast member ${c.id} uses Tier-3 heraldic portrait, not fake image path`);
-    const markup = getCharacterPortraitMarkup(c, { size: 48 });
-    assert.ok(markup.includes('<svg') || markup.includes('data:image/svg+xml'), `Heraldic SVG markup renders cleanly for ${c.id}`);
+    assert.equal(tier, 1, `Expanded cast member ${c.id} must resolve as Tier-1 portrait`);
+    assert.ok(c.art && fs.existsSync(c.art), `Expanded cast portrait missing on disk for ${c.id}: ${c.art}`);
+    const markup = getCharacterPortraitMarkup(c, 'portrait-thumb');
+    assert.ok(markup.includes('<img') && markup.includes('data-portrait-tier="1"'), `Tier-1 img markup renders cleanly for ${c.id}`);
   }
 
   // 3) Dynasties, Houses, Clans, Guilds & Institutions registry covers all 13 polities & lineage status discipline
@@ -2930,3 +2952,64 @@ test('Soundtrack ownership prevents stale media promises and events from overlap
     else delete globalThis.Audio;
   }
 });
+
+test('49. All 91 New Artworks (28 Char/Animal + 62 Location + 1 Faction), Companion UI & 3:4 / 16:9 CSS Aspect Ratios', async () => {
+  const { renderCharacterDossierModalHTML } = await import('../game/ui/character-dossier.js');
+
+  // 1) All 28 newly added character/animal assets exist on disk and wire all 99/99 cognitive NPCs to Tier 1
+  const char28Paths = Object.values(CHARACTER_28_ART_ASSETS);
+  assert.equal(char28Paths.length, 28);
+  assert.equal(new Set(char28Paths).size, 28);
+  for (const rel of char28Paths) {
+    assert.ok(fs.existsSync(rel), `Missing new character/animal image on disk: ${rel}`);
+    assert.ok(fs.statSync(rel).size > 10_000, `Character/animal image unexpectedly small: ${rel}`);
+  }
+
+  for (const npc of ALL_COGNITIVE_NPCS) {
+    assert.equal(getPortraitTier(npc), 1, `Cognitive NPC ${npc.id} must resolve as Tier-1 portrait`);
+    assert.ok(npc.art && fs.existsSync(npc.art), `Cognitive NPC ${npc.id} portrait file missing: ${npc.art}`);
+  }
+  for (const jpegCharId of ['cassander_ordel', 'helena_veyrmark', 'zahra_khalid']) {
+    const c = CANON_CHARACTERS.find(x => x.id === jpegCharId);
+    assert.ok(c && /\.jpeg$/i.test(c.art), `${jpegCharId} uses .jpeg file`);
+    assert.equal(getPortraitTier(c), 1, `.jpeg character ${jpegCharId} must resolve Tier 1`);
+  }
+
+  // 2) Companion animals Mortuus & Vargan render in Eldar Garamov's dossier and in Codex
+  assert.equal(COMPANION_ANIMALS.length, 2);
+  const sim = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
+  const eldarDossierHtml = renderCharacterDossierModalHTML(sim, 'eldar_garamov');
+  assert.ok(eldarDossierHtml.includes('data-testid="dossier-companions"'));
+  assert.ok(eldarDossierHtml.includes('Mortuus'));
+  assert.ok(eldarDossierHtml.includes('Vargan'));
+  assert.ok(eldarDossierHtml.includes('Mortuus.jpg'));
+  assert.ok(eldarDossierHtml.includes('Vargan.jpg'));
+
+  // 3) Aurevannis modern Ashen Empire faction seat wired across POLITIES, CANON_SETTLEMENTS, and Codex
+  assert.ok(fs.existsSync(FACTION_NEW_ART_ASSETS.aurevannisModern));
+  const ashenPolity = POLITIES.find(p => p.id === 'ashen');
+  const aurevannisNode = CANON_SETTLEMENTS.find(s => s.id === 'aurevannis');
+  assert.equal(ashenPolity.art, FACTION_NEW_ART_ASSETS.aurevannisModern);
+  assert.equal(aurevannisNode.art, FACTION_NEW_ART_ASSETS.aurevannisModern);
+  assert.equal(aurevannisNode.hasIllustratedPlate, true);
+  assert.equal(NEW_28_CHARACTER_ART_CODEX.length, 28);
+  assert.equal(NEW_1_FACTION_ART_CODEX.length, 1);
+  assert.equal(NEW_62_LOCATION_ART_CODEX.length, 62);
+  assert.equal(ALL_238_CANON_JPG_CODEX.length, 238);
+
+  // 4) Encyclopedia Codex differentiates 3:4 portrait cards vs 16:9 location cards
+  const encHtml = renderDrawerContent('encyclopedia', sim, [], {});
+  assert.ok(encHtml.includes('codex-art-card is-portrait'));
+  assert.ok(encHtml.includes('codex-art-card is-location'));
+  assert.ok(encHtml.includes('119 Illustrated'));
+
+  // 5) CSS rules enforce 3:4 portraits & 16:9 location/banner frames without stale 4:5 portrait rules
+  const gameCss = fs.readFileSync('game/game.css', 'utf8');
+  const chronicleCss = fs.readFileSync('chronicle-tools.css', 'utf8');
+  assert.ok(!gameCss.includes('aspect-ratio: 4 / 5'), 'game/game.css must not use stale 4/5 portrait ratio');
+  assert.ok(!chronicleCss.includes('aspect-ratio:4/5') && !chronicleCss.includes('aspect-ratio: 4 / 5'), 'chronicle-tools.css must not use stale 4/5 portrait ratio');
+  assert.ok(gameCss.includes('aspect-ratio: 3 / 4'), 'game/game.css enforces 3:4 portrait aspect ratio');
+  assert.ok(gameCss.includes('aspect-ratio: 16 / 9'), 'game/game.css enforces 16:9 location/banner aspect ratio');
+  assert.ok(chronicleCss.includes('aspect-ratio:3/4'), 'chronicle-tools.css enforces 3:4 portrait aspect ratio');
+});
+

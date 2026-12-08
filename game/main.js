@@ -212,7 +212,7 @@ class BlackWarrantApp {
         const meta = shortStartMeta[c.id] || { name: c.name, sub: c.title.split('·')[0].trim() };
         return `
         <button type="button" class="ruler-choice ${this.selectedStartChar === c.id ? 'active' : ''}" data-start-char="${c.id}">
-          <img src="./${c.art || ART_ASSETS.characters.eldar}" alt="${c.name}" referrerPolicy="no-referrer">
+          <img src="${formatArtUrl(c.art || ART_ASSETS.characters.eldar)}" alt="${c.name}" referrerPolicy="no-referrer">
           <div style="min-width:0">
             <strong>${meta.name}</strong>
             <small>${meta.sub}</small>
@@ -899,7 +899,7 @@ class BlackWarrantApp {
         }
       } else if (action === 'open-siege-modal') {
         audio.playClick();
-        const targetId = actEl.dataset.id;
+        const targetId = actEl.dataset.id || actEl.dataset.location || this.activeSettlement?.id;
         if (targetId && typeof this.openOverlandSiegeModal === 'function') {
           this.openOverlandSiegeModal(targetId);
         } else {

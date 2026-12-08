@@ -14,7 +14,7 @@
  *  - Sovereign Council & Parley Roster (preserving War Council, Writ Seal, Courier Intercepts, Delegations)
  */
 
-import { ART_ASSETS, CANON_CHARACTERS, getCharacterPortraitMarkup } from '../canon-data.js';
+import { ART_ASSETS, CANON_CHARACTERS, formatArtUrl, getCharacterPortraitMarkup } from '../canon-data.js';
 import { getGeminiBridgeStatus } from '../gemini-bridge.js';
 import { storyCardBridge } from '../story-card-bridge.js';
 import { esc } from '../ui-chrome.js';
@@ -426,7 +426,7 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
           ${council.map(c => `
             <div class="intel-council-card">
               <div style="display:flex;align-items:center;gap:10px;min-width:0">
-                <div style="width:40px;height:40px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--border-strong)">
+                <div class="portrait-list-thumb-md">
                   ${getCharacterPortraitMarkup(c, 'portrait-thumb')}
                 </div>
                 <div style="min-width:0">
@@ -461,7 +461,7 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
 
   return `
     <div class="drawer-hero-banner">
-      <img src="./${ART_ASSETS.factions.householdKeep}" alt="Royal Court of Blackthorne Keep" referrerPolicy="no-referrer">
+      <img src="${esc(formatArtUrl(ART_ASSETS.factions.householdKeep))}" alt="Royal Court of Blackthorne Keep" referrerPolicy="no-referrer">
       <div class="drawer-hero-caption">
         <strong>Royal Court Intelligence Hub</strong>
         <small>${esc(briefing.available ? briefing.formattedDate : 'Campaign Day 1')} · 10 Core + ${storyCardBridge.extendedCount || 548} Survey Cards</small>

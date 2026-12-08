@@ -319,7 +319,7 @@ export const POLITIES = [
     areaKm2: 500000,
     standingArmy: 46000,
     treasurySM: 680000,
-    art: ART_ASSETS.factions.sevenChallengers,
+    art: 'assets/art/factions/Aurevannis — Modern Ashen Empire · The Imperial Seat of Darius Varkhan.jpg',
     center: { x: 4550, y: 5500 }
   },
   {
@@ -584,6 +584,71 @@ export const NEW_20_CHARACTER_ARTWORKS = Object.freeze([
   EXTENDED_ART_ASSETS.othricPell
 ]);
 
+export const FACTION_NEW_ART_ASSETS = Object.freeze({
+  aurevannisModern: 'assets/art/factions/Aurevannis — Modern Ashen Empire · The Imperial Seat of Darius Varkhan.jpg'
+});
+
+export const CHARACTER_28_ART_ASSETS = Object.freeze({
+  // 11 Regional Leaders (marenColdwell already in EXTENDED_ART_ASSETS)
+  boren_kael: 'assets/art/characters/Castellan Boren Kael.jpg',
+  qadir_al_senn: 'assets/art/characters/Archivist Qadir al-Senn.jpg',
+  varek_ironlung: 'assets/art/characters/Foreman Varek Ironlung.jpg',
+  aga_baysal: 'assets/art/characters/Aga Baysal of the Wells.jpg',
+  davin_cragborn: 'assets/art/characters/Pass-Lord Davin Cragborn.jpg',
+  hesper_vane: 'assets/art/characters/Lock-Master Hesper Vane.jpg',
+  torbjorn_saltbeard: 'assets/art/characters/Harbormaster Torbjorn Saltbeard.jpg',
+  astrid_kelp_eye: 'assets/art/characters/Captain Astrid Kelp-Eye — Mist-Pilot · Reefwatch Shoal Lighthouse.jpg',
+  brenna_moss: 'assets/art/characters/Wardeness Brenna Moss — Keeper of the Hearth-Oath · Thornwald Guest Wayhouse.jpg',
+  aldric_bell: 'assets/art/characters/Provost Aldric Bell.jpg',
+  sorin_blackwater: 'assets/art/characters/Commander Sorin Blackwater.jpg',
+  // 15 Expanded Political Cast
+  corin_avarenne: 'assets/art/characters/Prince Corin Avarenne — Highland Heir of Falcrest · Warden of the Pass-Guard.jpg',
+  mira_solen: 'assets/art/characters/Chancellor Lady Mira Solen — Imperial Chancellor of Avarra · Chair of the Pass Council.jpg',
+  cassander_ordel: 'assets/art/characters/High Steward Cassander Ordel — Imperial High Steward · Brother to Empress Talia Ordel.jpeg',
+  verena_bargewell: 'assets/art/characters/Guildmistress Verena Bargewell — Chair of the Five-Mouths Delta Syndicate.jpg',
+  hakon_strom: 'assets/art/characters/High Admiral Hakon Strom — Commander of the Iron-Boom Fleet · Skeld Admiralty.jpg',
+  freya_skarsdottir: 'assets/art/characters/Shipwright-Matron Freya Skarsdottir — Master of the Saltspire Slipways · Skeld Hull Guild.jpg',
+  helena_veyrmark: 'assets/art/characters/Duchess-Consort Helena of Veyrmark — Mistress of the Neutrality Chancery · Silvercross.jpeg',
+  albrecht_silvermint: 'assets/art/characters/Master Banker Albrecht Silvermint — Senior Assayist of the Silvercross Banking Guild.jpg',
+  arch_prelate_solon: 'assets/art/characters/Arch-Prelate Solon Vane — Senior Canonist of the Orthodox Lantern Wing · Lumenhold.jpg',
+  sister_celeste_morn: 'assets/art/characters/Abbess Celeste Morn.jpg',
+  brennan_oakhart: 'assets/art/characters/Lord Brennan Oakhart.jpg',
+  rowena_briar: 'assets/art/characters/Mistress Rowena Briar — Factor-General of the Thornwald Timber & Charcoal Guild.jpg',
+  gideon_marches: 'assets/art/characters/Provost Gideon of the River Ford — Speaker of the Marcher Free Towns · League Assembly.jpg',
+  torsten_frostmane: 'assets/art/characters/Jarl Torsten Frostmane.jpg',
+  zahra_khalid: 'assets/art/characters/Vizier Zahra al-Khalid — Grand Vizier of the Aurevannis Chancery · Ashen Treasury.jpeg',
+  // 2 Companion Animals
+  mortuus: 'assets/art/characters/Mortuus.jpg',
+  vargan: 'assets/art/characters/Vargan.jpg'
+});
+
+export const COMPANION_ANIMALS = Object.freeze([
+  {
+    id: 'mortuus',
+    name: 'Mortuus',
+    title: 'Imperial War-Charger of Grand Duke Eldar Garamov',
+    companionTo: 'eldar_garamov',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    species: 'Destrier Warhorse',
+    role: 'companion_mount',
+    art: CHARACTER_28_ART_ASSETS.mortuus,
+    summary: 'Towering black northern destrier barded in cold slate steel; trained to endure lance impacts, mountain blizzards, and Black Banner cavalry charges alongside Nightfall.'
+  },
+  {
+    id: 'vargan',
+    name: 'Vargan',
+    title: 'Scarred Alpine Hound-Wolf of House Garamov',
+    companionTo: 'eldar_garamov',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    species: 'Northern Wolf',
+    role: 'companion_hound',
+    art: CHARACTER_28_ART_ASSETS.vargan,
+    summary: 'Battle-scarred black highland wolf bound solely to Eldar Garamov; shadows Blackthorne patrols and shares his name with the frontier village of Vargan\'s Hollow.'
+  }
+]);
+
 export function formatArtUrl(relPath) {
   if (!relPath) return '';
   const clean = String(relPath).replace(/^\.\//, '');
@@ -649,6 +714,75 @@ export const LOCATION_50_ART_ASSETS = Object.freeze({
 
 export const NEW_50_LOCATION_ARTWORKS = Object.freeze(Object.values(LOCATION_50_ART_ASSETS));
 export const LOCATION_50_IDS = Object.freeze(Object.keys(LOCATION_50_ART_ASSETS));
+
+export const LOCATION_62_ART_ASSETS = Object.freeze({
+  ashmarket: 'assets/art/locations/Ashmarket — The Brass Scales.jpeg',
+  ashpine_vale: "assets/art/locations/Ashpine Vale — The Woodcutters' Ring.jpeg",
+  bargehaven: 'assets/art/locations/Bargehaven — The Rope-Yards.jpeg',
+  belltower_vale: 'assets/art/locations/Bell-Tower Vale — The Tithe-Grange.jpeg',
+  blackhull_docks: 'assets/art/locations/Black-Hull Yards — The Tar-Pits.jpeg',
+  blackthorne_ward: 'assets/art/locations/Blackthorne Ward — The Seat-Town Below.jpeg',
+  cliffhaven: 'assets/art/locations/Cliffhaven — The Cold Anchorage.jpeg',
+  coldbrook_gorge: 'assets/art/locations/Coldbrook Gorge — The Iron Span.jpeg',
+  copper_bay: 'assets/art/locations/Copperhaven — The Burnt-Copper Port.jpeg',
+  crownbridge: 'assets/art/locations/Crownbridge — The Royal Span.jpeg',
+  deepwood_camp: 'assets/art/locations/Deepwood Mill — The Great Felling.jpeg',
+  driftwood_isle: 'assets/art/locations/Driftwood Bay — The Salvage Market.jpeg',
+  elyrath_ruins: 'assets/art/locations/Elyrath Ruins — Sunken First Seat.jpeg',
+  frostgate_outer_hall: 'assets/art/locations/Frostgate Outer Hall — The Uncrossed Threshold.jpeg',
+  golden_stirrup: "assets/art/locations/Golden Stirrup — The Horse-Breeders' Vale.jpeg",
+  grainlock_depot: 'assets/art/locations/Grainlock — The Dry Silos.jpeg',
+  greywake_haven: "assets/art/locations/Greywake Haven — Haakon's Anchorage.jpeg",
+  grimwater: 'assets/art/locations/Grimwater Basin — The Mill-Sluice.jpeg',
+  hearth_oath: 'assets/art/locations/Hearth-Oath Wayhouse — The Guest-Sanctuary.jpeg',
+  herrings_rest: "assets/art/locations/Herring's Rest — The Smokehouse Isle.jpeg",
+  highwind_inn: 'assets/art/locations/High-Wind Wayhouse — The Sheltered Turn.jpeg',
+  highmeadow: "assets/art/locations/Highmeadow — The King's Pasture.jpeg",
+  huntsmans_rest: "assets/art/locations/Huntsman's Rest — The Antler Shrine.jpeg",
+  iron_arch_town: "assets/art/locations/Iron-Arch — The Passwrights' Town.jpeg",
+  iron_hoof_ford: 'assets/art/locations/Iron-Hoof Ford — The Ordel Approach.jpeg',
+  ironbark_hollow: 'assets/art/locations/Ironbark Hollow — The Charcoal Vale.jpeg',
+  kara_kuduk: 'assets/art/locations/Kara-Kuduk — The Seven Deep Cisterns.jpeg',
+  kelds_ford: "assets/art/locations/Keld's Ford — The Wolf's Crossing.jpeg",
+  kings_reach_port: "assets/art/locations/King's Reach — The Lion's Pier.jpeg",
+  lions_rest_abbey: "assets/art/locations/Lion's Rest — The Old Testament Cloister.jpeg",
+  markstone: 'assets/art/locations/Markstone — The Estate-Hold.jpeg',
+  millreach: 'assets/art/locations/Millreach — The Hundred Wheels.jpeg',
+  mossbridge: 'assets/art/locations/Mossbridge — The Green Span.jpeg',
+  northmark_depot: 'assets/art/locations/Northmark Depot — The Frozen Pantry.jpeg',
+  oarsmans_rest: "assets/art/locations/Oarsman's Rest — The Reed-Hamlet.jpeg",
+  othmars_ford: "assets/art/locations/Othmar's Ford — The Old Charter Span.jpeg",
+  outer_sounding: 'assets/art/locations/Outer Sounding — The Chart-Rock.jpeg',
+  palehorn_crossing: 'assets/art/locations/Palehorn Crossing — Gate of the South.jpeg',
+  pilgrims_crossing: "assets/art/locations/Pilgrim's Crossing — The Sanctuary Ford.jpeg",
+  pinefall: 'assets/art/locations/Pinefall — The Resin Stand.jpeg',
+  red_grass_camp: "assets/art/locations/Red-Grass Encampment — Tumar Bek's Pasture.jpeg",
+  redbank_tolls: 'assets/art/locations/Redbank — The Clay-Dyke.jpeg',
+  redmill_market: 'assets/art/locations/Redmill Market — The Charter Crossroads.jpeg',
+  redstone_quarry: "assets/art/locations/Redstone — The Builders' Pit.jpeg",
+  reefwatch_light: 'assets/art/locations/Reefwatch — The Sounding-Lantern.jpeg',
+  saltpan_station: 'assets/art/locations/Saltpan Waystation — The White Wells.jpeg',
+  scholars_ford: "assets/art/locations/Scholars' Ford — The Ink-Bridge.jpeg",
+  seawolf_cove: "assets/art/locations/Sea-Wolf Cove — The Reavers' Shelf.jpeg",
+  slatepeak_mines: 'assets/art/locations/Slatepeak — The Silver Vein.jpeg',
+  snowveil_abbey: 'assets/art/locations/Snowveil Abbey — Hospice of the Cold.jpeg',
+  southcape_port: 'assets/art/locations/Southcape Beacon — The Southern Lantern.jpeg',
+  stoneherd_village: 'assets/art/locations/Stoneherd — The Goat-Terraces.jpeg',
+  stormcoast_cove: 'assets/art/locations/Stormcoast Cove — The Timber-Slip.jpeg',
+  sunwell_village: 'assets/art/locations/Sunwell — The Cistern-Hamlet.jpeg',
+  thornwell: 'assets/art/locations/Thornwell — Vale of Barley.jpeg',
+  varkhans_crossing: "assets/art/locations/Varkhan's Crossing — The Paved Ford.jpeg",
+  whitebarrow: 'assets/art/locations/Whitebarrow — Terrace of Seed.jpeg',
+  whitebridge: 'assets/art/locations/Whitebridge — The Quarry Crossing.jpeg',
+  willowbend: 'assets/art/locations/Willowbend Ferries — The Broad Crossing.jpeg',
+  windhorse_crossing: 'assets/art/locations/Windhorse Ford — The Dust-Gate.jpeg',
+  wolfcross: "assets/art/locations/Wolfcross — Trackers' Oath.jpeg",
+  wolfhaven: 'assets/art/locations/Wolfhaven — The Sledge-Town.jpeg'
+});
+
+export const NEW_62_LOCATION_ARTWORKS = Object.freeze(Object.values(LOCATION_62_ART_ASSETS));
+export const LOCATION_62_IDS = Object.freeze(Object.keys(LOCATION_62_ART_ASSETS));
+export const LOCATION_112_ART_ASSETS = Object.freeze({ ...LOCATION_50_ART_ASSETS, ...LOCATION_62_ART_ASSETS });
 
 /**
  * Bidirectional Canonical ID Alias Bridge:
@@ -756,6 +890,7 @@ export const CANON_SETTLEMENTS = [
     closedFrontier: true,
     storyCardId: 1,
     art: ART_ASSETS.locations.blackthorneKeep,
+    hasIllustratedPlate: true,
     resources: ['iron_ore', 'silver', 'slate', 'timber'],
     presentCharacters: ['eldar_garamov', 'aliya_jamiyeva', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt'],
     description: 'Eldar Garamov\'s ancestral fortress built of Graveglass Quarry stone and Slate Widow roofing above Blackthorne Ward (4,400 residents), housing the Great Survey Archive, Garamov Mint, Garamov Family Vault, Winter Reserve Granaries, Blackthorne Infirmary, Black Banner Bastion, and Aliya\'s Rose Garden.'
@@ -905,6 +1040,7 @@ export const CANON_SETTLEMENTS = [
     terrain: 'winter_city',
     storyCardId: 4,
     art: ART_ASSETS.locations.rimegard,
+    hasIllustratedPlate: true,
     resources: ['timber', 'fur', 'iron_ore', 'salt'],
     presentCharacters: ['rovan_iii', 'amara_garam', 'hadran_keld', 'torvan_keld'],
     description: 'Fortified winter capital of the Garam Empire and seat of King Rovan III, Princess Amara Garam, and Grand Constable Hadran Keld. Anchored by the Grand Timber Sledge-Ramp, Storehouse Oath granaries, and the third authenticated copy of the Great Garamov Survey.'
@@ -923,6 +1059,7 @@ export const CANON_SETTLEMENTS = [
     terrain: 'winter_fort',
     storyCardId: 8,
     art: ART_ASSETS.locations.theMonolith,
+    hasIllustratedPlate: true,
     resources: ['stone', 'timber'],
     presentCharacters: ['valric_thornwall', 'hadran_keld'],
     description: 'Layered northern rampart sections, earthworks, and watch-forts guarding Garam\'s northern reach.'
@@ -962,6 +1099,7 @@ export const CANON_SETTLEMENTS = [
     terrain: 'blackfen_bridge',
     storyCardId: 5,
     art: ART_ASSETS.locations.blackfen,
+    hasIllustratedPlate: true,
     resources: ['fish', 'clay', 'hemp', 'timber'],
     presentCharacters: ['mirelle_ashcombe', 'veyra_sorn'],
     description: 'Marshland barony controlling the fortified stone bridge, causeway toll bar, Twin Basalt Watchtowers, and Grand Sounding-Post between Valedorn, Goldmere, and Ironvale.'
@@ -980,6 +1118,7 @@ export const CANON_SETTLEMENTS = [
     terrain: 'fertile_plains',
     storyCardId: 5,
     art: ART_ASSETS.locations.goldmere,
+    hasIllustratedPlate: true,
     resources: ['grain', 'fodder', 'wool', 'draft_oxen'],
     presentCharacters: ['elsbeth_goldmere'],
     description: 'Fertile agricultural breadbasket under Countess Elsbeth—whose weighhouses and grain convoys sustain cities and winter realms across the continent.'
@@ -1037,7 +1176,8 @@ export const CANON_SETTLEMENTS = [
     fortLevel: 5,
     terrain: 'walled_city',
     storyCardId: 4,
-    art: ART_ASSETS.factions.sevenChallengers,
+    art: FACTION_NEW_ART_ASSETS.aurevannisModern,
+    hasIllustratedPlate: true,
     resources: ['copper', 'stone', 'paper_ink', 'siege_engines'],
     presentCharacters: ['darius_varkhan', 'seraphine_varkhan', 'nadir_varkhan', 'severan_korr', 'vaelora_varkhan', 'mahir_qadren'],
     description: 'Capital of Emperor Darius Varkhan, Empress Seraphine Varkhan, Prince Nadir, and Marshal Severan Korr—ivory stone, copper-lit avenues, medical academy, and paved supply depots, wholly distinct from Vhalzareth\'s ancient Ashen Host.'
@@ -1188,6 +1328,7 @@ export const CANON_SETTLEMENTS = [
     terrain: 'cliff_pass',
     storyCardId: 9,
     art: ART_ASSETS.locations.hollowCrown,
+    hasIllustratedPlate: true,
     resources: ['iron_ore', 'stone'],
     presentCharacters: ['vhalzareth', 'pale_marshal'],
     description: 'Remote fortress tied to Vhalzareth, the Pale Marshal, and disputed records of the ancient Ashen Host. Finite garrison and routes; not an eighth living empire.'
@@ -1198,15 +1339,25 @@ export const CANON_SETTLEMENTS = [
 {
   const existingById = new Map(CANON_SETTLEMENTS.map(s => [s.id, s]));
   for (const g of GAZETTEER_LOCATIONS) {
-    const mappedArt = LOCATION_50_ART_ASSETS[g.id] || g.art || null;
+    const plate112 = LOCATION_112_ART_ASSETS[g.id];
+    if (plate112) {
+      g.art = plate112;
+      g.hasIllustratedPlate = true;
+      if (!g.plateTitle) {
+        g.plateTitle = plate112.replace(/^assets\/art\/locations\//, '').replace(/\.jpeg$/i, '');
+      }
+    }
+    const mappedArt = plate112 || g.art || null;
     if (existingById.has(g.id)) {
       const anchor = existingById.get(g.id);
       if (!anchor.masterId) anchor.masterId = g.masterId;
       if (!anchor.region) anchor.region = g.region;
       if (!anchor.infrastructure) anchor.infrastructure = g.infrastructure;
       if (g.plateTitle && !anchor.plateTitle) anchor.plateTitle = g.plateTitle;
-      if (mappedArt && LOCATION_50_ART_ASSETS[g.id]) {
-        anchor.art = mappedArt;
+      if (plate112) {
+        anchor.art = plate112;
+        anchor.hasIllustratedPlate = true;
+      } else if (anchor.hasIllustratedPlate == null && g.hasIllustratedPlate) {
         anchor.hasIllustratedPlate = true;
       }
       continue;
@@ -1231,7 +1382,7 @@ export const CANON_SETTLEMENTS = [
       ...g,
       storyCardId: g.polityId === 'garamov_domain' ? 2 : (g.polityId === 'hollow_crown' ? 9 : 8),
       art: mappedArt || pol?.art || ART_ASSETS.locations.garamovDomain,
-      hasIllustratedPlate: Boolean(LOCATION_50_ART_ASSETS[g.id] || g.hasIllustratedPlate),
+      hasIllustratedPlate: Boolean(plate112 || g.hasIllustratedPlate),
       presentCharacters: extraPresence[g.id] || []
     });
   }
@@ -2407,7 +2558,7 @@ export const CORE_CHARACTERS_72 = [
 /**
  * 15 Consequential Institutional & Regional Figures balancing underrepresented realms
  * (Avarra, Ordel, Skeld, Veyrmark, Lumenhold, Thornwald, Marcher League, Garam, Ashen).
- * Uses deterministic Tier-3 heraldic SVG portraits (`art: null`) — zero fabricated image files.
+ * Wired directly to dedicated portrait artwork in CHARACTER_28_ART_ASSETS.
  */
 export const EXPANDED_POLITICAL_CAST_15 = [
   {
@@ -2417,7 +2568,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'avarran',
     locationId: 'falcrest',
     role: 'royal_heir',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.corin_avarenne,
     personality: { honour: 78, ambition: 66, cynicism: 52, paranoia: 48, mercy: 56, greed: 20, compactLoyalty: 76 },
     publicStance: 'Inspects Falcrest\'s high switchbacks and presses the Pass Council to fund stone avalanche galleries.',
     hiddenThought: 'If Avarra clings to medieval mule-tolls while Ashen paves highways, Falcrest will wake up isolated.',
@@ -2430,7 +2581,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'avarran',
     locationId: 'falcrest',
     role: 'chancellor',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.mira_solen,
     personality: { honour: 74, ambition: 64, cynicism: 66, paranoia: 54, mercy: 58, greed: 26, compactLoyalty: 82 },
     publicStance: 'Mediates between Empress Yseld, Roadwright Renna Vale, and conservative Pass-Lords over customs revenue.',
     hiddenThought: 'House Garamov\'s mountain discipline mirrors our own—an alpine pact would make Darius Varkhan think twice.',
@@ -2443,7 +2594,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'ordel',
     locationId: 'tiravel',
     role: 'steward',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.cassander_ordel,
     personality: { honour: 68, ambition: 62, cynicism: 70, paranoia: 56, mercy: 50, greed: 42, compactLoyalty: 72 },
     publicStance: 'Administers Tiravel\'s water-toll chancery and balances imperial barge requisitions.',
     hiddenThought: 'Talia trusts the sluice-gates too much; if the Five-Mouths guild pulls its hulls, our treasury dries up in a fortnight.',
@@ -2456,7 +2607,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'ordel',
     locationId: 'five_mouths',
     role: 'guildmaster',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.verena_bargewell,
     personality: { honour: 66, ambition: 72, cynicism: 74, paranoia: 54, mercy: 52, greed: 62, compactLoyalty: 70 },
     publicStance: 'Sets grain-barge freight rates and river convoy insurance across the five Ordel estuary channels.',
     hiddenThought: 'Crowns argue over heraldry while my ledgers decide whether Valedorn eats bread or sawdust.',
@@ -2469,7 +2620,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'skeld',
     locationId: 'krakens_reach',
     role: 'admiral',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.hakon_strom,
     personality: { honour: 70, ambition: 76, cynicism: 68, paranoia: 60, mercy: 36, greed: 46, compactLoyalty: 62 },
     publicStance: 'Enforces Skeld maritime tariffs across the Grey Sea and argues for aggressive coastal reprisals.',
     hiddenThought: 'Sea-Empress Ysra hesitates while mainland empires grow fat; one winter blockade would remind them who owns the salt lanes.',
@@ -2482,7 +2633,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'skeld',
     locationId: 'saltspire',
     role: 'guildmaster',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.freya_skarsdottir,
     personality: { honour: 80, ambition: 52, cynicism: 58, paranoia: 46, mercy: 60, greed: 34, compactLoyalty: 76 },
     publicStance: 'Oversees Saltspire drydocks and protects timber supply contracts with Thornwald and northern ports.',
     hiddenThought: 'Hakon Strom wants to burn mainland piers with hulls built from mainland oak—someone has to keep the keelwrights sane.',
@@ -2495,7 +2646,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'veyrmark',
     locationId: 'silvercross',
     role: 'diplomat',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.helena_veyrmark,
     personality: { honour: 78, ambition: 58, cynicism: 64, paranoia: 52, mercy: 64, greed: 32, compactLoyalty: 86 },
     publicStance: 'Hosts envoys of all seven empires under Silvercross safe-conduct and drafts neutrality protocols alongside Othmar.',
     hiddenThought: 'Neutrality is not timidity—it is knowing every crown\'s secrets before their couriers reach the bridge.',
@@ -2508,7 +2659,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'veyrmark',
     locationId: 'silvercross',
     role: 'banker',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.albrecht_silvermint,
     personality: { honour: 72, ambition: 60, cynicism: 80, paranoia: 62, mercy: 44, greed: 64, compactLoyalty: 80 },
     publicStance: 'Assays sovereign coinage, underwrites continental bills of exchange, and monitors claimant war-debt defaults.',
     hiddenThought: 'House Garamov\'s 38,500 Silver Mark reserve is the cleanest balance sheet north of Tiravel; Isolde\'s notes trade at a discount.',
@@ -2521,7 +2672,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'lumenhold',
     locationId: 'lumenhold',
     role: 'cleric',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.arch_prelate_solon,
     personality: { honour: 76, ambition: 74, cynicism: 68, paranoia: 66, mercy: 38, greed: 24, compactLoyalty: 78 },
     publicStance: 'Insists the Coronation Oil may anoint only an authenticated bloodline heir sworn to Church jurisdiction.',
     hiddenThought: 'Pontiff-King Aurelian temporizes too softly; without rigid canon law, secular dukes will treat Lumenhold as a mere chapel.',
@@ -2534,7 +2685,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'lumenhold',
     locationId: 'saints_rest',
     role: 'cleric',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.sister_celeste_morn,
     personality: { honour: 92, ambition: 34, cynicism: 38, paranoia: 36, mercy: 94, greed: 6, compactLoyalty: 84 },
     publicStance: 'Directs abbey infirmaries, winter grain almonries, and sanctuary shelters for displaced war refugees.',
     hiddenThought: 'Arch-Prelate Solon debates seals while mothers freeze at Pilgrim\'s Crossing; conscience belongs to the hungry first.',
@@ -2547,7 +2698,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'thornwald',
     locationId: 'stags_leap',
     role: 'regional_lord',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.brennan_oakhart,
     personality: { honour: 78, ambition: 58, cynicism: 62, paranoia: 60, mercy: 46, greed: 30, compactLoyalty: 74 },
     publicStance: 'Guards Thornwald\'s western woodland approaches and challenges any foreign timber concession.',
     hiddenThought: 'Empress Maelin listens too closely to guild brokers; every felled oak opens a road for Ashen siege carts.',
@@ -2560,7 +2711,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'thornwald',
     locationId: 'thornhall',
     role: 'guildmaster',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.rowena_briar,
     personality: { honour: 72, ambition: 62, cynicism: 66, paranoia: 48, mercy: 56, greed: 52, compactLoyalty: 76 },
     publicStance: 'Brokers seasoned hull-oak to Skeld shipwrights and smelting charcoal to Ironvale under Thornhall charters.',
     hiddenThought: 'A quiet winter embargo on Cinderforge charcoal hurts Darius Varkhan faster than ten thousand arrows.',
@@ -2573,7 +2724,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'marcher',
     locationId: 'thornwall_keep',
     role: 'official',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.gideon_marches,
     personality: { honour: 80, ambition: 46, cynicism: 64, paranoia: 54, mercy: 64, greed: 22, compactLoyalty: 82 },
     publicStance: 'Represents frontier town charters within the Marcher League alongside Valric Thornwall and Dragomir Vuković.',
     hiddenThought: 'Lord Ashbourne leans too warmly toward Valedorn\'s palace; our free towns refuse to pay Isolde\'s war taxes.',
@@ -2586,7 +2737,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'garam',
     locationId: 'frostspire_bastion',
     role: 'regional_lord',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.torsten_frostmane,
     personality: { honour: 80, ambition: 60, cynicism: 66, paranoia: 58, mercy: 48, greed: 26, compactLoyalty: 70 },
     publicStance: 'Leads northern fjord jarls questioning Rimegard\'s costly military posture along the southern marches.',
     hiddenThought: 'King Rovan forgets who hauled iron through the Wolfhaven drifts; Eldar Garamov keeps cleaner ledgers than Rimegard.',
@@ -2599,7 +2750,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
     polityId: 'ashen',
     locationId: 'aurevannis',
     role: 'chancellor',
-    art: null,
+    art: CHARACTER_28_ART_ASSETS.zahra_khalid,
     personality: { honour: 72, ambition: 74, cynicism: 78, paranoia: 62, mercy: 52, greed: 38, compactLoyalty: 76 },
     publicStance: 'Directs Aurevannis\'s imperial tax rolls, Quillspire archives, and diplomatic chancery beneath Emperor Darius.',
     hiddenThought: 'Marshal Severan Korr dreams of marching north through mud; my nine ledgers say trade leverage buys Valedorn cheaper.',
@@ -2732,7 +2883,7 @@ export function svgToDataUri(svgMarkup) {
 }
 
 export function getPortraitTier(character) {
-  if (character && typeof character.art === 'string' && character.art.startsWith('assets/art/characters/') && character.art.endsWith('.jpg')) {
+  if (character && typeof character.art === 'string' && character.art.startsWith('assets/art/characters/') && /\.(jpe?g)$/i.test(character.art)) {
     return 1;
   }
   if (character && (character.cardId != null || character.portraitSvgId != null)) {
@@ -2743,30 +2894,32 @@ export function getPortraitTier(character) {
 
 /**
  * 3-Tier Portrait Fallback Chain:
- *   Tier 1: Local `assets/art/characters/*.jpg` if mapped
+ *   Tier 1: Local `assets/art/characters/*.jpg|jpeg` if mapped
  *   Tier 2: `./assets/character-portraits/{cardId}.svg` if present on GitHub Pages
  *           (with automatic `onerror` swap to Tier 3 data-URI SVG so missing local SVGs never show broken icons)
  *   Tier 3: Deterministic `generateHeraldicPortraitSVG()` as final fallback
  */
 export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img') {
-  const safeName = (character?.name || 'Envoy').replace(/"/g, '&quot;');
+  const escAttr = (v) => String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const safeName = escAttr(character?.name || 'Envoy');
   const tier = getPortraitTier(character);
   if (tier === 1) {
     const isSmallThumb = cssClass.includes('thumb') || cssClass.includes('chip');
     const baseFile = character.art.replace('assets/art/characters/', '');
     const hasWebpThumb = /^[a-z0-9-]+\.jpg$/.test(baseFile);
+    const fullArtUrl = formatArtUrl(character.art);
     const thumbSrc = (isSmallThumb && hasWebpThumb)
-      ? `./${character.art.replace('assets/art/characters/', 'assets/art/thumbs/').replace(/\.jpg$/i, '.webp')}`
-      : `./${character.art}`;
+      ? formatArtUrl(character.art.replace('assets/art/characters/', 'assets/art/thumbs/').replace(/\.jpg$/i, '.webp'))
+      : fullArtUrl;
     const decoding = isSmallThumb ? 'sync' : 'async';
-    const onErr = (isSmallThumb && hasWebpThumb) ? ` onerror="this.onerror=null;this.src='./${character.art}'"` : '';
-    return `<img class="${cssClass}" data-portrait-tier="1" data-full-art="./${character.art}" src="${thumbSrc}" alt="${safeName}" referrerPolicy="no-referrer" decoding="${decoding}"${onErr}>`;
+    const onErr = (isSmallThumb && hasWebpThumb) ? ` onerror="this.onerror=null;this.src='${escAttr(fullArtUrl)}'"` : '';
+    return `<img class="${escAttr(cssClass)}" data-portrait-tier="1" data-full-art="${escAttr(fullArtUrl)}" src="${escAttr(thumbSrc)}" alt="${safeName}" referrerPolicy="no-referrer" decoding="${decoding}"${onErr}>`;
   }
   if (tier === 2) {
     const svgId = character.portraitSvgId ?? character.cardId;
     const fallbackSvg = generateHeraldicPortraitSVG(character);
     const fallbackUri = svgToDataUri(fallbackSvg);
-    return `<img class="${cssClass}" data-portrait-tier="2" src="./assets/character-portraits/${svgId}.svg" alt="${safeName}" referrerPolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.dataset.portraitTier='3';this.src='${fallbackUri}';">`;
+    return `<img class="${escAttr(cssClass)}" data-portrait-tier="2" src="./assets/character-portraits/${svgId}.svg" alt="${safeName}" referrerPolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.dataset.portraitTier='3';this.src='${fallbackUri}';">`;
   }
   return generateHeraldicPortraitSVG(character);
 }

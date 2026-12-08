@@ -1260,7 +1260,7 @@ export function selectLocationDossier(sim, locationId) {
 
 /**
  * Priority 4C: Searchable & Empire-Filterable Locations Browser Selector
- * Surfaces the 50 Illustrated Canon Locations (with toggle to all 120 continental locations).
+ * Surfaces all 119 Illustrated Canon Locations (with toggle to all 120 continental locations).
  */
 export function selectLocationsBrowser(sim, filters = {}) {
   const q = String(filters.query || '').trim().toLowerCase();

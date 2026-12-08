@@ -6,9 +6,14 @@
 import {
   ART_ASSETS,
   EXTENDED_ART_ASSETS,
+  CHARACTER_28_ART_ASSETS,
+  COMPANION_ANIMALS,
+  FACTION_NEW_ART_ASSETS,
   LOCATION_50_ART_ASSETS,
+  LOCATION_62_ART_ASSETS,
   CANON_ANCHORS,
   CANON_CHARACTERS,
+  EXPANDED_POLITICAL_CAST_15,
   CANON_SETTLEMENTS,
   DOMAIN_SURVEY_REGISTRY,
   POLITIES,
@@ -17,6 +22,7 @@ import {
   formatArtUrl,
   getCharacterPortraitMarkup
 } from './canon-data.js';
+import { REGIONAL_LEADERS_12 } from './npc-dossiers.js';
 import { OUTFITS } from './logistics.js';
 import { BUILDING_CATALOG, getTotalDomainPopulation } from './economy.js';
 import { SCENARIOS, mapLocationToTacticalSpec } from './tactical-battle.js';
@@ -174,6 +180,66 @@ export const NEW_50_LOCATION_ART_CODEX = Object.entries(LOCATION_50_ART_ASSETS).
 
 export const ALL_147_CANON_JPG_CODEX = [...ALL_97_CANON_JPG_CODEX, ...NEW_50_LOCATION_ART_CODEX];
 
+export const NEW_28_CHARACTER_ART_CODEX = [
+  ...REGIONAL_LEADERS_12.filter(c => c.id !== 'maren_coldwell').map(c => ({
+    id: `reg_${c.id}`,
+    characterId: c.id,
+    path: c.art,
+    title: `${c.name} — ${c.title}`,
+    category: 'Characters',
+    caption: c.publicStance || c.title
+  })),
+  ...EXPANDED_POLITICAL_CAST_15.map(c => ({
+    id: `exp_${c.id}`,
+    characterId: c.id,
+    path: c.art,
+    title: `${c.name} — ${c.title}`,
+    category: 'Characters',
+    caption: c.summary || c.title
+  })),
+  ...COMPANION_ANIMALS.map(a => ({
+    id: `comp_${a.id}`,
+    characterId: a.companionTo,
+    path: a.art,
+    title: `${a.name} — ${a.title}`,
+    category: 'Characters',
+    caption: a.summary
+  }))
+];
+
+export const NEW_1_FACTION_ART_CODEX = [
+  {
+    id: 'aurevannisModern',
+    settlementId: 'aurevannis',
+    path: FACTION_NEW_ART_ASSETS.aurevannisModern,
+    title: 'Aurevannis — Modern Ashen Empire · Seat of Darius Varkhan',
+    category: 'Factions',
+    caption: 'Imperial obsidian capital of the Ashen Empire beneath basalt spires and military highways.'
+  }
+];
+
+export const NEW_62_LOCATION_ART_CODEX = Object.entries(LOCATION_62_ART_ASSETS).map(([settlementId, path]) => {
+  const s = CANON_SETTLEMENTS.find(loc => loc.id === settlementId);
+  const pol = POLITIES.find(p => p.id === s?.polityId);
+  const cleanFile = path.replace(/^assets\/art\/locations\//, '').replace(/\.jpeg$/i, '');
+  return {
+    id: `loc62_${settlementId}`,
+    settlementId,
+    polityId: s?.polityId || 'garamov_domain',
+    path,
+    title: s?.plateTitle || cleanFile,
+    category: 'Locations',
+    caption: `${pol?.name || 'Continental Seat'} · ${s?.kind || 'Landmark'} · ${s?.description || cleanFile}`
+  };
+});
+
+export const ALL_238_CANON_JPG_CODEX = [
+  ...ALL_147_CANON_JPG_CODEX,
+  ...NEW_28_CHARACTER_ART_CODEX,
+  ...NEW_1_FACTION_ART_CODEX,
+  ...NEW_62_LOCATION_ART_CODEX
+];
+
 /**
  * Render content for any of the 12 Paradox Statecraft Drawers + Bannerlord RPG Drawers.
  */
@@ -190,7 +256,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
   if (drawerId === 'realm') {
     return `
       <div class="drawer-hero-banner">
-        <img src="./${ART_ASSETS.factions.worldPremise}" alt="The Garamov Domain — Night's Crown" referrerPolicy="no-referrer">
+        <img src="${esc(formatArtUrl(ART_ASSETS.factions.worldPremise))}" alt="The Garamov Domain — Night's Crown" referrerPolicy="no-referrer">
         <div class="drawer-hero-caption">
           <strong>The Surveyed Garamov Domain</strong>
           <small>18,240 km² · 565.0 km Closed Perimeter · 121 Principal Pillars · 387 Cairns</small>
@@ -241,7 +307,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     const dyn = s.dynasty || {};
     return `
       <div class="drawer-hero-banner">
-        <img src="./${ART_ASSETS.characters.eldarAliya}" alt="Eldar and Aliya of House Garamov" referrerPolicy="no-referrer">
+        <img src="${esc(formatArtUrl(ART_ASSETS.characters.eldarAliya))}" alt="Eldar and Aliya of House Garamov" referrerPolicy="no-referrer">
         <div class="drawer-hero-caption">
           <strong>House Garamov — Sovereign House & Regency</strong>
           <small>Grand Duke Eldar Garamov & Grand Duchess Aliya Jamiyeva</small>
@@ -262,7 +328,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       </div>
       <div class="drawer-section">
         <h3>House Garamov Bloodline & Consenting-Adult Dynastic Pacts</h3>
-        <img src="./${ART_ASSETS.characters.serellaCassian}" alt="Serella and Cassian Garamov" referrerPolicy="no-referrer" style="width:100%;height:115px;object-fit:cover;border-radius:5px;border:1px solid var(--border-hairline);margin-bottom:8px">
+        <img class="drawer-section-banner" src="${esc(formatArtUrl(ART_ASSETS.characters.serellaCassian))}" alt="Serella and Cassian Garamov" referrerPolicy="no-referrer">
         <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Negotiate consenting-adult diplomatic marriage contracts or inspect canonical kin/ward protections.</p>
         <div style="display:flex;flex-direction:column;gap:7px">
           ${COURTSHIP_CANDIDATES.map(cand => {
@@ -272,7 +338,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             return `
               <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
                 <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px">
-                  <div style="width:36px;height:36px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--gold)">
+                  <div class="portrait-list-thumb">
                     ${getCharacterPortraitMarkup(charObj, 'portrait-thumb')}
                   </div>
                   <div style="flex:1;min-width:0">
@@ -415,7 +481,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
   if (drawerId === 'production') {
     return `
       <div class="drawer-hero-banner">
-        <img src="./${ART_ASSETS.locations.blackthorneKeep}" alt="Blackthorne Keep Mines & Works" referrerPolicy="no-referrer">
+        <img src="${esc(formatArtUrl(ART_ASSETS.locations.blackthorneKeep))}" alt="Blackthorne Keep Mines & Works" referrerPolicy="no-referrer">
         <div class="drawer-hero-caption">
           <strong>9 Surveyed Mines, 2 Quarries & 36 Grounded Commodities</strong>
           <small>Ironvale Steelworks · Deepvein Silver · High Crag Granite</small>
@@ -449,7 +515,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       .slice(0, 5);
     return `
       <div class="drawer-hero-banner">
-        <img src="./${ART_ASSETS.locations.goldmere}" alt="Goldmere — The Granary of Power" referrerPolicy="no-referrer">
+        <img src="${esc(formatArtUrl(ART_ASSETS.locations.goldmere))}" alt="Goldmere — The Granary of Power" referrerPolicy="no-referrer">
         <div class="drawer-hero-caption">
           <strong>Goldmere Grain Exchange & Frostgate Yard</strong>
           <small>Annual Domain Grain Need: 5,800 – 6,800 t · Open-Season Capacity: ${eco.roadCartCapacityDay} carts/day</small>
@@ -547,7 +613,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
 
     return `
       <div class="drawer-hero-banner">
-        <img src="./${EXTENDED_ART_ASSETS.greatGathering}" alt="The Great Gathering of Crowns" referrerPolicy="no-referrer">
+        <img src="${esc(formatArtUrl(EXTENDED_ART_ASSETS.greatGathering))}" alt="The Great Gathering of Crowns" referrerPolicy="no-referrer">
         <div class="drawer-hero-caption">
           <strong>The High Throne of Valedorn (${votes} / 4 Electors)</strong>
           <small>Four of Seven Elector Votes Confer Constitutional Recognition</small>
@@ -576,14 +642,14 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       ` : ''}
       <div class="drawer-section">
         <h3>The Seven Electors of the High Throne (${votes} / 4 Needed)</h3>
-        <img src="./${ART_ASSETS.factions.sevenElectors}" alt="The Seven Electors of the High Throne" referrerPolicy="no-referrer" style="width:100%;height:115px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-bottom:8px">
+        <img class="drawer-section-banner" src="${esc(formatArtUrl(ART_ASSETS.factions.sevenElectors))}" alt="The Seven Electors of the High Throne" referrerPolicy="no-referrer">
         <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Four of Seven Elector votes confer formal Recognition at Valedorn. Electors are distinct from the seven imperial rulers.</p>
         ${s.politics.electors.map(e => {
           const electorChar = CANON_CHARACTERS.find(c => c.id === e.characterId);
           return `
           <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:6px">
             <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
-              ${electorChar ? `<div style="width:36px;height:36px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--gold)">${getCharacterPortraitMarkup(electorChar, 'portrait-thumb')}</div>` : ''}
+              ${electorChar ? `<div class="portrait-list-thumb">${getCharacterPortraitMarkup(electorChar, 'portrait-thumb')}</div>` : ''}
               <div style="flex:1;min-width:0">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
                   <strong style="font-size:12px;color:var(--gold-bright)">${esc(e.name)}</strong>
@@ -603,12 +669,12 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       </div>
       <div class="drawer-section">
         <h3>Valedorn Court, Claimants &amp; Continental Figures</h3>
-        <img src="./${ART_ASSETS.factions.otherClaimants}" alt="Five Claims, One Throne" referrerPolicy="no-referrer" style="width:100%;height:110px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-bottom:8px">
+        <img class="drawer-section-banner" src="${esc(formatArtUrl(ART_ASSETS.factions.otherClaimants))}" alt="Five Claims, One Throne" referrerPolicy="no-referrer">
         <div style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto;padding-right:2px">
           ${claimantsAndPeers.map(ch => `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:4px">
               <div style="display:flex;align-items:center;gap:8px;min-width:0">
-                <div style="width:36px;height:36px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--gold)">
+                <div class="portrait-list-thumb">
                   ${getCharacterPortraitMarkup(ch, 'portrait-thumb')}
                 </div>
                 <div style="min-width:0">
@@ -623,12 +689,12 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       </div>
       <div class="drawer-section">
         <h3>The Seven Challengers of the Empires (Card #6)</h3>
-        <img src="./${ART_ASSETS.factions.sevenChallengers}" alt="The Seven Challengers" referrerPolicy="no-referrer" style="width:100%;height:115px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-bottom:8px">
+        <img class="drawer-section-banner" src="${esc(formatArtUrl(ART_ASSETS.factions.sevenChallengers))}" alt="The Seven Challengers" referrerPolicy="no-referrer">
         <div style="display:flex;flex-direction:column;gap:6px">
           ${challengers.map(ch => `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:4px">
               <div style="display:flex;align-items:center;gap:8px;min-width:0">
-                <div style="width:32px;height:32px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--gold)">
+                <div class="portrait-list-thumb">
                   ${getCharacterPortraitMarkup(ch, 'portrait-thumb')}
                 </div>
                 <div style="min-width:0">
@@ -647,7 +713,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
   if (drawerId === 'intrigue') {
     return `
       <div class="drawer-hero-banner">
-        <img src="./${ART_ASSETS.locations.hollowCrown}" alt="Vhalzareth's Hollow Crown Citadel" referrerPolicy="no-referrer">
+        <img src="${esc(formatArtUrl(ART_ASSETS.locations.hollowCrown))}" alt="Vhalzareth's Hollow Crown Citadel" referrerPolicy="no-referrer">
         <div class="drawer-hero-caption">
           <strong>Espionage, Ciphers & Whispering Wastes Watch</strong>
           <small>Blackthorne Cipher Ring & Pre-Imperial Surveillance</small>
@@ -681,7 +747,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     const supplyIntact = log.playerParty.supplyLineIntact !== false;
     return `
       <div class="drawer-hero-banner">
-        <img src="./${ART_ASSETS.factions.blackBanner}" alt="The Black Banner" referrerPolicy="no-referrer">
+        <img src="${esc(formatArtUrl(ART_ASSETS.factions.blackBanner))}" alt="The Black Banner" referrerPolicy="no-referrer">
         <div class="drawer-hero-caption">
           <strong>The Black Banner (1,000 Sworn Brotherhood)</strong>
           <small>200 Central Cadre Ready Day 1 · 800 Field Billets via Timed Muster</small>
@@ -718,7 +784,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       </div>
       <div class="drawer-section">
         <h3>Painted Pure-2D Tactical War-Table (1600 × 1000)</h3>
-        <img src="./${ART_ASSETS.factions.warCouncil}" alt="The Black Banner War Council" referrerPolicy="no-referrer" style="width:100%;height:115px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-bottom:8px">
+        <img class="drawer-section-banner" src="${esc(formatArtUrl(ART_ASSETS.factions.warCouncil))}" alt="The Black Banner War Council" referrerPolicy="no-referrer">
         <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Command organic 2D battlefields shaped by your current node's terrain, with micro-soldier ranks, parabolic volleys, Heraldic/NATO counters, and F1–F9 orders.</p>
         <div class="action-row" style="margin-bottom:6px">
           <button type="button" class="cmd-btn gold" data-action="launch-battle" data-location="${esc(log.playerParty.locationId || 'blackthorne_keep')}">Engage at Current Location (${esc(mapLocationToTacticalSpec(log.playerParty.locationId || 'blackthorne_keep').settlementName)})</button>
@@ -811,7 +877,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     const activeId = log.equipment.activeOutfit;
     return `
       <div class="drawer-hero-banner">
-        <img src="./${EXTENDED_ART_ASSETS.nightfallArmor}" alt="Nightfall and the Black Warrant Armor" referrerPolicy="no-referrer">
+        <img src="${esc(formatArtUrl(EXTENDED_ART_ASSETS.nightfallArmor))}" alt="Nightfall and the Black Warrant Armor" referrerPolicy="no-referrer">
         <div class="drawer-hero-caption">
           <strong>Nightfall &amp; The Black Warrant Armory</strong>
           <small>The Weapons and Armour of Grand Duke Eldar Garamov</small>
@@ -870,11 +936,11 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
           <h3 style="margin:0">Illustrated Continental Gazetteer (${locBrowser.matchedCount} / ${locScopeIllustrated ? locBrowser.illustratedCount : locBrowser.totalCanonCount})</h3>
           <button type="button" class="cmd-btn ${locScopeIllustrated ? 'gold' : ''}" style="padding:3px 8px;font-size:11px" data-action="toggle-enc-location-scope">
-            ${locScopeIllustrated ? '50 Illustrated' : 'All 120 Nodes'}
+            ${locScopeIllustrated ? `${locBrowser.illustratedCount} Illustrated` : `All ${locBrowser.totalCanonCount} Nodes`}
           </button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
-          <input id="encyclopediaLocationSearch" type="search" value="${esc(locQuery)}" placeholder="Search 50 illustrated locations…" aria-label="Search illustrated locations" style="padding:6px 8px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
+          <input id="encyclopediaLocationSearch" type="search" value="${esc(locQuery)}" placeholder="Search ${locBrowser.illustratedCount} illustrated locations…" aria-label="Search illustrated locations" style="padding:6px 8px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
           <select id="encyclopediaLocationPolity" aria-label="Filter illustrated locations by empire" style="padding:6px 8px;background:#0d1017;border:1px solid var(--border-hairline);border-radius:4px;font-size:12px;color:var(--ink)">
             <option value="all" ${locPolity === 'all' ? 'selected' : ''}>All Empires &amp; Realms</option>
             ${locBrowser.polities.map(p => `<option value="${esc(p.id)}" ${locPolity === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
@@ -946,11 +1012,13 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         `).join('')}
       </div>
       <div class="drawer-section">
-        <h3>Complete ${ALL_147_CANON_JPG_CODEX.length}-Artwork Illustrated Canon Codex</h3>
-        <p style="margin:0 0 8px;font-size:11.5px;color:var(--ink-muted)">97-Artwork Illustrated Canon Codex (Characters, Landmarks &amp; Factions) plus 50 Continental Location Plates.</p>
+        <h3>Complete ${ALL_238_CANON_JPG_CODEX.length}-Artwork Illustrated Canon Codex</h3>
+        <p style="margin:0 0 8px;font-size:11.5px;color:var(--ink-muted)">97-Artwork Illustrated Canon Codex + 28 Regional/Political/Companion Plates, 1 Imperial Faction Seat &amp; 112 Continental Location Plates.</p>
         <div class="codex-art-grid">
-          ${ALL_147_CANON_JPG_CODEX.map(art => `
-            <figure class="codex-art-card">
+          ${ALL_238_CANON_JPG_CODEX.map(art => {
+            const frameClass = (art.category === 'Characters' || art.category === 'Artifacts') ? 'is-portrait' : 'is-location';
+            return `
+            <figure class="codex-art-card ${frameClass}">
               <img src="${esc(formatArtUrl(art.path))}" alt="${esc(art.title)}" referrerPolicy="no-referrer" loading="lazy">
               <figcaption>
                 <strong>${esc(art.title)}</strong>
@@ -958,7 +1026,8 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
                 ${art.settlementId ? `<button type="button" class="cmd-btn" style="margin-top:5px;padding:2px 7px;font-size:10px" data-action="focus-location" data-id="${esc(art.settlementId)}">Locate on Map →</button>` : ''}
               </figcaption>
             </figure>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
         <a href="./black_warrant_fandom_ultimate.html" class="cmd-btn" style="display:inline-block;text-decoration:none;margin-top:8px">Open Full Lore Archive ↗</a>
       </div>

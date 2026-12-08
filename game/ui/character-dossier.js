@@ -10,7 +10,7 @@
  *  - Salient & Episodic Memory Ledger + Parley / Atlas / Chronicle actions
  */
 
-import { getCharacterPortraitMarkup } from '../canon-data.js';
+import { COMPANION_ANIMALS, formatArtUrl, getCharacterPortraitMarkup } from '../canon-data.js';
 import { esc } from '../ui-chrome.js';
 import { selectCharacterDossier } from '../selectors/world-intelligence.js';
 
@@ -171,6 +171,26 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                   ${dossier.polityId === 'lumenhold' ? `<div class="intel-row-sub" style="margin-top:3px;color:var(--gold-bright)">${esc(dossier.politicalStanding.institution.religiousHierarchy)}</div>` : ''}
                 </div>
               ` : ''}
+            </div>
+          ` : ''}
+
+          ${dossier.id === 'eldar_garamov' ? `
+            <div class="dossier-section" data-testid="dossier-companions">
+              <h3>Sworn War-Mount &amp; Hound Companion</h3>
+              <div class="dossier-companions-grid">
+                ${COMPANION_ANIMALS.map(comp => `
+                  <div class="dossier-companion-card">
+                    <div class="dossier-companion-portrait">
+                      <img src="${esc(formatArtUrl(comp.art))}" alt="${esc(comp.name)}" referrerPolicy="no-referrer">
+                    </div>
+                    <div style="min-width:0">
+                      <strong style="display:block;color:var(--gold-bright);font-size:13px">${esc(comp.name)}</strong>
+                      <small style="display:block;color:var(--gold);font-size:10.5px;margin-bottom:3px">${esc(comp.species)} · ${esc(comp.title)}</small>
+                      <p style="margin:0;font-size:11.5px;color:var(--ink-muted);line-height:1.4">${esc(comp.summary)}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
             </div>
           ` : ''}
 

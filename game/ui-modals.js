@@ -478,8 +478,8 @@ export function renderWarCouncilHTML(councilData = null, isLoading = false) {
   const responses = councilData?.responses || [];
   return `
     <div class="settlement-hub" role="dialog" aria-label="Blackthorne War Council Roundtable" style="max-width:960px">
-      <div class="settlement-banner" style="height:130px">
-        <img src="./assets/art/factions/black-banner-war-council.jpg" alt="War Council">
+      <div class="settlement-banner">
+        <img src="${esc(formatArtUrl(ART_ASSETS.factions.warCouncil))}" alt="War Council">
         <div class="settlement-banner-overlay">
           <div>
             <h2>Blackthorne Keep — Inner Circle War Council</h2>
@@ -518,8 +518,8 @@ export function renderWritDrafterHTML(sim) {
   const writs = sim?.state?.politics?.writs || [];
   return `
     <div class="settlement-hub" role="dialog" aria-label="Garamov Compact Wax-Seal Writ Drafter" style="max-width:720px">
-      <div class="settlement-banner" style="height:110px">
-        <img src="./assets/art/locations/garamov-domain.jpg" alt="Garamov Frontier">
+      <div class="settlement-banner">
+        <img src="${esc(formatArtUrl(ART_ASSETS.locations.garamovDomain))}" alt="Garamov Frontier">
         <div class="settlement-banner-overlay">
           <div>
             <h2>Compact Entry Writ & Wax-Seal Table</h2>
@@ -585,8 +585,8 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
 
   return `
     <div class="settlement-hub" role="dialog" aria-label="AI Engine & Uncensored Model Settings" style="max-width:820px">
-      <div class="settlement-banner" style="height:110px">
-        <img src="./assets/art/locations/blackthorne-keep.jpg" alt="Blackthorne Chancery">
+      <div class="settlement-banner">
+        <img src="${esc(formatArtUrl(ART_ASSETS.locations.blackthorneKeep))}" alt="Blackthorne Chancery">
         <div class="settlement-banner-overlay">
           <div>
             <h2>AI Engine &amp; Easy Uncensored Setup</h2>
@@ -707,7 +707,7 @@ export function renderDilemmaModalHTML(dilemma, sim) {
   return `
     <div class="dilemma-card" role="dialog" aria-label="${esc(dilemma.title)}">
       <div class="dilemma-banner">
-        <img src="./${esc(dilemma.art || ART_ASSETS.factions.warCouncil)}" alt="${esc(dilemma.title)}" referrerPolicy="no-referrer">
+        <img src="${esc(formatArtUrl(dilemma.art || ART_ASSETS.factions.warCouncil))}" alt="${esc(dilemma.title)}" referrerPolicy="no-referrer">
         <div class="dilemma-banner-caption">
           <small style="color:var(--gold);letter-spacing:0.12em;text-transform:uppercase">Campaign Day ${day} · ${esc(dilemma.category)}</small>
           <h2 style="margin:4px 0 0;font-family:var(--font-display);font-size:20px;color:var(--gold-bright)">${esc(dilemma.title)}</h2>
@@ -741,7 +741,7 @@ export function renderBattleAftermathModalHTML(aftermathOrSim, maybeSim) {
   return `
     <div class="dilemma-card" role="dialog" aria-label="Post-Battle Aftermath — ${esc(aftermath.title)}" style="max-width:760px">
       <div class="dilemma-banner">
-        <img src="./${esc(ART_ASSETS.factions.blackBanner)}" alt="Post-Battle Aftermath" referrerPolicy="no-referrer">
+        <img src="${esc(formatArtUrl(ART_ASSETS.factions.blackBanner))}" alt="Post-Battle Aftermath" referrerPolicy="no-referrer">
         <div class="dilemma-banner-caption">
           <small style="color:var(--gold);letter-spacing:0.12em;text-transform:uppercase">Campaign Day ${day} · Post-Battle Aftermath · ${isVictory ? 'TACTICAL VICTORY' : 'HARD-FOUGHT WITHDRAWAL'}</small>
           <h2 style="margin:4px 0 0;font-family:var(--font-display);font-size:20px;color:var(--gold-bright)">${esc(aftermath.title)} — Field Reckoning</h2>
@@ -799,8 +799,8 @@ export function renderOverlandSiegeModalHTML(siegeOrSim, simOrLocationId) {
   const settlement = CANON_SETTLEMENTS.find(s => s.id === (activeSiege?.settlementId || targetId)) || CANON_SETTLEMENTS[0];
   return `
     <div class="settlement-hub" role="dialog" aria-label="Overland Fortress Siege — ${esc(settlement.name)}" style="max-width:760px">
-      <div class="settlement-banner" style="height:125px">
-        <img src="./${esc(settlement.art || ART_ASSETS.locations.rimegard)}" alt="${esc(settlement.name)}" referrerPolicy="no-referrer">
+      <div class="settlement-banner">
+        <img src="${esc(formatArtUrl(settlement.art || ART_ASSETS.locations.rimegard))}" alt="${esc(settlement.name)}" referrerPolicy="no-referrer">
         <div class="settlement-banner-overlay">
           <div>
             <h2>Overland Fortress Siege — ${esc(settlement.name)}</h2>

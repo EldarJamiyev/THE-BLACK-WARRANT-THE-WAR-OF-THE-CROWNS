@@ -187,12 +187,15 @@ body[data-state="paused"] #titleScreen {
 }
 
 .ruler-choice img {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: auto;
+  aspect-ratio: 3 / 4;
   border-radius: 4px;
   object-fit: cover;
+  object-position: 50% 18%;
   border: 1px solid var(--border-hairline);
   flex-shrink: 0;
+  background: #0c1017;
 }
 
 .ruler-choice strong {
@@ -366,11 +369,14 @@ body[data-state="paused"] #gameShell {
 }
 
 .topbar-crest img {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: auto;
+  aspect-ratio: 3 / 4;
   border-radius: 4px;
   object-fit: cover;
+  object-position: 50% 18%;
   border: 1px solid var(--gold);
+  background: #0c1017;
 }
 
 .topbar-crest span {
@@ -840,19 +846,36 @@ body[data-state="paused"] #gameShell {
 
 .drawer-hero-banner {
   position: relative;
-  height: 128px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: 5px;
   overflow: hidden;
   border: 1px solid var(--gold);
   flex-shrink: 0;
+  background: #0c1017;
 }
 
 .drawer-hero-banner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
   opacity: 0.78;
+}
+
+.drawer-section-banner {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 5px;
+  border: 1px solid var(--gold);
+  margin-bottom: 8px;
+  display: block;
+  background: #0c1017;
 }
 
 .drawer-hero-banner::after {
@@ -901,10 +924,21 @@ body[data-state="paused"] #gameShell {
 
 .codex-art-card img {
   width: 100%;
-  height: 92px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center;
   display: block;
   border-bottom: 1px solid var(--border-hairline);
+  background: #0c1017;
+}
+
+.codex-art-card.is-portrait img {
+  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  background: #0c1017;
 }
 
 .codex-art-card figcaption {
@@ -999,33 +1033,79 @@ body[data-state="paused"] #gameShell {
 
 .settlement-hero {
   position: relative;
-  height: 220px;
-  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #161b26 0%, #10141c 100%);
   border-bottom: 1px solid var(--border-hairline);
+  flex-shrink: 0;
 }
 
-.settlement-hero img {
-  width: 100%;
-  height: 100%;
+.settlement-hero > img {
+  width: min(320px, 40%);
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  opacity: 0.72;
-}
-
-.settlement-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, #11151d 0%, rgba(17, 21, 29, 0.45) 55%, rgba(17, 21, 29, 0.65) 100%);
+  object-position: center;
+  border-radius: 5px;
+  border: 1px solid var(--gold);
+  flex-shrink: 0;
+  align-self: center;
+  background: #0c1017;
 }
 
 .settlement-hero-content {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-width: 0;
   z-index: 2;
-  padding: 16px 20px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 10px;
+}
+
+.settlement-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #161b26 0%, #10141c 100%);
+  border-bottom: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+}
+
+.settlement-banner > img {
+  width: min(240px, 38%);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 5px;
+  border: 1px solid var(--gold);
+  flex-shrink: 0;
+  background: #0c1017;
+}
+
+.settlement-banner-overlay {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.settlement-banner-overlay h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--gold-bright);
+  line-height: 1.2;
 }
 
 .settlement-hero-top {
@@ -1055,11 +1135,35 @@ body[data-state="paused"] #gameShell {
 }
 
 .portrait-chip img, .portrait-chip svg {
-  width: 34px;
-  height: 34px;
+  width: 27px;
+  height: auto;
+  aspect-ratio: 3 / 4;
   border-radius: 4px;
   object-fit: cover;
   object-position: 50% 18%;
+  background: #0c1017;
+}
+
+.portrait-list-thumb {
+  width: 30px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--gold);
+  background: #0c1017;
+}
+
+.portrait-list-thumb-md {
+  width: 36px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--gold);
+  background: #0c1017;
 }
 
 .portrait-thumb, .portrait-img {
@@ -1133,10 +1237,15 @@ body[data-state="paused"] #gameShell {
   gap: 12px;
 }
 
+.dialogue-col-left > * {
+  flex-shrink: 0;
+}
+
 .dialogue-portrait-frame {
   position: relative;
+  flex: 0 0 auto;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   border-radius: 5px;
   overflow: hidden;
   border: 1px solid var(--gold);
@@ -1241,25 +1350,36 @@ body[data-state="paused"] #gameShell {
 
 .dilemma-banner {
   position: relative;
-  height: 175px;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #161b26 0%, #10141c 100%);
   border-bottom: 1px solid var(--border-strong);
+  flex-shrink: 0;
 }
 
 .dilemma-banner img {
-  width: 100%;
-  height: 100%;
+  width: min(272px, 42%);
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center;
+  border-radius: 5px;
+  border: 1px solid var(--gold);
+  flex-shrink: 0;
+  background: #0c1017;
 }
 
 .dilemma-banner-caption {
-  position: absolute;
-  inset: 0;
-  padding: 16px 20px;
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  background: linear-gradient(180deg, rgba(11, 14, 20, 0.15) 0%, rgba(11, 14, 20, 0.92) 100%);
+  justify-content: center;
 }
 
 .dilemma-choice-btn {
@@ -2017,9 +2137,21 @@ body[data-state="paused"] #gameShell {
     max-height: 92vh;
     overflow-y: auto;
   }
+  .settlement-hero,
   .dilemma-banner,
   .settlement-banner {
-    height: 100px !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    height: auto !important;
+    padding: 12px;
+  }
+  .settlement-hero > img,
+  .dilemma-banner > img,
+  .settlement-banner > img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
   .settlement-banner-overlay h2,
   .dilemma-banner-caption h2 {
@@ -2345,8 +2477,9 @@ body[data-state="paused"] #gameShell {
 }
 
 .dossier-portrait-wrap {
-  width: 140px;
-  height: 175px;
+  width: 132px;
+  height: auto;
+  aspect-ratio: 3 / 4;
   border-radius: 6px;
   overflow: hidden;
   border: 1px solid var(--border-strong);
@@ -2355,6 +2488,43 @@ body[data-state="paused"] #gameShell {
 }
 
 .dossier-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #0c1017;
+  display: block;
+}
+
+.dossier-companions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dossier-companion-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 10px;
+  background: #0e121a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 5px;
+  min-width: 0;
+}
+
+.dossier-companion-portrait {
+  width: 66px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--gold);
+  background: #0c1017;
+}
+
+.dossier-companion-portrait img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -2752,8 +2922,12 @@ body[data-state="paused"] #gameShell {
     padding: 12px;
   }
   .dossier-portrait-wrap {
-    width: 104px;
-    height: 130px;
+    width: 99px;
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+  .dossier-companions-grid {
+    grid-template-columns: 1fr;
   }
   .intel-segmented {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2815,10 +2989,12 @@ body[data-state="paused"] #gameShell {
 }
 
 .hover-readout-thumb {
-  width: 48px;
-  height: 36px;
+  width: 64px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: 4px;
   object-fit: cover;
+  object-position: center;
   border: 1px solid var(--border-strong);
   flex-shrink: 0;
   background: #0c1017;
@@ -2826,7 +3002,9 @@ body[data-state="paused"] #gameShell {
 
 .loc-dossier-plate {
   position: relative;
-  height: 112px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: 5px;
   overflow: hidden;
   border: 1px solid var(--border-strong);
@@ -2838,6 +3016,7 @@ body[data-state="paused"] #gameShell {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -2956,12 +3135,15 @@ body[data-state="paused"] #gameShell {
 }
 
 .loc-browser-thumb {
-  width: 44px;
-  height: 30px;
+  width: 56px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: 3px;
   object-fit: cover;
+  object-position: center;
   flex-shrink: 0;
   border: 1px solid rgba(212, 179, 110, 0.35);
+  background: #0c1017;
 }
 
 .loc-browser-meta {
@@ -3006,10 +3188,13 @@ body[data-state="paused"] #gameShell {
 
 .enc-loc-card img {
   width: 100%;
-  height: 92px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center;
   display: block;
   border-bottom: 1px solid var(--border-hairline);
+  background: #0c1017;
 }
 
 .enc-loc-body {
