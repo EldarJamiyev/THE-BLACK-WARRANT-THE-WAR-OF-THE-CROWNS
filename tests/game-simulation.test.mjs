@@ -56,6 +56,7 @@ import {
   SOUNDTRACK_LICENSE_NOTICE,
   SOUNDTRACK_16,
   resolveContextualMusicTrack,
+  MultiChannelAudioEngine,
   audio,
   selectBestBrowserVoice,
   attachTimbreToUtterance
@@ -2856,4 +2857,76 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 99-N
   const dynastyHtml = renderDrawerContent('dynasty', simRestored, [], {});
   assert.ok(dynastyHtml.includes('data-testid="dynasty-continental-houses"'));
   assert.ok(dynastyHtml.includes('House Garamov'));
+});
+
+test('Soundtrack ownership prevents stale media promises and events from overlapping tracks', async () => {
+  const previousWindowDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  const previousAudioDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'Audio');
+
+  class FakeAudio {
+    static instances = [];
+    constructor(src) {
+      this.src = src;
+      this.volume = 1;
+      this.muted = false;
+      this.loop = false;
+      this.preload = '';
+      this.paused = true;
+      this.currentTime = 0;
+      this.listeners = new Map();
+      FakeAudio.instances.push(this);
+    }
+    addEventListener(type, listener, options = {}) {
+      const entries = this.listeners.get(type) || [];
+      entries.push({ listener, once: Boolean(options.once) });
+      this.listeners.set(type, entries);
+    }
+    emit(type) {
+      const entries = this.listeners.get(type) || [];
+      this.listeners.set(type, entries.filter(entry => !entry.once));
+      for (const entry of entries) entry.listener();
+    }
+    play() {
+      this.paused = false;
+      return new Promise((resolve, reject) => {
+        this.resolvePlay = resolve;
+        this.rejectPlay = reject;
+      });
+    }
+    pause() {
+      this.paused = true;
+    }
+  }
+
+  try {
+    Object.defineProperty(globalThis, 'window', { configurable: true, writable: true, value: {} });
+    Object.defineProperty(globalThis, 'Audio', { configurable: true, writable: true, value: FakeAudio });
+
+    const engine = new MultiChannelAudioEngine();
+    engine.setMusicTrack('for_the_king');
+    const obsoleteAudio = FakeAudio.instances[0];
+    engine.setMusicTrack('the_sealed_kingdom');
+    const currentAudio = FakeAudio.instances[1];
+
+    assert.equal(FakeAudio.instances.length, 2, 'Switching tracks should create exactly one replacement player');
+    assert.equal(obsoleteAudio.paused, true, 'The previous soundtrack must be paused immediately');
+    assert.equal(engine.activeMusicEl, currentAudio, 'Only the latest track may own the active music reference');
+
+    obsoleteAudio.rejectPlay(new Error('Playback request was superseded'));
+    await Promise.resolve();
+    obsoleteAudio.emit('ended');
+
+    assert.equal(engine.activeMusicEl, currentAudio, 'A stale rejected play() promise or ended event must not clear the current track');
+    assert.equal(currentAudio.paused, false, 'The current soundtrack must remain playing');
+    assert.equal(FakeAudio.instances.length, 2, 'A stale ended event must not start a third soundtrack');
+
+    engine.stopMusic();
+    assert.equal(currentAudio.paused, true, 'stopMusic() must stop the active soundtrack');
+    assert.equal(engine.activeMusicEl, null, 'stopMusic() must clear soundtrack ownership');
+  } finally {
+    if (previousWindowDescriptor) Object.defineProperty(globalThis, 'window', previousWindowDescriptor);
+    else delete globalThis.window;
+    if (previousAudioDescriptor) Object.defineProperty(globalThis, 'Audio', previousAudioDescriptor);
+    else delete globalThis.Audio;
+  }
 });
