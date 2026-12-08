@@ -12,6 +12,7 @@ import { storyCardBridge } from './story-card-bridge.js';
 import { MARCH_RATES_KM_DAY } from './logistics.js';
 import { resolveLocationId } from './canon-data.js';
 import { getChronicleContextForEntity } from './chronicle-book.js';
+import { getDirectedRelationship, getNpcEpistemicView } from './living-realm.js';
 
 const ENGINE_STORAGE_KEY = 'bw_ai_engine_settings_v1';
 
@@ -168,12 +169,21 @@ export function saveAIEngineSettings(next = {}) {
     bridgeConfig.lastProvider = 'offline';
   } else {
     const p = AI_ENGINE_PRESETS[merged.preset] || AI_ENGINE_PRESETS.auto;
+    const sp = bridgeConfig.serverProviders || {};
+    const hasServerProvider = Boolean(sp.openrouter || sp.groq || sp.gemini || sp.mistral || sp.ollama || sp.locallyUncensored || sp.custom);
+    const hasAnyConfigured = hasServerProvider || Boolean(merged.apiKey) || Boolean(merged.baseUrl);
     bridgeConfig.model = merged.model || p.model;
-    bridgeConfig.lastModeBadge = p.badge;
-    if (typeof window !== 'undefined' && (window.location?.hostname === 'localhost' || window.location?.hostname === '127.0.0.1')) {
-      configureGeminiBridge({ endpointUrl: '/api/npc/converse', model: bridgeConfig.model });
-    } else if (merged.baseUrl) {
-      configureGeminiBridge({ endpointUrl: merged.baseUrl, model: bridgeConfig.model });
+    if (!hasAnyConfigured) {
+      configureGeminiBridge({ mode: 'offline_local', endpointUrl: null });
+      bridgeConfig.lastModeBadge = 'OFFLINE_FALLBACK';
+      bridgeConfig.lastProvider = 'offline';
+    } else {
+      bridgeConfig.lastModeBadge = p.badge;
+      if (typeof window !== 'undefined' && (window.location?.hostname === 'localhost' || window.location?.hostname === '127.0.0.1')) {
+        configureGeminiBridge({ endpointUrl: '/api/npc/converse', model: bridgeConfig.model });
+      } else if (merged.baseUrl) {
+        configureGeminiBridge({ endpointUrl: merged.baseUrl, model: bridgeConfig.model });
+      }
     }
   }
   return getGeminiBridgeStatus();
@@ -293,6 +303,7 @@ export function filterKnownEventsForNPC(npcLocationId, simState, graph = null) {
  */
 export function buildCognitivePromptPacket({
   character,
+  npc,
   record,
   simState,
   graph = null,
@@ -302,33 +313,108 @@ export function buildCognitivePromptPacket({
   topic,
   topicLabel,
   playerPrompt = '',
+  playerInput = '',
   attachedEvidence = [],
   baselineReply = '',
   rpMode = 'say',
+  mode,
   variationSeed = 0
 }) {
+  const resolvedChar = character || npc || {};
+  const resolvedPrompt = playerPrompt || playerInput || '';
+  const resolvedMode = rpMode || mode || 'say';
   const resolvedStanceId = stanceId || stance?.id || 'sovereign_law';
   const resolvedTopicLabel = topicLabel || topic?.label || '';
   const canonSnippets = storyCardBridge.getGroundedCanonSnippet(
-    character?.name || '',
-    `${resolvedTopicLabel} ${playerPrompt || ''}`
+    resolvedChar?.name || '',
+    `${resolvedTopicLabel} ${resolvedPrompt}`
   );
   const eco = simState?.economy || {};
   const log = simState?.logistics?.blackBanner || {};
+  const domForces = simState?.logistics?.domainForces || {};
   const pp = simState?.logistics?.playerParty || {};
   const mor = simState?.morality || {};
   const weather = simState?.weather || {};
 
   const maxSafeFieldDays = weather.isWinter ? 18 : 30;
-  const continuousFieldDays = Math.max(pp.continuousFieldDays || 0, pp.daysWithoutSupply || 0);
-  const liveFieldWarning = pp.fieldAttritionWarning || (
+  const continuousFieldDays = Math.max(
+    pp.continuousFieldDays || 0,
+    pp.daysWithoutSupply || 0,
+    simState?.logistics?.continuousFieldDays || 0
+  );
+  const stragglerAttritionTotal = Number(pp.stragglerAttritionTotal ?? simState?.logistics?.stragglerAttritionTotal ?? 0);
+  const liveFieldWarning = pp.fieldAttritionWarning || simState?.logistics?.fieldAttritionWarning || (
     continuousFieldDays > maxSafeFieldDays
       ? `LOGISTICS ATTRITION WARNING: Black Banner has marched ${continuousFieldDays} days in the field without depot resupply (safe limit ${maxSafeFieldDays}d) — morale is dropping and stragglers are falling behind.`
       : null
   );
 
-  const knownEvents = filterKnownEventsForNPC(character?.locationId, simState, graph);
+  // Sprint 2 Active Overland Sieges
+  const rawSieges = simState?.logistics?.activeSieges || {};
+  const activeSieges = Object.values(rawSieges)
+    .filter(sg => sg && sg.active !== false)
+    .map(sg => ({
+      settlementId: sg.settlementId,
+      settlementName: sg.settlementName || sg.settlementId,
+      daysElapsed: sg.daysElapsed || 1,
+      defenderGranaryDays: sg.defenderGranaryDays ?? 24,
+      timberSiegeWorksPct: sg.timberSiegeWorksPct ?? 0,
+      wallIntegrityPct: sg.wallIntegrityPct ?? 92,
+      defenderMoralePct: sg.defenderMoralePct ?? 84,
+      assaultReady: Boolean(sg.assaultReady),
+      status: sg.status || 'encircled'
+    }));
+  if (!activeSieges.length && simState?.logistics?.activeSiege?.settlementId) {
+    const sg = simState.logistics.activeSiege;
+    activeSieges.push({
+      settlementId: sg.settlementId,
+      settlementName: sg.settlementName || sg.settlementId,
+      daysElapsed: sg.daysElapsed || 1,
+      defenderGranaryDays: sg.defenderGranaryDays ?? 24,
+      timberSiegeWorksPct: sg.timberSiegeWorksPct ?? 0,
+      wallIntegrityPct: sg.wallIntegrityPct ?? 92,
+      defenderMoralePct: sg.defenderMoralePct ?? 84,
+      assaultReady: Boolean(sg.assaultReady),
+      status: sg.status || 'encircled'
+    });
+  }
+
+  // Sprint 2 Reservist Labor Penalty (-0% to -22%)
+  const reservistsCalled = Number(domForces.reservistsCalled ?? simState?.logistics?.reservistsCalled ?? 0);
+  const reservistLaborPenaltyPct = Number.isFinite(eco.activeLaborPenaltyPct) && eco.activeLaborPenaltyPct > 0
+    ? Number(eco.activeLaborPenaltyPct)
+    : Number(((Math.min(1800, Math.max(0, reservistsCalled)) / 1800) * 22).toFixed(1));
+  const weeklyLaborLossSM = Number(eco.weeklyLaborLossSM || 0);
+
+  // Sprint 2 Black Banner Permanent Fatalities & Slow Replacement Pipeline
+  const permanentBannerDeaths = Number(log.permanentDeaths ?? simState?.logistics?.permanentDeaths ?? 0);
+  const replacementPoolYear = Number(log.replacementPoolYear ?? simState?.logistics?.replacementPoolYear ?? 28);
+  const replacementProgressDays = Number(log.replacementProgressDays ?? simState?.logistics?.replacementProgressDays ?? 0);
+  const replacementsInductedTotal = Number(log.replacementsInductedTotal ?? simState?.logistics?.replacementsInductedTotal ?? 0);
+
+  // Sprint 2 Multi-Stage Story Chain Flags
+  const storyFlags = { ...(simState?.politics?.storyFlags || {}) };
+  const resolvedStoryFlags = Object.keys(storyFlags).filter(k => Boolean(storyFlags[k]));
+
+  const knownEvents = filterKnownEventsForNPC(resolvedChar?.locationId, simState, graph);
   const eventLines = knownEvents.slice(0, 4).map(e => `[${e.reliability || 'VERIFIED_DOCUMENT'}] ${e.title}: ${e.summary}`);
+
+  const sprint2Notes = [];
+  if (activeSieges.length) {
+    sprint2Notes.push(`Active Sieges: ${activeSieges.map(s => `${s.settlementName} (Day ${s.daysElapsed}, Walls ${s.wallIntegrityPct}%, Granary ${s.defenderGranaryDays}d, Siege-Works ${s.timberSiegeWorksPct}%, ${s.assaultReady ? 'BREACH READY' : 'encircled'})`).join('; ')}`);
+  }
+  if (reservistLaborPenaltyPct > 0 || reservistsCalled > 0) {
+    sprint2Notes.push(`Domain Reservists Mobilized: ${reservistsCalled}/1,800 (-${reservistLaborPenaltyPct.toFixed(1)}% (-${Math.round(reservistLaborPenaltyPct)}%) mine/quarry/mill labor output, -${weeklyLaborLossSM} SM/wk)`);
+  }
+  if (permanentBannerDeaths > 0) {
+    sprint2Notes.push(`Black Banner Fallen Veterans: ${permanentBannerDeaths} permanent veteran deaths (${replacementPoolYear} sworn/yr replacement pipeline, ${replacementsInductedTotal} inducted)`);
+  }
+  if (resolvedStoryFlags.length) {
+    sprint2Notes.push(`Resolved Story-Chain Flags: ${resolvedStoryFlags.join(', ')}`);
+  }
+  if (sprint2Notes.length) {
+    eventLines.unshift(`[SPRINT2_CAMPAIGN_STATE] ${sprint2Notes.join(' | ')}`);
+  }
   if (liveFieldWarning) {
     eventLines.unshift(`[LOGISTICS_ATTRITION_WARNING] ${liveFieldWarning}`);
   }
@@ -347,38 +433,90 @@ export function buildCognitivePromptPacket({
     }
   }
 
+  // Sprint 4 Living Realm Context Assembler (strictly bounded epistemic boundary, ranked goals, directed relationship & top-K salient memories)
+  const speakerId = resolvedChar?.id || '';
+  const lr = simState?.livingRealm || null;
+  const epistemicView = lr && speakerId
+    ? getNpcEpistemicView(simState, speakerId)
+    : { knownFacts: [], knownRumors: [], knownSecrets: [] };
+  const agentProfile = lr?.npcAgents?.[speakerId] || null;
+  const directedEdge = lr && speakerId
+    ? getDirectedRelationship(simState, speakerId, 'eldar_garamov')
+    : null;
+  const knownEventIds = new Set([
+    ...(epistemicView.knownFacts || []).map(f => f.eventId),
+    ...(epistemicView.knownRumors || []).map(r => r.eventId),
+    ...(epistemicView.knownSecrets || []).map(s => s.eventId)
+  ]);
+  const relevantCausalEvents = lr?.causalEvents
+    ? lr.causalEvents.filter(ev => knownEventIds.has(ev.id)).slice(0, 5)
+    : [];
+
+  const topEpisodic = [...(record?.episodic || [])]
+    .sort((a, b) => (b.salience ?? b.importance ?? 0.5) - (a.salience ?? a.importance ?? 0.5) || (b.day ?? b.issuedDay ?? 0) - (a.day ?? a.issuedDay ?? 0))
+    .slice(0, 6);
+  const topSemantic = [...(record?.semanticMemories || [])]
+    .sort((a, b) => (b.salience ?? 0.7) - (a.salience ?? 0.7) || (b.day ?? 0) - (a.day ?? 0))
+    .slice(0, 4);
+
+  const epistemicSnippets = [
+    ...(epistemicView.knownFacts || []).slice(0, 4).map(f => `[KNOWN_FACT D${f.day}] ${f.summary}`),
+    ...(epistemicView.knownRumors || []).slice(0, 2).map(r => `[KNOWN_RUMOR D${r.day}] ${r.summary}`)
+  ];
+
+  const domainPolitics = lr?.polityPolitics?.garamov_domain || null;
+  const disruptedCorridors = (lr?.tradeRoutes || [])
+    .filter(r => r.status === 'disrupted' || r.status === 'blockaded')
+    .map(r => `${r.name} (${r.status}, ${Math.round(r.currentFlowRatio * 100)}% flow)`);
+
   return {
     speaker: {
-      id: character?.id,
-      name: character?.name,
-      title: character?.title,
-      role: character?.role || '',
-      polityId: character?.polityId,
-      toneTag: character?.toneTag || 'Compact Envoy',
-      pitchHz: character?.pitchHz || 130,
-      voice: character?.voice || '',
-      vocabulary: character?.vocabulary || '',
-      openerAction: character?.openerAction || '',
-      publicStance: character?.publicStance,
-      hiddenThought: character?.hiddenThought,
-      coreSecret: character?.coreSecret || '',
-      redLines: character?.redLines || '',
-      fears: character?.fears || '',
-      rivalries: character?.rivalries || '',
-      personality: character?.personality || {}
+      id: resolvedChar?.id,
+      name: resolvedChar?.name,
+      title: resolvedChar?.title,
+      role: resolvedChar?.role || '',
+      polityId: resolvedChar?.polityId,
+      toneTag: resolvedChar?.toneTag || 'Compact Envoy',
+      pitchHz: resolvedChar?.pitchHz || 130,
+      voice: resolvedChar?.voice || '',
+      vocabulary: resolvedChar?.vocabulary || '',
+      openerAction: resolvedChar?.openerAction || '',
+      publicStance: resolvedChar?.publicStance,
+      hiddenThought: resolvedChar?.hiddenThought,
+      coreSecret: resolvedChar?.coreSecret || '',
+      redLines: resolvedChar?.redLines || '',
+      fears: resolvedChar?.fears || '',
+      rivalries: resolvedChar?.rivalries || '',
+      personality: resolvedChar?.personality || {},
+      traitVector: agentProfile?.traitVector || null,
+      voiceProfile: agentProfile?.voiceProfile || null,
+      activeGoals: (agentProfile?.goalStack || []).slice(0, 3),
+      lastAutonomousAction: agentProfile?.lastAction || null,
+      leverageScore: agentProfile?.leverageScore ?? null
     },
     relation: {
-      trust: record?.trust ?? 50,
+      trust: directedEdge?.trust ?? record?.trust ?? 50,
       standing: record?.standing ?? 50,
       deterrence: record?.deterrence ?? 50,
-      respect: record?.respect ?? 50,
-      loyalty: record?.loyalty ?? 50,
-      affection: record?.affection ?? 45,
+      respect: directedEdge?.respect ?? record?.respect ?? 50,
+      loyalty: directedEdge?.loyalty ?? record?.loyalty ?? 50,
+      affection: directedEdge?.affection ?? record?.affection ?? 45,
+      fear: directedEdge?.fear ?? record?.fear ?? 25,
+      rivalry: directedEdge?.rivalry ?? record?.resentment ?? 10,
       resentment: record?.resentment ?? 10,
+      bondType: directedEdge?.bondType || 'diplomatic_peer',
+      activeModifiers: (directedEdge?.activeModifiers || []).slice(0, 5),
       recentMemories: [...recalledLines, ...(record?.memories || []).slice(0, 5)],
       shortTermTurns: (record?.shortTerm || []).slice(-8),
-      episodicPromises: (record?.episodic || []).slice(0, 10),
+      episodicPromises: topEpisodic,
+      semanticMemories: topSemantic,
       longTermSummary: record?.longTermSummary || ''
+    },
+    epistemicContext: {
+      knownFacts: (epistemicView.knownFacts || []).slice(0, 6),
+      knownRumors: (epistemicView.knownRumors || []).slice(0, 4),
+      knownSecrets: (epistemicView.knownSecrets || []).slice(0, 3),
+      relevantCausalEvents
     },
     worldContext: {
       day: worldStateSummary?.day || (simState?.meta?.totalDaysElapsed || 0) + 1,
@@ -387,7 +525,21 @@ export function buildCognitivePromptPacket({
       grainStoresT: Math.round(eco.grainStoresT || 1900),
       blackBannerReady: worldStateSummary?.bannerMobilized || log.mobilizedStrength || 200,
       continuousFieldDays,
+      stragglerAttritionTotal,
       logisticsWarning: liveFieldWarning,
+      activeSieges,
+      reservistsCalled,
+      reservistLaborPenaltyPct,
+      weeklyLaborLossSM,
+      permanentBannerDeaths,
+      replacementPoolYear,
+      replacementProgressDays,
+      replacementsInductedTotal,
+      storyFlags,
+      resolvedStoryFlags,
+      domainLegitimacy: domainPolitics?.legitimacy ?? 84,
+      conspiracyPressure: domainPolitics?.conspiracyPressure ?? 18,
+      disruptedCorridors,
       morality: {
         honour: mor.honour ?? 42,
         legality: mor.legality ?? 56,
@@ -397,12 +549,70 @@ export function buildCognitivePromptPacket({
     },
     stanceId: resolvedStanceId,
     topicLabel: resolvedTopicLabel,
-    playerPrompt,
-    rpMode,
+    playerPrompt: resolvedPrompt,
+    rpMode: resolvedMode,
     variationSeed,
     attachedEvidence,
     baselineReply,
-    canonSnippets: [...eventLines, ...canonSnippets]
+    canonSnippets: [...eventLines, ...epistemicSnippets, ...canonSnippets].slice(0, 12)
+  };
+}
+
+/**
+ * Alias for explicit Sprint 4 Context Assembler callers.
+ */
+export function assembleCognitiveContextPacket(params) {
+  return buildCognitivePromptPacket(params);
+}
+
+/**
+ * Strict JSON schema validator for live AI dialogue responses.
+ * Rejects malformed/empty payloads so callers can fail cleanly or fall back deterministically.
+ */
+export function validateCognitiveResponsePayload(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    return { valid: false, reason: 'Payload is not a JSON object.' };
+  }
+  if (data.error) {
+    return { valid: false, reason: String(data.errorMessage || data.error?.message || 'Upstream returned error object.') };
+  }
+  const replyText = String(
+    data.reply_text ?? data.dialogue ?? data.text ?? data.choices?.[0]?.message?.content ?? ''
+  ).trim();
+  if (replyText.length < 2) {
+    return { valid: false, reason: 'Missing or empty reply_text.' };
+  }
+  const deltas = data.relationship_deltas && typeof data.relationship_deltas === 'object' ? data.relationship_deltas : {};
+  const clampD = (v) => (Number.isFinite(Number(v)) ? Math.max(-12, Math.min(12, Math.round(Number(v)))) : 0);
+  const emotion = data.emotional_state && typeof data.emotional_state === 'object' && typeof data.emotional_state.primary === 'string'
+    ? {
+      primary: data.emotional_state.primary.slice(0, 40),
+      intensity: Number.isFinite(Number(data.emotional_state.intensity)) ? Math.max(0, Math.min(1, Number(data.emotional_state.intensity))) : 0.6
+    }
+    : { primary: 'composed', intensity: 0.6 };
+
+  return {
+    valid: true,
+    normalized: {
+      reply_text: replyText,
+      emotional_state: emotion,
+      hidden_thought: typeof data.hidden_thought === 'string' ? data.hidden_thought.slice(0, 320) : '',
+      whisper_advice: typeof data.whisper_advice === 'string' ? data.whisper_advice.slice(0, 260) : '',
+      conversational_intent: typeof data.conversational_intent === 'string' ? data.conversational_intent.slice(0, 60) : 'parley',
+      relationship_deltas: {
+        trust: clampD(deltas.trust),
+        standing: clampD(deltas.standing),
+        deterrence: clampD(deltas.deterrence),
+        respect: clampD(deltas.respect),
+        loyalty: clampD(deltas.loyalty),
+        resentment: clampD(deltas.resentment)
+      },
+      memory_writes: Array.isArray(data.memory_writes)
+        ? data.memory_writes.filter(m => m && typeof m.summary === 'string' && m.summary.trim()).slice(0, 4)
+        : [],
+      proposed_actions: Array.isArray(data.proposed_actions) ? data.proposed_actions.slice(0, 4) : [],
+      follow_up_hooks: Array.isArray(data.follow_up_hooks) ? data.follow_up_hooks.map(String).slice(0, 4) : []
+    }
   };
 }
 
@@ -529,9 +739,16 @@ export function synthesizeOfflineDialogue(packet) {
     ])}"`;
   }
 
+  // Weave top active goal or salient semantic memory naturally into offline dialogue when relevant
+  const topGoal = speaker.activeGoals?.[0]?.label || '';
+  const topSemanticMem = relation?.semanticMemories?.[0]?.summary || '';
+  const memoryClause = topSemanticMem && !line.includes(topSemanticMem.slice(0, 24))
+    ? ` (${topSemanticMem.replace(/^\[[^\]]+\]\s*/, '').slice(0, 110)}.)`
+    : (topGoal && isContinue ? ` My foremost duty remains plain: ${topGoal}.` : '');
+
   const fullText = baselineReply
-    ? `${baselineReply} ${line}`
-    : `${line}`;
+    ? `${baselineReply} ${line}${memoryClause}`
+    : `${line}${memoryClause}`;
 
   return {
     source: 'offline_cognitive_engine',
@@ -543,7 +760,7 @@ export function synthesizeOfflineDialogue(packet) {
     emotional_state: { primary: emotionPrimary, intensity },
     hidden_thought: speaker.hiddenThought || '',
     relationship_deltas: { trust: dTrust, standing: dStanding, deterrence: dDeterrence },
-    memory_writes: rawPrompt && !isContinue ? [{ kind: 'EXCHANGE', summary: `Discussed "${rawPrompt.slice(0, 70)}"`, importance: 0.5 }] : [],
+    memory_writes: rawPrompt && !isContinue ? [{ kind: 'EXCHANGE', summary: `Discussed "${rawPrompt.slice(0, 70)}"`, salience: 0.55, importance: 0.55 }] : [],
     proposed_actions: [],
     follow_up_hooks: [
       `Ask ${firstName} about ${v0}`,
@@ -563,10 +780,11 @@ export async function generateCognitiveResponse(params) {
   const packet = buildCognitivePromptPacket(params);
   const status = getGeminiBridgeStatus();
   const userCfg = getAIEngineSettings();
+  const fetchFn = params?.fetchImpl || (typeof fetch === 'function' ? fetch : null);
 
-  if (status.mode === 'external_endpoint' && typeof fetch === 'function') {
+  if (status.mode === 'external_endpoint' && userCfg.preset !== 'offline' && fetchFn) {
     const runtimeCfg = (typeof window !== 'undefined' && window.__BLACK_WARRANT_GEMINI_CONFIG__) || null;
-    const url = bridgeConfig.endpointUrl || runtimeCfg?.endpointUrl;
+    const url = params?.endpointUrl || bridgeConfig.endpointUrl || runtimeCfg?.endpointUrl;
     if (url) {
       const isProxyPath = url.startsWith('/api/');
       const isLocalTarget = ['locally_uncensored', 'ollama', 'koboldcpp'].includes(userCfg.preset)
@@ -581,7 +799,7 @@ export async function generateCognitiveResponse(params) {
           const bwToken = (typeof document !== 'undefined' && document.querySelector('meta[name="bw-token"]')?.getAttribute('content')) || '';
           const proxyHeaders = { 'Content-Type': 'application/json' };
           if (bwToken) proxyHeaders['X-BW-Token'] = bwToken;
-          resp = await fetch(url, {
+          resp = await fetchFn(url, {
             method: 'POST',
             headers: proxyHeaders,
             body: JSON.stringify({ model: status.model, packet, engineConfig: userCfg }),
@@ -593,7 +811,7 @@ export async function generateCognitiveResponse(params) {
           const chatUrl = clean.endsWith('/chat/completions') ? clean : `${clean}/chat/completions`;
           const headers = { 'Content-Type': 'application/json' };
           if (userCfg.apiKey) headers.Authorization = `Bearer ${userCfg.apiKey}`;
-          resp = await fetch(chatUrl, {
+          resp = await fetchFn(chatUrl, {
             method: 'POST',
             headers,
             body: JSON.stringify({
@@ -609,45 +827,265 @@ export async function generateCognitiveResponse(params) {
           });
         }
         clearTimeout(timer);
-        const data = await resp.json().catch(() => ({}));
-        if (resp.ok && !data.error) {
-          const text = String(data?.reply_text || data?.dialogue || data?.text || data?.choices?.[0]?.message?.content || '').trim();
-          if (text) {
-            bridgeConfig.lastModeBadge = data.mode || bridgeConfig.lastModeBadge || 'LIVE_OPENROUTER';
-            bridgeConfig.lastProvider = data.provider || userCfg.preset || 'openrouter';
-            return {
-              ok: true,
-              source: 'external_endpoint',
-              mode: bridgeConfig.lastModeBadge,
-              provider: bridgeConfig.lastProvider,
-              model: data.model || status.model,
-              text,
-              reply: text,
-              reply_text: text,
-              emotional_state: data.emotional_state || { primary: 'composed', intensity: 0.6 },
-              hidden_thought: data.hidden_thought || data.whisper_advice || '',
-              whisper_advice: data.whisper_advice || '',
-              conversational_intent: data.conversational_intent || 'parley',
-              relationship_deltas: data.relationship_deltas || { trust: 0, standing: 0, deterrence: 0 },
-              memory_writes: Array.isArray(data.memory_writes) ? data.memory_writes : [],
-              proposed_actions: Array.isArray(data.proposed_actions) ? data.proposed_actions : [],
-              follow_up_hooks: Array.isArray(data.follow_up_hooks) ? data.follow_up_hooks : [],
-              canonCitations: packet.canonSnippets.slice(0, 2)
-            };
-          }
+        const data = await resp.json().catch(() => null);
+        const validated = resp.ok ? validateCognitiveResponsePayload(data) : { valid: false, reason: data?.errorMessage || data?.error?.message || `HTTP ${resp.status}` };
+        if (resp.ok && validated.valid) {
+          const norm = validated.normalized;
+          bridgeConfig.lastModeBadge = data.mode || bridgeConfig.lastModeBadge || 'LIVE_OPENROUTER';
+          bridgeConfig.lastProvider = data.provider || userCfg.preset || 'openrouter';
+          return {
+            ok: true,
+            source: 'external_endpoint',
+            mode: bridgeConfig.lastModeBadge,
+            provider: bridgeConfig.lastProvider,
+            model: data.model || status.model,
+            text: norm.reply_text,
+            reply: norm.reply_text,
+            reply_text: norm.reply_text,
+            emotional_state: norm.emotional_state,
+            hidden_thought: norm.hidden_thought || norm.whisper_advice || '',
+            whisper_advice: norm.whisper_advice || '',
+            conversational_intent: norm.conversational_intent || 'parley',
+            relationship_deltas: norm.relationship_deltas,
+            memory_writes: norm.memory_writes,
+            proposed_actions: norm.proposed_actions,
+            follow_up_hooks: norm.follow_up_hooks,
+            canonCitations: packet.canonSnippets.slice(0, 2)
+          };
         }
-        const errMsg = data?.errorMessage || data?.error?.message || `HTTP ${resp.status}`;
-        if (!params.allowOfflineFallback) {
-          return { ok: false, error: true, mode: 'LIVE_ERROR', errorCode: resp.status, errorMessage: errMsg };
+        const errMsg = validated.reason || `HTTP ${resp.status}`;
+        if (params?.allowOfflineFallback) {
+          return { ...synthesizeOfflineDialogue(packet), degradedFromLive: true, liveFailureReason: errMsg };
         }
+        return { ok: false, error: true, mode: 'LIVE_ERROR', errorCode: resp.status || 422, errorMessage: errMsg };
       } catch (err) {
         if (timer) clearTimeout(timer);
-        if (!params.allowOfflineFallback) {
-          return { ok: false, error: true, mode: 'LIVE_ERROR', errorCode: 503, errorMessage: err?.message || 'Endpoint unreachable or timed out' };
+        const errMsg = err?.message || 'Endpoint unreachable or timed out';
+        if (params?.allowOfflineFallback) {
+          return { ...synthesizeOfflineDialogue(packet), degradedFromLive: true, liveFailureReason: errMsg };
         }
+        return { ok: false, error: true, mode: 'LIVE_ERROR', errorCode: 503, errorMessage: errMsg };
       }
     }
   }
 
   return synthesizeOfflineDialogue(packet);
 }
+
+/**
+ * One-click "Test Live AI & Voice Connection" diagnostic check.
+ * Reports real HTTP status, model name, latency (ms), JSON schema validity, and TTS readiness,
+ * never fabricating success when unconfigured or running in offline mode.
+ */
+export async function testLiveAiAndVoiceConnection(opts = {}) {
+  const t0 = Date.now();
+  const userCfg = getAIEngineSettings();
+  const status = getGeminiBridgeStatus();
+  const simState = opts.simState || null;
+  const fetchFn = opts.fetchImpl || (typeof fetch === 'function' ? fetch : null);
+
+  let ttsProviders = { gemini: false, groq: false, elevenlabs: false, openai: false, browserWebSpeech: true };
+  let ttsReady = false;
+  let ttsHttpStatus = 0;
+
+  if (fetchFn && opts.checkTtsStatus !== false) {
+    try {
+      const ttsResp = await fetchFn('/api/tts-status', { signal: AbortSignal.timeout(2500) });
+      ttsHttpStatus = ttsResp.status;
+      if (ttsResp.ok) {
+        const ttsData = await ttsResp.json().catch(() => ({}));
+        const rawProv = ttsData?.providers || ttsData?.ttsProviders || null;
+        if (rawProv && typeof rawProv === 'object') {
+          ttsProviders = {
+            ...ttsProviders,
+            ...rawProv,
+            gemini: Boolean(rawProv.gemini || rawProv.geminiTts),
+            groq: Boolean(rawProv.groq || rawProv.groqTts),
+            elevenlabs: Boolean(rawProv.elevenlabs),
+            openai: Boolean(rawProv.openai || rawProv.openaiTts || rawProv.custom)
+          };
+        }
+        ttsReady = Boolean(ttsProviders.gemini || ttsProviders.groq || ttsProviders.elevenlabs || ttsProviders.openai);
+      }
+    } catch {
+      ttsHttpStatus = 0;
+    }
+  }
+
+  const activeCloudTtsList = Object.entries(ttsProviders)
+    .filter(([k, v]) => !['browserWebSpeech', 'geminiTts', 'groqTts', 'openaiTts'].includes(k) && Boolean(v))
+    .map(([k]) => k.toUpperCase());
+  const ttsSummary = ttsReady
+    ? `Neural Ready (${activeCloudTtsList.join(', ')})`
+    : 'Unconfigured (Browser WebSpeech / Baked MP3 Fallback)';
+
+  if (userCfg.preset === 'offline' || userCfg.mode === 'offline') {
+    const latencyMs = Math.max(1, Date.now() - t0);
+    return {
+      ok: false,
+      httpStatus: 0,
+      model: 'offline_cognitive_engine',
+      provider: 'offline',
+      latencyMs,
+      schemaValid: false,
+      ttsReady,
+      ttsHttpStatus,
+      ttsProviders,
+      ttsSummary,
+      message: `Offline Mode Active (HTTP 0 · No live LLM call made · ${latencyMs} ms · Schema: N/A · TTS: ${ttsSummary})`
+    };
+  }
+
+  const runtimeCfg = (typeof window !== 'undefined' && window.__BLACK_WARRANT_GEMINI_CONFIG__) || null;
+  const host = (typeof window !== 'undefined' && window.location?.hostname) || '';
+  const isLocalHost = host === 'localhost' || host === '127.0.0.1';
+  let url = opts.endpointUrl || bridgeConfig.endpointUrl || runtimeCfg?.endpointUrl || (userCfg.baseUrl || null);
+
+  if (!url && isLocalHost && fetchFn) {
+    try {
+      const stResp = await fetchFn('/api/cognitive-status', { signal: AbortSignal.timeout(2000) });
+      if (stResp.ok) {
+        const stInfo = await stResp.json().catch(() => ({}));
+        if (stInfo?.onlineConfigured || userCfg.apiKey || userCfg.baseUrl) {
+          url = '/api/npc/converse';
+        }
+      }
+    } catch {
+      url = null;
+    }
+  }
+
+  if (!url || !fetchFn) {
+    const latencyMs = Math.max(1, Date.now() - t0);
+    return {
+      ok: false,
+      httpStatus: 0,
+      model: userCfg.model || status.model || 'unconfigured',
+      provider: userCfg.preset || 'none',
+      latencyMs,
+      schemaValid: false,
+      ttsReady,
+      ttsHttpStatus,
+      ttsProviders,
+      ttsSummary,
+      message: `Unconfigured (HTTP 0 · Model: ${userCfg.model || 'none'} · ${latencyMs} ms · Schema: INVALID · TTS: ${ttsSummary})`
+    };
+  }
+
+  const packet = buildCognitivePromptPacket({
+    character: {
+      id: 'rovan_iii',
+      name: 'King Rovan III',
+      title: 'King of Garam',
+      polityId: 'garam',
+      voice: 'Direct winter monarch',
+      publicStance: 'Guard northern roads'
+    },
+    record: { trust: 50, standing: 50, deterrence: 50, shortTerm: [] },
+    simState,
+    stanceId: 'sovereign_law',
+    playerPrompt: 'Report northern frontier readiness in one concise sentence.'
+  });
+
+  const isProxyPath = url.startsWith('/api/');
+  const isLocalTarget = ['locally_uncensored', 'ollama', 'koboldcpp'].includes(userCfg.preset)
+    || /localhost|127\.0\.0\.1/i.test(userCfg.baseUrl || (!isProxyPath ? url : ''));
+  const reqTimeoutMs = opts.timeoutMs || (isLocalTarget ? 15000 : 10000);
+
+  let timer = null;
+  try {
+    const controller = new AbortController();
+    timer = setTimeout(() => controller.abort(new Error(`Diagnostic timed out after ${Math.round(reqTimeoutMs / 1000)}s`)), reqTimeoutMs);
+    let resp;
+    if (isProxyPath) {
+      const bwToken = opts.bwToken || (typeof document !== 'undefined' && document.querySelector('meta[name="bw-token"]')?.getAttribute('content')) || '';
+      const proxyHeaders = { 'Content-Type': 'application/json' };
+      if (bwToken) proxyHeaders['X-BW-Token'] = bwToken;
+      resp = await fetchFn(url, {
+        method: 'POST',
+        headers: proxyHeaders,
+        body: JSON.stringify({ model: status.model, packet, engineConfig: userCfg }),
+        signal: controller.signal
+      });
+    } else {
+      const clean = url.replace(/\/+$/, '');
+      const chatUrl = clean.endsWith('/chat/completions') ? clean : `${clean}/chat/completions`;
+      const headers = { 'Content-Type': 'application/json' };
+      if (userCfg.apiKey) headers.Authorization = `Bearer ${userCfg.apiKey}`;
+      resp = await fetchFn(chatUrl, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          model: status.model,
+          messages: [
+            { role: 'system', content: 'Return JSON with reply_text and emotional_state ({primary, intensity}).' },
+            { role: 'user', content: packet.playerPrompt }
+          ],
+          max_tokens: 180,
+          temperature: 0.5
+        }),
+        signal: controller.signal
+      });
+    }
+    clearTimeout(timer);
+    const latencyMs = Math.max(1, Date.now() - t0);
+    const httpStatus = Number(resp.status || 0);
+    const data = await resp.json().catch(() => ({}));
+    const replyText = String(data?.reply_text || data?.dialogue || data?.text || data?.choices?.[0]?.message?.content || '').trim();
+    const hasEmotionObj = Boolean(
+      (data?.emotional_state && typeof data.emotional_state.primary === 'string') ||
+      (!isProxyPath && replyText.length > 0)
+    );
+    const schemaValid = Boolean(resp.ok && !data?.error && replyText.length > 0 && hasEmotionObj);
+    const resolvedModel = data?.model || userCfg.model || status.model || 'unknown';
+    const resolvedProvider = data?.provider || userCfg.preset || 'unknown';
+
+    if (resp.ok && schemaValid) {
+      return {
+        ok: true,
+        httpStatus,
+        model: resolvedModel,
+        provider: resolvedProvider,
+        latencyMs,
+        schemaValid: true,
+        ttsReady,
+        ttsHttpStatus,
+        ttsProviders,
+        ttsSummary,
+        message: `LIVE OK (HTTP ${httpStatus} · Model: ${resolvedModel} · ${latencyMs} ms · JSON Schema: VALID · TTS: ${ttsSummary})`
+      };
+    }
+
+    const errReason = data?.errorMessage || data?.error?.message || (resp.ok ? 'Invalid JSON schema returned' : `HTTP ${httpStatus}`);
+    return {
+      ok: false,
+      httpStatus,
+      model: resolvedModel,
+      provider: resolvedProvider,
+      latencyMs,
+      schemaValid,
+      ttsReady,
+      ttsHttpStatus,
+      ttsProviders,
+      ttsSummary,
+      message: `LIVE FAILED (HTTP ${httpStatus} · Model: ${resolvedModel} · ${latencyMs} ms · JSON Schema: ${schemaValid ? 'VALID' : 'INVALID'} · Error: ${errReason} · TTS: ${ttsSummary})`
+    };
+  } catch (err) {
+    if (timer) clearTimeout(timer);
+    const latencyMs = Math.max(1, Date.now() - t0);
+    return {
+      ok: false,
+      httpStatus: 503,
+      model: userCfg.model || status.model || 'unknown',
+      provider: userCfg.preset || 'unknown',
+      latencyMs,
+      schemaValid: false,
+      ttsReady,
+      ttsHttpStatus,
+      ttsProviders,
+      ttsSummary,
+      message: `UNREACHABLE (HTTP 503 · Model: ${userCfg.model || status.model} · ${latencyMs} ms · JSON Schema: INVALID · Error: ${err?.message || 'Connection failed'} · TTS: ${ttsSummary})`
+    };
+  }
+}
+

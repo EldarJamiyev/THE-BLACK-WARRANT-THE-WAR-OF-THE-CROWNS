@@ -17,6 +17,8 @@ export {
   ALL_CANON_JPG_CODEX,
   EXTENDED_JPG_CODEX,
   ALL_77_CANON_JPG_CODEX,
+  NEW_20_CHARACTER_ART_CODEX,
+  ALL_97_CANON_JPG_CODEX,
   renderDrawerContent
 } from './ui-drawers.js';
 

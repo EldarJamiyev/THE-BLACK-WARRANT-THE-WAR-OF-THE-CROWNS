@@ -280,14 +280,58 @@ async function main() {
     await cdp.eval(`document.getElementById('closeDrawerBtn')?.click()`);
     await new Promise(r => setTimeout(r, 200));
 
-    // Verify AI Engine Settings Modal opens cleanly with OpenRouter + Locally Uncensored + Ollama presets
+    // Verify AI Engine Settings Modal opens cleanly with OpenRouter + Locally Uncensored + Ollama presets + One-Click Diagnostic
     await cdp.eval(`document.getElementById('btnAISettings')?.click()`);
     await new Promise(r => setTimeout(r, 250));
     const settingsOk = await cdp.eval(`(() => {
       const txt = document.getElementById('modalBackdrop')?.textContent || '';
-      return txt.includes('Locally Uncensored') && txt.includes('Ollama') && txt.includes('OpenRouter');
+      const hasDiagBtn = Boolean(document.querySelector('[data-action="test-ai-connection"]'));
+      return hasDiagBtn && txt.includes('Locally Uncensored') && txt.includes('Ollama') && txt.includes('OpenRouter');
     })()`);
-    if (!settingsOk) throw new Error('AI Settings Modal missing expected OpenRouter / Locally Uncensored / Ollama presets.');
+    if (!settingsOk) throw new Error('AI Settings Modal missing expected presets or Test Live AI & Voice Connection button.');
+    await cdp.eval(`document.querySelector('[data-action="test-ai-connection"]')?.click()`);
+    await new Promise(r => setTimeout(r, 600));
+    const diagReadout = await cdp.eval(`document.querySelector('[data-testid="ai-diagnostic-readout"]')?.textContent || ''`);
+    if (!diagReadout.includes('HTTP') || !diagReadout.includes('Schema') || !diagReadout.includes('TTS')) {
+      throw new Error(`AI diagnostic readout did not render structured status: ${diagReadout}`);
+    }
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
+
+    // Verify Overland Siege Modal opens and captures a screenshot cleanly in <2000ms (zero compositor stall)
+    await cdp.eval(`(() => {
+      window.__BLACK_WARRANT_APP__.sim.executeCommand({ type: 'START_SIEGE', locationId: 'frostgate' });
+      window.__BLACK_WARRANT_APP__.openOverlandSiegeModal('frostgate');
+    })()`);
+    await new Promise(r => setTimeout(r, 250));
+    const siegeT0 = Date.now();
+    const siegeShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+    const siegeElapsedMs = Date.now() - siegeT0;
+    if (siegeElapsedMs >= 2000) {
+      throw new Error(`Overland Siege modal screenshot took too long (${siegeElapsedMs}ms >= 2000ms).`);
+    }
+    fs.writeFileSync(path.join(OUT_DIR, 'verify-siege.png'), Buffer.from(siegeShot.data, 'base64'));
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
+
+    // Verify Post-Battle Aftermath Modal opens and captures a screenshot cleanly in <2000ms (zero compositor stall)
+    await cdp.eval(`(() => {
+      const report = window.__BLACK_WARRANT_APP__.sim.recordBattleAftermath({
+        scenarioId: 'frostgate_pass',
+        locationId: 'frostgate',
+        result: 'VICTORY',
+        summary: 'Black Banner held Frostgate gorge.',
+        friendlyForces: [{ id: 'f1', count: 172, maxCount: 200, routing: false }],
+        enemyForces: [{ id: 'e1', count: 45, maxCount: 180, routing: true }]
+      });
+      window.__BLACK_WARRANT_APP__.openBattleAftermathModal(report);
+    })()`);
+    await new Promise(r => setTimeout(r, 250));
+    const aftermathT0 = Date.now();
+    const aftermathShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+    const aftermathElapsedMs = Date.now() - aftermathT0;
+    if (aftermathElapsedMs >= 2000) {
+      throw new Error(`Battle Aftermath modal screenshot took too long (${aftermathElapsedMs}ms >= 2000ms).`);
+    }
+    fs.writeFileSync(path.join(OUT_DIR, 'verify-aftermath.png'), Buffer.from(aftermathShot.data, 'base64'));
     await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
 
     // Open Prince Edric Aldricson parley, explicitly assert AI mode, and submit *Do* action
@@ -358,7 +402,7 @@ async function main() {
     await cdp.eval(`window.__BLACK_WARRANT_APP__.quickSave()`);
     await new Promise(r => setTimeout(r, 350));
 
-    // 2. Mobile 411x823 pass
+    // 2. Mobile 411x823 pass (including Military Drawer, Overland Siege Modal, and Battle Aftermath Modal)
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: 411, height: 823, deviceScaleFactor: 2, mobile: true
     });
@@ -376,6 +420,47 @@ async function main() {
     if (mobileCheck.scrollWidth > mobileCheck.innerWidth + 1) {
       throw new Error(`Mobile horizontal overflow detected: scrollWidth=${mobileCheck.scrollWidth} > innerWidth=${mobileCheck.innerWidth}`);
     }
+
+    // Check Military Drawer on 411x823 mobile
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.openDrawer('military')`);
+    await new Promise(r => setTimeout(r, 250));
+    const milScrollW = await cdp.eval(`document.documentElement.scrollWidth`);
+    if (milScrollW > 412) {
+      throw new Error(`Mobile Military drawer horizontal overflow: scrollWidth=${milScrollW}`);
+    }
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.closeDrawer()`);
+
+    // Check Overland Siege Modal on 411x823 mobile
+    await cdp.eval(`(() => {
+      window.__BLACK_WARRANT_APP__.sim.executeCommand({ type: 'START_SIEGE', locationId: 'frostgate' });
+      window.__BLACK_WARRANT_APP__.openOverlandSiegeModal('frostgate');
+    })()`);
+    await new Promise(r => setTimeout(r, 250));
+    const siegeMobileW = await cdp.eval(`document.documentElement.scrollWidth`);
+    if (siegeMobileW > 412) {
+      throw new Error(`Mobile Overland Siege modal horizontal overflow: scrollWidth=${siegeMobileW}`);
+    }
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
+
+    // Check Post-Battle Aftermath Modal on 411x823 mobile
+    await cdp.eval(`(() => {
+      const rep = window.__BLACK_WARRANT_APP__.sim.recordBattleAftermath({
+        scenarioId: 'frostgate_pass',
+        locationId: 'frostgate',
+        result: 'VICTORY',
+        summary: 'Black Banner held Frostgate gorge.',
+        friendlyForces: [{ id: 'f1', count: 172, maxCount: 200, routing: false }],
+        enemyForces: [{ id: 'e1', count: 45, maxCount: 180, routing: true }]
+      });
+      window.__BLACK_WARRANT_APP__.openBattleAftermathModal(rep);
+    })()`);
+    await new Promise(r => setTimeout(r, 250));
+    const aftermathMobileW = await cdp.eval(`document.documentElement.scrollWidth`);
+    if (aftermathMobileW > 412) {
+      throw new Error(`Mobile Battle Aftermath modal horizontal overflow: scrollWidth=${aftermathMobileW}`);
+    }
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
+
     const mobileShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-mobile.png'), Buffer.from(mobileShot.data, 'base64'));
 
@@ -395,9 +480,9 @@ async function main() {
       throw new Error(`HTTP >=400 errors: ${badHttp.join(', ')}`);
     }
 
-    console.log(`✓ Playwright Chromium Desktop (1920x1080) passed · nodes=${desktopCheck.nodes} · edges=${desktopCheck.edges} · aiMode=${resolvedAiMode} (${badgeBefore})`);
-    console.log(`✓ Playwright Chromium Mobile (411x823) passed · scrollWidth=${mobileCheck.scrollWidth}/${mobileCheck.innerWidth}`);
-    console.log(`✓ Screenshots saved in ${OUT_DIR}: verify-world.png, verify-desktop.png, verify-battle.png, verify-mobile.png`);
+    console.log(`✓ Playwright Chromium Desktop (1920x1080) passed · nodes=${desktopCheck.nodes} · edges=${desktopCheck.edges} · aiMode=${resolvedAiMode} (${badgeBefore}) · siegeShot=${siegeElapsedMs}ms · aftermathShot=${aftermathElapsedMs}ms`);
+    console.log(`✓ Playwright Chromium Mobile (411x823) passed · scrollWidth=${mobileCheck.scrollWidth}/${mobileCheck.innerWidth} (Military=${milScrollW}, Siege=${siegeMobileW}, Aftermath=${aftermathMobileW})`);
+    console.log(`✓ Screenshots saved in ${OUT_DIR}: verify-world.png, verify-desktop.png, verify-battle.png, verify-siege.png, verify-aftermath.png, verify-mobile.png`);
     console.log('✓ Zero console errors, zero uncaught exceptions, zero HTTP >=400 responses.');
   } finally {
     if (cdp) cdp.close();

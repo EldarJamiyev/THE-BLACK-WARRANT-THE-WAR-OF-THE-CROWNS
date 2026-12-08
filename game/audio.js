@@ -50,6 +50,247 @@ const CHARACTER_VOICE_MAP = {
   cedric_ravenshield: 'cedric-greeting'
 };
 
+export const SOUNDTRACK_LICENSE_NOTICE =
+  'Third-party soundtrack recordings in assets/songs/ (Adrian von Ziegler, Derek & Brandon Fiechter, Tartalo Music, Sharm, and dark-fantasy ballads) are local non-commercial preview assets; replace or obtain commercial licensing before public commercial distribution.';
+
+export const SOUNDTRACK_16 = Object.freeze([
+  {
+    id: 'for_the_king',
+    title: 'For the King',
+    artist: 'Celtic Music',
+    path: './assets/songs/Celtic Music - For the King(MP3_320K).mp3',
+    mood: 'world',
+    theme: 'Main Title · Campaign Dawn Watch · Valedorn High Throne & Succession Conclave',
+    characters: ['aldric_iii', 'marielle_valemont', 'elenora_valemont', 'garrick_vane', 'othric_pell', 'edrin_vale', 'corvin_hale', 'maeron_dusk', 'cedric_ashbourne', 'oswin_ironholt', 'tomas_veyr', 'roderic_vael'],
+    locations: ['valedorn', 'kings_reach', 'lumenhold', 'ironvale', 'redmill_market'],
+    factions: ['valedorn'],
+    events: ['title', 'dawn_watch', 'conclave', 'coronation']
+  },
+  {
+    id: 'the_sealed_kingdom',
+    title: 'The Sealed Kingdom',
+    artist: 'Dark Music',
+    path: './assets/songs/Dark Music - The Sealed Kingdom(MP3_320K).mp3',
+    mood: 'world',
+    theme: "The Garamov Domain · Blackthorne Keep · Night's Crown & 565 km Closed Frontier",
+    characters: ['eldar_garamov', 'garran_holt', 'hadrik_stonehand', 'harlan_wycliffe', 'ysabet_marlowe', 'mistress_elowen', 'lucien_veyne'],
+    locations: ['blackthorne_keep', 'frostgate', 'greybridge', 'high_crag', 'deepvein', 'widows_notch', 'monolith'],
+    factions: ['garamov_domain'],
+    events: ['world_default', 'closed_frontier', 'domain_watch', 'writ_drafter']
+  },
+  {
+    id: 'lady_of_the_dawn',
+    title: 'Lady of the Dawn (Extended)',
+    artist: 'Norse / Viking Music',
+    path: './assets/songs/Norse_Viking_Music_Lady_of_the_Dawn_extended_versionMP3_320K.mp3',
+    mood: 'parley',
+    theme: 'Grand Duchess Aliya Jamiyeva · Rose Garden Parleys · Standing Civil Regency & Sovereign Hearth',
+    characters: ['aliya_jamiyeva', 'evelia_rosethorne', 'lyra_vayne', 'eveline_rosenthal'],
+    locations: ['rose_garden', 'silvercross'],
+    factions: ['house_garamov'],
+    events: ['rose_garden', 'dynasty', 'regency', 'royal_wedding']
+  },
+  {
+    id: 'folkvangr',
+    title: 'Fólkvangr',
+    artist: 'Nordic / Viking Music',
+    path: './assets/songs/Nordic_Viking Music - Fólkvangr(MP3_320K).mp3',
+    mood: 'world',
+    theme: 'The Black Banner (1,000 Sworn Brotherhood) · Cedric Ravenshield · Vanguard Mobilization & War Council',
+    characters: ['cedric_ravenshield', 'kael_draven', 'aldwin_crowe', 'seraphine_ashford'],
+    locations: ['banner_camp', 'eastwatch_fort'],
+    factions: ['black_banner'],
+    events: ['war_council', 'muster', 'military', 'inventory']
+  },
+  {
+    id: 'song_of_the_north',
+    title: 'Song of the North',
+    artist: 'Fantasy Medieval Music',
+    path: './assets/songs/Fantasy Medieval Music - Song of the North(MP3_320K).mp3',
+    mood: 'parley',
+    theme: 'Garam Empire · Rimegard · King Rovan III · Princess Amara Garam & Torvan Keld',
+    characters: ['rovan_iii', 'amara_garam', 'torvan_keld', 'hadran_keld', 'valric_thornwall'],
+    locations: ['rimegard', 'northern_march'],
+    factions: ['garam'],
+    events: ['rovan_dispatch', 'northern_parley']
+  },
+  {
+    id: 'winterwolf',
+    title: 'Winterwolf',
+    artist: 'Medieval Ballad',
+    path: './assets/songs/Medieval Ballad - Winterwolf(MP3_320K).mp3',
+    mood: 'world',
+    theme: "Winter March & Night's Crown Blizzards · Frostgate Outer Hall · Stewardess Maren Coldwell & Boren Kael",
+    characters: ['maren_coldwell', 'boren_kael'],
+    locations: ['frostgate_outer_hall', 'wolfhaven'],
+    factions: ['garam_frontier'],
+    events: ['winter_march', 'sledge_convoy', 'field_attrition']
+  },
+  {
+    id: 'salems_secret',
+    title: "Salem's Secret",
+    artist: 'Dark Magic Music',
+    path: './assets/songs/Dark Magic Music -  Salem_s Secret(MP3_320K).mp3',
+    mood: 'parley',
+    theme: 'Ashen Empire · Aurevannis · Emperor Darius Varkhan · Marshal Severan Korr & Mahir Qadren',
+    characters: ['darius_varkhan', 'mahir_qadren', 'severan_korr', 'nadir_varkhan', 'seraphine_varkhan', 'vaelora_varkhan', 'qadir_al_senn', 'varek_ironlung'],
+    locations: ['aurevannis', 'cinderforge', 'quillspire'],
+    factions: ['ashen'],
+    events: ['ashen_legion', 'aurevannis_embassy']
+  },
+  {
+    id: 'spirit_of_the_wild',
+    title: 'Spirit of the Wild',
+    artist: 'Fantasy Celtic Music',
+    path: './assets/songs/Fantasy Celtic Music - Spirit of the Wild(MP3_320K).mp3',
+    mood: 'parley',
+    theme: 'Eastern Steppe · Ordu-Tengir Sun-Dial Citadel · Khagan Arslan Temur · Khasar Tegin & Tumar Bek',
+    characters: ['arslan_temur', 'khasar_tegin', 'saran_temur', 'tumar_bek', 'aga_baysal'],
+    locations: ['ordu_tengir', 'kara_kuduk'],
+    factions: ['steppe'],
+    events: ['steppe_parley', 'remount_compact']
+  },
+  {
+    id: 'the_last_of_her_kind',
+    title: 'The Last of Her Kind',
+    artist: 'Magic Fantasy Music',
+    path: './assets/songs/Magic_Fantasy_Music_The_Last_of_Her_Kind_Epic_Emotional_MP3_320K.mp3',
+    mood: 'parley',
+    theme: 'Avarran High Empire · Falcrest · Empress Yseld Avarenne · Dame Caelia Varden & Renna Vale',
+    characters: ['yseld_avarenne', 'caelia_varden', 'renna_vale', 'davin_cragborn'],
+    locations: ['falcrest', 'grey_pass_bastion'],
+    factions: ['avarran'],
+    events: ['grey_pass', 'avarran_embassy']
+  },
+  {
+    id: 'golden_brown_court',
+    title: 'Golden Brown (Slowed & Reverb Court Ballad)',
+    artist: 'The Stranglers',
+    path: './assets/songs/Golden Brown - The Stranglers (slowed   reverb)(MP3_320K).mp3',
+    mood: 'world',
+    theme: 'River Empire of Ordel & Goldmere Grain Exchange · Tiravel · Empress Talia Ordel · Elsbeth & Lysa Quill',
+    characters: ['talia_ordel', 'dain_orrow', 'elsbeth_goldmere', 'lysa_quill', 'mina_pell', 'jorin_vass', 'hesper_vane', 'aldric_bell', 'othmar_veyrmark', 'mirelle_ashcombe'],
+    locations: ['tiravel', 'goldmere', 'crown_sluice', 'blackfen'],
+    factions: ['ordel', 'veyrmark'],
+    events: ['trade', 'budget', 'production', 'grain_convoy', 'salt_road_chain']
+  },
+  {
+    id: 'vampire_masquerade_waltz',
+    title: 'The Vampire Masquerade Waltz',
+    artist: 'Dark Vampire Music',
+    path: './assets/songs/Dark_Vampire_Music_The_Vampire_Masquerade_Waltz_MusicMP3_320K.mp3',
+    mood: 'parley',
+    theme: "Skeld Maritime Empire & Velvet Court Intrigue · Kraken's Reach · Sea-Empress Ysra Hald & Voivode Dragomir Vuković",
+    characters: ['ysra_hald', 'haakon_greywake', 'eira_hald', 'torbjorn_saltbeard', 'astrid_kelp_eye', 'dragomir_vukovic', 'sorin_blackwater'],
+    locations: ['krakens_reach', 'saltspire', 'reefwatch_light', 'vukovic_watch'],
+    factions: ['skeld', 'marcher'],
+    events: ['maritime_parley', 'river_marches']
+  },
+  {
+    id: 'wolf_blood',
+    title: 'Wolf Blood',
+    artist: 'Celtic Music',
+    path: './assets/songs/Celtic Music - Wolf Blood(MP3_320K).mp3',
+    mood: 'parley',
+    theme: 'Thornwald Forest Realm · Thornhall · Empress Maelin Thornhart · Garran Veld · Orren Thornhart & Sela Fen',
+    characters: ['maelin_thornhart', 'garran_veld', 'orren_thornhart', 'sela_fen', 'brenna_moss'],
+    locations: ['thornhall', 'hearth_oath'],
+    factions: ['thornwald'],
+    events: ['thornwald_parley', 'guest_right']
+  },
+  {
+    id: 'goetia_dark_magic',
+    title: 'Goëtia (Dark Magic Music)',
+    artist: 'Dark Magic Ensemble',
+    path: './assets/songs/_Goëtia. _ Dark Magic Music(MP3_320K).mp3',
+    mood: 'parley',
+    theme: 'Vhalzareth & Hollow Crown Citadel · The Pale Marshal · Whispering Wastes · Veiled Court & Odran Voss',
+    characters: ['vhalzareth', 'pale_marshal', 'odran_voss', 'cassian_garamov', 'severic_nhal', 'mirena_vaust'],
+    locations: ['hollow_crown', 'whispering_wastes'],
+    factions: ['veiled_court', 'ancient_threat'],
+    events: ['intrigue', 'veiled_court_chain', 'hollow_crown_chain', 'cipher_intercept']
+  },
+  {
+    id: 'realm_of_the_fallen_king',
+    title: 'The Realm of the Fallen King (feat. Sharm)',
+    artist: 'Fantasy Music feat. Sharm',
+    path: './assets/songs/Fantasy_Music_The_Realm_of_The_Fallen_King_Feat_SharmMP3_320K.mp3',
+    mood: 'parley',
+    theme: 'Queen Isolde Valemont · Prince Edric Aldricson · Lady Maerwynn Solmere · Book I Chronicle & Battle Aftermath',
+    characters: ['isolde_valemont', 'edric_aldricson', 'maerwynn_solmere', 'veyra_sorn'],
+    locations: ['elyrath_ruins'],
+    factions: ['lion_claimants'],
+    events: ['book_reader', 'battle_aftermath', 'testament_crisis', 'mourning']
+  },
+  {
+    id: 'prophecy',
+    title: 'Prophecy',
+    artist: 'Celtic Music',
+    path: './assets/songs/Celtic Music - Prophecy(MP3_320K).mp3',
+    mood: 'parley',
+    theme: 'High Court Dilemmas · The Seven Electors · Pontiff-King Aurelian IX · High Justiciar Edwyn Marr & Serella Garamov',
+    characters: ['serella_garamov', 'aurelian_ix', 'edwyn_marr'],
+    locations: ['high_court'],
+    factions: ['electoral_college'],
+    events: ['dilemma', 'diplomacy', 'high_court', 'seven_seals']
+  },
+  {
+    id: 'the_wolf_and_the_moon',
+    title: 'The Wolf and the Moon',
+    artist: 'BrunuhVille',
+    path: './assets/songs/Most_Epic_Music_Ever_The_Wolf_And_The_Moon_BrunuhVilleMP3_320K.mp3',
+    mood: 'battle',
+    theme: 'Active 2D Tactical Battle (1600×1000 War-Table) · Overland Settlement Sieges · Breach Assaults & Sorties',
+    characters: [],
+    locations: ['battlefield'],
+    factions: ['combat'],
+    events: ['battle', 'tactical_battle', 'overland_siege', 'breach_assault', 'sortie']
+  }
+]);
+
+export function resolveContextualMusicTrack(context = {}, recentIds = []) {
+  const trackId = String(context.trackId || '').trim();
+  if (trackId) {
+    const exact = SOUNDTRACK_16.find(t => t.id === trackId);
+    if (exact) return exact;
+  }
+  const eventId = String(context.eventId || context.eventType || context.scene || '').toLowerCase();
+  const charId = String(context.characterId || '').toLowerCase();
+  const locId = String(context.locationId || '').toLowerCase();
+  const factionId = String(context.factionId || context.polityId || '').toLowerCase();
+  const isWinter = Boolean(context.isWinter);
+
+  if (eventId && (eventId.includes('battle_aftermath') || eventId === 'aftermath')) {
+    return SOUNDTRACK_16.find(t => t.id === 'realm_of_the_fallen_king');
+  }
+  if (eventId && (eventId.includes('battle') || eventId.includes('siege'))) {
+    return SOUNDTRACK_16.find(t => t.id === 'the_wolf_and_the_moon');
+  }
+  if (charId) {
+    const byChar = SOUNDTRACK_16.find(t => t.characters.includes(charId));
+    if (byChar) return byChar;
+  }
+  if (eventId) {
+    const byEvent = SOUNDTRACK_16.find(t => t.events.includes(eventId));
+    if (byEvent) return byEvent;
+  }
+  if (locId) {
+    const byLoc = SOUNDTRACK_16.find(t => t.locations.includes(locId));
+    if (byLoc) return byLoc;
+  }
+  if (factionId) {
+    const byFaction = SOUNDTRACK_16.find(t => t.factions.includes(factionId));
+    if (byFaction) return byFaction;
+  }
+  if (isWinter) {
+    return SOUNDTRACK_16.find(t => t.id === 'winterwolf');
+  }
+  // Rotate cleanly through world / domain exploration tracks to avoid single-track fatigue
+  const worldPool = SOUNDTRACK_16.filter(t => ['the_sealed_kingdom', 'for_the_king', 'folkvangr', 'winterwolf', 'golden_brown_court'].includes(t.id));
+  const unplayed = worldPool.filter(t => !recentIds.includes(t.id));
+  return unplayed[0] || worldPool[0] || SOUNDTRACK_16[0];
+}
+
 export class MultiChannelAudioEngine {
   constructor() {
     this.ctx = null;
@@ -66,6 +307,10 @@ export class MultiChannelAudioEngine {
     };
     this.activeAmbienceId = null;
     this.activeAmbienceEl = null;
+    this.activeMusicTrackId = null;
+    this.activeMusicTrack = null;
+    this.activeMusicEl = null;
+    this.recentMusicIds = [];
     this.activeVoiceEl = null;
     this.clipCache = new Map();
     this.musicMood = 'world';
@@ -111,6 +356,10 @@ export class MultiChannelAudioEngine {
     if (this.activeAmbienceEl) {
       this.activeAmbienceEl.volume = Math.max(0, Math.min(1, this.volumes.master * this.volumes.ambience * duckMult));
     }
+    if (this.activeMusicEl) {
+      this.activeMusicEl.muted = this.muted;
+      this.activeMusicEl.volume = Math.max(0, Math.min(1, (this.muted ? 0 : this.volumes.master) * this.volumes.music * duckMult));
+    }
     if (!this.ctx || !this.buses) return;
     const now = this.ctx.currentTime;
     const rampTime = this.isDucked ? 0.14 : 0.35;
@@ -140,6 +389,9 @@ export class MultiChannelAudioEngine {
     this.muted = !this.muted;
     if (this.activeAmbienceEl) {
       this.activeAmbienceEl.muted = this.muted;
+    }
+    if (this.activeMusicEl) {
+      this.activeMusicEl.muted = this.muted;
     }
     this.syncBusGains();
     return this.muted;
@@ -428,17 +680,83 @@ export class MultiChannelAudioEngine {
   }
 
   /**
-   * Adaptive Dark-Medieval WebAudio Soundtrack routed cleanly through `this.buses.music`
-   * so the -8 dB automatic voice ducking and Music slider control it live.
+   * Adaptive Contextual Soundtrack (16 MP3 tracks in assets/songs/) with
+   * anti-repetition history, -8 dB automatic voice ducking, and WebAudio fallback.
    */
+  playContextualMusic(context = {}) {
+    const track = resolveContextualMusicTrack(context, this.recentMusicIds);
+    if (!track) return null;
+    this.setMusicTrack(track.id);
+    return track;
+  }
+
+  setMusicTrack(trackId) {
+    const track = SOUNDTRACK_16.find(t => t.id === trackId) || SOUNDTRACK_16[0];
+    if (!track) return null;
+    this.musicMood = track.mood || 'world';
+    if (this.activeMusicTrackId === track.id && this.activeMusicEl && !this.activeMusicEl.paused) {
+      return track;
+    }
+    this.activeMusicTrackId = track.id;
+    this.activeMusicTrack = track;
+    this.recentMusicIds = [track.id, ...this.recentMusicIds.filter(id => id !== track.id)].slice(0, 5);
+
+    if (this.activeMusicEl) {
+      try {
+        this.activeMusicEl.pause();
+      } catch {}
+      this.activeMusicEl = null;
+    }
+
+    if (this.muted || !this.hasUserActivation() || typeof Audio === 'undefined') {
+      return track;
+    }
+
+    try {
+      const el = new Audio(encodeURI(track.path));
+      el.loop = false;
+      const duckMult = this.isDucked ? dbToGain(-8) : 1.0;
+      el.volume = Math.max(0, Math.min(1, this.volumes.master * this.volumes.music * duckMult));
+      el.addEventListener('ended', () => {
+        // Rotate to the next contextual / unplayed track when a song finishes
+        const nextPool = SOUNDTRACK_16.filter(t => t.mood === this.musicMood && !this.recentMusicIds.includes(t.id));
+        const nextTrack = nextPool[0] || SOUNDTRACK_16.find(t => t.id !== track.id) || track;
+        this.setMusicTrack(nextTrack.id);
+      }, { once: true });
+      this.activeMusicEl = el;
+      const p = el.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          this.activeMusicEl = null;
+          this.ensureMusicScheduler();
+        });
+      }
+    } catch {
+      this.activeMusicEl = null;
+      this.ensureMusicScheduler();
+    }
+    return track;
+  }
+
   setMusicMood(mood = 'world') {
     const next = ['world', 'parley', 'battle'].includes(mood) ? mood : 'world';
-    if (this.musicMood === next && this.musicTimer) return;
     this.musicMood = next;
-    this.ensureMusicScheduler();
+    if (next === 'battle') {
+      this.playContextualMusic({ eventId: 'battle' });
+    } else if (next === 'parley' && (!this.activeMusicTrack || this.activeMusicTrack.mood === 'battle')) {
+      this.playContextualMusic({ eventId: 'diplomacy' });
+    } else if (next === 'world' && (!this.activeMusicTrack || this.activeMusicTrack.mood !== 'world')) {
+      this.playContextualMusic({ eventId: 'world_default' });
+    }
   }
 
   stopMusic() {
+    if (this.activeMusicEl) {
+      try {
+        this.activeMusicEl.pause();
+      } catch {}
+      this.activeMusicEl = null;
+    }
     if (this.musicTimer) {
       clearInterval(this.musicTimer);
       this.musicTimer = null;
@@ -446,9 +764,9 @@ export class MultiChannelAudioEngine {
   }
 
   ensureMusicScheduler() {
-    if (typeof window === 'undefined' || this.musicTimer) return;
+    if (typeof window === 'undefined' || this.musicTimer || this.activeMusicEl) return;
     const playStep = () => {
-      if (this.muted || !this.hasUserActivation() || this.volumes.music <= 0.01) return;
+      if (this.muted || !this.hasUserActivation() || this.volumes.music <= 0.01 || this.activeMusicEl) return;
       const ctx = this.ensureContext();
       if (!ctx || !this.buses?.music) return;
 

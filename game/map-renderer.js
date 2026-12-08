@@ -669,8 +669,19 @@ export class WorldMapRenderer {
     }
 
     // 7. Cubic Bezier Curved Roads, Sea Lanes & Animated Trade Caravans/Barges (Decluttered at L1)
+    const disruptedEdgeKeys = new Set();
+    for (const tr of (this.sim.state.livingRealm?.tradeRoutes || [])) {
+      if (tr.status === 'disrupted' || tr.status === 'blockaded') {
+        for (const [ea, eb] of (tr.edges || [])) {
+          disruptedEdgeKeys.add(`${ea}::${eb}`);
+          disruptedEdgeKeys.add(`${eb}::${ea}`);
+        }
+      }
+    }
+
     for (const edge of ROUTE_EDGES) {
-      if (tier === 1 && this.lens !== 'trade' && edge.tier !== 'imperial' && edge.tier !== 'sea') {
+      const isDisruptedCorridor = disruptedEdgeKeys.has(`${edge.from}::${edge.to}`);
+      if (tier === 1 && this.lens !== 'trade' && !isDisruptedCorridor && edge.tier !== 'imperial' && edge.tier !== 'sea') {
         continue;
       }
       const a = this.sim.graph.getNode(edge.from);
@@ -682,10 +693,10 @@ export class WorldMapRenderer {
       ctx.moveTo(a.x, a.y);
       ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, b.x, b.y);
 
-      if (edge.sealed) {
-        ctx.strokeStyle = 'rgba(214, 92, 92, 0.85)';
-        ctx.setLineDash([16, 14]);
-        ctx.lineWidth = Math.max(3.5, 2.0 / this.scale);
+      if (edge.sealed || isDisruptedCorridor) {
+        ctx.strokeStyle = edge.sealed ? 'rgba(214, 92, 92, 0.85)' : 'rgba(226, 123, 126, 0.78)';
+        ctx.setLineDash([16, 12]);
+        ctx.lineWidth = Math.max(3.6, 2.2 / this.scale);
       } else if (edge.tier === 'sea') {
         ctx.strokeStyle = isParchment ? 'rgba(46, 56, 62, 0.42)' : 'rgba(132, 198, 212, 0.44)';
         ctx.setLineDash([22, 18]);
@@ -777,6 +788,17 @@ export class WorldMapRenderer {
 
       if (tier >= 3 && (s.tier === 'capital' || s.tier === 'city' || s.isDomainInterior || s.isCrossing)) {
         this.drawSettlementDistrictPlate(ctx, s, pol);
+      }
+
+      const livingSt = this.sim.state.livingRealm?.settlementStates?.[s.id] || null;
+      if (livingSt && (livingSt.underSiege || livingSt.unrest >= 45 || livingSt.scarcityLevel >= 40)) {
+        ctx.strokeStyle = livingSt.underSiege ? 'rgba(226, 96, 100, 0.88)' : 'rgba(232, 164, 78, 0.75)';
+        ctx.lineWidth = 2.2 / this.scale;
+        ctx.setLineDash([6 / this.scale, 4 / this.scale]);
+        ctx.beginPath();
+        ctx.ellipse(s.x, s.y + iconH * 0.08, iconW * 0.64, iconW * 0.35, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
       }
 
       if (isSelected || isHovered) {

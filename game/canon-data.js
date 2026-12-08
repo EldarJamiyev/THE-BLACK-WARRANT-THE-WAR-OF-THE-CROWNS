@@ -537,8 +537,51 @@ export const EXTENDED_ART_ASSETS = Object.freeze({
   vaeloraVarkhan: 'assets/art/characters/vaelora-varkhan.jpg',
   veyraSorn: 'assets/art/characters/veyra-sorn.jpg',
   vhalzareth: 'assets/art/characters/vhalzareth.jpg',
-  mirelleAshcombe: 'assets/art/characters/baroness-mirelle-ashcombe.jpg'
+  mirelleAshcombe: 'assets/art/characters/baroness-mirelle-ashcombe.jpg',
+  edrinVale: 'assets/art/characters/Edrin Vale — Master of Heralds · Keeper of Noble Charters.jpg',
+  corvinHale: "assets/art/characters/Master Corvin Hale — The King's Last Physician · Senior Scholar-Practitioner.jpg",
+  maeronDusk: 'assets/art/characters/Captain Maeron Dusk — Commander of the Crown Guard · Royal Palace Defence.jpg',
+  mirenaVaust: "assets/art/characters/Lady Mirena Vaust — The Queen's Master of Whispers · Royal Intelligence Chief.jpg",
+  edwynMarr: 'assets/art/characters/Edwyn Marr — The High Justiciar · Senior Jurist of the High Throne.jpg',
+  marenColdwell: 'assets/art/characters/Stewardess Maren Coldwell — The Outer-Hall Clerk · Frostgate Exterior Threshold.jpg',
+  tumarBek: 'assets/art/characters/Tumar Bek — The Unbowed Clan Lord · Eastern Steppe Grazing League.jpg',
+  minaPell: "assets/art/characters/Mina Pell — The Merchant's Ledger · Heir of Ordel Transport Guilds.jpg",
+  jorinVass: 'assets/art/characters/Jorin Vass — The River Marshal · Commander of Ordel Flotillas.jpg',
+  selaFen: "assets/art/characters/Sela Fen — The Field Surgeon's Oath · Thornwald Triage Surgeon.jpg",
+  rennaVale: 'assets/art/characters/Renna Vale — The Engineer Who Opened the Pass · Imperial Roadwright.jpg',
+  lysaQuill: 'assets/art/characters/MAGISTER LYSA QUILL ; Voice of the Chartered Cities · Elector of Valedorn.jpg',
+  valricThornwall: 'assets/art/characters/MARQUESS VALRIC THORNWALL ; Warden of the North.jpg',
+  dragomirVukovic: 'assets/art/characters/VOIVODE DRAGOMIR VUKOVIĆ ; The Warden of the River Marches.jpg',
+  nightfallArmor: 'assets/art/characters/NIGHTFALL AND THE BLACK WARRANT ARMOR ; The Weapons and Armour of the Black Warrant.jpg',
+  evelineRosenthal: 'assets/art/characters/Lady Eveline Rosenthal — The Silver Envoy.jpg',
+  lyraVayne: 'assets/art/characters/Lady Lyra Vayne of High Crag — The Lady of the Mountain Crest.jpg',
+  eveliaRosethorne: 'assets/art/characters/Lady Evelia Rosethorne — The Rose of Blackthorne.jpg',
+  severicNhal: "assets/art/characters/Master Severic Nhal — The Veiled Court's Hand · Discreet Intermediary.jpg",
+  othricPell: 'assets/art/characters/Lord Chamberlain Othric Pell — Master of the Valedorn Household.jpg'
 });
+
+export const NEW_20_CHARACTER_ARTWORKS = Object.freeze([
+  EXTENDED_ART_ASSETS.edrinVale,
+  EXTENDED_ART_ASSETS.corvinHale,
+  EXTENDED_ART_ASSETS.maeronDusk,
+  EXTENDED_ART_ASSETS.mirenaVaust,
+  EXTENDED_ART_ASSETS.edwynMarr,
+  EXTENDED_ART_ASSETS.marenColdwell,
+  EXTENDED_ART_ASSETS.tumarBek,
+  EXTENDED_ART_ASSETS.minaPell,
+  EXTENDED_ART_ASSETS.jorinVass,
+  EXTENDED_ART_ASSETS.selaFen,
+  EXTENDED_ART_ASSETS.rennaVale,
+  EXTENDED_ART_ASSETS.lysaQuill,
+  EXTENDED_ART_ASSETS.valricThornwall,
+  EXTENDED_ART_ASSETS.dragomirVukovic,
+  EXTENDED_ART_ASSETS.nightfallArmor,
+  EXTENDED_ART_ASSETS.evelineRosenthal,
+  EXTENDED_ART_ASSETS.lyraVayne,
+  EXTENDED_ART_ASSETS.eveliaRosethorne,
+  EXTENDED_ART_ASSETS.severicNhal,
+  EXTENDED_ART_ASSETS.othricPell
+]);
 
 /**
  * Bidirectional Canonical ID Alias Bridge:
@@ -1771,7 +1814,7 @@ export const CANON_CHARACTERS = [
     polityId: 'valedorn',
     locationId: 'valedorn_city',
     role: 'ward',
-    art: null,
+    art: EXTENDED_ART_ASSETS.eveliaRosethorne,
     personality: { honour: 80, ambition: 35, cynicism: 20, paranoia: 25, mercy: 78, greed: 8, compactLoyalty: 74 },
     publicStance: 'Studies heraldry and the chronicles of the Black Banner from the galleries of Valedorn.',
     hiddenThought: 'I want to learn how laws protect ordinary villages when great crowns quarrel.',
@@ -2045,7 +2088,7 @@ export const CANON_CHARACTERS = [
     polityId: 'garam',
     locationId: 'the_monolith',
     role: 'elector',
-    art: null,
+    art: EXTENDED_ART_ASSETS.valricThornwall,
     bannerArt: ART_ASSETS.locations.theMonolith,
     personality: { honour: 82, ambition: 46, cynicism: 58, paranoia: 54, mercy: 56, greed: 14, compactLoyalty: 84 },
     publicStance: 'Controls northern patrol roads and refugee corridors from Thornwall Keep; co-founder of the Marcher League.',
@@ -2060,7 +2103,7 @@ export const CANON_CHARACTERS = [
     polityId: 'valedorn',
     locationId: 'valedorn_city',
     role: 'elector',
-    art: null,
+    art: EXTENDED_ART_ASSETS.lysaQuill,
     bannerArt: ART_ASSETS.locations.valedorn,
     personality: { honour: 74, ambition: 54, cynicism: 66, paranoia: 50, mercy: 60, greed: 28, compactLoyalty: 80 },
     publicStance: 'Wields the Chartered Cities Elector vote on negotiated municipal mandates, guild tolls, and safe caravan roads.',
@@ -2075,7 +2118,7 @@ export const CANON_CHARACTERS = [
     polityId: 'valedorn',
     locationId: 'valedorn_city',
     role: 'jurist',
-    art: null,
+    art: EXTENDED_ART_ASSETS.edwynMarr,
     bannerArt: ART_ASSETS.factions.oathOfCrowns,
     personality: { honour: 88, ambition: 28, cynicism: 62, paranoia: 48, mercy: 54, greed: 8, compactLoyalty: 94 },
     publicStance: 'Examines royal testaments, treason indictments, and succession claims strictly by written seal and statute.',
@@ -2090,7 +2133,7 @@ export const CANON_CHARACTERS = [
     polityId: 'valedorn',
     locationId: 'valedorn_city',
     role: 'physician',
-    art: null,
+    art: EXTENDED_ART_ASSETS.corvinHale,
     bannerArt: ART_ASSETS.locations.valedorn,
     personality: { honour: 84, ambition: 22, cynicism: 58, paranoia: 64, mercy: 74, greed: 10, compactLoyalty: 78 },
     publicStance: 'Attended King Aldric III\'s final watch; records fever symptoms, visitor logs, and apothecary limits faithfully.',
@@ -2105,7 +2148,7 @@ export const CANON_CHARACTERS = [
     polityId: 'valedorn',
     locationId: 'valedorn_city',
     role: 'intelligence',
-    art: null,
+    art: EXTENDED_ART_ASSETS.mirenaVaust,
     bannerArt: ART_ASSETS.locations.valedorn,
     personality: { honour: 56, ambition: 64, cynicism: 86, paranoia: 78, mercy: 42, greed: 24, compactLoyalty: 70 },
     publicStance: 'Directs Queen Isolde\'s palace informants, cipher couriers, and counter-espionage networks independently.',
@@ -2120,7 +2163,7 @@ export const CANON_CHARACTERS = [
     polityId: 'valedorn',
     locationId: 'valedorn_city',
     role: 'officer',
-    art: null,
+    art: EXTENDED_ART_ASSETS.maeronDusk,
     bannerArt: ART_ASSETS.locations.valedorn,
     personality: { honour: 82, ambition: 34, cynicism: 54, paranoia: 62, mercy: 50, greed: 12, compactLoyalty: 84 },
     publicStance: 'Commands Valedorn\'s palace gate rotations, royal escorts, and immediate ward security.',
@@ -2135,7 +2178,7 @@ export const CANON_CHARACTERS = [
     polityId: 'valedorn',
     locationId: 'valedorn_city',
     role: 'official',
-    art: null,
+    art: EXTENDED_ART_ASSETS.othricPell,
     bannerArt: ART_ASSETS.factions.greatGathering,
     personality: { honour: 68, ambition: 46, cynicism: 72, paranoia: 56, mercy: 48, greed: 30, compactLoyalty: 76 },
     publicStance: 'Controls palace precedence, audience schedules, sealing wax inventories, and diplomatic housing at Valedorn.',
@@ -2150,7 +2193,7 @@ export const CANON_CHARACTERS = [
     polityId: 'valedorn',
     locationId: 'valedorn_city',
     role: 'official',
-    art: null,
+    art: EXTENDED_ART_ASSETS.edrinVale,
     bannerArt: ART_ASSETS.factions.oathOfCrowns,
     personality: { honour: 84, ambition: 30, cynicism: 50, paranoia: 44, mercy: 56, greed: 12, compactLoyalty: 88 },
     publicStance: 'Maintains official lineage rolls, coats of arms, dynastic marriage instruments, and precedence tables.',
@@ -2165,7 +2208,7 @@ export const CANON_CHARACTERS = [
     polityId: 'valedorn',
     locationId: 'valedorn_city',
     role: 'operative',
-    art: null,
+    art: EXTENDED_ART_ASSETS.severicNhal,
     bannerArt: ART_ASSETS.locations.hollowCrown,
     personality: { honour: 28, ambition: 72, cynicism: 92, paranoia: 86, mercy: 22, greed: 38, compactLoyalty: 24 },
     publicStance: 'Moves unseen between commercial syndics, desperate debtors, and compartmentalized whisper cells.',
@@ -2180,7 +2223,7 @@ export const CANON_CHARACTERS = [
     polityId: 'marcher',
     locationId: 'vukovic_watch',
     role: 'regional_leader',
-    art: null,
+    art: EXTENDED_ART_ASSETS.dragomirVukovic,
     bannerArt: ART_ASSETS.factions.otherClaimants,
     personality: { honour: 78, ambition: 48, cynicism: 64, paranoia: 58, mercy: 60, greed: 20, compactLoyalty: 82 },
     publicStance: 'Guards contested river crossings and Marcher League frontier towns after leading the 18-day flood rescue.',
@@ -2195,7 +2238,7 @@ export const CANON_CHARACTERS = [
     polityId: 'steppe',
     locationId: 'ordu_tengir',
     role: 'clan_lord',
-    art: null,
+    art: EXTENDED_ART_ASSETS.tumarBek,
     bannerArt: ART_ASSETS.locations.sunDialCitadel,
     personality: { honour: 80, ambition: 56, cynicism: 60, paranoia: 62, mercy: 52, greed: 18, compactLoyalty: 66 },
     publicStance: 'Defends smaller Steppe clans\' winter cisterns and grazing rights against settled border encroachment.',
@@ -2210,7 +2253,7 @@ export const CANON_CHARACTERS = [
     polityId: 'avarran',
     locationId: 'falcrest',
     role: 'engineer',
-    art: null,
+    art: EXTENDED_ART_ASSETS.rennaVale,
     bannerArt: ART_ASSETS.factions.sevenChallengers,
     personality: { honour: 82, ambition: 52, cynicism: 48, paranoia: 40, mercy: 68, greed: 14, compactLoyalty: 76 },
     publicStance: 'Designs avalanche galleries, retaining arches, and safer switchbacks across the Avarran high passes.',
@@ -2225,7 +2268,7 @@ export const CANON_CHARACTERS = [
     polityId: 'ordel',
     locationId: 'tiravel',
     role: 'marshal',
-    art: null,
+    art: EXTENDED_ART_ASSETS.jorinVass,
     bannerArt: ART_ASSETS.locations.brokenArchTiravel,
     personality: { honour: 80, ambition: 42, cynicism: 58, paranoia: 48, mercy: 60, greed: 14, compactLoyalty: 82 },
     publicStance: 'Calculates Ordel river currents, barge drafts, pontoon bridge loads, and flood-gate timings for Talia Ordel.',
@@ -2240,7 +2283,7 @@ export const CANON_CHARACTERS = [
     polityId: 'ordel',
     locationId: 'tiravel',
     role: 'merchant',
-    art: null,
+    art: EXTENDED_ART_ASSETS.minaPell,
     bannerArt: ART_ASSETS.locations.brokenArchTiravel,
     personality: { honour: 68, ambition: 62, cynicism: 68, paranoia: 50, mercy: 62, greed: 54, compactLoyalty: 72 },
     publicStance: 'Manages Ordel barge charters, river toll insurance, grain freight rates, and winter harbour credit.',
@@ -2255,7 +2298,7 @@ export const CANON_CHARACTERS = [
     polityId: 'thornwald',
     locationId: 'thornhall',
     role: 'physician',
-    art: null,
+    art: EXTENDED_ART_ASSETS.selaFen,
     bannerArt: ART_ASSETS.factions.sevenChallengers,
     personality: { honour: 90, ambition: 24, cynicism: 44, paranoia: 40, mercy: 94, greed: 6, compactLoyalty: 76 },
     publicStance: 'Treats wounded soldiers regardless of crown banner under sacred field triage and clean-linen discipline.',
@@ -2389,11 +2432,13 @@ export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img')
   const tier = getPortraitTier(character);
   if (tier === 1) {
     const isSmallThumb = cssClass.includes('thumb') || cssClass.includes('chip');
-    const thumbSrc = isSmallThumb
+    const baseFile = character.art.replace('assets/art/characters/', '');
+    const hasWebpThumb = /^[a-z0-9-]+\.jpg$/.test(baseFile);
+    const thumbSrc = (isSmallThumb && hasWebpThumb)
       ? `./${character.art.replace('assets/art/characters/', 'assets/art/thumbs/').replace(/\.jpg$/i, '.webp')}`
       : `./${character.art}`;
     const decoding = isSmallThumb ? 'sync' : 'async';
-    const onErr = isSmallThumb ? ` onerror="this.onerror=null;this.src='./${character.art}'"` : '';
+    const onErr = (isSmallThumb && hasWebpThumb) ? ` onerror="this.onerror=null;this.src='./${character.art}'"` : '';
     return `<img class="${cssClass}" data-portrait-tier="1" data-full-art="./${character.art}" src="${thumbSrc}" alt="${safeName}" referrerPolicy="no-referrer" decoding="${decoding}"${onErr}>`;
   }
   if (tier === 2) {

@@ -73,9 +73,17 @@ export class RoleplayEngine {
 
     const interjection = this.getCompanionInterjection(charId, character);
     const extendedCards = storyCardBridge.getCardsForEntity(character.name, 4);
+    const directedRelation = this.brain.getDirectedState(charId, 'eldar_garamov');
+    const agentProfile = this.sim.state.livingRealm?.npcAgents?.[charId] || null;
+    const epistemicView = this.brain.getEpistemicBoundary(charId);
+    const salientMemories = this.brain.getTopSalientMemories(charId, 5);
     return {
       character,
       record,
+      directedRelation,
+      agentProfile,
+      epistemicView,
+      salientMemories,
       scene: intro.scene,
       speech: intro.speech,
       interjection,

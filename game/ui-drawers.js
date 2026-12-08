@@ -126,6 +126,31 @@ export const EXTENDED_JPG_CODEX = [
 
 export const ALL_77_CANON_JPG_CODEX = [...ALL_18_CANON_JPG_CODEX, ...EXTENDED_JPG_CODEX];
 
+export const NEW_20_CHARACTER_ART_CODEX = [
+  { id: 'edrinVale', path: EXTENDED_ART_ASSETS.edrinVale, title: 'Edrin Vale — Master of Heralds · Keeper of Noble Charters', category: 'Characters', caption: 'Master of Heralds at Valedorn overseeing genealogy rolls and the Great Conclave ballot registry.' },
+  { id: 'corvinHale', path: EXTENDED_ART_ASSETS.corvinHale, title: "Master Corvin Hale — The King's Last Physician", category: 'Characters', caption: 'Senior Scholar-Practitioner who attended King Aldric III during his final night at Dawn Watch.' },
+  { id: 'maeronDusk', path: EXTENDED_ART_ASSETS.maeronDusk, title: 'Captain Maeron Dusk — Commander of the Crown Guard', category: 'Characters', caption: 'Commander of Royal Palace Defence guarding the inner gates of Valedorn.' },
+  { id: 'mirenaVaust', path: EXTENDED_ART_ASSETS.mirenaVaust, title: "Lady Mirena Vaust — The Queen's Master of Whispers", category: 'Characters', caption: 'Royal Intelligence Chief operating Queen Isolde Valemont’s cipher chambers.' },
+  { id: 'edwynMarr', path: EXTENDED_ART_ASSETS.edwynMarr, title: 'Edwyn Marr — The High Justiciar', category: 'Characters', caption: 'Senior Jurist of the High Throne and custodian of constitutional succession law.' },
+  { id: 'marenColdwell', path: EXTENDED_ART_ASSETS.marenColdwell, title: 'Stewardess Maren Coldwell — The Outer-Hall Clerk', category: 'Characters', caption: 'Frostgate Exterior Threshold magistrate enforcing the Closed-Frontier seal inspection.' },
+  { id: 'tumarBek', path: EXTENDED_ART_ASSETS.tumarBek, title: 'Tumar Bek — The Unbowed Clan Lord', category: 'Characters', caption: 'Warlord of the Eastern Steppe Grazing League challenging water and pasture charters.' },
+  { id: 'minaPell', path: EXTENDED_ART_ASSETS.minaPell, title: "Mina Pell — The Merchant's Ledger", category: 'Characters', caption: 'Heir of the Ordel Transport Guilds coordinating river grain and barge freight.' },
+  { id: 'jorinVass', path: EXTENDED_ART_ASSETS.jorinVass, title: 'Jorin Vass — The River Marshal', category: 'Characters', caption: 'Commander of the Ordel Flotillas guarding the Tiravel river locks and grain corridors.' },
+  { id: 'selaFen', path: EXTENDED_ART_ASSETS.selaFen, title: "Sela Fen — The Field Surgeon's Oath", category: 'Characters', caption: 'Thornwald Triage Surgeon renowned for winter campaign medicine under the forest canopy.' },
+  { id: 'rennaVale', path: EXTENDED_ART_ASSETS.rennaVale, title: 'Renna Vale — The Engineer Who Opened the Pass', category: 'Characters', caption: 'Imperial Roadwright who engineered the high Avarran switchbacks and mountain bridges.' },
+  { id: 'lysaQuill', path: EXTENDED_ART_ASSETS.lysaQuill, title: 'Magister Lysa Quill — Voice of the Chartered Cities', category: 'Characters', caption: 'Elector of the Chartered Cities representing free municipal leagues and guild benches.' },
+  { id: 'valricThornwall', path: EXTENDED_ART_ASSETS.valricThornwall, title: 'Marquess Valric Thornwall — Warden of the North', category: 'Characters', caption: 'Elector of the Northern March holding the fortified borderlands south of the Domain.' },
+  { id: 'dragomirVukovic', path: EXTENDED_ART_ASSETS.dragomirVukovic, title: 'Voivode Dragomir Vuković — The Warden of the River Marches', category: 'Characters', caption: 'Autonomous Lord of the River Marches commanding fortified river crossings and toll bridges.' },
+  { id: 'nightfallArmor', path: EXTENDED_ART_ASSETS.nightfallArmor, title: 'Nightfall & The Black Warrant Armor', category: 'Artifacts', caption: 'Ancestral greatsword Nightfall and the blackened plate harness of the Grand Duke of House Garamov.' },
+  { id: 'evelineRosenthal', path: EXTENDED_ART_ASSETS.evelineRosenthal, title: 'Lady Eveline Rosenthal — The Silver Envoy', category: 'Characters', caption: 'Noble envoy of Silvercross and Veyrmark trade arbitrator.' },
+  { id: 'lyraVayne', path: EXTENDED_ART_ASSETS.lyraVayne, title: 'Lady Lyra Vayne of High Crag — The Lady of the Mountain Crest', category: 'Characters', caption: 'High Crag noble heiress and custodian of the upper granite quarries.' },
+  { id: 'eveliaRosethorne', path: EXTENDED_ART_ASSETS.eveliaRosethorne, title: 'Lady Evelia Rosethorne — The Rose of Blackthorne', category: 'Characters', caption: 'Young noble ward under House Garamov’s non-romantic chivalric protection.' },
+  { id: 'severicNhal', path: EXTENDED_ART_ASSETS.severicNhal, title: "Master Severic Nhal — The Veiled Court's Hand", category: 'Characters', caption: 'Discreet intermediary operating in the shadows of the Valedorn succession crisis.' },
+  { id: 'othricPell', path: EXTENDED_ART_ASSETS.othricPell, title: 'Lord Chamberlain Othric Pell — Master of the Valedorn Household', category: 'Characters', caption: 'Lord Chamberlain controlling audience schedules, keys, and household protocol at Valedorn.' }
+];
+
+export const ALL_97_CANON_JPG_CODEX = [...ALL_77_CANON_JPG_CODEX, ...NEW_20_CHARACTER_ART_CODEX];
+
 /**
  * Render content for any of the 12 Paradox Statecraft Drawers + Bannerlord RPG Drawers.
  */
@@ -299,7 +324,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           ${COURTSHIP_CANDIDATES.map(cand => {
             const existingContract = (dyn.activeContracts || []).find(ct => ct.candidateId === cand.id);
             const isKinOrMinorLocked = !cand.romanceEligible || cand.kinLocked || cand.minorLocked || cand.age < 18;
-            const charObj = CANON_CHARACTERS.find(c => c.id === cand.id) || { id: cand.id, name: cand.name, polityId: cand.polityId, role: 'noble' };
+            const charObj = CANON_CHARACTERS.find(c => c.id === cand.id) || { id: cand.id, name: cand.name, polityId: cand.polityId, role: 'noble', art: cand.art || null };
             return `
               <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
                 <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px">
@@ -376,11 +401,14 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     const laborPenaltyPct = Number(eco.activeLaborPenaltyPct || 0);
     const weeklyLaborLossSM = Number(eco.weeklyLaborLossSM || 0);
     const reservistsCalled = Number(log.domainForces.reservistsCalled || 0);
+    const domainPol = s.livingRealm?.polityPolitics?.garamov_domain || null;
+    const tradeFlowPct = Math.round((eco.tradeFlowMultiplier ?? 1) * 100);
     return `
       <div class="drawer-section">
         <h3>Garamov Silver Mark (SM) Treasury</h3>
         <div class="kv-row"><span>Cash Reserve</span><strong style="color:var(--gold-bright)">${Math.round(eco.treasurySM).toLocaleString()} SM</strong></div>
         <div class="kv-row"><span>Representative Annual Receipts</span><strong>${eco.annualReceiptsSM.toLocaleString()} SM (${(eco.weeklyReceiptsSM || Math.round(eco.annualReceiptsSM / 52)).toLocaleString()} SM/wk)</strong></div>
+        <div class="kv-row"><span>Trade Corridor Revenue Integrity</span><strong style="color:${tradeFlowPct < 80 ? '#e27b7e' : 'var(--emerald)'}">${tradeFlowPct}%${domainPol ? ` · Solvency ${domainPol.treasurySolvency}%` : ''}</strong></div>
         <div class="kv-row"><span>Reservist Workforce Penalty</span><strong style="color:${laborPenaltyPct > 0 ? '#e27b7e' : 'var(--emerald)'}">${laborPenaltyPct > 0 ? `-${laborPenaltyPct.toFixed(1)}% Mine/Quarry/Mill Output (-${weeklyLaborLossSM.toLocaleString()} SM/wk · ${reservistsCalled.toLocaleString()} mobilized)` : '0.0% (Full Mine, Quarry & Mill Workforce)'}</strong></div>
         <div class="kv-row"><span>Representative Annual Spending</span><strong>${eco.annualSpendingSM.toLocaleString()} SM</strong></div>
         <div class="kv-row"><span>Annual Balance</span><strong style="color:${annualNet >= 0 ? 'var(--emerald)' : '#e27b7e'}">${annualNet >= 0 ? '+' : ''}${annualNet.toLocaleString()} SM/yr</strong></div>
@@ -432,6 +460,11 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
   }
 
   if (drawerId === 'trade') {
+    const routes = s.livingRealm?.tradeRoutes || [];
+    const strainedSettlements = Object.values(s.livingRealm?.settlementStates || {})
+      .filter(st => st.scarcityLevel >= 25 || st.unrest >= 30)
+      .sort((a, b) => (b.scarcityLevel + b.unrest) - (a.scarcityLevel + a.unrest))
+      .slice(0, 5);
     return `
       <div class="drawer-hero-banner">
         <img src="./${ART_ASSETS.locations.goldmere}" alt="Goldmere — The Granary of Power" referrerPolicy="no-referrer">
@@ -453,6 +486,31 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           <button type="button" class="cmd-btn" data-action="import-grain" data-tonnes="700">Emergency 700 t Convoy</button>
         </div>
       </div>
+      ${routes.length ? `
+        <div class="drawer-section">
+          <h3>Continental Trade Corridors (ProvinceGraph Flow)</h3>
+          ${routes.map(r => `
+            <div style="padding:7px 8px;background:#10141c;border:1px solid ${r.status === 'blockaded' || r.status === 'disrupted' ? '#a14348' : 'var(--border-hairline)'};border-radius:4px;margin-bottom:6px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <strong style="font-size:12px;color:var(--gold-bright)">${esc(r.name)}</strong>
+                <span class="tabular" style="font-size:11px;color:${r.status === 'open' ? 'var(--emerald)' : r.status === 'strained' ? 'var(--gold)' : '#e27b7e'}">${esc(r.status.toUpperCase())} · ${Math.round(r.currentFlowRatio * 100)}%</span>
+              </div>
+              <small style="display:block;color:var(--ink-muted);margin-top:2px">${r.disruptionReason ? esc(r.disruptionReason) : 'Clear caravan relays'}${r.pricePressurePct > 0 ? ` · +${r.pricePressurePct}% price pressure` : ''}</small>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+      ${strainedSettlements.length ? `
+        <div class="drawer-section">
+          <h3>Regional Scarcity &amp; Unrest Hotspots</h3>
+          ${strainedSettlements.map(st => `
+            <div class="kv-row">
+              <span>${esc(st.name)}${st.underSiege ? ' (BESIEGED)' : ''}</span>
+              <strong style="color:${st.unrest >= 45 || st.scarcityLevel >= 40 ? '#e27b7e' : 'var(--gold)'}">Scarcity ${st.scarcityLevel}% · Unrest ${st.unrest}%</strong>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
     `;
   }
 
@@ -501,6 +559,10 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       'vhalzareth', 'pale_marshal'
     ].map(id => CANON_CHARACTERS.find(c => c.id === id)).filter(Boolean);
 
+    const domainPol = s.livingRealm?.polityPolitics?.garamov_domain || null;
+    const valedornPol = s.livingRealm?.polityPolitics?.valedorn || null;
+    const activePacts = (s.livingRealm?.diplomaticPacts || []).filter(p => p.status === 'active').slice(0, 6);
+
     return `
       <div class="drawer-hero-banner">
         <img src="./${EXTENDED_ART_ASSETS.greatGathering}" alt="The Great Gathering of Crowns" referrerPolicy="no-referrer">
@@ -509,6 +571,27 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           <small>Four of Seven Elector Votes Confer Constitutional Recognition</small>
         </div>
       </div>
+      ${domainPol ? `
+        <div class="drawer-section">
+          <h3>Sovereign Legitimacy, Conspiracy &amp; Active Diplomatic Pacts</h3>
+          <div class="kv-row"><span>Domain Legitimacy / Vassal Loyalty</span><strong style="color:${domainPol.legitimacy >= 70 ? 'var(--emerald)' : '#e27b7e'}">${domainPol.legitimacy}% · ${domainPol.vassalLoyaltyAvg}%</strong></div>
+          <div class="kv-row"><span>Domain Conspiracy Pressure / Risk</span><strong style="color:${domainPol.successionRisk === 'critical' ? '#e27b7e' : domainPol.successionRisk === 'elevated' ? 'var(--gold)' : 'var(--emerald)'}">${domainPol.conspiracyPressure}% (${esc(domainPol.successionRisk.toUpperCase())})</strong></div>
+          ${valedornPol ? `<div class="kv-row"><span>Valedorn Interregnum Stability</span><strong style="color:${valedornPol.successionRisk === 'low' ? 'var(--ink)' : '#e27b7e'}">Legitimacy ${valedornPol.legitimacy}% · Conspiracy ${valedornPol.conspiracyPressure}% (${esc(valedornPol.successionRisk.toUpperCase())})</strong></div>` : ''}
+          ${activePacts.length ? `
+            <div style="margin-top:8px;display:flex;flex-direction:column;gap:5px">
+              ${activePacts.map(p => `
+                <div style="padding:6px 8px;background:#10141c;border:1px solid ${p.type === 'war' || p.type === 'trade_embargo' || p.type === 'secret_conspiracy' ? '#a14348' : 'var(--border-hairline)'};border-radius:4px">
+                  <div style="display:flex;justify-content:space-between;font-size:11px">
+                    <strong style="color:var(--gold-bright)">${esc(p.type.replace(/_/g, ' ').toUpperCase())}</strong>
+                    <span style="color:var(--ink-muted)">${esc(p.parties.join(' ↔ '))}</span>
+                  </div>
+                  <small style="display:block;color:var(--ink-muted);margin-top:2px">${esc(p.terms)}</small>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      ` : ''}
       <div class="drawer-section">
         <h3>The Seven Electors of the High Throne (${votes} / 4 Needed)</h3>
         <img src="./${ART_ASSETS.factions.sevenElectors}" alt="The Seven Electors of the High Throne" referrerPolicy="no-referrer" style="width:100%;height:115px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-bottom:8px">
@@ -611,6 +694,9 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     const weeklyLaborLossSM = Number(eco.weeklyLaborLossSM || 0);
     const maxSafeDays = s.weather?.isWinter ? 18 : 30;
     const fieldDays = Math.max(log.playerParty.continuousFieldDays || 0, log.playerParty.daysWithoutSupply || 0);
+    const cedricLev = s.livingRealm?.polityPolitics?.garamov_domain?.commanderLeverage?.cedric_ravenshield ?? 46;
+    const btManpower = s.livingRealm?.settlementStates?.blackthorne_keep?.manpowerPool ?? 1900;
+    const supplyIntact = log.playerParty.supplyLineIntact !== false;
     return `
       <div class="drawer-hero-banner">
         <img src="./${ART_ASSETS.factions.blackBanner}" alt="The Black Banner" referrerPolicy="no-referrer">
@@ -620,9 +706,11 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         </div>
       </div>
       <div class="drawer-section">
-        <h3>Black Banner Mobilization & Logistics</h3>
+        <h3>Black Banner Mobilization, Supply Line &amp; Command Leverage</h3>
         <div class="kv-row"><span>Active Mobilized Strength</span><strong style="color:var(--gold-bright)">${bb.mobilizedStrength} / ${bb.totalSworn} (200 central cadre · ${bb.fieldBillets} field)</strong></div>
         <div class="kv-row"><span>Readiness Status</span><strong>${bb.musterHoursRemaining > 0 ? `${bb.musterStage} (${bb.musterHoursRemaining}h left → ${bb.targetMuster})` : bb.musterStage}</strong></div>
+        <div class="kv-row"><span>Supply Line Reachability</span><strong style="color:${supplyIntact ? 'var(--emerald)' : '#e27b7e'}">${supplyIntact ? 'INTACT (Connected to Domain Depot)' : 'SEVERED (Attrition & Morale Risk)'}</strong></div>
+        <div class="kv-row"><span>Second-in-Command Leverage (Cedric)</span><strong style="color:${cedricLev >= 64 ? 'var(--gold-bright)' : 'var(--ink)'}">${cedricLev}% Political Leverage · Reserve Pool ${btManpower.toLocaleString()}</strong></div>
         <div class="kv-row"><span>Campaign Mounts / Carts</span><strong>${bb.mounts} horses · ${bb.baggageCarts} carts</strong></div>
         <div class="kv-row"><span>Field Rations / Fodder</span><strong>${bb.carriedGrainT.toFixed(1)} t · ${bb.carriedFodderT.toFixed(1)} t</strong></div>
         <div class="kv-row"><span>Morale / Infirmary Wounded</span><strong>${bb.morale}% · ${bb.wounded} wounded</strong></div>
@@ -740,6 +828,13 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
   if (drawerId === 'inventory') {
     const activeId = log.equipment.activeOutfit;
     return `
+      <div class="drawer-hero-banner">
+        <img src="./${EXTENDED_ART_ASSETS.nightfallArmor}" alt="Nightfall and the Black Warrant Armor" referrerPolicy="no-referrer">
+        <div class="drawer-hero-caption">
+          <strong>Nightfall &amp; The Black Warrant Armory</strong>
+          <small>The Weapons and Armour of Grand Duke Eldar Garamov</small>
+        </div>
+      </div>
       <div class="drawer-section">
         <h3>3-Outfit Sovereign Paper-Doll Loadout</h3>
         <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Switch outfits for combat, royal courts (+15% Elector standing), or Night's Crown winter marches (-50% cold attrition).</p>
@@ -827,9 +922,9 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         `).join('')}
       </div>
       <div class="drawer-section">
-        <h3>Complete ${ALL_77_CANON_JPG_CODEX.length}-Artwork Illustrated Canon Codex</h3>
+        <h3>Complete ${ALL_97_CANON_JPG_CODEX.length}-Artwork Illustrated Canon Codex</h3>
         <div class="codex-art-grid">
-          ${ALL_77_CANON_JPG_CODEX.map(art => `
+          ${ALL_97_CANON_JPG_CODEX.map(art => `
             <figure class="codex-art-card">
               <img src="./${art.path}" alt="${esc(art.title)}" referrerPolicy="no-referrer" loading="lazy">
               <figcaption>
@@ -931,15 +1026,16 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       `).join('')}
     </div>
     <div class="drawer-section">
-      <h3>Campaign Chronicle Ledger</h3>
+      <h3>Causal Campaign Chronicle Ledger</h3>
       <div style="display:flex;flex-direction:column;gap:5px">
         ${s.chronicleLog.slice(0, 18).map(entry => `
-          <div style="font-size:12px;padding:6px 8px;background:#10141c;border:1px solid rgba(255,255,255,0.06);border-radius:4px">
+          <div style="font-size:12px;padding:6px 8px;background:#10141c;border:1px solid ${entry.causeEventId ? 'rgba(212,179,110,0.30)' : 'rgba(255,255,255,0.06)'};border-radius:4px">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
               <span class="tabular" style="color:var(--gold)">Day ${entry.day} · ${esc(entry.category)}</span>
               <button type="button" class="rp-mini-btn" data-action="read-text" data-label="Day ${entry.day} Chronicle" data-read-text="${esc(`Day ${entry.day}, ${entry.category}. ${entry.text}`)}">🔊 Read</button>
             </div>
             <div style="color:var(--ink);margin-top:2px">${esc(entry.text)}</div>
+            ${Array.isArray(entry.rootCauses) && entry.rootCauses.length ? `<div style="font-size:10.5px;color:#d6a96b;margin-top:3px">↳ Causal Chain: ${esc(entry.rootCauses.join(' → '))}</div>` : ''}
           </div>
         `).join('')}
       </div>

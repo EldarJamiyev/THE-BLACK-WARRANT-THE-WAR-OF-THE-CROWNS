@@ -12,6 +12,12 @@
  */
 
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from './npc-dossiers.js';
+import {
+  recordDirectedRelationshipDelta,
+  writeNpcEpisodicMemory,
+  getDirectedRelationship,
+  getNpcEpistemicView
+} from './living-realm.js';
 
 export class CognitiveNPCBrain {
   constructor(simState) {
@@ -46,6 +52,7 @@ export class CognitiveNPCBrain {
           ],
           shortTerm: [],
           episodic: [],
+          semanticMemories: [],
           archiveLog: [],
           longTermSummary: '',
           turnCount: 0,
@@ -56,6 +63,7 @@ export class CognitiveNPCBrain {
         const rec = this.state.npcMemories[c.id];
         if (!Array.isArray(rec.shortTerm)) rec.shortTerm = [];
         if (!Array.isArray(rec.episodic)) rec.episodic = [];
+        if (!Array.isArray(rec.semanticMemories)) rec.semanticMemories = [];
         if (!Array.isArray(rec.archiveLog)) rec.archiveLog = [];
         if (typeof rec.longTermSummary !== 'string') rec.longTermSummary = '';
         if (typeof rec.turnCount !== 'number') rec.turnCount = 0;
@@ -143,22 +151,43 @@ export class CognitiveNPCBrain {
     if (Array.isArray(episodicWrites)) {
       for (const ew of episodicWrites.slice(0, 4)) {
         if (!ew?.summary) continue;
-        rec.episodic.unshift({
-          id: `ep_${rec.turnCount}_${rec.episodic.length}`,
+        writeNpcEpisodicMemory(this.state, charId, {
+          day,
+          tick: this.state.livingRealm?.tickCounter || rec.turnCount,
           kind: String(ew.kind || 'NOTE').toUpperCase(),
+          actorIds: Array.isArray(ew.actorIds) ? ew.actorIds : ['eldar_garamov', charId],
           summary: String(ew.summary).slice(0, 220),
-          issuedDay: day,
-          deadlineDay: ew.deadline_days ? day + Number(ew.deadline_days) : null,
-          resolved: false,
-          importance: Number(ew.importance ?? 0.6)
+          emotionalImpact: Number(ew.emotionalImpact ?? 0),
+          salience: Number(ew.salience ?? ew.importance ?? 0.62),
+          decayRate: Number(ew.decayRate ?? 0.04),
+          tags: Array.isArray(ew.tags) ? ew.tags : ['parley']
         });
-        rec.memories.unshift(`[${String(ew.kind || 'NOTE').toUpperCase()}] ${String(ew.summary).slice(0, 160)}`);
       }
-      if (rec.episodic.length > 500) rec.episodic.length = 500;
-      if (rec.memories.length > 100) rec.memories.length = 100;
     }
 
     return rec;
+  }
+
+  /**
+   * Retrieve top-K salient episodic & consolidated semantic memories for AI context & UI dossiers.
+   */
+  getTopSalientMemories(charId, limit = 6) {
+    const rec = this.getRecord(charId);
+    const episodic = [...(rec.episodic || [])]
+      .sort((a, b) => (b.salience ?? b.importance ?? 0.5) - (a.salience ?? a.importance ?? 0.5) || (b.day ?? b.issuedDay ?? 0) - (a.day ?? a.issuedDay ?? 0))
+      .slice(0, limit);
+    const semantic = [...(rec.semanticMemories || [])]
+      .sort((a, b) => (b.salience ?? 0.7) - (a.salience ?? 0.7) || (b.day ?? 0) - (a.day ?? 0))
+      .slice(0, Math.max(3, Math.ceil(limit * 0.75)));
+    return { episodic, semantic };
+  }
+
+  getDirectedState(charId, targetId = 'eldar_garamov') {
+    return getDirectedRelationship(this.state, charId, targetId);
+  }
+
+  getEpistemicBoundary(charId) {
+    return getNpcEpistemicView(this.state, charId);
   }
 
   /**
@@ -237,6 +266,25 @@ export class CognitiveNPCBrain {
       rec.opinionModifiers.unshift({ label: modifierLabel, value: delta, decayPerMonth: 1 });
       if (rec.opinionModifiers.length > 8) rec.opinionModifiers.length = 8;
     }
+
+    // Keep unified Living Realm directed relationship graph synchronized (charId -> eldar_garamov)
+    if (this.state?.livingRealm) {
+      recordDirectedRelationshipDelta(
+        this.state,
+        charId,
+        'eldar_garamov',
+        {
+          trust,
+          loyalty,
+          affection,
+          respect: respect || Math.round(standing * 0.5),
+          fear: Math.round(deterrence * 0.6),
+          rivalry: resentment
+        },
+        modifierLabel ? { label: modifierLabel, axis: trust < 0 ? 'rivalry' : 'trust', delta: trust + standing, decayPerMonth: 1 } : null
+      );
+    }
+
     return rec;
   }
 

@@ -170,7 +170,20 @@ function formatRoleplayProse(rawText) {
 }
 
 export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, thoughtInfo, bridgeState = {}) {
-  const { character, record, scene, interjection, stances, availableTopics, evidenceCards, extendedCards = [] } = parleyData;
+  const {
+    character,
+    record,
+    directedRelation = null,
+    agentProfile = null,
+    epistemicView = null,
+    salientMemories = null,
+    scene,
+    interjection,
+    stances,
+    availableTopics,
+    evidenceCards,
+    extendedCards = []
+  } = parleyData;
   const modeBadge = bridgeState.modeBadge || getGeminiBridgeStatus().modeBadge || 'OFFLINE_FALLBACK';
   const isLive = modeBadge.startsWith('LIVE_');
   const attachedIds = bridgeState.attachedEvidenceIds || [];
@@ -192,6 +205,16 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
     }
     return -1;
   })();
+
+  const relTrust = directedRelation?.trust ?? record.trust;
+  const relLoyalty = directedRelation?.loyalty ?? record.loyalty ?? 50;
+  const relRespect = directedRelation?.respect ?? record.respect ?? 50;
+  const relRivalry = directedRelation?.rivalry ?? record.resentment ?? 10;
+  const activeMods = (directedRelation?.activeModifiers || []).slice(0, 3);
+  const topGoals = (agentProfile?.goalStack || []).slice(0, 2);
+  const knownFactsCount = epistemicView?.knownFacts?.length || 0;
+  const knownRumorsCount = epistemicView?.knownRumors?.length || 0;
+  const semanticList = (salientMemories?.semantic || record.semanticMemories || []).slice(0, 3);
 
   return `
     <div class="dialogue-stage" role="dialog" aria-label="Parley with ${esc(character.name)}">
@@ -216,8 +239,8 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           </div>
         ` : ''}
         <div class="rel-gauge">
-          <div style="display:flex;justify-content:space-between"><span>Trust</span><strong class="tabular">${record.trust}</strong></div>
-          <div class="rel-bar-track"><div class="rel-bar-fill" style="width:${record.trust}%;background:#57b278"></div></div>
+          <div style="display:flex;justify-content:space-between"><span>Trust</span><strong class="tabular">${relTrust}</strong></div>
+          <div class="rel-bar-track"><div class="rel-bar-fill" style="width:${relTrust}%;background:#57b278"></div></div>
         </div>
         <div class="rel-gauge">
           <div style="display:flex;justify-content:space-between"><span>Legal Standing</span><strong class="tabular">${record.standing}</strong></div>
@@ -227,6 +250,25 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           <div style="display:flex;justify-content:space-between"><span>Deterrence</span><strong class="tabular">${record.deterrence}</strong></div>
           <div class="rel-bar-track"><div class="rel-bar-fill" style="width:${record.deterrence}%;background:#c26064"></div></div>
         </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:10.5px;margin:4px 0 6px;padding:6px;background:#0e121a;border:1px solid rgba(255,255,255,0.06);border-radius:4px">
+          <span>Loyalty: <strong class="tabular">${relLoyalty}</strong></span>
+          <span>Respect: <strong class="tabular">${relRespect}</strong></span>
+          <span>Rivalry: <strong class="tabular" style="color:${relRivalry >= 55 ? '#e27b7e' : 'var(--ink)'}">${relRivalry}</strong></span>
+          <span>Aware: <strong class="tabular" style="color:var(--gold-bright)">${knownFactsCount}F·${knownRumorsCount}R</strong></span>
+        </div>
+        ${topGoals.length ? `
+          <div style="padding:6px 7px;background:#0e121a;border:1px solid rgba(212,179,110,0.22);border-radius:4px;margin-bottom:6px;font-size:11px">
+            <strong style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:3px">Active Ambitions${agentProfile?.leverageScore ? ` · Lev ${agentProfile.leverageScore}` : ''}</strong>
+            ${topGoals.map(g => `<div style="color:var(--ink);margin-bottom:2px">▸ ${esc(g.label)}</div>`).join('')}
+            ${agentProfile?.traitVector ? `<div style="color:var(--ink-muted);font-size:10px;margin-top:3px">Hon ${agentProfile.traitVector.honor} · Amb ${agentProfile.traitVector.ambition} · Prag ${agentProfile.traitVector.pragmatism} · Mar ${agentProfile.traitVector.martial}</div>` : ''}
+          </div>
+        ` : ''}
+        ${activeMods.length ? `
+          <div style="padding:6px 7px;background:#0e121a;border:1px solid rgba(255,255,255,0.07);border-radius:4px;margin-bottom:6px;font-size:10.5px">
+            <strong style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:3px">Why They Judge You</strong>
+            ${activeMods.map(mod => `<div style="display:flex;justify-content:space-between;gap:4px;color:var(--ink-muted);margin-bottom:2px"><span>${esc(mod.label)}</span><strong class="tabular" style="color:${mod.delta >= 0 ? 'var(--emerald)' : '#e27b7e'}">${mod.delta >= 0 ? '+' : ''}${mod.delta}</strong></div>`).join('')}
+          </div>
+        ` : ''}
         <button type="button" class="cmd-btn" data-action="read-intent" data-id="${character.id}">Read Inner Intent</button>
         ${thoughtInfo ? `
           <div style="padding:8px;background:#0e121a;border:1px solid var(--gold);border-radius:4px;font-size:12px">
@@ -236,11 +278,12 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           </div>
         ` : ''}
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
-          <strong style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold)">Recorded Memories</strong>
+          <strong style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold)">Salient Memories</strong>
           <button type="button" class="rp-mini-btn" data-action="clear-npc-memory" data-char="${character.id}" title="Reset this character's chat log &amp; polluted memories">Reset</button>
         </div>
         <div>
-          ${record.memories.slice(0, 5).map(m => `<div style="font-size:11px;color:var(--ink-muted);margin-bottom:4px">• ${esc(m)}</div>`).join('')}
+          ${semanticList.map(sm => `<div style="font-size:11px;color:var(--gold-bright);margin-bottom:4px">◆ ${esc(sm.summary)}</div>`).join('')}
+          ${record.memories.slice(0, 4).map(m => `<div style="font-size:11px;color:var(--ink-muted);margin-bottom:4px">• ${esc(m)}</div>`).join('')}
         </div>
       </aside>
 
@@ -603,9 +646,20 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
           </div>
           <div style="grid-column:span 2;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <button type="submit" class="cmd-btn gold">Save &amp; Apply Engine</button>
-            <button type="button" class="cmd-btn" data-action="test-ai-connection">Test Live Connection</button>
-            ${testResult ? `<span style="font-size:12px;color:${testResult.ok ? 'var(--emerald)' : '#e28d57'}">${esc(testResult.message)}</span>` : ''}
+            <button type="button" class="cmd-btn" data-action="test-ai-connection">Test Live AI &amp; Voice Connection</button>
           </div>
+          ${testResult ? `
+            <div data-testid="ai-diagnostic-readout" style="grid-column:span 2;padding:10px 12px;background:#0d1118;border:1px solid ${testResult.ok ? 'var(--emerald)' : '#e28d57'};border-radius:5px;font-size:12px;line-height:1.45">
+              <strong style="display:block;color:${testResult.ok ? 'var(--emerald)' : '#e28d57'};margin-bottom:4px">${esc(testResult.message)}</strong>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">
+                <span>HTTP: <strong style="color:var(--ink)">${testResult.httpStatus ?? 0}</strong></span>
+                <span>Model: <strong style="color:var(--ink)">${esc(testResult.model || 'none')}</strong></span>
+                <span>Latency: <strong style="color:var(--ink)">${testResult.latencyMs ?? 0} ms</strong></span>
+                <span>Schema: <strong style="color:${testResult.schemaValid ? 'var(--emerald)' : '#e27b7e'}">${testResult.schemaValid ? 'VALID' : 'INVALID'}</strong></span>
+                <span>TTS: <strong style="color:${testResult.ttsReady ? 'var(--emerald)' : 'var(--gold)'}">${esc(testResult.ttsSummary || (testResult.ttsReady ? 'Ready' : 'Fallback'))}</strong></span>
+              </div>
+            </div>
+          ` : ''}
         </form>
 
         <div class="vellum-inlay" style="padding:10px 12px;font-size:12px;line-height:1.5;color:#231b13">
@@ -666,7 +720,7 @@ export function renderBattleAftermathModalHTML(aftermathOrSim, maybeSim) {
         </div>
       </div>
       <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
-        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+        <div class="aftermath-stat-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px">
           <div style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
             <small style="display:block;color:var(--ink-muted);font-size:11px">Fallen Veterans (Permanent)</small>
             <strong class="tabular" style="font-size:16px;color:#e27b7e">${aftermath.fatalities} slain</strong>

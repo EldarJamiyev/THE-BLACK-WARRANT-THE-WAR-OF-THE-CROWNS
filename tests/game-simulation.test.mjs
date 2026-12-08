@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import {
   ART_ASSETS,
   EXTENDED_ART_ASSETS,
+  NEW_20_CHARACTER_ARTWORKS,
   CANON_ANCHORS,
   CANON_CHARACTERS,
   STORY_CARDS,
@@ -43,7 +44,15 @@ import {
   BAKED_SPRITE_PATHS,
   BATTLEFIELD_PLATE_PATHS
 } from '../game/terrain-baker.js';
-import { AUDIO_PACK, audio, selectBestBrowserVoice, attachTimbreToUtterance } from '../game/audio.js';
+import {
+  AUDIO_PACK,
+  SOUNDTRACK_LICENSE_NOTICE,
+  SOUNDTRACK_16,
+  resolveContextualMusicTrack,
+  audio,
+  selectBestBrowserVoice,
+  attachTimbreToUtterance
+} from '../game/audio.js';
 import {
   DILEMMA_EVENTS,
   STORY_ARC_CHAINS,
@@ -79,6 +88,7 @@ import {
   computeActiveSkillModifiers
 } from '../game/skill-matrix.js';
 import {
+  COURTSHIP_CANDIDATES,
   validateCourtshipEligibility,
   draftMarriageContract,
   hostRoyalWeddingEvent,
@@ -88,9 +98,24 @@ import {
   getGeminiBridgeStatus,
   generateCognitiveResponse,
   buildCognitivePromptPacket,
+  assembleCognitiveContextPacket,
+  validateCognitiveResponsePayload,
+  configureGeminiBridge,
   filterKnownEventsForNPC,
-  synthesizeOfflineDialogue
+  synthesizeOfflineDialogue,
+  testLiveAiAndVoiceConnection,
+  saveAIEngineSettings,
+  getAIEngineSettings
 } from '../game/gemini-bridge.js';
+import {
+  SAVE_SCHEMA_VERSION,
+  getDirectedRelationship,
+  recordDirectedRelationshipDelta,
+  queueEpistemicEvent,
+  getNpcEpistemicView,
+  writeNpcEpisodicMemory,
+  validateSimulationInvariants
+} from '../game/living-realm.js';
 import {
   CHRONICLE_BOOK_META,
   CHRONICLE_BOOK_PARTS,
@@ -106,7 +131,7 @@ import {
   getChronicleContextForEntity,
   getChronicleBookStats
 } from '../game/chronicle-book.js';
-import { ALL_COGNITIVE_NPCS, VOICE_PROFILES, VOICE_CAST_POOLS, FEMALE_CHARACTER_IDS, getFullCharacterProfile } from '../game/npc-dossiers.js';
+import { ALL_COGNITIVE_NPCS, REGIONAL_LEADERS_12, VOICE_PROFILES, VOICE_CAST_POOLS, FEMALE_CHARACTER_IDS, getFullCharacterProfile } from '../game/npc-dossiers.js';
 import {
   server,
   getApiAuthToken,
@@ -137,13 +162,16 @@ import { computeResponsiveZoomLimits, MAP_LENSES } from '../game/map-renderer.js
 import {
   ALL_18_CANON_JPG_CODEX,
   ALL_77_CANON_JPG_CODEX,
+  NEW_20_CHARACTER_ART_CODEX,
+  ALL_97_CANON_JPG_CODEX,
   BOTTOM_DOCK,
   LEFT_DRAWERS,
   renderDrawerContent,
   renderSettlementHubHTML,
   renderChronicleBookModalHTML,
   renderBattleAftermathModalHTML,
-  renderOverlandSiegeModalHTML
+  renderOverlandSiegeModalHTML,
+  renderAISettingsModalHTML
 } from '../game/ui-hud.js';
 
 test('1. Organized Artwork Manifest & All 77 Local JPG Files + 77 WebPs Exist and Are Used in UI Codex', () => {
@@ -382,8 +410,13 @@ test('8. 3-Tier Portrait Fallback Chain (Local JPG -> GitHub Pages SVG with Fall
     assert.ok(getCharacterPortraitMarkup(ch).includes('assets/art/characters/'));
   }
 
+  // Tier 1 check for Lady Evelia Rosethorne (now wired to her dedicated canonical JPG)
+  const evelia = CANON_CHARACTERS.find(c => c.id === 'evelia_rosethorne');
+  assert.equal(getPortraitTier(evelia), 1);
+  assert.ok(getCharacterPortraitMarkup(evelia).includes('Lady Evelia Rosethorne'));
+
   // Tier 2: Unmapped character with cardId/portraitSvgId falls back cleanly with onerror Tier 3 SVG
-  const unmappedWithCard = CANON_CHARACTERS.find(c => c.id === 'evelia_rosethorne');
+  const unmappedWithCard = { ...evelia, art: null };
   assert.equal(getPortraitTier(unmappedWithCard), 2);
   const tier2Html = getCharacterPortraitMarkup(unmappedWithCard);
   assert.ok(tier2Html.includes('./assets/character-portraits/28.svg'));
@@ -738,14 +771,15 @@ test('23. Unified 13-Polity Registry, 558-Card Reconciliation & Bidirectional ID
   assert.equal(POLITIES.length, 13, 'Unified registry must contain exactly 13 polities (7 empires + 6 polities)');
   assert.ok(POLITIES.some(p => p.id === 'lumenhold' && p.rulerId === 'aurelian_ix'), 'Lumenhold separated from Valedorn');
   assert.ok(POLITIES.some(p => p.id === 'marcher'), 'Marcher League included as distinct polity');
-  assert.equal(Object.keys(EXTENDED_ART_ASSETS).length, 25, 'All 25 extended artworks integrated across characters/factions');
+  assert.equal(Object.keys(EXTENDED_ART_ASSETS).length, 45, 'All 45 extended artworks (25 original + 20 new character plates) integrated across characters/factions');
   for (const [k, p] of Object.entries(EXTENDED_ART_ASSETS)) {
     assert.ok(fs.existsSync(p), `Extended artwork missing: ${p}`);
     if (k !== 'greatGathering') {
       assert.ok(p.startsWith('assets/art/characters/'), `Character artwork must live in assets/art/characters/: ${p}`);
     }
   }
-  assert.equal(ALL_77_CANON_JPG_CODEX.length, 77, 'Complete Illustrated Codex must include all 77 JPG artworks');
+  assert.equal(ALL_77_CANON_JPG_CODEX.length, 77, 'Complete Illustrated Codex base set must include all 77 JPG artworks');
+  assert.equal(ALL_97_CANON_JPG_CODEX.length, 97, 'Full Illustrated Codex must include all 97 JPG artworks (77 base + 20 new characters)');
   // Every JPG inside assets/art/ must be referenced by ART_ASSETS or EXTENDED_ART_ASSETS (zero unused JPGs)
   const diskJpgs = [
     ...fs.readdirSync('assets/art/characters').filter(f => f.endsWith('.jpg')).map(f => `assets/art/characters/${f}`),
@@ -758,7 +792,7 @@ test('23. Unified 13-Polity Registry, 558-Card Reconciliation & Bidirectional ID
     ...Object.values(ART_ASSETS.factions),
     ...Object.values(EXTENDED_ART_ASSETS)
   ]);
-  assert.equal(diskJpgs.length, 77, 'All 77 unique JPG artworks consolidated inside assets/art/{characters,locations,factions}');
+  assert.equal(diskJpgs.length, 97, 'All 97 unique JPG artworks consolidated inside assets/art/{characters,locations,factions}');
   for (const dp of diskJpgs) {
     assert.ok(allMappedPaths.has(dp), `Unused or unreferenced JPG artwork on disk: ${dp}`);
   }
@@ -1744,5 +1778,480 @@ test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Bl
   assert.equal(siegeSim.executeCommand({ type: 'LIFT_SIEGE', locationId: 'hollow_crown_citadel' }), true);
   assert.equal(siegeSim.state.logistics.activeSieges.hollow_crown_citadel, undefined);
 });
+
+test('35. Sprint 3: Full Save/Load Round-Trip for Sprint 2 State, Cognitive Context Injection, 20 Character Artworks, 16 Soundtrack MP3s & Live AI/TTS Diagnostic', async () => {
+  // 1) Full Save/Load Round-Trip (exportSnapshot/importSnapshot & toJSON/loadFromSnapshot)
+  const sourceSim = new GameSimulation();
+  sourceSim.executeCommand({ type: 'START_SIEGE', locationId: 'frostgate' });
+  sourceSim.executeCommand({ type: 'ADVANCE_SIEGE_WORKS', locationId: 'frostgate' });
+  sourceSim.tickActiveSiegesDaily();
+
+  sourceSim.state.logistics.reservistsCalled = 1800;
+  recalculateBudgetProjection(sourceSim.state.economy, sourceSim.state.logistics);
+  sourceSim.state.logistics.continuousFieldDays = 34;
+  sourceSim.state.logistics.stragglerAttritionTotal = 19;
+  sourceSim.state.logistics.fieldAttritionWarning = 'EXTENDED MARCH ATTRITION: 34 continuous days in the field without depot resupply (-6 stragglers, -2.5 morale/day).';
+  sourceSim.state.logistics.permanentDeaths = 14;
+  sourceSim.state.logistics.replacementPoolYear = 28;
+  sourceSim.state.logistics.replacementProgressDays = 9.5;
+  sourceSim.state.logistics.replacementsInductedTotal = 3;
+
+  sourceSim.state.politics.storyFlags = {
+    flag_crimson_stage_1: true,
+    flag_crimson_stage_2: true,
+    flag_seals_stage_1: true,
+    flag_ashen_stage_1: true,
+    flag_compact_stage_1: true
+  };
+
+  sourceSim.recordBattleAftermath({
+    scenarioId: 'frostgate_pass',
+    locationId: 'frostgate',
+    result: 'VICTORY',
+    summary: 'Lord Eldar held the basalt gorge against Varkhan vanguard.',
+    friendlyForces: [
+      { id: 'f1', count: 165, maxCount: 200, routing: false },
+      { id: 'f2', count: 140, maxCount: 160, routing: false }
+    ],
+    enemyForces: [
+      { id: 'e1', count: 60, maxCount: 220, routing: true }
+    ]
+  });
+
+  const snapshotJson = sourceSim.toJSON();
+  const restoredSim = new GameSimulation();
+  assert.ok(restoredSim.loadFromSnapshot(snapshotJson), 'loadFromSnapshot must succeed cleanly');
+
+  // Assert zero schema loss across all Sprint 2 fields
+  assert.ok(restoredSim.state.logistics.activeSieges.frostgate, 'Active frostgate siege must survive save/load round-trip');
+  assert.equal(restoredSim.state.logistics.activeSieges.frostgate.timberSiegeWorksPct, 48);
+  assert.equal(restoredSim.state.logistics.activeSieges.frostgate.daysElapsed, 1);
+  assert.equal(restoredSim.state.logistics.activeSiege?.settlementId, 'frostgate');
+  assert.equal(restoredSim.state.logistics.domainForces.reservistsCalled, 1800);
+  assert.equal(restoredSim.state.economy.activeLaborPenaltyPct, 22);
+  assert.ok(restoredSim.state.economy.weeklyLaborLossSM > 0, 'Weekly labor loss SM must be preserved/recomputed on load');
+  assert.equal(restoredSim.state.logistics.playerParty.continuousFieldDays, 34);
+  assert.equal(restoredSim.state.logistics.playerParty.stragglerAttritionTotal, 19);
+  assert.ok(restoredSim.state.logistics.playerParty.fieldAttritionWarning.includes('34 continuous days'));
+  assert.equal(restoredSim.state.logistics.blackBanner.permanentDeaths, 14);
+  assert.equal(restoredSim.state.logistics.blackBanner.replacementPoolYear, 28);
+  assert.equal(restoredSim.state.logistics.blackBanner.replacementProgressDays, 9.5);
+  assert.equal(restoredSim.state.logistics.blackBanner.replacementsInductedTotal, 3);
+  assert.equal(restoredSim.state.politics.storyFlags.flag_crimson_stage_2, true);
+  assert.equal(restoredSim.state.politics.storyFlags.flag_seals_stage_1, true);
+  assert.equal(restoredSim.state.politics.storyFlags.flag_ashen_stage_1, true);
+  assert.equal(restoredSim.state.politics.storyFlags.flag_compact_stage_1, true);
+  assert.ok(restoredSim.state.politics.pendingBattleAftermath, 'pendingBattleAftermath must survive save/load round-trip');
+  assert.equal(restoredSim.state.politics.pendingBattleAftermath.outcome, 'victory');
+  assert.equal(restoredSim.state.politics.pendingBattleAftermath.prisonersCaptured > 0, true);
+
+  // 2) Inject Sprint 2 World State into Cognitive NPC Context
+  const packet = buildCognitivePromptPacket({
+    npc: CANON_CHARACTERS.find(c => c.id === 'corvin_ashcroft'),
+    mode: 'say',
+    playerInput: 'Give me the ledger assessment on our siege works, reservist labor penalty, and permanent Banner casualties.',
+    simState: restoredSim.state
+  });
+  assert.ok(Array.isArray(packet.worldContext.activeSieges) && packet.worldContext.activeSieges.length === 1);
+  assert.equal(packet.worldContext.activeSieges[0].settlementId, 'frostgate');
+  assert.equal(packet.worldContext.reservistsCalled, 1800);
+  assert.equal(packet.worldContext.reservistLaborPenaltyPct, 22);
+  assert.equal(packet.worldContext.continuousFieldDays, 34);
+  assert.equal(packet.worldContext.permanentBannerDeaths, 14);
+  assert.ok(packet.worldContext.resolvedStoryFlags.includes('flag_crimson_stage_2'));
+  assert.ok(
+    packet.canonSnippets.some(s => s.includes('[SPRINT2_CAMPAIGN_STATE]') && s.includes('-22%') && s.includes('14 permanent veteran deaths')),
+    'Cognitive prompt packet canonSnippets must inject [SPRINT2_CAMPAIGN_STATE] with labor penalty, sieges, casualties, and story flags'
+  );
+
+  // 3) All 20 New Character Artworks Exist on Disk & Are Wired Across Rosters + 97-Item Codex
+  assert.equal(NEW_20_CHARACTER_ARTWORKS.length, 20, 'Expected all 20 new character artworks');
+  assert.equal(NEW_20_CHARACTER_ART_CODEX.length, 20, 'Expected 20 entries in NEW_20_CHARACTER_ART_CODEX');
+  assert.equal(ALL_97_CANON_JPG_CODEX.length, 97, 'Expected 77 + 20 = 97 entries in ALL_97_CANON_JPG_CODEX');
+  for (const item of NEW_20_CHARACTER_ARTWORKS) {
+    const artPath = typeof item === 'string' ? item : (item.path || item.src);
+    assert.ok(artPath && fs.existsSync(artPath), `Missing new character artwork file on disk: ${artPath}`);
+    const stat = fs.statSync(artPath);
+    assert.ok(stat.size > 10_000, `Character artwork file unexpectedly small: ${artPath}`);
+  }
+  const newlyWiredCanonIds = [
+    'evelia_rosethorne', 'valric_thornwall', 'lysa_quill', 'edwyn_marr',
+    'corvin_hale', 'mirena_vaust', 'maeron_dusk', 'othric_pell',
+    'edrin_vale', 'severic_nhal', 'dragomir_vukovic', 'tumar_bek',
+    'renna_vale', 'jorin_vass', 'mina_pell', 'sela_fen'
+  ];
+  for (const cid of newlyWiredCanonIds) {
+    const ch = CANON_CHARACTERS.find(c => c.id === cid);
+    assert.ok(ch && ch.art && fs.existsSync(ch.art), `Canon character ${cid} must be wired to an existing JPG portrait`);
+    assert.equal(getPortraitTier(ch), 1, `Canon character ${cid} must resolve as Tier 1 portrait`);
+  }
+  const maren = REGIONAL_LEADERS_12.find(c => c.id === 'maren_coldwell');
+  assert.ok(maren && maren.art && fs.existsSync(maren.art), 'Maren Coldwell in REGIONAL_LEADERS_12 must resolve her dedicated JPG');
+  for (const cand of COURTSHIP_CANDIDATES) {
+    assert.ok(cand.art && fs.existsSync(cand.art), `Courtship candidate ${cand.id} must have a valid Tier-1 JPG portrait`);
+  }
+  const invHtml = renderDrawerContent('inventory', restoredSim);
+  assert.ok(invHtml.includes('NIGHTFALL AND THE BLACK WARRANT ARMOR'), 'Inventory drawer must feature Nightfall Armor of House Garamov plate');
+  const encHtml = renderDrawerContent('encyclopedia', restoredSim);
+  assert.ok(encHtml.includes('97-Artwork Illustrated Canon Codex'), 'Encyclopedia drawer must advertise all 97 canonical artworks');
+
+  // 4) All 16 Contextual Soundtrack MP3s Exist on Disk & Resolve Contextually
+  assert.ok(SOUNDTRACK_LICENSE_NOTICE.includes('assets/songs/') && SOUNDTRACK_LICENSE_NOTICE.includes('Adrian von Ziegler'), 'Soundtrack license notice must document assets/songs/ licensing');
+  assert.equal(SOUNDTRACK_16.length, 16, 'Expected all 16 contextual soundtrack tracks');
+  for (const track of SOUNDTRACK_16) {
+    const diskPath = track.path.replace(/^\.\//, '');
+    assert.ok(fs.existsSync(diskPath), `Missing soundtrack MP3 on disk: ${diskPath}`);
+    const stat = fs.statSync(diskPath);
+    assert.ok(stat.size > 50_000, `Soundtrack MP3 unexpectedly small (<50KB): ${diskPath}`);
+  }
+  assert.equal(resolveContextualMusicTrack({ characterId: 'aliya_jamiyeva' }).id, 'lady_of_the_dawn');
+  assert.equal(resolveContextualMusicTrack({ characterId: 'darius_varkhan' }).id, 'salems_secret');
+  assert.equal(resolveContextualMusicTrack({ characterId: 'vhalzareth' }).id, 'goetia_dark_magic');
+  assert.equal(resolveContextualMusicTrack({ characterId: 'aldric_iii' }).id, 'for_the_king');
+  assert.equal(resolveContextualMusicTrack({ eventType: 'battle' }).id, 'the_wolf_and_the_moon');
+  assert.equal(resolveContextualMusicTrack({ eventType: 'overland_siege' }).id, 'the_wolf_and_the_moon');
+  assert.equal(resolveContextualMusicTrack({ eventType: 'battle_aftermath' }).id, 'realm_of_the_fallen_king');
+  assert.equal(resolveContextualMusicTrack({ eventType: 'book_reader' }).id, 'realm_of_the_fallen_king');
+  assert.equal(resolveContextualMusicTrack({ eventType: 'dilemma' }).id, 'prophecy');
+
+  // 5) One-Click Live AI & Voice Connection Diagnostic (honest failure & schema verification)
+  const aiModalHtml = renderAISettingsModalHTML();
+  assert.ok(aiModalHtml.includes('data-action="test-ai-connection"'));
+  assert.ok(aiModalHtml.includes('Test Live AI &amp; Voice Connection'));
+
+  // When mode is offline, testLiveAiAndVoiceConnection must honestly report ok: false (never fabricate success)
+  saveAIEngineSettings({ preset: 'offline', mode: 'offline' });
+  const offlineDiag = await testLiveAiAndVoiceConnection();
+  assert.equal(offlineDiag.ok, false, 'Offline mode must never fabricate live AI connection success');
+  assert.equal(offlineDiag.schemaValid, false);
+  assert.equal(typeof offlineDiag.ttsReady, 'boolean');
+
+  // When a live provider returns HTTP 200 with valid JSON schema, diagnostic reports ok: true & schemaValid: true
+  const origFetch = globalThis.fetch;
+  try {
+    saveAIEngineSettings({
+      preset: 'openrouter_free',
+      mode: 'custom_cloud',
+      baseUrl: 'https://openrouter.ai/api/v1',
+      model: 'google/gemma-4-31b-it:free',
+      apiKey: 'sk-or-test-key'
+    });
+    globalThis.fetch = async (url) => {
+      if (String(url).includes('/api/tts-status') || String(url).includes('/api/status')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            providers: { gemini: true, elevenlabs: false, openai: false, groq: false },
+            ttsProviders: { geminiTts: true, elevenlabs: false, openaiTts: false, groqTts: false },
+            activeTtsChain: ['gemini_tts', 'web_speech_synth']
+          })
+        };
+      }
+      const payload = {
+        model: 'google/gemma-4-31b-it:free',
+        provider: 'openrouter_free',
+        reply_text: 'The ledgers at Blackthorne Keep are balanced to the last silver mark.',
+        emotional_state: { primary: 'measured', intensity: 0.65 },
+        choices: [{
+          message: {
+            content: JSON.stringify({
+              speech: 'The ledgers at Blackthorne Keep are balanced to the last silver mark.',
+              actionBeat: 'touches the iron seal at his collar',
+              tone: 'measured',
+              intent: 'CONFIDENTIAL_COUNSEL',
+              stanceDelta: 1,
+              trustDelta: 1
+            })
+          }
+        }]
+      };
+      return {
+        ok: true,
+        status: 200,
+        json: async () => payload,
+        text: async () => JSON.stringify(payload)
+      };
+    };
+    const liveDiag = await testLiveAiAndVoiceConnection();
+    assert.equal(liveDiag.ok, true);
+    assert.equal(liveDiag.httpStatus, 200);
+    assert.equal(liveDiag.schemaValid, true);
+    assert.equal(liveDiag.ttsReady, true);
+    assert.ok(liveDiag.latencyMs >= 0);
+  } finally {
+    globalThis.fetch = origFetch;
+    saveAIEngineSettings({ preset: 'auto_free', mode: 'auto' });
+  }
+});
+
+test('36. Sprint 4 Living Realm: Deterministic 40-Day Soak Test, Identical Seed Replay & Emergent Causal Chain', () => {
+  // 1) Determinism & 40-Day Soak across two identically seeded simulations
+  const simA = new GameSimulation({ seed: 424242 });
+  const simB = new GameSimulation({ seed: 424242 });
+  simA.state.politics.resolvedEventIds = DILEMMA_EVENTS.map(d => d.id);
+  simB.state.politics.resolvedEventIds = DILEMMA_EVENTS.map(d => d.id);
+
+  simA.stepDay(40);
+  simB.stepDay(40);
+
+  const invA = simA.validateInvariants();
+  assert.equal(invA.ok, true, `Invariant violations after 40-day soak: ${invA.errors.join('; ')}`);
+  assert.equal(simA.state.livingRealm.tickCounter, 40);
+  assert.equal(simA.state.livingRealm.lastTickReport.passesExecuted.length, 7);
+
+  // Bit-for-bit deterministic replay on same seed
+  assert.equal(simA.state.economy.treasurySM, simB.state.economy.treasurySM);
+  assert.equal(simA.state.economy.grainStoresT, simB.state.economy.grainStoresT);
+  assert.equal(simA.state.livingRealm.causalEvents.length, simB.state.livingRealm.causalEvents.length);
+  assert.equal(
+    simA.state.livingRealm.polityPolitics.garamov_domain.legitimacy,
+    simB.state.livingRealm.polityPolitics.garamov_domain.legitimacy
+  );
+  assert.deepEqual(
+    simA.state.livingRealm.tradeRoutes.map(r => ({ id: r.id, status: r.status, flow: r.currentFlowRatio })),
+    simB.state.livingRealm.tradeRoutes.map(r => ({ id: r.id, status: r.status, flow: r.currentFlowRatio }))
+  );
+
+  // Autonomous NPCs executed concrete utility-scored decisions during the 40-day soak
+  const actedAgents = Object.values(simA.state.livingRealm.npcAgents).filter(a => Boolean(a.lastAction));
+  assert.ok(actedAgents.length >= 4, `Expected >=4 autonomous NPCs to act over 40 days, got ${actedAgents.length}`);
+
+  // 2) Cross-System Emergent Causal Chain: Siege on Blackfen -> Disrupted Grain Corridor -> Price Spike & Unrest -> Causal Chronicle
+  const simC = new GameSimulation({ seed: 919191 });
+  simC.state.politics.resolvedEventIds = DILEMMA_EVENTS.map(d => d.id);
+  const initialGrainPrice = simC.state.economy.marketHistory.goldmereGrainPrice;
+  const initialReceipts = simC.state.economy.annualReceiptsSM;
+  simC.startOverlandSiege('blackfen');
+  simC.stepDay(8);
+
+  const grainRoute = simC.state.livingRealm.tradeRoutes.find(r => r.id === 'route_goldmere_frostgate');
+  assert.ok(['disrupted', 'blockaded'].includes(grainRoute.status), `Expected Blackfen siege to disrupt Goldmere Grain Corridor, got ${grainRoute.status}`);
+  assert.ok(simC.state.economy.marketHistory.goldmereGrainPrice > initialGrainPrice, 'Disrupted grain route must raise Goldmere grain spot price');
+  assert.ok(simC.state.economy.tradeFlowMultiplier < 1.0, 'Disrupted corridor must lower economy tradeFlowMultiplier');
+  assert.ok(simC.state.economy.annualReceiptsSM < initialReceipts, 'Lower tradeFlowMultiplier must visibly reduce annual SM receipts');
+
+  const routeDisruptEv = simC.state.livingRealm.causalEvents.find(e => e.type === 'TRADE_ROUTE_DISRUPTED');
+  assert.ok(routeDisruptEv, 'Must emit TRADE_ROUTE_DISRUPTED causal event');
+  assert.ok(Array.isArray(routeDisruptEv.rootCauses) && routeDisruptEv.rootCauses.length >= 1, 'Causal event must preserve rootCauses[]');
+
+  // Verify battle outcome couples directly to legitimacy and Cedric Ravenshield political leverage
+  const levBefore = simC.state.livingRealm.polityPolitics.garamov_domain.commanderLeverage.cedric_ravenshield;
+  simC.recordBattleAftermath({ title: 'Skirmish at Blackfen Causeway', outcome: 'victory', enemyLosses: 140, playerLosses: 8, ransomValueSM: 450 });
+  const levAfter = simC.state.livingRealm.polityPolitics.garamov_domain.commanderLeverage.cedric_ravenshield;
+  assert.ok(levAfter > levBefore, 'Battle victory must elevate commander political leverage');
+
+  // Verify Living Realm UI drawers render new systemic data without errors
+  const tradeHtml = renderDrawerContent('trade', simC);
+  const dipHtml = renderDrawerContent('diplomacy', simC);
+  const milHtml = renderDrawerContent('military', simC);
+  const chronHtml = renderDrawerContent('chronicle', simC);
+  assert.ok(tradeHtml.includes('Continental Trade Corridors') && tradeHtml.includes('Goldmere Grain Corridor'));
+  assert.ok(dipHtml.includes('Sovereign Legitimacy, Conspiracy'));
+  assert.ok(milHtml.includes('Supply Line Reachability') && milHtml.includes('Political Leverage'));
+  assert.ok(chronHtml.includes('Causal Campaign Chronicle Ledger') && chronHtml.includes('Causal Chain:'));
+});
+
+test('37. Sprint 4 Epistemic Isolation, Two-Tier Salience Memory & Directed Relationship Asymmetry', () => {
+  const sim = new GameSimulation({ seed: 7331 });
+  const rp = new RoleplayEngine(sim);
+
+  // 1) Directed relationship asymmetry: A -> B is strictly independent of B -> A
+  const rovanToEldarBefore = getDirectedRelationship(sim.state, 'rovan_iii', 'eldar_garamov').trust;
+  const eldarToRovanBefore = getDirectedRelationship(sim.state, 'eldar_garamov', 'rovan_iii').trust;
+  recordDirectedRelationshipDelta(sim.state, 'rovan_iii', 'eldar_garamov', { trust: -15, rivalry: 12 }, {
+    label: 'Refused Rimegard pass demand',
+    axis: 'rivalry',
+    delta: 12
+  });
+  assert.equal(getDirectedRelationship(sim.state, 'rovan_iii', 'eldar_garamov').trust, rovanToEldarBefore - 15);
+  assert.equal(getDirectedRelationship(sim.state, 'eldar_garamov', 'rovan_iii').trust, eldarToRovanBefore, 'Reverse edge B -> A must not be mutated');
+
+  // 2) Epistemic Isolation: Event at Blackthorne Keep is known locally immediately, NOT known at Aurevannis until courier arrives
+  queueEpistemicEvent(sim.state, sim.graph, {
+    eventId: 'ev_secret_frostgate_bridge',
+    summary: 'Frostgate inner portcullis winch snapped during night watch inspection.',
+    originNodeId: 'blackthorne_keep',
+    source: 'Blackthorne Watch',
+    kind: 'fact',
+    confidence: 0.96,
+    tags: ['frostgate', 'fortification']
+  });
+
+  const aliyaKnownDay1 = getNpcEpistemicView(sim.state, 'aliya_jamiyeva');
+  const dariusKnownDay1 = getNpcEpistemicView(sim.state, 'darius_varkhan');
+  assert.ok(aliyaKnownDay1.knownFacts.some(f => f.eventId === 'ev_secret_frostgate_bridge'), 'Local NPC at Blackthorne Keep must know immediately');
+  assert.equal(dariusKnownDay1.knownFacts.some(f => f.eventId === 'ev_secret_frostgate_bridge'), false, 'Distant NPC in Aurevannis must NOT know before courier travel');
+
+  // Verify Context Assembler respects epistemic boundary (does NOT leak Frostgate winch event to Darius on Day 1)
+  const dariusChar = rp.brain.getCharacter('darius_varkhan');
+  const dariusPacketDay1 = assembleCognitiveContextPacket({
+    character: dariusChar,
+    record: rp.brain.getRecord('darius_varkhan'),
+    simState: sim.state,
+    graph: sim.graph,
+    playerPrompt: 'What do you hear from Frostgate?'
+  });
+  assert.equal(
+    dariusPacketDay1.epistemicContext.knownFacts.some(f => f.eventId === 'ev_secret_frostgate_bridge'),
+    false,
+    'Context Assembler must enforce epistemic isolation for distant NPC'
+  );
+
+  // Advance enough days for physical courier (~55 km/day) to reach Aurevannis
+  sim.state.politics.resolvedEventIds = DILEMMA_EVENTS.map(d => d.id);
+  sim.stepDay(25);
+  const dariusKnownAfterTravel = getNpcEpistemicView(sim.state, 'darius_varkhan');
+  assert.ok(
+    dariusKnownAfterTravel.knownFacts.some(f => f.eventId === 'ev_secret_frostgate_bridge'),
+    'Distant NPC in Aurevannis must receive fact once courier travel days elapse'
+  );
+
+  // 3) Two-Tier Bounded Salience Memory Consolidation & Save/Load Persistence
+  for (let i = 0; i < 48; i++) {
+    writeNpcEpisodicMemory(sim.state, 'aliya_jamiyeva', {
+      day: i + 1,
+      kind: i === 47 ? 'VOW' : 'NOTE',
+      summary: i === 47 ? 'Eldar swore an unbreakable winter granary vow with Aliya.' : `Routine ledger audit #${i}`,
+      emotionalImpact: i === 47 ? 0.85 : 0.1,
+      salience: i === 47 ? 0.96 : 0.35
+    });
+  }
+  const aliyaRec = rp.brain.getRecord('aliya_jamiyeva');
+  assert.ok(aliyaRec.episodic.length <= 40, 'Episodic memory must stay strictly bounded <= 40');
+  assert.ok(aliyaRec.semanticMemories.length <= 24, 'Semantic memory must stay strictly bounded <= 24');
+  assert.ok(aliyaRec.semanticMemories.some(sm => sm.summary.includes('unbreakable winter granary vow')), 'High-salience vow must consolidate into semanticMemories');
+
+  const rovanTrustBeforeSave = getDirectedRelationship(sim.state, 'rovan_iii', 'eldar_garamov').trust;
+  assert.ok(rovanTrustBeforeSave <= rovanToEldarBefore - 15, 'Rovan trust must retain or deepen negative shift over 25 days');
+  const snap = sim.exportSnapshot();
+  const simRestored = new GameSimulation({ seed: 1 });
+  simRestored.importSnapshot(snap);
+  const restoredAliya = simRestored.state.npcMemories.aliya_jamiyeva;
+  assert.ok(restoredAliya.semanticMemories.some(sm => sm.summary.includes('unbreakable winter granary vow')), 'Semantic memories must survive save/load');
+  assert.equal(getDirectedRelationship(simRestored.state, 'rovan_iii', 'eldar_garamov').trust, rovanTrustBeforeSave);
+});
+
+test('38. Sprint 4 Legacy Sprint 3 Save Migration -> Tick -> Serialize -> Deserialize Lossless Equality', () => {
+  // Construct a genuine legacy Sprint 3 save (no schemaVersion, version 1.0.0, no livingRealm)
+  const baseSim = new GameSimulation({ seed: 551199 });
+  const legacyObj = JSON.parse(baseSim.exportSnapshot());
+  delete legacyObj.livingRealm;
+  delete legacyObj.meta.schemaVersion;
+  delete legacyObj.meta.rngCalls;
+  legacyObj.meta.version = '1.0.0';
+  legacyObj.meta.battlesWon = 2;
+  legacyObj.politics.storyFlags = { s2_chain_winter_ledger_1: true };
+  legacyObj.logistics.domainForces.reservistsCalled = 600;
+
+  const migratedSim = new GameSimulation({ seed: 1 });
+  migratedSim.importSnapshot(JSON.stringify(legacyObj));
+
+  assert.equal(migratedSim.state.meta.schemaVersion, SAVE_SCHEMA_VERSION);
+  assert.equal(migratedSim.state.meta.version, '4.0.0');
+  assert.equal(migratedSim.state.meta.migratedFromVersion, 3);
+  assert.ok(migratedSim.state.livingRealm && migratedSim.state.livingRealm.tradeRoutes.length === 6);
+  assert.equal(migratedSim.validateInvariants().ok, true);
+
+  // Tick 10 days, serialize, restore into a second simulation, then tick both 5 more days -> identical deterministic continuation
+  migratedSim.state.politics.resolvedEventIds = DILEMMA_EVENTS.map(d => d.id);
+  migratedSim.stepDay(10);
+  const v4Snapshot = migratedSim.exportSnapshot();
+
+  const continuedSim = new GameSimulation({ seed: 1 });
+  continuedSim.importSnapshot(v4Snapshot);
+  assert.equal(continuedSim.validateInvariants().ok, true);
+
+  migratedSim.stepDay(5);
+  continuedSim.stepDay(5);
+
+  assert.equal(migratedSim.state.economy.treasurySM, continuedSim.state.economy.treasurySM);
+  assert.equal(migratedSim.state.economy.grainStoresT, continuedSim.state.economy.grainStoresT);
+  assert.equal(migratedSim.state.livingRealm.tickCounter, continuedSim.state.livingRealm.tickCounter);
+  assert.equal(migratedSim.state.livingRealm.causalEvents.length, continuedSim.state.livingRealm.causalEvents.length);
+  assert.equal(
+    migratedSim.state.livingRealm.polityPolitics.garamov_domain.legitimacy,
+    continuedSim.state.livingRealm.polityPolitics.garamov_domain.legitimacy
+  );
+});
+
+test('39. Sprint 4 Offline Zero-Network Default vs Live AI Strict Schema Validation & Graceful Fallback', async () => {
+  const sim = new GameSimulation({ seed: 8080 });
+  const rp = new RoleplayEngine(sim);
+  const aliya = rp.brain.getCharacter('aliya_jamiyeva');
+  const aliyaRec = rp.brain.getRecord('aliya_jamiyeva');
+
+  // 1) Offline mode makes ZERO network calls
+  saveAIEngineSettings({ preset: 'offline' });
+  configureGeminiBridge({ mode: 'offline_local', endpointUrl: null });
+  let networkCalls = 0;
+  const spyFetch = async () => {
+    networkCalls++;
+    throw new Error('Network must not be called in offline mode');
+  };
+  const offlineRes = await generateCognitiveResponse({
+    character: aliya,
+    record: aliyaRec,
+    simState: sim.state,
+    graph: sim.graph,
+    playerPrompt: 'How do our winter granaries hold?',
+    fetchImpl: spyFetch
+  });
+  assert.equal(networkCalls, 0, 'Offline mode must make zero network calls');
+  assert.equal(offlineRes.mode, 'OFFLINE_FALLBACK');
+  assert.ok(offlineRes.reply_text && offlineRes.reply_text.length > 20);
+
+  // 2) Strict schema validator rejects malformed / empty payloads
+  assert.equal(validateCognitiveResponsePayload(null).valid, false);
+  assert.equal(validateCognitiveResponsePayload({ foo: 'bar' }).valid, false);
+  assert.equal(validateCognitiveResponsePayload({ reply_text: '' }).valid, false);
+  assert.equal(validateCognitiveResponsePayload({ reply_text: 'Hold the pass.', relationship_deltas: { trust: 99 } }).normalized.relationship_deltas.trust, 12);
+
+  // 3) Live mode with malformed JSON & HTTP 502 gracefully degrades when allowOfflineFallback is true
+  saveAIEngineSettings({ preset: 'openrouter', baseUrl: 'https://openrouter.ai/api/v1', apiKey: 'sk-test-only' });
+  configureGeminiBridge({ endpointUrl: '/api/npc/converse', model: 'google/gemma-4-31b-it:free' });
+
+  const malformedFetch = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({ unexpected_key: 123 })
+  });
+  const degradedMalformed = await generateCognitiveResponse({
+    character: aliya,
+    record: aliyaRec,
+    simState: sim.state,
+    graph: sim.graph,
+    playerPrompt: 'Report the Frostgate customs roll.',
+    allowOfflineFallback: true,
+    fetchImpl: malformedFetch
+  });
+  assert.equal(degradedMalformed.mode, 'OFFLINE_FALLBACK');
+  assert.equal(degradedMalformed.degradedFromLive, true);
+  assert.ok(degradedMalformed.reply_text.length > 15);
+
+  const error502Fetch = async () => ({
+    ok: false,
+    status: 502,
+    json: async () => ({ errorMessage: 'Bad Gateway' })
+  });
+  const strictErr = await generateCognitiveResponse({
+    character: aliya,
+    record: aliyaRec,
+    simState: sim.state,
+    graph: sim.graph,
+    playerPrompt: 'Report the Frostgate customs roll.',
+    allowOfflineFallback: false,
+    fetchImpl: error502Fetch
+  });
+  assert.equal(strictErr.ok, false);
+  assert.equal(strictErr.mode, 'LIVE_ERROR');
+  assert.equal(strictErr.errorCode, 502);
+
+  // Reset bridge cleanly to offline default
+  saveAIEngineSettings({ preset: 'offline' });
+  configureGeminiBridge({ mode: 'offline_local', endpointUrl: null });
+});
+
+
 
 

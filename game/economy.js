@@ -80,6 +80,7 @@ export function createInitialEconomyState() {
       cedricAutoPatrol: true
     },
     pendingGrainImportsT: 0,
+    tradeFlowMultiplier: 1.0,
     activeLaborPenaltyPct: 0,
     weeklyLaborLossSM: 0,
     weeklyReceiptsSM: Math.round(CANON_ANCHORS.annualReceiptsSM / 52),
@@ -101,12 +102,16 @@ export function computeReservistLaborPenalty(logistics) {
 }
 
 /**
- * Recalculate annual & weekly SM receipts and spending accounting for active reservist workforce penalty.
+ * Recalculate annual & weekly SM receipts and spending accounting for active reservist workforce penalty
+ * and live ProvinceGraph trade corridor integrity.
  */
 export function recalculateBudgetProjection(economy, logistics) {
   const penalty = computeReservistLaborPenalty(logistics);
   const taxMult = (economy.taxRatePct || 10) / 10;
   const tollMult = (economy.cargoTollPct || 3) / 3;
+  const tradeFlowMult = Number.isFinite(economy.tradeFlowMultiplier)
+    ? Math.max(0.25, Math.min(1.15, economy.tradeFlowMultiplier))
+    : 1.0;
   const baseMineQuarryMillSM = (economy.revenueBreakdown.mineRoyalties || 34250) + (economy.revenueBreakdown.forestryMills || 19180);
   const penalizedMineQuarryMillSM = Math.round(baseMineQuarryMillSM * penalty.multiplier);
   const annualLaborLossSM = Math.max(0, baseMineQuarryMillSM - penalizedMineQuarryMillSM);
@@ -115,7 +120,7 @@ export function recalculateBudgetProjection(economy, logistics) {
   const annualReceipts = Math.round(
     economy.revenueBreakdown.landHearth * taxMult +
     penalizedMineQuarryMillSM +
-    economy.revenueBreakdown.tradeCrossings * tollMult +
+    economy.revenueBreakdown.tradeCrossings * tollMult * tradeFlowMult +
     economy.revenueBreakdown.courtMintFees +
     economy.revenueBreakdown.grantsIndemnities +
     economy.revenueBreakdown.miscRents

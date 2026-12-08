@@ -1,0 +1,1970 @@
+/**
+ * Sprint 4: THE LIVING REALM — Unified Deterministic World Simulation Spine
+ *
+ * Single cohesive simulation core coupling:
+ *   - 7-Pass Deterministic Daily Tick Pipeline (Season -> Economy/Trade -> Military/Supply ->
+ *     Politics/Legitimacy -> Epistemic & Autonomous NPC Utility AI -> Causal Consequences -> Chronicle)
+ *   - Epistemic Boundary & Physical Courier Propagation (~55 km/day over ProvinceGraph)
+ *   - Directed Pairwise Relationship Graph (A -> B independent of B -> A) with active opinion modifiers
+ *   - Autonomous NPC Trait Vectors, Voice/Register Profiles, Ranked Goal Stacks & Utility AI
+ *   - Predicate -> Event -> Consequence Engine with rootCauses[], cooldowns & deduplication
+ *   - Save Schema v4 Migration & State-Invariant Validator
+ */
+
+import { CANON_SETTLEMENTS, POLITIES, CANON_CHARACTERS } from './canon-data.js';
+import { FRIENDLY_DEPOTS } from './logistics.js';
+
+export const SAVE_SCHEMA_VERSION = 4;
+
+export const GOAL_ARCHETYPES = Object.freeze([
+  'survival',
+  'dynastic_security',
+  'territorial_expansion',
+  'wealth',
+  'vengeance',
+  'loyalty_duty',
+  'romantic_bond',
+  'usurpation'
+]);
+
+const CANON_TRADE_CORRIDORS = Object.freeze([
+  {
+    id: 'route_goldmere_frostgate',
+    name: 'Goldmere Grain Corridor',
+    commodity: 'grain',
+    nodes: ['goldmere', 'blackfen', 'frostgate', 'blackthorne_keep'],
+    baseFlowSM: 8200,
+    criticalForDomain: true
+  },
+  {
+    id: 'route_ironvale_valedorn',
+    name: 'Ironvale Steelway',
+    commodity: 'steel',
+    nodes: ['ironvale', 'blackfen', 'valedorn_city'],
+    baseFlowSM: 6400,
+    criticalForDomain: true
+  },
+  {
+    id: 'route_tiravel_goldmere',
+    name: 'Ordel River Grainway',
+    commodity: 'grain',
+    nodes: ['tiravel', 'goldmere', 'valedorn_city'],
+    baseFlowSM: 7100,
+    criticalForDomain: false
+  },
+  {
+    id: 'route_rimegard_blackthorne',
+    name: 'Rimegate Northern Exchange',
+    commodity: 'timber_furs',
+    nodes: ['rimegard', 'greybridge', 'blackthorne_keep'],
+    baseFlowSM: 5100,
+    criticalForDomain: true
+  },
+  {
+    id: 'route_aurevannis_ironvale',
+    name: 'Ashen Southern Iron Road',
+    commodity: 'iron_salt',
+    nodes: ['aurevannis', 'ironvale', 'valedorn_city'],
+    baseFlowSM: 6900,
+    criticalForDomain: false
+  },
+  {
+    id: 'route_falcrest_silvercross',
+    name: 'Avarran Silver Pass',
+    commodity: 'cloth_silver',
+    nodes: ['falcrest', 'silvercross', 'valedorn_city'],
+    baseFlowSM: 5600,
+    criticalForDomain: false
+  }
+]);
+
+const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
+  {
+    id: 'aliya_jamiyeva',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    traits: { ambition: 54, honor: 88, cruelty: 12, pragmatism: 86, paranoia: 42, piety: 64, martial: 38, diplomacy: 91 },
+    voiceProfile: { register: 'High Civil Regent', cadence: 'Measured, ledger-backed, warm in private', formality: 'courtly_intimate', forbiddenTone: 'flippant modern slang' },
+    goals: [
+      { id: 'dynastic_security', weight: 92, label: 'Protect House Garamov granaries & regency stability' },
+      { id: 'romantic_bond', weight: 88, label: 'Sustain marital partnership with Eldar Garamov' },
+      { id: 'wealth', weight: 78, label: 'Maintain 5,000+ SM annual surplus and winter reserves' }
+    ]
+  },
+  {
+    id: 'cedric_ravenshield',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    traits: { ambition: 46, honor: 94, cruelty: 22, pragmatism: 82, paranoia: 56, piety: 48, martial: 95, diplomacy: 52 },
+    voiceProfile: { register: 'Veteran Field Marshal', cadence: 'Crisp, clipped, logistical', formality: 'martial_formal', forbiddenTone: 'flowery court flattery' },
+    goals: [
+      { id: 'loyalty_duty', weight: 95, label: 'Preserve the 1,000 sworn Black Banner & 60-day Charter' },
+      { id: 'survival', weight: 84, label: 'Prevent winter attrition and frontier encirclement' },
+      { id: 'dynastic_security', weight: 70, label: 'Guard Blackthorne Keep against southern treachery' }
+    ]
+  },
+  {
+    id: 'serella_garamov',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    traits: { ambition: 62, honor: 82, cruelty: 16, pragmatism: 85, paranoia: 58, piety: 54, martial: 32, diplomacy: 90 },
+    voiceProfile: { register: 'Dynastic Envoy & Archivist', cadence: 'Precise, legalistic, quietly protective', formality: 'aristocratic_legal', forbiddenTone: 'careless gossip' },
+    goals: [
+      { id: 'dynastic_security', weight: 90, label: 'Guard authenticated Compact copies and Elector ballots' },
+      { id: 'loyalty_duty', weight: 84, label: 'Defend House Garamov autonomy from Valedorn claims' },
+      { id: 'wealth', weight: 62, label: 'Broker advantageous dynastic marriage & trade terms' }
+    ]
+  },
+  {
+    id: 'cassian_garamov',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    traits: { ambition: 84, honor: 44, cruelty: 38, pragmatism: 88, paranoia: 78, piety: 28, martial: 56, diplomacy: 82 },
+    voiceProfile: { register: 'Shadowed Castellan', cadence: 'Urbane, oblique, layered with double-meaning', formality: 'velvet_court', forbiddenTone: 'blunt simplicity' },
+    goals: [
+      { id: 'usurpation', weight: 76, label: 'Expand shadow leverage across Valedorn and the Upper Keep' },
+      { id: 'wealth', weight: 72, label: 'Monetize cipher channels and brokerage concessions' },
+      { id: 'survival', weight: 82, label: 'Keep Veiled Court correspondence unexposed' }
+    ]
+  },
+  {
+    id: 'odran_voss',
+    polityId: 'garamov_domain',
+    locationId: 'blackthorne_keep',
+    traits: { ambition: 40, honor: 68, cruelty: 45, pragmatism: 92, paranoia: 88, piety: 30, martial: 58, diplomacy: 74 },
+    voiceProfile: { register: 'Master of Intelligence', cadence: 'Low-voiced, factual, skeptical', formality: 'cipher_dry', forbiddenTone: 'theatrical boasting' },
+    goals: [
+      { id: 'loyalty_duty', weight: 88, label: 'Intercept foreign couriers and expose internal treason' },
+      { id: 'survival', weight: 80, label: 'Keep Frostgate watch stations blind-spot free' }
+    ]
+  },
+  {
+    id: 'rovan_iii',
+    polityId: 'garam',
+    locationId: 'rimegard',
+    traits: { ambition: 86, honor: 64, cruelty: 48, pragmatism: 80, paranoia: 66, piety: 50, martial: 88, diplomacy: 72 },
+    voiceProfile: { register: 'Direwolf Monarch', cadence: 'Commanding, wintry, possessive of northern order', formality: 'royal_stern', forbiddenTone: 'deferential pleading' },
+    goals: [
+      { id: 'territorial_expansion', weight: 88, label: 'Draw the Garamov mountain passes under Garam suzerainty' },
+      { id: 'dynastic_security', weight: 82, label: 'Secure winter grain through Frostgate for Rimegard' },
+      { id: 'wealth', weight: 68, label: 'Capture northern timber and silver transit tariffs' }
+    ]
+  },
+  {
+    id: 'hadran_keld',
+    polityId: 'garam',
+    locationId: 'rimegard',
+    traits: { ambition: 66, honor: 78, cruelty: 36, pragmatism: 84, paranoia: 52, piety: 42, martial: 92, diplomacy: 55 },
+    voiceProfile: { register: 'Grand Constable of Garam', cadence: 'Heavy, methodical, infantry-minded', formality: 'marshal_direct', forbiddenTone: 'courtly vanity' },
+    goals: [
+      { id: 'loyalty_duty', weight: 86, label: 'Keep Garam’s 29,000-strong winter army supplied' },
+      { id: 'territorial_expansion', weight: 74, label: 'Secure Frostgate and Greybridge northern approaches' }
+    ]
+  },
+  {
+    id: 'isolde_valemont',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    traits: { ambition: 92, honor: 56, cruelty: 52, pragmatism: 86, paranoia: 74, piety: 60, martial: 48, diplomacy: 90 },
+    voiceProfile: { register: 'Contested Lion Queen', cadence: 'Regal, incisive, insistent on continuity', formality: 'imperial_crown', forbiddenTone: 'casual familiarity' },
+    goals: [
+      { id: 'dynastic_security', weight: 94, label: 'Hold Valedorn gates and win 4 of 7 Elector ballots' },
+      { id: 'usurpation', weight: 82, label: 'Neutralize Prince Edric and compel Eldar’s recognition' },
+      { id: 'wealth', weight: 72, label: 'Preserve Goldmere and Ironvale tax receipts' }
+    ]
+  },
+  {
+    id: 'edric_aldricson',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    traits: { ambition: 80, honor: 74, cruelty: 28, pragmatism: 64, paranoia: 58, piety: 62, martial: 72, diplomacy: 70 },
+    voiceProfile: { register: 'Hereditary Lion Heir', cadence: 'Earnest, proud, stung by slights to his birthright', formality: 'princely_proud', forbiddenTone: 'cynical mockery' },
+    goals: [
+      { id: 'dynastic_security', weight: 92, label: 'Vindicate King Aldric III’s Last Testament' },
+      { id: 'vengeance', weight: 74, label: 'Break Queen Isolde’s regency hold over Lion Square' }
+    ]
+  },
+  {
+    id: 'roderic_vael',
+    polityId: 'valedorn',
+    locationId: 'ironvale',
+    traits: { ambition: 84, honor: 62, cruelty: 58, pragmatism: 88, paranoia: 64, piety: 44, martial: 89, diplomacy: 60 },
+    voiceProfile: { register: 'Iron Duke of Order', cadence: 'Metallic, curt, intolerant of disorder', formality: 'iron_command', forbiddenTone: 'sentimental hesitation' },
+    goals: [
+      { id: 'usurpation', weight: 86, label: 'Impose military regency over the fractured Valedorn marches' },
+      { id: 'territorial_expansion', weight: 78, label: 'Control Ironvale foundries and Blackfen Causeway' }
+    ]
+  },
+  {
+    id: 'elsbeth_goldmere',
+    polityId: 'valedorn',
+    locationId: 'goldmere',
+    traits: { ambition: 62, honor: 76, cruelty: 18, pragmatism: 92, paranoia: 48, piety: 58, martial: 35, diplomacy: 88 },
+    voiceProfile: { register: 'Elector of the Harvest', cadence: 'Commercial, shrewd, attentive to convoy tonnage', formality: 'guild_aristocrat', forbiddenTone: 'reckless warmongering' },
+    goals: [
+      { id: 'wealth', weight: 94, label: 'Keep Goldmere grain barges moving safely north and south' },
+      { id: 'survival', weight: 82, label: 'Prevent famine riots across the river valley' },
+      { id: 'dynastic_security', weight: 72, label: 'Back whichever Elector bloc guarantees road peace' }
+    ]
+  },
+  {
+    id: 'oswin_ironholt',
+    polityId: 'valedorn',
+    locationId: 'ironvale',
+    traits: { ambition: 64, honor: 72, cruelty: 30, pragmatism: 86, paranoia: 54, piety: 46, martial: 66, diplomacy: 72 },
+    voiceProfile: { register: 'Elector of the Foundries', cadence: 'Gravelly, practical, focused on steel contracts', formality: 'industrial_lord', forbiddenTone: 'ornate poetry' },
+    goals: [
+      { id: 'wealth', weight: 88, label: 'Protect Ironvale smelters and toll revenues' },
+      { id: 'survival', weight: 76, label: 'Avoid being crushed between Valedorn and Aurevannis' }
+    ]
+  },
+  {
+    id: 'darius_varkhan',
+    polityId: 'ashen',
+    locationId: 'aurevannis',
+    traits: { ambition: 94, honor: 58, cruelty: 62, pragmatism: 90, paranoia: 68, piety: 40, martial: 88, diplomacy: 78 },
+    voiceProfile: { register: 'Emperor of the Iron Sun', cadence: 'Architectural, imperial, unsentimental', formality: 'autocratic_grand', forbiddenTone: 'petty bickering' },
+    goals: [
+      { id: 'territorial_expansion', weight: 92, label: 'Extend Ashen road bureaus northward while Valedorn fractures' },
+      { id: 'wealth', weight: 84, label: 'Dominate continental steel and salt pricing' },
+      { id: 'dynastic_security', weight: 80, label: 'Ensure Aurevannis legions remain solvent and disciplined' }
+    ]
+  },
+  {
+    id: 'severan_korr',
+    polityId: 'ashen',
+    locationId: 'aurevannis',
+    traits: { ambition: 72, honor: 70, cruelty: 54, pragmatism: 86, paranoia: 52, piety: 36, martial: 94, diplomacy: 54 },
+    voiceProfile: { register: 'Ashen Imperial Marshal', cadence: 'Disciplined, campaign-hardened', formality: 'legion_brief', forbiddenTone: 'loose chatter' },
+    goals: [
+      { id: 'territorial_expansion', weight: 88, label: 'Press Ashen forward supply depots toward Ironvale' },
+      { id: 'loyalty_duty', weight: 82, label: 'Deliver decisive victories to Emperor Darius' }
+    ]
+  },
+  {
+    id: 'talia_ordel',
+    polityId: 'ordel',
+    locationId: 'tiravel',
+    traits: { ambition: 68, honor: 74, cruelty: 22, pragmatism: 93, paranoia: 54, piety: 50, martial: 44, diplomacy: 91 },
+    voiceProfile: { register: 'River-Empress of the Ledger', cadence: 'Fluent, contractual, calculating', formality: 'mercantile_sovereign', forbiddenTone: 'brutal bluster' },
+    goals: [
+      { id: 'wealth', weight: 95, label: 'Control river grain tariffs from Tiravel to Goldmere' },
+      { id: 'dynastic_security', weight: 78, label: 'Keep Valedorn succession balanced without hegemony' }
+    ]
+  },
+  {
+    id: 'yseld_avarenne',
+    polityId: 'avarran',
+    locationId: 'falcrest',
+    traits: { ambition: 74, honor: 80, cruelty: 26, pragmatism: 82, paranoia: 50, piety: 72, martial: 64, diplomacy: 86 },
+    voiceProfile: { register: 'White Alder Sovereign', cadence: 'High-born, poised, treaty-minded', formality: 'high_imperial', forbiddenTone: 'vulgar haste' },
+    goals: [
+      { id: 'dynastic_security', weight: 86, label: 'Guard Avarran western passes and Silvercross trade' },
+      { id: 'loyalty_duty', weight: 78, label: 'Uphold Continental Compact balance of crowns' }
+    ]
+  },
+  {
+    id: 'arslan_temur',
+    polityId: 'steppe',
+    locationId: 'ordu_tengir',
+    traits: { ambition: 86, honor: 66, cruelty: 56, pragmatism: 84, paranoia: 58, piety: 48, martial: 93, diplomacy: 64 },
+    voiceProfile: { register: 'Great Khagan of the Open Sky', cadence: 'Wide, stark, unsentimental', formality: 'steppe_sovereign', forbiddenTone: 'bureaucratic jargon' },
+    goals: [
+      { id: 'territorial_expansion', weight: 90, label: 'Probe eastern frontier passes for tribute and pasture' },
+      { id: 'wealth', weight: 78, label: 'Extract silver levies from eastern caravans' }
+    ]
+  },
+  {
+    id: 'veyra_sorn',
+    polityId: 'valedorn',
+    locationId: 'blackfen',
+    traits: { ambition: 74, honor: 62, cruelty: 42, pragmatism: 70, paranoia: 68, piety: 66, martial: 62, diplomacy: 80 },
+    voiceProfile: { register: 'The Ashen Voice', cadence: 'Incendiary, spare, grounded in empty hearths', formality: 'populist_stark', forbiddenTone: 'aristocratic condescension' },
+    goals: [
+      { id: 'vengeance', weight: 88, label: 'Punish grain hoarders and predatory toll-barons' },
+      { id: 'survival', weight: 86, label: 'Feed displaced villagers across the Valedorn marches' }
+    ]
+  }
+]);
+
+const INITIAL_DIRECTED_EDGES = Object.freeze([
+  // Eldar <-> Core Domain & Foreign Actors (directed A -> B independent of B -> A)
+  { fromId: 'aliya_jamiyeva', toId: 'eldar_garamov', trust: 92, loyalty: 95, affection: 90, respect: 90, fear: 6, rivalry: 4, bondType: 'sovereign_spouse', reason: 'Joint Pillars of Blackthorne Keep & Standing Regency Writ' },
+  { fromId: 'eldar_garamov', toId: 'aliya_jamiyeva', trust: 94, loyalty: 96, affection: 92, respect: 94, fear: 4, rivalry: 2, bondType: 'sovereign_spouse', reason: 'Entrusted Great Seal and Winter Granary Ledger' },
+  { fromId: 'cedric_ravenshield', toId: 'eldar_garamov', trust: 88, loyalty: 94, affection: 58, respect: 92, fear: 12, rivalry: 8, bondType: 'sworn_brotherhood', reason: '60-Day Defensive Charter & Black Banner Founding Oath' },
+  { fromId: 'eldar_garamov', toId: 'cedric_ravenshield', trust: 90, loyalty: 92, affection: 60, respect: 90, fear: 6, rivalry: 5, bondType: 'sworn_brotherhood', reason: 'Trusted Second-in-Command of the 1,000 Sworn' },
+  { fromId: 'serella_garamov', toId: 'eldar_garamov', trust: 84, loyalty: 90, affection: 74, respect: 86, fear: 8, rivalry: 6, bondType: 'house_kin', reason: 'Custodian of the Authenticated Garamov Compact' },
+  { fromId: 'cassian_garamov', toId: 'eldar_garamov', trust: 44, loyalty: 50, affection: 36, respect: 62, fear: 34, rivalry: 58, bondType: 'strained_kin', reason: 'Shadowed by Veiled Court correspondence & Upper Keep ambition' },
+  { fromId: 'eldar_garamov', toId: 'cassian_garamov', trust: 48, loyalty: 62, affection: 42, respect: 54, fear: 10, rivalry: 32, bondType: 'watchful_kin', reason: 'Kin of House Garamov under Odran Voss cipher observation' },
+  { fromId: 'odran_voss', toId: 'eldar_garamov', trust: 82, loyalty: 90, affection: 40, respect: 86, fear: 18, rivalry: 4, bondType: 'sworn_officer', reason: 'Director of the Blackthorne Cipher Ring' },
+  { fromId: 'rovan_iii', toId: 'eldar_garamov', trust: 46, loyalty: 34, affection: 32, respect: 74, fear: 38, rivalry: 64, bondType: 'compact_rival', reason: 'Cousin-King coveting mountain suzerainty across Frostgate' },
+  { fromId: 'eldar_garamov', toId: 'rovan_iii', trust: 42, loyalty: 38, affection: 30, respect: 66, fear: 24, rivalry: 56, bondType: 'compact_rival', reason: 'Guards the 565 km closed frontier against Rimegard encroachment' },
+  { fromId: 'isolde_valemont', toId: 'eldar_garamov', trust: 44, loyalty: 28, affection: 26, respect: 76, fear: 44, rivalry: 52, bondType: 'contested_crown', reason: 'Seeks Black Banner deterrence to validate Valedorn regency' },
+  { fromId: 'edric_aldricson', toId: 'eldar_garamov', trust: 58, loyalty: 40, affection: 42, respect: 72, fear: 28, rivalry: 34, bondType: 'claimant_peer', reason: 'Hopes Eldar upholds Aldric III’s hereditary testament' },
+  { fromId: 'elsbeth_goldmere', toId: 'eldar_garamov', trust: 66, loyalty: 52, affection: 48, respect: 78, fear: 22, rivalry: 14, bondType: 'trade_partner', reason: 'Relies on reliable silver payments & Blackfen road protection' },
+  { fromId: 'oswin_ironholt', toId: 'eldar_garamov', trust: 58, loyalty: 46, affection: 36, respect: 74, fear: 28, rivalry: 22, bondType: 'elector_peer', reason: 'Weighs Ironvale foundry tolls against northern steel demand' },
+  { fromId: 'darius_varkhan', toId: 'eldar_garamov', trust: 38, loyalty: 20, affection: 18, respect: 78, fear: 32, rivalry: 46, bondType: 'imperial_counterweight', reason: 'Respects Blackthorne order while expanding Ashen road reach' },
+  { fromId: 'talia_ordel', toId: 'eldar_garamov', trust: 62, loyalty: 44, affection: 44, respect: 76, fear: 20, rivalry: 18, bondType: 'mercantile_envoy', reason: 'Values Garamov neutral counterbalance against Valedorn' },
+  // Inter-NPC Politics (non-player directed relationships)
+  { fromId: 'isolde_valemont', toId: 'edric_aldricson', trust: 18, loyalty: 12, affection: 16, respect: 42, fear: 48, rivalry: 88, bondType: 'succession_rivals', reason: 'Direct clash over the Lion Crown of Valedorn' },
+  { fromId: 'edric_aldricson', toId: 'isolde_valemont', trust: 14, loyalty: 10, affection: 12, respect: 48, fear: 40, rivalry: 90, bondType: 'succession_rivals', reason: 'Accuses Isolde of usurping Aldric III’s Last Testament' },
+  { fromId: 'rovan_iii', toId: 'isolde_valemont', trust: 34, loyalty: 20, affection: 22, respect: 60, fear: 28, rivalry: 62, bondType: 'imperial_tension', reason: 'Distrusts Valedorn centralization over northern crowns' },
+  { fromId: 'darius_varkhan', toId: 'isolde_valemont', trust: 26, loyalty: 14, affection: 14, respect: 64, fear: 24, rivalry: 76, bondType: 'imperial_rivals', reason: 'Exploits Valedorn interregnum to push Ashen influence north' },
+  { fromId: 'hadran_keld', toId: 'rovan_iii', trust: 76, loyalty: 86, affection: 48, respect: 80, fear: 24, rivalry: 14, bondType: 'marshal_sovereign', reason: 'Commands Garam’s 29,000-strong winter army' },
+  { fromId: 'severan_korr', toId: 'darius_varkhan', trust: 72, loyalty: 84, affection: 36, respect: 86, fear: 38, rivalry: 18, bondType: 'marshal_sovereign', reason: 'Leads Aurevannis forward field legions' },
+  { fromId: 'veyra_sorn', toId: 'isolde_valemont', trust: 8, loyalty: 6, affection: 6, respect: 24, fear: 32, rivalry: 92, bondType: 'insurgent_foe', reason: 'Blames Valedorn taxation and grain hoarding for empty hearths' }
+]);
+
+const INITIAL_DIPLOMATIC_PACTS = Object.freeze([
+  {
+    id: 'pact_garamov_compact',
+    parties: ['garamov_domain', 'garam'],
+    type: 'non_aggression',
+    status: 'active',
+    signedDay: 1,
+    expiresDay: 365,
+    breachedBy: null,
+    terms: 'Ancient Garamov Compact: 565 km closed frontier & mutual non-encroachment.'
+  },
+  {
+    id: 'pact_goldmere_grain_charter',
+    parties: ['garamov_domain', 'ordel'],
+    type: 'alliance',
+    status: 'active',
+    signedDay: 1,
+    expiresDay: 180,
+    breachedBy: null,
+    terms: 'River-and-Pass Grain Charter guaranteeing silver settlement at Frostgate Yard.'
+  },
+  {
+    id: 'pact_valedorn_ashen_rivalry',
+    parties: ['valedorn', 'ashen'],
+    type: 'rivalry',
+    status: 'active',
+    signedDay: 1,
+    expiresDay: 365,
+    breachedBy: null,
+    terms: 'Contested Ironvale & Southern March tariff rivalry following Aldric III’s death.'
+  },
+  {
+    id: 'pact_garam_valedorn_tension',
+    parties: ['garam', 'valedorn'],
+    type: 'rivalry',
+    status: 'active',
+    signedDay: 1,
+    expiresDay: 365,
+    breachedBy: null,
+    terms: 'Northern Crowns dispute Valedorn regency summons during winter interregnum.'
+  },
+  {
+    id: 'pact_veiled_court_conspiracy',
+    parties: ['garamov_domain', 'valedorn'],
+    type: 'secret_conspiracy',
+    status: 'active',
+    signedDay: 1,
+    expiresDay: 120,
+    breachedBy: null,
+    terms: 'Unverified Veiled Court back-channel touching Upper Keep ciphers (Odran Voss watch).'
+  }
+]);
+
+function clamp(val, min, max) {
+  if (!Number.isFinite(val)) return min;
+  return Math.max(min, Math.min(max, val));
+}
+
+function round1(val) {
+  return Math.round((Number(val) || 0) * 10) / 10;
+}
+
+export function makeDirectedEdgeKey(fromId, toId) {
+  return `${fromId}->${toId}`;
+}
+
+function computeDistanceKm(graph, fromNodeId, toNodeId) {
+  if (!fromNodeId || !toNodeId || fromNodeId === toNodeId) return 0;
+  if (graph && typeof graph.findPath === 'function') {
+    const res = graph.findPath(fromNodeId, toNodeId, { hasDomainPermit: true, forceViolation: true });
+    if (res && Number.isFinite(res.totalKm)) return Math.round(res.totalKm);
+    const a = graph.getNode?.(fromNodeId);
+    const b = graph.getNode?.(toNodeId);
+    if (a && b) return Math.round(Math.hypot(a.x - b.x, a.y - b.y) * 0.18);
+  }
+  return 320;
+}
+
+/**
+ * Create the complete, canonical Sprint 4 Living Realm state coupled to
+ * ProvinceGraph, Economy, Logistics, and Politics.
+ */
+export function createInitialLivingRealmState(graph, economy, logistics, politics) {
+  const tradeRoutes = CANON_TRADE_CORRIDORS.map(r => {
+    const edges = [];
+    for (let i = 0; i < r.nodes.length - 1; i++) {
+      edges.push([r.nodes[i], r.nodes[i + 1]]);
+    }
+    return {
+      id: r.id,
+      name: r.name,
+      commodity: r.commodity,
+      nodes: [...r.nodes],
+      edges,
+      baseFlowSM: r.baseFlowSM,
+      currentFlowRatio: 1.0,
+      status: 'open', // open | strained | disrupted | blockaded
+      disruptionReason: null,
+      pricePressurePct: 0,
+      criticalForDomain: r.criticalForDomain
+    };
+  });
+
+  const settlementStates = {};
+  for (const s of CANON_SETTLEMENTS) {
+    const baseScarcity = s.id === 'blackfen' ? 18 : s.id === 'valedorn_city' ? 14 : s.polityId === 'garamov_domain' ? 8 : 12;
+    const baseUnrest = s.id === 'valedorn_city' ? 24 : s.id === 'blackfen' ? 20 : s.polityId === 'garamov_domain' ? 6 : 12;
+    settlementStates[s.id] = {
+      id: s.id,
+      name: s.name,
+      ownerPolityId: s.polityId,
+      foodBalanceT: s.polityId === 'garamov_domain'
+        ? Math.round((economy?.grainStoresT || 1900) / 3)
+        : Math.max(120, Math.round((s.population || 2000) * 0.08)),
+      scarcityLevel: baseScarcity,
+      unrest: baseUnrest,
+      garrisonReadiness: s.polityId === 'garamov_domain' ? 92 : 80,
+      manpowerPool: s.id === 'blackthorne_keep'
+        ? 1900
+        : Math.max(80, Math.round((s.population || 1500) * 0.06)),
+      tradeIntegrity: 100,
+      underSiege: false
+    };
+  }
+
+  const polityPolitics = {};
+  for (const pol of POLITIES) {
+    const isDomain = pol.id === 'garamov_domain';
+    const isValedorn = pol.id === 'valedorn';
+    polityPolitics[pol.id] = {
+      polityId: pol.id,
+      name: pol.name,
+      legitimacy: isDomain ? 84 : isValedorn ? 52 : pol.id === 'garam' ? 76 : pol.id === 'ashen' ? 80 : 72,
+      warExhaustion: isValedorn ? 22 : pol.id === 'hollow_crown' ? 10 : 6,
+      treasurySolvency: isDomain ? 86 : isValedorn ? 62 : 76,
+      conspiracyPressure: isValedorn ? 46 : isDomain ? 18 : 16,
+      vassalLoyaltyAvg: isDomain ? 84 : isValedorn ? 54 : 74,
+      successionRisk: isValedorn ? 'elevated' : 'low', // low | elevated | critical
+      commanderLeverage: isDomain
+        ? { cedric_ravenshield: 46 }
+        : pol.id === 'garam'
+          ? { hadran_keld: 52 }
+          : pol.id === 'ashen'
+            ? { severan_korr: 50 }
+            : isValedorn
+              ? { garrick_vane: 44 }
+              : {}
+    };
+  }
+
+  const diplomaticPacts = INITIAL_DIPLOMATIC_PACTS.map(p => ({
+    ...p,
+    parties: [...p.parties]
+  }));
+
+  const directedRelationships = {};
+  for (const e of INITIAL_DIRECTED_EDGES) {
+    const key = makeDirectedEdgeKey(e.fromId, e.toId);
+    directedRelationships[key] = {
+      fromId: e.fromId,
+      toId: e.toId,
+      trust: e.trust,
+      loyalty: e.loyalty,
+      affection: e.affection,
+      respect: e.respect,
+      fear: e.fear,
+      rivalry: e.rivalry,
+      bondType: e.bondType,
+      activeModifiers: [
+        {
+          id: `init_${e.fromId}_${e.toId}`,
+          label: e.reason,
+          axis: 'trust',
+          delta: e.trust >= 60 ? 12 : -8,
+          decayPerMonth: 0,
+          permanent: true,
+          sourceEventId: 'ev_canon_dawn_watch'
+        }
+      ]
+    };
+  }
+
+  const npcAgents = {};
+  const epistemicKnowledge = {};
+  for (const prof of AUTONOMOUS_AGENT_PROFILES) {
+    npcAgents[prof.id] = {
+      id: prof.id,
+      polityId: prof.polityId,
+      locationId: prof.locationId,
+      traitVector: { ...prof.traits },
+      voiceProfile: { ...prof.voiceProfile },
+      goalStack: prof.goals.map((g, idx) => ({ ...g, priority: idx + 1 })),
+      lastAction: null,
+      lastActionDay: 0,
+      leverageScore: prof.id === 'cedric_ravenshield' ? 46 : prof.id === 'hadran_keld' ? 52 : prof.id === 'severan_korr' ? 50 : 35
+    };
+    epistemicKnowledge[prof.id] = {
+      knownFacts: [
+        {
+          id: `fact_dawn_${prof.id}`,
+          eventId: 'ev_canon_dawn_watch',
+          summary: prof.polityId === 'garamov_domain'
+            ? 'Campaign Day 1 Dawn Watch: Eldar Garamov holds Blackthorne Keep with 200 active Black Banner cadre and 1,900 t winter grain.'
+            : 'King Aldric III has died in Valedorn; four of seven Elector votes are required for High Throne recognition.',
+          source: prof.polityId === 'garamov_domain' ? 'Blackthorne Keep Ledger' : 'Continental Herald',
+          tick: 0,
+          day: 1,
+          confidence: 0.98,
+          originNodeId: prof.locationId,
+          tags: ['canon_opening', 'succession']
+        }
+      ],
+      knownRumors: prof.id === 'odran_voss' || prof.id === 'cassian_garamov'
+        ? [
+          {
+            id: `rumor_veiled_${prof.id}`,
+            eventId: 'ev_veiled_whispers',
+            summary: 'Unsealed Veiled Court ciphers are circulating between Valedorn and the northern toll-houses.',
+            source: 'Cipher Informant',
+            tick: 0,
+            day: 1,
+            confidence: 0.62,
+            originNodeId: 'valedorn_city',
+            tags: ['intrigue', 'conspiracy']
+          }
+        ]
+        : [],
+      knownSecrets: prof.id === 'cassian_garamov'
+        ? [
+          {
+            id: 'secret_cassian_veiled',
+            eventId: 'ev_veiled_whispers',
+            summary: 'Cassian Garamov exchanged unsigned letters with Severic Nhal regarding Upper Keep brokerage.',
+            source: 'Firsthand',
+            tick: 0,
+            day: 1,
+            confidence: 1.0,
+            originNodeId: 'blackthorne_keep',
+            tags: ['secret', 'leverage']
+          }
+        ]
+        : []
+    };
+  }
+
+  return {
+    schemaVersion: SAVE_SCHEMA_VERSION,
+    tickCounter: 0,
+    eventSequence: 1,
+    seasonModifiers: {
+      season: 'Late Autumn',
+      harvestYieldMult: 1.0,
+      roadAttritionMult: 1.0,
+      campaignSupplyCostMult: 1.0
+    },
+    tradeRoutes,
+    settlementStates,
+    polityPolitics,
+    diplomaticPacts,
+    directedRelationships,
+    epistemicKnowledge,
+    pendingDispatches: [],
+    npcAgents,
+    causalEvents: [
+      {
+        id: 'ev_canon_dawn_watch',
+        type: 'SUCCESSION_OPENING',
+        day: 1,
+        tick: 0,
+        title: 'Death of King Aldric III at Dawn Watch',
+        summary: 'Valedorn’s High Throne falls vacant at 06:00 while Grand Duke Eldar Garamov stands at Blackthorne Keep with 200 sworn cadre.',
+        causeEventId: null,
+        rootCauses: [],
+        affectedEntities: ['valedorn', 'garamov_domain', 'garam', 'ashen'],
+        stateMutations: ['polityPolitics.valedorn.legitimacy=52', 'polityPolitics.valedorn.conspiracyPressure=46'],
+        cooldownKey: 'opening_dawn_watch'
+      }
+    ],
+    eventCooldowns: { opening_dawn_watch: 9999 },
+    lastTickReport: {
+      day: 1,
+      passesExecuted: [],
+      disruptedRoutes: 0,
+      highUnrestSettlements: 0,
+      npcDecisionsMade: 0,
+      causalEventsEmitted: 0,
+      dispatchesDelivered: 0,
+      supplyLineIntact: true
+    }
+  };
+}
+
+/**
+ * Ensure an NPC has a living-realm agent profile & epistemic record even if not in the initial 18.
+ */
+export function ensureNpcEpistemicRecord(state, npcId) {
+  const lr = state?.livingRealm;
+  if (!lr || !npcId) return null;
+  if (!lr.epistemicKnowledge[npcId]) {
+    const ch = CANON_CHARACTERS.find(c => c.id === npcId);
+    lr.epistemicKnowledge[npcId] = {
+      knownFacts: [
+        {
+          id: `fact_init_${npcId}`,
+          eventId: 'ev_canon_dawn_watch',
+          summary: 'King Aldric III is dead; Valedorn’s High Throne awaits four of seven Elector votes.',
+          source: 'Regional Herald',
+          tick: lr.tickCounter || 0,
+          day: (state.meta?.totalDaysElapsed || 0) + 1,
+          confidence: 0.9,
+          originNodeId: ch?.locationId || 'valedorn_city',
+          tags: ['succession']
+        }
+      ],
+      knownRumors: [],
+      knownSecrets: []
+    };
+  }
+  return lr.epistemicKnowledge[npcId];
+}
+
+export function getNpcEpistemicView(state, npcId) {
+  const rec = ensureNpcEpistemicRecord(state, npcId);
+  if (!rec) return { knownFacts: [], knownRumors: [], knownSecrets: [] };
+  return {
+    knownFacts: rec.knownFacts || [],
+    knownRumors: rec.knownRumors || [],
+    knownSecrets: rec.knownSecrets || []
+  };
+}
+
+/**
+ * Retrieve directed pairwise relationship A -> B (strictly independent of B -> A).
+ */
+export function getDirectedRelationship(state, fromId, toId) {
+  const lr = state?.livingRealm;
+  if (!lr || !fromId || !toId) return null;
+  const key = makeDirectedEdgeKey(fromId, toId);
+  if (lr.directedRelationships[key]) return lr.directedRelationships[key];
+
+  // Lazily derive from canonical base relation without overwriting reverse direction
+  const ch = CANON_CHARACTERS.find(c => c.id === fromId);
+  const mem = toId === 'eldar_garamov' ? state.npcMemories?.[fromId] : null;
+  const baseTrust = mem?.trust ?? ch?.initialRelation?.trust ?? 50;
+  const baseStanding = mem?.standing ?? ch?.initialRelation?.standing ?? 50;
+  const baseDet = mem?.deterrence ?? ch?.initialRelation?.deterrence ?? 50;
+
+  lr.directedRelationships[key] = {
+    fromId,
+    toId,
+    trust: baseTrust,
+    loyalty: mem?.loyalty ?? (ch?.polityId === 'garamov_domain' ? 76 : 42),
+    affection: mem?.affection ?? (fromId === 'aliya_jamiyeva' ? 90 : 42),
+    respect: mem?.respect ?? Math.round((baseTrust + baseStanding) * 0.5),
+    fear: mem?.fear ?? Math.round(baseDet * 0.55),
+    rivalry: Math.max(0, Math.min(100, 60 - Math.round(baseTrust * 0.6))),
+    bondType: ch?.polityId === 'garamov_domain' ? 'sworn_household' : 'diplomatic_peer',
+    activeModifiers: [
+      {
+        id: `base_${fromId}_${toId}`,
+        label: ch?.polityId === 'garamov_domain' ? 'Sworn Household Oath' : 'Continental Compact Standing',
+        axis: 'trust',
+        delta: ch?.polityId === 'garamov_domain' ? 10 : 4,
+        decayPerMonth: 0,
+        permanent: true,
+        sourceEventId: 'ev_canon_dawn_watch'
+      }
+    ]
+  };
+  return lr.directedRelationships[key];
+}
+
+/**
+ * Mutate a directed relationship edge A -> B and attach an auditable active modifier.
+ * Also syncs downward into state.npcMemories[fromId] when toId === 'eldar_garamov'.
+ */
+export function recordDirectedRelationshipDelta(state, fromId, toId, deltas = {}, modifier = null) {
+  const edge = getDirectedRelationship(state, fromId, toId);
+  if (!edge) return null;
+
+  const axes = ['trust', 'loyalty', 'affection', 'respect', 'fear', 'rivalry'];
+  for (const ax of axes) {
+    if (Number.isFinite(deltas[ax])) {
+      edge[ax] = clamp(Math.round(edge[ax] + deltas[ax]), 0, 100);
+    }
+  }
+  if (modifier && modifier.label) {
+    const modId = modifier.id || `mod_${fromId}_${toId}_${state.meta?.totalDaysElapsed || 0}_${edge.activeModifiers.length}`;
+    const existing = edge.activeModifiers.find(m => m.label === modifier.label);
+    if (existing) {
+      existing.delta = clamp(existing.delta + (modifier.delta || 0), -50, 50);
+    } else {
+      edge.activeModifiers.unshift({
+        id: modId,
+        label: String(modifier.label).slice(0, 110),
+        axis: modifier.axis || 'trust',
+        delta: Math.round(Number(modifier.delta) || 0),
+        decayPerMonth: Number.isFinite(modifier.decayPerMonth) ? modifier.decayPerMonth : 1,
+        permanent: Boolean(modifier.permanent),
+        sourceEventId: modifier.sourceEventId || null
+      });
+      if (edge.activeModifiers.length > 10) edge.activeModifiers.length = 10;
+    }
+  }
+
+  // Keep player-facing npcMemories synchronized when an NPC's attitude toward Eldar changes
+  if (toId === 'eldar_garamov' && state.npcMemories?.[fromId]) {
+    const rec = state.npcMemories[fromId];
+    rec.trust = edge.trust;
+    rec.loyalty = edge.loyalty;
+    rec.affection = edge.affection;
+    rec.respect = edge.respect;
+    rec.fear = edge.fear;
+    if (Number.isFinite(deltas.rivalry) && deltas.rivalry > 0) {
+      rec.resentment = clamp((rec.resentment ?? 10) + Math.round(deltas.rivalry * 0.7), 0, 100);
+    }
+  }
+  return edge;
+}
+
+/**
+ * Write a structured, bounded two-tier episodic memory directly into an NPC's record
+ * and consolidate high-salience items into semanticMemories[].
+ */
+export function writeNpcEpisodicMemory(state, npcId, entry) {
+  if (!state?.npcMemories || !npcId || !entry?.summary) return null;
+  const rec = state.npcMemories[npcId];
+  if (!rec) return null;
+  if (!Array.isArray(rec.episodic)) rec.episodic = [];
+  if (!Array.isArray(rec.semanticMemories)) rec.semanticMemories = [];
+  if (!Array.isArray(rec.memories)) rec.memories = [];
+
+  const day = entry.day ?? ((state.meta?.totalDaysElapsed || 0) + 1);
+  const tick = entry.tick ?? (state.livingRealm?.tickCounter || 0);
+  const salience = clamp(Number(entry.salience ?? 0.65), 0.1, 1.0);
+  const emotionalImpact = clamp(Number(entry.emotionalImpact ?? 0), -1.0, 1.0);
+  const memObj = {
+    id: entry.id || `ep_${npcId}_d${day}_${rec.episodic.length + 1}`,
+    tick,
+    day,
+    issuedDay: day,
+    kind: String(entry.kind || 'WORLD_EVENT').toUpperCase(),
+    actorIds: Array.isArray(entry.actorIds) ? [...entry.actorIds] : ['eldar_garamov'],
+    summary: String(entry.summary).slice(0, 220),
+    emotionalImpact,
+    salience,
+    importance: salience,
+    decayRate: clamp(Number(entry.decayRate ?? 0.04), 0.0, 0.25),
+    tags: Array.isArray(entry.tags) ? [...entry.tags] : ['campaign'],
+    sourceEventId: entry.sourceEventId || null,
+    resolved: false
+  };
+
+  // Deduplicate by sourceEventId or identical summary
+  if (!rec.episodic.some(e => (memObj.sourceEventId && e.sourceEventId === memObj.sourceEventId) || e.summary === memObj.summary)) {
+    rec.episodic.unshift(memObj);
+    rec.memories.unshift(`[Day ${day}] ${memObj.summary.slice(0, 150)}`);
+  }
+
+  // Consolidate high-salience turning points into semantic long-term memory
+  if (salience >= 0.72) {
+    const semSummary = `[${memObj.kind}] ${memObj.summary}`;
+    if (!rec.semanticMemories.some(sm => sm.summary === semSummary)) {
+      rec.semanticMemories.unshift({
+        id: `sem_${memObj.id}`,
+        day,
+        beliefType: emotionalImpact < -0.35 ? 'grudge' : emotionalImpact > 0.35 ? 'vow' : 'turning_point',
+        summary: semSummary,
+        salience,
+        sourceEventId: memObj.sourceEventId
+      });
+    }
+  }
+
+  // Keep memory arrays strictly bounded (salience-pruned)
+  if (rec.episodic.length > 40) {
+    rec.episodic.sort((a, b) => (b.salience ?? b.importance ?? 0.5) - (a.salience ?? a.importance ?? 0.5) || (b.day ?? 0) - (a.day ?? 0));
+    rec.episodic.length = 40;
+  }
+  if (rec.semanticMemories.length > 24) {
+    rec.semanticMemories.length = 24;
+  }
+  if (rec.memories.length > 40) {
+    rec.memories.length = 40;
+  }
+  return memObj;
+}
+
+/**
+ * Broadcast an event into the epistemic propagation layer.
+ * Local NPCs at originNodeId learn immediately (0-day delay).
+ * Distant NPCs learn ONLY when a physical courier reaches their node (~55 km/day).
+ */
+export function queueEpistemicEvent(state, graph, {
+  eventId,
+  summary,
+  originNodeId = 'blackthorne_keep',
+  source = 'Campaign Dispatch',
+  kind = 'fact', // fact | rumor | secret
+  confidence = 0.92,
+  tags = [],
+  targetNpcIds = null,
+  secretHolders = null
+}) {
+  const lr = state?.livingRealm;
+  if (!lr || !summary) return 0;
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const tick = lr.tickCounter || 0;
+  const recipients = Array.isArray(targetNpcIds)
+    ? targetNpcIds
+    : (kind === 'secret' && Array.isArray(secretHolders) ? secretHolders : Object.keys(lr.npcAgents));
+
+  let queuedCount = 0;
+  for (const npcId of recipients) {
+    const agent = lr.npcAgents[npcId];
+    const ch = CANON_CHARACTERS.find(c => c.id === npcId);
+    const npcLoc = agent?.locationId || ch?.locationId || 'valedorn_city';
+    const distKm = computeDistanceKm(graph, originNodeId, npcLoc);
+    const travelDays = distKm <= 25 ? 0 : Math.min(18, Math.max(1, Math.ceil(distKm / 55)));
+
+    const payload = {
+      id: `epk_${eventId || tick}_${npcId}_${kind}`,
+      eventId: eventId || `ev_manual_${tick}`,
+      summary: String(summary).slice(0, 220),
+      source,
+      tick,
+      day: currentDay + travelDays,
+      confidence: clamp(confidence - travelDays * 0.02, 0.35, 1.0),
+      originNodeId,
+      tags: Array.isArray(tags) ? [...tags] : []
+    };
+
+    if (travelDays === 0) {
+      deliverEpistemicItem(state, npcId, kind, payload);
+    } else {
+      lr.pendingDispatches.push({
+        id: `disp_${payload.id}`,
+        npcId,
+        kind,
+        deliverOnDay: currentDay + travelDays,
+        distanceKm: distKm,
+        payload
+      });
+      queuedCount++;
+    }
+  }
+  // Cap dispatch queue while preserving earliest-due dispatches in flight
+  if (lr.pendingDispatches.length > 600) {
+    lr.pendingDispatches.sort((a, b) => a.deliverOnDay - b.deliverOnDay);
+    lr.pendingDispatches.length = 600;
+  }
+  return queuedCount;
+}
+
+function deliverEpistemicItem(state, npcId, kind, payload) {
+  const rec = ensureNpcEpistemicRecord(state, npcId);
+  if (!rec) return false;
+  const bucket = kind === 'secret' ? rec.knownSecrets : kind === 'rumor' ? rec.knownRumors : rec.knownFacts;
+  if (bucket.some(x => x.eventId === payload.eventId && x.summary === payload.summary)) return false;
+  bucket.unshift(payload);
+  if (bucket.length > 24) bucket.length = 24;
+  return true;
+}
+
+function appendCausalEvent(state, graph, ev) {
+  const lr = state.livingRealm;
+  const day = (state.meta?.totalDaysElapsed || 0) + 1;
+  const key = ev.cooldownKey || `${ev.type}_${ev.primaryEntityId || 'realm'}`;
+  const cooldownUntil = lr.eventCooldowns[key] || 0;
+  if (day < cooldownUntil) return null;
+
+  lr.eventSequence = (lr.eventSequence || 1) + 1;
+  const id = `ev_d${day}_${lr.eventSequence}_${ev.type.toLowerCase()}`;
+  if (lr.causalEvents.some(existing => existing.id === id)) return null;
+
+  const fullEvent = {
+    id,
+    type: ev.type,
+    day,
+    tick: lr.tickCounter || 0,
+    title: ev.title,
+    summary: ev.summary,
+    causeEventId: ev.causeEventId || null,
+    rootCauses: Array.isArray(ev.rootCauses) ? [...ev.rootCauses] : (ev.causeEventId ? [ev.causeEventId] : []),
+    affectedEntities: Array.isArray(ev.affectedEntities) ? [...ev.affectedEntities] : [],
+    stateMutations: Array.isArray(ev.stateMutations) ? [...ev.stateMutations] : [],
+    cooldownKey: key
+  };
+
+  lr.causalEvents.unshift(fullEvent);
+  if (lr.causalEvents.length > 120) lr.causalEvents.length = 120;
+  lr.eventCooldowns[key] = day + (ev.cooldownDays || 10);
+
+  // Propagate to NPC epistemic knowledge over ProvinceGraph
+  queueEpistemicEvent(state, graph, {
+    eventId: id,
+    summary: `${fullEvent.title}: ${fullEvent.summary}`,
+    originNodeId: ev.originNodeId || 'blackthorne_keep',
+    source: ev.source || 'Campaign Courier',
+    kind: ev.epistemicKind || 'fact',
+    confidence: ev.confidence ?? 0.9,
+    tags: [ev.type.toLowerCase(), ...(ev.tags || [])]
+  });
+
+  // Record salient episodic memory for directly affected NPCs
+  for (const npcId of (ev.notifyNpcs || [])) {
+    writeNpcEpisodicMemory(state, npcId, {
+      day,
+      tick: lr.tickCounter || 0,
+      kind: ev.type,
+      actorIds: ev.affectedEntities || ['eldar_garamov'],
+      summary: `${fullEvent.title}: ${fullEvent.summary}`,
+      emotionalImpact: ev.emotionalImpact ?? 0,
+      salience: ev.salience ?? 0.78,
+      tags: [ev.type.toLowerCase()],
+      sourceEventId: id
+    });
+  }
+
+  return fullEvent;
+}
+
+// ---------------------------------------------------------------------------
+// EXPLICIT 7-PASS DETERMINISTIC SIMULATION PIPELINE
+// ---------------------------------------------------------------------------
+
+/**
+ * Pass 1: Season & Environment Pass
+ */
+export function applySeasonEnvironmentPass(state) {
+  const lr = state.livingRealm;
+  const w = state.weather || {};
+  const season = w.season || 'Late Autumn';
+  const isWinter = Boolean(w.isWinter);
+  const snow = Number(w.northSnowFront ?? 0.42);
+
+  const harvestYieldMult = season === 'High Summer' ? 1.18 : season === 'Late Autumn' ? 0.96 : isWinter ? 0.62 : 0.85;
+  const roadAttritionMult = isWinter ? round1(1.35 + snow * 0.45) : round1(1.0 + snow * 0.15);
+  const campaignSupplyCostMult = isWinter ? round1(1.30 + snow * 0.35) : 1.0;
+
+  lr.seasonModifiers = {
+    season,
+    harvestYieldMult: round1(harvestYieldMult),
+    roadAttritionMult,
+    campaignSupplyCostMult
+  };
+  return lr.seasonModifiers;
+}
+
+/**
+ * Pass 2: Production, Trade Routes & Scarcity Economy Pass
+ */
+export function runProductionEconomyPass(state, graph) {
+  const lr = state.livingRealm;
+  const eco = state.economy;
+  const activeSieges = state.logistics?.activeSieges || {};
+  const parties = state.parties || [];
+  const permits = state.politics?.domainPermits || [];
+  const winterPenalty = state.weather?.isWinter ? 0.12 : 0;
+
+  // Build set of active embargoed polities from diplomatic pacts & autonomous actions
+  const warOrRivalryPairs = new Set();
+  for (const p of lr.diplomaticPacts) {
+    if (p.status === 'active' && (p.type === 'war' || p.type === 'trade_embargo')) {
+      warOrRivalryPairs.add(`${p.parties[0]}::${p.parties[1]}`);
+      warOrRivalryPairs.add(`${p.parties[1]}::${p.parties[0]}`);
+    }
+  }
+
+  let disruptedCount = 0;
+  let domainTradeRatioSum = 0;
+  let domainRouteCount = 0;
+
+  for (const route of lr.tradeRoutes) {
+    let flow = 1.0 - winterPenalty;
+    let reason = winterPenalty > 0 ? 'Winter snowdrift slowing wagon relays' : null;
+
+    // Inspect each node on this real ProvinceGraph corridor
+    for (const nodeId of route.nodes) {
+      if (activeSieges[nodeId] && activeSieges[nodeId].active !== false) {
+        flow -= 0.55;
+        reason = `Active siege at ${activeSieges[nodeId].settlementName || nodeId}`;
+      }
+      const st = lr.settlementStates[nodeId];
+      if (st && st.unrest >= 55) {
+        flow -= 0.22;
+        if (!reason) reason = `Civil unrest at ${st.name} (${Math.round(st.unrest)}%)`;
+      }
+      // Raiders or hostile patrols sitting near this node disrupt caravans
+      const hostileHere = parties.find(pt =>
+        pt.locationId === nodeId &&
+        (pt.archetype === 'raider' || pt.stance === 'hostile')
+      );
+      if (hostileHere) {
+        flow -= 0.28;
+        if (!reason) reason = `Hostile force (${hostileHere.name}) harassing ${nodeId}`;
+      }
+    }
+
+    // Check explicit trade embargoes or wars between endpoint polities
+    const startSt = lr.settlementStates[route.nodes[0]];
+    const endSt = lr.settlementStates[route.nodes[route.nodes.length - 1]];
+    if (startSt && endSt && warOrRivalryPairs.has(`${startSt.ownerPolityId}::${endSt.ownerPolityId}`)) {
+      flow -= 0.42;
+      reason = `Active war/embargo between ${startSt.ownerPolityId} and ${endSt.ownerPolityId}`;
+    }
+
+    // Closed frontier check for Garam -> Blackthorne northern exchange
+    if (route.id === 'route_rimegard_blackthorne' && !permits.includes('garam')) {
+      flow = Math.min(flow, 0.76);
+      if (!reason) reason = 'Closed-Frontier inspections at Greybridge/Frostgate';
+    }
+
+    flow = clamp(round1(flow), 0.15, 1.0);
+    route.currentFlowRatio = flow;
+    route.status = flow <= 0.35 ? 'blockaded' : flow <= 0.62 ? 'disrupted' : flow <= 0.85 ? 'strained' : 'open';
+    route.disruptionReason = route.status === 'open' ? null : reason;
+    route.pricePressurePct = Math.round((1 - flow) * 48);
+
+    if (route.status === 'disrupted' || route.status === 'blockaded') disruptedCount++;
+    if (route.criticalForDomain) {
+      domainTradeRatioSum += flow;
+      domainRouteCount++;
+    }
+  }
+
+  // Feed trade flow directly into Economy live trade multiplier & commodity spot prices
+  const domainTradeFlowMult = domainRouteCount > 0 ? round1(domainTradeRatioSum / domainRouteCount) : 1.0;
+  eco.tradeFlowMultiplier = domainTradeFlowMult;
+
+  const grainRoute = lr.tradeRoutes.find(r => r.id === 'route_goldmere_frostgate');
+  const steelRoute = lr.tradeRoutes.find(r => r.id === 'route_ironvale_valedorn');
+  if (grainRoute) {
+    const baseGrain = state.weather?.isWinter ? 22 : 18;
+    const pressureAdd = Math.round((1 - grainRoute.currentFlowRatio) * 14);
+    eco.marketHistory.goldmereGrainPrice = clamp(baseGrain + pressureAdd, 12, 46);
+    if (eco.prices) eco.prices.grain = eco.marketHistory.goldmereGrainPrice;
+  }
+  if (steelRoute) {
+    const pressureAdd = Math.round((1 - steelRoute.currentFlowRatio) * 28);
+    eco.marketHistory.ironvaleSteelPrice = clamp(68 + pressureAdd, 48, 130);
+    if (eco.prices) eco.prices.steel = eco.marketHistory.ironvaleSteelPrice;
+  }
+
+  // Update each settlement's food balance, trade integrity, and scarcity level
+  const harvestMult = lr.seasonModifiers.harvestYieldMult || 1.0;
+  for (const st of Object.values(lr.settlementStates)) {
+    const touchingRoutes = lr.tradeRoutes.filter(r => r.nodes.includes(st.id));
+    const avgRouteFlow = touchingRoutes.length
+      ? touchingRoutes.reduce((sum, r) => sum + r.currentFlowRatio, 0) / touchingRoutes.length
+      : 0.9;
+    st.tradeIntegrity = Math.round(avgRouteFlow * 100);
+    st.underSiege = Boolean(activeSieges[st.id] && activeSieges[st.id].active !== false);
+
+    if (st.ownerPolityId === 'garamov_domain') {
+      const grainRatio = clamp((eco.grainStoresT || 0) / 1400, 0, 1.4);
+      const targetScarcity = clamp(Math.round((1 - Math.min(1, grainRatio)) * 70 + (1 - avgRouteFlow) * 32 + (st.underSiege ? 28 : 0)), 0, 100);
+      st.scarcityLevel = clamp(Math.round(st.scarcityLevel * 0.7 + targetScarcity * 0.3), 0, 100);
+      st.foodBalanceT = Math.round((eco.grainStoresT || 0) / 3);
+    } else {
+      const foodDelta = Math.round((harvestMult * avgRouteFlow - 0.88) * 14) - (st.underSiege ? 18 : 0);
+      st.foodBalanceT = clamp(st.foodBalanceT + foodDelta, 0, 1600);
+      const lowFoodPenalty = st.foodBalanceT < 160 ? Math.round((160 - st.foodBalanceT) * 0.25) : 0;
+      const targetScarcity = clamp(Math.round((1 - avgRouteFlow) * 55 + lowFoodPenalty + (st.underSiege ? 30 : 0)), 0, 100);
+      st.scarcityLevel = clamp(Math.round(st.scarcityLevel * 0.72 + targetScarcity * 0.28), 0, 100);
+    }
+  }
+
+  return { disruptedCount, domainTradeFlowMult };
+}
+
+/**
+ * Pass 3: Military, Supply Reachability, Manpower & Commander Leverage Pass
+ */
+export function runMilitaryLogisticsPass(state, graph) {
+  const lr = state.livingRealm;
+  const pp = state.logistics?.playerParty || {};
+  const bb = state.logistics?.blackBanner || {};
+  const eco = state.economy;
+  const activeSieges = state.logistics?.activeSieges || {};
+
+  // Check real graph supply line reachability from Eldar's party to a friendly depot
+  let supplyLineIntact = FRIENDLY_DEPOTS.has(pp.locationId);
+  if (!supplyLineIntact && graph && pp.locationId) {
+    for (const depotId of FRIENDLY_DEPOTS) {
+      const path = graph.findPath(pp.locationId, depotId, {
+        polityId: state.meta?.playerPolityId || 'garamov_domain',
+        hasDomainPermit: true,
+        isWinter: Boolean(state.weather?.isWinter)
+      });
+      if (path && path.path?.length) {
+        const blockedBySiege = path.path.some(nid => activeSieges[nid] && activeSieges[nid].active !== false && nid !== pp.locationId);
+        if (!blockedBySiege) {
+          supplyLineIntact = true;
+          break;
+        }
+      }
+    }
+  }
+  pp.supplyLineIntact = supplyLineIntact;
+
+  // Apply modest winter/cut-supply pressure if army is out of supply
+  if (!supplyLineIntact && (pp.continuousFieldDays || 0) > 5) {
+    bb.morale = clamp((bb.morale ?? 90) - 1, 20, 100);
+    const domainPol = lr.polityPolitics.garamov_domain;
+    if (domainPol) domainPol.warExhaustion = clamp(domainPol.warExhaustion + 1, 0, 100);
+  }
+
+  // Regional manpower draw from mobilized reservists & Black Banner active strength
+  const reservists = Number(state.logistics?.domainForces?.reservistsCalled || 0);
+  const bt = lr.settlementStates.blackthorne_keep;
+  if (bt) {
+    bt.manpowerPool = clamp(Math.round(1900 - reservists * 0.65 - (bb.permanentDeaths || 0) * 2), 200, 2200);
+  }
+
+  // Treasury solvency & military upkeep pressure for Garamov Domain
+  const domainPol = lr.polityPolitics.garamov_domain;
+  if (domainPol) {
+    const reserveScore = clamp(Math.round(((eco.treasurySM || 0) / 42000) * 100), 5, 100);
+    const netRatio = (eco.annualReceiptsSM || 137000) >= (eco.annualSpendingSM || 132000) ? 10 : -12;
+    domainPol.treasurySolvency = clamp(Math.round(reserveScore * 0.8 + (70 + netRatio) * 0.2), 0, 100);
+
+    // Commander political leverage tracks mobilization + victories + prestige
+    const wins = state.meta?.battlesWon || 0;
+    const cedricLev = clamp(Math.round(42 + (bb.mobilizedStrength || 200) / 36 + wins * 8 + (bb.morale > 85 ? 4 : -4)), 15, 100);
+    domainPol.commanderLeverage.cedric_ravenshield = cedricLev;
+    if (lr.npcAgents.cedric_ravenshield) {
+      lr.npcAgents.cedric_ravenshield.leverageScore = cedricLev;
+    }
+  }
+
+  // Update garrison readiness across settlements based on scarcity & siege state
+  for (const st of Object.values(lr.settlementStates)) {
+    const drain = (st.scarcityLevel >= 45 ? 2 : 0) + (st.underSiege ? 4 : 0) + (st.unrest >= 60 ? 2 : 0);
+    const recover = drain === 0 ? 1 : 0;
+    st.garrisonReadiness = clamp(st.garrisonReadiness - drain + recover, 20, 100);
+  }
+
+  return { supplyLineIntact };
+}
+
+/**
+ * Pass 4: Politics, Stability, Legitimacy & Conspiracy Pressure Pass
+ */
+export function runPoliticsStabilityPass(state) {
+  const lr = state.livingRealm;
+  const eco = state.economy;
+  const taxRate = Number(eco.taxRatePct || 10);
+  const taxStrain = Math.max(0, (taxRate - 10) * 5);
+  let highUnrestCount = 0;
+
+  // 1. Settlement unrest derived from scarcity, tax strain, and war exhaustion
+  for (const st of Object.values(lr.settlementStates)) {
+    const pol = lr.polityPolitics[st.ownerPolityId];
+    const polTax = st.ownerPolityId === 'garamov_domain' ? taxStrain : 4;
+    const warExh = pol ? pol.warExhaustion * 0.35 : 5;
+    const targetUnrest = clamp(Math.round(st.scarcityLevel * 0.65 + polTax + warExh + (st.underSiege ? 16 : 0)), 0, 100);
+    st.unrest = clamp(Math.round(st.unrest * 0.78 + targetUnrest * 0.22), 0, 100);
+    if (st.unrest >= 50) highUnrestCount++;
+  }
+
+  // 2. Polity legitimacy, vassal loyalty, and conspiracy pressure
+  for (const pol of Object.values(lr.polityPolitics)) {
+    const owned = Object.values(lr.settlementStates).filter(s => s.ownerPolityId === pol.polityId);
+    const avgUnrest = owned.length ? owned.reduce((sum, s) => sum + s.unrest, 0) / owned.length : 15;
+    const avgScarcity = owned.length ? owned.reduce((sum, s) => sum + s.scarcityLevel, 0) / owned.length : 15;
+
+    if (pol.polityId === 'garamov_domain') {
+      const m = state.morality || {};
+      const wins = state.meta?.battlesWon || 0;
+      const losses = state.meta?.battlesLost || 0;
+      const moralAnchor = 68 + Math.round(((m.honour || 0) + (m.legality || 0)) * 0.14);
+      const targetLeg = clamp(Math.round(moralAnchor + wins * 5 - losses * 12 - avgUnrest * 0.4 - pol.warExhaustion * 0.25), 10, 100);
+      pol.legitimacy = clamp(Math.round(pol.legitimacy * 0.8 + targetLeg * 0.2), 10, 100);
+
+      // Derive vassal/household loyalty from directed edges toward Eldar
+      const houseEdges = ['aliya_jamiyeva', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'odran_voss']
+        .map(id => getDirectedRelationship(state, id, 'eldar_garamov'))
+        .filter(Boolean);
+      const avgLoy = houseEdges.length ? houseEdges.reduce((s, e) => s + e.loyalty, 0) / houseEdges.length : 80;
+      pol.vassalLoyaltyAvg = clamp(Math.round(avgLoy - avgScarcity * 0.12), 10, 100);
+
+      const cassianEdge = getDirectedRelationship(state, 'cassian_garamov', 'eldar_garamov');
+      const cassianFactor = cassianEdge ? Math.max(0, 65 - cassianEdge.loyalty) * 0.5 : 10;
+      const targetConsp = clamp(Math.round(cassianFactor + avgUnrest * 0.35 + (100 - pol.legitimacy) * 0.35), 5, 100);
+      pol.conspiracyPressure = clamp(Math.round(pol.conspiracyPressure * 0.82 + targetConsp * 0.18), 5, 100);
+    } else {
+      const targetLeg = clamp(Math.round(pol.legitimacy - (avgUnrest > 35 ? 1 : 0) + (avgUnrest < 18 && pol.warExhaustion < 15 ? 0.5 : 0)), 15, 98);
+      pol.legitimacy = clamp(Math.round(targetLeg), 15, 98);
+      pol.vassalLoyaltyAvg = clamp(Math.round(pol.legitimacy * 0.72 + (100 - avgUnrest) * 0.28), 15, 98);
+      pol.conspiracyPressure = clamp(Math.round((100 - pol.legitimacy) * 0.55 + avgUnrest * 0.35), 5, 98);
+    }
+
+    pol.successionRisk = pol.conspiracyPressure >= 65 || pol.legitimacy <= 38
+      ? 'critical'
+      : pol.conspiracyPressure >= 40 || pol.legitimacy <= 58
+        ? 'elevated'
+        : 'low';
+  }
+
+  // 3. Reflect Domain unrest gently into POP satisfaction (anti-stubbing coupling)
+  const btUnrest = lr.settlementStates.blackthorne_keep?.unrest ?? 8;
+  if (Array.isArray(eco.pops)) {
+    for (const pop of eco.pops) {
+      if (btUnrest >= 35) {
+        pop.satisfaction = clamp(pop.satisfaction - 1, 25, 98);
+      } else if (btUnrest <= 15 && pop.satisfaction < 82) {
+        pop.satisfaction = clamp(pop.satisfaction + 1, 25, 98);
+      }
+    }
+  }
+
+  // 4. Gently couple Elector support to Eldar's legitimacy & Goldmere trade integrity
+  const domainPol = lr.polityPolitics.garamov_domain;
+  const grainRoute = lr.tradeRoutes.find(r => r.id === 'route_goldmere_frostgate');
+  if (Array.isArray(state.politics?.electors) && domainPol) {
+    const elsbeth = state.politics.electors.find(e => e.characterId === 'elsbeth_goldmere');
+    if (elsbeth && grainRoute) {
+      if (grainRoute.status === 'disrupted' || grainRoute.status === 'blockaded') {
+        elsbeth.eldarSupport = clamp(elsbeth.eldarSupport - 1, 15, 100);
+      } else if (domainPol.legitimacy >= 82 && (state.meta?.totalDaysElapsed || 0) % 10 === 0) {
+        elsbeth.eldarSupport = clamp(elsbeth.eldarSupport + 1, 15, 100);
+      }
+      if (elsbeth.eldarSupport >= 70) elsbeth.leaning = 'eldar_garamov';
+    }
+  }
+
+  return { highUnrestCount };
+}
+
+/**
+ * Pass 5: Epistemic Courier Delivery & Autonomous NPC Utility AI Pass
+ * Strictly respects each NPC's epistemic boundary (knownFacts, knownRumors, knownSecrets).
+ */
+export function runAutonomousNpcDecisionPass(state, graph, rng) {
+  const lr = state.livingRealm;
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+
+  // 5a. Deliver physical dispatches whose courier travel time has elapsed
+  let deliveredCount = 0;
+  const remaining = [];
+  for (const disp of lr.pendingDispatches) {
+    if (currentDay >= disp.deliverOnDay) {
+      if (deliverEpistemicItem(state, disp.npcId, disp.kind, disp.payload)) {
+        deliveredCount++;
+      }
+    } else {
+      remaining.push(disp);
+    }
+  }
+  lr.pendingDispatches = remaining;
+
+  // 5b. Autonomous Utility-Scored Decisions (evaluated on a deterministic staggered cadence so every NPC acts meaningfully without spam)
+  let decisionsMade = 0;
+  const emittedEvents = [];
+  const agents = Object.values(lr.npcAgents);
+
+  for (let i = 0; i < agents.length; i++) {
+    const agent = agents[i];
+    // Evaluate each agent every 5 days (staggered by index) so 30-50 tick runs produce crisp emergent decisions
+    if ((currentDay + i) % 5 !== 0) continue;
+    if (currentDay - (agent.lastActionDay || 0) < 4) continue;
+
+    const ep = getNpcEpistemicView(state, agent.id);
+    const knownText = [
+      ...ep.knownFacts.map(f => f.summary),
+      ...ep.knownRumors.map(r => r.summary),
+      ...ep.knownSecrets.map(s => s.summary)
+    ].join(' ').toLowerCase();
+
+    const traits = agent.traitVector;
+    const pol = lr.polityPolitics[agent.polityId];
+    const relToEldar = getDirectedRelationship(state, agent.id, 'eldar_garamov');
+    const localSettlement = lr.settlementStates[agent.locationId];
+
+    // Score candidate actions strictly from agent traits, ranked goals, local conditions, and epistemic knowledge
+    const candidates = [];
+    const goalWeight = (gid) => (agent.goalStack.find(g => g.id === gid)?.weight || 30);
+
+    // Action 1: TRADE_EMBARGO (ambitious rival with known frontier tension or rivalry)
+    if (agent.polityId !== 'garamov_domain' && relToEldar && (relToEldar.rivalry >= 52 || relToEldar.trust <= 44)) {
+      const knowsTension = knownText.includes('siege') || knownText.includes('defeat') || knownText.includes('permit') || knownText.includes('rivalry') || knownText.includes('disrupt');
+      const score = goalWeight('territorial_expansion') * 0.45 + traits.ambition * 0.35 + relToEldar.rivalry * 0.45 + (knowsTension ? 16 : 0) - traits.honor * 0.2;
+      candidates.push({ type: 'TRADE_EMBARGO', score });
+    }
+
+    // Action 2: PROPOSE_PACT (pragmatic/diplomatic actor seeking stability or trade)
+    if (agent.polityId !== 'garamov_domain' && relToEldar && relToEldar.trust >= 50) {
+      const knowsScarcity = knownText.includes('grain') || knownText.includes('scarcity') || knownText.includes('winter') || knownText.includes('succession');
+      const score = goalWeight('wealth') * 0.45 + traits.diplomacy * 0.45 + traits.pragmatism * 0.3 + (knowsScarcity ? 14 : 0) - relToEldar.rivalry * 0.3;
+      candidates.push({ type: 'PROPOSE_PACT', score });
+    }
+
+    // Action 3: FOMENT_CONSPIRACY (high ambition/paranoia or usurpation goal when knowing weakness/scarcity)
+    if (goalWeight('usurpation') >= 65 || traits.ambition >= 80) {
+      const knowsWeakness = knownText.includes('defeat') || knownText.includes('scarcity') || knownText.includes('unrest') || knownText.includes('veiled') || (pol && pol.conspiracyPressure >= 35);
+      const score = goalWeight('usurpation') * 0.55 + traits.ambition * 0.35 + (knowsWeakness ? 20 : 0) - traits.honor * 0.45;
+      candidates.push({ type: 'FOMENT_CONSPIRACY', score });
+    }
+
+    // Action 4: RALLY_GARRISON (loyal marshal/defender when local unrest or scarcity rises)
+    if (traits.martial >= 60 || goalWeight('loyalty_duty') >= 75) {
+      const localThreat = (localSettlement?.unrest || 0) >= 22 || (localSettlement?.scarcityLevel || 0) >= 22 || knownText.includes('siege') || knownText.includes('raider');
+      const score = goalWeight('loyalty_duty') * 0.48 + traits.martial * 0.4 + (localThreat ? 22 : 4);
+      candidates.push({ type: 'RALLY_GARRISON', score });
+    }
+
+    // Action 5: DEMAND_LEVERAGE (high-leverage commander or claimant pressing political concessions)
+    if ((agent.leverageScore || 0) >= 54 && agent.id !== 'aliya_jamiyeva') {
+      const score = (agent.leverageScore || 40) * 0.8 + traits.ambition * 0.35 + (knownText.includes('victory') ? 16 : 0) - traits.honor * 0.2;
+      candidates.push({ type: 'DEMAND_LEVERAGE', score });
+    }
+
+    if (!candidates.length) continue;
+    // Tiny deterministic tie-breaker from rng
+    for (const c of candidates) c.score = round1(c.score + (rng ? rng() * 3 : 0));
+    candidates.sort((a, b) => b.score - a.score);
+    const chosen = candidates[0];
+    if (chosen.score < 58) continue;
+
+    // Execute concrete world state mutation for the winning autonomous decision
+    const ch = CANON_CHARACTERS.find(c => c.id === agent.id);
+    const npcName = ch?.name || agent.id;
+    let actionSummary = '';
+
+    if (chosen.type === 'TRADE_EMBARGO') {
+      const existingEmbargo = lr.diplomaticPacts.find(p => p.type === 'trade_embargo' && p.status === 'active' && p.parties.includes(agent.polityId));
+      if (!existingEmbargo) {
+        lr.diplomaticPacts.unshift({
+          id: `pact_embargo_${agent.polityId}_d${currentDay}`,
+          parties: [agent.polityId, 'garamov_domain'],
+          type: 'trade_embargo',
+          status: 'active',
+          signedDay: currentDay,
+          expiresDay: currentDay + 24,
+          breachedBy: null,
+          terms: `${npcName} imposed tariff inspections & embargo pressure on northern exchange caravans.`
+        });
+        actionSummary = `${npcName} ordered a customs embargo targeting northern exchange caravans.`;
+        recordDirectedRelationshipDelta(state, agent.id, 'eldar_garamov', { trust: -4, rivalry: 5 }, {
+          label: 'Imposed customs embargo',
+          axis: 'rivalry',
+          delta: 5,
+          decayPerMonth: 1
+        });
+        const ev = appendCausalEvent(state, graph, {
+          type: 'AUTONOMOUS_EMBARGO',
+          title: `${npcName} Imposes Customs Embargo`,
+          summary: actionSummary,
+          causeEventId: ep.knownFacts[0]?.eventId || 'ev_canon_dawn_watch',
+          affectedEntities: [agent.id, agent.polityId, 'garamov_domain'],
+          stateMutations: [`diplomaticPacts.add(trade_embargo:${agent.polityId})`, `rel(${agent.id}->eldar).rivalry+5`],
+          cooldownKey: `embargo_${agent.polityId}`,
+          cooldownDays: 22,
+          originNodeId: agent.locationId,
+          notifyNpcs: [agent.id, 'aliya_jamiyeva', 'elsbeth_goldmere'],
+          emotionalImpact: -0.45,
+          salience: 0.76
+        });
+        if (ev) emittedEvents.push(ev);
+      }
+    } else if (chosen.type === 'PROPOSE_PACT') {
+      const existing = lr.diplomaticPacts.find(p => p.type === 'non_aggression' && p.status === 'active' && p.parties.includes(agent.polityId) && p.parties.includes('garamov_domain'));
+      if (!existing) {
+        lr.diplomaticPacts.unshift({
+          id: `pact_truce_${agent.polityId}_d${currentDay}`,
+          parties: [agent.polityId, 'garamov_domain'],
+          type: 'non_aggression',
+          status: 'active',
+          signedDay: currentDay,
+          expiresDay: currentDay + 60,
+          breachedBy: null,
+          terms: `${npcName} proposed a 60-day winter convoy & non-aggression charter.`
+        });
+      }
+      actionSummary = `${npcName} dispatched envoys proposing winter convoy guarantees and non-aggression.`;
+      recordDirectedRelationshipDelta(state, agent.id, 'eldar_garamov', { trust: 4, respect: 3 }, {
+        label: 'Proposed winter convoy charter',
+        axis: 'trust',
+        delta: 4,
+        decayPerMonth: 1
+      });
+      const ev = appendCausalEvent(state, graph, {
+        type: 'AUTONOMOUS_PACT_PROPOSAL',
+        title: `${npcName} Proposes Winter Convoy Charter`,
+        summary: actionSummary,
+        causeEventId: ep.knownFacts[0]?.eventId || 'ev_canon_dawn_watch',
+        affectedEntities: [agent.id, agent.polityId, 'garamov_domain'],
+        stateMutations: [`rel(${agent.id}->eldar).trust+4`, `diplomaticPacts.upsert(${agent.polityId})`],
+        cooldownKey: `pact_prop_${agent.id}`,
+        cooldownDays: 20,
+        originNodeId: agent.locationId,
+        notifyNpcs: [agent.id, 'aliya_jamiyeva', 'serella_garamov'],
+        emotionalImpact: 0.35,
+        salience: 0.7
+      });
+      if (ev) emittedEvents.push(ev);
+    } else if (chosen.type === 'FOMENT_CONSPIRACY') {
+      if (pol) pol.conspiracyPressure = clamp(pol.conspiracyPressure + 6, 0, 100);
+      actionSummary = `${npcName} quietly expanded back-channel faction correspondence (${pol?.name || agent.polityId} conspiracy pressure +6).`;
+      if (agent.id === 'cassian_garamov') {
+        recordDirectedRelationshipDelta(state, 'cassian_garamov', 'eldar_garamov', { loyalty: -4, rivalry: 4 }, {
+          label: 'Expanded Upper Keep back-channels',
+          axis: 'loyalty',
+          delta: -4,
+          decayPerMonth: 1
+        });
+      }
+      const ev = appendCausalEvent(state, graph, {
+        type: 'AUTONOMOUS_CONSPIRACY_MOVE',
+        title: `Court Whisper-Ring Shifts Around ${npcName}`,
+        summary: actionSummary,
+        causeEventId: ep.knownRumors[0]?.eventId || ep.knownFacts[0]?.eventId || 'ev_canon_dawn_watch',
+        affectedEntities: [agent.id, agent.polityId],
+        stateMutations: [`polityPolitics.${agent.polityId}.conspiracyPressure+6`],
+        cooldownKey: `consp_${agent.id}`,
+        cooldownDays: 18,
+        originNodeId: agent.locationId,
+        epistemicKind: 'rumor',
+        confidence: 0.66,
+        notifyNpcs: ['odran_voss', agent.id],
+        emotionalImpact: -0.4,
+        salience: 0.75
+      });
+      if (ev) emittedEvents.push(ev);
+    } else if (chosen.type === 'RALLY_GARRISON') {
+      if (localSettlement) {
+        localSettlement.garrisonReadiness = clamp(localSettlement.garrisonReadiness + 6, 0, 100);
+        localSettlement.unrest = clamp(localSettlement.unrest - 4, 0, 100);
+      }
+      actionSummary = `${npcName} drilled local watch garrisons at ${localSettlement?.name || agent.locationId} (+6 readiness, -4 unrest).`;
+    } else if (chosen.type === 'DEMAND_LEVERAGE') {
+      agent.leverageScore = clamp((agent.leverageScore || 50) + 4, 0, 100);
+      actionSummary = `${npcName} leveraged field prestige to claim greater voice in the war council (Leverage ${agent.leverageScore}).`;
+      recordDirectedRelationshipDelta(state, agent.id, 'eldar_garamov', { respect: 2, loyalty: agent.id === 'cedric_ravenshield' ? 1 : -2 }, {
+        label: 'Pressed command council leverage',
+        axis: 'respect',
+        delta: 2,
+        decayPerMonth: 1
+      });
+    }
+
+    if (actionSummary) {
+      agent.lastAction = `${chosen.type}: ${actionSummary}`;
+      agent.lastActionDay = currentDay;
+      decisionsMade++;
+    }
+  }
+
+  // Expire outdated temporary diplomatic pacts
+  for (const p of lr.diplomaticPacts) {
+    if (p.status === 'active' && Number.isFinite(p.expiresDay) && currentDay > p.expiresDay) {
+      p.status = 'expired';
+    }
+  }
+
+  return { deliveredCount, decisionsMade, emittedEvents };
+}
+
+/**
+ * Pass 6: Causal Predicate -> Event -> Consequence Engine
+ * Links upstream disruptions/defeats/breaches to auditable downstream consequences with rootCauses[].
+ */
+export function runCausalConsequencePass(state, graph) {
+  const lr = state.livingRealm;
+  const triggered = [];
+
+  // 1. Disrupted Trade Route -> Downstream Regional Scarcity -> Unrest & Tax Shortfall
+  const disruptedRoute = lr.tradeRoutes.find(r => r.status === 'disrupted' || r.status === 'blockaded');
+  if (disruptedRoute) {
+    const embargoEvent = lr.causalEvents.find(e => e.type === 'AUTONOMOUS_EMBARGO' || e.type === 'SIEGE_DECLARED');
+    const causeId = embargoEvent?.id || 'ev_canon_dawn_watch';
+    const ev = appendCausalEvent(state, graph, {
+      type: 'TRADE_ROUTE_DISRUPTED',
+      title: `${disruptedRoute.name} Disrupted (${disruptedRoute.status.toUpperCase()})`,
+      summary: `${disruptedRoute.disruptionReason || 'Corridor constriction'} cut throughput to ${Math.round(disruptedRoute.currentFlowRatio * 100)}%, driving +${disruptedRoute.pricePressurePct}% commodity pressure.`,
+      causeEventId: causeId,
+      rootCauses: embargoEvent ? [causeId, ...(embargoEvent.rootCauses || []).slice(0, 2)] : [causeId],
+      affectedEntities: [disruptedRoute.id, ...disruptedRoute.nodes],
+      stateMutations: [`tradeRoute(${disruptedRoute.id}).flow=${disruptedRoute.currentFlowRatio}`, `pricePressure=+${disruptedRoute.pricePressurePct}%`],
+      cooldownKey: `route_disrupt_${disruptedRoute.id}`,
+      cooldownDays: 14,
+      originNodeId: disruptedRoute.nodes[1] || disruptedRoute.nodes[0],
+      notifyNpcs: ['aliya_jamiyeva', 'elsbeth_goldmere', 'oswin_ironholt'],
+      emotionalImpact: -0.5,
+      salience: 0.82
+    });
+    if (ev) triggered.push(ev);
+  }
+
+  // 2. Regional Scarcity -> Unrest & Garrison Degradation
+  const scarceSettlement = Object.values(lr.settlementStates).find(st => st.scarcityLevel >= 38);
+  if (scarceSettlement) {
+    const routeEv = lr.causalEvents.find(e => e.type === 'TRADE_ROUTE_DISRUPTED');
+    const causeId = routeEv?.id || 'ev_canon_dawn_watch';
+    scarceSettlement.unrest = clamp(scarceSettlement.unrest + 7, 0, 100);
+    scarceSettlement.garrisonReadiness = clamp(scarceSettlement.garrisonReadiness - 5, 20, 100);
+    const ev = appendCausalEvent(state, graph, {
+      type: 'REGIONAL_SCARCITY_UNREST',
+      title: `Scarcity & Grain Unrest in ${scarceSettlement.name}`,
+      summary: `Sustained scarcity (${scarceSettlement.scarcityLevel}%) raised unrest in ${scarceSettlement.name} to ${scarceSettlement.unrest}% and reduced garrison readiness to ${scarceSettlement.garrisonReadiness}%.`,
+      causeEventId: causeId,
+      rootCauses: routeEv ? [routeEv.id, ...(routeEv.rootCauses || []).slice(0, 2)] : [causeId],
+      affectedEntities: [scarceSettlement.id, scarceSettlement.ownerPolityId],
+      stateMutations: [`settlement(${scarceSettlement.id}).unrest+7`, `settlement(${scarceSettlement.id}).garrisonReadiness-5`],
+      cooldownKey: `scarcity_unrest_${scarceSettlement.id}`,
+      cooldownDays: 15,
+      originNodeId: scarceSettlement.id,
+      notifyNpcs: ['aliya_jamiyeva', 'veyra_sorn', 'elsbeth_goldmere'],
+      emotionalImpact: -0.6,
+      salience: 0.84
+    });
+    if (ev) triggered.push(ev);
+  }
+
+  // 3. Legitimacy / Conspiracy Threshold -> Vassal Defiance or Succession Crisis Warning
+  const crisisPolity = Object.values(lr.polityPolitics).find(p => p.conspiracyPressure >= 58 || p.legitimacy <= 44);
+  if (crisisPolity) {
+    const conspEv = lr.causalEvents.find(e => e.type === 'AUTONOMOUS_CONSPIRACY_MOVE' || e.type === 'MILITARY_DEFEAT_SHOCK' || e.type === 'REGIONAL_SCARCITY_UNREST');
+    const causeId = conspEv?.id || 'ev_canon_dawn_watch';
+    crisisPolity.vassalLoyaltyAvg = clamp(crisisPolity.vassalLoyaltyAvg - 4, 10, 100);
+    const ev = appendCausalEvent(state, graph, {
+      type: 'LEGITIMACY_CONSPIRACY_CRISIS',
+      title: `Conspiracy & Vassal Strain in ${crisisPolity.name}`,
+      summary: `${crisisPolity.name} legitimacy (${crisisPolity.legitimacy}%) and conspiracy pressure (${crisisPolity.conspiracyPressure}%) triggered open vassal defiance (Loyalty ${crisisPolity.vassalLoyaltyAvg}%).`,
+      causeEventId: causeId,
+      rootCauses: conspEv ? [conspEv.id, ...(conspEv.rootCauses || []).slice(0, 2)] : [causeId],
+      affectedEntities: [crisisPolity.polityId],
+      stateMutations: [`polity(${crisisPolity.polityId}).vassalLoyaltyAvg-4`, `polity(${crisisPolity.polityId}).successionRisk=${crisisPolity.successionRisk}`],
+      cooldownKey: `crisis_${crisisPolity.polityId}`,
+      cooldownDays: 16,
+      originNodeId: crisisPolity.polityId === 'garamov_domain' ? 'blackthorne_keep' : 'valedorn_city',
+      notifyNpcs: ['isolde_valemont', 'edric_aldricson', 'cassian_garamov', 'odran_voss'],
+      emotionalImpact: -0.55,
+      salience: 0.85
+    });
+    if (ev) triggered.push(ev);
+  }
+
+  // 4. Victorious Commander Ascendant (High Commander Leverage)
+  const domainPol = lr.polityPolitics.garamov_domain;
+  const cedricLev = domainPol?.commanderLeverage?.cedric_ravenshield || 0;
+  if (cedricLev >= 64) {
+    const winEv = lr.causalEvents.find(e => e.type === 'BATTLE_VICTORY_PRESTIGE');
+    const causeId = winEv?.id || 'ev_canon_dawn_watch';
+    const ev = appendCausalEvent(state, graph, {
+      type: 'COMMANDER_LEVERAGE_ASCENDANT',
+      title: 'Cedric Ravenshield’s Field Prestige Reshapes Council',
+      summary: `Black Banner mobilization and battlefield prestige lifted Cedric Ravenshield’s political leverage to ${cedricLev}%, strengthening Banner bargaining weight.`,
+      causeEventId: causeId,
+      rootCauses: winEv ? [winEv.id] : [causeId],
+      affectedEntities: ['cedric_ravenshield', 'garamov_domain'],
+      stateMutations: [`commanderLeverage.cedric_ravenshield=${cedricLev}`],
+      cooldownKey: 'cedric_ascendant',
+      cooldownDays: 25,
+      originNodeId: 'blackthorne_keep',
+      notifyNpcs: ['cedric_ravenshield', 'aliya_jamiyeva', 'cassian_garamov'],
+      emotionalImpact: 0.35,
+      salience: 0.78
+    });
+    if (ev) triggered.push(ev);
+  }
+
+  return triggered;
+}
+
+/**
+ * Pass 7: Causal Chronicle & Telemetry Snapshot Pass
+ */
+export function runChronicleSnapshotPass(state, passStats) {
+  const lr = state.livingRealm;
+  const day = (state.meta?.totalDaysElapsed || 0) + 1;
+  const allNewEvents = [
+    ...(passStats.npcEvents || []),
+    ...(passStats.causalEvents || [])
+  ];
+
+  // Append causally linked entries to state.chronicleLog
+  for (const ev of allNewEvents) {
+    const rootTitles = (ev.rootCauses || [])
+      .map(cid => lr.causalEvents.find(x => x.id === cid)?.title || cid)
+      .slice(0, 2);
+    state.chronicleLog.unshift({
+      day,
+      watch: 'Nightwatch',
+      category: 'Living Realm',
+      text: `${ev.title} — ${ev.summary}`,
+      eventId: ev.id,
+      causeEventId: ev.causeEventId,
+      rootCauses: rootTitles
+    });
+  }
+  if (state.chronicleLog.length > 140) state.chronicleLog.length = 140;
+
+  lr.lastTickReport = {
+    day,
+    passesExecuted: [
+      '1_season_environment',
+      '2_production_economy',
+      '3_military_logistics',
+      '4_politics_stability',
+      '5_epistemic_npc_decisions',
+      '6_causal_consequences',
+      '7_chronicle_snapshot'
+    ],
+    disruptedRoutes: passStats.disruptedCount || 0,
+    highUnrestSettlements: passStats.highUnrestCount || 0,
+    npcDecisionsMade: passStats.decisionsMade || 0,
+    causalEventsEmitted: allNewEvents.length,
+    dispatchesDelivered: passStats.deliveredCount || 0,
+    supplyLineIntact: Boolean(passStats.supplyLineIntact)
+  };
+
+  return lr.lastTickReport;
+}
+
+/**
+ * Master Deterministic 7-Pass Daily Orchestrator
+ */
+export function runLivingRealmDailyPasses(state, graph, rng) {
+  if (!state.livingRealm) {
+    state.livingRealm = createInitialLivingRealmState(graph, state.economy, state.logistics, state.politics);
+  }
+  const lr = state.livingRealm;
+  lr.tickCounter = (lr.tickCounter || 0) + 1;
+
+  applySeasonEnvironmentPass(state);
+  const ecoPass = runProductionEconomyPass(state, graph);
+  const milPass = runMilitaryLogisticsPass(state, graph);
+  const polPass = runPoliticsStabilityPass(state);
+  const npcPass = runAutonomousNpcDecisionPass(state, graph, rng);
+  const causalEvents = runCausalConsequencePass(state, graph);
+
+  return runChronicleSnapshotPass(state, {
+    disruptedCount: ecoPass.disruptedCount,
+    supplyLineIntact: milPass.supplyLineIntact,
+    highUnrestCount: polPass.highUnrestCount,
+    deliveredCount: npcPass.deliveredCount,
+    decisionsMade: npcPass.decisionsMade,
+    npcEvents: npcPass.emittedEvents,
+    causalEvents
+  });
+}
+
+/**
+ * Direct Causal Hook: Tactical Battle Victory / Defeat impacts Legitimacy,
+ * Commander Leverage, War Exhaustion, Directed Relationships, and Epistemic Dispatches.
+ */
+export function recordBattleCausalImpact(state, graph, aftermath = {}) {
+  if (!state?.livingRealm) return null;
+  const lr = state.livingRealm;
+  const isVictory = String(aftermath.outcome || 'victory').toLowerCase() === 'victory';
+  const domainPol = lr.polityPolitics.garamov_domain;
+  const locId = state.logistics?.playerParty?.locationId || 'blackthorne_keep';
+  const title = aftermath.title || aftermath.scenarioId || 'Field Engagement';
+
+  if (domainPol) {
+    if (isVictory) {
+      domainPol.legitimacy = clamp(domainPol.legitimacy + 6, 10, 100);
+      domainPol.commanderLeverage.cedric_ravenshield = clamp((domainPol.commanderLeverage.cedric_ravenshield || 46) + 9, 15, 100);
+      if (lr.npcAgents.cedric_ravenshield) lr.npcAgents.cedric_ravenshield.leverageScore = domainPol.commanderLeverage.cedric_ravenshield;
+    } else {
+      domainPol.legitimacy = clamp(domainPol.legitimacy - 11, 10, 100);
+      domainPol.warExhaustion = clamp(domainPol.warExhaustion + 10, 0, 100);
+      domainPol.conspiracyPressure = clamp(domainPol.conspiracyPressure + 8, 5, 100);
+    }
+  }
+
+  recordDirectedRelationshipDelta(
+    state,
+    'cedric_ravenshield',
+    'eldar_garamov',
+    isVictory ? { respect: 6, loyalty: 4, trust: 3 } : { respect: -4, fear: 4 },
+    {
+      label: isVictory ? `Victory at ${title}` : `Costly defeat at ${title}`,
+      axis: 'respect',
+      delta: isVictory ? 6 : -4,
+      decayPerMonth: 1
+    }
+  );
+  recordDirectedRelationshipDelta(
+    state,
+    'rovan_iii',
+    'eldar_garamov',
+    isVictory ? { fear: 7, respect: 5 } : { fear: -6, rivalry: 6 },
+    {
+      label: isVictory ? `Black Banner triumph at ${title}` : `Banner setback at ${title}`,
+      axis: 'fear',
+      delta: isVictory ? 7 : -6,
+      decayPerMonth: 1
+    }
+  );
+
+  return appendCausalEvent(state, graph, {
+    type: isVictory ? 'BATTLE_VICTORY_PRESTIGE' : 'MILITARY_DEFEAT_SHOCK',
+    title: isVictory ? `Banner Victory at ${title}` : `Banner Setback at ${title}`,
+    summary: isVictory
+      ? `Grand Duke Eldar’s victory at ${title} raised Domain legitimacy to ${domainPol?.legitimacy}% and Cedric Ravenshield’s leverage to ${domainPol?.commanderLeverage?.cedric_ravenshield}%.`
+      : `Defeat at ${title} cut Domain legitimacy to ${domainPol?.legitimacy}% and raised conspiracy pressure to ${domainPol?.conspiracyPressure}%.`,
+    causeEventId: 'ev_canon_dawn_watch',
+    affectedEntities: ['eldar_garamov', 'cedric_ravenshield', 'garamov_domain', locId],
+    stateMutations: isVictory
+      ? ['polityPolitics.garamov_domain.legitimacy+6', 'commanderLeverage.cedric_ravenshield+9']
+      : ['polityPolitics.garamov_domain.legitimacy-11', 'polityPolitics.garamov_domain.conspiracyPressure+8'],
+    cooldownKey: `battle_${isVictory ? 'win' : 'loss'}_${state.meta?.battlesWon || 0}_${state.meta?.battlesLost || 0}`,
+    cooldownDays: 1,
+    originNodeId: locId,
+    notifyNpcs: ['cedric_ravenshield', 'aliya_jamiyeva', 'rovan_iii', 'isolde_valemont'],
+    emotionalImpact: isVictory ? 0.65 : -0.75,
+    salience: 0.9
+  });
+}
+
+/**
+ * Direct Causal Hook: Permit revocation or diplomatic breach triggers Oath-Breach retaliation
+ */
+export function recordPermitChangeCausalImpact(state, graph, polityId, granted) {
+  if (!state?.livingRealm || !polityId) return null;
+  const rulerByPolity = {
+    garam: 'rovan_iii',
+    valedorn: 'isolde_valemont',
+    ashen: 'darius_varkhan',
+    ordel: 'talia_ordel',
+    avarran: 'yseld_avarenne',
+    steppe: 'arslan_temur'
+  };
+  const rulerId = rulerByPolity[polityId];
+  if (!rulerId) return null;
+
+  recordDirectedRelationshipDelta(
+    state,
+    rulerId,
+    'eldar_garamov',
+    granted ? { trust: 5, respect: 3, rivalry: -4 } : { trust: -6, rivalry: 7 },
+    {
+      label: granted ? 'Granted Frostgate entry warrant' : 'Revoked Closed-Frontier entry permit',
+      axis: granted ? 'trust' : 'rivalry',
+      delta: granted ? 5 : 7,
+      decayPerMonth: 1
+    }
+  );
+
+  return appendCausalEvent(state, graph, {
+    type: granted ? 'FRONTIER_PERMIT_GRANTED' : 'FRONTIER_PERMIT_REVOKED',
+    title: granted ? `Entry Warrant Issued to ${polityId}` : `Closed Frontier Sealed Against ${polityId}`,
+    summary: granted
+      ? `Eldar issued a lawful Compact entry warrant for ${polityId} via Frostgate.`
+      : `Eldar revoked ${polityId}’s entry warrant, raising border friction along the northern corridor.`,
+    causeEventId: 'ev_canon_dawn_watch',
+    affectedEntities: ['garamov_domain', polityId, rulerId],
+    stateMutations: [granted ? `rel(${rulerId}->eldar).trust+5` : `rel(${rulerId}->eldar).rivalry+7`],
+    cooldownKey: `permit_${polityId}_${granted ? 'on' : 'off'}`,
+    cooldownDays: 4,
+    originNodeId: 'frostgate',
+    notifyNpcs: [rulerId, 'aliya_jamiyeva', 'cedric_ravenshield'],
+    emotionalImpact: granted ? 0.3 : -0.45,
+    salience: 0.72
+  });
+}
+
+// ---------------------------------------------------------------------------
+// SCHEMA V4 MIGRATION & STATE-INVARIANT VALIDATOR
+// ---------------------------------------------------------------------------
+
+/**
+ * Cleanly migrate legacy Sprint 1–3 saves (missing schemaVersion or < 4) into Schema v4.
+ */
+export function migrateSaveStateToV4(parsed, graph) {
+  if (!parsed || typeof parsed !== 'object') {
+    throw new Error('Cannot migrate empty save payload.');
+  }
+  const srcVersion = Number(parsed.meta?.schemaVersion || parsed.schemaVersion || 3);
+  const baseLiving = createInitialLivingRealmState(graph, parsed.economy, parsed.logistics, parsed.politics);
+
+  if (!parsed.livingRealm || srcVersion < SAVE_SCHEMA_VERSION) {
+    // Hydrate livingRealm coherently from legacy Sprint 3 state
+    const migrated = {
+      ...baseLiving,
+      ...(parsed.livingRealm || {}),
+      schemaVersion: SAVE_SCHEMA_VERSION
+    };
+    migrated.tradeRoutes = Array.isArray(parsed.livingRealm?.tradeRoutes) && parsed.livingRealm.tradeRoutes.length
+      ? parsed.livingRealm.tradeRoutes
+      : baseLiving.tradeRoutes;
+    migrated.settlementStates = {
+      ...baseLiving.settlementStates,
+      ...(parsed.livingRealm?.settlementStates || {})
+    };
+    migrated.polityPolitics = {
+      ...baseLiving.polityPolitics,
+      ...(parsed.livingRealm?.polityPolitics || {})
+    };
+    migrated.diplomaticPacts = Array.isArray(parsed.livingRealm?.diplomaticPacts)
+      ? parsed.livingRealm.diplomaticPacts
+      : baseLiving.diplomaticPacts;
+    migrated.directedRelationships = {
+      ...baseLiving.directedRelationships,
+      ...(parsed.livingRealm?.directedRelationships || {})
+    };
+    migrated.epistemicKnowledge = {
+      ...baseLiving.epistemicKnowledge,
+      ...(parsed.livingRealm?.epistemicKnowledge || {})
+    };
+    migrated.npcAgents = {
+      ...baseLiving.npcAgents,
+      ...(parsed.livingRealm?.npcAgents || {})
+    };
+    migrated.causalEvents = Array.isArray(parsed.livingRealm?.causalEvents) && parsed.livingRealm.causalEvents.length
+      ? parsed.livingRealm.causalEvents
+      : baseLiving.causalEvents;
+    migrated.pendingDispatches = Array.isArray(parsed.livingRealm?.pendingDispatches)
+      ? parsed.livingRealm.pendingDispatches
+      : [];
+    migrated.eventCooldowns = {
+      ...baseLiving.eventCooldowns,
+      ...(parsed.livingRealm?.eventCooldowns || {})
+    };
+    migrated.lastTickReport = {
+      ...baseLiving.lastTickReport,
+      ...(parsed.livingRealm?.lastTickReport || {})
+    };
+
+    // Derive Sprint 4 state coherently from Sprint 3 battlesWon/battlesLost & npcMemories
+    if (migrated.polityPolitics.garamov_domain) {
+      const wins = Number(parsed.meta?.battlesWon || 0);
+      const losses = Number(parsed.meta?.battlesLost || 0);
+      migrated.polityPolitics.garamov_domain.legitimacy = clamp(
+        migrated.polityPolitics.garamov_domain.legitimacy + wins * 4 - losses * 8,
+        15,
+        100
+      );
+    }
+    if (parsed.npcMemories && typeof parsed.npcMemories === 'object') {
+      for (const [npcId, mem] of Object.entries(parsed.npcMemories)) {
+        const key = makeDirectedEdgeKey(npcId, 'eldar_garamov');
+        if (migrated.directedRelationships[key] && mem) {
+          if (Number.isFinite(mem.trust)) migrated.directedRelationships[key].trust = clamp(mem.trust, 0, 100);
+          if (Number.isFinite(mem.loyalty)) migrated.directedRelationships[key].loyalty = clamp(mem.loyalty, 0, 100);
+          if (Number.isFinite(mem.respect)) migrated.directedRelationships[key].respect = clamp(mem.respect, 0, 100);
+        }
+      }
+    }
+
+    parsed.livingRealm = migrated;
+  }
+
+  parsed.meta = {
+    ...(parsed.meta || {}),
+    schemaVersion: SAVE_SCHEMA_VERSION,
+    version: '4.0.0',
+    migratedFromVersion: srcVersion < SAVE_SCHEMA_VERSION ? srcVersion : (parsed.meta?.migratedFromVersion ?? null),
+    rngCalls: Number.isFinite(parsed.meta?.rngCalls) ? parsed.meta.rngCalls : 0
+  };
+
+  return parsed;
+}
+
+/**
+ * State-Invariant Validator:
+ * Asserts zero NaN/Infinity, zero duplicate causal event IDs, valid polity ownership IDs,
+ * valid graph node IDs, and bounded [0..100] gauges across the unified simulation state.
+ */
+export function validateSimulationInvariants(state, graph = null) {
+  const errors = [];
+  if (!state || typeof state !== 'object') {
+    return { ok: false, errors: ['State object is missing.'] };
+  }
+
+  const checkNum = (val, label, min = -Infinity, max = Infinity) => {
+    if (typeof val !== 'number' || !Number.isFinite(val)) {
+      errors.push(`Non-finite number at ${label}: ${val}`);
+    } else if (val < min || val > max) {
+      errors.push(`Out-of-bounds value at ${label}: ${val} (expected ${min}..${max})`);
+    }
+  };
+
+  // Core economy & logistics numbers
+  checkNum(state.economy?.treasurySM, 'economy.treasurySM');
+  checkNum(state.economy?.grainStoresT, 'economy.grainStoresT', 0);
+  checkNum(state.economy?.annualReceiptsSM, 'economy.annualReceiptsSM', 0);
+  checkNum(state.economy?.annualSpendingSM, 'economy.annualSpendingSM', 0);
+  checkNum(state.logistics?.blackBanner?.mobilizedStrength, 'logistics.blackBanner.mobilizedStrength', 0, 1200);
+  checkNum(state.logistics?.blackBanner?.morale, 'logistics.blackBanner.morale', 0, 100);
+
+  const lr = state.livingRealm;
+  if (!lr) {
+    errors.push('Missing livingRealm state.');
+    return { ok: false, errors };
+  }
+
+  const validPolityIds = new Set(POLITIES.map(p => p.id));
+
+  // Trade routes & graph node validity
+  for (const r of (lr.tradeRoutes || [])) {
+    checkNum(r.currentFlowRatio, `tradeRoute(${r.id}).currentFlowRatio`, 0, 1);
+    checkNum(r.pricePressurePct, `tradeRoute(${r.id}).pricePressurePct`, 0, 200);
+    for (const nid of (r.nodes || [])) {
+      if (graph && !graph.getNode(nid)) {
+        errors.push(`Orphaned graph node "${nid}" in trade route "${r.id}".`);
+      }
+    }
+  }
+
+  // Settlements ownership & bounded gauges
+  for (const [sid, st] of Object.entries(lr.settlementStates || {})) {
+    if (!validPolityIds.has(st.ownerPolityId)) {
+      errors.push(`Invalid ownerPolityId "${st.ownerPolityId}" on settlement "${sid}".`);
+    }
+    if (graph && !graph.getNode(sid)) {
+      errors.push(`Orphaned settlement node "${sid}" not in ProvinceGraph.`);
+    }
+    checkNum(st.scarcityLevel, `settlement(${sid}).scarcityLevel`, 0, 100);
+    checkNum(st.unrest, `settlement(${sid}).unrest`, 0, 100);
+    checkNum(st.garrisonReadiness, `settlement(${sid}).garrisonReadiness`, 0, 100);
+    checkNum(st.foodBalanceT, `settlement(${sid}).foodBalanceT`, 0);
+  }
+
+  // Polity gauges
+  for (const [pid, pol] of Object.entries(lr.polityPolitics || {})) {
+    if (!validPolityIds.has(pid)) {
+      errors.push(`Orphaned polity ID "${pid}" in polityPolitics.`);
+    }
+    checkNum(pol.legitimacy, `polity(${pid}).legitimacy`, 0, 100);
+    checkNum(pol.warExhaustion, `polity(${pid}).warExhaustion`, 0, 100);
+    checkNum(pol.treasurySolvency, `polity(${pid}).treasurySolvency`, 0, 100);
+    checkNum(pol.conspiracyPressure, `polity(${pid}).conspiracyPressure`, 0, 100);
+    checkNum(pol.vassalLoyaltyAvg, `polity(${pid}).vassalLoyaltyAvg`, 0, 100);
+  }
+
+  // Directed relationships bounded [0..100]
+  for (const [edgeKey, edge] of Object.entries(lr.directedRelationships || {})) {
+    checkNum(edge.trust, `rel(${edgeKey}).trust`, 0, 100);
+    checkNum(edge.loyalty, `rel(${edgeKey}).loyalty`, 0, 100);
+    checkNum(edge.affection, `rel(${edgeKey}).affection`, 0, 100);
+    checkNum(edge.respect, `rel(${edgeKey}).respect`, 0, 100);
+    checkNum(edge.fear, `rel(${edgeKey}).fear`, 0, 100);
+    checkNum(edge.rivalry, `rel(${edgeKey}).rivalry`, 0, 100);
+  }
+
+  // Causal events unique IDs
+  const seenEvents = new Set();
+  for (const ev of (lr.causalEvents || [])) {
+    if (!ev.id) {
+      errors.push('Causal event missing id.');
+    } else if (seenEvents.has(ev.id)) {
+      errors.push(`Duplicate causal event ID: ${ev.id}`);
+    } else {
+      seenEvents.add(ev.id);
+    }
+  }
+
+  return { ok: errors.length === 0, errors };
+}

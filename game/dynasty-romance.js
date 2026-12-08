@@ -8,7 +8,7 @@
  *   4. Grand Duchess Aliya Jamiyeva is Eldar Garamov's established independent wife & Standing Civil Regent.
  */
 
-import { CANON_ANCHORS } from './canon-data.js';
+import { ART_ASSETS, EXTENDED_ART_ASSETS, CANON_ANCHORS } from './canon-data.js';
 
 export const DYNASTIC_GUARDRAILS = Object.freeze({
   minimumMarriageAge: 18,
@@ -22,6 +22,7 @@ export const COURTSHIP_CANDIDATES = Object.freeze([
     id: 'aliya_jamiyeva',
     name: 'Grand Duchess Aliya Jamiyeva',
     age: 27,
+    art: ART_ASSETS.characters.aliya,
     status: 'Established Wife & Standing Civil Regent',
     eligibleForMaritalScenes: true,
     eligibleForNewMarriageContract: false,
@@ -38,6 +39,7 @@ export const COURTSHIP_CANDIDATES = Object.freeze([
     id: 'lyra_vayne',
     name: 'Lady Lyra Vayne of High Crag',
     age: 24,
+    art: EXTENDED_ART_ASSETS.lyraVayne,
     status: 'Consenting Adult Noble Heiress (Candidate for Dynastic House Match)',
     eligibleForMaritalScenes: false,
     eligibleForNewMarriageContract: true,
@@ -54,6 +56,7 @@ export const COURTSHIP_CANDIDATES = Object.freeze([
     id: 'eveline_rosenthal',
     name: 'Lady Eveline Rosenthal (The Silver Envoy)',
     age: 26,
+    art: EXTENDED_ART_ASSETS.evelineRosenthal,
     status: 'Consenting Adult Noble Envoy (Candidate for Dynastic House Match)',
     eligibleForMaritalScenes: false,
     eligibleForNewMarriageContract: true,
@@ -70,6 +73,7 @@ export const COURTSHIP_CANDIDATES = Object.freeze([
     id: 'mirelle_ashcombe',
     name: 'Lady Mirelle Ashcombe (Warden of Blackfen)',
     age: 29,
+    art: EXTENDED_ART_ASSETS.mirelleAshcombe,
     status: 'Consenting Adult Sovereign Peer (Candidate for Dynastic Alliance)',
     eligibleForMaritalScenes: false,
     eligibleForNewMarriageContract: true,
@@ -86,6 +90,7 @@ export const COURTSHIP_CANDIDATES = Object.freeze([
     id: 'serella_garamov',
     name: 'Serella Garamov',
     age: 31,
+    art: ART_ASSETS.characters.serella,
     status: 'Dynastic Kin (2nd in Succession · Keeper of the Dynastic Register)',
     eligibleForMaritalScenes: false,
     eligibleForNewMarriageContract: false,
@@ -102,6 +107,7 @@ export const COURTSHIP_CANDIDATES = Object.freeze([
     id: 'cassian_garamov',
     name: 'Cassian Garamov',
     age: 28,
+    art: ART_ASSETS.characters.cassian,
     status: 'Dynastic Kin (3rd in Succession · Cousin)',
     eligibleForMaritalScenes: false,
     eligibleForNewMarriageContract: false,
@@ -118,6 +124,7 @@ export const COURTSHIP_CANDIDATES = Object.freeze([
     id: 'evelia_rosethorne',
     name: 'Lady Evelia Rosethorne',
     age: 14,
+    art: EXTENDED_ART_ASSETS.eveliaRosethorne,
     status: 'Young Admirer & Noble Ward (Strictly Non-Romantic)',
     eligibleForMaritalScenes: false,
     eligibleForNewMarriageContract: false,

@@ -43,7 +43,8 @@ import {
   saveAIEngineSettings,
   probeLiveCognitiveProxy,
   getGeminiBridgeStatus,
-  generateCognitiveResponse
+  generateCognitiveResponse,
+  testLiveAiAndVoiceConnection
 } from './gemini-bridge.js';
 import { saveGameSlot, loadGameSlot, listSaveSlots, triggerJsonExport } from './storage.js';
 import { audio } from './audio.js';
@@ -110,6 +111,9 @@ class BlackWarrantApp {
     };
 
     this.dragState = null;
+    this.mapDirty = true;
+    this.battleDirty = true;
+    this.mapWarmupUntil = performance.now() + 1200;
     this.lastFrameTime = performance.now();
     this.tickAccumulator = 0;
     this.feedbackTimer = null;
@@ -126,6 +130,7 @@ class BlackWarrantApp {
     });
 
     this.sim.subscribe((type, payload) => {
+      this.markMapDirty();
       if (type === 'feedback') this.showFeedback(payload.message);
       if (type === 'alert') {
         audio.playWarHorn();
@@ -133,7 +138,7 @@ class BlackWarrantApp {
       }
       if (type === 'dilemma' && payload) {
         audio.playSealStamp();
-        audio.setMusicMood('parley');
+        audio.playContextualMusic({ eventId: 'dilemma' });
         this.openDilemmaModal(payload);
       }
       if (type === 'stateChanged' || type === 'tick') {
@@ -250,6 +255,7 @@ class BlackWarrantApp {
     }
 
     this.sim.subscribe((type, payload) => {
+      this.markMapDirty();
       if (type === 'feedback') this.showFeedback(payload.message);
       if (type === 'alert') {
         audio.playWarHorn();
@@ -257,7 +263,7 @@ class BlackWarrantApp {
       }
       if (type === 'dilemma' && payload) {
         audio.playSealStamp();
-        audio.setMusicMood('parley');
+        audio.playContextualMusic({ eventId: 'dilemma' });
         this.openDilemmaModal(payload);
       }
       if (type === 'stateChanged' || type === 'tick') {
@@ -269,9 +275,29 @@ class BlackWarrantApp {
     this.activeDrawerId = null;
     this.closeDrawer();
     this.closeModal();
-    audio.setMusicMood('world');
+    this.mapWarmupUntil = performance.now() + 900;
+    this.markMapDirty();
+    audio.playContextualMusic({ characterId: this.selectedStartChar, locationId: this.sim.state.logistics.playerParty.locationId });
     this.refreshHUD();
     this.renderTutorial();
+  }
+
+  markMapDirty() {
+    this.mapDirty = true;
+  }
+
+  isModalCoveringMap() {
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const pauseModal = document.getElementById('pauseModal');
+    const battleBackdrop = document.getElementById('battleModalBackdrop');
+    return Boolean(
+      this.activeSettlement ||
+      this.activeParley ||
+      this.activeBattle ||
+      (modalBackdrop && modalBackdrop.classList.contains('open')) ||
+      (pauseModal && pauseModal.classList.contains('open')) ||
+      (battleBackdrop && battleBackdrop.classList.contains('open'))
+    );
   }
 
   initStaticChrome() {
@@ -404,6 +430,7 @@ class BlackWarrantApp {
     document.getElementById('btnFitWorld')?.addEventListener('click', (e) => {
       e.currentTarget.blur();
       this.mapRenderer.fitEntireWorld(true);
+      this.markMapDirty();
       this.syncZoomTierButtons();
     });
 
@@ -411,6 +438,7 @@ class BlackWarrantApp {
       btn.addEventListener('click', (e) => {
         e.currentTarget.blur();
         this.mapRenderer.setZoomTier(Number(btn.dataset.zoomTier));
+        this.markMapDirty();
         this.syncZoomTierButtons();
       });
     });
@@ -418,6 +446,7 @@ class BlackWarrantApp {
     document.getElementById('btnSurveyOverlay')?.addEventListener('click', (e) => {
       this.mapRenderer.showSurveyOverlay = !this.mapRenderer.showSurveyOverlay;
       e.currentTarget.classList.toggle('active', this.mapRenderer.showSurveyOverlay);
+      this.markMapDirty();
       this.showFeedback(this.mapRenderer.showSurveyOverlay ? '565 km Garamov Survey overlay enabled.' : 'Survey overlay hidden.');
     });
 
@@ -429,6 +458,7 @@ class BlackWarrantApp {
         const wx = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * WORLD_WIDTH;
         const wy = Math.max(0, Math.min(1, (ev.clientY - r.top) / r.height)) * WORLD_HEIGHT;
         this.mapRenderer.centerOn(wx, wy);
+        this.markMapDirty();
       };
       minimap.addEventListener('pointerdown', (ev) => { miniDragging = true; jumpMinimap(ev); });
       window.addEventListener('pointermove', (ev) => { if (miniDragging) jumpMinimap(ev); });
@@ -440,6 +470,8 @@ class BlackWarrantApp {
       if (rect && rect.width > 0 && rect.height > 0) {
         this.mapRenderer.updateResponsiveLimits(rect.width, rect.height);
       }
+      this.markMapDirty();
+      this.battleDirty = true;
     });
 
     // Pause Modal actions
@@ -492,8 +524,12 @@ class BlackWarrantApp {
       if (e.target === this.canvas) {
         const pt = this.mapRenderer.screenToWorld(e.clientX, e.clientY);
         const nearSet = this.mapRenderer.findSettlementNear(pt.x, pt.y);
+        const prevHoveredSet = this.mapRenderer.hoveredSettlementId;
         this.mapRenderer.hoveredSettlementId = nearSet ? nearSet.id : null;
         const locId = this.mapRenderer.lookupLocationIdO1(pt.x, pt.y);
+        if (this.mapRenderer.hoveredSettlementId !== prevHoveredSet || this.mapRenderer.hoveredLocId !== locId) {
+          this.markMapDirty();
+        }
         this.mapRenderer.hoveredLocId = locId;
         this.updateHoverReadout(nearSet, locId);
       }
@@ -502,11 +538,13 @@ class BlackWarrantApp {
     window.addEventListener('pointerup', (e) => {
       if (this.mapRenderer.activeStroke) {
         this.mapRenderer.activeStroke = null;
+        this.markMapDirty();
         return;
       }
       if (!this.dragState) return;
       const wasClick = !this.dragState.moved;
       this.dragState = null;
+      this.markMapDirty();
 
       if (wasClick && e.target === this.canvas) {
         const pt = this.mapRenderer.screenToWorld(e.clientX, e.clientY);
@@ -523,6 +561,7 @@ class BlackWarrantApp {
       e.preventDefault();
       const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
       this.mapRenderer.zoomAt(factor, e.clientX, e.clientY);
+      this.markMapDirty();
       this.syncZoomTierButtons();
       this.refreshOutlinerOnly();
     }, { passive: false });
@@ -548,6 +587,7 @@ class BlackWarrantApp {
         const cx = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
         const cy = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
         this.mapRenderer.zoomAt(factor, cx, cy);
+        this.markMapDirty();
         pinchDist = nextDist;
         this.syncZoomTierButtons();
       }
@@ -752,18 +792,9 @@ class BlackWarrantApp {
             strictEndpoint: Boolean(fd.get('strictEndpoint'))
           });
         }
-        const t0 = Date.now();
-        const out = await generateCognitiveResponse({
-          character: this.sim ? { id: 'rovan_iii', name: 'King Rovan III', title: 'King of Garam', voice: 'Direct winter ruler', publicStance: 'Guard northern roads' } : {},
-          record: { trust: 50, standing: 50, deterrence: 50, shortTerm: [] },
-          simState: this.sim.state,
-          stanceId: 'sovereign_law',
-          playerPrompt: 'Report north frontier readiness briefly.'
+        const testRes = await testLiveAiAndVoiceConnection({
+          simState: this.sim?.state || null
         });
-        const ms = Date.now() - t0;
-        const testRes = out?.error
-          ? { ok: false, message: `Failed (${ms} ms): ${out.errorMessage}` }
-          : { ok: true, message: `Connected (${ms} ms) · ${out.mode} · ${out.model || out.provider}` };
         document.getElementById('modalBackdrop').innerHTML = renderAISettingsModalHTML(getGeminiBridgeStatus(), getAIEngineSettings(), testRes);
       } else if (action === 'clear-npc-memory') {
         audio.playClick();
@@ -1264,17 +1295,20 @@ class BlackWarrantApp {
 
   setLens(lensId) {
     this.mapRenderer.lens = lensId;
+    this.markMapDirty();
     document.getElementById('mapLensGrid').innerHTML = renderMapLensesHTML(lensId);
   }
 
   toggleClockPause() {
     this.sim.state.meta.paused = !this.sim.state.meta.paused;
+    this.markMapDirty();
     this.refreshClockUI();
   }
 
   setClockSpeed(spd) {
     this.sim.state.meta.speed = spd;
     this.sim.state.meta.paused = false;
+    this.markMapDirty();
     this.refreshClockUI();
   }
 
@@ -1291,6 +1325,7 @@ class BlackWarrantApp {
     } else {
       modal.classList.remove('open');
       document.body.dataset.state = 'playing';
+      this.markMapDirty();
     }
     this.refreshClockUI();
   }
@@ -1301,6 +1336,7 @@ class BlackWarrantApp {
     drawer.classList.add('open');
     document.querySelectorAll('.rail-btn').forEach(b => b.classList.toggle('active', b.dataset.drawer === id));
     document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.dock === id));
+    audio.playContextualMusic({ eventId: id });
     this.renderDrawer();
   }
 
@@ -1308,6 +1344,7 @@ class BlackWarrantApp {
     this.activeDrawerId = null;
     document.getElementById('statecraftDrawer').classList.remove('open');
     document.querySelectorAll('.rail-btn, .dock-btn').forEach(b => b.classList.remove('active'));
+    this.markMapDirty();
   }
 
   renderDrawer() {
@@ -1328,6 +1365,7 @@ class BlackWarrantApp {
     this.activeSettlement = settlement;
     this.activeSettlementTab = 'lords_hall';
     this.activeParley = null;
+    audio.playContextualMusic({ locationId: settlement?.id, polityId: settlement?.polityId });
     this.renderActiveSettlementHub();
   }
 
@@ -1342,7 +1380,7 @@ class BlackWarrantApp {
     this.activeSettlement = null;
     this.activeParley = this.roleplay.openParley(charId);
     this.activeStance = 'sovereign_law';
-    audio.setMusicMood('parley');
+    audio.playContextualMusic({ characterId: charId, polityId: this.activeParley?.character?.polityId });
     this.parleyTranscript = [{
       speaker: this.activeParley.character.name,
       text: this.activeParley.speech,
@@ -1497,7 +1535,7 @@ class BlackWarrantApp {
   openWarCouncilModal() {
     this.activeSettlement = null;
     this.activeParley = null;
-    audio.setMusicMood('parley');
+    audio.playContextualMusic({ eventId: 'war_council' });
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderWarCouncilHTML(null, false);
     backdrop.classList.add('open');
@@ -1507,6 +1545,7 @@ class BlackWarrantApp {
     if (!dilemma) return;
     this.activeSettlement = null;
     this.activeParley = null;
+    audio.playContextualMusic({ eventId: 'dilemma' });
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderDilemmaModalHTML(dilemma, this.sim);
     backdrop.classList.add('open');
@@ -1516,6 +1555,7 @@ class BlackWarrantApp {
     if (!aftermath) return;
     this.activeSettlement = null;
     this.activeParley = null;
+    audio.playContextualMusic({ eventId: 'battle_aftermath' });
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderBattleAftermathModalHTML(aftermath, this.sim);
     backdrop.classList.add('open');
@@ -1526,6 +1566,7 @@ class BlackWarrantApp {
     const siege = this.sim.state.logistics.activeSieges?.[locId] || null;
     this.activeSettlement = null;
     this.activeParley = null;
+    audio.playContextualMusic({ eventId: 'overland_siege', locationId: locId });
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderOverlandSiegeModalHTML(siege || { settlementId: locId }, this.sim);
     backdrop.classList.add('open');
@@ -1534,6 +1575,7 @@ class BlackWarrantApp {
   openWritDrafterModal() {
     this.activeSettlement = null;
     this.activeParley = null;
+    audio.playContextualMusic({ eventId: 'writ_drafter' });
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderWritDrafterHTML(this.sim);
     backdrop.classList.add('open');
@@ -1556,6 +1598,7 @@ class BlackWarrantApp {
     this.activeParley = null;
     if (opts.tab) this.bookReaderState.tab = opts.tab;
     if (opts.chapterNum) this.bookReaderState.chapterNum = Math.max(1, Math.min(18, Number(opts.chapterNum) || 1));
+    audio.playContextualMusic({ eventId: 'book_reader' });
     this.renderActiveBookReader();
   }
 
@@ -1582,13 +1625,14 @@ class BlackWarrantApp {
     this.closeModal();
     this.closeDrawer();
     this.sim.state.meta.paused = true;
-    audio.setMusicMood('battle');
+    audio.playContextualMusic({ eventId: 'tactical_battle', locationId });
     this.activeBattle = new TacticalBattleEngine({
       scenarioId,
       locationId,
       playerStrength: Math.max(200, this.sim.state.logistics.blackBanner.mobilizedStrength),
       skillModifiers: this.sim.getActiveSkillModifiers()
     });
+    this.battleDirty = true;
     const plateKey = this.activeBattle.scenario.terrainType || this.activeBattle.scenario.baseScenarioId || scenarioId;
     const plateImg = this.mapRenderer?.terrainBaker?.getBattlefieldPlate?.(plateKey) || null;
     if (plateImg) this.activeBattle.setBackdropImage(plateImg);
@@ -1615,6 +1659,7 @@ class BlackWarrantApp {
       const wx = (e.clientX - rect.left - offX) / scale;
       const wy = (e.clientY - rect.top - offY) / scale;
       this.activeBattle.moveSelectedTo(wx, wy);
+      this.battleDirty = true;
       audio.playClick();
     });
 
@@ -1622,6 +1667,7 @@ class BlackWarrantApp {
       if (!this.activeBattle) return;
       audio.playWarHorn();
       this.activeBattle.startBattle();
+      this.battleDirty = true;
       this.updateBattleToolbar();
     });
 
@@ -1629,6 +1675,7 @@ class BlackWarrantApp {
       if (!this.activeBattle) return;
       audio.playClick();
       this.activeBattle.useNatoSymbols = !this.activeBattle.useNatoSymbols;
+      this.battleDirty = true;
       e.currentTarget.textContent = this.activeBattle.useNatoSymbols ? 'Counters: 2D NATO' : 'Counters: Heraldic';
       e.currentTarget.classList.toggle('gold', this.activeBattle.useNatoSymbols);
     });
@@ -1637,6 +1684,7 @@ class BlackWarrantApp {
       if (!this.activeBattle) return;
       audio.playClick();
       this.activeBattle.showRadar = !this.activeBattle.showRadar;
+      this.battleDirty = true;
       e.currentTarget.classList.toggle('gold', this.activeBattle.showRadar);
     });
 
@@ -1648,6 +1696,7 @@ class BlackWarrantApp {
         audio.playBattleOrderVoice(btn.dataset.battleOrder);
         const line = this.activeBattle.issueOrder(btn.dataset.battleOrder);
         if (line) this.showFeedback(line);
+        this.battleDirty = true;
         this.updateBattleToolbar();
       });
     });
@@ -1657,6 +1706,7 @@ class BlackWarrantApp {
         if (!this.activeBattle) return;
         audio.playClick();
         this.activeBattle.selectDivision(Number(btn.dataset.battleDiv));
+        this.battleDirty = true;
         this.updateBattleToolbar();
       });
     });
@@ -1669,6 +1719,7 @@ class BlackWarrantApp {
         }
         if (this.activeBattle.triggerAbility(btn.dataset.battleAbility)) {
           audio.playWarHorn();
+          this.battleDirty = true;
           this.updateBattleToolbar();
         }
       });
@@ -1677,6 +1728,7 @@ class BlackWarrantApp {
 
   updateBattleToolbar() {
     if (!this.activeBattle) return;
+    this.battleDirty = true;
     const b = this.activeBattle;
     const startBtn = document.getElementById('btnBattleStart');
     startBtn.style.display = b.phase === 'deployment' ? 'inline-flex' : 'none';
@@ -1709,8 +1761,9 @@ class BlackWarrantApp {
       this.refreshHUD();
     }
     this.activeBattle = null;
-    audio.setMusicMood('world');
+    audio.playContextualMusic({ locationId: this.sim.state.logistics.playerParty.locationId, isWinter: this.sim.state.weather?.isWinter });
     document.getElementById('battleModalBackdrop').classList.remove('open');
+    this.markMapDirty();
     if (concludedAftermath) {
       this.openBattleAftermathModal(concludedAftermath);
     }
@@ -1719,8 +1772,9 @@ class BlackWarrantApp {
   closeModal() {
     this.activeSettlement = null;
     this.activeParley = null;
-    audio.setMusicMood('world');
+    audio.playContextualMusic({ locationId: this.sim.state.logistics.playerParty.locationId, isWinter: this.sim.state.weather?.isWinter });
     document.getElementById('modalBackdrop').classList.remove('open');
+    this.markMapDirty();
   }
 
   async quickSave() {
@@ -1796,9 +1850,10 @@ class BlackWarrantApp {
       if (this.activeBattle) {
         if (!this.activeBattle.paused) {
           this.activeBattle.step(dt);
+          this.battleDirty = true;
         }
-        if (!this.activeBattle.paused || !this._lastBattleIdleRender || (now - this._lastBattleIdleRender) >= 85) {
-          this._lastBattleIdleRender = now;
+        if (this.battleDirty) {
+          this.battleDirty = false;
           const bCanvas = document.getElementById('battleCanvas');
           const rect = bCanvas.getBoundingClientRect();
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1816,8 +1871,9 @@ class BlackWarrantApp {
           if (this.activeBattle.aftermath) this.updateBattleToolbar();
         }
       } else {
-        // Advance discrete simulation hours according to selected game speed (1×, 2×, 3×)
-        if (!this.sim.state.meta.paused) {
+        // Advance discrete simulation hours when unpaused and no modal overlay covers the screen
+        const modalCovering = this.isModalCoveringMap();
+        if (!this.sim.state.meta.paused && !modalCovering) {
           const hoursPerSec = this.sim.state.meta.speed === 3 ? 12 : this.sim.state.meta.speed === 2 ? 4 : 1.25;
           this.tickAccumulator += dt * hoursPerSec;
           let steps = 0;
@@ -1827,11 +1883,17 @@ class BlackWarrantApp {
             steps++;
           }
         }
-        // Render world map unless a fullscreen modal covers it (60 FPS live/dragging/animating, ~12 FPS idle when paused)
-        if (!this.activeSettlement && !this.activeParley) {
-          const isActiveView = !this.sim.state.meta.paused || !!this.dragState || !!this.mapRenderer.activeStroke || !!this.mapRenderer.cameraAnimating;
-          if (isActiveView || !this._lastIdleRender || (now - this._lastIdleRender) >= 85) {
-            this._lastIdleRender = now;
+        // Dirty-flag / active-motion map rendering: halt full-frame redraws when any modal covers the viewport or when paused & idle
+        if (!modalCovering) {
+          const needsRender =
+            !this.sim.state.meta.paused ||
+            Boolean(this.dragState) ||
+            Boolean(this.mapRenderer.activeStroke) ||
+            Boolean(this.mapRenderer.cameraAnimating) ||
+            Boolean(this.mapDirty) ||
+            now < this.mapWarmupUntil;
+          if (needsRender) {
+            this.mapDirty = false;
             this.mapRenderer.render(dt);
             this.mapRenderer.renderMinimap(document.getElementById('minimapCanvas'));
             this.syncZoomTierButtons();

@@ -54,6 +54,15 @@ import {
   hasRequiredStoryFlag,
   formatChoiceEffectsPreview
 } from './events-deck.js';
+import {
+  SAVE_SCHEMA_VERSION,
+  createInitialLivingRealmState,
+  runLivingRealmDailyPasses,
+  recordBattleCausalImpact,
+  recordPermitChangeCausalImpact,
+  migrateSaveStateToV4,
+  validateSimulationInvariants
+} from './living-realm.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
 
@@ -93,12 +102,26 @@ export const CAMPAIGN_ENDINGS = Object.freeze([
 export class GameSimulation {
   constructor(options = {}) {
     this.seed = options.seed || 8420914;
-    this.rng = createSeededRng(this.seed);
+    this._rngCalls = 0;
+    this._initSeededRng(this.seed, 0);
     this.graph = options.graph || new ProvinceGraph();
     this.commandQueue = [];
     this.listeners = new Set();
 
     this.state = this.createInitialState(options);
+  }
+
+  _initSeededRng(seed, fastForwardCalls = 0) {
+    this.seed = Number(seed) || 8420914;
+    const base = createSeededRng(this.seed);
+    const skip = Math.max(0, Math.floor(Number(fastForwardCalls) || 0));
+    for (let i = 0; i < skip; i++) base();
+    this._rngCalls = skip;
+    this.rng = () => {
+      this._rngCalls++;
+      if (this.state?.meta) this.state.meta.rngCalls = this._rngCalls;
+      return base();
+    };
   }
 
   createInitialState(options = {}) {
@@ -115,11 +138,14 @@ export class GameSimulation {
     const economy = createInitialEconomyState();
     recalculateBudgetProjection(economy, logistics);
     const parties = createInitialAutonomousParties(this.graph);
+    const livingRealm = createInitialLivingRealmState(this.graph, economy, logistics, null);
 
     return {
       meta: {
-        version: '1.0.0',
+        version: '4.0.0',
+        schemaVersion: SAVE_SCHEMA_VERSION,
         seed: this.seed,
+        rngCalls: this._rngCalls,
         toneMode,
         playerCharacterId: startChar.id,
         playerPolityId: startChar.polityId,
@@ -241,7 +267,8 @@ export class GameSimulation {
       ],
       tutorialStep: 0, // 0, 1, 2, or -1 (dismissed)
       npcMemories: {},
-      resolvedTopics: {}
+      resolvedTopics: {},
+      livingRealm
     };
   }
 
@@ -387,13 +414,16 @@ export class GameSimulation {
       case 'TOGGLE_DOMAIN_PERMIT': {
         const idx = s.politics.domainPermits.indexOf(cmd.polityId);
         const pol = POLITIES.find(p => p.id === cmd.polityId);
+        let granted = false;
         if (idx >= 0) {
           s.politics.domainPermits.splice(idx, 1);
           feedback = `Revoked Closed-Frontier entry permit for ${pol?.name || cmd.polityId}.`;
         } else {
           s.politics.domainPermits.push(cmd.polityId);
+          granted = true;
           feedback = `Issued signed Entry Warrant for ${pol?.name || cmd.polityId} at Frostgate Pass.`;
         }
+        recordPermitChangeCausalImpact(s, this.graph, cmd.polityId, granted);
         this.logChronicle('Compact Law', feedback);
         this.awardSkillXp('compact_law', 10);
         break;
@@ -804,6 +834,10 @@ export class GameSimulation {
       const factionEvents = tickDailyFactionAI(s, this.graph, this.rng);
       for (const ev of factionEvents) this.logChronicle('Geopolitics', ev);
 
+      // Sprint 4 Unified 7-Pass Living Realm Daily Simulation Pipeline
+      runLivingRealmDailyPasses(s, this.graph, this.rng);
+      recalculateBudgetProjection(s.economy, s.logistics);
+
       // Dynamic Illustrated Royal Court & Frontier Dilemma trigger
       if (!s.politics.activeDilemma) {
         const nextDilemma = pickNextTriggeredDilemma(s);
@@ -834,6 +868,20 @@ export class GameSimulation {
     }
 
     this.emit('tick', s);
+  }
+
+  stepDay(days = 1) {
+    const count = Math.max(1, Math.floor(Number(days) || 1));
+    for (let d = 0; d < count; d++) {
+      for (let h = 0; h < 24; h++) {
+        this.stepHour();
+      }
+    }
+    return this.state.livingRealm?.lastTickReport || null;
+  }
+
+  validateInvariants() {
+    return validateSimulationInvariants(this.state, this.graph);
   }
 
   stepPlayerMovementHourly() {
@@ -951,6 +999,19 @@ export class GameSimulation {
     return computeActiveSkillModifiers(this.state.skills);
   }
 
+  recordBattleAftermath(spec = {}) {
+    const isVictory = spec.victory !== undefined
+      ? Boolean(spec.victory)
+      : String(spec.result || spec.outcome || 'victory').toLowerCase() === 'victory';
+    const res = this.applyBattleAftermath({
+      ...spec,
+      victory: isVictory,
+      outcome: isVictory ? 'victory' : 'defeat',
+      title: spec.title || spec.battleTitle || spec.scenarioId || 'Field Engagement'
+    });
+    return res.pendingAftermath || this.state.politics.pendingBattleAftermath;
+  }
+
   applyBattleAftermath(aftermath) {
     if (!aftermath) return { ok: false, message: 'No battle aftermath recorded.' };
     const s = this.state;
@@ -1033,6 +1094,7 @@ export class GameSimulation {
     };
 
     const message = `${label}: ${String(aftermath.outcome || 'resolved').toUpperCase()} (${lossSync.fatalities} slain, ${lossSync.woundedAdded} wounded in infirmary, ${enemyLosses} enemy casualties, ${prisonersCaptured} prisoners captured, +${aftermath.ransomValueSM || 0} SM ransoms).`;
+    recordBattleCausalImpact(s, this.graph, aftermath);
     this.logChronicle('Tactical Battle', message);
     this.evaluateCampaignEndings();
     this.emit('battleAftermath', s.politics.pendingBattleAftermath);
@@ -1311,12 +1373,174 @@ export class GameSimulation {
     return JSON.stringify(this.state);
   }
 
+  toJSON() {
+    return JSON.parse(this.exportSnapshot());
+  }
+
+  loadFromSnapshot(snapshot) {
+    return this.importSnapshot(snapshot);
+  }
+
   importSnapshot(jsonStr) {
-    const parsed = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
+    const raw = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
+    const parsed = migrateSaveStateToV4(JSON.parse(JSON.stringify(raw || {})), this.graph);
     if (!parsed || !parsed.meta || !parsed.logistics || !parsed.economy) {
       throw new Error('Invalid Black Warrant save archive.');
     }
-    this.state = parsed;
+
+    const baseEco = createInitialEconomyState();
+    const baseLog = createInitialLogisticsState();
+
+    // Hydrate economy while preserving all Sprint 2 & Sprint 4 fields
+    this.state.economy = {
+      ...baseEco,
+      ...parsed.economy,
+      spendingBreakdown: {
+        ...baseEco.spendingBreakdown,
+        ...(parsed.economy.spendingBreakdown || {})
+      },
+      marketHistory: {
+        ...baseEco.marketHistory,
+        ...(parsed.economy.marketHistory || {})
+      },
+      delegations: {
+        ...baseEco.delegations,
+        ...(parsed.economy.delegations || {})
+      }
+    };
+
+    // Hydrate logistics including Sprint 2 activeSieges, continuousFieldDays, reservists, and Black Banner replacement pipeline
+    const hydratedSieges = { ...(parsed.logistics.activeSieges || {}) };
+    if (parsed.logistics.activeSiege?.settlementId && !hydratedSieges[parsed.logistics.activeSiege.settlementId]) {
+      hydratedSieges[parsed.logistics.activeSiege.settlementId] = { ...parsed.logistics.activeSiege };
+    }
+    const primarySiegeKey = parsed.logistics.activeSiege?.settlementId || Object.keys(hydratedSieges)[0] || null;
+    const hydratedActiveSiege = primarySiegeKey ? (hydratedSieges[primarySiegeKey] || null) : null;
+
+    const syncedReservists = Math.max(
+      Number(parsed.logistics.domainForces?.reservistsCalled || 0),
+      Number(parsed.logistics.reservistsCalled || 0)
+    );
+    const syncedContinuousFieldDays = Math.max(
+      Number(parsed.logistics.playerParty?.continuousFieldDays || 0),
+      Number(parsed.logistics.continuousFieldDays || 0)
+    );
+    const syncedStragglerAttrition = Math.max(
+      Number(parsed.logistics.playerParty?.stragglerAttritionTotal || 0),
+      Number(parsed.logistics.stragglerAttritionTotal || 0)
+    );
+    const syncedFieldWarning = parsed.logistics.playerParty?.fieldAttritionWarning
+      || parsed.logistics.fieldAttritionWarning
+      || baseLog.playerParty.fieldAttritionWarning
+      || null;
+    const syncedPermanentDeaths = Math.max(
+      Number(parsed.logistics.blackBanner?.permanentDeaths || 0),
+      Number(parsed.logistics.permanentDeaths || 0)
+    );
+    const syncedReplacementPoolYear = Number(
+      parsed.logistics.blackBanner?.replacementPoolYear
+      || parsed.logistics.replacementPoolYear
+      || baseLog.blackBanner.replacementPoolYear
+      || 28
+    );
+    const syncedReplacementProgressDays = Math.max(
+      Number(parsed.logistics.blackBanner?.replacementProgressDays || 0),
+      Number(parsed.logistics.replacementProgressDays || 0)
+    );
+    const syncedReplacementsInductedTotal = Math.max(
+      Number(parsed.logistics.blackBanner?.replacementsInductedTotal || 0),
+      Number(parsed.logistics.replacementsInductedTotal || 0)
+    );
+
+    this.state.logistics = {
+      ...baseLog,
+      ...parsed.logistics,
+      reservistsCalled: syncedReservists,
+      continuousFieldDays: syncedContinuousFieldDays,
+      stragglerAttritionTotal: syncedStragglerAttrition,
+      fieldAttritionWarning: syncedFieldWarning,
+      permanentDeaths: syncedPermanentDeaths,
+      replacementPoolYear: syncedReplacementPoolYear,
+      replacementProgressDays: syncedReplacementProgressDays,
+      replacementsInductedTotal: syncedReplacementsInductedTotal,
+      blackBanner: {
+        ...baseLog.blackBanner,
+        ...(parsed.logistics.blackBanner || {}),
+        permanentDeaths: syncedPermanentDeaths,
+        replacementPoolYear: syncedReplacementPoolYear,
+        replacementProgressDays: syncedReplacementProgressDays,
+        replacementsInductedTotal: syncedReplacementsInductedTotal
+      },
+      domainForces: {
+        ...baseLog.domainForces,
+        ...(parsed.logistics.domainForces || {}),
+        reservistsCalled: syncedReservists
+      },
+      playerParty: {
+        ...baseLog.playerParty,
+        ...(parsed.logistics.playerParty || {}),
+        continuousFieldDays: syncedContinuousFieldDays,
+        stragglerAttritionTotal: syncedStragglerAttrition,
+        fieldAttritionWarning: syncedFieldWarning
+      },
+      equipment: {
+        ...baseLog.equipment,
+        ...(parsed.logistics.equipment || {}),
+        durability: {
+          ...baseLog.equipment.durability,
+          ...(parsed.logistics.equipment?.durability || {})
+        }
+      },
+      activeSieges: hydratedSieges,
+      activeSiege: hydratedActiveSiege
+    };
+
+    // Hydrate politics including Sprint 2 storyFlags and pendingBattleAftermath / lastResolvedBattleAftermath
+    const hydratedPendingAftermath = parsed.politics?.pendingBattleAftermath || parsed.pendingBattleAftermath
+      ? { ...(parsed.politics?.pendingBattleAftermath || parsed.pendingBattleAftermath) }
+      : null;
+    const hydratedLastAftermath = parsed.politics?.lastResolvedBattleAftermath || parsed.lastResolvedBattleAftermath
+      ? { ...(parsed.politics?.lastResolvedBattleAftermath || parsed.lastResolvedBattleAftermath) }
+      : null;
+
+    this.state.politics = {
+      ...this.state.politics,
+      ...(parsed.politics || {}),
+      storyFlags: {
+        ...(parsed.politics?.storyFlags || {})
+      },
+      resolvedEventIds: Array.isArray(parsed.politics?.resolvedEventIds)
+        ? [...parsed.politics.resolvedEventIds]
+        : [],
+      pendingBattleAftermath: hydratedPendingAftermath,
+      lastResolvedBattleAftermath: hydratedLastAftermath
+    };
+    this.state.pendingBattleAftermath = hydratedPendingAftermath;
+    this.state.lastResolvedBattleAftermath = hydratedLastAftermath;
+
+    this.state.meta = { ...this.state.meta, ...parsed.meta, schemaVersion: SAVE_SCHEMA_VERSION, version: '4.0.0' };
+    if (parsed.clock) this.state.clock = { ...this.state.clock, ...parsed.clock };
+    if (parsed.weather) this.state.weather = { ...this.state.weather, ...parsed.weather };
+    if (parsed.morality) this.state.morality = { ...this.state.morality, ...parsed.morality };
+    if (parsed.roguery) this.state.roguery = { ...this.state.roguery, ...parsed.roguery };
+    if (parsed.skills) this.state.skills = { ...this.state.skills, ...parsed.skills };
+    if (parsed.dynasty) this.state.dynasty = { ...this.state.dynasty, ...parsed.dynasty };
+    if (parsed.npcMemories) this.state.npcMemories = { ...parsed.npcMemories };
+    if (parsed.resolvedTopics) this.state.resolvedTopics = { ...parsed.resolvedTopics };
+    if (parsed.livingRealm) this.state.livingRealm = parsed.livingRealm;
+    if (Array.isArray(parsed.parties)) this.state.parties = parsed.parties;
+    if (Array.isArray(parsed.quests)) this.state.quests = parsed.quests;
+    if (Array.isArray(parsed.chronicleLog)) this.state.chronicleLog = parsed.chronicleLog;
+    if (Array.isArray(parsed.worldEvents)) this.state.worldEvents = parsed.worldEvents;
+    if (typeof parsed.tutorialStep === 'number') this.state.tutorialStep = parsed.tutorialStep;
+
+    // Restore deterministic RNG stream position
+    this._initSeededRng(this.state.meta.seed, this.state.meta.rngCalls || 0);
+
+    // Recompute budget & reservist labor penalty so derived economy metrics match hydrated state
+    recalculateBudgetProjection(this.state.economy, this.state.logistics);
+
     this.emit('stateChanged', this.state);
+    return this.state;
   }
 }

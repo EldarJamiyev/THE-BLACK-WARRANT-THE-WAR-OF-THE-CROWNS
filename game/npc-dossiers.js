@@ -4,7 +4,7 @@
  * and hourly district schedules across all 72 Canonical NPCs + 12 Regional Leaders.
  */
 
-import { CANON_CHARACTERS } from './canon-data.js';
+import { CANON_CHARACTERS, EXTENDED_ART_ASSETS } from './canon-data.js';
 
 export const REGIONAL_LEADERS_12 = [
   {
@@ -27,7 +27,7 @@ export const REGIONAL_LEADERS_12 = [
     polityId: 'garamov_domain',
     locationId: 'frostgate_outer_hall',
     role: 'regional_leader',
-    art: null,
+    art: EXTENDED_ART_ASSETS.marenColdwell,
     personality: { honour: 86, ambition: 30, cynicism: 48, paranoia: 54, mercy: 56, greed: 10, compactLoyalty: 96 },
     publicStance: 'Inspects every royal seal, cargo manifest, and envoy writ strictly outside the Closed Frontier.',
     hiddenThought: 'Royal couriers assume rank opens gates; my ledger answers only to Eldar\'s black wax.',
