@@ -269,7 +269,7 @@ When Eldar is twenty-seven, his mother, Duchess Elira, dies after a natural lung
 
 At twenty-eight, Eldar faces another test. Saboteurs attack the Greybridge supply route and burn part of the bridge apron, threatening the grain shipments on which the mountain population depends. Eldar chooses to hold both banks and rebuild the crossing instead of pursuing the attackers for personal glory.
 
-The operation lasts four gruelling days. Engineers, masons, local workers, and Banner soldiers repair the structure under pressure. Eldar is injured while pulling a pinned sapper clear of falling timber; several personnel are killed or wounded. The grain wagons eventually cross, and the Domain survives the winter with its rations intact.
+The operation lasts four gruelling days. Engineers, masons, local workers, and Banner soldiers repair the structure under pressure. Eldar is injured while pulling a pinned sapper clear of falling timber; four escort and repair personnel are killed and nine more are wounded. The grain wagons eventually cross, and the Domain survives the winter with its rations intact.
 
 A report reaches the Ashen commander Marshal Severan Korr. His assessment is simple: Eldar chose the bridge over the glory.
 
@@ -636,7 +636,7 @@ The opening is deliberately a moment of uncertainty, not a completed political s
 | **Will the Treaty of Blackthorne exist?** | It is a proposed political possibility, not an already signed agreement. |
 | **Will Eldar seek the High Throne?** | Entirely player-directed. No coronation or refusal is predetermined. |
 
-The six Story Event cards in the extended archive include the Great Gathering of Crowns, the Great Flood of the River Marches, the Winter of Broken Granaries, the Ashen Host's First Invasion, the Treaty of Blackthorne, and the Fallen Crown. They provide grounded story frameworks, not automatic outcomes. The campaign should only advance them when their triggers, evidence, and consequences make sense.
+Central event cards in the extended archive include the Great Gathering of Crowns, the Great Flood of the River Marches, the Winter of Broken Granaries, the Ashen Host's First Invasion, the Treaty of Blackthorne, and the Fallen Crown. They provide grounded story frameworks, not automatic outcomes; the Treaty is classified as a Political Event. The campaign should only advance them when their triggers, evidence, and consequences make sense.
 
 ---
 
