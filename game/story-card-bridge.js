@@ -7,6 +7,7 @@
 
 import { STORY_CARDS } from './canon-data.js';
 import { getChronicleContextForEntity } from './chronicle-book.js';
+import { POLITICAL_ARCHIVE_CARDS } from './political-registry.js';
 
 export const OVERSIZED_CARD_THRESHOLD = 4000;
 export const DEFAULT_CARD_CHUNK_CHARS = 3500;
@@ -186,6 +187,21 @@ export class StoryCardBridge {
   constructor() {
     this.coreCards = STORY_CARDS;
     this.extendedCards = [];
+    this.politicalRegisterCards = POLITICAL_ARCHIVE_CARDS.map((raw, idx) => Object.freeze({
+      id: raw.id || `POL-${idx + 1}`,
+      index: 1000 + idx,
+      title: raw.title,
+      keys: raw.keys || raw.title,
+      value: raw.entry,
+      entry: raw.entry,
+      type: raw.type || 'Political Register',
+      description: raw.summary || raw.entry,
+      excerpt: raw.summary || raw.entry,
+      category: 'polity',
+      source: 'political_register',
+      surveyCode: null,
+      searchText: `${raw.title} ${raw.keys || ''} ${raw.type || ''} ${raw.entry}`.toLowerCase()
+    }));
     this.bySurveyCode = new Map();
     this.loaded = false;
   }
@@ -331,7 +347,8 @@ export class StoryCardBridge {
     const tokens = q.split(/\s+/).filter(t => t.length >= 3);
 
     const scored = [];
-    for (const card of this.extendedCards) {
+    const pool = [...this.extendedCards, ...this.politicalRegisterCards];
+    for (const card of pool) {
       let score = 0;
       const titleLower = card.title.toLowerCase();
       const keysLower = card.keys.toLowerCase();

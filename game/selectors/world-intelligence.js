@@ -27,6 +27,13 @@ import {
 } from '../living-realm.js';
 import { getAIEngineSettings, getGeminiBridgeStatus } from '../gemini-bridge.js';
 import { storyCardBridge } from '../story-card-bridge.js';
+import {
+  DYNASTIES_AND_HOUSES,
+  getCharacterPoliticalProfile,
+  getCharacterKinLinks,
+  getPolityHouses,
+  getPolityInstitutions
+} from '../political-registry.js';
 
 const CHAR_BY_ID = new Map();
 for (const c of CANON_CHARACTERS) CHAR_BY_ID.set(c.id, c);
@@ -868,10 +875,43 @@ export function selectCharacterDossier(sim, characterId) {
       confidence: Math.round((r.confidence ?? 0.55) * 100)
     }));
 
-    // Matched canonical Story Cards for this character
-    const matchedCards = storyCardBridge.searchCards
-      ? storyCardBridge.searchCards({ query: character.name, limit: 4 })
-      : [];
+    // Matched canonical Story Cards + Political Archive Register cards for this character
+    const matchedCards = storyCardBridge.getCardsForEntity
+      ? storyCardBridge.getCardsForEntity(character.name, 4)
+      : (storyCardBridge.searchCards ? storyCardBridge.searchCards({ query: character.name, limit: 4 }) : []);
+
+    // Structured House, Lineage & Institutional Standing
+    const polProf = getCharacterPoliticalProfile(character.id);
+    const kinLinks = getCharacterKinLinks(character.id).map(link => {
+      const target = CHAR_BY_ID.get(link.targetId);
+      return {
+        ...link,
+        targetName: target?.name || link.targetId,
+        targetTitle: target?.title || ''
+      };
+    });
+    const politicalStanding = polProf ? {
+      available: true,
+      lineageStatus: polProf.lineageStatus || 'unresolved',
+      house: polProf.house ? {
+        id: polProf.house.id,
+        name: polProf.house.name,
+        category: polProf.house.category,
+        heraldry: polProf.house.heraldry,
+        seatId: polProf.house.seatId,
+        seatName: SETTLEMENT_BY_ID.get(polProf.house.seatId)?.name || polProf.house.seatId,
+        headId: polProf.house.headId,
+        headName: CHAR_BY_ID.get(polProf.house.headId)?.name || polProf.house.headId,
+        heirId: polProf.house.heirId,
+        heirName: polProf.house.heirId ? (CHAR_BY_ID.get(polProf.house.heirId)?.name || polProf.house.heirId) : null,
+        canonStatus: polProf.house.canonStatus,
+        successionRule: polProf.house.successionRule,
+        charterNote: polProf.house.charterNote
+      } : null,
+      allegianceHouses: (polProf.allegianceHouses || []).map(h => ({ id: h.id, name: h.name, category: h.category })),
+      institution: polProf.institution || null,
+      kinLinks
+    } : unavailable('No registered noble house or institutional charter on file.');
 
     const semanticMemories = (memRec?.semanticMemories || []).slice(0, 8);
     const episodicMemories = (memRec?.memories || []).slice(0, 10);
@@ -910,6 +950,7 @@ export function selectCharacterDossier(sim, characterId) {
         semantic: semanticMemories.length ? semanticMemories : unavailable('No long-term consolidated memories recorded yet.'),
         episodic: episodicMemories.length ? episodicMemories : unavailable('No recent episodic interactions recorded yet.')
       },
+      politicalStanding,
       matchedCards
     };
   });
@@ -1413,6 +1454,51 @@ export function selectFilteredChronicle(sim, filters = {}) {
         coreCount: STORY_CARDS.length,
         extendedCount: storyCardBridge.extendedCount || 548
       }
+    };
+  });
+}
+
+/**
+ * Continental Dynasties, Noble Houses, Clans, Guilds, Religious Orders & Polity Institutions Selector.
+ */
+export function selectContinentalHousesAndInstitutions(sim, polityFilter = 'all') {
+  return memoize(sim, 'continentalHouses', String(polityFilter || 'all'), () => {
+    const pols = polityFilter && polityFilter !== 'all'
+      ? POLITIES.filter(p => p.id === polityFilter)
+      : POLITIES;
+
+    const realms = pols.map(p => {
+      const houses = getPolityHouses(p.id).map(h => ({
+        ...h,
+        seatName: SETTLEMENT_BY_ID.get(h.seatId)?.name || h.seatId,
+        headName: h.headId ? (CHAR_BY_ID.get(h.headId)?.name || h.headId) : null,
+        heirName: h.heirId ? (CHAR_BY_ID.get(h.heirId)?.name || h.heirId) : null,
+        resolvedMembers: (h.members || []).map(mid => {
+          const ch = CHAR_BY_ID.get(mid);
+          return ch ? { id: ch.id, name: ch.name, title: ch.title || ch.role || '' } : null;
+        }).filter(Boolean)
+      }));
+      const institution = getPolityInstitutions(p.id);
+      return {
+        polityId: p.id,
+        polityName: p.name,
+        shortName: p.shortName,
+        kind: p.kind,
+        color: p.color,
+        areaKm2: p.areaKm2,
+        population: p.population,
+        rulerId: p.rulerId,
+        rulerName: p.rulerName,
+        houses,
+        institution
+      };
+    });
+
+    return {
+      available: true,
+      totalHouses: DYNASTIES_AND_HOUSES.length,
+      totalRealms: realms.length,
+      realms
     };
   });
 }

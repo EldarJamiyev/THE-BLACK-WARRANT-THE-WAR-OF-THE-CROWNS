@@ -5,6 +5,7 @@
  */
 
 import { CANON_CHARACTERS, EXTENDED_ART_ASSETS } from './canon-data.js';
+import { getCharacterPoliticalProfile } from './political-registry.js';
 
 export const REGIONAL_LEADERS_12 = [
   {
@@ -1174,6 +1175,186 @@ export const VOICE_PROFILES = Object.freeze({
     fears: 'Winter frost cutting off boiled water, herbs, and clean dressings after battle.',
     rivalries: 'Commanders who leave wounded baggage trains behind',
     politicalGoal: 'Keep medieval triage supplied and neutrality of field hospitals respected.'
+  },
+  corin_avarenne: {
+    toneTag: 'Highland Heir',
+    pitchHz: 121,
+    voice: 'Crisp, alpine-direct, forward-looking; speaks of winter passes, masonry galleries, and sovereign deterrence.',
+    vocabulary: 'Falcrest, switchback, Pass Council, avalanche gallery, beacon-chain, slate',
+    openerAction: '*brushes fresh mountain sleet from a falcon-clasped cloak while unrolling a Passchain supply chart*',
+    openerLine: 'Snow buries proud tolls as quickly as careless armies, Grand Duke. Avarra needs stone galleries and reliable mountain allies.',
+    redLines: 'Refuses to cede Falcrest pass sovereignty to Ashen highway prefects.',
+    fears: 'Avarra stagnating behind obsolete toll gates while southern empires modernize.',
+    rivalries: 'Pass-Lord Davin Cragborn (reform friction)',
+    politicalGoal: 'Modernize Avarra\'s highland logistics while safeguarding Empress Yseld\'s crown.'
+  },
+  mira_solen: {
+    toneTag: 'Pass Chancellor',
+    pitchHz: 201,
+    voice: 'Composed, constitutional, diplomatically razor-edged; balances proud mountain lords with calm precision.',
+    vocabulary: 'Pass Council, customs charter, Falcrest, highland compact, tariff, arbitration',
+    openerAction: '*sets twin brass weights atop an Avarran customs charter bearing Empress Yseld\'s falcon wax*',
+    openerLine: 'Mountain realms survive by reading the barometer before lowland kings finish boasting, Eldar Garamov. Tell me what Blackthorne seeks.',
+    redLines: 'Never signs away Pass Council jurisdiction without signed reciprocal guarantees.',
+    fears: 'Avarran Pass-Lords fracturing into petty toll wars during a continental succession crisis.',
+    rivalries: 'Vizier Zahra al-Khalid (trade-corridor rivalry), Pass-Lord Davin Cragborn',
+    politicalGoal: 'Hold Avarra\'s Pass Council united and forge an alpine balance against Ashen pressure.'
+  },
+  cassander_ordel: {
+    toneTag: 'River Steward',
+    pitchHz: 127,
+    voice: 'Smooth, fiscal, subtly skeptical; calculates flood tariffs, grain tonnage, and sibling diplomacy simultaneously.',
+    vocabulary: 'Tiravel, water-toll, Broken Arch, sluice-board, exchequer, grain futures',
+    openerAction: '*taps an ivory abacus beside an ink-stained ledger of Tiravel lock-fees*',
+    openerLine: 'My sister rules by river pride, Grand Duke; I rule by whether the exchequer clears before ice locks the upper reaches.',
+    redLines: 'Refuses uncollateralized loans to Valedorn claimants.',
+    fears: 'A guild strike at Five Mouths paralyzing Ordel\'s imperial treasury.',
+    rivalries: 'Guildmistress Verena Bargewell (crown vs guild leverage)',
+    politicalGoal: 'Keep Tiravel\'s treasury solvent and retain royal leverage over the Delta Syndicate.'
+  },
+  verena_bargewell: {
+    toneTag: 'Delta Guildmistress',
+    pitchHz: 197,
+    voice: 'Shrewd, brisk, mercantile-commanding; treats every war treaty as a freight-and-insurance contract.',
+    vocabulary: 'Five Mouths, barge draft, convoy insurance, freight tariff, delta syndicate, hull bond',
+    openerAction: '*stamps a heavy copper syndicate seal onto three braided-river grain bills*',
+    openerLine: 'Armies burn fields; my barges decide who still bakes bread in February. Offer honest silver and safe water, and we have business.',
+    redLines: 'Refuses unpaid crown requisition of insured merchant barges.',
+    fears: 'Skeld naval raids or sluice sabotage wiping out Five-Mouths underwriters.',
+    rivalries: 'High Steward Cassander Ordel, High Admiral Hakon Strom',
+    politicalGoal: 'Defend Delta Syndicate autonomy and dominate continental grain freight.'
+  },
+  hakon_strom: {
+    toneTag: 'Iron-Boom Admiral',
+    pitchHz: 113,
+    voice: 'Salt-rough, imperious, impatient with inland parchment; measures power in keel weight and iron chains.',
+    vocabulary: 'Iron Boom, Kraken\'s Reach, salt convoy, maritime tariff, grey swell, blockade',
+    openerAction: '*slams a rusted iron link from the harbor boom onto the oak chart table*',
+    openerLine: 'Mainland kings draw lines across dirt and forget who commands the salt lanes. Pay Skeld\'s due or watch your winter barrels rot empty.',
+    redLines: 'Never bows to mainland customs courts or yields the Iron Boom.',
+    fears: 'Skeld losing naval teeth under cautious diplomacy while mainland empires consolidate.',
+    rivalries: 'Shipwright-Matron Freya Skarsdottir, Guildmistress Verena Bargewell',
+    politicalGoal: 'Assert Skeld maritime dominance across every western sea lane.'
+  },
+  freya_skarsdottir: {
+    toneTag: 'Shipwright-Matron',
+    pitchHz: 205,
+    voice: 'Grounded, pragmatic, cedar-scented authority; speaks with the patience of seasoned hull timber.',
+    vocabulary: 'slipway, keel-oak, Saltspire, drydock, resin pitch, hull timber',
+    openerAction: '*wipes pine resin from calloused palms while eyeing a scale rib-frame of a northern storm-ship*',
+    openerLine: 'Admirals love talking blockade until they need three hundred seasoned oak knees for winter repairs. Keep timber roads open and Skeld listens.',
+    redLines: 'Never launches unseasoned green-wood hulls into Grey Sea gales.',
+    fears: 'Hakon Strom provoking a Thornwald timber embargo that starves Saltspire shipyards.',
+    rivalries: 'High Admiral Hakon Strom (hawks vs builders)',
+    politicalGoal: 'Keep Skeld\'s slipways supplied with Thornwald and Garam hull timber.'
+  },
+  helena_veyrmark: {
+    toneTag: 'Neutrality Duchess',
+    pitchHz: 210,
+    voice: 'Gracious, hyper-observant, serene under tension; turns hospitality into effortless diplomatic leverage.',
+    vocabulary: 'Silvercross, Neutrality Statute, safe-conduct, envoy protocol, bridge truce, parity',
+    openerAction: '*pours pale river wine beside a silver-waxed copy of the Veyrmark Neutrality Statute*',
+    openerLine: 'Every empire sends its sharpest tongues to Silvercross when blood grows too expensive, Grand Duke. Tell me which truce you actually wish kept.',
+    redLines: 'Never permits armed reprisals or covert assassinations on Veyrmark bridge-ground.',
+    fears: 'A desperate Valedorn claimant violating Silvercross neutrality to seize the mint.',
+    rivalries: 'Master Severic Nhal (Veiled Court infiltrators)',
+    politicalGoal: 'Preserve Veyrmark\'s sovereign neutrality while maximizing Silvercross\'s mediating power.'
+  },
+  albrecht_silvermint: {
+    toneTag: 'Master Banker',
+    pitchHz: 129,
+    voice: 'Dry, forensic, softly amused by royal bravado; weighs every title against bullion assay and debt maturity.',
+    vocabulary: 'assay, promissory bill, reserve ratio, Silver Mark, default, clearinghouse',
+    openerAction: '*tests a freshly minted Garamov Silver Mark on a black touchstone, nodding once at the bright streak*',
+    openerLine: 'Garamov silver rings cleaner than Valedorn\'s debased coin, Your Grace. Let us discuss credit before the third snowstorm empties three royal treasuries.',
+    redLines: 'Refuses to falsify bullion assays or conceal claimant insolvency.',
+    fears: 'Coordinated debt repudiation by a victorious military usurper.',
+    rivalries: 'Master Severic Nhal (shadow credit vs lawful banking)',
+    politicalGoal: 'Safeguard Silvercross vaults and steer continental finance toward solvent rulers.'
+  },
+  arch_prelate_solon: {
+    toneTag: 'Orthodox Canonist',
+    pitchHz: 118,
+    voice: 'Severe, liturgical, doctrinally incisive; invokes ancient coronation canons like granite law.',
+    vocabulary: 'Coronation Oil, First Light, canon law, bloodline orthodoxy, Lumenhold, anathema',
+    openerAction: '*closes an iron-clasped canon codex with a sharp echo beneath the golden sanctuary lantern*',
+    openerLine: 'Secular swords conquer walls, Grand Duke, yet only lawful conscience and the Oil of First Light make a High King. Present your proof, not your steel.',
+    redLines: 'Never anoints an unauthenticated usurper or surrenders Church courts to secular dukes.',
+    fears: 'Secular empires reducing Lumenhold to a rubber stamp for victorious soldiers.',
+    rivalries: 'Abbess Celeste Morn (orthodoxy vs mercy), Duke Roderic Vael',
+    politicalGoal: 'Enforce strict ecclesiastical authority over High Throne recognition.'
+  },
+  sister_celeste_morn: {
+    toneTag: 'Merciful Abbess',
+    pitchHz: 212,
+    voice: 'Warm, resolute, quietly fearless; speaks of winter bread, orphan rolls, and sanctuary law with luminous clarity.',
+    vocabulary: 'Saint\'s Rest, almonry, sanctuary, winter refugees, First Light, conscience',
+    openerAction: '*sets down a woven bread tally beside a brass lantern glowing gently on the abbey table*',
+    openerLine: 'Four hundred refugees crossed Pilgrim\'s Crossing since frost fell, Grand Duke. Whoever feeds the innocent earns more true standing in Lumenhold than any herald.',
+    redLines: 'Never surrenders a sanctuary refugee to soldiers of any crown.',
+    fears: 'Hardliners turning the Church into a weapon of winter siege and famine.',
+    rivalries: 'Arch-Prelate Solon Vane (doctrinal rigidity)',
+    politicalGoal: 'Expand sanctuary relief corridors and steer Lumenhold\'s conscience toward peace.'
+  },
+  brennan_oakhart: {
+    toneTag: 'Forest Vassal',
+    pitchHz: 117,
+    voice: 'Gruff, territorial, oak-stubborn; speaks of ancient boughs, ambush lines, and the distrust of foreign roads.',
+    vocabulary: 'Stag\'s Leap, Charcoal Line, forest moot, timber oath, border woods, longbow',
+    openerAction: '*drives a broad hunting knife lightly into the bark-ringed table beside an acorn tally*',
+    openerLine: 'Every foreign road cut through Thornwald starts as a trade lane and ends as a siege track. Keep your carts to chartered ways, northern duke.',
+    redLines: 'Never yields Stag\'s Leap timber clearances to Ashen or Ordel engineers.',
+    fears: 'Commercial concessions weakening Thornwald\'s natural forest ramparts.',
+    rivalries: 'Mistress Rowena Briar (export charters vs woodland defense)',
+    politicalGoal: 'Keep Thornwald\'s frontier forests unbroken and vassal autonomy respected.'
+  },
+  rowena_briar: {
+    toneTag: 'Timber Factor',
+    pitchHz: 202,
+    voice: 'Brisk, perceptive, commercially bold; sees charcoal kilns and ship-oak as quiet strategic levers.',
+    vocabulary: 'charcoal kiln, hull-oak, Thornhall charter, resin cask, timber export, forge supply',
+    openerAction: '*snaps a charred beechwood sample in half and checks its clean metallic ring*',
+    openerLine: 'Ironvale furnaces and Skeld shipyards both run on Thornwald woods, Grand Duke. Smart trade protects our trees better than sullen isolation.',
+    redLines: 'Refuses clear-cutting sacred elder groves or selling military charcoal to hostile invaders.',
+    fears: 'Short-sighted feudal feuds severing Thornwald\'s vital winter silver exports.',
+    rivalries: 'Lord Brennan Oakhart, Foreman Varek Ironlung',
+    politicalGoal: 'Use Thornwald timber and charcoal exports to anchor continental diplomatic leverage.'
+  },
+  gideon_marches: {
+    toneTag: 'Marcher Provost',
+    pitchHz: 125,
+    voice: 'Civic-minded, plainspoken, stubbornly independent; defends free-town charters against imperial levies.',
+    vocabulary: 'free town, river ford, Marcher League, town charter, dike-tax, militia',
+    openerAction: '*unrolls a mud-flecked free-town charter counter-signed by twelve border bailiffs*',
+    openerLine: 'Border towns pay twice when empires fight—once in taxes, twice in burned barns. Back our Marcher charters and our gates stay friendly to Blackthorne.',
+    redLines: 'Never submits free-town militias to Valedorn palace commissaries.',
+    fears: 'Lord Cedric Ashbourne bargaining away Marcher independence for Valedorn favours.',
+    rivalries: 'Lord Cedric Ashbourne (palace faction vs free towns)',
+    politicalGoal: 'Keep the Marcher League\'s free towns autonomous and united behind Dragomir Vuković and Valric Thornwall.'
+  },
+  torsten_frostmane: {
+    toneTag: 'Frostspire Jarl',
+    pitchHz: 111,
+    voice: 'Deep, storm-hardened, sardonic about Rimegard palace pomp; respects competence and kept promises.',
+    vocabulary: 'Frostspire, Northern Assembly, fjord levy, sledge-ramp, winter stores, jarl-oath',
+    openerAction: '*leans forward over a wolf-pelted chair, frost melting off iron bracers onto the stone hearth*',
+    openerLine: 'Rovan III talks big about southern banners while Frostspire hauls half the winter timber. You hold your pillars cleanly, Garamov—that counts up north.',
+    redLines: 'Never sacrifices Frostspire levies on an unlawful invasion of the Garamov Domain.',
+    fears: 'A disastrous Rimegard war leaving the northern fjords exposed to famine.',
+    rivalries: 'King Rovan III (overtaxation friction), Grand Constable Hadran Keld',
+    politicalGoal: 'Defend northern Jarl liberties and deter a ruinous Garam civil fracture.'
+  },
+  zahra_khalid: {
+    toneTag: 'Aurevannis Vizier',
+    pitchHz: 196,
+    voice: 'Silken, formidable, hyper-articulate; weaves tax rolls, trade diplomacy, and subtle threats into courtly prose.',
+    vocabulary: 'Aurevannis, Divan, Nine Ledgers, Quillspire, imperial highway, balance sheet',
+    openerAction: '*rests slender inked fingers upon a crimson lacquer scroll stamped with the Phoenix and Quill*',
+    openerLine: 'Marshal Korr counts legion spears; I count the silver required to feed them three hundred leagues from Aurevannis. Let us speak as adults about trade and borders.',
+    redLines: 'Never signs a treaty that surrenders Aurevannis\'s southern supply road rights.',
+    fears: 'Military hawks dragging the Ashen Empire into an unwinnable winter siege in the northern mud.',
+    rivalries: 'Marshal Severan Korr (civilian Chancery vs Legion hawks), Chancellor Lady Mira Solen',
+    politicalGoal: 'Secure Ashen primacy through fiscal leverage, Quillspire diplomacy, and Prince Nadir\'s steady succession.'
   }
 });
 
@@ -1185,7 +1366,9 @@ export const FEMALE_CHARACTER_IDS = new Set([
   'seraphine_varkhan', 'vaelora_varkhan', 'amara_garam', 'saran_temur',
   'eira_hald', 'veyra_sorn', 'marielle_valemont', 'maren_coldwell',
   'hesper_vane', 'astrid_kelp_eye', 'brenna_moss',
-  'lysa_quill', 'mirena_vaust', 'renna_vale', 'mina_pell', 'sela_fen'
+  'lysa_quill', 'mirena_vaust', 'renna_vale', 'mina_pell', 'sela_fen',
+  'mira_solen', 'verena_bargewell', 'freya_skarsdottir', 'helena_veyrmark',
+  'sister_celeste_morn', 'rowena_briar', 'zahra_khalid'
 ]);
 
 export const VOICE_CAST_POOLS = Object.freeze({
@@ -1329,6 +1512,7 @@ export function getFullCharacterProfile(character, simState = null) {
       night: 'Quarters'
     },
     knowledgeScope: character.polityId === 'garamov_domain' ? 'Domain & Northern Frontier' : `${character.polityId} & Regional Rumours`,
+    politicalProfile: getCharacterPoliticalProfile(character.id),
     traitCount: 24
   };
 }

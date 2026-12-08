@@ -34,7 +34,7 @@ import { getGeminiBridgeStatus } from './gemini-bridge.js';
 import { esc } from './ui-chrome.js';
 import { renderRoyalCourtDashboardHTML } from './ui/court-dashboard.js';
 import { renderWorldChronicleDrawerHTML } from './ui/world-chronicle.js';
-import { selectLocationsBrowser } from './selectors/world-intelligence.js';
+import { selectLocationsBrowser, selectContinentalHousesAndInstitutions } from './selectors/world-intelligence.js';
 
 /**
  * Complete registry of all local canonical JPG artworks (Core + Extended portraits/landmarks)
@@ -322,6 +322,44 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           ${s.politics.successionOrder.map(line => `<li style="margin:4px 0"><span style="color:var(--ink)">${esc(line)}</span></li>`).join('')}
         </ol>
       </div>
+      ${(() => {
+        const cont = selectContinentalHousesAndInstitutions(sim);
+        if (!cont.available) return '';
+        return `
+          <div class="drawer-section" data-testid="dynasty-continental-houses">
+            <h3>Continental Houses, Clans, Guilds &amp; Institutions (${cont.totalHouses})</h3>
+            <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Structured noble houses, steppe clans, Skeld sea-clans, Ordel river guilds, Church of First Light orders, and regional institutions across all 13 realms. Select any figure to open their full Character Dossier.</p>
+            <div style="display:flex;flex-direction:column;gap:7px">
+              ${cont.realms.map(r => `
+                <details class="intel-collapsible" ${r.polityId === 'lumenhold' || r.polityId === 'avarran' || r.polityId === 'ordel' || r.polityId === 'skeld' || r.polityId === 'veyrmark' ? 'open' : ''}>
+                  <summary>
+                    <span>${esc(r.polityName)}</span>
+                    <span class="intel-meta-inline tabular">${r.houses.length} Houses · ${r.areaKm2.toLocaleString()} km²</span>
+                  </summary>
+                  <div class="intel-collapsible-body">
+                    ${r.institution ? `<div class="intel-row-sub" style="margin-bottom:6px;color:var(--ink)"><strong>${esc(r.institution.governanceModel)}</strong> — ${esc(r.institution.council)}</div>` : ''}
+                    ${r.houses.map(h => `
+                      <div class="intel-row-item">
+                        <div class="intel-row-title">
+                          <strong>${esc(h.name)}</strong>
+                          <span class="intel-meta-inline">${esc(h.category)}</span>
+                        </div>
+                        <div class="intel-row-sub">Heraldry: ${esc(h.heraldry)} · Seat: <button type="button" class="intel-link" data-action="focus-location" data-id="${esc(h.seatId)}">${esc(h.seatName)}</button></div>
+                        <div class="intel-row-sub">${esc(h.charterNote)}</div>
+                        <div class="intel-entity-strip" style="margin-top:4px">
+                          ${h.resolvedMembers.map(m => `
+                            <button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="${esc(m.id)}">${esc(m.name)}</button>
+                          `).join('')}
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </details>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      })()}
     `;
   }
 

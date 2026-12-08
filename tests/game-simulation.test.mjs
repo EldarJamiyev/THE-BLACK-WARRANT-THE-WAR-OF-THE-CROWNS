@@ -11,6 +11,8 @@ import {
   LOCATION_50_IDS,
   formatArtUrl,
   CANON_ANCHORS,
+  CORE_CHARACTERS_72,
+  EXPANDED_POLITICAL_CAST_15,
   CANON_CHARACTERS,
   STORY_CARDS,
   POLITIES,
@@ -114,6 +116,8 @@ import {
 } from '../game/gemini-bridge.js';
 import {
   SAVE_SCHEMA_VERSION,
+  AUTONOMOUS_AGENT_PROFILES,
+  INITIAL_DIRECTED_EDGES,
   getDirectedRelationship,
   recordDirectedRelationshipDelta,
   queueEpistemicEvent,
@@ -121,6 +125,17 @@ import {
   writeNpcEpisodicMemory,
   validateSimulationInvariants
 } from '../game/living-realm.js';
+import {
+  DYNASTIES_AND_HOUSES,
+  POLITY_INSTITUTIONS,
+  CHARACTER_LINEAGE_MAP,
+  POLITICAL_ARCHIVE_CARDS,
+  getHouseById,
+  getPolityHouses,
+  getPolityInstitutions,
+  getCharacterPoliticalProfile,
+  getCharacterKinLinks
+} from '../game/political-registry.js';
 import {
   CHRONICLE_BOOK_META,
   CHRONICLE_BOOK_PARTS,
@@ -694,8 +709,11 @@ test('18. Responsive Fit-to-World Viewport Math & 4-Tier LOD (411×823 Mobile & 
   assert.ok(desktop.tiers.continentalMax < desktop.tiers.regionalMax && desktop.tiers.regionalMax < desktop.tiers.localMax);
 });
 
-test('19. 84 Cognitive NPCs (24-Trait Profiles), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 84, '72 canonical NPCs + 12 regional leaders = 84 cognitive brains');
+test('19. 99 Cognitive NPCs (72 Core + 15 Expanded + 12 Regional Leaders), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
+  assert.equal(CORE_CHARACTERS_72.length, 72, 'All 72 core characters preserved intact');
+  assert.equal(EXPANDED_POLITICAL_CAST_15.length, 15, '15 new political characters across underrepresented realms');
+  assert.equal(REGIONAL_LEADERS_12.length, 12, 'All 12 regional leaders preserved intact');
+  assert.equal(ALL_COGNITIVE_NPCS.length, 99, '72 core + 15 expanded + 12 regional leaders = 99 cognitive brains');
   const sim = new GameSimulation();
   const brain = new CognitiveNPCBrain(sim.state);
 
@@ -875,8 +893,8 @@ test('24. 120-Node Geography Tactical Sync, Mastery Stat Modifiers, Infirmary Re
   assert.ok(html.includes('The Black Warrant Ascendant'), 'Chronicle embeds unlocked ending title');
 });
 
-test('25. Unique Per-Character Voices/Openers Across All 84 NPCs & Character.AI / AI-Dungeon Reactive RP Chat', async () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 84);
+test('25. Unique Per-Character Voices/Openers Across All 99 NPCs & Character.AI / AI-Dungeon Reactive RP Chat', async () => {
+  assert.equal(ALL_COGNITIVE_NPCS.length, 99);
   const voices = new Set();
   const openers = new Set();
   for (const base of ALL_COGNITIVE_NPCS) {
@@ -886,8 +904,8 @@ test('25. Unique Per-Character Voices/Openers Across All 84 NPCs & Character.AI 
     voices.add(profile.voice);
     openers.add(profile.openerLine);
   }
-  assert.equal(voices.size, 84, 'All 84 NPCs must have unique voice descriptions');
-  assert.equal(openers.size, 84, 'All 84 NPCs must have unique opening speeches');
+  assert.equal(voices.size, 99, 'All 99 NPCs must have unique voice descriptions');
+  assert.equal(openers.size, 99, 'All 99 NPCs must have unique opening speeches');
 
   const sim = new GameSimulation();
   const rp = new RoleplayEngine(sim);
@@ -1043,8 +1061,8 @@ test('27. Cloud Neural TTS Proxy, 84-NPC Strict Gender Casting, Non-Robotic Brow
   assert.equal(splitSegs[1].voiceRole, 'character');
   assert.equal(splitSegs[1].characterId, 'aliya_jamiyeva');
 
-  // Strict 84-NPC gender audit: zero misgendered rulers (Ysra Hald, Maelin Thornhart, Elsbeth Goldmere, Vaelora Varkhan, Lysa Quill, Mirena Vaust)
-  assert.equal(FEMALE_CHARACTER_IDS.size, 32);
+  // Strict 99-NPC gender audit: zero misgendered rulers or expanded political cast
+  assert.equal(FEMALE_CHARACTER_IDS.size, 39);
   for (const npc of ALL_COGNITIVE_NPCS) {
     const prof = getFullCharacterProfile(npc);
     const expectFemale = FEMALE_CHARACTER_IDS.has(prof.id);
@@ -2674,7 +2692,168 @@ test('46. All 50 Illustrated Location JPEGs Integrated 1-to-1 Across Canon DB, G
   assert.ok(encHtml.includes('Frostgate'));
 });
 
+test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 99-NPC Cast Consistency & Inter-NPC Living World', async () => {
+  const { selectCharacterDossier, selectContinentalHousesAndInstitutions } = await import('../game/selectors/world-intelligence.js');
+  const { renderCharacterDossierModalHTML } = await import('../game/ui/character-dossier.js');
+  const { renderRoyalCourtDashboardHTML } = await import('../game/ui/court-dashboard.js');
 
+  // 1) Lumenhold canon area & population + Seven Great Empires preserved (never 8th empire)
+  const lumen = POLITIES.find(p => p.id === 'lumenhold');
+  assert.ok(lumen, 'Lumenhold polity present');
+  assert.ok(lumen.areaKm2 >= 10000 && lumen.areaKm2 <= 20000, `Lumenhold canon area ${lumen.areaKm2} must lie within 10,000–20,000 km²`);
+  assert.ok(lumen.population >= 250000 && lumen.population <= 450000, `Lumenhold canon population ${lumen.population} must lie within 250,000–450,000`);
+  const greatEmpires = POLITIES.filter(p => String(p.kind || '').startsWith('Constituent Empire'));
+  assert.equal(greatEmpires.length, 7, 'Exactly Seven Great Empires preserved');
 
+  // 2) Cast expansion integrity: zero duplicate IDs, valid locationId & polityId, fixed mismatches
+  assert.equal(CORE_CHARACTERS_72.length, 72);
+  assert.equal(EXPANDED_POLITICAL_CAST_15.length, 15);
+  assert.equal(CANON_CHARACTERS.length, 87);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 99);
+  const allIds = new Set(ALL_COGNITIVE_NPCS.map(c => c.id));
+  assert.equal(allIds.size, 99, 'Zero duplicate IDs across all 99 cognitive NPCs');
+  const validSettlementIds = new Set(CANON_SETTLEMENTS.map(s => s.id));
+  const validPolityIds = new Set(POLITIES.map(p => p.id));
+  for (const npc of ALL_COGNITIVE_NPCS) {
+    assert.ok(validSettlementIds.has(npc.locationId), `Invalid locationId ${npc.locationId} on ${npc.id}`);
+    assert.ok(validPolityIds.has(npc.polityId), `Invalid polityId ${npc.polityId} on ${npc.id}`);
+  }
+  const veyra = CANON_CHARACTERS.find(c => c.id === 'veyra_sorn');
+  assert.equal(veyra.polityId, 'valedorn', 'Veyra Sorn polity mismatch resolved to valedorn');
+  const rodericCanon = CANON_CHARACTERS.find(c => c.id === 'roderic_vael');
+  const rodericAgent = AUTONOMOUS_AGENT_PROFILES.find(a => a.id === 'roderic_vael');
+  assert.equal(rodericCanon.locationId, 'valedorn_city');
+  assert.equal(rodericAgent.locationId, 'valedorn_city', 'Roderic Vael location mismatch resolved to valedorn_city');
 
+  // All 15 expanded characters use valid deterministic Tier-3 heraldic SVG portraits (no fake portrait files)
+  for (const c of EXPANDED_POLITICAL_CAST_15) {
+    const tier = getPortraitTier(c);
+    assert.equal(tier, 3, `Expanded cast member ${c.id} uses Tier-3 heraldic portrait, not fake image path`);
+    const markup = getCharacterPortraitMarkup(c, { size: 48 });
+    assert.ok(markup.includes('<svg') || markup.includes('data:image/svg+xml'), `Heraldic SVG markup renders cleanly for ${c.id}`);
+  }
 
+  // 3) Dynasties, Houses, Clans, Guilds & Institutions registry covers all 13 polities & lineage status discipline
+  assert.ok(DYNASTIES_AND_HOUSES.length >= 25, 'Structured noble houses/dynasties/clans/guilds registry populated');
+  assert.equal(Object.keys(POLITY_INSTITUTIONS).length, 13, 'Institutional governance profiles cover all 13 polities');
+  for (const p of POLITIES) {
+    assert.ok(getPolityHouses(p.id).length >= 1, `Polity ${p.id} has at least 1 house/clan/institution entry`);
+    const inst = getPolityInstitutions(p.id);
+    assert.ok(inst && inst.governanceModel && inst.militaryCommand, `Polity ${p.id} has complete institutional model`);
+  }
+  const lumenInst = getPolityInstitutions('lumenhold');
+  assert.ok(
+    lumenInst.religiousHierarchy.includes('Three Wings') &&
+    lumenInst.religiousHierarchy.includes('Constitutional Center') &&
+    lumenInst.religiousHierarchy.includes('Strict Orthodox') &&
+    lumenInst.religiousHierarchy.includes('Almoners'),
+    'Lumenhold explicitly documents 3-wing Church of First Light'
+  );
+
+  // Verify every kin/patron reference in CHARACTER_LINEAGE_MAP points to a valid character or house & status labels are disciplined
+  const validHouseIds = new Set(DYNASTIES_AND_HOUSES.map(h => h.id));
+  const allowedStatuses = new Set(['confirmed_canon', 'expanded_canon', 'inferred_surname', 'unresolved']);
+  for (const [charId, lin] of Object.entries(CHARACTER_LINEAGE_MAP)) {
+    assert.ok(allIds.has(charId), `Lineage map key ${charId} must match a registered character`);
+    assert.ok(allowedStatuses.has(lin.lineageStatus), `Invalid lineageStatus ${lin.lineageStatus} on ${charId}`);
+    if (lin.houseId) assert.ok(validHouseIds.has(lin.houseId), `Invalid houseId ${lin.houseId} on ${charId}`);
+    for (const relId of [...(lin.parents || []), ...(lin.spouses || []), ...(lin.siblings || []), ...(lin.children || []), ...(lin.cousins || [])]) {
+      assert.ok(allIds.has(relId), `Lineage relation ${relId} on ${charId} must be a valid character ID`);
+    }
+    if (lin.patronageId) assert.ok(allIds.has(lin.patronageId), `Patronage ID ${lin.patronageId} on ${charId} must be valid`);
+  }
+  // Confirm canon vs unresolved/inferred distinction
+  assert.equal(getCharacterPoliticalProfile('eldar_garamov').lineageStatus, 'confirmed_canon');
+  assert.equal(getCharacterPoliticalProfile('mina_pell').lineageStatus, 'inferred_surname');
+  assert.equal(getCharacterPoliticalProfile('renna_vale').lineageStatus, 'unresolved');
+  assert.equal(getCharacterPoliticalProfile('corin_avarenne').lineageStatus, 'expanded_canon');
+  assert.ok(getCharacterKinLinks('mira_solen').length >= 1);
+  assert.ok(getHouseById('house_garamov')?.name.includes('Garamov'));
+
+  // 4) Regional Leaders archival integration preserves Story Card counts (10 Core + 548 Extended = 558)
+  const raw548 = JSON.parse(fs.readFileSync('adventure-USN2mtkSgpdm-story-cards-548.json', 'utf8'));
+  storyCardBridge.ingestArray(Array.isArray(raw548) ? raw548 : raw548.cards);
+  assert.equal(storyCardBridge.coreCount, 10, '10 Core Story Cards untouched');
+  assert.equal(storyCardBridge.extendedCount, 548, '548 Extended Story Cards untouched');
+  assert.equal(storyCardBridge.totalCount, 558, 'Canonical Story Card total preserved');
+  assert.ok(POLITICAL_ARCHIVE_CARDS.length >= 18);
+  const borenCards = storyCardBridge.getCardsForEntity('Boren Kael');
+  assert.ok(borenCards.some(c => c.source === 'political_register'), 'Regional Leader Boren Kael surfaces archival political card');
+
+  // 5) Living-World Autonomous Cast (36 agents) & Inter-NPC Directed Graph (>60% non-Eldar edges)
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 36, 'Expanded autonomous cast from 18 to 36 agents');
+  for (const keyRuler of ['ysra_hald', 'maelin_thornhart', 'othmar_veyrmark', 'aurelian_ix', 'cedric_ashbourne', 'valric_thornwall', 'mira_solen', 'hakon_strom']) {
+    assert.ok(AUTONOMOUS_AGENT_PROFILES.some(a => a.id === keyRuler), `${keyRuler} promoted to active autonomous agent`);
+  }
+  assert.ok(INITIAL_DIRECTED_EDGES.length >= 68, `Expected >=68 starting directed edges, got ${INITIAL_DIRECTED_EDGES.length}`);
+  const nonEldarEdges = INITIAL_DIRECTED_EDGES.filter(e => e.fromId !== 'eldar_garamov' && e.toId !== 'eldar_garamov');
+  const interNpcRatio = nonEldarEdges.length / INITIAL_DIRECTED_EDGES.length;
+  assert.ok(interNpcRatio >= 0.60, `Expected >=60% inter-NPC edges, got ${(interNpcRatio * 100).toFixed(1)}%`);
+
+  // 6) Deterministic 25-day simulation proves inter-NPC autonomous actions & Save/Load lossless round-trip
+  const sim = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
+  const initialEdgeCount = Object.keys(sim.state.livingRealm.directedRelationships).length;
+  assert.ok(initialEdgeCount >= 68);
+  sim.stepDay(25);
+  const inv = validateSimulationInvariants(sim.state);
+  assert.equal(inv.ok, true, `Invariants must hold after 25-day 36-agent run: ${inv.errors?.join('; ')}`);
+
+  const agentsList = Object.values(sim.state.livingRealm.npcAgents || {});
+  assert.equal(agentsList.length, 36, 'All 36 autonomous agents instantiated in live state');
+  const interNpcEvents = (sim.state.livingRealm.causalEvents || []).filter(
+    c => c.type === 'INTER_NPC_RIVALRY_SHIFT' || c.type === 'INTER_NPC_COALITION_MOVE'
+  );
+  assert.ok(interNpcEvents.length >= 1, 'Non-Eldar autonomous actors execute inter-NPC rivalry/coalition actions leaving causal Chronicle records');
+  const activeInterNpcAgents = agentsList.filter(
+    a => typeof a.lastAction === 'string' && (a.lastAction.startsWith('PRESSURE_RIVAL_COURT:') || a.lastAction.startsWith('BROKER_COALITION:'))
+  );
+  assert.ok(activeInterNpcAgents.length >= 1, 'At least one autonomous agent recorded an inter-NPC action on lastAction');
+
+  // Round-trip save/load preserves 36-agent state, causal events & directed relationships identically
+  const savedJson = sim.exportSnapshot();
+  const simRestored = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
+  simRestored.importSnapshot(savedJson);
+  assert.deepEqual(
+    simRestored.state.livingRealm.directedRelationships,
+    sim.state.livingRealm.directedRelationships,
+    'Directed relationship graph survives JSON save/load identically'
+  );
+  assert.deepEqual(
+    simRestored.state.livingRealm.npcAgents,
+    sim.state.livingRealm.npcAgents,
+    'All 36 autonomous agent states survive JSON save/load identically'
+  );
+  assert.deepEqual(
+    simRestored.state.livingRealm.causalEvents,
+    sim.state.livingRealm.causalEvents,
+    'Causal Chronicle events survive JSON save/load identically'
+  );
+
+  // 7) UI Integration: Character Dossier, Royal Court realm_intel, Dynasty drawer
+  const dossierData = selectCharacterDossier(simRestored, 'aurelian_ix');
+  assert.equal(dossierData.available, true);
+  assert.ok(dossierData.politicalStanding?.house?.name.includes('First Light'));
+  const dossierHtml = renderCharacterDossierModalHTML(simRestored, 'aurelian_ix');
+  assert.ok(dossierHtml.includes('data-testid="dossier-house-lineage"'));
+  assert.ok(dossierHtml.includes('First Light'));
+  assert.ok(dossierHtml.includes('House, Lineage &amp; Institutional Standing'));
+
+  const miraDossier = selectCharacterDossier(simRestored, 'mira_solen');
+  assert.ok(miraDossier.politicalStanding?.kinLinks.length >= 1);
+  const miraDossierHtml = renderCharacterDossierModalHTML(simRestored, 'mira_solen');
+  assert.ok(miraDossierHtml.includes('data-testid="dossier-house-lineage"'));
+  assert.ok(miraDossierHtml.includes('Avarran Pass Council'));
+  assert.ok(miraDossierHtml.includes('data-action="open-dossier"'));
+
+  const housesData = selectContinentalHousesAndInstitutions(simRestored, 'all');
+  assert.equal(housesData.realms.length, 13);
+  assert.ok(housesData.totalHouses >= 25);
+
+  const courtHtml = renderRoyalCourtDashboardHTML(simRestored, { courtTab: 'realm_intel' });
+  assert.ok(courtHtml.includes('data-testid="court-houses-institutions"'));
+  assert.ok(courtHtml.includes('Continental Houses, Clans, Guilds &amp; Institutions'));
+
+  const dynastyHtml = renderDrawerContent('dynasty', simRestored, [], {});
+  assert.ok(dynastyHtml.includes('data-testid="dynasty-continental-houses"'));
+  assert.ok(dynastyHtml.includes('House Garamov'));
+});

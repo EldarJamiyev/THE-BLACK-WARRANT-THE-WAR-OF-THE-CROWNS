@@ -502,16 +502,16 @@ export function isInsideGaramovEnclave(x, y) {
 // with contiguous single-component borders and zero circular settlement blisters.
 // Skeld (180,000 km²) is maritime/island-only; Hollow Crown occupies the SE volcanic island + Elyrath shore.
 const MAINLAND_POWER_TARGETS_KM2 = Object.freeze({
-  steppe:    825000,
-  ashen:     465000,
-  garam:     305000,
-  ordel:     280000,
-  thornwald: 240000,
-  avarran:   195000,
-  valedorn:  130000,
-  marcher:    62000,
-  veyrmark:   46000,
-  lumenhold:  34000
+  steppe:    765000,
+  ashen:     595000,
+  garam:     286000,
+  ordel:     285000,
+  thornwald: 235000,
+  avarran:   215000,
+  valedorn:  105000,
+  marcher:    64000,
+  veyrmark:   44000,
+  lumenhold:  14000
 });
 
 const MAINLAND_POWER_IDS = Object.freeze(Object.keys(MAINLAND_POWER_TARGETS_KM2));
@@ -525,7 +525,7 @@ const HINTERLAND_ANCHORS_BY_POLITY = Object.freeze({
   ordel:     [{ x: 13200, y: 4700 }, { x: 12400, y: 5700 }, { x: 9650,  y: 4860 }],
   thornwald: [{ x: 8950,  y: 6600 }, { x: 9700,  y: 6300 }],
   avarran:   [{ x: 3500,  y: 4100 }, { x: 3800,  y: 3450 }, { x: 4950,  y: 4150 }],
-  valedorn:  [{ x: 8960,  y: 4860 }, { x: 6050,  y: 4720 }, { x: 5960,  y: 4160 }, { x: 8400,  y: 4950 }]
+  valedorn:  [{ x: 8960,  y: 4860 }, { x: 8400,  y: 4950 }, { x: 6050, y: 4720 }]
 });
 
 // Detached Marcher border forts & offshore coastal forts receive compact local holding precincts

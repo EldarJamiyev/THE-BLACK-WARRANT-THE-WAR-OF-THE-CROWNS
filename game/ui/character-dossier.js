@@ -129,6 +129,51 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
             `).join('') : `<div class="intel-empty">${esc(dossier.ambitions.reason)}</div>`}
           </div>
 
+          ${dossier.politicalStanding && dossier.politicalStanding.available ? `
+            <div class="dossier-section" data-testid="dossier-house-lineage">
+              <h3>House, Lineage &amp; Institutional Standing</h3>
+              ${dossier.politicalStanding.house ? `
+                <div class="intel-row-item">
+                  <div class="intel-row-title">
+                    <strong>${esc(dossier.politicalStanding.house.name)}</strong>
+                    <span class="intel-meta-inline">${esc(dossier.politicalStanding.house.category)}</span>
+                  </div>
+                  <div class="intel-row-sub">Heraldry: ${esc(dossier.politicalStanding.house.heraldry)}</div>
+                  <div class="intel-meta-line">
+                    <span>Seat: ${dossier.politicalStanding.house.seatId ? `<button type="button" class="intel-link" data-action="focus-location" data-id="${esc(dossier.politicalStanding.house.seatId)}">${esc(dossier.politicalStanding.house.seatName)}</button>` : esc(dossier.politicalStanding.house.seatName)}</span>
+                    ${dossier.politicalStanding.house.headId ? `<span aria-hidden="true">·</span><span>Head: <button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(dossier.politicalStanding.house.headId)}">${esc(dossier.politicalStanding.house.headName)}</button></span>` : ''}
+                    ${dossier.politicalStanding.house.heirId ? `<span aria-hidden="true">·</span><span>Heir: <button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(dossier.politicalStanding.house.heirId)}">${esc(dossier.politicalStanding.house.heirName)}</button></span>` : ''}
+                  </div>
+                  <div class="intel-row-sub" style="margin-top:4px">${esc(dossier.politicalStanding.house.charterNote)}</div>
+                </div>
+              ` : ''}
+              <div class="intel-meta-line" style="margin:6px 0">
+                <span>Lineage Archive Status: <strong>${esc(
+                  dossier.politicalStanding.lineageStatus === 'confirmed_canon' ? 'Confirmed Canon'
+                    : dossier.politicalStanding.lineageStatus === 'expanded_canon' ? 'Expanded Realm Register'
+                    : dossier.politicalStanding.lineageStatus === 'inferred_surname' ? 'Shared Surname (Bloodline Unverified)'
+                    : 'Unresolved Archive'
+                )}</strong></span>
+              </div>
+              ${dossier.politicalStanding.kinLinks.length ? `
+                <div class="intel-subhead">Confirmed Kinship &amp; Patronage Links</div>
+                <div class="intel-entity-strip">
+                  ${dossier.politicalStanding.kinLinks.map(k => `
+                    <button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="${esc(k.targetId)}">${esc(k.relation)}: ${esc(k.targetName)}</button>
+                  `).join('')}
+                </div>
+              ` : ''}
+              ${dossier.politicalStanding.institution ? `
+                <div class="intel-subhead">Realm Institution &amp; Governance</div>
+                <div class="intel-row-item">
+                  <div class="intel-row-sub" style="color:var(--ink)"><strong>${esc(dossier.politicalStanding.institution.governanceModel)}</strong></div>
+                  <div class="intel-row-sub">${esc(dossier.politicalStanding.institution.council)}</div>
+                  ${dossier.polityId === 'lumenhold' ? `<div class="intel-row-sub" style="margin-top:3px;color:var(--gold-bright)">${esc(dossier.politicalStanding.institution.religiousHierarchy)}</div>` : ''}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+
           <div class="dossier-section">
             <h3>Recent Consequential Decisions</h3>
             ${Array.isArray(dossier.recentDecisions) ? dossier.recentDecisions.map(dec => `

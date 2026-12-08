@@ -6,6 +6,7 @@
  */
 
 import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
+import { CHARACTER_LINEAGE_MAP } from './political-registry.js';
 
 export const ART_ASSETS = {
   characters: {
@@ -461,8 +462,8 @@ export const POLITIES = [
     color: '#ca8a04',
     tint: 'rgba(202, 138, 4, 0.28)',
     border: '#fde68a',
-    population: 480000,
-    areaKm2: 28000,
+    population: 360000,
+    areaKm2: 16000,
     standingArmy: 3000,
     treasurySM: 260000,
     art: ART_ASSETS.factions.otherClaimants,
@@ -1311,7 +1312,7 @@ export const DOMAIN_SURVEY_REGISTRY = Object.freeze({
 /**
  * Principal Characters & Cognitive Seeds (wired directly to organized JPG portraits + SVG fallbacks).
  */
-export const CANON_CHARACTERS = [
+export const CORE_CHARACTERS_72 = [
   {
     id: 'eldar_garamov',
     name: 'Eldar Garamov',
@@ -2114,7 +2115,7 @@ export const CANON_CHARACTERS = [
     portraitSvgId: 34,
     name: 'Veyra Sorn',
     title: 'The Ashen Voice · Leader of the People\'s Rising',
-    polityId: 'marcher',
+    polityId: 'valedorn',
     locationId: 'blackfen',
     role: 'revolutionary',
     art: EXTENDED_ART_ASSETS.veyraSorn,
@@ -2402,6 +2403,230 @@ export const CANON_CHARACTERS = [
     initialRelation: { trust: 64, standing: 62, deterrence: 42 }
   }
 ];
+
+/**
+ * 15 Consequential Institutional & Regional Figures balancing underrepresented realms
+ * (Avarra, Ordel, Skeld, Veyrmark, Lumenhold, Thornwald, Marcher League, Garam, Ashen).
+ * Uses deterministic Tier-3 heraldic SVG portraits (`art: null`) — zero fabricated image files.
+ */
+export const EXPANDED_POLITICAL_CAST_15 = [
+  {
+    id: 'corin_avarenne',
+    name: 'Prince Corin Avarenne',
+    title: 'Highland Heir of Falcrest · Warden of the Pass-Guard',
+    polityId: 'avarran',
+    locationId: 'falcrest',
+    role: 'royal_heir',
+    art: null,
+    personality: { honour: 78, ambition: 66, cynicism: 52, paranoia: 48, mercy: 56, greed: 20, compactLoyalty: 76 },
+    publicStance: 'Inspects Falcrest\'s high switchbacks and presses the Pass Council to fund stone avalanche galleries.',
+    hiddenThought: 'If Avarra clings to medieval mule-tolls while Ashen paves highways, Falcrest will wake up isolated.',
+    initialRelation: { trust: 52, standing: 58, deterrence: 62 }
+  },
+  {
+    id: 'mira_solen',
+    name: 'Chancellor Lady Mira Solen',
+    title: 'Imperial Chancellor of Avarra · Chair of the Pass Council',
+    polityId: 'avarran',
+    locationId: 'falcrest',
+    role: 'chancellor',
+    art: null,
+    personality: { honour: 74, ambition: 64, cynicism: 66, paranoia: 54, mercy: 58, greed: 26, compactLoyalty: 82 },
+    publicStance: 'Mediates between Empress Yseld, Roadwright Renna Vale, and conservative Pass-Lords over customs revenue.',
+    hiddenThought: 'House Garamov\'s mountain discipline mirrors our own—an alpine pact would make Darius Varkhan think twice.',
+    initialRelation: { trust: 56, standing: 62, deterrence: 58 }
+  },
+  {
+    id: 'cassander_ordel',
+    name: 'High Steward Cassander Ordel',
+    title: 'Imperial High Steward · Brother to Empress Talia Ordel',
+    polityId: 'ordel',
+    locationId: 'tiravel',
+    role: 'steward',
+    art: null,
+    personality: { honour: 68, ambition: 62, cynicism: 70, paranoia: 56, mercy: 50, greed: 42, compactLoyalty: 72 },
+    publicStance: 'Administers Tiravel\'s water-toll chancery and balances imperial barge requisitions.',
+    hiddenThought: 'Talia trusts the sluice-gates too much; if the Five-Mouths guild pulls its hulls, our treasury dries up in a fortnight.',
+    initialRelation: { trust: 48, standing: 56, deterrence: 54 }
+  },
+  {
+    id: 'verena_bargewell',
+    name: 'Guildmistress Verena Bargewell',
+    title: 'Chair of the Five-Mouths Delta Syndicate',
+    polityId: 'ordel',
+    locationId: 'five_mouths',
+    role: 'guildmaster',
+    art: null,
+    personality: { honour: 66, ambition: 72, cynicism: 74, paranoia: 54, mercy: 52, greed: 62, compactLoyalty: 70 },
+    publicStance: 'Sets grain-barge freight rates and river convoy insurance across the five Ordel estuary channels.',
+    hiddenThought: 'Crowns argue over heraldry while my ledgers decide whether Valedorn eats bread or sawdust.',
+    initialRelation: { trust: 50, standing: 58, deterrence: 56 }
+  },
+  {
+    id: 'hakon_strom',
+    name: 'High Admiral Hakon Strom',
+    title: 'Commander of the Iron-Boom Fleet · Skeld Admiralty',
+    polityId: 'skeld',
+    locationId: 'krakens_reach',
+    role: 'admiral',
+    art: null,
+    personality: { honour: 70, ambition: 76, cynicism: 68, paranoia: 60, mercy: 36, greed: 46, compactLoyalty: 62 },
+    publicStance: 'Enforces Skeld maritime tariffs across the Grey Sea and argues for aggressive coastal reprisals.',
+    hiddenThought: 'Sea-Empress Ysra hesitates while mainland empires grow fat; one winter blockade would remind them who owns the salt lanes.',
+    initialRelation: { trust: 40, standing: 48, deterrence: 74 }
+  },
+  {
+    id: 'freya_skarsdottir',
+    name: 'Shipwright-Matron Freya Skarsdottir',
+    title: 'Master of the Saltspire Slipways · Skeld Hull Guild',
+    polityId: 'skeld',
+    locationId: 'saltspire',
+    role: 'guildmaster',
+    art: null,
+    personality: { honour: 80, ambition: 52, cynicism: 58, paranoia: 46, mercy: 60, greed: 34, compactLoyalty: 76 },
+    publicStance: 'Oversees Saltspire drydocks and protects timber supply contracts with Thornwald and northern ports.',
+    hiddenThought: 'Hakon Strom wants to burn mainland piers with hulls built from mainland oak—someone has to keep the keelwrights sane.',
+    initialRelation: { trust: 54, standing: 58, deterrence: 54 }
+  },
+  {
+    id: 'helena_veyrmark',
+    name: 'Duchess-Consort Helena of Veyrmark',
+    title: 'Mistress of the Neutrality Chancery · Silvercross',
+    polityId: 'veyrmark',
+    locationId: 'silvercross',
+    role: 'diplomat',
+    art: null,
+    personality: { honour: 78, ambition: 58, cynicism: 64, paranoia: 52, mercy: 64, greed: 32, compactLoyalty: 86 },
+    publicStance: 'Hosts envoys of all seven empires under Silvercross safe-conduct and drafts neutrality protocols alongside Othmar.',
+    hiddenThought: 'Neutrality is not timidity—it is knowing every crown\'s secrets before their couriers reach the bridge.',
+    initialRelation: { trust: 60, standing: 64, deterrence: 54 }
+  },
+  {
+    id: 'albrecht_silvermint',
+    name: 'Master Banker Albrecht Silvermint',
+    title: 'Senior Assayist of the Silvercross Banking Guild',
+    polityId: 'veyrmark',
+    locationId: 'silvercross',
+    role: 'banker',
+    art: null,
+    personality: { honour: 72, ambition: 60, cynicism: 80, paranoia: 62, mercy: 44, greed: 64, compactLoyalty: 80 },
+    publicStance: 'Assays sovereign coinage, underwrites continental bills of exchange, and monitors claimant war-debt defaults.',
+    hiddenThought: 'House Garamov\'s 38,500 Silver Mark reserve is the cleanest balance sheet north of Tiravel; Isolde\'s notes trade at a discount.',
+    initialRelation: { trust: 56, standing: 64, deterrence: 52 }
+  },
+  {
+    id: 'arch_prelate_solon',
+    name: 'Arch-Prelate Solon Vane',
+    title: 'Senior Canonist of the Orthodox Lantern Wing · Lumenhold',
+    polityId: 'lumenhold',
+    locationId: 'lumenhold',
+    role: 'cleric',
+    art: null,
+    personality: { honour: 76, ambition: 74, cynicism: 68, paranoia: 66, mercy: 38, greed: 24, compactLoyalty: 78 },
+    publicStance: 'Insists the Coronation Oil may anoint only an authenticated bloodline heir sworn to Church jurisdiction.',
+    hiddenThought: 'Pontiff-King Aurelian temporizes too softly; without rigid canon law, secular dukes will treat Lumenhold as a mere chapel.',
+    initialRelation: { trust: 38, standing: 48, deterrence: 58 }
+  },
+  {
+    id: 'sister_celeste_morn',
+    name: 'Abbess Celeste Morn',
+    title: 'Head of the Merciful Lantern Almoners · Saint\'s Rest Abbey',
+    polityId: 'lumenhold',
+    locationId: 'saints_rest',
+    role: 'cleric',
+    art: null,
+    personality: { honour: 92, ambition: 34, cynicism: 38, paranoia: 36, mercy: 94, greed: 6, compactLoyalty: 84 },
+    publicStance: 'Directs abbey infirmaries, winter grain almonries, and sanctuary shelters for displaced war refugees.',
+    hiddenThought: 'Arch-Prelate Solon debates seals while mothers freeze at Pilgrim\'s Crossing; conscience belongs to the hungry first.',
+    initialRelation: { trust: 64, standing: 66, deterrence: 46 }
+  },
+  {
+    id: 'brennan_oakhart',
+    name: 'Lord Brennan Oakhart',
+    title: 'Senior Forest Vassal of Stag\'s Leap · Thornwald Moot',
+    polityId: 'thornwald',
+    locationId: 'stags_leap',
+    role: 'regional_lord',
+    art: null,
+    personality: { honour: 78, ambition: 58, cynicism: 62, paranoia: 60, mercy: 46, greed: 30, compactLoyalty: 74 },
+    publicStance: 'Guards Thornwald\'s western woodland approaches and challenges any foreign timber concession.',
+    hiddenThought: 'Empress Maelin listens too closely to guild brokers; every felled oak opens a road for Ashen siege carts.',
+    initialRelation: { trust: 48, standing: 54, deterrence: 64 }
+  },
+  {
+    id: 'rowena_briar',
+    name: 'Mistress Rowena Briar',
+    title: 'Factor-General of the Thornwald Timber & Charcoal Guild',
+    polityId: 'thornwald',
+    locationId: 'thornhall',
+    role: 'guildmaster',
+    art: null,
+    personality: { honour: 72, ambition: 62, cynicism: 66, paranoia: 48, mercy: 56, greed: 52, compactLoyalty: 76 },
+    publicStance: 'Brokers seasoned hull-oak to Skeld shipwrights and smelting charcoal to Ironvale under Thornhall charters.',
+    hiddenThought: 'A quiet winter embargo on Cinderforge charcoal hurts Darius Varkhan faster than ten thousand arrows.',
+    initialRelation: { trust: 56, standing: 60, deterrence: 52 }
+  },
+  {
+    id: 'gideon_marches',
+    name: 'Provost Gideon of the River Ford',
+    title: 'Speaker of the Marcher Free Towns · League Assembly',
+    polityId: 'marcher',
+    locationId: 'thornwall_keep',
+    role: 'official',
+    art: null,
+    personality: { honour: 80, ambition: 46, cynicism: 64, paranoia: 54, mercy: 64, greed: 22, compactLoyalty: 82 },
+    publicStance: 'Represents frontier town charters within the Marcher League alongside Valric Thornwall and Dragomir Vuković.',
+    hiddenThought: 'Lord Ashbourne leans too warmly toward Valedorn\'s palace; our free towns refuse to pay Isolde\'s war taxes.',
+    initialRelation: { trust: 58, standing: 62, deterrence: 54 }
+  },
+  {
+    id: 'torsten_frostmane',
+    name: 'Jarl Torsten Frostmane',
+    title: 'Jarl of Frostspire Bastion · Northern Assembly Spokesman',
+    polityId: 'garam',
+    locationId: 'frostspire_bastion',
+    role: 'regional_lord',
+    art: null,
+    personality: { honour: 80, ambition: 60, cynicism: 66, paranoia: 58, mercy: 48, greed: 26, compactLoyalty: 70 },
+    publicStance: 'Leads northern fjord jarls questioning Rimegard\'s costly military posture along the southern marches.',
+    hiddenThought: 'King Rovan forgets who hauled iron through the Wolfhaven drifts; Eldar Garamov keeps cleaner ledgers than Rimegard.',
+    initialRelation: { trust: 58, standing: 60, deterrence: 68 }
+  },
+  {
+    id: 'zahra_khalid',
+    name: 'Vizier Zahra al-Khalid',
+    title: 'Grand Vizier of the Aurevannis Chancery · Ashen Treasury',
+    polityId: 'ashen',
+    locationId: 'aurevannis',
+    role: 'chancellor',
+    art: null,
+    personality: { honour: 72, ambition: 74, cynicism: 78, paranoia: 62, mercy: 52, greed: 38, compactLoyalty: 76 },
+    publicStance: 'Directs Aurevannis\'s imperial tax rolls, Quillspire archives, and diplomatic chancery beneath Emperor Darius.',
+    hiddenThought: 'Marshal Severan Korr dreams of marching north through mud; my nine ledgers say trade leverage buys Valedorn cheaper.',
+    initialRelation: { trust: 46, standing: 58, deterrence: 64 }
+  }
+];
+
+export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, ...EXPANDED_POLITICAL_CAST_15];
+
+// Attach canonical house/family/institution metadata onto every character record
+for (const c of CANON_CHARACTERS) {
+  const lin = CHARACTER_LINEAGE_MAP[c.id];
+  if (lin) {
+    c.houseId = lin.houseId;
+    c.familyId = lin.familyId;
+    c.institutionId = lin.institutionId;
+    c.lineageStatus = lin.lineageStatus;
+  }
+}
+
+// Sync expanded cast presence onto their canonical seat settlements in CANON_SETTLEMENTS
+for (const c of EXPANDED_POLITICAL_CAST_15) {
+  const seat = CANON_SETTLEMENTS.find(s => s.id === c.locationId);
+  if (seat && Array.isArray(seat.presentCharacters) && !seat.presentCharacters.includes(c.id)) {
+    seat.presentCharacters.push(c.id);
+  }
+}
 
 export const SEVEN_ELECTORS = [
   { id: 'church_first_light', name: 'Church of First Light', holder: 'Pontiff-King Aurelian IX', characterId: 'aurelian_ix', seatId: 'lumenhold', leaning: 'edric_aldricson', eldarSupport: 42 },

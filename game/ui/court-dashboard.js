@@ -25,6 +25,7 @@ import {
   selectEconomicSituation,
   selectMilitarySituation,
   selectFilteredChronicle,
+  selectContinentalHousesAndInstitutions,
   getCharacterById,
   getSettlementById
 } from '../selectors/world-intelligence.js';
@@ -380,6 +381,37 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
           </div>
         </div>
       </details>
+
+      ${(() => {
+        const cont = selectContinentalHousesAndInstitutions(sim);
+        if (!cont.available) return '';
+        return `
+          <details class="intel-collapsible" data-testid="court-houses-institutions">
+            <summary>
+              <span>Continental Houses, Clans, Guilds &amp; Institutions</span>
+              <span class="intel-meta-inline tabular">${cont.totalHouses} Houses · ${cont.totalRealms} Realms</span>
+            </summary>
+            <div class="intel-collapsible-body">
+              <p class="intel-note">Culturally distinct ruling dynasties, maritime sea-clans, river guilds, ecclesiastical orders, and pass councils across all 13 realms.</p>
+              ${cont.realms.map(r => `
+                <div class="intel-row-item">
+                  <div class="intel-row-title">
+                    <strong><button type="button" class="intel-link" data-action="focus-polity" data-id="${esc(r.polityId)}">${esc(r.polityName)}</button></strong>
+                    <span class="intel-meta-inline tabular">${r.areaKm2.toLocaleString()} km² · ${r.houses.length} Organs</span>
+                  </div>
+                  ${r.institution ? `<div class="intel-row-sub">${esc(r.institution.governanceModel)}</div>` : ''}
+                  ${r.polityId === 'lumenhold' && r.institution ? `<div class="intel-row-sub" style="color:var(--gold-bright)">${esc(r.institution.religiousHierarchy)}</div>` : ''}
+                  <div class="intel-entity-strip">
+                    ${r.houses.flatMap(h => h.resolvedMembers.slice(0, 3)).slice(0, 6).map(m => `
+                      <button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="${esc(m.id)}">${esc(m.name)}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </details>
+        `;
+      })()}
     `;
   } else {
     bodyHTML = `

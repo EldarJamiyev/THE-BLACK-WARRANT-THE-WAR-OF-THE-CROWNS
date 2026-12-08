@@ -78,7 +78,7 @@ const CANON_TRADE_CORRIDORS = Object.freeze([
   }
 ]);
 
-const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
+export const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
   {
     id: 'aliya_jamiyeva',
     polityId: 'garamov_domain',
@@ -187,7 +187,7 @@ const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
   {
     id: 'roderic_vael',
     polityId: 'valedorn',
-    locationId: 'ironvale',
+    locationId: 'valedorn_city',
     traits: { ambition: 84, honor: 62, cruelty: 58, pragmatism: 88, paranoia: 64, piety: 44, martial: 89, diplomacy: 60 },
     voiceProfile: { register: 'Iron Duke of Order', cadence: 'Metallic, curt, intolerant of disorder', formality: 'iron_command', forbiddenTone: 'sentimental hesitation' },
     goals: [
@@ -284,10 +284,209 @@ const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
       { id: 'vengeance', weight: 88, label: 'Punish grain hoarders and predatory toll-barons' },
       { id: 'survival', weight: 86, label: 'Feed displaced villagers across the Valedorn marches' }
     ]
+  },
+  // Expanded Autonomous Continental Cast (+18 -> 36 Active Agents)
+  {
+    id: 'ysra_hald',
+    polityId: 'skeld',
+    locationId: 'krakens_reach',
+    traits: { ambition: 78, honor: 72, cruelty: 42, pragmatism: 88, paranoia: 56, piety: 38, martial: 82, diplomacy: 78 },
+    voiceProfile: { register: 'Sea-Empress of the Kraken', cadence: 'Salt-cut, commanding, horizon-wide', formality: 'maritime_sovereign', forbiddenTone: 'landlocked timidity' },
+    goals: [
+      { id: 'wealth', weight: 90, label: 'Protect Skeld salt monopolies and Grey Sea trade lanes' },
+      { id: 'dynastic_security', weight: 84, label: 'Secure Eira Hald\'s succession and restrain hawkish admirals' }
+    ]
+  },
+  {
+    id: 'maelin_thornhart',
+    polityId: 'thornwald',
+    locationId: 'thornhall',
+    traits: { ambition: 62, honor: 86, cruelty: 26, pragmatism: 84, paranoia: 58, piety: 64, martial: 74, diplomacy: 80 },
+    voiceProfile: { register: 'Empress of the Antler Crown', cadence: 'Measured, watchful, rooted in Guest Right', formality: 'woodland_sovereign', forbiddenTone: 'oath-breaking bluster' },
+    goals: [
+      { id: 'dynastic_security', weight: 88, label: 'Hold the Charcoal Line and enforce sacred Guest Right' },
+      { id: 'wealth', weight: 76, label: 'Balance timber exports against western forest security' }
+    ]
+  },
+  {
+    id: 'othmar_veyrmark',
+    polityId: 'veyrmark',
+    locationId: 'silvercross',
+    traits: { ambition: 56, honor: 82, cruelty: 16, pragmatism: 94, paranoia: 54, piety: 58, martial: 52, diplomacy: 92 },
+    voiceProfile: { register: 'Neutral Grand Duke & Elector', cadence: 'Diplomatic, legalistic, quietly leveraged', formality: 'chancery_neutral', forbiddenTone: 'reckless partisanship' },
+    goals: [
+      { id: 'survival', weight: 92, label: 'Preserve the Veyrmark Neutrality Statute and Silvercross vaults' },
+      { id: 'wealth', weight: 86, label: 'Expand Silvercross banking arbitration across all seven realms' }
+    ]
+  },
+  {
+    id: 'aurelian_ix',
+    polityId: 'lumenhold',
+    locationId: 'lumenhold',
+    traits: { ambition: 64, honor: 86, cruelty: 18, pragmatism: 80, paranoia: 52, piety: 96, martial: 34, diplomacy: 90 },
+    voiceProfile: { register: 'Pontiff-King of First Light', cadence: 'Solemn, pastoral, constitutionally careful', formality: 'ecclesiastical_high', forbiddenTone: 'profane cynicism' },
+    goals: [
+      { id: 'loyalty_duty', weight: 92, label: 'Guard the Coronation Oil and lawful Elector conscience' },
+      { id: 'dynastic_security', weight: 82, label: 'Hold Lumenhold\'s Orthodox and Merciful wings united' }
+    ]
+  },
+  {
+    id: 'cedric_ashbourne',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    traits: { ambition: 74, honor: 62, cruelty: 34, pragmatism: 82, paranoia: 58, piety: 54, martial: 72, diplomacy: 78 },
+    voiceProfile: { register: 'Elector of the Western Houses', cadence: 'Aristocratic, guarded, court-focused', formality: 'high_baron', forbiddenTone: 'populist sympathy' },
+    goals: [
+      { id: 'dynastic_security', weight: 84, label: 'Protect Western Houses estates and Valedorn court leverage' },
+      { id: 'wealth', weight: 76, label: 'Secure crown charters from Lion Square' }
+    ]
+  },
+  {
+    id: 'valric_thornwall',
+    polityId: 'garam',
+    locationId: 'the_monolith',
+    traits: { ambition: 52, honor: 86, cruelty: 22, pragmatism: 84, paranoia: 54, piety: 50, martial: 82, diplomacy: 74 },
+    voiceProfile: { register: 'Warden of the North & Elector', cadence: 'Granite-steady, protective of border roads', formality: 'frontier_noble', forbiddenTone: 'southern court flattery' },
+    goals: [
+      { id: 'loyalty_duty', weight: 90, label: 'Hold the Northern Marches and Marcher League compact' },
+      { id: 'survival', weight: 82, label: 'Keep northern passes free of civil war starvation' }
+    ]
+  },
+  {
+    id: 'lysa_quill',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    traits: { ambition: 60, honor: 78, cruelty: 16, pragmatism: 92, paranoia: 50, piety: 48, martial: 28, diplomacy: 88 },
+    voiceProfile: { register: 'Elector of Chartered Cities', cadence: 'Municipal, ledger-sharp, civic-minded', formality: 'civic_magister', forbiddenTone: 'feudal arrogance' },
+    goals: [
+      { id: 'wealth', weight: 90, label: 'Keep Redmill bread prices stable and guild roads open' },
+      { id: 'survival', weight: 80, label: 'Protect municipal charters from military seizure' }
+    ]
+  },
+  {
+    id: 'maerwynn_solmere',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    traits: { ambition: 78, honor: 70, cruelty: 28, pragmatism: 78, paranoia: 60, piety: 56, martial: 40, diplomacy: 86 },
+    voiceProfile: { register: 'Claimant of the Elder Line', cadence: 'Archival, dignified, legally persistent', formality: 'archival_noble', forbiddenTone: 'brutish threats' },
+    goals: [
+      { id: 'dynastic_security', weight: 88, label: 'Authenticate Elder Line charters before High Justiciar Marr' },
+      { id: 'usurpation', weight: 74, label: 'Win Goldmere and neutral Electors away from Isolde' }
+    ]
+  },
+  {
+    id: 'dragomir_vukovic',
+    polityId: 'marcher',
+    locationId: 'vukovic_watch',
+    traits: { ambition: 54, honor: 82, cruelty: 28, pragmatism: 86, paranoia: 60, piety: 46, martial: 84, diplomacy: 70 },
+    voiceProfile: { register: 'Voivode of the River Marches', cadence: 'Blunt, flood-tested, fiercely regional', formality: 'border_voivode', forbiddenTone: 'imperial condescension' },
+    goals: [
+      { id: 'survival', weight: 90, label: 'Defend Marcher river dikes and free-town independence' },
+      { id: 'loyalty_duty', weight: 82, label: 'Keep the Marcher League from splitting toward Valedorn' }
+    ]
+  },
+  {
+    id: 'mirelle_ashcombe',
+    polityId: 'valedorn',
+    locationId: 'blackfen',
+    traits: { ambition: 70, honor: 64, cruelty: 36, pragmatism: 88, paranoia: 68, piety: 42, martial: 58, diplomacy: 74 },
+    voiceProfile: { register: 'Baroness of Blackfen Causeway', cadence: 'Sharp, toll-conscious, vigilant', formality: 'toll_baroness', forbiddenTone: 'naive charity' },
+    goals: [
+      { id: 'wealth', weight: 86, label: 'Collect causeway tolls and guard Twin Basalt Watchtowers' },
+      { id: 'survival', weight: 84, label: 'Contain Veyra Sorn\'s marsh insurgents around Blackfen' }
+    ]
+  },
+  {
+    id: 'nadir_varkhan',
+    polityId: 'ashen',
+    locationId: 'aurevannis',
+    traits: { ambition: 72, honor: 76, cruelty: 24, pragmatism: 90, paranoia: 52, piety: 48, martial: 66, diplomacy: 86 },
+    voiceProfile: { register: 'Ashen Imperial Heir', cadence: 'Restrained, fiscal, quietly strategic', formality: 'imperial_heir', forbiddenTone: 'vainglorious warmongering' },
+    goals: [
+      { id: 'dynastic_security', weight: 90, label: 'Prevent Aurevannis fiscal overextension under Marshal Korr' },
+      { id: 'wealth', weight: 84, label: 'Consolidate Ashen trade diplomacy with Vizier Zahra' }
+    ]
+  },
+  {
+    id: 'zahra_khalid',
+    polityId: 'ashen',
+    locationId: 'aurevannis',
+    traits: { ambition: 76, honor: 70, cruelty: 34, pragmatism: 94, paranoia: 64, piety: 44, martial: 32, diplomacy: 92 },
+    voiceProfile: { register: 'Grand Vizier of Aurevannis', cadence: 'Silken, forensic, treasury-backed', formality: 'divan_vizier', forbiddenTone: 'reckless military bravado' },
+    goals: [
+      { id: 'wealth', weight: 92, label: 'Balance Aurevannis tax rolls and leverage southern road tariffs' },
+      { id: 'dynastic_security', weight: 82, label: 'Counter Marshal Severan Korr\'s push for winter war' }
+    ]
+  },
+  {
+    id: 'amara_garam',
+    polityId: 'garam',
+    locationId: 'rimegard',
+    traits: { ambition: 64, honor: 82, cruelty: 20, pragmatism: 82, paranoia: 48, piety: 54, martial: 54, diplomacy: 84 },
+    voiceProfile: { register: 'Northern Crown Princess', cadence: 'Clear-eyed, diplomatic, winter-hardened', formality: 'northern_royal', forbiddenTone: 'petty court spite' },
+    goals: [
+      { id: 'dynastic_security', weight: 86, label: 'Prevent a ruinous northern breach between Garam and Garamov' },
+      { id: 'loyalty_duty', weight: 78, label: 'Reconcile Jarl Torsten Frostmane with Rimegard' }
+    ]
+  },
+  {
+    id: 'tumar_bek',
+    polityId: 'steppe',
+    locationId: 'ordu_tengir',
+    traits: { ambition: 64, honor: 80, cruelty: 36, pragmatism: 80, paranoia: 64, piety: 56, martial: 82, diplomacy: 64 },
+    voiceProfile: { register: 'Western Steppe Clan Lord', cadence: 'Plain, proud, steppe-blunt', formality: 'clan_chieftain', forbiddenTone: 'subservient flattery' },
+    goals: [
+      { id: 'survival', weight: 90, label: 'Defend western grazing cisterns against treaty neglect' },
+      { id: 'vengeance', weight: 68, label: 'Check settled encroachment along the western Steppe marches' }
+    ]
+  },
+  {
+    id: 'mira_solen',
+    polityId: 'avarran',
+    locationId: 'falcrest',
+    traits: { ambition: 66, honor: 76, cruelty: 20, pragmatism: 90, paranoia: 54, piety: 56, martial: 42, diplomacy: 90 },
+    voiceProfile: { register: 'Avarran Pass Chancellor', cadence: 'Constitutional, crisp, coalition-minded', formality: 'high_chancellor', forbiddenTone: 'sloppy protocol' },
+    goals: [
+      { id: 'wealth', weight: 86, label: 'Modernize Avarran pass galleries and customs compacts' },
+      { id: 'dynastic_security', weight: 82, label: 'Unite Falcrest against Ashen highway pressure' }
+    ]
+  },
+  {
+    id: 'verena_bargewell',
+    polityId: 'ordel',
+    locationId: 'five_mouths',
+    traits: { ambition: 74, honor: 66, cruelty: 28, pragmatism: 94, paranoia: 56, piety: 38, martial: 36, diplomacy: 88 },
+    voiceProfile: { register: 'Five-Mouths Guildmistress', cadence: 'Commercial, decisive, freight-focused', formality: 'merchant_syndic', forbiddenTone: 'unbonded promises' },
+    goals: [
+      { id: 'wealth', weight: 95, label: 'Protect Five-Mouths barge insurance and river grain rates' },
+      { id: 'survival', weight: 80, label: 'Deter Skeld raids and unpaid Tiravel crown requisitions' }
+    ]
+  },
+  {
+    id: 'hakon_strom',
+    polityId: 'skeld',
+    locationId: 'krakens_reach',
+    traits: { ambition: 78, honor: 68, cruelty: 48, pragmatism: 76, paranoia: 62, piety: 34, martial: 90, diplomacy: 52 },
+    voiceProfile: { register: 'Skeld High Admiral', cadence: 'Salt-harsh, hawkish, naval-direct', formality: 'fleet_admiral', forbiddenTone: 'inland equivocation' },
+    goals: [
+      { id: 'territorial_expansion', weight: 86, label: 'Enforce Grey Sea maritime tariffs and Iron-Boom dominance' },
+      { id: 'wealth', weight: 78, label: 'Extract prize customs from mainland salt convoys' }
+    ]
+  },
+  {
+    id: 'arch_prelate_solon',
+    polityId: 'lumenhold',
+    locationId: 'lumenhold',
+    traits: { ambition: 76, honor: 76, cruelty: 36, pragmatism: 74, paranoia: 68, piety: 94, martial: 30, diplomacy: 82 },
+    voiceProfile: { register: 'Orthodox Lantern Prelate', cadence: 'Severe, canonical, uncompromising', formality: 'canon_hardliner', forbiddenTone: 'secular laxity' },
+    goals: [
+      { id: 'usurpation', weight: 76, label: 'Steer Lumenhold\'s Elector vote toward strict bloodline orthodoxy' },
+      { id: 'loyalty_duty', weight: 88, label: 'Defend ecclesiastical supremacy over Coronation Oil' }
+    ]
   }
 ]);
 
-const INITIAL_DIRECTED_EDGES = Object.freeze([
+export const INITIAL_DIRECTED_EDGES = Object.freeze([
   // Eldar <-> Core Domain & Foreign Actors (directed A -> B independent of B -> A)
   { fromId: 'aliya_jamiyeva', toId: 'eldar_garamov', trust: 92, loyalty: 95, affection: 90, respect: 90, fear: 6, rivalry: 4, bondType: 'sovereign_spouse', reason: 'Joint Pillars of Blackthorne Keep & Standing Regency Writ' },
   { fromId: 'eldar_garamov', toId: 'aliya_jamiyeva', trust: 94, loyalty: 96, affection: 92, respect: 94, fear: 4, rivalry: 2, bondType: 'sovereign_spouse', reason: 'Entrusted Great Seal and Winter Granary Ledger' },
@@ -305,14 +504,86 @@ const INITIAL_DIRECTED_EDGES = Object.freeze([
   { fromId: 'oswin_ironholt', toId: 'eldar_garamov', trust: 58, loyalty: 46, affection: 36, respect: 74, fear: 28, rivalry: 22, bondType: 'elector_peer', reason: 'Weighs Ironvale foundry tolls against northern steel demand' },
   { fromId: 'darius_varkhan', toId: 'eldar_garamov', trust: 38, loyalty: 20, affection: 18, respect: 78, fear: 32, rivalry: 46, bondType: 'imperial_counterweight', reason: 'Respects Blackthorne order while expanding Ashen road reach' },
   { fromId: 'talia_ordel', toId: 'eldar_garamov', trust: 62, loyalty: 44, affection: 44, respect: 76, fear: 20, rivalry: 18, bondType: 'mercantile_envoy', reason: 'Values Garamov neutral counterbalance against Valedorn' },
-  // Inter-NPC Politics (non-player directed relationships)
+  { fromId: 'ysra_hald', toId: 'eldar_garamov', trust: 52, loyalty: 36, affection: 30, respect: 74, fear: 18, rivalry: 24, bondType: 'maritime_peer', reason: 'Respects Blackthorne sovereign grit from across the Grey Sea' },
+  { fromId: 'maelin_thornhart', toId: 'eldar_garamov', trust: 58, loyalty: 44, affection: 36, respect: 78, fear: 20, rivalry: 16, bondType: 'oath_peer', reason: 'Honours Blackthorne\'s strict adherence to written compacts' },
+  { fromId: 'othmar_veyrmark', toId: 'eldar_garamov', trust: 62, loyalty: 48, affection: 40, respect: 78, fear: 18, rivalry: 14, bondType: 'neutral_peer', reason: 'Values Garamov silver discipline and constitutional restraint' },
+  { fromId: 'aurelian_ix', toId: 'eldar_garamov', trust: 50, loyalty: 38, affection: 34, respect: 72, fear: 24, rivalry: 26, bondType: 'elector_see', reason: 'Weighs Eldar\'s legal discipline against secular independence' },
+  { fromId: 'valric_thornwall', toId: 'eldar_garamov', trust: 68, loyalty: 62, affection: 46, respect: 82, fear: 16, rivalry: 12, bondType: 'frontier_ally', reason: 'Northern Marches co-defender valuing Blackthorne winter grit' },
+
+  // Inter-NPC Politics (50 non-player asymmetric directed edges across all 13 realms)
+  // Valedorn Succession & Court Web
   { fromId: 'isolde_valemont', toId: 'edric_aldricson', trust: 18, loyalty: 12, affection: 16, respect: 42, fear: 48, rivalry: 88, bondType: 'succession_rivals', reason: 'Direct clash over the Lion Crown of Valedorn' },
   { fromId: 'edric_aldricson', toId: 'isolde_valemont', trust: 14, loyalty: 10, affection: 12, respect: 48, fear: 40, rivalry: 90, bondType: 'succession_rivals', reason: 'Accuses Isolde of usurping Aldric III’s Last Testament' },
+  { fromId: 'isolde_valemont', toId: 'maerwynn_solmere', trust: 24, loyalty: 14, affection: 18, respect: 54, fear: 36, rivalry: 78, bondType: 'succession_rivals', reason: 'Fears Elder Line archival proofs undermining her incumbency' },
+  { fromId: 'maerwynn_solmere', toId: 'isolde_valemont', trust: 22, loyalty: 12, affection: 14, respect: 52, fear: 38, rivalry: 80, bondType: 'succession_rivals', reason: 'Challenges palace custody of the Great Seal' },
+  { fromId: 'roderic_vael', toId: 'isolde_valemont', trust: 20, loyalty: 14, affection: 10, respect: 44, fear: 24, rivalry: 84, bondType: 'martial_rival', reason: 'Views court regency as fatal weakness in winter crisis' },
+  { fromId: 'isolde_valemont', toId: 'roderic_vael', trust: 16, loyalty: 10, affection: 12, respect: 50, fear: 62, rivalry: 86, bondType: 'martial_rival', reason: 'Fears Vael\'s pike regiments marching on Lion Square' },
+  { fromId: 'cedric_ashbourne', toId: 'isolde_valemont', trust: 64, loyalty: 66, affection: 40, respect: 70, fear: 24, rivalry: 22, bondType: 'elector_patron', reason: 'Backs palace continuity in exchange for Western Houses primacy' },
+  { fromId: 'lysa_quill', toId: 'isolde_valemont', trust: 52, loyalty: 48, affection: 36, respect: 64, fear: 30, rivalry: 32, bondType: 'conditional_elector', reason: 'Supports incumbent order only while Redmill loaves stay affordable' },
+  { fromId: 'edric_aldricson', toId: 'aurelian_ix', trust: 72, loyalty: 68, affection: 50, respect: 84, fear: 22, rivalry: 12, bondType: 'ecclesiastical_ally', reason: 'Relies on Church authentication of Aldric III\'s Last Testament' },
+  { fromId: 'aurelian_ix', toId: 'edric_aldricson', trust: 64, loyalty: 56, affection: 46, respect: 66, fear: 14, rivalry: 16, bondType: 'ecclesiastical_ward', reason: 'Favors lawful bloodline yet refuses premature coronation without proof' },
+  { fromId: 'elsbeth_goldmere', toId: 'mirelle_ashcombe', trust: 66, loyalty: 58, affection: 46, respect: 72, fear: 26, rivalry: 28, bondType: 'corridor_partners', reason: 'Needs Blackfen Bridge open for Goldmere grain wagons' },
+  { fromId: 'mirelle_ashcombe', toId: 'veyra_sorn', trust: 10, loyalty: 6, affection: 6, respect: 32, fear: 58, rivalry: 90, bondType: 'insurgent_foe', reason: 'Blackfen marsh insurgents harass causeway toll stations' },
+  { fromId: 'veyra_sorn', toId: 'isolde_valemont', trust: 8, loyalty: 6, affection: 6, respect: 24, fear: 32, rivalry: 92, bondType: 'insurgent_foe', reason: 'Blames Valedorn taxation and grain hoarding for empty hearths' },
+  { fromId: 'veyra_sorn', toId: 'roderic_vael', trust: 6, loyalty: 4, affection: 4, respect: 28, fear: 48, rivalry: 94, bondType: 'insurgent_foe', reason: 'Expects brutal military reprisals if the Iron Duke seizes power' },
+  { fromId: 'severic_nhal', toId: 'cassian_garamov', trust: 34, loyalty: 20, affection: 18, respect: 50, fear: 16, rivalry: 44, bondType: 'veiled_handler', reason: 'Holds Upper Keep promissory notes over Cassian Garamov' },
+  { fromId: 'cassian_garamov', toId: 'severic_nhal', trust: 26, loyalty: 24, affection: 14, respect: 58, fear: 64, rivalry: 52, bondType: 'compromised_asset', reason: 'Fears Veiled Court exposure destroying his standing at Blackthorne' },
+
+  // Garam Internal & Continental Web
   { fromId: 'rovan_iii', toId: 'isolde_valemont', trust: 34, loyalty: 20, affection: 22, respect: 60, fear: 28, rivalry: 62, bondType: 'imperial_tension', reason: 'Distrusts Valedorn centralization over northern crowns' },
-  { fromId: 'darius_varkhan', toId: 'isolde_valemont', trust: 26, loyalty: 14, affection: 14, respect: 64, fear: 24, rivalry: 76, bondType: 'imperial_rivals', reason: 'Exploits Valedorn interregnum to push Ashen influence north' },
   { fromId: 'hadran_keld', toId: 'rovan_iii', trust: 76, loyalty: 86, affection: 48, respect: 80, fear: 24, rivalry: 14, bondType: 'marshal_sovereign', reason: 'Commands Garam’s 29,000-strong winter army' },
+  { fromId: 'amara_garam', toId: 'rovan_iii', trust: 72, loyalty: 80, affection: 74, respect: 76, fear: 20, rivalry: 22, bondType: 'royal_kin', reason: 'Urges diplomatic restraint to spare Garam a northern civil war' },
+  { fromId: 'torsten_frostmane', toId: 'rovan_iii', trust: 36, loyalty: 42, affection: 24, respect: 54, fear: 28, rivalry: 64, bondType: 'restive_vassal', reason: 'Resents Rimegard timber levies and southern war posturing' },
+  { fromId: 'rovan_iii', toId: 'torsten_frostmane', trust: 40, loyalty: 38, affection: 22, respect: 62, fear: 32, rivalry: 58, bondType: 'wary_sovereign', reason: 'Needs Frostspire fjord levies yet distrusts Torsten\'s independence' },
+  { fromId: 'valric_thornwall', toId: 'rovan_iii', trust: 48, loyalty: 46, affection: 30, respect: 64, fear: 22, rivalry: 44, bondType: 'autonomous_marcher', reason: 'Guards Northern Marches self-rule from both Rimegard and Valedorn' },
+
+  // Ashen Empire Internal & Continental Web
+  { fromId: 'darius_varkhan', toId: 'isolde_valemont', trust: 26, loyalty: 14, affection: 14, respect: 64, fear: 24, rivalry: 76, bondType: 'imperial_rivals', reason: 'Exploits Valedorn interregnum to push Ashen influence north' },
   { fromId: 'severan_korr', toId: 'darius_varkhan', trust: 72, loyalty: 84, affection: 36, respect: 86, fear: 38, rivalry: 18, bondType: 'marshal_sovereign', reason: 'Leads Aurevannis forward field legions' },
-  { fromId: 'veyra_sorn', toId: 'isolde_valemont', trust: 8, loyalty: 6, affection: 6, respect: 24, fear: 32, rivalry: 92, bondType: 'insurgent_foe', reason: 'Blames Valedorn taxation and grain hoarding for empty hearths' }
+  { fromId: 'nadir_varkhan', toId: 'darius_varkhan', trust: 70, loyalty: 82, affection: 68, respect: 86, fear: 34, rivalry: 24, bondType: 'imperial_heir', reason: 'Seeks fiscal consolidation before further northern conquests' },
+  { fromId: 'zahra_khalid', toId: 'severan_korr', trust: 28, loyalty: 20, affection: 14, respect: 62, fear: 36, rivalry: 78, bondType: 'court_rivals', reason: 'Chancery treasury clashes fiercely against Legion campaign spending' },
+  { fromId: 'severan_korr', toId: 'zahra_khalid', trust: 26, loyalty: 18, affection: 12, respect: 58, fear: 28, rivalry: 80, bondType: 'court_rivals', reason: 'Accuses Aurevannis clerks of starving northern supply columns' },
+  { fromId: 'zahra_khalid', toId: 'nadir_varkhan', trust: 74, loyalty: 76, affection: 46, respect: 80, fear: 18, rivalry: 14, bondType: 'chancery_alliance', reason: 'Aligned on fiscal discipline and Quillspire trade diplomacy' },
+  { fromId: 'darius_varkhan', toId: 'talia_ordel', trust: 32, loyalty: 18, affection: 18, respect: 74, fear: 22, rivalry: 68, bondType: 'imperial_rivals', reason: 'Contests southern grain and river customs hegemony' },
+  { fromId: 'darius_varkhan', toId: 'yseld_avarenne', trust: 30, loyalty: 16, affection: 16, respect: 70, fear: 24, rivalry: 66, bondType: 'imperial_rivals', reason: 'Ashen highway pressure collides with Avarran mountain pass tolls' },
+
+  // Eastern Steppe Internal & Frontier Web
+  { fromId: 'arslan_temur', toId: 'tumar_bek', trust: 36, loyalty: 32, affection: 22, respect: 66, fear: 26, rivalry: 68, bondType: 'clan_friction', reason: 'Resents western Grazing League defying Ordu-Tengir treaties' },
+  { fromId: 'tumar_bek', toId: 'arslan_temur', trust: 30, loyalty: 36, affection: 20, respect: 68, fear: 40, rivalry: 72, bondType: 'clan_friction', reason: 'Accuses Ordu-Tengir court of neglecting western cistern rights' },
+  { fromId: 'tumar_bek', toId: 'dragomir_vukovic', trust: 22, loyalty: 12, affection: 12, respect: 58, fear: 30, rivalry: 78, bondType: 'border_rivals', reason: 'Pasture-vs-dike friction along the Ordel-Steppe river bend' },
+
+  // Avarran Pass Council Web
+  { fromId: 'yseld_avarenne', toId: 'mira_solen', trust: 80, loyalty: 84, affection: 58, respect: 86, fear: 14, rivalry: 14, bondType: 'crown_chancellor', reason: 'Relies on Chancellor Solen to keep the Pass Council united' },
+  { fromId: 'mira_solen', toId: 'davin_cragborn', trust: 38, loyalty: 34, affection: 22, respect: 56, fear: 24, rivalry: 64, bondType: 'council_friction', reason: 'Clashes with Grey Pass toll conservatism over Renna Vale\'s roadworks' },
+  { fromId: 'yseld_avarenne', toId: 'ysra_hald', trust: 38, loyalty: 24, affection: 24, respect: 72, fear: 34, rivalry: 60, bondType: 'coastal_tension', reason: 'Skeld naval tariffs squeeze Avarra\'s Cliffhaven western port' },
+
+  // Ordel River & Guild Web
+  { fromId: 'talia_ordel', toId: 'verena_bargewell', trust: 56, loyalty: 50, affection: 38, respect: 78, fear: 34, rivalry: 48, bondType: 'crown_guild_tension', reason: 'Needs Five-Mouths hulls yet resents guild tariff autonomy' },
+  { fromId: 'verena_bargewell', toId: 'talia_ordel', trust: 52, loyalty: 48, affection: 34, respect: 76, fear: 36, rivalry: 50, bondType: 'crown_guild_tension', reason: 'Protects merchant insurance against imperial barge requisitions' },
+  { fromId: 'talia_ordel', toId: 'elsbeth_goldmere', trust: 74, loyalty: 62, affection: 56, respect: 80, fear: 16, rivalry: 18, bondType: 'grain_alliance', reason: 'Co-governs the river-to-granary wheat corridor feeding Valedorn' },
+
+  // Skeld Admiralty & Shipwrights Web
+  { fromId: 'ysra_hald', toId: 'hakon_strom', trust: 54, loyalty: 60, affection: 30, respect: 78, fear: 32, rivalry: 54, bondType: 'sovereign_admiral', reason: 'Values Strom\'s Iron-Boom fleet while curbing reckless blockade urges' },
+  { fromId: 'hakon_strom', toId: 'freya_skarsdottir', trust: 34, loyalty: 30, affection: 18, respect: 62, fear: 24, rivalry: 68, bondType: 'naval_faction_split', reason: 'Hawks clash against Saltspire shipwrights over mainland timber risk' },
+  { fromId: 'hakon_strom', toId: 'verena_bargewell', trust: 20, loyalty: 12, affection: 12, respect: 56, fear: 20, rivalry: 78, bondType: 'sea_river_rivals', reason: 'Skeld salt tariffs collide directly with Ordel delta shipping' },
+
+  // Thornwald Forest Moot Web
+  { fromId: 'maelin_thornhart', toId: 'brennan_oakhart', trust: 56, loyalty: 62, affection: 36, respect: 72, fear: 24, rivalry: 46, bondType: 'crown_vassal', reason: 'Balances Stag\'s Leap woodland isolationism against guild revenue' },
+  { fromId: 'maelin_thornhart', toId: 'darius_varkhan', trust: 22, loyalty: 12, affection: 12, respect: 66, fear: 40, rivalry: 80, bondType: 'imperial_rivals', reason: 'Charcoal Trenches stand as Thornwald\'s living rampart against Ashen expansion' },
+  { fromId: 'freya_skarsdottir', toId: 'rowena_briar', trust: 74, loyalty: 64, affection: 52, respect: 80, fear: 14, rivalry: 12, bondType: 'timber_compact', reason: 'Vital cross-realm hull-oak supply contract linking Thornhall to Saltspire' },
+
+  // Veyrmark Neutrality & Banking Web
+  { fromId: 'othmar_veyrmark', toId: 'helena_veyrmark', trust: 88, loyalty: 90, affection: 82, respect: 88, fear: 8, rivalry: 6, bondType: 'ducal_partnership', reason: 'Co-architects of the Silvercross Neutrality Chancery' },
+  { fromId: 'othmar_veyrmark', toId: 'aurelian_ix', trust: 70, loyalty: 58, affection: 48, respect: 82, fear: 18, rivalry: 18, bondType: 'elector_accord', reason: 'Two sovereign swing Electors coordinating constitutional restraint' },
+  { fromId: 'albrecht_silvermint', toId: 'isolde_valemont', trust: 34, loyalty: 22, affection: 18, respect: 54, fear: 26, rivalry: 52, bondType: 'creditor_skepticism', reason: 'Discounts Valedorn war notes due to succession insolvency risk' },
+
+  // Lumenhold Ecclesiastical Wing Split
+  { fromId: 'aurelian_ix', toId: 'arch_prelate_solon', trust: 52, loyalty: 56, affection: 34, respect: 74, fear: 32, rivalry: 56, bondType: 'church_faction_split', reason: 'Balances Solon\'s hardline Orthodox bloc against pastoral prudence' },
+  { fromId: 'arch_prelate_solon', toId: 'sister_celeste_morn', trust: 32, loyalty: 36, affection: 20, respect: 58, fear: 24, rivalry: 70, bondType: 'doctrinal_rivalry', reason: 'Strict canon orthodoxy clashes with Saint\'s Rest almonry autonomy' },
+
+  // Marcher League Internal Web
+  { fromId: 'valric_thornwall', toId: 'dragomir_vukovic', trust: 78, loyalty: 80, affection: 56, respect: 84, fear: 14, rivalry: 14, bondType: 'league_cofounders', reason: 'Co-founders defending Marcher League frontier autonomy' },
+  { fromId: 'dragomir_vukovic', toId: 'cedric_ashbourne', trust: 36, loyalty: 34, affection: 22, respect: 54, fear: 26, rivalry: 64, bondType: 'league_fracture', reason: 'Distrusts Ashbourne\'s growing alignment with Queen Isolde at Valedorn' }
 ]);
 
 const INITIAL_DIPLOMATIC_PACTS = Object.freeze([
@@ -1328,6 +1599,21 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
       candidates.push({ type: 'DEMAND_LEVERAGE', score });
     }
 
+    // Action 6: PRESSURE_RIVAL_COURT (inter-NPC court rivalry / continental tension independent of Eldar)
+    const outgoingEdges = Object.values(lr.directedRelationships).filter(e => e.fromId === agent.id && e.toId !== 'eldar_garamov');
+    const topRivalEdge = outgoingEdges.filter(e => e.rivalry >= 52).sort((a, b) => b.rivalry - a.rivalry)[0] || null;
+    if (topRivalEdge) {
+      const score = topRivalEdge.rivalry * 0.62 + traits.ambition * 0.32 + (traits.pragmatism * 0.14);
+      candidates.push({ type: 'PRESSURE_RIVAL_COURT', score, targetId: topRivalEdge.toId });
+    }
+
+    // Action 7: BROKER_COALITION (inter-NPC diplomatic alignment independent of Eldar)
+    const topAllyEdge = outgoingEdges.filter(e => e.trust >= 54 && e.rivalry <= 42).sort((a, b) => b.trust - a.trust)[0] || null;
+    if (topAllyEdge && traits.diplomacy >= 68) {
+      const score = topAllyEdge.trust * 0.55 + traits.diplomacy * 0.38 + goalWeight('dynastic_security') * 0.18;
+      candidates.push({ type: 'BROKER_COALITION', score, targetId: topAllyEdge.toId });
+    }
+
     if (!candidates.length) continue;
     // Tiny deterministic tie-breaker from rng
     for (const c of candidates) c.score = round1(c.score + (rng ? rng() * 3 : 0));
@@ -1455,6 +1741,56 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         delta: 2,
         decayPerMonth: 1
       });
+    } else if (chosen.type === 'PRESSURE_RIVAL_COURT' && chosen.targetId) {
+      const targetCh = CANON_CHARACTERS.find(c => c.id === chosen.targetId);
+      const targetName = targetCh?.name || chosen.targetId;
+      recordDirectedRelationshipDelta(state, agent.id, chosen.targetId, { trust: -3, rivalry: 4 }, {
+        label: `Diplomatic & faction pressure against ${targetName}`,
+        axis: 'rivalry',
+        delta: 4,
+        decayPerMonth: 1
+      });
+      actionSummary = `${npcName} pressed rival court leverage against ${targetName} (inter-NPC rivalry +4, trust -3).`;
+      const ev = appendCausalEvent(state, graph, {
+        type: 'INTER_NPC_RIVALRY_SHIFT',
+        title: `${npcName} Pressures ${targetName}`,
+        summary: actionSummary,
+        causeEventId: ep.knownFacts[0]?.eventId || 'ev_canon_dawn_watch',
+        affectedEntities: [agent.id, chosen.targetId, agent.polityId],
+        stateMutations: [`rel(${agent.id}->${chosen.targetId}).rivalry+4`],
+        cooldownKey: `npc_rival_${agent.id}_${chosen.targetId}`,
+        cooldownDays: 20,
+        originNodeId: agent.locationId,
+        notifyNpcs: [agent.id, chosen.targetId],
+        emotionalImpact: -0.32,
+        salience: 0.68
+      });
+      if (ev) emittedEvents.push(ev);
+    } else if (chosen.type === 'BROKER_COALITION' && chosen.targetId) {
+      const targetCh = CANON_CHARACTERS.find(c => c.id === chosen.targetId);
+      const targetName = targetCh?.name || chosen.targetId;
+      recordDirectedRelationshipDelta(state, agent.id, chosen.targetId, { trust: 3, loyalty: 2, respect: 2 }, {
+        label: `Brokered winter coalition dispatch with ${targetName}`,
+        axis: 'trust',
+        delta: 3,
+        decayPerMonth: 1
+      });
+      actionSummary = `${npcName} exchanged coalition guarantees with ${targetName} (inter-NPC trust +3, respect +2).`;
+      const ev = appendCausalEvent(state, graph, {
+        type: 'INTER_NPC_COALITION_MOVE',
+        title: `${npcName} Aligns With ${targetName}`,
+        summary: actionSummary,
+        causeEventId: ep.knownFacts[0]?.eventId || 'ev_canon_dawn_watch',
+        affectedEntities: [agent.id, chosen.targetId, agent.polityId],
+        stateMutations: [`rel(${agent.id}->${chosen.targetId}).trust+3`],
+        cooldownKey: `npc_ally_${agent.id}_${chosen.targetId}`,
+        cooldownDays: 22,
+        originNodeId: agent.locationId,
+        notifyNpcs: [agent.id, chosen.targetId],
+        emotionalImpact: 0.28,
+        salience: 0.64
+      });
+      if (ev) emittedEvents.push(ev);
     }
 
     if (actionSummary) {
