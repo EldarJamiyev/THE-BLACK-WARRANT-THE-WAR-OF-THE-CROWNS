@@ -268,6 +268,7 @@ export class GameSimulation {
       tutorialStep: 0, // 0, 1, 2, or -1 (dismissed)
       npcMemories: {},
       resolvedTopics: {},
+      dispatchResponses: {},
       livingRealm
     };
   }
@@ -611,6 +612,113 @@ export class GameSimulation {
         const res = this.liftOverlandSiege(cmd.settlementId || cmd.locationId || s.logistics.playerParty.locationId);
         commandApplied = Boolean(res.ok);
         feedback = res.message;
+        break;
+      }
+
+      case 'RESPOND_TO_DISPATCH': {
+        const dispatchId = String(cmd.dispatchId || '').trim();
+        const responseType = String(cmd.responseType || 'acknowledge').trim();
+        const title = String(cmd.title || dispatchId).trim();
+        const senderId = cmd.senderId ? String(cmd.senderId) : null;
+        if (!dispatchId) {
+          commandApplied = false;
+          feedback = 'Invalid dispatch reference.';
+          break;
+        }
+        if (!s.dispatchResponses || typeof s.dispatchResponses !== 'object') {
+          s.dispatchResponses = {};
+        }
+        const existing = s.dispatchResponses[dispatchId];
+        const day = (s.meta?.totalDaysElapsed || 0) + 1;
+
+        if (existing && existing.action === responseType) {
+          commandApplied = false;
+          feedback = `Dispatch already handled (${existing.label} on Day ${existing.day}).`;
+          break;
+        }
+
+        if (responseType === 'acknowledge') {
+          s.dispatchResponses[dispatchId] = {
+            action: 'acknowledge',
+            label: 'Acknowledged & Filed',
+            day,
+            verified: Boolean(existing?.verified)
+          };
+          feedback = `Dispatch "${title}" acknowledged and filed in the Blackthorne ledger.`;
+          this.logChronicle('Royal Dispatch', feedback);
+        } else if (responseType === 'counter_courier') {
+          const costSM = 80;
+          if ((s.economy.treasurySM || 0) < costSM) {
+            commandApplied = false;
+            feedback = `Insufficient treasury (${costSM} SM required to dispatch an official counter-courier).`;
+            break;
+          }
+          s.economy.treasurySM -= costSM;
+          s.dispatchResponses[dispatchId] = {
+            action: 'counter_courier',
+            label: 'Counter-Courier Dispatched',
+            day,
+            verified: Boolean(existing?.verified),
+            senderId
+          };
+          if (senderId && s.livingRealm?.directedRelationships) {
+            const edgeKey = `${senderId}->eldar_garamov`;
+            const edge = s.livingRealm.directedRelationships[edgeKey];
+            if (edge) {
+              edge.respect = Math.min(100, (edge.respect || 50) + 2);
+              edge.trust = Math.min(100, (edge.trust || 50) + 1);
+            }
+          }
+          this.awardSkillXp('diplomacy', 8);
+          feedback = `Dispatched sealed Garamov counter-courier for "${title}" (-${costSM} SM).`;
+          this.logChronicle('Counter-Courier', feedback);
+        } else if (responseType === 'alert_black_banner') {
+          const costSM = 120;
+          if ((s.economy.treasurySM || 0) < costSM) {
+            commandApplied = false;
+            feedback = `Insufficient treasury (${costSM} SM required for Black Banner watch-station alert).`;
+            break;
+          }
+          s.economy.treasurySM -= costSM;
+          if (s.logistics?.blackBanner) {
+            s.logistics.blackBanner.morale = Math.min(100, (s.logistics.blackBanner.morale ?? 94) + 2);
+          }
+          for (const seatId of ['blackthorne_keep', 'frostgate']) {
+            const seatState = s.livingRealm?.settlementStates?.[seatId];
+            if (seatState) {
+              seatState.garrisonReadiness = Math.min(100, (seatState.garrisonReadiness ?? 80) + 4);
+            }
+          }
+          s.dispatchResponses[dispatchId] = {
+            action: 'alert_black_banner',
+            label: 'Black Banner Alerted',
+            day,
+            verified: Boolean(existing?.verified)
+          };
+          this.awardSkillXp('black_banner', 8);
+          feedback = `Placed Black Banner & Frostgate watch stations on heightened alert for "${title}" (-${costSM} SM, +2 Morale, +4 Frontier Readiness).`;
+          this.logChronicle('Black Banner Alert', feedback);
+        } else if (responseType === 'verify_intel') {
+          const costSM = 150;
+          if ((s.economy.treasurySM || 0) < costSM) {
+            commandApplied = false;
+            feedback = `Insufficient treasury (${costSM} SM required for Odran Voss scout verification).`;
+            break;
+          }
+          s.economy.treasurySM -= costSM;
+          s.dispatchResponses[dispatchId] = {
+            action: 'verify_intel',
+            label: 'Verified by Scouts',
+            day,
+            verified: true
+          };
+          this.awardSkillXp('roguery', 10);
+          feedback = `Odran Voss's outriders verified "${title}" — intelligence status promoted to Confirmed (-${costSM} SM).`;
+          this.logChronicle('Intelligence Verification', feedback);
+        } else {
+          commandApplied = false;
+          feedback = `Unknown dispatch action: ${responseType}`;
+        }
         break;
       }
 
@@ -1527,6 +1635,9 @@ export class GameSimulation {
     if (parsed.dynasty) this.state.dynasty = { ...this.state.dynasty, ...parsed.dynasty };
     if (parsed.npcMemories) this.state.npcMemories = { ...parsed.npcMemories };
     if (parsed.resolvedTopics) this.state.resolvedTopics = { ...parsed.resolvedTopics };
+    this.state.dispatchResponses = parsed.dispatchResponses && typeof parsed.dispatchResponses === 'object'
+      ? { ...parsed.dispatchResponses }
+      : {};
     if (parsed.livingRealm) this.state.livingRealm = parsed.livingRealm;
     if (Array.isArray(parsed.parties)) this.state.parties = parsed.parties;
     if (Array.isArray(parsed.quests)) this.state.quests = parsed.quests;

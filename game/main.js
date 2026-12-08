@@ -833,6 +833,46 @@ class BlackWarrantApp {
       } else if (action === 'open-writ-drafter') {
         audio.playClick();
         this.openWritDrafterModal();
+      } else if (action === 'respond-dispatch') {
+        audio.playClick();
+        this.sim.enqueueCommand({
+          type: 'RESPOND_TO_DISPATCH',
+          dispatchId: actEl.dataset.dispatchId,
+          responseType: actEl.dataset.response || 'acknowledge',
+          title: actEl.dataset.title || actEl.dataset.dispatchId,
+          senderId: actEl.dataset.sender || null
+        });
+        this.renderDrawer();
+      } else if (action === 'open-drawer') {
+        audio.playClick();
+        const targetDrawer = actEl.dataset.drawer;
+        if (targetDrawer) {
+          this.closeModal();
+          this.openDrawer(targetDrawer);
+        }
+      } else if (action === 'import-grain') {
+        audio.playClick();
+        this.sim.enqueueCommand({
+          type: 'IMPORT_GRAIN',
+          tonnes: Number(actEl.dataset.tonnes) || 350
+        });
+        this.renderDrawer();
+      } else if (action === 'march-to-settlement') {
+        audio.playClick();
+        const targetId = actEl.dataset.id;
+        if (targetId) {
+          this.sim.enqueueCommand({ type: 'MARCH_TO', targetNodeId: targetId });
+          this.markMapDirty();
+          this.refreshOutlinerOnly();
+        }
+      } else if (action === 'open-siege-modal') {
+        audio.playClick();
+        const targetId = actEl.dataset.id;
+        if (targetId && typeof this.openOverlandSiegeModal === 'function') {
+          this.openOverlandSiegeModal(targetId);
+        } else {
+          this.openDrawer('military');
+        }
       } else if (action === 'open-ai-settings') {
         audio.playClick();
         this.openAISettingsModal();

@@ -73,9 +73,12 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
   ];
   const council = councilIds.map(id => CANON_CHARACTERS.find(c => c.id === id)).filter(Boolean);
 
+  const dispatchBadge = dispatches.available
+    ? `${dispatches.pendingCount > 0 ? dispatches.pendingCount : dispatches.totalCount}`
+    : '0';
   const tabs = [
     { id: 'briefing', label: 'Briefing' },
-    { id: 'dispatches', label: `Dispatches (${dispatches.available ? dispatches.totalCount : 0})` },
+    { id: 'dispatches', label: `Dispatches (${dispatchBadge})` },
     { id: 'realm_intel', label: 'Realm Intel' },
     { id: 'council', label: `Council (${council.length})` }
   ];
@@ -102,6 +105,14 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
           <small>Trade Routes</small>
           <strong class="tabular">${economics.available ? `${economics.activeRouteCount} Open · ${economics.disruptedRouteCount} Disrupted` : 'No Data'}</strong>
         </div>
+      </div>
+
+      <div class="intel-section-actions" role="group" aria-label="Sovereign Court Actions">
+        <button type="button" class="cmd-btn gold" data-action="open-war-council">War Council</button>
+        <button type="button" class="cmd-btn" data-action="open-writ-drafter">Draft Writ</button>
+        <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="diplomacy">Electors →</button>
+        <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="military">Black Banner →</button>
+        <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="trade">Trade →</button>
       </div>
 
       <details class="intel-collapsible" open>
@@ -178,10 +189,13 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
   } else if (activeTab === 'dispatches') {
     bodyHTML = `
       <div class="drawer-section">
-        <h3>Royal Dispatches &amp; Courier Desk</h3>
-        <p class="intel-note">Physical riders travel the continental roads at ~55 km/day and clear Frostgate Outer Hall. Every dispatch carries an explicit verification status.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <h3 style="margin:0">Royal Dispatches &amp; Courier Desk</h3>
+          <button type="button" class="intel-link" data-action="open-drawer" data-drawer="espionage">Cipher Desk →</button>
+        </div>
+        <p class="intel-note">Physical riders travel at ~55 km/day through Frostgate Outer Hall. Issue direct sovereign responses below—every order updates treasury, readiness, or verification status in the ledger.</p>
         ${dispatches.available ? dispatches.items.slice(0, 14).map(d => `
-          <div class="intel-dispatch-card">
+          <div class="intel-dispatch-card ${d.response ? 'acted' : ''}" data-dispatch-id="${esc(d.id)}">
             <div class="intel-row-title">
               <strong>${esc(d.title)}</strong>
               <span class="intel-rel-tag ${reliabilityToneClass(d.reliability)}">${esc(d.reliability)}</span>
@@ -197,11 +211,29 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
               <span>${esc(d.status)}${d.delayed ? ' (Winter / Road Delay)' : ''}</span>
             </div>
             <p class="intel-row-sub">${esc(d.summary)}</p>
-            ${d.sourcePartyId ? `
-              <div style="margin-top:6px">
-                <button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="intercept-courier" data-id="${esc(d.sourcePartyId)}">Shadow / Intercept via Odran Voss</button>
-              </div>
+            ${d.response ? `
+              <div class="dispatch-acted-stamp tabular">✓ ${esc(d.response.label)} · Day ${d.response.day}</div>
             ` : ''}
+            <div class="dispatch-actions-row">
+              ${d.senderId ? `
+                <button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${esc(d.senderId)}">Parley ${esc(d.senderName.split(' ').slice(-1)[0])}</button>
+              ` : ''}
+              ${d.response?.action !== 'counter_courier' ? `
+                <button type="button" class="cmd-btn" data-action="respond-dispatch" data-dispatch-id="${esc(d.id)}" data-response="counter_courier" data-title="${esc(d.title)}" data-sender="${esc(d.senderId || '')}">Counter-Courier (80 SM)</button>
+              ` : ''}
+              ${d.response?.action !== 'alert_black_banner' ? `
+                <button type="button" class="cmd-btn" data-action="respond-dispatch" data-dispatch-id="${esc(d.id)}" data-response="alert_black_banner" data-title="${esc(d.title)}">Alert Banner (120 SM)</button>
+              ` : ''}
+              ${d.reliability !== 'Confirmed' ? `
+                <button type="button" class="cmd-btn" data-action="respond-dispatch" data-dispatch-id="${esc(d.id)}" data-response="verify_intel" data-title="${esc(d.title)}">Verify via Scouts (150 SM)</button>
+              ` : ''}
+              ${d.sourcePartyId ? `
+                <button type="button" class="cmd-btn" data-action="intercept-courier" data-id="${esc(d.sourcePartyId)}">Intercept Rider</button>
+              ` : ''}
+              ${!d.response ? `
+                <button type="button" class="cmd-btn" data-action="respond-dispatch" data-dispatch-id="${esc(d.id)}" data-response="acknowledge" data-title="${esc(d.title)}">Acknowledge</button>
+              ` : ''}
+            </div>
           </div>
         `).join('') : `<div class="intel-empty">${esc(dispatches.reason)}</div>`}
       </div>
@@ -263,6 +295,10 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
                 </div>
               `).join('')}
             ` : ''}
+            <div class="intel-section-actions" style="margin-top:8px">
+              <button type="button" class="cmd-btn gold" data-action="open-drawer" data-drawer="diplomacy">Manage High Throne &amp; Electors →</button>
+              <button type="button" class="cmd-btn" data-action="open-writ-drafter">Draft Frontier Writ</button>
+            </div>
           ` : `<div class="intel-empty">${esc(politics.reason)}</div>`}
         </div>
       </details>
@@ -294,6 +330,11 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
                 </div>
               `).join('')}
             ` : '<div class="intel-empty">No severe regional shortages reported today.</div>'}
+            <div class="intel-section-actions" style="margin-top:8px">
+              <button type="button" class="cmd-btn gold" data-action="import-grain" data-tonnes="350">Import 350 t Grain</button>
+              <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="trade">Trade &amp; Caravans →</button>
+              <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="budget">Budget &amp; Minting →</button>
+            </div>
           ` : `<div class="intel-empty">${esc(economics.reason)}</div>`}
         </div>
       </details>
@@ -333,6 +374,10 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
               </div>
             `).join('')}
           ` : ''}
+          <div class="intel-section-actions" style="margin-top:8px">
+            <button type="button" class="cmd-btn gold" data-action="open-drawer" data-drawer="military">Command Black Banner &amp; Logistics →</button>
+            <button type="button" class="cmd-btn" data-action="open-war-council">Convene War Council</button>
+          </div>
         </div>
       </details>
     `;

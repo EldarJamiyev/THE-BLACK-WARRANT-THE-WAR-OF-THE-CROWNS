@@ -85,6 +85,8 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
         <div class="dossier-header-actions">
           ${canGoBack ? '<button type="button" class="cmd-btn" data-action="nav-back">← Back</button>' : ''}
           ${dossier.id !== 'eldar_garamov' ? `<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${esc(dossier.id)}">Open Parley</button>` : ''}
+          ${dossier.id !== 'eldar_garamov' ? `<button type="button" class="cmd-btn" data-action="open-writ-drafter">Draft Writ</button>` : ''}
+          ${dossier.id !== 'eldar_garamov' ? `<button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="espionage">Cipher Desk</button>` : ''}
           ${dossier.locationId ? `<button type="button" class="cmd-btn" data-action="focus-location" data-id="${esc(dossier.locationId)}">Locate on Atlas</button>` : ''}
           <button type="button" class="cmd-btn" data-action="open-chronicle-character" data-id="${esc(dossier.id)}">Chronicle Mentions</button>
           <button type="button" class="cmd-btn" data-action="close-modal" aria-label="Close dossier">Close [Esc]</button>

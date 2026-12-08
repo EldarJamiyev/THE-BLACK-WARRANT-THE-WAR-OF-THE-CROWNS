@@ -2758,5 +2758,46 @@ body[data-state="paused"] #gameShell {
   }
 }
 
+.intel-section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.intel-section-actions .cmd-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.dispatch-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dispatch-actions-row .cmd-btn {
+  padding: 3px 7px;
+  font-size: 10.5px;
+}
+
+.intel-dispatch-card.acted {
+  border-color: rgba(103, 196, 141, 0.32);
+  background: rgba(19, 27, 25, 0.6);
+}
+
+.dispatch-acted-stamp {
+  margin-top: 6px;
+  padding: 3px 7px;
+  font-size: 11px;
+  color: var(--emerald);
+  background: rgba(103, 196, 141, 0.1);
+  border: 1px solid rgba(103, 196, 141, 0.25);
+  border-radius: 3px;
+}
+
 
 

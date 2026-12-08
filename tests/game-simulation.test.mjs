@@ -2493,6 +2493,91 @@ test('44. Sprint 5 Parley Context/Error UI, Court Dashboard Render & 548+10 Stor
   assert.equal(storyCardBridge.extendedCount, 548);
 });
 
+test('45. Sprint 5B Actionable Intelligence: Dispatch Responses, Persistence, Specialist Drawer Bridges & Atlas Actions', async () => {
+  const { selectRoyalDispatches } = await import('../game/selectors/world-intelligence.js');
+  const { renderRoyalCourtDashboardHTML } = await import('../game/ui/court-dashboard.js');
+  const { renderLocationDossierPanelHTML } = await import('../game/ui/atlas-overlays.js');
+  const { renderCharacterDossierModalHTML } = await import('../game/ui/character-dossier.js');
+
+  const sim = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
+  const initialDispatches = selectRoyalDispatches(sim);
+  assert.equal(initialDispatches.available, true);
+  assert.ok(initialDispatches.pendingCount >= 1);
+
+  const target = initialDispatches.items[0];
+  const startTreasury = sim.state.economy.treasurySM;
+  const startMorale = sim.state.logistics.blackBanner.morale;
+  const startFrostgateReadiness = sim.state.livingRealm.settlementStates.frostgate.garrisonReadiness;
+
+  // 1. Dispatch Counter-Courier deducts 80 SM, logs Chronicle, and updates pendingCount
+  sim.enqueueCommand({
+    type: 'RESPOND_TO_DISPATCH',
+    dispatchId: target.id,
+    responseType: 'counter_courier',
+    title: target.title,
+    senderId: target.senderId || 'isolde_valemont'
+  });
+  assert.equal(sim.state.economy.treasurySM, startTreasury - 80);
+  assert.equal(sim.state.dispatchResponses[target.id].action, 'counter_courier');
+
+  // Idempotency: repeating the same action on the same dispatch must not double-charge
+  sim.enqueueCommand({
+    type: 'RESPOND_TO_DISPATCH',
+    dispatchId: target.id,
+    responseType: 'counter_courier',
+    title: target.title
+  });
+  assert.equal(sim.state.economy.treasurySM, startTreasury - 80);
+
+  // 2. Alert Black Banner deducts 120 SM and increases Black Banner readiness (+4, capped 100)
+  const target2 = initialDispatches.items[1] || target;
+  sim.enqueueCommand({
+    type: 'RESPOND_TO_DISPATCH',
+    dispatchId: target2.id,
+    responseType: 'alert_black_banner',
+    title: target2.title
+  });
+  assert.equal(sim.state.economy.treasurySM, startTreasury - 200);
+  assert.equal(sim.state.logistics.blackBanner.morale, Math.min(100, startMorale + 2));
+  assert.equal(sim.state.livingRealm.settlementStates.frostgate.garrisonReadiness, Math.min(100, startFrostgateReadiness + 4));
+
+  // 3. Verify via Scouts promotes an unconfirmed dispatch to Confirmed
+  const unconfirmed = initialDispatches.items.find(d => d.reliability !== 'Confirmed') || target;
+  sim.enqueueCommand({
+    type: 'RESPOND_TO_DISPATCH',
+    dispatchId: unconfirmed.id,
+    responseType: 'verify_intel',
+    title: unconfirmed.title
+  });
+  const afterVerify = selectRoyalDispatches(sim);
+  const verifiedItem = afterVerify.items.find(d => d.id === unconfirmed.id);
+  assert.equal(verifiedItem.reliability, 'Confirmed');
+
+  // 4. Save/Load round-trip preserves dispatchResponses cleanly
+  const snap = sim.exportSnapshot();
+  const sim2 = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
+  sim2.importSnapshot(snap);
+  assert.deepEqual(sim2.state.dispatchResponses, sim.state.dispatchResponses);
+
+  // 5. UI surfaces render real actionable buttons & specialist drawer bridges
+  const dispHtml = renderRoyalCourtDashboardHTML(sim2, { courtTab: 'dispatches' });
+  assert.ok(dispHtml.includes('data-action="respond-dispatch"'));
+  assert.ok(dispHtml.includes('dispatch-acted-stamp'));
+  assert.ok(dispHtml.includes('data-action="open-drawer" data-drawer="espionage"'));
+
+  const realmHtml = renderRoyalCourtDashboardHTML(sim2, { courtTab: 'realm_intel' });
+  assert.ok(realmHtml.includes('data-action="import-grain"'));
+  assert.ok(realmHtml.includes('data-action="open-drawer" data-drawer="diplomacy"'));
+  assert.ok(realmHtml.includes('data-action="open-drawer" data-drawer="military"'));
+
+  const distantLocHtml = renderLocationDossierPanelHTML(sim2, 'frostgate');
+  assert.ok(distantLocHtml.includes('data-action="march-to-settlement"'));
+
+  const dossierHtml = renderCharacterDossierModalHTML(sim2, 'isolde_valemont');
+  assert.ok(dossierHtml.includes('data-action="open-writ-drafter"'));
+  assert.ok(dossierHtml.includes('data-action="open-drawer" data-drawer="espionage"'));
+});
+
 
 
 

@@ -42,7 +42,8 @@ const SELECTOR_CACHE = new WeakMap();
 function getCacheKey(sim, name, extra = '') {
   const s = sim?.state;
   const lr = s?.livingRealm;
-  return `${name}::${s?.meta?.totalDaysElapsed ?? 0}:${s?.meta?.hour ?? 0}:${lr?.tickCounter ?? 0}:${(s?.chronicleLog || s?.chronicle || []).length}:${(lr?.causalEvents || []).length}:${(lr?.pendingDispatches || []).length}:${Object.keys(s?.logistics?.activeSieges || {}).length}:${s?.economy?.treasurySM ?? 0}:${extra}`;
+  const respSig = Object.entries(s?.dispatchResponses || {}).map(([k, v]) => `${k}:${v?.action}`).join(',');
+  return `${name}::${s?.meta?.totalDaysElapsed ?? 0}:${s?.meta?.hour ?? 0}:${lr?.tickCounter ?? 0}:${(s?.chronicleLog || s?.chronicle || []).length}:${(lr?.causalEvents || []).length}:${(lr?.pendingDispatches || []).length}:${Object.keys(s?.logistics?.activeSieges || {}).length}:${s?.economy?.treasurySM ?? 0}:${respSig}:${extra}`;
 }
 
 function memoize(sim, name, extra, computeFn) {
@@ -412,11 +413,41 @@ export function selectRoyalDispatches(sim) {
       return unavailable('No Verified Reports — no courier dispatches or cipher logs recorded yet.');
     }
 
+    // Resolve real polity ruler / named sender from origin settlement or text + attach persistent dispatch responses
+    const rulersByPolity = new Map();
+    for (const c of CANON_CHARACTERS) {
+      if (!c.polityId || c.id === 'eldar_garamov') continue;
+      if (!rulersByPolity.has(c.polityId) || c.playableStart || /king|queen|emperor|empress|khagan|archon|lord|marshal/i.test(c.title || '')) {
+        if (!rulersByPolity.get(c.polityId)?.playableStart) rulersByPolity.set(c.polityId, c);
+      }
+    }
+    const responses = s.dispatchResponses || {};
+    const enriched = dispatches.map(d => {
+      const originSet = d.originId ? SETTLEMENT_BY_ID.get(d.originId) : null;
+      const refs = extractEntityReferences(`${d.title} ${d.summary}`);
+      const inferredCharId = refs.characterIds.find(id => id !== 'eldar_garamov')
+        || (originSet && originSet.polityId !== 'garamov_domain' ? rulersByPolity.get(originSet.polityId)?.id : null)
+        || null;
+      const senderChar = inferredCharId ? CHAR_BY_ID.get(inferredCharId) : null;
+      const resp = responses[d.id] || null;
+      const effectiveReliability = resp?.verified ? 'Confirmed' : d.reliability;
+      return {
+        ...d,
+        reliability: effectiveReliability,
+        senderId: senderChar?.id || null,
+        senderName: senderChar?.name || null,
+        response: resp
+      };
+    });
+
+    const pendingCount = enriched.filter(d => !d.response).length;
+
     return {
       available: true,
-      totalCount: dispatches.length,
-      inTransitCount: dispatches.filter(d => d.status.startsWith('En Route') || d.status.startsWith('Delayed') || d.status.startsWith('Arrives')).length,
-      items: dispatches
+      totalCount: enriched.length,
+      pendingCount,
+      inTransitCount: enriched.filter(d => d.status.startsWith('En Route') || d.status.startsWith('Delayed') || d.status.startsWith('Arrives')).length,
+      items: enriched
     };
   });
 }

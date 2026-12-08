@@ -88,6 +88,18 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
         <button type="button" class="cmd-btn gold" style="padding:4px 8px;font-size:11px" data-action="open-settlement-hub" data-id="${esc(loc.id)}">Enter Seat</button>
       </div>
 
+      <div class="intel-section-actions" style="margin-bottom:8px">
+        ${sim?.state?.logistics?.playerParty?.locationId !== loc.id
+          ? `<button type="button" class="cmd-btn" data-action="march-to-settlement" data-id="${esc(loc.id)}">March Party Here</button>`
+          : '<span class="intel-meta-inline" style="align-self:center;color:var(--gold-bright)">◆ Eldar Stationed Here</span>'}
+        ${loc.activeSiege
+          ? `<button type="button" class="cmd-btn danger" data-action="open-siege-modal" data-id="${esc(loc.id)}">Manage Siege</button>`
+          : ''}
+        ${loc.tradeCorridors.length
+          ? `<button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="trade">Trade Ledger →</button>`
+          : ''}
+      </div>
+
       ${loc.description ? `<p class="loc-dossier-desc">${esc(loc.description)}</p>` : ''}
 
       <div class="loc-kv-grid tabular">
