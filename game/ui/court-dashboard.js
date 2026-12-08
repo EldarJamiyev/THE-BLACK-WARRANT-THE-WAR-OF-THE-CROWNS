@@ -1,0 +1,404 @@
+/**
+ * Priority 1 — Royal Court Intelligence Dashboard (Sprint 5)
+ *
+ * Scannable, calm, information-dense political command hub grounded strictly in
+ * Sprint 4 Living Realm selectors and canonical Story Cards.
+ *
+ * Sections (collapsible detail panels for calm scannability):
+ *  - Daily Briefing (high-priority shifts, threats, opportunities, last tick deltas)
+ *  - Royal Dispatches (origin, dispatch/arrival timing, delay status, Confirmed/Reported/Unverified Rumor)
+ *  - Political Situation (Seven Empires, Valedorn succession, Electors, pacts, rivalries)
+ *  - Economic Situation (active vs disrupted trade corridors, grain/steel pressure, fiscal state)
+ *  - Military Situation (Black Banner & Garamov Domain strictly separated from Garam Imperial Army)
+ *  - Chronicle Preview (latest entries with direct deep-links into characters, locations, full Chronicle)
+ *  - Sovereign Council & Parley Roster (preserving War Council, Writ Seal, Courier Intercepts, Delegations)
+ */
+
+import { ART_ASSETS, CANON_CHARACTERS, getCharacterPortraitMarkup } from '../canon-data.js';
+import { getGeminiBridgeStatus } from '../gemini-bridge.js';
+import { storyCardBridge } from '../story-card-bridge.js';
+import { esc } from '../ui-chrome.js';
+import {
+  selectDailyBriefing,
+  selectRoyalDispatches,
+  selectPoliticalSituation,
+  selectEconomicSituation,
+  selectMilitarySituation,
+  selectFilteredChronicle,
+  getCharacterById,
+  getSettlementById
+} from '../selectors/world-intelligence.js';
+
+function entityLinkButton(ref, label) {
+  if (!ref || !ref.id) return esc(label);
+  if (ref.type === 'character') {
+    return `<button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(ref.id)}">${esc(label)}</button>`;
+  }
+  if (ref.type === 'location') {
+    return `<button type="button" class="intel-link" data-action="focus-location" data-id="${esc(ref.id)}">${esc(label)}</button>`;
+  }
+  if (ref.type === 'polity') {
+    return `<button type="button" class="intel-link" data-action="focus-polity" data-id="${esc(ref.id)}">${esc(label)}</button>`;
+  }
+  if (ref.type === 'event') {
+    return `<button type="button" class="intel-link" data-action="open-chronicle-event" data-id="${esc(ref.id)}">${esc(label)}</button>`;
+  }
+  return esc(label);
+}
+
+function reliabilityToneClass(tag) {
+  if (tag === 'Confirmed') return 'intel-rel-confirmed';
+  if (tag === 'Unverified Rumor') return 'intel-rel-rumor';
+  return 'intel-rel-reported';
+}
+
+export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
+  const s = sim.state;
+  const eco = s.economy;
+  const activeTab = uiState.courtTab || 'briefing';
+
+  const briefing = selectDailyBriefing(sim);
+  const dispatches = selectRoyalDispatches(sim);
+  const politics = selectPoliticalSituation(sim);
+  const economics = selectEconomicSituation(sim);
+  const military = selectMilitarySituation(sim);
+  const chronicle = selectFilteredChronicle(sim, {});
+  const bridgeStatus = getGeminiBridgeStatus();
+
+  const councilIds = [
+    'aliya_jamiyeva', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov',
+    'garran_holt', 'hadrik_stonehand', 'harlan_wycliffe', 'ysabet_marlowe',
+    'mistress_elowen', 'lucien_veyne', 'odran_voss', 'kael_draven',
+    'aldwin_crowe', 'seraphine_ashford'
+  ];
+  const council = councilIds.map(id => CANON_CHARACTERS.find(c => c.id === id)).filter(Boolean);
+
+  const tabs = [
+    { id: 'briefing', label: 'Briefing' },
+    { id: 'dispatches', label: `Dispatches (${dispatches.available ? dispatches.totalCount : 0})` },
+    { id: 'realm_intel', label: 'Realm Intel' },
+    { id: 'council', label: `Council (${council.length})` }
+  ];
+
+  let bodyHTML = '';
+
+  if (activeTab === 'briefing') {
+    const tickRep = briefing.available && briefing.lastTickReport?.available !== false ? briefing.lastTickReport : null;
+    bodyHTML = `
+      <div class="intel-summary-strip">
+        <div class="intel-stat">
+          <small>Treasury</small>
+          <strong class="tabular gold">${economics.available ? `${economics.treasurySM.toLocaleString()} SM` : 'No Data'}</strong>
+        </div>
+        <div class="intel-stat">
+          <small>Winter Grain</small>
+          <strong class="tabular">${economics.available ? `${economics.grainStoresT.toLocaleString()} t (${economics.grainWeeks}w)` : 'No Data'}</strong>
+        </div>
+        <div class="intel-stat">
+          <small>Electors</small>
+          <strong class="tabular">${politics.available ? `${politics.electorsForEldar} / ${politics.electorsTotal}` : 'No Data'}</strong>
+        </div>
+        <div class="intel-stat">
+          <small>Trade Routes</small>
+          <strong class="tabular">${economics.available ? `${economics.activeRouteCount} Open · ${economics.disruptedRouteCount} Disrupted` : 'No Data'}</strong>
+        </div>
+      </div>
+
+      <details class="intel-collapsible" open>
+        <summary>
+          <span>Daily Briefing · ${esc(briefing.available ? briefing.season : 'Late Autumn')}</span>
+          <span class="intel-meta-inline tabular">Day ${briefing.available ? briefing.day : 1}${tickRep ? ` · ${tickRep.dispatchesDelivered} delivered · ${tickRep.npcDecisionsMade} decisions` : ''}</span>
+        </summary>
+        <div class="intel-collapsible-body">
+          ${briefing.available && briefing.threats.length ? `
+            <div class="intel-subhead">Active Threats (${briefing.threats.length})</div>
+            ${briefing.threats.map(t => `
+              <div class="intel-row-item">
+                <div class="intel-row-title">
+                  <span class="intel-severity ${t.severity === 'high' ? 'high' : 'med'}">${t.severity === 'high' ? 'Urgent' : 'Watch'}</span>
+                  <strong>${entityLinkButton(t.entityRef, t.title)}</strong>
+                </div>
+                <div class="intel-row-sub">${esc(t.detail)}</div>
+              </div>
+            `).join('')}
+          ` : '<div class="intel-empty">No acute threats logged across surveyed frontiers today.</div>'}
+
+          ${briefing.available && briefing.shifts.length ? `
+            <div class="intel-subhead">Recent Shifts &amp; Causal Turns</div>
+            ${briefing.shifts.slice(0, 4).map(sh => `
+              <div class="intel-row-item">
+                <div class="intel-row-title"><strong>${entityLinkButton(sh.entityRef, sh.title)}</strong></div>
+                <div class="intel-row-sub">${esc(sh.detail)}</div>
+              </div>
+            `).join('')}
+          ` : ''}
+
+          ${briefing.available && briefing.opportunities.length ? `
+            <div class="intel-subhead">Strategic Opportunities</div>
+            ${briefing.opportunities.map(op => `
+              <div class="intel-row-item">
+                <div class="intel-row-title"><strong>${entityLinkButton(op.entityRef, op.title)}</strong></div>
+                <div class="intel-row-sub">${esc(op.detail)}</div>
+              </div>
+            `).join('')}
+          ` : ''}
+        </div>
+      </details>
+
+      <details class="intel-collapsible" open>
+        <summary>
+          <span>Chronicle Preview</span>
+          <button type="button" class="intel-link" data-action="open-chronicle-all">Open Full Ledger ▸</button>
+        </summary>
+        <div class="intel-collapsible-body">
+          ${chronicle.available && chronicle.entries.length ? chronicle.entries.slice(0, 4).map(ev => `
+            <div class="intel-row-item">
+              <div class="intel-row-title">
+                <strong><button type="button" class="intel-link" data-action="open-chronicle-event" data-id="${esc(ev.id)}">${esc(ev.title)}</button></strong>
+                <span class="intel-meta-inline">${esc(ev.dateLabel)} · ${esc(ev.category)} · ${esc(ev.verificationStatus)}</span>
+              </div>
+              <div class="intel-row-sub">${esc(ev.text)}</div>
+              ${(ev.characterIds.length || ev.locationIds.length) ? `
+                <div class="intel-entity-strip">
+                  ${ev.characterIds.slice(0, 3).map(cid => {
+                    const ch = getCharacterById(cid);
+                    return ch ? `<button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="${esc(cid)}">${esc(ch.name)}</button>` : '';
+                  }).join('')}
+                  ${ev.locationIds.slice(0, 2).map(lid => {
+                    const loc = getSettlementById(lid);
+                    return loc ? `<button type="button" class="intel-entity-btn" data-action="focus-location" data-id="${esc(lid)}">${esc(loc.name)}</button>` : '';
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `).join('') : '<div class="intel-empty">No Verified Reports logged in the World Chronicle.</div>'}
+        </div>
+      </details>
+    `;
+  } else if (activeTab === 'dispatches') {
+    bodyHTML = `
+      <div class="drawer-section">
+        <h3>Royal Dispatches &amp; Courier Desk</h3>
+        <p class="intel-note">Physical riders travel the continental roads at ~55 km/day and clear Frostgate Outer Hall. Every dispatch carries an explicit verification status.</p>
+        ${dispatches.available ? dispatches.items.slice(0, 14).map(d => `
+          <div class="intel-dispatch-card">
+            <div class="intel-row-title">
+              <strong>${esc(d.title)}</strong>
+              <span class="intel-rel-tag ${reliabilityToneClass(d.reliability)}">${esc(d.reliability)}</span>
+            </div>
+            <div class="intel-meta-line">
+              <span>Origin: ${d.originId ? `<button type="button" class="intel-link" data-action="focus-location" data-id="${esc(d.originId)}">${esc(d.originName)}</button>` : esc(d.originName)}</span>
+              <span aria-hidden="true">·</span>
+              <span>Dest: ${d.destinationId ? `<button type="button" class="intel-link" data-action="focus-location" data-id="${esc(d.destinationId)}">${esc(d.destinationName)}</button>` : esc(d.destinationName)}</span>
+            </div>
+            <div class="intel-meta-line tabular">
+              <span>Dispatched Day ${d.dispatchedDay}</span>
+              <span aria-hidden="true">·</span>
+              <span>${esc(d.status)}${d.delayed ? ' (Winter / Road Delay)' : ''}</span>
+            </div>
+            <p class="intel-row-sub">${esc(d.summary)}</p>
+            ${d.sourcePartyId ? `
+              <div style="margin-top:6px">
+                <button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="intercept-courier" data-id="${esc(d.sourcePartyId)}">Shadow / Intercept via Odran Voss</button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('') : `<div class="intel-empty">${esc(dispatches.reason)}</div>`}
+      </div>
+    `;
+  } else if (activeTab === 'realm_intel') {
+    const bb = military.available ? military.blackBannerCommand : null;
+    const garam = military.available ? military.garamImperialCommand : null;
+    bodyHTML = `
+      <details class="intel-collapsible" open>
+        <summary>
+          <span>Political Situation · Seven Empires &amp; Valedorn Succession</span>
+          <span class="intel-meta-inline tabular">${politics.available ? `${politics.electorsForEldar}/${politics.electorsTotal} Electors` : ''}</span>
+        </summary>
+        <div class="intel-collapsible-body">
+          ${politics.available ? `
+            ${politics.valedornSuccession?.available !== false ? `
+              <div class="intel-row-item">
+                <div class="intel-row-title">
+                  <strong><button type="button" class="intel-link" data-action="focus-polity" data-id="valedorn">Valedorn High Throne Interregnum</button></strong>
+                  <span class="intel-meta-inline">Risk: ${esc(String(politics.valedornSuccession.successionRisk).toUpperCase())}</span>
+                </div>
+                <div class="intel-row-sub tabular">Legitimacy ${politics.valedornSuccession.legitimacy}/100 · Conspiracy ${politics.valedornSuccession.conspiracyPressure}/100 · 4 of 7 Electors Required</div>
+                <div class="intel-entity-strip">
+                  ${politics.valedornSuccession.claimants.map(cl => `<button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="${esc(cl.id)}">${esc(cl.name)}</button>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="intel-subhead">Continental Realms &amp; Stability</div>
+            ${politics.polities.filter(p => p.isMajorEmpire).map(p => `
+              <div class="kv-row">
+                <span>
+                  <button type="button" class="intel-link" data-action="focus-polity" data-id="${esc(p.id)}">${esc(p.name)}</button>
+                  ${p.rulerId ? ` · <button type="button" class="intel-link muted" data-action="open-dossier" data-id="${esc(p.rulerId)}">${esc(p.rulerName)}</button>` : ''}
+                </span>
+                <strong class="tabular">Leg ${p.legitimacy ?? '—'} · Unrest ${p.avgUnrest ?? '—'}%</strong>
+              </div>
+            `).join('')}
+
+            ${politics.rivalries.length ? `
+              <div class="intel-subhead">Active Rivalries</div>
+              ${politics.rivalries.slice(0, 4).map(r => `
+                <div class="kv-row">
+                  <span>
+                    <button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(r.fromId)}">${esc(r.fromName)}</button>
+                    → <button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(r.toId)}">${esc(r.toName)}</button>
+                  </span>
+                  <strong class="tabular" style="color:var(--crimson)">Rivalry ${r.rivalry}</strong>
+                </div>
+              `).join('')}
+            ` : ''}
+
+            ${politics.pacts.length ? `
+              <div class="intel-subhead">Active Diplomatic Pacts (${politics.pacts.length})</div>
+              ${politics.pacts.slice(0, 5).map(pt => `
+                <div class="kv-row">
+                  <span>${esc(pt.label)}</span>
+                  <strong class="tabular">${esc(pt.status.toUpperCase())}</strong>
+                </div>
+              `).join('')}
+            ` : ''}
+          ` : `<div class="intel-empty">${esc(politics.reason)}</div>`}
+        </div>
+      </details>
+
+      <details class="intel-collapsible" open>
+        <summary>
+          <span>Economic Situation &amp; Trade Corridors</span>
+          <span class="intel-meta-inline tabular">${economics.available ? economics.fiscalStress : ''}</span>
+        </summary>
+        <div class="intel-collapsible-body">
+          ${economics.available ? `
+            <div class="kv-row"><span>Annual Balance</span><strong class="tabular">${economics.annualReceiptsSM.toLocaleString()} − ${economics.annualSpendingSM.toLocaleString()} = ${economics.annualNetSM >= 0 ? '+' : ''}${economics.annualNetSM.toLocaleString()} SM</strong></div>
+            <div class="kv-row"><span>Trade Corridor Multiplier</span><strong class="tabular">${Math.round(economics.tradeFlowMultiplier * 100)}%</strong></div>
+            <div class="kv-row"><span>Goldmere Grain / Ironvale Steel</span><strong class="tabular">${economics.goldmereGrainPrice ?? '—'} SM/t · ${economics.ironvaleSteelPrice ?? '—'} SM/t</strong></div>
+            ${economics.reservistLaborPenaltyPct > 0 ? `<div class="kv-row"><span>Reservist Workforce Trade-Off</span><strong class="tabular" style="color:var(--crimson)">-${economics.reservistLaborPenaltyPct}% Domain Output</strong></div>` : ''}
+            <div class="intel-subhead">Continental Trade Corridors</div>
+            ${economics.routes.map(r => `
+              <div class="kv-row">
+                <span>${r.nodes[0] ? `<button type="button" class="intel-link" data-action="focus-location" data-id="${esc(r.nodes[0])}">${esc(r.name)}</button>` : esc(r.name)}</span>
+                <strong class="tabular" style="color:${r.status === 'open' ? 'var(--emerald)' : r.status === 'strained' ? 'var(--gold)' : 'var(--crimson)'}">${esc(r.status.toUpperCase())} · ${r.flowPct}%</strong>
+              </div>
+            `).join('')}
+            ${economics.shortages.length ? `
+              <div class="intel-subhead">Tracked Supply Shortages</div>
+              ${economics.shortages.map(sh => `
+                <div class="kv-row">
+                  <span><button type="button" class="intel-link" data-action="focus-location" data-id="${esc(sh.settlementId)}">${esc(sh.name)}</button></span>
+                  <strong class="tabular" style="color:var(--crimson)">Scarcity ${sh.scarcityLevel}% · Unrest ${sh.unrest}%</strong>
+                </div>
+              `).join('')}
+            ` : '<div class="intel-empty">No severe regional shortages reported today.</div>'}
+          ` : `<div class="intel-empty">${esc(economics.reason)}</div>`}
+        </div>
+      </details>
+
+      <details class="intel-collapsible" open>
+        <summary>
+          <span>Military Situation · Separate Command Structures</span>
+          <span class="intel-meta-inline tabular">${bb ? `${bb.mobilizedStrength}/${bb.totalSworn} Black Banner` : ''}</span>
+        </summary>
+        <div class="intel-collapsible-body">
+          ${bb ? `
+            <div class="intel-command-block">
+              <div class="intel-subhead" style="margin-top:0">Black Banner &amp; Garamov Domain (Independent Sovereign Command)</div>
+              <div class="kv-row"><span>Stationed Seat</span><strong><button type="button" class="intel-link" data-action="focus-location" data-id="${esc(bb.stationedNodeId)}">${esc(bb.stationedNodeName)}</button></strong></div>
+              <div class="kv-row"><span>Active / Sworn Brotherhood</span><strong class="tabular">${bb.mobilizedStrength} / ${bb.totalSworn} (${bb.centralCadre} cadre)</strong></div>
+              <div class="kv-row"><span>Domain Wardens &amp; Reserve Pool</span><strong class="tabular">${bb.permanentWardens} wardens · ${bb.domainReservePool.toLocaleString()} reserve</strong></div>
+              <div class="kv-row"><span>Second-in-Command</span><strong><button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(bb.secondInCommandId)}">${esc(bb.secondInCommandName)}</button>${bb.cedricLeverage != null ? ` · Lev ${bb.cedricLeverage}%` : ''}</strong></div>
+              <div class="kv-row"><span>Supply Line &amp; Field March</span><strong class="tabular" style="color:${bb.supplyLineIntact ? 'var(--emerald)' : 'var(--crimson)'}">${bb.supplyLineIntact ? 'INTACT' : 'SEVERED'} · ${bb.continuousFieldDays}/${bb.safeFieldDays}d</strong></div>
+            </div>
+          ` : ''}
+
+          ${garam ? `
+            <div class="intel-command-block">
+              <div class="intel-subhead" style="margin-top:0">Garam Imperial Army (Separate Crown of Rimegard — Not Under Eldar)</div>
+              <div class="kv-row"><span>Imperial Marshal</span><strong><button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(garam.commanderId)}">${esc(garam.commanderName)}</button>${garam.commanderLeverage != null ? ` · Lev ${garam.commanderLeverage}%` : ''}</strong></div>
+              <div class="kv-row"><span>Garamov Frontier Access</span><strong>${esc(garam.frontierPermitStatus)}</strong></div>
+              <div class="kv-row"><span>Imperial Muster Strength</span><strong style="color:var(--ink-muted)">${esc(garam.exactFieldStrength.reason)}</strong></div>
+            </div>
+          ` : ''}
+
+          ${military.available && military.activeSieges.length ? `
+            <div class="intel-subhead">Active Overland Sieges</div>
+            ${military.activeSieges.map(sg => `
+              <div class="kv-row">
+                <span><button type="button" class="intel-link" data-action="focus-location" data-id="${esc(sg.settlementId)}">${esc(sg.settlementName)}</button></span>
+                <strong class="tabular" style="color:var(--crimson)">Day ${sg.daysElapsed} · Walls ${sg.wallIntegrityPct}%</strong>
+              </div>
+            `).join('')}
+          ` : ''}
+        </div>
+      </details>
+    `;
+  } else {
+    bodyHTML = `
+      <div class="drawer-section">
+        <h3>Sovereign Council &amp; Literary Parley (${council.length} Sworn Officers)</h3>
+        <p class="intel-note">Inspect any adviser's full character dossier (relationships, beliefs, memories) or open a 3-column Parley.</p>
+        <div class="action-row" style="margin-bottom:10px">
+          <button type="button" class="cmd-btn gold" data-action="open-war-council">Convene War Council</button>
+          <button type="button" class="cmd-btn" data-action="open-writ-drafter">Stamp Frontier Writ</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${council.map(c => `
+            <div class="intel-council-card">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                <div style="width:40px;height:40px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--border-strong)">
+                  ${getCharacterPortraitMarkup(c, 'portrait-thumb')}
+                </div>
+                <div style="min-width:0">
+                  <strong style="display:block;font-size:13px;color:var(--gold-bright)"><button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(c.id)}">${esc(c.name)}</button></strong>
+                  <small style="display:block;font-size:11px;color:var(--ink-muted)">${esc(c.title)}</small>
+                </div>
+              </div>
+              <div style="display:flex;gap:5px;flex-shrink:0">
+                <button type="button" class="cmd-btn" style="padding:4px 8px;font-size:11px" data-action="open-dossier" data-id="${esc(c.id)}">Dossier</button>
+                <button type="button" class="cmd-btn gold" style="padding:4px 8px;font-size:11px" data-action="open-parley" data-id="${esc(c.id)}">Parley</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Cognitive Dialogue Engine &amp; Delegations</h3>
+        <div class="kv-row"><span>Engine Mode</span><strong style="color:var(--emerald)">${esc(bridgeStatus.label)}</strong></div>
+        <div class="kv-row"><span>Story Card Grounding</span><strong>10 Core + ${storyCardBridge.extendedCount || 548} Extended Cards</strong></div>
+        <div class="action-row" style="margin-top:8px">
+          <button type="button" class="cmd-btn ${eco.delegations.aliyaAutoGrain ? 'gold' : ''}" data-action="toggle-delegation" data-key="aliyaAutoGrain">
+            Aliya Auto-Grain: ${eco.delegations.aliyaAutoGrain ? 'ON' : 'OFF'}
+          </button>
+          <button type="button" class="cmd-btn ${eco.delegations.cedricAutoPatrol ? 'gold' : ''}" data-action="toggle-delegation" data-key="cedricAutoPatrol">
+            Cedric Patrols: ${eco.delegations.cedricAutoPatrol ? 'ON' : 'OFF'}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="drawer-hero-banner">
+      <img src="./${ART_ASSETS.factions.householdKeep}" alt="Royal Court of Blackthorne Keep" referrerPolicy="no-referrer">
+      <div class="drawer-hero-caption">
+        <strong>Royal Court Intelligence Hub</strong>
+        <small>${esc(briefing.available ? briefing.formattedDate : 'Campaign Day 1')} · 10 Core + ${storyCardBridge.extendedCount || 548} Survey Cards</small>
+      </div>
+    </div>
+
+    <div class="intel-segmented" role="tablist" aria-label="Royal Court Intelligence sections">
+      ${tabs.map(t => `
+        <button type="button" role="tab" aria-selected="${activeTab === t.id ? 'true' : 'false'}" class="intel-seg-btn ${activeTab === t.id ? 'active' : ''}" data-action="set-court-tab" data-tab="${t.id}">
+          ${esc(t.label)}
+        </button>
+      `).join('')}
+    </div>
+
+    ${bodyHTML}
+  `;
+}

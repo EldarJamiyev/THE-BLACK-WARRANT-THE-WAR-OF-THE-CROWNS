@@ -25,6 +25,7 @@ import {
 } from './voice-narrator.js';
 import { esc } from './ui-chrome.js';
 import { renderDrawerContent } from './ui-drawers.js';
+import { selectParleyContextCue } from './selectors/world-intelligence.js';
 
 export function renderSettlementHubHTML(settlement, activeTab, sim) {
   const pol = POLITIES.find(p => p.id === settlement.polityId) || POLITIES[0];
@@ -215,6 +216,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
   const knownFactsCount = epistemicView?.knownFacts?.length || 0;
   const knownRumorsCount = epistemicView?.knownRumors?.length || 0;
   const semanticList = (salientMemories?.semantic || record.semanticMemories || []).slice(0, 3);
+  const contextCue = bridgeState.sim ? selectParleyContextCue(bridgeState.sim, character.id, bridgeState) : null;
 
   return `
     <div class="dialogue-stage" role="dialog" aria-label="Parley with ${esc(character.name)}">
@@ -230,6 +232,10 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
             ${esc(character.toneTag || 'Compact Envoy')} · ${Math.round(character.pitchHz || 130)} Hz
             ${isSpeakingNow ? '<span class="voice-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}
           </span>
+          <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+            <button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="open-dossier" data-id="${esc(character.id)}">Full Dossier</button>
+            ${character.locationId ? `<button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="focus-location" data-id="${esc(character.locationId)}">Locate Seat</button>` : ''}
+          </div>
         </div>
         ${lastDelta ? `
           <div class="rel-delta-row">
@@ -312,6 +318,25 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
               <button type="button" id="btnConcludeParley" class="cmd-btn" data-action="close-modal">Conclude [Esc]</button>
             </div>
           </div>
+          ${contextCue && contextCue.available ? `
+            <div class="parley-context-strip" data-testid="parley-context-strip">
+              <div class="parley-context-top">
+                <span class="parley-posture ${esc(contextCue.postureTone)}">Standing: ${esc(contextCue.posture)}</span>
+                <span class="intel-meta-inline">${esc(contextCue.contextTags.join(' · '))}</span>
+              </div>
+              <div class="parley-context-why">
+                ${esc(contextCue.reasons.slice(0, 2).join(' · '))}
+              </div>
+              <div class="parley-provider-line">
+                <span>${contextCue.providerStatus.isOffline
+                  ? 'Engine: Built-In Offline Cognitive Engine (deterministic, zero network required)'
+                  : `Engine: ${esc(contextCue.providerStatus.label)}`}</span>
+                ${contextCue.providerStatus.hasError
+                  ? `<span style="color:var(--crimson)"> · Live provider error active (fallback available below)</span>`
+                  : ''}
+              </div>
+            </div>
+          ` : ''}
           <p class="scene-narration">${formatRoleplayProse(scene)}</p>
           ${transcript.map((entry, idx) => {
             if (entry && typeof entry === 'object' && entry.speaker === 'Eldar') {

@@ -1,0 +1,233 @@
+/**
+ * Priority 2 — Interactive NPC Character Dossier Modal (Sprint 5)
+ *
+ * Rich, calm, navigable dossier grounded strictly in canon and Sprint 4 state:
+ *  - Portrait, full identity, titles, faction, seat, command/court role
+ *  - Traits, active ambitions/objectives, recent consequential decisions
+ *  - Interactive Bidirectional Directed Relationships (A -> B vs B -> A)
+ *    with direct click-through navigation to any linked character's dossier
+ *  - Epistemic Separation: Established Facts | Character Beliefs | Rumors / Unverified Intelligence
+ *  - Salient & Episodic Memory Ledger + Parley / Atlas / Chronicle actions
+ */
+
+import { getCharacterPortraitMarkup } from '../canon-data.js';
+import { esc } from '../ui-chrome.js';
+import { selectCharacterDossier } from '../selectors/world-intelligence.js';
+
+const TITLE_PREFIXES = new Set([
+  'king', 'queen', 'emperor', 'empress', 'sea-empress', 'prince', 'princess',
+  'grand', 'duke', 'duchess', 'marshal', 'lord', 'lady', 'ser', 'sir',
+  'brother', 'sister', 'mistress', 'master', 'warden', 'high', 'arch-prelate',
+  'archduke', 'chancellor', 'captain', 'commander', 'general', 'admiral', 'khan'
+]);
+
+function shortGivenName(fullName = '') {
+  const parts = String(fullName || '').trim().split(/\s+/).filter(Boolean);
+  if (parts.length <= 1) return parts[0] || '';
+  for (const p of parts) {
+    if (!TITLE_PREFIXES.has(p.toLowerCase())) return p;
+  }
+  return parts[parts.length - 1];
+}
+
+function renderDirectionMiniRow(label, edge) {
+  if (!edge || edge.available === false) {
+    return `<div class="dossier-dir-row"><span class="dossier-dir-lbl">${esc(label)}</span><span class="intel-empty-inline">No Verified Reports</span></div>`;
+  }
+  return `
+    <div class="dossier-dir-row">
+      <span class="dossier-dir-lbl">${esc(label)}</span>
+      <span class="dossier-dir-metrics tabular">
+        Trust <strong>${edge.trust}</strong> · Loyalty <strong>${edge.loyalty}</strong> · Respect <strong>${edge.respect}</strong> · Rivalry <strong style="color:${edge.rivalry >= 50 ? 'var(--crimson)' : 'inherit'}">${edge.rivalry}</strong>
+      </span>
+    </div>
+  `;
+}
+
+export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) {
+  const dossier = selectCharacterDossier(sim, characterId);
+  if (!dossier.available) {
+    return `
+      <div class="dossier-modal" role="dialog" aria-label="Character Dossier Unavailable">
+        <div class="dossier-header">
+          <h2>Character Dossier</h2>
+          <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
+        </div>
+        <div class="dossier-body">
+          <div class="intel-empty">${esc(dossier.reason)}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  const canGoBack = Boolean(navMeta.canGoBack);
+
+  return `
+    <div class="dossier-modal" role="dialog" aria-label="Character Dossier: ${esc(dossier.name)}" data-testid="character-dossier-modal">
+      <div class="dossier-header">
+        <div class="dossier-identity">
+          <div class="dossier-portrait-wrap">
+            ${getCharacterPortraitMarkup(dossier.character, 'dossier-portrait-img')}
+          </div>
+          <div style="min-width:0">
+            <div class="dossier-kicker">
+              <button type="button" class="intel-link" data-action="focus-polity" data-id="${esc(dossier.polityId || 'garamov_domain')}">${esc(dossier.polityName)}</button>
+              <span aria-hidden="true">·</span>
+              ${dossier.locationId
+                ? `<button type="button" class="intel-link" data-action="focus-location" data-id="${esc(dossier.locationId)}">${esc(dossier.locationName)}</button>`
+                : esc(dossier.locationName)}
+              ${dossier.leverageScore != null ? `<span aria-hidden="true">·</span><span class="tabular">Political Leverage ${dossier.leverageScore}%</span>` : ''}
+            </div>
+            <h2 class="dossier-name">${esc(dossier.name)}</h2>
+            <div class="dossier-title">${esc(dossier.title)}</div>
+          </div>
+        </div>
+        <div class="dossier-header-actions">
+          ${canGoBack ? '<button type="button" class="cmd-btn" data-action="nav-back">← Back</button>' : ''}
+          ${dossier.id !== 'eldar_garamov' ? `<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${esc(dossier.id)}">Open Parley</button>` : ''}
+          ${dossier.locationId ? `<button type="button" class="cmd-btn" data-action="focus-location" data-id="${esc(dossier.locationId)}">Locate on Atlas</button>` : ''}
+          <button type="button" class="cmd-btn" data-action="open-chronicle-character" data-id="${esc(dossier.id)}">Chronicle Mentions</button>
+          <button type="button" class="cmd-btn" data-action="close-modal" aria-label="Close dossier">Close [Esc]</button>
+        </div>
+      </div>
+
+      <div class="dossier-grid">
+        <section class="dossier-col">
+          <div class="dossier-section">
+            <h3>Identity, Traits &amp; Active Ambitions</h3>
+            ${dossier.summary ? `<p class="dossier-prose">${esc(dossier.summary)}</p>` : ''}
+            ${dossier.voiceProfile && dossier.voiceProfile.available !== false ? `
+              <div class="intel-meta-line" style="margin-bottom:10px">
+                <span>Register: ${esc(dossier.voiceProfile.register || 'Court')}</span>
+                <span aria-hidden="true">·</span>
+                <span>Cadence: ${esc(dossier.voiceProfile.cadence || '')}</span>
+              </div>
+            ` : ''}
+
+            <div class="intel-subhead">Established Trait Vector</div>
+            ${Array.isArray(dossier.traits) ? `
+              <div class="dossier-trait-grid tabular">
+                ${dossier.traits.map(t => `
+                  <div class="dossier-trait-item">
+                    <span>${esc(t.key.charAt(0).toUpperCase() + t.key.slice(1))}</span>
+                    <strong>${t.value != null ? t.value : 'Canon'}</strong>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<div class="intel-empty">${esc(dossier.traits.reason)}</div>`}
+
+            <div class="intel-subhead">Active Ambitions &amp; Objectives</div>
+            ${Array.isArray(dossier.ambitions) ? dossier.ambitions.map(g => `
+              <div class="intel-row-item">
+                <div class="intel-row-title">
+                  <strong>${esc(g.label)}</strong>
+                  <span class="intel-meta-inline tabular">Weight ${g.weight}</span>
+                </div>
+              </div>
+            `).join('') : `<div class="intel-empty">${esc(dossier.ambitions.reason)}</div>`}
+          </div>
+
+          <div class="dossier-section">
+            <h3>Recent Consequential Decisions</h3>
+            ${Array.isArray(dossier.recentDecisions) ? dossier.recentDecisions.map(dec => `
+              <div class="intel-row-item">
+                <div class="intel-row-title">
+                  <strong>${dec.eventId ? `<button type="button" class="intel-link" data-action="open-chronicle-event" data-id="${esc(dec.eventId)}">${esc(dec.label)}</button>` : esc(dec.label)}</strong>
+                  <span class="intel-meta-inline tabular">Day ${dec.day} · ${esc(dec.source)}</span>
+                </div>
+                ${dec.detail ? `<div class="intel-row-sub">${esc(dec.detail)}</div>` : ''}
+              </div>
+            `).join('') : `<div class="intel-empty">${esc(dossier.recentDecisions.reason)}</div>`}
+          </div>
+
+          <div class="dossier-section">
+            <h3>Interactive Directed Relationships (${dossier.relationships.length})</h3>
+            <p class="intel-note">Asymmetric stance breakdown (A → B vs. B → A). Select any figure to open their dossier.</p>
+            ${dossier.relationships.length ? dossier.relationships.map(rel => `
+              <div class="dossier-rel-card">
+                <div class="intel-row-title" style="margin-bottom:5px">
+                  <strong><button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(rel.otherId)}">${esc(rel.otherName)}</button></strong>
+                  <span class="intel-meta-inline">${esc(rel.otherPolityName)}</span>
+                </div>
+                ${renderDirectionMiniRow(`${shortGivenName(dossier.name)} → ${shortGivenName(rel.otherName)}`, rel.outgoing)}
+                ${renderDirectionMiniRow(`${shortGivenName(rel.otherName)} → ${shortGivenName(dossier.name)}`, rel.incoming)}
+                ${rel.outgoing?.modifiers?.length ? `
+                  <div class="dossier-mod-list">
+                    ${rel.outgoing.modifiers.slice(0, 2).map(m => `<span class="tabular">${esc(m.label)} (${m.delta >= 0 ? '+' : ''}${m.delta})</span>`).join(' · ')}
+                  </div>
+                ` : ''}
+              </div>
+            `).join('') : '<div class="intel-empty">No Verified Reports — no directed relationship edges logged yet.</div>'}
+          </div>
+        </section>
+
+        <section class="dossier-col">
+          <div class="dossier-section">
+            <h3>Epistemic Intelligence Separation</h3>
+            <p class="intel-note">Strictly distinguishes verified knowledge from subjective convictions and unconfirmed rumors held by ${esc(dossier.name)}.</p>
+
+            <div class="epistemic-group">
+              <div class="epistemic-heading confirmed">Established Facts</div>
+              ${Array.isArray(dossier.epistemic.establishedFacts) ? dossier.epistemic.establishedFacts.map(f => `
+                <div class="intel-row-item">
+                  <div class="intel-row-sub" style="color:var(--ink)">${esc(f.summary)}</div>
+                  <div class="intel-meta-line tabular">Day ${f.day} · ${esc(f.source)} · Confidence ${f.confidence}%</div>
+                </div>
+              `).join('') : `<div class="intel-empty">${esc(dossier.epistemic.establishedFacts.reason)}</div>`}
+            </div>
+
+            <div class="epistemic-group">
+              <div class="epistemic-heading belief">Character Beliefs</div>
+              ${Array.isArray(dossier.epistemic.characterBeliefs) ? dossier.epistemic.characterBeliefs.map(b => `
+                <div class="intel-row-item">
+                  <div class="intel-row-sub" style="color:var(--ink)">${esc(b.summary)}</div>
+                  <div class="intel-meta-line">${esc(b.basis)}</div>
+                </div>
+              `).join('') : `<div class="intel-empty">${esc(dossier.epistemic.characterBeliefs.reason)}</div>`}
+            </div>
+
+            <div class="epistemic-group">
+              <div class="epistemic-heading rumor">Rumors / Unverified Intelligence</div>
+              ${Array.isArray(dossier.epistemic.rumors) ? dossier.epistemic.rumors.map(r => `
+                <div class="intel-row-item">
+                  <div class="intel-row-sub" style="color:var(--ink)">${esc(r.summary)}</div>
+                  <div class="intel-meta-line tabular">Day ${r.day} · ${esc(r.source)} · Unverified (${r.confidence}%)</div>
+                </div>
+              `).join('') : `<div class="intel-empty">${esc(dossier.epistemic.rumors.reason)}</div>`}
+            </div>
+          </div>
+
+          <div class="dossier-section">
+            <h3>Memory Ledger</h3>
+            <div class="intel-subhead">Long-Term Salient Memories</div>
+            ${Array.isArray(dossier.memories.semantic) ? dossier.memories.semantic.map(m => `
+              <div class="intel-row-item">
+                <div class="intel-row-sub" style="color:var(--gold-bright)">◆ ${esc(m.summary)}</div>
+                ${m.day ? `<div class="intel-meta-line tabular">Day ${m.day} · Salience ${m.salience ?? '—'}</div>` : ''}
+              </div>
+            `).join('') : `<div class="intel-empty">${esc(dossier.memories.semantic.reason)}</div>`}
+
+            <div class="intel-subhead">Recent Episodic Interactions</div>
+            ${Array.isArray(dossier.memories.episodic) ? dossier.memories.episodic.map(m => `
+              <div class="intel-row-item">
+                <div class="intel-row-sub">• ${esc(m)}</div>
+              </div>
+            `).join('') : `<div class="intel-empty">${esc(dossier.memories.episodic.reason)}</div>`}
+          </div>
+
+          ${dossier.matchedCards.length ? `
+            <div class="dossier-section">
+              <h3>Matched Story Card Dossiers (${dossier.matchedCards.length})</h3>
+              ${dossier.matchedCards.map(c => `
+                <div class="intel-row-item">
+                  <div class="intel-row-title"><strong>${esc(c.title)}</strong></div>
+                  <div class="intel-row-sub">${esc((c.entry || c.summary || '').slice(0, 140))}…</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </section>
+      </div>
+    </div>
+  `;
+}

@@ -124,6 +124,13 @@ export class WorldMapRenderer {
 
     this.lens = 'political';
     this.showSurveyOverlay = true;
+    this.overlayToggles = {
+      settlements: true,
+      frontiers: true,
+      trade: true,
+      couriers: true,
+      flashpoints: true
+    };
     this.hoveredLocId = -1;
     this.hoveredSettlementId = null;
     this.selectedSettlementId = 'blackthorne_keep';
@@ -679,7 +686,14 @@ export class WorldMapRenderer {
       }
     }
 
+    const showTradeOverlay = this.overlayToggles?.trade !== false;
+    const showFrontierOverlay = this.overlayToggles?.frontiers !== false;
+    const showSettlementOverlay = this.overlayToggles?.settlements !== false;
+    const showCourierOverlay = this.overlayToggles?.couriers !== false;
+    const showFlashpointOverlay = this.overlayToggles?.flashpoints !== false;
+
     for (const edge of ROUTE_EDGES) {
+      if (!showTradeOverlay && this.lens !== 'trade') continue;
       const isDisruptedCorridor = disruptedEdgeKeys.has(`${edge.from}::${edge.to}`);
       if (tier === 1 && this.lens !== 'trade' && !isDisruptedCorridor && edge.tier !== 'imperial' && edge.tier !== 'sea') {
         continue;
@@ -765,41 +779,42 @@ export class WorldMapRenderer {
     const isNarrow = viewW < 700;
     const uiScale = isNarrow ? 0.58 : 1.0;
 
-    for (const s of CANON_SETTLEMENTS) {
-      if (s.x < minWX - 260 || s.x > maxWX + 260 || s.y < minWY - 260 || s.y > maxWY + 260) continue;
-      const isSelected = s.id === this.selectedSettlementId;
-      const isHovered = s.id === this.hoveredSettlementId;
-      const isIconicL1 = s.tier === 'capital' || s.id === 'blackthorne_keep' || s.id === 'frostgate' || s.id === 'blackfen' || s.id === 'goldmere' || s.id === 'hollow_crown_citadel' || s.id === 'ironvale';
+    if (showSettlementOverlay) {
+      for (const s of CANON_SETTLEMENTS) {
+        if (s.x < minWX - 260 || s.x > maxWX + 260 || s.y < minWY - 260 || s.y > maxWY + 260) continue;
+        const isSelected = s.id === this.selectedSettlementId;
+        const isHovered = s.id === this.hoveredSettlementId;
+        const isIconicL1 = s.tier === 'capital' || s.id === 'blackthorne_keep' || s.id === 'frostgate' || s.id === 'blackfen' || s.id === 'goldmere' || s.id === 'hollow_crown_citadel' || s.id === 'ironvale';
 
-      if (tier === 1 && !isIconicL1 && !isSelected) continue;
-      if (tier === 2 && !isIconicL1 && s.tier !== 'city' && !s.isDomainInterior && !s.isCrossing && !isSelected) continue;
+        if (tier === 1 && !isIconicL1 && !isSelected) continue;
+        if (tier === 2 && !isIconicL1 && s.tier !== 'city' && !s.isDomainInterior && !s.isCrossing && !isSelected) continue;
 
-      const pol = POLITIES.find(p => p.id === s.polityId) || POLITIES[0];
-      const spriteKind = resolveSettlementSpriteKind(s);
-      const archSprite = this.terrainBaker.getArchSprite(spriteKind);
-      const isHeroLandmark = spriteKind === 'blackthorne-keep' || s.tier === 'capital' || s.id === 'hollow_crown_citadel';
-      const basePx = isHeroLandmark
-        ? (tier === 1 ? 38 : tier === 2 ? 48 : 58)
-        : (s.tier === 'city' || s.isCrossing || s.id === 'frostgate')
-          ? (tier === 1 ? 26 : 40)
-          : (tier >= 2 ? 28 : 20);
-      const iconW = (basePx * uiScale) / this.scale;
-      const iconH = iconW;
+        const pol = POLITIES.find(p => p.id === s.polityId) || POLITIES[0];
+        const spriteKind = resolveSettlementSpriteKind(s);
+        const archSprite = this.terrainBaker.getArchSprite(spriteKind);
+        const isHeroLandmark = spriteKind === 'blackthorne-keep' || s.tier === 'capital' || s.id === 'hollow_crown_citadel';
+        const basePx = isHeroLandmark
+          ? (tier === 1 ? 38 : tier === 2 ? 48 : 58)
+          : (s.tier === 'city' || s.isCrossing || s.id === 'frostgate')
+            ? (tier === 1 ? 26 : 40)
+            : (tier >= 2 ? 28 : 20);
+        const iconW = (basePx * uiScale) / this.scale;
+        const iconH = iconW;
 
-      if (tier >= 3 && (s.tier === 'capital' || s.tier === 'city' || s.isDomainInterior || s.isCrossing)) {
-        this.drawSettlementDistrictPlate(ctx, s, pol);
-      }
+        if (tier >= 3 && (s.tier === 'capital' || s.tier === 'city' || s.isDomainInterior || s.isCrossing)) {
+          this.drawSettlementDistrictPlate(ctx, s, pol);
+        }
 
-      const livingSt = this.sim.state.livingRealm?.settlementStates?.[s.id] || null;
-      if (livingSt && (livingSt.underSiege || livingSt.unrest >= 45 || livingSt.scarcityLevel >= 40)) {
-        ctx.strokeStyle = livingSt.underSiege ? 'rgba(226, 96, 100, 0.88)' : 'rgba(232, 164, 78, 0.75)';
-        ctx.lineWidth = 2.2 / this.scale;
-        ctx.setLineDash([6 / this.scale, 4 / this.scale]);
-        ctx.beginPath();
-        ctx.ellipse(s.x, s.y + iconH * 0.08, iconW * 0.64, iconW * 0.35, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
+        const livingSt = this.sim.state.livingRealm?.settlementStates?.[s.id] || null;
+        if (showFlashpointOverlay && livingSt && (livingSt.underSiege || livingSt.unrest >= 42 || livingSt.scarcityLevel >= 40)) {
+          ctx.strokeStyle = livingSt.underSiege ? 'rgba(226, 96, 100, 0.90)' : 'rgba(232, 164, 78, 0.78)';
+          ctx.lineWidth = 2.4 / this.scale;
+          ctx.setLineDash([6 / this.scale, 4 / this.scale]);
+          ctx.beginPath();
+          ctx.ellipse(s.x, s.y + iconH * 0.08, iconW * 0.68, iconW * 0.37, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
 
       if (isSelected || isHovered) {
         ctx.strokeStyle = '#f7e1a0';
@@ -879,6 +894,43 @@ export class WorldMapRenderer {
         ctx.textBaseline = 'middle';
         ctx.fillStyle = isParchment ? '#241a10' : (s.isDomainInterior ? '#f4dfaa' : '#efe7d6');
         ctx.fillText(s.name, rx + padX + pipR * 2.6, ly);
+        ctx.restore();
+      }
+      }
+    }
+
+    // 9B. Sprint 5 Overlay: Explicitly Marked Disputed / Unresolved Frontiers & Active Courier Route Lines
+    if (showFrontierOverlay) {
+      const valNode = this.sim.graph.getNode('valedorn_city');
+      const bfNode = this.sim.graph.getNode('blackfen');
+      if (valNode && bfNode) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(212, 179, 110, 0.42)';
+        ctx.lineWidth = 2.0 / this.scale;
+        ctx.setLineDash([12 / this.scale, 9 / this.scale]);
+        ctx.beginPath();
+        ctx.ellipse((valNode.x + bfNode.x) * 0.5, (valNode.y + bfNode.y) * 0.5, 420, 260, 0.12, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+    }
+
+    if (showCourierOverlay) {
+      const isWinterDelay = this.sim.state.weather?.season === 'Winter' || (this.sim.state.livingRealm?.seasonModifiers?.roadAttritionMult || 1) > 1.15;
+      for (const party of (this.sim.state.parties || [])) {
+        if (party.archetype !== 'courier' || party.payloadDelivered) continue;
+        const target = this.sim.graph.getNode(party.targetNodeId);
+        if (!target) continue;
+        ctx.save();
+        ctx.strokeStyle = isWinterDelay ? 'rgba(232, 164, 78, 0.72)' : 'rgba(244, 217, 146, 0.65)';
+        ctx.lineWidth = 2.0 / this.scale;
+        ctx.setLineDash([8 / this.scale, 8 / this.scale]);
+        ctx.beginPath();
+        ctx.moveTo(party.x, party.y);
+        ctx.lineTo(target.x, target.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
         ctx.restore();
       }
     }

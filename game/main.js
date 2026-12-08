@@ -34,7 +34,11 @@ import {
   renderDilemmaModalHTML,
   renderBattleAftermathModalHTML,
   renderOverlandSiegeModalHTML,
-  renderChronicleBookModalHTML
+  renderChronicleBookModalHTML,
+  renderCharacterDossierModalHTML,
+  renderAtlasOverlayControlsHTML,
+  renderLocationDossierPanelHTML,
+  EntityNavigator
 } from './ui-hud.js';
 import {
   AI_ENGINE_PRESETS,
@@ -100,8 +104,30 @@ class BlackWarrantApp {
       cardCategory: 'all',
       skillQuery: '',
       skillDiscipline: 'all',
-      onlyCapstones: false
+      onlyCapstones: false,
+      courtTab: 'briefing',
+      chronicleQuery: '',
+      chroniclePolity: 'all',
+      chronicleCharacter: 'all',
+      chronicleLocation: 'all',
+      chronicleCategory: 'all',
+      chronicleVerification: 'all',
+      highlightEventId: null
     };
+    this.activeDossierCharId = null;
+    this.selectedLocationDossierId = 'blackthorne_keep';
+    this.entityNav = new EntityNavigator({
+      onOpenCharacterDossier: (charId, navMeta) => this.openCharacterDossierModal(charId, navMeta),
+      onOpenParley: (charId) => this.openParleyStage(charId),
+      onFocusLocation: (locId, opts) => this.focusLocationOnAtlas(locId, opts),
+      onFocusPolity: (polityId) => this.focusPolityOnAtlas(polityId),
+      onOpenChronicle: (filters, opts) => this.openWorldChronicleFiltered(filters, opts),
+      onOpenCourtDashboard: (section) => {
+        this.uiFilters.courtTab = section || 'briefing';
+        this.closeModal();
+        this.openDrawer('court');
+      }
+    });
     this.bookReaderState = {
       tab: 'novel',
       chapterNum: 1,
@@ -552,6 +578,8 @@ class BlackWarrantApp {
         if (set) {
           audio.playClick();
           this.mapRenderer.selectedSettlementId = set.id;
+          this.selectedLocationDossierId = set.id;
+          this.refreshOutlinerOnly();
           this.openSettlementHub(set);
         }
       }
@@ -751,7 +779,54 @@ class BlackWarrantApp {
         this.renderDrawer();
       } else if (action === 'open-parley') {
         audio.playClick();
-        this.openParleyStage(actEl.dataset.id);
+        this.entityNav.openParley(actEl.dataset.id);
+      } else if (action === 'open-dossier') {
+        audio.playClick();
+        this.entityNav.openCharacterDossier(actEl.dataset.id);
+      } else if (action === 'nav-back') {
+        audio.playClick();
+        this.entityNav.goBack();
+      } else if (action === 'focus-location') {
+        audio.playClick();
+        this.entityNav.focusLocation(actEl.dataset.id, { openLocationDossier: true });
+      } else if (action === 'open-settlement-hub') {
+        audio.playClick();
+        const loc = CANON_SETTLEMENTS.find(s => s.id === actEl.dataset.id);
+        if (loc) this.openSettlementHub(loc);
+      } else if (action === 'focus-polity') {
+        audio.playClick();
+        this.entityNav.focusPolity(actEl.dataset.id);
+      } else if (action === 'open-chronicle-event') {
+        audio.playClick();
+        this.entityNav.openChronicle({}, { highlightEventId: actEl.dataset.id });
+      } else if (action === 'open-chronicle-character') {
+        audio.playClick();
+        this.entityNav.openChronicle({ characterId: actEl.dataset.id });
+      } else if (action === 'open-chronicle-all') {
+        audio.playClick();
+        this.entityNav.openChronicle({});
+      } else if (action === 'set-court-tab') {
+        audio.playClick();
+        this.uiFilters.courtTab = actEl.dataset.tab || 'briefing';
+        this.renderDrawer();
+      } else if (action === 'toggle-atlas-overlay') {
+        audio.playClick();
+        const ov = actEl.dataset.overlay;
+        if (ov && this.mapRenderer.overlayToggles) {
+          this.mapRenderer.overlayToggles[ov] = !this.mapRenderer.overlayToggles[ov];
+          this.markMapDirty();
+          this.refreshOutlinerOnly();
+        }
+      } else if (action === 'reset-chronicle-filters') {
+        audio.playClick();
+        this.uiFilters.chronicleQuery = '';
+        this.uiFilters.chroniclePolity = 'all';
+        this.uiFilters.chronicleCharacter = 'all';
+        this.uiFilters.chronicleLocation = 'all';
+        this.uiFilters.chronicleCategory = 'all';
+        this.uiFilters.chronicleVerification = 'all';
+        this.uiFilters.highlightEventId = null;
+        this.renderDrawer();
       } else if (action === 'open-war-council') {
         audio.playClick();
         this.openWarCouncilModal();
@@ -1090,6 +1165,16 @@ class BlackWarrantApp {
           restored.focus();
           restored.setSelectionRange(pos, pos);
         }
+      } else if (e.target && e.target.id === 'chronicleSearchInput') {
+        const pos = e.target.selectionStart;
+        this.uiFilters.chronicleQuery = e.target.value;
+        this.uiFilters.highlightEventId = null;
+        this.renderDrawer();
+        const restored = document.getElementById('chronicleSearchInput');
+        if (restored) {
+          restored.focus();
+          restored.setSelectionRange(pos, pos);
+        }
       }
     });
 
@@ -1178,6 +1263,36 @@ class BlackWarrantApp {
         this.parleyBridgeState.modeBadge = getGeminiBridgeStatus().modeBadge;
         this.renderActiveParley();
         this.showFeedback(`Switched AI model -> ${model || p.label}`);
+        return;
+      }
+      if (e.target && e.target.id === 'chronicleCategorySelect') {
+        this.uiFilters.chronicleCategory = e.target.value;
+        this.uiFilters.highlightEventId = null;
+        this.renderDrawer();
+        return;
+      }
+      if (e.target && e.target.id === 'chronicleVerificationSelect') {
+        this.uiFilters.chronicleVerification = e.target.value;
+        this.uiFilters.highlightEventId = null;
+        this.renderDrawer();
+        return;
+      }
+      if (e.target && e.target.id === 'chroniclePolitySelect') {
+        this.uiFilters.chroniclePolity = e.target.value;
+        this.uiFilters.highlightEventId = null;
+        this.renderDrawer();
+        return;
+      }
+      if (e.target && e.target.id === 'chronicleCharacterSelect') {
+        this.uiFilters.chronicleCharacter = e.target.value;
+        this.uiFilters.highlightEventId = null;
+        this.renderDrawer();
+        return;
+      }
+      if (e.target && e.target.id === 'chronicleLocationSelect') {
+        this.uiFilters.chronicleLocation = e.target.value;
+        this.uiFilters.highlightEventId = null;
+        this.renderDrawer();
         return;
       }
       if (e.target && e.target.id === 'importSaveInput' && e.target.files?.[0]) {
@@ -1608,6 +1723,64 @@ class BlackWarrantApp {
     backdrop.classList.add('open');
   }
 
+  openCharacterDossierModal(charId, navMeta = {}) {
+    if (!charId) return;
+    this.activeSettlement = null;
+    this.activeParley = null;
+    this.activeDossierCharId = charId;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderCharacterDossierModalHTML(this.sim, charId, {
+      canGoBack: Boolean(navMeta.canGoBack ?? this.entityNav.canGoBack())
+    });
+    backdrop.classList.add('open');
+  }
+
+  focusLocationOnAtlas(locationId, opts = {}) {
+    const loc = CANON_SETTLEMENTS.find(s => s.id === locationId);
+    if (!loc) return;
+    this.closeModal();
+    this.mapRenderer.selectedSettlementId = loc.id;
+    this.selectedLocationDossierId = loc.id;
+    this.mapRenderer.centerOn(loc.x, loc.y, Math.max(this.mapRenderer.scale, 1.15), true);
+    this.markMapDirty();
+    const outliner = document.getElementById('rightOutliner');
+    if (outliner && outliner.classList.contains('collapsed')) {
+      outliner.classList.remove('collapsed');
+    }
+    this.refreshOutlinerOnly();
+    this.showFeedback(`Focused Atlas on ${loc.name}.`);
+    if (opts.openHub) this.openSettlementHub(loc);
+  }
+
+  focusPolityOnAtlas(polityId) {
+    const cap = CANON_SETTLEMENTS.find(s => s.polityId === polityId && (s.tier === 'capital' || s.id === 'blackthorne_keep'))
+      || CANON_SETTLEMENTS.find(s => s.polityId === polityId);
+    if (cap) {
+      this.focusLocationOnAtlas(cap.id, { openLocationDossier: true });
+    } else {
+      this.closeModal();
+      this.openDrawer('diplomacy');
+    }
+  }
+
+  openWorldChronicleFiltered(filters = {}, opts = {}) {
+    this.closeModal();
+    this.uiFilters.chronicleQuery = filters.query || '';
+    this.uiFilters.chroniclePolity = filters.polityId || 'all';
+    this.uiFilters.chronicleCharacter = filters.characterId || 'all';
+    this.uiFilters.chronicleLocation = filters.locationId || 'all';
+    this.uiFilters.chronicleCategory = filters.category || 'all';
+    this.uiFilters.chronicleVerification = filters.verificationStatus || 'all';
+    this.uiFilters.highlightEventId = opts.highlightEventId || null;
+    this.openDrawer('chronicle');
+    if (opts.highlightEventId) {
+      const target = document.querySelector(`[data-event-id="${opts.highlightEventId}"]`);
+      if (target && typeof target.scrollIntoView === 'function') {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+
   renderActiveParley() {
     if (!this.activeParley) return;
     const backdrop = document.getElementById('modalBackdrop');
@@ -1616,7 +1789,7 @@ class BlackWarrantApp {
       this.activeStance,
       this.parleyTranscript,
       this.parleyThought,
-      this.parleyBridgeState
+      { ...this.parleyBridgeState, sim: this.sim }
     );
     backdrop.classList.add('open');
   }
@@ -1772,6 +1945,7 @@ class BlackWarrantApp {
   closeModal() {
     this.activeSettlement = null;
     this.activeParley = null;
+    this.activeDossierCharId = null;
     audio.playContextualMusic({ locationId: this.sim.state.logistics.playerParty.locationId, isWinter: this.sim.state.weather?.isWinter });
     document.getElementById('modalBackdrop').classList.remove('open');
     this.markMapDirty();
@@ -1829,6 +2003,13 @@ class BlackWarrantApp {
 
   refreshOutlinerOnly() {
     document.getElementById('outlinerTimers').innerHTML = renderOutlinerTimers(this.sim, this.mapRenderer);
+    const ovEl = document.getElementById('atlasOverlayGrid');
+    if (ovEl) ovEl.innerHTML = renderAtlasOverlayControlsHTML(this.sim, this.mapRenderer.overlayToggles);
+    const locHost = document.getElementById('locationDossierHost');
+    if (locHost) {
+      const targetId = this.selectedLocationDossierId || this.mapRenderer.selectedSettlementId || 'blackthorne_keep';
+      locHost.innerHTML = renderLocationDossierPanelHTML(this.sim, targetId);
+    }
   }
 
   refreshHUD() {

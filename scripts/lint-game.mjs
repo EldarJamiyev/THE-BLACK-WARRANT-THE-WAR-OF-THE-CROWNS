@@ -6,11 +6,22 @@ const dirs = ['game', 'scripts', 'tests'];
 let checked = 0;
 let failed = 0;
 
+function collectJsFiles(dir) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...collectJsFiles(full));
+    } else if (entry.name.endsWith('.js') || entry.name.endsWith('.mjs')) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
 for (const dir of dirs) {
-  if (!fs.existsSync(dir)) continue;
-  for (const entry of fs.readdirSync(dir)) {
-    if (!entry.endsWith('.js') && !entry.endsWith('.mjs')) continue;
-    const full = path.join(dir, entry);
+  for (const full of collectJsFiles(dir)) {
     const res = spawnSync(process.execPath, ['--check', full], { encoding: 'utf8' });
     checked++;
     if (res.status !== 0) {

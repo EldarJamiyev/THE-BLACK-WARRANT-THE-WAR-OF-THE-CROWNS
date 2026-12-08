@@ -34,3 +34,12 @@ export {
 } from './ui-modals.js';
 
 export { renderChronicleBookModalHTML } from './ui-book-reader.js';
+export { renderRoyalCourtDashboardHTML } from './ui/court-dashboard.js';
+export { renderCharacterDossierModalHTML } from './ui/character-dossier.js';
+export {
+  DEFAULT_ATLAS_OVERLAYS,
+  renderAtlasOverlayControlsHTML,
+  renderLocationDossierPanelHTML
+} from './ui/atlas-overlays.js';
+export { renderWorldChronicleDrawerHTML } from './ui/world-chronicle.js';
+export { EntityNavigator } from './ui/entity-navigation.js';

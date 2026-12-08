@@ -29,6 +29,8 @@ import {
 import { COURTSHIP_CANDIDATES } from './dynasty-romance.js';
 import { getGeminiBridgeStatus } from './gemini-bridge.js';
 import { esc } from './ui-chrome.js';
+import { renderRoyalCourtDashboardHTML } from './ui/court-dashboard.js';
+import { renderWorldChronicleDrawerHTML } from './ui/world-chronicle.js';
 
 /**
  * Complete registry of all local canonical JPG artworks (Core + Extended portraits/landmarks)
@@ -161,86 +163,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
   const bb = log.blackBanner;
 
   if (drawerId === 'court') {
-    const council = [
-      'aliya_jamiyeva',
-      'cedric_ravenshield',
-      'serella_garamov',
-      'cassian_garamov',
-      'garran_holt',
-      'hadrik_stonehand',
-      'harlan_wycliffe',
-      'ysabet_marlowe',
-      'mistress_elowen',
-      'lucien_veyne',
-      'odran_voss',
-      'kael_draven',
-      'aldwin_crowe',
-      'seraphine_ashford'
-    ]
-      .map(id => CANON_CHARACTERS.find(c => c.id === id))
-      .filter(Boolean);
-    const bridgeStatus = getGeminiBridgeStatus();
-    return `
-      <div class="drawer-hero-banner">
-        <img src="./${ART_ASSETS.factions.householdKeep}" alt="The Sovereign Household of Blackthorne Keep" referrerPolicy="no-referrer">
-        <div class="drawer-hero-caption">
-          <strong>High Council & Household of Blackthorne Keep</strong>
-          <small>Constitutional Precedence: 10 Core Cards + ${storyCardBridge.extendedCount || 548} Extended Survey Cards</small>
-        </div>
-      </div>
-      <div class="drawer-section">
-        <h3>Sovereign Council & Literary Parley (${council.length} Sworn Officers)</h3>
-        <p style="margin:0 0 10px;font-size:13px;color:var(--ink-muted)">Select any adviser for a 3-column free-form parley, convene the War Council roundtable, or stamp a Closed-Frontier Entry Writ.</p>
-        <div class="action-row" style="margin-bottom:10px">
-          <button type="button" class="cmd-btn gold" data-action="open-war-council">Convene War Council</button>
-          <button type="button" class="cmd-btn" data-action="open-writ-drafter">Stamp Frontier Writ</button>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          ${council.map(c => `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;background:#10141d;border:1px solid var(--border-hairline);border-radius:5px">
-              <div style="display:flex;align-items:center;gap:10px;min-width:0">
-                <div style="width:42px;height:42px;border-radius:4px;overflow:hidden;flex-shrink:0;border:1px solid var(--gold)">
-                  ${getCharacterPortraitMarkup(c, 'portrait-thumb')}
-                </div>
-                <div style="min-width:0">
-                  <strong style="display:block;font-size:13px;color:var(--gold-bright)">${esc(c.name)}</strong>
-                  <small style="display:block;font-size:11px;color:var(--ink-muted)">${esc(c.title)}</small>
-                </div>
-              </div>
-              <button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${c.id}">Parley</button>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-      <div class="drawer-section">
-        <h3>Cognitive Dialogue Engine</h3>
-        <div class="kv-row"><span>Engine Mode</span><strong style="color:var(--emerald)">${esc(bridgeStatus.label)}</strong></div>
-        <div class="kv-row"><span>Story Card Grounding</span><strong>10 Core + ${storyCardBridge.extendedCount || 548} Extended Cards</strong></div>
-      </div>
-      <div class="drawer-section">
-        <h3>Odran Voss · Courier Intercepts</h3>
-        ${sim.state.parties.filter(p => p.archetype === 'courier').map(c => `
-          <div class="kv-row">
-            <span>${esc(c.name)}</span>
-            <button type="button" class="cmd-btn" style="padding:3px 7px;font-size:11px" data-action="intercept-courier" data-id="${c.id}">Shadow / Intercept</button>
-          </div>
-        `).join('')}
-        ${(sim.state.politics.interceptedDispatches || []).slice(0, 3).map(d => `
-          <div class="timer-item" style="margin-top:4px"><strong>${esc(d.partyName)}</strong><small>${esc(d.summary)}</small></div>
-        `).join('')}
-      </div>
-      <div class="drawer-section">
-        <h3>Anti-Tedium Delegation</h3>
-        <div class="action-row">
-          <button type="button" class="cmd-btn ${eco.delegations.aliyaAutoGrain ? 'gold' : ''}" data-action="toggle-delegation" data-key="aliyaAutoGrain">
-            Aliya Auto-Grain Imports: ${eco.delegations.aliyaAutoGrain ? 'ON' : 'OFF'}
-          </button>
-          <button type="button" class="cmd-btn ${eco.delegations.cedricAutoPatrol ? 'gold' : ''}" data-action="toggle-delegation" data-key="cedricAutoPatrol">
-            Cedric Auto-Frontier Patrols: ${eco.delegations.cedricAutoPatrol ? 'ON' : 'OFF'}
-          </button>
-        </div>
-      </div>
-    `;
+    return renderRoyalCourtDashboardHTML(sim, uiFilters);
   }
 
   if (drawerId === 'realm') {
@@ -973,72 +896,6 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     `;
   }
 
-  // Default: Chronicle, Campaign Destiny & Offline Free-Text Decree Composer
-  const destiny = typeof sim.evaluateCampaignEndings === 'function'
-    ? sim.evaluateCampaignEndings()
-    : { currentEnding: s.meta.ending || null, progress: [] };
-
-  return `
-    ${destiny.currentEnding ? `
-      <div class="drawer-section" style="border-color:var(--gold-bright);background:rgba(212,179,110,0.12)">
-        <h3 style="color:var(--gold-bright)">${esc(destiny.currentEnding.tier)} — ${esc(destiny.currentEnding.title)}</h3>
-        <p style="margin:0 0 8px;font-size:12.5px;line-height:1.45">${esc(destiny.currentEnding.epilogue)}</p>
-        <button type="button" class="cmd-btn gold" data-action="export-illuminated-chronicle">Export Illuminated Chronicle (.html)</button>
-      </div>
-    ` : ''}
-    <div class="drawer-section" style="border-color:var(--gold);background:rgba(212,179,110,0.08)">
-      <h3 style="color:var(--gold-bright)">The Valedorn Chronicle · Book I</h3>
-      <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Read the full 18-chapter historical epic preceding King Aldric III’s death at Dawn Watch (06:00), plus Milestones and Survey appendices.</p>
-      <div class="action-row" style="margin-top:0">
-        <button type="button" class="cmd-btn gold" data-action="open-chronicle-book" data-book-tab="novel">Open Book I Reader</button>
-        <button type="button" class="cmd-btn" data-action="open-chronicle-book" data-book-tab="milestones">10 Milestones</button>
-      </div>
-    </div>
-    <div class="drawer-section">
-      <h3>Free-Text Sovereign Decree Composer (Offline)</h3>
-      <p style="margin:0 0 6px;font-size:12px;color:var(--ink-muted)">Issue custom orders directly onto the live map (e.g., "Muster 800 Banner", "Import grain from Goldmere", "March to Frostgate", "Seal the border").</p>
-      <form id="decreeForm" style="display:flex;gap:6px">
-        <input id="decreeInput" type="text" placeholder="Draft sovereign decree…" aria-label="Sovereign decree" style="flex:1;padding:7px 9px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:13px">
-        <button type="submit" class="cmd-btn gold">Seal</button>
-      </form>
-    </div>
-    <div class="drawer-section">
-      <h3>Five Paths to Destiny (Campaign Endings)</h3>
-      ${(destiny.progress || []).map(p => `
-        <div class="kv-row">
-          <span style="color:${p.met ? 'var(--emerald)' : 'var(--ink-muted)'}">${p.met ? '✓ ' : ''}${esc(p.label)}</span>
-          <strong>${esc(p.status)}</strong>
-        </div>
-      `).join('')}
-      <div class="action-row" style="margin-top:8px">
-        <button type="button" class="cmd-btn gold" data-action="export-illuminated-chronicle">Export Illuminated Chronicle (.html)</button>
-      </div>
-    </div>
-    <div class="drawer-section">
-      <h3>Active Campaign Objectives</h3>
-      ${s.quests.map(q => `
-        <div class="timer-item" style="margin-bottom:6px">
-          <strong style="color:${q.status === 'completed' ? 'var(--emerald)' : 'var(--gold-bright)'}">
-            ${q.status === 'completed' ? '✓ ' : ''}${esc(q.title)}
-          </strong>
-          <small>${esc(q.summary)}</small>
-        </div>
-      `).join('')}
-    </div>
-    <div class="drawer-section">
-      <h3>Causal Campaign Chronicle Ledger</h3>
-      <div style="display:flex;flex-direction:column;gap:5px">
-        ${s.chronicleLog.slice(0, 18).map(entry => `
-          <div style="font-size:12px;padding:6px 8px;background:#10141c;border:1px solid ${entry.causeEventId ? 'rgba(212,179,110,0.30)' : 'rgba(255,255,255,0.06)'};border-radius:4px">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-              <span class="tabular" style="color:var(--gold)">Day ${entry.day} · ${esc(entry.category)}</span>
-              <button type="button" class="rp-mini-btn" data-action="read-text" data-label="Day ${entry.day} Chronicle" data-read-text="${esc(`Day ${entry.day}, ${entry.category}. ${entry.text}`)}">🔊 Read</button>
-            </div>
-            <div style="color:var(--ink);margin-top:2px">${esc(entry.text)}</div>
-            ${Array.isArray(entry.rootCauses) && entry.rootCauses.length ? `<div style="font-size:10.5px;color:#d6a96b;margin-top:3px">↳ Causal Chain: ${esc(entry.rootCauses.join(' → '))}</div>` : ''}
-          </div>
-        `).join('')}
-      </div>
-    </div>
-  `;
+  // Default: Searchable & Filterable World Chronicle Ledger (Sprint 5)
+  return renderWorldChronicleDrawerHTML(sim, uiFilters);
 }

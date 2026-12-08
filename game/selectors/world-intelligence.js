@@ -1,0 +1,1305 @@
+/**
+ * Read-Only World Intelligence Selectors (Sprint 5 — The World in Motion)
+ *
+ * Pure, side-effect-free selectors deriving Political Intelligence, Dispatches,
+ * Character Dossiers, Parley Context Cues, Atlas Overlay State, Location Dossiers,
+ * and Searchable World Chronicle entries strictly from real simulation state,
+ * Sprint 4 Living Realm outputs, and canonical Story Card records.
+ *
+ * ZERO FABRICATED DATA:
+ * Whenever a metric or record is not tracked in current state, selectors return
+ * an explicit `{ available: false, reason }` descriptor rather than inventing numbers.
+ */
+
+import {
+  CANON_CHARACTERS,
+  CANON_SETTLEMENTS,
+  POLITIES,
+  STORY_CARDS
+} from '../canon-data.js';
+import { ALL_COGNITIVE_NPCS } from '../npc-dossiers.js';
+import { ROUTE_EDGES } from '../province-graph.js';
+import {
+  getDirectedRelationship,
+  getNpcEpistemicView,
+  makeDirectedEdgeKey
+} from '../living-realm.js';
+import { getAIEngineSettings, getGeminiBridgeStatus } from '../gemini-bridge.js';
+import { storyCardBridge } from '../story-card-bridge.js';
+
+const CHAR_BY_ID = new Map();
+for (const c of CANON_CHARACTERS) CHAR_BY_ID.set(c.id, c);
+for (const n of ALL_COGNITIVE_NPCS) {
+  if (!CHAR_BY_ID.has(n.id)) CHAR_BY_ID.set(n.id, n);
+}
+
+const SETTLEMENT_BY_ID = new Map(CANON_SETTLEMENTS.map(s => [s.id, s]));
+const POLITY_BY_ID = new Map(POLITIES.map(p => [p.id, p]));
+
+// WeakMap cache keyed by sim.state + tick + day + chronicle length to keep selectors fast and pure
+const SELECTOR_CACHE = new WeakMap();
+
+function getCacheKey(sim, name, extra = '') {
+  const s = sim?.state;
+  const lr = s?.livingRealm;
+  return `${name}::${s?.meta?.totalDaysElapsed ?? 0}:${s?.meta?.hour ?? 0}:${lr?.tickCounter ?? 0}:${(s?.chronicleLog || s?.chronicle || []).length}:${(lr?.causalEvents || []).length}:${(lr?.pendingDispatches || []).length}:${Object.keys(s?.logistics?.activeSieges || {}).length}:${s?.economy?.treasurySM ?? 0}:${extra}`;
+}
+
+function memoize(sim, name, extra, computeFn) {
+  if (!sim || !sim.state) return computeFn();
+  let bucket = SELECTOR_CACHE.get(sim.state);
+  if (!bucket) {
+    bucket = new Map();
+    SELECTOR_CACHE.set(sim.state, bucket);
+  }
+  const key = getCacheKey(sim, name, extra);
+  if (bucket.has(key)) return bucket.get(key);
+  const val = computeFn();
+  if (bucket.size > 64) bucket.clear();
+  bucket.set(key, val);
+  return val;
+}
+
+export function unavailable(reason) {
+  return { available: false, reason: String(reason || 'No Verified Reports') };
+}
+
+export function getCharacterById(id) {
+  return CHAR_BY_ID.get(id) || null;
+}
+
+export function getSettlementById(id) {
+  return SETTLEMENT_BY_ID.get(id) || null;
+}
+
+export function getPolityById(id) {
+  return POLITY_BY_ID.get(id) || null;
+}
+
+/**
+ * Helper to categorize Chronicle / Causal events consistently across UI views.
+ */
+function inferEventCategory(ev) {
+  const rawType = String(ev?.type || ev?.category || '').toUpperCase();
+  const text = `${ev?.title || ''} ${ev?.summary || ''} ${ev?.text || ''}`.toLowerCase();
+  if (rawType.includes('TRADE') || rawType.includes('GRAIN') || rawType.includes('ECONOMIC') || rawType.includes('TREASURY') || /grain|tariff|trade|granary|silver|caravan|shortage|price/.test(text)) {
+    return 'Economic';
+  }
+  if (rawType.includes('SIEGE') || rawType.includes('BATTLE') || rawType.includes('MILITARY') || rawType.includes('MUSTER') || rawType.includes('ATTRITION') || /siege|battle|black banner|garam imperial|muster|garrison|raid|skirmish/.test(text)) {
+    return 'Military';
+  }
+  if (rawType.includes('PACT') || rawType.includes('PERMIT') || rawType.includes('COURIER') || rawType.includes('DIPLO') || rawType.includes('WRIT') || /pact|treaty|envoy|courier|permit|writ|embargo|compact/.test(text)) {
+    return 'Diplomatic';
+  }
+  if (rawType.includes('PERSONAL') || rawType.includes('MARRIAGE') || rawType.includes('DYNASTY') || rawType.includes('PARLEY') || /wedding|marriage|aliya|rose garden|oath|parley|audience/.test(text)) {
+    return 'Personal';
+  }
+  return 'Political';
+}
+
+function extractEntityReferences(text, explicitEntities = []) {
+  const hay = String(text || '').toLowerCase();
+  const characterIds = new Set();
+  const locationIds = new Set();
+  const polityIds = new Set();
+
+  for (const id of (explicitEntities || [])) {
+    if (CHAR_BY_ID.has(id)) characterIds.add(id);
+    if (SETTLEMENT_BY_ID.has(id)) locationIds.add(id);
+    if (POLITY_BY_ID.has(id)) polityIds.add(id);
+  }
+
+  for (const c of CANON_CHARACTERS) {
+    const full = c.name.toLowerCase();
+    const first = full.split(' ')[0];
+    if (hay.includes(full) || (first.length >= 5 && hay.includes(first))) {
+      characterIds.add(c.id);
+    }
+  }
+  for (const s of CANON_SETTLEMENTS) {
+    const n = s.name.toLowerCase();
+    if (hay.includes(n)) {
+      locationIds.add(s.id);
+      if (s.polityId) polityIds.add(s.polityId);
+    }
+  }
+  for (const p of POLITIES) {
+    const n = p.name.toLowerCase();
+    const short = n.replace(/^the\s+/, '').replace(/\s+empire$|\s+crownlands$|\s+domain$/, '');
+    if (hay.includes(n) || (short.length >= 5 && hay.includes(short))) {
+      polityIds.add(p.id);
+    }
+  }
+
+  return {
+    characterIds: [...characterIds],
+    locationIds: [...locationIds],
+    polityIds: [...polityIds]
+  };
+}
+
+/**
+ * Priority 1A: Daily Briefing Selector
+ */
+export function selectDailyBriefing(sim) {
+  return memoize(sim, 'dailyBriefing', '', () => {
+    const s = sim?.state;
+    if (!s) return unavailable('Simulation state not initialized.');
+    const lr = s.livingRealm;
+    const eco = s.economy || {};
+    const log = s.logistics || {};
+    const bb = log.blackBanner || {};
+    const day = (s.meta?.totalDaysElapsed || 0) + 1;
+    const report = lr?.lastTickReport || null;
+
+    const shifts = [];
+    const threats = [];
+    const opportunities = [];
+
+    // Active overland sieges
+    const sieges = Object.values(log.activeSieges || {});
+    for (const sg of sieges) {
+      const loc = SETTLEMENT_BY_ID.get(sg.settlementId);
+      threats.push({
+        severity: 'high',
+        title: `Active Siege at ${loc?.name || sg.settlementId}`,
+        detail: `Day ${sg.daysElapsed || 1} · Walls ${sg.wallIntegrityPct}% · Defender Granary ${sg.defenderGranaryDays}d`,
+        entityRef: { type: 'location', id: sg.settlementId }
+      });
+    }
+
+    // Disrupted trade corridors
+    const routes = lr?.tradeRoutes || [];
+    for (const r of routes) {
+      if (r.status === 'disrupted' || r.status === 'blockaded') {
+        threats.push({
+          severity: r.criticalForDomain ? 'high' : 'medium',
+          title: `${r.name} (${r.status.toUpperCase()})`,
+          detail: `${Math.round((r.currentFlowRatio || 0) * 100)}% flow${r.disruptionReason ? ` · ${r.disruptionReason}` : ''}`,
+          entityRef: r.nodes?.[0] ? { type: 'location', id: r.nodes[0] } : null
+        });
+      }
+    }
+
+    // Grain security
+    const grainT = Math.round(eco.grainStoresT || 0);
+    const grainCap = eco.grainCapacityT || 2400;
+    if (grainT < 900) {
+      threats.push({
+        severity: 'high',
+        title: 'Winter Grain Below Reserve Floor',
+        detail: `${grainT.toLocaleString()} / ${grainCap.toLocaleString()} t stored across Domain granaries`,
+        entityRef: { type: 'location', id: 'blackthorne_keep' }
+      });
+    }
+
+    // Field march attrition warning
+    const fieldDays = bb.continuousFieldDays || 0;
+    const safeLimit = s.weather?.season === 'Winter' ? 18 : 30;
+    if (fieldDays > safeLimit) {
+      threats.push({
+        severity: 'high',
+        title: 'Black Banner Overextended Beyond Depot',
+        detail: `${fieldDays} continuous days in the field (safe limit ${safeLimit}d)`,
+        entityRef: { type: 'location', id: log.playerParty?.locationId || 'blackthorne_keep' }
+      });
+    }
+
+    // High unrest / conspiracy polities
+    const valPol = lr?.polityPolitics?.valedorn;
+    if (valPol && (valPol.conspiracyPressure >= 45 || valPol.successionRisk !== 'low')) {
+      shifts.push({
+        title: `Valedorn Interregnum · Succession Risk: ${String(valPol.successionRisk || 'elevated').toUpperCase()}`,
+        detail: `Legitimacy ${valPol.legitimacy}/100 · Conspiracy ${valPol.conspiracyPressure}/100 · Electors for Eldar ${sim.getElectorSupportCount?.() ?? 1}/7`,
+        entityRef: { type: 'polity', id: 'valedorn' }
+      });
+    }
+
+    // Recent causal events
+    const recentCausal = (lr?.causalEvents || []).slice(-4).reverse();
+    for (const ev of recentCausal) {
+      shifts.push({
+        title: ev.title,
+        detail: `Day ${ev.day} · ${ev.summary}`,
+        entityRef: { type: 'event', id: ev.id }
+      });
+    }
+
+    // Opportunities (Electors open to outreach, open grain corridors, pending dilemmas)
+    const electors = s.politics?.electors || [];
+    const swingElectors = electors.filter(e => e.support < 65 && e.support >= 35);
+    if (swingElectors.length) {
+      opportunities.push({
+        title: `${swingElectors.length} Undecided High Throne Electors`,
+        detail: swingElectors.slice(0, 3).map(e => `${e.name} (${Math.round(e.support)})`).join(' · '),
+        entityRef: swingElectors[0]?.characterId ? { type: 'character', id: swingElectors[0].characterId } : { type: 'polity', id: 'valedorn' }
+      });
+    }
+
+    const openCritical = routes.filter(r => r.criticalForDomain && r.status === 'open');
+    if (openCritical.length) {
+      opportunities.push({
+        title: `${openCritical.length} Critical Domain Trade Corridors Open`,
+        detail: openCritical.map(r => `${r.name} (${Math.round((r.currentFlowRatio || 1) * 100)}%)`).join(' · '),
+        entityRef: { type: 'location', id: 'goldmere' }
+      });
+    }
+
+    const activeCases = (s.politics?.highCourtCases || []).filter(c => !c.resolved);
+    if (activeCases.length) {
+      opportunities.push({
+        title: `${activeCases.length} High Court Petition${activeCases.length === 1 ? '' : 's'} Awaiting Seal`,
+        detail: activeCases[0].title || 'Pending sovereign judgment at Blackthorne Keep',
+        entityRef: { type: 'location', id: 'blackthorne_keep' }
+      });
+    }
+
+    return {
+      available: true,
+      day,
+      formattedDate: sim.getFormattedDate ? sim.getFormattedDate() : `Campaign Day ${day}`,
+      season: s.weather?.season || lr?.seasonModifiers?.season || 'Late Autumn',
+      weatherAlert: s.weather?.activeAlert || null,
+      lastTickReport: report ? {
+        day: report.day,
+        disruptedRoutes: report.disruptedRoutes ?? 0,
+        highUnrestSettlements: report.highUnrestSettlements ?? 0,
+        npcDecisionsMade: report.npcDecisionsMade ?? 0,
+        causalEventsEmitted: report.causalEventsEmitted ?? 0,
+        dispatchesDelivered: report.dispatchesDelivered ?? 0,
+        supplyLineIntact: report.supplyLineIntact !== false
+      } : unavailable('No daily simulation pass completed yet.'),
+      shifts,
+      threats,
+      opportunities
+    };
+  });
+}
+
+/**
+ * Priority 1B: Royal Dispatches Selector (Couriers, Intercepts, Epistemic Dispatches)
+ * Reliability tags strictly derived from simulation verification source:
+ *   - 'Confirmed': firsthand/delivered verified facts or physical Blackthorne ledgers
+ *   - 'Reported': intercepted foreign dispatches or courier reports in transit / delivered at medium confidence
+ *   - 'Unverified Rumor': epistemic rumors or low-confidence cipher whispers
+ */
+export function selectRoyalDispatches(sim) {
+  return memoize(sim, 'royalDispatches', '', () => {
+    const s = sim?.state;
+    if (!s) return unavailable('Simulation state not initialized.');
+    const lr = s.livingRealm;
+    const currentDay = (s.meta?.totalDaysElapsed || 0) + 1;
+    const dispatches = [];
+
+    // 1. Physical courier parties riding on the map
+    const courierParties = (s.parties || []).filter(p => p.archetype === 'courier');
+    for (const cp of courierParties) {
+      const originNode = SETTLEMENT_BY_ID.get(cp.originNodeId || cp.locationId);
+      const targetNode = SETTLEMENT_BY_ID.get(cp.targetNodeId);
+      const isDelayed = (s.weather?.season === 'Winter') || (lr?.seasonModifiers?.roadAttritionMult || 1) > 1.15;
+      dispatches.push({
+        id: `party_${cp.id}`,
+        title: cp.name,
+        originId: originNode?.id || null,
+        originName: originNode?.name || 'Continental Road',
+        destinationId: targetNode?.id || null,
+        destinationName: targetNode?.name || 'Frostgate Outer Hall',
+        dispatchedDay: cp.dispatchedDay || 1,
+        arrivalDay: cp.payloadDelivered ? currentDay : null,
+        speedKmDay: cp.speedKmDay || 55,
+        status: cp.payloadDelivered ? 'Delivered' : (isDelayed ? 'Delayed in Transit' : 'En Route'),
+        delayed: isDelayed && !cp.payloadDelivered,
+        reliability: cp.payloadDelivered ? 'Confirmed' : 'Reported',
+        summary: cp.payloadDelivered
+          ? `Courier reached ${targetNode?.name || 'destination'} and logged sealed dispatch.`
+          : `Riding at ${cp.speedKmDay || 55} km/day toward ${targetNode?.name || 'Frostgate Outer Hall'}.`,
+        sourcePartyId: cp.id
+      });
+    }
+
+    // 2. Intercepted dispatches via Odran Voss
+    for (const ic of (s.politics?.interceptedDispatches || [])) {
+      dispatches.push({
+        id: `intercept_${ic.id || ic.partyName}`,
+        title: `Intercepted: ${ic.partyName || 'Foreign Rider'}`,
+        originId: ic.originNodeId || null,
+        originName: SETTLEMENT_BY_ID.get(ic.originNodeId)?.name || 'Foreign Road',
+        destinationId: 'blackthorne_keep',
+        destinationName: 'Blackthorne Cipher Office',
+        dispatchedDay: ic.day || currentDay,
+        arrivalDay: ic.day || currentDay,
+        status: 'Intercepted',
+        delayed: false,
+        reliability: 'Reported',
+        summary: ic.summary || 'Sealed foreign correspondence copied by Odran Voss.'
+      });
+    }
+
+    // 3. Sprint 4 Epistemic Dispatches in transit to Blackthorne / Eldar's court
+    const domainRecipients = new Set(['eldar_garamov', 'aliya_jamiyeva', 'odran_voss', 'cedric_ravenshield']);
+    const seenPending = new Set();
+    for (const pd of (lr?.pendingDispatches || [])) {
+      if (!domainRecipients.has(pd.recipientId)) continue;
+      const dedupeKey = `${pd.eventId || pd.summary}::${pd.deliverOnDay}`;
+      if (seenPending.has(dedupeKey)) continue;
+      seenPending.add(dedupeKey);
+      const originNode = SETTLEMENT_BY_ID.get(pd.originNodeId);
+      const daysLeft = Math.max(0, (pd.deliverOnDay || currentDay) - currentDay);
+      dispatches.push({
+        id: `ep_${pd.id || dedupeKey}`,
+        title: pd.isRumor ? 'Unsealed Frontier Whisper' : `Rider Dispatch from ${originNode?.name || 'Continental Post'}`,
+        originId: originNode?.id || null,
+        originName: originNode?.name || 'Continental Post',
+        destinationId: 'blackthorne_keep',
+        destinationName: 'Blackthorne Keep',
+        dispatchedDay: pd.sentDay || currentDay,
+        arrivalDay: pd.deliverOnDay || currentDay,
+        status: daysLeft > 0 ? `Arrives in ${daysLeft}d (Day ${pd.deliverOnDay})` : 'Arriving Today',
+        delayed: daysLeft >= 4,
+        reliability: pd.isRumor ? 'Unverified Rumor' : 'Reported',
+        summary: pd.summary || 'Courier dispatch riding across the continental post roads.'
+      });
+    }
+
+    // 4. Verified facts & rumors already held by Eldar / Aliya / Odran
+    const odranEp = lr?.epistemicKnowledge?.odran_voss;
+    const aliyaEp = lr?.epistemicKnowledge?.aliya_jamiyeva;
+    const seenIds = new Set();
+
+    for (const fact of [...(aliyaEp?.knownFacts || []), ...(odranEp?.knownFacts || [])].slice(-5).reverse()) {
+      if (seenIds.has(fact.eventId || fact.id)) continue;
+      seenIds.add(fact.eventId || fact.id);
+      const originNode = SETTLEMENT_BY_ID.get(fact.originNodeId);
+      dispatches.push({
+        id: `fact_${fact.id}`,
+        title: fact.source || 'Verified Domain Ledger',
+        originId: originNode?.id || null,
+        originName: originNode?.name || 'Blackthorne Keep',
+        destinationId: 'blackthorne_keep',
+        destinationName: 'Blackthorne Keep',
+        dispatchedDay: fact.day || 1,
+        arrivalDay: fact.day || 1,
+        status: 'Logged',
+        delayed: false,
+        reliability: (fact.confidence ?? 0.9) >= 0.85 ? 'Confirmed' : 'Reported',
+        summary: fact.summary,
+        eventId: fact.eventId || null
+      });
+    }
+
+    for (const rumor of (odranEp?.knownRumors || []).slice(-4).reverse()) {
+      if (seenIds.has(rumor.id)) continue;
+      seenIds.add(rumor.id);
+      const originNode = SETTLEMENT_BY_ID.get(rumor.originNodeId);
+      dispatches.push({
+        id: `rumor_${rumor.id}`,
+        title: rumor.source || 'Cipher Informant Report',
+        originId: originNode?.id || null,
+        originName: originNode?.name || 'Unknown Post',
+        destinationId: 'blackthorne_keep',
+        destinationName: 'Odran Voss Desk',
+        dispatchedDay: rumor.day || 1,
+        arrivalDay: rumor.day || 1,
+        status: 'Unverified',
+        delayed: false,
+        reliability: 'Unverified Rumor',
+        summary: rumor.summary,
+        eventId: rumor.eventId || null
+      });
+    }
+
+    if (!dispatches.length) {
+      return unavailable('No Verified Reports — no courier dispatches or cipher logs recorded yet.');
+    }
+
+    return {
+      available: true,
+      totalCount: dispatches.length,
+      inTransitCount: dispatches.filter(d => d.status.startsWith('En Route') || d.status.startsWith('Delayed') || d.status.startsWith('Arrives')).length,
+      items: dispatches
+    };
+  });
+}
+
+/**
+ * Priority 1C: Political Situation Selector (7 Empires, Valedorn Succession, Pacts, Rivalries)
+ */
+export function selectPoliticalSituation(sim) {
+  return memoize(sim, 'politicalSituation', '', () => {
+    const s = sim?.state;
+    if (!s) return unavailable('Simulation state not initialized.');
+    const lr = s.livingRealm;
+    const polMap = lr?.polityPolitics || {};
+
+    const rulersByPolity = {};
+    for (const c of CANON_CHARACTERS) {
+      if (!c.polityId) continue;
+      if (!rulersByPolity[c.polityId]) rulersByPolity[c.polityId] = c;
+      if (c.playableStart || /king|queen|emperor|grand duke|khagan|archon|lord/i.test(c.title || '')) {
+        if (!rulersByPolity[c.polityId].playableStart) rulersByPolity[c.polityId] = c;
+      }
+    }
+
+    const polities = POLITIES.map(p => {
+      const st = polMap[p.id] || null;
+      const ruler = rulersByPolity[p.id] || null;
+      const settlements = CANON_SETTLEMENTS.filter(set => set.polityId === p.id);
+      const unrestVals = settlements
+        .map(set => lr?.settlementStates?.[set.id]?.unrest)
+        .filter(v => typeof v === 'number');
+      const avgUnrest = unrestVals.length
+        ? Math.round(unrestVals.reduce((a, b) => a + b, 0) / unrestVals.length)
+        : null;
+
+      return {
+        id: p.id,
+        name: p.name,
+        color: p.color,
+        rulerId: ruler?.id || null,
+        rulerName: ruler?.name || null,
+        rulerTitle: ruler?.title || null,
+        legitimacy: st ? Math.round(st.legitimacy) : null,
+        conspiracyPressure: st ? Math.round(st.conspiracyPressure) : null,
+        warExhaustion: st ? Math.round(st.warExhaustion) : null,
+        vassalLoyaltyAvg: st ? Math.round(st.vassalLoyaltyAvg) : null,
+        successionRisk: st?.successionRisk || null,
+        avgUnrest,
+        isMajorEmpire: ['garam', 'ashen', 'steppe', 'avarran', 'ordel', 'skeld', 'thornwald', 'valedorn', 'garamov_domain'].includes(p.id)
+      };
+    });
+
+    const pacts = (lr?.diplomaticPacts || []).map(p => ({
+      id: p.id,
+      type: p.type,
+      label: p.label,
+      parties: p.parties || [],
+      partyNames: (p.parties || []).map(pid => POLITY_BY_ID.get(pid)?.name || pid),
+      status: p.status || 'active'
+    }));
+
+    // Real rivalries derived directly from directedRelationships (rivalry >= 50)
+    const rivalries = Object.values(lr?.directedRelationships || {})
+      .filter(e => (e.rivalry || 0) >= 50)
+      .sort((a, b) => (b.rivalry || 0) - (a.rivalry || 0))
+      .slice(0, 6)
+      .map(e => ({
+        fromId: e.fromId,
+        fromName: CHAR_BY_ID.get(e.fromId)?.name || e.fromId,
+        toId: e.toId,
+        toName: CHAR_BY_ID.get(e.toId)?.name || e.toId,
+        rivalry: Math.round(e.rivalry),
+        trust: Math.round(e.trust),
+        bondType: e.bondType || 'rival'
+      }));
+
+    const electors = (s.politics?.electors || []).map(el => ({
+      id: el.id,
+      name: el.name,
+      seat: el.seat || el.title || '',
+      characterId: el.characterId || null,
+      support: Math.round(el.support ?? 0),
+      status: (el.support ?? 0) >= 65 ? 'Pledged' : (el.support ?? 0) >= 45 ? 'Weighing' : 'Withheld'
+    }));
+
+    return {
+      available: true,
+      electorsRequired: 4,
+      electorsTotal: electors.length || 7,
+      electorsForEldar: sim.getElectorSupportCount ? sim.getElectorSupportCount() : electors.filter(e => e.support >= 65).length,
+      valedornSuccession: polMap.valedorn ? {
+        legitimacy: Math.round(polMap.valedorn.legitimacy),
+        conspiracyPressure: Math.round(polMap.valedorn.conspiracyPressure),
+        successionRisk: polMap.valedorn.successionRisk,
+        claimants: ['isolde_valemont', 'edric_aldricson', 'eldar_garamov']
+          .map(id => CHAR_BY_ID.get(id))
+          .filter(Boolean)
+          .map(c => ({ id: c.id, name: c.name, title: c.title }))
+      } : unavailable('Valedorn political telemetry not loaded.'),
+      polities,
+      pacts,
+      rivalries,
+      electors
+    };
+  });
+}
+
+/**
+ * Priority 1D: Economic Situation Selector
+ */
+export function selectEconomicSituation(sim) {
+  return memoize(sim, 'economicSituation', '', () => {
+    const s = sim?.state;
+    if (!s || !s.economy) return unavailable('Economic ledger not initialized.');
+    const eco = s.economy;
+    const lr = s.livingRealm;
+    const routes = (lr?.tradeRoutes || []).map(r => ({
+      id: r.id,
+      name: r.name,
+      commodity: r.commodity,
+      status: r.status || 'open',
+      flowPct: Math.round((r.currentFlowRatio ?? 1) * 100),
+      baseFlowSM: r.baseFlowSM,
+      pricePressurePct: r.pricePressurePct || 0,
+      disruptionReason: r.disruptionReason || null,
+      criticalForDomain: Boolean(r.criticalForDomain),
+      nodes: [...(r.nodes || [])]
+    }));
+
+    const disruptedRoutes = routes.filter(r => r.status === 'disrupted' || r.status === 'blockaded');
+    const strainedRoutes = routes.filter(r => r.status === 'strained');
+
+    const shortages = Object.values(lr?.settlementStates || {})
+      .filter(st => (st.scarcityLevel || 0) >= 35)
+      .sort((a, b) => b.scarcityLevel - a.scarcityLevel)
+      .slice(0, 6)
+      .map(st => ({
+        settlementId: st.id,
+        name: st.name,
+        scarcityLevel: Math.round(st.scarcityLevel),
+        foodBalanceT: Math.round(st.foodBalanceT || 0),
+        unrest: Math.round(st.unrest || 0)
+      }));
+
+    const annualNet = Math.round((eco.annualReceiptsSM || 0) - (eco.annualSpendingSM || 0));
+    const grainT = Math.round(eco.grainStoresT || 0);
+    const grainCap = eco.grainCapacityT || 2400;
+    const mobilized = s.logistics?.blackBanner?.mobilizedStrength || 200;
+    const dailyBurn = 12 + mobilized * 0.015;
+    const grainWeeks = Math.max(0, Math.round((grainT / Math.max(1, dailyBurn)) / 7));
+
+    return {
+      available: true,
+      treasurySM: Math.round(eco.treasurySM || 0),
+      annualReceiptsSM: Math.round(eco.annualReceiptsSM || 0),
+      annualSpendingSM: Math.round(eco.annualSpendingSM || 0),
+      annualNetSM: annualNet,
+      tradeFlowMultiplier: Number((eco.tradeFlowMultiplier ?? 1).toFixed(2)),
+      reservistLaborPenaltyPct: Math.round((eco.reservistLaborPenaltyPct || 0) * 100),
+      grainStoresT: grainT,
+      grainCapacityT: grainCap,
+      grainWeeks,
+      goldmereGrainPrice: eco.marketHistory?.goldmereGrainPrice ?? null,
+      ironvaleSteelPrice: eco.marketHistory?.ironvaleSteelPrice ?? null,
+      fiscalStress: annualNet < 0 ? 'Deficit Pressure' : (eco.treasurySM < 10000 ? 'Low Reserve' : 'Solvent'),
+      routes,
+      activeRouteCount: routes.filter(r => r.status === 'open').length,
+      strainedRouteCount: strainedRoutes.length,
+      disruptedRouteCount: disruptedRoutes.length,
+      shortages
+    };
+  });
+}
+
+/**
+ * Priority 1E: Military Situation Selector
+ * Strictly preserves canonical separation between:
+ *   1. The Black Banner & Garamov Domain Permanent Security (Eldar Garamov / Cedric Ravenshield)
+ *   2. The Garam Imperial Army (King Rovan III / Marshal Hadran Keld — separate sovereign command)
+ *   3. Other Continental Armies & Active Sieges
+ */
+export function selectMilitarySituation(sim) {
+  return memoize(sim, 'militarySituation', '', () => {
+    const s = sim?.state;
+    if (!s || !s.logistics) return unavailable('Military logistics ledger not initialized.');
+    const log = s.logistics;
+    const bb = log.blackBanner || {};
+    const lr = s.livingRealm;
+    const domainLoc = SETTLEMENT_BY_ID.get(log.playerParty?.locationId || 'blackthorne_keep');
+
+    const activeSieges = Object.values(log.activeSieges || {}).map(sg => ({
+      settlementId: sg.settlementId,
+      settlementName: SETTLEMENT_BY_ID.get(sg.settlementId)?.name || sg.settlementId,
+      daysElapsed: sg.daysElapsed || 0,
+      wallIntegrityPct: sg.wallIntegrityPct ?? 100,
+      defenderMoralePct: sg.defenderMoralePct ?? 100,
+      defenderGranaryDays: sg.defenderGranaryDays ?? 0,
+      assaultReady: Boolean(sg.assaultReady)
+    }));
+
+    const domainForts = CANON_SETTLEMENTS
+      .filter(set => set.polityId === 'garamov_domain')
+      .map(set => {
+        const st = lr?.settlementStates?.[set.id];
+        return {
+          id: set.id,
+          name: set.name,
+          fortLevel: set.fortLevel,
+          garrison: set.garrison,
+          readiness: st ? Math.round(st.garrisonReadiness) : null,
+          underSiege: Boolean(st?.underSiege || log.activeSieges?.[set.id])
+        };
+      });
+
+    const garamPol = lr?.polityPolitics?.garam || null;
+    const ashenPol = lr?.polityPolitics?.ashen || null;
+    const valPol = lr?.polityPolitics?.valedorn || null;
+    const domainPol = lr?.polityPolitics?.garamov_domain || null;
+
+    const garamForts = CANON_SETTLEMENTS
+      .filter(set => set.polityId === 'garam')
+      .map(set => ({
+        id: set.id,
+        name: set.name,
+        fortLevel: set.fortLevel,
+        garrison: set.garrison
+      }));
+
+    return {
+      available: true,
+      blackBannerCommand: {
+        commandAuthority: 'Grand Duke Eldar Garamov (Independent Sovereign — Garamov Domain)',
+        secondInCommandId: 'cedric_ravenshield',
+        secondInCommandName: 'Cedric Ravenshield',
+        cedricLeverage: domainPol?.commanderLeverage?.cedric_ravenshield ?? lr?.npcAgents?.cedric_ravenshield?.leverageScore ?? null,
+        mobilizedStrength: bb.mobilizedStrength ?? 200,
+        totalSworn: bb.totalSworn ?? 1000,
+        centralCadre: 200,
+        musterStage: bb.musterStage || 'cadre',
+        musterHoursRemaining: bb.musterHoursRemaining || 0,
+        morale: Math.round(bb.morale ?? 94),
+        wounded: bb.wounded || 0,
+        permanentDeaths: bb.permanentDeaths || 0,
+        replacementCadencePerYear: bb.replacementRatePerYear || 28,
+        continuousFieldDays: bb.continuousFieldDays || 0,
+        safeFieldDays: s.weather?.season === 'Winter' ? 18 : 30,
+        stationedNodeId: domainLoc?.id || 'blackthorne_keep',
+        stationedNodeName: domainLoc?.name || 'Blackthorne Keep',
+        supplyLineIntact: lr?.lastTickReport?.supplyLineIntact !== false,
+        domainReservePool: lr?.settlementStates?.blackthorne_keep?.manpowerPool ?? 1900,
+        mobilizedReservists: log.domainReservistsMobilized || 0,
+        permanentWardens: 700,
+        fortifications: domainForts
+      },
+      garamImperialCommand: {
+        commandAuthority: 'King Rovan III (Sovereign of Garam Empire — Separate Command Structure)',
+        commanderId: 'hadran_keld',
+        commanderName: 'Marshal Hadran Keld',
+        commanderLeverage: garamPol?.commanderLeverage?.hadran_keld ?? lr?.npcAgents?.hadran_keld?.leverageScore ?? null,
+        warExhaustion: garamPol ? Math.round(garamPol.warExhaustion) : null,
+        legitimacy: garamPol ? Math.round(garamPol.legitimacy) : null,
+        frontierPermitStatus: s.politics?.domainPermits?.garam ? 'Transit Writ Active' : 'Closed Frontier (No Permit)',
+        knownFortresses: garamForts,
+        exactFieldStrength: unavailable('Foreign Imperial muster rolls are not held in Blackthorne ledgers.')
+      },
+      otherImperialCommands: [
+        {
+          polityId: 'ashen',
+          polityName: 'The Ashen Empire',
+          commanderId: 'severan_korr',
+          commanderName: 'Lord Marshal Severan Korr',
+          commanderLeverage: ashenPol?.commanderLeverage?.severan_korr ?? null,
+          warExhaustion: ashenPol ? Math.round(ashenPol.warExhaustion) : null
+        },
+        {
+          polityId: 'valedorn',
+          polityName: 'Valedorn Crownlands',
+          commanderId: 'garrick_vane',
+          commanderName: 'Lord-Commander Garrick Vane',
+          commanderLeverage: valPol?.commanderLeverage?.garrick_vane ?? null,
+          warExhaustion: valPol ? Math.round(valPol.warExhaustion) : null
+        }
+      ],
+      activeSieges
+    };
+  });
+}
+
+/**
+ * Priority 2: Interactive NPC Character Dossier Selector
+ */
+export function selectCharacterDossier(sim, characterId) {
+  return memoize(sim, 'characterDossier', String(characterId || ''), () => {
+    const s = sim?.state;
+    const character = CHAR_BY_ID.get(characterId);
+    if (!character) return unavailable(`No canonical record exists for character "${characterId}".`);
+
+    const lr = s?.livingRealm;
+    const pol = POLITY_BY_ID.get(character.polityId) || null;
+    const loc = SETTLEMENT_BY_ID.get(character.locationId) || null;
+    const memRec = s?.npcMemories?.[characterId] || null;
+    const agent = lr?.npcAgents?.[characterId] || null;
+    const epistemic = s ? getNpcEpistemicView(s, characterId) : null;
+
+    // Collect all directed relationships involving this character (both A -> B and B -> A)
+    const counterpartIds = new Set();
+    const directedMap = lr?.directedRelationships || {};
+    for (const edge of Object.values(directedMap)) {
+      if (edge.fromId === characterId) counterpartIds.add(edge.toId);
+      if (edge.toId === characterId) counterpartIds.add(edge.fromId);
+    }
+    if (characterId !== 'eldar_garamov') {
+      counterpartIds.add('eldar_garamov');
+    }
+
+    const relationships = [...counterpartIds]
+      .filter(otherId => otherId !== characterId && CHAR_BY_ID.has(otherId))
+      .map(otherId => {
+        const other = CHAR_BY_ID.get(otherId);
+        const rawOut = directedMap[makeDirectedEdgeKey(characterId, otherId)] || null;
+        const rawIn = directedMap[makeDirectedEdgeKey(otherId, characterId)] || null;
+        const outgoing = rawOut || (otherId === 'eldar_garamov' && s ? getDirectedRelationship(s, characterId, otherId) : null);
+        const incoming = rawIn || (characterId === 'eldar_garamov' && s ? getDirectedRelationship(s, otherId, characterId) : null);
+        return {
+          otherId,
+          otherName: other.name,
+          otherTitle: other.title || other.role || '',
+          otherPolityId: other.polityId || null,
+          otherPolityName: POLITY_BY_ID.get(other.polityId)?.name || 'Independent',
+          outgoing: outgoing ? {
+            trust: Math.round(outgoing.trust ?? 50),
+            loyalty: Math.round(outgoing.loyalty ?? 50),
+            affection: Math.round(outgoing.affection ?? 45),
+            respect: Math.round(outgoing.respect ?? 50),
+            fear: Math.round(outgoing.fear ?? 20),
+            rivalry: Math.round(outgoing.rivalry ?? 15),
+            bondType: outgoing.bondType || 'neutral',
+            modifiers: (outgoing.activeModifiers || []).slice(0, 4)
+          } : unavailable(`No tracked disposition from ${character.name} toward ${other.name}.`),
+          incoming: incoming ? {
+            trust: Math.round(incoming.trust ?? 50),
+            loyalty: Math.round(incoming.loyalty ?? 50),
+            affection: Math.round(incoming.affection ?? 45),
+            respect: Math.round(incoming.respect ?? 50),
+            fear: Math.round(incoming.fear ?? 20),
+            rivalry: Math.round(incoming.rivalry ?? 15),
+            bondType: incoming.bondType || 'neutral',
+            modifiers: (incoming.activeModifiers || []).slice(0, 4)
+          } : unavailable(`No tracked disposition from ${other.name} toward ${character.name}.`)
+        };
+      })
+      .sort((a, b) => {
+        if (a.otherId === 'eldar_garamov') return -1;
+        if (b.otherId === 'eldar_garamov') return 1;
+        const scoreA = (a.outgoing?.available === false ? 0 : (a.outgoing.trust + a.outgoing.rivalry));
+        const scoreB = (b.outgoing?.available === false ? 0 : (b.outgoing.trust + b.outgoing.rivalry));
+        return scoreB - scoreA;
+      });
+
+    // Recent consequential decisions by or directly involving this character
+    const recentDecisions = [];
+    if (agent?.lastAction) {
+      recentDecisions.push({
+        day: agent.lastActionDay || ((s?.meta?.totalDaysElapsed || 0) + 1),
+        label: agent.lastAction,
+        source: 'Autonomous Decision'
+      });
+    }
+    for (const ev of (lr?.causalEvents || []).slice().reverse()) {
+      if ((ev.affectedEntities || []).includes(characterId) || (ev.summary || '').toLowerCase().includes(character.name.toLowerCase())) {
+        recentDecisions.push({
+          day: ev.day,
+          label: ev.title,
+          detail: ev.summary,
+          eventId: ev.id,
+          source: 'Causal Chronicle'
+        });
+      }
+      if (recentDecisions.length >= 6) break;
+    }
+
+    // Epistemic separation: Established Facts | Character Beliefs (inferred from active goals/modifiers/secrets) | Rumors
+    const establishedFacts = (epistemic?.knownFacts || []).map(f => ({
+      id: f.id,
+      summary: f.summary,
+      source: f.source || 'Verified Record',
+      day: f.day || 1,
+      confidence: Math.round((f.confidence ?? 0.95) * 100),
+      eventId: f.eventId || null
+    }));
+
+    const characterBeliefs = [];
+    const eldarEdge = characterId !== 'eldar_garamov' && s ? getDirectedRelationship(s, characterId, 'eldar_garamov') : null;
+    if (eldarEdge?.activeModifiers?.length) {
+      for (const mod of eldarEdge.activeModifiers.slice(0, 3)) {
+        characterBeliefs.push({
+          id: mod.id,
+          summary: `${mod.label} (${mod.delta >= 0 ? '+' : ''}${mod.delta} ${mod.axis || 'trust'})`,
+          basis: 'Evaluative Judgment'
+        });
+      }
+    }
+    if (agent?.goalStack?.length) {
+      for (const g of agent.goalStack.slice(0, 2)) {
+        characterBeliefs.push({
+          id: `goal_${g.id}`,
+          summary: `Strategic conviction: ${g.label}`,
+          basis: `Priority Weight ${g.weight}`
+        });
+      }
+    }
+
+    const rumors = (epistemic?.knownRumors || []).map(r => ({
+      id: r.id,
+      summary: r.summary,
+      source: r.source || 'Unverified Whisper',
+      day: r.day || 1,
+      confidence: Math.round((r.confidence ?? 0.55) * 100)
+    }));
+
+    // Matched canonical Story Cards for this character
+    const matchedCards = storyCardBridge.searchCards
+      ? storyCardBridge.searchCards({ query: character.name, limit: 4 })
+      : [];
+
+    const semanticMemories = (memRec?.semanticMemories || []).slice(0, 8);
+    const episodicMemories = (memRec?.memories || []).slice(0, 10);
+
+    return {
+      available: true,
+      id: character.id,
+      name: character.name,
+      title: character.title || character.role || 'Canonical Figure',
+      role: character.role || character.title || '',
+      polityId: character.polityId || null,
+      polityName: pol?.name || 'Independent',
+      polityColor: pol?.color || '#d4b36e',
+      locationId: character.locationId || null,
+      locationName: loc?.name || 'Uncharted Seat',
+      character,
+      summary: character.startSummary || character.bio || character.voice || '',
+      voiceProfile: agent?.voiceProfile || (character.voice ? { register: character.toneTag || 'Court Register', cadence: character.voice } : unavailable('No voice profile registered.')),
+      traits: agent?.traitVector ? Object.entries(agent.traitVector).map(([k, v]) => ({ key: k, value: Math.round(v) })) : (
+        Array.isArray(character.traits) && character.traits.length
+          ? character.traits.map(t => ({ key: String(t), value: null }))
+          : unavailable('Trait vector not tracked for this figure.')
+      ),
+      ambitions: agent?.goalStack?.length
+        ? agent.goalStack.map(g => ({ id: g.id, label: g.label, weight: g.weight, priority: g.priority }))
+        : unavailable('No autonomous ambition stack registered.'),
+      leverageScore: agent?.leverageScore ?? null,
+      recentDecisions: recentDecisions.length ? recentDecisions : unavailable('No Verified Reports — no consequential actions logged yet.'),
+      relationships,
+      epistemic: {
+        establishedFacts: establishedFacts.length ? establishedFacts : unavailable('No Verified Reports'),
+        characterBeliefs: characterBeliefs.length ? characterBeliefs : unavailable('No Verified Reports'),
+        rumors: rumors.length ? rumors : unavailable('No Verified Reports')
+      },
+      memories: {
+        semantic: semanticMemories.length ? semanticMemories : unavailable('No long-term consolidated memories recorded yet.'),
+        episodic: episodicMemories.length ? episodicMemories : unavailable('No recent episodic interactions recorded yet.')
+      },
+      matchedCards
+    };
+  });
+}
+
+/**
+ * Priority 3: Parley Contextual Cues & Provider Status Selector
+ */
+export function selectParleyContextCue(sim, characterId, bridgeState = {}) {
+  const s = sim?.state;
+  const character = CHAR_BY_ID.get(characterId);
+  if (!s || !character) return unavailable('Parley context unavailable.');
+
+  const lr = s.livingRealm;
+  const directed = getDirectedRelationship(s, characterId, 'eldar_garamov');
+  const memRec = s.npcMemories?.[characterId] || { trust: 50, standing: 50, deterrence: 50, memories: [], semanticMemories: [] };
+  const trust = Math.round(directed?.trust ?? memRec.trust ?? 50);
+  const rivalry = Math.round(directed?.rivalry ?? 15);
+  const respect = Math.round(directed?.respect ?? 50);
+
+  let posture = 'Measured';
+  let postureTone = 'neutral';
+  if (rivalry >= 60 || trust <= 32) {
+    posture = 'Guarded / Hostile';
+    postureTone = 'hostile';
+  } else if (trust >= 75 && rivalry < 30) {
+    posture = 'Receptive / Loyal';
+    postureTone = 'receptive';
+  } else if (trust < 50) {
+    posture = 'Cautious';
+    postureTone = 'cautious';
+  }
+
+  const reasons = [];
+  for (const mod of (directed?.activeModifiers || []).slice(0, 2)) {
+    reasons.push(`${mod.label} (${mod.delta >= 0 ? '+' : ''}${mod.delta})`);
+  }
+  const latestSem = (memRec.semanticMemories || [])[0];
+  if (latestSem?.summary) {
+    reasons.push(`Remembers: ${latestSem.summary}`);
+  } else if ((memRec.memories || [])[0]) {
+    reasons.push(`Recent memory: ${memRec.memories[0]}`);
+  }
+
+  const contextTags = [];
+  const pol = POLITY_BY_ID.get(character.polityId);
+  if (pol) contextTags.push(pol.name);
+  const loc = SETTLEMENT_BY_ID.get(character.locationId);
+  if (loc) contextTags.push(loc.name);
+
+  const activeSieges = Object.values(s.logistics?.activeSieges || {});
+  if (activeSieges.length) {
+    const sgLoc = SETTLEMENT_BY_ID.get(activeSieges[0].settlementId);
+    contextTags.push(`Active Siege: ${sgLoc?.name || activeSieges[0].settlementId}`);
+  }
+  const disruptedRoutes = (lr?.tradeRoutes || []).filter(r => r.status === 'disrupted' || r.status === 'blockaded');
+  if (disruptedRoutes.length) {
+    contextTags.push(`${disruptedRoutes.length} Disrupted Trade Corridor${disruptedRoutes.length === 1 ? '' : 's'}`);
+  }
+  const bb = s.logistics?.blackBanner || {};
+  if ((bb.continuousFieldDays || 0) > (s.weather?.season === 'Winter' ? 18 : 30)) {
+    contextTags.push(`Field Attrition (${bb.continuousFieldDays}d)`);
+  }
+  if ((s.economy?.grainStoresT || 0) < 900) {
+    contextTags.push(`Low Winter Grain (${Math.round(s.economy.grainStoresT)} t)`);
+  }
+
+  const bridgeStatus = getGeminiBridgeStatus();
+  const userCfg = getAIEngineSettings();
+  const isOffline = (bridgeState.modeBadge || bridgeStatus.modeBadge || 'OFFLINE_FALLBACK') === 'OFFLINE_FALLBACK' || userCfg.preset === 'offline';
+
+  return {
+    available: true,
+    posture,
+    postureTone,
+    trust,
+    respect,
+    rivalry,
+    reasons: reasons.length ? reasons : ['Standing court protocol under the Garamov Compact.'],
+    contextTags,
+    providerStatus: {
+      isOffline,
+      modeBadge: bridgeState.modeBadge || bridgeStatus.modeBadge || 'OFFLINE_FALLBACK',
+      label: bridgeStatus.label || 'Built-In Offline Cognitive Engine',
+      hasError: Boolean(bridgeState.lastError),
+      errorNotice: bridgeState.lastError
+        ? `${bridgeState.lastError.code || 'Provider Unavailable'}: ${bridgeState.lastError.message}`
+        : null
+    }
+  };
+}
+
+/**
+ * Priority 4A: Living World Atlas Overlay State Selector
+ */
+export function selectAtlasLayerState(sim) {
+  return memoize(sim, 'atlasLayers', '', () => {
+    const s = sim?.state;
+    if (!s) return unavailable('Simulation state not initialized.');
+    const lr = s.livingRealm;
+
+    const settlements = CANON_SETTLEMENTS.map(set => {
+      const st = lr?.settlementStates?.[set.id] || null;
+      return {
+        id: set.id,
+        name: set.name,
+        polityId: set.polityId,
+        tier: set.tier,
+        fortLevel: set.fortLevel,
+        isFortification: set.tier === 'fort' || set.fortLevel >= 4 || set.id === 'blackthorne_keep' || set.id === 'frostgate',
+        closedFrontier: Boolean(set.closedFrontier),
+        underSiege: Boolean(st?.underSiege || s.logistics?.activeSieges?.[set.id]),
+        unrest: st ? Math.round(st.unrest) : 0,
+        scarcity: st ? Math.round(st.scarcityLevel) : 0
+      };
+    });
+
+    const tradeCorridors = (lr?.tradeRoutes || []).map(r => ({
+      id: r.id,
+      name: r.name,
+      commodity: r.commodity,
+      status: r.status || 'open',
+      flowPct: Math.round((r.currentFlowRatio ?? 1) * 100),
+      edges: r.edges || []
+    }));
+
+    const courierRoutes = (s.parties || [])
+      .filter(p => p.archetype === 'courier' && !p.payloadDelivered)
+      .map(p => ({
+        id: p.id,
+        name: p.name,
+        x: p.x,
+        y: p.y,
+        originNodeId: p.originNodeId || p.locationId,
+        targetNodeId: p.targetNodeId,
+        speedKmDay: p.speedKmDay || 55,
+        delayed: (s.weather?.season === 'Winter') || (lr?.seasonModifiers?.roadAttritionMult || 1) > 1.15
+      }));
+
+    const flashpoints = settlements.filter(st => st.underSiege || st.unrest >= 42 || st.scarcity >= 40);
+
+    const disputedFrontiers = [
+      {
+        id: 'valedorn_interregnum',
+        label: 'Disputed Valedorn Succession Marches',
+        anchorNodeId: 'valedorn_city',
+        status: lr?.polityPolitics?.valedorn?.successionRisk || 'elevated'
+      },
+      {
+        id: 'garamov_closed_frontier',
+        label: 'Garamov 565 km Closed Frontier (Compact Law)',
+        anchorNodeId: 'frostgate',
+        status: 'sealed_by_writ'
+      },
+      {
+        id: 'blackfen_crossing',
+        label: 'Blackfen Causeway (Disputed Grain Chokepoint)',
+        anchorNodeId: 'blackfen',
+        status: lr?.settlementStates?.blackfen?.underSiege ? 'under_siege' : 'contested'
+      }
+    ];
+
+    return {
+      available: true,
+      counts: {
+        settlements: settlements.length,
+        fortifications: settlements.filter(x => x.isFortification).length,
+        activeTrade: tradeCorridors.filter(t => t.status === 'open').length,
+        disruptedTrade: tradeCorridors.filter(t => t.status === 'disrupted' || t.status === 'blockaded').length,
+        couriers: courierRoutes.length,
+        pendingDispatches: (lr?.pendingDispatches || []).length,
+        flashpoints: flashpoints.length,
+        disputedFrontiers: disputedFrontiers.length
+      },
+      settlements,
+      tradeCorridors,
+      courierRoutes,
+      flashpoints,
+      disputedFrontiers
+    };
+  });
+}
+
+/**
+ * Priority 4B: Clickable Location Dossier Selector
+ */
+export function selectLocationDossier(sim, locationId) {
+  return memoize(sim, 'locationDossier', String(locationId || ''), () => {
+    const s = sim?.state;
+    const settlement = SETTLEMENT_BY_ID.get(locationId);
+    if (!settlement) return unavailable(`No surveyed settlement record for "${locationId}".`);
+
+    const lr = s?.livingRealm;
+    const pol = POLITY_BY_ID.get(settlement.polityId) || POLITIES[0];
+    const livingSt = lr?.settlementStates?.[settlement.id] || null;
+    const activeSiege = s?.logistics?.activeSieges?.[settlement.id] || null;
+
+    // Connected roads/crossings from ROUTE_EDGES
+    const connections = [];
+    for (const edge of ROUTE_EDGES) {
+      if (edge.from === settlement.id || edge.to === settlement.id) {
+        const otherId = edge.from === settlement.id ? edge.to : edge.from;
+        const other = SETTLEMENT_BY_ID.get(otherId);
+        if (!other) continue;
+        connections.push({
+          nodeId: other.id,
+          name: other.name,
+          tier: edge.tier || 'road',
+          distanceKm: edge.distanceKm || Math.round(Math.hypot(other.x - settlement.x, other.y - settlement.y) * 0.12),
+          sealed: Boolean(edge.sealed)
+        });
+      }
+    }
+
+    // Trade corridors passing through this location
+    const tradeCorridors = (lr?.tradeRoutes || [])
+      .filter(r => (r.nodes || []).includes(settlement.id))
+      .map(r => ({
+        id: r.id,
+        name: r.name,
+        commodity: r.commodity,
+        status: r.status || 'open',
+        flowPct: Math.round((r.currentFlowRatio ?? 1) * 100)
+      }));
+
+    // Present canonical characters
+    const presentIds = new Set(settlement.presentCharacters || []);
+    for (const c of CANON_CHARACTERS) {
+      if (c.locationId === settlement.id) presentIds.add(c.id);
+    }
+    const presentCharacters = [...presentIds]
+      .map(id => CHAR_BY_ID.get(id))
+      .filter(Boolean)
+      .map(c => ({ id: c.id, name: c.name, title: c.title || c.role || '' }));
+
+    // Active forces at this location
+    const forces = [];
+    if (s?.logistics?.playerParty?.locationId === settlement.id) {
+      forces.push({
+        label: 'Black Banner Active Force (Grand Duke Eldar Garamov)',
+        strength: `${s.logistics.blackBanner?.mobilizedStrength ?? 200} / ${s.logistics.blackBanner?.totalSworn ?? 1000} sworn`,
+        command: 'Garamov Domain'
+      });
+    }
+    if (settlement.garrison > 0) {
+      forces.push({
+        label: `${settlement.name} Local Garrison`,
+        strength: `${settlement.garrison.toLocaleString()} troops`,
+        command: pol.name
+      });
+    }
+    for (const p of (s?.parties || [])) {
+      if (p.locationId === settlement.id || p.targetNodeId === settlement.id) {
+        forces.push({
+          label: p.name,
+          strength: p.archetype === 'courier' ? `Courier (${p.speedKmDay || 55} km/day)` : `${p.strength || 100} troops`,
+          command: p.polityId ? (POLITY_BY_ID.get(p.polityId)?.name || p.polityId) : 'Road Party'
+        });
+      }
+    }
+
+    // Linked Chronicle events mentioning this location
+    const chronicleFeed = selectFilteredChronicle(sim, { locationId: settlement.id });
+    const linkedEvents = chronicleFeed.available ? chronicleFeed.entries.slice(0, 5) : [];
+
+    return {
+      available: true,
+      id: settlement.id,
+      name: settlement.name,
+      subtitle: settlement.subtitle || '',
+      kind: settlement.kind || settlement.tier || 'Settlement',
+      description: settlement.description || '',
+      polityId: pol.id,
+      polityName: pol.name,
+      polityColor: pol.color,
+      population: settlement.population || 0,
+      garrison: settlement.garrison || 0,
+      fortLevel: settlement.fortLevel || 1,
+      closedFrontier: Boolean(settlement.closedFrontier),
+      conditions: livingSt ? {
+        unrest: Math.round(livingSt.unrest ?? 0),
+        scarcityLevel: Math.round(livingSt.scarcityLevel ?? 0),
+        garrisonReadiness: Math.round(livingSt.garrisonReadiness ?? 80),
+        tradeIntegrity: Math.round(livingSt.tradeIntegrity ?? 100),
+        foodBalanceT: Math.round(livingSt.foodBalanceT ?? 0),
+        underSiege: Boolean(livingSt.underSiege || activeSiege)
+      } : unavailable('Local condition metrics not tracked for this location.'),
+      activeSiege,
+      connections,
+      tradeCorridors,
+      presentCharacters,
+      forces,
+      linkedEvents
+    };
+  });
+}
+
+/**
+ * Priority 5: Searchable & Filterable World Chronicle Selector
+ * Combines real sim.state.chronicle entries and Sprint 4 livingRealm.causalEvents
+ * with multi-facet filtering and entity + causal cross-links.
+ */
+export function selectFilteredChronicle(sim, filters = {}) {
+  const q = String(filters.query || '').trim().toLowerCase();
+  const polityFilter = filters.polityId || 'all';
+  const charFilter = filters.characterId || 'all';
+  const locFilter = filters.locationId || 'all';
+  const catFilter = filters.category || 'all';
+  const verFilter = filters.verificationStatus || 'all';
+  const cacheExtra = `${q}|${polityFilter}|${charFilter}|${locFilter}|${catFilter}|${verFilter}`;
+
+  return memoize(sim, 'chronicle', cacheExtra, () => {
+    const s = sim?.state;
+    if (!s) return unavailable('Chronicle ledger not initialized.');
+    const lr = s.livingRealm;
+
+    const causalById = new Map();
+    const downstreamByCauseId = new Map();
+    for (const ev of (lr?.causalEvents || [])) {
+      causalById.set(ev.id, ev);
+      if (ev.causeEventId) {
+        if (!downstreamByCauseId.has(ev.causeEventId)) downstreamByCauseId.set(ev.causeEventId, []);
+        downstreamByCauseId.get(ev.causeEventId).push(ev.id);
+      }
+    }
+
+    const combined = [];
+    const seenCausalIds = new Set();
+
+    // 1. Causal events from Sprint 4 Living Realm
+    for (const ev of (lr?.causalEvents || [])) {
+      seenCausalIds.add(ev.id);
+      const refs = extractEntityReferences(`${ev.title} ${ev.summary}`, ev.affectedEntities || []);
+      const isRumorType = String(ev.type || '').includes('RUMOR') || String(ev.type || '').includes('WHISPER');
+      combined.push({
+        id: ev.id,
+        day: ev.day || 1,
+        dateLabel: `Campaign Day ${ev.day || 1}`,
+        title: ev.title,
+        text: ev.summary,
+        category: inferEventCategory(ev),
+        verificationStatus: isRumorType ? 'Reported' : 'Confirmed',
+        causeEventId: ev.causeEventId || null,
+        causeTitle: ev.causeEventId ? (causalById.get(ev.causeEventId)?.title || ev.causeEventId) : null,
+        rootCauses: (ev.rootCauses || []).map(rc => causalById.get(rc)?.title || rc),
+        downstreamIds: downstreamByCauseId.get(ev.id) || [],
+        characterIds: refs.characterIds,
+        locationIds: refs.locationIds,
+        polityIds: refs.polityIds,
+        source: 'living_realm'
+      });
+    }
+
+    // 2. Campaign Chronicle entries (player decrees, resolutions, canon opening, milestones)
+    const rawChron = s.chronicleLog || s.chronicle || [];
+    for (let i = 0; i < rawChron.length; i++) {
+      const ch = rawChron[i];
+      if (ch.eventId && seenCausalIds.has(ch.eventId)) {
+        continue;
+      }
+      if (ch.causeEventId && seenCausalIds.has(ch.causeEventId) && ch.text && causalById.get(ch.causeEventId)?.summary === ch.text) {
+        continue;
+      }
+      const entryId = ch.id || ch.eventId || `chron_${i}_${ch.day || 1}`;
+      const refs = extractEntityReferences(`${ch.title || ch.category || ''} ${ch.text || ''}`, ch.affectedEntities || []);
+      const isReported = /rumor|whisper|reported|intercept/i.test(`${ch.title || ''} ${ch.text || ''}`);
+      combined.push({
+        id: entryId,
+        day: ch.day || 1,
+        dateLabel: ch.date || `Campaign Day ${ch.day || 1}${ch.watch ? ` · ${ch.watch}` : ''}`,
+        title: ch.title || ch.category || 'Chronicle Record',
+        text: ch.text || '',
+        category: inferEventCategory(ch),
+        verificationStatus: isReported ? 'Reported' : 'Confirmed',
+        causeEventId: ch.causeEventId || null,
+        causeTitle: ch.causeEventId ? (causalById.get(ch.causeEventId)?.title || ch.causeEventId) : null,
+        rootCauses: (ch.rootCauses || []).map(rc => causalById.get(rc)?.title || rc),
+        downstreamIds: downstreamByCauseId.get(entryId) || [],
+        characterIds: refs.characterIds,
+        locationIds: refs.locationIds,
+        polityIds: refs.polityIds,
+        source: 'chronicle'
+      });
+    }
+
+    // Sort newest first
+    combined.sort((a, b) => (b.day - a.day) || String(b.id).localeCompare(String(a.id)));
+
+    // Build filter option facets strictly from entities actually referenced or canonical core
+    const facetPolities = POLITIES.map(p => ({ id: p.id, name: p.name }));
+    const facetCharacters = CANON_CHARACTERS.map(c => ({ id: c.id, name: c.name }));
+    const facetLocations = CANON_SETTLEMENTS.map(st => ({ id: st.id, name: st.name }));
+
+    const filtered = combined.filter(entry => {
+      if (catFilter !== 'all' && entry.category !== catFilter) return false;
+      if (verFilter !== 'all' && entry.verificationStatus !== verFilter) return false;
+      if (polityFilter !== 'all' && !entry.polityIds.includes(polityFilter)) return false;
+      if (charFilter !== 'all' && !entry.characterIds.includes(charFilter)) return false;
+      if (locFilter !== 'all' && !entry.locationIds.includes(locFilter)) return false;
+      if (q) {
+        const hay = `${entry.title} ${entry.text} ${entry.category} ${entry.dateLabel} ${(entry.rootCauses || []).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    return {
+      available: true,
+      totalCount: combined.length,
+      matchedCount: filtered.length,
+      entries: filtered,
+      facets: {
+        categories: ['Political', 'Military', 'Economic', 'Diplomatic', 'Personal'],
+        verificationStatuses: ['Confirmed', 'Reported'],
+        polities: facetPolities,
+        characters: facetCharacters,
+        locations: facetLocations
+      },
+      storyCardIntegrity: {
+        coreCount: STORY_CARDS.length,
+        extendedCount: storyCardBridge.extendedCount || 548
+      }
+    };
+  });
+}

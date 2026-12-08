@@ -1,0 +1,169 @@
+/**
+ * Priority 5 — Searchable & Filterable World Chronicle Ledger (Sprint 5)
+ *
+ * Historical ledger backed solely by actual simulation events and canonical records.
+ * Features:
+ *  - Instant text search
+ *  - Multi-facet filters: Empire/Polity, Character, Location, Category
+ *    (Political, Military, Economic, Diplomatic, Personal), and Verification Status
+ *    (Confirmed vs. Reported)
+ *  - Causal upstream/downstream links and clickable entity cross-links
+ *  - Preserves Book I Novel reader, Campaign Destiny progress, and Sovereign Decree form
+ */
+
+import { esc } from '../ui-chrome.js';
+import {
+  selectFilteredChronicle,
+  getCharacterById,
+  getSettlementById,
+  getPolityById
+} from '../selectors/world-intelligence.js';
+
+export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
+  const s = sim.state;
+  const filters = {
+    query: uiFilters.chronicleQuery || '',
+    polityId: uiFilters.chroniclePolity || 'all',
+    characterId: uiFilters.chronicleCharacter || 'all',
+    locationId: uiFilters.chronicleLocation || 'all',
+    category: uiFilters.chronicleCategory || 'all',
+    verificationStatus: uiFilters.chronicleVerification || 'all',
+    highlightEventId: uiFilters.highlightEventId || null
+  };
+
+  const feed = selectFilteredChronicle(sim, filters);
+  const destiny = typeof sim.evaluateCampaignEndings === 'function'
+    ? sim.evaluateCampaignEndings()
+    : { currentEnding: s.meta.ending || null, progress: [] };
+
+  const hasActiveFilters = Boolean(
+    filters.query ||
+    filters.polityId !== 'all' ||
+    filters.characterId !== 'all' ||
+    filters.locationId !== 'all' ||
+    filters.category !== 'all' ||
+    filters.verificationStatus !== 'all'
+  );
+
+  return `
+    ${destiny.currentEnding ? `
+      <div class="drawer-section" style="border-color:var(--gold-bright);background:rgba(212,179,110,0.12)">
+        <h3 style="color:var(--gold-bright)">${esc(destiny.currentEnding.tier)} — ${esc(destiny.currentEnding.title)}</h3>
+        <p style="margin:0 0 8px;font-size:12.5px;line-height:1.45">${esc(destiny.currentEnding.epilogue)}</p>
+        <button type="button" class="cmd-btn gold" data-action="export-illuminated-chronicle">Export Illuminated Chronicle (.html)</button>
+      </div>
+    ` : ''}
+
+    <div class="drawer-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+        <h3 style="margin:0">Causal Campaign Chronicle Ledger</h3>
+        <span class="intel-meta-inline tabular">${feed.available ? `${feed.matchedCount} of ${feed.totalCount} records` : 'Unavailable'}</span>
+      </div>
+
+      <div class="chronicle-search-bar">
+        <input id="chronicleSearchInput" type="search" value="${esc(filters.query)}" placeholder="Search events, decrees, causes, seats…" aria-label="Search World Chronicle">
+        ${hasActiveFilters ? '<button type="button" class="cmd-btn" data-action="reset-chronicle-filters">Reset</button>' : ''}
+      </div>
+
+      <div class="chronicle-filter-grid">
+        <select id="chronicleCategorySelect" aria-label="Filter by category">
+          <option value="all" ${filters.category === 'all' ? 'selected' : ''}>Category: All</option>
+          ${(feed.available ? feed.facets.categories : []).map(cat => `<option value="${esc(cat)}" ${filters.category === cat ? 'selected' : ''}>${esc(cat)}</option>`).join('')}
+        </select>
+        <select id="chronicleVerificationSelect" aria-label="Filter by verification status">
+          <option value="all" ${filters.verificationStatus === 'all' ? 'selected' : ''}>Status: All</option>
+          <option value="Confirmed" ${filters.verificationStatus === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+          <option value="Reported" ${filters.verificationStatus === 'Reported' ? 'selected' : ''}>Reported</option>
+        </select>
+        <select id="chroniclePolitySelect" aria-label="Filter by empire or polity">
+          <option value="all" ${filters.polityId === 'all' ? 'selected' : ''}>Empire: All</option>
+          ${(feed.available ? feed.facets.polities : []).map(p => `<option value="${esc(p.id)}" ${filters.polityId === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+        </select>
+        <select id="chronicleCharacterSelect" aria-label="Filter by character">
+          <option value="all" ${filters.characterId === 'all' ? 'selected' : ''}>Character: All</option>
+          ${(feed.available ? feed.facets.characters : []).map(c => `<option value="${esc(c.id)}" ${filters.characterId === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+        </select>
+        <select id="chronicleLocationSelect" aria-label="Filter by location" style="grid-column:span 2">
+          <option value="all" ${filters.locationId === 'all' ? 'selected' : ''}>Location: All Surveyed Seats</option>
+          ${(feed.available ? feed.facets.locations : []).map(l => `<option value="${esc(l.id)}" ${filters.locationId === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="chronicle-ledger-list" data-testid="world-chronicle-list">
+        ${feed.available && feed.entries.length ? feed.entries.slice(0, 40).map(ev => `
+          <article class="chronicle-entry ${filters.highlightEventId === ev.id ? 'highlighted' : ''}" data-event-id="${esc(ev.id)}">
+            <div class="intel-row-title">
+              <strong>${esc(ev.title)}</strong>
+              <span class="intel-rel-tag ${ev.verificationStatus === 'Confirmed' ? 'intel-rel-confirmed' : 'intel-rel-reported'}">${esc(ev.verificationStatus)}</span>
+            </div>
+            <div class="intel-meta-line tabular">
+              <span>${esc(ev.dateLabel)}</span>
+              <span aria-hidden="true">·</span>
+              <span>${esc(ev.category)}</span>
+            </div>
+            <p class="chronicle-entry-text">${esc(ev.text)}</p>
+
+            ${ev.causeEventId || (ev.rootCauses && ev.rootCauses.length) ? `
+              <div class="chronicle-causal-line">
+                ${ev.causeEventId
+                  ? `<span>Upstream: <button type="button" class="intel-link" data-action="open-chronicle-event" data-id="${esc(ev.causeEventId)}">${esc(ev.causeTitle || ev.causeEventId)}</button></span>`
+                  : ''}
+                ${ev.rootCauses?.length ? `<span>↳ Causal Chain: ${esc(ev.rootCauses.join(' → '))}</span>` : ''}
+              </div>
+            ` : ''}
+
+            ${ev.downstreamIds?.length ? `
+              <div class="chronicle-causal-line">
+                <span>Downstream: ${ev.downstreamIds.slice(0, 2).map(did => `<button type="button" class="intel-link" data-action="open-chronicle-event" data-id="${esc(did)}">${esc(did)}</button>`).join(' · ')}</span>
+              </div>
+            ` : ''}
+
+            ${(ev.characterIds.length || ev.locationIds.length || ev.polityIds.length) ? `
+              <div class="intel-entity-strip">
+                ${ev.characterIds.slice(0, 3).map(cid => {
+                  const ch = getCharacterById(cid);
+                  return ch ? `<button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="${esc(cid)}">${esc(ch.name)}</button>` : '';
+                }).join('')}
+                ${ev.locationIds.slice(0, 3).map(lid => {
+                  const loc = getSettlementById(lid);
+                  return loc ? `<button type="button" class="intel-entity-btn" data-action="focus-location" data-id="${esc(lid)}">${esc(loc.name)}</button>` : '';
+                }).join('')}
+                ${ev.polityIds.slice(0, 2).map(pid => {
+                  const pol = getPolityById(pid);
+                  return pol ? `<button type="button" class="intel-entity-btn muted" data-action="focus-polity" data-id="${esc(pid)}">${esc(pol.name)}</button>` : '';
+                }).join('')}
+              </div>
+            ` : ''}
+          </article>
+        `).join('') : '<div class="intel-empty">No Verified Reports match the selected filters.</div>'}
+      </div>
+    </div>
+
+    <details class="intel-collapsible">
+      <summary><span>Issue Sovereign Decree (Free-Text Parser)</span></summary>
+      <div class="intel-collapsible-body">
+        <p class="intel-note">Examples: "Muster 72h Black Banner", "Import 350 tonnes grain from Goldmere", "Deny Garam permit", "March to Frostgate".</p>
+        <form id="decreeForm" class="decree-form">
+          <input id="decreeInput" type="text" placeholder="Write sovereign decree…" aria-label="Sovereign decree">
+          <button type="submit" class="cmd-btn gold">Seal</button>
+        </form>
+      </div>
+    </details>
+
+    <details class="intel-collapsible">
+      <summary><span>Book I Pre-War Novel &amp; Campaign Destiny (${destiny.progress.length} Paths)</span></summary>
+      <div class="intel-collapsible-body">
+        <div class="action-row" style="margin-top:0;margin-bottom:10px">
+          <button type="button" class="cmd-btn gold" data-action="open-chronicle-book" data-book-tab="novel">Read Book I (18 Chapters)</button>
+          <button type="button" class="cmd-btn" data-action="export-illuminated-chronicle">Export Chronicle (.html)</button>
+        </div>
+        ${destiny.progress.map(ep => `
+          <div class="kv-row">
+            <span>${esc(ep.title)}</span>
+            <strong class="tabular">${esc(ep.status)}</strong>
+          </div>
+        `).join('')}
+      </div>
+    </details>
+  `;
+}

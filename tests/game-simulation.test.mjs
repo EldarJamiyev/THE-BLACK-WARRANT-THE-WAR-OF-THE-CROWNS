@@ -2252,6 +2252,247 @@ test('39. Sprint 4 Offline Zero-Network Default vs Live AI Strict Schema Validat
   configureGeminiBridge({ mode: 'offline_local', endpointUrl: null });
 });
 
+test('40. Sprint 5 Intelligence Selectors: Real State Binding, Command Separation & Graceful Unavailable Empty States', async () => {
+  const {
+    selectDailyBriefing,
+    selectRoyalDispatches,
+    selectPoliticalSituation,
+    selectEconomicSituation,
+    selectMilitarySituation,
+    selectAtlasLayerState,
+    selectLocationDossier
+  } = await import('../game/selectors/world-intelligence.js');
+
+  const sim = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
+  const beforeSnap = JSON.stringify(sim.state);
+
+  const briefing = selectDailyBriefing(sim);
+  assert.equal(briefing.available, true);
+  assert.equal(briefing.day, 1);
+  assert.ok(Array.isArray(briefing.shifts) && briefing.shifts.length >= 1);
+
+  const dispatches = selectRoyalDispatches(sim);
+  assert.equal(dispatches.available, true);
+  assert.ok(dispatches.items.length >= 1);
+  for (const d of dispatches.items) {
+    assert.ok(['Confirmed', 'Reported', 'Unverified Rumor'].includes(d.reliability), `Invalid dispatch reliability tag: ${d.reliability}`);
+  }
+
+  const pol = selectPoliticalSituation(sim);
+  assert.equal(pol.available, true);
+  assert.equal(pol.electorsRequired, 4);
+  assert.equal(pol.electorsTotal, 7);
+  assert.ok(pol.polities.some(p => p.id === 'garamov_domain'));
+  assert.ok(pol.polities.some(p => p.id === 'valedorn'));
+
+  const eco = selectEconomicSituation(sim);
+  assert.equal(eco.available, true);
+  assert.equal(eco.treasurySM, 38500);
+  assert.equal(eco.grainStoresT, 1900);
+  assert.ok(eco.routes.length >= 6);
+
+  // Strict canonical command separation: Black Banner (Eldar/Cedric) vs Garam Imperial Army (Rovan/Hadran)
+  const mil = selectMilitarySituation(sim);
+  assert.equal(mil.available, true);
+  assert.equal(mil.blackBannerCommand.mobilizedStrength, 200);
+  assert.equal(mil.blackBannerCommand.totalSworn, 1000);
+  assert.equal(mil.blackBannerCommand.secondInCommandId, 'cedric_ravenshield');
+  assert.equal(mil.garamImperialCommand.commanderId, 'hadran_keld');
+  assert.equal(mil.garamImperialCommand.exactFieldStrength.available, false, 'Untracked foreign Imperial muster strength must return unavailable instead of fabricated numbers');
+  assert.ok(mil.garamImperialCommand.exactFieldStrength.reason.length > 5);
+
+  const atlas = selectAtlasLayerState(sim);
+  assert.equal(atlas.available, true);
+  assert.ok(atlas.counts.settlements >= 15);
+  assert.ok(atlas.counts.disputedFrontiers >= 2);
+
+  const btDossier = selectLocationDossier(sim, 'blackthorne_keep');
+  assert.equal(btDossier.available, true);
+  assert.equal(btDossier.id, 'blackthorne_keep');
+  assert.ok(btDossier.connections.length >= 1);
+  assert.ok(btDossier.presentCharacters.some(c => c.id === 'aliya_jamiyeva'));
+
+  // Graceful unavailable states on missing/untracked entities (zero fabricated fallbacks)
+  assert.equal(selectDailyBriefing(null).available, false);
+  assert.equal(selectLocationDossier(sim, 'nonexistent_keep_xyz').available, false);
+
+  // Selectors must remain strictly read-only (zero state mutation)
+  assert.equal(JSON.stringify(sim.state), beforeSnap, 'Read-only intelligence selectors must never mutate simulation state');
+});
+
+test('41. Sprint 5 Unified Entity Deep-Linking (EntityNavigator) Across Dashboard, Dossier, Atlas & Chronicle', async () => {
+  const { EntityNavigator } = await import('../game/ui/entity-navigation.js');
+  const visits = [];
+  const nav = new EntityNavigator({
+    onOpenCharacterDossier: (id, meta) => visits.push({ kind: 'dossier', id, canGoBack: meta.canGoBack }),
+    onFocusLocation: (id) => visits.push({ kind: 'location', id }),
+    onFocusPolity: (id) => visits.push({ kind: 'polity', id }),
+    onOpenChronicle: (filters, opts) => visits.push({ kind: 'chronicle', filters, highlightEventId: opts.highlightEventId }),
+    onOpenCourtDashboard: (section) => visits.push({ kind: 'court', section }),
+    onOpenParley: (id) => visits.push({ kind: 'parley', id })
+  });
+
+  nav.openCourtDashboard('briefing');
+  nav.openCharacterDossier('aliya_jamiyeva');
+  nav.openCharacterDossier('rovan_iii');
+  nav.focusLocation('blackfen');
+  nav.openChronicle({ characterId: 'rovan_iii' }, { highlightEventId: 'ev_canon_dawn_watch' });
+
+  assert.equal(nav.canGoBack(), true);
+  assert.equal(visits.length, 5);
+  assert.equal(visits[1].kind, 'dossier');
+  assert.equal(visits[1].id, 'aliya_jamiyeva');
+  assert.equal(visits[2].id, 'rovan_iii');
+  assert.equal(visits[2].canGoBack, true);
+  assert.equal(visits[3].kind, 'location');
+  assert.equal(visits[3].id, 'blackfen');
+  assert.equal(visits[4].kind, 'chronicle');
+  assert.equal(visits[4].highlightEventId, 'ev_canon_dawn_watch');
+
+  // Back-navigation stack unwinds cleanly
+  assert.equal(nav.goBack(), true);
+  assert.equal(visits[visits.length - 1].kind, 'location');
+  assert.equal(visits[visits.length - 1].id, 'blackfen');
+
+  assert.equal(nav.goBack(), true);
+  assert.equal(visits[visits.length - 1].kind, 'dossier');
+  assert.equal(visits[visits.length - 1].id, 'rovan_iii');
+});
+
+test('42. Sprint 5 Interactive NPC Character Dossiers: Directed A->B vs B->A Edges, Epistemic Separation & Memory Ledger', async () => {
+  const { selectCharacterDossier } = await import('../game/selectors/world-intelligence.js');
+  const { renderCharacterDossierModalHTML } = await import('../game/ui/character-dossier.js');
+  const { recordDirectedRelationshipDelta } = await import('../game/living-realm.js');
+
+  const sim = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
+  recordDirectedRelationshipDelta(sim.state, 'rovan_iii', 'eldar_garamov', { trust: -14, rivalry: +12 }, {
+    id: 'test_frontier_clash',
+    label: 'Frostgate transit denied',
+    axis: 'trust',
+    delta: -14,
+    sourceEventId: 'ev_test'
+  });
+
+  const rovanDossier = selectCharacterDossier(sim, 'rovan_iii');
+  assert.equal(rovanDossier.available, true);
+  assert.equal(rovanDossier.id, 'rovan_iii');
+  const eldarRel = rovanDossier.relationships.find(r => r.otherId === 'eldar_garamov');
+  assert.ok(eldarRel, 'Rovan dossier must include directed relationship with Eldar');
+  assert.notEqual(eldarRel.outgoing.trust, eldarRel.incoming.trust, 'Bidirectional A->B vs B->A trust values must remain independent');
+
+  assert.ok(Array.isArray(rovanDossier.epistemic.establishedFacts) && rovanDossier.epistemic.establishedFacts.length >= 1);
+  assert.ok(Array.isArray(rovanDossier.epistemic.characterBeliefs) && rovanDossier.epistemic.characterBeliefs.length >= 1);
+  assert.equal(rovanDossier.epistemic.rumors.available, false);
+
+  const odranDossier = selectCharacterDossier(sim, 'odran_voss');
+  assert.ok(Array.isArray(odranDossier.epistemic.rumors) && odranDossier.epistemic.rumors.length >= 1);
+
+  assert.equal(selectCharacterDossier(sim, 'unknown_npc_999').available, false);
+
+  const html = renderCharacterDossierModalHTML(sim, 'rovan_iii', { canGoBack: true });
+  assert.ok(html.includes('Established Facts'));
+  assert.ok(html.includes('Character Beliefs'));
+  assert.ok(html.includes('Rumors / Unverified Intelligence'));
+  assert.ok(html.includes('data-action="open-dossier"'));
+  assert.ok(html.includes('data-action="nav-back"'));
+  assert.ok(html.includes('No Verified Reports'));
+});
+
+test('43. Sprint 5 Searchable & Filterable World Chronicle: Multi-Facet Filtering, Causal Links & Empty State', async () => {
+  const { selectFilteredChronicle } = await import('../game/selectors/world-intelligence.js');
+  const { renderWorldChronicleDrawerHTML } = await import('../game/ui/world-chronicle.js');
+
+  const sim = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
+  sim.enqueueCommand({ type: 'START_SIEGE', settlementId: 'blackfen' });
+  sim.stepDay(6);
+
+  const allFeed = selectFilteredChronicle(sim, {});
+  assert.equal(allFeed.available, true);
+  assert.ok(allFeed.totalCount >= 2);
+  assert.equal(allFeed.matchedCount, allFeed.totalCount);
+
+  const searchAldric = selectFilteredChronicle(sim, { query: 'Aldric' });
+  assert.ok(searchAldric.matchedCount >= 1);
+  assert.ok(searchAldric.entries.every(e => `${e.title} ${e.text} ${(e.rootCauses || []).join(' ')}`.toLowerCase().includes('aldric')));
+
+  const econOnly = selectFilteredChronicle(sim, { category: 'Economic' });
+  assert.ok(econOnly.entries.every(e => e.category === 'Economic'));
+
+  const confirmedOnly = selectFilteredChronicle(sim, { verificationStatus: 'Confirmed' });
+  assert.ok(confirmedOnly.matchedCount >= 1);
+  assert.ok(confirmedOnly.entries.every(e => e.verificationStatus === 'Confirmed'));
+
+  const valOnly = selectFilteredChronicle(sim, { polityId: 'valedorn' });
+  assert.ok(valOnly.matchedCount >= 1);
+  assert.ok(valOnly.entries.every(e => e.polityIds.includes('valedorn')));
+
+  const emptyHtml = renderWorldChronicleDrawerHTML(sim, { chronicleQuery: 'zzzz_no_such_chronicle_term_999' });
+  assert.ok(emptyHtml.includes('No Verified Reports match the selected filters.'));
+
+  const fullHtml = renderWorldChronicleDrawerHTML(sim, {});
+  assert.ok(fullHtml.includes('id="chronicleSearchInput"'));
+  assert.ok(fullHtml.includes('id="chronicleCategorySelect"'));
+  assert.ok(fullHtml.includes('id="chronicleVerificationSelect"'));
+  assert.ok(fullHtml.includes('data-action="open-dossier"') || fullHtml.includes('data-action="focus-polity"'));
+});
+
+test('44. Sprint 5 Parley Context/Error UI, Court Dashboard Render & 548+10 Story Cards + Save/Load Integrity', async () => {
+  const { selectParleyContextCue } = await import('../game/selectors/world-intelligence.js');
+  const { renderDialogueStageHTML, renderRoyalCourtDashboardHTML, renderAtlasOverlayControlsHTML, renderLocationDossierPanelHTML } = await import('../game/ui-hud.js');
+  const { RoleplayEngine } = await import('../game/roleplay-engine.js');
+  const { STORY_CARDS } = await import('../game/canon-data.js');
+  const { storyCardBridge } = await import('../game/story-card-bridge.js');
+
+  const sim = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
+  const rp = new RoleplayEngine(sim);
+  const parley = rp.openParley('aliya_jamiyeva');
+
+  const offlineCue = selectParleyContextCue(sim, 'aliya_jamiyeva', { modeBadge: 'OFFLINE_FALLBACK' });
+  assert.equal(offlineCue.available, true);
+  assert.equal(offlineCue.posture, 'Receptive / Loyal');
+  assert.equal(offlineCue.providerStatus.isOffline, true);
+  assert.equal(offlineCue.providerStatus.hasError, false);
+
+  const parleyErrHtml = renderDialogueStageHTML(parley, 'sovereign_law', [parley.speech], null, {
+    sim,
+    modeBadge: 'LIVE_OPENROUTER',
+    lastError: { code: 'HTTP_502', message: 'Upstream provider timed out.' }
+  });
+  assert.ok(parleyErrHtml.includes('parley-context-strip'));
+  assert.ok(parleyErrHtml.includes('Standing: Receptive / Loyal'));
+  assert.ok(parleyErrHtml.includes('Live AI Notice (HTTP_502)'));
+  assert.ok(parleyErrHtml.includes('data-action="offline-turn-fallback"'));
+  assert.ok(parleyErrHtml.includes('data-action="open-dossier"'));
+
+  const courtBriefHtml = renderRoyalCourtDashboardHTML(sim, { courtTab: 'briefing' });
+  const courtDispHtml = renderRoyalCourtDashboardHTML(sim, { courtTab: 'dispatches' });
+  const courtRealmHtml = renderRoyalCourtDashboardHTML(sim, { courtTab: 'realm_intel' });
+  assert.ok(courtBriefHtml.includes('Royal Court Intelligence Hub'));
+  assert.ok(courtDispHtml.includes('Royal Dispatches'));
+  assert.ok(courtRealmHtml.includes('Black Banner &amp; Garamov Domain'));
+  assert.ok(courtRealmHtml.includes('Garam Imperial Army'));
+
+  const overlayHtml = renderAtlasOverlayControlsHTML(sim);
+  const locHtml = renderLocationDossierPanelHTML(sim, 'blackthorne_keep');
+  assert.ok(overlayHtml.includes('data-action="toggle-atlas-overlay"'));
+  assert.ok(locHtml.includes('Blackthorne Keep'));
+  assert.ok(locHtml.includes('data-action="open-settlement-hub"'));
+
+  sim.stepDay(4);
+  const snap = sim.exportSnapshot();
+  const sim2 = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
+  sim2.importSnapshot(snap);
+  assert.equal(sim2.state.meta.totalDaysElapsed, sim.state.meta.totalDaysElapsed);
+  assert.equal(sim2.state.livingRealm.schemaVersion, 4);
+
+  assert.equal(STORY_CARDS.length, 10, 'All 10 runtime constitutional Story Cards must remain intact');
+  const raw548 = JSON.parse(fs.readFileSync(new URL('../adventure-USN2mtkSgpdm-story-cards-548.json', import.meta.url), 'utf8'));
+  const cardCount548 = Array.isArray(raw548) ? raw548.length : (Array.isArray(raw548.cards) ? raw548.cards.length : 0);
+  assert.equal(cardCount548, 548, 'All 548 Extended Story Cards must remain intact');
+  storyCardBridge.ingestArray(Array.isArray(raw548) ? raw548 : raw548.cards);
+  assert.equal(storyCardBridge.extendedCount, 548);
+});
+
 
 
 
