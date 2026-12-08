@@ -316,6 +316,8 @@ export class MultiChannelAudioEngine {
     this.musicMood = 'world';
     this.musicTimer = null;
     this.musicStep = 0;
+    this.musicPlaybackToken = 0;
+    this.musicSynthVoices = new Set();
   }
 
   hasUserActivation() {
@@ -697,43 +699,83 @@ export class MultiChannelAudioEngine {
     if (this.activeMusicTrackId === track.id && this.activeMusicEl && !this.activeMusicEl.paused) {
       return track;
     }
+
+    // A monotonically increasing token prevents a late play/error/ended event
+    // from an obsolete Audio element from taking ownership of the soundtrack.
+    const playbackToken = ++this.musicPlaybackToken;
     this.activeMusicTrackId = track.id;
     this.activeMusicTrack = track;
     this.recentMusicIds = [track.id, ...this.recentMusicIds.filter(id => id !== track.id)].slice(0, 5);
 
-    if (this.activeMusicEl) {
+    const previousMusicEl = this.activeMusicEl;
+    this.activeMusicEl = null;
+    if (previousMusicEl) {
       try {
-        this.activeMusicEl.pause();
+        previousMusicEl.pause();
+        previousMusicEl.currentTime = 0;
       } catch {}
-      this.activeMusicEl = null;
     }
 
-    if (this.muted || !this.hasUserActivation() || typeof Audio === 'undefined') {
+    if (this.muted || !this.hasUserActivation()) return track;
+
+    // Stop any still-ringing procedural fallback notes before handing the
+    // music bus to a real soundtrack file.
+    this.stopMusicScheduler();
+    if (typeof Audio === 'undefined') {
+      this.ensureMusicScheduler();
       return track;
     }
 
     try {
       const el = new Audio(encodeURI(track.path));
+      el.preload = 'auto';
       el.loop = false;
       const duckMult = this.isDucked ? dbToGain(-8) : 1.0;
       el.volume = Math.max(0, Math.min(1, this.volumes.master * this.volumes.music * duckMult));
+      this.activeMusicEl = el;
+
+      const isCurrentPlayback = () =>
+        this.musicPlaybackToken === playbackToken && this.activeMusicEl === el;
+
+      // A delayed media start must never resurrect an element that was replaced.
+      el.addEventListener('playing', () => {
+        if (!isCurrentPlayback()) {
+          try { el.pause(); } catch {}
+        }
+      }, { once: true });
+
       el.addEventListener('ended', () => {
-        // Rotate to the next contextual / unplayed track when a song finishes
-        const nextPool = SOUNDTRACK_16.filter(t => t.mood === this.musicMood && !this.recentMusicIds.includes(t.id));
+        if (!isCurrentPlayback()) return;
+        this.activeMusicEl = null;
+        const nextPool = SOUNDTRACK_16.filter(t =>
+          t.mood === this.musicMood && !this.recentMusicIds.includes(t.id)
+        );
         const nextTrack = nextPool[0] || SOUNDTRACK_16.find(t => t.id !== track.id) || track;
         this.setMusicTrack(nextTrack.id);
       }, { once: true });
-      this.activeMusicEl = el;
-      const p = el.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
+
+      el.addEventListener('error', () => {
+        if (!isCurrentPlayback()) return;
+        this.activeMusicEl = null;
+        this.ensureMusicScheduler();
+      }, { once: true });
+
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          if (!isCurrentPlayback()) {
+            try { el.pause(); } catch {}
+            return;
+          }
           this.activeMusicEl = null;
           this.ensureMusicScheduler();
         });
       }
     } catch {
-      this.activeMusicEl = null;
-      this.ensureMusicScheduler();
+      if (this.musicPlaybackToken === playbackToken) {
+        this.activeMusicEl = null;
+        this.ensureMusicScheduler();
+      }
     }
     return track;
   }
@@ -751,16 +793,41 @@ export class MultiChannelAudioEngine {
   }
 
   stopMusic() {
-    if (this.activeMusicEl) {
+    // Invalidate pending play() promises and media events before stopping the element.
+    this.musicPlaybackToken += 1;
+    const currentMusicEl = this.activeMusicEl;
+    this.activeMusicEl = null;
+    if (currentMusicEl) {
       try {
-        this.activeMusicEl.pause();
+        currentMusicEl.pause();
+        currentMusicEl.currentTime = 0;
       } catch {}
-      this.activeMusicEl = null;
     }
+    this.stopMusicScheduler();
+  }
+
+  registerMusicSynthVoice(oscillator, gainNode) {
+    const voice = { oscillator, gainNode };
+    this.musicSynthVoices.add(voice);
+    oscillator.addEventListener('ended', () => this.musicSynthVoices.delete(voice), { once: true });
+  }
+
+  stopMusicScheduler() {
     if (this.musicTimer) {
       clearInterval(this.musicTimer);
       this.musicTimer = null;
     }
+    if (this.ctx) {
+      const now = this.ctx.currentTime;
+      for (const voice of this.musicSynthVoices) {
+        try {
+          voice.gainNode.gain.cancelScheduledValues(now);
+          voice.gainNode.gain.setTargetAtTime(0.001, now, 0.015);
+          voice.oscillator.stop(now + 0.08);
+        } catch {}
+      }
+    }
+    this.musicSynthVoices.clear();
   }
 
   ensureMusicScheduler() {
@@ -795,6 +862,7 @@ export class MultiChannelAudioEngine {
         osc.connect(filt);
         filt.connect(g);
         g.connect(this.buses.music);
+        this.registerMusicSynthVoice(osc, g);
         osc.start(now);
         osc.stop(now + 4.5);
       }
@@ -817,6 +885,7 @@ export class MultiChannelAudioEngine {
         osc.connect(filt);
         filt.connect(g);
         g.connect(this.buses.music);
+        this.registerMusicSynthVoice(osc, g);
         osc.start(now);
         osc.stop(now + 1.9);
       }
@@ -832,6 +901,7 @@ export class MultiChannelAudioEngine {
         kg.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
         kick.connect(kg);
         kg.connect(this.buses.music);
+        this.registerMusicSynthVoice(kick, kg);
         kick.start(now);
         kick.stop(now + 0.30);
       }
