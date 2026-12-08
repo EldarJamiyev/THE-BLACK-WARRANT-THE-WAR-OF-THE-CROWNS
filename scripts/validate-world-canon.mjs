@@ -102,12 +102,28 @@ const charEntries = Object.values(artManifest.characters || {});
 const locEntries = Object.values(artManifest.locations || {});
 const facEntries = Object.values(artManifest.factions || {});
 const artEntries = [...charEntries, ...locEntries, ...facEntries];
-if (charEntries.length !== 58 || locEntries.length !== 11 || facEntries.length !== 8 || artEntries.length !== 77) {
-  fail(`Expected 77 organized artworks (58 char + 11 loc + 8 fac) in assets/art/manifest.json; found ${charEntries.length}/${locEntries.length}/${facEntries.length}`);
+if (charEntries.length !== 106 || locEntries.length !== 123 || facEntries.length !== 9 || artEntries.length !== 238) {
+  fail(`Expected 238 original artworks (106 char + 123 loc + 9 fac) in assets/art/manifest.json; found ${charEntries.length}/${locEntries.length}/${facEntries.length}`);
 }
+let webpCount = 0;
+const manifestPaths = new Set();
 for (const a of artEntries) {
   if (!fs.existsSync(a.path)) fail("Missing organized artwork file: " + a.path);
-  if (!a.webp || !fs.existsSync(a.webp)) fail("Missing compressed WebP artwork variant: " + a.webp);
+  manifestPaths.add(a.path);
+  if (a.webp) {
+    if (!fs.existsSync(a.webp)) fail("Missing compressed WebP artwork variant: " + a.webp);
+    webpCount++;
+  }
+}
+if (webpCount !== 77) {
+  fail(`Expected 77 derived WebP artwork variants in assets/art/manifest.json; found ${webpCount}`);
+}
+for (const dir of ["assets/art/characters", "assets/art/locations", "assets/art/factions"]) {
+  for (const f of fs.readdirSync(dir)) {
+    if (!/\.(jpe?g)$/i.test(f)) continue;
+    const rel = `${dir}/${f}`;
+    if (!manifestPaths.has(rel)) fail("Unmanifested original artwork on disk: " + rel);
+  }
 }
 
 // Check rich character SVG portraits & synchronized Evelia naming
@@ -367,5 +383,5 @@ for (const p of POLITIES) {
 
 pass("Exactly 10 Core Story Cards (game/canon-data.js) + 548 Extended Story Cards = 558 verified cards (normalized types).");
 pass("Unified 13-Polity registry, website open links, retrieval index, map, Atlas anchors, README, landing page, survey plate and CI are synchronized.");
-pass("77 organized JPG artworks + 77 WebP variants, 137 rich SVG portraits, 20 unique MPEG Layer III MP3s, and all pure-2D modules passed.");
+pass("238 original JPG/JPEG artworks (106 char + 123 loc + 9 fac) + 77 derived WebP variants, 95+ rich SVG portraits, 20 unique MPEG Layer III MP3s, and all pure-2D modules passed.");
 pass(`World partition verified: Steppe > Ashen > Garam > Ordel > Thornwald > Avarran, 12/12 required adjacencies, 0 Skeld mainland borders, ${GAZETTEER_LOCATIONS.length}/${GAZETTEER_LOCATIONS.length} settlements contained.`);

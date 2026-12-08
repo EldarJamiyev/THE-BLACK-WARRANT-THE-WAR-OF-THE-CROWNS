@@ -191,44 +191,129 @@ export class CognitiveNPCBrain {
   }
 
   /**
-   * Retrieve keyword-matched memories across the unlimited historical archiveLog & episodic ledger
-   * so events from hundreds of turns/days ago remain recallable.
+   * Retrieve contextually relevant memories across episodic ledger, semantic memories, and archiveLog.
+   * Ranks by keyword relevance, recency, salience, emotional impact, unresolved promises, and epistemic boundary.
    */
   getRelevantMemories(charId, queryText = '', limit = 5) {
     const rec = this.getRecord(charId);
-    const terms = String(queryText || '').toLowerCase().split(/\W+/).filter(w => w.length >= 4);
-    if (!terms.length || !Array.isArray(rec.archiveLog) || !rec.archiveLog.length) {
+    const currentDay = (this.state.meta?.totalDaysElapsed || 0) + 1;
+    const terms = [...new Set(String(queryText || '').toLowerCase().split(/\W+/).filter(w => w.length >= 3))];
+    const ep = getNpcEpistemicView(this.state, charId);
+    const knownSecretIds = new Set((ep?.knownSecrets || []).map(s => s.eventId).filter(Boolean));
+    const candidates = [];
+
+    const scoreTextMatch = (text) => {
+      if (!terms.length) return 0;
+      const hay = String(text || '').toLowerCase();
+      let hits = 0;
+      for (const t of terms) {
+        if (hay.includes(t)) hits++;
+      }
+      return hits * 3.0;
+    };
+
+    const recencyBoost = (day) => {
+      const age = Math.max(0, currentDay - (Number(day) || 1));
+      return Math.max(0, 2.2 - age * 0.045);
+    };
+
+    // 1. Episodic memories (promises, disputes, events, exchanges)
+    for (const m of (rec.episodic || [])) {
+      const summary = String(m.summary || '').trim();
+      if (!summary) continue;
+      // Respect epistemic secret boundary if tagged secret without holding the secret
+      const isSecretTagged = Array.isArray(m.tags) && m.tags.includes('secret');
+      if (isSecretTagged && m.sourceEventId && !knownSecretIds.has(m.sourceEventId)) continue;
+
+      const salience = Number(m.salience ?? m.importance ?? 0.6);
+      const emo = Math.abs(Number(m.emotionalImpact ?? 0));
+      const day = Number(m.day ?? m.issuedDay ?? 1);
+      const isUnresolvedPromise = String(m.kind || '').toUpperCase() === 'PROMISE' && !m.resolved;
+      const resolvedPenalty = m.resolved ? -1.8 : 0;
+      const kw = scoreTextMatch(`${summary} ${m.kind || ''} ${(m.tags || []).join(' ')}`);
+      const score = kw + salience * 4.0 + emo * 2.5 + recencyBoost(day) + (isUnresolvedPromise ? 3.5 : 0) + resolvedPenalty;
+      candidates.push({
+        score,
+        day,
+        key: summary.toLowerCase().slice(0, 64),
+        line: `[Day ${day}${isUnresolvedPromise ? ' · Unresolved Promise' : ''}] ${summary}`
+      });
+    }
+
+    // 2. Consolidated semantic memories (lasting beliefs & major milestones)
+    for (const sm of (rec.semanticMemories || [])) {
+      const summary = String(sm.summary || '').trim();
+      if (!summary) continue;
+      const salience = Number(sm.salience ?? 0.78);
+      const day = Number(sm.day ?? 1);
+      const kw = scoreTextMatch(`${summary} ${sm.category || ''}`);
+      const score = kw + salience * 4.4 + recencyBoost(day) * 0.8 + 0.8;
+      candidates.push({
+        score,
+        day,
+        key: summary.toLowerCase().slice(0, 64),
+        line: `[Belief · Day ${day}] ${summary}`
+      });
+    }
+
+    // 3. Historical verbatim archiveLog turns
+    for (let idx = 0; idx < (rec.archiveLog || []).length; idx++) {
+      const entry = rec.archiveLog[idx];
+      const hay = `${entry.player || ''} ${entry.npc || ''}`;
+      const kw = scoreTextMatch(hay);
+      if (terms.length && kw === 0) continue;
+      const day = Number(entry.day || 1);
+      const score = kw + recencyBoost(day) + 1.2;
+      const line = `Day ${day} (Turn ${entry.turn}): Eldar "${String(entry.player || '').slice(0, 80)}" -> ${String(entry.npc || '').slice(0, 110)}`;
+      candidates.push({
+        score,
+        day,
+        key: `arch_${entry.turn}_${idx}`,
+        line
+      });
+    }
+
+    if (!candidates.length) {
       return (rec.memories || []).slice(0, limit);
     }
-    const scored = rec.archiveLog.map((entry, idx) => {
-      const hay = `${entry.player} ${entry.npc}`.toLowerCase();
-      let score = 0;
-      for (const t of terms) if (hay.includes(t)) score += 2;
-      return { idx, score, line: `Day ${entry.day} (Turn ${entry.turn}): Eldar "${entry.player.slice(0, 80)}" -> ${entry.npc.slice(0, 110)}` };
-    }).filter(x => x.score > 0).sort((a, b) => b.score - a.score || b.idx - a.idx);
-    return scored.slice(0, limit).map(x => x.line);
+
+    candidates.sort((a, b) => b.score - a.score || b.day - a.day);
+    const seen = new Set();
+    const out = [];
+    for (const c of candidates) {
+      if (seen.has(c.key)) continue;
+      seen.add(c.key);
+      out.push(c.line);
+      if (out.length >= limit) break;
+    }
+    return out;
   }
 
   /**
-   * Reset a single character's accumulated chat transcript/memories back to clean canon Day 1 state
-   * (useful after an out-of-character or aligned cloud reply pollutes a character's ledger).
+   * Reset a single character's accumulated chat transcript, episodic/semantic memories,
+   * opinion modifiers, and directed relationship toward Eldar back to clean canon Day 1 state
+   * without affecting any other NPC.
    */
   clearCharacterMemory(charId) {
     this.ensureInitialized();
     const base = ALL_COGNITIVE_NPCS.find(c => c.id === charId);
     const initRel = base?.initialRelation || { trust: 50, standing: 50, deterrence: 50 };
-    const prev = this.state.npcMemories[charId] || {};
+    const defaultRespect = initRel.respect ?? Math.round((initRel.trust + initRel.standing) * 0.5);
+    const defaultLoyalty = initRel.loyalty ?? (base?.polityId === 'garamov_domain' ? 78 : 42);
+    const defaultAffection = initRel.affection ?? (charId === 'aliya_jamiyeva' ? 86 : 45);
+    const defaultFear = initRel.fear ?? Math.round((initRel.deterrence ?? 50) * 0.5);
+    const defaultResentment = initRel.resentment ?? 8;
+
     this.state.npcMemories[charId] = {
-      ...prev,
       id: charId,
       trust: initRel.trust,
       standing: initRel.standing,
       deterrence: initRel.deterrence,
-      respect: initRel.respect ?? Math.round((initRel.trust + initRel.standing) * 0.5),
-      loyalty: initRel.loyalty ?? (base?.polityId === 'garamov_domain' ? 78 : 42),
-      affection: initRel.affection ?? (charId === 'aliya_jamiyeva' ? 86 : 45),
-      fear: initRel.fear ?? Math.round((initRel.deterrence ?? 50) * 0.5),
-      resentment: initRel.resentment ?? 8,
+      respect: defaultRespect,
+      loyalty: defaultLoyalty,
+      affection: defaultAffection,
+      fear: defaultFear,
+      resentment: defaultResentment,
       memories: [
         base?.polityId === 'garamov_domain'
           ? 'Sworn to House Garamov at Blackthorne Keep.'
@@ -236,12 +321,36 @@ export class CognitiveNPCBrain {
       ],
       shortTerm: [],
       episodic: [],
+      semanticMemories: [],
       archiveLog: [],
       longTermSummary: '',
       turnCount: 0,
+      opinionModifiers: [
+        {
+          label: base?.polityId === 'garamov_domain' ? 'Blackthorne Oath' : 'Initial Diplomatic Stance',
+          delta: 0
+        }
+      ],
       innerThoughtRevealed: false
     };
     this.state.resolvedTopics[charId] = [];
+
+    // Also reset the Living Realm directed relationship edge (charId -> eldar_garamov) without touching other NPCs
+    const directedMap = this.state.livingRealm?.directedRelationships;
+    const edgeKey = `${charId}->eldar_garamov`;
+    if (directedMap && directedMap[edgeKey]) {
+      directedMap[edgeKey] = {
+        ...directedMap[edgeKey],
+        trust: initRel.trust,
+        respect: defaultRespect,
+        loyalty: defaultLoyalty,
+        affection: defaultAffection,
+        fear: defaultFear,
+        rivalry: defaultResentment,
+        activeModifiers: []
+      };
+    }
+
     return this.state.npcMemories[charId];
   }
 

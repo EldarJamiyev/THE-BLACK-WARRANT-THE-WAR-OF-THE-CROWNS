@@ -349,15 +349,11 @@ export function tickUtilityAIWeekly(state, graph, rng) {
     }
   }
 
-  // Slight organic political drift among undecided Electors unless player actively courts them
+  // Slight organic political drift among undecided Electors (capped at 68 — passive drift never auto-grants formal endorsement)
   for (const elector of state.politics.electors) {
     if (elector.leaning === 'undecided') {
       const drift = Math.round((rng() - 0.48) * 3);
-      elector.eldarSupport = Math.max(10, Math.min(95, elector.eldarSupport + drift));
-      if (elector.eldarSupport >= 72) {
-        elector.leaning = 'eldar_garamov';
-        events.push(`Elector shift: ${elector.name} (${elector.holder}) now leans toward recognizing Eldar Garamov.`);
-      }
+      elector.eldarSupport = Math.max(10, Math.min(68, elector.eldarSupport + drift));
     }
   }
 

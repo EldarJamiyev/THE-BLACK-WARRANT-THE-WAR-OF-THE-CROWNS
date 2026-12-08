@@ -862,7 +862,7 @@ The character system combines established dossiers, individual dialogue profiles
 
 ## Conversational profiles and memory
 
-The cognitive NPC engine contains **54 conversational profiles**, covering 42 canonical NPC profiles and 12 regional leaders. The wider Story Card library contains many more named characters and reference entries; a Story Card does not automatically imply an active autonomous agent.
+The cognitive NPC engine contains **99 conversational profiles** (87 canonical character profiles plus 12 regional leaders), with **36 autonomous Living Realm agents** taking scheduled strategic decisions. The wider Story Card library contains many more named characters and reference entries; a Story Card does not automatically imply an active autonomous agent.
 
 Each conversational profile can use three memory layers:
 
@@ -1045,7 +1045,7 @@ The repository includes locally hosted character, location, faction, battlefield
   <img src="./assets/art/characters/queen-isolde-valemont.jpg" alt="Queen Isolde Valemont" width="32%">
 </div>
 
-The organized art manifest indexes **77 artwork entries**: 58 character, 11 location, and 8 faction entries, with compressed WebP variants. The repository also contains a wider set of named character and location illustrations, thumbnail assets, and generated SVG portrait files.
+The organized art manifest (`assets/art/manifest.json`) indexes all **238 original JPG/JPEG artworks** (**106** characters and companions, **123** locations, and **9** factions), separately tracking **77 derived WebP variants** (58 portrait thumbnails, 11 location WebPs, and 8 faction WebPs) alongside generated SVG portrait files. Across the 120 canonical settlements, **119** have dedicated location plates (`saints_rest` currently uses a fallback scene plate).
 
 Character portraits use a multi-tier local fallback strategy:
 

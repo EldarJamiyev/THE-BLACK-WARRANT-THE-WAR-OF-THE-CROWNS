@@ -209,19 +209,24 @@ import {
   renderAISettingsModalHTML
 } from '../game/ui-hud.js';
 
-test('1. Organized Artwork Manifest & All 77 Local JPG Files + 77 WebPs Exist and Are Used in UI Codex', () => {
+test('1. Organized Artwork Manifest & All 238 Original Artworks + 77 Derived WebPs Exist and Are Used in UI Codex', () => {
   const manifest = JSON.parse(fs.readFileSync('assets/art/manifest.json', 'utf8'));
   const entries = [
     ...Object.values(manifest.characters || {}),
     ...Object.values(manifest.locations || {}),
     ...Object.values(manifest.factions || {})
   ];
-  assert.equal(entries.length, 77, 'Expected all 77 organized JPG artworks (58 char + 11 loc + 8 fac)');
+  assert.equal(entries.length, 238, 'Expected all 238 original artworks (106 char + 123 loc + 9 fac)');
+  let webpCount = 0;
   for (const item of entries) {
     assert.ok(fs.existsSync(item.path), `Missing artwork file: ${item.path}`);
     assert.ok(item.path.startsWith('assets/art/'), `Artwork must live inside assets/art/: ${item.path}`);
-    assert.ok(item.webp && fs.existsSync(item.webp), `Missing WebP variant: ${item.webp}`);
+    if (item.webp) {
+      assert.ok(fs.existsSync(item.webp), `Missing WebP variant: ${item.webp}`);
+      webpCount++;
+    }
   }
+  assert.equal(webpCount, 77, 'Expected 77 derived WebP variants (58 portrait thumbs + 11 location + 8 faction)');
   const assetPaths = [
     ...Object.values(ART_ASSETS.characters),
     ...Object.values(ART_ASSETS.locations),

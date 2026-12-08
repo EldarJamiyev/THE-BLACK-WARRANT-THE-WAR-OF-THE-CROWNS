@@ -315,6 +315,7 @@ export function buildCognitivePromptPacket({
   playerPrompt = '',
   playerInput = '',
   attachedEvidence = [],
+  rankedMemories = null,
   baselineReply = '',
   rpMode = 'say',
   mode,
@@ -465,9 +466,22 @@ export function buildCognitivePromptPacket({
   ];
 
   const domainPolitics = lr?.polityPolitics?.garamov_domain || null;
+  const speakerSettlement = lr?.settlementStates?.[resolvedChar?.locationId] || null;
+  const localSeatCondition = speakerSettlement ? {
+    id: speakerSettlement.id,
+    name: speakerSettlement.name,
+    scarcityLevel: Math.round(speakerSettlement.scarcityLevel || 0),
+    unrest: Math.round(speakerSettlement.unrest || 0),
+    underSiege: Boolean(speakerSettlement.underSiege),
+    garrisonReadiness: Math.round(speakerSettlement.garrisonReadiness || 0)
+  } : null;
   const disruptedCorridors = (lr?.tradeRoutes || [])
     .filter(r => r.status === 'disrupted' || r.status === 'blockaded')
+    .filter(r => resolvedChar?.polityId === 'garamov_domain' || r.nodes.includes(resolvedChar?.locationId) || knownEventIds.size > 0)
     .map(r => `${r.name} (${r.status}, ${Math.round(r.currentFlowRatio * 100)}% flow)`);
+  const mergedRecentMemories = Array.isArray(rankedMemories) && rankedMemories.length
+    ? [...rankedMemories, ...recalledLines].slice(0, 8)
+    : [...recalledLines, ...topSemantic.map(s => `[Belief] ${s.summary}`), ...(record?.memories || []).slice(0, 4)].slice(0, 8);
 
   return {
     speaker: {
@@ -506,7 +520,7 @@ export function buildCognitivePromptPacket({
       resentment: record?.resentment ?? 10,
       bondType: directedEdge?.bondType || 'diplomatic_peer',
       activeModifiers: (directedEdge?.activeModifiers || []).slice(0, 5),
-      recentMemories: [...recalledLines, ...(record?.memories || []).slice(0, 5)],
+      recentMemories: mergedRecentMemories,
       shortTermTurns: (record?.shortTerm || []).slice(-8),
       episodicPromises: topEpisodic,
       semanticMemories: topSemantic,
@@ -516,6 +530,7 @@ export function buildCognitivePromptPacket({
       knownFacts: (epistemicView.knownFacts || []).slice(0, 6),
       knownRumors: (epistemicView.knownRumors || []).slice(0, 4),
       knownSecrets: (epistemicView.knownSecrets || []).slice(0, 3),
+      localSeatCondition,
       relevantCausalEvents
     },
     worldContext: {

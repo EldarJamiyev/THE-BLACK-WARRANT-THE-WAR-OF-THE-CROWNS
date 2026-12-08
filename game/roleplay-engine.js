@@ -188,21 +188,26 @@ export class RoleplayEngine {
     m.mercy = Math.max(-100, Math.min(100, m.mercy + (moralityDelta.mercy || 0)));
     this.sim.awardSkillXp('diplomacy', 10);
 
-    // If speaking with an Elector, boost their Elector support directly!
+    // Parley warms personal rapport & political sympathy (capped at 68); formal Elector endorsement requires explicit embassy (COURT_ELECTOR) or constitutional compact
     const elector = this.sim.state.politics.electors.find(e => e.characterId === charId);
-    if (elector) {
-      elector.eldarSupport = Math.min(100, elector.eldarSupport + Math.max(4, Math.round((dTrust + dStanding) * 0.5)));
-      if (elector.eldarSupport >= 70) elector.leaning = 'eldar_garamov';
+    if (elector && (dTrust + dStanding) > 0) {
+      const cap = elector.leaning === 'eldar_garamov' ? 100 : 68;
+      const gain = Math.min(4, Math.max(1, Math.round((dTrust + dStanding) * 0.25)));
+      elector.eldarSupport = Math.min(cap, Math.max(elector.eldarSupport, elector.eldarSupport + gain));
     }
 
     const updated = this.brain.adjustRelations(charId, { trust: dTrust, standing: dStanding, deterrence: dDeterrence }, `Parley (${stanceId})`);
     this.brain.markTopicResolved(charId, topicId, `Resolved "${topicId.replace('topic_', '')}" via ${stanceId.replace(/_/g, ' ')}.`);
+    const topicLabelText = topicId.replace('topic_', '').replace(/_/g, ' ');
+    const rankedMemories = this.brain.getRelevantMemories(charId, topicLabelText, 5);
     const packet = buildCognitivePromptPacket({
       character,
       record: updated,
       simState: this.sim.state,
+      graph: this.sim.graph,
       stanceId,
-      topicLabel: topicId.replace('topic_', '').replace(/_/g, ' '),
+      topicLabel: topicLabelText,
+      rankedMemories,
       baselineReply: reply
     });
     const bridgeOut = synthesizeOfflineDialogue(packet);
@@ -238,6 +243,7 @@ export class RoleplayEngine {
       .filter(Boolean)
       .map(c => `Card #${c.id} (${c.evidenceTag}): ${c.summary}`);
 
+    const rankedMemories = this.brain.getRelevantMemories(charId, cleanText, 5);
     const aiOut = await generateCognitiveResponse({
       character,
       record,
@@ -249,6 +255,7 @@ export class RoleplayEngine {
       rpMode,
       variationSeed,
       attachedEvidence,
+      rankedMemories,
       allowOfflineFallback: Boolean(options.allowOfflineFallback)
     });
 
@@ -284,10 +291,12 @@ export class RoleplayEngine {
       episodicWrites: aiOut.memory_writes || []
     });
 
+    // Casual free-form chat warms personal trust & political sympathy (capped at 68) — NEVER auto-grants formal Elector endorsement!
     const elector = this.sim.state.politics.electors.find(e => e.characterId === charId);
     if (elector && (dTrust + dStanding) > 0) {
-      elector.eldarSupport = Math.min(100, elector.eldarSupport + Math.max(1, Math.round((dTrust + dStanding) * 0.4)));
-      if (elector.eldarSupport >= 70) elector.leaning = 'eldar_garamov';
+      const cap = elector.leaning === 'eldar_garamov' ? 100 : 68;
+      const sympathyGain = Math.min(3, Math.max(1, Math.round((dTrust + dStanding) * 0.25)));
+      elector.eldarSupport = Math.min(cap, Math.max(elector.eldarSupport, elector.eldarSupport + sympathyGain));
     }
 
     this.sim.awardSkillXp('diplomacy', 8);
@@ -417,10 +426,11 @@ export class RoleplayEngine {
     this.brain.markTopicResolved(charId, evidenceKey, `Confronted with Story Card #${card.id}: ${card.evidenceTag}.`);
     this.sim.awardSkillXp('archive', 14);
 
+    // Authenticated Story Card evidence strengthens legal case (up to 68) without unilaterally flipping formal Elector vote without formal embassy/legitimacy
     const elector = this.sim.state.politics.electors.find(e => e.characterId === charId);
     if (elector) {
-      elector.eldarSupport = Math.min(100, elector.eldarSupport + 8);
-      if (elector.eldarSupport >= 70) elector.leaning = 'eldar_garamov';
+      const cap = elector.leaning === 'eldar_garamov' ? 100 : 68;
+      elector.eldarSupport = Math.min(cap, Math.max(elector.eldarSupport, elector.eldarSupport + 6));
     }
 
     this.sim.logChronicle('Evidence Presented', `Presented Card #${card.id} (${card.evidenceTag}) to ${character.name}.`);
