@@ -184,6 +184,20 @@ export class TacticalBattleEngine {
     this.skillModifiers = options.skillModifiers || {};
     this.playerStrength = Math.max(160, options.playerStrength || 420);
     this.enemyEncircled = options.enemyEncircled ?? this.scenario.enemyEncircled;
+    this.campaignContext = {
+      operationalFatigue: Math.max(0, Math.min(100, Number(options.campaignContext?.operationalFatigue ?? 0))),
+      equipmentDurability: Math.max(0, Math.min(100, Number(options.campaignContext?.equipmentDurability ?? 98))),
+      activeOutfit: options.campaignContext?.activeOutfit || 'winter_cloak',
+      daysWithoutSupply: Math.max(0, Number(options.campaignContext?.daysWithoutSupply ?? 0)),
+      carriedGrainT: Number(options.campaignContext?.carriedGrainT ?? 22),
+      arrowsStock: Number(options.campaignContext?.arrowsStock ?? 18000),
+      weather: {
+        season: options.campaignContext?.weather?.season || 'Late Autumn',
+        isWinter: Boolean(options.campaignContext?.weather?.isWinter),
+        condition: options.campaignContext?.weather?.condition || 'Clear',
+        windPenalty: Number(options.campaignContext?.weather?.windPenalty ?? 0)
+      }
+    };
     this.terrain = buildBattleTerrain(this.scenario.terrainType);
 
     this.phase = 'deployment';
@@ -494,31 +508,49 @@ export class TacticalBattleEngine {
     const arch = Math.max(20, s - inf1 - inf2 - cav);
 
     const mods = this.skillModifiers || {};
-    const atkMult = 1 + Math.min(0.30, (mods.personalProwess || 0) * 0.012);
-    const defMult = 1 + Math.min(0.35, (mods.tacticalDefensePct || 0) / 100);
-    const spdMult = 1 + Math.min(0.25, (mods.marchSpeedPct || 0) / 100);
-    const moraleBonus = Math.min(12, Math.round((mods.bannerMoralePct || 0) * 0.45));
+    const cc = this.campaignContext || {};
+    const fatigue = cc.operationalFatigue || 0;
+    const durability = cc.equipmentDurability ?? 100;
+    const hungryDays = cc.daysWithoutSupply || 0;
+    const winterStorm = Boolean(cc.weather?.isWinter);
+    const outfit = cc.activeOutfit || 'winter_cloak';
+
+    const kitArmorMult = 0.78 + 0.22 * (durability / 100);
+    const outfitDefBonus = outfit === 'war_harness' ? 1.12 : 1.0;
+    const outfitSpdBonus = outfit === 'war_harness' ? 0.94 : 1.0;
+    const winterPen = (winterStorm && outfit !== 'winter_cloak') ? 1.0 : 0.35;
+    const winterSpeedMult = winterStorm ? (1 - 0.08 * winterPen) : 1.0;
+
+    const startStamina = Math.max(42, Math.min(100, Math.round(100 - fatigue * 0.55 - (winterStorm ? 6 * winterPen : 0))));
+    const supplyMoralePenalty = Math.min(24, hungryDays * 4);
+    const fatigueSpeedMult = fatigue > 50 ? Math.max(0.85, 1 - (fatigue - 50) * 0.003) : 1.0;
+
+    const atkMult = 1 + Math.min(0.30, (mods.personalProwess || 0) * 0.012) + (outfit === 'war_harness' ? 0.08 : 0);
+    const defMult = (1 + Math.min(0.35, (mods.tacticalDefensePct || 0) / 100)) * kitArmorMult * outfitDefBonus;
+    const spdMult = (1 + Math.min(0.25, (mods.marchSpeedPct || 0) / 100)) * outfitSpdBonus * winterSpeedMult * fatigueSpeedMult;
+    const moraleBonus = Math.min(12, Math.round((mods.bannerMoralePct || 0) * 0.45)) - supplyMoralePenalty;
+    const startAmmo = Math.max(12, Math.round((hungryDays > 0 ? 19 : 24) * Math.min(1, (cc.arrowsStock || 18000) / 6000)));
 
     const playerUnits = [
       this.makeUnit({
         id: 'p_1', side: 'player', division: 1, name: '1st Ironwatch Shieldwall',
         type: 'infantry', men: inf1, x: 420, y: 430, facing: 0,
-        formation: 'shieldwall', attack: Math.round(26 * atkMult), defense: Math.round(30 * defMult), speed: Math.round(58 * spdMult), morale: Math.min(100, 96 + moraleBonus), stamina: 100
+        formation: 'shieldwall', attack: Math.round(26 * atkMult), defense: Math.round(30 * defMult), speed: Math.round(58 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
         id: 'p_2', side: 'player', division: 2, name: '2nd Nightfall Breach',
         type: 'heavy_infantry', men: inf2, x: 420, y: 570, facing: 0,
-        formation: 'close', attack: Math.round(32 * atkMult), defense: Math.round(26 * defMult), speed: Math.round(56 * spdMult), morale: Math.min(100, 96 + moraleBonus), stamina: 100
+        formation: 'close', attack: Math.round(32 * atkMult), defense: Math.round(26 * defMult), speed: Math.round(56 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
         id: 'p_3', side: 'player', division: 3, name: '3rd Ravenshield Lancers',
         type: 'cavalry', men: cav, x: 340, y: 310, facing: 0,
-        formation: 'close', attack: Math.round(34 * atkMult), defense: Math.round(20 * defMult), speed: Math.round(108 * spdMult), morale: Math.min(100, 94 + moraleBonus), stamina: 100
+        formation: 'close', attack: Math.round(34 * atkMult), defense: Math.round(20 * defMult), speed: Math.round(108 * spdMult), morale: Math.max(34, Math.min(100, 94 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
         id: 'p_4', side: 'player', division: 4, name: '4th Frostbow Archers',
         type: 'archers', men: arch, x: 290, y: 500, facing: 0,
-        formation: 'loose', attack: Math.round(24 * atkMult), defense: Math.round(12 * defMult), speed: Math.round(62 * spdMult), morale: Math.min(100, 92 + moraleBonus), stamina: 100, ammo: 24, maxAmmo: 24, fireAtWill: true
+        formation: 'loose', attack: Math.round(24 * atkMult), defense: Math.round(12 * defMult), speed: Math.round(62 * spdMult), morale: Math.max(34, Math.min(100, 92 + moraleBonus)), stamina: startStamina, ammo: startAmmo, maxAmmo: 24, fireAtWill: true
       })
     ];
 
@@ -1149,7 +1181,16 @@ export class TacticalBattleEngine {
       ctx.fillRect(-form.w / 2, -form.h / 2, form.w, form.h);
       ctx.strokeRect(-form.w / 2, -form.h / 2, form.w, form.h);
 
-      // Directional facing banner chevron + fluttering war pennant
+      // Directional facing wedge (front arc & flank clarity) + chevron + fluttering war pennant
+      ctx.save();
+      ctx.fillStyle = u.side === 'player' ? 'rgba(212, 179, 110, 0.14)' : 'rgba(223, 140, 143, 0.12)';
+      ctx.beginPath();
+      ctx.moveTo(form.w / 2, 0);
+      ctx.arc(form.w / 2, 0, form.w * 0.72, -0.45, 0.45);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
       ctx.fillStyle = strokeBase;
       ctx.beginPath();
       ctx.moveTo(form.w / 2 + 9, 0);
@@ -1217,17 +1258,20 @@ export class TacticalBattleEngine {
       }
       ctx.restore();
 
-      // Morale bar & troop strength label
+      // Dual stacked Morale + Stamina micro-bars & formation tag
       const barW = 58;
       ctx.fillStyle = '#0c0e12';
-      ctx.fillRect(-barW / 2, -form.h / 2 - 14, barW, 5);
+      ctx.fillRect(-barW / 2, -form.h / 2 - 18, barW, 9);
       ctx.fillStyle = u.morale > 40 ? '#57b278' : '#d65f5f';
-      ctx.fillRect(-barW / 2, -form.h / 2 - 14, barW * (u.morale / 100), 5);
+      ctx.fillRect(-barW / 2, -form.h / 2 - 18, barW * (u.morale / 100), 4.5);
+      ctx.fillStyle = u.stamina > 35 ? '#64b5d6' : '#d49a4c';
+      ctx.fillRect(-barW / 2, -form.h / 2 - 13, barW * ((u.stamina ?? 100) / 100), 4);
 
+      const formShort = u.formation === 'shieldwall' ? 'SHD' : u.formation === 'square' ? 'SQR' : u.formation === 'loose' ? 'LSE' : 'CLS';
       ctx.fillStyle = '#ece5d5';
       ctx.font = '700 12px monospace';
       ctx.textAlign = 'center';
-      const divTag = u.side === 'player' ? `[${u.division}] ` : '';
+      const divTag = u.side === 'player' ? `[${u.division}:${formShort}] ` : `[${formShort}] `;
       ctx.fillText(`${divTag}${u.men}/${u.maxMen}`, 0, form.h / 2 + 16);
       if (u.routed) {
         ctx.fillStyle = '#f29c9c';
@@ -1363,6 +1407,28 @@ export class TacticalBattleEngine {
     drawPlaque(22, 18, false, 'THE BLACK BANNER', pMen, pBanner, '#d4b36e');
     if (!this.showRadar) {
       drawPlaque(BATTLE_W - 254, 18, true, (enemyPol?.shortName || this.scenario.enemyName || 'HOSTILES').toUpperCase(), eMen, eBanner, enemyPol?.border || '#df6c6f');
+    }
+
+    // Center Campaign Condition Briefing Strip (connects live fatigue, durability, rations & winter weather)
+    const cc = this.campaignContext;
+    if (cc) {
+      const stripW = 480;
+      const stripX = (BATTLE_W - stripW) * 0.5;
+      const lowKit = (cc.equipmentDurability ?? 100) < 55;
+      const stripText = `Fatigue ${cc.operationalFatigue}% · Kit ${cc.equipmentDurability}%${lowKit ? ' (WORN)' : ''} · ${cc.daysWithoutSupply > 0 ? `${cc.daysWithoutSupply}d Hungry` : 'Full Rations'} · ${cc.weather?.season || 'Late Autumn'}`;
+      ctx.save();
+      ctx.fillStyle = 'rgba(11, 14, 20, 0.86)';
+      ctx.strokeStyle = lowKit || cc.daysWithoutSupply > 0 ? '#d97a6c' : 'rgba(212, 179, 110, 0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(stripX, 18, stripW, 28, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = lowKit || cc.daysWithoutSupply > 0 ? '#f4b5aa' : '#e6d8b4';
+      ctx.font = '600 11.5px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(stripText, BATTLE_W * 0.5, 36);
+      ctx.restore();
     }
   }
 }

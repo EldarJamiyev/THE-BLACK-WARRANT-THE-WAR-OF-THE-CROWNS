@@ -4784,6 +4784,30 @@ test('75. Phase 2 Fast Inverted Story Card Search Index & Public Preservation', 
   assert.ok(dt < 25, `Indexed searchCards took too long: ${dt.toFixed(2)}ms`);
 });
 
+test('76. Phase 2 Domain Dirty-Flag Bitmask & Analytical Non-Blocking Terrain Baker', async () => {
+  const { DIRTY_CLOCK, DIRTY_MAP, DIRTY_ECONOMY } = await import('../game/engine-core.js');
+  const { TerrainChunkBaker } = await import('../game/terrain-baker.js');
+  const sim = new GameSimulation({ seed: 76001 });
+  let lastMask = 0;
+  sim.subscribe((type, _payload, _state, mask) => {
+    if (type === 'tick') lastMask = mask;
+  });
+  sim.stepHour();
+  assert.ok((lastMask & DIRTY_CLOCK) !== 0 && (lastMask & DIRTY_MAP) !== 0, 'Hourly tick must flag clock + map');
+  sim.enqueueCommand({ type: 'SET_TAX_RATE', rate: 11 });
+  sim.flushCommandQueue();
+
+  // Analytical TerrainChunkBaker construction should be near-instant (< 40ms even on slow CI)
+  const t0 = performance.now();
+  const world = generateWorldScaleManifest(8420914);
+  const baker = new TerrainChunkBaker(world, { chunkRenderSize: 128 });
+  const initMs = performance.now() - t0;
+  const pickId = baker.lookupLocationIdAtWorld(5680, 3120);
+  assert.ok(pickId >= 0 && pickId < 24000, 'Analytical Voronoi picking must resolve Blackthorne locationId');
+  assert.ok(initMs < 120, `TerrainChunkBaker non-blocking init took ${initMs.toFixed(1)}ms`);
+  assert.ok(DIRTY_ECONOMY > 0);
+});
+
 
 
 

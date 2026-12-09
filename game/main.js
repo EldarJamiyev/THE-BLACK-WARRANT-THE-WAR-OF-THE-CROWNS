@@ -2122,13 +2122,27 @@ class BlackWarrantApp {
     const enemyPolity = locationId
       ? (CANON_SETTLEMENTS.find(s => s.id === resolveLocationId(locationId))?.polityId || 'valedorn')
       : 'valedorn';
+    const bb = this.sim.state.logistics.blackBanner;
+    const eq = this.sim.state.logistics.equipment;
+    const pp = this.sim.state.logistics.playerParty;
+    const activeOutfit = eq?.activeOutfit || 'winter_cloak';
+    const maxSafeDays = this.sim.state.weather?.isWinter ? 18 : 30;
     this.activeBattle = new TacticalBattleEngine({
       scenarioId,
       locationId,
       playerPolityId: 'black_banner',
       enemyPolityId: enemyPolity === 'garamov_domain' ? 'garam' : enemyPolity,
-      playerStrength: Math.max(200, this.sim.state.logistics.blackBanner.mobilizedStrength),
+      playerStrength: Math.max(200, bb.mobilizedStrength),
       skillModifiers: this.sim.getActiveSkillModifiers(),
+      campaignContext: {
+        operationalFatigue: Math.round(bb.operationalFatigue ?? bb.fatigue ?? 0),
+        equipmentDurability: Math.round(eq?.durability?.[activeOutfit] ?? 95),
+        activeOutfit,
+        daysWithoutSupply: Math.max(pp.daysWithoutSupply || 0, Math.max(0, (pp.continuousFieldDays || 0) - maxSafeDays)),
+        carriedGrainT: Number(pp.carriedGrainT || bb.carriedGrainT || 22),
+        arrowsStock: Number(bb.arrowsStock || 18000),
+        weather: { ...this.sim.state.weather }
+      },
       onBannerLoad: () => { this.battleDirty = true; }
     });
     this.battleDirty = true;
