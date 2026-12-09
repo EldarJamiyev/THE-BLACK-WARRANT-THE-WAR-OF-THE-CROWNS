@@ -82,6 +82,42 @@ import {
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
 
+export const DIRTY_CLOCK     = 1 << 0;
+export const DIRTY_ECONOMY   = 1 << 1;
+export const DIRTY_LOGISTICS = 1 << 2;
+export const DIRTY_POLITICS  = 1 << 3;
+export const DIRTY_DYNASTY   = 1 << 4;
+export const DIRTY_NPC       = 1 << 5;
+export const DIRTY_CHRONICLE = 1 << 6;
+export const DIRTY_ALERTS    = 1 << 7;
+export const DIRTY_MAP       = 1 << 8;
+export const DIRTY_SELECTION = 1 << 9;
+export const DIRTY_ALL       = 0x3ff;
+
+const COMMAND_DIRTY_MASK = Object.freeze({
+  SET_TAX_RATE: DIRTY_ECONOMY,
+  IMPORT_GRAIN: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_CHRONICLE,
+  QUEUE_BUILDING: DIRTY_ECONOMY | DIRTY_CHRONICLE,
+  BUY_IRON_STOCK: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_CHRONICLE,
+  REPAIR_EQUIPMENT: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_CHRONICLE,
+  SWITCH_OUTFIT: DIRTY_LOGISTICS,
+  MUSTER_BANNER: DIRTY_LOGISTICS | DIRTY_ALERTS | DIRTY_CHRONICLE,
+  CALL_RESERVISTS: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_CHRONICLE,
+  MARCH_TO: DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_SELECTION,
+  TOGGLE_DELEGATION: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_DYNASTY,
+  ISSUE_DIPLOMATIC_PERMIT: DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE,
+  REVOKE_DIPLOMATIC_PERMIT: DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE,
+  TOGGLE_DOMAIN_PERMIT: DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE,
+  COURT_ELECTOR: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
+  RESOLVE_HIGH_COURT: DIRTY_POLITICS | DIRTY_ECONOMY | DIRTY_CHRONICLE,
+  RESPOND_TO_PACT: DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_ALERTS,
+  BREACH_PACT: DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_ALERTS,
+  START_SIEGE: DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_MAP | DIRTY_ALERTS,
+  ASSAULT_SIEGE: DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_MAP | DIRTY_ALERTS,
+  LIFT_SIEGE: DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_ALERTS,
+  RESOLVE_DILEMMA: DIRTY_ALL
+});
+
 export const CAMPAIGN_ENDINGS = Object.freeze([
   {
     id: 'crown_recognition',
@@ -127,9 +163,20 @@ export class GameSimulation {
     this._unclaimedFlushResults = [];
     this.lastCommandResult = null;
     this._lastDecreeOk = false;
+    this._dirtyMask = DIRTY_ALL;
     this.listeners = new Set();
 
     this.state = this.createInitialState(options);
+  }
+
+  markDirty(mask = DIRTY_ALL) {
+    this._dirtyMask = (this._dirtyMask || 0) | (mask || 0);
+  }
+
+  consumeDirtyMask() {
+    const m = this._dirtyMask || DIRTY_CLOCK;
+    this._dirtyMask = 0;
+    return m;
   }
 
   _initSeededRng(seed, fastForwardCalls = 0) {
@@ -311,8 +358,9 @@ export class GameSimulation {
     return () => this.listeners.delete(fn);
   }
 
-  emit(eventType, payload) {
-    for (const fn of this.listeners) fn(eventType, payload, this.state);
+  emit(eventType, payload, extraMask = null) {
+    const dirtyMask = extraMask !== null ? extraMask : (this._dirtyMask || DIRTY_ALL);
+    for (const fn of this.listeners) fn(eventType, payload, this.state, dirtyMask);
   }
 
   enqueueCommand(cmd) {
@@ -1234,10 +1282,13 @@ export class GameSimulation {
     }
     this.lastCommandResult = resultRecord;
 
+    if (commandApplied) {
+      this.markDirty(COMMAND_DIRTY_MASK[cmd.type] || DIRTY_ALL);
+    }
     if (feedback) {
       this.emit('feedback', { message: feedback, cmd, result: resultRecord });
     }
-    this.emit('stateChanged', this.state);
+    this.emit('stateChanged', this.state, this.consumeDirtyMask());
     return commandApplied;
   }
 
@@ -1476,9 +1527,13 @@ export class GameSimulation {
           throw new Error(`Simulation invariant violation on Day ${(s.meta.totalDaysElapsed || 0) + 1}: ${invCheck.errors.join('; ')}`);
         }
       }
+      this.markDirty(DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_DYNASTY | DIRTY_NPC | DIRTY_ALERTS);
     }
 
-    this.emit('tick', s);
+    this.markDirty(DIRTY_CLOCK | DIRTY_MAP);
+    if (logEvents.length > 0) this.markDirty(DIRTY_LOGISTICS | DIRTY_CHRONICLE);
+    if (partyNotes.length > 0) this.markDirty(DIRTY_ALERTS | DIRTY_CHRONICLE | DIRTY_LOGISTICS);
+    this.emit('tick', s, this.consumeDirtyMask());
   }
 
   stepDay(days = 1) {
@@ -2236,7 +2291,8 @@ export class GameSimulation {
     this.state.meta.lastDailyChecksum = computeDailyStateChecksum(this.state);
     this.state.meta.lastInvariantStatus = this.validateInvariants();
 
-    this.emit('stateChanged', this.state);
+    this.markDirty(DIRTY_ALL);
+    this.emit('stateChanged', this.state, this.consumeDirtyMask());
     return this.state;
   }
 }

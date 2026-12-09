@@ -165,6 +165,7 @@ export class WorldMapRenderer {
     };
     this.hoveredLocId = -1;
     this.hoveredSettlementId = null;
+    this.hoveredRoutePreview = null;
     this.selectedSettlementId = 'blackthorne_keep';
     this.useNatoCounters = false;
 
@@ -180,9 +181,11 @@ export class WorldMapRenderer {
     this.animTime = 0;
     this.lastFrameRenderMs = 0.8;
     this.lastPlacedLabels = [];
+    this._labelBuckets = new Map();
     this.locationImageCache = new Map();
     this.bannerImgCache = new Map();
     this.roadCache = null;
+    this.staticVectorBatches = null;
     this.panVelX = 0;
     this.panVelY = 0;
     this.zoomAnchorClientX = null;
@@ -214,6 +217,35 @@ export class WorldMapRenderer {
       this.bannerImgCache.set(key, rec);
     }
     return rec.loaded && !rec.failed && rec.img.naturalWidth > 0 ? rec.img : null;
+  }
+
+  getCachedStaticVectorBatches() {
+    if (this.staticVectorBatches || typeof Path2D === 'undefined') return this.staticVectorBatches;
+    const riverCore = new Path2D();
+    for (const river of MAJOR_RIVERS) {
+      const pts = river.points;
+      if (!pts || pts.length < 2) continue;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i];
+        const p1 = pts[i + 1];
+        const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * ((i % 2 === 0 ? 1 : -1) * 0.14);
+        const cpy = (p0.y + p1.y) * 0.5 - (p1.x - p0.x) * ((i % 2 === 0 ? 1 : -1) * 0.14);
+        riverCore.moveTo(p0.x, p0.y);
+        riverCore.quadraticCurveTo(cpx, cpy, p1.x, p1.y);
+      }
+    }
+    const imperialHighway = new Path2D();
+    for (const edge of ROUTE_EDGES) {
+      if (edge.sealed || edge.tier !== 'imperial') continue;
+      const a = this.sim?.graph?.getNode?.(edge.from);
+      const b = this.sim?.graph?.getNode?.(edge.to);
+      if (!a || !b) continue;
+      const { cp1, cp2 } = computeCurvedEdgeControlPoints(a, b, edge);
+      imperialHighway.moveTo(a.x, a.y);
+      imperialHighway.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, b.x, b.y);
+    }
+    this.staticVectorBatches = { riverCore, imperialHighway };
+    return this.staticVectorBatches;
   }
 
   /**
@@ -802,56 +834,66 @@ export class WorldMapRenderer {
       ctx.stroke();
     }
 
-    // 4. Multi-Pass Sculpted River Channels, Pebble Shoals & Current Ribbons
+    // 4. Multi-Pass Sculpted River Channels, Pebble Shoals & Current Ribbons (Batched Path2D at Tier 1)
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     const riverScaleNorm = Math.max(0.45, Math.sqrt(this.scale) * 1.10);
-    for (const river of MAJOR_RIVERS) {
-      const pts = river.points;
-      if (pts.length < 2) continue;
+    const vecBatches = this.getCachedStaticVectorBatches();
+    if (tier === 1 && vecBatches?.riverCore) {
+      const rw = 26 / riverScaleNorm;
+      ctx.strokeStyle = isParchment ? 'rgba(54, 42, 30, 0.58)' : 'rgba(8, 18, 26, 0.80)';
+      ctx.lineWidth = rw * 1.45;
+      ctx.stroke(vecBatches.riverCore);
+      ctx.strokeStyle = isParchment ? 'rgba(66, 102, 112, 0.84)' : 'rgba(28, 86, 114, 0.90)';
+      ctx.lineWidth = rw * 0.86;
+      ctx.stroke(vecBatches.riverCore);
+      ctx.strokeStyle = isParchment ? 'rgba(116, 152, 158, 0.56)' : 'rgba(78, 166, 198, 0.58)';
+      ctx.lineWidth = rw * 0.36;
+      ctx.stroke(vecBatches.riverCore);
+    } else {
+      for (const river of MAJOR_RIVERS) {
+        const pts = river.points;
+        if (pts.length < 2) continue;
 
-      for (let i = 0; i < pts.length - 1; i++) {
-        const p0 = pts[i];
-        const p1 = pts[i + 1];
-        if (Math.max(p0.x, p1.x) < minWX - 120 || Math.min(p0.x, p1.x) > maxWX + 120 ||
-            Math.max(p0.y, p1.y) < minWY - 120 || Math.min(p0.y, p1.y) > maxWY + 120) {
-          continue;
-        }
-        const segW = ((p0.w + p1.w) * 0.5) / riverScaleNorm;
-        const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * ((i % 2 === 0 ? 1 : -1) * 0.14);
-        const cpy = (p0.y + p1.y) * 0.5 - (p1.x - p0.x) * ((i % 2 === 0 ? 1 : -1) * 0.14);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i];
+          const p1 = pts[i + 1];
+          if (Math.max(p0.x, p1.x) < minWX - 120 || Math.min(p0.x, p1.x) > maxWX + 120 ||
+              Math.max(p0.y, p1.y) < minWY - 120 || Math.min(p0.y, p1.y) > maxWY + 120) {
+            continue;
+          }
+          const segW = ((p0.w + p1.w) * 0.5) / riverScaleNorm;
+          const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * ((i % 2 === 0 ? 1 : -1) * 0.14);
+          const cpy = (p0.y + p1.y) * 0.5 - (p1.x - p0.x) * ((i % 2 === 0 ? 1 : -1) * 0.14);
 
-        // Pass 1: Riparian dark bank / carved shadow
-        ctx.strokeStyle = isParchment ? 'rgba(54, 42, 30, 0.58)' : 'rgba(8, 18, 26, 0.80)';
-        ctx.lineWidth = segW * 1.52;
-        ctx.beginPath();
-        ctx.moveTo(p0.x, p0.y);
-        ctx.quadraticCurveTo(cpx, cpy, p1.x, p1.y);
-        ctx.stroke();
+          ctx.strokeStyle = isParchment ? 'rgba(54, 42, 30, 0.58)' : 'rgba(8, 18, 26, 0.80)';
+          ctx.lineWidth = segW * 1.52;
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.quadraticCurveTo(cpx, cpy, p1.x, p1.y);
+          ctx.stroke();
 
-        // Pass 2: Pebbled/muddy shoreline verge
-        if (tier >= 2) {
           ctx.strokeStyle = isParchment ? 'rgba(136, 118, 86, 0.55)' : 'rgba(42, 62, 68, 0.65)';
           ctx.lineWidth = segW * 1.16;
           ctx.stroke();
+
+          ctx.strokeStyle = isParchment ? 'rgba(66, 102, 112, 0.84)' : 'rgba(28, 86, 114, 0.90)';
+          ctx.lineWidth = segW * 0.86;
+          ctx.stroke();
+
+          ctx.strokeStyle = isParchment ? 'rgba(116, 152, 158, 0.56)' : 'rgba(78, 166, 198, 0.58)';
+          ctx.lineWidth = segW * 0.36;
+          ctx.stroke();
         }
-
-        // Pass 3: Deep sapphire water channel
-        ctx.strokeStyle = isParchment ? 'rgba(66, 102, 112, 0.84)' : 'rgba(28, 86, 114, 0.90)';
-        ctx.lineWidth = segW * 0.86;
-        ctx.stroke();
-
-        // Pass 4: Crisp center flow highlight + animated wave glints
-        ctx.strokeStyle = isParchment ? 'rgba(116, 152, 158, 0.56)' : 'rgba(78, 166, 198, 0.58)';
-        ctx.lineWidth = segW * 0.36;
-        ctx.stroke();
-      }
-      if (tier >= 2) {
         ctx.strokeStyle = isParchment ? 'rgba(248, 240, 218, 0.34)' : 'rgba(198, 238, 252, 0.42)';
         ctx.lineWidth = Math.max(1.4, 1.4 / this.scale);
         for (let i = 0; i < pts.length - 1; i++) {
           const p0 = pts[i];
           const p1 = pts[i + 1];
+          if (Math.max(p0.x, p1.x) < minWX - 80 || Math.min(p0.x, p1.x) > maxWX + 80 ||
+              Math.max(p0.y, p1.y) < minWY - 80 || Math.min(p0.y, p1.y) > maxWY + 80) {
+            continue;
+          }
           const phase = ((this.animTime * 0.22) + i * 0.37) % 1;
           const ip = 1 - phase;
           const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * ((i % 2 === 0 ? 1 : -1) * 0.14);
@@ -1276,11 +1318,49 @@ export class WorldMapRenderer {
     const isNarrow = viewW < 700;
     const uiScale = isNarrow ? 0.58 : 1.0;
 
+    // O(1) spatial hash grid for label placement instead of linear O(N^2) scanning
+    const labelBuckets = this._labelBuckets;
+    labelBuckets.clear();
+    const bucketCellW = Math.max(80, 260 / Math.max(0.08, this.scale));
+    const bucketCellH = Math.max(40, 120 / Math.max(0.08, this.scale));
+    const registerLabelBox = (boxObj) => {
+      const idx = placedLabelBoxes.length;
+      placedLabelBoxes.push(boxObj);
+      const bx0 = Math.floor(boxObj.x1 / bucketCellW);
+      const bx1 = Math.floor(boxObj.x2 / bucketCellW);
+      const by0 = Math.floor(boxObj.y1 / bucketCellH);
+      const by1 = Math.floor(boxObj.y2 / bucketCellH);
+      for (let by = by0; by <= by1; by++) {
+        for (let bx = bx0; bx <= bx1; bx++) {
+          const bk = (by * 4096) + bx;
+          let arr = labelBuckets.get(bk);
+          if (!arr) {
+            arr = [];
+            labelBuckets.set(bk, arr);
+          }
+          arr.push(idx);
+        }
+      }
+    };
     const boxesOverlap = (x1, y1, x2, y2, pad = 0) => {
-      for (let bi = 0; bi < placedLabelBoxes.length; bi++) {
-        const b = placedLabelBoxes[bi];
-        if ((x1 - pad) < b.x2 && (x2 + pad) > b.x1 && (y1 - pad) < b.y2 && (y2 + pad) > b.y1) {
-          return true;
+      const px1 = x1 - pad;
+      const py1 = y1 - pad;
+      const px2 = x2 + pad;
+      const py2 = y2 + pad;
+      const bx0 = Math.floor(px1 / bucketCellW);
+      const bx1 = Math.floor(px2 / bucketCellW);
+      const by0 = Math.floor(py1 / bucketCellH);
+      const by1 = Math.floor(py2 / bucketCellH);
+      for (let by = by0; by <= by1; by++) {
+        for (let bx = bx0; bx <= bx1; bx++) {
+          const arr = labelBuckets.get((by * 4096) + bx);
+          if (!arr) continue;
+          for (let i = 0; i < arr.length; i++) {
+            const b = placedLabelBoxes[arr[i]];
+            if (px1 < b.x2 && px2 > b.x1 && py1 < b.y2 && py2 > b.y1) {
+              return true;
+            }
+          }
         }
       }
       return false;
@@ -1445,7 +1525,7 @@ export class WorldMapRenderer {
           const rx = chosen.cx - boxW * 0.5;
           const ry = chosen.cy - boxH * 0.5;
           const ly = chosen.cy;
-          placedLabelBoxes.push({
+          registerLabelBox({
             kind: 'settlement',
             id: s.id,
             text: s.name,
@@ -1494,7 +1574,7 @@ export class WorldMapRenderer {
           const bx2 = reg.x + tw * 0.52;
           const by2 = reg.y + regFont * 0.65;
           if (boxesOverlap(bx1, by1, bx2, by2, 8 / this.scale)) continue;
-          placedLabelBoxes.push({ kind: 'region', id: reg.id, text: label, x1: bx1, y1: by1, x2: bx2, y2: by2 });
+          registerLabelBox({ kind: 'region', id: reg.id, text: label, x1: bx1, y1: by1, x2: bx2, y2: by2 });
           ctx.strokeStyle = isParchment ? 'rgba(244, 234, 208, 0.72)' : 'rgba(9, 12, 18, 0.76)';
           ctx.lineWidth = 2.6 / this.scale;
           ctx.fillStyle = isParchment ? 'rgba(54, 38, 22, 0.68)' : 'rgba(222, 208, 174, 0.60)';
@@ -1614,7 +1694,7 @@ export class WorldMapRenderer {
             const lx = g.x - bw * 0.5;
             const ly = g.y + r + 3.5 / this.scale;
             if (isSelected || isHovered || !boxesOverlap(lx, ly, lx + bw, ly + bh, 3 / this.scale)) {
-              placedLabelBoxes.push({ kind: 'generated', id: g.id, text: g.name, x1: lx, y1: ly, x2: lx + bw, y2: ly + bh });
+              registerLabelBox({ kind: 'generated', id: g.id, text: g.name, x1: lx, y1: ly, x2: lx + bw, y2: ly + bh });
               ctx.fillStyle = isParchment ? 'rgba(240, 229, 198, 0.78)' : 'rgba(12, 16, 23, 0.72)';
               ctx.strokeStyle = isSelected ? '#f7e1a0' : 'rgba(182, 168, 138, 0.42)';
               ctx.lineWidth = 0.85 / this.scale;
@@ -1725,7 +1805,7 @@ export class WorldMapRenderer {
         // Always render major empires; skip minor regional labels only if completely blocked at L1
         if (!placed && isMinorPolity && tier === 1) continue;
 
-        placedLabelBoxes.push({
+        registerLabelBox({
           kind: 'empire',
           id: p.id,
           text: label,
@@ -1739,16 +1819,48 @@ export class WorldMapRenderer {
       }
     }
 
-    // 11. Autonomous AI Parties (Offset clear of settlement citadels, non-colliding strength tags)
+    // 11. Autonomous AI Parties (Epistemic Sightlines + Last-Known Intel Ghost Markers)
     const armySprite = this.terrainBaker.getArchSprite('army-banner');
     const courierSprite = this.terrainBaker.getArchSprite('courier-rider');
-    for (const party of this.sim.state.parties) {
-      if (party.x < minWX - 200 || party.x > maxWX + 200 || party.y < minWY - 200 || party.y > maxWY + 200) continue;
+    const omniscientDebug = Boolean(this.sim.state.intelligence?.omniscientMapDebug);
+    const currentDay = (this.sim.state.meta?.totalDaysElapsed || 0) + 1;
+    const isWinter = Boolean(this.sim.state.weather?.isWinter);
+    const scoutRadius = isWinter ? 1150 : 1480;
+    const activeWatchPts = [
+      { x: 5680, y: 3120, r: 920 },
+      { x: 5250, y: 3420, r: 780 },
+      { x: 5980, y: 3040, r: 680 }
+    ];
+    for (const r of (this.sim.state.roguery?.spyNetworks || [])) {
+      if ((r.strength || 0) >= 40) {
+        const sn = this.sim.graph.getNode(r.targetId);
+        if (sn) activeWatchPts.push({ x: sn.x, y: sn.y, r: 640 });
+      }
+    }
+    const isPartySeenNow = (party) => {
+      if (omniscientDebug) return true;
+      if (party.polityId === 'garamov_domain' || party.polityId === 'black_banner') return true;
+      if (party.archetype === 'courier' && party.targetNodeId === 'blackthorne_keep') return true;
+      if (Math.hypot((party.x || 0) - pp.x, (party.y || 0) - pp.y) <= scoutRadius) return true;
+      return activeWatchPts.some(w => Math.hypot((party.x || 0) - w.x, (party.y || 0) - w.y) <= w.r);
+    };
+    const lastKnownSightings = this.sim.state.intelligence?.lastKnownSightings || {};
 
-      let drawX = party.x;
-      let drawY = party.y;
+    for (const party of this.sim.state.parties) {
+      const seenLive = isPartySeenNow(party);
+      const sighting = !seenLive ? lastKnownSightings[party.id] : null;
+      if (!seenLive && !sighting) continue;
+      const ageDays = sighting ? Math.max(0, currentDay - (sighting.spottedDay || currentDay)) : 0;
+      if (!seenLive && ageDays > 14) continue;
+
+      const srcX = seenLive ? party.x : sighting.x;
+      const srcY = seenLive ? party.y : sighting.y;
+      if (srcX < minWX - 200 || srcX > maxWX + 200 || srcY < minWY - 200 || srcY > maxWY + 200) continue;
+
+      let drawX = srcX;
+      let drawY = srcY;
       for (const s of CANON_SETTLEMENTS) {
-        if (Math.hypot(party.x - s.x, party.y - s.y) < 140) {
+        if (Math.hypot(srcX - s.x, srcY - s.y) < 140) {
           drawX += 18 / this.scale;
           drawY -= 14 / this.scale;
           break;
@@ -1761,9 +1873,14 @@ export class WorldMapRenderer {
         : null;
       const psz = (party.archetype === 'army' ? 26 : 18) / this.scale;
 
+      ctx.save();
+      if (!seenLive) {
+        ctx.globalAlpha = Math.max(0.28, 0.72 - ageDays * 0.03);
+      }
+
       if (pSprite) {
-        // Subtle marching hoof/dust trail behind active parties
-        if (party.route && party.route.length > 1) {
+        // Subtle marching hoof/dust trail behind active live parties
+        if (seenLive && party.route && party.route.length > 1) {
           ctx.fillStyle = 'rgba(218, 198, 152, 0.28)';
           for (let ti = 1; ti <= 3; ti++) {
             const ox = Math.sin(this.animTime * 2 + ti) * (3 / this.scale);
@@ -1772,7 +1889,7 @@ export class WorldMapRenderer {
             ctx.fill();
           }
         }
-        ctx.fillStyle = party.color || '#d4b36e';
+        ctx.fillStyle = seenLive ? (party.color || '#d4b36e') : '#8b95a8';
         ctx.beginPath();
         ctx.ellipse(drawX, drawY + psz * 0.10, psz * 0.34, psz * 0.18, 0, 0, Math.PI * 2);
         ctx.fill();
@@ -1790,7 +1907,7 @@ export class WorldMapRenderer {
           );
         }
       } else {
-        ctx.fillStyle = party.color || '#d4b36e';
+        ctx.fillStyle = seenLive ? (party.color || '#d4b36e') : '#8b95a8';
         ctx.strokeStyle = '#0d1016';
         ctx.lineWidth = 2 / this.scale;
         ctx.beginPath();
@@ -1802,15 +1919,14 @@ export class WorldMapRenderer {
         ctx.fill();
         ctx.stroke();
       }
+      ctx.restore();
 
       if ((tier >= 2 || party.archetype === 'courier' || party.archetype === 'army') && !(isNarrow && tier === 1)) {
-        const tagW = 88 / this.scale;
+        const tagW = (seenLive ? 88 : 104) / this.scale;
         const tagH = 18 / this.scale;
         const tagX = drawX - tagW * 0.5;
         let tagY = drawY - psz * 0.88 - tagH;
-        const hasCollision = (y) => placedLabelBoxes.some(b =>
-          tagX < b.x2 && (tagX + tagW) > b.x1 && y < b.y2 && (y + tagH) > b.y1
-        );
+        const hasCollision = (y) => boxesOverlap(tagX, y, tagX + tagW, y + tagH, 0);
         for (let step = 0; step < 3 && hasCollision(tagY); step++) {
           tagY -= tagH + (4 / this.scale);
         }
@@ -1820,16 +1936,20 @@ export class WorldMapRenderer {
           ctx.font = `600 ${fs}px monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillStyle = 'rgba(13, 16, 22, 0.90)';
-          ctx.strokeStyle = party.archetype === 'courier' ? 'rgba(248, 220, 148, 0.55)' : 'rgba(212, 179, 110, 0.35)';
+          ctx.fillStyle = seenLive ? 'rgba(13, 16, 22, 0.90)' : 'rgba(18, 22, 32, 0.78)';
+          ctx.strokeStyle = !seenLive
+            ? 'rgba(148, 163, 184, 0.45)'
+            : (party.archetype === 'courier' ? 'rgba(248, 220, 148, 0.55)' : 'rgba(212, 179, 110, 0.35)');
           ctx.lineWidth = 1 / this.scale;
           ctx.fillRect(tagX, tagY, tagW, tagH);
           ctx.strokeRect(tagX, tagY, tagW, tagH);
-          ctx.fillStyle = party.archetype === 'courier' ? '#f8dc94' : '#e6dfd0';
-          const tag = party.archetype === 'courier' ? 'COURIER' : `${party.strength.toLocaleString()}`;
+          ctx.fillStyle = !seenLive ? '#cbd5e1' : (party.archetype === 'courier' ? '#f8dc94' : '#e6dfd0');
+          const tag = !seenLive
+            ? `? ${ageDays}d · ~${sighting.strengthEstimate || party.strength}`
+            : (party.archetype === 'courier' ? 'COURIER' : `${party.strength.toLocaleString()}`);
           ctx.fillText(tag, drawX, tagY + tagH * 0.52);
           ctx.restore();
-          placedLabelBoxes.push({
+          registerLabelBox({
             kind: 'party',
             id: party.id,
             x1: tagX,
@@ -1839,6 +1959,31 @@ export class WorldMapRenderer {
           });
         }
       }
+    }
+
+    // 11B. Interactive A* March Route Hover Preview (Animated Brass/Crimson Dashed Spline)
+    if (this.hoveredRoutePreview && Array.isArray(this.hoveredRoutePreview.path) && this.hoveredRoutePreview.path.length >= 2) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const hasDanger = Boolean(this.hoveredRoutePreview.legalWarning || this.hoveredRoutePreview.bridgeWarning);
+      ctx.beginPath();
+      for (let ri = 0; ri < this.hoveredRoutePreview.path.length; ri++) {
+        const rn = this.sim.graph.getNode(this.hoveredRoutePreview.path[ri]);
+        if (!rn) continue;
+        if (ri === 0) ctx.moveTo(rn.x, rn.y);
+        else ctx.lineTo(rn.x, rn.y);
+      }
+      ctx.strokeStyle = 'rgba(10, 13, 19, 0.72)';
+      ctx.lineWidth = Math.max(5.5, 4.4 / this.scale);
+      ctx.stroke();
+      ctx.strokeStyle = hasDanger ? '#e07a68' : '#f2d382';
+      ctx.lineWidth = Math.max(2.6, 2.2 / this.scale);
+      ctx.setLineDash([16 / this.scale, 10 / this.scale]);
+      ctx.lineDashOffset = -this.animTime * 42;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
     }
 
     // 12. Player Party Token (Grand Duke Eldar & The Black Banner)
@@ -1925,6 +2070,18 @@ export class WorldMapRenderer {
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.stroke();
+    }
+
+    // 14B. Dedicated Lightweight Fog-of-War Mask Compositor (lens === 'fog_of_war')
+    if (this.lens === 'fog_of_war') {
+      const fogMask = this.terrainBaker.getFogMaskSurface(this.sim);
+      if (fogMask) {
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(fogMask, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+        ctx.restore();
+      }
     }
 
     ctx.restore(); // Exit World Coordinate Space

@@ -10,7 +10,7 @@
  *   - Keeps analytical NW-315° hillshader intact for fast terrain queries & canon tests
  */
 
-import { POLITIES } from './canon-data.js';
+import { CANON_SETTLEMENTS, POLITIES } from './canon-data.js';
 import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
@@ -189,13 +189,14 @@ export class TerrainChunkBaker {
     this.assetsLoaded = false;
     this.onHdTileLoad = null;
 
-    // 1024 x 512 24-bit RGB Color-ID hit-test buffer (< 0.001 ms O(1) lookup)
+    // 1024 x 512 24-bit RGB Color-ID hit-test buffer + non-blocking idle warmup
     this.idMapW = 1024;
     this.idMapH = 512;
     this.idBuffer = new Uint32Array(this.idMapW * this.idMapH);
     this.polityMask = new Int8Array(this.idMapW * this.idMapH);
     this.elevMask = new Uint8Array(this.idMapW * this.idMapH); // 1 = land, 0 = sea
-    this.bakeColorIdBuffer();
+    this.colorMasksBaked = false;
+    this.colorMasksNextRow = 0;
 
     // Global 1024 x 512 fallback overview + crisp 2048 x 1024 L3/L4 inner-edge political/lens overlay
     this.overviewW = 1024;
@@ -208,7 +209,19 @@ export class TerrainChunkBaker {
     this.polityOverlayCanvas = create2DSurface(this.polityOverlayW, this.polityOverlayH);
     this.polityOverlayKey = '';
 
+    // Dedicated lightweight 512 x 256 Fog-of-War compositor (decoupled from 2M-px political borders)
+    this.fogMaskW = 512;
+    this.fogMaskH = 256;
+    this.fogMaskCanvas = create2DSurface(this.fogMaskW, this.fogMaskH);
+    this.fogMaskKey = '';
+    this.garamovVisionMaskCanvas = null;
+
     this.preloadStaticAssets();
+    if (typeof requestIdleCallback === 'function') {
+      this._scheduleColorMaskWarmup();
+    } else if (options.syncColorMasks) {
+      this.ensureColorMasksBaked();
+    }
   }
 
   preloadStaticAssets() {
@@ -437,12 +450,11 @@ export class TerrainChunkBaker {
     this.polityOverlayKey = '';
   }
 
-  bakeColorIdBuffer() {
+  _bakeColorIdRows(startRow, endRow) {
     const cols = 200;
     const rows = 120;
-    const { locX, locY, totalLocations, settlementByLocId } = this.world;
-
-    for (let py = 0; py < this.idMapH; py++) {
+    const { locX, locY, totalLocations } = this.world;
+    for (let py = startRow; py < endRow; py++) {
       const wy = ((py + 0.5) / this.idMapH) * WORLD_HEIGHT;
       const gy = Math.min(rows - 1, Math.max(0, Math.floor((wy / WORLD_HEIGHT) * rows)));
       const rowOff = py * this.idMapW;
@@ -479,7 +491,10 @@ export class TerrainChunkBaker {
         this.elevMask[idx] = sampleWorldElevation(wx, wy) >= 0 ? 1 : 0;
       }
     }
+  }
 
+  _finalizeColorIdAnchors() {
+    const { locX, locY, settlementByLocId } = this.world;
     const sx = this.idMapW / WORLD_WIDTH;
     const sy = this.idMapH / WORLD_HEIGHT;
     for (const [anchorLocId] of settlementByLocId.entries()) {
@@ -496,17 +511,83 @@ export class TerrainChunkBaker {
         }
       }
     }
+    this.colorMasksBaked = true;
+    this.colorMasksNextRow = this.idMapH;
+  }
+
+  _scheduleColorMaskWarmup() {
+    if (this.colorMasksBaked) return;
+    const step = (deadline) => {
+      if (this.colorMasksBaked) return;
+      const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
+      while (this.colorMasksNextRow < this.idMapH) {
+        const end = Math.min(this.idMapH, this.colorMasksNextRow + 32);
+        this._bakeColorIdRows(this.colorMasksNextRow, end);
+        this.colorMasksNextRow = end;
+        if (deadline && typeof deadline.timeRemaining === 'function' && deadline.timeRemaining() < 4) break;
+        if (t0 && performance.now() - t0 > 7) break;
+      }
+      if (this.colorMasksNextRow >= this.idMapH) {
+        this._finalizeColorIdAnchors();
+      } else if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(step, { timeout: 250 });
+      }
+    };
+    requestIdleCallback(step, { timeout: 250 });
+  }
+
+  ensureColorMasksBaked() {
+    if (this.colorMasksBaked) return;
+    this._bakeColorIdRows(this.colorMasksNextRow, this.idMapH);
+    this._finalizeColorIdAnchors();
+  }
+
+  bakeColorIdBuffer() {
+    this.colorMasksNextRow = 0;
+    this.colorMasksBaked = false;
+    this.ensureColorMasksBaked();
   }
 
   lookupLocationIdAtWorld(worldX, worldY) {
-    const px = Math.max(0, Math.min(this.idMapW - 1, Math.floor((worldX / WORLD_WIDTH) * this.idMapW)));
-    const py = Math.max(0, Math.min(this.idMapH - 1, Math.floor((worldY / WORLD_HEIGHT) * this.idMapH)));
-    const code = this.idBuffer[py * this.idMapW + px];
-    if (!code) return -1;
-    const r = (code >> 16) & 0xff;
-    const g = (code >> 8) & 0xff;
-    const b = code & 0xff;
-    return decodeRGBToLocationId(r, g, b);
+    if (this.colorMasksBaked) {
+      const px = Math.max(0, Math.min(this.idMapW - 1, Math.floor((worldX / WORLD_WIDTH) * this.idMapW)));
+      const py = Math.max(0, Math.min(this.idMapH - 1, Math.floor((worldY / WORLD_HEIGHT) * this.idMapH)));
+      const code = this.idBuffer[py * this.idMapW + px];
+      if (!code) return -1;
+      const r = (code >> 16) & 0xff;
+      const g = (code >> 8) & 0xff;
+      const b = code & 0xff;
+      return decodeRGBToLocationId(r, g, b);
+    }
+    // Instant O(1) analytical 3x3 Voronoi cell lookup (< 0.002ms without waiting for startup bake)
+    const wx = Math.max(0, Math.min(WORLD_WIDTH - 1, Number(worldX) || 0));
+    const wy = Math.max(0, Math.min(WORLD_HEIGHT - 1, Number(worldY) || 0));
+    const cols = 200;
+    const rows = 120;
+    const gx = Math.min(cols - 1, Math.max(0, Math.floor((wx / WORLD_WIDTH) * cols)));
+    const gy = Math.min(rows - 1, Math.max(0, Math.floor((wy / WORLD_HEIGHT) * rows)));
+    const { locX, locY, totalLocations } = this.world;
+    let bestId = gy * cols + gx;
+    let bestDistSq = Infinity;
+    for (let dy = -1; dy <= 1; dy++) {
+      const ngy = gy + dy;
+      if (ngy < 0 || ngy >= rows) continue;
+      const baseRow = ngy * cols;
+      for (let dx = -1; dx <= 1; dx++) {
+        const ngx = gx + dx;
+        if (ngx < 0 || ngx >= cols) continue;
+        const candId = baseRow + ngx;
+        if (candId >= totalLocations) continue;
+        const ddx = locX[candId] - wx;
+        const ddy = locY[candId] - wy;
+        const dSq = ddx * ddx + ddy * ddy;
+        if (dSq < bestDistSq) {
+          bestDistSq = dSq;
+          bestId = candId;
+        }
+      }
+    }
+    return bestId;
   }
 
   resolveLocationRGB(locId, lens, sim) {
@@ -557,10 +638,10 @@ export class TerrainChunkBaker {
    */
   getPoliticalOverlaySurface(lens, sim) {
     if (!this.polityOverlayCanvas) return null;
-    const permitsKey = lens === 'frontier_writs' ? sim.state.politics.domainPermits.join(',') : '';
-    const pp = sim.state.logistics.playerParty;
-    const fogKey = lens === 'fog_of_war' ? `${Math.round(pp.x / 256)}:${Math.round(pp.y / 256)}` : '';
-    const key = `${lens}|${permitsKey}|${fogKey}`;
+    this.ensureColorMasksBaked();
+    const effectiveLens = lens === 'fog_of_war' ? 'political' : lens;
+    const permitsKey = effectiveLens === 'frontier_writs' ? sim.state.politics.domainPermits.join(',') : '';
+    const key = `${effectiveLens}|${permitsKey}`;
     if (this.polityOverlayKey === key) return this.polityOverlayCanvas;
     this.polityOverlayKey = key;
 
@@ -572,9 +653,9 @@ export class TerrainChunkBaker {
     const imgData = ctx.createImageData(w, h);
     const data = imgData.data;
 
-    const isParchment = lens === 'parchment_atlas';
-    const isTerrain = lens === 'terrain';
-    const isPolitical = lens === 'political';
+    const isParchment = effectiveLens === 'parchment_atlas';
+    const isTerrain = effectiveLens === 'terrain';
+    const isPolitical = effectiveLens === 'political';
 
     // Exact 3x3 Voronoi barony + land mask evaluator at 2048x1024 for border strips
     const cols = 200;
@@ -722,7 +803,7 @@ export class TerrainChunkBaker {
         }
 
         const locId = locIdAtCoarse(px, py);
-        const rgb = isPolitical ? getPolityRGBByIndex(pol0) : this.resolveLocationRGB(locId, lens, sim);
+        const rgb = isPolitical ? getPolityRGBByIndex(pol0) : this.resolveLocationRGB(locId, effectiveLens, sim);
         if (distBorder === 1) {
           const dashGap = pol0 === veyrmarkIdx && ((px + py) % 10 >= 6);
           if (dashGap) {
@@ -739,7 +820,7 @@ export class TerrainChunkBaker {
           data[pOff + 2] = Math.min(255, Math.round(rgb[2] * 1.24));
           data[pOff + 3] = distBorder === 2 ? 185 : 108;
         } else {
-          const interiorAlpha = isPolitical ? 46 : lens === 'locations_24k' ? 40 : lens === 'fog_of_war' && rgb[0] < 30 ? 205 : 112;
+          const interiorAlpha = isPolitical ? 46 : effectiveLens === 'locations_24k' ? 40 : 112;
           data[pOff] = rgb[0]; data[pOff + 1] = rgb[1]; data[pOff + 2] = rgb[2]; data[pOff + 3] = interiorAlpha;
         }
       }
@@ -750,14 +831,87 @@ export class TerrainChunkBaker {
   }
 
   /**
+   * Dedicated Lightweight 512x256 Fog-of-War Compositor Surface (< 0.4ms update).
+   * Punches smooth radial visibility holes for Garamov Domain's 31 watch stations,
+   * active Black Banner scouts, and spy networks >= 40 without reallocating 2048x1024 buffers.
+   */
+  getFogMaskSurface(sim) {
+    if (!this.fogMaskCanvas || !sim?.state) return null;
+    const pp = sim.state.logistics?.playerParty || { x: 5680, y: 3120 };
+    const isWinter = Boolean(sim.state.weather?.isWinter);
+    const spyKey = (sim.state.roguery?.spyNetworks || [])
+      .filter(r => (r.strength || 0) >= 40)
+      .map(r => r.targetId)
+      .join(',');
+    const key = `${Math.round(pp.x / 96)}:${Math.round(pp.y / 96)}|${isWinter ? 1 : 0}|${spyKey}`;
+    if (this.fogMaskKey === key) return this.fogMaskCanvas;
+    this.fogMaskKey = key;
+
+    const w = this.fogMaskW;
+    const h = this.fogMaskH;
+    const sx = w / WORLD_WIDTH;
+    const sy = h / WORLD_HEIGHT;
+    const ctx = this.fogMaskCanvas.getContext('2d');
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(10, 13, 20, 0.78)';
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.globalCompositeOperation = 'destination-out';
+    const punchCircle = (wx, wy, worldRadius) => {
+      const cx = wx * sx;
+      const cy = wy * sy;
+      const cr = Math.max(8, worldRadius * sx);
+      const grad = ctx.createRadialGradient(cx, cy, cr * 0.42, cx, cy, cr);
+      grad.addColorStop(0, 'rgba(0,0,0,1)');
+      grad.addColorStop(0.75, 'rgba(0,0,0,0.88)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+      ctx.fill();
+    };
+
+    // Garamov Domain surveyed territory & 31 watch stations
+    for (const s of CANON_SETTLEMENTS) {
+      if (s.polityId === 'garamov_domain') {
+        punchCircle(s.x, s.y, s.id === 'blackthorne_keep' ? 980 : 720);
+      }
+    }
+    const vertices = this.world?.garamovSurvey?.vertices || [];
+    for (let i = 0; i < vertices.length; i += 6) {
+      punchCircle(vertices[i].x, vertices[i].y, 440);
+    }
+
+    // Eldar & Black Banner live scouting radius
+    punchCircle(pp.x, pp.y, isWinter ? 1150 : 1480);
+
+    // Friendly patrols/parties & infiltrated cities
+    for (const pt of (sim.state.parties || [])) {
+      if (pt.polityId === 'garamov_domain' || pt.polityId === 'black_banner') {
+        punchCircle(pt.x, pt.y, 760);
+      }
+    }
+    for (const ring of (sim.state.roguery?.spyNetworks || [])) {
+      if ((ring.strength || 0) >= 40) {
+        const n = sim.graph?.getNode?.(ring.targetId);
+        if (n) punchCircle(n.x, n.y, 640);
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    return this.fogMaskCanvas;
+  }
+
+  /**
    * Fallback 1024x512 NW-hillshaded overview surface while 4K plates download or in headless tests.
    */
   getOverviewSurface(lens, sim) {
     if (!this.overviewCanvas) return null;
-    const permitsKey = lens === 'frontier_writs' ? sim.state.politics.domainPermits.join(',') : '';
-    const pp = sim.state.logistics.playerParty;
-    const fogKey = lens === 'fog_of_war' ? `${Math.round(pp.x / 256)}:${Math.round(pp.y / 256)}` : '';
-    const key = `${lens}|${permitsKey}|${fogKey}|${this.assetsLoaded ? 1 : 0}`;
+    this.ensureColorMasksBaked();
+    const effectiveLens = lens === 'fog_of_war' ? 'political' : lens;
+    const permitsKey = effectiveLens === 'frontier_writs' ? sim.state.politics.domainPermits.join(',') : '';
+    const key = `${effectiveLens}|${permitsKey}|${this.assetsLoaded ? 1 : 0}`;
     if (this.overviewKey === key) return this.overviewCanvas;
     this.overviewKey = key;
 
@@ -788,7 +942,7 @@ export class TerrainChunkBaker {
           data[pOff] = r; data[pOff + 1] = g; data[pOff + 2] = b; data[pOff + 3] = 255;
         } else {
           const locId = this.lookupLocationIdAtWorld(wx, wy);
-          const baseRGB = this.resolveLocationRGB(locId, lens === 'parchment_atlas' ? 'political' : lens, sim);
+          const baseRGB = this.resolveLocationRGB(locId, effectiveLens === 'parchment_atlas' ? 'political' : effectiveLens, sim);
           const shade = computeAnalyticalHillshade(wx, wy, 32);
           const moisture = sampleWorldMoisture(wx, wy);
 
