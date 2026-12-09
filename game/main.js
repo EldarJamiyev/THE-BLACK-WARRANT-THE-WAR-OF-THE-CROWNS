@@ -12,7 +12,39 @@
 
 import { ART_ASSETS, CANON_CHARACTERS, CANON_SETTLEMENTS, POLITIES, formatArtUrl, resolveLocationId } from './canon-data.js';
 import { generateWorldScaleManifest } from './world-scale-manifest.js';
-import { GameSimulation } from './engine-core.js';
+import {
+  GameSimulation,
+  DIRTY_CLOCK,
+  DIRTY_ECONOMY,
+  DIRTY_LOGISTICS,
+  DIRTY_POLITICS,
+  DIRTY_DYNASTY,
+  DIRTY_NPC,
+  DIRTY_CHRONICLE,
+  DIRTY_ALERTS,
+  DIRTY_MAP,
+  DIRTY_SELECTION,
+  DIRTY_ALL
+} from './engine-core.js';
+
+const DRAWER_DIRTY_MASK = Object.freeze({
+  court:        DIRTY_POLITICS | DIRTY_ALERTS | DIRTY_NPC,
+  realm:        DIRTY_POLITICS | DIRTY_ECONOMY,
+  dynasty:      DIRTY_DYNASTY | DIRTY_POLITICS,
+  pops:         DIRTY_ECONOMY,
+  budget:       DIRTY_ECONOMY | DIRTY_LOGISTICS,
+  production:   DIRTY_ECONOMY,
+  trade:        DIRTY_ECONOMY | DIRTY_POLITICS,
+  construction: DIRTY_ECONOMY,
+  diplomacy:    DIRTY_POLITICS | DIRTY_NPC | DIRTY_ALERTS,
+  intrigue:     DIRTY_POLITICS | DIRTY_ALERTS | DIRTY_NPC,
+  military:     DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_MAP,
+  chronicle:    DIRTY_CHRONICLE | DIRTY_POLITICS,
+  character:    DIRTY_POLITICS | DIRTY_ECONOMY | DIRTY_LOGISTICS,
+  inventory:    DIRTY_LOGISTICS | DIRTY_ECONOMY,
+  encyclopedia: 0,
+  saves:        0
+});
 import { WorldMapRenderer } from './map-renderer.js';
 import { WORLD_WIDTH, WORLD_HEIGHT } from './world-scale-manifest.js';
 import { TacticalBattleEngine, BATTLE_W, BATTLE_H } from './tactical-battle.js';
@@ -162,13 +194,15 @@ class BlackWarrantApp {
     this.bindGlobalDelegatedClicks();
     this.bindKeyboardShortcuts();
 
-    // Load all 548 extended Story Cards statically (100% GitHub Pages compatible)
-    storyCardBridge.loadFromStaticJSON('./adventure-USN2mtkSgpdm-story-cards-548.json').then(() => {
-      this.refreshHUD();
+    // Load all 548 extended Story Cards cleanly and index asynchronously during idle time
+    storyCardBridge.loadFromStaticJSON('./adventure-USN2mtkSgpdm-story-cards-548.json', { deferIndex: true }).then(() => {
+      this.refreshHUD(DIRTY_ALL);
     });
 
-    this.sim.subscribe((type, payload) => {
-      this.markMapDirty();
+    this.sim.subscribe((type, payload, _state, dirtyMask = DIRTY_ALL) => {
+      if (type !== 'tick' || (dirtyMask & DIRTY_MAP)) {
+        this.markMapDirty();
+      }
       if (type === 'feedback') this.showFeedback(payload.message);
       if (type === 'alert') {
         audio.playWarHorn();
@@ -180,7 +214,7 @@ class BlackWarrantApp {
         this.openDilemmaModal(payload);
       }
       if (type === 'stateChanged' || type === 'tick') {
-        this.refreshHUD();
+        this.refreshHUD(dirtyMask || DIRTY_ALL);
       }
     });
 
@@ -1725,12 +1759,31 @@ class BlackWarrantApp {
       || BOTTOM_DOCK.find(b => b.id === this.activeDrawerId)
       || { label: 'Chronicle' };
     document.getElementById('drawerTitle').textContent = def.label;
-    document.getElementById('drawerBody').innerHTML = renderDrawerContent(
+    const bodyEl = document.getElementById('drawerBody');
+    if (!bodyEl) return;
+    const prevScroll = bodyEl.scrollTop;
+    const activeEl = document.activeElement;
+    const activeInDrawer = activeEl && bodyEl.contains(activeEl) ? activeEl : null;
+    const activeId = activeInDrawer?.id || null;
+    const selStart = activeInDrawer && typeof activeInDrawer.selectionStart === 'number' ? activeInDrawer.selectionStart : null;
+    const selEnd = activeInDrawer && typeof activeInDrawer.selectionEnd === 'number' ? activeInDrawer.selectionEnd : null;
+
+    bodyEl.innerHTML = renderDrawerContent(
       this.activeDrawerId,
       this.sim,
       this.saveListCache,
       this.uiFilters
     );
+    bodyEl.scrollTop = prevScroll;
+    if (activeId) {
+      const nextInput = document.getElementById(activeId);
+      if (nextInput) {
+        nextInput.focus({ preventScroll: true });
+        if (selStart !== null && typeof nextInput.setSelectionRange === 'function') {
+          try { nextInput.setSelectionRange(selStart, selEnd ?? selStart); } catch {}
+        }
+      }
+    }
   }
 
   openSettlementHub(settlement) {
@@ -2274,9 +2327,10 @@ class BlackWarrantApp {
     });
   }
 
-  refreshOutlinerOnly(browserOnly = false) {
+  refreshOutlinerOnly(browserOnly = false, includeBrowser = true) {
     if (!browserOnly) {
-      document.getElementById('outlinerTimers').innerHTML = renderOutlinerTimers(this.sim, this.mapRenderer);
+      const timersEl = document.getElementById('outlinerTimers');
+      if (timersEl) timersEl.innerHTML = renderOutlinerTimers(this.sim, this.mapRenderer);
       const ovEl = document.getElementById('atlasOverlayGrid');
       if (ovEl) ovEl.innerHTML = renderAtlasOverlayControlsHTML(this.sim, this.mapRenderer.overlayToggles);
       const locHost = document.getElementById('locationDossierHost');
@@ -2289,7 +2343,7 @@ class BlackWarrantApp {
         }
       }
     }
-    const browserHost = document.getElementById('locationBrowserHost');
+    const browserHost = includeBrowser ? document.getElementById('locationBrowserHost') : null;
     if (browserHost) {
       const searchFocused = !browserOnly && document.activeElement?.id === 'locationBrowserSearch';
       if (!searchFocused) {
@@ -2307,14 +2361,30 @@ class BlackWarrantApp {
     }
   }
 
-  refreshHUD() {
-    document.getElementById('topMetricsStrip').innerHTML = renderTopMetrics(this.sim);
-    const rail = document.getElementById('leftStatecraftRail');
-    if (rail) rail.innerHTML = renderLeftRailHTML(this.sim, this.activeDrawerId);
-    this.refreshClockUI();
-    this.refreshOutlinerOnly();
-    if (this.activeDrawerId) this.renderDrawer();
-    if (this.activeSettlement) this.renderActiveSettlementHub();
+  refreshHUD(dirtyMask = DIRTY_ALL) {
+    if (dirtyMask & DIRTY_CLOCK) {
+      this.refreshClockUI();
+    }
+    if (dirtyMask & (DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_ALERTS)) {
+      const metricsEl = document.getElementById('topMetricsStrip');
+      if (metricsEl) metricsEl.innerHTML = renderTopMetrics(this.sim);
+    }
+    if (dirtyMask & (DIRTY_POLITICS | DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_ALERTS)) {
+      const rail = document.getElementById('leftStatecraftRail');
+      if (rail) rail.innerHTML = renderLeftRailHTML(this.sim, this.activeDrawerId);
+    }
+    if (dirtyMask & (DIRTY_LOGISTICS | DIRTY_ALERTS | DIRTY_POLITICS | DIRTY_SELECTION)) {
+      this.refreshOutlinerOnly(false, Boolean(dirtyMask & DIRTY_SELECTION));
+    }
+    if (this.activeDrawerId) {
+      const subMask = DRAWER_DIRTY_MASK[this.activeDrawerId];
+      if (subMask === undefined || (dirtyMask & subMask)) {
+        this.renderDrawer();
+      }
+    }
+    if (this.activeSettlement && (dirtyMask & (DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_SELECTION))) {
+      this.renderActiveSettlementHub();
+    }
   }
 
   loop(now) {
