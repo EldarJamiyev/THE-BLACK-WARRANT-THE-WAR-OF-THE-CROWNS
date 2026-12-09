@@ -24,7 +24,8 @@ import {
 } from './canon-data.js';
 import { REGIONAL_LEADERS_12 } from './npc-dossiers.js';
 import { OUTFITS } from './logistics.js';
-import { BUILDING_CATALOG, getTotalDomainPopulation } from './economy.js';
+import { BUILDING_CATALOG, getTotalDomainPopulation, compute30DayForecast, computeReservistLaborPenalty } from './economy.js';
+import { computeElectorDecisionBreakdown } from './living-realm.js';
 import { SCENARIOS, mapLocationToTacticalSpec } from './tactical-battle.js';
 import { storyCardBridge, STORY_CARD_CATEGORY_LABELS, getCardExcerpt } from './story-card-bridge.js';
 import {
@@ -352,9 +353,15 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>Marital Partnership & Standing Regency Writ</h3>
         <div class="kv-row"><span>Grand Duke</span><strong>Eldar Garamov</strong></div>
         <div class="kv-row"><span>Grand Duchess & First Civil Regent</span><strong>Aliya Jamiyeva (Bond ${s.politics.aliyaBond}/100)</strong></div>
-        <div class="kv-row"><span>Standing Regency Writ</span><strong>Active (14-Day Absence / Incapacity)</strong></div>
+        <div class="kv-row"><span>Standing Regency Status</span><strong style="color:${dyn.regency?.inEffect ? 'var(--gold-bright)' : 'var(--emerald)'}">${dyn.regency?.inEffect ? `ACTIVE (Day ${dyn.regency.activatedOnDay} · Aliya Holds Civil Seals)` : `Standby (${dyn.regency?.daysAwayFromDomain || 0} / ${dyn.regencyTriggerDaysUnreachable || 14}d away)`}</strong></div>
         <div class="kv-row"><span>Banner Defensive Custody</span><strong>Cedric Ravenshield (60-Day Charter)</strong></div>
         <div class="kv-row"><span>Dynastic Legitimacy / Cohesion</span><strong>${dyn.dynasticLegitimacy || 84}% · ${dyn.familyCohesion || 82}%</strong></div>
+        ${(dyn.regency?.stewardshipActionsLog || []).length ? `
+          <div style="margin:6px 0;padding:6px 8px;background:#0e121a;border:1px solid rgba(212,179,110,0.22);border-radius:4px;font-size:11px">
+            <strong style="display:block;color:var(--gold);font-size:10px;text-transform:uppercase;margin-bottom:3px">Recent Regency Stewardship Ledger</strong>
+            ${dyn.regency.stewardshipActionsLog.slice(0, 3).map(lg => `<div style="color:var(--ink-muted)">• Day ${lg.day}: ${esc(lg.text)}</div>`).join('')}
+          </div>
+        ` : ''}
         <div class="action-row">
           <button type="button" class="cmd-btn gold" data-action="visit-rose-garden">Walk in Aliya's Rose Garden (-18 Stress)</button>
           <button type="button" class="cmd-btn" data-action="send-campaign-letter">Send 55 km/day Sealed Letter (-8 Stress)</button>
@@ -486,7 +493,14 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     const reservistsCalled = Number(log.domainForces.reservistsCalled || 0);
     const domainPol = s.livingRealm?.polityPolitics?.garamov_domain || null;
     const tradeFlowPct = Math.round((eco.tradeFlowMultiplier ?? 1) * 100);
+    const forecast = compute30DayForecast(eco, log, Boolean(s.weather?.isWinter));
     return `
+      <div class="drawer-section" data-testid="budget-30d-forecast">
+        <h3>30-Day Treasury &amp; Winter Grain Runway Forecast</h3>
+        <div class="kv-row"><span>30-Day Projected Treasury</span><strong style="color:${forecast.projectedTreasury30d >= 0 ? 'var(--gold-bright)' : '#e27b7e'}">${forecast.projectedTreasury30d.toLocaleString()} SM (${forecast.dailyCashDeltaSM >= 0 ? '+' : ''}${forecast.dailyCashDeltaSM} SM/day)</strong></div>
+        <div class="kv-row"><span>30-Day Projected Granary</span><strong style="color:${forecast.projectedGrain30d < 500 ? '#e27b7e' : 'var(--emerald)'}">${forecast.projectedGrain30d.toLocaleString()} t (${forecast.netDailyGrainT >= 0 ? '+' : ''}${forecast.netDailyGrainT} t/day)</strong></div>
+        <div class="kv-row"><span>Grain Runway / Burn Rate</span><strong>${forecast.daysUntilGrainDeficit === null ? 'Self-Sustaining' : `${forecast.daysUntilGrainDeficit} days left`} (Burn ${forecast.grossDailyGrainBurnT} t/d · Harvest ${forecast.localDailyHarvestT} t/d)</strong></div>
+      </div>
       <div class="drawer-section">
         <h3>Garamov Silver Mark (SM) Treasury</h3>
         <div class="kv-row"><span>Cash Reserve</span><strong style="color:var(--gold-bright)">${Math.round(eco.treasurySM).toLocaleString()} SM</strong></div>
@@ -529,6 +543,17 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         `).join('')}
       </div>
       <div class="drawer-section">
+        <h3>8 Actively Simulated Regional Market Baskets</h3>
+        ${eco.marketBaskets ? `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;font-size:11.5px">
+            ${Object.values(eco.marketBaskets).map(b => `
+              <div style="padding:5px 7px;background:#10141d;border:1px solid rgba(212,179,110,0.22);border-radius:4px">
+                <div style="display:flex;justify-content:space-between"><strong>${esc(b.label)}</strong><span class="tabular" style="color:var(--gold-bright)">${b.spotPrice} SM</span></div>
+                <small style="color:${b.changePct > 10 ? '#e27b7e' : 'var(--ink-muted)'}">Δ ${b.changePct >= 0 ? '+' : ''}${b.changePct}% · Supply ${b.supplyIndex}%</small>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
         <h3>36 Grounded Commodities (Live Market Prices)</h3>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px">
           ${[...COMMODITIES.raw.slice(0, 10), ...COMMODITIES.crafted.slice(0, 10)].map(c => `
@@ -558,6 +583,17 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       </div>
       <div class="drawer-section">
         <h3>Winter Granary & Frostgate Exchange Yard</h3>
+        ${(() => {
+          const fc = compute30DayForecast(eco, log, Boolean(s.weather?.isWinter));
+          const roadOk = fc.corridorFlowPct >= 65;
+          const spaceLeft = Math.max(0, Math.round(eco.grainCapacityT - eco.grainStoresT));
+          return `
+            <div style="padding:7px 8px;margin-bottom:8px;background:#0e121a;border:1px solid rgba(212,179,110,0.28);border-radius:4px;font-size:11px" data-testid="supply-chain-custody">
+              <strong style="display:block;color:var(--gold);font-size:10px;text-transform:uppercase;margin-bottom:3px">Supply Chain-of-Custody</strong>
+              Treasury ${(eco.treasurySM || 0) >= 6000 ? '✓' : '⚠'} → Carts ${fc.effectiveCartsDay}/day → Corridors ${fc.corridorFlowPct}% ${roadOk ? '✓' : '⚠ Strained'} → Granary Space ${spaceLeft.toLocaleString()} t free
+            </div>
+          `;
+        })()}
         <div class="kv-row"><span>Grain Stores / Capacity</span><strong>${Math.round(eco.grainStoresT).toLocaleString()} / ${eco.grainCapacityT.toLocaleString()} t</strong></div>
         <div class="kv-row"><span>Annual Domain Grain Need</span><strong>5,800 – 6,800 t</strong></div>
         <div class="kv-row"><span>Fodder Stores (Herds & Mounts)</span><strong>${Math.round(eco.fodderStoresT).toLocaleString()} t</strong></div>
@@ -708,6 +744,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         ${s.politics.electors.map(e => {
           const electorChar = CANON_CHARACTERS.find(c => c.id === e.characterId);
           const electorPolityId = electorChar?.polityId || 'valedorn';
+          const breakdown = computeElectorDecisionBreakdown(s, e.id);
           return `
           <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:6px">
             <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
@@ -716,13 +753,18 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
                   <strong style="font-size:12px;color:var(--gold-bright)">${esc(e.name)}</strong>
                   <span class="tabular" style="font-size:11px;color:${e.leaning === 'eldar_garamov' ? 'var(--emerald)' : 'var(--ink-muted)'}">
-                    ${e.leaning === 'eldar_garamov' ? 'BACKS ELDAR' : esc(e.leaning.replace(/_/g, ' '))} (${e.eldarSupport}%)
+                    ${breakdown ? esc(breakdown.currentLeaning) : esc(e.leaning.replace(/_/g, ' '))} (${e.eldarSupport}%${breakdown && breakdown.pointsToFlip > 0 ? ` · needs +${breakdown.pointsToFlip}%` : ''})
                   </span>
                 </div>
                 <small style="display:block;color:var(--ink-muted)">${esc(e.holder)}</small>
               </div>
               ${renderHeraldicBannerHTML(electorPolityId, { size: 'sm' })}
             </div>
+            ${breakdown ? `
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;font-size:10.5px;color:var(--ink-muted);padding:5px 6px;margin-bottom:6px;background:#0c1017;border-radius:4px">
+                ${breakdown.factors.map(f => `<div style="display:flex;justify-content:space-between"><span>${esc(f.label)}</span><strong class="tabular" style="color:var(--ink)">${f.score}/${f.max}</strong></div>`).join('')}
+              </div>
+            ` : ''}
             <div class="action-row" style="margin-top:0">
               <button type="button" class="cmd-btn" data-action="court-elector" data-id="${e.id}">Send Embassy (1,200 SM)</button>
               <button type="button" class="cmd-btn" data-action="open-parley" data-id="${e.characterId}">Parley</button>
@@ -791,8 +833,28 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           </div>
         `).join('')}
       </div>
+      <div class="drawer-section" data-testid="intrigue-odran-anomalies">
+        <h3>Odran Voss Counter-Intelligence &amp; Cipher Anomalies</h3>
+        ${(() => {
+          const anomalies = (s.intelligence?.anomalies || []).filter(a => a.detectedByOdran && a.status !== 'resolved');
+          if (!anomalies.length) {
+            return `<p style="margin:0;font-size:12px;color:var(--ink-muted)">Odran Voss's Upper Keep watch reports no unsealed cipher anomalies currently pending intervention.</p>`;
+          }
+          return anomalies.map(a => `
+            <div style="padding:8px;background:#10141c;border:1px solid #a14348;border-radius:5px;margin-bottom:7px">
+              <div class="kv-row"><span>${esc(a.cipherHash)} · Day ${a.day}</span><strong style="color:#e27b7e">${esc(a.routeHint)}</strong></div>
+              <small style="display:block;color:var(--ink-muted);margin:4px 0 7px">${esc(a.summary)}</small>
+              <div class="action-row" style="margin-top:0">
+                <button type="button" class="cmd-btn gold" data-action="resolve-anomaly" data-id="${esc(a.id)}" data-decision="confront_privately">Confront Cassian</button>
+                <button type="button" class="cmd-btn" data-action="resolve-anomaly" data-id="${esc(a.id)}" data-decision="turn_disinfo">Turn Channel (+18 Intel)</button>
+                <button type="button" class="cmd-btn" data-action="resolve-anomaly" data-id="${esc(a.id)}" data-decision="seal_archives">Seal Keep Vault</button>
+              </div>
+            </div>
+          `).join('');
+        })()}
+      </div>
       <div class="drawer-section">
-        <h3>Recorded Secrets & Hooks</h3>
+        <h3>Recorded Secrets &amp; Hooks</h3>
         ${s.roguery.hooks.map(h => `
           <div class="timer-item"><strong>${esc(h.target)} (${esc(h.strength)} Hook)</strong><small>${esc(h.detail)}</small></div>
         `).join('')}
@@ -848,6 +910,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <div class="kv-row"><span>Permanent Wardens & Fort Garrisons</span><strong>${log.domainForces.permanentSecurity}</strong></div>
         <div class="kv-row"><span>Emergency Reservists Called</span><strong>${log.domainForces.reservistsCalled} / ${log.domainForces.reservistsMax} (${log.domainForces.reservistDaysActive}d)</strong></div>
         <div class="kv-row"><span>Active Mine / Quarry / Mill Labor Penalty</span><strong style="color:${laborPenaltyPct > 0 ? '#e27b7e' : 'var(--emerald)'}">${laborPenaltyPct > 0 ? `-${laborPenaltyPct.toFixed(1)}% (-${weeklyLaborLossSM.toLocaleString()} SM/wk)` : '0.0% (No Labor Penalty)'}</strong></div>
+        <small style="display:block;color:var(--ink-muted);margin:4px 0 6px">Pre-Action Cost Preview: 1,200 reservists ≈ -14.7% output (-151 SM/wk, +5.4 t/d grain) · 1,800 max ≈ -22.0% output (-226 SM/wk, +8.1 t/d grain).</small>
         <div class="action-row">
           <button type="button" class="cmd-btn" data-action="call-reservists" data-count="1200">Call 1,200 Reservists (-14.7%)</button>
           <button type="button" class="cmd-btn" data-action="call-reservists" data-count="1800">Call 1,800 Full Reserve (-22.0%)</button>

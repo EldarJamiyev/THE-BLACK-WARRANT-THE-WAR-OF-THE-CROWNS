@@ -53,12 +53,14 @@ import {
   conductMaritalScene,
   draftMarriageContract,
   hostRoyalWeddingEvent,
-  setMunicipalOrdinance
+  setMunicipalOrdinance,
+  tickStandingRegencyDaily
 } from './dynasty-romance.js';
 import { MASTERY_MATRIX_1000, computeActiveSkillModifiers } from './skill-matrix.js';
 import {
   DILEMMA_EVENTS,
   pickNextTriggeredDilemma,
+  resolveDynamicDilemmaEvent,
   hasRequiredStoryFlag,
   formatChoiceEffectsPreview
 } from './events-deck.js';
@@ -77,7 +79,8 @@ import {
   migrateSaveStateToV4,
   validateSimulationInvariants,
   computeDailyStateChecksum,
-  updateIntelligenceSightings
+  updateIntelligenceSightings,
+  resolveIntelligenceAnomaly
 } from './living-realm.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
@@ -1243,6 +1246,19 @@ export class GameSimulation {
         if (!s.politics.storyFlags || typeof s.politics.storyFlags !== 'object') {
           s.politics.storyFlags = {};
         }
+        if (eff.sealsEvidenceTag) {
+          if (!s.politics.sealsInquiry) {
+            s.politics.sealsInquiry = { stage1Evidence: null, stage2Chain: null, resolution: null, corroborationScore: 0, evidenceTags: [] };
+          }
+          const inq = s.politics.sealsInquiry;
+          if (!Array.isArray(inq.evidenceTags)) inq.evidenceTags = [];
+          if (!inq.evidenceTags.includes(eff.sealsEvidenceTag)) inq.evidenceTags.push(eff.sealsEvidenceTag);
+          if (eff.sealsEvidenceTag.startsWith('seals_evidence_')) inq.stage1Evidence = eff.sealsEvidenceTag;
+          else if (eff.sealsEvidenceTag.startsWith('seals_chain_')) inq.stage2Chain = eff.sealsEvidenceTag;
+          else inq.resolution = eff.sealsEvidenceTag;
+          inq.corroborationScore = inq.evidenceTags.length;
+          s.politics.storyFlags[eff.sealsEvidenceTag] = true;
+        }
         const flagKey = choice.setsFlag || eff.setsFlag || null;
         if (flagKey) {
           s.politics.storyFlags[flagKey] = true;
@@ -1255,6 +1271,17 @@ export class GameSimulation {
         this.logChronicle('Royal Dilemma', feedback);
         this.awardSkillXp('compact_law', 10);
         this.evaluateCampaignEndings();
+        break;
+      }
+
+      case 'RESOLVE_ANOMALY': {
+        const res = resolveIntelligenceAnomaly(s, this.graph, cmd.anomalyId, cmd.decision || 'confront_privately');
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        if (res.ok) {
+          this.logChronicle('Intelligence', res.message);
+          this.awardSkillXp('espionage', 16);
+        }
         break;
       }
 
@@ -1479,6 +1506,11 @@ export class GameSimulation {
 
       // Sprint 4 Unified 7-Pass Living Realm Daily Simulation Pipeline
       runLivingRealmDailyPasses(s, this.graph, this.rng);
+      const regencyTransition = tickStandingRegencyDaily(s, this.graph);
+      if (regencyTransition?.message) {
+        this.logChronicle('Standing Regency', regencyTransition.message);
+        this.emit('alert', { kind: 'dynasty', title: regencyTransition.message });
+      }
       tickRegionalGeographyDaily(s, this.graph);
       recalculateBudgetProjection(s.economy, s.logistics);
 
@@ -1666,10 +1698,11 @@ export class GameSimulation {
     if (this.state.politics.activeDilemma && (!eventId || this.state.politics.activeDilemma.id === eventId)) {
       return this.state.politics.activeDilemma;
     }
-    const ev = eventId
+    const baseEv = eventId
       ? DILEMMA_EVENTS.find(d => d.id === eventId)
       : DILEMMA_EVENTS.find(d => !seen.has(d.id) && hasRequiredStoryFlag(storyFlags, d.requiresFlag));
-    if (!ev || !hasRequiredStoryFlag(storyFlags, ev.requiresFlag)) return null;
+    if (!baseEv || !hasRequiredStoryFlag(storyFlags, baseEv.requiresFlag)) return null;
+    const ev = resolveDynamicDilemmaEvent(baseEv, this.state);
     this.state.politics.activeDilemma = ev;
     this.state.meta.paused = true;
     this.emit('dilemma', ev);

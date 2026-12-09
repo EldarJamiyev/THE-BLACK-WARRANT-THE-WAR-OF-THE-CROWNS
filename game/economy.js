@@ -170,13 +170,13 @@ export function createInitialEconomyState() {
 
 export const MARKET_BASKETS_8 = Object.freeze([
   { id: 'grain',           label: 'Staple Grain',     priceKeys: ['grain'],                       winterMult: 1.24, disruptionWeight: 0.45 },
-  { id: 'steel_iron',      label: 'Steel & Iron',     priceKeys: ['smelted_steel', 'iron'],       winterMult: 1.06, disruptionWeight: 0.35 },
+  { id: 'steel_iron',      label: 'Steel & Iron',     priceKeys: ['smelted_steel', 'iron_ore'],   winterMult: 1.06, disruptionWeight: 0.35 },
   { id: 'timber',          label: 'Timber & Siege',   priceKeys: ['timber', 'charcoal'],          winterMult: 1.14, disruptionWeight: 0.30 },
-  { id: 'salt_provisions', label: 'Salt & Smoked',    priceKeys: ['salt'],                        winterMult: 1.18, disruptionWeight: 0.40 },
-  { id: 'wool_furs',       label: 'Wool & Furs',      priceKeys: ['wool', 'furs', 'linen'],       winterMult: 1.32, disruptionWeight: 0.25 },
-  { id: 'horses_fodder',   label: 'Mounts & Fodder',  priceKeys: ['horses', 'fodder'],            winterMult: 1.26, disruptionWeight: 0.30 },
-  { id: 'charcoal_coal',   label: 'Fuel & Coal',      priceKeys: ['coal', 'pitch'],               winterMult: 1.28, disruptionWeight: 0.28 },
-  { id: 'stone_masonry',   label: 'Masonry & Lime',   priceKeys: ['stone', 'lime'],               winterMult: 0.94, disruptionWeight: 0.18 }
+  { id: 'salt_provisions', label: 'Salt & Smoked',    priceKeys: ['salt', 'fish'],                winterMult: 1.18, disruptionWeight: 0.40 },
+  { id: 'wool_furs',       label: 'Wool & Furs',      priceKeys: ['wool', 'fur', 'hides'],        winterMult: 1.32, disruptionWeight: 0.25 },
+  { id: 'horses_fodder',   label: 'Mounts & Fodder',  priceKeys: ['warhorses', 'fodder'],         winterMult: 1.26, disruptionWeight: 0.30 },
+  { id: 'charcoal_coal',   label: 'Fuel & Coal',      priceKeys: ['coal', 'hemp'],                winterMult: 1.28, disruptionWeight: 0.28 },
+  { id: 'stone_masonry',   label: 'Masonry & Slate',  priceKeys: ['stone', 'clay'],               winterMult: 0.94, disruptionWeight: 0.18 }
 ]);
 
 export function updateCommodityMarketBaskets(economy, logistics, isWinter, rng = Math.random) {
@@ -189,7 +189,7 @@ export function updateCommodityMarketBaskets(economy, logistics, isWinter, rng =
   for (const basket of MARKET_BASKETS_8) {
     const firstKey = basket.priceKeys[0];
     const baseDef = [...COMMODITIES.raw, ...COMMODITIES.crafted].find(c => c.id === firstKey);
-    const basePrice = Number(baseDef?.base || economy.prices[firstKey] || 20);
+    const basePrice = Number(baseDef?.basePrice || economy.prices[firstKey] || 20);
     const seasonMult = isWinter ? basket.winterMult : 1.0;
     const supplyStrain = 1 + disruptionPenalty * basket.disruptionWeight + laborPenalty * 0.25;
     const noise = 0.96 + (typeof rng === 'function' ? rng() : Math.random()) * 0.08;
@@ -197,7 +197,7 @@ export function updateCommodityMarketBaskets(economy, logistics, isWinter, rng =
     for (const k of basket.priceKeys) {
       if (economy.prices[k] !== undefined) {
         const kDef = [...COMMODITIES.raw, ...COMMODITIES.crafted].find(c => c.id === k);
-        const kBase = Number(kDef?.base || nextPrice);
+        const kBase = Number(kDef?.basePrice || nextPrice);
         economy.prices[k] = Math.max(2, Math.round(kBase * seasonMult * supplyStrain * noise));
       }
     }

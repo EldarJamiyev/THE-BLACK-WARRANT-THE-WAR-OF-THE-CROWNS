@@ -215,10 +215,22 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
     return -1;
   })();
 
-  const relTrust = directedRelation?.trust ?? record.trust;
-  const relLoyalty = directedRelation?.loyalty ?? record.loyalty ?? 50;
-  const relRespect = directedRelation?.respect ?? record.respect ?? 50;
-  const relRivalry = directedRelation?.rivalry ?? record.resentment ?? 10;
+  const relTrust = Math.round(directedRelation?.trust ?? record.trust ?? 50);
+  const relStanding = Math.round(record.standing ?? 50);
+  const relDeterrence = Math.round(record.deterrence ?? 50);
+  const relRespect = Math.round(directedRelation?.respect ?? record.respect ?? 50);
+  const relLoyalty = Math.round(directedRelation?.loyalty ?? record.loyalty ?? 50);
+  const relAffection = Math.round(directedRelation?.affection ?? record.affection ?? 45);
+  const relResentment = Math.round(directedRelation?.rivalry ?? record.resentment ?? 10);
+  const sevenAxes = [
+    { key: 'trust', label: 'Trust', val: relTrust, color: '#57b278' },
+    { key: 'standing', label: 'Legal Standing', val: relStanding, color: '#d4b36e' },
+    { key: 'deterrence', label: 'Deterrence', val: relDeterrence, color: '#c26064' },
+    { key: 'respect', label: 'Respect', val: relRespect, color: '#7ba4d9' },
+    { key: 'loyalty', label: 'Loyalty', val: relLoyalty, color: '#6bbfa0' },
+    { key: 'affection', label: 'Affection', val: relAffection, color: '#d68ba8' },
+    { key: 'resentment', label: 'Resentment', val: relResentment, color: relResentment >= 45 ? '#e27b7e' : '#9c6368', warn: relResentment >= 45 }
+  ];
   const activeMods = (directedRelation?.activeModifiers || []).slice(0, 3);
   const topGoals = (agentProfile?.goalStack || []).slice(0, 2);
   const knownFactsCount = epistemicView?.knownFacts?.length || 0;
@@ -226,9 +238,15 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
   const semanticList = (salientMemories?.semantic || record.semanticMemories || []).slice(0, 3);
   const contextCue = bridgeState.sim ? selectParleyContextCue(bridgeState.sim, character.id, bridgeState) : null;
   const orgBanner = getCharacterOrganizationBanner(character.id);
+  const mobileParleyTab = bridgeState.mobileTab || 'chat';
 
   return `
-    <div class="dialogue-stage" role="dialog" aria-label="Parley with ${esc(character.name)}">
+    <div class="dialogue-stage" data-mobile-tab="${esc(mobileParleyTab)}" role="dialog" aria-label="Parley with ${esc(character.name)}">
+      <div class="parley-mobile-tabs" role="tablist" aria-label="Parley panes">
+        <button type="button" class="cmd-btn ${mobileParleyTab === 'chat' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="chat">Dialogue</button>
+        <button type="button" class="cmd-btn ${mobileParleyTab === 'dossier' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="dossier">7-Axis Dossier</button>
+        <button type="button" class="cmd-btn ${mobileParleyTab === 'evidence' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="evidence">558 Evidence (${attachedIds.length})</button>
+      </div>
       <aside class="dialogue-col-left">
         <div class="dialogue-portrait-frame">
           <img class="dialogue-portrait-backdrop" src="${esc(formatArtUrl(locArt))}" alt="" referrerPolicy="no-referrer">
@@ -255,29 +273,29 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           </div>
         </div>
         ${lastDelta ? `
-          <div class="rel-delta-row">
-            ${lastDelta.trust ? `<span class="rel-delta-pill ${lastDelta.trust < 0 ? 'neg' : ''}">${lastDelta.trust > 0 ? '+' : ''}${lastDelta.trust} Trust</span>` : ''}
-            ${lastDelta.standing ? `<span class="rel-delta-pill ${lastDelta.standing < 0 ? 'neg' : ''}">${lastDelta.standing > 0 ? '+' : ''}${lastDelta.standing} Standing</span>` : ''}
-            ${lastDelta.deterrence ? `<span class="rel-delta-pill ${lastDelta.deterrence < 0 ? 'neg' : ''}">${lastDelta.deterrence > 0 ? '+' : ''}${lastDelta.deterrence} Deterrence</span>` : ''}
+          <div class="rel-delta-row" title="Latest conversation shifts">
+            ${sevenAxes.map(ax => {
+              const d = lastDelta[ax.key];
+              if (!d) return '';
+              const isNeg = ax.key === 'resentment' ? d > 0 : d < 0;
+              return `<span class="rel-delta-pill ${isNeg ? 'neg' : ''}">${d > 0 ? '+' : ''}${d} ${esc(ax.label.split(' ').pop())}</span>`;
+            }).join('')}
           </div>
         ` : ''}
-        <div class="rel-gauge">
-          <div style="display:flex;justify-content:space-between"><span>Trust</span><strong class="tabular">${relTrust}</strong></div>
-          <div class="rel-bar-track"><div class="rel-bar-fill" style="width:${relTrust}%;background:#57b278"></div></div>
-        </div>
-        <div class="rel-gauge">
-          <div style="display:flex;justify-content:space-between"><span>Legal Standing</span><strong class="tabular">${record.standing}</strong></div>
-          <div class="rel-bar-track"><div class="rel-bar-fill" style="width:${record.standing}%;background:#d4b36e"></div></div>
-        </div>
-        <div class="rel-gauge">
-          <div style="display:flex;justify-content:space-between"><span>Deterrence</span><strong class="tabular">${record.deterrence}</strong></div>
-          <div class="rel-bar-track"><div class="rel-bar-fill" style="width:${record.deterrence}%;background:#c26064"></div></div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:10.5px;margin:4px 0 6px;padding:6px;background:#0e121a;border:1px solid rgba(255,255,255,0.06);border-radius:4px">
-          <span>Loyalty: <strong class="tabular">${relLoyalty}</strong></span>
-          <span>Respect: <strong class="tabular">${relRespect}</strong></span>
-          <span>Rivalry: <strong class="tabular" style="color:${relRivalry >= 55 ? '#e27b7e' : 'var(--ink)'}">${relRivalry}</strong></span>
-          <span>Aware: <strong class="tabular" style="color:var(--gold-bright)">${knownFactsCount}F·${knownRumorsCount}R</strong></span>
+        <div class="rel-axes-stack" data-testid="parley-7-axis-gauges">
+          ${sevenAxes.map(ax => `
+            <div class="rel-gauge">
+              <div style="display:flex;justify-content:space-between;font-size:11px">
+                <span style="${ax.warn ? 'color:#e27b7e;font-weight:600' : ''}">${esc(ax.label)}</span>
+                <strong class="tabular">${ax.val}/100</strong>
+              </div>
+              <div class="rel-bar-track"><div class="rel-bar-fill" style="width:${Math.max(0, Math.min(100, ax.val))}%;background:${ax.color}"></div></div>
+            </div>
+          `).join('')}
+          <div style="font-size:10px;color:var(--ink-muted);margin-top:2px;display:flex;justify-content:space-between">
+            <span>Epistemic Visibility</span>
+            <strong class="tabular" style="color:var(--gold-bright)">${knownFactsCount} Facts · ${knownRumorsCount} Rumors</strong>
+          </div>
         </div>
         ${topGoals.length ? `
           <div style="padding:6px 7px;background:#0e121a;border:1px solid rgba(212,179,110,0.22);border-radius:4px;margin-bottom:6px;font-size:11px">

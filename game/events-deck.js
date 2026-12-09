@@ -1110,6 +1110,7 @@ const RAW_DILEMMA_EVENTS = [
           treasurySM: -500,
           legality: 6,
           honour: 6,
+          sealsEvidenceTag: 'seals_evidence_assay',
           npcDelta: { id: 'corvin_hale', trust: 10, standing: 8 },
           setsFlag: 'flag_seals_stage_1',
           chronicle: 'Commissioned a grounded apothecary assay of Aldric III’s cup residue with Master Corvin Hale and Mistress Elowen.'
@@ -1122,6 +1123,7 @@ const RAW_DILEMMA_EVENTS = [
         effects: {
           legality: 8,
           skillPoints: 1,
+          sealsEvidenceTag: 'seals_evidence_plates',
           npcDelta: { id: 'corvin_hale', trust: 6, standing: 8 },
           setsFlag: 'flag_seals_stage_1',
           chronicle: 'Matched the mineral salts in Corvin Hale’s medical notes to the eastern basalt strata beyond the Monolith.'
@@ -1135,6 +1137,7 @@ const RAW_DILEMMA_EVENTS = [
           legality: 10,
           honour: 4,
           dread: 4,
+          sealsEvidenceTag: 'seals_evidence_deposition',
           setsFlag: 'flag_seals_stage_1',
           chronicle: 'Placed Master Corvin Hale’s medical deposition under witnessed High Court seal at Blackthorne Keep.'
         }
@@ -1159,6 +1162,7 @@ const RAW_DILEMMA_EVENTS = [
         effects: {
           treasurySM: -800,
           legality: 8,
+          sealsEvidenceTag: 'seals_chain_archives',
           npcDelta: { id: 'maeron_dusk', trust: 10, standing: 8 },
           setsFlag: 'flag_seals_stage_2',
           chronicle: 'Reconstructed the Royal Archives requisition ledger with Archivist Maeron Dusk and Keeper Othric Pell.'
@@ -1170,6 +1174,7 @@ const RAW_DILEMMA_EVENTS = [
         setsFlag: 'flag_seals_stage_2',
         effects: {
           bannerMorale: 6,
+          sealsEvidenceTag: 'seals_chain_scouts',
           spyBoost: { targetId: 'hollow_crown_citadel', amount: 12 },
           npcDelta: { id: 'othric_pell', trust: 8, standing: 6 },
           setsFlag: 'flag_seals_stage_2',
@@ -1183,6 +1188,7 @@ const RAW_DILEMMA_EVENTS = [
         effects: {
           legality: 8,
           skillPoints: 1,
+          sealsEvidenceTag: 'seals_chain_manifests',
           spyBoost: { targetId: 'valedorn_city', amount: 8 },
           setsFlag: 'flag_seals_stage_2',
           chronicle: 'Linked the missing Seven Seals survey tablets to an unlicensed eastern baggage train.'
@@ -1445,6 +1451,89 @@ export const DILEMMA_EVENTS = Object.freeze(
   }))
 );
 
+export function resolveDynamicDilemmaEvent(ev, simState) {
+  if (!ev || !simState) return ev;
+  const inq = simState?.politics?.sealsInquiry || null;
+  if (!inq) return ev;
+
+  if (ev.id === 'evt_chain_seals_2_archives' && inq.stage1Evidence) {
+    const leadNote = inq.stage1Evidence === 'seals_evidence_assay'
+      ? 'Mistress Elowen\'s apothecary assay isolated Eastern-Basalt ash-salts in Aldric III\'s final cup.'
+      : inq.stage1Evidence === 'seals_evidence_plates'
+        ? 'The First Compact Survey Plates trace those mineral veins directly to the eastern Monolith aqueduct stones.'
+        : 'Master Corvin Hale\'s sworn High Court deposition fixes exact custody times at the royal sickroom.';
+    return Object.freeze({
+      ...ev,
+      summary: `${leadNote} Now ${ev.summary}`
+    });
+  }
+
+  if (ev.id === 'evt_chain_seals_3_finding' && (inq.stage1Evidence || inq.stage2Chain)) {
+    const s1 = inq.stage1Evidence;
+    const s2 = inq.stage2Chain;
+    let specializedChoice = null;
+    if (s1 === 'seals_evidence_assay' && s2 === 'seals_chain_manifests') {
+      const effects = Object.freeze({
+        legality: 14,
+        honour: 12,
+        boostElectorId: 'goldmere_elector',
+        setsFlag: 'flag_seals_stage_3',
+        sealsEvidenceTag: 'corroborated_forensic_contraband',
+        chronicle: 'Matched Elowen\'s chemical assay to Frostgate wagon manifests — exposing eastern contraband factors across every Elector court.'
+      });
+      specializedChoice = Object.freeze({
+        id: 'corroborated_forensic_exposure',
+        label: '[Corroborated Proof] Pair Cup Assay with Contraband Manifests Before Electors',
+        setsFlag: 'flag_seals_stage_3',
+        effects,
+        preview: formatChoiceEffectsPreview(effects)
+      });
+    } else if (s1 === 'seals_evidence_plates' && s2 === 'seals_chain_scouts') {
+      const effects = Object.freeze({
+        bannerMorale: 12,
+        legality: 10,
+        skillPoints: 2,
+        spyBoost: { targetId: 'hollow_crown_citadel', amount: 18 },
+        setsFlag: 'flag_seals_stage_3',
+        sealsEvidenceTag: 'corroborated_geodetic_passkeys',
+        chronicle: 'Fused First Compact survey plates with 4th Frostbow pass scouting — locking every eastern Seven Seals cistern and watch-post.'
+      });
+      specializedChoice = Object.freeze({
+        id: 'corroborated_geodetic_lock',
+        label: '[Corroborated Proof] Pair Survey Plates with Scout Audits to Lock Eastern Passes',
+        setsFlag: 'flag_seals_stage_3',
+        effects,
+        preview: formatChoiceEffectsPreview(effects)
+      });
+    } else if (s1 && s2) {
+      const effects = Object.freeze({
+        legality: 15,
+        honour: 10,
+        boostElectorId: 'church_first_light',
+        boostElectorId2: 'western_houses',
+        setsFlag: 'flag_seals_stage_3',
+        sealsEvidenceTag: 'corroborated_high_court_indictment',
+        chronicle: 'Delivered a corroborated High Court evidentiary brief under Corvin Hale & Maeron Dusk\'s joint seals, shifting Pontiff-King Aurelian IX.'
+      });
+      specializedChoice = Object.freeze({
+        id: 'corroborated_indictment',
+        label: '[Corroborated Proof] File Joint Medical-Archive Indictment Under High Court Seal',
+        setsFlag: 'flag_seals_stage_3',
+        effects,
+        preview: formatChoiceEffectsPreview(effects)
+      });
+    }
+    if (specializedChoice) {
+      return Object.freeze({
+        ...ev,
+        summary: `Forensic Corroboration Chain (${s1.replace('seals_evidence_', '').toUpperCase()} + ${s2.replace('seals_chain_', '').toUpperCase()}): ${ev.summary}`,
+        choices: Object.freeze([...ev.choices, specializedChoice])
+      });
+    }
+  }
+  return ev;
+}
+
 export function pickNextTriggeredDilemma(simState) {
   const days = (simState?.meta?.totalDaysElapsed || 0) + 1;
   const seen = new Set(simState?.politics?.resolvedEventIds || []);
@@ -1454,7 +1543,7 @@ export function pickNextTriggeredDilemma(simState) {
   if (days - lastDay < 2 && lastDay > 0) return null;
   for (const ev of DILEMMA_EVENTS) {
     if (!seen.has(ev.id) && days >= ev.minDay && hasRequiredStoryFlag(storyFlags, ev.requiresFlag)) {
-      return ev;
+      return resolveDynamicDilemmaEvent(ev, simState);
     }
   }
   return null;

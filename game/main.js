@@ -12,6 +12,7 @@
 
 import { ART_ASSETS, CANON_CHARACTERS, CANON_SETTLEMENTS, POLITIES, formatArtUrl, resolveLocationId } from './canon-data.js';
 import { generateWorldScaleManifest } from './world-scale-manifest.js';
+import { getDirectedRelationship } from './living-realm.js';
 import {
   GameSimulation,
   DIRTY_CLOCK,
@@ -1023,6 +1024,14 @@ class BlackWarrantApp {
           senderId: actEl.dataset.sender || null
         });
         this.renderDrawer();
+      } else if (action === 'resolve-anomaly') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({
+          type: 'RESOLVE_ANOMALY',
+          anomalyId: actEl.dataset.id,
+          decision: actEl.dataset.decision || 'confront_privately'
+        });
+        this.renderDrawer();
       } else if (action === 'respond-pact') {
         audio.playSealStamp();
         this.sim.enqueueCommand({
@@ -1235,6 +1244,10 @@ class BlackWarrantApp {
       } else if (action === 'set-rp-mode') {
         audio.playClick();
         this.parleyBridgeState.rpMode = actEl.dataset.mode || 'say';
+        this.renderActiveParley();
+      } else if (action === 'parley-mobile-tab') {
+        audio.playClick();
+        this.parleyBridgeState.mobileTab = actEl.dataset.tab || 'chat';
         this.renderActiveParley();
       } else if (action === 'continue-parley') {
         if (actEl.dataset.char && !this.parleyBridgeState.isLoading) {
@@ -1862,8 +1875,17 @@ class BlackWarrantApp {
     }
     this.parleyBridgeState.lastError = null;
     this.parleyBridgeState.isLoading = true;
-    const prevRec = this.sim.state.npcMemories?.[charId] || { trust: 50, standing: 50, deterrence: 50 };
-    const prevSnap = { trust: prevRec.trust ?? 50, standing: prevRec.standing ?? 50, deterrence: prevRec.deterrence ?? 50 };
+    const prevRec = this.sim.state.npcMemories?.[charId] || { trust: 50, standing: 50, deterrence: 50, respect: 50, loyalty: 50, affection: 45, resentment: 10 };
+    const prevDir = getDirectedRelationship(this.sim.state, charId, 'eldar_garamov') || {};
+    const prevSnap = {
+      trust: prevDir.trust ?? prevRec.trust ?? 50,
+      standing: prevRec.standing ?? 50,
+      deterrence: prevRec.deterrence ?? 50,
+      respect: prevDir.respect ?? prevRec.respect ?? 50,
+      loyalty: prevDir.loyalty ?? prevRec.loyalty ?? 50,
+      affection: prevDir.affection ?? prevRec.affection ?? 45,
+      resentment: prevDir.rivalry ?? prevRec.resentment ?? 10
+    };
     this.renderActiveParley();
     const res = await this.roleplay.submitPlayerMessage(
       charId,
@@ -1881,12 +1903,18 @@ class BlackWarrantApp {
       this.parleyBridgeState.lastError = { code: res.errorCode, message: res.errorMessage };
     } else if (res) {
       const nextRec = this.sim.state.npcMemories?.[charId] || prevSnap;
-      const dtTrust = Math.round((nextRec.trust ?? 50) - prevSnap.trust);
-      const dtStand = Math.round((nextRec.standing ?? 50) - prevSnap.standing);
-      const dtDet = Math.round((nextRec.deterrence ?? 50) - prevSnap.deterrence);
-      this.parleyBridgeState.lastDelta = (dtTrust || dtStand || dtDet)
-        ? { trust: dtTrust, standing: dtStand, deterrence: dtDet }
-        : null;
+      const nextDir = getDirectedRelationship(this.sim.state, charId, 'eldar_garamov') || {};
+      const deltaObj = {
+        trust: Math.round((nextDir.trust ?? nextRec.trust ?? 50) - prevSnap.trust),
+        standing: Math.round((nextRec.standing ?? 50) - prevSnap.standing),
+        deterrence: Math.round((nextRec.deterrence ?? 50) - prevSnap.deterrence),
+        respect: Math.round((nextDir.respect ?? nextRec.respect ?? 50) - prevSnap.respect),
+        loyalty: Math.round((nextDir.loyalty ?? nextRec.loyalty ?? 50) - prevSnap.loyalty),
+        affection: Math.round((nextDir.affection ?? nextRec.affection ?? 45) - prevSnap.affection),
+        resentment: Math.round((nextDir.rivalry ?? nextRec.resentment ?? 10) - prevSnap.resentment)
+      };
+      const hasAnyDelta = Object.values(deltaObj).some(v => v !== 0);
+      this.parleyBridgeState.lastDelta = hasAnyDelta ? { ...deltaObj, stance: this.activeStance } : null;
       this.parleyTranscript.push({
         speaker: this.activeParley?.character?.name || 'Envoy',
         text: res.reply,

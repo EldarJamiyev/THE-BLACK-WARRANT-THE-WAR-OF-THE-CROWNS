@@ -3189,6 +3189,7 @@ export function runLivingRealmDailyPasses(state, graph, rng) {
   const polPass = runPoliticsStabilityPass(state);
   const npcPass = runAutonomousNpcDecisionPass(state, graph, rng);
   const causalEvents = runCausalConsequencePass(state, graph);
+  tickCassianEspionageLoopDaily(state, graph);
 
   return runChronicleSnapshotPass(state, {
     disruptedCount: ecoPass.disruptedCount,
@@ -3199,6 +3200,209 @@ export function runLivingRealmDailyPasses(state, graph, rng) {
     npcEvents: npcPass.emittedEvents,
     causalEvents
   });
+}
+
+/**
+ * Traceable Cassian Garamov -> Severic Nhal -> Odran Voss Counter-Intelligence Loop.
+ * Generates verifiable cipher anomaly packets over ProvinceGraph routes until confronted/sealed/turned.
+ */
+export function tickCassianEspionageLoopDaily(state, graph = null) {
+  if (!state?.politics) return null;
+  const flags = state.politics.storyFlags || {};
+  if (flags.cassian_confronted || flags.veiled_leak_sealed || flags.veiled_leak_turned) {
+    return null;
+  }
+  if (!state.intelligence || typeof state.intelligence !== 'object') {
+    state.intelligence = { lastKnownSightings: {}, anomalies: [], omniscientMapDebug: false };
+  }
+  if (!Array.isArray(state.intelligence.anomalies)) state.intelligence.anomalies = [];
+
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const lastAnomalyDay = state.intelligence.anomalies[0]?.day || 0;
+  if (currentDay < 5 || (lastAnomalyDay > 0 && (currentDay - lastAnomalyDay) < 8)) return null;
+
+  const valSpy = state.roguery?.spyNetworks?.find(n => n.targetId === 'valedorn_city')?.strength || 0;
+  const espRank = state.skills?.disciplines?.find(d => d.id === 'espionage')?.rank || 22;
+  const detectedByOdran = valSpy >= 28 || espRank >= 24;
+
+  const anomaly = {
+    id: `anom_cassian_d${currentDay}`,
+    day: currentDay,
+    suspectId: 'cassian_garamov',
+    recipientId: 'severic_nhal',
+    originNode: 'blackthorne_keep',
+    targetNode: 'valedorn_city',
+    routeHint: currentDay % 16 === 0 ? 'Upper Keep Ledger Archive -> Southern Smelter Relay' : 'Frostgate Exchange Pouch -> Blackfen Toll Factors',
+    cipherHash: `CASS-D${currentDay}-${(currentDay * 97 + valSpy * 13) % 997}`,
+    detectedByOdran,
+    status: detectedByOdran ? 'flagged' : 'latent',
+    summary: detectedByOdran
+      ? `Odran Voss intercepted an unlogged cipher stub dispatched toward Severic Nhal (${currentDay % 16 === 0 ? 'smelter tally leak' : 'muster roster excerpt'}).`
+      : 'Unlogged correspondence slipped south past Frostgate outer clerks.'
+  };
+  state.intelligence.anomalies.unshift(anomaly);
+  if (state.intelligence.anomalies.length > 12) state.intelligence.anomalies.length = 12;
+
+  if (detectedByOdran) {
+    state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure = Math.min(100, (state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure || 18) + 2);
+    if (Array.isArray(state.alerts)) {
+      state.alerts.unshift({
+        id: `odran_lead_${currentDay}`,
+        kind: 'intrigue',
+        title: `Odran Voss: Cipher Anomaly (${anomaly.cipherHash})`,
+        detail: anomaly.summary,
+        read: false
+      });
+      if (state.alerts.length > 24) state.alerts.length = 24;
+    }
+    queueEpistemicEvent(state, graph, {
+      eventId: anomaly.id,
+      summary: anomaly.summary,
+      originNodeId: 'blackthorne_keep',
+      source: 'Odran Voss Counter-Watch',
+      kind: 'secret',
+      confidence: 0.92,
+      tags: ['cassian', 'veiled', 'cipher']
+    });
+  }
+  return anomaly;
+}
+
+export function resolveIntelligenceAnomaly(state, graph, anomalyId, decision = 'confront_privately') {
+  const anom = state?.intelligence?.anomalies?.find(a => a.id === anomalyId);
+  if (!anom || anom.status === 'resolved') {
+    return { ok: false, message: 'Counter-intelligence anomaly already resolved or unavailable.' };
+  }
+  if (!state.politics.storyFlags) state.politics.storyFlags = {};
+  anom.status = 'resolved';
+  anom.resolution = decision;
+
+  if (decision === 'turn_disinfo') {
+    state.politics.storyFlags.veiled_leak_turned = true;
+    const valRing = state.roguery?.spyNetworks?.find(n => n.targetId === 'valedorn_city');
+    if (valRing) {
+      valRing.active = true;
+      valRing.strength = Math.min(100, (valRing.strength || 34) + 18);
+    }
+    recordDirectedRelationshipDelta(state, 'odran_voss', 'eldar_garamov', { trust: 6, respect: 8 }, {
+      label: `Turned Cassian Channel (${anom.cipherHash})`,
+      axis: 'respect',
+      delta: 8
+    });
+    return { ok: true, message: `Odran Voss seeded fabricated muster figures down ${anom.cipherHash} (+18% Valedorn Spy Penetration).` };
+  }
+
+  if (decision === 'seal_archives') {
+    state.politics.storyFlags.veiled_leak_sealed = true;
+    state.morality.legality = Math.min(100, (state.morality.legality || 56) + 6);
+    state.morality.dread = Math.min(100, (state.morality.dread || 18) + 4);
+    if (state.livingRealm?.polityPolitics?.garamov_domain) {
+      state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure = Math.max(6, state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure - 8);
+    }
+    return { ok: true, message: `Sealed Upper Keep cipher locks and revoked exterior courier stamps (-8% Conspiracy Pressure, +6 Legality).` };
+  }
+
+  // confront_privately
+  state.politics.storyFlags.cassian_confronted = true;
+  state.morality.honour = Math.min(100, (state.morality.honour || 42) + 5);
+  recordDirectedRelationshipDelta(state, 'cassian_garamov', 'eldar_garamov', { trust: -6, fear: 12, respect: 8 }, {
+    label: 'Private Bloodline Confrontation (Sealed Cipher Proof)',
+    axis: 'respect',
+    delta: 8
+  });
+  recordDirectedRelationshipDelta(state, 'odran_voss', 'eldar_garamov', { trust: 8, loyalty: 6 }, {
+    label: 'Closed Veiled Leak Without Public Scandal',
+    axis: 'trust',
+    delta: 8
+  });
+  if (state.livingRealm?.polityPolitics?.garamov_domain) {
+    state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure = Math.max(6, state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure - 10);
+  }
+  return { ok: true, message: `Confronted Cassian Garamov privately with ${anom.cipherHash}; sealed the Veiled Court leak while preserving House solidarity.` };
+}
+
+/**
+ * Explainable Per-Elector Decision Model:
+ * Computes live weighted criteria, leaning classification, exact points to flip,
+ * and concrete actionable vote levers for each of the Seven Electors.
+ */
+export function computeElectorDecisionBreakdown(state, electorId) {
+  const el = state?.politics?.electors?.find(x => x.id === electorId || x.characterId === electorId);
+  if (!el) return null;
+
+  const eco = state.economy || {};
+  const mor = state.morality || {};
+  const pol = state.politics || {};
+  const lr = state.livingRealm || {};
+  const rel = getDirectedRelationship(state, el.characterId, 'eldar_garamov') || { trust: 50, standing: 50, respect: 50 };
+  const domainLegit = lr.polityPolitics?.garamov_domain?.legitimacy ?? 84;
+  const grainOk = (eco.grainStoresT || 0) >= 1400;
+  const permitsCount = (pol.domainPermits || []).length;
+  const flags = pol.storyFlags || {};
+
+  const factors = [
+    { label: 'Personal Trust & Respect', score: Math.round(((rel.trust || 50) + (rel.respect || 50)) * 0.25), max: 50 },
+    { label: 'Domain Legitimacy & Compact', score: Math.round((domainLegit / 100) * 20), max: 20 }
+  ];
+  const levers = [];
+
+  if (el.id === 'goldmere_elector') {
+    const flow = Math.round(((lr.tradeRoutes?.find(r => r.id === 'route_goldmere_frostgate')?.currentFlowRatio) ?? 0.9) * 20);
+    factors.push({ label: 'Goldmere Grain Corridor Flow', score: flow, max: 20 });
+    factors.push({ label: 'Frostgate Granary Contracts', score: grainOk ? 10 : 4, max: 10 });
+    if (flow < 16) levers.push({ label: 'Escort & Secure Goldmere–Blackfen Corridor', action: 'open-drawer', target: 'trade' });
+    if (!grainOk) levers.push({ label: 'Contract Goldmere Grain Beyond 1,400 t', action: 'import-grain', tonnes: 350 });
+    levers.push({ label: 'Parley with Countess Elsbeth on Grain & River Accords', action: 'open-parley', target: el.characterId });
+  } else if (el.id === 'ironvale_elector') {
+    const steelBonus = (state.logistics?.equipment?.ironRepairStockT || 0) >= 10 ? 15 : 6;
+    const deterrenceBonus = Math.min(15, Math.round(((mor.dread || 18) + 30) * 0.2));
+    factors.push({ label: 'Ironvale Foundry & Steel Contracts', score: steelBonus, max: 15 });
+    factors.push({ label: 'Northern Military Deterrence', score: deterrenceBonus, max: 15 });
+    if (steelBonus < 15) levers.push({ label: 'Procure Ironvale Repair Iron at Exchange Market', action: 'buy-iron-stock', tonnes: 5 });
+    levers.push({ label: 'Parley with Lord Oswin on Foundry Tariffs', action: 'open-parley', target: el.characterId });
+  } else if (el.id === 'church_first_light') {
+    const honourBonus = Math.min(18, Math.round(((mor.honour || 42) + 20) * 0.18));
+    const sealsBonus = flags.flag_seals_stage_3 ? 12 : flags.flag_seals_stage_1 ? 5 : 0;
+    factors.push({ label: 'Honour Without Vanity & Law', score: honourBonus, max: 18 });
+    factors.push({ label: 'Seven Seals Forensic Integrity', score: sealsBonus, max: 12 });
+    if (!flags.flag_seals_stage_3) levers.push({ label: 'Publish Corroborated Seven Seals Inquiry Dossier', action: 'open-drawer', target: 'chronicle' });
+    levers.push({ label: 'Parley with Pontiff-King Aurelian IX', action: 'open-parley', target: el.characterId });
+  } else if (el.id === 'western_houses' || el.id === 'chartered_cities') {
+    const legalBonus = Math.min(18, Math.round(((mor.legality || 56) + 20) * 0.18));
+    const tradeBonus = Math.round((eco.tradeFlowMultiplier ?? 1) * 12);
+    factors.push({ label: 'Constitutional Quorum Legality', score: legalBonus, max: 18 });
+    factors.push({ label: 'Continental Chartered Trade', score: tradeBonus, max: 12 });
+    levers.push({ label: 'Cite Law of the Seven Electors in Parley', action: 'open-parley', target: el.characterId });
+    levers.push({ label: 'Send Formal Embassy (1,200 SM)', action: 'court-elector', target: el.id });
+  } else {
+    const pactCount = (lr.diplomaticPacts || []).filter(p => p.status === 'active' && p.parties?.includes('garamov_domain')).length;
+    factors.push({ label: 'Closed-Frontier Covenant Peace', score: permitsCount <= 1 ? 15 : 8, max: 15 });
+    factors.push({ label: 'Active Crownland Accords', score: Math.min(15, pactCount * 5 + 5), max: 15 });
+    levers.push({ label: `Open Parley with ${el.holder.split(' (')[0]}`, action: 'open-parley', target: el.characterId });
+    levers.push({ label: 'Send Formal Embassy (1,200 SM)', action: 'court-elector', target: el.id });
+  }
+
+  const support = Math.round(el.eldarSupport || 50);
+  const pointsToFlip = el.leaning === 'eldar_garamov' ? 0 : Math.max(0, 70 - support);
+  const currentLeaning = el.leaning === 'eldar_garamov'
+    ? 'Pledged to Eldar'
+    : support >= 62
+      ? 'Leaning Eldar'
+      : support >= 46
+        ? 'Undecided'
+        : `Backing ${String(el.leaning || 'Rival').replace(/_/g, ' ')}`;
+
+  return {
+    id: el.id,
+    name: el.name,
+    holder: el.holder,
+    characterId: el.characterId,
+    support,
+    currentLeaning,
+    pointsToFlip,
+    factors,
+    topActionableLevers: levers.slice(0, 2)
+  };
 }
 
 /**

@@ -4808,6 +4808,129 @@ test('76. Phase 2 Domain Dirty-Flag Bitmask & Analytical Non-Blocking Terrain Ba
   assert.ok(DIRTY_ECONOMY > 0);
 });
 
+test('77. Phase 3 Pre-Battle Campaign Context Injection into TacticalBattleEngine', async () => {
+  const { TacticalBattleEngine } = await import('../game/tactical-battle.js');
+  const fresh = new TacticalBattleEngine({
+    scenarioId: 'frostgate_pass',
+    playerStrength: 420,
+    campaignContext: {
+      operationalFatigue: 4,
+      equipmentDurability: 100,
+      activeOutfit: 'winter_cloak',
+      daysWithoutSupply: 0,
+      weather: { season: 'Late Autumn', isWinter: false }
+    }
+  });
+  const worn = new TacticalBattleEngine({
+    scenarioId: 'frostgate_pass',
+    playerStrength: 420,
+    campaignContext: {
+      operationalFatigue: 70,
+      equipmentDurability: 35,
+      activeOutfit: 'court_regalia',
+      daysWithoutSupply: 5,
+      weather: { season: 'Winter', isWinter: true }
+    }
+  });
+  assert.ok(fresh.units[0].stamina > worn.units[0].stamina + 20, 'Operational fatigue must lower starting battle stamina');
+  assert.ok(fresh.units[0].defense > worn.units[0].defense, 'Damaged equipment durability must reduce armor defense');
+  assert.ok(fresh.units[0].morale > worn.units[0].morale + 10, 'Hungry campaign days must reduce starting tactical morale');
+});
+
+test('78. Phase 3 Economy 30-Day Forecast & 8 Active Regional Commodity Baskets', async () => {
+  const { compute30DayForecast } = await import('../game/economy.js');
+  const sim = new GameSimulation({ seed: 78001 });
+  sim.stepDay(2);
+  const s = sim.state;
+  const fc = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter));
+  assert.ok(Number.isFinite(fc.projectedTreasury30d));
+  assert.ok(fc.grossDailyGrainBurnT > 15 && fc.netDailyGrainT < 0);
+  assert.ok(fc.daysUntilGrainDeficit > 40 && fc.daysUntilGrainDeficit < 400);
+  assert.equal(Object.keys(s.economy.marketBaskets || {}).length, 8, 'All 8 regional commodity baskets must simulate daily');
+});
+
+test('79. Phase 3 Real 14-Day Standing Regency Handover to Aliya & Return Audit', () => {
+  const sim = new GameSimulation({ seed: 79001 });
+  const s = sim.state;
+  // Move Eldar outside Garamov Domain (Valedorn)
+  s.logistics.playerParty.locationId = 'valedorn_city';
+  s.logistics.playerParty.currentNodeId = 'valedorn_city';
+  s.economy.grainStoresT = 1100; // trigger Aliya emergency grain protection while in regency
+
+  sim.stepDay(13);
+  assert.equal(s.dynasty.regency.inEffect, false, 'Regency must not activate before 14 full days away');
+  assert.equal(s.dynasty.regency.daysAwayFromDomain, 13);
+
+  sim.stepDay(1);
+  assert.equal(s.dynasty.regency.inEffect, true, 'Standing Regency must transfer to Aliya on Day 14 away');
+  assert.equal(s.dynasty.regency.regentId, 'aliya_jamiyeva');
+  assert.equal(sim.validateInvariants().ok, true);
+
+  // Return inside Garamov Domain -> clean audit & handback of seals
+  s.logistics.playerParty.locationId = 'blackthorne_keep';
+  s.logistics.playerParty.currentNodeId = 'blackthorne_keep';
+  sim.stepDay(1);
+  assert.equal(s.dynasty.regency.inEffect, false, 'Regency must conclude cleanly upon Eldar return');
+  assert.equal(s.dynasty.regency.daysAwayFromDomain, 0);
+  assert.ok(s.dynasty.regency.lastAuditDay > 0);
+});
+
+test('80. Phase 3 Traceable Cassian -> Severic Nhal -> Odran Voss Counter-Intel Loop', () => {
+  const sim = new GameSimulation({ seed: 80001 });
+  sim.stepDay(6);
+  const anomalies = sim.state.intelligence?.anomalies || [];
+  assert.ok(anomalies.length >= 1, 'Cassian leak must emit traceable anomaly by Day 6');
+  const flagged = anomalies.find(a => a.detectedByOdran && a.status === 'flagged');
+  assert.ok(flagged, 'Odran Voss counter-watch must detect anomaly');
+
+  const valBefore = sim.state.roguery.spyNetworks.find(n => n.targetId === 'valedorn_city').strength;
+  sim.enqueueCommand({ type: 'RESOLVE_ANOMALY', anomalyId: flagged.id, decision: 'turn_disinfo' });
+  sim.flushCommandQueue();
+  const valAfter = sim.state.roguery.spyNetworks.find(n => n.targetId === 'valedorn_city').strength;
+  assert.equal(sim.state.politics.storyFlags.veiled_leak_turned, true);
+  assert.equal(valAfter, valBefore + 18);
+});
+
+test('81. Phase 3 Evidence-Driven Seven Seals Inquiry & Specialized Stage III Resolution', () => {
+  const sim = new GameSimulation({ seed: 81001 });
+  const ev1 = sim.triggerDilemma('evt_chain_seals_1_anomaly');
+  assert.ok(ev1);
+  sim.enqueueCommand({ type: 'RESOLVE_DILEMMA', eventId: ev1.id, choiceId: 'commission_elowen_assay' });
+  sim.flushCommandQueue();
+  assert.equal(sim.state.politics.sealsInquiry.stage1Evidence, 'seals_evidence_assay');
+
+  const ev2 = sim.triggerDilemma('evt_chain_seals_2_archives');
+  assert.ok(ev2.summary.includes('Elowen'), 'Stage II must dynamically reflect Stage I assay evidence');
+  sim.enqueueCommand({ type: 'RESOLVE_DILEMMA', eventId: ev2.id, choiceId: 'subpoena_customs_manifests' });
+  sim.flushCommandQueue();
+  assert.equal(sim.state.politics.sealsInquiry.stage2Chain, 'seals_chain_manifests');
+
+  const ev3 = sim.triggerDilemma('evt_chain_seals_3_finding');
+  const specChoice = ev3.choices.find(c => c.id === 'corroborated_forensic_exposure');
+  assert.ok(specChoice, 'Stage III must unlock specialized Corroborated Proof 4th choice matching Assay + Manifests');
+  sim.enqueueCommand({ type: 'RESOLVE_DILEMMA', eventId: ev3.id, choiceId: specChoice.id });
+  sim.flushCommandQueue();
+  assert.equal(sim.state.politics.storyFlags.flag_seals_stage_3, true);
+  assert.equal(sim.state.politics.sealsInquiry.corroborationScore, 3);
+});
+
+test('82. Phase 3 Transparent 7-Elector Decision Breakdown & Full 7-Axis Parley Display', async () => {
+  const { computeElectorDecisionBreakdown } = await import('../game/living-realm.js');
+  const { renderDialogueStageHTML } = await import('../game/ui-modals.js');
+  const { RoleplayEngine } = await import('../game/roleplay-engine.js');
+  const sim = new GameSimulation({ seed: 82001 });
+  const bd = computeElectorDecisionBreakdown(sim.state, 'goldmere_elector');
+  assert.ok(bd && bd.factors.length >= 4 && bd.topActionableLevers.length >= 1);
+
+  const rp = new RoleplayEngine(sim);
+  const parley = rp.openParley('elsbeth_goldmere');
+  const html = renderDialogueStageHTML(parley, 'sovereign_law', [{ speaker: parley.character.name, text: parley.speech }], null, { sim });
+  assert.ok(html.includes('data-testid="parley-7-axis-gauges"'));
+  for (const label of ['Trust', 'Legal Standing', 'Deterrence', 'Respect', 'Loyalty', 'Affection', 'Resentment']) {
+    assert.ok(html.includes(label), `Missing 7-axis Parley bar for ${label}`);
+  }
+});
+
 
 
 
