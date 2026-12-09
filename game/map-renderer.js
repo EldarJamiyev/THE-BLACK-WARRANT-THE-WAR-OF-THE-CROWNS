@@ -483,6 +483,23 @@ export class WorldMapRenderer {
     this.targetScale = this.scale;
   }
 
+  /**
+   * Cursor-anchored smooth wheel zoom using exponential damping inside render().
+   */
+  smoothZoomAt(factor, clientX, clientY) {
+    const rect = this.canvas.getBoundingClientRect();
+    const sx = clientX - rect.left;
+    const sy = clientY - rect.top;
+    const baseScale = this.cameraAnimating ? this.targetScale : this.scale;
+    const nextScale = Math.max(this.minScale, Math.min(this.maxScale, baseScale * factor));
+    const worldX = (sx - rect.width * 0.5) / this.scale + this.camX;
+    const worldY = (sy - rect.height * 0.5) / this.scale + this.camY;
+    this.targetScale = nextScale;
+    this.targetCamX = Math.max(0, Math.min(WORLD_WIDTH, worldX - (sx - rect.width * 0.5) / nextScale));
+    this.targetCamY = Math.max(0, Math.min(WORLD_HEIGHT, worldY - (sy - rect.height * 0.5) / nextScale));
+    this.cameraAnimating = true;
+  }
+
   panBy(dxScreen, dyScreen) {
     this.cameraAnimating = false;
     this.camX -= dxScreen / this.scale;

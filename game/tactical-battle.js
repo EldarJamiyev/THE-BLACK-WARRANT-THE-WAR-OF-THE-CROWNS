@@ -18,7 +18,8 @@
  *     Backspace Tactical Radar, F1–F9 Mount & Blade controls, and -45% Encircled Starvation Debuff.
  */
 
-import { CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
+import { CANON_SETTLEMENTS, POLITIES, resolveLocationId } from './canon-data.js';
+import { resolveEffectiveBannerUrl } from './heraldry.js';
 
 export const BATTLE_W = 1600;
 export const BATTLE_H = 1000;
@@ -194,6 +195,19 @@ export class TacticalBattleEngine {
     this.hitstop = 0;
     this.shakeTrauma = 0;
     this.battlePlateImg = options.battlePlateImg || null;
+    this.playerPolityId = options.playerPolityId || 'black_banner';
+    const settleObj = this.locationId
+      ? CANON_SETTLEMENTS.find(s => s.id === resolveLocationId(this.locationId))
+      : null;
+    this.enemyPolityId = options.enemyPolityId
+      || (settleObj && settleObj.polityId !== 'garamov_domain' ? settleObj.polityId : null)
+      || (this.scenario.terrainType === 'frostgate_pass' ? 'garam' : 'valedorn');
+    this.bannerCache = new Map();
+    if (typeof Image !== 'undefined') {
+      this._loadBannerThumb(this.playerPolityId);
+      this._loadBannerThumb('garamov_domain');
+      this._loadBannerThumb(this.enemyPolityId);
+    }
     this.abilities = {
       rally:  { id: 'rally',  key: 'Q', label: 'Banner Rally',    cd: 0, maxCd: 18 },
       brace:  { id: 'brace',  key: 'W', label: 'Ironwatch Brace', cd: 0, maxCd: 20 },
@@ -1144,13 +1158,28 @@ export class TacticalBattleEngine {
       ctx.fill();
 
       const wave = Math.sin(this.elapsedSec * 7.5 + u.division) * 3.0;
-      ctx.fillStyle = u.side === 'player' ? '#d4b36e' : '#b84a4e';
-      ctx.beginPath();
-      ctx.moveTo(0, -form.h / 2 - 2);
-      ctx.lineTo(-14, -form.h / 2 - 8 + wave);
-      ctx.lineTo(-10, -form.h / 2 + 1);
-      ctx.closePath();
-      ctx.fill();
+      const bImg = this._getBannerThumb(u.side === 'player' ? this.playerPolityId : this.enemyPolityId);
+      if (bImg) {
+        ctx.save();
+        ctx.translate(0, -form.h * 0.5);
+        ctx.rotate(wave * 0.015);
+        ctx.strokeStyle = '#ebd38e';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(0, 2);
+        ctx.lineTo(0, -26);
+        ctx.stroke();
+        ctx.drawImage(bImg, 1, -25, 16, 21);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = u.side === 'player' ? '#d4b36e' : '#b84a4e';
+        ctx.beginPath();
+        ctx.moveTo(0, -form.h / 2 - 2);
+        ctx.lineTo(-14, -form.h / 2 - 8 + wave);
+        ctx.lineTo(-10, -form.h / 2 + 1);
+        ctx.closePath();
+        ctx.fill();
+      }
 
       if (u.bracedSec > 0) {
         ctx.strokeStyle = 'rgba(130, 195, 245, 0.78)';
@@ -1267,6 +1296,69 @@ export class TacticalBattleEngine {
       }
     }
 
+    // 6. Opposing Battle Force Heraldic Crest Lockups (Left = Black Banner, Right = Opposing Host)
+    this._drawBattleCrestOverlay(ctx);
+
     ctx.restore();
+  }
+
+  _loadBannerThumb(entityId) {
+    if (!entityId || typeof Image === 'undefined') return null;
+    const key = String(entityId).trim().toLowerCase();
+    if (this.bannerCache.has(key)) return this.bannerCache.get(key);
+    const url = resolveEffectiveBannerUrl(key, 'thumb');
+    if (!url) return null;
+    const im = new Image();
+    im.decoding = 'async';
+    const rec = { img: im, loaded: false, failed: false };
+    im.onload = () => { rec.loaded = true; };
+    im.onerror = () => { rec.failed = true; };
+    im.src = url;
+    this.bannerCache.set(key, rec);
+    return rec;
+  }
+
+  _getBannerThumb(entityId) {
+    const rec = this._loadBannerThumb(entityId);
+    return rec && rec.loaded && !rec.failed && rec.img.naturalWidth > 0 ? rec.img : null;
+  }
+
+  _drawBattleCrestOverlay(ctx) {
+    const pMen = this.units.filter(u => u.side === 'player').reduce((s, u) => s + Math.max(0, u.men), 0);
+    const eMen = this.units.filter(u => u.side === 'enemy').reduce((s, u) => s + Math.max(0, u.men), 0);
+    const enemyPol = POLITIES.find(p => p.id === this.enemyPolityId);
+    const pBanner = this._getBannerThumb(this.playerPolityId);
+    const eBanner = this._getBannerThumb(this.enemyPolityId);
+
+    const drawPlaque = (x, y, alignRight, title, men, img, accent) => {
+      const pw = 232;
+      const ph = 52;
+      ctx.save();
+      ctx.fillStyle = 'rgba(11, 14, 20, 0.84)';
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(x, y, pw, ph, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      const imgX = alignRight ? (x + pw - 40) : (x + 8);
+      if (img) ctx.drawImage(img, imgX, y + 5, 32, 42);
+
+      ctx.textAlign = alignRight ? 'right' : 'left';
+      const tx = alignRight ? (x + pw - 48) : (x + 48);
+      ctx.fillStyle = '#f1dfb2';
+      ctx.font = '700 12px Georgia, serif';
+      ctx.fillText(title, tx, y + 21);
+      ctx.fillStyle = '#d6cfc0';
+      ctx.font = '600 12px monospace';
+      ctx.fillText(`${men.toLocaleString()} effectives`, tx, y + 39);
+      ctx.restore();
+    };
+
+    drawPlaque(22, 18, false, 'THE BLACK BANNER', pMen, pBanner, '#d4b36e');
+    if (!this.showRadar) {
+      drawPlaque(BATTLE_W - 254, 18, true, (enemyPol?.shortName || this.scenario.enemyName || 'HOSTILES').toUpperCase(), eMen, eBanner, enemyPol?.border || '#df6c6f');
+    }
   }
 }

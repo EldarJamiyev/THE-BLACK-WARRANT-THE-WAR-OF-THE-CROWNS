@@ -27,7 +27,7 @@ import {
 import { esc } from './ui-chrome.js';
 import { renderDrawerContent } from './ui-drawers.js';
 import { selectParleyContextCue } from './selectors/world-intelligence.js';
-import { renderHeraldicBannerHTML } from './heraldry.js';
+import { renderHeraldicBannerHTML, getCharacterOrganizationBanner } from './heraldry.js';
 
 export function renderSettlementHubHTML(settlement, activeTab, sim) {
   const pol = POLITIES.find(p => p.id === settlement.polityId) || POLITIES[0];
@@ -225,6 +225,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
   const knownRumorsCount = epistemicView?.knownRumors?.length || 0;
   const semanticList = (salientMemories?.semantic || record.semanticMemories || []).slice(0, 3);
   const contextCue = bridgeState.sim ? selectParleyContextCue(bridgeState.sim, character.id, bridgeState) : null;
+  const orgBanner = getCharacterOrganizationBanner(character.id);
 
   return `
     <div class="dialogue-stage" role="dialog" aria-label="Parley with ${esc(character.name)}">
@@ -233,14 +234,22 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           <img class="dialogue-portrait-backdrop" src="${esc(formatArtUrl(locArt))}" alt="" referrerPolicy="no-referrer">
           ${getCharacterPortraitMarkup(character, 'dialogue-portrait-img')}
         </div>
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <div style="display:flex;gap:4px;flex-shrink:0;padding-top:2px">
+            ${character.polityId ? renderHeraldicBannerHTML(character.polityId, { size: 'sm' }) : ''}
+            ${orgBanner ? renderHeraldicBannerHTML(orgBanner.id, { size: 'sm' }) : ''}
+          </div>
+          <div style="min-width:0;flex:1">
+            <h3 style="margin:0;font-family:var(--font-display);font-size:16px;color:var(--gold-bright)">${esc(character.name)}</h3>
+            <small style="display:block;color:var(--ink-muted)">${esc(character.title)}</small>
+            <span class="rp-voice-pill" title="${esc(character.voice || '')}">
+              ${esc(character.toneTag || 'Compact Envoy')} · ${Math.round(character.pitchHz || 130)} Hz
+              ${isSpeakingNow ? '<span class="voice-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}
+            </span>
+          </div>
+        </div>
         <div>
-          <h3 style="margin:0;font-family:var(--font-display);font-size:16px;color:var(--gold-bright)">${esc(character.name)}</h3>
-          <small style="display:block;color:var(--ink-muted)">${esc(character.title)}</small>
-          <span class="rp-voice-pill" title="${esc(character.voice || '')}">
-            ${esc(character.toneTag || 'Compact Envoy')} · ${Math.round(character.pitchHz || 130)} Hz
-            ${isSpeakingNow ? '<span class="voice-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}
-          </span>
-          <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+          <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap">
             <button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="open-dossier" data-id="${esc(character.id)}">Full Dossier</button>
             ${character.locationId ? `<button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="focus-location" data-id="${esc(character.locationId)}">Locate Seat</button>` : ''}
           </div>
@@ -754,13 +763,24 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
 export function renderDilemmaModalHTML(dilemma, sim) {
   if (!dilemma) return '';
   const day = (sim?.state?.meta?.totalDaysElapsed || 0) + 1;
+  const txt = `${dilemma.title || ''} ${dilemma.summary || ''}`.toLowerCase();
+  const dilemmaPolity = dilemma.polityId
+    || (txt.includes('rovan') || txt.includes('rimegard') ? 'garam'
+      : txt.includes('valedorn') || txt.includes('isolde') || txt.includes('elector') ? 'valedorn'
+      : txt.includes('aurevannis') || txt.includes('varkhan') ? 'ashen'
+      : txt.includes('skeld') ? 'skeld'
+      : txt.includes('ordel') ? 'ordel'
+      : 'garamov_domain');
   return `
     <div class="dilemma-card" role="dialog" aria-label="${esc(dilemma.title)}">
       <div class="dilemma-banner">
         <img src="${esc(formatArtUrl(dilemma.art || ART_ASSETS.factions.warCouncil))}" alt="${esc(dilemma.title)}" referrerPolicy="no-referrer">
-        <div class="dilemma-banner-caption">
-          <small style="color:var(--gold);letter-spacing:0.12em;text-transform:uppercase">Campaign Day ${day} · ${esc(dilemma.category)}</small>
-          <h2 style="margin:4px 0 0;font-family:var(--font-display);font-size:20px;color:var(--gold-bright)">${esc(dilemma.title)}</h2>
+        <div class="dilemma-banner-caption" style="display:flex;align-items:center;gap:12px">
+          ${renderHeraldicBannerHTML(dilemmaPolity, { size: 'sm' })}
+          <div>
+            <small style="color:var(--gold);letter-spacing:0.12em;text-transform:uppercase">Campaign Day ${day} · ${esc(dilemma.category)}</small>
+            <h2 style="margin:4px 0 0;font-family:var(--font-display);font-size:20px;color:var(--gold-bright)">${esc(dilemma.title)}</h2>
+          </div>
         </div>
       </div>
       <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
@@ -788,13 +808,21 @@ export function renderBattleAftermathModalHTML(aftermathOrSim, maybeSim) {
   const day = (sim?.state?.meta?.totalDaysElapsed || 0) + 1;
   const bb = sim?.state?.logistics?.blackBanner || {};
   const isVictory = aftermath.outcome === 'victory';
+  const locPolity = aftermath.locationId
+    ? (CANON_SETTLEMENTS.find(s => s.id === aftermath.locationId)?.polityId || 'valedorn')
+    : 'valedorn';
+  const foePolity = locPolity === 'garamov_domain' ? 'garam' : locPolity;
   return `
     <div class="dilemma-card" role="dialog" aria-label="Post-Battle Aftermath — ${esc(aftermath.title)}" style="max-width:760px">
       <div class="dilemma-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.factions.blackBanner))}" alt="Post-Battle Aftermath" referrerPolicy="no-referrer">
-        <div class="dilemma-banner-caption">
-          <small style="color:var(--gold);letter-spacing:0.12em;text-transform:uppercase">Campaign Day ${day} · Post-Battle Aftermath · ${isVictory ? 'TACTICAL VICTORY' : 'HARD-FOUGHT WITHDRAWAL'}</small>
-          <h2 style="margin:4px 0 0;font-family:var(--font-display);font-size:20px;color:var(--gold-bright)">${esc(aftermath.title)} — Field Reckoning</h2>
+        <div class="dilemma-banner-caption" style="display:flex;align-items:center;gap:12px">
+          ${renderHeraldicBannerHTML('black_banner', { size: 'sm' })}
+          <div style="flex:1">
+            <small style="color:var(--gold);letter-spacing:0.12em;text-transform:uppercase">Campaign Day ${day} · Post-Battle Aftermath · ${isVictory ? 'TACTICAL VICTORY' : 'HARD-FOUGHT WITHDRAWAL'}</small>
+            <h2 style="margin:4px 0 0;font-family:var(--font-display);font-size:20px;color:var(--gold-bright)">${esc(aftermath.title)} — Field Reckoning</h2>
+          </div>
+          ${renderHeraldicBannerHTML(foePolity, { size: 'sm' })}
         </div>
       </div>
       <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">

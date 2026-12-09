@@ -84,12 +84,14 @@
        ========================== -->
   <div id="gameShell">
     <canvas id="worldCanvas" data-testid="world-map-canvas" aria-label="Interactive 2D world strategy map of the Seven Empires and Garamov Domain"></canvas>
+    <div id="mapHoverTooltip" class="map-hover-tooltip" role="tooltip" aria-hidden="true"></div>
 
     <div class="hud-layer">
       <!-- ZONE 1: Compact Top Sovereign Bar -->
       <div class="hud-topbar" role="toolbar" aria-label="Sovereign status and clock">
         <div class="topbar-brand-stat">
           <button type="button" id="btnCenterCapital" class="topbar-crest" title="Center on Eldar's Company & Open Keep">
+            <img class="topbar-crest-banner" src="./assets/banners/thumb/garamov_domain.webp" alt="House Garamov Banner" loading="eager" decoding="async" onerror="this.style.display='none'">
             <img src="./assets/art/characters/eldar-garamov.jpg" alt="" referrerPolicy="no-referrer">
             <span>House Garamov</span>
           </button>

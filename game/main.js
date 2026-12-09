@@ -592,9 +592,13 @@ class BlackWarrantApp {
           this.markMapDirty();
         }
         this.mapRenderer.hoveredLocId = locId;
-        this.updateHoverReadout(nearSet, locId);
+        this.updateHoverReadout(nearSet, locId, e.clientX, e.clientY);
+      } else {
+        this.hideMapTooltip();
       }
     });
+
+    this.canvas.addEventListener('pointerleave', () => this.hideMapTooltip());
 
     window.addEventListener('pointerup', (e) => {
       if (this.mapRenderer.activeStroke) {
@@ -644,11 +648,11 @@ class BlackWarrantApp {
 
     this.canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
+      this.hideMapTooltip();
       const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
-      this.mapRenderer.zoomAt(factor, e.clientX, e.clientY);
+      this.mapRenderer.smoothZoomAt(factor, e.clientX, e.clientY);
       this.markMapDirty();
       this.syncZoomTierButtons();
-      this.refreshOutlinerOnly();
     }, { passive: false });
 
     // Mobile Two-Finger Pinch-to-Zoom
@@ -687,30 +691,66 @@ class BlackWarrantApp {
     });
     const lbl = document.getElementById('minimapTierLabel');
     if (lbl) lbl.textContent = zt.name;
+    const zoomCard = document.querySelector('[data-testid="outliner-zoom-readout"]');
+    if (zoomCard) {
+      const strong = zoomCard.querySelector('strong');
+      const small = zoomCard.querySelector('small');
+      if (strong && strong.textContent !== zt.name) strong.textContent = zt.name;
+      const nextDetail = `Scale ${this.mapRenderer.scale.toFixed(2)}× · 24,000 locations · ${storyCardBridge.extendedCount || 548} cards`;
+      if (small && small.textContent !== nextDetail) small.textContent = nextDetail;
+    }
   }
 
-  updateHoverReadout(settlement, locId) {
+  hideMapTooltip() {
+    const tip = document.getElementById('mapHoverTooltip');
+    if (tip) {
+      tip.classList.remove('visible');
+      tip.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  updateHoverReadout(settlement, locId, clientX = null, clientY = null) {
     const el = document.getElementById('hoverLocationCard');
-    if (!el) return;
+    const tip = document.getElementById('mapHoverTooltip');
     const escAttr = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     if (settlement) {
       const pol = POLITIES.find(p => p.id === settlement.polityId);
       const isCanon = settlement.isCanonical !== false;
       const artSrc = settlement.art ? formatArtUrl(settlement.art) : (isCanon && pol?.art ? formatArtUrl(pol.art) : '');
+      const bannerSrc = `./assets/banners/thumb/${encodeURIComponent(settlement.polityId || 'garamov_domain')}.webp`;
       const tagLabel = isCanon ? '' : ' · Generated';
       const readLine = `${settlement.name}, ${settlement.kind} in ${pol?.name || settlement.polityId}, population ${(settlement.population || 0).toLocaleString()}. ${settlement.description || ''}`;
-      el.innerHTML = `
-        <div class="hover-readout-flex">
-          ${artSrc ? `<img class="hover-readout-thumb" src="${escAttr(artSrc)}" alt="${escAttr(settlement.name)}" referrerPolicy="no-referrer">` : ''}
-          <div style="flex:1;min-width:0">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-              <strong>${escAttr(settlement.name)}</strong>
-              <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(settlement.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
+      if (el) {
+        el.innerHTML = `
+          <div class="hover-readout-flex">
+            ${artSrc ? `<img class="hover-readout-thumb" src="${escAttr(artSrc)}" alt="${escAttr(settlement.name)}" referrerPolicy="no-referrer">` : ''}
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <strong>${escAttr(settlement.name)}</strong>
+                <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(settlement.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
+              </div>
+              <span style="color:var(--ink-muted)">${escAttr(pol?.shortName || settlement.polityId)} · ${escAttr(settlement.kind)}${tagLabel} · Pop ${(settlement.population || 0).toLocaleString()}</span>
             </div>
-            <span style="color:var(--ink-muted)">${escAttr(pol?.shortName || settlement.polityId)} · ${escAttr(settlement.kind)}${tagLabel} · Pop ${(settlement.population || 0).toLocaleString()}</span>
           </div>
-        </div>
-      `;
+        `;
+      }
+      if (tip && clientX != null && clientY != null && !this.dragState && !this.isModalCoveringMap()) {
+        tip.innerHTML = `
+          <div class="mht-row">
+            <img class="mht-banner" src="${escAttr(bannerSrc)}" alt="" onerror="this.style.display='none'">
+            <div style="min-width:0">
+              <strong>${escAttr(settlement.name)}</strong>
+              <small>${escAttr(pol?.name || settlement.polityId)} · ${escAttr(settlement.kind)}</small>
+              <span class="mht-stats tabular">Pop ${(settlement.population || 0).toLocaleString()}${settlement.fortLevel ? ` · Fort Lvl ${settlement.fortLevel}` : ''}${settlement.elevationM ? ` · ${settlement.elevationM} m` : ''}</span>
+            </div>
+          </div>
+        `;
+        const x = Math.min(window.innerWidth - 265, Math.max(66, clientX + 16));
+        const y = Math.min(window.innerHeight - 105, Math.max(58, clientY + 14));
+        tip.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        tip.classList.add('visible');
+        tip.setAttribute('aria-hidden', 'false');
+      }
       return;
     }
     if (locId >= 0) {
@@ -718,14 +758,38 @@ class BlackWarrantApp {
       if (info) {
         const catTag = info.isNavigable ? (info.isCanonical ? 'Canon Seat' : 'Generated Site') : 'Wilderness';
         const readLine = `${info.name} in ${info.regionName || info.polityName}. Terrain: ${info.terrain}.`;
-        el.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-            <strong>${escAttr(info.name)}</strong>
-            <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(info.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
-          </div>
-          <span style="color:var(--ink-muted)">${escAttr(info.polityName)} · ${escAttr(info.regionName || info.region)} · ${escAttr(info.terrain)} (${catTag})</span>
-        `;
+        if (el) {
+          el.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <strong>${escAttr(info.name)}</strong>
+              <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(info.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
+            </div>
+            <span style="color:var(--ink-muted)">${escAttr(info.polityName)} · ${escAttr(info.regionName || info.region)} · ${escAttr(info.terrain)} (${catTag})</span>
+          `;
+        }
+        if (tip && clientX != null && clientY != null && !this.dragState && !this.isModalCoveringMap() && info.terrain !== 'Coastal Sea') {
+          const bannerSrc = `./assets/banners/thumb/${encodeURIComponent(info.polityId || 'garamov_domain')}.webp`;
+          tip.innerHTML = `
+            <div class="mht-row">
+              <img class="mht-banner" src="${escAttr(bannerSrc)}" alt="" onerror="this.style.display='none'">
+              <div style="min-width:0">
+                <strong>${escAttr(info.name)}</strong>
+                <small>${escAttr(info.polityName)} · ${escAttr(info.regionName || info.region)}</small>
+                <span class="mht-stats">${escAttr(info.terrain)} · ${catTag}</span>
+              </div>
+            </div>
+          `;
+          const x = Math.min(window.innerWidth - 265, Math.max(66, clientX + 16));
+          const y = Math.min(window.innerHeight - 105, Math.max(58, clientY + 14));
+          tip.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+          tip.classList.add('visible');
+          tip.setAttribute('aria-hidden', 'false');
+        } else {
+          this.hideMapTooltip();
+        }
       }
+    } else {
+      this.hideMapTooltip();
     }
   }
 
@@ -1999,9 +2063,14 @@ class BlackWarrantApp {
     this.closeDrawer();
     this.sim.state.meta.paused = true;
     audio.playContextualMusic({ eventId: 'tactical_battle', locationId });
+    const enemyPolity = locationId
+      ? (CANON_SETTLEMENTS.find(s => s.id === resolveLocationId(locationId))?.polityId || 'valedorn')
+      : 'valedorn';
     this.activeBattle = new TacticalBattleEngine({
       scenarioId,
       locationId,
+      playerPolityId: 'black_banner',
+      enemyPolityId: enemyPolity === 'garamov_domain' ? 'garam' : enemyPolity,
       playerStrength: Math.max(200, this.sim.state.logistics.blackBanner.mobilizedStrength),
       skillModifiers: this.sim.getActiveSkillModifiers()
     });

@@ -5,6 +5,7 @@
 
 import { MAP_LENSES } from './map-renderer.js';
 import { storyCardBridge } from './story-card-bridge.js';
+import { renderHeraldicBannerHTML } from './heraldry.js';
 
 export function esc(v) {
   return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({
@@ -80,9 +81,12 @@ export function renderTopMetrics(sim) {
       <small>Winter Grain</small>
       <strong class="${grainClass}">${grain.toLocaleString()} t (${grainWeeks}w)</strong>
     </div>
-    <div class="hud-metric">
+    <div class="hud-metric hud-metric--banner">
       <small>Black Banner</small>
-      <strong>${bb.mobilizedStrength} / ${bb.totalSworn}</strong>
+      <div class="hud-metric-inline">
+        ${renderHeraldicBannerHTML('black_banner', { size: 'sm', className: 'hud-mini-banner' })}
+        <strong>${bb.mobilizedStrength} / ${bb.totalSworn}</strong>
+      </div>
     </div>
     <div class="hud-metric">
       <small>Electors</small>
@@ -135,12 +139,13 @@ export function renderOutlinerTimers(sim, mapRenderer) {
     detail: s.weather.activeAlert
   });
   items.push({
+    id: 'zoom',
     title: mapRenderer.getZoomTier().name,
     detail: `Scale ${mapRenderer.scale.toFixed(2)}× · 24,000 locations · ${storyCardBridge.extendedCount || 548} cards`
   });
 
   return items.map(it => `
-    <div class="timer-item">
+    <div class="timer-item" ${it.id === 'zoom' ? 'data-testid="outliner-zoom-readout"' : ''}>
       <strong>${esc(it.title)}</strong>
       <small>${esc(it.detail)}</small>
     </div>

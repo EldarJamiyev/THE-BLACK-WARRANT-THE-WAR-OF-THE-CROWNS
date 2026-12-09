@@ -12,6 +12,7 @@
  */
 
 import { esc } from '../ui-chrome.js';
+import { renderHeraldicBannerHTML } from '../heraldry.js';
 import {
   selectFilteredChronicle,
   getCharacterById,
@@ -92,8 +93,11 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
       <div class="chronicle-ledger-list" data-testid="world-chronicle-list">
         ${feed.available && feed.entries.length ? feed.entries.slice(0, 40).map(ev => `
           <article class="chronicle-entry ${filters.highlightEventId === ev.id ? 'highlighted' : ''}" data-event-id="${esc(ev.id)}">
-            <div class="intel-row-title">
-              <strong>${esc(ev.title)}</strong>
+            <div class="intel-row-title" style="align-items:center">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">
+                ${ev.polityIds?.[0] ? renderHeraldicBannerHTML(ev.polityIds[0], { size: 'sm' }) : ''}
+                <strong>${esc(ev.title)}</strong>
+              </div>
               <span class="intel-rel-tag ${ev.verificationStatus === 'Confirmed' ? 'intel-rel-confirmed' : 'intel-rel-reported'}">${esc(ev.verificationStatus)}</span>
             </div>
             <div class="intel-meta-line tabular">
