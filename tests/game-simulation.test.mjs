@@ -4615,6 +4615,49 @@ test('70. Regional Simulation Coupling, Marching to Generated Locations, Selecto
   assert.equal(migrated.state.logistics.playerParty.locationId, targetGen.id);
 });
 
+test('71. Zero-Blur Multi-LOD Assets: 14 Banner WebPs, 7 Micro-PBR Maps, 11 2.5D Props, Vector Contours & Bridges', async () => {
+  const { ALL_14_HERALDIC_BANNERS } = await import('../game/heraldry.js');
+  const { MICRO_TEXTURE_PATHS, PROP_SPRITE_PATHS, TerrainChunkBaker } = await import('../game/terrain-baker.js');
+  const { renderTopMetrics } = await import('../game/ui-chrome.js');
+
+  // 1) All 14 thumb + display banner WebPs exist and are non-trivial baked assets
+  for (const b of ALL_14_HERALDIC_BANNERS) {
+    const thumbFile = `assets/banners/thumb/${b.entityId}.webp`;
+    const dispFile = `assets/banners/display/${b.entityId}.webp`;
+    assert.equal(fs.existsSync(thumbFile), true, `Missing banner thumb ${thumbFile}`);
+    assert.equal(fs.existsSync(dispFile), true, `Missing banner display ${dispFile}`);
+    assert.ok(fs.statSync(thumbFile).size > 2000, `${thumbFile} must be > 2 KB`);
+    assert.ok(fs.statSync(dispFile).size > 15000, `${dispFile} must be > 15 KB`);
+  }
+
+  // 2) All 7 seamless CC0 micro-PBR textures and 11 2.5D props exist on disk cleanly
+  assert.equal(Object.keys(MICRO_TEXTURE_PATHS).length, 7);
+  for (const [k, rel] of Object.entries(MICRO_TEXTURE_PATHS)) {
+    const clean = rel.replace(/^\.\//, '');
+    assert.equal(fs.existsSync(clean), true, `Missing micro-PBR texture ${k}: ${clean}`);
+    assert.ok(fs.statSync(clean).size > 10000);
+  }
+  assert.equal(Object.keys(PROP_SPRITE_PATHS).length, 11);
+  for (const [k, rel] of Object.entries(PROP_SPRITE_PATHS)) {
+    const clean = rel.replace(/^\.\//, '');
+    assert.equal(fs.existsSync(clean), true, `Missing 2.5D prop sprite ${k}: ${clean}`);
+    assert.ok(fs.statSync(clean).size > 5000);
+  }
+
+  // 3) Vector border/coastline extractor produces crisp segments over coastal & frontier chunks
+  const world = generateWorldScaleManifest(8420914);
+  const baker = new TerrainChunkBaker(world, { chunkRenderSize: 128 });
+  const keepChunk = baker.getChunkVectorContours(12, 6); // Garamov / Northern frontier area
+  assert.ok(Array.isArray(keepChunk.coastSegments) && Array.isArray(keepChunk.borderSegments));
+  assert.ok(keepChunk.borderSegments.length > 0 || keepChunk.coastSegments.length > 0);
+
+  // 4) Top Sovereign Metrics embeds Black Banner emblem cleanly
+  const sim = new GameSimulation({ seed: 8420914 });
+  const metricsHtml = renderTopMetrics(sim);
+  assert.ok(metricsHtml.includes('data-heraldry-entity="black_banner"'));
+});
+
+
 
 
 

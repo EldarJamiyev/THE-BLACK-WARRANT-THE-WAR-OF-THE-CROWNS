@@ -373,16 +373,29 @@ async function main() {
     await cdp.eval(`(() => {
       const app = window.__BLACK_WARRANT_APP__;
       app.mapRenderer.centerOn(5800, 3250, 1.25, false);
-      app.renderFrame?.();
+      app.markMapDirty?.();
+      app.syncZoomTierButtons?.();
     })()`);
-    await new Promise(r => setTimeout(r, 450));
+    await new Promise(r => setTimeout(r, 700));
     const l3Shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-world-l3.png'), Buffer.from(l3Shot.data, 'base64'));
 
     await cdp.eval(`(() => {
       const app = window.__BLACK_WARRANT_APP__;
+      app.mapRenderer.centerOn(5800, 3460, 2.85, false);
+      app.markMapDirty?.();
+      app.syncZoomTierButtons?.();
+    })()`);
+    await new Promise(r => setTimeout(r, 650));
+    const l4Shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync(path.join(OUT_DIR, 'verify-world-l4.png'), Buffer.from(l4Shot.data, 'base64'));
+
+    await cdp.eval(`(() => {
+      const app = window.__BLACK_WARRANT_APP__;
       app.setLens('parchment_atlas');
       app.mapRenderer.fitEntireWorld(false);
+      app.markMapDirty?.();
+      app.syncZoomTierButtons?.();
     })()`);
     await new Promise(r => setTimeout(r, 500));
     const parchShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
