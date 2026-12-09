@@ -455,10 +455,24 @@ export function buildCognitivePromptPacket({
     ? lr.causalEvents.filter(ev => knownEventIds.has(ev.id)).slice(0, 5)
     : [];
 
+  const knownSecretIds = new Set((epistemicView.knownSecrets || []).map(s => s.eventId).filter(Boolean));
+  const isMemorySecretAllowed = (m) => {
+    if (!m) return false;
+    const isSec = (Array.isArray(m.tags) && m.tags.some(t => String(t).toLowerCase() === 'secret'))
+      || m.epistemicStatus === 'secret'
+      || String(m.kind || '').toUpperCase() === 'SECRET';
+    if (!isSec) return true;
+    if (m.sourceEventId && knownSecretIds.has(m.sourceEventId)) return true;
+    if (m.secretAccessVerified === true && m.disclosedTo === speakerId) return true;
+    return false;
+  };
+
   const topEpisodic = [...(record?.episodic || [])]
+    .filter(isMemorySecretAllowed)
     .sort((a, b) => (b.salience ?? b.importance ?? 0.5) - (a.salience ?? a.importance ?? 0.5) || (b.day ?? b.issuedDay ?? 0) - (a.day ?? a.issuedDay ?? 0))
     .slice(0, 6);
   const topSemantic = [...(record?.semanticMemories || [])]
+    .filter(isMemorySecretAllowed)
     .sort((a, b) => (b.salience ?? 0.7) - (a.salience ?? 0.7) || (b.day ?? 0) - (a.day ?? 0))
     .slice(0, 4);
 
@@ -527,6 +541,11 @@ export function buildCognitivePromptPacket({
   ].slice(0, 4);
   const personalSecrets = (epistemicView.knownSecrets || []).slice(0, 3);
 
+  const claimsAndSuspicions = [
+    ...topEpisodic.filter(e => ['claim', 'suspicion', 'interpretation'].includes(e.epistemicStatus)),
+    ...topSemantic.filter(s => ['claim', 'suspicion', 'interpretation'].includes(s.epistemicStatus))
+  ].slice(0, 4);
+
   const mergedRecentMemories = Array.isArray(rankedMemories) && rankedMemories.length
     ? [...rankedMemories, ...recalledLines].slice(0, 8)
     : [...recalledLines, ...topSemantic.map(s => `[Belief] ${s.summary}`), ...(record?.memories || []).slice(0, 4)].slice(0, 8);
@@ -581,6 +600,7 @@ export function buildCognitivePromptPacket({
       verifiedFacts,
       unverifiedRumors,
       personalSecrets,
+      claimsAndSuspicions,
       localSeatCondition,
       relevantCausalEvents
     },
@@ -746,6 +766,14 @@ export function synthesizeOfflineDialogue(packet) {
   const hasHistoryOrChronicle = /\b(elyrath|seven seals|three lanterns|frostgate relief|greybridge|widow'?s notch|corvin hale|maeron dusk|othric pell|roderan|elira|garrick vane|unbent lion|empty hearths|grey pass|river marches|broken granaries|first incursion|pale marshal|crimson seal|regency writ|continuity charter|rose garden|hadrik|orren of the low fords|sledge-ramp|sun-dial|scaffold|sluice-gates|iron boom|charcoal trenches|storehouse oath|chronicle of fallen|ashkar|vhalzareth)\b/.test(low);
   const hasPersonal = /\b(aliya|wife|family|love|trust|friend|past|afraid|fear|dream|sorry|thank|respect)\b/.test(low) || stanceId === 'private_candor';
 
+  const tv = speaker.traitVector || {};
+  const traitParanoia = Number(tv.paranoia ?? p.paranoia ?? 45);
+  const traitHonour = Number(tv.honor ?? p.honour ?? 55);
+  const traitPragmatism = Number(tv.pragmatism ?? p.pragmatism ?? 65);
+  const traitPiety = Number(tv.piety ?? p.piety ?? 40);
+  const traitAmbition = Number(tv.ambition ?? p.ambition ?? 55);
+  const traitMartial = Number(tv.martial ?? p.martial ?? 50);
+
   const archetypeFrame = archetype === 'mercantile'
     ? `Every clause on ${v0} clears through silver marks, bond collateral, and wagon-weight before sentiment.`
     : archetype === 'ecclesiastical'
@@ -758,12 +786,26 @@ export function synthesizeOfflineDialogue(packet) {
             ? `Sovereign precedent and dynastic right determine who commands ${v0} when the snows close.`
             : `Diplomatic balance across ${v0} requires verifiable commitments on both sides.`;
 
+  const traitLens = traitParanoia >= 68
+    ? `Verify every witness before sealing ${v1}.`
+    : traitPiety >= 72
+      ? `No oath endures unless it answers to higher law.`
+      : traitHonour >= 78
+        ? `My house's word stands on open ground, never veiled clauses.`
+        : traitMartial >= 80
+          ? `Count ready spears and dry supply lines before spending ink.`
+          : traitPragmatism >= 82
+            ? `Weigh the net return in coin, grain, and winter leverage.`
+            : traitAmbition >= 80
+              ? `Whoever holds the initiative before midwinter writes the spring settlement.`
+              : '';
+
   const openerBeat = speaker.openerAction || `*studies Eldar with sharp attention beneath ${season} lamplight*`;
   const altBeats = [
     openerBeat,
-    p.paranoia > 65
+    traitParanoia > 65
       ? `*glances once toward the shuttered alcove before folding stiff fingers over the parchment margin*`
-      : p.honour > 75
+      : traitHonour > 75
         ? `*stands straighter, meeting Eldar Garamov's eyes without blinking*`
         : `*tilts their chin slightly, weighing the shifting tone across the table*`,
     `*taps two fingers softly against their ink-stained signet, mulling the exact phrasing of your words*`
@@ -772,9 +814,9 @@ export function synthesizeOfflineDialogue(packet) {
 
   let emotionPrimary = 'measured';
   let intensity = 0.55;
-  let dTrust = 1;
-  let dStanding = 1;
-  let dDeterrence = 0;
+  let dTrust = traitParanoia >= 70 ? 0 : 1;
+  let dStanding = traitPragmatism >= 75 || archetype === 'mercantile' ? 2 : 1;
+  let dDeterrence = archetype === 'martial' || traitMartial >= 78 ? 1 : 0;
 
   // Check if speaker holds a contradicted/broken oath or unresolved promise in memory
   const brokenOathBelief = (relation?.semanticMemories || []).find(sm => sm.contradicted || sm.beliefType === 'broken_oath');
@@ -859,8 +901,8 @@ export function synthesizeOfflineDialogue(packet) {
   }
 
   const fullText = baselineReply
-    ? `${baselineReply} ${line}${memoryClause}`
-    : `${line}${memoryClause}`;
+    ? `${baselineReply} ${line}${traitLens ? ` ${traitLens}` : ''}${memoryClause}`
+    : `${line}${traitLens ? ` ${traitLens}` : ''}${memoryClause}`;
 
   return {
     source: 'offline_cognitive_engine',

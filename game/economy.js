@@ -160,7 +160,11 @@ export function createInitialEconomyState() {
     activeLaborPenaltyPct: 0,
     weeklyLaborLossSM: 0,
     weeklyReceiptsSM: Math.round(CANON_ANCHORS.annualReceiptsSM / 52),
-    lastMonthlyNetSM: Math.round(5000 / 12)
+    lastMonthlyNetSM: Math.round(5000 / 12),
+    lastMonthlyInterestSM: 0,
+    famineDays: 0,
+    famineStage: 'none',
+    lastGranaryLedger: null
   };
 }
 
@@ -313,9 +317,23 @@ export function orderGrainImport(economy, tonnes = 350) {
 }
 
 /**
- * Synchronize net treasurySM and debtSM after any fiscal deduction or monthly reconciliation.
- * If treasurySM drops below 0, the negative balance is reflected in debtSM;
- * if treasurySM is positive while debtSM > 0, available surplus pays down debtSM first.
+ * Compute authoritative net fiscal position from treasurySM and debtSM without double-counting.
+ * - When treasurySM >= 0: net position is treasurySM - debtSM.
+ * - When treasurySM < 0: the negative balance already reflects deficit; true liability is max(debtSM, |treasurySM|).
+ */
+export function getNetTreasuryPosition(economy) {
+  if (!economy) return 0;
+  const t = Math.round(Number(economy.treasurySM || 0));
+  const d = Math.max(0, Math.round(Number(economy.debtSM || 0)));
+  if (t < 0) {
+    return -Math.max(d, Math.abs(t));
+  }
+  return t - d;
+}
+
+/**
+ * Synchronize net treasurySM and debtSM after any fiscal change.
+ * Guarantees debtSM is NEVER silently reduced when treasurySM < 0 and debtSM > |treasurySM|.
  */
 export function reconcileTreasuryAndDebt(economy) {
   if (!economy) return 0;
@@ -323,22 +341,58 @@ export function reconcileTreasuryAndDebt(economy) {
   const currentDebt = Math.max(0, Math.round(Number(economy.debtSM || 0)));
 
   if (currentTreasury < 0) {
-    economy.treasurySM = currentTreasury;
-    economy.debtSM = Math.max(currentDebt, Math.abs(currentTreasury));
-  } else if (currentDebt > 0 && currentTreasury > 0) {
-    // Only auto-retire existing debt when treasury is positive and debt was separately accrued
-    economy.debtSM = currentDebt;
-  } else {
-    economy.debtSM = currentDebt;
+    const unifiedDebt = Math.max(currentDebt, Math.abs(currentTreasury));
+    economy.debtSM = unifiedDebt;
+    economy.treasurySM = -unifiedDebt;
+    return -unifiedDebt;
   }
-  return economy.treasurySM - (economy.treasurySM < 0 ? 0 : economy.debtSM);
+  economy.treasurySM = currentTreasury;
+  economy.debtSM = currentDebt;
+  return currentTreasury - currentDebt;
+}
+
+/**
+ * Apply a signed Silver Mark delta while preserving exact treasury/debt accounting.
+ * Deductions against an insolvent state increase debtSM; credits reduce debtSM first before building positive cash.
+ */
+export function applyTreasuryDelta(economy, deltaSM) {
+  if (!economy) return 0;
+  const delta = Math.round(Number(deltaSM || 0));
+  const t = Math.round(Number(economy.treasurySM || 0));
+  const d = Math.max(0, Math.round(Number(economy.debtSM || 0)));
+
+  if (t < 0) {
+    const netAfter = -Math.max(d, Math.abs(t)) + delta;
+    if (netAfter >= 0) {
+      economy.treasurySM = netAfter;
+      economy.debtSM = 0;
+    } else {
+      economy.treasurySM = netAfter;
+      economy.debtSM = Math.abs(netAfter);
+    }
+    return netAfter;
+  }
+
+  // Solvent cash >= 0 (possibly with separate legacy debtSM > 0)
+  const cashAfter = t + delta;
+  if (cashAfter >= 0) {
+    economy.treasurySM = cashAfter;
+    economy.debtSM = d;
+    return cashAfter - d;
+  }
+  // Cash crossed below 0: roll new shortfall into existing debtSM
+  const totalDebt = d + Math.abs(cashAfter);
+  economy.treasurySM = -totalDebt;
+  economy.debtSM = totalDebt;
+  return -totalDebt;
 }
 
 /**
  * Daily midnight economy tick:
- * - Domain civilian grain & livestock fodder consumption
+ * - Explicit granary inventory ledger (opening + localProduction - consumption - spoilage + importDelivery - capLoss === closing)
+ * - Staged famine pressure & gradual recovery
+ * - Road cart throughput adjustment by season, Rimegate crews, trade corridor status & Frostgate/Blackthorne siege status
  * - Construction queue countdown & authoritative building effects
- * - Road cart throughput adjustment by season & Rimegate crews
  * - Dynamic Goldmere/Ironvale commodity pricing
  */
 export function tickEconomyDaily(economy, logistics, isWinter, rng) {
@@ -362,39 +416,97 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng) {
   }
 
   // Daily civilian grain consumption (6,200 t/yr = ~17.0 t/day; local harvest supplies ~62% in open season, 18% in winter)
-  const dailyNeedT = economy.annualGrainNeedT / 365;
-  const localProductionT = isWinter ? dailyNeedT * 0.18 : dailyNeedT * 0.62;
+  const openingT = Number(Math.max(0, Number(economy.grainStoresT || 0)).toFixed(2));
+  const civilianConsumptionT = Number((economy.annualGrainNeedT / 365).toFixed(2));
+  const localProductionT = Number((isWinter ? civilianConsumptionT * 0.18 : civilianConsumptionT * 0.62).toFixed(2));
   // Granary storage spoilage (~0.08% daily in winter/damp unless mitigated by Winter Reserve Granary Vault ['granary_vault' / 'winter_granary'])
   const hasGranaryVault = hasCompletedBuilding(economy, 'granary_vault');
   const spoilageRate = hasGranaryVault ? (isWinter ? 0.0002 : 0.0001) : (isWinter ? 0.0008 : 0.0004);
-  const dailySpoilageT = Number((economy.grainStoresT * spoilageRate).toFixed(2));
-  const netGrainDelta = localProductionT - dailyNeedT - dailySpoilageT;
-  economy.grainStoresT = Math.max(0, Math.min(economy.grainCapacityT, economy.grainStoresT + netGrainDelta));
+  const spoilageT = Number((openingT * spoilageRate).toFixed(2));
+  const rawAfterLocal = Number((openingT + localProductionT - civilianConsumptionT - spoilageT).toFixed(2));
+  const unmetDemandT = rawAfterLocal < 0 ? Number(Math.abs(rawAfterLocal).toFixed(2)) : 0;
+  const postLocalT = Math.max(0, rawAfterLocal);
 
-  // Famine pressure if Domain grain reserves completely collapse
+  // Deliver contracted grain imports respecting road cart capacity (0.8 t/cart), winter snows, Rimegate crews,
+  // live trade corridor throughput, and active sieges on Frostgate / Blackthorne Keep.
+  const corridorFlow = Math.max(0.15, Math.min(1.0, Number(economy.tradeFlowMultiplier ?? 1.0)));
+  const winterFactor = isWinter ? (hasCompletedBuilding(economy, 'rimegate_crews') ? 0.48 : 0.35) : 1.0;
+  const activeSieges = logistics?.activeSieges || {};
+  const singleSiegeId = logistics?.activeSiege?.active !== false ? logistics?.activeSiege?.settlementId : null;
+  const frostgateBesieged = Boolean(
+    (activeSieges.frostgate && activeSieges.frostgate.active !== false)
+    || singleSiegeId === 'frostgate'
+  );
+  const keepBesieged = Boolean(
+    (activeSieges.blackthorne_keep && activeSieges.blackthorne_keep.active !== false)
+    || singleSiegeId === 'blackthorne_keep'
+  );
+  const siegeFactor = (frostgateBesieged && keepBesieged)
+    ? 0
+    : ((frostgateBesieged || keepBesieged) ? 0.15 : 1.0);
+
+  const seasonalCarts = Math.round(economy.roadCartCapacityDay * winterFactor);
+  const effectiveCarts = siegeFactor === 0 ? 0 : Math.max(1, Math.round(seasonalCarts * corridorFlow * siegeFactor));
+  let importDeliveryT = 0;
+  if (economy.pendingGrainImportsT > 0 && effectiveCarts > 0) {
+    importDeliveryT = Math.min(
+      Number(economy.pendingGrainImportsT),
+      Number((effectiveCarts * 0.8).toFixed(2))
+    );
+    economy.pendingGrainImportsT = Math.max(0, Number((economy.pendingGrainImportsT - importDeliveryT).toFixed(2)));
+  }
+
+  const rawAfterImport = Number((postLocalT + importDeliveryT).toFixed(2));
+  const capacityCapLossT = rawAfterImport > economy.grainCapacityT
+    ? Number((rawAfterImport - economy.grainCapacityT).toFixed(2))
+    : 0;
+  const closingT = Number(Math.min(economy.grainCapacityT, rawAfterImport).toFixed(2));
+  economy.grainStoresT = closingT;
+  economy.lastGranaryLedger = {
+    openingT,
+    localProductionT,
+    civilianConsumptionT,
+    spoilageT,
+    unmetDemandT,
+    importDeliveryT,
+    capacityCapLossT,
+    closingT,
+    corridorFlow,
+    siegeThrottled: siegeFactor < 1.0,
+    effectiveCarts
+  };
+
+  // Staged famine pressure & gradual recovery
+  economy.famineDays = Number(economy.famineDays || 0);
   if (economy.grainStoresT <= 0) {
+    economy.famineDays = Number((economy.famineDays + 1).toFixed(2));
+    economy.famineStage = economy.famineDays >= 7 ? 'famine' : 'shortage';
+    const satHit = economy.famineStage === 'famine' ? 3 : 2;
     for (const pop of (economy.pops || [])) {
-      pop.satisfaction = Math.max(10, pop.satisfaction - 2);
+      pop.satisfaction = Math.max(10, pop.satisfaction - satHit);
     }
     if (logistics?.blackBanner) {
       logistics.blackBanner.morale = Math.max(10, (logistics.blackBanner.morale || 90) - 2);
     }
+  } else if (economy.grainStoresT < 250) {
+    economy.famineDays = Math.max(0, Number((economy.famineDays - 0.25).toFixed(2)));
+    economy.famineStage = 'rationing';
+    if (economy.grainStoresT < 120) {
+      for (const pop of (economy.pops || [])) {
+        pop.satisfaction = Math.max(12, pop.satisfaction - 1);
+      }
+    }
+  } else if (economy.grainStoresT < 600) {
+    economy.famineDays = Math.max(0, Number((economy.famineDays - 0.5).toFixed(2)));
+    economy.famineStage = 'strain';
+  } else {
+    economy.famineDays = Math.max(0, Number((economy.famineDays - 1).toFixed(2)));
+    economy.famineStage = economy.famineDays > 0 ? 'recovering' : 'none';
   }
 
   // Fodder consumption & grazing
   const fodderDelta = isWinter ? -9.5 : 4.2;
   economy.fodderStoresT = Math.max(0, Math.min(2800, economy.fodderStoresT + fodderDelta));
-
-  // Deliver contracted grain imports gradually respecting road cart capacity (0.8 t/cart), winter snows, Rimegate crews, AND live trade corridor throughput
-  const corridorFlow = Math.max(0.15, Math.min(1.0, Number(economy.tradeFlowMultiplier ?? 1.0)));
-  const winterFactor = isWinter ? (hasCompletedBuilding(economy, 'rimegate_crews') ? 0.48 : 0.35) : 1.0;
-  const seasonalCarts = Math.round(economy.roadCartCapacityDay * winterFactor);
-  const effectiveCarts = Math.max(2, Math.round(seasonalCarts * corridorFlow));
-  if (economy.pendingGrainImportsT > 0) {
-    const delivered = Math.min(economy.pendingGrainImportsT, Number((effectiveCarts * 0.8).toFixed(1)));
-    economy.pendingGrainImportsT = Math.max(0, Number((economy.pendingGrainImportsT - delivered).toFixed(1)));
-    economy.grainStoresT = Math.min(economy.grainCapacityT, Number((economy.grainStoresT + delivered).toFixed(1)));
-  }
 
   // Aliya's Auto-Grain Import Delegation (keeps reserves healthy above 1,350 t)
   if (economy.delegations.aliyaAutoGrain && economy.grainStoresT < 1350 && economy.pendingGrainImportsT < 100 && economy.treasurySM > 9000) {
@@ -437,9 +549,8 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng) {
 export function tickEconomyWeekly(economy, logistics) {
   const proj = recalculateBudgetProjection(economy, logistics);
   if (proj.called > 0 && proj.weeklyLaborLossSM > 0) {
-    economy.treasurySM -= proj.weeklyLaborLossSM;
+    applyTreasuryDelta(economy, -proj.weeklyLaborLossSM);
     economy.monthlyLaborDeductedSM = (economy.monthlyLaborDeductedSM || 0) + proj.weeklyLaborLossSM;
-    reconcileTreasuryAndDebt(economy);
     return `Weekly Workforce Assize: ${proj.called.toLocaleString()} mobilized reservists reduced mine, quarry & mill receipts by -${proj.penaltyPct}% (-${proj.weeklyLaborLossSM.toLocaleString()} SM this week).`;
   }
   return null;
@@ -448,7 +559,10 @@ export function tickEconomyWeekly(economy, logistics) {
 /**
  * Monthly budget reconciliation (137,000 SM annual receipts vs 132,000 SM spending baseline).
  * Credits back any weeklyLaborLossSM already deducted during the month so reservist labor cost is counted exactly once.
- * Accrues 3% monthly debt interest when insolvent and never erases fiscal deficits with Math.max(0, ...).
+ * Enforces a single unified treasury/debt model:
+ *   - Never overwrites or shrinks existing debtSM when treasurySM < 0 and debtSM > |treasurySM|.
+ *   - Accrues 3% monthly interest strictly on actual outstanding debt principal.
+ *   - Retires debt out of positive cash surplus cleanly without double-counting.
  */
 export function tickEconomyMonthly(economy, logistics) {
   const proj = recalculateBudgetProjection(economy, logistics);
@@ -458,33 +572,41 @@ export function tickEconomyMonthly(economy, logistics) {
   const monthlyNet = rawMonthlyNet + alreadyDeducted;
   economy.lastMonthlyNetSM = rawMonthlyNet;
 
-  // Apply monthly net balance without clamping deficits away
-  economy.treasurySM += monthlyNet;
-
   // Monthly Infirmary supply resupply if Blackthorn Infirmary Expansion is completed
   if (hasCompletedBuilding(economy, 'herb_infirmary') && logistics?.blackBanner) {
     logistics.blackBanner.medicineChests = Math.min(48, (logistics.blackBanner.medicineChests || 18) + 4);
   }
 
-  // Reconcile debtSM & accrue 3% monthly interest on outstanding debt
-  const activeDebt = Math.max(Number(economy.debtSM || 0), economy.treasurySM < 0 ? Math.abs(economy.treasurySM) : 0);
-  let interestSM = 0;
-  if (activeDebt > 0) {
-    interestSM = Math.max(1, Math.round(activeDebt * 0.03));
-    if (economy.treasurySM < 0) {
-      economy.treasurySM -= interestSM;
-      economy.debtSM = Math.abs(economy.treasurySM);
-    } else if (economy.treasurySM >= activeDebt + interestSM) {
-      economy.treasurySM -= (activeDebt + interestSM);
-      economy.debtSM = 0;
-    } else {
-      const remainingDebt = (activeDebt + interestSM) - Math.max(0, economy.treasurySM);
-      economy.treasurySM = -remainingDebt;
-      economy.debtSM = remainingDebt;
-    }
-  } else {
+  const t0 = Math.round(Number(economy.treasurySM || 0));
+  const d0 = Math.max(0, Math.round(Number(economy.debtSM || 0)));
+  const startingPrincipalDebt = t0 < 0 ? Math.max(d0, Math.abs(t0)) : d0;
+  const startingNet = t0 < 0 ? -startingPrincipalDebt : (t0 - d0);
+
+  const postNetBeforeInterest = startingNet + monthlyNet;
+  const interestBase = Math.max(
+    startingPrincipalDebt,
+    postNetBeforeInterest < 0 ? Math.abs(postNetBeforeInterest) : 0
+  );
+  const interestSM = interestBase > 0 ? Math.max(1, Math.round(interestBase * 0.03)) : 0;
+  const finalNet = postNetBeforeInterest - interestSM;
+
+  if (finalNet >= 0) {
+    economy.treasurySM = finalNet;
     economy.debtSM = 0;
+  } else {
+    economy.treasurySM = finalNet;
+    economy.debtSM = Math.abs(finalNet);
   }
+  economy.lastMonthlyInterestSM = interestSM;
+  economy.lastMonthlyReconciliation = {
+    startingNet,
+    startingPrincipalDebt,
+    rawMonthlyNet,
+    appliedNet: monthlyNet,
+    interestSM,
+    closingTreasurySM: economy.treasurySM,
+    closingDebtSM: economy.debtSM
+  };
 
   // Monthly tax, winter-granary, and fiscal insolvency confidence check
   const grainOk = economy.grainStoresT > 800;

@@ -3744,5 +3744,635 @@ test('60. Canonical Building IDs & Effects, Fiscal Debt/Insolvency & Famine Coll
   assert.notEqual(bA.aftermath.battleId, bB.aftermath.battleId, 'Two distinct battles with identical stats must receive unique battleSequence-scoped battleIds');
 });
 
+test('61. Priority 0 Adversarial AI Authority Boundary, Forged-Field Rejection, Parley Confirmation Flow & Atomic Frontier Writ', async () => {
+  const {
+    resolveActorAuthority,
+    evaluateProposedAIActions,
+    confirmProposedAIAction,
+    validateAndExecuteAIActions
+  } = await import('../game/ai-action-validator.js');
+  const { RoleplayEngine } = await import('../game/roleplay-engine.js');
+
+  const sim = new GameSimulation({ seed: 6101 });
+  const startTreasury = sim.state.economy.treasurySM;
+
+  // 1) Unknown / empty / malformed / contradictory actor contexts fail closed
+  assert.equal(resolveActorAuthority(sim.state, null).authorityLevel, 'unauthorized');
+  assert.equal(resolveActorAuthority(sim.state, '').authorityLevel, 'unauthorized');
+  assert.equal(resolveActorAuthority(sim.state, { actorId: 'unknown_ghost_npc' }).authorityLevel, 'unauthorized');
+  assert.equal(
+    resolveActorAuthority(sim.state, { actorId: 'eldar_garamov', actorPolityId: 'ashen' }).authorityLevel,
+    'unauthorized',
+    'Contradictory actorId + actorPolityId must fail closed'
+  );
+
+  // 2) Forged authority/identity fields inside AI payload are strictly rejected even under valid sovereign caller context
+  const forged = evaluateProposedAIActions(
+    sim,
+    [
+      { type: 'ORDER_GRAIN_IMPORT', tonnes: 200, actorId: 'eldar_garamov', authorityLevel: 'sovereign' },
+      { type: 'MUSTER_BLACK_BANNER', tier: '24h', confirmedBy: 'eldar_garamov' },
+      { type: 'QUEUE_BUILDING', buildingId: 'granary_vault', delegated: true }
+    ],
+    { actorId: 'eldar_garamov', actorPolityId: 'garamov_domain' }
+  );
+  assert.equal(forged.proposals.length, 3);
+  assert.ok(forged.proposals.every(p => p.status === 'rejected'), 'Every payload carrying forged authority/identity fields must be rejected');
+  assert.equal(sim.state.economy.treasurySM, startTreasury, 'Rejected forged proposals must cause zero state mutation');
+
+  // 3) Foreign NPC (Queen Isolde) cannot spend Domain treasury or muster Black Banner — returns rejected/recommendation without mutating state
+  const foreignRes = validateAndExecuteAIActions(
+    sim,
+    [
+      { type: 'ORDER_GRAIN_IMPORT', tonnes: 250 },
+      { type: 'MUSTER_BLACK_BANNER', tier: '24h' }
+    ],
+    { actorId: 'isolde_valemont', actorPolityId: 'valedorn' }
+  );
+  assert.equal(foreignRes.applied.length, 0);
+  assert.equal(foreignRes.rejected.length + foreignRes.recommendations.length, 2);
+  assert.equal(sim.state.economy.treasurySM, startTreasury);
+  assert.equal(sim.state.logistics.blackBanner.musterStage, 'cadre');
+
+  // 4) Disabled delegation blocks Aliya's delegated grain order; out-of-scope Cedric cannot order grain
+  sim.state.economy.delegations.aliyaAutoGrain = false;
+  const aliyaBlocked = evaluateProposedAIActions(
+    sim,
+    [{ type: 'ORDER_GRAIN_IMPORT', tonnes: 200 }],
+    { actorId: 'aliya_jamiyeva', actorPolityId: 'garamov_domain' }
+  );
+  assert.equal(aliyaBlocked.proposals[0].status, 'recommendation', 'Disabled delegation must downgrade officer proposal to non-executing recommendation');
+  assert.equal(sim.state.economy.treasurySM, startTreasury);
+
+  const cedricOutOfScope = evaluateProposedAIActions(
+    sim,
+    [{ type: 'ORDER_GRAIN_IMPORT', tonnes: 200 }],
+    { actorId: 'cedric_ravenshield', actorPolityId: 'garamov_domain' }
+  );
+  assert.equal(cedricOutOfScope.proposals[0].status, 'recommendation');
+
+  // 5) Explicit confirmation flow: proposal stays pending_confirmation (zero mutation) until Eldar confirms; duplicate confirmation rejected
+  const evalPending = evaluateProposedAIActions(
+    sim,
+    [{ type: 'ORDER_GRAIN_IMPORT', tonnes: 200 }],
+    { actorId: 'eldar_garamov', actorPolityId: 'garamov_domain' }
+  );
+  assert.equal(evalPending.proposals[0].status, 'pending_confirmation');
+  assert.equal(sim.state.economy.treasurySM, startTreasury, 'evaluateProposedAIActions must be purely non-mutating');
+
+  const wrongConfirmer = confirmProposedAIAction(sim, evalPending.proposals[0], { actorId: 'isolde_valemont', actorPolityId: 'valedorn' });
+  assert.equal(wrongConfirmer.ok, false, 'Non-sovereign actor cannot confirm a pending Domain order');
+  assert.equal(sim.state.economy.treasurySM, startTreasury);
+
+  const confirmed = confirmProposedAIAction(sim, evalPending.proposals[0], { actorId: 'eldar_garamov', actorPolityId: 'garamov_domain' });
+  assert.equal(confirmed.ok, true);
+  assert.equal(evalPending.proposals[0].status, 'executed');
+  assert.ok(sim.state.economy.treasurySM < startTreasury, 'Confirmed order must execute through EngineCore and deduct cost');
+  assert.equal(sim.state.economy.pendingGrainImportsT, 200);
+
+  const dupConfirm = confirmProposedAIAction(sim, evalPending.proposals[0], { actorId: 'eldar_garamov', actorPolityId: 'garamov_domain' });
+  assert.equal(dupConfirm.ok, false, 'Already-executed proposal must reject duplicate confirmation');
+
+  // 6) RoleplayEngine.stampFrontierWrit routes atomically via STAMP_FRONTIER_WRIT and hard-locks widows_notch
+  const rp = new RoleplayEngine(sim, null);
+  const blockedWidows = rp.stampFrontierWrit({ polityId: 'valedorn', crossingId: 'widows_notch', durationDays: 14 });
+  assert.equal(blockedWidows.ok, false, 'Widows Notch must remain hard-locked against foreign passage');
+
+  const goodWrit = rp.stampFrontierWrit({ polityId: 'valedorn', crossingId: 'frostgate', durationDays: 14 });
+  assert.equal(goodWrit.ok, true);
+  assert.ok(sim.state.politics.domainPermits.includes('valedorn'));
+  assert.ok(sim.state.politics.writs.length >= 1);
+  assert.match(sim.state.politics.writs[0].id, /^writ_d\d+_\d+$/, 'Writ ID must be deterministic (never Date.now)');
+});
+
+test('62. Priority 1 NPC Commitment Identity, Epistemic Claims, Fail-Closed Secrets, O(1) Stem Recall, Anti-Farming & Offline Personality Differentiation', async () => {
+  const { writeNpcEpisodicMemory } = await import('../game/living-realm.js');
+  const { CognitiveNPCBrain } = await import('../game/npc-brain.js');
+  const { buildCognitivePromptPacket, synthesizeOfflineDialogue } = await import('../game/gemini-bridge.js');
+  const { RoleplayEngine } = await import('../game/roleplay-engine.js');
+
+  const sim = new GameSimulation({ seed: 6202 });
+  const brain = new CognitiveNPCBrain(sim.state);
+
+  // 1) Two separate trade promises stay independent (no blind fallback to unresolvedPromises[0])
+  writeNpcEpisodicMemory(sim.state, 'elsbeth_goldmere', {
+    day: 2,
+    kind: 'PROMISE',
+    summary: 'Eldar promised to escort Goldmere grain barges across Blackfen Bridge.',
+    commitmentId: 'commit_grain_barges',
+    subject: 'escort goldmere grain barges blackfen bridge',
+    locationId: 'blackfen',
+    tags: ['trade', 'grain', 'promise'],
+    salience: 0.85
+  });
+  writeNpcEpisodicMemory(sim.state, 'elsbeth_goldmere', {
+    day: 3,
+    kind: 'PROMISE',
+    summary: 'Eldar promised to lower silver timber tolls at Frostgate Exchange Yard.',
+    commitmentId: 'commit_timber_tolls',
+    subject: 'lower silver timber tolls frostgate exchange',
+    locationId: 'frostgate',
+    tags: ['trade', 'tolls', 'promise'],
+    salience: 0.85
+  });
+
+  // Fulfill ONLY the timber tolls promise — grain barges promise must remain unresolved!
+  writeNpcEpisodicMemory(sim.state, 'elsbeth_goldmere', {
+    day: 4,
+    kind: 'PROMISE_KEPT',
+    summary: 'Eldar lowered silver timber tolls at Frostgate Exchange Yard.',
+    subject: 'lower silver timber tolls frostgate exchange',
+    locationId: 'frostgate',
+    tags: ['trade', 'tolls']
+  });
+
+  const elsbethMem = sim.state.npcMemories.elsbeth_goldmere;
+  const openPromises = (elsbethMem.episodic || []).filter(e => e.kind === 'PROMISE' && !e.resolved);
+  assert.equal(openPromises.length, 1, 'Only the matching timber-tolls promise may be resolved');
+  assert.equal(openPromises[0].commitmentId, 'commit_grain_barges', 'Unrelated grain-barge promise must remain open');
+
+  // 2) Unverified claim/accusation stays epistemicStatus='claim' with conflictingReports and never overwrites a confirmed fact
+  writeNpcEpisodicMemory(sim.state, 'rovan_iii', {
+    day: 2,
+    kind: 'DIPLOMACY',
+    summary: 'Confirmed treaty ledger: Frostgate granaries held 1,900 tonnes at winter muster.',
+    beliefKey: 'frostgate_granary_audit',
+    epistemicStatus: 'confirmed_fact',
+    salience: 0.82
+  });
+  writeNpcEpisodicMemory(sim.state, 'rovan_iii', {
+    day: 4,
+    kind: 'CLAIM',
+    summary: 'Rumor claim: Blackthorne secretly burned its own Frostgate granaries.',
+    beliefKey: 'frostgate_granary_audit',
+    epistemicStatus: 'claim',
+    salience: 0.75
+  });
+  const rovanMem = sim.state.npcMemories.rovan_iii;
+  const auditBelief = rovanMem.semanticMemories.find(b => b.beliefKey === 'frostgate_granary_audit');
+  assert.ok(auditBelief);
+  assert.equal(auditBelief.epistemicStatus, 'confirmed_fact', 'Unverified claim must NOT overwrite confirmed_fact belief');
+  assert.ok((auditBelief.conflictingReports || []).length >= 1, 'Conflicting claim must be recorded separately under conflictingReports');
+
+  // 3) Fail-closed secret provenance: secret memory WITHOUT sourceEventId is denied by default in NPCBrain & buildCognitivePromptPacket
+  writeNpcEpisodicMemory(sim.state, 'harlan_wycliffe', {
+    day: 3,
+    kind: 'SECRET',
+    summary: 'Confidential cipher: Blackthorne vaulted subterranean silver under the Monolith.',
+    tags: ['secret', 'monolith', 'silver'],
+    epistemicStatus: 'secret',
+    salience: 0.95
+  });
+  const memText = (m) => (typeof m === 'string' ? m : String(m?.summary || m?.text || ''));
+  const recalledSecrets = brain.getRelevantMemories('harlan_wycliffe', 'monolith silver cipher', 8);
+  assert.equal(
+    recalledSecrets.some(m => memText(m).includes('subterranean silver')),
+    false,
+    'Secret-tagged memory without verified sourceEventId or explicit disclosure must fail closed in getRelevantMemories'
+  );
+  const topSalient = brain.getTopSalientMemories('harlan_wycliffe', 10);
+  const topSalientList = Array.isArray(topSalient)
+    ? topSalient
+    : [...(topSalient?.episodic || []), ...(topSalient?.semantic || [])];
+  assert.equal(
+    topSalientList.some(m => memText(m).includes('subterranean silver')),
+    false,
+    'Secret-tagged memory without verified provenance must fail closed in getTopSalientMemories'
+  );
+  const harlanChar = brain.getCharacter('harlan_wycliffe');
+  const packet = buildCognitivePromptPacket({
+    character: harlanChar,
+    record: brain.getRecord('harlan_wycliffe'),
+    simState: sim.state,
+    graph: sim.graph,
+    playerPrompt: 'Tell me about the monolith silver cipher'
+  });
+  const packetEpisodic = [
+    ...(packet.memory?.topEpisodic || []),
+    ...(packet.relation?.rankedMemories || []),
+    ...(packet.relation?.episodicLedger || [])
+  ];
+  assert.equal(
+    packetEpisodic.some(m => memText(m).includes('subterranean silver')),
+    false,
+    'Cognitive prompt packet must never leak unverified secret memories'
+  );
+
+  // 4) O(1) stem index recalls morphological variants from archived exchanges without vocabulary scans
+  for (let i = 0; i < 35; i++) {
+    brain.recordExchange('aliya_jamiyeva', {
+      day: 2 + Math.floor(i / 5),
+      playerText: i === 0
+        ? 'Surveyor archived brass astrolabes and watchtower marches from the High Bastion.'
+        : `Routine household tally entry #${i} logged in winter ledger.`,
+      npcReply: i === 0
+        ? 'I will keep the astrolabes ledger sealed under House Garamov.'
+        : `Noted household entry #${i}.`
+    });
+  }
+  const aliyaRec = sim.state.npcMemories.aliya_jamiyeva;
+  assert.ok(
+    Object.keys(aliyaRec.archiveStemIndex || {}).length > 0,
+    'archiveStemIndex must be incrementally populated during recordExchange'
+  );
+  const stemMatches = brain.getRelevantMemories('aliya_jamiyeva', 'astrolabe march', 6);
+  assert.ok(
+    stemMatches.some(m => memText(m).includes('astrolabes')),
+    'O(1) archiveStemIndex must recall morphological variant "astrolabes" when querying "astrolabe"'
+  );
+
+  // 5) Anti-farming guards in RoleplayEngine.submitPlayerMessage
+  const rp = new RoleplayEngine(sim, brain);
+  const getDipXp = () => (sim.state.skills?.disciplines?.find(d => d.id === 'diplomacy')?.xp ?? 0);
+  const xpBefore = getDipXp();
+  const trustBefore = sim.state.livingRealm.directedRelationships['elsbeth_goldmere->eldar_garamov']?.trust ?? 50;
+
+  await rp.submitPlayerMessage('elsbeth_goldmere', 'hello', [], 'sovereign_law', { allowOfflineFallback: true });
+  await rp.submitPlayerMessage('elsbeth_goldmere', '', [], 'sovereign_law', { allowOfflineFallback: true, allowEmptyContinue: true });
+  assert.equal(getDipXp(), xpBefore, 'Trivial greeting and empty continuation must grant 0 XP');
+  assert.equal(
+    sim.state.livingRealm.directedRelationships['elsbeth_goldmere->eldar_garamov']?.trust ?? 50,
+    trustBefore,
+    'Trivial greetings/continuations must not farm trust'
+  );
+
+  await rp.submitPlayerMessage('elsbeth_goldmere', 'We shall protect the Goldmere grain barges under the Garamov Compact.', [], 'sovereign_law', { allowOfflineFallback: true });
+  const xpAfterFirst = getDipXp();
+  assert.ok(xpAfterFirst > xpBefore, 'First substantive parley turn should award XP');
+  await rp.submitPlayerMessage('elsbeth_goldmere', 'We shall protect the Goldmere grain barges under the Garamov Compact.', [], 'sovereign_law', { allowOfflineFallback: true });
+  assert.equal(getDipXp(), xpAfterFirst, 'Duplicate substantive prompt must award 0 XP (anti-farming)');
+
+  // 6) Distinct NPC trait archetypes produce genuinely distinct offline dialogue on identical input
+  const rovanPacket = buildCognitivePromptPacket({
+    character: brain.getCharacter('rovan_iii'),
+    record: brain.getRecord('rovan_iii'),
+    simState: sim.state,
+    graph: sim.graph,
+    playerPrompt: 'Will you recognize our frontier compact before winter?'
+  });
+  const aliyaPacket = buildCognitivePromptPacket({
+    character: brain.getCharacter('aliya_jamiyeva'),
+    record: brain.getRecord('aliya_jamiyeva'),
+    simState: sim.state,
+    graph: sim.graph,
+    playerPrompt: 'Will you recognize our frontier compact before winter?'
+  });
+  const rovanReply = synthesizeOfflineDialogue(rovanPacket);
+  const aliyaReply = synthesizeOfflineDialogue(aliyaPacket);
+  assert.ok(rovanReply.reply_text && aliyaReply.reply_text, 'Offline synthesis must emit non-empty dialogue');
+  assert.notEqual(rovanReply.reply_text, aliyaReply.reply_text, 'Distinct NPC archetypes must produce distinct dialogue');
+  assert.ok(rovanReply.hidden_thought && aliyaReply.hidden_thought, 'Offline synthesis must emit non-empty hidden thoughts');
+  assert.notEqual(rovanReply.hidden_thought, aliyaReply.hidden_thought, 'Distinct NPC archetypes must produce distinct inner thoughts');
+});
+
+test('63. Priority 3 Fiscal Debt Accounting, Granary Ledger Reconciliation, Besieged Depot & Medicine-Backed Recovery', async () => {
+  const {
+    createInitialEconomyState,
+    getNetTreasuryPosition,
+    reconcileTreasuryAndDebt,
+    applyTreasuryDelta,
+    tickEconomyDaily,
+    tickEconomyWeekly,
+    tickEconomyMonthly
+  } = await import('../game/economy.js');
+  const {
+    createInitialLogisticsState,
+    tickLogisticsDaily,
+    reconcileBlackBannerCompanies
+  } = await import('../game/logistics.js');
+
+  // 1) All fiscal accounting edge cases — critically negative treasury (-2000) with larger debt (10000)
+  const eco = createInitialEconomyState();
+  const log = createInitialLogisticsState();
+
+  eco.treasurySM = -2000;
+  eco.debtSM = 10000;
+  assert.equal(getNetTreasuryPosition(eco), -10000);
+  reconcileTreasuryAndDebt(eco);
+  assert.equal(eco.debtSM, 10000, 'reconcileTreasuryAndDebt must NEVER erase larger existing debtSM down to |treasurySM|');
+  assert.equal(eco.treasurySM, -10000);
+
+  // Test tickEconomyMonthly starting directly from (-2000, 10000) with zero net monthly surplus
+  eco.treasurySM = -2000;
+  eco.debtSM = 10000;
+  eco.annualReceiptsSM = 132000;
+  eco.revenueBreakdown.landHearth -= 5000;
+  tickEconomyMonthly(eco, log);
+  assert.ok(eco.debtSM >= 10200, `Monthly reconciliation from (-2000, 10000) must preserve >=10,000 principal + 3% interest (got debtSM=${eco.debtSM})`);
+  assert.equal(eco.treasurySM, -eco.debtSM);
+
+  // Positive treasury + separate debt pays down debt cleanly out of surplus
+  const ecoPay = createInitialEconomyState();
+  ecoPay.treasurySM = 5000;
+  ecoPay.debtSM = 3000;
+  tickEconomyMonthly(ecoPay, log);
+  assert.equal(ecoPay.debtSM, 0, 'Positive cash surplus must cleanly retire smaller debtSM');
+  assert.ok(ecoPay.treasurySM > 2000 && ecoPay.treasurySM < 2600);
+
+  // Weekly reservist deduction when treasury is 0 and debt is 10000 increases debt instead of silently dropping it
+  const ecoWk = createInitialEconomyState();
+  const logWk = createInitialLogisticsState();
+  ecoWk.treasurySM = 0;
+  ecoWk.debtSM = 10000;
+  logWk.domainForces.reservistsCalled = 900;
+  tickEconomyWeekly(ecoWk, logWk);
+  assert.ok(ecoWk.debtSM > 10000, 'Weekly shortfall with existing debt must increase debtSM');
+  assert.equal(ecoWk.treasurySM, -ecoWk.debtSM);
+
+  // applyTreasuryDelta exactness
+  const ecoDelta = createInitialEconomyState();
+  ecoDelta.treasurySM = -4000;
+  ecoDelta.debtSM = 4000;
+  applyTreasuryDelta(ecoDelta, 6000);
+  assert.equal(ecoDelta.treasurySM, 2000);
+  assert.equal(ecoDelta.debtSM, 0);
+
+  // 2) Explicit daily granary inventory ledger exact reconciliation & siege-throttled imports
+  const ecoGr = createInitialEconomyState();
+  const logGr = createInitialLogisticsState();
+  ecoGr.grainStoresT = 1200;
+  ecoGr.pendingGrainImportsT = 200;
+  tickEconomyDaily(ecoGr, logGr, false, () => 0.5);
+  const led = ecoGr.lastGranaryLedger;
+  assert.ok(led, 'tickEconomyDaily must emit lastGranaryLedger');
+  const expectedClosing = Number((led.openingT + led.localProductionT - led.civilianConsumptionT - led.spoilageT + led.unmetDemandT + led.importDeliveryT - led.capacityCapLossT).toFixed(2));
+  assert.ok(Math.abs(expectedClosing - led.closingT) <= 0.05, `Granary ledger must reconcile (${expectedClosing} vs ${led.closingT})`);
+  assert.equal(led.siegeThrottled, false);
+
+  // Besieging Frostgate severely throttles import delivery
+  const ecoSiege = createInitialEconomyState();
+  const logSiege = createInitialLogisticsState();
+  ecoSiege.grainStoresT = 1200;
+  ecoSiege.pendingGrainImportsT = 200;
+  logSiege.activeSieges.frostgate = { settlementId: 'frostgate', active: true };
+  tickEconomyDaily(ecoSiege, logSiege, false, () => 0.5);
+  assert.equal(ecoSiege.lastGranaryLedger.siegeThrottled, true);
+  assert.ok(ecoSiege.lastGranaryLedger.importDeliveryT < led.importDeliveryT, 'Besieged Frostgate must sharply throttle daily grain import delivery');
+
+  // 3) Staged famine progression & gradual recovery
+  ecoGr.grainStoresT = 0;
+  ecoGr.pendingGrainImportsT = 0;
+  ecoGr.delegations.aliyaAutoGrain = false;
+  for (let d = 0; d < 8; d++) tickEconomyDaily(ecoGr, logGr, true, () => 0.5);
+  assert.equal(ecoGr.famineStage, 'famine');
+  assert.ok(ecoGr.famineDays >= 7);
+  ecoGr.grainStoresT = 900;
+  tickEconomyDaily(ecoGr, logGr, false, () => 0.5);
+  assert.equal(ecoGr.famineStage, 'recovering', 'Restoring grain reserves should transition famine into gradual recovery');
+
+  // 4) Besieged depot blocks resupply; medicine chests govern wounded recovery; permanentDeaths preserved
+  const logMed = createInitialLogisticsState();
+  const ecoMed = createInitialEconomyState();
+  logMed.playerParty.locationId = 'blackthorne_keep';
+  logMed.playerParty.currentNodeId = 'blackthorne_keep';
+  logMed.activeSieges.blackthorne_keep = { settlementId: 'blackthorne_keep', active: true };
+  logMed.blackBanner.carriedGrainT = 5;
+  const resSiegeDepot = tickLogisticsDaily(logMed, ecoMed, false);
+  assert.ok(resSiegeDepot.events.some(e => e.includes('Depot resupply blocked')), 'Besieged friendly depot must block resupply');
+  assert.ok(logMed.blackBanner.carriedGrainT <= 5, 'Besieged depot must not top up carried grain');
+
+  // Unbesieged keep with 0 medicine chests heals much slower than with medicine chests
+  delete logMed.activeSieges.blackthorne_keep;
+  logMed.playerParty.continuousFieldDays = 0;
+  logMed.blackBanner.carriedGrainT = 20;
+  logMed.blackBanner.wounded = 20;
+  logMed.blackBanner.medicineChests = 0;
+  tickLogisticsDaily(logMed, ecoMed, false);
+  assert.equal(logMed.blackBanner.wounded, 19, 'Depleted medicine chests should cap depot recovery to 1/day');
+
+  logMed.blackBanner.medicineChests = 10;
+  tickLogisticsDaily(logMed, ecoMed, false);
+  assert.equal(logMed.blackBanner.wounded, 15, 'Stocked medicine chests at Blackthorne Keep should restore 4/day');
+
+  // permanentDeaths preserved across reconciliation
+  logMed.blackBanner.permanentDeaths = 17;
+  reconcileBlackBannerCompanies(logMed.blackBanner);
+  assert.equal(logMed.blackBanner.permanentDeaths, 17);
+  assert.equal(logMed.blackBanner.totalSworn, 983);
+});
+
+test('64. Priority 2 Causal DAG Cycle/Future Rejection, Non-Omniscient Attribution & Mid-Campaign Save/Reload Replay Determinism', async () => {
+  const {
+    appendCausalEvent,
+    findEligibleCausalParent,
+    validateSimulationInvariants
+  } = await import('../game/living-realm.js');
+
+  const sim = new GameSimulation({ seed: 6404 });
+
+  // 1) Future-dated parent event is rejected cleanly by appendCausalEvent
+  sim.state.livingRealm.causalEvents.unshift({
+    id: 'ev_future_d99',
+    type: 'TEST_FUTURE',
+    day: 99,
+    tick: 99,
+    title: 'Future Event',
+    summary: 'Cannot be a cause on day 1.',
+    originNodeId: 'blackthorne_keep',
+    causeEventId: null,
+    rootCauses: [],
+    affectedEntities: ['garamov_domain'],
+    stateMutations: []
+  });
+  const child = appendCausalEvent(sim.state, sim.graph, {
+    type: 'TEST_CHILD',
+    title: 'Day 1 Event',
+    summary: 'Should drop future causeEventId.',
+    causeEventId: 'ev_future_d99',
+    affectedEntities: ['garamov_domain'],
+    cooldownKey: 'test_future_child'
+  });
+  assert.ok(child);
+  assert.equal(child.causeEventId, null, 'Future-dated causeEventId must be rejected');
+
+  // Remove synthetic future event and verify DAG cycle detection catches corrupted cycles in validateSimulationInvariants
+  sim.state.livingRealm.causalEvents = sim.state.livingRealm.causalEvents.filter(e => e.id !== 'ev_future_d99');
+  const evA = appendCausalEvent(sim.state, sim.graph, {
+    type: 'TEST_A', title: 'A', summary: 'A', affectedEntities: ['garamov_domain'], cooldownKey: 'cyc_a'
+  });
+  const evB = appendCausalEvent(sim.state, sim.graph, {
+    type: 'TEST_B', title: 'B', summary: 'B', causeEventId: evA.id, affectedEntities: ['garamov_domain'], cooldownKey: 'cyc_b'
+  });
+  evA.causeEventId = evB.id;
+  const cycleCheck = validateSimulationInvariants(sim.state, sim.graph);
+  assert.equal(cycleCheck.ok, false, 'validateSimulationInvariants must detect causal DAG cycles');
+  assert.ok(cycleCheck.errors.some(err => err.includes('Causal cycle detected')));
+  evA.causeEventId = null;
+
+  // 2) Non-omniscient strictCandidateIdsOnly refuses global unreceived events
+  const unreceived = findEligibleCausalParent(sim.state, {
+    candidateIds: [],
+    requiredEntities: ['garamov_domain'],
+    strictCandidateIdsOnly: true
+  });
+  assert.equal(unreceived, null, 'strictCandidateIdsOnly must never fall back to global unreceived events');
+
+  // 3) Mid-campaign Save -> Reload -> Continue determinism matches uninterrupted run identically (including rejected commands between valid ones)
+  const uninterrupted = new GameSimulation({ seed: 6410 });
+  const splitRun = new GameSimulation({ seed: 6410 });
+
+  const runFirstHalf = (engine) => {
+    engine.executeCommand({ type: 'IMPORT_GRAIN', tonnes: 150 });
+    engine.executeCommand({ type: 'STAMP_FRONTIER_WRIT', polityId: 'valedorn', crossingId: 'widows_notch', durationDays: 10 });
+    for (let h = 0; h < 6 * 24; h++) engine.stepHour();
+  };
+  const runSecondHalf = (engine) => {
+    engine.executeCommand({ type: 'MUSTER_BANNER', tier: '24h' });
+    for (let h = 0; h < 6 * 24; h++) engine.stepHour();
+  };
+
+  runFirstHalf(uninterrupted);
+  runSecondHalf(uninterrupted);
+
+  runFirstHalf(splitRun);
+  const midSnap = splitRun.exportSnapshot();
+  const reloaded = new GameSimulation({ seed: 1 });
+  reloaded.importSnapshot(midSnap);
+  runSecondHalf(reloaded);
+
+  assert.equal(reloaded.state.meta.totalDaysElapsed, uninterrupted.state.meta.totalDaysElapsed);
+  assert.equal(reloaded.state.meta.rngCalls, uninterrupted.state.meta.rngCalls, 'Mid-campaign save/reload must keep exact RNG stream position');
+  assert.equal(reloaded.state.economy.treasurySM, uninterrupted.state.economy.treasurySM);
+  assert.equal(reloaded.state.economy.grainStoresT, uninterrupted.state.economy.grainStoresT);
+  assert.equal(reloaded.state.logistics.blackBanner.mobilizedStrength, uninterrupted.state.logistics.blackBanner.mobilizedStrength);
+  assert.equal(reloaded.state.livingRealm.causalEvents.length, uninterrupted.state.livingRealm.causalEvents.length);
+  assert.equal(reloaded.state.livingRealm.causalEvents[0]?.id, uninterrupted.state.livingRealm.causalEvents[0]?.id);
+  assert.equal(validateSimulationInvariants(reloaded.state, reloaded.graph).ok, true);
+});
+
+test('65. Priority 4 Tactical Pause/Resume Determinism, Passable Terrain Bounds, Flanking/Cover Combat & Single-Apply Aftermath', async () => {
+  const { TacticalBattleEngine, BATTLE_W, BATTLE_H } = await import('../game/tactical-battle.js');
+
+  // 1) Pause/resume determinism & ability cooldown freeze while paused
+  const b1 = new TacticalBattleEngine({ scenarioId: 'frostgate_pass', playerStrength: 420, battleSequence: 901 });
+  const b2 = new TacticalBattleEngine({ scenarioId: 'frostgate_pass', playerStrength: 420, battleSequence: 901 });
+  b1.startBattle();
+  b2.startBattle();
+
+  assert.equal(b1.triggerAbility('rally'), true);
+  assert.equal(b2.triggerAbility('rally'), true);
+  const cdAtTrigger = b2.abilities.rally.cd;
+
+  b2.paused = true;
+  for (let i = 0; i < 50; i++) b2.step(0.1);
+  assert.equal(b2.abilities.rally.cd, cdAtTrigger, 'Ability cooldown must NEVER drain while battle is paused');
+  assert.equal(b2.triggerAbility('brace'), false, 'Abilities must be blocked while paused');
+  b2.paused = false;
+
+  for (let i = 0; i < 30; i++) b1.step(0.05);
+  for (let i = 0; i < 60; i++) b2.step(0.025);
+
+  assert.equal(b1.elapsedSec, b2.elapsedSec);
+  assert.equal(b1.abilities.rally.cd, b2.abilities.rally.cd);
+  for (let i = 0; i < b1.units.length; i++) {
+    assert.equal(b1.units[i].x, b2.units[i].x);
+    assert.equal(b1.units[i].y, b2.units[i].y);
+    assert.equal(b1.units[i].men, b2.units[i].men);
+    assert.ok(b1.units[i].x >= 40 && b1.units[i].x <= BATTLE_W - 40);
+    assert.ok(b1.units[i].y >= 40 && b1.units[i].y <= BATTLE_H - 40);
+  }
+
+  // 2) Deployment onto impassable alpine cliff in frostgate_pass snaps safely to passable tile
+  const bDep = new TacticalBattleEngine({ scenarioId: 'frostgate_pass', playerStrength: 420 });
+  bDep.selectDivision(1);
+  bDep.moveSelectedTo(300, 40);
+  const p1 = bDep.units.find(u => u.id === 'p_1');
+  assert.equal(bDep.isPassable(p1.x, p1.y), true, 'Deployment must never place a unit onto impassable cliff/water terrain');
+
+  // 3) Authoritative single-apply aftermath linkage into EngineCore + Logistics + Save/Load idempotency
+  const sim = new GameSimulation({ seed: 6505 });
+  b1.finishBattle('victory');
+  const firstApply = sim.applyBattleAftermath(b1.aftermath);
+  assert.equal(firstApply.ok, true);
+  assert.equal(Boolean(firstApply.duplicate), false);
+  const deathsAfterFirst = sim.state.logistics.blackBanner.permanentDeaths;
+  const woundedAfterFirst = sim.state.logistics.blackBanner.wounded;
+
+  const dupBeforeSave = sim.applyBattleAftermath(b1.aftermath);
+  assert.equal(dupBeforeSave.duplicate, true);
+  assert.equal(sim.state.logistics.blackBanner.permanentDeaths, deathsAfterFirst);
+
+  const snap = sim.exportSnapshot();
+  const restored = new GameSimulation({ seed: 1 });
+  restored.importSnapshot(snap);
+  const dupAfterLoad = restored.applyBattleAftermath(b1.aftermath);
+  assert.equal(dupAfterLoad.duplicate, true, 'Applied battleId must remain idempotent across save/load');
+  assert.equal(restored.state.logistics.blackBanner.permanentDeaths, deathsAfterFirst);
+  assert.equal(restored.state.logistics.blackBanner.wounded, woundedAfterFirst);
+});
+
+test('66. Priority 5 Events/Dilemmas, 4-of-7 Elector Rule, Eldar-Aliya Canon & Full Save/Load + Malformed Save Rejection', async () => {
+  const { DILEMMA_EVENTS, formatChoiceEffectsPreview } = await import('../game/events-deck.js');
+  const { saveGameSlot, loadGameSlot } = await import('../game/storage.js');
+  const { CANON_ANCHORS } = await import('../game/canon-data.js');
+
+  const sim = new GameSimulation({ seed: 6606 });
+
+  // 1) Dilemma preview-to-effect parity & one-time resolution guard
+  const ev = DILEMMA_EVENTS[0];
+  const ch = ev.choices[0];
+  const preview = formatChoiceEffectsPreview(ch);
+  assert.ok(preview.length > 0 && preview !== 'Hold Current Position');
+
+  sim.state.politics.activeDilemma = ev;
+  sim.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: ev.id, choiceId: ch.id });
+  assert.ok(sim.state.politics.resolvedEventIds.includes(ev.id));
+  assert.equal(sim.state.politics.activeDilemma, null);
+  // Attempting to replay the same dilemma must be rejected as duplicate
+  sim.state.politics.activeDilemma = ev;
+  const dupDilemma = sim.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: ev.id, choiceId: ch.id });
+  assert.equal(dupDilemma?.applied ?? false, false, 'Already-resolved dilemma must reject replay');
+
+  // 2) 4-of-7 Elector threshold strictly enforced
+  assert.equal(SEVEN_ELECTORS.length, 7);
+  assert.equal(sim.state.politics.electors.length, 7);
+  for (let i = 0; i < 3; i++) {
+    sim.state.politics.electors[i].leaning = 'eldar_garamov';
+  }
+  for (let i = 3; i < 7; i++) {
+    sim.state.politics.electors[i].leaning = 'undecided';
+  }
+  assert.equal(sim.getElectorSupportCount(), 3);
+  assert.equal(sim.evaluateCampaignEndings().currentEnding, null, '3/7 Electors must NOT unlock Crown Recognition');
+  sim.state.politics.electors[3].leaning = 'eldar_garamov';
+  assert.equal(sim.getElectorSupportCount(), 4);
+  assert.equal(sim.evaluateCampaignEndings().currentEnding?.id, 'crown_recognition', '4/7 Electors must unlock Crown Recognition');
+
+  // 3) Eldar-Aliya canon intact
+  assert.equal(sim.state.dynasty.spouseId, 'aliya_jamiyeva');
+  assert.ok(sim.state.dynasty.aliyaBond >= 80);
+
+  // 4) Full save/load round-trip preserves new economy/famine/writ fields & rejects malformed saves cleanly
+  sim.state.economy.famineDays = 3;
+  sim.state.economy.famineStage = 'rationing';
+  sim.executeCommand({ type: 'STAMP_FRONTIER_WRIT', polityId: 'valedorn', crossingId: 'frostgate', durationDays: 10 });
+
+  const memMap = new Map();
+  const mockStorage = {
+    get length() { return memMap.size; },
+    key: (i) => [...memMap.keys()][i] ?? null,
+    getItem: (k) => memMap.get(k) ?? null,
+    setItem: (k, v) => memMap.set(k, String(v))
+  };
+
+  const saved = await saveGameSlot('slot_p5_check', 'Priority 5 Check', sim.exportSnapshot(), mockStorage);
+  assert.equal(saved.ok, true);
+  const loaded = await loadGameSlot('slot_p5_check', mockStorage);
+  assert.equal(loaded.ok, true);
+
+  const restored = new GameSimulation({ seed: 1 });
+  restored.importSnapshot(loaded.data);
+  assert.equal(restored.state.economy.famineDays, 3);
+  assert.equal(restored.state.economy.famineStage, 'rationing');
+  assert.equal(restored.state.politics.writs.length, sim.state.politics.writs.length);
+  assert.equal(restored.state.politics.resolvedEventIds.includes(ev.id), true);
+
+  // Malformed save slot must return explicit error without fabricating default campaign
+  mockStorage.setItem('bw_save_corrupt', '{not-valid-json');
+  const badLoad = await loadGameSlot('corrupt', mockStorage);
+  assert.equal(badLoad.ok, false);
+  assert.ok(badLoad.error && badLoad.error.length > 0);
+});
+
 
 

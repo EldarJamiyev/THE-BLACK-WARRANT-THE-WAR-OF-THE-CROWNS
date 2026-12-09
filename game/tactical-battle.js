@@ -589,22 +589,40 @@ export class TacticalBattleEngine {
     return line;
   }
 
+  isPassable(x, y) {
+    if (x < 40 || x > BATTLE_W - 40 || y < 40 || y > BATTLE_H - 40) return false;
+    const tile = this.getTileAt(x, y);
+    return tile !== 2 && tile !== 4;
+  }
+
+  findNearestPassableY(x, desiredY) {
+    const clampedY = Math.max(60, Math.min(BATTLE_H - 60, desiredY));
+    if (this.isPassable(x, clampedY)) return clampedY;
+    for (let offset = 20; offset <= 420; offset += 20) {
+      if (this.isPassable(x, clampedY - offset)) return clampedY - offset;
+      if (this.isPassable(x, clampedY + offset)) return clampedY + offset;
+    }
+    return BATTLE_H * 0.5;
+  }
+
   moveSelectedTo(worldX, worldY) {
     const clampedX = Math.max(60, Math.min(BATTLE_W - 60, worldX));
     const clampedY = Math.max(60, Math.min(BATTLE_H - 60, worldY));
     const targets = this.units.filter(u => u.side === 'player' && !u.routed && u.men > 0 && (this.selectedDivision === 0 || u.division === this.selectedDivision));
     targets.forEach((u, idx) => {
       const offsetY = (idx - (targets.length - 1) / 2) * 76;
-      const ny = Math.max(60, Math.min(BATTLE_H - 60, clampedY + offsetY));
+      const desiredY = Math.max(60, Math.min(BATTLE_H - 60, clampedY + offsetY));
       if (this.phase === 'deployment') {
-        u.x = Math.min(620, clampedX);
+        const nx = Math.max(60, Math.min(620, clampedX));
+        const ny = this.findNearestPassableY(nx, desiredY);
+        u.x = nx;
         u.y = ny;
         u.targetX = u.x;
         u.targetY = u.y;
       } else {
         u.order = 'hold';
         u.targetX = clampedX;
-        u.targetY = ny;
+        u.targetY = this.findNearestPassableY(clampedX, desiredY);
       }
     });
   }
@@ -624,6 +642,7 @@ export class TacticalBattleEngine {
   }
 
   triggerAbility(abilityId) {
+    if (this.phase !== 'active' || this.paused) return false;
     const ab = this.abilities[abilityId];
     if (!ab || ab.cd > 0.01) return false;
     const players = this.units.filter(u => u.side === 'player' && u.men > 0 && !u.routed);
@@ -701,6 +720,9 @@ export class TacticalBattleEngine {
   }
 
   _stepFixed(dt) {
+    // Pause & non-active phase freeze: never drain cooldowns, buffs, or elapsed ticks while paused!
+    if (this.phase !== 'active' || this.paused) return;
+
     this.fixedStepsExecuted = (this.fixedStepsExecuted || 0) + 1;
 
     this.shakeTrauma = Math.max(0, this.shakeTrauma - dt * 2.2);
@@ -720,7 +742,6 @@ export class TacticalBattleEngine {
       if (u.wedgeSec > 0) u.wedgeSec = Math.max(0, u.wedgeSec - dt);
     }
 
-    if (this.phase !== 'active' || this.paused) return;
     if (this.hitstop > 0) {
       this.hitstop = Math.max(0, this.hitstop - dt);
       return;
@@ -733,7 +754,10 @@ export class TacticalBattleEngine {
       if (u.routed) {
         const fleeX = u.side === 'player' ? 40 : BATTLE_W - 40;
         const dx = fleeX - u.x;
-        u.x += Math.sign(dx) * u.speed * 1.15 * dt;
+        const stepX = Math.max(40, Math.min(BATTLE_W - 40, u.x + Math.sign(dx) * u.speed * 1.15 * dt));
+        if (this.isPassable(stepX, u.y)) {
+          u.x = stepX;
+        }
         u.facing = u.side === 'player' ? Math.PI : 0;
         continue;
       }
@@ -762,24 +786,40 @@ export class TacticalBattleEngine {
       let goalX = u.targetX;
       let goalY = u.targetY;
       if (u.side === 'enemy') {
+        const tType = this.scenario.terrainType;
         if (u.policy === 'kiter') {
           if (nearestDist < 230) {
             goalX = Math.min(BATTLE_W - 80, u.x + 140);
-            goalY = u.y;
+            goalY = this.findNearestPassableY(goalX, u.y);
           } else if (nearestDist > 380) {
-            goalX = nearest.x + 280;
-            goalY = nearest.y;
+            goalX = Math.min(BATTLE_W - 80, nearest.x + 280);
+            goalY = this.findNearestPassableY(goalX, nearest.y);
           } else {
             goalX = u.x;
             goalY = u.y;
           }
         } else if (u.policy === 'flanker') {
-          const flankY = nearest.y < 500 ? Math.min(860, nearest.y + 180) : Math.max(140, nearest.y - 180);
-          goalX = nearestDist > 210 ? nearest.x - 40 : nearest.x;
-          goalY = nearestDist > 210 ? flankY : nearest.y;
+          // On river/bridge or narrow pass maps, cross chokepoint before sweeping onto exposed player archers
+          const exposedArchers = enemies.find(e => e.type === 'archers') || nearest;
+          if (tType === 'blackfen_bridge' && u.x > 740) {
+            goalX = 720;
+            goalY = 500;
+          } else if (tType === 'walled_siege' && u.x > 960) {
+            goalX = 920;
+            goalY = u.y < 500 ? 340 : 660;
+          } else {
+            const flankTarget = exposedArchers;
+            const flankDist = Math.hypot(flankTarget.x - u.x, flankTarget.y - u.y);
+            const rawFlankY = flankTarget.y < 500 ? Math.min(860, flankTarget.y + 180) : Math.max(140, flankTarget.y - 180);
+            goalX = flankDist > 210 ? Math.max(80, flankTarget.x - 40) : flankTarget.x;
+            goalY = flankDist > 210 ? this.findNearestPassableY(goalX, rawFlankY) : flankTarget.y;
+          }
         } else if (u.policy === 'shield_front') {
-          goalX = this.scenario.terrainType === 'blackfen_bridge' ? 860 : Math.max(660, nearest.x + 20);
-          goalY = this.scenario.terrainType === 'blackfen_bridge' ? 480 : nearest.y;
+          // Adapt formation to counter charging cavalry when threatened
+          const closeCav = enemies.find(e => e.type === 'cavalry' && Math.hypot(e.x - u.x, e.y - u.y) < 135);
+          u.formation = closeCav ? 'square' : 'shieldwall';
+          goalX = tType === 'blackfen_bridge' ? 860 : Math.max(660, nearest.x + 20);
+          goalY = tType === 'blackfen_bridge' ? 480 : this.findNearestPassableY(goalX, nearest.y);
         } else {
           goalX = nearest.x;
           goalY = nearest.y;
@@ -807,8 +847,7 @@ export class TacticalBattleEngine {
         const vy = (dy / dist) * u.speed * form.speedMult * terrainSpeedMult * wedgeSpeedMult;
         const nextX = Math.max(40, Math.min(BATTLE_W - 40, u.x + vx * dt));
         const nextY = Math.max(40, Math.min(BATTLE_H - 40, u.y + vy * dt));
-        const nextTile = this.getTileAt(nextX, nextY);
-        if (nextTile !== 2 && nextTile !== 4) {
+        if (this.isPassable(nextX, nextY)) {
           u.x = nextX;
           u.y = nextY;
           u.facing = Math.atan2(vy, vx);
@@ -820,21 +859,25 @@ export class TacticalBattleEngine {
           const steerY = this.scenario.terrainType === 'walled_siege'
             ? (u.y < 500 ? 340 : 660)
             : 500;
-          u.y += Math.sign(steerY - u.y) * u.speed * 0.7 * dt;
+          const candY = Math.max(40, Math.min(BATTLE_H - 40, u.y + Math.sign(steerY - u.y) * u.speed * 0.7 * dt));
+          if (this.isPassable(u.x, candY)) {
+            u.y = candY;
+          }
         }
       } else {
         u.facing = Math.atan2(nearest.y - u.y, nearest.x - u.x);
         u.stamina = Math.min(100, u.stamina + dt * 2.5);
       }
 
-      // Parabolic Ranged Volley
+      // Parabolic Ranged Volley (respects loose-order dodge + woodland cover tile 5)
       if (u.rangedCooldown > 0) u.rangedCooldown -= dt;
       if (u.type === 'archers' && u.fireAtWill && u.ammo > 0 && nearestDist <= 420 && nearestDist > 55 && u.rangedCooldown <= 0) {
         u.rangedCooldown = 2.1;
         u.ammo = Math.max(0, u.ammo - 1);
         const targetForm = FORMATIONS[nearest.formation] || FORMATIONS.close;
         const dodge = targetForm.rangedDodge || 0;
-        const rawKills = Math.max(1, Math.round((u.men * 0.045 * (u.attack / Math.max(8, nearest.defense))) * (1 - dodge)));
+        const coverMult = this.getTileAt(nearest.x, nearest.y) === 5 ? 0.72 : 1.0;
+        const rawKills = Math.max(1, Math.round((u.men * 0.045 * (u.attack / Math.max(8, nearest.defense))) * (1 - dodge) * coverMult));
         this.applyCasualties(nearest, rawKills, u.side === 'player');
         this.spawnParticle(u.x, u.y, 0, 0, '#f3e1b6', 0.55, 'volley_arc', {
           sx: u.x, sy: u.y, tx: nearest.x, ty: nearest.y
@@ -847,7 +890,7 @@ export class TacticalBattleEngine {
         }
       }
 
-      // Melee Clash (with directional Flanking & Rear-Attack Morale Shock + Mud Traction Modifier)
+      // Melee Clash (directional Flanking & Rear-Attack Morale Shock + Cavalry Charge + Bridge/Mud Modifiers)
       if (u.attackCooldown > 0) u.attackCooldown -= dt;
       if (nearestDist <= 56 && u.attackCooldown <= 0) {
         u.attackCooldown = 0.85;
@@ -855,9 +898,11 @@ export class TacticalBattleEngine {
         const enForm = FORMATIONS[nearest.formation] || FORMATIONS.close;
         const staminaMult = 0.65 + 0.35 * (u.stamina / 100);
         const antiCavBonus = (nearest.type === 'cavalry' && myForm.antiCav) ? myForm.antiCav : 1.0;
+        const cavChargeBonus = (u.type === 'cavalry' && dist > 10 && nearest.formation !== 'square' && !(nearest.bracedSec > 0)) ? 1.25 : 1.0;
         const wedgeAtk = u.wedgeSec > 0 ? 1.35 : 1.0;
         const bracedDef = nearest.bracedSec > 0 ? (1.45 * (u.type === 'cavalry' ? 1.35 : 1.0)) : 1.0;
-        const targetMud = this.getTileAt(nearest.x, nearest.y) === 1 ? 0.82 : 1.0;
+        const targetTile = this.getTileAt(nearest.x, nearest.y);
+        const targetTerrainDef = targetTile === 1 ? 0.82 : (targetTile === 3 && nearest.formation === 'shieldwall' ? 1.15 : 1.0);
 
         // Flanking check: compare attacker position angle against defender's facing vector
         const angToAtk = Math.atan2(u.y - nearest.y, u.x - nearest.x);
@@ -874,8 +919,8 @@ export class TacticalBattleEngine {
           this.spawnParticle(nearest.x, nearest.y - 34, 0, -22, '#f1dfb2', 0.75, 'callout', { text: 'FLANKED!' });
         }
 
-        const effectiveAtk = u.attack * myForm.chargeMult * staminaMult * antiCavBonus * wedgeAtk * flankMult;
-        const effectiveDef = Math.max(8, nearest.defense * enForm.defenseMult * bracedDef * targetMud);
+        const effectiveAtk = u.attack * myForm.chargeMult * staminaMult * antiCavBonus * cavChargeBonus * wedgeAtk * flankMult;
+        const effectiveDef = Math.max(8, nearest.defense * enForm.defenseMult * bracedDef * targetTerrainDef);
         const kills = Math.max(1, Math.round((u.men * 0.048) * (effectiveAtk / effectiveDef)));
         this.applyCasualties(nearest, kills, u.side === 'player', extraMoraleShock);
         this.hitstop = 0.032;

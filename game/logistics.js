@@ -340,9 +340,10 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
 
   const partyNodeId = pp.locationId || pp.currentNodeId;
   const depotUnderSiege = Boolean(
-    partyNodeId
-    && logistics.activeSieges?.[partyNodeId]
-    && logistics.activeSieges[partyNodeId].active !== false
+    partyNodeId && (
+      (logistics.activeSieges?.[partyNodeId] && logistics.activeSieges[partyNodeId].active !== false)
+      || (logistics.activeSiege && logistics.activeSiege.active !== false && logistics.activeSiege.settlementId === partyNodeId)
+    )
   );
   const atFriendlyDepot = Boolean(
     partyNodeId
@@ -370,6 +371,9 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
     pp.daysWithoutSupply = 0;
     pp.fieldAttritionWarning = null;
   } else {
+    if (depotUnderSiege && FRIENDLY_DEPOTS.has(partyNodeId)) {
+      events.push(`Depot resupply blocked: ${partyNodeId} is under active siege.`);
+    }
     pp.continuousFieldDays = Math.max(pp.continuousFieldDays || 0, pp.daysWithoutSupply || 0) + 1;
     pp.daysWithoutSupply = pp.continuousFieldDays;
   }
@@ -415,12 +419,25 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
   }
 
   // Infirmary wounded recovery under Mistress Elowen, Field Medicine Mastery & Blackthorn Infirmary Expansion
-  if (bb.wounded > 0 && pp.continuousFieldDays <= maxSafeFieldDays) {
-    const inKeep = partyNodeId === 'blackthorne_keep';
+  // Requires intact supply and medicine chests for full triage; depleted medicine limits recovery to minimal depot rest.
+  if (bb.wounded > 0 && pp.inSupply && pp.continuousFieldDays <= maxSafeFieldDays) {
+    const inKeep = partyNodeId === 'blackthorne_keep' && !depotUnderSiege;
+    const medicineAvailable = Math.max(0, Number(bb.medicineChests || 0));
     const infirmaryBonusPct = Number(economy?.infirmaryBonusPct || bb.infirmaryRecoveryBonusPct || 0);
     const totalRecoveryPct = (skillMods?.woundedRecoveryPct || 0) + infirmaryBonusPct;
     const triageBonus = Math.floor(totalRecoveryPct / 10);
-    const dailyHeal = Math.min(bb.wounded, 2 + (inKeep ? 2 : 0) + triageBonus);
+    let dailyHeal = 0;
+    if (medicineAvailable > 0) {
+      dailyHeal = Math.min(bb.wounded, 2 + (inKeep ? 2 : 0) + triageBonus);
+      bb.medicineUseAccumulator = (bb.medicineUseAccumulator || 0) + dailyHeal;
+      while (bb.medicineUseAccumulator >= 8 && bb.medicineChests > 0) {
+        bb.medicineUseAccumulator -= 8;
+        bb.medicineChests = Math.max(0, bb.medicineChests - 1);
+      }
+    } else if (atFriendlyDepot) {
+      dailyHeal = Math.min(bb.wounded, 1);
+      events.push('Blackthorne Infirmary reports medicine chests exhausted — wounded recovery slowed to basic rest.');
+    }
     if (dailyHeal > 0) {
       bb.wounded = Math.max(0, bb.wounded - dailyHeal);
       bb.mobilizedStrength = Math.min(bb.totalSworn, bb.mobilizedStrength + dailyHeal);

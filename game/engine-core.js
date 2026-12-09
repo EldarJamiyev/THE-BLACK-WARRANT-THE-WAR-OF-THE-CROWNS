@@ -9,7 +9,7 @@
  *   - Monthly & Yearly Pulses
  */
 
-import { CANON_ANCHORS, CANON_SETTLEMENTS, SEVEN_ELECTORS, POLITIES, CANON_CHARACTERS } from './canon-data.js';
+import { CANON_ANCHORS, CANON_SETTLEMENTS, SEVEN_ELECTORS, POLITIES, CANON_CHARACTERS, resolveLocationId } from './canon-data.js';
 import { CHRONICLE_BOOK_META, CHRONICLE_SURVEY_SECTORS, HISTORICAL_MILESTONES_CODEX } from './chronicle-book.js';
 import { createSeededRng } from './world-scale-manifest.js';
 import { ProvinceGraph } from './province-graph.js';
@@ -32,7 +32,8 @@ import {
   queueBuilding,
   orderGrainImport,
   tickEconomyDaily,
-  tickEconomyMonthly
+  tickEconomyMonthly,
+  reconcileTreasuryAndDebt
 } from './economy.js';
 import {
   createInitialAutonomousParties,
@@ -619,6 +620,62 @@ export class GameSimulation {
           feedback = `Issued signed Entry Warrant for ${pol.name} at Frostgate Pass.`;
         }
         recordPermitChangeCausalImpact(s, this.graph, cmd.polityId, granted);
+        this.logChronicle('Compact Law', feedback);
+        this.awardSkillXp('compact_law', 10);
+        break;
+      }
+
+      case 'STAMP_FRONTIER_WRIT': {
+        const cleanCrossing = resolveLocationId(cmd.crossingId || cmd.crossing || 'frostgate');
+        if (cleanCrossing === 'widows_notch' || String(cmd.crossingId || cmd.crossing || '').toLowerCase() === 'widows_notch') {
+          commandApplied = false;
+          feedback = "Canon violation: Widow's Notch is permanently condemned and cannot be opened by writ.";
+          break;
+        }
+        const pol = POLITIES.find(p => p.id === cmd.polityId);
+        if (!cmd.polityId || !pol || cmd.polityId === 'garamov_domain') {
+          commandApplied = false;
+          feedback = `Invalid polity for frontier writ: ${cmd.polityId || 'none'}.`;
+          break;
+        }
+        const grantAccess = Boolean(cmd.grantAccess);
+        const durationDays = Math.max(1, Math.min(90, Math.round(Number(cmd.durationDays) || 14)));
+        const tariffPct = Math.max(0, Math.min(25, Math.round(Number(cmd.tariffPct) || 0)));
+        const recipientName = String(cmd.recipientName || `${pol.name} Envoy`).trim().slice(0, 80);
+
+        if (!Array.isArray(s.politics.writs)) s.politics.writs = [];
+        const day = (s.meta.totalDaysElapsed || 0) + 1;
+        const writSeq = (s.politics._writSeq || s.politics.writs.length) + 1;
+        s.politics._writSeq = writSeq;
+        const writ = {
+          id: `writ_d${day}_${writSeq}`,
+          recipientName,
+          polityId: cmd.polityId,
+          crossingId: cleanCrossing,
+          durationDays,
+          tariffPct,
+          granted: grantAccess,
+          issuedDay: day
+        };
+        s.politics.writs.unshift(writ);
+        if (s.politics.writs.length > 60) s.politics.writs.length = 60;
+
+        // Synchronize domainPermits & matching polity party transit permits atomically
+        const idx = s.politics.domainPermits.indexOf(cmd.polityId);
+        if (grantAccess && idx < 0) {
+          s.politics.domainPermits.push(cmd.polityId);
+        } else if (!grantAccess && idx >= 0) {
+          s.politics.domainPermits.splice(idx, 1);
+        }
+        for (const party of s.parties || []) {
+          if (party.polityId === cmd.polityId) {
+            party.hasDomainPermit = grantAccess;
+          }
+        }
+        recordPermitChangeCausalImpact(s, this.graph, cmd.polityId, grantAccess);
+        feedback = grantAccess
+          ? `Stamped Black Seal Entry Writ for ${recipientName} via ${cleanCrossing} (${durationDays}d, ${tariffPct}% toll).`
+          : `Sealed Closed-Frontier Denial against ${recipientName} at ${cleanCrossing} under the Garamov Compact.`;
         this.logChronicle('Compact Law', feedback);
         this.awardSkillXp('compact_law', 10);
         break;
@@ -1916,6 +1973,10 @@ export class GameSimulation {
     this.state.economy = {
       ...baseEco,
       ...parsed.economy,
+      revenueBreakdown: {
+        ...baseEco.revenueBreakdown,
+        ...(parsed.economy.revenueBreakdown || {})
+      },
       spendingBreakdown: {
         ...baseEco.spendingBreakdown,
         ...(parsed.economy.spendingBreakdown || {})
@@ -2067,8 +2128,9 @@ export class GameSimulation {
     // Restore deterministic RNG stream position
     this._initSeededRng(this.state.meta.seed, this.state.meta.rngCalls || 0);
 
-    // Reconcile Black Banner company rosters and recompute budget & reservist labor penalty
+    // Reconcile Black Banner company rosters, fiscal treasury/debt invariant, and budget projection
     reconcileBlackBannerCompanies(this.state.logistics.blackBanner);
+    reconcileTreasuryAndDebt(this.state.economy);
     recalculateBudgetProjection(this.state.economy, this.state.logistics);
 
     this.emit('stateChanged', this.state);

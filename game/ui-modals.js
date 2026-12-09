@@ -197,6 +197,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
   const lastError = bridgeState.lastError || null;
   const topicsExpanded = Boolean(bridgeState.topicsExpanded);
   const lastDelta = bridgeState.lastDelta || null;
+  const evaluatedProposals = Array.isArray(bridgeState.evaluatedProposals) ? bridgeState.evaluatedProposals : [];
   const isSpeakingNow = Boolean(voiceNarrator.getPlaybackState().isSpeaking);
   const locArt = CANON_SETTLEMENTS.find(s => s.id === character.locationId)?.art || ART_ASSETS.locations.blackthorneKeep;
   const userCfg = getAIEngineSettings();
@@ -380,6 +381,51 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
                 <button type="button" class="cmd-btn" data-action="offline-turn-fallback" data-char="${character.id}">Offline Turn</button>
                 <button type="button" class="cmd-btn" data-action="open-ai-settings">AI Settings</button>
               </div>
+            </div>
+          ` : ''}
+          ${evaluatedProposals.length ? `
+            <div class="parley-proposals-box" data-testid="parley-proposals" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;padding:10px;background:#101520;border:1px solid rgba(212,179,110,0.32);border-radius:6px">
+              <div style="font-family:var(--font-display);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-bright)">
+                Proposed Sovereign Orders · Explicit Confirmation Required
+              </div>
+              ${evaluatedProposals.map((prop, pIdx) => {
+                const statusLabel = prop.status === 'executed'
+                  ? 'Executed'
+                  : prop.status === 'pending_confirmation'
+                    ? 'Pending Confirmation'
+                    : prop.status === 'recommendation'
+                      ? 'Recommendation'
+                      : 'Rejected';
+                const statusColor = prop.status === 'executed'
+                  ? '#57b278'
+                  : prop.status === 'pending_confirmation'
+                    ? '#e2c07a'
+                    : prop.status === 'recommendation'
+                      ? '#7cb5e8'
+                      : '#d6686c';
+                return `
+                  <div class="parley-proposal-card" data-proposal-status="${esc(prop.status)}" style="padding:8px 10px;background:#151b28;border:1px solid rgba(255,255,255,0.08);border-radius:5px;font-size:12px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                      <strong>${esc(prop.title || prop.command)}</strong>
+                      <span style="font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:${statusColor}">${esc(statusLabel)}</span>
+                    </div>
+                    ${prop.effectsSummary ? `<div style="margin-top:4px;color:var(--ink-muted)">${esc(prop.effectsSummary)}</div>` : ''}
+                    <div style="margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--ink-muted)">
+                      ${prop.targetLabel ? `<span>Target: <strong style="color:var(--ink)">${esc(prop.targetLabel)}</strong></span>` : ''}
+                      ${prop.costSM ? `<span>Cost: <strong style="color:var(--gold-bright)">${Number(prop.costSM).toLocaleString()} SM</strong></span>` : ''}
+                    </div>
+                    ${prop.restrictions ? `<div style="margin-top:3px;font-size:11px;color:var(--ink-muted)">Restrictions: ${esc(prop.restrictions)}</div>` : ''}
+                    ${prop.reason ? `<div style="margin-top:4px;font-size:11px;color:${prop.status === 'rejected' ? '#e27b7e' : '#8fbfe8'}">${esc(prop.reason)}</div>` : ''}
+                    ${prop.executionMessage ? `<div style="margin-top:4px;font-size:11px;color:#57b278">${esc(prop.executionMessage)}</div>` : ''}
+                    ${prop.canPlayerConfirm && (prop.status === 'pending_confirmation' || prop.status === 'recommendation') ? `
+                      <div style="display:flex;gap:6px;margin-top:6px">
+                        <button type="button" class="cmd-btn gold" style="font-size:11px;padding:3px 9px" data-action="confirm-ai-proposal" data-proposal-idx="${pIdx}">Confirm &amp; Seal Order</button>
+                        <button type="button" class="cmd-btn" style="font-size:11px;padding:3px 9px" data-action="dismiss-ai-proposal" data-proposal-idx="${pIdx}">Decline</button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
             </div>
           ` : ''}
           ${interjection ? `

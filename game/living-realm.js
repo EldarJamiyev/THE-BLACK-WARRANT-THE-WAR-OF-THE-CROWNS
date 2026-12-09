@@ -1251,9 +1251,127 @@ function classifyMemoryTopicCategory(kind = '', summary = '', tags = []) {
   return 'general_campaign';
 }
 
+const COMMITMENT_STOP_WORDS = new Set([
+  'the', 'and', 'for', 'with', 'that', 'this', 'from', 'into', 'onto', 'over', 'under', 'about', 'after', 'before',
+  'eldar', 'garamov', 'house', 'grand', 'duke', 'lord', 'lady', 'king', 'queen', 'prince', 'count', 'countess',
+  'promise', 'promised', 'pledge', 'pledged', 'vow', 'vowed', 'oath', 'swear', 'swore', 'sworn', 'keep', 'kept',
+  'open', 'close', 'broke', 'broken', 'breach', 'breached', 'violate', 'violated', 'fulfill', 'fulfilled',
+  'honor', 'honored', 'honour', 'honoured', 'delivered', 'failed', 'will', 'would', 'shall', 'should', 'their',
+  'they', 'them', 'your', 'ours', 'have', 'been', 'were', 'being', 'there', 'here', 'against', 'toward', 'towards'
+]);
+
+function normalizePropToken(tok) {
+  let t = String(tok || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (t.length >= 6 && t.endsWith('ies')) t = `${t.slice(0, -3)}y`;
+  else if (t.length >= 6 && t.endsWith('ing')) t = t.slice(0, -3);
+  else if (t.length >= 5 && t.endsWith('ed')) t = t.slice(0, -2);
+  else if (t.length >= 5 && t.endsWith('es')) t = t.slice(0, -2);
+  else if (t.length >= 4 && t.endsWith('s') && !t.endsWith('ss')) t = t.slice(0, -1);
+  return t;
+}
+
+function extractCommitmentSubjectTokens(summary = '', subject = '', tags = [], locationId = '') {
+  const raw = `${subject || ''} ${summary || ''} ${locationId || ''}`;
+  const rawTokens = raw.toLowerCase().split(/[^a-z0-9_]+/).filter(w => w.length >= 3);
+  const out = new Set();
+  for (const w of rawTokens) {
+    const clean = w.replace(/_/g, '');
+    if (COMMITMENT_STOP_WORDS.has(clean)) continue;
+    const norm = normalizePropToken(clean);
+    if (norm.length >= 3 && !COMMITMENT_STOP_WORDS.has(norm)) {
+      out.add(norm);
+    }
+  }
+  for (const tg of (Array.isArray(tags) ? tags : [])) {
+    const norm = normalizePropToken(String(tg).replace(/_/g, ''));
+    if (norm.length >= 3 && !COMMITMENT_STOP_WORDS.has(norm) && !['promise', 'oath', 'campaign', 'parley', 'trade', 'world'].includes(norm)) {
+      out.add(norm);
+    }
+  }
+  return [...out].sort();
+}
+
+function buildCommitmentId(promisorId, promiseeId, subjectTokens = [], locationId = '') {
+  const sig = [...subjectTokens.slice(0, 4), locationId || ''].filter(Boolean).join('_') || 'general';
+  return `cmt_${promisorId}_${promiseeId}_${sig}`.slice(0, 96);
+}
+
+function classifyEpistemicStatus(kind = '', summary = '', tags = [], explicitStatus = null) {
+  if (explicitStatus) return String(explicitStatus);
+  const k = String(kind || '').toUpperCase();
+  const tagSet = new Set((tags || []).map(t => String(t).toLowerCase()));
+  const low = `${k} ${summary}`.toLowerCase();
+  if (k === 'SECRET' || tagSet.has('secret')) return 'secret';
+  if (k === 'RUMOR' || k === 'RUMOUR' || tagSet.has('rumor') || tagSet.has('rumour') || /\b(rumour|rumor|whispered|gossip|unverified)\b/.test(low)) {
+    return 'rumor';
+  }
+  if (k === 'CLAIM' || k === 'ACCUSATION' || k === 'ALLEGATION' || tagSet.has('claim')
+    || /\b(accused|claimed|alleged|asserted|insisted|charged that)\b/.test(low)) {
+    return 'claim';
+  }
+  if (k === 'SUSPICION' || tagSet.has('suspicion') || /\b(suspects?|suspicion|doubts? whether)\b/.test(low)) {
+    return 'suspicion';
+  }
+  if (k === 'INTERPRETATION' || tagSet.has('interpretation')) return 'interpretation';
+  if (k === 'PROMISE' || k === 'BROKEN_PROMISE' || k === 'PROMISE_FULFILLED' || k === 'EXCHANGE' || k === 'PARLEY') {
+    return 'direct_experience';
+  }
+  return 'confirmed_fact';
+}
+
+function findMatchingUnresolvedPromise(unresolvedPromises, candidate) {
+  if (!Array.isArray(unresolvedPromises) || unresolvedPromises.length === 0) return null;
+
+  // 1. Exact commitmentId / targetCommitmentId match
+  const explicitTargetId = candidate.targetCommitmentId || candidate.explicitCommitmentId || null;
+  if (explicitTargetId) {
+    return unresolvedPromises.find(p => p.commitmentId === explicitTargetId || p.id === explicitTargetId) || null;
+  }
+
+  // 2. Proposition-level matching: require same promisor, non-conflicting location, and real subject token overlap.
+  // NEVER fall back blindly to unresolvedPromises[0] or broad topicCategory alone.
+  const candTokens = new Set(candidate.subjectTokens || []);
+  let best = null;
+  let bestScore = 0;
+
+  for (const p of unresolvedPromises) {
+    const pPromisor = p.promisorId || (Array.isArray(p.actorIds) ? p.actorIds[0] : 'eldar_garamov');
+    if (candidate.promisorId && pPromisor && candidate.promisorId !== pPromisor) continue;
+    if (candidate.locationId && p.locationId && candidate.locationId !== p.locationId) continue;
+
+    const pTokens = Array.isArray(p.subjectTokens) && p.subjectTokens.length
+      ? p.subjectTokens
+      : extractCommitmentSubjectTokens(p.summary, p.subject, p.tags, p.locationId);
+    if (pTokens.length === 0 || candTokens.size === 0) continue;
+
+    let shared = 0;
+    for (const tok of pTokens) {
+      if (candTokens.has(tok)) shared++;
+    }
+    if (shared === 0) continue;
+
+    const unionSize = new Set([...pTokens, ...candTokens]).size;
+    const jaccard = shared / Math.max(1, unionSize);
+    const sameCategory = p.topicCategory === candidate.topicCategory;
+    const isShortCoreMatch = shared >= 1 && Math.min(pTokens.length, candTokens.size) <= 2 && jaccard >= 0.45 && sameCategory;
+    const isStrongMatch = shared >= 2 && jaccard >= 0.25;
+
+    if (isStrongMatch || isShortCoreMatch) {
+      const score = shared * 2 + jaccard + (sameCategory ? 0.5 : 0);
+      if (score > bestScore) {
+        bestScore = score;
+        best = p;
+      }
+    }
+  }
+
+  return best;
+}
+
 /**
  * Write a structured, bounded two-tier episodic memory directly into an NPC's record
- * and consolidate related experiences, promise resolutions, and contradictions into semanticMemories[].
+ * and consolidate related experiences, proposition-matched promise resolutions, claims,
+ * and contradictions into semanticMemories[].
  */
 export function writeNpcEpisodicMemory(state, npcId, entry) {
   if (!state || !npcId || !entry?.summary) return null;
@@ -1280,6 +1398,7 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
       semanticMemories: [],
       archiveLog: [],
       archiveIndex: {},
+      archiveStemIndex: {},
       longTermSummary: '',
       turnCount: 0,
       opinionModifiers: []
@@ -1298,13 +1417,49 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
   const tags = Array.isArray(entry.tags) ? [...entry.tags] : ['campaign'];
   const summary = String(entry.summary).slice(0, 220);
   const topicCategory = entry.topicCategory || classifyMemoryTopicCategory(kind, summary, tags);
-  const beliefKey = entry.beliefKey || `${npcId}_${topicCategory}`;
+  const epistemicStatus = classifyEpistemicStatus(kind, summary, tags, entry.epistemicStatus);
+
+  const promisorId = String(entry.promisorId || (Array.isArray(entry.actorIds) && entry.actorIds[0]) || 'eldar_garamov');
+  const promiseeId = String(entry.promiseeId || npcId);
+  const locationId = entry.locationId ? String(entry.locationId) : null;
+  const subject = entry.subject ? String(entry.subject).slice(0, 100) : null;
+  const subjectTokens = extractCommitmentSubjectTokens(summary, subject, tags, locationId || '');
 
   const lowSum = `${kind} ${summary}`.toLowerCase();
-  const isBreachEvent = ['BROKEN_PROMISE', 'BETRAYAL', 'DIPLOMATIC_PACT_BREACHED', 'FRONTIER_PERMIT_REVOKED', 'AUTONOMOUS_EMBARGO'].includes(kind)
-    || (emotionalImpact <= -0.25 && /\b(broke|broken|breach|betray|renege|violat|revok|embargo|failed to keep|abandoned)\b/.test(lowSum));
-  const isFulfilledEvent = ['PROMISE_FULFILLED', 'TREATY_HONORED', 'OATH_KEPT'].includes(kind)
-    || (emotionalImpact >= 0.2 && /\b(fulfilled|kept oath|honored promise|honoured promise|delivered as promised|kept promise)\b/.test(lowSum));
+  const isClaimOrRumor = ['claim', 'rumor', 'suspicion', 'interpretation'].includes(epistemicStatus);
+  const isBreachEvent = !isClaimOrRumor && (
+    ['BROKEN_PROMISE', 'BETRAYAL', 'DIPLOMATIC_PACT_BREACHED', 'FRONTIER_PERMIT_REVOKED', 'AUTONOMOUS_EMBARGO'].includes(kind)
+    || (emotionalImpact <= -0.25 && /\b(broke|broken|breach|betray|renege|violat|revok|embargo|failed to keep|abandoned)\b/.test(lowSum))
+  );
+  const isFulfilledEvent = !isClaimOrRumor && (
+    ['PROMISE_FULFILLED', 'PROMISE_KEPT', 'TREATY_HONORED', 'OATH_KEPT'].includes(kind)
+    || (emotionalImpact >= 0.2 && /\b(fulfilled|kept oath|honored promise|honoured promise|delivered as promised|kept promise)\b/.test(lowSum))
+  );
+
+  // Resolve matching prior unresolved PROMISE ONLY via explicit commitmentId or strong proposition overlap
+  let resolvedPriorPromise = null;
+  if (isBreachEvent || isFulfilledEvent) {
+    const unresolvedPromises = rec.episodic.filter(e => String(e.kind || '').toUpperCase() === 'PROMISE' && !e.resolved);
+    resolvedPriorPromise = findMatchingUnresolvedPromise(unresolvedPromises, {
+      explicitCommitmentId: entry.commitmentId || null,
+      targetCommitmentId: entry.targetCommitmentId || null,
+      promisorId,
+      promiseeId,
+      locationId,
+      topicCategory,
+      subjectTokens
+    });
+  }
+
+  const commitmentId = resolvedPriorPromise?.commitmentId
+    || entry.commitmentId
+    || entry.targetCommitmentId
+    || ((kind === 'PROMISE' || isBreachEvent || isFulfilledEvent)
+      ? buildCommitmentId(promisorId, promiseeId, subjectTokens, locationId || '')
+      : null);
+
+  const beliefKey = entry.beliefKey
+    || (commitmentId ? `${npcId}_commit_${commitmentId}` : `${npcId}_${topicCategory}_${epistemicStatus === 'claim' ? 'claim' : 'core'}`);
 
   const memObj = {
     id: entry.id || `ep_${npcId}_d${day}_${rec.episodic.length + 1}`,
@@ -1314,6 +1469,18 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
     kind,
     topicCategory,
     beliefKey,
+    epistemicStatus,
+    provenance: entry.provenance || (entry.sourceEventId ? `event:${entry.sourceEventId}` : (entry.sourceActorId ? `claim_by:${entry.sourceActorId}` : 'direct')),
+    sourceActorId: entry.sourceActorId || (epistemicStatus === 'claim' ? promisorId : null),
+    confidence: clamp(Number(entry.confidence ?? (epistemicStatus === 'confirmed_fact' ? 0.92 : epistemicStatus === 'direct_experience' ? 0.88 : epistemicStatus === 'claim' ? 0.45 : epistemicStatus === 'rumor' ? 0.35 : 0.65)), 0.1, 1.0),
+    commitmentId,
+    promisorId: (kind === 'PROMISE' || isBreachEvent || isFulfilledEvent) ? promisorId : null,
+    promiseeId: (kind === 'PROMISE' || isBreachEvent || isFulfilledEvent) ? promiseeId : null,
+    subject,
+    subjectTokens,
+    locationId,
+    deadlineDay: Number.isFinite(Number(entry.deadlineDay)) ? Number(entry.deadlineDay) : null,
+    conditions: entry.conditions ? String(entry.conditions).slice(0, 140) : null,
     actorIds: Array.isArray(entry.actorIds) ? [...entry.actorIds] : ['eldar_garamov'],
     summary,
     emotionalImpact,
@@ -1322,38 +1489,43 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
     decayRate: clamp(Number(entry.decayRate ?? 0.04), 0.0, 0.25),
     tags,
     sourceEventId: entry.sourceEventId || null,
+    secretAccessVerified: Boolean(entry.secretAccessVerified),
+    disclosedTo: entry.disclosedTo || null,
     resolved: Boolean(entry.resolved),
     resolutionStatus: entry.resolutionStatus || (kind === 'PROMISE' ? 'pending' : null)
   };
 
-  // Resolve matching prior unresolved PROMISE entries when a fulfillment or breach event arrives
-  let resolvedPriorPromise = null;
-  if (isBreachEvent || isFulfilledEvent) {
-    const unresolvedPromises = rec.episodic.filter(e => String(e.kind || '').toUpperCase() === 'PROMISE' && !e.resolved);
-    resolvedPriorPromise = unresolvedPromises.find(e => e.topicCategory === topicCategory) || unresolvedPromises[0] || null;
-    if (resolvedPriorPromise) {
-      resolvedPriorPromise.resolved = true;
-      resolvedPriorPromise.resolutionStatus = isBreachEvent ? 'broken' : 'fulfilled';
-      resolvedPriorPromise.resolvedDay = day;
-      resolvedPriorPromise.resolutionEventId = memObj.id;
-    }
+  if (resolvedPriorPromise) {
+    resolvedPriorPromise.resolved = true;
+    resolvedPriorPromise.resolutionStatus = isBreachEvent ? 'broken' : 'fulfilled';
+    resolvedPriorPromise.resolvedDay = day;
+    resolvedPriorPromise.resolutionEventId = memObj.id;
+    resolvedPriorPromise.resolutionEvidence = memObj.sourceEventId || memObj.summary.slice(0, 120);
   }
 
   // Deduplicate by sourceEventId or identical summary
   if (!rec.episodic.some(e => (memObj.sourceEventId && e.sourceEventId === memObj.sourceEventId) || e.summary === memObj.summary)) {
     rec.episodic.unshift(memObj);
-    rec.memories.unshift(`[Day ${day}] ${memObj.summary.slice(0, 150)}`);
+    if (epistemicStatus !== 'secret') {
+      rec.memories.unshift(`[Day ${day}] ${memObj.summary.slice(0, 150)}`);
+    }
   }
 
-  // True semantic consolidation: combine related experiences in the same topicCategory,
-  // elevate high-salience turning points, and track promise contradictions / reversals.
-  const relatedEpisodic = rec.episodic.filter(e => (e.topicCategory || classifyMemoryTopicCategory(e.kind, e.summary, e.tags)) === topicCategory);
+  // True semantic consolidation: combine related experiences by exact beliefKey / commitmentId
+  // so distinct commitments in the same category never collide, and unverified claims stay claims.
+  const relatedEpisodic = rec.episodic.filter(e =>
+    (commitmentId && e.commitmentId === commitmentId)
+    || (!commitmentId && (e.beliefKey === beliefKey || (e.topicCategory === topicCategory && e.epistemicStatus === epistemicStatus)))
+  );
   const sameTopicCount = relatedEpisodic.length;
-  const shouldConsolidate = salience >= 0.72 || kind === 'PROMISE' || isBreachEvent || isFulfilledEvent || sameTopicCount >= 2;
+  const shouldConsolidate = salience >= 0.72 || kind === 'PROMISE' || isBreachEvent || isFulfilledEvent || epistemicStatus === 'claim' || sameTopicCount >= 2;
 
-  if (shouldConsolidate) {
+  if (shouldConsolidate && epistemicStatus !== 'secret') {
     const polarity = emotionalImpact < -0.15 || isBreachEvent ? -1 : emotionalImpact > 0.15 || isFulfilledEvent || kind === 'PROMISE' ? 1 : 0;
-    const existingBelief = rec.semanticMemories.find(sm => sm.beliefKey === beliefKey || (sm.category && sm.category === topicCategory));
+    const existingBelief = rec.semanticMemories.find(sm =>
+      (commitmentId && sm.commitmentId === commitmentId)
+      || sm.beliefKey === beliefKey
+    );
     const semSummary = `[${memObj.kind}] ${memObj.summary}`;
 
     if (existingBelief) {
@@ -1364,11 +1536,25 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
       existingBelief.day = day;
       existingBelief.sourceEventId = memObj.sourceEventId || existingBelief.sourceEventId;
 
-      if ((priorPositive && (isBreachEvent || emotionalImpact <= -0.3)) || (resolvedPriorPromise && isBreachEvent)) {
+      if (isClaimOrRumor) {
+        // Claims & rumors never overwrite confirmed facts as truth; record as conflicting report if opposing polarity
+        if (!Array.isArray(existingBelief.conflictingReports)) existingBelief.conflictingReports = [];
+        if ((priorPositive && polarity < 0) || (priorNegative && polarity > 0) || existingBelief.epistemicStatus === 'confirmed_fact') {
+          existingBelief.conflictingReports.unshift({
+            day,
+            epistemicStatus,
+            sourceActorId: memObj.sourceActorId,
+            summary: memObj.summary
+          });
+          if (existingBelief.conflictingReports.length > 5) existingBelief.conflictingReports.length = 5;
+          existingBelief.hasConflictingReports = true;
+        }
+      } else if ((priorPositive && (isBreachEvent || emotionalImpact <= -0.3)) || (resolvedPriorPromise && isBreachEvent)) {
         existingBelief.contradicted = true;
         existingBelief.contradictedOnDay = day;
         existingBelief.resolutionStatus = 'broken';
         existingBelief.beliefType = 'broken_oath';
+        existingBelief.epistemicStatus = 'contradicted';
         existingBelief.polarity = -1;
         existingBelief.confidence = clamp((existingBelief.confidence || 0.75) + 0.12, 0.2, 0.99);
         existingBelief.salience = clamp(Math.max(existingBelief.salience || 0.78, salience, 0.86), 0.1, 1.0);
@@ -1377,6 +1563,7 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
         existingBelief.contradicted = false;
         existingBelief.resolutionStatus = 'fulfilled';
         existingBelief.beliefType = 'fulfilled_oath';
+        existingBelief.epistemicStatus = 'direct_experience';
         existingBelief.polarity = 1;
         existingBelief.confidence = clamp((existingBelief.confidence || 0.78) + 0.1, 0.2, 0.99);
         existingBelief.salience = clamp(Math.max(existingBelief.salience || 0.76, salience, 0.82), 0.1, 1.0);
@@ -1397,31 +1584,38 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
         }
       }
     } else if (!rec.semanticMemories.some(sm => sm.summary === semSummary)) {
-      const beliefType = isBreachEvent
-        ? 'broken_oath'
-        : isFulfilledEvent
-          ? 'fulfilled_oath'
-          : kind === 'PROMISE'
-            ? 'vow'
-            : emotionalImpact < -0.35
-              ? 'grudge'
-              : emotionalImpact > 0.35
-                ? 'vow'
-                : sameTopicCount >= 2
-                  ? 'consolidated_pattern'
-                  : 'turning_point';
+      const beliefType = isClaimOrRumor
+        ? (epistemicStatus === 'claim' ? 'unverified_claim' : epistemicStatus === 'rumor' ? 'unverified_rumor' : 'suspicion')
+        : isBreachEvent
+          ? 'broken_oath'
+          : isFulfilledEvent
+            ? 'fulfilled_oath'
+            : kind === 'PROMISE'
+              ? 'vow'
+              : emotionalImpact < -0.35
+                ? 'grudge'
+                : emotionalImpact > 0.35
+                  ? 'vow'
+                  : sameTopicCount >= 2
+                    ? 'consolidated_pattern'
+                    : 'turning_point';
       rec.semanticMemories.unshift({
         id: `sem_${memObj.id}`,
         beliefKey,
+        commitmentId,
         category: topicCategory,
+        epistemicStatus,
+        sourceActorId: memObj.sourceActorId,
         originDay: day,
         day,
         lastUpdatedDay: day,
         beliefType,
         polarity,
-        confidence: clamp(0.68 + salience * 0.22 + (sameTopicCount >= 2 ? 0.06 : 0), 0.2, 0.99),
+        confidence: isClaimOrRumor ? clamp(memObj.confidence, 0.2, 0.65) : clamp(0.68 + salience * 0.22 + (sameTopicCount >= 2 ? 0.06 : 0), 0.2, 0.99),
         evidenceCount: Math.max(1, sameTopicCount),
         contradicted: Boolean(isBreachEvent && resolvedPriorPromise),
+        hasConflictingReports: false,
+        conflictingReports: [],
         resolutionStatus: isBreachEvent ? 'broken' : isFulfilledEvent ? 'fulfilled' : (kind === 'PROMISE' ? 'pending' : null),
         summary: sameTopicCount >= 2 ? `[${memObj.kind} · ${sameTopicCount}x] ${memObj.summary}` : semSummary,
         salience: clamp(Math.max(salience, sameTopicCount >= 2 ? 0.76 : salience), 0.1, 1.0),
@@ -1609,6 +1803,9 @@ export function findEligibleCausalParent(state, criteria = {}) {
     if (matchesCriteria(candidate)) return candidate;
   }
 
+  // Non-omniscient callers (e.g., distant autonomous NPCs) must never fall back to global unreceived events
+  if (criteria.strictCandidateIdsOnly) return null;
+
   // Otherwise search recent active causal events in reverse-chronological order
   for (const ev of (lr.causalEvents || [])) {
     if (matchesCriteria(ev)) return ev;
@@ -1624,9 +1821,40 @@ function resolveCauseEventId(state, candidateEventIds = [], criteria = {}) {
   return match ? match.id : null;
 }
 
+function hasCausalAncestorCycle(state, startParentId, newEventId) {
+  if (!startParentId) return false;
+  const visited = new Set([newEventId]);
+  let cursor = startParentId;
+  let depth = 0;
+  while (cursor && depth++ < 256) {
+    if (visited.has(cursor)) return true;
+    visited.add(cursor);
+    const ev = lookupCausalEventById(state, cursor);
+    cursor = ev?.causeEventId || null;
+  }
+  return depth >= 256;
+}
+
+function collectCausalAncestors(state, startParentId, maxDepth = 32) {
+  const ancestors = [];
+  const visited = new Set();
+  let cursor = startParentId;
+  let depth = 0;
+  while (cursor && depth++ < maxDepth) {
+    if (visited.has(cursor)) break;
+    visited.add(cursor);
+    const ev = lookupCausalEventById(state, cursor);
+    if (!ev) break;
+    ancestors.push(ev.id);
+    cursor = ev.causeEventId || null;
+  }
+  return ancestors;
+}
+
 export function appendCausalEvent(state, graph, ev) {
   const lr = state.livingRealm;
   const day = (state.meta?.totalDaysElapsed || 0) + 1;
+  const currentTick = lr.tickCounter || 0;
   const key = ev.cooldownKey || `${ev.type}_${ev.primaryEntityId || 'realm'}`;
   if (isEventOnCooldown(state, key)) return null;
 
@@ -1634,28 +1862,51 @@ export function appendCausalEvent(state, graph, ev) {
     lr.archivedCausalEventIndex = {};
   }
 
-  lr.eventSequence = (lr.eventSequence || 1) + 1;
-  const id = `ev_d${day}_${lr.eventSequence}_${ev.type.toLowerCase()}`;
+  const nextSeq = (lr.eventSequence || 1) + 1;
+  const id = `ev_d${day}_${nextSeq}_${ev.type.toLowerCase()}`;
   if (lr.causalEvents.some(existing => existing.id === id) || lr.archivedCausalEventIndex[id]) return null;
+  lr.eventSequence = nextSeq;
 
   const parentEv = ev.causeEventId ? lookupCausalEventById(state, ev.causeEventId) : null;
-  const resolvedCauseId = parentEv && parentEv.id !== id && (parentEv.day || 1) <= day
-    ? parentEv.id
-    : null;
+  const parentChronological = Boolean(
+    parentEv
+    && parentEv.id !== id
+    && (parentEv.day || 1) <= day
+    && ((parentEv.day || 1) < day || (parentEv.tick ?? 0) <= currentTick)
+    && !hasCausalAncestorCycle(state, parentEv.id, id)
+  );
+  const resolvedCauseId = parentChronological ? parentEv.id : null;
+  const ancestorChain = resolvedCauseId ? collectCausalAncestors(state, resolvedCauseId, 6) : [];
+  const ancestorSet = new Set(ancestorChain);
   const rawRoots = Array.isArray(ev.rootCauses) && ev.rootCauses.length
     ? ev.rootCauses.filter(cid => {
         if (!cid || cid === id) return false;
+        if (resolvedCauseId && ancestorSet.size > 0 && !ancestorSet.has(cid)) {
+          // Allow only verified existing chronological events when explicitly provided alongside no conflicting ancestor
+          const rootEv = lookupCausalEventById(state, cid);
+          return Boolean(
+            rootEv
+            && (rootEv.day || 1) <= day
+            && ((rootEv.day || 1) < day || (rootEv.tick ?? 0) <= currentTick)
+            && !hasCausalAncestorCycle(state, rootEv.id, id)
+          );
+        }
         const rootEv = lookupCausalEventById(state, cid);
-        return Boolean(rootEv && (rootEv.day || 1) <= day);
+        return Boolean(
+          rootEv
+          && (rootEv.day || 1) <= day
+          && ((rootEv.day || 1) < day || (rootEv.tick ?? 0) <= currentTick)
+          && !hasCausalAncestorCycle(state, rootEv.id, id)
+        );
       })
-    : (resolvedCauseId ? [resolvedCauseId, ...(parentEv?.rootCauses || []).slice(0, 2)] : []);
+    : ancestorChain.slice(0, 3);
   const dedupRoots = [...new Set(rawRoots)];
 
   const fullEvent = {
     id,
     type: ev.type,
     day,
-    tick: lr.tickCounter || 0,
+    tick: currentTick,
     title: ev.title,
     summary: ev.summary,
     originNodeId: ev.originNodeId || 'blackthorne_keep',
@@ -2210,7 +2461,7 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
     const goalWeight = (gid) => (agent.goalStack.find(g => g.id === gid)?.weight || 30);
     const repeatPenalty = (actionType) => (agent.lastActionType === actionType ? 12 : 0);
 
-    // Action 1: TRADE_EMBARGO (ambitious rival with known frontier tension or rivalry; blocked if on cooldown or embargo already active)
+    // Action 1: TRADE_EMBARGO (ambitious rival with known frontier tension or rivalry; blocked if insolvent, on cooldown, or embargo active)
     const embargoCooldownKey = `embargo_${agent.polityId}`;
     const hasExistingEmbargo = lr.diplomaticPacts.some(
       p => p.type === 'trade_embargo' && p.status === 'active' && p.parties.includes(agent.polityId)
@@ -2219,6 +2470,7 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
       agent.polityId !== 'garamov_domain' &&
       !hasExistingEmbargo &&
       !isEventOnCooldown(state, embargoCooldownKey) &&
+      (!pol || pol.treasurySolvency >= 28) &&
       relToEldar &&
       (relToEldar.rivalry >= 52 || relToEldar.trust <= 44)
     ) {
@@ -2304,12 +2556,18 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
 
     const ch = CANON_CHARACTERS.find(c => c.id === agent.id);
     const npcName = ch?.name || agent.id;
+    // Non-omniscient causal attribution: autonomous NPCs may ONLY link to events present in their own epistemic knowledge!
+    const knownCandidateIds = [
+      ...ep.knownFacts.map(f => f.eventId),
+      ...ep.knownRumors.map(r => r.eventId)
+    ].filter(Boolean);
     const realCauseId = resolveCauseEventId(
       state,
-      [ep.knownFacts[0]?.eventId, ep.knownRumors[0]?.eventId],
+      knownCandidateIds,
       {
         requiredEntities: [agent.id, agent.polityId, agent.locationId, 'garamov_domain'].filter(Boolean),
-        maxAgeDays: 45
+        maxAgeDays: 45,
+        strictCandidateIdsOnly: true
       }
     );
     let actionSummary = '';
@@ -3210,6 +3468,9 @@ export function validateSimulationInvariants(state, graph = null) {
   checkNum(state.meta?.totalHoursElapsed ?? 0, 'meta.totalHoursElapsed', 0);
   checkNum(state.economy?.treasurySM, 'economy.treasurySM');
   checkNum(state.economy?.debtSM ?? 0, 'economy.debtSM', 0);
+  if ((state.economy?.treasurySM ?? 0) < 0 && (state.economy?.debtSM ?? 0) < Math.abs(state.economy.treasurySM)) {
+    errors.push(`Fiscal invariant violated: treasurySM (${state.economy.treasurySM}) is negative but debtSM (${state.economy.debtSM}) is smaller than |treasurySM|.`);
+  }
   checkNum(state.economy?.grainStoresT, 'economy.grainStoresT', 0);
   checkNum(state.economy?.annualReceiptsSM, 'economy.annualReceiptsSM', 0);
   checkNum(state.economy?.annualSpendingSM, 'economy.annualSpendingSM', 0);
@@ -3398,6 +3659,19 @@ export function validateSimulationInvariants(state, graph = null) {
         const parentDay = getKnownEventDay(ev.causeEventId);
         if (parentDay !== null && parentDay > (ev.day ?? 1)) {
           errors.push(`Causal event "${ev.id}" (day ${ev.day}) references future causeEventId "${ev.causeEventId}" (day ${parentDay}).`);
+        }
+        // Full DAG cycle check across active + archived events
+        const visited = new Set([ev.id]);
+        let cursor = ev.causeEventId;
+        let depth = 0;
+        while (cursor && depth++ < 256) {
+          if (visited.has(cursor)) {
+            errors.push(`Causal cycle detected involving "${ev.id}" and "${cursor}".`);
+            break;
+          }
+          visited.add(cursor);
+          const node = seenEvents.get(cursor) || archivedIndex[cursor];
+          cursor = node?.causeEventId || null;
         }
       }
     }

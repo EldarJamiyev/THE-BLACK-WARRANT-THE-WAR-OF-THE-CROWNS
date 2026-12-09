@@ -11,6 +11,7 @@ import { STORY_CARDS, resolveLocationId } from './canon-data.js';
 import { CognitiveNPCBrain } from './npc-brain.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue, generateCognitiveResponse } from './gemini-bridge.js';
 import { storyCardBridge } from './story-card-bridge.js';
+import { evaluateProposedAIActions, confirmProposedAIAction } from './ai-action-validator.js';
 
 export const ROLEPLAY_STANCES = [
   { id: 'sovereign_law', label: 'Sovereign Law', desc: 'Cite the Garamov Compact, written charters, and formal jurisdiction.' },
@@ -270,36 +271,90 @@ export class RoleplayEngine {
 
     const deltas = aiOut.relationship_deltas || {};
     const clampDelta = (v) => Math.max(-12, Math.min(12, Math.round(Number(v) || 0)));
-    const dTrust = clampDelta(deltas.trust);
-    const dStanding = clampDelta(deltas.standing);
-    const dDeterrence = clampDelta(deltas.deterrence);
-    const dRespect = clampDelta(deltas.respect);
-    const dLoyalty = clampDelta(deltas.loyalty);
+
+    // Anti-farming & diminishing returns guard: empty continuations, trivial greetings,
+    // and recycled duplicate prompts do not farm unlimited diplomacy XP or trust.
+    const normalizedPromptKey = cleanText.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+    const isTrivialGreeting = Boolean(options.allowEmptyContinue)
+      || normalizedPromptKey.length < 4
+      || /^(hi|hey|hello|greetings|good day|good morning|good evening|well met|hail|yes|no|ok|okay|continue|wait|nods|silence|pauses for another angle)$/.test(normalizedPromptKey);
+
+    if (!Array.isArray(record.recentPromptKeys)) record.recentPromptKeys = [];
+    const isDuplicatePrompt = Boolean(normalizedPromptKey && record.recentPromptKeys.includes(normalizedPromptKey));
+    const currentDay = (this.sim.state.meta.totalDaysElapsed || 0) + 1;
+    if (record.lastParleyXpDay !== currentDay) {
+      record.lastParleyXpDay = currentDay;
+      record.meaningfulParleyCountToday = 0;
+    }
+
+    let deltaScale = 1.0;
+    let xpAward = 8;
+    if (isTrivialGreeting || isDuplicatePrompt) {
+      deltaScale = 0;
+      xpAward = 0;
+    } else {
+      record.recentPromptKeys.unshift(normalizedPromptKey);
+      if (record.recentPromptKeys.length > 10) record.recentPromptKeys.length = 10;
+      const turnsToday = record.meaningfulParleyCountToday || 0;
+      if (turnsToday >= 3) {
+        deltaScale = 0.25;
+        xpAward = 0;
+      } else if (turnsToday === 2) {
+        deltaScale = 0.5;
+        xpAward = 4;
+      }
+      record.meaningfulParleyCountToday = turnsToday + 1;
+    }
+
+    const scalePos = (v) => {
+      const clamped = clampDelta(v);
+      // Negative consequences (insults/threats/breaches) still apply; only positive farming is dampened
+      return clamped > 0 ? Math.round(clamped * deltaScale) : clamped;
+    };
+
+    const dTrust = scalePos(deltas.trust);
+    const dStanding = scalePos(deltas.standing);
+    const dDeterrence = scalePos(deltas.deterrence);
+    const dRespect = scalePos(deltas.respect);
+    const dLoyalty = scalePos(deltas.loyalty);
     const dResentment = clampDelta(deltas.resentment);
 
-    const updated = this.brain.adjustRelations(
-      charId,
-      { trust: dTrust, standing: dStanding, deterrence: dDeterrence, respect: dRespect, loyalty: dLoyalty, resentment: dResentment },
-      `Free parley: "${cleanText.slice(0, 48)}"`
-    );
+    const updated = (dTrust || dStanding || dDeterrence || dRespect || dLoyalty || dResentment)
+      ? this.brain.adjustRelations(
+          charId,
+          { trust: dTrust, standing: dStanding, deterrence: dDeterrence, respect: dRespect, loyalty: dLoyalty, resentment: dResentment },
+          `Free parley: "${cleanText.slice(0, 48)}"`
+        )
+      : record;
 
     const replyText = aiOut.reply_text || aiOut.text;
     this.brain.recordExchange(charId, {
       playerText: cleanText,
       npcReply: replyText,
-      day: (this.sim.state.meta.totalDaysElapsed || 0) + 1,
+      day: currentDay,
       episodicWrites: aiOut.memory_writes || []
     });
 
     // Casual free-form chat warms personal trust & political sympathy (capped at 68) — NEVER auto-grants formal Elector endorsement!
     const elector = this.sim.state.politics.electors.find(e => e.characterId === charId);
-    if (elector && (dTrust + dStanding) > 0) {
+    if (elector && (dTrust + dStanding) > 0 && deltaScale > 0) {
       const cap = elector.leaning === 'eldar_garamov' ? 100 : 68;
       const sympathyGain = Math.min(3, Math.max(1, Math.round((dTrust + dStanding) * 0.25)));
       elector.eldarSupport = Math.min(cap, Math.max(elector.eldarSupport, elector.eldarSupport + sympathyGain));
     }
 
-    this.sim.awardSkillXp('diplomacy', 8);
+    if (xpAward > 0) {
+      this.sim.awardSkillXp('diplomacy', xpAward);
+    }
+
+    // Evaluate any model-proposed actions against the immutable trusted speaker identity WITHOUT auto-executing
+    const evaluatedProposals = evaluateProposedAIActions(
+      this.sim,
+      Array.isArray(aiOut.proposed_actions) ? aiOut.proposed_actions : [],
+      { actorId: character.id, actorPolityId: character.polityId },
+      { requirePlayerConfirmation: true }
+    );
+
     this.sim.logChronicle('Parley', `Free parley with ${character.name} [${aiOut.mode}]: "${cleanText.slice(0, 60)}"`);
     this.sim.emit('stateChanged', this.sim.state);
 
@@ -312,9 +367,23 @@ export class RoleplayEngine {
       hiddenThought: aiOut.hidden_thought || '',
       followUpHooks: aiOut.follow_up_hooks || [],
       proposedActions: aiOut.proposed_actions || [],
+      evaluatedProposals: evaluatedProposals.proposals,
+      proposalSummary: evaluatedProposals,
+      xpAwarded: xpAward,
+      diminishedReturn: deltaScale < 1,
       deltas: { trust: dTrust, standing: dStanding, deterrence: dDeterrence },
       record: updated
     };
+  }
+
+  /**
+   * Explicitly ratify & execute a pending AI proposal or adviser recommendation as Grand Duke Eldar.
+   */
+  confirmProposedAction(proposal) {
+    return confirmProposedAIAction(this.sim, proposal, {
+      actorId: 'eldar_garamov',
+      actorPolityId: 'garamov_domain'
+    });
   }
 
   /**
@@ -348,36 +417,29 @@ export class RoleplayEngine {
   }
 
   /**
-   * Interactive Compact Writ & Wax-Seal Stamper: grants or revokes Domain frontier transit.
+   * Interactive Compact Writ & Wax-Seal Stamper: routes through EngineCore's authoritative
+   * STAMP_FRONTIER_WRIT command so Widow's Notch hard-locks, permits, parties, and causal events stay atomic.
    */
   stampFrontierWrit({ recipientName = 'King Rovan III Envoy', polityId = 'garam', crossingId = 'frostgate', durationDays = 14, tariffPct = 3, grantAccess = true } = {}) {
     const cleanCrossing = resolveLocationId(crossingId);
-    if (!this.sim.state.politics.writs) this.sim.state.politics.writs = [];
-    const writ = {
-      id: `writ_${Date.now()}`,
+    const queued = this.sim.enqueueCommand({
+      type: 'STAMP_FRONTIER_WRIT',
       recipientName,
       polityId,
       crossingId: cleanCrossing,
       durationDays: Number(durationDays) || 14,
       tariffPct: Number(tariffPct) || 0,
-      granted: Boolean(grantAccess),
-      issuedDay: this.sim.state.meta.totalDaysElapsed + 1
-    };
-    this.sim.state.politics.writs.unshift(writ);
-
-    // Update matching courier/party Domain permit directly
-    for (const party of this.sim.state.parties) {
-      if (party.polityId === polityId) {
-        party.hasDomainPermit = Boolean(grantAccess);
-      }
-    }
-    this.sim.enqueueCommand({
-      type: 'FREE_TEXT_DECREE',
-      text: grantAccess
-        ? `Stamped Black Seal Entry Writ for ${recipientName} via ${cleanCrossing} (${durationDays}d, ${tariffPct}% toll).`
-        : `Sealed Closed-Frontier Denial against ${recipientName} at ${cleanCrossing} under the Garamov Compact.`
+      grantAccess: Boolean(grantAccess)
     });
-    return writ;
+    if (this.sim.commandQueue.length > 0) {
+      this.sim.flushCommandQueue();
+    }
+    const execRes = this.sim.getCommandResult(queued?.commandId) || this.sim.getLastCommandResult();
+    if (!execRes?.ok) {
+      return { ok: false, reason: execRes?.reason || execRes?.message || 'Frontier writ rejected.' };
+    }
+    const latestWrit = this.sim.state.politics.writs?.[0] || null;
+    return latestWrit ? { ...latestWrit, ok: true, commandId: execRes.commandId } : { ok: true, commandId: execRes.commandId };
   }
 
   /**

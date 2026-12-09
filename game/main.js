@@ -93,6 +93,7 @@ class BlackWarrantApp {
       modeBadge: 'OFFLINE_FALLBACK',
       attachedEvidenceIds: [],
       followUpHooks: [],
+      evaluatedProposals: [],
       isLoading: false
     };
     this.activeBattle = null;
@@ -998,6 +999,29 @@ class BlackWarrantApp {
         audio.playClick();
         this.parleyBridgeState.topicsExpanded = !this.parleyBridgeState.topicsExpanded;
         this.renderActiveParley();
+      } else if (action === 'confirm-ai-proposal') {
+        const pIdx = Number(actEl.dataset.proposalIdx);
+        const prop = this.parleyBridgeState.evaluatedProposals?.[pIdx];
+        if (prop) {
+          audio.playSealStamp();
+          const res = this.roleplay.confirmProposedAction(prop);
+          this.showFeedback(res.ok ? (res.message || `Order confirmed: ${prop.title}`) : (res.reason || 'Order rejected by EngineCore.'));
+          if (this.activeParley?.character?.id) {
+            this.activeParley = this.roleplay.openParley(this.activeParley.character.id);
+          }
+          this.renderActiveParley();
+          this.refreshHUD();
+        }
+      } else if (action === 'dismiss-ai-proposal') {
+        const pIdx = Number(actEl.dataset.proposalIdx);
+        const prop = this.parleyBridgeState.evaluatedProposals?.[pIdx];
+        if (prop) {
+          audio.playClick();
+          prop.status = 'rejected';
+          prop.canPlayerConfirm = false;
+          prop.reason = 'Declined by Grand Duke Eldar Garamov.';
+          this.renderActiveParley();
+        }
       } else if (action === 'resolve-dilemma') {
         audio.playSealStamp();
         this.sim.enqueueCommand({
@@ -1330,7 +1354,7 @@ class BlackWarrantApp {
         const fd = new FormData(e.target);
         const grantAccess = e.submitter?.value !== 'deny';
         audio.playSealStamp();
-        this.roleplay.stampFrontierWrit({
+        const writRes = this.roleplay.stampFrontierWrit({
           recipientName: fd.get('recipientName'),
           polityId: fd.get('polityId'),
           crossingId: fd.get('crossingId'),
@@ -1339,7 +1363,9 @@ class BlackWarrantApp {
           grantAccess
         });
         document.getElementById('modalBackdrop').innerHTML = renderWritDrafterHTML(this.sim);
-        this.showFeedback(grantAccess ? 'Stamped Black Wax Seal Entry Writ.' : 'Enforced Closed-Frontier denial.');
+        this.showFeedback(writRes?.ok === false
+          ? (writRes.reason || 'Frontier writ rejected.')
+          : (grantAccess ? 'Stamped Black Wax Seal Entry Writ.' : 'Enforced Closed-Frontier denial.'));
       } else if (e.target && e.target.id === 'aiSettingsForm') {
         e.preventDefault();
         const fd = new FormData(e.target);
@@ -1624,6 +1650,7 @@ class BlackWarrantApp {
       modeBadge: getGeminiBridgeStatus().modeBadge || 'OFFLINE_FALLBACK',
       attachedEvidenceIds: [],
       followUpHooks: [],
+      evaluatedProposals: [],
       rpMode: 'say',
       lastPlayerPrompt: null,
       variationCount: 0,
@@ -1701,6 +1728,7 @@ class BlackWarrantApp {
       });
       this.parleyBridgeState.modeBadge = res.mode || 'OFFLINE_FALLBACK';
       this.parleyBridgeState.followUpHooks = res.followUpHooks || [];
+      this.parleyBridgeState.evaluatedProposals = Array.isArray(res.evaluatedProposals) ? res.evaluatedProposals : [];
       this.parleyBridgeState.attachedEvidenceIds = [];
       this.activeParley = this.roleplay.openParley(charId);
     }

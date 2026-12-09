@@ -83,9 +83,34 @@ export class CognitiveNPCBrain {
     }
   }
 
+  _normalizeArchiveToken(raw) {
+    let t = String(raw || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (t.length >= 6 && t.endsWith('ies')) t = `${t.slice(0, -3)}y`;
+    else if (t.length >= 6 && t.endsWith('ing')) t = t.slice(0, -3);
+    else if (t.length >= 5 && t.endsWith('ed')) t = t.slice(0, -2);
+    else if (t.length >= 5 && /(?:sh|ch|x|z|ss|o)es$/.test(t)) t = t.slice(0, -2);
+    else if (t.length >= 4 && t.endsWith('s') && !t.endsWith('ss')) t = t.slice(0, -1);
+    return t;
+  }
+
+  _isSecretMemoryAllowed(m, charId, knownSecretIds) {
+    if (!m) return false;
+    const isSecretTagged = (Array.isArray(m.tags) && m.tags.some(t => String(t).toLowerCase() === 'secret'))
+      || m.epistemicStatus === 'secret'
+      || String(m.kind || '').toUpperCase() === 'SECRET';
+    if (!isSecretTagged) return true;
+    // Fail closed: a secret-tagged memory without verified event provenance or explicit character disclosure is NEVER surfaced
+    if (m.sourceEventId && knownSecretIds.has(m.sourceEventId)) return true;
+    if (m.secretAccessVerified === true && m.disclosedTo === charId) return true;
+    return false;
+  }
+
   _indexArchiveTurn(rec, idx, entry) {
     if (!rec.archiveIndex || typeof rec.archiveIndex !== 'object' || Array.isArray(rec.archiveIndex)) {
       rec.archiveIndex = {};
+    }
+    if (!rec.archiveStemIndex || typeof rec.archiveStemIndex !== 'object' || Array.isArray(rec.archiveStemIndex)) {
+      rec.archiveStemIndex = {};
     }
     const tokens = new Set(
       `${entry.player || ''} ${entry.npc || ''}`
@@ -101,6 +126,16 @@ export class CognitiveNPCBrain {
       if (list[list.length - 1] !== idx) {
         list.push(idx);
       }
+      const stem = this._normalizeArchiveToken(tok);
+      if (stem.length >= 3) {
+        if (!Array.isArray(rec.archiveStemIndex[stem])) {
+          rec.archiveStemIndex[stem] = [];
+        }
+        const sList = rec.archiveStemIndex[stem];
+        if (sList[sList.length - 1] !== idx) {
+          sList.push(idx);
+        }
+      }
     }
   }
 
@@ -108,15 +143,19 @@ export class CognitiveNPCBrain {
     if (!rec.archiveIndex || typeof rec.archiveIndex !== 'object' || Array.isArray(rec.archiveIndex)) {
       rec.archiveIndex = {};
     }
+    if (!rec.archiveStemIndex || typeof rec.archiveStemIndex !== 'object' || Array.isArray(rec.archiveStemIndex)) {
+      rec.archiveStemIndex = {};
+    }
     const logLen = Array.isArray(rec.archiveLog) ? rec.archiveLog.length : 0;
-    if (logLen > 0 && rec._archiveIndexedCount !== logLen) {
+    if (logLen > 0 && (rec._archiveIndexedCount !== logLen || Object.keys(rec.archiveStemIndex).length === 0)) {
       rec.archiveIndex = {};
+      rec.archiveStemIndex = {};
       for (let i = 0; i < logLen; i++) {
         this._indexArchiveTurn(rec, i, rec.archiveLog[i]);
       }
       rec._archiveIndexedCount = logLen;
     }
-    return rec.archiveIndex;
+    return { exact: rec.archiveIndex, stem: rec.archiveStemIndex };
   }
 
   getCharacter(charId) {
@@ -219,10 +258,14 @@ export class CognitiveNPCBrain {
    */
   getTopSalientMemories(charId, limit = 6) {
     const rec = this.getRecord(charId);
+    const ep = getNpcEpistemicView(this.state, charId);
+    const knownSecretIds = new Set((ep?.knownSecrets || []).map(s => s.eventId).filter(Boolean));
     const episodic = [...(rec.episodic || [])]
+      .filter(m => this._isSecretMemoryAllowed(m, charId, knownSecretIds))
       .sort((a, b) => (b.salience ?? b.importance ?? 0.5) - (a.salience ?? a.importance ?? 0.5) || (b.day ?? b.issuedDay ?? 0) - (a.day ?? a.issuedDay ?? 0))
       .slice(0, limit);
     const semantic = [...(rec.semanticMemories || [])]
+      .filter(sm => this._isSecretMemoryAllowed(sm, charId, knownSecretIds))
       .sort((a, b) => (b.salience ?? 0.7) - (a.salience ?? 0.7) || (b.day ?? 0) - (a.day ?? 0))
       .slice(0, Math.max(3, Math.ceil(limit * 0.75)));
     return { episodic, semantic };
@@ -268,9 +311,8 @@ export class CognitiveNPCBrain {
     for (const m of (rec.episodic || [])) {
       const summary = String(m.summary || '').trim();
       if (!summary) continue;
-      // Respect epistemic secret boundary if tagged secret without holding the secret
-      const isSecretTagged = Array.isArray(m.tags) && m.tags.includes('secret');
-      if (isSecretTagged && m.sourceEventId && !knownSecretIds.has(m.sourceEventId)) continue;
+      // Strict fail-closed epistemic secret boundary (even when sourceEventId is missing)
+      if (!this._isSecretMemoryAllowed(m, charId, knownSecretIds)) continue;
 
       const salience = Number(m.salience ?? m.importance ?? 0.6);
       const emo = Math.abs(Number(m.emotionalImpact ?? 0));
@@ -287,7 +329,11 @@ export class CognitiveNPCBrain {
           ? ' · Broken Oath'
           : m.resolutionStatus === 'fulfilled'
             ? ' · Fulfilled Promise'
-            : '';
+            : m.epistemicStatus === 'claim'
+              ? ' · Claim'
+              : m.epistemicStatus === 'rumor'
+                ? ' · Rumor'
+                : '';
       candidates.push({
         score,
         day,
@@ -300,6 +346,7 @@ export class CognitiveNPCBrain {
     for (const sm of (rec.semanticMemories || [])) {
       const summary = String(sm.summary || '').trim();
       if (!summary) continue;
+      if (!this._isSecretMemoryAllowed(sm, charId, knownSecretIds)) continue;
       const salience = Number(sm.salience ?? 0.78);
       const confidence = Number(sm.confidence ?? 0.8);
       const evidenceBoost = Math.min(1.5, ((Number(sm.evidenceCount) || 1) - 1) * 0.45);
@@ -311,7 +358,11 @@ export class CognitiveNPCBrain {
         ? 'Contradicted Oath'
         : sm.beliefType === 'fulfilled_oath'
           ? 'Fulfilled Oath'
-          : 'Belief';
+          : sm.epistemicStatus === 'claim'
+            ? 'Claim'
+            : sm.epistemicStatus === 'rumor'
+              ? 'Rumor'
+              : 'Belief';
       candidates.push({
         score,
         day,
@@ -320,10 +371,10 @@ export class CognitiveNPCBrain {
       });
     }
 
-    // 3. Historical verbatim archiveLog turns via O(1) keyword index
+    // 3. Historical verbatim archiveLog turns via O(1) exact + normalized stem index (zero full-vocabulary scan)
     const archive = Array.isArray(rec.archiveLog) ? rec.archiveLog : [];
     if (archive.length > 0) {
-      const indexMap = this._ensureArchiveIndex(rec);
+      const { exact: indexMap, stem: stemMap } = this._ensureArchiveIndex(rec);
       let candidateIndices = [];
       if (terms.length > 0) {
         const matchedSet = new Set();
@@ -332,11 +383,10 @@ export class CognitiveNPCBrain {
           if (Array.isArray(direct)) {
             for (const idx of direct) matchedSet.add(idx);
           }
-          // Also check prefix matches in index keys for morphological variants
-          for (const key of Object.keys(indexMap)) {
-            if (key !== t && (key.includes(t) || t.includes(key))) {
-              for (const idx of indexMap[key]) matchedSet.add(idx);
-            }
+          const stem = this._normalizeArchiveToken(t);
+          const stemHits = stemMap[stem];
+          if (Array.isArray(stemHits)) {
+            for (const idx of stemHits) matchedSet.add(idx);
           }
         }
         candidateIndices = [...matchedSet];
@@ -403,6 +453,7 @@ export class CognitiveNPCBrain {
       rec.shortTerm = [];
       rec.archiveLog = [];
       rec.archiveIndex = {};
+      rec.archiveStemIndex = {};
       rec._archiveIndexedCount = 0;
       rec.longTermSummary = '';
       rec.turnCount = 0;
