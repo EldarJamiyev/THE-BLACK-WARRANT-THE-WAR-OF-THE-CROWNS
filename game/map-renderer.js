@@ -889,35 +889,39 @@ export class WorldMapRenderer {
       ctx.stroke();
     }
 
-    // 6. Surveyed 565.0 km Garamov Domain Cadastral Frontier (121 Principal Pillars + 14 Gateways + 31 Watch Stations)
+    // 6. Surveyed 565.0 km Garamov Domain Cadastral Frontier (clean surveyed line + milestone obelisks)
     if (this.showSurveyOverlay || this.lens === 'frontier_writs') {
       const { vertices, watchStations } = this.world.garamovSurvey;
       this.tracePoly(ctx, vertices);
-      ctx.fillStyle = 'rgba(212, 179, 110, 0.12)';
+      ctx.fillStyle = isParchment ? 'rgba(182, 138, 68, 0.08)' : 'rgba(212, 179, 110, 0.09)';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(154, 48, 54, 0.62)';
-      ctx.lineWidth = Math.max(10, 6 / this.scale);
+      ctx.strokeStyle = 'rgba(138, 42, 48, 0.48)';
+      ctx.lineWidth = Math.max(7.5, 4.4 / this.scale);
       ctx.stroke();
-      ctx.strokeStyle = '#f0d48d';
-      ctx.lineWidth = Math.max(4.5, 2.8 / this.scale);
-      ctx.setLineDash([24, 12]);
+      ctx.strokeStyle = '#ecd088';
+      ctx.lineWidth = Math.max(3.0, 2.0 / this.scale);
+      ctx.setLineDash([28, 16]);
       ctx.stroke();
       ctx.setLineDash([]);
 
       if (tier >= 2) {
         const archPillar = this.terrainBaker.getArchSprite('boundary-pillar');
         const pillarSprite = archPillar || this.terrainBaker.getSprite('boundaryPillar');
-        ctx.fillStyle = '#f6e3ae';
-        const stepPillar = tier >= 3 ? 1 : 4;
+        const stepPillar = tier >= 4 ? 2 : tier === 3 ? 4 : 10;
         for (let pi = 0; pi < vertices.length; pi += stepPillar) {
           const vp = vertices[pi];
+          if (vp.x < minWX - 80 || vp.x > maxWX + 80 || vp.y < minWY - 80 || vp.y > maxWY + 80) continue;
           if (pillarSprite && tier >= 3) {
-            const ps = (archPillar ? 24 : 14) / this.scale;
+            const ps = (archPillar ? 20 : 12) / this.scale;
             ctx.drawImage(pillarSprite, vp.x - ps * 0.5, vp.y - ps * 0.85, ps, ps);
           } else {
+            ctx.fillStyle = '#181410';
+            ctx.strokeStyle = '#f2d992';
+            ctx.lineWidth = 1.2 / this.scale;
             ctx.beginPath();
-            ctx.arc(vp.x, vp.y, Math.max(4, 2.4 / this.scale), 0, Math.PI * 2);
+            ctx.arc(vp.x, vp.y, Math.max(3.2, 2.2 / this.scale), 0, Math.PI * 2);
             ctx.fill();
+            ctx.stroke();
           }
         }
       }
@@ -926,8 +930,9 @@ export class WorldMapRenderer {
         const archTower = this.terrainBaker.getArchSprite('watchtower');
         const towerSprite = archTower || this.terrainBaker.getSprite('watchtower');
         for (const ws of watchStations) {
+          if (ws.x < minWX - 180 || ws.x > maxWX + 180 || ws.y < minWY - 180 || ws.y > maxWY + 180) continue;
           if (tier >= 4 || this.lens === 'frontier_writs') {
-            ctx.fillStyle = ws.kind === 'signal_tower' ? 'rgba(240, 212, 141, 0.10)' : 'rgba(156, 192, 214, 0.08)';
+            ctx.fillStyle = ws.kind === 'signal_tower' ? 'rgba(240, 212, 141, 0.08)' : 'rgba(156, 192, 214, 0.06)';
             ctx.beginPath();
             ctx.arc(ws.x, ws.y, ws.sightRadius, 0, Math.PI * 2);
             ctx.fill();
@@ -935,7 +940,6 @@ export class WorldMapRenderer {
           if (towerSprite) {
             const ts = (archTower ? 26 : 18) / this.scale;
             ctx.drawImage(towerSprite, ws.x - ts * 0.5, ws.y - ts * 0.78, ts, ts);
-            // Warm flickering signal brazier amber glow
             if (ws.kind === 'signal_tower') {
               const pulse = 0.28 + 0.16 * Math.sin(this.animTime * 4.4 + ws.x * 0.01);
               ctx.fillStyle = `rgba(255, 168, 62, ${pulse.toFixed(2)})`;
@@ -953,7 +957,7 @@ export class WorldMapRenderer {
       }
     }
 
-    // 7. Cubic Bezier Curved Roads, Sea Lanes & Animated Trade Caravans/Barges (Decluttered at L1)
+    // 7. Physical Multi-Pass Roads, Cobblestone Imperial Highways, Marsh Causeways, Bridges & Animated Traffic
     const disruptedEdgeKeys = new Set();
     for (const tr of (this.sim.state.livingRealm?.tradeRoutes || [])) {
       if (tr.status === 'disrupted' || tr.status === 'blockaded') {
@@ -970,6 +974,84 @@ export class WorldMapRenderer {
     const showCourierOverlay = this.overlayToggles?.couriers !== false;
     const showFlashpointOverlay = this.overlayToggles?.flashpoints !== false;
 
+    const roadData = this.getCachedRoadAndBridgeData();
+    const cobblePat = this.scale >= 0.75 ? this.terrainBaker.getMicroPattern(ctx, 'cobble') : null;
+    if (cobblePat && typeof cobblePat.setTransform === 'function' && typeof DOMMatrix !== 'undefined') {
+      const cobScale = (this.scale >= 2.0 ? 52 : 76) / 512;
+      cobblePat.setTransform(new DOMMatrix().scale(cobScale, cobScale));
+    }
+    const wagonSprite = this.terrainBaker.getPropSprite('trade-wagon');
+    const shipSprite = this.terrainBaker.getPropSprite('merchant-ship');
+    const bargeSprite = this.terrainBaker.getPropSprite('river-barge');
+
+    // 7A. Spatially-Culled Local Feeder Roads (Tier 3-4 physical dirt/mountain tracks drawn under Imperial Highways)
+    if (tier >= 3 && (showTradeOverlay || this.lens === 'trade') && roadData?.feederBuckets) {
+      const roadConds = this.sim?.state?.worldExpansion?.roadConditions || null;
+      const drawnFeeder = new Set();
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (let cy = startCY; cy <= endCY; cy++) {
+        for (let cx = startCX; cx <= endCX; cx++) {
+          const bucket = roadData.feederBuckets[cy * CHUNKS_X + cx];
+          if (!bucket || !bucket.length) continue;
+          for (let ei = 0; ei < bucket.length; ei++) {
+            const edge = bucket[ei];
+            const ek = edge.from < edge.to ? `${edge.from}::${edge.to}` : `${edge.to}::${edge.from}`;
+            if (drawnFeeder.has(ek)) continue;
+            drawnFeeder.add(ek);
+            const a = this.sim.graph.getNode(edge.from);
+            const b = this.sim.graph.getNode(edge.to);
+            if (!a || !b) continue;
+            const { cp1, cp2 } = computeCurvedEdgeControlPoints(a, b, edge);
+            const damaged = roadConds && typeof roadConds[ek] === 'number' && roadConds[ek] < 55;
+
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, b.x, b.y);
+
+            if (edge.tier === 'sea') {
+              ctx.strokeStyle = isParchment ? 'rgba(48, 66, 78, 0.30)' : 'rgba(116, 186, 206, 0.30)';
+              ctx.setLineDash([16, 12]);
+              ctx.lineWidth = Math.max(2.0, 1.3 / this.scale);
+              ctx.stroke();
+            } else if (edge.tier === 'river') {
+              ctx.strokeStyle = isParchment ? 'rgba(48, 86, 98, 0.38)' : 'rgba(118, 198, 218, 0.38)';
+              ctx.setLineDash([12, 8]);
+              ctx.lineWidth = Math.max(2.4, 1.5 / this.scale);
+              ctx.stroke();
+            } else {
+              // Two-pass dirt/alpine verge + compacted track (muddy broken track if damaged)
+              ctx.setLineDash([]);
+              ctx.strokeStyle = isParchment ? 'rgba(48, 36, 24, 0.34)' : 'rgba(16, 18, 14, 0.56)';
+              ctx.lineWidth = Math.max(7.2, 4.4 / this.scale);
+              ctx.stroke();
+
+              ctx.strokeStyle = damaged
+                ? 'rgba(148, 88, 62, 0.72)'
+                : edge.tier === 'mountain'
+                  ? (isParchment ? 'rgba(112, 92, 68, 0.65)' : 'rgba(138, 124, 98, 0.72)')
+                  : (isParchment ? 'rgba(118, 88, 56, 0.62)' : 'rgba(156, 132, 96, 0.74)');
+              ctx.setLineDash(damaged ? [10, 8] : []);
+              ctx.lineWidth = Math.max(3.6, 2.2 / this.scale);
+              ctx.stroke();
+
+              // Crisp faint wagon wheel rut center line at L4
+              if (tier >= 4 && !damaged) {
+                ctx.setLineDash([]);
+                ctx.strokeStyle = 'rgba(218, 196, 154, 0.36)';
+                ctx.lineWidth = Math.max(1.2, 0.9 / this.scale);
+                ctx.stroke();
+              }
+            }
+          }
+        }
+      }
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // 7B. Canonical Arterial Highways, Marsh Causeways, Alpine Passes & Maritime Sea Lanes
     for (const edge of ROUTE_EDGES) {
       if (!showTradeOverlay && this.lens !== 'trade') continue;
       const isDisruptedCorridor = disruptedEdgeKeys.has(`${edge.from}::${edge.to}`);
@@ -979,95 +1061,154 @@ export class WorldMapRenderer {
       const a = this.sim.graph.getNode(edge.from);
       const b = this.sim.graph.getNode(edge.to);
       if (!a || !b) continue;
+      if (Math.max(a.x, b.x) < minWX - 220 || Math.min(a.x, b.x) > maxWX + 220 ||
+          Math.max(a.y, b.y) < minWY - 220 || Math.min(a.y, b.y) > maxWY + 220) {
+        continue;
+      }
       const { cp1, cp2 } = computeCurvedEdgeControlPoints(a, b, edge);
+      const isCauseway = edge.from === 'blackfen' || edge.to === 'blackfen';
 
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, b.x, b.y);
 
       if (edge.sealed || isDisruptedCorridor) {
-        ctx.strokeStyle = edge.sealed ? 'rgba(214, 92, 92, 0.85)' : 'rgba(226, 123, 126, 0.78)';
-        ctx.setLineDash([16, 12]);
-        ctx.lineWidth = Math.max(3.6, 2.2 / this.scale);
+        ctx.strokeStyle = 'rgba(28, 14, 14, 0.65)';
+        ctx.lineWidth = Math.max(9.0, 4.8 / this.scale);
+        ctx.stroke();
+        ctx.strokeStyle = edge.sealed ? 'rgba(214, 92, 92, 0.88)' : 'rgba(226, 123, 126, 0.82)';
+        ctx.setLineDash([18, 12]);
+        ctx.lineWidth = Math.max(4.4, 2.4 / this.scale);
+        ctx.stroke();
       } else if (edge.tier === 'sea') {
-        ctx.strokeStyle = isParchment ? 'rgba(46, 56, 62, 0.42)' : 'rgba(132, 198, 212, 0.44)';
-        ctx.setLineDash([22, 18]);
-        ctx.lineWidth = Math.max(3.0, 1.5 / this.scale);
+        ctx.strokeStyle = isParchment ? 'rgba(46, 56, 62, 0.45)' : 'rgba(132, 198, 212, 0.46)';
+        ctx.setLineDash([24, 16]);
+        ctx.lineDashOffset = -this.animTime * 18;
+        ctx.lineWidth = Math.max(3.2, 1.6 / this.scale);
+        ctx.stroke();
       } else if (edge.tier === 'river') {
-        ctx.strokeStyle = isParchment ? 'rgba(48, 86, 98, 0.55)' : 'rgba(118, 206, 224, 0.58)';
-        ctx.setLineDash([14, 10]);
-        ctx.lineWidth = Math.max(3.5, 1.8 / this.scale);
+        ctx.strokeStyle = isParchment ? 'rgba(48, 86, 98, 0.56)' : 'rgba(118, 206, 224, 0.56)';
+        ctx.setLineDash([16, 10]);
+        ctx.lineDashOffset = -this.animTime * 22;
+        ctx.lineWidth = Math.max(3.6, 1.9 / this.scale);
+        ctx.stroke();
       } else if (edge.tier === 'imperial' || this.lens === 'trade') {
+        // Multi-pass Stone Imperial Highway: ditch shadow -> cut stone curb -> real cobbles -> wheel rut
+        const roadBaseW = Math.max(12.5, (tier >= 3 ? 6.8 : 4.2) / this.scale);
+        ctx.strokeStyle = isParchment ? 'rgba(54, 34, 22, 0.56)' : 'rgba(10, 12, 16, 0.82)';
+        ctx.lineWidth = roadBaseW * 1.42;
+        ctx.stroke();
+
+        ctx.strokeStyle = isParchment ? 'rgba(148, 114, 72, 0.82)' : 'rgba(168, 146, 108, 0.85)';
+        ctx.lineWidth = roadBaseW * 1.06;
+        ctx.stroke();
+
         ctx.strokeStyle = this.lens === 'trade'
           ? '#f4d27a'
-          : (isParchment ? 'rgba(104, 54, 34, 0.56)' : 'rgba(218, 186, 118, 0.48)');
-        ctx.setLineDash(this.lens === 'trade' ? [18, 10] : []);
-        ctx.lineDashOffset = -this.animTime * 48;
-        ctx.lineWidth = Math.max(3.5, (tier === 1 ? 1.5 : 2.2) / this.scale);
-      } else {
-        ctx.strokeStyle = isParchment ? 'rgba(72, 54, 36, 0.42)' : 'rgba(212, 198, 168, 0.40)';
-        ctx.setLineDash([]);
-        ctx.lineWidth = Math.max(2.6, 1.4 / this.scale);
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.lineDashOffset = 0;
-
-      // Animated Trade Caravans & Ordel Grain Barges along cubic Bezier curve
-      if ((tier >= 2 || this.lens === 'trade') && !edge.sealed) {
-        const t = ((this.animTime * 0.18) + (a.x % 10) * 0.1) % 1;
-        const pos = sampleEdgeCurve(a, b, edge, t);
-        ctx.fillStyle = edge.tier === 'river' || edge.tier === 'sea' ? '#7ee0f2' : '#f7de94';
-        ctx.strokeStyle = '#12151c';
-        ctx.lineWidth = 1.4 / this.scale;
-        ctx.beginPath();
-        ctx.arc(pos.x, pos.y, Math.max(6, 3.2 / this.scale), 0, Math.PI * 2);
-        ctx.fill();
+          : (cobblePat || (isParchment ? 'rgba(182, 144, 92, 0.88)' : 'rgba(132, 122, 106, 0.92)'));
+        ctx.lineWidth = roadBaseW * 0.78;
         ctx.stroke();
+
+        if (tier >= 2) {
+          ctx.strokeStyle = this.lens === 'trade' ? 'rgba(255, 240, 192, 0.85)' : 'rgba(222, 198, 146, 0.45)';
+          ctx.setLineDash(this.lens === 'trade' ? [18, 10] : []);
+          ctx.lineDashOffset = this.lens === 'trade' ? -this.animTime * 48 : 0;
+          ctx.lineWidth = Math.max(1.8, 1.2 / this.scale);
+          ctx.stroke();
+        }
+        // Roadside stone mileposts at L3-L4 along Imperial Highways
+        if (tier >= 3) {
+          ctx.setLineDash([]);
+          for (let mt = 0.2; mt <= 0.8; mt += 0.3) {
+            const mp = sampleEdgeCurve(a, b, edge, mt);
+            ctx.fillStyle = '#d4b36e';
+            ctx.strokeStyle = '#12141a';
+            ctx.lineWidth = 1.0 / this.scale;
+            ctx.fillRect(mp.x - 2.6 / this.scale, mp.y - 2.6 / this.scale, 5.2 / this.scale, 5.2 / this.scale);
+            ctx.strokeRect(mp.x - 2.6 / this.scale, mp.y - 2.6 / this.scale, 5.2 / this.scale, 5.2 / this.scale);
+          }
+        }
+      } else {
+        // Regional dirt/flagstone road (Blackfen uses raised dark-slate flagstones + amber pilings)
+        const regW = Math.max(8.5, 4.6 / this.scale);
+        ctx.strokeStyle = isCauseway ? 'rgba(16, 22, 18, 0.82)' : (isParchment ? 'rgba(62, 46, 30, 0.48)' : 'rgba(12, 14, 18, 0.72)');
+        ctx.lineWidth = regW * 1.35;
+        ctx.stroke();
+
+        ctx.strokeStyle = isCauseway
+          ? 'rgba(104, 112, 102, 0.88)'
+          : (isParchment ? 'rgba(134, 102, 66, 0.72)' : 'rgba(154, 132, 98, 0.80)');
+        ctx.lineWidth = regW * 0.82;
+        ctx.stroke();
+
+        if (isCauseway && tier >= 3) {
+          ctx.strokeStyle = 'rgba(255, 184, 82, 0.65)';
+          for (let lt = 0.25; lt <= 0.75; lt += 0.25) {
+            const lp = sampleEdgeCurve(a, b, edge, lt);
+            ctx.beginPath();
+            ctx.arc(lp.x, lp.y, 2.5 / this.scale, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 184, 82, 0.72)';
+            ctx.fill();
+          }
+        }
+      }
+      ctx.restore();
+
+      // Animated 2.5D Trade Wagons, Skeld Merchant Ships & Ordel River Barges
+      if ((tier >= 2 || this.lens === 'trade') && !edge.sealed) {
+        const t = ((this.animTime * 0.14) + ((Math.abs(a.x) + Math.abs(b.y)) % 17) * 0.058) % 1;
+        const pos = sampleEdgeCurve(a, b, edge, t);
+        const posAhead = sampleEdgeCurve(a, b, edge, Math.min(0.995, t + 0.015));
+        const heading = Math.atan2(posAhead.y - pos.y, posAhead.x - pos.x);
+        const sprite = edge.tier === 'sea' ? shipSprite : (edge.tier === 'river' ? bargeSprite : wagonSprite);
+        if (sprite) {
+          const spSize = (edge.tier === 'sea' ? 22 : 17) / this.scale;
+          ctx.save();
+          ctx.translate(pos.x, pos.y);
+          if (Math.cos(heading) < 0) ctx.scale(-1, 1);
+          ctx.drawImage(sprite, -spSize * 0.5, -spSize * 0.65, spSize, spSize);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = edge.tier === 'river' || edge.tier === 'sea' ? '#7ee0f2' : '#f7de94';
+          ctx.strokeStyle = '#12151c';
+          ctx.lineWidth = 1.4 / this.scale;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, Math.max(5.5, 3.0 / this.scale), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
       }
     }
 
-    // 7B. Expanded Local, Regional & Coastal Feeder Corridors (Tier 3–4, strictly viewport-culled)
-    if (tier >= 3 && (showTradeOverlay || this.lens === 'trade') && Array.isArray(this.sim?.graph?.edges)) {
-      const roadConds = this.sim?.state?.worldExpansion?.roadConditions || null;
-      ctx.save();
-      for (let ei = 0; ei < this.sim.graph.edges.length; ei++) {
-        const edge = this.sim.graph.edges[ei];
-        if (edge.isCanonical) continue;
-        const a = this.sim.graph.getNode(edge.from);
-        const b = this.sim.graph.getNode(edge.to);
-        if (!a || !b) continue;
-        if (Math.max(a.x, b.x) < minWX - 120 || Math.min(a.x, b.x) > maxWX + 120 ||
-            Math.max(a.y, b.y) < minWY - 120 || Math.min(a.y, b.y) > maxWY + 120) {
-          continue;
-        }
-        const { cp1, cp2 } = computeCurvedEdgeControlPoints(a, b, edge);
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, b.x, b.y);
-        const ek = edge.from < edge.to ? `${edge.from}::${edge.to}` : `${edge.to}::${edge.from}`;
-        const damaged = roadConds && typeof roadConds[ek] === 'number' && roadConds[ek] < 55;
-        if (damaged) {
-          ctx.strokeStyle = 'rgba(218, 128, 92, 0.52)';
-          ctx.setLineDash([8 / this.scale, 6 / this.scale]);
-        } else if (edge.tier === 'sea') {
-          ctx.strokeStyle = isParchment ? 'rgba(48, 66, 78, 0.28)' : 'rgba(116, 186, 206, 0.28)';
-          ctx.setLineDash([12 / this.scale, 10 / this.scale]);
-        } else if (edge.tier === 'river') {
-          ctx.strokeStyle = isParchment ? 'rgba(48, 86, 98, 0.34)' : 'rgba(118, 198, 218, 0.34)';
-          ctx.setLineDash([10 / this.scale, 7 / this.scale]);
-        } else if (edge.tier === 'mountain') {
-          ctx.strokeStyle = isParchment ? 'rgba(92, 72, 48, 0.32)' : 'rgba(198, 174, 134, 0.28)';
-          ctx.setLineDash([6 / this.scale, 5 / this.scale]);
+    // 7C. Masonry Stone Bridges at Automated Road-River Intersections (Tier 2+)
+    if (tier >= 2 && roadData?.bridges?.length) {
+      const bridgeSprite = this.terrainBaker.getArchSprite('stone-bridge') || this.terrainBaker.getSprite('stoneBridge');
+      for (let bi = 0; bi < roadData.bridges.length; bi++) {
+        const br = roadData.bridges[bi];
+        if (br.x < minWX - 80 || br.x > maxWX + 80 || br.y < minWY - 80 || br.y > maxWY + 80) continue;
+        if (tier === 2 && br.tier !== 'imperial' && bi % 2 !== 0) continue;
+        ctx.save();
+        ctx.translate(br.x, br.y);
+        if (bridgeSprite && tier >= 3) {
+          const bSz = 24 / this.scale;
+          ctx.drawImage(bridgeSprite, -bSz * 0.5, -bSz * 0.65, bSz, bSz);
         } else {
-          ctx.strokeStyle = isParchment ? 'rgba(84, 64, 42, 0.28)' : 'rgba(196, 182, 152, 0.24)';
-          ctx.setLineDash([]);
+          ctx.rotate(br.angle);
+          const span = Math.max(22, 16 / this.scale);
+          const deck = Math.max(8, 5.5 / this.scale);
+          ctx.fillStyle = 'rgba(8, 12, 16, 0.72)';
+          ctx.fillRect(-span * 0.54, -deck * 0.68, span * 1.08, deck * 1.36);
+          ctx.fillStyle = isParchment ? '#c9b896' : '#a89f8c';
+          ctx.strokeStyle = '#181410';
+          ctx.lineWidth = 1.1 / this.scale;
+          ctx.fillRect(-span * 0.5, -deck * 0.5, span, deck);
+          ctx.strokeRect(-span * 0.5, -deck * 0.5, span, deck);
         }
-        ctx.lineWidth = Math.max(1.2, 1.05 / this.scale);
-        ctx.stroke();
+        ctx.restore();
       }
-      ctx.setLineDash([]);
-      ctx.restore();
     }
 
     // 8. Player Active March Path Preview (following curved Bezier segments)
@@ -1092,6 +1233,24 @@ export class WorldMapRenderer {
       ctx.setLineDash([22, 14]);
       ctx.stroke();
       ctx.setLineDash([]);
+    }
+
+    // 8C. 2.5D Blender-Baked Biome Landscape Props (Tier 3-4: Forests, Alpine Crags, Farms, Reeds)
+    if (tier >= 3 && roadData?.propBuckets) {
+      for (let cy = startCY; cy <= endCY; cy++) {
+        for (let cx = startCX; cx <= endCX; cx++) {
+          const props = roadData.propBuckets[cy * CHUNKS_X + cx];
+          if (!props || !props.length) continue;
+          for (let pi = 0; pi < props.length; pi++) {
+            const prp = props[pi];
+            if (prp.x < minWX - 80 || prp.x > maxWX + 80 || prp.y < minWY - 80 || prp.y > maxWY + 80) continue;
+            const sprite = this.terrainBaker.getPropSprite(prp.kind);
+            if (!sprite) continue;
+            const pSz = ((prp.kind === 'farmland-plots' ? 38 : 30) * prp.scaleMul) / this.scale;
+            ctx.drawImage(sprite, prp.x - pSz * 0.5, prp.y - pSz * 0.72, pSz, pSz);
+          }
+        }
+      }
     }
 
     // 9. Canonical Settlements, 2.5D Blender Architectural Miniatures & Heraldic Nameplate Ribbons
@@ -1180,33 +1339,14 @@ export class WorldMapRenderer {
           ctx.stroke();
         }
 
-        // Crisp miniature heraldic shield/bannerette on Capitals (zero startup PNG bulk-download!)
+        // Painted fluttering Heraldic Banner on Capitals & Blackthorne Keep
         if (s.tier === 'capital' || s.id === 'blackthorne_keep') {
-          const bw = (9.5 * uiScale) / this.scale;
-          const bh = (13.0 * uiScale) / this.scale;
-          const bx = s.x - iconW * 0.50;
-          const by = s.y - iconH * 0.68;
-          ctx.save();
-          ctx.fillStyle = s.id === 'blackthorne_keep' ? '#171412' : pol.color;
-          ctx.strokeStyle = pol.border || '#e6c87d';
-          ctx.lineWidth = 1.25 / this.scale;
-          ctx.beginPath();
-          ctx.moveTo(bx, by);
-          ctx.lineTo(bx + bw, by);
-          ctx.lineTo(bx + bw, by + bh * 0.72);
-          ctx.lineTo(bx + bw * 0.5, by + bh);
-          ctx.lineTo(bx, by + bh * 0.72);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-          // Vertical pole
-          ctx.strokeStyle = '#e8d5a4';
-          ctx.lineWidth = 1.1 / this.scale;
-          ctx.beginPath();
-          ctx.moveTo(bx, by - bh * 0.15);
-          ctx.lineTo(bx, by + bh * 1.18);
-          ctx.stroke();
-          ctx.restore();
+          const bw = (13.5 * uiScale) / this.scale;
+          const bh = (18.0 * uiScale) / this.scale;
+          const bx = s.x - iconW * 0.52;
+          const by = s.y - iconH * 0.72;
+          const bannerId = s.id === 'blackthorne_keep' ? 'garamov_domain' : pol.id;
+          this.drawWorldBannerFlag(ctx, bannerId, bx, by, bw, bh, pol, s.x * 0.01);
         }
 
         // Framed pure-2D circular JPEG artwork cameo for the 50 illustrated locations (Tier 2+ or selected/hovered)
@@ -1377,7 +1517,24 @@ export class WorldMapRenderer {
           ctx.strokeStyle = isSelected ? '#f7e1a0' : (pol.border || pol.color || '#b8a47a');
           ctx.lineWidth = 1.25 / this.scale;
 
-          if (g.tier === 'fort' || g.tier === 'outpost') {
+          const genPropKey = tier >= 3
+            ? (g.tier === 'fort' || g.tier === 'outpost' ? 'watchtower'
+              : g.tier === 'port' ? 'harbor-port'
+              : g.tier === 'mine' ? 'mine-camp'
+              : (g.tier === 'town' || g.tier === 'village' ? 'hamlet-village' : 'farmland-plots'))
+            : null;
+          const genSprite = genPropKey
+            ? (this.terrainBaker.getPropSprite(genPropKey) || this.terrainBaker.getArchSprite(genPropKey))
+            : null;
+
+          if (genSprite && tier >= 3) {
+            const gSz = ((g.tier === 'town' || g.tier === 'fort' || g.tier === 'port' ? 20 : 16) * uiScale) / this.scale;
+            ctx.fillStyle = pol.color;
+            ctx.beginPath();
+            ctx.ellipse(g.x, g.y + gSz * 0.08, gSz * 0.34, gSz * 0.18, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.drawImage(genSprite, g.x - gSz * 0.5, g.y - gSz * 0.72, gSz, gSz);
+          } else if (g.tier === 'fort' || g.tier === 'outpost') {
             // Square bastion glyph
             ctx.fillRect(g.x - r, g.y - r, r * 2, r * 2);
             ctx.strokeRect(g.x - r, g.y - r, r * 2, r * 2);
@@ -1602,6 +1759,18 @@ export class WorldMapRenderer {
         ctx.ellipse(drawX, drawY + psz * 0.10, psz * 0.34, psz * 0.18, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.drawImage(pSprite, drawX - psz * 0.5, drawY - psz * 0.72, psz, psz);
+        if (party.archetype === 'army' && !this.useNatoCounters && party.polityId) {
+          this.drawWorldBannerFlag(
+            ctx,
+            party.polityId,
+            drawX + psz * 0.30,
+            drawY - psz * 0.82,
+            11 / this.scale,
+            15 / this.scale,
+            { color: party.color, border: '#d4b36e' },
+            drawX * 0.02
+          );
+        }
       } else {
         ctx.fillStyle = party.color || '#d4b36e';
         ctx.strokeStyle = '#0d1016';
@@ -1678,6 +1847,18 @@ export class WorldMapRenderer {
       ctx.textBaseline = 'middle';
       ctx.fillText('♜', pp.x, pp.y);
       ctx.textBaseline = 'alphabetic';
+
+      // Fluttering independent Black Banner war standard beside Eldar's company
+      this.drawWorldBannerFlag(
+        ctx,
+        'black_banner',
+        pp.x + pr * 0.75,
+        pp.y - pr * 2.15,
+        15 / this.scale,
+        20 / this.scale,
+        { color: '#14171d', border: '#e5c16c' },
+        0.7
+      );
     }
 
     // 13. Atmospheric FX: Drifting Translucent 2D Cloud Shadows + Regional Snow & Blackfen Fog
@@ -1771,19 +1952,95 @@ export class WorldMapRenderer {
   }
 
   /**
-   * Level-3 Architectural Estate Ring: draws organic medieval circular/octagonal curtain walls,
-   * bastion turrets, radial ward lanes & NPC presence pins instead of plain boxes.
+   * Draw a crisp world-space painted heraldic banner standard on a gilded pike with subtle cloth sway.
+   */
+  drawWorldBannerFlag(ctx, entityId, x, y, w, h, pol, phase = 0) {
+    const img = this.getBannerImage(entityId);
+    const sway = Math.sin(this.animTime * 2.8 + phase) * 0.045;
+    ctx.save();
+    ctx.translate(x, y + h);
+    ctx.rotate(sway);
+
+    // Contact shadow + gilded vertical pike & finial
+    ctx.strokeStyle = 'rgba(8, 10, 14, 0.72)';
+    ctx.lineWidth = 2.4 / this.scale;
+    ctx.beginPath();
+    ctx.moveTo(0, 2 / this.scale);
+    ctx.lineTo(0, -h * 1.15);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#ebd38e';
+    ctx.lineWidth = 1.25 / this.scale;
+    ctx.beginPath();
+    ctx.moveTo(0, 2 / this.scale);
+    ctx.lineTo(0, -h * 1.15);
+    ctx.stroke();
+
+    if (img) {
+      ctx.drawImage(img, 1 / this.scale, -h * 1.05, w, h);
+    } else {
+      ctx.fillStyle = pol?.color || '#181a22';
+      ctx.strokeStyle = pol?.border || '#d4b36e';
+      ctx.lineWidth = 1.2 / this.scale;
+      ctx.beginPath();
+      ctx.moveTo(0, -h * 1.02);
+      ctx.lineTo(w, -h * 1.02);
+      ctx.lineTo(w, -h * 0.30);
+      ctx.lineTo(w * 0.5, -h * 0.06);
+      ctx.lineTo(0, -h * 0.30);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /**
+   * Level-3 Organic Medieval Settlement Footprint: stone glacis wall, outer artisan cottages,
+   * cobblestoned inner bailey & bastion towers seamlessly grounded into the relief terrain.
    */
   drawSettlementDistrictPlate(ctx, s, pol) {
-    const rOuter = s.tier === 'capital' ? 58 : (s.tier === 'city' ? 44 : 34);
+    const rOuter = s.tier === 'capital' ? 62 : (s.tier === 'city' ? 46 : 34);
     const sides = s.tier === 'capital' ? 10 : (s.tier === 'city' ? 8 : 6);
     ctx.save();
     ctx.translate(s.x, s.y);
 
-    // Subtle stone glacis shadow & radial ward floor
-    ctx.fillStyle = 'rgba(14, 17, 24, 0.62)';
-    ctx.strokeStyle = pol?.border || '#d4b36e';
-    ctx.lineWidth = Math.max(1.8, 1.5 / this.scale);
+    // Soft agrarian/cobbled outer apron fading naturally into the Blender terrain
+    const grad = ctx.createRadialGradient(0, 0, rOuter * 0.35, 0, 0, rOuter * 1.38);
+    grad.addColorStop(0, 'rgba(138, 122, 92, 0.42)');
+    grad.addColorStop(0.68, 'rgba(92, 82, 62, 0.24)');
+    grad.addColorStop(1, 'rgba(30, 26, 20, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rOuter * 1.38, rOuter * 1.05, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Organic satellite timber/slate rooftops tucked outside main walls (tiers >= 3 capitals/cities)
+    if (s.tier === 'capital' || s.tier === 'city') {
+      const count = s.tier === 'capital' ? 10 : 6;
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * Math.PI * 2 + 0.35;
+        const rr = rOuter * (1.06 + (i % 2) * 0.14);
+        const hx = Math.cos(a) * rr;
+        const hy = Math.sin(a) * rr * 0.78;
+        ctx.save();
+        ctx.translate(hx, hy);
+        ctx.rotate(a + Math.PI * 0.5);
+        ctx.fillStyle = 'rgba(12, 14, 18, 0.65)';
+        ctx.fillRect(-4.5, -3.2, 10, 7.5);
+        ctx.fillStyle = i % 3 === 0 ? '#7a3f34' : '#4e5864';
+        ctx.strokeStyle = '#181410';
+        ctx.lineWidth = 0.8;
+        ctx.fillRect(-4.2, -3.0, 8.4, 6.0);
+        ctx.strokeRect(-4.2, -3.0, 8.4, 6.0);
+        ctx.restore();
+      }
+    }
+
+    // Translucent cobbled courtyard + double masonry curtain wall
+    ctx.fillStyle = 'rgba(26, 28, 34, 0.46)';
+    ctx.strokeStyle = 'rgba(16, 14, 12, 0.88)';
+    ctx.lineWidth = Math.max(3.6, 3.2 / this.scale);
     ctx.beginPath();
     for (let i = 0; i < sides; i++) {
       const a = (i / sides) * Math.PI * 2 + (Math.PI / sides);
@@ -1796,17 +2053,24 @@ export class WorldMapRenderer {
     ctx.fill();
     ctx.stroke();
 
-    // Corner bastion turrets along the polygon vertices
-    ctx.fillStyle = 'rgba(212, 179, 110, 0.48)';
+    ctx.strokeStyle = pol?.border || '#d4b36e';
+    ctx.lineWidth = Math.max(1.6, 1.4 / this.scale);
+    ctx.stroke();
+
+    // Corner bastion turrets
+    ctx.fillStyle = '#c8aa68';
+    ctx.strokeStyle = '#141210';
+    ctx.lineWidth = 1.0 / this.scale;
     for (let i = 0; i < sides; i++) {
       const a = (i / sides) * Math.PI * 2 + (Math.PI / sides);
       ctx.beginPath();
-      ctx.arc(Math.cos(a) * rOuter, Math.sin(a) * rOuter * 0.78, Math.max(2.2, 2.5 / this.scale), 0, Math.PI * 2);
+      ctx.arc(Math.cos(a) * rOuter, Math.sin(a) * rOuter * 0.78, Math.max(2.6, 2.8 / this.scale), 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
     }
 
     // Inner stone ward ring
-    ctx.strokeStyle = 'rgba(235, 223, 194, 0.34)';
+    ctx.strokeStyle = 'rgba(235, 223, 194, 0.38)';
     ctx.lineWidth = Math.max(0.9, 0.9 / this.scale);
     ctx.beginPath();
     ctx.ellipse(0, 0, rOuter * 0.62, rOuter * 0.48, 0, 0, Math.PI * 2);
