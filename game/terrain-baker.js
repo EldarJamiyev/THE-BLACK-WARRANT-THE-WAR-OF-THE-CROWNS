@@ -27,6 +27,31 @@ import {
 } from './world-scale-manifest.js';
 
 export const RELIEF_PLATE_GRID = Object.freeze({ cols: 4, rows: 2 });
+export const HD_RELIEF_PLATE_GRID = Object.freeze({ cols: 8, rows: 4 });
+
+export const MICRO_TEXTURE_PATHS = Object.freeze({
+  rock:     './assets/textures/micro/alpine-rock.webp',
+  meadow:   './assets/textures/micro/meadow-grass.webp',
+  forest:   './assets/textures/micro/forest-floor.webp',
+  marsh:    './assets/textures/micro/marsh-mud.webp',
+  steppe:   './assets/textures/micro/steppe-sand.webp',
+  snow:     './assets/textures/micro/alpine-snow.webp',
+  cobble:   './assets/textures/micro/imperial-cobble.webp'
+});
+
+export const PROP_SPRITE_PATHS = Object.freeze({
+  'pine-dense':     './assets/sprites/props/pine-dense.png',
+  'pine-snow':      './assets/sprites/props/pine-snow.png',
+  'oak-forest':     './assets/sprites/props/oak-forest.png',
+  'alpine-crag':    './assets/sprites/props/alpine-crag.png',
+  'marsh-reeds':    './assets/sprites/props/marsh-reeds.png',
+  'farmland-plots': './assets/sprites/props/farmland-plots.png',
+  'hamlet-village': './assets/sprites/props/hamlet-village.png',
+  'mine-camp':      './assets/sprites/props/mine-camp.png',
+  'trade-wagon':    './assets/sprites/props/trade-wagon.png',
+  'merchant-ship':  './assets/sprites/props/merchant-ship.png',
+  'river-barge':    './assets/sprites/props/river-barge.png'
+});
 
 export const BAKED_TEXTURE_PATHS = Object.freeze({
   parchment: './assets/textures/parchment-grain.webp',
@@ -151,11 +176,18 @@ export class TerrainChunkBaker {
     this.chunkCache = new Map();
 
     this.textures = {};
+    this.microTextures = {};
+    this.microPatterns = {};
     this.sprites = {};
     this.archSprites = {};
+    this.propSprites = {};
     this.battlePlates = {};
     this.reliefPlates = { 'relief-color': [], 'relief-shade': [] };
+    this.hdReliefCache = new Map();
+    this.hdMaxCached = 16;
+    this.borderChunkCache = new Map();
     this.assetsLoaded = false;
+    this.onHdTileLoad = null;
 
     // 1024 x 512 24-bit RGB Color-ID hit-test buffer (< 0.001 ms O(1) lookup)
     this.idMapW = 1024;
@@ -197,6 +229,29 @@ export class TerrainChunkBaker {
       img.onerror = onDone;
       img.src = url;
       this.textures[key] = img;
+    }
+
+    for (const [key, url] of Object.entries(MICRO_TEXTURE_PATHS)) {
+      pending++;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        this.microPatterns = {};
+        onDone();
+      };
+      img.onerror = onDone;
+      img.src = url;
+      this.microTextures[key] = img;
+    }
+
+    for (const [key, url] of Object.entries(PROP_SPRITE_PATHS)) {
+      pending++;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = onDone;
+      img.onerror = onDone;
+      img.src = url;
+      this.propSprites[key] = img;
     }
 
     for (const [key, url] of Object.entries(BAKED_SPRITE_PATHS)) {
@@ -255,6 +310,31 @@ export class TerrainChunkBaker {
     return null;
   }
 
+  getPropSprite(key) {
+    const img = this.propSprites[key];
+    if (img && img.complete && img.naturalWidth > 0) return img;
+    return null;
+  }
+
+  getMicroTexture(key) {
+    const img = this.microTextures[key];
+    if (img && img.complete && img.naturalWidth > 0) return img;
+    return null;
+  }
+
+  getMicroPattern(ctx, key) {
+    const img = this.getMicroTexture(key);
+    if (!img || typeof ctx?.createPattern !== 'function') return null;
+    if (!this.microPatterns[key]) {
+      try {
+        this.microPatterns[key] = ctx.createPattern(img, 'repeat');
+      } catch {
+        return null;
+      }
+    }
+    return this.microPatterns[key] || null;
+  }
+
   getBattlefieldPlate(key) {
     const img = this.battlePlates[key];
     if (img && img.complete && img.naturalWidth > 0) return img;
@@ -273,11 +353,40 @@ export class TerrainChunkBaker {
     return true;
   }
 
+  getOrRequestHdTile(r, c) {
+    if (typeof Image === 'undefined') return null;
+    const key = `${r}:${c}`;
+    if (this.hdReliefCache.has(key)) {
+      const rec = this.hdReliefCache.get(key);
+      // Refresh LRU order
+      this.hdReliefCache.delete(key);
+      this.hdReliefCache.set(key, rec);
+      return rec.loaded && !rec.failed && rec.img.naturalWidth > 0 ? rec.img : null;
+    }
+    if (this.hdReliefCache.size >= this.hdMaxCached) {
+      const oldest = this.hdReliefCache.keys().next().value;
+      this.hdReliefCache.delete(oldest);
+    }
+    const img = new Image();
+    img.decoding = 'async';
+    const rec = { img, loaded: false, failed: false };
+    img.onload = () => {
+      rec.loaded = true;
+      if (typeof this.onHdTileLoad === 'function') this.onHdTileLoad();
+    };
+    img.onerror = () => {
+      rec.failed = true;
+    };
+    img.src = `./assets/map-plates/hd/relief-color-r${r}-c${c}.webp`;
+    this.hdReliefCache.set(key, rec);
+    return null;
+  }
+
   /**
-   * Draw visible 4K (4096x2048) Blender relief WebP plates directly in world space.
-   * Returns true if plates are ready and drawn, false while fallback overview should render.
+   * Draw visible 4K (4096x2048) Blender relief WebP plates directly in world space,
+   * then overlay lazily streamed 8K (8192x4096, 8x4) HD tiles when zoomed in (`scale >= 0.42`).
    */
-  drawReliefPlates(ctx, pass = 'relief-color', minWX = 0, minWY = 0, maxWX = WORLD_WIDTH, maxWY = WORLD_HEIGHT) {
+  drawReliefPlates(ctx, pass = 'relief-color', minWX = 0, minWY = 0, maxWX = WORLD_WIDTH, maxWY = WORLD_HEIGHT, scale = 0.2) {
     if (!this.hasReliefPlates(pass)) return false;
     const grid = this.reliefPlates[pass];
     const tileW = WORLD_WIDTH / RELIEF_PLATE_GRID.cols;
@@ -297,12 +406,33 @@ export class TerrainChunkBaker {
         ctx.drawImage(img, x0 - 1, y0 - 1, tileW + 2, tileH + 2);
       }
     }
+
+    // Lazily stream 8K (8x4) HD color plates inside viewport once zoomed past Continental view
+    if (pass === 'relief-color' && scale >= 0.42) {
+      const hdW = WORLD_WIDTH / HD_RELIEF_PLATE_GRID.cols;
+      const hdH = WORLD_HEIGHT / HD_RELIEF_PLATE_GRID.rows;
+      for (let r = 0; r < HD_RELIEF_PLATE_GRID.rows; r++) {
+        const y0 = r * hdH;
+        if (y0 + hdH < minWY || y0 > maxWY) continue;
+        for (let c = 0; c < HD_RELIEF_PLATE_GRID.cols; c++) {
+          const x0 = c * hdW;
+          if (x0 + hdW < minWX || x0 > maxWX) continue;
+          const hdImg = this.getOrRequestHdTile(r, c);
+          if (hdImg) {
+            ctx.drawImage(hdImg, x0 - 1, y0 - 1, hdW + 2, hdH + 2);
+          }
+        }
+      }
+    }
+
     ctx.restore();
     return true;
   }
 
   invalidateChunks() {
     this.chunkCache.clear();
+    this.borderChunkCache.clear();
+    if (this.microChunkCache) this.microChunkCache.clear();
     this.overviewKey = '';
     this.polityOverlayKey = '';
   }
@@ -703,6 +833,219 @@ export class TerrainChunkBaker {
 
     ctx.putImageData(imgData, 0, 0);
     return this.overviewCanvas;
+  }
+
+  /**
+   * Extract smooth Marching-Squares coastline contours (elev=0) and sharp polity
+   * boundary segments per 512x512 chunk (cached once per chunk for zero L3/L4 pixelation).
+   */
+  getChunkVectorContours(cx, cy) {
+    const key = `${cx}:${cy}`;
+    if (this.borderChunkCache.has(key)) {
+      return this.borderChunkCache.get(key);
+    }
+    if (this.borderChunkCache.size >= 160) {
+      const oldest = this.borderChunkCache.keys().next().value;
+      this.borderChunkCache.delete(oldest);
+    }
+
+    const N = 16;
+    const step = CHUNK_SIZE / N;
+    const x0 = cx * CHUNK_SIZE;
+    const y0 = cy * CHUNK_SIZE;
+
+    const elev = new Float32Array((N + 1) * (N + 1));
+    const pol = new Int8Array((N + 1) * (N + 1));
+    let anyLand = false;
+    for (let j = 0; j <= N; j++) {
+      const wy = y0 + j * step;
+      for (let i = 0; i <= N; i++) {
+        const wx = x0 + i * step;
+        const e = sampleWorldElevation(wx, wy);
+        const idx = j * (N + 1) + i;
+        elev[idx] = e;
+        if (e >= 0) {
+          anyLand = true;
+          pol[idx] = resolvePolityIndexAt(wx, wy);
+        } else {
+          pol[idx] = -1;
+        }
+      }
+    }
+
+    const coastSegments = [];
+    const borderSegments = [];
+    if (anyLand) {
+      const interp = (va, vb) => {
+        const den = vb - va;
+        if (Math.abs(den) < 1e-5) return 0.5;
+        return Math.max(0.05, Math.min(0.95, -va / den));
+      };
+      for (let j = 0; j < N; j++) {
+        const wy = y0 + j * step;
+        for (let i = 0; i < N; i++) {
+          const wx = x0 + i * step;
+          const i00 = j * (N + 1) + i;
+          const i10 = i00 + 1;
+          const i01 = i00 + (N + 1);
+          const i11 = i01 + 1;
+
+          const e00 = elev[i00], e10 = elev[i10], e01 = elev[i01], e11 = elev[i11];
+          const b00 = e00 >= 0 ? 1 : 0;
+          const b10 = e10 >= 0 ? 1 : 0;
+          const b11 = e11 >= 0 ? 1 : 0;
+          const b01 = e01 >= 0 ? 1 : 0;
+          const mask = b00 | (b10 << 1) | (b11 << 2) | (b01 << 3);
+
+          if (mask !== 0 && mask !== 15) {
+            const pts = [];
+            if (b00 !== b10) pts.push([wx + step * interp(e00, e10), wy]);
+            if (b10 !== b11) pts.push([wx + step, wy + step * interp(e10, e11)]);
+            if (b01 !== b11) pts.push([wx + step * interp(e01, e11), wy + step]);
+            if (b00 !== b01) pts.push([wx, wy + step * interp(e00, e01)]);
+            if (pts.length >= 2) {
+              coastSegments.push(pts[0][0], pts[0][1], pts[1][0], pts[1][1]);
+              if (pts.length === 4) {
+                coastSegments.push(pts[2][0], pts[2][1], pts[3][0], pts[3][1]);
+              }
+            }
+          }
+
+          const p00 = pol[i00], p10 = pol[i10], p11 = pol[i11], p01 = pol[i01];
+          if (p00 >= 0 && p10 >= 0 && p11 >= 0 && p01 >= 0) {
+            const first = p00;
+            if (p10 !== first || p11 !== first || p01 !== first) {
+              const bpts = [];
+              if (p00 !== p10) bpts.push([wx + step * 0.5, wy]);
+              if (p10 !== p11) bpts.push([wx + step, wy + step * 0.5]);
+              if (p01 !== p11) bpts.push([wx + step * 0.5, wy + step]);
+              if (p00 !== p01) bpts.push([wx, wy + step * 0.5]);
+              if (bpts.length >= 2) {
+                borderSegments.push(bpts[0][0], bpts[0][1], bpts[1][0], bpts[1][1]);
+                if (bpts.length === 4) {
+                  borderSegments.push(bpts[2][0], bpts[2][1], bpts[3][0], bpts[3][1]);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    const res = { coastSegments, borderSegments };
+    this.borderChunkCache.set(key, res);
+    return res;
+  }
+
+  /**
+   * Draw razor-sharp anti-aliased vector borders & coastlines at L2-L4 zoom.
+   */
+  drawChunkVectorBorders(ctx, startCX, endCX, startCY, endCY, isParchment, scale, isTerrain) {
+    if (scale < 0.35) return;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const coastPath = [];
+    const borderPath = [];
+    for (let cy = startCY; cy <= endCY; cy++) {
+      for (let cx = startCX; cx <= endCX; cx++) {
+        const { coastSegments, borderSegments } = this.getChunkVectorContours(cx, cy);
+        for (let i = 0; i < coastSegments.length; i += 4) {
+          coastPath.push(coastSegments[i], coastSegments[i + 1], coastSegments[i + 2], coastSegments[i + 3]);
+        }
+        for (let i = 0; i < borderSegments.length; i += 4) {
+          borderPath.push(borderSegments[i], borderSegments[i + 1], borderSegments[i + 2], borderSegments[i + 3]);
+        }
+      }
+    }
+
+    if (coastPath.length) {
+      ctx.strokeStyle = isParchment ? 'rgba(92, 118, 124, 0.24)' : 'rgba(104, 194, 214, 0.22)';
+      ctx.lineWidth = Math.max(4.5, 5.2 / scale);
+      ctx.beginPath();
+      for (let i = 0; i < coastPath.length; i += 4) {
+        ctx.moveTo(coastPath[i], coastPath[i + 1]);
+        ctx.lineTo(coastPath[i + 2], coastPath[i + 3]);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = isParchment ? 'rgba(46, 32, 20, 0.85)' : 'rgba(10, 16, 22, 0.86)';
+      ctx.lineWidth = Math.max(1.8, 2.0 / scale);
+      ctx.stroke();
+    }
+
+    if (borderPath.length && !isTerrain) {
+      ctx.strokeStyle = isParchment ? 'rgba(138, 92, 46, 0.28)' : 'rgba(218, 186, 116, 0.26)';
+      ctx.lineWidth = Math.max(5.0, 5.8 / scale);
+      ctx.beginPath();
+      for (let i = 0; i < borderPath.length; i += 4) {
+        ctx.moveTo(borderPath[i], borderPath[i + 1]);
+        ctx.lineTo(borderPath[i + 2], borderPath[i + 3]);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = isParchment ? 'rgba(54, 34, 22, 0.88)' : 'rgba(12, 15, 21, 0.90)';
+      ctx.lineWidth = Math.max(2.0, 2.2 / scale);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  /**
+   * Draw seamless world-space micro-PBR ground detail across visible chunks (scale >= 0.70)
+   * so terrain surfaces stay razor-sharp even at L4 (4.5x zoom).
+   */
+  drawVisibleMicroDetail(ctx, minWX, minWY, maxWX, maxWY, startCX, endCX, startCY, endCY, scale, isParchment) {
+    if (scale < 0.70) return;
+    const meadow = this.getMicroTexture('meadow');
+    const rock = this.getMicroTexture('rock');
+    const forest = this.getMicroTexture('forest');
+    const marsh = this.getMicroTexture('marsh');
+    const steppe = this.getMicroTexture('steppe');
+    const snow = this.getMicroTexture('snow');
+    if (!meadow && !rock && !forest) return;
+
+    const alpha = Math.min(0.40, Math.max(0.14, (scale - 0.65) * 0.22));
+    ctx.save();
+    ctx.globalCompositeOperation = isParchment ? 'multiply' : 'soft-light';
+    ctx.globalAlpha = isParchment ? alpha * 0.55 : alpha;
+
+    const tileWorldSpan = scale >= 2.2 ? 256 : 384;
+    for (let cy = startCY; cy <= endCY; cy++) {
+      for (let cx = startCX; cx <= endCX; cx++) {
+        const wx = (cx + 0.5) * CHUNK_SIZE;
+        const wy = (cy + 0.5) * CHUNK_SIZE;
+        const elev = sampleWorldElevation(wx, wy);
+        if (elev < -0.04) continue;
+        const moist = sampleWorldMoisture(wx, wy);
+
+        let tex = meadow;
+        if (elev > 0.62 && snow) tex = snow;
+        else if (elev > 0.36 && rock) tex = rock;
+        else if (wx > 6900 && wx < 8100 && wy > 4300 && wy < 5100 && marsh) tex = marsh;
+        else if ((wx > 10000 || (wx < 6400 && wy > 5200)) && moist < 0.48 && steppe) tex = steppe;
+        else if (moist > 0.56 && forest) tex = forest;
+        if (!tex) continue;
+
+        const pat = ctx.createPattern(tex, 'repeat');
+        if (!pat) continue;
+        if (typeof pat.setTransform === 'function' && typeof DOMMatrix !== 'undefined') {
+          const factor = tileWorldSpan / tex.naturalWidth;
+          pat.setTransform(new DOMMatrix().scale(factor, factor));
+        }
+        ctx.fillStyle = pat;
+        const x0 = Math.max(minWX, cx * CHUNK_SIZE);
+        const y0 = Math.max(minWY, cy * CHUNK_SIZE);
+        const x1 = Math.min(maxWX, (cx + 1) * CHUNK_SIZE);
+        const y1 = Math.min(maxWY, (cy + 1) * CHUNK_SIZE);
+        if (x1 > x0 && y1 > y0) {
+          ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+        }
+      }
+    }
+    ctx.restore();
   }
 
   getOrBakeChunk(cx, cy, lens, sim) {

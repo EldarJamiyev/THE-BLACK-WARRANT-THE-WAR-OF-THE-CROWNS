@@ -25,10 +25,13 @@ import {
   LOCATION_CLASS,
   MAJOR_RIVERS,
   SKELD_ARCHIPELAGO_ISLANDS,
-  getCalibratedPolityVisualPoles
+  getCalibratedPolityVisualPoles,
+  sampleWorldElevation,
+  sampleWorldMoisture
 } from './world-scale-manifest.js';
 import { ROUTE_EDGES, computeCurvedEdgeControlPoints, sampleEdgeCurve } from './province-graph.js';
 import { TerrainChunkBaker } from './terrain-baker.js';
+import { resolveEffectiveBannerUrl } from './heraldry.js';
 
 export const MAP_LENSES = [
   { id: 'political',      label: 'Political',       key: 'Q' },
@@ -171,14 +174,185 @@ export class WorldMapRenderer {
 
     this.terrainBaker = new TerrainChunkBaker(this.world, {
       maxCachedChunks: 64,
-      chunkRenderSize: 128
+      chunkRenderSize: typeof OffscreenCanvas !== 'undefined' ? 256 : 128
     });
 
     this.animTime = 0;
     this.lastFrameRenderMs = 0.8;
     this.lastPlacedLabels = [];
     this.locationImageCache = new Map();
+    this.bannerImgCache = new Map();
+    this.roadCache = null;
+    this.panVelX = 0;
+    this.panVelY = 0;
+    this.zoomAnchorClientX = null;
+    this.zoomAnchorClientY = null;
     this.onAssetLoad = null;
+    this.terrainBaker.onHdTileLoad = () => {
+      if (typeof this.onAssetLoad === 'function') this.onAssetLoad();
+    };
+  }
+
+  getBannerImage(entityId) {
+    if (!entityId || typeof Image === 'undefined') return null;
+    const key = String(entityId).trim().toLowerCase();
+    let rec = this.bannerImgCache.get(key);
+    if (!rec) {
+      const url = resolveEffectiveBannerUrl(key, 'thumb');
+      if (!url) return null;
+      const img = new Image();
+      img.decoding = 'async';
+      rec = { img, loaded: false, failed: false };
+      img.onload = () => {
+        rec.loaded = true;
+        if (typeof this.onAssetLoad === 'function') this.onAssetLoad();
+      };
+      img.onerror = () => {
+        rec.failed = true;
+      };
+      img.src = url;
+      this.bannerImgCache.set(key, rec);
+    }
+    return rec.loaded && !rec.failed && rec.img.naturalWidth > 0 ? rec.img : null;
+  }
+
+  /**
+   * Precompute river polyline segments and road-river bridge crossing coordinates
+   * cleanly once so per-frame road/bridge rendering spends near-zero geometry CPU.
+   */
+  getCachedRoadAndBridgeData() {
+    if (this.roadCache) return this.roadCache;
+    const riverSegs = [];
+    for (const river of MAJOR_RIVERS) {
+      const pts = river.points || [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i];
+        const p1 = pts[i + 1];
+        const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * ((i % 2 === 0 ? 1 : -1) * 0.14);
+        const cpy = (p0.y + p1.y) * 0.5 - (p1.x - p0.x) * ((i % 2 === 0 ? 1 : -1) * 0.14);
+        let px = p0.x, py = p0.y;
+        for (let s = 1; s <= 6; s++) {
+          const t = s / 6;
+          const it = 1 - t;
+          const nx = it * it * p0.x + 2 * it * t * cpx + t * t * p1.x;
+          const ny = it * it * p0.y + 2 * it * t * cpy + t * t * p1.y;
+          riverSegs.push({ x1: px, y1: py, x2: nx, y2: ny, w: (p0.w + p1.w) * 0.5 });
+          px = nx;
+          py = ny;
+        }
+      }
+    }
+
+    const segIntersect = (ax, ay, bx, by, cx, cy, dx, dy) => {
+      const rX = bx - ax, rY = by - ay;
+      const sX = dx - cx, sY = dy - cy;
+      const denom = rX * sY - rY * sX;
+      if (Math.abs(denom) < 1e-6) return null;
+      const t = ((cx - ax) * sY - (cy - ay) * sX) / denom;
+      const u = ((cx - ax) * rY - (cy - ay) * rX) / denom;
+      if (t >= 0.05 && t <= 0.95 && u >= 0 && u <= 1) {
+        return { x: ax + t * rX, y: ay + t * rY, angle: Math.atan2(rY, rX) };
+      }
+      return null;
+    };
+
+    const bridges = [];
+    const checkedSeen = new Set();
+    const allEdges = Array.isArray(this.sim?.graph?.edges) && this.sim.graph.edges.length
+      ? this.sim.graph.edges
+      : ROUTE_EDGES;
+
+    for (let ei = 0; ei < allEdges.length; ei++) {
+      const edge = allEdges[ei];
+      if (edge.tier === 'sea' || edge.tier === 'river') continue;
+      const ek = edge.from < edge.to ? `${edge.from}::${edge.to}` : `${edge.to}::${edge.from}`;
+      if (checkedSeen.has(ek)) continue;
+      checkedSeen.add(ek);
+      const a = this.sim?.graph?.getNode ? this.sim.graph.getNode(edge.from) : null;
+      const b = this.sim?.graph?.getNode ? this.sim.graph.getNode(edge.to) : null;
+      if (!a || !b) continue;
+      let px = a.x, py = a.y;
+      for (let s = 1; s <= 5; s++) {
+        const t = s / 5;
+        const pos = sampleEdgeCurve(a, b, edge, t);
+        let hitFound = false;
+        for (let ri = 0; ri < riverSegs.length; ri++) {
+          const rs = riverSegs[ri];
+          if (Math.max(px, pos.x) < Math.min(rs.x1, rs.x2) - 8 || Math.min(px, pos.x) > Math.max(rs.x1, rs.x2) + 8 ||
+              Math.max(py, pos.y) < Math.min(rs.y1, rs.y2) - 8 || Math.min(py, pos.y) > Math.max(rs.y1, rs.y2) + 8) {
+            continue;
+          }
+          const hit = segIntersect(px, py, pos.x, pos.y, rs.x1, rs.y1, rs.x2, rs.y2);
+          if (hit) {
+            bridges.push({ x: hit.x, y: hit.y, angle: hit.angle, width: rs.w, tier: edge.tier || 'road' });
+            hitFound = true;
+            break;
+          }
+        }
+        px = pos.x;
+        py = pos.y;
+        if (hitFound && !edge.isCanonical) break;
+      }
+    }
+
+    // Spatial bucket of non-canonical feeder edges into 32x16 chunks so L3/L4 renders only visible viewport edges
+    const feederBuckets = new Array(CHUNKS_X * CHUNKS_Y);
+    for (let i = 0; i < feederBuckets.length; i++) feederBuckets[i] = [];
+    for (let ei = 0; ei < allEdges.length; ei++) {
+      const edge = allEdges[ei];
+      if (edge.isCanonical) continue;
+      const a = this.sim?.graph?.getNode ? this.sim.graph.getNode(edge.from) : null;
+      const b = this.sim?.graph?.getNode ? this.sim.graph.getNode(edge.to) : null;
+      if (!a || !b) continue;
+      const minC = Math.max(0, Math.min(CHUNKS_X - 1, Math.floor(Math.min(a.x, b.x) / CHUNK_SIZE)));
+      const maxC = Math.max(0, Math.min(CHUNKS_X - 1, Math.floor(Math.max(a.x, b.x) / CHUNK_SIZE)));
+      const minR = Math.max(0, Math.min(CHUNKS_Y - 1, Math.floor(Math.min(a.y, b.y) / CHUNK_SIZE)));
+      const maxR = Math.max(0, Math.min(CHUNKS_Y - 1, Math.floor(Math.max(a.y, b.y) / CHUNK_SIZE)));
+      for (let r = minR; r <= maxR; r++) {
+        for (let c = minC; c <= maxC; c++) {
+          feederBuckets[r * CHUNKS_X + c].push(edge);
+        }
+      }
+    }
+
+    // Precompute deterministic L3/L4 biome props per chunk (clear of water, rivers & settlements)
+    const propBuckets = new Array(CHUNKS_X * CHUNKS_Y);
+    for (let cy = 0; cy < CHUNKS_Y; cy++) {
+      for (let cx = 0; cx < CHUNKS_X; cx++) {
+        const list = [];
+        for (let s = 0; s < 5; s++) {
+          const hashA = ((cx * 73856093) ^ (cy * 19349663) ^ (s * 83492791)) >>> 0;
+          const hashB = ((cx * 2971215073) ^ (cy * 480636121) ^ (s * 9712341)) >>> 0;
+          const wx = cx * CHUNK_SIZE + 54 + (hashA % (CHUNK_SIZE - 108));
+          const wy = cy * CHUNK_SIZE + 54 + (hashB % (CHUNK_SIZE - 108));
+          const elev = sampleWorldElevation(wx, wy);
+          if (elev < 0.04) continue;
+          // Keep props off settlement centers
+          let nearSet = false;
+          for (let si = 0; si < CANON_SETTLEMENTS.length; si++) {
+            const st = CANON_SETTLEMENTS[si];
+            if (Math.hypot(st.x - wx, st.y - wy) < 115) {
+              nearSet = true;
+              break;
+            }
+          }
+          if (nearSet) continue;
+          const moist = sampleWorldMoisture(wx, wy);
+          let kind = null;
+          if (elev > 0.50) kind = 'alpine-crag';
+          else if (wx > 6950 && wx < 8050 && wy > 4320 && wy < 5080) kind = 'marsh-reeds';
+          else if (moist > 0.56) kind = wy < 3650 ? (elev > 0.34 ? 'pine-snow' : 'pine-dense') : (wx > 7800 && wy > 4900 ? 'oak-forest' : 'pine-dense');
+          else if (elev < 0.24 && moist >= 0.42 && wx < 10500 && (s % 2 === 0)) kind = 'farmland-plots';
+          if (kind) {
+            list.push({ x: wx, y: wy, kind, scaleMul: 0.85 + ((hashA % 35) / 100) });
+          }
+        }
+        propBuckets[cy * CHUNKS_X + cx] = list;
+      }
+    }
+
+    this.roadCache = { bridges, feederBuckets, propBuckets };
+    return this.roadCache;
   }
 
   getLocationArtworkImage(artPath) {
@@ -516,11 +690,11 @@ export class WorldMapRenderer {
     const hasColorPlates = this.terrainBaker.hasReliefPlates('relief-color');
     const hasShadePlates = this.terrainBaker.hasReliefPlates('relief-shade');
 
-    // 1. Base 4K Blender Cycles PBR Relief Plates (or Illuminated Parchment Atlas) + CK3 Borders
+    // 1. Base 4K -> 8K Blender Cycles PBR Relief Plates (or Illuminated Parchment Atlas) + CK3 Tint
     if (isParchment && hasShadePlates) {
       ctx.fillStyle = '#c8bfaa';
       ctx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
-      this.terrainBaker.drawReliefPlates(ctx, 'relief-shade', minWX, minWY, maxWX, maxWY);
+      this.terrainBaker.drawReliefPlates(ctx, 'relief-shade', minWX, minWY, maxWX, maxWY, this.scale);
       ctx.fillStyle = 'rgba(222, 204, 166, 0.34)';
       ctx.fillRect(minWX, minWY, maxWX - minWX, maxWY - minWY);
       const polOverlay = this.terrainBaker.getPoliticalOverlaySurface('parchment_atlas', this.sim);
@@ -528,6 +702,7 @@ export class WorldMapRenderer {
         ctx.save();
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
+        ctx.globalAlpha = this.scale >= 0.65 ? 0.52 : 1.0;
         ctx.drawImage(polOverlay, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
         ctx.restore();
       }
@@ -544,12 +719,14 @@ export class WorldMapRenderer {
         ctx.restore();
       }
     } else if (hasColorPlates) {
-      this.terrainBaker.drawReliefPlates(ctx, 'relief-color', minWX, minWY, maxWX, maxWY);
+      this.terrainBaker.drawReliefPlates(ctx, 'relief-color', minWX, minWY, maxWX, maxWY, this.scale);
       const polOverlay = this.terrainBaker.getPoliticalOverlaySurface(this.lens, this.sim);
       if (polOverlay) {
         ctx.save();
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
+        // Soften coarse 2048px raster overlay when razor-sharp vector borders take over at L2-L4
+        ctx.globalAlpha = this.scale >= 0.45 ? 0.56 : 1.0;
         ctx.drawImage(polOverlay, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
         ctx.restore();
       }
@@ -564,11 +741,14 @@ export class WorldMapRenderer {
       }
     }
 
-    // 2. Tier 3 & Tier 4 LRU 512×512 Offscreen Chunk Detail Overlay
+    // 2. Tier 2.5-L4 Seamless CC0 Micro-PBR Ground Detail & Vector Borders/Coastlines
     const startCX = Math.max(0, Math.floor(minWX / CHUNK_SIZE));
     const endCX = Math.min(CHUNKS_X - 1, Math.floor(maxWX / CHUNK_SIZE));
     const startCY = Math.max(0, Math.floor(minWY / CHUNK_SIZE));
     const endCY = Math.min(CHUNKS_Y - 1, Math.floor(maxWY / CHUNK_SIZE));
+
+    this.terrainBaker.drawVisibleMicroDetail(ctx, minWX, minWY, maxWX, maxWY, startCX, endCX, startCY, endCY, this.scale, isParchment);
+    this.terrainBaker.drawChunkVectorBorders(ctx, startCX, endCX, startCY, endCY, isParchment, this.scale, this.lens === 'terrain');
 
     if (tier >= 3 || (this.lens === 'locations_24k' && this.scale >= 0.55)) {
       for (let cy = startCY; cy <= endCY; cy++) {
@@ -606,10 +786,10 @@ export class WorldMapRenderer {
       ctx.stroke();
     }
 
-    // 4. Cubic Bezier Meandering River Systems & 5-Channel Ordel Estuary Delta (Refined over carved channels)
+    // 4. Multi-Pass Sculpted River Channels, Pebble Shoals & Current Ribbons
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    const riverScaleNorm = Math.max(0.55, Math.sqrt(this.scale) * 1.15);
+    const riverScaleNorm = Math.max(0.45, Math.sqrt(this.scale) * 1.10);
     for (const river of MAJOR_RIVERS) {
       const pts = river.points;
       if (pts.length < 2) continue;
@@ -617,36 +797,59 @@ export class WorldMapRenderer {
       for (let i = 0; i < pts.length - 1; i++) {
         const p0 = pts[i];
         const p1 = pts[i + 1];
+        if (Math.max(p0.x, p1.x) < minWX - 120 || Math.min(p0.x, p1.x) > maxWX + 120 ||
+            Math.max(p0.y, p1.y) < minWY - 120 || Math.min(p0.y, p1.y) > maxWY + 120) {
+          continue;
+        }
         const segW = ((p0.w + p1.w) * 0.5) / riverScaleNorm;
         const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * ((i % 2 === 0 ? 1 : -1) * 0.14);
         const cpy = (p0.y + p1.y) * 0.5 - (p1.x - p0.x) * ((i % 2 === 0 ? 1 : -1) * 0.14);
 
-        ctx.strokeStyle = isParchment ? 'rgba(38, 46, 48, 0.72)' : 'rgba(10, 24, 34, 0.72)';
-        ctx.lineWidth = segW * 1.25;
+        // Pass 1: Riparian dark bank / carved shadow
+        ctx.strokeStyle = isParchment ? 'rgba(54, 42, 30, 0.58)' : 'rgba(8, 18, 26, 0.80)';
+        ctx.lineWidth = segW * 1.52;
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
         ctx.quadraticCurveTo(cpx, cpy, p1.x, p1.y);
         ctx.stroke();
 
-        ctx.strokeStyle = isParchment ? 'rgba(72, 108, 118, 0.76)' : 'rgba(66, 138, 168, 0.62)';
-        ctx.lineWidth = segW * 0.72;
+        // Pass 2: Pebbled/muddy shoreline verge
+        if (tier >= 2) {
+          ctx.strokeStyle = isParchment ? 'rgba(136, 118, 86, 0.55)' : 'rgba(42, 62, 68, 0.65)';
+          ctx.lineWidth = segW * 1.16;
+          ctx.stroke();
+        }
+
+        // Pass 3: Deep sapphire water channel
+        ctx.strokeStyle = isParchment ? 'rgba(66, 102, 112, 0.84)' : 'rgba(28, 86, 114, 0.90)';
+        ctx.lineWidth = segW * 0.86;
+        ctx.stroke();
+
+        // Pass 4: Crisp center flow highlight + animated wave glints
+        ctx.strokeStyle = isParchment ? 'rgba(116, 152, 158, 0.56)' : 'rgba(78, 166, 198, 0.58)';
+        ctx.lineWidth = segW * 0.36;
         ctx.stroke();
       }
-      // Living-world river & estuary current glints (Tier 2+)
       if (tier >= 2) {
+        ctx.strokeStyle = isParchment ? 'rgba(248, 240, 218, 0.34)' : 'rgba(198, 238, 252, 0.42)';
+        ctx.lineWidth = Math.max(1.4, 1.4 / this.scale);
         for (let i = 0; i < pts.length - 1; i++) {
           const p0 = pts[i];
           const p1 = pts[i + 1];
-          const phase = ((this.animTime * 0.24) + i * 0.37) % 1;
+          const phase = ((this.animTime * 0.22) + i * 0.37) % 1;
           const ip = 1 - phase;
           const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * ((i % 2 === 0 ? 1 : -1) * 0.14);
           const cpy = (p0.y + p1.y) * 0.5 - (p1.x - p0.x) * ((i % 2 === 0 ? 1 : -1) * 0.14);
           const gx = ip * ip * p0.x + 2 * ip * phase * cpx + phase * phase * p1.x;
           const gy = ip * ip * p0.y + 2 * ip * phase * cpy + phase * phase * p1.y;
-          ctx.fillStyle = isParchment ? 'rgba(248, 240, 218, 0.35)' : 'rgba(182, 232, 248, 0.42)';
+          const tx = 2 * ip * (cpx - p0.x) + 2 * phase * (p1.x - cpx);
+          const ty = 2 * ip * (cpy - p0.y) + 2 * phase * (p1.y - cpy);
+          const len = Math.max(1, Math.hypot(tx, ty));
+          const rLen = Math.max(8, 12 / this.scale);
           ctx.beginPath();
-          ctx.arc(gx, gy, Math.max(2.0, 1.5 / this.scale), 0, Math.PI * 2);
-          ctx.fill();
+          ctx.moveTo(gx - (tx / len) * rLen, gy - (ty / len) * rLen);
+          ctx.lineTo(gx + (tx / len) * rLen, gy + (ty / len) * rLen);
+          ctx.stroke();
         }
       }
     }

@@ -268,7 +268,7 @@ def build_hd_relief_material(img_dem, img_biome):
     col_snow = mix_rgba(nt, snow_mask.outputs['Result'], col_cliffs, snow_target)
 
     ao = nodes.new('ShaderNodeAmbientOcclusion')
-    ao.samples = 8
+    ao.samples = 4
     ao.inputs['Distance'].default_value = 0.25
     links.new(col_snow, ao.inputs['Color'])
     ao_shadowed = mix_rgba(nt, ao.outputs['AO'], (0.04, 0.045, 0.05, 1.0), ao.outputs['Color'])
@@ -349,6 +349,39 @@ def render_tile_grid(terrain_obj, mat, out_dir, prefix, cols, rows):
     bpy.data.objects.remove(cam_obj, do_unlink=True)
 
 
+def derive_4x2_overview_from_8x4(hd_dir, plates_dir, prefix='relief-color', tile_px=1024):
+    """Synthesize 4x2 (4096x2048) Tier-A overview WebPs by cleanly downsampling 8x4 (8192x4096) HD tiles in <1s."""
+    scene = bpy.context.scene
+    scene.render.image_settings.file_format = 'WEBP'
+    scene.render.image_settings.quality = 90
+    half = tile_px // 2
+    for orow in range(2):
+        for ocol in range(4):
+            canvas = np.zeros((tile_px, tile_px, 4), dtype=np.float32)
+            for dr in range(2):
+                for dc in range(2):
+                    hr = orow * 2 + dr
+                    hc = ocol * 2 + dc
+                    p = os.path.join(hd_dir, f'{prefix}-r{hr}-c{hc}.webp')
+                    if not os.path.exists(p):
+                        continue
+                    im = bpy.data.images.load(p, check_existing=False)
+                    arr = np.array(im.pixels[:], dtype=np.float32).reshape((tile_px, tile_px, 4))
+                    ds = arr.reshape(half, 2, half, 2, 4).mean(axis=(1, 3))
+                    # Top dr=0 sits at upper half (index half..tile_px in Blender bottom-to-top buffer)
+                    y0 = (1 - dr) * half
+                    x0 = dc * half
+                    canvas[y0:y0 + half, x0:x0 + half, :] = ds
+                    bpy.data.images.remove(im)
+            out_path = os.path.join(plates_dir, f'{prefix}-r{orow}-c{ocol}.webp')
+            out_im = bpy.data.images.new(f'Ov_{orow}_{ocol}', width=tile_px, height=tile_px, alpha=True)
+            out_im.pixels.foreach_set(canvas.ravel())
+            out_im.filepath_raw = out_path
+            out_im.file_format = 'WEBP'
+            out_im.save()
+            bpy.data.images.remove(out_im)
+
+
 def build_shade_mat():
     mat = bpy.data.materials.new('ReliefHDShadeMat')
     mat.use_nodes = True
@@ -364,10 +397,10 @@ def build_shade_mat():
     tc = nodes.new('ShaderNodeTexCoord')
     noise = nodes.new('ShaderNodeTexNoise')
     noise.inputs['Scale'].default_value = 125.0
-    noise.inputs['Detail'].default_value = 10.0
+    noise.inputs['Detail'].default_value = 8.0
     links.new(tc.outputs['Object'], noise.inputs['Vector'])
     ao = nodes.new('ShaderNodeAmbientOcclusion')
-    ao.samples = 8
+    ao.samples = 4
     ao.inputs['Distance'].default_value = 0.24
     ao.inputs['Color'].default_value = (0.95, 0.93, 0.89, 1.0)
     ao_col = mix_rgba(nt, ao.outputs['AO'], (0.36, 0.33, 0.29, 1.0), ao.outputs['Color'])
@@ -384,19 +417,21 @@ def build_shade_mat():
 if __name__ == '__main__':
     t0 = time.time()
     clear_scene()
-    setup_agx_studio(samples=10, use_transparent=False, fmt='WEBP', quality=90, contrast_look=True)
+    setup_agx_studio(samples=5, use_transparent=False, fmt='WEBP', quality=88, contrast_look=True)
     add_nw_terrain_lights()
     dem, masks, img_dem, img_biome = build_dem_images()
     terrain_obj = build_hd_terrain_mesh(dem, masks)
     mat_color = build_hd_relief_material(img_dem, img_biome)
     mat_shade = build_shade_mat()
 
-    print('Rendering 4K (4x2) overview color + shade plates...')
-    render_tile_grid(terrain_obj, mat_color, PLATES_DIR, 'relief-color', cols=4, rows=2)
-    render_tile_grid(terrain_obj, mat_shade, PLATES_DIR, 'relief-shade', cols=4, rows=2)
-
     print('Rendering 8K (8x4 = 32 tiles) HD zoom relief plates...')
     render_tile_grid(terrain_obj, mat_color, HD_PLATES_DIR, 'relief-color', cols=8, rows=4)
+    print('Deriving 4K (4x2) overview color plates from 8K tiles...')
+    derive_4x2_overview_from_8x4(HD_PLATES_DIR, PLATES_DIR, 'relief-color', TILE_PX)
+
+    print('Rendering 4K (4x2) Parchment shade relief plates...')
+    bpy.context.scene.cycles.samples = 4
+    render_tile_grid(terrain_obj, mat_shade, PLATES_DIR, 'relief-shade', cols=4, rows=2)
 
     stitch_4x2_plates_preview(PLATES_DIR, 'relief-color', os.path.join(SCRATCH_DIR, 'preview_world_hd.png'))
-    print(f'Completed 4K + 8K terrain plate pyramid in {time.time() - t0:.1f}s!')
+    print(f'Completed 8K + 4K terrain plate pyramid in {time.time() - t0:.1f}s!')
