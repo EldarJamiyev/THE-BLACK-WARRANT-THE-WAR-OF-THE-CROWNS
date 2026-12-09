@@ -2009,18 +2009,24 @@ class BlackWarrantApp {
       resentment: prevDir.rivalry ?? prevRec.resentment ?? 10
     };
     this.renderActiveParley();
-    const res = await this.roleplay.submitPlayerMessage(
-      charId,
-      isContinue ? '*waits quietly, watching how they continue*' : trimmed,
-      this.parleyBridgeState.attachedEvidenceIds,
-      this.activeStance,
-      {
-        rpMode: isContinue ? 'do' : rpMode,
-        allowEmptyContinue: isContinue,
-        allowOfflineFallback: Boolean(extraOpts.allowOfflineFallback)
-      }
-    );
-    this.parleyBridgeState.isLoading = false;
+    let res = null;
+    try {
+      res = await this.roleplay.submitPlayerMessage(
+        charId,
+        isContinue ? '*waits quietly, watching how they continue*' : trimmed,
+        this.parleyBridgeState.attachedEvidenceIds,
+        this.activeStance,
+        {
+          rpMode: isContinue ? 'do' : rpMode,
+          allowEmptyContinue: isContinue,
+          allowOfflineFallback: Boolean(extraOpts.allowOfflineFallback)
+        }
+      );
+    } catch (err) {
+      res = { error: true, errorCode: 500, errorMessage: err?.message || 'Cognitive Parley invocation failed.' };
+    } finally {
+      this.parleyBridgeState.isLoading = false;
+    }
     if (res?.error) {
       this.parleyBridgeState.lastError = { code: res.errorCode, message: res.errorMessage };
     } else if (res) {

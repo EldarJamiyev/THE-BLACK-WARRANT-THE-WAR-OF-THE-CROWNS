@@ -4961,7 +4961,7 @@ test('83. Phase 4-5 CK3 Tooltips, Universal Search Palette, A* Route Preview & R
   const leftRail = renderLeftRailHTML(sim, null);
   assert.ok(leftRail.includes('rail-divider'), 'Left rail must be grouped into visual tiers');
 
-  const css = fs.readFileSync(path.resolve(process.cwd(), 'game/game.css'), 'utf8');
+  const css = fs.readFileSync(new URL('../game/game.css', import.meta.url), 'utf8');
   assert.ok(css.includes('.right-outliner.mobile-open'), 'Mobile Atlas bottom-sheet recovery CSS missing');
   assert.ok(!css.includes('.right-outliner { display: none; }'), 'Old mobile display:none rule must not hide Atlas');
 });

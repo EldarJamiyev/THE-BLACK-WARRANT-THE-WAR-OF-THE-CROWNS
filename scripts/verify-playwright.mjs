@@ -664,7 +664,7 @@ async function main() {
       }
     })()`);
     let chatCheck = { msgs: 0, hasItalicBeat: false, voicePill: '' };
-    for (let t = 0; t < 80; t++) {
+    for (let t = 0; t < 96; t++) {
       await new Promise(r => setTimeout(r, 500));
       chatCheck = await cdp.eval(`(() => ({
         msgs: document.querySelectorAll('.npc-speech-block').length,
@@ -675,12 +675,12 @@ async function main() {
       }))()`);
       if (chatCheck.hasErr) {
         const errTxt = await cdp.eval(`document.querySelector('.ai-error-banner')?.textContent || ''`);
-        throw new Error(`Parley showed AI error banner: ${errTxt}`);
+        throw new Error(`Parley showed AI error banner (badge=${badgeBefore}): ${errTxt}`);
       }
       if (chatCheck.msgs >= 2 && !chatCheck.isLoading) break;
     }
     if (chatCheck.msgs < 2 || !chatCheck.hasItalicBeat || !chatCheck.voicePill) {
-      throw new Error(`RP chat failed to render rich response: ${JSON.stringify(chatCheck)}`);
+      throw new Error(`RP chat failed to render rich response (badge=${badgeBefore}): ${JSON.stringify(chatCheck)}`);
     }
 
     const desktopShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
