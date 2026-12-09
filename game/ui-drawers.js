@@ -970,7 +970,14 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             </button>
           </div>
         `).join('')}
-        <button type="button" class="cmd-btn" data-action="repair-equipment">Repair Active Outfit at Ironvale Forge</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;margin-bottom:8px;background:#0e121a;border:1px solid rgba(255,255,255,0.08);border-radius:4px;font-size:12px">
+          <span>Smelted Iron Repair Stock</span>
+          <strong class="tabular" style="color:${(log.equipment.ironRepairStockT || 0) < 2 ? '#e27b7e' : 'var(--gold-bright)'}">${Number(log.equipment.ironRepairStockT || 0).toFixed(1)} t</strong>
+        </div>
+        <div class="action-row" style="margin-top:0">
+          <button type="button" class="cmd-btn" data-action="repair-equipment">Repair Active Outfit at Ironvale Forge</button>
+          <button type="button" class="cmd-btn" data-action="buy-iron-stock" data-tonnes="5">Buy +5 t Repair Iron</button>
+        </div>
       </div>
     `;
   }

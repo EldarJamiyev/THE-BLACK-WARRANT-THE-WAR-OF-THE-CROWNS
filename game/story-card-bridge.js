@@ -183,6 +183,23 @@ function classifyCardCategory(raw, surveyCode) {
   return 'polity';
 }
 
+function classifyCardClearance(raw, category, surveyCode, title = '', keys = '', type = '') {
+  if (raw?.isSpoiler === true) return 'restricted_secret';
+  const secText = `${title} ${keys} ${type}`.toLowerCase();
+  if (/\b(veiled court|cassian|seven seals|assassination|poison|conspiracy|secret|blackmail|smuggler|cipher)\b/.test(secText)) {
+    return 'restricted_secret';
+  }
+  if (category === 'pillar' || /\b(garamov survey|watch station|infirmary|garrison|frontier pillar|cairn|blackthorne keep)\b/.test(secText)) {
+    return 'domain_internal';
+  }
+  return 'public_canon';
+}
+
+function tokenizeCardTerms(text = '') {
+  const parts = String(text || '').toLowerCase().match(/[a-z0-9]{3,}|[pg]-\d{2,3}/g) || [];
+  return [...new Set(parts)];
+}
+
 export class StoryCardBridge {
   constructor() {
     this.coreCards = STORY_CARDS;
@@ -199,10 +216,17 @@ export class StoryCardBridge {
       excerpt: raw.summary || raw.entry,
       category: 'polity',
       source: 'political_register',
+      clearanceTier: 'public_canon',
+      isSpoiler: false,
+      isPinned: false,
+      showInStoryCards: true,
       surveyCode: null,
       searchText: `${raw.title} ${raw.keys || ''} ${raw.type || ''} ${raw.entry}`.toLowerCase()
     }));
     this.bySurveyCode = new Map();
+    this.byId = new Map();
+    this.tokenIndex = new Map();
+    this.indexedCardCount = 0;
     this.loaded = false;
   }
 
@@ -222,9 +246,30 @@ export class StoryCardBridge {
     return this.coreCards.length + this.extendedCards.length;
   }
 
-  getGroundedCanonSnippet(characterName = '', topicOrPrompt = '') {
+  isCardAuthorizedForSpeaker(card, clearance = null) {
+    if (!card) return false;
+    if (!clearance || clearance.ignoreClearance) return true;
+    const tier = card.clearanceTier || 'public_canon';
+    if (tier === 'public_canon') return true;
+    const attachedIds = clearance.attachedCardIds;
+    if (attachedIds && attachedIds.has && attachedIds.has(card.id)) return true;
+
+    const polityId = String(clearance.polityId || '').toLowerCase();
+    const spyOnGaramov = Number(clearance.spyOnGaramov || 0);
+    if (tier === 'domain_internal') {
+      return polityId === 'garamov_domain' || spyOnGaramov >= 45;
+    }
+
+    // restricted_secret
+    const knownSecretsText = String(clearance.knownSecretsText || '').toLowerCase();
+    if (!knownSecretsText) return false;
+    const keyTokens = tokenizeCardTerms(`${card.title} ${card.keys}`).filter(t => t.length >= 5);
+    return keyTokens.some(tok => knownSecretsText.includes(tok));
+  }
+
+  getGroundedCanonSnippet(characterName = '', topicOrPrompt = '', clearance = null) {
     const query = `${characterName || ''} ${topicOrPrompt || ''}`.trim();
-    const matches = this.getCardsForEntity(query, 2);
+    const matches = this.getCardsForEntity(query, 6, clearance).slice(0, 2);
     const cardSnippets = matches.length > 0
       ? matches.map(c => `${c.title}: ${getCardExcerpt(c, query, 220)}`)
       : this.coreCards.slice(0, 2).map(c => `${c.title}: ${getCardExcerpt(c.summary || '', query, 200)}`);
@@ -232,13 +277,60 @@ export class StoryCardBridge {
     return [...cardSnippets, ...bookSnippets];
   }
 
+  _indexCardTokens(card, poolSlot) {
+    const terms = tokenizeCardTerms(`${card.title} ${card.keys} ${card.type} ${card.surveyCode || ''}`);
+    for (const tok of terms) {
+      let bucket = this.tokenIndex.get(tok);
+      if (!bucket) {
+        bucket = [];
+        this.tokenIndex.set(tok, bucket);
+      }
+      bucket.push(poolSlot);
+    }
+  }
+
+  buildInvertedIndexSync() {
+    this.tokenIndex.clear();
+    const pool = [...this.extendedCards, ...this.politicalRegisterCards];
+    for (let i = 0; i < pool.length; i++) {
+      this._indexCardTokens(pool[i], i);
+    }
+    this.indexedCardCount = pool.length;
+  }
+
+  scheduleIdleInvertedIndex(chunkSize = 90) {
+    this.tokenIndex.clear();
+    this.indexedCardCount = 0;
+    const pool = [...this.extendedCards, ...this.politicalRegisterCards];
+    let cursor = 0;
+    const pump = (deadline) => {
+      const start = performance.now();
+      while (cursor < pool.length) {
+        const end = Math.min(pool.length, cursor + chunkSize);
+        for (; cursor < end; cursor++) {
+          this._indexCardTokens(pool[cursor], cursor);
+        }
+        this.indexedCardCount = cursor;
+        if (deadline && typeof deadline.timeRemaining === 'function' && deadline.timeRemaining() < 4) break;
+        if (performance.now() - start > 8) break;
+      }
+      if (cursor < pool.length) {
+        if (typeof requestIdleCallback === 'function') requestIdleCallback(pump, { timeout: 200 });
+        else setTimeout(() => pump(null), 16);
+      }
+    };
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(pump, { timeout: 200 });
+    else this.buildInvertedIndexSync();
+  }
+
   /**
    * Ingest an array of raw story cards from adventure-USN2mtkSgpdm-story-cards-548.json.
    */
-  ingestArray(rawArray = []) {
+  ingestArray(rawArray = [], options = {}) {
     if (!Array.isArray(rawArray)) return 0;
     this.extendedCards = [];
     this.bySurveyCode.clear();
+    this.byId.clear();
 
     for (let i = 0; i < rawArray.length; i++) {
       const raw = rawArray[i] || {};
@@ -249,6 +341,7 @@ export class StoryCardBridge {
       const description = String(raw.description || getCardExcerpt(entry, '', 180)).trim();
       const surveyCode = extractSurveyCode(title, keys, entry);
       const category = classifyCardCategory(raw, surveyCode);
+      const clearanceTier = classifyCardClearance(raw, category, surveyCode, title, keys, type);
       const isOversized = entry.length > OVERSIZED_CARD_THRESHOLD;
       const chunks = Object.freeze(isOversized ? chunkCardText(entry, DEFAULT_CARD_CHUNK_CHARS) : [entry]);
       const excerpt = getCardExcerpt({ entry, chunks }, '', 420);
@@ -266,11 +359,16 @@ export class StoryCardBridge {
         isOversized,
         chunks,
         category,
+        clearanceTier,
+        isSpoiler: Boolean(raw.isSpoiler),
+        isPinned: Boolean(raw.isPinned),
+        showInStoryCards: raw.showInStoryCards !== false,
         surveyCode,
         searchText: `${title} ${keys} ${type} ${entry}`.toLowerCase()
       });
 
       this.extendedCards.push(card);
+      this.byId.set(card.id, card);
 
       if (surveyCode && !this.bySurveyCode.has(surveyCode)) {
         this.bySurveyCode.set(surveyCode, card);
@@ -286,17 +384,22 @@ export class StoryCardBridge {
     }
 
     this.loaded = this.extendedCards.length > 0;
+    if (options.deferIndex && typeof requestIdleCallback === 'function') {
+      this.scheduleIdleInvertedIndex();
+    } else {
+      this.buildInvertedIndexSync();
+    }
     return this.extendedCards.length;
   }
 
   /**
    * Load the 548-card JSON from a static relative URL in the browser (or Node fallback).
    */
-  async loadFromStaticJSON(url = './adventure-USN2mtkSgpdm-story-cards-548.json') {
-    return this.loadFromUrl(url);
+  async loadFromStaticJSON(url = './adventure-USN2mtkSgpdm-story-cards-548.json', options = {}) {
+    return this.loadFromUrl(url, options);
   }
 
-  async loadFromUrl(url = './adventure-USN2mtkSgpdm-story-cards-548.json') {
+  async loadFromUrl(url = './adventure-USN2mtkSgpdm-story-cards-548.json', options = {}) {
     if (this.loaded && this.extendedCards.length === 548) {
       return this.extendedCards.length;
     }
@@ -305,7 +408,7 @@ export class StoryCardBridge {
         const res = await fetch(url);
         if (res.ok) {
           const data = await res.json();
-          return this.ingestArray(data);
+          return this.ingestArray(data, options);
         }
       }
     } catch {
@@ -316,7 +419,7 @@ export class StoryCardBridge {
       const cleanPath = url.replace(/^\.\//, '');
       if (fs.existsSync(cleanPath)) {
         const raw = JSON.parse(fs.readFileSync(cleanPath, 'utf8'));
-        return this.ingestArray(raw);
+        return this.ingestArray(raw, options);
       }
     } catch {
       // Static browser environment without Node fs
@@ -340,15 +443,28 @@ export class StoryCardBridge {
   /**
    * Retrieve relevant Story Cards for a character, settlement, or polity name.
    */
-  getCardsForEntity(entityNameOrQuery, limit = 8) {
+  getCardsForEntity(entityNameOrQuery, limit = 8, clearance = null) {
     if (!entityNameOrQuery) return [];
     const q = String(entityNameOrQuery).trim().toLowerCase();
     if (!q) return [];
-    const tokens = q.split(/\s+/).filter(t => t.length >= 3);
+    const tokens = tokenizeCardTerms(q);
+
+    const pool = [...this.extendedCards, ...this.politicalRegisterCards];
+    let candidateSlots = null;
+    if (this.tokenIndex.size > 0 && this.indexedCardCount >= pool.length && tokens.length > 0) {
+      const slotSet = new Set();
+      for (const tok of tokens) {
+        const list = this.tokenIndex.get(tok);
+        if (list) {
+          for (let i = 0; i < list.length; i++) slotSet.add(list[i]);
+        }
+      }
+      if (slotSet.size > 0) candidateSlots = slotSet;
+    }
 
     const scored = [];
-    const pool = [...this.extendedCards, ...this.politicalRegisterCards];
-    for (const card of pool) {
+    const scanSlot = (card) => {
+      if (clearance && !this.isCardAuthorizedForSpeaker(card, clearance)) return;
       let score = 0;
       const titleLower = card.title.toLowerCase();
       const keysLower = card.keys.toLowerCase();
@@ -360,8 +476,19 @@ export class StoryCardBridge {
         else if (keysLower.includes(tok)) score += 2;
         else if (card.searchText.includes(tok)) score += 1;
       }
-      if (score > 0) {
-        scored.push({ card, score });
+      if (score > 0) scored.push({ card, score });
+    };
+
+    if (candidateSlots) {
+      for (const slot of candidateSlots) {
+        const card = pool[slot];
+        if (card) scanSlot(card);
+      }
+    }
+    if (scored.length < limit) {
+      const seenIds = new Set(scored.map(s => s.card.id));
+      for (const card of pool) {
+        if (!seenIds.has(card.id)) scanSlot(card);
       }
     }
 
@@ -385,8 +512,20 @@ export class StoryCardBridge {
     if (!q) {
       results = pool.slice(0, limit);
     } else {
+      const tokens = tokenizeCardTerms(q);
+      const exactPool = [];
+      if (this.tokenIndex.size > 0 && this.indexedCardCount >= this.extendedCards.length && tokens.length === 1 && cat === 'all') {
+        const list = this.tokenIndex.get(tokens[0]);
+        if (list) {
+          for (let i = 0; i < list.length; i++) {
+            const c = this.extendedCards[list[i]];
+            if (c) exactPool.push(c);
+          }
+        }
+      }
+      const scanTarget = exactPool.length >= Math.min(limit, 8) ? exactPool : pool;
       const scored = [];
-      for (const c of pool) {
+      for (const c of scanTarget) {
         let score = 0;
         if (c.surveyCode && c.surveyCode.toLowerCase() === q) score += 20;
         if (c.title.toLowerCase().includes(q)) score += 10;

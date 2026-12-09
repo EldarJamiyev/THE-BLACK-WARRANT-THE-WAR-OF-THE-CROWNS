@@ -74,6 +74,8 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
     treasurySM: Math.round(simState.economy?.treasurySM || 0),
     bannerMobilized: simState.logistics?.blackBanner?.mobilizedStrength || 200,
     schemaVersion: simState.meta?.schemaVersion || 4,
+    dailyChecksum: simState.meta?.lastDailyChecksum || null,
+    invariantOk: simState.meta?.lastInvariantStatus?.ok !== false,
     stateJson,
     data: stateJson
   };
@@ -128,8 +130,8 @@ export async function loadGameSlot(slotId, optionsOrStorage = null) {
         if (rec && typeof rec.stateJson === 'string') {
           try {
             const state = JSON.parse(rec.stateJson);
-            if (!state || typeof state !== 'object' || !state.meta) {
-              return { ok: false, slotId, record: null, error: 'Saved campaign archive is incomplete or missing meta header.' };
+            if (!state || typeof state !== 'object' || !state.meta || !state.economy || !state.logistics) {
+              return { ok: false, slotId, record: null, error: 'Saved campaign archive is incomplete or missing core headers.' };
             }
             return { ...rec, ok: true, state, data: rec.stateJson };
           } catch (parseErr) {

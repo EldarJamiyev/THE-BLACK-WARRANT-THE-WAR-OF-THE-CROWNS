@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolveCharacterVoiceCast } from './game/npc-dossiers.js';
@@ -1118,6 +1119,73 @@ function verifyProtectedApiRequest(req) {
   return { ok: true };
 }
 
+const COMPRESSIBLE_EXTS = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg']);
+const STATIC_COMPRESS_CACHE = new Map();
+
+function negotiateEncoding(req) {
+  const raw = String(req.headers['accept-encoding'] || '').toLowerCase();
+  if (raw.includes('br')) return 'br';
+  if (raw.includes('gzip')) return 'gzip';
+  return null;
+}
+
+function sendStaticCompressedOrRaw(req, res, filePath, stats, ext, baseHeaders) {
+  const etag = `W/"${stats.size}-${Math.floor(stats.mtimeMs)}"`;
+  const headers = {
+    ...baseHeaders,
+    ETag: etag,
+    Vary: 'Accept-Encoding'
+  };
+  const ifNoneMatch = String(req.headers['if-none-match'] || '');
+  if (ifNoneMatch && ifNoneMatch === etag) {
+    res.writeHead(304, headers);
+    res.end();
+    return;
+  }
+
+  const enc = COMPRESSIBLE_EXTS.has(ext) && stats.size >= 1024 ? negotiateEncoding(req) : null;
+  if (!enc) {
+    res.writeHead(200, headers);
+    fs.createReadStream(filePath).pipe(res);
+    return;
+  }
+
+  const cacheKey = `${filePath}|${Math.floor(stats.mtimeMs)}|${enc}`;
+  const cached = STATIC_COMPRESS_CACHE.get(cacheKey);
+  if (cached) {
+    res.writeHead(200, { ...headers, 'Content-Encoding': enc, 'Content-Length': cached.length });
+    res.end(cached);
+    return;
+  }
+
+  fs.readFile(filePath, (readErr, rawBuf) => {
+    if (readErr) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Internal Error');
+      return;
+    }
+    const done = (zErr, outBuf) => {
+      if (zErr || !outBuf || outBuf.length >= rawBuf.length) {
+        res.writeHead(200, headers);
+        res.end(rawBuf);
+        return;
+      }
+      if (STATIC_COMPRESS_CACHE.size >= 48) {
+        const oldest = STATIC_COMPRESS_CACHE.keys().next().value;
+        if (oldest) STATIC_COMPRESS_CACHE.delete(oldest);
+      }
+      STATIC_COMPRESS_CACHE.set(cacheKey, outBuf);
+      res.writeHead(200, { ...headers, 'Content-Encoding': enc, 'Content-Length': outBuf.length });
+      res.end(outBuf);
+    };
+    if (enc === 'br') {
+      zlib.brotliCompress(rawBuf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } }, done);
+    } else {
+      zlib.gzip(rawBuf, { level: 6 }, done);
+    }
+  });
+}
+
 const server = http.createServer(async (req, res) => {
   if (!req.url) {
     res.writeHead(400);
@@ -1335,21 +1403,41 @@ const server = http.createServer(async (req, res) => {
         const injected = /<head[^>]*>/i.test(html)
           ? html.replace(/<head[^>]*>/i, (m) => `${m}\n  ${metaTag}\n  ${bannerScript}`)
           : `${metaTag}\n${bannerScript}\n${html}`;
-        res.writeHead(200, {
+        const baseHeaders = {
           'Content-Type': MIME[ext],
           'Cache-Control': 'no-store',
-          'X-Content-Type-Options': 'nosniff'
-        });
-        res.end(injected);
+          'X-Content-Type-Options': 'nosniff',
+          Vary: 'Accept-Encoding'
+        };
+        const enc = negotiateEncoding(req);
+        if (enc) {
+          const rawBuf = Buffer.from(injected, 'utf8');
+          const done = (zErr, outBuf) => {
+            if (zErr || !outBuf) {
+              res.writeHead(200, baseHeaders);
+              res.end(rawBuf);
+              return;
+            }
+            res.writeHead(200, { ...baseHeaders, 'Content-Encoding': enc, 'Content-Length': outBuf.length });
+            res.end(outBuf);
+          };
+          if (enc === 'br') {
+            zlib.brotliCompress(rawBuf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } }, done);
+          } else {
+            zlib.gzip(rawBuf, { level: 6 }, done);
+          }
+        } else {
+          res.writeHead(200, baseHeaders);
+          res.end(injected);
+        }
       });
       return;
     }
-    res.writeHead(200, {
+    sendStaticCompressedOrRaw(req, res, filePath, stats, ext, {
       'Content-Type': MIME[ext] || 'application/octet-stream',
       'Cache-Control': CACHEABLE_MEDIA_EXTS.has(ext) ? 'public, max-age=86400' : 'no-cache',
       'X-Content-Type-Options': 'nosniff'
     });
-    fs.createReadStream(filePath).pipe(res);
   });
 });
 

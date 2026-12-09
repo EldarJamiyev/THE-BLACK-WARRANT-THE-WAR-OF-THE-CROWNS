@@ -305,15 +305,33 @@ export function queueBuilding(economy, buildingId) {
   return { ok: true, message: `Charter issued: ${bp.name} begun (${bp.buildDays} days, ${bp.costSM.toLocaleString()} SM).` };
 }
 
-export function orderGrainImport(economy, tonnes = 350) {
-  const unitPrice = economy.marketHistory.goldmereGrainPrice || 18;
-  const costSM = Math.round(tonnes * unitPrice);
+export function orderGrainImport(economy, tonnes = 350, state = null) {
+  const qty = Number(tonnes);
+  if (!Number.isFinite(qty) || qty <= 0) {
+    return { ok: false, message: 'Grain order quantity must be a positive tonnage.' };
+  }
+  const cleanQty = Math.min(800, Math.round(qty));
+  const routes = state?.livingRealm?.tradeRoutes || [];
+  const grainRoutes = routes.filter(r => r.criticalForDomain || (Array.isArray(r.nodes) && (r.nodes.includes('goldmere') || r.nodes.includes('frostgate'))));
+  const allBlockaded = grainRoutes.length > 0 && grainRoutes.every(r => r.status === 'blockaded' || (r.currentFlowRatio ?? 1) <= 0.15);
+  const cappedQty = allBlockaded ? Math.min(cleanQty, 120) : cleanQty;
+  const priceMult = allBlockaded ? 1.65 : 1.0;
+  const unitPrice = (economy.marketHistory.goldmereGrainPrice || 18) * priceMult;
+  const costSM = Math.round(cappedQty * unitPrice);
   if (economy.treasurySM < costSM) {
-    return { ok: false, message: `Insufficient funds for ${tonnes} t Goldmere grain (${costSM.toLocaleString()} SM needed).` };
+    return { ok: false, message: `Insufficient funds for ${cappedQty} t Goldmere grain (${costSM.toLocaleString()} SM needed).` };
   }
   economy.treasurySM -= costSM;
-  economy.pendingGrainImportsT += tonnes;
-  return { ok: true, message: `Contracted ${tonnes} t grain from Goldmere via Frostgate Exchange Yard (${costSM.toLocaleString()} SM).` };
+  economy.pendingGrainImportsT += cappedQty;
+  return {
+    ok: true,
+    tonnes: cappedQty,
+    costSM,
+    blockaded: allBlockaded,
+    message: allBlockaded
+      ? `Major grain corridors blockaded — smuggled ${cappedQty} t mule-train grain via mountain tracks (${costSM.toLocaleString()} SM at 1.65× emergency tariff).`
+      : `Contracted ${cappedQty} t grain from Goldmere via Frostgate Exchange Yard (${costSM.toLocaleString()} SM).`
+  };
 }
 
 /**
@@ -548,6 +566,12 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng) {
  */
 export function tickEconomyWeekly(economy, logistics) {
   const proj = recalculateBudgetProjection(economy, logistics);
+  if (logistics?.equipment) {
+    const baseWeeklyIronT = hasCompletedBuilding(economy, 'ironvein_sluice') ? 0.65 : 0.35;
+    const laborMult = Math.max(0.5, 1 - (proj.penaltyPct || 0) / 100);
+    const smeltedT = Number((baseWeeklyIronT * laborMult).toFixed(2));
+    logistics.equipment.ironRepairStockT = Number(Math.min(180, (logistics.equipment.ironRepairStockT || 0) + smeltedT).toFixed(2));
+  }
   if (proj.called > 0 && proj.weeklyLaborLossSM > 0) {
     applyTreasuryDelta(economy, -proj.weeklyLaborLossSM);
     economy.monthlyLaborDeductedSM = (economy.monthlyLaborDeductedSM || 0) + proj.weeklyLaborLossSM;

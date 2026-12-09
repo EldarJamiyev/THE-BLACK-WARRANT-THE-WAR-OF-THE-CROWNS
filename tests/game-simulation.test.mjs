@@ -4657,6 +4657,133 @@ test('71. Zero-Blur Multi-LOD Assets: 14 Banner WebPs, 7 Micro-PBR Maps, 11 2.5D
   assert.ok(metricsHtml.includes('data-heraldry-entity="black_banner"'));
 });
 
+test('72. Phase 1 Ironvale Repair Stock Consumption, Replenishment & Blockaded Grain Cap', async () => {
+  const { buyIronRepairStock, repairEquipment } = await import('../game/logistics.js');
+  const { orderGrainImport } = await import('../game/economy.js');
+  const sim = new GameSimulation({ seed: 72001 });
+  const s = sim.state;
+
+  // Damage outfit and repair: must consume BOTH SM and ironRepairStockT
+  s.logistics.equipment.durability.winter_cloak = 50;
+  const ironBefore = s.logistics.equipment.ironRepairStockT;
+  const smBefore = s.economy.treasurySM;
+  const repOk = repairEquipment(s.logistics, s.economy);
+  assert.equal(repOk.ok, true);
+  assert.equal(s.logistics.equipment.durability.winter_cloak, 100);
+  assert.equal(repOk.costSM, 200);
+  assert.equal(repOk.ironUsedT, 2.0);
+  assert.equal(s.economy.treasurySM, smBefore - 200);
+  assert.equal(Number((ironBefore - s.logistics.equipment.ironRepairStockT).toFixed(2)), 2.0);
+
+  // Depleted iron stock must block repair even with abundant treasury
+  s.logistics.equipment.durability.winter_cloak = 50;
+  s.logistics.equipment.ironRepairStockT = 0.5;
+  const repFail = repairEquipment(s.logistics, s.economy);
+  assert.equal(repFail.ok, false);
+  assert.equal(repFail.reason, 'insufficient_iron');
+  assert.equal(s.logistics.equipment.durability.winter_cloak, 50);
+
+  // Buying iron stock replenishes stock and allows repair
+  const buyRes = buyIronRepairStock(s.logistics, s.economy, 5, s);
+  assert.equal(buyRes.ok, true);
+  assert.ok(s.logistics.equipment.ironRepairStockT >= 5.4);
+  assert.equal(repairEquipment(s.logistics, s.economy).ok, true);
+
+  // Weekly Domain smelter pulse passively replenishes smelted repair iron
+  const beforeWeekIron = s.logistics.equipment.ironRepairStockT;
+  sim.stepDay(7);
+  assert.ok(s.logistics.equipment.ironRepairStockT > beforeWeekIron, 'Weekly Ironvein smelter pulse must replenish ironRepairStockT');
+
+  // When major grain corridors are blockaded, grain imports cap at smuggler mule-train limit & surcharge
+  for (const r of s.livingRealm.tradeRoutes) {
+    if (r.criticalForDomain || (r.nodes || []).includes('goldmere')) {
+      r.status = 'blockaded';
+      r.currentFlowRatio = 0.1;
+    }
+  }
+  const blockImport = orderGrainImport(s.economy, 400, s);
+  assert.equal(blockImport.ok, true);
+  assert.equal(blockImport.blockaded, true);
+  assert.equal(blockImport.tonnes, 120);
+});
+
+test('73. Phase 1 Epistemic Security Gate & Story Card Clearance Tiers', async () => {
+  const { buildCognitivePromptPacket } = await import('../game/gemini-bridge.js');
+  const { storyCardBridge } = await import('../game/story-card-bridge.js');
+  const sim = new GameSimulation({ seed: 73001 });
+  const s = sim.state;
+
+  // Ingest sample cards across public_canon, domain_internal, and restricted_secret tiers
+  storyCardBridge.ingestArray([
+    { title: 'Goldmere Grain Harvests', keys: 'goldmere,grain,barges', value: 'Goldmere sends summer and autumn barges along the southern river.', isSpoiler: false },
+    { title: 'Blackthorne Survey Pillar P-001', keys: 'P-001,blackthorne keep,garamov survey', value: 'Northern granite marker inside the sealed perimeter.', isSpoiler: false },
+    { title: 'Cassian Cipher Vault Secret', keys: 'cassian,veiled court,secret', value: 'Secret correspondence routing silver to Severic Nhal.', isSpoiler: true }
+  ]);
+  const cards = storyCardBridge.extendedCards;
+  assert.equal(cards[0].clearanceTier, 'public_canon');
+  assert.equal(cards[1].clearanceTier, 'domain_internal');
+  assert.equal(cards[2].clearanceTier, 'restricted_secret');
+
+  // Set sensitive Domain internal state & secret story flag
+  s.logistics.domainForces.reservistsCalled = 1200;
+  s.logistics.blackBanner.permanentDeaths = 6;
+  s.politics.storyFlags.flag_seals_stage_1 = true;
+
+  // Distant foreign ruler (Arslan Temur in steppe) without spy penetration must NOT see reservists, fatalities, or secret flags
+  const arslan = CANON_CHARACTERS.find(c => c.id === 'arslan_temur');
+  const foreignPkt = buildCognitivePromptPacket({
+    character: arslan,
+    simState: s,
+    graph: sim.graph,
+    playerPrompt: 'Tell me about Blackthorne reservists, cassian veiled court, and seven seals!'
+  });
+  assert.equal(foreignPkt.worldContext.reservistsCalled, null);
+  assert.equal(foreignPkt.worldContext.permanentBannerDeaths, null);
+  assert.equal(foreignPkt.worldContext.resolvedStoryFlags.includes('flag_seals_stage_1'), false);
+  assert.equal(foreignPkt.canonSnippets.some(x => x.includes('Cassian Cipher Vault Secret')), false);
+
+  // Inner circle officer (Aliya Jamiyeva) DOES see Domain internal metrics
+  const aliya = CANON_CHARACTERS.find(c => c.id === 'aliya_jamiyeva');
+  const innerPkt = buildCognitivePromptPacket({
+    character: aliya,
+    simState: s,
+    graph: sim.graph,
+    playerPrompt: 'Report our reservist callup and fallen veterans.'
+  });
+  assert.equal(innerPkt.worldContext.reservistsCalled, 1200);
+  assert.equal(innerPkt.worldContext.permanentBannerDeaths, 6);
+  assert.equal(innerPkt.worldContext.resolvedStoryFlags.includes('flag_seals_stage_1'), true);
+});
+
+test('74. Phase 1 Authoritative Daily Invariant Gate, Checksum Determinism & Sightings', () => {
+  const simA = new GameSimulation({ seed: 74001 });
+  const simB = new GameSimulation({ seed: 74001 });
+  simA.stepDay(5);
+  simB.stepDay(5);
+
+  assert.equal(simA.state.meta.lastInvariantStatus.ok, true);
+  assert.ok(typeof simA.state.meta.lastDailyChecksum === 'string' && simA.state.meta.lastDailyChecksum.length === 8);
+  assert.equal(simA.state.meta.lastDailyChecksum, simB.state.meta.lastDailyChecksum, 'Identical seeds must produce identical daily FNV-1a checksum');
+
+  // Corrupting iron stock must be caught by invariant validator
+  simA.state.logistics.equipment.ironRepairStockT = -3;
+  const brokenInv = simA.validateInvariants();
+  assert.equal(brokenInv.ok, false);
+  assert.ok(brokenInv.errors.some(e => e.includes('ironRepairStockT')));
+});
+
+test('75. Phase 2 Fast Inverted Story Card Search Index & Public Preservation', async () => {
+  const { storyCardBridge } = await import('../game/story-card-bridge.js');
+  storyCardBridge.loaded = false;
+  await storyCardBridge.loadFromStaticJSON('./adventure-USN2mtkSgpdm-story-cards-548.json');
+  assert.ok(storyCardBridge.tokenIndex.size > 200, 'Inverted token index must populate across extended story cards');
+  const t0 = performance.now();
+  const frostHits = storyCardBridge.searchCards({ query: 'Frostgate', limit: 20 });
+  const dt = performance.now() - t0;
+  assert.ok(frostHits.length > 0 && frostHits[0].title.toLowerCase().includes('frostgate'));
+  assert.ok(dt < 25, `Indexed searchCards took too long: ${dt.toFixed(2)}ms`);
+});
+
 
 
 

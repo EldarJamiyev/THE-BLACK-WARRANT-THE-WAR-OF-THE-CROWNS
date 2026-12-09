@@ -224,9 +224,10 @@ export function classifyAiModeBadge(badgeText = '') {
   return 'unknown';
 }
 
-async function waitForHttp(url, timeoutMs = 10000) {
+async function waitForHttp(url, timeoutMs = 15000, onAbortCheck = null) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
+    if (onAbortCheck) onAbortCheck();
     try {
       const resp = await fetch(url);
       if (resp.ok) return resp;
@@ -234,6 +235,104 @@ async function waitForHttp(url, timeoutMs = 10000) {
     await new Promise(r => setTimeout(r, 150));
   }
   throw new Error(`Timed out waiting for ${url}`);
+}
+
+async function launchChromiumWithCdp(chromeExe, userDataDir, preferredPort = 0) {
+  const argsForHeadlessFlag = (headlessFlag) => {
+    const args = [
+      headlessFlag,
+      '--disable-gpu',
+      '--disable-dev-shm-usage',
+      '--no-sandbox',
+      '--no-first-run',
+      '--no-default-browser-check',
+      '--disable-background-networking',
+      '--disable-default-apps',
+      '--disable-extensions',
+      '--disable-sync',
+      '--metrics-recording-only',
+      '--mute-audio',
+      '--remote-debugging-address=127.0.0.1',
+      `--remote-debugging-port=${preferredPort}`,
+      `--user-data-dir=${userDataDir}`,
+      '--window-size=1920,1080',
+      'about:blank'
+    ];
+    if (process.platform === 'linux') {
+      args.splice(3, 0, '--no-zygote', '--disable-setuid-sandbox');
+    }
+    return args;
+  };
+
+  const tryLaunch = async (headlessFlag) => {
+    let stderrTail = '';
+    let exitedEarly = null;
+    let discoveredWsUrl = null;
+    let discoveredPort = preferredPort || null;
+
+    const proc = spawn(chromeExe, argsForHeadlessFlag(headlessFlag), {
+      stdio: ['ignore', 'pipe', 'pipe']
+    });
+    const appendErr = (chunk) => {
+      const text = chunk.toString('utf8');
+      stderrTail = (stderrTail + text).slice(-8192);
+      const match = stderrTail.match(/DevTools listening on (ws:\/\/[^\s]+)/i);
+      if (match) {
+        discoveredWsUrl = match[1].trim();
+        try {
+          const parsed = new URL(discoveredWsUrl);
+          if (parsed.port) discoveredPort = Number(parsed.port);
+        } catch {}
+      }
+    };
+    proc.stderr?.on('data', appendErr);
+    proc.stdout?.on('data', appendErr);
+    proc.once('exit', (code, signal) => {
+      exitedEarly = { code, signal };
+    });
+
+    const timeoutMs = process.env.CI === 'true' ? 25000 : 14000;
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      if (exitedEarly) {
+        throw new Error(
+          `Chromium (${chromeExe} ${headlessFlag}) exited early (code=${exitedEarly.code}, signal=${exitedEarly.signal}).\nStderr:\n${stderrTail || '(empty)'}`
+        );
+      }
+      if (discoveredPort) {
+        try {
+          const listResp = await fetch(`http://127.0.0.1:${discoveredPort}/json/list`, {
+            signal: AbortSignal.timeout(1500)
+          });
+          if (listResp.ok) {
+            const pages = await listResp.json();
+            const target = pages.find(p => p.type === 'page') || pages[0];
+            if (target?.webSocketDebuggerUrl) {
+              return { proc, wsUrl: target.webSocketDebuggerUrl, cdpPort: discoveredPort, headlessFlag, stderrTail };
+            }
+          }
+        } catch {}
+      }
+      await new Promise(r => setTimeout(r, 150));
+    }
+
+    try { proc.kill(); } catch {}
+    throw new Error(
+      `Timed out after ${timeoutMs}ms waiting for CDP from ${chromeExe} (${headlessFlag}, port=${discoveredPort || 'auto'}).\nStderr:\n${stderrTail || '(empty)'}`
+    );
+  };
+
+  try {
+    return await tryLaunch('--headless=new');
+  } catch (firstErr) {
+    const cleanProfile = path.join(userDataDir, 'fallback');
+    fs.mkdirSync(cleanProfile, { recursive: true });
+    try {
+      return await tryLaunch('--headless');
+    } catch (secondErr) {
+      throw new Error(`${firstErr.message}\nFallback (--headless) also failed: ${secondErr.message}`);
+    }
+  }
 }
 
 class CDPSession {
@@ -294,12 +393,25 @@ async function main() {
     stdio: ['ignore', 'pipe', 'pipe']
   });
 
+  let serverStdout = '';
+  let serverStderr = '';
+  serverProc.stdout?.on('data', (c) => { serverStdout = (serverStdout + c.toString('utf8')).slice(-4096); });
+  serverProc.stderr?.on('data', (c) => { serverStderr = (serverStderr + c.toString('utf8')).slice(-4096); });
+
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bw-chrome-'));
   let chromeProc = null;
   let cdp = null;
+  const diagnostics = {
+    startedAt: new Date().toISOString(),
+    platform: process.platform,
+    nodeVersion: process.versions.node,
+    chromeExe: null,
+    cdpPort: null,
+    headlessFlag: null
+  };
 
   try {
-    const statusResp = await waitForHttp(`http://127.0.0.1:${TEST_PORT}/api/cognitive-status`, 8000);
+    const statusResp = await waitForHttp(`http://127.0.0.1:${TEST_PORT}/api/cognitive-status`, 10000);
     const serverStatus = await statusResp.json();
     const detectedServerMode = classifyAiModeBadge(serverStatus.activeBadge || serverStatus.mode || '');
     const expectedAiMode = process.env.VERIFY_AI_MODE
@@ -308,24 +420,14 @@ async function main() {
         : (serverStatus.onlineConfigured ? 'live_cloud' : 'offline'));
 
     const chromeExe = findChromiumBinary();
-    chromeProc = spawn(chromeExe, [
-      '--headless=new',
-      '--disable-gpu',
-      '--no-sandbox',
-      '--no-first-run',
-      '--no-default-browser-check',
-      `--remote-debugging-port=${CDP_PORT}`,
-      `--user-data-dir=${userDataDir}`,
-      '--window-size=1920,1080',
-      'about:blank'
-    ], { stdio: 'ignore' });
+    diagnostics.chromeExe = chromeExe;
+    const preferredCdpPort = Number(process.env.VERIFY_CDP_PORT || 0);
+    const launched = await launchChromiumWithCdp(chromeExe, userDataDir, preferredCdpPort);
+    chromeProc = launched.proc;
+    diagnostics.cdpPort = launched.cdpPort;
+    diagnostics.headlessFlag = launched.headlessFlag;
 
-    const listResp = await waitForHttp(`http://127.0.0.1:${CDP_PORT}/json/list`, 10000);
-    const pages = await listResp.json();
-    const target = pages.find(p => p.type === 'page') || pages[0];
-    if (!target?.webSocketDebuggerUrl) throw new Error('No CDP page target available.');
-
-    cdp = new CDPSession(target.webSocketDebuggerUrl);
+    cdp = new CDPSession(launched.wsUrl);
     await cdp.connect();
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
@@ -649,6 +751,14 @@ async function main() {
     console.log(`✓ Playwright Chromium Mobile (411x823) passed · scrollWidth=${mobileCheck.scrollWidth}/${mobileCheck.innerWidth} (Military=${milScrollW}, Siege=${siegeMobileW}, Aftermath=${aftermathMobileW})`);
     console.log(`✓ Screenshots saved in ${OUT_DIR}: verify-world.png, verify-desktop.png, verify-battle.png, verify-siege.png, verify-aftermath.png, verify-mobile.png`);
     console.log('✓ Zero console errors, zero uncaught exceptions, zero HTTP >=400 responses.');
+  } catch (err) {
+    diagnostics.error = String(err?.stack || err?.message || err);
+    diagnostics.serverStdout = serverStdout;
+    diagnostics.serverStderr = serverStderr;
+    try {
+      fs.writeFileSync(path.join(OUT_DIR, 'verify-diagnostics.json'), JSON.stringify(diagnostics, null, 2));
+    } catch {}
+    throw err;
   } finally {
     if (cdp) cdp.close();
     try { chromeProc?.kill(); } catch {}

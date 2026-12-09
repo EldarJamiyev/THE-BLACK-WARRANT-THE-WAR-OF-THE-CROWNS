@@ -297,6 +297,33 @@ export function filterKnownEventsForNPC(npcLocationId, simState, graph = null) {
   });
 }
 
+const GARAMOV_HOUSEHOLD_IDS = new Set([
+  'eldar_garamov', 'aliya_jamiyeva', 'cedric_ashbourne', 'odran_voss',
+  'lucien_veyne', 'ysabet_marlowe', 'elowen_herbalist', 'serella_garamov'
+]);
+
+const STORY_FLAG_VISIBILITY = Object.freeze({
+  flag_seals_stage_3: 'public_proclamation',
+  seals_dossier_published: 'public_proclamation',
+  flag_blackfen_tolls_cleared: 'public_proclamation',
+  flag_seals_stage_1: 'secret_inquiry',
+  flag_seals_stage_2: 'secret_inquiry',
+  cassian_confronted: 'domain_confidential',
+  veiled_leak_sealed: 'domain_confidential'
+});
+
+function computeGaramovSpyExposureForSpeaker(resolvedChar, simState, knownEvents = []) {
+  const pid = resolvedChar?.polityId || '';
+  if (pid === 'garamov_domain' || GARAMOV_HOUSEHOLD_IDS.has(resolvedChar?.id)) return 100;
+  const lr = simState?.livingRealm;
+  const isIntelligenceActor = /spymaster|veiled|cipher|inquisit|chancellor/i.test(`${resolvedChar?.role || ''} ${resolvedChar?.title || ''}`);
+  const espionageKnowledge = knownEvents.some(e => /cassian|veiled|blackthorne|muster|reservist/i.test(`${e.type || ''} ${e.title || ''} ${e.summary || ''}`));
+  const baseConspiracy = Number(lr?.polityPolitics?.garamov_domain?.conspiracyPressure || 0);
+  if (espionageKnowledge) return 60;
+  if (isIntelligenceActor && baseConspiracy >= 40) return 48;
+  return Number(simState?.roguery?.foreignPenetrationOnGaramov?.[pid] || 0);
+}
+
 /**
  * Assemble grounded structured prompt packet combining 558-card canon,
  * 3-tier per-NPC memories, Knowledge Fog-of-War, 4-axis morality, and live world state.
@@ -328,9 +355,30 @@ export function buildCognitivePromptPacket({
   const resolvedMode = rpMode || mode || 'say';
   const resolvedStanceId = stanceId || stance?.id || 'sovereign_law';
   const resolvedTopicLabel = topicLabel || topic?.label || '';
+
+  const speakerId = resolvedChar?.id || '';
+  const lr = simState?.livingRealm || null;
+  const epistemicView = lr && speakerId
+    ? getNpcEpistemicView(simState, speakerId)
+    : { knownFacts: [], knownRumors: [], knownSecrets: [] };
+  const knownEvents = filterKnownEventsForNPC(resolvedChar?.locationId, simState, graph);
+  const spyOnGaramov = computeGaramovSpyExposureForSpeaker(resolvedChar, simState, knownEvents);
+  const attachedCardIds = new Set((attachedEvidence || []).map(c => c?.id).filter(Boolean));
+  const knownSecretsText = [
+    ...(epistemicView.knownSecrets || []).map(s => `${s.eventId || ''} ${s.summary || ''}`),
+    ...(attachedEvidence || []).map(c => `${c.title || ''} ${c.keys || ''}`)
+  ].join(' ');
+
   const canonSnippets = storyCardBridge.getGroundedCanonSnippet(
     resolvedChar?.name || '',
-    `${resolvedTopicLabel} ${resolvedPrompt}`
+    `${resolvedTopicLabel} ${resolvedPrompt}`,
+    {
+      npcId: speakerId,
+      polityId: resolvedChar?.polityId || '',
+      spyOnGaramov,
+      attachedCardIds,
+      knownSecretsText
+    }
   );
   const eco = simState?.economy || {};
   const log = simState?.logistics?.blackBanner || {};
@@ -339,6 +387,11 @@ export function buildCognitivePromptPacket({
   const mor = simState?.morality || {};
   const weather = simState?.weather || {};
 
+  const isAnonymousSystemQuery = !speakerId && !resolvedChar?.polityId;
+  const isGaramovInner = isAnonymousSystemQuery || GARAMOV_HOUSEHOLD_IDS.has(speakerId) || resolvedChar?.polityId === 'garamov_domain';
+  const canSeeDomainInternals = isGaramovInner || spyOnGaramov >= 45;
+  const canSeeFieldAttrition = isGaramovInner || pp.locationId === resolvedChar?.locationId || spyOnGaramov >= 55;
+
   const maxSafeFieldDays = weather.isWinter ? 18 : 30;
   const continuousFieldDays = Math.max(
     pp.continuousFieldDays || 0,
@@ -346,15 +399,24 @@ export function buildCognitivePromptPacket({
     simState?.logistics?.continuousFieldDays || 0
   );
   const stragglerAttritionTotal = Number(pp.stragglerAttritionTotal ?? simState?.logistics?.stragglerAttritionTotal ?? 0);
-  const liveFieldWarning = pp.fieldAttritionWarning || simState?.logistics?.fieldAttritionWarning || (
-    continuousFieldDays > maxSafeFieldDays
-      ? `LOGISTICS ATTRITION WARNING: Black Banner has marched ${continuousFieldDays} days in the field without depot resupply (safe limit ${maxSafeFieldDays}d) — morale is dropping and stragglers are falling behind.`
-      : null
-  );
+  const liveFieldWarning = canSeeFieldAttrition
+    ? (pp.fieldAttritionWarning || simState?.logistics?.fieldAttritionWarning || (
+      continuousFieldDays > maxSafeFieldDays
+        ? `LOGISTICS ATTRITION WARNING: Black Banner has marched ${continuousFieldDays} days in the field without depot resupply (safe limit ${maxSafeFieldDays}d) — morale is dropping and stragglers are falling behind.`
+        : null
+    ))
+    : null;
 
-  // Sprint 2 Active Overland Sieges
+  const knownEventText = [
+    ...knownEvents.map(e => `${e.title || ''} ${e.summary || ''} ${e.originNodeId || ''}`),
+    ...(epistemicView.knownFacts || []).map(f => `${f.eventId || ''} ${f.summary || ''}`),
+    ...(epistemicView.knownRumors || []).map(r => `${r.eventId || ''} ${r.summary || ''}`)
+  ].join(' ').toLowerCase();
+  const speakerNodeId = resolveLocationId(resolvedChar?.locationId || 'blackthorne_keep');
+
+  // Sprint 2 Active Overland Sieges (strictly epistemic-filtered by distance/courier/garrison)
   const rawSieges = simState?.logistics?.activeSieges || {};
-  const activeSieges = Object.values(rawSieges)
+  const allActiveSieges = Object.values(rawSieges)
     .filter(sg => sg && sg.active !== false)
     .map(sg => ({
       settlementId: sg.settlementId,
@@ -367,9 +429,9 @@ export function buildCognitivePromptPacket({
       assaultReady: Boolean(sg.assaultReady),
       status: sg.status || 'encircled'
     }));
-  if (!activeSieges.length && simState?.logistics?.activeSiege?.settlementId) {
+  if (!allActiveSieges.length && simState?.logistics?.activeSiege?.settlementId) {
     const sg = simState.logistics.activeSiege;
-    activeSieges.push({
+    allActiveSieges.push({
       settlementId: sg.settlementId,
       settlementName: sg.settlementName || sg.settlementId,
       daysElapsed: sg.daysElapsed || 1,
@@ -381,36 +443,68 @@ export function buildCognitivePromptPacket({
       status: sg.status || 'encircled'
     });
   }
+  const activeSieges = allActiveSieges.filter(sg => {
+    if (isGaramovInner) return true;
+    const sNode = resolveLocationId(sg.settlementId);
+    if (sNode === speakerNodeId) return true;
+    const sName = String(sg.settlementName || '').toLowerCase();
+    return Boolean((sNode && knownEventText.includes(sNode.toLowerCase())) || (sName && knownEventText.includes(sName)));
+  });
 
-  // Sprint 2 Reservist Labor Penalty (-0% to -22%)
-  const reservistsCalled = Number(domForces.reservistsCalled ?? simState?.logistics?.reservistsCalled ?? 0);
-  const reservistLaborPenaltyPct = Number.isFinite(eco.activeLaborPenaltyPct) && eco.activeLaborPenaltyPct > 0
+  // Sprint 2 Reservist Labor Penalty (-0% to -22%) — gated by Domain clearance or >= 45 spy exposure
+  const rawReservistsCalled = Number(domForces.reservistsCalled ?? simState?.logistics?.reservistsCalled ?? 0);
+  const rawLaborPenaltyPct = Number.isFinite(eco.activeLaborPenaltyPct) && eco.activeLaborPenaltyPct > 0
     ? Number(eco.activeLaborPenaltyPct)
-    : Number(((Math.min(1800, Math.max(0, reservistsCalled)) / 1800) * 22).toFixed(1));
-  const weeklyLaborLossSM = Number(eco.weeklyLaborLossSM || 0);
+    : Number(((Math.min(1800, Math.max(0, rawReservistsCalled)) / 1800) * 22).toFixed(1));
+  const rawWeeklyLaborLossSM = Number(eco.weeklyLaborLossSM || 0);
+  const reservistsCalled = canSeeDomainInternals ? rawReservistsCalled : null;
+  const reservistLaborPenaltyPct = canSeeDomainInternals ? rawLaborPenaltyPct : null;
+  const weeklyLaborLossSM = canSeeDomainInternals ? rawWeeklyLaborLossSM : null;
 
-  // Sprint 2 Black Banner Permanent Fatalities & Slow Replacement Pipeline
-  const permanentBannerDeaths = Number(log.permanentDeaths ?? simState?.logistics?.permanentDeaths ?? 0);
-  const replacementPoolYear = Number(log.replacementPoolYear ?? simState?.logistics?.replacementPoolYear ?? 28);
-  const replacementProgressDays = Number(log.replacementProgressDays ?? simState?.logistics?.replacementProgressDays ?? 0);
-  const replacementsInductedTotal = Number(log.replacementsInductedTotal ?? simState?.logistics?.replacementsInductedTotal ?? 0);
+  // Sprint 2 Black Banner Permanent Fatalities — gated by Domain clearance or >= 45 spy exposure
+  const rawPermanentBannerDeaths = Number(log.permanentDeaths ?? simState?.logistics?.permanentDeaths ?? 0);
+  const permanentBannerDeaths = canSeeDomainInternals ? rawPermanentBannerDeaths : null;
+  const replacementPoolYear = canSeeDomainInternals ? Number(log.replacementPoolYear ?? simState?.logistics?.replacementPoolYear ?? 28) : null;
+  const replacementProgressDays = canSeeDomainInternals ? Number(log.replacementProgressDays ?? simState?.logistics?.replacementProgressDays ?? 0) : null;
+  const replacementsInductedTotal = canSeeDomainInternals ? Number(log.replacementsInductedTotal ?? simState?.logistics?.replacementsInductedTotal ?? 0) : null;
 
-  // Sprint 2 Multi-Stage Story Chain Flags
-  const storyFlags = { ...(simState?.politics?.storyFlags || {}) };
-  const resolvedStoryFlags = Object.keys(storyFlags).filter(k => Boolean(storyFlags[k]));
+  // Sprint 2 Multi-Stage Story Chain Flags (epistemically filtered!)
+  const rawStoryFlags = { ...(simState?.politics?.storyFlags || {}) };
+  const evidenceText = (attachedEvidence || []).map(c => `${c.title || ''} ${c.keys || ''} ${c.id || ''}`).join(' ').toLowerCase();
+  const isFlagVisibleToSpeaker = (flagKey) => {
+    if (!rawStoryFlags[flagKey]) return false;
+    const vis = STORY_FLAG_VISIBILITY[flagKey]
+      || (/seals|cipher|cassian|veiled|secret/i.test(flagKey) ? 'secret_inquiry' : 'domain_confidential');
+    if (vis === 'public_proclamation') {
+      return isGaramovInner || knownEventText.includes('seals') || knownEventText.includes('proclaim') || (simState?.meta?.totalDaysElapsed || 0) >= 16;
+    }
+    if (vis === 'domain_confidential') {
+      return canSeeDomainInternals;
+    }
+    // secret_inquiry: only visible to Garamov inner circle, or via explicit NPC knownSecrets or attached Parley Evidence cards
+    if (isGaramovInner) return true;
+    const keyWords = flagKey.replace(/^flag_/, '').split('_').filter(w => w.length >= 4);
+    const matchesSecret = knownSecretsText.length > 0 && keyWords.some(w => knownSecretsText.includes(w));
+    const playerPresentedEvidence = evidenceText.length > 0 && keyWords.some(w => evidenceText.includes(w));
+    return matchesSecret || playerPresentedEvidence;
+  };
+  const storyFlags = {};
+  for (const k of Object.keys(rawStoryFlags)) {
+    if (isFlagVisibleToSpeaker(k)) storyFlags[k] = rawStoryFlags[k];
+  }
+  const resolvedStoryFlags = Object.keys(storyFlags);
 
-  const knownEvents = filterKnownEventsForNPC(resolvedChar?.locationId, simState, graph);
   const eventLines = knownEvents.slice(0, 4).map(e => `[${e.reliability || 'VERIFIED_DOCUMENT'}] ${e.title}: ${e.summary}`);
 
   const sprint2Notes = [];
   if (activeSieges.length) {
-    sprint2Notes.push(`Active Sieges: ${activeSieges.map(s => `${s.settlementName} (Day ${s.daysElapsed}, Walls ${s.wallIntegrityPct}%, Granary ${s.defenderGranaryDays}d, Siege-Works ${s.timberSiegeWorksPct}%, ${s.assaultReady ? 'BREACH READY' : 'encircled'})`).join('; ')}`);
+    sprint2Notes.push(`Active Sieges Known: ${activeSieges.map(s => `${s.settlementName} (Day ${s.daysElapsed}, Walls ${s.wallIntegrityPct}%, Granary ${s.defenderGranaryDays}d, Siege-Works ${s.timberSiegeWorksPct}%, ${s.assaultReady ? 'BREACH READY' : 'encircled'})`).join('; ')}`);
   }
-  if (reservistLaborPenaltyPct > 0 || reservistsCalled > 0) {
-    sprint2Notes.push(`Domain Reservists Mobilized: ${reservistsCalled}/1,800 (-${reservistLaborPenaltyPct.toFixed(1)}% (-${Math.round(reservistLaborPenaltyPct)}%) mine/quarry/mill labor output, -${weeklyLaborLossSM} SM/wk)`);
+  if (canSeeDomainInternals && (rawLaborPenaltyPct > 0 || rawReservistsCalled > 0)) {
+    sprint2Notes.push(`Domain Reservists Mobilized: ${rawReservistsCalled}/1,800 (-${rawLaborPenaltyPct.toFixed(1)}% (-${Math.round(rawLaborPenaltyPct)}%) mine/quarry/mill labor output, -${rawWeeklyLaborLossSM} SM/wk)`);
   }
-  if (permanentBannerDeaths > 0) {
-    sprint2Notes.push(`Black Banner Fallen Veterans: ${permanentBannerDeaths} permanent veteran deaths (${replacementPoolYear} sworn/yr replacement pipeline, ${replacementsInductedTotal} inducted)`);
+  if (canSeeDomainInternals && rawPermanentBannerDeaths > 0) {
+    sprint2Notes.push(`Black Banner Fallen Veterans: ${rawPermanentBannerDeaths} permanent veteran deaths (${replacementPoolYear} sworn/yr replacement pipeline, ${replacementsInductedTotal} inducted)`);
   }
   if (resolvedStoryFlags.length) {
     sprint2Notes.push(`Resolved Story-Chain Flags: ${resolvedStoryFlags.join(', ')}`);
@@ -437,11 +531,6 @@ export function buildCognitivePromptPacket({
   }
 
   // Sprint 4 Living Realm Context Assembler (strictly bounded epistemic boundary, ranked goals, directed relationship & top-K salient memories)
-  const speakerId = resolvedChar?.id || '';
-  const lr = simState?.livingRealm || null;
-  const epistemicView = lr && speakerId
-    ? getNpcEpistemicView(simState, speakerId)
-    : { knownFacts: [], knownRumors: [], knownSecrets: [] };
   const agentProfile = lr?.npcAgents?.[speakerId] || null;
   const directedEdge = lr && speakerId
     ? getDirectedRelationship(simState, speakerId, 'eldar_garamov')

@@ -854,6 +854,9 @@ class BlackWarrantApp {
       } else if (action === 'repair-equipment') {
         audio.playSealStamp();
         this.sim.enqueueCommand({ type: 'REPAIR_EQUIPMENT' });
+      } else if (action === 'buy-iron-stock') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'BUY_IRON_STOCK', tonnes: Number(actEl.dataset.tonnes || 5) });
       } else if (action === 'queue-building') {
         audio.playSealStamp();
         this.sim.enqueueCommand({ type: 'QUEUE_BUILDING', buildingId: actEl.dataset.id });

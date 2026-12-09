@@ -569,13 +569,71 @@ export function applyTacticalAftermath(logistics, aftermath) {
 }
 
 export function repairEquipment(logistics, economy) {
-  const eq = logistics.equipment;
+  const eq = logistics?.equipment;
+  if (!eq || !economy) return { ok: false, message: 'Armoury state unavailable.' };
   const active = eq.activeOutfit;
-  const missing = 100 - eq.durability[active];
+  const durability = Number(eq.durability?.[active] ?? 100);
+  const missing = Math.max(0, 100 - durability);
   if (missing <= 1) return { ok: false, message: 'Equipment is already in serviceable condition.' };
+
   const costSM = Math.ceil(missing * 4);
-  if (economy.treasurySM < costSM) return { ok: false, message: `Requires ${costSM} SM and Ironvale smelted iron to repair.` };
-  economy.treasurySM -= costSM;
+  const ironNeededT = Number(Math.max(0.2, missing * 0.04).toFixed(2));
+  const availableIronT = Number((eq.ironRepairStockT || 0).toFixed(2));
+
+  if (availableIronT < ironNeededT) {
+    return {
+      ok: false,
+      reason: 'insufficient_iron',
+      requiredSM: costSM,
+      requiredIronT: ironNeededT,
+      availableIronT,
+      message: `Requires ${ironNeededT.toFixed(1)} t Ironvale smelted iron (only ${availableIronT.toFixed(1)} t in armoury stock).`
+    };
+  }
+  if ((economy.treasurySM || 0) < costSM) {
+    return {
+      ok: false,
+      reason: 'insufficient_treasury',
+      requiredSM: costSM,
+      requiredIronT: ironNeededT,
+      availableIronT,
+      message: `Requires ${costSM} SM and ${ironNeededT.toFixed(1)} t Ironvale smelted iron to repair.`
+    };
+  }
+
+  economy.treasurySM = Number((economy.treasurySM - costSM).toFixed(2));
+  eq.ironRepairStockT = Number(Math.max(0, availableIronT - ironNeededT).toFixed(2));
   eq.durability[active] = 100;
-  return { ok: true, message: `Ironvale smiths restored ${OUTFITS[active].shortName} to 100% for ${costSM} SM.` };
+  return {
+    ok: true,
+    costSM,
+    ironUsedT: ironNeededT,
+    remainingIronT: eq.ironRepairStockT,
+    message: `Ironvale smiths restored ${OUTFITS[active].shortName} to 100% for ${costSM} SM and ${ironNeededT.toFixed(1)} t smelted iron (${eq.ironRepairStockT.toFixed(1)} t iron left).`
+  };
+}
+
+export function buyIronRepairStock(logistics, economy, tonnes = 5, state = null) {
+  const eq = logistics?.equipment;
+  if (!eq || !economy) return { ok: false, message: 'Armoury state unavailable.' };
+  const amt = Math.max(1, Math.min(25, Math.round(Number(tonnes) || 5)));
+  const unitPrice = Number(economy.marketHistory?.ironvaleSteelPrice || 68);
+  const routes = state?.livingRealm?.tradeRoutes || [];
+  const ironCorridor = routes.find(r => r.id === 'route_ironvale_blackthorne' || (Array.isArray(r.nodes) && r.nodes.includes('ironvale')));
+  const disrupted = Boolean(ironCorridor && (ironCorridor.status === 'blockaded' || ironCorridor.currentFlowRatio < 0.35));
+  const multiplier = disrupted ? 1.45 : 1.0;
+  const costSM = Math.round(amt * unitPrice * multiplier);
+  if ((economy.treasurySM || 0) < costSM) {
+    return { ok: false, reason: 'insufficient_treasury', costSM, message: `Insufficient treasury for ${amt} t Ironvale iron (${costSM.toLocaleString()} SM required).` };
+  }
+  economy.treasurySM = Number((economy.treasurySM - costSM).toFixed(2));
+  eq.ironRepairStockT = Number(Math.min(180, (eq.ironRepairStockT || 0) + amt).toFixed(2));
+  return {
+    ok: true,
+    tonnes: amt,
+    costSM,
+    disrupted,
+    ironRepairStockT: eq.ironRepairStockT,
+    message: `Procured ${amt} t Ironvale repair iron for ${costSM.toLocaleString()} SM${disrupted ? ' (detour surcharge)' : ''} — stock now ${eq.ironRepairStockT.toFixed(1)} t.`
+  };
 }

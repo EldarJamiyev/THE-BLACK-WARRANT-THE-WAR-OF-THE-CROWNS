@@ -27,6 +27,7 @@ import {
   tickLogisticsDaily,
   switchOutfit,
   repairEquipment,
+  buyIronRepairStock,
   applyTacticalAftermath,
   reconcileBlackBannerCompanies
 } from './logistics.js';
@@ -74,7 +75,9 @@ import {
   respondToDiplomaticPact,
   breachDiplomaticPact,
   migrateSaveStateToV4,
-  validateSimulationInvariants
+  validateSimulationInvariants,
+  computeDailyStateChecksum,
+  updateIntelligenceSightings
 } from './living-realm.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
@@ -174,6 +177,9 @@ export class GameSimulation {
         battlesWon: 0,
         battlesLost: 0,
         appliedBattleIds: [],
+        lastDailyChecksum: null,
+        lastInvariantStatus: { ok: true, errors: [] },
+        invariantWarnings: [],
         ending: null,
         paused: true,
         speed: 1 // 1, 2, 3
@@ -290,6 +296,11 @@ export class GameSimulation {
       npcMemories: {},
       resolvedTopics: {},
       dispatchResponses: {},
+      intelligence: {
+        lastKnownSightings: {},
+        anomalies: [],
+        omniscientMapDebug: false
+      },
       livingRealm,
       worldExpansion
     };
@@ -520,6 +531,17 @@ export class GameSimulation {
         break;
       }
 
+      case 'BUY_IRON_STOCK': {
+        const res = buyIronRepairStock(s.logistics, s.economy, cmd.tonnes ?? 5, s);
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        if (res.ok) {
+          this.logChronicle('Armoury', res.message);
+          this.awardSkillXp('logistics', 6);
+        }
+        break;
+      }
+
       case 'QUEUE_BUILDING': {
         const res = queueBuilding(s.economy, cmd.buildingId);
         commandApplied = Boolean(res.ok);
@@ -533,7 +555,7 @@ export class GameSimulation {
       }
 
       case 'IMPORT_GRAIN': {
-        const res = orderGrainImport(s.economy, cmd.tonnes ?? 350);
+        const res = orderGrainImport(s.economy, cmd.tonnes ?? 350, s);
         commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) {
@@ -1255,7 +1277,7 @@ export class GameSimulation {
     if (hasImportVerb && hasGrainTarget) {
       const tonMatch = text.match(/\b(\d{2,4})\s*(?:t|tonnes?|tons?)?\b/i);
       const requestedT = tonMatch ? Math.max(50, Math.min(600, Number(tonMatch[1]))) : 400;
-      const res = orderGrainImport(this.state.economy, requestedT);
+      const res = orderGrainImport(this.state.economy, requestedT, this.state);
       this._lastDecreeOk = Boolean(res.ok);
       if (res.ok) {
         this.logChronicle('Sovereign Decree', `"${text}" — ${res.message}`);
@@ -1436,6 +1458,24 @@ export class GameSimulation {
       }
 
       this.evaluateCampaignEndings();
+      updateIntelligenceSightings(s, this.graph);
+
+      // Authoritative daily invariant boundary & deterministic state checksum
+      const invCheck = this.validateInvariants();
+      s.meta.lastDailyChecksum = computeDailyStateChecksum(s);
+      s.meta.lastInvariantStatus = invCheck;
+      if (!invCheck.ok) {
+        s.meta.invariantWarnings = Array.isArray(s.meta.invariantWarnings) ? s.meta.invariantWarnings : [];
+        s.meta.invariantWarnings.unshift({
+          day: (s.meta.totalDaysElapsed || 0) + 1,
+          errors: invCheck.errors.slice(0, 6)
+        });
+        if (s.meta.invariantWarnings.length > 20) s.meta.invariantWarnings.length = 20;
+        this.emit('invariant_warning', invCheck);
+        if (this.strictInvariants) {
+          throw new Error(`Simulation invariant violation on Day ${(s.meta.totalDaysElapsed || 0) + 1}: ${invCheck.errors.join('; ')}`);
+        }
+      }
     }
 
     this.emit('tick', s);
@@ -2150,6 +2190,13 @@ export class GameSimulation {
     this.state.dispatchResponses = parsed.dispatchResponses && typeof parsed.dispatchResponses === 'object'
       ? { ...parsed.dispatchResponses }
       : {};
+    this.state.intelligence = parsed.intelligence && typeof parsed.intelligence === 'object'
+      ? {
+          lastKnownSightings: { ...(parsed.intelligence.lastKnownSightings || {}) },
+          anomalies: Array.isArray(parsed.intelligence.anomalies) ? [...parsed.intelligence.anomalies] : [],
+          omniscientMapDebug: Boolean(parsed.intelligence.omniscientMapDebug)
+        }
+      : { lastKnownSightings: {}, anomalies: [], omniscientMapDebug: false };
     if (parsed.livingRealm) this.state.livingRealm = parsed.livingRealm;
     const baseExpansion = createInitialWorldExpansionState(this.state.meta.seed, this.graph);
     if (parsed.worldExpansion && typeof parsed.worldExpansion === 'object') {
@@ -2185,6 +2232,9 @@ export class GameSimulation {
     reconcileBlackBannerCompanies(this.state.logistics.blackBanner);
     reconcileTreasuryAndDebt(this.state.economy);
     recalculateBudgetProjection(this.state.economy, this.state.logistics);
+    updateIntelligenceSightings(this.state, this.graph);
+    this.state.meta.lastDailyChecksum = computeDailyStateChecksum(this.state);
+    this.state.meta.lastInvariantStatus = this.validateInvariants();
 
     this.emit('stateChanged', this.state);
     return this.state;

@@ -11,9 +11,10 @@
  *   - Save Schema v4 Migration & State-Invariant Validator
  */
 
-import { CANON_SETTLEMENTS, POLITIES, CANON_CHARACTERS } from './canon-data.js';
+import { CANON_ANCHORS, CANON_SETTLEMENTS, POLITIES, CANON_CHARACTERS } from './canon-data.js';
 import { REGIONAL_LEADERS_12 } from './npc-dossiers.js';
 import { FRIENDLY_DEPOTS } from './logistics.js';
+import { computeReservistLaborPenalty, getTotalDomainPopulation } from './economy.js';
 
 export const SAVE_SCHEMA_VERSION = 4;
 
@@ -3444,6 +3445,110 @@ export function migrateSaveStateToV4(parsed, graph) {
 }
 
 /**
+ * Deterministic 32-bit FNV-1a checksum over authoritative daily simulation scalars.
+ */
+export function computeDailyStateChecksum(state) {
+  if (!state || typeof state !== 'object') return '00000000';
+  const eco = state.economy || {};
+  const log = state.logistics?.blackBanner || {};
+  const df = state.logistics?.domainForces || {};
+  const pp = state.logistics?.playerParty || {};
+  const electors = state.politics?.electors || [];
+  const tuple = [
+    state.meta?.totalDaysElapsed || 0,
+    state.meta?.totalHoursElapsed || 0,
+    Math.round((eco.treasurySM || 0) * 100),
+    Math.round((eco.debtSM || 0) * 100),
+    Math.round((eco.grainStoresT || 0) * 100),
+    Math.round((state.logistics?.equipment?.ironRepairStockT || 0) * 100),
+    log.mobilizedStrength || 0,
+    log.wounded || 0,
+    log.permanentDeaths || 0,
+    df.reservistsCalled || 0,
+    Math.round(pp.x || 0),
+    Math.round(pp.y || 0),
+    ...electors.map(e => Math.round(e.support || 0))
+  ].join('|');
+
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < tuple.length; i++) {
+    hash ^= tuple.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash.toString(16).padStart(8, '0');
+}
+
+/**
+ * Update Last-Known Intelligence sightings for foreign world parties based on
+ * Garamov Domain watch stations, Eldar's scouting radius, and active spy networks.
+ */
+export function updateIntelligenceSightings(state, graph = null) {
+  if (!state) return;
+  if (!state.intelligence || typeof state.intelligence !== 'object') {
+    state.intelligence = { lastKnownSightings: {}, anomalies: [], omniscientMapDebug: false };
+  }
+  if (!state.intelligence.lastKnownSightings) state.intelligence.lastKnownSightings = {};
+  const intel = state.intelligence.lastKnownSightings;
+  const pp = state.logistics?.playerParty || { x: 5680, y: 3120 };
+  const isWinter = Boolean(state.weather?.isWinter);
+  const scoutRadius = isWinter ? 1150 : 1480;
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const currentHour = state.meta?.totalHoursElapsed || 0;
+
+  const watchCenters = [
+    { id: 'blackthorne_keep', x: 5680, y: 3120, r: 920 },
+    { id: 'frostgate', x: 5250, y: 3420, r: 780 },
+    { id: 'ironvein', x: 5980, y: 3040, r: 680 }
+  ];
+  if (graph) {
+    for (const s of CANON_SETTLEMENTS) {
+      if (s.polityId === 'garamov_domain') {
+        const n = graph.getNode(s.id);
+        if (n && !watchCenters.some(w => w.id === s.id)) {
+          watchCenters.push({ id: s.id, x: n.x, y: n.y, r: 620 });
+        }
+      }
+    }
+  }
+
+  const spyRings = (state.roguery?.spyNetworks || [])
+    .filter(r => (r.strength || 0) >= 40)
+    .map(r => {
+      const n = graph?.getNode?.(r.targetId);
+      return n ? { id: r.targetId, x: n.x, y: n.y, r: 640 } : null;
+    })
+    .filter(Boolean);
+
+  for (const pt of (state.parties || [])) {
+    if (!pt || pt.polityId === 'garamov_domain' || pt.polityId === 'black_banner') continue;
+    let source = null;
+    if (Math.hypot((pt.x || 0) - (pp.x || 0), (pt.y || 0) - (pp.y || 0)) <= scoutRadius) {
+      source = 'player_scouts';
+    } else if (watchCenters.some(w => Math.hypot((pt.x || 0) - w.x, (pt.y || 0) - w.y) <= w.r)) {
+      source = 'watch_station';
+    } else if (spyRings.some(sr => Math.hypot((pt.x || 0) - sr.x, (pt.y || 0) - sr.y) <= sr.r)) {
+      source = 'spy_network';
+    }
+
+    if (source) {
+      intel[pt.id] = {
+        partyId: pt.id,
+        name: pt.name,
+        polityId: pt.polityId,
+        archetype: pt.archetype,
+        x: Math.round(pt.x || 0),
+        y: Math.round(pt.y || 0),
+        locationId: resolvePartyLocation(pt).nodeId || null,
+        strengthEstimate: Math.round((pt.strength || 120) / 10) * 10,
+        spottedDay: currentDay,
+        spottedHour: currentHour,
+        source
+      };
+    }
+  }
+}
+
+/**
  * State-Invariant Validator:
  * Asserts zero NaN/Infinity, zero duplicate causal event IDs, valid causal references,
  * valid diplomatic pact statuses/parties, valid pending dispatches, valid active parties,
@@ -3471,9 +3576,50 @@ export function validateSimulationInvariants(state, graph = null) {
   if ((state.economy?.treasurySM ?? 0) < 0 && (state.economy?.debtSM ?? 0) < Math.abs(state.economy.treasurySM)) {
     errors.push(`Fiscal invariant violated: treasurySM (${state.economy.treasurySM}) is negative but debtSM (${state.economy.debtSM}) is smaller than |treasurySM|.`);
   }
-  checkNum(state.economy?.grainStoresT, 'economy.grainStoresT', 0);
+  const grainCap = Math.max(2000, Number(state.economy?.grainCapacityT || 2600));
+  checkNum(state.economy?.grainStoresT, 'economy.grainStoresT', 0, grainCap * 1.25);
   checkNum(state.economy?.annualReceiptsSM, 'economy.annualReceiptsSM', 0);
   checkNum(state.economy?.annualSpendingSM, 'economy.annualSpendingSM', 0);
+  checkNum(state.logistics?.equipment?.ironRepairStockT ?? 14.5, 'logistics.equipment.ironRepairStockT', 0, 200);
+
+  // 10-POP strata census non-negativity & sum consistency
+  if (Array.isArray(state.economy?.pops) && state.economy.pops.length > 0) {
+    let popSum = 0;
+    for (const pop of state.economy.pops) {
+      checkNum(pop.count, `economy.pops(${pop.id}).count`, 0, 100000);
+      popSum += Number(pop.count || 0);
+    }
+    const reportedPop = getTotalDomainPopulation(state.economy);
+    if (reportedPop !== popSum) {
+      errors.push(`Population census mismatch: sum(pops)=${popSum} !== getTotalDomainPopulation=${reportedPop}`);
+    }
+  }
+
+  // Reservist bounds & workforce penalty alignment
+  if (state.logistics?.domainForces) {
+    const df = state.logistics.domainForces;
+    const maxRes = Number(df.reservistsMax || CANON_ANCHORS.domainReservistsMax || 1800);
+    checkNum(df.reservistsCalled ?? 0, 'logistics.domainForces.reservistsCalled', 0, maxRes);
+    const expectedPen = computeReservistLaborPenalty(state.logistics);
+    if (state.economy?.activeLaborPenaltyPct !== undefined) {
+      const diff = Math.abs(Number(state.economy.activeLaborPenaltyPct) - expectedPen.penaltyPct);
+      if (diff > 0.25) {
+        errors.push(`Reservist labor penalty mismatch: stored=${state.economy.activeLaborPenaltyPct}% expected=${expectedPen.penaltyPct}%`);
+      }
+    }
+  }
+
+  // Standing Regency consistency
+  const reg = state.dynasty?.regency;
+  if (reg && reg.inEffect === true) {
+    if (reg.regentId !== 'aliya_jamiyeva') {
+      errors.push(`Regency invariant violated: regentId must be aliya_jamiyeva, got "${reg.regentId}".`);
+    }
+    if ((reg.daysAwayFromDomain || 0) < (state.dynasty.regencyTriggerDaysUnreachable || 14)) {
+      errors.push(`Regency invariant violated: active regency with only ${reg.daysAwayFromDomain || 0} days away.`);
+    }
+  }
+
   const totalSworn = state.logistics?.blackBanner?.totalSworn ?? 1000;
   checkNum(state.logistics?.blackBanner?.mobilizedStrength, 'logistics.blackBanner.mobilizedStrength', 0, totalSworn);
   checkNum(state.logistics?.blackBanner?.wounded ?? 0, 'logistics.blackBanner.wounded', 0, totalSworn);
