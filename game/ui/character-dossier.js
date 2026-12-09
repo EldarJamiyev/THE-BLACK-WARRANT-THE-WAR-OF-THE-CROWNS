@@ -13,6 +13,7 @@
 import { COMPANION_ANIMALS, formatArtUrl, getCharacterPortraitMarkup } from '../canon-data.js';
 import { esc } from '../ui-chrome.js';
 import { selectCharacterDossier } from '../selectors/world-intelligence.js';
+import { getCharacterOrganizationBanner, renderHeraldicBannerHTML } from '../heraldry.js';
 
 const TITLE_PREFIXES = new Set([
   'king', 'queen', 'emperor', 'empress', 'sea-empress', 'prince', 'princess',
@@ -61,6 +62,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
   }
 
   const canGoBack = Boolean(navMeta.canGoBack);
+  const orgBanner = getCharacterOrganizationBanner(dossier.id);
 
   return `
     <div class="dossier-modal" role="dialog" aria-label="Character Dossier: ${esc(dossier.name)}" data-testid="character-dossier-modal">
@@ -80,6 +82,10 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
             </div>
             <h2 class="dossier-name">${esc(dossier.name)}</h2>
             <div class="dossier-title">${esc(dossier.title)}</div>
+            <div class="dossier-heraldry-row">
+              ${renderHeraldicBannerHTML(dossier.polityId || 'garamov_domain', { size: 'sm' })}
+              ${orgBanner ? renderHeraldicBannerHTML(orgBanner.id, { size: 'sm' }) : ''}
+            </div>
           </div>
         </div>
         <div class="dossier-header-actions">

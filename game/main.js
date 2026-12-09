@@ -38,6 +38,7 @@ import {
   renderCharacterDossierModalHTML,
   renderAtlasOverlayControlsHTML,
   renderLocationDossierPanelHTML,
+  renderWildernessCellPanelHTML,
   renderLocationBrowserPanelHTML,
   EntityNavigator
 } from './ui-hud.js';
@@ -119,12 +120,14 @@ class BlackWarrantApp {
       locBrowserQuery: '',
       locBrowserPolity: 'all',
       locBrowserIllustratedOnly: true,
+      locBrowserScope: 'illustrated',
       encLocationQuery: '',
       encLocationPolity: 'all',
       encLocationIllustratedOnly: true
     };
     this.activeDossierCharId = null;
     this.selectedLocationDossierId = 'blackthorne_keep';
+    this.selectedWildernessLocId = null;
     this.entityNav = new EntityNavigator({
       onOpenCharacterDossier: (charId, navMeta) => this.openCharacterDossierModal(charId, navMeta),
       onOpenParley: (charId) => this.openParleyStage(charId),
@@ -436,20 +439,34 @@ class BlackWarrantApp {
       const q = raw.toLowerCase();
       if (!q) return;
       const aliasId = resolveLocationId(q.replace(/[\s-]+/g, '_'));
+      const allNodes = this.sim?.graph?.nodes ? Array.from(this.sim.graph.nodes.values()) : CANON_SETTLEMENTS;
       const found = CANON_SETTLEMENTS.find(s => s.id === q || s.id === aliasId)
         || CANON_SETTLEMENTS.find(s => s.name.toLowerCase() === q)
+        || allNodes.find(s => s.id === q || s.name.toLowerCase() === q)
         || CANON_SETTLEMENTS.find(s =>
           s.name.toLowerCase().includes(q) ||
           (s.plateTitle || '').toLowerCase().includes(q) ||
           (s.subtitle || '').toLowerCase().includes(q) ||
           (s.region || '').toLowerCase().includes(q) ||
           s.polityId.toLowerCase().includes(q)
+        )
+        || allNodes.find(s =>
+          s.name.toLowerCase().includes(q) ||
+          (s.regionName || s.region || '').toLowerCase().includes(q) ||
+          (s.countyName || '').toLowerCase().includes(q)
         );
       if (found) {
         this.focusLocationOnAtlas(found.id, { openLocationDossier: true });
         this.updateHoverReadout(found, -1);
       } else {
-        this.showFeedback(`No canonical location matched "${raw}".`);
+        const reg = this.world?.regions?.find(r => r.name.toLowerCase().includes(q));
+        if (reg) {
+          this.mapRenderer.centerOn(reg.centroidX, reg.centroidY, Math.max(this.mapRenderer.scale, 0.55), true);
+          this.markMapDirty();
+          this.showFeedback(`Centered Atlas on Region: ${reg.name}.`);
+        } else {
+          this.showFeedback(`No navigable location or region matched "${raw}".`);
+        }
       }
     });
 
@@ -595,10 +612,32 @@ class BlackWarrantApp {
         const set = this.mapRenderer.findSettlementNear(pt.x, pt.y);
         if (set) {
           audio.playClick();
+          this.selectedWildernessLocId = null;
           this.mapRenderer.selectedSettlementId = set.id;
           this.selectedLocationDossierId = set.id;
+          const outliner = document.getElementById('rightOutliner');
+          if (outliner && outliner.classList.contains('collapsed')) {
+            outliner.classList.remove('collapsed');
+          }
           this.refreshOutlinerOnly();
-          this.openSettlementHub(set);
+          if (set.isCanonical !== false) {
+            this.openSettlementHub(set);
+          } else {
+            this.showFeedback(`Inspected generated site: ${set.name} (${set.kind}).`);
+          }
+        } else {
+          const locId = this.world.findNearestLocation(pt.x, pt.y);
+          if (locId >= 0) {
+            audio.playClick();
+            this.selectedWildernessLocId = locId;
+            this.mapRenderer.selectedSettlementId = null;
+            const outliner = document.getElementById('rightOutliner');
+            if (outliner && outliner.classList.contains('collapsed')) {
+              outliner.classList.remove('collapsed');
+            }
+            this.updateHoverReadout(null, locId);
+            this.refreshOutlinerOnly();
+          }
         }
       }
     });
@@ -656,8 +695,10 @@ class BlackWarrantApp {
     const escAttr = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     if (settlement) {
       const pol = POLITIES.find(p => p.id === settlement.polityId);
-      const artSrc = settlement.art ? formatArtUrl(settlement.art) : (pol?.art ? formatArtUrl(pol.art) : '');
-      const readLine = `${settlement.name}, ${settlement.kind} in ${pol?.name || settlement.polityId}, population ${settlement.population.toLocaleString()}. ${settlement.description || ''}`;
+      const isCanon = settlement.isCanonical !== false;
+      const artSrc = settlement.art ? formatArtUrl(settlement.art) : (isCanon && pol?.art ? formatArtUrl(pol.art) : '');
+      const tagLabel = isCanon ? '' : ' · Generated';
+      const readLine = `${settlement.name}, ${settlement.kind} in ${pol?.name || settlement.polityId}, population ${(settlement.population || 0).toLocaleString()}. ${settlement.description || ''}`;
       el.innerHTML = `
         <div class="hover-readout-flex">
           ${artSrc ? `<img class="hover-readout-thumb" src="${escAttr(artSrc)}" alt="${escAttr(settlement.name)}" referrerPolicy="no-referrer">` : ''}
@@ -666,7 +707,7 @@ class BlackWarrantApp {
               <strong>${escAttr(settlement.name)}</strong>
               <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(settlement.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
             </div>
-            <span style="color:var(--ink-muted)">${escAttr(pol?.shortName || settlement.polityId)} · ${escAttr(settlement.kind)} · Pop ${settlement.population.toLocaleString()}</span>
+            <span style="color:var(--ink-muted)">${escAttr(pol?.shortName || settlement.polityId)} · ${escAttr(settlement.kind)}${tagLabel} · Pop ${(settlement.population || 0).toLocaleString()}</span>
           </div>
         </div>
       `;
@@ -675,13 +716,14 @@ class BlackWarrantApp {
     if (locId >= 0) {
       const info = this.world.describeLocation(locId);
       if (info) {
-        const readLine = `${info.name} in ${info.polityName}. Terrain: ${info.terrain}. Population ${info.population.toLocaleString()}.`;
+        const catTag = info.isNavigable ? (info.isCanonical ? 'Canon Seat' : 'Generated Site') : 'Wilderness';
+        const readLine = `${info.name} in ${info.regionName || info.polityName}. Terrain: ${info.terrain}.`;
         el.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
             <strong>${escAttr(info.name)}</strong>
             <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(info.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
           </div>
-          <span style="color:var(--ink-muted)">${escAttr(info.polityName)} · ${escAttr(info.terrain)} · Pop ${info.population.toLocaleString()}</span>
+          <span style="color:var(--ink-muted)">${escAttr(info.polityName)} · ${escAttr(info.regionName || info.region)} · ${escAttr(info.terrain)} (${catTag})</span>
         `;
       }
     }
@@ -844,7 +886,11 @@ class BlackWarrantApp {
         }
       } else if (action === 'toggle-location-browser-scope') {
         audio.playClick();
-        this.uiFilters.locBrowserIllustratedOnly = !this.uiFilters.locBrowserIllustratedOnly;
+        const order = ['illustrated', 'canonical', 'generated', 'all_navigable'];
+        const cur = this.uiFilters.locBrowserScope || (this.uiFilters.locBrowserIllustratedOnly ? 'illustrated' : 'canonical');
+        const next = order[(order.indexOf(cur) + 1) % order.length];
+        this.uiFilters.locBrowserScope = next;
+        this.uiFilters.locBrowserIllustratedOnly = next === 'illustrated';
         this.refreshOutlinerOnly();
       } else if (action === 'toggle-enc-location-scope') {
         audio.playClick();
@@ -1595,6 +1641,8 @@ class BlackWarrantApp {
     document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.dock === id));
     audio.playContextualMusic({ eventId: id });
     this.renderDrawer();
+    const drawerBody = document.getElementById('drawerBody');
+    if (drawerBody) drawerBody.scrollTop = 0;
   }
 
   closeDrawer() {
@@ -1881,12 +1929,18 @@ class BlackWarrantApp {
 
   focusLocationOnAtlas(locationId, opts = {}) {
     const resolved = resolveLocationId(locationId);
-    const loc = CANON_SETTLEMENTS.find(s => s.id === locationId || s.id === resolved);
+    const loc = CANON_SETTLEMENTS.find(s => s.id === locationId || s.id === resolved)
+      || this.sim?.graph?.getNode?.(locationId)
+      || this.world?.expandedWorld?.getLocation?.(locationId);
     if (!loc) return;
     this.closeModal();
+    this.selectedWildernessLocId = null;
     this.mapRenderer.selectedSettlementId = loc.id;
     this.selectedLocationDossierId = loc.id;
-    this.mapRenderer.centerOn(loc.x, loc.y, Math.max(this.mapRenderer.scale, 1.15), true);
+    const targetScale = loc.isCanonical === false
+      ? Math.max(this.mapRenderer.scale, 1.35)
+      : Math.max(this.mapRenderer.scale, 1.15);
+    this.mapRenderer.centerOn(loc.x, loc.y, targetScale, true);
     this.markMapDirty();
     const outliner = document.getElementById('rightOutliner');
     if (outliner && outliner.classList.contains('collapsed')) {
@@ -1895,7 +1949,7 @@ class BlackWarrantApp {
     this.updateHoverReadout(loc, -1);
     this.refreshOutlinerOnly();
     this.showFeedback(`Focused Atlas on ${loc.name}.`);
-    if (opts.openHub) this.openSettlementHub(loc);
+    if (opts.openHub && loc.isCanonical !== false) this.openSettlementHub(loc);
   }
 
   focusPolityOnAtlas(polityId) {
@@ -2154,8 +2208,12 @@ class BlackWarrantApp {
       if (ovEl) ovEl.innerHTML = renderAtlasOverlayControlsHTML(this.sim, this.mapRenderer.overlayToggles);
       const locHost = document.getElementById('locationDossierHost');
       if (locHost) {
-        const targetId = this.selectedLocationDossierId || this.mapRenderer.selectedSettlementId || 'blackthorne_keep';
-        locHost.innerHTML = renderLocationDossierPanelHTML(this.sim, targetId);
+        if (this.selectedWildernessLocId !== null && this.selectedWildernessLocId >= 0) {
+          locHost.innerHTML = renderWildernessCellPanelHTML(this.world, this.selectedWildernessLocId, this.sim);
+        } else {
+          const targetId = this.selectedLocationDossierId || this.mapRenderer.selectedSettlementId || 'blackthorne_keep';
+          locHost.innerHTML = renderLocationDossierPanelHTML(this.sim, targetId);
+        }
       }
     }
     const browserHost = document.getElementById('locationBrowserHost');
@@ -2167,7 +2225,8 @@ class BlackWarrantApp {
           {
             query: this.uiFilters.locBrowserQuery,
             polityId: this.uiFilters.locBrowserPolity,
-            illustratedOnly: this.uiFilters.locBrowserIllustratedOnly
+            illustratedOnly: this.uiFilters.locBrowserIllustratedOnly,
+            scope: this.uiFilters.locBrowserScope
           },
           this.selectedLocationDossierId || this.mapRenderer.selectedSettlementId || 'blackthorne_keep'
         );

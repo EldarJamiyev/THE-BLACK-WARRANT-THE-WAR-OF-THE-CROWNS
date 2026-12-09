@@ -3209,6 +3209,237 @@ body[data-state="paused"] #gameShell {
   color: var(--gold-bright);
 }
 
+/* 14-Banner Heraldic Standard Frames (Always object-fit: contain, zero distortion) */
+.heraldic-banner-frame {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(212, 179, 110, 0.14), rgba(10, 13, 20, 0.92));
+  border: 1px solid var(--heraldry-accent, rgba(212, 179, 110, 0.45));
+  border-radius: 5px;
+  padding: 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.heraldic-banner-frame.heraldic-banner--sm {
+  width: 34px;
+  height: 44px;
+  padding: 3px;
+}
+
+.heraldic-banner-frame.heraldic-banner--md {
+  width: 48px;
+  height: 62px;
+  padding: 4px;
+}
+
+.heraldic-banner-frame.heraldic-banner--lg {
+  width: 68px;
+  height: 88px;
+  padding: 5px;
+}
+
+.heraldic-banner-frame.heraldic-banner--hero {
+  width: 92px;
+  height: 118px;
+  padding: 6px;
+}
+
+.heraldic-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.heraldic-banner-caption {
+  margin-top: 3px;
+  font-size: 9.5px;
+  color: var(--gold-bright);
+  text-align: center;
+  line-height: 1.15;
+}
+
+.heraldry-header-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  background: #10141d;
+  border: 1px solid rgba(212, 179, 110, 0.28);
+  border-radius: 6px;
+}
+
+.heraldry-roll-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.heraldry-roll-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  background: #10141c;
+  border: 1px solid var(--border-hairline);
+  border-radius: 5px;
+  min-width: 0;
+}
+
+.heraldry-roll-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.heraldry-roll-meta strong {
+  display: block;
+  font-size: 11.5px;
+  color: var(--gold-bright);
+  line-height: 1.25;
+}
+
+.heraldry-roll-meta small {
+  display: block;
+  font-size: 10px;
+  color: var(--ink-muted);
+  text-transform: capitalize;
+  margin-top: 2px;
+}
+
+.heraldry-polity-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.heraldry-polity-tile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px;
+  background: #10141c;
+  border: 1px solid var(--border-hairline);
+  border-radius: 5px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.heraldry-polity-tile:hover {
+  border-color: var(--gold);
+  background: #161c28;
+}
+
+.heraldry-polity-tile-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.heraldry-polity-tile-meta strong {
+  display: block;
+  font-size: 11px;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heraldry-polity-tile-meta small {
+  display: block;
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.dossier-heraldry-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+/* Expanded World Location Dossier & Administrative Breadcrumb */
+.loc-dossier-head-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.loc-status-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.canon-badge {
+  background: rgba(212, 179, 110, 0.2);
+  border: 1px solid rgba(212, 179, 110, 0.65);
+  color: var(--gold-bright);
+}
+
+.generated-badge {
+  background: rgba(94, 152, 198, 0.18);
+  border: 1px solid rgba(114, 178, 224, 0.55);
+  color: #a9d5f5;
+}
+
+.wilderness-badge {
+  background: rgba(132, 150, 116, 0.2);
+  border: 1px solid rgba(154, 174, 136, 0.55);
+  color: #c8d8b8;
+}
+
+.loc-browser-gen-pip {
+  width: 36px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #141a26;
+  border: 1px solid rgba(114, 178, 224, 0.35);
+  border-radius: 3px;
+  color: #a9d5f5;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.loc-gen-tag {
+  font-style: normal;
+  font-size: 9px;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: rgba(94, 152, 198, 0.2);
+  color: #a9d5f5;
+  margin-left: 3px;
+  vertical-align: middle;
+}
+
+
 
 
 

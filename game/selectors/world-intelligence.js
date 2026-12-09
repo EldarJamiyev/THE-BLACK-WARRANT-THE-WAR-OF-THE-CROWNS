@@ -20,6 +20,7 @@ import {
 } from '../canon-data.js';
 import { ALL_COGNITIVE_NPCS } from '../npc-dossiers.js';
 import { ROUTE_EDGES } from '../province-graph.js';
+import { getDefaultExpandedWorld } from '../world-expansion.js';
 import {
   getDirectedRelationship,
   getNpcEpistemicView,
@@ -1154,35 +1155,71 @@ export function selectAtlasLayerState(sim) {
 export function selectLocationDossier(sim, locationId) {
   return memoize(sim, 'locationDossier', String(locationId || ''), () => {
     const s = sim?.state;
+    const expanded = getDefaultExpandedWorld();
     const resolvedId = resolveLocationId(locationId);
-    const settlement = SETTLEMENT_BY_ID.get(locationId) || SETTLEMENT_BY_ID.get(resolvedId);
-    if (!settlement) return unavailable(`No surveyed settlement record for "${locationId}".`);
+    const canonSet = SETTLEMENT_BY_ID.get(locationId) || SETTLEMENT_BY_ID.get(resolvedId) || null;
+    const genNode = !canonSet
+      ? (sim?.graph?.getNode?.(locationId) || expanded.getLocation(locationId) || null)
+      : null;
+    const settlement = canonSet || genNode;
+    if (!settlement) return unavailable(`No surveyed navigable location record for "${locationId}".`);
 
+    const isCanonical = Boolean(canonSet || settlement.isCanonical !== false);
     const lr = s?.livingRealm;
     const pol = POLITY_BY_ID.get(settlement.polityId) || POLITIES[0];
     const livingSt = lr?.settlementStates?.[settlement.id] || null;
     const activeSiege = s?.logistics?.activeSieges?.[settlement.id] || null;
 
-    // Connected roads/crossings from ROUTE_EDGES
+    // Spatial 4-tier administrative hierarchy resolution (Polity -> Region -> County -> Site)
+    const adminRegion = settlement.regionId
+      ? expanded.regionById.get(settlement.regionId)
+      : expanded.resolveRegionForCoord(settlement.polityId, settlement.x, settlement.y);
+    const adminCounty = settlement.countyId
+      ? expanded.countyById.get(settlement.countyId)
+      : expanded.resolveCountyForCoord(settlement.polityId, settlement.x, settlement.y);
+
+    // Connected roads/crossings from expanded ProvinceGraph (or canonical ROUTE_EDGES fallback)
     const connections = [];
-    for (const edge of ROUTE_EDGES) {
-      if (edge.from === settlement.id || edge.to === settlement.id) {
-        const otherId = edge.from === settlement.id ? edge.to : edge.from;
-        const other = SETTLEMENT_BY_ID.get(otherId);
-        if (!other) continue;
+    if (sim?.graph?.getNeighbors) {
+      const seenNeighbors = new Set();
+      for (const edge of sim.graph.getNeighbors(settlement.id)) {
+        const other = sim.graph.getNode(edge.to);
+        if (!other || seenNeighbors.has(other.id)) continue;
+        seenNeighbors.add(other.id);
         connections.push({
           nodeId: other.id,
           name: other.name,
           tier: edge.tier || 'road',
           distanceKm: edge.distanceKm || Math.round(Math.hypot(other.x - settlement.x, other.y - settlement.y) * 0.12),
-          sealed: Boolean(edge.sealed)
+          sealed: Boolean(edge.sealed),
+          isCanonical: other.isCanonical !== false
         });
+      }
+      connections.sort((a, b) => {
+        if (a.isCanonical !== b.isCanonical) return a.isCanonical ? -1 : 1;
+        return a.distanceKm - b.distanceKm;
+      });
+    } else {
+      for (const edge of ROUTE_EDGES) {
+        if (edge.from === settlement.id || edge.to === settlement.id) {
+          const otherId = edge.from === settlement.id ? edge.to : edge.from;
+          const other = SETTLEMENT_BY_ID.get(otherId);
+          if (!other) continue;
+          connections.push({
+            nodeId: other.id,
+            name: other.name,
+            tier: edge.tier || 'road',
+            distanceKm: edge.distanceKm || Math.round(Math.hypot(other.x - settlement.x, other.y - settlement.y) * 0.12),
+            sealed: Boolean(edge.sealed),
+            isCanonical: true
+          });
+        }
       }
     }
 
-    // Trade corridors passing through this location
+    // Trade corridors passing through this location (or parent canonical hub for generated holdings)
     const tradeCorridors = (lr?.tradeRoutes || [])
-      .filter(r => (r.nodes || []).includes(settlement.id))
+      .filter(r => (r.nodes || []).includes(settlement.id) || (settlement.parentCanonId && (r.nodes || []).includes(settlement.parentCanonId)))
       .map(r => ({
         id: r.id,
         name: r.name,
@@ -1193,8 +1230,10 @@ export function selectLocationDossier(sim, locationId) {
 
     // Present canonical characters
     const presentIds = new Set(settlement.presentCharacters || []);
-    for (const c of CANON_CHARACTERS) {
-      if (c.locationId === settlement.id) presentIds.add(c.id);
+    if (isCanonical) {
+      for (const c of CANON_CHARACTERS) {
+        if (c.locationId === settlement.id) presentIds.add(c.id);
+      }
     }
     const presentCharacters = [...presentIds]
       .map(id => CHAR_BY_ID.get(id))
@@ -1210,7 +1249,7 @@ export function selectLocationDossier(sim, locationId) {
         command: 'Garamov Domain'
       });
     }
-    if (settlement.garrison > 0) {
+    if ((settlement.garrison || 0) > 0) {
       forces.push({
         label: `${settlement.name} Local Garrison`,
         strength: `${settlement.garrison.toLocaleString()} troops`,
@@ -1227,6 +1266,21 @@ export function selectLocationDossier(sim, locationId) {
       }
     }
 
+    // Supply connectivity & regional market access
+    const capId = pol.capitalId || 'blackthorne_keep';
+    const hostileSieged = new Set(Object.keys(s?.logistics?.activeSieges || {}).filter(id => id !== settlement.id));
+    const supplyConnected = sim?.graph?.hasSupplyConnection
+      ? sim.graph.hasSupplyConnection(settlement.id, new Set([capId]), hostileSieged)
+      : connections.length > 0;
+
+    const we = s?.worldExpansion;
+    const regMarket = adminRegion && we?.regionalMarketAccess?.[adminRegion.id] != null
+      ? Math.round(we.regionalMarketAccess[adminRegion.id])
+      : Math.min(100, Math.round(52 + Math.min(4, connections.length) * 10 + (supplyConnected ? 8 : -20)));
+    const regStability = adminRegion && we?.regionalStability?.[adminRegion.id] != null
+      ? Math.round(we.regionalStability[adminRegion.id])
+      : (livingSt ? Math.max(15, 100 - Math.round(livingSt.unrest ?? 18)) : 74);
+
     // Linked Chronicle events mentioning this location
     const chronicleFeed = selectFilteredChronicle(sim, { locationId: settlement.id });
     const linkedEvents = chronicleFeed.available ? chronicleFeed.entries.slice(0, 5) : [];
@@ -1235,18 +1289,35 @@ export function selectLocationDossier(sim, locationId) {
       available: true,
       id: settlement.id,
       name: settlement.name,
-      subtitle: settlement.subtitle || '',
+      subtitle: settlement.subtitle || (isCanonical ? '' : `${adminCounty?.name || pol.name} · ${settlement.economicRole || 'Strategic Holding'}`),
       plateTitle: settlement.plateTitle || '',
       kind: settlement.kind || settlement.tier || 'Settlement',
       tier: settlement.tier || 'town',
-      region: settlement.region || pol.name,
+      isCanonical,
+      canonStatus: isCanonical ? 'CANONICAL' : 'GENERATED',
+      isNavigable: true,
+      entityCategory: isCanonical ? 'canonical_settlement' : 'generated_location',
+      region: settlement.region || adminRegion?.name || pol.name,
+      regionId: adminRegion?.id || null,
+      regionName: adminRegion?.name || settlement.region || pol.name,
+      countyId: adminCounty?.id || null,
+      countyName: adminCounty?.name || '',
       terrain: settlement.terrain || 'highlands',
+      elevationM: settlement.elevationM || 240,
       infrastructure: settlement.infrastructure || '',
-      art: settlement.art || pol.art || '',
+      economicRole: settlement.economicRole || '',
+      depotCapacityT: settlement.depotCapacityT || (isCanonical ? Math.max(40, Math.round((settlement.population || 2000) / 150)) : 24),
+      isPort: Boolean(settlement.isPort || settlement.tier === 'port'),
+      parentCanonId: settlement.parentCanonId || null,
+      art: settlement.art || (isCanonical ? pol.art : '') || '',
       hasIllustratedPlate: Boolean(settlement.hasIllustratedPlate),
       x: settlement.x,
       y: settlement.y,
-      description: settlement.description || '',
+      description: settlement.description || (
+        isCanonical
+          ? ''
+          : `${settlement.name} is a surveyed ${String(settlement.kind || 'strategic holding').toLowerCase()} in ${adminCounty?.name || adminRegion?.name || pol.name}, supporting regional logistics, patrols, and local trade under ${pol.name}.`
+      ),
       polityId: pol.id,
       polityName: pol.name,
       polityColor: pol.color,
@@ -1254,6 +1325,9 @@ export function selectLocationDossier(sim, locationId) {
       garrison: settlement.garrison || 0,
       fortLevel: settlement.fortLevel || 1,
       closedFrontier: Boolean(settlement.closedFrontier),
+      supplyConnected,
+      marketAccessPct: regMarket,
+      regionalStabilityPct: regStability,
       conditions: livingSt ? {
         unrest: Math.round(livingSt.unrest ?? 0),
         scarcityLevel: Math.round(livingSt.scarcityLevel ?? 0),
@@ -1261,7 +1335,14 @@ export function selectLocationDossier(sim, locationId) {
         tradeIntegrity: Math.round(livingSt.tradeIntegrity ?? 100),
         foodBalanceT: Math.round(livingSt.foodBalanceT ?? 0),
         underSiege: Boolean(livingSt.underSiege || activeSiege)
-      } : unavailable('Local condition metrics not tracked for this location.'),
+      } : (!isCanonical ? {
+        unrest: Math.max(4, Math.min(85, 100 - regStability)),
+        scarcityLevel: Math.max(5, Math.min(85, 100 - regMarket)),
+        garrisonReadiness: supplyConnected ? 82 : 54,
+        tradeIntegrity: regMarket,
+        foodBalanceT: Math.round((regMarket - 50) * 0.4),
+        underSiege: Boolean(activeSiege)
+      } : unavailable('Local condition metrics not tracked for this location.')),
       activeSiege,
       connections,
       tradeCorridors,
@@ -1273,20 +1354,80 @@ export function selectLocationDossier(sim, locationId) {
 }
 
 /**
+ * Wilderness / Survey Cell Inspection Selector (Inspection-Only, Non-Navigable)
+ * Strictly distinguishes map terrain cells from navigable canonical/generated locations.
+ */
+export function selectWildernessCellInspection(world, locId, sim = null) {
+  if (!world || typeof world.describeLocation !== 'function') {
+    return unavailable('World atlas grid unavailable.');
+  }
+  const desc = world.describeLocation(locId);
+  if (!desc) return unavailable('Selected coordinates lie outside the continental survey grid.');
+  const pol = POLITY_BY_ID.get(desc.polityId) || POLITIES[0];
+  const we = sim?.state?.worldExpansion;
+  const marketAccessPct = desc.regionId && we?.regionalMarketAccess?.[desc.regionId] != null
+    ? Math.round(we.regionalMarketAccess[desc.regionId])
+    : null;
+  const regionalStabilityPct = desc.regionId && we?.regionalStability?.[desc.regionId] != null
+    ? Math.round(we.regionalStability[desc.regionId])
+    : null;
+
+  return {
+    available: true,
+    locId: desc.locId,
+    name: desc.name,
+    entityCategory: desc.entityCategory || 'wilderness_cell',
+    isCanonical: Boolean(desc.isCanonical),
+    isNavigable: Boolean(desc.isNavigable),
+    strategicId: desc.strategicId || null,
+    polityId: desc.polityId,
+    polityName: pol.name,
+    polityColor: pol.color,
+    regionId: desc.regionId,
+    regionName: desc.regionName || desc.region,
+    countyId: desc.countyId,
+    countyName: desc.countyName || desc.county,
+    terrain: desc.terrain,
+    elevationM: desc.elevationM,
+    population: desc.population || 0,
+    x: desc.x,
+    y: desc.y,
+    nearestNavigableId: desc.nearestNavigableId || null,
+    nearestNavigableName: desc.nearestNavigableName || null,
+    nearestNavigableIsCanon: Boolean(desc.nearestNavigableIsCanon),
+    marketAccessPct,
+    regionalStabilityPct
+  };
+}
+
+/**
  * Priority 4C: Searchable & Empire-Filterable Locations Browser Selector
- * Surfaces all 119 Illustrated Canon Locations (with toggle to all 120 continental locations).
+ * Surfaces 119 Illustrated Canon Locations, all 120 Canonical Settlements,
+ * or all 1,080 Continental Navigable Locations (120 Canon + 960 Generated).
  */
 export function selectLocationsBrowser(sim, filters = {}) {
   const q = String(filters.query || '').trim().toLowerCase();
   const polityFilter = filters.polityId || 'all';
-  const illustratedOnly = filters.illustratedOnly !== false;
-  const cacheExtra = `${q}|${polityFilter}|${illustratedOnly ? '1' : '0'}`;
+  const scope = filters.scope || (filters.illustratedOnly === false ? 'canonical' : 'illustrated');
+  const illustratedOnly = scope === 'illustrated';
+  const cacheExtra = `${q}|${polityFilter}|${scope}`;
 
   return memoize(sim, 'locationsBrowser', cacheExtra, () => {
     const lr = sim?.state?.livingRealm;
-    const allItems = CANON_SETTLEMENTS.map(set => {
+    const expanded = getDefaultExpandedWorld();
+    const sourceList = scope === 'all_navigable'
+      ? expanded.allNavigableLocations
+      : scope === 'generated'
+        ? expanded.generatedLocations
+        : CANON_SETTLEMENTS;
+
+    const allItems = sourceList.map(set => {
       const pol = POLITY_BY_ID.get(set.polityId) || POLITIES[0];
       const st = lr?.settlementStates?.[set.id] || null;
+      const isCanonical = set.isCanonical !== false;
+      const adminReg = set.regionId
+        ? expanded.regionById.get(set.regionId)
+        : expanded.resolveRegionForCoord(set.polityId, set.x, set.y);
       return {
         id: set.id,
         name: set.name,
@@ -1294,7 +1435,10 @@ export function selectLocationsBrowser(sim, filters = {}) {
         plateTitle: set.plateTitle || '',
         kind: set.kind || set.tier || 'Settlement',
         tier: set.tier || 'town',
-        region: set.region || pol.name,
+        isCanonical,
+        canonStatus: isCanonical ? 'CANONICAL' : 'GENERATED',
+        region: set.region || adminReg?.name || pol.name,
+        regionName: adminReg?.name || set.region || pol.name,
         infrastructure: set.infrastructure || '',
         description: set.description || '',
         polityId: pol.id,
@@ -1306,7 +1450,7 @@ export function selectLocationsBrowser(sim, filters = {}) {
         fortLevel: set.fortLevel || 1,
         x: set.x,
         y: set.y,
-        art: set.art || pol.art || '',
+        art: set.art || (isCanonical ? pol.art : '') || '',
         hasIllustratedPlate: Boolean(set.hasIllustratedPlate),
         underSiege: Boolean(st?.underSiege || sim?.state?.logistics?.activeSieges?.[set.id])
       };
@@ -1314,17 +1458,18 @@ export function selectLocationsBrowser(sim, filters = {}) {
 
     const filtered = allItems
       .filter(item => {
-        if (illustratedOnly && !item.hasIllustratedPlate) return false;
+        if (scope === 'illustrated' && !item.hasIllustratedPlate) return false;
         if (polityFilter !== 'all' && item.polityId !== polityFilter) return false;
         if (q) {
-          const hay = `${item.id} ${item.name} ${item.subtitle} ${item.plateTitle} ${item.kind} ${item.region} ${item.infrastructure} ${item.polityName} ${item.description}`.toLowerCase();
+          const hay = `${item.id} ${item.name} ${item.subtitle} ${item.plateTitle} ${item.kind} ${item.region} ${item.regionName} ${item.infrastructure} ${item.polityName} ${item.description} ${item.canonStatus}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       })
       .sort((a, b) => {
+        if (a.isCanonical !== b.isCanonical) return a.isCanonical ? -1 : 1;
         if (a.hasIllustratedPlate !== b.hasIllustratedPlate) return a.hasIllustratedPlate ? -1 : 1;
-        const tierOrder = { capital: 0, city: 1, town: 2, fort: 3, crossing: 4, ruin: 5 };
+        const tierOrder = { capital: 0, city: 1, fort: 2, port: 3, town: 4, crossing: 5, depot: 6, trade_post: 7, outpost: 8, mine_camp: 9, village: 10, ruin: 11 };
         const ta = tierOrder[a.tier] ?? 9;
         const tb = tierOrder[b.tier] ?? 9;
         if (ta !== tb) return ta - tb;
@@ -1333,8 +1478,11 @@ export function selectLocationsBrowser(sim, filters = {}) {
 
     return {
       available: true,
-      totalCanonCount: allItems.length,
-      illustratedCount: allItems.filter(x => x.hasIllustratedPlate).length,
+      scope,
+      totalCanonCount: CANON_SETTLEMENTS.length,
+      totalNavigableCount: expanded.allNavigableLocations.length,
+      generatedCount: expanded.generatedLocations.length,
+      illustratedCount: CANON_SETTLEMENTS.filter(x => x.hasIllustratedPlate).length,
       matchedCount: filtered.length,
       illustratedOnly,
       locations: filtered,

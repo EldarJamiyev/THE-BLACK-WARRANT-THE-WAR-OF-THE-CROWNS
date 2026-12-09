@@ -41,6 +41,10 @@ import { esc } from './ui-chrome.js';
 import { renderRoyalCourtDashboardHTML } from './ui/court-dashboard.js';
 import { renderWorldChronicleDrawerHTML } from './ui/world-chronicle.js';
 import { selectLocationsBrowser, selectContinentalHousesAndInstitutions } from './selectors/world-intelligence.js';
+import {
+  ALL_14_HERALDIC_BANNERS,
+  renderHeraldicBannerHTML
+} from './heraldry.js';
 
 /**
  * Complete registry of all local canonical JPG artworks (Core + Extended portraits/landmarks)
@@ -254,6 +258,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
   }
 
   if (drawerId === 'realm') {
+    const expandedCounts = sim.graph?.expandedWorld?.counts || null;
     return `
       <div class="drawer-hero-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.factions.worldPremise))}" alt="The Garamov Domain — Night's Crown" referrerPolicy="no-referrer">
@@ -263,7 +268,16 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         </div>
       </div>
       <div class="drawer-section">
-        <h3>Great Survey Canon Anchors</h3>
+        <div class="heraldry-header-strip" data-testid="realm-domain-heraldry">
+          ${renderHeraldicBannerHTML('garamov_domain', { size: 'lg' })}
+          <div style="min-width:0;flex:1">
+            <h3 style="margin:0 0 4px">Garamov Domain — Sovereign Enclave</h3>
+            <p style="margin:0;font-size:12px;color:var(--ink-muted)">Autonomous northern sovereignty of House Garamov, legally distinct from both the Garam Empire and the independent Black Banner brotherhood.</p>
+          </div>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h3>Great Survey Canon Anchors${expandedCounts ? ` &amp; Continental Atlas (${expandedCounts.totalNavigableLocations.toLocaleString()} Sites)` : ''}</h3>
         <div class="kv-row"><span>Surveyed Area</span><strong>${CANON_ANCHORS.domainAreaKm2.toLocaleString()} km²</strong></div>
         <div class="kv-row"><span>Closed Frontier Perimeter</span><strong>${CANON_ANCHORS.domainFrontierKm.toFixed(1)} km (7 sectors)</strong></div>
         <div class="kv-row"><span>Boundary Markers</span><strong>${CANON_ANCHORS.principalPillars} Pillars (P-001–P-121) · ${CANON_ANCHORS.subsidiaryCairns} Cairns</strong></div>
@@ -299,6 +313,27 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             }
           </div>
         `).join('')}
+      </div>
+      <div class="drawer-section" data-testid="continental-heraldry-roll">
+        <h3>Continental Heraldic Roll (13 Sovereign Polities &amp; Independent Black Banner)</h3>
+        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Every sovereign empire, realm, and the independent Black Banner brotherhood carries its own heraldic standard across continental diplomacy and war.</p>
+        <div class="heraldry-roll-grid">
+          ${ALL_14_HERALDIC_BANNERS.map(entry => {
+            const pol = POLITIES.find(p => p.id === entry.id);
+            return `
+              <div class="heraldry-roll-card" data-banner-id="${esc(entry.id)}">
+                ${renderHeraldicBannerHTML(entry.id, { size: 'md' })}
+                <div class="heraldry-roll-meta">
+                  <strong>${esc(entry.displayName)}</strong>
+                  <small>${esc(entry.isSovereignPolity ? (pol?.tier?.replace(/_/g, ' ') || 'Polity') : 'Independent Military Brotherhood')}</small>
+                  ${entry.isSovereignPolity
+                    ? `<button type="button" class="intel-link" style="font-size:11px;margin-top:2px" data-action="focus-polity" data-id="${esc(entry.id)}">Focus Atlas →</button>`
+                    : '<button type="button" class="intel-link" style="font-size:11px;margin-top:2px" data-action="open-drawer" data-drawer="military">Banner Command →</button>'}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
       </div>
     `;
   }
@@ -619,6 +654,32 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           <small>Four of Seven Elector Votes Confer Constitutional Recognition</small>
         </div>
       </div>
+      <div class="drawer-section" data-testid="diplomacy-high-throne-banner">
+        <div class="heraldry-header-strip">
+          ${renderHeraldicBannerHTML('valedorn', { size: 'lg' })}
+          <div style="min-width:0;flex:1">
+            <h3 style="margin:0 0 4px">Valedorn Crownlands — The High Throne</h3>
+            <p style="margin:0;font-size:12px;color:var(--ink-muted)">Continental seat of the Seven Electors. Four of seven elector votes confer formal High Throne recognition.</p>
+          </div>
+        </div>
+      </div>
+      <div class="drawer-section" data-testid="diplomacy-polities-banners">
+        <h3>Continental Powers &amp; Diplomatic Standing (13 Polities)</h3>
+        <div class="heraldry-polity-strip">
+          ${POLITIES.map(pol => {
+            const rel = s.livingRealm?.polityPolitics?.[pol.id];
+            return `
+              <button type="button" class="heraldry-polity-tile" data-action="focus-polity" data-id="${esc(pol.id)}" title="${esc(pol.name)}">
+                ${renderHeraldicBannerHTML(pol.id, { size: 'sm' })}
+                <span class="heraldry-polity-tile-meta">
+                  <strong>${esc(pol.shortName)}</strong>
+                  <small>${rel ? `Legit ${rel.legitimacy}%` : esc(pol.tier.replace(/_/g, ' '))}</small>
+                </span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
       ${domainPol ? `
         <div class="drawer-section">
           <h3>Sovereign Legitimacy, Conspiracy &amp; Active Diplomatic Pacts</h3>
@@ -646,6 +707,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Four of Seven Elector votes confer formal Recognition at Valedorn. Electors are distinct from the seven imperial rulers.</p>
         ${s.politics.electors.map(e => {
           const electorChar = CANON_CHARACTERS.find(c => c.id === e.characterId);
+          const electorPolityId = electorChar?.polityId || 'valedorn';
           return `
           <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:6px">
             <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
@@ -659,6 +721,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
                 </div>
                 <small style="display:block;color:var(--ink-muted)">${esc(e.holder)}</small>
               </div>
+              ${renderHeraldicBannerHTML(electorPolityId, { size: 'sm' })}
             </div>
             <div class="action-row" style="margin-top:0">
               <button type="button" class="cmd-btn" data-action="court-elector" data-id="${e.id}">Send Embassy (1,200 SM)</button>
@@ -751,6 +814,15 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <div class="drawer-hero-caption">
           <strong>The Black Banner (1,000 Sworn Brotherhood)</strong>
           <small>200 Central Cadre Ready Day 1 · 800 Field Billets via Timed Muster</small>
+        </div>
+      </div>
+      <div class="drawer-section" data-testid="military-black-banner-heraldry">
+        <div class="heraldry-header-strip">
+          ${renderHeraldicBannerHTML('black_banner', { size: 'lg' })}
+          <div style="min-width:0;flex:1">
+            <h3 style="margin:0 0 4px">Standard of the Black Banner</h3>
+            <p style="margin:0;font-size:12px;color:var(--ink-muted)">Independent sworn military brotherhood under Grand Duke Eldar Garamov (5×160 field billets + 200 central cadre). Distinct from the Garam Empire and Domain permanent wardens.</p>
+          </div>
         </div>
       </div>
       <div class="drawer-section">

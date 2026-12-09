@@ -1,18 +1,135 @@
 /**
- * Stage B (v3.0): Weighted Route Graph, Cubic Bezier Road/River Geometry & A* Pathfinding
+ * Stage B (v3.5): Expanded Continental Route Graph, Binary Min-Heap A* & Realistic Movement
  *
- * Models all canonical corridors (Northern Crown Corridor, Ashen Southern Supply Road,
- * Avarran Passchain, Skeld Sea Lanes, Blackfen Causeway, and the 8 active Domain roads +
- * sealed Widow's Notch Track) with curved cubic Bezier waypoints so roads, rivers,
- * caravans, and 55 km/day couriers never move along ruler-straight lines.
- * Enforces Closed-Frontier Law (outsiders require Eldar's express permit to cross Frostgate
- * or Greybridge) and seasonal winter/mud movement weights.
+ * Indexes all ~1,080 navigable strategic locations (120 Canonical Settlements + ~960 Deterministic
+ * Generated Strategic Sites) and ~1,800+ validated road, mountain, river, and maritime corridors.
+ *
+ * Key guarantees:
+ *   - Binary Min-Heap A* priority queue (O((V + E) log V)) — no linear open-set scan
+ *   - Index-head BFS cursor in `hasSupplyConnection()` — no O(n) `Array.shift()`
+ *   - Mathematically calibrated admissible & consistent heuristic derived from edge km/px ratios
+ *   - Enforces Closed-Frontier Law (outsiders require Eldar's express permit or explicit unlawful incursion)
+ *   - Supports winter/mud/blizzard conditions, road damage, congestion, blockades, and party archetypes
  */
 
 import { CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
 import { GAZETTEER_ROUTES } from './world-gazetteer.js';
+import { getDefaultExpandedWorld, buildExpandedWorldRegistry } from './world-expansion.js';
 
 export const ROUTE_EDGES = GAZETTEER_ROUTES;
+
+export const PARTY_MARCH_PROFILES = Object.freeze({
+  courier: {
+    id: 'courier',
+    label: 'Mounted Courier',
+    baseKmPerDay: 55,
+    winterMult: 1.25,
+    mudMult: 1.12,
+    mountainMult: 1.22,
+    seaMult: 0.85,
+    riverMult: 0.95
+  },
+  vanguard_420: {
+    id: 'vanguard_420',
+    label: '420-Person Vanguard',
+    baseKmPerDay: 30,
+    winterMult: 1.38,
+    mudMult: 1.24,
+    mountainMult: 1.35,
+    seaMult: 0.95,
+    riverMult: 1.0
+  },
+  field_800: {
+    id: 'field_800',
+    label: '800-Person Field Force',
+    baseKmPerDay: 22,
+    winterMult: 1.48,
+    mudMult: 1.32,
+    mountainMult: 1.45,
+    seaMult: 1.0,
+    riverMult: 1.05
+  },
+  imperial_column: {
+    id: 'imperial_column',
+    label: 'Imperial Column',
+    baseKmPerDay: 14,
+    winterMult: 1.65,
+    mudMult: 1.45,
+    mountainMult: 1.60,
+    seaMult: 1.05,
+    riverMult: 1.05
+  },
+  caravan: {
+    id: 'caravan',
+    label: 'Supply Caravan',
+    baseKmPerDay: 18,
+    winterMult: 1.55,
+    mudMult: 1.38,
+    mountainMult: 1.50,
+    seaMult: 0.78,
+    riverMult: 0.72
+  }
+});
+
+/**
+ * Lightweight Binary Min-Heap keyed by numeric priority (`f` score) for O(log V) A* extraction.
+ */
+class MinHeap {
+  constructor() {
+    this.items = [];
+  }
+
+  get size() {
+    return this.items.length;
+  }
+
+  push(id, priority) {
+    const node = { id, priority };
+    this.items.push(node);
+    this._siftUp(this.items.length - 1);
+  }
+
+  pop() {
+    const arr = this.items;
+    if (arr.length === 0) return null;
+    const top = arr[0];
+    const last = arr.pop();
+    if (arr.length > 0) {
+      arr[0] = last;
+      this._siftDown(0);
+    }
+    return top;
+  }
+
+  _siftUp(idx) {
+    const arr = this.items;
+    while (idx > 0) {
+      const parent = (idx - 1) >> 1;
+      if (arr[idx].priority >= arr[parent].priority) break;
+      const tmp = arr[idx];
+      arr[idx] = arr[parent];
+      arr[parent] = tmp;
+      idx = parent;
+    }
+  }
+
+  _siftDown(idx) {
+    const arr = this.items;
+    const len = arr.length;
+    while (true) {
+      let smallest = idx;
+      const left = (idx << 1) + 1;
+      const right = left + 1;
+      if (left < len && arr[left].priority < arr[smallest].priority) smallest = left;
+      if (right < len && arr[right].priority < arr[smallest].priority) smallest = right;
+      if (smallest === idx) break;
+      const tmp = arr[idx];
+      arr[idx] = arr[smallest];
+      arr[smallest] = tmp;
+      idx = smallest;
+    }
+  }
+}
 
 /**
  * Compute organic cubic Bezier control points (cp1, cp2) between two settlement nodes
@@ -27,7 +144,6 @@ export function computeCurvedEdgeControlPoints(a, b, edge = {}) {
   const bend = edge.curveBend ?? 0.18;
   const offset = len * bend;
 
-  // S-curve / natural contour inflections
   const cp1 = {
     x: a.x + dx * 0.33 + nx * offset,
     y: a.y + dy * 0.33 + ny * offset
@@ -57,35 +173,96 @@ export function sampleEdgeCurve(a, b, edge, t) {
   };
 }
 
+export function edgeKey(a, b) {
+  return a < b ? `${a}::${b}` : `${b}::${a}`;
+}
+
 export class ProvinceGraph {
-  constructor() {
+  constructor(options = {}) {
+    const seed = options.seed ?? null;
+    const expanded = options.expandedWorld
+      || (seed != null ? buildExpandedWorldRegistry(seed) : getDefaultExpandedWorld());
+
+    this.expandedWorld = expanded;
     this.nodes = new Map();
     this.adj = new Map();
-    for (const s of CANON_SETTLEMENTS) {
+    this.edges = [];
+    this.canonicalEdgeCount = 0;
+    this.generatedEdgeCount = 0;
+
+    // 1. Register all 120 Canonical Settlements + ~960 Generated Navigable Strategic Locations
+    const navList = expanded?.allNavigableLocations || CANON_SETTLEMENTS;
+    for (const s of navList) {
       this.nodes.set(s.id, s);
       this.adj.set(s.id, []);
     }
-    for (const e of ROUTE_EDGES) {
+
+    // 2. Register all Canonical Corridors + Validated Generated Local/Regional/Maritime Corridors
+    const allEdges = expanded?.allRoutes || ROUTE_EDGES;
+    let minEffectiveCostPerPx = Infinity;
+
+    for (const e of allEdges) {
       if (!this.adj.has(e.from) || !this.adj.has(e.to)) continue;
-      this.adj.get(e.from).push({ ...e, target: e.to });
-      this.adj.get(e.to).push({
+      const nodeA = this.nodes.get(e.from);
+      const nodeB = this.nodes.get(e.to);
+      const isCanon = e.isCanonical !== false;
+      const enrichedEdge = {
         ...e,
+        isCanonical: isCanon,
+        roadCondition: e.roadCondition ?? 100
+      };
+      this.edges.push(enrichedEdge);
+      if (isCanon) this.canonicalEdgeCount++;
+      else this.generatedEdgeCount++;
+
+      this.adj.get(e.from).push({ ...enrichedEdge, target: e.to });
+      this.adj.get(e.to).push({
+        ...enrichedEdge,
         from: e.to,
         to: e.from,
         target: e.from,
         curveBend: -(e.curveBend ?? 0.18)
       });
+
+      // Calibrate strict lower bound for admissible A* heuristic (never overestimates minimum step cost)
+      if (!e.sealed && nodeA && nodeB) {
+        const pxDist = Math.hypot(nodeA.x - nodeB.x, nodeA.y - nodeB.y);
+        if (pxDist > 1) {
+          const minTierMult = e.tier === 'imperial' ? 0.9 : e.tier === 'river' ? 0.92 : e.tier === 'sea' ? 0.92 : 1.0;
+          const minCost = e.distanceKm * minTierMult;
+          const ratio = minCost / pxDist;
+          if (ratio < minEffectiveCostPerPx) {
+            minEffectiveCostPerPx = ratio;
+          }
+        }
+      }
     }
+
+    // Admissible & consistent heuristic factor: strictly <= minimum achievable cost per world pixel
+    this.admissibleHeuristicFactor = Number.isFinite(minEffectiveCostPerPx)
+      ? Math.max(0.01, Math.min(0.14, minEffectiveCostPerPx * 0.95))
+      : 0.08;
   }
 
   getNode(id) {
+    if (!id) return null;
+    if (this.nodes.has(id)) return this.nodes.get(id);
     const rid = resolveLocationId(id);
     return this.nodes.get(rid) || null;
   }
 
   getNeighbors(id) {
+    if (!id) return [];
+    if (this.adj.has(id)) return this.adj.get(id);
     const rid = resolveLocationId(id);
     return this.adj.get(rid) || [];
+  }
+
+  getEdge(fromId, toId) {
+    const a = this.getNode(fromId);
+    const b = this.getNode(toId);
+    if (!a || !b) return null;
+    return this.getNeighbors(a.id).find(e => e.target === b.id) || null;
   }
 
   getCurvedControlPoints(fromId, toId) {
@@ -105,67 +282,154 @@ export class ProvinceGraph {
   }
 
   /**
-   * Weighted A* pathfinding across the continental route graph.
+   * Compute dynamic step cost for traversing `edge` under current season, weather,
+   * road damage, congestion, and party archetype.
+   */
+  computeEdgeStepCost(edge, options = {}) {
+    const {
+      isWinter = false,
+      season = '',
+      isBlizzard = false,
+      isMudOrFlood = false,
+      roadConditions = null,
+      congestionMap = null,
+      partyArchetype = null
+    } = options;
+
+    const winterActive = isWinter || season === 'Winter' || isBlizzard;
+    const seasonMult = winterActive
+      ? (edge.winterPenalty || 1.4) * (isBlizzard ? 1.25 : 1.0)
+      : (isMudOrFlood || season === 'Spring')
+        ? (edge.tier === 'river' ? 1.18 : edge.tier === 'imperial' ? 1.06 : 1.16)
+        : 1.0;
+
+    const tierMult = edge.tier === 'imperial'
+      ? 0.9
+      : edge.tier === 'mountain'
+        ? 1.35
+        : edge.tier === 'river'
+          ? 0.92
+          : edge.tier === 'sea'
+            ? 0.92
+            : 1.0;
+
+    // Road condition penalty (100 = pristine, 20 = heavily damaged -> up to 1.65x cost)
+    const ek = edgeKey(edge.from, edge.target || edge.to);
+    const cond = roadConditions && typeof roadConditions[ek] === 'number'
+      ? Math.max(15, Math.min(100, roadConditions[ek]))
+      : (edge.roadCondition ?? 100);
+    const damageMult = 1.0 + ((100 - cond) / 100) * 0.65;
+
+    // Route congestion penalty if multiple forces crowd a narrow pass/road
+    const traffic = congestionMap && typeof congestionMap[ek] === 'number' ? congestionMap[ek] : 0;
+    const cap = Math.max(40, edge.supplyCapacityCartsPerDay || 120);
+    const congestionMult = traffic > cap ? 1.0 + Math.min(0.6, ((traffic - cap) / cap) * 0.5) : 1.0;
+
+    // Optional party-archetype terrain affinity (always >= 1.0 so heuristic remains admissible)
+    let archMult = 1.0;
+    const prof = partyArchetype ? PARTY_MARCH_PROFILES[partyArchetype] : null;
+    if (prof) {
+      if (edge.tier === 'mountain') archMult = Math.max(1.0, prof.mountainMult * 0.85);
+      else if (winterActive) archMult = Math.max(1.0, prof.winterMult * 0.88);
+    }
+
+    return edge.distanceKm * seasonMult * tierMult * damageMult * congestionMult * archMult;
+  }
+
+  /**
+   * Weighted Binary Min-Heap A* pathfinding across the expanded ~1,080-node route graph.
    * Respects Closed-Frontier Law unless the party is House Garamov, holds a valid Entry Permit,
    * or explicitly chooses unlawful incursion (`forceViolation: true`).
    */
   findPath(rawStartId, rawGoalId, options = {}) {
-    const startId = resolveLocationId(rawStartId);
-    const goalId = resolveLocationId(rawGoalId);
+    const startId = this.nodes.has(rawStartId) ? rawStartId : resolveLocationId(rawStartId);
+    const goalId = this.nodes.has(rawGoalId) ? rawGoalId : resolveLocationId(rawGoalId);
     const {
       polityId = 'garamov_domain',
       hasDomainPermit = false,
       forceViolation = false,
       isWinter = false,
-      blockedNodes = new Set()
+      season = '',
+      isBlizzard = false,
+      isMudOrFlood = false,
+      blockedNodes = new Set(),
+      blockedEdges = null,
+      blockadedPorts = null,
+      roadConditions = null,
+      congestionMap = null,
+      partyArchetype = null,
+      allowMountainPassesInBlizzard = true
     } = options;
 
     if (!this.nodes.has(startId) || !this.nodes.has(goalId)) return null;
-    if (startId === goalId) return { path: [startId], totalKm: 0, effectiveCost: 0, violatesClosedFrontier: false };
+    if (startId === goalId) {
+      return { path: [startId], totalKm: 0, effectiveCost: 0, estimatedHours: 0, violatesClosedFrontier: false };
+    }
 
     const canEnterDomain = polityId === 'garamov_domain' || hasDomainPermit || forceViolation;
     const goal = this.nodes.get(goalId);
+    const startNode = this.nodes.get(startId);
 
-    const open = new Set([startId]);
+    const openHeap = new MinHeap();
+    const closed = new Set();
     const cameFrom = new Map();
     const gScore = new Map([[startId, 0]]);
     const kmScore = new Map([[startId, 0]]);
-    const fScore = new Map([[startId, this.heuristic(this.nodes.get(startId), goal)]]);
     const violatedMap = new Map([[startId, false]]);
 
-    while (open.size > 0) {
-      let current = null;
-      let lowest = Infinity;
-      for (const id of open) {
-        const f = fScore.get(id) ?? Infinity;
-        if (f < lowest) {
-          lowest = f;
-          current = id;
-        }
-      }
-      if (!current) break;
+    openHeap.push(startId, this.heuristic(startNode, goal));
+
+    while (openHeap.size > 0) {
+      const top = openHeap.pop();
+      const current = top.id;
+      if (closed.has(current)) continue;
+
       if (current === goalId) {
         const path = [];
         let cursor = current;
         while (cursor) {
-          path.unshift(cursor);
+          path.push(cursor);
           cursor = cameFrom.get(cursor);
         }
+        path.reverse();
+        const totalKm = kmScore.get(goalId);
+        const effectiveCost = gScore.get(goalId);
+        const prof = PARTY_MARCH_PROFILES[partyArchetype] || PARTY_MARCH_PROFILES.vanguard_420;
+        const estimatedHours = Math.max(1, Math.round((effectiveCost / Math.max(8, prof.baseKmPerDay)) * 24));
         return {
           path,
-          totalKm: kmScore.get(goalId),
-          effectiveCost: gScore.get(goalId),
+          totalKm,
+          effectiveCost,
+          estimatedHours,
           violatesClosedFrontier: !!violatedMap.get(goalId)
         };
       }
 
-      open.delete(current);
+      closed.add(current);
       const currNode = this.nodes.get(current);
+      const currG = gScore.get(current);
+      const currKm = kmScore.get(current);
+      const currViolated = !!violatedMap.get(current);
+      const neighbors = this.adj.get(current) || [];
 
-      for (const edge of this.getNeighbors(current)) {
+      for (let i = 0; i < neighbors.length; i++) {
+        const edge = neighbors[i];
         const nextId = edge.target;
+        if (closed.has(nextId)) continue;
         if (edge.sealed) continue; // Condemned Widow's Notch Track is permanently sealed
-        if (blockedNodes.has(nextId) && nextId !== goalId) continue;
+        if (blockedNodes && blockedNodes.has(nextId) && nextId !== goalId) continue;
+
+        if (blockedEdges) {
+          const ek = edgeKey(current, nextId);
+          if (blockedEdges instanceof Set ? blockedEdges.has(ek) : Boolean(blockedEdges[ek])) continue;
+        }
+        if (edge.tier === 'sea' && blockadedPorts) {
+          const blockedHere = blockadedPorts instanceof Set
+            ? (blockadedPorts.has(current) || blockadedPorts.has(nextId))
+            : Boolean(blockadedPorts[current] || blockadedPorts[nextId]);
+          if (blockedHere) continue;
+        }
+        if (isBlizzard && !allowMountainPassesInBlizzard && edge.tier === 'mountain') continue;
 
         const nextNode = this.nodes.get(nextId);
         const crossingIntoDomain = !currNode.isDomainInterior && !!nextNode.isDomainInterior;
@@ -175,18 +439,24 @@ export class ProvinceGraph {
         }
 
         const unlawfulStep = crossingIntoDomain && polityId !== 'garamov_domain' && !hasDomainPermit;
-        const seasonMult = isWinter ? (edge.winterPenalty || 1.4) : 1.0;
-        const tierMult = edge.tier === 'imperial' ? 0.9 : edge.tier === 'mountain' ? 1.35 : 1.0;
-        const stepCost = edge.distanceKm * seasonMult * tierMult + (unlawfulStep ? 250 : 0);
+        const stepCost = this.computeEdgeStepCost(edge, {
+          isWinter,
+          season,
+          isBlizzard,
+          isMudOrFlood,
+          roadConditions,
+          congestionMap,
+          partyArchetype
+        }) + (unlawfulStep ? 250 : 0);
 
-        const tentativeG = (gScore.get(current) ?? Infinity) + stepCost;
-        if (tentativeG < (gScore.get(nextId) ?? Infinity)) {
+        const tentativeG = currG + stepCost;
+        const prevBestG = gScore.get(nextId);
+        if (prevBestG === undefined || tentativeG < prevBestG) {
           cameFrom.set(nextId, current);
           gScore.set(nextId, tentativeG);
-          kmScore.set(nextId, (kmScore.get(current) ?? 0) + edge.distanceKm);
-          violatedMap.set(nextId, Boolean(violatedMap.get(current) || unlawfulStep));
-          fScore.set(nextId, tentativeG + this.heuristic(nextNode, goal));
-          open.add(nextId);
+          kmScore.set(nextId, currKm + edge.distanceKm);
+          violatedMap.set(nextId, Boolean(currViolated || unlawfulStep));
+          openHeap.push(nextId, tentativeG + this.heuristic(nextNode, goal));
         }
       }
     }
@@ -194,26 +464,64 @@ export class ProvinceGraph {
     return null;
   }
 
+  /**
+   * Calibrated admissible & consistent Euclidean heuristic.
+   * Guaranteed <= minimum achievable effective step cost between `a` and `b`.
+   */
   heuristic(a, b) {
-    return Math.hypot(a.x - b.x, a.y - b.y) * 0.14;
+    return Math.hypot(a.x - b.x, a.y - b.y) * this.admissibleHeuristicFactor;
   }
 
   /**
-   * Encirclement check: determines whether a settlement or army node retains an unblocked
-   * supply line back to a friendly supply depot/capital on the overland route graph.
+   * Encirclement & Supply Reachability Check (O(V + E) index-head BFS — zero Array.shift()).
+   * Determines whether a settlement or army node retains an unblocked supply line
+   * back to a friendly supply depot/capital on the expanded overland/maritime route graph.
    */
-  hasSupplyConnection(nodeId, supplySources, hostileOccupiedNodes = new Set()) {
-    if (supplySources.includes(nodeId)) return true;
+  hasSupplyConnection(rawNodeId, supplySources, hostileOrOptions = new Set(), extraOptions = {}) {
+    const nodeId = this.nodes.has(rawNodeId) ? rawNodeId : resolveLocationId(rawNodeId);
+    const sourceSet = supplySources instanceof Set
+      ? supplySources
+      : typeof supplySources === 'string'
+        ? new Set([supplySources])
+        : new Set(supplySources || []);
+    if (sourceSet.has(nodeId)) return true;
+
+    const isSetLike = hostileOrOptions instanceof Set || Array.isArray(hostileOrOptions);
+    const options = isSetLike ? (extraOptions || {}) : (hostileOrOptions || {});
+    const rawHostiles = isSetLike ? hostileOrOptions : (options.hostileOccupiedNodes || null);
+    const hostileOccupiedNodes = rawHostiles instanceof Set
+      ? rawHostiles
+      : Array.isArray(rawHostiles)
+        ? new Set(rawHostiles)
+        : null;
+
+    const blockedEdges = options.blockedEdges || null;
+    const blockadedPorts = options.blockadedPorts || null;
+
     const visited = new Set([nodeId]);
     const queue = [nodeId];
-    while (queue.length > 0) {
-      const curr = queue.shift();
-      for (const edge of this.getNeighbors(curr)) {
+    let head = 0;
+
+    while (head < queue.length) {
+      const curr = queue[head++];
+      const neighbors = this.adj.get(curr) || [];
+      for (let i = 0; i < neighbors.length; i++) {
+        const edge = neighbors[i];
         if (edge.sealed) continue;
         const next = edge.target;
         if (visited.has(next)) continue;
-        if (hostileOccupiedNodes.has(next)) continue;
-        if (supplySources.includes(next)) return true;
+        if (hostileOccupiedNodes && hostileOccupiedNodes.has(next)) continue;
+        if (blockedEdges) {
+          const ek = edgeKey(curr, next);
+          if (blockedEdges instanceof Set ? blockedEdges.has(ek) : Boolean(blockedEdges[ek])) continue;
+        }
+        if (edge.tier === 'sea' && blockadedPorts) {
+          const b = blockadedPorts instanceof Set
+            ? (blockadedPorts.has(curr) || blockadedPorts.has(next))
+            : Boolean(blockadedPorts[curr] || blockadedPorts[next]);
+          if (b) continue;
+        }
+        if (sourceSet.has(next)) return true;
         visited.add(next);
         queue.push(next);
       }

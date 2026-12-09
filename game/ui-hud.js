@@ -46,6 +46,7 @@ export {
   DEFAULT_ATLAS_OVERLAYS,
   renderAtlasOverlayControlsHTML,
   renderLocationDossierPanelHTML,
+  renderWildernessCellPanelHTML,
   renderLocationBrowserPanelHTML
 } from './ui/atlas-overlays.js';
 export { renderWorldChronicleDrawerHTML } from './ui/world-chronicle.js';

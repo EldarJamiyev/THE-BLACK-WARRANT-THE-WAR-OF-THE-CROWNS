@@ -12,7 +12,12 @@
 import { CANON_ANCHORS, CANON_SETTLEMENTS, SEVEN_ELECTORS, POLITIES, CANON_CHARACTERS, resolveLocationId } from './canon-data.js';
 import { CHRONICLE_BOOK_META, CHRONICLE_SURVEY_SECTORS, HISTORICAL_MILESTONES_CODEX } from './chronicle-book.js';
 import { createSeededRng } from './world-scale-manifest.js';
-import { ProvinceGraph } from './province-graph.js';
+import { ProvinceGraph, PARTY_MARCH_PROFILES } from './province-graph.js';
+import {
+  createInitialWorldExpansionState,
+  normalizeEdgeKey,
+  tickRegionalGeographyDaily
+} from './world-expansion.js';
 import {
   FRIENDLY_DEPOTS,
   createInitialLogisticsState,
@@ -153,6 +158,7 @@ export class GameSimulation {
     recalculateBudgetProjection(economy, logistics);
     const parties = createInitialAutonomousParties(this.graph);
     const livingRealm = createInitialLivingRealmState(this.graph, economy, logistics, null);
+    const worldExpansion = createInitialWorldExpansionState(this.seed, this.graph);
 
     return {
       meta: {
@@ -284,7 +290,8 @@ export class GameSimulation {
       npcMemories: {},
       resolvedTopics: {},
       dispatchResponses: {},
-      livingRealm
+      livingRealm,
+      worldExpansion
     };
   }
 
@@ -425,16 +432,25 @@ export class GameSimulation {
           feedback = `Eldar's company is already stationed at ${this.graph.getNode(current)?.name}.`;
           break;
         }
+        const mobilized = s.logistics.blackBanner?.mobilizedStrength ?? 200;
+        const partyArchetype = cmd.partyArchetype
+          || (mobilized <= 260 ? 'vanguard_420' : mobilized <= 660 ? 'field_800' : 'imperial_column');
         const plan = this.graph.findPath(current, cmd.targetNodeId, {
           polityId: s.meta.playerPolityId,
           hasDomainPermit: true,
-          isWinter: s.weather.isWinter
+          isWinter: s.weather.isWinter,
+          season: s.weather.season,
+          isBlizzard: s.weather.season === 'Deep Winter' && (s.weather.northSnowFront || 0) >= 0.85,
+          isMudOrFlood: s.weather.season === 'Late Winter',
+          roadConditions: s.worldExpansion?.roadConditions || null,
+          partyArchetype
         });
         if (plan && plan.path.length > 1) {
           s.logistics.playerParty.route = plan.path;
           s.logistics.playerParty.routeIndex = 0;
           s.logistics.playerParty.edgeProgressKm = 0;
           s.logistics.playerParty.targetNodeId = cmd.targetNodeId;
+          s.logistics.playerParty.partyArchetype = partyArchetype;
           s.logistics.playerParty.isEncamped = false;
           const dest = this.graph.getNode(cmd.targetNodeId);
           feedback = `March ordered to ${dest.name} (${plan.totalKm} km along ${plan.path.length - 1} road leg${plan.path.length > 2 ? 's' : ''}).`;
@@ -1390,6 +1406,7 @@ export class GameSimulation {
 
       // Sprint 4 Unified 7-Pass Living Realm Daily Simulation Pipeline
       runLivingRealmDailyPasses(s, this.graph, this.rng);
+      tickRegionalGeographyDaily(s, this.graph);
       recalculateBudgetProjection(s.economy, s.logistics);
 
       // Dynamic Illustrated Royal Court & Frontier Dilemma trigger
@@ -1452,7 +1469,18 @@ export class GameSimulation {
     const isMountain = ['mountain_keep', 'mountain_pass', 'glacier_peak', 'cliff_pass'].includes(toNode.terrain);
     const mods = this.getActiveSkillModifiers();
     const speedBoost = 1 + Math.min(0.35, (mods.marchSpeedPct || 0) / 100);
-    const kmPerDay = computeMarchSpeedKmDay(this.state.logistics, this.state.weather.isWinter, isMountain) * speedBoost;
+    const edgeKey = normalizeEdgeKey(fromId, toId);
+    const roadCond = this.state.worldExpansion?.roadConditions?.[edgeKey] ?? 1.0;
+    const tierSpeedMult = edge.tier === 'imperial_road' || edge.tier === 'highway'
+      ? 1.08
+      : edge.tier === 'mountain_pass' || edge.tier === 'local_track'
+        ? 0.88
+        : 1.0;
+    const archKey = pp.partyArchetype || 'vanguard_420';
+    const archProfile = PARTY_MARCH_PROFILES[archKey];
+    const archRatio = archProfile ? Math.max(0.75, Math.min(1.35, archProfile.baseKmPerDay / 28)) : 1.0;
+    const kmPerDay = computeMarchSpeedKmDay(this.state.logistics, this.state.weather.isWinter, isMountain)
+      * speedBoost * Math.max(0.55, roadCond) * tierSpeedMult * archRatio;
     pp.edgeProgressKm += kmPerDay / 24;
 
     if (pp.edgeProgressKm >= edge.distanceKm) {
@@ -1462,6 +1490,10 @@ export class GameSimulation {
       pp.currentNodeId = toId;
       pp.x = toNode.x;
       pp.y = toNode.y;
+      if (toNode.isCanonical === false && this.state.worldExpansion) {
+        const visited = this.state.worldExpansion.visitedGeneratedIds || (this.state.worldExpansion.visitedGeneratedIds = []);
+        if (!visited.includes(toNode.id)) visited.push(toNode.id);
+      }
       this.awardSkillXp('logistics', 4);
       if (pp.routeIndex >= pp.route.length - 1) {
         pp.route = [];
@@ -2119,6 +2151,27 @@ export class GameSimulation {
       ? { ...parsed.dispatchResponses }
       : {};
     if (parsed.livingRealm) this.state.livingRealm = parsed.livingRealm;
+    const baseExpansion = createInitialWorldExpansionState(this.state.meta.seed, this.graph);
+    if (parsed.worldExpansion && typeof parsed.worldExpansion === 'object') {
+      this.state.worldExpansion = {
+        ...baseExpansion,
+        ...parsed.worldExpansion,
+        regionalStability: {
+          ...baseExpansion.regionalStability,
+          ...(parsed.worldExpansion.regionalStability || {})
+        },
+        regionalMarketAccess: {
+          ...baseExpansion.regionalMarketAccess,
+          ...(parsed.worldExpansion.regionalMarketAccess || {})
+        },
+        roadConditions: { ...(parsed.worldExpansion.roadConditions || {}) },
+        visitedGeneratedIds: Array.isArray(parsed.worldExpansion.visitedGeneratedIds)
+          ? [...parsed.worldExpansion.visitedGeneratedIds]
+          : []
+      };
+    } else {
+      this.state.worldExpansion = baseExpansion;
+    }
     if (Array.isArray(parsed.parties)) this.state.parties = parsed.parties;
     if (Array.isArray(parsed.quests)) this.state.quests = parsed.quests;
     if (Array.isArray(parsed.chronicleLog)) this.state.chronicleLog = parsed.chronicleLog;

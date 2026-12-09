@@ -702,7 +702,9 @@ test('17. 190-Corridor ProvinceGraph Connectivity, Zero Orphans & Sealed Widow\'
     visited.add(cur);
     for (const e of graph.getNeighbors(cur)) stack.push(e.target);
   }
-  assert.equal(visited.size, 120, 'All 120 locations must form a connected continental graph');
+  assert.equal(visited.size, graph.nodes.size, 'All expanded continental locations must form a connected graph');
+  const visitedCanonCount = CANON_SETTLEMENTS.filter(s => visited.has(s.id)).length;
+  assert.equal(visitedCanonCount, 120, 'All 120 canonical settlements must remain connected in the continental graph');
 
   // Widow's Notch is permanently sealed even with a Domain permit
   const sealedPath = graph.findPath('blackthorne_keep', 'widows_notch', { polityId: 'garamov_domain', hasDomainPermit: true });
@@ -4373,6 +4375,246 @@ test('66. Priority 5 Events/Dilemmas, 4-of-7 Elector Rule, Eldar-Aliya Canon & F
   assert.equal(badLoad.ok, false);
   assert.ok(badLoad.error && badLoad.error.length > 0);
 });
+
+test('67. Continental World Expansion: 4-Tier Hierarchy (13 Polities / 68 Regions / 420 Counties / 1,080 Navigable Sites) & Canon Protection', async () => {
+  const { buildExpandedWorldRegistry, getDefaultExpandedWorld } = await import('../game/world-expansion.js');
+  const worldA = buildExpandedWorldRegistry(8420914);
+  const worldB = buildExpandedWorldRegistry(8420914);
+  const def = getDefaultExpandedWorld();
+
+  // 1) Exact administrative hierarchy & counts
+  assert.equal(worldA.counts.polities, 13);
+  assert.equal(worldA.counts.regions, 68);
+  assert.equal(worldA.counts.counties, 420);
+  assert.equal(worldA.counts.canonicalLocations, 120);
+  assert.equal(worldA.counts.generatedLocations, 960);
+  assert.equal(worldA.counts.totalNavigableLocations, 1080);
+  assert.equal(worldA.counts.canonicalRoutes, 190);
+  assert.ok(worldA.counts.totalRoutes >= 2000, 'Expanded route graph must include generated regional/local corridors');
+
+  // 2) Deterministic reproducibility & unique stable IDs
+  assert.equal(worldA.generatedLocations.length, worldB.generatedLocations.length);
+  const seenIds = new Set();
+  for (let i = 0; i < worldA.allNavigableLocations.length; i++) {
+    const a = worldA.allNavigableLocations[i];
+    const b = worldB.allNavigableLocations[i];
+    assert.equal(a.id, b.id, `Deterministic ID mismatch at index ${i}`);
+    assert.equal(a.x, b.x, `Deterministic X mismatch for ${a.id}`);
+    assert.equal(a.y, b.y, `Deterministic Y mismatch for ${a.id}`);
+    assert.equal(seenIds.has(a.id), false, `Duplicate location ID: ${a.id}`);
+    seenIds.add(a.id);
+  }
+
+  // 3) ZERO generated locations inside Garamov Domain enclave; canonical population & 113 gazetteer regions reconciled
+  const domainGenerated = worldA.generatedLocations.filter(g => g.polityId === 'garamov_domain' || g.isDomainInterior);
+  assert.equal(domainGenerated.length, 0, 'Garamov Domain 18,240 km² enclave must have ZERO generated settlements');
+  assert.equal(getTotalDomainPopulation(createInitialEconomyState()), 31600, 'Garamov Domain residents remain exactly 31,600');
+  const uniqueGazetteerRegions = new Set(CANON_SETTLEMENTS.map(s => s.region).filter(Boolean));
+  for (const regStr of uniqueGazetteerRegions) {
+    assert.ok(worldA.gazetteerRegionToAdminRegionId[regStr], `Gazetteer region "${regStr}" must reconcile to an Admin Region`);
+  }
+
+  // 4) Strict Canonical vs Generated vs Inspection-Only Wilderness separation in world manifest
+  const manifest = generateWorldScaleManifest();
+  const canonDesc = manifest.describeLocation(manifest.locIdByStrategicId.get('blackthorne_keep'));
+  assert.equal(canonDesc.entityCategory, 'canonical_settlement');
+  assert.equal(canonDesc.isCanonical, true);
+  assert.equal(canonDesc.isNavigable, true);
+
+  const sampleGen = def.generatedLocations[0];
+  const genDesc = manifest.describeLocation(manifest.locIdByStrategicId.get(sampleGen.id));
+  assert.equal(genDesc.entityCategory, 'generated_location');
+  assert.equal(genDesc.isCanonical, false);
+  assert.equal(genDesc.isNavigable, true);
+
+  let wildLocId = -1;
+  for (let i = 1080; i < TOTAL_LOCATIONS; i++) {
+    if (!manifest.strategicByLocId.has(i)) {
+      wildLocId = i;
+      break;
+    }
+  }
+  assert.ok(wildLocId >= 1080);
+  const wildDesc = manifest.describeLocation(wildLocId);
+  assert.equal(wildDesc.entityCategory, 'wilderness_cell');
+  assert.equal(wildDesc.isCanonical, false);
+  assert.equal(wildDesc.isNavigable, false);
+  assert.ok(wildDesc.nearestNavigableId && wildDesc.regionName && wildDesc.countyName);
+});
+
+test('68. Expanded ProvinceGraph: Binary MinHeap A*, Admissible Heuristic, Index-Head Supply BFS & Modifiers', async () => {
+  const { PARTY_MARCH_PROFILES } = await import('../game/province-graph.js');
+  const graph = new ProvinceGraph();
+
+  assert.equal(graph.nodes.size, 1080);
+  assert.ok(graph.edges.length >= 2000);
+  assert.ok(PARTY_MARCH_PROFILES.courier.baseKmPerDay > PARTY_MARCH_PROFILES.vanguard_420.baseKmPerDay);
+  assert.ok(PARTY_MARCH_PROFILES.vanguard_420.baseKmPerDay > PARTY_MARCH_PROFILES.imperial_column.baseKmPerDay);
+
+  // 1) Zero generated edges may pierce Closed-Frontier interior of Garamov Domain
+  for (const e of graph.edges) {
+    if (e.isCanonical === false) {
+      const a = graph.getNode(e.from);
+      const b = graph.getNode(e.to);
+      assert.ok(a && b, `Edge ${e.from} -> ${e.to} references missing node`);
+      assert.equal(Boolean(a.isDomainInterior), false, `Generated edge must not touch interior node ${a.id}`);
+      assert.equal(Boolean(b.isDomainInterior), false, `Generated edge must not touch interior node ${b.id}`);
+    }
+  }
+
+  // 2) Admissibility check: heuristic h(a, b) <= minimum possible edge step cost across edges
+  for (const e of graph.edges) {
+    if (e.sealed) continue;
+    const a = graph.getNode(e.from);
+    const b = graph.getNode(e.to);
+    const h = Math.hypot(b.x - a.x, b.y - a.y) * graph.admissibleHeuristicFactor;
+    const minStep = graph.computeEdgeStepCost(e, { partyArchetype: 'courier', isWinter: false });
+    assert.ok(h <= minStep + 1e-6, `Heuristic not admissible on ${e.from}->${e.to}: h=${h} > step=${minStep}`);
+  }
+
+  // 3) Winter, blizzard, road-damage, and Closed-Frontier checks
+  const summerRoute = graph.findPath('valedorn_city', 'aurevannis', { isWinter: false });
+  const winterRoute = graph.findPath('valedorn_city', 'aurevannis', { isWinter: true, isBlizzard: true });
+  assert.ok(summerRoute && winterRoute);
+  assert.ok(winterRoute.effectiveCost > summerRoute.effectiveCost, 'Blizzard winter route must have strictly higher effective cost');
+
+  const closedDeny = graph.findPath('rimegard', 'blackthorne_keep', { polityId: 'garam', hasDomainPermit: false });
+  assert.equal(closedDeny, null, 'Closed-Frontier law must still block unauthorized foreign pathing into Domain');
+
+  // 4) Index-head supply BFS works on canonical & generated sites and respects hostile encirclement
+  const sampleGen = graph.expandedWorld.generatedLocations.find(g => g.polityId === 'valedorn');
+  assert.equal(graph.hasSupplyConnection(sampleGen.id, new Set(['valedorn_city']), new Set()), true);
+  const btNeighbors = new Set(graph.getNeighbors('blackthorne_keep').map(e => e.target));
+  assert.equal(graph.hasSupplyConnection('blackthorne_keep', new Set(['valedorn_city']), btNeighbors), false);
+
+  // 5) Performance check: 20 long-range A* queries across 1,080 nodes stay fast (< 500ms)
+  const t0 = performance.now();
+  const pairs = [
+    ['blackthorne_keep', 'aurevannis'],
+    ['valedorn_city', 'ordu_tengir'],
+    ['rimegard', 'hollow_crown_citadel'],
+    ['goldmere', 'krakens_reach'],
+    [sampleGen.id, 'aurevannis']
+  ];
+  for (let i = 0; i < 20; i++) {
+    const [a, b] = pairs[i % pairs.length];
+    const r = graph.findPath(a, b, { polityId: 'garamov_domain', hasDomainPermit: true });
+    assert.ok(r && r.path.length >= 2);
+  }
+  const elapsed = performance.now() - t0;
+  assert.ok(elapsed < 500, `20 expanded A* queries took ${elapsed.toFixed(1)}ms (expected < 500ms)`);
+});
+
+test('69. 14-Banner Heraldry Registry: Exact Filenames, Black Banner Separation & Lazy UI Rendering', async () => {
+  const {
+    HERALDIC_BANNERS,
+    ALL_14_HERALDIC_BANNERS,
+    getHeraldicBanner,
+    getCharacterOrganizationBanner,
+    renderHeraldicBannerHTML
+  } = await import('../game/heraldry.js');
+  const { renderCharacterDossierModalHTML } = await import('../game/ui/character-dossier.js');
+
+  assert.equal(ALL_14_HERALDIC_BANNERS.length, 14, 'Exactly 14 heraldic banner entries (13 polities + independent Black Banner)');
+  const polityBanners = ALL_14_HERALDIC_BANNERS.filter(b => b.isSovereignPolity);
+  assert.equal(polityBanners.length, 13, 'All 13 sovereign polities must have dedicated banner entries');
+  for (const pol of POLITIES) {
+    const b = getHeraldicBanner(pol.id);
+    assert.ok(b && b.id === pol.id, `Polity ${pol.id} must resolve a heraldic banner`);
+    assert.ok(b.path.startsWith('public/images/banners/') && b.path.endsWith('.png'));
+  }
+
+  // Strict separation: Garam Empire !== Garamov Domain !== Black Banner
+  assert.notEqual(HERALDIC_BANNERS.garam.path, HERALDIC_BANNERS.garamov_domain.path);
+  assert.notEqual(HERALDIC_BANNERS.garamov_domain.path, HERALDIC_BANNERS.black_banner.path);
+  assert.equal(HERALDIC_BANNERS.black_banner.isSovereignPolity, false);
+  assert.equal(HERALDIC_BANNERS.black_banner.entityKind, 'independent_military_brotherhood');
+  assert.equal(getCharacterOrganizationBanner('eldar_garamov')?.id, 'black_banner');
+  assert.equal(getCharacterOrganizationBanner('cedric_ravenshield')?.id, 'black_banner');
+  assert.equal(getCharacterOrganizationBanner('darius_varkhan'), null);
+
+  // Lazy-loading & single-shot fallback attributes present in rendered HTML
+  const valHtml = renderHeraldicBannerHTML('valedorn', { size: 'lg' });
+  assert.ok(valHtml.includes('loading="lazy"') && valHtml.includes('decoding="async"'));
+  assert.ok(valHtml.includes('Valedorn%20Crownlands%20-%20High%20Throne.png'));
+  assert.ok(valHtml.includes('onerror='));
+  assert.ok(HERALDIC_BANNERS.garamov_domain.svgUrl.startsWith('data:image/svg+xml'));
+
+  // Verify the 2 on-disk banner PNGs exist cleanly
+  assert.equal(fs.existsSync('public/images/banners/Thornwald Empire banner.png'), true);
+  assert.equal(fs.existsSync('public/images/banners/Valedorn Crownlands - High Throne.png'), true);
+
+  // Drawers & Dossiers render heraldic banners across key gameplay surfaces (zero 404s for absent PNGs via bespoke cloth SVGs)
+  const sim = new GameSimulation({ seed: 8420914 });
+  const realmHtml = renderDrawerContent('realm', sim, [], {});
+  const dipHtml = renderDrawerContent('diplomacy', sim, [], {});
+  const milHtml = renderDrawerContent('military', sim, [], {});
+  const eldarHtml = renderCharacterDossierModalHTML(sim, 'eldar_garamov');
+  assert.ok(realmHtml.includes('data-testid="continental-heraldry-roll"') && realmHtml.includes('data-banner-id="black_banner"'));
+  assert.ok(dipHtml.includes('data-testid="diplomacy-high-throne-banner"') && dipHtml.includes('Valedorn%20Crownlands%20-%20High%20Throne.png'));
+  assert.ok(milHtml.includes('data-testid="military-black-banner-heraldry"') && milHtml.includes('The%20Black%20Banner%20-%20Independent%20Military%20Brotherhood%20banner.png'));
+  assert.ok(milHtml.includes('data:image/svg+xml'), 'Missing on-disk banner PNG must use bespoke SVG cloth banner to prevent browser 404s');
+  assert.ok(eldarHtml.includes('data-heraldry-entity="garamov_domain"') && eldarHtml.includes('data-heraldry-entity="black_banner"'));
+});
+
+test('70. Regional Simulation Coupling, Marching to Generated Locations, Selectors & Legacy Save Migration', async () => {
+  const { selectLocationDossier, selectLocationsBrowser, selectWildernessCellInspection } = await import('../game/selectors/world-intelligence.js');
+  const { renderLocationDossierPanelHTML, renderWildernessCellPanelHTML } = await import('../game/ui/atlas-overlays.js');
+
+  // 1) Deterministic simulation initialization & 5-day identical-seed replay
+  const sim1 = new GameSimulation({ seed: 551122 });
+  const sim2 = new GameSimulation({ seed: 551122 });
+  assert.equal(Object.keys(sim1.state.worldExpansion.regionalMarketAccess).length, 68);
+  assert.equal(Object.keys(sim1.state.worldExpansion.regionalStability).length, 68);
+
+  sim1.stepDay(5);
+  sim2.stepDay(5);
+  assert.deepEqual(sim1.state.worldExpansion.regionalMarketAccess, sim2.state.worldExpansion.regionalMarketAccess);
+  assert.deepEqual(sim1.state.worldExpansion.regionalStability, sim2.state.worldExpansion.regionalStability);
+
+  // 2) Marching Eldar to a generated location works through ProvinceGraph & records visitedGeneratedIds
+  const targetGen = sim1.graph.expandedWorld.generatedLocations.find(g => g.polityId === 'garam');
+  assert.ok(targetGen);
+  const marchRes = sim1.enqueueCommand({ type: 'MARCH_TO', targetNodeId: targetGen.id });
+  assert.ok(marchRes && (marchRes.ok === true || marchRes.queued === true), `Should be able to order march to generated site ${targetGen.id}`);
+  for (let d = 0; d < 45 && sim1.state.logistics.playerParty.locationId !== targetGen.id; d++) {
+    sim1.stepDay(1);
+  }
+  assert.equal(sim1.state.logistics.playerParty.locationId, targetGen.id, 'Eldar must reach generated location destination');
+  assert.equal(sim1.state.worldExpansion.visitedGeneratedIds.includes(targetGen.id), true);
+
+  // 3) Selectors & UI render distinct Canon vs Generated vs Inspection-Only Wilderness panels
+  const genDossier = selectLocationDossier(sim1, targetGen.id);
+  assert.equal(genDossier.available, true);
+  assert.equal(genDossier.isCanonical, false);
+  assert.equal(genDossier.isNavigable, true);
+  assert.ok(genDossier.regionName && genDossier.countyName);
+  const genHtml = renderLocationDossierPanelHTML(sim1, targetGen.id);
+  assert.ok(genHtml.includes('data-testid="loc-generated-badge"') && !genHtml.includes('data-action="open-settlement-hub"'));
+
+  const browserAll = selectLocationsBrowser(sim1, { scope: 'all_navigable' });
+  assert.equal(browserAll.totalNavigableCount, 1080);
+  assert.equal(browserAll.matchedCount, 1080);
+
+  const manifest = generateWorldScaleManifest();
+  let wildId = -1;
+  for (let i = 1080; i < TOTAL_LOCATIONS; i++) {
+    if (!manifest.strategicByLocId.has(i)) { wildId = i; break; }
+  }
+  const wildInfo = selectWildernessCellInspection(manifest, wildId, sim1);
+  assert.equal(wildInfo.isNavigable, false);
+  const wildHtml = renderWildernessCellPanelHTML(manifest, wildId, sim1);
+  assert.ok(wildHtml.includes('data-testid="wilderness-inspection-panel"') && !wildHtml.includes('data-action="march-to-settlement"'));
+
+  // 4) Legacy save without worldExpansion migrates cleanly without losing campaign progress
+  const snapObj = JSON.parse(sim1.exportSnapshot());
+  delete snapObj.worldExpansion;
+  const migrated = new GameSimulation({ seed: 1 });
+  migrated.importSnapshot(JSON.stringify(snapObj));
+  assert.equal(Object.keys(migrated.state.worldExpansion.regionalMarketAccess).length, 68);
+  assert.equal(migrated.state.logistics.playerParty.locationId, targetGen.id);
+});
+
 
 
 

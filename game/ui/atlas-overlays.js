@@ -7,7 +7,13 @@
 
 import { esc } from '../ui-chrome.js';
 import { formatArtUrl } from '../canon-data.js';
-import { selectAtlasLayerState, selectLocationDossier, selectLocationsBrowser } from '../selectors/world-intelligence.js';
+import { renderHeraldicBannerHTML } from '../heraldry.js';
+import {
+  selectAtlasLayerState,
+  selectLocationDossier,
+  selectLocationsBrowser,
+  selectWildernessCellInspection
+} from '../selectors/world-intelligence.js';
 
 export const DEFAULT_ATLAS_OVERLAYS = Object.freeze({
   settlements: true,
@@ -28,7 +34,7 @@ export function renderAtlasOverlayControlsHTML(sim, overlays = DEFAULT_ATLAS_OVE
     {
       id: 'settlements',
       label: 'Cities & Forts',
-      meta: `${c.settlements} (${c.fortifications} forts)`
+      meta: `${c.settlements} canon · 1,080 sites`
     },
     {
       id: 'frontiers',
@@ -75,37 +81,51 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
 
   const cond = loc.conditions?.available !== false ? loc.conditions : null;
   const artSrc = loc.art ? formatArtUrl(loc.art) : '';
+  const statusBadge = loc.isCanonical
+    ? '<span class="loc-status-badge canon-badge" data-testid="loc-canon-badge">Canonical Seat</span>'
+    : '<span class="loc-status-badge generated-badge" data-testid="loc-generated-badge">Generated Survey Site</span>';
 
   return `
-    <div class="location-dossier-card" data-testid="location-dossier-panel">
+    <div class="location-dossier-card" data-testid="location-dossier-panel" data-entity-category="${esc(loc.entityCategory)}">
       ${artSrc ? `
         <div class="loc-dossier-plate">
           <img src="${esc(artSrc)}" alt="${esc(loc.name)}" referrerPolicy="no-referrer" decoding="async">
           <div class="loc-dossier-plate-cap">
-            <span>${esc(loc.region || loc.polityName)}</span>
+            <span>${esc(loc.regionName || loc.polityName)}</span>
             ${loc.hasIllustratedPlate ? '<span class="loc-plate-tag">Illustrated Seat</span>' : ''}
           </div>
         </div>
       ` : ''}
       <div class="loc-dossier-head">
-        <div style="min-width:0">
-          <div class="intel-meta-line">
-            <button type="button" class="intel-link" data-action="focus-polity" data-id="${esc(loc.polityId)}">${esc(loc.polityName)}</button>
-            <span aria-hidden="true">·</span>
-            <span>${esc(loc.kind)}</span>
+        <div class="loc-dossier-head-main">
+          ${renderHeraldicBannerHTML(loc.polityId, { size: 'sm', className: 'loc-dossier-banner' })}
+          <div style="min-width:0;flex:1">
+            <div class="intel-meta-line">
+              <button type="button" class="intel-link" data-action="focus-polity" data-id="${esc(loc.polityId)}">${esc(loc.polityName)}</button>
+            </div>
+            <div style="font-size:10.5px;color:var(--ink-muted);margin-top:2px">${esc(loc.kind)}</div>
+            <h4 class="loc-dossier-title">${esc(loc.name)}</h4>
+            <div class="admin-breadcrumb">
+              ${statusBadge}
+              <span>${esc(loc.regionName || loc.region)}${loc.countyName ? ` › ${esc(loc.countyName)}` : ''}</span>
+            </div>
+            ${loc.subtitle ? `<small class="loc-dossier-sub">${esc(loc.subtitle)}</small>` : ''}
           </div>
-          <h4 class="loc-dossier-title">${esc(loc.name)}</h4>
-          ${loc.subtitle ? `<small class="loc-dossier-sub">${esc(loc.subtitle)}</small>` : ''}
         </div>
-        <button type="button" class="cmd-btn gold" style="padding:4px 8px;font-size:11px;flex-shrink:0" data-action="open-settlement-hub" data-id="${esc(loc.id)}">Enter Seat</button>
       </div>
 
       <div class="intel-section-actions" style="margin-bottom:8px">
+        ${loc.isCanonical
+          ? `<button type="button" class="cmd-btn gold" data-action="open-settlement-hub" data-id="${esc(loc.id)}">Enter Seat</button>`
+          : ''}
         ${sim?.state?.logistics?.playerParty?.locationId !== loc.id
           ? `<button type="button" class="cmd-btn" data-action="march-to-settlement" data-id="${esc(loc.id)}">March Party Here</button>`
           : '<span class="intel-meta-inline" style="align-self:center;color:var(--gold-bright)">◆ Eldar Stationed Here</span>'}
         ${loc.activeSiege
           ? `<button type="button" class="cmd-btn danger" data-action="open-siege-modal" data-id="${esc(loc.id)}">Manage Siege</button>`
+          : ''}
+        ${loc.parentCanonId && !loc.isCanonical
+          ? `<button type="button" class="cmd-btn" data-action="focus-location" data-id="${esc(loc.parentCanonId)}">Parent Seat →</button>`
           : ''}
         ${loc.tradeCorridors.length
           ? `<button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="trade">Trade Ledger →</button>`
@@ -119,8 +139,11 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
         <div><small>Population</small><strong>${loc.population.toLocaleString()}</strong></div>
         <div><small>Fortification</small><strong>Tier ${loc.fortLevel} / 5</strong></div>
         <div><small>Garrison</small><strong>${loc.garrison.toLocaleString()}</strong></div>
-        <div><small>Frontier</small><strong>${loc.closedFrontier ? 'Closed Writ' : 'Open Road'}</strong></div>
+        <div><small>Supply / Market</small><strong>${loc.supplyConnected ? 'Linked' : 'Cut Off'} · ${loc.marketAccessPct}%</strong></div>
       </div>
+
+      <div class="kv-row"><span>Terrain &amp; Elevation</span><strong class="tabular">${esc(loc.terrain)} · ${loc.elevationM} m</strong></div>
+      <div class="kv-row"><span>Depot Capacity / Frontier</span><strong class="tabular">${loc.depotCapacityT} t · ${loc.closedFrontier ? 'Closed Writ' : (loc.isPort ? 'Port / Open' : 'Open Road')}</strong></div>
 
       ${cond ? `
         <div class="intel-subhead">Local Conditions</div>
@@ -142,8 +165,8 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
       <div class="intel-subhead">Connected Roads &amp; Crossings (${loc.connections.length})</div>
       ${loc.connections.length ? `
         <div class="intel-entity-strip">
-          ${loc.connections.slice(0, 6).map(cn => `
-            <button type="button" class="intel-entity-btn" data-action="focus-location" data-id="${esc(cn.nodeId)}" title="${esc(cn.tier)} · ${cn.distanceKm} km${cn.sealed ? ' · Sealed' : ''}">
+          ${loc.connections.slice(0, 8).map(cn => `
+            <button type="button" class="intel-entity-btn" data-action="focus-location" data-id="${esc(cn.nodeId)}" title="${esc(cn.tier)} · ${cn.distanceKm} km${cn.sealed ? ' · Sealed' : ''}${cn.isCanonical ? '' : ' · Generated'}">
               ${esc(cn.name)} (${cn.distanceKm} km)${cn.sealed ? ' · Sealed' : ''}
             </button>
           `).join('')}
@@ -173,52 +196,132 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
             <span class="intel-meta-inline tabular">Day ${ev.day}</span>
           </div>
         </div>
-      `).join('') : '<div class="intel-empty">No Verified Reports recorded for this seat.</div>'}
+      `).join('') : '<div class="intel-empty">No Verified Reports recorded for this location.</div>'}
+    </div>
+  `;
+}
+
+/**
+ * Inspection-Only Wilderness Cell Panel (Non-Navigable Survey Tile)
+ * Clearly separates non-navigable terrain cells from canonical & generated destinations.
+ */
+export function renderWildernessCellPanelHTML(world, locId, sim = null) {
+  const cell = selectWildernessCellInspection(world, locId, sim);
+  if (!cell.available) {
+    return `<div class="intel-empty">${esc(cell.reason)}</div>`;
+  }
+
+  return `
+    <div class="location-dossier-card wilderness-dossier-card" data-testid="wilderness-inspection-panel" data-entity-category="wilderness_cell">
+      <div class="loc-dossier-head">
+        <div class="loc-dossier-head-main">
+          ${renderHeraldicBannerHTML(cell.polityId, { size: 'sm', className: 'loc-dossier-banner' })}
+          <div style="min-width:0">
+            <div class="intel-meta-line">
+              <button type="button" class="intel-link" data-action="focus-polity" data-id="${esc(cell.polityId)}">${esc(cell.polityName)}</button>
+              <span aria-hidden="true">·</span>
+              <span>Survey Cell #${cell.locId}</span>
+            </div>
+            <h4 class="loc-dossier-title">${esc(cell.name)}</h4>
+            <div class="admin-breadcrumb">
+              <span class="loc-status-badge wilderness-badge" data-testid="loc-wilderness-badge">Inspection-Only Wilderness</span>
+              <span>${esc(cell.regionName)}${cell.countyName ? ` › ${esc(cell.countyName)}` : ''}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="loc-dossier-desc">
+        Unfortified ${esc(String(cell.terrain || 'terrain').toLowerCase())} survey sector within ${esc(cell.countyName || cell.regionName)}.
+        This wilderness tile is inspection-only and not a direct march destination; route forces through nearby surveyed roads and holdings.
+      </p>
+
+      <div class="loc-kv-grid tabular">
+        <div><small>Terrain</small><strong>${esc(cell.terrain)}</strong></div>
+        <div><small>Elevation</small><strong>${cell.elevationM} m</strong></div>
+        <div><small>Navigable</small><strong>Inspection Only</strong></div>
+        <div><small>Local Est.</small><strong>${cell.population.toLocaleString()}</strong></div>
+      </div>
+
+      ${cell.marketAccessPct !== null || cell.regionalStabilityPct !== null ? `
+        <div class="kv-row"><span>Regional Market Access</span><strong class="tabular">${cell.marketAccessPct ?? '—'}%</strong></div>
+        <div class="kv-row"><span>Regional Stability</span><strong class="tabular">${cell.regionalStabilityPct ?? '—'}%</strong></div>
+      ` : ''}
+
+      ${cell.nearestNavigableId ? `
+        <div class="intel-section-actions" style="margin-top:8px">
+          <button type="button" class="cmd-btn gold" data-action="focus-location" data-id="${esc(cell.nearestNavigableId)}">
+            Focus Nearest Site: ${esc(cell.nearestNavigableName || cell.nearestNavigableId)} →
+          </button>
+        </div>
+      ` : ''}
     </div>
   `;
 }
 
 export function renderLocationBrowserPanelHTML(sim, filters = {}, selectedId = null) {
-  const illustratedOnly = filters.illustratedOnly !== false;
+  const scope = filters.scope || (filters.illustratedOnly === false ? 'canonical' : 'illustrated');
   const polityId = filters.polityId || 'all';
   const query = filters.query || '';
-  const data = selectLocationsBrowser(sim, { query, polityId, illustratedOnly });
+  const data = selectLocationsBrowser(sim, { query, polityId, scope });
   if (!data.available) return '';
 
+  const totalLabel = scope === 'illustrated'
+    ? data.illustratedCount
+    : scope === 'canonical'
+      ? data.totalCanonCount
+      : scope === 'generated'
+        ? data.generatedCount
+        : data.totalNavigableCount;
+  const scopeBtnLabel = scope === 'illustrated'
+    ? `${data.illustratedCount} Plates`
+    : scope === 'canonical'
+      ? `${data.totalCanonCount} Canon`
+      : scope === 'generated'
+        ? `${data.generatedCount} Generated`
+        : `${data.totalNavigableCount} All Sites`;
+  const visibleRows = data.locations.slice(0, scope === 'all_navigable' ? 160 : 120);
+
   return `
-    <div class="location-browser-box" data-testid="location-browser-panel">
+    <div class="location-browser-box" data-testid="location-browser-panel" data-scope="${esc(scope)}">
       <div class="loc-browser-head">
-        <span class="title-field-label" style="margin:0">Canon Locations (${data.matchedCount} / ${illustratedOnly ? data.illustratedCount : data.totalCanonCount})</span>
-        <button type="button" class="cmd-btn ${illustratedOnly ? 'gold' : ''}" style="padding:2px 7px;font-size:10px" data-action="toggle-location-browser-scope">
-          ${illustratedOnly ? `${data.illustratedCount} Plates` : `All ${data.totalCanonCount}`}
+        <span class="title-field-label" style="margin:0">Locations (${data.matchedCount} / ${totalLabel})</span>
+        <button type="button" class="cmd-btn ${scope !== 'canonical' ? 'gold' : ''}" style="padding:2px 7px;font-size:10px" data-action="toggle-location-browser-scope" title="Cycle 119 Plates → 120 Canon → 960 Generated → 1,080 All Sites">
+          ${esc(scopeBtnLabel)}
         </button>
       </div>
       <div class="loc-browser-controls">
-        <input id="locationBrowserSearch" type="search" value="${esc(query)}" placeholder="Filter by city, fort, region…" aria-label="Filter canonical locations">
+        <input id="locationBrowserSearch" type="search" value="${esc(query)}" placeholder="Filter city, fort, region, outpost…" aria-label="Filter navigable locations">
         <select id="locationBrowserPolity" aria-label="Filter locations by empire">
           <option value="all" ${polityId === 'all' ? 'selected' : ''}>All Empires &amp; Realms</option>
           ${data.polities.map(p => `<option value="${esc(p.id)}" ${polityId === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
         </select>
       </div>
       <div class="loc-browser-list">
-        ${data.locations.length ? data.locations.map(loc => {
+        ${visibleRows.length ? visibleRows.map(loc => {
           const isSel = selectedId === loc.id;
           const thumbSrc = loc.art ? formatArtUrl(loc.art) : '';
           return `
             <div class="loc-browser-row ${isSel ? 'selected' : ''}">
               <button type="button" class="loc-browser-pick" data-action="focus-location" data-id="${esc(loc.id)}" title="${esc(loc.plateTitle || loc.subtitle || loc.name)}">
-                ${thumbSrc ? `<img class="loc-browser-thumb" src="${esc(thumbSrc)}" alt="${esc(loc.name)}" referrerPolicy="no-referrer" loading="lazy">` : ''}
+                ${thumbSrc ? `<img class="loc-browser-thumb" src="${esc(thumbSrc)}" alt="${esc(loc.name)}" referrerPolicy="no-referrer" loading="lazy">` : '<span class="loc-browser-gen-pip" aria-hidden="true">◇</span>'}
                 <div class="loc-browser-meta">
-                  <strong>${esc(loc.name)}</strong>
+                  <strong>${esc(loc.name)}${loc.isCanonical ? '' : ' <em class="loc-gen-tag">Gen</em>'}</strong>
                   <small>${esc(loc.polityShortName)} · ${esc(loc.kind)}</small>
                 </div>
               </button>
-              <button type="button" class="cmd-btn" style="padding:3px 6px;font-size:10px;flex-shrink:0" data-action="open-settlement-hub" data-id="${esc(loc.id)}" aria-label="Open ${esc(loc.name)}">Enter</button>
+              ${loc.isCanonical
+                ? `<button type="button" class="cmd-btn" style="padding:3px 6px;font-size:10px;flex-shrink:0" data-action="open-settlement-hub" data-id="${esc(loc.id)}" aria-label="Open ${esc(loc.name)}">Enter</button>`
+                : `<button type="button" class="cmd-btn" style="padding:3px 6px;font-size:10px;flex-shrink:0" data-action="march-to-settlement" data-id="${esc(loc.id)}" aria-label="March to ${esc(loc.name)}">March</button>`}
             </div>
           `;
-        }).join('') : '<div class="intel-empty">No canonical locations match this filter.</div>'}
+        }).join('') : '<div class="intel-empty">No locations match this filter.</div>'}
+        ${data.locations.length > visibleRows.length
+          ? `<div class="intel-empty">Showing first ${visibleRows.length} of ${data.locations.length} matches — narrow with search or realm filter.</div>`
+          : ''}
       </div>
     </div>
   `;
 }
+
 

@@ -1316,10 +1316,25 @@ const server = http.createServer(async (req, res) => {
           res.end('Internal Error');
           return;
         }
+        const bannerDir = path.join(__dirname, 'public', 'images', 'banners');
+        let availableBanners = [];
+        try {
+          if (fs.existsSync(bannerDir)) {
+            availableBanners = fs.readdirSync(bannerDir).filter((name) => {
+              if (!name.toLowerCase().endsWith('.png')) return false;
+              try {
+                return fs.statSync(path.join(bannerDir, name)).size > 0;
+              } catch {
+                return false;
+              }
+            });
+          }
+        } catch {}
         const metaTag = `<meta name="bw-token" content="${API_AUTH_TOKEN}">`;
+        const bannerScript = `<script>window.__BW_AVAILABLE_BANNERS__=${JSON.stringify(availableBanners).replace(/</g, '\\u003c')};</script>`;
         const injected = /<head[^>]*>/i.test(html)
-          ? html.replace(/<head[^>]*>/i, (m) => `${m}\n  ${metaTag}`)
-          : `${metaTag}\n${html}`;
+          ? html.replace(/<head[^>]*>/i, (m) => `${m}\n  ${metaTag}\n  ${bannerScript}`)
+          : `${metaTag}\n${bannerScript}\n${html}`;
         res.writeHead(200, {
           'Content-Type': MIME[ext],
           'Cache-Control': 'no-store',

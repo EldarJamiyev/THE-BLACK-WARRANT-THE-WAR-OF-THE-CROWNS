@@ -27,6 +27,7 @@ import {
 import { esc } from './ui-chrome.js';
 import { renderDrawerContent } from './ui-drawers.js';
 import { selectParleyContextCue } from './selectors/world-intelligence.js';
+import { renderHeraldicBannerHTML } from './heraldry.js';
 
 export function renderSettlementHubHTML(settlement, activeTab, sim) {
   const pol = POLITIES.find(p => p.id === settlement.polityId) || POLITIES[0];
@@ -150,9 +151,12 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
             </div>
             <button type="button" class="cmd-btn" data-action="close-modal" aria-label="Close settlement">Close [Esc]</button>
           </div>
-          <div>
-            <h2 style="margin:0;font-family:var(--font-display);font-size:24px;color:var(--gold-bright)">${esc(settlement.name)}</h2>
-            <small style="color:#d6cfc0">${esc(settlement.subtitle)} · ${esc(pol.name)}</small>
+          <div style="display:flex;align-items:center;gap:12px">
+            ${renderHeraldicBannerHTML(pol.id, { size: 'md', className: 'settlement-hero-banner' })}
+            <div>
+              <h2 style="margin:0;font-family:var(--font-display);font-size:24px;color:var(--gold-bright)">${esc(settlement.name)}</h2>
+              <small style="color:#d6cfc0">${esc(settlement.subtitle)} · ${esc(pol.name)}</small>
+            </div>
           </div>
         </div>
       </div>

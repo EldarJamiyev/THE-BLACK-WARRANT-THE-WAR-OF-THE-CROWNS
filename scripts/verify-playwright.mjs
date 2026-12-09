@@ -363,7 +363,7 @@ async function main() {
     })()`);
     if (!desktopCheck.hasApp) throw new Error('window.__BLACK_WARRANT_APP__ did not mount.');
     if (!desktopCheck.clock.includes('Campaign Day 1')) throw new Error(`Unexpected clock: ${desktopCheck.clock}`);
-    if (desktopCheck.nodes !== 120) throw new Error(`Expected 120 map nodes, got ${desktopCheck.nodes}`);
+    if (desktopCheck.nodes !== 1080) throw new Error(`Expected 1080 map nodes, got ${desktopCheck.nodes}`);
 
     await cdp.eval(`document.getElementById('btnFitWorld')?.click()`);
     await new Promise(r => setTimeout(r, 900));

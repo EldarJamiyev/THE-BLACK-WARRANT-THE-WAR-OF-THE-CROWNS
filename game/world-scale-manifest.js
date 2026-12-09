@@ -11,6 +11,7 @@
  */
 
 import { POLITIES, CANON_SETTLEMENTS, DOMAIN_SURVEY_REGISTRY } from './canon-data.js';
+import { buildExpandedWorldRegistry } from './world-expansion.js';
 
 export const WORLD_WIDTH = 16384;
 export const WORLD_HEIGHT = 8192;
@@ -874,13 +875,14 @@ function inferTerrainByPolityId(polityId, x, y, elev, moisture) {
 export function generateWorldScaleManifest(seed = 8420914) {
   const rng = createSeededRng(seed);
   ensurePowerDiagramModel();
+  const expandedWorld = buildExpandedWorldRegistry(seed);
 
   // Flat TypedArrays for all 24,000 locations (< 1.8 MB raw)
   const locX = new Uint16Array(TOTAL_LOCATIONS);
   const locY = new Uint16Array(TOTAL_LOCATIONS);
   const locPolity = new Uint8Array(TOTAL_LOCATIONS);    // index into POLITIES resolved by string ID
-  const locRegion = new Uint8Array(TOTAL_LOCATIONS);    // 0..67 (68 Regions)
-  const locCounty = new Uint16Array(TOTAL_LOCATIONS);   // 0..419 (420 Counties)
+  const locRegion = new Uint8Array(TOTAL_LOCATIONS);    // 0..67 (68 Spatially Coherent Regions)
+  const locCounty = new Uint16Array(TOTAL_LOCATIONS);   // 0..419 (420 Spatially Coherent Counties)
   const locClass = new Uint8Array(TOTAL_LOCATIONS);     // LOCATION_CLASS
   const locTerrain = new Uint8Array(TOTAL_LOCATIONS);   // TERRAIN_TYPES index
   const locElevationM = new Int16Array(TOTAL_LOCATIONS);// Elevation in meters (-800..5460 m)
@@ -921,6 +923,10 @@ export function generateWorldScaleManifest(seed = 8420914) {
     const pIdx = getPolityIndexById(polityId);
     const terrain = inferTerrainByPolityId(polityId, x, y, elev, moisture);
 
+    // Spatially coherent administrative Region (0..67) & County (0..419) strictly inside the cell's polity
+    const adminRegion = expandedWorld.resolveRegionForCoord(polityId, x, y);
+    const adminCounty = expandedWorld.resolveCountyForCoord(polityId, x, y);
+
     let cls;
     if (!land && watCount < 1500) {
       cls = LOCATION_CLASS.WATER;
@@ -951,8 +957,8 @@ export function generateWorldScaleManifest(seed = 8420914) {
     locX[i] = x;
     locY[i] = y;
     locPolity[i] = pIdx;
-    locRegion[i] = (pIdx * 6 + Math.floor(rng() * 6)) % 68;
-    locCounty[i] = (locRegion[i] * 6 + Math.floor(rng() * 6)) % 420;
+    locRegion[i] = adminRegion.index;
+    locCounty[i] = adminCounty.index;
     locClass[i] = cls;
     locTerrain[i] = terrain;
     locElevationM[i] = land ? Math.min(5460, Math.round(elev * 5200)) : Math.max(-800, Math.round(elev * 600));
@@ -972,14 +978,22 @@ export function generateWorldScaleManifest(seed = 8420914) {
     chunkBuckets[cy * CHUNKS_X + cx].push(i);
   }
 
-  // Embed Tier A Canonical Anchor Settlements into the first slots for deterministic O(1) resolution
+  // Embed Tier A Canonical Anchor Settlements into slots 0..119 for deterministic O(1) resolution
   const settlementByLocId = new Map();
   const locIdBySettlementId = new Map();
+  const strategicByLocId = new Map();
+  const locIdByStrategicId = new Map();
+
   CANON_SETTLEMENTS.forEach((s, idx) => {
     const pIdx = getPolityIndexById(s.polityId);
+    const h = expandedWorld.canonicalHierarchyById[s.id];
     locX[idx] = s.x;
     locY[idx] = s.y;
     locPolity[idx] = pIdx;
+    if (h) {
+      locRegion[idx] = h.regionIndex;
+      locCounty[idx] = h.countyIndex;
+    }
     locClass[idx] = LOCATION_CLASS.HABITABLE;
     locElevationM[idx] = s.id === 'blackthorne_keep' ? 3240 : s.id === 'rimewatch_fort' ? 4120 : 420;
     locPop[idx] = s.population;
@@ -987,9 +1001,37 @@ export function generateWorldScaleManifest(seed = 8420914) {
     locSupply[idx] = s.tier === 'capital' ? 220 : 150;
     settlementByLocId.set(idx, s);
     locIdBySettlementId.set(s.id, idx);
+    const enrichedCanon = expandedWorld.navigableById.get(s.id) || s;
+    strategicByLocId.set(idx, enrichedCanon);
+    locIdByStrategicId.set(s.id, idx);
 
     const cx = Math.min(CHUNKS_X - 1, Math.floor(s.x / CHUNK_SIZE));
     const cy = Math.min(CHUNKS_Y - 1, Math.floor(s.y / CHUNK_SIZE));
+    const bucket = chunkBuckets[cy * CHUNKS_X + cx];
+    if (!bucket.includes(idx)) bucket.push(idx);
+  });
+
+  // Embed Tier B Deterministic Generated Navigable Strategic Locations into slots 120..120+N-1
+  const genBaseSlot = CANON_SETTLEMENTS.length;
+  expandedWorld.generatedLocations.forEach((g, gi) => {
+    const idx = genBaseSlot + gi;
+    if (idx >= TOTAL_LOCATIONS) return;
+    const pIdx = getPolityIndexById(g.polityId);
+    locX[idx] = g.x;
+    locY[idx] = g.y;
+    locPolity[idx] = pIdx;
+    locRegion[idx] = g.regionIndex;
+    locCounty[idx] = g.countyIndex;
+    locClass[idx] = LOCATION_CLASS.HABITABLE;
+    locElevationM[idx] = g.elevationM;
+    locPop[idx] = g.population;
+    locDev[idx] = g.tier === 'town' || g.tier === 'port' ? 54 : g.tier === 'fort' || g.tier === 'depot' ? 48 : 34;
+    locSupply[idx] = Math.min(255, Math.max(45, Math.round((g.depotCapacityT || 100) * 0.5)));
+    strategicByLocId.set(idx, g);
+    locIdByStrategicId.set(g.id, idx);
+
+    const cx = Math.min(CHUNKS_X - 1, Math.floor(g.x / CHUNK_SIZE));
+    const cy = Math.min(CHUNKS_Y - 1, Math.floor(g.y / CHUNK_SIZE));
     const bucket = chunkBuckets[cy * CHUNKS_X + cx];
     if (!bucket.includes(idx)) bucket.push(idx);
   });
@@ -1010,7 +1052,15 @@ export function generateWorldScaleManifest(seed = 8420914) {
     chunksX: CHUNKS_X,
     chunksY: CHUNKS_Y,
     totalLocations: TOTAL_LOCATIONS,
-    hierarchy: { polities: POLITIES.length, regions: 68, counties: 420, locations: TOTAL_LOCATIONS },
+    hierarchy: {
+      polities: POLITIES.length,
+      regions: expandedWorld.regions.length,
+      counties: expandedWorld.counties.length,
+      canonicalSettlements: CANON_SETTLEMENTS.length,
+      generatedLocations: expandedWorld.generatedLocations.length,
+      navigableLocations: expandedWorld.allNavigableLocations.length,
+      locations: TOTAL_LOCATIONS
+    },
     counts: { habitable: habCount, corridors: corCount, impassable: impCount, water: watCount },
     estimatedBytes,
     locX, locY, locPolity, locRegion, locCounty, locClass, locTerrain,
@@ -1019,23 +1069,40 @@ export function generateWorldScaleManifest(seed = 8420914) {
     chunks,
     settlementByLocId,
     locIdBySettlementId,
+    strategicByLocId,
+    locIdByStrategicId,
+    expandedWorld,
+    regions: expandedWorld.regions,
+    counties: expandedWorld.counties,
+    generatedLocations: expandedWorld.generatedLocations,
+    allNavigableLocations: expandedWorld.allNavigableLocations,
     garamovSurvey,
     skeldArchipelago: SKELD_ARCHIPELAGO_ISLANDS,
     majorRivers: MAJOR_RIVERS,
     describeLocation(locId) {
       if (locId < 0 || locId >= TOTAL_LOCATIONS) return null;
       const anchor = settlementByLocId.get(locId);
+      const strategic = strategicByLocId.get(locId);
       const polity = POLITIES[locPolity[locId]] || POLITIES[0];
+      const adminReg = expandedWorld.regions[locRegion[locId]] || null;
+      const adminCounty = expandedWorld.counties[locCounty[locId]] || null;
+
       if (anchor) {
         return {
           locId,
           colorIdHex: encodeLocationIdToRGB(locId).hex,
+          entityCategory: 'canonical_settlement',
           isCanonical: true,
+          isNavigable: true,
           settlementId: anchor.id,
           name: anchor.name,
           subtitle: anchor.subtitle,
           polityName: polity.name,
           polityId: polity.id,
+          regionId: adminReg?.id || null,
+          regionName: adminReg?.name || anchor.region || '',
+          countyId: adminCounty?.id || null,
+          countyName: adminCounty?.name || '',
           terrain: TERRAIN_TYPES[locTerrain[locId]],
           elevationM: locElevationM[locId],
           population: locPop[locId],
@@ -1047,22 +1114,63 @@ export function generateWorldScaleManifest(seed = 8420914) {
           closedFrontier: !!anchor.closedFrontier
         };
       }
-      const clsNames = ['Barony', 'Waystation Corridor', 'High Peak', 'Sea Lane'];
-      const prefix = polity.id === 'garamov_domain'
-        ? DOMAIN_SURVEY_REGISTRY.villages[locId % DOMAIN_SURVEY_REGISTRY.villages.length] + ' Reach'
-        : `${polity.shortName} ${clsNames[locClass[locId]]} #${locId + 1}`;
+
+      if (strategic && !strategic.isCanonical) {
+        return {
+          locId,
+          colorIdHex: encodeLocationIdToRGB(locId).hex,
+          entityCategory: 'generated_location',
+          isCanonical: false,
+          isNavigable: true,
+          settlementId: strategic.id,
+          kind: strategic.kind,
+          entityType: strategic.entityType,
+          name: strategic.name,
+          subtitle: `${strategic.kind} (Generated Survey Site) · ${adminCounty?.name || ''}`,
+          polityName: polity.name,
+          polityId: polity.id,
+          regionId: strategic.regionId,
+          regionName: strategic.region,
+          countyId: strategic.countyId,
+          countyName: strategic.countyName,
+          terrain: TERRAIN_TYPES[locTerrain[locId]],
+          elevationM: strategic.elevationM,
+          population: strategic.population,
+          garrison: strategic.garrison,
+          fortLevel: strategic.fortLevel,
+          depotCapacityT: strategic.depotCapacityT,
+          supplyLimit: locSupply[locId],
+          unrest: locUnrest[locId],
+          development: locDev[locId],
+          x: strategic.x,
+          y: strategic.y,
+          closedFrontier: false
+        };
+      }
+
+      // Terrain / Wilderness cell — explicitly inspection-only, never misrepresented as a navigable town
+      const clsNames = ['Rural County Tract', 'Overland Corridor Tract', 'Alpine Wilderness', 'Maritime Water Cell'];
+      const nearest = expandedWorld.findNearestNavigable(locX[locId], locY[locId], 900);
       return {
         locId,
         colorIdHex: encodeLocationIdToRGB(locId).hex,
+        entityCategory: 'wilderness_cell',
         isCanonical: false,
+        isNavigable: false,
         settlementId: null,
-        name: prefix,
-        subtitle: `Region ${locRegion[locId] + 1} · County ${locCounty[locId] + 1} · ${locElevationM[locId]} m`,
+        name: `${adminCounty ? adminCounty.name : polity.shortName} · ${clsNames[locClass[locId]]}`,
+        subtitle: `Inspection-Only Terrain Cell · ${adminReg ? adminReg.name : `Region ${locRegion[locId] + 1}`} · ${locElevationM[locId]} m`,
         polityName: polity.name,
         polityId: polity.id,
+        regionId: adminReg?.id || null,
+        regionName: adminReg?.name || `Region ${locRegion[locId] + 1}`,
+        countyId: adminCounty?.id || null,
+        countyName: adminCounty?.name || `County ${locCounty[locId] + 1}`,
+        nearestNavigableId: nearest?.id || null,
+        nearestNavigableName: nearest?.name || null,
         terrain: TERRAIN_TYPES[locTerrain[locId]],
         elevationM: locElevationM[locId],
-        population: locPop[locId],
+        population: 0,
         supplyLimit: locSupply[locId],
         unrest: locUnrest[locId],
         development: locDev[locId],

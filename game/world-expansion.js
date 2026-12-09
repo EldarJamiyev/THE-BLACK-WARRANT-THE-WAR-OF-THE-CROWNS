@@ -1,0 +1,1192 @@
+/**
+ * Continental World Expansion Engine (Pure 2D · Deterministic · Zero Runtime Dependencies)
+ *
+ * Transforms the strategic world from 120 canonical settlements + 190 corridors into a
+ * true continental theatre (~1,080 navigable strategic locations + ~1,800+ validated routes)
+ * backed by a spatially coherent 4-tier administrative hierarchy:
+ *
+ *   Polity (13) → Administrative Region (68) → County (420) → Strategic Location / Holding (~1,080)
+ *
+ * Canon Preservation Guarantees:
+ *   1. All 120 canonical settlements retain exact IDs, names, coordinates, population, and lore.
+ *   2. Zero generated settlements are placed inside the 18,240 km² Garamov Domain enclave,
+ *      preserving its exact canonical survey (31,600 residents, 5 urban centres, 18 villages,
+ *      12 hamlets, 7 estates, 9 mines, 2 quarries, 565.0 km closed frontier).
+ *   3. Every generated strategic location is explicitly marked `isCanonical: false`,
+ *      `canonStatus: 'GENERATED'`, and `isNavigable: true`, with deterministic stable IDs.
+ *   4. All 113 gazetteer region strings are reconciled to the 68 spatial administrative regions.
+ *   5. No generated road edge ever penetrates `isDomainInterior` (Closed-Frontier Law preserved).
+ */
+
+import { POLITIES, CANON_SETTLEMENTS } from './canon-data.js';
+import { GAZETTEER_ROUTES } from './world-gazetteer.js';
+import {
+  WORLD_WIDTH,
+  WORLD_HEIGHT,
+  createSeededRng,
+  sampleWorldElevation,
+  sampleWorldMoisture,
+  resolvePolityIdAt,
+  isInsideGaramovEnclave,
+  isSkeldMaritimeZone,
+  isHollowCrownIsland
+} from './world-scale-manifest.js';
+
+export const EXPANSION_DEFAULT_SEED = 8420914;
+export const KM_PER_WORLD_PX = 0.28; // Calibrated continental scale (~4,580 km E–W × ~2,290 km N–S)
+
+// Exact 68-region allocation across the 13 authoritative polities (sum = 68)
+const REGION_QUOTA_BY_POLITY = Object.freeze({
+  steppe:         10,
+  ashen:          10,
+  garam:           8,
+  ordel:           8,
+  thornwald:       7,
+  avarran:         6,
+  skeld:           5,
+  valedorn:        4,
+  marcher:         3,
+  veyrmark:        2,
+  garamov_domain:  2, // North/South administrative sheets inside the 7-sector survey
+  lumenhold:       1,
+  hollow_crown:    2
+});
+
+// Exact 420-county allocation across the 13 polities (sum = 420)
+const COUNTY_QUOTA_BY_POLITY = Object.freeze({
+  steppe:         70,
+  ashen:          68,
+  garam:          54,
+  ordel:          52,
+  thornwald:      44,
+  avarran:        38,
+  skeld:          28,
+  valedorn:       22,
+  marcher:        16,
+  veyrmark:       10,
+  garamov_domain:  7, // Mirrors the 7 canonical Domain survey sectors
+  lumenhold:       5,
+  hollow_crown:    6
+});
+
+// Deterministic generated navigable strategic sites per outer polity (sum = 960; total navigable = 120 + 960 = 1,080)
+// Garamov Domain is strictly 0 so canonical survey & 31,600 population register are never contradicted.
+const GENERATED_SITE_QUOTA_BY_POLITY = Object.freeze({
+  steppe:         170,
+  ashen:          165,
+  garam:          125,
+  ordel:          125,
+  thornwald:      105,
+  avarran:         85,
+  skeld:           65,
+  valedorn:        42,
+  marcher:         32,
+  veyrmark:        20,
+  lumenhold:       12,
+  hollow_crown:    14,
+  garamov_domain:   0
+});
+
+// Authentic polity-specific cultural naming roots & geographical descriptors
+const POLITY_NAMING_PALETTE = Object.freeze({
+  garam: {
+    regionPrefixes: ['Frostmarch', 'Rimevale', 'Wolfcrag', 'Boreal', 'Icefang', 'Northpine', 'Sledgemoor', 'Stormfell'],
+    roots: ['Rime', 'Frost', 'Keld', 'Wulf', 'Skar', 'Garr', 'Bram', 'Kold', 'Torn', 'Varn', 'Hald', 'Drak', 'Sled', 'Iron', 'Bore', 'Grim'],
+    suffixes: ['wick', 'holm', 'ford', 'watch', 'stead', 'dale', 'crag', 'haven', 'hall', 'moor', 'fell', 'burn']
+  },
+  ashen: {
+    regionPrefixes: ['Cindervale', 'Aurevan', 'Varkhan', 'Obsidian', 'Ashmark', 'Furnace', 'Porphyry', 'Sunscorch', 'Brimstone', 'Pyreland'],
+    roots: ['Aure', 'Vark', 'Qadr', 'Sera', 'Cind', 'Pyre', 'Mahl', 'Khar', 'Vael', 'Oryn', 'Zhal', 'Tars', 'Solv', 'Brim', 'Osid', 'Kael'],
+    suffixes: ['is', 'an', 'mere', 'gate', 'spire', 'bastion', 'works', 'hold', 'cistern', 'hearth', 'ridge', 'ford']
+  },
+  steppe: {
+    regionPrefixes: ['Tengir', 'Khagan', 'Red-Grass', 'Windsteppe', 'Kurgan', 'Altan', 'Sable', 'Ordu', 'Khasar', 'Horseplain'],
+    roots: ['Teng', 'Arsl', 'Khas', 'Tuma', 'Batu', 'Altan', 'Qara', 'Ordu', 'Syr', 'Kurg', 'Boz', 'Yurt', 'Noga', 'Zol', 'Kyp', 'Tash'],
+    suffixes: ['camp', 'well', 'steppe', 'kurgan', 'pasture', 'crossing', 'post', 'ford', 'basin', 'bend', 'watch', 'stand']
+  },
+  ordel: {
+    regionPrefixes: ['Tiravel', 'Sluiceland', 'Reeddelta', 'Bargeway', 'Ordelbank', 'Oarsreach', 'Millwater', 'Estuary'],
+    roots: ['Tira', 'Orde', 'Bell', 'Rive', 'Dain', 'Vell', 'Sluic', 'Barg', 'Reed', 'Mire', 'Loch', 'Fenn', 'Oars', 'Trou', 'Weir', 'Cove'],
+    suffixes: ['landing', 'sluice', 'ferry', 'dock', 'quay', 'reach', 'mill', 'bank', 'haven', 'marsh', 'ford', 'market']
+  },
+  thornwald: {
+    regionPrefixes: ['Stagwood', 'Thornreach', 'Deepbough', 'Bramble', 'Hartvale', 'Elderbark', 'Mosscroft'],
+    roots: ['Thorn', 'Mael', 'Hart', 'Bram', 'Alder', 'Oaken', 'Fern', 'Moss', 'Briar', 'Garr', 'Riven', 'Yew', 'Bark', 'Larch', 'Stag', 'Dell'],
+    suffixes: ['glade', 'holt', 'hollow', 'stead', 'watch', 'bridge', 'mill', 'croft', 'chase', 'lodge', 'ford', 'clearing']
+  },
+  avarran: {
+    regionPrefixes: ['Falcrest', 'Eyrie', 'Passchain', 'Highridge', 'Windspur', 'Skycrag'],
+    roots: ['Falc', 'Ysel', 'Cael', 'Vard', 'Crag', 'Spur', 'Eyri', 'Avar', 'Ledge', 'Gale', 'Peak', 'Clif', 'Scaf', 'Ston', 'Hawk', 'Tor'],
+    suffixes: ['eyrie', 'pass', 'watch', 'ledge', 'citadel', 'step', 'tower', 'bridge', 'switchback', 'bastion', 'hold', 'beacon']
+  },
+  skeld: {
+    regionPrefixes: ['Krakenreach', 'Saltfang', 'Greywake', 'Skerrymarch', 'Ironfjord'],
+    roots: ['Skel', 'Haak', 'Ysra', 'Krake', 'Salt', 'Wake', 'Reef', 'Sker', 'Fjord', 'Keel', 'Gale', 'Brin', 'Hald', 'Oar', 'Helm', 'Tide'],
+    suffixes: ['anchorage', 'wick', 'holm', 'fjord', 'haven', 'skerry', 'light', 'landing', 'boom', 'quay', 'cove', 'watch']
+  },
+  valedorn: {
+    regionPrefixes: ['Crownvale', 'Goldreach', 'Lionmarch', 'Blackfen'],
+    roots: ['Vale', 'Aldr', 'Isol', 'Gold', 'Lions', 'Crown', 'Marl', 'Wycl', 'Edr', 'Solm', 'Rode', 'High', 'Rose', 'Fair', 'West', 'Bell'],
+    suffixes: ['shire', 'ford', 'bridge', 'market', 'abbey', 'granary', 'cross', 'manor', 'stead', 'gate', 'watch', 'toll']
+  },
+  marcher: {
+    regionPrefixes: ['Ashbourne March', 'Vukovic River-March', 'Thornwall Border'],
+    roots: ['Ashb', 'Vuko', 'March', 'Bord', 'Wycl', 'Iron', 'Crag', 'Dusk', 'Pell', 'Hale', 'Vane', 'Marr'],
+    suffixes: ['keep', 'watch', 'march', 'ward', 'bastion', 'bridge', 'post', 'ford', 'gate', 'beacon']
+  },
+  veyrmark: {
+    regionPrefixes: ['Silvercross Vale', 'Neutral Scale-Reach'],
+    roots: ['Silv', 'Othm', 'Veyr', 'Scal', 'Mint', 'Fair', 'Weig', 'Toll', 'Balan', 'Cross'],
+    suffixes: ['cross', 'exchange', 'waystation', 'tollhouse', 'ford', 'hall', 'yard', 'stead']
+  },
+  lumenhold: {
+    regionPrefixes: ['Lantern Uplands'],
+    roots: ['Lume', 'Aure', 'Lant', 'Sanc', 'Vesp', 'Chant', 'Cens', 'Gild'],
+    suffixes: ['abbey', 'priory', 'sanctuary', 'hermitage', 'chapel', 'glebe', 'cloister', 'hospitium']
+  },
+  hollow_crown: {
+    regionPrefixes: ['Shattered Basin', 'Obsidian Shore'],
+    roots: ['Elyr', 'Vhal', 'Pale', 'Shat', 'Cind', 'Mour', 'Blea', 'Obsi', 'Ashe', 'Ruin'],
+    suffixes: ['cairn', 'vault', 'causeway', 'ruin', 'redoubt', 'pillar', 'chasm', 'watch']
+  },
+  garamov_domain: {
+    regionPrefixes: ['Northern Alpine Survey', 'Southern Frostgate Survey'],
+    roots: ['Black', 'Frost', 'Grim', 'Rime', 'Slate'],
+    suffixes: ['vale', 'reach', 'sector']
+  }
+});
+
+const SITE_KIND_SPECS = Object.freeze({
+  town: {
+    label: 'Market Town',
+    tier: 'town',
+    kind: 'Market Town',
+    economicRole: 'trade_relay',
+    fortRange: [1, 2],
+    popRange: [1400, 4200],
+    garrisonRange: [60, 180],
+    depotCapacityT: 260,
+    infrastructure: 'Regional Market Square, Toll Scales, Cart-Yard & Granary Cellar'
+  },
+  village: {
+    label: 'Chartered Village',
+    tier: 'village',
+    kind: 'Village',
+    economicRole: 'agricultural',
+    fortRange: [0, 1],
+    popRange: [280, 1150],
+    garrisonRange: [12, 45],
+    depotCapacityT: 90,
+    infrastructure: 'Parish Mill, Communal Barn, Timber Well & Bailiff House'
+  },
+  fort: {
+    label: 'Border Fort',
+    tier: 'fort',
+    kind: 'Fort',
+    economicRole: 'frontier_fort',
+    fortRange: [2, 3],
+    popRange: [220, 780],
+    garrisonRange: [110, 320],
+    depotCapacityT: 210,
+    infrastructure: 'Curtain Wall, Signal Brazier, Magazine Store & Garrison Barracks'
+  },
+  outpost: {
+    label: 'Watch Outpost',
+    tier: 'outpost',
+    kind: 'Outpost',
+    economicRole: 'frontier_fort',
+    fortRange: [1, 2],
+    popRange: [65, 220],
+    garrisonRange: [35, 110],
+    depotCapacityT: 75,
+    infrastructure: 'Palisade Watchtower, Courier Stables & Dry-Ration Vault'
+  },
+  port: {
+    label: 'Harbor Port',
+    tier: 'port',
+    kind: 'Port',
+    economicRole: 'maritime',
+    fortRange: [1, 2],
+    popRange: [750, 2900],
+    garrisonRange: [50, 165],
+    depotCapacityT: 320,
+    infrastructure: 'Stone Quay, Customs Warehouse, Careening Slip & Sea-Beacon'
+  },
+  crossing: {
+    label: 'River / Pass Crossing',
+    tier: 'crossing',
+    kind: 'Crossing',
+    economicRole: 'river_crossing',
+    fortRange: [1, 2],
+    popRange: [160, 620],
+    garrisonRange: [45, 140],
+    depotCapacityT: 120,
+    infrastructure: 'Toll Gatehouse, Stone Bridgehead / Rope Ferry & Waybill Registry'
+  },
+  depot: {
+    label: 'Supply Depot',
+    tier: 'depot',
+    kind: 'Supply Depot',
+    economicRole: 'trade_relay',
+    fortRange: [1, 2],
+    popRange: [180, 560],
+    garrisonRange: [55, 150],
+    depotCapacityT: 420,
+    infrastructure: 'Quartermaster Granary, Fodder Barns, Wagon Park & Wheelwright Forge'
+  },
+  mine_camp: {
+    label: 'Mine & Quarry Works',
+    tier: 'mine_camp',
+    kind: 'Mine Works',
+    economicRole: 'mining',
+    fortRange: [1, 1],
+    popRange: [260, 920],
+    garrisonRange: [25, 85],
+    depotCapacityT: 110,
+    infrastructure: 'Ore Adits, Charcoal Smeltery, Timber Hoist & Assay House'
+  },
+  trade_post: {
+    label: 'Caravan Waystation',
+    tier: 'trade_post',
+    kind: 'Trade Post',
+    economicRole: 'trade_relay',
+    fortRange: [1, 1],
+    popRange: [140, 480],
+    garrisonRange: [20, 70],
+    depotCapacityT: 180,
+    infrastructure: 'Caravanserai Courtyard, Cistern Well, Horse Remount Corral & Factor Ledger'
+  }
+});
+
+function inferTerrainSlug(polityId, x, y, elev, moisture) {
+  if (elev < 0.02) return 'coastal_port';
+  if (elev > 0.56) return 'alpine_pass';
+  if (polityId === 'skeld') return 'sea_isle';
+  if (polityId === 'steppe') return 'open_steppe';
+  if (polityId === 'thornwald' || moisture > 0.68) return 'ancient_forest';
+  if (polityId === 'ordel') return 'river_valley';
+  if (polityId === 'hollow_crown') return 'ruined_wastes';
+  if (polityId === 'avarran' || polityId === 'ashen') return elev > 0.34 ? 'highland_mines' : 'fertile_plains';
+  if (polityId === 'garam') return y < 1850 ? 'tundra_steppe' : 'highland_pass';
+  return 'fertile_plains';
+}
+
+function inferResources(kindKey, polityId, terrainSlug) {
+  if (kindKey === 'port') return ['salt_fish', 'maritime_freight', 'timber'];
+  if (kindKey === 'mine_camp') return polityId === 'ashen' ? ['iron_ore', 'coal', 'obsidian'] : ['iron_ore', 'slate', 'timber'];
+  if (kindKey === 'depot') return ['grain_stores', 'fodder', 'cart_parts'];
+  if (kindKey === 'fort' || kindKey === 'outpost') return ['garrison_stores', 'signal_oil'];
+  if (kindKey === 'crossing') return ['toll_freight', 'waybills'];
+  if (terrainSlug === 'open_steppe') return ['horses', 'wool', 'hides'];
+  if (terrainSlug === 'ancient_forest') return ['timber', 'charcoal', 'game'];
+  if (terrainSlug === 'river_valley') return ['grain', 'barge_freight', 'flax'];
+  return ['grain', 'livestock', 'crafts'];
+}
+
+function chooseSiteKind(polityId, x, y, elev, moisture, isCoastal, rng) {
+  if (isCoastal && (polityId === 'skeld' || polityId === 'ordel' || rng() < 0.55)) {
+    return 'port';
+  }
+  if (elev > 0.48) {
+    return rng() < 0.45 ? 'mine_camp' : rng() < 0.72 ? 'fort' : 'outpost';
+  }
+  if (polityId === 'hollow_crown') {
+    return rng() < 0.5 ? 'fort' : 'outpost';
+  }
+  if (polityId === 'marcher') {
+    const r = rng();
+    if (r < 0.34) return 'fort';
+    if (r < 0.56) return 'outpost';
+    if (r < 0.76) return 'crossing';
+    return 'village';
+  }
+  if (polityId === 'steppe') {
+    const r = rng();
+    if (r < 0.36) return 'trade_post';
+    if (r < 0.58) return 'village';
+    if (r < 0.74) return 'depot';
+    if (r < 0.88) return 'crossing';
+    return 'outpost';
+  }
+  const r = rng();
+  if (r < 0.30) return 'village';
+  if (r < 0.44) return 'town';
+  if (r < 0.56) return 'fort';
+  if (r < 0.68) return 'crossing';
+  if (r < 0.78) return 'depot';
+  if (r < 0.88) return 'trade_post';
+  if (r < 0.95) return 'mine_camp';
+  return 'outpost';
+}
+
+function isNearCoast(x, y) {
+  const offsets = [[70, 0], [-70, 0], [0, 70], [0, -70], [50, 50], [-50, -50]];
+  for (let i = 0; i < offsets.length; i++) {
+    const nx = x + offsets[i][0];
+    const ny = y + offsets[i][1];
+    if (nx < 0 || nx >= WORLD_WIDTH || ny < 0 || ny >= WORLD_HEIGHT) continue;
+    if (sampleWorldElevation(nx, ny) < 0) return true;
+  }
+  return false;
+}
+
+/**
+ * Sample deterministic land coordinates grouped by polity across the continent.
+ */
+function sampleLandPointsByPolity() {
+  const byPolity = Object.fromEntries(POLITIES.map(p => [p.id, []]));
+  const COLS = 220;
+  const ROWS = 110;
+  const dx = WORLD_WIDTH / COLS;
+  const dy = WORLD_HEIGHT / ROWS;
+
+  for (let r = 0; r < ROWS; r++) {
+    const y = Math.round((r + 0.5) * dy);
+    for (let c = 0; c < COLS; c++) {
+      const x = Math.round((c + 0.5) * dx);
+      const elev = sampleWorldElevation(x, y);
+      if (elev < 0.015) continue;
+      const pid = resolvePolityIdAt(x, y);
+      if (byPolity[pid]) {
+        byPolity[pid].push({ x, y, elev });
+      }
+    }
+  }
+  return byPolity;
+}
+
+/**
+ * Deterministic farthest-point k-means-like seed spread inside a polity's land samples
+ * so Regions and Counties partition territory into genuinely contiguous spatial clusters.
+ */
+function pickSpatialCenters(points, count, prioritySeeds = [], rng) {
+  if (!points.length) return [];
+  const chosen = [];
+  for (const s of prioritySeeds) {
+    if (chosen.length >= count) break;
+    chosen.push({ x: s.x, y: s.y, seedSettlement: s });
+  }
+  if (!chosen.length) {
+    const first = points[Math.floor(rng() * points.length)];
+    chosen.push({ x: first.x, y: first.y, seedSettlement: null });
+  }
+
+  // Farthest-point sampling for crisp spatial separation across the polity
+  const stride = Math.max(1, Math.floor(points.length / 420));
+  while (chosen.length < count) {
+    let bestPt = null;
+    let bestMinD2 = -1;
+    for (let i = 0; i < points.length; i += stride) {
+      const pt = points[i];
+      let minD2 = Infinity;
+      for (let j = 0; j < chosen.length; j++) {
+        const d2 = (pt.x - chosen[j].x) ** 2 + (pt.y - chosen[j].y) ** 2;
+        if (d2 < minD2) minD2 = d2;
+      }
+      if (minD2 > bestMinD2) {
+        bestMinD2 = minD2;
+        bestPt = pt;
+      }
+    }
+    if (!bestPt) break;
+    chosen.push({ x: bestPt.x, y: bestPt.y, seedSettlement: null });
+  }
+  return chosen;
+}
+
+/**
+ * Compute straight-line calibrated distance in km, with minimum realistic corridor floor.
+ */
+export function computeCalibratedDistanceKm(a, b, tier = 'road') {
+  const px = Math.hypot(a.x - b.x, a.y - b.y);
+  const detour = tier === 'mountain' ? 1.28 : tier === 'river' ? 1.16 : tier === 'sea' ? 1.12 : 1.08;
+  return Math.max(12, Math.round(px * KM_PER_WORLD_PX * detour));
+}
+
+function classifyEdgeTerrain(a, b, polityA, polityB) {
+  const midX = (a.x + b.x) * 0.5;
+  const midY = (a.y + b.y) * 0.5;
+  const midElev = sampleWorldElevation(midX, midY);
+  const q1Elev = sampleWorldElevation(a.x * 0.75 + b.x * 0.25, a.y * 0.75 + b.y * 0.25);
+  const q3Elev = sampleWorldElevation(a.x * 0.25 + b.x * 0.75, a.y * 0.25 + b.y * 0.75);
+
+  if (midElev < -0.01 || q1Elev < -0.02 || q3Elev < -0.02) {
+    if (a.tier === 'port' || b.tier === 'port' || polityA === 'skeld' || polityB === 'skeld' || polityA === 'hollow_crown' || polityB === 'hollow_crown') {
+      return { tier: 'sea', baseMovementCost: 0.92, winterPenalty: 1.48, capacity: 190 };
+    }
+    return null; // Never draw overland roads across open sea!
+  }
+  if (midElev > 0.48 || q1Elev > 0.52 || q3Elev > 0.52) {
+    return { tier: 'mountain', baseMovementCost: 1.45, winterPenalty: 1.82, capacity: 75 };
+  }
+  if (polityA === 'ordel' && polityB === 'ordel' && (a.tier === 'port' || b.tier === 'port' || a.tier === 'crossing' || b.tier === 'crossing')) {
+    return { tier: 'river', baseMovementCost: 0.95, winterPenalty: 1.24, capacity: 210 };
+  }
+  return { tier: 'road', baseMovementCost: 1.15, winterPenalty: 1.32, capacity: 135 };
+}
+
+let cachedDefaultRegistry = null;
+
+/**
+ * Build the complete deterministic Expanded World Registry for a given campaign seed.
+ * Cached for the default seed (8420914) so repeated reads across modules are O(1).
+ */
+export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
+  if (seed === EXPANSION_DEFAULT_SEED && cachedDefaultRegistry) {
+    return cachedDefaultRegistry;
+  }
+
+  const rng = createSeededRng(seed ^ 0x51a7c3);
+  const landByPolity = sampleLandPointsByPolity();
+
+  // 1. Build 68 spatially coherent Administrative Regions
+  const regions = [];
+  const regionsByPolity = Object.fromEntries(POLITIES.map(p => [p.id, []]));
+  const regionById = new Map();
+  let regionIndex = 0;
+
+  for (const pol of POLITIES) {
+    const quota = REGION_QUOTA_BY_POLITY[pol.id] || 1;
+    const palette = POLITY_NAMING_PALETTE[pol.id] || POLITY_NAMING_PALETTE.valedorn;
+    const polCanon = CANON_SETTLEMENTS
+      .filter(s => s.polityId === pol.id)
+      .sort((a, b) => (b.tier === 'capital' ? 100000 : b.population) - (a.tier === 'capital' ? 100000 : a.population));
+
+    const centers = pickSpatialCenters(landByPolity[pol.id], quota, polCanon.slice(0, Math.min(quota, polCanon.length)), rng);
+    for (let i = 0; i < quota; i++) {
+      const c = centers[i] || { x: pol.center.x, y: pol.center.y, seedSettlement: polCanon[0] || null };
+      const prefix = palette.regionPrefixes[i] || `${pol.shortName} Province ${i + 1}`;
+      const regName = c.seedSettlement?.region
+        ? c.seedSettlement.region
+        : `${prefix} March`;
+      const regObj = {
+        index: regionIndex,
+        id: `reg_${pol.id}_${String(i + 1).padStart(2, '0')}`,
+        name: regName,
+        polityId: pol.id,
+        polityName: pol.name,
+        capitalId: c.seedSettlement?.id || null,
+        capitalName: c.seedSettlement?.name || `${prefix} Seat`,
+        x: Math.round(c.x),
+        y: Math.round(c.y),
+        countyIds: [],
+        canonicalSettlementIds: [],
+        generatedLocationIds: [],
+        specialization: pol.id === 'skeld' ? 'maritime'
+          : pol.id === 'ordel' ? 'river_trade'
+            : pol.id === 'steppe' ? 'pastoral_cavalry'
+              : pol.id === 'ashen' ? 'foundry_imperial'
+                : pol.id === 'thornwald' ? 'forestry_timber'
+                  : pol.id === 'avarran' ? 'alpine_fortress'
+                    : pol.id === 'garamov_domain' ? 'compact_frontier'
+                      : 'mixed_agrarian'
+      };
+      regions.push(regObj);
+      regionsByPolity[pol.id].push(regObj);
+      regionById.set(regObj.id, regObj);
+      regionIndex++;
+    }
+  }
+
+  // Helper: nearest Region within same Polity
+  const resolveRegionForCoord = (polityId, x, y) => {
+    const list = regionsByPolity[polityId];
+    if (!list || !list.length) return regions[0];
+    let best = list[0];
+    let bestD2 = Infinity;
+    for (let i = 0; i < list.length; i++) {
+      const r = list[i];
+      const d2 = (x - r.x) ** 2 + (y - r.y) ** 2;
+      if (d2 < bestD2) {
+        bestD2 = d2;
+        best = r;
+      }
+    }
+    return best;
+  };
+
+  // 2. Build 420 spatially coherent Counties partitioned inside each Polity's Regions
+  const counties = [];
+  const countiesByRegion = new Map(regions.map(r => [r.id, []]));
+  const countyById = new Map();
+  let countyIndex = 0;
+
+  for (const pol of POLITIES) {
+    const polQuota = COUNTY_QUOTA_BY_POLITY[pol.id] || 4;
+    const polRegions = regionsByPolity[pol.id];
+    const palette = POLITY_NAMING_PALETTE[pol.id] || POLITY_NAMING_PALETTE.valedorn;
+
+    // Group polity land points by their assigned spatial region
+    const ptsByReg = new Map(polRegions.map(r => [r.id, []]));
+    for (const pt of landByPolity[pol.id]) {
+      const reg = resolveRegionForCoord(pol.id, pt.x, pt.y);
+      ptsByReg.get(reg.id).push(pt);
+    }
+
+    // Distribute polity's county quota proportionally across its regions (min 1 per region)
+    const regQuotas = polRegions.map(() => 1);
+    let remaining = Math.max(0, polQuota - polRegions.length);
+    let rr = 0;
+    while (remaining > 0) {
+      regQuotas[rr % polRegions.length]++;
+      remaining--;
+      rr++;
+    }
+
+    for (let rIdx = 0; rIdx < polRegions.length; rIdx++) {
+      const reg = polRegions[rIdx];
+      const cq = regQuotas[rIdx];
+      const regPts = ptsByReg.get(reg.id);
+      const regCanon = CANON_SETTLEMENTS.filter(s => s.polityId === pol.id && resolveRegionForCoord(pol.id, s.x, s.y).id === reg.id);
+      const centers = pickSpatialCenters(
+        regPts.length ? regPts : landByPolity[pol.id],
+        cq,
+        regCanon.slice(0, Math.min(cq, regCanon.length)),
+        rng
+      );
+
+      for (let ci = 0; ci < cq; ci++) {
+        const c = centers[ci] || { x: reg.x, y: reg.y, seedSettlement: null };
+        const root = palette.roots[(countyIndex + ci) % palette.roots.length];
+        const suf = palette.suffixes[(countyIndex * 3 + ci) % palette.suffixes.length];
+        const countyName = pol.id === 'garamov_domain'
+          ? `Domain Survey Sector ${ci + 1 + rIdx * 4}`
+          : (c.seedSettlement ? `${c.seedSettlement.name} Shire` : `${root}${suf} County`);
+        const countyObj = {
+          index: countyIndex,
+          id: `cnt_${pol.id}_${String(countyIndex + 1).padStart(3, '0')}`,
+          name: countyName,
+          polityId: pol.id,
+          regionId: reg.id,
+          regionIndex: reg.index,
+          regionName: reg.name,
+          x: Math.round(c.x),
+          y: Math.round(c.y),
+          seatId: c.seedSettlement?.id || null
+        };
+        counties.push(countyObj);
+        reg.countyIds.push(countyObj.id);
+        countiesByRegion.get(reg.id).push(countyObj);
+        countyById.set(countyObj.id, countyObj);
+        countyIndex++;
+      }
+    }
+  }
+
+  const resolveCountyForCoord = (polityId, x, y) => {
+    const reg = resolveRegionForCoord(polityId, x, y);
+    const list = countiesByRegion.get(reg.id);
+    if (!list || !list.length) return counties[0];
+    let best = list[0];
+    let bestD2 = Infinity;
+    for (let i = 0; i < list.length; i++) {
+      const ct = list[i];
+      const d2 = (x - ct.x) ** 2 + (y - ct.y) ** 2;
+      if (d2 < bestD2) {
+        bestD2 = d2;
+        best = ct;
+      }
+    }
+    return best;
+  };
+
+  // 3. Reconcile all 120 Canonical Settlements & 113 Gazetteer region strings into the 68-region hierarchy
+  const gazetteerRegionToAdminRegionId = {};
+  const canonicalHierarchyById = {};
+  for (const s of CANON_SETTLEMENTS) {
+    const reg = resolveRegionForCoord(s.polityId, s.x, s.y);
+    const cnt = resolveCountyForCoord(s.polityId, s.x, s.y);
+    reg.canonicalSettlementIds.push(s.id);
+    if (!reg.capitalId) {
+      reg.capitalId = s.id;
+      reg.capitalName = s.name;
+    }
+    if (s.region) {
+      gazetteerRegionToAdminRegionId[s.region] = reg.id;
+    }
+    canonicalHierarchyById[s.id] = {
+      polityId: s.polityId,
+      regionId: reg.id,
+      regionIndex: reg.index,
+      regionName: reg.name,
+      gazetteerRegion: s.region || reg.name,
+      countyId: cnt.id,
+      countyIndex: cnt.index,
+      countyName: cnt.name
+    };
+  }
+
+  // 4. Generate ~960 Deterministic Non-Canonical Navigable Strategic Locations
+  const existingCoords = CANON_SETTLEMENTS.map(s => ({ x: s.x, y: s.y }));
+  const usedNames = new Set(CANON_SETTLEMENTS.map(s => s.name.toLowerCase()));
+  const generatedLocations = [];
+  const generatedById = new Map();
+
+  for (const pol of POLITIES) {
+    const quota = GENERATED_SITE_QUOTA_BY_POLITY[pol.id] || 0;
+    if (quota <= 0) continue;
+
+    const palette = POLITY_NAMING_PALETTE[pol.id] || POLITY_NAMING_PALETTE.valedorn;
+    const pool = landByPolity[pol.id];
+    if (!pool.length) continue;
+
+    // Shuffle pool deterministically for balanced coverage
+    const candidates = pool.slice();
+    for (let i = candidates.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = candidates[i];
+      candidates[i] = candidates[j];
+      candidates[j] = tmp;
+    }
+
+    // Population budget: generated holdings account for rural/secondary holdings within
+    // ~24% of the outer polity's canonical population (never inflating or exceeding canon total)
+    const popBudgetTotal = Math.round(pol.population * 0.24);
+    let popAllocated = 0;
+
+    // Minimum spacing adapts to polity area so compact realms (Lumenhold, Veyrmark, Skeld) stay well-populated
+    let minSpacing = pol.areaKm2 < 80000 ? 68 : pol.areaKm2 < 260000 ? 105 : 138;
+    let placedForPolity = 0;
+    let pass = 0;
+
+    while (placedForPolity < quota && pass < 3) {
+      const spacingSq = minSpacing * minSpacing;
+      for (let i = 0; i < candidates.length && placedForPolity < quota; i++) {
+        const cand = candidates[i];
+        // Slight deterministic jitter within sample cell while remaining on land and inside polity
+        const jx = Math.min(WORLD_WIDTH - 20, Math.max(20, Math.round(cand.x + (rng() - 0.5) * 44)));
+        const jy = Math.min(WORLD_HEIGHT - 20, Math.max(20, Math.round(cand.y + (rng() - 0.5) * 44)));
+        const elev = sampleWorldElevation(jx, jy);
+        if (elev < 0.02 || elev > 0.86) continue; // Solid land, below extreme impassable peaks
+        if (isInsideGaramovEnclave(jx, jy)) continue; // Strict Garamov Domain canon sanctuary
+        if (resolvePolityIdAt(jx, jy) !== pol.id) continue;
+
+        let tooClose = false;
+        for (let k = 0; k < existingCoords.length; k++) {
+          const dx = jx - existingCoords[k].x;
+          const dy = jy - existingCoords[k].y;
+          if (dx * dx + dy * dy < spacingSq) {
+            tooClose = true;
+            break;
+          }
+        }
+        if (tooClose) continue;
+
+        const moisture = sampleWorldMoisture(jx, jy);
+        const coastal = isNearCoast(jx, jy);
+        const kindKey = chooseSiteKind(pol.id, jx, jy, elev, moisture, coastal, rng);
+        const spec = SITE_KIND_SPECS[kindKey];
+        const reg = resolveRegionForCoord(pol.id, jx, jy);
+        const cnt = resolveCountyForCoord(pol.id, jx, jy);
+        const terrainSlug = inferTerrainSlug(pol.id, jx, jy, elev, moisture);
+
+        // Deterministic unique cultural name
+        const r1 = palette.roots[(placedForPolity * 7 + pass * 3 + Math.floor(rng() * palette.roots.length)) % palette.roots.length];
+        const s1 = palette.suffixes[(placedForPolity * 5 + Math.floor(rng() * palette.suffixes.length)) % palette.suffixes.length];
+        let baseName = `${r1}${s1}`;
+        baseName = baseName.charAt(0).toUpperCase() + baseName.slice(1);
+        const qualifierList = ['North', 'South', 'East', 'West', 'Old', 'High', 'Low', 'Upper', 'Lower', 'New', 'Red', 'Grey', 'Black', 'White', 'Stone', 'Oak'];
+        let finalName = baseName;
+        let qAttempt = 0;
+        while (usedNames.has(finalName.toLowerCase())) {
+          const q = qualifierList[(placedForPolity + qAttempt) % qualifierList.length];
+          finalName = qAttempt < qualifierList.length ? `${q} ${baseName}` : `${baseName} ${spec.label.split(' ')[0]} ${qAttempt}`;
+          qAttempt++;
+        }
+        usedNames.add(finalName.toLowerCase());
+
+        const rawPop = Math.round(spec.popRange[0] + rng() * (spec.popRange[1] - spec.popRange[0]));
+        const remainingSites = Math.max(1, quota - placedForPolity);
+        const maxPopHere = Math.max(80, Math.floor((popBudgetTotal - popAllocated) / remainingSites * 1.6));
+        const population = Math.min(rawPop, maxPopHere);
+        popAllocated += population;
+
+        const fortLevel = Math.round(spec.fortRange[0] + rng() * (spec.fortRange[1] - spec.fortRange[0]));
+        const garrison = Math.round(spec.garrisonRange[0] + rng() * (spec.garrisonRange[1] - spec.garrisonRange[0]));
+        const seq = placedForPolity + 1;
+        const id = `gen_${pol.id}_${kindKey}_${String(seq).padStart(3, '0')}`;
+        const resources = inferResources(kindKey, pol.id, terrainSlug);
+        const elevationM = Math.min(4600, Math.max(15, Math.round(elev * 5200)));
+
+        const loc = {
+          id,
+          name: finalName,
+          subtitle: `${spec.label} · ${cnt.name}`,
+          polityId: pol.id,
+          polityName: pol.name,
+          region: reg.name,
+          regionId: reg.id,
+          regionIndex: reg.index,
+          countyId: cnt.id,
+          countyIndex: cnt.index,
+          countyName: cnt.name,
+          tier: spec.tier,
+          kind: spec.kind,
+          entityType: kindKey,
+          economicRole: spec.economicRole,
+          x: jx,
+          y: jy,
+          elevationM,
+          population,
+          garrison,
+          fortLevel,
+          depotCapacityT: spec.depotCapacityT,
+          terrain: terrainSlug,
+          isDomainInterior: false,
+          isOutsideBoundary: true,
+          closedFrontier: false,
+          isCrossing: kindKey === 'crossing' || kindKey === 'port',
+          isPort: kindKey === 'port',
+          sealed: false,
+          isCanonical: false,
+          canonStatus: 'GENERATED',
+          isNavigable: true,
+          resources,
+          infrastructure: spec.infrastructure,
+          description: `${finalName} is a non-canonical ${spec.label.toLowerCase()} in ${cnt.name} (${reg.name}, ${pol.name}). Elevation ${elevationM} m; local infrastructure: ${spec.infrastructure}.`
+        };
+
+        generatedLocations.push(loc);
+        generatedById.set(id, loc);
+        reg.generatedLocationIds.push(id);
+        existingCoords.push({ x: jx, y: jy });
+        placedForPolity++;
+      }
+      minSpacing = Math.round(minSpacing * 0.74);
+      pass++;
+    }
+  }
+
+  // 5. Build All-Navigable Node Lookup (120 Canon + ~960 Generated)
+  const allNavigableLocations = [];
+  const navigableById = new Map();
+  for (const s of CANON_SETTLEMENTS) {
+    const h = canonicalHierarchyById[s.id];
+    const enriched = {
+      ...s,
+      regionId: h.regionId,
+      regionIndex: h.regionIndex,
+      adminRegionName: h.regionName,
+      countyId: h.countyId,
+      countyIndex: h.countyIndex,
+      countyName: h.countyName,
+      isCanonical: true,
+      isNavigable: true
+    };
+    allNavigableLocations.push(enriched);
+    navigableById.set(s.id, enriched);
+  }
+  for (const g of generatedLocations) {
+    allNavigableLocations.push(g);
+    navigableById.set(g.id, g);
+  }
+
+  // 6. Generate Validated Local, Regional & Maritime Route Edges for Every Generated Location
+  //    - Every generated node connects to 2–3 nearby valid hubs/neighbors (preferring same polity / canonical anchor).
+  //    - NEVER creates an edge entering `isDomainInterior` (Closed-Frontier Law preserved!).
+  //    - NEVER creates an overland road crossing open sea (only `port`/maritime nodes get `sea` edges).
+  const generatedRoutes = [];
+  const existingEdgeKeys = new Set();
+  for (const e of GAZETTEER_ROUTES) {
+    existingEdgeKeys.add(e.from < e.to ? `${e.from}::${e.to}` : `${e.to}::${e.from}`);
+  }
+
+  // Spatial bucket index over all navigable nodes (excluding domain interior) for fast neighbor search
+  const CELL = 512;
+  const gridBuckets = new Map();
+  const nonDomainNav = allNavigableLocations.filter(n => !n.isDomainInterior);
+  for (const n of nonDomainNav) {
+    const key = `${Math.floor(n.x / CELL)},${Math.floor(n.y / CELL)}`;
+    let arr = gridBuckets.get(key);
+    if (!arr) { arr = []; gridBuckets.set(key, arr); }
+    arr.push(n);
+  }
+
+  const getNearbyNodes = (node, maxRing = 3) => {
+    const cx = Math.floor(node.x / CELL);
+    const cy = Math.floor(node.y / CELL);
+    const out = [];
+    for (let ring = 0; ring <= maxRing; ring++) {
+      for (let dy = -ring; dy <= ring; dy++) {
+        for (let dx = -ring; dx <= ring; dx++) {
+          if (Math.abs(dx) !== ring && Math.abs(dy) !== ring) continue;
+          const arr = gridBuckets.get(`${cx + dx},${cy + dy}`);
+          if (arr) {
+            for (let i = 0; i < arr.length; i++) {
+              if (arr[i].id !== node.id) out.push(arr[i]);
+            }
+          }
+        }
+      }
+      if (out.length >= 16) break;
+    }
+    return out;
+  };
+
+  let routeSeq = 1;
+  const tryAddRoute = (a, b, forceMaritime = false) => {
+    if (!a || !b || a.id === b.id) return false;
+    if (a.isDomainInterior || b.isDomainInterior) return false; // Strict Closed-Frontier safeguard
+    const key = a.id < b.id ? `${a.id}::${b.id}` : `${b.id}::${a.id}`;
+    if (existingEdgeKeys.has(key)) return false;
+
+    let terrainMeta = classifyEdgeTerrain(a, b, a.polityId, b.polityId);
+    if (!terrainMeta) {
+      if (forceMaritime) {
+        terrainMeta = { tier: 'sea', baseMovementCost: 0.95, winterPenalty: 1.5, capacity: 165 };
+      } else {
+        return false;
+      }
+    }
+
+    const distanceKm = computeCalibratedDistanceKm(a, b, terrainMeta.tier);
+    const curveBend = ((routeSeq % 2 === 0 ? 1 : -1) * (0.08 + (routeSeq % 5) * 0.025));
+    existingEdgeKeys.add(key);
+    generatedRoutes.push({
+      id: `gen_edge_${String(routeSeq).padStart(4, '0')}`,
+      from: a.id,
+      to: b.id,
+      roadName: `${a.name}–${b.name} ${terrainMeta.tier === 'sea' ? 'Sea Lane' : terrainMeta.tier === 'river' ? 'River Reach' : terrainMeta.tier === 'mountain' ? 'Pass Track' : 'Local Road'}`,
+      corridorType: terrainMeta.tier === 'sea' ? 'maritime_local' : terrainMeta.tier === 'river' ? 'river_local' : 'local_regional',
+      tier: terrainMeta.tier,
+      distanceKm,
+      baseMovementCost: terrainMeta.baseMovementCost,
+      winterPenalty: terrainMeta.winterPenalty,
+      curveBend,
+      domainCrossing: false,
+      requiresEntryWrit: false,
+      sealed: false,
+      isCanonical: false,
+      supplyCapacityCartsPerDay: terrainMeta.capacity,
+      roadCondition: 88,
+      tollOwner: a.polityId === b.polityId ? a.polityId : null
+    });
+    routeSeq++;
+    return true;
+  };
+
+  const degree = new Map();
+  const bumpDeg = (a, b) => {
+    degree.set(a, (degree.get(a) || 0) + 1);
+    degree.set(b, (degree.get(b) || 0) + 1);
+  };
+
+  for (const g of generatedLocations) {
+    const nearby = getNearbyNodes(g, 4);
+    nearby.sort((u, v) => {
+      const sameU = u.polityId === g.polityId ? 0.72 : 1.0;
+      const sameV = v.polityId === g.polityId ? 0.72 : 1.0;
+      const canonU = u.isCanonical ? 0.84 : 1.0;
+      const canonV = v.isCanonical ? 0.84 : 1.0;
+      const du = Math.hypot(u.x - g.x, u.y - g.y) * sameU * canonU;
+      const dv = Math.hypot(v.x - g.x, v.y - g.y) * sameV * canonV;
+      return du - dv;
+    });
+
+    let added = 0;
+    for (let i = 0; i < nearby.length && added < 2; i++) {
+      const cand = nearby[i];
+      if ((degree.get(cand.id) || 0) >= 7 && !cand.isCanonical) continue;
+      if (tryAddRoute(g, cand, false)) {
+        bumpDeg(g.id, cand.id);
+        added++;
+      }
+    }
+    // Guarantee every generated node connects to at least 1 canonical/mainland anchor (using maritime ferry if on island)
+    if (added === 0 && nearby.length > 0) {
+      if (tryAddRoute(g, nearby[0], true)) {
+        bumpDeg(g.id, nearby[0].id);
+        added++;
+      }
+    }
+  }
+
+  // Guarantee full graph connectivity: bridge any isolated generated cluster to nearest canonical settlement
+  const adjCheck = new Map(allNavigableLocations.map(n => [n.id, []]));
+  for (const e of GAZETTEER_ROUTES) {
+    if (e.sealed) continue;
+    if (adjCheck.has(e.from) && adjCheck.has(e.to)) {
+      adjCheck.get(e.from).push(e.to);
+      adjCheck.get(e.to).push(e.from);
+    }
+  }
+  for (const e of generatedRoutes) {
+    adjCheck.get(e.from)?.push(e.to);
+    adjCheck.get(e.to)?.push(e.from);
+  }
+
+  const visited = new Set(['valedorn_city']);
+  const q = ['valedorn_city'];
+  for (let h = 0; h < q.length; h++) {
+    const u = q[h];
+    const nbrs = adjCheck.get(u) || [];
+    for (let i = 0; i < nbrs.length; i++) {
+      if (!visited.has(nbrs[i])) {
+        visited.add(nbrs[i]);
+        q.push(nbrs[i]);
+      }
+    }
+  }
+
+  const reachableList = [...visited].map(id => navigableById.get(id)).filter(n => n && !n.isDomainInterior);
+  for (const g of generatedLocations) {
+    if (visited.has(g.id)) continue;
+    // Find nearest already-connected non-domain node
+    let best = null;
+    let bestD2 = Infinity;
+    for (let i = 0; i < reachableList.length; i++) {
+      const r = reachableList[i];
+      const d2 = (r.x - g.x) ** 2 + (r.y - g.y) ** 2;
+      if (d2 < bestD2) {
+        bestD2 = d2;
+        best = r;
+      }
+    }
+    if (best && tryAddRoute(g, best, true)) {
+      // Flood-fill newly connected component
+      adjCheck.get(g.id).push(best.id);
+      adjCheck.get(best.id).push(g.id);
+      const subQ = [g.id];
+      visited.add(g.id);
+      for (let h = 0; h < subQ.length; h++) {
+        const u = subQ[h];
+        const nu = navigableById.get(u);
+        if (nu && !nu.isDomainInterior) reachableList.push(nu);
+        for (const nb of (adjCheck.get(u) || [])) {
+          if (!visited.has(nb)) {
+            visited.add(nb);
+            subQ.push(nb);
+          }
+        }
+      }
+    }
+  }
+
+  // 7. Compute initial per-region summary stats
+  const regionStats = {};
+  for (const reg of regions) {
+    const canonPop = reg.canonicalSettlementIds.reduce((acc, id) => acc + (navigableById.get(id)?.population || 0), 0);
+    const genPop = reg.generatedLocationIds.reduce((acc, id) => acc + (navigableById.get(id)?.population || 0), 0);
+    const portCount = [...reg.canonicalSettlementIds, ...reg.generatedLocationIds]
+      .filter(id => {
+        const n = navigableById.get(id);
+        return n && (n.isPort || n.tier === 'port' || String(n.terrain || '').includes('port') || String(n.terrain || '').includes('harb'));
+      }).length;
+    const fortCount = [...reg.canonicalSettlementIds, ...reg.generatedLocationIds]
+      .filter(id => {
+        const n = navigableById.get(id);
+        return n && (n.tier === 'fort' || n.fortLevel >= 2);
+      }).length;
+    regionStats[reg.id] = {
+      canonicalCount: reg.canonicalSettlementIds.length,
+      generatedCount: reg.generatedLocationIds.length,
+      totalLocations: reg.canonicalSettlementIds.length + reg.generatedLocationIds.length,
+      canonicalPop: canonPop,
+      generatedLocalPop: genPop,
+      portCount,
+      fortCount
+    };
+  }
+
+  const registry = {
+    seed,
+    regions,
+    regionById,
+    regionsByPolity,
+    regionStats,
+    counties,
+    countyById,
+    countiesByRegion,
+    gazetteerRegionToAdminRegionId,
+    canonicalHierarchyById,
+    generatedLocations,
+    generatedById,
+    allNavigableLocations,
+    navigableById,
+    generatedRoutes,
+    allRoutes: [...GAZETTEER_ROUTES, ...generatedRoutes],
+    counts: {
+      polities: POLITIES.length,
+      regions: regions.length,
+      counties: counties.length,
+      canonicalLocations: CANON_SETTLEMENTS.length,
+      generatedLocations: generatedLocations.length,
+      totalNavigableLocations: allNavigableLocations.length,
+      canonicalRoutes: GAZETTEER_ROUTES.length,
+      generatedRoutes: generatedRoutes.length,
+      totalRoutes: GAZETTEER_ROUTES.length + generatedRoutes.length
+    },
+    resolveRegionForCoord,
+    resolveCountyForCoord,
+    getLocation(id) {
+      return navigableById.get(id) || null;
+    },
+    findNearestNavigable(x, y, maxDistPx = Infinity, { allowDomainInterior = true } = {}) {
+      let best = null;
+      let bestD2 = maxDistPx * maxDistPx;
+      for (let i = 0; i < allNavigableLocations.length; i++) {
+        const n = allNavigableLocations[i];
+        if (!allowDomainInterior && n.isDomainInterior) continue;
+        const dx = n.x - x;
+        const dy = n.y - y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < bestD2) {
+          bestD2 = d2;
+          best = n;
+        }
+      }
+      return best;
+    }
+  };
+
+  if (seed === EXPANSION_DEFAULT_SEED) {
+    cachedDefaultRegistry = registry;
+  }
+  return registry;
+}
+
+export function getDefaultExpandedWorld() {
+  return buildExpandedWorldRegistry(EXPANSION_DEFAULT_SEED);
+}
+
+export function normalizeEdgeKey(a, b) {
+  return a < b ? `${a}::${b}` : `${b}::${a}`;
+}
+
+/**
+ * Create initial deterministic regional geography & road-condition state
+ * for all 68 Administrative Regions, 420 Counties, and 1,080 navigable sites.
+ */
+export function createInitialWorldExpansionState(seed = EXPANSION_DEFAULT_SEED, graph = null) {
+  const expanded = graph?.expandedWorld || getDefaultExpandedWorld();
+  const regionalStability = {};
+  const regionalMarketAccess = {};
+
+  for (const reg of expanded.regions) {
+    const pol = POLITIES.find(p => p.id === reg.polityId);
+    const stats = expanded.regionStats[reg.id] || { totalLocations: 1, portCount: 0, fortCount: 0 };
+    const baseStab = reg.polityId === 'garamov_domain'
+      ? 86
+      : reg.polityId === 'valedorn'
+        ? 64
+        : reg.polityId === 'whispering_wastes'
+          ? 48
+          : pol?.tier === 'empire'
+            ? 74
+            : 71;
+    const baseMarket = Math.min(96, Math.max(42,
+      54 + Math.min(20, stats.totalLocations) + (stats.portCount > 0 ? 10 : 0) + (reg.polityId === 'garamov_domain' ? 6 : 0)
+    ));
+    regionalStability[reg.id] = baseStab;
+    regionalMarketAccess[reg.id] = baseMarket;
+  }
+
+  return {
+    version: 1,
+    seed: Number(seed) || EXPANSION_DEFAULT_SEED,
+    regionCount: expanded.counts.regions,
+    countyCount: expanded.counts.counties,
+    generatedLocationCount: expanded.counts.generatedLocations,
+    totalNavigableLocations: expanded.counts.totalNavigableLocations,
+    regionalStability,
+    regionalMarketAccess,
+    roadConditions: {},
+    visitedGeneratedIds: []
+  };
+}
+
+/**
+ * Daily deterministic regional geography pulse:
+ * Couples weather/winter, disrupted trade corridors, active sieges, and road wear
+ * into live 68-region market access and regional stability metrics.
+ */
+export function tickRegionalGeographyDaily(state, graph = null) {
+  if (!state) return;
+  const expanded = graph?.expandedWorld || getDefaultExpandedWorld();
+  if (!state.worldExpansion) {
+    state.worldExpansion = createInitialWorldExpansionState(state.meta?.seed || EXPANSION_DEFAULT_SEED, graph);
+  }
+  const we = state.worldExpansion;
+  const isWinter = Boolean(state.weather?.isWinter);
+  const season = state.weather?.season || 'Late Autumn';
+  const isDeepWinter = season === 'Deep Winter';
+  const tradeRoutes = state.livingRealm?.tradeRoutes || [];
+  const activeSieges = state.logistics?.activeSieges || {};
+
+  // Build polity-level trade disruption index from live Sprint 4 trade corridors
+  const polityTradeDisruption = new Map();
+  for (const r of tradeRoutes) {
+    const flow = Number(r.currentFlowRatio ?? 1);
+    if (flow >= 0.92 && r.status === 'open') continue;
+    const penalty = r.status === 'blockaded' ? 22 : r.status === 'disrupted' ? 14 : 6;
+    const touchedPolities = new Set();
+    for (const nodeId of (r.nodes || [])) {
+      const node = graph?.getNode?.(nodeId) || expanded.getLocation(nodeId);
+      if (node?.polityId) touchedPolities.add(node.polityId);
+    }
+    for (const pid of touchedPolities) {
+      polityTradeDisruption.set(pid, Math.min(34, (polityTradeDisruption.get(pid) || 0) + penalty));
+    }
+  }
+
+  // Regions with active sieges
+  const besiegedRegions = new Set();
+  for (const sid of Object.keys(activeSieges)) {
+    const node = graph?.getNode?.(sid) || expanded.getLocation(sid);
+    if (node) {
+      const reg = node.regionId
+        ? expanded.regionById.get(node.regionId)
+        : expanded.resolveRegionForCoord(node.polityId, node.x, node.y);
+      if (reg) besiegedRegions.add(reg.id);
+    }
+  }
+
+  // Sparse road wear & seasonal maintenance recovery
+  const roadConditions = we.roadConditions || (we.roadConditions = {});
+  for (const [edgeKey, cond] of Object.entries(roadConditions)) {
+    const cur = Number(cond);
+    if (!Number.isFinite(cur)) {
+      delete roadConditions[edgeKey];
+      continue;
+    }
+    const next = isDeepWinter
+      ? Math.max(0.65, cur - 0.01)
+      : Math.min(1.0, cur + 0.025);
+    if (next >= 0.995) {
+      delete roadConditions[edgeKey];
+    } else {
+      roadConditions[edgeKey] = Math.round(next * 1000) / 1000;
+    }
+  }
+
+  // Update all 68 regions deterministically
+  let marketSum = 0;
+  for (const reg of expanded.regions) {
+    const stats = expanded.regionStats[reg.id] || { totalLocations: 1, portCount: 0 };
+    const polPolit = state.livingRealm?.polityPolitics?.[reg.polityId];
+    const baseMarket = Math.min(96, Math.max(44,
+      54 + Math.min(20, stats.totalLocations) + (stats.portCount > 0 ? 10 : 0) + (reg.polityId === 'garamov_domain' ? 6 : 0)
+    ));
+    const winterDrag = isWinter && reg.centroidY < 3900 ? (isDeepWinter ? 9 : 4) : 0;
+    const tradeDrag = polityTradeDisruption.get(reg.polityId) || 0;
+    const siegeDrag = besiegedRegions.has(reg.id) ? 18 : 0;
+    const targetMarket = Math.max(18, Math.min(98, baseMarket - winterDrag - tradeDrag - siegeDrag));
+
+    const prevMarket = Number(we.regionalMarketAccess[reg.id] ?? baseMarket);
+    const nextMarket = Math.round((prevMarket * 0.72 + targetMarket * 0.28) * 10) / 10;
+    we.regionalMarketAccess[reg.id] = nextMarket;
+    marketSum += nextMarket;
+
+    const polLegit = polPolit?.legitimacy ?? (reg.polityId === 'garamov_domain' ? 84 : 70);
+    const targetStab = Math.max(20, Math.min(96,
+      polLegit * 0.62 + nextMarket * 0.38 - (besiegedRegions.has(reg.id) ? 14 : 0)
+    ));
+    const prevStab = Number(we.regionalStability[reg.id] ?? 72);
+    we.regionalStability[reg.id] = Math.round((prevStab * 0.8 + targetStab * 0.2) * 10) / 10;
+  }
+
+  if (state.economy) {
+    state.economy.regionalMarketAccessAvg = Math.round((marketSum / Math.max(1, expanded.regions.length)) * 10) / 10;
+  }
+}
+

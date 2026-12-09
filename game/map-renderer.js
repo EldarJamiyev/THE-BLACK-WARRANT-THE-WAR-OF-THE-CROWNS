@@ -335,7 +335,29 @@ export class WorldMapRenderer {
         best = s;
       }
     }
-    return best;
+    if (best) return best;
+
+    // At Regional/Local/Operational zoom (tier >= 2), allow selecting generated navigable strategic locations
+    const { tier } = this.getZoomTier();
+    const genList = this.world?.generatedLocations;
+    if (tier >= 2 && Array.isArray(genList) && genList.length) {
+      const genHitRadius = Math.max(36, 20 / this.scale);
+      let genBest = null;
+      let genBestDist = genHitRadius;
+      for (let i = 0; i < genList.length; i++) {
+        const g = genList[i];
+        const dx = g.x - worldX;
+        const dy = g.y - worldY;
+        if (Math.abs(dx) > genHitRadius || Math.abs(dy) > genHitRadius) continue;
+        const d = Math.hypot(dx, dy);
+        if (d < genBestDist) {
+          genBestDist = d;
+          genBest = g;
+        }
+      }
+      if (genBest) return genBest;
+    }
+    return null;
   }
 
   exportPngSnapshot() {
@@ -802,6 +824,49 @@ export class WorldMapRenderer {
       }
     }
 
+    // 7B. Expanded Local, Regional & Coastal Feeder Corridors (Tier 3–4, strictly viewport-culled)
+    if (tier >= 3 && (showTradeOverlay || this.lens === 'trade') && Array.isArray(this.sim?.graph?.edges)) {
+      const roadConds = this.sim?.state?.worldExpansion?.roadConditions || null;
+      ctx.save();
+      for (let ei = 0; ei < this.sim.graph.edges.length; ei++) {
+        const edge = this.sim.graph.edges[ei];
+        if (edge.isCanonical) continue;
+        const a = this.sim.graph.getNode(edge.from);
+        const b = this.sim.graph.getNode(edge.to);
+        if (!a || !b) continue;
+        if (Math.max(a.x, b.x) < minWX - 120 || Math.min(a.x, b.x) > maxWX + 120 ||
+            Math.max(a.y, b.y) < minWY - 120 || Math.min(a.y, b.y) > maxWY + 120) {
+          continue;
+        }
+        const { cp1, cp2 } = computeCurvedEdgeControlPoints(a, b, edge);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, b.x, b.y);
+        const ek = edge.from < edge.to ? `${edge.from}::${edge.to}` : `${edge.to}::${edge.from}`;
+        const damaged = roadConds && typeof roadConds[ek] === 'number' && roadConds[ek] < 55;
+        if (damaged) {
+          ctx.strokeStyle = 'rgba(218, 128, 92, 0.52)';
+          ctx.setLineDash([8 / this.scale, 6 / this.scale]);
+        } else if (edge.tier === 'sea') {
+          ctx.strokeStyle = isParchment ? 'rgba(48, 66, 78, 0.28)' : 'rgba(116, 186, 206, 0.28)';
+          ctx.setLineDash([12 / this.scale, 10 / this.scale]);
+        } else if (edge.tier === 'river') {
+          ctx.strokeStyle = isParchment ? 'rgba(48, 86, 98, 0.34)' : 'rgba(118, 198, 218, 0.34)';
+          ctx.setLineDash([10 / this.scale, 7 / this.scale]);
+        } else if (edge.tier === 'mountain') {
+          ctx.strokeStyle = isParchment ? 'rgba(92, 72, 48, 0.32)' : 'rgba(198, 174, 134, 0.28)';
+          ctx.setLineDash([6 / this.scale, 5 / this.scale]);
+        } else {
+          ctx.strokeStyle = isParchment ? 'rgba(84, 64, 42, 0.28)' : 'rgba(196, 182, 152, 0.24)';
+          ctx.setLineDash([]);
+        }
+        ctx.lineWidth = Math.max(1.2, 1.05 / this.scale);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
     // 8. Player Active March Path Preview (following curved Bezier segments)
     const pp = this.sim.state.logistics.playerParty;
     if (pp.route && pp.route.length > 1) {
@@ -912,6 +977,35 @@ export class WorldMapRenderer {
           ctx.stroke();
         }
 
+        // Crisp miniature heraldic shield/bannerette on Capitals (zero startup PNG bulk-download!)
+        if (s.tier === 'capital' || s.id === 'blackthorne_keep') {
+          const bw = (9.5 * uiScale) / this.scale;
+          const bh = (13.0 * uiScale) / this.scale;
+          const bx = s.x - iconW * 0.50;
+          const by = s.y - iconH * 0.68;
+          ctx.save();
+          ctx.fillStyle = s.id === 'blackthorne_keep' ? '#171412' : pol.color;
+          ctx.strokeStyle = pol.border || '#e6c87d';
+          ctx.lineWidth = 1.25 / this.scale;
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + bw, by);
+          ctx.lineTo(bx + bw, by + bh * 0.72);
+          ctx.lineTo(bx + bw * 0.5, by + bh);
+          ctx.lineTo(bx, by + bh * 0.72);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          // Vertical pole
+          ctx.strokeStyle = '#e8d5a4';
+          ctx.lineWidth = 1.1 / this.scale;
+          ctx.beginPath();
+          ctx.moveTo(bx, by - bh * 0.15);
+          ctx.lineTo(bx, by + bh * 1.18);
+          ctx.stroke();
+          ctx.restore();
+        }
+
         // Framed pure-2D circular JPEG artwork cameo for the 50 illustrated locations (Tier 2+ or selected/hovered)
         if (s.hasIllustratedPlate && s.art && (tier >= 2 || isSelected || isHovered)) {
           const cameoImg = this.getLocationArtworkImage(s.art);
@@ -1018,6 +1112,144 @@ export class WorldMapRenderer {
           ctx.textBaseline = 'middle';
           ctx.fillStyle = isParchment ? '#241a10' : (s.isDomainInterior ? '#f4dfaa' : '#efe7d6');
           ctx.fillText(s.name, rx + padX + pipR * 2.6, ly);
+          ctx.restore();
+        }
+      }
+
+      // 9A-2. Regional Administrative Labels (Tier 2 Regional Theatre — 68 spatially coherent regions)
+      if (tier === 2 && Array.isArray(this.world?.regions)) {
+        ctx.save();
+        const regFont = Math.round((10.5 * uiScale) / this.scale);
+        ctx.font = `600 ${regFont}px 'Cinzel', Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let ri = 0; ri < this.world.regions.length; ri++) {
+          const reg = this.world.regions[ri];
+          if (reg.x < minWX - 120 || reg.x > maxWX + 120 || reg.y < minWY - 120 || reg.y > maxWY + 120) continue;
+          const label = reg.name.toUpperCase();
+          const tw = ctx.measureText(label).width;
+          const bx1 = reg.x - tw * 0.52;
+          const by1 = reg.y - regFont * 0.65;
+          const bx2 = reg.x + tw * 0.52;
+          const by2 = reg.y + regFont * 0.65;
+          if (boxesOverlap(bx1, by1, bx2, by2, 8 / this.scale)) continue;
+          placedLabelBoxes.push({ kind: 'region', id: reg.id, text: label, x1: bx1, y1: by1, x2: bx2, y2: by2 });
+          ctx.strokeStyle = isParchment ? 'rgba(244, 234, 208, 0.72)' : 'rgba(9, 12, 18, 0.76)';
+          ctx.lineWidth = 2.6 / this.scale;
+          ctx.fillStyle = isParchment ? 'rgba(54, 38, 22, 0.68)' : 'rgba(222, 208, 174, 0.60)';
+          ctx.strokeText(label, reg.x, reg.y);
+          ctx.fillText(label, reg.x, reg.y);
+        }
+        ctx.restore();
+      }
+
+      // 9A-3. Generated Navigable Strategic Locations (~960 villages, forts, ports, depots, crossings, outposts)
+      // Rendered cleanly at Tier 2 (major forts/ports/towns) and Tier 3–4 (all generated sites in viewport)
+      // Visually distinct from Canon Settlements so canon vs generated status is unmistakable.
+      if (tier >= 2 && Array.isArray(this.world?.generatedLocations)) {
+        const genList = this.world.generatedLocations;
+        const polMap = new Map(POLITIES.map(p => [p.id, p]));
+        for (let gi = 0; gi < genList.length; gi++) {
+          const g = genList[gi];
+          if (g.x < minWX - 90 || g.x > maxWX + 90 || g.y < minWY - 90 || g.y > maxWY + 90) continue;
+          const isSelected = g.id === this.selectedSettlementId;
+          const isHovered = g.id === this.hoveredSettlementId;
+          if (tier === 2 && !isSelected && !isHovered && g.tier !== 'town' && g.tier !== 'port' && g.tier !== 'fort') {
+            continue;
+          }
+
+          const pol = polMap.get(g.polityId) || POLITIES[0];
+          const r = ((tier >= 3 ? (isSelected || isHovered ? 7.2 : 5.4) : 3.6) * uiScale) / this.scale;
+
+          ctx.save();
+          if (isSelected || isHovered) {
+            ctx.strokeStyle = '#f7e1a0';
+            ctx.lineWidth = 2.0 / this.scale;
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, r * 1.75, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = isParchment ? 'rgba(244, 234, 210, 0.88)' : 'rgba(18, 22, 30, 0.86)';
+          ctx.strokeStyle = isSelected ? '#f7e1a0' : (pol.border || pol.color || '#b8a47a');
+          ctx.lineWidth = 1.25 / this.scale;
+
+          if (g.tier === 'fort' || g.tier === 'outpost') {
+            // Square bastion glyph
+            ctx.fillRect(g.x - r, g.y - r, r * 2, r * 2);
+            ctx.strokeRect(g.x - r, g.y - r, r * 2, r * 2);
+            ctx.fillStyle = pol.color;
+            ctx.fillRect(g.x - r * 0.48, g.y - r * 0.48, r * 0.96, r * 0.96);
+          } else if (g.tier === 'port') {
+            // Maritime circle + teal inner ring
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, r * 1.05, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#7ad4e6';
+            ctx.stroke();
+            ctx.fillStyle = '#7ad4e6';
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, r * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (g.tier === 'depot' || g.tier === 'trade_post') {
+            // Hex/octagon supply depot glyph
+            ctx.beginPath();
+            for (let k = 0; k < 6; k++) {
+              const a = (k / 6) * Math.PI * 2;
+              const px = g.x + Math.cos(a) * r;
+              const py = g.y + Math.sin(a) * r;
+              if (k === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#e5c16c';
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, r * 0.36, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // Subtle diamond glyph for villages, towns, crossings, mine camps
+            ctx.beginPath();
+            ctx.moveTo(g.x, g.y - r);
+            ctx.lineTo(g.x + r, g.y);
+            ctx.lineTo(g.x, g.y + r);
+            ctx.lineTo(g.x - r, g.y);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = pol.color;
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, r * 0.36, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Collision-culled subtle label at Tier 3–4 (always yields to canonical settlements)
+          if (tier >= 3 || isSelected || isHovered) {
+            const fs = Math.round((8.4 * uiScale) / this.scale);
+            ctx.font = `500 ${fs}px 'Cinzel', Georgia, serif`;
+            const tw = ctx.measureText(g.name).width;
+            const padX = 4.5 / this.scale;
+            const padY = 2.0 / this.scale;
+            const bw = tw + padX * 2;
+            const bh = fs + padY * 2;
+            const lx = g.x - bw * 0.5;
+            const ly = g.y + r + 3.5 / this.scale;
+            if (isSelected || isHovered || !boxesOverlap(lx, ly, lx + bw, ly + bh, 3 / this.scale)) {
+              placedLabelBoxes.push({ kind: 'generated', id: g.id, text: g.name, x1: lx, y1: ly, x2: lx + bw, y2: ly + bh });
+              ctx.fillStyle = isParchment ? 'rgba(240, 229, 198, 0.78)' : 'rgba(12, 16, 23, 0.72)';
+              ctx.strokeStyle = isSelected ? '#f7e1a0' : 'rgba(182, 168, 138, 0.42)';
+              ctx.lineWidth = 0.85 / this.scale;
+              ctx.beginPath();
+              ctx.roundRect(lx, ly, bw, bh, 2.5 / this.scale);
+              ctx.fill();
+              ctx.stroke();
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillStyle = isParchment ? '#2a2015' : '#d6ccb6';
+              ctx.fillText(g.name, g.x, ly + bh * 0.52);
+            }
+          }
           ctx.restore();
         }
       }
@@ -1431,6 +1663,15 @@ export class WorldMapRenderer {
 
     const sx = w / WORLD_WIDTH;
     const sy = h / WORLD_HEIGHT;
+
+    const genLocs = this.world?.generatedLocations;
+    if (genLocs && genLocs.length) {
+      mctx.fillStyle = 'rgba(196, 182, 152, 0.24)';
+      for (let i = 0; i < genLocs.length; i += 2) {
+        const g = genLocs[i];
+        mctx.fillRect(g.x * sx - 0.4, g.y * sy - 0.4, 0.9, 0.9);
+      }
+    }
 
     for (const s of CANON_SETTLEMENTS) {
       mctx.fillStyle = s.isDomainInterior ? '#f4d58d' : (s.tier === 'capital' ? '#e8dfd0' : 'rgba(220,210,190,0.55)');
