@@ -1,0 +1,285 @@
+/**
+ * Universal Search & Sovereign Command Palette (Zero Runtime Dependencies)
+ * Triggered via Ctrl+Shift+K, '/', or Topbar Search button.
+ * Preserves Ctrl+K strictly for Mastery Matrix and Space strictly for Campaign Clock.
+ */
+
+import { CANON_SETTLEMENTS, POLITIES } from '../canon-data.js';
+import { COGNITIVE_PROFILES } from '../npc-brain.js';
+import { MASTERY_MATRIX_1000 } from '../skill-matrix.js';
+import { storyCardBridge } from '../story-card-bridge.js';
+import { esc } from '../ui-chrome.js';
+
+const SOVEREIGN_COMMANDS = [
+  { id: 'cmd_center_eldar', label: 'Center Map on Eldar & Keep', meta: 'Camera · Blackthorne Keep / Party', action: 'center-capital' },
+  { id: 'cmd_settlement', label: 'Open Current Settlement Hub', meta: 'Enter Keep / Garrison / Market', action: 'open-settlement' },
+  { id: 'cmd_budget', label: 'Treasury & 30-Day Fiscal Forecast', meta: 'Drawer · Budget & Minting', action: 'open-drawer', target: 'budget' },
+  { id: 'cmd_trade', label: 'Grain Supply Chain & Ironvale Exchange', meta: 'Drawer · Trade & Caravans', action: 'open-drawer', target: 'trade' },
+  { id: 'cmd_military', label: 'Black Banner Muster & Iron Repair', meta: 'Drawer · Black Banner & Logistics', action: 'open-drawer', target: 'military' },
+  { id: 'cmd_diplomacy', label: 'Seven Electors Breakdown & Quorum', meta: 'Drawer · High Throne & Electors', action: 'open-drawer', target: 'diplomacy' },
+  { id: 'cmd_intrigue', label: 'Odran Voss Counter-Watch & Cipher Leads', meta: 'Drawer · Intelligence & Roguery', action: 'open-drawer', target: 'intrigue' },
+  { id: 'cmd_dynasty', label: 'Dynasty & Standing Regency Status', meta: 'Drawer · Dynasty & Regency', action: 'open-drawer', target: 'dynasty' },
+  { id: 'cmd_mastery', label: 'Open 1,000-Node Mastery Matrix [Ctrl+K]', meta: 'Dock · Character & Skills', action: 'open-dock', target: 'character' },
+  { id: 'cmd_chronicle_book', label: 'Read Book I Chronicle', meta: 'Chronicle · 18 Chapters + Survey', action: 'open-book' },
+  { id: 'cmd_parchment', label: 'Switch Lens: Illuminated Parchment Atlas [W]', meta: 'Cartographic Lens', action: 'set-lens', target: 'parchment_atlas' },
+  { id: 'cmd_political', label: 'Switch Lens: Dark Prestige Political [Q]', meta: 'Cartographic Lens', action: 'set-lens', target: 'political' },
+  { id: 'cmd_omniscient', label: 'Toggle Epistemic Omniscient Map Debug', meta: 'Diagnostics · Fog-of-War Override', action: 'toggle-omniscient' }
+];
+
+export function queryCommandPalette(sim, rawQuery = '', { limit = 14 } = {}) {
+  const trimmed = String(rawQuery || '').trim();
+  let mode = 'all';
+  let term = trimmed;
+  if (trimmed.startsWith('@')) { mode = 'npc'; term = trimmed.slice(1).trim(); }
+  else if (trimmed.startsWith('#')) { mode = 'card'; term = trimmed.slice(1).trim(); }
+  else if (trimmed.startsWith('>')) { mode = 'cmd'; term = trimmed.slice(1).trim(); }
+  const q = term.toLowerCase();
+
+  const results = [];
+
+  if (mode === 'all' || mode === 'cmd') {
+    for (const c of SOVEREIGN_COMMANDS) {
+      if (!q || c.label.toLowerCase().includes(q) || c.meta.toLowerCase().includes(q)) {
+        results.push({ kind: 'command', kindLabel: 'Command', ...c });
+      }
+    }
+  }
+
+  if (mode === 'all') {
+    const locations = sim?.graph?.nodes || CANON_SETTLEMENTS || [];
+    let locHits = 0;
+    for (const n of locations) {
+      if (!n?.name) continue;
+      if (!q && n.isGenerated) continue;
+      if (!q || n.name.toLowerCase().includes(q) || String(n.id).toLowerCase().includes(q) || String(n.polity || '').toLowerCase().includes(q)) {
+        const polityName = POLITIES[n.polity]?.name || n.polity || 'Domain';
+        results.push({
+          kind: 'location',
+          kindLabel: n.isGenerated ? 'Region Site' : 'Settlement',
+          id: `loc_${n.id}`,
+          label: n.name,
+          meta: `${polityName} · ${n.tier || n.kind || 'Holding'}`,
+          action: 'focus-location',
+          target: n.id
+        });
+        locHits++;
+        if (locHits >= (q ? 6 : 4)) break;
+      }
+    }
+  }
+
+  if (mode === 'all' || mode === 'npc') {
+    let npcHits = 0;
+    for (const [id, p] of Object.entries(COGNITIVE_PROFILES || {})) {
+      const name = p.name || id;
+      const hay = `${name} ${p.role || ''} ${p.polity || ''} ${id}`.toLowerCase();
+      if (!q || hay.includes(q)) {
+        results.push({
+          kind: 'npc',
+          kindLabel: 'Parley / Character',
+          id: `npc_${id}`,
+          label: name,
+          meta: `${p.role || 'Noble'} · ${POLITIES[p.polity]?.name || p.polity || 'Realm'}`,
+          action: 'open-parley',
+          target: id
+        });
+        npcHits++;
+        if (npcHits >= (mode === 'npc' ? 10 : 4)) break;
+      }
+    }
+  }
+
+  if (mode === 'all' || mode === 'card') {
+    const cards = storyCardBridge.searchCards(q || 'Garamov', {
+      limit: mode === 'card' ? 10 : 4,
+      clearance: 'restricted_secret'
+    });
+    for (const card of cards) {
+      results.push({
+        kind: 'card',
+        kindLabel: 'Story Card',
+        id: `card_${card.id}`,
+        label: card.title,
+        meta: `${card.type || 'Lore'} · ${String(card.entry || '').slice(0, 72)}…`,
+        action: 'open-card',
+        target: card.title
+      });
+    }
+  }
+
+  if (mode === 'all' && q.length >= 2) {
+    let skillHits = 0;
+    for (const node of MASTERY_MATRIX_1000 || []) {
+      if (node.name.toLowerCase().includes(q) || String(node.discipline || '').toLowerCase().includes(q)) {
+        results.push({
+          kind: 'skill',
+          kindLabel: 'Mastery',
+          id: `skill_${node.id}`,
+          label: node.name,
+          meta: `${node.discipline} · Rank ${node.rankReq} · ${node.effectSummary || ''}`,
+          action: 'open-dock',
+          target: 'character'
+        });
+        skillHits++;
+        if (skillHits >= 3) break;
+      }
+    }
+  }
+
+  return results.slice(0, limit);
+}
+
+export function createCommandPaletteController(getApp) {
+  let backdrop = null;
+  let inputEl = null;
+  let listEl = null;
+  let currentItems = [];
+  let selectedIdx = 0;
+
+  const ensureDom = () => {
+    if (backdrop) return;
+    backdrop = document.createElement('div');
+    backdrop.id = 'commandPaletteBackdrop';
+    backdrop.className = 'cmd-palette-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    backdrop.innerHTML = `
+      <div class="cmd-palette-modal" role="dialog" aria-modal="true" aria-label="Universal Search and Sovereign Commands">
+        <div class="cmd-palette-head">
+          <input id="commandPaletteInput" type="search" autocomplete="off" placeholder="Search 1,080 sites, @characters, #558 Story Cards, 1,000 skills, or >commands…" aria-label="Universal command search">
+          <button type="button" id="closeCommandPaletteBtn" class="cmd-btn" style="padding:4px 8px">Esc</button>
+        </div>
+        <div class="cmd-palette-prefixes">
+          <button type="button" class="rp-mini-btn" data-prefix="">All</button>
+          <button type="button" class="rp-mini-btn" data-prefix="@">@ Characters</button>
+          <button type="button" class="rp-mini-btn" data-prefix="#"># Story Cards</button>
+          <button type="button" class="rp-mini-btn" data-prefix=">">&gt; Commands</button>
+        </div>
+        <div id="commandPaletteResults" class="cmd-palette-results" role="listbox"></div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+    inputEl = backdrop.querySelector('#commandPaletteInput');
+    listEl = backdrop.querySelector('#commandPaletteResults');
+
+    backdrop.querySelector('#closeCommandPaletteBtn').addEventListener('click', close);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) close();
+    });
+    backdrop.querySelectorAll('[data-prefix]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        inputEl.value = btn.dataset.prefix;
+        inputEl.focus();
+        refresh();
+      });
+    });
+    inputEl.addEventListener('input', () => {
+      selectedIdx = 0;
+      refresh();
+    });
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedIdx = Math.min(Math.max(0, currentItems.length - 1), selectedIdx + 1);
+        renderList();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedIdx = Math.max(0, selectedIdx - 1);
+        renderList();
+      } else if (e.key === 'Enter' && currentItems[selectedIdx]) {
+        e.preventDefault();
+        executeItem(currentItems[selectedIdx]);
+      }
+    });
+    listEl.addEventListener('click', (e) => {
+      const row = e.target.closest?.('[data-cp-index]');
+      if (!row) return;
+      const idx = Number(row.dataset.cpIndex);
+      if (currentItems[idx]) executeItem(currentItems[idx]);
+    });
+  };
+
+  const renderList = () => {
+    if (!listEl) return;
+    if (!currentItems.length) {
+      listEl.innerHTML = `<div class="cmd-palette-empty">No matching holdings, NPCs, Story Cards, or commands.</div>`;
+      return;
+    }
+    listEl.innerHTML = currentItems.map((it, idx) => `
+      <button type="button" class="cmd-palette-item ${idx === selectedIdx ? 'selected' : ''}" data-cp-index="${idx}" role="option" aria-selected="${idx === selectedIdx}">
+        <span class="cmd-palette-kind">${esc(it.kindLabel)}</span>
+        <span class="cmd-palette-text">
+          <strong>${esc(it.label)}</strong>
+          <small>${esc(it.meta || '')}</small>
+        </span>
+      </button>
+    `).join('');
+  };
+
+  const refresh = () => {
+    const app = getApp?.();
+    currentItems = queryCommandPalette(app?.sim, inputEl?.value || '');
+    if (selectedIdx >= currentItems.length) selectedIdx = 0;
+    renderList();
+  };
+
+  const executeItem = (item) => {
+    const app = getApp?.();
+    close();
+    if (!app || !item) return;
+    if (item.action === 'focus-location') {
+      app.focusLocationNode(item.target, { openDossier: true });
+    } else if (item.action === 'open-parley') {
+      app.openDialogueModal(item.target);
+    } else if (item.action === 'open-card') {
+      app.openDockModal('encyclopedia', item.target);
+    } else if (item.action === 'open-drawer') {
+      app.openDrawer(item.target);
+    } else if (item.action === 'open-dock') {
+      app.openDockModal(item.target);
+    } else if (item.action === 'open-settlement') {
+      app.openSettlementModal(app.sim.state.logistics.playerParty.locationId);
+    } else if (item.action === 'center-capital') {
+      const pid = app.sim.state.logistics.playerParty.locationId || 'blackthorne_keep';
+      app.focusLocationNode(pid, { openDossier: true });
+    } else if (item.action === 'open-book') {
+      app.openBookModal();
+    } else if (item.action === 'set-lens') {
+      app.mapRenderer.activeLens = item.target;
+      app.refreshHUD();
+    } else if (item.action === 'toggle-omniscient') {
+      app.sim.state.intelligence.omniscientMapDebug = !app.sim.state.intelligence.omniscientMapDebug;
+      app.showFeedback(
+        app.sim.state.intelligence.omniscientMapDebug
+          ? 'Omniscient Observer ON: all continental party tracks revealed.'
+          : 'Epistemic Fog-of-War active: foreign movements beyond couriers/watchtowers masked.',
+        'gold'
+      );
+      app.refreshHUD();
+    }
+  };
+
+  function open(initialPrefix = '') {
+    ensureDom();
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    inputEl.value = initialPrefix;
+    selectedIdx = 0;
+    refresh();
+    requestAnimationFrame(() => inputEl.focus());
+  }
+
+  function close() {
+    if (!backdrop) return;
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+  }
+
+  function isOpen() {
+    return Boolean(backdrop?.classList.contains('open'));
+  }
+
+  return { open, close, isOpen, refresh };
+}
