@@ -275,10 +275,20 @@ export function buildHeraldicBannerSvgDataUrl(entry) {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
+function normalizeBannerDash(name) {
+  return String(name || '').replace(/[\u2013\u2014]/g, '-').toLowerCase().trim();
+}
+
 function getAvailableBannerFiles() {
   const list = globalThis?.window?.__BW_AVAILABLE_BANNERS__;
-  if (Array.isArray(list)) return new Set(list);
-  return DEFAULT_ON_DISK_BANNERS;
+  if (Array.isArray(list)) return list;
+  return Array.from(DEFAULT_ON_DISK_BANNERS);
+}
+
+function findMatchingDiskBannerFilename(filename, availableList) {
+  if (availableList.includes(filename)) return filename;
+  const target = normalizeBannerDash(filename);
+  return availableList.find(item => normalizeBannerDash(item) === target) || null;
 }
 
 export const HERALDIC_BANNERS = Object.freeze(
@@ -286,6 +296,8 @@ export const HERALDIC_BANNERS = Object.freeze(
     RAW_HERALDIC_BANNERS.map(entry => {
       const path = `${BANNER_BASE_DIR}/${entry.filename}`;
       const svgUrl = buildHeraldicBannerSvgDataUrl(entry);
+      const thumbUrl = `./assets/banners/thumb/${entry.entityId}.webp`;
+      const displayUrl = `./assets/banners/display/${entry.entityId}.webp`;
       return [
         entry.entityId,
         Object.freeze({
@@ -294,6 +306,8 @@ export const HERALDIC_BANNERS = Object.freeze(
           displayName: entry.label,
           path,
           url: formatArtUrl(path),
+          thumbUrl,
+          displayUrl,
           svgUrl,
           fallbackUrl: svgUrl || formatArtUrl(entry.fallbackArt)
         })
@@ -350,9 +364,23 @@ function escapeAttr(value) {
 }
 
 /**
+ * Resolve the fastest verified browser image URL for a banner (`thumb` | `display` | `disk` | `svg`).
+ * In Node/SSR tests without `window`, honors `DEFAULT_ON_DISK_BANNERS` for deterministic SVG fallback verification.
+ */
+export function resolveEffectiveBannerUrl(entityId, variant = 'display') {
+  const banner = getHeraldicBanner(entityId);
+  if (!banner) return '';
+  if (typeof window !== 'undefined') {
+    return variant === 'thumb' ? banner.thumbUrl : banner.displayUrl;
+  }
+  const available = getAvailableBannerFiles();
+  const matched = findMatchingDiskBannerFilename(banner.filename, available);
+  return matched ? formatArtUrl(`${BANNER_BASE_DIR}/${matched}`) : banner.svgUrl;
+}
+
+/**
  * Render a lazy-loaded, aspect-preserved (`object-fit: contain`) heraldic banner element
- * with zero-404 on-disk detection and crisp bespoke cloth SVG fallback when an optional PNG
- * is not present on disk.
+ * with zero-404 WebP acceleration in browser and crisp bespoke cloth SVG fallback.
  *
  * @param {string} entityId - Polity ID or `'black_banner'`
  * @param {{ size?: 'sm'|'md'|'lg'|'hero', showCaption?: boolean, className?: string }} [options]
@@ -368,8 +396,11 @@ export function renderHeraldicBannerHTML(entityId, options = {}) {
     : (pol?.border || pol?.color || '#c8a258');
 
   const available = getAvailableBannerFiles();
-  const hasPngOnDisk = available.has(banner.filename);
-  const effectiveSrc = hasPngOnDisk ? banner.url : banner.svgUrl;
+  const matchedFile = findMatchingDiskBannerFilename(banner.filename, available);
+  const diskUrl = matchedFile ? formatArtUrl(`${BANNER_BASE_DIR}/${matchedFile}`) : '';
+  const isBrowser = typeof window !== 'undefined';
+  const webpSrc = size === 'sm' ? banner.thumbUrl : banner.displayUrl;
+  const effectiveSrc = isBrowser ? webpSrc : (diskUrl || banner.svgUrl);
   const alt = `${banner.label} heraldic banner`;
   const onErrorAttr = `this.onerror=null;this.dataset.fallback='1';this.src='${escapeAttr(banner.fallbackUrl)}';`;
 

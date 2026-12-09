@@ -24,5 +24,6 @@ After every completed and verified change:
 4. Push automatically to `origin main` (`git push origin main`).
 
 ## Skill Routing & Token Discipline
-- Follow `.agents/skills/black-warrant-router/SKILL.md` to load only the 1–3 skills needed for the active task.
-- Keep context lean: locate with search before reading, read targeted line ranges, and prefer `caveman` / `surgical-patch` / `lean-build` discipline to avoid redundant reads and verbose filler.
+- Follow `.agents/skills/black-warrant-router/SKILL.md` to load only the 1–3 skills needed for the active task (`router`, `game-ai`, `save-systems`, `game-ui-ux`, `camera-systems`, `performance-optimization`, `create-game-assets`, `blender-studio`, plus conditional `dialogue-systems`, `rpg`, `ai-behavior-trees-utility-ai`, `game-docs`).
+- **Subordination Rule**: All installed skills are strictly advisory and subordinate to these `AGENTS.md` invariants, canon rules, existing vanilla ES6 Canvas2D/SVG architecture, zero-runtime-dependency policy, and `npm run lint` / `npm test` / `npm run build` verification gates. Extend existing modules; never introduce external engines or frameworks.
+- Keep context lean: locate with search before reading, read targeted line ranges, and minimize verbose filler.

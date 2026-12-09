@@ -307,6 +307,8 @@ for (let py = 1; py < H - 1; py++) {
 }
 demFloat.set(bufB);
 
-fs.writeFileSync(path.join(OUT_DIR, 'world-dem-2048x1024.f32'), Buffer.from(demFloat.buffer));
-fs.writeFileSync(path.join(OUT_DIR, 'world-masks-2048x1024.rgba'), Buffer.from(maskRGBA.buffer));
+const demOutName = `world-dem-${W}x${H}.f32`;
+const maskOutName = `world-masks-${W}x${H}.rgba`;
+fs.writeFileSync(path.join(OUT_DIR, demOutName), Buffer.from(demFloat.buffer));
+fs.writeFileSync(path.join(OUT_DIR, maskOutName), Buffer.from(maskRGBA.buffer));
 console.log(`Exported v4 sculpted alpine ${W}x${H} DEM (${demFloat.byteLength} B) -> ${OUT_DIR}`);

@@ -3,11 +3,10 @@
 Read and obey [AGENTS.md](./AGENTS.md) on every task.
 
 ## Automatic Skill Routing
-Before starting any non-trivial task, consult `.agents/skills/black-warrant-router/SKILL.md` to route to the smallest matching set of installed skills in `.agents/skills/`:
-- **Token-Saver & Scope**: `caveman`, `caveman-explore`, `caveman-commit`, `caveman-review`, `surgical-patch`, `lean-build`, `verify-and-stop`
-- **2D Game Architecture & Systems**: `router`, `game-ui-ux`, `game-feel`, `camera-systems`, `game-ai`, `ai-behavior-trees-utility-ai`, `dialogue-systems`, `rpg`, `save-systems`, `performance-optimization`
-- **Art, Audio & Visual Craft**: `create-game-assets`, `audio-design`, `frontend-design`, `design-taste-frontend`, `asset-audio-pipeline`
-- **Canon, QA & Git**: `canon-guardian`, `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `webapp-testing`, `git-auto-sync`
+Before starting any non-trivial task, consult `.agents/skills/black-warrant-router/SKILL.md` to route to the smallest matching set of installed skills in `.agents/skills/`.
+All skills are **strictly advisory and subordinate** to `AGENTS.md` invariants, canon rules, pure-2D Canvas2D/SVG zero-build architecture, and `npm run lint` / `npm test` / `npm run build` gates:
+- **Core Skills**: `router`, `game-ai`, `save-systems`, `game-ui-ux`, `camera-systems`, `performance-optimization`, `create-game-assets`, `blender-studio`
+- **Conditional Opt-In Skills**: `ai-behavior-trees-utility-ai`, `dialogue-systems`, `rpg`, `game-docs`
 
 ## Commands
 - Dev server: `npm run dev` (`http://localhost:3000`, also provides `POST /api/cognitive-dialogue` failover proxy when `.env` keys are present)
