@@ -322,6 +322,8 @@ export function buildCognitivePromptPacket({
   variationSeed = 0
 }) {
   const resolvedChar = character || npc || {};
+  const resolvedRecord = record || (resolvedChar?.id ? simState?.npcMemories?.[resolvedChar.id] : null) || null;
+  record = resolvedRecord;
   const resolvedPrompt = playerPrompt || playerInput || '';
   const resolvedMode = rpMode || mode || 'say';
   const resolvedStanceId = stanceId || stance?.id || 'sovereign_law';
@@ -475,10 +477,56 @@ export function buildCognitivePromptPacket({
     underSiege: Boolean(speakerSettlement.underSiege),
     garrisonReadiness: Math.round(speakerSettlement.garrisonReadiness || 0)
   } : null;
+
+  // Epistemic filter for disrupted trade corridors: an NPC only knows about a disrupted corridor if
+  // they are stationed at one of its nodes, they belong to Garamov Domain monitoring a critical Domain corridor,
+  // or they have received an epistemic fact/rumor/causal event specifically referencing the route or its nodes.
+  const knownEpistemicCorpus = [
+    ...(epistemicView.knownFacts || []).map(f => `${f.eventId || ''} ${f.summary || ''}`),
+    ...(epistemicView.knownRumors || []).map(r => `${r.eventId || ''} ${r.summary || ''}`),
+    ...relevantCausalEvents.map(ev => `${ev.id || ''} ${ev.type || ''} ${ev.locationId || ''} ${ev.summary || ''}`)
+  ].join(' ').toLowerCase();
+
+  const doesSpeakerKnowRouteDisruption = (r) => {
+    if (!r) return false;
+    if (resolvedChar?.locationId && Array.isArray(r.nodes) && r.nodes.includes(resolvedChar.locationId)) {
+      return true;
+    }
+    if (resolvedChar?.polityId === 'garamov_domain' && (r.criticalForDomain || (Array.isArray(r.nodes) && r.nodes.includes('blackthorne_keep')))) {
+      return true;
+    }
+    const routeNameLow = String(r.name || '').toLowerCase();
+    const routeIdLow = String(r.id || '').toLowerCase();
+    if ((routeNameLow && knownEpistemicCorpus.includes(routeNameLow)) || (routeIdLow && knownEpistemicCorpus.includes(routeIdLow))) {
+      return true;
+    }
+    if (Array.isArray(r.nodes)) {
+      for (const nodeId of r.nodes) {
+        const nodeToken = String(nodeId || '').toLowerCase();
+        const nodeLabel = nodeToken.replace(/_/g, ' ');
+        if ((knownEpistemicCorpus.includes(nodeToken) || knownEpistemicCorpus.includes(nodeLabel))
+          && /\b(disrupt|blockad|siege|embargo|cut|raid|interdict|sever)\b/.test(knownEpistemicCorpus)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  };
+
   const disruptedCorridors = (lr?.tradeRoutes || [])
     .filter(r => r.status === 'disrupted' || r.status === 'blockaded')
-    .filter(r => resolvedChar?.polityId === 'garamov_domain' || r.nodes.includes(resolvedChar?.locationId) || knownEventIds.size > 0)
+    .filter(doesSpeakerKnowRouteDisruption)
     .map(r => `${r.name} (${r.status}, ${Math.round(r.currentFlowRatio * 100)}% flow)`);
+
+  const verifiedFacts = (epistemicView.knownFacts || [])
+    .filter(f => Number(f.confidence ?? 0.9) >= 0.75)
+    .slice(0, 6);
+  const unverifiedRumors = [
+    ...(epistemicView.knownRumors || []),
+    ...(epistemicView.knownFacts || []).filter(f => Number(f.confidence ?? 0.9) < 0.75)
+  ].slice(0, 4);
+  const personalSecrets = (epistemicView.knownSecrets || []).slice(0, 3);
+
   const mergedRecentMemories = Array.isArray(rankedMemories) && rankedMemories.length
     ? [...rankedMemories, ...recalledLines].slice(0, 8)
     : [...recalledLines, ...topSemantic.map(s => `[Belief] ${s.summary}`), ...(record?.memories || []).slice(0, 4)].slice(0, 8);
@@ -527,9 +575,12 @@ export function buildCognitivePromptPacket({
       longTermSummary: record?.longTermSummary || ''
     },
     epistemicContext: {
-      knownFacts: (epistemicView.knownFacts || []).slice(0, 6),
-      knownRumors: (epistemicView.knownRumors || []).slice(0, 4),
-      knownSecrets: (epistemicView.knownSecrets || []).slice(0, 3),
+      knownFacts: verifiedFacts,
+      knownRumors: unverifiedRumors,
+      knownSecrets: personalSecrets,
+      verifiedFacts,
+      unverifiedRumors,
+      personalSecrets,
       localSeatCondition,
       relevantCausalEvents
     },
@@ -637,15 +688,37 @@ function hashSpeakerSeed(str = '', salt = 0) {
   return h >>> 0;
 }
 
+function resolveSpeakerArchetype(speaker = {}) {
+  const roleHay = `${speaker.title || ''} ${speaker.role || ''} ${speaker.toneTag || ''} ${speaker.voiceProfile?.archetype || ''}`.toLowerCase();
+  if (/\b(bank|syndic|merchant|treasur|guild|tariff|coin|bursar|ledger|factor)\b/.test(roleHay)) {
+    return 'mercantile';
+  }
+  if (/\b(pontiff|archimandrite|prelate|canon|synod|shrine|cleric|ecclesia|abbot|confessor)\b/.test(roleHay)) {
+    return 'ecclesiastical';
+  }
+  if (/\b(spy|cipher|whisper|informant|intelligenc|shadow|agent|veiled|chamberlain)\b/.test(roleHay)) {
+    return 'spymaster';
+  }
+  if (/\b(marshal|captain|commander|warden|general|vanguard|hetman|banner|kagan|khan)\b/.test(roleHay)) {
+    return 'martial';
+  }
+  if (/\b(queen|king|regent|emperor|elector|claimant|duke|duchess|archduke|prince|sovereign)\b/.test(roleHay)) {
+    return 'sovereign';
+  }
+  return 'diplomat';
+}
+
 /**
  * Deterministic 100% Offline Character.AI-style Reactive Roleplay Synthesis Engine.
- * Produces character-specific *action beats*, lexicon-colored voice cadence, and intent reactivity.
+ * Produces character-specific *action beats*, archetype-shaped reasoning, lexicon-colored voice cadence,
+ * and awareness of unresolved promises or contradicted oaths.
  */
 export function synthesizeOfflineDialogue(packet) {
   const { speaker, relation, worldContext, stanceId, topicLabel, playerPrompt, baselineReply, canonSnippets, rpMode = 'say', variationSeed = 0 } = packet;
   const name = speaker.name || 'The Envoy';
   const firstName = name.split(' ')[0];
   const p = speaker.personality || {};
+  const archetype = resolveSpeakerArchetype(speaker);
   const grain = worldContext.grainStoresT;
   const banner = worldContext.blackBannerReady;
   const season = worldContext.season;
@@ -673,6 +746,18 @@ export function synthesizeOfflineDialogue(packet) {
   const hasHistoryOrChronicle = /\b(elyrath|seven seals|three lanterns|frostgate relief|greybridge|widow'?s notch|corvin hale|maeron dusk|othric pell|roderan|elira|garrick vane|unbent lion|empty hearths|grey pass|river marches|broken granaries|first incursion|pale marshal|crimson seal|regency writ|continuity charter|rose garden|hadrik|orren of the low fords|sledge-ramp|sun-dial|scaffold|sluice-gates|iron boom|charcoal trenches|storehouse oath|chronicle of fallen|ashkar|vhalzareth)\b/.test(low);
   const hasPersonal = /\b(aliya|wife|family|love|trust|friend|past|afraid|fear|dream|sorry|thank|respect)\b/.test(low) || stanceId === 'private_candor';
 
+  const archetypeFrame = archetype === 'mercantile'
+    ? `Every clause on ${v0} clears through silver marks, bond collateral, and wagon-weight before sentiment.`
+    : archetype === 'ecclesiastical'
+      ? `Canonical rite and sacred precedent bind ${v0} tighter than any seasonal emergency.`
+      : archetype === 'spymaster'
+        ? `Ink dries differently depending on who intercepted the courier before it reached ${v0}.`
+        : archetype === 'martial'
+          ? `Steel on the road, dry powder, and forage lines decide whether ${v0} holds past ${season}.`
+          : archetype === 'sovereign'
+            ? `Sovereign precedent and dynastic right determine who commands ${v0} when the snows close.`
+            : `Diplomatic balance across ${v0} requires verifiable commitments on both sides.`;
+
   const openerBeat = speaker.openerAction || `*studies Eldar with sharp attention beneath ${season} lamplight*`;
   const altBeats = [
     openerBeat,
@@ -691,11 +776,15 @@ export function synthesizeOfflineDialogue(packet) {
   let dStanding = 1;
   let dDeterrence = 0;
 
+  // Check if speaker holds a contradicted/broken oath or unresolved promise in memory
+  const brokenOathBelief = (relation?.semanticMemories || []).find(sm => sm.contradicted || sm.beliefType === 'broken_oath');
+  const unresolvedPromise = (relation?.episodicPromises || []).find(ep => String(ep.kind || '').toUpperCase() === 'PROMISE' && !ep.resolved);
+
   let line = '';
   if (isNarrate && rawPrompt) {
     emotionPrimary = 'startled_alert';
     intensity = 0.72;
-    line = `${beat} "${firstName} reacts at once as the shift in the room registers. Every factor watching ${v0} and ${v1} just changed weight—speak quickly, Eldar: how does Blackthorne turn this turn of events to your Compact's favour?"`;
+    line = `${beat} "${firstName} reacts at once as the shift in the room registers. ${archetypeFrame} Speak quickly, Eldar: how does Blackthorne turn this turn of events to your Compact's favour?"`;
   } else if (isContinue) {
     emotionPrimary = p.paranoia > 65 ? 'suspicious' : 'expectant';
     intensity = 0.52;
@@ -718,7 +807,7 @@ export function synthesizeOfflineDialogue(packet) {
     intensity = 0.64;
     dStanding += 4;
     dTrust += 3;
-    line = `${beat} "${grain.toLocaleString()} tonnes in Blackthorne's stone vaults buys breathing room through ${season}, not endless indulgence. Keep every wagon tariff clean on ${v0} and protect ${v1}, and you will see numbers move faster than any Lion Square promise."`;
+    line = `${beat} "${grain.toLocaleString()} tonnes in Blackthorne's stone vaults buys breathing room through ${season}, not endless indulgence. ${archetypeFrame} Keep every wagon tariff clean on ${v0} and protect ${v1}, and you will see numbers move faster than any Lion Square promise."`;
   } else if (hasHistoryOrChronicle) {
     const bookHits = getChronicleContextForEntity(name, rawPrompt, 1);
     const refSnippet = (bookHits[0] || canonSnippets.find(s => s.includes('Book I')) || canonSnippets[0] || '').replace(/^\[[^\]]+\]\s*/, '');
@@ -742,24 +831,32 @@ export function synthesizeOfflineDialogue(packet) {
     intensity = 0.60;
     dStanding += 3;
     dTrust += 2;
-    line = `${beat} "${speaker.publicStance} Weigh every promise I make by ${v0} and ${v1}—and by my open stake: ${speaker.politicalGoal || 'maintaining real order before deep snow hits'}."`;
+    line = `${beat} "${speaker.publicStance} ${archetypeFrame} Weigh every promise I make by ${v0} and ${v1}—and by my open stake: ${speaker.politicalGoal || 'maintaining real order before deep snow hits'}."`;
   } else {
     emotionPrimary = 'measured';
     intensity = 0.56;
     dTrust += stanceId === 'honour_without_vanity' ? 5 : 2;
     dStanding += stanceId === 'sovereign_law' ? 5 : 2;
     line = `${beat} "${pick([
-      `Words carry weight here only where ${v0} and ${v1} match reality. ${speaker.publicStance}`,
+      `Words carry weight here only where ${v0} and ${v1} match reality. ${archetypeFrame} ${speaker.publicStance}`,
       `${speaker.politicalGoal || speaker.publicStance} Guard ${v0} closely across ${season}—${speaker.fears || 'every frontier cracks fastest from neglect'}.`
     ])}"`;
   }
 
-  // Weave top active goal or salient semantic memory naturally into offline dialogue when relevant
+  // Weave broken oath / unresolved promise / top semantic memory or active goal naturally into offline dialogue
   const topGoal = speaker.activeGoals?.[0]?.label || '';
   const topSemanticMem = relation?.semanticMemories?.[0]?.summary || '';
-  const memoryClause = topSemanticMem && !line.includes(topSemanticMem.slice(0, 24))
-    ? ` (${topSemanticMem.replace(/^\[[^\]]+\]\s*/, '').slice(0, 110)}.)`
-    : (topGoal && isContinue ? ` My foremost duty remains plain: ${topGoal}.` : '');
+  let memoryClause = '';
+  if (brokenOathBelief?.summary) {
+    dTrust = Math.min(dTrust, 0);
+    memoryClause = ` (I have not forgotten the broken pledge: ${brokenOathBelief.summary.replace(/^\[[^\]]+\]\s*/, '').slice(0, 110)}.)`;
+  } else if (unresolvedPromise?.summary && !line.includes(unresolvedPromise.summary.slice(0, 24))) {
+    memoryClause = ` (Your open pledge from Day ${unresolvedPromise.day ?? 1} still awaits proof: ${unresolvedPromise.summary.slice(0, 100)}.)`;
+  } else if (topSemanticMem && !line.includes(topSemanticMem.slice(0, 24))) {
+    memoryClause = ` (${topSemanticMem.replace(/^\[[^\]]+\]\s*/, '').slice(0, 110)}.)`;
+  } else if (topGoal && isContinue) {
+    memoryClause = ` My foremost duty remains plain: ${topGoal}.`;
+  }
 
   const fullText = baselineReply
     ? `${baselineReply} ${line}${memoryClause}`
@@ -769,6 +866,7 @@ export function synthesizeOfflineDialogue(packet) {
     source: 'offline_cognitive_engine',
     mode: 'OFFLINE_FALLBACK',
     provider: 'offline',
+    archetype,
     text: fullText,
     reply: fullText,
     reply_text: fullText,

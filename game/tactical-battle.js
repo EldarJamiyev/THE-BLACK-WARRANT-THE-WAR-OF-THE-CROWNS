@@ -163,8 +163,19 @@ export function mapLocationToTacticalSpec(locationId, fallbackScenarioId = 'blac
   };
 }
 
+export const FIXED_STEP_DT = 0.01;
+const FIXED_STEP_MICROS = 10000; // 10ms = 0.01s exact integer microseconds
+let nextTacticalBattleSequence = 1;
+
 export class TacticalBattleEngine {
   constructor(options = {}) {
+    this.battleSequence = Number.isFinite(options.battleSequence)
+      ? Number(options.battleSequence)
+      : nextTacticalBattleSequence++;
+    this.customBattleId = options.battleId || null;
+    this._accumulatedMicros = 0;
+    this.fixedStepsExecuted = 0;
+
     this.scenario = options.locationId
       ? mapLocationToTacticalSpec(options.locationId, options.scenarioId || 'blackfen_bridge')
       : (SCENARIOS[options.scenarioId] || SCENARIOS.blackfen_bridge);
@@ -677,7 +688,20 @@ export class TacticalBattleEngine {
   }
 
   step(rawDt) {
-    const dt = Math.min(0.05, Math.max(0, rawDt));
+    const clampedDt = Math.min(0.25, Math.max(0, Number(rawDt) || 0));
+    if (clampedDt <= 0) return;
+    this._accumulatedMicros = (this._accumulatedMicros || 0) + Math.round(clampedDt * 1000000);
+    while (this._accumulatedMicros >= FIXED_STEP_MICROS) {
+      this._accumulatedMicros -= FIXED_STEP_MICROS;
+      this._stepFixed(FIXED_STEP_DT);
+      if (this.phase === 'victory' || this.phase === 'defeat') {
+        break;
+      }
+    }
+  }
+
+  _stepFixed(dt) {
+    this.fixedStepsExecuted = (this.fixedStepsExecuted || 0) + 1;
 
     this.shakeTrauma = Math.max(0, this.shakeTrauma - dt * 2.2);
     for (const p of this.particlePool) {
@@ -702,7 +726,7 @@ export class TacticalBattleEngine {
       return;
     }
 
-    this.elapsedSec += dt;
+    this.elapsedSec = Math.round((this.elapsedSec + dt) * 10000) / 10000;
 
     for (const u of this.units) {
       if (u.men <= 0) continue;
@@ -901,7 +925,8 @@ export class TacticalBattleEngine {
     const scenarioId = this.scenario.baseScenarioId || this.scenario.id;
 
     this.aftermath = {
-      battleId: `battle_${scenarioId}_${this.locationId || 'field'}_${Math.round(this.elapsedSec * 10)}_${pRemaining}_${eRemaining}`,
+      battleId: this.customBattleId || `battle_seq${this.battleSequence}_${scenarioId}_${this.locationId || 'field'}_${Math.round(this.elapsedSec * 10)}_${pRemaining}_${eRemaining}`,
+      battleSequence: this.battleSequence,
       outcome,
       scenarioId,
       locationId: this.locationId || null,

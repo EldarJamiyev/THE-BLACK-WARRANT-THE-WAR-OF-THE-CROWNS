@@ -61,18 +61,116 @@ export const FRIENDLY_DEPOTS = Object.freeze(new Set([
   'deepvein_camp'
 ]));
 
+/**
+ * Reconcile the 5 Black Banner field companies (c1..c5, 160 max each = 800 field billets)
+ * and the 200-strong central cadre with aggregate totalSworn, permanentDeaths, wounded, and mobilizedStrength.
+ */
+export function reconcileBlackBannerCompanies(bb) {
+  if (!bb || !Array.isArray(bb.companies) || bb.companies.length === 0) return bb;
+  const cadreMax = CANON_ANCHORS.blackBannerCentralCadre; // 200
+  const maxSworn = CANON_ANCHORS.blackBannerSworn; // 1000
+  bb.permanentDeaths = Math.max(0, Math.min(800, Math.round(bb.permanentDeaths || 0)));
+  bb.totalSworn = Math.max(cadreMax, maxSworn - bb.permanentDeaths);
+  bb.centralCadre = cadreMax;
+  bb.fieldBillets = Math.max(0, bb.totalSworn - cadreMax);
+  bb.wounded = Math.max(0, Math.min(bb.totalSworn - 40, Math.round(bb.wounded || 0)));
+
+  // 1. Reconcile company sworn billets so sum(co.sworn) === bb.fieldBillets
+  const companies = bb.companies;
+  for (const co of companies) {
+    co.max = co.max || 160;
+    if (typeof co.sworn !== 'number' || !Number.isFinite(co.sworn)) {
+      co.sworn = Math.max(10, Math.min(co.max, Number(co.strength ?? co.max)));
+    } else {
+      co.sworn = Math.max(10, Math.min(co.max, Math.round(co.sworn)));
+    }
+  }
+  let swornSum = companies.reduce((s, c) => s + c.sworn, 0);
+  let guard = 0;
+  while (swornSum > bb.fieldBillets && guard++ < 1000) {
+    // Deduct from the company with highest sworn count first
+    let best = null;
+    for (const co of companies) {
+      if (co.sworn > 10 && (!best || co.sworn > best.sworn)) best = co;
+    }
+    if (!best) break;
+    best.sworn--;
+    swornSum--;
+  }
+  while (swornSum < bb.fieldBillets && guard++ < 2000) {
+    // Add to the company with lowest sworn count below max
+    let best = null;
+    for (const co of companies) {
+      if (co.sworn < co.max && (!best || co.sworn < best.sworn)) best = co;
+    }
+    if (!best) break;
+    best.sworn++;
+    swornSum++;
+  }
+
+  // 2. Reconcile company wounded so sum(co.wounded) === min(bb.wounded, maxFieldWounded)
+  const maxFieldWounded = companies.reduce((s, c) => s + Math.max(0, c.sworn - 10), 0);
+  const targetFieldWounded = Math.min(bb.wounded, maxFieldWounded);
+  for (const co of companies) {
+    co.wounded = Math.max(0, Math.min(Math.max(0, co.sworn - 10), Math.round(co.wounded || 0)));
+  }
+  let woundedSum = companies.reduce((s, c) => s + c.wounded, 0);
+  guard = 0;
+  while (woundedSum < targetFieldWounded && guard++ < 1000) {
+    let best = null;
+    for (const co of companies) {
+      const cap = Math.max(0, co.sworn - 10);
+      if (co.wounded < cap && (!best || (co.sworn - co.wounded) > (best.sworn - best.wounded))) {
+        best = co;
+      }
+    }
+    if (!best) break;
+    best.wounded++;
+    woundedSum++;
+  }
+  while (woundedSum > targetFieldWounded && guard++ < 1000) {
+    let best = null;
+    for (const co of companies) {
+      if (co.wounded > 0 && (!best || co.wounded > best.wounded)) best = co;
+    }
+    if (!best) break;
+    best.wounded--;
+    woundedSum--;
+  }
+  bb.centralCadreWounded = Math.max(0, bb.wounded - woundedSum);
+
+  // 3. Recompute each company's fit strength (co.strength = co.sworn - co.wounded) and active mobilized share
+  for (const co of companies) {
+    co.strength = Math.max(10, co.sworn - co.wounded);
+  }
+  const fitFieldTotal = companies.reduce((s, c) => s + c.strength, 0);
+  const fitCadre = Math.max(40, cadreMax - bb.centralCadreWounded);
+  const rawMobilized = Math.max(40, Math.min(bb.totalSworn, Math.round(bb.mobilizedStrength || cadreMax)));
+  bb.mobilizedStrength = rawMobilized;
+
+  let fieldMobilizedRemaining = Math.max(0, Math.min(fitFieldTotal, rawMobilized - fitCadre));
+  for (const co of companies) {
+    const alloc = Math.min(co.strength, fieldMobilizedRemaining);
+    co.mobilized = alloc;
+    fieldMobilizedRemaining -= alloc;
+    co.readiness = alloc > 0 ? 'ready' : (bb.musterHoursRemaining > 0 ? 'mustering' : 'standby');
+  }
+  bb.centralCadreMobilized = Math.max(0, rawMobilized - companies.reduce((s, c) => s + (c.mobilized || 0), 0));
+  return bb;
+}
+
 export function createInitialLogisticsState() {
-  return {
+  const state = {
     blackBanner: {
       totalSworn: CANON_ANCHORS.blackBannerSworn, // 1000
       fieldBillets: CANON_ANCHORS.blackBannerFieldBillets, // 800
       centralCadre: CANON_ANCHORS.blackBannerCentralCadre, // 200
       companies: [
-        { id: 'c1', name: '1st Ironwatch Company', strength: 160, max: 160, role: 'Close Infantry & Vanguard', readiness: 'ready' },
-        { id: 'c2', name: '2nd Nightfall Company', strength: 160, max: 160, role: 'Heavy Infantry & Breach', readiness: 'ready' },
-        { id: 'c3', name: '3rd Ravenshield Company', strength: 160, max: 160, role: 'Cavalry & Outriders', readiness: 'standby' },
-        { id: 'c4', name: '4th Frostbow Company', strength: 160, max: 160, role: 'Archers & Scouts', readiness: 'standby' },
-        { id: 'c5', name: '5th Sappers & Banner Guard', strength: 160, max: 160, role: 'Engineers & Signals', readiness: 'standby' }
+        { id: 'c1', name: '1st Ironwatch Company', strength: 160, sworn: 160, wounded: 0, mobilized: 0, max: 160, role: 'Close Infantry & Vanguard', readiness: 'ready' },
+        { id: 'c2', name: '2nd Nightfall Company', strength: 160, sworn: 160, wounded: 0, mobilized: 0, max: 160, role: 'Heavy Infantry & Breach', readiness: 'ready' },
+        { id: 'c3', name: '3rd Ravenshield Company', strength: 160, sworn: 160, wounded: 0, mobilized: 0, max: 160, role: 'Cavalry & Outriders', readiness: 'standby' },
+        { id: 'c4', name: '4th Frostbow Company', strength: 160, sworn: 160, wounded: 0, mobilized: 0, max: 160, role: 'Archers & Scouts', readiness: 'standby' },
+        { id: 'c5', name: '5th Sappers & Banner Guard', strength: 160, sworn: 160, wounded: 0, mobilized: 0, max: 160, role: 'Engineers & Signals', readiness: 'standby' }
       ],
       mobilizedStrength: CANON_ANCHORS.blackBannerCentralCadre, // 200 standing central cadre ready at Blackthorne Keep on Day 1
       targetMuster: CANON_ANCHORS.blackBannerCentralCadre,
@@ -113,6 +211,7 @@ export function createInitialLogisticsState() {
     },
     playerParty: {
       locationId: CANON_ANCHORS.openingLocationId, // Hard-locked Day 1 at Blackthorne Keep!
+      currentNodeId: CANON_ANCHORS.openingLocationId,
       targetNodeId: null,
       route: [],
       routeIndex: 0,
@@ -129,6 +228,8 @@ export function createInitialLogisticsState() {
     activeSieges: {},
     activeSiege: null
   };
+  reconcileBlackBannerCompanies(state.blackBanner);
+  return state;
 }
 
 /**
@@ -141,6 +242,7 @@ export function orderBlackBannerMuster(logistics, tier) {
     bb.targetMuster = CANON_ANCHORS.blackBannerCentralCadre;
     bb.mobilizedStrength = bb.targetMuster;
     bb.musterHoursRemaining = 0;
+    reconcileBlackBannerCompanies(bb);
     return { ok: true, message: 'Black Banner stood down to 200 central cadre at Blackthorne Bastion.' };
   }
   const presets = {
@@ -150,9 +252,15 @@ export function orderBlackBannerMuster(logistics, tier) {
   };
   const cfg = presets[tier];
   if (!cfg) return { ok: false, message: 'Unknown muster tier.' };
+  const speedBonusPct = Math.max(0, Math.min(40, Number(bb.musterSpeedBonusPct || 0)));
+  const effectiveHours = speedBonusPct > 0
+    ? Math.max(4, Math.round(cfg.hours * (1 - speedBonusPct / 100)))
+    : cfg.hours;
   bb.musterStage = tier;
   bb.targetMuster = Math.min(cfg.target, bb.fieldBillets);
-  bb.musterHoursRemaining = cfg.hours;
+  bb.musterHoursRemaining = effectiveHours;
+  bb.musterTotalHours = effectiveHours;
+  reconcileBlackBannerCompanies(bb);
   return { ok: true, message: `War-horn sounded: Black Banner mustering to ${cfg.label}.` };
 }
 
@@ -187,7 +295,8 @@ export function tickLogisticsHourly(logistics) {
 
   if (bb.musterHoursRemaining > 0) {
     bb.musterHoursRemaining = Math.max(0, bb.musterHoursRemaining - 1);
-    const totalHours = bb.musterStage === '24h' ? 24 : bb.musterStage === '72h' ? 72 : 168;
+    const defaultHours = bb.musterStage === '24h' ? 24 : bb.musterStage === '72h' ? 72 : 168;
+    const totalHours = Math.max(1, Number(bb.musterTotalHours || defaultHours));
     const progress = 1 - bb.musterHoursRemaining / totalHours;
     const baseline = CANON_ANCHORS.blackBannerCentralCadre;
     bb.mobilizedStrength = Math.min(
@@ -198,6 +307,7 @@ export function tickLogisticsHourly(logistics) {
       bb.mobilizedStrength = bb.targetMuster;
       events.push(`Black Banner muster complete: ${bb.mobilizedStrength} sworn fighters ready under Cedric Ravenshield.`);
     }
+    reconcileBlackBannerCompanies(bb);
   }
 
   if (logistics.playerParty.isEncamped || logistics.playerParty.route.length === 0) {
@@ -213,6 +323,7 @@ export function tickLogisticsHourly(logistics) {
  * Daily midnight logistics pulse (00:00):
  * - Grain consumption: 1.0 kg/man/day
  * - Fodder consumption: 4.5 kg/animal/day
+ * - Depot resupply & full recovery even after crossing the >30d (>18d winter) field attrition threshold
  * - Winter cold attrition (mitigated -50% by Frontier Winter Cloak)
  * - Reservist economic-strain tracker (>30 days disrupts farms/mines)
  */
@@ -227,16 +338,24 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
   const dailyGrainNeedT = (activeMen * 1.0) / 1000;
   const dailyFodderNeedT = (activeAnimals * 4.5) / 1000;
 
+  const partyNodeId = pp.locationId || pp.currentNodeId;
+  const depotUnderSiege = Boolean(
+    partyNodeId
+    && logistics.activeSieges?.[partyNodeId]
+    && logistics.activeSieges[partyNodeId].active !== false
+  );
   const atFriendlyDepot = Boolean(
-    pp.locationId
-    && FRIENDLY_DEPOTS.has(pp.locationId)
+    partyNodeId
+    && FRIENDLY_DEPOTS.has(partyNodeId)
     && (!pp.route || pp.route.length === 0)
+    && !depotUnderSiege
+    && pp.supplyLineIntact !== false
   );
   const maxSafeFieldDays = isWinter ? 18 : 30;
-  const preseededUnsuppliedMarch = (pp.continuousFieldDays || 0) >= maxSafeFieldDays || (pp.daysWithoutSupply || 0) >= maxSafeFieldDays;
 
-  // Resupply from Domain stores if inside Blackthorne Keep / Domain interior depot
-  if (atFriendlyDepot && !preseededUnsuppliedMarch) {
+  // Resupply from Domain stores whenever stationed at an unbesieged friendly depot with intact supply
+  // (including when returning after >30 continuous field days!)
+  if (atFriendlyDepot && (economy?.grainStoresT ?? 0) > 20) {
     const grainTopUp = Math.min(24 - bb.carriedGrainT, Math.max(0, economy.grainStoresT - 200));
     if (grainTopUp > 0.1) {
       bb.carriedGrainT += grainTopUp;
@@ -295,10 +414,12 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
     }
   }
 
-  // Infirmary wounded recovery under Mistress Elowen & Field Medicine Mastery (only heals wounded when not under extended march attrition, never permanent deaths)
+  // Infirmary wounded recovery under Mistress Elowen, Field Medicine Mastery & Blackthorn Infirmary Expansion
   if (bb.wounded > 0 && pp.continuousFieldDays <= maxSafeFieldDays) {
-    const inKeep = pp.locationId === 'blackthorne_keep';
-    const triageBonus = Math.floor((skillMods?.woundedRecoveryPct || 0) / 10);
+    const inKeep = partyNodeId === 'blackthorne_keep';
+    const infirmaryBonusPct = Number(economy?.infirmaryBonusPct || bb.infirmaryRecoveryBonusPct || 0);
+    const totalRecoveryPct = (skillMods?.woundedRecoveryPct || 0) + infirmaryBonusPct;
+    const triageBonus = Math.floor(totalRecoveryPct / 10);
     const dailyHeal = Math.min(bb.wounded, 2 + (inKeep ? 2 : 0) + triageBonus);
     if (dailyHeal > 0) {
       bb.wounded = Math.max(0, bb.wounded - dailyHeal);
@@ -311,8 +432,9 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
 
   // Black Banner Replacement Pipeline: permanent veteran deaths enter a slow canon pipeline (20–35 sworn/year, ~1 recruit every 13 days)
   if ((bb.permanentDeaths || 0) > 0 && bb.totalSworn < CANON_ANCHORS.blackBannerSworn) {
-    const ratePerYear = Math.max(20, Math.min(35, bb.replacementPoolYear || 28));
-    const daysPerRecruit = Math.max(10, Math.round(365 / ratePerYear)); // 13 days at 28/yr
+    const trainingBonus = economy?.bannerTrainingBonus ? 4 : 0;
+    const ratePerYear = Math.max(20, Math.min(35, (bb.replacementPoolYear || 28) + trainingBonus));
+    const daysPerRecruit = Math.max(10, Math.round(365 / ratePerYear)); // 13 days at 28/yr (11 days with Training Yard)
     bb.replacementProgressDays = (bb.replacementProgressDays || 0) + 1;
     if (bb.replacementProgressDays >= daysPerRecruit) {
       bb.replacementProgressDays -= daysPerRecruit;
@@ -323,15 +445,17 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
         Math.max(0, bb.totalSworn - CANON_ANCHORS.blackBannerCentralCadre)
       );
       bb.replacementsInductedTotal = (bb.replacementsInductedTotal || 0) + 1;
-      const depletedCo = (bb.companies || []).find(c => (c.strength || 0) < (c.max || 160));
+      const depletedCo = (bb.companies || []).find(c => (c.sworn ?? c.strength ?? 0) < (c.max || 160));
       if (depletedCo) {
-        depletedCo.strength = Math.min(depletedCo.max || 160, (depletedCo.strength || 0) + 1);
+        depletedCo.sworn = Math.min(depletedCo.max || 160, (depletedCo.sworn ?? depletedCo.strength ?? 0) + 1);
       }
       if (bb.replacementsInductedTotal % 5 === 0 || bb.permanentDeaths === 0) {
         events.push(`Black Banner Replacement Pipeline: Probationary sworn recruit inducted (${ratePerYear}/yr cadence · ${bb.permanentDeaths} fallen veteran billets remaining).`);
       }
     }
   }
+
+  reconcileBlackBannerCompanies(bb);
 
   // Track reservist disruption beyond 30 days (per World Atlas canon)
   if (df.reservistsCalled > 0) {
@@ -394,12 +518,15 @@ export function applyTacticalAftermath(logistics, aftermath) {
   let remainingToDeduct = actualDeduct;
   for (const co of (bb.companies || [])) {
     if (remainingToDeduct <= 0) break;
-    const take = Math.min(Math.max(0, (co.strength || 0) - 10), Math.ceil(remainingToDeduct / 2));
-    co.strength = Math.max(10, (co.strength || 0) - take);
+    const currentSworn = co.sworn ?? co.strength ?? 160;
+    const take = Math.min(Math.max(0, currentSworn - 10), Math.ceil(remainingToDeduct / 2));
+    co.sworn = Math.max(10, currentSworn - take);
     remainingToDeduct -= take;
   }
 
   bb.wounded = (bb.wounded || 0) + recoverable;
+  reconcileBlackBannerCompanies(bb);
+
   bb.morale = aftermath?.outcome === 'victory'
     ? Math.min(100, bb.morale + 7)
     : Math.max(15, bb.morale - 10);

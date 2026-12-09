@@ -54,6 +54,7 @@ export class CognitiveNPCBrain {
           episodic: [],
           semanticMemories: [],
           archiveLog: [],
+          archiveIndex: {},
           longTermSummary: '',
           turnCount: 0,
           innerThoughtRevealed: false,
@@ -65,6 +66,9 @@ export class CognitiveNPCBrain {
         if (!Array.isArray(rec.episodic)) rec.episodic = [];
         if (!Array.isArray(rec.semanticMemories)) rec.semanticMemories = [];
         if (!Array.isArray(rec.archiveLog)) rec.archiveLog = [];
+        if (!rec.archiveIndex || typeof rec.archiveIndex !== 'object' || Array.isArray(rec.archiveIndex)) {
+          rec.archiveIndex = {};
+        }
         if (typeof rec.longTermSummary !== 'string') rec.longTermSummary = '';
         if (typeof rec.turnCount !== 'number') rec.turnCount = 0;
         if (rec.respect == null) rec.respect = rec.standing ?? 50;
@@ -77,6 +81,42 @@ export class CognitiveNPCBrain {
         this.state.resolvedTopics[c.id] = [];
       }
     }
+  }
+
+  _indexArchiveTurn(rec, idx, entry) {
+    if (!rec.archiveIndex || typeof rec.archiveIndex !== 'object' || Array.isArray(rec.archiveIndex)) {
+      rec.archiveIndex = {};
+    }
+    const tokens = new Set(
+      `${entry.player || ''} ${entry.npc || ''}`
+        .toLowerCase()
+        .split(/\W+/)
+        .filter(w => w.length >= 3)
+    );
+    for (const tok of tokens) {
+      if (!Array.isArray(rec.archiveIndex[tok])) {
+        rec.archiveIndex[tok] = [];
+      }
+      const list = rec.archiveIndex[tok];
+      if (list[list.length - 1] !== idx) {
+        list.push(idx);
+      }
+    }
+  }
+
+  _ensureArchiveIndex(rec) {
+    if (!rec.archiveIndex || typeof rec.archiveIndex !== 'object' || Array.isArray(rec.archiveIndex)) {
+      rec.archiveIndex = {};
+    }
+    const logLen = Array.isArray(rec.archiveLog) ? rec.archiveLog.length : 0;
+    if (logLen > 0 && rec._archiveIndexedCount !== logLen) {
+      rec.archiveIndex = {};
+      for (let i = 0; i < logLen; i++) {
+        this._indexArchiveTurn(rec, i, rec.archiveLog[i]);
+      }
+      rec._archiveIndexedCount = logLen;
+    }
+    return rec.archiveIndex;
   }
 
   getCharacter(charId) {
@@ -113,12 +153,14 @@ export class CognitiveNPCBrain {
 
   /**
    * Append an exchange into per-NPC 3-tier persistent memory.
-   * Compresses short-term history into longTermSummary automatically every 12 turns.
+   * Compresses short-term history into longTermSummary automatically every 12 turns
+   * and indexes the new archiveLog entry into rec.archiveIndex for O(1) keyword recall.
    */
   recordExchange(charId, { playerText = '', npcReply = '', day = 1, episodicWrites = [] } = {}) {
     const rec = this.getRecord(charId);
     rec.turnCount = (rec.turnCount || 0) + 1;
     if (!Array.isArray(rec.archiveLog)) rec.archiveLog = [];
+    this._ensureArchiveIndex(rec);
 
     if (playerText) {
       rec.shortTerm.push({ day, speaker: 'Eldar', text: String(playerText).slice(0, 260) });
@@ -127,12 +169,16 @@ export class CognitiveNPCBrain {
       rec.shortTerm.push({ day, speaker: charId, text: String(npcReply).slice(0, 320) });
     }
     if (playerText || npcReply) {
-      rec.archiveLog.push({
+      const entry = {
         turn: rec.turnCount,
         day,
         player: String(playerText || '').slice(0, 320),
         npc: String(npcReply || '').slice(0, 380)
-      });
+      };
+      const newIdx = rec.archiveLog.length;
+      rec.archiveLog.push(entry);
+      this._indexArchiveTurn(rec, newIdx, entry);
+      rec._archiveIndexedCount = rec.archiveLog.length;
     }
 
     // Compress older entries into Long-Term Rolling Summary cleanly while keeping unlimited archiveLog intact
@@ -191,8 +237,9 @@ export class CognitiveNPCBrain {
   }
 
   /**
-   * Retrieve contextually relevant memories across episodic ledger, semantic memories, and archiveLog.
-   * Ranks by keyword relevance, recency, salience, emotional impact, unresolved promises, and epistemic boundary.
+   * Retrieve contextually relevant memories across episodic ledger, semantic memories, and indexed archiveLog.
+   * Ranks by keyword match, actor overlap, relationship/contradiction boost, recency, salience,
+   * emotional impact, confidence, unresolved promises, and epistemic boundary.
    */
   getRelevantMemories(charId, queryText = '', limit = 5) {
     const rec = this.getRecord(charId);
@@ -209,7 +256,7 @@ export class CognitiveNPCBrain {
       for (const t of terms) {
         if (hay.includes(t)) hits++;
       }
-      return hits * 3.0;
+      return hits * 3.2;
     };
 
     const recencyBoost = (day) => {
@@ -229,48 +276,92 @@ export class CognitiveNPCBrain {
       const emo = Math.abs(Number(m.emotionalImpact ?? 0));
       const day = Number(m.day ?? m.issuedDay ?? 1);
       const isUnresolvedPromise = String(m.kind || '').toUpperCase() === 'PROMISE' && !m.resolved;
-      const resolvedPenalty = m.resolved ? -1.8 : 0;
-      const kw = scoreTextMatch(`${summary} ${m.kind || ''} ${(m.tags || []).join(' ')}`);
-      const score = kw + salience * 4.0 + emo * 2.5 + recencyBoost(day) + (isUnresolvedPromise ? 3.5 : 0) + resolvedPenalty;
+      const isBrokenPromise = m.resolutionStatus === 'broken' || String(m.kind || '').toUpperCase() === 'BROKEN_PROMISE';
+      const resolvedPenalty = m.resolved && !isBrokenPromise ? -1.8 : 0;
+      const actorOverlapBoost = Array.isArray(m.actorIds) && m.actorIds.includes('eldar_garamov') && m.actorIds.includes(charId) ? 0.65 : 0.25;
+      const kw = scoreTextMatch(`${summary} ${m.kind || ''} ${m.topicCategory || ''} ${(m.tags || []).join(' ')}`);
+      const score = kw + salience * 4.0 + emo * 2.5 + recencyBoost(day) + actorOverlapBoost + (isUnresolvedPromise ? 4.4 : 0) + (isBrokenPromise ? 2.6 : 0) + resolvedPenalty;
+      const statusLabel = isUnresolvedPromise
+        ? ' · Unresolved Promise'
+        : isBrokenPromise
+          ? ' · Broken Oath'
+          : m.resolutionStatus === 'fulfilled'
+            ? ' · Fulfilled Promise'
+            : '';
       candidates.push({
         score,
         day,
         key: summary.toLowerCase().slice(0, 64),
-        line: `[Day ${day}${isUnresolvedPromise ? ' · Unresolved Promise' : ''}] ${summary}`
+        line: `[Day ${day}${statusLabel}] ${summary}`
       });
     }
 
-    // 2. Consolidated semantic memories (lasting beliefs & major milestones)
+    // 2. Consolidated semantic memories (lasting beliefs, contradictions & major milestones)
     for (const sm of (rec.semanticMemories || [])) {
       const summary = String(sm.summary || '').trim();
       if (!summary) continue;
       const salience = Number(sm.salience ?? 0.78);
+      const confidence = Number(sm.confidence ?? 0.8);
+      const evidenceBoost = Math.min(1.5, ((Number(sm.evidenceCount) || 1) - 1) * 0.45);
+      const contradictionBoost = sm.contradicted || sm.beliefType === 'broken_oath' ? 2.8 : 0;
       const day = Number(sm.day ?? 1);
-      const kw = scoreTextMatch(`${summary} ${sm.category || ''}`);
-      const score = kw + salience * 4.4 + recencyBoost(day) * 0.8 + 0.8;
+      const kw = scoreTextMatch(`${summary} ${sm.category || ''} ${sm.beliefType || ''}`);
+      const score = kw + salience * 4.4 + confidence * 0.9 + evidenceBoost + contradictionBoost + recencyBoost(day) * 0.8 + 0.8;
+      const badge = sm.contradicted || sm.beliefType === 'broken_oath'
+        ? 'Contradicted Oath'
+        : sm.beliefType === 'fulfilled_oath'
+          ? 'Fulfilled Oath'
+          : 'Belief';
       candidates.push({
         score,
         day,
         key: summary.toLowerCase().slice(0, 64),
-        line: `[Belief · Day ${day}] ${summary}`
+        line: `[${badge} · Day ${day}] ${summary}`
       });
     }
 
-    // 3. Historical verbatim archiveLog turns
-    for (let idx = 0; idx < (rec.archiveLog || []).length; idx++) {
-      const entry = rec.archiveLog[idx];
-      const hay = `${entry.player || ''} ${entry.npc || ''}`;
-      const kw = scoreTextMatch(hay);
-      if (terms.length && kw === 0) continue;
-      const day = Number(entry.day || 1);
-      const score = kw + recencyBoost(day) + 1.2;
-      const line = `Day ${day} (Turn ${entry.turn}): Eldar "${String(entry.player || '').slice(0, 80)}" -> ${String(entry.npc || '').slice(0, 110)}`;
-      candidates.push({
-        score,
-        day,
-        key: `arch_${entry.turn}_${idx}`,
-        line
-      });
+    // 3. Historical verbatim archiveLog turns via O(1) keyword index
+    const archive = Array.isArray(rec.archiveLog) ? rec.archiveLog : [];
+    if (archive.length > 0) {
+      const indexMap = this._ensureArchiveIndex(rec);
+      let candidateIndices = [];
+      if (terms.length > 0) {
+        const matchedSet = new Set();
+        for (const t of terms) {
+          const direct = indexMap[t];
+          if (Array.isArray(direct)) {
+            for (const idx of direct) matchedSet.add(idx);
+          }
+          // Also check prefix matches in index keys for morphological variants
+          for (const key of Object.keys(indexMap)) {
+            if (key !== t && (key.includes(t) || t.includes(key))) {
+              for (const idx of indexMap[key]) matchedSet.add(idx);
+            }
+          }
+        }
+        candidateIndices = [...matchedSet];
+      } else {
+        // When no query terms are supplied, consider only the most recent 6 archive turns
+        const startIdx = Math.max(0, archive.length - 6);
+        for (let i = startIdx; i < archive.length; i++) candidateIndices.push(i);
+      }
+
+      for (const idx of candidateIndices) {
+        const entry = archive[idx];
+        if (!entry) continue;
+        const hay = `${entry.player || ''} ${entry.npc || ''}`;
+        const kw = scoreTextMatch(hay);
+        if (terms.length && kw === 0) continue;
+        const day = Number(entry.day || 1);
+        const score = kw + recencyBoost(day) + 1.2;
+        const line = `Day ${day} (Turn ${entry.turn}): Eldar "${String(entry.player || '').slice(0, 80)}" -> ${String(entry.npc || '').slice(0, 110)}`;
+        candidates.push({
+          score,
+          day,
+          key: `arch_${entry.turn}_${idx}`,
+          line
+        });
+      }
     }
 
     if (!candidates.length) {
@@ -290,12 +381,34 @@ export class CognitiveNPCBrain {
   }
 
   /**
-   * Reset a single character's accumulated chat transcript, episodic/semantic memories,
-   * opinion modifiers, and directed relationship toward Eldar back to clean canon Day 1 state
-   * without affecting any other NPC.
+   * Clear ONLY the conversational transcript (shortTerm, archiveLog, archiveIndex, longTermSummary)
+   * while preserving world-earned episodic memories, semantic beliefs, trust, and epistemic state.
    */
-  clearCharacterMemory(charId) {
+  clearConversationTranscript(charId) {
+    return this.clearCharacterMemory(charId, { scope: 'transcript_only' });
+  }
+
+  /**
+   * Reset a single character's memory state without affecting any other NPC or global world history.
+   * Supports options.scope:
+   *   - 'transcript_only': clears chat transcript buffers while keeping episodic/semantic/relationship state.
+   *   - 'full_reset' (default): resets chat transcript, episodic/semantic memories, opinion modifiers,
+   *     and directed relationship toward Eldar back to clean canon Day 1 state.
+   */
+  clearCharacterMemory(charId, options = {}) {
     this.ensureInitialized();
+    const scope = options?.scope === 'transcript_only' ? 'transcript_only' : 'full_reset';
+    if (scope === 'transcript_only') {
+      const rec = this.getRecord(charId);
+      rec.shortTerm = [];
+      rec.archiveLog = [];
+      rec.archiveIndex = {};
+      rec._archiveIndexedCount = 0;
+      rec.longTermSummary = '';
+      rec.turnCount = 0;
+      return rec;
+    }
+
     const base = ALL_COGNITIVE_NPCS.find(c => c.id === charId);
     const initRel = base?.initialRelation || { trust: 50, standing: 50, deterrence: 50 };
     const defaultRespect = initRel.respect ?? Math.round((initRel.trust + initRel.standing) * 0.5);
@@ -323,6 +436,8 @@ export class CognitiveNPCBrain {
       episodic: [],
       semanticMemories: [],
       archiveLog: [],
+      archiveIndex: {},
+      _archiveIndexedCount: 0,
       longTermSummary: '',
       turnCount: 0,
       opinionModifiers: [
@@ -361,6 +476,27 @@ export class CognitiveNPCBrain {
   ) {
     const rec = this.getRecord(charId);
     const clamp = (v) => Math.max(0, Math.min(100, Math.round(v)));
+
+    if (this.state?.livingRealm) {
+      recordDirectedRelationshipDelta(
+        this.state,
+        charId,
+        'eldar_garamov',
+        {
+          trust,
+          standing,
+          deterrence,
+          loyalty,
+          affection,
+          respect: respect || Math.round(standing * 0.5),
+          fear: Math.round(deterrence * 0.6),
+          rivalry: resentment
+        },
+        modifierLabel ? { label: modifierLabel, axis: trust < 0 ? 'rivalry' : 'trust', delta: trust + standing, decayPerMonth: 1 } : null
+      );
+      return rec;
+    }
+
     rec.trust = clamp(rec.trust + trust);
     rec.standing = clamp(rec.standing + standing);
     rec.deterrence = clamp(rec.deterrence + deterrence);
@@ -374,24 +510,6 @@ export class CognitiveNPCBrain {
       const delta = trust + standing;
       rec.opinionModifiers.unshift({ label: modifierLabel, value: delta, decayPerMonth: 1 });
       if (rec.opinionModifiers.length > 8) rec.opinionModifiers.length = 8;
-    }
-
-    // Keep unified Living Realm directed relationship graph synchronized (charId -> eldar_garamov)
-    if (this.state?.livingRealm) {
-      recordDirectedRelationshipDelta(
-        this.state,
-        charId,
-        'eldar_garamov',
-        {
-          trust,
-          loyalty,
-          affection,
-          respect: respect || Math.round(standing * 0.5),
-          fear: Math.round(deterrence * 0.6),
-          rivalry: resentment
-        },
-        modifierLabel ? { label: modifierLabel, axis: trust < 0 ? 'rivalry' : 'trust', delta: trust + standing, decayPerMonth: 1 } : null
-      );
     }
 
     return rec;

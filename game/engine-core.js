@@ -22,7 +22,8 @@ import {
   tickLogisticsDaily,
   switchOutfit,
   repairEquipment,
-  applyTacticalAftermath
+  applyTacticalAftermath,
+  reconcileBlackBannerCompanies
 } from './logistics.js';
 import {
   createInitialEconomyState,
@@ -57,10 +58,13 @@ import {
 import {
   SAVE_SCHEMA_VERSION,
   createInitialLivingRealmState,
+  applySeasonEnvironmentPass,
+  runProductionEconomyPass,
   runLivingRealmDailyPasses,
   recordBattleCausalImpact,
   recordPermitChangeCausalImpact,
   recordSiegeCausalImpact,
+  recordDirectedRelationshipDelta,
   respondToDiplomaticPact,
   breachDiplomaticPact,
   migrateSaveStateToV4,
@@ -109,6 +113,11 @@ export class GameSimulation {
     this._initSeededRng(this.seed, 0);
     this.graph = options.graph || new ProvinceGraph();
     this.commandQueue = [];
+    this._commandSeq = 0;
+    this.commandResults = new Map();
+    this._unclaimedFlushResults = [];
+    this.lastCommandResult = null;
+    this._lastDecreeOk = false;
     this.listeners = new Set();
 
     this.state = this.createInitialState(options);
@@ -135,6 +144,7 @@ export class GameSimulation {
 
     const logistics = createInitialLogisticsState();
     logistics.playerParty.locationId = startNode.id;
+    logistics.playerParty.currentNodeId = startNode.id;
     logistics.playerParty.x = startNode.x;
     logistics.playerParty.y = startNode.y;
 
@@ -287,18 +297,81 @@ export class GameSimulation {
   }
 
   enqueueCommand(cmd) {
-    this.commandQueue.push({ ...cmd, queuedAt: this.state.meta.totalHoursElapsed });
-    // Immediate resolution when paused so UI orders feel instant and crisp
-    if (this.state.meta.paused) {
-      this.flushCommandQueue();
+    if (!cmd || typeof cmd !== 'object') {
+      const invalidRes = {
+        commandId: `cmd_${++this._commandSeq}`,
+        type: 'INVALID',
+        ok: false,
+        status: 'rejected',
+        duplicate: false,
+        queued: false,
+        message: 'Invalid command object.',
+        reason: 'Invalid command object.'
+      };
+      this.commandResults.set(invalidRes.commandId, invalidRes);
+      this.lastCommandResult = invalidRes;
+      this._unclaimedFlushResults.push(invalidRes);
+      return invalidRes;
     }
+
+    const commandId = cmd.commandId || `cmd_${++this._commandSeq}`;
+    const entry = {
+      ...cmd,
+      commandId,
+      queuedAt: this.state.meta.totalHoursElapsed
+    };
+    this.commandQueue.push(entry);
+
+    // Immediate resolution when paused so UI orders feel instant and crisp
+    if (this.state.meta.paused && !cmd.deferFlush) {
+      while (this.commandQueue.length > 0) {
+        const nextCmd = this.commandQueue.shift();
+        this.executeCommand(nextCmd);
+        const execRes = this.commandResults.get(nextCmd.commandId) || this.lastCommandResult;
+        if (execRes) {
+          this._unclaimedFlushResults.push(execRes);
+        }
+      }
+      return this.commandResults.get(commandId) || this.lastCommandResult;
+    }
+
+    return {
+      commandId,
+      type: entry.type,
+      ok: null,
+      status: 'queued',
+      duplicate: false,
+      queued: true,
+      message: 'Command queued for execution.',
+      reason: null
+    };
   }
 
   flushCommandQueue() {
+    const executedNow = [];
     while (this.commandQueue.length > 0) {
       const cmd = this.commandQueue.shift();
       this.executeCommand(cmd);
+      const res = this.commandResults.get(cmd.commandId) || this.lastCommandResult;
+      if (res) {
+        executedNow.push(res);
+      }
     }
+    if (this._unclaimedFlushResults.length > 0) {
+      const prior = this._unclaimedFlushResults.splice(0);
+      return [...prior, ...executedNow];
+    }
+    return executedNow;
+  }
+
+  getCommandResult(commandId) {
+    if (!commandId) return this.lastCommandResult;
+    const key = typeof commandId === 'object' ? commandId.commandId : commandId;
+    return this.commandResults.get(key) || (typeof commandId === 'object' && commandId.status ? commandId : null);
+  }
+
+  getLastCommandResult() {
+    return this.lastCommandResult;
   }
 
   logChronicle(category, text) {
@@ -315,13 +388,42 @@ export class GameSimulation {
   }
 
   executeCommand(cmd) {
+    if (!cmd || typeof cmd !== 'object') {
+      const badRes = {
+        commandId: `cmd_${++this._commandSeq}`,
+        type: 'INVALID',
+        ok: false,
+        status: 'rejected',
+        duplicate: false,
+        queued: false,
+        message: 'Invalid command payload.',
+        reason: 'Invalid command payload.'
+      };
+      this.commandResults.set(badRes.commandId, badRes);
+      this.lastCommandResult = badRes;
+      return false;
+    }
+
+    const commandId = cmd.commandId || `cmd_${++this._commandSeq}`;
     const s = this.state;
     let feedback = null;
     let commandApplied = true;
+    let isDuplicate = false;
 
     switch (cmd.type) {
       case 'MARCH_TO': {
         const current = s.logistics.playerParty.locationId || 'blackthorne_keep';
+        if (!cmd.targetNodeId || !this.graph.getNode(cmd.targetNodeId)) {
+          commandApplied = false;
+          feedback = `Unknown march destination: ${cmd.targetNodeId || 'none'}.`;
+          break;
+        }
+        if (current === cmd.targetNodeId) {
+          commandApplied = false;
+          isDuplicate = true;
+          feedback = `Eldar's company is already stationed at ${this.graph.getNode(current)?.name}.`;
+          break;
+        }
         const plan = this.graph.findPath(current, cmd.targetNodeId, {
           polityId: s.meta.playerPolityId,
           hasDomainPermit: true,
@@ -336,9 +438,8 @@ export class GameSimulation {
           const dest = this.graph.getNode(cmd.targetNodeId);
           feedback = `March ordered to ${dest.name} (${plan.totalKm} km along ${plan.path.length - 1} road leg${plan.path.length > 2 ? 's' : ''}).`;
           this.logChronicle('March', feedback);
-        } else if (current === cmd.targetNodeId) {
-          feedback = `Eldar's company is already stationed at ${this.graph.getNode(current)?.name}.`;
         } else {
+          commandApplied = false;
           feedback = 'No lawful open route available to that destination.';
         }
         break;
@@ -346,6 +447,14 @@ export class GameSimulation {
 
       case 'MUSTER_BANNER':
       case 'MUSTER_BLACK_BANNER': {
+        const currentStage = s.logistics.blackBanner?.musterStage;
+        const targetStage = String(cmd.tier || '');
+        if (currentStage === targetStage && !s.logistics.blackBanner?.musterInProgress) {
+          commandApplied = false;
+          isDuplicate = true;
+          feedback = `Black Banner is already mustered at stage ${targetStage}.`;
+          break;
+        }
         const res = orderBlackBannerMuster(s.logistics, cmd.tier);
         commandApplied = Boolean(res.ok);
         feedback = res.message;
@@ -357,7 +466,19 @@ export class GameSimulation {
       }
 
       case 'CALL_RESERVISTS': {
-        const target = Math.max(0, Math.min(s.logistics.domainForces.reservistsMax, cmd.count));
+        const rawCount = Number(cmd.count);
+        if (!Number.isFinite(rawCount) || rawCount < 0) {
+          commandApplied = false;
+          feedback = 'Invalid reservist mobilization count.';
+          break;
+        }
+        const target = Math.max(0, Math.min(s.logistics.domainForces.reservistsMax, Math.round(rawCount)));
+        if (s.logistics.domainForces.reservistsCalled === target) {
+          commandApplied = false;
+          isDuplicate = true;
+          feedback = `Domain emergency reservists are already set to ${target.toLocaleString()}.`;
+          break;
+        }
         s.logistics.domainForces.reservistsCalled = target;
         recalculateBudgetProjection(s.economy, s.logistics);
         feedback = target > 0
@@ -369,12 +490,14 @@ export class GameSimulation {
 
       case 'SWITCH_OUTFIT': {
         const res = switchOutfit(s.logistics, cmd.outfitId);
+        commandApplied = Boolean(res.ok);
         feedback = res.message;
         break;
       }
 
       case 'REPAIR_EQUIPMENT': {
         const res = repairEquipment(s.logistics, s.economy);
+        commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) this.logChronicle('Armoury', res.message);
         break;
@@ -382,6 +505,8 @@ export class GameSimulation {
 
       case 'QUEUE_BUILDING': {
         const res = queueBuilding(s.economy, cmd.buildingId);
+        commandApplied = Boolean(res.ok);
+        isDuplicate = !res.ok && /already completed|already in construction/i.test(String(res.message || ''));
         feedback = res.message;
         if (res.ok) {
           this.logChronicle('Construction', res.message);
@@ -391,7 +516,8 @@ export class GameSimulation {
       }
 
       case 'IMPORT_GRAIN': {
-        const res = orderGrainImport(s.economy, cmd.tonnes || 350);
+        const res = orderGrainImport(s.economy, cmd.tonnes ?? 350);
+        commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) {
           this.logChronicle('Granary', res.message);
@@ -401,7 +527,14 @@ export class GameSimulation {
       }
 
       case 'SET_TAX_RATE': {
-        s.economy.taxRatePct = Math.max(6, Math.min(16, Number(cmd.rate) || 10));
+        const rawRate = Number(cmd.rate);
+        if (!Number.isFinite(rawRate)) {
+          commandApplied = false;
+          feedback = 'Invalid numeric tax rate.';
+          break;
+        }
+        const bounded = Math.max(6, Math.min(16, Math.round(rawRate)));
+        s.economy.taxRatePct = bounded;
         recalculateBudgetProjection(s.economy, s.logistics);
         feedback = `Domain hearth & land assessment set to ${s.economy.taxRatePct}%.`;
         break;
@@ -409,16 +542,28 @@ export class GameSimulation {
 
       case 'TOGGLE_DELEGATION': {
         if (cmd.key === 'aliyaAutoGrain') {
-          s.economy.delegations.aliyaAutoGrain = !s.economy.delegations.aliyaAutoGrain;
+          s.economy.delegations.aliyaAutoGrain = cmd.value !== undefined
+            ? Boolean(cmd.value)
+            : !s.economy.delegations.aliyaAutoGrain;
           feedback = `Grand Duchess Aliya auto-grain contracts ${s.economy.delegations.aliyaAutoGrain ? 'enabled' : 'paused'}.`;
         } else if (cmd.key === 'cedricAutoPatrol') {
-          s.economy.delegations.cedricAutoPatrol = !s.economy.delegations.cedricAutoPatrol;
+          s.economy.delegations.cedricAutoPatrol = cmd.value !== undefined
+            ? Boolean(cmd.value)
+            : !s.economy.delegations.cedricAutoPatrol;
           feedback = `Cedric Ravenshield auto-frontier patrols ${s.economy.delegations.cedricAutoPatrol ? 'enabled' : 'paused'}.`;
+        } else {
+          commandApplied = false;
+          feedback = `Unknown delegation key: ${cmd.key || 'none'}.`;
         }
         break;
       }
 
       case 'ISSUE_DIPLOMATIC_PERMIT': {
+        if (String(cmd.crossing || cmd.nodeId || '').toLowerCase() === 'widows_notch') {
+          commandApplied = false;
+          feedback = "Canon violation: Widow's Notch is permanently condemned and cannot be unlocked.";
+          break;
+        }
         const pol = POLITIES.find(p => p.id === cmd.polityId);
         if (!cmd.polityId || !pol || cmd.polityId === 'garamov_domain') {
           commandApplied = false;
@@ -433,6 +578,7 @@ export class GameSimulation {
           this.awardSkillXp('compact_law', 10);
         } else {
           commandApplied = false;
+          isDuplicate = true;
           feedback = `Entry Warrant is already active for ${pol.name}.`;
         }
         break;
@@ -449,22 +595,28 @@ export class GameSimulation {
           this.awardSkillXp('compact_law', 10);
         } else {
           commandApplied = false;
+          isDuplicate = true;
           feedback = `No active entry permit found for ${pol?.name || cmd.polityId}.`;
         }
         break;
       }
 
       case 'TOGGLE_DOMAIN_PERMIT': {
-        const idx = s.politics.domainPermits.indexOf(cmd.polityId);
         const pol = POLITIES.find(p => p.id === cmd.polityId);
+        if (!cmd.polityId || !pol || cmd.polityId === 'garamov_domain') {
+          commandApplied = false;
+          feedback = 'Invalid polity for entry permit.';
+          break;
+        }
+        const idx = s.politics.domainPermits.indexOf(cmd.polityId);
         let granted = false;
         if (idx >= 0) {
           s.politics.domainPermits.splice(idx, 1);
-          feedback = `Revoked Closed-Frontier entry permit for ${pol?.name || cmd.polityId}.`;
+          feedback = `Revoked Closed-Frontier entry permit for ${pol.name}.`;
         } else {
           s.politics.domainPermits.push(cmd.polityId);
           granted = true;
-          feedback = `Issued signed Entry Warrant for ${pol?.name || cmd.polityId} at Frostgate Pass.`;
+          feedback = `Issued signed Entry Warrant for ${pol.name} at Frostgate Pass.`;
         }
         recordPermitChangeCausalImpact(s, this.graph, cmd.polityId, granted);
         this.logChronicle('Compact Law', feedback);
@@ -512,57 +664,84 @@ export class GameSimulation {
           if (elector.eldarSupport >= 70 && domainLegitimacy >= 65) {
             elector.leaning = 'eldar_garamov';
           }
+          if (elector.characterId && s.livingRealm) {
+            recordDirectedRelationshipDelta(
+              s,
+              elector.characterId,
+              'eldar_garamov',
+              { trust: 4, respect: 6 },
+              { label: 'Formal Electoral Embassy', axis: 'respect', delta: 6, decayPerMonth: 1 }
+            );
+          }
           this.awardSkillXp('diplomacy', 16);
           feedback = `Embassy dispatched to ${elector.name} (+${gain} Support${regaliaBonus ? ', incl. Court Regalia' : ''}${masteryDiplomacyBonus ? `, +${masteryDiplomacyBonus} Mastery` : ''}).`;
           this.logChronicle('High Throne', feedback);
           this.evaluateCampaignEndings();
         } else {
           commandApplied = false;
+          feedback = `Unknown Elector ID: ${cmd.electorId || 'none'}.`;
         }
         break;
       }
 
       case 'RESOLVE_COURT_CASE': {
         const kase = s.politics.highCourtCases.find(c => c.id === cmd.caseId);
-        if (kase && !kase.resolved) {
-          const ch = kase.choices.find(x => x.id === cmd.choiceId);
-          if (ch) {
-            kase.resolved = true;
-            kase.ruling = ch.label;
-            s.morality.legality = Math.max(-100, Math.min(100, s.morality.legality + (ch.legality || 0)));
-            s.morality.honour = Math.max(-100, Math.min(100, s.morality.honour + (ch.honour || 0)));
-            s.morality.dread = Math.max(-100, Math.min(100, s.morality.dread + (ch.dread || 0)));
-            s.morality.mercy = Math.max(-100, Math.min(100, s.morality.mercy + (ch.mercy || 0)));
-            s.economy.treasurySM = Math.max(0, s.economy.treasurySM + (ch.treasury || 0));
-            this.awardSkillXp('compact_law', 18);
-            feedback = `High Court ruling sealed on "${kase.title}".`;
-            this.logChronicle('High Court', `${kase.title}: ${ch.label}`);
-          }
+        if (!kase) {
+          commandApplied = false;
+          feedback = `Unknown High Court case: ${cmd.caseId || 'none'}.`;
+          break;
         }
+        if (kase.resolved) {
+          commandApplied = false;
+          isDuplicate = true;
+          feedback = `High Court case "${kase.title}" is already resolved.`;
+          break;
+        }
+        const ch = kase.choices.find(x => x.id === cmd.choiceId);
+        if (!ch) {
+          commandApplied = false;
+          feedback = `Invalid High Court ruling choice: ${cmd.choiceId || 'none'}.`;
+          break;
+        }
+        kase.resolved = true;
+        kase.ruling = ch.label;
+        s.morality.legality = Math.max(-100, Math.min(100, s.morality.legality + (ch.legality || 0)));
+        s.morality.honour = Math.max(-100, Math.min(100, s.morality.honour + (ch.honour || 0)));
+        s.morality.dread = Math.max(-100, Math.min(100, s.morality.dread + (ch.dread || 0)));
+        s.morality.mercy = Math.max(-100, Math.min(100, s.morality.mercy + (ch.mercy || 0)));
+        s.economy.treasurySM = Math.max(0, s.economy.treasurySM + (ch.treasury || 0));
+        this.awardSkillXp('compact_law', 18);
+        feedback = `High Court ruling sealed on "${kase.title}".`;
+        this.logChronicle('High Court', `${kase.title}: ${ch.label}`);
         break;
       }
 
       case 'SPY_OPERATION': {
         const net = s.roguery.spyNetworks.find(n => n.targetId === cmd.targetId);
-        if (net) {
-          const costSM = 800;
-          if (s.economy.treasurySM < costSM) {
-            feedback = `Funding cipher agents requires ${costSM} SM.`;
-            break;
-          }
-          s.economy.treasurySM -= costSM;
-          net.active = true;
-          net.strength = Math.min(100, net.strength + 18);
-          s.morality.dread = Math.min(100, s.morality.dread + 4);
-          this.awardSkillXp('espionage', 16);
-          feedback = `Intelligence network expanded in ${net.name} (Strength: ${net.strength}%).`;
-          this.logChronicle('Intelligence', feedback);
+        if (!net) {
+          commandApplied = false;
+          feedback = `Unknown intelligence target: ${cmd.targetId || 'none'}.`;
+          break;
         }
+        const costSM = 800;
+        if (s.economy.treasurySM < costSM) {
+          commandApplied = false;
+          feedback = `Funding cipher agents requires ${costSM} SM.`;
+          break;
+        }
+        s.economy.treasurySM -= costSM;
+        net.active = true;
+        net.strength = Math.min(100, net.strength + 18);
+        s.morality.dread = Math.min(100, s.morality.dread + 4);
+        this.awardSkillXp('espionage', 16);
+        feedback = `Intelligence network expanded in ${net.name} (Strength: ${net.strength}%).`;
+        this.logChronicle('Intelligence', feedback);
         break;
       }
 
       case 'FREE_TEXT_DECREE': {
         feedback = this.parseAndExecuteDecree(cmd.text || '');
+        commandApplied = Boolean(this._lastDecreeOk);
         break;
       }
 
@@ -574,6 +753,9 @@ export class GameSimulation {
           this.awardSkillXp('espionage', 14);
           feedback = `Odran Voss intercepted ${doc.partyName}.`;
           this.logChronicle('Intelligence', `${feedback} "${doc.summary}"`);
+        } else {
+          commandApplied = false;
+          feedback = `Courier party "${cmd.partyId || 'unknown'}" could not be intercepted or was already intercepted.`;
         }
         break;
       }
@@ -593,6 +775,7 @@ export class GameSimulation {
 
       case 'VISIT_ROSE_GARDEN': {
         const res = conductMaritalScene(s, cmd.kind || 'rose_garden');
+        commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) this.logChronicle('House Garamov', feedback);
         break;
@@ -600,6 +783,7 @@ export class GameSimulation {
 
       case 'DRAFT_MARRIAGE_CONTRACT': {
         const res = draftMarriageContract(s, cmd.candidateId, cmd.terms || {});
+        commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) {
           this.logChronicle('Dynastic Contract', feedback);
@@ -610,6 +794,7 @@ export class GameSimulation {
 
       case 'HOST_ROYAL_WEDDING': {
         const res = hostRoyalWeddingEvent(s, cmd.tier || 'standard');
+        commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) {
           this.logChronicle('Royal Wedding', feedback);
@@ -620,6 +805,7 @@ export class GameSimulation {
 
       case 'SET_ORDINANCE': {
         const res = setMunicipalOrdinance(s, cmd.policy);
+        commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) this.logChronicle('Municipal Law', feedback);
         break;
@@ -628,15 +814,19 @@ export class GameSimulation {
       case 'UNLOCK_SKILL_NODE': {
         const node = MASTERY_MATRIX_1000.find(n => n.id === cmd.nodeId);
         if (!node) {
+          commandApplied = false;
           feedback = 'Unknown Mastery Matrix node.';
           break;
         }
         if (!Array.isArray(s.skills.unlockedNodes)) s.skills.unlockedNodes = [];
         if (s.skills.unlockedNodes.includes(node.id)) {
+          commandApplied = false;
+          isDuplicate = true;
           feedback = `${node.title} is already mastered.`;
           break;
         }
         if ((s.skills.skillPoints || 0) <= 0) {
+          commandApplied = false;
           feedback = 'Earn more Mastery Points through campaign deeds, parleys, and battles.';
           break;
         }
@@ -650,6 +840,8 @@ export class GameSimulation {
 
       case 'APPLY_BATTLE_AFTERMATH': {
         const res = this.applyBattleAftermath(cmd.aftermath);
+        commandApplied = Boolean(res.ok);
+        isDuplicate = Boolean(res.duplicate);
         feedback = res.message;
         break;
       }
@@ -700,6 +892,7 @@ export class GameSimulation {
 
         if (existing && existing.action === responseType) {
           commandApplied = false;
+          isDuplicate = true;
           feedback = `Dispatch already handled (${existing.label} on Day ${existing.day}).`;
           break;
         }
@@ -728,13 +921,14 @@ export class GameSimulation {
             verified: Boolean(existing?.verified),
             senderId
           };
-          if (senderId && s.livingRealm?.directedRelationships) {
-            const edgeKey = `${senderId}->eldar_garamov`;
-            const edge = s.livingRealm.directedRelationships[edgeKey];
-            if (edge) {
-              edge.respect = Math.min(100, (edge.respect || 50) + 2);
-              edge.trust = Math.min(100, (edge.trust || 50) + 1);
-            }
+          if (senderId && s.livingRealm) {
+            recordDirectedRelationshipDelta(
+              s,
+              senderId,
+              'eldar_garamov',
+              { trust: 1, respect: 2 },
+              { label: `Counter-Courier: ${title}`, axis: 'respect', delta: 2, decayPerMonth: 1 }
+            );
           }
           this.awardSkillXp('diplomacy', 8);
           feedback = `Dispatched sealed Garamov counter-courier for "${title}" (-${costSM} SM).`;
@@ -800,6 +994,7 @@ export class GameSimulation {
         if (s.politics.resolvedEventIds.includes(active.id)) {
           s.politics.activeDilemma = null;
           commandApplied = false;
+          isDuplicate = true;
           feedback = 'Dilemma already resolved.';
           break;
         }
@@ -851,17 +1046,55 @@ export class GameSimulation {
             p.delayedHours = (p.delayedHours || 0) + (eff.delayParty.hours || 24);
           }
         }
-        if (eff.npcDelta) {
-          const rec = (s.npcMemories[eff.npcDelta.id] ||= { trust: 50, standing: 50, deterrence: 50, interactions: 0, memories: [] });
-          rec.trust = Math.max(0, Math.min(100, (rec.trust ?? 50) + (eff.npcDelta.trust || 0)));
-          rec.standing = Math.max(0, Math.min(100, (rec.standing ?? 50) + (eff.npcDelta.standing || 0)));
-          rec.deterrence = Math.max(0, Math.min(100, (rec.deterrence ?? 50) + (eff.npcDelta.deterrence || 0)));
+        if (eff.npcDelta && eff.npcDelta.id) {
+          const nd = eff.npcDelta;
+          const tDelta = Number(nd.trust) || 0;
+          const sDelta = Number(nd.standing) || 0;
+          const dDelta = Number(nd.deterrence) || 0;
+          if (s.livingRealm) {
+            recordDirectedRelationshipDelta(
+              s,
+              nd.id,
+              'eldar_garamov',
+              {
+                trust: tDelta,
+                standing: sDelta,
+                deterrence: dDelta,
+                respect: Math.round(sDelta * 0.5),
+                fear: Math.round(dDelta * 0.6),
+                rivalry: tDelta < 0 ? Math.abs(tDelta) : 0
+              },
+              {
+                label: `${active.title}: ${choice.label}`,
+                axis: tDelta < 0 ? 'rivalry' : 'trust',
+                delta: tDelta + sDelta,
+                decayPerMonth: 1
+              }
+            );
+          } else {
+            const rec = (s.npcMemories[nd.id] ||= { trust: 50, standing: 50, deterrence: 50, interactions: 0, memories: [] });
+            rec.trust = Math.max(0, Math.min(100, (rec.trust ?? 50) + tDelta));
+            rec.standing = Math.max(0, Math.min(100, (rec.standing ?? 50) + sDelta));
+            rec.deterrence = Math.max(0, Math.min(100, (rec.deterrence ?? 50) + dDelta));
+          }
         }
         if (eff.boostElectorId) {
           const el = s.politics.electors.find(x => x.id === eff.boostElectorId || x.characterId === eff.boostElectorId);
           if (el) {
-            el.eldarSupport = Math.min(100, (el.eldarSupport || 50) + 18);
-            el.leaning = 'eldar_garamov';
+            el.eldarSupport = Math.min(100, Math.max(70, (el.eldarSupport || 50) + 18));
+            const domainLegitimacy = s.livingRealm?.polityPolitics?.garamov_domain?.legitimacy ?? 84;
+            if (el.eldarSupport >= 70 && domainLegitimacy >= 65) {
+              el.leaning = 'eldar_garamov';
+            }
+            if (el.characterId && s.livingRealm) {
+              recordDirectedRelationshipDelta(
+                s,
+                el.characterId,
+                'eldar_garamov',
+                { trust: 8, respect: 10 },
+                { label: `Electoral Compact: ${active.title}`, axis: 'trust', delta: 10, decayPerMonth: 0, permanent: true }
+              );
+            }
           }
         }
         if (!s.politics.storyFlags || typeof s.politics.storyFlags !== 'object') {
@@ -881,10 +1114,33 @@ export class GameSimulation {
         this.evaluateCampaignEndings();
         break;
       }
+
+      default: {
+        commandApplied = false;
+        feedback = `Unsupported command type: ${cmd.type || 'UNKNOWN'}.`;
+        break;
+      }
     }
 
+    const resultRecord = {
+      commandId,
+      type: cmd.type || 'UNKNOWN',
+      ok: Boolean(commandApplied),
+      status: commandApplied ? 'applied' : (isDuplicate ? 'duplicate' : 'rejected'),
+      duplicate: Boolean(isDuplicate),
+      queued: false,
+      message: feedback || (commandApplied ? 'Command applied.' : 'Command rejected.'),
+      reason: commandApplied ? null : (feedback || 'Command rejected.')
+    };
+    this.commandResults.set(commandId, resultRecord);
+    if (this.commandResults.size > 400) {
+      const oldestKey = this.commandResults.keys().next().value;
+      if (oldestKey) this.commandResults.delete(oldestKey);
+    }
+    this.lastCommandResult = resultRecord;
+
     if (feedback) {
-      this.emit('feedback', { message: feedback, cmd });
+      this.emit('feedback', { message: feedback, cmd, result: resultRecord });
     }
     this.emit('stateChanged', this.state);
     return commandApplied;
@@ -893,43 +1149,102 @@ export class GameSimulation {
   /**
    * Offline Free-Text Intent & Decree Parser (Module 5.3):
    * Parses natural-language orders from the player directly onto live simulation state.
+   * Rejects unsupported or ambiguous text honestly without awarding free legality or resources.
    */
   parseAndExecuteDecree(raw) {
     const text = String(raw || '').trim();
     const low = text.toLowerCase();
-    if (!text) return 'Enter a sovereign decree or field order.';
+    this._lastDecreeOk = false;
 
-    if (low.includes('muster') || low.includes('banner') || low.includes('mobilize')) {
-      const tier = low.includes('800') || low.includes('full') || low.includes('7d') ? '7d'
-        : low.includes('650') || low.includes('72') ? '72h' : '24h';
+    if (!text) {
+      return 'Enter a sovereign decree or field order.';
+    }
+
+    // 1. Explicit Black Banner muster decree
+    const hasMusterVerb = /\b(muster|mobilize|assemble|call\s+up)\b/i.test(text);
+    const hasBannerTarget = /\b(black\s+banner|banner|cadre|24h|72h|7d|350|650|800)\b/i.test(text);
+    if (hasMusterVerb && hasBannerTarget) {
+      const tier = /\b(800|full|7d)\b/i.test(text) ? '7d'
+        : /\b(650|72h|72)\b/i.test(text) ? '72h'
+          : /\b(cadre|200)\b/i.test(text) ? 'cadre' : '24h';
       const res = orderBlackBannerMuster(this.state.logistics, tier);
-      this.logChronicle('Sovereign Decree', `"${text}" — ${res.message}`);
+      this._lastDecreeOk = Boolean(res.ok);
+      if (res.ok) {
+        this.logChronicle('Sovereign Decree', `"${text}" — ${res.message}`);
+        this.awardSkillXp('black_banner', 12);
+      }
       return res.message;
     }
-    if (low.includes('grain') || low.includes('food') || low.includes('goldmere')) {
-      const res = orderGrainImport(this.state.economy, 400);
-      this.logChronicle('Sovereign Decree', `"${text}" — ${res.message}`);
+
+    // 2. Explicit grain import decree
+    const hasImportVerb = /\b(import|order|purchase|buy|contract|procure)\b/i.test(text);
+    const hasGrainTarget = /\b(grain|wheat|barley|provisions|food|goldmere)\b/i.test(text);
+    if (hasImportVerb && hasGrainTarget) {
+      const tonMatch = text.match(/\b(\d{2,4})\s*(?:t|tonnes?|tons?)?\b/i);
+      const requestedT = tonMatch ? Math.max(50, Math.min(600, Number(tonMatch[1]))) : 400;
+      const res = orderGrainImport(this.state.economy, requestedT);
+      this._lastDecreeOk = Boolean(res.ok);
+      if (res.ok) {
+        this.logChronicle('Sovereign Decree', `"${text}" — ${res.message}`);
+        this.awardSkillXp('logistics', 10);
+      }
       return res.message;
     }
-    if (low.includes('seal') || low.includes('close') || low.includes('border') || low.includes('frontier')) {
+
+    // 3. Explicit frontier seal / revoke permits decree
+    const hasSealVerb = /\b(seal|close|revoke|suspend)\b/i.test(text);
+    const hasFrontierTarget = /\b(border|frontier|permits?|warrants?|frostgate)\b/i.test(text);
+    if (hasSealVerb && hasFrontierTarget) {
+      const activePermits = [...(this.state.politics.domainPermits || [])];
+      if (activePermits.length === 0) {
+        this._lastDecreeOk = false;
+        return 'The 565.0 km Garamov frontier is already sealed with zero external entry warrants active.';
+      }
       this.state.politics.domainPermits = [];
+      for (const polId of activePermits) {
+        recordPermitChangeCausalImpact(this.state, this.graph, polId, false);
+      }
       this.state.morality.legality = Math.min(100, this.state.morality.legality + 4);
+      this._lastDecreeOk = true;
       const msg = 'All external entry warrants suspended; the 565.0 km frontier stands strictly sealed under the Compact.';
       this.logChronicle('Sovereign Decree', `"${text}" — ${msg}`);
       return msg;
     }
-    // Check if decree names any canonical settlement to march toward
-    for (const st of CANON_SETTLEMENTS) {
-      if (low.includes(st.name.toLowerCase().split(' ')[0])) {
-        this.executeCommand({ type: 'MARCH_TO', targetNodeId: st.id });
-        return `Decree executed: marching toward ${st.name}.`;
+
+    // 4. Explicit tax rate decree
+    const taxMatch = text.match(/\b(?:set|decree|raise|lower)\s+(?:the\s+)?tax(?:\s+rate)?\s+(?:to\s+)?(\d{1,2})\s*%?/i);
+    if (taxMatch) {
+      const bounded = Math.max(6, Math.min(16, Number(taxMatch[1])));
+      this.state.economy.taxRatePct = bounded;
+      recalculateBudgetProjection(this.state.economy, this.state.logistics);
+      this._lastDecreeOk = true;
+      const msg = `Domain hearth & land assessment set to ${bounded}%.`;
+      this.logChronicle('Sovereign Decree', `"${text}" — ${msg}`);
+      return msg;
+    }
+
+    // 5. Explicit march order to a named canonical settlement (requiring movement verb + exact settlement match)
+    const hasMarchVerb = /\b(march|ride|advance|move|travel|deploy)\s+(?:to|toward|towards|into|on)\b/i.test(text);
+    if (hasMarchVerb) {
+      for (const st of CANON_SETTLEMENTS) {
+        const primaryTitle = String(st.name || '').split('—')[0].trim().toLowerCase();
+        const canonicalIdWords = String(st.id || '').replace(/_/g, ' ').toLowerCase();
+        if (
+          (primaryTitle.length >= 4 && low.includes(primaryTitle))
+          || (canonicalIdWords.length >= 4 && low.includes(canonicalIdWords))
+        ) {
+          const marchOk = this.executeCommand({ type: 'MARCH_TO', targetNodeId: st.id });
+          this._lastDecreeOk = Boolean(marchOk);
+          return this.lastCommandResult?.message || (marchOk
+            ? `Decree executed: marching toward ${st.name}.`
+            : `Cannot march to ${st.name}.`);
+        }
       }
     }
-    // Generic recorded decree
-    this.state.morality.legality = Math.min(100, this.state.morality.legality + 2);
-    const msg = `Recorded in Blackthorne Chancery: "${text}" (+2 Compact Legality).`;
-    this.logChronicle('Sovereign Decree', msg);
-    return msg;
+
+    // Unrecognized or unsupported free-text decree: reject honestly with zero gameplay rewards
+    this._lastDecreeOk = false;
+    return `Decree rejected: "${text}" does not match an actionable sovereign command. Specify a concrete order (e.g. "Muster Black Banner 24h", "Import 400 tonnes of grain", "Seal frontier permits", or "March to Frostgate").`;
   }
 
   awardSkillXp(disciplineId, amount) {
@@ -944,6 +1259,7 @@ export class GameSimulation {
    */
   stepHour() {
     this.flushCommandQueue();
+    this._unclaimedFlushResults.length = 0;
     const s = this.state;
 
     // 1. Advance clock
@@ -990,6 +1306,12 @@ export class GameSimulation {
     // 5. Daily Midnight Pulse (00:00)
     if (newDay) {
       this.updateSeasonAndWeather();
+      // Synchronize same-day season modifiers, trade route flow, and commodity spot prices
+      // BEFORE tickLogisticsDaily / tickEconomyDaily so imports and prices reflect live corridor conditions
+      if (s.livingRealm) {
+        applySeasonEnvironmentPass(s);
+        runProductionEconomyPass(s, this.graph, { priceAndFlowSyncOnly: true });
+      }
       const mods = this.getActiveSkillModifiers();
       const loc = this.graph.getNode(s.logistics.playerParty.locationId);
       const isMountain = loc ? ['mountain_keep', 'mountain_pass', 'glacier_peak', 'cliff_pass'].includes(loc.terrain) : true;
@@ -1080,6 +1402,7 @@ export class GameSimulation {
       pp.routeIndex++;
       pp.edgeProgressKm = 0;
       pp.locationId = toId;
+      pp.currentNodeId = toId;
       pp.x = toNode.x;
       pp.y = toNode.y;
       this.awardSkillXp('logistics', 4);
@@ -1190,21 +1513,21 @@ export class GameSimulation {
   applyBattleAftermath(aftermath) {
     if (!aftermath) return { ok: false, message: 'No battle aftermath recorded.' };
     const s = this.state;
-    const battleId = aftermath.battleId || aftermath.id || null;
     if (!Array.isArray(s.meta.appliedBattleIds)) {
       s.meta.appliedBattleIds = [];
     }
-    if (battleId && s.meta.appliedBattleIds.includes(battleId)) {
+    const explicitId = aftermath.battleId || aftermath.id || null;
+    if (explicitId && s.meta.appliedBattleIds.includes(explicitId)) {
       return {
         ok: false,
         duplicate: true,
-        message: `Battle aftermath (${battleId}) has already been applied.`,
+        message: `Battle aftermath (${explicitId}) has already been applied.`,
         pendingAftermath: s.politics.pendingBattleAftermath
       };
     }
-    if (battleId) {
-      s.meta.appliedBattleIds.push(battleId);
-    }
+    s.meta.battleSequence = (s.meta.battleSequence || 0) + 1;
+    const battleId = explicitId || `battle_campaign_seq${s.meta.battleSequence}_h${s.meta.totalHoursElapsed || 0}`;
+    s.meta.appliedBattleIds.push(battleId);
 
     const lossSync = applyTacticalAftermath(s.logistics, aftermath);
     s.economy.treasurySM += aftermath.ransomValueSM || 0;
@@ -1222,8 +1545,9 @@ export class GameSimulation {
     const nobleRansomBonusSM = nobleCaptives * 220;
 
     s.politics.pendingBattleAftermath = {
-      id: battleId || `aftermath_${s.meta.totalHoursElapsed}_${(s.meta.battlesWon || 0) + (s.meta.battlesLost || 0)}`,
-      battleId: battleId || null,
+      id: battleId,
+      battleId,
+      battleSequence: s.meta.battleSequence,
       title: label,
       outcome: aftermath.outcome || 'victory',
       fatalities: lossSync.fatalities,
@@ -1291,7 +1615,7 @@ export class GameSimulation {
     this.evaluateCampaignEndings();
     this.emit('battleAftermath', s.politics.pendingBattleAftermath);
     this.emit('stateChanged', s);
-    return { ok: true, message, lossSync, pendingAftermath: s.politics.pendingBattleAftermath };
+    return { ok: true, battleId, message, lossSync, pendingAftermath: s.politics.pendingBattleAftermath };
   }
 
   resolveBattleAftermath(choiceId) {
@@ -1313,12 +1637,13 @@ export class GameSimulation {
       return { ok: false, message: 'Insufficient Medicine Chests in baggage train for field triage.' };
     }
 
-    if (eff.treasurySM) s.economy.treasurySM = Math.max(0, s.economy.treasurySM + eff.treasurySM);
+    if (eff.treasurySM) s.economy.treasurySM += eff.treasurySM;
     if (eff.medicineChests) bb.medicineChests = Math.max(0, (bb.medicineChests || 0) + eff.medicineChests);
     if (eff.woundedRecovered) {
       const actualSaved = Math.min(bb.wounded || 0, eff.woundedRecovered);
       bb.wounded = Math.max(0, (bb.wounded || 0) - actualSaved);
       bb.mobilizedStrength = Math.min(bb.totalSworn, bb.mobilizedStrength + actualSaved);
+      reconcileBlackBannerCompanies(bb);
       this.awardSkillXp('medicine', 18);
     }
     if (eff.honour) s.morality.honour = Math.max(-100, Math.min(100, s.morality.honour + eff.honour));
@@ -1457,18 +1782,20 @@ export class GameSimulation {
     const cassianRec = s.npcMemories?.cassian_garamov;
     const cassianExposed = Boolean(s.politics.veiledCourtExposed) && (cassianRec?.trust ?? 50) <= 30;
     const grain = s.economy.grainStoresT || 0;
-    const treasury = s.economy.treasurySM || 0;
+    const rawTreasury = Number(s.economy.treasurySM || 0);
+    const rawDebt = Math.max(0, Number(s.economy.debtSM || 0));
+    const netTreasury = rawTreasury < 0 ? -Math.max(Math.abs(rawTreasury), rawDebt) : (rawTreasury - rawDebt);
 
     let unlocked = null;
-    if (grain <= 0 && (s.logistics.blackBanner.morale || 0) <= 18 && treasury < -15000) {
+    if (grain <= 0 && (s.logistics.blackBanner.morale || 0) <= 18 && netTreasury < -15000) {
       unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'winter_famine_collapse');
     } else if (electorVotes >= 4) {
       unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'crown_recognition');
     } else if (cassianExposed) {
       unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'shadow_reckoning');
-    } else if (treasury >= 150000 && grain >= 2200) {
+    } else if (netTreasury >= 150000 && grain >= 2200) {
       unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'velden_compact');
-    } else if (days >= 90 && closedPermits && grain >= 1500 && treasury >= 0) {
+    } else if (days >= 90 && closedPermits && grain >= 1500 && netTreasury >= 0) {
       unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'northern_bastion');
     }
 
@@ -1482,14 +1809,15 @@ export class GameSimulation {
       this.emit('endingUnlocked', s.meta.ending);
     }
 
+    const famineCollapsed = Boolean(s.meta.ending?.id === 'winter_famine_collapse' || (grain <= 0 && (s.logistics.blackBanner.morale || 0) <= 18 && netTreasury < -15000));
     return {
       currentEnding: s.meta.ending || null,
       progress: [
         { id: 'crown_recognition', label: 'High Throne Recognition', status: `${electorVotes} / 4 Electors`, met: electorVotes >= 4 },
-        { id: 'northern_bastion', label: 'Northern Bastion (90d Compact)', status: `Day ${days + 1} / 90`, met: days >= 90 && closedPermits && grain >= 1500 },
+        { id: 'northern_bastion', label: 'Northern Bastion (90d Compact)', status: `Day ${days + 1} / 90`, met: days >= 90 && closedPermits && grain >= 1500 && netTreasury >= 0 },
         { id: 'shadow_reckoning', label: 'Blood-Ledger Unmasked', status: cassianExposed ? 'Exposed' : 'Hidden', met: cassianExposed },
-        { id: 'velden_compact', label: 'Sea-Trade Arbiter', status: `${Math.round(treasury).toLocaleString()} / 150,000 SM`, met: treasury >= 150000 && grain >= 2200 },
-        { id: 'winter_famine_collapse', label: 'Winter Famine Risk', status: grain > 1200 ? 'Secure' : 'Critical', met: false }
+        { id: 'velden_compact', label: 'Sea-Trade Arbiter', status: `${Math.round(netTreasury).toLocaleString()} / 150,000 SM`, met: netTreasury >= 150000 && grain >= 2200 },
+        { id: 'winter_famine_collapse', label: 'Winter Famine Risk', status: famineCollapsed ? 'Collapsed' : (grain <= 400 || netTreasury < 0 ? 'Critical' : grain > 1200 ? 'Secure' : 'Strained'), met: famineCollapsed }
       ]
     };
   }
@@ -1739,7 +2067,8 @@ export class GameSimulation {
     // Restore deterministic RNG stream position
     this._initSeededRng(this.state.meta.seed, this.state.meta.rngCalls || 0);
 
-    // Recompute budget & reservist labor penalty so derived economy metrics match hydrated state
+    // Reconcile Black Banner company rosters and recompute budget & reservist labor penalty
+    reconcileBlackBannerCompanies(this.state.logistics.blackBanner);
     recalculateBudgetProjection(this.state.economy, this.state.logistics);
 
     this.emit('stateChanged', this.state);

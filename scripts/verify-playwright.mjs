@@ -12,7 +12,9 @@
  */
 
 import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
@@ -21,6 +23,149 @@ const NODE_MAJOR = Number(process.versions.node.split('.')[0] || 0);
 if (NODE_MAJOR < 20) {
   throw new Error(`Node.js 20+ is required for verify-playwright.mjs (running ${process.versions.node}).`);
 }
+
+/**
+ * Zero-dependency RFC 6455 WebSocket client fallback for Node 20 environments
+ * where globalThis.WebSocket is not enabled by default.
+ */
+class MinimalRfc6455WebSocket {
+  constructor(urlStr) {
+    this.url = new URL(urlStr);
+    this.listeners = { open: [], message: [], error: [], close: [] };
+    this.socket = null;
+    this._buffer = Buffer.alloc(0);
+    this._connect();
+  }
+
+  addEventListener(type, fn, opts = {}) {
+    if (!this.listeners[type]) this.listeners[type] = [];
+    this.listeners[type].push({ fn, once: Boolean(opts?.once) });
+  }
+
+  _emit(type, event) {
+    const list = this.listeners[type] || [];
+    this.listeners[type] = list.filter(item => !item.once);
+    for (const item of list) {
+      try { item.fn(event); } catch {}
+    }
+  }
+
+  _connect() {
+    const key = crypto.randomBytes(16).toString('base64');
+    const req = http.request({
+      hostname: this.url.hostname,
+      port: this.url.port || 80,
+      path: `${this.url.pathname}${this.url.search}`,
+      headers: {
+        Connection: 'Upgrade',
+        Upgrade: 'websocket',
+        'Sec-WebSocket-Key': key,
+        'Sec-WebSocket-Version': '13'
+      }
+    });
+
+    req.on('upgrade', (_res, socket, head) => {
+      this.socket = socket;
+      if (head && head.length > 0) {
+        this._onData(head);
+      }
+      socket.on('data', (chunk) => this._onData(chunk));
+      socket.on('error', (err) => this._emit('error', err));
+      socket.on('close', () => this._emit('close', {}));
+      this._emit('open', {});
+    });
+
+    req.on('error', (err) => this._emit('error', err));
+    req.end();
+  }
+
+  _onData(chunk) {
+    this._buffer = Buffer.concat([this._buffer, chunk]);
+    while (this._buffer.length >= 2) {
+      const b0 = this._buffer[0];
+      const b1 = this._buffer[1];
+      const opcode = b0 & 0x0f;
+      const masked = (b1 & 0x80) !== 0;
+      let payloadLen = b1 & 0x7f;
+      let offset = 2;
+
+      if (payloadLen === 126) {
+        if (this._buffer.length < 4) return;
+        payloadLen = this._buffer.readUInt16BE(2);
+        offset = 4;
+      } else if (payloadLen === 127) {
+        if (this._buffer.length < 10) return;
+        payloadLen = Number(this._buffer.readBigUInt64BE(2));
+        offset = 10;
+      }
+
+      const maskLen = masked ? 4 : 0;
+      if (this._buffer.length < offset + maskLen + payloadLen) return;
+
+      let payload = this._buffer.subarray(offset + maskLen, offset + maskLen + payloadLen);
+      if (masked) {
+        const mask = this._buffer.subarray(offset, offset + 4);
+        payload = Buffer.from(payload);
+        for (let i = 0; i < payload.length; i++) {
+          payload[i] ^= mask[i & 3];
+        }
+      }
+      this._buffer = this._buffer.subarray(offset + maskLen + payloadLen);
+
+      if (opcode === 0x01 || opcode === 0x02) {
+        this._emit('message', { data: payload.toString('utf8') });
+      } else if (opcode === 0x08) {
+        this.close();
+        return;
+      } else if (opcode === 0x09) {
+        this._sendFrame(0x0a, payload);
+      }
+    }
+  }
+
+  _sendFrame(opcode, payloadBuf) {
+    if (!this.socket || this.socket.destroyed) return;
+    const len = payloadBuf.length;
+    let header;
+    if (len < 126) {
+      header = Buffer.alloc(2);
+      header[0] = 0x80 | opcode;
+      header[1] = 0x80 | len;
+    } else if (len < 65536) {
+      header = Buffer.alloc(4);
+      header[0] = 0x80 | opcode;
+      header[1] = 0x80 | 126;
+      header.writeUInt16BE(len, 2);
+    } else {
+      header = Buffer.alloc(10);
+      header[0] = 0x80 | opcode;
+      header[1] = 0x80 | 127;
+      header.writeBigUInt64BE(BigInt(len), 2);
+    }
+    const mask = crypto.randomBytes(4);
+    const maskedPayload = Buffer.alloc(len);
+    for (let i = 0; i < len; i++) {
+      maskedPayload[i] = payloadBuf[i] ^ mask[i & 3];
+    }
+    this.socket.write(Buffer.concat([header, mask, maskedPayload]));
+  }
+
+  send(data) {
+    const buf = Buffer.from(String(data), 'utf8');
+    this._sendFrame(0x01, buf);
+  }
+
+  close() {
+    try {
+      this.socket?.end();
+      this.socket?.destroy();
+    } catch {}
+  }
+}
+
+const WSImpl = typeof globalThis.WebSocket === 'function'
+  ? globalThis.WebSocket
+  : MinimalRfc6455WebSocket;
 
 const TEST_PORT = Number(process.env.VERIFY_PORT || 3199);
 const CDP_PORT = Number(process.env.VERIFY_CDP_PORT || 9235);
@@ -93,7 +238,7 @@ async function waitForHttp(url, timeoutMs = 10000) {
 
 class CDPSession {
   constructor(wsUrl) {
-    this.ws = new WebSocket(wsUrl);
+    this.ws = new WSImpl(wsUrl);
     this.seq = 0;
     this.pending = new Map();
     this.events = [];

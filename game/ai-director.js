@@ -8,8 +8,9 @@
  *   5. Frontier Scout / Raider (probing passes or Hollow Crown whispers)
  */
 
-import { CANON_SETTLEMENTS, POLITIES } from './canon-data.js';
+import { CANON_SETTLEMENTS, POLITIES, resolveLocationId } from './canon-data.js';
 import { MARCH_RATES_KM_DAY } from './logistics.js';
+import { computeHostileBlockedNodesForPolity, resolvePartyLocation } from './living-realm.js';
 
 export function createInitialAutonomousParties(graph) {
   const byId = id => graph.getNode(id);
@@ -26,6 +27,7 @@ export function createInitialAutonomousParties(graph) {
       x: start.x,
       y: start.y,
       currentNodeId: cfg.startNodeId,
+      locationId: cfg.startNodeId,
       route: plan ? plan.path : [cfg.startNodeId],
       routeIndex: 0,
       edgeProgressKm: 0,
@@ -162,6 +164,13 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
   const notifications = [];
 
   for (const p of parties) {
+    // Keep currentNodeId and locationId unified
+    const resolvedNode = resolveLocationId(p.currentNodeId || p.locationId || p.startNodeId);
+    if (resolvedNode) {
+      p.currentNodeId = resolvedNode;
+      p.locationId = resolvedNode;
+    }
+
     if ((p.delayedHours || 0) > 0) {
       p.delayedHours--;
       continue;
@@ -183,7 +192,7 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
         const nextTarget = p.loopTargets[(currIdx + 1) % p.loopTargets.length];
         const plan = graph.findPath(p.currentNodeId, nextTarget, {
           polityId: p.polityId,
-          hasDomainPermit: !!p.hasDomainPermit,
+          hasDomainPermit: !!p.hasDomainPermit || Boolean(state?.politics?.domainPermits?.includes(p.polityId)),
           isWinter
         });
         if (plan && plan.path.length > 1) {
@@ -226,6 +235,7 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
       p.routeIndex++;
       p.edgeProgressKm = 0;
       p.currentNodeId = toId;
+      p.locationId = toId;
       p.x = toNode.x;
       p.y = toNode.y;
     } else {
@@ -314,16 +324,32 @@ export function tickDailyFactionAI(state, graph, rng) {
 
 /**
  * Intercept or shadow a courier party via Master Odran Voss's intelligence network.
+ * Uses a deterministic campaign-scoped sequence (never Date.now()).
  */
 export function interceptCourierParty(state, partyId) {
-  const party = state.parties.find(p => p.id === partyId);
+  const party = (state.parties || []).find(p => p.id === partyId);
   if (!party) return null;
   if (!state.politics.interceptedDispatches) state.politics.interceptedDispatches = [];
+  if (!state.meta) state.meta = {};
+
+  const currentDay = (state.meta.totalDaysElapsed || 0) + 1;
+  const loc = resolvePartyLocation(party);
+  const interceptKey = `${party.id}_d${currentDay}_${loc.nodeId || 'route'}`;
+  if (state.politics.interceptedDispatches.some(d => d.interceptKey === interceptKey)) {
+    return null;
+  }
+
+  state.meta.interceptSequence = (state.meta.interceptSequence || 0) + 1;
+  const seq = state.meta.interceptSequence;
   const doc = {
-    id: `intel_${Date.now()}`,
+    id: `intel_d${currentDay}_s${seq}_${party.id}`,
+    interceptKey,
+    sequence: seq,
+    partyId: party.id,
     partyName: party.name,
     polityId: party.polityId,
-    day: (state.meta.totalDaysElapsed || 0) + 1,
+    locationId: loc.nodeId,
+    day: currentDay,
     reliability: 'VERIFIED_DOCUMENT',
     summary: party.payload?.summary || `Intercepted sealed waybill from ${party.name} carrying ${party.cargo || 'diplomatic dispatches'}.`
   };
@@ -334,18 +360,46 @@ export function interceptCourierParty(state, partyId) {
 
 /**
  * Weekly Utility-AI Grand Strategy Evaluation:
- * Scores Elector influence shifts, rival military movements, and checks supply encirclements.
+ * Scores Elector influence shifts, rival military movements, and checks supply encirclements
+ * using real world-state-derived hostile nodes, active sieges, and Closed-Frontier rules.
  */
 export function tickUtilityAIWeekly(state, graph, rng) {
   const events = [];
+  const isWinter = Boolean(state.weather?.isWinter);
+  const domainPermits = state.politics?.domainPermits || [];
 
-  // Check supply connections for armies
-  const hostileNodes = new Set();
-  for (const p of state.parties) {
+  // Check supply connections for armies using real world-state-derived obstacles
+  for (const p of (state.parties || [])) {
     if (p.archetype === 'army' || p.archetype === 'raider') {
+      const loc = resolvePartyLocation(p);
+      const nodeId = loc.nodeId || p.currentNodeId || p.locationId;
       const polity = POLITIES.find(x => x.id === p.polityId);
-      const supplySources = polity ? [polity.capitalId] : ['valedorn_city'];
-      p.inSupply = graph.hasSupplyConnection(p.currentNodeId, supplySources, hostileNodes);
+      const supplySources = polity && polity.capitalId ? [polity.capitalId] : ['valedorn_city'];
+      const hostileNodes = computeHostileBlockedNodesForPolity(state, graph, p.polityId, nodeId);
+      const hasPermit = p.polityId === 'garamov_domain' || Boolean(p.hasDomainPermit) || domainPermits.includes(p.polityId);
+
+      let connected = false;
+      for (const srcId of supplySources) {
+        if (srcId === nodeId && !hostileNodes.has(nodeId)) {
+          connected = true;
+          break;
+        }
+        if (hostileNodes.has(srcId)) continue;
+        const plan = graph.findPath(nodeId, srcId, {
+          polityId: p.polityId,
+          hasDomainPermit: hasPermit,
+          isWinter,
+          blockedNodes: hostileNodes
+        });
+        if (plan && Array.isArray(plan.path) && plan.path.length > 0) {
+          const blockedIntermediate = plan.path.some(nid => nid !== nodeId && hostileNodes.has(nid));
+          if (!blockedIntermediate) {
+            connected = true;
+            break;
+          }
+        }
+      }
+      p.inSupply = connected;
     }
   }
 

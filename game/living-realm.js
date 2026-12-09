@@ -653,6 +653,155 @@ export function makeDirectedEdgeKey(fromId, toId) {
   return `${fromId}->${toId}`;
 }
 
+/**
+ * Single authoritative party location resolver used across movement, trade routes,
+ * military supply reachability, AI routing, and invariant validation.
+ * Keeps `currentNodeId` and `locationId` synchronized whenever a party object is inspected.
+ */
+export function resolvePartyLocation(party) {
+  if (!party || typeof party !== 'object') {
+    return {
+      nodeId: null,
+      fromNodeId: null,
+      toNodeId: null,
+      targetNodeId: null,
+      inTransit: false,
+      atNode: false,
+      edgeProgressKm: 0
+    };
+  }
+  const nodeId = party.currentNodeId || party.locationId || party.startNodeId || null;
+  if (nodeId) {
+    party.currentNodeId = nodeId;
+    party.locationId = nodeId;
+  }
+  const route = Array.isArray(party.route) ? party.route : [];
+  const routeIndex = Number.isFinite(party.routeIndex) ? party.routeIndex : 0;
+  const inTransit = route.length >= 2 && routeIndex >= 0 && routeIndex < route.length - 1;
+  const fromNodeId = inTransit ? (route[routeIndex] || nodeId) : nodeId;
+  const toNodeId = inTransit ? (route[routeIndex + 1] || null) : null;
+  const targetNodeId = party.targetNodeId || (inTransit ? route[route.length - 1] : null);
+  const edgeProgressKm = Number(party.edgeProgressKm || 0);
+  return {
+    nodeId,
+    fromNodeId,
+    toNodeId,
+    targetNodeId,
+    inTransit,
+    atNode: Boolean(nodeId) && (!inTransit || edgeProgressKm <= 0.01),
+    edgeProgressKm
+  };
+}
+
+/**
+ * Determine whether two polities are actively hostile (war, Hollow Crown raiders,
+ * or active embargo when includeEmbargo is true). Peaceful or rival polities without
+ * an active war pact are NOT treated as automatically militarily hostile.
+ */
+export function arePolitiesHostile(state, polityA, polityB, includeEmbargo = false) {
+  if (!polityA || !polityB || polityA === polityB) return false;
+  if (polityA === 'hollow_crown' || polityB === 'hollow_crown') return true;
+  const pacts = state?.livingRealm?.diplomaticPacts || [];
+  for (const p of pacts) {
+    if (p.status !== 'active' || !Array.isArray(p.parties)) continue;
+    if (!p.parties.includes(polityA) || !p.parties.includes(polityB)) continue;
+    if (p.type === 'war') return true;
+    if (includeEmbargo && p.type === 'trade_embargo') return true;
+  }
+  return false;
+}
+
+/**
+ * Determine whether a world party is hostile to a given polity or node jurisdiction.
+ * Peaceful foreign armies outside closed-frontier violations do NOT trigger false hostility.
+ */
+export function isPartyHostileToPolity(state, party, targetPolityId = 'garamov_domain', options = {}) {
+  if (!party || typeof party !== 'object') return false;
+  if (party.archetype === 'raider' || party.stance === 'hostile' || party.polityId === 'hollow_crown') {
+    return true;
+  }
+  const partyPolity = party.polityId || null;
+  if (!partyPolity || partyPolity === targetPolityId) return false;
+  if (arePolitiesHostile(state, partyPolity, targetPolityId, Boolean(options.includeEmbargo))) {
+    return true;
+  }
+  // Foreign military column trespassing inside the closed Garamov Domain without a lawful permit
+  if (
+    targetPolityId === 'garamov_domain' &&
+    party.archetype === 'army' &&
+    options.isDomainNode &&
+    !(state?.politics?.domainPermits || []).includes(partyPolity)
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Shared authoritative computation of blocked/hostile ProvinceGraph nodes for a polity.
+ * Used identically by military supply reachability (runMilitaryLogisticsPass) and
+ * autonomous AI movement planning (tickUtilityAIWeekly).
+ */
+export function computeHostileBlockedNodesForPolity(state, graph, polityId = 'garamov_domain', currentPartyNodeId = null) {
+  const blocked = new Set();
+  if (!state) return blocked;
+  const activeSieges = state.logistics?.activeSieges || {};
+  const settlementStates = state.livingRealm?.settlementStates || {};
+  const permits = state.politics?.domainPermits || [];
+  const parties = state.parties || [];
+
+  // 1. Active siege lines block transit and supply through that node (except leaving current node)
+  for (const [sid, siege] of Object.entries(activeSieges)) {
+    if (siege && siege.active !== false && sid !== currentPartyNodeId) {
+      blocked.add(sid);
+    }
+  }
+
+  // 2. Settlements owned by polities at active war (or closed-frontier interior for unauthorized foreign polities)
+  for (const [sid, st] of Object.entries(settlementStates)) {
+    if (sid === currentPartyNodeId) continue;
+    if (st?.ownerPolityId && arePolitiesHostile(state, polityId, st.ownerPolityId, false)) {
+      blocked.add(sid);
+    }
+    if (
+      polityId !== 'garamov_domain' &&
+      !permits.includes(polityId) &&
+      graph?.getNode?.(sid)?.isDomainInterior
+    ) {
+      blocked.add(sid);
+    }
+  }
+
+  // 3. Nodes occupied by an active hostile army or raider band
+  for (const pt of parties) {
+    if (!pt || (pt.archetype !== 'army' && pt.archetype !== 'raider' && pt.stance !== 'hostile')) continue;
+    const loc = resolvePartyLocation(pt);
+    const nodeId = loc.nodeId;
+    if (!nodeId || nodeId === currentPartyNodeId) continue;
+    const isDomainNode = Boolean(
+      settlementStates[nodeId]?.ownerPolityId === 'garamov_domain' ||
+      graph?.getNode?.(nodeId)?.polityId === 'garamov_domain'
+    );
+    if (isPartyHostileToPolity(state, pt, polityId, { isDomainNode })) {
+      blocked.add(nodeId);
+    }
+  }
+
+  // 4. For non-player polities hostile to Garamov Domain, Eldar's Black Banner position also blocks enemy supply/transit
+  if (polityId !== 'garamov_domain') {
+    const ppLoc = resolvePartyLocation(state.logistics?.playerParty);
+    if (
+      ppLoc.nodeId &&
+      ppLoc.nodeId !== currentPartyNodeId &&
+      (arePolitiesHostile(state, polityId, 'garamov_domain', false) || polityId === 'hollow_crown')
+    ) {
+      blocked.add(ppLoc.nodeId);
+    }
+  }
+
+  return blocked;
+}
+
 function computeDistanceKm(graph, fromNodeId, toNodeId) {
   if (!fromNodeId || !toNodeId || fromNodeId === toNodeId) return 0;
   if (graph && typeof graph.findPath === 'function') {
@@ -685,6 +834,7 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
       currentFlowRatio: 1.0,
       status: 'open', // open | strained | disrupted | blockaded
       disruptionReason: null,
+      disruptedDays: 0,
       pricePressurePct: 0,
       criticalForDomain: r.criticalForDomain
     };
@@ -865,6 +1015,7 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
         cooldownKey: 'opening_dawn_watch'
       }
     ],
+    archivedCausalEventIndex: {},
     eventCooldowns: { opening_dawn_watch: 9999 },
     lastTickReport: {
       day: 1,
@@ -964,13 +1115,64 @@ export function getDirectedRelationship(state, fromId, toId) {
  * Also syncs downward into state.npcMemories[fromId] when toId === 'eldar_garamov'.
  */
 export function recordDirectedRelationshipDelta(state, fromId, toId, deltas = {}, modifier = null) {
+  if (!state || !fromId || !toId) return null;
+
+  // Ensure player-facing npcMemories record exists BEFORE getDirectedRelationship reads it
+  // so lazy edge creation starts from the pre-delta baseline rather than double-applying.
+  let rec = null;
+  if (toId === 'eldar_garamov') {
+    if (!state.npcMemories || typeof state.npcMemories !== 'object') {
+      state.npcMemories = {};
+    }
+    const ch = CANON_CHARACTERS.find(c => c.id === fromId);
+    const initRel = ch?.initialRelation || { trust: 50, standing: 50, deterrence: 50 };
+    if (!state.npcMemories[fromId]) {
+      state.npcMemories[fromId] = {
+        trust: initRel.trust ?? 50,
+        standing: initRel.standing ?? 50,
+        deterrence: initRel.deterrence ?? 50,
+        respect: Math.round(((initRel.trust ?? 50) + (initRel.standing ?? 50)) * 0.5),
+        loyalty: ch?.polityId === 'garamov_domain' ? 76 : 42,
+        affection: fromId === 'aliya_jamiyeva' ? 90 : 42,
+        fear: Math.round((initRel.deterrence ?? 50) * 0.55),
+        resentment: Math.max(0, 60 - Math.round((initRel.trust ?? 50) * 0.6)),
+        interactions: 0,
+        memories: [],
+        shortTerm: [],
+        episodic: [],
+        semanticMemories: [],
+        archiveLog: [],
+        longTermSummary: '',
+        turnCount: 0,
+        opinionModifiers: []
+      };
+    }
+    rec = state.npcMemories[fromId];
+  }
+
   const edge = getDirectedRelationship(state, fromId, toId);
   if (!edge) return null;
 
+  const derivedRespectDelta = Number.isFinite(deltas.respect)
+    ? deltas.respect
+    : (Number.isFinite(deltas.standing) ? Math.round(deltas.standing * 0.5) : 0);
+  const derivedFearDelta = Number.isFinite(deltas.fear)
+    ? deltas.fear
+    : (Number.isFinite(deltas.deterrence) ? Math.round(deltas.deterrence * 0.6) : 0);
+
+  const effectiveDeltas = {
+    trust: Number.isFinite(deltas.trust) ? deltas.trust : 0,
+    loyalty: Number.isFinite(deltas.loyalty) ? deltas.loyalty : 0,
+    affection: Number.isFinite(deltas.affection) ? deltas.affection : 0,
+    respect: derivedRespectDelta,
+    fear: derivedFearDelta,
+    rivalry: Number.isFinite(deltas.rivalry) ? deltas.rivalry : (Number.isFinite(deltas.resentment) ? deltas.resentment : 0)
+  };
+
   const axes = ['trust', 'loyalty', 'affection', 'respect', 'fear', 'rivalry'];
   for (const ax of axes) {
-    if (Number.isFinite(deltas[ax])) {
-      edge[ax] = clamp(Math.round(edge[ax] + deltas[ax]), 0, 100);
+    if (Number.isFinite(effectiveDeltas[ax]) && effectiveDeltas[ax] !== 0) {
+      edge[ax] = clamp(Math.round(edge[ax] + effectiveDeltas[ax]), 0, 100);
     }
   }
   if (modifier && modifier.label) {
@@ -993,28 +1195,97 @@ export function recordDirectedRelationshipDelta(state, fromId, toId, deltas = {}
   }
 
   // Keep player-facing npcMemories synchronized when an NPC's attitude toward Eldar changes
-  if (toId === 'eldar_garamov' && state.npcMemories?.[fromId]) {
-    const rec = state.npcMemories[fromId];
+  if (toId === 'eldar_garamov' && rec) {
     rec.trust = edge.trust;
+    if (Number.isFinite(deltas.standing) && deltas.standing !== 0) {
+      rec.standing = clamp(Math.round((rec.standing ?? 50) + deltas.standing), 0, 100);
+    }
+    if (Number.isFinite(deltas.deterrence) && deltas.deterrence !== 0) {
+      rec.deterrence = clamp(Math.round((rec.deterrence ?? 50) + deltas.deterrence), 0, 100);
+    }
     rec.loyalty = edge.loyalty;
     rec.affection = edge.affection;
     rec.respect = edge.respect;
     rec.fear = edge.fear;
-    if (Number.isFinite(deltas.rivalry) && deltas.rivalry > 0) {
-      rec.resentment = clamp((rec.resentment ?? 10) + Math.round(deltas.rivalry * 0.7), 0, 100);
+    if (Number.isFinite(effectiveDeltas.rivalry) && effectiveDeltas.rivalry !== 0) {
+      rec.resentment = clamp((rec.resentment ?? 10) + Math.round(effectiveDeltas.rivalry * 0.7), 0, 100);
+    }
+    if (modifier && modifier.label) {
+      if (!Array.isArray(rec.opinionModifiers)) rec.opinionModifiers = [];
+      const existingOp = rec.opinionModifiers.find(m => m.label === modifier.label);
+      if (existingOp) {
+        existingOp.value = clamp((existingOp.value ?? existingOp.delta ?? 0) + (modifier.delta || 0), -50, 50);
+      } else {
+        rec.opinionModifiers.unshift({
+          label: modifier.label,
+          value: Math.round(Number(modifier.delta) || 0),
+          decayPerMonth: Number.isFinite(modifier.decayPerMonth) ? modifier.decayPerMonth : 1
+        });
+        if (rec.opinionModifiers.length > 8) rec.opinionModifiers.length = 8;
+      }
     }
   }
   return edge;
 }
 
+function classifyMemoryTopicCategory(kind = '', summary = '', tags = []) {
+  const hay = `${kind} ${summary} ${(tags || []).join(' ')}`.toLowerCase();
+  if (/\b(oath|promise|pledge|vow|swear|sworn|word|compact|covenant|betray|breach|broken)\b/.test(hay)) {
+    return 'oath_and_promises';
+  }
+  if (/\b(grain|wheat|barley|convoy|caravan|tariff|toll|market|merchant|trade|silver|sm|loan|debt|storehouse|famine)\b/.test(hay)) {
+    return 'trade_and_grain';
+  }
+  if (/\b(border|frontier|treaty|permit|pact|embargo|truce|corridor|crossing|watchtower)\b/.test(hay)) {
+    return 'border_and_treaty';
+  }
+  if (/\b(siege|battle|march|garrison|banner|levy|sortie|ambush|relief|casualt|army)\b/.test(hay)) {
+    return 'martial_campaign';
+  }
+  if (/\b(marriage|betrothal|heir|bloodline|kin|cousin|aliyah|aliya|dynast|house)\b/.test(hay)) {
+    return 'dynastic_bond';
+  }
+  if (/\b(elector|crown|throne|vote|cipher|secret|spy|veiled|court|legitimacy|warrant)\b/.test(hay)) {
+    return 'court_intrigue';
+  }
+  return 'general_campaign';
+}
+
 /**
  * Write a structured, bounded two-tier episodic memory directly into an NPC's record
- * and consolidate high-salience items into semanticMemories[].
+ * and consolidate related experiences, promise resolutions, and contradictions into semanticMemories[].
  */
 export function writeNpcEpisodicMemory(state, npcId, entry) {
-  if (!state?.npcMemories || !npcId || !entry?.summary) return null;
+  if (!state || !npcId || !entry?.summary) return null;
+  if (!state.npcMemories || typeof state.npcMemories !== 'object') {
+    state.npcMemories = {};
+  }
+  if (!state.npcMemories[npcId]) {
+    const ch = CANON_CHARACTERS.find(c => c.id === npcId);
+    const initRel = ch?.initialRelation || { trust: 50, standing: 50, deterrence: 50 };
+    state.npcMemories[npcId] = {
+      id: npcId,
+      trust: initRel.trust ?? 50,
+      standing: initRel.standing ?? 50,
+      deterrence: initRel.deterrence ?? 50,
+      respect: Math.round(((initRel.trust ?? 50) + (initRel.standing ?? 50)) * 0.5),
+      loyalty: ch?.polityId === 'garamov_domain' ? 76 : 42,
+      affection: npcId === 'aliya_jamiyeva' ? 90 : 42,
+      fear: Math.round((initRel.deterrence ?? 50) * 0.55),
+      resentment: Math.max(0, 60 - Math.round((initRel.trust ?? 50) * 0.6)),
+      interactions: 0,
+      memories: [],
+      shortTerm: [],
+      episodic: [],
+      semanticMemories: [],
+      archiveLog: [],
+      archiveIndex: {},
+      longTermSummary: '',
+      turnCount: 0,
+      opinionModifiers: []
+    };
+  }
   const rec = state.npcMemories[npcId];
-  if (!rec) return null;
   if (!Array.isArray(rec.episodic)) rec.episodic = [];
   if (!Array.isArray(rec.semanticMemories)) rec.semanticMemories = [];
   if (!Array.isArray(rec.memories)) rec.memories = [];
@@ -1023,22 +1294,50 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
   const tick = entry.tick ?? (state.livingRealm?.tickCounter || 0);
   const salience = clamp(Number(entry.salience ?? 0.65), 0.1, 1.0);
   const emotionalImpact = clamp(Number(entry.emotionalImpact ?? 0), -1.0, 1.0);
+  const kind = String(entry.kind || 'WORLD_EVENT').toUpperCase();
+  const tags = Array.isArray(entry.tags) ? [...entry.tags] : ['campaign'];
+  const summary = String(entry.summary).slice(0, 220);
+  const topicCategory = entry.topicCategory || classifyMemoryTopicCategory(kind, summary, tags);
+  const beliefKey = entry.beliefKey || `${npcId}_${topicCategory}`;
+
+  const lowSum = `${kind} ${summary}`.toLowerCase();
+  const isBreachEvent = ['BROKEN_PROMISE', 'BETRAYAL', 'DIPLOMATIC_PACT_BREACHED', 'FRONTIER_PERMIT_REVOKED', 'AUTONOMOUS_EMBARGO'].includes(kind)
+    || (emotionalImpact <= -0.25 && /\b(broke|broken|breach|betray|renege|violat|revok|embargo|failed to keep|abandoned)\b/.test(lowSum));
+  const isFulfilledEvent = ['PROMISE_FULFILLED', 'TREATY_HONORED', 'OATH_KEPT'].includes(kind)
+    || (emotionalImpact >= 0.2 && /\b(fulfilled|kept oath|honored promise|honoured promise|delivered as promised|kept promise)\b/.test(lowSum));
+
   const memObj = {
     id: entry.id || `ep_${npcId}_d${day}_${rec.episodic.length + 1}`,
     tick,
     day,
     issuedDay: day,
-    kind: String(entry.kind || 'WORLD_EVENT').toUpperCase(),
+    kind,
+    topicCategory,
+    beliefKey,
     actorIds: Array.isArray(entry.actorIds) ? [...entry.actorIds] : ['eldar_garamov'],
-    summary: String(entry.summary).slice(0, 220),
+    summary,
     emotionalImpact,
     salience,
     importance: salience,
     decayRate: clamp(Number(entry.decayRate ?? 0.04), 0.0, 0.25),
-    tags: Array.isArray(entry.tags) ? [...entry.tags] : ['campaign'],
+    tags,
     sourceEventId: entry.sourceEventId || null,
-    resolved: false
+    resolved: Boolean(entry.resolved),
+    resolutionStatus: entry.resolutionStatus || (kind === 'PROMISE' ? 'pending' : null)
   };
+
+  // Resolve matching prior unresolved PROMISE entries when a fulfillment or breach event arrives
+  let resolvedPriorPromise = null;
+  if (isBreachEvent || isFulfilledEvent) {
+    const unresolvedPromises = rec.episodic.filter(e => String(e.kind || '').toUpperCase() === 'PROMISE' && !e.resolved);
+    resolvedPriorPromise = unresolvedPromises.find(e => e.topicCategory === topicCategory) || unresolvedPromises[0] || null;
+    if (resolvedPriorPromise) {
+      resolvedPriorPromise.resolved = true;
+      resolvedPriorPromise.resolutionStatus = isBreachEvent ? 'broken' : 'fulfilled';
+      resolvedPriorPromise.resolvedDay = day;
+      resolvedPriorPromise.resolutionEventId = memObj.id;
+    }
+  }
 
   // Deduplicate by sourceEventId or identical summary
   if (!rec.episodic.some(e => (memObj.sourceEventId && e.sourceEventId === memObj.sourceEventId) || e.summary === memObj.summary)) {
@@ -1046,27 +1345,103 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
     rec.memories.unshift(`[Day ${day}] ${memObj.summary.slice(0, 150)}`);
   }
 
-  // Consolidate high-salience turning points into semantic long-term memory
-  if (salience >= 0.72) {
+  // True semantic consolidation: combine related experiences in the same topicCategory,
+  // elevate high-salience turning points, and track promise contradictions / reversals.
+  const relatedEpisodic = rec.episodic.filter(e => (e.topicCategory || classifyMemoryTopicCategory(e.kind, e.summary, e.tags)) === topicCategory);
+  const sameTopicCount = relatedEpisodic.length;
+  const shouldConsolidate = salience >= 0.72 || kind === 'PROMISE' || isBreachEvent || isFulfilledEvent || sameTopicCount >= 2;
+
+  if (shouldConsolidate) {
+    const polarity = emotionalImpact < -0.15 || isBreachEvent ? -1 : emotionalImpact > 0.15 || isFulfilledEvent || kind === 'PROMISE' ? 1 : 0;
+    const existingBelief = rec.semanticMemories.find(sm => sm.beliefKey === beliefKey || (sm.category && sm.category === topicCategory));
     const semSummary = `[${memObj.kind}] ${memObj.summary}`;
-    if (!rec.semanticMemories.some(sm => sm.summary === semSummary)) {
+
+    if (existingBelief) {
+      const priorPositive = (existingBelief.polarity ?? 0) > 0 || ['vow', 'promise', 'trusted_pact', 'fulfilled_oath'].includes(existingBelief.beliefType);
+      const priorNegative = (existingBelief.polarity ?? 0) < 0 || ['grudge', 'broken_oath'].includes(existingBelief.beliefType);
+      existingBelief.evidenceCount = (existingBelief.evidenceCount || 1) + 1;
+      existingBelief.lastUpdatedDay = day;
+      existingBelief.day = day;
+      existingBelief.sourceEventId = memObj.sourceEventId || existingBelief.sourceEventId;
+
+      if ((priorPositive && (isBreachEvent || emotionalImpact <= -0.3)) || (resolvedPriorPromise && isBreachEvent)) {
+        existingBelief.contradicted = true;
+        existingBelief.contradictedOnDay = day;
+        existingBelief.resolutionStatus = 'broken';
+        existingBelief.beliefType = 'broken_oath';
+        existingBelief.polarity = -1;
+        existingBelief.confidence = clamp((existingBelief.confidence || 0.75) + 0.12, 0.2, 0.99);
+        existingBelief.salience = clamp(Math.max(existingBelief.salience || 0.78, salience, 0.86), 0.1, 1.0);
+        existingBelief.summary = `[BROKEN_OATH · Contradicts Day ${existingBelief.originDay || existingBelief.day}] ${memObj.summary}`;
+      } else if (isFulfilledEvent && (resolvedPriorPromise || existingBelief.beliefType === 'vow' || existingBelief.beliefType === 'promise')) {
+        existingBelief.contradicted = false;
+        existingBelief.resolutionStatus = 'fulfilled';
+        existingBelief.beliefType = 'fulfilled_oath';
+        existingBelief.polarity = 1;
+        existingBelief.confidence = clamp((existingBelief.confidence || 0.78) + 0.1, 0.2, 0.99);
+        existingBelief.salience = clamp(Math.max(existingBelief.salience || 0.76, salience, 0.82), 0.1, 1.0);
+        existingBelief.summary = `[FULFILLED_OATH] ${memObj.summary}`;
+      } else if (priorNegative && emotionalImpact >= 0.35) {
+        existingBelief.contradicted = true;
+        existingBelief.contradictedOnDay = day;
+        existingBelief.beliefType = 'reconciled_turning_point';
+        existingBelief.polarity = 1;
+        existingBelief.confidence = clamp((existingBelief.confidence || 0.72) + 0.08, 0.2, 0.98);
+        existingBelief.salience = clamp(Math.max(existingBelief.salience || 0.74, salience), 0.1, 1.0);
+        existingBelief.summary = `[REVERSAL · Day ${day}] ${memObj.summary}`;
+      } else {
+        existingBelief.confidence = clamp((existingBelief.confidence || 0.72) + 0.07, 0.2, 0.99);
+        existingBelief.salience = clamp(Math.max(existingBelief.salience || 0.72, salience) + 0.04, 0.1, 1.0);
+        if (existingBelief.summary !== semSummary) {
+          existingBelief.summary = `[${memObj.kind} · ${existingBelief.evidenceCount}x] ${memObj.summary}`;
+        }
+      }
+    } else if (!rec.semanticMemories.some(sm => sm.summary === semSummary)) {
+      const beliefType = isBreachEvent
+        ? 'broken_oath'
+        : isFulfilledEvent
+          ? 'fulfilled_oath'
+          : kind === 'PROMISE'
+            ? 'vow'
+            : emotionalImpact < -0.35
+              ? 'grudge'
+              : emotionalImpact > 0.35
+                ? 'vow'
+                : sameTopicCount >= 2
+                  ? 'consolidated_pattern'
+                  : 'turning_point';
       rec.semanticMemories.unshift({
         id: `sem_${memObj.id}`,
+        beliefKey,
+        category: topicCategory,
+        originDay: day,
         day,
-        beliefType: emotionalImpact < -0.35 ? 'grudge' : emotionalImpact > 0.35 ? 'vow' : 'turning_point',
-        summary: semSummary,
-        salience,
+        lastUpdatedDay: day,
+        beliefType,
+        polarity,
+        confidence: clamp(0.68 + salience * 0.22 + (sameTopicCount >= 2 ? 0.06 : 0), 0.2, 0.99),
+        evidenceCount: Math.max(1, sameTopicCount),
+        contradicted: Boolean(isBreachEvent && resolvedPriorPromise),
+        resolutionStatus: isBreachEvent ? 'broken' : isFulfilledEvent ? 'fulfilled' : (kind === 'PROMISE' ? 'pending' : null),
+        summary: sameTopicCount >= 2 ? `[${memObj.kind} · ${sameTopicCount}x] ${memObj.summary}` : semSummary,
+        salience: clamp(Math.max(salience, sameTopicCount >= 2 ? 0.76 : salience), 0.1, 1.0),
         sourceEventId: memObj.sourceEventId
       });
     }
   }
 
-  // Keep memory arrays strictly bounded (salience-pruned)
+  // Keep memory arrays strictly bounded (salience-pruned, preserving unresolved promises)
   if (rec.episodic.length > 40) {
-    rec.episodic.sort((a, b) => (b.salience ?? b.importance ?? 0.5) - (a.salience ?? a.importance ?? 0.5) || (b.day ?? 0) - (a.day ?? 0));
+    rec.episodic.sort((a, b) => {
+      const aProm = String(a.kind || '').toUpperCase() === 'PROMISE' && !a.resolved ? 1 : 0;
+      const bProm = String(b.kind || '').toUpperCase() === 'PROMISE' && !b.resolved ? 1 : 0;
+      if (bProm !== aProm) return bProm - aProm;
+      return (b.salience ?? b.importance ?? 0.5) - (a.salience ?? a.importance ?? 0.5) || (b.day ?? 0) - (a.day ?? 0);
+    });
     rec.episodic.length = 40;
   }
   if (rec.semanticMemories.length > 24) {
+    rec.semanticMemories.sort((a, b) => (b.salience ?? 0.7) - (a.salience ?? 0.7) || (b.day ?? 0) - (a.day ?? 0));
     rec.semanticMemories.length = 24;
   }
   if (rec.memories.length > 40) {
@@ -1173,12 +1548,80 @@ export function isEventOnCooldown(state, cooldownKey) {
   return day < (lr.eventCooldowns?.[cooldownKey] || 0);
 }
 
-function resolveCauseEventId(state, candidateEventIds = []) {
-  const events = state?.livingRealm?.causalEvents || [];
-  for (const cid of candidateEventIds) {
-    if (cid && events.some(e => e.id === cid)) return cid;
+export function lookupCausalEventById(state, eventId) {
+  if (!eventId || !state?.livingRealm) return null;
+  const lr = state.livingRealm;
+  const active = (lr.causalEvents || []).find(e => e.id === eventId);
+  if (active) return active;
+  if (lr.archivedCausalEventIndex && lr.archivedCausalEventIndex[eventId]) {
+    return lr.archivedCausalEventIndex[eventId];
   }
   return null;
+}
+
+/**
+ * Find an eligible upstream causal parent event by checking:
+ *   1. Event type compatibility (`allowedTypes`)
+ *   2. Chronological order (`ev.day <= currentDay` and age `<= maxAgeDays`)
+ *   3. Entity / location / route overlap (`requiredEntities` or `locationId`)
+ * If no upstream event satisfies all criteria, returns null so the downstream
+ * event honestly records `causeEventId: null` rather than fabricating a false link.
+ */
+export function findEligibleCausalParent(state, criteria = {}) {
+  const lr = state?.livingRealm;
+  if (!lr) return null;
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const allowedTypes = Array.isArray(criteria.allowedTypes) && criteria.allowedTypes.length
+    ? new Set(criteria.allowedTypes)
+    : null;
+  const requiredEntities = Array.isArray(criteria.requiredEntities)
+    ? criteria.requiredEntities.filter(Boolean)
+    : [];
+  const locationId = criteria.locationId || null;
+  const maxAgeDays = Number.isFinite(criteria.maxAgeDays) ? criteria.maxAgeDays : 45;
+  const candidateIds = Array.isArray(criteria.candidateIds)
+    ? criteria.candidateIds.filter(Boolean)
+    : [];
+
+  const matchesCriteria = (ev) => {
+    if (!ev || !ev.id) return false;
+    const evDay = Number(ev.day || 1);
+    if (evDay > currentDay || currentDay - evDay > maxAgeDays) return false;
+    if (allowedTypes && !allowedTypes.has(ev.type)) return false;
+    if (requiredEntities.length > 0 || locationId) {
+      const affected = new Set(Array.isArray(ev.affectedEntities) ? ev.affectedEntities : []);
+      if (ev.originNodeId) affected.add(ev.originNodeId);
+      let hasOverlap = false;
+      if (locationId && affected.has(locationId)) {
+        hasOverlap = true;
+      }
+      if (!hasOverlap && requiredEntities.length > 0) {
+        hasOverlap = requiredEntities.some(ent => affected.has(ent));
+      }
+      if (!hasOverlap) return false;
+    }
+    return true;
+  };
+
+  // First check explicit candidate IDs (e.g., from an NPC's epistemic facts/rumors)
+  for (const cid of candidateIds) {
+    const candidate = lookupCausalEventById(state, cid);
+    if (matchesCriteria(candidate)) return candidate;
+  }
+
+  // Otherwise search recent active causal events in reverse-chronological order
+  for (const ev of (lr.causalEvents || [])) {
+    if (matchesCriteria(ev)) return ev;
+  }
+  return null;
+}
+
+function resolveCauseEventId(state, candidateEventIds = [], criteria = {}) {
+  const match = findEligibleCausalParent(state, {
+    ...criteria,
+    candidateIds: candidateEventIds
+  });
+  return match ? match.id : null;
 }
 
 export function appendCausalEvent(state, graph, ev) {
@@ -1187,16 +1630,25 @@ export function appendCausalEvent(state, graph, ev) {
   const key = ev.cooldownKey || `${ev.type}_${ev.primaryEntityId || 'realm'}`;
   if (isEventOnCooldown(state, key)) return null;
 
+  if (!lr.archivedCausalEventIndex || typeof lr.archivedCausalEventIndex !== 'object') {
+    lr.archivedCausalEventIndex = {};
+  }
+
   lr.eventSequence = (lr.eventSequence || 1) + 1;
   const id = `ev_d${day}_${lr.eventSequence}_${ev.type.toLowerCase()}`;
-  if (lr.causalEvents.some(existing => existing.id === id)) return null;
+  if (lr.causalEvents.some(existing => existing.id === id) || lr.archivedCausalEventIndex[id]) return null;
 
-  const resolvedCauseId = ev.causeEventId && lr.causalEvents.some(e => e.id === ev.causeEventId)
-    ? ev.causeEventId
+  const parentEv = ev.causeEventId ? lookupCausalEventById(state, ev.causeEventId) : null;
+  const resolvedCauseId = parentEv && parentEv.id !== id && (parentEv.day || 1) <= day
+    ? parentEv.id
     : null;
-  const rawRoots = Array.isArray(ev.rootCauses)
-    ? ev.rootCauses.filter(cid => cid && cid !== id && lr.causalEvents.some(e => e.id === cid))
-    : (resolvedCauseId ? [resolvedCauseId] : []);
+  const rawRoots = Array.isArray(ev.rootCauses) && ev.rootCauses.length
+    ? ev.rootCauses.filter(cid => {
+        if (!cid || cid === id) return false;
+        const rootEv = lookupCausalEventById(state, cid);
+        return Boolean(rootEv && (rootEv.day || 1) <= day);
+      })
+    : (resolvedCauseId ? [resolvedCauseId, ...(parentEv?.rootCauses || []).slice(0, 2)] : []);
   const dedupRoots = [...new Set(rawRoots)];
 
   const fullEvent = {
@@ -1206,6 +1658,7 @@ export function appendCausalEvent(state, graph, ev) {
     tick: lr.tickCounter || 0,
     title: ev.title,
     summary: ev.summary,
+    originNodeId: ev.originNodeId || 'blackthorne_keep',
     causeEventId: resolvedCauseId,
     rootCauses: dedupRoots,
     affectedEntities: Array.isArray(ev.affectedEntities) ? [...ev.affectedEntities] : [],
@@ -1214,7 +1667,22 @@ export function appendCausalEvent(state, graph, ev) {
   };
 
   lr.causalEvents.unshift(fullEvent);
-  if (lr.causalEvents.length > 120) lr.causalEvents.length = 120;
+  while (lr.causalEvents.length > 120) {
+    const pruned = lr.causalEvents.pop();
+    if (pruned && pruned.id) {
+      lr.archivedCausalEventIndex[pruned.id] = {
+        id: pruned.id,
+        type: pruned.type,
+        day: pruned.day,
+        tick: pruned.tick,
+        title: pruned.title,
+        originNodeId: pruned.originNodeId || null,
+        affectedEntities: Array.isArray(pruned.affectedEntities) ? [...pruned.affectedEntities] : [],
+        causeEventId: pruned.causeEventId || null,
+        rootCauses: Array.isArray(pruned.rootCauses) ? [...pruned.rootCauses] : []
+      };
+    }
+  }
   lr.eventCooldowns[key] = day + (ev.cooldownDays || 10);
 
   // Propagate to NPC epistemic knowledge over ProvinceGraph
@@ -1276,13 +1744,21 @@ export function applySeasonEnvironmentPass(state) {
 /**
  * Pass 2: Production, Trade Routes & Scarcity Economy Pass
  */
-export function runProductionEconomyPass(state, graph) {
+export function runProductionEconomyPass(state, graph, options = {}) {
   const lr = state.livingRealm;
   const eco = state.economy;
   const activeSieges = state.logistics?.activeSieges || {};
   const parties = state.parties || [];
   const permits = state.politics?.domainPermits || [];
   const winterPenalty = state.weather?.isWinter ? 0.12 : 0;
+  const priceAndFlowSyncOnly = Boolean(options.priceAndFlowSyncOnly);
+
+  // Normalize all party locations once so currentNodeId and locationId stay unified
+  const resolvedParties = parties.map(pt => ({
+    party: pt,
+    loc: resolvePartyLocation(pt)
+  }));
+  const playerLoc = resolvePartyLocation(state.logistics?.playerParty);
 
   // Build sets of active embargoes/wars AND active trade/non-aggression treaties (pending proposals grant zero treaty effects!)
   const warOrRivalryPairs = new Set();
@@ -1305,8 +1781,9 @@ export function runProductionEconomyPass(state, graph) {
   for (const route of lr.tradeRoutes) {
     let flow = 1.0 - winterPenalty;
     let reason = winterPenalty > 0 ? 'Winter snowdrift slowing wagon relays' : null;
+    const countedHostilePartyIds = new Set();
 
-    // Inspect each node on this real ProvinceGraph corridor
+    // 1. Inspect each node on this real ProvinceGraph corridor
     for (const nodeId of route.nodes) {
       if (activeSieges[nodeId] && activeSieges[nodeId].active !== false) {
         flow -= 0.55;
@@ -1317,18 +1794,59 @@ export function runProductionEconomyPass(state, graph) {
         flow -= 0.22;
         if (!reason) reason = `Civil unrest at ${st.name} (${Math.round(st.unrest)}%)`;
       }
-      // Raiders or hostile patrols sitting near this node disrupt caravans
-      const hostileHere = parties.find(pt =>
-        pt.locationId === nodeId &&
-        (pt.archetype === 'raider' || pt.stance === 'hostile')
+
+      const nodeOwner = st?.ownerPolityId || 'garamov_domain';
+      const isDomainNode = nodeOwner === 'garamov_domain';
+      const hasFriendlyEscort = (playerLoc.nodeId === nodeId) || resolvedParties.some(({ party, loc }) =>
+        loc.nodeId === nodeId &&
+        party.archetype === 'patrol' &&
+        (party.polityId === nodeOwner || party.polityId === 'garamov_domain')
       );
-      if (hostileHere) {
-        flow -= 0.28;
-        if (!reason) reason = `Hostile force (${hostileHere.name}) harassing ${nodeId}`;
+
+      // Raiders or genuinely hostile armies at this node disrupt caravans (peaceful foreign armies do not!)
+      for (const { party, loc } of resolvedParties) {
+        if (loc.nodeId !== nodeId || countedHostilePartyIds.has(party.id)) continue;
+        if (isPartyHostileToPolity(state, party, nodeOwner, { isDomainNode, includeEmbargo: false })) {
+          countedHostilePartyIds.add(party.id);
+          const penalty = hasFriendlyEscort ? 0.14 : 0.28;
+          flow -= penalty;
+          if (!reason) {
+            reason = hasFriendlyEscort
+              ? `Hostile force (${party.name}) near ${nodeId} (partially checked by patrol escorts)`
+              : `Hostile force (${party.name}) harassing ${nodeId}`;
+          }
+        }
       }
     }
 
-    // Check explicit trade embargoes or wars vs signed active treaties between endpoint polities
+    // 2. Inspect road segments between consecutive corridor nodes for hostile parties in transit
+    for (let i = 0; i < route.nodes.length - 1; i++) {
+      const u = route.nodes[i];
+      const v = route.nodes[i + 1];
+      const segOwner = lr.settlementStates[u]?.ownerPolityId || lr.settlementStates[v]?.ownerPolityId || 'garamov_domain';
+      const isDomainSeg = segOwner === 'garamov_domain' || lr.settlementStates[v]?.ownerPolityId === 'garamov_domain';
+      const hasSegmentPatrol = resolvedParties.some(({ party, loc }) =>
+        party.archetype === 'patrol' &&
+        (party.polityId === segOwner || party.polityId === 'garamov_domain') &&
+        ((loc.nodeId === u || loc.nodeId === v) || (loc.inTransit && ((loc.fromNodeId === u && loc.toNodeId === v) || (loc.fromNodeId === v && loc.toNodeId === u))))
+      );
+
+      for (const { party, loc } of resolvedParties) {
+        if (!loc.inTransit || countedHostilePartyIds.has(party.id)) continue;
+        const onSegment = (loc.fromNodeId === u && loc.toNodeId === v) || (loc.fromNodeId === v && loc.toNodeId === u);
+        if (!onSegment) continue;
+        if (isPartyHostileToPolity(state, party, segOwner, { isDomainNode: isDomainSeg, includeEmbargo: false })) {
+          countedHostilePartyIds.add(party.id);
+          const penalty = hasSegmentPatrol ? 0.12 : 0.24;
+          flow -= penalty;
+          if (!reason) {
+            reason = `Hostile column (${party.name}) operating on the ${u}–${v} road segment`;
+          }
+        }
+      }
+    }
+
+    // 3. Check explicit trade embargoes or wars vs signed active treaties between endpoint polities
     const startSt = lr.settlementStates[route.nodes[0]];
     const endSt = lr.settlementStates[route.nodes[route.nodes.length - 1]];
     if (startSt && endSt) {
@@ -1341,7 +1859,7 @@ export function runProductionEconomyPass(state, graph) {
       }
     }
 
-    // Closed frontier check for Garam -> Blackthorne northern exchange
+    // 4. Closed frontier check for Garam -> Blackthorne northern exchange
     if (route.id === 'route_rimegard_blackthorne' && !permits.includes('garam')) {
       flow = Math.min(flow, 0.76);
       if (!reason) reason = 'Closed-Frontier inspections at Greybridge/Frostgate';
@@ -1351,6 +1869,11 @@ export function runProductionEconomyPass(state, graph) {
     route.currentFlowRatio = flow;
     route.status = flow <= 0.35 ? 'blockaded' : flow <= 0.62 ? 'disrupted' : flow <= 0.85 ? 'strained' : 'open';
     route.disruptionReason = route.status === 'open' ? null : reason;
+    if (!priceAndFlowSyncOnly) {
+      route.disruptedDays = (route.status === 'disrupted' || route.status === 'blockaded')
+        ? (route.disruptedDays || 0) + 1
+        : 0;
+    }
     route.pricePressurePct = Math.round((1 - flow) * 48);
 
     if (route.status === 'disrupted' || route.status === 'blockaded') disruptedCount++;
@@ -1384,6 +1907,10 @@ export function runProductionEconomyPass(state, graph) {
     const roadPenalty = Math.round((1 - domainTradeFlowMult) * 10);
     eco.prices.timber = clamp(12 + Math.round(roadPenalty * 0.5) + (state.weather?.isWinter ? 2 : 0), 9, 28);
     eco.prices.salt = clamp(24 + roadPenalty, 18, 48);
+  }
+
+  if (priceAndFlowSyncOnly) {
+    return { disruptedCount, domainTradeFlowMult };
   }
 
   // Update each settlement's food balance, trade integrity, and scarcity level
@@ -1423,18 +1950,29 @@ export function runMilitaryLogisticsPass(state, graph) {
   const eco = state.economy;
   const activeSieges = state.logistics?.activeSieges || {};
 
-  // Check real graph supply line reachability from Eldar's party to a friendly depot
-  let supplyLineIntact = FRIENDLY_DEPOTS.has(pp.locationId);
-  if (!supplyLineIntact && graph && pp.locationId) {
+  const playerLoc = resolvePartyLocation(pp);
+  const playerNodeId = playerLoc.nodeId;
+  const playerPolityId = state.meta?.playerPolityId || 'garamov_domain';
+  const blockedForPlayer = computeHostileBlockedNodesForPolity(state, graph, playerPolityId, playerNodeId);
+
+  // Check real graph supply line reachability from Eldar's party to an unbesieged friendly depot
+  let supplyLineIntact = Boolean(
+    playerNodeId &&
+    FRIENDLY_DEPOTS.has(playerNodeId) &&
+    !(activeSieges[playerNodeId] && activeSieges[playerNodeId].active !== false)
+  );
+  if (!supplyLineIntact && graph && playerNodeId) {
     for (const depotId of FRIENDLY_DEPOTS) {
-      const path = graph.findPath(pp.locationId, depotId, {
-        polityId: state.meta?.playerPolityId || 'garamov_domain',
+      if (activeSieges[depotId] && activeSieges[depotId].active !== false) continue;
+      const path = graph.findPath(playerNodeId, depotId, {
+        polityId: playerPolityId,
         hasDomainPermit: true,
-        isWinter: Boolean(state.weather?.isWinter)
+        isWinter: Boolean(state.weather?.isWinter),
+        blockedNodes: blockedForPlayer
       });
       if (path && path.path?.length) {
-        const blockedBySiege = path.path.some(nid => activeSieges[nid] && activeSieges[nid].active !== false && nid !== pp.locationId);
-        if (!blockedBySiege) {
+        const blockedAlongPath = path.path.some(nid => nid !== playerNodeId && blockedForPlayer.has(nid));
+        if (!blockedAlongPath) {
           supplyLineIntact = true;
           break;
         }
@@ -1443,8 +1981,36 @@ export function runMilitaryLogisticsPass(state, graph) {
   }
   pp.supplyLineIntact = supplyLineIntact;
 
+  // Also evaluate supply reachability for autonomous field armies on the same graph rules
+  for (const pt of (state.parties || [])) {
+    if (!pt || pt.archetype !== 'army') continue;
+    const ptLoc = resolvePartyLocation(pt);
+    const homeNode = pt.homeNodeId || pt.startNodeId || ptLoc.nodeId;
+    if (!graph || !ptLoc.nodeId || !homeNode) {
+      pt.supplyLineIntact = true;
+      continue;
+    }
+    if (ptLoc.nodeId === homeNode) {
+      pt.supplyLineIntact = !(activeSieges[homeNode] && activeSieges[homeNode].active !== false);
+      continue;
+    }
+    const blockedForArmy = computeHostileBlockedNodesForPolity(state, graph, pt.polityId, ptLoc.nodeId);
+    const hasPermit = pt.polityId === 'garamov_domain' || (state.politics?.domainPermits || []).includes(pt.polityId);
+    const armyPath = graph.findPath(ptLoc.nodeId, homeNode, {
+      polityId: pt.polityId,
+      hasDomainPermit: hasPermit,
+      isWinter: Boolean(state.weather?.isWinter),
+      blockedNodes: blockedForArmy
+    });
+    pt.supplyLineIntact = Boolean(
+      armyPath &&
+      armyPath.path?.length &&
+      !armyPath.path.some(nid => nid !== ptLoc.nodeId && blockedForArmy.has(nid))
+    );
+  }
+
   // Apply winter & cut-supply attrition scaled by force size, duration isolated, and season
-  const isAtDepot = FRIENDLY_DEPOTS.has(pp.locationId);
+  const isAtDepot = Boolean(playerNodeId && FRIENDLY_DEPOTS.has(playerNodeId));
   const mobilized = Number(bb.mobilizedStrength || 200);
   const forceScale = mobilized >= 700 ? 1.5 : mobilized >= 400 ? 1.2 : 1.0;
   const winterMult = state.weather?.isWinter ? 1.45 : 1.0;
@@ -1738,7 +2304,14 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
 
     const ch = CANON_CHARACTERS.find(c => c.id === agent.id);
     const npcName = ch?.name || agent.id;
-    const realCauseId = resolveCauseEventId(state, [ep.knownFacts[0]?.eventId, ep.knownRumors[0]?.eventId]);
+    const realCauseId = resolveCauseEventId(
+      state,
+      [ep.knownFacts[0]?.eventId, ep.knownRumors[0]?.eventId],
+      {
+        requiredEntities: [agent.id, agent.polityId, agent.locationId, 'garamov_domain'].filter(Boolean),
+        maxAgeDays: 45
+      }
+    );
     let actionSummary = '';
     let emitted = null;
 
@@ -1830,7 +2403,14 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         type: 'AUTONOMOUS_CONSPIRACY_MOVE',
         title: `Court Whisper-Ring Shifts Around ${npcName}`,
         summary: actionSummary,
-        causeEventId: resolveCauseEventId(state, [ep.knownRumors[0]?.eventId, ep.knownFacts[0]?.eventId]),
+        causeEventId: resolveCauseEventId(
+          state,
+          [ep.knownRumors[0]?.eventId, ep.knownFacts[0]?.eventId],
+          {
+            requiredEntities: [agent.id, agent.polityId, agent.locationId].filter(Boolean),
+            maxAgeDays: 45
+          }
+        ),
         affectedEntities: [agent.id, agent.polityId],
         stateMutations: [`polityPolitics.${agent.polityId}.conspiracyPressure+6`],
         cooldownKey: chosen.cooldownKey,
@@ -2158,7 +2738,13 @@ export function runCausalConsequencePass(state, graph) {
     r => (r.status === 'disrupted' || r.status === 'blockaded') && !isEventOnCooldown(state, `route_disrupt_${r.id}`)
   );
   if (disruptedRoute) {
-    const embargoOrSiegeEvent = lr.causalEvents.find(e => e.type === 'AUTONOMOUS_EMBARGO' || e.type === 'SIEGE_DECLARED');
+    const startOwner = lr.settlementStates[disruptedRoute.nodes[0]]?.ownerPolityId || null;
+    const endOwner = lr.settlementStates[disruptedRoute.nodes[disruptedRoute.nodes.length - 1]]?.ownerPolityId || null;
+    const embargoOrSiegeEvent = findEligibleCausalParent(state, {
+      allowedTypes: ['AUTONOMOUS_EMBARGO', 'SIEGE_DECLARED', 'FRONTIER_PERMIT_REVOKED'],
+      requiredEntities: [disruptedRoute.id, ...disruptedRoute.nodes, startOwner, endOwner].filter(Boolean),
+      maxAgeDays: 30
+    });
     const causeId = embargoOrSiegeEvent?.id || null;
     const ev = appendCausalEvent(state, graph, {
       type: 'TRADE_ROUTE_DISRUPTED',
@@ -2183,7 +2769,12 @@ export function runCausalConsequencePass(state, graph) {
     st => st.scarcityLevel >= 38 && !isEventOnCooldown(state, `scarcity_unrest_${st.id}`)
   );
   if (scarceSettlement) {
-    const routeEv = lr.causalEvents.find(e => e.type === 'TRADE_ROUTE_DISRUPTED');
+    const routeEv = findEligibleCausalParent(state, {
+      allowedTypes: ['TRADE_ROUTE_DISRUPTED', 'SIEGE_DECLARED', 'AUTONOMOUS_EMBARGO'],
+      requiredEntities: [scarceSettlement.id, scarceSettlement.ownerPolityId],
+      locationId: scarceSettlement.id,
+      maxAgeDays: 30
+    });
     const causeId = routeEv?.id || null;
     const nextUnrest = clamp(scarceSettlement.unrest + 7, 0, 100);
     const nextReadiness = clamp(scarceSettlement.garrisonReadiness - 5, 20, 100);
@@ -2214,7 +2805,11 @@ export function runCausalConsequencePass(state, graph) {
     p => (p.conspiracyPressure >= 58 || p.legitimacy <= 44) && !isEventOnCooldown(state, `crisis_${p.polityId}`)
   );
   if (crisisPolity) {
-    const conspEv = lr.causalEvents.find(e => e.type === 'AUTONOMOUS_CONSPIRACY_MOVE' || e.type === 'MILITARY_DEFEAT_SHOCK' || e.type === 'REGIONAL_SCARCITY_UNREST');
+    const conspEv = findEligibleCausalParent(state, {
+      allowedTypes: ['AUTONOMOUS_CONSPIRACY_MOVE', 'MILITARY_DEFEAT_SHOCK', 'REGIONAL_SCARCITY_UNREST', 'DIPLOMATIC_PACT_BREACHED'],
+      requiredEntities: [crisisPolity.polityId],
+      maxAgeDays: 35
+    });
     const causeId = conspEv?.id || null;
     const nextLoyalty = clamp(crisisPolity.vassalLoyaltyAvg - 4, 10, 100);
     const ev = appendCausalEvent(state, graph, {
@@ -2242,7 +2837,11 @@ export function runCausalConsequencePass(state, graph) {
   const domainPol = lr.polityPolitics.garamov_domain;
   const cedricLev = domainPol?.commanderLeverage?.cedric_ravenshield || 0;
   if (cedricLev >= 64 && !isEventOnCooldown(state, 'cedric_ascendant')) {
-    const winEv = lr.causalEvents.find(e => e.type === 'BATTLE_VICTORY_PRESTIGE');
+    const winEv = findEligibleCausalParent(state, {
+      allowedTypes: ['BATTLE_VICTORY_PRESTIGE', 'AUTONOMOUS_LEVERAGE_DEMAND'],
+      requiredEntities: ['cedric_ravenshield', 'garamov_domain'],
+      maxAgeDays: 45
+    });
     const causeId = winEv?.id || null;
     const ev = appendCausalEvent(state, graph, {
       type: 'COMMANDER_LEVERAGE_ASCENDANT',
@@ -2279,7 +2878,7 @@ export function runChronicleSnapshotPass(state, passStats) {
   // Append causally linked entries to state.chronicleLog
   for (const ev of allNewEvents) {
     const rootTitles = (ev.rootCauses || [])
-      .map(cid => lr.causalEvents.find(x => x.id === cid)?.title || cid)
+      .map(cid => lookupCausalEventById(state, cid)?.title || cid)
       .slice(0, 2);
     state.chronicleLog.unshift({
       day,
@@ -2513,6 +3112,10 @@ export function migrateSaveStateToV4(parsed, graph) {
     migrated.causalEvents = Array.isArray(parsed.livingRealm?.causalEvents) && parsed.livingRealm.causalEvents.length
       ? parsed.livingRealm.causalEvents
       : baseLiving.causalEvents;
+    migrated.archivedCausalEventIndex = {
+      ...(baseLiving.archivedCausalEventIndex || {}),
+      ...(parsed.livingRealm?.archivedCausalEventIndex || {})
+    };
     migrated.pendingDispatches = Array.isArray(parsed.livingRealm?.pendingDispatches)
       ? parsed.livingRealm.pendingDispatches
       : [];
@@ -2547,6 +3150,16 @@ export function migrateSaveStateToV4(parsed, graph) {
     }
 
     parsed.livingRealm = migrated;
+  } else if (!parsed.livingRealm.archivedCausalEventIndex || typeof parsed.livingRealm.archivedCausalEventIndex !== 'object') {
+    parsed.livingRealm.archivedCausalEventIndex = {};
+  }
+
+  // Normalize party locations across save payloads so currentNodeId and locationId match
+  if (parsed.logistics?.playerParty) {
+    resolvePartyLocation(parsed.logistics.playerParty);
+  }
+  if (Array.isArray(parsed.parties)) {
+    for (const pt of parsed.parties) resolvePartyLocation(pt);
   }
 
   // Normalize diplomatic pact lifecycle fields for all saves (v3 & v4)
@@ -2596,6 +3209,7 @@ export function validateSimulationInvariants(state, graph = null) {
   checkNum(state.meta?.totalDaysElapsed ?? 0, 'meta.totalDaysElapsed', 0);
   checkNum(state.meta?.totalHoursElapsed ?? 0, 'meta.totalHoursElapsed', 0);
   checkNum(state.economy?.treasurySM, 'economy.treasurySM');
+  checkNum(state.economy?.debtSM ?? 0, 'economy.debtSM', 0);
   checkNum(state.economy?.grainStoresT, 'economy.grainStoresT', 0);
   checkNum(state.economy?.annualReceiptsSM, 'economy.annualReceiptsSM', 0);
   checkNum(state.economy?.annualSpendingSM, 'economy.annualSpendingSM', 0);
@@ -2603,6 +3217,38 @@ export function validateSimulationInvariants(state, graph = null) {
   checkNum(state.logistics?.blackBanner?.mobilizedStrength, 'logistics.blackBanner.mobilizedStrength', 0, totalSworn);
   checkNum(state.logistics?.blackBanner?.wounded ?? 0, 'logistics.blackBanner.wounded', 0, totalSworn);
   checkNum(state.logistics?.blackBanner?.morale, 'logistics.blackBanner.morale', 0, 100);
+
+  // Completed building IDs uniqueness & canonical check
+  if (Array.isArray(state.economy?.completedBuildingIds)) {
+    const seenBuildings = new Set();
+    for (const bid of state.economy.completedBuildingIds) {
+      if (seenBuildings.has(bid)) {
+        errors.push(`Duplicate completedBuildingId "${bid}" in economy.completedBuildingIds.`);
+      }
+      seenBuildings.add(bid);
+    }
+  }
+
+  // Applied battle IDs uniqueness check
+  if (Array.isArray(state.meta?.appliedBattleIds)) {
+    const seenBattles = new Set();
+    for (const bid of state.meta.appliedBattleIds) {
+      if (seenBattles.has(bid)) {
+        errors.push(`Duplicate battleId "${bid}" in meta.appliedBattleIds.`);
+      }
+      seenBattles.add(bid);
+    }
+  }
+
+  // Black Banner 5-company sworn & billet consistency check
+  const bb = state.logistics?.blackBanner;
+  if (bb && Array.isArray(bb.companies) && bb.companies.length === 5 && bb.companies.every(c => typeof c.sworn === 'number')) {
+    const swornSum = bb.companies.reduce((s, c) => s + (c.sworn || 0), 0);
+    const expectedFieldBillets = Math.max(0, (bb.totalSworn || 1000) - (bb.centralCadre || 200));
+    if (swornSum !== expectedFieldBillets) {
+      errors.push(`Black Banner company sworn sum (${swornSum}) does not match fieldBillets (${expectedFieldBillets}).`);
+    }
+  }
 
   const lr = state.livingRealm;
   if (!lr) {
@@ -2704,19 +3350,26 @@ export function validateSimulationInvariants(state, graph = null) {
     checkNum(d.deliverOnDay, `pendingDispatch(${d.id}).deliverOnDay`, 1);
   }
 
-  // Active world parties validation
+  // Active world parties & playerParty location validation
+  if (state.logistics?.playerParty) {
+    const ppLoc = resolvePartyLocation(state.logistics.playerParty);
+    if (graph && ppLoc.nodeId && !graph.getNode(ppLoc.nodeId)) {
+      errors.push(`Invalid location "${ppLoc.nodeId}" on playerParty.`);
+    }
+  }
   for (const pt of (state.parties || [])) {
     if (pt.polityId && !validPolityIds.has(pt.polityId)) {
       errors.push(`Invalid polityId "${pt.polityId}" on active party "${pt.id}".`);
     }
-    const loc = pt.currentNodeId || pt.locationId;
+    const loc = resolvePartyLocation(pt).nodeId;
     if (graph && loc && !graph.getNode(loc)) {
       errors.push(`Invalid location "${loc}" on active party "${pt.id}".`);
     }
   }
 
-  // Causal events unique IDs & valid causal reference chain
-  const seenEvents = new Set();
+  // Causal events unique IDs & valid causal reference chain (including archivedCausalEventIndex)
+  const seenEvents = new Map();
+  const archivedIndex = lr.archivedCausalEventIndex || {};
   const eventsList = lr.causalEvents || [];
   for (const ev of eventsList) {
     if (!ev.id) {
@@ -2724,23 +3377,34 @@ export function validateSimulationInvariants(state, graph = null) {
     } else if (seenEvents.has(ev.id)) {
       errors.push(`Duplicate causal event ID: ${ev.id}`);
     } else {
-      seenEvents.add(ev.id);
+      seenEvents.set(ev.id, ev);
     }
     checkNum(ev.day ?? 1, `causalEvent(${ev.id}).day`, 1);
   }
-  const canVerifyAllRefs = eventsList.length < 120;
+  const hasKnownEventId = (cid) => seenEvents.has(cid) || Boolean(archivedIndex[cid]);
+  const getKnownEventDay = (cid) => {
+    const active = seenEvents.get(cid);
+    if (active) return active.day ?? 1;
+    const arch = archivedIndex[cid];
+    return arch ? (arch.day ?? 1) : null;
+  };
   for (const ev of eventsList) {
     if (ev.causeEventId) {
       if (ev.causeEventId === ev.id) {
         errors.push(`Causal event "${ev.id}" cannot reference itself as causeEventId.`);
-      } else if (canVerifyAllRefs && !seenEvents.has(ev.causeEventId)) {
+      } else if (!hasKnownEventId(ev.causeEventId)) {
         errors.push(`Causal event "${ev.id}" references missing causeEventId "${ev.causeEventId}".`);
+      } else {
+        const parentDay = getKnownEventDay(ev.causeEventId);
+        if (parentDay !== null && parentDay > (ev.day ?? 1)) {
+          errors.push(`Causal event "${ev.id}" (day ${ev.day}) references future causeEventId "${ev.causeEventId}" (day ${parentDay}).`);
+        }
       }
     }
     for (const rc of (ev.rootCauses || [])) {
       if (rc === ev.id) {
         errors.push(`Causal event "${ev.id}" contains self-referential rootCause.`);
-      } else if (canVerifyAllRefs && !seenEvents.has(rc)) {
+      } else if (!hasKnownEventId(rc)) {
         errors.push(`Causal event "${ev.id}" references missing rootCause "${rc}".`);
       }
     }

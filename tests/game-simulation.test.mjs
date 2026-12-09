@@ -3376,4 +3376,373 @@ test('55. Priorities 9 & 10 Save/Load Quota & Parse Failure Handling + Extended 
   assert.ok(invRes.errors.some(e => e.includes('logistics.blackBanner.mobilizedStrength')));
 });
 
+test('56. Authoritative Command Execution, Strict Decree Parsing, Unified Relationship Deltas & AI Actor Permissions', async () => {
+  const { validateAndApplyProposedActions } = await import('../game/ai-action-validator.js');
+  const { getDirectedRelationship } = await import('../game/living-realm.js');
+  const { CognitiveNPCBrain } = await import('../game/npc-brain.js');
+
+  const sim = new GameSimulation({ seed: 112233 });
+  const brain = new CognitiveNPCBrain(sim.state);
+
+  // 1) Immediate execution when paused records authoritative result and does NOT double-execute on stepHour()
+  sim.state.meta.paused = true;
+  const taxCmdId = sim.enqueueCommand({ type: 'SET_TAX_RATE', rate: 11 });
+  const taxRes = sim.getCommandResult(taxCmdId);
+  assert.ok(taxRes && taxRes.ok === true && taxRes.status === 'applied');
+  assert.equal(sim.state.economy.taxRatePct, 11);
+  assert.equal(sim.commandQueue.length, 0, 'Immediate execution when paused must not leave duplicate command in queue');
+  sim.stepHour();
+  assert.equal(sim.state.economy.taxRatePct, 11);
+
+  // 2) Strict ISSUE_DECREE / FREE_TEXT_DECREE parsing rejects invalid targets ("the" prefix no longer matches "The Monolith") and unrecognized decrees do not award +2 legality
+  const legalityBefore = sim.state.morality.legality;
+  const badMarchRes = sim.enqueueCommand({ type: 'FREE_TEXT_DECREE', text: 'march to the' });
+  assert.equal(badMarchRes.ok, false, '"march to the" must not match "The Monolith" via 3-letter prefix');
+  assert.equal(sim._lastDecreeOk, false);
+  const unknownDecreeRes = sim.enqueueCommand({ type: 'FREE_TEXT_DECREE', text: 'proclaim a festival of purple Turnips' });
+  assert.equal(unknownDecreeRes.ok, false, 'Unrecognized decree must return ok: false');
+  assert.equal(sim.state.morality.legality, legalityBefore, 'Unrecognized decree must not award +2 legality');
+
+  const validTaxDecree = sim.enqueueCommand({ type: 'FREE_TEXT_DECREE', text: 'set tax rate to 9%' });
+  assert.equal(validTaxDecree.ok, true);
+  assert.equal(sim.state.economy.taxRatePct, 9);
+
+  // 3) Unified relationship updates keep directedRelationships and npcMemories synchronized
+  brain.adjustRelations('cedric_ravenshield', { trust: 6, standing: 4, loyalty: 5 }, 'Marshal Consultation');
+  const cedricEdge = getDirectedRelationship(sim.state, 'cedric_ravenshield', 'eldar_garamov');
+  assert.equal(cedricEdge.trust, sim.state.npcMemories.cedric_ravenshield.trust);
+  assert.equal(cedricEdge.loyalty, sim.state.npcMemories.cedric_ravenshield.loyalty);
+
+  // 4) AI Action Validator enforces actor-specific permissions across all 7 whitelisted commands
+  const unauthorizedActions = [
+    { type: 'MUSTER_BANNER', tier: '24h' }, // Foreign envoy cannot muster Black Banner
+    { type: 'ORDER_GRAIN', tonnes: 200 },  // Foreign envoy cannot spend Blackthorne treasury on grain
+    { type: 'QUEUE_BUILDING', buildingId: 'mint_scales' } // Foreign envoy cannot queue Domain buildings
+  ];
+  const foreignCheck = validateAndApplyProposedActions(sim, unauthorizedActions, {
+    speakerId: 'isolde_valemont',
+    speakerPolityId: 'valedorn',
+    trust: 85
+  });
+  assert.equal(foreignCheck.applied.length, 0);
+  assert.equal(foreignCheck.rejected.length, 3);
+
+  // Cedric Ravenshield (Black Banner Marshal, high trust) CAN muster the Black Banner
+  const marshalCheck = validateAndApplyProposedActions(sim, [{ type: 'MUSTER_BANNER', tier: '24h' }], {
+    speakerId: 'cedric_ravenshield',
+    speakerPolityId: 'garamov_domain',
+    trust: 85
+  });
+  assert.equal(marshalCheck.applied.length, 1);
+  assert.equal(sim.state.logistics.blackBanner.musterStage, '24h');
+});
+
+test('57. Unified Party Topology, Road-Segment Transit Disruption, Patrol Escort Mitigation & Same-Day Pre-Economy Sync', async () => {
+  const {
+    resolvePartyLocation,
+    runProductionEconomyPass,
+    computeHostileBlockedNodesForPolity
+  } = await import('../game/living-realm.js');
+
+  const sim = new GameSimulation({ seed: 445566 });
+
+  // 1) resolvePartyLocation synchronizes currentNodeId and locationId and detects road-segment transit
+  const raider = sim.state.parties.find(p => p.archetype === 'raider') || sim.state.parties[0];
+  raider.archetype = 'raider';
+  raider.polityId = 'free_steppe';
+  raider.currentNodeId = 'goldmere';
+  raider.locationId = 'goldmere';
+  raider.route = ['goldmere', 'frostgate'];
+  raider.routeIndex = 0;
+  raider.edgeProgressKm = 12;
+  const loc = resolvePartyLocation(raider);
+  assert.equal(loc.nodeId, 'goldmere');
+  assert.equal(loc.inTransit, true);
+  assert.equal(loc.fromNodeId, 'goldmere');
+  assert.equal(loc.toNodeId, 'frostgate');
+
+  // 2) Hostile raider in transit on a corridor segment reduces flow; friendly patrol escort partially mitigates the penalty
+  const grainRoute = sim.state.livingRealm.tradeRoutes.find(r => r.id === 'route_goldmere_frostgate');
+  // Place raider in transit on the first segment of grainRoute
+  raider.currentNodeId = grainRoute.nodes[0];
+  raider.locationId = grainRoute.nodes[0];
+  raider.route = [grainRoute.nodes[0], grainRoute.nodes[1]];
+  raider.routeIndex = 0;
+  raider.edgeProgressKm = 10;
+
+  // Move any friendly patrol off those nodes first
+  for (const pt of sim.state.parties) {
+    if (pt.archetype === 'patrol') {
+      pt.currentNodeId = 'ironvein';
+      pt.locationId = 'ironvein';
+      pt.route = [];
+    }
+  }
+  runProductionEconomyPass(sim.state, sim.graph);
+  const unescortedFlow = grainRoute.currentFlowRatio;
+
+  // Now deploy a friendly Domain patrol on that segment and verify flow improves
+  const patrol = sim.state.parties.find(p => p.archetype === 'patrol');
+  if (patrol) {
+    patrol.polityId = 'garamov_domain';
+    patrol.currentNodeId = grainRoute.nodes[0];
+    patrol.locationId = grainRoute.nodes[0];
+    runProductionEconomyPass(sim.state, sim.graph);
+    assert.ok(grainRoute.currentFlowRatio > unescortedFlow, `Patrol escort must mitigate corridor disruption (${unescortedFlow} -> ${grainRoute.currentFlowRatio})`);
+  }
+
+  // 3) computeHostileBlockedNodesForPolity blocks hostile nodes but never blocks a peaceful foreign army
+  const blocked = computeHostileBlockedNodesForPolity(sim.state, sim.graph, 'garamov_domain', 'blackthorne_keep');
+  assert.equal(blocked.has(grainRoute.nodes[0]), true, 'Node occupied by hostile raider must be marked blocked for supply/pathing');
+});
+
+test('58. Causal DAG Parent Validation & Archived Event Header Retention Across >120 Pruned Events', async () => {
+  const {
+    appendCausalEvent,
+    findEligibleCausalParent,
+    lookupCausalEventById,
+    validateSimulationInvariants
+  } = await import('../game/living-realm.js');
+
+  const sim = new GameSimulation({ seed: 778899 });
+
+  // Create an initial root event on Day 1 at frostgate
+  const rootEv = appendCausalEvent(sim.state, sim.graph, {
+    type: 'CORRIDOR_DISRUPTED',
+    title: 'Early Frostgate Blockade',
+    summary: 'Caravans halted at Frostgate.',
+    originNodeId: 'frostgate',
+    affectedEntities: ['frostgate', 'route_goldmere_frostgate'],
+    cooldownKey: 'test_root_ev_unique'
+  });
+  assert.ok(rootEv && rootEv.id);
+
+  // findEligibleCausalParent matches when type, chronology, and entity overlap match, and returns null when type is incompatible
+  const matchedParent = findEligibleCausalParent(sim.state, {
+    allowedTypes: ['CORRIDOR_DISRUPTED'],
+    requiredEntities: ['frostgate'],
+    maxAgeDays: 30
+  });
+  assert.equal(matchedParent?.id, rootEv.id);
+
+  const mismatchedParent = findEligibleCausalParent(sim.state, {
+    allowedTypes: ['NOBLE_BETROTHAL_SIGNED'],
+    requiredEntities: ['frostgate'],
+    maxAgeDays: 30
+  });
+  assert.equal(mismatchedParent, null, 'Incompatible event type must not be fabricated as causal parent');
+
+  // Append 130 events so rootEv is pruned out of active causalEvents (>120 cap) into archivedCausalEventIndex
+  let childReferencingRoot = null;
+  for (let i = 1; i <= 130; i++) {
+    sim.state.meta.totalDaysElapsed = i;
+    const ev = appendCausalEvent(sim.state, sim.graph, {
+      type: 'MARKET_PRICE_SHOCK',
+      title: `Shock #${i}`,
+      summary: `Market adjustment #${i}`,
+      originNodeId: 'frostgate',
+      causeEventId: i === 5 ? rootEv.id : null,
+      rootCauses: [rootEv.id],
+      affectedEntities: ['frostgate'],
+      cooldownKey: `test_prune_ev_${i}`
+    });
+    if (i === 125) childReferencingRoot = ev;
+  }
+
+  assert.equal(sim.state.livingRealm.causalEvents.length, 120);
+  assert.equal(sim.state.livingRealm.causalEvents.some(e => e.id === rootEv.id), false, 'Oldest event must be pruned from active causalEvents array');
+  assert.ok(sim.state.livingRealm.archivedCausalEventIndex[rootEv.id], 'Pruned event header must be preserved in archivedCausalEventIndex');
+  assert.equal(lookupCausalEventById(sim.state, rootEv.id)?.id, rootEv.id);
+  assert.ok(childReferencingRoot);
+
+  const inv = validateSimulationInvariants(sim.state, sim.graph);
+  assert.equal(inv.ok, true, `Causal references to archived events must pass invariant validation: ${inv.errors.join('; ')}`);
+});
+
+test('59. Semantic Memory Consolidation, Contradiction Detection, O(1) Archive Index, Transcript-Only Clear & Epistemic Corridor Filter', async () => {
+  const { writeNpcEpisodicMemory } = await import('../game/living-realm.js');
+  const { CognitiveNPCBrain } = await import('../game/npc-brain.js');
+  const { buildCognitivePromptPacket, synthesizeOfflineDialogue } = await import('../game/gemini-bridge.js');
+
+  const sim = new GameSimulation({ seed: 246810 });
+  const brain = new CognitiveNPCBrain(sim.state);
+  const charId = 'isolde_valemont';
+
+  // 1) Record a PROMISE on Day 2, then a BROKEN_PROMISE on Day 5 in the same topic category -> semantic belief marks contradicted & broken_oath
+  writeNpcEpisodicMemory(sim.state, charId, {
+    day: 2,
+    kind: 'PROMISE',
+    summary: 'Eldar pledged to keep frontier grain tariffs open for Valedorn convoys.',
+    emotionalImpact: 0.45,
+    salience: 0.82
+  });
+  const rec = brain.getRecord(charId);
+  const promiseEntry = rec.episodic.find(e => e.kind === 'PROMISE');
+  assert.ok(promiseEntry && promiseEntry.resolved === false);
+
+  // Unresolved promise is boosted into getRelevantMemories even when query does not mention grain
+  const relWithUnresolved = brain.getRelevantMemories(charId, 'tell me about winter weather', 4);
+  assert.ok(relWithUnresolved.some(line => line.includes('Unresolved Promise')), 'Unresolved promise must surface in top relevant memories');
+
+  writeNpcEpisodicMemory(sim.state, charId, {
+    day: 5,
+    kind: 'BROKEN_PROMISE',
+    summary: 'Eldar broke his grain tariff pledge and impounded the Valedorn convoy.',
+    emotionalImpact: -0.75,
+    salience: 0.90
+  });
+  assert.equal(promiseEntry.resolved, true);
+  assert.equal(promiseEntry.resolutionStatus, 'broken');
+  const brokenBelief = rec.semanticMemories.find(sm => sm.contradicted && sm.beliefType === 'broken_oath');
+  assert.ok(brokenBelief, 'Semantic consolidation must detect contradiction and mark beliefType === "broken_oath"');
+  assert.ok(brokenBelief.evidenceCount >= 2);
+
+  // 2) O(1) archiveIndex indexes verbatim turns and recalls rare keywords without scanning unindexed entries
+  brain.recordExchange(charId, {
+    day: 6,
+    playerText: 'We must discuss the obsidian astrolabe hidden at Nightfall.',
+    npcReply: 'That obsidian astrolabe belongs to the royal observatory.'
+  });
+  assert.ok(Array.isArray(rec.archiveIndex.astrolabe) && rec.archiveIndex.astrolabe.includes(0));
+  const astrolabeRecall = brain.getRelevantMemories(charId, 'astrolabe', 4);
+  assert.ok(astrolabeRecall.some(line => line.toLowerCase().includes('astrolabe')));
+
+  // 3) clearCharacterMemory({ scope: 'transcript_only' }) clears shortTerm & archiveLog while preserving episodic & semanticMemories
+  brain.clearCharacterMemory(charId, { scope: 'transcript_only' });
+  assert.equal(rec.shortTerm.length, 0);
+  assert.equal(rec.archiveLog.length, 0);
+  assert.ok(rec.episodic.length >= 2, 'transcript_only reset must preserve world-earned episodic memories');
+  assert.ok(rec.semanticMemories.length >= 1, 'transcript_only reset must preserve semantic beliefs');
+
+  // 4) Epistemic filter for disruptedCorridors: distant foreign NPC does not automatically know about a disrupted corridor just because knownEventIds.size > 0
+  const route = sim.state.livingRealm.tradeRoutes.find(r => r.id === 'route_goldmere_frostgate');
+  route.status = 'blockaded';
+  route.currentFlowRatio = 0.25;
+  const distantNpc = brain.getCharacter('tumar_bek'); // Eastern Steppe leader far from Frostgate
+  const distantPacket = buildCognitivePromptPacket({
+    character: distantNpc,
+    simState: sim.state,
+    playerPrompt: 'How goes the steppe?'
+  });
+  assert.equal(
+    distantPacket.worldContext.disruptedCorridors.some(c => c.includes(route.name)),
+    false,
+    'Distant NPC without epistemic knowledge of Frostgate must not leak disrupted corridor awareness'
+  );
+
+  // 5) Offline dialogue synthesis reflects speaker archetype and references broken oath when present
+  const isoldeChar = brain.getCharacter(charId);
+  const isoldePacket = buildCognitivePromptPacket({
+    character: isoldeChar,
+    simState: sim.state,
+    playerPrompt: 'What is your counsel?'
+  });
+  const synth = synthesizeOfflineDialogue(isoldePacket);
+  assert.equal(synth.archetype, 'sovereign');
+  assert.ok(synth.reply_text.includes('broken pledge'), 'Offline synthesis must surface contradicted/broken oath in dialogue');
+});
+
+test('60. Canonical Building IDs & Effects, Fiscal Debt/Insolvency & Famine Collapse, Depot Recovery After >30d, 5-Company Roster Reconciliation & Fixed-Step Tactical Determinism', async () => {
+  const {
+    queueBuilding,
+    hasCompletedBuilding,
+    tickEconomyDaily,
+    tickEconomyMonthly
+  } = await import('../game/economy.js');
+  const {
+    tickLogisticsDaily,
+    reconcileBlackBannerCompanies,
+    applyTacticalAftermath
+  } = await import('../game/logistics.js');
+
+  const sim = new GameSimulation({ seed: 135791 });
+
+  // 1) Building aliases & duplicate prevention + real effects for signal_tower, infirmary_expansion, banner_training_yard, winter_granary
+  const q1 = queueBuilding(sim.state.economy, 'winter_granary');
+  assert.equal(q1.ok, true);
+  const qDup = queueBuilding(sim.state.economy, 'granary_vault');
+  assert.equal(qDup.ok, false, 'Canonical alias must prevent queuing the same building twice');
+
+  queueBuilding(sim.state.economy, 'signal_tower');
+  queueBuilding(sim.state.economy, 'infirmary_expansion');
+  queueBuilding(sim.state.economy, 'banner_training_yard');
+
+  for (let d = 0; d < 21; d++) {
+    tickEconomyDaily(sim.state.economy, sim.state.logistics, true, () => 0.5);
+  }
+  assert.equal(hasCompletedBuilding(sim.state.economy, 'granary_vault'), true);
+  assert.equal(hasCompletedBuilding(sim.state.economy, 'signal_beacon'), true);
+  assert.equal(hasCompletedBuilding(sim.state.economy, 'herb_infirmary'), true);
+  assert.equal(hasCompletedBuilding(sim.state.economy, 'banner_barracks'), true);
+  assert.ok(sim.state.economy.grainCapacityT >= 2950);
+  assert.equal(sim.state.economy.signalTowerBonusPct, 35);
+  assert.equal(sim.state.economy.infirmaryBonusPct, 40);
+  assert.equal(sim.state.logistics.blackBanner.musterSpeedBonusPct, 15);
+
+  // 2) Fiscal deficit & debtSM interest + reachable winter_famine_collapse ending
+  sim.state.economy.treasurySM = -16000;
+  sim.state.economy.debtSM = 16000;
+  tickEconomyMonthly(sim.state.economy, sim.state.logistics);
+  assert.ok(sim.state.economy.treasurySM < -16000, 'Monthly reconciliation must accrue 3% debt interest instead of clamping negative treasury to 0');
+  assert.ok(sim.state.economy.debtSM > 16000);
+
+  sim.state.economy.grainStoresT = 0;
+  sim.state.logistics.blackBanner.morale = 15;
+  const endEval = sim.evaluateCampaignEndings();
+  assert.equal(endEval.currentEnding?.id, 'winter_famine_collapse', 'winter_famine_collapse ending must be genuinely reachable when grain=0, morale<=18, and net treasury < -15,000 SM');
+
+  // 3) Friendly depot recovery works even after continuousFieldDays > 30
+  const pp = sim.state.logistics.playerParty;
+  sim.state.economy.grainStoresT = 1500;
+  pp.locationId = 'valedorn_city';
+  pp.currentNodeId = 'valedorn_city';
+  pp.continuousFieldDays = 35;
+  pp.daysWithoutSupply = 35;
+  tickLogisticsDaily(sim.state.logistics, sim.state.economy, false);
+  assert.equal(pp.continuousFieldDays, 36);
+
+  // Return to Blackthorne Keep and verify continuousFieldDays resets to 0
+  pp.locationId = 'blackthorne_keep';
+  pp.currentNodeId = 'blackthorne_keep';
+  pp.route = [];
+  pp.supplyLineIntact = true;
+  tickLogisticsDaily(sim.state.logistics, sim.state.economy, false);
+  assert.equal(pp.continuousFieldDays, 0, 'Returning to an unbesieged friendly depot must reset continuousFieldDays to 0 even after >30 field days');
+  assert.equal(pp.fieldAttritionWarning, null);
+
+  // 4) Black Banner 5-company roster reconciliation with permanentDeaths, fieldBillets, and wounded
+  applyTacticalAftermath(sim.state.logistics, { outcome: 'victory', playerLosses: 25, woundedRecoverable: 15 });
+  const bb = sim.state.logistics.blackBanner;
+  reconcileBlackBannerCompanies(bb);
+  const companySwornSum = bb.companies.reduce((s, c) => s + c.sworn, 0);
+  const companyWoundedSum = bb.companies.reduce((s, c) => s + c.wounded, 0);
+  assert.equal(companySwornSum, bb.fieldBillets, '5 field companies sworn sum must equal fieldBillets');
+  assert.equal(companySwornSum + bb.centralCadre, bb.totalSworn, '5 field companies + 200 central cadre must equal totalSworn');
+  assert.equal(companyWoundedSum + (bb.centralCadreWounded || 0), bb.wounded, 'Company wounded + cadre wounded must equal total wounded');
+
+  // 5) Framerate-independent fixed-step TacticalBattleEngine.step(dt) + unique battleSequence IDs
+  const bA = new TacticalBattleEngine({ scenarioId: 'blackfen_bridge', playerStrength: 420 });
+  const bB = new TacticalBattleEngine({ scenarioId: 'blackfen_bridge', playerStrength: 420 });
+  bA.startBattle();
+  bB.startBattle();
+
+  // Step bA with 20 steps of 0.05s (= 1.00s) and bB with 40 steps of 0.025s (= 1.00s)
+  for (let i = 0; i < 20; i++) bA.step(0.05);
+  for (let i = 0; i < 40; i++) bB.step(0.025);
+
+  assert.equal(bA.fixedStepsExecuted, 100);
+  assert.equal(bB.fixedStepsExecuted, 100);
+  assert.equal(bA.elapsedSec, bB.elapsedSec);
+  for (let u = 0; u < bA.units.length; u++) {
+    assert.equal(bA.units[u].x, bB.units[u].x, `Unit ${u} X position must be identical across 20 FPS and 40 FPS frame steps`);
+    assert.equal(bA.units[u].y, bB.units[u].y, `Unit ${u} Y position must be identical across 20 FPS and 40 FPS frame steps`);
+    assert.equal(bA.units[u].men, bB.units[u].men, `Unit ${u} men count must be identical across frame rates`);
+  }
+
+  bA.finishBattle('victory');
+  bB.finishBattle('victory');
+  assert.notEqual(bA.aftermath.battleId, bB.aftermath.battleId, 'Two distinct battles with identical stats must receive unique battleSequence-scoped battleIds');
+});
+
+
 
