@@ -661,13 +661,13 @@ The project contains two related mapping experiences:
 | Spatial chunk size | **512 × 512** |
 | Spatial partition | **32 × 16 = 512 chunks** |
 | Typed world-location records | **24,000** |
-| Named strategic nodes in the synchronized gazetteer | **120** |
-| Typed corridor records | **190** |
-| Registered political entities | **13** |
+| Navigable strategic & regional locations | **1,080** (`120` canonical seats + `960` generated regional sites; `0` generated inside Garamov Domain) |
+| Typed corridor records | **2,110** continental links (`190` core canonical corridors) |
+| Registered political entities | **13** (`68` regions · `420` counties) |
 | Terrain classes | **10** |
 | Skeld archipelago | **38 islands** |
 
-The 24,000 typed records are not 24,000 named cities. They classify world locations, corridors, impassable terrain, and water across the simulation surface. The 120 named strategic nodes are the navigable settlement and strategic reference points; the 190 corridor records describe typed connections such as roads, rivers, passes, and maritime routes.
+The **24,000** typed world records are not 24,000 named cities—they pack spatial terrain, elevation, polity, and chunk occupancy across the 16,384 × 8,192 world surface into compact `TypedArray` buffers. Over that continental field sits the navigable A* graph of **1,080** settlements and holdings (`120` illustrated canonical core seats plus `960` deterministic outer-realm regional sites—explicitly keeping `0` generated sites inside Eldar Garamov's surveyed `18,240 km²` Garamov Domain) linked by **2,110** road, river, pass, and maritime corridors (built atop the **190** core canonical corridors).
 
 The world generator uses a deterministic seed and a terrain heightfield. Its terrain vocabulary includes tundra, alpine peaks, highland passes, fertile plains, marsh causeways, ancient forest, river valleys, open steppe, coastal sea, and ruined wastes.
 

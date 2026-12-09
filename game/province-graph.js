@@ -529,3 +529,49 @@ export class ProvinceGraph {
     return false;
   }
 }
+
+/**
+ * Computes an interactive A* march preview from Eldar's active node to a hovered target node.
+ */
+export function computeHoveredRoutePreview(sim, targetNodeId) {
+  if (!sim?.graph || !sim?.state || !targetNodeId) return null;
+  const party = sim.state.logistics?.playerParty || {};
+  const fromId = party.locationId || party.currentNodeId || 'blackthorne_keep';
+  if (fromId === targetNodeId) return null;
+  const targetNode = sim.graph.getNode(targetNodeId);
+  if (!targetNode) return null;
+
+  const isWinter = /winter|blizzard|freeze/i.test(sim.state.weather?.season || '') || sim.state.weather?.winterActive;
+  const res = sim.graph.findPath(fromId, targetNodeId, {
+    polityId: 'garamov_domain',
+    hasDomainPermit: true,
+    isWinter,
+    season: sim.state.weather?.season || 'Late Autumn',
+    isBlizzard: /blizzard/i.test(sim.state.weather?.activeAlert || ''),
+    roadConditions: sim.state.livingRealm?.roadConditions || null,
+    partyArchetype: (sim.state.logistics?.blackBanner?.mobilizedStrength || 200) >= 420 ? 'vanguard_420' : 'cadre_200'
+  });
+  if (!res || !Array.isArray(res.path) || res.path.length < 2) return null;
+
+  const estDays = Math.max(0.2, +(res.estimatedHours / 24).toFixed(1));
+  const dailyBurn = 8 + ((sim.state.logistics?.blackBanner?.mobilizedStrength || 200) * 0.015);
+  const grainCostT = Math.max(1, Math.round(estDays * dailyBurn));
+  const bridgeWarning = res.path.some(id => id === 'blackfen_bridge' || id === 'greybridge')
+    ? 'River chokepoint on route'
+    : '';
+  const legalWarning = targetNode.polityId && targetNode.polityId !== 'garamov_domain' && !sim.state.politics?.domainPermits?.includes(targetNode.polityId)
+    ? 'Foreign soil transit'
+    : '';
+
+  return {
+    fromId,
+    targetId: targetNodeId,
+    path: res.path,
+    totalKm: Math.round(res.totalKm || 0),
+    estimatedHours: res.estimatedHours,
+    estimatedDays: estDays,
+    grainCostT,
+    bridgeWarning,
+    legalWarning
+  };
+}

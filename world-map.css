@@ -1,4 +1,13 @@
-/* Custom interactive world atlas */
+/* Custom interactive world atlas — Unified Dark Slate / Muted Gold / Aged Vellum Design Tokens */
+#worldmap {
+  --bg-obsidian: #0b0e14;
+  --surface-iron: #141821;
+  --gold: #d4b36e;
+  --gold-bright: #f1dfb2;
+  --ink: #ece5d5;
+  --ink-muted: #a6a39b;
+  --crimson: #b84a4e;
+}
 #worldmap .wm-intro{display:grid;grid-template-columns:70px minmax(0,1fr) auto;align-items:center;gap:18px;padding:22px;margin-bottom:18px;background:linear-gradient(125deg,#171a20,#13171a 65%,#1e2928);border:1px solid #d4b36e29;border-radius:12px}
 #worldmap .wm-intro-mark{width:62px;height:62px;display:grid;place-items:center;border:1px solid #c5a86c70;border-radius:50%;font-size:35px;color:var(--gold2);background:radial-gradient(circle,#5c45351a,#090e10)}
 #worldmap .wm-intro .eyebrow{margin-bottom:4px}#worldmap .wm-intro h3{font:clamp(20px,2.4vw,29px)/1.15 var(--serif);margin:0 0 8px;color:#eee1c2}#worldmap .wm-intro p{margin:0;color:#b5b3aa;font-size:12px;max-width:850px}

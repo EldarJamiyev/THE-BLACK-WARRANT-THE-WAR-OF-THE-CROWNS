@@ -13,6 +13,7 @@
 import { ART_ASSETS, CANON_CHARACTERS, CANON_SETTLEMENTS, POLITIES, formatArtUrl, resolveLocationId } from './canon-data.js';
 import { generateWorldScaleManifest } from './world-scale-manifest.js';
 import { getDirectedRelationship } from './living-realm.js';
+import { computeHoveredRoutePreview } from './province-graph.js';
 import {
   GameSimulation,
   DIRTY_CLOCK,
@@ -56,6 +57,8 @@ import {
   BOTTOM_DOCK,
   renderLeftRailHTML,
   renderTopMetrics,
+  renderTopAlertRibbon,
+  renderSelectedForceStripHTML,
   renderOutlinerTimers,
   renderDrawerContent,
   renderSettlementHubHTML,
@@ -73,7 +76,9 @@ import {
   renderLocationDossierPanelHTML,
   renderWildernessCellPanelHTML,
   renderLocationBrowserPanelHTML,
-  EntityNavigator
+  EntityNavigator,
+  initTooltipEngine,
+  createCommandPaletteController
 } from './ui-hud.js';
 import {
   AI_ENGINE_PRESETS,
@@ -91,16 +96,16 @@ import { voiceNarrator, getVoiceSettings, saveVoiceSettings } from './voice-narr
 
 const TUTORIAL_STEPS = [
   {
-    title: 'Step 1 of 3 — Survey Blackthorne Keep',
-    text: 'Campaign Day 1 opens at Blackthorne Keep with 200 / 1,000 Black Banner central cadre on duty. Click Blackthorne Keep on the map (or press Court on the left) to inspect your 565 km closed frontier.'
+    title: 'Morning Ledger (1/3) — Check Aliya’s Regency Status',
+    text: 'Day 1 · 06:00 at Blackthorne Keep (200 / 1,000 Black Banner cadre on duty). Under the Standing Regency Writ, departing the 565 km Domain for >14 days transfers civil governance to Grand Duchess Aliya. Inspect Keep or press Shift+3.'
   },
   {
-    title: 'Step 2 of 3 — Muster & Unpause the Clock',
-    text: 'Press Space (or click 1× / 2×) to advance the hourly clock. Physical couriers ride north at 55 km/day from Valedorn and Rimegard—they must stop at Frostgate Outer Hall.'
+    title: 'Morning Ledger (2/3) — Stage Cedric’s 24h Banner Muster',
+    text: 'Commander Cedric Vance can muster 420 Black Banner arms within 24h (and 650 within 72h). Open Black Banner [P] or press Space to advance the watch cycle and receive couriers halting at Frostgate Outer Hall.'
   },
   {
-    title: 'Step 3 of 3 — Explore 548 Cards, 1,000 Skills & War-Table',
-    text: 'Press N for the 548 Story Cards & 18-Art Codex, C for the 1,000-Node Mastery Matrix, Q–Y or P to switch Map Lenses, or B to muster & command the Black Banner.'
+    title: 'Morning Ledger (3/3) — Inspect Frostgate & Search [ / ]',
+    text: 'Hover any settlement to preview an A* march corridor with grain cost, press / or Ctrl+Shift+K for Universal Search (1,080 sites, 99 NPCs, 558 Story Cards), Ctrl+K for 1,000 Skills, or Q–Y / O for Map Lenses.'
   }
 ];
 
@@ -188,6 +193,9 @@ class BlackWarrantApp {
     this.lastFrameTime = performance.now();
     this.tickAccumulator = 0;
     this.feedbackTimer = null;
+    this._routePreviewCache = new Map();
+    this.commandPalette = createCommandPaletteController(() => this);
+    this.tooltipEngine = initTooltipEngine(() => this);
 
     this.initTitleScreen();
     this.initStaticChrome();
@@ -463,9 +471,23 @@ class BlackWarrantApp {
 
     document.getElementById('closeDrawerBtn').addEventListener('click', () => this.closeDrawer());
 
-    // Outliner collapse & search & war-room pen & PNG snapshot
+    // Outliner collapse, mobile sheet & search & war-room pen & PNG snapshot
     document.getElementById('toggleOutlinerBtn').addEventListener('click', () => {
       document.getElementById('rightOutliner').classList.toggle('collapsed');
+    });
+    document.getElementById('btnCommandPalette')?.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      audio.playClick();
+      this.commandPalette.open('');
+    });
+    document.getElementById('btnMobileAtlas')?.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      audio.playClick();
+      document.getElementById('rightOutliner')?.classList.toggle('mobile-open');
+    });
+    document.getElementById('closeMobileAtlasBtn')?.addEventListener('click', () => {
+      audio.playClick();
+      document.getElementById('rightOutliner')?.classList.remove('mobile-open');
     });
 
     document.getElementById('mapSearchForm').addEventListener('submit', (e) => {
@@ -744,17 +766,49 @@ class BlackWarrantApp {
     }
   }
 
+  getMemoizedRoutePreview(targetId) {
+    if (!targetId) return null;
+    const partyLoc = this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep';
+    if (partyLoc === targetId) return null;
+    const day = this.sim?.state?.meta?.totalDaysElapsed || 0;
+    const season = this.sim?.state?.weather?.season || '';
+    const permits = (this.sim?.state?.politics?.domainPermits || []).join(',');
+    const key = `${partyLoc}->${targetId}:${day}:${season}:${permits}`;
+    if (this._routePreviewCache.has(key)) return this._routePreviewCache.get(key);
+    const preview = computeHoveredRoutePreview(this.sim, targetId);
+    if (this._routePreviewCache.size > 48) {
+      const firstKey = this._routePreviewCache.keys().next().value;
+      this._routePreviewCache.delete(firstKey);
+    }
+    this._routePreviewCache.set(key, preview);
+    return preview;
+  }
+
+  setHoveredRoutePreview(preview) {
+    const prevKey = this.mapRenderer.hoveredRoutePreview ? `${this.mapRenderer.hoveredRoutePreview.fromId}->${this.mapRenderer.hoveredRoutePreview.targetId}` : '';
+    const nextKey = preview ? `${preview.fromId}->${preview.targetId}` : '';
+    if (prevKey !== nextKey) {
+      this.mapRenderer.hoveredRoutePreview = preview;
+      this.markMapDirty();
+    }
+  }
+
   updateHoverReadout(settlement, locId, clientX = null, clientY = null) {
     const el = document.getElementById('hoverLocationCard');
     const tip = document.getElementById('mapHoverTooltip');
     const escAttr = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     if (settlement) {
+      const route = !this.dragState ? this.getMemoizedRoutePreview(settlement.id) : null;
+      this.setHoveredRoutePreview(route);
       const pol = POLITIES.find(p => p.id === settlement.polityId);
       const isCanon = settlement.isCanonical !== false;
       const artSrc = settlement.art ? formatArtUrl(settlement.art) : (isCanon && pol?.art ? formatArtUrl(pol.art) : '');
       const bannerSrc = `./assets/banners/thumb/${encodeURIComponent(settlement.polityId || 'garamov_domain')}.webp`;
       const tagLabel = isCanon ? '' : ' · Generated';
       const readLine = `${settlement.name}, ${settlement.kind} in ${pol?.name || settlement.polityId}, population ${(settlement.population || 0).toLocaleString()}. ${settlement.description || ''}`;
+      const routeNote = route
+        ? `<span class="mht-route ${route.legalWarning || route.bridgeWarning ? 'warn' : ''}">March: ${route.totalKm} km · ~${route.estimatedDays}d · ${route.grainCostT}t grain${route.bridgeWarning ? ` · ${escAttr(route.bridgeWarning)}` : ''}${route.legalWarning ? ` · ${escAttr(route.legalWarning)}` : ''}</span>`
+        : '';
       if (el) {
         el.innerHTML = `
           <div class="hover-readout-flex">
@@ -765,6 +819,7 @@ class BlackWarrantApp {
                 <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(settlement.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
               </div>
               <span style="color:var(--ink-muted)">${escAttr(pol?.shortName || settlement.polityId)} · ${escAttr(settlement.kind)}${tagLabel} · Pop ${(settlement.population || 0).toLocaleString()}</span>
+              ${routeNote}
             </div>
           </div>
         `;
@@ -777,11 +832,12 @@ class BlackWarrantApp {
               <strong>${escAttr(settlement.name)}</strong>
               <small>${escAttr(pol?.name || settlement.polityId)} · ${escAttr(settlement.kind)}</small>
               <span class="mht-stats tabular">Pop ${(settlement.population || 0).toLocaleString()}${settlement.fortLevel ? ` · Fort Lvl ${settlement.fortLevel}` : ''}${settlement.elevationM ? ` · ${settlement.elevationM} m` : ''}</span>
+              ${routeNote}
             </div>
           </div>
         `;
-        const x = Math.min(window.innerWidth - 265, Math.max(66, clientX + 16));
-        const y = Math.min(window.innerHeight - 105, Math.max(58, clientY + 14));
+        const x = Math.min(window.innerWidth - 275, Math.max(66, clientX + 16));
+        const y = Math.min(window.innerHeight - 125, Math.max(58, clientY + 14));
         tip.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         tip.classList.add('visible');
         tip.setAttribute('aria-hidden', 'false');
@@ -790,9 +846,14 @@ class BlackWarrantApp {
     }
     if (locId >= 0) {
       const info = this.world.describeLocation(locId);
+      const route = (info?.isNavigable && info?.id && !this.dragState) ? this.getMemoizedRoutePreview(info.id) : null;
+      this.setHoveredRoutePreview(route);
       if (info) {
         const catTag = info.isNavigable ? (info.isCanonical ? 'Canon Seat' : 'Generated Site') : 'Wilderness';
         const readLine = `${info.name} in ${info.regionName || info.polityName}. Terrain: ${info.terrain}.`;
+        const routeNote = route
+          ? `<span class="mht-route ${route.legalWarning || route.bridgeWarning ? 'warn' : ''}">March: ${route.totalKm} km · ~${route.estimatedDays}d · ${route.grainCostT}t grain</span>`
+          : '';
         if (el) {
           el.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
@@ -800,6 +861,7 @@ class BlackWarrantApp {
               <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(info.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
             </div>
             <span style="color:var(--ink-muted)">${escAttr(info.polityName)} · ${escAttr(info.regionName || info.region)} · ${escAttr(info.terrain)} (${catTag})</span>
+            ${routeNote}
           `;
         }
         if (tip && clientX != null && clientY != null && !this.dragState && !this.isModalCoveringMap() && info.terrain !== 'Coastal Sea') {
@@ -811,11 +873,12 @@ class BlackWarrantApp {
                 <strong>${escAttr(info.name)}</strong>
                 <small>${escAttr(info.polityName)} · ${escAttr(info.regionName || info.region)}</small>
                 <span class="mht-stats">${escAttr(info.terrain)} · ${catTag}</span>
+                ${routeNote}
               </div>
             </div>
           `;
-          const x = Math.min(window.innerWidth - 265, Math.max(66, clientX + 16));
-          const y = Math.min(window.innerHeight - 105, Math.max(58, clientY + 14));
+          const x = Math.min(window.innerWidth - 275, Math.max(66, clientX + 16));
+          const y = Math.min(window.innerHeight - 125, Math.max(58, clientY + 14));
           tip.style.transform = `translate3d(${x}px, ${y}px, 0)`;
           tip.classList.add('visible');
           tip.setAttribute('aria-hidden', 'false');
@@ -824,6 +887,7 @@ class BlackWarrantApp {
         }
       }
     } else {
+      this.setHoveredRoutePreview(null);
       this.hideMapTooltip();
     }
   }
@@ -1055,6 +1119,49 @@ class BlackWarrantApp {
           this.closeModal();
           this.openDrawer(targetDrawer);
         }
+      } else if (action === 'open-drawer-metric') {
+        audio.playClick();
+        const targetDrawer = actEl.dataset.drawerTarget;
+        if (targetDrawer) {
+          if (this.activeDrawerId === targetDrawer) this.closeDrawer();
+          else this.openDrawer(targetDrawer);
+        }
+      } else if (action === 'enter-current-settlement') {
+        audio.playClick();
+        const curNode = this.sim.graph.getNode(this.sim.state.logistics.playerParty.locationId || 'blackthorne_keep');
+        if (curNode) this.openSettlementHub(curNode);
+      } else if (action === 'alert-jump') {
+        audio.playClick();
+        const kind = actEl.dataset.jumpKind;
+        if (kind === 'focus-dilemma' && this.sim.state.politics.activeDilemma) {
+          this.openDilemmaModal(this.sim.state.politics.activeDilemma);
+        } else if (kind === 'open-drawer-metric' && actEl.dataset.drawerTarget) {
+          this.openDrawer(actEl.dataset.drawerTarget);
+        } else if (kind === 'focus-node' && actEl.dataset.nodeTarget) {
+          this.focusLocationOnAtlas(actEl.dataset.nodeTarget, { openLocationDossier: true });
+        } else if (kind === 'open-siege' && actEl.dataset.nodeTarget && typeof this.openOverlandSiegeModal === 'function') {
+          this.openOverlandSiegeModal(actEl.dataset.nodeTarget);
+        }
+      } else if (action === 'outliner-tab') {
+        audio.playClick();
+        const tab = actEl.dataset.tab || 'all';
+        const body = document.querySelector('#rightOutliner .outliner-body');
+        if (body) body.dataset.activeTab = tab;
+        document.querySelectorAll('.outliner-tab-btn').forEach(b => {
+          const isAct = b.dataset.tab === tab;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+      } else if (action === 'toggle-omniscient-debug') {
+        audio.playClick();
+        this.sim.state.intelligence.omniscientMapDebug = !this.sim.state.intelligence.omniscientMapDebug;
+        this.showFeedback(
+          this.sim.state.intelligence.omniscientMapDebug
+            ? 'Omniscient Observer ON: hidden foreign armies visible.'
+            : 'Epistemic Fog-of-War ON: movements masked outside courier/watchtower sightlines.'
+        );
+        this.markMapDirty();
+        this.refreshOutlinerOnly();
       } else if (action === 'import-grain') {
         audio.playClick();
         this.sim.enqueueCommand({
@@ -1615,8 +1722,15 @@ class BlackWarrantApp {
 
   bindKeyboardShortcuts() {
     window.addEventListener('keydown', (e) => {
-      // Ctrl+K opens 1,000-Node Mastery Matrix from anywhere
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      // Ctrl+Shift+K or '/' opens Universal Command Palette; Ctrl+K stays dedicated to 1,000-Node Mastery Matrix
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (document.body.dataset.state === 'playing') {
+          this.commandPalette.open('');
+        }
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (document.body.dataset.state === 'playing') {
           this.openDrawer('character');
@@ -1627,6 +1741,12 @@ class BlackWarrantApp {
       }
 
       if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+      if (e.key === '/' && document.body.dataset.state === 'playing' && !this.activeBattle) {
+        e.preventDefault();
+        this.commandPalette.open('');
+        return;
+      }
 
       // Title screen handshake: Enter / Space starts immediately
       if (document.body.dataset.state === 'title') {
@@ -1666,9 +1786,11 @@ class BlackWarrantApp {
         return;
       }
 
-      // Escape closes modal -> drawer -> Pause Menu
+      // Escape closes commandPalette -> modal -> drawer -> Pause Menu
       if (e.key === 'Escape') {
-        if (document.getElementById('modalBackdrop').classList.contains('open')) {
+        if (this.commandPalette?.isOpen()) {
+          this.commandPalette.close();
+        } else if (document.getElementById('modalBackdrop').classList.contains('open')) {
           this.closeModal();
         } else if (this.activeDrawerId) {
           this.closeDrawer();
@@ -2410,6 +2532,10 @@ class BlackWarrantApp {
     if (dirtyMask & (DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_ALERTS)) {
       const metricsEl = document.getElementById('topMetricsStrip');
       if (metricsEl) metricsEl.innerHTML = renderTopMetrics(this.sim);
+      const alertsEl = document.getElementById('topAlertRibbon');
+      if (alertsEl) alertsEl.innerHTML = renderTopAlertRibbon(this.sim);
+      const forceEl = document.getElementById('selectedForceStrip');
+      if (forceEl) forceEl.innerHTML = renderSelectedForceStripHTML(this.sim);
     }
     if (dirtyMask & (DIRTY_POLITICS | DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_ALERTS)) {
       const rail = document.getElementById('leftStatecraftRail');
@@ -2477,6 +2603,7 @@ class BlackWarrantApp {
             !this.sim.state.meta.paused ||
             Boolean(this.dragState) ||
             Boolean(this.mapRenderer.activeStroke) ||
+            Boolean(this.mapRenderer.hoveredRoutePreview) ||
             Boolean(this.mapRenderer.cameraAnimating) ||
             Boolean(this.mapDirty) ||
             now < this.mapWarmupUntil;

@@ -104,6 +104,7 @@
             <span>House Garamov</span>
           </button>
           <div id="topMetricsStrip" class="stat-strip"></div>
+          <div id="topAlertRibbon" class="top-alert-ribbon" aria-label="Urgent sovereign alerts"></div>
         </div>
 
         <div class="topbar-clock-controls">
@@ -112,6 +113,8 @@
           <button type="button" class="speed-btn" data-speed="1" aria-label="Normal speed">1×</button>
           <button type="button" class="speed-btn" data-speed="2" aria-label="Fast speed">2×</button>
           <button type="button" class="speed-btn" data-speed="3" aria-label="Maximum speed">3×</button>
+          <button type="button" id="btnCommandPalette" class="util-btn" title="Universal Search & Commands (Ctrl+Shift+K or /)" aria-label="Open Universal Command Palette">Search /</button>
+          <button type="button" id="btnMobileAtlas" class="util-btn mobile-only-btn" aria-label="Open Atlas and Map Lenses">Atlas</button>
           <button type="button" id="btnAISettings" class="util-btn" aria-label="Configure AI Engine">AI</button>
           <button type="button" id="btnAutoVoice" class="util-btn" title="Auto-Voice Neural Narration (ON/OFF)" aria-label="Toggle auto voice narration">Voice: ON</button>
           <button type="button" id="btnMuteAudio" class="util-btn" aria-label="Toggle audio">Audio</button>
@@ -135,15 +138,24 @@
       <aside id="rightOutliner" class="right-outliner" aria-label="Map lenses and outliner">
         <div class="outliner-head">
           <strong>Atlas & Outliner</strong>
-          <button type="button" id="toggleOutlinerBtn" class="cmd-btn" style="padding:3px 7px;font-size:11px" aria-label="Collapse or expand outliner">Toggle [Tab]</button>
+          <div style="display:flex;gap:4px;align-items:center">
+            <button type="button" id="closeMobileAtlasBtn" class="cmd-btn mobile-only-btn" style="padding:3px 7px;font-size:11px" aria-label="Close mobile atlas">Done</button>
+            <button type="button" id="toggleOutlinerBtn" class="cmd-btn" style="padding:3px 7px;font-size:11px" aria-label="Collapse or expand outliner">Toggle [Tab]</button>
+          </div>
         </div>
-        <div class="outliner-body">
-          <form id="mapSearchForm" class="map-search-box">
+        <div class="outliner-tabs" role="tablist" aria-label="Outliner sections">
+          <button type="button" class="outliner-tab-btn active" data-action="outliner-tab" data-tab="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="outliner-tab-btn" data-action="outliner-tab" data-tab="inspect" role="tab" aria-selected="false">Inspect</button>
+          <button type="button" class="outliner-tab-btn" data-action="outliner-tab" data-tab="lenses" role="tab" aria-selected="false">Lenses</button>
+          <button type="button" class="outliner-tab-btn" data-action="outliner-tab" data-tab="directory" role="tab" aria-selected="false">Directory</button>
+        </div>
+        <div class="outliner-body" data-active-tab="all">
+          <form id="mapSearchForm" class="map-search-box" data-outliner-pane="inspect">
             <input id="mapSearchInput" type="search" placeholder="Find city, keep, pass…" aria-label="Search locations">
             <button type="submit" class="cmd-btn">Go</button>
           </form>
 
-          <div id="hoverLocationCard" class="hover-readout-card">
+          <div id="hoverLocationCard" class="hover-readout-card" data-outliner-pane="inspect">
             <div class="hover-readout-flex">
               <img class="hover-readout-thumb" src="./assets/art/locations/blackthorne-keep.jpg" alt="Blackthorne Keep" referrerPolicy="no-referrer">
               <div style="flex:1;min-width:0">
@@ -156,34 +168,37 @@
             </div>
           </div>
 
-          <div id="locationDossierHost"></div>
-          <div id="locationBrowserHost"></div>
+          <div id="locationDossierHost" data-outliner-pane="inspect"></div>
+          <div id="locationBrowserHost" data-outliner-pane="directory"></div>
 
-          <div>
+          <div data-outliner-pane="lenses">
             <span class="title-field-label" style="margin-bottom:4px">Living Atlas Overlays</span>
             <div id="atlasOverlayGrid"></div>
           </div>
 
-          <div>
+          <div data-outliner-pane="lenses">
             <span class="title-field-label" style="margin-bottom:4px">11 Map Lenses (Q–Y, O)</span>
             <div id="mapLensGrid" class="lens-grid"></div>
           </div>
 
-          <div class="action-row" style="margin-top:0">
+          <div class="action-row" style="margin-top:0" data-outliner-pane="lenses">
             <button type="button" id="btnWarRoomPen" class="cmd-btn">War-Room Pen</button>
             <button type="button" id="btnClearPen" class="cmd-btn">Clear Ink</button>
             <button type="button" id="btnPngExport" class="cmd-btn">PNG Snapshot</button>
           </div>
 
-          <div>
+          <div data-outliner-pane="inspect">
             <span class="title-field-label" style="margin-bottom:4px">Live Timers & Couriers</span>
             <div id="outlinerTimers" class="timer-list"></div>
           </div>
         </div>
       </aside>
 
-      <!-- ZONE 2: Bottom Bannerlord/Warband RPG Command Dock -->
-      <nav id="bottomRpgDock" class="bottom-rpg-dock" aria-label="Campaign command dock"></nav>
+      <!-- ZONE 2: Bottom Bannerlord/Warband RPG Command Dock + Selected Force Bar -->
+      <div class="bottom-command-stack">
+        <div id="selectedForceStrip" class="selected-force-strip" aria-label="Active Black Banner company telemetry"></div>
+        <nav id="bottomRpgDock" class="bottom-rpg-dock" aria-label="Campaign command dock"></nav>
+      </div>
 
       <!-- Responsive Zoom / 4-Tier LOD Bar + Permanent Minimap HUD -->
       <div class="map-zoom-controls" role="group" aria-label="Map zoom and tier presets">

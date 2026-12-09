@@ -507,6 +507,41 @@ async function main() {
     fs.writeFileSync(path.join(OUT_DIR, 'verify-world-parchment.png'), Buffer.from(parchShot.data, 'base64'));
     await cdp.eval(`window.__BLACK_WARRANT_APP__.setLens('political')`);
 
+    // Automated frame-budget & simulation tick performance benchmark (L1 + L4)
+    const perfBench = await cdp.eval(`(async () => {
+      const app = window.__BLACK_WARRANT_APP__;
+      const measureRenderPass = async (fn) => {
+        fn();
+        const samples = [];
+        for (let i = 0; i < 20; i++) {
+          const t0 = performance.now();
+          app.mapRenderer.render(0.016);
+          samples.push(performance.now() - t0);
+          await new Promise(r => requestAnimationFrame(r));
+        }
+        const avg = samples.reduce((a, b) => a + b, 0) / samples.length;
+        return { avgMs: +avg.toFixed(2), maxMs: +Math.max(...samples).toFixed(2) };
+      };
+      const l1 = await measureRenderPass(() => app.mapRenderer.fitEntireWorld(false));
+      const l4 = await measureRenderPass(() => app.mapRenderer.centerOn(5800, 3460, 2.85, false));
+      const tSim0 = performance.now();
+      app.sim.stepDay(1);
+      const tickMs = +(performance.now() - tSim0).toFixed(2);
+      const alertsCount = document.querySelectorAll('#topAlertRibbon .alert-pill').length;
+      const tooltipsWired = document.querySelectorAll('#topMetricsStrip [data-tooltip-metric]').length;
+      app.commandPalette.open('');
+      await new Promise(r => setTimeout(r, 80));
+      const paletteCount = document.querySelectorAll('#commandPaletteResults .cmd-palette-item').length;
+      app.commandPalette.close();
+      return { l1, l4, tickMs, alertsCount, tooltipsWired, paletteCount };
+    })()`);
+    if (perfBench.alertsCount < 1 || perfBench.tooltipsWired < 5 || perfBench.paletteCount < 4) {
+      throw new Error(`UX chrome incomplete: ${JSON.stringify(perfBench)}`);
+    }
+    if (perfBench.tickMs > 250) {
+      throw new Error(`Daily stepDay benchmark too slow: ${perfBench.tickMs}ms`);
+    }
+
     await cdp.eval(`document.querySelector('[data-drawer="diplomacy"]')?.click()`);
     await new Promise(r => setTimeout(r, 400));
     const diplomacyPortraitCheck = await cdp.eval(`(async () => {
@@ -606,6 +641,10 @@ async function main() {
     if (!hasAutoVoiceBtn) throw new Error('Top HUD Auto-Voice toggle button missing.');
     await cdp.eval(`window.__BLACK_WARRANT_APP__.openParleyStage('edric_aldricson')`);
     await new Promise(r => setTimeout(r, 400));
+    const sevenAxisCount = await cdp.eval(`document.querySelectorAll('[data-testid="parley-7-axis-gauges"] .rel-gauge').length`);
+    if (sevenAxisCount !== 7) {
+      throw new Error(`Expected 7 relationship bars in Parley Stage, found ${sevenAxisCount}`);
+    }
     const badgeBefore = await cdp.eval(`document.querySelector('[data-testid="ai-mode-badge"]')?.textContent || ''`);
     const resolvedAiMode = classifyAiModeBadge(badgeBefore);
     if (resolvedAiMode === 'unknown') {
@@ -728,6 +767,38 @@ async function main() {
     }
     await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
 
+    // Check Mobile Bottom-Sheet Atlas Recovery on 411x823 (open -> switch lens -> close)
+    await cdp.eval(`document.getElementById('btnMobileAtlas')?.click()`);
+    await new Promise(r => setTimeout(r, 250));
+    const mobileAtlasCheck = await cdp.eval(`(() => {
+      const out = document.getElementById('rightOutliner');
+      const rect = out?.getBoundingClientRect();
+      return {
+        isOpen: Boolean(out?.classList.contains('mobile-open')),
+        height: rect?.height || 0,
+        scrollWidth: document.documentElement.scrollWidth
+      };
+    })()`);
+    if (!mobileAtlasCheck.isOpen || mobileAtlasCheck.height < 180 || mobileAtlasCheck.scrollWidth > 412) {
+      throw new Error(`Mobile Atlas bottom sheet check failed: ${JSON.stringify(mobileAtlasCheck)}`);
+    }
+    await cdp.eval(`document.querySelector('[data-action="set-lens"][data-lens="parchment_atlas"]')?.click()`);
+    await new Promise(r => setTimeout(r, 150));
+    await cdp.eval(`document.getElementById('closeMobileAtlasBtn')?.click()`);
+    await new Promise(r => setTimeout(r, 200));
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.setLens('political')`);
+
+    // Check Mobile Parley column tabs on 411x823
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.openParleyStage('edric_aldricson')`);
+    await new Promise(r => setTimeout(r, 300));
+    await cdp.eval(`document.querySelector('[data-action="parley-mobile-tab"][data-tab="dossier"]')?.click()`);
+    await new Promise(r => setTimeout(r, 150));
+    const parleyMobileScrollW = await cdp.eval(`document.documentElement.scrollWidth`);
+    if (parleyMobileScrollW > 412) {
+      throw new Error(`Mobile Parley horizontal overflow: scrollWidth=${parleyMobileScrollW}`);
+    }
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
+
     const mobileShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-mobile.png'), Buffer.from(mobileShot.data, 'base64'));
 
@@ -747,8 +818,8 @@ async function main() {
       throw new Error(`HTTP >=400 errors: ${badHttp.join(', ')}`);
     }
 
-    console.log(`✓ Playwright Chromium Desktop (1920x1080) passed · nodes=${desktopCheck.nodes} · edges=${desktopCheck.edges} · aiMode=${resolvedAiMode} (${badgeBefore}) · siegeShot=${siegeElapsedMs}ms · aftermathShot=${aftermathElapsedMs}ms`);
-    console.log(`✓ Playwright Chromium Mobile (411x823) passed · scrollWidth=${mobileCheck.scrollWidth}/${mobileCheck.innerWidth} (Military=${milScrollW}, Siege=${siegeMobileW}, Aftermath=${aftermathMobileW})`);
+    console.log(`✓ Playwright Chromium Desktop (1920x1080) passed · nodes=${desktopCheck.nodes} · edges=${desktopCheck.edges} · L1=${perfBench.l1.avgMs}ms · L4=${perfBench.l4.avgMs}ms · tick=${perfBench.tickMs}ms · aiMode=${resolvedAiMode} (${badgeBefore})`);
+    console.log(`✓ Playwright Chromium Mobile (411x823) passed · scrollWidth=${mobileCheck.scrollWidth}/${mobileCheck.innerWidth} (Atlas=${mobileAtlasCheck.scrollWidth}, Parley=${parleyMobileScrollW}, Military=${milScrollW}, Siege=${siegeMobileW}, Aftermath=${aftermathMobileW})`);
     console.log(`✓ Screenshots saved in ${OUT_DIR}: verify-world.png, verify-desktop.png, verify-battle.png, verify-siege.png, verify-aftermath.png, verify-mobile.png`);
     console.log('✓ Zero console errors, zero uncaught exceptions, zero HTTP >=400 responses.');
   } catch (err) {

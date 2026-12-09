@@ -5,7 +5,7 @@
  */
 
 import { CANON_SETTLEMENTS, POLITIES } from '../canon-data.js';
-import { COGNITIVE_PROFILES } from '../npc-brain.js';
+import { ALL_COGNITIVE_NPCS } from '../npc-dossiers.js';
 import { MASTERY_MATRIX_1000 } from '../skill-matrix.js';
 import { storyCardBridge } from '../story-card-bridge.js';
 import { esc } from '../ui-chrome.js';
@@ -33,8 +33,13 @@ export function queryCommandPalette(sim, rawQuery = '', { limit = 14 } = {}) {
   if (trimmed.startsWith('@')) { mode = 'npc'; term = trimmed.slice(1).trim(); }
   else if (trimmed.startsWith('#')) { mode = 'card'; term = trimmed.slice(1).trim(); }
   else if (trimmed.startsWith('>')) { mode = 'cmd'; term = trimmed.slice(1).trim(); }
-  const q = term.toLowerCase();
+  const getPolityName = (pid) => {
+    if (!pid) return 'Domain';
+    if (Array.isArray(POLITIES)) return POLITIES.find(p => p.id === pid)?.name || pid;
+    return POLITIES?.[pid]?.name || pid;
+  };
 
+  const q = term.toLowerCase();
   const results = [];
 
   if (mode === 'all' || mode === 'cmd') {
@@ -46,16 +51,19 @@ export function queryCommandPalette(sim, rawQuery = '', { limit = 14 } = {}) {
   }
 
   if (mode === 'all') {
-    const locations = sim?.graph?.nodes || CANON_SETTLEMENTS || [];
+    const rawNodes = sim?.graph?.nodes;
+    const locations = rawNodes instanceof Map ? rawNodes.values() : (rawNodes || CANON_SETTLEMENTS || []);
     let locHits = 0;
     for (const n of locations) {
       if (!n?.name) continue;
-      if (!q && n.isGenerated) continue;
-      if (!q || n.name.toLowerCase().includes(q) || String(n.id).toLowerCase().includes(q) || String(n.polity || '').toLowerCase().includes(q)) {
-        const polityName = POLITIES[n.polity]?.name || n.polity || 'Domain';
+      const isGen = n.isCanonical === false || Boolean(n.isGenerated);
+      if (!q && isGen) continue;
+      const pid = n.polityId || n.polity || '';
+      if (!q || n.name.toLowerCase().includes(q) || String(n.id).toLowerCase().includes(q) || String(pid).toLowerCase().includes(q)) {
+        const polityName = getPolityName(pid);
         results.push({
           kind: 'location',
-          kindLabel: n.isGenerated ? 'Region Site' : 'Settlement',
+          kindLabel: isGen ? 'Region Site' : 'Settlement',
           id: `loc_${n.id}`,
           label: n.name,
           meta: `${polityName} · ${n.tier || n.kind || 'Holding'}`,
@@ -70,16 +78,17 @@ export function queryCommandPalette(sim, rawQuery = '', { limit = 14 } = {}) {
 
   if (mode === 'all' || mode === 'npc') {
     let npcHits = 0;
-    for (const [id, p] of Object.entries(COGNITIVE_PROFILES || {})) {
+    for (const p of ALL_COGNITIVE_NPCS || []) {
+      const id = p.id;
       const name = p.name || id;
-      const hay = `${name} ${p.role || ''} ${p.polity || ''} ${id}`.toLowerCase();
+      const hay = `${name} ${p.title || ''} ${p.role || ''} ${p.polityId || ''} ${id}`.toLowerCase();
       if (!q || hay.includes(q)) {
         results.push({
           kind: 'npc',
           kindLabel: 'Parley / Character',
           id: `npc_${id}`,
           label: name,
-          meta: `${p.role || 'Noble'} · ${POLITIES[p.polity]?.name || p.polity || 'Realm'}`,
+          meta: `${p.title || p.role || 'Noble'} · ${getPolityName(p.polityId || p.polity)}`,
           action: 'open-parley',
           target: id
         });
@@ -110,13 +119,15 @@ export function queryCommandPalette(sim, rawQuery = '', { limit = 14 } = {}) {
   if (mode === 'all' && q.length >= 2) {
     let skillHits = 0;
     for (const node of MASTERY_MATRIX_1000 || []) {
-      if (node.name.toLowerCase().includes(q) || String(node.discipline || '').toLowerCase().includes(q)) {
+      const nodeTitle = String(node.title || node.name || '');
+      const discName = String(node.disciplineName || node.discipline || '');
+      if (nodeTitle.toLowerCase().includes(q) || discName.toLowerCase().includes(q)) {
         results.push({
           kind: 'skill',
           kindLabel: 'Mastery',
           id: `skill_${node.id}`,
-          label: node.name,
-          meta: `${node.discipline} · Rank ${node.rankReq} · ${node.effectSummary || ''}`,
+          label: nodeTitle,
+          meta: `${discName} · Req Rank ${node.requiredDisciplineRank ?? 0} · ${node.effectLabel || ''}`,
           action: 'open-dock',
           target: 'character'
         });
@@ -230,25 +241,26 @@ export function createCommandPaletteController(getApp) {
     close();
     if (!app || !item) return;
     if (item.action === 'focus-location') {
-      app.focusLocationNode(item.target, { openDossier: true });
+      app.focusLocationOnAtlas(item.target, { openLocationDossier: true });
     } else if (item.action === 'open-parley') {
-      app.openDialogueModal(item.target);
+      app.openParleyStage(item.target);
     } else if (item.action === 'open-card') {
-      app.openDockModal('encyclopedia', item.target);
+      if (app.uiFilters) app.uiFilters.cardQuery = item.target || '';
+      app.openDrawer('encyclopedia');
     } else if (item.action === 'open-drawer') {
       app.openDrawer(item.target);
     } else if (item.action === 'open-dock') {
-      app.openDockModal(item.target);
+      app.openDrawer(item.target);
     } else if (item.action === 'open-settlement') {
-      app.openSettlementModal(app.sim.state.logistics.playerParty.locationId);
+      const node = app.sim.graph.getNode(app.sim.state.logistics.playerParty.locationId || 'blackthorne_keep');
+      if (node) app.openSettlementHub(node);
     } else if (item.action === 'center-capital') {
       const pid = app.sim.state.logistics.playerParty.locationId || 'blackthorne_keep';
-      app.focusLocationNode(pid, { openDossier: true });
+      app.focusLocationOnAtlas(pid, { openLocationDossier: true });
     } else if (item.action === 'open-book') {
-      app.openBookModal();
+      app.openChronicleBookModal();
     } else if (item.action === 'set-lens') {
-      app.mapRenderer.activeLens = item.target;
-      app.refreshHUD();
+      app.setLens(item.target);
     } else if (item.action === 'toggle-omniscient') {
       app.sim.state.intelligence.omniscientMapDebug = !app.sim.state.intelligence.omniscientMapDebug;
       app.showFeedback(
@@ -257,6 +269,7 @@ export function createCommandPaletteController(getApp) {
           : 'Epistemic Fog-of-War active: foreign movements beyond couriers/watchtowers masked.',
         'gold'
       );
+      app.markMapDirty?.();
       app.refreshHUD();
     }
   };

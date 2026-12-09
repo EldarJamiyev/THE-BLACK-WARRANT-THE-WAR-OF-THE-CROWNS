@@ -1,6 +1,6 @@
 
-/* Chronicle Strategy Desks — companion tools for The Black Warrant */
-.ct-view{--ct-gold:#d4b36e;--ct-ink:#f1e9d9;--ct-muted:#a9aaa2;max-width:1600px}
+/* Chronicle Strategy Desks — companion tools for The Black Warrant (Unified Design Tokens) */
+.ct-view{--bg-obsidian:#0b0e14;--surface-iron:#141821;--ct-gold:#d4b36e;--ct-gold-bright:#f1dfb2;--ct-ink:#ece5d5;--ct-muted:#a6a39b;--crimson:#b84a4e;max-width:1600px}
 .ct-hero{position:relative;overflow:hidden;padding:clamp(22px,3vw,38px);margin:12px 0 20px;border:1px solid #d4b36e38;border-radius:12px;background:radial-gradient(ellipse at 92% 0%,#6e4a2d24,transparent 35%),linear-gradient(125deg,#252127,#151920 62%,#11191b)}
 .ct-kicker{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#d2b779;font-weight:800}
 .ct-hero h2{font:clamp(30px,4vw,48px)/1.08 Georgia,serif;font-weight:400;color:#f0e4cc;margin:9px 0 10px;letter-spacing:-.025em}

@@ -69,6 +69,10 @@ export function renderAtlasOverlayControlsHTML(sim, overlays = DEFAULT_ATLAS_OVE
           </button>
         `;
       }).join('')}
+      <button type="button" class="atlas-overlay-toggle atlas-overlay-toggle--debug ${sim?.state?.intelligence?.omniscientMapDebug ? 'active' : ''}" id="btnOmniscientObserver" data-action="toggle-omniscient-debug" aria-pressed="${sim?.state?.intelligence?.omniscientMapDebug ? 'true' : 'false'}" title="Debug override: reveal foreign armies beyond courier and watchtower sightlines">
+        <span class="atlas-overlay-name">Omniscient Observer</span>
+        <span class="atlas-overlay-meta tabular">${sim?.state?.intelligence?.omniscientMapDebug ? 'ON (ALL)' : 'FOG ACTIVE'}</span>
+      </button>
     </div>
   `;
 }

@@ -4,7 +4,7 @@
  * without pulling the player away from the Canvas2D campaign map.
  */
 
-import { STORY_CARDS, CANON_LAWS, POLITIES } from '../canon-data.js';
+import { STORY_CARDS, POLITIES } from '../canon-data.js';
 import { compute30DayForecast } from '../economy.js';
 import { storyCardBridge } from '../story-card-bridge.js';
 import { esc } from '../ui-chrome.js';
@@ -62,18 +62,21 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
   const metric = spec.metric || '';
   const canonTerm = spec.canonTerm || '';
 
+  const isWinter = /winter|freeze/i.test(s.weather?.season || '') || Boolean(s.weather?.winterActive);
+
   if (metric === 'treasury') {
-    const forecast = compute30DayForecast(s);
+    const forecast = compute30DayForecast(s.economy, s.logistics, isWinter);
+    const projectedNet30d = Math.round((forecast.dailyCashDeltaSM || 0) * 30);
     const activeRes = s.logistics?.reservists?.activeCalled || 0;
     const laborPenalty = eco.reservistLaborPenaltySM || 0;
-    const netCls = forecast.projectedNet30d >= 0 ? 'good' : 'warn';
+    const netCls = projectedNet30d >= 0 ? 'good' : 'warn';
     return {
       title: 'Sovereign Treasury & Receipts',
       badge: `${Math.round(eco.treasurySM || 0).toLocaleString()} SM`,
       rows: [
         { label: 'Annual Baseline', value: `${(eco.annualReceiptsSM || 137000).toLocaleString()} in / ${(eco.annualExpendituresSM || 132000).toLocaleString()} out` },
-        { label: '30-Day Net Forecast', value: `${forecast.projectedNet30d >= 0 ? '+' : ''}${Math.round(forecast.projectedNet30d).toLocaleString()} SM`, cls: netCls },
-        { label: '30-Day Projected Balance', value: `${Math.round(forecast.projectedEndTreasurySM).toLocaleString()} SM` },
+        { label: '30-Day Net Forecast', value: `${projectedNet30d >= 0 ? '+' : ''}${projectedNet30d.toLocaleString()} SM`, cls: netCls },
+        { label: '30-Day Projected Balance', value: `${Math.round(forecast.projectedTreasury30d || 0).toLocaleString()} SM` },
         { label: 'Reservist Labor Trade-off', value: activeRes > 0 ? `-${Math.round(laborPenalty)} SM/wk (${activeRes} called)` : '0 called (mines full staff)' }
       ],
       links: [
@@ -84,10 +87,10 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
   }
 
   if (metric === 'grain') {
-    const forecast = compute30DayForecast(s);
+    const forecast = compute30DayForecast(s.economy, s.logistics, isWinter);
     const stores = Math.round(eco.grainStoresT || 0);
-    const dailyBurn = 12 + (bb.mobilizedStrength || 200) * 0.015;
-    const daysLeft = Math.round(stores / Math.max(1, dailyBurn));
+    const dailyBurn = forecast.grossDailyGrainBurnT || (12 + (bb.mobilizedStrength || 200) * 0.015);
+    const daysLeft = forecast.daysUntilGrainDeficit ?? Math.round(stores / Math.max(1, dailyBurn));
     const route = s.livingRealm?.tradeRoutes?.find(r => r.id === 'route_goldmere_frostgate');
     const ratio = Math.round((route?.currentFlowRatio ?? 1) * 100);
     return {
@@ -95,9 +98,9 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
       badge: `${stores.toLocaleString()} t`,
       rows: [
         { label: 'Daily Domain & Banner Burn', value: `${dailyBurn.toFixed(1)} t / day (~${daysLeft} days)` },
-        { label: '30-Day Projected Stores', value: `${Math.round(forecast.projectedEndGrainT).toLocaleString()} t`, cls: forecast.projectedEndGrainT < 800 ? 'warn' : 'good' },
+        { label: '30-Day Projected Stores', value: `${Math.round(forecast.projectedGrain30d || 0).toLocaleString()} t`, cls: (forecast.projectedGrain30d || 0) < 800 ? 'warn' : 'good' },
         { label: 'Pending Goldmere Convoy', value: `${Math.round(eco.pendingGrainImportsT || 0)} t clearing Frostgate` },
-        { label: 'Goldmere Corridor Flow', value: `${ratio}% capacity`, cls: ratio < 70 ? 'warn' : 'good' }
+        { label: 'Goldmere Corridor Flow', value: `${ratio}% capacity (${forecast.effectiveCartsDay} carts/d)`, cls: ratio < 70 ? 'warn' : 'good' }
       ],
       links: [
         { label: 'Closed-Frontier Rule', canonTerm: 'closed_frontier_rule' }
@@ -181,15 +184,7 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
         action: { label: 'Open in Story Card Archive', action: 'open-canon-search', query: card.title }
       };
     }
-    const law = CANON_LAWS?.find(l => l.id === canonTerm);
-    if (law) {
-      return {
-        title: law.title,
-        badge: 'Canon Charter',
-        summary: law.summary
-      };
-    }
-    const polity = POLITIES?.[canonTerm];
+    const polity = Array.isArray(POLITIES) ? POLITIES.find(p => p.id === canonTerm) : POLITIES?.[canonTerm];
     if (polity) {
       return {
         title: polity.name,
@@ -360,7 +355,8 @@ export function initTooltipEngine(getApp) {
     if (act === 'open-drawer' && target) {
       app.openDrawer(target);
     } else if (act === 'open-canon-search') {
-      app.openDockModal('encyclopedia', query);
+      if (app.uiFilters) app.uiFilters.cardQuery = query || '';
+      app.openDrawer('encyclopedia');
     }
   };
 

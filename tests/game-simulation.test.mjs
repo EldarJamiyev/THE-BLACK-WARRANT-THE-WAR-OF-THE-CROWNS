@@ -4931,6 +4931,41 @@ test('82. Phase 3 Transparent 7-Elector Decision Breakdown & Full 7-Axis Parley 
   }
 });
 
+test('83. Phase 4-5 CK3 Tooltips, Universal Search Palette, A* Route Preview & Responsive Atlas Recovery', async () => {
+  const { buildTooltipDataForTarget } = await import('../game/ui/tooltip-engine.js');
+  const { queryCommandPalette } = await import('../game/ui/command-palette.js');
+  const { computeHoveredRoutePreview } = await import('../game/province-graph.js');
+  const { renderTopAlertRibbon, renderSelectedForceStripHTML, renderLeftRailHTML } = await import('../game/ui-chrome.js');
+
+  const sim = new GameSimulation({ seed: 83001 });
+  const treasuryTip = buildTooltipDataForTarget(sim, { metric: 'treasury' });
+  assert.ok(treasuryTip && treasuryTip.rows.length >= 3 && treasuryTip.links[0].canonTerm === 'garamov_compact');
+  const canonTip = buildTooltipDataForTarget(sim, { canonTerm: 'seven_electors' });
+  assert.ok(canonTip && canonTip.summary.includes('four of the seven'));
+
+  const hitsAll = queryCommandPalette(sim, 'Valedorn');
+  assert.ok(hitsAll.some(h => h.kind === 'location' && /Valedorn/i.test(h.label)));
+  const hitsNpc = queryCommandPalette(sim, '@Odran');
+  assert.ok(hitsNpc.some(h => h.kind === 'npc' && /Odran/i.test(h.label)));
+  const hitsCmd = queryCommandPalette(sim, '>Regency');
+  assert.ok(hitsCmd.some(h => h.kind === 'command' && h.target === 'dynasty'));
+
+  const preview = computeHoveredRoutePreview(sim, 'valedorn_city');
+  assert.ok(preview && Array.isArray(preview.path) && preview.path.length >= 2);
+  assert.ok(preview.totalKm > 50 && preview.estimatedDays >= 0.5 && preview.grainCostT >= 1);
+
+  const ribbon = renderTopAlertRibbon(sim);
+  assert.ok(ribbon.includes('alert-pill'));
+  const forceStrip = renderSelectedForceStripHTML(sim);
+  assert.ok(forceStrip.includes('Blackthorne Keep') && forceStrip.includes('200 Banner'));
+  const leftRail = renderLeftRailHTML(sim, null);
+  assert.ok(leftRail.includes('rail-divider'), 'Left rail must be grouped into visual tiers');
+
+  const css = fs.readFileSync(path.resolve(process.cwd(), 'game/game.css'), 'utf8');
+  assert.ok(css.includes('.right-outliner.mobile-open'), 'Mobile Atlas bottom-sheet recovery CSS missing');
+  assert.ok(!css.includes('.right-outliner { display: none; }'), 'Old mobile display:none rule must not hide Atlas');
+});
+
 
 
 

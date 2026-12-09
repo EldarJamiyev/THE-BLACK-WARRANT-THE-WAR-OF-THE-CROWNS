@@ -8,6 +8,8 @@ export {
   BOTTOM_DOCK,
   renderLeftRailHTML,
   renderTopMetrics,
+  renderTopAlertRibbon,
+  renderSelectedForceStripHTML,
   renderOutlinerTimers,
   renderMapLensesHTML
 } from './ui-chrome.js';
@@ -51,3 +53,5 @@ export {
 } from './ui/atlas-overlays.js';
 export { renderWorldChronicleDrawerHTML } from './ui/world-chronicle.js';
 export { EntityNavigator } from './ui/entity-navigation.js';
+export { buildTooltipDataForTarget, renderTooltipHTML, initTooltipEngine } from './ui/tooltip-engine.js';
+export { queryCommandPalette, createCommandPaletteController } from './ui/command-palette.js';

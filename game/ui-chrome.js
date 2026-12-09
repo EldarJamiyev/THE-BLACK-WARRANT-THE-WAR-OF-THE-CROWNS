@@ -14,18 +14,18 @@ export function esc(v) {
 }
 
 export const LEFT_DRAWERS = [
-  { id: 'court',        icon: '♛', label: 'Court & Council',        hotkey: 'Shift+1' },
-  { id: 'realm',        icon: '⚖', label: 'Realm, Laws & Estates',  hotkey: 'Shift+2' },
-  { id: 'dynasty',      icon: '♜', label: 'Dynasty & Regency',      hotkey: 'Shift+3' },
-  { id: 'pops',         icon: '❖', label: 'POPs & Census (31,600)', hotkey: 'Shift+4' },
-  { id: 'budget',       icon: '¤', label: 'Budget & Minting',       hotkey: 'Shift+5' },
-  { id: 'production',   icon: '⚒', label: 'Production & 36 Goods',  hotkey: 'Shift+6' },
-  { id: 'trade',        icon: '⇄', label: 'Trade & Caravans',       hotkey: 'Shift+7' },
-  { id: 'construction', icon: '⌂', label: 'Fief Construction',      hotkey: 'Shift+8' },
-  { id: 'diplomacy',    icon: '✦', label: 'High Throne & Electors', hotkey: 'Shift+9' },
-  { id: 'intrigue',     icon: '◈', label: 'Intelligence & Roguery', hotkey: 'Shift+0' },
-  { id: 'military',     icon: '⚔', label: 'Black Banner & Logistics', hotkey: 'F11' },
-  { id: 'chronicle',    icon: '▤', label: 'Chronicle & Decrees',    hotkey: 'F12' }
+  { id: 'court',        group: 'governance', icon: '♛', label: 'Court & Council',        hotkey: 'Shift+1' },
+  { id: 'realm',        group: 'governance', icon: '⚖', label: 'Realm, Laws & Estates',  hotkey: 'Shift+2' },
+  { id: 'dynasty',      group: 'governance', icon: '♜', label: 'Dynasty & Regency',      hotkey: 'Shift+3' },
+  { id: 'diplomacy',    group: 'governance', icon: '✦', label: 'High Throne & Electors', hotkey: 'Shift+9' },
+  { id: 'pops',         group: 'domain',     icon: '❖', label: 'POPs & Census (31,600)', hotkey: 'Shift+4' },
+  { id: 'budget',       group: 'domain',     icon: '¤', label: 'Budget & Minting',       hotkey: 'Shift+5' },
+  { id: 'production',   group: 'domain',     icon: '⚒', label: 'Production & 36 Goods',  hotkey: 'Shift+6' },
+  { id: 'trade',        group: 'domain',     icon: '⇄', label: 'Trade & Caravans',       hotkey: 'Shift+7' },
+  { id: 'construction', group: 'domain',     icon: '⌂', label: 'Fief Construction',      hotkey: 'Shift+8' },
+  { id: 'intrigue',     group: 'operations', icon: '◈', label: 'Intelligence & Roguery', hotkey: 'Shift+0' },
+  { id: 'military',     group: 'operations', icon: '⚔', label: 'Black Banner & Logistics', hotkey: 'F11' },
+  { id: 'chronicle',    group: 'operations', icon: '▤', label: 'Chronicle & Decrees',    hotkey: 'F12' }
 ];
 
 export function renderLeftRailHTML(sim, activeDrawerId = null) {
@@ -33,7 +33,8 @@ export function renderLeftRailHTML(sim, activeDrawerId = null) {
   const openCases = (s.politics?.highCourtCases || []).filter(c => !c.resolved).length;
   const activeBuilds = (s.economy?.constructionQueue || []).length;
   const musterActive = (s.logistics?.blackBanner?.musterHoursRemaining || 0) > 0 ? '!' : 0;
-  const activeHooks = (s.roguery?.hooks || []).length;
+  const openAnomalies = (s.intelligence?.anomalies || []).filter(a => a.detectedByOdran && a.status === 'flagged').length;
+  const activeHooks = (s.roguery?.hooks || []).length + openAnomalies;
   const unreadAlerts = (s.alerts || []).filter(a => !a.read).length;
   const badges = {
     court: openCases,
@@ -42,11 +43,16 @@ export function renderLeftRailHTML(sim, activeDrawerId = null) {
     intrigue: activeHooks,
     diplomacy: unreadAlerts > 0 ? unreadAlerts : 0
   };
+  let lastGroup = null;
   return LEFT_DRAWERS.map(d => {
+    const divider = (lastGroup && lastGroup !== d.group)
+      ? `<div class="rail-divider" role="separator" data-group="${esc(d.group)}"></div>`
+      : '';
+    lastGroup = d.group;
     const b = badges[d.id];
     const badgeHtml = b ? `<span class="rail-badge">${esc(b)}</span>` : '';
-    return `
-      <button type="button" class="rail-btn ${activeDrawerId === d.id ? 'active' : ''}" data-drawer="${d.id}" data-tooltip="${esc(d.label)} (${esc(d.hotkey)})" title="${esc(d.label)} (${esc(d.hotkey)})" aria-label="${esc(d.label)}">
+    return `${divider}
+      <button type="button" class="rail-btn ${activeDrawerId === d.id ? 'active' : ''}" data-drawer="${d.id}" data-group="${esc(d.group)}" data-tooltip="${esc(d.label)} (${esc(d.hotkey)})" title="${esc(d.label)} (${esc(d.hotkey)})" aria-label="${esc(d.label)}">
         ${d.icon}${badgeHtml}
       </button>
     `;
@@ -72,29 +78,142 @@ export function renderTopMetrics(sim) {
   const dailyBurn = 12 + (bb.mobilizedStrength || 200) * 0.015;
   const grainWeeks = Math.max(0, Math.round((grain / Math.max(1, dailyBurn)) / 7));
   const grainClass = grain < 900 ? 'warn' : 'good';
+  const treasuryClass = s.economy.treasurySM < 4000 ? 'warn' : 'gold';
   return `
-    <div class="hud-metric">
+    <button type="button" class="hud-metric hud-metric--interactive" data-action="open-drawer-metric" data-drawer-target="budget" data-tooltip-metric="treasury" aria-label="Treasury details">
       <small>Treasury</small>
-      <strong class="gold">${Math.round(s.economy.treasurySM).toLocaleString()} SM</strong>
-    </div>
-    <div class="hud-metric">
+      <strong class="${treasuryClass}">${Math.round(s.economy.treasurySM).toLocaleString()} SM</strong>
+    </button>
+    <button type="button" class="hud-metric hud-metric--interactive" data-action="open-drawer-metric" data-drawer-target="trade" data-tooltip-metric="grain" aria-label="Winter Grain details">
       <small>Winter Grain</small>
       <strong class="${grainClass}">${grain.toLocaleString()} t (${grainWeeks}w)</strong>
-    </div>
-    <div class="hud-metric hud-metric--banner">
+    </button>
+    <button type="button" class="hud-metric hud-metric--banner hud-metric--interactive" data-action="open-drawer-metric" data-drawer-target="military" data-tooltip-metric="banner" aria-label="Black Banner readiness">
       <small>Black Banner</small>
       <div class="hud-metric-inline">
         ${renderHeraldicBannerHTML('black_banner', { size: 'sm', className: 'hud-mini-banner' })}
         <strong>${bb.mobilizedStrength} / ${bb.totalSworn}</strong>
       </div>
-    </div>
-    <div class="hud-metric">
+    </button>
+    <button type="button" class="hud-metric hud-metric--interactive" data-action="open-drawer-metric" data-drawer-target="diplomacy" data-tooltip-metric="electors" aria-label="Elector quorum breakdown">
       <small>Electors</small>
       <strong class="${electorsFor >= 4 ? 'good' : 'gold'}">${electorsFor} / 7</strong>
-    </div>
-    <div class="hud-metric">
+    </button>
+    <button type="button" class="hud-metric hud-metric--interactive" data-action="open-drawer-metric" data-drawer-target="chronicle" data-tooltip-metric="epithet" aria-label="Epithet and Chronicle">
       <small>Epithet</small>
       <strong>${esc(sim.getPublicEpithet())}</strong>
+    </button>
+  `;
+}
+
+export function renderTopAlertRibbon(sim) {
+  if (!sim?.state) return '';
+  const s = sim.state;
+  const pills = [];
+
+  if (s.politics?.activeDilemma) {
+    pills.push({
+      severity: 'critical',
+      icon: '⚑',
+      label: `Royal Writ: ${s.politics.activeDilemma.title}`,
+      action: 'focus-dilemma',
+      dilemmaId: s.politics.activeDilemma.id
+    });
+  }
+
+  const grain = Math.round(s.economy?.grainStoresT || 0);
+  const dailyBurn = 12 + (s.logistics?.blackBanner?.mobilizedStrength || 200) * 0.015;
+  const grainDays = Math.round(grain / Math.max(1, dailyBurn));
+  if (grainDays <= 35) {
+    pills.push({
+      severity: grainDays <= 18 ? 'critical' : 'warn',
+      icon: '✦',
+      label: `Grain ${grainDays}d`,
+      action: 'open-drawer-metric',
+      drawerTarget: 'trade'
+    });
+  }
+
+  const anomaly = (s.intelligence?.anomalies || []).find(a => a.detectedByOdran && a.status === 'flagged');
+  if (anomaly) {
+    pills.push({
+      severity: 'warn',
+      icon: '◈',
+      label: `Odran Lead: ${anomaly.cipherHash}`,
+      action: 'open-drawer-metric',
+      drawerTarget: 'intrigue'
+    });
+  }
+
+  if (s.dynasty?.regency?.inEffect) {
+    pills.push({
+      severity: 'gold',
+      icon: '♜',
+      label: 'Aliya Regency Active',
+      action: 'open-drawer-metric',
+      drawerTarget: 'dynasty'
+    });
+  }
+
+  const couriers = (s.parties || []).filter(p => p.archetype === 'courier' && !p.payloadDelivered);
+  if (couriers.length > 0) {
+    pills.push({
+      severity: 'info',
+      icon: '✉',
+      label: `${couriers.length} Courier${couriers.length > 1 ? 's' : ''} En Route`,
+      action: 'focus-node',
+      nodeTarget: couriers[0].currentNodeId || 'frostgate'
+    });
+  }
+
+  const sieges = s.politics?.activeSieges || [];
+  if (sieges.length > 0) {
+    const sg = sieges[0];
+    pills.push({
+      severity: 'critical',
+      icon: '⚔',
+      label: `Siege: ${sg.locationName || sg.locationId}`,
+      action: 'open-siege',
+      nodeTarget: sg.locationId
+    });
+  }
+
+  if (!pills.length) {
+    pills.push({
+      severity: 'calm',
+      icon: '⚖',
+      label: 'Frontier Quiet · 565 km Sealed',
+      action: 'open-drawer-metric',
+      drawerTarget: 'realm'
+    });
+  }
+
+  return pills.slice(0, 4).map(p => `
+    <button type="button" class="alert-pill alert-pill--${esc(p.severity)}" data-action="alert-jump"
+      data-jump-kind="${esc(p.action)}"
+      data-drawer-target="${esc(p.drawerTarget || '')}"
+      data-node-target="${esc(p.nodeTarget || '')}"
+      data-dilemma-id="${esc(p.dilemmaId || '')}"
+      title="${esc(p.label)}">
+      <span aria-hidden="true">${p.icon}</span>
+      <span>${esc(p.label)}</span>
+    </button>
+  `).join('');
+}
+
+export function renderSelectedForceStripHTML(sim) {
+  if (!sim?.state) return '';
+  const party = sim.state.logistics?.playerParty || {};
+  const bb = sim.state.logistics?.blackBanner || {};
+  const loc = sim.graph?.getNode(party.locationId) || { name: 'Blackthorne Keep' };
+  const outfitNames = { dress_of_office: 'Regalia', campaign_steel: 'Campaign Steel', cloak_and_wool: 'Frost Wool' };
+  const outfitLabel = outfitNames[party.activeOutfit] || 'Campaign Steel';
+  const fatigue = Math.round(party.fatigue || 0);
+  return `
+    <div class="selected-force-pill" title="Selected Field Command — ${esc(loc.name)}">
+      <span class="sfp-title"><strong>Eldar</strong> · ${esc(loc.name)}</span>
+      <span class="sfp-stats tabular">${bb.mobilizedStrength || 200} Banner · ${outfitLabel} · Fat ${fatigue}%</span>
+      <button type="button" class="rp-mini-btn" data-action="enter-current-settlement" title="Inspect active location">Keep/Hall</button>
     </div>
   `;
 }
