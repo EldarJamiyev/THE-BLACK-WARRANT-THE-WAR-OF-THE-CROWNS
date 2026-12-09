@@ -26,7 +26,7 @@ import {
 } from './voice-narrator.js';
 import { esc } from './ui-chrome.js';
 import { renderDrawerContent } from './ui-drawers.js';
-import { selectParleyContextCue } from './selectors/world-intelligence.js';
+import { selectLocationDossier, selectParleyContextCue } from './selectors/world-intelligence.js';
 import { renderHeraldicBannerHTML, getCharacterOrganizationBanner } from './heraldry.js';
 
 export function renderSettlementHubHTML(settlement, activeTab, sim) {
@@ -35,8 +35,10 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
     .map(id => ALL_COGNITIVE_NPCS.find(c => c.id === id))
     .filter(Boolean);
 
+  const locDossier = selectLocationDossier(sim, settlement.id);
   const tabs = [
     { id: 'lords_hall', label: "Lord's Hall & Governance" },
+    { id: 'history', label: 'History & Chronicle' },
     { id: 'garrison', label: 'Garrison & Muster' },
     { id: 'market', label: 'Market & Winter Granary' },
     { id: 'smithy', label: 'Smithy & 3-Outfit Forge' },
@@ -60,13 +62,69 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
       <div class="kv-row"><span>Garrison Strength</span><strong>${settlement.garrison.toLocaleString()}</strong></div>
       <div class="kv-row"><span>Fortification Level</span><strong>Tier ${settlement.fortLevel} / 5</strong></div>
       <div class="kv-row"><span>Frontier Legal Status</span><strong>${settlement.closedFrontier ? 'Closed Frontier (Eldar Writ Required)' : 'Continental Corridor'}</strong></div>
+      ${people.length ? `
+        <div style="margin-top:14px;padding:10px;background:#10141d;border:1px solid var(--border-hairline);border-radius:6px">
+          <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px">Court &amp; Figures Present (${people.length})</strong>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            ${people.map(p => `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 7px;background:rgba(255,255,255,0.03);border-radius:4px">
+                <div style="min-width:0">
+                  <button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(p.id)}" style="font-weight:600">${esc(p.name)}</button>
+                  <div style="font-size:11px;color:var(--ink-muted)">${esc(p.title || p.role || '')}</div>
+                </div>
+                <div style="display:flex;gap:5px;flex-shrink:0">
+                  <button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="open-dossier" data-id="${esc(p.id)}">Dossier</button>
+                  <button type="button" class="cmd-btn gold" style="padding:3px 8px;font-size:11px" data-action="open-parley" data-id="${esc(p.id)}">Parley</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
       <div class="action-row" style="margin-top:14px">
         ${isPlayerHere
           ? '<button type="button" class="cmd-btn gold" data-action="settlement-tab" data-tab="garrison">Stationed Here · Garrison & Muster</button>'
           : `<button type="button" class="cmd-btn gold" data-action="march-here" data-id="${settlement.id}">Order Eldar to March Here</button>`}
+        <button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="history">History &amp; Story Cards (${locDossier?.matchedCards?.length || 0})</button>
         ${settlement.id === 'blackthorne_keep'
           ? '<button type="button" class="cmd-btn" data-action="visit-rose-garden">Visit Aliya\'s Rose Garden</button>'
           : ''}
+      </div>
+    `;
+  } else if (activeTab === 'history') {
+    const hist = locDossier?.storySections?.history || {};
+    const houses = locDossier?.seatedHouses || [];
+    const insts = locDossier?.localInstitutions || [];
+    const events = locDossier?.linkedEvents || [];
+    tabBody = `
+      <h3 style="margin-top:0;font-family:var(--font-display);color:var(--gold-bright)">${esc(settlement.name)} — History, Origins &amp; Chronicle</h3>
+      <p style="margin:0 0 12px;color:#d6cfc0">${esc(settlement.description || 'Surveyed settlement of the continent.')}</p>
+      <div style="margin-bottom:12px">
+        <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:6px">Matched Canon Story Cards (${(hist.matchedCards || []).length})</strong>
+        ${(hist.matchedCards || []).length
+          ? hist.matchedCards.map(c => `
+              <div style="padding:9px 10px;margin-bottom:7px;background:#10141d;border:1px solid rgba(212,179,110,0.24);border-radius:6px">
+                <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px">
+                  <strong style="color:var(--gold-bright);font-size:12.5px">${esc(c.title)}</strong>
+                  <span style="font-size:10.5px;color:var(--ink-muted)">${esc(c.surveyCode || c.type || 'Lore Archive')}</span>
+                </div>
+                <p style="margin:0;font-size:12px;line-height:1.45;color:#d6cfc0">${esc(c.excerpt)}</p>
+              </div>
+            `).join('')
+          : `<div class="intel-unavailable">${esc(hist.emptyMessage || 'No archived Story Cards are linked directly to this site yet.')}</div>`}
+      </div>
+      ${(houses.length || insts.length) ? `
+        <div style="margin-bottom:12px">
+          <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:6px">Houses &amp; Institutions</strong>
+          ${houses.map(h => `<div class="kv-row"><span>${esc(h.name)}</span><strong>${h.headName ? esc(h.headName) : esc(h.category)}</strong></div>`).join('')}
+          ${insts.map(i => `<div class="kv-row"><span>${esc(i.name)}</span><strong>${esc(i.role)}</strong></div>`).join('')}
+        </div>
+      ` : ''}
+      <div>
+        <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:6px">Live Campaign Chronicle (${events.length})</strong>
+        ${events.length
+          ? events.map(ev => `<div class="kv-row"><span>Day ${ev.day} · ${esc(ev.title)}</span><strong>${esc(ev.category || 'Event')}</strong></div>`).join('')
+          : '<div class="intel-unavailable">No live campaign chronicle events have been logged at this location yet.</div>'}
       </div>
     `;
   } else if (activeTab === 'garrison') {
@@ -143,10 +201,13 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
           <div class="settlement-hero-top">
             <div class="portrait-strip">
               ${people.map(p => `
-                <button type="button" class="portrait-chip" data-action="open-parley" data-id="${p.id}" aria-label="Parley with ${esc(p.name)}">
-                  ${getCharacterPortraitMarkup(p, 'portrait-chip-img')}
-                  <span>${esc(p.name.split(' ')[0])}</span>
-                </button>
+                <div class="portrait-chip-group" style="display:inline-flex;align-items:center;gap:3px">
+                  <button type="button" class="portrait-chip" data-action="open-dossier" data-id="${p.id}" aria-label="Open Dossier for ${esc(p.name)}" title="Open ${esc(p.name)}'s Character Dossier">
+                    ${getCharacterPortraitMarkup(p, 'portrait-chip-img')}
+                    <span>${esc(p.name.split(' ')[0])}</span>
+                  </button>
+                  <button type="button" class="cmd-btn" style="padding:3px 6px;font-size:10px" data-action="open-parley" data-id="${p.id}" aria-label="Parley with ${esc(p.name)}" title="Open Parley with ${esc(p.name)}">Parley</button>
+                </div>
               `).join('')}
             </div>
             <button type="button" class="cmd-btn" data-action="close-modal" aria-label="Close settlement">Close [Esc]</button>
@@ -572,17 +633,23 @@ export function renderWarCouncilHTML(councilData = null, isLoading = false) {
         </form>
         ${isLoading ? `<div class="ai-typing-indicator">Council advisors are weighing the survey ledgers…</div>` : ''}
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;max-height:46vh;overflow-y:auto">
-          ${responses.length ? responses.map(r => `
-            <div style="padding:10px;background:#10141d;border:1px solid var(--border-hairline);border-radius:6px">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          ${responses.length ? responses.map((r, idx) => `
+            <div style="padding:10px;background:#10141d;border:1px solid var(--border-hairline);border-radius:6px;display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
                 <strong style="color:var(--gold-bright);font-size:13px">${esc(r.name)}</strong>
                 <div style="display:flex;gap:5px;align-items:center">
                   <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${esc(r.name)}" data-char="${esc(r.characterId)}" data-read-text="${esc(r.reply)}">🔊 Read</button>
                   <span class="ai-status-pill ${r.mode.startsWith('LIVE_') ? 'live' : 'offline'}">${esc(r.mode.replace('_',' '))}</span>
                 </div>
               </div>
-              <small style="display:block;color:var(--ink-muted);margin-bottom:6px">${esc(r.title)}</small>
+              <small style="display:block;color:var(--ink-muted)">${esc(r.title)}</small>
               <p style="margin:0;font-size:13px;line-height:1.45">${esc(r.reply)}</p>
+              ${r.motion ? `
+                <div style="margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:5px">
+                  <small style="color:#d6ceb8;font-size:11px;line-height:1.35"><strong>Motion:</strong> ${esc(r.motion.label)}${r.motion.costSM > 0 ? ` · ${r.motion.costSM.toLocaleString()} SM` : ''}</small>
+                  <button type="button" class="cmd-btn gold" style="font-size:11.5px;padding:5px 9px" data-action="seal-council-motion" data-motion-idx="${idx}" data-testid="seal-council-motion-${idx}">Seal Advisor's Motion</button>
+                </div>
+              ` : ''}
             </div>
           `).join('') : '<p style="color:var(--ink-muted);margin:0">Ask any question above to hear contrasting counsel from Aliya, Cedric, Lucien, and Odran simultaneously.</p>'}
         </div>
@@ -933,3 +1000,111 @@ export function renderOverlandSiegeModalHTML(siegeOrSim, simOrLocationId) {
     </div>
   `;
 }
+
+const ENDING_ART_MAP = {
+  crown_recognition: () => ART_ASSETS.locations.aurevannis || ART_ASSETS.locations.valedorn || ART_ASSETS.locations.blackthorne_keep,
+  northern_bastion: () => ART_ASSETS.locations.blackthorne_keep,
+  shadow_reckoning: () => ART_ASSETS.locations.frostgate || ART_ASSETS.locations.blackthorne_keep,
+  velden_compact: () => ART_ASSETS.locations.valedorn || ART_ASSETS.locations.blackthorne_keep,
+  winter_famine_collapse: () => ART_ASSETS.locations.rimegard || ART_ASSETS.locations.blackthorne_keep
+};
+
+export function renderCampaignEndingModalHTML(sim, ending = null) {
+  const s = sim?.state || {};
+  const end = ending || s.meta?.ending || {
+    id: 'crown_recognition',
+    title: 'Campaign Climax Reached',
+    epilogue: 'The Chronicle of the Black Warrant turns to a new age.'
+  };
+  const electorsBacked = (s.politics?.electors || []).filter(e => e.leaning === 'eldar_garamov' || e.backing === 'eldar').length;
+  const totalDays = (s.meta?.totalDaysElapsed || 0) + 1;
+  const bb = s.logistics?.blackBanner || {};
+  const artFn = ENDING_ART_MAP[end.id] || ENDING_ART_MAP.crown_recognition;
+  const artUrl = formatArtUrl(artFn());
+  const isCollapse = end.id === 'winter_famine_collapse';
+  const sealLabel = isCollapse ? 'CHRONICLE OF FALL' : 'IMPERIAL SEAL OF COMPLETION';
+  return `
+    <div class="settlement-hub" role="dialog" aria-label="Campaign Ending — ${esc(end.title)}" data-testid="campaign-ending-modal" data-ending-id="${esc(end.id)}" style="max-width:780px">
+      <div class="settlement-banner" style="height:220px">
+        <img src="${esc(artUrl)}" alt="${esc(end.title)}" referrerPolicy="no-referrer">
+        <div class="settlement-banner-overlay">
+          <div>
+            <small style="color:var(--gold-bright);letter-spacing:0.14em;text-transform:uppercase">${sealLabel} · DAY ${totalDays}</small>
+            <h2 style="margin-top:4px">${esc(end.title)}</h2>
+            <small style="color:#d6ceb8">${esc(s.weather?.season || 'Late Autumn')} · Sovereign ${esc(s.meta?.startCharacterId === 'aliya_garamov' ? 'Grand Duchess Aliya Garamov' : 'Grand Duke Eldar Garamov')}</small>
+          </div>
+          <button type="button" class="cmd-btn" data-action="ending-continue-sandbox">Continue Sandbox [Esc]</button>
+        </div>
+      </div>
+      <div class="settlement-content" style="padding:18px;display:flex;flex-direction:column;gap:14px">
+        <div class="vellum-inlay" style="padding:14px 16px;font-size:14px;line-height:1.6;color:#231b13">
+          ${esc(end.epilogue || end.summary || 'The War of the Crowns has reached a decisive historical settlement.')}
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+          <div style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+            <small style="display:block;color:var(--ink-muted);font-size:11px">Campaign Length</small>
+            <strong class="tabular" style="font-size:16px;color:var(--gold-bright)">Day ${totalDays}</strong>
+          </div>
+          <div style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+            <small style="display:block;color:var(--ink-muted);font-size:11px">Elector Recognition</small>
+            <strong class="tabular" style="font-size:16px;color:var(--emerald)">${electorsBacked} / 7 Electors</strong>
+          </div>
+          <div style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+            <small style="display:block;color:var(--ink-muted);font-size:11px">Black Banner Arms</small>
+            <strong class="tabular" style="font-size:16px;color:var(--ink)">${bb.mobilizedStrength || 200} / ${bb.totalSworn || 1000}</strong>
+          </div>
+          <div style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+            <small style="display:block;color:var(--ink-muted);font-size:11px">Sovereign Treasury</small>
+            <strong class="tabular" style="font-size:16px;color:var(--gold-bright)">${Math.round(s.economy?.treasurySM || 0).toLocaleString()} SM</strong>
+          </div>
+        </div>
+        <div class="action-row" style="justify-content:flex-end;gap:10px;margin-top:4px">
+          <button type="button" class="cmd-btn" data-action="ending-export-chronicle">Export Illuminated Chronicle</button>
+          <button type="button" class="cmd-btn" data-action="ending-new-campaign">Begin New Campaign</button>
+          <button type="button" class="cmd-btn gold" data-action="ending-continue-sandbox">Continue Sandbox Campaign</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderFrontierInterceptionModalHTML(interception, sim = null) {
+  const rec = interception || {};
+  const frostgateArt = formatArtUrl(ART_ASSETS.locations.frostgate || ART_ASSETS.locations.blackthorne_keep);
+  const choices = Array.isArray(rec.choices) && rec.choices.length
+    ? rec.choices
+    : [
+        { id: 'escort_frostgate', label: 'Escort Back to Frostgate Outer Hall', preview: 'Upholds the Closed-Frontier Writ cleanly · +4 Legality · +2 Honour' },
+        { id: 'issue_temp_writ', label: 'Issue 7-Day Temporary Domain Permit (+750 SM Tariff)', preview: '+750 SM Treasury · 15% border tariff · Grants 7-day transit permit' },
+        { id: 'enforce_black_warrant', label: 'Enforce the Black Warrant by Steel (Launch Interception Battle)', preview: 'Opens 2D Tactical Frontier Ambush · +6 Dread · +3 Legality' }
+      ];
+  return `
+    <div class="settlement-hub" role="dialog" aria-label="Frontier Interception Warrant" data-testid="frontier-interception-modal" style="max-width:740px">
+      <div class="settlement-banner" style="height:175px">
+        <img src="${esc(frostgateArt)}" alt="Frostgate Frontier" referrerPolicy="no-referrer">
+        <div class="settlement-banner-overlay">
+          <div>
+            <small style="color:#e69b75;letter-spacing:0.12em;text-transform:uppercase">CLOSED-FRONTIER WARRANT · 565 KM PERIMETER</small>
+            <h2 style="margin-top:4px">Unpermitted Column Intercepted</h2>
+            <small style="color:#d6ceb8">${esc(rec.partyName || 'Foreign Column')} · ${rec.strength || 180} arms near ${esc(rec.locationName || 'Frostgate')}</small>
+          </div>
+          <button type="button" class="cmd-btn" data-action="close-modal">Defer [Esc]</button>
+        </div>
+      </div>
+      <div class="settlement-content" style="padding:18px;display:flex;flex-direction:column;gap:12px">
+        <div class="vellum-inlay" style="padding:12px 14px;font-size:13.5px;line-height:1.5;color:#231b13">
+          ${esc(rec.summary || 'Watch-station beacons along the 121 border pillars report a foreign column crossing into the Garamov Domain without a sealed Sovereign Permit.')}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${choices.map(ch => `
+            <button type="button" class="dilemma-choice-btn" data-action="resolve-frontier-interception" data-interception-id="${esc(rec.id || '')}" data-decision="${esc(ch.id)}">
+              <strong style="color:var(--gold-bright);font-size:14px">${esc(ch.label)}</strong>
+              <small style="display:block;color:#8ec8a2;font-family:var(--font-mono);font-size:11px;margin-top:3px">${esc(ch.preview || '')}</small>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+

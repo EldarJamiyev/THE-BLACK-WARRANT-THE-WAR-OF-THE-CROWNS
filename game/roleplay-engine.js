@@ -386,6 +386,91 @@ export class RoleplayEngine {
     });
   }
 
+  buildAdvisorCouncilMotion(characterId, question = '') {
+    const s = this.sim?.state || {};
+    const q = String(question || '').toLowerCase();
+    const granary = s.economy?.granary || {};
+    const grainSurplus = (granary.storedT || 0) - (granary.winterNeedT || 5500);
+    const bb = s.logistics?.blackBanner || {};
+    const unresolvedAnomaly = (s.intelligence?.anomalies || []).find(a => !a.resolved);
+    const undecidedElector = (s.politics?.electors || []).find(e => e.backing !== 'eldar' && e.characterId);
+
+    if (characterId === 'cedric_ravenshield') {
+      if ((bb.mobilizedStrength || 200) < 420 || q.includes('banner') || q.includes('muster') || q.includes('siege') || q.includes('valedorn')) {
+        return {
+          id: 'motion_cedric_muster',
+          label: 'Muster 24h Black Banner Cadre (420 Arms)',
+          summary: 'Raises Blackthorne active readiness from 200 to 420 sworn arms within 24 hours.',
+          costSM: 0,
+          command: { type: 'MUSTER_BANNER', targetTier: '24h' }
+        };
+      }
+      return {
+        id: 'motion_cedric_iron',
+        label: 'Requisition 120t Northern Iron Stock',
+        summary: 'Secures forge-grade iron for lance tips, brigandines, and Frostgate bolts.',
+        costSM: 1800,
+        command: { type: 'BUY_IRON_STOCK', tons: 120 }
+      };
+    }
+
+    if (characterId === 'aliya_jamiyeva') {
+      if (grainSurplus < 800 || q.includes('grain') || q.includes('winter') || q.includes('granary')) {
+        return {
+          id: 'motion_aliya_grain',
+          label: 'Contract 400t Ordel River Winter Grain',
+          summary: 'Adds 400t to Blackthorne Reserve Granaries before winter snow closes the roads.',
+          costSM: 2400,
+          command: { type: 'IMPORT_GRAIN', tons: 400 }
+        };
+      }
+      return {
+        id: 'motion_aliya_frontier',
+        label: 'Enforce Strict Frostgate Domain Permit Seal',
+        summary: 'Toggles sovereign Garamov permit enforcement along the 565 km border.',
+        costSM: 0,
+        command: { type: 'TOGGLE_DOMAIN_PERMIT', polityId: 'garam' }
+      };
+    }
+
+    if (characterId === 'lucien_veyne') {
+      if (unresolvedAnomaly) {
+        return {
+          id: 'motion_lucien_anomaly',
+          label: `Audit Intelligence Anomaly: ${unresolvedAnomaly.title || 'Ledger Discrepancy'}`,
+          summary: 'Orders the Chancery to formally inspect and log this suspected Veiled Court trace.',
+          costSM: 0,
+          command: { type: 'RESOLVE_ANOMALY', anomalyId: unresolvedAnomaly.id, resolution: 'archive_for_leverage' }
+        };
+      }
+      return {
+        id: 'motion_lucien_parley',
+        label: `Open Private Parley with ${undecidedElector?.name || 'High Chancery Envoy'}`,
+        summary: 'Opens direct 3-column diplomatic parley to build Elector recognition toward 4/7.',
+        costSM: 0,
+        command: { type: 'OPEN_PARLEY', characterId: undecidedElector?.characterId || 'rovan_iii' }
+      };
+    }
+
+    if (characterId === 'odran_voss') {
+      return {
+        id: 'motion_odran_iron',
+        label: 'Purchase 100t Timber & Iron Depot Stock',
+        summary: 'Bolsters frontier workshops and siege-engine readiness at Frostgate.',
+        costSM: 1500,
+        command: { type: 'BUY_IRON_STOCK', tons: 100 }
+      };
+    }
+
+    return {
+      id: `motion_${characterId}_parley`,
+      label: `Confer Directly with ${undecidedElector?.name || 'Electoral Envoy'}`,
+      summary: 'Opens direct diplomatic parley to advance House Garamov standing.',
+      costSM: 0,
+      command: { type: 'OPEN_PARLEY', characterId: undecidedElector?.characterId || 'corwin_valedorn' }
+    };
+  }
+
   /**
    * Multi-NPC War Council Group Parley: queries 2-5 advisors on one strategic question.
    */
@@ -408,7 +493,8 @@ export class RoleplayEngine {
           name: ch.name,
           title: ch.title,
           mode: out.mode || 'OFFLINE_FALLBACK',
-          reply: out.reply_text || out.text
+          reply: out.reply_text || out.text,
+          motion: this.buildAdvisorCouncilMotion(ch.id, cleanQ)
         };
       })
     );

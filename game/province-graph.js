@@ -189,6 +189,7 @@ export class ProvinceGraph {
     this.edges = [];
     this.canonicalEdgeCount = 0;
     this.generatedEdgeCount = 0;
+    this.dailyPathCache = new Map();
 
     // 1. Register all 120 Canonical Settlements + ~960 Generated Navigable Strategic Locations
     const navList = expanded?.allNavigableLocations || CANON_SETTLEMENTS;
@@ -370,6 +371,19 @@ export class ProvinceGraph {
     const goal = this.nodes.get(goalId);
     const startNode = this.nodes.get(startId);
 
+    const canUseDailyCache = !blockedEdges && !blockadedPorts && !roadConditions && !congestionMap && !partyArchetype;
+    let cacheKey = '';
+    if (canUseDailyCache && this.dailyPathCache) {
+      const bSig = blockedNodes && blockedNodes.size
+        ? [...blockedNodes].sort().join(',')
+        : '';
+      cacheKey = `${startId}>${goalId}|${polityId}|${hasDomainPermit ? 1 : 0}|${forceViolation ? 1 : 0}|${isWinter ? 1 : 0}|${season}|${isBlizzard ? 1 : 0}|${isMudOrFlood ? 1 : 0}|${allowMountainPassesInBlizzard ? 1 : 0}|${bSig}`;
+      if (this.dailyPathCache.has(cacheKey)) {
+        const cached = this.dailyPathCache.get(cacheKey);
+        return cached ? { ...cached, path: [...cached.path] } : null;
+      }
+    }
+
     const openHeap = new MinHeap();
     const closed = new Set();
     const cameFrom = new Map();
@@ -396,13 +410,18 @@ export class ProvinceGraph {
         const effectiveCost = gScore.get(goalId);
         const prof = PARTY_MARCH_PROFILES[partyArchetype] || PARTY_MARCH_PROFILES.vanguard_420;
         const estimatedHours = Math.max(1, Math.round((effectiveCost / Math.max(8, prof.baseKmPerDay)) * 24));
-        return {
+        const result = {
           path,
           totalKm,
           effectiveCost,
           estimatedHours,
           violatesClosedFrontier: !!violatedMap.get(goalId)
         };
+        if (cacheKey && this.dailyPathCache) {
+          if (this.dailyPathCache.size > 512) this.dailyPathCache.clear();
+          this.dailyPathCache.set(cacheKey, { ...result, path: [...path] });
+        }
+        return result;
       }
 
       closed.add(current);
@@ -461,6 +480,10 @@ export class ProvinceGraph {
       }
     }
 
+    if (cacheKey && this.dailyPathCache) {
+      if (this.dailyPathCache.size > 512) this.dailyPathCache.clear();
+      this.dailyPathCache.set(cacheKey, null);
+    }
     return null;
   }
 
@@ -527,6 +550,54 @@ export class ProvinceGraph {
       }
     }
     return false;
+  }
+
+  clearDailyPathCache() {
+    if (this.dailyPathCache) this.dailyPathCache.clear();
+  }
+
+  /**
+   * Single-pass multi-source BFS returning the Set of all graph nodes with an
+   * unblocked supply line to any node in `supplySources` under the given polity/permit rules.
+   */
+  computeSupplyReachableSet(supplySources, options = {}) {
+    const {
+      polityId = 'garamov_domain',
+      hasDomainPermit = false,
+      blockedNodes = null
+    } = options;
+    const canEnterDomain = polityId === 'garamov_domain' || hasDomainPermit;
+    const reachable = new Set();
+    const queue = [];
+
+    for (const rawSrc of (supplySources || [])) {
+      const src = this.nodes.has(rawSrc) ? rawSrc : resolveLocationId(rawSrc);
+      if (!this.nodes.has(src)) continue;
+      if (blockedNodes && blockedNodes.has(src)) continue;
+      if (!reachable.has(src)) {
+        reachable.add(src);
+        queue.push(src);
+      }
+    }
+
+    let head = 0;
+    while (head < queue.length) {
+      const curr = queue[head++];
+      const neighbors = this.adj.get(curr) || [];
+      for (let i = 0; i < neighbors.length; i++) {
+        const edge = neighbors[i];
+        if (edge.sealed) continue;
+        const next = edge.target;
+        if (reachable.has(next)) continue;
+        const nextNode = this.nodes.get(next);
+        if (!nextNode) continue;
+        if (!canEnterDomain && nextNode.polityId === 'garamov_domain' && nextNode.closedFrontier) continue;
+        if (blockedNodes && blockedNodes.has(next)) continue;
+        reachable.add(next);
+        queue.push(next);
+      }
+    }
+    return reachable;
   }
 }
 

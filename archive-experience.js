@@ -185,9 +185,16 @@ function matchArchivePortrait(c){
 function portraitHTML(c,cls){
  if(!person(c))return '';
  const jpgSrc=matchArchivePortrait(c);
+ const isFullDossier=String(cls||'').includes('portrait-dossier');
+ const preferredSrc=(!isFullDossier && jpgSrc && /\.jpg$/i.test(jpgSrc))
+  ? jpgSrc.replace(/\.jpg$/i, '.webp')
+  : jpgSrc;
  const alt=escapeHTML('Archive illustration: '+String(c.title||'Unnamed character'));
+ const onErrAttr=(preferredSrc && preferredSrc!==jpgSrc)
+  ? 'if(!this.dataset.fb){this.dataset.fb=\'1\';this.src=\''+jpgSrc+'\';}else{this.remove();}'
+  : 'this.remove()';
  const localPortrait=jpgSrc
-  ? '<img class="portrait-cinematic-image" src="'+jpgSrc+'" alt="'+alt+'" loading="lazy" decoding="async" onload="this.parentElement.classList.add(\'portrait-loaded\');this.parentElement.querySelector(\'.portrait-note\').textContent=\'CHARACTER PORTRAIT\'" onerror="this.remove()">'
+  ? '<img class="portrait-cinematic-image" src="'+preferredSrc+'" data-full-src="'+jpgSrc+'" alt="'+alt+'" loading="lazy" decoding="async" onload="this.parentElement.classList.add(\'portrait-loaded\');this.parentElement.querySelector(\'.portrait-note\').textContent=\'CHARACTER PORTRAIT\'" onerror="'+onErrAttr+'">'
   : '';
  return '<div class="portrait-art '+(cls||'')+(jpgSrc?'':' portrait-fallback-only')+'"><div class="portrait-fallback" aria-hidden="true">'+portrait(c)+'</div>'+
  localPortrait+'<span class="portrait-note">'+(jpgSrc?'CHARACTER PORTRAIT':'HERALDIC ILLUSTRATION')+'</span></div>';

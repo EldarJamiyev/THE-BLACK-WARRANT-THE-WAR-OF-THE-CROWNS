@@ -108,6 +108,12 @@ function inferEventCategory(ev) {
   return 'Political';
 }
 
+function hasWordPhrase(haystack, phrase) {
+  if (!haystack || !phrase) return false;
+  const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![a-z0-9])${escaped}(?![a-z0-9])`, 'i').test(haystack);
+}
+
 function extractEntityReferences(text, explicitEntities = []) {
   const hay = String(text || '').toLowerCase();
   const characterIds = new Set();
@@ -123,13 +129,13 @@ function extractEntityReferences(text, explicitEntities = []) {
   for (const c of CANON_CHARACTERS) {
     const full = c.name.toLowerCase();
     const first = full.split(' ')[0];
-    if (hay.includes(full) || (first.length >= 5 && hay.includes(first))) {
+    if (hasWordPhrase(hay, full) || (first.length >= 5 && hasWordPhrase(hay, first))) {
       characterIds.add(c.id);
     }
   }
   for (const s of CANON_SETTLEMENTS) {
     const n = s.name.toLowerCase();
-    if (hay.includes(n)) {
+    if (hasWordPhrase(hay, n)) {
       locationIds.add(s.id);
       if (s.polityId) polityIds.add(s.polityId);
     }
@@ -137,7 +143,7 @@ function extractEntityReferences(text, explicitEntities = []) {
   for (const p of POLITIES) {
     const n = p.name.toLowerCase();
     const short = n.replace(/^the\s+/, '').replace(/\s+empire$|\s+crownlands$|\s+domain$/, '');
-    if (hay.includes(n) || (short.length >= 5 && hay.includes(short))) {
+    if (hasWordPhrase(hay, n) || (short.length >= 5 && hasWordPhrase(hay, short))) {
       polityIds.add(p.id);
     }
   }
@@ -890,10 +896,17 @@ export function selectCharacterDossier(sim, characterId) {
       confidence: Math.round((r.confidence ?? 0.55) * 100)
     }));
 
-    // Matched canonical Story Cards + Political Archive Register cards for this character
-    const matchedCards = storyCardBridge.getCardsForEntity
-      ? storyCardBridge.getCardsForEntity(character.name, 4)
-      : (storyCardBridge.searchCards ? storyCardBridge.searchCards({ query: character.name, limit: 4 }) : []);
+    // Matched canonical Story Cards + Political Archive Register cards via strict word-boundary matching
+    const matchedCards = storyCardBridge.getVerifiedCardsForEntity
+      ? storyCardBridge.getVerifiedCardsForEntity({
+          entityType: 'character',
+          id: character.id,
+          name: character.name,
+          aliases: character.aliases || [],
+          isCanonical: true,
+          limit: 6
+        })
+      : [];
 
     // Structured House, Lineage & Institutional Standing
     const polProf = getCharacterPoliticalProfile(character.id);
@@ -930,6 +943,51 @@ export function selectCharacterDossier(sim, characterId) {
 
     const semanticMemories = (memRec?.semanticMemories || []).slice(0, 8);
     const episodicMemories = (memRec?.memories || []).slice(0, 10);
+    const summaryText = character.startSummary || character.bio || character.voice || '';
+    const voiceProfile = agent?.voiceProfile || (character.voice ? { register: character.toneTag || 'Court Register', cadence: character.voice } : unavailable('No voice profile registered.'));
+    const traits = agent?.traitVector ? Object.entries(agent.traitVector).map(([k, v]) => ({ key: k, value: Math.round(v) })) : (
+      Array.isArray(character.traits) && character.traits.length
+        ? character.traits.map(t => ({ key: String(t), value: null }))
+        : unavailable('Trait vector not tracked for this figure.')
+    );
+    const ambitions = agent?.goalStack?.length
+      ? agent.goalStack.map(g => ({ id: g.id, label: g.label, weight: g.weight, priority: g.priority }))
+      : unavailable('No autonomous ambition stack registered.');
+
+    const storySections = {
+      biography: {
+        summary: summaryText || 'No extended biographical entry is archived for this figure yet.',
+        title: character.title || character.role || 'Canonical Figure',
+        polityName: pol?.name || 'Independent',
+        locationName: loc?.name || 'Uncharted Seat'
+      },
+      personality: {
+        traits,
+        voiceProfile,
+        ambitions,
+        leverageScore: agent?.leverageScore ?? null
+      },
+      politicalPosition: {
+        polityId: character.polityId || null,
+        polityName: pol?.name || 'Independent',
+        locationId: character.locationId || null,
+        locationName: loc?.name || 'Uncharted Seat',
+        standing: politicalStanding
+      },
+      relationships,
+      personalChronicle: {
+        recentDecisions: recentDecisions.length ? recentDecisions : unavailable('No consequential actions logged in the campaign chronicle yet.'),
+        semanticMemories: semanticMemories.length ? semanticMemories : unavailable('No long-term consolidated memories recorded yet.'),
+        episodicMemories: episodicMemories.length ? episodicMemories : unavailable('No recent episodic interactions recorded yet.'),
+        matchedCards,
+        emptyCardsMessage: 'No archived Story Cards are linked directly to this figure yet.'
+      },
+      secretsIntelligence: {
+        establishedFacts: establishedFacts.length ? establishedFacts : unavailable('No Verified Reports'),
+        characterBeliefs: characterBeliefs.length ? characterBeliefs : unavailable('No Verified Reports'),
+        rumors: rumors.length ? rumors : unavailable('No Verified Reports')
+      }
+    };
 
     return {
       available: true,
@@ -943,16 +1001,10 @@ export function selectCharacterDossier(sim, characterId) {
       locationId: character.locationId || null,
       locationName: loc?.name || 'Uncharted Seat',
       character,
-      summary: character.startSummary || character.bio || character.voice || '',
-      voiceProfile: agent?.voiceProfile || (character.voice ? { register: character.toneTag || 'Court Register', cadence: character.voice } : unavailable('No voice profile registered.')),
-      traits: agent?.traitVector ? Object.entries(agent.traitVector).map(([k, v]) => ({ key: k, value: Math.round(v) })) : (
-        Array.isArray(character.traits) && character.traits.length
-          ? character.traits.map(t => ({ key: String(t), value: null }))
-          : unavailable('Trait vector not tracked for this figure.')
-      ),
-      ambitions: agent?.goalStack?.length
-        ? agent.goalStack.map(g => ({ id: g.id, label: g.label, weight: g.weight, priority: g.priority }))
-        : unavailable('No autonomous ambition stack registered.'),
+      summary: summaryText,
+      voiceProfile,
+      traits,
+      ambitions,
       leverageScore: agent?.leverageScore ?? null,
       recentDecisions: recentDecisions.length ? recentDecisions : unavailable('No Verified Reports — no consequential actions logged yet.'),
       relationships,
@@ -966,7 +1018,8 @@ export function selectCharacterDossier(sim, characterId) {
         episodic: episodicMemories.length ? episodicMemories : unavailable('No recent episodic interactions recorded yet.')
       },
       politicalStanding,
-      matchedCards
+      matchedCards,
+      storySections
     };
   });
 }
@@ -1285,6 +1338,106 @@ export function selectLocationDossier(sim, locationId) {
     const chronicleFeed = selectFilteredChronicle(sim, { locationId: settlement.id });
     const linkedEvents = chronicleFeed.available ? chronicleFeed.entries.slice(0, 5) : [];
 
+    // Verified Story Cards (canonical sites only — never fabricate history for generated locations)
+    const matchedCards = isCanonical && storyCardBridge.getVerifiedCardsForEntity
+      ? storyCardBridge.getVerifiedCardsForEntity({
+          entityType: 'location',
+          id: settlement.id,
+          name: settlement.name,
+          aliases: [settlement.plateTitle].filter(Boolean),
+          isCanonical: true,
+          limit: 6
+        })
+      : [];
+
+    // Houses & institutions anchored at this settlement (canonical sites only)
+    const seatedHouses = isCanonical
+      ? getPolityHouses(pol.id)
+          .filter(h => h.seatId === settlement.id || (settlement.id === pol.capitalId && h.category === 'sovereign'))
+          .slice(0, 4)
+          .map(h => ({
+            id: h.id,
+            name: h.name,
+            category: h.category,
+            headId: h.headId || null,
+            headName: h.headId ? (CHAR_BY_ID.get(h.headId)?.name || h.headId) : null
+          }))
+      : [];
+    const rawInst = isCanonical && (settlement.id === pol.capitalId || settlement.tier === 'capital' || settlement.tier === 'fort')
+      ? getPolityInstitutions(pol.id)
+      : null;
+    const localInstitutions = rawInst
+      ? (Array.isArray(rawInst)
+          ? rawInst.slice(0, 3).map(inst => ({
+              id: inst.id || pol.id,
+              name: inst.name || inst.governingBody || 'Realm Institution',
+              role: inst.role || inst.type || inst.legalCode || 'Realm Institution'
+            }))
+          : [
+              rawInst.governingBody ? { id: `${pol.id}_gov`, name: rawInst.governingBody, role: 'Governing Institution' } : null,
+              rawInst.militaryOrder ? { id: `${pol.id}_mil`, name: rawInst.militaryOrder, role: 'Military Order' } : null,
+              rawInst.economicGuild ? { id: `${pol.id}_eco`, name: rawInst.economicGuild, role: 'Economic Guild' } : null
+            ].filter(Boolean))
+      : [];
+
+    const overviewText = settlement.description || (
+      isCanonical
+        ? ''
+        : `${settlement.name} is a surveyed ${String(settlement.kind || 'strategic holding').toLowerCase()} in ${adminCounty?.name || adminRegion?.name || pol.name}, supporting regional logistics, patrols, and local trade under ${pol.name}.`
+    );
+
+    const hasRecordedHistory = Boolean(isCanonical && (matchedCards.length > 0 || settlement.description));
+    const historyEmptyMessage = isCanonical
+      ? 'No archived Story Cards are linked directly to this canonical site yet.'
+      : 'No separate historical chronicle or noble dynasty is recorded for this regional holding.';
+
+    const storySections = {
+      overview: {
+        description: overviewText,
+        kind: settlement.kind || settlement.tier || 'Settlement',
+        tier: settlement.tier || 'town',
+        polityName: pol.name,
+        regionName: adminRegion?.name || settlement.region || pol.name,
+        countyName: adminCounty?.name || '',
+        terrain: settlement.terrain || 'highlands',
+        elevationM: settlement.elevationM || 240,
+        economicRole: settlement.economicRole || '',
+        canonStatus: isCanonical ? 'CANONICAL' : 'GENERATED'
+      },
+      history: {
+        isCanonical,
+        hasRecordedHistory,
+        matchedCards,
+        canonSummary: isCanonical ? (settlement.description || '') : '',
+        emptyMessage: historyEmptyMessage
+      },
+      architectureDefences: {
+        fortLevel: settlement.fortLevel || 1,
+        garrison: settlement.garrison || 0,
+        infrastructure: settlement.infrastructure || '',
+        depotCapacityT: settlement.depotCapacityT || (isCanonical ? Math.max(40, Math.round((settlement.population || 2000) / 150)) : 24),
+        closedFrontier: Boolean(settlement.closedFrontier),
+        isPort: Boolean(settlement.isPort || settlement.tier === 'port'),
+        supplyConnected,
+        activeSiege
+      },
+      peopleInstitutions: {
+        presentCharacters,
+        seatedHouses,
+        institutions: localInstitutions,
+        forces
+      },
+      chronicleEvents: {
+        entries: linkedEvents,
+        hasEvents: linkedEvents.length > 0,
+        emptyMessage: 'No live campaign chronicle events have been logged at this location yet.'
+      },
+      connections: {
+        roads: connections,
+        tradeCorridors
+      }
+    };
+
     return {
       available: true,
       id: settlement.id,
@@ -1313,11 +1466,7 @@ export function selectLocationDossier(sim, locationId) {
       hasIllustratedPlate: Boolean(settlement.hasIllustratedPlate),
       x: settlement.x,
       y: settlement.y,
-      description: settlement.description || (
-        isCanonical
-          ? ''
-          : `${settlement.name} is a surveyed ${String(settlement.kind || 'strategic holding').toLowerCase()} in ${adminCounty?.name || adminRegion?.name || pol.name}, supporting regional logistics, patrols, and local trade under ${pol.name}.`
-      ),
+      description: overviewText,
       polityId: pol.id,
       polityName: pol.name,
       polityColor: pol.color,
@@ -1347,8 +1496,12 @@ export function selectLocationDossier(sim, locationId) {
       connections,
       tradeCorridors,
       presentCharacters,
+      seatedHouses,
+      localInstitutions,
       forces,
-      linkedEvents
+      linkedEvents,
+      matchedCards,
+      storySections
     };
   });
 }

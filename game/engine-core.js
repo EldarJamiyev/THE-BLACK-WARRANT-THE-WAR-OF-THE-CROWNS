@@ -1176,7 +1176,14 @@ export class GameSimulation {
         if (eff.bannerMorale) s.logistics.blackBanner.morale = Math.max(10, Math.min(100, s.logistics.blackBanner.morale + eff.bannerMorale));
         if (eff.skillPoints) s.skills.skillPoints = (s.skills.skillPoints || 0) + eff.skillPoints;
         if (eff.aliyaBond) s.politics.aliyaBond = Math.min(100, (s.politics.aliyaBond || 86) + eff.aliyaBond);
-        if (eff.exposeVeiledLead) s.politics.veiledCourtExposed = true;
+        if (eff.exposeVeiledLead || choice.id === 'corroborated_forensic_exposure' || choice.id === 'corroborated_indictment') {
+          s.politics.veiledCourtExposed = true;
+          if (choice.id === 'corroborated_forensic_exposure' || choice.id === 'corroborated_indictment') {
+            if (s.npcMemories?.cassian_garamov) {
+              s.npcMemories.cassian_garamov.trust = Math.min(s.npcMemories.cassian_garamov.trust ?? 50, 24);
+            }
+          }
+        }
         if (eff.spyBoost) {
           let net = s.roguery.spyNetworks.find(n => n.targetId === eff.spyBoost.targetId);
           if (!net) {
@@ -1281,7 +1288,76 @@ export class GameSimulation {
         if (res.ok) {
           this.logChronicle('Intelligence', res.message);
           this.awardSkillXp('espionage', 16);
+          this.evaluateCampaignEndings();
         }
+        break;
+      }
+
+      case 'RESOLVE_FRONTIER_INTERCEPTION': {
+        const activeInt = s.politics.activeFrontierInterception;
+        if (!activeInt || (cmd.interceptionId && activeInt.id !== cmd.interceptionId)) {
+          commandApplied = false;
+          feedback = 'No matching frontier interception warrant is pending.';
+          break;
+        }
+        const choice = cmd.decision || 'escort_frostgate';
+        const party = (s.parties || []).find(p => p.id === activeInt.partyId);
+        const day = (s.meta.totalDaysElapsed || 0) + 1;
+        s.politics.frontierInterceptionCooldowns = s.politics.frontierInterceptionCooldowns || {};
+        s.politics.frontierInterceptionCooldowns[activeInt.polityId] = day + 10;
+        s.politics.activeFrontierInterception = null;
+
+        if (choice === 'escort_frostgate') {
+          const frost = this.graph.getNode('frostgate');
+          if (party && frost) {
+            party.currentNodeId = 'frostgate';
+            party.locationId = 'frostgate';
+            party.x = frost.x;
+            party.y = frost.y;
+            party.route = [];
+            party.targetNodeId = null;
+          }
+          s.morality.legality = Math.min(100, (s.morality.legality || 56) + 4);
+          s.morality.honour = Math.min(100, (s.morality.honour || 42) + 2);
+          feedback = `Frontier Wardens escorted ${activeInt.partyName} peacefully to Frostgate Outer Hall (+4 Legality, +2 Honour).`;
+          this.logChronicle('Closed Frontier', feedback);
+        } else if (choice === 'issue_temp_writ') {
+          const tariffSM = 750;
+          s.economy.treasurySM = (s.economy.treasurySM || 0) + tariffSM;
+          if (!Array.isArray(s.politics.domainPermits)) s.politics.domainPermits = [];
+          if (!s.politics.domainPermits.includes(activeInt.polityId)) {
+            s.politics.domainPermits.push(activeInt.polityId);
+          }
+          s.politics.writs = Array.isArray(s.politics.writs) ? s.politics.writs : [];
+          s.politics.writs.unshift({
+            id: `writ_temp_${Date.now()}`,
+            recipientName: activeInt.partyName,
+            polityId: activeInt.polityId,
+            crossingId: activeInt.nodeId,
+            durationDays: 7,
+            tariffPct: 15,
+            granted: true,
+            issuedDay: day
+          });
+          feedback = `Issued 7-day Temporary Transit Writ with 15% border tariff (+${tariffSM} SM) to ${activeInt.partyName}.`;
+          this.logChronicle('Compact Writ', feedback);
+        } else if (choice === 'enforce_black_warrant') {
+          s.morality.dread = Math.min(100, (s.morality.dread || 18) + 6);
+          s.morality.legality = Math.min(100, (s.morality.legality || 56) + 3);
+          feedback = `Black Warrant enforced by arms against ${activeInt.partyName} at ${activeInt.nodeName}!`;
+          this.logChronicle('Closed Frontier', feedback);
+          this.emit('launchFrontierBattle', {
+            scenarioId: 'frostgate_pass',
+            locationId: activeInt.nodeId,
+            enemyPolityId: activeInt.polityId,
+            partyId: activeInt.partyId
+          });
+        } else {
+          commandApplied = false;
+          feedback = `Unknown frontier interception decision: ${choice}`;
+          break;
+        }
+        this.awardSkillXp('compact_law', 12);
         break;
       }
 
@@ -1541,6 +1617,7 @@ export class GameSimulation {
       }
 
       this.evaluateCampaignEndings();
+      this.checkFrontierInterception();
       updateIntelligenceSightings(s, this.graph);
 
       // Authoritative daily invariant boundary & deterministic state checksum
@@ -1989,6 +2066,51 @@ export class GameSimulation {
       }
     }
     return events;
+  }
+
+  /**
+   * Detect unpermitted foreign patrols, scouts, or armies approaching or crossing
+   * the 565 km Garamov Domain closed-frontier perimeter and emit an authoritative
+   * Closed-Frontier Border Interception Warrant prompt.
+   */
+  checkFrontierInterception() {
+    const s = this.state;
+    if (!s?.politics || s.politics.activeFrontierInterception) return null;
+    const day = (s.meta.totalDaysElapsed || 0) + 1;
+    const permits = new Set(s.politics.domainPermits || []);
+    const cooldowns = s.politics.frontierInterceptionCooldowns || {};
+    const perimeterNodes = new Set(['frostgate', 'greybridge', 'ashen_stair', 'blackthorne_keep', 'watch_station_east']);
+
+    for (const p of (s.parties || [])) {
+      if (!p || !p.polityId || p.polityId === 'garamov_domain' || p.polityId === 'black_banner') continue;
+      if (p.archetype === 'courier' || p.archetype === 'caravan') continue;
+      if (permits.has(p.polityId)) continue;
+      if ((cooldowns[p.polityId] || 0) > day) continue;
+
+      const nodeId = p.currentNodeId || p.locationId;
+      const targetId = p.targetNodeId;
+      const hitNodeId = perimeterNodes.has(nodeId) ? nodeId : (perimeterNodes.has(targetId) ? targetId : null);
+      if (!hitNodeId) continue;
+
+      const node = this.graph.getNode(hitNodeId);
+      const pol = POLITIES.find(x => x.id === p.polityId);
+      const interception = {
+        id: `int_${p.id}_d${day}`,
+        partyId: p.id,
+        partyName: p.name || `${pol?.name || p.polityId} Column`,
+        polityId: p.polityId,
+        polityName: pol?.name || p.polityId,
+        nodeId: hitNodeId,
+        nodeName: node?.name || hitNodeId,
+        strength: p.strength || 180,
+        day
+      };
+      s.politics.activeFrontierInterception = interception;
+      this.logChronicle('Closed Frontier', `Border Wardens intercepted unpermitted ${interception.partyName} near ${interception.nodeName}.`);
+      this.emit('frontierInterception', interception);
+      return interception;
+    }
+    return null;
   }
 
   evaluateCampaignEndings() {

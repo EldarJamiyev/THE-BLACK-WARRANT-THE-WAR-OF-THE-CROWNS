@@ -38,7 +38,9 @@ export {
   renderAISettingsModalHTML,
   renderDilemmaModalHTML,
   renderBattleAftermathModalHTML,
-  renderOverlandSiegeModalHTML
+  renderOverlandSiegeModalHTML,
+  renderCampaignEndingModalHTML,
+  renderFrontierInterceptionModalHTML
 } from './ui-modals.js';
 
 export { renderChronicleBookModalHTML } from './ui-book-reader.js';

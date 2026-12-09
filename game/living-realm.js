@@ -2207,24 +2207,46 @@ export function runMilitaryLogisticsPass(state, graph) {
   const playerPolityId = state.meta?.playerPolityId || 'garamov_domain';
   const blockedForPlayer = computeHostileBlockedNodesForPolity(state, graph, playerPolityId, playerNodeId);
 
-  // Check real graph supply line reachability from Eldar's party to an unbesieged friendly depot
+  // Single multi-source BFS supply distance field for Eldar's Garamov Domain depots
+  const unbesiegedDomainDepots = [];
+  for (const depotId of FRIENDLY_DEPOTS) {
+    if (!(activeSieges[depotId] && activeSieges[depotId].active !== false)) {
+      unbesiegedDomainDepots.push(depotId);
+    }
+  }
   let supplyLineIntact = Boolean(
     playerNodeId &&
     FRIENDLY_DEPOTS.has(playerNodeId) &&
     !(activeSieges[playerNodeId] && activeSieges[playerNodeId].active !== false)
   );
-  if (!supplyLineIntact && graph && playerNodeId) {
-    for (const depotId of FRIENDLY_DEPOTS) {
-      if (activeSieges[depotId] && activeSieges[depotId].active !== false) continue;
-      const path = graph.findPath(playerNodeId, depotId, {
+  if (!supplyLineIntact && graph && playerNodeId && unbesiegedDomainDepots.length) {
+    if (typeof graph.computeSupplyReachableSet === 'function') {
+      const playerReachable = graph.computeSupplyReachableSet(unbesiegedDomainDepots, {
         polityId: playerPolityId,
         hasDomainPermit: true,
-        isWinter: Boolean(state.weather?.isWinter),
         blockedNodes: blockedForPlayer
       });
-      if (path && path.path?.length) {
-        const blockedAlongPath = path.path.some(nid => nid !== playerNodeId && blockedForPlayer.has(nid));
-        if (!blockedAlongPath) {
+      // Player standing on a node can draw supply if that node or an immediate non-sealed neighbor is reachable
+      if (playerReachable.has(playerNodeId)) {
+        supplyLineIntact = true;
+      } else {
+        const adj = graph.adj?.get(playerNodeId) || [];
+        for (let i = 0; i < adj.length; i++) {
+          if (!adj[i].sealed && playerReachable.has(adj[i].target)) {
+            supplyLineIntact = true;
+            break;
+          }
+        }
+      }
+    } else {
+      for (const depotId of unbesiegedDomainDepots) {
+        const path = graph.findPath(playerNodeId, depotId, {
+          polityId: playerPolityId,
+          hasDomainPermit: true,
+          isWinter: Boolean(state.weather?.isWinter),
+          blockedNodes: blockedForPlayer
+        });
+        if (path && path.path?.length && !path.path.some(nid => nid !== playerNodeId && blockedForPlayer.has(nid))) {
           supplyLineIntact = true;
           break;
         }
@@ -2233,7 +2255,8 @@ export function runMilitaryLogisticsPass(state, graph) {
   }
   pp.supplyLineIntact = supplyLineIntact;
 
-  // Also evaluate supply reachability for autonomous field armies on the same graph rules
+  // Evaluate supply reachability for autonomous field armies using per-polity memoized BFS fields
+  const politySupplyFieldCache = new Map();
   for (const pt of (state.parties || [])) {
     if (!pt || pt.archetype !== 'army') continue;
     const ptLoc = resolvePartyLocation(pt);
@@ -2246,19 +2269,34 @@ export function runMilitaryLogisticsPass(state, graph) {
       pt.supplyLineIntact = !(activeSieges[homeNode] && activeSieges[homeNode].active !== false);
       continue;
     }
-    const blockedForArmy = computeHostileBlockedNodesForPolity(state, graph, pt.polityId, ptLoc.nodeId);
-    const hasPermit = pt.polityId === 'garamov_domain' || (state.politics?.domainPermits || []).includes(pt.polityId);
-    const armyPath = graph.findPath(ptLoc.nodeId, homeNode, {
-      polityId: pt.polityId,
-      hasDomainPermit: hasPermit,
-      isWinter: Boolean(state.weather?.isWinter),
-      blockedNodes: blockedForArmy
-    });
-    pt.supplyLineIntact = Boolean(
-      armyPath &&
-      armyPath.path?.length &&
-      !armyPath.path.some(nid => nid !== ptLoc.nodeId && blockedForArmy.has(nid))
-    );
+    const fieldKey = `${pt.polityId || 'indep'}::${homeNode}`;
+    let field = politySupplyFieldCache.get(fieldKey);
+    if (!field) {
+      const blockedForArmy = computeHostileBlockedNodesForPolity(state, graph, pt.polityId, null);
+      const hasPermit = pt.polityId === 'garamov_domain' || (state.politics?.domainPermits || []).includes(pt.polityId);
+      const homeActive = !(activeSieges[homeNode] && activeSieges[homeNode].active !== false);
+      field = (homeActive && typeof graph.computeSupplyReachableSet === 'function')
+        ? graph.computeSupplyReachableSet([homeNode], {
+            polityId: pt.polityId,
+            hasDomainPermit: hasPermit,
+            blockedNodes: blockedForArmy
+          })
+        : new Set();
+      politySupplyFieldCache.set(fieldKey, field);
+    }
+    if (field.has(ptLoc.nodeId)) {
+      pt.supplyLineIntact = true;
+    } else {
+      let adjLinked = false;
+      const adj = graph.adj?.get(ptLoc.nodeId) || [];
+      for (let i = 0; i < adj.length; i++) {
+        if (!adj[i].sealed && field.has(adj[i].target)) {
+          adjLinked = true;
+          break;
+        }
+      }
+      pt.supplyLineIntact = adjLinked;
+    }
   }
 
   // Apply winter & cut-supply attrition scaled by force size, duration isolated, and season
@@ -2537,20 +2575,27 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
     }
 
     // Action 7: BROKER_COALITION (inter-NPC diplomatic alignment independent of Eldar)
-    const topAllyEdge = outgoingEdges
-      .filter(e => e.trust >= 54 && e.rivalry <= 42 && !isEventOnCooldown(state, `npc_ally_${agent.id}_${e.toId}`))
-      .sort((a, b) => b.trust - a.trust)[0] || null;
+    let topAllyEdge = null;
+    for (let ei = 0; ei < outgoingEdges.length; ei++) {
+      const e = outgoingEdges[ei];
+      if (e.trust >= 54 && e.rivalry <= 42 && !isEventOnCooldown(state, `npc_ally_${agent.id}_${e.toId}`)) {
+        if (!topAllyEdge || e.trust > topAllyEdge.trust) topAllyEdge = e;
+      }
+    }
     if (topAllyEdge && traits.diplomacy >= 68) {
       const score = topAllyEdge.trust * 0.55 + traits.diplomacy * 0.38 + goalWeight('dynastic_security') * 0.18 - repeatPenalty('BROKER_COALITION');
       candidates.push({ type: 'BROKER_COALITION', score, targetId: topAllyEdge.toId, cooldownKey: `npc_ally_${agent.id}_${topAllyEdge.toId}` });
     }
 
     if (!candidates.length) continue;
-    // Tiny deterministic tie-breaker from rng
-    for (const c of candidates) c.score = round1(c.score + (rng ? rng() * 3 : 0));
-    candidates.sort((a, b) => b.score - a.score);
-    const chosen = candidates[0];
-    if (chosen.score < 58) continue;
+    // Single-pass top-1 selection with tiny deterministic tie-breaker from rng (zero Array.sort allocation)
+    let chosen = null;
+    for (let ci = 0; ci < candidates.length; ci++) {
+      const c = candidates[ci];
+      c.score = round1(c.score + (rng ? rng() * 3 : 0));
+      if (!chosen || c.score > chosen.score) chosen = c;
+    }
+    if (!chosen || chosen.score < 58) continue;
 
     // Atomic cooldown guard BEFORE any world-state mutation
     if (chosen.cooldownKey && isEventOnCooldown(state, chosen.cooldownKey)) continue;
@@ -3182,6 +3227,9 @@ export function runLivingRealmDailyPasses(state, graph, rng) {
   }
   const lr = state.livingRealm;
   lr.tickCounter = (lr.tickCounter || 0) + 1;
+  if (graph && typeof graph.clearDailyPathCache === 'function') {
+    graph.clearDailyPathCache();
+  }
 
   applySeasonEnvironmentPass(state);
   const ecoPass = runProductionEconomyPass(state, graph);
@@ -3302,10 +3350,34 @@ export function resolveIntelligenceAnomaly(state, graph, anomalyId, decision = '
     return { ok: true, message: `Sealed Upper Keep cipher locks and revoked exterior courier stamps (-8% Conspiracy Pressure, +6 Legality).` };
   }
 
+  if (decision === 'public_indictment') {
+    state.politics.storyFlags.cassian_confronted = true;
+    state.politics.storyFlags.veiled_court_indicted = true;
+    state.politics.veiledCourtExposed = true;
+    if (state.npcMemories?.cassian_garamov) {
+      state.npcMemories.cassian_garamov.trust = Math.min(state.npcMemories.cassian_garamov.trust ?? 50, 22);
+    }
+    state.morality.legality = Math.min(100, (state.morality.legality || 56) + 8);
+    state.morality.dread = Math.min(100, (state.morality.dread || 18) + 6);
+    recordDirectedRelationshipDelta(state, 'cassian_garamov', 'eldar_garamov', { trust: -24, fear: 18, rivalry: 22 }, {
+      label: `Public Indictment of Veiled Court Cipher (${anom.cipherHash})`,
+      axis: 'trust',
+      delta: -24
+    });
+    if (state.livingRealm?.polityPolitics?.garamov_domain) {
+      state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure = Math.max(4, state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure - 16);
+    }
+    return { ok: true, exposedVeiledCourt: true, message: `Publicly indicted the Veiled Court blood-ledger (${anom.cipherHash}), exposing Cassian Garamov's channel before the High Court.` };
+  }
+
   // confront_privately
   state.politics.storyFlags.cassian_confronted = true;
+  state.politics.veiledCourtExposed = true;
+  if (state.npcMemories?.cassian_garamov) {
+    state.npcMemories.cassian_garamov.trust = Math.min(state.npcMemories.cassian_garamov.trust ?? 50, 28);
+  }
   state.morality.honour = Math.min(100, (state.morality.honour || 42) + 5);
-  recordDirectedRelationshipDelta(state, 'cassian_garamov', 'eldar_garamov', { trust: -6, fear: 12, respect: 8 }, {
+  recordDirectedRelationshipDelta(state, 'cassian_garamov', 'eldar_garamov', { trust: -14, fear: 12, respect: 8 }, {
     label: 'Private Bloodline Confrontation (Sealed Cipher Proof)',
     axis: 'respect',
     delta: 8
@@ -3318,7 +3390,7 @@ export function resolveIntelligenceAnomaly(state, graph, anomalyId, decision = '
   if (state.livingRealm?.polityPolitics?.garamov_domain) {
     state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure = Math.max(6, state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure - 10);
   }
-  return { ok: true, message: `Confronted Cassian Garamov privately with ${anom.cipherHash}; sealed the Veiled Court leak while preserving House solidarity.` };
+  return { ok: true, exposedVeiledCourt: true, message: `Confronted Cassian Garamov privately with ${anom.cipherHash}; unmasked and sealed the Veiled Court leak.` };
 }
 
 /**

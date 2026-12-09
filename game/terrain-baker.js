@@ -186,6 +186,8 @@ export class TerrainChunkBaker {
     this.hdReliefCache = new Map();
     this.hdMaxCached = 16;
     this.borderChunkCache = new Map();
+    this.microChunkCache = new Map();
+    this.maxMicroChunks = 48;
     this.assetsLoaded = false;
     this.onHdTileLoad = null;
 
@@ -1148,63 +1150,95 @@ export class TerrainChunkBaker {
   }
 
   /**
-   * Draw seamless world-space micro-PBR ground detail across the visible viewport (scale >= 0.70)
-   * with zero rectangular chunk seams (continuous base + feathered organic biome overlays).
+   * Pre-bake a single 256×256 micro-PBR biome chunk once (meadow base + feathered
+   * snow/rock/marsh/forest blend) into an LRU OffscreenCanvas so per-frame L3/L4
+   * rendering executes only a single ctx.drawImage() with zero createPattern/clip/soft-light cost.
    */
-  drawVisibleMicroDetail(ctx, minWX, minWY, maxWX, maxWY, startCX, endCX, startCY, endCY, scale, isParchment) {
-    if (scale < 0.70) return;
+  getOrBakeMicroChunk(cx, cy, isParchment) {
+    if (cx < 0 || cx >= CHUNKS_X || cy < 0 || cy >= CHUNKS_Y) return null;
+    const key = `${cx}:${cy}:${isParchment ? 1 : 0}`;
+    if (this.microChunkCache.has(key)) {
+      const hit = this.microChunkCache.get(key);
+      this.microChunkCache.delete(key);
+      this.microChunkCache.set(key, hit);
+      return hit;
+    }
+
     const meadow = this.getMicroTexture('meadow');
     const rock = this.getMicroTexture('rock');
     const forest = this.getMicroTexture('forest');
     const marsh = this.getMicroTexture('marsh');
     const snow = this.getMicroTexture('snow');
-    if (!meadow && !rock && !forest) return;
+    if (!meadow && !rock && !forest) return null;
 
-    const alpha = Math.min(0.36, Math.max(0.14, (scale - 0.65) * 0.20));
-    const tileWorldSpan = scale >= 2.2 ? 256 : 384;
-    const fillSeamlessBiome = (tex, x, y, w, h) => {
-      const pat = ctx.createPattern(tex, 'repeat');
-      if (!pat) return;
-      if (typeof pat.setTransform === 'function' && typeof DOMMatrix !== 'undefined') {
-        const factor = tileWorldSpan / tex.naturalWidth;
-        pat.setTransform(new DOMMatrix().scale(factor, factor));
-      }
-      ctx.fillStyle = pat;
-      ctx.fillRect(x, y, w, h);
-    };
-
-    ctx.save();
-    ctx.globalCompositeOperation = isParchment ? 'multiply' : 'soft-light';
-    ctx.globalAlpha = isParchment ? alpha * 0.50 : alpha;
-
-    // 1. Continuous continent-wide base surface grain (zero straight seams anywhere)
-    if (meadow) {
-      fillSeamlessBiome(meadow, minWX, minWY, maxWX - minWX, maxWY - minWY);
+    if (this.microChunkCache.size >= this.maxMicroChunks) {
+      const oldest = this.microChunkCache.keys().next().value;
+      this.microChunkCache.delete(oldest);
     }
 
-    // 2. Feathered organic circular overlays for alpine rock, snow, forest & marsh bogs
+    const size = 256;
+    const surface = create2DSurface(size, size);
+    if (!surface) return null;
+    const mctx = surface.getContext('2d');
+    mctx.clearRect(0, 0, size, size);
+
+    const drawTiled = (tex, alpha) => {
+      if (!tex || !tex.complete || tex.naturalWidth <= 0) return;
+      mctx.save();
+      mctx.globalAlpha = alpha;
+      mctx.drawImage(tex, 0, 0, size, size);
+      mctx.restore();
+    };
+
+    const wx = (cx + 0.5) * CHUNK_SIZE;
+    const wy = (cy + 0.5) * CHUNK_SIZE;
+    const elev = sampleWorldElevation(wx, wy);
+
+    if (elev < 0.02) {
+      this.microChunkCache.set(key, null);
+      return null;
+    }
+
+    // 1. Base meadow/earth micro-grain
+    if (meadow) drawTiled(meadow, isParchment ? 0.55 : 0.85);
+
+    // 2. Feathered biome accent (snow / alpine rock / marsh / forest)
+    const moist = sampleWorldMoisture(wx, wy);
+    let accent = null;
+    if (elev > 0.60 && snow) accent = snow;
+    else if (elev > 0.34 && rock) accent = rock;
+    else if (wx > 6900 && wx < 8100 && wy > 4300 && wy < 5100 && marsh) accent = marsh;
+    else if (moist > 0.55 && forest) accent = forest;
+
+    if (accent) {
+      mctx.save();
+      mctx.beginPath();
+      mctx.arc(size * 0.5, size * 0.5, size * 0.48, 0, Math.PI * 2);
+      mctx.clip();
+      drawTiled(accent, isParchment ? 0.42 : 0.72);
+      mctx.restore();
+    }
+
+    this.microChunkCache.set(key, surface);
+    return surface;
+  }
+
+  /**
+   * Draw pre-baked micro-PBR biome chunks across the visible viewport (scale >= 0.70).
+   * Zero per-frame createPattern, DOMMatrix, circular clip, or soft-light compositing.
+   */
+  drawVisibleMicroDetail(ctx, minWX, minWY, maxWX, maxWY, startCX, endCX, startCY, endCY, scale, isParchment) {
+    if (scale < 0.70) return;
+    const alpha = Math.min(0.24, Math.max(0.10, (scale - 0.65) * 0.14));
+
+    ctx.save();
+    ctx.globalAlpha = isParchment ? alpha * 0.55 : alpha;
     for (let cy = startCY; cy <= endCY; cy++) {
       for (let cx = startCX; cx <= endCX; cx++) {
-        const wx = (cx + 0.5) * CHUNK_SIZE;
-        const wy = (cy + 0.5) * CHUNK_SIZE;
-        const elev = sampleWorldElevation(wx, wy);
-        if (elev < 0.04) continue;
-        const moist = sampleWorldMoisture(wx, wy);
-
-        let tex = null;
-        if (elev > 0.60 && snow) tex = snow;
-        else if (elev > 0.34 && rock) tex = rock;
-        else if (wx > 6900 && wx < 8100 && wy > 4300 && wy < 5100 && marsh) tex = marsh;
-        else if (moist > 0.55 && forest) tex = forest;
-        if (!tex) continue;
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(wx, wy, CHUNK_SIZE * 0.68, 0, Math.PI * 2);
-        ctx.clip();
-        ctx.globalAlpha = (isParchment ? alpha * 0.40 : alpha * 0.72);
-        fillSeamlessBiome(tex, wx - CHUNK_SIZE * 0.7, wy - CHUNK_SIZE * 0.7, CHUNK_SIZE * 1.4, CHUNK_SIZE * 1.4);
-        ctx.restore();
+        const surf = this.getOrBakeMicroChunk(cx, cy, isParchment);
+        if (surf) {
+          ctx.drawImage(surf, cx * CHUNK_SIZE, cy * CHUNK_SIZE, CHUNK_SIZE, CHUNK_SIZE);
+        }
       }
     }
     ctx.restore();

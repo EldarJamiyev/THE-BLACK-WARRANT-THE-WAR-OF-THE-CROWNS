@@ -166,15 +166,17 @@ export function renderTopAlertRibbon(sim) {
     });
   }
 
-  const sieges = s.politics?.activeSieges || [];
+  const sieges = Object.values(s.logistics?.activeSieges || {}).filter(sg => sg && sg.active !== false);
   if (sieges.length > 0) {
     const sg = sieges[0];
+    const locId = sg.settlementId || sg.locationId || '';
+    const locName = sg.settlementName || sg.locationName || sim.graph?.getNode?.(locId)?.name || locId;
     pills.push({
       severity: 'critical',
       icon: '⚔',
-      label: `Siege: ${sg.locationName || sg.locationId}`,
+      label: `Siege: ${locName}`,
       action: 'open-siege',
-      nodeTarget: sg.locationId
+      nodeTarget: locId
     });
   }
 

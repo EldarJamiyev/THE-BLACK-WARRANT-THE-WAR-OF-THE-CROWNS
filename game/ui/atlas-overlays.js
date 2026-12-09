@@ -20,7 +20,8 @@ export const DEFAULT_ATLAS_OVERLAYS = Object.freeze({
   frontiers: true,
   trade: true,
   couriers: true,
-  flashpoints: true
+  flashpoints: true,
+  watchLighting: true
 });
 
 export function renderAtlasOverlayControlsHTML(sim, overlays = DEFAULT_ATLAS_OVERLAYS) {
@@ -29,6 +30,8 @@ export function renderAtlasOverlayControlsHTML(sim, overlays = DEFAULT_ATLAS_OVE
     settlements: 0, fortifications: 0, activeTrade: 0, disruptedTrade: 0,
     couriers: 0, flashpoints: 0, disputedFrontiers: 0
   };
+  const hr = sim?.state?.clock?.hour ?? 6;
+  const watchLabel = (hr >= 5 && hr < 9) ? 'Dawn' : (hr >= 9 && hr < 17) ? 'High Watch' : (hr >= 17 && hr < 20) ? 'Dusk' : 'Night Watch';
 
   const items = [
     {
@@ -55,6 +58,11 @@ export function renderAtlasOverlayControlsHTML(sim, overlays = DEFAULT_ATLAS_OVE
       id: 'flashpoints',
       label: 'Active Flashpoints',
       meta: `${c.flashpoints} strained`
+    },
+    {
+      id: 'watchLighting',
+      label: 'Watch Lighting',
+      meta: `${watchLabel} · 24h`
     }
   ];
 
@@ -136,9 +144,8 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
           : ''}
       </div>
 
+      <div class="intel-subhead" data-loc-section="overview">1. Overview</div>
       ${loc.description ? `<p class="loc-dossier-desc">${esc(loc.description)}</p>` : ''}
-      ${loc.infrastructure ? `<div class="loc-dossier-infra"><strong>Key Works:</strong> ${esc(loc.infrastructure)}</div>` : ''}
-
       <div class="loc-kv-grid tabular">
         <div><small>Population</small><strong>${loc.population.toLocaleString()}</strong></div>
         <div><small>Fortification</small><strong>Tier ${loc.fortLevel} / 5</strong></div>
@@ -146,27 +153,65 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
         <div><small>Supply / Market</small><strong>${loc.supplyConnected ? 'Linked' : 'Cut Off'} · ${loc.marketAccessPct}%</strong></div>
       </div>
 
+      <div class="intel-subhead" data-loc-section="history" data-testid="loc-history-section">2. History &amp; Origins</div>
+      ${loc.storySections?.history?.matchedCards?.length ? loc.storySections.history.matchedCards.slice(0, 3).map(card => `
+        <div class="intel-row-item">
+          <div class="intel-row-title">
+            <strong>${esc(card.title)}</strong>
+            <span class="intel-meta-inline">${esc(card.surveyCode || card.type || 'Canon')}</span>
+          </div>
+          <div class="intel-row-sub">${esc(card.excerpt)}</div>
+        </div>
+      `).join('') : `<div class="intel-empty" data-testid="loc-history-empty">${esc(loc.storySections?.history?.emptyMessage || (loc.isCanonical ? 'No archived Story Cards are linked directly to this canonical site yet.' : 'No separate historical chronicle or noble dynasty is recorded for this regional holding.'))}</div>`}
+
+      <div class="intel-subhead" data-loc-section="architecture">3. Architecture &amp; Defences</div>
+      ${loc.infrastructure ? `<div class="loc-dossier-infra"><strong>Key Works:</strong> ${esc(loc.infrastructure)}</div>` : ''}
       <div class="kv-row"><span>Terrain &amp; Elevation</span><strong class="tabular">${esc(loc.terrain)} · ${loc.elevationM} m</strong></div>
       <div class="kv-row"><span>Depot Capacity / Frontier</span><strong class="tabular">${loc.depotCapacityT} t · ${loc.closedFrontier ? 'Closed Writ' : (loc.isPort ? 'Port / Open' : 'Open Road')}</strong></div>
-
       ${cond ? `
-        <div class="intel-subhead">Local Conditions</div>
         <div class="kv-row"><span>Unrest / Scarcity</span><strong class="tabular" style="color:${cond.unrest >= 42 || cond.scarcityLevel >= 40 ? 'var(--crimson)' : 'var(--ink)'}">${cond.unrest}% · ${cond.scarcityLevel}%</strong></div>
         <div class="kv-row"><span>Readiness / Trade Integrity</span><strong class="tabular">${cond.garrisonReadiness}% · ${cond.tradeIntegrity}%</strong></div>
         ${cond.underSiege ? `<div class="kv-row"><span>Siege Status</span><strong style="color:var(--crimson)">UNDER SIEGE</strong></div>` : ''}
       ` : `<div class="intel-empty">${esc(loc.conditions.reason)}</div>`}
 
-      ${loc.tradeCorridors.length ? `
-        <div class="intel-subhead">Linked Trade Corridors</div>
-        ${loc.tradeCorridors.map(tc => `
-          <div class="kv-row">
-            <span>${esc(tc.name)}</span>
-            <strong class="tabular" style="color:${tc.status === 'open' ? 'var(--emerald)' : 'var(--crimson)'}">${esc(tc.status.toUpperCase())} · ${tc.flowPct}%</strong>
-          </div>
-        `).join('')}
-      ` : ''}
+      <div class="intel-subhead" data-loc-section="people">4. People &amp; Institutions</div>
+      ${loc.forces.map(f => `
+        <div class="kv-row">
+          <span>${esc(f.label)}</span>
+          <strong class="tabular">${esc(f.strength)}</strong>
+        </div>
+      `).join('')}
+      ${loc.seatedHouses?.length ? loc.seatedHouses.map(h => `
+        <div class="kv-row">
+          <span>House: ${esc(h.name)}</span>
+          <strong>${esc(h.headName || h.category)}</strong>
+        </div>
+      `).join('') : ''}
+      ${loc.localInstitutions?.length ? loc.localInstitutions.map(inst => `
+        <div class="kv-row">
+          <span>Institution: ${esc(inst.name)}</span>
+          <strong>${esc(inst.role)}</strong>
+        </div>
+      `).join('') : ''}
+      ${loc.presentCharacters.length ? `
+        <div class="intel-entity-strip" style="margin-top:6px">
+          ${loc.presentCharacters.map(ch => `
+            <button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="${esc(ch.id)}">${esc(ch.name)}</button>
+          `).join('')}
+        </div>
+      ` : '<div class="intel-empty">No named court figures stationed here.</div>'}
 
-      <div class="intel-subhead">Connected Roads &amp; Crossings (${loc.connections.length})</div>
+      <div class="intel-subhead" data-loc-section="chronicle">5. Chronicle &amp; Current Events</div>
+      ${loc.linkedEvents.length ? loc.linkedEvents.slice(0, 3).map(ev => `
+        <div class="intel-row-item">
+          <div class="intel-row-title">
+            <strong><button type="button" class="intel-link" data-action="open-chronicle-event" data-id="${esc(ev.id)}">${esc(ev.title)}</button></strong>
+            <span class="intel-meta-inline tabular">Day ${ev.day}</span>
+          </div>
+        </div>
+      `).join('') : '<div class="intel-empty">No live campaign chronicle events recorded for this location yet.</div>'}
+
+      <div class="intel-subhead" data-loc-section="connections">6. Connections &amp; Trade (${loc.connections.length})</div>
       ${loc.connections.length ? `
         <div class="intel-entity-strip">
           ${loc.connections.slice(0, 8).map(cn => `
@@ -176,31 +221,12 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
           `).join('')}
         </div>
       ` : '<div class="intel-empty">No surveyed road connections recorded.</div>'}
-
-      <div class="intel-subhead">Forces &amp; Characters Present</div>
-      ${loc.forces.map(f => `
-        <div class="kv-row">
-          <span>${esc(f.label)}</span>
-          <strong class="tabular">${esc(f.strength)}</strong>
+      ${loc.tradeCorridors.length ? loc.tradeCorridors.map(tc => `
+        <div class="kv-row" style="margin-top:4px">
+          <span>${esc(tc.name)}</span>
+          <strong class="tabular" style="color:${tc.status === 'open' ? 'var(--emerald)' : 'var(--crimson)'}">${esc(tc.status.toUpperCase())} · ${tc.flowPct}%</strong>
         </div>
-      `).join('')}
-      ${loc.presentCharacters.length ? `
-        <div class="intel-entity-strip" style="margin-top:6px">
-          ${loc.presentCharacters.map(ch => `
-            <button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="${esc(ch.id)}">${esc(ch.name)}</button>
-          `).join('')}
-        </div>
-      ` : '<div class="intel-empty">No named court figures stationed here.</div>'}
-
-      <div class="intel-subhead">Linked Chronicle Events</div>
-      ${loc.linkedEvents.length ? loc.linkedEvents.slice(0, 3).map(ev => `
-        <div class="intel-row-item">
-          <div class="intel-row-title">
-            <strong><button type="button" class="intel-link" data-action="open-chronicle-event" data-id="${esc(ev.id)}">${esc(ev.title)}</button></strong>
-            <span class="intel-meta-inline tabular">Day ${ev.day}</span>
-          </div>
-        </div>
-      `).join('') : '<div class="intel-empty">No Verified Reports recorded for this location.</div>'}
+      `).join('') : ''}
     </div>
   `;
 }

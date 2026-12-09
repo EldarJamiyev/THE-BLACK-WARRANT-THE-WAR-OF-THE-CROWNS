@@ -1197,12 +1197,32 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>Saved Chronicles (${saveList.length})</h3>
         ${saveList.length
           ? saveList.map(rec => `
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px;background:#10141c;border:1px solid var(--border-hairline);border-radius:4px;margin-bottom:6px">
-                <div>
-                  <strong style="display:block;font-size:12px;color:var(--gold-bright)">${esc(rec.label || rec.slotId)}</strong>
-                  <small style="font-size:11px;color:var(--ink-muted)">${esc((rec.savedAt || '').slice(0, 19).replace('T', ' '))}</small>
+              <div data-testid="save-card" data-slot-id="${esc(rec.slotId)}" style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:6px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                  <div>
+                    <strong style="display:block;font-size:12.5px;color:var(--gold-bright)">${esc(rec.label || rec.slotId)}</strong>
+                    <small style="font-size:11px;color:var(--ink-muted)">Day ${rec.day || 1} · ${esc(rec.season || 'Late Autumn')} · ${esc(rec.locationName || 'Blackthorne Keep')}</small>
+                  </div>
+                  <span class="tabular" style="font-size:10px;padding:2px 6px;border-radius:3px;border:1px solid ${rec.invariantOk !== false ? 'rgba(77,163,114,0.55)' : 'rgba(226,123,126,0.55)'};color:${rec.invariantOk !== false ? '#8ee5ae' : '#f3a4a7'}">
+                    v${rec.schemaVersion || 4} · ${rec.invariantOk !== false ? 'Verified ✓' : 'Check Needed'}
+                  </span>
                 </div>
-                <button type="button" class="cmd-btn" data-action="load-slot" data-slot="${rec.slotId}">Load</button>
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;font-size:11px;color:#d6ceb8">
+                  <span>Banner: <strong class="tabular">${rec.bannerMobilized || 200}/${rec.bannerTotal || 1000}</strong></span>
+                  <span>Treasury: <strong class="tabular">${Math.round(rec.treasurySM || 0).toLocaleString()} SM</strong></span>
+                  <span>Electors: <strong class="tabular">${rec.electorsBacked ?? 1} / 7</strong></span>
+                  <span>${rec.granaryStoredT != null ? `Granary: <strong class="tabular">${Math.round(rec.granaryStoredT).toLocaleString()} t</strong>` : `Checksum: <strong class="tabular">${esc(String(rec.dailyChecksum || 'Active').slice(0, 8))}</strong>`}</span>
+                </div>
+                ${rec.endingTitle ? `<div style="font-size:11px;color:var(--gold-bright);background:rgba(212,179,110,0.12);padding:3px 7px;border-radius:3px">Climax Unlocked: ${esc(rec.endingTitle)}</div>` : ''}
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding-top:4px;border-top:1px solid rgba(255,255,255,0.06)">
+                  <small style="font-size:10px;color:var(--ink-muted)">${esc((rec.savedAt || rec.timestamp || '').slice(0, 19).replace('T', ' '))}${rec.dailyChecksum ? ` · #${esc(String(rec.dailyChecksum).slice(0, 8))}` : ''}</small>
+                  <div class="action-row" style="margin:0;gap:4px">
+                    <button type="button" class="cmd-btn gold" style="padding:3px 8px;font-size:11px" data-action="load-slot" data-slot="${esc(rec.slotId)}">Load</button>
+                    <button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="duplicate-slot" data-slot="${esc(rec.slotId)}">Duplicate</button>
+                    <button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="export-slot" data-slot="${esc(rec.slotId)}">Export</button>
+                    <button type="button" class="cmd-btn danger" style="padding:3px 8px;font-size:11px" data-action="delete-slot" data-slot="${esc(rec.slotId)}">Delete</button>
+                  </div>
+                </div>
               </div>
             `).join('')
           : '<p style="margin:0;font-size:12px;color:var(--ink-muted)">No saved slots yet. Press F5 or click Save Slot 1 above.</p>'}

@@ -704,6 +704,31 @@ async function main() {
     await cdp.eval(`document.querySelector('[data-action="resolve-dilemma"]')?.click()`);
     await new Promise(r => setTimeout(r, 200));
 
+    // Verify Entity History sections, Character Dossier Personal Chronicle, Settlement Hub & Campaign Ending Modal
+    const narrativeCheck = await cdp.eval(`(() => {
+      const app = window.__BLACK_WARRANT_APP__;
+      app.focusLocationOnAtlas('blackthorne_keep');
+      const hasLocHistory = Boolean(document.querySelector('[data-testid="loc-history-section"]'));
+      app.openSettlementHub(app.sim.graph.getNode('blackthorne_keep'));
+      const hubHasDossier = Boolean(document.querySelector('#modalBackdrop [data-action="open-dossier"]'));
+      const hubHasParley = Boolean(document.querySelector('#modalBackdrop [data-action="open-parley"]'));
+      const hubHasHistoryTab = Boolean(document.querySelector('#modalBackdrop [data-tab="history"]'));
+      app.openCharacterDossierModal('eldar_garamov');
+      const dossierHasChronicle = Boolean(document.querySelector('[data-testid="dossier-personal-chronicle"]'));
+      app.openCampaignEndingModal({
+        id: 'crown_recognition',
+        title: 'The Coronation of the Black Banner',
+        epilogue: 'Verified ceremonial ending plate.'
+      });
+      const endingModalVisible = Boolean(document.querySelector('[data-testid="campaign-ending-modal"]'));
+      app.closeModal();
+      const hasWatchToggle = Boolean(document.querySelector('[data-overlay="watchLighting"]'));
+      return { hasLocHistory, hubHasDossier, hubHasParley, hubHasHistoryTab, dossierHasChronicle, endingModalVisible, hasWatchToggle };
+    })()`);
+    for (const [k, v] of Object.entries(narrativeCheck)) {
+      if (!v) throw new Error(`Desktop narrative/ending E2E check failed: ${k}=false (${JSON.stringify(narrativeCheck)})`);
+    }
+
     // Save IndexedDB quickSave and verify mobile layout
     await cdp.eval(`window.__BLACK_WARRANT_APP__.quickSave()`);
     await new Promise(r => setTimeout(r, 350));

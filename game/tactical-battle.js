@@ -77,8 +77,10 @@ export const SCENARIOS = Object.freeze({
  * Generate the 40 × 25 terrain physics grid (kept strictly invisible in v2.0).
  * Tile codes: 0=ground, 1=deep_mud (0.48× speed), 2=river/water (impassable), 3=stone_bridge, 4=cliff/wall (impassable), 5=forest/cover
  */
-export function buildBattleTerrain(terrainType) {
+export function buildBattleTerrain(terrainType, siegeContext = null) {
   const grid = new Uint8Array(GRID_COLS * GRID_ROWS);
+  const centralBreachOpen = Boolean(siegeContext && Number(siegeContext.wallIntegrityPct ?? 100) < 55);
+  const gabionsBuilt = Boolean(siegeContext && Number(siegeContext.timberSiegeWorksPct ?? 0) >= 60);
   for (let r = 0; r < GRID_ROWS; r++) {
     for (let c = 0; c < GRID_COLS; c++) {
       let tile = 0;
@@ -95,8 +97,12 @@ export function buildBattleTerrain(terrainType) {
         else if ((c >= 16 && c <= 23) && (r <= 7 || r >= 17)) tile = 4;
         else if (r === 5 || r === 19) tile = 1;
       } else if (terrainType === 'walled_siege') {
-        if (c === 24 && !(r >= 7 && r <= 9) && !(r >= 15 && r <= 17)) tile = 4;
+        const inNorthBreach = r >= 7 && r <= 9;
+        const inSouthBreach = r >= 15 && r <= 17;
+        const inCenterBreach = centralBreachOpen && r >= 11 && r <= 13;
+        if (c === 24 && !inNorthBreach && !inSouthBreach && !inCenterBreach) tile = 4;
         else if (c === 22 && r >= 5 && r <= 19) tile = 1;
+        else if (gabionsBuilt && c === 20 && r >= 8 && r <= 16) tile = 5;
       } else {
         if ((c >= 14 && c <= 17 && r >= 4 && r <= 7) || (c >= 22 && c <= 25 && r >= 17 && r <= 20)) tile = 5;
       }
@@ -177,9 +183,12 @@ export class TacticalBattleEngine {
     this._accumulatedMicros = 0;
     this.fixedStepsExecuted = 0;
 
-    this.scenario = options.locationId
+    const resolvedSpec = options.locationId
       ? mapLocationToTacticalSpec(options.locationId, options.scenarioId || 'blackfen_bridge')
       : (SCENARIOS[options.scenarioId] || SCENARIOS.blackfen_bridge);
+    this.scenario = (options.scenarioId === 'walled_siege' || options.siegeContext)
+      ? { ...SCENARIOS.walled_siege, ...resolvedSpec, terrainType: 'walled_siege', baseScenarioId: 'walled_siege' }
+      : resolvedSpec;
     this.locationId = this.scenario.locationId || options.locationId || null;
     this.skillModifiers = options.skillModifiers || {};
     this.playerStrength = Math.max(160, options.playerStrength || 420);
@@ -198,7 +207,17 @@ export class TacticalBattleEngine {
         windPenalty: Number(options.campaignContext?.weather?.windPenalty ?? 0)
       }
     };
-    this.terrain = buildBattleTerrain(this.scenario.terrainType);
+    this.siegeContext = options.siegeContext ? {
+      wallIntegrityPct: Math.max(0, Math.min(100, Number(options.siegeContext.wallIntegrityPct ?? 100))),
+      defenderGranaryDays: Math.max(0, Number(options.siegeContext.defenderGranaryDays ?? 14)),
+      timberSiegeWorksPct: Math.max(0, Math.min(100, Number(options.siegeContext.timberSiegeWorksPct ?? 0))),
+      defenderMoralePct: Math.max(10, Math.min(100, Number(options.siegeContext.defenderMoralePct ?? 85))),
+      daysElapsed: Math.max(0, Number(options.siegeContext.daysElapsed ?? 0)),
+      centralBreachOpen: Number(options.siegeContext.wallIntegrityPct ?? 100) < 55,
+      gabionCoverActive: Number(options.siegeContext.timberSiegeWorksPct ?? 0) >= 60,
+      starvingDefenders: Number(options.siegeContext.defenderGranaryDays ?? 14) <= 3
+    } : null;
+    this.terrain = buildBattleTerrain(this.scenario.terrainType, this.siegeContext);
 
     this.phase = 'deployment';
     this.paused = false;
@@ -229,6 +248,15 @@ export class TacticalBattleEngine {
       volley: { id: 'volley', key: 'E', label: 'Bolt Storm',      cd: 0, maxCd: 15 },
       wedge:  { id: 'wedge',  key: 'R', label: 'Lancer Wedge',    cd: 0, maxCd: 22 }
     };
+    if (this.scenario.terrainType === 'walled_siege' && Number(this.siegeContext?.timberSiegeWorksPct ?? 0) >= 40) {
+      this.abilities.sapper_charge = {
+        id: 'sapper_charge',
+        key: 'T',
+        label: 'Sapper Charge',
+        cd: 0,
+        maxCd: 26
+      };
+    }
     this.battleMarks = [];
 
     this.supplyWagon = { x: 180, y: 500, stockLeft: 4800 };
@@ -249,8 +277,14 @@ export class TacticalBattleEngine {
     }
 
     this.units = this.spawnInitialForces();
+    const siegeNotes = [];
+    if (this.siegeContext?.centralBreachOpen) siegeNotes.push(`Curtain wall integrity ${this.siegeContext.wallIntegrityPct}%: 3rd central breach opened!`);
+    if (this.siegeContext?.starvingDefenders) siegeNotes.push(`Defender granary at ${this.siegeContext.defenderGranaryDays}d: -30% starving garrison morale.`);
+    if (this.siegeContext?.gabionCoverActive) siegeNotes.push(`Timber siege-works ${this.siegeContext.timberSiegeWorksPct}%: sapper gabions grant +25% missile cover.`);
+    if (this.abilities.sapper_charge) siegeNotes.push('5th Siege Order unlocked: [T] Sapper Charge / Breaching Ram.');
     this.battleLog = [
       `Deployment Phase at ${this.scenario.title}. Click to position divisions on the west flank or press Start Engagement.`,
+      ...siegeNotes,
       this.enemyEncircled
         ? 'Intelligence confirmed: enemy road line cut! Enemy host suffers -45% encircled starvation penalty & shaken morale.'
         : 'Enemy supply lines remain open. Hold terrain bottlenecks and preserve flank cohesion.'
@@ -433,12 +467,26 @@ export class TacticalBattleEngine {
         bctx.fill();
       }
     } else if (type === 'walled_siege') {
-      // Sapping trench & outer curtain wall with two rubble breaches (rows 7-9 and 15-17)
+      // Sapping trench & outer curtain wall with two (or three when walls < 55%) rubble breaches
       bctx.fillStyle = 'rgba(26, 22, 18, 0.72)';
       bctx.fillRect(872, 195, 42, 610);
 
+      // Sapper gabion cover line (+25% missile cover) when timber siege-works >= 60%
+      if (this.siegeContext?.gabionCoverActive) {
+        bctx.fillStyle = '#6c4d2f';
+        bctx.strokeStyle = '#2d1e12';
+        bctx.lineWidth = 2;
+        for (let gy = 325; gy <= 665; gy += 36) {
+          bctx.fillRect(796, gy, 24, 24);
+          bctx.strokeRect(796, gy, 24, 24);
+        }
+      }
+
       // Curtain wall segments at col 24 (x = 960)
-      const wallSegments = [[0, 280], [400, 600], [720, 1000]];
+      const centralOpen = Boolean(this.siegeContext?.centralBreachOpen);
+      const wallSegments = centralOpen
+        ? [[0, 280], [400, 440], [560, 600], [720, 1000]]
+        : [[0, 280], [400, 600], [720, 1000]];
       for (const [y0, y1] of wallSegments) {
         bctx.fillStyle = '#555a64';
         bctx.strokeStyle = '#1b1e24';
@@ -451,8 +499,9 @@ export class TacticalBattleEngine {
           bctx.fillRect(938, cy, 14, 16);
         }
       }
-      // Rubble breaches
-      for (const by of [340, 660]) {
+      // Rubble breaches (including 3rd central breach when wallIntegrityPct < 55%)
+      const breachYs = centralOpen ? [340, 500, 660] : [340, 660];
+      for (const by of breachYs) {
         bctx.fillStyle = '#686257';
         for (let k = 0; k < 14; k++) {
           bctx.beginPath();
@@ -531,16 +580,17 @@ export class TacticalBattleEngine {
     const moraleBonus = Math.min(12, Math.round((mods.bannerMoralePct || 0) * 0.45)) - supplyMoralePenalty;
     const startAmmo = Math.max(12, Math.round((hungryDays > 0 ? 19 : 24) * Math.min(1, (cc.arrowsStock || 18000) / 6000)));
 
+    const gabionDefMult = this.siegeContext?.gabionCoverActive ? 1.25 : 1.0;
     const playerUnits = [
       this.makeUnit({
         id: 'p_1', side: 'player', division: 1, name: '1st Ironwatch Shieldwall',
         type: 'infantry', men: inf1, x: 420, y: 430, facing: 0,
-        formation: 'shieldwall', attack: Math.round(26 * atkMult), defense: Math.round(30 * defMult), speed: Math.round(58 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
+        formation: 'shieldwall', attack: Math.round(26 * atkMult), defense: Math.round(30 * defMult * gabionDefMult), speed: Math.round(58 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
         id: 'p_2', side: 'player', division: 2, name: '2nd Nightfall Breach',
         type: 'heavy_infantry', men: inf2, x: 420, y: 570, facing: 0,
-        formation: 'close', attack: Math.round(32 * atkMult), defense: Math.round(26 * defMult), speed: Math.round(56 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
+        formation: 'close', attack: Math.round(32 * atkMult), defense: Math.round(26 * defMult * gabionDefMult), speed: Math.round(56 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
         id: 'p_3', side: 'player', division: 3, name: '3rd Ravenshield Lancers',
@@ -550,34 +600,39 @@ export class TacticalBattleEngine {
       this.makeUnit({
         id: 'p_4', side: 'player', division: 4, name: '4th Frostbow Archers',
         type: 'archers', men: arch, x: 290, y: 500, facing: 0,
-        formation: 'loose', attack: Math.round(24 * atkMult), defense: Math.round(12 * defMult), speed: Math.round(62 * spdMult), morale: Math.max(34, Math.min(100, 92 + moraleBonus)), stamina: startStamina, ammo: startAmmo, maxAmmo: 24, fireAtWill: true
+        formation: 'loose', attack: Math.round(24 * atkMult), defense: Math.round(12 * defMult * gabionDefMult), speed: Math.round(62 * spdMult), morale: Math.max(34, Math.min(100, 92 + moraleBonus)), stamina: startStamina, ammo: startAmmo, maxAmmo: 24, fireAtWill: true
       })
     ];
 
     const enemyBase = Math.round(s * (this.scenario.enemyCountScale || 1.6));
     const supplyMult = this.enemyEncircled ? 0.55 : 1.0;
-    const startMorale = this.enemyEncircled ? 56 : 84;
+    const baseEnemyMorale = this.enemyEncircled ? 56 : 84;
+    const starvingMult = this.siegeContext?.starvingDefenders ? 0.70 : 1.0;
+    const siegeMoraleBlend = this.siegeContext?.defenderMoralePct != null
+      ? Math.min(baseEnemyMorale, Math.round(this.siegeContext.defenderMoralePct))
+      : baseEnemyMorale;
+    const startMorale = Math.max(24, Math.round(siegeMoraleBlend * starvingMult));
 
     const enemyUnits = [
       this.makeUnit({
         id: 'e_1', side: 'enemy', division: 1, name: 'Enemy Spear Frontline',
         type: 'infantry', policy: 'shield_front', men: Math.round(enemyBase * 0.34), x: 1120, y: 450, facing: Math.PI,
-        formation: 'shieldwall', attack: Math.round(16 * supplyMult), defense: Math.round(18 * supplyMult), speed: 48, morale: startMorale, stamina: this.enemyEncircled ? 68 : 95
+        formation: 'shieldwall', attack: Math.round(16 * supplyMult), defense: Math.round(18 * supplyMult), speed: 48, morale: startMorale, stamina: (this.enemyEncircled || this.siegeContext?.starvingDefenders) ? 64 : 95
       }),
       this.makeUnit({
         id: 'e_2', side: 'enemy', division: 2, name: 'Enemy Assault Column',
         type: 'heavy_infantry', policy: 'charger', men: Math.round(enemyBase * 0.28), x: 1120, y: 565, facing: Math.PI,
-        formation: 'close', attack: Math.round(19 * supplyMult), defense: Math.round(15 * supplyMult), speed: 50, morale: startMorale, stamina: this.enemyEncircled ? 66 : 95
+        formation: 'close', attack: Math.round(19 * supplyMult), defense: Math.round(15 * supplyMult), speed: 50, morale: startMorale, stamina: (this.enemyEncircled || this.siegeContext?.starvingDefenders) ? 62 : 95
       }),
       this.makeUnit({
         id: 'e_3', side: 'enemy', division: 3, name: 'Enemy Outrider Flankers',
         type: 'cavalry', policy: 'flanker', men: Math.round(enemyBase * 0.18), x: 1200, y: 290, facing: Math.PI,
-        formation: 'close', attack: Math.round(20 * supplyMult), defense: Math.round(13 * supplyMult), speed: 94, morale: startMorale - 4, stamina: this.enemyEncircled ? 62 : 95
+        formation: 'close', attack: Math.round(20 * supplyMult), defense: Math.round(13 * supplyMult), speed: 94, morale: Math.max(20, startMorale - 4), stamina: (this.enemyEncircled || this.siegeContext?.starvingDefenders) ? 60 : 95
       }),
       this.makeUnit({
         id: 'e_4', side: 'enemy', division: 4, name: 'Enemy Crossbow Skirmishers',
         type: 'archers', policy: 'kiter', men: Math.round(enemyBase * 0.20), x: 1260, y: 505, facing: Math.PI,
-        formation: 'loose', attack: Math.round(15 * supplyMult), defense: Math.round(9 * supplyMult), speed: 54, morale: startMorale - 6, stamina: this.enemyEncircled ? 65 : 95, ammo: 18, maxAmmo: 18, fireAtWill: true
+        formation: 'loose', attack: Math.round(15 * supplyMult), defense: Math.round(9 * supplyMult), speed: 54, morale: Math.max(20, startMorale - 6), stamina: (this.enemyEncircled || this.siegeContext?.starvingDefenders) ? 62 : 95, ammo: 18, maxAmmo: 18, fireAtWill: true
       })
     ];
 
@@ -730,6 +785,29 @@ export class TacticalBattleEngine {
       }
       this.shakeTrauma = Math.min(0.65, this.shakeTrauma + 0.18);
       this.battleLog.unshift('Ravenshield Wedge ordered! Charge speed & shock impact surged for 7s.');
+    } else if (abilityId === 'sapper_charge') {
+      // Open the central curtain wall breach immediately and shock wall defenders
+      if (this.terrain && this.scenario.terrainType === 'walled_siege') {
+        for (let r = 11; r <= 13; r++) {
+          this.terrain[r * GRID_COLS + 24] = 0;
+        }
+        if (this.siegeContext) this.siegeContext.centralBreachOpen = true;
+        if (this.backdropCanvas) this.bakePaintedBattlefield();
+      }
+      const enemies = this.units.filter(u => u.side === 'enemy' && u.men > 0 && !u.routed);
+      for (const e of enemies) {
+        if (Math.hypot(e.x - 960, e.y - 500) <= 320) {
+          const blastKills = Math.max(3, Math.round(e.men * 0.12));
+          this.applyCasualties(e, blastKills, true);
+          e.morale = Math.max(10, e.morale - 18);
+          this.spawnParticle(e.x, e.y - 22, 0, -24, '#f29f6d', 0.95, 'callout', { text: 'BREACH SHOCK -18' });
+        }
+      }
+      for (let k = 0; k < 14; k++) {
+        this.spawnParticle(960, 500, (Math.cos(k * 0.45) * 140), (Math.sin(k * 0.45) * 140), '#f4b56a', 0.75, 'spark');
+      }
+      this.shakeTrauma = Math.min(0.85, this.shakeTrauma + 0.35);
+      this.battleLog.unshift('5th Sappers detonated breaching charges along the central curtain wall — breach open & defenders shaken!');
     }
     return true;
   }

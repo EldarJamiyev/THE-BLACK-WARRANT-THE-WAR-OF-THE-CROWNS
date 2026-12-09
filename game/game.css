@@ -4011,6 +4011,18 @@ body[data-state="paused"] #gameShell {
   .minimap-hud {
     top: 102px;
   }
+  .feedback-toast {
+    top: 138px !important;
+    max-width: calc(100vw - 96px);
+    font-size: 11.5px;
+    padding: 7px 12px;
+  }
+  .topbar-hud {
+    padding: 4px 8px;
+    gap: 6px;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
 }
 
 

@@ -101,9 +101,9 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
 
       <div class="dossier-grid">
         <section class="dossier-col">
-          <div class="dossier-section">
-            <h3>Identity, Traits &amp; Active Ambitions</h3>
-            ${dossier.summary ? `<p class="dossier-prose">${esc(dossier.summary)}</p>` : ''}
+          <div class="dossier-section" data-dossier-section="biography-personality">
+            <h3>1. Biography &amp; 2. Personality</h3>
+            <p class="dossier-prose">${esc(dossier.storySections?.biography?.summary || dossier.summary || 'No extended biographical entry is archived for this figure yet.')}</p>
             ${dossier.voiceProfile && dossier.voiceProfile.available !== false ? `
               <div class="intel-meta-line" style="margin-bottom:10px">
                 <span>Register: ${esc(dossier.voiceProfile.register || 'Court')}</span>
@@ -135,9 +135,14 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
             `).join('') : `<div class="intel-empty">${esc(dossier.ambitions.reason)}</div>`}
           </div>
 
-          ${dossier.politicalStanding && dossier.politicalStanding.available ? `
-            <div class="dossier-section" data-testid="dossier-house-lineage">
-              <h3>House, Lineage &amp; Institutional Standing</h3>
+          <div class="dossier-section" data-testid="dossier-house-lineage" data-dossier-section="political-position">
+            <h3>3. Political Position — House, Lineage &amp; Institutional Standing</h3>
+            <div class="intel-meta-line" style="margin-bottom:6px">
+              <span>Polity: <strong>${esc(dossier.polityName)}</strong></span>
+              <span aria-hidden="true">·</span>
+              <span>Seat: <strong>${esc(dossier.locationName)}</strong></span>
+            </div>
+            ${dossier.politicalStanding && dossier.politicalStanding.available ? `
               ${dossier.politicalStanding.house ? `
                 <div class="intel-row-item">
                   <div class="intel-row-title">
@@ -177,8 +182,8 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                   ${dossier.polityId === 'lumenhold' ? `<div class="intel-row-sub" style="margin-top:3px;color:var(--gold-bright)">${esc(dossier.politicalStanding.institution.religiousHierarchy)}</div>` : ''}
                 </div>
               ` : ''}
-            </div>
-          ` : ''}
+            ` : `<div class="intel-empty">${esc(dossier.politicalStanding?.reason || 'No registered noble house or institutional charter on file.')}</div>`}
+          </div>
 
           ${dossier.id === 'eldar_garamov' ? `
             <div class="dossier-section" data-testid="dossier-companions">
@@ -213,8 +218,8 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
             `).join('') : `<div class="intel-empty">${esc(dossier.recentDecisions.reason)}</div>`}
           </div>
 
-          <div class="dossier-section">
-            <h3>Interactive Directed Relationships (${dossier.relationships.length})</h3>
+          <div class="dossier-section" data-dossier-section="relationships">
+            <h3>4. Directed Relationships (${dossier.relationships.length})</h3>
             <p class="intel-note">Asymmetric stance breakdown (A → B vs. B → A). Select any figure to open their dossier.</p>
             ${dossier.relationships.length ? dossier.relationships.map(rel => `
               <div class="dossier-rel-card">
@@ -235,8 +240,8 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
         </section>
 
         <section class="dossier-col">
-          <div class="dossier-section">
-            <h3>Epistemic Intelligence Separation</h3>
+          <div class="dossier-section" data-dossier-section="secrets-intelligence">
+            <h3>6. Secrets &amp; Intelligence (Epistemic Separation)</h3>
             <p class="intel-note">Strictly distinguishes verified knowledge from subjective convictions and unconfirmed rumors held by ${esc(dossier.name)}.</p>
 
             <div class="epistemic-group">
@@ -270,8 +275,8 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
             </div>
           </div>
 
-          <div class="dossier-section">
-            <h3>Memory Ledger</h3>
+          <div class="dossier-section" data-dossier-section="personal-chronicle" data-testid="dossier-personal-chronicle">
+            <h3>5. Personal Chronicle &amp; Story Cards (${dossier.matchedCards.length})</h3>
             <div class="intel-subhead">Long-Term Salient Memories</div>
             ${Array.isArray(dossier.memories.semantic) ? dossier.memories.semantic.map(m => `
               <div class="intel-row-item">
@@ -286,19 +291,18 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                 <div class="intel-row-sub">• ${esc(m)}</div>
               </div>
             `).join('') : `<div class="intel-empty">${esc(dossier.memories.episodic.reason)}</div>`}
-          </div>
 
-          ${dossier.matchedCards.length ? `
-            <div class="dossier-section">
-              <h3>Matched Story Card Dossiers (${dossier.matchedCards.length})</h3>
-              ${dossier.matchedCards.map(c => `
-                <div class="intel-row-item">
-                  <div class="intel-row-title"><strong>${esc(c.title)}</strong></div>
-                  <div class="intel-row-sub">${esc((c.entry || c.summary || '').slice(0, 140))}…</div>
+            <div class="intel-subhead">Archived Story Card Records (${dossier.matchedCards.length})</div>
+            ${dossier.matchedCards.length ? dossier.matchedCards.map(c => `
+              <div class="intel-row-item">
+                <div class="intel-row-title">
+                  <strong>${esc(c.title)}</strong>
+                  <span class="intel-meta-inline">${esc(c.surveyCode || c.type || 'Canon')}</span>
                 </div>
-              `).join('')}
-            </div>
-          ` : ''}
+                <div class="intel-row-sub">${esc(c.excerpt || (c.entry || c.summary || '').slice(0, 180))}</div>
+              </div>
+            `).join('') : `<div class="intel-empty">${esc(dossier.storySections?.personalChronicle?.emptyCardsMessage || 'No archived Story Cards are linked directly to this figure yet.')}</div>`}
+          </div>
         </section>
       </div>
     </div>

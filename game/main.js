@@ -70,6 +70,8 @@ import {
   renderDilemmaModalHTML,
   renderBattleAftermathModalHTML,
   renderOverlandSiegeModalHTML,
+  renderCampaignEndingModalHTML,
+  renderFrontierInterceptionModalHTML,
   renderChronicleBookModalHTML,
   renderCharacterDossierModalHTML,
   renderAtlasOverlayControlsHTML,
@@ -90,7 +92,7 @@ import {
   generateCognitiveResponse,
   testLiveAiAndVoiceConnection
 } from './gemini-bridge.js';
-import { saveGameSlot, loadGameSlot, listSaveSlots, triggerJsonExport } from './storage.js';
+import { saveGameSlot, loadGameSlot, listSaveSlots, deleteGameSlot, duplicateGameSlot, triggerJsonExport } from './storage.js';
 import { audio } from './audio.js';
 import { voiceNarrator, getVoiceSettings, saveVoiceSettings } from './voice-narrator.js';
 
@@ -346,6 +348,19 @@ class BlackWarrantApp {
         audio.playSealStamp();
         audio.playContextualMusic({ eventId: 'dilemma' });
         this.openDilemmaModal(payload);
+      }
+      if (type === 'endingUnlocked' && payload) {
+        audio.playSealStamp();
+        this.sim.state.meta.paused = true;
+        this.openCampaignEndingModal(payload);
+      }
+      if (type === 'frontierInterception' && payload) {
+        audio.playWarHorn();
+        this.sim.state.meta.paused = true;
+        this.openFrontierInterceptionModal(payload);
+      }
+      if (type === 'launchFrontierBattle' && payload) {
+        this.openBattleTable(payload.scenarioId || 'frostgate_ambush', payload.locationId || 'frostgate');
       }
       if (type === 'stateChanged' || type === 'tick') {
         this.refreshHUD();
@@ -1472,6 +1487,25 @@ class BlackWarrantApp {
           this.showFeedback(`Loaded chronicle: ${rec.label}`);
           this.refreshHUD();
         }
+      } else if (action === 'duplicate-slot') {
+        audio.playSealStamp();
+        const res = await duplicateGameSlot(actEl.dataset.slot);
+        await this.refreshSaveList();
+        this.showFeedback(res.ok ? `Duplicated chronicle into ${res.slotId}.` : (res.error || 'Could not duplicate save.'));
+        if (this.activeDrawerId === 'saves') this.renderDrawer();
+      } else if (action === 'export-slot') {
+        audio.playClick();
+        const rec = await loadGameSlot(actEl.dataset.slot);
+        if (rec?.ok && rec.data) {
+          triggerJsonExport(`black-warrant-${actEl.dataset.slot}.json`, rec.data);
+          this.showFeedback(`Exported ${rec.label || actEl.dataset.slot} JSON file.`);
+        }
+      } else if (action === 'delete-slot') {
+        audio.playClick();
+        const res = await deleteGameSlot(actEl.dataset.slot);
+        await this.refreshSaveList();
+        this.showFeedback(res.ok ? `Deleted chronicle slot ${actEl.dataset.slot}.` : (res.error || 'Could not delete save.'));
+        if (this.activeDrawerId === 'saves') this.renderDrawer();
       } else if (action === 'export-save') {
         triggerJsonExport(`black-warrant-day-${this.sim.state.meta.totalDaysElapsed + 1}.json`, this.sim.exportSnapshot());
         this.showFeedback('Exported portable JSON chronicle file.');
@@ -1503,6 +1537,51 @@ class BlackWarrantApp {
         const dir = Number(actEl.dataset.dir) || 0;
         this.bookReaderState.chapterNum = Math.max(1, Math.min(18, (this.bookReaderState.chapterNum || 1) + dir));
         this.renderActiveBookReader();
+      } else if (action === 'ending-continue-sandbox') {
+        audio.playClick();
+        this.closeModal();
+        this.showFeedback('Sandbox chronicle continues under your sovereign command.');
+      } else if (action === 'ending-export-chronicle') {
+        audio.playSealStamp();
+        if (typeof this.sim.buildIlluminatedChronicleExport === 'function') {
+          const html = this.sim.buildIlluminatedChronicleExport();
+          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `blackthorne-chronicle-day-${this.sim.state.meta.totalDaysElapsed + 1}.html`;
+          a.click();
+          URL.revokeObjectURL(url);
+          this.showFeedback('Exported Blackthorne Illuminated Chronicle (.html).');
+        } else {
+          triggerJsonExport(`black-warrant-chronicle-day-${this.sim.state.meta.totalDaysElapsed + 1}.json`, this.sim.exportSnapshot());
+          this.showFeedback('Exported Illuminated Campaign Chronicle JSON.');
+        }
+      } else if (action === 'ending-new-campaign') {
+        audio.playSealStamp();
+        this.closeModal();
+        this.startNewCampaign();
+      } else if (action === 'resolve-frontier-interception') {
+        audio.playSealStamp();
+        const interceptionId = actEl.dataset.interceptionId || '';
+        const decision = actEl.dataset.decision || 'escort_frostgate';
+        this.closeModal();
+        this.sim.enqueueCommand({ type: 'RESOLVE_FRONTIER_INTERCEPTION', interceptionId, decision });
+        this.refreshHUD();
+      } else if (action === 'seal-council-motion') {
+        const idx = Number(actEl.dataset.motionIdx);
+        const motion = this.lastWarCouncilResult?.responses?.[idx]?.motion;
+        if (motion && motion.command) {
+          audio.playSealStamp();
+          if (motion.command.type === 'OPEN_PARLEY' && motion.command.characterId) {
+            this.closeModal();
+            this.openParley(motion.command.characterId);
+          } else {
+            this.sim.enqueueCommand(motion.command);
+            this.refreshHUD();
+            this.showFeedback(`Sealed War Council Motion: ${motion.label}`);
+          }
+        }
       }
     });
 
@@ -1601,6 +1680,7 @@ class BlackWarrantApp {
         const backdrop = document.getElementById('modalBackdrop');
         backdrop.innerHTML = renderWarCouncilHTML(null, true);
         const councilRes = await this.roleplay.conveneWarCouncil(undefined, q);
+        this.lastWarCouncilResult = councilRes;
         backdrop.innerHTML = renderWarCouncilHTML(councilRes, false);
         if (getVoiceSettings().autoVoice && Array.isArray(councilRes?.responses) && councilRes.responses.length) {
           voiceNarrator.speakSegments(councilRes.responses.map(r => {
@@ -1775,7 +1855,7 @@ class BlackWarrantApp {
           this.updateBattleToolbar();
           return;
         }
-        const abMap = { q: 'rally', w: 'brace', e: 'volley', r: 'wedge' };
+        const abMap = { q: 'rally', w: 'brace', e: 'volley', r: 'wedge', t: 'sapper_charge' };
         const abId = abMap[e.key.toLowerCase()];
         if (abId && this.activeBattle.phase === 'active') {
           if (this.activeBattle.triggerAbility(abId)) {
@@ -2155,6 +2235,24 @@ class BlackWarrantApp {
     backdrop.classList.add('open');
   }
 
+  openCampaignEndingModal(ending) {
+    this.activeSettlement = null;
+    this.activeParley = null;
+    this.activeDossierCharId = null;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderCampaignEndingModalHTML(this.sim, ending);
+    backdrop.classList.add('open');
+  }
+
+  openFrontierInterceptionModal(interception) {
+    this.activeSettlement = null;
+    this.activeParley = null;
+    this.activeDossierCharId = null;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderFrontierInterceptionModalHTML(interception, this.sim);
+    backdrop.classList.add('open');
+  }
+
   openWritDrafterModal() {
     this.activeSettlement = null;
     this.activeParley = null;
@@ -2283,6 +2381,8 @@ class BlackWarrantApp {
     const pp = this.sim.state.logistics.playerParty;
     const activeOutfit = eq?.activeOutfit || 'winter_cloak';
     const maxSafeDays = this.sim.state.weather?.isWinter ? 18 : 30;
+    const resolvedBattleLoc = locationId ? resolveLocationId(locationId) : null;
+    const activeSiege = resolvedBattleLoc ? (this.sim.state.logistics?.activeSieges?.[resolvedBattleLoc] || null) : null;
     this.activeBattle = new TacticalBattleEngine({
       scenarioId,
       locationId,
@@ -2290,6 +2390,7 @@ class BlackWarrantApp {
       enemyPolityId: enemyPolity === 'garamov_domain' ? 'garam' : enemyPolity,
       playerStrength: Math.max(200, bb.mobilizedStrength),
       skillModifiers: this.sim.getActiveSkillModifiers(),
+      siegeContext: activeSiege,
       campaignContext: {
         operationalFatigue: Math.round(bb.operationalFatigue ?? bb.fatigue ?? 0),
         equipmentDurability: Math.round(eq?.durability?.[activeOutfit] ?? 95),
@@ -2407,7 +2508,11 @@ class BlackWarrantApp {
     const states = b.getAbilityStates();
     document.querySelectorAll('[data-battle-ability]').forEach(btn => {
       const st = states.find(s => s.id === btn.dataset.battleAbility);
-      if (!st) return;
+      if (!st) {
+        if (btn.dataset.battleAbility === 'sapper_charge') btn.style.display = 'none';
+        return;
+      }
+      if (btn.dataset.battleAbility === 'sapper_charge') btn.style.display = 'inline-flex';
       const isReady = b.phase === 'active' && st.ready;
       btn.classList.toggle('gold', isReady);
       btn.textContent = st.ready ? `[${st.key}] ${st.label}` : `[${st.key}] ${Math.ceil(st.cd)}s`;

@@ -65,14 +65,27 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
     }
   }
 
+  const electorsBacked = (simState.politics?.electors || []).filter(e => e.leaning === 'eldar_garamov' || e.backing === 'eldar').length;
+  const latestEnding = simState.meta?.ending || null;
+  const locId = simState.logistics?.playerParty?.locationId || 'blackthorne_keep';
+  const locName = simState.logistics?.playerParty?.locationName || locId.replace(/_/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+  const nowIso = new Date().toISOString();
+
   const record = {
     slotId,
     label: label || slotId,
-    timestamp: new Date().toISOString(),
+    timestamp: nowIso,
+    savedAt: nowIso,
     day: (simState.meta?.totalDaysElapsed || 0) + 1,
     season: simState.weather?.season || 'Late Autumn',
+    locationId: locId,
+    locationName: locName,
     treasurySM: Math.round(simState.economy?.treasurySM || 0),
+    granaryStoredT: Math.round(simState.economy?.granary?.storedT || 0),
     bannerMobilized: simState.logistics?.blackBanner?.mobilizedStrength || 200,
+    bannerTotal: simState.logistics?.blackBanner?.totalSworn || 1000,
+    electorsBacked,
+    endingTitle: latestEnding?.title || null,
     schemaVersion: simState.meta?.schemaVersion || 4,
     dailyChecksum: simState.meta?.lastDailyChecksum || null,
     invariantOk: simState.meta?.lastInvariantStatus?.ok !== false,
@@ -186,10 +199,20 @@ export async function listSaveSlots(storageOverride = null) {
             slotId: r.slotId,
             label: r.label,
             timestamp: r.timestamp,
+            savedAt: r.savedAt || r.timestamp,
             day: r.day,
             season: r.season,
+            locationId: r.locationId || 'blackthorne_keep',
+            locationName: r.locationName || 'Blackthorne Keep',
             treasurySM: r.treasurySM,
-            bannerMobilized: r.bannerMobilized
+            granaryStoredT: r.granaryStoredT ?? null,
+            bannerMobilized: r.bannerMobilized,
+            bannerTotal: r.bannerTotal || 1000,
+            electorsBacked: r.electorsBacked ?? 1,
+            endingTitle: r.endingTitle || null,
+            schemaVersion: r.schemaVersion || 4,
+            dailyChecksum: r.dailyChecksum || null,
+            invariantOk: r.invariantOk !== false
           });
         }
         return slots.sort((a, b) => String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
@@ -209,10 +232,20 @@ export async function listSaveSlots(storageOverride = null) {
               slotId: r.slotId,
               label: r.label,
               timestamp: r.timestamp,
+              savedAt: r.savedAt || r.timestamp,
               day: r.day,
               season: r.season,
+              locationId: r.locationId || 'blackthorne_keep',
+              locationName: r.locationName || 'Blackthorne Keep',
               treasurySM: r.treasurySM,
-              bannerMobilized: r.bannerMobilized
+              granaryStoredT: r.granaryStoredT ?? null,
+              bannerMobilized: r.bannerMobilized,
+              bannerTotal: r.bannerTotal || 1000,
+              electorsBacked: r.electorsBacked ?? 1,
+              endingTitle: r.endingTitle || null,
+              schemaVersion: r.schemaVersion || 4,
+              dailyChecksum: r.dailyChecksum || null,
+              invariantOk: r.invariantOk !== false
             });
           }
         } catch {
@@ -221,7 +254,45 @@ export async function listSaveSlots(storageOverride = null) {
       }
     }
   }
-  return slots;
+  return slots.sort((a, b) => String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
+}
+
+export async function deleteGameSlot(slotId, optionsOrStorage = null) {
+  const storageOverride = resolveStorageOverride(optionsOrStorage);
+  if (!storageOverride) {
+    try {
+      const db = await openDB();
+      if (db) {
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(slotId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        return { ok: true, slotId, backend: 'indexeddb' };
+      }
+    } catch {}
+  }
+  const store = storageOverride || (typeof localStorage !== 'undefined' ? localStorage : null);
+  if (store && typeof store.removeItem === 'function') {
+    try {
+      store.removeItem(`bw_save_${slotId}`);
+      return { ok: true, slotId, backend: 'localStorage' };
+    } catch (err) {
+      return { ok: false, slotId, error: err?.message || 'Delete failed' };
+    }
+  }
+  return { ok: false, slotId, error: 'Storage backend unavailable.' };
+}
+
+export async function duplicateGameSlot(sourceSlotId, targetSlotId = null, newLabel = null, optionsOrStorage = null) {
+  const loaded = await loadGameSlot(sourceSlotId, optionsOrStorage);
+  if (!loaded || !loaded.ok || !loaded.state) {
+    return { ok: false, error: loaded?.error || `Save slot "${sourceSlotId}" not found.` };
+  }
+  const copySlotId = targetSlotId || `${sourceSlotId}_copy_${Date.now().toString(36).slice(-4)}`;
+  const copyLabel = newLabel || `${loaded.label || sourceSlotId} (Copy)`;
+  return saveGameSlot(copySlotId, copyLabel, loaded.data || loaded.state, optionsOrStorage);
 }
 
 export function exportSaveToJSONFile(simStateOrJson, filename = null) {

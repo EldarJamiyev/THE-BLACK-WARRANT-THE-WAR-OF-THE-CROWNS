@@ -161,7 +161,8 @@ export class WorldMapRenderer {
       frontiers: true,
       trade: true,
       couriers: true,
-      flashpoints: true
+      flashpoints: true,
+      watchLighting: true
     };
     this.hoveredLocId = -1;
     this.hoveredSettlementId = null;
@@ -190,10 +191,73 @@ export class WorldMapRenderer {
     this.panVelY = 0;
     this.zoomAnchorClientX = null;
     this.zoomAnchorClientY = null;
+    this._parchmentPattern = null;
+    this._parchmentPatternImg = null;
+    this._brazierHaloCanvas = null;
+    this._weatherPoolCount = 140;
+    this._weatherPool = new Float32Array(this._weatherPoolCount * 4);
+    for (let i = 0; i < this._weatherPoolCount; i++) {
+      const off = i * 4;
+      this._weatherPool[off] = ((i * 7919) % 1000) / 1000;
+      this._weatherPool[off + 1] = ((i * 4211) % 1000) / 1000;
+      this._weatherPool[off + 2] = 0.018 + ((i * 37) % 19) * 0.0014;
+      this._weatherPool[off + 3] = 0.048 + ((i * 53) % 23) * 0.0022;
+    }
+    this.settlementChunks = new Array(CHUNKS_X * CHUNKS_Y);
+    for (let i = 0; i < this.settlementChunks.length; i++) this.settlementChunks[i] = [];
+    for (let i = 0; i < CANON_SETTLEMENTS.length; i++) {
+      const st = CANON_SETTLEMENTS[i];
+      const cx = Math.max(0, Math.min(CHUNKS_X - 1, Math.floor(st.x / CHUNK_SIZE)));
+      const cy = Math.max(0, Math.min(CHUNKS_Y - 1, Math.floor(st.y / CHUNK_SIZE)));
+      this.settlementChunks[cy * CHUNKS_X + cx].push(st);
+    }
     this.onAssetLoad = null;
     this.terrainBaker.onHdTileLoad = () => {
       if (typeof this.onAssetLoad === 'function') this.onAssetLoad();
     };
+  }
+
+  hasNearbySettlement(wx, wy, radius = 140) {
+    const cx0 = Math.max(0, Math.floor((wx - radius) / CHUNK_SIZE));
+    const cx1 = Math.min(CHUNKS_X - 1, Math.floor((wx + radius) / CHUNK_SIZE));
+    const cy0 = Math.max(0, Math.floor((wy - radius) / CHUNK_SIZE));
+    const cy1 = Math.min(CHUNKS_Y - 1, Math.floor((wy + radius) / CHUNK_SIZE));
+    const r2 = radius * radius;
+    for (let cy = cy0; cy <= cy1; cy++) {
+      for (let cx = cx0; cx <= cx1; cx++) {
+        const list = this.settlementChunks[cy * CHUNKS_X + cx];
+        for (let i = 0; i < list.length; i++) {
+          const dx = wx - list[i].x;
+          const dy = wy - list[i].y;
+          if (dx * dx + dy * dy < r2) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  getBrazierHaloSprite() {
+    if (this._brazierHaloCanvas) return this._brazierHaloCanvas;
+    if (typeof document === 'undefined' && typeof OffscreenCanvas === 'undefined') return null;
+    const sz = 64;
+    const c = typeof OffscreenCanvas !== 'undefined'
+      ? new OffscreenCanvas(sz, sz)
+      : Object.assign(document.createElement('canvas'), { width: sz, height: sz });
+    const gctx = c.getContext('2d');
+    if (!gctx) return null;
+    const grad = gctx.createRadialGradient(sz * 0.5, sz * 0.5, 2, sz * 0.5, sz * 0.5, sz * 0.5);
+    grad.addColorStop(0, 'rgba(255, 214, 128, 0.72)');
+    grad.addColorStop(0.45, 'rgba(235, 148, 62, 0.28)');
+    grad.addColorStop(1, 'rgba(235, 120, 42, 0)');
+    gctx.fillStyle = grad;
+    gctx.fillRect(0, 0, sz, sz);
+    this._brazierHaloCanvas = c;
+    return c;
+  }
+
+  applyPanInertia(vxScreenPerSec, vyScreenPerSec) {
+    this.panVelX = Math.max(-2800, Math.min(2800, Number(vxScreenPerSec) || 0));
+    this.panVelY = Math.max(-2800, Math.min(2800, Number(vyScreenPerSec) || 0));
   }
 
   getBannerImage(entityId) {
@@ -692,15 +756,16 @@ export class WorldMapRenderer {
     const viewH = Math.max(1, Math.floor(rect.height));
     this.updateResponsiveLimits(viewW, viewH);
 
+    const clampedDt = Math.max(0.004, Math.min(0.05, dt));
     if (this.cameraAnimating) {
-      const blend = 1 - Math.exp(-10 * Math.max(0.008, dt));
+      const blend = 1 - Math.exp(-14 * clampedDt);
       this.camX += (this.targetCamX - this.camX) * blend;
       this.camY += (this.targetCamY - this.camY) * blend;
       this.scale += (this.targetScale - this.scale) * blend;
       if (
-        Math.abs(this.targetCamX - this.camX) < 1.5 &&
-        Math.abs(this.targetCamY - this.camY) < 1.5 &&
-        Math.abs(this.targetScale - this.scale) < 0.002
+        Math.abs(this.targetCamX - this.camX) < 1.2 &&
+        Math.abs(this.targetCamY - this.camY) < 1.2 &&
+        Math.abs(this.targetScale - this.scale) < 0.0015
       ) {
         this.camX = this.targetCamX;
         this.camY = this.targetCamY;
@@ -708,6 +773,15 @@ export class WorldMapRenderer {
         this.cameraAnimating = false;
       }
       this.clampCamera();
+    } else if (Math.abs(this.panVelX) > 4 || Math.abs(this.panVelY) > 4) {
+      this.camX -= (this.panVelX * clampedDt) / this.scale;
+      this.camY -= (this.panVelY * clampedDt) / this.scale;
+      const decay = Math.exp(-10 * clampedDt);
+      this.panVelX *= decay;
+      this.panVelY *= decay;
+      this.clampCamera();
+      this.targetCamX = this.camX;
+      this.targetCamY = this.camY;
     }
 
     if (this.canvas.width !== Math.floor(viewW * dpr) || this.canvas.height !== Math.floor(viewH * dpr)) {
@@ -751,20 +825,31 @@ export class WorldMapRenderer {
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
         ctx.globalAlpha = this.scale >= 0.65 ? 0.52 : 1.0;
-        ctx.drawImage(polOverlay, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+        if (this.scale >= 0.45 && polOverlay.width > 0 && polOverlay.height > 0) {
+          const sx = (minWX / WORLD_WIDTH) * polOverlay.width;
+          const sy = (minWY / WORLD_HEIGHT) * polOverlay.height;
+          const sw = Math.max(1, ((maxWX - minWX) / WORLD_WIDTH) * polOverlay.width);
+          const sh = Math.max(1, ((maxWY - minWY) / WORLD_HEIGHT) * polOverlay.height);
+          ctx.drawImage(polOverlay, sx, sy, sw, sh, minWX, minWY, maxWX - minWX, maxWY - minWY);
+        } else {
+          ctx.drawImage(polOverlay, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+        }
         ctx.restore();
       }
       const parchImg = this.terrainBaker.textures.parchment;
       if (parchImg && parchImg.complete && parchImg.naturalWidth > 0) {
-        ctx.save();
-        ctx.globalAlpha = 0.20;
-        ctx.globalCompositeOperation = 'multiply';
-        const pat = ctx.createPattern(parchImg, 'repeat');
-        if (pat) {
-          ctx.fillStyle = pat;
-          ctx.fillRect(minWX, minWY, maxWX - minWX, maxWY - minWY);
+        if (!this._parchmentPattern || this._parchmentPatternImg !== parchImg) {
+          this._parchmentPattern = ctx.createPattern(parchImg, 'repeat');
+          this._parchmentPatternImg = parchImg;
         }
-        ctx.restore();
+        if (this._parchmentPattern) {
+          ctx.save();
+          ctx.globalAlpha = 0.20;
+          ctx.globalCompositeOperation = 'multiply';
+          ctx.fillStyle = this._parchmentPattern;
+          ctx.fillRect(minWX, minWY, maxWX - minWX, maxWY - minWY);
+          ctx.restore();
+        }
       }
     } else if (hasColorPlates) {
       this.terrainBaker.drawReliefPlates(ctx, 'relief-color', minWX, minWY, maxWX, maxWY, this.scale);
@@ -775,7 +860,15 @@ export class WorldMapRenderer {
         ctx.imageSmoothingQuality = 'high';
         // Soften coarse 2048px raster overlay when razor-sharp vector borders take over at L2-L4
         ctx.globalAlpha = this.scale >= 0.45 ? 0.56 : 1.0;
-        ctx.drawImage(polOverlay, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+        if (this.scale >= 0.45 && polOverlay.width > 0 && polOverlay.height > 0) {
+          const sx = (minWX / WORLD_WIDTH) * polOverlay.width;
+          const sy = (minWY / WORLD_HEIGHT) * polOverlay.height;
+          const sw = Math.max(1, ((maxWX - minWX) / WORLD_WIDTH) * polOverlay.width);
+          const sh = Math.max(1, ((maxWY - minWY) / WORLD_HEIGHT) * polOverlay.height);
+          ctx.drawImage(polOverlay, sx, sy, sw, sh, minWX, minWY, maxWX - minWX, maxWY - minWY);
+        } else {
+          ctx.drawImage(polOverlay, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+        }
         ctx.restore();
       }
     } else {
@@ -1817,6 +1910,27 @@ export class WorldMapRenderer {
 
         this.drawCurvedEmpireLabel(ctx, label, lx, ly, size, style.arc || 0.04, empireFill, empireStroke);
       }
+
+      // 10B. Curved Geographic Feature Labels (L1–L2 Cartographic Cinema)
+      const geoFeatures = [
+        { id: 'geo_white_spine', label: 'THE WHITE SPINE', x: 6350, y: 2060, arc: -0.05 },
+        { id: 'geo_ordel_river', label: 'ORDEL GREAT RIVER', x: 9850, y: 5150, arc: 0.06 },
+        { id: 'geo_skeld_sound', label: 'SKELD OUTER SOUND', x: 2480, y: 5980, arc: -0.04 },
+        { id: 'geo_blackfen', label: 'BLACKFEN MARSHES', x: 7520, y: 4740, arc: 0.03 },
+        { id: 'geo_nights_crown', label: "NIGHT'S CROWN RIDGE", x: 5250, y: 2740, arc: -0.05 }
+      ];
+      const geoSize = Math.round((9.6 * (isNarrow ? 0.58 : 1.0)) / this.scale);
+      const geoFill = isParchment ? 'rgba(66, 48, 30, 0.56)' : 'rgba(186, 204, 218, 0.56)';
+      const geoStroke = isParchment ? 'rgba(244, 234, 210, 0.72)' : 'rgba(8, 12, 18, 0.78)';
+      for (let gi = 0; gi < geoFeatures.length; gi++) {
+        const gf = geoFeatures[gi];
+        if (gf.x < minWX - 600 || gf.x > maxWX + 600 || gf.y < minWY - 400 || gf.y > maxWY + 400) continue;
+        const gW = gf.label.length * geoSize * 0.62;
+        const gH = geoSize * 1.3;
+        if (boxesOverlap(gf.x - gW * 0.5, gf.y - gH * 0.5, gf.x + gW * 0.5, gf.y + gH * 0.5, 4 / this.scale)) continue;
+        registerLabelBox({ kind: 'geo', id: gf.id, text: gf.label, x1: gf.x - gW * 0.5, y1: gf.y - gH * 0.5, x2: gf.x + gW * 0.5, y2: gf.y + gH * 0.5 });
+        this.drawCurvedEmpireLabel(ctx, gf.label, gf.x, gf.y, geoSize, gf.arc, geoFill, geoStroke);
+      }
     }
 
     // 11. Autonomous AI Parties (Epistemic Sightlines + Last-Known Intel Ghost Markers)
@@ -1859,12 +1973,9 @@ export class WorldMapRenderer {
 
       let drawX = srcX;
       let drawY = srcY;
-      for (const s of CANON_SETTLEMENTS) {
-        if (Math.hypot(srcX - s.x, srcY - s.y) < 140) {
-          drawX += 18 / this.scale;
-          drawY -= 14 / this.scale;
-          break;
-        }
+      if (this.hasNearbySettlement(srcX, srcY, 140)) {
+        drawX += 18 / this.scale;
+        drawY -= 14 / this.scale;
       }
 
       const pr = (party.archetype === 'army' ? 10 : 7) / this.scale;
@@ -2024,7 +2135,28 @@ export class WorldMapRenderer {
       );
     }
 
-    // 13. Atmospheric FX: Drifting Translucent 2D Cloud Shadows + Regional Snow & Blackfen Fog
+    // 13. Atmospheric FX: Drifting 2D Cloud Shadows, Blackfen Mist & Watch-Fire Brazier Halos
+    const showWatchLighting = this.overlayToggles.watchLighting !== false;
+    const hour = this.sim.state.clock.hour;
+    const isDimWatch = hour < 8 || hour >= 17;
+    if (showWatchLighting && isDimWatch) {
+      const haloSprite = this.getBrazierHaloSprite();
+      if (haloSprite) {
+        const flicker = 0.88 + Math.sin(this.animTime * 5.2) * 0.12;
+        const haloR = (42 / Math.max(0.18, this.scale)) * flicker;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = (hour < 6 || hour >= 20) ? 0.52 : 0.28;
+        for (let i = 0; i < CANON_SETTLEMENTS.length; i++) {
+          const st = CANON_SETTLEMENTS[i];
+          if (st.tier !== 'capital' && st.id !== 'blackthorne_keep' && st.id !== 'frostgate') continue;
+          if (st.x < minWX - haloR || st.x > maxWX + haloR || st.y < minWY - haloR || st.y > maxWY + haloR) continue;
+          ctx.drawImage(haloSprite, st.x - haloR, st.y - haloR, haloR * 2, haloR * 2);
+        }
+        ctx.restore();
+      }
+    }
+
     if (tier >= 2) {
       ctx.fillStyle = 'rgba(220, 234, 248, 0.065)';
       const drift = (this.animTime * 22) % WORLD_WIDTH;
@@ -2034,19 +2166,6 @@ export class WorldMapRenderer {
         ctx.beginPath();
         ctx.ellipse(cx, cy, 620, 210, 0.15, 0, Math.PI * 2);
         ctx.fill();
-      }
-
-      // Northern Alpine Snow Particles (Night's Crown & Garam)
-      ctx.fillStyle = 'rgba(245, 250, 255, 0.45)';
-      const flakeRadius = Math.max(4, 2.2 / this.scale);
-      for (let s = 0; s < 28; s++) {
-        const sx = 3600 + ((s * 317 + Math.floor(this.animTime * 45)) % 4600);
-        const sy = 1400 + ((s * 193 + Math.floor(this.animTime * 65)) % 2400);
-        if (sx >= minWX && sx <= maxWX && sy >= minWY && sy <= maxWY) {
-          ctx.beginPath();
-          ctx.arc(sx, sy, flakeRadius, 0, Math.PI * 2);
-          ctx.fill();
-        }
       }
 
       // Sunken Blackfen Marsh Mist Wisp
@@ -2086,18 +2205,53 @@ export class WorldMapRenderer {
 
     ctx.restore(); // Exit World Coordinate Space
 
-    // 15. Sweeping 2D Day/Night Twilight Shadow
-    const hour = this.sim.state.clock.hour;
-    if (hour < 6 || hour >= 20) {
-      const grad = ctx.createLinearGradient(0, 0, viewW, 0);
-      grad.addColorStop(0, 'rgba(7, 11, 22, 0.26)');
-      grad.addColorStop(0.5, 'rgba(9, 14, 26, 0.18)');
-      grad.addColorStop(1, 'rgba(7, 11, 22, 0.28)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, viewW, viewH);
-    } else if (hour >= 17 && hour < 20) {
-      ctx.fillStyle = 'rgba(42, 24, 18, 0.10)';
-      ctx.fillRect(0, 0, viewW, viewH);
+    // 14C. Pre-Allocated 140-Particle Seasonal Weather Pool (Zero Per-Frame Allocations)
+    if (tier >= 2 && this._weatherPool) {
+      const pool = this._weatherPool;
+      const isWinterWeather = Boolean(this.sim.state.weather?.isWinter || this.sim.state.weather?.season === 'Winter');
+      const count = tier >= 3 ? this._weatherPoolCount : 72;
+      ctx.save();
+      if (isWinterWeather) {
+        ctx.fillStyle = 'rgba(238, 246, 255, 0.42)';
+        for (let i = 0; i < count; i++) {
+          const off = i * 4;
+          const px = ((pool[off] + this.animTime * pool[off + 2]) % 1) * viewW;
+          const py = ((pool[off + 1] + this.animTime * pool[off + 3]) % 1) * viewH;
+          const r = (i % 3 === 0) ? 2.1 : 1.3;
+          ctx.fillRect(px, py, r, r);
+        }
+      } else {
+        ctx.strokeStyle = 'rgba(182, 206, 224, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let i = 0; i < count; i++) {
+          const off = i * 4;
+          const px = ((pool[off] + this.animTime * pool[off + 2] * 1.4) % 1) * viewW;
+          const py = ((pool[off + 1] + this.animTime * pool[off + 3] * 2.1) % 1) * viewH;
+          ctx.moveTo(px, py);
+          ctx.lineTo(px + 3.5, py + 9.5);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 15. Toggleable 24-Hour Living Watch Lighting (Dawn / High / Dusk / Night)
+    if (showWatchLighting) {
+      if (hour < 5 || hour >= 20) {
+        const grad = ctx.createLinearGradient(0, 0, viewW, 0);
+        grad.addColorStop(0, 'rgba(8, 12, 28, 0.28)');
+        grad.addColorStop(0.5, 'rgba(12, 18, 36, 0.19)');
+        grad.addColorStop(1, 'rgba(8, 12, 28, 0.29)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, viewW, viewH);
+      } else if (hour >= 5 && hour < 9) {
+        ctx.fillStyle = 'rgba(198, 134, 88, 0.075)';
+        ctx.fillRect(0, 0, viewW, viewH);
+      } else if (hour >= 17 && hour < 20) {
+        ctx.fillStyle = 'rgba(146, 68, 42, 0.11)';
+        ctx.fillRect(0, 0, viewW, viewH);
+      }
     }
 
     // 16. Baked 2D Compass Rose Stamp (Tier 1–2)

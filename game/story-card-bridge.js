@@ -497,6 +497,116 @@ export class StoryCardBridge {
   }
 
   /**
+   * Strict, false-positive-free Story Card matching for Location & Character Dossiers.
+   * Uses exact word-boundary phrase matching on canonical names, survey codes, and aliases.
+   * Never attaches speculative or fabricated cards to generated (non-canonical) locations.
+   */
+  getVerifiedCardsForEntity({
+    entityType = 'character',
+    id = '',
+    name = '',
+    aliases = [],
+    isCanonical = true,
+    limit = 6,
+    clearance = null
+  } = {}) {
+    if (entityType === 'location' && isCanonical === false) return [];
+    const rawName = String(name || '').trim();
+    if (!rawName) return [];
+
+    const HONORIFIC_RE = /^(grand duke|lord marshal|lord-commander|lady|lord|king|queen|emperor|empress|khagan|archon|marshal|captain|master|commander|arch-chronicler|sir|ser|prince|princess)\s+/i;
+    const escapeRx = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const makeBoundaryRx = (phrase) => new RegExp(`(?<![a-z0-9])${escapeRx(phrase)}(?![a-z0-9])`, 'i');
+
+    const phraseSet = new Set();
+    const addPhrase = (p) => {
+      const clean = String(p || '').trim().replace(/\s+/g, ' ');
+      if (clean.length >= 4) phraseSet.add(clean);
+    };
+    addPhrase(rawName);
+    const stripped = rawName.replace(HONORIFIC_RE, '').trim();
+    if (stripped.length >= 5 && stripped.toLowerCase() !== rawName.toLowerCase()) {
+      addPhrase(stripped);
+    }
+    for (const al of (aliases || [])) {
+      const clean = String(al || '').trim();
+      if (clean.length >= 5 && !/^(surveyed|strategic|holding|settlement|town|village|fort|castle|keep|citadel)$/i.test(clean)) {
+        addPhrase(clean);
+      }
+    }
+
+    const phrases = [...phraseSet].map(text => ({
+      text,
+      lower: text.toLowerCase(),
+      isMultiWord: text.includes(' '),
+      rx: makeBoundaryRx(text)
+    }));
+    const normId = String(id || '').trim().toLowerCase();
+
+    const pool = [
+      ...this.coreCards.map(c => ({
+        id: `CORE-${c.id}`,
+        index: c.id,
+        title: c.title,
+        keys: c.title,
+        entry: c.summary,
+        excerpt: c.summary,
+        type: c.type || 'Core Canon',
+        category: 'core',
+        source: 'core_canon',
+        clearanceTier: 'public_canon',
+        surveyCode: `CORE-${c.id}`
+      })),
+      ...this.extendedCards,
+      ...this.politicalRegisterCards
+    ];
+
+    const scored = [];
+    const seenTitles = new Set();
+    for (const card of pool) {
+      if (clearance && !this.isCardAuthorizedForSpeaker(card, clearance)) continue;
+      const title = String(card.title || '');
+      const keys = String(card.keys || '');
+      const entry = String(card.entry || card.value || card.summary || '');
+      let score = 0;
+
+      for (const p of phrases) {
+        const titleHit = p.rx.test(title);
+        const keysHit = p.rx.test(keys);
+        if (titleHit) score += p.isMultiWord ? 28 : 22;
+        if (keysHit) score += p.isMultiWord ? 18 : 14;
+        if (p.isMultiWord && p.rx.test(entry)) score += 8;
+        else if (!p.isMultiWord && p.text.length >= 7 && p.rx.test(entry) && (titleHit || keysHit || card.source === 'core_canon')) {
+          score += 6;
+        }
+      }
+      if (normId && card.surveyCode && card.surveyCode.toLowerCase() === normId) {
+        score += 25;
+      }
+
+      const minThreshold = phrases.some(p => p.isMultiWord) ? 8 : 12;
+      if (score >= minThreshold) {
+        const dedupeKey = title.toLowerCase();
+        if (seenTitles.has(dedupeKey)) continue;
+        seenTitles.add(dedupeKey);
+        scored.push({ card, score });
+      }
+    }
+
+    scored.sort((a, b) => b.score - a.score || (a.card.index || 0) - (b.card.index || 0));
+    return scored.slice(0, limit).map(({ card }) => ({
+      id: card.id,
+      title: card.title,
+      type: card.type || 'Lore Archive',
+      category: card.category || 'lore',
+      source: card.source || 'extended_archive',
+      surveyCode: card.surveyCode || null,
+      excerpt: getCardExcerpt(card, rawName, 260),
+      entry: card.entry || card.value || ''
+    }));
+  }
+
+  /**
    * Search across the 548 extended Story Cards (and optionally the 10 Core Cards).
    */
   searchCards({ query = '', category = 'all', includeCore = false, limit = 55 } = {}) {

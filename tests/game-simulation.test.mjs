@@ -4966,6 +4966,250 @@ test('83. Phase 4-5 CK3 Tooltips, Universal Search Palette, A* Route Preview & R
   assert.ok(!css.includes('.right-outliner { display: none; }'), 'Old mobile display:none rule must not hide Atlas');
 });
 
+test('84. Consistent Entity Narrative, Honest Empty States & Verified Story Card Linking (Canonical vs Generated)', async () => {
+  const { selectLocationDossier, selectCharacterDossier } = await import('../game/selectors/world-intelligence.js');
+  const { renderLocationDossierPanelHTML } = await import('../game/ui/atlas-overlays.js');
+  const { renderCharacterDossierModalHTML } = await import('../game/ui/character-dossier.js');
+  const { renderSettlementHubHTML } = await import('../game/ui-modals.js');
+
+  const raw548 = JSON.parse(fs.readFileSync(new URL('../adventure-USN2mtkSgpdm-story-cards-548.json', import.meta.url), 'utf8'));
+  storyCardBridge.ingestArray(Array.isArray(raw548) ? raw548 : raw548.cards);
+
+  const sim = new GameSimulation({ seed: 84001 });
+
+  // 1) Canonical Location returns 6 structured storySections + grounded Story Cards
+  const btLoc = selectLocationDossier(sim, 'blackthorne_keep');
+  assert.equal(btLoc.available, true);
+  assert.equal(btLoc.isCanonical, true);
+  assert.ok(btLoc.storySections && btLoc.storySections.overview && btLoc.storySections.history);
+  assert.ok(btLoc.storySections.history.matchedCards.length >= 1, 'Blackthorne Keep must match verified Story Cards');
+  const btHtml = renderLocationDossierPanelHTML(sim, 'blackthorne_keep');
+  assert.ok(btHtml.includes('data-testid="loc-history-section"'));
+  assert.ok(btHtml.includes('data-testid="loc-canon-badge"'));
+
+  // 2) Generated Location must NEVER fabricate history or attach false-positive Story Cards
+  const genSite = sim.graph?.expandedWorld?.generatedLocations?.[0];
+  assert.ok(genSite, 'World manifest must contain generated sites');
+  const genLoc = selectLocationDossier(sim, genSite.id);
+  assert.equal(genLoc.available, true);
+  assert.equal(genLoc.isCanonical, false);
+  assert.equal(genLoc.storySections.history.matchedCards.length, 0, 'Generated location must never inherit fabricated Story Cards');
+  assert.ok(genLoc.storySections.history.emptyMessage.length > 10);
+  const genHtml = renderLocationDossierPanelHTML(sim, genSite.id);
+  assert.ok(genHtml.includes('data-testid="loc-generated-badge"'));
+  assert.ok(genHtml.includes('data-testid="loc-history-empty"'));
+
+  // 3) Character Dossier always renders Section 5 (Personal Chronicle & Story Cards), even with 0 cards
+  const eldarDossier = selectCharacterDossier(sim, 'eldar_garamov');
+  assert.ok(eldarDossier.storySections && eldarDossier.storySections.personalChronicle.matchedCards.length >= 1);
+  const eldarHtml = renderCharacterDossierModalHTML(sim, 'eldar_garamov');
+  assert.ok(eldarHtml.includes('data-testid="dossier-personal-chronicle"'));
+
+  // 4) Settlement Hub renders History tab and both Dossier + Parley buttons for court figures
+  const btSettlement = CANON_SETTLEMENTS.find(s => s.id === 'blackthorne_keep');
+  const hubHtml = renderSettlementHubHTML(btSettlement, 'lords_hall', sim);
+  assert.ok(hubHtml.includes('data-tab="history"'), 'Settlement Hub must include History & Chronicle tab');
+  assert.ok(hubHtml.includes('data-action="open-dossier"'), 'Settlement Hub portraits/cards must open Character Dossier');
+  assert.ok(hubHtml.includes('data-action="open-parley"'), 'Settlement Hub must preserve explicit Parley buttons');
+});
+
+test('85. ProvinceGraph dailyPathCache & Multi-Source BFS computeSupplyReachableSet Parity + Tick Speed', () => {
+  const sim = new GameSimulation({ seed: 85001 });
+  const graph = sim.graph;
+  graph.clearDailyPathCache();
+
+  const p1 = graph.findPath('blackthorne_keep', 'valedorn_city', {});
+  const p2 = graph.findPath('blackthorne_keep', 'valedorn_city', {});
+  assert.deepEqual(p1, p2, 'Cached path must match uncached path identically');
+  assert.ok(graph.dailyPathCache.size >= 1, 'dailyPathCache must store computed route');
+
+  // Verify multi-source BFS supply reachability matches direct findPath reachability
+  const supplySet = graph.computeSupplyReachableSet(['blackthorne_keep', 'frostgate'], { maxHops: 4 });
+  assert.equal(supplySet.has('blackthorne_keep'), true);
+  assert.equal(supplySet.has('frostgate'), true);
+  const nearNode = Array.from(supplySet).find(id => id !== 'blackthorne_keep' && id !== 'frostgate');
+  assert.ok(nearNode, 'Supply reachable set must expand to neighboring nodes');
+  const pathCheck = graph.findPath('blackthorne_keep', nearNode, {});
+  assert.ok(pathCheck && Array.isArray(pathCheck.path) && pathCheck.path.length >= 2);
+
+  // Fast daily tick check
+  const t0 = performance.now();
+  sim.stepDay(1);
+  const elapsedMs = performance.now() - t0;
+  assert.ok(elapsedMs < 200, `stepDay(1) unexpectedly slow: ${elapsedMs.toFixed(2)}ms`);
+});
+
+test('86. Ceremonial 5-Ending Unlock Pipeline & Ending III Deterministic Trigger via RESOLVE_ANOMALY', async () => {
+  const { renderCampaignEndingModalHTML } = await import('../game/ui-modals.js');
+  const sim = new GameSimulation({ seed: 86001 });
+  const unlockedEvents = [];
+  sim.subscribe((type, payload) => {
+    if (type === 'endingUnlocked') unlockedEvents.push(payload);
+  });
+
+  // Advance until Cassian anomaly appears, then publicly indict
+  sim.stepDay(6);
+  const anom = (sim.state.intelligence?.anomalies || []).find(a => !a.resolved);
+  assert.ok(anom, 'Expected traceable Cassian anomaly by Day 6');
+  sim.enqueueCommand({ type: 'RESOLVE_ANOMALY', anomalyId: anom.id, decision: 'public_indictment' });
+  sim.flushCommandQueue();
+
+  assert.equal(sim.state.politics.veiledCourtExposed, true, 'public_indictment must expose Veiled Court');
+  assert.ok((sim.state.npcMemories?.cassian_garamov?.trust ?? 50) <= 30, 'Cassian trust must drop to <= 30');
+  const end3 = sim.state.meta.ending;
+  assert.ok(end3 && end3.id === 'shadow_reckoning', 'Ending III (shadow_reckoning) must unlock deterministically');
+  assert.ok(unlockedEvents.some(e => e.id === 'shadow_reckoning'), 'endingUnlocked event must fire');
+
+  const modalHtml = renderCampaignEndingModalHTML(sim, end3);
+  assert.ok(modalHtml.includes('data-testid="campaign-ending-modal"'));
+  assert.ok(modalHtml.includes('data-action="ending-continue-sandbox"'));
+  assert.ok(modalHtml.includes('data-action="ending-export-chronicle"'));
+});
+
+test('87. Overland Siege <-> TacticalBattleEngine Coupling & Top Alert Ribbon activeSieges Fix', async () => {
+  const { renderTopAlertRibbon } = await import('../game/ui-chrome.js');
+  const sim = new GameSimulation({ seed: 87001 });
+  sim.enqueueCommand({ type: 'START_SIEGE', settlementId: 'frostgate' });
+  sim.flushCommandQueue();
+
+  const siege = sim.state.logistics.activeSieges.frostgate;
+  assert.ok(siege, 'Active siege must be recorded under logistics.activeSieges');
+
+  const ribbon = renderTopAlertRibbon(sim);
+  assert.ok(/Siege/i.test(ribbon), 'Top Alert Ribbon must display active overland siege from activeSieges');
+
+  // Couple strained siege parameters into TacticalBattleEngine
+  siege.wallIntegrityPct = 48;
+  siege.defenderGranaryDays = 2;
+  siege.timberSiegeWorksPct = 68;
+  const battle = new TacticalBattleEngine({
+    scenarioId: 'walled_siege',
+    locationId: 'frostgate',
+    playerPolityId: 'black_banner',
+    enemyPolityId: 'valedorn',
+    playerStrength: 420,
+    siegeContext: siege
+  });
+
+  assert.equal(battle.siegeContext.centralBreachOpen, true, 'wallIntegrityPct < 55 must open 3rd central breach');
+  assert.equal(battle.terrain[12 * 40 + 24], 0, 'Central wall tile at col 24 row 12 must be breached open (tile 0)');
+  assert.equal(battle.siegeContext.gabionCoverActive, true, 'timberSiegeWorksPct >= 60 must deploy timber gabion cover');
+  assert.equal(battle.terrain[12 * 40 + 20], 5, 'Timber gabion cover tile must be built at col 20 row 12 (tile 5)');
+  assert.equal(battle.siegeContext.starvingDefenders, true, 'defenderGranaryDays <= 3 must weaken defender morale');
+  const enemyAvgMorale = battle.units.filter(u => u.team === 'enemy').reduce((sum, u) => sum + u.morale, 0)
+    / Math.max(1, battle.units.filter(u => u.team === 'enemy').length);
+  assert.ok(enemyAvgMorale <= 75, `Starving siege garrison morale should be reduced (got ${enemyAvgMorale.toFixed(1)})`);
+
+  // 5th Siege Order: [T] Sapper Charge
+  const abilities = battle.getAbilityStates();
+  assert.ok(abilities.some(a => a.id === 'sapper_charge' && a.key === 'T'), 'Walled siege with >=40% works must unlock [T] Sapper Charge');
+  battle.startBattle();
+  assert.equal(battle.triggerAbility('sapper_charge'), true, '[T] Sapper Charge must trigger cleanly in active siege battle');
+});
+
+test('88. Closed-Frontier Border Interception Warrant & All 3 Sovereign Resolutions', async () => {
+  const { renderFrontierInterceptionModalHTML } = await import('../game/ui-modals.js');
+  const sim = new GameSimulation({ seed: 88001 });
+  const intercepted = [];
+  const battleLaunches = [];
+  sim.subscribe((type, payload) => {
+    if (type === 'frontierInterception') intercepted.push(payload);
+    if (type === 'launchFrontierBattle') battleLaunches.push(payload);
+  });
+
+  // Place an unpermitted foreign warband at Frostgate
+  sim.state.politics.domainPermits = [];
+  sim.state.parties.push({
+    id: 'test_unpermitted_raider',
+    name: 'Garam Vanguard Column',
+    polityId: 'garam',
+    archetype: 'army',
+    locationId: 'frostgate',
+    currentNodeId: 'frostgate',
+    strength: 240
+  });
+
+  const rec = sim.checkFrontierInterception();
+  assert.ok(rec && rec.id, 'Unpermitted foreign army at Frostgate must trigger Frontier Interception Warrant');
+  assert.equal(intercepted.length, 1);
+
+  const html = renderFrontierInterceptionModalHTML(rec, sim);
+  assert.ok(html.includes('data-testid="frontier-interception-modal"'));
+  assert.ok(html.includes('escort_frostgate') && html.includes('issue_temp_writ') && html.includes('enforce_black_warrant'));
+
+  // Resolution 1: Issue Temporary Domain Permit (+750 SM tariff)
+  const treasBefore = sim.state.economy.treasurySM;
+  sim.enqueueCommand({ type: 'RESOLVE_FRONTIER_INTERCEPTION', interceptionId: rec.id, decision: 'issue_temp_writ' });
+  sim.flushCommandQueue();
+  assert.equal(sim.state.economy.treasurySM, treasBefore + 750);
+
+  // Resolution 2: Enforce Black Warrant emits launchFrontierBattle
+  sim.state.politics.domainPermits = [];
+  sim.state.politics.activeFrontierInterception = null;
+  sim.state.politics.frontierInterceptionCooldowns = {};
+  const rec2 = sim.checkFrontierInterception();
+  assert.ok(rec2);
+  sim.enqueueCommand({ type: 'RESOLVE_FRONTIER_INTERCEPTION', interceptionId: rec2.id, decision: 'enforce_black_warrant' });
+  sim.flushCommandQueue();
+  assert.equal(battleLaunches.length, 1, 'enforce_black_warrant must emit launchFrontierBattle');
+});
+
+test('89. Actionable War Council Advisor Motions & Seal Motion Rendering', async () => {
+  const { renderWarCouncilHTML } = await import('../game/ui-modals.js');
+  const sim = new GameSimulation({ seed: 89001 });
+  const rp = new RoleplayEngine(sim);
+  const council = await rp.conveneWarCouncil(['aliya_jamiyeva', 'cedric_ravenshield', 'lucien_veyne', 'odran_voss'], 'Advise on winter grain and Black Banner muster.');
+  assert.equal(council.responses.length, 4);
+  for (const r of council.responses) {
+    assert.ok(r.motion && r.motion.label && r.motion.command && r.motion.command.type, `Advisor ${r.name} must propose a concrete validated motion`);
+  }
+  const html = renderWarCouncilHTML(council, false);
+  assert.ok(html.includes('data-action="seal-council-motion"'));
+  assert.ok(html.includes('Seal Advisor\'s Motion'));
+});
+
+test('90. Rich Visual Chronicle Save Cards, Watch Lighting Toggle & Duplicate/Delete Storage Integrity', async () => {
+  const { saveGameSlot, listSaveSlots, duplicateGameSlot, deleteGameSlot } = await import('../game/storage.js');
+  const { renderDrawerContent, renderAtlasOverlayControlsHTML } = await import('../game/ui-hud.js');
+
+  const mem = new Map();
+  const mockStorage = {
+    get length() { return mem.size; },
+    key(i) { return Array.from(mem.keys())[i] ?? null; },
+    getItem(k) { return mem.has(k) ? mem.get(k) : null; },
+    setItem(k, v) { mem.set(k, String(v)); },
+    removeItem(k) { mem.delete(k); }
+  };
+
+  const sim = new GameSimulation({ seed: 90001 });
+  sim.stepDay(2);
+  const saveRes = await saveGameSlot('slot_1', 'Winter Watch', sim.exportSnapshot(), mockStorage);
+  assert.equal(saveRes.ok, true);
+
+  const dupRes = await duplicateGameSlot('slot_1', 'slot_1_copy', 'Winter Watch (Backup)', mockStorage);
+  assert.equal(dupRes.ok, true);
+
+  const slots = await listSaveSlots(mockStorage);
+  assert.equal(slots.length, 2);
+  assert.equal(slots[0].schemaVersion, 4);
+  assert.equal(typeof slots[0].electorsBacked, 'number');
+  assert.ok(slots[0].locationName && slots[0].locationName.length > 0);
+
+  const drawerHtml = renderDrawerContent('saves', sim, slots, {});
+  assert.ok(drawerHtml.includes('data-testid="save-card"'));
+  assert.ok(drawerHtml.includes('Verified ✓'));
+  assert.ok(drawerHtml.includes('data-action="duplicate-slot"'));
+  assert.ok(drawerHtml.includes('data-action="delete-slot"'));
+
+  const delRes = await deleteGameSlot('slot_1_copy', mockStorage);
+  assert.equal(delRes.ok, true);
+  assert.equal((await listSaveSlots(mockStorage)).length, 1);
+
+  const overlayHtml = renderAtlasOverlayControlsHTML(sim);
+  assert.ok(overlayHtml.includes('data-overlay="watchLighting"'), 'Atlas overlays must expose toggleable Watch Lighting');
+});
+
+
 
 
 
