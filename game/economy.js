@@ -168,6 +168,91 @@ export function createInitialEconomyState() {
   };
 }
 
+export const MARKET_BASKETS_8 = Object.freeze([
+  { id: 'grain',           label: 'Staple Grain',     priceKeys: ['grain'],                       winterMult: 1.24, disruptionWeight: 0.45 },
+  { id: 'steel_iron',      label: 'Steel & Iron',     priceKeys: ['smelted_steel', 'iron'],       winterMult: 1.06, disruptionWeight: 0.35 },
+  { id: 'timber',          label: 'Timber & Siege',   priceKeys: ['timber', 'charcoal'],          winterMult: 1.14, disruptionWeight: 0.30 },
+  { id: 'salt_provisions', label: 'Salt & Smoked',    priceKeys: ['salt'],                        winterMult: 1.18, disruptionWeight: 0.40 },
+  { id: 'wool_furs',       label: 'Wool & Furs',      priceKeys: ['wool', 'furs', 'linen'],       winterMult: 1.32, disruptionWeight: 0.25 },
+  { id: 'horses_fodder',   label: 'Mounts & Fodder',  priceKeys: ['horses', 'fodder'],            winterMult: 1.26, disruptionWeight: 0.30 },
+  { id: 'charcoal_coal',   label: 'Fuel & Coal',      priceKeys: ['coal', 'pitch'],               winterMult: 1.28, disruptionWeight: 0.28 },
+  { id: 'stone_masonry',   label: 'Masonry & Lime',   priceKeys: ['stone', 'lime'],               winterMult: 0.94, disruptionWeight: 0.18 }
+]);
+
+export function updateCommodityMarketBaskets(economy, logistics, isWinter, rng = Math.random) {
+  if (!economy?.prices) return;
+  const flowRatio = Number.isFinite(economy.tradeFlowMultiplier) ? Math.max(0.25, economy.tradeFlowMultiplier) : 1.0;
+  const disruptionPenalty = Math.max(0, 1 - flowRatio);
+  const laborPenalty = Number(economy.activeLaborPenaltyPct || 0) / 100;
+  const ledger = economy.marketBaskets || {};
+
+  for (const basket of MARKET_BASKETS_8) {
+    const firstKey = basket.priceKeys[0];
+    const baseDef = [...COMMODITIES.raw, ...COMMODITIES.crafted].find(c => c.id === firstKey);
+    const basePrice = Number(baseDef?.base || economy.prices[firstKey] || 20);
+    const seasonMult = isWinter ? basket.winterMult : 1.0;
+    const supplyStrain = 1 + disruptionPenalty * basket.disruptionWeight + laborPenalty * 0.25;
+    const noise = 0.96 + (typeof rng === 'function' ? rng() : Math.random()) * 0.08;
+    const nextPrice = Math.max(2, Math.round(basePrice * seasonMult * supplyStrain * noise));
+    for (const k of basket.priceKeys) {
+      if (economy.prices[k] !== undefined) {
+        const kDef = [...COMMODITIES.raw, ...COMMODITIES.crafted].find(c => c.id === k);
+        const kBase = Number(kDef?.base || nextPrice);
+        economy.prices[k] = Math.max(2, Math.round(kBase * seasonMult * supplyStrain * noise));
+      }
+    }
+    ledger[basket.id] = {
+      id: basket.id,
+      label: basket.label,
+      spotPrice: nextPrice,
+      basePrice,
+      changePct: Math.round(((nextPrice - basePrice) / Math.max(1, basePrice)) * 100),
+      supplyIndex: Math.max(25, Math.min(120, Math.round(100 * flowRatio * (1 - laborPenalty * 0.4))))
+    };
+  }
+  economy.marketBaskets = ledger;
+}
+
+/**
+ * Deterministic 30-day Treasury SM and Winter Grain runway forecast.
+ */
+export function compute30DayForecast(economy, logistics, isWinter = false) {
+  const proj = recalculateBudgetProjection(economy, logistics);
+  const netAnnualSM = (proj.annualReceipts || 0) - (proj.annualSpending || 0);
+  const dailyCashDeltaSM = Number((netAnnualSM / 365).toFixed(2));
+  const projectedTreasury30d = Math.round((economy.treasurySM || 0) + dailyCashDeltaSM * 30);
+  const daysUntilTreasuryDeficit = dailyCashDeltaSM < 0 && (economy.treasurySM || 0) > 0
+    ? Math.floor((economy.treasurySM || 0) / Math.abs(dailyCashDeltaSM))
+    : ((economy.treasurySM || 0) <= 0 ? 0 : null);
+
+  const civilianBurnT = (economy.annualGrainNeedT || 6200) / 365;
+  const bannerBurnT = ((logistics?.blackBanner?.mobilizedStrength || 200) * 0.015);
+  const reservistBurnT = ((proj.called || 0) * 0.0045);
+  const harvestMult = isWinter ? 0.18 : 0.62;
+  const localHarvestT = civilianBurnT * harvestMult * (1 - (proj.penaltyRatio || 0) * 0.5);
+  const grossBurnT = civilianBurnT + bannerBurnT + reservistBurnT;
+  const netDailyGrainT = Number((localHarvestT - grossBurnT).toFixed(2));
+  const incomingPendingT = Number(economy.pendingGrainImportsT || 0);
+  const projectedGrain30d = Math.max(0, Math.round((economy.grainStoresT || 0) + incomingPendingT + netDailyGrainT * 30));
+  const daysUntilGrainDeficit = netDailyGrainT < 0
+    ? Math.floor(((economy.grainStoresT || 0) + incomingPendingT) / Math.abs(netDailyGrainT))
+    : null;
+
+  return {
+    dailyCashDeltaSM,
+    projectedTreasury30d,
+    daysUntilTreasuryDeficit,
+    grossDailyGrainBurnT: Number(grossBurnT.toFixed(2)),
+    localDailyHarvestT: Number(localHarvestT.toFixed(2)),
+    netDailyGrainT,
+    projectedGrain30d,
+    daysUntilGrainDeficit,
+    pendingGrainImportsT: incomingPendingT,
+    corridorFlowPct: Math.round((economy.tradeFlowMultiplier ?? 1) * 100),
+    effectiveCartsDay: economy.lastGranaryLedger?.effectiveCarts ?? Math.round((economy.roadCartCapacityDay || 128) * (isWinter ? 0.6 : 1))
+  };
+}
+
 /**
  * Compute proportional Domain workforce penalty when emergency reservists (0–1,800) are called away
  * from surveyed mines, quarries, and timber mills (up to -22% at 1,800 reservists).
@@ -531,6 +616,9 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng) {
     const res = orderGrainImport(economy, 300);
     if (res.ok) events.push(`Grand Duchess Aliya executed standing granary contract: ${res.message}`);
   }
+
+  // Update 8 active regional commodity market baskets by seasonal demand & corridor status
+  updateCommodityMarketBaskets(economy, logistics, isWinter, rng);
 
   // Fallback baseline price initialization if Living Realm pass has not yet run today
   if (!Number.isFinite(economy.marketHistory?.goldmereGrainPrice)) {

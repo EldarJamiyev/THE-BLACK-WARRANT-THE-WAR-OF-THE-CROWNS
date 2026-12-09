@@ -182,6 +182,14 @@ export function createInitialDynastyState() {
     completedWeddings: [],
     regencyWritActive: true,
     regencyTriggerDaysUnreachable: 14,
+    regency: {
+      inEffect: false,
+      regentId: 'aliya_jamiyeva',
+      daysAwayFromDomain: 0,
+      activatedOnDay: null,
+      lastAuditDay: null,
+      stewardshipActionsLog: []
+    },
     bannerCustodyDaysOnDeath: 60,
     successionOrder: [
       'Eligible Adult Descendants of Eldar & Aliya',
@@ -406,4 +414,94 @@ export function setMunicipalOrdinance(simOrState, policy) {
     ok: true,
     message: 'Enacted Strict Prohibition Ordinance (+Church of First Light standing, higher Frostgate customs scrutiny).'
   };
+}
+
+/**
+ * Standing Regency Writ Daily Execution:
+ * Tracks consecutive days Grand Duke Eldar spends outside Garamov Domain.
+ * After regencyTriggerDaysUnreachable (14 days), formally transfers civil Domain
+ * administration to Grand Duchess Aliya Jamiyeva (granary protection, civil stability,
+ * Compact border enforcement — never commanding the Black Banner or signing Crown pledges).
+ */
+export function tickStandingRegencyDaily(simOrState, graph = null) {
+  const s = unwrapState(simOrState);
+  if (!s) return null;
+  const dyn = s.dynasty || (s.dynasty = createInitialDynastyState());
+  if (!dyn.regency) {
+    dyn.regency = {
+      inEffect: false,
+      regentId: 'aliya_jamiyeva',
+      daysAwayFromDomain: 0,
+      activatedOnDay: null,
+      lastAuditDay: null,
+      stewardshipActionsLog: []
+    };
+  }
+  const reg = dyn.regency;
+  const threshold = Number(dyn.regencyTriggerDaysUnreachable || 14);
+  const currentDay = (s.meta?.totalDaysElapsed || 0) + 1;
+  const locId = s.logistics?.playerParty?.locationId || 'blackthorne_keep';
+  const locPolity = graph?.getNode?.(locId)?.polityId
+    || (s.livingRealm?.settlementStates?.[locId]?.ownerPolityId)
+    || 'garamov_domain';
+  const insideDomain = locPolity === 'garamov_domain' || locId === 'blackthorne_keep' || locId === 'frostgate';
+
+  if (insideDomain) {
+    let returnSummary = null;
+    if (reg.inEffect) {
+      const actions = reg.stewardshipActionsLog?.length || 0;
+      reg.inEffect = false;
+      reg.lastAuditDay = currentDay;
+      s.politics.aliyaBond = Math.min(100, (s.politics.aliyaBond || 86) + 3);
+      returnSummary = `Standing Regency concluded cleanly on Eldar's return (Day ${currentDay}): Grand Duchess Aliya surrendered civil seals with ${actions} audited stewardship decrees.`;
+      reg.stewardshipActionsLog.unshift({ day: currentDay, text: 'Formal return of civil seals to Grand Duke Eldar.' });
+      if (reg.stewardshipActionsLog.length > 16) reg.stewardshipActionsLog.length = 16;
+    }
+    reg.daysAwayFromDomain = 0;
+    return returnSummary ? { transitioned: 'ended', message: returnSummary } : null;
+  }
+
+  reg.daysAwayFromDomain = (reg.daysAwayFromDomain || 0) + 1;
+
+  if (!reg.inEffect && dyn.regencyWritActive && reg.daysAwayFromDomain >= threshold) {
+    reg.inEffect = true;
+    reg.regentId = 'aliya_jamiyeva';
+    reg.activatedOnDay = currentDay;
+    const msg = `Standing Regency Writ Invoked (Day ${currentDay}): Eldar absent ${reg.daysAwayFromDomain} days; Grand Duchess Aliya Jamiyeva assumes civil Domain stewardship.`;
+    reg.stewardshipActionsLog.unshift({ day: currentDay, text: 'Civil seals assumed under Standing Regency Writ.' });
+    if (Array.isArray(s.alerts)) {
+      s.alerts.unshift({
+        id: `regency_active_${currentDay}`,
+        kind: 'dynasty',
+        title: 'Standing Regency Active — Aliya Governs Blackthorne',
+        detail: msg,
+        read: false
+      });
+      if (s.alerts.length > 24) s.alerts.length = 24;
+    }
+    return { transitioned: 'activated', message: msg };
+  }
+
+  if (reg.inEffect) {
+    // Civil Domain unrest stabilization (+1.2/day across Garamov seats)
+    const settlements = s.livingRealm?.settlementStates || {};
+    for (const st of Object.values(settlements)) {
+      if (st && st.ownerPolityId === 'garamov_domain' && st.unrest > 0) {
+        st.unrest = Math.max(0, Number((st.unrest - 1.2).toFixed(1)));
+      }
+    }
+    // Emergency Frostgate granary tender if reserves dip dangerously while solvent
+    const eco = s.economy;
+    if (eco && eco.grainStoresT < 1250 && (eco.pendingGrainImportsT || 0) < 120 && eco.treasurySM > 6000) {
+      const unitP = Number(eco.marketHistory?.goldmereGrainPrice || 18);
+      const costSM = 250 * unitP;
+      if (eco.treasurySM >= costSM) {
+        eco.treasurySM -= costSM;
+        eco.pendingGrainImportsT = (eco.pendingGrainImportsT || 0) + 250;
+        reg.stewardshipActionsLog.unshift({ day: currentDay, text: `Aliya contracted 250 t emergency grain at Frostgate Yard (${costSM.toLocaleString()} SM).` });
+        if (reg.stewardshipActionsLog.length > 16) reg.stewardshipActionsLog.length = 16;
+      }
+    }
+  }
+  return null;
 }
