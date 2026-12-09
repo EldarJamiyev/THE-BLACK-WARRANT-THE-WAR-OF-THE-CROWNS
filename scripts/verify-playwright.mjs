@@ -218,8 +218,8 @@ export function findChromiumBinary() {
 
 export function classifyAiModeBadge(badgeText = '') {
   const txt = String(badgeText || '').trim();
-  if (/LIVE\s+(LOCAL|OLLAMA)/i.test(txt)) return 'live_local';
-  if (/LIVE\s+(OPENROUTER|GEMINI|GROQ|MISTRAL|ANTHROPIC|CUSTOM|CLOUD)/i.test(txt)) return 'live_cloud';
+  if (/LIVE[\s_]+(LOCAL|OLLAMA)/i.test(txt)) return 'live_local';
+  if (/LIVE[\s_]+(OPENROUTER|GEMINI|GROQ|MISTRAL|ANTHROPIC|CUSTOM|CLOUD|OPENAI_COMPAT)/i.test(txt)) return 'live_cloud';
   if (/100%\s*OFFLINE|OFFLINE/i.test(txt)) return 'offline';
   return 'unknown';
 }
@@ -301,8 +301,11 @@ async function main() {
   try {
     const statusResp = await waitForHttp(`http://127.0.0.1:${TEST_PORT}/api/cognitive-status`, 8000);
     const serverStatus = await statusResp.json();
+    const detectedServerMode = classifyAiModeBadge(serverStatus.activeBadge || serverStatus.mode || '');
     const expectedAiMode = process.env.VERIFY_AI_MODE
-      || (serverStatus.mode === 'LIVE_LOCAL' ? 'live_local' : serverStatus.onlineConfigured ? 'live_cloud' : 'offline');
+      || (detectedServerMode !== 'unknown'
+        ? detectedServerMode
+        : (serverStatus.onlineConfigured ? 'live_cloud' : 'offline'));
 
     const chromeExe = findChromiumBinary();
     chromeProc = spawn(chromeExe, [
@@ -448,8 +451,12 @@ async function main() {
     })()`);
     if (!settingsOk) throw new Error('AI Settings Modal missing expected presets or Test Live AI & Voice Connection button.');
     await cdp.eval(`document.querySelector('[data-action="test-ai-connection"]')?.click()`);
-    await new Promise(r => setTimeout(r, 600));
-    const diagReadout = await cdp.eval(`document.querySelector('[data-testid="ai-diagnostic-readout"]')?.textContent || ''`);
+    let diagReadout = '';
+    for (let i = 0; i < 40; i++) {
+      await new Promise(r => setTimeout(r, 250));
+      diagReadout = await cdp.eval(`document.querySelector('[data-testid="ai-diagnostic-readout"]')?.textContent || ''`);
+      if (diagReadout) break;
+    }
     if (!diagReadout.includes('HTTP') || !diagReadout.includes('Schema') || !diagReadout.includes('TTS')) {
       throw new Error(`AI diagnostic readout did not render structured status: ${diagReadout}`);
     }

@@ -812,15 +812,17 @@ export function renderBattleAftermathModalHTML(aftermathOrSim, maybeSim) {
     ? (CANON_SETTLEMENTS.find(s => s.id === aftermath.locationId)?.polityId || 'valedorn')
     : 'valedorn';
   const foePolity = locPolity === 'garamov_domain' ? 'garam' : locPolity;
+  const rawTitle = String(aftermath.title || aftermath.scenarioId || 'Engagement');
+  const displayTitle = rawTitle.includes(' ') ? rawTitle : rawTitle.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   return `
-    <div class="dilemma-card" role="dialog" aria-label="Post-Battle Aftermath — ${esc(aftermath.title)}" style="max-width:760px">
+    <div class="dilemma-card" role="dialog" aria-label="Post-Battle Aftermath — ${esc(displayTitle)}" style="max-width:760px">
       <div class="dilemma-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.factions.blackBanner))}" alt="Post-Battle Aftermath" referrerPolicy="no-referrer">
         <div class="dilemma-banner-caption" style="display:flex;align-items:center;gap:12px">
           ${renderHeraldicBannerHTML('black_banner', { size: 'sm' })}
           <div style="flex:1">
             <small style="color:var(--gold);letter-spacing:0.12em;text-transform:uppercase">Campaign Day ${day} · Post-Battle Aftermath · ${isVictory ? 'TACTICAL VICTORY' : 'HARD-FOUGHT WITHDRAWAL'}</small>
-            <h2 style="margin:4px 0 0;font-family:var(--font-display);font-size:20px;color:var(--gold-bright)">${esc(aftermath.title)} — Field Reckoning</h2>
+            <h2 style="margin:4px 0 0;font-family:var(--font-display);font-size:20px;color:var(--gold-bright)">${esc(displayTitle)} — Field Reckoning</h2>
           </div>
           ${renderHeraldicBannerHTML(foePolity, { size: 'sm' })}
         </div>

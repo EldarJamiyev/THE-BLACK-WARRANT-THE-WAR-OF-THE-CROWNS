@@ -320,18 +320,17 @@ export class WorldMapRenderer {
     for (let cy = 0; cy < CHUNKS_Y; cy++) {
       for (let cx = 0; cx < CHUNKS_X; cx++) {
         const list = [];
-        for (let s = 0; s < 5; s++) {
+        for (let s = 0; s < 10; s++) {
           const hashA = ((cx * 73856093) ^ (cy * 19349663) ^ (s * 83492791)) >>> 0;
           const hashB = ((cx * 2971215073) ^ (cy * 480636121) ^ (s * 9712341)) >>> 0;
-          const wx = cx * CHUNK_SIZE + 54 + (hashA % (CHUNK_SIZE - 108));
-          const wy = cy * CHUNK_SIZE + 54 + (hashB % (CHUNK_SIZE - 108));
+          const wx = cx * CHUNK_SIZE + 42 + (hashA % (CHUNK_SIZE - 84));
+          const wy = cy * CHUNK_SIZE + 42 + (hashB % (CHUNK_SIZE - 84));
           const elev = sampleWorldElevation(wx, wy);
           if (elev < 0.04) continue;
-          // Keep props off settlement centers
           let nearSet = false;
           for (let si = 0; si < CANON_SETTLEMENTS.length; si++) {
             const st = CANON_SETTLEMENTS[si];
-            if (Math.hypot(st.x - wx, st.y - wy) < 115) {
+            if (Math.hypot(st.x - wx, st.y - wy) < 95) {
               nearSet = true;
               break;
             }
@@ -339,12 +338,12 @@ export class WorldMapRenderer {
           if (nearSet) continue;
           const moist = sampleWorldMoisture(wx, wy);
           let kind = null;
-          if (elev > 0.50) kind = 'alpine-crag';
+          if (elev > 0.48) kind = 'alpine-crag';
           else if (wx > 6950 && wx < 8050 && wy > 4320 && wy < 5080) kind = 'marsh-reeds';
-          else if (moist > 0.56) kind = wy < 3650 ? (elev > 0.34 ? 'pine-snow' : 'pine-dense') : (wx > 7800 && wy > 4900 ? 'oak-forest' : 'pine-dense');
-          else if (elev < 0.24 && moist >= 0.42 && wx < 10500 && (s % 2 === 0)) kind = 'farmland-plots';
+          else if (moist > 0.52) kind = wy < 3650 ? (elev > 0.30 ? 'pine-snow' : 'pine-dense') : (wx > 7800 && wy > 4900 ? 'oak-forest' : 'pine-dense');
+          else if (elev < 0.28 && moist >= 0.40 && wx < 10600 && (s % 2 === 0)) kind = 'farmland-plots';
           if (kind) {
-            list.push({ x: wx, y: wy, kind, scaleMul: 0.85 + ((hashA % 35) / 100) });
+            list.push({ x: wx, y: wy, kind, scaleMul: 0.90 + ((hashA % 35) / 100) });
           }
         }
         propBuckets[cy * CHUNKS_X + cx] = list;
@@ -628,7 +627,7 @@ export class WorldMapRenderer {
     ctx.fillStyle = fillStyle;
 
     const chars = Array.from(text);
-    const totalW = chars.length * fontSize * 0.68;
+    const totalW = chars.length * fontSize * 0.80;
     const startX = -totalW * 0.5;
     const stepX = totalW / Math.max(1, chars.length - 1);
 
@@ -636,8 +635,8 @@ export class WorldMapRenderer {
     for (let i = 0; i < chars.length; i++) {
       const u = chars.length > 1 ? (i / (chars.length - 1)) * 2 - 1 : 0; // -1..+1
       const x = startX + i * stepX;
-      const y = (u * u - 0.5) * totalW * arcCurvature * 0.35;
-      const angle = u * arcCurvature * 0.65;
+      const y = (u * u - 0.5) * totalW * arcCurvature * 0.26;
+      const angle = u * arcCurvature * 0.45;
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(angle);
@@ -992,9 +991,9 @@ export class WorldMapRenderer {
     const showFlashpointOverlay = this.overlayToggles?.flashpoints !== false;
 
     const roadData = this.getCachedRoadAndBridgeData();
-    const cobblePat = this.scale >= 0.75 ? this.terrainBaker.getMicroPattern(ctx, 'cobble') : null;
+    const cobblePat = this.scale >= 0.70 ? this.terrainBaker.getMicroPattern(ctx, 'cobble') : null;
     if (cobblePat && typeof cobblePat.setTransform === 'function' && typeof DOMMatrix !== 'undefined') {
-      const cobScale = (this.scale >= 2.0 ? 52 : 76) / 512;
+      const cobScale = 20 / 512;
       cobblePat.setTransform(new DOMMatrix().scale(cobScale, cobScale));
     }
     const wagonSprite = this.terrainBaker.getPropSprite('trade-wagon');
@@ -1038,10 +1037,12 @@ export class WorldMapRenderer {
               ctx.lineWidth = Math.max(2.4, 1.5 / this.scale);
               ctx.stroke();
             } else {
-              // Two-pass dirt/alpine verge + compacted track (muddy broken track if damaged)
+              // Two-pass dirt/alpine verge + compacted track (world-proportioned so roads never bloat at L4)
               ctx.setLineDash([]);
-              ctx.strokeStyle = isParchment ? 'rgba(48, 36, 24, 0.34)' : 'rgba(16, 18, 14, 0.56)';
-              ctx.lineWidth = Math.max(7.2, 4.4 / this.scale);
+              const vergeW = Math.min(5.8, Math.max(2.6, 3.6 / Math.max(0.5, this.scale)));
+              const trackW = Math.min(3.4, Math.max(1.5, 2.0 / Math.max(0.5, this.scale)));
+              ctx.strokeStyle = isParchment ? 'rgba(48, 36, 24, 0.34)' : 'rgba(16, 18, 14, 0.54)';
+              ctx.lineWidth = vergeW;
               ctx.stroke();
 
               ctx.strokeStyle = damaged
@@ -1050,14 +1051,13 @@ export class WorldMapRenderer {
                   ? (isParchment ? 'rgba(112, 92, 68, 0.65)' : 'rgba(138, 124, 98, 0.72)')
                   : (isParchment ? 'rgba(118, 88, 56, 0.62)' : 'rgba(156, 132, 96, 0.74)');
               ctx.setLineDash(damaged ? [10, 8] : []);
-              ctx.lineWidth = Math.max(3.6, 2.2 / this.scale);
+              ctx.lineWidth = trackW;
               ctx.stroke();
 
-              // Crisp faint wagon wheel rut center line at L4
               if (tier >= 4 && !damaged) {
                 ctx.setLineDash([]);
-                ctx.strokeStyle = 'rgba(218, 196, 154, 0.36)';
-                ctx.lineWidth = Math.max(1.2, 0.9 / this.scale);
+                ctx.strokeStyle = 'rgba(218, 196, 154, 0.38)';
+                ctx.lineWidth = 0.75;
                 ctx.stroke();
               }
             }
@@ -1114,26 +1114,26 @@ export class WorldMapRenderer {
         ctx.stroke();
       } else if (edge.tier === 'imperial' || this.lens === 'trade') {
         // Multi-pass Stone Imperial Highway: ditch shadow -> cut stone curb -> real cobbles -> wheel rut
-        const roadBaseW = Math.max(12.5, (tier >= 3 ? 6.8 : 4.2) / this.scale);
-        ctx.strokeStyle = isParchment ? 'rgba(54, 34, 22, 0.56)' : 'rgba(10, 12, 16, 0.82)';
-        ctx.lineWidth = roadBaseW * 1.42;
+        const roadBaseW = Math.min(8.6, Math.max(4.8, (tier >= 3 ? 6.6 : 3.2) / Math.max(0.28, this.scale)));
+        ctx.strokeStyle = isParchment ? 'rgba(54, 34, 22, 0.56)' : 'rgba(10, 12, 16, 0.80)';
+        ctx.lineWidth = roadBaseW * 1.32;
         ctx.stroke();
 
-        ctx.strokeStyle = isParchment ? 'rgba(148, 114, 72, 0.82)' : 'rgba(168, 146, 108, 0.85)';
-        ctx.lineWidth = roadBaseW * 1.06;
+        ctx.strokeStyle = isParchment ? 'rgba(148, 114, 72, 0.82)' : 'rgba(168, 146, 108, 0.86)';
+        ctx.lineWidth = roadBaseW * 1.04;
         ctx.stroke();
 
         ctx.strokeStyle = this.lens === 'trade'
           ? '#f4d27a'
           : (cobblePat || (isParchment ? 'rgba(182, 144, 92, 0.88)' : 'rgba(132, 122, 106, 0.92)'));
-        ctx.lineWidth = roadBaseW * 0.78;
+        ctx.lineWidth = roadBaseW * 0.80;
         ctx.stroke();
 
         if (tier >= 2) {
-          ctx.strokeStyle = this.lens === 'trade' ? 'rgba(255, 240, 192, 0.85)' : 'rgba(222, 198, 146, 0.45)';
+          ctx.strokeStyle = this.lens === 'trade' ? 'rgba(255, 240, 192, 0.85)' : 'rgba(222, 198, 146, 0.40)';
           ctx.setLineDash(this.lens === 'trade' ? [18, 10] : []);
           ctx.lineDashOffset = this.lens === 'trade' ? -this.animTime * 48 : 0;
-          ctx.lineWidth = Math.max(1.8, 1.2 / this.scale);
+          ctx.lineWidth = Math.min(1.5, Math.max(0.9, 1.0 / this.scale));
           ctx.stroke();
         }
         // Roadside stone mileposts at L3-L4 along Imperial Highways
@@ -1143,21 +1143,21 @@ export class WorldMapRenderer {
             const mp = sampleEdgeCurve(a, b, edge, mt);
             ctx.fillStyle = '#d4b36e';
             ctx.strokeStyle = '#12141a';
-            ctx.lineWidth = 1.0 / this.scale;
-            ctx.fillRect(mp.x - 2.6 / this.scale, mp.y - 2.6 / this.scale, 5.2 / this.scale, 5.2 / this.scale);
-            ctx.strokeRect(mp.x - 2.6 / this.scale, mp.y - 2.6 / this.scale, 5.2 / this.scale, 5.2 / this.scale);
+            ctx.lineWidth = 0.9 / this.scale;
+            ctx.fillRect(mp.x - 1.8, mp.y - 1.8, 3.6, 3.6);
+            ctx.strokeRect(mp.x - 1.8, mp.y - 1.8, 3.6, 3.6);
           }
         }
       } else {
-        // Regional dirt/flagstone road (Blackfen uses raised dark-slate flagstones + amber pilings)
-        const regW = Math.max(8.5, 4.6 / this.scale);
+        // Regional dirt/flagstone road (world-proportioned widths, crisp curb)
+        const regW = Math.min(5.6, Math.max(3.2, 3.8 / Math.max(0.35, this.scale)));
         ctx.strokeStyle = isCauseway ? 'rgba(16, 22, 18, 0.82)' : (isParchment ? 'rgba(62, 46, 30, 0.48)' : 'rgba(12, 14, 18, 0.72)');
-        ctx.lineWidth = regW * 1.35;
+        ctx.lineWidth = regW * 1.28;
         ctx.stroke();
 
         ctx.strokeStyle = isCauseway
           ? 'rgba(104, 112, 102, 0.88)'
-          : (isParchment ? 'rgba(134, 102, 66, 0.72)' : 'rgba(154, 132, 98, 0.80)');
+          : (isParchment ? 'rgba(134, 102, 66, 0.72)' : 'rgba(154, 132, 98, 0.82)');
         ctx.lineWidth = regW * 0.82;
         ctx.stroke();
 
@@ -1263,7 +1263,7 @@ export class WorldMapRenderer {
             if (prp.x < minWX - 80 || prp.x > maxWX + 80 || prp.y < minWY - 80 || prp.y > maxWY + 80) continue;
             const sprite = this.terrainBaker.getPropSprite(prp.kind);
             if (!sprite) continue;
-            const pSz = ((prp.kind === 'farmland-plots' ? 38 : 30) * prp.scaleMul) / this.scale;
+            const pSz = Math.max(prp.kind === 'farmland-plots' ? 30 : 22, ((prp.kind === 'farmland-plots' ? 40 : 32) * prp.scaleMul) / this.scale);
             ctx.drawImage(sprite, prp.x - pSz * 0.5, prp.y - pSz * 0.72, pSz, pSz);
           }
         }
@@ -1308,11 +1308,12 @@ export class WorldMapRenderer {
         const archSprite = this.terrainBaker.getArchSprite(spriteKind);
         const isHeroLandmark = spriteKind === 'blackthorne-keep' || s.tier === 'capital' || s.id === 'hollow_crown_citadel';
         const basePx = isHeroLandmark
-          ? (tier === 1 ? 38 : tier === 2 ? 48 : 58)
+          ? (tier === 1 ? 38 : tier === 2 ? 48 : 64)
           : (s.tier === 'city' || s.isCrossing || s.id === 'frostgate')
-            ? (tier === 1 ? 26 : 40)
-            : (tier >= 2 ? 28 : 20);
-        const iconW = (basePx * uiScale) / this.scale;
+            ? (tier === 1 ? 26 : 44)
+            : (tier >= 2 ? 32 : 20);
+        const minWorldSz = isHeroLandmark ? 38 : (s.tier === 'city' || s.isCrossing || s.id === 'frostgate' ? 28 : 20);
+        const iconW = Math.max(minWorldSz * uiScale, (basePx * uiScale) / this.scale);
         const iconH = iconW;
 
         if (tier >= 3 && (s.tier === 'capital' || s.tier === 'city' || s.isDomainInterior || s.isCrossing)) {
@@ -2017,7 +2018,7 @@ export class WorldMapRenderer {
    * cobblestoned inner bailey & bastion towers seamlessly grounded into the relief terrain.
    */
   drawSettlementDistrictPlate(ctx, s, pol) {
-    const rOuter = s.tier === 'capital' ? 62 : (s.tier === 'city' ? 46 : 34);
+    const rOuter = s.tier === 'capital' ? 48 : (s.tier === 'city' || s.id === 'frostgate' ? 34 : 23);
     const sides = s.tier === 'capital' ? 10 : (s.tier === 'city' ? 8 : 6);
     ctx.save();
     ctx.translate(s.x, s.y);

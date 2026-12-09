@@ -994,8 +994,8 @@ export class TerrainChunkBaker {
   }
 
   /**
-   * Draw seamless world-space micro-PBR ground detail across visible chunks (scale >= 0.70)
-   * so terrain surfaces stay razor-sharp even at L4 (4.5x zoom).
+   * Draw seamless world-space micro-PBR ground detail across the visible viewport (scale >= 0.70)
+   * with zero rectangular chunk seams (continuous base + feathered organic biome overlays).
    */
   drawVisibleMicroDetail(ctx, minWX, minWY, maxWX, maxWY, startCX, endCX, startCY, endCY, scale, isParchment) {
     if (scale < 0.70) return;
@@ -1003,46 +1003,54 @@ export class TerrainChunkBaker {
     const rock = this.getMicroTexture('rock');
     const forest = this.getMicroTexture('forest');
     const marsh = this.getMicroTexture('marsh');
-    const steppe = this.getMicroTexture('steppe');
     const snow = this.getMicroTexture('snow');
     if (!meadow && !rock && !forest) return;
 
-    const alpha = Math.min(0.40, Math.max(0.14, (scale - 0.65) * 0.22));
+    const alpha = Math.min(0.36, Math.max(0.14, (scale - 0.65) * 0.20));
+    const tileWorldSpan = scale >= 2.2 ? 256 : 384;
+    const fillSeamlessBiome = (tex, x, y, w, h) => {
+      const pat = ctx.createPattern(tex, 'repeat');
+      if (!pat) return;
+      if (typeof pat.setTransform === 'function' && typeof DOMMatrix !== 'undefined') {
+        const factor = tileWorldSpan / tex.naturalWidth;
+        pat.setTransform(new DOMMatrix().scale(factor, factor));
+      }
+      ctx.fillStyle = pat;
+      ctx.fillRect(x, y, w, h);
+    };
+
     ctx.save();
     ctx.globalCompositeOperation = isParchment ? 'multiply' : 'soft-light';
-    ctx.globalAlpha = isParchment ? alpha * 0.55 : alpha;
+    ctx.globalAlpha = isParchment ? alpha * 0.50 : alpha;
 
-    const tileWorldSpan = scale >= 2.2 ? 256 : 384;
+    // 1. Continuous continent-wide base surface grain (zero straight seams anywhere)
+    if (meadow) {
+      fillSeamlessBiome(meadow, minWX, minWY, maxWX - minWX, maxWY - minWY);
+    }
+
+    // 2. Feathered organic circular overlays for alpine rock, snow, forest & marsh bogs
     for (let cy = startCY; cy <= endCY; cy++) {
       for (let cx = startCX; cx <= endCX; cx++) {
         const wx = (cx + 0.5) * CHUNK_SIZE;
         const wy = (cy + 0.5) * CHUNK_SIZE;
         const elev = sampleWorldElevation(wx, wy);
-        if (elev < -0.04) continue;
+        if (elev < 0.04) continue;
         const moist = sampleWorldMoisture(wx, wy);
 
-        let tex = meadow;
-        if (elev > 0.62 && snow) tex = snow;
-        else if (elev > 0.36 && rock) tex = rock;
+        let tex = null;
+        if (elev > 0.60 && snow) tex = snow;
+        else if (elev > 0.34 && rock) tex = rock;
         else if (wx > 6900 && wx < 8100 && wy > 4300 && wy < 5100 && marsh) tex = marsh;
-        else if ((wx > 10000 || (wx < 6400 && wy > 5200)) && moist < 0.48 && steppe) tex = steppe;
-        else if (moist > 0.56 && forest) tex = forest;
+        else if (moist > 0.55 && forest) tex = forest;
         if (!tex) continue;
 
-        const pat = ctx.createPattern(tex, 'repeat');
-        if (!pat) continue;
-        if (typeof pat.setTransform === 'function' && typeof DOMMatrix !== 'undefined') {
-          const factor = tileWorldSpan / tex.naturalWidth;
-          pat.setTransform(new DOMMatrix().scale(factor, factor));
-        }
-        ctx.fillStyle = pat;
-        const x0 = Math.max(minWX, cx * CHUNK_SIZE);
-        const y0 = Math.max(minWY, cy * CHUNK_SIZE);
-        const x1 = Math.min(maxWX, (cx + 1) * CHUNK_SIZE);
-        const y1 = Math.min(maxWY, (cy + 1) * CHUNK_SIZE);
-        if (x1 > x0 && y1 > y0) {
-          ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
-        }
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(wx, wy, CHUNK_SIZE * 0.68, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.globalAlpha = (isParchment ? alpha * 0.40 : alpha * 0.72);
+        fillSeamlessBiome(tex, wx - CHUNK_SIZE * 0.7, wy - CHUNK_SIZE * 0.7, CHUNK_SIZE * 1.4, CHUNK_SIZE * 1.4);
+        ctx.restore();
       }
     }
     ctx.restore();

@@ -203,6 +203,7 @@ export class TacticalBattleEngine {
       || (settleObj && settleObj.polityId !== 'garamov_domain' ? settleObj.polityId : null)
       || (this.scenario.terrainType === 'frostgate_pass' ? 'garam' : 'valedorn');
     this.bannerCache = new Map();
+    this.onBannerLoad = options.onBannerLoad || null;
     if (typeof Image !== 'undefined') {
       this._loadBannerThumb(this.playerPolityId);
       this._loadBannerThumb('garamov_domain');
@@ -1311,7 +1312,10 @@ export class TacticalBattleEngine {
     const im = new Image();
     im.decoding = 'async';
     const rec = { img: im, loaded: false, failed: false };
-    im.onload = () => { rec.loaded = true; };
+    im.onload = () => {
+      rec.loaded = true;
+      if (typeof this.onBannerLoad === 'function') this.onBannerLoad();
+    };
     im.onerror = () => { rec.failed = true; };
     im.src = url;
     this.bannerCache.set(key, rec);

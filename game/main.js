@@ -2072,7 +2072,8 @@ class BlackWarrantApp {
       playerPolityId: 'black_banner',
       enemyPolityId: enemyPolity === 'garamov_domain' ? 'garam' : enemyPolity,
       playerStrength: Math.max(200, this.sim.state.logistics.blackBanner.mobilizedStrength),
-      skillModifiers: this.sim.getActiveSkillModifiers()
+      skillModifiers: this.sim.getActiveSkillModifiers(),
+      onBannerLoad: () => { this.battleDirty = true; }
     });
     this.battleDirty = true;
     const plateKey = this.activeBattle.scenario.terrainType || this.activeBattle.scenario.baseScenarioId || scenarioId;
