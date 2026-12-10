@@ -242,7 +242,7 @@ test('1. Organized Artwork Manifest & All 238 Original Artworks + 77 Derived Web
 });
 
 test('2. Verified Canon Hard-Locks (Aurevannis Capital, Neutral Clock, Day 1 200/1000 Cadre, Survey, POPs)', () => {
-  assert.equal(STORY_CARDS.length, 10, 'Exactly 10 canonical Core Story Cards');
+  assert.equal(STORY_CARDS.length, 20, 'Exactly 20 canonical Core Story Cards');
   assert.equal(CANON_ANCHORS.domainAreaKm2, 18240);
   assert.equal(CANON_ANCHORS.domainFrontierKm, 565);
   assert.equal(CANON_ANCHORS.domainResidents, 31600);
@@ -472,13 +472,13 @@ test('8. 3-Tier Portrait Fallback Chain (Local JPG -> GitHub Pages SVG with Fall
   assert.equal(tier3Html, generateHeraldicPortraitSVG(minor));
 });
 
-test('9. Full 548-Card Story Card Ingestion, Survey Pillar/Gateway Indexing & Search', () => {
+test('9. Full 1,000-Card Story Card Ingestion, Survey Pillar/Gateway Indexing & Search', () => {
   const raw548 = JSON.parse(fs.readFileSync('adventure-USN2mtkSgpdm-story-cards-548.json', 'utf8'));
-  assert.equal(raw548.length, 548);
+  assert.equal(raw548.length, 1000);
   const count = storyCardBridge.ingestArray(raw548);
-  assert.equal(count, 548);
-  assert.equal(storyCardBridge.extendedCount, 548);
-  assert.equal(storyCardBridge.totalCount, 558, '10 Constitutional Core + 548 Extended Story Cards');
+  assert.equal(count, 1000);
+  assert.equal(storyCardBridge.extendedCount, 1000);
+  assert.equal(storyCardBridge.totalCount, 1020, '20 Constitutional Core + 1,000 Extended Story Cards');
 
   // Verify survey pillars (P-001) and gateways (G-01) and character matching
   const p001 = storyCardBridge.getSurveyMarkerCard('P-001');
@@ -1518,7 +1518,7 @@ test('31. Forensic Asset Integrity (MPEG-Only Unique MP3s, Rich SVGs, Scene WebP
 
   // 3) Normalized Story Card types & smart excerpting/chunking for Eldar's 26k card
   const raw548 = JSON.parse(fs.readFileSync('adventure-USN2mtkSgpdm-story-cards-548.json', 'utf8'));
-  assert.equal(raw548.length, 548);
+  assert.equal(raw548.length, 1000);
   const exactTypes = new Set(raw548.map(c => c.type));
   const lowerTypes = new Set(raw548.map(c => String(c.type || '').toLowerCase()));
   assert.equal(exactTypes.size, lowerTypes.size, 'Story Card types must have zero case collisions');
@@ -2535,12 +2535,12 @@ test('44. Sprint 5 Parley Context/Error UI, Court Dashboard Render & 548+10 Stor
   assert.equal(sim2.state.meta.totalDaysElapsed, sim.state.meta.totalDaysElapsed);
   assert.equal(sim2.state.livingRealm.schemaVersion, 4);
 
-  assert.equal(STORY_CARDS.length, 10, 'All 10 runtime constitutional Story Cards must remain intact');
+  assert.equal(STORY_CARDS.length, 20, 'All 20 runtime constitutional Story Cards must remain intact');
   const raw548 = JSON.parse(fs.readFileSync(new URL('../adventure-USN2mtkSgpdm-story-cards-548.json', import.meta.url), 'utf8'));
   const cardCount548 = Array.isArray(raw548) ? raw548.length : (Array.isArray(raw548.cards) ? raw548.cards.length : 0);
-  assert.equal(cardCount548, 548, 'All 548 Extended Story Cards must remain intact');
+  assert.equal(cardCount548, 1000, 'All 1,000 Extended Story Cards must remain intact');
   storyCardBridge.ingestArray(Array.isArray(raw548) ? raw548 : raw548.cards);
-  assert.equal(storyCardBridge.extendedCount, 548);
+  assert.equal(storyCardBridge.extendedCount, 1000);
 });
 
 test('45. Sprint 5B Actionable Intelligence: Dispatch Responses, Persistence, Specialist Drawer Bridges & Atlas Actions', async () => {
@@ -2800,12 +2800,12 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 99-N
   assert.ok(getCharacterKinLinks('mira_solen').length >= 1);
   assert.ok(getHouseById('house_garamov')?.name.includes('Garamov'));
 
-  // 4) Regional Leaders archival integration preserves Story Card counts (10 Core + 548 Extended = 558)
+  // 4) Regional Leaders archival integration preserves Story Card counts (20 Core + 1,000 Extended = 1,020)
   const raw548 = JSON.parse(fs.readFileSync('adventure-USN2mtkSgpdm-story-cards-548.json', 'utf8'));
   storyCardBridge.ingestArray(Array.isArray(raw548) ? raw548 : raw548.cards);
-  assert.equal(storyCardBridge.coreCount, 10, '10 Core Story Cards untouched');
-  assert.equal(storyCardBridge.extendedCount, 548, '548 Extended Story Cards untouched');
-  assert.equal(storyCardBridge.totalCount, 558, 'Canonical Story Card total preserved');
+  assert.equal(storyCardBridge.coreCount, 20, '20 Core Story Cards untouched');
+  assert.equal(storyCardBridge.extendedCount, 1000, '1,000 Extended Story Cards untouched');
+  assert.equal(storyCardBridge.totalCount, 1020, 'Canonical Story Card total preserved');
   assert.ok(POLITICAL_ARCHIVE_CARDS.length >= 18);
   const borenCards = storyCardBridge.getCardsForEntity('Boren Kael');
   assert.ok(borenCards.some(c => c.source === 'political_register'), 'Regional Leader Boren Kael surfaces archival political card');
@@ -5541,8 +5541,102 @@ test('96. Elector 4-State Legal Separation & Schema v4 Save/Reload Future Determ
   );
 });
 
+test('97. 20 Constitutional Core Story Cards + 1,000 Extended Story Cards = 1,020 Total & Grounded Canon Retrieval', () => {
+  const rawExtended = JSON.parse(fs.readFileSync('adventure-USN2mtkSgpdm-story-cards-548.json', 'utf8'));
+  storyCardBridge.ingestArray(rawExtended);
+  assert.equal(STORY_CARDS.length, 20, 'Must provide 20 Constitutional Core Story Cards');
+  assert.equal(storyCardBridge.coreCount, 20);
+  assert.equal(storyCardBridge.extendedCount, 1000);
+  assert.equal(storyCardBridge.totalCount, 1020);
 
+  // Verify core cards 11..20 exist with unique IDs and canonical tags
+  const coreIds = new Set(STORY_CARDS.map(c => c.id));
+  assert.equal(coreIds.size, 20, 'All 20 Core Story Cards must have distinct IDs 1..20');
+  for (let id = 1; id <= 20; id++) {
+    assert.ok(coreIds.has(id), `Missing Core Story Card #${id}`);
+  }
 
+  // getCardsForEntity and getGroundedCanonSnippet must retrieve both Core and Extended cards
+  const notchCards = storyCardBridge.getCardsForEntity("Widow's Notch", 8);
+  assert.ok(notchCards.length >= 1, "Must retrieve cards for Widow's Notch");
+  assert.ok(
+    notchCards.some(c => c.source === 'core_canon' || String(c.id).startsWith('core_')),
+    "Entity lookup for Widow's Notch must include Constitutional Core Story Card #15"
+  );
+  const groundedSnippet = storyCardBridge.getGroundedCanonSnippet("Widow's Notch", 'Compact Protocol');
+  assert.ok(Array.isArray(groundedSnippet) && groundedSnippet.join(' ').includes("Widow's Notch"), 'Grounded canon snippet must include Core/Extended canon');
+});
 
+test('98. Unified Granary Simulation & Non-Mutating 30-Day Forecast Parity', async () => {
+  const { compute30DayForecast, tickEconomyDaily } = await import('../game/economy.js');
+  const { selectEconomicSituation, invalidateSelectorCache } = await import('../game/selectors/world-intelligence.js');
 
+  const sim = new GameSimulation({ seed: 98001 });
+  sim.state.economy.delegations.aliyaAutoGrain = false;
+  sim.state.economy.pendingGrainImportsT = 240;
 
+  // Snapshot economy fields before calling compute30DayForecast
+  const preStores = sim.state.economy.grainStoresT;
+  const prePending = sim.state.economy.pendingGrainImportsT;
+  const preCarts = sim.state.economy.dailyGrainCarts;
+
+  const fc = compute30DayForecast(sim.state.economy, sim.state.logistics, sim.state.weather.isWinter);
+  assert.equal(sim.state.economy.grainStoresT, preStores, 'compute30DayForecast must never mutate economy.grainStoresT');
+  assert.equal(sim.state.economy.pendingGrainImportsT, prePending, 'compute30DayForecast must never mutate economy.pendingGrainImportsT');
+  assert.equal(sim.state.economy.dailyGrainCarts, preCarts, 'compute30DayForecast must never mutate economy.dailyGrainCarts');
+
+  // Execute 1 day of tickEconomyDaily and verify Day-1 forecast closing grain matches actual closing stores
+  tickEconomyDaily(sim.state.economy, sim.state.logistics, sim.state.weather.isWinter, () => 0.5);
+  assert.equal(
+    sim.state.economy.grainStoresT,
+    fc.day1ClosingGrainT,
+    `Forecast Day-1 closing grain (${fc.day1ClosingGrainT}) must match tickEconomyDaily closing grain (${sim.state.economy.grainStoresT})`
+  );
+
+  // Verify selector surfaces shortageRisk and primaryShortageCause when corridor flow is blockaded and stores are low
+  sim.state.economy.grainStoresT = 320;
+  sim.state.economy.pendingGrainImportsT = 180;
+  sim.state.logistics.supplyLineFlowRatio = 0.25;
+  invalidateSelectorCache(sim);
+  const ecoSit = selectEconomicSituation(sim);
+  assert.ok(['high', 'critical', 'rationing'].includes(ecoSit.shortageRisk), `Expected critical/rationing shortage risk, got ${ecoSit.shortageRisk}`);
+  assert.ok(['corridor_blockade', 'corridor_disruption'].includes(ecoSit.primaryShortageCause), `Must attribute shortage risk to corridor blockade when supplyLineFlowRatio is throttled (got ${ecoSit.primaryShortageCause})`);
+});
+
+test('99. War Council Advisor Intelligence: State-Grounded Grain Motion, Precondition Revalidation & Truthful Command Results', () => {
+  const sim = new GameSimulation({ seed: 99001 });
+  const rp = new RoleplayEngine(sim);
+
+  // 1) When granaries are full/healthy (2,200 t) and question is about border permits, Aliya proposes Frostgate permit management instead of false grain shortage
+  sim.state.economy.grainStoresT = 2200;
+  const healthyMotion = rp.buildAdvisorCouncilMotion('aliya_jamiyeva', 'How should we handle Garam border permits at Frostgate?');
+  assert.equal(healthyMotion.id, 'motion_aliya_frontier', 'Aliya must not misdiagnose a grain deficit when granaries hold 2,200 t');
+  assert.ok(Array.isArray(healthyMotion.supportingFacts) && healthyMotion.supportingFacts.some(f => f.includes('2,200')));
+
+  // 2) When granaries drop to 900 t, Aliya recommends a state-grounded grain contract with exact live cost and preconditions
+  sim.state.economy.grainStoresT = 900;
+  const grainMotion = rp.buildAdvisorCouncilMotion('aliya_jamiyeva', 'What is our winter status?');
+  assert.equal(grainMotion.id, 'motion_aliya_grain');
+  assert.equal(grainMotion.executable, true);
+  assert.ok(grainMotion.costSM > 0);
+  assert.ok(grainMotion.strategicProblem.includes('900'), 'Motion strategicProblem must cite actual 900 t granary reserve');
+
+  // 3) If treasury drops below costSM before sealing, revalidateCouncilMotion and sealCouncilMotion must reject truthfully
+  sim.state.economy.treasurySM = 100;
+  const reval = rp.revalidateCouncilMotion(grainMotion);
+  assert.equal(reval.executable, false);
+  assert.ok(reval.blockedReason && reval.blockedReason.includes('Insufficient funds'));
+
+  const rejectedSeal = rp.sealCouncilMotion(grainMotion);
+  assert.equal(rejectedSeal.ok, false);
+  assert.equal(rejectedSeal.status, 'rejected', 'Sealing an unaffordable motion must return status=rejected');
+  assert.ok(rejectedSeal.message.includes('Insufficient funds'));
+
+  // 4) Restore treasury and seal -> must execute and queue pending grain imports
+  sim.state.economy.treasurySM = 18500;
+  const beforePending = sim.state.economy.pendingGrainImportsT;
+  const executedSeal = rp.sealCouncilMotion(grainMotion);
+  assert.equal(executedSeal.ok, true);
+  assert.ok(['applied', 'executed'].includes(executedSeal.status), `Expected applied/executed status, got ${executedSeal.status}`);
+  assert.ok(sim.state.economy.pendingGrainImportsT > beforePending, 'Executed grain motion must increase pendingGrainImportsT');
+});

@@ -214,46 +214,6 @@ export function updateCommodityMarketBaskets(economy, logistics, isWinter, rng =
 }
 
 /**
- * Deterministic 30-day Treasury SM and Winter Grain runway forecast.
- */
-export function compute30DayForecast(economy, logistics, isWinter = false) {
-  const proj = recalculateBudgetProjection(economy, logistics);
-  const netAnnualSM = (proj.annualReceipts || 0) - (proj.annualSpending || 0);
-  const dailyCashDeltaSM = Number((netAnnualSM / 365).toFixed(2));
-  const projectedTreasury30d = Math.round((economy.treasurySM || 0) + dailyCashDeltaSM * 30);
-  const daysUntilTreasuryDeficit = dailyCashDeltaSM < 0 && (economy.treasurySM || 0) > 0
-    ? Math.floor((economy.treasurySM || 0) / Math.abs(dailyCashDeltaSM))
-    : ((economy.treasurySM || 0) <= 0 ? 0 : null);
-
-  const civilianBurnT = (economy.annualGrainNeedT || 6200) / 365;
-  const bannerBurnT = ((logistics?.blackBanner?.mobilizedStrength || 200) * 0.015);
-  const reservistBurnT = ((proj.called || 0) * 0.0045);
-  const harvestMult = isWinter ? 0.18 : 0.62;
-  const localHarvestT = civilianBurnT * harvestMult * (1 - (proj.penaltyRatio || 0) * 0.5);
-  const grossBurnT = civilianBurnT + bannerBurnT + reservistBurnT;
-  const netDailyGrainT = Number((localHarvestT - grossBurnT).toFixed(2));
-  const incomingPendingT = Number(economy.pendingGrainImportsT || 0);
-  const projectedGrain30d = Math.max(0, Math.round((economy.grainStoresT || 0) + incomingPendingT + netDailyGrainT * 30));
-  const daysUntilGrainDeficit = netDailyGrainT < 0
-    ? Math.floor(((economy.grainStoresT || 0) + incomingPendingT) / Math.abs(netDailyGrainT))
-    : null;
-
-  return {
-    dailyCashDeltaSM,
-    projectedTreasury30d,
-    daysUntilTreasuryDeficit,
-    grossDailyGrainBurnT: Number(grossBurnT.toFixed(2)),
-    localDailyHarvestT: Number(localHarvestT.toFixed(2)),
-    netDailyGrainT,
-    projectedGrain30d,
-    daysUntilGrainDeficit,
-    pendingGrainImportsT: incomingPendingT,
-    corridorFlowPct: Math.round((economy.tradeFlowMultiplier ?? 1) * 100),
-    effectiveCartsDay: economy.lastGranaryLedger?.effectiveCarts ?? Math.round((economy.roadCartCapacityDay || 128) * (isWinter ? 0.6 : 1))
-  };
-}
-
-/**
  * Compute proportional Domain workforce penalty when emergency reservists (0–1,800) are called away
  * from surveyed mines, quarries, and timber mills (up to -22% at 1,800 reservists).
  */
@@ -267,47 +227,42 @@ export function computeReservistLaborPenalty(logistics) {
 }
 
 /**
- * Recalculate annual & weekly SM receipts and spending accounting for active reservist workforce penalty
- * and live ProvinceGraph trade corridor integrity.
+ * Pure, non-mutating budget projection calculation.
+ * Used by both compute30DayForecast() (without mutating live state) and recalculateBudgetProjection().
  */
-export function recalculateBudgetProjection(economy, logistics) {
-  ensureCompletedBuildingIds(economy);
+export function computeBudgetProjection(economy, logistics) {
   const penalty = computeReservistLaborPenalty(logistics);
-  const taxMult = (economy.taxRatePct || 10) / 10;
-  const tollMult = (economy.cargoTollPct || 3) / 3;
-  const tradeFlowMult = Number.isFinite(economy.tradeFlowMultiplier)
+  const taxMult = (economy?.taxRatePct || 10) / 10;
+  const tollMult = (economy?.cargoTollPct || 3) / 3;
+  const tradeFlowMult = Number.isFinite(economy?.tradeFlowMultiplier)
     ? Math.max(0.25, Math.min(1.15, economy.tradeFlowMultiplier))
     : 1.0;
-  const baseMineQuarryMillSM = (economy.revenueBreakdown.mineRoyalties || 34250) + (economy.revenueBreakdown.forestryMills || 19180);
+  const rev = economy?.revenueBreakdown || {};
+  const spend = economy?.spendingBreakdown || {};
+  const baseMineQuarryMillSM = (rev.mineRoyalties || 34250) + (rev.forestryMills || 19180);
   const penalizedMineQuarryMillSM = Math.round(baseMineQuarryMillSM * penalty.multiplier);
   const annualLaborLossSM = Math.max(0, baseMineQuarryMillSM - penalizedMineQuarryMillSM);
   const weeklyLaborLossSM = Math.round(annualLaborLossSM / 52);
 
   const annualReceipts = Math.round(
-    economy.revenueBreakdown.landHearth * taxMult +
+    (rev.landHearth || 39730) * taxMult +
     penalizedMineQuarryMillSM +
-    economy.revenueBreakdown.tradeCrossings * tollMult * tradeFlowMult +
-    economy.revenueBreakdown.courtMintFees +
-    economy.revenueBreakdown.grantsIndemnities +
-    economy.revenueBreakdown.miscRents
+    (rev.tradeCrossings || 21920) * tollMult * tradeFlowMult +
+    (rev.courtMintFees || 9590) +
+    (rev.grantsIndemnities || 2740) +
+    (rev.miscRents || 9590)
   );
 
   const reservistExtraSpend = penalty.called * 12;
   const annualSpending = Math.round(
-    economy.spendingBreakdown.blackBanner +
-    economy.spendingBreakdown.domainForces +
-    economy.spendingBreakdown.roadsMines +
-    economy.spendingBreakdown.importsReserves +
-    economy.spendingBreakdown.civilCourts +
-    economy.spendingBreakdown.archivesDiplomacy +
+    (spend.blackBanner || 40000) +
+    (spend.domainForces || 26000) +
+    (spend.roadsMines || 20000) +
+    (spend.importsReserves || 21000) +
+    (spend.civilCourts || 16000) +
+    (spend.archivesDiplomacy || 9000) +
     reservistExtraSpend
   );
-
-  economy.activeLaborPenaltyPct = penalty.penaltyPct;
-  economy.weeklyLaborLossSM = weeklyLaborLossSM;
-  economy.annualReceiptsSM = annualReceipts;
-  economy.annualSpendingSM = annualSpending;
-  economy.weeklyReceiptsSM = Math.round(annualReceipts / 52);
 
   return {
     ...penalty,
@@ -315,7 +270,217 @@ export function recalculateBudgetProjection(economy, logistics) {
     weeklyLaborLossSM,
     annualReceipts,
     annualSpending,
-    weeklyReceiptsSM: economy.weeklyReceiptsSM
+    weeklyReceiptsSM: Math.round(annualReceipts / 52)
+  };
+}
+
+/**
+ * Recalculate annual & weekly SM receipts and spending accounting for active reservist workforce penalty
+ * and live ProvinceGraph trade corridor integrity.
+ */
+export function recalculateBudgetProjection(economy, logistics) {
+  ensureCompletedBuildingIds(economy);
+  const proj = computeBudgetProjection(economy, logistics);
+  economy.activeLaborPenaltyPct = proj.penaltyPct;
+  economy.weeklyLaborLossSM = proj.weeklyLaborLossSM;
+  economy.annualReceiptsSM = proj.annualReceipts;
+  economy.annualSpendingSM = proj.annualSpending;
+  economy.weeklyReceiptsSM = proj.weeklyReceiptsSM;
+  return proj;
+}
+
+/**
+ * Authoritative, pure, non-mutating single-day granary transition calculation.
+ * Shared by tickEconomyDaily() and compute30DayForecast() so daily simulation and forecast never diverge.
+ */
+export function computeDailyGranaryTransition(economy, logistics, isWinter = false, overrides = {}) {
+  const openingT = Number(Math.max(0, Number(overrides.grainStoresT ?? economy?.grainStoresT ?? 0)).toFixed(2));
+  const pendingImportsT = Number(Math.max(0, Number(overrides.pendingGrainImportsT ?? economy?.pendingGrainImportsT ?? 0)).toFixed(2));
+  const annualNeedT = Number(economy?.annualGrainNeedT || 6200);
+  const civilianConsumptionT = Number((annualNeedT / 365).toFixed(2));
+  const harvestMod = Math.max(0.4, Math.min(1.3, Number(overrides.localHarvestMultiplier ?? economy?.localHarvestMultiplier ?? 1.0)));
+  const localProductionT = Number(((isWinter ? civilianConsumptionT * 0.18 : civilianConsumptionT * 0.62) * harvestMod).toFixed(2));
+
+  const completedList = Array.isArray(economy?.completedBuildingIds)
+    ? economy.completedBuildingIds
+    : (Array.isArray(economy?.buildingsCompleted) ? economy.buildingsCompleted : []);
+  const hasGranaryVault = completedList.some(x => resolveCanonicalBuildingId(x) === 'granary_vault');
+  const hasRimegateCrews = completedList.some(x => resolveCanonicalBuildingId(x) === 'rimegate_crews');
+
+  const spoilageRate = hasGranaryVault ? (isWinter ? 0.0002 : 0.0001) : (isWinter ? 0.0008 : 0.0004);
+  const spoilageT = Number((openingT * spoilageRate).toFixed(2));
+  const rawAfterLocal = Number((openingT + localProductionT - civilianConsumptionT - spoilageT).toFixed(2));
+  const unmetDemandT = rawAfterLocal < 0 ? Number(Math.abs(rawAfterLocal).toFixed(2)) : 0;
+  const postLocalT = Math.max(0, rawAfterLocal);
+
+  const econFlow = Number(overrides.tradeFlowMultiplier ?? economy?.tradeFlowMultiplier ?? 1.0);
+  const supplyFlow = Number(logistics?.supplyLineFlowRatio ?? 1.0);
+  const corridorFlow = Math.max(0.15, Math.min(1.0, Math.min(econFlow, supplyFlow)));
+  const winterFactor = isWinter ? (hasRimegateCrews ? 0.48 : 0.35) : 1.0;
+  const activeSieges = logistics?.activeSieges || {};
+  const singleSiegeId = logistics?.activeSiege?.active !== false ? logistics?.activeSiege?.settlementId : null;
+  const frostgateBesieged = Boolean(
+    (activeSieges.frostgate && activeSieges.frostgate.active !== false)
+    || singleSiegeId === 'frostgate'
+  );
+  const keepBesieged = Boolean(
+    (activeSieges.blackthorne_keep && activeSieges.blackthorne_keep.active !== false)
+    || singleSiegeId === 'blackthorne_keep'
+  );
+  const siegeFactor = (frostgateBesieged && keepBesieged)
+    ? 0
+    : ((frostgateBesieged || keepBesieged) ? 0.15 : 1.0);
+
+  const roadCartCapacityDay = Number(economy?.roadCartCapacityDay || 128);
+  const seasonalCarts = Math.round(roadCartCapacityDay * winterFactor);
+  const effectiveCarts = siegeFactor === 0 ? 0 : Math.max(1, Math.round(seasonalCarts * corridorFlow * siegeFactor));
+  const maxDailyImportDeliveryT = Number((effectiveCarts * 0.8).toFixed(2));
+  const importDeliveryT = (pendingImportsT > 0 && effectiveCarts > 0)
+    ? Math.min(pendingImportsT, maxDailyImportDeliveryT)
+    : 0;
+  const remainingPendingImportsT = Math.max(0, Number((pendingImportsT - importDeliveryT).toFixed(2)));
+
+  const grainCapacityT = Number(economy?.grainCapacityT || 2600);
+  const rawAfterImport = Number((postLocalT + importDeliveryT).toFixed(2));
+  const capacityCapLossT = rawAfterImport > grainCapacityT
+    ? Number((rawAfterImport - grainCapacityT).toFixed(2))
+    : 0;
+  const closingT = Number(Math.min(grainCapacityT, rawAfterImport).toFixed(2));
+
+  const bannerMobilized = Number(logistics?.blackBanner?.mobilizedStrength || 200);
+  const reservistsCalled = Number(logistics?.domainForces?.reservistsCalled || 0);
+  const militaryBannerDailyT = Number(((bannerMobilized * 1.0) / 1000).toFixed(2));
+  const reservistDailyT = Number((reservistsCalled * 0.0045).toFixed(2));
+
+  return {
+    openingT,
+    localProductionT,
+    civilianConsumptionT,
+    spoilageT,
+    unmetDemandT,
+    importDeliveryT,
+    remainingPendingImportsT,
+    maxDailyImportDeliveryT,
+    capacityCapLossT,
+    closingT,
+    corridorFlow,
+    winterFactor,
+    siegeFactor,
+    siegeThrottled: siegeFactor < 1.0,
+    frostgateBesieged,
+    keepBesieged,
+    effectiveCarts,
+    harvestMod,
+    militaryBannerDailyT,
+    reservistDailyT
+  };
+}
+
+/**
+ * Deterministic, non-mutating 30-day Treasury SM and Winter Grain runway forecast.
+ * Steps the exact daily granary transition forward 30 days without mutating live campaign state.
+ */
+export function compute30DayForecast(economy, logistics, isWinter = false) {
+  const proj = computeBudgetProjection(economy, logistics);
+  const netAnnualSM = (proj.annualReceipts || 0) - (proj.annualSpending || 0);
+  const dailyCashDeltaSM = Number((netAnnualSM / 365).toFixed(2));
+  const projectedTreasury30d = Math.round((economy?.treasurySM || 0) + dailyCashDeltaSM * 30);
+  const daysUntilTreasuryDeficit = dailyCashDeltaSM < 0 && (economy?.treasurySM || 0) > 0
+    ? Math.floor((economy.treasurySM || 0) / Math.abs(dailyCashDeltaSM))
+    : ((economy?.treasurySM || 0) <= 0 ? 0 : null);
+
+  const day1 = computeDailyGranaryTransition(economy, logistics, isWinter);
+  const grossBurnT = day1.civilianConsumptionT + day1.spoilageT + day1.militaryBannerDailyT + day1.reservistDailyT;
+  const netDailyGrainT = Number((day1.localProductionT - grossBurnT).toFixed(2));
+
+  // Step 30 days using the authoritative daily granary transition (non-mutating)
+  let simStoresT = day1.openingT;
+  let simPendingT = Number(Math.max(0, Number(economy?.pendingGrainImportsT || 0)).toFixed(2));
+  let totalImported30dT = 0;
+  let totalSpoilage30dT = 0;
+  let totalCapLoss30dT = 0;
+  let deficitDay = simStoresT <= 0 ? 0 : null;
+
+  for (let d = 1; d <= 30; d++) {
+    const step = computeDailyGranaryTransition(economy, logistics, isWinter, {
+      grainStoresT: simStoresT,
+      pendingGrainImportsT: simPendingT
+    });
+    simStoresT = step.closingT;
+    simPendingT = step.remainingPendingImportsT;
+    totalImported30dT += step.importDeliveryT;
+    totalSpoilage30dT += step.spoilageT;
+    totalCapLoss30dT += step.capacityCapLossT;
+    if (deficitDay === null && simStoresT <= 0) {
+      deficitDay = d;
+    }
+  }
+
+  const projectedGrain30d = Math.max(0, Math.round(simStoresT));
+  let daysUntilGrainDeficit = deficitDay;
+  if (daysUntilGrainDeficit === null && netDailyGrainT < 0) {
+    const post30Runway = Math.floor((simStoresT + simPendingT) / Math.abs(netDailyGrainT));
+    daysUntilGrainDeficit = 30 + Math.max(0, post30Runway);
+  }
+
+  // Attribute primary cause of grain strain / shortage
+  const agriculturalDeficitT = Number(Math.max(0, day1.civilianConsumptionT - day1.localProductionT).toFixed(2));
+  const militaryDrawT = Number((day1.militaryBannerDailyT + day1.reservistDailyT).toFixed(2));
+  const importThrottlePct = Math.round((1 - day1.corridorFlow * day1.winterFactor * day1.siegeFactor) * 100);
+  let primaryShortageCause = 'none';
+  if (day1.siegeThrottled) {
+    primaryShortageCause = 'active_siege';
+  } else if (day1.corridorFlow <= 0.55) {
+    primaryShortageCause = 'corridor_blockade';
+  } else if (day1.harvestMod < 0.85) {
+    primaryShortageCause = 'harvest_failure';
+  } else if (isWinter && day1.winterFactor < 0.5) {
+    primaryShortageCause = 'winter_seasonal_deficit';
+  } else if (militaryDrawT >= 3.5) {
+    primaryShortageCause = 'military_mobilization';
+  } else if (netDailyGrainT < 0) {
+    primaryShortageCause = 'structural_import_dependence';
+  }
+
+  const shortageRisk = (daysUntilGrainDeficit !== null && daysUntilGrainDeficit <= 25) || day1.openingT < 350
+    ? 'critical'
+    : ((daysUntilGrainDeficit !== null && daysUntilGrainDeficit <= 60) || day1.openingT < 900
+      ? 'rationing'
+      : ((daysUntilGrainDeficit !== null && daysUntilGrainDeficit <= 120) || day1.openingT < 1350
+        ? 'watch'
+        : 'none'));
+
+  return {
+    dailyCashDeltaSM,
+    projectedTreasury30d,
+    daysUntilTreasuryDeficit,
+    grossDailyGrainBurnT: Number(grossBurnT.toFixed(2)),
+    localDailyHarvestT: day1.localProductionT,
+    netDailyGrainT,
+    day1ClosingGrainT: day1.closingT,
+    day1ImportDeliveryT: day1.importDeliveryT,
+    day1SpoilageT: day1.spoilageT,
+    maxDailyImportDeliveryT: day1.maxDailyImportDeliveryT,
+    projectedGrain30d,
+    daysUntilGrainDeficit,
+    pendingGrainImportsT: Number(economy?.pendingGrainImportsT || 0),
+    deliveredImports30dT: Number(totalImported30dT.toFixed(2)),
+    spoilage30dT: Number(totalSpoilage30dT.toFixed(2)),
+    capacityOverflowLoss30dT: Number(totalCapLoss30dT.toFixed(2)),
+    corridorFlowPct: Math.round(day1.corridorFlow * 100),
+    effectiveCartsDay: day1.effectiveCarts,
+    shortageRisk,
+    primaryShortageCause,
+    shortageAttribution: {
+      agriculturalDeficitT,
+      spoilageLossT: day1.spoilageT,
+      militaryDrawT,
+      importThrottlePct,
+      blockaded: day1.corridorFlow <= 0.35,
+      siegeThrottled: day1.siegeThrottled,
+      winterThrottled: Boolean(isWinter),
+      harvestMultiplier: day1.harvestMod
+    }
   };
 }
 
@@ -518,66 +683,22 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng) {
     logistics.blackBanner.tacticalDisciplineBonus = 0.08;
   }
 
-  // Daily civilian grain consumption (6,200 t/yr = ~17.0 t/day; local harvest supplies ~62% in open season, 18% in winter, modulated by live harvest yield)
-  const openingT = Number(Math.max(0, Number(economy.grainStoresT || 0)).toFixed(2));
-  const civilianConsumptionT = Number((economy.annualGrainNeedT / 365).toFixed(2));
-  const harvestMod = Math.max(0.4, Math.min(1.3, Number(economy.localHarvestMultiplier ?? 1.0)));
-  const localProductionT = Number(((isWinter ? civilianConsumptionT * 0.18 : civilianConsumptionT * 0.62) * harvestMod).toFixed(2));
-  // Granary storage spoilage (~0.08% daily in winter/damp unless mitigated by Winter Reserve Granary Vault ['granary_vault' / 'winter_granary'])
-  const hasGranaryVault = hasCompletedBuilding(economy, 'granary_vault');
-  const spoilageRate = hasGranaryVault ? (isWinter ? 0.0002 : 0.0001) : (isWinter ? 0.0008 : 0.0004);
-  const spoilageT = Number((openingT * spoilageRate).toFixed(2));
-  const rawAfterLocal = Number((openingT + localProductionT - civilianConsumptionT - spoilageT).toFixed(2));
-  const unmetDemandT = rawAfterLocal < 0 ? Number(Math.abs(rawAfterLocal).toFixed(2)) : 0;
-  const postLocalT = Math.max(0, rawAfterLocal);
-
-  // Deliver contracted grain imports respecting road cart capacity (0.8 t/cart), winter snows, Rimegate crews,
-  // live trade corridor throughput, and active sieges on Frostgate / Blackthorne Keep.
-  const corridorFlow = Math.max(0.15, Math.min(1.0, Number(economy.tradeFlowMultiplier ?? 1.0)));
-  const winterFactor = isWinter ? (hasCompletedBuilding(economy, 'rimegate_crews') ? 0.48 : 0.35) : 1.0;
-  const activeSieges = logistics?.activeSieges || {};
-  const singleSiegeId = logistics?.activeSiege?.active !== false ? logistics?.activeSiege?.settlementId : null;
-  const frostgateBesieged = Boolean(
-    (activeSieges.frostgate && activeSieges.frostgate.active !== false)
-    || singleSiegeId === 'frostgate'
-  );
-  const keepBesieged = Boolean(
-    (activeSieges.blackthorne_keep && activeSieges.blackthorne_keep.active !== false)
-    || singleSiegeId === 'blackthorne_keep'
-  );
-  const siegeFactor = (frostgateBesieged && keepBesieged)
-    ? 0
-    : ((frostgateBesieged || keepBesieged) ? 0.15 : 1.0);
-
-  const seasonalCarts = Math.round(economy.roadCartCapacityDay * winterFactor);
-  const effectiveCarts = siegeFactor === 0 ? 0 : Math.max(1, Math.round(seasonalCarts * corridorFlow * siegeFactor));
-  let importDeliveryT = 0;
-  if (economy.pendingGrainImportsT > 0 && effectiveCarts > 0) {
-    importDeliveryT = Math.min(
-      Number(economy.pendingGrainImportsT),
-      Number((effectiveCarts * 0.8).toFixed(2))
-    );
-    economy.pendingGrainImportsT = Math.max(0, Number((economy.pendingGrainImportsT - importDeliveryT).toFixed(2)));
-  }
-
-  const rawAfterImport = Number((postLocalT + importDeliveryT).toFixed(2));
-  const capacityCapLossT = rawAfterImport > economy.grainCapacityT
-    ? Number((rawAfterImport - economy.grainCapacityT).toFixed(2))
-    : 0;
-  const closingT = Number(Math.min(economy.grainCapacityT, rawAfterImport).toFixed(2));
-  economy.grainStoresT = closingT;
+  // Authoritative daily granary transition (shared with compute30DayForecast)
+  const step = computeDailyGranaryTransition(economy, logistics, isWinter);
+  economy.grainStoresT = step.closingT;
+  economy.pendingGrainImportsT = step.remainingPendingImportsT;
   economy.lastGranaryLedger = {
-    openingT,
-    localProductionT,
-    civilianConsumptionT,
-    spoilageT,
-    unmetDemandT,
-    importDeliveryT,
-    capacityCapLossT,
-    closingT,
-    corridorFlow,
-    siegeThrottled: siegeFactor < 1.0,
-    effectiveCarts
+    openingT: step.openingT,
+    localProductionT: step.localProductionT,
+    civilianConsumptionT: step.civilianConsumptionT,
+    spoilageT: step.spoilageT,
+    unmetDemandT: step.unmetDemandT,
+    importDeliveryT: step.importDeliveryT,
+    capacityCapLossT: step.capacityCapLossT,
+    closingT: step.closingT,
+    corridorFlow: step.corridorFlow,
+    siegeThrottled: step.siegeThrottled,
+    effectiveCarts: step.effectiveCarts
   };
 
   // Staged famine pressure & gradual recovery
@@ -612,8 +733,14 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng) {
   const fodderDelta = isWinter ? -9.5 : 4.2;
   economy.fodderStoresT = Math.max(0, Math.min(2800, economy.fodderStoresT + fodderDelta));
 
-  // Aliya's Auto-Grain Import Delegation (keeps reserves healthy above 1,350 t)
-  if (economy.delegations.aliyaAutoGrain && economy.grainStoresT < 1350 && economy.pendingGrainImportsT < 100 && economy.treasurySM > 9000) {
+  // Aliya's Auto-Grain Import Delegation (uses unified 30-day forecast & keeps reserves healthy above 1,350 t)
+  const fcAfterStep = compute30DayForecast(economy, logistics, isWinter);
+  if (
+    economy.delegations.aliyaAutoGrain &&
+    (economy.grainStoresT < 1350 || (fcAfterStep.daysUntilGrainDeficit !== null && fcAfterStep.daysUntilGrainDeficit <= 45)) &&
+    economy.pendingGrainImportsT < 100 &&
+    economy.treasurySM > 9000
+  ) {
     const res = orderGrainImport(economy, 300);
     if (res.ok) events.push(`Grand Duchess Aliya executed standing granary contract: ${res.message}`);
   }

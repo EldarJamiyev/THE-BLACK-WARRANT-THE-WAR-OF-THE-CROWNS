@@ -12,6 +12,7 @@ import { CognitiveNPCBrain } from './npc-brain.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue, generateCognitiveResponse } from './gemini-bridge.js';
 import { storyCardBridge } from './story-card-bridge.js';
 import { evaluateProposedAIActions, confirmProposedAIAction } from './ai-action-validator.js';
+import { compute30DayForecast } from './economy.js';
 
 export const ROLEPLAY_STANCES = [
   { id: 'sovereign_law', label: 'Sovereign Law', desc: 'Cite the Garamov Compact, written charters, and formal jurisdiction.' },
@@ -389,46 +390,180 @@ export class RoleplayEngine {
   buildAdvisorCouncilMotion(characterId, question = '') {
     const s = this.sim?.state || {};
     const q = String(question || '').toLowerCase();
-    const granary = s.economy?.granary || {};
-    const grainSurplus = (granary.storedT || 0) - (granary.winterNeedT || 5500);
-    const bb = s.logistics?.blackBanner || {};
-    const unresolvedAnomaly = (s.intelligence?.anomalies || []).find(a => !a.resolved);
-    const undecidedElector = (s.politics?.electors || []).find(e => e.backing !== 'eldar' && e.characterId);
+    const eco = s.economy || {};
+    const log = s.logistics || {};
+    const bb = log.blackBanner || {};
+    const isWinter = Boolean(s.weather?.isWinter);
+
+    const forecast = eco.grainStoresT !== undefined
+      ? compute30DayForecast(eco, log, isWinter)
+      : null;
+    const grainStoresT = Math.round(Number(eco.grainStoresT ?? 1900));
+    const grainCapacityT = Math.round(Number(eco.grainCapacityT ?? 2400));
+    const pendingGrainImportsT = Math.round(Number(eco.pendingGrainImportsT ?? 0));
+    const projectedGrain30d = Math.round(Number(forecast?.projectedGrain30d ?? grainStoresT));
+    const grainWeeks = Number(forecast?.grainWeeks ?? 16);
+    const daysUntilDeficit = forecast?.daysUntilGrainDeficit ?? null;
+    const shortageRisk = forecast?.shortageRisk || (grainStoresT < 900 ? 'high' : 'low');
+    const primaryShortageCause = forecast?.primaryShortageCause || 'normal_operations';
+    const treasurySM = Math.round(Number(eco.treasurySM ?? 18500));
+
+    const routes = s.livingRealm?.tradeRoutes || [];
+    const grainRoutes = routes.filter(r => r.criticalForDomain || (Array.isArray(r.nodes) && (r.nodes.includes('goldmere') || r.nodes.includes('frostgate'))));
+    const allGrainBlockaded = grainRoutes.length > 0 && grainRoutes.every(r => r.status === 'blockaded' || (r.currentFlowRatio ?? 1) <= 0.15);
+    const grainUnitPrice = Number(eco.marketHistory?.goldmereGrainPrice || 18) * (allGrainBlockaded ? 1.65 : 1.0);
+
+    const ironCorridor = routes.find(r => r.id === 'route_ironvale_blackthorne' || (Array.isArray(r.nodes) && r.nodes.includes('ironvale')));
+    const ironDisrupted = Boolean(ironCorridor && (ironCorridor.status === 'blockaded' || ironCorridor.currentFlowRatio < 0.35));
+    const ironUnitPrice = Number(eco.marketHistory?.ironvaleSteelPrice || 68) * (ironDisrupted ? 1.45 : 1.0);
+    const currentIronT = Number(log.equipment?.ironRepairStockT ?? 18);
+
+    const unresolvedAnomaly = (s.intelligence?.anomalies || []).find(a => a && a.status !== 'resolved' && !a.resolved);
+    const undecidedElector = (s.politics?.electors || []).find(
+      e => e && e.leaning !== 'eldar_garamov' && e.backing !== 'eldar' && e.characterId
+    );
 
     if (characterId === 'cedric_ravenshield') {
-      if ((bb.mobilizedStrength || 200) < 420 || q.includes('banner') || q.includes('muster') || q.includes('siege') || q.includes('valedorn')) {
+      const mobilized = Number(bb.mobilizedStrength || 200);
+      const currentStage = String(bb.musterStage || 'cadre');
+      const wantsMuster = mobilized < 420 || currentStage === 'cadre' || q.includes('banner') || q.includes('muster') || q.includes('siege') || q.includes('valedorn') || q.includes('army');
+      if (wantsMuster && currentStage !== '24h' && currentStage !== '72h' && currentStage !== '7d') {
         return {
           id: 'motion_cedric_muster',
+          motionId: 'motion_cedric_muster',
+          advisorId: characterId,
           label: 'Muster 24h Black Banner Cadre (420 Arms)',
+          recommendedAction: 'Sound the 24-hour war-horn to raise active Black Banner readiness from 200 to 420 sworn arms.',
           summary: 'Raises Blackthorne active readiness from 200 to 420 sworn arms within 24 hours.',
+          strategicProblem: `Black Banner stands at ${mobilized} active cadre (${currentStage}); frontier deterrence and field response require 420 vanguard readiness.`,
+          supportingFacts: [
+            `Active Black Banner: ${mobilized} / ${bb.totalSworn || 1000} sworn (${currentStage} stage)`,
+            `Readiness & Morale: ${bb.readiness || 96}% readiness · ${bb.morale || 95}% morale`,
+            `Field rations carried: ${bb.carriedGrainT || 42} t grain · ${bb.carriedFodderT || 28} t fodder`
+          ],
+          evidence: [`Active strength ${mobilized}`, `Muster stage ${currentStage}`],
           costSM: 0,
-          command: { type: 'MUSTER_BANNER', targetTier: '24h' }
+          preconditions: ['Black Banner not already at 24h/72h/7d muster stage'],
+          expectedEffects: ['Target muster raised to 420 sworn arms over 24 hours', '+12 Black Banner doctrine XP'],
+          risks: ['Increases daily field grain draw slightly once 420 troops take the field'],
+          executable: true,
+          blockedReason: null,
+          command: { type: 'MUSTER_BANNER', tier: '24h', targetTier: '24h' }
         };
       }
+
+      const ironTonnes = 15;
+      const ironCostSM = Math.round(ironTonnes * ironUnitPrice);
+      const canAffordIron = treasurySM >= ironCostSM;
+      const ironCapReached = currentIronT >= 180;
+      const executable = canAffordIron && !ironCapReached;
+      const blockedReason = ironCapReached
+        ? 'Armoury iron stock is already at maximum capacity (180 t).'
+        : (!canAffordIron ? `Insufficient treasury (${treasurySM.toLocaleString()} SM available vs ${ironCostSM.toLocaleString()} SM required).` : null);
+
       return {
         id: 'motion_cedric_iron',
-        label: 'Requisition 120t Northern Iron Stock',
+        motionId: 'motion_cedric_iron',
+        advisorId: characterId,
+        label: `Requisition ${ironTonnes}t Northern Iron Stock`,
+        recommendedAction: `Procure ${ironTonnes} t of forge-grade Ironvale repair steel for Blackthorne Armoury.`,
         summary: 'Secures forge-grade iron for lance tips, brigandines, and Frostgate bolts.',
-        costSM: 1800,
-        command: { type: 'BUY_IRON_STOCK', tons: 120 }
+        strategicProblem: `Armoury repair stock stands at ${currentIronT.toFixed(1)} t while Black Banner stands at ${mobilized} active troops (${currentStage}).`,
+        supportingFacts: [
+          `Armoury iron stock: ${currentIronT.toFixed(1)} / 180 t`,
+          `Ironvale steel price: ${Math.round(ironUnitPrice)} SM/t${ironDisrupted ? ' (corridor surcharge active)' : ''}`,
+          `Domain treasury: ${treasurySM.toLocaleString()} SM`
+        ],
+        evidence: [`Iron stock ${currentIronT.toFixed(1)} t`, `Unit cost ${Math.round(ironUnitPrice)} SM/t`],
+        costSM: ironCostSM,
+        preconditions: [`Treasury >= ${ironCostSM.toLocaleString()} SM`, 'Armoury iron stock < 180 t'],
+        expectedEffects: [`+${ironTonnes} t armoury repair iron`, `-${ironCostSM.toLocaleString()} SM treasury`, '+6 Logistics XP'],
+        risks: [ironDisrupted ? 'Ironvale route disruption applies a 1.45x detour surcharge' : 'Reduces liquid treasury reserve before winter'],
+        executable,
+        blockedReason,
+        command: { type: 'BUY_IRON_STOCK', tonnes: ironTonnes, tons: ironTonnes }
       };
     }
 
     if (characterId === 'aliya_jamiyeva') {
-      if (grainSurplus < 800 || q.includes('grain') || q.includes('winter') || q.includes('granary')) {
+      const severeShortageRisk = shortageRisk === 'critical' || shortageRisk === 'rationing' || shortageRisk === 'high';
+      const needsGrain = grainStoresT < 1600
+        || projectedGrain30d < 1450
+        || severeShortageRisk
+        || (daysUntilDeficit !== null && daysUntilDeficit <= 45)
+        || q.includes('grain')
+        || q.includes('winter')
+        || q.includes('granary')
+        || q.includes('famine')
+        || q.includes('food');
+
+      if (needsGrain) {
+        const orderTonnes = allGrainBlockaded ? 120 : 350;
+        const grainCostSM = Math.round(orderTonnes * grainUnitPrice);
+        const canAffordGrain = treasurySM >= grainCostSM;
+        const blockedReason = canAffordGrain
+          ? null
+          : `Insufficient treasury (${treasurySM.toLocaleString()} SM available vs ${grainCostSM.toLocaleString()} SM required for ${orderTonnes} t).`;
+
         return {
           id: 'motion_aliya_grain',
-          label: 'Contract 400t Ordel River Winter Grain',
-          summary: 'Adds 400t to Blackthorne Reserve Granaries before winter snow closes the roads.',
-          costSM: 2400,
-          command: { type: 'IMPORT_GRAIN', tons: 400 }
+          motionId: 'motion_aliya_grain',
+          advisorId: characterId,
+          label: `Contract ${orderTonnes}t Goldmere Winter Grain`,
+          recommendedAction: `Dispatch sealed purchase bills for ${orderTonnes} t of winter grain via Frostgate Exchange Yard.`,
+          summary: `Queues ${orderTonnes}t of grain for delivery into Blackthorne Reserve Granaries (${grainStoresT.toLocaleString()} / ${grainCapacityT.toLocaleString()} t currently stored).`,
+          strategicProblem: `Granaries hold ${grainStoresT.toLocaleString()} t (${grainWeeks} wks; 30-day projection ${projectedGrain30d.toLocaleString()} t, risk: ${shortageRisk}, cause: ${primaryShortageCause.replace(/_/g, ' ')}).`,
+          supportingFacts: [
+            `Granary stores: ${grainStoresT.toLocaleString()} / ${grainCapacityT.toLocaleString()} t (${grainWeeks} weeks cover)`,
+            `30-day projected reserve: ${projectedGrain30d.toLocaleString()} t (${pendingGrainImportsT} t already in transit)`,
+            `Goldmere market price: ${Math.round(grainUnitPrice)} SM/t · Total contract: ${grainCostSM.toLocaleString()} SM`
+          ],
+          evidence: [
+            `Stored grain ${grainStoresT} t / ${grainCapacityT} t`,
+            `Projected 30d ${projectedGrain30d} t (${shortageRisk} risk)`
+          ],
+          costSM: grainCostSM,
+          preconditions: [`Treasury >= ${grainCostSM.toLocaleString()} SM`],
+          expectedEffects: [`+${orderTonnes} t pending grain convoy queued`, `-${grainCostSM.toLocaleString()} SM treasury`, '+10 Logistics XP'],
+          risks: [
+            allGrainBlockaded
+              ? 'Major corridors blockaded — emergency mule-train cap (120 t at 1.65x tariff)'
+              : (grainStoresT + pendingGrainImportsT + orderTonnes > grainCapacityT
+                ? `Exceeds ${grainCapacityT.toLocaleString()} t vault capacity unless Vaulted Reserve Granaries are expanded`
+                : 'Draws down liquid Silver Mark reserves prior to winter tax assize')
+          ],
+          executable: canAffordGrain,
+          blockedReason,
+          command: { type: 'IMPORT_GRAIN', tonnes: orderTonnes, tons: orderTonnes }
         };
       }
+
+      const garamPermitted = Array.isArray(s.politics?.domainPermits) && s.politics.domainPermits.includes('garam');
       return {
         id: 'motion_aliya_frontier',
-        label: 'Enforce Strict Frostgate Domain Permit Seal',
+        motionId: 'motion_aliya_frontier',
+        advisorId: characterId,
+        label: garamPermitted ? 'Revoke Garam Frostgate Entry Permit' : 'Issue Monitored Frostgate Entry Permit (Garam)',
+        recommendedAction: garamPermitted
+          ? 'Restore strict closed-frontier seal against Garam envoys at Frostgate Pass.'
+          : 'Grant a revocable Compact entry warrant for Garam trade & diplomatic factors at Frostgate.',
         summary: 'Toggles sovereign Garamov permit enforcement along the 565 km border.',
+        strategicProblem: `Granary reserves are stable at ${grainStoresT.toLocaleString()} t (30d projection: ${projectedGrain30d.toLocaleString()} t); frontier customs and Compact jurisdiction at Frostgate now govern northern leverage.`,
+        supportingFacts: [
+          `Granary stores: ${grainStoresT.toLocaleString()} / ${grainCapacityT.toLocaleString()} t (${grainWeeks} wks · ${shortageRisk} shortage risk)`,
+          `Frostgate permit status for Garam: ${garamPermitted ? 'PERMITTED' : 'SEALED (Outer Hall only)'}`,
+          `Domain treasury: ${treasurySM.toLocaleString()} SM`
+        ],
+        evidence: [`Granary ${grainStoresT} t`, `Garam permit: ${garamPermitted ? 'open' : 'sealed'}`],
         costSM: 0,
+        preconditions: ['Sovereign Compact jurisdiction over Frostgate Pass'],
+        expectedEffects: [
+          garamPermitted ? 'Revokes Garam entry permit and restores closed frontier' : 'Grants revocable Frostgate entry permit to Kingdom of Garam',
+          '+10 Compact Law XP'
+        ],
+        risks: [garamPermitted ? 'Tightens border friction with King Rovan III' : 'Allows Garam parties inside Frostgate check-posts'],
+        executable: true,
+        blockedReason: null,
         command: { type: 'TOGGLE_DOMAIN_PERMIT', polityId: 'garam' }
       };
     }
@@ -437,37 +572,259 @@ export class RoleplayEngine {
       if (unresolvedAnomaly) {
         return {
           id: 'motion_lucien_anomaly',
+          motionId: 'motion_lucien_anomaly',
+          advisorId: characterId,
           label: `Audit Intelligence Anomaly: ${unresolvedAnomaly.title || 'Ledger Discrepancy'}`,
+          recommendedAction: `Execute private counter-intelligence confrontation on "${unresolvedAnomaly.title || unresolvedAnomaly.id}".`,
           summary: 'Orders the Chancery to formally inspect and log this suspected Veiled Court trace.',
+          strategicProblem: `Unresolved intelligence anomaly (${unresolvedAnomaly.cipherHash || unresolvedAnomaly.id}) threatens Blackthorne courier security.`,
+          supportingFacts: [
+            `Active anomaly: ${unresolvedAnomaly.title || unresolvedAnomaly.id}`,
+            `Suspect / vector: ${unresolvedAnomaly.suspectId || 'Upper Keep cipher channel'}`,
+            `Counter-intelligence status: ${unresolvedAnomaly.status || 'unresolved'}`
+          ],
+          evidence: [`Anomaly ${unresolvedAnomaly.id}`, `Status ${unresolvedAnomaly.status || 'open'}`],
           costSM: 0,
-          command: { type: 'RESOLVE_ANOMALY', anomalyId: unresolvedAnomaly.id, resolution: 'archive_for_leverage' }
+          preconditions: [`Anomaly "${unresolvedAnomaly.id}" remains unresolved`],
+          expectedEffects: ['Marks intelligence anomaly resolved', 'Neutralizes cipher leakage and logs Chancery leverage', '+16 Espionage XP'],
+          risks: ['Alerts inner-circle suspects that their cipher trail is under audit'],
+          executable: true,
+          blockedReason: null,
+          command: {
+            type: 'RESOLVE_ANOMALY',
+            anomalyId: unresolvedAnomaly.id,
+            decision: 'confront_privately',
+            resolution: 'confront_privately'
+          }
         };
       }
+      const targetId = undecidedElector?.characterId || 'rovan_iii';
+      const targetName = undecidedElector?.name || 'King Rovan III';
       return {
         id: 'motion_lucien_parley',
-        label: `Open Private Parley with ${undecidedElector?.name || 'High Chancery Envoy'}`,
+        motionId: 'motion_lucien_parley',
+        advisorId: characterId,
+        label: `Open Private Parley with ${targetName}`,
+        recommendedAction: `Convene direct 3-column sovereign parley with ${targetName}.`,
         summary: 'Opens direct 3-column diplomatic parley to build Elector recognition toward 4/7.',
+        strategicProblem: `High Throne recognition stands at ${s.politics?.recognizedCount || 1} / 7 Electors (4 required); ${targetName} remains uncommitted.`,
+        supportingFacts: [
+          `Elector tally: ${s.politics?.recognizedCount || 1} / 4 required for High Throne recognition`,
+          `Target envoy: ${targetName} (${undecidedElector?.leaning || 'undecided'})`,
+          `All Chancery counter-intelligence anomalies resolved`
+        ],
+        evidence: [`Electors ${s.politics?.recognizedCount || 1}/7`, `Target ${targetId}`],
         costSM: 0,
-        command: { type: 'OPEN_PARLEY', characterId: undecidedElector?.characterId || 'rovan_iii' }
+        preconditions: ['Diplomatic channel open'],
+        expectedEffects: [`Opens interactive parley with ${targetName}`],
+        risks: ['Requires careful stance & Story Card selection to avoid alienating Elector'],
+        executable: true,
+        blockedReason: null,
+        command: { type: 'OPEN_PARLEY', characterId: targetId }
       };
     }
 
     if (characterId === 'odran_voss') {
+      const ironTonnes = 10;
+      const ironCostSM = Math.round(ironTonnes * ironUnitPrice);
+      const canAfford = treasurySM >= ironCostSM;
+      const ironCapReached = currentIronT >= 180;
+      const executable = canAfford && !ironCapReached;
+      const blockedReason = ironCapReached
+        ? 'Armoury iron stock is already at maximum capacity (180 t).'
+        : (!canAfford ? `Insufficient treasury (${treasurySM.toLocaleString()} SM available vs ${ironCostSM.toLocaleString()} SM required).` : null);
+
       return {
         id: 'motion_odran_iron',
-        label: 'Purchase 100t Timber & Iron Depot Stock',
+        motionId: 'motion_odran_iron',
+        advisorId: characterId,
+        label: `Purchase ${ironTonnes}t Timber & Iron Depot Stock`,
+        recommendedAction: `Acquire ${ironTonnes} t of depot iron and siege-work fittings for Frostgate and Blackthorne.`,
         summary: 'Bolsters frontier workshops and siege-engine readiness at Frostgate.',
-        costSM: 1500,
-        command: { type: 'BUY_IRON_STOCK', tons: 100 }
+        strategicProblem: `Frontier workshops hold ${currentIronT.toFixed(1)} t repair iron; winter siege-works and bolt smithies require deeper stock.`,
+        supportingFacts: [
+          `Current depot iron stock: ${currentIronT.toFixed(1)} / 180 t`,
+          `Ironvale unit price: ${Math.round(ironUnitPrice)} SM/t`,
+          `Domain treasury: ${treasurySM.toLocaleString()} SM`
+        ],
+        evidence: [`Iron stock ${currentIronT.toFixed(1)} t`, `Cost ${ironCostSM} SM`],
+        costSM: ironCostSM,
+        preconditions: [`Treasury >= ${ironCostSM.toLocaleString()} SM`, 'Armoury iron stock < 180 t'],
+        expectedEffects: [`+${ironTonnes} t armoury repair stock`, `-${ironCostSM.toLocaleString()} SM treasury`, '+6 Logistics XP'],
+        risks: ['Reduces liquid treasury available for emergency grain convoys'],
+        executable,
+        blockedReason,
+        command: { type: 'BUY_IRON_STOCK', tonnes: ironTonnes, tons: ironTonnes }
+      };
+    }
+
+    const fallbackTargetId = undecidedElector?.characterId || 'corwin_valedorn';
+    const fallbackTargetName = undecidedElector?.name || 'Electoral Envoy';
+    return {
+      id: `motion_${characterId}_parley`,
+      motionId: `motion_${characterId}_parley`,
+      advisorId: characterId,
+      label: `Confer Directly with ${fallbackTargetName}`,
+      recommendedAction: `Open formal parley with ${fallbackTargetName}.`,
+      summary: 'Opens direct diplomatic parley to advance House Garamov standing.',
+      strategicProblem: `Advancing House Garamov's constitutional position requires direct engagement with ${fallbackTargetName}.`,
+      supportingFacts: [
+        `Elector recognition: ${s.politics?.recognizedCount || 1} / 4 required`,
+        `Envoy target: ${fallbackTargetName}`
+      ],
+      evidence: [`Target ${fallbackTargetId}`],
+      costSM: 0,
+      preconditions: ['Diplomatic channel open'],
+      expectedEffects: [`Opens interactive parley with ${fallbackTargetName}`],
+      risks: [],
+      executable: true,
+      blockedReason: null,
+      command: { type: 'OPEN_PARLEY', characterId: fallbackTargetId }
+    };
+  }
+
+  /**
+   * Revalidate a War Council motion against current live simulation state before sealing/executing.
+   */
+  revalidateCouncilMotion(motion) {
+    if (!motion || !motion.command) {
+      return { executable: false, status: 'rejected', blockedReason: 'Invalid council motion payload.', costSM: 0 };
+    }
+    const s = this.sim?.state || {};
+    const eco = s.economy || {};
+    const log = s.logistics || {};
+    const cmd = motion.command;
+    const treasurySM = Math.round(Number(eco.treasurySM ?? 0));
+    const routes = s.livingRealm?.tradeRoutes || [];
+
+    if (cmd.type === 'IMPORT_GRAIN') {
+      const rawQty = Number(cmd.tonnes ?? cmd.tons ?? 350);
+      const cleanQty = Math.min(800, Math.max(1, Math.round(rawQty)));
+      const grainRoutes = routes.filter(r => r.criticalForDomain || (Array.isArray(r.nodes) && (r.nodes.includes('goldmere') || r.nodes.includes('frostgate'))));
+      const allBlockaded = grainRoutes.length > 0 && grainRoutes.every(r => r.status === 'blockaded' || (r.currentFlowRatio ?? 1) <= 0.15);
+      const cappedQty = allBlockaded ? Math.min(cleanQty, 120) : cleanQty;
+      const unitPrice = Number(eco.marketHistory?.goldmereGrainPrice || 18) * (allBlockaded ? 1.65 : 1.0);
+      const liveCostSM = Math.round(cappedQty * unitPrice);
+      if (treasurySM < liveCostSM) {
+        return {
+          executable: false,
+          status: 'rejected',
+          costSM: liveCostSM,
+          blockedReason: `Insufficient funds for ${cappedQty} t Goldmere grain (${liveCostSM.toLocaleString()} SM needed, ${treasurySM.toLocaleString()} SM available).`
+        };
+      }
+      return { executable: true, status: 'ready', costSM: liveCostSM, blockedReason: null };
+    }
+
+    if (cmd.type === 'BUY_IRON_STOCK') {
+      const amt = Math.max(1, Math.min(25, Math.round(Number(cmd.tonnes ?? cmd.tons ?? 5))));
+      const ironCorridor = routes.find(r => r.id === 'route_ironvale_blackthorne' || (Array.isArray(r.nodes) && r.nodes.includes('ironvale')));
+      const disrupted = Boolean(ironCorridor && (ironCorridor.status === 'blockaded' || ironCorridor.currentFlowRatio < 0.35));
+      const unitPrice = Number(eco.marketHistory?.ironvaleSteelPrice || 68) * (disrupted ? 1.45 : 1.0);
+      const liveCostSM = Math.round(amt * unitPrice);
+      const currentIronT = Number(log.equipment?.ironRepairStockT ?? 0);
+      if (currentIronT >= 180) {
+        return {
+          executable: false,
+          status: 'rejected',
+          costSM: liveCostSM,
+          blockedReason: 'Armoury iron stock is already at maximum capacity (180 t).'
+        };
+      }
+      if (treasurySM < liveCostSM) {
+        return {
+          executable: false,
+          status: 'rejected',
+          costSM: liveCostSM,
+          blockedReason: `Insufficient treasury for ${amt} t Ironvale iron (${liveCostSM.toLocaleString()} SM required, ${treasurySM.toLocaleString()} SM available).`
+        };
+      }
+      return { executable: true, status: 'ready', costSM: liveCostSM, blockedReason: null };
+    }
+
+    if (cmd.type === 'MUSTER_BANNER' || cmd.type === 'MUSTER_BLACK_BANNER') {
+      const targetStage = String(cmd.tier || cmd.targetTier || '24h');
+      const currentStage = String(log.blackBanner?.musterStage || 'cadre');
+      if (currentStage === targetStage && !log.blackBanner?.musterInProgress) {
+        return {
+          executable: false,
+          status: 'duplicate',
+          costSM: 0,
+          blockedReason: `Black Banner is already mustered at stage ${targetStage}.`
+        };
+      }
+      return { executable: true, status: 'ready', costSM: 0, blockedReason: null };
+    }
+
+    if (cmd.type === 'RESOLVE_ANOMALY') {
+      const anom = (s.intelligence?.anomalies || []).find(a => a && a.id === cmd.anomalyId);
+      if (!anom || anom.status === 'resolved' || anom.resolved) {
+        return {
+          executable: false,
+          status: 'rejected',
+          costSM: 0,
+          blockedReason: 'Counter-intelligence anomaly already resolved or unavailable.'
+        };
+      }
+      return { executable: true, status: 'ready', costSM: 0, blockedReason: null };
+    }
+
+    return { executable: true, status: 'ready', costSM: Number(motion.costSM || 0), blockedReason: null };
+  }
+
+  /**
+   * Revalidate and execute a War Council motion through EngineCore's authoritative command pipeline,
+   * returning the true execution status ('executed', 'queued', 'duplicate', 'rejected', or 'open_parley').
+   */
+  sealCouncilMotion(motion) {
+    if (!motion || !motion.command) {
+      return {
+        ok: false,
+        status: 'rejected',
+        reason: 'Invalid council motion.',
+        message: 'Invalid council motion.'
+      };
+    }
+
+    if (motion.command.type === 'OPEN_PARLEY' && motion.command.characterId) {
+      return {
+        ok: true,
+        status: 'open_parley',
+        characterId: motion.command.characterId,
+        message: `Opened parley with ${motion.command.characterId}.`
+      };
+    }
+
+    const reval = this.revalidateCouncilMotion(motion);
+    motion.costSM = reval.costSM;
+    motion.executable = reval.executable;
+    motion.blockedReason = reval.blockedReason;
+
+    const cmdResult = this.sim.enqueueCommand(motion.command);
+    const resolved = this.sim.getCommandResult(cmdResult?.commandId) || cmdResult || this.sim.getLastCommandResult();
+
+    // Update motion state post-execution so UI reflects the new live state
+    const postReval = this.revalidateCouncilMotion(motion);
+    motion.executable = postReval.executable;
+    motion.blockedReason = postReval.blockedReason;
+
+    if (!resolved) {
+      return {
+        ok: false,
+        status: 'rejected',
+        reason: reval.blockedReason || 'Command could not be processed.',
+        message: reval.blockedReason || 'Command could not be processed.'
       };
     }
 
     return {
-      id: `motion_${characterId}_parley`,
-      label: `Confer Directly with ${undecidedElector?.name || 'Electoral Envoy'}`,
-      summary: 'Opens direct diplomatic parley to advance House Garamov standing.',
-      costSM: 0,
-      command: { type: 'OPEN_PARLEY', characterId: undecidedElector?.characterId || 'corwin_valedorn' }
+      ok: Boolean(resolved.ok),
+      status: resolved.status || (resolved.ok ? 'executed' : 'rejected'),
+      commandId: resolved.commandId,
+      duplicate: Boolean(resolved.duplicate),
+      queued: Boolean(resolved.queued),
+      reason: resolved.reason || reval.blockedReason || null,
+      message: resolved.message || reval.blockedReason || motion.label
     };
   }
 

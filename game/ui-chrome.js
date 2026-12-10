@@ -64,7 +64,7 @@ export const BOTTOM_DOCK = [
   { id: 'inventory',    key: 'I',  label: '3-Outfits' },
   { id: 'military',     key: 'P',  label: 'Black Banner' },
   { id: 'chronicle',    key: 'J',  label: 'Chronicle' },
-  { id: 'encyclopedia', key: 'N',  label: '548 Cards & Art' },
+  { id: 'encyclopedia', key: 'N',  label: '1,000 Cards & Art' },
   { id: 'diplomacy',    key: 'L',  label: 'Electors' },
   { id: 'camp',         key: 'M',  label: 'Camp' },
   { id: 'saves',        key: 'F5', label: 'Save / Export' }
@@ -262,7 +262,7 @@ export function renderOutlinerTimers(sim, mapRenderer) {
   items.push({
     id: 'zoom',
     title: mapRenderer.getZoomTier().name,
-    detail: `Scale ${mapRenderer.scale.toFixed(2)}× · 24,000 locations · ${storyCardBridge.extendedCount || 548} cards`
+    detail: `Scale ${mapRenderer.scale.toFixed(2)}× · 24,000 locations · ${storyCardBridge.extendedCount || 1000} cards`
   });
 
   return items.map(it => `

@@ -306,7 +306,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
       <div class="parley-mobile-tabs" role="tablist" aria-label="Parley panes">
         <button type="button" class="cmd-btn ${mobileParleyTab === 'chat' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="chat">Dialogue</button>
         <button type="button" class="cmd-btn ${mobileParleyTab === 'dossier' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="dossier">7-Axis Dossier</button>
-        <button type="button" class="cmd-btn ${mobileParleyTab === 'evidence' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="evidence">558 Evidence (${attachedIds.length})</button>
+        <button type="button" class="cmd-btn ${mobileParleyTab === 'evidence' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="evidence">1,020 Evidence (${attachedIds.length})</button>
       </div>
       <aside class="dialogue-col-left">
         <div class="dialogue-portrait-frame">
@@ -586,7 +586,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
         <small style="color:var(--ink-muted);font-size:11px;margin-bottom:4px">Present records directly or attach to your next free-form question.</small>
         ${extendedCards.length ? `
           <div style="margin-bottom:6px">
-            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-bright);margin-bottom:4px">Matched 548-Archive Dossiers (${extendedCards.length})</span>
+            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-bright);margin-bottom:4px">Matched 1,000-Archive Dossiers (${extendedCards.length})</span>
             ${extendedCards.slice(0, 4).map(ext => `
               <div class="vellum-inlay" style="margin-bottom:5px;padding:6px 8px">
                 <strong style="display:block;font-size:11px;color:#231b13">${esc(ext.title)}</strong>
@@ -647,7 +647,23 @@ export function renderWarCouncilHTML(councilData = null, isLoading = false) {
               ${r.motion ? `
                 <div style="margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:5px">
                   <small style="color:#d6ceb8;font-size:11px;line-height:1.35"><strong>Motion:</strong> ${esc(r.motion.label)}${r.motion.costSM > 0 ? ` · ${r.motion.costSM.toLocaleString()} SM` : ''}</small>
-                  <button type="button" class="cmd-btn gold" style="font-size:11.5px;padding:5px 9px" data-action="seal-council-motion" data-motion-idx="${idx}" data-testid="seal-council-motion-${idx}">Seal Advisor's Motion</button>
+                  ${r.motion.strategicProblem ? `<small style="color:var(--ink-muted);font-size:10.5px;line-height:1.3">${esc(r.motion.strategicProblem)}</small>` : ''}
+                  ${Array.isArray(r.motion.supportingFacts) && r.motion.supportingFacts.length ? `
+                    <div style="font-size:10px;color:#b8b09c;line-height:1.3">
+                      ${r.motion.supportingFacts.slice(0, 2).map(f => `<div>• ${esc(f)}</div>`).join('')}
+                    </div>
+                  ` : ''}
+                  ${r.motion.blockedReason && r.motion.executable === false ? `
+                    <small style="color:#e58e73;font-size:10.5px;line-height:1.3"><strong>Precondition Blocked:</strong> ${esc(r.motion.blockedReason)}</small>
+                  ` : ''}
+                  ${r.motion.lastExecutionMessage ? `
+                    <small style="color:${r.motion.lastExecutionStatus === 'applied' || r.motion.lastExecutionStatus === 'executed' || r.motion.lastExecutionStatus === 'queued' ? 'var(--emerald)' : '#e58e73'};font-size:10.5px;line-height:1.3">
+                      <strong>${esc(String(r.motion.lastExecutionStatus || '').toUpperCase())}:</strong> ${esc(r.motion.lastExecutionMessage)}
+                    </small>
+                  ` : ''}
+                  <button type="button" class="cmd-btn ${r.motion.executable === false ? '' : 'gold'}" style="font-size:11.5px;padding:5px 9px" data-action="seal-council-motion" data-motion-idx="${idx}" data-testid="seal-council-motion-${idx}">
+                    ${r.motion.lastExecutionStatus === 'applied' || r.motion.lastExecutionStatus === 'executed' ? 'Motion Sealed' : (r.motion.executable === false ? 'Attempt / Revalidate Motion' : "Seal Advisor's Motion")}
+                  </button>
                 </div>
               ` : ''}
             </div>

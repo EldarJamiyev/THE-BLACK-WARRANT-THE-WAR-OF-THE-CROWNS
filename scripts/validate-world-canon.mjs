@@ -26,46 +26,46 @@ const svg = read("assets/maps/garamov-domain-survey.svg");
 const workflow = read(".github/workflows/validate-world-canon.yml");
 const archiveExperience = read("archive-experience.js");
 
-if (cards.length !== 10) fail("Expected exactly 10 Core Story Cards in game/canon-data.js; found " + cards.length);
+if (cards.length !== 20) fail("Expected exactly 20 Core Story Cards in game/canon-data.js; found " + cards.length);
 for (const c of cards) {
   if (!c.title || !c.text || c.text.length > 1000) {
     fail("Invalid or overlength core card: " + c.title + " (" + (c.text || "").length + ")");
   }
 }
-if (new Set(cards.map(c => c.title)).size !== 10) fail("Core Story Card titles must be unique");
+if (new Set(cards.map(c => c.title)).size !== 20) fail("Core Story Card titles must be unique");
 
 const m = html.match(/const CARDS = (\[[^\n]*\]);/);
 if (!m) fail("Embedded archive missing in black_warrant_fandom_ultimate.html");
 const archive = JSON.parse(m[1]);
-if (archive.length !== 10 || archive.some((c, i) => c.n !== i + 1 || c.title !== cards[i].title)) {
-  fail("Website archive does not match 10-card Core Story Cards");
+if (archive.length !== 20 || archive.some((c, i) => c.n !== i + 1 || c.title !== cards[i].title)) {
+  fail("Website archive does not match 20-card Core Story Cards");
 }
-if (!html.includes("10 Core Story Cards") || !html.includes('id="navCardCount">10') || !html.includes('id="statCards">10')) {
+if (!html.includes("20 Core Story Cards") || !html.includes('id="navCardCount">20') || !html.includes('id="statCards">20')) {
   fail("Website index or counters are stale");
 }
 
 const openRefs = [...html.matchAll(/data-open-card="(\d+)"/g)].map(x => +x[1]);
-if (openRefs.length < 10 || openRefs.some(n => n < 1 || n > 10)) fail("Website contains invalid direct-open Story Card targets");
+if (openRefs.length < 20 || openRefs.some(n => n < 1 || n > 20)) fail("Website contains invalid direct-open Story Card targets");
 
 const indexStart = html.indexOf('<div class="gd-card-index-groups">');
 const indexEnd = html.indexOf('</div></div><p class="gd-card-index-note">', indexStart);
-if (indexStart < 0 || indexEnd < 0 || (html.slice(indexStart, indexEnd).match(/class="gd-card-row"/g) || []).length !== 10) {
-  fail("Static retrieval index must contain exactly 10 rows");
+if (indexStart < 0 || indexEnd < 0 || (html.slice(indexStart, indexEnd).match(/class="gd-card-row"/g) || []).length !== 20) {
+  fail("Static retrieval index must contain exactly 20 rows");
 }
 
 const refs = [...map.matchAll(/\bcard:\s*(\d+)/g)].map(x => +x[1]);
-if (!refs.length || refs.some(n => n < 1 || n > 10)) fail("World map contains invalid Story Card targets");
+if (!refs.length || refs.some(n => n < 1 || n > 20)) fail("World map contains invalid Story Card targets");
 
 const anchors = [...atlas.matchAll(/#card-(\d+)/g)].map(x => +x[1]);
-if (anchors.some(n => n < 1 || n > 10)) fail("Atlas contains invalid card anchors");
+if (anchors.some(n => n < 1 || n > 20)) fail("Atlas contains invalid card anchors");
 
-if (!readme.includes("game/canon-data.js") || !readme.includes("10 Story Cards") || !index.includes("10 Story Cards")) {
+if (!readme.includes("game/canon-data.js") || !readme.includes("20 Story Cards") || !index.includes("20 Story Cards")) {
   fail("README or landing page is stale");
 }
 if (!workflow.includes("adventure-USN2mtkSgpdm-story-cards-548.json")) {
-  fail("CI workflow does not watch the 548-card JSON");
+  fail("CI workflow does not watch the 1,000-card JSON");
 }
-if (!svg.includes("10 CORE STORY CARDS")) fail("Survey plate count is stale");
+if (!svg.includes("20 CORE STORY CARDS")) fail("Survey plate count is stale");
 
 for (const p of ["18,240 km²", "31,600 residents", "565.0 km", "121 pillars", "387 cairns", "1,000 sworn", "Four of Seven Elector", "Darius Varkhan", "Blackthorne Keep", "not automatically at Valedorn"]) {
   if (!cards.some(c => (c.title + " " + c.summary + " " + c.text).toLowerCase().includes(p.toLowerCase()))) {
@@ -171,7 +171,7 @@ for (const gf of fs.readdirSync("game").filter(f => f.endsWith(".js"))) {
 }
 
 const ext548 = JSON.parse(read("adventure-USN2mtkSgpdm-story-cards-548.json"));
-if (!Array.isArray(ext548) || ext548.length !== 548) fail("Expected 548 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
+if (!Array.isArray(ext548) || ext548.length !== 1000) fail("Expected 1000 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
 const typeSet = new Set();
 const lowerTypeSet = new Set();
 for (const card of ext548) {
@@ -381,7 +381,7 @@ for (const p of POLITIES) {
   }
 }
 
-pass("Exactly 10 Core Story Cards (game/canon-data.js) + 548 Extended Story Cards = 558 verified cards (normalized types).");
+pass("Exactly 20 Core Story Cards (game/canon-data.js) + 1,000 Extended Story Cards = 1,020 verified cards (normalized types).");
 pass("Unified 13-Polity registry, website open links, retrieval index, map, Atlas anchors, README, landing page, survey plate and CI are synchronized.");
 pass("238 original JPG/JPEG artworks (106 char + 123 loc + 9 fac) + 77 derived WebP variants, 95+ rich SVG portraits, 20 unique MPEG Layer III MP3s, and all pure-2D modules passed.");
 pass(`World partition verified: Steppe > Ashen > Garam > Ordel > Thornwald > Avarran, 12/12 required adjacencies, 0 Skeld mainland borders, ${GAZETTEER_LOCATIONS.length}/${GAZETTEER_LOCATIONS.length} settlements contained.`);

@@ -548,14 +548,14 @@ export class GameSimulation {
       case 'MUSTER_BANNER':
       case 'MUSTER_BLACK_BANNER': {
         const currentStage = s.logistics.blackBanner?.musterStage;
-        const targetStage = String(cmd.tier || '');
+        const targetStage = String(cmd.tier || cmd.targetTier || '');
         if (currentStage === targetStage && !s.logistics.blackBanner?.musterInProgress) {
           commandApplied = false;
           isDuplicate = true;
           feedback = `Black Banner is already mustered at stage ${targetStage}.`;
           break;
         }
-        const res = orderBlackBannerMuster(s.logistics, cmd.tier);
+        const res = orderBlackBannerMuster(s.logistics, targetStage);
         commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) {
@@ -604,7 +604,7 @@ export class GameSimulation {
       }
 
       case 'BUY_IRON_STOCK': {
-        const res = buyIronRepairStock(s.logistics, s.economy, cmd.tonnes ?? 5, s);
+        const res = buyIronRepairStock(s.logistics, s.economy, cmd.tonnes ?? cmd.tons ?? 5, s);
         commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) {
@@ -627,7 +627,7 @@ export class GameSimulation {
       }
 
       case 'IMPORT_GRAIN': {
-        const res = orderGrainImport(s.economy, cmd.tonnes ?? 350, s);
+        const res = orderGrainImport(s.economy, cmd.tonnes ?? cmd.tons ?? 350, s);
         commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) {
@@ -1303,7 +1303,7 @@ export class GameSimulation {
       }
 
       case 'RESOLVE_ANOMALY': {
-        const res = resolveIntelligenceAnomaly(s, this.graph, cmd.anomalyId, cmd.decision || 'confront_privately');
+        const res = resolveIntelligenceAnomaly(s, this.graph, cmd.anomalyId, cmd.decision || cmd.resolution || 'confront_privately');
         commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) {

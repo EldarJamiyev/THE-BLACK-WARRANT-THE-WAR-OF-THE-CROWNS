@@ -107,7 +107,7 @@ const TUTORIAL_STEPS = [
   },
   {
     title: 'Morning Ledger (3/3) — Inspect Frostgate & Search [ / ]',
-    text: 'Hover any settlement to preview an A* march corridor with grain cost, press / or Ctrl+Shift+K for Universal Search (1,080 sites, 99 NPCs, 558 Story Cards), Ctrl+K for 1,000 Skills, or Q–Y / O for Map Lenses.'
+    text: 'Hover any settlement to preview an A* march corridor with grain cost, press / or Ctrl+Shift+K for Universal Search (1,080 sites, 99 NPCs, 1,020 Story Cards), Ctrl+K for 1,000 Skills, or Q–Y / O for Map Lenses.'
   }
 ];
 
@@ -768,7 +768,7 @@ class BlackWarrantApp {
       const strong = zoomCard.querySelector('strong');
       const small = zoomCard.querySelector('small');
       if (strong && strong.textContent !== zt.name) strong.textContent = zt.name;
-      const nextDetail = `Scale ${this.mapRenderer.scale.toFixed(2)}× · 24,000 locations · ${storyCardBridge.extendedCount || 548} cards`;
+      const nextDetail = `Scale ${this.mapRenderer.scale.toFixed(2)}× · 24,000 locations · ${storyCardBridge.extendedCount || 1000} cards`;
       if (small && small.textContent !== nextDetail) small.textContent = nextDetail;
     }
   }
@@ -1572,14 +1572,30 @@ class BlackWarrantApp {
         const idx = Number(actEl.dataset.motionIdx);
         const motion = this.lastWarCouncilResult?.responses?.[idx]?.motion;
         if (motion && motion.command) {
-          audio.playSealStamp();
-          if (motion.command.type === 'OPEN_PARLEY' && motion.command.characterId) {
+          const execRes = this.roleplay.sealCouncilMotion(motion);
+          if (execRes.status === 'open_parley' && execRes.characterId) {
+            audio.playSealStamp();
             this.closeModal();
-            this.openParley(motion.command.characterId);
+            this.openParley(execRes.characterId);
+            return;
+          }
+          motion.lastExecutionStatus = execRes.status;
+          motion.lastExecutionMessage = execRes.message;
+          const backdrop = document.getElementById('modalBackdrop');
+          if (backdrop && this.lastWarCouncilResult && !backdrop.hidden) {
+            backdrop.innerHTML = renderWarCouncilHTML(this.lastWarCouncilResult, false);
+          }
+          this.refreshHUD();
+          if (execRes.status === 'applied' || execRes.status === 'executed') {
+            audio.playSealStamp();
+            this.showFeedback(`Sealed War Council Motion: ${motion.label} — ${execRes.message}`);
+          } else if (execRes.status === 'queued') {
+            audio.playSealStamp();
+            this.showFeedback(`Queued War Council Motion: ${motion.label} (${execRes.message})`);
+          } else if (execRes.status === 'duplicate') {
+            this.showFeedback(`Motion Already Active: ${execRes.message}`);
           } else {
-            this.sim.enqueueCommand(motion.command);
-            this.refreshHUD();
-            this.showFeedback(`Sealed War Council Motion: ${motion.label}`);
+            this.showFeedback(`Motion Rejected: ${execRes.message}`);
           }
         }
       }

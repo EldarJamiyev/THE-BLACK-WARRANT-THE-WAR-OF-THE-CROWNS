@@ -13,14 +13,14 @@
 <p>
   <img src="https://img.shields.io/badge/GENRE-Political%20Fantasy%20%7C%20Strategy%20RPG-8f7552?style=for-the-badge&labelColor=15191b" alt="Political fantasy and strategy RPG">
   <img src="https://img.shields.io/badge/WORLD-7%20EMPIRES%20%7C%2013%20POLITIES-738c80?style=for-the-badge&labelColor=15191b" alt="Seven empires and thirteen polities">
-  <img src="https://img.shields.io/badge/LORE-10%20CORE%20%2B%20548%20EXTENDED-c4a76d?style=for-the-badge&labelColor=15191b" alt="558 story cards">
+  <img src="https://img.shields.io/badge/LORE-20%20CORE%20%2B%201%2C000%20EXTENDED-c4a76d?style=for-the-badge&labelColor=15191b" alt="1,020 story cards">
   <img src="https://img.shields.io/badge/GAME-PURE%202D-7894a6?style=for-the-badge&labelColor=15191b" alt="Pure 2D game">
   <img src="https://img.shields.io/badge/ENGINE-NODE.JS%2020%2B-769b79?style=for-the-badge&labelColor=15191b" alt="Node.js 20 or later">
 </p>
 
 [**▶ PLAY THE CAMPAIGN**](./game.html) · [**✦ OPEN THE WORLD ARCHIVE**](./black_warrant_fandom_ultimate.html) · [**⌖ EXPLORE THE ATLAS**](./black_warrant_fandom_ultimate.html#worldmap)
 
-[Pre-Game Novel](./The_Black_Warrant_The_War_of_the_Crowns.docx) · [Core Canon](./game/canon-data.js) · [548 Extended Story Cards](./adventure-USN2mtkSgpdm-story-cards-548.json) · [World Atlas Reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)
+[Pre-Game Novel](./The_Black_Warrant_The_War_of_the_Crowns.docx) · [Core Canon](./game/canon-data.js) · [1,000 Extended Story Cards](./adventure-USN2mtkSgpdm-story-cards-548.json) · [World Atlas Reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)
 
 </div>
 
@@ -103,7 +103,7 @@ A living continental map, autonomous parties, political and economic simulation,
 
 **A searchable world reference**
 
-Character and location dossiers, 558 Story Cards, institutional records, laws, dynasties, history, interactive atlas, relationship navigation, timelines, and reader tools.
+Character and location dossiers, 1,020 Story Cards, institutional records, laws, dynasties, history, interactive atlas, relationship navigation, timelines, and reader tools.
 
 [Enter the archive](./black_warrant_fandom_ultimate.html)
 
@@ -558,7 +558,7 @@ The Black Warrant is extraordinary authority over the Banner against a designate
 
 # The cast, houses and factions
 
-The story contains rulers, claimants, electors, generals, household officers, clerics, merchants, guild leaders, frontier officials, military champions, insurgents, and covert political actors. Their dossiers are catalogued in the 548-card library and the interactive archive.
+The story contains rulers, claimants, electors, generals, household officers, clerics, merchants, guild leaders, frontier officials, military champions, insurgents, and covert political actors. Their dossiers are catalogued in the 1,000-card extended library and the interactive archive.
 
 ## House Garamov and its household
 
@@ -741,7 +741,7 @@ The campaign combines:
 | **War Council** | Consult multiple advisers on a shared strategic question. |
 | **Tactical War Table** | Resolve engagements through formations, terrain, range, and battlefield objectives. |
 | **Mastery Matrix** | Search and unlock the 1,000-node progression system. |
-| **Story Card Browser** | Search and filter the 548 extended cards alongside the 10 core cards. |
+| **Story Card Browser** | Search and filter the 1,000 extended cards alongside the 20 core cards. |
 | **Dynasty and Court** | Manage established household relationships, lawful contracts, and court events. |
 | **Chronicle** | Preserve campaign developments and historical context. |
 | **Save / Load** | Continue from IndexedDB autosaves or portable JSON saves. |
@@ -1009,14 +1009,14 @@ The project intentionally separates compact high-priority canon from the extende
 
 | Source | Contents | Role |
 |---|---|---|
-| [<code>game/canon-data.js</code>](./game/canon-data.js) | **10 Story Cards** | Compact constitutional and continuity canon used by the runtime and archive. |
-| [<code>adventure-USN2mtkSgpdm-story-cards-548.json</code>](./adventure-USN2mtkSgpdm-story-cards-548.json) | **548 extended Story Cards** | Detailed character, location, history, institution, law, survey, military, and event records. |
+| [<code>game/canon-data.js</code>](./game/canon-data.js) | **20 Story Cards** | Compact constitutional and continuity canon used by the runtime and archive. |
+| [<code>adventure-USN2mtkSgpdm-story-cards-548.json</code>](./adventure-USN2mtkSgpdm-story-cards-548.json) | **1,000 extended Story Cards** | Detailed character, location, history, institution, law, survey, military, and event records. |
 | [<code>game/story-card-bridge.js</code>](./game/story-card-bridge.js) | Core and extended card bridge | Indexes the extended library alongside the core cards, with core canon precedence. |
 | [<code>game/chronicle-book.js</code>](./game/chronicle-book.js) | Book I and reference data | Historical narrative, people, places, milestones, and landmarks. |
 | [<code>WORLD_ATLAS_SEVEN_EMPIRES.md</code>](./WORLD_ATLAS_SEVEN_EMPIRES.md) | Political and geographic atlas | Long-form reference for the world and the Garamov survey. |
 | [<code>The_Black_Warrant_The_War_of_the_Crowns.docx</code>](./The_Black_Warrant_The_War_of_the_Crowns.docx) | Pre-game novel manuscript | The complete 18-chapter historical epic and appendices. |
 
-The combined Story Card reference inventory is **558 cards**: 10 core cards plus 548 extended cards. The extended cards are not all plot events. They include deep reference records, among them 80 cards categorized as Character, 43 dedicated Location cards, 41 World Lore cards, and substantial political, military, institutional, and historical material. The detailed Domain register includes individual survey pillars, cairn ledgers, map sheets, settlements, roads, crossings, forts, and infrastructure.
+The combined Story Card reference inventory is **1,020 cards**: 20 core cards plus 1,000 extended cards. The extended cards are not all plot events. They include deep reference records across characters, locations, world lore, and substantial political, military, institutional, and historical material. The detailed Domain register includes individual survey pillars, cairn ledgers, map sheets, settlements, roads, crossings, forts, and infrastructure.
 
 The Story Card bridge chunks oversized entries at safe paragraph and sentence boundaries. This allows large dossiers to be retrieved in useful pieces rather than cutting off text arbitrarily.
 
@@ -1170,8 +1170,8 @@ From the repository root, with Node.js 20+:
 
 The canon validator checks, among other things:
 
-- Exactly 10 core Story Cards and their alignment with the embedded archive.
-- The presence and structure of all 548 extended Story Cards.
+- Exactly 20 core Story Cards and their alignment with the embedded archive.
+- The presence and structure of all 1,000 extended Story Cards.
 - Core canon distinctions and Story Card indexing.
 - The 13-entry political registry and nested Garamov Domain.
 - Map regions, settlement containment, political adjacency, and world-scale consistency.
@@ -1203,8 +1203,8 @@ GitHub Actions runs repository validation and browser verification for relevant 
 
 | Path | Purpose |
 |---|---|
-| [<code>game/canon-data.js</code>](./game/canon-data.js) | 10 core Story Cards, canonical anchors, and structured world data. |
-| [<code>adventure-USN2mtkSgpdm-story-cards-548.json</code>](./adventure-USN2mtkSgpdm-story-cards-548.json) | Extended 548-card setting and reference archive. |
+| [<code>game/canon-data.js</code>](./game/canon-data.js) | 20 core Story Cards, canonical anchors, and structured world data. |
+| [<code>adventure-USN2mtkSgpdm-story-cards-548.json</code>](./adventure-USN2mtkSgpdm-story-cards-548.json) | Extended 1,000-card setting and reference archive. |
 | [<code>game/story-card-bridge.js</code>](./game/story-card-bridge.js) | Core/extended Story Card indexing, retrieval, and chunking. |
 | [<code>game/world-gazetteer.js</code>](./game/world-gazetteer.js) | Strategic settlements and geographic records. |
 | [<code>game/world-scale-manifest.js</code>](./game/world-scale-manifest.js) | Terrain field, polity partition, map dimensions, and world generator. |
@@ -1315,6 +1315,6 @@ A useful addition should create meaningful interactions or world consequences. I
 
 **THE BLACK WARRANT · THE WAR OF THE CROWNS**
 
-<sub>THE VALEDORN CHRONICLE · BOOK I · 18 CHAPTERS · 7 LIVING EMPIRES · 13 POLITIES · 558 STORY CARDS</sub>
+<sub>THE VALEDORN CHRONICLE · BOOK I · 18 CHAPTERS · 7 LIVING EMPIRES · 13 POLITIES · 1,020 STORY CARDS</sub>
 
 </div>

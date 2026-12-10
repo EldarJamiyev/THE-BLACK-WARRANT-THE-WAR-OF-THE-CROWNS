@@ -39,6 +39,7 @@ import {
   getPolityHouses,
   getPolityInstitutions
 } from '../political-registry.js';
+import { compute30DayForecast } from '../economy.js';
 
 const CHAR_BY_ID = new Map();
 for (const c of CANON_CHARACTERS) CHAR_BY_ID.set(c.id, c);
@@ -97,7 +98,7 @@ function sigEconomy(sim) {
   const s = sim?.state;
   const eco = s?.economy || {};
   const popsSig = Array.isArray(eco.pops) ? eco.pops.map(p => `${Math.round(p.satisfaction ?? 0)}:${Math.round(p.count ?? 0)}`).join(',') : '';
-  return `${Math.round(eco.treasurySM ?? 0)}:${Math.round(eco.debtSM ?? 0)}:${Math.round(eco.grainStoresT ?? 0)}:${eco.taxRatePct ?? 10}:${eco.tradeFlowMultiplier ?? 1}:${eco.marketHistory?.goldmereGrainPrice ?? 0}:${eco.marketHistory?.ironvaleSteelPrice ?? 0}:${popsSig}:${sim?.domainRevisions?.economy ?? 0}`;
+  return `${Math.round(eco.treasurySM ?? 0)}:${Math.round(eco.debtSM ?? 0)}:${Math.round(eco.grainStoresT ?? 0)}:${Math.round(eco.pendingGrainImportsT ?? 0)}:${eco.localHarvestMultiplier ?? 1}:${eco.taxRatePct ?? 10}:${eco.tradeFlowMultiplier ?? 1}:${eco.marketHistory?.goldmereGrainPrice ?? 0}:${eco.marketHistory?.ironvaleSteelPrice ?? 0}:${popsSig}:${sim?.domainRevisions?.economy ?? 0}`;
 }
 
 function sigRoutes(sim) {
@@ -789,12 +790,13 @@ export function selectEconomicSituation(sim) {
         unrest: Math.round(st.unrest || 0)
       }));
 
+    const forecast = compute30DayForecast(eco, s.logistics, Boolean(s.weather?.isWinter));
     const annualNet = Math.round((eco.annualReceiptsSM || 0) - (eco.annualSpendingSM || 0));
     const grainT = Math.round(eco.grainStoresT || 0);
-    const grainCap = eco.grainCapacityT || 2400;
-    const mobilized = s.logistics?.blackBanner?.mobilizedStrength || 200;
-    const dailyBurn = 12 + mobilized * 0.015;
-    const grainWeeks = Math.max(0, Math.round((grainT / Math.max(1, dailyBurn)) / 7));
+    const grainCap = eco.grainCapacityT || 2600;
+    const grainWeeks = forecast.daysUntilGrainDeficit !== null
+      ? Math.max(0, Math.round(forecast.daysUntilGrainDeficit / 7))
+      : Math.max(0, Math.round((grainT / Math.max(1, forecast.grossDailyGrainBurnT || 17)) / 7));
 
     return {
       available: true,
@@ -803,10 +805,18 @@ export function selectEconomicSituation(sim) {
       annualSpendingSM: Math.round(eco.annualSpendingSM || 0),
       annualNetSM: annualNet,
       tradeFlowMultiplier: Number((eco.tradeFlowMultiplier ?? 1).toFixed(2)),
-      reservistLaborPenaltyPct: Math.round((eco.reservistLaborPenaltyPct || 0) * 100),
+      reservistLaborPenaltyPct: Math.round(eco.activeLaborPenaltyPct ?? (eco.reservistLaborPenaltyPct || 0) * 100),
       grainStoresT: grainT,
       grainCapacityT: grainCap,
+      pendingGrainImportsT: Math.round(eco.pendingGrainImportsT || 0),
       grainWeeks,
+      daysUntilGrainDeficit: forecast.daysUntilGrainDeficit,
+      projectedGrain30d: forecast.projectedGrain30d,
+      netDailyGrainT: forecast.netDailyGrainT,
+      shortageRisk: forecast.shortageRisk,
+      primaryShortageCause: forecast.primaryShortageCause,
+      shortageAttribution: forecast.shortageAttribution,
+      forecast,
       goldmereGrainPrice: eco.marketHistory?.goldmereGrainPrice ?? null,
       ironvaleSteelPrice: eco.marketHistory?.ironvaleSteelPrice ?? null,
       fiscalStress: annualNet < 0 ? 'Deficit Pressure' : (eco.treasurySM < 10000 ? 'Low Reserve' : 'Solvent'),
@@ -1938,7 +1948,7 @@ export function selectFilteredChronicle(sim, filters = {}) {
       },
       storyCardIntegrity: {
         coreCount: STORY_CARDS.length,
-        extendedCount: storyCardBridge.extendedCount || 548
+        extendedCount: storyCardBridge.extendedCount || 1000
       }
     };
   });

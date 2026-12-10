@@ -1,7 +1,7 @@
 /**
- * Module 1B (v2.0): Full 548-Card Extended Story Card Bridge & Survey Index
- * Ingests and indexes all 548 Story Cards from adventure-USN2mtkSgpdm-story-cards-548.json
- * alongside the 10 Constitutional Core Story Cards (Precedence Tier 1).
+ * Module 1B (v2.1): Full 1,000-Card Extended Story Card Bridge & Survey Index
+ * Ingests and indexes all 1,000 Story Cards from adventure-USN2mtkSgpdm-story-cards-548.json
+ * alongside the 20 Constitutional Core Story Cards (Precedence Tier 1, 1,020 total).
  * Works 100% statically in browsers (GitHub Pages) and in headless Node tests.
  */
 
@@ -121,7 +121,7 @@ export function getCardExcerpt(cardOrText, query = '', maxChars = DEFAULT_CARD_E
 }
 
 export const STORY_CARD_CATEGORY_LABELS = Object.freeze({
-  all: 'All 548',
+  all: 'All 1,000',
   pillar: '121 Pillars (P-001–P-121)',
   gateway: 'Gateways & Crossings (G-01–G-14)',
   survey: 'Survey Ledgers & Sheets',
@@ -203,10 +203,30 @@ function tokenizeCardTerms(text = '') {
 export class StoryCardBridge {
   constructor() {
     this.coreCards = STORY_CARDS;
+    this.normalizedCoreCards = STORY_CARDS.map(c => Object.freeze({
+      id: `CORE-${c.id}`,
+      index: c.id,
+      title: c.title,
+      keys: `${c.title} ${c.evidenceTag || ''} ${c.type || ''}`,
+      value: c.text || c.summary,
+      entry: c.text || c.summary,
+      summary: c.summary,
+      type: c.type || 'Core Canon',
+      description: c.summary,
+      excerpt: c.summary,
+      category: 'core',
+      source: 'core_canon',
+      clearanceTier: 'public_canon',
+      isSpoiler: false,
+      isPinned: true,
+      showInStoryCards: true,
+      surveyCode: `CORE-${c.id}`,
+      searchText: `${c.title} ${c.evidenceTag || ''} ${c.type || ''} ${c.summary || ''} ${c.text || ''}`.toLowerCase()
+    }));
     this.extendedCards = [];
     this.politicalRegisterCards = POLITICAL_ARCHIVE_CARDS.map((raw, idx) => Object.freeze({
       id: raw.id || `POL-${idx + 1}`,
-      index: 1000 + idx,
+      index: 2000 + idx,
       title: raw.title,
       keys: raw.keys || raw.title,
       value: raw.entry,
@@ -269,9 +289,18 @@ export class StoryCardBridge {
 
   getGroundedCanonSnippet(characterName = '', topicOrPrompt = '', clearance = null) {
     const query = `${characterName || ''} ${topicOrPrompt || ''}`.trim();
-    const matches = this.getCardsForEntity(query, 6, clearance).slice(0, 2);
-    const cardSnippets = matches.length > 0
-      ? matches.map(c => `${c.title}: ${getCardExcerpt(c, query, 220)}`)
+    const matches = this.getCardsForEntity(query, 8, clearance);
+    const coreMatches = matches.filter(c => c.source === 'core_canon');
+    const extMatches = matches.filter(c => c.source !== 'core_canon');
+    const selected = [];
+    if (coreMatches.length > 0 && extMatches.length > 0) {
+      selected.push(coreMatches[0], extMatches[0]);
+      if (extMatches[1]) selected.push(extMatches[1]);
+    } else {
+      selected.push(...matches.slice(0, 2));
+    }
+    const cardSnippets = selected.length > 0
+      ? selected.map(c => `${c.title}: ${getCardExcerpt(c, query, 220)}`)
       : this.coreCards.slice(0, 2).map(c => `${c.title}: ${getCardExcerpt(c.summary || '', query, 200)}`);
     const bookSnippets = getChronicleContextForEntity(characterName, topicOrPrompt, 2);
     return [...cardSnippets, ...bookSnippets];
@@ -400,7 +429,7 @@ export class StoryCardBridge {
   }
 
   async loadFromUrl(url = './adventure-USN2mtkSgpdm-story-cards-548.json', options = {}) {
-    if (this.loaded && this.extendedCards.length === 548) {
+    if (this.loaded && this.extendedCards.length > 0) {
       return this.extendedCards.length;
     }
     try {
@@ -449,9 +478,9 @@ export class StoryCardBridge {
     if (!q) return [];
     const tokens = tokenizeCardTerms(q);
 
-    const pool = [...this.extendedCards, ...this.politicalRegisterCards];
+    const indexedPool = [...this.extendedCards, ...this.politicalRegisterCards];
     let candidateSlots = null;
-    if (this.tokenIndex.size > 0 && this.indexedCardCount >= pool.length && tokens.length > 0) {
+    if (this.tokenIndex.size > 0 && this.indexedCardCount >= indexedPool.length && tokens.length > 0) {
       const slotSet = new Set();
       for (const tok of tokens) {
         const list = this.tokenIndex.get(tok);
@@ -470,7 +499,9 @@ export class StoryCardBridge {
       const keysLower = card.keys.toLowerCase();
       if (titleLower.includes(q)) score += 10;
       if (keysLower.includes(q)) score += 8;
-      if (card.searchText.includes(q)) score += 4;
+      if (card.searchText.includes(q)) {
+        score += card.source === 'core_canon' ? 28 : 4;
+      }
       for (const tok of tokens) {
         if (titleLower.includes(tok)) score += 3;
         else if (keysLower.includes(tok)) score += 2;
@@ -479,15 +510,19 @@ export class StoryCardBridge {
       if (score > 0) scored.push({ card, score });
     };
 
+    for (const coreCard of this.normalizedCoreCards) {
+      scanSlot(coreCard);
+    }
+
     if (candidateSlots) {
       for (const slot of candidateSlots) {
-        const card = pool[slot];
+        const card = indexedPool[slot];
         if (card) scanSlot(card);
       }
     }
     if (scored.length < limit) {
       const seenIds = new Set(scored.map(s => s.card.id));
-      for (const card of pool) {
+      for (const card of indexedPool) {
         if (!seenIds.has(card.id)) scanSlot(card);
       }
     }

@@ -2945,6 +2945,9 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         salience: 0.76
       });
       if (emitted) {
+        if (pol) {
+          pol.treasurySolvency = clamp((pol.treasurySolvency ?? 60) - 3, 0, 100);
+        }
         lr.diplomaticPacts.unshift({
           id: `pact_embargo_${agent.polityId}_d${currentDay}`,
           label: `${npcName} Customs Embargo (${agent.polityId})`,
@@ -3164,10 +3167,40 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
       agent.lastAction = `${chosen.type}: ${actionSummary}`;
       agent.lastActionType = chosen.type;
       agent.lastActionDay = currentDay;
+      const resourceImpactByAction = {
+        TRADE_EMBARGO: 'polity_solvency_-3_tariff_friction',
+        PROPOSE_PACT: 'corridor_flow_bonus_pending_ratification',
+        FOMENT_CONSPIRACY: 'conspiracy_pressure_+6',
+        RALLY_GARRISON: 'local_readiness_+6_unrest_-4',
+        DEMAND_LEVERAGE: 'council_leverage_+4',
+        PRESSURE_RIVAL_COURT: 'inter_npc_rivalry_+4',
+        BROKER_COALITION: 'inter_npc_trust_+3'
+      };
+      const riskByAction = {
+        TRADE_EMBARGO: 'high',
+        PROPOSE_PACT: 'low',
+        FOMENT_CONSPIRACY: 'high',
+        RALLY_GARRISON: 'low',
+        DEMAND_LEVERAGE: 'moderate',
+        PRESSURE_RIVAL_COURT: 'moderate',
+        BROKER_COALITION: 'low'
+      };
       agent.lastDecisionReasoning = {
         actionType: chosen.type,
+        chosenAction: chosen.type,
         score: chosen.score,
         factors: Array.isArray(chosen.factors) ? chosen.factors : [],
+        immediateBenefit: round1(chosen.score * 0.55),
+        longTermBenefit: round1(chosen.score * 0.45),
+        resourceImpact: resourceImpactByAction[chosen.type] || 'neutral',
+        politicalRisk: riskByAction[chosen.type] || 'moderate',
+        rejectedAlternatives: candidates
+          .filter(c => c !== chosen)
+          .map(c => ({
+            actionType: c.type,
+            score: c.score,
+            marginBelowChosen: round1(chosen.score - c.score)
+          })),
         day: currentDay,
         eventId: emitted.id
       };
