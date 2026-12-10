@@ -2781,7 +2781,12 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
     const candidates = [];
     const ineligibleCandidates = [];
     const goalWeight = (gid) => (agent.goalStack.find(g => g.id === gid)?.weight ?? 30);
-    const repeatPenalty = (actionType) => (agent.lastActionType === actionType ? 14 : 0);
+    const recentHistory = Array.isArray(agent.actionHistory) ? agent.actionHistory : [];
+    const repeatPenalty = (actionType) => {
+      const immediateRepeat = agent.lastActionType === actionType ? 14 : 0;
+      const recentCount = recentHistory.filter(h => h.actionType === actionType && (currentDay - (h.day || 0)) <= 30).length;
+      return immediateRepeat + Math.max(0, recentCount - 1) * 6;
+    };
     // Commitment hysteresis: prevent oscillating between hostile & cooperative postures on consecutive decisions
     const postureOscillationPenalty = (actionType) => {
       if (!agent.lastActionType) return 0;
@@ -2818,6 +2823,14 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         p.parties.includes(agent.polityId) &&
         p.parties.includes('garamov_domain')
     );
+    const priorPactRebuffed = lr.diplomaticPacts.some(
+      p => (p.proposedBy === agent.id || p.proposedPolityId === agent.polityId) &&
+        (p.status === 'rejected' || p.status === 'breached')
+    );
+    const priorEmbargoSolvencyStrain = Boolean(
+      pol && polSolvency < 48 &&
+      (agent.lastActionType === 'TRADE_EMBARGO' || recentHistory.some(h => h.actionType === 'TRADE_EMBARGO'))
+    );
     const betrayedByDomain = Boolean(
       relToEldar?.betrayalMemory?.count > 0 ||
       (relToEldar?.activeModifiers || []).some(m => m.isBetrayal)
@@ -2826,6 +2839,7 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
     const paranoiaThreatSignal = traitParanoia >= 65 && (knownText.includes('conspiracy') || knownText.includes('betray') || knownText.includes('siege') || knownText.includes('incursion') || knownText.includes('leak'))
       ? 12
       : 0;
+    const paranoidCovertPreference = traitParanoia >= 72 && traitAmbition >= 65 ? 8 : 0;
 
     // Action 1: TRADE_EMBARGO (ambitious rival with known frontier tension or rivalry; blocked if insolvent, on cooldown, or embargo active)
     const embargoCooldownKey = `embargo_${agent.polityId}`;
@@ -2838,15 +2852,17 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
       !isEventOnCooldown(state, embargoCooldownKey) &&
       (!pol || polSolvency >= 28) &&
       relToEldar &&
-      ((relToEldar.rivalry ?? 0) >= 52 || (relToEldar.trust ?? 50) <= 44 || betrayedByDomain)
+      ((relToEldar.rivalry ?? 0) >= 52 || (relToEldar.trust ?? 50) <= 44 || betrayedByDomain || priorPactRebuffed)
     ) {
       const knowsTension = knownText.includes('siege') || knownText.includes('defeat') || knownText.includes('permit') || knownText.includes('rivalry') || knownText.includes('disrupt');
       const warStrainPenalty = pol && polWarExhaustion >= 55 ? 10 : 0;
       const pragmaticSolvencyCaution = traitPragmatism >= 70 && pol && polSolvency < 50 ? 12 : 0;
+      const embargoStrainPenalty = priorEmbargoSolvencyStrain ? 10 : 0;
       const doctrinePenalty = isReligiousAuthority && !betrayedByDomain ? 14 : 0;
       const ownRealmCaution = ownRealmStrained ? 12 : 0;
       const betrayalPush = betrayedByDomain ? 14 : 0;
-      const score = goalWeight('territorial_expansion') * 0.45 + traitAmbition * 0.35 + (relToEldar.rivalry ?? 0) * 0.45 + (knowsTension ? 16 : 0) + betrayalPush + paranoiaThreatSignal - traitHonor * 0.22 - honorRestraint - warStrainPenalty - pragmaticSolvencyCaution - doctrinePenalty - ownRealmCaution - repeatPenalty('TRADE_EMBARGO') - postureOscillationPenalty('TRADE_EMBARGO');
+      const rebuffPivotPush = priorPactRebuffed ? 8 : 0;
+      const score = goalWeight('territorial_expansion') * 0.45 + traitAmbition * 0.35 + (relToEldar.rivalry ?? 0) * 0.45 + (knowsTension ? 16 : 0) + betrayalPush + rebuffPivotPush + paranoiaThreatSignal - traitHonor * 0.22 - honorRestraint - warStrainPenalty - pragmaticSolvencyCaution - embargoStrainPenalty - doctrinePenalty - ownRealmCaution - repeatPenalty('TRADE_EMBARGO') - postureOscillationPenalty('TRADE_EMBARGO');
       candidates.push({
         type: 'TRADE_EMBARGO',
         score,
@@ -2856,6 +2872,8 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
           `rivalry:${Math.round(relToEldar.rivalry ?? 0)}`,
           knowsTension ? 'epistemic_tension' : 'baseline_posture',
           betrayedByDomain ? 'prior_betrayal' : null,
+          priorPactRebuffed ? 'pivoted_after_pact_rebuff' : null,
+          priorEmbargoSolvencyStrain ? 'prior_embargo_solvency_strain' : null,
           honorRestraint ? 'honor_restraint' : null,
           doctrinePenalty ? 'ecclesiastical_doctrine_restraint' : null,
           ownRealmCaution ? 'own_realm_priority' : null
@@ -2894,12 +2912,14 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
     ) {
       const knowsScarcity = knownText.includes('grain') || knownText.includes('scarcity') || knownText.includes('winter') || knownText.includes('succession') || knownText.includes('harvest');
       const solvencyUrgency = pol && polSolvency < 55 ? 12 : 0;
+      const embargoRecoveryBonus = priorEmbargoSolvencyStrain && traitPragmatism >= 60 ? 10 : 0;
       const localScarcityUrgency = localScarcity >= 32 && traitPragmatism >= 65 ? 10 : 0;
       const honorBonus = traitHonor >= 72 ? 8 : 0;
       const doctrineCovenantBonus = isReligiousAuthority && !betrayedByDomain && traitHonor >= 65 ? 8 : 0;
       // Proud martial commanders resist concessions to leaders they do not respect
       const martialPridePenalty = traitMartial >= 75 && traitHonor >= 65 && (relToEldar.respect ?? 50) < 50 ? 16 : 0;
-      const score = goalWeight('wealth') * 0.45 + traitDiplomacy * 0.45 + traitPragmatism * 0.34 + (knowsScarcity ? 14 : 0) + solvencyUrgency + localScarcityUrgency + honorBonus + doctrineCovenantBonus - martialPridePenalty - (relToEldar.rivalry ?? 0) * 0.32 - (betrayedByDomain ? 16 : 0) - repeatPenalty('PROPOSE_PACT') - postureOscillationPenalty('PROPOSE_PACT');
+      const rebuffPenalty = priorPactRebuffed ? 14 : 0;
+      const score = goalWeight('wealth') * 0.45 + traitDiplomacy * 0.45 + traitPragmatism * 0.34 + (knowsScarcity ? 14 : 0) + solvencyUrgency + embargoRecoveryBonus + localScarcityUrgency + honorBonus + doctrineCovenantBonus - martialPridePenalty - rebuffPenalty - (relToEldar.rivalry ?? 0) * 0.32 - (betrayedByDomain ? 16 : 0) - repeatPenalty('PROPOSE_PACT') - postureOscillationPenalty('PROPOSE_PACT');
       candidates.push({
         type: 'PROPOSE_PACT',
         score,
@@ -2909,6 +2929,8 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
           `pragmatism:${traitPragmatism}`,
           knowsScarcity ? 'epistemic_scarcity' : 'commercial_interest',
           solvencyUrgency ? 'treasury_need' : null,
+          embargoRecoveryBonus ? 'solvency_recovery_pivot' : null,
+          priorPactRebuffed ? 'prior_pact_rebuffed' : null,
           pragmaticMerchantOverride && (relToEldar.trust ?? 50) < 50 ? 'pragmatic_trade_override' : null,
           martialPridePenalty ? 'martial_pride_resists_concession' : null,
           doctrineCovenantBonus ? 'ecclesiastical_covenant_preference' : null
@@ -2932,7 +2954,7 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
       // Loyal advisers with low trust express principled dissent rather than plotting betrayal
       const loyalDissentRestraint = agent.polityId === 'garamov_domain' && relToEldar && (relToEldar.loyalty ?? 50) >= 65 ? 20 : 0;
       const ecclesiasticalRestraint = isReligiousAuthority && traitHonor >= 60 ? 18 : 0;
-      const score = goalWeight('usurpation') * 0.55 + traitAmbition * 0.35 + (knowsWeakness ? 20 : 0) + paranoiaThreatSignal - traitHonor * 0.45 - honorRestraint - loyalDissentRestraint - ecclesiasticalRestraint - repeatPenalty('FOMENT_CONSPIRACY');
+      const score = goalWeight('usurpation') * 0.55 + traitAmbition * 0.35 + (knowsWeakness ? 20 : 0) + paranoiaThreatSignal + paranoidCovertPreference - traitHonor * 0.45 - honorRestraint - loyalDissentRestraint - ecclesiasticalRestraint - repeatPenalty('FOMENT_CONSPIRACY');
       candidates.push({
         type: 'FOMENT_CONSPIRACY',
         score,
@@ -2941,6 +2963,7 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
           `ambition:${traitAmbition}`,
           `honor:${traitHonor}`,
           knowsWeakness ? 'epistemic_weakness' : 'court_intrigue',
+          paranoidCovertPreference ? 'paranoid_covert_preference' : null,
           loyalDissentRestraint ? 'loyal_dissent_restraint' : null,
           ecclesiasticalRestraint ? 'ecclesiastical_doctrine_restraint' : null
         ].filter(Boolean)
@@ -3549,6 +3572,16 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
       agent.lastAction = `${chosen.type}: ${actionSummary}`;
       agent.lastActionType = chosen.type;
       agent.lastActionDay = currentDay;
+      if (!Array.isArray(agent.actionHistory)) agent.actionHistory = [];
+      agent.actionHistory.push({
+        actionType: chosen.type,
+        day: currentDay,
+        polSolvency: pol ? Math.round(polSolvency) : null,
+        score: chosen.score
+      });
+      if (agent.actionHistory.length > 5) {
+        agent.actionHistory.splice(0, agent.actionHistory.length - 5);
+      }
       const resourceImpactByAction = {
         TRADE_EMBARGO: 'polity_solvency_-3_tariff_friction',
         PROPOSE_PACT: 'corridor_flow_bonus_pending_ratification',
@@ -3636,6 +3669,25 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
   }
 
   return { deliveredCount, decisionsMade, emittedEvents };
+}
+
+/**
+ * Pure non-mutating evaluator to inspect an NPC's utility candidate ranking under current world state.
+ */
+export function evaluateNpcUtilityCandidates(state, agentId, graph = null) {
+  const lr = state?.livingRealm;
+  if (!lr || !lr.npcAgents?.[agentId]) return null;
+  const clone = JSON.parse(JSON.stringify(state));
+  const cloneAgents = Object.values(clone.livingRealm.npcAgents);
+  const idx = cloneAgents.findIndex(a => a.id === agentId);
+  if (idx < 0) return null;
+  const agent = cloneAgents[idx];
+  const baseDay = Math.max(5, (clone.meta?.totalDaysElapsed || 0) + 1);
+  const alignedDay = baseDay + ((5 - ((baseDay + idx) % 5)) % 5);
+  clone.meta.totalDaysElapsed = alignedDay - 1;
+  agent.lastActionDay = -10;
+  runAutonomousNpcDecisionPass(clone, graph, () => 0.5);
+  return agent.lastDecisionReasoning || null;
 }
 
 /**

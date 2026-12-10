@@ -510,13 +510,36 @@ export function switchOutfit(logistics, outfitId) {
  */
 export function applyTacticalAftermath(logistics, aftermath) {
   const bb = logistics.blackBanner;
-  const rawLosses = aftermath?.playerLosses ?? aftermath?.playerCasualties ?? 0;
-  const totalLosses = Math.max(0, Math.round(rawLosses));
-  const rawRecoverable = aftermath?.woundedRecoverable != null
-    ? aftermath.woundedRecoverable
-    : Math.round(totalLosses * 0.7);
-  const recoverable = Math.max(0, Math.min(totalLosses, Math.round(rawRecoverable)));
-  const fatalities = Math.max(0, totalLosses - recoverable);
+  const hasExplicitLosses = aftermath?.playerLosses != null || aftermath?.playerCasualties != null;
+  const hasExplicitKilled = aftermath?.fatalities != null || aftermath?.playerKilled != null;
+  const hasExplicitWounded = aftermath?.woundedRecoverable != null || aftermath?.playerWounded != null;
+
+  const explicitKilled = hasExplicitKilled ? Math.max(0, Math.round(Number(aftermath.fatalities ?? aftermath.playerKilled))) : null;
+  const explicitWounded = hasExplicitWounded ? Math.max(0, Math.round(Number(aftermath.woundedRecoverable ?? aftermath.playerWounded))) : null;
+
+  let totalLosses = 0;
+  if (hasExplicitLosses) {
+    totalLosses = Math.max(0, Math.round(Number(aftermath.playerLosses ?? aftermath.playerCasualties)));
+  } else if (explicitKilled !== null || explicitWounded !== null) {
+    totalLosses = (explicitKilled ?? 0) + (explicitWounded ?? 0);
+  }
+
+  let recoverable = 0;
+  let fatalities = 0;
+  if (explicitWounded !== null && explicitKilled !== null) {
+    recoverable = explicitWounded;
+    fatalities = explicitKilled;
+    totalLosses = Math.max(totalLosses, recoverable + fatalities);
+  } else if (explicitWounded !== null) {
+    recoverable = Math.max(0, Math.min(totalLosses, explicitWounded));
+    fatalities = Math.max(0, totalLosses - recoverable);
+  } else if (explicitKilled !== null) {
+    fatalities = Math.max(0, Math.min(totalLosses, explicitKilled));
+    recoverable = Math.max(0, totalLosses - fatalities);
+  } else {
+    recoverable = totalLosses > 0 ? Math.max(0, Math.min(totalLosses, Math.round(totalLosses * 0.7))) : 0;
+    fatalities = Math.max(0, totalLosses - recoverable);
+  }
 
   // Deduct permanent fatalities across companies proportionally (preserving >= 40 cadre minimum)
   const minFloor = 40;

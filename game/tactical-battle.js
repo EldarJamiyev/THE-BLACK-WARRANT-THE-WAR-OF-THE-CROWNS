@@ -1089,32 +1089,56 @@ export class TacticalBattleEngine {
   }
 
   finishBattle(outcome) {
-    this.phase = outcome;
-    const pRemaining = this.units.filter(u => u.side === 'player').reduce((s, u) => s + u.men, 0);
-    const pStart = this.units.filter(u => u.side === 'player').reduce((s, u) => s + u.maxMen, 0);
-    const eRemaining = this.units.filter(u => u.side === 'enemy').reduce((s, u) => s + u.men, 0);
-    const eStart = this.units.filter(u => u.side === 'enemy').reduce((s, u) => s + u.maxMen, 0);
-    const playerLosses = pStart - pRemaining;
-    const enemyLosses = eStart - eRemaining;
+    const resolvedOutcome = String(outcome || '').trim().toLowerCase() === 'victory' ? 'victory' : 'defeat';
+    this.phase = resolvedOutcome;
+    const pRemaining = this.units.filter(u => u.side === 'player').reduce((s, u) => s + Math.max(0, Math.round(u.men || 0)), 0);
+    const pStart = this.units.filter(u => u.side === 'player').reduce((s, u) => s + Math.max(0, Math.round(u.maxMen || 0)), 0);
+    const eRemaining = this.units.filter(u => u.side === 'enemy').reduce((s, u) => s + Math.max(0, Math.round(u.men || 0)), 0);
+    const eStart = this.units.filter(u => u.side === 'enemy').reduce((s, u) => s + Math.max(0, Math.round(u.maxMen || 0)), 0);
+    const playerLosses = Math.max(0, pStart - pRemaining);
+    const enemyLosses = Math.max(0, eStart - eRemaining);
 
     const triageBonus = Math.min(0.23, ((this.skillModifiers?.woundedRecoveryPct || 0) / 100) * 0.5);
     const recoverFrac = Math.min(0.88, 0.65 + triageBonus);
+    const woundedRecoverable = playerLosses > 0 ? Math.min(playerLosses, Math.round(playerLosses * recoverFrac)) : 0;
+    const fatalities = Math.max(0, playerLosses - woundedRecoverable);
     const scenarioId = this.scenario.baseScenarioId || this.scenario.id;
+
+    // Prisoners can only be captured on victory from surviving/routed enemy troops still on the field
+    const enemyEliteSurvivors = this.units
+      .filter(u => u.side === 'enemy' && (u.men || 0) > 0 && (u.type === 'cavalry' || u.type === 'heavy_infantry' || u.isCommand || u.nobleRank))
+      .reduce((s, u) => s + Math.max(0, Math.round(u.men || 0)), 0);
+    const prisonersTaken = resolvedOutcome === 'victory' && eRemaining > 0
+      ? Math.min(eRemaining, Math.round(eRemaining * 0.55))
+      : 0;
+    const nobleCaptives = resolvedOutcome === 'victory' && prisonersTaken > 0 && enemyEliteSurvivors > 0
+      ? Math.min(prisonersTaken, Math.min(enemyEliteSurvivors, Math.max(1, Math.floor(enemyEliteSurvivors / 18))))
+      : 0;
+    const ransomValueSM = resolvedOutcome === 'victory' && prisonersTaken > 0
+      ? (prisonersTaken * 10 + nobleCaptives * 60)
+      : 0;
 
     this.aftermath = {
       battleId: this.customBattleId || `battle_seq${this.battleSequence}_${scenarioId}_${this.locationId || 'field'}_${Math.round(this.elapsedSec * 10)}_${pRemaining}_${eRemaining}`,
       battleSequence: this.battleSequence,
-      outcome,
+      outcome: resolvedOutcome,
       scenarioId,
       locationId: this.locationId || null,
       title: this.scenario.title,
       elapsedSec: Math.round(this.elapsedSec),
+      playerStart: pStart,
       playerRemaining: pRemaining,
       playerLosses,
-      woundedRecoverable: Math.round(playerLosses * recoverFrac),
+      woundedRecoverable,
+      fatalities,
+      enemyStart: eStart,
+      enemyRemaining: eRemaining,
+      enemyEliteSurvivors,
       enemyLosses,
-      prisonersTaken: outcome === 'victory' ? Math.round(eRemaining * 0.35 + enemyLosses * 0.15) : 0,
-      ransomValueSM: outcome === 'victory' ? Math.round((eRemaining * 0.35 + enemyLosses * 0.15) * 14) : 0
+      prisonersTaken,
+      prisonersCaptured: prisonersTaken,
+      nobleCaptives,
+      ransomValueSM
     };
   }
 
@@ -1517,3 +1541,267 @@ export class TacticalBattleEngine {
     }
   }
 }
+
+/**
+ * Authoritative boundary contract normalizing and validating a TacticalBattleEngine result
+ * or campaign battle aftermath payload before any campaign state mutation occurs.
+ */
+export function normalizeBattleAftermathResult(raw, options = {}) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return {
+      ok: false,
+      reason: 'invalid_payload',
+      message: 'Battle aftermath payload must be a non-null object.'
+    };
+  }
+
+  let outcome = null;
+  if (raw.outcome !== undefined && raw.outcome !== null) {
+    const o = String(raw.outcome).trim().toLowerCase();
+    if (o !== 'victory' && o !== 'defeat') {
+      return {
+        ok: false,
+        reason: 'invalid_outcome',
+        message: `Invalid battle outcome "${raw.outcome}". Expected "victory" or "defeat".`
+      };
+    }
+    outcome = o;
+  } else if (raw.result !== undefined && raw.result !== null) {
+    const r = String(raw.result).trim().toLowerCase();
+    if (r !== 'victory' && r !== 'defeat') {
+      return {
+        ok: false,
+        reason: 'invalid_outcome',
+        message: `Invalid battle result "${raw.result}". Expected "victory" or "defeat".`
+      };
+    }
+    outcome = r;
+  } else if (typeof raw.victory === 'boolean') {
+    outcome = raw.victory ? 'victory' : 'defeat';
+  } else {
+    return {
+      ok: false,
+      reason: 'missing_outcome',
+      message: 'Battle aftermath payload requires an explicit victory or defeat outcome.'
+    };
+  }
+
+  const numericKeys = [
+    'playerLosses',
+    'playerCasualties',
+    'woundedRecoverable',
+    'playerWounded',
+    'fatalities',
+    'playerKilled',
+    'playerStart',
+    'playerRemaining',
+    'playerSurvivors',
+    'enemyLosses',
+    'enemyCasualties',
+    'enemyStart',
+    'enemyRemaining',
+    'enemyEliteSurvivors',
+    'prisonersTaken',
+    'prisonersCaptured',
+    'enemyPrisoners',
+    'nobleCaptives',
+    'ransomValueSM'
+  ];
+
+  let hasAnyCombatMetric = Array.isArray(raw.friendlyForces) || Array.isArray(raw.enemyForces);
+  for (const key of numericKeys) {
+    if (raw[key] !== undefined && raw[key] !== null) {
+      const val = Number(raw[key]);
+      if (!Number.isFinite(val) || val < 0) {
+        return {
+          ok: false,
+          reason: 'invalid_numeric_field',
+          message: `Battle aftermath field "${key}" must be a finite non-negative number.`
+        };
+      }
+      hasAnyCombatMetric = true;
+    }
+  }
+
+  if (!hasAnyCombatMetric) {
+    return {
+      ok: false,
+      reason: 'incomplete_payload',
+      message: 'Battle aftermath payload is missing casualty and force metrics.'
+    };
+  }
+
+  const hasExplicitPlayerLosses =
+    (raw.playerLosses !== undefined && raw.playerLosses !== null) ||
+    (raw.playerCasualties !== undefined && raw.playerCasualties !== null);
+  const hasExplicitKilled =
+    (raw.fatalities !== undefined && raw.fatalities !== null) ||
+    (raw.playerKilled !== undefined && raw.playerKilled !== null);
+  const hasExplicitWounded =
+    (raw.woundedRecoverable !== undefined && raw.woundedRecoverable !== null) ||
+    (raw.playerWounded !== undefined && raw.playerWounded !== null);
+
+  const explicitKilled = hasExplicitKilled
+    ? Math.round(Number(raw.fatalities ?? raw.playerKilled))
+    : null;
+  const explicitWounded = hasExplicitWounded
+    ? Math.round(Number(raw.woundedRecoverable ?? raw.playerWounded))
+    : null;
+
+  let rawTotalPlayerLosses = 0;
+  if (raw.playerLosses !== undefined && raw.playerLosses !== null) {
+    rawTotalPlayerLosses = Math.round(Number(raw.playerLosses));
+  } else if (raw.playerCasualties !== undefined && raw.playerCasualties !== null) {
+    rawTotalPlayerLosses = Math.round(Number(raw.playerCasualties));
+  } else if (explicitKilled !== null || explicitWounded !== null) {
+    rawTotalPlayerLosses = (explicitKilled ?? 0) + (explicitWounded ?? 0);
+  } else if (raw.playerStart !== undefined && raw.playerStart !== null && (raw.playerRemaining !== undefined || raw.playerSurvivors !== undefined)) {
+    const pRem = Number(raw.playerRemaining ?? raw.playerSurvivors ?? 0);
+    rawTotalPlayerLosses = Math.max(0, Math.round(Number(raw.playerStart) - pRem));
+  } else if (Array.isArray(raw.friendlyForces) && raw.friendlyForces.length > 0) {
+    rawTotalPlayerLosses = raw.friendlyForces.reduce(
+      (sum, f) => sum + Math.max(0, Math.round((Number(f?.maxCount) || 0) - (Number(f?.count) || 0))),
+      0
+    );
+  }
+
+  if (hasExplicitPlayerLosses && explicitKilled !== null && explicitWounded !== null) {
+    if (explicitKilled + explicitWounded > rawTotalPlayerLosses) {
+      return {
+        ok: false,
+        reason: 'inconsistent_player_casualties',
+        message: 'Fatalities plus recoverable wounded cannot exceed total player losses.'
+      };
+    }
+  }
+
+  let playerLosses = rawTotalPlayerLosses;
+  let woundedRecoverable = 0;
+  let fatalities = 0;
+
+  if (explicitWounded !== null && explicitKilled !== null) {
+    if (hasExplicitPlayerLosses && explicitKilled + explicitWounded < rawTotalPlayerLosses) {
+      woundedRecoverable = Math.min(playerLosses, explicitWounded);
+      fatalities = Math.max(0, playerLosses - woundedRecoverable);
+    } else {
+      woundedRecoverable = explicitWounded;
+      fatalities = explicitKilled;
+      playerLosses = Math.max(rawTotalPlayerLosses, woundedRecoverable + fatalities);
+    }
+  } else if (explicitWounded !== null) {
+    woundedRecoverable = Math.min(playerLosses, explicitWounded);
+    fatalities = Math.max(0, playerLosses - woundedRecoverable);
+  } else if (explicitKilled !== null) {
+    fatalities = Math.min(playerLosses, explicitKilled);
+    woundedRecoverable = Math.max(0, playerLosses - fatalities);
+  } else {
+    woundedRecoverable = playerLosses > 0 ? Math.min(playerLosses, Math.round(playerLosses * 0.70)) : 0;
+    fatalities = Math.max(0, playerLosses - woundedRecoverable);
+  }
+
+  let enemyLosses = 0;
+  if (raw.enemyLosses !== undefined && raw.enemyLosses !== null) {
+    enemyLosses = Math.round(Number(raw.enemyLosses));
+  } else if (raw.enemyCasualties !== undefined && raw.enemyCasualties !== null) {
+    enemyLosses = Math.round(Number(raw.enemyCasualties));
+  } else if (raw.enemyStart !== undefined && raw.enemyStart !== null && raw.enemyRemaining !== undefined && raw.enemyRemaining !== null) {
+    enemyLosses = Math.max(0, Math.round(Number(raw.enemyStart) - Number(raw.enemyRemaining)));
+  } else if (Array.isArray(raw.enemyForces) && raw.enemyForces.length > 0) {
+    enemyLosses = raw.enemyForces.reduce(
+      (sum, f) => sum + Math.max(0, Math.round((Number(f?.maxCount) || 0) - (Number(f?.count) || 0))),
+      0
+    );
+  }
+
+  let enemyRemaining = null;
+  if (raw.enemyRemaining !== undefined && raw.enemyRemaining !== null) {
+    enemyRemaining = Math.round(Number(raw.enemyRemaining));
+  } else if (Array.isArray(raw.enemyForces) && raw.enemyForces.length > 0) {
+    enemyRemaining = raw.enemyForces.reduce(
+      (sum, f) => sum + Math.max(0, Math.round(Number(f?.count) || 0)),
+      0
+    );
+  }
+
+  const hasExplicitPrisoners =
+    (raw.prisonersTaken !== undefined && raw.prisonersTaken !== null) ||
+    (raw.prisonersCaptured !== undefined && raw.prisonersCaptured !== null) ||
+    (raw.enemyPrisoners !== undefined && raw.enemyPrisoners !== null);
+
+  let prisonersCaptured = 0;
+  if (outcome === 'victory') {
+    if (hasExplicitPrisoners) {
+      prisonersCaptured = Math.round(Number(raw.prisonersTaken ?? raw.prisonersCaptured ?? raw.enemyPrisoners));
+    } else if (enemyRemaining !== null) {
+      prisonersCaptured = enemyRemaining > 0 ? Math.min(enemyRemaining, Math.round(enemyRemaining * 0.55)) : 0;
+    } else if (enemyLosses > 0) {
+      prisonersCaptured = Math.round(enemyLosses * 0.25);
+    }
+    if (enemyRemaining !== null) {
+      prisonersCaptured = Math.min(prisonersCaptured, enemyRemaining);
+    }
+    prisonersCaptured = Math.max(0, prisonersCaptured);
+  } else {
+    // Defeat never generates captured enemy prisoners
+    prisonersCaptured = 0;
+  }
+
+  let nobleCaptives = 0;
+  if (outcome === 'victory' && prisonersCaptured > 0) {
+    if (raw.nobleCaptives !== undefined && raw.nobleCaptives !== null) {
+      nobleCaptives = Math.min(prisonersCaptured, Math.max(0, Math.round(Number(raw.nobleCaptives))));
+    } else if (raw.enemyEliteSurvivors !== undefined && raw.enemyEliteSurvivors !== null) {
+      const eliteSurvivors = Math.max(0, Math.round(Number(raw.enemyEliteSurvivors)));
+      nobleCaptives = eliteSurvivors > 0
+        ? Math.min(prisonersCaptured, Math.min(eliteSurvivors, Math.max(1, Math.floor(eliteSurvivors / 18))))
+        : 0;
+    } else if (Array.isArray(raw.enemyForces) && raw.enemyForces.some(f => (Number(f?.count) || 0) > 0 && (f?.isCommand || f?.nobleRank || f?.type === 'cavalry' || f?.type === 'heavy_infantry'))) {
+      const eliteSurvivors = raw.enemyForces
+        .filter(f => (Number(f?.count) || 0) > 0 && (f?.isCommand || f?.nobleRank || f?.type === 'cavalry' || f?.type === 'heavy_infantry'))
+        .reduce((sum, f) => sum + Math.round(Number(f.count) || 0), 0);
+      nobleCaptives = eliteSurvivors > 0
+        ? Math.min(prisonersCaptured, Math.min(eliteSurvivors, Math.max(1, Math.floor(eliteSurvivors / 18))))
+        : 0;
+    }
+  }
+
+  let ransomValueSM = 0;
+  if (outcome === 'victory') {
+    if (raw.ransomValueSM !== undefined && raw.ransomValueSM !== null) {
+      ransomValueSM = Math.max(0, Math.round(Number(raw.ransomValueSM)));
+    }
+  }
+
+  const playerRemaining = raw.playerRemaining !== undefined && raw.playerRemaining !== null
+    ? Math.round(Number(raw.playerRemaining))
+    : (raw.playerSurvivors !== undefined && raw.playerSurvivors !== null
+      ? Math.round(Number(raw.playerSurvivors))
+      : null);
+
+  return {
+    ok: true,
+    aftermath: {
+      battleId: raw.battleId ? String(raw.battleId) : null,
+      battleSequence: raw.battleSequence !== undefined && raw.battleSequence !== null ? Number(raw.battleSequence) : null,
+      outcome,
+      scenarioId: raw.scenarioId ? String(raw.scenarioId) : 'field_skirmish',
+      locationId: raw.locationId || options.defaultLocationId || null,
+      title: String(raw.title || raw.battleTitle || raw.scenarioId || 'Field Engagement'),
+      summary: raw.summary ? String(raw.summary) : null,
+      elapsedSec: raw.elapsedSec !== undefined && raw.elapsedSec !== null ? Math.max(0, Math.round(Number(raw.elapsedSec))) : 0,
+      playerStart: raw.playerStart !== undefined && raw.playerStart !== null ? Math.round(Number(raw.playerStart)) : null,
+      playerRemaining,
+      playerLosses,
+      woundedRecoverable,
+      fatalities,
+      enemyStart: raw.enemyStart !== undefined && raw.enemyStart !== null ? Math.round(Number(raw.enemyStart)) : null,
+      enemyRemaining,
+      enemyLosses,
+      prisonersTaken: prisonersCaptured,
+      prisonersCaptured,
+      nobleCaptives,
+      ransomValueSM
+    }
+  };
+}
+

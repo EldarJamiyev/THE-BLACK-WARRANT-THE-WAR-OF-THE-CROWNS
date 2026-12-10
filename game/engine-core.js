@@ -58,6 +58,7 @@ import {
   tickStandingRegencyDaily
 } from './dynasty-romance.js';
 import { MASTERY_MATRIX_1000, computeActiveSkillModifiers } from './skill-matrix.js';
+import { normalizeBattleAftermathResult } from './tactical-battle.js';
 import {
   DILEMMA_EVENTS,
   pickNextTriggeredDilemma,
@@ -1825,6 +1826,7 @@ export class GameSimulation {
   }
 
   recordBattleAftermath(spec = {}) {
+    if (!spec || typeof spec !== 'object') return null;
     const isVictory = spec.victory !== undefined
       ? Boolean(spec.victory)
       : String(spec.result || spec.outcome || 'victory').toLowerCase() === 'victory';
@@ -1832,113 +1834,194 @@ export class GameSimulation {
       ...spec,
       victory: isVictory,
       outcome: isVictory ? 'victory' : 'defeat',
+      playerLosses: spec.playerLosses ?? spec.playerCasualties ?? 0,
       title: spec.title || spec.battleTitle || spec.scenarioId || 'Field Engagement'
     });
     return res.pendingAftermath || this.state.politics.pendingBattleAftermath;
   }
 
-  applyBattleAftermath(aftermath) {
-    if (!aftermath) return { ok: false, message: 'No battle aftermath recorded.' };
+  applyBattleAftermath(rawAftermath) {
     const s = this.state;
+    const norm = normalizeBattleAftermathResult(rawAftermath, {
+      defaultLocationId: s.logistics?.playerParty?.locationId || null
+    });
+    if (!norm.ok) {
+      return {
+        ok: false,
+        reason: norm.reason,
+        message: norm.message
+      };
+    }
+
+    const aftermath = norm.aftermath;
     if (!Array.isArray(s.meta.appliedBattleIds)) {
       s.meta.appliedBattleIds = [];
     }
-    const explicitId = aftermath.battleId || aftermath.id || null;
+    const explicitId = aftermath.battleId || rawAftermath?.id || null;
     if (explicitId && s.meta.appliedBattleIds.includes(explicitId)) {
       return {
         ok: false,
         duplicate: true,
+        reason: 'duplicate_battle_id',
         message: `Battle aftermath (${explicitId}) has already been applied.`,
         pendingAftermath: s.politics.pendingBattleAftermath
       };
     }
+
     s.meta.battleSequence = (s.meta.battleSequence || 0) + 1;
     const battleId = explicitId || `battle_campaign_seq${s.meta.battleSequence}_h${s.meta.totalHoursElapsed || 0}`;
     s.meta.appliedBattleIds.push(battleId);
+    aftermath.battleId = battleId;
 
     const lossSync = applyTacticalAftermath(s.logistics, aftermath);
-    if (aftermath.ransomValueSM) {
+    if (aftermath.outcome === 'victory' && aftermath.ransomValueSM > 0) {
       applyTreasuryDelta(s.economy, aftermath.ransomValueSM);
     }
+
     s.meta.battlesWon = (s.meta.battlesWon || 0) + (aftermath.outcome === 'victory' ? 1 : 0);
     s.meta.battlesLost = (s.meta.battlesLost || 0) + (aftermath.outcome === 'victory' ? 0 : 1);
     this.awardSkillXp('tactical_cmd', aftermath.outcome === 'victory' ? 25 : 10);
     if (aftermath.outcome === 'victory') {
       s.skills.skillPoints = (s.skills.skillPoints || 0) + 1;
     }
+
+    // Synchronize active overland siege state if the engagement occurred at a besieged stronghold
+    const siegeLocId = aftermath.locationId || s.logistics?.playerParty?.locationId || null;
+    const activeSiege = siegeLocId && s.logistics?.activeSieges?.[siegeLocId];
+    if (activeSiege && activeSiege.active) {
+      if (aftermath.outcome === 'victory') {
+        activeSiege.wallIntegrityPct = Math.max(0, (activeSiege.wallIntegrityPct ?? 50) - 25);
+        activeSiege.defenderMoralePct = Math.max(0, (activeSiege.defenderMoralePct ?? 50) - 30);
+        activeSiege.status = 'breach_taken';
+        activeSiege.lastBattleId = battleId;
+      } else {
+        activeSiege.timberSiegeWorksPct = Math.max(0, (activeSiege.timberSiegeWorksPct ?? 30) - 20);
+        activeSiege.defenderMoralePct = Math.min(100, (activeSiege.defenderMoralePct ?? 60) + 12);
+        activeSiege.status = 'assault_repulsed';
+        activeSiege.lastBattleId = battleId;
+      }
+    }
+
     const label = aftermath.title || aftermath.scenarioId || 'Field Engagement';
-    const enemyLosses = Math.max(0, Math.round(aftermath.enemyLosses || 120));
-    const prisonersCaptured = Math.max(16, Math.round(enemyLosses * (aftermath.outcome === 'victory' ? 0.35 : 0.12)));
-    const nobleCaptives = Math.max(2, Math.round(prisonersCaptured * 0.14));
-    const triageSaveCount = Math.max(4, Math.min(s.logistics.blackBanner.wounded || 8, Math.ceil(Math.max(8, lossSync.woundedAdded) * 0.5)));
+    const enemyLosses = aftermath.enemyLosses;
+    const prisonersCaptured = aftermath.prisonersCaptured;
+    const nobleCaptives = aftermath.nobleCaptives;
     const nobleRansomBonusSM = nobleCaptives * 220;
+
+    // Calculate field triage strictly from actual wounded in the infirmary and actual available medicine & treasury
+    const bb = s.logistics.blackBanner;
+    const currentWounded = Math.max(0, Math.round(bb.wounded || 0));
+    const availableChests = Math.max(0, Math.round(bb.medicineChests || 0));
+    const availableSilver = Math.max(0, Math.round(s.economy.treasurySM || 0));
+    const basisWounded = lossSync.woundedAdded > 0 ? lossSync.woundedAdded : currentWounded;
+    const desiredTriageSave = currentWounded > 0
+      ? Math.min(currentWounded, Math.max(1, Math.ceil(basisWounded * 0.5)))
+      : 0;
+    const chestsNeeded = desiredTriageSave > 0 ? Math.min(2, Math.ceil(desiredTriageSave / 4)) : 0;
+    const affordableChests = Math.min(chestsNeeded, availableChests, Math.floor(availableSilver / 120));
+    const triageMedicineCost = affordableChests;
+    const triageSilverCostSM = affordableChests * 120;
+    const triageSaveCount = affordableChests > 0
+      ? Math.min(currentWounded, desiredTriageSave, affordableChests * 4)
+      : 0;
+
+    const choices = [];
+    if (currentWounded > 0 && triageSaveCount > 0 && triageMedicineCost > 0) {
+      choices.push({
+        id: 'field_triage',
+        label: 'Field Triage (Mistress Elowen & Blackthorne Infirmary)',
+        description: `Spend ${triageMedicineCost} Medicine Chest${triageMedicineCost === 1 ? '' : 's'} and ${triageSilverCostSM} SM in boiled spirits & suture linen to save ${triageSaveCount} wounded veteran${triageSaveCount === 1 ? '' : 's'} back into active Black Banner rolls.`,
+        effects: {
+          treasurySM: -triageSilverCostSM,
+          medicineChests: -triageMedicineCost,
+          woundedRecovered: triageSaveCount,
+          honour: 4,
+          mercy: 8
+        },
+        preview: `-${triageSilverCostSM} SM · -${triageMedicineCost} Medicine Chest${triageMedicineCost === 1 ? '' : 's'} · -${triageSaveCount} Wounded (+${triageSaveCount} Active Banner) · +4 Honour · +8 Mercy`
+      });
+    }
+
+    if (aftermath.outcome === 'victory' && nobleCaptives > 0) {
+      choices.push({
+        id: 'ransom_captives',
+        label: 'Ransom Noble Captives Under Heralds’ Seal',
+        description: `Exchange ${nobleCaptives} captured banneret${nobleCaptives === 1 ? '' : 's'} and knights through neutral chancery factors for silver indemnity.`,
+        effects: {
+          treasurySM: nobleRansomBonusSM,
+          honour: 0,
+          legality: 4
+        },
+        preview: `+${nobleRansomBonusSM.toLocaleString()} SM · +0 Honour (Neutral) · +4 Legality`
+      });
+    }
+
+    if (aftermath.outcome === 'victory' && prisonersCaptured > 0) {
+      choices.push({
+        id: 'parole_levies',
+        label: 'Parole Common Levies on Sworn Oath',
+        description: `Release ${prisonersCaptured} conscripted footm${prisonersCaptured === 1 ? 'an' : 'en'} on sworn oath never to bear arms north of Frostgate or Greybridge again.`,
+        effects: {
+          honour: 10,
+          mercy: 12,
+          legality: 4
+        },
+        preview: '+10 Honour · +12 Mercy · +4 Legality'
+      });
+      choices.push({
+        id: 'execute_oathbreakers',
+        label: 'Execute Oathbreakers Under Compact Law',
+        description: 'Enforce the iron border articles of the Black Warrant against armed trespassers who crossed the closed frontier.',
+        effects: {
+          dread: 14,
+          mercy: -10,
+          legality: 4
+        },
+        preview: '+14 Dread · -10 Mercy · +4 Legality'
+      });
+    }
+
+    if (aftermath.outcome === 'defeat' || prisonersCaptured === 0 || choices.length === 0) {
+      choices.push({
+        id: 'consolidate_ranks',
+        label: aftermath.outcome === 'victory'
+          ? 'Consolidate Field Lines & Muster Roll'
+          : 'Orderly Rearguard Withdrawal & Roll Call',
+        description: aftermath.outcome === 'victory'
+          ? 'Reform company standards, recover unbroken shafts from the field, and certify the engagement roll with Marshal Cedric Ravenshield.'
+          : 'Maintain rear-guard shield discipline, bring off the baggage wagons intact, and re-form the Banner along the defensible ridge.',
+        effects: aftermath.outcome === 'victory'
+          ? { legality: 4, honour: 2 }
+          : { legality: 2, honour: 1 },
+        preview: aftermath.outcome === 'victory'
+          ? '+4 Legality · +2 Honour'
+          : '+2 Legality · +1 Honour'
+      });
+    }
 
     s.politics.pendingBattleAftermath = {
       id: battleId,
       battleId,
       battleSequence: s.meta.battleSequence,
+      locationId: aftermath.locationId || null,
       title: label,
-      outcome: aftermath.outcome || 'victory',
+      outcome: aftermath.outcome,
       fatalities: lossSync.fatalities,
       permanentDeathsTotal: lossSync.permanentDeathsTotal,
       woundedAdded: lossSync.woundedAdded,
       currentWounded: s.logistics.blackBanner.wounded,
+      triageSaveCount,
+      triageMedicineCost,
+      triageSilverCostSM,
       enemyLosses,
       prisonersCaptured,
       nobleCaptives,
-      baseRansomCollectedSM: aftermath.ransomValueSM || 0,
+      baseRansomCollectedSM: aftermath.outcome === 'victory' ? aftermath.ransomValueSM : 0,
       resolved: false,
-      choices: [
-        {
-          id: 'field_triage',
-          label: 'Field Triage (Mistress Elowen & Blackthorne Infirmary)',
-          description: `Spend 2 Medicine Chests and 240 SM in boiled spirits & suture linen to save ${triageSaveCount} wounded veterans back into active Black Banner rolls.`,
-          effects: {
-            treasurySM: -240,
-            medicineChests: -2,
-            woundedRecovered: triageSaveCount,
-            honour: 4,
-            mercy: 8
-          },
-          preview: `-240 SM · -2 Medicine Chests · -${triageSaveCount} Wounded (+${triageSaveCount} Active Banner) · +4 Honour · +8 Mercy`
-        },
-        {
-          id: 'ransom_captives',
-          label: 'Ransom Noble Captives Under Heralds’ Seal',
-          description: `Exchange ${nobleCaptives} captured bannerets and knights through neutral chancery factors for silver indemnity.`,
-          effects: {
-            treasurySM: nobleRansomBonusSM,
-            honour: 0,
-            legality: 4
-          },
-          preview: `+${nobleRansomBonusSM.toLocaleString()} SM · +0 Honour (Neutral) · +4 Legality`
-        },
-        {
-          id: 'parole_levies',
-          label: 'Parole Common Levies on Sworn Oath',
-          description: `Release ${prisonersCaptured} conscripted footmen on sworn oath never to bear arms north of Frostgate or Greybridge again.`,
-          effects: {
-            honour: 10,
-            mercy: 12,
-            legality: 4
-          },
-          preview: '+10 Honour · +12 Mercy · +4 Legality'
-        },
-        {
-          id: 'execute_oathbreakers',
-          label: 'Execute Oathbreakers Under Compact Law',
-          description: 'Enforce the iron border articles of the Black Warrant against armed trespassers who crossed the closed frontier.',
-          effects: {
-            dread: 14,
-            mercy: -10,
-            legality: 4
-          },
-          preview: '+14 Dread · -10 Mercy · +4 Legality'
-        }
-      ]
+      choices
     };
 
-    const message = `${label}: ${String(aftermath.outcome || 'resolved').toUpperCase()} (${lossSync.fatalities} slain, ${lossSync.woundedAdded} wounded in infirmary, ${enemyLosses} enemy casualties, ${prisonersCaptured} prisoners captured, +${aftermath.ransomValueSM || 0} SM ransoms).`;
+    const message = `${label}: ${String(aftermath.outcome).toUpperCase()} (${lossSync.fatalities} slain, ${lossSync.woundedAdded} wounded in infirmary, ${enemyLosses} enemy casualties, ${prisonersCaptured} prisoners captured, +${aftermath.outcome === 'victory' ? aftermath.ransomValueSM : 0} SM ransoms).`;
     recordBattleCausalImpact(s, this.graph, aftermath);
     this.logChronicle('Tactical Battle', message);
     this.evaluateCampaignEndings();
@@ -1951,30 +2034,71 @@ export class GameSimulation {
     const s = this.state;
     const pending = s.politics.pendingBattleAftermath;
     if (!pending || pending.resolved) {
-      return { ok: false, message: 'No pending battle aftermath decision.' };
+      return { ok: false, reason: 'no_pending_aftermath', message: 'No pending battle aftermath decision.' };
     }
     const choice = (pending.choices || []).find(c => c.id === choiceId);
     if (!choice) {
-      return { ok: false, message: 'Invalid post-battle aftermath decision.' };
+      return { ok: false, reason: 'invalid_choice', message: 'Invalid post-battle aftermath decision.' };
     }
     const eff = choice.effects || {};
     const bb = s.logistics.blackBanner;
-    if ((eff.treasurySM || 0) < 0 && s.economy.treasurySM + eff.treasurySM < 0) {
-      return { ok: false, message: `Insufficient treasury (${Math.abs(eff.treasurySM)} SM required for field triage).` };
-    }
-    if ((eff.medicineChests || 0) < 0 && (bb.medicineChests || 0) + eff.medicineChests < 0) {
-      return { ok: false, message: 'Insufficient Medicine Chests in baggage train for field triage.' };
-    }
 
-    if (eff.treasurySM) s.economy.treasurySM += eff.treasurySM;
-    if (eff.medicineChests) bb.medicineChests = Math.max(0, (bb.medicineChests || 0) + eff.medicineChests);
-    if (eff.woundedRecovered) {
-      const actualSaved = Math.min(bb.wounded || 0, eff.woundedRecovered);
-      bb.wounded = Math.max(0, (bb.wounded || 0) - actualSaved);
-      bb.mobilizedStrength = Math.min(bb.totalSworn, bb.mobilizedStrength + actualSaved);
+    if (choice.id === 'field_triage') {
+      const liveWounded = Math.max(0, Math.round(bb.wounded || 0));
+      if (liveWounded <= 0) {
+        return {
+          ok: false,
+          reason: 'no_wounded_to_triage',
+          message: 'No wounded soldiers remain in the infirmary for field triage.'
+        };
+      }
+      const targetRecover = Math.min(liveWounded, Math.max(1, Math.round(eff.woundedRecovered || pending.triageSaveCount || 0)));
+      const chestsRequired = Math.min(2, Math.ceil(targetRecover / 4));
+      const silverRequired = chestsRequired * 120;
+      if ((bb.medicineChests || 0) < chestsRequired) {
+        return {
+          ok: false,
+          reason: 'insufficient_medicine_chests',
+          message: 'Insufficient Medicine Chests in baggage train for field triage.'
+        };
+      }
+      if ((s.economy.treasurySM || 0) < silverRequired) {
+        return {
+          ok: false,
+          reason: 'insufficient_treasury',
+          message: `Insufficient treasury (${silverRequired} SM required for field triage).`
+        };
+      }
+      applyTreasuryDelta(s.economy, -silverRequired);
+      bb.medicineChests = Math.max(0, (bb.medicineChests || 0) - chestsRequired);
+      bb.wounded = Math.max(0, liveWounded - targetRecover);
+      bb.mobilizedStrength = Math.min(bb.totalSworn, bb.mobilizedStrength + targetRecover);
       reconcileBlackBannerCompanies(bb);
       this.awardSkillXp('medicine', 18);
+    } else {
+      if (choice.id === 'ransom_captives' && (pending.nobleCaptives || 0) <= 0) {
+        return { ok: false, reason: 'no_noble_captives', message: 'No noble captives available to ransom.' };
+      }
+      if ((choice.id === 'parole_levies' || choice.id === 'execute_oathbreakers') && (pending.prisonersCaptured || 0) <= 0) {
+        return { ok: false, reason: 'no_prisoners_captured', message: 'No captured prisoners available for disposition.' };
+      }
+      if ((eff.treasurySM || 0) < 0 && s.economy.treasurySM + eff.treasurySM < 0) {
+        return { ok: false, reason: 'insufficient_treasury', message: `Insufficient treasury (${Math.abs(eff.treasurySM)} SM required).` };
+      }
+      if ((eff.medicineChests || 0) < 0 && (bb.medicineChests || 0) + eff.medicineChests < 0) {
+        return { ok: false, reason: 'insufficient_medicine_chests', message: 'Insufficient Medicine Chests in baggage train.' };
+      }
+      if (eff.treasurySM) applyTreasuryDelta(s.economy, eff.treasurySM);
+      if (eff.medicineChests) bb.medicineChests = Math.max(0, (bb.medicineChests || 0) + eff.medicineChests);
+      if (eff.woundedRecovered) {
+        const actualSaved = Math.min(bb.wounded || 0, eff.woundedRecovered);
+        bb.wounded = Math.max(0, (bb.wounded || 0) - actualSaved);
+        bb.mobilizedStrength = Math.min(bb.totalSworn, bb.mobilizedStrength + actualSaved);
+        reconcileBlackBannerCompanies(bb);
+        this.awardSkillXp('medicine', 18);
+      }
     }
+
     if (eff.honour) s.morality.honour = Math.max(-100, Math.min(100, s.morality.honour + eff.honour));
     if (eff.legality) s.morality.legality = Math.max(-100, Math.min(100, s.morality.legality + eff.legality));
     if (eff.dread) s.morality.dread = Math.max(-100, Math.min(100, s.morality.dread + eff.dread));

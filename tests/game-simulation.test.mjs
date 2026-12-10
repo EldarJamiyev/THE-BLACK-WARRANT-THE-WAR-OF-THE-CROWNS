@@ -1729,6 +1729,7 @@ test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Bl
     playerCasualties: 10, // 3 permanent deaths (30%), 7 wounded
     enemyCasualties: 140,
     enemyPrisoners: 35,
+    nobleCaptives: 2,
     battleTitle: 'Vanguard Clash at Red Fords'
   });
   assert.equal(bb.permanentDeaths, 3, 'Permanent veteran deaths must be recorded separately from wounded');
@@ -6905,6 +6906,235 @@ test('111. 365-Day Full-Year Campaign Stability, Bounded Buffers & Save/Reload C
   assert.equal(reloaded.state.economy.treasurySM, sim365.state.economy.treasurySM);
   assert.equal(reloaded.state.economy.grainStoresT, sim365.state.economy.grainStoresT);
 });
+
+test('112. Authoritative Tactical Battle-to-Campaign Aftermath Contract: Zero Fabricated Counts, Defeat Rules, Field Triage Resource Bounds & Atomic Validation', async () => {
+  const { normalizeBattleAftermathResult } = await import('../game/tactical-battle.js');
+
+  // 1) Atomic rejection of invalid or incomplete battle payloads BEFORE any state mutation
+  const simInvalid = new GameSimulation({ seed: 11201 });
+  const seqBefore = simInvalid.state.meta.battleSequence || 0;
+  const treasuryBeforeInvalid = simInvalid.state.economy.treasurySM;
+  const strengthBeforeInvalid = simInvalid.state.logistics.blackBanner.mobilizedStrength;
+
+  assert.equal(simInvalid.applyBattleAftermath(null).ok, false);
+  assert.equal(simInvalid.applyBattleAftermath({ outcome: 'unknown_outcome', playerLosses: 5 }).ok, false);
+  assert.equal(simInvalid.applyBattleAftermath({ outcome: 'victory' }).ok, false, 'Stub payload with zero combat metrics must be rejected');
+  assert.equal(simInvalid.applyBattleAftermath({ outcome: 'victory', playerLosses: -4, enemyLosses: 10 }).ok, false, 'Negative casualty count must be rejected');
+  assert.equal(simInvalid.applyBattleAftermath({ outcome: 'victory', playerLosses: 5, fatalities: 4, woundedRecoverable: 4 }).ok, false, 'Inconsistent fatalities+wounded > playerLosses must be rejected');
+  assert.equal(simInvalid.state.meta.battleSequence || 0, seqBefore, 'Rejected payloads must never increment battleSequence');
+  assert.equal((simInvalid.state.meta.appliedBattleIds || []).length, 0, 'Rejected payloads must never mutate appliedBattleIds');
+  assert.equal(simInvalid.state.economy.treasurySM, treasuryBeforeInvalid);
+  assert.equal(simInvalid.state.logistics.blackBanner.mobilizedStrength, strengthBeforeInvalid);
+
+  // 2) Real TacticalBattleEngine victory with casualties, wounded, prisoners, noble captives, and ransom
+  const simRealWin = new GameSimulation({ seed: 11202 });
+  const engWin = new TacticalBattleEngine({ scenarioId: 'frostgate_pass', locationId: 'frostgate', battleSequence: 1 });
+  // Inflict deterministic casualties on player & enemy units (leaving surviving enemy elite units so prisoners & nobles are captured)
+  engWin.units.find(u => u.id === 'p_1').men = Math.max(0, engWin.units.find(u => u.id === 'p_1').maxMen - 12);
+  engWin.units.find(u => u.id === 'e_1').men = 10;
+  engWin.units.find(u => u.id === 'e_2').men = 24; // surviving heavy infantry
+  engWin.units.find(u => u.id === 'e_3').men = 18; // surviving cavalry
+  engWin.units.find(u => u.id === 'e_4').men = 0;
+  engWin.finishBattle('victory');
+
+  assert.equal(engWin.aftermath.playerLosses, 12);
+  assert.ok(engWin.aftermath.prisonersTaken > 0 && engWin.aftermath.prisonersTaken <= engWin.aftermath.enemyRemaining, 'Prisoners taken must never exceed surviving enemy troops');
+  assert.ok(engWin.aftermath.nobleCaptives > 0 && engWin.aftermath.nobleCaptives <= engWin.aftermath.prisonersTaken);
+  const resRealWin = simRealWin.applyBattleAftermath(engWin.aftermath);
+  assert.equal(resRealWin.ok, true);
+  assert.equal(simRealWin.state.politics.pendingBattleAftermath.enemyLosses, engWin.aftermath.enemyLosses);
+  assert.equal(simRealWin.state.politics.pendingBattleAftermath.prisonersCaptured, engWin.aftermath.prisonersTaken);
+  assert.equal(simRealWin.state.politics.pendingBattleAftermath.nobleCaptives, engWin.aftermath.nobleCaptives);
+
+  // 3) Victory with explicit ZERO enemy losses, ZERO prisoners, ZERO player casualties, and ZERO wounded
+  const simZero = new GameSimulation({ seed: 11203 });
+  const resZero = simZero.applyBattleAftermath({
+    outcome: 'victory',
+    scenarioId: 'blackfen_bridge',
+    title: 'Bloodless Stand at Blackfen',
+    playerLosses: 0,
+    woundedRecoverable: 0,
+    fatalities: 0,
+    enemyLosses: 0,
+    enemyRemaining: 0,
+    prisonersTaken: 0,
+    nobleCaptives: 0,
+    ransomValueSM: 0
+  });
+  assert.equal(resZero.ok, true);
+  const pendZero = simZero.state.politics.pendingBattleAftermath;
+  assert.equal(pendZero.enemyLosses, 0, 'Explicit 0 enemyLosses must remain 0 (never fallback to 120)');
+  assert.equal(pendZero.prisonersCaptured, 0, 'Explicit 0 prisoners must remain 0 (never fallback to 16)');
+  assert.equal(pendZero.nobleCaptives, 0, 'Explicit 0 nobleCaptives must remain 0 (never fallback to 2)');
+  assert.equal(pendZero.triageSaveCount, 0, 'Zero wounded must result in 0 triageSaveCount');
+  const zeroChoiceIds = pendZero.choices.map(c => c.id);
+  assert.equal(zeroChoiceIds.includes('field_triage'), false, 'Field Triage must not be offered when 0 soldiers are wounded');
+  assert.equal(zeroChoiceIds.includes('ransom_captives'), false, 'Ransom must not be offered when 0 noble captives exist');
+  assert.equal(zeroChoiceIds.includes('parole_levies'), false, 'Parole must not be offered when 0 prisoners were taken');
+  assert.equal(zeroChoiceIds.includes('execute_oathbreakers'), false, 'Execution must not be offered when 0 prisoners were taken');
+  assert.equal(zeroChoiceIds.includes('consolidate_ranks'), true, 'Consolidate ranks option must be available when no captives/wounded exist');
+
+  // 4) Victory with common prisoners only (no noble captives fabricated from percentage!)
+  const simCommonOnly = new GameSimulation({ seed: 11204 });
+  simCommonOnly.applyBattleAftermath({
+    outcome: 'victory',
+    title: 'Skirmish of Common Footmen',
+    playerLosses: 0,
+    enemyLosses: 40,
+    prisonersTaken: 12,
+    nobleCaptives: 0,
+    ransomValueSM: 0
+  });
+  const pendCommon = simCommonOnly.state.politics.pendingBattleAftermath;
+  assert.equal(pendCommon.prisonersCaptured, 12);
+  assert.equal(pendCommon.nobleCaptives, 0, 'Common prisoners without noble data must have 0 nobleCaptives');
+  const commonChoices = pendCommon.choices.map(c => c.id);
+  assert.equal(commonChoices.includes('ransom_captives'), false, 'ransom_captives must be omitted when nobleCaptives === 0');
+  assert.equal(commonChoices.includes('parole_levies'), true);
+  assert.equal(commonChoices.includes('execute_oathbreakers'), true);
+
+  // 5) Real TacticalBattleEngine defeat: zero prisoners, zero noble captives, zero ransom credit
+  const simDefeat = new GameSimulation({ seed: 11205 });
+  const treasBeforeDefeat = simDefeat.state.economy.treasurySM;
+  const engDefeat = new TacticalBattleEngine({ scenarioId: 'frostgate_pass', locationId: 'frostgate', battleSequence: 2 });
+  for (const u of engDefeat.units.filter(x => x.side === 'player')) {
+    u.men = Math.max(0, u.maxMen - 5);
+  }
+  engDefeat.finishBattle('defeat');
+  assert.equal(engDefeat.aftermath.prisonersTaken, 0, 'Defeat must produce 0 prisonersTaken');
+  assert.equal(engDefeat.aftermath.nobleCaptives, 0, 'Defeat must produce 0 nobleCaptives');
+  assert.equal(engDefeat.aftermath.ransomValueSM, 0, 'Defeat must produce 0 ransomValueSM');
+  simDefeat.applyBattleAftermath(engDefeat.aftermath);
+  const pendDefeat = simDefeat.state.politics.pendingBattleAftermath;
+  assert.equal(pendDefeat.outcome, 'defeat');
+  assert.equal(pendDefeat.prisonersCaptured, 0);
+  assert.equal(pendDefeat.nobleCaptives, 0);
+  assert.equal(simDefeat.state.economy.treasurySM, treasBeforeDefeat, 'Defeat must never credit ransom silver');
+  assert.equal(pendDefeat.choices.some(c => c.id === 'ransom_captives' || c.id === 'parole_levies' || c.id === 'execute_oathbreakers'), false, 'Defeat must offer zero prisoner disposition options');
+
+  // 6) Partial wounded recovery (2 wounded -> 1 chest / 120 SM / recovers exactly 2, never 4)
+  const simPartialTriage = new GameSimulation({ seed: 11206 });
+  simPartialTriage.applyBattleAftermath({
+    outcome: 'victory',
+    title: 'Outpost Patrol Clash',
+    playerLosses: 3,
+    woundedRecoverable: 2,
+    fatalities: 1,
+    enemyLosses: 15,
+    prisonersTaken: 0
+  });
+  const pendPartial = simPartialTriage.state.politics.pendingBattleAftermath;
+  assert.equal(pendPartial.currentWounded, 2);
+  assert.equal(pendPartial.triageSaveCount, 1, 'Half of 2 wounded rounded up is 1 recoverable by immediate triage');
+  assert.equal(pendPartial.triageMedicineCost, 1, '1 recoverable soldier requires 1 medicine chest, not 2');
+  assert.equal(pendPartial.triageSilverCostSM, 120, '1 medicine chest triage costs 120 SM, not 240 SM');
+  const chestsBeforePartial = simPartialTriage.state.logistics.blackBanner.medicineChests;
+  const silverBeforePartial = simPartialTriage.state.economy.treasurySM;
+  const resTriagePartial = simPartialTriage.resolveBattleAftermath('field_triage');
+  assert.equal(resTriagePartial.ok, true);
+  assert.equal(simPartialTriage.state.logistics.blackBanner.wounded, 1);
+  assert.equal(simPartialTriage.state.logistics.blackBanner.medicineChests, chestsBeforePartial - 1);
+  assert.equal(simPartialTriage.state.economy.treasurySM, silverBeforePartial - 120);
+
+  // 7) Insufficient medicine chests and insufficient treasury guards during field triage resolution
+  const simResourceGuard = new GameSimulation({ seed: 11207 });
+  simResourceGuard.applyBattleAftermath({
+    outcome: 'victory',
+    title: 'River Crossing Skirmish',
+    playerLosses: 10,
+    woundedRecoverable: 8,
+    fatalities: 2,
+    enemyLosses: 30,
+    prisonersTaken: 6
+  });
+  // Deplete medicine chests before resolving
+  simResourceGuard.state.logistics.blackBanner.medicineChests = 0;
+  const noMedRes = simResourceGuard.resolveBattleAftermath('field_triage');
+  assert.equal(noMedRes.ok, false);
+  assert.equal(noMedRes.reason, 'insufficient_medicine_chests');
+  assert.ok(simResourceGuard.state.politics.pendingBattleAftermath, 'Failed triage must leave pendingBattleAftermath unresolved');
+
+  // Restore medicine chests but deplete treasury below required silver
+  simResourceGuard.state.logistics.blackBanner.medicineChests = 4;
+  simResourceGuard.state.economy.treasurySM = 50;
+  const noSilverRes = simResourceGuard.resolveBattleAftermath('field_triage');
+  assert.equal(noSilverRes.ok, false);
+  assert.equal(noSilverRes.reason, 'insufficient_treasury');
+  assert.equal(simResourceGuard.state.logistics.blackBanner.medicineChests, 4, 'Failed triage due to treasury must not consume medicine chests');
+
+  // 8) Save/reload with unresolved pendingBattleAftermath followed by resolution + company reconciliation check
+  simResourceGuard.state.economy.treasurySM = 500;
+  const snapPending = simResourceGuard.exportSnapshot();
+  const simRestored = new GameSimulation({ seed: 11207 });
+  simRestored.importSnapshot(snapPending);
+  assert.ok(simRestored.state.politics.pendingBattleAftermath);
+  const resolveRestored = simRestored.resolveBattleAftermath('field_triage');
+  assert.equal(resolveRestored.ok, true);
+  assert.equal(simRestored.state.politics.pendingBattleAftermath, null);
+  const bbRestored = simRestored.state.logistics.blackBanner;
+  const companySwornSum = bbRestored.companies.reduce((s, c) => s + c.sworn, 0);
+  assert.equal(bbRestored.totalSworn, 1000 - bbRestored.permanentDeaths);
+  assert.equal(companySwornSum, bbRestored.fieldBillets, 'Company sworn totals must reconcile exactly with fieldBillets');
+  assert.equal(normalizeBattleAftermathResult({ outcome: 'victory', enemyRemaining: 5, prisonersTaken: 20 }).aftermath.prisonersCaptured, 5, 'Prisoners must be clamped to enemyRemaining');
+});
+
+test('113. Personality-Driven NPC Utility Priority Differentiation, Prior-Outcome Feedback Pivots & Escalating Repetition Decay', async () => {
+  const {
+    evaluateNpcUtilityCandidates,
+    getDirectedRelationship
+  } = await import('../game/living-realm.js');
+
+  const sim = new GameSimulation({ seed: 11301 });
+  const lr = sim.state.livingRealm;
+
+  // 1) Compare Paranoid/Covert Actor vs Honorable Actor under identical conspiracy opportunity
+  const cassian = lr.npcAgents.cassian_garamov;
+  assert.ok(cassian, 'cassian_garamov must exist in npcAgents');
+  cassian.traitVector.ambition = 86;
+  cassian.traitVector.paranoia = 82;
+  cassian.traitVector.honor = 34;
+  lr.polityPolitics.garamov_domain.conspiracyPressure = 42;
+  getDirectedRelationship(sim.state, 'cassian_garamov', 'eldar_garamov').loyalty = 35;
+
+  const paranoidEval = evaluateNpcUtilityCandidates(sim.state, 'cassian_garamov', sim.graph);
+  const paranoidConsp = paranoidEval?.consideredCandidates?.find(c => c.actionType === 'FOMENT_CONSPIRACY');
+  assert.ok(paranoidConsp, 'High-ambition paranoid actor must evaluate FOMENT_CONSPIRACY');
+  assert.ok(paranoidConsp.factors.includes('paranoid_covert_preference'), 'High paranoia + ambition must record paranoid_covert_preference');
+
+  // Now shift the exact same actor to high honor & low paranoia: FOMENT_CONSPIRACY score must drop sharply
+  cassian.traitVector.paranoia = 25;
+  cassian.traitVector.honor = 88;
+  const honorableEval = evaluateNpcUtilityCandidates(sim.state, 'cassian_garamov', sim.graph);
+  const honorableConsp = honorableEval?.consideredCandidates?.find(c => c.actionType === 'FOMENT_CONSPIRACY');
+  assert.ok(honorableConsp.score < paranoidConsp.score - 25, `High-honor actor must score FOMENT_CONSPIRACY significantly lower (${honorableConsp.score} vs ${paranoidConsp.score})`);
+
+  // 2) Strategic Pivot After Pact Rebuff: when a proposed pact is rejected, PROPOSE_PACT drops and TRADE_EMBARGO rises
+  const simPivot = new GameSimulation({ seed: 11302 });
+  const varkhanRel = getDirectedRelationship(simPivot.state, 'darius_varkhan', 'eldar_garamov');
+  Object.assign(varkhanRel, { trust: 54, rivalry: 54, respect: 52 });
+  const beforeRebuff = evaluateNpcUtilityCandidates(simPivot.state, 'darius_varkhan', simPivot.graph);
+  const pactScoreBefore = beforeRebuff.consideredCandidates.find(c => c.actionType === 'PROPOSE_PACT')?.score ?? 0;
+  const embargoScoreBefore = beforeRebuff.consideredCandidates.find(c => c.actionType === 'TRADE_EMBARGO')?.score ?? 0;
+
+  // Record a rejected diplomatic pact from darius_varkhan's polity
+  simPivot.state.livingRealm.diplomaticPacts.push({
+    id: 'pact_rejected_test',
+    label: 'Rejected Charter',
+    parties: [simPivot.state.livingRealm.npcAgents.darius_varkhan.polityId, 'garamov_domain'],
+    type: 'non_aggression',
+    status: 'rejected',
+    proposedBy: 'darius_varkhan',
+    proposedPolityId: simPivot.state.livingRealm.npcAgents.darius_varkhan.polityId
+  });
+  const afterRebuff = evaluateNpcUtilityCandidates(simPivot.state, 'darius_varkhan', simPivot.graph);
+  const pactCandAfter = afterRebuff.consideredCandidates.find(c => c.actionType === 'PROPOSE_PACT');
+  const embargoCandAfter = afterRebuff.consideredCandidates.find(c => c.actionType === 'TRADE_EMBARGO');
+  assert.ok(pactCandAfter.factors.includes('prior_pact_rebuffed'), 'Rejected pact must attach prior_pact_rebuffed factor');
+  assert.ok(embargoCandAfter.factors.includes('pivoted_after_pact_rebuff'), 'Rejected pact must attach pivoted_after_pact_rebuff factor to TRADE_EMBARGO');
+  assert.ok(pactCandAfter.score < pactScoreBefore - 10, 'PROPOSE_PACT utility must drop after a prior pact rejection');
+  assert.ok(embargoCandAfter.score > embargoScoreBefore + 5, 'TRADE_EMBARGO utility must rise after a prior pact rejection');
+});
+
 
 
 
