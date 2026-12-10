@@ -591,6 +591,7 @@ export const INITIAL_DIRECTED_EDGES = Object.freeze([
 const INITIAL_DIPLOMATIC_PACTS = Object.freeze([
   {
     id: 'pact_garamov_compact',
+    label: 'Ancient Garamov Compact: 565 km closed frontier & mutual non-encroachment.',
     parties: ['garamov_domain', 'garam'],
     type: 'non_aggression',
     status: 'active',
@@ -601,6 +602,7 @@ const INITIAL_DIPLOMATIC_PACTS = Object.freeze([
   },
   {
     id: 'pact_goldmere_grain_charter',
+    label: 'River-and-Pass Grain Charter guaranteeing silver settlement at Frostgate Yard.',
     parties: ['garamov_domain', 'ordel'],
     type: 'alliance',
     status: 'active',
@@ -611,6 +613,7 @@ const INITIAL_DIPLOMATIC_PACTS = Object.freeze([
   },
   {
     id: 'pact_valedorn_ashen_rivalry',
+    label: 'Contested Ironvale & Southern March tariff rivalry following Aldric III’s death.',
     parties: ['valedorn', 'ashen'],
     type: 'rivalry',
     status: 'active',
@@ -621,6 +624,7 @@ const INITIAL_DIPLOMATIC_PACTS = Object.freeze([
   },
   {
     id: 'pact_garam_valedorn_tension',
+    label: 'Northern Crowns dispute Valedorn regency summons during winter interregnum.',
     parties: ['garam', 'valedorn'],
     type: 'rivalry',
     status: 'active',
@@ -631,6 +635,7 @@ const INITIAL_DIPLOMATIC_PACTS = Object.freeze([
   },
   {
     id: 'pact_veiled_court_conspiracy',
+    label: 'Unverified Veiled Court back-channel touching Upper Keep ciphers (Odran Voss watch).',
     parties: ['garamov_domain', 'valedorn'],
     type: 'secret_conspiracy',
     status: 'active',
@@ -2801,18 +2806,23 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         p.parties.includes(agent.polityId) &&
         p.parties.includes('garamov_domain')
     );
+    const economicPressureForPact = Boolean((pol && pol.treasurySolvency < 55) || (localSettlement?.scarcityLevel || 0) >= 30);
+    const pragmaticMerchantOverride = !betrayedByDomain && (traits.pragmatism || 50) >= 70 && goalWeight('wealth') >= 55 && economicPressureForPact;
+    const minPactTrust = betrayedByDomain ? 62 : (pragmaticMerchantOverride ? 38 : 50);
     if (
       agent.polityId !== 'garamov_domain' &&
       !hasActiveOrPendingPact &&
       !isEventOnCooldown(state, pactCooldownKey) &&
       relToEldar &&
-      relToEldar.trust >= (betrayedByDomain ? 62 : 50)
+      relToEldar.trust >= minPactTrust
     ) {
       const knowsScarcity = knownText.includes('grain') || knownText.includes('scarcity') || knownText.includes('winter') || knownText.includes('succession') || knownText.includes('harvest');
       const solvencyUrgency = pol && pol.treasurySolvency < 55 ? 12 : 0;
       const localScarcityUrgency = (localSettlement?.scarcityLevel || 0) >= 32 && (traits.pragmatism || 50) >= 65 ? 10 : 0;
       const honorBonus = (traits.honor || 50) >= 72 ? 8 : 0;
-      const score = goalWeight('wealth') * 0.45 + traits.diplomacy * 0.45 + traits.pragmatism * 0.34 + (knowsScarcity ? 14 : 0) + solvencyUrgency + localScarcityUrgency + honorBonus - relToEldar.rivalry * 0.32 - (betrayedByDomain ? 16 : 0) - repeatPenalty('PROPOSE_PACT') - postureOscillationPenalty('PROPOSE_PACT');
+      // Proud martial commanders resist concessions to leaders they do not respect
+      const martialPridePenalty = (traits.martial || 50) >= 75 && (traits.honor || 50) >= 65 && (relToEldar.respect ?? 50) < 50 ? 16 : 0;
+      const score = goalWeight('wealth') * 0.45 + traits.diplomacy * 0.45 + traits.pragmatism * 0.34 + (knowsScarcity ? 14 : 0) + solvencyUrgency + localScarcityUrgency + honorBonus - martialPridePenalty - relToEldar.rivalry * 0.32 - (betrayedByDomain ? 16 : 0) - repeatPenalty('PROPOSE_PACT') - postureOscillationPenalty('PROPOSE_PACT');
       candidates.push({
         type: 'PROPOSE_PACT',
         score,
@@ -2821,7 +2831,9 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
           `diplomacy:${traits.diplomacy}`,
           `pragmatism:${traits.pragmatism}`,
           knowsScarcity ? 'epistemic_scarcity' : 'commercial_interest',
-          solvencyUrgency ? 'treasury_need' : null
+          solvencyUrgency ? 'treasury_need' : null,
+          pragmaticMerchantOverride && relToEldar.trust < 50 ? 'pragmatic_trade_override' : null,
+          martialPridePenalty ? 'martial_pride_resists_concession' : null
         ].filter(Boolean)
       });
     } else {
@@ -2839,7 +2851,9 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
     const conspCooldownKey = `consp_${agent.id}`;
     if (!isEventOnCooldown(state, conspCooldownKey) && (goalWeight('usurpation') >= 65 || traits.ambition >= 80)) {
       const knowsWeakness = knownText.includes('defeat') || knownText.includes('scarcity') || knownText.includes('unrest') || knownText.includes('veiled') || (pol && pol.conspiracyPressure >= 35);
-      const score = goalWeight('usurpation') * 0.55 + traits.ambition * 0.35 + (knowsWeakness ? 20 : 0) + paranoiaThreatSignal - traits.honor * 0.45 - honorRestraint - repeatPenalty('FOMENT_CONSPIRACY');
+      // Loyal advisers with low trust express principled dissent rather than plotting betrayal
+      const loyalDissentRestraint = agent.polityId === 'garamov_domain' && relToEldar && (relToEldar.loyalty ?? 50) >= 65 ? 20 : 0;
+      const score = goalWeight('usurpation') * 0.55 + traits.ambition * 0.35 + (knowsWeakness ? 20 : 0) + paranoiaThreatSignal - traits.honor * 0.45 - honorRestraint - loyalDissentRestraint - repeatPenalty('FOMENT_CONSPIRACY');
       candidates.push({
         type: 'FOMENT_CONSPIRACY',
         score,
@@ -2847,8 +2861,9 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         factors: [
           `ambition:${traits.ambition}`,
           `honor:${traits.honor}`,
-          knowsWeakness ? 'epistemic_weakness' : 'court_intrigue'
-        ]
+          knowsWeakness ? 'epistemic_weakness' : 'court_intrigue',
+          loyalDissentRestraint ? 'loyal_dissent_restraint' : null
+        ].filter(Boolean)
       });
     } else {
       ineligibleCandidates.push({
@@ -2949,6 +2964,75 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
       activeTreatyWithDomain: hasActiveTreatyWithDomain
     };
 
+    // Mechanics-grounded outcome model: computes distinct immediate and long-term outcomes + epistemic confidence
+    // directly from underlying state variables instead of a static percentage split of utility score.
+    const verifiedFactCount = ep.knownFacts?.length || 0;
+    const rumorCount = ep.knownRumors?.length || 0;
+    const epistemicConfidence = Math.round(clamp(
+      0.42 + (verifiedFactCount * 0.08) - (rumorCount > verifiedFactCount ? 0.06 : 0) + (localSettlement ? 0.08 : 0),
+      0.35,
+      0.95
+    ) * 100) / 100;
+    const evaluateActionOutcomeModel = (actionType) => {
+      const solvency = pol ? (pol.treasurySolvency ?? 60) : 60;
+      const unrest = localSettlement ? (localSettlement.unrest ?? 10) : 10;
+      const scarcity = localSettlement ? (localSettlement.scarcityLevel ?? 10) : 10;
+      const readinessDeficit = localSettlement ? Math.max(0, 100 - (localSettlement.garrisonReadiness ?? 80)) : 15;
+      const rivalry = relToEldar?.rivalry ?? 20;
+      const trust = relToEldar?.trust ?? 50;
+      switch (actionType) {
+        case 'TRADE_EMBARGO': {
+          // Immediate customs leverage (+rivalry pressure) offset by immediate -3 solvency cost
+          const immediate = round1(Math.max(-10, (rivalry * 0.25) - 6 + (solvency < 45 ? -5 : 2)));
+          // Long-term risk: sustained corridor friction drags solvency & invites retaliation
+          const longTerm = round1(solvency < 50 ? -8.5 : (rivalry >= 65 ? 9.5 : 3.0));
+          return { immediateOutcome: immediate, longTermOutcome: longTerm, confidence: epistemicConfidence, basis: 'solvency_vs_customs_leverage' };
+        }
+        case 'PROPOSE_PACT': {
+          // Immediate relief scales with local scarcity and treasury need; pending ratification lowers immediate certainty
+          const immediate = round1(4 + (scarcity * 0.18) + (solvency < 55 ? 5.5 : 1.5));
+          // Long-term 60-day winter corridor & diplomatic security payoff
+          const longTerm = round1(14 + (trust * 0.16) + ((traits.honor || 50) >= 70 ? 4 : 0) - (betrayedByDomain ? 9 : 0));
+          return { immediateOutcome: immediate, longTermOutcome: longTerm, confidence: epistemicConfidence, basis: '60d_corridor_charter_payoff' };
+        }
+        case 'FOMENT_CONSPIRACY': {
+          // Immediate +6 conspiracy pressure gain; long-term carries exposure/honor risk
+          const immediate = round1(6 + ((pol?.conspiracyPressure || 20) * 0.12));
+          const longTerm = round1((traits.ambition * 0.16) - (traits.honor * 0.14) - (honorRestraint > 0 ? 8 : 0));
+          return { immediateOutcome: immediate, longTermOutcome: longTerm, confidence: Math.round(Math.max(0.35, epistemicConfidence - 0.1) * 100) / 100, basis: 'conspiracy_pressure_vs_exposure_risk' };
+        }
+        case 'RALLY_GARRISON': {
+          // Concrete +6 readiness and -4 unrest immediate payoff; long-term deterrence scales with readiness deficit
+          const immediate = round1(6 + Math.min(8, unrest * 0.2));
+          const longTerm = round1(4 + Math.min(12, readinessDeficit * 0.25) + (scarcity >= 25 ? 3 : 0));
+          return { immediateOutcome: immediate, longTermOutcome: longTerm, confidence: Math.round(Math.min(0.95, epistemicConfidence + 0.08) * 100) / 100, basis: 'garrison_readiness_and_unrest_delta' };
+        }
+        case 'DEMAND_LEVERAGE': {
+          // Concrete +4 leverage gain immediately; long-term bargaining weight depends on standing & loyalty cost
+          const immediate = round1(4 + ((agent.leverageScore || 50) * 0.08));
+          const longTerm = round1(6 + ((traits.ambition || 50) * 0.12) - ((traits.honor || 50) >= 75 ? 3 : 0));
+          return { immediateOutcome: immediate, longTermOutcome: longTerm, confidence: epistemicConfidence, basis: 'council_leverage_projection' };
+        }
+        case 'PRESSURE_RIVAL_COURT': {
+          const immediate = round1(5 + ((traits.ambition || 50) * 0.08));
+          const longTerm = round1(4 + ((traits.pragmatism || 50) * 0.06) - 3);
+          return { immediateOutcome: immediate, longTermOutcome: longTerm, confidence: epistemicConfidence, basis: 'inter_court_rivalry_shift' };
+        }
+        case 'BROKER_COALITION': {
+          const immediate = round1(5 + ((traits.diplomacy || 50) * 0.08));
+          const longTerm = round1(11 + ((traits.diplomacy || 50) * 0.12));
+          return { immediateOutcome: immediate, longTermOutcome: longTerm, confidence: epistemicConfidence, basis: 'inter_court_coalition_stability' };
+        }
+        case 'WAIT_AND_OBSERVE':
+        default: {
+          // Zero immediate disruption; positive conservation value when solvency is strained or treaty honor applies
+          const immediate = round1(solvency < 45 ? 4.5 : 0);
+          const longTerm = round1((honorRestraint > 0 ? 12 : 4) + (solvency < 50 ? 6 : 2));
+          return { immediateOutcome: immediate, longTermOutcome: longTerm, confidence: epistemicConfidence, basis: 'capital_and_treaty_conservation' };
+        }
+      }
+    };
+
     // Single-pass top-1 selection with tiny deterministic tie-breaker from rng (zero Array.sort allocation)
     let chosen = null;
     for (let ci = 0; ci < candidates.length; ci++) {
@@ -2977,6 +3061,7 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         restraintReason = 'awaiting_prior_action_consequences';
       }
 
+      const restraintModel = evaluateActionOutcomeModel('WAIT_AND_OBSERVE');
       agent.lastActionType = 'WAIT_AND_OBSERVE';
       agent.lastDecisionReasoning = {
         actionType: 'WAIT_AND_OBSERVE',
@@ -2985,8 +3070,10 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         restraintThreshold: RESTRAINT_THRESHOLD,
         restraintReason,
         factors: chosen?.factors ? [`held_below_threshold:${chosen.type}`, ...chosen.factors] : [restraintReason],
-        immediateBenefit: 0,
-        longTermBenefit: round1(honorRestraint > 0 ? 18 : 12),
+        immediateBenefit: restraintModel.immediateOutcome,
+        longTermBenefit: restraintModel.longTermOutcome,
+        confidence: restraintModel.confidence,
+        outcomeBasis: restraintModel.basis,
         resourceImpact: 'conserve_treasury_and_political_capital',
         politicalRisk: 'minimal',
         competingGoals,
@@ -3298,13 +3385,16 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         PRESSURE_RIVAL_COURT: 'Deepen inter-court rivalry and contest rival influence.',
         BROKER_COALITION: 'Strengthen mutual inter-court trust and winter diplomatic coordination.'
       };
+      const actionModel = evaluateActionOutcomeModel(chosen.type);
       agent.lastDecisionReasoning = {
         actionType: chosen.type,
         chosenAction: chosen.type,
         score: chosen.score,
         factors: Array.isArray(chosen.factors) ? chosen.factors : [],
-        immediateBenefit: round1(chosen.score * 0.55),
-        longTermBenefit: round1(chosen.score * 0.45),
+        immediateBenefit: actionModel.immediateOutcome,
+        longTermBenefit: actionModel.longTermOutcome,
+        confidence: actionModel.confidence,
+        outcomeBasis: actionModel.basis,
         resourceImpact: resourceImpactByAction[chosen.type] || 'neutral',
         politicalRisk: riskByAction[chosen.type] || 'moderate',
         competingGoals,
@@ -4339,38 +4429,262 @@ export function migrateSaveStateToV4(parsed, graph) {
   return parsed;
 }
 
-/**
- * Deterministic 32-bit FNV-1a checksum over authoritative daily simulation scalars.
- */
-export function computeDailyStateChecksum(state) {
-  if (!state || typeof state !== 'object') return '00000000';
-  const eco = state.economy || {};
-  const log = state.logistics?.blackBanner || {};
-  const df = state.logistics?.domainForces || {};
-  const pp = state.logistics?.playerParty || {};
-  const electors = state.politics?.electors || [];
-  const tuple = [
-    state.meta?.totalDaysElapsed || 0,
-    state.meta?.totalHoursElapsed || 0,
-    Math.round((eco.treasurySM || 0) * 100),
-    Math.round((eco.debtSM || 0) * 100),
-    Math.round((eco.grainStoresT || 0) * 100),
-    Math.round((state.logistics?.equipment?.ironRepairStockT || 0) * 100),
-    log.mobilizedStrength || 0,
-    log.wounded || 0,
-    log.permanentDeaths || 0,
-    df.reservistsCalled || 0,
-    Math.round(pp.x || 0),
-    Math.round(pp.y || 0),
-    ...electors.map(e => Math.round(e.support || 0))
-  ].join('|');
+const TRANSIENT_STATE_KEYS = new Set([
+  '_cache',
+  'dirtyMask',
+  'selectorCache',
+  'uiFilters',
+  'renderCache',
+  'omniscientMapDebug',
+  'lastDailyChecksum',
+  'lastDomainFingerprints',
+  'lastInvariantStatus',
+  'invariantWarnings',
+  'savedAt',
+  'timestamp',
+  'guidanceLevel'
+]);
 
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < tuple.length; i++) {
-    hash ^= tuple.charCodeAt(i);
+function fnv1a32Hex(str, seed = 0x811c9dc5) {
+  let hash = seed >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    hash ^= str.charCodeAt(i);
     hash = Math.imul(hash, 0x01000193) >>> 0;
   }
   return hash.toString(16).padStart(8, '0');
+}
+
+function fnv1a64Hex(str) {
+  const hi = fnv1a32Hex(str, 0x811c9dc5);
+  const lo = fnv1a32Hex(str, 0x9e3779b1);
+  return `${hi}${lo}`;
+}
+
+/**
+ * Canonical, deterministic value normalizer for authoritative simulation state.
+ * Sorts object keys lexicographically, strips transient presentation caches,
+ * normalizes -0 / NaN / Infinity / typed arrays cleanly, and avoids circular hangs.
+ */
+export function canonicalizeAuthoritativeValue(value, seen = new WeakSet()) {
+  if (value === null || value === undefined) return null;
+  const t = typeof value;
+  if (t === 'boolean' || t === 'string') return value;
+  if (t === 'number') {
+    if (!Number.isFinite(value)) return '__NON_FINITE__';
+    if (Object.is(value, -0)) return 0;
+    return Math.round(value * 10000) / 10000;
+  }
+  if (t === 'function' || t === 'symbol') return null;
+  if (ArrayBuffer.isView(value)) {
+    return Array.from(value, v => (typeof v === 'number' && !Number.isFinite(v) ? '__NON_FINITE__' : (Object.is(v, -0) ? 0 : v)));
+  }
+  if (Array.isArray(value)) {
+    if (seen.has(value)) return '__CIRCULAR__';
+    seen.add(value);
+    const out = new Array(value.length);
+    for (let i = 0; i < value.length; i++) {
+      out[i] = canonicalizeAuthoritativeValue(value[i], seen);
+    }
+    seen.delete(value);
+    return out;
+  }
+  if (t === 'object') {
+    if (seen.has(value)) return '__CIRCULAR__';
+    seen.add(value);
+    const keys = Object.keys(value).sort();
+    const out = {};
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (TRANSIENT_STATE_KEYS.has(k) || k.startsWith('_')) continue;
+      const v = value[k];
+      if (v === undefined || typeof v === 'function' || typeof v === 'symbol') continue;
+      out[k] = canonicalizeAuthoritativeValue(v, seen);
+    }
+    seen.delete(value);
+    return out;
+  }
+  return null;
+}
+
+/**
+ * Extract the 6 authoritative simulation domains from unified campaign state,
+ * excluding transient presentation/UI caches.
+ */
+export function extractAuthoritativeDomains(state) {
+  if (!state || typeof state !== 'object') {
+    return {
+      campaign: null,
+      economy: null,
+      military: null,
+      politics: null,
+      livingRealm: null,
+      npcMemories: null
+    };
+  }
+  const meta = state.meta || {};
+  const lr = state.livingRealm || null;
+  return {
+    campaign: canonicalizeAuthoritativeValue({
+      meta: {
+        seed: meta.seed ?? 0,
+        rngCalls: meta.rngCalls ?? 0,
+        totalDaysElapsed: meta.totalDaysElapsed ?? 0,
+        totalHoursElapsed: meta.totalHoursElapsed ?? 0,
+        battlesWon: meta.battlesWon ?? 0,
+        battlesLost: meta.battlesLost ?? 0,
+        battleSequence: meta.battleSequence ?? 0,
+        appliedBattleIds: meta.appliedBattleIds || [],
+        ending: meta.ending || null,
+        schemaVersion: meta.schemaVersion ?? SAVE_SCHEMA_VERSION
+      },
+      clock: state.clock || null,
+      weather: state.weather || null,
+      morality: state.morality || null,
+      dynasty: state.dynasty || null,
+      skills: state.skills || null,
+      roguery: state.roguery || null,
+      quests: state.quests || []
+    }),
+    economy: canonicalizeAuthoritativeValue(state.economy || null),
+    military: canonicalizeAuthoritativeValue({
+      logistics: state.logistics || null,
+      parties: state.parties || []
+    }),
+    politics: canonicalizeAuthoritativeValue({
+      politics: state.politics || null,
+      dispatchResponses: state.dispatchResponses || {},
+      worldEvents: state.worldEvents || []
+    }),
+    livingRealm: canonicalizeAuthoritativeValue({
+      livingRealm: lr,
+      worldExpansion: state.worldExpansion || null,
+      intelligence: state.intelligence
+        ? {
+            lastKnownSightings: state.intelligence.lastKnownSightings || {},
+            anomalies: state.intelligence.anomalies || []
+          }
+        : null
+    }),
+    npcMemories: canonicalizeAuthoritativeValue({
+      npcMemories: state.npcMemories || {},
+      resolvedTopics: state.resolvedTopics || {}
+    })
+  };
+}
+
+/**
+ * Compute comprehensive 64-bit authoritative state fingerprint across all 6 simulation domains.
+ */
+export function computeAuthoritativeStateFingerprint(state) {
+  const domains = extractAuthoritativeDomains(state);
+  const domainHashes = {
+    campaign: fnv1a64Hex(JSON.stringify(domains.campaign)),
+    economy: fnv1a64Hex(JSON.stringify(domains.economy)),
+    military: fnv1a64Hex(JSON.stringify(domains.military)),
+    politics: fnv1a64Hex(JSON.stringify(domains.politics)),
+    livingRealm: fnv1a64Hex(JSON.stringify(domains.livingRealm)),
+    npcMemories: fnv1a64Hex(JSON.stringify(domains.npcMemories))
+  };
+  const composite = [
+    domainHashes.campaign,
+    domainHashes.economy,
+    domainHashes.military,
+    domainHashes.politics,
+    domainHashes.livingRealm,
+    domainHashes.npcMemories
+  ].join('|');
+  return {
+    fullHash: fnv1a64Hex(composite),
+    checksum8: fnv1a32Hex(composite),
+    domains: domainHashes
+  };
+}
+
+function findFirstJsonDiff(a, b, path = '') {
+  if (a === b) return null;
+  if (a === null || b === null || typeof a !== typeof b) {
+    return { path: path || '$', valueA: a, valueB: b };
+  }
+  if (Array.isArray(a) || Array.isArray(b)) {
+    if (!Array.isArray(a) || !Array.isArray(b)) {
+      return { path: path || '$', valueA: a, valueB: b };
+    }
+    const maxLen = Math.max(a.length, b.length);
+    for (let i = 0; i < maxLen; i++) {
+      if (i >= a.length) return { path: `${path}[${i}]`, valueA: undefined, valueB: b[i] };
+      if (i >= b.length) return { path: `${path}[${i}]`, valueA: a[i], valueB: undefined };
+      const sub = findFirstJsonDiff(a[i], b[i], `${path}[${i}]`);
+      if (sub) return sub;
+    }
+    return null;
+  }
+  if (typeof a === 'object') {
+    const keys = Array.from(new Set([...Object.keys(a), ...Object.keys(b)])).sort();
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      const nextPath = path ? `${path}.${k}` : k;
+      if (!(k in a)) return { path: nextPath, valueA: undefined, valueB: b[k] };
+      if (!(k in b)) return { path: nextPath, valueA: a[k], valueB: undefined };
+      const sub = findFirstJsonDiff(a[k], b[k], nextPath);
+      if (sub) return sub;
+    }
+    return null;
+  }
+  return { path: path || '$', valueA: a, valueB: b };
+}
+
+/**
+ * Compare two campaign states across all 6 authoritative domains and pinpoint the exact
+ * first divergent domain and nested property path when any discrepancy occurs.
+ */
+export function diffAuthoritativeStates(stateA, stateB) {
+  const domA = extractAuthoritativeDomains(stateA);
+  const domB = extractAuthoritativeDomains(stateB);
+  const fpA = computeAuthoritativeStateFingerprint(stateA);
+  const fpB = computeAuthoritativeStateFingerprint(stateB);
+  const domainOrder = ['campaign', 'economy', 'military', 'politics', 'livingRealm', 'npcMemories'];
+
+  if (fpA.fullHash === fpB.fullHash) {
+    return {
+      identical: true,
+      dayA: (stateA?.meta?.totalDaysElapsed || 0) + 1,
+      dayB: (stateB?.meta?.totalDaysElapsed || 0) + 1,
+      firstDivergentDomain: null,
+      firstDivergentPath: null,
+      valueA: null,
+      valueB: null,
+      divergentDomains: [],
+      domainHashesA: fpA.domains,
+      domainHashesB: fpB.domains,
+      summary: 'Authoritative gameplay states are bit-for-bit identical across all 6 domains.'
+    };
+  }
+
+  const divergentDomains = domainOrder.filter(d => fpA.domains[d] !== fpB.domains[d]);
+  const firstDomain = divergentDomains[0] || domainOrder[0];
+  const diff = findFirstJsonDiff(domA[firstDomain], domB[firstDomain], firstDomain);
+  return {
+    identical: false,
+    dayA: (stateA?.meta?.totalDaysElapsed || 0) + 1,
+    dayB: (stateB?.meta?.totalDaysElapsed || 0) + 1,
+    firstDivergentDomain: firstDomain,
+    firstDivergentPath: diff?.path || firstDomain,
+    valueA: diff?.valueA,
+    valueB: diff?.valueB,
+    divergentDomains,
+    domainHashesA: fpA.domains,
+    domainHashesB: fpB.domains,
+    summary: `Divergence detected in domain "${firstDomain}" at "${diff?.path || firstDomain}" (Day ${((stateA?.meta?.totalDaysElapsed || 0) + 1)} vs Day ${((stateB?.meta?.totalDaysElapsed || 0) + 1)}).`
+  };
+}
+
+/**
+ * Deterministic 32-bit FNV-1a checksum (8-char hex) computed over ALL 6 authoritative
+ * simulation domain fingerprints (campaign, economy, military, politics, livingRealm, npcMemories).
+ */
+export function computeDailyStateChecksum(state) {
+  if (!state || typeof state !== 'object') return '00000000';
+  return computeAuthoritativeStateFingerprint(state).checksum8;
 }
 
 /**

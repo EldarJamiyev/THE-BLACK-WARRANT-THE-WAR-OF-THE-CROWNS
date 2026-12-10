@@ -145,12 +145,24 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
       </div>
 
       <div class="intel-subhead" data-loc-section="overview">1. Overview</div>
+      ${loc.roleEmphasis ? `
+        <div class="intel-row-item" data-testid="loc-role-emphasis" data-role-profile="${esc(loc.roleEmphasis.profile)}" style="margin-bottom:8px">
+          <div class="intel-row-title">
+            <strong>${esc(loc.roleEmphasis.label)}</strong>
+          </div>
+          <div class="intel-row-sub">${esc(loc.roleEmphasis.summary)}</div>
+        </div>
+      ` : ''}
       ${loc.description ? `<p class="loc-dossier-desc">${esc(loc.description)}</p>` : ''}
       <div class="loc-kv-grid tabular">
-        <div><small>Population</small><strong>${loc.population.toLocaleString()}</strong></div>
-        <div><small>Fortification</small><strong>Tier ${loc.fortLevel} / 5</strong></div>
-        <div><small>Garrison</small><strong>${loc.garrison.toLocaleString()}</strong></div>
-        <div><small>Supply / Market</small><strong>${loc.supplyConnected ? 'Linked' : 'Cut Off'} · ${loc.marketAccessPct}%</strong></div>
+        ${loc.roleEmphasis?.priorityHighlights?.length
+          ? loc.roleEmphasis.priorityHighlights.map(h => `<div><small>${esc(h.label)}</small><strong>${esc(h.value)}</strong></div>`).join('')
+          : `
+            <div><small>Population</small><strong>${loc.population > 0 ? loc.population.toLocaleString() : 'Unrecorded'}</strong></div>
+            <div><small>Fortification</small><strong>Tier ${loc.fortLevel} / 5</strong></div>
+            <div><small>Garrison</small><strong>${loc.garrison > 0 ? loc.garrison.toLocaleString() : 'Unrecorded'}</strong></div>
+            <div><small>Supply / Market</small><strong>${loc.supplyConnected ? 'Linked' : 'Cut Off'} · ${loc.marketAccessPct}%</strong></div>
+          `}
       </div>
 
       <div class="intel-subhead" data-loc-section="history" data-testid="loc-history-section">2. History &amp; Origins</div>

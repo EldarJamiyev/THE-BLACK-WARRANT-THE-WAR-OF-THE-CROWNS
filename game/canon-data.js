@@ -1,7 +1,8 @@
 /**
  * Module 1 & Stage 0: Verified Canon Data Bridge
- * Reconciles the 10 Core Story Cards, 895-line World Atlas,
- * 18 organized JPG artworks, and deterministic heraldic SVG fallback portraits.
+ * Reconciles the 10 Constitutional Core Story Cards (+ 1,000 Extended Story Cards = 1,010 total),
+ * the expanded continental World Atlas, 52+ organized canonical JPG artworks (plus extended location/character plates),
+ * and deterministic heraldic SVG fallback portraits.
  * Strictly zero external dependencies — pure ES6 module for browser & Node.
  */
 

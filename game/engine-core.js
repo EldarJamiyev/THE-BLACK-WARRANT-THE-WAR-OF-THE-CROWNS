@@ -80,6 +80,7 @@ import {
   migrateSaveStateToV4,
   validateSimulationInvariants,
   computeDailyStateChecksum,
+  computeAuthoritativeStateFingerprint,
   updateIntelligenceSightings,
   resolveIntelligenceAnomaly
 } from './living-realm.js';
@@ -1652,7 +1653,9 @@ export class GameSimulation {
 
       // Authoritative daily invariant boundary & deterministic state checksum
       const invCheck = this.validateInvariants();
-      s.meta.lastDailyChecksum = computeDailyStateChecksum(s);
+      const fp = computeAuthoritativeStateFingerprint(s);
+      s.meta.lastDailyChecksum = fp.checksum8;
+      s.meta.lastDomainFingerprints = fp.domains;
       s.meta.lastInvariantStatus = invCheck;
       if (!invCheck.ok) {
         s.meta.invariantWarnings = Array.isArray(s.meta.invariantWarnings) ? s.meta.invariantWarnings : [];
@@ -1854,7 +1857,9 @@ export class GameSimulation {
     s.meta.appliedBattleIds.push(battleId);
 
     const lossSync = applyTacticalAftermath(s.logistics, aftermath);
-    s.economy.treasurySM += aftermath.ransomValueSM || 0;
+    if (aftermath.ransomValueSM) {
+      applyTreasuryDelta(s.economy, aftermath.ransomValueSM);
+    }
     s.meta.battlesWon = (s.meta.battlesWon || 0) + (aftermath.outcome === 'victory' ? 1 : 0);
     s.meta.battlesLost = (s.meta.battlesLost || 0) + (aftermath.outcome === 'victory' ? 0 : 1);
     this.awardSkillXp('tactical_cmd', aftermath.outcome === 'victory' ? 25 : 10);
@@ -2346,17 +2351,21 @@ export class GameSimulation {
       Number(parsed.logistics.replacementsInductedTotal || 0)
     );
 
+    const {
+      reservistsCalled: _legacyRes,
+      continuousFieldDays: _legacyFieldDays,
+      stragglerAttritionTotal: _legacyStraggler,
+      fieldAttritionWarning: _legacyWarn,
+      permanentDeaths: _legacyDeaths,
+      replacementPoolYear: _legacyPool,
+      replacementProgressDays: _legacyProg,
+      replacementsInductedTotal: _legacyInducted,
+      ...cleanParsedLogistics
+    } = parsed.logistics;
+
     this.state.logistics = {
       ...baseLog,
-      ...parsed.logistics,
-      reservistsCalled: syncedReservists,
-      continuousFieldDays: syncedContinuousFieldDays,
-      stragglerAttritionTotal: syncedStragglerAttrition,
-      fieldAttritionWarning: syncedFieldWarning,
-      permanentDeaths: syncedPermanentDeaths,
-      replacementPoolYear: syncedReplacementPoolYear,
-      replacementProgressDays: syncedReplacementProgressDays,
-      replacementsInductedTotal: syncedReplacementsInductedTotal,
+      ...cleanParsedLogistics,
       blackBanner: {
         ...baseLog.blackBanner,
         ...(parsed.logistics.blackBanner || {}),
@@ -2472,8 +2481,12 @@ export class GameSimulation {
     reconcileBlackBannerCompanies(this.state.logistics.blackBanner);
     reconcileTreasuryAndDebt(this.state.economy);
     recalculateBudgetProjection(this.state.economy, this.state.logistics);
-    updateIntelligenceSightings(this.state, this.graph);
-    this.state.meta.lastDailyChecksum = computeDailyStateChecksum(this.state);
+    if (!parsed.intelligence || !parsed.intelligence.lastKnownSightings || Object.keys(parsed.intelligence.lastKnownSightings).length === 0) {
+      updateIntelligenceSightings(this.state, this.graph);
+    }
+    const loadedFp = computeAuthoritativeStateFingerprint(this.state);
+    this.state.meta.lastDailyChecksum = loadedFp.checksum8;
+    this.state.meta.lastDomainFingerprints = loadedFp.domains;
     this.state.meta.lastInvariantStatus = this.validateInvariants();
 
     this.markDirty(DIRTY_ALL);

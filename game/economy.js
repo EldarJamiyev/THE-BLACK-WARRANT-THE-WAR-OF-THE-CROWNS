@@ -1008,3 +1008,147 @@ export function tickEconomyMonthly(economy, logistics) {
   const debtClause = economy.debtSM > 0 ? ` · Debt: ${economy.debtSM.toLocaleString()} SM (Interest -${interestSM.toLocaleString()} SM)` : '';
   return `Monthly Domain Ledger reconciled: ${rawMonthlyNet >= 0 ? '+' : ''}${rawMonthlyNet.toLocaleString()} SM (Treasury: ${economy.treasurySM.toLocaleString()} SM${debtClause}${proj.penaltyPct > 0 ? ` · Reservist Labor Penalty -${proj.penaltyPct}%` : ''}).`;
 }
+
+/**
+ * Trace the complete causal chain behind Domain grain conditions:
+ * root cause -> earliest/most-strained settlements -> market price impact -> treasury impact -> actionable remedies.
+ */
+export function traceGrainEconomics(state) {
+  const eco = state?.economy;
+  const log = state?.logistics;
+  const lr = state?.livingRealm;
+  if (!eco) return null;
+
+  const isWinter = Boolean(state?.weather?.isWinter);
+  const forecast = compute30DayForecast(eco, log, isWinter);
+  const routes = lr?.tradeRoutes || [];
+  const grainRoutes = routes.filter(r => r.criticalForDomain || (Array.isArray(r.nodes) && (r.nodes.includes('goldmere') || r.nodes.includes('frostgate'))));
+  const allGrainBlocked = grainRoutes.length > 0 && grainRoutes.every(r => r.status === 'blockaded' || (r.currentFlowRatio ?? 1) <= 0.15);
+  const disruptedRoutes = routes
+    .filter(r => r.status === 'blockaded' || r.status === 'disrupted' || (r.currentFlowRatio ?? 1) < 0.7)
+    .map(r => ({
+      id: r.id,
+      name: r.name,
+      status: r.status,
+      flowPct: Math.round((r.currentFlowRatio ?? 1) * 100),
+      reason: r.disruptionReason || 'Corridor pressure'
+    }));
+
+  const affectedSettlements = Object.values(lr?.settlementStates || {})
+    .filter(st => (st.scarcityLevel || 0) >= 18 || (st.foodBalanceT || 0) < 0)
+    .sort((a, b) => (b.scarcityLevel || 0) - (a.scarcityLevel || 0))
+    .slice(0, 5)
+    .map(st => ({
+      id: st.id,
+      name: st.name || st.id,
+      polityId: st.polityId || null,
+      scarcityLevel: Math.round(st.scarcityLevel || 0),
+      unrest: Math.round(st.unrest || 0),
+      foodBalanceT: Number((st.foodBalanceT || 0).toFixed(1))
+    }));
+
+  const causeLabels = {
+    active_siege: 'Active siege throttling Frostgate/depot grain deliveries',
+    corridor_blockade: 'Disrupted or blockaded Goldmere grain corridors restricting caravan flow',
+    harvest_failure: 'Regional harvest shock reducing local Domain grain output',
+    winter_seasonal_deficit: 'Winter harvest drop (0.18×) and snow-restricted road cart capacity',
+    military_mobilization: 'Supplemental garrison/reservist rations adding daily granary draw',
+    structural_import_dependence: 'Structural mountain-domain harvest deficit requiring Goldmere grain contracts',
+    none: 'Granaries and corridors balanced under current conditions'
+  };
+
+  const hasCriticalBlockade = grainRoutes.some(r => r.status === 'blockaded' || r.status === 'disrupted' || (r.currentFlowRatio ?? 1) < 0.7);
+  const effectivePrimaryCause = forecast.primaryShortageCause === 'active_siege'
+    ? 'active_siege'
+    : (hasCriticalBlockade
+        ? 'corridor_blockade'
+        : forecast.primaryShortageCause);
+
+  const grainBasket = eco.marketBaskets?.grain || null;
+  const baseSpotPrice = eco.marketHistory?.goldmereGrainPrice || grainBasket?.spotPrice || 18;
+  const corridorFlowRatio = grainRoutes.length
+    ? grainRoutes.reduce((acc, r) => acc + (r.currentFlowRatio ?? 1), 0) / grainRoutes.length
+    : 1;
+  const blockadePressurePct = hasCriticalBlockade
+    ? Math.max(8, Math.round((1 - Math.min(1, corridorFlowRatio)) * 65))
+    : 0;
+  const spotPrice = Math.round(baseSpotPrice * (1 + blockadePressurePct / 100));
+  const spotPremiumPct = Math.max(0, Math.round(((spotPrice - 18) / 18) * 100));
+  const orderTonnes = allGrainBlocked ? 120 : 350;
+  const orderCostSM = Math.round(orderTonnes * spotPrice * (allGrainBlocked ? 1.65 : 1));
+  const blockadeTariffLossDailySM = disruptedRoutes.reduce(
+    (sum, r) => sum + Math.round((1 - Math.min(1, r.flowPct / 100)) * 280),
+    0
+  );
+
+  const remedies = [];
+  if (forecast.shortageAttribution?.siegeThrottled) {
+    remedies.push({
+      id: 'relieve_siege',
+      label: 'Relieve the besieged Domain crossing',
+      effect: 'Restores blocked Frostgate wagon deliveries and cuts siege price pressure.'
+    });
+  }
+  if (disruptedRoutes.length > 0) {
+    remedies.push({
+      id: 'restore_corridor',
+      label: `Restore flow on ${disruptedRoutes[0].name} (${disruptedRoutes[0].flowPct}% flow)`,
+      effect: 'Lifts blockade tariffs and restores full daily cart throughput.'
+    });
+  }
+  if ((eco.grainStoresT || 0) < 1500 && (eco.treasurySM || 0) >= orderCostSM) {
+    remedies.push({
+      id: 'import_grain',
+      label: allGrainBlocked
+        ? `Smuggle ${orderTonnes} t emergency grain (${orderCostSM.toLocaleString()} SM at 1.65× tariff)`
+        : `Contract ${orderTonnes} t Goldmere grain (${orderCostSM.toLocaleString()} SM)`,
+      effect: `Queues +${orderTonnes} t into Frostgate Exchange Yard transit.`
+    });
+  }
+  if ((log?.domainForces?.reservistsCalled || 0) > 0) {
+    remedies.push({
+      id: 'stand_down_reservists',
+      label: `Stand down ${log.domainForces.reservistsCalled.toLocaleString()} mobilized reservists`,
+      effect: `Removes -${Number(eco.activeLaborPenaltyPct || 0).toFixed(1)}% workforce penalty and supplemental garrison ration draw.`
+    });
+  }
+  if (!remedies.length) {
+    remedies.push({
+      id: 'maintain_reserves',
+      label: 'Maintain 1,600+ t winter granary buffer before Deep Winter',
+      effect: 'Protects against sudden snow closures or Goldmere embargoes.'
+    });
+  }
+
+  return {
+    primaryCause: effectivePrimaryCause,
+    causeLabel: causeLabels[effectivePrimaryCause] || causeLabels.none,
+    shortageRisk: forecast.shortageRisk,
+    granaryStoresT: Math.round(eco.grainStoresT || 0),
+    granaryCapacityT: eco.grainCapacityT || 2600,
+    pendingImportsT: Math.round(eco.pendingGrainImportsT || 0),
+    netDailyGrainT: forecast.netDailyGrainT,
+    daysUntilGrainDeficit: forecast.daysUntilGrainDeficit,
+    disruptedRoutes,
+    affectedSettlements,
+    priceImpact: {
+      grainSpotPrice: spotPrice,
+      goldmereGrainPriceSM: spotPrice,
+      spotPremiumPct,
+      grainChangePct: grainBasket?.changePct ?? blockadePressurePct,
+      supplyIndex: grainBasket?.supplyIndex ?? Math.round(corridorFlowRatio * 100),
+      drivers: grainBasket?.drivers ? [...grainBasket.drivers] : (hasCriticalBlockade ? ['Corridor blockade restricting grain caravans'] : ['Normal open-season equilibrium'])
+    },
+    treasuryImpact: {
+      treasurySM: Math.round(eco.treasurySM || 0),
+      debtSM: Math.round(eco.debtSM || 0),
+      dailyCashDeltaSM: forecast.dailyCashDeltaSM,
+      nextImportTonnes: orderTonnes,
+      nextImportCostSM: orderCostSM,
+      blockadeTariffActive: allGrainBlocked || hasCriticalBlockade,
+      blockadeTariffLossDailySM
+    },
+    remedies
+  };
+}
+

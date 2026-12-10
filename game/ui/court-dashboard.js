@@ -434,6 +434,7 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
             <div class="kv-row"><span>Annual Balance</span><strong class="tabular">${economics.annualReceiptsSM.toLocaleString()} − ${economics.annualSpendingSM.toLocaleString()} = ${economics.annualNetSM >= 0 ? '+' : ''}${economics.annualNetSM.toLocaleString()} SM</strong></div>
             <div class="kv-row"><span>Trade Corridor Multiplier</span><strong class="tabular">${Math.round(economics.tradeFlowMultiplier * 100)}%</strong></div>
             <div class="kv-row"><span>Goldmere Grain / Ironvale Steel</span><strong class="tabular">${economics.goldmereGrainPrice ?? '—'} SM/t · ${economics.ironvaleSteelPrice ?? '—'} SM/t</strong></div>
+            ${economics.grainTrace ? `<div class="kv-row" data-testid="grain-causal-driver"><span>Grain Causal Driver</span><strong style="color:${economics.grainTrace.shortageRisk === 'critical' || economics.grainTrace.shortageRisk === 'high' ? 'var(--crimson)' : 'var(--ink)'}">${esc(economics.grainTrace.causeLabel)}</strong></div>` : ''}
             ${economics.reservistLaborPenaltyPct > 0 ? `<div class="kv-row"><span>Reservist Workforce Trade-Off</span><strong class="tabular" style="color:var(--crimson)">-${economics.reservistLaborPenaltyPct}% Domain Output</strong></div>` : ''}
             <div class="intel-subhead">Continental Trade Corridors</div>
             ${economics.routes.map(r => `
@@ -474,6 +475,15 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
               <div class="kv-row"><span>Domain Wardens &amp; Reserve Pool</span><strong class="tabular">${bb.permanentWardens} wardens · ${bb.domainReservePool.toLocaleString()} reserve</strong></div>
               <div class="kv-row"><span>Second-in-Command</span><strong><button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(bb.secondInCommandId)}">${esc(bb.secondInCommandName)}</button>${bb.cedricLeverage != null ? ` · Lev ${bb.cedricLeverage}%` : ''}</strong></div>
               <div class="kv-row"><span>Supply Line &amp; Field March</span><strong class="tabular" style="color:${bb.supplyLineIntact ? 'var(--emerald)' : 'var(--crimson)'}">${bb.supplyLineIntact ? 'INTACT' : 'SEVERED'} · ${bb.continuousFieldDays}/${bb.safeFieldDays}d</strong></div>
+              ${bb.readinessDiagnostics ? `
+                <div class="kv-row" data-testid="military-readiness-status">
+                  <span>Operational Readiness</span>
+                  <strong style="color:${bb.readinessDiagnostics.status === 'optimal' ? 'var(--emerald)' : (bb.readinessDiagnostics.status === 'critical' ? 'var(--crimson)' : 'var(--gold)')}">${esc(bb.readinessDiagnostics.status.toUpperCase())}${bb.readinessDiagnostics.bottlenecks.length ? ` (${bb.readinessDiagnostics.bottlenecks.length} bottleneck${bb.readinessDiagnostics.bottlenecks.length > 1 ? 's' : ''})` : ''}</strong>
+                </div>
+                ${bb.readinessDiagnostics.bottlenecks.map(bn => `
+                  <div class="intel-row-sub" style="margin-top:2px;color:${bn.severity === 'critical' ? 'var(--crimson)' : 'var(--gold-bright)'}">▸ ${esc(bn.label)}: ${esc(bn.detail)}</div>
+                `).join('')}
+              ` : ''}
             </div>
           ` : ''}
 

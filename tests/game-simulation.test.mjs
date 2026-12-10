@@ -5840,15 +5840,20 @@ test('100. Daily Orchestration, Blockade-Respecting Auto-Grain, Explainable Mark
   const alignDay = ((5 - (targetIdx % 5)) % 5) + 5;
   simRestraint.state.meta.totalDaysElapsed = alignDay - 1;
   targetAgent.lastActionDay = 0;
-  const eventsBefore = lr.causalEvents.length;
+  const actorEventsBefore = lr.causalEvents.filter(e =>
+    e.actorId === targetAgent.id || (Array.isArray(e.participants) && e.participants.includes(targetAgent.id))
+  ).length;
   runAutonomousNpcDecisionPass(simRestraint.state, simRestraint.graph, () => 0.1);
+  const actorEventsAfter = lr.causalEvents.filter(e =>
+    e.actorId === targetAgent.id || (Array.isArray(e.participants) && e.participants.includes(targetAgent.id))
+  ).length;
   assert.equal(targetAgent.lastActionType, 'WAIT_AND_OBSERVE', 'Constrained honorable NPC must deliberately choose WAIT_AND_OBSERVE');
   assert.ok(targetAgent.lastDecisionReasoning && targetAgent.lastDecisionReasoning.actionType === 'WAIT_AND_OBSERVE');
   assert.ok(typeof targetAgent.lastDecisionReasoning.restraintReason === 'string' && targetAgent.lastDecisionReasoning.restraintReason.length > 0);
   assert.ok(Array.isArray(targetAgent.lastDecisionReasoning.competingGoals) && targetAgent.lastDecisionReasoning.competingGoals.length > 0);
   assert.ok(targetAgent.lastDecisionReasoning.resourceContext && targetAgent.lastDecisionReasoning.resourceContext.activeTreatyWithDomain === true);
   assert.equal(targetAgent.lastDecisionReasoning.eventId, null, 'WAIT_AND_OBSERVE restraint must not spam causal chronicle events');
-  assert.ok(lr.causalEvents.length >= eventsBefore);
+  assert.equal(actorEventsAfter, actorEventsBefore, 'WAIT_AND_OBSERVE must emit zero new causal events for the restrained actor');
 
   // 5) 7-axis offline dialogue differentiation (loyal dissent vs respectful caution)
   const simDial = new GameSimulation({ seed: 10045 });
@@ -5899,4 +5904,311 @@ test('100. Daily Orchestration, Blockade-Respecting Auto-Grain, Explainable Mark
     'selectDailyBriefing must read elector.eldarSupport to list undecided swing electors without NaN'
   );
 });
+
+test('101. Full 6-Domain Authoritative Determinism, 60-Day Save/Reload Parity & First-Divergence Pinpointing', async () => {
+  const {
+    computeAuthoritativeStateFingerprint,
+    computeDailyStateChecksum,
+    diffAuthoritativeStates
+  } = await import('../game/living-realm.js');
+
+  const simA = new GameSimulation({ seed: 10101 });
+  const simB = new GameSimulation({ seed: 10101 });
+
+  // Verify initial fingerprint covers all 6 authoritative domains
+  const fp0 = computeAuthoritativeStateFingerprint(simA.state);
+  assert.deepEqual(
+    Object.keys(fp0.domains).sort(),
+    ['campaign', 'economy', 'livingRealm', 'military', 'npcMemories', 'politics']
+  );
+  assert.equal(fp0.checksum8.length, 8);
+  assert.equal(computeDailyStateChecksum(simA.state), fp0.checksum8);
+  assert.equal(diffAuthoritativeStates(simA.state, simB.state).identical, true);
+
+  // Identical commands on Day 5, Day 15, Day 30; save/reload simB at Day 20 and Day 40
+  simA.stepDay(5);
+  simB.stepDay(5);
+  simA.executeCommand({ type: 'IMPORT_GRAIN', tonnes: 300 });
+  simB.executeCommand({ type: 'IMPORT_GRAIN', tonnes: 300 });
+
+  simA.stepDay(10);
+  simB.stepDay(10);
+  simA.executeCommand({ type: 'SET_TAX_RATE', rate: 14 });
+  simB.executeCommand({ type: 'SET_TAX_RATE', rate: 14 });
+
+  simA.stepDay(5); // Day 20
+  simB.stepDay(5);
+  const diffDay20Pre = diffAuthoritativeStates(simA.state, simB.state);
+  assert.equal(diffDay20Pre.identical, true, `Day 20 pre-reload must be bit-for-bit identical: ${JSON.stringify(diffDay20Pre)}`);
+
+  const snap20 = simB.exportSnapshot();
+  const simBReload20 = new GameSimulation({ seed: 99999 });
+  simBReload20.importSnapshot(snap20);
+  const diffDay20Post = diffAuthoritativeStates(simA.state, simBReload20.state);
+  assert.equal(diffDay20Post.identical, true, `Day 20 post-reload must match across all 6 domains: ${JSON.stringify(diffDay20Post)}`);
+  assert.equal(simA.state.meta.rngCalls, simBReload20.state.meta.rngCalls, 'RNG call counter must survive save/reload');
+
+  simA.stepDay(10); // Day 30
+  simBReload20.stepDay(10);
+  simA.executeCommand({ type: 'MARCH_TO', targetNodeId: 'frostgate' });
+  simBReload20.executeCommand({ type: 'MARCH_TO', targetNodeId: 'frostgate' });
+
+  simA.stepDay(10); // Day 40
+  simBReload20.stepDay(10);
+  const snap40 = simBReload20.exportSnapshot();
+  const simBReload40 = new GameSimulation({ seed: 77777 });
+  simBReload40.importSnapshot(snap40);
+
+  simA.stepDay(20); // Day 60
+  simBReload40.stepDay(20);
+
+  const diffDay60 = diffAuthoritativeStates(simA.state, simBReload40.state);
+  assert.equal(diffDay60.identical, true, `60-day campaign with two save/reload checkpoints must preserve 6-domain parity: ${JSON.stringify(diffDay60)}`);
+  assert.equal(computeDailyStateChecksum(simA.state), computeDailyStateChecksum(simBReload40.state));
+  assert.equal(simA.state.meta.rngCalls, simBReload40.state.meta.rngCalls);
+
+  // Pinpoint first divergence when a single deep livingRealm field is mutated
+  const edgeKey = Object.keys(simBReload40.state.livingRealm.directedRelationships)[0];
+  const origTrust = simBReload40.state.livingRealm.directedRelationships[edgeKey].trust;
+  simBReload40.state.livingRealm.directedRelationships[edgeKey].trust = origTrust + 3;
+  const relDiff = diffAuthoritativeStates(simA.state, simBReload40.state);
+  assert.equal(relDiff.identical, false, 'Mutating directed relationship trust must break 6-domain parity');
+  assert.equal(relDiff.firstDivergentDomain, 'livingRealm');
+  assert.ok(relDiff.firstDivergentPath.includes('directedRelationships') && relDiff.firstDivergentPath.includes(edgeKey));
+  assert.notEqual(
+    computeDailyStateChecksum(simA.state),
+    computeDailyStateChecksum(simBReload40.state),
+    'computeDailyStateChecksum must detect livingRealm relationship mutation'
+  );
+  // Restore and test npcMemories divergence detection
+  simBReload40.state.livingRealm.directedRelationships[edgeKey].trust = origTrust;
+  writeNpcEpisodicMemory(simBReload40.state, 'cedric_ravenshield', {
+    day: 60,
+    type: 'synthetic_divergence_probe',
+    summary: 'Divergence probe memory',
+    salience: 50
+  });
+  const memDiff = diffAuthoritativeStates(simA.state, simBReload40.state);
+  assert.equal(memDiff.identical, false, 'Mutating npcMemories must break 6-domain parity');
+  assert.equal(memDiff.firstDivergentDomain, 'npcMemories');
+  assert.ok(memDiff.firstDivergentPath.includes('cedric_ravenshield'));
+});
+
+test('102. Mechanics-Grounded NPC Outcome Reasoning (Zero 55/45 Split) & Personality Differentiation', async () => {
+  const {
+    runAutonomousNpcDecisionPass,
+    getDirectedRelationship
+  } = await import('../game/living-realm.js');
+
+  // 1) Verify autonomous decisions compute independent immediate/long-term outcomes + epistemic confidence (not 55/45 split)
+  const sim = new GameSimulation({ seed: 10202 });
+  sim.stepDay(12);
+  const reasonedAgents = Object.values(sim.state.livingRealm.npcAgents).filter(
+    a => a.lastDecisionReasoning && Number.isFinite(a.lastDecisionReasoning.immediateBenefit)
+  );
+  assert.ok(reasonedAgents.length >= 3, 'At least 3 autonomous agents must record outcome reasoning within 12 days');
+  let nonStaticRatioCount = 0;
+  for (const ag of reasonedAgents) {
+    const r = ag.lastDecisionReasoning;
+    assert.ok(Number.isFinite(r.confidence) && r.confidence >= 0.35 && r.confidence <= 0.95, `Confidence must be bounded [0.35, 0.95], got ${r.confidence}`);
+    assert.ok(typeof r.outcomeBasis === 'string' && r.outcomeBasis.length > 10, 'Decision reasoning must include concrete outcomeBasis');
+    const bestScore = r.consideredCandidates?.[0]?.score || r.score || 0;
+    if (bestScore > 0) {
+      const fakeImm = Math.round(bestScore * 0.55 * 10) / 10;
+      const fakeLong = Math.round(bestScore * 0.45 * 10) / 10;
+      if (Math.abs(r.immediateBenefit - fakeImm) > 0.2 || Math.abs(r.longTermBenefit - fakeLong) > 0.2) {
+        nonStaticRatioCount++;
+      }
+    }
+  }
+  assert.ok(nonStaticRatioCount >= 2, 'Immediate/long-term outcomes must be derived from game mechanics, not a static 55%/45% score split');
+
+  // 2) Pragmatic Merchant vs Proud Martial Commander vs Loyal Domain Adviser differentiation
+  const simDiff = new GameSimulation({ seed: 10203 });
+  const lr = simDiff.state.livingRealm;
+  const agents = Object.values(lr.npcAgents);
+
+  // Pick a non-domain merchant/pragmatic actor and a proud martial actor
+  const merchantIdx = agents.findIndex(a => a.polityId !== 'garamov_domain');
+  const martialIdx = agents.findIndex((a, i) => i !== merchantIdx && a.polityId !== 'garamov_domain');
+  const adviserIdx = agents.findIndex(a => a.polityId === 'garamov_domain');
+  assert.ok(merchantIdx >= 0 && martialIdx >= 0 && adviserIdx >= 0);
+
+  const merchant = agents[merchantIdx];
+  merchant.traitVector.pragmatism = 88;
+  merchant.traitVector.wealth = 82;
+  merchant.traitVector.honor = 45;
+  merchant.traitVector.martial = 30;
+  merchant.leverageScore = 60;
+  if (lr.polityPolitics[merchant.polityId]) {
+    lr.polityPolitics[merchant.polityId].treasurySolvency = 38;
+  }
+  const mEdge = getDirectedRelationship(simDiff.state, merchant.id, 'eldar_garamov');
+  mEdge.trust = 42; // Below normal 50 floor, above pragmatic merchant 38 floor
+  mEdge.respect = 60;
+  mEdge.grievance = 10;
+  // Remove any existing active pact with merchant polity so PROPOSE_PACT is eligible
+  lr.diplomaticPacts = lr.diplomaticPacts.filter(p => !(p.parties.includes(merchant.polityId) && p.parties.includes('garamov_domain')));
+  simDiff.state.meta.totalDaysElapsed = (((5 - (merchantIdx % 5)) % 5) + 5) - 1;
+  merchant.lastActionDay = 0;
+  runAutonomousNpcDecisionPass(simDiff.state, simDiff.graph, () => 0.5);
+  assert.ok(
+    merchant.lastDecisionReasoning?.consideredCandidates?.some(o => o.actionType === 'PROPOSE_PACT'),
+    'Pragmatic wealthy merchant under solvency stress must evaluate PROPOSE_PACT at guarded trust (42)'
+  );
+  const merchantPactCand = merchant.lastDecisionReasoning.consideredCandidates.find(o => o.actionType === 'PROPOSE_PACT');
+  assert.ok(
+    merchantPactCand?.factors?.some(f => f.includes('pragmatic_trade_override')),
+    'Pragmatic merchant PROPOSE_PACT candidate must tag pragmatic_trade_override'
+  );
+
+  // Proud martial commander with low respect applies martial_pride_resists_concession
+  const martial = agents[martialIdx];
+  martial.traitVector.martial = 90;
+  martial.traitVector.honor = 82;
+  martial.traitVector.pragmatism = 30;
+  const kEdge = getDirectedRelationship(simDiff.state, martial.id, 'eldar_garamov');
+  kEdge.trust = 56;
+  kEdge.respect = 32; // Low respect triggers martial pride penalty on PROPOSE_PACT
+  kEdge.grievance = 12;
+  lr.diplomaticPacts = lr.diplomaticPacts.filter(p => !(p.parties.includes(martial.polityId) && p.parties.includes('garamov_domain')));
+  simDiff.state.meta.totalDaysElapsed = (((5 - (martialIdx % 5)) % 5) + 10) - 1;
+  martial.lastActionDay = 0;
+  runAutonomousNpcDecisionPass(simDiff.state, simDiff.graph, () => 0.5);
+  const martialPactCand = martial.lastDecisionReasoning?.consideredCandidates?.find(o => o.actionType === 'PROPOSE_PACT');
+  assert.ok(
+    martialPactCand?.factors?.some(f => f.includes('martial_pride_resists_concession')),
+    'Proud martial commander with low respect must record martial_pride_resists_concession'
+  );
+
+  // Loyal domain adviser with high ambition & low trust resists fomenting conspiracy via loyal_dissent_restraint
+  const adviser = agents[adviserIdx];
+  adviser.traitVector.ambition = 84;
+  adviser.traitVector.honor = 65;
+  const aEdge = getDirectedRelationship(simDiff.state, adviser.id, 'eldar_garamov');
+  aEdge.loyalty = 82;
+  aEdge.trust = 30;
+  aEdge.grievance = 48;
+  lr.polityPolitics.garamov_domain.conspiracyPressure = 45;
+  simDiff.state.meta.totalDaysElapsed = (((5 - (adviserIdx % 5)) % 5) + 15) - 1;
+  adviser.lastActionDay = 0;
+  runAutonomousNpcDecisionPass(simDiff.state, simDiff.graph, () => 0.5);
+  assert.notEqual(adviser.lastActionType, 'FOMENT_CONSPIRACY', 'Loyal domain adviser (loyalty 82) must not betray Eldar into conspiracy');
+  const adviserConspCand = adviser.lastDecisionReasoning?.consideredCandidates?.find(o => o.actionType === 'FOMENT_CONSPIRACY');
+  assert.ok(
+    adviserConspCand?.factors?.some(f => f.includes('loyal_dissent_restraint')) ||
+    adviser.lastDecisionReasoning?.factors?.some(f => f.includes('loyal_dissent_restraint')),
+    'Loyal adviser reasoning must record loyal_dissent_restraint'
+  );
+});
+
+test('103. Causal Grain Trace, Fixed Military Readiness Diagnostics, Role-Adaptive Dossiers & Battle Ransom Debt Reconciliation', async () => {
+  const { traceGrainEconomics } = await import('../game/economy.js');
+  const {
+    selectDailyBriefing,
+    selectEconomicSituation,
+    selectMilitarySituation,
+    selectLocationDossier,
+    invalidateSelectorCache
+  } = await import('../game/selectors/world-intelligence.js');
+  const { getDefaultExpandedWorld } = await import('../game/world-expansion.js');
+  const { renderLocationDossierPanelHTML } = await import('../game/ui/atlas-overlays.js');
+
+  // 1) Causal Grain Economics Trace (blockaded corridor -> affected settlements -> price & treasury impact -> remedies)
+  const sim = new GameSimulation({ seed: 10303 });
+  const corridor = sim.state.livingRealm.tradeRoutes.find(r => r.criticalForDomain) || sim.state.livingRealm.tradeRoutes[0];
+  corridor.status = 'blockaded';
+  corridor.currentFlowRatio = 0.25;
+  corridor.disruptionReason = 'Ashvale frontier customs blockade';
+  sim.state.economy.grainStoresT = 720;
+  sim.state.livingRealm.settlementStates.blackthorne_keep.scarcityLevel = 48;
+  sim.state.livingRealm.settlementStates.frostgate.scarcityLevel = 54;
+  invalidateSelectorCache(sim);
+
+  const trace = traceGrainEconomics(sim.state);
+  assert.equal(trace.primaryCause, 'corridor_blockade', 'Blockaded critical corridor must be identified as primary grain cause');
+  assert.ok(trace.disruptedRoutes.some(r => r.id === corridor.id), 'Trace must list the blockaded trade corridor');
+  assert.ok(trace.affectedSettlements.some(s => s.id === 'frostgate'), 'Trace must identify scarce settlements');
+  assert.ok(trace.priceImpact.spotPremiumPct > 0, 'Blockade must increase Goldmere grain spot premium');
+  assert.ok(trace.treasuryImpact.blockadeTariffLossDailySM > 0, 'Blockade must quantify daily customs/tariff loss');
+  assert.ok(trace.remedies.length >= 2, 'Trace must provide concrete actionable remedies');
+
+  const ecoSel = selectEconomicSituation(sim);
+  assert.equal(ecoSel.grainTrace.primaryCause, 'corridor_blockade', 'selectEconomicSituation must expose grainTrace');
+
+  // 2) Fixed selectMilitarySituation bugs + operational readiness bottlenecks + briefing surfacing
+  sim.state.weather.season = 'Deep Winter';
+  sim.state.weather.isWinter = true;
+  sim.state.logistics.playerParty.continuousFieldDays = 22;
+  sim.state.logistics.playerParty.fatigue = 78;
+  sim.state.logistics.equipment.durability.winter_cloak = 42;
+  sim.state.logistics.blackBanner.carriedGrainT = 1.6;
+  sim.state.logistics.blackBanner.wounded = 28;
+  sim.state.logistics.domainForces.reservistsCalled = 450;
+  sim.state.politics.domainPermits = ['garam'];
+  invalidateSelectorCache(sim);
+
+  const mil = selectMilitarySituation(sim);
+  assert.equal(mil.blackBannerCommand.continuousFieldDays, 22, 'selectMilitarySituation must read playerParty.continuousFieldDays');
+  assert.equal(mil.blackBannerCommand.safeFieldDays, 18, 'selectMilitarySituation must use weather.isWinter for 18d winter limit');
+  assert.equal(mil.blackBannerCommand.mobilizedReservists, 450, 'selectMilitarySituation must read domainForces.reservistsCalled');
+  assert.equal(mil.garamImperialCommand.frontierPermitStatus, 'Transit Writ Active', 'selectMilitarySituation must check domainPermits array via includes()');
+  assert.equal(mil.readinessDiagnostics.status, 'critical', 'Multiple critical bottlenecks must set readinessDiagnostics to critical');
+  const bnIds = new Set(mil.readinessDiagnostics.bottlenecks.map(b => b.id));
+  for (const req of ['fatigue', 'equipment', 'carried_supply', 'wounded', 'field_overextension']) {
+    assert.ok(bnIds.has(req), `readinessDiagnostics must flag bottleneck "${req}"`);
+  }
+
+  const briefing = selectDailyBriefing(sim);
+  assert.ok(
+    briefing.threats.some(t => t.title.includes('Winter Grain') && t.detail.includes(trace.causeLabel)),
+    'selectDailyBriefing grain warning must explain the causal grain driver'
+  );
+  assert.ok(
+    briefing.threats.some(t => t.title === 'Black Banner Readiness Strain' && t.detail.includes('fatigue 78%') && t.detail.includes('kit durability 42%')),
+    'selectDailyBriefing must surface Black Banner readiness strain bottlenecks'
+  );
+
+  // 3) Role-Adaptive Location Dossiers + Honest Unrecorded Fields
+  const frostDossier = selectLocationDossier(sim, 'frostgate');
+  const goldDossier = selectLocationDossier(sim, 'goldmere');
+  const lumenDossier = selectLocationDossier(sim, 'lumenhold');
+  const btDossier = selectLocationDossier(sim, 'blackthorne_keep');
+  assert.equal(frostDossier.roleEmphasis.profile, 'fortress', 'Frostgate must classify as fortress');
+  assert.equal(goldDossier.roleEmphasis.profile, 'commercial_hub', 'Goldmere must classify as commercial_hub');
+  assert.equal(lumenDossier.roleEmphasis.profile, 'ecclesiastical_seat', 'Lumenhold must classify as ecclesiastical_seat');
+  assert.equal(btDossier.roleEmphasis.profile, 'capital', 'Blackthorne Keep must classify as capital');
+
+  const world = getDefaultExpandedWorld();
+  const villageSite = world.generatedLocations.find(l => l.tier !== 'fort' && !l.isPort && !/fort|keep|citadel|watch|gate|port|market|granary|abbey|temple/i.test(`${l.kind || ''} ${l.name || ''} ${l.economicRole || ''}`));
+  assert.ok(villageSite, 'Expanded world must contain a generated regional village holding');
+  const villageDossier = selectLocationDossier(sim, villageSite.id);
+  assert.equal(villageDossier.roleEmphasis.profile, 'village_holding');
+  assert.ok(villageDossier.unrecordedFields.includes('historical_chronicle'), 'Generated village holding must explicitly mark unrecorded historical_chronicle');
+  const goldHtml = renderLocationDossierPanelHTML(sim, 'goldmere');
+  assert.ok(goldHtml.includes('data-testid="loc-role-emphasis"') && goldHtml.includes('data-role-profile="commercial_hub"'), 'Location dossier HTML must render roleEmphasis strip');
+
+  // 4) Battle Ransom Reconciliation through applyTreasuryDelta (retires deficit debt cleanly & remains idempotent)
+  const simBat = new GameSimulation({ seed: 10304 });
+  simBat.state.economy.treasurySM = -1200;
+  simBat.state.economy.debtSM = 1200;
+  const aftermathPayload = {
+    battleId: 'battle_ransom_reconcile_103',
+    outcome: 'victory',
+    playerSurvivors: 192,
+    playerWounded: 6,
+    playerKilled: 2,
+    moraleDelta: 5,
+    ransomValueSM: 1500
+  };
+  const r1 = simBat.applyBattleAftermath(aftermathPayload);
+  assert.equal(r1.ok, true);
+  assert.equal(simBat.state.economy.debtSM, 0, '1,500 SM battle ransom must fully retire 1,200 SM deficit debt via applyTreasuryDelta');
+  assert.equal(simBat.state.economy.treasurySM, 300, 'Remaining 300 SM surplus after retiring -1,200 SM deficit must credit treasury (-1200 + 1500 = 300 SM)');
+  // Duplicate battleId must be rejected idempotently without double-crediting ransom
+  const r2 = simBat.applyBattleAftermath(aftermathPayload);
+  assert.equal(r2.duplicate, true, 'Duplicate battleId must be ignored idempotently');
+  assert.equal(simBat.state.economy.treasurySM, 300, 'Duplicate battle aftermath must not double-credit ransom');
+});
+
 

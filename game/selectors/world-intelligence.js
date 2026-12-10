@@ -39,7 +39,7 @@ import {
   getPolityHouses,
   getPolityInstitutions
 } from '../political-registry.js';
-import { compute30DayForecast } from '../economy.js';
+import { compute30DayForecast, traceGrainEconomics } from '../economy.js';
 
 const CHAR_BY_ID = new Map();
 for (const c of CANON_CHARACTERS) CHAR_BY_ID.set(c.id, c);
@@ -368,15 +368,28 @@ export function selectDailyBriefing(sim) {
       }
     }
 
-    // Grain security
+    // Grain security (causal trace from economy.js)
     const grainT = Math.round(eco.grainStoresT || 0);
     const grainCap = eco.grainCapacityT || 2400;
-    if (grainT < 900) {
+    const grainTrace = traceGrainEconomics(s);
+    if (grainT < 900 || grainTrace.shortageRisk === 'critical' || grainTrace.shortageRisk === 'high') {
+      const topAffected = grainTrace.affectedSettlements?.[0];
+      const spotPrice = grainTrace.priceImpact?.goldmereGrainPriceSM;
+      const causeParts = [
+        `${grainT.toLocaleString()} / ${grainCap.toLocaleString()} t stored`,
+        `Cause: ${grainTrace.causeLabel}`
+      ];
+      if (topAffected) {
+        causeParts.push(`${topAffected.name} scarcity ${topAffected.scarcityLevel}%`);
+      }
+      if (Number.isFinite(spotPrice)) {
+        causeParts.push(`Goldmere ${spotPrice} SM/t`);
+      }
       threats.push({
         severity: 'high',
-        title: 'Winter Grain Below Reserve Floor',
-        detail: `${grainT.toLocaleString()} / ${grainCap.toLocaleString()} t stored across Domain granaries`,
-        entityRef: { type: 'location', id: 'blackthorne_keep' }
+        title: grainT < 900 ? 'Winter Grain Below Reserve Floor' : 'Grain Supply Strain Detected',
+        detail: causeParts.join(' · '),
+        entityRef: { type: 'location', id: topAffected?.id || 'blackthorne_keep' }
       });
     }
 
@@ -388,6 +401,31 @@ export function selectDailyBriefing(sim) {
         severity: 'high',
         title: 'Black Banner Overextended Beyond Depot',
         detail: `${fieldDays} continuous days in the field (safe limit ${safeLimit}d)`,
+        entityRef: { type: 'location', id: log.playerParty?.locationId || 'blackthorne_keep' }
+      });
+    }
+
+    // Black Banner operational readiness bottlenecks
+    const readinessIssues = [];
+    const bbState = log.blackBanner || {};
+    const partyFatigue = Math.round(log.playerParty?.fatigue || 0);
+    if (partyFatigue >= 50) readinessIssues.push(`fatigue ${partyFatigue}%`);
+    const durMap = log.equipment?.durability || {};
+    const durEntries = Object.entries(durMap).filter(([, v]) => Number.isFinite(v));
+    const minDur = durEntries.length ? Math.min(...durEntries.map(([, v]) => Math.round(v))) : 100;
+    if (minDur < 65) readinessIssues.push(`kit durability ${minDur}%`);
+    const carriedT = Number(bbState.carriedGrainT ?? 12);
+    if (carriedT < 5) readinessIssues.push(`carried grain ${carriedT.toFixed(1)} t`);
+    const wounded = bbState.wounded || 0;
+    if (wounded >= 15) readinessIssues.push(`${wounded} wounded`);
+    const bbMorale = Math.round(bbState.morale ?? 94);
+    if (bbMorale < 65) readinessIssues.push(`morale ${bbMorale}%`);
+    if (readinessIssues.length > 0) {
+      const isCrit = partyFatigue >= 75 || minDur < 45 || carriedT < 2 || bbMorale < 45;
+      threats.push({
+        severity: isCrit ? 'high' : 'medium',
+        title: 'Black Banner Readiness Strain',
+        detail: `Bottlenecks: ${readinessIssues.join(' · ')}`,
         entityRef: { type: 'location', id: log.playerParty?.locationId || 'blackthorne_keep' }
       });
     }
@@ -824,6 +862,7 @@ export function selectEconomicSituation(sim) {
       fieldMilitaryBurnDailyT: forecast.fieldMilitaryBurnDailyT,
       depotMilitaryResupplyT: forecast.depotMilitaryResupplyT,
       forecast,
+      grainTrace: traceGrainEconomics(s),
       goldmereGrainPrice: eco.marketHistory?.goldmereGrainPrice ?? null,
       ironvaleSteelPrice: eco.marketHistory?.ironvaleSteelPrice ?? null,
       fiscalStress: annualNet < 0 ? 'Deficit Pressure' : (eco.treasurySM < 10000 ? 'Low Reserve' : 'Solvent'),
@@ -890,8 +929,86 @@ export function selectMilitarySituation(sim) {
         garrison: set.garrison
       }));
 
+    const continuousFieldDays = log.playerParty?.continuousFieldDays || 0;
+    const safeFieldDays = s.weather?.isWinter ? 18 : 30;
+    const mobilizedReservists = log.domainForces?.reservistsCalled || 0;
+    const hasGaramPermit = Array.isArray(s.politics?.domainPermits) && s.politics.domainPermits.includes('garam');
+
+    // Operational readiness bottlenecks derived directly from live logistics state
+    const bottlenecks = [];
+    const partyFatigue = Math.round(log.playerParty?.fatigue || 0);
+    if (partyFatigue >= 50) {
+      bottlenecks.push({
+        id: 'fatigue',
+        label: 'March Fatigue',
+        severity: partyFatigue >= 75 ? 'critical' : 'warning',
+        detail: `Column fatigue at ${partyFatigue}% — rest at a linked depot before forced marches or battle.`
+      });
+    }
+    const durMap = log.equipment?.durability || {};
+    const activeOutfitKey = log.equipment?.activeOutfit || 'winter_cloak';
+    const durEntries = Object.entries(durMap).filter(([, v]) => Number.isFinite(v));
+    let lowestOutfitKey = activeOutfitKey;
+    let lowestDurability = 100;
+    for (const [k, v] of durEntries) {
+      if (v < lowestDurability) {
+        lowestDurability = Math.round(v);
+        lowestOutfitKey = k;
+      }
+    }
+    if (lowestDurability < 65) {
+      bottlenecks.push({
+        id: 'equipment',
+        label: 'Kit & Harness Wear',
+        severity: lowestDurability < 45 ? 'critical' : 'warning',
+        detail: `${lowestOutfitKey.replace(/_/g, ' ')} durability at ${lowestDurability}% (${(log.equipment?.ironRepairStockT ?? 0).toFixed(1)} t repair iron held).`
+      });
+    }
+    const carriedGrainT = Number(bb.carriedGrainT ?? 12);
+    if (carriedGrainT < 5) {
+      bottlenecks.push({
+        id: 'carried_supply',
+        label: 'Low Column Rations',
+        severity: carriedGrainT < 2 ? 'critical' : 'warning',
+        detail: `Only ${carriedGrainT.toFixed(1)} t of carried grain remains in column baggage wagons.`
+      });
+    }
+    const woundedCount = bb.wounded || 0;
+    if (woundedCount >= 15) {
+      bottlenecks.push({
+        id: 'wounded',
+        label: 'Wounded Backlog',
+        severity: woundedCount >= 40 ? 'critical' : 'warning',
+        detail: `${woundedCount} Black Banner troopers wounded and off the active battle line.`
+      });
+    }
+    const bbMorale = Math.round(bb.morale ?? 94);
+    if (bbMorale < 65) {
+      bottlenecks.push({
+        id: 'morale',
+        label: 'Morale Erosion',
+        severity: bbMorale < 45 ? 'critical' : 'warning',
+        detail: `Black Banner cohesion at ${bbMorale}% — unpaid arrears, cold, or defeats are eroding discipline.`
+      });
+    }
+    if (continuousFieldDays > safeFieldDays) {
+      bottlenecks.push({
+        id: 'field_overextension',
+        label: 'Depot Overextension',
+        severity: continuousFieldDays > safeFieldDays + 10 ? 'critical' : 'warning',
+        detail: `${continuousFieldDays} continuous field days exceed the ${safeFieldDays}d ${s.weather?.isWinter ? 'winter' : 'open-season'} safe limit.`
+      });
+    }
+    const readinessDiagnostics = {
+      status: bottlenecks.some(b => b.severity === 'critical')
+        ? 'critical'
+        : (bottlenecks.length > 0 ? 'strained' : 'optimal'),
+      bottlenecks
+    };
+
     return {
       available: true,
+      readinessDiagnostics,
       blackBannerCommand: {
         commandAuthority: 'Grand Duke Eldar Garamov (Independent Sovereign — Garamov Domain)',
         secondInCommandId: 'cedric_ravenshield',
@@ -902,17 +1019,21 @@ export function selectMilitarySituation(sim) {
         centralCadre: 200,
         musterStage: bb.musterStage || 'cadre',
         musterHoursRemaining: bb.musterHoursRemaining || 0,
-        morale: Math.round(bb.morale ?? 94),
-        wounded: bb.wounded || 0,
+        morale: bbMorale,
+        wounded: woundedCount,
         permanentDeaths: bb.permanentDeaths || 0,
         replacementCadencePerYear: bb.replacementRatePerYear || 28,
-        continuousFieldDays: bb.continuousFieldDays || 0,
-        safeFieldDays: s.weather?.season === 'Winter' ? 18 : 30,
+        continuousFieldDays,
+        safeFieldDays,
+        partyFatigue,
+        carriedGrainT: Number(carriedGrainT.toFixed(1)),
+        lowestEquipmentDurabilityPct: lowestDurability,
+        readinessDiagnostics,
         stationedNodeId: domainLoc?.id || 'blackthorne_keep',
         stationedNodeName: domainLoc?.name || 'Blackthorne Keep',
         supplyLineIntact: lr?.lastTickReport?.supplyLineIntact !== false,
         domainReservePool: lr?.settlementStates?.blackthorne_keep?.manpowerPool ?? 1900,
-        mobilizedReservists: log.domainReservistsMobilized || 0,
+        mobilizedReservists,
         permanentWardens: 700,
         fortifications: domainForts
       },
@@ -923,7 +1044,7 @@ export function selectMilitarySituation(sim) {
         commanderLeverage: garamPol?.commanderLeverage?.hadran_keld ?? lr?.npcAgents?.hadran_keld?.leverageScore ?? null,
         warExhaustion: garamPol ? Math.round(garamPol.warExhaustion) : null,
         legitimacy: garamPol ? Math.round(garamPol.legitimacy) : null,
-        frontierPermitStatus: s.politics?.domainPermits?.garam ? 'Transit Writ Active' : 'Closed Frontier (No Permit)',
+        frontierPermitStatus: hasGaramPermit ? 'Transit Writ Active' : 'Closed Frontier (No Permit)',
         knownFortresses: garamForts,
         exactFieldStrength: unavailable('Foreign Imperial muster rolls are not held in Blackthorne ledgers.')
       },
@@ -1579,6 +1700,85 @@ export function selectLocationDossier(sim, locationId) {
       ? 'No archived Story Cards are linked directly to this canonical site yet.'
       : 'No separate historical chronicle or noble dynasty is recorded for this regional holding.';
 
+    const depotCapacityT = settlement.depotCapacityT || (isCanonical ? Math.max(40, Math.round((settlement.population || 2000) / 150)) : 24);
+    const isPortFlag = Boolean(settlement.isPort || settlement.tier === 'port');
+    const roleText = `${settlement.kind || ''} ${settlement.name || ''} ${settlement.subtitle || ''} ${settlement.economicRole || ''}`;
+
+    const unrecordedFields = [];
+    if (!(settlement.population > 0)) unrecordedFields.push('population');
+    if (!(settlement.garrison > 0)) unrecordedFields.push('garrison');
+    if (!hasRecordedHistory) unrecordedFields.push('historical_chronicle');
+    if (seatedHouses.length === 0) unrecordedFields.push('seated_houses');
+
+    let roleProfile = 'village_holding';
+    let roleLabel = 'Regional Holding & Supply Post';
+    let roleSummary = 'Local terrain, road linkage, and regional market stability govern this holding.';
+    let priorityHighlights = [];
+
+    if (pol.id === 'lumenhold' || /abbey|cathedral|temple|theocracy|ecclesiastical|sanctuary|monastery|shrine/i.test(roleText)) {
+      roleProfile = 'ecclesiastical_seat';
+      roleLabel = 'Ecclesiastical Seat & Sanctuary';
+      roleSummary = 'Religious authority, moral legitimacy, and sanctuary jurisprudence define this seat.';
+      priorityHighlights = [
+        { label: 'Jurisdiction', value: localInstitutions[0]?.name || pol.name },
+        { label: 'Regional Stability', value: `${regStability}%` },
+        { label: 'Market Access', value: `${regMarket}%` },
+        { label: 'Fortification', value: `Tier ${settlement.fortLevel || 1} / 5` }
+      ];
+    } else if (settlement.id === pol.capitalId || settlement.tier === 'capital') {
+      roleProfile = 'capital';
+      roleLabel = 'Sovereign Seat & High Court';
+      roleSummary = 'Dynastic governance, realm institutions, and central defence converge at this capital.';
+      priorityHighlights = [
+        { label: 'Population', value: settlement.population > 0 ? settlement.population.toLocaleString() : 'Unrecorded' },
+        { label: 'Seated Houses', value: seatedHouses.length > 0 ? `${seatedHouses.length} recorded` : 'Unrecorded' },
+        { label: 'Fortification', value: `Tier ${settlement.fortLevel || 1} / 5` },
+        { label: 'Trade Corridors', value: `${tradeCorridors.length} linked` }
+      ];
+    } else if (
+      settlement.tier === 'fort' ||
+      (settlement.fortLevel || 0) >= 4 ||
+      /fort|keep|citadel|bastion|watch|garrison|gate/i.test(`${settlement.kind || ''} ${settlement.name || ''}`)
+    ) {
+      roleProfile = 'fortress';
+      roleLabel = 'Fortified Frontier & Military Watch';
+      roleSummary = 'Wall strength, garrison readiness, frontier writs, and depot supply lines are decisive here.';
+      priorityHighlights = [
+        { label: 'Fortification', value: `Tier ${settlement.fortLevel || 1} / 5` },
+        { label: 'Garrison', value: settlement.garrison > 0 ? settlement.garrison.toLocaleString() : 'Unrecorded' },
+        { label: 'Supply / Frontier', value: `${supplyConnected ? 'Linked' : 'Cut Off'} · ${settlement.closedFrontier ? 'Closed Writ' : 'Open'}` },
+        { label: 'Depot Capacity', value: `${depotCapacityT} t` }
+      ];
+    } else if (
+      isPortFlag ||
+      /market|granary|trade|port|merchant|exchange|commercial|harbor|harbour|guild/i.test(roleText)
+    ) {
+      roleProfile = 'commercial_hub';
+      roleLabel = 'Commercial Hub & Granary Exchange';
+      roleSummary = 'Corridor flow, market access, storage depots, and commodity throughput drive this centre.';
+      priorityHighlights = [
+        { label: 'Trade Corridors', value: `${tradeCorridors.length} active` },
+        { label: 'Market Access', value: `${regMarket}%` },
+        { label: 'Depot Capacity', value: `${depotCapacityT} t` },
+        { label: 'Population', value: settlement.population > 0 ? settlement.population.toLocaleString() : 'Unrecorded' }
+      ];
+    } else {
+      priorityHighlights = [
+        { label: 'Supply Link', value: supplyConnected ? 'Linked' : 'Cut Off' },
+        { label: 'Regional Stability', value: `${regStability}%` },
+        { label: 'Market Access', value: `${regMarket}%` },
+        { label: 'Terrain', value: `${settlement.terrain || 'highlands'} (${settlement.elevationM || 240} m)` }
+      ];
+    }
+
+    const roleEmphasis = {
+      profile: roleProfile,
+      label: roleLabel,
+      summary: roleSummary,
+      priorityHighlights,
+      unrecordedFields
+    };
+
     const storySections = {
       overview: {
         description: overviewText,
@@ -1603,9 +1803,9 @@ export function selectLocationDossier(sim, locationId) {
         fortLevel: settlement.fortLevel || 1,
         garrison: settlement.garrison || 0,
         infrastructure: settlement.infrastructure || '',
-        depotCapacityT: settlement.depotCapacityT || (isCanonical ? Math.max(40, Math.round((settlement.population || 2000) / 150)) : 24),
+        depotCapacityT,
         closedFrontier: Boolean(settlement.closedFrontier),
-        isPort: Boolean(settlement.isPort || settlement.tier === 'port'),
+        isPort: isPortFlag,
         supplyConnected,
         activeSiege
       },
@@ -1647,8 +1847,8 @@ export function selectLocationDossier(sim, locationId) {
       elevationM: settlement.elevationM || 240,
       infrastructure: settlement.infrastructure || '',
       economicRole: settlement.economicRole || '',
-      depotCapacityT: settlement.depotCapacityT || (isCanonical ? Math.max(40, Math.round((settlement.population || 2000) / 150)) : 24),
-      isPort: Boolean(settlement.isPort || settlement.tier === 'port'),
+      depotCapacityT,
+      isPort: isPortFlag,
       parentCanonId: settlement.parentCanonId || null,
       art: settlement.art || (isCanonical ? pol.art : '') || '',
       hasIllustratedPlate: Boolean(settlement.hasIllustratedPlate),
@@ -1665,6 +1865,8 @@ export function selectLocationDossier(sim, locationId) {
       supplyConnected,
       marketAccessPct: regMarket,
       regionalStabilityPct: regStability,
+      roleEmphasis,
+      unrecordedFields,
       conditions: livingSt ? {
         unrest: Math.round(livingSt.unrest ?? 0),
         scarcityLevel: Math.round(livingSt.scarcityLevel ?? 0),
