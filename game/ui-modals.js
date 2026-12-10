@@ -238,6 +238,40 @@ function formatRoleplayProse(rawText) {
   return safe.replace(/\*([^*\n]+)\*/g, '<em class="rp-action">*$1*</em>');
 }
 
+export function summarizeRelationshipForHumans(axes = {}) {
+  const trust = Math.round(Number(axes.trust ?? 50));
+  const respect = Math.round(Number(axes.respect ?? 50));
+  const loyalty = Math.round(Number(axes.loyalty ?? 50));
+  const resentment = Math.round(Number(axes.resentment ?? axes.rivalry ?? 10));
+  const deterrence = Math.round(Number(axes.deterrence ?? axes.fear ?? 50));
+
+  const tierWord = (val, highWord = 'High', midWord = 'Moderate', lowWord = 'Guarded') =>
+    val >= 72 ? highWord : (val >= 45 ? midWord : lowWord);
+
+  const trustLabel = tierWord(trust, 'Trusted', 'Cautious', 'Guarded');
+  const respectLabel = tierWord(respect, 'High', 'Measured', 'Low');
+  const loyaltyLabel = tierWord(loyalty, 'Strong', 'Conditional', 'Wary');
+  const resentmentLabel = resentment >= 55 ? 'High' : (resentment >= 30 ? 'Simmering' : 'Low');
+
+  const headline = `Trust: ${trustLabel} · Respect: ${respectLabel} · Loyalty: ${loyaltyLabel} · Resentment: ${resentmentLabel}`;
+  let guidance = 'Receptive to reasoned Compact diplomacy and verifiable assurances.';
+  if (resentment >= 55 || trust < 35) {
+    guidance = 'Wary of coercion; cite written evidence or offer concrete reciprocal terms before demanding concessions.';
+  } else if (trust >= 70 && loyalty >= 70) {
+    guidance = 'Steadfast ally; ready to back joint initiatives or candid inner-circle counsel.';
+  } else if (deterrence >= 70 && trust < 55) {
+    guidance = 'Complies out of military deterrence rather than affection; watch for long-term resentment.';
+  }
+  return {
+    headline,
+    guidance,
+    trustLabel,
+    respectLabel,
+    loyaltyLabel,
+    resentmentLabel
+  };
+}
+
 export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, thoughtInfo, bridgeState = {}) {
   const {
     character,
@@ -301,12 +335,22 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
   const orgBanner = getCharacterOrganizationBanner(character.id);
   const mobileParleyTab = bridgeState.mobileTab || 'chat';
 
+  const humanRelSummary = summarizeRelationshipForHumans({
+    trust: relTrust,
+    respect: relRespect,
+    loyalty: relLoyalty,
+    resentment: relResentment,
+    deterrence: relDeterrence,
+    standing: relStanding,
+    affection: relAffection
+  });
+
   return `
     <div class="dialogue-stage" data-mobile-tab="${esc(mobileParleyTab)}" role="dialog" aria-label="Parley with ${esc(character.name)}">
       <div class="parley-mobile-tabs" role="tablist" aria-label="Parley panes">
         <button type="button" class="cmd-btn ${mobileParleyTab === 'chat' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="chat">Dialogue</button>
         <button type="button" class="cmd-btn ${mobileParleyTab === 'dossier' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="dossier">7-Axis Dossier</button>
-        <button type="button" class="cmd-btn ${mobileParleyTab === 'evidence' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="evidence">1,020 Evidence (${attachedIds.length})</button>
+        <button type="button" class="cmd-btn ${mobileParleyTab === 'evidence' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="evidence">1,010 Evidence (${attachedIds.length})</button>
       </div>
       <aside class="dialogue-col-left">
         <div class="dialogue-portrait-frame">
@@ -333,6 +377,10 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
             ${character.locationId ? `<button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="focus-location" data-id="${esc(character.locationId)}">Locate Seat</button>` : ''}
           </div>
         </div>
+        <div class="rel-human-summary" data-testid="parley-human-relationship-summary" style="padding:6px 8px;background:#0e121a;border:1px solid rgba(212,179,110,0.28);border-radius:4px;font-size:11px;line-height:1.38">
+          <strong style="display:block;color:var(--gold-bright);margin-bottom:2px">${esc(humanRelSummary.headline)}</strong>
+          <small style="display:block;color:var(--ink-muted);font-size:10.5px">${esc(humanRelSummary.guidance)}</small>
+        </div>
         ${lastDelta ? `
           <div class="rel-delta-row" title="Latest conversation shifts">
             ${sevenAxes.map(ax => {
@@ -343,21 +391,24 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
             }).join('')}
           </div>
         ` : ''}
-        <div class="rel-axes-stack" data-testid="parley-7-axis-gauges">
-          ${sevenAxes.map(ax => `
-            <div class="rel-gauge">
-              <div style="display:flex;justify-content:space-between;font-size:11px">
-                <span style="${ax.warn ? 'color:#e27b7e;font-weight:600' : ''}">${esc(ax.label)}</span>
-                <strong class="tabular">${ax.val}/100</strong>
+        <details class="rel-progressive-details" open>
+          <summary style="cursor:pointer;font-size:10.5px;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px">7-Axis Standing Breakdown (${knownFactsCount} Facts · ${knownRumorsCount} Rumors)</summary>
+          <div class="rel-axes-stack" data-testid="parley-7-axis-gauges">
+            ${sevenAxes.map(ax => `
+              <div class="rel-gauge">
+                <div style="display:flex;justify-content:space-between;font-size:11px">
+                  <span style="${ax.warn ? 'color:#e27b7e;font-weight:600' : ''}">${esc(ax.label)}</span>
+                  <strong class="tabular">${ax.val}/100</strong>
+                </div>
+                <div class="rel-bar-track"><div class="rel-bar-fill" style="width:${Math.max(0, Math.min(100, ax.val))}%;background:${ax.color}"></div></div>
               </div>
-              <div class="rel-bar-track"><div class="rel-bar-fill" style="width:${Math.max(0, Math.min(100, ax.val))}%;background:${ax.color}"></div></div>
+            `).join('')}
+            <div style="font-size:10px;color:var(--ink-muted);margin-top:2px;display:flex;justify-content:space-between">
+              <span>Epistemic Visibility</span>
+              <strong class="tabular" style="color:var(--gold-bright)">${knownFactsCount} Facts · ${knownRumorsCount} Rumors</strong>
             </div>
-          `).join('')}
-          <div style="font-size:10px;color:var(--ink-muted);margin-top:2px;display:flex;justify-content:space-between">
-            <span>Epistemic Visibility</span>
-            <strong class="tabular" style="color:var(--gold-bright)">${knownFactsCount} Facts · ${knownRumorsCount} Rumors</strong>
           </div>
-        </div>
+        </details>
         ${topGoals.length ? `
           <div style="padding:6px 7px;background:#0e121a;border:1px solid rgba(212,179,110,0.22);border-radius:4px;margin-bottom:6px;font-size:11px">
             <strong style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:3px">Active Ambitions${agentProfile?.leverageScore ? ` · Lev ${agentProfile.leverageScore}` : ''}</strong>

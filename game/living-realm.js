@@ -2722,6 +2722,7 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
 
     // Score candidate actions strictly from agent traits, ranked goals, resources, local conditions, active pacts, commitments, and epistemic knowledge
     const candidates = [];
+    const ineligibleCandidates = [];
     const goalWeight = (gid) => (agent.goalStack.find(g => g.id === gid)?.weight || 30);
     const repeatPenalty = (actionType) => (agent.lastActionType === actionType ? 14 : 0);
     // Commitment hysteresis: prevent oscillating between hostile & cooperative postures on consecutive decisions
@@ -2779,6 +2780,17 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
           honorRestraint ? 'honor_restraint' : null
         ].filter(Boolean)
       });
+    } else {
+      const embargoReason = agent.polityId === 'garamov_domain'
+        ? 'internal_domain_actor'
+        : hasExistingEmbargo
+          ? 'active_embargo'
+          : isEventOnCooldown(state, embargoCooldownKey)
+            ? 'cooldown_active'
+            : (pol && pol.treasurySolvency < 28)
+              ? 'insufficient_solvency'
+              : 'insufficient_rivalry_or_high_trust';
+      ineligibleCandidates.push({ actionType: 'TRADE_EMBARGO', reason: embargoReason });
     }
 
     // Action 2: PROPOSE_PACT (pragmatic/diplomatic actor proposing a pending treaty — NOT immediately active!)
@@ -2812,6 +2824,15 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
           solvencyUrgency ? 'treasury_need' : null
         ].filter(Boolean)
       });
+    } else {
+      const pactReason = agent.polityId === 'garamov_domain'
+        ? 'internal_domain_actor'
+        : hasActiveOrPendingPact
+          ? 'active_treaty_or_pending_pact'
+          : isEventOnCooldown(state, pactCooldownKey)
+            ? 'cooldown_active'
+            : 'trust_threshold_not_met';
+      ineligibleCandidates.push({ actionType: 'PROPOSE_PACT', reason: pactReason });
     }
 
     // Action 3: FOMENT_CONSPIRACY (high ambition/paranoia or usurpation goal when knowing weakness/scarcity)
@@ -2828,6 +2849,11 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
           `honor:${traits.honor}`,
           knowsWeakness ? 'epistemic_weakness' : 'court_intrigue'
         ]
+      });
+    } else {
+      ineligibleCandidates.push({
+        actionType: 'FOMENT_CONSPIRACY',
+        reason: isEventOnCooldown(state, conspCooldownKey) ? 'cooldown_active' : 'insufficient_ambition_or_usurpation_drive'
       });
     }
 
@@ -2847,6 +2873,11 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
           localThreat ? 'local_or_epistemic_threat' : 'watch_drill'
         ]
       });
+    } else {
+      ineligibleCandidates.push({
+        actionType: 'RALLY_GARRISON',
+        reason: isEventOnCooldown(state, rallyCooldownKey) ? 'cooldown_active' : 'insufficient_martial_or_duty_drive'
+      });
     }
 
     // Action 5: DEMAND_LEVERAGE (high-leverage commander or claimant pressing political concessions)
@@ -2858,6 +2889,15 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         score,
         cooldownKey: leverageCooldownKey,
         factors: [`leverage:${agent.leverageScore}`, `ambition:${traits.ambition}`]
+      });
+    } else {
+      ineligibleCandidates.push({
+        actionType: 'DEMAND_LEVERAGE',
+        reason: agent.id === 'aliya_jamiyeva'
+          ? 'protected_sovereign_consort'
+          : isEventOnCooldown(state, leverageCooldownKey)
+            ? 'cooldown_active'
+            : 'insufficient_leverage'
       });
     }
 
@@ -3194,6 +3234,12 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         longTermBenefit: round1(chosen.score * 0.45),
         resourceImpact: resourceImpactByAction[chosen.type] || 'neutral',
         politicalRisk: riskByAction[chosen.type] || 'moderate',
+        consideredCandidates: candidates.map(c => ({
+          actionType: c.type,
+          score: c.score,
+          factors: Array.isArray(c.factors) ? c.factors : []
+        })),
+        ineligibleCandidates,
         rejectedAlternatives: candidates
           .filter(c => c !== chosen)
           .map(c => ({

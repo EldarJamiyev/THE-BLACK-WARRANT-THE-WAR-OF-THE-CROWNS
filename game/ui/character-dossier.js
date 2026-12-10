@@ -35,11 +35,15 @@ function renderDirectionMiniRow(label, edge) {
   if (!edge || edge.available === false) {
     return `<div class="dossier-dir-row"><span class="dossier-dir-lbl">${esc(label)}</span><span class="intel-empty-inline">No Verified Reports</span></div>`;
   }
+  const trustTone = edge.trust >= 70 ? 'Trusted' : (edge.trust >= 45 ? 'Cautious' : 'Guarded');
+  const loyaltyTone = edge.loyalty >= 70 ? 'Strong' : (edge.loyalty >= 45 ? 'Conditional' : 'Wary');
+  const rivalryTone = edge.rivalry >= 50 ? 'High Rivalry' : 'Low Rivalry';
   return `
     <div class="dossier-dir-row">
       <span class="dossier-dir-lbl">${esc(label)}</span>
       <span class="dossier-dir-metrics tabular">
-        Trust <strong>${edge.trust}</strong> · Loyalty <strong>${edge.loyalty}</strong> · Respect <strong>${edge.respect}</strong> · Rivalry <strong style="color:${edge.rivalry >= 50 ? 'var(--crimson)' : 'inherit'}">${edge.rivalry}</strong>
+        <em style="color:var(--gold-bright);font-style:normal;margin-right:4px">${trustTone} · ${loyaltyTone} · ${rivalryTone}</em>
+        (Trust <strong>${edge.trust}</strong> · Loyalty <strong>${edge.loyalty}</strong> · Respect <strong>${edge.respect}</strong> · Rivalry <strong style="color:${edge.rivalry >= 50 ? 'var(--crimson)' : 'inherit'}">${edge.rivalry}</strong>)
       </span>
     </div>
   `;

@@ -53,10 +53,83 @@ function reliabilityToneClass(tag) {
   return 'intel-rel-reported';
 }
 
+export function buildSovereignBriefingCards(sim) {
+  const s = sim?.state || {};
+  const economics = selectEconomicSituation(sim);
+  const politics = selectPoliticalSituation(sim);
+  const dispatches = selectRoyalDispatches(sim);
+  const anomalies = (s.intelligence?.anomalies || []).filter(a => a && a.status !== 'resolved' && !a.resolved);
+  const pendingPacts = (s.livingRealm?.diplomaticPacts || []).filter(p => p && (p.status === 'pending_response' || p.status === 'proposed'));
+  const cards = [];
+
+  if (economics.available && (economics.shortageRisk === 'critical' || economics.shortageRisk === 'rationing' || economics.grainStoresT < 1300)) {
+    cards.push({
+      category: 'Urgent',
+      title: `Winter Granary Margin (${economics.grainStoresT.toLocaleString()} t · ${economics.grainWeeks} wks)`,
+      summary: `30-day projection is ${economics.projectedGrain30d.toLocaleString()} t (${economics.shortageRisk} risk; primary factor: ${String(economics.primaryShortageCause || 'winter_draw').replace(/_/g, ' ')}).`,
+      recommendation: 'Consult Grand Duchess Aliya in the War Council or contract a Goldmere grain convoy via Frostgate Exchange Yard.',
+      actionLabel: 'Open Trade & Granary →',
+      actionType: 'open-drawer',
+      actionTarget: 'trade'
+    });
+  }
+
+  if (pendingPacts.length > 0) {
+    const p = pendingPacts[0];
+    cards.push({
+      category: 'Decision',
+      title: `Awaiting Your Seal: ${p.label || 'Diplomatic Charter'}`,
+      summary: `${p.terms || 'Foreign envoys await House Garamov ratification before the response deadline.'}`,
+      recommendation: 'Review the treaty terms in the Diplomacy & Electors drawer to accept or decline before the courier departs.',
+      actionLabel: 'Review Pending Pacts →',
+      actionType: 'open-drawer',
+      actionTarget: 'diplomacy'
+    });
+  } else if (anomalies.length > 0) {
+    const a = anomalies[0];
+    cards.push({
+      category: 'Urgent',
+      title: `Chancery Cipher Anomaly: ${a.title || a.id}`,
+      summary: `Counter-intelligence flagged an unresolved trace (${a.suspectId || 'Upper Keep channel'}).`,
+      recommendation: 'Confront the suspect privately or place the cipher channel under surveillance in the Espionage drawer.',
+      actionLabel: 'Inspect Cipher Desk →',
+      actionType: 'open-drawer',
+      actionTarget: 'espionage'
+    });
+  }
+
+  const electorsForEldar = politics.available ? politics.electorsForEldar : 1;
+  if (electorsForEldar < 4) {
+    cards.push({
+      category: 'Opportunity',
+      title: `Electoral Recognition (${electorsForEldar} / 4 Required of 7 Electors)`,
+      summary: `High Throne recognition requires 4 authenticated Elector seals. ${7 - electorsForEldar} Electors remain uncommitted or aligned elsewhere.`,
+      recommendation: 'Open Parley with Countess Elsbeth of Goldmere or King Rovan III, or convene the Inner Circle War Council.',
+      actionLabel: 'Convene War Council →',
+      actionType: 'open-war-council',
+      actionTarget: ''
+    });
+  }
+
+  const bb = s.logistics?.blackBanner || {};
+  cards.push({
+    category: 'Observation',
+    title: `Black Banner Readiness (${bb.mobilizedStrength || 200} / ${bb.totalSworn || 1000} Sworn · ${bb.musterStage || 'cadre'})`,
+    summary: `Domain frontier is sealed across 565.0 km (121 pillars). ${dispatches.available && dispatches.pendingCount ? `${dispatches.pendingCount} royal dispatch(es) in transit.` : 'Frostgate Outer Hall holds steady.'}`,
+    recommendation: 'Maintain 200 central cadre for low grain burn, or stage Cedric Ravenshield’s 24h muster (420 arms) before marching.',
+    actionLabel: 'Inspect Black Banner →',
+    actionType: 'open-drawer',
+    actionTarget: 'military'
+  });
+
+  return cards.slice(0, 4);
+}
+
 export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
   const s = sim.state;
   const eco = s.economy;
   const activeTab = uiState.courtTab || 'briefing';
+  const guidanceLevel = s.meta?.guidanceLevel || 'standard';
 
   const briefing = selectDailyBriefing(sim);
   const dispatches = selectRoyalDispatches(sim);
@@ -65,6 +138,7 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
   const military = selectMilitarySituation(sim);
   const chronicle = selectFilteredChronicle(sim, {});
   const bridgeStatus = getGeminiBridgeStatus();
+  const sovereignCards = buildSovereignBriefingCards(sim);
 
   const councilIds = [
     'aliya_jamiyeva', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov',
@@ -108,13 +182,46 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
         </div>
       </div>
 
-      <div class="intel-section-actions" role="group" aria-label="Sovereign Court Actions">
-        <button type="button" class="cmd-btn gold" data-action="open-war-council">War Council</button>
-        <button type="button" class="cmd-btn" data-action="open-writ-drafter">Draft Writ</button>
-        <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="diplomacy">Electors →</button>
-        <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="military">Black Banner →</button>
-        <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="trade">Trade →</button>
+      <div class="intel-section-actions" role="group" aria-label="Sovereign Court Actions" style="justify-content:space-between;flex-wrap:wrap">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="cmd-btn gold" data-action="open-war-council">War Council</button>
+          <button type="button" class="cmd-btn" data-action="open-writ-drafter">Draft Writ</button>
+          <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="diplomacy">Electors →</button>
+          <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="military">Black Banner →</button>
+          <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="trade">Trade →</button>
+          <button type="button" class="cmd-btn" data-action="tutorial-resume" title="Reopen the interactive Morning Ledger guide">Morning Guide</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;font-size:11px" role="group" aria-label="Advisory Guidance Level">
+          <span style="color:var(--ink-muted)">Guidance:</span>
+          ${['guided', 'standard', 'expert'].map(lvl => `
+            <button type="button" class="cmd-btn ${guidanceLevel === lvl ? 'gold' : ''}" style="padding:2px 7px;font-size:10.5px" data-action="set-guidance-level" data-level="${lvl}">
+              ${lvl.charAt(0).toUpperCase() + lvl.slice(1)}
+            </button>
+          `).join('')}
+        </div>
       </div>
+
+      <details class="intel-collapsible" open data-testid="sovereign-briefing-assistant">
+        <summary>
+          <span>Sovereign Briefing — What Needs Your Attention (${sovereignCards.length})</span>
+          <span class="intel-meta-inline">${guidanceLevel === 'guided' ? 'Guided Explanations Active' : (guidanceLevel === 'expert' ? 'Compact Telemetry' : 'Standard Counsel')}</span>
+        </summary>
+        <div class="intel-collapsible-body">
+          ${sovereignCards.map(c => `
+            <div class="intel-row-item" style="display:flex;flex-direction:column;gap:4px">
+              <div class="intel-row-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <div>
+                  <span class="intel-severity ${c.category === 'Urgent' ? 'high' : 'med'}">${esc(c.category)}</span>
+                  <strong>${esc(c.title)}</strong>
+                </div>
+                <button type="button" class="cmd-btn" style="padding:2px 8px;font-size:11px" data-action="${esc(c.actionType)}" ${c.actionTarget ? `data-drawer="${esc(c.actionTarget)}"` : ''}>${esc(c.actionLabel)}</button>
+              </div>
+              <div class="intel-row-sub">${esc(c.summary)}</div>
+              ${guidanceLevel !== 'expert' ? `<div style="font-size:11px;color:var(--gold-bright)">▸ Counsel: ${esc(c.recommendation)}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      </details>
 
       <details class="intel-collapsible" open>
         <summary>

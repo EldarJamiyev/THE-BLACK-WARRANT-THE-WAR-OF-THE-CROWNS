@@ -6,6 +6,7 @@
 import { MAP_LENSES } from './map-renderer.js';
 import { storyCardBridge } from './story-card-bridge.js';
 import { renderHeraldicBannerHTML } from './heraldry.js';
+import { compute30DayForecast } from './economy.js';
 
 export function esc(v) {
   return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({
@@ -75,8 +76,10 @@ export function renderTopMetrics(sim) {
   const bb = s.logistics.blackBanner;
   const electorsFor = sim.getElectorSupportCount();
   const grain = Math.round(s.economy.grainStoresT);
-  const dailyBurn = 12 + (bb.mobilizedStrength || 200) * 0.015;
-  const grainWeeks = Math.max(0, Math.round((grain / Math.max(1, dailyBurn)) / 7));
+  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter));
+  const grainWeeks = forecast.daysUntilGrainDeficit !== null
+    ? Math.max(0, Math.round(forecast.daysUntilGrainDeficit / 7))
+    : Math.max(0, Math.round((grain / Math.max(1, forecast.grossDailyGrainBurnT || 17)) / 7));
   const grainClass = grain < 900 ? 'warn' : 'good';
   const treasuryClass = s.economy.treasurySM < 4000 ? 'warn' : 'gold';
   return `
@@ -122,8 +125,10 @@ export function renderTopAlertRibbon(sim) {
   }
 
   const grain = Math.round(s.economy?.grainStoresT || 0);
-  const dailyBurn = 12 + (s.logistics?.blackBanner?.mobilizedStrength || 200) * 0.015;
-  const grainDays = Math.round(grain / Math.max(1, dailyBurn));
+  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter));
+  const grainDays = forecast.daysUntilGrainDeficit !== null
+    ? Math.max(0, Math.round(forecast.daysUntilGrainDeficit))
+    : Math.max(0, Math.round(grain / Math.max(1, forecast.grossDailyGrainBurnT || 17)));
   if (grainDays <= 35) {
     pills.push({
       severity: grainDays <= 18 ? 'critical' : 'warn',

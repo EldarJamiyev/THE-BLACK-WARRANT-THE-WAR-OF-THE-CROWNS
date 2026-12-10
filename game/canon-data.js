@@ -233,108 +233,12 @@ export const STORY_CARDS = Object.freeze([
     art: ART_ASSETS.characters.eldarAliya,
     summary: 'Eldar begins at Blackthorne Keep; news arrives via physical couriers. Food, fodder, pay, weather, medicine and corroborated evidence constrain every campaign.',
     text: 'The campaign opens with Eldar at Blackthorne Keep after Aldric III\'s death; news travels with physical delay. The player alone controls Eldar\'s speech, actions and choices. Physical limits—food, fodder, pay, morale, medicine, weather, carts, crossings and intelligence—govern every march. No plot armour, effortless victories, or supernatural shortcuts; consequences persist.'
-  },
-  {
-    id: 11,
-    slug: 'canon-hierarchy-adjudication',
-    title: 'Canon Hierarchy — Source Authority and Conflict Adjudication',
-    type: 'Constitutional Canon Rules',
-    evidenceTag: 'Great Garamov Survey & Constitutional Register',
-    art: ART_ASSETS.factions.oathOfCrowns,
-    summary: '20 Constitutional Core Story Cards + 1,000 Extended Story Cards = 1,020 total cards. Constitutional Core cards govern foundational law; the Great Garamov Survey is authoritative locally.',
-    text: 'The canon architecture unites 20 Constitutional Core Story Cards and 1,000 Extended Story Cards (1,020 total cards). When sources conflict, the 20 Constitutional Core Cards govern foundational sovereignty, succession law, and simulation rules; the 1,000 Extended Cards govern specific local survey pillars, settlements, characters, and historical dossiers; and the live simulation ledger governs post-opening state transitions. Continental maps remain schematic while the Great Garamov Survey is authoritative inside the 18,240 km² Domain.'
-  },
-  {
-    id: 12,
-    slug: 'player-agency-sovereignty',
-    title: 'Player Agency — Eldar\'s Exclusive Sovereign Choice',
-    type: 'Narrative Constitution and Agency',
-    evidenceTag: 'Sovereign Will & Roleplay Charter',
-    art: ART_ASSETS.characters.eldar,
-    summary: 'Only the player controls Eldar Garamov\'s speech, thoughts, orders, and commitments. Neither the narrator nor advisers may decide Eldar\'s response or relocate him without command.',
-    text: 'The player alone controls Eldar Garamov\'s words, thoughts, judgments, oaths, and strategic orders. No dialogue engine, adviser motion, or chronicle entry may invent Eldar\'s speech or commit his seal without explicit player action. Eldar opens at Blackthorne Keep on Campaign Day 1 (Late Autumn, 06:00 Dawn Watch) and is not automatically at Valedorn; every march, parley, treaty, or regency delegation remains an intentional sovereign decision.'
-  },
-  {
-    id: 13,
-    slug: 'npc-autonomy-motives',
-    title: 'NPC Autonomy — Independent Motives, Red Lines and Utility',
-    type: 'Cognitive Simulation Rules',
-    evidenceTag: 'Council Dossiers & Autonomous Mandate Rolls',
-    art: ART_ASSETS.factions.sevenChallengers,
-    summary: 'Every ruler, Elector, commander, and courtier acts on independent goals, fears, red lines, and resource constraints. Deference and alliances must be earned through leverage or trust.',
-    text: 'Characters across the Seven Empires and Valedorn possess independent ambitions, fears, red lines, and imperfect information. Rulers, Electors, and the Seven Challengers evaluate decisions by immediate and long-term utility, treasury and grain pressure, political risk, and personal honour. They may refuse demands, counter-propose, impose trade embargoes, rally garrisons, or form coalitions when their vital interests are threatened.'
-  },
-  {
-    id: 14,
-    slug: 'epistemic-boundaries-evidence',
-    title: 'Knowledge, Evidence and Epistemic Boundaries',
-    type: 'Information Security and Verification',
-    evidenceTag: 'Intelligence Verification Protocol & Cipher Ledger',
-    art: ART_ASSETS.characters.odran,
-    summary: 'Information is partitioned into public_canon, domain_internal, and restricted_secret tiers. Rumour, unverified reports, corroborated intelligence, and legal proof remain distinct.',
-    text: 'No character possesses omniscient knowledge of the realm. Knowledge is strictly partitioned by clearance tier (public_canon, domain_internal, restricted_secret), geographic proximity, courier delay, and spy-network penetration. Foreign rulers cannot read internal Domain muster counts or covert Veiled Court ciphers unless leaked or intercepted. Rumour, raw scout reports, corroborated forensic evidence, and authenticated legal findings carry distinct diplomatic weight.'
-  },
-  {
-    id: 15,
-    slug: 'time-distance-communications',
-    title: 'Time, Distance and Physical Communications',
-    type: 'Overland Movement and Dispatch Law',
-    evidenceTag: 'Courier Relay & Waystation Register',
-    art: ART_ASSETS.locations.rimegard,
-    summary: 'Dispatches, envoys, caravans, and armies move at physical speeds across 488 km of active Domain roads and continental corridors; storms, ice, and damaged bridges delay transit.',
-    text: 'News, envoys, supply trains, and marching columns travel at physical speeds governed by terrain slope, road class, season, and crossing status. Within the Garamov Domain, 8 active roads total 488 km across 5 controlled crossings while Widow\'s Notch remains permanently condemned and sealed. Winter blizzards, flooded ferries, and sheared bridge arches increase A* transit cost and delay caravan deliveries.'
-  },
-  {
-    id: 16,
-    slug: 'economy-material-scarcity',
-    title: 'Economy, Granary Reserves and Material Scarcity',
-    type: 'Fiscal and Subsistence Ledger',
-    evidenceTag: 'Garamov Winter Ledger & Goldmere Grain Compact',
-    art: ART_ASSETS.characters.aliya,
-    summary: 'The Domain requires 5,800–6,800 t annual grain against 1,700–2,100 t opening stores and 2,600 t granary capacity. Spoilage, cart limits, blockades, and sieges govern survival.',
-    text: 'Material scarcity binds every political ambition. The Garamov Domain\'s 31,600 residents and garrisons require 5,800–6,800 tonnes of grain annually while mountain harvests yield only a fraction and granaries hold 1,700–2,100 tonnes at opening (2,600 t capacity). Daily survival depends on Goldmere and Ordel import contracts, 100–150 open-season road carts, winter haulage caps, spoilage control, and uninterrupted trade corridor flow.'
-  },
-  {
-    id: 17,
-    slug: 'warfare-operational-consequences',
-    title: 'Warfare, Attrition and Operational Consequences',
-    type: 'Military Logistics and Combat Doctrine',
-    evidenceTag: 'Black Banner Muster Roll & Ironvale Foundry Ledger',
-    art: ART_ASSETS.characters.cedric,
-    summary: 'Muster readiness, operational fatigue, armour durability, Ironvale repair stock, siege works, and permanent battlefield fatalities persist across campaign and tactical combat.',
-    text: 'Warfare inflicts permanent material and human costs. The Black Banner begins with 200 active central cadre at Blackthorne Keep (420 ready in 24h, 650 in 72h, 800 field billets in 7d out of 1,000 sworn), supported by 700 Domain Wardens and 1,200–1,800 emergency reservists. Campaign fatigue, unpaid rations, and worn equipment degrade tactical stamina, morale, and armour defense; battlefield wounded and permanent deaths endure in the campaign ledger.'
-  },
-  {
-    id: 18,
-    slug: 'diplomacy-negotiation-covenants',
-    title: 'Diplomacy, Negotiation and Binding Covenants',
-    type: 'Diplomatic Protocol and Treaty Law',
-    evidenceTag: 'Outer Hall Registry & Electoral Chancery Rolls',
-    art: ART_ASSETS.factions.sevenElectors,
-    summary: 'Pacts, grain charters, border permits, and Elector ballots require mutual leverage, fiscal capacity, and lawful ratification. Public sympathy, formal pledges, and legal ballots differ.',
-    text: 'Diplomatic agreements—trade treaties, non-aggression pacts, grain subsidies, defensive coalitions, and frontier entry writs—require credible leverage, treasury backing, and lawful authority. Under the Law of the Seven Electors, public leaning, private inclination, formal political commitment, and an authenticated legal ballot are four separate states; only Four of Seven Elector authenticated ballots under lawful legitimacy confer High Throne Recognition.'
-  },
-  {
-    id: 19,
-    slug: 'relationships-persistent-memory',
-    title: 'Relationships, Seven-Axis Standing and Persistent Memory',
-    type: 'Interpersonal Memory and Honor Ledger',
-    evidenceTag: 'Chancery Oath Register & Episodic Memory Rolls',
-    art: ART_ASSETS.characters.eldarAliya,
-    summary: 'Directed relationships track Trust, Legal Standing, Deterrence, Respect, Loyalty, Affection, and Resentment. Broken oaths record lasting betrayal memory and damp trust recovery.',
-    text: 'Every relationship is directional and measured across seven independent axes: Trust, Legal Standing, Deterrence, Respect, Loyalty, Affection, and Resentment. Coercive fear or deterrence never automatically generates respect or affection. High-salience episodic memories—honoured grain compacts, battlefield rescues, or broken treaties—persist across months of campaign time, and any oath breach damps subsequent trust recovery.'
-  },
-  {
-    id: 20,
-    slug: 'causality-narrative-retrieval',
-    title: 'Causality, State Transitions and Story Card Retrieval Rules',
-    type: 'Causal Graph and Archive Integrity',
-    evidenceTag: 'Causal Chronicle DAG & Archive Retrieval Index',
-    art: ART_ASSETS.factions.warCouncil,
-    summary: 'Every world shock propagates through a traceable causal DAG. Canonical entities link to verified Story Cards; procedurally generated frontier sites never fabricate canon lore.',
-    text: 'All world events—harvest failures, bridge damage, caravan delays, depot shortfalls, and diplomatic breaches—propagate through a bidirectional causal graph with explicit parent causes and child consequences. Narrative dossiers and Story Card retrieval strictly distinguish canonical entities (which link to verified Core and Extended Story Cards) from procedurally generated frontier sites (which display honest operational telemetry without fabricated history).'
   }
 ]);
+
+export const CANON_CORE_STORY_CARD_COUNT = 10;
+export const CANON_EXTENDED_STORY_CARD_COUNT = 1000;
+export const CANON_TOTAL_STORY_CARD_COUNT = CANON_CORE_STORY_CARD_COUNT + CANON_EXTENDED_STORY_CARD_COUNT;
 
 export const POLITIES = [
   {

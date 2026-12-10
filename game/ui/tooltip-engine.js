@@ -361,13 +361,52 @@ export function initTooltipEngine(getApp) {
   };
 
   const onDocClick = (e) => {
-    if (!e.target.closest?.('#ckTooltipContainer') && !e.target.closest?.('[data-tooltip-metric], [data-canon-term]')) {
+    const inBox = e.target.closest?.('#ckTooltipContainer');
+    if (inBox) return;
+    const trigger = e.target.closest?.('[data-tooltip-metric], [data-canon-term]');
+    if (trigger) {
+      if (trigger === currentTrigger && box.classList.contains('visible')) {
+        locked = true;
+        box.classList.add('locked');
+      } else {
+        clearTimers();
+        showForElement(trigger);
+        locked = true;
+        box.classList.add('locked');
+      }
+      return;
+    }
+    hide(true);
+  };
+
+  const onFocusIn = (e) => {
+    const trigger = e.target.closest?.('[data-tooltip-metric], [data-canon-term]');
+    if (!trigger) return;
+    clearTimers();
+    showForElement(trigger);
+  };
+
+  const onFocusOut = (e) => {
+    const related = e.relatedTarget;
+    if (related && (related.closest?.('#ckTooltipContainer') || related.closest?.('[data-tooltip-metric], [data-canon-term]') === currentTrigger)) {
+      return;
+    }
+    if (!locked) {
+      hide(true);
+    }
+  };
+
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape' && box.classList.contains('visible')) {
       hide(true);
     }
   };
 
   document.addEventListener('mouseover', onPointerOver);
   document.addEventListener('mouseout', onPointerOut);
+  document.addEventListener('focusin', onFocusIn);
+  document.addEventListener('focusout', onFocusOut);
+  document.addEventListener('keydown', onKeyDown);
   box.addEventListener('click', onBoxClick);
   document.addEventListener('pointerdown', onDocClick);
 
@@ -378,6 +417,9 @@ export function initTooltipEngine(getApp) {
       clearTimers();
       document.removeEventListener('mouseover', onPointerOver);
       document.removeEventListener('mouseout', onPointerOut);
+      document.removeEventListener('focusin', onFocusIn);
+      document.removeEventListener('focusout', onFocusOut);
+      document.removeEventListener('keydown', onKeyDown);
       box.removeEventListener('click', onBoxClick);
       document.removeEventListener('pointerdown', onDocClick);
     }

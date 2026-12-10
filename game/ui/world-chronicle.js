@@ -154,6 +154,20 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
       </div>
     </details>
 
+    <details class="intel-collapsible" data-testid="recent-notices-history">
+      <summary><span>Recent Sovereign Notices (${(s.uiNotifications || []).length})</span></summary>
+      <div class="intel-collapsible-body">
+        ${(s.uiNotifications && s.uiNotifications.length)
+          ? s.uiNotifications.slice(0, 15).map(n => `
+              <div class="kv-row" style="align-items:flex-start;gap:8px">
+                <span class="tabular" style="color:var(--gold);flex-shrink:0">Day ${esc(n.day || 1)}</span>
+                <span style="text-align:right;color:var(--ink)">${esc(n.message)}</span>
+              </div>
+            `).join('')
+          : '<p class="intel-note" style="margin:0">No notices recorded yet. Decrees, saves, and council actions appear here so you never miss feedback.</p>'}
+      </div>
+    </details>
+
     <details class="intel-collapsible">
       <summary><span>Book I Pre-War Novel &amp; Campaign Destiny (${destiny.progress.length} Paths)</span></summary>
       <div class="intel-collapsible-body">

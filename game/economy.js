@@ -399,6 +399,10 @@ export function compute30DayForecast(economy, logistics, isWinter = false) {
   let totalImported30dT = 0;
   let totalSpoilage30dT = 0;
   let totalCapLoss30dT = 0;
+  let totalUnmetDemand30dT = 0;
+  let minProjectedGrain30d = simStoresT;
+  let simFamineDays = Math.max(0, Number(economy?.famineDays || 0));
+  let expectedFamineOnsetDay = simFamineDays >= 7 ? 0 : null;
   let deficitDay = simStoresT <= 0 ? 0 : null;
 
   for (let d = 1; d <= 30; d++) {
@@ -411,17 +415,35 @@ export function compute30DayForecast(economy, logistics, isWinter = false) {
     totalImported30dT += step.importDeliveryT;
     totalSpoilage30dT += step.spoilageT;
     totalCapLoss30dT += step.capacityCapLossT;
+    totalUnmetDemand30dT += step.unmetDemandT;
+    if (simStoresT < minProjectedGrain30d) {
+      minProjectedGrain30d = simStoresT;
+    }
     if (deficitDay === null && simStoresT <= 0) {
       deficitDay = d;
+    }
+    if (simStoresT <= 0) {
+      simFamineDays = Number((simFamineDays + 1).toFixed(2));
+      if (expectedFamineOnsetDay === null && simFamineDays >= 7) {
+        expectedFamineOnsetDay = d;
+      }
+    } else if (simStoresT < 250) {
+      simFamineDays = Math.max(0, Number((simFamineDays - 0.25).toFixed(2)));
+    } else if (simStoresT < 600) {
+      simFamineDays = Math.max(0, Number((simFamineDays - 0.5).toFixed(2)));
+    } else {
+      simFamineDays = Math.max(0, Number((simFamineDays - 1).toFixed(2)));
     }
   }
 
   const projectedGrain30d = Math.max(0, Math.round(simStoresT));
+  const minimumProjectedGrain30d = Math.max(0, Math.round(minProjectedGrain30d));
   let daysUntilGrainDeficit = deficitDay;
   if (daysUntilGrainDeficit === null && netDailyGrainT < 0) {
     const post30Runway = Math.floor((simStoresT + simPendingT) / Math.abs(netDailyGrainT));
     daysUntilGrainDeficit = 30 + Math.max(0, post30Runway);
   }
+  const firstShortageDay = deficitDay;
 
   // Attribute primary cause of grain strain / shortage
   const agriculturalDeficitT = Number(Math.max(0, day1.civilianConsumptionT - day1.localProductionT).toFixed(2));
@@ -454,6 +476,7 @@ export function compute30DayForecast(economy, logistics, isWinter = false) {
     dailyCashDeltaSM,
     projectedTreasury30d,
     daysUntilTreasuryDeficit,
+    currentGrainT: day1.openingT,
     grossDailyGrainBurnT: Number(grossBurnT.toFixed(2)),
     localDailyHarvestT: day1.localProductionT,
     netDailyGrainT,
@@ -462,7 +485,11 @@ export function compute30DayForecast(economy, logistics, isWinter = false) {
     day1SpoilageT: day1.spoilageT,
     maxDailyImportDeliveryT: day1.maxDailyImportDeliveryT,
     projectedGrain30d,
+    minimumProjectedGrain30d,
     daysUntilGrainDeficit,
+    firstShortageDay,
+    expectedFamineOnsetDay,
+    unmetDemand30dT: Number(totalUnmetDemand30dT.toFixed(2)),
     pendingGrainImportsT: Number(economy?.pendingGrainImportsT || 0),
     deliveredImports30dT: Number(totalImported30dT.toFixed(2)),
     spoilage30dT: Number(totalSpoilage30dT.toFixed(2)),

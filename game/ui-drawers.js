@@ -1109,8 +1109,8 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         </div>
       </div>
       <div class="drawer-section">
-        <h3>1,000 Extended Story Cards + 20 Constitutional Core Cards</h3>
-        <div class="kv-row"><span>Constitutional Core</span><strong>20 Cards (Precedence Tier 1)</strong></div>
+        <h3>1,000 Extended Story Cards + 10 Constitutional Core Cards</h3>
+        <div class="kv-row"><span>Constitutional Core</span><strong>10 Cards (Precedence Tier 1)</strong></div>
         <div class="kv-row"><span>Extended Survey Archive</span><strong style="color:var(--gold-bright)">${storyCardBridge.extendedCount || 1000} Cards Indexed</strong></div>
         <div style="margin:8px 0">
           <input id="cardSearchInput" type="search" value="${esc(cardQuery)}" placeholder="Search 1,000 Story Cards (e.g., P-001, G-01, Rovan, Blackfen, Pillar)…" aria-label="Search 1,000 story cards" style="width:100%;padding:7px 9px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
@@ -1141,7 +1141,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         </div>
       </div>
       <div class="drawer-section">
-        <h3>20 Verified Constitutional Core Story Cards</h3>
+        <h3>10 Verified Constitutional Core Story Cards</h3>
         ${STORY_CARDS.map(c => `
           <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:6px">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">

@@ -81,7 +81,7 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
     locationId: locId,
     locationName: locName,
     treasurySM: Math.round(simState.economy?.treasurySM || 0),
-    granaryStoredT: Math.round(simState.economy?.granary?.storedT || 0),
+    granaryStoredT: Math.round(simState.economy?.grainStoresT ?? simState.economy?.granary?.storedT ?? 0),
     bannerMobilized: simState.logistics?.blackBanner?.mobilizedStrength || 200,
     bannerTotal: simState.logistics?.blackBanner?.totalSworn || 1000,
     electorsBacked,

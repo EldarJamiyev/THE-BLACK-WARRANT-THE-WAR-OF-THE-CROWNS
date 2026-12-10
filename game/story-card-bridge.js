@@ -1,11 +1,11 @@
 /**
  * Module 1B (v2.1): Full 1,000-Card Extended Story Card Bridge & Survey Index
  * Ingests and indexes all 1,000 Story Cards from adventure-USN2mtkSgpdm-story-cards-548.json
- * alongside the 20 Constitutional Core Story Cards (Precedence Tier 1, 1,020 total).
+ * alongside the 10 Constitutional Core Story Cards (Precedence Tier 1, 1,010 total).
  * Works 100% statically in browsers (GitHub Pages) and in headless Node tests.
  */
 
-import { STORY_CARDS } from './canon-data.js';
+import { STORY_CARDS, CANON_EXTENDED_STORY_CARD_COUNT } from './canon-data.js';
 import { getChronicleContextForEntity } from './chronicle-book.js';
 import { POLITICAL_ARCHIVE_CARDS } from './political-registry.js';
 
@@ -248,6 +248,7 @@ export class StoryCardBridge {
     this.tokenIndex = new Map();
     this.indexedCardCount = 0;
     this.loaded = false;
+    this._loadingPromise = null;
   }
 
   get cards() {
@@ -355,6 +356,10 @@ export class StoryCardBridge {
   /**
    * Ingest an array of raw story cards from adventure-USN2mtkSgpdm-story-cards-548.json.
    */
+  loadExtendedCards(rawArray = [], options = {}) {
+    return this.ingestArray(rawArray, options);
+  }
+
   ingestArray(rawArray = [], options = {}) {
     if (!Array.isArray(rawArray)) return 0;
     this.extendedCards = [];
@@ -422,38 +427,56 @@ export class StoryCardBridge {
   }
 
   /**
-   * Load the 548-card JSON from a static relative URL in the browser (or Node fallback).
+   * Load the 1,000-card JSON from a static relative URL in the browser (or Node fallback).
+   * Idempotent and concurrency-safe: once the 1,000-card archive is loaded, subsequent calls
+   * return immediately without re-fetching or rebuilding the inverted index.
    */
   async loadFromStaticJSON(url = './adventure-USN2mtkSgpdm-story-cards-548.json', options = {}) {
     return this.loadFromUrl(url, options);
   }
 
   async loadFromUrl(url = './adventure-USN2mtkSgpdm-story-cards-548.json', options = {}) {
-    if (this.loaded && this.extendedCards.length > 0) {
+    if (!options.forceReload && this.loaded && this.extendedCards.length === CANON_EXTENDED_STORY_CARD_COUNT) {
       return this.extendedCards.length;
     }
-    try {
-      if (typeof fetch === 'function') {
-        const res = await fetch(url);
-        if (res.ok) {
-          const data = await res.json();
-          return this.ingestArray(data, options);
+    if (this._loadingPromise && !options.forceReload) {
+      return this._loadingPromise;
+    }
+    this._loadingPromise = (async () => {
+      try {
+        if (typeof fetch === 'function') {
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            return this.ingestArray(data, options);
+          }
         }
+      } catch {
+        // Fall through to Node fs fallback when running in local test environment
       }
-    } catch {
-      // Fall through to Node fs fallback when running in local test environment
-    }
+      try {
+        const fs = await import('node:fs');
+        const cleanPath = url.replace(/^\.\//, '');
+        if (fs.existsSync(cleanPath)) {
+          const raw = JSON.parse(fs.readFileSync(cleanPath, 'utf8'));
+          return this.ingestArray(raw, options);
+        }
+      } catch {
+        // Static browser environment without Node fs
+      }
+      return this.extendedCards.length;
+    })();
     try {
-      const fs = await import('node:fs');
-      const cleanPath = url.replace(/^\.\//, '');
-      if (fs.existsSync(cleanPath)) {
-        const raw = JSON.parse(fs.readFileSync(cleanPath, 'utf8'));
-        return this.ingestArray(raw, options);
-      }
-    } catch {
-      // Static browser environment without Node fs
+      return await this._loadingPromise;
+    } finally {
+      this._loadingPromise = null;
     }
-    return this.extendedCards.length;
+  }
+
+  getCardById(cardId) {
+    if (!cardId) return null;
+    const norm = String(cardId).trim().toUpperCase();
+    return this.byId.get(norm) || this.normalizedCoreCards.find(c => c.id === norm) || null;
   }
 
   /**
@@ -642,7 +665,7 @@ export class StoryCardBridge {
   }
 
   /**
-   * Search across the 548 extended Story Cards (and optionally the 10 Core Cards).
+   * Search across the 1,000 extended Story Cards (and optionally the 10 Core Cards).
    */
   searchCards({ query = '', category = 'all', includeCore = false, limit = 55 } = {}) {
     const q = String(query || '').trim().toLowerCase();

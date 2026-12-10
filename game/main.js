@@ -96,18 +96,33 @@ import { saveGameSlot, loadGameSlot, listSaveSlots, deleteGameSlot, duplicateGam
 import { audio } from './audio.js';
 import { voiceNarrator, getVoiceSettings, saveVoiceSettings } from './voice-narrator.js';
 
-const TUTORIAL_STEPS = [
+export const TUTORIAL_STEPS = [
   {
-    title: 'Morning Ledger (1/3) — Check Aliya’s Regency Status',
-    text: 'Day 1 · 06:00 at Blackthorne Keep (200 / 1,000 Black Banner cadre on duty). Under the Standing Regency Writ, departing the 565 km Domain for >14 days transfers civil governance to Grand Duchess Aliya. Inspect Keep or press Shift+3.'
+    title: 'Morning Ledger (1/3) — Sovereign Domain & Aliya’s Regency',
+    text: 'Day 1 · 06:00 at Blackthorne Keep (200 / 1,000 Black Banner cadre on duty). Under the Standing Regency Writ, departing the 565 km Domain for >14 days transfers civil governance to Grand Duchess Aliya.',
+    whatIsThis: 'Your sovereign mountain enclave (18,240 km², 31,600 residents) governed under the Garamov Compact.',
+    whyItMatters: 'You control internal courts, taxes, and the 565.0 km Closed Frontier, while Grand Duchess Aliya guards the granary ledger.',
+    whatCanIDo: 'Open the Royal Court Briefing or click Blackthorne Keep to review your winter granary and regency settings.',
+    whatMightHappen: 'If you march beyond the Domain for 14+ days, Aliya lawfully assumes civil regency until your return.',
+    showMeDrawer: 'court'
   },
   {
-    title: 'Morning Ledger (2/3) — Stage Cedric’s 24h Banner Muster',
-    text: 'Commander Cedric Vance can muster 420 Black Banner arms within 24h (and 650 within 72h). Open Black Banner [P] or press Space to advance the watch cycle and receive couriers halting at Frostgate Outer Hall.'
+    title: 'Morning Ledger (2/3) — Stage Cedric Ravenshield’s 24h Banner Muster',
+    text: 'Cedric Ravenshield can muster 420 Black Banner arms within 24h (and 650 within 72h). Open Black Banner [P] or press Space to advance the watch cycle and receive couriers halting at Frostgate Outer Hall.',
+    whatIsThis: 'The Black Banner (1,000 sworn total) is your independent military brotherhood, distinct from the 700 Domain Wardens.',
+    whyItMatters: 'Keeping 200 central cadre on duty conserves winter grain; calling 420 or 650 arms raises deterrence and field strength.',
+    whatCanIDo: 'Open Black Banner & Logistics to stage a 24h muster or inspect armoury repair iron.',
+    whatMightHappen: 'Larger musters increase daily field grain draw and take 24h–7d to assemble.',
+    showMeDrawer: 'military'
   },
   {
-    title: 'Morning Ledger (3/3) — Inspect Frostgate & Search [ / ]',
-    text: 'Hover any settlement to preview an A* march corridor with grain cost, press / or Ctrl+Shift+K for Universal Search (1,080 sites, 99 NPCs, 1,020 Story Cards), Ctrl+K for 1,000 Skills, or Q–Y / O for Map Lenses.'
+    title: 'Morning Ledger (3/3) — Frostgate Outer Hall, Electors & Search [ / ]',
+    text: 'Hover any settlement to preview an A* march corridor with grain cost, press / or Ctrl+Shift+K for Universal Search (1,080 sites, 99 NPCs, 1,010 Story Cards), Ctrl+K for 1,000 Skills, or Q–Y / O for Map Lenses.',
+    whatIsThis: 'High Throne recognition requires 4 of 7 Electors; outside envoys must halt at Frostgate Outer Hall unless you grant a writ.',
+    whyItMatters: 'Occupying a throne or winning a battle does not confer lawful recognition without 4 Elector seals and winter grain security.',
+    whatCanIDo: 'Open Diplomacy & Electors to parley with envoys or press / to search all 1,010 Story Cards.',
+    whatMightHappen: 'Every treaty, writ, or embargo propagates through the causal chronicle and NPC memory.',
+    showMeDrawer: 'diplomacy'
   }
 ];
 
@@ -1509,14 +1524,39 @@ class BlackWarrantApp {
       } else if (action === 'export-save') {
         triggerJsonExport(`black-warrant-day-${this.sim.state.meta.totalDaysElapsed + 1}.json`, this.sim.exportSnapshot());
         this.showFeedback('Exported portable JSON chronicle file.');
+      } else if (action === 'tutorial-prev') {
+        audio.playClick();
+        this.sim.state.tutorialStep = Math.max(0, (this.sim.state.tutorialStep || 0) - 1);
+        this.renderTutorial();
       } else if (action === 'tutorial-next') {
         audio.playClick();
-        this.sim.state.tutorialStep = this.sim.state.tutorialStep >= 2 ? -1 : this.sim.state.tutorialStep + 1;
+        this.sim.state.tutorialStep = this.sim.state.tutorialStep >= TUTORIAL_STEPS.length - 1 ? -1 : this.sim.state.tutorialStep + 1;
         this.renderTutorial();
+      } else if (action === 'tutorial-show-me') {
+        audio.playClick();
+        const stepObj = TUTORIAL_STEPS[this.sim.state.tutorialStep] || TUTORIAL_STEPS[0];
+        if (stepObj?.showMeDrawer) {
+          this.openDrawer(stepObj.showMeDrawer);
+        }
       } else if (action === 'tutorial-dismiss') {
         audio.playClick();
         this.sim.state.tutorialStep = -1;
         this.renderTutorial();
+      } else if (action === 'tutorial-resume') {
+        audio.playClick();
+        this.sim.state.meta.paused = true;
+        this.sim.state.tutorialStep = 0;
+        this.refreshClockUI();
+        this.renderTutorial();
+      } else if (action === 'set-guidance-level') {
+        audio.playClick();
+        const level = actEl.dataset.level || 'standard';
+        if (['guided', 'standard', 'expert'].includes(level)) {
+          this.sim.state.meta.guidanceLevel = level;
+          this.showFeedback(`Advisory guidance level set to ${level.charAt(0).toUpperCase() + level.slice(1)}.`);
+          if (this.activeDrawerId) this.renderDrawer();
+          this.renderTutorial();
+        }
       } else if (action === 'open-chronicle-book') {
         audio.playClick();
         this.openChronicleBookModal({ tab: actEl.dataset.bookTab || 'novel' });
@@ -1967,6 +2007,7 @@ class BlackWarrantApp {
 
   openDrawer(id) {
     this.activeDrawerId = id;
+    document.body.classList.add('drawer-open');
     const drawer = document.getElementById('statecraftDrawer');
     drawer.classList.add('open');
     document.querySelectorAll('.rail-btn').forEach(b => b.classList.toggle('active', b.dataset.drawer === id));
@@ -1979,6 +2020,7 @@ class BlackWarrantApp {
 
   closeDrawer() {
     this.activeDrawerId = null;
+    document.body.classList.remove('drawer-open');
     document.getElementById('statecraftDrawer').classList.remove('open');
     document.querySelectorAll('.rail-btn, .dock-btn').forEach(b => b.classList.remove('active'));
     this.markMapDirty();
@@ -2572,7 +2614,12 @@ class BlackWarrantApp {
     const label = `Autosave · Day ${this.sim.state.meta.totalDaysElapsed + 1}`;
     const res = await saveGameSlot('autosave', label, this.sim.exportSnapshot());
     await this.refreshSaveList();
-    this.showFeedback(`Quick-saved chronicle (${res.backend}).`);
+    if (res?.ok) {
+      this.showFeedback(`Quick-saved chronicle (${res.backend}).`);
+    } else {
+      this.showFeedback(res?.error || 'Quick-save failed: storage backend unavailable.');
+    }
+    return res;
   }
 
   async refreshSaveList() {
@@ -2582,8 +2629,25 @@ class BlackWarrantApp {
   }
 
   showFeedback(msg) {
+    const cleanMsg = String(msg || '').trim();
+    if (cleanMsg) {
+      if (!Array.isArray(this.notificationHistory)) this.notificationHistory = [];
+      const entry = {
+        message: cleanMsg,
+        day: (this.sim?.state?.meta?.totalDaysElapsed || 0) + 1,
+        timestamp: new Date().toISOString()
+      };
+      this.notificationHistory.unshift(entry);
+      if (this.notificationHistory.length > 25) this.notificationHistory.length = 25;
+      if (this.sim?.state) {
+        if (!Array.isArray(this.sim.state.uiNotifications)) this.sim.state.uiNotifications = [];
+        this.sim.state.uiNotifications.unshift(entry);
+        if (this.sim.state.uiNotifications.length > 25) this.sim.state.uiNotifications.length = 25;
+      }
+    }
     const el = document.getElementById('feedbackBanner');
-    el.textContent = msg;
+    if (!el) return;
+    el.textContent = cleanMsg;
     el.classList.add('show');
     clearTimeout(this.feedbackTimer);
     this.feedbackTimer = setTimeout(() => el.classList.remove('show'), 4200);
@@ -2591,19 +2655,29 @@ class BlackWarrantApp {
 
   renderTutorial() {
     const box = document.getElementById('tutorialToast');
+    if (!box) return;
     const step = this.sim.state.tutorialStep;
     if (step < 0 || step >= TUTORIAL_STEPS.length) {
       box.style.display = 'none';
       return;
     }
     const t = TUTORIAL_STEPS[step];
+    const guidanceLevel = this.sim.state.meta?.guidanceLevel || 'standard';
     box.style.display = 'block';
     box.innerHTML = `
       <h4>${t.title}</h4>
       <p>${t.text}</p>
-      <div class="action-row" style="margin-top:0">
-        <button type="button" class="cmd-btn gold" data-action="tutorial-next">${step === 2 ? 'Finish Guide' : 'Next Step'}</button>
-        <button type="button" class="cmd-btn" data-action="tutorial-dismiss">Dismiss</button>
+      ${guidanceLevel !== 'expert' && t.whyItMatters ? `
+        <div style="font-size:11.5px;color:#d6ceb8;margin:6px 0 8px;display:flex;flex-direction:column;gap:3px;border-left:2px solid var(--gold);padding-left:8px">
+          <div><strong>Why it matters:</strong> ${t.whyItMatters}</div>
+          <div><strong>Suggested action:</strong> ${t.whatCanIDo}</div>
+        </div>
+      ` : ''}
+      <div class="action-row" style="margin-top:0;flex-wrap:wrap;gap:6px">
+        ${step > 0 ? `<button type="button" class="cmd-btn" data-action="tutorial-prev">← Back</button>` : ''}
+        ${t.showMeDrawer ? `<button type="button" class="cmd-btn" data-action="tutorial-show-me">Show Me</button>` : ''}
+        <button type="button" class="cmd-btn gold" data-action="tutorial-next">${step === TUTORIAL_STEPS.length - 1 ? 'Finish Guide' : 'Next Step →'}</button>
+        <button type="button" class="cmd-btn" data-action="tutorial-dismiss">Explore Freely</button>
       </div>
     `;
   }

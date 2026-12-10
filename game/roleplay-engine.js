@@ -683,12 +683,51 @@ export class RoleplayEngine {
     };
   }
 
+  _mapCouncilCommandToAIValidatorProposal(cmd, s = {}) {
+    if (!cmd || !cmd.type) return null;
+    if (cmd.type === 'IMPORT_GRAIN' || cmd.type === 'ORDER_GRAIN_IMPORT') {
+      const tonnes = Number(cmd.tonnes ?? cmd.tons ?? 350);
+      return { type: 'ORDER_GRAIN_IMPORT', tonnes, tons: tonnes };
+    }
+    if (cmd.type === 'MUSTER_BANNER' || cmd.type === 'MUSTER_BLACK_BANNER') {
+      const tier = String(cmd.tier || cmd.targetTier || '24h');
+      return { type: 'MUSTER_BANNER', tier };
+    }
+    if (cmd.type === 'TOGGLE_DOMAIN_PERMIT') {
+      const polityId = String(cmd.polityId || 'garam');
+      const permitted = Array.isArray(s.politics?.domainPermits) && s.politics.domainPermits.includes(polityId);
+      return {
+        type: permitted ? 'REVOKE_DIPLOMATIC_PERMIT' : 'ISSUE_DIPLOMATIC_PERMIT',
+        polityId,
+        crossingId: 'frostgate',
+        durationDays: 14
+      };
+    }
+    return null;
+  }
+
+  _finalizeCouncilMotion(motion) {
+    if (!motion) return motion;
+    const s = this.sim?.state || {};
+    motion.requiredAuthority = motion.requiredAuthority || 'player_sovereign';
+    motion.createdDay = motion.createdDay ?? Number(s.day || 1);
+    motion.commandId = motion.commandId ?? null;
+    motion.executionResult = motion.executionResult ?? null;
+    const reval = this.revalidateCouncilMotion(motion);
+    motion.executable = reval.executable;
+    motion.blockedReason = reval.blockedReason;
+    motion.costSM = reval.costSM;
+    motion.status = reval.status || (reval.executable ? 'ready' : 'rejected');
+    motion.validatorCheck = reval.validatorCheck || null;
+    return motion;
+  }
+
   /**
-   * Revalidate a War Council motion against current live simulation state before sealing/executing.
+   * Revalidate a War Council motion against current live simulation state and AI Action Validator rules before sealing/executing.
    */
   revalidateCouncilMotion(motion) {
     if (!motion || !motion.command) {
-      return { executable: false, status: 'rejected', blockedReason: 'Invalid council motion payload.', costSM: 0 };
+      return { executable: false, status: 'rejected', blockedReason: 'Invalid council motion payload.', costSM: 0, validatorCheck: null };
     }
     const s = this.sim?.state || {};
     const eco = s.economy || {};
@@ -696,6 +735,26 @@ export class RoleplayEngine {
     const cmd = motion.command;
     const treasurySM = Math.round(Number(eco.treasurySM ?? 0));
     const routes = s.livingRealm?.tradeRoutes || [];
+
+    // Run through deterministic AI action validator when command maps to whitelisted AI proposal
+    let validatorCheck = null;
+    const aiProposal = this._mapCouncilCommandToAIValidatorProposal(cmd, s);
+    if (aiProposal && this.sim) {
+      const evalOut = evaluateProposedAIActions(
+        this.sim,
+        [aiProposal],
+        { actorId: motion.advisorId || 'eldar_garamov', recommendOnly: true },
+        { recommendOnly: true }
+      );
+      const rejectedEntry = evalOut?.rejected?.[0] || null;
+      const queuedEntry = evalOut?.pendingConfirmations?.[0] || evalOut?.executed?.[0] || null;
+      validatorCheck = {
+        proposalType: aiProposal.type,
+        passed: !rejectedEntry,
+        reason: rejectedEntry?.reason || null,
+        confirmationStatus: queuedEntry?.status || (rejectedEntry ? 'rejected' : 'ready')
+      };
+    }
 
     if (cmd.type === 'IMPORT_GRAIN') {
       const rawQty = Number(cmd.tonnes ?? cmd.tons ?? 350);
@@ -710,10 +769,20 @@ export class RoleplayEngine {
           executable: false,
           status: 'rejected',
           costSM: liveCostSM,
-          blockedReason: `Insufficient funds for ${cappedQty} t Goldmere grain (${liveCostSM.toLocaleString()} SM needed, ${treasurySM.toLocaleString()} SM available).`
+          blockedReason: `Insufficient funds for ${cappedQty} t Goldmere grain (${liveCostSM.toLocaleString()} SM needed, ${treasurySM.toLocaleString()} SM available).`,
+          validatorCheck
         };
       }
-      return { executable: true, status: 'ready', costSM: liveCostSM, blockedReason: null };
+      if (validatorCheck && !validatorCheck.passed) {
+        return {
+          executable: false,
+          status: 'rejected',
+          costSM: liveCostSM,
+          blockedReason: validatorCheck.reason,
+          validatorCheck
+        };
+      }
+      return { executable: true, status: 'ready', costSM: liveCostSM, blockedReason: null, validatorCheck };
     }
 
     if (cmd.type === 'BUY_IRON_STOCK') {
@@ -728,7 +797,8 @@ export class RoleplayEngine {
           executable: false,
           status: 'rejected',
           costSM: liveCostSM,
-          blockedReason: 'Armoury iron stock is already at maximum capacity (180 t).'
+          blockedReason: 'Armoury iron stock is already at maximum capacity (180 t).',
+          validatorCheck
         };
       }
       if (treasurySM < liveCostSM) {
@@ -736,10 +806,11 @@ export class RoleplayEngine {
           executable: false,
           status: 'rejected',
           costSM: liveCostSM,
-          blockedReason: `Insufficient treasury for ${amt} t Ironvale iron (${liveCostSM.toLocaleString()} SM required, ${treasurySM.toLocaleString()} SM available).`
+          blockedReason: `Insufficient treasury for ${amt} t Ironvale iron (${liveCostSM.toLocaleString()} SM required, ${treasurySM.toLocaleString()} SM available).`,
+          validatorCheck
         };
       }
-      return { executable: true, status: 'ready', costSM: liveCostSM, blockedReason: null };
+      return { executable: true, status: 'ready', costSM: liveCostSM, blockedReason: null, validatorCheck };
     }
 
     if (cmd.type === 'MUSTER_BANNER' || cmd.type === 'MUSTER_BLACK_BANNER') {
@@ -750,10 +821,20 @@ export class RoleplayEngine {
           executable: false,
           status: 'duplicate',
           costSM: 0,
-          blockedReason: `Black Banner is already mustered at stage ${targetStage}.`
+          blockedReason: `Black Banner is already mustered at stage ${targetStage}.`,
+          validatorCheck
         };
       }
-      return { executable: true, status: 'ready', costSM: 0, blockedReason: null };
+      if (validatorCheck && !validatorCheck.passed) {
+        return {
+          executable: false,
+          status: 'rejected',
+          costSM: 0,
+          blockedReason: validatorCheck.reason,
+          validatorCheck
+        };
+      }
+      return { executable: true, status: 'ready', costSM: 0, blockedReason: null, validatorCheck };
     }
 
     if (cmd.type === 'RESOLVE_ANOMALY') {
@@ -763,18 +844,19 @@ export class RoleplayEngine {
           executable: false,
           status: 'rejected',
           costSM: 0,
-          blockedReason: 'Counter-intelligence anomaly already resolved or unavailable.'
+          blockedReason: 'Counter-intelligence anomaly already resolved or unavailable.',
+          validatorCheck
         };
       }
-      return { executable: true, status: 'ready', costSM: 0, blockedReason: null };
+      return { executable: true, status: 'ready', costSM: 0, blockedReason: null, validatorCheck };
     }
 
-    return { executable: true, status: 'ready', costSM: Number(motion.costSM || 0), blockedReason: null };
+    return { executable: true, status: 'ready', costSM: Number(motion.costSM || 0), blockedReason: null, validatorCheck };
   }
 
   /**
    * Revalidate and execute a War Council motion through EngineCore's authoritative command pipeline,
-   * returning the true execution status ('executed', 'queued', 'duplicate', 'rejected', or 'open_parley').
+   * returning the true execution status ('applied'/'executed', 'queued', 'duplicate', 'rejected', or 'open_parley').
    */
   sealCouncilMotion(motion) {
     if (!motion || !motion.command) {
@@ -786,19 +868,26 @@ export class RoleplayEngine {
       };
     }
 
+    motion.requiredAuthority = motion.requiredAuthority || 'player_sovereign';
+    motion.createdDay = motion.createdDay ?? Number(this.sim?.state?.day || 1);
+
     if (motion.command.type === 'OPEN_PARLEY' && motion.command.characterId) {
-      return {
+      const out = {
         ok: true,
         status: 'open_parley',
         characterId: motion.command.characterId,
         message: `Opened parley with ${motion.command.characterId}.`
       };
+      motion.status = 'executed';
+      motion.executionResult = out;
+      return out;
     }
 
     const reval = this.revalidateCouncilMotion(motion);
     motion.costSM = reval.costSM;
     motion.executable = reval.executable;
     motion.blockedReason = reval.blockedReason;
+    motion.validatorCheck = reval.validatorCheck;
 
     const cmdResult = this.sim.enqueueCommand(motion.command);
     const resolved = this.sim.getCommandResult(cmdResult?.commandId) || cmdResult || this.sim.getLastCommandResult();
@@ -809,15 +898,18 @@ export class RoleplayEngine {
     motion.blockedReason = postReval.blockedReason;
 
     if (!resolved) {
-      return {
+      const failOut = {
         ok: false,
         status: 'rejected',
         reason: reval.blockedReason || 'Command could not be processed.',
         message: reval.blockedReason || 'Command could not be processed.'
       };
+      motion.status = 'rejected';
+      motion.executionResult = failOut;
+      return failOut;
     }
 
-    return {
+    const finalOut = {
       ok: Boolean(resolved.ok),
       status: resolved.status || (resolved.ok ? 'executed' : 'rejected'),
       commandId: resolved.commandId,
@@ -826,6 +918,10 @@ export class RoleplayEngine {
       reason: resolved.reason || reval.blockedReason || null,
       message: resolved.message || reval.blockedReason || motion.label
     };
+    motion.commandId = resolved.commandId || null;
+    motion.status = finalOut.status;
+    motion.executionResult = finalOut;
+    return finalOut;
   }
 
   /**
@@ -851,7 +947,7 @@ export class RoleplayEngine {
           title: ch.title,
           mode: out.mode || 'OFFLINE_FALLBACK',
           reply: out.reply_text || out.text,
-          motion: this.buildAdvisorCouncilMotion(ch.id, cleanQ)
+          motion: this._finalizeCouncilMotion(this.buildAdvisorCouncilMotion(ch.id, cleanQ))
         };
       })
     );
