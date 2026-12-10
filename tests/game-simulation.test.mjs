@@ -5556,11 +5556,17 @@ test('97. 10 Constitutional Core Story Cards + 1,000 Extended Story Cards = 1,01
     assert.ok(coreIds.has(id), `Missing Core Story Card #${id}`);
   }
 
-  // Verify SC-001 and SC-1000 resolve cleanly via getCardById and loadFromUrl is idempotent
+  // Verify SC-001, SC-549, SC-750, and SC-1000 resolve cleanly via getCardById and searchCards
   const sc001 = storyCardBridge.getCardById('SC-001');
+  const sc549 = storyCardBridge.getCardById('SC-549');
+  const sc750 = storyCardBridge.getCardById('SC-750');
   const sc1000 = storyCardBridge.getCardById('SC-1000');
   assert.ok(sc001 && sc001.id === 'SC-001', 'Must resolve SC-001');
+  assert.ok(sc549 && sc549.id === 'SC-549', 'Must resolve SC-549 beyond old 548 boundary');
+  assert.ok(sc750 && sc750.id === 'SC-750', 'Must resolve SC-750 beyond old 548 boundary');
   assert.ok(sc1000 && sc1000.id === 'SC-1000', 'Must resolve SC-1000');
+  const allSearch = storyCardBridge.searchCards({ query: '', category: 'all', limit: 1010 });
+  assert.equal(allSearch.length, 1000, 'searchCards must index all 1,000 extended Story Cards');
   const loadedCount = await storyCardBridge.loadFromUrl('./adventure-USN2mtkSgpdm-story-cards-548.json');
   assert.equal(loadedCount, 1000, 'loadFromUrl must be idempotent when 1,000 extended cards are already loaded');
 
@@ -5577,7 +5583,8 @@ test('97. 10 Constitutional Core Story Cards + 1,000 Extended Story Cards = 1,01
 });
 
 test('98. Unified Granary Simulation, Non-Mutating 30-Day Forecast Parity & Truthful Save Granary Summary', async () => {
-  const { compute30DayForecast, tickEconomyDaily } = await import('../game/economy.js');
+  const { compute30DayForecast, computeDailyGranaryTransition, tickEconomyDaily } = await import('../game/economy.js');
+  const { computeDailyStateChecksum } = await import('../game/living-realm.js');
   const { selectEconomicSituation, invalidateSelectorCache } = await import('../game/selectors/world-intelligence.js');
   const { saveGameSlot, listSaveSlots } = await import('../game/storage.js');
 
@@ -5585,18 +5592,39 @@ test('98. Unified Granary Simulation, Non-Mutating 30-Day Forecast Parity & Trut
   sim.state.economy.delegations.aliyaAutoGrain = false;
   sim.state.economy.pendingGrainImportsT = 240;
 
-  // Snapshot economy fields before calling compute30DayForecast
+  // Snapshot economy fields and state checksum before calling compute30DayForecast
   const preStores = sim.state.economy.grainStoresT;
   const prePending = sim.state.economy.pendingGrainImportsT;
   const preCarts = sim.state.economy.dailyGrainCarts;
+  const preChecksum = computeDailyStateChecksum(sim.state);
 
   const fc = compute30DayForecast(sim.state.economy, sim.state.logistics, sim.state.weather.isWinter);
   assert.equal(sim.state.economy.grainStoresT, preStores, 'compute30DayForecast must never mutate economy.grainStoresT');
   assert.equal(sim.state.economy.pendingGrainImportsT, prePending, 'compute30DayForecast must never mutate economy.pendingGrainImportsT');
   assert.equal(sim.state.economy.dailyGrainCarts, preCarts, 'compute30DayForecast must never mutate economy.dailyGrainCarts');
+  assert.equal(computeDailyStateChecksum(sim.state), preChecksum, 'compute30DayForecast must have zero state checksum side-effect');
   assert.equal(fc.currentGrainT, preStores, 'Forecast must expose currentGrainT');
   assert.ok(Number.isFinite(fc.minimumProjectedGrain30d), 'Forecast must expose minimumProjectedGrain30d');
   assert.ok(Number.isFinite(fc.unmetDemand30dT), 'Forecast must expose unmetDemand30dT');
+
+  // Reconcile 30-day forecast against 30 sequential 1-day computeDailyGranaryTransition steps under identical static inputs
+  let stepGrainT = preStores;
+  let stepPendingT = prePending;
+  for (let d = 1; d <= 30; d++) {
+    const tr = computeDailyGranaryTransition(
+      sim.state.economy,
+      sim.state.logistics,
+      sim.state.weather.isWinter,
+      { grainStoresT: stepGrainT, pendingGrainImportsT: stepPendingT }
+    );
+    stepGrainT = tr.closingT;
+    stepPendingT = tr.remainingPendingImportsT;
+  }
+  assert.equal(
+    fc.projectedGrain30d,
+    Math.round(stepGrainT),
+    `compute30DayForecast projectedGrain30d (${fc.projectedGrain30d}) must match 30 sequential daily transitions (${Math.round(stepGrainT)})`
+  );
 
   // Execute 1 day of tickEconomyDaily and verify Day-1 forecast closing grain matches actual closing stores
   tickEconomyDaily(sim.state.economy, sim.state.logistics, sim.state.weather.isWinter, () => 0.5);
@@ -5644,6 +5672,23 @@ test('99. War Council AI Validator Integration, Auditable NPC Reasoning & Human 
   assert.equal(healthyMotion.id, 'motion_aliya_frontier', 'Aliya must not misdiagnose a grain deficit when granaries hold 2,200 t');
   assert.ok(Array.isArray(healthyMotion.supportingFacts) && healthyMotion.supportingFacts.some(f => f.includes('2,200')));
 
+  // Verify all 4 core advisors produce state-grounded, validator-checked motions
+  for (const advisorId of ['aliya_jamiyeva', 'cedric_ravenshield', 'lucien_veyne', 'odran_voss']) {
+    const m = rp.buildAdvisorCouncilMotion(advisorId, 'Council status report');
+    assert.ok(m && m.validatorCheck && m.validatorCheck.passed, `Advisor ${advisorId} must produce a validator-checked motion`);
+  }
+
+  // Verify foreign NPC cannot execute a Garamov Domain War Council command
+  const forgedForeignMotion = {
+    id: 'forged_rovan_grain',
+    advisorId: 'rovan_iii',
+    label: 'Forged Foreign Grain Order',
+    command: { type: 'IMPORT_GRAIN', tonnes: 200 }
+  };
+  const foreignSeal = rp.sealCouncilMotion(forgedForeignMotion);
+  assert.equal(foreignSeal.ok, false, 'Foreign ruler Rovan III must never execute a Garamov Domain War Council motion');
+  assert.equal(foreignSeal.status, 'rejected');
+
   // 2) When granaries drop to 900 t, Aliya recommends a state-grounded grain contract with exact live cost, preconditions, and AI validator check
   sim.state.economy.grainStoresT = 900;
   const grainMotion = rp.buildAdvisorCouncilMotion('aliya_jamiyeva', 'What is our winter status?');
@@ -5674,7 +5719,12 @@ test('99. War Council AI Validator Integration, Auditable NPC Reasoning & Human 
   assert.ok(sim.state.economy.pendingGrainImportsT > beforePending, 'Executed grain motion must increase pendingGrainImportsT');
   assert.ok(grainMotion.commandId, 'Sealed motion must record authoritative commandId');
 
-  // 5) Auditable NPC decision reasoning records consideredCandidates and ineligibleCandidates
+  // 5) Specific human-understandable failure reason for condemned Widow's Notch march
+  const blockedMarch = sim.enqueueCommand({ type: 'MARCH_TO', targetNodeId: 'widows_notch' });
+  assert.equal(blockedMarch.ok, false);
+  assert.ok(blockedMarch.message.includes('permanently condemned'), `Blocked march to Widow's Notch must cite permanent condemnation (got: ${blockedMarch.message})`);
+
+  // 6) Auditable NPC decision reasoning records consideredCandidates and ineligibleCandidates
   for (let d = 0; d < 6; d++) {
     runAutonomousNpcDecisionPass(sim.state, sim.graph, () => 0.42);
     sim.state.meta.totalDaysElapsed++;
@@ -5684,7 +5734,7 @@ test('99. War Council AI Validator Integration, Auditable NPC Reasoning & Human 
   assert.ok(Array.isArray(actedAgent.lastDecisionReasoning.consideredCandidates), 'lastDecisionReasoning must record consideredCandidates');
   assert.ok(Array.isArray(actedAgent.lastDecisionReasoning.ineligibleCandidates), 'lastDecisionReasoning must record ineligibleCandidates');
 
-  // 6) Human-readable relationship summary and Sovereign Briefing cards
+  // 7) Human-readable relationship summary and Sovereign Briefing cards
   const relSummary = summarizeRelationshipForHumans({ trust: 32, respect: 75, loyalty: 68, resentment: 60 });
   assert.ok(relSummary.headline.includes('Trust: Guarded') && relSummary.headline.includes('Respect: High'));
   const briefingCards = buildSovereignBriefingCards(sim);

@@ -3,7 +3,7 @@
  *
  * Pure zero-dependency data & lookup registry.
  * Strictly separates verified canon kinship (`confirmed_canon`) from shared-surname / unresolved ties
- * (`inferred_surname` / `unresolved`) and never invents an 8th empire or modifies the 10+548 Story Cards.
+ * (`inferred_surname` / `unresolved`) and never invents an 8th empire or modifies the 10+1,000 Story Cards.
  */
 
 export const DYNASTIES_AND_HOUSES = Object.freeze([
@@ -951,7 +951,7 @@ export const CHARACTER_LINEAGE_MAP = Object.freeze({
  * Supplemental Political Archive Register:
  * Dedicated archival dossiers for all 12 Regional Leaders, 15 Expanded Cast officers,
  * and key Houses/Orders/Guilds so every active political actor has real lore depth
- * without mutating the 10 Core Story Cards or 548 Extended Story Cards.
+ * without mutating the 10 Core Story Cards or 1,000 Extended Story Cards.
  */
 export const POLITICAL_ARCHIVE_CARDS = Object.freeze([
   // 12 Regional Leaders Archival Dossiers

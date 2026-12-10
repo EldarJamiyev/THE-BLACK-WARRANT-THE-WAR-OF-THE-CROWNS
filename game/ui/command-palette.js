@@ -156,7 +156,7 @@ export function createCommandPaletteController(getApp) {
     backdrop.innerHTML = `
       <div class="cmd-palette-modal" role="dialog" aria-modal="true" aria-label="Universal Search and Sovereign Commands">
         <div class="cmd-palette-head">
-          <input id="commandPaletteInput" type="search" autocomplete="off" placeholder="Search 1,080 sites, @characters, #558 Story Cards, 1,000 skills, or >commands…" aria-label="Universal command search">
+          <input id="commandPaletteInput" type="search" autocomplete="off" placeholder="Search 1,080 sites, @characters, #1,010 Story Cards, 1,000 skills, or >commands…" aria-label="Universal command search">
           <button type="button" id="closeCommandPaletteBtn" class="cmd-btn" style="padding:4px 8px">Esc</button>
         </div>
         <div class="cmd-palette-prefixes">

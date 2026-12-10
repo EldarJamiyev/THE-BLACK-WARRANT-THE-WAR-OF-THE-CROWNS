@@ -2,11 +2,11 @@
  * Main Bootstrap & Pure-2D Loop Controller for The Black Warrant: The War of the Crowns (v2.0)
  * Wires:
  *   - Title Screen -> ?autostart=1 / Enter / Space / Start CTA handshake
- *   - Static boot-time ingestion of all 548 Story Cards from ./adventure-USN2mtkSgpdm-story-cards-548.json
+ *   - Static boot-time ingestion of all 1,000 Extended Story Cards from ./adventure-USN2mtkSgpdm-story-cards-548.json
  *   - 60 FPS decoupled Canvas2D WorldMapRenderer + discrete tick accumulator
  *   - Unified Input Hub (drag pan, wheel zoom, click settlement, war-room pen, all hotkeys including Tab & Ctrl+K)
  *   - Zero-3D Settlement Hub, 3-Column CRPG Parley Stage, Pure-2D Tactical War-Table, Pause Modal
- *   - 1,000-Node Mastery Matrix search/unlock, 548-Card search/filter, Dynasty Marriage Contracts & Royal Weddings
+ *   - 1,000-Node Mastery Matrix search/unlock, 1,010-Card search/filter, Dynasty Marriage Contracts & Royal Weddings
  *   - IndexedDB rolling autosaves & JSON save export/import
  */
 
@@ -220,7 +220,7 @@ class BlackWarrantApp {
     this.bindGlobalDelegatedClicks();
     this.bindKeyboardShortcuts();
 
-    // Load all 548 extended Story Cards cleanly and index asynchronously during idle time
+    // Load all 1,000 extended Story Cards cleanly and index asynchronously during idle time
     storyCardBridge.loadFromStaticJSON('./adventure-USN2mtkSgpdm-story-cards-548.json', { deferIndex: true }).then(() => {
       this.refreshHUD(DIRTY_ALL);
     });
@@ -1641,7 +1641,7 @@ class BlackWarrantApp {
       }
     });
 
-    // Live search inputs inside Encyclopedia (548 Story Cards), Character (1,000 Skills) & Book I Reader
+    // Live search inputs inside Encyclopedia (1,010 Story Cards), Character (1,000 Skills) & Book I Reader
     document.addEventListener('input', (e) => {
       if (e.target && e.target.id === 'cardSearchInput') {
         const pos = e.target.selectionStart;
@@ -2632,8 +2632,29 @@ class BlackWarrantApp {
     const cleanMsg = String(msg || '').trim();
     if (cleanMsg) {
       if (!Array.isArray(this.notificationHistory)) this.notificationHistory = [];
+      const lower = cleanMsg.toLowerCase();
+      let category = 'Chronicle';
+      let targetDrawer = 'court';
+      if (/march|muster|banner|reservist|iron|armoury|siege|patrol/i.test(lower)) {
+        category = 'Military';
+        targetDrawer = 'military';
+      } else if (/grain|granary|treasury|tax|sm\b|silver|trade|tariff|convoy|build/i.test(lower)) {
+        category = 'Economic';
+        targetDrawer = 'trade';
+      } else if (/elector|permit|parley|embassy|pact|compact|treaty|frostgate/i.test(lower)) {
+        category = 'Diplomatic';
+        targetDrawer = 'diplomacy';
+      } else if (/council|motion|anomaly|cipher/i.test(lower)) {
+        category = 'Council';
+        targetDrawer = 'court';
+      } else if (/save|export|import|slot/i.test(lower)) {
+        category = 'Archive';
+        targetDrawer = 'saves';
+      }
       const entry = {
         message: cleanMsg,
+        category,
+        targetDrawer,
         day: (this.sim?.state?.meta?.totalDaysElapsed || 0) + 1,
         timestamp: new Date().toISOString()
       };
@@ -2667,10 +2688,12 @@ class BlackWarrantApp {
     box.innerHTML = `
       <h4>${t.title}</h4>
       <p>${t.text}</p>
-      ${guidanceLevel !== 'expert' && t.whyItMatters ? `
+      ${guidanceLevel !== 'expert' ? `
         <div style="font-size:11.5px;color:#d6ceb8;margin:6px 0 8px;display:flex;flex-direction:column;gap:3px;border-left:2px solid var(--gold);padding-left:8px">
-          <div><strong>Why it matters:</strong> ${t.whyItMatters}</div>
-          <div><strong>Suggested action:</strong> ${t.whatCanIDo}</div>
+          ${t.whatIsThis ? `<div><strong>What is this?</strong> ${t.whatIsThis}</div>` : ''}
+          ${t.whyItMatters ? `<div><strong>Why it matters:</strong> ${t.whyItMatters}</div>` : ''}
+          ${t.whatCanIDo ? `<div><strong>What can I do here?</strong> ${t.whatCanIDo}</div>` : ''}
+          ${t.whatMightHappen ? `<div><strong>What might happen:</strong> ${t.whatMightHappen}</div>` : ''}
         </div>
       ` : ''}
       <div class="action-row" style="margin-top:0;flex-wrap:wrap;gap:6px">

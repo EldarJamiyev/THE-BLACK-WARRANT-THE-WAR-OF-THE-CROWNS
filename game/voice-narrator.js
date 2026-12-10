@@ -2,7 +2,7 @@
  * Dedicated ES6 Module: Cloud Neural Voice Narrator & Full-Game Reader (game/voice-narrator.js)
  *
  * Voices everything across The Black Warrant (Parley openings, NPC replies, whispers,
- * War Council, 558 Story Cards, Settlements, Atlas entries & Chronicle):
+ * War Council, 1,010 Story Cards, Settlements, Atlas entries & Chronicle):
  *   - Splits *italic narration* (Narrator voice) from "spoken dialogue" (Character voice)
  *   - Routes audio through POST /api/tts (Gemini Native TTS -> Groq Orpheus -> OpenAI/ElevenLabs)
  *   - Prefetches the next queued audio segment seamlessly and caches object URLs in memory

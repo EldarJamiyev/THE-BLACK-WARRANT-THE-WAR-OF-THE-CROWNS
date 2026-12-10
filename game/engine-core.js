@@ -540,7 +540,14 @@ export class GameSimulation {
           this.logChronicle('March', feedback);
         } else {
           commandApplied = false;
-          feedback = 'No lawful open route available to that destination.';
+          const destNode = this.graph.getNode(cmd.targetNodeId);
+          if (cmd.targetNodeId === 'widows_notch' || destNode?.isCondemned) {
+            feedback = `No lawful open route to ${destNode?.name || "Widow's Notch"}: crossing is permanently condemned under the Black Warrant.`;
+          } else if (s.weather?.isWinter && (s.weather?.season === 'Deep Winter' && (s.weather?.northSnowFront || 0) >= 0.85)) {
+            feedback = `No lawful open route to ${destNode?.name || cmd.targetNodeId}: blizzard conditions or high-pass snowdrifts block the corridor.`;
+          } else {
+            feedback = `No lawful open route available to ${destNode?.name || cmd.targetNodeId} (check condemned passes, closed-frontier permits, or corridor blockades).`;
+          }
         }
         break;
       }

@@ -4,7 +4,7 @@
 1. **Strictly Pure-2D**: Never introduce Three.js, WebGL 3D meshes, `.glb`/`.gltf` loaders, or 3D scene graphs. All rendering uses HTML5 2D Canvas, SVG, and static 2D assets.
 2. **Zero Runtime Dependencies**: `package.json` must remain dependency-free (`node server.mjs` and browser ES6 modules run with pure Node built-ins and native browser APIs).
 3. **Canon Truth**:
-   - Core Story Cards (`10` cards) and Extended Story Cards (`adventure-USN2mtkSgpdm-story-cards-548.json`, `548` cards) are canon truth.
+   - Core Story Cards (`10` cards) and Extended Story Cards (`adventure-USN2mtkSgpdm-story-cards-548.json`, `1,000` cards; `1,010` total) are canon truth.
    - Aurevannis is the Ashen Empire capital (never `Ashenspire`).
    - Campaign opens on neutral `Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)` (never `842 AC` or `Frostveil`), at `blackthorne_keep` with `200` active Black Banner central cadre (`1,000` sworn total).
    - Garamov Domain: `18,240 km²`, `565 km` frontier, `31,600` residents across 10 POP strata, `121` pillars, `387` cairns, `31` watch stations.

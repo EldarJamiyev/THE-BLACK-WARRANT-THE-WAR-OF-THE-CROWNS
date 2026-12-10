@@ -11,7 +11,7 @@ import { STORY_CARDS, resolveLocationId } from './canon-data.js';
 import { CognitiveNPCBrain } from './npc-brain.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue, generateCognitiveResponse } from './gemini-bridge.js';
 import { storyCardBridge } from './story-card-bridge.js';
-import { evaluateProposedAIActions, confirmProposedAIAction } from './ai-action-validator.js';
+import { evaluateProposedAIActions, confirmProposedAIAction, resolveActorAuthority } from './ai-action-validator.js';
 import { compute30DayForecast } from './economy.js';
 
 export const ROLEPLAY_STANCES = [
@@ -388,6 +388,10 @@ export class RoleplayEngine {
   }
 
   buildAdvisorCouncilMotion(characterId, question = '') {
+    return this._finalizeCouncilMotion(this._buildRawAdvisorCouncilMotion(characterId, question));
+  }
+
+  _buildRawAdvisorCouncilMotion(characterId, question = '') {
     const s = this.sim?.state || {};
     const q = String(question || '').toLowerCase();
     const eco = s.economy || {};
@@ -736,8 +740,32 @@ export class RoleplayEngine {
     const treasurySM = Math.round(Number(eco.treasurySM ?? 0));
     const routes = s.livingRealm?.tradeRoutes || [];
 
-    // Run through deterministic AI action validator when command maps to whitelisted AI proposal
-    let validatorCheck = null;
+    // Verify trusted advisor authority and run deterministic AI action validator when command maps to whitelisted AI proposal
+    const advisorAuth = resolveActorAuthority(this.sim, { actorId: motion.advisorId || 'eldar_garamov', recommendOnly: true });
+    if (!advisorAuth.valid || (advisorAuth.actorPolityId !== 'garamov_domain' && cmd.type !== 'OPEN_PARLEY')) {
+      const authReason = advisorAuth.reason || `External actor "${advisorAuth.actorId}" (${advisorAuth.actorPolityId}) cannot propose or execute Garamov Domain War Council motions.`;
+      return {
+        executable: false,
+        status: 'rejected',
+        costSM: Number(motion.costSM || 0),
+        blockedReason: authReason,
+        validatorCheck: {
+          proposalType: cmd.type,
+          passed: false,
+          reason: authReason,
+          confirmationStatus: 'rejected'
+        }
+      };
+    }
+
+    let validatorCheck = {
+      proposalType: cmd.type,
+      passed: true,
+      reason: null,
+      confirmationStatus: 'ready',
+      actorId: advisorAuth.actorId,
+      authorityLevel: advisorAuth.authorityLevel
+    };
     const aiProposal = this._mapCouncilCommandToAIValidatorProposal(cmd, s);
     if (aiProposal && this.sim) {
       const evalOut = evaluateProposedAIActions(
@@ -747,12 +775,14 @@ export class RoleplayEngine {
         { recommendOnly: true }
       );
       const rejectedEntry = evalOut?.rejected?.[0] || null;
-      const queuedEntry = evalOut?.pendingConfirmations?.[0] || evalOut?.executed?.[0] || null;
+      const queuedEntry = evalOut?.pendingConfirmation?.[0] || evalOut?.recommendations?.[0] || null;
       validatorCheck = {
         proposalType: aiProposal.type,
         passed: !rejectedEntry,
         reason: rejectedEntry?.reason || null,
-        confirmationStatus: queuedEntry?.status || (rejectedEntry ? 'rejected' : 'ready')
+        confirmationStatus: queuedEntry?.status || (rejectedEntry ? 'rejected' : 'ready'),
+        actorId: advisorAuth.actorId,
+        authorityLevel: advisorAuth.authorityLevel
       };
     }
 
@@ -888,6 +918,20 @@ export class RoleplayEngine {
     motion.executable = reval.executable;
     motion.blockedReason = reval.blockedReason;
     motion.validatorCheck = reval.validatorCheck;
+
+    if (!reval.executable) {
+      const failStatus = reval.status === 'duplicate' ? 'duplicate' : 'rejected';
+      const failOut = {
+        ok: false,
+        status: failStatus,
+        duplicate: failStatus === 'duplicate',
+        reason: reval.blockedReason || 'Preconditions are no longer satisfied.',
+        message: reval.blockedReason || 'Preconditions are no longer satisfied.'
+      };
+      motion.status = failStatus;
+      motion.executionResult = failOut;
+      return failOut;
+    }
 
     const cmdResult = this.sim.enqueueCommand(motion.command);
     const resolved = this.sim.getCommandResult(cmdResult?.commandId) || cmdResult || this.sim.getLastCommandResult();

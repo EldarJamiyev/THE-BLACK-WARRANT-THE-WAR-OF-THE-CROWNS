@@ -1,6 +1,6 @@
 /**
  * Dedicated ES6 Module: Cognitive Dialogue Bridge (game/gemini-bridge.js)
- * Assembles character canon, 558-card verified facts, episodic memories,
+ * Assembles character canon, 1,010-card verified facts, episodic memories,
  * and 4-axis RDR2 morality into structured literary responses.
  *
  * Operates 100% FREE & OFFLINE by default via the deterministic combinatorial
@@ -325,7 +325,7 @@ function computeGaramovSpyExposureForSpeaker(resolvedChar, simState, knownEvents
 }
 
 /**
- * Assemble grounded structured prompt packet combining 558-card canon,
+ * Assemble grounded structured prompt packet combining 1,010-card canon,
  * 3-tier per-NPC memories, Knowledge Fog-of-War, 4-axis morality, and live world state.
  */
 export function buildCognitivePromptPacket({

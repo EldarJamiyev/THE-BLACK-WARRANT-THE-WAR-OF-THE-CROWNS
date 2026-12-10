@@ -159,9 +159,10 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
       <div class="intel-collapsible-body">
         ${(s.uiNotifications && s.uiNotifications.length)
           ? s.uiNotifications.slice(0, 15).map(n => `
-              <div class="kv-row" style="align-items:flex-start;gap:8px">
-                <span class="tabular" style="color:var(--gold);flex-shrink:0">Day ${esc(n.day || 1)}</span>
-                <span style="text-align:right;color:var(--ink)">${esc(n.message)}</span>
+              <div class="kv-row" style="align-items:center;gap:8px">
+                <span class="tabular" style="color:var(--gold);flex-shrink:0">Day ${esc(n.day || 1)} · ${esc(n.category || 'Chronicle')}</span>
+                <span style="text-align:right;color:var(--ink);flex:1">${esc(n.message)}</span>
+                ${n.targetDrawer ? `<button type="button" class="intel-link" data-action="open-drawer" data-drawer="${esc(n.targetDrawer)}">Open →</button>` : ''}
               </div>
             `).join('')
           : '<p class="intel-note" style="margin:0">No notices recorded yet. Decrees, saves, and council actions appear here so you never miss feedback.</p>'}
