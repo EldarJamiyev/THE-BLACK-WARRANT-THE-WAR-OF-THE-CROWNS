@@ -5740,3 +5740,163 @@ test('99. War Council AI Validator Integration, Auditable NPC Reasoning & Human 
   const briefingCards = buildSovereignBriefingCards(sim);
   assert.ok(Array.isArray(briefingCards) && briefingCards.length >= 2 && briefingCards.length <= 4);
 });
+
+test('100. Daily Orchestration, Blockade-Respecting Auto-Grain, Explainable Market Baskets, Forecast Adverse Scenario, NPC WAIT_AND_OBSERVE Restraint & Fixed Selectors', async () => {
+  const {
+    createInitialEconomyState,
+    tickEconomyDaily,
+    updateCommodityMarketBaskets,
+    compute30DayForecast
+  } = await import('../game/economy.js');
+  const { runAutonomousNpcDecisionPass, getDirectedRelationship, computeDailyStateChecksum } = await import('../game/living-realm.js');
+  const { synthesizeOfflineDialogue, buildCognitivePromptPacket } = await import('../game/gemini-bridge.js');
+  const { selectDailyBriefing, selectEconomicSituation, invalidateSelectorCache } = await import('../game/selectors/world-intelligence.js');
+
+  const sim = new GameSimulation({ seed: 10042 });
+
+  // 1) Aliya auto-grain delegation honors blockaded grain corridors (120 t cap + 1.65x tariff) when state is passed
+  for (const r of sim.state.livingRealm.tradeRoutes) {
+    if (r.criticalForDomain || (Array.isArray(r.nodes) && (r.nodes.includes('goldmere') || r.nodes.includes('frostgate')))) {
+      r.status = 'blockaded';
+      r.currentFlowRatio = 0.1;
+    }
+  }
+  sim.state.economy.delegations.aliyaAutoGrain = true;
+  sim.state.economy.grainStoresT = 800;
+  sim.state.economy.pendingGrainImportsT = 0;
+  sim.state.economy.treasurySM = 20000;
+  const grainSpot = sim.state.economy.marketHistory.goldmereGrainPrice;
+  const dailyOut = tickEconomyDaily(sim.state.economy, sim.state.logistics, false, () => 0.5, sim.state);
+  const dailyEvents = Array.isArray(dailyOut) ? dailyOut : (dailyOut?.events || []);
+  assert.ok(dailyEvents.some(e => /Aliya auto-contracted|blockade|grain/i.test(e)), `Aliya auto-grain must trigger when stores drop below 1,100 t (events: ${JSON.stringify(dailyEvents)})`);
+  assert.ok(sim.state.economy.pendingGrainImportsT <= 120, `Blockaded auto-grain must cap queued imports to <= 120 t (got ${sim.state.economy.pendingGrainImportsT})`);
+  const expectedTariffCost = Math.round(120 * grainSpot * 1.65);
+  assert.ok(
+    Math.abs((20000 - sim.state.economy.treasurySM) - expectedTariffCost) <= 15,
+    `Blockaded auto-grain must charge 1.65x emergency tariff (~${expectedTariffCost} SM, spent ${20000 - sim.state.economy.treasurySM} SM)`
+  );
+
+  // 2) Zero-Math.random deterministic market baskets with explainable drivers
+  const ecoA = createInitialEconomyState();
+  const ecoB = createInitialEconomyState();
+  ecoA.grainStoresT = 700;
+  ecoB.grainStoresT = 700;
+  ecoA.tradeFlowMultiplier = 0.65;
+  ecoB.tradeFlowMultiplier = 0.65;
+  const mockSiegeLog = { activeSieges: { frostgate: { active: true } }, domainForces: { reservistsCalled: 400 } };
+  const basketsA = updateCommodityMarketBaskets(ecoA, mockSiegeLog, true, null, sim.state);
+  const basketsB = updateCommodityMarketBaskets(ecoB, mockSiegeLog, true, null, sim.state);
+  assert.deepEqual(basketsA, basketsB, 'updateCommodityMarketBaskets with omitted rng must be 100% deterministic (zero Math.random)');
+  assert.ok(Array.isArray(basketsA.grain.drivers) && basketsA.grain.drivers.length >= 2, 'Grain basket must expose explainable supply/price drivers');
+  assert.ok(basketsA.grain.drivers.some(d => /winter/i.test(d)), 'Grain basket drivers must cite winter demand');
+  assert.ok(basketsA.grain.drivers.some(d => /granary|scarcity|reserve/i.test(d)), 'Grain basket drivers must cite low local granary reserve');
+  assert.ok(basketsA.steel_iron.drivers.some(d => /siege/i.test(d)), 'Steel basket drivers must cite active siege demand');
+
+  // 3) compute30DayForecast exposes non-mutating assumptions, adverseScenario, and clean granary/military accounting split
+  const simFc = new GameSimulation({ seed: 10043 });
+  const preChecksum = computeDailyStateChecksum(simFc.state);
+  const fc = compute30DayForecast(simFc.state.economy, simFc.state.logistics, false);
+  const postChecksum = computeDailyStateChecksum(simFc.state);
+  assert.equal(preChecksum, postChecksum, 'compute30DayForecast with adverseScenario must never mutate game state');
+  assert.ok(fc.assumptions && typeof fc.assumptions.note === 'string' && fc.assumptions.note.length > 20, 'Forecast must expose explicit assumptions');
+  assert.ok(fc.adverseScenario && Number.isFinite(fc.adverseScenario.projectedGrain30d), 'Forecast must expose adverseScenario projection');
+  assert.ok(
+    fc.adverseScenario.projectedGrain30d < fc.projectedGrain30d,
+    `Adverse winter+45% flow scenario (${fc.adverseScenario.projectedGrain30d} t) must project lower grain than open-season baseline (${fc.projectedGrain30d} t)`
+  );
+  assert.ok(Number.isFinite(fc.fieldMilitaryBurnDailyT) && fc.fieldMilitaryBurnDailyT > 0, 'Forecast must separate fieldMilitaryBurnDailyT');
+  assert.ok(Number.isFinite(fc.depotMilitaryResupplyT), 'Forecast must expose depotMilitaryResupplyT');
+  invalidateSelectorCache(simFc);
+  const ecoSel = selectEconomicSituation(simFc);
+  assert.ok(ecoSel.adverseScenario && ecoSel.assumptions, 'selectEconomicSituation must surface adverseScenario and assumptions');
+
+  // 4) Autonomous NPC deliberate restraint (WAIT_AND_OBSERVE) recorded without chronicle spam
+  const simRestraint = new GameSimulation({ seed: 10044 });
+  const lr = simRestraint.state.livingRealm;
+  // Pick first non-domain agent and constrain conditions so top candidate falls below threshold (58) or no eligible actions exist
+  const agents = Object.values(lr.npcAgents);
+  const targetIdx = agents.findIndex(a => a.polityId !== 'garamov_domain');
+  assert.ok(targetIdx >= 0);
+  const targetAgent = agents[targetIdx];
+  // Set active treaty + high honor + low solvency so restraint triggers cleanly on its scheduled evaluation day
+  lr.diplomaticPacts.unshift({
+    id: 'pact_test_restraint',
+    label: 'Test Restraint Charter',
+    parties: [targetAgent.polityId, 'garamov_domain'],
+    type: 'non_aggression',
+    status: 'active',
+    proposedDay: 1,
+    signedDay: 1,
+    expiresDay: 90
+  });
+  targetAgent.traitVector.honor = 85;
+  targetAgent.traitVector.ambition = 25;
+  targetAgent.traitVector.martial = 30;
+  targetAgent.leverageScore = 20;
+  if (lr.polityPolitics[targetAgent.polityId]) {
+    lr.polityPolitics[targetAgent.polityId].treasurySolvency = 20;
+  }
+  // Align currentDay so (currentDay + targetIdx) % 5 === 0
+  const alignDay = ((5 - (targetIdx % 5)) % 5) + 5;
+  simRestraint.state.meta.totalDaysElapsed = alignDay - 1;
+  targetAgent.lastActionDay = 0;
+  const eventsBefore = lr.causalEvents.length;
+  runAutonomousNpcDecisionPass(simRestraint.state, simRestraint.graph, () => 0.1);
+  assert.equal(targetAgent.lastActionType, 'WAIT_AND_OBSERVE', 'Constrained honorable NPC must deliberately choose WAIT_AND_OBSERVE');
+  assert.ok(targetAgent.lastDecisionReasoning && targetAgent.lastDecisionReasoning.actionType === 'WAIT_AND_OBSERVE');
+  assert.ok(typeof targetAgent.lastDecisionReasoning.restraintReason === 'string' && targetAgent.lastDecisionReasoning.restraintReason.length > 0);
+  assert.ok(Array.isArray(targetAgent.lastDecisionReasoning.competingGoals) && targetAgent.lastDecisionReasoning.competingGoals.length > 0);
+  assert.ok(targetAgent.lastDecisionReasoning.resourceContext && targetAgent.lastDecisionReasoning.resourceContext.activeTreatyWithDomain === true);
+  assert.equal(targetAgent.lastDecisionReasoning.eventId, null, 'WAIT_AND_OBSERVE restraint must not spam causal chronicle events');
+  assert.ok(lr.causalEvents.length >= eventsBefore);
+
+  // 5) 7-axis offline dialogue differentiation (loyal dissent vs respectful caution)
+  const simDial = new GameSimulation({ seed: 10045 });
+  const brain = new CognitiveNPCBrain(simDial.state);
+  const cedricEdge = getDirectedRelationship(simDial.state, 'cedric_ravenshield', 'eldar_garamov');
+  cedricEdge.loyalty = 82;
+  cedricEdge.trust = 34;
+  cedricEdge.respect = 76;
+  const cedricPkt = buildCognitivePromptPacket({
+    character: brain.getCharacter('cedric_ravenshield'),
+    record: brain.getRecord('cedric_ravenshield'),
+    simState: simDial.state,
+    graph: simDial.graph,
+    playerPrompt: 'Give me your honest counsel on the northern garrison.'
+  });
+  const cedricResp = synthesizeOfflineDialogue(cedricPkt);
+  assert.equal(cedricResp.relationshipPosture, 'loyal_dissent', 'High loyalty + low trust must produce loyal_dissent posture');
+  assert.ok(/oath|loyalty/i.test(cedricResp.reply_text) && /doubt|warn/i.test(cedricResp.reply_text));
+
+  const elsbethEdge = getDirectedRelationship(simDial.state, 'elsbeth_goldmere', 'eldar_garamov');
+  elsbethEdge.loyalty = 35;
+  elsbethEdge.respect = 80;
+  elsbethEdge.trust = 36;
+  const elsbethPkt = buildCognitivePromptPacket({
+    character: brain.getCharacter('elsbeth_goldmere'),
+    record: brain.getRecord('elsbeth_goldmere'),
+    simState: simDial.state,
+    graph: simDial.graph,
+    playerPrompt: 'State your terms for the winter grain charter.'
+  });
+  const elsbethResp = synthesizeOfflineDialogue(elsbethPkt);
+  assert.equal(elsbethResp.relationshipPosture, 'respectful_caution', 'High respect + low trust + low loyalty must produce respectful_caution posture');
+  assert.ok(/standing|courtesy/i.test(elsbethResp.reply_text) && /guarded|reliable/i.test(elsbethResp.reply_text));
+
+  // 6) Fixed Morning Briefing selector detects continuousFieldDays during Deep Winter and swingElectors via eldarSupport
+  const simBrief = new GameSimulation({ seed: 10046 });
+  simBrief.state.weather.season = 'Deep Winter';
+  simBrief.state.weather.isWinter = true;
+  simBrief.state.logistics.playerParty.continuousFieldDays = 21; // > 18 winter safe limit
+  invalidateSelectorCache(simBrief);
+  const briefing = selectDailyBriefing(simBrief);
+  assert.ok(
+    briefing.threats.some(t => t.title.includes('Overextended Beyond Depot') && t.detail.includes('safe limit 18d')),
+    'selectDailyBriefing must read playerParty.continuousFieldDays and weather.isWinter for winter overextension warning'
+  );
+  assert.ok(
+    briefing.opportunities.some(o => o.title.includes('Undecided High Throne Electors') && !o.detail.includes('NaN')),
+    'selectDailyBriefing must read elector.eldarSupport to list undecided swing electors without NaN'
+  );
+});
+

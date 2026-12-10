@@ -253,6 +253,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
   const eco = s.economy;
   const log = s.logistics;
   const bb = log.blackBanner;
+  const guidanceLevel = s.meta?.guidanceLevel || 'standard';
 
   if (drawerId === 'court') {
     return renderRoyalCourtDashboardHTML(sim, uiFilters);
@@ -494,12 +495,16 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     const domainPol = s.livingRealm?.polityPolitics?.garamov_domain || null;
     const tradeFlowPct = Math.round((eco.tradeFlowMultiplier ?? 1) * 100);
     const forecast = compute30DayForecast(eco, log, Boolean(s.weather?.isWinter));
+    const adv = forecast.adverseScenario;
     return `
       <div class="drawer-section" data-testid="budget-30d-forecast">
         <h3>30-Day Treasury &amp; Winter Grain Runway Forecast</h3>
         <div class="kv-row"><span>30-Day Projected Treasury</span><strong style="color:${forecast.projectedTreasury30d >= 0 ? 'var(--gold-bright)' : '#e27b7e'}">${forecast.projectedTreasury30d.toLocaleString()} SM (${forecast.dailyCashDeltaSM >= 0 ? '+' : ''}${forecast.dailyCashDeltaSM} SM/day)</strong></div>
-        <div class="kv-row"><span>30-Day Projected Granary</span><strong style="color:${forecast.projectedGrain30d < 500 ? '#e27b7e' : 'var(--emerald)'}">${forecast.projectedGrain30d.toLocaleString()} t (${forecast.netDailyGrainT >= 0 ? '+' : ''}${forecast.netDailyGrainT} t/day)</strong></div>
-        <div class="kv-row"><span>Grain Runway / Burn Rate</span><strong>${forecast.daysUntilGrainDeficit === null ? 'Self-Sustaining' : `${forecast.daysUntilGrainDeficit} days left`} (Burn ${forecast.grossDailyGrainBurnT} t/d · Harvest ${forecast.localDailyHarvestT} t/d)</strong></div>
+        <div class="kv-row"><span>Baseline 30-Day Granary</span><strong style="color:${forecast.projectedGrain30d < 500 ? '#e27b7e' : 'var(--emerald)'}">${forecast.projectedGrain30d.toLocaleString()} t (${forecast.netDailyGrainT >= 0 ? '+' : ''}${forecast.netDailyGrainT} t/day)</strong></div>
+        ${adv ? `<div class="kv-row" data-testid="budget-adverse-scenario"><span>Adverse Shock (Deep Winter + 45% Flow)</span><strong style="color:${adv.projectedGrain30d < 500 ? '#e27b7e' : 'var(--gold)'}">${adv.projectedGrain30d.toLocaleString()} t (${adv.daysUntilGrainDeficit === null ? 'Holds 30d+' : `${adv.daysUntilGrainDeficit}d runway`})</strong></div>` : ''}
+        <div class="kv-row"><span>Domain Granary Burn / Harvest</span><strong>${forecast.daysUntilGrainDeficit === null ? 'Self-Sustaining' : `${forecast.daysUntilGrainDeficit} days left`} (Burn ${forecast.grossDailyGrainBurnT} t/d · Harvest ${forecast.localDailyHarvestT} t/d)</strong></div>
+        <div class="kv-row" data-testid="budget-military-accounting"><span>Military Rations Boundary</span><strong>Carried ${forecast.fieldMilitaryBurnDailyT ?? 0} t/d (${forecast.carriedMilitaryGrainT ?? 0} t pack) · Depot ${forecast.depotMilitaryResupplyT ?? 0} t/d</strong></div>
+        ${forecast.assumptions?.note ? `<p style="margin:6px 0 0;font-size:11px;line-height:1.45;color:var(--ink-muted)" data-testid="budget-forecast-assumptions">${guidanceLevel === 'guided' ? '<strong>How to read this:</strong> ' : ''}${esc(forecast.assumptions.note)}${guidanceLevel === 'guided' ? ' Compare Baseline against Adverse Shock before winter snows shut the passes.' : ''}</p>` : ''}
       </div>
       <div class="drawer-section">
         <h3>Garamov Silver Mark (SM) Treasury</h3>
@@ -542,16 +547,20 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           <div class="kv-row"><span>${esc(m.name)} (${esc(m.output)})</span><strong>${esc(m.status)}</strong></div>
         `).join('')}
       </div>
-      <div class="drawer-section">
+      <div class="drawer-section" data-testid="production-market-baskets">
         <h3>8 Actively Simulated Regional Market Baskets</h3>
         ${eco.marketBaskets ? `
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;font-size:11.5px">
-            ${Object.values(eco.marketBaskets).map(b => `
-              <div style="padding:5px 7px;background:#10141d;border:1px solid rgba(212,179,110,0.22);border-radius:4px">
-                <div style="display:flex;justify-content:space-between"><strong>${esc(b.label)}</strong><span class="tabular" style="color:var(--gold-bright)">${b.spotPrice} SM</span></div>
-                <small style="color:${b.changePct > 10 ? '#e27b7e' : 'var(--ink-muted)'}">Δ ${b.changePct >= 0 ? '+' : ''}${b.changePct}% · Supply ${b.supplyIndex}%</small>
+            ${Object.values(eco.marketBaskets).map(b => {
+              const primaryDriver = Array.isArray(b.drivers) && b.drivers.length ? b.drivers[0] : 'Balanced seasonal supply';
+              return `
+              <div style="padding:6px 7px;background:#10141d;border:1px solid rgba(212,179,110,0.22);border-radius:4px">
+                <div style="display:flex;justify-content:space-between;gap:6px"><strong>${esc(b.label)}</strong><span class="tabular" style="color:var(--gold-bright)">${b.spotPrice} SM</span></div>
+                <small style="display:block;color:${b.changePct > 10 ? '#e27b7e' : 'var(--ink-muted)'}">Δ ${b.changePct >= 0 ? '+' : ''}${b.changePct}% · Supply ${b.supplyIndex}%</small>
+                <small style="display:block;margin-top:2px;font-size:10.5px;color:var(--ink-muted);opacity:0.9">${esc(primaryDriver)}</small>
               </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         ` : ''}
         <h3>36 Grounded Commodities (Live Market Prices)</h3>
@@ -587,23 +596,30 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           const fc = compute30DayForecast(eco, log, Boolean(s.weather?.isWinter));
           const roadOk = fc.corridorFlowPct >= 65;
           const spaceLeft = Math.max(0, Math.round(eco.grainCapacityT - eco.grainStoresT));
+          const pendingT = Math.round(eco.pendingGrainImportsT || 0);
+          const grainRoutes = routes.filter(r => r.criticalForDomain || (Array.isArray(r.nodes) && (r.nodes.includes('goldmere') || r.nodes.includes('frostgate'))));
+          const allGrainBlocked = grainRoutes.length > 0 && grainRoutes.every(r => r.status === 'blockaded' || (r.currentFlowRatio ?? 1) <= 0.15);
+          const est350Cost = Math.round((allGrainBlocked ? 120 : 350) * eco.marketHistory.goldmereGrainPrice * (allGrainBlocked ? 1.65 : 1));
           return `
-            <div style="padding:7px 8px;margin-bottom:8px;background:#0e121a;border:1px solid rgba(212,179,110,0.28);border-radius:4px;font-size:11px" data-testid="supply-chain-custody">
+            <div style="padding:7px 8px;margin-bottom:8px;background:#0e121a;border:1px solid ${allGrainBlocked ? '#a14348' : 'rgba(212,179,110,0.28)'};border-radius:4px;font-size:11px" data-testid="supply-chain-custody">
               <strong style="display:block;color:var(--gold);font-size:10px;text-transform:uppercase;margin-bottom:3px">Supply Chain-of-Custody</strong>
-              Treasury ${(eco.treasurySM || 0) >= 6000 ? '✓' : '⚠'} → Carts ${fc.effectiveCartsDay}/day → Corridors ${fc.corridorFlowPct}% ${roadOk ? '✓' : '⚠ Strained'} → Granary Space ${spaceLeft.toLocaleString()} t free
+              Treasury ${(eco.treasurySM || 0) >= 6000 ? '✓' : '⚠'} → Carts ${fc.effectiveCartsDay}/day → Corridors ${fc.corridorFlowPct}% ${roadOk ? '✓' : '⚠ Strained'} → Granary Space ${spaceLeft.toLocaleString()} t free${pendingT > 0 ? ` · <strong>${pendingT.toLocaleString()} t in transit</strong>` : ''}
+              ${allGrainBlocked ? `<div style="margin-top:4px;color:#e27b7e"><strong>Blockade Tariff Active:</strong> All critical grain corridors are disrupted; convoys are capped at 120 t/order at 1.65× smuggler tariff.</div>` : ''}
+            </div>
+            <div class="kv-row"><span>Domain Granary Stores / Capacity</span><strong>${Math.round(eco.grainStoresT).toLocaleString()} / ${eco.grainCapacityT.toLocaleString()} t</strong></div>
+            <div class="kv-row"><span>Pending Grain Convoys in Transit</span><strong style="color:${pendingT > 0 ? 'var(--gold-bright)' : 'var(--ink-muted)'}">${pendingT.toLocaleString()} t</strong></div>
+            <div class="kv-row"><span>Black Banner Carried Field Pack</span><strong>${Number(bb.carriedGrainT || 0).toFixed(1)} t (separate from Domain granary)</strong></div>
+            <div class="kv-row"><span>Annual Domain Grain Need</span><strong>5,800 – 6,800 t</strong></div>
+            <div class="kv-row"><span>Fodder Stores (Herds & Mounts)</span><strong>${Math.round(eco.fodderStoresT).toLocaleString()} t</strong></div>
+            <div class="kv-row"><span>Goldmere Grain Spot Price</span><strong>${eco.marketHistory.goldmereGrainPrice} SM / t</strong></div>
+            <div class="kv-row"><span>Ironvale Smelted Steel Price</span><strong>${eco.marketHistory.ironvaleSteelPrice} SM / t</strong></div>
+            <div class="kv-row"><span>Open-Season Road Throughput</span><strong>${eco.roadCartCapacityDay} carts/day (${fc.effectiveCartsDay} effective today)</strong></div>
+            <div class="action-row">
+              <button type="button" class="cmd-btn gold" data-action="import-grain" data-tonnes="350">${allGrainBlocked ? `Smuggle 120 t Grain (${est350Cost.toLocaleString()} SM)` : `Import 350 t Grain (${est350Cost.toLocaleString()} SM)`}</button>
+              <button type="button" class="cmd-btn" data-action="import-grain" data-tonnes="700">${allGrainBlocked ? 'Emergency 120 t Bypass' : 'Emergency 700 t Convoy'}</button>
             </div>
           `;
         })()}
-        <div class="kv-row"><span>Grain Stores / Capacity</span><strong>${Math.round(eco.grainStoresT).toLocaleString()} / ${eco.grainCapacityT.toLocaleString()} t</strong></div>
-        <div class="kv-row"><span>Annual Domain Grain Need</span><strong>5,800 – 6,800 t</strong></div>
-        <div class="kv-row"><span>Fodder Stores (Herds & Mounts)</span><strong>${Math.round(eco.fodderStoresT).toLocaleString()} t</strong></div>
-        <div class="kv-row"><span>Goldmere Grain Spot Price</span><strong>${eco.marketHistory.goldmereGrainPrice} SM / t</strong></div>
-        <div class="kv-row"><span>Ironvale Smelted Steel Price</span><strong>${eco.marketHistory.ironvaleSteelPrice} SM / t</strong></div>
-        <div class="kv-row"><span>Open-Season Road Throughput</span><strong>${eco.roadCartCapacityDay} carts/day</strong></div>
-        <div class="action-row">
-          <button type="button" class="cmd-btn gold" data-action="import-grain" data-tonnes="350">Import 350 t Grain (${(350 * eco.marketHistory.goldmereGrainPrice).toLocaleString()} SM)</button>
-          <button type="button" class="cmd-btn" data-action="import-grain" data-tonnes="700">Emergency 700 t Convoy</button>
-        </div>
       </div>
       ${routes.length ? `
         <div class="drawer-section">

@@ -381,8 +381,8 @@ export function selectDailyBriefing(sim) {
     }
 
     // Field march attrition warning
-    const fieldDays = bb.continuousFieldDays || 0;
-    const safeLimit = s.weather?.season === 'Winter' ? 18 : 30;
+    const fieldDays = log.playerParty?.continuousFieldDays || 0;
+    const safeLimit = s.weather?.isWinter ? 18 : 30;
     if (fieldDays > safeLimit) {
       threats.push({
         severity: 'high',
@@ -414,11 +414,14 @@ export function selectDailyBriefing(sim) {
 
     // Opportunities (Electors open to outreach, open grain corridors, pending dilemmas)
     const electors = s.politics?.electors || [];
-    const swingElectors = electors.filter(e => e.support < 65 && e.support >= 35);
+    const swingElectors = electors.filter(e => {
+      const sup = e.eldarSupport ?? 50;
+      return sup < 65 && sup >= 35;
+    });
     if (swingElectors.length) {
       opportunities.push({
         title: `${swingElectors.length} Undecided High Throne Electors`,
-        detail: swingElectors.slice(0, 3).map(e => `${e.name} (${Math.round(e.support)})`).join(' · '),
+        detail: swingElectors.slice(0, 3).map(e => `${e.name} (${Math.round(e.eldarSupport ?? 50)})`).join(' · '),
         entityRef: swingElectors[0]?.characterId ? { type: 'character', id: swingElectors[0].characterId } : { type: 'polity', id: 'valedorn' }
       });
     }
@@ -816,6 +819,10 @@ export function selectEconomicSituation(sim) {
       shortageRisk: forecast.shortageRisk,
       primaryShortageCause: forecast.primaryShortageCause,
       shortageAttribution: forecast.shortageAttribution,
+      adverseScenario: forecast.adverseScenario,
+      assumptions: forecast.assumptions,
+      fieldMilitaryBurnDailyT: forecast.fieldMilitaryBurnDailyT,
+      depotMilitaryResupplyT: forecast.depotMilitaryResupplyT,
       forecast,
       goldmereGrainPrice: eco.marketHistory?.goldmereGrainPrice ?? null,
       ironvaleSteelPrice: eco.marketHistory?.ironvaleSteelPrice ?? null,

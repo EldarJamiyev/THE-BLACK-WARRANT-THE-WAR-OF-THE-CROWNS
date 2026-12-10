@@ -741,7 +741,7 @@ The campaign combines:
 | **War Council** | Consult multiple advisers on a shared strategic question. |
 | **Tactical War Table** | Resolve engagements through formations, terrain, range, and battlefield objectives. |
 | **Mastery Matrix** | Search and unlock the 1,000-node progression system. |
-| **Story Card Browser** | Search and filter the 1,000 extended cards alongside the 20 core cards. |
+| **Story Card Browser** | Search and filter the 1,000 extended cards alongside the 10 core cards. |
 | **Dynasty and Court** | Manage established household relationships, lawful contracts, and court events. |
 | **Chronicle** | Preserve campaign developments and historical context. |
 | **Save / Load** | Continue from IndexedDB autosaves or portable JSON saves. |
@@ -1170,7 +1170,7 @@ From the repository root, with Node.js 20+:
 
 The canon validator checks, among other things:
 
-- Exactly 20 core Story Cards and their alignment with the embedded archive.
+- Exactly 10 core Story Cards and their alignment with the embedded archive.
 - The presence and structure of all 1,000 extended Story Cards.
 - Core canon distinctions and Story Card indexing.
 - The 13-entry political registry and nested Garamov Domain.
@@ -1203,7 +1203,7 @@ GitHub Actions runs repository validation and browser verification for relevant 
 
 | Path | Purpose |
 |---|---|
-| [<code>game/canon-data.js</code>](./game/canon-data.js) | 20 core Story Cards, canonical anchors, and structured world data. |
+| [<code>game/canon-data.js</code>](./game/canon-data.js) | 10 core Story Cards, canonical anchors, and structured world data. |
 | [<code>adventure-USN2mtkSgpdm-story-cards-548.json</code>](./adventure-USN2mtkSgpdm-story-cards-548.json) | Extended 1,000-card setting and reference archive. |
 | [<code>game/story-card-bridge.js</code>](./game/story-card-bridge.js) | Core/extended Story Card indexing, retrieval, and chunking. |
 | [<code>game/world-gazetteer.js</code>](./game/world-gazetteer.js) | Strategic settlements and geographic records. |

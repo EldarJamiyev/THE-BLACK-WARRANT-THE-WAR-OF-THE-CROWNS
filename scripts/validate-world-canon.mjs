@@ -76,7 +76,21 @@ for (const p of ["18,240 km²", "31,600 residents", "565.0 km", "121 pillars", "
 }
 
 const combined = html + map + index + readme + atlas;
-for (const stale of ["scenario-HR_uSFV2w1N8-story-cards-15.json", "scenario-HR_uSFV2w1N8-story-cards-64.json", "15 Story Cards", "15 Core Story Cards", "15 core cards", "242 Story cards indexed", "Eldar Garamov is seated among the rulers", "The Great Gathering is in Valedorn"]) {
+for (const stale of [
+  "scenario-HR_uSFV2w1N8-story-cards-15.json",
+  "scenario-HR_uSFV2w1N8-story-cards-64.json",
+  "15 Story Cards",
+  "15 Core Story Cards",
+  "15 core cards",
+  "20 Core Story Cards",
+  "20 core Story Cards",
+  "20 core cards",
+  "1,020 Story Cards",
+  "1020 Story Cards",
+  "242 Story cards indexed",
+  "Eldar Garamov is seated among the rulers",
+  "The Great Gathering is in Valedorn"
+]) {
   if (combined.includes(stale)) fail("Stale reference: " + stale);
 }
 

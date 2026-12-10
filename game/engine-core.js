@@ -39,7 +39,8 @@ import {
   orderGrainImport,
   tickEconomyDaily,
   tickEconomyMonthly,
-  reconcileTreasuryAndDebt
+  reconcileTreasuryAndDebt,
+  applyTreasuryDelta
 } from './economy.js';
 import {
   createInitialAutonomousParties,
@@ -1358,7 +1359,7 @@ export class GameSimulation {
           }
           s.politics.writs = Array.isArray(s.politics.writs) ? s.politics.writs : [];
           s.politics.writs.unshift({
-            id: `writ_temp_${Date.now()}`,
+            id: `writ_temp_d${day}_h${s.meta.totalHoursElapsed || 0}_${s.politics.writs.length + 1}`,
             recipientName: activeInt.partyName,
             polityId: activeInt.polityId,
             crossingId: activeInt.nodeId,
@@ -1595,10 +1596,10 @@ export class GameSimulation {
       const logDaily = tickLogisticsDaily(s.logistics, s.economy, s.weather.isWinter, isMountain, mods);
       for (const ev of logDaily.events) this.logChronicle('Supply', ev);
 
-      const ecoEvents = tickEconomyDaily(s.economy, s.logistics, s.weather.isWinter, this.rng);
+      const ecoEvents = tickEconomyDaily(s.economy, s.logistics, s.weather.isWinter, this.rng, s);
       if ((mods.taxEfficiencyPct || 0) > 0) {
         const mintBonus = Math.round((mods.taxEfficiencyPct || 0) * 12);
-        s.economy.treasurySM += mintBonus;
+        applyTreasuryDelta(s.economy, mintBonus);
       }
       for (const ev of ecoEvents) this.logChronicle('Economy', ev);
 
@@ -1609,7 +1610,8 @@ export class GameSimulation {
       for (const ev of factionEvents) this.logChronicle('Geopolitics', ev);
 
       // Sprint 4 Unified 7-Pass Living Realm Daily Simulation Pipeline
-      runLivingRealmDailyPasses(s, this.graph, this.rng);
+      // Season modifiers were already applied once above before logistics/economy; avoid redundant re-application
+      runLivingRealmDailyPasses(s, this.graph, this.rng, { seasonAlreadyApplied: true });
       const regencyTransition = tickStandingRegencyDaily(s, this.graph);
       if (regencyTransition?.message) {
         this.logChronicle('Standing Regency', regencyTransition.message);

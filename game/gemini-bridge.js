@@ -1002,6 +1002,29 @@ export function synthesizeOfflineDialogue(packet) {
     ])}"`;
   }
 
+  // 7-axis relationship posture differentiation (high loyalty + low trust = loyal dissent; high respect + low trust = respectful caution; high fear + low trust = fearful compliance)
+  const relTrust = Number(relation?.trust ?? 50);
+  const relLoyalty = Number(relation?.loyalty ?? 50);
+  const relRespect = Number(relation?.respect ?? 50);
+  const relFear = Number(relation?.fear ?? 25);
+  const relResentment = Number(relation?.resentment ?? 10);
+
+  let relationshipPosture = 'balanced';
+  let postureClause = '';
+  if (relLoyalty >= 65 && (relTrust < 48 || relResentment >= 45)) {
+    relationshipPosture = 'loyal_dissent';
+    emotionPrimary = emotionPrimary === 'measured' ? 'loyal_dissent' : emotionPrimary;
+    postureClause = ` My oath to House Garamov does not waver, Eldar—yet loyalty obliges me to warn you plainly where I doubt this course.`;
+  } else if (relRespect >= 70 && relTrust < 48) {
+    relationshipPosture = 'respectful_caution';
+    emotionPrimary = emotionPrimary === 'measured' ? 'respectful_caution' : emotionPrimary;
+    postureClause = ` Your standing and command merit full courtesy, Grand Duke, though until your actions prove reliable I will keep my seals guarded.`;
+  } else if (relFear >= 68 && relTrust < 45 && relLoyalty < 50) {
+    relationshipPosture = 'fearful_compliance';
+    emotionPrimary = emotionPrimary === 'measured' ? 'wary_deference' : emotionPrimary;
+    postureClause = ` No one forgets what Blackthorne's warrant can enforce—do not mistake careful compliance for easy trust.`;
+  }
+
   // Weave broken oath / unresolved promise / top semantic memory or active goal naturally into offline dialogue
   const topGoal = speaker.activeGoals?.[0]?.label || '';
   const topSemanticMem = relation?.semanticMemories?.[0]?.summary || '';
@@ -1022,8 +1045,8 @@ export function synthesizeOfflineDialogue(packet) {
   }
 
   const fullText = baselineReply
-    ? `${baselineReply} ${line}${traitLens ? ` ${traitLens}` : ''}${memoryClause}`
-    : `${line}${traitLens ? ` ${traitLens}` : ''}${memoryClause}`;
+    ? `${baselineReply} ${line}${postureClause}${traitLens ? ` ${traitLens}` : ''}${memoryClause}`
+    : `${line}${postureClause}${traitLens ? ` ${traitLens}` : ''}${memoryClause}`;
 
   return {
     source: 'offline_cognitive_engine',
@@ -1032,6 +1055,7 @@ export function synthesizeOfflineDialogue(packet) {
     mode: 'OFFLINE_FALLBACK',
     provider: 'offline',
     archetype,
+    relationshipPosture,
     text: fullText,
     reply: fullText,
     reply_text: fullText,

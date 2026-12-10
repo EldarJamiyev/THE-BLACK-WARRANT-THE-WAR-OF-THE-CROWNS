@@ -2936,7 +2936,19 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
       });
     }
 
-    if (!candidates.length) continue;
+    const competingGoals = (agent.goalStack || [])
+      .slice()
+      .sort((a, b) => (b.weight || 0) - (a.weight || 0))
+      .slice(0, 3)
+      .map(g => ({ id: g.id, label: g.label || g.id, weight: g.weight || 0 }));
+    const knownFactCount = (ep.knownFacts?.length || 0) + (ep.knownRumors?.length || 0);
+    const resourceContext = {
+      politySolvency: pol ? Math.round(pol.treasurySolvency ?? 60) : null,
+      localUnrest: localSettlement ? Math.round(localSettlement.unrest ?? 0) : null,
+      localScarcity: localSettlement ? Math.round(localSettlement.scarcityLevel ?? 0) : null,
+      activeTreatyWithDomain: hasActiveTreatyWithDomain
+    };
+
     // Single-pass top-1 selection with tiny deterministic tie-breaker from rng (zero Array.sort allocation)
     let chosen = null;
     for (let ci = 0; ci < candidates.length; ci++) {
@@ -2944,7 +2956,59 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
       c.score = round1(c.score + (rng ? rng() * 3 : 0));
       if (!chosen || c.score > chosen.score) chosen = c;
     }
-    if (!chosen || chosen.score < 58) continue;
+
+    // Deliberate restraint: record auditable WAIT_AND_OBSERVE reasoning instead of silently skipping
+    const RESTRAINT_THRESHOLD = 58;
+    if (!candidates.length || !chosen || chosen.score < RESTRAINT_THRESHOLD) {
+      let restraintReason = 'no_eligible_actions';
+      if (chosen && chosen.score < RESTRAINT_THRESHOLD) {
+        if (honorRestraint > 0 && hasActiveTreatyWithDomain) {
+          restraintReason = 'honor_restraint_under_active_treaty';
+        } else if (pol && (pol.treasurySolvency ?? 60) < 45) {
+          restraintReason = 'low_polity_solvency';
+        } else {
+          restraintReason = 'top_candidate_below_action_threshold';
+        }
+      } else if (ineligibleCandidates.some(ic => ic.reason === 'insufficient_solvency')) {
+        restraintReason = 'low_polity_solvency';
+      } else if (ineligibleCandidates.some(ic => ic.reason === 'active_treaty_or_pending_pact')) {
+        restraintReason = 'bound_by_existing_diplomatic_commitment';
+      } else if (ineligibleCandidates.every(ic => ic.reason === 'cooldown_active')) {
+        restraintReason = 'awaiting_prior_action_consequences';
+      }
+
+      agent.lastActionType = 'WAIT_AND_OBSERVE';
+      agent.lastDecisionReasoning = {
+        actionType: 'WAIT_AND_OBSERVE',
+        chosenAction: 'WAIT_AND_OBSERVE',
+        score: chosen ? chosen.score : 0,
+        restraintThreshold: RESTRAINT_THRESHOLD,
+        restraintReason,
+        factors: chosen?.factors ? [`held_below_threshold:${chosen.type}`, ...chosen.factors] : [restraintReason],
+        immediateBenefit: 0,
+        longTermBenefit: round1(honorRestraint > 0 ? 18 : 12),
+        resourceImpact: 'conserve_treasury_and_political_capital',
+        politicalRisk: 'minimal',
+        competingGoals,
+        knownFactCount,
+        resourceContext,
+        expectedConsequence: 'Conserve resources, honor standing obligations, and monitor incoming dispatches before committing.',
+        consideredCandidates: candidates.map(c => ({
+          actionType: c.type,
+          score: c.score,
+          factors: Array.isArray(c.factors) ? c.factors : []
+        })),
+        ineligibleCandidates,
+        rejectedAlternatives: candidates.map(c => ({
+          actionType: c.type,
+          score: c.score,
+          marginBelowThreshold: round1(RESTRAINT_THRESHOLD - c.score)
+        })),
+        day: currentDay,
+        eventId: null
+      };
+      continue;
+    }
 
     // Atomic cooldown guard BEFORE any world-state mutation
     if (chosen.cooldownKey && isEventOnCooldown(state, chosen.cooldownKey)) continue;
@@ -3225,6 +3289,15 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         PRESSURE_RIVAL_COURT: 'moderate',
         BROKER_COALITION: 'low'
       };
+      const expectedConsequenceByAction = {
+        TRADE_EMBARGO: 'Restrict northern caravan flow, raise grain tariff pressure, and signal court hostility.',
+        PROPOSE_PACT: 'Invite Blackthorne seal on a 60-day winter convoy & non-aggression charter.',
+        FOMENT_CONSPIRACY: 'Expand whisper-ring alignment and elevate succession pressure.',
+        RALLY_GARRISON: 'Raise local watch readiness and dampen settlement unrest.',
+        DEMAND_LEVERAGE: 'Increase personal bargaining leverage in war council deliberations.',
+        PRESSURE_RIVAL_COURT: 'Deepen inter-court rivalry and contest rival influence.',
+        BROKER_COALITION: 'Strengthen mutual inter-court trust and winter diplomatic coordination.'
+      };
       agent.lastDecisionReasoning = {
         actionType: chosen.type,
         chosenAction: chosen.type,
@@ -3234,6 +3307,10 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         longTermBenefit: round1(chosen.score * 0.45),
         resourceImpact: resourceImpactByAction[chosen.type] || 'neutral',
         politicalRisk: riskByAction[chosen.type] || 'moderate',
+        competingGoals,
+        knownFactCount,
+        resourceContext,
+        expectedConsequence: expectedConsequenceByAction[chosen.type] || actionSummary,
         consideredCandidates: candidates.map(c => ({
           actionType: c.type,
           score: c.score,
@@ -3719,7 +3796,7 @@ export function runChronicleSnapshotPass(state, passStats) {
 /**
  * Master Deterministic 7-Pass Daily Orchestrator
  */
-export function runLivingRealmDailyPasses(state, graph, rng) {
+export function runLivingRealmDailyPasses(state, graph, rng, options = {}) {
   if (!state.livingRealm) {
     state.livingRealm = createInitialLivingRealmState(graph, state.economy, state.logistics, state.politics);
   }
@@ -3729,7 +3806,9 @@ export function runLivingRealmDailyPasses(state, graph, rng) {
     graph.clearDailyPathCache();
   }
 
-  applySeasonEnvironmentPass(state);
+  if (!options.seasonAlreadyApplied) {
+    applySeasonEnvironmentPass(state);
+  }
   const ecoPass = runProductionEconomyPass(state, graph);
   const milPass = runMilitaryLogisticsPass(state, graph);
   const polPass = runPoliticsStabilityPass(state);
