@@ -9,7 +9,7 @@
    - Campaign opens on neutral `Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)` (never `842 AC` or `Frostveil`), at `blackthorne_keep` with `200` active Black Banner central cadre (`1,000` sworn total).
    - Garamov Domain: `18,240 km²`, `565 km` frontier, `31,600` residents across 10 POP strata, `121` pillars, `387` cairns, `31` watch stations.
    - `4` of `7` Electors required for High Throne recognition; Eldar is NOT automatically at Valedorn.
-4. **Canonical Artwork Protection**: Never overwrite or delete the 52 organized JPG artworks in `assets/art/` (`assets/art/manifest.json`).
+4. **Canonical Artwork Protection**: Never overwrite or delete any of the 238 original JPG/JPEG artworks in `assets/art/` (`assets/art/manifest.json`, including the 52 primary `ART_ASSETS` plates and 77 derived WebP variants).
 5. **Secrets Safety**: Never commit `.env`, `.env.*`, `.env.local`, or hardcoded API keys. Only `.env.example` with blank values may be committed.
 
 ## Verification Gates

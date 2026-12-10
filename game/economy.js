@@ -276,35 +276,35 @@ export function computeReservistLaborPenalty(logistics) {
  */
 export function computeBudgetProjection(economy, logistics) {
   const penalty = computeReservistLaborPenalty(logistics);
-  const taxMult = (economy?.taxRatePct || 10) / 10;
-  const tollMult = (economy?.cargoTollPct || 3) / 3;
+  const taxMult = (economy?.taxRatePct ?? 10) / 10;
+  const tollMult = (economy?.cargoTollPct ?? 3) / 3;
   const tradeFlowMult = Number.isFinite(economy?.tradeFlowMultiplier)
     ? Math.max(0.25, Math.min(1.15, economy.tradeFlowMultiplier))
     : 1.0;
   const rev = economy?.revenueBreakdown || {};
   const spend = economy?.spendingBreakdown || {};
-  const baseMineQuarryMillSM = (rev.mineRoyalties || 34250) + (rev.forestryMills || 19180);
+  const baseMineQuarryMillSM = (rev.mineRoyalties ?? 34250) + (rev.forestryMills ?? 19180);
   const penalizedMineQuarryMillSM = Math.round(baseMineQuarryMillSM * penalty.multiplier);
   const annualLaborLossSM = Math.max(0, baseMineQuarryMillSM - penalizedMineQuarryMillSM);
   const weeklyLaborLossSM = Math.round(annualLaborLossSM / 52);
 
   const annualReceipts = Math.round(
-    (rev.landHearth || 39730) * taxMult +
+    (rev.landHearth ?? 39730) * taxMult +
     penalizedMineQuarryMillSM +
-    (rev.tradeCrossings || 21920) * tollMult * tradeFlowMult +
-    (rev.courtMintFees || 9590) +
-    (rev.grantsIndemnities || 2740) +
-    (rev.miscRents || 9590)
+    (rev.tradeCrossings ?? 21920) * tollMult * tradeFlowMult +
+    (rev.courtMintFees ?? 9590) +
+    (rev.grantsIndemnities ?? 2740) +
+    (rev.miscRents ?? 9590)
   );
 
   const reservistExtraSpend = penalty.called * 12;
   const annualSpending = Math.round(
-    (spend.blackBanner || 40000) +
-    (spend.domainForces || 26000) +
-    (spend.roadsMines || 20000) +
-    (spend.importsReserves || 21000) +
-    (spend.civilCourts || 16000) +
-    (spend.archivesDiplomacy || 9000) +
+    (spend.blackBanner ?? 40000) +
+    (spend.domainForces ?? 26000) +
+    (spend.roadsMines ?? 20000) +
+    (spend.importsReserves ?? 21000) +
+    (spend.civilCourts ?? 16000) +
+    (spend.archivesDiplomacy ?? 9000) +
     reservistExtraSpend
   );
 
@@ -391,8 +391,8 @@ export function computeDailyGranaryTransition(economy, logistics, isWinter = fal
     : 0;
   const closingT = Number(Math.min(grainCapacityT, rawAfterImport).toFixed(2));
 
-  const bannerMobilized = Number(logistics?.blackBanner?.mobilizedStrength || 200);
-  const reservistsCalled = Number(logistics?.domainForces?.reservistsCalled || 0);
+  const bannerMobilized = Number(logistics?.blackBanner?.mobilizedStrength ?? 200);
+  const reservistsCalled = Number(logistics?.domainForces?.reservistsCalled ?? 0);
   // Accounting boundary:
   // - militaryBannerDailyT is drawn from carried field rations (bb.carriedGrainT); only topped up from Domain granaries at unbesieged friendly depots.
   // - reservists are already inside the 31,600 civilian resident census (civilianConsumptionT); mobilized garrison duty adds an incremental +0.5 kg/man/day ration margin.
@@ -855,7 +855,7 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng, state = null
       pop.satisfaction = Math.max(10, pop.satisfaction - satHit);
     }
     if (logistics?.blackBanner) {
-      logistics.blackBanner.morale = Math.max(10, (logistics.blackBanner.morale || 90) - 2);
+      logistics.blackBanner.morale = Math.max(10, (logistics.blackBanner.morale ?? 90) - 2);
     }
   } else if (economy.grainStoresT < 250) {
     economy.famineDays = Math.max(0, Number((economy.famineDays - 0.25).toFixed(2)));
@@ -1002,7 +1002,7 @@ export function tickEconomyMonthly(economy, logistics) {
     }
   }
   if ((economy.treasurySM < -5000 || economy.debtSM > 5000) && logistics?.blackBanner) {
-    logistics.blackBanner.morale = Math.max(12, (logistics.blackBanner.morale || 90) - 4);
+    logistics.blackBanner.morale = Math.max(12, (logistics.blackBanner.morale ?? 90) - 4);
   }
 
   const debtClause = economy.debtSM > 0 ? ` · Debt: ${economy.debtSM.toLocaleString()} SM (Interest -${interestSM.toLocaleString()} SM)` : '';

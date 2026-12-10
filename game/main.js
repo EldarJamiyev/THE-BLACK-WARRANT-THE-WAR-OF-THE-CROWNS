@@ -313,15 +313,22 @@ class BlackWarrantApp {
 
     document.getElementById('continueSaveBtn').addEventListener('click', async (e) => {
       e.currentTarget.blur();
-      const rec = await loadGameSlot('autosave') || (this.saveListCache[0] || null);
+      let rec = await loadGameSlot('autosave');
+      if (!rec && this.saveListCache[0]?.slotId) {
+        rec = await loadGameSlot(this.saveListCache[0].slotId);
+      }
       if (!rec) {
         this.showFeedback('No saved chronicle found yet. Starting new Day 1 campaign.');
         this.startCampaign();
         return;
       }
+      if (!rec.ok || !rec.data) {
+        this.showFeedback(rec.error || 'Saved chronicle appears corrupted and could not be loaded.');
+        return;
+      }
       this.startCampaign();
       this.sim.importSnapshot(rec.data);
-      this.showFeedback(`Loaded chronicle: ${rec.label}`);
+      this.showFeedback(`Loaded chronicle: ${rec.label || rec.slotId}`);
     });
 
     const titleBookBtn = document.getElementById('openTitleBookBtn');
@@ -1490,17 +1497,23 @@ class BlackWarrantApp {
         audio.playSealStamp();
         const slot = actEl.dataset.slot;
         const label = `${slot.toUpperCase()} · Day ${this.sim.state.meta.totalDaysElapsed + 1} (${this.sim.getFormattedDate().split('·')[0].trim()})`;
-        await saveGameSlot(slot, label, this.sim.exportSnapshot());
+        const res = await saveGameSlot(slot, label, this.sim.exportSnapshot());
         await this.refreshSaveList();
-        this.showFeedback(`Saved chronicle to ${slot.toUpperCase()} (IndexedDB).`);
+        if (res?.ok) {
+          this.showFeedback(`Saved chronicle to ${slot.toUpperCase()} (${res.backend}).`);
+        } else {
+          this.showFeedback(res?.error || `Failed to save chronicle to ${slot.toUpperCase()}.`);
+        }
         if (this.activeDrawerId === 'saves') this.renderDrawer();
       } else if (action === 'load-slot') {
         audio.playSealStamp();
         const rec = await loadGameSlot(actEl.dataset.slot);
-        if (rec) {
+        if (rec?.ok && rec.data) {
           this.sim.importSnapshot(rec.data);
-          this.showFeedback(`Loaded chronicle: ${rec.label}`);
+          this.showFeedback(`Loaded chronicle: ${rec.label || rec.slotId}`);
           this.refreshHUD();
+        } else {
+          this.showFeedback(rec?.error || `Could not load chronicle slot ${actEl.dataset.slot}.`);
         }
       } else if (action === 'duplicate-slot') {
         audio.playSealStamp();
@@ -1512,8 +1525,10 @@ class BlackWarrantApp {
         audio.playClick();
         const rec = await loadGameSlot(actEl.dataset.slot);
         if (rec?.ok && rec.data) {
-          triggerJsonExport(`black-warrant-${actEl.dataset.slot}.json`, rec.data);
+          triggerJsonExport(rec.data, `black-warrant-${actEl.dataset.slot}.json`);
           this.showFeedback(`Exported ${rec.label || actEl.dataset.slot} JSON file.`);
+        } else {
+          this.showFeedback(rec?.error || `Could not export chronicle slot ${actEl.dataset.slot}.`);
         }
       } else if (action === 'delete-slot') {
         audio.playClick();
@@ -1522,7 +1537,7 @@ class BlackWarrantApp {
         this.showFeedback(res.ok ? `Deleted chronicle slot ${actEl.dataset.slot}.` : (res.error || 'Could not delete save.'));
         if (this.activeDrawerId === 'saves') this.renderDrawer();
       } else if (action === 'export-save') {
-        triggerJsonExport(`black-warrant-day-${this.sim.state.meta.totalDaysElapsed + 1}.json`, this.sim.exportSnapshot());
+        triggerJsonExport(this.sim.exportSnapshot(), `black-warrant-day-${this.sim.state.meta.totalDaysElapsed + 1}.json`);
         this.showFeedback('Exported portable JSON chronicle file.');
       } else if (action === 'tutorial-prev') {
         audio.playClick();

@@ -191,7 +191,11 @@ export class TacticalBattleEngine {
       : resolvedSpec;
     this.locationId = this.scenario.locationId || options.locationId || null;
     this.skillModifiers = options.skillModifiers || {};
-    this.playerStrength = Math.max(160, options.playerStrength || 420);
+    // Explicit playerStrength (including 0) must be respected; only default to 420 when omitted.
+    const rawStrength = options.playerStrength;
+    this.playerStrength = (rawStrength === undefined || rawStrength === null || !Number.isFinite(Number(rawStrength)))
+      ? 420
+      : Math.max(0, Math.round(Number(rawStrength)));
     this.enemyEncircled = options.enemyEncircled ?? this.scenario.enemyEncircled;
     this.campaignContext = {
       operationalFatigue: Math.max(0, Math.min(100, Number(options.campaignContext?.operationalFatigue ?? 0))),
@@ -551,16 +555,16 @@ export class TacticalBattleEngine {
 
   spawnInitialForces() {
     const s = this.playerStrength;
-    const inf1 = Math.round(s * 0.30);
-    const inf2 = Math.round(s * 0.28);
-    const cav  = Math.round(s * 0.20);
-    const arch = Math.max(20, s - inf1 - inf2 - cav);
+    const inf1 = s <= 0 ? 0 : Math.round(s * 0.30);
+    const inf2 = s <= 0 ? 0 : Math.round(s * 0.28);
+    const cav  = s <= 0 ? 0 : Math.round(s * 0.20);
+    const arch = s <= 0 ? 0 : Math.max(0, s - inf1 - inf2 - cav);
 
     const mods = this.skillModifiers || {};
     const cc = this.campaignContext || {};
-    const fatigue = cc.operationalFatigue || 0;
+    const fatigue = cc.operationalFatigue ?? 0;
     const durability = cc.equipmentDurability ?? 100;
-    const hungryDays = cc.daysWithoutSupply || 0;
+    const hungryDays = cc.daysWithoutSupply ?? 0;
     const winterStorm = Boolean(cc.weather?.isWinter);
     const outfit = cc.activeOutfit || 'winter_cloak';
 
@@ -578,7 +582,10 @@ export class TacticalBattleEngine {
     const defMult = (1 + Math.min(0.35, (mods.tacticalDefensePct || 0) / 100)) * kitArmorMult * outfitDefBonus;
     const spdMult = (1 + Math.min(0.25, (mods.marchSpeedPct || 0) / 100)) * outfitSpdBonus * winterSpeedMult * fatigueSpeedMult;
     const moraleBonus = Math.min(12, Math.round((mods.bannerMoralePct || 0) * 0.45)) - supplyMoralePenalty;
-    const startAmmo = Math.max(12, Math.round((hungryDays > 0 ? 19 : 24) * Math.min(1, (cc.arrowsStock || 18000) / 6000)));
+    const arrowsAvailable = Math.max(0, Number(cc.arrowsStock ?? 18000));
+    const startAmmo = arrowsAvailable <= 0
+      ? 0
+      : Math.max(4, Math.round((hungryDays > 0 ? 19 : 24) * Math.min(1, arrowsAvailable / 6000)));
 
     const gabionDefMult = this.siegeContext?.gabionCoverActive ? 1.25 : 1.0;
     const playerUnits = [

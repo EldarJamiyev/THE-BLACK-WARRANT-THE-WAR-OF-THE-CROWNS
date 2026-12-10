@@ -80,13 +80,13 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
     season: simState.weather?.season || 'Late Autumn',
     locationId: locId,
     locationName: locName,
-    treasurySM: Math.round(simState.economy?.treasurySM || 0),
+    treasurySM: Math.round(simState.economy?.treasurySM ?? 0),
     granaryStoredT: Math.round(simState.economy?.grainStoresT ?? simState.economy?.granary?.storedT ?? 0),
-    bannerMobilized: simState.logistics?.blackBanner?.mobilizedStrength || 200,
-    bannerTotal: simState.logistics?.blackBanner?.totalSworn || 1000,
+    bannerMobilized: simState.logistics?.blackBanner?.mobilizedStrength ?? 200,
+    bannerTotal: simState.logistics?.blackBanner?.totalSworn ?? 1000,
     electorsBacked,
     endingTitle: latestEnding?.title || null,
-    schemaVersion: simState.meta?.schemaVersion || 4,
+    schemaVersion: simState.meta?.schemaVersion ?? 4,
     dailyChecksum: simState.meta?.lastDailyChecksum || null,
     invariantOk: simState.meta?.lastInvariantStatus?.ok !== false,
     stateJson,
@@ -128,6 +128,28 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
   }
 }
 
+const MAX_SUPPORTED_SCHEMA_VERSION = 4;
+
+function validateLoadedCampaignState(state) {
+  if (!state || typeof state !== 'object' || Array.isArray(state)) {
+    return { ok: false, corrupt: true, error: 'Corrupted save data: campaign payload is not a valid object.' };
+  }
+  if (!state.meta || typeof state.meta !== 'object' || !state.economy || typeof state.economy !== 'object' || !state.logistics || typeof state.logistics !== 'object') {
+    return { ok: false, corrupt: true, error: 'Saved campaign archive is incomplete or missing core headers (meta, economy, logistics).' };
+  }
+  if (state.meta.schemaVersion !== undefined && state.meta.schemaVersion !== null) {
+    const sv = Number(state.meta.schemaVersion);
+    if (!Number.isFinite(sv) || sv < 1 || sv > MAX_SUPPORTED_SCHEMA_VERSION) {
+      return {
+        ok: false,
+        corrupt: true,
+        error: `Unsupported save schema version (${state.meta.schemaVersion}); supported versions are 1–${MAX_SUPPORTED_SCHEMA_VERSION}.`
+      };
+    }
+  }
+  return { ok: true };
+}
+
 export async function loadGameSlot(slotId, optionsOrStorage = null) {
   const storageOverride = resolveStorageOverride(optionsOrStorage);
   if (!storageOverride) {
@@ -143,12 +165,13 @@ export async function loadGameSlot(slotId, optionsOrStorage = null) {
         if (rec && typeof rec.stateJson === 'string') {
           try {
             const state = JSON.parse(rec.stateJson);
-            if (!state || typeof state !== 'object' || !state.meta || !state.economy || !state.logistics) {
-              return { ok: false, slotId, record: null, error: 'Saved campaign archive is incomplete or missing core headers.' };
+            const validation = validateLoadedCampaignState(state);
+            if (!validation.ok) {
+              return { ok: false, slotId, record: null, corrupt: true, error: validation.error };
             }
             return { ...rec, ok: true, state, data: rec.stateJson };
           } catch (parseErr) {
-            return { ok: false, slotId, record: null, error: `Corrupted save data in IndexedDB: ${parseErr?.message || 'Invalid JSON'}` };
+            return { ok: false, slotId, record: null, corrupt: true, error: `Corrupted save data in IndexedDB: ${parseErr?.message || 'Invalid JSON'}` };
           }
         }
       }
@@ -169,13 +192,14 @@ export async function loadGameSlot(slotId, optionsOrStorage = null) {
       try {
         const rec = JSON.parse(raw);
         const state = typeof rec?.stateJson === 'string' ? JSON.parse(rec.stateJson) : rec?.state;
-        if (!state || typeof state !== 'object' || !state.meta) {
-          return { ok: false, slotId, record: null, error: 'Corrupted save data: missing valid campaign state.' };
+        const validation = validateLoadedCampaignState(state);
+        if (!validation.ok) {
+          return { ok: false, slotId, record: null, corrupt: true, error: validation.error };
         }
         const dataStr = typeof rec?.stateJson === 'string' ? rec.stateJson : JSON.stringify(state);
         return { ...rec, ok: true, state, data: dataStr };
       } catch (parseErr) {
-        return { ok: false, slotId, record: null, error: `Corrupted save data in slot "${slotId}": ${parseErr?.message || 'Parse error'}` };
+        return { ok: false, slotId, record: null, corrupt: true, error: `Corrupted save data in slot "${slotId}": ${parseErr?.message || 'Parse error'}` };
       }
     }
   }

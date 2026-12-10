@@ -812,7 +812,7 @@ test('22. 13-Polity Daily Faction AI, Courier Intercept & 30-Day Autonomous Stab
   assert.equal(sim.state.politics.interceptedDispatches.length, 1, 'Courier intercept must capture physical VERIFIED_DOCUMENT evidence');
 });
 
-test('23. Unified 13-Polity Registry, 558-Card Reconciliation & Bidirectional ID Alias Bridge', () => {
+test('23. Unified 13-Polity Registry, 1,010-Card Reconciliation & Bidirectional ID Alias Bridge', () => {
   assert.equal(POLITIES.length, 13, 'Unified registry must contain exactly 13 polities (7 empires + 6 polities)');
   assert.ok(POLITIES.some(p => p.id === 'lumenhold' && p.rulerId === 'aurelian_ix'), 'Lumenhold separated from Valedorn');
   assert.ok(POLITIES.some(p => p.id === 'marcher'), 'Marcher League included as distinct polity');
@@ -1487,7 +1487,7 @@ test('30. P1 Dilemma Idempotency, 84-Choice Effect-to-Preview Parity & Rovan Win
   assert.equal(sim.triggerDilemma(), null);
 });
 
-test('31. Forensic Asset Integrity (MPEG-Only Unique MP3s, Rich SVGs, Scene WebPs & Normalized 548 Story Cards)', () => {
+test('31. Forensic Asset Integrity (MPEG-Only Unique MP3s, Rich SVGs, Scene WebPs & Normalized 1,000 Extended Story Cards)', () => {
   // 1) All 20 audio MP3s are valid MPEG Layer III (no RIFF WAV stubs) and have unique SHA-256 & sizes
   const audioManifest = JSON.parse(fs.readFileSync('assets/audio/manifest.json', 'utf8'));
   const allAudio = [
@@ -2486,7 +2486,7 @@ test('43. Sprint 5 Searchable & Filterable World Chronicle: Multi-Facet Filterin
   assert.ok(fullHtml.includes('data-action="open-dossier"') || fullHtml.includes('data-action="focus-polity"'));
 });
 
-test('44. Sprint 5 Parley Context/Error UI, Court Dashboard Render & 548+10 Story Cards + Save/Load Integrity', async () => {
+test('44. Sprint 5 Parley Context/Error UI, Court Dashboard Render & 1,000+10 Story Cards + Save/Load Integrity', async () => {
   const { selectParleyContextCue } = await import('../game/selectors/world-intelligence.js');
   const { renderDialogueStageHTML, renderRoyalCourtDashboardHTML, renderAtlasOverlayControlsHTML, renderLocationDossierPanelHTML } = await import('../game/ui-hud.js');
   const { RoleplayEngine } = await import('../game/roleplay-engine.js');
@@ -6210,5 +6210,407 @@ test('103. Causal Grain Trace, Fixed Military Readiness Diagnostics, Role-Adapti
   assert.equal(r2.duplicate, true, 'Duplicate battleId must be ignored idempotently');
   assert.equal(simBat.state.economy.treasurySM, 300, 'Duplicate battle aftermath must not double-credit ransom');
 });
+
+test('104. Full-Precision Authoritative Canonicalization & Explicit Zero Semantics (Electors, Economy, Tactical Battle)', async () => {
+  const {
+    canonicalizeAuthoritativeValue,
+    diffAuthoritativeStates,
+    computeElectorDecisionBreakdown,
+    getDirectedRelationship
+  } = await import('../game/living-realm.js');
+  const { computeBudgetProjection, computeDailyGranaryTransition } = await import('../game/economy.js');
+  const { TacticalBattleEngine } = await import('../game/tactical-battle.js');
+
+  // 1) Full-precision canonicalizer detects sub-1e-4 drift and handles special JS types deterministically
+  assert.notEqual(
+    canonicalizeAuthoritativeValue(1.00001),
+    canonicalizeAuthoritativeValue(1.00004),
+    'canonicalizeAuthoritativeValue must preserve full float precision without 4-decimal rounding'
+  );
+  assert.equal(canonicalizeAuthoritativeValue(-0), 0, '-0 must normalize to +0');
+  assert.equal(canonicalizeAuthoritativeValue(Number.NaN), '__NAN__');
+  assert.equal(canonicalizeAuthoritativeValue(Number.POSITIVE_INFINITY), '__POS_INF__');
+  assert.equal(canonicalizeAuthoritativeValue(Number.NEGATIVE_INFINITY), '__NEG_INF__');
+  const setCanon = canonicalizeAuthoritativeValue(new Set(['b', 'a']));
+  assert.deepEqual(setCanon, { __type: 'Set', values: ['a', 'b'] }, 'Set must canonicalize into tagged sorted object');
+  const mapCanon = canonicalizeAuthoritativeValue(new Map([['z', 2], ['a', 1]]));
+  assert.deepEqual(mapCanon, { __type: 'Map', entries: [['a', 1], ['z', 2]] }, 'Map must canonicalize into tagged sorted entries');
+
+  // 2) diffAuthoritativeStates catches sub-1e-4 economy drift and chronicleLog mutation in campaign domain
+  const simA = new GameSimulation({ seed: 10401 });
+  const simB = new GameSimulation({ seed: 10401 });
+  simB.state.economy.tradeFlowMultiplier = (simA.state.economy.tradeFlowMultiplier ?? 1) + 0.00002;
+  const diffFloat = diffAuthoritativeStates(simA.state, simB.state);
+  assert.equal(diffFloat.identical, false, 'Sub-1e-4 economy drift must not be masked by canonicalizer');
+  assert.equal(diffFloat.firstDivergentDomain, 'economy');
+
+  const simC = new GameSimulation({ seed: 10401 });
+  simC.state.chronicleLog.push({ day: 1, text: 'Divergent chronicle entry' });
+  const diffChronicle = diffAuthoritativeStates(simA.state, simC.state);
+  assert.equal(diffChronicle.identical, false, 'chronicleLog must be covered inside authoritative campaign domain');
+  assert.equal(diffChronicle.firstDivergentDomain, 'campaign');
+
+  // 3) Explicit zero semantics in computeElectorDecisionBreakdown (never || 50)
+  const simEl = new GameSimulation({ seed: 10402 });
+  const elector = simEl.state.politics.electors.find(e => e.characterId === 'elsbeth_goldmere');
+  assert.ok(elector, 'Elector elsbeth_goldmere must exist');
+  elector.eldarSupport = 0;
+  const elsbethRel = getDirectedRelationship(simEl.state, 'elsbeth_goldmere', 'eldar_garamov');
+  Object.assign(elsbethRel, { trust: 0, respect: 0, loyalty: 0, fear: 0, rivalry: 0, grievance: 0, obligation: 0 });
+  simEl.state.morality.honour = 0;
+  simEl.state.morality.dread = 0;
+  simEl.state.morality.legality = 0;
+  const brk = computeElectorDecisionBreakdown(simEl.state, elector.id);
+  assert.equal(brk.support, 0, 'Explicit eldarSupport = 0 must remain 0 (not fallback to 50)');
+  const relFactor = brk.factors.find(f => f.label === 'Personal Trust & Respect');
+  assert.equal(relFactor.score, 0, 'Explicit trust=0 and respect=0 must yield score 0, not 25 from || 50 fallback');
+
+  // 4) Explicit zero semantics in Economy (taxRatePct=0, cargoTollPct=0, bannerMobilized=0)
+  const ecoZero = JSON.parse(JSON.stringify(simA.state.economy));
+  const logZero = JSON.parse(JSON.stringify(simA.state.logistics));
+  ecoZero.taxRatePct = 0;
+  ecoZero.cargoTollPct = 0;
+  logZero.blackBanner.mobilizedStrength = 0;
+  const zeroProj = computeBudgetProjection(ecoZero, logZero);
+  const baseProj = computeBudgetProjection(simA.state.economy, simA.state.logistics);
+  assert.ok(
+    zeroProj.annualReceipts < baseProj.annualReceipts - 50000,
+    `Setting taxRatePct=0 and cargoTollPct=0 must remove landHearth & tradeCrossings receipts (${zeroProj.annualReceipts} vs ${baseProj.annualReceipts})`
+  );
+  const zeroGranary = computeDailyGranaryTransition(ecoZero, logZero, false);
+  assert.equal(zeroGranary.militaryBannerDailyT, 0, 'Explicit mobilizedStrength=0 must yield 0 t/day Banner ration draw');
+
+  // 5) Explicit zero semantics in TacticalBattleEngine (playerStrength=0, arrowsStock=0)
+  const zeroBattle = new TacticalBattleEngine({
+    battleType: 'field',
+    playerStrength: 0,
+    enemyStrength: 200,
+    campaignContext: { arrowsStock: 0 }
+  });
+  const totalPlayerMen = zeroBattle.units.filter(u => u.side === 'player').reduce((sum, u) => sum + u.men, 0);
+  const playerArchers = zeroBattle.units.find(u => u.side === 'player' && u.type === 'archers');
+  assert.equal(totalPlayerMen, 0, 'Explicit playerStrength=0 must spawn 0 player troops (not 420)');
+  assert.equal(playerArchers.ammo, 0, 'Explicit arrowsStock=0 must yield 0 archer ammo (not 18,000)');
+
+  const defaultBattle = new TacticalBattleEngine({ battleType: 'field', enemyStrength: 200 });
+  const defaultPlayerMen = defaultBattle.units.filter(u => u.side === 'player').reduce((sum, u) => sum + u.men, 0);
+  assert.equal(defaultPlayerMen, 420, 'Omitting playerStrength must still default to 420');
+});
+
+test('105. Unified Outcome-Driven NPC Ranking, Shared Effect Specs, Proposition-Specific Confidence & Archetype Differentiation', async () => {
+  const {
+    AUTONOMOUS_ACTION_EFFECT_SPECS,
+    runAutonomousNpcDecisionPass,
+    deliverEpistemicItem,
+    getDirectedRelationship
+  } = await import('../game/living-realm.js');
+
+  const sim = new GameSimulation({ seed: 10501 });
+  const lr = sim.state.livingRealm;
+
+  // 1) Verify shared effect spec + outcome adjustment + exact applied mutation on RALLY_GARRISON
+  const agents = Object.values(lr.npcAgents);
+  const rovanIdx = agents.findIndex(a => a.id === 'rovan_iii');
+  assert.ok(rovanIdx >= 0, 'Foreign ruler rovan_iii must exist in npcAgents');
+  const rovan = agents[rovanIdx];
+  const rovanPol = lr.polityPolitics[rovan.polityId];
+  const rovanLoc = lr.settlementStates[rovan.locationId];
+  assert.ok(rovanPol && rovanLoc, 'rovan_iii polity and home settlement must exist');
+
+  // Put Garam under domestic strain so Rovan prioritizes his own realm's garrison stabilization
+  rovanPol.legitimacy = 46;
+  rovanPol.warExhaustion = 54;
+  rovanLoc.unrest = 48;
+  rovanLoc.scarcityLevel = 38;
+  rovanLoc.garrisonReadiness = 58;
+  rovan.lastActionDay = -10;
+  // Set currentDay so (currentDay + rovanIdx) % 5 === 0 and isolate co-located agents so we measure rovan_iii's exact delta
+  const targetDayRovan = 50 - (rovanIdx % 5);
+  sim.state.meta.totalDaysElapsed = targetDayRovan - 1;
+  for (const ag of agents) {
+    if (ag.id !== 'rovan_iii' && ag.locationId === rovan.locationId) {
+      ag.lastActionDay = targetDayRovan;
+    }
+  }
+  // Give Rovan direct corroborated defense facts
+  deliverEpistemicItem(sim.state, 'rovan_iii', 'fact', {
+    id: 'fact_rovan_unrest_1',
+    day: targetDayRovan - 1,
+    source: 'direct_observation',
+    reliability: 0.94,
+    locationId: rovan.locationId,
+    summary: `Garrison readiness fell and unrest spiked across ${rovan.locationId} during mobilization.`
+  });
+  deliverEpistemicItem(sim.state, 'rovan_iii', 'fact', {
+    id: 'fact_rovan_unrest_2',
+    day: targetDayRovan - 2,
+    source: 'rimegard_watch_captain',
+    reliability: 0.88,
+    locationId: rovan.locationId,
+    summary: `Border garrison inspection confirmed supply strain and unrest in ${rovan.locationId}.`
+  });
+
+  const preReadiness = rovanLoc.garrisonReadiness;
+  const preUnrest = rovanLoc.unrest;
+  runAutonomousNpcDecisionPass(sim.state, sim.graph, () => 0.5);
+
+  const rr = rovan.lastDecisionReasoning;
+  assert.ok(rr, 'rovan_iii must record auditable lastDecisionReasoning');
+  assert.equal(rr.chosenAction, 'RALLY_GARRISON', `Strained foreign ruler rovan_iii should choose RALLY_GARRISON, got ${rr.chosenAction}`);
+  const rallyCand = rr.consideredCandidates.find(c => c.actionType === 'RALLY_GARRISON');
+  assert.ok(rallyCand, 'RALLY_GARRISON must be present in consideredCandidates');
+  assert.equal(typeof rallyCand.baseScore, 'number');
+  assert.equal(typeof rallyCand.outcomeAdjustment, 'number');
+  assert.ok(rallyCand.outcomeAdjustment > 0, 'Positive expected outcome must boost RALLY_GARRISON before selection');
+  assert.ok(rallyCand.factors.includes('own_realm_priority'), 'Strained foreign ruler must tag own_realm_priority factor');
+  assert.deepEqual(rr.expectedEffects, AUTONOMOUS_ACTION_EFFECT_SPECS.RALLY_GARRISON, 'expectedEffects must match shared AUTONOMOUS_ACTION_EFFECT_SPECS');
+  assert.equal(
+    rovanLoc.garrisonReadiness,
+    preReadiness + AUTONOMOUS_ACTION_EFFECT_SPECS.RALLY_GARRISON.readinessDelta,
+    'Applied garrisonReadiness delta must exactly match shared AUTONOMOUS_ACTION_EFFECT_SPECS'
+  );
+  assert.equal(
+    rovanLoc.unrest,
+    preUnrest + AUTONOMOUS_ACTION_EFFECT_SPECS.RALLY_GARRISON.unrestDelta,
+    'Applied unrest delta must exactly match shared AUTONOMOUS_ACTION_EFFECT_SPECS'
+  );
+
+  // 2) Proposition-specific epistemic confidence: irrelevant facts must NOT raise trade confidence,
+  // while corroborated trade facts MUST raise it and conflicting rumors must lower it
+  const simConfA = new GameSimulation({ seed: 10502 });
+  const simConfB = new GameSimulation({ seed: 10502 });
+  const simConfC = new GameSimulation({ seed: 10502 });
+  const setupEmbargoActor = (s) => {
+    const ags = Object.values(s.state.livingRealm.npcAgents);
+    const idx = ags.findIndex(a => a.id === 'darius_varkhan');
+    const a = ags[idx];
+    const day = 40 - (idx % 5);
+    s.state.meta.totalDaysElapsed = day - 1;
+    a.lastActionDay = -10;
+    const rel = getDirectedRelationship(s.state, 'darius_varkhan', 'eldar_garamov');
+    Object.assign(rel, { trust: 25, rivalry: 78, respect: 55 });
+    return { a, day };
+  };
+  const { a: dA, day: dayConf } = setupEmbargoActor(simConfA);
+  const { a: dB } = setupEmbargoActor(simConfB);
+  const { a: dC } = setupEmbargoActor(simConfC);
+
+  // Inject 10 completely unrelated distant poetry/ceremony facts into simConfA
+  for (let k = 0; k < 10; k++) {
+    deliverEpistemicItem(simConfA.state, 'darius_varkhan', 'fact', {
+      id: `unrelated_${k}`,
+      day: dayConf - 1,
+      source: `bard_${k}`,
+      reliability: 0.95,
+      locationId: 'saints_rest',
+      summary: `Festival lantern choir sang ancient ballads in distant abbey #${k}.`
+    });
+  }
+  // Inject 2 corroborated recent trade/caravan facts from distinct sources into simConfB
+  deliverEpistemicItem(simConfB.state, 'darius_varkhan', 'fact', {
+    id: 'trade_corrob_1',
+    day: dayConf - 1,
+    source: 'direct_observation',
+    reliability: 0.92,
+    locationId: dB.locationId,
+    summary: 'Northern grain caravan tariffs and customs exchange receipts rose along the frontier.'
+  });
+  deliverEpistemicItem(simConfB.state, 'darius_varkhan', 'fact', {
+    id: 'trade_corrob_2',
+    day: dayConf - 2,
+    source: 'imperial_customs_clerk',
+    reliability: 0.9,
+    locationId: dB.locationId,
+    summary: 'Customs ledger confirmed embargo leverage on northern grain trade routes.'
+  });
+  // Inject 3 conflicting unverified trade rumors into simConfC
+  for (let k = 0; k < 3; k++) {
+    deliverEpistemicItem(simConfC.state, 'darius_varkhan', 'rumor', {
+      id: `trade_rumor_${k}`,
+      day: dayConf - 1,
+      source: `tavern_${k}`,
+      reliability: 0.35,
+      locationId: dC.locationId,
+      summary: `Unverified whisper claims grain customs embargo and caravan tariffs shifted (${k}).`
+    });
+  }
+
+  runAutonomousNpcDecisionPass(simConfA.state, simConfA.graph, () => 0.5);
+  runAutonomousNpcDecisionPass(simConfB.state, simConfB.graph, () => 0.5);
+  runAutonomousNpcDecisionPass(simConfC.state, simConfC.graph, () => 0.5);
+
+  const embA = dA.lastDecisionReasoning?.consideredCandidates?.find(c => c.actionType === 'TRADE_EMBARGO');
+  const embB = dB.lastDecisionReasoning?.consideredCandidates?.find(c => c.actionType === 'TRADE_EMBARGO');
+  const embC = dC.lastDecisionReasoning?.consideredCandidates?.find(c => c.actionType === 'TRADE_EMBARGO');
+  assert.ok(embA && embB && embC, 'TRADE_EMBARGO must be evaluated across all three epistemic confidence variants');
+  assert.ok(
+    embB.confidence > embA.confidence + 0.12,
+    `Corroborated trade facts (${embB.confidence}) must yield significantly higher confidence than 10 unrelated facts (${embA.confidence})`
+  );
+  assert.ok(
+    embC.confidence < embB.confidence - 0.15,
+    `Unverified conflicting rumors (${embC.confidence}) must score lower confidence than corroborated trade facts (${embB.confidence})`
+  );
+
+  // 3) Religious Authority differentiation (Pontiff-King Aurelian IX of Lumenhold applies ecclesiastical doctrine restraint)
+  const simRel = new GameSimulation({ seed: 10503 });
+  const relAgents = Object.values(simRel.state.livingRealm.npcAgents);
+  const aurIdx = relAgents.findIndex(a => a.id === 'aurelian_ix');
+  assert.ok(aurIdx >= 0, 'aurelian_ix must exist in npcAgents');
+  const aur = relAgents[aurIdx];
+  aur.traitVector.ambition = 84;
+  aur.traitVector.honor = 76;
+  aur.traitVector.piety = 92;
+  aur.lastActionDay = -10;
+  const aurRel = getDirectedRelationship(simRel.state, 'aurelian_ix', 'eldar_garamov');
+  Object.assign(aurRel, { trust: 56, respect: 64, rivalry: 56 });
+  const aurDay = 45 - (aurIdx % 5);
+  simRel.state.meta.totalDaysElapsed = aurDay - 1;
+  runAutonomousNpcDecisionPass(simRel.state, simRel.graph, () => 0.5);
+  const aurReason = aur.lastDecisionReasoning;
+  assert.ok(aurReason, 'aurelian_ix must record auditable reasoning');
+  const aurEmbargo = aurReason.consideredCandidates.find(c => c.actionType === 'TRADE_EMBARGO');
+  const aurConsp = aurReason.consideredCandidates.find(c => c.actionType === 'FOMENT_CONSPIRACY');
+  assert.ok(
+    aurEmbargo?.factors?.includes('ecclesiastical_doctrine_restraint') || aurConsp?.factors?.includes('ecclesiastical_doctrine_restraint'),
+    'Religious Authority aurelian_ix must apply ecclesiastical_doctrine_restraint on aggressive/covert options'
+  );
+  assert.notEqual(aurReason.chosenAction, 'FOMENT_CONSPIRACY', 'High-piety high-honor Pontiff-King must resist FOMENT_CONSPIRACY');
+});
+
+test('106. Fair Concurrent Crisis Handling (Zero Starvation via Backlog Aging & Explicit Causal Attribution)', async () => {
+  const { runCausalConsequencePass, appendCausalEvent } = await import('../game/living-realm.js');
+  const sim = new GameSimulation({ seed: 10601 });
+  const lr = sim.state.livingRealm;
+
+  // Create 3 simultaneous blockaded trade routes with distinct severities
+  assert.ok(lr.tradeRoutes.length >= 3, 'Need at least 3 trade routes');
+  const [r0, r1, r2] = lr.tradeRoutes.slice(0, 3);
+  r0.status = 'blockaded'; r0.currentFlowRatio = 0.05; r0.pricePressurePct = 42; r0.criticalForDomain = true;
+  r1.status = 'blockaded'; r1.currentFlowRatio = 0.15; r1.pricePressurePct = 34; r1.criticalForDomain = false;
+  r2.status = 'disrupted'; r2.currentFlowRatio = 0.45; r2.pricePressurePct = 18; r2.criticalForDomain = false;
+
+  // Create a verified parent embargo for r0 ONLY (scoped to r0.id so r1 remains unattributed)
+  appendCausalEvent(sim.state, sim.graph, {
+    type: 'AUTONOMOUS_EMBARGO',
+    title: 'Test Parent Embargo',
+    summary: 'Verified embargo parent for r0',
+    affectedEntities: [r0.id],
+    originNodeId: r0.nodes[0],
+    cooldownKey: 'test_parent_embargo_r0',
+    cooldownDays: 20
+  });
+
+  // Create 3 simultaneous high-scarcity settlements
+  const settlements = Object.values(lr.settlementStates).slice(0, 3);
+  settlements[0].scarcityLevel = 76; settlements[0].unrest = 40;
+  settlements[1].scarcityLevel = 62; settlements[1].unrest = 32;
+  settlements[2].scarcityLevel = 46; settlements[2].unrest = 20;
+
+  // Day 1 pass: up to 2 routes and 2 settlements processed (not starved to 1), 3rd backlogged
+  sim.state.meta.totalDaysElapsed = 0;
+  const day1Events = runCausalConsequencePass(sim.state, sim.graph);
+  const day1Routes = day1Events.filter(e => e.type === 'TRADE_ROUTE_DISRUPTED');
+  const day1Scarce = day1Events.filter(e => e.type === 'REGIONAL_SCARCITY_UNREST');
+  assert.equal(day1Routes.length, 2, 'Day 1 must process top 2 concurrent disrupted routes (no single-.find() bottleneck)');
+  assert.equal(day1Scarce.length, 2, 'Day 1 must process top 2 concurrent scarce settlements');
+
+  const r0Ev = day1Routes.find(e => e.affectedEntities.includes(r0.id));
+  const r1Ev = day1Routes.find(e => e.affectedEntities.includes(r1.id));
+  assert.ok(r0Ev && r1Ev, 'Top 2 highest-severity routes r0 and r1 must fire on Day 1');
+  assert.equal(r0Ev.attributionStatus, 'verified_parent', 'Route with matching embargo parent must record verified_parent');
+  assert.equal(r1Ev.attributionStatus, 'unresolved_root_cause', 'Route without parent event must record unresolved_root_cause');
+  assert.ok(lr.crisisBacklogDays[`route_disrupt_${r2.id}`] !== undefined, 'Deferred 3rd route must be tracked in crisisBacklogDays');
+  assert.ok(lr.crisisBacklogDays[`scarcity_unrest_${settlements[2].id}`] !== undefined, 'Deferred 3rd settlement must be tracked in crisisBacklogDays');
+
+  // Day 2 pass: 3rd backlogged route & 3rd settlement MUST be processed immediately, while Day 1 crises stay on cooldown
+  sim.state.meta.totalDaysElapsed = 1;
+  const day2Events = runCausalConsequencePass(sim.state, sim.graph);
+  const day2Routes = day2Events.filter(e => e.type === 'TRADE_ROUTE_DISRUPTED');
+  const day2Scarce = day2Events.filter(e => e.type === 'REGIONAL_SCARCITY_UNREST');
+  assert.equal(day2Routes.length, 1, 'Day 2 must process the previously backlogged 3rd route without re-firing Day 1 routes');
+  assert.ok(day2Routes[0].affectedEntities.includes(r2.id), 'Backlogged 3rd route r2 must fire on Day 2 (zero starvation)');
+  assert.equal(day2Scarce.length, 1, 'Day 2 must process the previously backlogged 3rd settlement');
+  assert.ok(day2Scarce[0].affectedEntities.includes(settlements[2].id), 'Backlogged 3rd settlement must fire on Day 2');
+  assert.equal(lr.crisisBacklogDays[`route_disrupt_${r2.id}`], undefined, 'Resolved backlog entry must be cleared after firing');
+});
+
+test('107. Storage Failure & Schema Hardening, 30-Day Forecast Parity & 90-Day Long-Run Stability', async () => {
+  const { saveGameSlot, loadGameSlot } = await import('../game/storage.js');
+  const { compute30DayForecast } = await import('../game/economy.js');
+  const { validateSimulationInvariants } = await import('../game/living-realm.js');
+
+  // 1) Truthful storage failure & schema validation across edge cases
+  const mem = new Map();
+  const mockStore = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => { mem.set(k, String(v)); },
+    removeItem: (k) => { mem.delete(k); },
+    get length() { return mem.size; },
+    key: (i) => Array.from(mem.keys())[i] ?? null
+  };
+  const quotaStore = {
+    ...mockStore,
+    setItem: () => {
+      const err = new Error('Storage quota exceeded');
+      err.name = 'QuotaExceededError';
+      throw err;
+    }
+  };
+
+  const simSave = new GameSimulation({ seed: 10701 });
+  simSave.state.logistics.blackBanner.mobilizedStrength = 0; // verify explicit 0 preserved in save metadata
+  const quotaRes = await saveGameSlot('slot_q', 'Quota', simSave.exportSnapshot(), quotaStore);
+  assert.equal(quotaRes.ok, false, 'QuotaExceededError must return { ok: false }');
+  assert.ok(quotaRes.error && quotaRes.error.includes('QuotaExceededError'));
+
+  const okSave = await saveGameSlot('slot_zero', 'Zero Banner', simSave.exportSnapshot(), mockStore);
+  assert.equal(okSave.ok, true);
+  const loadedZero = await loadGameSlot('slot_zero', mockStore);
+  assert.equal(loadedZero.ok, true);
+  assert.equal(loadedZero.bannerMobilized, 0, 'Save metadata must preserve explicit 0 mobilizedStrength (never || 200)');
+
+  // Corrupt JSON, incomplete schema (missing economy/logistics), and unsupported future schemaVersion
+  mem.set('bw_save_bad_json', '{not valid json');
+  const badJsonRes = await loadGameSlot('bad_json', mockStore);
+  assert.equal(badJsonRes.ok, false);
+  assert.equal(badJsonRes.corrupt, true);
+
+  mem.set('bw_save_missing_econ', JSON.stringify({ slotId: 'missing_econ', stateJson: JSON.stringify({ meta: { schemaVersion: 4 } }) }));
+  const missingEconRes = await loadGameSlot('missing_econ', mockStore);
+  assert.equal(missingEconRes.ok, false);
+  assert.equal(missingEconRes.corrupt, true);
+
+  mem.set('bw_save_future_schema', JSON.stringify({
+    slotId: 'future_schema',
+    stateJson: JSON.stringify({ meta: { schemaVersion: 99 }, economy: {}, logistics: {} })
+  }));
+  const futureSchemaRes = await loadGameSlot('future_schema', mockStore);
+  assert.equal(futureSchemaRes.ok, false);
+  assert.equal(futureSchemaRes.corrupt, true);
+  assert.ok(futureSchemaRes.error.includes('Unsupported save schema version'));
+
+  // 2) 30-day forecast parity against controlled open-season progression (auto-grain off to isolate pure forecast)
+  const simFc = new GameSimulation({ seed: 10702 });
+  simFc.state.economy.delegations.aliyaAutoGrain = false;
+  simFc.state.economy.pendingGrainImportsT = 150;
+  const forecast30 = compute30DayForecast(simFc.state.economy, simFc.state.logistics, false);
+  assert.ok(Number.isFinite(forecast30.projectedGrain30d) && Number.isFinite(forecast30.projectedTreasury30d));
+  assert.ok(forecast30.adverseScenario.projectedGrain30d < forecast30.projectedGrain30d, 'Adverse winter shock must project lower grain than open-season baseline');
+
+  // 3) 90-day long-run campaign stability: invariants hold, bounded buffers, valid save/reload
+  const sim90 = new GameSimulation({ seed: 10703 });
+  sim90.stepDay(90);
+  const inv90 = validateSimulationInvariants(sim90.state, sim90.graph);
+  assert.equal(inv90.ok, true, `90-day simulation invariants must pass cleanly: ${JSON.stringify(inv90.violations || [])}`);
+  assert.ok(Number.isFinite(sim90.state.economy.treasurySM), 'Treasury must remain finite after 90 days');
+  assert.ok(Number.isFinite(sim90.state.economy.grainStoresT) && sim90.state.economy.grainStoresT >= 0, 'Grain stores must remain finite & non-negative');
+  assert.ok(Array.isArray(sim90.state.livingRealm.causalEvents) && sim90.state.livingRealm.causalEvents.length <= 260, 'causalEvents must stay bounded over 90 days');
+  const snap90 = sim90.exportSnapshot();
+  const sim90Reload = new GameSimulation({ seed: 10703 });
+  sim90Reload.importSnapshot(snap90);
+  assert.equal(sim90Reload.state.meta.totalDaysElapsed, 90, '90-day snapshot must reload cleanly at day 90');
+});
+
 
 
