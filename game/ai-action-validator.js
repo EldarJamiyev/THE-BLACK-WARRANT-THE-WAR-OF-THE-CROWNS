@@ -15,6 +15,7 @@
 
 import { POLITIES, CANON_CHARACTERS, resolveLocationId } from './canon-data.js';
 import { REGIONAL_LEADERS_12 } from './npc-dossiers.js';
+import { previewGrainImportOrder } from './economy.js';
 
 export const ALLOWED_AI_COMMANDS = Object.freeze([
   'ISSUE_DIPLOMATIC_PERMIT',
@@ -388,6 +389,11 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
 
   const day = (s.meta?.totalDaysElapsed || 0) + 1;
   const proposalId = `prop_d${day}_${trustedAuth.actorId}_${cmd}_${idx}`;
+  const executingActor = trustedAuth.authorityLevel === 'player_sovereign'
+    ? 'Grand Duke Eldar Garamov (Sovereign Seal)'
+    : (trustedAuth.authorityLevel === 'domain_adviser'
+      ? `${trustedAuth.actorName || trustedAuth.actorId} (Subject to Eldar's Sovereign Seal)`
+      : `${trustedAuth.actorName || trustedAuth.actorId} (${trustedAuth.actorPolityId || 'External'})`);
 
   if (cmd === 'ISSUE_DIPLOMATIC_PERMIT') {
     const targetPol = String(rawParams.party || rawParams.polityId || '').trim();
@@ -406,7 +412,37 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
       engineCommand: { type: 'ISSUE_DIPLOMATIC_PERMIT', polityId: targetPol, crossing },
       title: `Issue Frostgate Entry Permit — ${targetObj?.name || targetPol}`,
       targetLabel: targetObj?.name || targetPol,
+      executingActor,
       costSM: 0,
+      resourcesRequired: ['Sovereign Black Wax Seal (0 SM)'],
+      prerequisites: [
+        `No active Frostgate entry permit for ${targetObj?.name || targetPol}`,
+        `Authorized crossing (${crossing}); Widow's Notch remains permanently condemned`
+      ],
+      directEffects: [
+        `Grants lawful Closed-Frontier entry warrant for ${targetObj?.name || targetPol} via ${crossing}`,
+        'Permits inspected envoys and licensed factors past Frostgate Outer Hall'
+      ],
+      strategicRisks: [
+        `Foreign factors gain controlled access inside Frostgate check-posts`,
+        'Rival powers may interpret entry permits as diplomatic alignment'
+      ],
+      secondaryConsequences: [
+        'Logged in the sovereign chronicle and observed by border polities and Electors'
+      ],
+      reversible: true,
+      reversibilityNote: 'Reversible at any time via REVOKE_DIPLOMATIC_PERMIT.',
+      failureModes: [
+        'Permit already issued for this polity',
+        "Attempted passage through permanently condemned Widow's Notch"
+      ],
+      evaluatedDay: day,
+      previewSnapshot: {
+        costSM: 0,
+        targetPolityId: targetPol,
+        hadPermit: alreadyActive,
+        crossing
+      },
       effectsSummary: `Grants lawful Closed-Frontier entry warrant for ${targetObj?.name || targetPol} via ${crossing}.`,
       restrictions: 'Strict Compact compliance; Widow\'s Notch remains permanently condemned.',
       reason: alreadyActive ? `Entry Warrant is already active for ${targetObj?.name || targetPol}.` : null,
@@ -430,7 +466,30 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
       engineCommand: { type: 'REVOKE_DIPLOMATIC_PERMIT', polityId: targetPol },
       title: `Revoke Entry Permit — ${targetObj?.name || targetPol}`,
       targetLabel: targetObj?.name || targetPol,
+      executingActor,
       costSM: 0,
+      resourcesRequired: ['Sovereign Black Wax Seal (0 SM)'],
+      prerequisites: [`Active entry permit currently held by ${targetObj?.name || targetPol}`],
+      directEffects: [
+        `Seals Frostgate Pass against ${targetObj?.name || targetPol} under the Garamov Compact`,
+        'Halts future envoys from this polity at Frostgate Outer Hall'
+      ],
+      strategicRisks: [
+        `Raises diplomatic friction with ${targetObj?.name || targetPol}`,
+        'May tighten tariff posture or border tension along northern crossings'
+      ],
+      secondaryConsequences: [
+        'Recorded in frontier chronicle and influences affected NPC trust and standing'
+      ],
+      reversible: true,
+      reversibilityNote: 'Reversible by issuing a new entry permit via ISSUE_DIPLOMATIC_PERMIT.',
+      failureModes: ['No active entry permit exists to revoke'],
+      evaluatedDay: day,
+      previewSnapshot: {
+        costSM: 0,
+        targetPolityId: targetPol,
+        hadPermit: hasPermit
+      },
       effectsSummary: `Seals Frostgate Pass against ${targetObj?.name || targetPol} under the Garamov Compact.`,
       restrictions: 'Requires an active entry warrant to revoke.',
       reason: hasPermit ? null : `No active entry permit exists for ${targetObj?.name || targetPol}.`,
@@ -445,6 +504,9 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
     }
     const alreadyStage = bb.musterStage === tier && !(bb.musterHoursRemaining > 0);
     const stageLabels = { cadre: '200 Central Cadre', '24h': '420 Ready (24h)', '72h': '650 Ready (72h)', '7d': '800 Field Full (7d)' };
+    const stageStrength = { cadre: 200, '24h': 420, '72h': 650, '7d': 800 };
+    const targetMen = stageStrength[tier] || 420;
+    const estDailyGrainT = Number((targetMen / 1000).toFixed(2));
     return {
       ok: !alreadyStage,
       duplicate: alreadyStage,
@@ -454,7 +516,38 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
       engineCommand: { type: 'MUSTER_BLACK_BANNER', tier },
       title: `Black Banner Muster — ${stageLabels[tier] || tier}`,
       targetLabel: `Black Banner (${stageLabels[tier] || tier})`,
+      executingActor,
       costSM: 0,
+      resourcesRequired: [`Field ration draw ~${estDailyGrainT} t/day once mobilized`, '0 SM immediate muster fee'],
+      prerequisites: [
+        `Black Banner not already stationed at ${tier} readiness`,
+        'Within the 1,000 sworn Black Banner canonical cap'
+      ],
+      directEffects: [
+        `Transitions Black Banner readiness posture from ${bb.musterStage || 'cadre'} toward ${stageLabels[tier] || tier}`,
+        'Stages timed muster assembly via Cedric Ravenshield and Black Banner Bastion'
+      ],
+      strategicRisks: [
+        tier === 'cadre'
+          ? 'Standing down reduces immediate field strength if border raiders strike'
+          : `Raises daily carried-ration burn (~${estDailyGrainT} t/day) and signals military readiness to neighbours`
+      ],
+      secondaryConsequences: [
+        'Observed by border spies and updates Elector deterrence assessments'
+      ],
+      reversible: true,
+      reversibilityNote: 'Reversible by issuing another MUSTER_BANNER order (e.g., returning to cadre).',
+      failureModes: [
+        `Black Banner already at ${tier} readiness with no pending muster`,
+        'Unauthorized non-sovereign muster attempt'
+      ],
+      evaluatedDay: day,
+      previewSnapshot: {
+        costSM: 0,
+        tier,
+        priorStage: bb.musterStage || 'cadre',
+        priorHoursRemaining: Number(bb.musterHoursRemaining || 0)
+      },
       effectsSummary: `Transitions Black Banner readiness posture to ${stageLabels[tier] || tier} within the 1,000 sworn cap.`,
       restrictions: 'Cannot exceed 1,000 sworn cap; full mobilization raises field grain consumption.',
       reason: alreadyStage ? `Black Banner is already stationed at ${tier} readiness.` : null,
@@ -467,23 +560,75 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
     if (rawParams.tonnes !== undefined && (!Number.isFinite(rawTonnes) || rawTonnes <= 0)) {
       return { ok: false, command: cmd, reason: 'ORDER_GRAIN_IMPORT requires a positive numeric tonnes value.', forgedAuthority: false };
     }
-    const tonnes = Math.max(50, Math.min(600, Math.round(Number.isFinite(rawTonnes) ? rawTonnes : 200)));
-    const pricePerT = Number(eco.marketHistory?.goldmereGrainPrice || eco.prices?.grain || 18);
-    const costSM = Math.round(tonnes * pricePerT);
-    const canAfford = (eco.treasurySM || 0) >= costSM;
+    const requestedTonnes = Math.max(50, Math.min(600, Math.round(Number.isFinite(rawTonnes) ? rawTonnes : 200)));
+    const preview = previewGrainImportOrder(eco, requestedTonnes, s);
+    const effectiveTonnes = preview.effectiveTonnes;
+    const costSM = preview.costSM;
+    const canAfford = preview.ok;
+    const risks = [];
+    if (preview.allBlockaded) {
+      risks.push(`Major grain corridors are blockaded: capped at ${effectiveTonnes} t emergency mule-train delivery at 1.65× tariff (${preview.unitPrice} SM/t).`);
+    } else if (preview.corridorFlowPct < 80) {
+      risks.push(`Grain corridor flow is reduced (${preview.corridorFlowPct}%), slowing daily wagon arrivals.`);
+    } else {
+      risks.push(`Draws ${costSM.toLocaleString()} SM from liquid treasury (${preview.treasurySM.toLocaleString()} SM available).`);
+    }
+    if (preview.overflowRiskT > 0) {
+      risks.push(`Projected total (${preview.projectedAfterDeliveryT.toLocaleString()} t) exceeds current ${preview.grainCapacityT.toLocaleString()} t vault cap by ~${preview.overflowRiskT} t unless consumed or expanded.`);
+    }
     return {
       ok: canAfford,
       duplicate: false,
       proposalId,
       command: cmd,
-      params: { tonnes },
-      engineCommand: { type: 'IMPORT_GRAIN', tonnes },
-      title: `Import ${tonnes}t Winter Grain`,
-      targetLabel: `${tonnes} tonnes via Frostgate Exchange`,
+      params: { tonnes: requestedTonnes },
+      effectiveTonnes,
+      blockaded: preview.allBlockaded,
+      unitPrice: preview.unitPrice,
+      engineCommand: { type: 'IMPORT_GRAIN', tonnes: effectiveTonnes },
+      title: preview.allBlockaded
+        ? `Smuggle ${effectiveTonnes}t Emergency Grain (Blockade Cap)`
+        : `Import ${effectiveTonnes}t Winter Grain`,
+      targetLabel: preview.allBlockaded
+        ? `${effectiveTonnes} tonnes via emergency mountain mule-trains (capped from ${requestedTonnes}t)`
+        : `${effectiveTonnes} tonnes via Frostgate Exchange`,
+      executingActor,
       costSM,
-      effectsSummary: `Orders ${tonnes}t of Goldmere grain (${pricePerT} SM/t; ${costSM.toLocaleString()} SM) into transit queue.`,
-      restrictions: `Treasury available: ${Math.round(eco.treasurySM || 0).toLocaleString()} SM. Delivery speed depends on corridor flow.`,
-      reason: canAfford ? null : `Insufficient treasury (${Math.round(eco.treasurySM || 0).toLocaleString()} SM available; ${costSM.toLocaleString()} SM required).`,
+      resourcesRequired: [`${costSM.toLocaleString()} SM treasury (${preview.unitPrice} SM/t${preview.allBlockaded ? ' · 1.65× blockade tariff' : ''})`],
+      prerequisites: [
+        `Treasury >= ${costSM.toLocaleString()} SM (current: ${preview.treasurySM.toLocaleString()} SM)`,
+        preview.allBlockaded
+          ? 'Emergency mountain smuggling capacity (max 120 t per order while blockaded)'
+          : `Frostgate Exchange Yard grain corridors open (${preview.corridorFlowPct}% flow)`
+      ],
+      directEffects: [
+        `Deducts ${costSM.toLocaleString()} SM from Blackthorne treasury`,
+        `Queues +${effectiveTonnes} t grain into Frostgate transit (pending imports: ${Math.round(preview.pendingImportsT)} t → ${Math.round(preview.pendingImportsT + effectiveTonnes)} t)`
+      ],
+      strategicRisks: risks,
+      secondaryConsequences: [
+        'Delivered daily into Domain granaries at cart throughput rate (winter snow and active sieges throttle daily intake)',
+        'Improves winter food security and cushions POP satisfaction against famine'
+      ],
+      reversible: false,
+      reversibilityNote: 'Non-reversible once purchase bills are sealed and Silver Marks are dispatched.',
+      failureModes: [
+        'Treasury drops below required Silver Marks before confirmation',
+        'New corridor blockade caps delivery at 120 t and activates 1.65× tariff (invalidates stale preview)'
+      ],
+      evaluatedDay: day,
+      previewSnapshot: {
+        costSM,
+        requestedTonnes,
+        effectiveTonnes,
+        blockaded: preview.allBlockaded,
+        unitPrice: preview.unitPrice
+      },
+      effectsSummary: preview.allBlockaded
+        ? `Emergency mule-train contract: ${effectiveTonnes}t grain at ${preview.unitPrice} SM/t (1.65× blockade tariff; ${costSM.toLocaleString()} SM total).`
+        : `Orders ${effectiveTonnes}t of Goldmere grain (${preview.unitPrice} SM/t; ${costSM.toLocaleString()} SM) into transit queue.`,
+      restrictions: `Treasury available: ${preview.treasurySM.toLocaleString()} SM. Corridor flow: ${preview.corridorFlowPct}%.`,
+      reason: canAfford ? null : `Insufficient treasury (${preview.treasurySM.toLocaleString()} SM available; ${costSM.toLocaleString()} SM required).`,
       forgedAuthority: false
     };
   }
@@ -499,7 +644,8 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
       return { ok: false, command: cmd, reason: 'COURT_ELECTOR requires a positive numeric budgetSM.', forgedAuthority: false };
     }
     const budgetSM = Math.max(200, Math.min(5000, Math.round(rawBudget)));
-    const canAfford = (eco.treasurySM || 0) >= budgetSM;
+    const treasurySM = Math.round(Number(eco.treasurySM ?? 0));
+    const canAfford = treasurySM >= budgetSM;
     return {
       ok: canAfford,
       duplicate: false,
@@ -509,10 +655,37 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
       engineCommand: { type: 'COURT_ELECTOR', electorId, budgetSM },
       title: `Dispatch Electoral Embassy — ${elector.name}`,
       targetLabel: elector.name,
+      executingActor,
       costSM: budgetSM,
+      resourcesRequired: [`${budgetSM.toLocaleString()} SM diplomatic purse`],
+      prerequisites: [
+        `Treasury >= ${budgetSM.toLocaleString()} SM (current: ${treasurySM.toLocaleString()} SM)`,
+        `Valid Electoral seat (${elector.name})`
+      ],
+      directEffects: [
+        `Deducts ${budgetSM.toLocaleString()} SM for formal diplomatic embassy to ${elector.name}`,
+        'Raises Electoral Support toward formal High Throne endorsement (>=70 support & >=65 legitimacy)'
+      ],
+      strategicRisks: [
+        'Consumes liquid Silver Marks needed for winter grain or construction',
+        'Rival claimants monitor Electoral shifts and may counter-bid'
+      ],
+      secondaryConsequences: [
+        'Contributes toward the constitutional 4 of 7 Elector threshold for High Throne recognition'
+      ],
+      reversible: false,
+      reversibilityNote: 'Embassy expenditure is non-reversible once dispatched.',
+      failureModes: ['Insufficient treasury at confirmation time'],
+      evaluatedDay: day,
+      previewSnapshot: {
+        costSM: budgetSM,
+        electorId,
+        priorSupport: Number(elector.eldarSupport ?? 0),
+        priorLeaning: elector.leaning || 'undecided'
+      },
       effectsSummary: `Dispatches formal embassy to ${elector.name} (+10 or more Electoral Support; formal endorsement requires >=70 support & >=65 legitimacy).`,
       restrictions: `Requires ${budgetSM.toLocaleString()} SM treasury. High Throne requires 4 of 7 Electors.`,
-      reason: canAfford ? null : `Insufficient treasury (${Math.round(eco.treasurySM || 0).toLocaleString()} SM available; ${budgetSM.toLocaleString()} SM required).`,
+      reason: canAfford ? null : `Insufficient treasury (${treasurySM.toLocaleString()} SM available; ${budgetSM.toLocaleString()} SM required).`,
       forgedAuthority: false
     };
   }
@@ -523,7 +696,8 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
       if (!VALID_ORDINANCE_POLICIES.has(policy)) {
         return { ok: false, command: cmd, reason: `Invalid municipal ordinance policy: "${policy}".`, forgedAuthority: false };
       }
-      const alreadySet = s.politics?.municipalOrdinance === policy || s.economy?.municipalOrdinance === policy;
+      const currentPolicy = s.politics?.municipalOrdinance || s.economy?.municipalOrdinance || 'regulated';
+      const alreadySet = currentPolicy === policy;
       return {
         ok: !alreadySet,
         duplicate: alreadySet,
@@ -533,7 +707,28 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
         engineCommand: { type: 'SET_ORDINANCE', policy },
         title: `Decree Municipal Ordinance — ${policy.replace(/_/g, ' ')}`,
         targetLabel: policy.replace(/_/g, ' '),
+        executingActor,
         costSM: 0,
+        resourcesRequired: ['Sovereign Compact Decree (0 SM)'],
+        prerequisites: [`Current municipal ordinance (${currentPolicy}) differs from "${policy}"`],
+        directEffects: [
+          `Updates Garamov Domain municipal ordinance from ${currentPolicy.replace(/_/g, ' ')} to ${policy.replace(/_/g, ' ')}`
+        ],
+        strategicRisks: [
+          'Shifts trade yard inspection posture, tavern order, and civic satisfaction across Domain strata'
+        ],
+        secondaryConsequences: [
+          'Recorded in civic chronicle and evaluated by guild factors and wardens'
+        ],
+        reversible: true,
+        reversibilityNote: 'Reversible by issuing another SET_ORDINANCE decree.',
+        failureModes: ['Ordinance already set to this policy'],
+        evaluatedDay: day,
+        previewSnapshot: {
+          costSM: 0,
+          policy,
+          priorPolicy: currentPolicy
+        },
         effectsSummary: `Enacts Garamov Domain municipal ordinance "${policy.replace(/_/g, ' ')}".`,
         restrictions: 'Applies strictly within Garamov Domain jurisdiction.',
         reason: alreadySet ? `Municipal ordinance is already set to ${policy}.` : null,
@@ -544,7 +739,8 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
     const taxRate = Number(rawRate);
     if (rawRate !== undefined && Number.isFinite(taxRate)) {
       const bounded = Math.max(6, Math.min(16, Math.round(taxRate)));
-      const alreadySet = eco.taxRatePct === bounded;
+      const currentRate = eco.taxRatePct ?? 10;
+      const alreadySet = currentRate === bounded;
       return {
         ok: !alreadySet,
         duplicate: alreadySet,
@@ -554,8 +750,31 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
         engineCommand: { type: 'SET_TAX_RATE', rate: bounded },
         title: `Set Domain Tax Assessment — ${bounded}%`,
         targetLabel: `${bounded}% Hearth & Land Assessment`,
+        executingActor,
         costSM: 0,
-        effectsSummary: `Adjusts Garamov Domain tax assessment from ${eco.taxRatePct ?? 10}% to ${bounded}% (valid range 6%–16%).`,
+        resourcesRequired: ['Sovereign Tax Assize Seal (0 SM)'],
+        prerequisites: [`Tax rate ${bounded}% differs from current ${currentRate}% (Compact range 6%–16%)`],
+        directEffects: [
+          `Adjusts Garamov Domain tax assessment from ${currentRate}% to ${bounded}%`
+        ],
+        strategicRisks: [
+          bounded > 10
+            ? 'Rates above 10% erode monthly POP satisfaction across Domain estates'
+            : 'Lower tax rates reduce monthly Silver Mark receipts ahead of winter'
+        ],
+        secondaryConsequences: [
+          'Recalculates projected annual budget receipts and monthly treasury surplus'
+        ],
+        reversible: true,
+        reversibilityNote: 'Reversible at any time within the 6%–16% Compact law range.',
+        failureModes: ['Tax rate is already set to this percentage'],
+        evaluatedDay: day,
+        previewSnapshot: {
+          costSM: 0,
+          taxRatePct: bounded,
+          priorTaxRatePct: currentRate
+        },
+        effectsSummary: `Adjusts Garamov Domain tax assessment from ${currentRate}% to ${bounded}% (valid range 6%–16%).`,
         restrictions: 'Bounded strictly to 6%–16% Compact law range.',
         reason: alreadySet ? `Domain tax rate is already ${bounded}%.` : null,
         forgedAuthority: false
@@ -586,7 +805,33 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
       engineCommand: { type: 'RESPOND_TO_PACT', pactId, decision },
       title: `${decision === 'accept' ? 'Ratify' : 'Decline'} Diplomatic Pact — ${pact?.label || pactId}`,
       targetLabel: pact?.label || pactId,
+      executingActor,
       costSM: 0,
+      resourcesRequired: ['Sovereign Diplomatic Ratification (0 SM)'],
+      prerequisites: [`Pact "${pact?.label || pactId}" is currently awaiting response`],
+      directEffects: [
+        decision === 'accept'
+          ? `Ratifies binding diplomatic pact "${pact?.label || pactId}"`
+          : `Formally declines diplomatic pact "${pact?.label || pactId}"`
+      ],
+      strategicRisks: [
+        decision === 'accept'
+          ? 'Binds House Garamov to treaty obligations; breaking it later incurs severe oath-breaker penalties'
+          : 'Declining may cool relations or push the proposing polity toward rival coalitions'
+      ],
+      secondaryConsequences: [
+        'Propagates across Living Realm diplomatic standing, trade corridors, and NPC memories'
+      ],
+      reversible: false,
+      reversibilityNote: 'Ratification or rejection immediately closes this treaty offer.',
+      failureModes: ['Pact already accepted, rejected, or expired before confirmation'],
+      evaluatedDay: day,
+      previewSnapshot: {
+        costSM: 0,
+        pactId,
+        decision,
+        pactStatus: pact?.status || 'missing'
+      },
       effectsSummary: `${decision === 'accept' ? 'Ratifies' : 'Declines'} pending diplomatic pact "${pact?.label || pactId}".`,
       restrictions: 'Only pacts awaiting response can be ratified or declined.',
       reason: awaiting ? null : `Pact "${pactId}" is not awaiting response.`,
@@ -744,9 +989,30 @@ export function evaluateProposedAIActions(sim, proposedActions = [], trustedActo
   return { proposals, pendingConfirmation, recommendations, rejected };
 }
 
+function detectStaleProposalDrift(proposal, recheck) {
+  const prev = proposal?.previewSnapshot;
+  const next = recheck?.previewSnapshot;
+  if (!prev || !next) return null;
+  if (proposal.command === 'ORDER_GRAIN_IMPORT') {
+    if (Boolean(prev.blockaded) !== Boolean(next.blockaded)) {
+      return next.blockaded
+        ? `Stale order invalidated: grain corridors became blockaded after preview (capped at ${next.effectiveTonnes} t at ${next.unitPrice} SM/t = ${next.costSM.toLocaleString()} SM). Review updated terms before sealing.`
+        : `Stale order invalidated: grain corridor blockade cleared after preview (${next.effectiveTonnes} t now costs ${next.costSM.toLocaleString()} SM). Review updated terms before sealing.`;
+    }
+    if (prev.effectiveTonnes !== next.effectiveTonnes || prev.costSM !== next.costSM) {
+      return `Stale order invalidated: grain contract terms changed since preview (${prev.effectiveTonnes} t / ${Number(prev.costSM).toLocaleString()} SM → ${next.effectiveTonnes} t / ${Number(next.costSM).toLocaleString()} SM). Review updated terms before sealing.`;
+    }
+  }
+  if (Number.isFinite(prev.costSM) && Number.isFinite(next.costSM) && prev.costSM !== next.costSM) {
+    return `Stale order invalidated: required Silver Marks changed from ${Number(prev.costSM).toLocaleString()} SM to ${Number(next.costSM).toLocaleString()} SM. Review updated terms before sealing.`;
+  }
+  return null;
+}
+
 /**
  * Execute a previously evaluated proposal ONLY after explicit player sovereign confirmation.
- * Re-validates authority, schema, and live preconditions, then executes exclusively via EngineCore.
+ * Re-validates authority, schema, live preconditions, stale state drift, and duplicate replay,
+ * then executes exclusively via EngineCore.
  */
 export function confirmProposedAIAction(sim, proposal, confirmContext = null) {
   if (!sim || !proposal || typeof proposal !== 'object') {
@@ -755,11 +1021,28 @@ export function confirmProposedAIAction(sim, proposal, confirmContext = null) {
   if (proposal.forgedAuthority) {
     return { ok: false, status: 'rejected', reason: 'Cannot confirm a proposal flagged for forged authority.' };
   }
-  if (proposal.status === 'executed') {
-    return { ok: false, status: 'rejected', duplicate: true, reason: 'Proposal has already been executed.' };
+  if (!(sim._executedProposalIds instanceof Set)) {
+    sim._executedProposalIds = new Set();
   }
-  if (!proposal.canPlayerConfirm || proposal.status === 'rejected') {
-    return { ok: false, status: 'rejected', reason: proposal.reason || 'Proposal is not eligible for player confirmation.' };
+  if (proposal.status === 'executed' || (proposal.proposalId && sim._executedProposalIds.has(proposal.proposalId))) {
+    proposal.status = 'executed';
+    proposal.canPlayerConfirm = false;
+    return {
+      ok: false,
+      status: 'duplicate',
+      duplicate: true,
+      reason: 'Proposal has already been executed.',
+      proposal
+    };
+  }
+  if (!proposal.canPlayerConfirm || proposal.status === 'rejected' || proposal.status === 'declined' || proposal.status === 'invalidated') {
+    return {
+      ok: false,
+      status: proposal.status === 'invalidated' ? 'invalidated' : 'rejected',
+      stale: Boolean(proposal.stale),
+      reason: proposal.reason || 'Proposal is not eligible for player confirmation.',
+      proposal
+    };
   }
 
   const confirmAuth = resolveActorAuthority(sim, confirmContext);
@@ -779,28 +1062,96 @@ export function confirmProposedAIAction(sim, proposal, confirmContext = null) {
     0
   );
   if (!recheck.ok || !recheck.engineCommand) {
-    proposal.status = 'rejected';
+    proposal.status = 'invalidated';
+    proposal.stale = true;
     proposal.canPlayerConfirm = false;
     proposal.reason = recheck.reason || 'Preconditions are no longer satisfied.';
+    proposal.refreshedProposal = {
+      ...recheck,
+      status: 'rejected',
+      canPlayerConfirm: false
+    };
     return {
       ok: false,
-      status: 'rejected',
+      status: 'invalidated',
+      stale: true,
       duplicate: Boolean(recheck.duplicate),
-      reason: proposal.reason
+      reason: proposal.reason,
+      refreshedProposal: proposal.refreshedProposal,
+      proposal
     };
   }
 
+  const driftReason = detectStaleProposalDrift(proposal, recheck);
+  if (driftReason) {
+    proposal.status = 'invalidated';
+    proposal.stale = true;
+    proposal.canPlayerConfirm = false;
+    proposal.reason = driftReason;
+    proposal.refreshedProposal = {
+      ...recheck,
+      proposalId: `${recheck.proposalId}_r${(sim.state?.meta?.totalHoursElapsed || 0)}`,
+      actorId: proposal.actorId || confirmAuth.actorId,
+      actorPolityId: proposal.actorPolityId || confirmAuth.actorPolityId,
+      status: 'pending_confirmation',
+      authorized: true,
+      canPlayerConfirm: true,
+      isRecommendation: false,
+      reason: null
+    };
+    return {
+      ok: false,
+      status: 'invalidated',
+      stale: true,
+      reason: driftReason,
+      refreshedProposal: proposal.refreshedProposal,
+      proposal
+    };
+  }
+
+  const beforeTreasurySM = Number(sim.state?.economy?.treasurySM ?? 0);
+  const beforePendingGrainT = Number(sim.state?.economy?.pendingGrainImportsT ?? 0);
+  const beforeCausalLen = Array.isArray(sim.state?.livingRealm?.causalEvents)
+    ? sim.state.livingRealm.causalEvents.length
+    : 0;
+
   const execRes = enqueueAndVerifyAuthoritativeCommand(sim, recheck.engineCommand);
   if (execRes.ok) {
+    const afterTreasurySM = Number(sim.state?.economy?.treasurySM ?? 0);
+    const afterPendingGrainT = Number(sim.state?.economy?.pendingGrainImportsT ?? 0);
+    const causalEvents = sim.state?.livingRealm?.causalEvents || [];
+    const newCausalEvent = causalEvents.length > beforeCausalLen ? causalEvents[causalEvents.length - 1] : null;
+    const stateDelta = {
+      treasurySM: Math.round(afterTreasurySM - beforeTreasurySM),
+      pendingGrainImportsT: Number((afterPendingGrainT - beforePendingGrainT).toFixed(2))
+    };
+    const affectedEntities = [
+      proposal.params?.polityId,
+      proposal.params?.electorId,
+      proposal.params?.pactId,
+      proposal.command === 'MUSTER_BANNER' ? 'black_banner' : null,
+      proposal.command === 'ORDER_GRAIN_IMPORT' ? 'garamov_domain' : null
+    ].filter(Boolean);
+
+    if (proposal.proposalId) {
+      sim._executedProposalIds.add(proposal.proposalId);
+    }
     proposal.status = 'executed';
+    proposal.stale = false;
     proposal.canPlayerConfirm = false;
     proposal.commandId = execRes.commandId;
     proposal.executionMessage = execRes.message;
+    proposal.stateDelta = stateDelta;
+    proposal.affectedEntities = affectedEntities;
+    proposal.causalEventId = newCausalEvent?.id || null;
     return {
       ok: true,
       status: 'executed',
       commandId: execRes.commandId,
       message: execRes.message,
+      affectedEntities,
+      causalEventId: newCausalEvent?.id || null,
+      stateDelta,
       proposal
     };
   }

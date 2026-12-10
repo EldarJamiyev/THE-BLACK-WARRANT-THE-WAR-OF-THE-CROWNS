@@ -87,6 +87,7 @@ import {
   OPENROUTER_FREE_MODEL_CHOICES,
   getAIEngineSettings,
   saveAIEngineSettings,
+  clearSessionAIApiKey,
   probeLiveCognitiveProxy,
   getGeminiBridgeStatus,
   generateCognitiveResponse,
@@ -1242,19 +1243,26 @@ class BlackWarrantApp {
           saveAIEngineSettings({ preset: p.id, baseUrl: p.baseUrl, model: p.model });
           await this.openAISettingsModal();
         }
+      } else if (action === 'clear-ai-session-key') {
+        audio.playClick();
+        clearSessionAIApiKey();
+        document.getElementById('modalBackdrop').innerHTML = renderAISettingsModalHTML(getGeminiBridgeStatus(), getAIEngineSettings());
+        this.showFeedback('Session API key cleared from browser memory.');
       } else if (action === 'test-ai-connection') {
         audio.playClick();
         const form = document.getElementById('aiSettingsForm');
         if (form) {
           const fd = new FormData(form);
-          saveAIEngineSettings({
+          const typedKey = String(fd.get('apiKey') || '').trim();
+          const payload = {
             preset: fd.get('preset'),
             baseUrl: String(fd.get('baseUrl') || '').trim(),
             model: String(fd.get('model') || '').trim(),
             openrouterCustomModel: String(fd.get('openrouterCustomModel') || '').trim(),
-            apiKey: String(fd.get('apiKey') || '').trim(),
             strictEndpoint: Boolean(fd.get('strictEndpoint'))
-          });
+          };
+          if (typedKey) payload.apiKey = typedKey;
+          saveAIEngineSettings(payload);
         }
         const testRes = await testLiveAiAndVoiceConnection({
           simState: this.sim?.state || null
@@ -1317,9 +1325,18 @@ class BlackWarrantApp {
         const prop = this.parleyBridgeState.evaluatedProposals?.[pIdx];
         if (prop) {
           audio.playClick();
-          prop.status = 'rejected';
+          prop.status = 'declined';
           prop.canPlayerConfirm = false;
           prop.reason = 'Declined by Grand Duke Eldar Garamov.';
+          this.renderActiveParley();
+        }
+      } else if (action === 'refresh-ai-proposal') {
+        const pIdx = Number(actEl.dataset.proposalIdx);
+        const prop = this.parleyBridgeState.evaluatedProposals?.[pIdx];
+        if (prop?.refreshedProposal) {
+          audio.playClick();
+          this.parleyBridgeState.evaluatedProposals[pIdx] = { ...prop.refreshedProposal };
+          this.showFeedback(`Updated order terms loaded: ${prop.refreshedProposal.title}`);
           this.renderActiveParley();
         }
       } else if (action === 'resolve-dilemma') {
@@ -1787,14 +1804,16 @@ class BlackWarrantApp {
       } else if (e.target && e.target.id === 'aiSettingsForm') {
         e.preventDefault();
         const fd = new FormData(e.target);
-        const status = saveAIEngineSettings({
+        const typedKey = String(fd.get('apiKey') || '').trim();
+        const payload = {
           preset: fd.get('preset'),
           baseUrl: String(fd.get('baseUrl') || '').trim(),
           model: String(fd.get('model') || '').trim(),
           openrouterCustomModel: String(fd.get('openrouterCustomModel') || '').trim(),
-          apiKey: String(fd.get('apiKey') || '').trim(),
           strictEndpoint: Boolean(fd.get('strictEndpoint'))
-        });
+        };
+        if (typedKey) payload.apiKey = typedKey;
+        const status = saveAIEngineSettings(payload);
         saveVoiceSettings({
           provider: String(fd.get('ttsProvider') || 'auto'),
           autoVoice: Boolean(fd.get('autoVoice')),

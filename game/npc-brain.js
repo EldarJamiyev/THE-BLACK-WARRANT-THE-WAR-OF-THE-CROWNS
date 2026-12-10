@@ -322,7 +322,9 @@ export class CognitiveNPCBrain {
       const salience = Number(m.salience ?? m.importance ?? 0.6);
       const emo = Math.abs(Number(m.emotionalImpact ?? 0));
       const day = Number(m.day ?? m.issuedDay ?? 1);
+      const dueDay = (m.dueDay !== null && m.dueDay !== undefined && Number.isFinite(Number(m.dueDay))) ? Number(m.dueDay) : null;
       const isUnresolvedPromise = kindUp === 'PROMISE' && !m.resolved;
+      const isOverduePromise = isUnresolvedPromise && dueDay !== null && currentDay > dueDay;
       const isBrokenPromise = m.resolutionStatus === 'broken' || kindUp === 'BROKEN_PROMISE' || kindUp === 'DIPLOMATIC_PACT_BREACHED';
       const isGrievanceOrBetrayal = isBrokenPromise || kindUp === 'BETRAYAL' || kindUp === 'GRIEVANCE' || kindUp === 'MILITARY_DEFEAT_SHOCK' || /betray|breach|oath-breach|defeat|marriage promise/i.test(summary);
       const isCasualGreeting = salience <= 0.45 && emo <= 0.15 && !isUnresolvedPromise && !isGrievanceOrBetrayal;
@@ -332,26 +334,29 @@ export class CognitiveNPCBrain {
       const score = kw
         + salience * 4.4
         + emo * 2.6
-        + recencyBoost(day, isGrievanceOrBetrayal ? Math.max(salience, 0.85) : salience)
+        + recencyBoost(day, (isGrievanceOrBetrayal || isOverduePromise) ? Math.max(salience, 0.85) : salience)
         + actorOverlapBoost
         + (isUnresolvedPromise ? 4.4 : 0)
+        + (isOverduePromise ? 2.4 : 0)
         + (isBrokenPromise ? 3.2 : 0)
         + (isGrievanceOrBetrayal && !isBrokenPromise ? 2.0 : 0)
         + (isCasualGreeting ? -1.4 : 0)
         + resolvedPenalty;
-      const statusLabel = isUnresolvedPromise
-        ? ' · Unresolved Promise'
-        : isBrokenPromise
-          ? ' · Broken Oath'
-          : isGrievanceOrBetrayal
-            ? ' · Lasting Grievance'
-            : m.resolutionStatus === 'fulfilled'
-              ? ' · Fulfilled Promise'
-              : m.epistemicStatus === 'claim'
-                ? ' · Claim'
-                : m.epistemicStatus === 'rumor'
-                  ? ' · Rumor'
-                  : '';
+      const statusLabel = isOverduePromise
+        ? ` · Overdue Promise (due Day ${dueDay})`
+        : isUnresolvedPromise
+          ? ' · Unresolved Promise'
+          : isBrokenPromise
+            ? ' · Broken Oath'
+            : isGrievanceOrBetrayal
+              ? ' · Lasting Grievance'
+              : m.resolutionStatus === 'fulfilled'
+                ? ' · Fulfilled Promise'
+                : m.epistemicStatus === 'claim'
+                  ? ' · Claim'
+                  : m.epistemicStatus === 'rumor'
+                    ? ' · Rumor'
+                    : '';
       candidates.push({
         score,
         day,
@@ -538,13 +543,177 @@ export class CognitiveNPCBrain {
     return this.state.npcMemories[charId];
   }
 
+  /**
+   * Record an explicit sovereign promise or commitment to an NPC with optional deadline (`dueDay`).
+   */
+  recordPromise(charId, {
+    id = null,
+    summary = '',
+    dueDay = null,
+    category = 'oath',
+    stakes = '',
+    day = null,
+    emotionalImpact = 0.55
+  } = {}) {
+    const cleanSummary = String(summary || '').trim().slice(0, 220);
+    if (!cleanSummary) return null;
+    const rec = this.getRecord(charId);
+    const issuedDay = (day !== null && day !== undefined && Number.isFinite(Number(day))) ? Number(day) : ((this.state.meta?.totalDaysElapsed || 0) + 1);
+    const parsedDueDay = (dueDay !== null && dueDay !== undefined && Number.isFinite(Number(dueDay))) ? Number(dueDay) : null;
+    const promiseId = id || `prom_${charId}_d${issuedDay}_${(rec.episodic?.length || 0) + 1}`;
+    const entry = {
+      id: promiseId,
+      promiseId,
+      day: issuedDay,
+      issuedDay,
+      dueDay: parsedDueDay,
+      tick: this.state.livingRealm?.tickCounter || rec.turnCount || 0,
+      kind: 'PROMISE',
+      topicCategory: category,
+      stakes: String(stakes || '').slice(0, 160),
+      actorIds: ['eldar_garamov', charId],
+      summary: cleanSummary,
+      emotionalImpact: Number(emotionalImpact ?? 0.55),
+      salience: 0.88,
+      decayRate: 0.005,
+      resolved: false,
+      resolutionStatus: 'active',
+      tags: ['promise', category]
+    };
+    if (this.state?.livingRealm) {
+      writeNpcEpisodicMemory(this.state, charId, entry);
+      const stored = (rec.episodic || []).find(e => e.summary === cleanSummary && String(e.kind || '').toUpperCase() === 'PROMISE' && !e.resolved);
+      if (stored) {
+        stored.promiseId = promiseId;
+        stored.dueDay = parsedDueDay;
+        stored.stakes = entry.stakes;
+        stored.resolutionStatus = 'active';
+        return stored;
+      }
+    }
+    if (!Array.isArray(rec.episodic)) rec.episodic = [];
+    rec.episodic.unshift(entry);
+    return entry;
+  }
+
+  /**
+   * Classify an NPC's promises into active, overdue, fulfilled, and broken commitments.
+   */
+  getPromiseLedger(charId, currentDayOverride = null) {
+    const rec = this.getRecord(charId);
+    const currentDay = (currentDayOverride !== null && currentDayOverride !== undefined && Number.isFinite(Number(currentDayOverride)))
+      ? Number(currentDayOverride)
+      : ((this.state.meta?.totalDaysElapsed || 0) + 1);
+    const active = [];
+    const overdue = [];
+    const fulfilled = [];
+    const broken = [];
+    const all = [];
+
+    for (const m of (rec.episodic || [])) {
+      const kindUp = String(m?.kind || '').toUpperCase();
+      if (kindUp !== 'PROMISE' && kindUp !== 'BROKEN_PROMISE') continue;
+      const dueDay = (m.dueDay !== null && m.dueDay !== undefined && Number.isFinite(Number(m.dueDay))) ? Number(m.dueDay) : null;
+      const isBroken = m.resolutionStatus === 'broken' || kindUp === 'BROKEN_PROMISE';
+      const isFulfilled = m.resolutionStatus === 'fulfilled' || (m.resolved && !isBroken);
+      const isOverdue = !m.resolved && !isBroken && dueDay !== null && currentDay > dueDay;
+      const item = {
+        promiseId: m.promiseId || m.id || null,
+        summary: m.summary || '',
+        day: Number(m.day ?? m.issuedDay ?? 1),
+        dueDay,
+        resolvedDay: m.resolvedDay ?? null,
+        stakes: m.stakes || '',
+        status: isBroken ? 'broken' : (isFulfilled ? 'fulfilled' : (isOverdue ? 'overdue' : 'active')),
+        isOverdue
+      };
+      all.push(item);
+      if (item.status === 'broken') broken.push(item);
+      else if (item.status === 'fulfilled') fulfilled.push(item);
+      else if (item.status === 'overdue') overdue.push(item);
+      else active.push(item);
+    }
+
+    return { active, overdue, fulfilled, broken, all };
+  }
+
+  /**
+   * Resolve an active/overdue promise as either 'fulfilled' or 'broken', updating episodic memory,
+   * durable semantic beliefs, and directed relationship axes deterministically.
+   */
+  resolvePromise(charId, promiseIdOrText, outcome = 'fulfilled', dayOverride = null) {
+    const rec = this.getRecord(charId);
+    const day = (dayOverride !== null && dayOverride !== undefined && Number.isFinite(Number(dayOverride)))
+      ? Number(dayOverride)
+      : ((this.state.meta?.totalDaysElapsed || 0) + 1);
+    const needle = String(promiseIdOrText || '').trim().toLowerCase();
+    const target = (rec.episodic || []).find(m => {
+      if (String(m?.kind || '').toUpperCase() !== 'PROMISE' || m.resolved) return false;
+      if (!needle) return true;
+      return String(m.promiseId || m.id || '').toLowerCase() === needle
+        || String(m.summary || '').toLowerCase().includes(needle);
+    });
+    if (!target) {
+      return { ok: false, reason: 'No matching unresolved promise found.' };
+    }
+    const normalizedOutcome = outcome === 'broken' ? 'broken' : 'fulfilled';
+    target.resolved = true;
+    target.resolutionStatus = normalizedOutcome;
+    target.resolvedDay = day;
+
+    if (!Array.isArray(rec.semanticMemories)) rec.semanticMemories = [];
+    const beliefSummary = normalizedOutcome === 'broken'
+      ? `Eldar Garamov broke the pledge: ${target.summary}`
+      : `Eldar Garamov fulfilled the pledge: ${target.summary}`;
+    rec.semanticMemories.unshift({
+      id: `sem_${normalizedOutcome}_${target.promiseId || day}`,
+      day,
+      category: 'oath',
+      beliefType: normalizedOutcome === 'broken' ? 'broken_oath' : 'fulfilled_oath',
+      contradicted: normalizedOutcome === 'broken',
+      salience: normalizedOutcome === 'broken' ? 0.94 : 0.84,
+      confidence: 0.95,
+      evidenceCount: 1,
+      epistemicStatus: 'verified',
+      summary: beliefSummary
+    });
+    if (rec.semanticMemories.length > 24) rec.semanticMemories.length = 24;
+
+    if (normalizedOutcome === 'broken') {
+      this.adjustRelations(
+        charId,
+        { trust: -14, standing: -6, respect: -8, loyalty: -6, resentment: 14 },
+        `Broken Promise: ${target.summary.slice(0, 48)}`
+      );
+      const edge = this.state?.livingRealm ? getDirectedRelationship(this.state, charId, 'eldar_garamov') : null;
+      if (edge) {
+        edge.betrayalMemory = {
+          count: (edge.betrayalMemory?.count || 0) + 1,
+          lastDay: day,
+          reason: `Broken pledge: ${target.summary.slice(0, 120)}`
+        };
+      }
+    } else {
+      this.adjustRelations(
+        charId,
+        { trust: 6, standing: 3, respect: 4, loyalty: 3, resentment: -3 },
+        `Fulfilled Promise: ${target.summary.slice(0, 48)}`
+      );
+    }
+
+    return { ok: true, outcome: normalizedOutcome, promise: target, record: rec };
+  }
+
   adjustRelations(
     charId,
-    { trust = 0, standing = 0, deterrence = 0, respect = 0, loyalty = 0, affection = 0, resentment = 0 },
+    { trust = 0, standing = 0, deterrence = 0, respect = undefined, loyalty = 0, affection = 0, fear = undefined, resentment = 0 } = {},
     modifierLabel = null
   ) {
     const rec = this.getRecord(charId);
     const clamp = (v) => Math.max(0, Math.min(100, Math.round(v)));
+    // Preserve explicit 0 deltas rather than clobbering them with derived standing/deterrence fallbacks.
+    const resolvedRespect = Number.isFinite(respect) ? respect : Math.round(standing * 0.5);
+    const resolvedFear = Number.isFinite(fear) ? fear : Math.round(deterrence * 0.6);
 
     if (this.state?.livingRealm) {
       recordDirectedRelationshipDelta(
@@ -557,8 +726,8 @@ export class CognitiveNPCBrain {
           deterrence,
           loyalty,
           affection,
-          respect: respect || Math.round(standing * 0.5),
-          fear: Math.round(deterrence * 0.6),
+          respect: resolvedRespect,
+          fear: resolvedFear,
           rivalry: resentment
         },
         modifierLabel ? { label: modifierLabel, axis: trust < 0 ? 'rivalry' : 'trust', delta: trust + standing, decayPerMonth: 1 } : null
@@ -569,10 +738,10 @@ export class CognitiveNPCBrain {
     rec.trust = clamp(rec.trust + trust);
     rec.standing = clamp(rec.standing + standing);
     rec.deterrence = clamp(rec.deterrence + deterrence);
-    rec.respect = clamp((rec.respect ?? 50) + (respect || Math.round(standing * 0.5)));
+    rec.respect = clamp((rec.respect ?? 50) + resolvedRespect);
     rec.loyalty = clamp((rec.loyalty ?? 50) + loyalty);
     rec.affection = clamp((rec.affection ?? 45) + affection);
-    rec.fear = clamp(Math.round(rec.deterrence * 0.65));
+    rec.fear = clamp((rec.fear ?? Math.round((rec.deterrence ?? 50) * 0.5)) + resolvedFear);
     rec.resentment = clamp((rec.resentment ?? 10) + resentment);
 
     if (modifierLabel) {

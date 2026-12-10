@@ -136,33 +136,96 @@ const bridgeConfig = {
   localEngines: null
 };
 
+// Security invariant: raw provider API keys are kept in volatile page memory only
+// and are NEVER written to browser localStorage or embedded in rendered HTML.
+let sessionApiKey = '';
+
+export function clearSessionAIApiKey() {
+  sessionApiKey = '';
+  const current = getAIEngineSettings();
+  const sp = bridgeConfig.serverProviders || {};
+  const hasServerProvider = Boolean(sp.openrouter || sp.groq || sp.gemini || sp.mistral || sp.ollama || sp.locallyUncensored || sp.custom);
+  if (current.preset !== 'offline' && !hasServerProvider && !current.baseUrl) {
+    configureGeminiBridge({ mode: 'offline_local', endpointUrl: null });
+    bridgeConfig.lastModeBadge = 'OFFLINE_FALLBACK';
+    bridgeConfig.lastProvider = 'offline';
+  }
+  return getGeminiBridgeStatus();
+}
+
+function sanitizePersistedEngineSettings(obj = {}) {
+  const src = (obj && typeof obj === 'object') ? obj : {};
+  return {
+    preset: typeof src.preset === 'string' && src.preset.trim() ? src.preset.trim() : 'auto',
+    baseUrl: typeof src.baseUrl === 'string' ? src.baseUrl.trim() : '',
+    model: typeof src.model === 'string' && src.model.trim()
+      ? src.model.trim()
+      : (bridgeConfig.model || OPENROUTER_FREE_MODEL_CHOICES[0]),
+    openrouterCustomModel: typeof src.openrouterCustomModel === 'string' && src.openrouterCustomModel.trim()
+      ? src.openrouterCustomModel.trim()
+      : 'cognitivecomputations/dolphin-mistral-24b-venice-edition',
+    strictEndpoint: Boolean(src.strictEndpoint)
+  };
+}
+
 export function getAIEngineSettings() {
   const def = {
     preset: 'auto',
     baseUrl: '',
-    apiKey: '',
     model: bridgeConfig.model || OPENROUTER_FREE_MODEL_CHOICES[0],
     openrouterCustomModel: 'cognitivecomputations/dolphin-mistral-24b-venice-edition',
     strictEndpoint: false
   };
-  if (typeof window === 'undefined' || !window.localStorage) return def;
-  try {
-    const raw = window.localStorage.getItem(ENGINE_STORAGE_KEY);
-    if (!raw) return def;
-    const parsed = JSON.parse(raw);
-    return { ...def, ...(parsed && typeof parsed === 'object' ? parsed : {}) };
-  } catch {
-    return def;
+  let stored = def;
+  if (typeof window !== 'undefined' && window.localStorage) {
+    try {
+      const raw = window.localStorage.getItem(ENGINE_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          stored = sanitizePersistedEngineSettings({ ...def, ...parsed });
+          // Scrub any legacy persisted apiKey from localStorage immediately.
+          if (Object.prototype.hasOwnProperty.call(parsed, 'apiKey')) {
+            try {
+              window.localStorage.setItem(ENGINE_STORAGE_KEY, JSON.stringify(stored));
+            } catch {}
+          }
+        }
+      }
+    } catch {}
   }
+  return {
+    ...stored,
+    apiKey: sessionApiKey,
+    hasSessionApiKey: Boolean(sessionApiKey),
+    apiKeyStorageMode: sessionApiKey ? 'memory_only' : 'server_env_or_none'
+  };
 }
 
 export function saveAIEngineSettings(next = {}) {
-  const merged = { ...getAIEngineSettings(), ...(next || {}) };
+  const patch = (next && typeof next === 'object') ? next : {};
+  if (patch.clearApiKey === true) {
+    sessionApiKey = '';
+  } else if (Object.prototype.hasOwnProperty.call(patch, 'apiKey')) {
+    sessionApiKey = String(patch.apiKey || '').trim();
+  }
+  const current = getAIEngineSettings();
+  const persistable = sanitizePersistedEngineSettings({
+    preset: patch.preset !== undefined ? patch.preset : current.preset,
+    baseUrl: patch.baseUrl !== undefined ? patch.baseUrl : current.baseUrl,
+    model: patch.model !== undefined ? patch.model : current.model,
+    openrouterCustomModel: patch.openrouterCustomModel !== undefined ? patch.openrouterCustomModel : current.openrouterCustomModel,
+    strictEndpoint: patch.strictEndpoint !== undefined ? patch.strictEndpoint : current.strictEndpoint
+  });
   if (typeof window !== 'undefined' && window.localStorage) {
     try {
-      window.localStorage.setItem(ENGINE_STORAGE_KEY, JSON.stringify(merged));
+      window.localStorage.setItem(ENGINE_STORAGE_KEY, JSON.stringify(persistable));
     } catch {}
   }
+  const merged = {
+    ...persistable,
+    apiKey: sessionApiKey
+  };
   if (merged.preset === 'offline') {
     configureGeminiBridge({ mode: 'offline_local', endpointUrl: null });
     bridgeConfig.lastModeBadge = 'OFFLINE_FALLBACK';
@@ -257,6 +320,8 @@ export function getGeminiBridgeStatus() {
     onlineConfigured: Boolean(activeEndpoint && userCfg.preset !== 'offline'),
     model: userCfg.model || runtimeCfg?.model || bridgeConfig.model,
     offlineGuaranteed: true,
+    hasSessionApiKey: Boolean(sessionApiKey),
+    credentialStorage: 'memory_only',
     serverProviders: bridgeConfig.serverProviders,
     localEngines: bridgeConfig.localEngines,
     indexedCards: storyCardBridge.cards.length || storyCardBridge.coreCards.length,
@@ -645,16 +710,45 @@ export function buildCognitivePromptPacket({
   const breachedPactsAgainstSpeaker = (lr?.diplomaticPacts || [])
     .filter(p => p.status === 'breached' && Array.isArray(p.parties) && p.parties.includes(resolvedChar?.polityId))
     .map(p => ({ id: p.id, label: p.label, breachedBy: p.breachedBy, breachedDay: p.breachedDay }));
-  const unresolvedPromises = topEpisodic
-    .filter(e => String(e.kind || '').toUpperCase() === 'PROMISE' && !e.resolved)
-    .map(e => ({ day: e.day ?? 1, summary: e.summary }));
+  const currentDayForPromises = worldStateSummary?.day ?? ((simState?.meta?.totalDaysElapsed || 0) + 1);
+  const allPromiseEntries = (record?.episodic || [])
+    .filter(e => ['PROMISE', 'BROKEN_PROMISE'].includes(String(e?.kind || '').toUpperCase()));
+  const promiseLedger = { active: [], overdue: [], fulfilled: [], broken: [] };
+  for (const e of allPromiseEntries) {
+    const dueDay = (e.dueDay !== null && e.dueDay !== undefined && Number.isFinite(Number(e.dueDay))) ? Number(e.dueDay) : null;
+    const isBroken = e.resolutionStatus === 'broken' || String(e.kind || '').toUpperCase() === 'BROKEN_PROMISE';
+    const isFulfilled = e.resolutionStatus === 'fulfilled' || (e.resolved && !isBroken);
+    const isOverdue = !e.resolved && !isBroken && dueDay !== null && currentDayForPromises > dueDay;
+    const entry = {
+      promiseId: e.promiseId || e.id || null,
+      day: Number(e.day ?? e.issuedDay ?? 1),
+      dueDay,
+      summary: e.summary || '',
+      stakes: e.stakes || '',
+      status: isBroken ? 'broken' : (isFulfilled ? 'fulfilled' : (isOverdue ? 'overdue' : 'active'))
+    };
+    if (entry.status === 'broken') promiseLedger.broken.push(entry);
+    else if (entry.status === 'fulfilled') promiseLedger.fulfilled.push(entry);
+    else if (entry.status === 'overdue') promiseLedger.overdue.push(entry);
+    else promiseLedger.active.push(entry);
+  }
+  const unresolvedPromises = [...promiseLedger.overdue, ...promiseLedger.active]
+    .slice(0, 4)
+    .map(e => ({ day: e.day, dueDay: e.dueDay, overdue: e.status === 'overdue', summary: e.summary }));
+  const epistemicUncertainty = {
+    verifiedFactCount: verifiedFacts.length,
+    rumorCount: unverifiedRumors.length,
+    claimCount: claimsAndSuspicions.length,
+    rumorOnly: verifiedFacts.length === 0 && (unverifiedRumors.length > 0 || claimsAndSuspicions.length > 0)
+  };
 
   const stakesList = [];
   if (localSeatCondition?.underSiege) stakesList.push(`Seat ${localSeatCondition.name} is actively under siege`);
   if ((localSeatCondition?.scarcityLevel || 0) >= 35) stakesList.push(`Local scarcity at ${localSeatCondition.name} (${localSeatCondition.scarcityLevel}%)`);
   if (disruptedCorridors.length) stakesList.push(`Disrupted trade corridors: ${disruptedCorridors.slice(0, 2).join('; ')}`);
   if (breachedPactsAgainstSpeaker.length) stakesList.push(`Unanswered treaty breach (${breachedPactsAgainstSpeaker[0].label})`);
-  if (unresolvedPromises.length) stakesList.push(`Unfulfilled prior pledge: ${unresolvedPromises[0].summary.slice(0, 80)}`);
+  if (promiseLedger.overdue.length) stakesList.push(`Overdue promise (due Day ${promiseLedger.overdue[0].dueDay}): ${promiseLedger.overdue[0].summary.slice(0, 80)}`);
+  else if (unresolvedPromises.length) stakesList.push(`Unfulfilled prior pledge: ${unresolvedPromises[0].summary.slice(0, 80)}`);
   if (!stakesList.length) stakesList.push('Succession alignment ahead of the four-of-seven Elector threshold in Valedorn');
 
   return {
@@ -701,8 +795,11 @@ export function buildCognitivePromptPacket({
       activeCommitments: {
         activePacts: activePactsForSpeaker,
         unresolvedPromises,
-        breachedPacts: breachedPactsAgainstSpeaker
+        overduePromises: promiseLedger.overdue,
+        breachedPacts: breachedPactsAgainstSpeaker,
+        promiseLedger
       },
+      promiseLedger,
       recentMemories: mergedRecentMemories,
       shortTermTurns: (record?.shortTerm || []).slice(-8),
       episodicPromises: topEpisodic,
@@ -717,6 +814,7 @@ export function buildCognitivePromptPacket({
       unverifiedRumors,
       personalSecrets,
       claimsAndSuspicions,
+      epistemicUncertainty,
       localSeatCondition,
       whatIsAtStake: stakesList,
       relevantCausalEvents
@@ -724,9 +822,9 @@ export function buildCognitivePromptPacket({
     worldContext: {
       day: worldStateSummary?.day || (simState?.meta?.totalDaysElapsed || 0) + 1,
       season: weather.season || 'Late Autumn',
-      treasurySM: Math.round(eco.treasurySM || 38500),
-      grainStoresT: Math.round(eco.grainStoresT || 1900),
-      blackBannerReady: worldStateSummary?.bannerMobilized || log.mobilizedStrength || 200,
+      treasurySM: Math.round(eco.treasurySM ?? 38500),
+      grainStoresT: Math.round(eco.grainStoresT ?? 1900),
+      blackBannerReady: worldStateSummary?.bannerMobilized ?? log.mobilizedStrength ?? 200,
       continuousFieldDays,
       stragglerAttritionTotal,
       logisticsWarning: liveFieldWarning,
@@ -935,9 +1033,13 @@ export function synthesizeOfflineDialogue(packet) {
   let dStanding = traitPragmatism >= 75 || archetype === 'mercantile' ? 2 : 1;
   let dDeterrence = archetype === 'martial' || traitMartial >= 78 ? 1 : 0;
 
-  // Check if speaker holds a contradicted/broken oath or unresolved promise in memory
+  // Check if speaker holds a contradicted/broken oath, overdue promise, or unresolved promise in memory
   const brokenOathBelief = (relation?.semanticMemories || []).find(sm => sm.contradicted || sm.beliefType === 'broken_oath');
+  const overduePromise = (relation?.promiseLedger?.overdue || relation?.commitments?.overduePromises || [])[0]
+    || (relation?.episodicPromises || []).find(ep => String(ep.kind || '').toUpperCase() === 'PROMISE' && !ep.resolved && ep.dueDay !== null && ep.dueDay !== undefined && Number.isFinite(Number(ep.dueDay)) && (worldContext?.day || 1) > Number(ep.dueDay));
   const unresolvedPromise = (relation?.episodicPromises || []).find(ep => String(ep.kind || '').toUpperCase() === 'PROMISE' && !ep.resolved);
+  const epUncertainty = packet?.epistemicContext?.epistemicUncertainty || null;
+  const firstRumor = (packet?.epistemicContext?.unverifiedRumors || [])[0] || null;
 
   let line = '';
   if (isNarrate && rawPrompt) {
@@ -1025,7 +1127,7 @@ export function synthesizeOfflineDialogue(packet) {
     postureClause = ` No one forgets what Blackthorne's warrant can enforce—do not mistake careful compliance for easy trust.`;
   }
 
-  // Weave broken oath / unresolved promise / top semantic memory or active goal naturally into offline dialogue
+  // Weave broken oath / overdue promise / unresolved promise / epistemic uncertainty naturally into offline dialogue
   const topGoal = speaker.activeGoals?.[0]?.label || '';
   const topSemanticMem = relation?.semanticMemories?.[0]?.summary || '';
   let memoryClause = '';
@@ -1036,6 +1138,10 @@ export function synthesizeOfflineDialogue(packet) {
   } else if (brokenOathBelief?.summary) {
     dTrust = Math.min(dTrust, 0);
     memoryClause = ` (I have not forgotten the broken pledge: ${brokenOathBelief.summary.replace(/^\[[^\]]+\]\s*/, '').slice(0, 110)}.)`;
+  } else if (overduePromise?.summary) {
+    dTrust = Math.min(dTrust, 0);
+    emotionPrimary = emotionPrimary === 'measured' ? 'impatient_skepticism' : emotionPrimary;
+    memoryClause = ` (Your pledge from Day ${overduePromise.day ?? 1} is now overdue past Day ${overduePromise.dueDay}: ${overduePromise.summary.slice(0, 100)}.)`;
   } else if (unresolvedPromise?.summary && !line.includes(unresolvedPromise.summary.slice(0, 24))) {
     memoryClause = ` (Your open pledge from Day ${unresolvedPromise.day ?? 1} still awaits proof: ${unresolvedPromise.summary.slice(0, 100)}.)`;
   } else if (topSemanticMem && !line.includes(topSemanticMem.slice(0, 24))) {
@@ -1044,14 +1150,20 @@ export function synthesizeOfflineDialogue(packet) {
     memoryClause = ` My foremost duty remains plain: ${topGoal}.`;
   }
 
+  let uncertaintyClause = '';
+  if (epUncertainty?.rumorOnly && firstRumor?.summary) {
+    uncertaintyClause = ` Mind that what has reached my ears so far remains unverified rumour—"${String(firstRumor.summary).slice(0, 90)}"—and I will not stake a seal on hearsay alone.`;
+  }
+
   const fullText = baselineReply
-    ? `${baselineReply} ${line}${postureClause}${traitLens ? ` ${traitLens}` : ''}${memoryClause}`
-    : `${line}${postureClause}${traitLens ? ` ${traitLens}` : ''}${memoryClause}`;
+    ? `${baselineReply} ${line}${postureClause}${traitLens ? ` ${traitLens}` : ''}${uncertaintyClause}${memoryClause}`
+    : `${line}${postureClause}${traitLens ? ` ${traitLens}` : ''}${uncertaintyClause}${memoryClause}`;
 
   return {
     source: 'offline_cognitive_engine',
     engineKind: 'deterministic_rule_engine',
     isLiveLLM: false,
+    isOfflineDeterministic: true,
     mode: 'OFFLINE_FALLBACK',
     provider: 'offline',
     archetype,

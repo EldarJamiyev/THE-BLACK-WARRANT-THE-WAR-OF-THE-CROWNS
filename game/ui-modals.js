@@ -538,14 +538,31 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
                     ? 'Pending Confirmation'
                     : prop.status === 'recommendation'
                       ? 'Recommendation'
-                      : 'Rejected';
+                      : prop.status === 'invalidated'
+                        ? 'Invalidated (Terms Changed)'
+                        : prop.status === 'duplicate'
+                          ? 'Duplicate'
+                          : prop.status === 'declined'
+                            ? 'Declined'
+                            : 'Blocked';
                 const statusColor = prop.status === 'executed'
                   ? '#57b278'
                   : prop.status === 'pending_confirmation'
                     ? '#e2c07a'
                     : prop.status === 'recommendation'
                       ? '#7cb5e8'
-                      : '#d6686c';
+                      : prop.status === 'invalidated'
+                        ? '#e6a055'
+                        : prop.status === 'declined'
+                          ? '#9ea7b8'
+                          : '#d6686c';
+                const hasDetails = Boolean(
+                  (prop.prerequisites && prop.prerequisites.length)
+                  || (prop.directEffects && prop.directEffects.length)
+                  || (prop.strategicRisks && prop.strategicRisks.length)
+                  || (prop.secondaryConsequences && prop.secondaryConsequences.length)
+                  || prop.reversibilityNote
+                );
                 return `
                   <div class="parley-proposal-card" data-proposal-status="${esc(prop.status)}" style="padding:8px 10px;background:#151b28;border:1px solid rgba(255,255,255,0.08);border-radius:5px;font-size:12px">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -554,16 +571,36 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
                     </div>
                     ${prop.effectsSummary ? `<div style="margin-top:4px;color:var(--ink-muted)">${esc(prop.effectsSummary)}</div>` : ''}
                     <div style="margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--ink-muted)">
+                      ${prop.executingActor ? `<span>Authority: <strong style="color:var(--ink)">${esc(prop.executingActor)}</strong></span>` : ''}
                       ${prop.targetLabel ? `<span>Target: <strong style="color:var(--ink)">${esc(prop.targetLabel)}</strong></span>` : ''}
                       ${prop.costSM ? `<span>Cost: <strong style="color:var(--gold-bright)">${Number(prop.costSM).toLocaleString()} SM</strong></span>` : ''}
+                      ${typeof prop.reversible === 'boolean' ? `<span>${prop.reversible ? 'Reversible' : 'Binding'}</span>` : ''}
                     </div>
-                    ${prop.restrictions ? `<div style="margin-top:3px;font-size:11px;color:var(--ink-muted)">Restrictions: ${esc(prop.restrictions)}</div>` : ''}
-                    ${prop.reason ? `<div style="margin-top:4px;font-size:11px;color:${prop.status === 'rejected' ? '#e27b7e' : '#8fbfe8'}">${esc(prop.reason)}</div>` : ''}
+                    ${hasDetails ? `
+                      <details style="margin-top:5px;font-size:11px;color:var(--ink-muted)">
+                        <summary style="cursor:pointer;color:var(--gold)">Inspect Requirements, Risks &amp; Consequences</summary>
+                        <div style="margin-top:5px;padding:6px 8px;background:#0e131d;border-radius:4px;display:flex;flex-direction:column;gap:4px">
+                          ${prop.resourcesRequired?.length ? `<div><strong style="color:var(--ink)">Resources:</strong> ${esc(prop.resourcesRequired.join(' · '))}</div>` : ''}
+                          ${prop.prerequisites?.length ? `<div><strong style="color:var(--ink)">Prerequisites:</strong> ${esc(prop.prerequisites.join('; '))}</div>` : ''}
+                          ${prop.directEffects?.length ? `<div><strong style="color:#78c892">Direct Effects:</strong> ${esc(prop.directEffects.join('; '))}</div>` : ''}
+                          ${prop.strategicRisks?.length ? `<div><strong style="color:#e6a055">Strategic Risks:</strong> ${esc(prop.strategicRisks.join('; '))}</div>` : ''}
+                          ${prop.secondaryConsequences?.length ? `<div><strong style="color:#8fbfe8">Downstream Ripple:</strong> ${esc(prop.secondaryConsequences.join('; '))}</div>` : ''}
+                          ${prop.reversibilityNote ? `<div><strong style="color:var(--ink)">Reversibility:</strong> ${esc(prop.reversibilityNote)}</div>` : ''}
+                        </div>
+                      </details>
+                    ` : ''}
+                    ${prop.restrictions && !hasDetails ? `<div style="margin-top:3px;font-size:11px;color:var(--ink-muted)">Restrictions: ${esc(prop.restrictions)}</div>` : ''}
+                    ${prop.reason ? `<div style="margin-top:4px;font-size:11px;color:${prop.status === 'invalidated' ? '#e6a055' : (prop.status === 'rejected' ? '#e27b7e' : '#8fbfe8')}">${esc(prop.reason)}</div>` : ''}
                     ${prop.executionMessage ? `<div style="margin-top:4px;font-size:11px;color:#57b278">${esc(prop.executionMessage)}</div>` : ''}
                     ${prop.canPlayerConfirm && (prop.status === 'pending_confirmation' || prop.status === 'recommendation') ? `
                       <div style="display:flex;gap:6px;margin-top:6px">
                         <button type="button" class="cmd-btn gold" style="font-size:11px;padding:3px 9px" data-action="confirm-ai-proposal" data-proposal-idx="${pIdx}">Confirm &amp; Seal Order</button>
                         <button type="button" class="cmd-btn" style="font-size:11px;padding:3px 9px" data-action="dismiss-ai-proposal" data-proposal-idx="${pIdx}">Decline</button>
+                      </div>
+                    ` : ''}
+                    ${prop.status === 'invalidated' && prop.refreshedProposal && prop.refreshedProposal.canPlayerConfirm ? `
+                      <div style="display:flex;gap:6px;margin-top:6px">
+                        <button type="button" class="cmd-btn gold" style="font-size:11px;padding:3px 9px" data-action="refresh-ai-proposal" data-proposal-idx="${pIdx}">Review Updated Order (${Number(prop.refreshedProposal.costSM || 0).toLocaleString()} SM)</button>
                       </div>
                     ` : ''}
                   </div>
@@ -801,7 +838,7 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
         <div class="settlement-banner-overlay">
           <div>
             <h2>AI Engine &amp; Easy Uncensored Setup</h2>
-            <small style="color:#d6ceb8">Active Mode: ${esc(status.label)} · Saved privately in your browser</small>
+            <small style="color:#d6ceb8">Active Mode: ${esc(status.label)} · Preferences saved locally; API keys stay in session memory only</small>
           </div>
           <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
         </div>
@@ -809,9 +846,10 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
       <div class="settlement-content" style="padding:16px;display:flex;flex-direction:column;gap:12px;max-height:76vh;overflow-y:auto">
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;padding:8px 10px;background:#0e121a;border:1px solid var(--border-hairline);border-radius:6px">
           <strong style="color:var(--gold);margin-right:4px">Detected Engines:</strong>
-          <span class="ai-status-pill ${sp.openrouter ? 'live' : 'offline'}">OpenRouter Free: ${sp.openrouter ? 'Ready' : 'No Key'}</span>
+          <span class="ai-status-pill ${sp.openrouter ? 'live' : 'offline'}">OpenRouter Free: ${sp.openrouter ? 'Ready (.env)' : 'No Server Key'}</span>
           <span class="ai-status-pill ${le.ollama?.running ? 'live' : 'offline'}" title="Models: ${esc(ollamaTagList)}">Ollama (11434): ${le.ollama?.running ? `Running (${esc((le.ollama.models || [])[0] || 'ready')})` : 'Stopped'}</span>
           <span class="ai-status-pill ${le.locallyUncensored?.running ? 'live' : 'offline'}">Locally Uncensored (8129): ${le.locallyUncensored?.running ? 'Connected' : 'Stopped'}</span>
+          <span class="ai-status-pill ${userCfg.hasSessionApiKey ? 'live' : 'offline'}" title="Session keys are held in volatile browser memory only and cleared on reload.">Session Key: ${userCfg.hasSessionApiKey ? 'Loaded (Memory Only)' : 'None (Prefer Server .env)'}</span>
         </div>
 
         <div>
@@ -848,8 +886,11 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
             <input id="aiCustomOrModelInput" name="openrouterCustomModel" type="text" list="freeModelSuggestions" value="${esc(userCfg.openrouterCustomModel || 'cognitivecomputations/dolphin-mistral-24b-venice-edition')}" placeholder="e.g. cognitivecomputations/dolphin-mistral-24b-venice-edition" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
           </label>
           <label style="font-size:12px;grid-column:span 2">
-            <strong>Optional API Key or Local Remote Token</strong> <small style="color:var(--ink-muted)">(Blank uses your .env keys automatically; paste Locally Uncensored Remote Token if enabled)</small>
-            <input id="aiApiKeyInput" name="apiKey" type="password" value="${esc(userCfg.apiKey || '')}" placeholder="Optional key or Locally Uncensored Remote Token" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <span><strong>Optional Session API Key / Local Token</strong> <small style="color:var(--ink-muted)">(Held in memory only for this session; never saved to localStorage — prefer server .env)</small></span>
+              ${userCfg.hasSessionApiKey ? `<button type="button" class="rp-mini-btn" data-action="clear-ai-session-key">Clear Session Key</button>` : ''}
+            </div>
+            <input id="aiApiKeyInput" name="apiKey" type="password" value="" autocomplete="off" spellcheck="false" placeholder="${userCfg.hasSessionApiKey ? 'Session key active in memory (leave blank to keep, or enter new key)' : 'Leave blank to use server .env keys automatically'}" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
           </label>
           <label style="font-size:12px;grid-column:span 2;display:flex;align-items:center;gap:8px;cursor:pointer">
             <input type="checkbox" name="strictEndpoint" ${userCfg.strictEndpoint ? 'checked' : ''}>

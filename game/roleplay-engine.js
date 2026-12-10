@@ -12,7 +12,7 @@ import { CognitiveNPCBrain } from './npc-brain.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue, generateCognitiveResponse } from './gemini-bridge.js';
 import { storyCardBridge } from './story-card-bridge.js';
 import { evaluateProposedAIActions, confirmProposedAIAction, resolveActorAuthority } from './ai-action-validator.js';
-import { compute30DayForecast } from './economy.js';
+import { compute30DayForecast, previewGrainImportOrder } from './economy.js';
 
 export const ROLEPLAY_STANCES = [
   { id: 'sovereign_law', label: 'Sovereign Law', desc: 'Cite the Garamov Compact, written charters, and formal jurisdiction.' },
@@ -502,25 +502,26 @@ export class RoleplayEngine {
         || q.includes('food');
 
       if (needsGrain) {
-        const orderTonnes = allGrainBlockaded ? 120 : 350;
-        const grainCostSM = Math.round(orderTonnes * grainUnitPrice);
-        const canAffordGrain = treasurySM >= grainCostSM;
-        const blockedReason = canAffordGrain
-          ? null
-          : `Insufficient treasury (${treasurySM.toLocaleString()} SM available vs ${grainCostSM.toLocaleString()} SM required for ${orderTonnes} t).`;
+        const grainPreview = previewGrainImportOrder(eco, 350, s);
+        const orderTonnes = grainPreview.effectiveTonnes;
+        const grainCostSM = grainPreview.costSM;
+        const canAffordGrain = grainPreview.ok;
+        const blockedReason = canAffordGrain ? null : grainPreview.reason;
 
         return {
           id: 'motion_aliya_grain',
           motionId: 'motion_aliya_grain',
           advisorId: characterId,
-          label: `Contract ${orderTonnes}t Goldmere Winter Grain`,
+          label: grainPreview.allBlockaded
+            ? `Smuggle ${orderTonnes}t Emergency Winter Grain`
+            : `Contract ${orderTonnes}t Goldmere Winter Grain`,
           recommendedAction: `Dispatch sealed purchase bills for ${orderTonnes} t of winter grain via Frostgate Exchange Yard.`,
           summary: `Queues ${orderTonnes}t of grain for delivery into Blackthorne Reserve Granaries (${grainStoresT.toLocaleString()} / ${grainCapacityT.toLocaleString()} t currently stored).`,
           strategicProblem: `Granaries hold ${grainStoresT.toLocaleString()} t (${grainWeeks} wks; 30-day projection ${projectedGrain30d.toLocaleString()} t, risk: ${shortageRisk}, cause: ${primaryShortageCause.replace(/_/g, ' ')}).`,
           supportingFacts: [
             `Granary stores: ${grainStoresT.toLocaleString()} / ${grainCapacityT.toLocaleString()} t (${grainWeeks} weeks cover)`,
             `30-day projected reserve: ${projectedGrain30d.toLocaleString()} t (${pendingGrainImportsT} t already in transit)`,
-            `Goldmere market price: ${Math.round(grainUnitPrice)} SM/t · Total contract: ${grainCostSM.toLocaleString()} SM`
+            `Goldmere market price: ${grainPreview.unitPrice} SM/t · Total contract: ${grainCostSM.toLocaleString()} SM`
           ],
           evidence: [
             `Stored grain ${grainStoresT} t / ${grainCapacityT} t`,
@@ -530,10 +531,10 @@ export class RoleplayEngine {
           preconditions: [`Treasury >= ${grainCostSM.toLocaleString()} SM`],
           expectedEffects: [`+${orderTonnes} t pending grain convoy queued`, `-${grainCostSM.toLocaleString()} SM treasury`, '+10 Logistics XP'],
           risks: [
-            allGrainBlockaded
+            grainPreview.allBlockaded
               ? 'Major corridors blockaded — emergency mule-train cap (120 t at 1.65x tariff)'
-              : (grainStoresT + pendingGrainImportsT + orderTonnes > grainCapacityT
-                ? `Exceeds ${grainCapacityT.toLocaleString()} t vault capacity unless Vaulted Reserve Granaries are expanded`
+              : (grainPreview.overflowRiskT > 0
+                ? `Exceeds ${grainCapacityT.toLocaleString()} t vault capacity by ~${grainPreview.overflowRiskT} t unless Vaulted Reserve Granaries are expanded`
                 : 'Draws down liquid Silver Mark reserves prior to winter tax assize')
           ],
           executable: canAffordGrain,
@@ -788,18 +789,13 @@ export class RoleplayEngine {
 
     if (cmd.type === 'IMPORT_GRAIN') {
       const rawQty = Number(cmd.tonnes ?? cmd.tons ?? 350);
-      const cleanQty = Math.min(800, Math.max(1, Math.round(rawQty)));
-      const grainRoutes = routes.filter(r => r.criticalForDomain || (Array.isArray(r.nodes) && (r.nodes.includes('goldmere') || r.nodes.includes('frostgate'))));
-      const allBlockaded = grainRoutes.length > 0 && grainRoutes.every(r => r.status === 'blockaded' || (r.currentFlowRatio ?? 1) <= 0.15);
-      const cappedQty = allBlockaded ? Math.min(cleanQty, 120) : cleanQty;
-      const unitPrice = Number(eco.marketHistory?.goldmereGrainPrice || 18) * (allBlockaded ? 1.65 : 1.0);
-      const liveCostSM = Math.round(cappedQty * unitPrice);
-      if (treasurySM < liveCostSM) {
+      const grainPreview = previewGrainImportOrder(eco, rawQty, s);
+      if (!grainPreview.ok) {
         return {
           executable: false,
           status: 'rejected',
-          costSM: liveCostSM,
-          blockedReason: `Insufficient funds for ${cappedQty} t Goldmere grain (${liveCostSM.toLocaleString()} SM needed, ${treasurySM.toLocaleString()} SM available).`,
+          costSM: grainPreview.costSM,
+          blockedReason: grainPreview.reason,
           validatorCheck
         };
       }
@@ -807,12 +803,12 @@ export class RoleplayEngine {
         return {
           executable: false,
           status: 'rejected',
-          costSM: liveCostSM,
+          costSM: grainPreview.costSM,
           blockedReason: validatorCheck.reason,
           validatorCheck
         };
       }
-      return { executable: true, status: 'ready', costSM: liveCostSM, blockedReason: null, validatorCheck };
+      return { executable: true, status: 'ready', costSM: grainPreview.costSM, blockedReason: null, validatorCheck };
     }
 
     if (cmd.type === 'BUY_IRON_STOCK') {

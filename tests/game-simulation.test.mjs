@@ -6612,5 +6612,300 @@ test('107. Storage Failure & Schema Hardening, 30-Day Forecast Parity & 90-Day L
   assert.equal(sim90Reload.state.meta.totalDaysElapsed, 90, '90-day snapshot must reload cleanly at day 90');
 });
 
+test('108. AI Credential Security, Memory-Only Session Key, Legacy Storage Scrubbing & Safe Settings HTML', async () => {
+  const {
+    getAIEngineSettings,
+    saveAIEngineSettings,
+    clearSessionAIApiKey,
+    getGeminiBridgeStatus
+  } = await import('../game/gemini-bridge.js');
+  const { renderAISettingsModalHTML } = await import('../game/ui-modals.js');
+
+  const prevWindow = globalThis.window;
+  const store = new Map();
+  globalThis.window = {
+    location: { hostname: 'localhost' },
+    localStorage: {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => { store.set(k, String(v)); },
+      removeItem: (k) => { store.delete(k); }
+    }
+  };
+
+  try {
+    // 1) Legacy localStorage record containing an apiKey must be scrubbed on read
+    store.set('bw_ai_engine_settings_v1', JSON.stringify({
+      preset: 'openrouter',
+      model: 'openrouter/free',
+      apiKey: 'sk-or-legacy-leaked-token-999'
+    }));
+    clearSessionAIApiKey();
+    const afterRead = getAIEngineSettings();
+    assert.equal(afterRead.apiKey, '', 'Legacy persisted key must not load back into session automatically');
+    assert.equal(afterRead.hasSessionApiKey, false);
+    const scrubbedRaw = store.get('bw_ai_engine_settings_v1') || '';
+    assert.ok(!scrubbedRaw.includes('sk-or-legacy-leaked-token-999'), 'Legacy apiKey must be scrubbed from localStorage immediately on read');
+    assert.ok(!scrubbedRaw.includes('"apiKey"'), 'Persisted localStorage JSON must not contain an apiKey field');
+
+    // 2) Saving settings with a session API key holds it in memory only, never writes it to localStorage
+    const secret = 'sk-test-session-only-secret-xyz';
+    const status = saveAIEngineSettings({
+      preset: 'openrouter',
+      model: 'openrouter/free',
+      apiKey: secret
+    });
+    assert.equal(status.hasSessionApiKey, true);
+    assert.equal(status.credentialStorage, 'memory_only');
+    assert.ok(!JSON.stringify(status).includes(secret), 'Bridge status must never expose raw API key');
+
+    const persistedRaw = store.get('bw_ai_engine_settings_v1') || '';
+    assert.ok(!persistedRaw.includes(secret), 'saveAIEngineSettings must NEVER write raw apiKey to localStorage');
+    assert.ok(!persistedRaw.includes('"apiKey"'), 'saveAIEngineSettings must NEVER persist an apiKey property');
+
+    const current = getAIEngineSettings();
+    assert.equal(current.apiKey, secret, 'Active session key should remain available in volatile memory during session');
+    assert.equal(current.hasSessionApiKey, true);
+
+    // 3) Saving unrelated preference updates without apiKey must preserve the active in-memory session key
+    saveAIEngineSettings({ model: 'google/gemma-4-31b-it:free' });
+    assert.equal(getAIEngineSettings().apiKey, secret, 'Updating model preference must not wipe active session key');
+
+    // 4) Rendered AI Settings modal HTML must never embed raw API key in value attributes
+    const modalHtml = renderAISettingsModalHTML(getGeminiBridgeStatus(), getAIEngineSettings());
+    assert.ok(!modalHtml.includes(secret), 'Rendered AI Settings modal HTML must never contain raw API key');
+    assert.ok(modalHtml.includes('Clear Session Key'), 'Settings modal should provide explicit Clear Session Key button when loaded');
+    assert.ok(modalHtml.includes('memory only'), 'Settings modal should transparently communicate memory-only key policy');
+
+    // 5) Clearing session key wipes volatile memory cleanly
+    const clearedStatus = clearSessionAIApiKey();
+    assert.equal(clearedStatus.hasSessionApiKey, false);
+    assert.equal(getAIEngineSettings().apiKey, '');
+  } finally {
+    clearSessionAIApiKey();
+    if (prevWindow === undefined) delete globalThis.window;
+    else globalThis.window = prevWindow;
+  }
+});
+
+test('109. End-to-End Player Action Lifecycle: Authoritative Grain Preview Parity, Structured Previews, Stale Drift Invalidation & Duplicate Guard', async () => {
+  const { previewGrainImportOrder, orderGrainImport } = await import('../game/economy.js');
+  const { evaluateProposedAIActions, confirmProposedAIAction } = await import('../game/ai-action-validator.js');
+
+  const sim = new GameSimulation({ seed: 10901 });
+  const startTreasury = sim.state.economy.treasurySM;
+
+  // 1) Open-corridor preview parity between previewGrainImportOrder, AI action validator, and orderGrainImport
+  const openPreview = previewGrainImportOrder(sim.state.economy, 300, sim.state);
+  const openEval = evaluateProposedAIActions(
+    sim,
+    [{ command: 'ORDER_GRAIN_IMPORT', params: { tonnes: 300 } }],
+    { actorId: 'eldar_garamov', actorPolityId: 'garamov_domain' }
+  );
+  const openProp = openEval.proposals[0];
+  assert.equal(openProp.status, 'pending_confirmation');
+  assert.equal(openProp.costSM, openPreview.costSM, 'AI validator grain cost must match authoritative previewGrainImportOrder');
+  assert.equal(openProp.effectiveTonnes, openPreview.effectiveTonnes, 'AI validator grain tonnage must match previewGrainImportOrder');
+  assert.ok(openProp.executingActor && Array.isArray(openProp.resourcesRequired) && openProp.resourcesRequired.length > 0);
+  assert.ok(Array.isArray(openProp.prerequisites) && openProp.prerequisites.length > 0);
+  assert.ok(Array.isArray(openProp.directEffects) && openProp.directEffects.length > 0);
+  assert.ok(Array.isArray(openProp.strategicRisks) && openProp.strategicRisks.length > 0);
+  assert.ok(Array.isArray(openProp.secondaryConsequences) && openProp.secondaryConsequences.length > 0);
+  assert.ok(Array.isArray(openProp.failureModes) && openProp.failureModes.length > 0);
+  assert.equal(openProp.reversible, false);
+
+  // 2) Stale proposal drift detection: blockade all grain corridors AFTER preview, BEFORE confirmation
+  for (const r of (sim.state.livingRealm?.tradeRoutes || [])) {
+    if (r.criticalForDomain || (Array.isArray(r.nodes) && (r.nodes.includes('goldmere') || r.nodes.includes('frostgate')))) {
+      r.status = 'blockaded';
+      r.currentFlowRatio = 0.05;
+    }
+  }
+  const staleRes = confirmProposedAIAction(sim, openProp, { actorId: 'eldar_garamov', actorPolityId: 'garamov_domain' });
+  assert.equal(staleRes.ok, false, 'Stale grain order must NOT silently execute after blockade changes tonnage & tariff');
+  assert.equal(staleRes.status, 'invalidated');
+  assert.equal(staleRes.stale, true);
+  assert.equal(openProp.status, 'invalidated');
+  assert.equal(sim.state.economy.treasurySM, startTreasury, 'Invalidated stale proposal must spend zero Silver Marks');
+  assert.ok(staleRes.refreshedProposal && staleRes.refreshedProposal.blockaded === true, 'Invalidated result must supply refreshed blockade preview');
+
+  // 3) Blockaded preview parity: refreshed proposal matches previewGrainImportOrder (120 t cap + 1.65x tariff)
+  const blockadedPreview = previewGrainImportOrder(sim.state.economy, 300, sim.state);
+  assert.equal(blockadedPreview.allBlockaded, true);
+  assert.equal(blockadedPreview.effectiveTonnes, 120);
+  assert.equal(staleRes.refreshedProposal.effectiveTonnes, 120);
+  assert.equal(staleRes.refreshedProposal.costSM, blockadedPreview.costSM);
+
+  // 4) Confirming the refreshed proposal executes authoritatively with stateDelta & affectedEntities
+  const refreshedCopy = { ...staleRes.refreshedProposal };
+  const execRes = confirmProposedAIAction(sim, staleRes.refreshedProposal, { actorId: 'eldar_garamov', actorPolityId: 'garamov_domain' });
+  assert.equal(execRes.ok, true);
+  assert.equal(execRes.status, 'executed');
+  assert.equal(sim.state.economy.treasurySM, startTreasury - blockadedPreview.costSM);
+  assert.equal(sim.state.economy.pendingGrainImportsT, 120);
+  assert.equal(execRes.stateDelta.treasurySM, -blockadedPreview.costSM);
+  assert.equal(execRes.stateDelta.pendingGrainImportsT, 120);
+  assert.ok(Array.isArray(execRes.affectedEntities) && execRes.affectedEntities.includes('garamov_domain'));
+
+  // 5) Duplicate replay guard stops BOTH original proposal and cloned copy carrying the same proposalId
+  const dupOrig = confirmProposedAIAction(sim, staleRes.refreshedProposal, { actorId: 'eldar_garamov', actorPolityId: 'garamov_domain' });
+  assert.equal(dupOrig.ok, false);
+  assert.equal(dupOrig.duplicate, true);
+  assert.equal(dupOrig.status, 'duplicate');
+
+  const dupClone = confirmProposedAIAction(sim, refreshedCopy, { actorId: 'eldar_garamov', actorPolityId: 'garamov_domain' });
+  assert.equal(dupClone.ok, false, 'Cloned proposal sharing an already-executed proposalId must be rejected as duplicate');
+  assert.equal(dupClone.duplicate, true);
+  assert.equal(sim.state.economy.pendingGrainImportsT, 120, 'Duplicate replay must never double-add grain');
+
+  // 6) Direct orderGrainImport executes identical cost & capped tonnage under blockade
+  const simDirect = new GameSimulation({ seed: 10901 });
+  for (const r of (simDirect.state.livingRealm?.tradeRoutes || [])) {
+    if (r.criticalForDomain || (Array.isArray(r.nodes) && (r.nodes.includes('goldmere') || r.nodes.includes('frostgate')))) {
+      r.status = 'blockaded';
+      r.currentFlowRatio = 0.05;
+    }
+  }
+  const directRes = orderGrainImport(simDirect.state.economy, 300, simDirect.state);
+  assert.equal(directRes.ok, true);
+  assert.equal(directRes.tonnes, blockadedPreview.effectiveTonnes);
+  assert.equal(directRes.costSM, blockadedPreview.costSM);
+});
+
+test('110. Explicit-Zero NPC Relations, Promise Lifecycle (Active -> Overdue -> Fulfilled/Broken) & Honest Offline Dialogue', async () => {
+  const { CognitiveNPCBrain } = await import('../game/npc-brain.js');
+  const { buildCognitivePromptPacket, synthesizeOfflineDialogue } = await import('../game/gemini-bridge.js');
+  const { getDirectedRelationship } = await import('../game/living-realm.js');
+
+  const sim = new GameSimulation({ seed: 11001 });
+  const brain = new CognitiveNPCBrain(sim.state);
+
+  // 1) Explicit zero respect / fear in adjustRelations must NOT be replaced by standing*0.5 or deterrence*0.6
+  const edgeBefore = getDirectedRelationship(sim.state, 'rovan_iii', 'eldar_garamov');
+  const respectBefore = edgeBefore.respect;
+  const fearBefore = edgeBefore.fear;
+  brain.adjustRelations('rovan_iii', { standing: 12, respect: 0, deterrence: 10, fear: 0 }, 'Formal Border Protocol');
+  const edgeAfterZero = getDirectedRelationship(sim.state, 'rovan_iii', 'eldar_garamov');
+  assert.equal(edgeAfterZero.respect, respectBefore, 'Explicit respect: 0 must not be overwritten by Math.round(standing * 0.5)');
+  assert.equal(edgeAfterZero.fear, fearBefore, 'Explicit fear: 0 must not be overwritten by Math.round(deterrence * 0.6)');
+
+  // Omitting respect/fear still derives them cleanly for backwards compatibility
+  brain.adjustRelations('rovan_iii', { standing: 10, deterrence: 10 }, 'Derived Test');
+  const edgeAfterDerived = getDirectedRelationship(sim.state, 'rovan_iii', 'eldar_garamov');
+  assert.equal(edgeAfterDerived.respect, respectBefore + 5, 'Omitted respect should still derive Math.round(standing * 0.5)');
+  assert.equal(edgeAfterDerived.fear, fearBefore + 6, 'Omitted fear should still derive Math.round(deterrence * 0.6)');
+
+  // 2) Promise lifecycle: active -> overdue -> broken & fulfilled
+  const prom1 = brain.recordPromise('rovan_iii', {
+    id: 'prom_grain_escort',
+    summary: 'Escort northern grain wagons safely through Frostgate before Day 6',
+    dueDay: 6,
+    day: 1,
+    category: 'trade'
+  });
+  assert.ok(prom1 && prom1.promiseId === 'prom_grain_escort');
+
+  const ledgerDay3 = brain.getPromiseLedger('rovan_iii', 3);
+  assert.equal(ledgerDay3.active.length, 1);
+  assert.equal(ledgerDay3.overdue.length, 0);
+
+  // Advance past dueDay (Day 9 > Day 6) -> transitions to overdue & prioritized in relevant memories
+  sim.state.meta.totalDaysElapsed = 8; // currentDay = 9
+  const ledgerDay9 = brain.getPromiseLedger('rovan_iii');
+  assert.equal(ledgerDay9.overdue.length, 1);
+  assert.equal(ledgerDay9.active.length, 0);
+  const memoriesDay9 = brain.getRelevantMemories('rovan_iii', 'grain escort', 5);
+  assert.ok(memoriesDay9.some(line => line.includes('Overdue Promise (due Day 6)')), 'Overdue promise must surface prominently in memory recall');
+
+  // 3) Prompt packet preserves explicit zero world metrics and surfaces promiseLedger + epistemicUncertainty
+  sim.state.economy.treasurySM = 0;
+  sim.state.economy.grainStoresT = 0;
+  sim.state.logistics.blackBanner.mobilizedStrength = 0;
+  const charRovan = brain.getCharacter('rovan_iii');
+  const packetOverdue = buildCognitivePromptPacket({
+    character: charRovan,
+    record: brain.getRecord('rovan_iii'),
+    simState: sim.state,
+    graph: sim.graph,
+    playerPrompt: 'Let us speak of our border terms.'
+  });
+  assert.equal(packetOverdue.worldContext.treasurySM, 0, 'Explicit 0 treasurySM must not be masked by || 38500');
+  assert.equal(packetOverdue.worldContext.grainStoresT, 0, 'Explicit 0 grainStoresT must not be masked by || 1900');
+  assert.equal(packetOverdue.worldContext.blackBannerReady, 0, 'Explicit 0 blackBannerReady must not be masked by || 200');
+  assert.equal(packetOverdue.relation.promiseLedger.overdue.length, 1);
+
+  const offlineOverdue = synthesizeOfflineDialogue(packetOverdue);
+  assert.equal(offlineOverdue.mode, 'OFFLINE_FALLBACK');
+  assert.equal(offlineOverdue.isLiveLLM, false);
+  assert.equal(offlineOverdue.isOfflineDeterministic, true);
+  assert.ok(offlineOverdue.reply_text.includes('overdue past Day 6'), 'Offline dialogue must reference overdue promises explicitly');
+
+  // 4) Epistemic uncertainty (rumor-only context) reflected honestly in offline dialogue
+  const rumorPacket = {
+    ...packetOverdue,
+    epistemicContext: {
+      ...packetOverdue.epistemicContext,
+      verifiedFacts: [],
+      unverifiedRumors: [{ summary: 'A masked courier rode south from Frostgate before dawn' }],
+      epistemicUncertainty: { verifiedFactCount: 0, rumorCount: 1, claimCount: 0, rumorOnly: true }
+    }
+  };
+  const offlineRumor = synthesizeOfflineDialogue(rumorPacket);
+  assert.ok(offlineRumor.reply_text.includes('unverified rumour'), 'Offline dialogue must distinguish unverified rumor from confirmed fact');
+
+  // 5) Resolving a promise as broken records broken_oath semantic belief + trust penalty + betrayalMemory
+  const trustBeforeBreak = getDirectedRelationship(sim.state, 'rovan_iii', 'eldar_garamov').trust;
+  const breakRes = brain.resolvePromise('rovan_iii', 'prom_grain_escort', 'broken', 9);
+  assert.equal(breakRes.ok, true);
+  assert.equal(brain.getPromiseLedger('rovan_iii').broken.length, 1);
+  assert.ok(getDirectedRelationship(sim.state, 'rovan_iii', 'eldar_garamov').trust < trustBeforeBreak);
+  assert.ok(brain.getRecord('rovan_iii').semanticMemories.some(sm => sm.beliefType === 'broken_oath' && sm.contradicted === true));
+
+  // 6) Resolving a promise as fulfilled records fulfilled_oath semantic belief + trust gain
+  brain.recordPromise('aliya_jamiyeva', {
+    id: 'prom_winter_ledger',
+    summary: 'Inspect Frostgate Exchange granary ledgers before snowfall',
+    dueDay: 14,
+    day: 9
+  });
+  const trustBeforeFulfill = getDirectedRelationship(sim.state, 'aliya_jamiyeva', 'eldar_garamov').trust;
+  const fulfillRes = brain.resolvePromise('aliya_jamiyeva', 'prom_winter_ledger', 'fulfilled', 10);
+  assert.equal(fulfillRes.ok, true);
+  assert.equal(brain.getPromiseLedger('aliya_jamiyeva').fulfilled.length, 1);
+  assert.ok(getDirectedRelationship(sim.state, 'aliya_jamiyeva', 'eldar_garamov').trust >= trustBeforeFulfill);
+});
+
+test('111. 365-Day Full-Year Campaign Stability, Bounded Buffers & Save/Reload Continuity', async () => {
+  const { validateSimulationInvariants } = await import('../game/living-realm.js');
+
+  const sim365 = new GameSimulation({ seed: 11101 });
+  const observedSeasons = new Set([sim365.state.weather.season]);
+  for (let month = 0; month < 12; month++) {
+    sim365.stepDay(30);
+    observedSeasons.add(sim365.state.weather.season);
+  }
+  sim365.stepDay(5); // Total = 365 days elapsed -> Campaign Day 366
+  observedSeasons.add(sim365.state.weather.season);
+
+  assert.equal(sim365.state.meta.totalDaysElapsed, 365);
+  assert.ok(observedSeasons.size >= 4, `Full 365-day year must cycle through all 4 seasons (observed: ${[...observedSeasons].join(', ')})`);
+
+  const inv365 = validateSimulationInvariants(sim365.state, sim365.graph);
+  assert.equal(inv365.ok, true, `365-day simulation invariants must hold cleanly: ${JSON.stringify(inv365.violations || [])}`);
+  assert.ok(Number.isFinite(sim365.state.economy.treasurySM), 'Treasury must remain finite after 365 days');
+  assert.ok(Number.isFinite(sim365.state.economy.debtSM) && sim365.state.economy.debtSM >= 0, 'Debt must remain finite and non-negative');
+  assert.ok(Number.isFinite(sim365.state.economy.grainStoresT) && sim365.state.economy.grainStoresT >= 0, 'Grain stores must remain finite and non-negative');
+  assert.ok((sim365.state.livingRealm.causalEvents || []).length <= 260, 'causalEvents must stay bounded over a full year');
+  assert.ok((sim365.state.chronicle || []).length <= 400, 'chronicle log must stay bounded over a full year');
+
+  // Verify clean save/reload round-trip after 365 days
+  const snap365 = sim365.exportSnapshot();
+  const reloaded = new GameSimulation({ seed: 11101 });
+  reloaded.importSnapshot(snap365);
+  assert.equal(reloaded.state.meta.totalDaysElapsed, 365);
+  assert.equal(reloaded.state.economy.treasurySM, sim365.state.economy.treasurySM);
+  assert.equal(reloaded.state.economy.grainStoresT, sim365.state.economy.grainStoresT);
+});
+
+
 
 

@@ -697,32 +697,99 @@ export function queueBuilding(economy, buildingId) {
   return { ok: true, message: `Charter issued: ${bp.name} begun (${bp.buildDays} days, ${bp.costSM.toLocaleString()} SM).` };
 }
 
-export function orderGrainImport(economy, tonnes = 350, state = null) {
+/**
+ * Authoritative non-mutating preview for a Goldmere / emergency mountain grain contract.
+ * Shared across orderGrainImport(), AI action validation, and War Council motion previews
+ * so projected tonnage, blockade caps (120 t), 1.65× tariff, and Silver Mark cost never diverge.
+ */
+export function previewGrainImportOrder(economy, tonnes = 350, state = null) {
   const qty = Number(tonnes);
+  const treasurySM = Math.round(Number(economy?.treasurySM ?? 0));
+  const currentGrainT = Number(economy?.grainStoresT ?? 0);
+  const pendingImportsT = Number(economy?.pendingGrainImportsT ?? 0);
+  const grainCapacityT = Number(economy?.grainCapacityT ?? 2600);
   if (!Number.isFinite(qty) || qty <= 0) {
-    return { ok: false, message: 'Grain order quantity must be a positive tonnage.' };
+    return {
+      ok: false,
+      requestedTonnes: 0,
+      effectiveTonnes: 0,
+      baseUnitPrice: Number(economy?.marketHistory?.goldmereGrainPrice || economy?.prices?.grain || 18),
+      unitPrice: Number(economy?.marketHistory?.goldmereGrainPrice || economy?.prices?.grain || 18),
+      blockadeTariffMult: 1.0,
+      costSM: 0,
+      treasurySM,
+      affordable: false,
+      allBlockaded: false,
+      corridorFlowPct: 100,
+      currentGrainT,
+      pendingImportsT,
+      grainCapacityT,
+      projectedAfterDeliveryT: Math.round(currentGrainT + pendingImportsT),
+      overflowRiskT: Math.max(0, Math.round(currentGrainT + pendingImportsT - grainCapacityT)),
+      reason: 'Grain order quantity must be a positive tonnage.'
+    };
   }
-  const cleanQty = Math.min(800, Math.round(qty));
+  const requestedTonnes = Math.min(800, Math.round(qty));
   const routes = state?.livingRealm?.tradeRoutes || [];
   const grainRoutes = routes.filter(r => r.criticalForDomain || (Array.isArray(r.nodes) && (r.nodes.includes('goldmere') || r.nodes.includes('frostgate'))));
   const allBlockaded = grainRoutes.length > 0 && grainRoutes.every(r => r.status === 'blockaded' || (r.currentFlowRatio ?? 1) <= 0.15);
-  const cappedQty = allBlockaded ? Math.min(cleanQty, 120) : cleanQty;
-  const priceMult = allBlockaded ? 1.65 : 1.0;
-  const unitPrice = (economy.marketHistory.goldmereGrainPrice || 18) * priceMult;
-  const costSM = Math.round(cappedQty * unitPrice);
-  if (economy.treasurySM < costSM) {
-    return { ok: false, message: `Insufficient funds for ${cappedQty} t Goldmere grain (${costSM.toLocaleString()} SM needed).` };
+  const corridorFlowRatio = grainRoutes.length > 0
+    ? grainRoutes.reduce((acc, r) => acc + Number(r.currentFlowRatio ?? 1), 0) / grainRoutes.length
+    : Number(economy?.tradeFlowMultiplier ?? 1);
+  const corridorFlowPct = Math.round(Math.max(0, Math.min(1, corridorFlowRatio)) * 100);
+  const effectiveTonnes = allBlockaded ? Math.min(requestedTonnes, 120) : requestedTonnes;
+  const blockadeTariffMult = allBlockaded ? 1.65 : 1.0;
+  const baseUnitPrice = Number(economy?.marketHistory?.goldmereGrainPrice || economy?.prices?.grain || 18);
+  const unitPrice = Number((baseUnitPrice * blockadeTariffMult).toFixed(2));
+  const costSM = Math.round(effectiveTonnes * (baseUnitPrice * blockadeTariffMult));
+  const affordable = treasurySM >= costSM;
+  const projectedAfterDeliveryT = Math.round(currentGrainT + pendingImportsT + effectiveTonnes);
+  const overflowRiskT = Math.max(0, projectedAfterDeliveryT - grainCapacityT);
+  return {
+    ok: affordable,
+    requestedTonnes,
+    effectiveTonnes,
+    baseUnitPrice,
+    unitPrice,
+    blockadeTariffMult,
+    costSM,
+    treasurySM,
+    affordable,
+    allBlockaded,
+    corridorFlowPct,
+    currentGrainT,
+    pendingImportsT,
+    grainCapacityT,
+    projectedAfterDeliveryT,
+    overflowRiskT,
+    reason: affordable
+      ? null
+      : `Insufficient funds for ${effectiveTonnes} t Goldmere grain (${costSM.toLocaleString()} SM needed, ${treasurySM.toLocaleString()} SM available).`
+  };
+}
+
+export function orderGrainImport(economy, tonnes = 350, state = null) {
+  const preview = previewGrainImportOrder(economy, tonnes, state);
+  if (!preview.ok) {
+    return {
+      ok: false,
+      tonnes: preview.effectiveTonnes,
+      costSM: preview.costSM,
+      blockaded: preview.allBlockaded,
+      message: preview.reason || 'Grain order could not be executed.'
+    };
   }
-  economy.treasurySM -= costSM;
-  economy.pendingGrainImportsT += cappedQty;
+  economy.treasurySM -= preview.costSM;
+  economy.pendingGrainImportsT += preview.effectiveTonnes;
   return {
     ok: true,
-    tonnes: cappedQty,
-    costSM,
-    blockaded: allBlockaded,
-    message: allBlockaded
-      ? `Major grain corridors blockaded — smuggled ${cappedQty} t mule-train grain via mountain tracks (${costSM.toLocaleString()} SM at 1.65× emergency tariff).`
-      : `Contracted ${cappedQty} t grain from Goldmere via Frostgate Exchange Yard (${costSM.toLocaleString()} SM).`
+    tonnes: preview.effectiveTonnes,
+    costSM: preview.costSM,
+    blockaded: preview.allBlockaded,
+    unitPrice: preview.unitPrice,
+    message: preview.allBlockaded
+      ? `Major grain corridors blockaded — smuggled ${preview.effectiveTonnes} t mule-train grain via mountain tracks (${preview.costSM.toLocaleString()} SM at 1.65× emergency tariff).`
+      : `Contracted ${preview.effectiveTonnes} t grain from Goldmere via Frostgate Exchange Yard (${preview.costSM.toLocaleString()} SM).`
   };
 }
 
