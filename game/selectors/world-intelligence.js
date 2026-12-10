@@ -18,7 +18,11 @@ import {
   STORY_CARDS,
   resolveLocationId
 } from '../canon-data.js';
-import { ALL_COGNITIVE_NPCS } from '../npc-dossiers.js';
+import {
+  ALL_COGNITIVE_NPCS,
+  getAuthoritativeCharacter,
+  getCharacterCapabilities
+} from '../npc-dossiers.js';
 import { ROUTE_EDGES } from '../province-graph.js';
 import { getDefaultExpandedWorld } from '../world-expansion.js';
 import {
@@ -45,15 +49,172 @@ for (const n of ALL_COGNITIVE_NPCS) {
 const SETTLEMENT_BY_ID = new Map(CANON_SETTLEMENTS.map(s => [s.id, s]));
 const POLITY_BY_ID = new Map(POLITIES.map(p => [p.id, p]));
 
-// WeakMap cache keyed by sim.state + tick + day + chronicle length to keep selectors fast and pure
+// WeakMap cache & telemetry keyed by sim.state (never serialized into save state)
 const SELECTOR_CACHE = new WeakMap();
+const SELECTOR_STATS = new WeakMap();
 
-function getCacheKey(sim, name, extra = '') {
+function getOrCreateStats(state) {
+  let st = SELECTOR_STATS.get(state);
+  if (!st) {
+    st = { hits: 0, misses: 0, bySelector: {} };
+    SELECTOR_STATS.set(state, st);
+  }
+  return st;
+}
+
+export function getSelectorCacheStats(sim) {
+  if (!sim?.state) return { hits: 0, misses: 0, bySelector: {} };
+  const st = getOrCreateStats(sim.state);
+  return {
+    hits: st.hits,
+    misses: st.misses,
+    bySelector: { ...st.bySelector }
+  };
+}
+
+export function invalidateSelectorCache(sim) {
+  if (!sim?.state) return;
+  const bucket = SELECTOR_CACHE.get(sim.state);
+  if (bucket) bucket.clear();
+}
+
+function sigClock(sim) {
+  const s = sim?.state;
+  return `${s?.meta?.totalDaysElapsed ?? 0}:${s?.meta?.hour ?? 0}:${s?.livingRealm?.tickCounter ?? 0}:${s?.weather?.season || ''}:${s?.weather?.isWinter ? 1 : 0}`;
+}
+
+function sigChronicle(sim) {
   const s = sim?.state;
   const lr = s?.livingRealm;
+  const log = s?.chronicleLog || s?.chronicle || [];
+  const cev = lr?.causalEvents || [];
+  const disp = lr?.pendingDispatches || [];
   const respSig = Object.entries(s?.dispatchResponses || {}).map(([k, v]) => `${k}:${v?.action}`).join(',');
-  const pactSig = (lr?.diplomaticPacts || []).map(p => `${p.id}:${p.status}`).join(',');
-  return `${name}::${s?.meta?.totalDaysElapsed ?? 0}:${s?.meta?.hour ?? 0}:${lr?.tickCounter ?? 0}:${(s?.chronicleLog || s?.chronicle || []).length}:${(lr?.causalEvents || []).length}:${(lr?.pendingDispatches || []).length}:${Object.keys(s?.logistics?.activeSieges || {}).length}:${s?.economy?.treasurySM ?? 0}:${respSig}:${pactSig}:${extra}`;
+  return `${log.length}:${log[0]?.eventId || log[0]?.text?.length || 0}:${cev.length}:${cev[0]?.id || ''}:${disp.length}:${disp[0]?.id || ''}:${respSig}:${sim?.domainRevisions?.chronicle ?? 0}`;
+}
+
+function sigEconomy(sim) {
+  const s = sim?.state;
+  const eco = s?.economy || {};
+  const popsSig = Array.isArray(eco.pops) ? eco.pops.map(p => `${Math.round(p.satisfaction ?? 0)}:${Math.round(p.count ?? 0)}`).join(',') : '';
+  return `${Math.round(eco.treasurySM ?? 0)}:${Math.round(eco.debtSM ?? 0)}:${Math.round(eco.grainStoresT ?? 0)}:${eco.taxRatePct ?? 10}:${eco.tradeFlowMultiplier ?? 1}:${eco.marketHistory?.goldmereGrainPrice ?? 0}:${eco.marketHistory?.ironvaleSteelPrice ?? 0}:${popsSig}:${sim?.domainRevisions?.economy ?? 0}`;
+}
+
+function sigRoutes(sim) {
+  const lr = sim?.state?.livingRealm;
+  const routeSig = (lr?.tradeRoutes || []).map(r => `${r.id}:${r.status}:${r.currentFlowRatio}:${r.disruptedDays || 0}`).join(',');
+  const dmgSig = Object.entries(lr?.corridorDamage || {}).map(([k, v]) => `${k}:${Math.round(v?.severity ?? v ?? 0)}`).join(',');
+  return `${routeSig}|${dmgSig}`;
+}
+
+function sigSiegeObj(sg) {
+  if (!sg) return '0';
+  return `${sg.active !== false ? 1 : 0}:${sg.daysElapsed || 0}:${Math.round(sg.wallIntegrityPct ?? 100)}:${Math.round(sg.timberSiegeWorksPct ?? 0)}:${Math.round(sg.defenderGranaryDays ?? 0)}:${sg.assaultReady ? 1 : 0}`;
+}
+
+function sigMilitary(sim) {
+  const s = sim?.state;
+  const lg = s?.logistics || {};
+  const bb = lg.blackBanner || {};
+  const pp = lg.playerParty || {};
+  const sieges = lg.activeSieges || {};
+  const siegeSig = Object.entries(sieges).map(([k, v]) => `${k}=${sigSiegeObj(v)}`).join(',');
+  const partySig = (s?.parties || []).map(p => `${p.id}:${p.currentNodeId || p.locationId || ''}:${p.supplyLineIntact ? 1 : 0}:${Math.round(p.strength ?? 0)}`).join(',');
+  return `${bb.mobilizedStrength ?? 0}:${Math.round(bb.morale ?? 0)}:${Math.round(bb.operationalFatigue ?? 0)}:${bb.wounded ?? 0}:${bb.permanentDeaths ?? 0}:${pp.locationId || ''}:${pp.supplyLineIntact ? 1 : 0}:${Math.round(pp.rationsDays ?? 0)}:${siegeSig}:${partySig}:${sim?.domainRevisions?.logistics ?? 0}`;
+}
+
+function sigPolitics(sim, light = false) {
+  const s = sim?.state;
+  const pol = s?.politics || {};
+  const lr = s?.livingRealm || {};
+  const elecSig = (pol.electors || []).map(e => `${e.id}:${Math.round(e.eldarSupport ?? 0)}:${e.leaning || ''}:${e.committed ? 1 : 0}`).join(',');
+  const pactSig = (lr.diplomaticPacts || []).map(p => `${p.id}:${p.status}:${p.breachedBy || ''}`).join(',');
+  const permSig = (pol.domainPermits || []).join(',');
+  const interSig = pol.activeFrontierInterception ? `${pol.activeFrontierInterception.id}:${pol.activeFrontierInterception.status || ''}` : '';
+  const flagsSig = Object.keys(pol.storyFlags || {}).filter(k => pol.storyFlags[k]).sort().join(',');
+  if (light) {
+    return `${permSig}|${pactSig}|${flagsSig}|${interSig}`;
+  }
+  const polStateSig = Object.values(lr.polityPolitics || {}).map(p => `${p.polityId}:${Math.round(p.legitimacy ?? 0)}:${Math.round(p.conspiracyPressure ?? 0)}:${Math.round(p.warExhaustion ?? 0)}:${Math.round(p.vassalLoyaltyAvg ?? 0)}`).join(',');
+  const anomSig = (pol.intelligenceAnomalies || []).map(a => `${a.id}:${a.status}`).join(',');
+  return `${elecSig}|${pactSig}|${permSig}|${interSig}|${flagsSig}|${polStateSig}|${anomSig}|${sim?.domainRevisions?.politics ?? 0}`;
+}
+
+function sigCharacter(sim, charId) {
+  const s = sim?.state;
+  const lr = s?.livingRealm || {};
+  const mem = s?.npcMemories?.[charId];
+  const ep = lr.npcEpistemic?.[charId];
+  const ag = lr.npcAgents?.[charId];
+  const memSig = mem
+    ? `${Math.round(mem.trust ?? 0)}:${Math.round(mem.standing ?? 0)}:${Math.round(mem.deterrence ?? 0)}:${Math.round(mem.respect ?? 0)}:${Math.round(mem.loyalty ?? 0)}:${Math.round(mem.affection ?? 0)}:${Math.round(mem.resentment ?? 0)}:${mem.turnCount ?? 0}:${(mem.episodic || []).length}:${(mem.episodic || []).map(e => `${e.resolved ? 1 : 0}${e.resolutionStatus || ''}`).join('')}:${(mem.semanticMemories || []).length}:${(mem.archiveLog || []).length}:${(mem.shortTerm || []).length}`
+    : 'none';
+  const epSig = ep
+    ? `${(ep.knownFacts || []).length}:${(ep.knownRumors || []).length}:${(ep.knownSecrets || []).length}:${ep.knownFacts?.[0]?.eventId || ''}:${ep.knownSecrets?.[0]?.eventId || ''}`
+    : 'none';
+  const agSig = ag
+    ? `${ag.locationId || ''}:${Math.round(ag.leverageScore ?? 0)}:${ag.lastActionDay || 0}:${ag.lastActionType || ''}:${(ag.goalStack || []).map(g => `${g.id}:${Math.round(g.weight ?? 0)}`).join(',')}`
+    : 'none';
+  const relEntries = [];
+  for (const edge of Object.values(lr.directedRelationships || {})) {
+    if (edge.fromId === charId || edge.toId === charId) {
+      relEntries.push(`${edge.fromId}>${edge.toId}:${Math.round(edge.trust ?? 0)},${Math.round(edge.loyalty ?? 0)},${Math.round(edge.affection ?? 0)},${Math.round(edge.respect ?? 0)},${Math.round(edge.fear ?? 0)},${Math.round(edge.rivalry ?? 0)},${(edge.activeModifiers || []).length}`);
+    }
+  }
+  return `${memSig}|${epSig}|${agSig}|${relEntries.join(';')}`;
+}
+
+function sigAllRelationships(sim) {
+  const rels = sim?.state?.livingRealm?.directedRelationships || {};
+  const parts = [];
+  for (const [k, e] of Object.entries(rels)) {
+    parts.push(`${k}:${Math.round(e.trust ?? 0)},${Math.round(e.loyalty ?? 0)},${Math.round(e.rivalry ?? 0)},${Math.round(e.respect ?? 0)}`);
+  }
+  return parts.join(';');
+}
+
+function sigSettlement(sim, locId) {
+  const s = sim?.state;
+  const st = s?.livingRealm?.settlementStates?.[locId];
+  const sg = s?.logistics?.activeSieges?.[locId];
+  const stSig = st
+    ? `${Math.round(st.unrest ?? 0)}:${Math.round(st.scarcityLevel ?? 0)}:${Math.round(st.garrisonReadiness ?? 0)}:${Math.round(st.tradeIntegrity ?? 0)}:${Math.round((st.harvestYieldRatio ?? 1) * 100)}:${st.foodBalanceT ?? 0}:${st.underSiege ? 1 : 0}`
+    : 'none';
+  const ppHere = s?.logistics?.playerParty?.locationId === locId ? 1 : 0;
+  return `${stSig}|${sigSiegeObj(sg)}|p${ppHere}`;
+}
+
+function sigAllSettlements(sim) {
+  const sts = sim?.state?.livingRealm?.settlementStates || {};
+  return Object.entries(sts).map(([id, st]) => `${id}:${Math.round(st.unrest ?? 0)},${Math.round(st.scarcityLevel ?? 0)},${Math.round(st.garrisonReadiness ?? 0)},${st.underSiege ? 1 : 0}`).join(';');
+}
+
+function getCacheKey(sim, name, extra = '') {
+  switch (name) {
+    case 'characterDossier':
+      return `${name}::${extra}::${sigClock(sim)}::${sigCharacter(sim, extra)}::${sigPolitics(sim, true)}`;
+    case 'locationDossier':
+      return `${name}::${extra}::${sigClock(sim)}::${sigSettlement(sim, extra)}::${sigRoutes(sim)}::${sigPolitics(sim, true)}`;
+    case 'economicSituation':
+      return `${name}::${sigClock(sim)}::${sigEconomy(sim)}::${sigRoutes(sim)}`;
+    case 'militarySituation':
+      return `${name}::${sigClock(sim)}::${sigMilitary(sim)}::${sigRoutes(sim)}`;
+    case 'politicalSituation':
+      return `${name}::${sigClock(sim)}::${sigPolitics(sim, false)}::${sigAllRelationships(sim)}`;
+    case 'royalDispatches':
+      return `${name}::${sigClock(sim)}::${sigPolitics(sim, true)}::${sigChronicle(sim)}`;
+    case 'chronicle':
+      return `${name}::${extra}::${sigClock(sim)}::${sigChronicle(sim)}`;
+    case 'continentalHouses':
+      return `${name}::${extra}::${sigClock(sim)}::${sigPolitics(sim, false)}`;
+    case 'atlasLayers':
+      return `${name}::${sigClock(sim)}::${sigMilitary(sim)}::${sigRoutes(sim)}::${sigAllSettlements(sim)}::${sigPolitics(sim, true)}`;
+    case 'locationsBrowser':
+      return `${name}::${extra}::${sigClock(sim)}::${sigAllSettlements(sim)}::${sigMilitary(sim)}`;
+    case 'dailyBriefing':
+    default:
+      return `${name}::${extra}::${sigClock(sim)}::${sigEconomy(sim)}::${sigMilitary(sim)}::${sigPolitics(sim, false)}::${sigChronicle(sim)}`;
+  }
 }
 
 function memoize(sim, name, extra, computeFn) {
@@ -63,10 +224,18 @@ function memoize(sim, name, extra, computeFn) {
     bucket = new Map();
     SELECTOR_CACHE.set(sim.state, bucket);
   }
+  const stats = getOrCreateStats(sim.state);
+  if (!stats.bySelector[name]) stats.bySelector[name] = { hits: 0, misses: 0 };
   const key = getCacheKey(sim, name, extra);
-  if (bucket.has(key)) return bucket.get(key);
+  if (bucket.has(key)) {
+    stats.hits++;
+    stats.bySelector[name].hits++;
+    return bucket.get(key);
+  }
+  stats.misses++;
+  stats.bySelector[name].misses++;
   const val = computeFn();
-  if (bucket.size > 64) bucket.clear();
+  if (bucket.size > 96) bucket.clear();
   bucket.set(key, val);
   return val;
 }
@@ -126,7 +295,7 @@ function extractEntityReferences(text, explicitEntities = []) {
     if (POLITY_BY_ID.has(id)) polityIds.add(id);
   }
 
-  for (const c of CANON_CHARACTERS) {
+  for (const c of ALL_COGNITIVE_NPCS) {
     const full = c.name.toLowerCase();
     const first = full.split(' ')[0];
     if (hasWordPhrase(hay, full) || (first.length >= 5 && hasWordPhrase(hay, first))) {
@@ -431,7 +600,7 @@ export function selectRoyalDispatches(sim) {
 
     // Resolve real polity ruler / named sender from origin settlement or text + attach persistent dispatch responses
     const rulersByPolity = new Map();
-    for (const c of CANON_CHARACTERS) {
+    for (const c of ALL_COGNITIVE_NPCS) {
       if (!c.polityId || c.id === 'eldar_garamov') continue;
       if (!rulersByPolity.has(c.polityId) || c.playableStart || /king|queen|emperor|empress|khagan|archon|lord|marshal/i.test(c.title || '')) {
         if (!rulersByPolity.get(c.polityId)?.playableStart) rulersByPolity.set(c.polityId, c);
@@ -479,7 +648,7 @@ export function selectPoliticalSituation(sim) {
     const polMap = lr?.polityPolitics || {};
 
     const rulersByPolity = {};
-    for (const c of CANON_CHARACTERS) {
+    for (const c of ALL_COGNITIVE_NPCS) {
       if (!c.polityId) continue;
       if (!rulersByPolity[c.polityId]) rulersByPolity[c.polityId] = c;
       if (c.playableStart || /king|queen|emperor|grand duke|khagan|archon|lord/i.test(c.title || '')) {
@@ -770,8 +939,9 @@ export function selectMilitarySituation(sim) {
 export function selectCharacterDossier(sim, characterId) {
   return memoize(sim, 'characterDossier', String(characterId || ''), () => {
     const s = sim?.state;
-    const character = CHAR_BY_ID.get(characterId);
-    if (!character) return unavailable(`No canonical record exists for character "${characterId}".`);
+    const character = getAuthoritativeCharacter(characterId) || CHAR_BY_ID.get(characterId);
+    if (!character) return unavailable(`No registered record exists for character "${characterId}".`);
+    const capabilities = getCharacterCapabilities(characterId, s);
 
     const lr = s?.livingRealm;
     const pol = POLITY_BY_ID.get(character.polityId) || null;
@@ -1018,6 +1188,7 @@ export function selectCharacterDossier(sim, characterId) {
         episodic: episodicMemories.length ? episodicMemories : unavailable('No recent episodic interactions recorded yet.')
       },
       politicalStanding,
+      capabilities,
       matchedCards,
       storySections
     };
@@ -1284,7 +1455,7 @@ export function selectLocationDossier(sim, locationId) {
     // Present canonical characters
     const presentIds = new Set(settlement.presentCharacters || []);
     if (isCanonical) {
-      for (const c of CANON_CHARACTERS) {
+      for (const c of ALL_COGNITIVE_NPCS) {
         if (c.locationId === settlement.id) presentIds.add(c.id);
       }
     }
@@ -1737,7 +1908,7 @@ export function selectFilteredChronicle(sim, filters = {}) {
 
     // Build filter option facets strictly from entities actually referenced or canonical core
     const facetPolities = POLITIES.map(p => ({ id: p.id, name: p.name }));
-    const facetCharacters = CANON_CHARACTERS.map(c => ({ id: c.id, name: c.name }));
+    const facetCharacters = ALL_COGNITIVE_NPCS.map(c => ({ id: c.id, name: c.name }));
     const facetLocations = CANON_SETTLEMENTS.map(st => ({ id: st.id, name: st.name }));
 
     const filtered = combined.filter(entry => {

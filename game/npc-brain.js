@@ -1,12 +1,12 @@
 /**
- * Module 5.1 & Stage 4 (v2.0): Cognitive NPC Engine (54 Profiles · 7 Axes · 3-Tier Memory)
+ * Module 5.1 & Stage 4 (v2.1): Cognitive NPC Engine (99 Unified Profiles · 7 Axes · 3-Tier Memory)
  * Zero external API keys required for deterministic offline play; seamlessly pairs
  * with live multi-provider AI when running locally.
- *   - Supports all 42 Canonical NPCs + 12 Regional Leaders (54 total)
+ *   - Supports all 87 Canonical Characters + 12 Regional Leaders (99 unified cognitive NPCs)
  *   - Isolated Per-NPC 3-Tier Memory:
  *       1. Short-Term Buffer (last 8 verbatim exchanges)
- *       2. Episodic Promise & Event Ledger (promises, deadlines, disputes, evidence)
- *       3. Long-Term Rolling Summary (auto-compressed every 12 turns)
+ *       2. Episodic Promise, Grievance & Event Ledger (promises, deadlines, betrayals, evidence)
+ *       3. Long-Term Rolling Summary & Consolidated Semantic Beliefs
  *   - 7-Axis Relationships: trust, standing, deterrence, respect, loyalty, affection, resentment
  *   - Anti-Loop Topic Registry so resolved conversations never repeat verbatim
  */
@@ -302,38 +302,56 @@ export class CognitiveNPCBrain {
       return hits * 3.2;
     };
 
-    const recencyBoost = (day) => {
+    const recencyBoost = (day, salience = 0.6) => {
       const age = Math.max(0, currentDay - (Number(day) || 1));
-      return Math.max(0, 2.2 - age * 0.045);
+      // Major historical events (broken oaths, betrayals, defeats, vows: salience >= 0.80) retain lasting recall past 30+ days
+      if (salience >= 0.8) {
+        return Math.max(0.85, 2.2 - age * 0.02);
+      }
+      return Math.max(0, 2.0 - age * 0.065);
     };
 
-    // 1. Episodic memories (promises, disputes, events, exchanges)
+    // 1. Episodic memories (promises, grievances, betrayals, disputes, events, exchanges)
     for (const m of (rec.episodic || [])) {
       const summary = String(m.summary || '').trim();
       if (!summary) continue;
       // Strict fail-closed epistemic secret boundary (even when sourceEventId is missing)
       if (!this._isSecretMemoryAllowed(m, charId, knownSecretIds)) continue;
 
+      const kindUp = String(m.kind || '').toUpperCase();
       const salience = Number(m.salience ?? m.importance ?? 0.6);
       const emo = Math.abs(Number(m.emotionalImpact ?? 0));
       const day = Number(m.day ?? m.issuedDay ?? 1);
-      const isUnresolvedPromise = String(m.kind || '').toUpperCase() === 'PROMISE' && !m.resolved;
-      const isBrokenPromise = m.resolutionStatus === 'broken' || String(m.kind || '').toUpperCase() === 'BROKEN_PROMISE';
+      const isUnresolvedPromise = kindUp === 'PROMISE' && !m.resolved;
+      const isBrokenPromise = m.resolutionStatus === 'broken' || kindUp === 'BROKEN_PROMISE' || kindUp === 'DIPLOMATIC_PACT_BREACHED';
+      const isGrievanceOrBetrayal = isBrokenPromise || kindUp === 'BETRAYAL' || kindUp === 'GRIEVANCE' || kindUp === 'MILITARY_DEFEAT_SHOCK' || /betray|breach|oath-breach|defeat|marriage promise/i.test(summary);
+      const isCasualGreeting = salience <= 0.45 && emo <= 0.15 && !isUnresolvedPromise && !isGrievanceOrBetrayal;
       const resolvedPenalty = m.resolved && !isBrokenPromise ? -1.8 : 0;
       const actorOverlapBoost = Array.isArray(m.actorIds) && m.actorIds.includes('eldar_garamov') && m.actorIds.includes(charId) ? 0.65 : 0.25;
       const kw = scoreTextMatch(`${summary} ${m.kind || ''} ${m.topicCategory || ''} ${(m.tags || []).join(' ')}`);
-      const score = kw + salience * 4.0 + emo * 2.5 + recencyBoost(day) + actorOverlapBoost + (isUnresolvedPromise ? 4.4 : 0) + (isBrokenPromise ? 2.6 : 0) + resolvedPenalty;
+      const score = kw
+        + salience * 4.4
+        + emo * 2.6
+        + recencyBoost(day, isGrievanceOrBetrayal ? Math.max(salience, 0.85) : salience)
+        + actorOverlapBoost
+        + (isUnresolvedPromise ? 4.4 : 0)
+        + (isBrokenPromise ? 3.2 : 0)
+        + (isGrievanceOrBetrayal && !isBrokenPromise ? 2.0 : 0)
+        + (isCasualGreeting ? -1.4 : 0)
+        + resolvedPenalty;
       const statusLabel = isUnresolvedPromise
         ? ' · Unresolved Promise'
         : isBrokenPromise
           ? ' · Broken Oath'
-          : m.resolutionStatus === 'fulfilled'
-            ? ' · Fulfilled Promise'
-            : m.epistemicStatus === 'claim'
-              ? ' · Claim'
-              : m.epistemicStatus === 'rumor'
-                ? ' · Rumor'
-                : '';
+          : isGrievanceOrBetrayal
+            ? ' · Lasting Grievance'
+            : m.resolutionStatus === 'fulfilled'
+              ? ' · Fulfilled Promise'
+              : m.epistemicStatus === 'claim'
+                ? ' · Claim'
+                : m.epistemicStatus === 'rumor'
+                  ? ' · Rumor'
+                  : '';
       candidates.push({
         score,
         day,

@@ -1,7 +1,8 @@
 /**
- * Module 5.1B: 84-Character 24-Trait Cognitive Identity Dossiers & 12 Regional Leaders
- * Provides deep speaking cadence, vocabulary, moral red lines, rivalries, secrets,
- * and hourly district schedules across all 72 Canonical NPCs + 12 Regional Leaders.
+ * Module 5.1B: Authoritative 99-Character Cognitive Identity & Capability Registry
+ * Unifies all 87 Canonical Characters + 12 Regional Leaders (99 total, zero overlap),
+ * defining explicit capability flags, speaking cadence, vocabulary, moral red lines,
+ * rivalries, secrets, and hourly district schedules.
  */
 
 import { CANON_CHARACTERS, EXTENDED_ART_ASSETS, CHARACTER_28_ART_ASSETS } from './canon-data.js';
@@ -1518,3 +1519,74 @@ export function getFullCharacterProfile(character, simState = null) {
 }
 
 export const ALL_COGNITIVE_NPCS = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
+
+const CANON_ID_SET = new Set(CANON_CHARACTERS.map(c => c.id));
+const REGIONAL_LEADER_ID_SET = new Set(REGIONAL_LEADERS_12.map(c => c.id));
+
+/**
+ * Authoritative unified character lookup & capability registry across the entire game.
+ * Guarantees every searchable character resolves cleanly across dossiers, parley,
+ * relationships, memory, and Living Realm systems with explicit capability boundaries.
+ */
+export const CHARACTER_BY_ID_MAP = new Map(ALL_COGNITIVE_NPCS.map(c => [c.id, c]));
+
+export const CHARACTER_CAPABILITY_REGISTRY = Object.freeze(
+  Object.fromEntries(
+    ALL_COGNITIVE_NPCS.map(c => {
+      const isCanonical = CANON_ID_SET.has(c.id);
+      const isRegionalLeader = REGIONAL_LEADER_ID_SET.has(c.id);
+      const isPlayerDefault = c.id === 'eldar_garamov';
+      return [
+        c.id,
+        Object.freeze({
+          id: c.id,
+          name: c.name,
+          polityId: c.polityId || 'independent',
+          locationId: c.locationId || null,
+          registryTier: isRegionalLeader ? 'regional_leader' : 'canonical',
+          isCanonical,
+          isRegionalLeader,
+          isGenerated: false,
+          hasCognitiveProfile: true,
+          hasPersistentMemory: true,
+          canFullParley: !isPlayerDefault,
+          searchable: true
+        })
+      ];
+    })
+  )
+);
+
+export function getAuthoritativeCharacter(charId) {
+  if (!charId) return null;
+  return CHARACTER_BY_ID_MAP.get(charId) || null;
+}
+
+export function getCharacterCapabilities(charId, simState = null) {
+  const base = CHARACTER_CAPABILITY_REGISTRY[charId];
+  if (!base) return null;
+  const lr = simState?.livingRealm;
+  const hasAutonomousAgent = Boolean(lr?.npcAgents?.[charId]);
+  const hasEpistemicBoundary = Boolean(lr?.npcEpistemic?.[charId]);
+  return {
+    ...base,
+    canAutonomousDecide: hasAutonomousAgent,
+    hasEpistemicBoundary
+  };
+}
+
+export function getCharacterRegistrySummary(simState = null) {
+  const lr = simState?.livingRealm;
+  const autonomousAgentIds = lr?.npcAgents ? Object.keys(lr.npcAgents) : [];
+  return {
+    totalRegistered: ALL_COGNITIVE_NPCS.length,
+    canonicalCount: CANON_CHARACTERS.length,
+    regionalLeaderCount: REGIONAL_LEADERS_12.length,
+    overlapCount: CANON_CHARACTERS.filter(c => REGIONAL_LEADER_ID_SET.has(c.id)).length,
+    fullParleyCount: ALL_COGNITIVE_NPCS.filter(c => c.id !== 'eldar_garamov').length,
+    persistentMemoryCount: ALL_COGNITIVE_NPCS.length,
+    autonomousAgentCount: autonomousAgentIds.length,
+    autonomousAgentIds
+  };
+}
+

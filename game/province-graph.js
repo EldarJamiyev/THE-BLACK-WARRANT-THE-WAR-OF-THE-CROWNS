@@ -358,6 +358,7 @@ export class ProvinceGraph {
       blockadedPorts = null,
       roadConditions = null,
       congestionMap = null,
+      corridorDamage = null,
       partyArchetype = null,
       allowMountainPassesInBlizzard = true
     } = options;
@@ -371,7 +372,8 @@ export class ProvinceGraph {
     const goal = this.nodes.get(goalId);
     const startNode = this.nodes.get(startId);
 
-    const canUseDailyCache = !blockedEdges && !blockadedPorts && !roadConditions && !congestionMap && !partyArchetype;
+    const hasCorridorDmg = Boolean(corridorDamage && Object.keys(corridorDamage).length > 0);
+    const canUseDailyCache = !blockedEdges && !blockadedPorts && !roadConditions && !congestionMap && !hasCorridorDmg && !partyArchetype;
     let cacheKey = '';
     if (canUseDailyCache && this.dailyPathCache) {
       const bSig = blockedNodes && blockedNodes.size
@@ -458,6 +460,10 @@ export class ProvinceGraph {
         }
 
         const unlawfulStep = crossingIntoDomain && polityId !== 'garamov_domain' && !hasDomainPermit;
+        const nodeDmgSeverity = hasCorridorDmg
+          ? Math.max(Number(corridorDamage[current]?.severity || 0), Number(corridorDamage[nextId]?.severity || 0))
+          : 0;
+        const bridgeDelayCost = nodeDmgSeverity > 0 ? Math.round((nodeDmgSeverity / 100) * edge.distanceKm * 0.9) : 0;
         const stepCost = this.computeEdgeStepCost(edge, {
           isWinter,
           season,
@@ -466,7 +472,7 @@ export class ProvinceGraph {
           roadConditions,
           congestionMap,
           partyArchetype
-        }) + (unlawfulStep ? 250 : 0);
+        }) + bridgeDelayCost + (unlawfulStep ? 250 : 0);
 
         const tentativeG = currG + stepCost;
         const prevBestG = gScore.get(nextId);

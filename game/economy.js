@@ -518,10 +518,11 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng) {
     logistics.blackBanner.tacticalDisciplineBonus = 0.08;
   }
 
-  // Daily civilian grain consumption (6,200 t/yr = ~17.0 t/day; local harvest supplies ~62% in open season, 18% in winter)
+  // Daily civilian grain consumption (6,200 t/yr = ~17.0 t/day; local harvest supplies ~62% in open season, 18% in winter, modulated by live harvest yield)
   const openingT = Number(Math.max(0, Number(economy.grainStoresT || 0)).toFixed(2));
   const civilianConsumptionT = Number((economy.annualGrainNeedT / 365).toFixed(2));
-  const localProductionT = Number((isWinter ? civilianConsumptionT * 0.18 : civilianConsumptionT * 0.62).toFixed(2));
+  const harvestMod = Math.max(0.4, Math.min(1.3, Number(economy.localHarvestMultiplier ?? 1.0)));
+  const localProductionT = Number(((isWinter ? civilianConsumptionT * 0.18 : civilianConsumptionT * 0.62) * harvestMod).toFixed(2));
   // Granary storage spoilage (~0.08% daily in winter/damp unless mitigated by Winter Reserve Granary Vault ['granary_vault' / 'winter_granary'])
   const hasGranaryVault = hasCompletedBuilding(economy, 'granary_vault');
   const spoilageRate = hasGranaryVault ? (isWinter ? 0.0002 : 0.0001) : (isWinter ? 0.0008 : 0.0004);

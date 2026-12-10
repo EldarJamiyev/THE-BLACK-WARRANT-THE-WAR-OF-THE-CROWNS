@@ -167,13 +167,33 @@ export class GameSimulation {
     this.lastCommandResult = null;
     this._lastDecreeOk = false;
     this._dirtyMask = DIRTY_ALL;
+    this.domainRevisions = {
+      clock: 0,
+      economy: 0,
+      logistics: 0,
+      politics: 0,
+      dynasty: 0,
+      npc: 0,
+      chronicle: 0,
+      map: 0
+    };
     this.listeners = new Set();
 
     this.state = this.createInitialState(options);
   }
 
   markDirty(mask = DIRTY_ALL) {
-    this._dirtyMask = (this._dirtyMask || 0) | (mask || 0);
+    const bits = mask || 0;
+    this._dirtyMask = (this._dirtyMask || 0) | bits;
+    if (!this.domainRevisions) return;
+    if (bits & DIRTY_CLOCK) this.domainRevisions.clock++;
+    if (bits & DIRTY_ECONOMY) this.domainRevisions.economy++;
+    if (bits & DIRTY_LOGISTICS) this.domainRevisions.logistics++;
+    if (bits & DIRTY_POLITICS) this.domainRevisions.politics++;
+    if (bits & DIRTY_DYNASTY) this.domainRevisions.dynasty++;
+    if (bits & DIRTY_NPC) this.domainRevisions.npc++;
+    if (bits & DIRTY_CHRONICLE) this.domainRevisions.chronicle++;
+    if (bits & DIRTY_MAP) this.domainRevisions.map++;
   }
 
   consumeDirtyMask() {
@@ -505,6 +525,7 @@ export class GameSimulation {
           isBlizzard: s.weather.season === 'Deep Winter' && (s.weather.northSnowFront || 0) >= 0.85,
           isMudOrFlood: s.weather.season === 'Late Winter',
           roadConditions: s.worldExpansion?.roadConditions || null,
+          corridorDamage: s.livingRealm?.corridorDamage || null,
           partyArchetype
         });
         if (plan && plan.path.length > 1) {

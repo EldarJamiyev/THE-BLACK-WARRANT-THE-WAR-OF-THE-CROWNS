@@ -639,6 +639,24 @@ export function buildCognitivePromptPacket({
     ? [...rankedMemories, ...recalledLines].slice(0, 8)
     : [...recalledLines, ...topSemantic.map(s => `[Belief] ${s.summary}`), ...(record?.memories || []).slice(0, 4)].slice(0, 8);
 
+  const activePactsForSpeaker = (lr?.diplomaticPacts || [])
+    .filter(p => p.status === 'active' && Array.isArray(p.parties) && p.parties.includes(resolvedChar?.polityId))
+    .map(p => ({ id: p.id, type: p.type, label: p.label, parties: p.parties, expiresDay: p.expiresDay }));
+  const breachedPactsAgainstSpeaker = (lr?.diplomaticPacts || [])
+    .filter(p => p.status === 'breached' && Array.isArray(p.parties) && p.parties.includes(resolvedChar?.polityId))
+    .map(p => ({ id: p.id, label: p.label, breachedBy: p.breachedBy, breachedDay: p.breachedDay }));
+  const unresolvedPromises = topEpisodic
+    .filter(e => String(e.kind || '').toUpperCase() === 'PROMISE' && !e.resolved)
+    .map(e => ({ day: e.day ?? 1, summary: e.summary }));
+
+  const stakesList = [];
+  if (localSeatCondition?.underSiege) stakesList.push(`Seat ${localSeatCondition.name} is actively under siege`);
+  if ((localSeatCondition?.scarcityLevel || 0) >= 35) stakesList.push(`Local scarcity at ${localSeatCondition.name} (${localSeatCondition.scarcityLevel}%)`);
+  if (disruptedCorridors.length) stakesList.push(`Disrupted trade corridors: ${disruptedCorridors.slice(0, 2).join('; ')}`);
+  if (breachedPactsAgainstSpeaker.length) stakesList.push(`Unanswered treaty breach (${breachedPactsAgainstSpeaker[0].label})`);
+  if (unresolvedPromises.length) stakesList.push(`Unfulfilled prior pledge: ${unresolvedPromises[0].summary.slice(0, 80)}`);
+  if (!stakesList.length) stakesList.push('Succession alignment ahead of the four-of-seven Elector threshold in Valedorn');
+
   return {
     speaker: {
       id: resolvedChar?.id,
@@ -646,6 +664,7 @@ export function buildCognitivePromptPacket({
       title: resolvedChar?.title,
       role: resolvedChar?.role || '',
       polityId: resolvedChar?.polityId,
+      locationId: resolvedChar?.locationId || null,
       toneTag: resolvedChar?.toneTag || 'Compact Envoy',
       pitchHz: resolvedChar?.pitchHz || 130,
       voice: resolvedChar?.voice || '',
@@ -655,6 +674,7 @@ export function buildCognitivePromptPacket({
       hiddenThought: resolvedChar?.hiddenThought,
       coreSecret: resolvedChar?.coreSecret || '',
       redLines: resolvedChar?.redLines || '',
+      unwillingToReveal: [resolvedChar?.coreSecret, resolvedChar?.redLines].filter(Boolean),
       fears: resolvedChar?.fears || '',
       rivalries: resolvedChar?.rivalries || '',
       personality: resolvedChar?.personality || {},
@@ -662,6 +682,7 @@ export function buildCognitivePromptPacket({
       voiceProfile: agentProfile?.voiceProfile || null,
       activeGoals: (agentProfile?.goalStack || []).slice(0, 3),
       lastAutonomousAction: agentProfile?.lastAction || null,
+      lastDecisionReasoning: agentProfile?.lastDecisionReasoning || null,
       leverageScore: agentProfile?.leverageScore ?? null
     },
     relation: {
@@ -675,7 +696,13 @@ export function buildCognitivePromptPacket({
       rivalry: directedEdge?.rivalry ?? record?.resentment ?? 10,
       resentment: record?.resentment ?? 10,
       bondType: directedEdge?.bondType || 'diplomatic_peer',
+      betrayalMemory: directedEdge?.betrayalMemory || null,
       activeModifiers: (directedEdge?.activeModifiers || []).slice(0, 5),
+      activeCommitments: {
+        activePacts: activePactsForSpeaker,
+        unresolvedPromises,
+        breachedPacts: breachedPactsAgainstSpeaker
+      },
       recentMemories: mergedRecentMemories,
       shortTermTurns: (record?.shortTerm || []).slice(-8),
       episodicPromises: topEpisodic,
@@ -691,6 +718,7 @@ export function buildCognitivePromptPacket({
       personalSecrets,
       claimsAndSuspicions,
       localSeatCondition,
+      whatIsAtStake: stakesList,
       relevantCausalEvents
     },
     worldContext: {
@@ -978,7 +1006,11 @@ export function synthesizeOfflineDialogue(packet) {
   const topGoal = speaker.activeGoals?.[0]?.label || '';
   const topSemanticMem = relation?.semanticMemories?.[0]?.summary || '';
   let memoryClause = '';
-  if (brokenOathBelief?.summary) {
+  const betrayalRec = relation?.betrayalMemory;
+  if (betrayalRec?.reason && (!brokenOathBelief?.summary || (betrayalRec.lastDay || 0) >= (brokenOathBelief.day || 0))) {
+    dTrust = Math.min(dTrust, 1);
+    memoryClause = ` (No courtesy erases Day ${betrayalRec.lastDay || 1}: ${betrayalRec.reason}.)`;
+  } else if (brokenOathBelief?.summary) {
     dTrust = Math.min(dTrust, 0);
     memoryClause = ` (I have not forgotten the broken pledge: ${brokenOathBelief.summary.replace(/^\[[^\]]+\]\s*/, '').slice(0, 110)}.)`;
   } else if (unresolvedPromise?.summary && !line.includes(unresolvedPromise.summary.slice(0, 24))) {
@@ -995,6 +1027,8 @@ export function synthesizeOfflineDialogue(packet) {
 
   return {
     source: 'offline_cognitive_engine',
+    engineKind: 'deterministic_rule_engine',
+    isLiveLLM: false,
     mode: 'OFFLINE_FALLBACK',
     provider: 'offline',
     archetype,

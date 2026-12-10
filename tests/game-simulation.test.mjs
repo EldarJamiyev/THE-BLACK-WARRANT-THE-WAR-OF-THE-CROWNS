@@ -5209,6 +5209,338 @@ test('90. Rich Visual Chronicle Save Cards, Watch Lighting Toggle & Duplicate/De
   assert.ok(overlayHtml.includes('data-overlay="watchLighting"'), 'Atlas overlays must expose toggleable Watch Lighting');
 });
 
+test('91. Domain-Scoped Selector Cache Invalidation & Selective Memoization Preservation (Zero Stale Intelligence)', async () => {
+  const {
+    selectCharacterDossier,
+    selectEconomicSituation,
+    selectLocationDossier,
+    selectMilitarySituation,
+    getSelectorCacheStats,
+    invalidateSelectorCache
+  } = await import('../game/selectors/world-intelligence.js');
+  const { recordDirectedRelationshipDelta, writeNpcEpisodicMemory } = await import('../game/living-realm.js');
+
+  const sim = new GameSimulation({ seed: 91001 });
+  invalidateSelectorCache(sim);
+
+  // Prime caches without advancing campaign clock
+  const d1 = selectCharacterDossier(sim, 'elsbeth_goldmere');
+  const e1 = selectEconomicSituation(sim);
+  const s1 = getSelectorCacheStats(sim);
+  assert.equal(s1.bySelector.characterDossier.misses, 1);
+  assert.equal(s1.bySelector.economicSituation.misses, 1);
+
+  // Second read with no mutation must hit cache cleanly
+  selectCharacterDossier(sim, 'elsbeth_goldmere');
+  selectEconomicSituation(sim);
+  const s2 = getSelectorCacheStats(sim);
+  assert.equal(s2.bySelector.characterDossier.hits, 1);
+  assert.equal(s2.bySelector.economicSituation.hits, 1);
+
+  // Mutate ONLY Elsbeth's directed trust (without advancing day/hour or changing treasury)
+  const beforeTrust = d1.relationships.find(r => r.otherId === 'eldar_garamov')?.outgoing?.trust;
+  recordDirectedRelationshipDelta(sim.state, 'elsbeth_goldmere', 'eldar_garamov', { trust: 9 });
+  const d2 = selectCharacterDossier(sim, 'elsbeth_goldmere');
+  const afterTrust = d2.relationships.find(r => r.otherId === 'eldar_garamov')?.outgoing?.trust;
+  assert.notEqual(afterTrust, beforeTrust, 'Character dossier must reflect trust change immediately without clock advance');
+
+  // Unrelated economic selector must STILL hit cache
+  selectEconomicSituation(sim);
+  const s3 = getSelectorCacheStats(sim);
+  assert.equal(s3.bySelector.economicSituation.hits, 2, 'Unrelated relationship mutation must NOT invalidate economicSituation');
+
+  // Mutate ONLY treasurySM (without advancing day/hour)
+  sim.state.economy.treasurySM += 2500;
+  const e2 = selectEconomicSituation(sim);
+  assert.equal(e2.treasurySM, e1.treasurySM + 2500, 'Economic selector must reflect treasury mutation immediately');
+  // Unrelated character dossier must STILL hit cache
+  selectCharacterDossier(sim, 'elsbeth_goldmere');
+  const s4 = getSelectorCacheStats(sim);
+  assert.equal(s4.bySelector.characterDossier.hits, 2, 'Treasury mutation must NOT invalidate characterDossier');
+
+  // Mutate NPC episodic memory without advancing clock -> dossier must invalidate & return new memory
+  writeNpcEpisodicMemory(sim.state, 'elsbeth_goldmere', {
+    day: 1,
+    kind: 'PROMISE',
+    summary: 'Eldar pledged escorts along the Blackfen river barges.',
+    salience: 0.88
+  });
+  const d3 = selectCharacterDossier(sim, 'elsbeth_goldmere');
+  assert.ok(
+    Array.isArray(d3.memories.episodic) && d3.memories.episodic.some(m => String(typeof m === 'string' ? m : (m?.summary || m?.text || '')).includes('Blackfen river barges')),
+    'Character dossier must invalidate immediately on new episodic memory write'
+  );
+
+  // Mutate an active siege's internal progress (wallIntegrityPct) without changing activeSieges key count or clock
+  sim.state.logistics.activeSieges.frostgate = {
+    settlementId: 'frostgate',
+    settlementName: 'Frostgate',
+    active: true,
+    daysElapsed: 3,
+    wallIntegrityPct: 88,
+    timberSiegeWorksPct: 25,
+    defenderGranaryDays: 24,
+    assaultReady: false
+  };
+  const m1 = selectMilitarySituation(sim);
+  const loc1 = selectLocationDossier(sim, 'frostgate');
+  sim.state.logistics.activeSieges.frostgate.wallIntegrityPct = 46;
+  sim.state.logistics.activeSieges.frostgate.assaultReady = true;
+  const m2 = selectMilitarySituation(sim);
+  const loc2 = selectLocationDossier(sim, 'frostgate');
+  assert.notEqual(m1, m2, 'Military selector must invalidate when active siege wallIntegrityPct changes');
+  assert.notEqual(loc1, loc2, 'Location dossier must invalidate when active siege state changes');
+});
+
+test('92. Authoritative 99-Character Capability Registry Consistency Across All Modules', async () => {
+  const {
+    ALL_COGNITIVE_NPCS,
+    REGIONAL_LEADERS_12,
+    getAuthoritativeCharacter,
+    getCharacterCapabilities,
+    getCharacterRegistrySummary
+  } = await import('../game/npc-dossiers.js');
+  const { selectCharacterDossier } = await import('../game/selectors/world-intelligence.js');
+  const { getDirectedRelationship, ensureNpcEpistemicRecord } = await import('../game/living-realm.js');
+  const { CognitiveNPCBrain } = await import('../game/npc-brain.js');
+
+  const sim = new GameSimulation({ seed: 92001 });
+  const summary = getCharacterRegistrySummary(sim.state);
+  assert.equal(summary.totalRegistered, 99);
+  assert.equal(summary.canonicalCount, 87);
+  assert.equal(summary.regionalLeaderCount, 12);
+  assert.equal(summary.overlapCount, 0);
+  assert.equal(summary.fullParleyCount, 98);
+  assert.ok(summary.autonomousAgentCount >= 18);
+
+  const brain = new CognitiveNPCBrain(sim.state);
+  // Every single registered character (all 87 canonical + all 12 regional leaders) must resolve everywhere
+  for (const ch of ALL_COGNITIVE_NPCS) {
+    assert.ok(getAuthoritativeCharacter(ch.id), `Missing authoritative record for ${ch.id}`);
+    const caps = getCharacterCapabilities(ch.id, sim.state);
+    assert.ok(caps && caps.searchable && caps.hasCognitiveProfile && caps.hasPersistentMemory);
+    const dossier = selectCharacterDossier(sim, ch.id);
+    assert.equal(dossier.available, true, `Dossier unavailable for ${ch.id}`);
+    assert.equal(dossier.capabilities.registryTier, REGIONAL_LEADERS_12.some(r => r.id === ch.id) ? 'regional_leader' : 'canonical');
+  }
+
+  // Explicitly verify a Regional Leader resolves across Living Realm relationships, epistemic boundary, and brain
+  const leaderId = REGIONAL_LEADERS_12[0].id;
+  const rel = getDirectedRelationship(sim.state, leaderId, 'eldar_garamov');
+  const ep = ensureNpcEpistemicRecord(sim.state, leaderId);
+  const rec = brain.getRecord(leaderId);
+  assert.ok(rel && Number.isFinite(rel.trust), 'Regional leader must resolve directed relationship');
+  assert.ok(ep && Array.isArray(ep.knownFacts), 'Regional leader must resolve epistemic boundary');
+  assert.ok(rec && Number.isFinite(rec.trust), 'Regional leader must resolve persistent memory record');
+});
+
+test('93. End-to-End Living Realm Causality: Goldmere Harvest Shock, Damaged Bridge -> Depot Shortfall & Bidirectional Causal DAG', async () => {
+  const { recordCorridorDamage } = await import('../game/living-realm.js');
+
+  const sim = new GameSimulation({ seed: 93001 });
+  const baselinePrice = sim.state.economy.marketHistory.goldmereGrainPrice;
+  const baselinePath = sim.graph.findPath('goldmere', 'blackthorne_keep', {
+    polityId: 'garamov_domain',
+    hasDomainPermit: true
+  });
+
+  // 1. Trigger a real Goldmere poor harvest shock (no scripted bypass — real settlement state)
+  sim.state.livingRealm.settlementStates.goldmere.harvestYieldRatio = 0.58;
+  sim.stepDay(2);
+
+  const shockedPrice = sim.state.economy.marketHistory.goldmereGrainPrice;
+  const grainRoute = sim.state.livingRealm.tradeRoutes.find(r => r.id === 'route_goldmere_frostgate');
+  const blackfenSt = sim.state.livingRealm.settlementStates.blackfen;
+  assert.ok(shockedPrice > baselinePrice, `Goldmere poor harvest must lift spot grain price (${shockedPrice} vs ${baselinePrice})`);
+  assert.ok(grainRoute.currentFlowRatio < 0.9, `Goldmere poor harvest must constrain grain corridor flow (${grainRoute.currentFlowRatio})`);
+  assert.ok(blackfenSt.commercialActivity < 100, `Downstream Blackfen commercial activity must drop (${blackfenSt.commercialActivity})`);
+  const harvestEv = sim.state.livingRealm.causalEvents.find(e => e.type === 'REGIONAL_HARVEST_FAILURE');
+  assert.ok(harvestEv, 'REGIONAL_HARVEST_FAILURE causal event must be emitted');
+  assert.ok(Array.isArray(harvestEv.affectedDomains) && harvestEv.affectedDomains.includes('economy'));
+
+  // 2. Damage a strategic bridge at Frostgate -> A* travel cost rises -> caravan delay -> DEPOT_REPLENISHMENT_SHORTFALL linked to parent
+  const dmgOut = recordCorridorDamage(sim.state, sim.graph, 'frostgate', 68, 'Ice-sheared stone bridge arch');
+  assert.ok(dmgOut && dmgOut.event && dmgOut.event.type === 'CORRIDOR_INFRASTRUCTURE_DAMAGED');
+
+  const damagedPath = sim.graph.findPath('goldmere', 'blackthorne_keep', {
+    polityId: 'garamov_domain',
+    hasDomainPermit: true,
+    corridorDamage: sim.state.livingRealm.corridorDamage
+  });
+  assert.ok(
+    damagedPath.effectiveCost > baselinePath.effectiveCost,
+    `Damaged bridge must increase A* effective travel cost (${damagedPath.effectiveCost} > ${baselinePath.effectiveCost})`
+  );
+
+  sim.stepDay(1);
+  assert.ok(sim.state.logistics.supplyCaravanDelayPct >= 25, 'Damaged Frostgate bridge must delay supply caravans');
+  const depotEv = sim.state.livingRealm.causalEvents.find(e => e.type === 'DEPOT_REPLENISHMENT_SHORTFALL');
+  assert.ok(depotEv, 'DEPOT_REPLENISHMENT_SHORTFALL causal event must be emitted');
+  assert.equal(depotEv.causeEventId, dmgOut.event.id, 'Depot shortfall must causally link to CORRIDOR_INFRASTRUCTURE_DAMAGED');
+  assert.ok(
+    Array.isArray(dmgOut.event.consequenceIds) && dmgOut.event.consequenceIds.includes(depotEv.id),
+    'Parent causal event must back-link child consequenceIds'
+  );
+});
+
+test('94. Betrayal Persistence, Strict 7-Axis Separation & 30+ Day High-Salience Memory Recall', async () => {
+  const {
+    breachDiplomaticPact,
+    getDirectedRelationship,
+    recordDirectedRelationshipDelta,
+    writeNpcEpisodicMemory
+  } = await import('../game/living-realm.js');
+  const { CognitiveNPCBrain } = await import('../game/npc-brain.js');
+
+  const sim = new GameSimulation({ seed: 94001 });
+  // Create an active pact with Elsbeth (Goldmere) and breach it as Garamov Domain
+  sim.state.livingRealm.diplomaticPacts.unshift({
+    id: 'pact_goldmere_test_94',
+    label: 'Goldmere River Grain Accord',
+    parties: ['valedorn', 'garamov_domain'],
+    type: 'trade_treaty',
+    status: 'active',
+    proposedBy: 'elsbeth_goldmere',
+    proposedPolityId: 'valedorn',
+    proposedDay: 1,
+    signedDay: 1,
+    expiresDay: 60
+  });
+  const preTrust = getDirectedRelationship(sim.state, 'elsbeth_goldmere', 'eldar_garamov').trust;
+  const breachRes = breachDiplomaticPact(sim.state, sim.graph, 'pact_goldmere_test_94', 'garamov_domain');
+  assert.equal(breachRes.ok, true);
+
+  const edgeAfterBreach = getDirectedRelationship(sim.state, 'elsbeth_goldmere', 'eldar_garamov');
+  assert.ok(edgeAfterBreach.betrayalMemory && edgeAfterBreach.betrayalMemory.count === 1, 'Betrayal memory must be recorded');
+  const postBreachTrust = edgeAfterBreach.trust;
+  assert.ok(postBreachTrust < preTrust, 'Breaching pact must drop trust');
+
+  // A polite +6 trust conversation must be damped (cannot bounce back immediately after betrayal)
+  recordDirectedRelationshipDelta(sim.state, 'elsbeth_goldmere', 'eldar_garamov', { trust: 6 });
+  assert.equal(edgeAfterBreach.trust, postBreachTrust + 3, 'Post-betrayal trust recovery must be damped by 50%');
+
+  // Axis separation: raising deterrence/fear must NEVER automatically increase respect or affection
+  const beforeRespect = edgeAfterBreach.respect;
+  const beforeAffection = edgeAfterBreach.affection;
+  recordDirectedRelationshipDelta(sim.state, 'elsbeth_goldmere', 'eldar_garamov', { deterrence: 20, fear: 15 });
+  assert.equal(edgeAfterBreach.respect, beforeRespect, 'Fear/deterrence must not automatically increase respect');
+  assert.equal(edgeAfterBreach.affection, beforeAffection, 'Fear/deterrence must not automatically increase affection');
+
+  // 30+ day memory retrieval: a Day-1 broken oath must still outrank a Day-31 casual greeting on Day 32
+  const brain = new CognitiveNPCBrain(sim.state);
+  writeNpcEpisodicMemory(sim.state, 'elsbeth_goldmere', {
+    day: 1,
+    kind: 'BROKEN_PROMISE',
+    resolutionStatus: 'broken',
+    summary: 'Eldar broke the Goldmere River Grain Accord during winter muster.',
+    salience: 0.92,
+    emotionalImpact: -0.85
+  });
+  sim.state.meta.totalDaysElapsed = 31; // Day 32
+  writeNpcEpisodicMemory(sim.state, 'elsbeth_goldmere', {
+    day: 31,
+    kind: 'EXCHANGE',
+    summary: 'Eldar exchanged routine morning greetings about hallway frost.',
+    salience: 0.32,
+    emotionalImpact: 0.05
+  });
+  const recalled = brain.getRelevantMemories('elsbeth_goldmere', 'winter', 3);
+  assert.ok(recalled.length >= 1);
+  assert.ok(
+    recalled[0].includes('Goldmere River Grain Accord'),
+    `Day-1 broken oath must outrank Day-31 casual greeting on Day 32 (top was: ${recalled[0]})`
+  );
+});
+
+test('95. Personality Utility AI Reasoning, Enriched Cognitive Context Packet & Honest Offline Engine Metadata', async () => {
+  const { buildCognitivePromptPacket, synthesizeOfflineDialogue } = await import('../game/gemini-bridge.js');
+  const { recordDirectedRelationshipDelta } = await import('../game/living-realm.js');
+  const { getFullCharacterProfile } = await import('../game/npc-dossiers.js');
+
+  const sim = new GameSimulation({ seed: 95001 });
+  // Advance 12 days so autonomous NPCs make utility-scored decisions with explicit reasoning
+  sim.stepDay(12);
+  const reasonedAgents = Object.values(sim.state.livingRealm.npcAgents).filter(a => a.lastDecisionReasoning);
+  assert.ok(reasonedAgents.length >= 1, 'Autonomous NPC decisions must record structured lastDecisionReasoning');
+  assert.ok(Array.isArray(reasonedAgents[0].lastDecisionReasoning.factors) && reasonedAgents[0].lastDecisionReasoning.factors.length >= 1);
+
+  // Build cognitive context packet after a betrayal & verify commitments, stakes, red lines, and offline engine honesty
+  recordDirectedRelationshipDelta(sim.state, 'oswin_ironholt', 'eldar_garamov', { trust: -10, rivalry: 10 }, {
+    label: 'Oath-breach of Ironvale Steel Charter',
+    axis: 'rivalry',
+    delta: 10,
+    isBetrayal: true
+  });
+  const oswinChar = CANON_CHARACTERS.find(c => c.id === 'oswin_ironholt');
+  const profile = getFullCharacterProfile(oswinChar, sim.state);
+  const packet = buildCognitivePromptPacket({
+    character: profile,
+    simState: sim.state,
+    graph: sim.graph,
+    playerPrompt: 'Will Ironvale still supply steel?',
+    stanceId: 'sovereign_law'
+  });
+
+  assert.ok(packet.speaker.unwillingToReveal.length >= 1, 'Context packet must include unwillingToReveal boundaries');
+  assert.ok(packet.relation.activeCommitments && Array.isArray(packet.relation.activeCommitments.activePacts));
+  assert.ok(packet.relation.betrayalMemory && packet.relation.betrayalMemory.count >= 1);
+  assert.ok(Array.isArray(packet.epistemicContext.whatIsAtStake) && packet.epistemicContext.whatIsAtStake.length >= 1);
+  assert.equal(packet.epistemicContext.personalSecrets.length, 0, 'Oswin must not receive unauthorized Cassian/Veiled Court secrets');
+
+  const offlineReply = synthesizeOfflineDialogue(packet);
+  assert.equal(offlineReply.engineKind, 'deterministic_rule_engine', 'Offline synthesis must explicitly declare deterministic_rule_engine');
+  assert.equal(offlineReply.isLiveLLM, false, 'Offline synthesis must never claim to be a live LLM');
+  assert.ok(offlineReply.text.includes('Ironvale Steel Charter'), 'Offline dialogue must remember prior betrayal');
+  assert.ok(offlineReply.relationship_deltas.trust <= 1, 'Betrayed NPC must cap immediate trust gain');
+});
+
+test('96. Elector 4-State Legal Separation & Schema v4 Save/Reload Future Determinism', async () => {
+  const {
+    computeElectorDecisionBreakdown,
+    computeDailyStateChecksum,
+    recordCorridorDamage,
+    migrateSaveStateToV4
+  } = await import('../game/living-realm.js');
+
+  const simA = new GameSimulation({ seed: 96001 });
+  // Test military vs legal separation: even if an Elector leans Eldar with 74 support,
+  // low Domain legitimacy (< 70) prevents an authenticated legal ballot.
+  const goldmereEl = simA.state.politics.electors.find(e => e.id === 'goldmere_elector');
+  goldmereEl.eldarSupport = 74;
+  goldmereEl.leaning = 'eldar_garamov';
+  simA.state.livingRealm.polityPolitics.garamov_domain.legitimacy = 55;
+  const lowLegitBreakdown = computeElectorDecisionBreakdown(simA.state, 'goldmere_elector');
+  assert.equal(lowLegitBreakdown.publicSupport, 74);
+  assert.equal(lowLegitBreakdown.formalCommitment, true);
+  assert.equal(lowLegitBreakdown.authenticatedBallot, false, 'Low legitimacy must prevent authenticated legal ballot');
+
+  simA.state.livingRealm.polityPolitics.garamov_domain.legitimacy = 84;
+  const highLegitBreakdown = computeElectorDecisionBreakdown(simA.state, 'goldmere_elector');
+  assert.equal(highLegitBreakdown.authenticatedBallot, true, 'Legitimacy >= 70 + formal commitment authenticates the ballot');
+
+  // Verify Save -> JSON round-trip -> migrateSaveStateToV4 -> reload preserves future determinism & corridorDamage
+  recordCorridorDamage(simA.state, simA.graph, 'blackfen', 50, 'Flooded ferry causeway');
+  simA.stepDay(3);
+  const snapshot = JSON.parse(simA.exportSnapshot());
+  assert.equal(snapshot.domainRevisions, undefined, 'Non-serialized revision counters must never contaminate saved state');
+
+  const simB = new GameSimulation({ seed: 96001 });
+  simB.importSnapshot(migrateSaveStateToV4(snapshot, simB.graph));
+
+  simA.stepDay(4);
+  simB.stepDay(4);
+  assert.equal(
+    computeDailyStateChecksum(simA.state),
+    computeDailyStateChecksum(simB.state),
+    'Save/reload must preserve bit-for-bit future daily simulation determinism'
+  );
+  assert.equal(
+    simA.state.livingRealm.corridorDamage.blackfen?.severity,
+    simB.state.livingRealm.corridorDamage.blackfen?.severity,
+    'Corridor infrastructure damage must survive save/reload identically'
+  );
+});
+
 
 
 
