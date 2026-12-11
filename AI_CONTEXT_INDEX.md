@@ -126,7 +126,7 @@ npm run test:gemini-smoke # provider smoke test (requires valid configured crede
 - A credential-dependent smoke test must not be represented as passed if credentials are absent.
 - If commands cannot be run in the current environment, state that explicitly and provide the exact commands still required.
 
-## 9. Copy/paste task shortcuts
+## 8. Copy/paste task shortcuts
 
 Use one of these as the opening instruction for a coding or writing agent. Replace only the bracketed task detail.
 
@@ -136,16 +136,16 @@ Use one of these as the opening instruction for a coding or writing agent. Repla
 ### Implement a defect or feature
 > Read AGENTS.md and AI_CONTEXT_INDEX.md. Implement **[specific outcome]** in the existing architecture. Trace the owning implementation, direct dependencies and tests before editing. Preserve unrelated behavior and existing data. Do not add mock, placeholder or simulated functionality. Add or update real tests, run the required verification gates, and report exact files and actual results.
 
-### Canon / continuity change
+### Canon and continuity change
 > Read AGENTS.md, ELDAR_GARAMOV_CANON.md and the task-specific canon source identified by AI_CONTEXT_INDEX.md. Apply **[specific canon change]** consistently to the authoritative record and all dependent representations. Check for contradictions across Story Cards, manuscript, Atlas and game data. Do not invent facts or silently rewrite established chronology. Run canon validation and relevant tests.
 
 ### Manuscript continuation
 > Read AGENTS.md, ELDAR_GARAMOV_CANON.md, manuscript/README.md, the target installment and its immediately adjacent installments. Continue **[chapter / scene / installment]** without retelling prior material. Preserve the manuscript's established voice, chronology, character relationships and chapter endpoint. Do not scan every manuscript file. Check word count and continuity before delivery.
 
-### Audit / diagnosis
+### Audit and diagnosis
 > Read AGENTS.md and AI_CONTEXT_INDEX.md. Audit **[system / feature / domain]** against its actual implementation, tests and authoritative canon. Trace definitions and callers, reproduce or prove each finding, and classify it by severity. Do not change code during the audit unless explicitly asked. Separate verified defects from risks and recommendations.
 
-## 10. Definitions — where truth lives
+## 9. Definitions — where truth lives
 
 | Information needed | Authoritative definition |
 |---|---|
@@ -166,7 +166,7 @@ Use one of these as the opening instruction for a coding or writing agent. Repla
 
 A definition can have multiple representations. The table identifies the starting authority, not permission to ignore dependent copies. Trace the data flow and update the necessary representations together.
 
-## 11. Completion report format
+## 10. Completion report format
 
 Keep the report short and evidence-based:
 1. **Changed:** exact files and behavior/content changed.
