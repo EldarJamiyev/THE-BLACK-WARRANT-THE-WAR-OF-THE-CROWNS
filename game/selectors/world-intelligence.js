@@ -28,6 +28,7 @@ import { getDefaultExpandedWorld } from '../world-expansion.js';
 import {
   getDirectedRelationship,
   getNpcEpistemicView,
+  isNpcMemoryVisible,
   makeDirectedEdgeKey
 } from '../living-realm.js';
 import { getAIEngineSettings, getGeminiBridgeStatus } from '../gemini-bridge.js';
@@ -1144,15 +1145,30 @@ export function selectCharacterDossier(sim, characterId) {
       });
 
     // Recent consequential decisions by or directly involving this character
+    const currentDay = (s?.meta?.totalDaysElapsed || 0) + 1;
     const recentDecisions = [];
     if (agent?.lastAction) {
+      const dr = agent.lastDecisionReasoning || null;
+      const confPct = dr && Number.isFinite(dr.confidence) ? `${Math.round(dr.confidence * 100)}% confidence` : '';
+      const factorCue = Array.isArray(dr?.factors) && dr.factors.length ? dr.factors.slice(0, 2).join(', ') : '';
+      const detailParts = [dr?.expectedConsequence, confPct, factorCue ? `Basis: ${factorCue}` : ''].filter(Boolean);
       recentDecisions.push({
-        day: agent.lastActionDay || ((s?.meta?.totalDaysElapsed || 0) + 1),
+        day: agent.lastActionDay || currentDay,
         label: agent.lastAction,
+        detail: detailParts.join(' · '),
         source: 'Autonomous Decision'
+      });
+    } else if (agent?.lastDecisionReasoning?.actionType === 'WAIT_AND_OBSERVE') {
+      const dr = agent.lastDecisionReasoning;
+      recentDecisions.push({
+        day: dr.day || currentDay,
+        label: `Held council (${String(dr.restraintReason || 'observing').replace(/_/g, ' ')})`,
+        detail: dr.expectedConsequence || '',
+        source: 'Autonomous Restraint'
       });
     }
     for (const ev of (lr?.causalEvents || []).slice().reverse()) {
+      if ((ev.day || 1) > currentDay) continue;
       if ((ev.affectedEntities || []).includes(characterId) || (ev.summary || '').toLowerCase().includes(character.name.toLowerCase())) {
         recentDecisions.push({
           day: ev.day,
@@ -1249,8 +1265,20 @@ export function selectCharacterDossier(sim, characterId) {
       kinLinks
     } : unavailable('No registered noble house or institutional charter on file.');
 
-    const semanticMemories = (memRec?.semanticMemories || []).slice(0, 8);
-    const episodicMemories = (memRec?.memories || []).slice(0, 10);
+    const knownSecretIds = new Set((epistemic?.knownSecrets || []).map(sec => sec.eventId).filter(Boolean));
+    const semanticMemories = (memRec?.semanticMemories || [])
+      .filter(sm => isNpcMemoryVisible(s, characterId, sm, knownSecretIds, currentDay))
+      .slice(0, 8);
+    const visibleEpisodic = (memRec?.episodic || [])
+      .filter(m => isNpcMemoryVisible(s, characterId, m, knownSecretIds, currentDay));
+    const episodicMemories = visibleEpisodic.length
+      ? visibleEpisodic.slice(0, 10).map(m => `[Day ${m.day ?? 1}] ${String(m.summary || m.interpretation || '').slice(0, 150)}`)
+      : (memRec?.memories || [])
+          .filter(line => {
+            const m = String(line || '').match(/\[Day\s+(\d+)\]/i);
+            return !m || Number(m[1]) <= currentDay;
+          })
+          .slice(0, 10);
     const summaryText = character.startSummary || character.bio || character.voice || '';
     const voiceProfile = agent?.voiceProfile || (character.voice ? { register: character.toneTag || 'Court Register', cadence: character.voice } : unavailable('No voice profile registered.'));
     const traits = agent?.traitVector ? Object.entries(agent.traitVector).map(([k, v]) => ({ key: k, value: Math.round(v) })) : (
@@ -1327,6 +1355,7 @@ export function selectCharacterDossier(sim, characterId) {
       },
       politicalStanding,
       capabilities,
+      decisionReasoning: agent?.lastDecisionReasoning || null,
       matchedCards,
       storySections
     };
@@ -1361,15 +1390,24 @@ export function selectParleyContextCue(sim, characterId, bridgeState = {}) {
     postureTone = 'cautious';
   }
 
+  const currentDay = (s?.meta?.totalDaysElapsed || 0) + 1;
+  const epistemic = getNpcEpistemicView(s, characterId, currentDay);
+  const knownSecretIds = new Set((epistemic?.knownSecrets || []).map(sec => sec.eventId).filter(Boolean));
   const reasons = [];
   for (const mod of (directed?.activeModifiers || []).slice(0, 2)) {
     reasons.push(`${mod.label} (${mod.delta >= 0 ? '+' : ''}${mod.delta})`);
   }
-  const latestSem = (memRec.semanticMemories || [])[0];
+  const latestSem = (memRec.semanticMemories || []).find(sm => isNpcMemoryVisible(s, characterId, sm, knownSecretIds, currentDay));
   if (latestSem?.summary) {
     reasons.push(`Remembers: ${latestSem.summary}`);
-  } else if ((memRec.memories || [])[0]) {
-    reasons.push(`Recent memory: ${memRec.memories[0]}`);
+  } else {
+    const visibleRawLine = (memRec.memories || []).find(line => {
+      const m = String(line || '').match(/\[Day\s+(\d+)\]/i);
+      return !m || Number(m[1]) <= currentDay;
+    });
+    if (visibleRawLine) {
+      reasons.push(`Recent memory: ${visibleRawLine}`);
+    }
   }
 
   const contextTags = [];

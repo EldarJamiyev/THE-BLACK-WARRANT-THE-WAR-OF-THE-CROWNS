@@ -1349,7 +1349,8 @@ export class GameSimulation {
             day: (s.meta.totalDaysElapsed || 0) + 1,
             historicalFact: eff.personalConsequence.historicalFact || `${active.title}: ${choice.label}`,
             tags: eff.personalConsequence.tags || ['dilemma'],
-            participants: eff.personalConsequence.participants
+            participants: eff.personalConsequence.participants,
+            graph: this.graph
           });
         }
         const flagKey = choice.setsFlag || eff.setsFlag || null;

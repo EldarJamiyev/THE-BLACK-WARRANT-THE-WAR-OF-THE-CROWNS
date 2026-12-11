@@ -16,7 +16,8 @@ import {
   recordDirectedRelationshipDelta,
   writeNpcEpisodicMemory,
   getDirectedRelationship,
-  getNpcEpistemicView
+  getNpcEpistemicView,
+  isNpcMemoryVisible
 } from './living-realm.js';
 
 export class CognitiveNPCBrain {
@@ -93,16 +94,8 @@ export class CognitiveNPCBrain {
     return t;
   }
 
-  _isSecretMemoryAllowed(m, charId, knownSecretIds) {
-    if (!m) return false;
-    const isSecretTagged = (Array.isArray(m.tags) && m.tags.some(t => String(t).toLowerCase() === 'secret'))
-      || m.epistemicStatus === 'secret'
-      || String(m.kind || '').toUpperCase() === 'SECRET';
-    if (!isSecretTagged) return true;
-    // Fail closed: a secret-tagged memory without verified event provenance or explicit character disclosure is NEVER surfaced
-    if (m.sourceEventId && knownSecretIds.has(m.sourceEventId)) return true;
-    if (m.secretAccessVerified === true && m.disclosedTo === charId) return true;
-    return false;
+  _isSecretMemoryAllowed(m, charId, knownSecretIds, currentDay = null) {
+    return isNpcMemoryVisible(this.state, charId, m, knownSecretIds, currentDay);
   }
 
   _indexArchiveTurn(rec, idx, entry) {
@@ -258,14 +251,15 @@ export class CognitiveNPCBrain {
    */
   getTopSalientMemories(charId, limit = 6) {
     const rec = this.getRecord(charId);
-    const ep = getNpcEpistemicView(this.state, charId);
+    const currentDay = (this.state.meta?.totalDaysElapsed || 0) + 1;
+    const ep = getNpcEpistemicView(this.state, charId, currentDay);
     const knownSecretIds = new Set((ep?.knownSecrets || []).map(s => s.eventId).filter(Boolean));
     const episodic = [...(rec.episodic || [])]
-      .filter(m => this._isSecretMemoryAllowed(m, charId, knownSecretIds))
+      .filter(m => this._isSecretMemoryAllowed(m, charId, knownSecretIds, currentDay))
       .sort((a, b) => (b.salience ?? b.importance ?? 0.5) - (a.salience ?? a.importance ?? 0.5) || (b.day ?? b.issuedDay ?? 0) - (a.day ?? a.issuedDay ?? 0))
       .slice(0, limit);
     const semantic = [...(rec.semanticMemories || [])]
-      .filter(sm => this._isSecretMemoryAllowed(sm, charId, knownSecretIds))
+      .filter(sm => this._isSecretMemoryAllowed(sm, charId, knownSecretIds, currentDay))
       .sort((a, b) => (b.salience ?? 0.7) - (a.salience ?? 0.7) || (b.day ?? 0) - (a.day ?? 0))
       .slice(0, Math.max(3, Math.ceil(limit * 0.75)));
     return { episodic, semantic };
@@ -422,10 +416,11 @@ export class CognitiveNPCBrain {
       for (const idx of candidateIndices) {
         const entry = archive[idx];
         if (!entry) continue;
+        const day = Number(entry.day || 1);
+        if (day > currentDay) continue;
         const hay = `${entry.player || ''} ${entry.npc || ''}`;
         const kw = scoreTextMatch(hay);
         if (terms.length && kw === 0) continue;
-        const day = Number(entry.day || 1);
         const score = kw + recencyBoost(day) + 1.2;
         const line = `Day ${day} (Turn ${entry.turn}): Eldar "${String(entry.player || '').slice(0, 80)}" -> ${String(entry.npc || '').slice(0, 110)}`;
         candidates.push({
@@ -438,7 +433,10 @@ export class CognitiveNPCBrain {
     }
 
     if (!candidates.length) {
-      return (rec.memories || []).slice(0, limit);
+      return (rec.memories || []).filter(line => {
+        const m = String(line || '').match(/\[Day\s+(\d+)\]/i);
+        return !m || Number(m[1]) <= currentDay;
+      }).slice(0, limit);
     }
 
     candidates.sort((a, b) => b.score - a.score || b.day - a.day);

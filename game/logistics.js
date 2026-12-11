@@ -591,6 +591,43 @@ export function applyTacticalAftermath(logistics, aftermath) {
   };
 }
 
+/**
+ * Pure non-mutating combat readiness & effective strength calculator.
+ * Accounts for fit mobilized strength, infirmary wounded, fatigue/operationalFatigue,
+ * morale, and equipped gear durability without counting unmobilized billets.
+ */
+export function computeEffectiveCombatPower(logistics) {
+  const bb = logistics?.blackBanner || {};
+  const mobilized = Math.max(0, Math.round(Number(bb.mobilizedStrength ?? 200)));
+  const wounded = Math.max(0, Math.round(Number(bb.wounded ?? 0)));
+  const fitStrength = Math.max(0, mobilized);
+  const fatigue = Math.max(0, Math.min(100, Number(bb.fatigue ?? 0)));
+  const opFatigue = Math.max(0, Math.min(100, Number(bb.operationalFatigue ?? 0)));
+  const combinedFatigue = Math.min(100, fatigue * 0.45 + opFatigue * 0.55);
+  const morale = Math.max(10, Math.min(100, Number(bb.morale ?? 90)));
+  const eq = logistics?.equipment;
+  const activeOutfit = eq?.activeOutfit || 'winter_cloak';
+  const outfitDurability = Math.max(10, Math.min(100, Number(eq?.durability?.[activeOutfit] ?? 100)));
+
+  const fatigueMult = Math.max(0.55, 1 - (combinedFatigue * 0.0042));
+  const moraleMult = Math.max(0.6, 0.72 + (morale / 100) * 0.34);
+  const gearMult = Math.max(0.75, 0.8 + (outfitDurability / 100) * 0.2);
+  const effectivePower = Math.max(0, Math.round(fitStrength * fatigueMult * moraleMult * gearMult));
+  const readinessPct = Math.max(0, Math.min(100, Math.round(fatigueMult * moraleMult * gearMult * 100)));
+
+  return {
+    mobilizedStrength: mobilized,
+    wounded,
+    permanentDeaths: Math.max(0, Math.round(Number(bb.permanentDeaths ?? 0))),
+    totalSworn: Math.max(0, Math.round(Number(bb.totalSworn ?? 1000))),
+    morale: Math.round(morale),
+    operationalFatigue: Math.round(opFatigue),
+    outfitDurability: Math.round(outfitDurability),
+    readinessPct,
+    effectivePower
+  };
+}
+
 export function repairEquipment(logistics, economy) {
   const eq = logistics?.equipment;
   if (!eq || !economy) return { ok: false, message: 'Armoury state unavailable.' };

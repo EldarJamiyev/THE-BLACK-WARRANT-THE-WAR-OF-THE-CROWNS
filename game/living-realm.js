@@ -867,6 +867,11 @@ function computeDistanceKm(graph, fromNodeId, toNodeId) {
     const b = graph.getNode?.(toNodeId);
     if (a && b) return Math.round(Math.hypot(a.x - b.x, a.y - b.y) * 0.18);
   }
+  const sa = CANON_SETTLEMENTS.find(s => s.id === fromNodeId);
+  const sb = CANON_SETTLEMENTS.find(s => s.id === toNodeId);
+  if (sa && sb && Number.isFinite(sa.x) && Number.isFinite(sb.x)) {
+    return Math.round(Math.hypot(sa.x - sb.x, sa.y - sb.y) * 0.18);
+  }
   return 320;
 }
 
@@ -1058,6 +1063,9 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
     directedRelationships,
     epistemicKnowledge,
     pendingDispatches: [],
+    pendingPersonalConsequences: [],
+    deliveredPersonalConsequenceIds: [],
+    rejectedEpistemicDispatches: [],
     npcAgents,
     causalEvents: [
       {
@@ -1137,14 +1145,48 @@ export function ensureNpcEpistemicRecord(state, npcId) {
   return lr.epistemicKnowledge[npcId];
 }
 
-export function getNpcEpistemicView(state, npcId) {
+export function getNpcEpistemicView(state, npcId, currentDayOverride = null) {
   const rec = ensureNpcEpistemicRecord(state, npcId);
   if (!rec) return { knownFacts: [], knownRumors: [], knownSecrets: [] };
+  const currentDay = (currentDayOverride !== null && currentDayOverride !== undefined && Number.isFinite(Number(currentDayOverride)))
+    ? Number(currentDayOverride)
+    : ((state?.meta?.totalDaysElapsed || 0) + 1);
+  const isVisibleNow = (item) => Boolean(item) && Number(item.day ?? 1) <= currentDay;
   return {
-    knownFacts: rec.knownFacts || [],
-    knownRumors: rec.knownRumors || [],
-    knownSecrets: rec.knownSecrets || []
+    knownFacts: (rec.knownFacts || []).filter(isVisibleNow),
+    knownRumors: (rec.knownRumors || []).filter(isVisibleNow),
+    knownSecrets: (rec.knownSecrets || []).filter(isVisibleNow)
   };
+}
+
+/**
+ * Authoritative memory visibility filter:
+ * Enforces both temporal horizon (no future or undiscovered memories before currentDay)
+ * and fail-closed secret provenance checks.
+ */
+export function isNpcMemoryVisible(state, npcId, mem, knownSecretIds = null, currentDayOverride = null) {
+  if (!mem || typeof mem !== 'object') return false;
+  const currentDay = (currentDayOverride !== null && currentDayOverride !== undefined && Number.isFinite(Number(currentDayOverride)))
+    ? Number(currentDayOverride)
+    : ((state?.meta?.totalDaysElapsed || 0) + 1);
+  const memDay = Number(mem.day ?? mem.issuedDay ?? 1);
+  const discoveredDay = Number(mem.discoveredDay ?? memDay);
+  if (memDay > currentDay || discoveredDay > currentDay) return false;
+
+  const isSecret = (Array.isArray(mem.tags) && mem.tags.some(t => String(t).toLowerCase() === 'secret'))
+    || mem.epistemicStatus === 'secret'
+    || String(mem.kind || '').toUpperCase() === 'SECRET';
+  if (!isSecret) return true;
+
+  let secretIds = knownSecretIds;
+  if (!(secretIds instanceof Set)) {
+    const ep = state ? getNpcEpistemicView(state, npcId, currentDay) : null;
+    secretIds = new Set((ep?.knownSecrets || []).map(s => s.eventId).filter(Boolean));
+  }
+  if (mem.sourceEventId && secretIds.has(mem.sourceEventId)) return true;
+  if (mem.eventId && secretIds.has(mem.eventId)) return true;
+  if (mem.secretAccessVerified === true && mem.disclosedTo === npcId) return true;
+  return false;
 }
 
 /**
@@ -1519,7 +1561,9 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
   if (!Array.isArray(rec.semanticMemories)) rec.semanticMemories = [];
   if (!Array.isArray(rec.memories)) rec.memories = [];
 
-  const day = entry.day ?? ((state.meta?.totalDaysElapsed || 0) + 1);
+  const currentDayNow = (state.meta?.totalDaysElapsed || 0) + 1;
+  const day = entry.day ?? currentDayNow;
+  const discoveredDay = Number.isFinite(Number(entry.discoveredDay)) ? Number(entry.discoveredDay) : day;
   const tick = entry.tick ?? (state.livingRealm?.tickCounter || 0);
   const salience = clamp(Number(entry.salience ?? 0.65), 0.1, 1.0);
   const emotionalImpact = clamp(Number(entry.emotionalImpact ?? 0), -1.0, 1.0);
@@ -1577,7 +1621,7 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
     tick,
     day,
     issuedDay: day,
-    discoveredDay: Number.isFinite(Number(entry.discoveredDay)) ? Number(entry.discoveredDay) : day,
+    discoveredDay,
     witnessedDirectly: entry.witnessedDirectly !== undefined
       ? Boolean(entry.witnessedDirectly)
       : !['rumor', 'claim', 'suspicion'].includes(epistemicStatus),
@@ -1631,7 +1675,7 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
   // Deduplicate by exact (sourceEventId + kind) or identical summary so distinct updates to the same event never clash silently
   if (!rec.episodic.some(e => (memObj.sourceEventId && e.sourceEventId === memObj.sourceEventId && e.kind === memObj.kind) || e.summary === memObj.summary)) {
     rec.episodic.unshift(memObj);
-    if (epistemicStatus !== 'secret') {
+    if (epistemicStatus !== 'secret' && day <= currentDayNow && discoveredDay <= currentDayNow) {
       rec.memories.unshift(`[Day ${day}] ${memObj.summary.slice(0, 150)}`);
     }
   }
@@ -1733,6 +1777,7 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
         sourceActorId: memObj.sourceActorId,
         originDay: day,
         day,
+        discoveredDay,
         lastUpdatedDay: day,
         beliefType,
         polarity,
@@ -1769,10 +1814,124 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
   return memObj;
 }
 
+function isKnownLivingRealmCharacter(state, npcId) {
+  if (!npcId || typeof npcId !== 'string') return false;
+  if (getAuthoritativeCharacter(npcId)) return true;
+  if (state?.livingRealm?.npcAgents?.[npcId]) return true;
+  return false;
+}
+
+/**
+ * Deliver a single scheduled (or immediate) personal consequence into an NPC's episodic memory
+ * and 7-axis directed relationship ledger exactly once (idempotent).
+ */
+export function deliverPersonalConsequence(state, entry, deliveryDay = null) {
+  if (!state || !entry || !entry.npcId) return null;
+  const lr = state.livingRealm;
+  const p = entry.participant || {};
+  const currentDay = (deliveryDay !== null && deliveryDay !== undefined && Number.isFinite(Number(deliveryDay)))
+    ? Number(deliveryDay)
+    : ((state.meta?.totalDaysElapsed || 0) + 1);
+
+  if (lr) {
+    if (!Array.isArray(lr.deliveredPersonalConsequenceIds)) lr.deliveredPersonalConsequenceIds = [];
+    if (lr.deliveredPersonalConsequenceIds.includes(entry.id)) return null;
+  }
+  const existingRec = state.npcMemories?.[entry.npcId];
+  if (existingRec?.episodic?.some(e => e.eventId === entry.eventId && e.kind === String(entry.kind || 'PERSONAL_CONSEQUENCE').toUpperCase())) {
+    if (lr && !lr.deliveredPersonalConsequenceIds.includes(entry.id)) {
+      lr.deliveredPersonalConsequenceIds.push(entry.id);
+    }
+    return null;
+  }
+
+  const isDirect = Boolean(entry.witnessedDirectly);
+  const summaryText = String(p.summary || p.interpretation || entry.historicalFact || '').slice(0, 220);
+  const mem = writeNpcEpisodicMemory(state, entry.npcId, {
+    eventId: entry.eventId,
+    sourceEventId: entry.eventId,
+    locationId: entry.locationId,
+    day: entry.eventDay,
+    discoveredDay: currentDay,
+    witnessedDirectly: isDirect,
+    kind: p.kind || entry.kind || 'PERSONAL_CONSEQUENCE',
+    epistemicStatus: p.epistemicStatus || (isDirect ? 'direct_experience' : 'confirmed_fact'),
+    provenance: p.provenance || (isDirect ? 'direct_witness' : (entry.delayBasis || 'delayed_discovery')),
+    confidence: p.confidence ?? (isDirect ? 0.94 : 0.78),
+    historicalFact: entry.historicalFact || summaryText,
+    interpretation: p.interpretation || summaryText,
+    summary: summaryText,
+    emotionalImpact: p.emotionalImpact ?? 0,
+    emotionalSignificance: p.emotionalSignificance ?? 0.75,
+    salience: p.salience ?? 0.82,
+    actorIds: Array.isArray(entry.actorIds) && entry.actorIds.length ? entry.actorIds : ['eldar_garamov', entry.npcId],
+    supportingEvidenceIds: p.supportingEvidenceIds || [],
+    brokenPledge: Boolean(p.brokenPledge),
+    fulfilledPledge: Boolean(p.fulfilledPledge),
+    unresolved: Boolean(p.unresolved),
+    secretAccessVerified: Boolean(p.secretAccessVerified),
+    disclosedTo: p.disclosedTo || null,
+    tags: Array.isArray(entry.tags) ? [...entry.tags] : ['campaign']
+  });
+
+  if (lr && entry.eventId && summaryText) {
+    const epStatus = p.epistemicStatus || (isDirect ? 'direct_experience' : 'confirmed_fact');
+    const epKind = epStatus === 'secret' ? 'secret' : (epStatus === 'rumor' ? 'rumor' : 'fact');
+    if (epKind !== 'secret' || (p.secretAccessVerified && p.disclosedTo === entry.npcId)) {
+      deliverEpistemicItem(state, entry.npcId, epKind, {
+        id: `epk_pcon_${entry.eventId}_${entry.npcId}`,
+        eventId: entry.eventId,
+        summary: summaryText,
+        source: isDirect ? 'Firsthand' : 'Confirmed Courier Dispatch',
+        tick: lr.tickCounter || 0,
+        day: currentDay,
+        confidence: p.confidence ?? (isDirect ? 0.94 : 0.82),
+        originNodeId: entry.locationId || 'blackthorne_keep',
+        tags: Array.isArray(entry.tags) ? [...entry.tags] : ['campaign']
+      });
+    }
+  }
+
+  if (p.relationDeltas && typeof p.relationDeltas === 'object') {
+    const d = p.relationDeltas;
+    const modId = `conseq_${entry.eventId}_${entry.npcId}`;
+    const targetId = entry.targetId || p.targetId || 'eldar_garamov';
+    const existingEdge = lr?.directedRelationships?.[makeDirectedEdgeKey(entry.npcId, targetId)];
+    const alreadyAppliedMod = Boolean(existingEdge?.activeModifiers?.some(m => m.id === modId));
+    if (!alreadyAppliedMod) {
+      const totalMod = (Number(d.trust) || 0) + (Number(d.respect) || 0) + (Number(d.affection) || 0) - (Number(d.resentment) || 0);
+      recordDirectedRelationshipDelta(
+        state,
+        entry.npcId,
+        targetId,
+        d,
+        {
+          id: modId,
+          label: p.modifierLabel || `${p.interpretation || entry.historicalFact}`.slice(0, 100),
+          axis: (d.resentment || 0) > 0 && (d.trust || 0) < 0 ? 'rivalry' : 'trust',
+          delta: totalMod,
+          decayPerMonth: p.decayPerMonth ?? 0.5,
+          permanent: Boolean(p.permanent),
+          isBetrayal: Boolean(p.brokenPledge),
+          sourceEventId: entry.eventId
+        }
+      );
+    }
+  }
+
+  if (lr) {
+    lr.deliveredPersonalConsequenceIds.push(entry.id);
+    if (lr.deliveredPersonalConsequenceIds.length > 800) {
+      lr.deliveredPersonalConsequenceIds.splice(0, lr.deliveredPersonalConsequenceIds.length - 800);
+    }
+  }
+  return mem;
+}
+
 /**
  * Record a shared historical event as distinct, structured personal consequences across participating NPCs.
- * Separates objective historical fact from each NPC's personal interpretation, witnessing mode,
- * supporting evidence IDs, and independent 7-axis relationship transitions.
+ * Respects direct witnesses vs genuine delayed discovery (`discoveredDay`, `discoveryDelayDays`,
+ * or physical `ProvinceGraph` courier travel at ~55 km/day) with zero premature mutations.
  */
 export function recordPersonalConsequence(state, {
   eventId,
@@ -1781,66 +1940,104 @@ export function recordPersonalConsequence(state, {
   historicalFact = '',
   kind = 'PERSONAL_CONSEQUENCE',
   tags = ['campaign'],
-  participants = []
+  participants = [],
+  graph = null
 } = {}) {
   if (!state || !eventId || !Array.isArray(participants)) return [];
-  const effectiveDay = Number.isFinite(Number(day)) ? Number(day) : ((state.meta?.totalDaysElapsed || 0) + 1);
-  const participantIds = participants.map(p => p?.npcId).filter(Boolean);
+  const lr = state.livingRealm || null;
+  if (lr) {
+    if (!Array.isArray(lr.pendingPersonalConsequences)) lr.pendingPersonalConsequences = [];
+    if (!Array.isArray(lr.deliveredPersonalConsequenceIds)) lr.deliveredPersonalConsequenceIds = [];
+  }
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const effectiveDay = Number.isFinite(Number(day)) ? Math.max(1, Math.round(Number(day))) : currentDay;
+  const participantIds = participants.map(p => p?.npcId).filter(id => isKnownLivingRealmCharacter(state, id));
+  const actorIds = ['eldar_garamov', ...participantIds];
   const recorded = [];
 
   for (const p of participants) {
-    if (!p?.npcId) continue;
+    if (!p?.npcId || !isKnownLivingRealmCharacter(state, p.npcId)) continue;
     const isDirect = p.witnessedDirectly !== undefined ? Boolean(p.witnessedDirectly) : true;
-    const summaryText = String(p.summary || p.interpretation || historicalFact || '').slice(0, 220);
-    const mem = writeNpcEpisodicMemory(state, p.npcId, {
-      eventId,
-      sourceEventId: eventId,
-      locationId,
-      day: effectiveDay,
-      discoveredDay: Number.isFinite(Number(p.discoveredDay)) ? Number(p.discoveredDay) : effectiveDay,
-      witnessedDirectly: isDirect,
-      kind: p.kind || kind,
-      epistemicStatus: p.epistemicStatus || (isDirect ? 'direct_experience' : 'confirmed_fact'),
-      provenance: p.provenance || (isDirect ? 'direct_witness' : 'delayed_discovery'),
-      confidence: p.confidence ?? (isDirect ? 0.94 : 0.78),
-      historicalFact: historicalFact || summaryText,
-      interpretation: p.interpretation || summaryText,
-      summary: summaryText,
-      emotionalImpact: p.emotionalImpact ?? 0,
-      emotionalSignificance: p.emotionalSignificance ?? 0.75,
-      salience: p.salience ?? 0.82,
-      actorIds: ['eldar_garamov', ...participantIds],
-      supportingEvidenceIds: p.supportingEvidenceIds || [],
-      brokenPledge: Boolean(p.brokenPledge),
-      fulfilledPledge: Boolean(p.fulfilledPledge),
-      unresolved: Boolean(p.unresolved),
-      secretAccessVerified: Boolean(p.secretAccessVerified),
-      disclosedTo: p.disclosedTo || null,
-      tags: [...new Set([...(Array.isArray(tags) ? tags : []), ...(Array.isArray(p.tags) ? p.tags : [])])]
-    });
+    const ch = getAuthoritativeCharacter(p.npcId);
+    const agent = lr?.npcAgents?.[p.npcId];
+    const npcLoc = p.npcLocationId || agent?.locationId || ch?.locationId || 'valedorn_city';
 
-    if (p.relationDeltas && typeof p.relationDeltas === 'object') {
-      const d = p.relationDeltas;
-      const totalMod = (Number(d.trust) || 0) + (Number(d.respect) || 0) + (Number(d.affection) || 0) - (Number(d.resentment) || 0);
-      recordDirectedRelationshipDelta(
-        state,
-        p.npcId,
-        p.targetId || 'eldar_garamov',
-        d,
-        {
-          id: `conseq_${eventId}_${p.npcId}`,
-          label: p.modifierLabel || `${p.interpretation || historicalFact}`.slice(0, 100),
-          axis: (d.resentment || 0) > 0 && (d.trust || 0) < 0 ? 'rivalry' : 'trust',
-          delta: totalMod,
-          decayPerMonth: p.decayPerMonth ?? 0.5,
-          permanent: Boolean(p.permanent),
-          isBetrayal: Boolean(p.brokenPledge),
-          sourceEventId: eventId
-        }
-      );
+    const hasExplicitDiscoveredDay = p.discoveredDay !== null && p.discoveredDay !== undefined && Number.isFinite(Number(p.discoveredDay));
+    const hasExplicitDelayDays = p.discoveryDelayDays !== null && p.discoveryDelayDays !== undefined && Number.isFinite(Number(p.discoveryDelayDays));
+    let deliverOnDay = effectiveDay;
+    let delayBasis = 'direct_witness';
+    if (hasExplicitDiscoveredDay) {
+      deliverOnDay = Math.max(effectiveDay, Math.round(Number(p.discoveredDay)));
+      delayBasis = 'explicit_discovered_day';
+    } else if (hasExplicitDelayDays) {
+      const delay = Math.max(0, Math.round(Number(p.discoveryDelayDays)));
+      deliverOnDay = effectiveDay + delay;
+      delayBasis = 'configured_delay_days';
+    } else if (!isDirect) {
+      const distKm = computeDistanceKm(graph, locationId, npcLoc);
+      const travelDays = distKm <= 25 ? 0 : Math.min(18, Math.max(1, Math.ceil(distKm / 55)));
+      deliverOnDay = effectiveDay + travelDays;
+      delayBasis = 'physical_courier';
     }
 
-    recorded.push({ npcId: p.npcId, memory: mem });
+    const pconId = `pcon_${eventId}_${p.npcId}`;
+    if (lr && (lr.deliveredPersonalConsequenceIds.includes(pconId) || lr.pendingPersonalConsequences.some(c => c.id === pconId))) {
+      recorded.push({ npcId: p.npcId, status: 'already_recorded', deliverOnDay, delayBasis, memory: null });
+      continue;
+    }
+
+    const entry = {
+      id: pconId,
+      eventId,
+      npcId: p.npcId,
+      targetId: p.targetId || 'eldar_garamov',
+      locationId,
+      eventDay: effectiveDay,
+      deliverOnDay,
+      delayBasis,
+      witnessedDirectly: isDirect,
+      historicalFact: String(historicalFact || '').slice(0, 220),
+      kind: String(p.kind || kind || 'PERSONAL_CONSEQUENCE'),
+      tags: [...new Set([...(Array.isArray(tags) ? tags : []), ...(Array.isArray(p.tags) ? p.tags : [])])],
+      actorIds,
+      participant: {
+        npcId: p.npcId,
+        targetId: p.targetId || 'eldar_garamov',
+        kind: p.kind || null,
+        summary: p.summary || null,
+        interpretation: p.interpretation || null,
+        epistemicStatus: p.epistemicStatus || null,
+        provenance: p.provenance || null,
+        confidence: p.confidence ?? null,
+        emotionalImpact: p.emotionalImpact ?? 0,
+        emotionalSignificance: p.emotionalSignificance ?? 0.75,
+        salience: p.salience ?? 0.82,
+        supportingEvidenceIds: Array.isArray(p.supportingEvidenceIds) ? [...p.supportingEvidenceIds] : [],
+        brokenPledge: Boolean(p.brokenPledge),
+        fulfilledPledge: Boolean(p.fulfilledPledge),
+        unresolved: Boolean(p.unresolved),
+        secretAccessVerified: Boolean(p.secretAccessVerified),
+        disclosedTo: p.disclosedTo || null,
+        relationDeltas: p.relationDeltas && typeof p.relationDeltas === 'object' ? { ...p.relationDeltas } : null,
+        modifierLabel: p.modifierLabel || null,
+        decayPerMonth: p.decayPerMonth ?? 0.5,
+        permanent: Boolean(p.permanent)
+      }
+    };
+
+    const shouldDeliverImmediately = (isDirect && !hasExplicitDiscoveredDay && !hasExplicitDelayDays)
+      || (deliverOnDay <= currentDay && effectiveDay <= currentDay);
+    if (shouldDeliverImmediately) {
+      const mem = deliverPersonalConsequence(state, entry, isDirect && !hasExplicitDiscoveredDay && !hasExplicitDelayDays ? Math.min(deliverOnDay, currentDay) : currentDay);
+      recorded.push({ npcId: p.npcId, status: 'delivered', deliverOnDay, delayBasis, memory: mem });
+    } else if (lr) {
+      lr.pendingPersonalConsequences.push(entry);
+      if (lr.pendingPersonalConsequences.length > 600) {
+        lr.pendingPersonalConsequences.sort((a, b) => a.deliverOnDay - b.deliverOnDay);
+        lr.pendingPersonalConsequences.length = 600;
+      }
+      recorded.push({ npcId: p.npcId, status: 'pending', deliverOnDay, delayBasis, memory: null });
+    }
   }
   return recorded;
 }
@@ -1849,6 +2046,7 @@ export function recordPersonalConsequence(state, {
  * Broadcast an event into the epistemic propagation layer.
  * Local NPCs at originNodeId learn immediately (0-day delay).
  * Distant NPCs learn ONLY when a physical courier reaches their node (~55 km/day).
+ * Secret dispatches FAIL CLOSED unless an explicit, non-empty authorized recipient list is supplied.
  */
 export function queueEpistemicEvent(state, graph, {
   eventId,
@@ -1865,12 +2063,81 @@ export function queueEpistemicEvent(state, graph, {
   if (!lr || !summary) return 0;
   const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
   const tick = lr.tickCounter || 0;
-  const recipients = Array.isArray(targetNpcIds)
-    ? targetNpcIds
-    : (kind === 'secret' && Array.isArray(secretHolders) ? secretHolders : Object.keys(lr.npcAgents));
+  if (!Array.isArray(lr.rejectedEpistemicDispatches)) lr.rejectedEpistemicDispatches = [];
+
+  const recordRejection = (reason, extra = {}) => {
+    lr.rejectedEpistemicDispatches.unshift({
+      day: currentDay,
+      tick,
+      eventId: eventId || null,
+      kind,
+      reason,
+      ...extra
+    });
+    if (lr.rejectedEpistemicDispatches.length > 24) lr.rejectedEpistemicDispatches.length = 24;
+  };
+
+  let rawRecipients = null;
+  if (kind === 'secret') {
+    const hasExplicitTargets = Array.isArray(targetNpcIds);
+    const hasExplicitHolders = Array.isArray(secretHolders);
+    if (!hasExplicitTargets && !hasExplicitHolders) {
+      recordRejection('secret_missing_authorization_list');
+      return 0;
+    }
+    if (hasExplicitTargets && hasExplicitHolders) {
+      if (targetNpcIds.length === 0 || secretHolders.length === 0) {
+        recordRejection('secret_empty_authorization_list');
+        return 0;
+      }
+      const holderSet = new Set(secretHolders);
+      rawRecipients = targetNpcIds.filter(id => holderSet.has(id));
+    } else if (hasExplicitTargets) {
+      if (targetNpcIds.length === 0) {
+        recordRejection('secret_empty_target_list');
+        return 0;
+      }
+      rawRecipients = targetNpcIds;
+    } else {
+      if (secretHolders.length === 0) {
+        recordRejection('secret_empty_holder_list');
+        return 0;
+      }
+      rawRecipients = secretHolders;
+    }
+  } else if (Array.isArray(targetNpcIds)) {
+    rawRecipients = targetNpcIds;
+  } else if (targetNpcIds !== null && targetNpcIds !== undefined) {
+    recordRejection('invalid_target_npc_list');
+    return 0;
+  } else {
+    rawRecipients = Object.keys(lr.npcAgents);
+  }
+
+  const validRecipients = [];
+  const rejectedIds = [];
+  const seenRecipients = new Set();
+  for (const id of rawRecipients) {
+    if (typeof id !== 'string' || !id || seenRecipients.has(id)) continue;
+    seenRecipients.add(id);
+    if (isKnownLivingRealmCharacter(state, id)) {
+      validRecipients.push(id);
+    } else {
+      rejectedIds.push(id);
+    }
+  }
+  if (rejectedIds.length > 0) {
+    recordRejection('unknown_recipient_ids', { rejectedIds });
+  }
+  if (validRecipients.length === 0) {
+    if (kind === 'secret' && rejectedIds.length === 0) {
+      recordRejection('secret_no_valid_recipients');
+    }
+    return 0;
+  }
 
   let queuedCount = 0;
-  for (const npcId of recipients) {
+  for (const npcId of validRecipients) {
     const agent = lr.npcAgents[npcId];
     const ch = getAuthoritativeCharacter(npcId);
     const npcLoc = agent?.locationId || ch?.locationId || 'valedorn_city';
@@ -1892,15 +2159,23 @@ export function queueEpistemicEvent(state, graph, {
     if (travelDays === 0) {
       deliverEpistemicItem(state, npcId, kind, payload);
     } else {
-      lr.pendingDispatches.push({
-        id: `disp_${payload.id}`,
-        npcId,
-        kind,
-        deliverOnDay: currentDay + travelDays,
-        distanceKm: distKm,
-        payload
-      });
-      queuedCount++;
+      const duplicatePending = lr.pendingDispatches.some(d =>
+        d.npcId === npcId &&
+        d.kind === kind &&
+        d.payload?.eventId === payload.eventId &&
+        d.payload?.summary === payload.summary
+      );
+      if (!duplicatePending) {
+        lr.pendingDispatches.push({
+          id: `disp_${payload.id}`,
+          npcId,
+          kind,
+          deliverOnDay: currentDay + travelDays,
+          distanceKm: distKm,
+          payload
+        });
+        queuedCount++;
+      }
     }
   }
   // Cap dispatch queue while preserving earliest-due dispatches in flight
@@ -1912,6 +2187,7 @@ export function queueEpistemicEvent(state, graph, {
 }
 
 export function deliverEpistemicItem(state, npcId, kind, payload) {
+  if (!isKnownLivingRealmCharacter(state, npcId) || !payload || !payload.summary) return false;
   const rec = ensureNpcEpistemicRecord(state, npcId);
   if (!rec) return false;
   const bucket = kind === 'secret' ? rec.knownSecrets : kind === 'rumor' ? rec.knownRumors : rec.knownFacts;
@@ -2850,7 +3126,7 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
   const lr = state.livingRealm;
   const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
 
-  // 5a. Deliver physical dispatches whose courier travel time has elapsed
+  // 5a. Deliver physical dispatches & delayed personal consequences whose travel time has elapsed
   let deliveredCount = 0;
   const remaining = [];
   for (const disp of lr.pendingDispatches) {
@@ -2863,6 +3139,20 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
     }
   }
   lr.pendingDispatches = remaining;
+
+  if (Array.isArray(lr.pendingPersonalConsequences) && lr.pendingPersonalConsequences.length > 0) {
+    const remainingConsequences = [];
+    for (const pcon of lr.pendingPersonalConsequences) {
+      if (currentDay >= (pcon.deliverOnDay || 1)) {
+        if (deliverPersonalConsequence(state, pcon, currentDay)) {
+          deliveredCount++;
+        }
+      } else {
+        remainingConsequences.push(pcon);
+      }
+    }
+    lr.pendingPersonalConsequences = remainingConsequences;
+  }
 
   // 5b. Autonomous Utility-Scored Decisions (evaluated on a deterministic staggered cadence so every NPC acts meaningfully without spam)
   let decisionsMade = 0;
@@ -3390,6 +3680,12 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         politicalRisk: 'minimal',
         competingGoals,
         knownFactCount,
+        epistemicBasis: {
+          knownFactCount: (ep.knownFacts || []).length,
+          knownSecretCount: (ep.knownSecrets || []).length,
+          knownRumorCount: (ep.knownRumors || []).length,
+          causalAnchorId: null
+        },
         resourceContext,
         expectedConsequence: 'Conserve resources, honor standing obligations, and monitor incoming dispatches before committing.',
         consideredCandidates: candidates.map(c => ({
@@ -3720,9 +4016,12 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         BROKER_COALITION: 'Strengthen mutual inter-court trust and winter diplomatic coordination.'
       };
       const actionModel = chosen.outcome || evaluateActionOutcomeModel(chosen.type, chosen.targetId || null);
+      const chosenTargetChar = chosen.targetId ? getAuthoritativeCharacter(chosen.targetId) : null;
       agent.lastDecisionReasoning = {
         actionType: chosen.type,
         chosenAction: chosen.type,
+        targetId: chosen.targetId || null,
+        targetName: chosenTargetChar?.name || chosen.targetId || null,
         baseScore: chosen.baseScore ?? chosen.score,
         outcomeAdjustment: chosen.outcomeAdjustment ?? 0,
         score: chosen.score,
@@ -3738,6 +4037,12 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         politicalRisk: riskByAction[chosen.type] || 'moderate',
         competingGoals,
         knownFactCount,
+        epistemicBasis: {
+          knownFactCount: (ep.knownFacts || []).length,
+          knownSecretCount: (ep.knownSecrets || []).length,
+          knownRumorCount: (ep.knownRumors || []).length,
+          causalAnchorId: realCauseId || null
+        },
         resourceContext,
         expectedConsequence: expectedConsequenceByAction[chosen.type] || actionSummary,
         consideredCandidates: candidates.map(c => ({
@@ -5078,6 +5383,7 @@ export function judgeCassian(state, graphOrJudgment = null, judgmentOrOpts = 'ho
       },
       {
         npcId: 'severic_nhal',
+        witnessedDirectly: false,
         interpretation: 'Garamov burned our Upper Keep debt-lever openly; Severic Nhal must sever that courier cell immediately.',
         emotionalImpact: -0.7,
         relationDeltas: { trust: -14, deterrence: 14, rivalry: 18 },
@@ -5183,7 +5489,8 @@ export function judgeCassian(state, graphOrJudgment = null, judgmentOrOpts = 'ho
     day: currentDay,
     historicalFact: `Grand Duke Eldar pronounced judgment on Cassian Garamov: ${spec.label}.`,
     tags: ['cassian', 'judgment', 'sovereign_law'],
-    participants
+    participants,
+    graph
   });
 
   return {
@@ -5671,6 +5978,15 @@ export function migrateSaveStateToV4(parsed, graph) {
     migrated.pendingDispatches = Array.isArray(parsed.livingRealm?.pendingDispatches)
       ? parsed.livingRealm.pendingDispatches
       : [];
+    migrated.pendingPersonalConsequences = Array.isArray(parsed.livingRealm?.pendingPersonalConsequences)
+      ? parsed.livingRealm.pendingPersonalConsequences
+      : [];
+    migrated.deliveredPersonalConsequenceIds = Array.isArray(parsed.livingRealm?.deliveredPersonalConsequenceIds)
+      ? parsed.livingRealm.deliveredPersonalConsequenceIds
+      : [];
+    migrated.rejectedEpistemicDispatches = Array.isArray(parsed.livingRealm?.rejectedEpistemicDispatches)
+      ? parsed.livingRealm.rejectedEpistemicDispatches
+      : [];
     migrated.eventCooldowns = {
       ...baseLiving.eventCooldowns,
       ...(parsed.livingRealm?.eventCooldowns || {})
@@ -5713,6 +6029,15 @@ export function migrateSaveStateToV4(parsed, graph) {
     }
     if (!parsed.livingRealm.crisisBacklogDays || typeof parsed.livingRealm.crisisBacklogDays !== 'object') {
       parsed.livingRealm.crisisBacklogDays = {};
+    }
+    if (!Array.isArray(parsed.livingRealm.pendingPersonalConsequences)) {
+      parsed.livingRealm.pendingPersonalConsequences = [];
+    }
+    if (!Array.isArray(parsed.livingRealm.deliveredPersonalConsequenceIds)) {
+      parsed.livingRealm.deliveredPersonalConsequenceIds = [];
+    }
+    if (!Array.isArray(parsed.livingRealm.rejectedEpistemicDispatches)) {
+      parsed.livingRealm.rejectedEpistemicDispatches = [];
     }
     if (parsed.livingRealm.settlementStates && typeof parsed.livingRealm.settlementStates === 'object') {
       for (const st of Object.values(parsed.livingRealm.settlementStates)) {
@@ -6324,12 +6649,18 @@ export function validateSimulationInvariants(state, graph = null) {
     }
   }
 
-  // Pending epistemic dispatches validation
+  // Pending epistemic dispatches & delayed personal consequences validation
   for (const d of (lr.pendingDispatches || [])) {
     if (!d.npcId || !validCharacterIds.has(d.npcId)) {
       errors.push(`Invalid recipient npcId "${d.npcId}" in pendingDispatch "${d.id}".`);
     }
     checkNum(d.deliverOnDay, `pendingDispatch(${d.id}).deliverOnDay`, 1);
+  }
+  for (const pc of (lr.pendingPersonalConsequences || [])) {
+    if (!pc.npcId || !validCharacterIds.has(pc.npcId)) {
+      errors.push(`Invalid recipient npcId "${pc.npcId}" in pendingPersonalConsequence "${pc.id}".`);
+    }
+    checkNum(pc.deliverOnDay, `pendingPersonalConsequence(${pc.id}).deliverOnDay`, 1);
   }
 
   // Active world parties & playerParty location validation

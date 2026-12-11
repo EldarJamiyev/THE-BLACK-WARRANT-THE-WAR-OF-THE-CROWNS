@@ -318,6 +318,11 @@ export class MultiChannelAudioEngine {
     this.musicStep = 0;
     this.musicPlaybackToken = 0;
     this.musicSynthVoices = new Set();
+    this.soundscapeActive = false;
+    this.soundscapeWindNodes = null;
+    this.soundscapeLuteTimer = null;
+    this.soundscapeLuteStep = 0;
+    this.soundscapeVoices = new Set();
   }
 
   hasUserActivation() {
@@ -909,6 +914,213 @@ export class MultiChannelAudioEngine {
 
     this.musicTimer = setInterval(playStep, 1150);
   }
+
+  /**
+   * Procedural HTML5 Web Audio API Atmospheric Medieval Soundscape:
+   * Combines modulated filtered-noise winter wind (routed to buses.ambience)
+   * with a D-Dorian plucked acoustic lute motif (routed to buses.music).
+   */
+  isSoundscapeActive() {
+    return Boolean(this.soundscapeActive);
+  }
+
+  startSoundscape() {
+    if (this.soundscapeActive) return true;
+    this.soundscapeActive = true;
+    if (this.muted) {
+      this.muted = false;
+      this.syncBusGains();
+    }
+    this._startProceduralWind();
+    this._startProceduralLute();
+    return true;
+  }
+
+  stopSoundscape() {
+    this.soundscapeActive = false;
+    this._stopProceduralWind();
+    this._stopProceduralLute();
+    return false;
+  }
+
+  toggleSoundscape() {
+    if (this.soundscapeActive) {
+      this.stopSoundscape();
+      return false;
+    }
+    this.startSoundscape();
+    return true;
+  }
+
+  _startProceduralWind() {
+    if (typeof window === 'undefined' || this.soundscapeWindNodes) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.buses?.ambience) return;
+
+    try {
+      const durationSec = 4;
+      const length = Math.max(1, Math.floor(ctx.sampleRate * durationSec));
+      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < length; i++) {
+        const white = Math.random() * 2 - 1;
+        lastOut = (lastOut + 0.035 * white) / 1.035;
+        data[i] = Math.max(-1, Math.min(1, lastOut * 3.1));
+      }
+
+      const noiseSrc = ctx.createBufferSource();
+      noiseSrc.buffer = buffer;
+      noiseSrc.loop = true;
+
+      const bandpass = ctx.createBiquadFilter();
+      bandpass.type = 'bandpass';
+      bandpass.frequency.setValueAtTime(340, ctx.currentTime);
+      bandpass.Q.setValueAtTime(1.4, ctx.currentTime);
+
+      const lowpass = ctx.createBiquadFilter();
+      lowpass.type = 'lowpass';
+      lowpass.frequency.setValueAtTime(760, ctx.currentTime);
+
+      const windGain = ctx.createGain();
+      windGain.gain.setValueAtTime(0.001, ctx.currentTime);
+      windGain.gain.linearRampToValueAtTime(0.24, ctx.currentTime + 0.9);
+
+      const freqLfo = ctx.createOscillator();
+      freqLfo.type = 'sine';
+      freqLfo.frequency.setValueAtTime(0.085, ctx.currentTime);
+      const freqLfoDepth = ctx.createGain();
+      freqLfoDepth.gain.setValueAtTime(145, ctx.currentTime);
+      freqLfo.connect(freqLfoDepth);
+      freqLfoDepth.connect(bandpass.frequency);
+
+      const swellLfo = ctx.createOscillator();
+      swellLfo.type = 'sine';
+      swellLfo.frequency.setValueAtTime(0.055, ctx.currentTime);
+      const swellDepth = ctx.createGain();
+      swellDepth.gain.setValueAtTime(0.075, ctx.currentTime);
+      swellLfo.connect(swellDepth);
+      swellDepth.connect(windGain.gain);
+
+      noiseSrc.connect(bandpass);
+      bandpass.connect(lowpass);
+      lowpass.connect(windGain);
+      windGain.connect(this.buses.ambience);
+
+      noiseSrc.start(ctx.currentTime);
+      freqLfo.start(ctx.currentTime);
+      swellLfo.start(ctx.currentTime);
+
+      this.soundscapeWindNodes = { noiseSrc, freqLfo, swellLfo, windGain, bandpass, lowpass, freqLfoDepth, swellDepth };
+    } catch {}
+  }
+
+  _stopProceduralWind() {
+    const nodes = this.soundscapeWindNodes;
+    this.soundscapeWindNodes = null;
+    if (!nodes) return;
+    try {
+      const now = this.ctx ? this.ctx.currentTime : 0;
+      if (this.ctx && nodes.windGain) {
+        nodes.windGain.gain.cancelScheduledValues(now);
+        nodes.windGain.gain.setTargetAtTime(0.0001, now, 0.08);
+      }
+      setTimeout(() => {
+        try { nodes.noiseSrc.stop(); } catch {}
+        try { nodes.freqLfo.stop(); } catch {}
+        try { nodes.swellLfo.stop(); } catch {}
+        try { nodes.noiseSrc.disconnect(); } catch {}
+        try { nodes.windGain.disconnect(); } catch {}
+      }, 180);
+    } catch {}
+  }
+
+  _pluckLuteNote(ctx, freq, now, gainLevel = 0.11, durationSec = 1.65) {
+    if (!ctx || !this.buses?.music) return;
+    const oscFund = ctx.createOscillator();
+    const oscHarm = ctx.createOscillator();
+    const harmGain = ctx.createGain();
+    const bodyFilter = ctx.createBiquadFilter();
+    const ampGain = ctx.createGain();
+
+    oscFund.type = 'triangle';
+    oscFund.frequency.setValueAtTime(freq, now);
+
+    oscHarm.type = 'sine';
+    oscHarm.frequency.setValueAtTime(freq * 2, now);
+    harmGain.gain.setValueAtTime(0.24, now);
+
+    bodyFilter.type = 'lowpass';
+    bodyFilter.Q.setValueAtTime(1.1, now);
+    bodyFilter.frequency.setValueAtTime(Math.min(3400, freq * 7.5), now);
+    bodyFilter.frequency.exponentialRampToValueAtTime(Math.max(260, freq * 1.4), now + 0.52);
+
+    ampGain.gain.setValueAtTime(0.001, now);
+    ampGain.gain.linearRampToValueAtTime(gainLevel, now + 0.014);
+    ampGain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
+
+    oscFund.connect(bodyFilter);
+    oscHarm.connect(harmGain);
+    harmGain.connect(bodyFilter);
+    bodyFilter.connect(ampGain);
+    ampGain.connect(this.buses.music);
+
+    const voice = { oscFund, oscHarm, ampGain };
+    this.soundscapeVoices.add(voice);
+    oscFund.addEventListener('ended', () => this.soundscapeVoices.delete(voice), { once: true });
+
+    oscFund.start(now);
+    oscHarm.start(now);
+    oscFund.stop(now + durationSec + 0.03);
+    oscHarm.stop(now + durationSec + 0.03);
+  }
+
+  _startProceduralLute() {
+    if (typeof window === 'undefined' || this.soundscapeLuteTimer) return;
+    // Medieval D-Dorian arpeggio motif (D3, F3, G3, A3, C4, D4, E4, F4)
+    const motif = [146.83, 220.0, 293.66, 261.63, 220.0, 174.61, 196.0, 220.0, 293.66, 329.63, 349.23, 293.66, 220.0, 196.0, 174.61, 146.83];
+    const bassPattern = [73.42, 0, 0, 0, 110.0, 0, 0, 0, 130.81, 0, 0, 0, 98.0, 0, 110.0, 0];
+
+    const triggerBar = () => {
+      if (!this.soundscapeActive || this.muted || !this.hasUserActivation()) return;
+      const ctx = this.ensureContext();
+      if (!ctx || !this.buses?.music) return;
+      const now = ctx.currentTime;
+      const stepIdx = this.soundscapeLuteStep % motif.length;
+      this.soundscapeLuteStep += 1;
+
+      const trebleFreq = motif[stepIdx];
+      if (trebleFreq) {
+        this._pluckLuteNote(ctx, trebleFreq, now, 0.12, 1.55);
+      }
+      const bassFreq = bassPattern[stepIdx];
+      if (bassFreq) {
+        this._pluckLuteNote(ctx, bassFreq, now + 0.01, 0.095, 2.35);
+      }
+    };
+
+    triggerBar();
+    this.soundscapeLuteTimer = setInterval(triggerBar, 640);
+  }
+
+  _stopProceduralLute() {
+    if (this.soundscapeLuteTimer) {
+      clearInterval(this.soundscapeLuteTimer);
+      this.soundscapeLuteTimer = null;
+    }
+    if (this.ctx) {
+      const now = this.ctx.currentTime;
+      for (const voice of this.soundscapeVoices) {
+        try {
+          voice.ampGain.gain.cancelScheduledValues(now);
+          voice.ampGain.gain.setTargetAtTime(0.0001, now, 0.02);
+          voice.oscFund.stop(now + 0.08);
+          voice.oscHarm.stop(now + 0.08);
+        } catch {}
+      }
+    }
+    this.soundscapeVoices.clear();
+  }
 }
 
 export function selectBestBrowserVoice(voices = [], gender = 'male', characterId = '') {
@@ -957,3 +1169,8 @@ export function attachTimbreToUtterance(utt, character = {}, voices = []) {
 }
 
 export const audio = new MultiChannelAudioEngine();
+
+export const toggleSoundscape = () => audio.toggleSoundscape();
+export const startSoundscape = () => audio.startSoundscape();
+export const stopSoundscape = () => audio.stopSoundscape();
+export const isSoundscapeActive = () => audio.isSoundscapeActive();

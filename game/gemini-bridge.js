@@ -12,7 +12,13 @@ import { storyCardBridge } from './story-card-bridge.js';
 import { MARCH_RATES_KM_DAY } from './logistics.js';
 import { resolveLocationId } from './canon-data.js';
 import { getChronicleContextForEntity } from './chronicle-book.js';
-import { getDirectedRelationship, getNpcEpistemicView, evaluateCassianEvidence, evaluateVeyraGrainDistress } from './living-realm.js';
+import {
+  getDirectedRelationship,
+  getNpcEpistemicView,
+  isNpcMemoryVisible,
+  evaluateCassianEvidence,
+  evaluateVeyraGrainDistress
+} from './living-realm.js';
 
 const ENGINE_STORAGE_KEY = 'bw_ai_engine_settings_v1';
 
@@ -596,6 +602,7 @@ export function buildCognitivePromptPacket({
   }
 
   // Sprint 4 Living Realm Context Assembler (strictly bounded epistemic boundary, ranked goals, directed relationship & top-K salient memories)
+  const currentDayForContext = worldStateSummary?.day ?? ((simState?.meta?.totalDaysElapsed || 0) + 1);
   const agentProfile = lr?.npcAgents?.[speakerId] || null;
   const directedEdge = lr && speakerId
     ? getDirectedRelationship(simState, speakerId, 'eldar_garamov')
@@ -606,27 +613,18 @@ export function buildCognitivePromptPacket({
     ...(epistemicView.knownSecrets || []).map(s => s.eventId)
   ]);
   const relevantCausalEvents = lr?.causalEvents
-    ? lr.causalEvents.filter(ev => knownEventIds.has(ev.id)).slice(0, 5)
+    ? lr.causalEvents.filter(ev => knownEventIds.has(ev.id) && Number(ev.day ?? 1) <= currentDayForContext).slice(0, 5)
     : [];
 
   const knownSecretIds = new Set((epistemicView.knownSecrets || []).map(s => s.eventId).filter(Boolean));
-  const isMemorySecretAllowed = (m) => {
-    if (!m) return false;
-    const isSec = (Array.isArray(m.tags) && m.tags.some(t => String(t).toLowerCase() === 'secret'))
-      || m.epistemicStatus === 'secret'
-      || String(m.kind || '').toUpperCase() === 'SECRET';
-    if (!isSec) return true;
-    if (m.sourceEventId && knownSecretIds.has(m.sourceEventId)) return true;
-    if (m.secretAccessVerified === true && m.disclosedTo === speakerId) return true;
-    return false;
-  };
+  const isMemoryVisibleNow = (m) => isNpcMemoryVisible(simState, speakerId, m, knownSecretIds, currentDayForContext);
 
   const topEpisodic = [...(record?.episodic || [])]
-    .filter(isMemorySecretAllowed)
+    .filter(isMemoryVisibleNow)
     .sort((a, b) => (b.salience ?? b.importance ?? 0.5) - (a.salience ?? a.importance ?? 0.5) || (b.day ?? b.issuedDay ?? 0) - (a.day ?? a.issuedDay ?? 0))
     .slice(0, 6);
   const topSemantic = [...(record?.semanticMemories || [])]
-    .filter(isMemorySecretAllowed)
+    .filter(isMemoryVisibleNow)
     .sort((a, b) => (b.salience ?? 0.7) - (a.salience ?? 0.7) || (b.day ?? 0) - (a.day ?? 0))
     .slice(0, 4);
 
@@ -700,9 +698,13 @@ export function buildCognitivePromptPacket({
     ...topSemantic.filter(s => ['claim', 'suspicion', 'interpretation'].includes(s.epistemicStatus))
   ].slice(0, 4);
 
+  const visibleRecMemories = (record?.memories || []).filter(line => {
+    const m = String(line || '').match(/\[Day\s+(\d+)\]/i);
+    return !m || Number(m[1]) <= currentDayForContext;
+  });
   const mergedRecentMemories = Array.isArray(rankedMemories) && rankedMemories.length
     ? [...rankedMemories, ...recalledLines].slice(0, 8)
-    : [...recalledLines, ...topSemantic.map(s => `[Belief] ${s.summary}`), ...(record?.memories || []).slice(0, 4)].slice(0, 8);
+    : [...recalledLines, ...topSemantic.map(s => `[Belief] ${s.summary}`), ...visibleRecMemories.slice(0, 4)].slice(0, 8);
 
   const activePactsForSpeaker = (lr?.diplomaticPacts || [])
     .filter(p => p.status === 'active' && Array.isArray(p.parties) && p.parties.includes(resolvedChar?.polityId))
@@ -710,9 +712,9 @@ export function buildCognitivePromptPacket({
   const breachedPactsAgainstSpeaker = (lr?.diplomaticPacts || [])
     .filter(p => p.status === 'breached' && Array.isArray(p.parties) && p.parties.includes(resolvedChar?.polityId))
     .map(p => ({ id: p.id, label: p.label, breachedBy: p.breachedBy, breachedDay: p.breachedDay }));
-  const currentDayForPromises = worldStateSummary?.day ?? ((simState?.meta?.totalDaysElapsed || 0) + 1);
+  const currentDayForPromises = currentDayForContext;
   const allPromiseEntries = (record?.episodic || [])
-    .filter(e => ['PROMISE', 'BROKEN_PROMISE'].includes(String(e?.kind || '').toUpperCase()));
+    .filter(e => isMemoryVisibleNow(e) && ['PROMISE', 'BROKEN_PROMISE'].includes(String(e?.kind || '').toUpperCase()));
   const promiseLedger = { active: [], overdue: [], fulfilled: [], broken: [] };
   for (const e of allPromiseEntries) {
     const dueDay = (e.dueDay !== null && e.dueDay !== undefined && Number.isFinite(Number(e.dueDay))) ? Number(e.dueDay) : null;
@@ -1280,9 +1282,20 @@ export function synthesizeOfflineDialogue(packet) {
     uncertaintyClause = ` Mind that what has reached my ears so far remains unverified rumour—"${String(firstRumor.summary).slice(0, 90)}"—and I will not stake a seal on hearsay alone.`;
   }
 
+  let seatAndPactClause = '';
+  const seatCond = packet?.epistemicContext?.localSeatCondition || worldContext?.localSeatCondition || null;
+  const breachedPactsList = packet?.relation?.activeCommitments?.breachedPacts || worldContext?.breachedPacts || [];
+  if (seatCond?.underSiege) {
+    seatAndPactClause = ` Siege lines draw tight around ${seatCond.name || v0}, so every barrel and courier gate counts doubly.`;
+  } else if ((seatCond?.scarcityLevel || 0) >= 42 && !hasGrainTrade) {
+    seatAndPactClause = ` Grain scarcity in ${seatCond.name || v0} (${Math.round(seatCond.scarcityLevel)}/100) narrows what patience anyone can afford.`;
+  } else if (breachedPactsList.length > 0 && !brokenOathBelief && !betrayalRec) {
+    seatAndPactClause = ` Remember also the breached charter already staining Valedorn's ledger (${breachedPactsList[0].label}).`;
+  }
+
   const fullText = baselineReply
-    ? `${baselineReply} ${line}${postureClause}${traitLens ? ` ${traitLens}` : ''}${uncertaintyClause}${memoryClause}`
-    : `${line}${postureClause}${traitLens ? ` ${traitLens}` : ''}${uncertaintyClause}${memoryClause}`;
+    ? `${baselineReply} ${line}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`
+    : `${line}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`;
 
   return {
     source: 'offline_cognitive_engine',

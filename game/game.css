@@ -358,15 +358,15 @@ body[data-state="paused"] #gameShell {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px;
-  gap: 8px;
+  padding: 0 10px;
+  gap: 6px;
   z-index: 20;
 }
 
 .topbar-brand-stat {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
   flex: 1 1 auto;
 }
@@ -374,8 +374,8 @@ body[data-state="paused"] #gameShell {
 .topbar-crest {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-right: 10px;
+  gap: 7px;
+  padding-right: 8px;
   border-right: 1px solid var(--border-hairline);
   cursor: pointer;
   background: none;
@@ -399,7 +399,7 @@ body[data-state="paused"] #gameShell {
 
 .topbar-crest span {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--gold-bright);
 }
@@ -407,7 +407,7 @@ body[data-state="paused"] #gameShell {
 .stat-strip {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
@@ -433,7 +433,7 @@ body[data-state="paused"] #gameShell {
 .hud-metric strong {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--ink);
 }
 
@@ -444,29 +444,29 @@ body[data-state="paused"] #gameShell {
 .topbar-clock-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-shrink: 0;
 }
 
 .clock-readout {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--gold-bright);
-  padding: 0 8px;
+  padding: 0 4px;
   white-space: nowrap;
 }
 
 .speed-btn, .util-btn {
-  height: 30px;
-  min-width: 30px;
-  padding: 0 8px;
+  height: 29px;
+  min-width: 28px;
+  padding: 0 6px;
   background: var(--surface-raised);
   border: 1px solid var(--border-hairline);
   border-radius: 4px;
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
@@ -1891,17 +1891,30 @@ body[data-state="paused"] #gameShell {
 .mobile-only-btn { display: none; }
 
 @media (max-width: 1580px) and (min-width: 961px) {
-  .topbar-crest { padding-right: 8px; gap: 6px; }
-  .topbar-crest span { font-size: 11.5px; }
-  .stat-strip { gap: 6px; }
-  .hud-metric--interactive { padding: 2px 4px; }
-  .hud-metric small { font-size: 8.5px; letter-spacing: 0.08em; }
-  .hud-metric strong { font-size: 11.5px; }
-  .clock-readout { font-size: 11px; padding: 0 4px; }
-  .topbar-clock-controls { gap: 4px; }
+  .hud-topbar { padding: 0 8px; gap: 6px; }
+  .topbar-brand-stat { gap: 4px; overflow: hidden; }
+  .topbar-crest { padding-right: 5px; gap: 4px; }
+  .topbar-crest .topbar-crest-banner { display: none; }
+  .topbar-crest span { font-size: 11px; }
+  .stat-strip { gap: 4px; flex-shrink: 0; }
+  .hud-metric--interactive { padding: 2px 2px; }
+  .hud-metric small { font-size: 8px; letter-spacing: 0.05em; }
+  .hud-metric strong { font-size: 11px; }
+  .hud-mini-banner { display: none; }
+  .top-alert-ribbon { margin-left: 2px; flex-shrink: 1; min-width: 0; }
+  .alert-pill { max-width: 140px; overflow: hidden; text-overflow: ellipsis; font-size: 10px; padding: 2px 5px; }
+  .clock-readout { font-size: 9.5px; letter-spacing: -0.02em; padding: 0 2px; }
+  .topbar-clock-controls { gap: 3px; }
   .topbar-clock-controls .speed-btn,
-  .topbar-clock-controls .util-btn { padding: 4px 6px; font-size: 11px; }
-  .alert-pill { max-width: 145px; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; padding: 2px 7px; }
+  .topbar-clock-controls .util-btn { height: 27px; min-width: 24px; padding: 0 5px; font-size: 10px; }
+}
+
+@media (max-width: 1320px) and (min-width: 961px) {
+  .hud-topbar { height: auto; flex-wrap: wrap; padding: 4px 8px; gap: 4px; }
+  .topbar-brand-stat { width: 100%; justify-content: flex-start; }
+  .topbar-clock-controls { width: 100%; justify-content: space-between; }
+  .left-statecraft-rail { top: 76px; }
+  .statecraft-drawer { top: 76px; max-height: calc(100vh - 154px); }
 }
 
 @media (max-width: 960px) {

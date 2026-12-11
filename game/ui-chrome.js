@@ -165,7 +165,7 @@ export function renderTopAlertRibbon(sim) {
     pills.push({
       severity: 'info',
       icon: '✉',
-      label: `${couriers.length} Courier${couriers.length > 1 ? 's' : ''} En Route`,
+      label: `${couriers.length} Courier${couriers.length > 1 ? 's' : ''}`,
       action: 'focus-node',
       nodeTarget: couriers[0].currentNodeId || 'frostgate'
     });

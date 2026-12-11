@@ -3211,6 +3211,7 @@ test('52. Priority 4 Complete AI Action Validator & Multi-Tier NPC Memory Rankin
   assert.equal(sim.state.livingRealm.diplomaticPacts.find(p => p.id === 'pact_test_ai_ratify').status, 'active');
 
   // Multi-Tier NPC Memory Ranking & Epistemic Filtering via CognitiveNPCBrain
+  sim.state.meta.totalDaysElapsed = 1; // Day 2
   const brain = new CognitiveNPCBrain(sim.state);
   brain.recordExchange('rovan_iii', {
     playerText: 'I pledge 200 tonnes of iron ore by winter watch.',
@@ -3572,6 +3573,7 @@ test('59. Semantic Memory Consolidation, Contradiction Detection, O(1) Archive I
   const charId = 'isolde_valemont';
 
   // 1) Record a PROMISE on Day 2, then a BROKEN_PROMISE on Day 5 in the same topic category -> semantic belief marks contradicted & broken_oath
+  sim.state.meta.totalDaysElapsed = 1; // Day 2
   writeNpcEpisodicMemory(sim.state, charId, {
     day: 2,
     kind: 'PROMISE',
@@ -3587,6 +3589,7 @@ test('59. Semantic Memory Consolidation, Contradiction Detection, O(1) Archive I
   const relWithUnresolved = brain.getRelevantMemories(charId, 'tell me about winter weather', 4);
   assert.ok(relWithUnresolved.some(line => line.includes('Unresolved Promise')), 'Unresolved promise must surface in top relevant memories');
 
+  sim.state.meta.totalDaysElapsed = 4; // Day 5
   writeNpcEpisodicMemory(sim.state, charId, {
     day: 5,
     kind: 'BROKEN_PROMISE',
@@ -3601,6 +3604,7 @@ test('59. Semantic Memory Consolidation, Contradiction Detection, O(1) Archive I
   assert.ok(brokenBelief.evidenceCount >= 2);
 
   // 2) O(1) archiveIndex indexes verbatim turns and recalls rare keywords without scanning unindexed entries
+  sim.state.meta.totalDaysElapsed = 5; // Day 6
   brain.recordExchange(charId, {
     day: 6,
     playerText: 'We must discuss the obsidian astrolabe hidden at Nightfall.',
@@ -3978,6 +3982,7 @@ test('62. Priority 1 NPC Commitment Identity, Epistemic Claims, Fail-Closed Secr
     Object.keys(aliyaRec.archiveStemIndex || {}).length > 0,
     'archiveStemIndex must be incrementally populated during recordExchange'
   );
+  sim.state.meta.totalDaysElapsed = 8; // Day 9 >= Days 2-8 exchanges
   const stemMatches = brain.getRelevantMemories('aliya_jamiyeva', 'astrolabe march', 6);
   assert.ok(
     stemMatches.some(m => memText(m).includes('astrolabes')),
@@ -7138,6 +7143,8 @@ test('113. Personality-Driven NPC Utility Priority Differentiation, Prior-Outcom
 test('114. Personal Consequence Recording: Direct Witness vs Delayed Discovery & Pledge Tracking', async () => {
   const { recordPersonalConsequence, getDirectedRelationship } = await import('../game/living-realm.js');
   const sim = new GameSimulation({ seed: 11401 });
+  // Advance to Campaign Day 5 (totalDaysElapsed = 4)
+  sim.stepDay(4);
   const elsbethTrustBefore = getDirectedRelationship(sim.state, 'elsbeth_goldmere', 'eldar_garamov').trust;
   const rec = recordPersonalConsequence(sim.state, {
     eventId: 'conseq_winter_toll_1',
@@ -7163,14 +7170,36 @@ test('114. Personal Consequence Recording: Direct Witness vs Delayed Discovery &
         brokenPledge: true,
         relationDeltas: { trust: -6, resentment: 7 }
       }
-    ]
+    ],
+    graph: sim.graph
   });
   assert.equal(rec.length, 2);
   const aliyaMem = sim.state.npcMemories.aliya_jamiyeva.episodic.find(e => e.eventId === 'conseq_winter_toll_1');
-  const elsbethMem = sim.state.npcMemories.elsbeth_goldmere.episodic.find(e => e.eventId === 'conseq_winter_toll_1');
+  const elsbethMemBefore = sim.state.npcMemories.elsbeth_goldmere?.episodic?.find(e => e.eventId === 'conseq_winter_toll_1');
   assert.equal(aliyaMem.witnessedDirectly, true);
   assert.equal(aliyaMem.fulfilledPledge, true);
+  assert.equal(elsbethMemBefore, undefined, 'Distant non-witness must NOT receive memory before discoveryDelayDays elapses');
+  assert.equal(
+    getDirectedRelationship(sim.state, 'elsbeth_goldmere', 'eldar_garamov').trust,
+    elsbethTrustBefore,
+    'Distant non-witness must NOT suffer trust penalty before discovering the event'
+  );
+
+  // Advance 3 days (Day 8 < due Day 9): still undiscovered
+  sim.stepDay(3);
+  assert.equal(
+    sim.state.npcMemories.elsbeth_goldmere?.episodic?.find(e => e.eventId === 'conseq_winter_toll_1'),
+    undefined,
+    'Distant non-witness must still be unaware 1 day before discovery'
+  );
+  assert.equal(getDirectedRelationship(sim.state, 'elsbeth_goldmere', 'eldar_garamov').trust, elsbethTrustBefore);
+
+  // Advance 1 more day (Day 9 === due Day 9): delivered once
+  sim.stepDay(1);
+  const elsbethMem = sim.state.npcMemories.elsbeth_goldmere.episodic.find(e => e.eventId === 'conseq_winter_toll_1');
+  assert.ok(elsbethMem, 'Distant non-witness must receive memory on exact due day');
   assert.equal(elsbethMem.witnessedDirectly, false);
+  assert.equal(elsbethMem.discoveredDay, 9);
   assert.equal(elsbethMem.unresolved, true);
   assert.equal(elsbethMem.brokenPledge, true);
   assert.ok(getDirectedRelationship(sim.state, 'elsbeth_goldmere', 'eldar_garamov').trust < elsbethTrustBefore);
@@ -7584,6 +7613,269 @@ test('133. Full 6-Domain Authoritative Fingerprint Parity After Enacting Cassian
   const fpB = computeAuthoritativeStateFingerprint(simB.state);
   assert.deepEqual(fpA.domains, fpB.domains, 'All 6 authoritative domains must stay bit-for-bit deterministic across save/reload after Cassian & Veyra arcs');
 });
+
+test('134. Delayed Personal Consequences: Zero Premature Leak, Precedence Rules & Save/Reload Once-Only Delivery', async () => {
+  const {
+    recordPersonalConsequence,
+    getDirectedRelationship
+  } = await import('../game/living-realm.js');
+  const { CognitiveNPCBrain } = await import('../game/npc-brain.js');
+  const { buildCognitivePromptPacket } = await import('../game/gemini-bridge.js');
+  const { selectCharacterDossier, selectParleyContextCue } = await import('../game/selectors/world-intelligence.js');
+
+  const sim = new GameSimulation({ seed: 13401 });
+  // Disable unscripted dilemmas so sim.stepDay advances cleanly
+  sim.state.politics.resolvedEventIds = DILEMMA_EVENTS.map(d => d.id);
+
+  const cedricTrustDay1 = getDirectedRelationship(sim.state, 'cedric_ravenshield', 'eldar_garamov').trust;
+  const elsbethTrustDay1 = getDirectedRelationship(sim.state, 'elsbeth_goldmere', 'eldar_garamov').trust;
+
+  // 1) Direct witness delivers immediately; distant non-witness (5d explicit delay, or physical courier) stays hidden until Day 6
+  const res = recordPersonalConsequence(sim.state, {
+    eventId: 'conseq_blackfen_toll_134',
+    historicalFact: 'Eldar seized customs coffers at Blackfen Causeway.',
+    locationId: 'blackfen',
+    day: 1,
+    graph: sim.graph,
+    participants: [
+      {
+        npcId: 'cedric_ravenshield',
+        witnessedDirectly: true,
+        relationDeltas: { trust: 4 },
+        summary: 'Witnessed Eldar enforce compact requisition at Blackfen Causeway.',
+        salience: 0.85
+      },
+      {
+        npcId: 'elsbeth_goldmere',
+        witnessedDirectly: false,
+        discoveryDelayDays: 5,
+        relationDeltas: { trust: -8 },
+        summary: 'Heard that Eldar seized customs coffers at Blackfen Causeway.',
+        salience: 0.88
+      },
+      {
+        npcId: 'rovan_iii',
+        witnessedDirectly: false,
+        relationDeltas: { trust: -3 },
+        summary: 'Learned by courier of Blackfen toll requisition.',
+        salience: 0.82
+      },
+      {
+        npcId: 'oswin_ironholt',
+        witnessedDirectly: false,
+        discoveredDay: 9,
+        discoveryDelayDays: 2,
+        relationDeltas: { trust: -2 },
+        summary: 'Explicit discoveredDay overrides discoveryDelayDays.',
+        salience: 0.8
+      }
+    ]
+  });
+
+  assert.equal(res.filter(r => r.status === 'delivered').length, 1);
+  assert.equal(res.filter(r => r.status === 'pending').length, 3);
+  assert.equal(getDirectedRelationship(sim.state, 'cedric_ravenshield', 'eldar_garamov').trust, cedricTrustDay1 + 4);
+  assert.equal(getDirectedRelationship(sim.state, 'elsbeth_goldmere', 'eldar_garamov').trust, elsbethTrustDay1, 'Distant non-witness must NOT lose trust prematurely on Day 1');
+
+  // Verify timing precedence: explicit discoveredDay > configured discoveryDelayDays > physical_courier
+  const queuedElsbeth = sim.state.livingRealm.pendingPersonalConsequences.find(x => x.npcId === 'elsbeth_goldmere');
+  const queuedRovan = sim.state.livingRealm.pendingPersonalConsequences.find(x => x.npcId === 'rovan_iii');
+  const queuedOswin = sim.state.livingRealm.pendingPersonalConsequences.find(x => x.npcId === 'oswin_ironholt');
+  assert.equal(queuedElsbeth.deliverOnDay, 6);
+  assert.equal(queuedElsbeth.delayBasis, 'configured_delay_days');
+  assert.ok(queuedRovan.deliverOnDay >= 2 && queuedRovan.delayBasis === 'physical_courier');
+  assert.equal(queuedOswin.deliverOnDay, 9);
+  assert.equal(queuedOswin.delayBasis, 'explicit_discovered_day');
+
+  // Day 4 (3 steps elapsed): Elsbeth still must NOT know in NPCBrain, PromptPacket, CharacterDossier, or ParleyContextCue
+  sim.stepDay(3);
+  const brainBefore = new CognitiveNPCBrain(sim.state);
+  const elsbethChar = CANON_CHARACTERS.find(c => c.id === 'elsbeth_goldmere');
+  const topBefore = brainBefore.getTopSalientMemories('elsbeth_goldmere', 10);
+  assert.equal(topBefore.episodic.some(m => String(m.summary || '').includes('Blackfen Causeway')), false);
+  const pktBefore = buildCognitivePromptPacket({ character: elsbethChar, simState: sim.state, graph: sim.graph, playerPrompt: 'Speak of Blackfen.' });
+  assert.equal((pktBefore.epistemicContext.verifiedFacts || []).some(f => /customs coffers/i.test(f.summary)), false);
+  const dossierBefore = selectCharacterDossier(sim, 'elsbeth_goldmere');
+  assert.equal((Array.isArray(dossierBefore.memories.semantic) ? dossierBefore.memories.semantic : []).some(m => /customs coffers/i.test(m.summary)), false);
+  const cueBefore = selectParleyContextCue(sim, 'elsbeth_goldmere');
+  assert.equal(cueBefore.reasons.some(r => /customs coffers/i.test(r)), false);
+  assert.equal(getDirectedRelationship(sim.state, 'elsbeth_goldmere', 'eldar_garamov').trust, elsbethTrustDay1);
+
+  // Save/reload mid-flight on Day 4 and advance to Day 6 -> Elsbeth discovers once and trust drops once
+  const snapMid = sim.exportSnapshot();
+  const simReloaded = new GameSimulation({ seed: 13401 });
+  simReloaded.importSnapshot(snapMid);
+  simReloaded.stepDay(2); // now Day 6
+
+  assert.equal(getDirectedRelationship(simReloaded.state, 'elsbeth_goldmere', 'eldar_garamov').trust, elsbethTrustDay1 - 8);
+  const elsbethSem = simReloaded.state.npcMemories.elsbeth_goldmere.semanticMemories.filter(m => m.sourceEventId === 'conseq_blackfen_toll_134');
+  assert.equal(elsbethSem.length, 1, 'Delayed personal consequence must deliver exactly once after save/reload');
+
+  // Further day advance must never duplicate delivery
+  simReloaded.stepDay(2);
+  const elsbethSemAfter = simReloaded.state.npcMemories.elsbeth_goldmere.semanticMemories.filter(m => m.sourceEventId === 'conseq_blackfen_toll_134');
+  assert.equal(elsbethSemAfter.length, 1);
+  assert.equal(getDirectedRelationship(simReloaded.state, 'elsbeth_goldmere', 'eldar_garamov').trust, elsbethTrustDay1 - 8);
+});
+
+test('135. Fail-Closed Secret Propagation: Explicit Recipients Required, Invalid Targets Logged, Zero Unauthorized Leakage & Reload Safety', async () => {
+  const { queueEpistemicEvent, getNpcEpistemicView } = await import('../game/living-realm.js');
+  const { buildCognitivePromptPacket } = await import('../game/gemini-bridge.js');
+
+  const sim = new GameSimulation({ seed: 13501 });
+  sim.state.politics.resolvedEventIds = DILEMMA_EVENTS.map(d => d.id);
+
+  // Reject null, empty, and unknown recipient targets
+  const rejectNull = queueEpistemicEvent(sim.state, sim.graph, {
+    eventId: 'sec_reject_null',
+    kind: 'secret',
+    summary: 'Hidden cipher key.',
+    originNodeId: 'blackthorne_keep',
+    targetNpcIds: null,
+    secretHolders: null
+  });
+  const rejectEmpty = queueEpistemicEvent(sim.state, sim.graph, {
+    eventId: 'sec_reject_empty',
+    kind: 'secret',
+    summary: 'Hidden cipher key.',
+    originNodeId: 'blackthorne_keep',
+    targetNpcIds: []
+  });
+  const rejectUnknown = queueEpistemicEvent(sim.state, sim.graph, {
+    eventId: 'sec_reject_unknown',
+    kind: 'secret',
+    summary: 'Hidden cipher key.',
+    originNodeId: 'blackthorne_keep',
+    targetNpcIds: ['ghost_npc_999']
+  });
+
+  assert.equal(rejectNull, 0);
+  assert.equal(rejectEmpty, 0);
+  assert.equal(rejectUnknown, 0);
+  assert.equal(sim.state.livingRealm.rejectedEpistemicDispatches.length, 3);
+  assert.equal(sim.state.livingRealm.pendingDispatches.some(d => d.eventId.startsWith('sec_reject_')), false);
+
+  // Authorized secret from distant Aurevannis with both targetNpcIds and secretHolders intersects strictly & travels via courier
+  const queuedCount = queueEpistemicEvent(sim.state, sim.graph, {
+    eventId: 'sec_vault_ledger_135',
+    kind: 'secret',
+    summary: 'Sealed Blackthorne vault audit names Cassian as courier leak.',
+    originNodeId: 'aurevannis',
+    targetNpcIds: ['odran_voss', 'elsbeth_goldmere'],
+    secretHolders: ['odran_voss'],
+    day: 1
+  });
+  assert.equal(queuedCount, 1, 'Intersection of targetNpcIds & secretHolders must queue courier delivery only to odran_voss');
+
+  // Save/reload mid-flight -> on Day 3 courier still in transit; by Day 20 odran_voss learns secret, elsbeth_goldmere & darius_varkhan never do
+  const simReloaded = new GameSimulation({ seed: 13501 });
+  simReloaded.importSnapshot(sim.exportSnapshot());
+  simReloaded.stepDay(2); // Day 3: still in transit
+  assert.equal(getNpcEpistemicView(simReloaded.state, 'odran_voss').knownSecrets.some(s => s.eventId === 'sec_vault_ledger_135'), false);
+
+  simReloaded.stepDay(18); // Day 21: past 18-day max courier transit
+
+  const odranEp = getNpcEpistemicView(simReloaded.state, 'odran_voss');
+  const elsbethEp = getNpcEpistemicView(simReloaded.state, 'elsbeth_goldmere');
+  const dariusEp = getNpcEpistemicView(simReloaded.state, 'darius_varkhan');
+  assert.ok(odranEp.knownSecrets.some(s => s.eventId === 'sec_vault_ledger_135'));
+  assert.equal(elsbethEp.knownSecrets.some(s => s.eventId === 'sec_vault_ledger_135'), false);
+  assert.equal(dariusEp.knownSecrets.some(s => s.eventId === 'sec_vault_ledger_135'), false);
+
+  const dariusChar = CANON_CHARACTERS.find(c => c.id === 'darius_varkhan');
+  const pktDarius = buildCognitivePromptPacket({
+    character: dariusChar,
+    simState: simReloaded.state,
+    graph: simReloaded.graph,
+    playerPrompt: 'What do you know of Blackthorne vault audit?'
+  });
+  assert.equal(pktDarius.epistemicContext.personalSecrets.some(s => /vault audit/i.test(s.summary)), false);
+});
+
+test('136. Temporal Quarantine: Future-Dated Memories Are Never Exposed Before Campaign Day', async () => {
+  const { writeNpcEpisodicMemory, isNpcMemoryVisible } = await import('../game/living-realm.js');
+  const { CognitiveNPCBrain } = await import('../game/npc-brain.js');
+  const { buildCognitivePromptPacket } = await import('../game/gemini-bridge.js');
+  const { selectCharacterDossier, selectParleyContextCue } = await import('../game/selectors/world-intelligence.js');
+
+  const sim = new GameSimulation({ seed: 13601 }); // Day 1
+  writeNpcEpisodicMemory(sim.state, 'cedric_ravenshield', {
+    day: 12,
+    discoveredDay: 12,
+    kind: 'OBSERVATION',
+    summary: 'Day 12 future winter siege breach test.',
+    salience: 0.99
+  });
+
+  const cedricMems = sim.state.npcMemories.cedric_ravenshield;
+  assert.equal(isNpcMemoryVisible(sim.state, 'cedric_ravenshield', { day: 12, discoveredDay: 12 }), false);
+  const brain = new CognitiveNPCBrain(sim.state);
+  const topSalient = brain.getTopSalientMemories('cedric_ravenshield', 10);
+  assert.equal(topSalient.episodic.some(m => String(m.summary || '').includes('future winter siege breach test')), false);
+  assert.equal(topSalient.semantic.some(m => String(m.summary || '').includes('future winter siege breach test')), false);
+  const cedricChar = CANON_CHARACTERS.find(c => c.id === 'cedric_ravenshield');
+  const pkt = buildCognitivePromptPacket({ character: cedricChar, simState: sim.state, graph: sim.graph, playerPrompt: 'Winter siege?' });
+  assert.equal((pkt.relation.semanticMemories || []).some(m => m.summary.includes('future winter siege breach test')), false);
+  assert.equal(selectParleyContextCue(sim, 'cedric_ravenshield').reasons.some(r => r.includes('future winter siege breach test')), false);
+  const dossier = selectCharacterDossier(sim, 'cedric_ravenshield');
+  assert.equal((Array.isArray(dossier.memories.semantic) ? dossier.memories.semantic : []).some(m => m.summary.includes('future winter siege breach test')), false);
+  assert.ok(cedricMems.episodic.some(m => m.day === 12));
+});
+
+test('137. Combat Readiness Helper (Wounded/Fatigue/Morale), Utility AI Epistemic Attribution & Offline Seat Condition', async () => {
+  const { computeEffectiveCombatPower } = await import('../game/logistics.js');
+  const { selectCharacterDossier } = await import('../game/selectors/world-intelligence.js');
+  const { buildCognitivePromptPacket, synthesizeOfflineDialogue } = await import('../game/gemini-bridge.js');
+
+  const sim = new GameSimulation({ seed: 13701 });
+  const freshPower = computeEffectiveCombatPower(sim.state.logistics);
+  assert.equal(freshPower.mobilizedStrength, 200);
+  assert.equal(freshPower.totalSworn, 1000);
+  assert.ok(freshPower.effectivePower > 150 && freshPower.effectivePower <= 220);
+
+  // Fatigue and low morale reduce effective combat power without miscounting unmobilized billets
+  sim.state.logistics.blackBanner.operationalFatigue = 75;
+  sim.state.logistics.blackBanner.morale = 40;
+  sim.state.logistics.blackBanner.wounded = 35;
+  const strainedPower = computeEffectiveCombatPower(sim.state.logistics);
+  assert.ok(strainedPower.effectivePower < freshPower.effectivePower);
+  assert.ok(strainedPower.readinessPct < freshPower.readinessPct);
+
+  // Utility AI decision reasoning attaches epistemicBasis + Dossier surfaces decisionReasoning
+  sim.stepDay(10);
+  const agentWithDecision = Object.values(sim.state.livingRealm.npcAgents).find(a => a.lastDecisionReasoning?.epistemicBasis);
+  assert.ok(agentWithDecision, 'Autonomous NPC reasoning must record epistemicBasis');
+  const dossier = selectCharacterDossier(sim, agentWithDecision.id);
+  assert.ok(dossier.decisionReasoning && dossier.decisionReasoning.actionType === agentWithDecision.lastDecisionReasoning.actionType);
+
+  // Offline dialogue reflects speaker's local seat siege/scarcity condition cleanly
+  sim.state.livingRealm.settlementStates.goldmere.underSiege = true;
+  const elsbethChar = CANON_CHARACTERS.find(c => c.id === 'elsbeth_goldmere');
+  const pkt = buildCognitivePromptPacket({ character: elsbethChar, simState: sim.state, graph: sim.graph, playerPrompt: 'How fares your hall?' });
+  const reply = synthesizeOfflineDialogue(pkt);
+  assert.ok(/siege lines/i.test(reply.reply_text), 'Offline dialogue should weave local seat siege pressure into response');
+});
+
+test('138. Procedural Web Audio Wind & Lute Soundscape State Machine & index.html Faction Selector Modal', async () => {
+  const audioMod = await import('../game/audio.js');
+  assert.equal(typeof audioMod.toggleSoundscape, 'function');
+  assert.equal(typeof audioMod.startSoundscape, 'function');
+  assert.equal(typeof audioMod.stopSoundscape, 'function');
+  assert.equal(typeof audioMod.isSoundscapeActive, 'function');
+
+  assert.equal(audioMod.isSoundscapeActive(), false);
+  assert.equal(audioMod.toggleSoundscape(), true);
+  assert.equal(audioMod.isSoundscapeActive(), true);
+  assert.equal(audioMod.toggleSoundscape(), false);
+  assert.equal(audioMod.isSoundscapeActive(), false);
+
+  const indexHtml = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.ok(indexHtml.includes('id="factionModal"'), 'index.html must include interactive faction selector modal');
+  assert.ok(indexHtml.includes('id="toggleSoundscapeBtn"'), 'index.html must expose Wind & Lute soundscape toggle');
+  assert.ok(indexHtml.includes('garamov_domain') && indexHtml.includes('Aurevannis'), 'index.html faction lore must preserve canonical names');
+  assert.equal(indexHtml.includes('Ashenspire'), false, 'index.html must never use forbidden non-canon name Ashenspire');
+});
+
 
 
 

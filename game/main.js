@@ -230,8 +230,15 @@ class BlackWarrantApp {
 
     // Check URL ?autostart=1 for immediate entry into Day 1
     const params = new URLSearchParams(window.location.search);
+    const focusFactionId = String(params.get('faction') || '').trim();
     if (params.get('autostart') === '1') {
       this.startCampaign();
+      if (focusFactionId && focusFactionId !== 'garamov_domain') {
+        const focusPol = POLITIES.find(p => p.id === focusFactionId);
+        if (focusPol) {
+          this.showFeedback(`Strategic Focus: ${focusPol.name} (${focusPol.capitalName}) — Blackthorne Keep holds Day 1 readiness.`);
+        }
+      }
     } else {
       document.body.dataset.state = 'title';
     }
@@ -442,7 +449,9 @@ class BlackWarrantApp {
     const syncVoiceHUD = (st = voiceNarrator.getPlaybackState()) => {
       const autoBtn = document.getElementById('btnAutoVoice');
       if (autoBtn) {
-        autoBtn.textContent = st.autoVoice ? 'Voice: ON' : 'Voice: OFF';
+        autoBtn.textContent = 'Voice';
+        autoBtn.setAttribute('aria-pressed', st.autoVoice ? 'true' : 'false');
+        autoBtn.title = `Auto-Voice Neural Narration (${st.autoVoice ? 'ON' : 'OFF'})`;
         autoBtn.classList.toggle('voice-on', st.autoVoice);
       }
       const bar = document.getElementById('voicePlayerBar');
@@ -474,10 +483,38 @@ class BlackWarrantApp {
     document.getElementById('btnVoiceSkip')?.addEventListener('click', () => voiceNarrator.skip());
     document.getElementById('btnVoiceStop')?.addEventListener('click', () => voiceNarrator.stop());
 
+    const syncSoundscapeHUD = () => {
+      const btn = document.getElementById('btnSoundscape');
+      if (!btn) return;
+      const on = audio.isSoundscapeActive();
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('active', on);
+      btn.textContent = '♪ Lute';
+      btn.title = `Toggle procedural Wind & Lute medieval soundscape (${on ? 'ON' : 'OFF'})`;
+    };
+    document.getElementById('btnSoundscape')?.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      const on = audio.toggleSoundscape();
+      syncSoundscapeHUD();
+      const muteBtn = document.getElementById('btnMuteAudio');
+      if (muteBtn && !audio.muted) {
+        muteBtn.textContent = 'Audio';
+        muteBtn.classList.remove('active');
+      }
+      this.showFeedback(`Medieval Soundscape (Wind & Lute): ${on ? 'ON' : 'OFF'}`);
+    });
+    syncSoundscapeHUD();
+
     document.getElementById('btnMuteAudio').addEventListener('click', (e) => {
       e.currentTarget.blur();
       const muted = audio.toggleMute();
-      if (muted) voiceNarrator.stop();
+      if (muted) {
+        voiceNarrator.stop();
+        if (audio.isSoundscapeActive()) {
+          audio.stopSoundscape();
+          syncSoundscapeHUD();
+        }
+      }
       e.currentTarget.textContent = muted ? 'Muted' : 'Audio';
       e.currentTarget.classList.toggle('active', muted);
     });

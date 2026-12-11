@@ -12,51 +12,367 @@
     :root{color-scheme:dark;--bg:#0c0e12;--panel:#151820;--gold:#d4b36e;--ink:#f1eee7;--muted:#aaa9a7;--line:#ffffff18}
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 16% -15%,#382027 0,transparent 45%),radial-gradient(ellipse at 95% 10%,#252536 0,transparent 36%),var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
-    main{width:min(880px,100%);padding:clamp(24px,5vw,56px);border:1px solid #d4b36e55;border-radius:14px;background:linear-gradient(135deg,#181a22f5,#111319f5);box-shadow:0 25px 80px #0008}
-    .sigil{font-size:46px;color:var(--gold);line-height:1}
-    .eyebrow{margin-top:16px;font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:var(--gold);font-weight:750}
+    main{width:min(900px,100%);padding:clamp(22px,5vw,52px);border:1px solid #d4b36e55;border-radius:14px;background:linear-gradient(135deg,#181a22f5,#111319f5);box-shadow:0 25px 80px #0008}
+    .eyebrow-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .sigil{font-size:44px;color:var(--gold);line-height:1}
+    .eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:var(--gold);font-weight:750}
     h1{margin:12px 0;font:clamp(34px,6.5vw,62px)/.98 Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em}
     h1 span{color:#f1dfb2}
     .lede{color:#cfcbc2;font:clamp(16px,2.2vw,19px)/1.65 Georgia,"Times New Roman",serif;max-width:720px}
     .realm-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:24px 0}
-    .realm{padding:11px 10px;border:1px solid var(--line);border-radius:6px;background:#ffffff04}
+    .realm{display:block;width:100%;text-align:left;padding:11px 10px;border:1px solid var(--line);border-radius:6px;background:#ffffff04;color:inherit;font:inherit;cursor:pointer;transition:border-color .16s ease,background .16s ease,transform .16s ease}
+    .realm:hover{border-color:#d4b36e99;background:#d4b36e12;transform:translateY(-1px)}
+    .realm:focus-visible{outline:2px solid #fff;outline-offset:2px}
     .realm b{display:block;font:15px Georgia,"Times New Roman",serif;color:#f1dfb2}
     .realm small{display:block;margin-top:4px;font-size:10px;color:var(--muted)}
     .rule{height:1px;background:linear-gradient(90deg,transparent,#d4b36e70,transparent);margin:20px 0}
     .meta{display:flex;flex-wrap:wrap;gap:9px;color:var(--muted);font-size:11px}
     .meta span{padding:5px 9px;border:1px solid var(--line);border-radius:4px}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-    a.primary{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:1px solid var(--gold);border-radius:4px;color:#141008;background:linear-gradient(180deg,#e4c57f,#c79f52);font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
-    a.secondary{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border:1px solid #d4b36e55;border-radius:4px;color:var(--ink);background:#1b202b;font-weight:600;text-decoration:none}
-    a:hover{filter:brightness(1.08)}
-    a:focus-visible{outline:2px solid white;outline-offset:4px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+    a.primary,.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:1px solid var(--gold);border-radius:4px;color:#141008;background:linear-gradient(180deg,#e4c57f,#c79f52);font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;font-family:inherit}
+    a.secondary,.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:1px solid #d4b36e55;border-radius:4px;color:var(--ink);background:#1b202b;font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer;font-family:inherit}
+    .btn-soundscape{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #d4b36e55;border-radius:4px;color:#dfd7c6;background:#161a24;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+    .btn-soundscape[aria-pressed="true"]{border-color:#e4c57f;color:#f4dfa9;background:#292216;box-shadow:0 0 18px rgba(212,179,110,.22)}
+    a:hover,button:hover{filter:brightness(1.08)}
+    a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+    /* Faction Selector Modal */
+    .modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(6,8,12,.84);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+    .modal-backdrop.open{display:flex}
+    .faction-modal{width:min(980px,100%);max-height:92vh;background:#12151d;border:1px solid #d4b36e80;border-radius:10px;box-shadow:0 30px 90px #000c;display:flex;flex-direction:column;overflow:hidden}
+    .faction-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:#171b26}
+    .faction-modal-head h2{margin:0;font:20px Georgia,"Times New Roman",serif;color:#f1dfb2}
+    .faction-modal-sub{font-size:12px;color:var(--muted);margin-top:2px}
+    .faction-modal-body{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:0;flex:1;overflow:hidden}
+    .faction-roster{border-right:1px solid var(--line);background:#10131a;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+    .faction-choice{width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-left:4px solid transparent;border-radius:6px;background:#161a23;color:var(--ink);cursor:pointer;font-family:inherit}
+    .faction-choice[aria-selected="true"]{background:#231f17;border-color:#d4b36e90;color:#f7e8c1}
+    .faction-choice strong{display:block;font:14px Georgia,"Times New Roman",serif}
+    .faction-choice small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+    .faction-detail{padding:20px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+    .faction-banner{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+    .faction-banner img{width:150px;height:106px;object-fit:cover;border-radius:6px;border:1px solid #d4b36e66;background:#0a0c10}
+    .faction-kicker{font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--gold);font-weight:700}
+    .faction-detail h3{margin:4px 0 6px;font:24px/1.15 Georgia,"Times New Roman",serif;color:#f5e4b8}
+    .faction-motto{margin:0;font-style:italic;color:#c9c1b0;font-family:Georgia,"Times New Roman",serif;font-size:14px}
+    .faction-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .faction-stat{padding:9px 10px;background:#171b24;border:1px solid var(--line);border-radius:6px}
+    .faction-stat span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+    .faction-stat strong{display:block;margin-top:2px;font-size:13.5px;color:#f1dfb2;font-variant-numeric:tabular-nums}
+    .faction-section-title{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .bonus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .bonus-card{padding:11px 12px;background:#171b24;border:1px solid #d4b36e38;border-radius:6px}
+    .bonus-card strong{display:block;font-size:13px;color:#f1dfb2;margin-bottom:3px}
+    .bonus-card p{margin:0;font-size:12.5px;line-height:1.45;color:#cbc6ba}
+    .faction-history{margin:0;color:#d6d0c4;font-size:14px;line-height:1.65;font-family:Georgia,"Times New Roman",serif}
+    .faction-canon-note{padding:10px 12px;border-left:3px solid var(--gold);background:#1a1915;border-radius:4px;font-size:12px;color:#d5ccb8;line-height:1.5}
+    .faction-modal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);background:#151822}
+    .btn-close-modal{padding:9px 14px;border:1px solid var(--line);border-radius:4px;background:#1c212c;color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+
+    @media(max-width:760px){
+      body{padding:12px}
+      .faction-modal{max-height:94vh}
+      .faction-modal-head{padding:12px 14px}
+      .faction-modal-head .faction-modal-sub{display:none}
+      .faction-modal-body{display:flex;flex-direction:column;overflow-y:auto}
+      .faction-roster{border-right:0;border-bottom:1px solid var(--line);flex:0 0 auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:8px 10px;gap:6px}
+      .faction-choice{min-width:auto;flex:0 0 auto;padding:7px 11px;border-left-width:3px}
+      .faction-choice small{display:none}
+      .faction-detail{padding:14px;overflow-y:visible;gap:12px}
+      .faction-banner{grid-template-columns:1fr;gap:10px;padding-bottom:10px}
+      .faction-banner img{width:100%;height:96px}
+      .faction-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .bonus-grid{grid-template-columns:1fr}
+      .faction-modal-foot{padding:10px 14px;gap:8px}
+      .faction-modal-foot .faction-modal-sub{display:none}
+      .faction-modal-foot a.primary{padding:10px 14px;font-size:12px}
+    }
     @media(max-width:560px){.realm-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
 </head>
 <body>
   <main>
     <div class="sigil" aria-hidden="true">♜</div>
-    <div class="eyebrow">The War of the Crowns · Valedorn Chronicle</div>
+    <div class="eyebrow-row">
+      <div class="eyebrow">The War of the Crowns · Valedorn Chronicle</div>
+      <button type="button" id="toggleSoundscapeBtn" class="btn-soundscape" aria-pressed="false" aria-label="Toggle atmospheric medieval wind and lute soundscape">
+        <span aria-hidden="true">♫</span>
+        <span id="soundscapeBtnLabel">Soundscape: Wind &amp; Lute (Off)</span>
+      </button>
+    </div>
     <h1>THE BLACK <span>WARRANT</span></h1>
     <p class="lede">Seven empires, seven champions, one contested Lion Crown—and an ancient fortress whose history may change every realm.</p>
-    <div class="realm-strip" aria-label="The seven living empires">
-      <div class="realm"><b>Direwolf</b><small>Garam · Winter and honour</small></div>
-      <div class="realm"><b>Phoenix &amp; Quill</b><small>Ashen · Knowledge and conquest</small></div>
-      <div class="realm"><b>Sun &amp; Spear</b><small>Steppe · Freedom and mobility</small></div>
-      <div class="realm"><b>Falcon</b><small>Avarra · Mountain defence</small></div>
-      <div class="realm"><b>Trout</b><small>Ordel · Rivers and trade</small></div>
-      <div class="realm"><b>Kraken</b><small>Skeld · Seas and ships</small></div>
-      <div class="realm"><b>Stag</b><small>Thornwald · Forest warfare</small></div>
-      <div class="realm"><b>Lion Crown</b><small>Valedorn · Legitimacy</small></div>
+    <div class="realm-strip" aria-label="The seven living empires (select any realm to inspect military bonuses and history)">
+      <button type="button" class="realm" data-faction-trigger="garam"><b>Direwolf</b><small>Garam · Winter and honour</small></button>
+      <button type="button" class="realm" data-faction-trigger="ashen"><b>Phoenix &amp; Quill</b><small>Ashen · Knowledge and conquest</small></button>
+      <button type="button" class="realm" data-faction-trigger="steppe"><b>Sun &amp; Spear</b><small>Steppe · Freedom and mobility</small></button>
+      <button type="button" class="realm" data-faction-trigger="avarran"><b>Falcon</b><small>Avarra · Mountain defence</small></button>
+      <button type="button" class="realm" data-faction-trigger="ordel"><b>Trout</b><small>Ordel · Rivers and trade</small></button>
+      <button type="button" class="realm" data-faction-trigger="skeld"><b>Kraken</b><small>Skeld · Seas and ships</small></button>
+      <button type="button" class="realm" data-faction-trigger="thornwald"><b>Stag</b><small>Thornwald · Forest warfare</small></button>
+      <button type="button" class="realm" data-faction-trigger="valedorn"><b>Lion Crown</b><small>Valedorn · Legitimacy</small></button>
     </div>
-    <p class="lede">The High Throne of All Crowns stands in Valedorn, the High Capital. Seven constituent empires retain their local rulers beneath the Continental Compact. Launch the pure-2D strategy campaign from Blackthorne Keep or explore the complete canon archive.</p>
+    <p class="lede">The High Throne of All Crowns stands in Valedorn, the High Capital. Seven constituent empires retain their local rulers beneath the Continental Compact. Launch the pure-2D strategy campaign from Blackthorne Keep or inspect every realm's military bonuses and chronicle first.</p>
     <div class="rule"></div>
     <div class="meta"><span>10 Story Cards</span><span>Book I: 18-Chapter Novel</span><span>Pure-2D 24,000-Location Map</span><span>Offline Strategy RPG</span><span>Player agency preserved</span></div>
     <div class="actions">
       <a class="primary" href="./game.html">Play 2D Campaign ▸</a>
+      <button type="button" id="openFactionModalBtn" class="btn-secondary">Inspect Factions &amp; Bonuses</button>
       <a class="secondary" href="./game.html?chronicle=1">Read Book I Novel</a>
       <a class="secondary" href="./black_warrant_fandom_ultimate.html">Enter Lore Archive ↗</a>
     </div>
   </main>
+
+  <!-- Interactive Faction Selector Modal -->
+  <div id="factionModalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <section id="factionModal" class="faction-modal" role="dialog" aria-modal="true" aria-labelledby="factionModalTitle" tabindex="-1">
+      <header class="faction-modal-head">
+        <div>
+          <h2 id="factionModalTitle">Imperial Faction Selector &amp; Military Dossier</h2>
+          <div class="faction-modal-sub">Inspect unique military bonuses, standing hosts, and historical background across the Continental Compact.</div>
+        </div>
+        <button type="button" id="closeFactionModalBtn" class="btn-close-modal" aria-label="Close faction selector">Close [Esc]</button>
+      </header>
+      <div class="faction-modal-body">
+        <div id="factionRoster" class="faction-roster" role="tablist" aria-label="Playable and rival realms"></div>
+        <div id="factionDetail" class="faction-detail" aria-live="polite"></div>
+      </div>
+      <footer class="faction-modal-foot">
+        <div class="faction-modal-sub" id="factionFooterSummary">Canonical Day 1 Opening · Blackthorne Keep · Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)</div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button type="button" id="closeFactionModalFootBtn" class="btn-close-modal">Return</button>
+          <a id="launchFactionCampaignLink" class="primary" href="./game.html?autostart=1&faction=garamov_domain">Launch 2D Campaign ▸</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script type="module">
+    import { POLITIES } from './game/canon-data.js';
+    import { audio } from './game/audio.js';
+
+    const FACTION_DOSSIER_LORE = {
+      garamov_domain: {
+        bonuses: [
+          { title: 'Black Banner Central Cadre', detail: 'Opens Day 1 with 200 elite sworn veterans at Blackthorne Keep (1,000 total Black Banner across 5 field companies + 700 Domain garrison).' },
+          { title: '565 km Closed Frontier Writ', detail: 'Lawful authority across 18,240 km², 121 border pillars, 387 stone cairns, and 31 fortified watch stations.' },
+          { title: 'Deepstone Supply Vaults', detail: 'Cold mountain granaries and Ironvale smithing contracts sustain winter sieges longer than lowland levies.' }
+        ],
+        history: 'Carved from the northern mountain approaches of Night’s Crown, House Garamov holds sovereign Compact autonomy by blood and iron toll. Across centuries of succession crises, the 1,000 sworn Black Banner have answered neither Lion Crown flatterers nor imperial marshals without written warrant under the Black Warrant.',
+        strengthLabel: '1,700 (200 Active Cadre)'
+      },
+      garam: {
+        bonuses: [
+          { title: 'Direwolf Winter Endurance', detail: 'Northern phalanxes suffer minimal frost attrition during blizzards and hold frozen mountain passes with iron discipline.' },
+          { title: 'Standing Wolf-Banner Host', detail: 'Maintains 26,000–32,000 seasoned northern footmen and heavy lance escorts centered on Rimegard.' }
+        ],
+        history: 'Forged in endless winters beneath the frost ridges, the Garam Empire respects austerity, sworn brotherhood, and unbroken shieldwalls. King Rovan III watches both the southern Electors in Valedorn and the closed mountain gates of House Garamov with calculating northern honour.',
+        strengthLabel: '26,000–32,000 Men'
+      },
+      valedorn: {
+        bonuses: [
+          { title: 'High Throne Treasury & Coinage', detail: 'Commands the Lion Crown customs houses, central silver mints, and judicial writs of the Continental Compact.' },
+          { title: 'Electoral Conclave Seat', detail: 'Four of Seven Electors must ratify any claimant in Lion Square before imperial law recognizes a new sovereign.' }
+        ],
+        history: 'Since the sudden death of King Aldric III, Valedorn’s Lion Crown hangs disputed between regency factions, merchant syndicates, and rival bloodlines. Every courier riding from the High Capital carries silver notes, sealed charges, or succession intrigues toward Blackthorne Keep.',
+        strengthLabel: '12,000 Crown Troops'
+      },
+      ashen: {
+        bonuses: [
+          { title: 'Aurevannis Siege Foundry', detail: 'Imperial artillery workshops, heavy iron plate, and disciplined legionary cohorts outmatch fractured border levies in prolonged sieges.' },
+          { title: 'Quillspire Logistics Registry', detail: 'Granary scribes and salaried quartermasters sustain 46,000 standing imperial soldiers across arid and lowland roads.' }
+        ],
+        history: 'Ruled from gleaming Aurevannis by Emperor Darius Varkhan, the Ashen Empire marries scholarly statecraft with ruthless military engineering. Its scholars keep meticulous ledgers on rival crowns, believing every border wall eventually answers to superior iron and organized supply.',
+        strengthLabel: '46,000 Imperial Legion'
+      },
+      steppe: {
+        bonuses: [
+          { title: 'Sun-Spear Horse Archers', detail: 'Unmatched mounted scouting speed and steppe composite-bow skirmishing across open plains and river valleys.' },
+          { title: 'Ordu-Tengir Remount Trains', detail: 'Vast cavalry herds keep steppe tumens mobile well after winter snows slow heavy foot armies.' }
+        ],
+        history: 'From the sun-dial citadel of Ordu-Tengir, Great Khan Arslan Temur commands confederated clans bound by speed, pasture law, and fierce reciprocity. Steppe banners mock southern stone castles—until winter forage dries up or rival empires bid for their remount treaties.',
+        strengthLabel: '19,000 Steppe Cavalry'
+      },
+      avarran: {
+        bonuses: [
+          { title: 'Falcon Highland Bastions', detail: 'Steep granite keeps and cliff-side crossbow batteries inflict punishing losses on any army forcing mountain defiles.' },
+          { title: 'Alpine Signal Watch', detail: 'Signal beacons across Falcrest ridges warn highland garrisons days before foreign columns reach the snowline.' }
+        ],
+        history: 'Perched high above the Grey Pass, Empress Yseld Avarenne rules an empire built on vigilance, terraced granaries, and steep stone masonry. Avarran captains pride themselves on never surrendering height or pass custody without extracting steep toll.',
+        strengthLabel: '21,000 Highland Host'
+      },
+      ordel: {
+        bonuses: [
+          { title: 'River-Barge Grain Arteries', detail: 'Controls navigable river locks around Tiravel and Goldmere, dictating grain convoy rates and customs tariffs.' },
+          { title: 'Mercantile Credit Syndicates', detail: 'Deep banking vaults allow rapid mercenary contracts and silver-backed diplomatic leverage.' }
+        ],
+        history: 'Empress Talia Ordel’s River Empire thrives where barges, flour mills, and toll-chains intersect. While northern warlords count spears, Ordel factors measure power in barley tonnage, bridge leases, and which garrison receives winter credit.',
+        strengthLabel: '24,000 River Levies'
+      },
+      skeld: {
+        bonuses: [
+          { title: 'Kraken Deep-Water Armada', detail: 'Dominates northern sea lanes, coastal raids, and maritime grain imports through Kraken’s Reach.' },
+          { title: 'Amphibious Longship Raids', detail: 'Skeld reavers bypass overland pass blockades to pressure river mouths and coastal warehouses.' }
+        ],
+        history: 'Along jagged fjords and storm-swept harbors, Sea-Empress Ysra Hald holds the Kraken fleet together by prize law and salt-oath courage. Whoever ignores Skeld’s sails soon learns how abruptly coastal grain and iron shipments vanish.',
+        strengthLabel: '19,000 Naval & Foot'
+      },
+      thornwald: {
+        bonuses: [
+          { title: 'Stag Woodland Ambuscades', detail: 'Ranger companies gain decisive ambush and skirmish leverage across timber roads and border thickets.' },
+          { title: 'Hearth-Oath Mobilization', detail: 'Sacred guest-right and clan woodland oaths rally 27,000 foresters swiftly whenever borders are crossed uninvited.' }
+        ],
+        history: 'Empress Maelin Thornhart governs Thornhall by ancient forest law, where an unanswered insult festers into generational blood-feud. Southern banners that march blindly under Thornwald’s canopy rarely return with their baggage wagons intact.',
+        strengthLabel: '27,000 Woodland Host'
+      }
+    };
+
+    const SELECTABLE_IDS = ['garamov_domain', 'garam', 'ashen', 'steppe', 'avarran', 'ordel', 'skeld', 'thornwald', 'valedorn'];
+    const factions = SELECTABLE_IDS.map(id => POLITIES.find(p => p.id === id)).filter(Boolean);
+
+    const backdrop = document.getElementById('factionModalBackdrop');
+    const modalEl = document.getElementById('factionModal');
+    const rosterEl = document.getElementById('factionRoster');
+    const detailEl = document.getElementById('factionDetail');
+    const launchLink = document.getElementById('launchFactionCampaignLink');
+    const footerSummary = document.getElementById('factionFooterSummary');
+    const soundBtn = document.getElementById('toggleSoundscapeBtn');
+    const soundLabel = document.getElementById('soundscapeBtnLabel');
+
+    let selectedId = 'garamov_domain';
+    let lastFocused = null;
+
+    const escapeHtml = (v) => String(v ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    function renderFactionDetail() {
+      const pol = factions.find(f => f.id === selectedId) || factions[0];
+      const lore = FACTION_DOSSIER_LORE[pol.id] || { bonuses: [], history: '', strengthLabel: `${pol.standingArmy.toLocaleString()} Troops` };
+
+      rosterEl.innerHTML = factions.map(f => `
+        <button
+          type="button"
+          class="faction-choice"
+          role="tab"
+          aria-selected="${f.id === pol.id ? 'true' : 'false'}"
+          data-faction-id="${escapeHtml(f.id)}"
+          style="border-left-color:${escapeHtml(f.color || '#d4b36e')}">
+          <strong>${escapeHtml(f.name)}</strong>
+          <small>${escapeHtml(f.emblem)} · ${escapeHtml(f.capitalName)}</small>
+        </button>
+      `).join('');
+
+      detailEl.innerHTML = `
+        <div class="faction-banner">
+          <img src="./${escapeHtml(pol.art || 'assets/art/factions/oath-of-the-crowns.jpg')}" alt="${escapeHtml(pol.name)} heraldic view" referrerpolicy="no-referrer">
+          <div>
+            <div class="faction-kicker">${escapeHtml(pol.kind)} · ${escapeHtml(pol.emblem)}</div>
+            <h3>${escapeHtml(pol.name)}</h3>
+            <p class="faction-motto">“${escapeHtml(pol.motto)}”</p>
+          </div>
+        </div>
+        <div class="faction-stats">
+          <div class="faction-stat"><span>Ruler</span><strong>${escapeHtml(pol.rulerName)}</strong></div>
+          <div class="faction-stat"><span>Capital Seat</span><strong>${escapeHtml(pol.capitalName)}</strong></div>
+          <div class="faction-stat"><span>Standing Force</span><strong>${escapeHtml(lore.strengthLabel)}</strong></div>
+          <div class="faction-stat"><span>Population</span><strong>${pol.population.toLocaleString()}</strong></div>
+        </div>
+        <div>
+          <h4 class="faction-section-title">Unique Military &amp; Strategic Bonuses</h4>
+          <div class="bonus-grid">
+            ${lore.bonuses.map(b => `
+              <div class="bonus-card">
+                <strong>${escapeHtml(b.title)}</strong>
+                <p>${escapeHtml(b.detail)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div>
+          <h4 class="faction-section-title">Historical Background</h4>
+          <p class="faction-history">${escapeHtml(lore.history)}</p>
+        </div>
+        <div class="faction-canon-note">
+          ${pol.id === 'garamov_domain'
+            ? '<strong>Canonical Campaign Anchor:</strong> Campaign opens at Blackthorne Keep on Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch) with 200 active Black Banner cadre (1,000 sworn total) defending 31,600 residents across 18,240 km².'
+            : `<strong>Campaign Focus Briefing:</strong> Launching from this dossier opens the canonical Day 1 campaign as Grand Duke Eldar Garamov at Blackthorne Keep while pre-highlighting <strong>${escapeHtml(pol.name)}</strong> (${escapeHtml(pol.capitalName)}) as your strategic intelligence focus.`}
+        </div>
+      `;
+
+      launchLink.href = `./game.html?autostart=1&faction=${encodeURIComponent(pol.id)}`;
+      launchLink.textContent = pol.id === 'garamov_domain'
+        ? 'Launch 2D Campaign (Blackthorne Keep) ▸'
+        : `Launch 2D Campaign · Focus: ${pol.shortName} ▸`;
+      footerSummary.textContent = `Selected: ${pol.name} (${pol.capitalName}) · 4 of 7 Electors required for High Throne recognition`;
+    }
+
+    function openFactionModal(initialId = null) {
+      if (initialId && factions.some(f => f.id === initialId)) {
+        selectedId = initialId;
+      }
+      lastFocused = document.activeElement;
+      renderFactionDetail();
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      modalEl.focus();
+    }
+
+    function closeFactionModal() {
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      }
+    }
+
+    document.getElementById('openFactionModalBtn').addEventListener('click', () => {
+      audio.playClick();
+      openFactionModal(selectedId);
+    });
+
+    document.querySelectorAll('[data-faction-trigger]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        audio.playClick();
+        openFactionModal(btn.dataset.factionTrigger);
+      });
+    });
+
+    rosterEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-faction-id]');
+      if (!btn) return;
+      audio.playClick();
+      selectedId = btn.dataset.factionId;
+      renderFactionDetail();
+    });
+
+    document.getElementById('closeFactionModalBtn').addEventListener('click', closeFactionModal);
+    document.getElementById('closeFactionModalFootBtn').addEventListener('click', closeFactionModal);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeFactionModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+        closeFactionModal();
+      }
+    });
+
+    function syncSoundscapeButton() {
+      const active = audio.isSoundscapeActive();
+      soundBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      soundLabel.textContent = active
+        ? 'Soundscape: Wind & Lute (Playing)'
+        : 'Soundscape: Wind & Lute (Off)';
+    }
+
+    soundBtn.addEventListener('click', () => {
+      audio.toggleSoundscape();
+      syncSoundscapeButton();
+    });
+
+    syncSoundscapeButton();
+  </script>
 </body>
 </html>
