@@ -253,6 +253,9 @@ The Garam Imperial Army is Garam's normal primary force, made up of professional
 
 The **Black Banner** is Eldar's personal elite standing force and a specialised strategic backbone for existential crises, not a generic levy or a branch of the Imperial Army. It serves as the vanguard in high-stakes sieges and breakthroughs and may be committed to positions ordinary forces struggle to hold. When an existential threat arises, or Eldar issues the **Black Warrant** as an absolute execution order, he commands the Banner directly and the battle falls under his tactical control. Its feared maxim is no quarter to the designated enemy force; civilians and unrelated noncombatants are not the target. The Grand Constable cannot command the Banner, and Eldar does not command the ordinary Imperial Army. This separation is a central fact of Garam's political order.
 
+
+**Eldar Garamov — portrayal standard:** Eldar is the absolute peak of human capability across honour, integrity, intelligence, courage, will, discipline, physical power, speed, endurance, martial mastery, perception, command and strategic judgement. His presence and reputation should feel godlike in-world, earned through demonstrated deeds and consistent excellence. He is not supernatural: no magic or impossible physics, and no automatic exemption from law, logistics, finite forces, injury or political consequence. Never diminish him through arbitrary incompetence, cowardice, dishonour, foolishness or casual defeat. The established shoulder wound remains historical canon but does not reduce his defining stature.
+
 ### 2. Ashen Empire — The Phoenix and Quill
 
 **Heraldry:** parchment ivory, charcoal, burnt copper.  
