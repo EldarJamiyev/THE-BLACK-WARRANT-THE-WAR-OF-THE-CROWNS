@@ -71,11 +71,11 @@ Joric ran to the man. Halen climbed down and stood frozen beside the broken whee
 
 The injured teamster was alive, but his leg was trapped. The other drivers cut the harness and lifted the rail. The officer shouted for the wagon to be moved. Joric told him to be quiet.
 
-The man beneath the rail was named Tavin. He had a wife and a little daughter at the lower settlement. He had been saving to buy a second horse.
+The man beneath the rail was named Balen. He had a wife and a little daughter at the lower settlement. He had been saving to buy a second horse.
 
 "Can you feel your foot?" Joric asked.
 
-Tavin's face was grey.
+Balen's face was grey.
 
 "I can feel the road."
 
@@ -117,7 +117,7 @@ He gave the order.
 
 The lower settlement received the injured man before sunset.
 
-Its healer, Mara, had treated quarry injuries, mill accidents and the fever that followed the last wet summer. She examined Tavin's leg and told the officer that the man would not walk for months, if he walked at all.
+Its healer, Mara, had treated quarry injuries, mill accidents and the fever that followed the last wet summer. She examined Balen's leg and told the officer that the man would not walk for months, if he walked at all.
 
 "Can you save it?" Joric asked.
 
@@ -129,7 +129,7 @@ Its healer, Mara, had treated quarry injuries, mill accidents and the fever that
 
 The officer asked whether the settlement could provide a cart to move him farther south.
 
-Mara looked at Tavin.
+Mara looked at Balen.
 
 "He should not be moved again tonight."
 
@@ -157,7 +157,7 @@ Mara tied the bandage.
 
 The settlement's people did not agree on what to do.
 
-The miller wanted the wagons kept away from the grain yard. The blacksmith wanted the iron clamps brought to his shed before rust took them. The innkeeper wanted payment for the room used by the injured man. Tavin's wife arrived after dark and demanded to know why the officer had allowed the convoy to travel on a road that the drivers knew was unsafe.
+The miller wanted the wagons kept away from the grain yard. The blacksmith wanted the iron clamps brought to his shed before rust took them. The innkeeper wanted payment for the room used by the injured man. Balen's wife arrived after dark and demanded to know why the officer had allowed the convoy to travel on a road that the drivers knew was unsafe.
 
 The officer said the road had been inspected.
 
@@ -169,7 +169,7 @@ He said he did not know.
 
 The officer looked at the table.
 
-Tavin's wife, Erenna, did not cry. She took his coat from the cart and folded it across her lap. When Mara told her the leg might need to be set again, she asked whether the pain would be worse.
+Balen's wife, Erenna, did not cry. She took his coat from the cart and folded it across her lap. When Mara told her the leg might need to be set again, she asked whether the pain would be worse.
 
 "Yes," Mara said.
 
@@ -263,7 +263,7 @@ The road office sent a second order.
 
 It instructed the settlement to provide labour for emergency repair. The order included a payment rate but did not specify whether the injured teamster would receive compensation. Erenna read it at the healer's table.
 
-"Does this say anything about Tavin?" she asked.
+"Does this say anything about Balen?" she asked.
 
 "No," Mara said.
 
@@ -301,7 +301,7 @@ Joric folded the order.
 
 The settlement agreed to send six workers for two days, but only after the road office delivered timber, tools and the first half of the wages. The miller lent a cart. The blacksmith repaired the remaining wheels. The innkeeper reduced the room charge in exchange for a load of firewood. No one called it an alliance. Each person made a bargain that protected something they could not afford to lose.
 
-Tavin remained in Mara's care.
+Balen remained in Mara's care.
 
 When the convoy finally moved, it carried fewer goods than it had brought. The iron clamps reached the bridge stores. The lamp oil went to the upper depot. The meal stayed in the lower settlement because the road crew had consumed more than expected. The locked wages chest travelled with the officer, unopened.
 
@@ -315,7 +315,7 @@ Only then did the wagons move.
 
 ---
 
-Three days later, Erenna received the first payment for Tavin's injury.
+Three days later, Erenna received the first payment for Balen's injury.
 
 It was less than the cost of the healer, the lost work and the team he could no longer drive. The payment was recorded as an advance against future service. Erenna refused to sign the receipt until the phrase was crossed out.
 
@@ -335,7 +335,7 @@ Erenna signed.
 
 It was not justice. It was enough to buy medicine and keep the roof over their daughter for another month.
 
-Joric visited Tavin before leaving.
+Joric visited Balen before leaving.
 
 The injured man was awake. His leg lay in a splint. He looked older than he had on the road.
 
@@ -347,13 +347,13 @@ The injured man was awake. His leg lay in a splint. He looked older than he had 
 
 "Yes."
 
-Tavin closed his eyes.
+Balen closed his eyes.
 
 "Then the bridge will be built."
 
 "If the road holds."
 
-Tavin gave a weak laugh.
+Balen gave a weak laugh.
 
 "Always another road."
 
