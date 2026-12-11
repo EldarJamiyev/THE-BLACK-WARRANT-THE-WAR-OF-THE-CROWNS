@@ -1,0 +1,12 @@
+{
+  "source": "The_Black_Warrant_The_War_of_the_Crowns.docx",
+  "output": "docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md",
+  "source_sha256": "15fe14d1da1fc525ed0bd37c29bd73eb0137f415d7e042a3629e2a19cbe29380",
+  "source_bytes": 1065470,
+  "markdown_bytes": 123330,
+  "source_word_tokens": 19528,
+  "markdown_word_tokens": 19556,
+  "unique_source_tokens": 4875,
+  "text_preservation": "PASS",
+  "embedded_media_count": 1
+}
