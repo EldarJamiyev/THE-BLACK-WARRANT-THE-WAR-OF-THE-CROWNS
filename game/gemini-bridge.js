@@ -12,6 +12,7 @@ import { storyCardBridge } from './story-card-bridge.js';
 import { MARCH_RATES_KM_DAY } from './logistics.js';
 import { resolveLocationId } from './canon-data.js';
 import { getChronicleContextForEntity } from './chronicle-book.js';
+import { ELDAR_SOVEREIGN_AI_CONTEXT } from './eldar-sovereign-canon.js';
 import {
   getDirectedRelationship,
   getNpcEpistemicView,
@@ -880,6 +881,7 @@ export function buildCognitivePromptPacket({
       relevantCausalEvents
     },
     worldContext: {
+      protagonistCanon: ELDAR_SOVEREIGN_AI_CONTEXT,
       day: worldStateSummary?.day || (simState?.meta?.totalDaysElapsed || 0) + 1,
       season: weather.season || 'Late Autumn',
       treasurySM: Math.round(eco.treasurySM ?? 38500),
