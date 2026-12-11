@@ -135,7 +135,7 @@
   <button data-view="vibeshot"><span class="ico">◈</span>Vibeshot</button>
   <button data-view="bookone"><span class="ico">❧</span>Book I: Novel (I–XVIII)</button>
  </nav>
- <div class="side-note"><b>Archive note</b><p>10 curated editorial guides plus the complete 1,010-card canon archive, registered cast, geographic gazetteer, political records, chronicle, 22 published manuscript installments, and artwork manifests. Editorial scores remain separate from canon.</p></div>
+ <div class="side-note"><b>Archive note</b><p>10 curated editorial guides plus the complete 1,010-card canon archive, registered cast, geographic gazetteer, political records, chronicle, 22 manuscript files present on main (01–20 and 23–24); the README also references 21–22, but those two files are absent from the current tree, and artwork manifests. Editorial scores remain separate from canon.</p></div>
  <div class="side-bottom"><button id="backupBtn">Export backup</button><button id="importBtn">Import backup</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
 </aside>
 <main class="main">
@@ -257,7 +257,7 @@
  <div class="ca-workspace" id="caWorkspace"><div class="panel">Loading the repository-backed Complete Canon library…</div></div>
 </section>
 <section class="view" id="bookone"><div class="section-head"><div><div class="eyebrow">13 · The Valedorn Chronicle · Book I</div><h2>The Black Warrant: Complete Pre-Game Novel</h2></div><p>Six parts and eighteen chapters from the Fall of Elyrath and the Seven Seals to Dawn Watch on Late Autumn Day 1 (06:00), plus Appendix I &amp; II.</p></div><div class="chips" id="bookOneTabs"><button class="chip active" data-b1tab="novel">Novel (Chapters I–XVIII)</button><button class="chip" data-b1tab="milestones">Milestones &amp; Landmarks</button><button class="chip" data-b1tab="dramatis">Appendix I: Dramatis Personae</button><button class="chip" data-b1tab="gazetteer">Appendix II: Gazetteer &amp; Survey</button></div><div id="bookOneRoot"><div class="panel">Loading The Valedorn Chronicle · Book I…</div></div></section>
-<footer class="footer"><span><strong>The Black Warrant Wiki</strong><br>The War of the Crowns · Standalone lore archive</span><span>1,010 canonical Story Cards · full cast and gazetteer · 22 expanded manuscript installments · repository asset manifests<br>Curated editorial guides and rankings remain separate from immutable canon</span></footer>
+<footer class="footer"><span><strong>The Black Warrant Wiki</strong><br>The War of the Crowns · Standalone lore archive</span><span>1,010 canonical Story Cards · full cast and gazetteer · 22 available manuscript files (01–20 and 23–24) · repository asset manifests<br>Curated editorial guides and rankings remain separate from immutable canon</span></footer>
 </main></div>
 <div class="dossier" id="dossier" role="dialog" aria-modal="true" aria-labelledby="dossierTitle"><div class="dossier-panel"><div class="dossier-hero"><div class="dossier-hero-top"><span class="eyebrow" id="dossierMeta">CARD DOSSIER</span><button class="dossier-close" id="closeDossier">Close ✕</button></div><h2 id="dossierTitle"></h2><div class="subline" id="dossierSub"></div></div><div class="dossier-body"><p class="dossier-summary" id="dossierSummary"></p><div class="dossier-layout"><div class="dossier-fields" id="dossierFields"></div><div class="dossier-side" id="dossierSide"></div></div><div class="dossier-links" id="dossierLinks"></div><div class="dossier-actions" id="dossierActions"></div></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -407,8 +407,8 @@ const manuscriptFiles=[
  {title:'18 · The Road That Broke the Wheels',path:'manuscript/part-i/chapter-01/18-the-road-that-broke-the-wheels.md'},
  {title:'19 · The Men at the Bridge Stores',path:'manuscript/part-i/chapter-01/19-the-men-at-the-bridge-stores.md'},
  {title:'20 · The Water Under the Hill',path:'manuscript/part-i/chapter-01/20-the-water-under-the-hill.md'},
- {title:'21 · The Weight of a Crossing',path:'manuscript/part-i/chapter-01/21-the-weight-of-a-crossing.md'},
- {title:'22 · What the Granary Keeps',path:'manuscript/part-i/chapter-01/22-what-the-granary-keeps.md'}
+ {title:'23 · The Stone That Would Not Break',path:'manuscript/part-i/chapter-01/23-the-stone-that-would-not-break.md'},
+ {title:'24 · The Smoke Road',path:'manuscript/part-i/chapter-01/24-the-smoke-road.md'}
 ];
 const sourceFiles=[
  {title:'Project README — complete project description',path:'README.md'},
@@ -601,7 +601,7 @@ function renderOverview(){
   ['Places, routes and survey',G.GAZETTEER_LOCATIONS.length+' locations · '+G.GAZETTEER_ROUTES.length+' routes','Full navigable gazetteer, route/corridor registry, settlement records, survey sectors and named landmarks.','places'],
   ['Political order',C.POLITIES.length+' polities · '+P.DYNASTIES_AND_HOUSES.length+' houses','Seven living empires, Valedorn and other constituent polities, dynasties, noble houses, institutions, lineage, electoral offices and political archive cards.','politics'],
   ['Chronicle and historical record',B.CHRONICLE_BOOK_CHAPTERS.length+' chapters · '+B.HISTORICAL_MILESTONES_CODEX.length+' milestones','Six parts, eighteen chapters, dramatis personae, historical codex, continental gazetteer, sectors and landmarks.','history'],
-  ['Expanded manuscript',manuscriptFiles.length+' committed installments','Part I · Chapter I currently has 22 published Markdown installments. Each full text is fetched from the committed file on demand.','manuscript'],
+  ['Expanded manuscript',manuscriptFiles.length+' available files','Part I · Chapter I has 22 accessible Markdown files numbered 01–20 and 23–24. The production README names 21–22 as well, but those two files are absent from the current main tree. Full text loads from committed files.','manuscript'],
   ['Artwork, voices and sound',artTotal+' original art plates · '+(cache.art.totals&&cache.art.totals.derivedWebpTotal||0)+' WebP variants','Original character/fauna, location/scene and faction art, plus actual voice, ambience, sound-effect, sprite and texture assets.','art'],
   ['Game systems and source texts',systems.length+' implementation modules','Direct links to the existing game modules, complete project README, full world atlas, binding canon and manuscript production reference.','systems']
  ];
@@ -710,7 +710,8 @@ function showDetail(item){
 }
 function renderCatalog(tab){
  const list=datasets(tab),available=[...new Set(list.map(x=>x.source))].sort();
- root.innerHTML='<div class="ca-toolbar"><input class="search" id="caSearch" placeholder="Search every field, alias, value, description or full text…" value="'+esc(state.query[tab]||'')+'"><select class="select" id="caSource"><option value="all">All source types</option>'+available.map(x=>'<option value="'+esc(x)+'" '+(state.source===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></div><div class="resultline"><span id="caCount"></span><span id="caPageLabel"></span></div><div class="ca-grid"><div><div class="ca-results" id="caResults"></div><div class="ca-pager"><button class="iconbtn" id="caPrev">◂ Previous</button><button class="iconbtn" id="caNext">Next ▸</button></div></div><div id="caDetail"><div class="panel"><h3>Select a record</h3><p class="ca-note">The complete source record appears here, including every structured field.</p></div></div></div>';
+ const manuscriptNotice=tab==='manuscript'?'<div class="ca-warning"><strong>Manuscript source gap:</strong> the production README lists installments 01–24, but the current main branch contains only files 01–20 and 23–24. Installments 21–22 are referenced but absent from the repository tree at this revision; they are not fabricated or silently replaced.</div>':'';
+ root.innerHTML=manuscriptNotice+'<div class="ca-toolbar"><input class="search" id="caSearch" placeholder="Search every field, alias, value, description or full text…" value="'+esc(state.query[tab]||'')+'"><select class="select" id="caSource"><option value="all">All source types</option>'+available.map(x=>'<option value="'+esc(x)+'" '+(state.source===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></div><div class="resultline"><span id="caCount"></span><span id="caPageLabel"></span></div><div class="ca-grid"><div><div class="ca-results" id="caResults"></div><div class="ca-pager"><button class="iconbtn" id="caPrev">◂ Previous</button><button class="iconbtn" id="caNext">Next ▸</button></div></div><div id="caDetail"><div class="panel"><h3>Select a record</h3><p class="ca-note">The complete source record appears here, including every structured field.</p></div></div></div>';
  state.filtered=filteredRecords(tab);renderResultList();
  const search=document.getElementById('caSearch'),source=document.getElementById('caSource');
  const updateResults=()=>{
@@ -804,12 +805,15 @@ async function exportMaster(){
   sourceDocuments:cache.sources.map(x=>({title:x.title,path:x.path,wordCount:x.wordCount,content:x.content})),
   expandedManuscript:{
    installmentCount:cache.manuscript.length,
+   availableInstallmentNumbers:cache.manuscript.map(x=>Number(x.path.match(/\/(\d+)-/)?.[1])).sort((a,b)=>a-b),
+   missingREADMEReferencedNumbers:[21,22],
+   completenessNote:'22 Markdown files are present in main: installments 01–20 and 23–24. The production README also references 21–22, but those source files are absent at this repository revision.',
    installments:cache.manuscript.map(x=>({title:x.title,path:x.path,wordCount:x.wordCount,content:x.content}))
   },
   sourceModules:systems.map(x=>({module:x[0],description:x[1],path:x[2]}))
  };
  download('black-warrant-complete-canon-export.json',result);
- status.textContent='Complete structured canon export prepared. Includes all registries, source texts and all 22 published manuscript installments.';
+ status.textContent='Complete structured canon export prepared. Includes all registries, source texts and all 22 manuscript files present on main (01–20 and 23–24); the README also references 21–22, but those two files are absent from the current tree.';
 }
 async function activate(){if(!await loadRepository())return;await renderTab();}
 function activeTab(tab){
