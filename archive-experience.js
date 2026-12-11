@@ -16,8 +16,81 @@ function flattenText(v){
  if(typeof v==='object')return Object.values(v).flatMap(flattenText);
  return [];
 }
+const curatedStoryCards=CARDS.slice();
+let registeredProfileCards=[];
+let registeredPeoplePromise=null;
+let registeredPeopleError=null;
+let registeredCharacterTotal=0;
+let registeredCompanionTotal=0;
+const polityLabels={
+ garam:'Garam Empire',garamov_domain:'Garamov Domain',ashen:'Ashen Empire',
+ eastern_steppe:'Eastern Steppe Empire',steppe:'Eastern Steppe Empire',
+ avarran:'Avarran High Empire',ordel:'Ordel River Empire',skeld:'Skeld Maritime Empire',
+ thornwald:'Thornwald Empire',valedorn:'Valedorn & the Lion Crown',
+ veyrmark:'Veyrmark',lumenhold:'Lumenhold',ironvale:'Ironvale',
+ marcher:'Marcher League',marcher_league:'Marcher League'
+};
+function humanizeId(value){
+ return String(value||'Independent').replace(/[_-]+/g,' ').replace(/\b\w/g,ch=>ch.toUpperCase());
+}
+function makeRegistryCard(record,index,recordType,capability,houses,locations){
+ const name=String(record.name||record.title||record.id||'Unnamed registered person');
+ const roleTitle=String(record.title||humanizeId(record.role||record.species||'Registered person'));
+ const polity=polityLabels[record.polityId]||humanizeId(record.polityId||'Independent');
+ const house=record.houseId?houses.get(record.houseId):'';
+ const faction=[polity,house&&house!==polity?house:''].filter(Boolean).join(' · ');
+ const summary=String(record.publicStance||record.startSummary||record.summary||record.description||'The committed registry contains no public synopsis for this record.');
+ const locationName=record.locationId?(locations.get(record.locationId)||humanizeId(record.locationId)):'';
+ const tier=capability?.registryTier||(recordType==='companion'?'companion':'canonical');
+ return {
+  n:10000+index,title:name,kind:roleTitle,faction,summary,short:summary,group:'People',
+  status:'Established canon',stats:[50,50,50,50,50,50],
+  tags:[name,record.id,record.role,record.polityId,record.locationId,record.species].filter(Boolean),
+  aliases:[name,record.id].filter(Boolean),art:record.art||'',
+  canonicalId:record.id||'',canonicalRecord:record,registryType:recordType,
+  registryTier:tier,capabilityRegistry:capability||null,locationName,
+  sourcePath:recordType==='companion'?'game/canon-data.js':'game/npc-dossiers.js'
+ };
+}
+function loadCanonicalPeople(){
+ if(registeredProfileCards.length)return Promise.resolve(registeredProfileCards);
+ if(registeredPeoplePromise)return registeredPeoplePromise;
+ registeredPeoplePromise=Promise.all([
+  import('./game/canon-data.js'),
+  import('./game/npc-dossiers.js'),
+  import('./game/political-registry.js'),
+  import('./game/world-gazetteer.js')
+ ]).then(([C,N,P,G])=>{
+  if(!Array.isArray(N.ALL_COGNITIVE_NPCS)||!N.ALL_COGNITIVE_NPCS.length)
+   throw new Error('The canonical cognitive-character registry is missing or empty.');
+  if(!Array.isArray(C.COMPANION_ANIMALS))
+   throw new Error('The companion-animal registry is missing.');
+  const houses=new Map((P.DYNASTIES_AND_HOUSES||[]).map(x=>[x.id,x.name]));
+  const locations=new Map((G.GAZETTEER_LOCATIONS||[]).map(x=>[x.id,x.name||x.title||x.label||x.id]));
+  const capabilities=N.CHARACTER_CAPABILITY_REGISTRY||{};
+  const used=new Set(CARDS.map(x=>Number(x.n)));
+  let nextId=10000;
+  const create=(record,type,capability)=>{
+   while(used.has(nextId))nextId++;
+   const card=makeRegistryCard(record,nextId-10000,type,capability,houses,locations);
+   card.n=nextId;used.add(nextId);nextId++;return card;
+  };
+  const people=N.ALL_COGNITIVE_NPCS.map(record=>create(record,'character',capabilities[record.id]));
+  const companions=C.COMPANION_ANIMALS.map(record=>create(record,'companion',null));
+  const all=[...people,...companions];
+  CARDS.push(...all);
+  registeredProfileCards=all;
+  registeredCharacterTotal=people.length;
+  registeredCompanionTotal=companions.length;
+  return all;
+ }).catch(error=>{
+  registeredPeopleError=error;
+  throw error;
+ });
+ return registeredPeoplePromise;
+}
 function indexCard(c){
- return norm([c.title,c.kind,c.faction,c.group,c.summary,c.short,c.status,c.value,c.description,c.aliases,c.keys,c.tags,c.type].flatMap(flattenText).join(' '));
+ return norm([c.title,c.kind,c.faction,c.group,c.summary,c.short,c.status,c.value,c.description,c.aliases,c.keys,c.tags,c.type,c.canonicalRecord].flatMap(flattenText).join(' '));
 }
 function matches(c,query){
  const text=indexCard(c),terms=norm(query).split(' ').filter(Boolean);
@@ -48,7 +121,7 @@ function factionMatch(c,value){
  return f.re.test(text);
 }
 function role(c){
- const text=(String(c.kind||'')+' '+String(c.title||'')+' '+String(c.faction||'')).toLowerCase();
+ const text=(String(c.kind||'')+' '+String(c.title||'')+' '+String(c.faction||'')+' '+String(c.canonicalRecord?.role||'')+' '+String(c.canonicalRecord?.species||'')).toLowerCase();
  if(/animal|warhorse|hound|wolf|horse|companion/.test(text))return 'Animals & companions';
  if(/king|queen|prince|princess|duke|duchess|emperor|empress|monarch|royal|claimant|heir|sovereign|ruler|lord|lady|baron|baroness|regent/.test(text))return 'Royalty & claimants';
  if(/knight|warrior|commander|captain|marshal|soldier|general|guard|military|banner|vanguard|champion|army/.test(text))return 'Military & warriors';
@@ -184,7 +257,9 @@ function matchArchivePortrait(c){
 }
 function portraitHTML(c,cls){
  if(!person(c))return '';
- const jpgSrc=matchArchivePortrait(c);
+ const rawArt=String(c.art||c.canonicalRecord?.art||'').replace(/^\.\//,'');
+ const validArt=rawArt.startsWith('assets/art/characters/')&&!rawArt.includes('..')&&/\.(?:jpe?g|png|webp)$/i.test(rawArt);
+ const jpgSrc=validArt?'./'+rawArt:matchArchivePortrait(c);
  const isFullDossier=String(cls||'').includes('portrait-dossier');
  const preferredSrc=(!isFullDossier && jpgSrc && /\.jpg$/i.test(jpgSrc))
   ? jpgSrc.replace(/\.jpg$/i, '.webp')
@@ -209,6 +284,12 @@ function setFacets(){
  const factions=factionFacets.map(x=>x.label);
  fillSelect(document.getElementById('factionFilter'),factions,'All affiliations');
  fillSelect(document.getElementById('peopleFaction'),factions,'All allegiances');
+ const peopleSort=document.getElementById('peopleSort');
+ if(peopleSort){
+  const old=peopleSort.value;
+  peopleSort.innerHTML='<option value="num">Registry order</option><option value="az">Name A–Z</option><option value="realm">Realm / allegiance</option><option value="role">Role / office</option>';
+  if([...peopleSort.options].some(option=>option.value===old))peopleSort.value=old;
+ }
  const peopleFilters=document.querySelector('#characters .search-tools');
  if(peopleFilters&&!document.getElementById('peopleRole')){
   const roleEl=document.createElement('select');roleEl.className='select';roleEl.id='peopleRole';roleEl.setAttribute('aria-label','Filter characters by role');
@@ -235,7 +316,7 @@ function renderArchivePlus(){
  const status=document.getElementById('statusFilter').value;
  const faction=document.getElementById('factionFilter').value;
  const sort=document.getElementById('sortFilter').value;
- let list=CARDS.filter(c=>{
+ let list=curatedStoryCards.filter(c=>{
   const spoiler=typeof isSpoiler==='function'?isSpoiler(c):/spoiler/i.test(c.status||'');
   const st=String(c.status||'').toLowerCase();
   const potential=/potential|unresolved|proposed/.test(st);
@@ -246,7 +327,7 @@ function renderArchivePlus(){
  else if(sort==='score')list.sort((a,b)=>overall(b)-overall(a)||a.n-b.n);
  else if(sort==='fav')list.sort((a,b)=>Number(favorites.includes(b.n))-Number(favorites.includes(a.n))||a.n-b.n);
  else list.sort((a,b)=>a.n-b.n);
- document.getElementById('resultCount').textContent=list.length+' of '+CARDS.length+' records';
+ document.getElementById('resultCount').textContent=list.length+' of '+curatedStoryCards.length+' records';
  renderCards('allCards',list);
  const active=[];
  if(q)active.push(['Search: '+q,'query']);
@@ -264,25 +345,41 @@ function renderArchivePlus(){
  }));
 }
 function renderPeoplePlus(){
+ const count=document.getElementById('peopleCount'),grid=document.getElementById('peopleGrid');
+ if(!registeredProfileCards.length){
+  if(registeredPeopleError){
+   count.textContent='Canonical registry unavailable';
+   grid.innerHTML='<div class="empty">The repository character registry could not be loaded: '+escapeHTML(registeredPeopleError.message||String(registeredPeopleError))+'<br><br><button class="btn secondary" id="retryPeopleRegistry">Retry registry load</button><p class="muted">Open this page through its web server so the committed JavaScript modules can load.</p></div>';
+   document.getElementById('retryPeopleRegistry')?.addEventListener('click',()=>{
+    registeredPeoplePromise=null;registeredPeopleError=null;renderPeoplePlus();
+    loadCanonicalPeople().then(()=>{setFacets();renderPeoplePlus();if(typeof refreshGlobal==='function')refreshGlobal();}).catch(()=>renderPeoplePlus());
+   });
+  }else{
+   count.textContent='Loading canonical character registry…';
+   grid.innerHTML='<div class="empty">Loading the committed 99-character cognitive registry and companion-animal records…</div>';
+  }
+  return;
+ }
  const q=document.getElementById('peopleSearch').value.trim();
  const faction=document.getElementById('peopleFaction').value;
  const rf=document.getElementById('peopleRole');
  const roleValue=rf?rf.value:'all';
  const sort=document.getElementById('peopleSort').value;
- let list=CARDS.filter(c=>person(c)&&matches(c,q)&&factionMatch(c,faction)&&(roleValue==='all'||role(c)===roleValue));
+ let list=registeredProfileCards.filter(c=>matches(c,q)&&factionMatch(c,faction)&&(roleValue==='all'||role(c)===roleValue));
  if(sort==='az')list.sort((a,b)=>a.title.localeCompare(b.title));
- else if(sort==='fav')list.sort((a,b)=>Number(favorites.includes(b.n))-Number(favorites.includes(a.n))||a.n-b.n);
- else if(sort!=='num')list.sort((a,b)=>statVal(b,sort)-statVal(a,sort)||a.n-b.n);
+ else if(sort==='realm')list.sort((a,b)=>a.faction.localeCompare(b.faction)||a.title.localeCompare(b.title));
+ else if(sort==='role')list.sort((a,b)=>role(a).localeCompare(role(b))||a.title.localeCompare(b.title));
  else list.sort((a,b)=>a.n-b.n);
- const total=CARDS.filter(person).length;
- document.getElementById('peopleCount').textContent=list.length+' characters shown · '+total+' total';
- document.getElementById('peopleGrid').innerHTML=list.length?list.map(c=>
-  '<article class="panel profile"><div class="profile-head profile-visual">'+portraitHTML(c,'portrait-profile')+
-  '<div class="profile-heading"><h3>'+escapeHTML(c.title)+'</h3><div class="role">'+escapeHTML(c.kind)+'</div><div class="profile-allegiance">'+escapeHTML(c.faction)+'</div></div></div>'+
-  '<p>'+escapeHTML(c.short||c.summary)+'</p><div class="tagrow"><span class="tag">Index '+overall(c)+'</span><span class="tag">'+escapeHTML(role(c))+'</span></div>'+
-  '<div class="profile-actions"><button class="openbtn" data-open-card="'+c.n+'">Read dossier ↗</button><button class="iconbtn '+(favorites.includes(c.n)?'fav':'')+'" data-fav="'+c.n+'" aria-label="Toggle watchlist">'+(favorites.includes(c.n)?'♥':'♡')+'</button><button class="iconbtn" data-compare="'+c.n+'" title="Add to compare" aria-label="Add to compare">⚖</button></div></article>'
- ).join(''):'<div class="empty">No characters match these filters. Try a broader search or reset the filters.</div>';
- attachCardEvents(document.getElementById('peopleGrid'));
+ count.textContent=list.length+' profiles shown · '+registeredCharacterTotal+' registered characters + '+registeredCompanionTotal+' companions ('+registeredProfileCards.length+' total)';
+ grid.innerHTML=list.length?list.map(c=>{
+  const tier=c.registryTier==='regional_leader'?'Regional leader':c.registryType==='companion'?'Companion animal':'Canonical character';
+  const location=c.locationName?'<span class="tag">'+escapeHTML(c.locationName)+'</span>':'';
+  return '<article class="panel profile"><div class="profile-head profile-visual">'+portraitHTML(c,'portrait-profile')+
+   '<div class="profile-heading"><h3>'+escapeHTML(c.title)+'</h3><div class="role">'+escapeHTML(c.kind)+'</div><div class="profile-allegiance">'+escapeHTML(c.faction)+'</div></div></div>'+
+   '<p>'+escapeHTML(c.short||c.summary)+'</p><div class="tagrow"><span class="tag">'+escapeHTML(tier)+'</span><span class="tag">'+escapeHTML(role(c))+'</span>'+location+'</div>'+
+   '<div class="profile-actions"><button class="openbtn" data-open-card="'+c.n+'">Read dossier ↗</button><button class="iconbtn '+(favorites.includes(c.n)?'fav':'')+'" data-fav="'+c.n+'" aria-label="Toggle watchlist">'+(favorites.includes(c.n)?'♥':'♡')+'</button><button class="iconbtn" data-compare="'+c.n+'" title="Add to compare" aria-label="Add to compare">⚖</button></div></article>';
+ }).join(''):'<div class="empty">No registered profiles match these filters. Try a broader search or reset the filters.</div>';
+ attachCardEvents(grid);
 }
 function enhanceCard(c,opts){
  const original=baseCardHTML(c,opts);
@@ -312,6 +409,35 @@ renderDossier=function(id){
  const slot=heading.querySelector('#dossierPortrait');
  slot.innerHTML=portraitHTML(c,'portrait-dossier');
  if(!person(c))slot.innerHTML='';
+ if(c.canonicalRecord){
+  const record=c.canonicalRecord;
+  const summary=record.publicStance||record.startSummary||record.summary||record.description||c.summary;
+  document.getElementById('dossierMeta').textContent=(c.registryType==='companion'?'COMPANION RECORD':'CANONICAL CHARACTER')+' · '+String(c.canonicalId||'').toUpperCase();
+  document.getElementById('dossierSub').textContent=[c.kind,c.faction,c.locationName].filter(Boolean).join(' · ');
+  document.getElementById('dossierSummary').textContent=summary;
+  const values=[
+   ['Registry identifier',record.id],['Registry tier',c.registryTier],
+   ['Role / office',record.title||record.role],['Polity',record.polityId],
+   ['House',record.houseId],['Institution',record.institutionId],
+   ['Seat / location',c.locationName||record.locationId],
+   ['Species',record.species],['Companion to',record.companionTo],
+   ['Public stance',record.publicStance],['Starting context',record.startSummary],
+   ['Personality',record.personality],['Attributes',record.attributes],
+   ['Initial relations',record.initialRelation],['Capability boundary',c.capabilityRegistry]
+  ];
+  const fields=values.filter(([,value])=>value!==undefined&&value!==null&&value!=='').map(([label,value])=>{
+   const rendered=typeof value==='object'?JSON.stringify(value,null,2):String(value);
+   return '<div class="field'+(rendered.length>220?' wide':'')+'"><h3>'+escapeHTML(label)+'</h3><p>'+escapeHTML(rendered)+'</p></div>';
+  }).join('');
+  const rawRecord=escapeHTML(JSON.stringify(record,null,2));
+  document.getElementById('dossierFields').innerHTML=fields+'<details class="field wide"><summary class="eyebrow" style="cursor:pointer">Complete committed character record · all source fields</summary><pre>'+rawRecord+'</pre></details>';
+  const side=document.getElementById('dossierSide');
+  side.querySelector('[data-metric]')?.closest('.field')?.remove();
+  const sourceLabel=c.sourcePath||'game/npc-dossiers.js';
+  const capability=c.capabilityRegistry||{};
+  const capabilityText=Object.entries(capability).map(([key,value])=>key+': '+String(value)).join('\n');
+  side.insertAdjacentHTML('afterbegin','<div class="field"><h3>Repository registry</h3><p>'+escapeHTML(sourceLabel)+'\n'+escapeHTML(c.registryType==='companion'?'game/canon-data.js':'99-record cognitive NPC registry')+'</p>'+(capabilityText?'<p>'+escapeHTML(capabilityText)+'</p>':'')+'</div>');
+ }
  const heroTop=hero.querySelector('.dossier-hero-top');
  let readBtn=document.getElementById('dossierReadAloudBtn');
  if(!readBtn&&heroTop){
@@ -363,5 +489,11 @@ renderPeople=renderPeoplePlus;
 setFacets();
 renderArchivePlus();
 renderPeoplePlus();
+loadCanonicalPeople().then(()=>{
+ setFacets();
+ renderPeoplePlus();
+ if(typeof refreshGlobal==='function')refreshGlobal();
+ if(typeof activeCard!=='undefined'&&activeCard)renderDossier(activeCard);
+}).catch(()=>renderPeoplePlus());
 if(typeof activeCard!=='undefined'&&activeCard)renderDossier(activeCard);
 })();
