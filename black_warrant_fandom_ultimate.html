@@ -44,6 +44,72 @@
 </style>
 <link rel="stylesheet" href="./world-map.css">
 <link rel="stylesheet" href="./chronicle-tools.css">
+<style id="complete-canon-styles">
+.ca-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);gap:12px;margin:15px 0}
+.ca-law{border:1px solid #d4b36e65;background:linear-gradient(120deg,#342027,#18171d);border-radius:10px;padding:17px 19px}
+.ca-law h3{font:23px var(--serif);font-weight:400;color:var(--gold2);margin:0 0 8px}
+.ca-law p{font-size:12px;color:#d7d0c5;margin:5px 0}
+.ca-law strong{color:#f2dfb5}
+.ca-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:13px 0 18px}
+.ca-kpi{border:1px solid #ffffff18;background:#ffffff05;border-radius:8px;padding:12px}
+.ca-kpi strong{display:block;color:var(--gold2);font:25px var(--serif)}
+.ca-kpi span{font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.ca-tabs{display:flex;gap:6px;overflow-x:auto;padding:3px 0 11px;margin:10px 0 12px;scrollbar-width:thin}
+.ca-tab{border:1px solid #ffffff20;background:#ffffff06;border-radius:6px;color:#c9c3b8;padding:9px 11px;white-space:nowrap;font-size:10px}
+.ca-tab.active,.ca-tab:hover{background:#d4b36e18;border-color:#d4b36e80;color:var(--gold2)}
+.ca-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.ca-toolbar .search{min-width:230px}
+.ca-workspace{min-width:0}
+.ca-grid{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:12px;align-items:start}
+.ca-results{display:grid;gap:7px;max-height:760px;overflow:auto;padding-right:3px}
+.ca-result{display:block;width:100%;text-align:left;border:1px solid #ffffff19;background:#ffffff04;border-radius:8px;padding:11px 12px;color:var(--ink)}
+.ca-result:hover,.ca-result.active{border-color:#d4b36e8c;background:#d4b36e0d}
+.ca-result b{display:block;color:#f1e5d2;font:16px/1.3 var(--serif)}
+.ca-result small{display:block;color:var(--gold);font-size:9px;margin:4px 0}
+.ca-result span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#bdb8b0;font-size:10px;line-height:1.5}
+.ca-detail{min-height:340px}
+.ca-detail h3{font:26px/1.2 var(--serif);font-weight:400;color:var(--gold2);margin:3px 0 7px}
+.ca-detail .ca-summary{font:15px/1.65 var(--serif);color:#d8d0c3;border-left:2px solid var(--gold);padding-left:13px;margin:12px 0 15px}
+.ca-detail pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:650px;overflow:auto;background:#0b0d12;border:1px solid #ffffff15;border-radius:7px;padding:13px;color:#cfc8ba;font:10px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+.ca-detail .field{min-width:0}
+.ca-source-link{display:inline-block;color:var(--gold2);font-size:10px;border:1px solid #d4b36e55;border-radius:5px;padding:6px 8px;text-decoration:none;margin:5px 5px 5px 0}
+.ca-source-link:hover{background:#d4b36e14}
+.ca-pager{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:10px 0;color:var(--muted);font-size:10px}
+.ca-action{border:1px solid #d4b36e60;border-radius:6px;background:#d4b36e12;color:var(--gold2);padding:8px 10px;font-size:10px}
+.ca-action:hover{background:#d4b36e24}
+.ca-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ca-overview-card{border:1px solid #ffffff18;background:#ffffff04;border-radius:9px;padding:15px}
+.ca-overview-card h3{font:21px var(--serif);font-weight:400;margin:3px 0 7px;color:#f0e4d0}
+.ca-overview-card p{font-size:11px;color:#c2bcb2;margin:5px 0 10px}
+.ca-overview-card button{margin-top:5px}
+.ca-note{font-size:11px;color:var(--muted);line-height:1.6}
+.ca-reading{max-height:none;overflow:visible;color:#ddd6ca;font:14px/1.85 var(--serif)}
+.ca-reading h1,.ca-reading h2,.ca-reading h3,.ca-reading h4{font-family:var(--serif);font-weight:400;color:var(--gold2);line-height:1.2;margin:22px 0 9px}
+.ca-reading h1{font-size:32px}.ca-reading h2{font-size:26px}.ca-reading h3{font-size:21px}.ca-reading h4{font-size:18px}
+.ca-reading p{margin:0 0 13px}
+.ca-reading ul,.ca-reading ol{padding-left:24px;color:#d1c9bd}
+.ca-reading li{margin:4px 0}
+.ca-reading blockquote{border-left:2px solid var(--gold);padding:5px 13px;margin:12px 0;color:#d8c7a5;background:#d4b36e09}
+.ca-reading code{font:11px ui-monospace,Consolas,monospace;color:#f1dcae}
+.ca-reading pre{white-space:pre-wrap;background:#0b0d12;padding:13px;border-radius:7px;overflow:auto}
+.ca-reading a{color:var(--gold2)}
+.ca-art-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.ca-art-card{min-width:0;border:1px solid #ffffff19;border-radius:8px;overflow:hidden;background:#ffffff04}
+.ca-art-card img{display:block;width:100%;height:150px;object-fit:cover;background:#0c0e13}
+.ca-art-card .ca-art-copy{padding:8px 9px}
+.ca-art-card b{display:block;font:14px var(--serif);color:#ebdfcd}
+.ca-art-card small{font-size:9px;color:var(--muted)}
+.ca-systems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ca-system{border:1px solid #ffffff18;border-radius:8px;padding:11px;background:#ffffff04}
+.ca-system b{display:block;font:16px var(--serif);color:var(--gold2)}
+.ca-system p{font-size:10px;color:var(--muted);margin:5px 0}
+.ca-system a{font-size:9px;color:#d8c18c}
+.ca-audio{width:100%;height:29px;margin-top:7px}
+.ca-warning{border:1px solid #b8844d66;background:#b8844d10;border-radius:7px;padding:10px 12px;color:#e2c9a9;font-size:11px;margin:10px 0}
+.ca-success{border:1px solid #73978066;background:#73978010;border-radius:7px;padding:9px 11px;color:#c3dfca;font-size:10px;margin:8px 0}
+@media(max-width:1000px){.ca-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.ca-grid{grid-template-columns:1fr}.ca-results{max-height:360px}.ca-art-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ca-systems{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.ca-intro{grid-template-columns:1fr}.ca-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ca-overview-grid{grid-template-columns:1fr}.ca-art-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ca-systems{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -52,7 +118,8 @@
  <div class="sidecap">Explore the chronicle</div>
  <nav class="side-nav" aria-label="Main navigation">
   <button class="active" data-view="home"><span class="ico">⌂</span>Main page</button>
-  <button data-view="archive"><span class="ico">⌕</span>Card archive <span class="nav-count" id="navCardCount">10</span></button>
+  <button data-view="archive"><span class="ico">⌕</span>Curated card guides <span class="nav-count" id="navCardCount">10</span></button>
+  <button data-view="completearchive"><span class="ico">▤</span>Complete canon library <span class="nav-count">1,010</span></button>
   <button data-view="characters"><span class="ico">♙</span>Characters</button>
   <button data-view="rankings"><span class="ico">♛</span>Rankings & power index</button>
   <button data-view="compare"><span class="ico">⚖</span>Compare characters</button>
@@ -68,13 +135,13 @@
   <button data-view="vibeshot"><span class="ico">◈</span>Vibeshot</button>
   <button data-view="bookone"><span class="ico">❧</span>Book I: Novel (I–XVIII)</button>
  </nav>
- <div class="side-note"><b>Archive note</b><p>10 Story Cards across seven living empires, Valedorn’s succession crisis, and the ancient threat. Search, compare, rank, bookmark, export, and explore offline. Editorial scores are adjustable interpretation, not immutable canon.</p></div>
+ <div class="side-note"><b>Archive note</b><p>10 curated editorial guides plus the complete 1,010-card canon archive, registered cast, geographic gazetteer, political records, chronicle, 22 published manuscript installments, and artwork manifests. Editorial scores remain separate from canon.</p></div>
  <div class="side-bottom"><button id="backupBtn">Export backup</button><button id="importBtn">Import backup</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
 </aside>
 <main class="main">
 <header class="topbar"><div class="crumb"><b>THE BLACK WARRANT</b> / <span id="crumbCurrent">Main page</span></div><div class="top-actions"><button class="topbtn" id="randomTop">Surprise me ↗</button><button class="topbtn" id="printBtn">Print / PDF</button><button class="topbtn" id="exportCsvBtn">Export CSV</button><button class="topbtn" id="exportBtn">Export JSON</button></div></header>
-<section class="hero"><div class="hero-copy"><div class="eyebrow">Illustrated lore archive · The War of the Crowns</div><h1>THE BLACK<br><em>WARRANT</em></h1><p>Eldar Garamov stands at the centre of the chronicle: sovereign Grand Duke within the Garam Empire, commander of the elite Black Banner, and husband to Aliya Jamiyeva. Around him, Valedorn’s succession crisis and seven rival empires test the price of honour, sovereignty, loyalty, and war.</p><div class="hero-buttons"><button class="btn" data-jump="bookone">Read Book I (18 Chapters)</button><button class="btn secondary" data-jump="characters">Meet the characters ↗</button><button class="btn secondary" data-jump="archive">Explore all 10 cards</button><button class="btn secondary" data-jump="empires">Survey the Seven Empires</button><button class="btn secondary" data-jump="worldmap">Open the World Map ↗</button><button class="btn secondary" data-jump="rankings">Open the power index</button></div></div><div class="crest"><div class="crest-inner"><div class="raven">♜</div><div class="crest-title">The Black Banner</div><div class="crest-sub">Honor without vanity · Loyalty without blindness</div></div></div></section>
-<div class="stats"><div class="stat"><strong id="statCards">10</strong><span>Archive records</span></div><div class="stat"><strong id="statPeople">—</strong><span>People & companions</span></div><div class="stat"><strong id="statFactions">—</strong><span>Power structures</span></div><div class="stat"><strong id="statPlaces">—</strong><span>Places & assets</span></div><div class="stat"><strong id="statFav">0</strong><span>Saved to watchlist</span></div><div class="stat"><strong id="statCompare">0/3</strong><span>Compare slots</span></div></div>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">Illustrated lore archive · The War of the Crowns</div><h1>THE BLACK<br><em>WARRANT</em></h1><p>Eldar Garamov stands at the centre of the chronicle: sovereign Grand Duke within the Garam Empire, commander of the elite Black Banner, and husband to Aliya Jamiyeva. Around him, Valedorn’s succession crisis and seven rival empires test the price of honour, sovereignty, loyalty, and war.</p><div class="hero-buttons"><button class="btn" data-jump="bookone">Read Book I (18 Chapters)</button><button class="btn secondary" data-jump="characters">Meet the characters ↗</button><button class="btn secondary" data-jump="archive">Open the 10 curated guides</button><button class="btn secondary" data-jump="empires">Survey the Seven Empires</button><button class="btn secondary" data-jump="worldmap">Open the World Map ↗</button><button class="btn secondary" data-jump="rankings">Open the power index</button><button class="btn secondary" data-jump="completearchive">Open the complete canon library ↗</button></div></div><div class="crest"><div class="crest-inner"><div class="raven">♜</div><div class="crest-title">The Black Banner</div><div class="crest-sub">Honor without vanity · Loyalty without blindness</div></div></div></section>
+<div class="stats"><div class="stat"><strong id="statCards">10</strong><span>Curated guides</span></div><div class="stat"><strong id="statPeople">—</strong><span>People & companions</span></div><div class="stat"><strong id="statFactions">—</strong><span>Power structures</span></div><div class="stat"><strong id="statPlaces">—</strong><span>Places & assets</span></div><div class="stat"><strong id="statFav">0</strong><span>Saved to watchlist</span></div><div class="stat"><strong id="statCompare">0/3</strong><span>Compare slots</span></div></div>
 <section class="view active" id="home">
  <div class="section-head"><div><div class="eyebrow">01 · Main page</div><h2>Eldar Garamov at the centre of a divided world.</h2></div><p>Eldar is a sovereign ruler and husband as well as a warrior. His domain, marriage, command, and choices shape the wider war; bloodline, law, money, intelligence, and geography shape what happens around him.</p></div>
  <div class="grid"><article class="panel"><div class="panel-icon">♛</div><div class="eyebrow">The sovereign at the centre</div><h3>A power no court can casually command</h3><p>Eldar is the sovereign Grand Duke of House Garamov, ruling his own domain within the Garam Empire. He controls its internal law and revenue and commands the Black Banner. Valedorn’s contested Crown is one of the crises he may choose to confront—not the limit of his identity.</p><div class="tagrow"><span class="tag">Legitimacy</span><span class="tag">Succession</span><span class="tag">Civil war</span></div><button class="openbtn" data-open-card="4">Explore the five claims ↗</button></article><article class="panel"><div class="panel-icon">⚑</div><div class="eyebrow">The immediate power</div><h3>The Black Banner</h3><p>The Black Banner is Eldar’s elite standing force: a specialist vanguard for high-stakes sieges, breakthroughs, impossible positions, and existential threats. Garam’s conventional army fights ordinary wars; the Banner answers directly to Eldar.</p><div class="tagrow"><span class="tag">Command</span><span class="tag">Logistics</span><span class="tag">Loyalty</span></div><button class="openbtn" data-open-card="3">Open the Banner dossier ↗</button></article><article class="panel"><div class="panel-icon">◈</div><div class="eyebrow">The hidden danger</div><h3>Secrets within the war</h3><p>The Last Testament is disputed. The Veiled Court profits from instability. Cassian’s loyalties are compromised. The ancient enemy belongs to a separate, deeper storyline.</p><div class="tagrow"><span class="tag">Evidence</span><span class="tag">Conspiracy</span><span class="tag">History</span></div><button class="openbtn" data-open-card="5">Investigate the Veiled Court ↗</button></article><article class="panel"><div class="panel-icon">☾</div><div class="eyebrow">Garam · Armed peace</div><h3>A king and a sovereign</h3><p>King Rovan III rules the Empire with fierce honour and duty. Eldar rules his own sovereign domain inside Garam’s borders. Their respect is mutual; neither commands the other’s army or governs the other’s territory.</p><div class="tagrow"><span class="tag">King Rovan III</span><span class="tag">House Garamov</span><span class="tag">Ancient compact</span></div><button class="openbtn" data-open-card="4">King Rovan III ↗</button><button class="openbtn" data-open-card="2">Eldar’s sovereign domain ↗</button></article></div>
@@ -173,8 +240,24 @@
 <section class="view" id="quiz"><div class="section-head"><div><div class="eyebrow">10 · The maester’s challenge</div><h2>Test your knowledge of Valedorn</h2></div><p>Questions use details in the cards you supplied. Scores are for fun; a wrong answer reveals the relevant entry so you can study the source.</p></div><div class="grid two"><article class="panel"><div class="eyebrow">Your session</div><h3 id="quizProgress">Question 1 of 10</h3><p id="quizScore">Score: 0</p><div class="meter"><i id="quizMeter" style="--w:0%"></i></div><button class="btn secondary" id="restartQuiz">Restart challenge</button></article><article class="panel"><div class="eyebrow">Maester’s note</div><h3>Canon over guesswork</h3><p>Some questions distinguish explicit facts from unresolved matters. The right answer is sometimes that the archive does not establish something.</p></article></div><div class="panel" style="margin-top:13px" id="quizPanel"></div></section>
 <section class="view" id="watchlist"><div class="section-head"><div><div class="eyebrow">11 · Your private library</div><h2>My watchlist</h2></div><p>Save the entries you want to revisit, create a personal ranking, and export your locally saved choices as a JSON backup.</p></div><div class="search-tools"><input class="search" id="watchSearch" placeholder="Search saved entries…"><select class="select" id="watchSort"><option value="saved">Recently saved</option><option value="rating">My rating: high to low</option><option value="az">Title A–Z</option></select><button class="btn secondary" id="exportWatchlist">Export watchlist</button></div><div class="resultline"><span id="watchCount">0 saved entries</span><span>Bookmarks and custom ratings remain in this browser.</span></div><div class="cards" id="watchCards"></div><div class="panel" style="margin-top:14px"><div class="eyebrow">Personal annotations</div><h3>Local backup & restoration</h3><p>Your saved IDs, custom ratings, and notes can be exported and restored on this device or another browser. Story-card canon in the archive is separate from your private annotations.</p><button class="btn secondary" id="backupBtn2">Download personal backup</button> <button class="btn secondary" id="importBtn2">Restore backup</button></div></section>
 <section class="view" id="vibeshot"><div class="section-head"><div><div class="eyebrow">12 · The mood of the world</div><h2>Atmospheres & story prompts</h2></div><p>Choose an atmosphere to surface relevant lore. Scenario seeds are prompts for your own roleplay—not prewritten outcomes.</p></div><div class="vibes"><button class="vibe" data-vibe="Blackthorne Keep" style="text-align:left;color:inherit"><div class="vibe-art">♜</div><div class="vibe-copy"><b>Blackthorne Keep</b><p>Stone, firelight, discipline, and family refuge.</p></div></button><button class="vibe" data-vibe="Royal Court of Valedorn" style="text-align:left;color:inherit"><div class="vibe-art">♛</div><div class="vibe-copy"><b>The Royal Court</b><p>Old privilege, ceremony, legal uncertainty, rival access.</p></div></button><button class="vibe" data-vibe="The Veiled Court" style="text-align:left;color:inherit"><div class="vibe-art">⌕</div><div class="vibe-copy"><b>The Veiled Court</b><p>Coded letters, money trails, withheld trust.</p></div></button><button class="vibe" data-vibe="The Ashen Empire" style="text-align:left;color:inherit"><div class="vibe-art">⚔</div><div class="vibe-copy"><b>The Ashen Empire</b><p>Massed formations, imperial roads, disciplined command.</p></div></button><button class="vibe" data-vibe="Goldmere Grain Compact" style="text-align:left;color:inherit"><div class="vibe-art">❧</div><div class="vibe-copy"><b>Goldmere</b><p>Harvests, granaries, contracts, lives dependent on supply.</p></div></button><button class="vibe" data-vibe="The Seven Seals of Vhalzareth" style="text-align:left;color:inherit"><div class="vibe-art">◈</div><div class="vibe-copy"><b>The Ancient Enemy</b><p>Forgotten roads, sealed history, the shadow beyond the war.</p></div></button></div><div class="section-head"><div><div class="eyebrow">Roleplay engine</div><h2>Generate a scenario seed</h2></div><p>Use a prompt to start a session, challenge a plan, or spark a debate.</p></div><div class="panel"><div class="eyebrow" id="scenarioType">A political dilemma</div><h3 id="scenarioTitle">An envoy arrives before dawn.</h3><p id="scenarioText">The terms are plausible, the timing suspicious, and two trusted advisers disagree about what the messenger is hiding.</p><div class="tagrow"><span class="tag">Player-led</span><span class="tag">No fixed outcome</span><span class="tag">Evidence matters</span></div><button class="btn" id="newScenario">Roll another scenario ↻</button> <button class="btn secondary" id="copyScenario">Copy prompt</button></div><div class="section-head"><div><div class="eyebrow">Visual index</div><h2>Heraldry & recurring symbols</h2></div></div><div class="media-row"><div class="media-tile"><b>♜ Crowned Raven</b><span>House Garamov · Black Banner</span><div class="meter"><i style="--w:88%"></i></div></div><div class="media-tile"><b>♛ Royal Crown</b><span>Valedorn · Contested legitimacy</span><div class="meter"><i style="--w:78%"></i></div></div><div class="media-tile"><b>⚒ Iron & Grain</b><span>Ironvale · Goldmere</span><div class="meter"><i style="--w:73%"></i></div></div><div class="media-tile"><b>◈ Imperial Standard</b><span>Ashen Empire · Darius Varkhan</span><div class="meter"><i style="--w:82%"></i></div></div></div></section>
+
+<section class="view" id="completearchive">
+ <div class="section-head"><div><div class="eyebrow">14 · Complete repository canon</div><h2>The entire world, not a ten-card excerpt.</h2></div><p>One searchable reference surface for the canonical Story Cards, every registered character and place, political institutions, routes, the complete chronicle, the active expanded manuscript, and the repository's published asset manifests.</p></div>
+ <div class="ca-intro">
+  <article class="ca-law"><div class="eyebrow">Binding character canon · Eldar Garamov</div><h3>Godlike human stature. Absolute peak-human excellence.</h3><p>Eldar's relevant positive personal attributes are <strong>100/100</strong>: honour, intelligence, strategic intelligence, courage, strength, speed, endurance, combat mastery, tactical judgement, memory, composure, willpower, discipline, leadership, charisma, authority, resolve and reputation. Honour, mercy, loyalty and discipline are maximal; greed, cowardice and needless cruelty are zero.</p><p>He remains human, not supernatural, immortal, omniscient or exempt from biology, finite information, injury, terrain, logistics, law or consequences. Every narrative, dossier and system must preserve this standard.</p><a class="ca-source-link" href="./ELDAR_GARAMOV_CANON.md" target="_blank" rel="noopener">Binding canon source ↗</a><a class="ca-source-link" href="./game/eldar-sovereign-canon.js" target="_blank" rel="noopener">Runtime attribute registry ↗</a></article>
+  <article class="panel"><div class="eyebrow">Archive integrity</div><h3>Repository-backed, not fabricated</h3><p class="ca-note">Records below load from the repository's actual JavaScript registries, JSON Story Card archive and Markdown manuscript/source files. Search results and counts reflect the files returned by the site. The page keeps established canon, disputed claims, proposed material and procedural map output visibly distinct.</p><p class="ca-note" id="caLoadStatus">Complete archive data has not been loaded yet. Open this tab to load the canonical registries.</p><button class="ca-action" id="caReload">Reload repository data</button></article>
+ </div>
+ <div class="ca-kpis" id="caKpis">
+  <div class="ca-kpi"><strong>1,010</strong><span>Canonical story cards</span></div><div class="ca-kpi"><strong>7</strong><span>Living empires</span></div><div class="ca-kpi"><strong>13</strong><span>Political polities</span></div><div class="ca-kpi"><strong>24,000</strong><span>Generated map cells</span></div><div class="ca-kpi"><strong>238</strong><span>Original art plates</span></div>
+ </div>
+ <div class="ca-tabs" id="caTabs" role="tablist" aria-label="Complete canon sections">
+  <button class="ca-tab active" data-ca-tab="overview">Overview</button><button class="ca-tab" data-ca-tab="cards">1,010 Story Cards</button><button class="ca-tab" data-ca-tab="people">Characters &amp; companions</button><button class="ca-tab" data-ca-tab="places">Places, routes &amp; survey</button><button class="ca-tab" data-ca-tab="politics">Empires, houses &amp; law</button><button class="ca-tab" data-ca-tab="history">Chronicle &amp; history</button><button class="ca-tab" data-ca-tab="manuscript">Expanded manuscript</button><button class="ca-tab" data-ca-tab="art">Artwork &amp; audio</button><button class="ca-tab" data-ca-tab="systems">Game systems</button><button class="ca-tab" data-ca-tab="sources">Source texts</button>
+ </div>
+ <div class="ca-toolbar"><button class="ca-action" id="caExportMaster">Export complete canon JSON</button><button class="ca-action" id="caExportCards">Export all 1,010 Story Cards</button><a class="ca-source-link" href="./The_Black_Warrant_The_War_of_the_Crowns.docx">Download pre-game novel DOCX ↗</a><a class="ca-source-link" href="./WORLD_ATLAS_SEVEN_EMPIRES.md" target="_blank" rel="noopener">Open full world atlas source ↗</a></div>
+ <div class="ca-workspace" id="caWorkspace"><div class="panel">Loading the repository-backed Complete Canon library…</div></div>
+</section>
 <section class="view" id="bookone"><div class="section-head"><div><div class="eyebrow">13 · The Valedorn Chronicle · Book I</div><h2>The Black Warrant: Complete Pre-Game Novel</h2></div><p>Six parts and eighteen chapters from the Fall of Elyrath and the Seven Seals to Dawn Watch on Late Autumn Day 1 (06:00), plus Appendix I &amp; II.</p></div><div class="chips" id="bookOneTabs"><button class="chip active" data-b1tab="novel">Novel (Chapters I–XVIII)</button><button class="chip" data-b1tab="milestones">Milestones &amp; Landmarks</button><button class="chip" data-b1tab="dramatis">Appendix I: Dramatis Personae</button><button class="chip" data-b1tab="gazetteer">Appendix II: Gazetteer &amp; Survey</button></div><div id="bookOneRoot"><div class="panel">Loading The Valedorn Chronicle · Book I…</div></div></section>
-<footer class="footer"><span><strong>The Black Warrant Wiki</strong><br>The War of the Crowns · Standalone lore archive</span><span>10 Story Cards · Seven-empires atlas · Offline tools · Local watchlist & ratings<br>Editorial rankings clearly distinguished from canon</span></footer>
+<footer class="footer"><span><strong>The Black Warrant Wiki</strong><br>The War of the Crowns · Standalone lore archive</span><span>1,010 canonical Story Cards · full cast and gazetteer · 22 expanded manuscript installments · repository asset manifests<br>Curated editorial guides and rankings remain separate from immutable canon</span></footer>
 </main></div>
 <div class="dossier" id="dossier" role="dialog" aria-modal="true" aria-labelledby="dossierTitle"><div class="dossier-panel"><div class="dossier-hero"><div class="dossier-hero-top"><span class="eyebrow" id="dossierMeta">CARD DOSSIER</span><button class="dossier-close" id="closeDossier">Close ✕</button></div><h2 id="dossierTitle"></h2><div class="subline" id="dossierSub"></div></div><div class="dossier-body"><p class="dossier-summary" id="dossierSummary"></p><div class="dossier-layout"><div class="dossier-fields" id="dossierFields"></div><div class="dossier-side" id="dossierSide"></div></div><div class="dossier-links" id="dossierLinks"></div><div class="dossier-actions" id="dossierActions"></div></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -294,6 +377,468 @@ renderArchive();renderPeople();renderRankings();renderCompareSlots();renderCompa
   }
   count.textContent = q ? visible + " matching Story Cards" : "10 core Story Cards";
  });
+})();
+</script>
+
+<script type="module" id="complete-canon-runtime">
+(() => {
+'use strict';
+const root=document.getElementById('caWorkspace'),status=document.getElementById('caLoadStatus');
+const kpis=document.getElementById('caKpis'),tabs=document.getElementById('caTabs');
+const REPO='EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS';
+const manuscriptFiles=[
+ {title:'01 · The Measure House',path:'manuscript/part-i/chapter-01/01-the-measure-house.md'},
+ {title:'02 · The River Remembers',path:'manuscript/part-i/chapter-01/02-the-river-remembers.md'},
+ {title:'03 · The Measure of Winter',path:'manuscript/part-i/chapter-01/03-the-measure-of-winter.md'},
+ {title:'04 · When the Banks Break',path:'manuscript/part-i/chapter-01/04-when-the-banks-break.md'},
+ {title:'05 · The Names Beneath the Water',path:'manuscript/part-i/chapter-01/05-the-names-beneath-the-water.md'},
+ {title:'06 · A Winter of Separate Fires',path:'manuscript/part-i/chapter-01/06-a-winter-of-separate-fires.md'},
+ {title:'07 · The Weight of a Name',path:'manuscript/part-i/chapter-01/07-the-weight-of-a-name.md'},
+ {title:'08 · The Price of Lime',path:'manuscript/part-i/chapter-01/08-the-price-of-lime.md'},
+ {title:'09 · The Water Between Us',path:'manuscript/part-i/chapter-01/09-the-water-between-us.md'},
+ {title:'10 · The Seed Account',path:'manuscript/part-i/chapter-01/10-the-seed-account.md'},
+ {title:'11 · The Smoke Line',path:'manuscript/part-i/chapter-01/11-the-smoke-line.md'},
+ {title:'12 · The Weight of Returning',path:'manuscript/part-i/chapter-01/12-the-weight-of-returning.md'},
+ {title:'13 · The Bridge at Rill Ford',path:'manuscript/part-i/chapter-01/13-the-bridge-at-rill-ford.md'},
+ {title:'14 · The Men Who Would Not March',path:'manuscript/part-i/chapter-01/14-the-men-who-would-not-march.md'},
+ {title:'15 · The Price of a Witness',path:'manuscript/part-i/chapter-01/15-the-price-of-a-witness.md'},
+ {title:'16 · The North Road Does Not Answer',path:'manuscript/part-i/chapter-01/16-the-north-road-does-not-answer.md'},
+ {title:'17 · The Price of a Green Hill',path:'manuscript/part-i/chapter-01/17-the-price-of-a-green-hill.md'},
+ {title:'18 · The Road That Broke the Wheels',path:'manuscript/part-i/chapter-01/18-the-road-that-broke-the-wheels.md'},
+ {title:'19 · The Men at the Bridge Stores',path:'manuscript/part-i/chapter-01/19-the-men-at-the-bridge-stores.md'},
+ {title:'20 · The Water Under the Hill',path:'manuscript/part-i/chapter-01/20-the-water-under-the-hill.md'},
+ {title:'21 · The Weight of a Crossing',path:'manuscript/part-i/chapter-01/21-the-weight-of-a-crossing.md'},
+ {title:'22 · What the Granary Keeps',path:'manuscript/part-i/chapter-01/22-what-the-granary-keeps.md'}
+];
+const sourceFiles=[
+ {title:'Project README — complete project description',path:'README.md'},
+ {title:'World Atlas — seven empires, Domain survey, routes and landmarks',path:'WORLD_ATLAS_SEVEN_EMPIRES.md'},
+ {title:'Eldar Garamov — binding global canon',path:'ELDAR_GARAMOV_CANON.md'},
+ {title:'Expanded manuscript README — production plan and narrative limits',path:'manuscript/README.md'}
+];
+const systems=[
+ ['canon-data.js','Canonical Story Cards, polities, settlements, characters, survey data and artwork registries','game/canon-data.js'],
+ ['eldar-sovereign-canon.js','Immutable peak-human attribute and personality registry for Eldar','game/eldar-sovereign-canon.js'],
+ ['npc-dossiers.js','Full character profiles, cognitive NPC registry, capabilities and voice-cast data','game/npc-dossiers.js'],
+ ['political-registry.js','Dynasties, noble houses, institutions, lineage and political archive cards','game/political-registry.js'],
+ ['world-gazetteer.js','Canonical navigable locations and route/corridor registry','game/world-gazetteer.js'],
+ ['world-scale-manifest.js','24,000-cell deterministic map manifest, terrain, regions, counties, islands and rivers','game/world-scale-manifest.js'],
+ ['world-expansion.js','Expanded regional geography, generated locations and navigable-world registry','game/world-expansion.js'],
+ ['province-graph.js','Province and regional graph relationships','game/province-graph.js'],
+ ['map-renderer.js','2D map rendering and map presentation','game/map-renderer.js'],
+ ['living-realm.js','Living-world simulation and autonomous realm state','game/living-realm.js'],
+ ['engine-core.js','Core campaign simulation orchestration','game/engine-core.js'],
+ ['economy.js','Treasury, trade, labour, market baskets, grain and budget transitions','game/economy.js'],
+ ['logistics.js','Black Banner mustering, march rates, outfits, repair and supply logistics','game/logistics.js'],
+ ['tactical-battle.js','2D tactical engagement and battlefield resolution','game/tactical-battle.js'],
+ ['events-deck.js','Dilemma events, story-arc chains, triggers and consequences','game/events-deck.js'],
+ ['npc-brain.js','NPC cognition and decision-making','game/npc-brain.js'],
+ ['roleplay-engine.js','Roleplay stances and character interaction','game/roleplay-engine.js'],
+ ['gemini-bridge.js','Optional external model bridge and AI request integration','game/gemini-bridge.js'],
+ ['ai-director.js','AI director and narrative/system orchestration','game/ai-director.js'],
+ ['ai-action-validator.js','Validation of proposed AI actions','game/ai-action-validator.js'],
+ ['dynasty-romance.js','Dynasty, family and relationship systems','game/dynasty-romance.js'],
+ ['skill-matrix.js','Character skill and capability progression matrix','game/skill-matrix.js'],
+ ['story-card-bridge.js','Story Card integration between canon and campaign systems','game/story-card-bridge.js'],
+ ['selectors/world-intelligence.js','World-intelligence selectors and query layer','game/selectors/world-intelligence.js'],
+ ['storage.js','Save-state persistence and serialization','game/storage.js'],
+ ['audio.js','Audio playback and sound presentation','game/audio.js'],
+ ['voice-narrator.js','Narration and voice presentation','game/voice-narrator.js'],
+ ['heraldry.js','Heraldic and faction identity rendering','game/heraldry.js'],
+ ['terrain-baker.js','Terrain and cartographic asset preparation','game/terrain-baker.js'],
+ ['ui-book-reader.js','In-game book reader interface','game/ui-book-reader.js'],
+ ['ui-chrome.js','Shared in-game interface chrome','game/ui-chrome.js'],
+ ['ui-drawers.js','In-game drawer and detail surfaces','game/ui-drawers.js'],
+ ['ui-hud.js','Heads-up display','game/ui-hud.js'],
+ ['ui-modals.js','Modal interfaces','game/ui-modals.js'],
+ ['ui/atlas-overlays.js','Atlas overlays and geographic UI layers','game/ui/atlas-overlays.js'],
+ ['ui/character-dossier.js','Character dossier interface','game/ui/character-dossier.js'],
+ ['ui/command-palette.js','Command palette and navigation actions','game/ui/command-palette.js'],
+ ['ui/court-dashboard.js','Court and political dashboard','game/ui/court-dashboard.js'],
+ ['ui/entity-navigation.js','Cross-entity navigation','game/ui/entity-navigation.js'],
+ ['ui/tooltip-engine.js','Contextual tooltip presentation','game/ui/tooltip-engine.js'],
+ ['ui/world-chronicle.js','Chronicle navigation and event reader','game/ui/world-chronicle.js']
+];
+const cache={modules:null,extended:null,art:null,audio:null,sprites:null,textures:null,manuscript:null,sources:null};
+const state={tab:'overview',query:{},source:'all',page:0,filtered:[],selected:null,artPage:0};
+let loading=false;
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const asArray=v=>Array.isArray(v)?v:[];
+const labelOf=o=>String(o&&(o.name||o.title||o.polity||o.capitalName||o.id||o.slug||o.number)||'Untitled repository record');
+const summaryOf=o=>String(o&&(o.summary||o.description||o.subtitle||o.value||o.text||o.note||o.role||o.type||o.kind||'')||'');
+const wrap=(record,source,sourcePath,extra={})=>({record:record,source:source,sourcePath:sourcePath||'',name:labelOf(record),summary:summaryOf(record),...extra});
+async function fetchJson(path){const response=await fetch('./'+path);if(!response.ok)throw new Error(path+' returned HTTP '+response.status);return response.json();}
+async function fetchText(path){const response=await fetch('./'+path);if(!response.ok)throw new Error(path+' returned HTTP '+response.status);return response.text();}
+function words(text){const m=String(text||'').trim().match(/\S+/g);return m?m.length:0;}
+function download(name,data,type='application/json'){
+ const blob=new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type:type});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+function mdInline(s){
+ let t=esc(s),tick=String.fromCharCode(96);
+ t=t.replace(new RegExp(tick+'([^'+tick+']+)'+tick,'g'),'<code>$1</code>');
+ t=t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+ t=t.replace(/\[([^\]]+)\]\(([^)]+)\)/g,(all,label,url)=>{
+  const safe=/^(https?:\/\/|\.{0,2}\/|#)/i.test(url)?url:'';
+  return safe?'<a href="'+esc(safe)+'" target="_blank" rel="noopener">'+label+'</a>':label;
+ });
+ return t;
+}
+function renderMarkdown(md){
+ const lines=String(md||'').replace(/\r/g,'').split('\n');
+ let out='',paragraph=[],listType='',code=false,codeLines=[];
+ const flushParagraph=()=>{if(paragraph.length){out+='<p>'+mdInline(paragraph.join(' '))+'</p>';paragraph=[];}};
+ const flushList=()=>{if(listType){out+='</'+listType+'>';listType='';}};
+ const flushCode=()=>{if(codeLines.length){out+='<pre>'+esc(codeLines.join('\n'))+'</pre>';codeLines=[];}};
+ for(let i=0;i<lines.length;i++){
+  const trimmed=lines[i].trim();
+  if(trimmed.startsWith(String.fromCharCode(96).repeat(3))){flushParagraph();flushList();if(code){flushCode();code=false;}else{code=true;}continue;}
+  if(code){codeLines.push(lines[i]);continue;}
+  if(!trimmed){flushParagraph();flushList();continue;}
+  const heading=trimmed.match(/^(#{1,4})\s+(.*)$/);
+  if(heading){flushParagraph();flushList();const n=heading[1].length;out+='<h'+n+'>'+mdInline(heading[2])+'</h'+n+'>';continue;}
+  if(/^---+$/.test(trimmed)){flushParagraph();flushList();out+='<hr>';continue;}
+  if(trimmed.startsWith('>')){flushParagraph();flushList();out+='<blockquote>'+mdInline(trimmed.replace(/^>\s?/,''))+'</blockquote>';continue;}
+  const item=trimmed.match(/^[-*]\s+(.*)$/);
+  if(item){flushParagraph();if(listType!=='ul'){flushList();out+='<ul>';listType='ul';}out+='<li>'+mdInline(item[1])+'</li>';continue;}
+  const numbered=trimmed.match(/^\d+[.)]\s+(.*)$/);
+  if(numbered){flushParagraph();if(listType!=='ol'){flushList();out+='<ol>';listType='ol';}out+='<li>'+mdInline(numbered[1])+'</li>';continue;}
+  flushList();paragraph.push(trimmed);
+ }
+ flushParagraph();flushList();if(code)flushCode();
+ return '<div class="ca-reading">'+out+'</div>';
+}
+async function loadRepository(){
+ if(cache.modules)return true;
+ if(loading)return false;
+ loading=true;status.textContent='Loading source-backed registries and manifests…';
+ root.innerHTML='<div class="panel">Importing the canonical game registries and repository datasets…</div>';
+ try{
+  const [C,N,P,G,B,W,E]=await Promise.all([
+   import('./game/canon-data.js'),import('./game/npc-dossiers.js'),import('./game/political-registry.js'),
+   import('./game/world-gazetteer.js'),import('./game/chronicle-book.js'),import('./game/world-scale-manifest.js'),
+   import('./game/eldar-sovereign-canon.js')
+  ]);
+  const [extended,art,audio,sprites,textures]=await Promise.all([
+   fetchJson('adventure-USN2mtkSgpdm-story-cards-548.json'),fetchJson('assets/art/manifest.json'),
+   fetchJson('assets/audio/manifest.json'),fetchJson('assets/sprites/manifest.json'),fetchJson('assets/textures/manifest.json')
+  ]);
+  if(!Array.isArray(extended))throw new Error('Extended Story Card JSON is not an array.');
+  if(extended.length!==C.CANON_EXTENDED_STORY_CARD_COUNT)throw new Error('Story Card count mismatch: registry declares '+C.CANON_EXTENDED_STORY_CARD_COUNT+' extended cards, JSON returned '+extended.length+'.');
+  if(asArray(C.STORY_CARDS).length!==C.CANON_CORE_STORY_CARD_COUNT)throw new Error('Core Story Card count mismatch.');
+  cache.modules={C,N,P,G,B,W,E};cache.extended=extended;cache.art=art;cache.audio=audio;cache.sprites=sprites;cache.textures=textures;
+  const allAttrs=E.ELDAR_PEAK_HUMAN_ATTRIBUTES,attributes=Object.values(allAttrs);
+  status.textContent='Loaded from repository files: '+(C.STORY_CARDS.length+extended.length)+' Story Cards; '+N.ALL_COGNITIVE_NPCS.length+' cognitive NPCs; '+G.GAZETTEER_LOCATIONS.length+' gazetteer locations; '+G.GAZETTEER_ROUTES.length+' routes/corridors.';
+  kpis.innerHTML=[
+   [C.STORY_CARDS.length+extended.length,'Canonical Story Cards'],[N.ALL_COGNITIVE_NPCS.length,'Cognitive NPCs'],
+   [C.POLITIES.length,'Political polities'],[G.GAZETTEER_LOCATIONS.length,'Gazetteer locations'],
+   [art.totals&&art.totals.originalArtworks||0,'Original art plates'],[G.GAZETTEER_ROUTES.length,'Routes / corridors'],
+   [W.TOTAL_LOCATIONS.toLocaleString(),'World-map cells'],[B.CHRONICLE_BOOK_CHAPTERS.length,'Chronicle chapters'],
+   [C.CANON_SETTLEMENTS.length,'Canonical settlements'],
+   [allAttrs.honour===100&&attributes.every(x=>x===100)?'100/100':'CHECK','Eldar peak-human attributes']
+  ].map(x=>'<div class="ca-kpi"><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span></div>').join('');
+  return true;
+ }catch(err){
+  status.textContent='Repository load failed: '+err.message;
+  root.innerHTML='<div class="ca-warning"><strong>Archive data could not be loaded.</strong><br>'+esc(err.message)+'<br>Open this page through the repository site or its local server so relative ES modules and source files can load. Missing records are not substituted.</div>';
+  return false;
+ }finally{loading=false;}
+}
+
+function datasets(tab){
+ const M=cache.modules;if(!M)return [];
+ const C=M.C,N=M.N,P=M.P,G=M.G,B=M.B;
+ if(tab==='cards')return [...C.STORY_CARDS.map(x=>wrap(x,'Core Story Card','game/canon-data.js')),...cache.extended.map(x=>wrap(x,'Extended Story Card','adventure-USN2mtkSgpdm-story-cards-548.json'))];
+ if(tab==='people')return [...N.ALL_COGNITIVE_NPCS.map(x=>wrap(x,'Cognitive character registry','game/npc-dossiers.js')),...C.COMPANION_ANIMALS.map(x=>wrap(x,'Companion animal registry','game/canon-data.js'))];
+ if(tab==='places')return [
+  ...G.GAZETTEER_LOCATIONS.map(x=>wrap(x,'Gazetteer location','game/world-gazetteer.js')),
+  ...G.GAZETTEER_ROUTES.map(x=>wrap(x,'Gazetteer route / corridor','game/world-gazetteer.js')),
+  ...C.CANON_SETTLEMENTS.map(x=>wrap(x,'Canonical settlement','game/canon-data.js')),
+  ...B.CHRONICLE_CONTINENTAL_GAZETTEER.map(x=>wrap(x,'Chronicle gazetteer entry','game/chronicle-book.js')),
+  ...B.DOMAIN_AND_CONTINENTAL_LANDMARKS.map(x=>wrap(x,'Domain / continental landmark','game/chronicle-book.js')),
+  ...B.CHRONICLE_SURVEY_SECTORS.map(x=>wrap(x,'Great Garamov Survey sector','game/chronicle-book.js'))
+ ];
+ if(tab==='politics'){
+  const institutions=Object.entries(P.POLITY_INSTITUTIONS).map(([polityId,record])=>wrap({polityId:polityId,institutions:record},'Political institutions · '+polityId,'game/political-registry.js',{name:polityId}));
+  return [
+   ...C.POLITIES.map(x=>wrap(x,'Polity / realm','game/canon-data.js')),
+   ...P.DYNASTIES_AND_HOUSES.map(x=>wrap(x,'Dynasty / noble house','game/political-registry.js')),
+   ...C.SEVEN_ELECTORS.map(x=>wrap(x,'Electoral office','game/canon-data.js')),
+   ...P.POLITICAL_ARCHIVE_CARDS.map(x=>wrap(x,'Political archive card','game/political-registry.js')),
+   ...institutions
+  ];
+ }
+ if(tab==='history'){
+  const dramatis=B.CHRONICLE_DRAMATIS_PERSONAE.flatMap(group=>(group.entries||[]).map(entry=>wrap({...entry,group:group.group},'Dramatis Personae · '+group.group,'game/chronicle-book.js')));
+  return [
+   ...B.CHRONICLE_BOOK_PARTS.map(x=>wrap(x,'Chronicle part','game/chronicle-book.js')),
+   ...B.CHRONICLE_BOOK_CHAPTERS.map(x=>wrap(x,'Chronicle chapter','game/chronicle-book.js')),
+   ...B.HISTORICAL_MILESTONES_CODEX.map(x=>wrap(x,'Historical milestone','game/chronicle-book.js')),
+   ...dramatis,...B.CHRONICLE_CONTINENTAL_GAZETTEER.map(x=>wrap(x,'Chronicle gazetteer entry','game/chronicle-book.js')),
+   ...B.CHRONICLE_SURVEY_SECTORS.map(x=>wrap(x,'Survey sector','game/chronicle-book.js')),
+   ...B.DOMAIN_AND_CONTINENTAL_LANDMARKS.map(x=>wrap(x,'Landmark','game/chronicle-book.js'))
+  ];
+ }
+ if(tab==='sources')return (cache.sources||[]).map(x=>wrap({title:x.title,path:x.path,wordCount:x.wordCount,contentLength:x.content.length},'Repository source text',x.path,{fullText:x.content}));
+ if(tab==='manuscript')return (cache.manuscript||[]).map(x=>wrap({title:x.title,path:x.path,wordCount:x.wordCount,contentLength:x.content.length},'Published manuscript installment',x.path,{fullText:x.content}));
+ if(tab==='art'){
+  const art=[],audio=[];
+  ['characters','locations','factions'].forEach(group=>Object.entries(cache.art[group]||{}).forEach(([id,x])=>art.push(wrap({...x,id:id,group:group},'Original artwork · '+group,'assets/art/manifest.json'))));
+  ['voices','ambience','sfx'].forEach(group=>Object.entries(cache.audio[group]||{}).forEach(([id,x])=>audio.push(wrap({...x,id:id,group:group},'Audio asset · '+group,'assets/audio/manifest.json'))));
+  const sprites=Object.entries(cache.sprites.sprites||{}).map(([id,x])=>wrap({...x,id:id},'SVG sprite','assets/sprites/manifest.json'));
+  const textures=Object.entries(cache.textures.textures||{}).map(([id,x])=>wrap({...x,id:id},'Texture asset','assets/textures/manifest.json'));
+  return [...art,...audio,...sprites,...textures];
+ }
+ if(tab==='systems')return systems.map(x=>wrap({name:x[0],description:x[1],path:x[2]},'Implemented source module',x[2]));
+ return [];
+}
+function renderOverview(){
+ const M=cache.modules,C=M.C,N=M.N,P=M.P,G=M.G,B=M.B,W=M.W,E=M.E;
+ const total=C.STORY_CARDS.length+cache.extended.length,artTotal=cache.art.totals&&cache.art.totals.originalArtworks||0;
+ const overview=[
+  ['Canonical Story Card archive',total+' source records','10 core Story Cards in game/canon-data.js plus 1,000 extended Story Cards in the committed JSON. The old ten-card view remains a separate set of curated editorial guides.','cards'],
+  ['People, characters and companions',N.ALL_COGNITIVE_NPCS.length+' cognitive NPCs','Full canonical character registry, expanded political cast, regional leaders, character capabilities and companion-animal records.','people'],
+  ['Places, routes and survey',G.GAZETTEER_LOCATIONS.length+' locations · '+G.GAZETTEER_ROUTES.length+' routes','Full navigable gazetteer, route/corridor registry, settlement records, survey sectors and named landmarks.','places'],
+  ['Political order',C.POLITIES.length+' polities · '+P.DYNASTIES_AND_HOUSES.length+' houses','Seven living empires, Valedorn and other constituent polities, dynasties, noble houses, institutions, lineage, electoral offices and political archive cards.','politics'],
+  ['Chronicle and historical record',B.CHRONICLE_BOOK_CHAPTERS.length+' chapters · '+B.HISTORICAL_MILESTONES_CODEX.length+' milestones','Six parts, eighteen chapters, dramatis personae, historical codex, continental gazetteer, sectors and landmarks.','history'],
+  ['Expanded manuscript',manuscriptFiles.length+' committed installments','Part I · Chapter I currently has 22 published Markdown installments. Each full text is fetched from the committed file on demand.','manuscript'],
+  ['Artwork, voices and sound',artTotal+' original art plates · '+(cache.art.totals&&cache.art.totals.derivedWebpTotal||0)+' WebP variants','Original character/fauna, location/scene and faction art, plus actual voice, ambience, sound-effect, sprite and texture assets.','art'],
+  ['Game systems and source texts',systems.length+' implementation modules','Direct links to the existing game modules, complete project README, full world atlas, binding canon and manuscript production reference.','systems']
+ ];
+ root.innerHTML='<div class="ca-overview-grid">'+overview.map(x=>'<article class="ca-overview-card"><div class="eyebrow">'+esc(x[0])+'</div><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p><button class="ca-action" data-ca-jump="'+esc(x[3])+'">Browse section ↗</button></article>').join('')+'</div>'+
+ '<div class="panel" style="margin-top:12px"><div class="eyebrow">Continental scale and map data</div><h3>One pure-2D world · complete generated geography</h3><div class="ca-kpis">'+[
+  [W.WORLD_WIDTH.toLocaleString()+' × '+W.WORLD_HEIGHT.toLocaleString(),'World coordinate space'],[W.TOTAL_LOCATIONS.toLocaleString(),'Generated map cells'],
+  [W.CHUNKS_X*W.CHUNKS_Y,'Spatial chunks'],[W.SKELD_ARCHIPELAGO_ISLANDS.length,'Skeld islands / skerries'],
+  [W.MAJOR_RIVERS.length,'Named river systems'],[W.TERRAIN_TYPES.length,'Terrain classes']
+ ].map(x=>'<div class="ca-kpi"><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span></div>').join('')+
+ '</div><p class="ca-note">The 24,000-cell manifest is generated by the repository cartographic algorithm. It distinguishes canonical settlements, generated navigable sites and inspection-only terrain cells. Full cell-level export is generated only when requested; it is not simulated placeholder data.</p><button class="ca-action" id="caGenerateMap">Generate and export all 24,000 map cells</button> <span id="caMapStatus" class="ca-note"></span></div>'+
+ '<div class="panel" style="margin-top:12px"><div class="eyebrow">Continuity anchors</div><h3>Rules that must not drift</h3><div class="ca-overview-grid">'+[
+  ['Seven living empires','Garam, Ashen, Eastern Steppe, Avarran High Empire, Ordel River, Skeld Maritime and Thornwald. Valedorn is the High Capital and kingdom, not an eighth empire.'],
+  ['High Throne recognition','Four of seven independent Electors are required. The seven imperial rulers are not interchangeable with the seven Electors.'],
+  ['Garamov sovereignty','A self-governing jurisdiction inside Garam under the ancient Compact. Not an eighth empire, not a normal vassal fief, and no unilateral right of entry.'],
+  ['Black Banner','An independent brotherhood sworn to Eldar. Its unmatched combat doctrine does not make its finite people immortal or supply limitless.'],
+  ['Ancient history','The ancient Ashen Host and Vhalzareth are distinct from the modern Ashen Empire and Emperor Darius Varkhan. The Seven Seals are historical safeguards, not confirmed magic.'],
+  ['Campaign opening','Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch), at Blackthorne Keep, with 200 active central cadre from 1,000 sworn personnel. Eldar is not automatically at Valedorn.']
+ ].map(x=>'<article class="ca-overview-card"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></article>').join('')+'</div></div>';
+ root.querySelectorAll('[data-ca-jump]').forEach(b=>b.addEventListener('click',()=>activeTab(b.dataset.caJump)));
+ const mapBtn=document.getElementById('caGenerateMap');if(mapBtn)mapBtn.addEventListener('click',generateAndExportMap);
+}
+async function generateAndExportMap(){
+ const button=document.getElementById('caGenerateMap'),statusLine=document.getElementById('caMapStatus');
+ if(!button)return;
+ button.disabled=true;statusLine.textContent='Building the source-defined deterministic world map…';
+ await new Promise(resolve=>requestAnimationFrame(resolve));
+ try{
+  const M=cache.modules,C=M.C,W=M.W,map=W.generateWorldScaleManifest(8420914);
+  const classNames=['Habitable','Overland corridor','Impassable wilderness','Water'];
+  const weatherNames=['Clear','Rain / mud','Heavy snow','Blizzard'],cells=[];
+  for(let i=0;i<map.totalLocations;i++)cells.push({
+   id:i,x:map.locX[i],y:map.locY[i],polityId:(C.POLITIES[map.locPolity[i]]||{}).id||null,
+   regionIndex:map.locRegion[i],countyIndex:map.locCounty[i],
+   locationClass:classNames[map.locClass[i]]||map.locClass[i],
+   terrain:W.TERRAIN_TYPES[map.locTerrain[i]]||map.locTerrain[i],elevationM:map.locElevationM[i],
+   colorId:map.locColorId[i],population:map.locPop[i],development:map.locDev[i],
+   supplyLimit:map.locSupply[i],unrest:map.locUnrest[i],weather:weatherNames[map.locWeather[i]]||map.locWeather[i]
+  });
+  const output={
+   source:'game/world-scale-manifest.js · generateWorldScaleManifest()',deterministicSeed:8420914,
+   dimensions:{width:map.width,height:map.height,chunkSize:map.chunkSize,chunksX:map.chunksX,chunksY:map.chunksY},
+   hierarchy:map.hierarchy,counts:map.counts,estimatedBytes:map.estimatedBytes,locations:cells,
+   regions:map.regions,counties:map.counties,canonicalSettlements:C.CANON_SETTLEMENTS,
+   generatedNavigableLocations:map.generatedLocations,allNavigableLocations:map.allNavigableLocations,
+   garamovSurvey:map.garamovSurvey,skeldArchipelago:map.skeldArchipelago,majorRivers:map.majorRivers
+  };
+  download('black-warrant-complete-world-manifest-24000.json',output);
+  statusLine.textContent='Export prepared from the real generator: '+cells.length.toLocaleString()+' cells, plus regions, counties and navigable sites.';
+ }catch(err){statusLine.textContent='World-map export failed: '+err.message;}
+ finally{button.disabled=false;}
+}
+
+async function loadSources(){
+ if(cache.sources)return;
+ root.innerHTML='<div class="panel">Loading the full project README, world atlas, Eldar canon and manuscript reference…</div>';
+ cache.sources=await Promise.all(sourceFiles.map(async f=>{
+  const content=await fetchText(f.path);return {...f,content,wordCount:words(content)};
+ }));
+}
+async function loadManuscript(){
+ if(cache.manuscript)return;
+ root.innerHTML='<div class="panel">Loading all 22 committed Chapter I manuscript installments…</div>';
+ cache.manuscript=await Promise.all(manuscriptFiles.map(async f=>{
+  const content=await fetchText(f.path);return {...f,content,wordCount:words(content)};
+ }));
+}
+function filteredRecords(tab){
+ const list=datasets(tab),q=String(state.query[tab]||'').trim().toLocaleLowerCase();
+ return list.filter(item=>{
+  if(state.source!=='all'&&item.source!==state.source)return false;
+  if(!q)return true;
+  const textToSearch=item.name+' '+item.summary+' '+item.source+' '+JSON.stringify(item.record)+' '+(item.fullText||'');
+  return q.split(/\s+/).every(t=>textToSearch.toLocaleLowerCase().includes(t));
+ });
+}
+function renderResultList(){
+ const items=state.filtered,target=document.getElementById('caResults'),count=document.getElementById('caCount');
+ const pageLabel=document.getElementById('caPageLabel');if(!target)return;
+ const pageSize=40,totalPages=Math.max(1,Math.ceil(items.length/pageSize));
+ state.page=Math.max(0,Math.min(state.page,totalPages-1));
+ const start=state.page*pageSize,current=items.slice(start,start+pageSize);
+ target.innerHTML=current.map((item,i)=>{
+  const active=state.selected===item?' active':'';
+  return '<button class="ca-result'+active+'" data-ca-index="'+(start+i)+'"><small>'+esc(item.source)+'</small><b>'+esc(item.name)+'</b><span>'+esc(item.summary||'Open to inspect the complete structured source record.')+'</span></button>';
+ }).join('')||'<div class="empty">No records match this search. Clear the query or select another source type.</div>';
+ count.textContent=items.length.toLocaleString()+' matching records';pageLabel.textContent='Page '+(state.page+1)+' / '+totalPages;
+ const prev=document.getElementById('caPrev'),next=document.getElementById('caNext');
+ if(prev)prev.disabled=state.page<=0;if(next)next.disabled=state.page>=totalPages-1;
+}
+function showDetail(item){
+ state.selected=item;const target=document.getElementById('caDetail');if(!target)return;
+ let record=item.record;const M=cache.modules;
+ if(item.source==='Cognitive character registry'&&record&&record.id===M.E.ELDAR_GARAMOV_ID){
+  record={...record,attributes:{...(record.attributes||{}),...M.E.ELDAR_PEAK_HUMAN_ATTRIBUTES},
+   personality:{...(record.personality||{}),...M.E.ELDAR_CANON_PERSONALITY},canonTier:'absolute_peak_human',
+   sovereignPresence:'godlike_human_stature',sovereignCanon:M.E.ELDAR_SOVEREIGN_AI_CONTEXT};
+ }
+ const pretty=JSON.stringify(record,null,2);
+ const link=item.sourcePath?'<a class="ca-source-link" href="./'+esc(item.sourcePath)+'" target="_blank" rel="noopener">Open exact source file ↗</a>':'';
+ const reader=item.fullText?renderMarkdown(item.fullText):'';
+ const attributeMarkup=record&&record.attributes&&typeof record.attributes==='object'
+  ?'<div class="field wide"><h3>Registered attributes</h3><p>'+Object.entries(record.attributes).map(([k,v])=>'<span class="tag">'+esc(k)+': '+esc(v)+'</span>').join(' ')+'</p></div>':'';
+ const eldarNotice=record&&record.id===M.E.ELDAR_GARAMOV_ID
+  ?'<div class="ca-warning"><strong>Binding global canon:</strong> every relevant positive attribute is fixed at 100/100 peak-human. Honour, mercy, compact loyalty and discipline remain maximal; greed, cowardice and needless cruelty remain zero.</div>':'';
+ target.innerHTML='<div class="panel ca-detail"><div class="eyebrow">'+esc(item.source)+(record&&record.type?' · '+esc(record.type):'')+'</div><h3>'+esc(item.name)+'</h3><div class="ca-note">'+esc(item.sourcePath)+'</div>'+link+eldarNotice+(item.summary?'<p class="ca-summary">'+esc(item.summary)+'</p>':'')+attributeMarkup+(reader?'<div class="field wide"><h3>Full committed source text · '+esc(item.record.wordCount)+' words</h3>'+reader+'</div>':'')+'<details open><summary class="eyebrow" style="cursor:pointer;margin:15px 0">Complete structured record · all source fields</summary><pre>'+esc(pretty)+'</pre></details></div>';
+}
+function renderCatalog(tab){
+ const list=datasets(tab),available=[...new Set(list.map(x=>x.source))].sort();
+ root.innerHTML='<div class="ca-toolbar"><input class="search" id="caSearch" placeholder="Search every field, alias, value, description or full text…" value="'+esc(state.query[tab]||'')+'"><select class="select" id="caSource"><option value="all">All source types</option>'+available.map(x=>'<option value="'+esc(x)+'" '+(state.source===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></div><div class="resultline"><span id="caCount"></span><span id="caPageLabel"></span></div><div class="ca-grid"><div><div class="ca-results" id="caResults"></div><div class="ca-pager"><button class="iconbtn" id="caPrev">◂ Previous</button><button class="iconbtn" id="caNext">Next ▸</button></div></div><div id="caDetail"><div class="panel"><h3>Select a record</h3><p class="ca-note">The complete source record appears here, including every structured field.</p></div></div></div>';
+ state.filtered=filteredRecords(tab);renderResultList();
+ const search=document.getElementById('caSearch'),source=document.getElementById('caSource');
+ const updateResults=()=>{
+  state.page=0;state.filtered=filteredRecords(tab);state.selected=null;renderResultList();
+  if(state.filtered.length)showDetail(state.filtered[0]);
+  else document.getElementById('caDetail').innerHTML='<div class="panel"><h3>No matching record</h3><p class="ca-note">Adjust the search or source filter.</p></div>';
+ };
+ search.addEventListener('input',()=>{state.query[tab]=search.value;updateResults();});
+ source.addEventListener('change',()=>{state.source=source.value;updateResults();});
+ if(state.filtered.length)showDetail(state.filtered[0]);
+}
+function renderArt(){
+ const items=datasets('art'),q=String(state.query.art||'').toLocaleLowerCase();
+ const filtered=items.filter(x=>(x.name+' '+x.source+' '+JSON.stringify(x.record)).toLocaleLowerCase().includes(q));
+ const pageSize=48,totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
+ state.artPage=Math.max(0,Math.min(state.artPage,totalPages-1));
+ const current=filtered.slice(state.artPage*pageSize,(state.artPage+1)*pageSize);
+ const cards=current.map(x=>{
+  const r=x.record,path=r.path||r.svg||r.png||'',isAudio=/\.mp3$/i.test(path);
+  const isImage=/\.(jpe?g|png|webp|svg)$/i.test(path);
+  const imageMarkup=isImage?'<a href="./'+esc(path)+'" target="_blank" rel="noopener"><img loading="lazy" src="./'+esc(path)+'" alt="'+esc(x.name)+'"></a>':'<div style="padding:18px;color:var(--gold2);font-size:25px">'+(isAudio?'♫':'◈')+'</div>';
+  const webp=r.webp?'<a class="ca-source-link" href="./'+esc(r.webp)+'" target="_blank" rel="noopener">WebP variant ↗</a>':'';
+  const audioMarkup=isAudio?'<audio class="ca-audio" controls preload="none" src="./'+esc(path)+'"></audio>':'';
+  return '<article class="ca-art-card">'+imageMarkup+'<div class="ca-art-copy"><b>'+esc(x.name)+'</b><small>'+esc(x.source)+'</small><div><a class="ca-source-link" href="./'+esc(path)+'" target="_blank" rel="noopener">Open original asset ↗</a>'+webp+'</div>'+audioMarkup+'</div></article>';
+ }).join('');
+ root.innerHTML='<div class="ca-toolbar"><input class="search" id="caArtSearch" placeholder="Search character art, locations, voices, audio, sprites or textures…" value="'+esc(state.query.art||'')+'"><span class="ca-note">'+filtered.length.toLocaleString()+' manifest records</span></div><div class="ca-art-grid">'+(cards||'<div class="empty">No manifest assets match this search.</div>')+'</div><div class="ca-pager"><button class="iconbtn" id="caArtPrev">◂ Previous</button><span>Page '+(state.artPage+1)+' / '+totalPages+'</span><button class="iconbtn" id="caArtNext">Next ▸</button></div><div class="panel" style="margin-top:12px"><h3>Artwork manifest integrity</h3><p class="ca-note">The repository manifest lists '+esc(cache.art.totals.originalArtworks)+' original artworks ('+esc(cache.art.totals.characters)+' character/fauna, '+esc(cache.art.totals.locations)+' location/scene, '+esc(cache.art.totals.factions)+' faction) and '+esc(cache.art.totals.derivedWebpTotal)+' derived WebP variants. '+esc(cache.art.totals.canonicalSettlementsIllustrated)+' of '+esc(cache.art.totals.canonicalSettlementsTotal)+' canonical settlements have dedicated plates; saints_rest uses the manifest fallback. Audio, sprite and texture paths load from their own manifests.</p><a class="ca-source-link" href="./assets/art/manifest.json" target="_blank" rel="noopener">Artwork manifest ↗</a><a class="ca-source-link" href="./assets/audio/manifest.json" target="_blank" rel="noopener">Audio manifest ↗</a><a class="ca-source-link" href="./assets/sprites/manifest.json" target="_blank" rel="noopener">Sprite manifest ↗</a><a class="ca-source-link" href="./assets/textures/manifest.json" target="_blank" rel="noopener">Texture manifest ↗</a></div>';
+ document.getElementById('caArtSearch').addEventListener('input',e=>{
+  state.query.art=e.target.value;state.artPage=0;renderArt();
+  const input=document.getElementById('caArtSearch');input.focus();input.setSelectionRange(input.value.length,input.value.length);
+ });
+ document.getElementById('caArtPrev').addEventListener('click',()=>{state.artPage=Math.max(0,state.artPage-1);renderArt();});
+ document.getElementById('caArtNext').addEventListener('click',()=>{state.artPage=Math.min(totalPages-1,state.artPage+1);renderArt();});
+}
+function renderSystems(){
+ root.innerHTML='<div class="panel"><div class="eyebrow">Implemented code registry</div><h3>Game systems and their actual source modules</h3><p class="ca-note">These are repository source-code links. Their presence does not claim optional external services are configured or active. The game architecture remains pure 2D and zero-runtime-dependency.</p></div><div class="ca-systems">'+systems.map(x=>'<article class="ca-system"><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p><a href="./'+esc(x[2])+'" target="_blank" rel="noopener">Inspect source module ↗</a></article>').join('')+'</div>';
+}
+async function renderTab(){
+ if(!await loadRepository())return;
+ if(state.tab==='overview'){renderOverview();return;}
+ if(state.tab==='manuscript'){
+  if(!cache.manuscript){try{await loadManuscript();}catch(err){root.innerHTML='<div class="ca-warning">Unable to load the committed manuscript files: '+esc(err.message)+'</div>';return;}}
+  renderCatalog('manuscript');return;
+ }
+ if(state.tab==='sources'){
+  if(!cache.sources){try{await loadSources();}catch(err){root.innerHTML='<div class="ca-warning">Unable to load repository source texts: '+esc(err.message)+'</div>';return;}}
+  renderCatalog('sources');return;
+ }
+ if(state.tab==='art'){renderArt();return;}
+ if(state.tab==='systems'){renderSystems();return;}
+ renderCatalog(state.tab);
+}
+async function exportMaster(){
+ if(!await loadRepository())return;
+ try{if(!cache.sources)await loadSources();if(!cache.manuscript)await loadManuscript();}
+ catch(err){status.textContent='Export stopped because a required source text failed to load: '+err.message;return;}
+ const M=cache.modules,C=M.C,N=M.N,P=M.P,G=M.G,B=M.B,W=M.W,E=M.E;
+ const result={
+  metadata:{
+   title:'The Black Warrant — Complete Canon Export',repository:REPO,createdAt:new Date().toISOString(),
+   storyCardCount:C.STORY_CARDS.length+cache.extended.length,
+   note:'Structured source records and source texts are included. Binary art/audio files remain separate repository assets and are referenced by manifest paths. The optional 24,000-cell generated map has a separate export action.'
+  },
+  eldarCanon:{id:E.ELDAR_GARAMOV_ID,attributes:E.ELDAR_PEAK_HUMAN_ATTRIBUTES,personality:E.ELDAR_CANON_PERSONALITY,aiContext:E.ELDAR_SOVEREIGN_AI_CONTEXT},
+  storyCards:{core:C.STORY_CARDS,extended:cache.extended},
+  people:{
+   canonicalCharacters:C.CANON_CHARACTERS,coreCharacters:C.CORE_CHARACTERS_72,
+   expandedPoliticalCast:C.EXPANDED_POLITICAL_CAST_15,cognitiveNPCs:N.ALL_COGNITIVE_NPCS,
+   companionAnimals:C.COMPANION_ANIMALS,capabilityRegistry:N.CHARACTER_CAPABILITY_REGISTRY,
+   voiceProfiles:N.VOICE_PROFILES,voiceCastPools:N.VOICE_CAST_POOLS
+  },
+  politics:{
+   polities:C.POLITIES,electors:C.SEVEN_ELECTORS,dynastiesAndHouses:P.DYNASTIES_AND_HOUSES,
+   institutions:P.POLITY_INSTITUTIONS,lineage:P.CHARACTER_LINEAGE_MAP,archiveCards:P.POLITICAL_ARCHIVE_CARDS
+  },
+  geography:{
+   settlements:C.CANON_SETTLEMENTS,domainSurvey:C.DOMAIN_SURVEY_REGISTRY,
+   locations:G.GAZETTEER_LOCATIONS,routes:G.GAZETTEER_ROUTES,
+   chronicleGazetteer:B.CHRONICLE_CONTINENTAL_GAZETTEER,surveySectors:B.CHRONICLE_SURVEY_SECTORS,
+   landmarks:B.DOMAIN_AND_CONTINENTAL_LANDMARKS,
+   worldScale:{
+    width:W.WORLD_WIDTH,height:W.WORLD_HEIGHT,totalLocations:W.TOTAL_LOCATIONS,
+    chunkSize:W.CHUNK_SIZE,chunksX:W.CHUNKS_X,chunksY:W.CHUNKS_Y,
+    terrainTypes:W.TERRAIN_TYPES,islands:W.SKELD_ARCHIPELAGO_ISLANDS,rivers:W.MAJOR_RIVERS
+   }
+  },
+  chronicle:{
+   meta:B.CHRONICLE_BOOK_META,parts:B.CHRONICLE_BOOK_PARTS,chapters:B.CHRONICLE_BOOK_CHAPTERS,
+   dramatisPersonae:B.CHRONICLE_DRAMATIS_PERSONAE,milestones:B.HISTORICAL_MILESTONES_CODEX
+  },
+  assets:{art:cache.art,audio:cache.audio,sprites:cache.sprites,textures:cache.textures},
+  sourceDocuments:cache.sources.map(x=>({title:x.title,path:x.path,wordCount:x.wordCount,content:x.content})),
+  expandedManuscript:{
+   installmentCount:cache.manuscript.length,
+   installments:cache.manuscript.map(x=>({title:x.title,path:x.path,wordCount:x.wordCount,content:x.content}))
+  },
+  sourceModules:systems.map(x=>({module:x[0],description:x[1],path:x[2]}))
+ };
+ download('black-warrant-complete-canon-export.json',result);
+ status.textContent='Complete structured canon export prepared. Includes all registries, source texts and all 22 published manuscript installments.';
+}
+async function activate(){if(!await loadRepository())return;await renderTab();}
+function activeTab(tab){
+ state.tab=tab;state.page=0;state.source='all';state.filtered=[];state.selected=null;
+ tabs.querySelectorAll('[data-ca-tab]').forEach(b=>b.classList.toggle('active',b.dataset.caTab===tab));
+ renderTab().catch(err=>{root.innerHTML='<div class="ca-warning">Unable to render this section: '+esc(err.message)+'</div>';});
+}
+tabs.querySelectorAll('[data-ca-tab]').forEach(b=>b.addEventListener('click',()=>activeTab(b.dataset.caTab)));
+root.addEventListener('click',e=>{
+ const result=e.target.closest('[data-ca-index]');
+ if(result){
+  const index=Number(result.dataset.caIndex),item=state.filtered[index];
+  if(item){root.querySelectorAll('.ca-result').forEach(x=>x.classList.remove('active'));result.classList.add('active');showDetail(item);}
+ }
+ const prev=e.target.closest('#caPrev'),next=e.target.closest('#caNext');
+ if(prev){state.page=Math.max(0,state.page-1);renderResultList();}
+ if(next){state.page++;renderResultList();}
+});
+document.querySelectorAll('[data-view="completearchive"],[data-jump="completearchive"]').forEach(b=>
+ b.addEventListener('click',()=>{state.tab='overview';tabs.querySelectorAll('[data-ca-tab]').forEach(x=>x.classList.toggle('active',x.dataset.caTab==='overview'));activate();})
+);
+document.getElementById('caReload').addEventListener('click',()=>{
+ Object.keys(cache).forEach(k=>cache[k]=null);state.query={};state.page=0;state.source='all';state.selected=null;activate();
+});
+document.getElementById('caExportCards').addEventListener('click',async()=>{
+ if(await loadRepository())download('black-warrant-all-1010-story-cards.json',{core:cache.modules.C.STORY_CARDS,extended:cache.extended});
+});
+document.getElementById('caExportMaster').addEventListener('click',exportMaster);
+if(document.getElementById('completearchive').classList.contains('active'))activate();
 })();
 </script>
 </body></html>
