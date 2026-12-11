@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { PEAK_WORLD_PRESENCE_PROFILES, getPeakWorldPresence, ELDAR_SOVEREIGN_AI_CONTEXT } from '../game/eldar-sovereign-canon.js';
+import { PEAK_WORLD_PRESENCE_PROFILES, getPeakWorldPresence, ELDAR_SOVEREIGN_AI_CONTEXT, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT } from '../game/eldar-sovereign-canon.js';
 import {
   ART_ASSETS,
   EXTENDED_ART_ASSETS,
@@ -302,10 +302,16 @@ test('2A. Peak-presence profiles are wired into grounded gameplay and remain str
   assert.match(ELDAR_SOVEREIGN_AI_CONTEXT, /THE WORLD IS STRICTLY NON-SUPERNATURAL/);
   assert.match(ELDAR_SOVEREIGN_AI_CONTEXT, /never as confirmed supernatural facts/);
   assert.match(ELDAR_SOVEREIGN_AI_CONTEXT, /GLOBAL PEAK PRESENCE REGISTER/);
+  assert.equal(ELDAR_FORMATIVE_BETRAYALS.length, 10);
+  assert.equal(new Set(ELDAR_FORMATIVE_BETRAYALS.map(item => item.id)).size, 10);
+  for (const label of ['The Trusted Friend', 'The Abandoned Promise', 'The Stolen Achievement', 'The Family Disappointment', "The Mentor's Betrayal", 'The Loyalty Test', 'The Unanswered Call', 'The False Accusation', 'The Lost Brotherhood', 'The Unforgiven Mistake']) assert.ok(ELDAR_FORMATIVE_BETRAYAL_CONTEXT.includes(label), label + ' must be canonical');
 
   const eldar = CANON_CHARACTERS.find(character => character.id === 'eldar_garamov');
   assert.ok(eldar.presenceDescriptors.includes('Peak Godlike'));
   assert.equal(eldar.attributes.honour, 100);
+  assert.equal(eldar.personality.cynicism, 0);
+  assert.equal(eldar.personality.paranoia, 0);
+  assert.equal(eldar.formativeBetrayals.length, 10);
   assert.equal(eldar.attributes.intelligence, 100);
   assert.equal(createInitialEconomyState().treasuryPresenceProfileId, 'garamov_treasury');
   assert.ok(createInitialEconomyState().treasuryPresenceDescriptors.includes('Peak Substantial'));
