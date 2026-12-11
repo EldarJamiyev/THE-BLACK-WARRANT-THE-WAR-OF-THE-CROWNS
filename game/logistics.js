@@ -7,6 +7,7 @@
  */
 
 import { CANON_ANCHORS } from './canon-data.js';
+import { getPeakWorldPresence } from './eldar-sovereign-canon.js';
 
 export const MARCH_RATES_KM_DAY = Object.freeze({
   courier: 55,
@@ -162,6 +163,9 @@ export function reconcileBlackBannerCompanies(bb) {
 export function createInitialLogisticsState() {
   const state = {
     blackBanner: {
+      presenceProfileId: 'the_black_banner',
+      presenceDescriptors: [...getPeakWorldPresence('the_black_banner').descriptors],
+      presenceSummary: getPeakWorldPresence('the_black_banner').groundedExpression,
       totalSworn: CANON_ANCHORS.blackBannerSworn, // 1000
       fieldBillets: CANON_ANCHORS.blackBannerFieldBillets, // 800
       centralCadre: CANON_ANCHORS.blackBannerCentralCadre, // 200
@@ -191,6 +195,9 @@ export function createInitialLogisticsState() {
       replacementsInductedTotal: 0
     },
     domainForces: {
+      presenceProfileId: 'garamov_military',
+      presenceDescriptors: [...getPeakWorldPresence('garamov_military').descriptors],
+      presenceSummary: getPeakWorldPresence('garamov_military').groundedExpression,
       permanentSecurity: CANON_ANCHORS.domainPermanentSecurity, // 700
       wardens: 270,
       fortGarrisons: 250,

@@ -9,6 +9,7 @@
  */
 
 import { CANON_ANCHORS, COMMODITIES } from './canon-data.js';
+import { getPeakWorldPresence } from './eldar-sovereign-canon.js';
 
 export const BUILDING_CATALOG = [
   { id: 'granary_vault', name: 'Winter Reserve Granary Vault', costSM: 2400, buildDays: 14, effect: '+350 t grain storage & -8% spoilage', category: 'Food' },
@@ -104,6 +105,9 @@ export function createInitialEconomyState() {
 
   const eco = {
     treasurySM: CANON_ANCHORS.startingCashReserveSM, // 38,500 SM
+    treasuryPresenceProfileId: 'garamov_treasury',
+    treasuryPresenceDescriptors: [...getPeakWorldPresence('garamov_treasury').descriptors],
+    treasuryPresenceSummary: getPeakWorldPresence('garamov_treasury').groundedExpression
     annualReceiptsSM: CANON_ANCHORS.annualReceiptsSM, // 137,000 SM
     annualSpendingSM: CANON_ANCHORS.annualSpendingSM, // 132,000 SM
     taxRatePct: 10, // Standard assessment 8–12%

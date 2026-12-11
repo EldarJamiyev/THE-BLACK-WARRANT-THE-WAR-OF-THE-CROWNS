@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { PEAK_WORLD_PRESENCE_PROFILES, getPeakWorldPresence, ELDAR_SOVEREIGN_AI_CONTEXT } from '../game/eldar-sovereign-canon.js';
 import {
   ART_ASSETS,
   EXTENDED_ART_ASSETS,
@@ -25,6 +26,7 @@ import {
   POLITIES,
   SEVEN_ELECTORS,
   CANON_SETTLEMENTS,
+  DOMAIN_SURVEY_REGISTRY,
   COMMODITIES,
   resolvePolityId,
   resolveLocationId,
@@ -284,6 +286,57 @@ test('2. Verified Canon Hard-Locks (Aurevannis Capital, Neutral Clock, Day 1 200
   // Seven living empires + Valedorn + Garamov Domain + eastern polities
   assert.ok(POLITIES.length >= 10);
   assert.ok(CANON_SETTLEMENTS.length >= 20);
+});
+
+test('2A. Peak-presence profiles are wired into grounded gameplay and remain strictly non-supernatural', () => {
+  assert.equal(Object.keys(PEAK_WORLD_PRESENCE_PROFILES).length, 25);
+  for (const profile of Object.values(PEAK_WORLD_PRESENCE_PROFILES)) {
+    assert.equal(profile.descriptors.length, 5, profile.id + ' must define five descriptors');
+    assert.ok(profile.descriptors.every(word => word.startsWith('Peak ')), profile.id + ' descriptor prefix');
+    assert.ok(profile.groundedExpression.length > 40, profile.id + ' grounded interpretation');
+  }
+  assert.deepEqual(getPeakWorldPresence('Night\'s Crown').descriptors, ['Peak Towering', 'Peak Majestic', 'Peak Frozen', 'Peak Breathtaking', 'Peak Dominant']);
+  assert.equal(getPeakWorldPresence('frostgate').id, 'frostgate_citadel');
+  assert.match(ELDAR_SOVEREIGN_AI_CONTEXT, /THE WORLD IS STRICTLY NON-SUPERNATURAL/);
+  assert.match(ELDAR_SOVEREIGN_AI_CONTEXT, /never as confirmed supernatural facts/);
+  assert.match(ELDAR_SOVEREIGN_AI_CONTEXT, /GLOBAL PEAK PRESENCE REGISTER/);
+
+  const eldar = CANON_CHARACTERS.find(character => character.id === 'eldar_garamov');
+  assert.ok(eldar.presenceDescriptors.includes('Peak Godlike'));
+  assert.equal(eldar.attributes.honour, 100);
+  assert.equal(eldar.attributes.intelligence, 100);
+  assert.equal(createInitialEconomyState().treasuryPresenceProfileId, 'garamov_treasury');
+  assert.ok(createInitialEconomyState().treasuryPresenceDescriptors.includes('Peak Substantial'));
+  const dynastyState = createInitialDynastyState();
+  assert.equal(dynastyState.housePresenceProfileId, 'house_garamov');
+  assert.equal(dynastyState.householdPresenceProfileId, 'garamov_household');
+  assert.ok(dynastyState.householdPresenceDescriptors.includes('Peak Distinguished'));
+  for (const sector of DOMAIN_SURVEY_REGISTRY.sectors) assert.equal(sector.presenceDescriptors.length, 5, sector.id + ' survey sector profile');
+  assert.ok(DOMAIN_SURVEY_REGISTRY.sectors.find(sector => sector.id === 'crown_of_night').relatedPresenceProfiles.some(profile => profile.id === 'nights_crown'));
+
+  const logisticsState = createInitialLogisticsState();
+  assert.equal(logisticsState.blackBanner.presenceProfileId, 'the_black_banner');
+  assert.ok(logisticsState.blackBanner.presenceDescriptors.includes('Peak Peerless'));
+  assert.equal(logisticsState.domainForces.presenceProfileId, 'garamov_military');
+  assert.ok(logisticsState.domainForces.presenceDescriptors.includes('Peak Professional'));
+
+  const domain = POLITIES.find(polity => polity.id === 'garamov_domain');
+  assert.ok(domain.presenceDescriptors.includes('Peak Majestic'));
+  assert.ok(domain.relatedPresenceProfiles.some(profile => profile.id === 'garamov_treasury'));
+  assert.ok(CANON_SETTLEMENTS.find(item => item.id === 'blackthorne_keep').presenceDescriptors.includes('Peak Magnificent'));
+  assert.ok(CANON_SETTLEMENTS.find(item => item.id === 'frostgate_outer_hall').relatedPresenceProfiles.some(profile => profile.id === 'frostgate_exchange_yard'));
+  for (const id of ['blackthorne_keep', 'blackthorne_ward', 'frostgate', 'frostgate_outer_hall', 'widows_notch', 'greybridge']) {
+    assert.ok(GAZETTEER_LOCATIONS.find(item => item.id === id).presenceDescriptors.length > 0, id + ' must expose the world presence profile');
+  }
+  assert.ok(STORY_CARDS[0].presenceDescriptors.includes('Peak Godlike'));
+  assert.ok(STORY_CARDS[1].presenceDescriptors.includes('Peak Majestic'));
+  assert.ok(STORY_CARDS[2].presenceDescriptors.includes('Peak Elite'));
+
+  const extended = JSON.parse(fs.readFileSync('adventure-USN2mtkSgpdm-story-cards-548.json', 'utf8'));
+  assert.equal(extended.length, 1000);
+  for (const [index, id] of [[0, 'garamov_domain'], [309, 'the_black_banner'], [547, 'eldar_garamov'], [967, 'nights_crown'], [982, 'the_black_banner']]) {
+    assert.ok(extended[index].value.includes('[PEAK PRESENCE: ' + id + ']'));
+  }
 });
 
 test('3. 24,000-Location TypedArray World Manifest (< 5 MB RAM, 512 Spatial Chunks)', () => {

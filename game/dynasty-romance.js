@@ -10,6 +10,7 @@
 
 import { ART_ASSETS, EXTENDED_ART_ASSETS, CANON_ANCHORS } from './canon-data.js';
 import { recordPersonalConsequence, recordDirectedRelationshipDelta } from './living-realm.js';
+import { getPeakWorldPresence } from './eldar-sovereign-canon.js';
 
 export const DYNASTIC_GUARDRAILS = Object.freeze({
   minimumMarriageAge: 18,
@@ -199,6 +200,11 @@ function unwrapState(simOrState) {
 export function createInitialDynastyState() {
   const contracts = [];
   return {
+    housePresenceProfileId: 'house_garamov',
+    housePresenceDescriptors: [...getPeakWorldPresence('house_garamov').descriptors],
+    householdPresenceProfileId: 'garamov_household',
+    householdPresenceDescriptors: [...getPeakWorldPresence('garamov_household').descriptors],
+    householdPresenceSummary: getPeakWorldPresence('garamov_household').groundedExpression,
     spouseId: 'aliya_jamiyeva',
     aliyaBond: 86,
     dynasticLegitimacy: 84,

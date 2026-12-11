@@ -143,7 +143,7 @@ export const STORY_CARDS = Object.freeze([
     evidenceTag: 'Sovereign Standing & Regency Writ',
     art: ART_ASSETS.characters.eldar,
     summary: 'Eldar Garamov rules the self-governing Garamov Domain at Blackthorne Keep under the ancient Compact—not Garam\'s king or Rovan III\'s vassal. Aldric III is dead; Eldar begins at Blackthorne Keep, not at Valedorn\'s Great Gathering.',
-    text: 'Eldar Garamov, the Black Warrant/Crown of Steel, is sovereign Grand Duke of House Garamov at Blackthorne Keep—not Garam\'s king or Rovan III\'s vassal. Aldric III is dead; the High Throne is disputed. Eldar remains at home, not automatically at Valedorn\'s Great Gathering; news travels by envoys, letters and witnesses. Aliya Jamiyeva is his independent Grand Duchess wife; Serella advises the house; cousin Cassian has Veiled Court ties. The Standing Regency Writ grants Aliya civil regency on defined incapacity or 14 days unreachable. Succession: descendants, Serella\'s line, Cassian\'s line, then a High Court-confirmed adult dynast.'
+    text: 'Eldar Garamov, the Black Warrant/Crown of Steel, is sovereign Grand Duke of House Garamov at Blackthorne Keep—not Garam\'s king or Rovan III\'s vassal. Aldric III is dead; the High Throne is disputed. Eldar remains at home, not automatically at Valedorn\'s Great Gathering; news travels by envoys, letters and witnesses. Aliya Jamiyeva is his independent Grand Duchess wife; Serella advises the house; cousin Cassian has Veiled Court ties. The Standing Regency Writ grants Aliya civil regency on defined incapacity or 14 days unreachable. Succession: descendants, Serella\'s line, Cassian\'s line, then a High Court-confirmed adult dynast. Peak presence: Peak Godlike • Peak Brilliant • Peak Unrivalled • Peak Fearless • Peak Unbreakable; all are human qualities and reputation, never supernatural traits or invulnerability.'
   },
   {
     id: 2,
@@ -153,7 +153,7 @@ export const STORY_CARDS = Object.freeze([
     evidenceTag: 'Great Garamov Survey & Closed-Frontier Compact',
     art: ART_ASSETS.locations.garamovDomain,
     summary: '18,240 km², 565.0 km closed frontier (121 pillars, 387 cairns), 31,600 residents. No outsider—including King Rovan III—may lawfully enter without Eldar\'s express permission.',
-    text: 'The Garamov Domain is self-governing within Garam\'s borders under the ancient Compact—not an eighth empire or ordinary fief. Its 565.0 km frontier is closed: outsiders, officials and Garam troops need Eldar\'s express permission; royal rank grants no entry. Envoys meet at Frostgate Outer Hall; trade occurs at Frostgate Exchange Yard. Domain: 18,240 km², 31,600 residents; 5 urban centres, 18 chartered villages, 12 hamlets, 7 estates, 9 mines, 2 quarries. Night\'s Crown rises 5,460 m; 8 active roads span 488 km; 7 major forts and 31 watch stations guard the frontier. Annual grain need is 5,800–6,800 t; stores hold 1,700–2,100 t.'
+    text: 'The Garamov Domain is self-governing within Garam\'s borders under the ancient Compact—not an eighth empire or ordinary fief. Its 565.0 km frontier is closed: outsiders, officials and Garam troops need Eldar\'s express permission; royal rank grants no entry. Envoys meet at Frostgate Outer Hall; trade occurs at Frostgate Exchange Yard. Domain: 18,240 km², 31,600 residents; 5 urban centres, 18 chartered villages, 12 hamlets, 7 estates, 9 mines, 2 quarries. Night\'s Crown rises 5,460 m; 8 active roads span 488 km; 7 major forts and 31 watch stations guard the frontier. Annual grain need is 5,800–6,800 t; stores hold 1,700–2,100 t. Peak presence: Peak Majestic • Peak Mountainous • Peak Sovereign • Peak Impregnable • Peak Prosperous; its defences are powerful, physical and maintained, never absolute.'
   },
   {
     id: 3,
@@ -163,7 +163,7 @@ export const STORY_CARDS = Object.freeze([
     evidenceTag: 'Founding Oath & Command Continuity Charter',
     art: ART_ASSETS.factions.blackBanner,
     summary: '1,000 sworn members (five 160-person field companies + 200 central cadre). Readiness: 420 in 24h, 650 in 72h, 800 in 7d. Sworn exclusively to Eldar.',
-    text: 'The Black Banner is sworn exclusively to Eldar and answers to no crown, elector or foreign commander. It holds 1,000 sworn members: 800 field billets in five mixed companies of 160, plus a 200-person central cadre. Ordinary readiness: 420 within 24 hours, 650 within 72 hours, up to 800 within seven days. Eldar commands; Cedric Ravenshield is second. Its Founding Oath demands honour without vanity, strength without arrogance and loyalty without blindness. Unmatched in collective mastery, yet mortal and bound by time, supply and intelligence.'
+    text: 'The Black Banner is sworn exclusively to Eldar and answers to no crown, elector or foreign commander. It holds 1,000 sworn members: 800 field billets in five mixed companies of 160, plus a 200-person central cadre. Ordinary readiness: 420 within 24 hours, 650 within 72 hours, up to 800 within seven days. Eldar commands; Cedric Ravenshield is second. Its Founding Oath demands honour without vanity, strength without arrogance and loyalty without blindness. Unmatched in collective mastery, yet mortal and bound by time, supply and intelligence. Peak presence: Peak Elite • Peak Peerless • Peak Disciplined • Peak Loyal • Peak Legendary; peerless means unmatched human martial mastery, not supernatural victory.'
   },
   {
     id: 4,
@@ -1468,7 +1468,7 @@ export const DOMAIN_SURVEY_REGISTRY = Object.freeze({
 /**
  * Principal Characters & Cognitive Seeds (wired directly to organized JPG portraits + SVG fallbacks).
  */
-import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY } from './eldar-sovereign-canon.js';
+import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, getPeakWorldPresence, applyPeakWorldPresence } from './eldar-sovereign-canon.js';
 
 export const CORE_CHARACTERS_72 = [
   {
@@ -1485,6 +1485,9 @@ export const CORE_CHARACTERS_72 = [
     attributes: { ...ELDAR_PEAK_HUMAN_ATTRIBUTES },
     canonTier: 'absolute_peak_human',
     sovereignPresence: 'godlike_human_stature',
+    presenceProfileId: 'eldar_garamov',
+    presenceDescriptors: getPeakWorldPresence('eldar_garamov').descriptors,
+    presenceSummary: getPeakWorldPresence('eldar_garamov').groundedExpression,
     publicStance: 'Sovereign under the Garamov Compact; awaits corroborated evidence from Valedorn.',
     hiddenThought: 'No crown is worth breaking the people who feed Blackthorne through eight months of snow.'
   },
@@ -2932,4 +2935,64 @@ export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img')
     return `<img class="${escAttr(cssClass)}" data-portrait-tier="2" src="./assets/character-portraits/${svgId}.svg" alt="${safeName}" referrerPolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.dataset.portraitTier='3';this.src='${fallbackUri}';">`;
   }
   return generateHeraldicPortraitSVG(character);
+}
+
+
+/**
+ * Enrich live game entities with shared peak-presence canon. Descriptive metadata only:
+ * all existing statistics, geography, budgets, garrisons, routes and simulation rules remain unchanged.
+ */
+{
+  const garamov = POLITIES.find(polity => polity.id === "garamov_domain");
+  if (garamov) Object.assign(garamov, applyPeakWorldPresence(garamov, "garamov_domain", [
+    "house_garamov", "garamov_frontier", "domain_countryside",
+    "garamov_fortifications", "garamov_military", "garamov_household", "garamov_treasury"
+  ]));
+  const eldar = CANON_CHARACTERS.find(character => character.id === "eldar_garamov");
+  if (eldar) Object.assign(eldar, applyPeakWorldPresence(eldar, "eldar_garamov", ["house_garamov", "the_black_banner"]));
+  const sectorProfiles = {
+    crown_of_night: ["crown_of_night", ["nights_crown"]],
+    graveglass_wall: ["graveglass_wall", []],
+    frostwall: ["frostwall", []],
+    frostgate_watershed: ["frostgate_watershed", []],
+    blackfang_ridge: ["blackfang_ridge", []],
+    wolfs_teeth: ["wolfs_teeth", []],
+    widows_wall: ["widows_wall", []]
+  };
+  for (const sector of DOMAIN_SURVEY_REGISTRY.sectors) {
+    const mapping = sectorProfiles[sector.id];
+    if (mapping) Object.assign(sector, applyPeakWorldPresence(sector, mapping[0], mapping[1]));
+  }
+
+  const settlementProfiles = {
+    blackthorne_keep: ["blackthorne_keep", ["house_garamov", "garamov_fortifications"]],
+    blackthorne_ward: ["blackthorne_ward", ["domain_countryside", "garamov_household"]],
+    frostgate: ["frostgate_citadel", ["garamov_frontier", "garamov_fortifications"]],
+    frostgate_outer_hall: ["frostgate_outer_hall", ["frostgate_exchange_yard", "garamov_frontier"]],
+    widows_notch: ["widows_notch_sealfort", ["widows_wall", "garamov_fortifications"]],
+    greybridge: ["greybridge", ["garamov_frontier", "garamov_fortifications"]]
+  };
+  for (const settlement of CANON_SETTLEMENTS) {
+    const mapping = settlementProfiles[settlement.id];
+    if (mapping) Object.assign(settlement, applyPeakWorldPresence(settlement, mapping[0], mapping[1]));
+    else if (settlement.polityId === "garamov_domain" && (settlement.fortLevel || String(settlement.kind || "").toLowerCase().includes("fort"))) {
+      Object.assign(settlement, applyPeakWorldPresence(settlement, "garamov_fortifications"));
+    }
+  }
+  const coreCardProfiles = [
+    ["eldar_garamov", ["house_garamov", "the_black_banner"]],
+    ["garamov_domain", ["garamov_frontier", "domain_countryside", "garamov_treasury", "garamov_fortifications"]],
+    ["the_black_banner", ["garamov_military"]]
+  ];
+  coreCardProfiles.forEach(([profileId, relatedIds], index) => {
+    const card = STORY_CARDS[index];
+    const primary = getPeakWorldPresence(profileId);
+    if (!card || !primary) return;
+    Object.assign(card, {
+      presenceProfileId: primary.id,
+      presenceDescriptors: [...primary.descriptors],
+      presenceSummary: primary.groundedExpression,
+      relatedPresenceProfiles: relatedIds.map(getPeakWorldPresence).filter(Boolean)
+    });
+  });
 }

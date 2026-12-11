@@ -1,3 +1,5 @@
+import { getPeakWorldPresence } from './eldar-sovereign-canon.js';
+
 /**
  * Authoritative 120-Location Continental Gazetteer & 190-Corridor Route Network
  * Canon-projected from master_world_data.json onto the 16,384 × 8,192 world map.
@@ -3592,6 +3594,21 @@ export const GAZETTEER_LOCATIONS = [
     "description": "Elyrath Ruins (Sunken First Seat) — Ancient Ruin in Shattered Basin. Pop 120, Garrison 0. Ruined Capital of Forgotten First Empire (Uninhabited / Archaeological)."
   }
 ];
+// Shared descriptive metadata for existing mapped sites; no coordinates or locations are fabricated.
+{
+  const primaryProfiles = { blackthorne_keep: 'blackthorne_keep', blackthorne_ward: 'blackthorne_ward', frostgate: 'frostgate_citadel', frostgate_outer_hall: 'frostgate_outer_hall', widows_notch: 'widows_notch_sealfort', greybridge: 'greybridge' };
+  for (const location of GAZETTEER_LOCATIONS) {
+    const primary = getPeakWorldPresence(primaryProfiles[location.id]);
+    if (!primary) continue;
+    const relatedIds = location.id === 'frostgate_outer_hall' ? ['frostgate_exchange_yard', 'garamov_frontier'] : location.id === 'blackthorne_keep' ? ['house_garamov', 'garamov_fortifications'] : location.id === 'blackthorne_ward' ? ['domain_countryside', 'garamov_household'] : ['garamov_frontier', 'garamov_fortifications'];
+    location.presenceProfileId = primary.id;
+    location.presenceDescriptors = [...primary.descriptors];
+    location.presenceSummary = primary.groundedExpression;
+    location.relatedPresenceProfiles = relatedIds.map(getPeakWorldPresence).filter(Boolean).map(profile => ({ id: profile.id, name: profile.name, descriptors: [...profile.descriptors], groundedExpression: profile.groundedExpression }));
+    location.description += ' Peak presence — ' + primary.name + ': ' + primary.descriptors.join(' • ') + '. ' + primary.groundedExpression;
+  }
+}
+
 
 export const GAZETTEER_ROUTES = [
   {

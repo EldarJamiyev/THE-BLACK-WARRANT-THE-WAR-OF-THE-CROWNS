@@ -20,6 +20,7 @@
 
 import { CANON_SETTLEMENTS, POLITIES, resolveLocationId } from './canon-data.js';
 import { resolveEffectiveBannerUrl } from './heraldry.js';
+import { getPeakWorldPresence } from './eldar-sovereign-canon.js';
 
 export const BATTLE_W = 1600;
 export const BATTLE_H = 1000;
@@ -239,6 +240,9 @@ export class TacticalBattleEngine {
     this.enemyPolityId = options.enemyPolityId
       || (settleObj && settleObj.polityId !== 'garamov_domain' ? settleObj.polityId : null)
       || (this.scenario.terrainType === 'frostgate_pass' ? 'garam' : 'valedorn');
+    this.playerForcePresenceProfile = getPeakWorldPresence(this.playerPolityId);
+    this.locationPresenceProfile = settleObj?.presenceProfileId ? getPeakWorldPresence(settleObj.presenceProfileId) : null;
+    this.locationPresenceSummary = settleObj?.presenceSummary || null;
     this.bannerCache = new Map();
     this.onBannerLoad = options.onBannerLoad || null;
     if (typeof Image !== 'undefined') {

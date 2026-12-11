@@ -22,6 +22,24 @@ if (!eldar) fail('Missing canonical Eldar Garamov character');
 for (const [key, value] of Object.entries(ELDAR_PEAK_HUMAN_ATTRIBUTES)) if (eldar.attributes?.[key] !== value) fail(`Eldar peak-human attribute regression: ${key}`);
 for (const [key, value] of Object.entries(ELDAR_CANON_PERSONALITY)) if (eldar.personality?.[key] !== value) fail(`Eldar sovereign personality regression: ${key}`);
 pass('Eldar Garamov absolute peak-human canon is enforced');
+
+if (Object.keys(PEAK_WORLD_PRESENCE_PROFILES).length !== 25) fail("Expected the complete 25-entry peak-presence register");
+for (const profile of Object.values(PEAK_WORLD_PRESENCE_PROFILES)) {
+  if (profile.descriptors.length !== 5 || profile.descriptors.some(d => !d.startsWith("Peak "))) fail("Invalid peak-presence descriptor set: " + profile.id);
+  if (!profile.groundedExpression) fail("Missing grounded interpretation: " + profile.id);
+}
+if (!ELDAR_SOVEREIGN_AI_CONTEXT.includes("THE WORLD IS STRICTLY NON-SUPERNATURAL")) fail("AI prompt is missing the non-supernatural world invariant");
+if (!ELDAR_SOVEREIGN_AI_CONTEXT.includes("GLOBAL PEAK PRESENCE REGISTER")) fail("AI prompt is missing the complete presence register");
+const domainPresence = POLITIES.find(p => p.id === "garamov_domain");
+if (!domainPresence?.presenceDescriptors?.includes("Peak Majestic")) fail("Live Garamov polity lacks the domain presence profile");
+const eldarPresence = eldar;
+if (!eldarPresence?.presenceDescriptors?.includes("Peak Godlike")) fail("Live Eldar character lacks the peak-human presence profile");
+for (const locationId of ["blackthorne_keep", "blackthorne_ward", "frostgate", "frostgate_outer_hall", "widows_notch", "greybridge"]) {
+  const location = GAZETTEER_LOCATIONS.find(item => item.id === locationId);
+  if (!location?.presenceDescriptors?.length) fail("Mapped location lacks canonical presence metadata: " + locationId);
+}
+pass("25 grounded peak-presence profiles, live entity metadata and non-supernatural AI invariant are enforced");
+
 const html = read("black_warrant_fandom_ultimate.html");
 const map = read("world-map.js");
 const index = read("index.html");
@@ -32,7 +50,7 @@ const workflow = read(".github/workflows/validate-world-canon.yml");
 const archiveExperience = read("archive-experience.js");
 
 import { storyCardBridge } from "../game/story-card-bridge.js";
-import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY } from "../game/eldar-sovereign-canon.js";
+import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, PEAK_WORLD_PRESENCE_PROFILES, ELDAR_SOVEREIGN_AI_CONTEXT, getPeakWorldPresence } from "../game/eldar-sovereign-canon.js";
 
 if (cards.length !== 10) fail("Expected exactly 10 Core Story Cards in game/canon-data.js; found " + cards.length);
 for (const c of cards) {
@@ -194,6 +212,11 @@ for (const gf of fs.readdirSync("game").filter(f => f.endsWith(".js"))) {
 
 const ext548 = JSON.parse(read("adventure-USN2mtkSgpdm-story-cards-548.json"));
 if (!Array.isArray(ext548) || ext548.length !== 1000) fail("Expected 1000 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
+
+for (const [index, profileId] of [[0, "garamov_domain"], [309, "the_black_banner"], [547, "eldar_garamov"], [967, "nights_crown"], [982, "the_black_banner"]]) {
+  if (!String(ext548[index]?.value || "").includes("[PEAK PRESENCE: " + profileId + "]")) fail("Missing canonical peak-presence block on extended story card index " + index);
+}
+
 const typeSet = new Set();
 const lowerTypeSet = new Set();
 for (const card of ext548) {

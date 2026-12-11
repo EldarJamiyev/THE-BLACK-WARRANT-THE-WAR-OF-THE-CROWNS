@@ -1,56 +1,33 @@
-/**
- * Absolute, immutable peak-human canon for Eldar Garamov.
- * Shared by character dossiers, game systems, AI context, and regression tests.
- */
+/** Binding shared human-only world-presence canon for narrative and gameplay. */
+const profileRows = [["house_garamov","HOUSE GARAMOV",["Ancient","Sovereign","Honourable","Unconquered","Prestigious"],"An old ruling dynasty sustained by documented continuity, lawful compact rights, public honour, institutional memory and earned standing. Unconquered describes its historical reputation and continuing sovereignty, not immunity from defeat."],["eldar_garamov","ELDAR GARAMOV",["Godlike","Brilliant","Unrivalled","Fearless","Unbreakable"],"Godlike is strictly metaphorical: Eldar is the setting's greatest conceivable peak-human in character, intellect, physical conditioning, courage, skill and command. Unbreakable means unyielding resolve, never an indestructible body, supernatural force, omniscience or freedom from injury."],["the_black_banner","THE BLACK BANNER",["Elite","Peerless","Disciplined","Loyal","Legendary"],"The world's foremost human combat brotherhood, unrivalled in trained martial mastery, cohesion, doctrine, discipline and execution. Its 1,000 sworn members are finite, mortal and bound by readiness, command, casualty, terrain, transport, supply and mission limits."],["garamov_domain","GARAMOV DOMAIN",["Majestic","Mountainous","Sovereign","Impregnable","Prosperous"],"A severe mountain jurisdiction protected by the Garamov Compact, with functioning courts, settlements, roads, mines, trade and audited stores. Impregnable describes layered defences and deterrent reputation, not a physically impossible breach."],["blackthorne_keep","BLACKTHORNE KEEP",["Magnificent","Ancient","Imposing","Impenetrable","Majestic"],"The ancestral stone stronghold and sovereign seat: layered gates, defensible approaches, disciplined watches, maintained stores and commanding architecture. Impenetrable is a reputation for exceptional security, never immunity to fire, betrayal, siege, sabotage or deprivation."],["blackthorne_ward","BLACKTHORNE WARD",["Prosperous","Orderly","Fortified","Bustling","Picturesque"],"The prosperous seat-town below the Keep, with courts, mint, workshops, infirmary, granaries, guarded approaches, busy markets and a lived-in civic order."],["frostgate_citadel","FROSTGATE CITADEL",["Imposing","Impregnable","Formidable","Strategic","Monumental"],"The principal controlled mountain gate: engineered approaches, layered gateworks, inspection ground, garrison routines, signals and stores. Its position raises the cost of attack; weather, manpower and logistics still matter."],["frostgate_outer_hall","FROSTGATE OUTER HALL",["Distinguished","Secure","Grand","Ceremonial","Authoritative"],"A supervised diplomatic hall outside the surveyed Domain boundary. Ceremony, guards, records and strict protocol project House authority without unlawfully admitting envoys."],["frostgate_exchange_yard","FROSTGATE EXCHANGE YARD",["Bustling","Regulated","Prosperous","Strategic","Secure"],"A controlled external cargo-transfer yard with measured bays, inspections, receipts, guards and defined transfer procedures. It is a trade interface, not an internal settlement or travel permit."],["widows_notch_sealfort","WIDOW'S NOTCH SEALFORT",["Foreboding","Rugged","Fortified","Treacherous","Unyielding"],"A harsh, isolated sealfort controlling a condemned and sealed route. Scarred masonry, exposed approaches, closure records and disciplined inspection create its menace; the terrain is dangerous, not enchanted."],["greybridge","GREYBRIDGE",["Vital","Sturdy","Strategic","Resilient","Indispensable"],"A critical western crossing and supply artery whose bridgework, approaches, repair crews and river conditions affect the Domain's resilience."],["nights_crown","NIGHT'S CROWN",["Towering","Majestic","Frozen","Breathtaking","Dominant"],"The 5,460-metre summit dominating the northern skyline. Altitude, glacial movement, wind, exposure and limited access make it awe-inspiring and genuinely dangerous; it has no supernatural force."],["crown_of_night","CROWN OF NIGHT",["Rugged","Remote","Elevated","Formidable","Defensible"],"The northern high-ice boundary sector, with glaciers, knife-edge ridges and steep approaches. Remoteness and elevation complicate movement, observation and resupply without making passage physically impossible."],["graveglass_wall","GRAVEGLASS WALL",["Desolate","Jagged","Austere","Unforgiving","Impassable"],"A severe boundary of black rock, frozen ravines, unstable scree and exposed cliff shelves. Impassable describes ordinary route difficulty under many conditions; rockfall, weather and guides determine what is actually traversable."],["frostwall","FROSTWALL",["Frozen","Towering","Hostile","Rugged","Unyielding"],"A high escarpment and saddle system shaped by ice, wind, snow loading, thaw cuts and narrow passes. Its hostility is climatic and geological, not supernatural."],["frostgate_watershed","FROSTGATE WATERSHED",["Alpine","Pristine","Frigid","Strategic","Rugged"],"A cold alpine divide that controls headwaters, drainage and the principal Frostgate approach. Snowmelt, ice, water rights and seasonal access connect its geography to agriculture, trade and defence."],["blackfang_ridge","BLACKFANG RIDGE",["Jagged","Menacing","Elevated","Treacherous","Defensible"],"A wind-scoured ridge of exposed shoulders, steep faces and narrow approaches. Its menace comes from terrain, poor shelter, sight lines and weather exposure."],["wolfs_teeth","WOLF'S TEETH",["Rugged","Serrated","Foreboding","Isolated","Impassable"],"A broken ridge-and-gorge sector with serrated rock, forested cuts, narrow footpaths and limited approach routes. Isolation and rockfall make movement hazardous; no magical barrier exists."],["widows_wall","WIDOW'S WALL",["Bleak","Rugged","Fortified","Dangerous","Unforgiving"],"A bleak western cliff sector with exposed shelves, Crowglass uplands and guarded observation points. Its defensive value rests on surveyed routes, patrols, weather and physical obstacles."],["domain_countryside","DOMAIN COUNTRYSIDE",["Picturesque","Fertile","Rugged","Untamed","Breathtaking"],"A lived-in highland landscape of fertile sheltered valleys, pasture, farms, forests, rivers, villages and severe uplands. Beauty and prosperity coexist with seasonal isolation, work, weather and practical land rights."],["garamov_fortifications","GARAMOV FORTIFICATIONS",["Massive","Impregnable","Strategic","Meticulous","Heavily-defended"],"A network of seven principal fortified complexes, gates and 31 watch stations, maintained through engineering, supply, rotation, signalling and command. Impregnable is an institutional reputation, not an absolute physical claim."],["garamov_military","GARAMOV MILITARY",["Professional","Elite","Disciplined","Resolute","Formidable"],"A professional military order and territorial defence system with clear chains of command, trained specialists, strict standards and documented readiness. The Black Banner is distinct from the Domain's 700 permanent security personnel and Garam's Imperial Army."],["garamov_household","GARAMOV HOUSEHOLD",["Distinguished","Loyal","Honourable","Refined","Prestigious"],"A sovereign household defined by service, family continuity, court discipline, hospitality, records, stewardship and personal loyalty. Household staff are not interchangeable with soldiers or the Black Banner."],["garamov_treasury","GARAMOV TREASURY",["Substantial","Stable","Prosperous","Carefully-managed","Resilient"],"A carefully audited treasury with finite receipts, reserves, debts, stores and expenditure. Strong stewardship supports resilience; it cannot create unlimited coin, food, fuel, imports or campaign endurance."],["garamov_frontier","GARAMOV FRONTIER",["Closed","Surveyed","Defended","Impenetrable","Sovereign"],"A legally closed, surveyed 565-kilometre frontier, divided into seven sectors and marked by 121 principal pillars, 387 cairns and 31 watch stations. Impenetrable describes controlled entry and layered defence, not physical impossibility of infiltration or invasion."]];
+export const PEAK_WORLD_PRESENCE_PROFILES = Object.freeze(Object.fromEntries(profileRows.map(([id, name, words, groundedExpression]) => [id, Object.freeze({ id, name, descriptors: Object.freeze(words.map(word => 'Peak ' + word)), groundedExpression })])));
+const PROFILE_ALIASES = Object.freeze({ black_banner: 'the_black_banner', frostgate: 'frostgate_citadel', widows_notch: 'widows_notch_sealfort', greybridge_bastion: 'greybridge', graveglass: 'graveglass_wall' });
+function normalizeProfileId(value) { return String(value || '').trim().toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''); }
+export function getPeakWorldPresence(entityId) { const normalized = normalizeProfileId(entityId); const id = PROFILE_ALIASES[normalized] || normalized; return PEAK_WORLD_PRESENCE_PROFILES[id] || null; }
+export function applyPeakWorldPresence(entity, profileId, relatedProfileIds = []) {
+  if (!entity || typeof entity !== 'object') return entity;
+  const primary = getPeakWorldPresence(profileId || entity.presenceProfileId || entity.id || entity.name);
+  if (!primary) return entity;
+  const related = relatedProfileIds.map(getPeakWorldPresence).filter(Boolean).filter(profile => profile.id !== primary.id);
+  return { ...entity, presenceProfileId: primary.id, presenceDescriptors: [...primary.descriptors], presenceSummary: primary.groundedExpression, relatedPresenceProfiles: related.map(profile => ({ id: profile.id, name: profile.name, descriptors: [...profile.descriptors], groundedExpression: profile.groundedExpression })) };
+}
 export const ELDAR_GARAMOV_ID = 'eldar_garamov';
-
-export const ELDAR_PEAK_HUMAN_ATTRIBUTES = Object.freeze({
-  honour: 100,
-  intelligence: 100,
-  strategicIntelligence: 100,
-  courage: 100,
-  strength: 100,
-  speed: 100,
-  endurance: 100,
-  combatMastery: 100,
-  tacticalJudgement: 100,
-  memory: 100,
-  composure: 100,
-  willpower: 100,
-  discipline: 100,
-  leadership: 100,
-  charisma: 100,
-  authority: 100,
-  resolve: 100,
-  reputation: 100
-});
-
-export const ELDAR_CANON_PERSONALITY = Object.freeze({
-  honour: 100,
-  ambition: 55,
-  cynicism: 0,
-  paranoia: 0,
-  mercy: 100,
-  greed: 0,
-  compactLoyalty: 100
-});
-
+export const ELDAR_PEAK_HUMAN_ATTRIBUTES = Object.freeze({ honour:100, intelligence:100, strategicIntelligence:100, courage:100, strength:100, speed:100, endurance:100, combatMastery:100, tacticalJudgement:100, memory:100, composure:100, willpower:100, discipline:100, leadership:100, charisma:100, authority:100, resolve:100, reputation:100 });
+export const ELDAR_CANON_PERSONALITY = Object.freeze({ honour:100, ambition:55, cynicism:0, paranoia:0, mercy:100, greed:0, compactLoyalty:100 });
+const worldPresenceContext = Object.values(PEAK_WORLD_PRESENCE_PROFILES).map(profile => profile.name + ': ' + profile.descriptors.join(' • ') + '. Grounded expression: ' + profile.groundedExpression).join(' ');
 export const ELDAR_SOVEREIGN_AI_CONTEXT = [
   'ELDAR GARAMOV CANON — NON-NEGOTIABLE:',
-  'Eldar is the setting\'s singular, near-mythic peak-human: maximum honour, intelligence, strategic genius, courage, physical capability, combat mastery, leadership, discipline, willpower, charisma, authority, composure, and resolve.',
-  'His normalized personal excellence attributes are 100/100. Honour, mercy, loyalty, discipline, and resolve are maximal; greed, cowardice, and needless cruelty are zero.',
-  'Never portray him as unintelligent, cowardly, dishonourable, mediocre, or physically ordinary. NPCs may oppose his interests or disagree with policy, but must recognize his exceptional stature and capability.',
-  'He is not supernatural, immortal, omniscient, or exempt from biology, finite information, logistics, law, uncertainty, or consequences. Challenges must arise from worthy opposition, trade-offs, incomplete information, and moral cost—not arbitrary incompetence.'
+  'Eldar Garamov is the world's singular peak-human standard: Peak Godlike, Peak Brilliant, Peak Unrivalled, Peak Fearless and Peak Unbreakable. Godlike is only a human metaphor for maximum honour, intelligence, strategic judgement, courage, physical capability, combat mastery, leadership, discipline, willpower, charisma, authority, composure and resolve. Every relevant positive attribute is 100/100 on normalized game scales; honour, mercy, loyalty, discipline and resolve are maximal, while greed, cowardice and needless cruelty are zero.',
+  'Never portray Eldar as unintelligent, cowardly, dishonourable, mediocre or physically ordinary. Do not insert him into events before his lifetime. NPCs may oppose his interests or disagree with his policies, but must recognize his extraordinary human stature and capabilities.',
+  'THE WORLD IS STRICTLY NON-SUPERNATURAL. No objectively real magic, spells, curses, enchantments, divine intervention, miracles, undead, supernatural creatures, immortal beings, prophetic certainty or impossible physical events exist. Faith, ritual, folklore, legends, rumours, propaganda and mistaken interpretations may appear only as attributed human beliefs, never as confirmed supernatural facts. Apparent anomalies require human, natural, physical, social, political or evidentiary explanations.',
+  'All Peak descriptors are binding tonal language. Godlike, Unbreakable, Impregnable, Impenetrable and Impassable are metaphors, reputations or descriptions of exceptional discipline, resolve, architecture, terrain and security; they never mean divinity, invulnerability, guaranteed victory or physically impossible access.',
+  'The Black Banner is peerless in collective human martial mastery, training, cohesion, discipline, doctrine and execution. Its 1,000 sworn members remain mortal and finite. Readiness, casualties, distance, transport, weather, supply, intelligence, lawful authority and mission scope remain real constraints.',
+  'The Domain's sovereignty is legal and political, not magical. Its 565 km surveyed frontier, 121 pillars, 387 cairns, 31 watch stations, seven sectors, fortifications and closed-entry rules create layered control and deterrence, not an unbreachable supernatural wall.',
+  'Eldar remains subject to human biology, injury, illness, fatigue, finite information, time, terrain, logistics, political law, uncertainty and consequences. Challenges arise from worthy human opposition, difficult trade-offs, scale, incomplete information and moral cost—not arbitrary incompetence or dishonour.',
+  'GLOBAL PEAK PRESENCE REGISTER:',
+  worldPresenceContext
 ].join(' ');
-
 export function applyEldarSovereignCanon(character) {
   if (!character || character.id !== ELDAR_GARAMOV_ID) return character;
-  return {
-    ...character,
-    attributes: { ...(character.attributes || {}), ...ELDAR_PEAK_HUMAN_ATTRIBUTES },
-    personality: { ...(character.personality || {}), ...ELDAR_CANON_PERSONALITY },
-    canonTier: 'absolute_peak_human',
-    sovereignPresence: 'godlike_human_stature',
-    sovereignCanon: ELDAR_SOVEREIGN_AI_CONTEXT
-  };
+  return { ...applyPeakWorldPresence(character, 'eldar_garamov', ['house_garamov', 'the_black_banner']), attributes: { ...(character.attributes || {}), ...ELDAR_PEAK_HUMAN_ATTRIBUTES }, personality: { ...(character.personality || {}), ...ELDAR_CANON_PERSONALITY }, canonTier: 'absolute_peak_human', sovereignPresence: 'godlike_human_stature', sovereignCanon: ELDAR_SOVEREIGN_AI_CONTEXT };
 }
