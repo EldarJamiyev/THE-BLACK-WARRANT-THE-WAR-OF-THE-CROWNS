@@ -4074,3 +4074,125 @@ body[data-state="paused"] #gameShell {
 
 
 
+
+
+/* Expanded archival history shared by character and location dossiers. */
+.entity-chronicle-history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.chronicle-related-chapters,
+.chronicle-archive-card,
+.chronicle-history-event {
+  padding: 10px 11px;
+  background: #10141d;
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+}
+.chronicle-related-chapters > strong,
+.chronicle-archive-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  color: var(--gold);
+  font-size: 10.5px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.chronicle-related-chapter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.chronicle-related-chapter-list .cmd-btn {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.35;
+}
+.chronicle-archive-records {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.chronicle-archive-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--gold-bright);
+  font-size: 12.5px;
+}
+.chronicle-archive-card-head > strong {
+  min-width: 0;
+}
+.chronicle-archive-source {
+  margin-top: 3px;
+  color: var(--ink-muted);
+  font-size: 10.5px;
+}
+.chronicle-archive-excerpt,
+.chronicle-full-record-body,
+.chronicle-history-event > p {
+  margin-top: 7px;
+  color: #d6cfc0;
+  font-family: var(--font-prose);
+  font-size: 13px;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+.chronicle-full-record {
+  margin-top: 8px;
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 7px;
+}
+.chronicle-full-record > summary {
+  color: var(--gold-bright);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chronicle-full-record > summary:hover {
+  color: var(--ink);
+}
+.chronicle-full-record-body {
+  padding: 3px 2px 0;
+}
+.chronicle-full-record-body p {
+  margin: 0 0 10px;
+}
+.chronicle-full-record-body p:last-child {
+  margin-bottom: 0;
+}
+.chronicle-history-event {
+  margin-bottom: 7px;
+}
+.chronicle-history-event > p {
+  margin-bottom: 0;
+}
+.chronicle-event-causes {
+  margin-top: 7px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.chronicle-event-unrecorded {
+  color: var(--ink-muted) !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+}
+.chronicle-archive-empty {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .chronicle-archive-card-head {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .chronicle-related-chapter-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

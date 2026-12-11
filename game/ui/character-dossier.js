@@ -14,6 +14,7 @@ import { COMPANION_ANIMALS, formatArtUrl, getCharacterPortraitMarkup } from '../
 import { esc } from '../ui-chrome.js';
 import { selectCharacterDossier } from '../selectors/world-intelligence.js';
 import { getCharacterOrganizationBanner, renderHeraldicBannerHTML } from '../heraldry.js';
+import { renderEntityChronicleHistoryHTML } from './chronicle-history.js';
 
 const TITLE_PREFIXES = new Set([
   'king', 'queen', 'emperor', 'empress', 'sea-empress', 'prince', 'princess',
@@ -296,16 +297,13 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
               </div>
             `).join('') : `<div class="intel-empty">${esc(dossier.memories.episodic.reason)}</div>`}
 
-            <div class="intel-subhead">Archived Story Card Records (${dossier.matchedCards.length})</div>
-            ${dossier.matchedCards.length ? dossier.matchedCards.map(c => `
-              <div class="intel-row-item">
-                <div class="intel-row-title">
-                  <strong>${esc(c.title)}</strong>
-                  <span class="intel-meta-inline">${esc(c.surveyCode || c.type || 'Canon')}</span>
-                </div>
-                <div class="intel-row-sub">${esc(c.excerpt || (c.entry || c.summary || '').slice(0, 180))}</div>
-              </div>
-            `).join('') : `<div class="intel-empty">${esc(dossier.storySections?.personalChronicle?.emptyCardsMessage || 'No archived Story Cards are linked directly to this figure yet.')}</div>`}
+            <div class="intel-subhead">Canonical History &amp; Chronicle Archive</div>
+            ${renderEntityChronicleHistoryHTML({
+              entityName: dossier.name,
+              aliases: dossier.character?.aliases || [],
+              cards: dossier.matchedCards,
+              emptyMessage: dossier.storySections?.personalChronicle?.emptyCardsMessage || 'No archived Story Cards are linked directly to this figure yet.'
+            })}
           </div>
         </section>
       </div>

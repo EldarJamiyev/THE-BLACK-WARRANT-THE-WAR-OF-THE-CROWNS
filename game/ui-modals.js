@@ -25,6 +25,7 @@ import {
   voiceNarrator
 } from './voice-narrator.js';
 import { esc } from './ui-chrome.js';
+import { renderEntityChronicleHistoryHTML } from './ui/chronicle-history.js';
 import { renderDrawerContent } from './ui-drawers.js';
 import { selectLocationDossier, selectParleyContextCue } from './selectors/world-intelligence.js';
 import { renderHeraldicBannerHTML, getCharacterOrganizationBanner } from './heraldry.js';
@@ -100,18 +101,13 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
       <h3 style="margin-top:0;font-family:var(--font-display);color:var(--gold-bright)">${esc(settlement.name)} — History, Origins &amp; Chronicle</h3>
       <p style="margin:0 0 12px;color:#d6cfc0">${esc(settlement.description || 'Surveyed settlement of the continent.')}</p>
       <div style="margin-bottom:12px">
-        <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:6px">Matched Canon Story Cards (${(hist.matchedCards || []).length})</strong>
-        ${(hist.matchedCards || []).length
-          ? hist.matchedCards.map(c => `
-              <div style="padding:9px 10px;margin-bottom:7px;background:#10141d;border:1px solid rgba(212,179,110,0.24);border-radius:6px">
-                <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px">
-                  <strong style="color:var(--gold-bright);font-size:12.5px">${esc(c.title)}</strong>
-                  <span style="font-size:10.5px;color:var(--ink-muted)">${esc(c.surveyCode || c.type || 'Lore Archive')}</span>
-                </div>
-                <p style="margin:0;font-size:12px;line-height:1.45;color:#d6cfc0">${esc(c.excerpt)}</p>
-              </div>
-            `).join('')
-          : `<div class="intel-unavailable">${esc(hist.emptyMessage || 'No archived Story Cards are linked directly to this site yet.')}</div>`}
+        <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:6px">Canonical History &amp; Archive (${(hist.matchedCards || []).length} verified records)</strong>
+        ${renderEntityChronicleHistoryHTML({
+          entityName: settlement.name,
+          aliases: [settlement.plateTitle, settlement.subtitle].filter(Boolean),
+          cards: hist.matchedCards || [],
+          emptyMessage: hist.emptyMessage || 'No archived Story Cards are linked directly to this site yet.'
+        })}
       </div>
       ${(houses.length || insts.length) ? `
         <div style="margin-bottom:12px">
@@ -123,7 +119,16 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
       <div>
         <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:6px">Live Campaign Chronicle (${events.length})</strong>
         ${events.length
-          ? events.map(ev => `<div class="kv-row"><span>Day ${ev.day} · ${esc(ev.title)}</span><strong>${esc(ev.category || 'Event')}</strong></div>`).join('')
+          ? events.map(ev => `
+              <article class="chronicle-history-event">
+                <div class="intel-row-title">
+                  <strong><button type="button" class="intel-link" data-action="open-chronicle-event" data-id="${esc(ev.id)}">${esc(ev.title)}</button></strong>
+                  <span class="intel-meta-inline tabular">${esc(ev.dateLabel || `Day ${ev.day || 1}`)} · ${esc(ev.category || "Event")}</span>
+                </div>
+                ${ev.text || ev.summary ? `<p>${esc(ev.text || ev.summary)}</p>` : ""}
+                ${Array.isArray(ev.rootCauses) && ev.rootCauses.length ? `<div class="chronicle-event-causes">Causal record: ${esc(ev.rootCauses.join(" → "))}</div>` : ""}
+              </article>
+            `).join("")
           : '<div class="intel-unavailable">No live campaign chronicle events have been logged at this location yet.</div>'}
       </div>
     `;
