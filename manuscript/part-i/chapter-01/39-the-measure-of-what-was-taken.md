@@ -207,6 +207,177 @@ Merovan replied that the land had not promised to be convenient.
 
 Hessa added the map to the file and indexed the blank section as unmeasured. The blank was not an omission to be filled by the first person who wanted a complete drawing. It was a statement about what remained unknown.
 
+
+
+### XI-A. The men beneath the quarry face
+
+The quarry did not stop when the order was disputed. It stopped only when the men at the face judged that continuing would put them beneath a fall.
+
+Orven had sent word that the six hundred and forty loads could be assembled within the governor's deadline if the lower bench worked two shifts and the western cut was opened again. The western cut had been closed after a seam of loose stone appeared above the working shelf. The factor called it a delay. The quarry foreman called it a warning. Neither term changed the slope.
+
+Hessa went to the quarry with Merovan, not to inspect the stone but to establish what the order had made possible and what it had merely assumed. They arrived as the morning crew was clearing spoil from the lower bench. A chain creaked over the pulley. The air held the dry mineral smell of newly broken rock, and every strike of iron rang against the wall.
+
+Orven met them beside the tally board. He had already divided the order into grades. The governor's clerk had written only "stone," as though a cartload were a uniform object. Orven's board separated foundation blocks, drainage rubble, dressed edge pieces and waste that could not safely be used in a road bed. The difference mattered. A cart of large blocks carried fewer pieces but more weight. A cart of rubble could fill a volume while remaining unsuitable for a bridge approach. The factor had been instructed to report loads, not useful material.
+
+"How many can you deliver?" Hessa asked.
+
+"Six hundred and forty if the word means carts leaving the gate."
+
+"And if it means six hundred and forty accepted loads at the road?"
+
+Orven looked at the board. "Then the number depends on the inspection, the road, and the weather. I can promise the quarry's work. I cannot promise what happens after the wheels leave."
+
+The foreman approached with a strip of hide on which he had drawn the crack above the western cut. It was not a survey, but the line showed how the fissure widened toward the face. Merovan examined it, then walked to the foot of the slope. He did not stand beneath the overhang. He measured from the safe ground and asked for the previous week's observations.
+
+The foreman had made them. The factor had not sent them with the order because the order had not asked for them.
+
+A young cutter named Tavin brought the crew's account. His father had worked the quarry before him, and his sister kept the household store. Tavin had been assigned to the western cut until the foreman moved him after the first stones shifted. The reassignment had cost him a piece-rate bonus. He wanted the bonus restored, but he did not ask Hessa to decide it. He wanted the tally to show that the change had been made by the foreman for safety, not because Tavin had failed to meet his quota.
+
+The factor said the crew could not be paid for stone it had not cut.
+
+The foreman answered that Tavin had not been idle. He had moved spoil, checked the lower supports and carried warning to the men above. Those tasks had kept the bench open.
+
+Hessa asked to see the wage rule. The factor produced a narrow copy with the relevant clause folded inward. It allowed reassignment wages when a foreman ordered a worker away from an unsafe face. The factor had been using the production tally rather than the reassignment register.
+
+The correction was small in money and large in consequence. If Tavin's lost bonus remained unrecorded, the next worker would have a reason to stay beneath a dangerous slope. Hessa did not order the factor to pay a sum that had not been calculated. She required the foreman to certify the hours and the factor to apply the existing clause. They would settle the amount after the noon tally.
+
+The foreman signed. Tavin watched the ink dry.
+
+Merovan marked the western cut as unavailable pending a second inspection. The factor objected that this reduced the number of loads. Merovan said the number had already been reduced by the condition of the ground. Writing the lower figure did not create the danger.
+
+At the upper bench, a cart had been loaded with foundation blocks. Its driver, an older man called Edran, refused to take it down the temporary track. The wheels were narrow and the left rear axle had been repaired with a pin that did not match the original fitting. The factor called for another driver. Edran remained beside the cart.
+
+"That track turns toward the drainage ditch," he said. "The load will pull the rear wheel outward."
+
+The factor asked whether he had become an engineer.
+
+"No," Edran said. "I have broken two axles on that turn."
+
+Merovan inspected the wheel and the track. He found the repair sound enough for a lighter load, not for the blocks stacked above the rim. The cart was unloaded. The factor's tally lost one departure. The road gained no wrecked wagon.
+
+The men returned to work under a revised plan. The lower bench would supply only the grades it could safely produce. The western cut would remain closed until the next inspection. The district would count accepted material at the road, not carts leaving the quarry. The order still stood. Its arithmetic had become less convenient and more true.
+
+### XI-B. The field whose boundary moved
+
+Maela's turning place lay where the old pasture track met the new road. The governor's survey had taken a narrow strip from her field and placed a turning curve across the ground where she once stored cut hay. The first compensation schedule treated the loss as a rectangle. The field was not a rectangle in use.
+
+The land rose gently near the boundary and dipped toward a spring channel. The lost strip included the firm ground where carts could turn and the narrow approach that allowed cattle to pass without entering the wet corner. The schedule counted the square measure but not the change in movement.
+
+Maela had asked for a turning place because the road had made the old route unusable. The first hearing had accepted the need in principle and delayed the final sum. The second hearing had considered the land. Neither had considered the spring channel.
+
+When Hessa visited, Maela was mending a gate with her nephew. The boy had set the lower hinge too close to the post. Maela showed him how the gate would sag under its own weight. She did not raise her voice. She made him lift it, feel the drag and move the hinge.
+
+"That is how they measured my field," she told Hessa. "They measured where the line is, not what the line has to carry."
+
+Merovan walked the boundary with them. The old boundary stones were visible in two places. A third had been displaced when the road crew cut the ditch. The survey plan showed the third point as if it had been fixed beyond dispute.
+
+Maela produced a strip of cloth marked with knots. Her father had used it to measure the pasture before the imperial road came. It was not a legal survey instrument, but it showed the spacing of the old fence posts. Merovan compared it with the surviving stones and the drainage line. The cloth did not prove ownership. It did prove that the plan's third point required a new measurement.
+
+The nephew, whose name was Jorin, had been sent to the market twice to ask when the turning place would be built. On the second journey he had met a road contractor who told him the district had already been paid. Jorin had returned angry and embarrassed. He had believed the contractor because the man wore the governor's colours.
+
+Maela told him that a uniform could identify an office but could not make a false statement true. She asked Hessa to write down the contractor's words, including the date and place. She did not ask for punishment. She wanted the statement attached to the compensation file so that the next clerk would not treat the rumour as a settled fact.
+
+Hessa recorded it. Merovan added a note that the boundary point remained under survey. Neris authorised a temporary passage for cattle while the turning place was being designed. The passage would not be treated as a permanent surrender of land, and the road crew could not close it without notice.
+
+Maela accepted the temporary arrangement but refused to sign a final release. She would not sign away the right to challenge a sum that had not been calculated. The contractor called her difficult. Jorin called her stubborn. Maela said the two words often meant the same thing to people who wanted a signature more than an agreement.
+
+The new survey would take two days and require a chain, two witnesses and a dry-weather reading of the spring channel. It would delay the compensation schedule again. Neris accepted the delay. A quick payment based on the wrong boundary would not be a settlement. It would be another dispute with a date attached.
+
+### XI-C. The measure at the lower bridge
+
+The bridge inspection began with a disagreement over the word "load."
+
+The governor's schedule counted the cart, its cargo and the animals as separate entries. The bridge engineer counted the weight transferred to the deck and the way that weight moved across the span. A cart with a modest cargo could impose a dangerous point load if its wheels were narrow. A heavier wagon could distribute the load more evenly if its axles and wheel spacing were suitable. The schedule's single total concealed the difference.
+
+Darel had brought the gate register. Merovan carried the inspection book. The engineer, Sovan, arrived with two assistants and a set of marked weights. He was a careful man who disliked being hurried and disliked even more being praised before his work was complete.
+
+The first test used a cart whose wheels had been measured the previous day. The cart crossed empty. The deck gave no visible movement. The assistants watched the supports and recorded the sound. The second crossing carried a partial load of stone. The driver kept to the marked centre line and stopped at the far side when instructed.
+
+The third test was cancelled.
+
+A merchant had arrived with a wagon carrying iron fittings. He argued that the load was lighter than the stone and should therefore be permitted. Sovan asked to inspect the axle spacing. The merchant refused to unload. He said the goods were valuable and the road was already costing him money.
+
+Sovan said the bridge was not obliged to accept a load merely because its owner had a deadline.
+
+The merchant threatened to complain to the governor. Darel opened the gate register and showed him the posted limit. The merchant said the limit had changed twice. Darel agreed that it had, and pointed to the dated notices. The first notice had been superseded by the second after an inspection. The old number remained visible in the register so that no one could pretend it had never existed.
+
+The merchant's driver, a woman named Sera, asked whether she could take the wagon apart and move the fittings in two smaller loads. The merchant said the delay would cost another day. Sera said the bridge would cost him longer if he broke it.
+
+They unloaded the iron into a protected store and sent the wagon across empty. The fittings would follow in smaller loads after the engineer approved the wheel arrangement. The merchant left angry, but the driver thanked Darel for keeping the decision in writing. She had been blamed before for obeying an instruction that no one later admitted giving.
+
+After the inspection, Sovan found a worn bearing surface on the downstream support. It did not require immediate closure, but it required repair before the next heavy movement. The governor's six hundred and forty loads could not all cross under the old schedule. Some would have to use the longer upper route, where the road surface was less prepared and the journey would take another day.
+
+The factor called the result a failure.
+
+Merovan called it a limit discovered before the bridge had been asked to bear more than it could.
+
+The distinction did not comfort the quarry. It did not shorten the road. It did not make the governor's deadline easier. It prevented a false number from becoming a collapse.
+
+### XI-D. The witness who would not take the coin
+
+The district's record had grown complicated enough that people began to offer Hessa gifts for making it simpler.
+
+The first was a basket of dried apples from a cart owner whose axle claim had been delayed. The second was a purse of copper from a contractor who wanted his delivery accepted before the bridge inspection. The third was a small silver clasp left on the ledger table without a note.
+
+Hessa returned the apples through the messenger who had carried them. She recorded the attempted payment in the correspondence register and placed the copper purse in the district strongbox until its owner could be identified. The clasp remained on the table for two days. No one claimed it.
+
+Neris asked whether she intended to report every gift.
+
+"Every gift connected to an open decision," Hessa said. "Not every neighbour who brings bread after a long day."
+
+He understood the distinction, though he disliked the trouble it would cause. The district was not a court with a separate treasury and a trained inspectorate. It was a handful of offices trying to keep public work from becoming private favour. A rule that treated every kindness as corruption would make ordinary life impossible. A rule that treated every unexplained payment as harmless would make the ledger useless.
+
+A witness named Pell came to clarify the purse. He had seen the contractor's clerk leave it. The contractor's clerk said the purse was a reimbursement for Hessa's travel. Hessa had not travelled at the contractor's request, and no travel allowance had been authorised.
+
+The clerk then changed his account. He said the purse was intended for the district office, not Hessa personally. There was no receipt, no order and no entry in the contractor's account.
+
+Neris summoned the contractor. He arrived with two guards and an expression of injured dignity. He said the district had mistaken a customary courtesy for an accusation.
+
+Hessa asked which custom required a payment without a record, delivered before an inspection and described differently by the man who carried it.
+
+The contractor said the district had become suspicious of everyone.
+
+Neris replied that the district had become responsible for explaining why public decisions were made. The purse would remain in the strongbox until the regional office advised how it should be returned or entered. The contractor could submit a written account. No one would accuse him of a crime on the basis of a purse alone, but no one would erase the event either.
+
+The contractor left without his guards speaking.
+
+Pell asked whether he would be required to testify again. Hessa said only if the account was formally challenged. Pell said he had no wish to be known as a man who brought trouble to powerful people.
+
+"You are known as a man who saw what happened," she replied. "The rest is a decision made by those who read the record."
+
+He looked at the ledger and asked whether the record could protect him.
+
+Hessa did not promise what she could not control. She told him the record could preserve his statement, the date, and the people who had access to it. It could not prevent a powerful man from becoming angry. Pell accepted the distinction and signed his name.
+
+The purse remained sealed. The district's work had acquired another cost: it now had to protect the witnesses whose accuracy made the accounts inconvenient.
+
+### XI-E. A hearing with no clean victory
+
+The next public hearing brought together people who had not previously sat at the same table. Maela came with Jorin. Tavin came from the quarry. Sera, the wagon driver, attended on behalf of the merchant's transport crew. The foreman and factor arrived separately. The bridge engineer sent a written report. Neris presided, with Hessa recording and Merovan answering questions about the measurements.
+
+The merchant did not attend. He sent a letter stating that the bridge restriction had caused him financial loss. He asked the district to guarantee that future limits would be issued before goods were dispatched.
+
+Sera said the request was reasonable in principle. A carrier could not plan a route around a limit that changed without notice. But she also said no notice could guarantee that an old bridge would remain safe after rain, frost or a new inspection. The merchant wanted certainty where the ground allowed only a measured risk.
+
+Maela asked whether the road authority would pay for the extra distance required when a bridge could not carry the scheduled loads. Neris said the question belonged to the governor's contract and that the district would submit it. Maela replied that every question seemed to belong to another office when the answer involved money.
+
+Tavin asked whether the quarry workers would be paid for the time spent waiting while the western cut remained closed. The factor said only if the governor's contract allowed it. The foreman said the workers had been told to remain available. Hessa asked for the written instruction. There was none. The foreman had given the order verbally after seeing the fissure widen.
+
+The room became quiet. A verbal instruction had prevented a fall, but it had left the workers without proof of the hours they had lost. The foreman admitted that he should have entered it in the register. He had been trying to keep the crew away from the face and had thought the paper could wait.
+
+Hessa did not call him dishonest. She required a supplementary statement from every worker who had been reassigned, with the foreman's certification and the factor's response. The delay would be inconvenient. It would also give the workers a record they could use.
+
+The hearing did not resolve the merchant's loss, Maela's final compensation, the quarry's waiting wages or the bridge's repair cost. It did establish who had to answer each question and what evidence was required. The people left with more work than they had brought.
+
+Jorin said the meeting had achieved nothing.
+
+Maela told him that an unanswered question was not the same as a forgotten one. The district had not given her the money. It had prevented the file from declaring that she had already received it. That was not victory. It was a boundary against a lie.
+
+Sera said she would rather have a published limit than a promise that every load could cross. Tavin said he would rather have wages for safe work than a bonus for dangerous stone. The factor said both positions would raise costs. No one disputed him.
+
+Neris closed the hearing without a declaration. The road remained under imperial authority. The district remained responsible for local maintenance. The governor's deadline remained on the order. The people who would bear its cost had begun to insist that the cost be named before it was hidden inside a total.
+
+
 ### XI. A winter instruction
 
 The governor's next instruction arrived before the harvest was complete. It required the district to maintain the road, keep the lower bridge under inspection and prepare a winter capacity return. It did not demand the six hundred and forty loads. It asked for a forecast of labour, stone, carts, grain and emergency shelter.
