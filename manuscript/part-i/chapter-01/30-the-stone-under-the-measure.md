@@ -305,7 +305,127 @@ Darric was not satisfied, but he agreed to provide a second account. He did not 
 
 The discussion did not resolve the storage question. It prevented the district from hiding the cost inside an unrelated wage line. Darric left with a copy of the clause and an appointment to submit the revised account.
 
-### XX. The incomplete count
+### XXI. The inspection after the second rain
+
+The inspector returned to the bend after the second rain had passed. He began at the lower outlet and followed the channel toward the lintel, checking whether the newly cleared opening had carried sediment or whether the water had begun to cut beneath the bank. The lower ditch held a shallow deposit. It had settled outside the outlet and had not blocked the passage.
+
+At the foundation, he compared the lintel's level with the marks taken after placement. The difference was within the recorded tolerance. The first lower course showed no movement. A damp line remained near the lower bedding, but the soil had not washed away. The temporary channel had directed most of the runoff toward the public ditch.
+
+Serran showed the inspector the exposed section of the old passage. The flow was visible beneath the lintel. He also showed the lower outlet that Merovan had found. The route between them had not been excavated in full, but the measured fall and the controlled pour supported the conclusion that the two points were connected. The report used the phrase "observed continuity", not "verified capacity".
+
+The inspector asked whether the next course could be built at once. Serran said the crew had enough accepted stone for a short section, but not enough to continue along the surveyed length. He wanted to request the next allocation before taking material from the bridge stockpile. The bridge request remained separate, and the same stone could not be counted in two projects.
+
+The inspector signed the post-rain inspection. He accepted the lower course and the drainage arrangement for the stage completed. He required the unfinished end to remain protected and asked the district to provide a more detailed quantity estimate before requesting further work.
+
+Belden asked whether the men could return the next day. The inspector said the site was stable, but the work order would decide how many shifts could be assigned. The signature was a technical acceptance, not a promise of wages or money.
+
+The rain had tested the work. It had not completed it. The lower course had held, and the next stage now had a record from which it could be priced.
+
+### XXII. The estimate that grew when measured
+
+Serran prepared the next-stage estimate with Merovan's amended survey and the quarry's accepted inventory. The first drawing had assumed a shorter retaining edge and a simpler base. The public-ground alignment was longer. The old channel required the lintel and a protected opening. The lower soil needed drainage behind the wall, and the unfinished end needed a return course to keep water from entering the backfill.
+
+He measured each part rather than applying one length to the whole work. The lower course already completed was deducted. The lintel was counted as an accepted item. The three sound blocks delivered from the quarry were entered against the first allocation. The rejected block was not counted as structural stone. The rubble that might be used behind the wall remained an estimated quantity until it was graded and approved.
+
+Belden supplied the labour estimate. It included clearing, laying, dressing, handling, drainage and inspection. He separated the skilled stone work from the general labour because the rates were different. He also included the time needed to preserve the public footpath while the wall rose. He did not include the hours of men who had not been assigned.
+
+Aven reviewed the calculation and found that the same timber support had been listed once as a purchase and again as a hire. He removed the duplicate and added a note that the support would be returned to the store after the foundation was closed. The correction reduced the estimate but did not change the work required.
+
+Darric's storage request remained outside the stone quantity. His account would be examined under the materials contract. The ferry rope was not included. The bridge capital request was not included. Arven's compensation and the widow's wages were not included. Neris insisted that each file remain attached only as background where it helped explain a delay, not as a source of money for the wall.
+
+The estimate was longer than the original sketch had suggested and more exact about what the district needed. Serran sent it to the regional engineer and requested a second-stage release. He did not write that the office had to approve the full wall. He asked for the amount needed to reach the next safe stopping point.
+
+### XXIII. The widow asks for a witness
+
+The regional wage examiner requested the widow's presence for a short statement about the old distribution account. She came with her wooden box and asked whether the former foreman would be present. Aven said he would be asked to attend separately so that each statement could be taken without one person shaping the other's memory.
+
+The examiner began with the dates on the work order. He asked when the widow's husband had worked, how often he had returned home with money and whether she remembered any advance from the foreman. She answered carefully. She remembered two payments in coin and one occasion when her husband said the foreman would settle the balance after the next delivery. She could not give an exact amount for the first two payments. She had not kept a household ledger at the time.
+
+The examiner asked whether she claimed that no payment had ever been made. She said no. She claimed that the amount shown as received did not match the hours she could prove and that the foreman's book did not explain the difference. She did not want the district to pay an invented sum. She wanted the missing portion traced or a reasoned decision that could be appealed.
+
+Aven produced the crew sheet, the treasury transfer and the foreman's partial book. The examiner compared the dates. One week was fully supported; another had a signed total but no individual distribution. The deceased worker's name appeared in the hours column but not in the surviving payment note. The examiner asked the foreman to produce the names of two workers who had witnessed the distribution.
+
+The widow asked whether she would be expected to find those witnesses herself. The examiner said the office would contact them from the list. She would be informed if further evidence was required. He recorded the answer in the minutes.
+
+When the statement ended, she checked the summary and corrected one date. She signed only after the correction was made. The examiner did not promise when the remaining balance would be paid.
+
+Outside the room, she told Aven that the conversation had been fairer than the earlier letters because she could see what remained uncertain. It had not returned the missing coin. It had identified a line of inquiry and the people responsible for following it.
+
+### XXIV. A hedge is not a receipt
+
+Arven received the regional assessor's preliminary view on the earlier field damage. The assessor accepted the cost of replacement plants, stakes and labour, and recognised that the missing hedge had provided shelter. The proposed allowance covered a limited period before replacement planting could offer similar protection. The report did not accept an open-ended claim for all future crop effects.
+
+Arven read the explanation with the district inspector. He said the office had understood the physical loss but treated the time needed for recovery as though it ended at a fixed date. A hedge did not become useful because a payment calendar said it should. The replacement plants would grow at the pace allowed by soil, rain and care.
+
+The assessor's representative replied that compensation needed a measurable basis. The district could not pay every future loss as if it were certain. Arven said he had not asked for every future loss. He had asked the office to recognise that the replacement would not immediately perform the same work.
+
+They walked the field again. The remaining hedge was uneven. A gap near the boundary let wind move across the young plants. The assessor measured the distance from the gap to the nearest crop row and recorded the direction of the prevailing wind as described by the farmers. He did not claim that the field's entire yield had been reduced by the missing section.
+
+Arven agreed to accept the replacement planting amount as an interim payment if the file remained open for the shelter-loss allowance. The inspector wrote that the acceptance was partial, not a final release. Arven signed beneath that wording and kept a copy.
+
+The district could now order plants and stakes without treating the earlier claim as finished. Arven chose the species and spacing that matched the surviving hedge. He would not accept a cheaper row that grew quickly but failed to provide the same boundary and shelter.
+
+The plants would be delivered after the next suitable planting window. The interim payment had not yet reached his hands. He had a signed assessment and a remaining question, not a completed repair.
+
+### XXV. The ferry reopens by stages
+
+Iven's replacement rope arrived with a timber guide and two lengths of protective leather. He inspected the line along its full length before taking it to the landing. The strands were sound and the splices were properly made. The guide required a small adjustment to fit the landing post, and the work could not be completed while the river was running high.
+
+He closed the crossing for another morning and hired two men to help fit the guide. They removed the worn piece of timber and found that the post beneath it had softened around an old fastening. Iven rejected the first replacement bolt because it was too short to take the load safely. The supplier brought a longer one from the lower store.
+
+By afternoon the guide was fixed and the rope passed through without catching. Iven tested it with an empty boat, then with a small load of timber placed low and centrally. He did not open the ferry to livestock until the inspector had watched the test. The first animal crossing took place the next day under a reduced load.
+
+Soren booked a salt delivery and paid the published fare. He had lost a portion of the market week, but the rope now moved smoothly through the new guide. Iven warned him that the ferry would still close when the river exceeded the marked level. The new equipment reduced one risk; it did not alter the current.
+
+Hessa added the reopening date to the traffic report. She did not enter the ferry's fare as toll revenue. Daren read the notice at the market and said the crossing had become more reliable, though it was still slower than the road when the bridge was open.
+
+Iven placed part of the new fares in a repair reserve. The guide would need inspection, and the rope would need to be turned before the worn section returned to the landing. He had gained a busier service and accepted the cost of keeping it safe.
+
+### XXVI. The meeting of carters
+
+The road office held a meeting at the lower store after Daren submitted the six household receipts. The meeting was not a council and had no authority to change the tariff. Neris invited carters, merchants and household representatives to explain how the base charge and bridge restriction affected their journeys. Hessa recorded the statements. Serran attended only to answer questions about the work site.
+
+Daren showed the receipts and the quantities carried. He argued that a small household load paid a larger share of its value than a merchant's full cart. One carter said the rate was predictable and that a lower base would reduce the station's maintenance income. Another said the charge was predictable only when the bridge remained open and the cart could carry its usual load.
+
+A woman from the upper cottages explained that she sometimes made two journeys because her household could not afford to hire a larger cart. The tariff charged each crossing, so the two journeys cost more than one larger load. She did not ask the district to exempt every small journey. She asked it to consider whether a household band could be verified without requiring private details about the goods.
+
+Neris explained that the tariff office had authority to amend the schedule. The district could submit a proposal with evidence, but it could not promise a result. Hessa said the station could record vehicle size and load category, but it could not determine a household's income. The participants agreed that the study should use receipts and measured loads, not personal declarations about poverty.
+
+Soren opposed a rule that would apply only to residents. Some merchants supplied the same households and would face disputes about which load counted as domestic. Daren said the proposal could apply to a defined load class rather than a person's status. The group did not settle the wording.
+
+The meeting produced three suggestions and two objections. Neris sent the minutes to the tariff office. No one signed a common petition. The participants had not become a coalition; they had provided different evidence to an authority that still had to make a decision.
+
+### XXVII. The bridge under its own limit
+
+A fresh bridge inspection found wear at one of the outer support joints. The timber had not split, but the fastening had loosened enough to require attention. The inspector closed the span to carts for a short period while the joint was secured. Pedestrians crossed only under supervision.
+
+The repair used timber already approved in the bridge maintenance account. It did not use material from the retaining-edge allocation. The crew fitted a new fastening, checked the joint and tested the span with a measured load. The bridge reopened under the existing limit, not an increased one.
+
+Merchants who had arranged road deliveries waited at the lower approach. One chose to unload and use pack animals. Another paid for storage. Soren continued to use the ferry for salt. None of the choices was costless, and none could be entered as a universal recommendation.
+
+The bridge inspector's report stated that the structure remained serviceable under restrictions and needed capital work to address the repeated wear. The report did not estimate an unlimited service life. It asked the regional office to decide whether to fund a substantial repair or replace the temporary span.
+
+Neris attached the report to the capital request and sent a copy to the treasury. He did not move money from the wall order. Serran asked whether the road and bridge could be scheduled together if both were eventually funded. Neris said the regional office could coordinate the work, but the district could not assume that approval.
+
+At Hollow Mile, Hessa posted the closure date and reopening time. The collection total fell for that day. The traffic sheet explained why. The station's books remained accurate, even though the road users had taken other routes.
+
+The bridge carried another permitted cart the next morning. Its load remained measured, and the watchman remained at the approach. The crossing was open. It was not complete.
+
+### XXVIII. The household's calculation
+
+In the upper cottages, Maela and Tella compared the cost of collecting water from the farm well with the time needed to reach it. The lower path remained open, but the retaining-edge works had narrowed the easiest approach. The temporary footpath saved the dangerous section beside the trench, yet it added distance and forced anyone carrying a full jar to slow down where the boards changed level.
+
+Maela had begun keeping two household notes. One listed the water received and the source from which it came. The other listed the time and cost of each journey to the market. She did not use the notes to claim that every expense belonged to the road office. They helped her decide whether to buy a small quantity of salt now or wait until a merchant brought a larger load.
+
+Tella said a neighbour had complained that the new footpath was a public improvement for which no one had asked. Maela said the path had been there before the wall. The district had not created the need to use it; the trench had made the old route unsafe for a time. She did not know whether the temporary boards would remain after the wall was finished.
+
+They walked the route together and found that one board had loosened at its lower end. Tella reported it to Belden rather than laying a stone against it herself. Belden inspected the board, replaced the fastening and entered the hour against the temporary path task. He did not charge the repair to the retaining-wall stone quantity.
+
+On the return, Maela passed the account board at Hollow Mile. The latest notice stated that the lower course had passed its post-rain inspection and that the next-stage estimate had been sent. It did not give a completion date. The bridge remained restricted.
+
+At home, she added the journey time to her household note. She did not describe the road as better or worse in a single sentence. The footpath was safer than the unguarded edge beside the trench, and longer than the route she had used before. The well still supplied the drinking water. Each change had a cost that could be written down, though not all costs belonged in the toll ledger.
+
+### XXIX. The incomplete count
 
 At the end of the authorised shifts, Aven counted the material used in the lower course and compared it with the original estimate. The wall had consumed more carefully selected stone than the first sketch allowed because the public-ground route was longer and the drainage passage required a special lintel. The rejected block had not been wasted entirely; it had been placed in the rubble account for possible low-pressure use, subject to inspection.
 
