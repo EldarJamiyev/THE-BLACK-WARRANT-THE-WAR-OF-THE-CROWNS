@@ -820,3 +820,755 @@ The hill remained.
 The road remained.
 
 Neither belonged entirely to the other.
+
+---
+
+### XIV. The kiln's second life
+
+Heddan did not rebuild his kiln.
+
+He spent two days clearing the spoiled charcoal and three more repairing the collapsed wall. On the fourth morning, Lysa found him sitting beside the empty hearth, turning a piece of broken clay in his hands.
+
+"You have not fired it," she said.
+
+"It will not draw."
+
+"You have not repaired the lower vent."
+
+"I know."
+
+"Then how do you know?"
+
+Heddan set the clay down.
+
+"Because I know what a kiln costs when it fails. I cannot afford another load lost."
+
+Lysa sat on the opposite log.
+
+"The wall can be rebuilt with the old clay and a little new earth. The vent needs a stone throat. I can help."
+
+"With what?"
+
+"With labour."
+
+"Labour does not buy the clay."
+
+"We can use the bank clay above the old track."
+
+"That is the road's bank."
+
+"The engineer said the cut can be widened where the stone is exposed."
+
+"Did he say we could take it?"
+
+"No."
+
+Heddan gave her a tired look.
+
+"Then we have learned nothing."
+
+Lysa stood.
+
+"Come and ask him."
+
+Heddan shook his head.
+
+"I have asked enough people."
+
+"Then ask once more, with me beside you."
+
+He looked at the broken kiln.
+
+"My daughter has started asking when we will have bread again. She is six. She thinks the kiln is a cupboard that should always be full."
+
+"Then let us show her how it is repaired."
+
+Heddan did not answer. Lysa left him with the clay shard.
+
+That afternoon, Mira came to Lysa's shed. She carried a small basket of roots and asked whether her father would be able to make charcoal again.
+
+"Yes," Lysa said.
+
+"When?"
+
+"When the kiln is repaired."
+
+"Why hasn't he repaired it?"
+
+"Because he is afraid it will fail again."
+
+Mira considered this.
+
+"Does a kiln get frightened?"
+
+"No."
+
+"Then why is he?"
+
+Lysa knelt to the child's height.
+
+"Because people remember what it costs when something breaks."
+
+Mira looked at the basket.
+
+"Can I help?"
+
+"You can carry the small stones."
+
+The child nodded as if she had been given a serious duty.
+
+The next morning, she brought a basket of stones to the kiln. Heddan watched her set them in a line. He said nothing for a long time. Then he picked up the first stone and placed it beside the vent.
+
+"Not there," he said. "Here."
+
+Mira moved it.
+
+The work began.
+
+---
+
+### XV. The charcoal account
+
+The road office's advance did not cover the labour used to repair the spring channel. Sella brought the matter to Rusk at the camp. She carried her list of names and days, the receipt for the timber and a small piece of the red-stained sediment sealed in a jar.
+
+Rusk read the list.
+
+"The payment was an advance."
+
+"It was a partial payment."
+
+"The remainder depends on the timber quota."
+
+"The work was not timber quota. It was drainage repair."
+
+"It was performed under the road order."
+
+"Then pay it under the road order."
+
+Rusk put the list down.
+
+"The office has to reconcile the account."
+
+Sella placed the jar on the table.
+
+"Then reconcile this."
+
+Rusk looked at the sediment.
+
+"What is it?"
+
+"The spring."
+
+"It is earth."
+
+"It is the water your crew sent through our channel."
+
+He did not touch the jar.
+
+"I did not order the ditch cut."
+
+"You ordered the timber."
+
+"I ordered the road work."
+
+"And the road work changed the water."
+
+Rusk leaned back.
+
+"You think I can pay every household because a ditch was dug?"
+
+"I think you can pay the people who repaired it."
+
+"Where would the money come from?"
+
+"From the road account."
+
+"The road account is already short."
+
+"Then it was short before you sent us the order."
+
+Rusk's expression hardened.
+
+"You are accusing the office of theft."
+
+"No. I am asking you to pay for work you accepted."
+
+He looked at the list again.
+
+There were twenty-three names. Some had given a day. Others had given only an hour. The total was small compared with the cost of the bridge works, but it mattered to the people who had carried the stone.
+
+Rusk asked the clerk to check the hours.
+
+Sella waited.
+
+The clerk found one discrepancy. A household had been counted for two days when it had worked one. Sella corrected the line herself.
+
+Rusk watched her.
+
+"You could have left that."
+
+"Then the rest would be questioned."
+
+He gave the list back.
+
+"I will authorise the balance for the drainage labour. The timber quota remains."
+
+Sella picked up the jar.
+
+"Then we have settled one account."
+
+"Not the whole dispute."
+
+"I did not say we had."
+
+She left with no satisfaction in her face. The payment would help, but the settlement still had to decide how much wood it could give without damaging its own winter.
+
+---
+
+### XVI. The price of a tree
+
+The forest meeting took place on the slope.
+
+Lysa asked each household to identify the trees it could spare, the trees it needed for fuel and the trees that should not be touched. The exercise quickly became an argument.
+
+The charcoal burners wanted deadwood and coppice. The carpenters wanted straight trunks. The road office wanted long braces. The shepherds wanted shade and shelter for their animals. The households below the spring wanted the root line protected. The people who lived near the upper ridge wanted the dead trees removed because falling branches damaged roofs.
+
+There was no single forest use that satisfied everyone.
+
+A man named Varo argued that the settlement should sell the upper timber while the road office was still paying.
+
+"Next year they may take it without payment," he said. "Better to get something now."
+
+Lysa asked him which trees he meant.
+
+"The marked stand."
+
+"That is above the spring."
+
+"Then leave the spring trees and take the rest."
+
+"Which rest?"
+
+"The ones the surveyor marked."
+
+"The surveyor marked them before he knew the water ran beneath them."
+
+Varo shrugged.
+
+"Then mark them again."
+
+Perrin spoke.
+
+"If we cut the upper stand, the slope will open."
+
+"Not all of it."
+
+"Enough."
+
+"You think your mother can keep every tree?"
+
+"No," Perrin said. "I think we should know which trees we are losing."
+
+Varo looked at him.
+
+"Knowing does not fill a storehouse."
+
+"Neither does a bare hill."
+
+The argument continued. Lysa let it run until people began repeating themselves.
+
+Then she asked the shepherds to speak.
+
+They explained that the upper trees protected a winter path from the wind. If the stand was cut, snow would drift across the track and bury the lower gate. The carpenters said the same trees had the straightest trunks. The charcoal burners said the lower coppice could be cut in rotation, but only if they were allowed to manage the regrowth.
+
+A plan began to emerge, though no one called it one.
+
+The settlement would divide the forest into working sections. Deadwood could be collected from the upper slope. The lower coppice could be cut in rotation. The spring line and the ridge shelter would remain untouched. The road office could receive a limited quantity of timber from the stormfall and from trees already marked for removal because of disease or damage. Every cut would be inspected by two local burners and one road representative.
+
+Varo objected that the process would take too long.
+
+Lysa answered, "Then the road can wait for a tree to be chosen."
+
+---
+
+### XVII. The foreman's winter
+
+Rusk returned to the camp after the meeting and found his younger brother waiting outside the storehouse.
+
+The brother's name was Damas. He had been hired to haul stone but had not received his last two payments. He wanted to leave the road works and return to their father's farm.
+
+Rusk told him to wait until the account was settled.
+
+Damas laughed.
+
+"You have told me that for a month."
+
+"The office has not paid the camp."
+
+"Then why should I keep working?"
+
+"Because if everyone leaves, the bridge stops."
+
+"The bridge stopped before I arrived."
+
+Rusk looked at him.
+
+"Do you think I do not know that?"
+
+Damas lowered his voice.
+
+"You have spent your life telling other people to do what the office requires. Now the office will not pay you. What do you do?"
+
+Rusk did not answer.
+
+He had been appointed foreman because he could keep men working when supplies were short. He had believed that discipline was the only thing between a road crew and disorder. The men under him had families, debts and winter stores. He had used the language of necessity because he had thought it would make the work possible.
+
+Now he had to explain to his brother why the same necessity did not put food on their table.
+
+"I will go to the provincial clerk," he said.
+
+"And if he refuses?"
+
+"I will return."
+
+"That is not an answer."
+
+"It is the one I have."
+
+Damas walked away.
+
+Rusk remained outside the storehouse. He looked toward the hill. The road was still open, the bridge still unfinished and the spring still under test. He had not intended to damage the settlement. He had intended to keep the work moving. The distinction did not restore the water.
+
+---
+
+### XVIII. The engineer's second map
+
+Arven drew a new map of the slope.
+
+It included the spring channel, the root line, the drainage ditch, the road, the stormfall trees and the upper shelter stand. He asked Lysa to mark the places where water appeared after a long dry spell. She marked seven.
+
+The younger engineer measured each point. This time he did not argue when she gave him a landmark instead of a distance. He asked her to show him the ground, then took his measurements.
+
+They discovered that the spring had two feeders. One came from the upper seam. The other entered from beneath the old oak. The road ditch had disturbed the first, but the second remained clean.
+
+The settlement could not rely on the lower stream alone. It needed both feeders.
+
+Arven proposed a stone-lined channel around the disturbed section and a small settling basin where sediment could collect before entering the spring. The basin would need to be cleared after heavy rain. The work would be local, not a permanent road crew duty.
+
+Lysa asked who would clear it.
+
+"The settlement."
+
+"Which households?"
+
+"Those who use the water."
+
+"That is not enough. The upper households use the road more than the spring. The lower households use the spring more than the road. The charcoal burners work near the channel. The road crew caused the disturbance."
+
+Arven nodded.
+
+"Then the labour should be shared by use and responsibility."
+
+"How do you measure responsibility?"
+
+He looked at the map.
+
+"Not with a ruler."
+
+They discussed the matter until dusk. The eventual arrangement was imperfect: the road office would pay for the initial basin and stone lining; the settlement would maintain it; the road crew would clear it after any work above the spring; and the households would rotate inspection after heavy rain. The agreement had no grand language. It had names, duties and a date for the first inspection.
+
+Lysa signed as witness.
+
+She did not sign because she trusted the office. She signed because the basin would be built.
+
+---
+
+### XIX. A house that had to choose
+
+Sella's roof was repaired, but her household still owed money for the beams. The road office's payment covered the drainage labour, not the charcoal delivery. She had to decide whether to sell her goat or accept a contract to burn charcoal from the lower coppice.
+
+The goat provided milk. It also ate the winter hay that her household could not spare.
+
+Her daughter, Edda, wanted to keep it.
+
+"If we sell the goat, there will be no milk," she said.
+
+"If we keep it, there may be no hay."
+
+"We can feed it leaves."
+
+"In winter?"
+
+Edda looked toward the shed.
+
+Sella asked Lysa for advice.
+
+Lysa could not give her an answer. She could lend money, but that would move the debt from one household to another. She could offer wood, but Sella needed coin. She could tell her to refuse the contract, but she would not be the one whose roof had leaked.
+
+"Can the road office pay before the next market?" Sella asked.
+
+"Rusk said the account was authorised."
+
+"That is not a date."
+
+"No."
+
+Sella looked at the goat.
+
+"I will sell it."
+
+Edda began to cry.
+
+Sella knelt and held her.
+
+"We will buy another when the account is settled."
+
+"When?"
+
+"I do not know."
+
+The goat was sold two days later to a farmer from the lower valley. Edda watched it leave. She did not speak to Lysa when she came to collect the empty feed basket.
+
+Lysa left the basket at the door and walked away.
+
+Some bargains were necessary. That did not make them painless.
+
+---
+
+### XX. The charcoal fire
+
+Heddan's kiln was ready again.
+
+The new vent had been built from stone. The wall was thicker, and the earth covering had been mixed with clay from the upper bank. Lysa inspected the draft. Perrin checked the lower channel. Mira carried the small stones she had gathered.
+
+Heddan lit the kiln at dawn.
+
+The first smoke rose in a thin line. It drifted toward the ridge, then settled. The draw held. The heat spread evenly through the chamber.
+
+Heddan watched for an hour without moving.
+
+At midday, he sent Mira home.
+
+"Why?" she asked.
+
+"Because the smoke is steady."
+
+"Does that mean it is good?"
+
+"It means we wait."
+
+She frowned.
+
+"Everything waits."
+
+Heddan smiled.
+
+"Yes. But some things are worth waiting for."
+
+The kiln burned through the afternoon and into the night. At dawn, Heddan sealed the vents. The charcoal would cool for two days before he opened it.
+
+He sat beside Lysa.
+
+"If it works, I can make a smaller load for the market."
+
+"Good."
+
+"It will not pay the debt."
+
+"No."
+
+"But it will keep the kiln alive."
+
+Lysa nodded.
+
+Heddan looked at the hill.
+
+"I thought I had lost everything."
+
+"You lost a load."
+
+"I lost the money for the roof."
+
+"Yes."
+
+"I lost the week."
+
+"Yes."
+
+He looked at her.
+
+"You do not comfort people very well."
+
+"I do not want to lie to you."
+
+He laughed.
+
+"Then stay until the kiln opens."
+
+---
+
+### XXI. The second test
+
+The next water sample was taken after a hard rain.
+
+Arven insisted that the first flush be allowed to pass before the sample was collected. The settlement watched the channel. The settling basin filled with red sediment, but the spring water remained clear.
+
+The sample was sent to the provincial station.
+
+The result came back four days later. The water met the station's stated limits for household use. The report recommended regular inspection of the basin and another test after the next major storm.
+
+The settlement gathered at the well.
+
+Sella filled a cup and drank.
+
+Heddan drank after her. Perrin filled a jar for the lower cottages. Lysa waited until everyone had taken a little.
+
+The water tasted of stone and cold.
+
+It was not the same as before. Perhaps it never would be. But it was usable, and the channel had held.
+
+Arven read the report aloud.
+
+When he finished, Varo asked whether the road office would now be allowed to cut the upper stand.
+
+"No," Lysa said.
+
+"The water is safe."
+
+"The spring is safe because the ditch was changed."
+
+"The road still needs timber."
+
+"Then it can take the stormfall and the agreed coppice."
+
+"That is not enough."
+
+"Then the road will need to find another hill."
+
+Varo shook his head.
+
+"You speak as if the forest belongs to you."
+
+"It belongs to no one household. That is why we have to decide together."
+
+He looked around the gathering. Several people nodded. Others remained uncertain. The agreement was not unanimous, but it was clear enough to guide the next cut.
+
+---
+
+### XXII. The inspection after rain
+
+The first inspection took place three days later.
+
+Two charcoal burners, one road worker and the younger engineer walked the channel. They cleared leaves from the basin, checked the stone lining and measured the water at the lower outlet. The road worker found a crack near the culvert and marked it for repair.
+
+Lysa asked whether the road office would send a crew.
+
+The engineer said it would.
+
+"Before the next rain?"
+
+"I will request it."
+
+Sella looked at him.
+
+"Request it before the rain."
+
+The engineer smiled.
+
+"I will."
+
+They found that the old oak's roots had shifted slightly, but the trunk remained sound. The stormfall wood had been removed without opening the bank. The upper shelter stand was untouched.
+
+The inspection took less than an hour.
+
+The settlement recorded the result in the chapel book. It was not a grand archive. It was a simple account of what had been checked, what had failed and who would return.
+
+The next inspection would be after the next heavy rain.
+
+---
+
+### XXIII. What Perrin carried
+
+Perrin had been offered a place with the road crew.
+
+The work was paid more reliably than charcoal burning, and the foreman had noticed that he understood the slope. He could become a drainage hand, perhaps an assistant to the surveyor. The work would take him away from Vey Hollow for weeks at a time.
+
+Lysa did not tell him what to choose.
+
+He asked her whether she wanted him to stay.
+
+"I want you to choose with your eyes open."
+
+"What does that mean?"
+
+"It means you know what the road takes and what it gives."
+
+"It gives coin."
+
+"Sometimes."
+
+"It gives work."
+
+"Sometimes."
+
+"It gives a chance to learn."
+
+"Yes."
+
+"And the forest?"
+
+"The forest will be here."
+
+"Will it?"
+
+Lysa looked at the upper stand.
+
+"Not if we do not care for it."
+
+Perrin sat beside her.
+
+"If I leave, who watches the spring?"
+
+"Other people."
+
+"Who?"
+
+"Heddan. Sella. The shepherds. The people who use it."
+
+"They have their own work."
+
+"So do you."
+
+He looked at his hands.
+
+"I do not want to spend my life arguing with foremen."
+
+"Then learn enough to make them listen before the argument."
+
+He smiled faintly.
+
+"That sounds like you."
+
+"It is not advice. It is what I wish I had known."
+
+Perrin accepted the road crew place for one month. He would work on the upper drainage, learn the engineer's methods and return before the winter cut. He did not promise to stay forever.
+
+Lysa watched him leave the next morning.
+
+She felt pride and fear together. The hill had taught him to read water. The road might teach him how to move it. It might also teach him to forget who drank from it.
+
+She hoped he would remember.
+
+---
+
+### XXIV. The foreman's account
+
+Rusk sent the final payment for the drainage labour.
+
+It arrived in a small leather purse with a receipt. The sum was correct. Sella counted it twice and signed. Heddan received a smaller payment for the stormfall charcoal. The road office still owed the settlement for the earlier timber delivery, and the next quota remained unsettled.
+
+Rusk came to the meeting shed without guards.
+
+He told the settlement that the bridge stores needed more charcoal and that the road crew would require timber before winter. He proposed a new contract with a fixed price, a measured quantity and payment in two parts: one before cutting, one after delivery.
+
+Sella asked whether the first payment would be made before the axes were issued.
+
+"Yes."
+
+"Will the spring boundary be attached to the contract?"
+
+"Yes."
+
+"Will the road crew inspect each marked tree with the local burners?"
+
+Rusk hesitated.
+
+"That will slow the work."
+
+"Then it will take the time it takes."
+
+He looked toward Lysa.
+
+"Can you provide the inspection?"
+
+"I can provide two people. I cannot provide the whole settlement."
+
+Rusk nodded.
+
+The contract was not accepted that day. The households wanted to inspect the price and quantity. But the terms were different from the earlier order. They had been shaped by the dispute, the damaged water and the work that followed.
+
+As Rusk left, Damas waited near the door.
+
+He had received his wages. He had not yet decided whether to return to the farm.
+
+"Did you pay them?" he asked his brother.
+
+"Yes."
+
+"All of them?"
+
+"All who worked."
+
+Damas nodded.
+
+"Then perhaps the road can be built."
+
+Rusk looked at the hill.
+
+"Perhaps."
+
+---
+
+### XXV. The hill after the work
+
+The season changed slowly.
+
+The spring ran clear. The settling basin collected leaves and red sediment. The road ditch held through two storms. The lower coppice was marked for rotation. The stormfall timber was divided between the road stores and the charcoal burners. Heddan opened his kiln and found a usable load. It was smaller than he had hoped, but it was enough to keep his household from selling its tools.
+
+Sella bought a young goat in the next market. It was not the same animal, and Edda did not love it at once. She named it after the one that had been sold. Sella let her.
+
+Perrin returned from the road crew with new knowledge and a small scar on his wrist. He had learned to set a culvert, read a slope and recognise the sound of water moving beneath packed earth. He had also learned that the road office could be as careless with its own workers as it was with a settlement's spring.
+
+He told Lysa that one of the crew had been sent to clear a blocked drain during a storm and had nearly been swept into the ditch.
+
+"Did he refuse?" she asked.
+
+"No. He thought the work would be quick."
+
+"Was it?"
+
+"No."
+
+Lysa looked at him.
+
+"Then remember."
+
+He nodded.
+
+The hill did not become safe forever. No hill did. Roots would die, storms would come, trees would fall and water would find new paths. The settlement had not defeated nature or the road office. It had learned where to watch, what to protect and which bargains it could not afford to accept blindly.
+
+On the evening of the first cold wind, Lysa walked to the spring.
+
+The water moved beneath the roots and entered the channel. It passed the stone lining, crossed the basin and ran toward the cottages. She knelt and touched it.
+
+Perrin came up behind her.
+
+"Clear?" he asked.
+
+"Clear."
+
+"Safe?"
+
+"For now."
+
+He stood beside her.
+
+The road lay beyond the trees. Its surface had been repaired. Wagons moved along it, carrying iron, meal, rope and the wages that kept the crews working. The road was useful. It connected settlements and carried help when help could arrive. It also carried orders, demands and men who did not know the ground beneath their wheels.
+
+Lysa rose.
+
+"Come. The water will be here tomorrow."
+
+They walked home together.
+
+Behind them, the spring continued to run.
