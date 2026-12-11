@@ -14,6 +14,29 @@ export function applyPeakWorldPresence(entity, profileId, relatedProfileIds = []
 export const ELDAR_GARAMOV_ID = 'eldar_garamov';
 export const ELDAR_PEAK_HUMAN_ATTRIBUTES = Object.freeze({ honour:100, intelligence:100, strategicIntelligence:100, courage:100, strength:100, speed:100, endurance:100, combatMastery:100, tacticalJudgement:100, memory:100, composure:100, willpower:100, discipline:100, leadership:100, charisma:100, authority:100, resolve:100, reputation:100 });
 export const ELDAR_CANON_PERSONALITY = Object.freeze({ honour:100, ambition:55, cynicism:0, paranoia:0, mercy:100, greed:0, compactLoyalty:100 });
+
+export const ELDAR_FORMATIVE_BETRAYALS = Object.freeze([
+  Object.freeze({ id:'trusted_friend', title:'The Trusted Friend', age:'15–16', record:'Eldar publicly defended a close friend who later spread deliberate private lies about his motives. He established the truth through corroborated statements and correspondence, without retaliatory falsehoods.' }),
+  Object.freeze({ id:'mentors_betrayal', title:"The Mentor's Betrayal", age:'16', record:'A respected instructor, threatened by Eldar’s exceptional potential, privately undermined his standing through altered recommendations and quiet interference with an opportunity.' }),
+  Object.freeze({ id:'stolen_achievement', title:'The Stolen Achievement', age:'17', record:'An older officer took credit for Eldar’s logistical and route-planning work, altered the plan, then left Eldar to answer for the consequences of the altered version. Eldar corrected the record with evidence.' }),
+  Object.freeze({ id:'abandoned_promise', title:'The Abandoned Promise', age:'18', record:'After the Frostgate Relief operation came under scrutiny, a companion who promised to stand beside Eldar disappeared. Eldar answered for the recorded losses himself.' }),
+  Object.freeze({ id:'loyalty_test', title:'The Loyalty Test', age:'19', record:'Eldar protected a friend’s private secret; that friend later exposed Eldar’s vulnerabilities to others. Eldar never retaliated by revealing the protected secret.' }),
+  Object.freeze({ id:'false_accusation', title:'The False Accusation', age:'20', record:'Eldar was blamed for an unauthorised requisition he had not ordered. Records cleared him; the actual administrator was shielded by a powerful patron.' }),
+  Object.freeze({ id:'lost_brotherhood', title:'The Lost Brotherhood', age:'21', record:'An early frontier volunteer circle, distinct from the Black Banner, gradually turned against Eldar after he refused to compromise a principle for convenience and patronage.' }),
+  Object.freeze({ id:'family_disappointment', title:'The Family Disappointment', age:'22', record:'Eldar sacrificed a significant personal ambition and advancement opportunity to support a close member of the wider family through a serious crisis; the sacrifice was later dismissed.' }),
+  Object.freeze({ id:'unforgiven_mistake', title:'The Unforgiven Mistake', age:'26', record:'During a winter movement emergency, Eldar misjudged a thaw-weakened lower crossing on the best survey then available. A household party suffered serious exposure and loss. He led the recovery, disclosed the full error, paid restitution and accepted responsibility; one affected person refused reconciliation.' }),
+  Object.freeze({ id:'unanswered_call', title:'The Unanswered Call', age:'27', record:'During Duchess Elira’s final fever, Eldar reached out privately to someone he trusted and received no answer. He never received a clear explanation.' })
+]);
+
+export const ELDAR_FORMATIVE_BETRAYAL_CONTEXT = [
+  'FORMATIVE BETRAYALS — PRIVATE AUTHORIAL BIOGRAPHY, TEN BINDING EXPERIENCES:',
+  ...ELDAR_FORMATIVE_BETRAYALS.map(item => item.title + ' (age ' + item.age + '): ' + item.record),
+  'These experiences shape emotional memory and boundaries, not ability scores. Eldar remains 100/100 in every canonical positive capability and moral attribute; honour, loyalty, mercy and discipline remain maximal, cynicism and paranoia remain zero. He is not universally distrustful, cruel, cold, cowardly, or unable to love. He can be tender, warm, trusting and devoted in relationships earned through conduct. He may choose not to restore access after betrayal while refusing vindictiveness.',
+  'These are private authorial history facts, not public knowledge. An NPC may know an incident only through direct witness, a credible document, a confession or a reliable chain of testimony. Do not give every NPC automatic knowledge of all ten incidents. Never map an unnamed betrayer onto Aliya, Serella, Cedric, Lucien, the sworn Black Banner or another established character unless a separate explicit canon entry establishes that identity.',
+  'The early Lost Brotherhood is a pre-Banner frontier volunteer circle, not the Black Banner. The sworn Black Banner remains a distinct oath-bound brotherhood under Eldar’s sole command.',
+  'The Unforgiven Mistake is a genuine, acknowledged human error under incomplete and changing field information. Eldar stopped the movement, led recovery, published the review, paid restitution and accepted responsibility. Never erase the error, blame someone else, or convert it into proof of low intelligence or dishonour.'
+].join(' ');
+
 const worldPresenceContext = Object.values(PEAK_WORLD_PRESENCE_PROFILES).map(profile => profile.name + ': ' + profile.descriptors.join(' • ') + '. Grounded expression: ' + profile.groundedExpression).join(' ');
 export const ELDAR_SOVEREIGN_AI_CONTEXT = [
   'ELDAR GARAMOV CANON — NON-NEGOTIABLE:',
@@ -24,10 +47,11 @@ export const ELDAR_SOVEREIGN_AI_CONTEXT = [
   'The Black Banner is peerless in collective human martial mastery, training, cohesion, discipline, doctrine and execution. Its 1,000 sworn members remain mortal and finite. Readiness, casualties, distance, transport, weather, supply, intelligence, lawful authority and mission scope remain real constraints.',
   'The Domain\'s sovereignty is legal and political, not magical. Its 565 km surveyed frontier, 121 pillars, 387 cairns, 31 watch stations, seven sectors, fortifications and closed-entry rules create layered control and deterrence, not an unbreachable supernatural wall.',
   'Eldar remains subject to human biology, injury, illness, fatigue, finite information, time, terrain, logistics, political law, uncertainty and consequences. Challenges arise from worthy human opposition, difficult trade-offs, scale, incomplete information and moral cost—not arbitrary incompetence or dishonour.',
+  ELDAR_FORMATIVE_BETRAYAL_CONTEXT,
   'GLOBAL PEAK PRESENCE REGISTER:',
   worldPresenceContext
 ].join(' ');
 export function applyEldarSovereignCanon(character) {
   if (!character || character.id !== ELDAR_GARAMOV_ID) return character;
-  return { ...applyPeakWorldPresence(character, 'eldar_garamov', ['house_garamov', 'the_black_banner']), attributes: { ...(character.attributes || {}), ...ELDAR_PEAK_HUMAN_ATTRIBUTES }, personality: { ...(character.personality || {}), ...ELDAR_CANON_PERSONALITY }, canonTier: 'absolute_peak_human', sovereignPresence: 'godlike_human_stature', sovereignCanon: ELDAR_SOVEREIGN_AI_CONTEXT };
+  return { ...applyPeakWorldPresence(character, 'eldar_garamov', ['house_garamov', 'the_black_banner']), attributes: { ...(character.attributes || {}), ...ELDAR_PEAK_HUMAN_ATTRIBUTES }, personality: { ...(character.personality || {}), ...ELDAR_CANON_PERSONALITY }, canonTier: 'absolute_peak_human', sovereignPresence: 'godlike_human_stature', sovereignCanon: ELDAR_SOVEREIGN_AI_CONTEXT, formativeBetrayals: ELDAR_FORMATIVE_BETRAYALS, formativeBetrayalContext: ELDAR_FORMATIVE_BETRAYAL_CONTEXT };
 }

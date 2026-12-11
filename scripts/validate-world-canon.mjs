@@ -21,7 +21,14 @@ const eldar = (await import('../game/canon-data.js')).CANON_CHARACTERS.find(c =>
 if (!eldar) fail('Missing canonical Eldar Garamov character');
 for (const [key, value] of Object.entries(ELDAR_PEAK_HUMAN_ATTRIBUTES)) if (eldar.attributes?.[key] !== value) fail(`Eldar peak-human attribute regression: ${key}`);
 for (const [key, value] of Object.entries(ELDAR_CANON_PERSONALITY)) if (eldar.personality?.[key] !== value) fail(`Eldar sovereign personality regression: ${key}`);
-pass('Eldar Garamov absolute peak-human canon is enforced');
+if (ELDAR_FORMATIVE_BETRAYALS.length !== 10) fail('Eldar must have exactly ten canonical formative betrayals');
+if (new Set(ELDAR_FORMATIVE_BETRAYALS.map(item => item.id)).size !== 10) fail('Eldar formative betrayal IDs must be unique');
+for (const required of ['The Trusted Friend', "The Abandoned Promise", 'The Stolen Achievement', 'The Family Disappointment', "The Mentor's Betrayal", 'The Loyalty Test', 'The Unanswered Call', 'The False Accusation', 'The Lost Brotherhood', 'The Unforgiven Mistake']) {
+  if (!ELDAR_FORMATIVE_BETRAYAL_CONTEXT.includes(required)) fail('Missing canonical formative betrayal: ' + required);
+}
+if (!eldar.formativeBetrayals || eldar.formativeBetrayals.length !== 10) fail('Live Eldar character must receive all ten formative-betrayal records');
+if (ELDAR_CANON_PERSONALITY.paranoia !== 0 || ELDAR_CANON_PERSONALITY.cynicism !== 0 || ELDAR_CANON_PERSONALITY.honour !== 100) fail('Formative betrayals must not downgrade Eldar moral/personality canon');
+pass('Eldar Garamov absolute peak-human canon and ten formative-betrayal records are enforced');
 
 if (Object.keys(PEAK_WORLD_PRESENCE_PROFILES).length !== 25) fail("Expected the complete 25-entry peak-presence register");
 for (const profile of Object.values(PEAK_WORLD_PRESENCE_PROFILES)) {
@@ -50,7 +57,7 @@ const workflow = read(".github/workflows/validate-world-canon.yml");
 const archiveExperience = read("archive-experience.js");
 
 import { storyCardBridge } from "../game/story-card-bridge.js";
-import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, PEAK_WORLD_PRESENCE_PROFILES, ELDAR_SOVEREIGN_AI_CONTEXT, getPeakWorldPresence } from "../game/eldar-sovereign-canon.js";
+import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, PEAK_WORLD_PRESENCE_PROFILES, ELDAR_SOVEREIGN_AI_CONTEXT, getPeakWorldPresence } from "../game/eldar-sovereign-canon.js";
 
 if (cards.length !== 10) fail("Expected exactly 10 Core Story Cards in game/canon-data.js; found " + cards.length);
 for (const c of cards) {

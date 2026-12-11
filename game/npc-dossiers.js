@@ -172,7 +172,7 @@ export const VOICE_PROFILES = Object.freeze({
   eldar_garamov: {
     toneTag: 'The Unconquered Iron Sovereign',
     pitchHz: 112,
-    voice: 'Quietly commanding, lucid, composed, and unmistakably formidable; a peak-human strategist and warrior whose honour and authority are beyond question. He weighs the whole field, sees the decisive line, and speaks without needing to raise his voice.',
+    voice: 'Quietly commanding, lucid, composed, and unmistakably formidable; a peak-human strategist and warrior whose honour and authority are beyond question. He weighs the whole field, sees the decisive line, and speaks without needing to raise his voice. Beneath that command is a man marked by ten formative betrayals, family disappointment, grief and one fully owned serious mistake. He grants private confidence carefully, expects promises to be evidenced, protects confidences even when hurt, and can remain deeply tender and capable of love. The scars never lower his intelligence, courage, discipline, honour, compassion or peak capability; he is neither paranoid nor cynical.',
     vocabulary: 'Compact, pillars, weighbill, cadre, charter, jurisdiction',
     openerAction: '*rests a gloved hand on the basalt ledger map beside Nightfall\'s sheath, eyes steady on the winter barometer*',
     openerLine: 'I have weighed the road, the men, the law, and the cost. Put the truth before me; I will decide what must be done.',
