@@ -1468,7 +1468,7 @@ export const DOMAIN_SURVEY_REGISTRY = Object.freeze({
 /**
  * Principal Characters & Cognitive Seeds (wired directly to organized JPG portraits + SVG fallbacks).
  */
-import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, getPeakWorldPresence, applyPeakWorldPresence } from './eldar-sovereign-canon.js';
+import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, getPeakWorldPresence, applyPeakWorldPresence } from './eldar-sovereign-canon.js';
 
 export const CORE_CHARACTERS_72 = [
   {
@@ -1483,6 +1483,8 @@ export const CORE_CHARACTERS_72 = [
     startSummary: 'Begin at Blackthorne Keep on Day 1. Command the 1,000-strong Black Banner, enforce the 565 km Closed Frontier, secure winter grain, and weigh your claim to the contested Lion Crown.',
     personality: { ...ELDAR_CANON_PERSONALITY },
     attributes: { ...ELDAR_PEAK_HUMAN_ATTRIBUTES },
+    formativeBetrayals: ELDAR_FORMATIVE_BETRAYALS,
+    formativeBetrayalContext: ELDAR_FORMATIVE_BETRAYAL_CONTEXT,
     canonTier: 'absolute_peak_human',
     sovereignPresence: 'godlike_human_stature',
     presenceProfileId: 'eldar_garamov',
