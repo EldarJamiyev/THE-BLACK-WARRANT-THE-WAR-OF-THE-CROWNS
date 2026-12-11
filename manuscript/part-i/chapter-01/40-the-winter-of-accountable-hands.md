@@ -380,6 +380,105 @@ The road's costs were visible in the accounts. So were its benefits. Traders use
 
 Orell wrote that Westmere had received the wheel inspection and that the regional office had agreed to pay part of the repair. The district still had to cover the remainder. He thanked Hessa for the earlier explanation and said the annex had helped the council distinguish the cart's transfer from its return. He did not call the two districts allies. He called them offices that had learned to keep better records.
 
+
+
+### XVII-A. The second convoy and the broken trace
+
+The second convoy was smaller than the first and more difficult to move. Its wagons carried grain, lamp oil and a quantity of iron fittings intended for the command's repair stores. The upper route had been surveyed after the first passage, but the survey had not removed the shale or widened the narrow turn. It had only established the safest line through it.
+
+Merovan required the lead driver to walk the turn before loading. The driver, Hadran, objected that he had crossed it once already. Merovan said the ground had changed after the last rain. Hadran walked it and found a fresh crack above the outer wheel track.
+
+The convoy stopped. The quartermaster's messenger demanded that the movement continue. Darel asked whether the messenger had authority to overrule the route inspection. The messenger said he had authority to deliver the command's order. Darel replied that the order did not include an engineering certification.
+
+The crack was not large. A man could step across it. The danger lay in the slope above it, where water had loosened a shelf of shale. If a wagon passed close to the edge, the vibration might send stones down onto the track. Merovan marked the area and asked the guide to lead the wagons along the inner side, one at a time.
+
+The first wagon passed. The second followed after the guide inspected the ground again. The third wagon's trace broke near the turn. The wheel did not come off, but the iron fitting that held the trace to the harness snapped. The horses stopped and pulled sideways. One animal fell to its knees before Hadran cut the tension.
+
+No one was crushed. The wagon remained upright. The trace had been weakened by an earlier repair, and the cold had made the leather stiff. The break was not caused by the road alone, but the narrow turn had made the failure more dangerous.
+
+The convoy's farrier examined the horses. One had a bruised knee and could not continue under load. The quartermaster wanted the grain transferred to another wagon. The driver said the remaining animals were already at their limit. Hadran refused to overload them.
+
+Darel recorded the delay. The grain was moved to a sheltered place off the track, and the damaged wagon was secured. The command's messenger accused the drivers of wasting time. Hadran asked him to name which horse he wished to risk. The messenger did not answer.
+
+The convoy divided. Two wagons continued with the grain that could be carried safely. The remaining goods stayed under guard until a replacement trace and an additional animal could be brought from the district. The injured horse was walked slowly to the nearest shelter. The convoy lost half a day, but the grain reached the store intact.
+
+The quartermaster's complaint arrived before the drivers returned. It stated that the district had failed to deliver the full movement in one passage. Hessa attached the broken trace, the farrier's note and the route inspection. She did not claim that the road had caused every part of the failure. The old repair had been poor. The route had increased the consequence. Both facts belonged in the account.
+
+### XVII-B. The command's inventory clerk
+
+The command's inventory clerk arrived to reconcile the grain transfer. His name was Veyr, and he had a reputation for exactness that made other clerks dislike him. He brought three copies of the movement order and a list of the sacks expected at the destination.
+
+Enna opened the store and brought out the batch register. The first count matched. The second count did not. Veyr's list expected the full quantity to have arrived in one movement. The district's record showed the first portion delivered, the second portion delayed, and the damaged wagon's goods held under guard.
+
+Veyr asked whether the district had separated the grain from the oil and fittings. Enna showed him the sealed stacks. He asked whether the seals had been broken. They had not. He asked whether the sacks had been weighed after the convoy arrived. They had. He asked why the transfer receipt showed a different gross weight from the command's departure sheet.
+
+Enna explained the moisture difference and the use of current usable weight. Veyr examined the notes and requested the original receipt. Hessa provided it. He compared the signatures and found that the departure sheet had been signed before the final wagon was loaded. The command's own record therefore described a planned quantity, not a completed movement.
+
+The difference had not been created by the district. It had been present at departure.
+
+Veyr did not apologise. He amended his copy and asked Hessa to sign that she had witnessed the correction. She did so. He then asked whether the district could provide a daily balance while the second portion remained in transit.
+
+Enna said it could, but the balance would distinguish grain in the store from grain on the road. Veyr agreed. He was not trying to make the district look wrong. He was trying to prevent the command from issuing a second requisition for supplies it believed had vanished.
+
+Before leaving, he asked Hessa why the district preserved so many superseded figures. She told him that the first number explained the order, the second explained the correction, and the current number explained what could be used. If they kept only the last number, no one could discover where the difference had arisen.
+
+Veyr said his office had been criticised for the same practice. The command's officers wanted a single figure because a single figure was easy to carry into a meeting. The inventory clerks wanted the supporting sheets because a single figure could not feed a unit.
+
+He left with the corrected transfer record. For the first time, the district and the command held matching accounts of what had arrived and what remained in transit. Their agreement did not create an alliance. It removed one reason for accusation.
+
+### XVII-C. The repair crew's argument
+
+The bridge repair began after the second convoy's first portion reached the store. Sovan had selected the packing stone and marked the order in which the bearing would be unloaded, cleaned and reset. The crew included two masons, a carpenter, three labourers and a watchman. Each had been assigned a task. The work required the bridge to remain closed to loaded traffic.
+
+The carpenter, Jalen, argued that the temporary support should be placed farther downstream. The mason, Oth, said the proposed position would interfere with the bearing. Their disagreement grew loud enough that Darel came from the gate.
+
+Sovan listened to both. Jalen had noticed that the riverbed had shifted since the last repair. The support would rest on a patch of gravel rather than the compacted stone shown in the old plan. Oth had measured the bearing and believed the support could be placed safely if the base were widened. Neither man was careless. They had seen different parts of the problem.
+
+Sovan sent two labourers to probe the riverbed from the maintenance platform. The gravel layer was deeper than expected. The temporary support would need a wider base and additional timber. That would delay the repair by a day.
+
+Jalen said the delay proved his point. Oth said the original plan had not been wrong; the river had changed. Sovan told them both that the repair was not a contest over who had spoken first. The work had to account for the ground as it was now.
+
+The crew built the wider base. The carpenter checked each joint. The masons reset the packing stone and watched the bearing as the temporary load was transferred. Merovan recorded the measurements. Darel kept traffic away from the approaches. Hessa entered the additional timber and labour hours in the repair account.
+
+When the bridge reopened to permitted traffic, Sovan inspected it again under a controlled load. The bearing held. The bridge remained restricted to the posted limit, but the downstream abrasion had stopped. The repair had not made the bridge new. It had restored the condition required for ordinary use.
+
+Jalen and Oth left together. They were still arguing about the old plan, but the argument had become specific: which measurement had changed, when, and how the next inspection should record it. The crew had learned that disagreement could improve a repair if no one treated pride as evidence.
+
+### XVII-D. The household at the edge of the store
+
+The grain transfer had reduced the district reserve. A household near the lower store asked for a small allocation after its winter supply was damaged by water. The head of the household, a woman named Mara, brought a sack whose lower seam had split. The grain inside smelled of damp earth. She said the leak had come from the roof after the last storm.
+
+Enna inspected the sack. The grain was not fit for long storage, but part of it could be dried and used quickly. Mara asked for replacement grain. The store's reserve was already committed to the command's second movement and the district's emergency allowance.
+
+Neris asked whether the roof damage had been reported. Mara said she had told the store keeper two weeks earlier. The keeper had placed a bowl beneath the leak but had not entered a repair request. He believed the roof would hold until spring.
+
+The store keeper admitted the omission. He had been trying to avoid asking for materials while the bridge repair was underway. His decision had saved a small expense and caused a household to lose grain.
+
+Hessa recorded the report. The district could not replace the full amount without reducing the emergency reserve below its minimum. Neris authorised a limited allocation and a roof repair using the maintenance fund. Mara would dry the usable grain under Enna's supervision and receive enough replacement to cover the confirmed loss.
+
+Mara was angry that the district had counted her household as part of the reserve while failing to protect the store that held it. Neris did not argue. He said the keeper's omission was the district's responsibility and that the repair would be entered as a corrective action.
+
+The allocation was smaller than Mara had requested. It was larger than the store could spare under the first calculation because Enna found that some of the damp grain remained usable. They agreed on the amount together. Mara took the replacement and left the damaged sack for inspection.
+
+The next day the roof was patched. The store keeper's duty was changed so that every reported leak received an entry, even if repair had to wait. The district had learned that an emergency reserve could be reduced by a storm, a delayed repair or a decision made by a man who thought he was protecting it.
+
+### XVII-E. The report that named responsibility
+
+When the winter movement and bridge repair were complete, Hessa prepared the report for the regional office. It named the original order, the revised route, the grain received, the quantity transferred, the goods delayed, the broken trace, the injured horse, the bearing repair and the households whose reserves had been affected.
+
+The report did not describe the convoy as a success. It did not describe it as a failure. It stated that the first portion had reached the destination, the second had been delayed by a damaged trace and the route's limits, and the bridge had reopened under the existing restriction after repair. It named the decisions that had prevented a greater loss and the decisions that had caused avoidable expense.
+
+The quartermaster's office asked for a shorter version. Hessa prepared one page with the totals and attached the detailed schedule. The summary stated that the command had received the grain it could safely accept, that the remaining transfer was still accounted for, and that no household reserve had been taken under the convoy order.
+
+The regional clerk asked whether the district was blaming the command for the delay. Hessa replied that the report distinguished the command's planned quantity from the quantity actually loaded. It distinguished the old trace repair from the route conditions. It distinguished the bridge's previous wear from the new packing work. If the office wished to assign responsibility, it could do so from the evidence.
+
+Neris read the final page. He asked whether the report made the district look difficult.
+
+Hessa said the district had been difficult when it refused the unsafe crossing, when it required the store to be opened under supervision, and when it insisted that a planned quantity was not the same as a delivered one. Those decisions had inconvenienced people. The report showed why they had been made.
+
+Neris signed. The packet went under seal. The district kept its copy with the orders and receipts, not because it expected the governor to agree with every decision but because the next winter would arrive whether or not the office approved the last one.
+
+
 ### XVIII. The hands that answer
 
 On the last day of the winter account, Hessa and Neris walked through the lower store. The grain was stacked by source and intended use. The quarry stone was listed by contract. The tools had inspection marks. The bridge file was separate from the road file. The correspondence register preserved the governor's orders, the district's replies and the letters that had no official status.
