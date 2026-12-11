@@ -1,0 +1,137 @@
+# AI Context Index — The Black Warrant
+
+> **Purpose:** Give coding agents and writing assistants the smallest reliable context set for each task. This is a navigation map, not a replacement for source code or canon. Read the relevant source files, verify current implementations, and never assume a feature exists because it is described here.
+
+## 1. Start here — minimum context protocol
+
+For every task:
+
+1. Read [AGENTS.md](./AGENTS.md). It contains binding project invariants, safety rules and verification gates.
+2. Read only the relevant row(s) in **Task → files** below. Do not recursively read the repository.
+3. Search for the exact symbol, identifier, UI label or data key before opening large files. Use targeted ranges and follow imports/callers only as needed.
+4. Treat implementation as authoritative for what currently works; treat canon sources as authoritative for fictional facts. If they disagree, stop and report the conflict before silently choosing.
+5. Make the smallest additive change that preserves existing architecture and working behavior.
+6. Run the applicable verification commands in §7. Report commands actually run and their real results. Never claim an unrun test passed.
+
+**Default context budget:** AGENTS.md + this index + one primary source + directly required dependencies/tests. Expand only when a concrete dependency or unresolved conflict requires it.
+
+## 2. Authority and precedence
+
+### Project / technical rules
+1. [AGENTS.md](./AGENTS.md) — binding repository-wide invariants, workflow and tests.
+2. [GEMINI.md](./GEMINI.md) — agent entry point and skill-routing instructions; subordinate to AGENTS.md.
+3. Existing source, tests and package scripts — actual runtime behavior and supported interfaces.
+4. [Black Warrant skill router](./.agents/skills/black-warrant-router/SKILL.md) — select the smallest relevant skill set; skills are advisory only.
+
+### Fiction / continuity
+- [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) — binding Eldar and peak-presence canon.
+- [game/canon-data.js](./game/canon-data.js) — core structured canon, character records, cards and canonical data bridge.
+- [adventure-USN2mtkSgpdm-story-cards-548.json](./adventure-USN2mtkSgpdm-story-cards-548.json) — extended Story Card source; inspect relevant records, not the entire JSON.
+- [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) — political geography, realms, capitals, institutions and world reference.
+- [game/world-gazetteer.js](./game/world-gazetteer.js) — structured canonical location records.
+- [game/political-registry.js](./game/political-registry.js) — dynasties, houses, institutions, relationships and polity records.
+- [manuscript/README.md](./manuscript/README.md) — manuscript structure, word allocations, narrative endpoint and writing rules.
+- [manuscript/](./manuscript/) — expanded manuscript installments; read the chapter index and only the relevant adjacent installments.
+
+**Conflict handling:** do not merge contradictory facts by intuition. Identify the conflicting records, explain which authority applies, and update all dependent representations deliberately. Do not change a canon anchor merely to make a new scene, feature or test easier.
+
+## 3. Task → files (targeted retrieval map)
+
+| Task | Read first | Expand only if needed |
+|---|---|---|
+| Any code change | [AGENTS.md](./AGENTS.md), [package.json](./package.json) | Exact module, its imports/callers and related tests |
+| Any lore / continuity change | [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md), [README.md](./README.md) | Relevant Story Card, Atlas entry, canon-data record or manuscript chapter |
+| Eldar Garamov / House Garamov / Black Banner | [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) | [game/eldar-sovereign-canon.js](./game/eldar-sovereign-canon.js), [game/canon-data.js](./game/canon-data.js), relevant Story Card and chapter |
+| Peak-presence profiles / named Domain locations | [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) | [game/eldar-sovereign-canon.js](./game/eldar-sovereign-canon.js), [game/world-gazetteer.js](./game/world-gazetteer.js), [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) |
+| Seven Empires / capitals / Electors / political order | [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) | [game/political-registry.js](./game/political-registry.js), [game/canon-data.js](./game/canon-data.js), relevant cards |
+| World map / geography / scale / routes / terrain | [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) | [game/world-scale-manifest.js](./game/world-scale-manifest.js), [game/world-gazetteer.js](./game/world-gazetteer.js), [game/canon-data.js](./game/canon-data.js), [world-map.js](./world-map.js), relevant tests |
+| Character, dynasty, house or faction data | [game/canon-data.js](./game/canon-data.js) | [game/political-registry.js](./game/political-registry.js), [game/story-card-bridge.js](./game/story-card-bridge.js), relevant card records |
+| Story Cards / lore search / archive bridge | [game/story-card-bridge.js](./game/story-card-bridge.js) | [game/canon-data.js](./game/canon-data.js), extended JSON, [black_warrant_fandom_ultimate.html](./black_warrant_fandom_ultimate.html), [archive-experience.js](./archive-experience.js) |
+| Manuscript continuation / chapter expansion | [manuscript/README.md](./manuscript/README.md) | The target chapter's installment index and immediately adjacent installments; relevant canon records |
+| NPC reasoning / dialogue / AI providers | [AGENTS.md](./AGENTS.md), [game/eldar-sovereign-canon.js](./game/eldar-sovereign-canon.js) | Search the codebase for provider names, prompt builders, context packers and dialogue entry points; inspect only the call chain and tests |
+| Simulation / economy / logistics / parties / politics | [AGENTS.md](./AGENTS.md), [package.json](./package.json) | Search for the affected system's exported symbols and callers; inspect the smallest dependency chain and simulation tests |
+| Save / load / persistence / migrations | [AGENTS.md](./AGENTS.md), [package.json](./package.json) | Search for IndexedDB, localStorage, save schema/version, import/export and migration symbols; inspect relevant tests |
+| Game UI / Canvas2D / input / camera | [AGENTS.md](./AGENTS.md) | Search for the visible UI label, event handler or renderer; inspect owning module, styles/assets and callers |
+| Reader archive / History & Chronicle / dossier pages | [black_warrant_fandom_ultimate.html](./black_warrant_fandom_ultimate.html) | [archive-experience.js](./archive-experience.js), [chronicle-tools.js](./chronicle-tools.js), [chronicle-tools.css](./chronicle-tools.css), relevant source records |
+| World map reader interface | [world-map.js](./world-map.js) | [world-map.css](./world-map.css), Atlas, gazetteer and relevant archive integration |
+| Artwork / asset references | [assets/art/manifest.json](./assets/art/manifest.json) | The exact referenced asset and its consuming module; preserve all protected original artwork |
+| Server / local API / configuration | [server.mjs](./server.mjs), [.env.example](./.env.example) | Exact route and caller; never read or commit real secret files |
+| CI / validation / tests | [package.json](./package.json), [scripts/validate-world-canon.mjs](./scripts/validate-world-canon.mjs) | [scripts/lint-game.mjs](./scripts/lint-game.mjs), [tests/](./tests/), relevant workflow under [.github/workflows/](./.github/workflows/) |
+
+If a listed path has moved, locate it with repository search and update this index only after verifying the replacement. Do not fabricate paths or symbols.
+
+## 4. Eldar and world invariants — quick reminder
+
+- Eldar Garamov is the setting's singular absolute peak-human: every relevant positive attribute is at the human ceiling; honour, mercy, loyalty, discipline and resolve are maximal. His presence should feel godlike through credible action, reputation and consequence.
+- "Godlike", "unbreakable", "impregnable" and related peak descriptors are metaphorical/reputational, never supernatural or literal invulnerability. Eldar is not magical, immortal, omniscient or consequence-free.
+- The world is strictly non-supernatural. Faith, folklore, rumour and propaganda may exist as attributed beliefs, not objective magic.
+- The Black Banner is the foremost human combat brotherhood, but finite, mortal and subject to readiness, command, casualties, terrain, supply and mission constraints.
+- Preserve established chronology, relationships, force totals, surveyed geography, political law and campaign start state. Consult AGENTS.md and the canon files for exact values; do not rely on memory or this abbreviated reminder.
+- Never insert Eldar into events before his lifetime or move the manuscript beyond King Aldric III's final breath.
+
+## 5. Token-efficient repository search
+
+Use narrow searches before opening files. Examples:
+
+```bash
+# Find the definition and all uses of a symbol
+rg -n "SymbolName" game scripts tests
+
+# Find prompt construction / provider integration
+rg -n -i "system prompt|prompt|provider|cognitive-dialogue|dialogue context" game server.mjs
+
+# Find persistence and schema/migration code
+rg -n -i "indexeddb|localstorage|saveVersion|schemaVersion|migration|exportSave|importSave" game tests
+
+# Find a UI entry point
+rg -n -i "Visible Button Label|data-action|addEventListener" game *.html
+
+# Read a narrow range after locating line numbers
+sed -n '240,330p' path/to/file.js
+
+# Find the tests that cover a symbol or behavior
+rg -n "SymbolName|behavior phrase" tests
+```
+
+Do not dump entire directories, large JSON files, generated bundles, or artwork binaries into the prompt. For JSON, use a targeted parser/query or search exact IDs/titles and retrieve only matching records. For manuscript work, read the manuscript README, the target chapter index and adjacent installments—not every chapter.
+
+## 6. Skill routing
+
+Read [the router skill](./.agents/skills/black-warrant-router/SKILL.md), then load only the 1–3 skills needed for the current task. Examples:
+- strategic NPC AI → `.agents/skills/game-ai/SKILL.md`
+- persistence → `.agents/skills/save-systems/SKILL.md`
+- interface / HUD → `.agents/skills/game-ui-ux/SKILL.md`
+- camera / zoom → `.agents/skills/camera-systems/SKILL.md`
+- dialogue / parley → `.agents/skills/dialogue-systems/SKILL.md` (conditional)
+- RPG / combat math → `.agents/skills/rpg/SKILL.md` (conditional)
+- docs / canon specs → `.agents/skills/game-docs/SKILL.md` (conditional)
+
+Do not load unrelated skills or treat skill examples as permission to redesign the architecture.
+
+## 7. Verification and delivery
+
+Commands defined by the repository's package scripts:
+
+```bash
+npm run lint       # JavaScript syntax checks
+npm test           # simulation tests
+npm run build      # canon validation + simulation tests
+npm run verify:e2e # browser end-to-end verification (when applicable)
+npm run test:gemini-smoke # provider smoke test (requires valid configured credentials)
+```
+
+- For code changes, run `npm run lint` and `npm test`.
+- For canon, HTML, Atlas or Story Card changes, also run `npm run build`.
+- For relevant browser/gameplay changes, run the applicable E2E check where the environment supports it.
+- A credential-dependent smoke test must not be represented as passed if credentials are absent.
+- If commands cannot be run in the current environment, state that explicitly and provide the exact commands still required.
+
+## 8. Completion report format
+
+Keep the report short and evidence-based:
+1. **Changed:** exact files and behavior/content changed.
+2. **Preserved:** important architecture and canon constraints respected.
+3. **Verified:** exact commands run and their actual exit status/results.
+4. **Not verified / blocked:** any operation or test not performed, with the reason.
+
+Do not claim commits, pushes, merges, deployments, live API calls or successful gameplay unless they were actually performed and verified.
