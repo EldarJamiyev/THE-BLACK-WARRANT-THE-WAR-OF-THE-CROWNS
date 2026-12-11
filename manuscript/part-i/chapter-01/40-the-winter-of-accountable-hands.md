@@ -189,6 +189,161 @@ The survey team measured both alternatives. They recorded the uncertainty in the
 
 The survey did not settle the alignment. It made the decision more expensive and more honest.
 
+
+
+### XV-A. The night watch at the grain store
+
+The winter store had two doors, one facing the lane and one opening toward the loading yard. The lane door was for household deliveries. The yard door was for official transfers. Hessa had insisted that the two registers remain separate after the grain total was corrected. The arrangement seemed excessive until the night watchman heard the yard latch move.
+
+He was called Rusk. He had served in the district watch for twelve years and knew the sound of the gate in wind, frost and rain. On the night in question the sound was wrong. The latch lifted without the scrape that usually followed. Rusk took his lantern and called the store keeper before approaching.
+
+A man stood in the narrow space between the wall and the grain carts. He was not carrying a sack. He held a small wooden tally and wore the coat of a transport labourer. When Rusk called, the man said he had been sent to check a delivery mark.
+
+The store keeper arrived with the key. He did not open the door. He asked who had sent the man and which delivery he meant. The answer changed twice. First it was the command's grain. Then it was a household transfer. Then the man said he had only been asked to look at the latch.
+
+Rusk kept him in sight while the keeper sent for Darel.
+
+The man did not run. He said the watch was making a crime out of a mistake. Darel asked him to place the tally on the ground and step away. The tally carried a mark used by the command's transport office, but it was not a transfer receipt. It could identify a wagon or a work group. It could not authorise entry to the store.
+
+The man said a sergeant had given it to him. Darel asked for the sergeant's name. The man gave one. The name belonged to a soldier who had been transferred to another district three months earlier.
+
+By dawn, the man had admitted that a carrier had paid him to confirm whether the corrected grain stack was ready for movement. He had not entered the store. He had not taken grain. He had been asked to inspect a latch and report how many guards were on the night watch.
+
+The carrier denied hiring him. The man had no written instruction and no proof of payment. The district could not establish that the carrier had planned a theft. It could establish that someone had sent an unauthorised person to test the store's security.
+
+Neris ordered the watch schedule changed and the yard key moved to a sealed cabinet. The lane door remained available for household deliveries under the keeper's supervision. No one was to be punished on a rumour, but the incident would be reported to the regional office.
+
+The grain did not move that night. Its presence had become a matter of security, not merely arithmetic. The store keeper asked whether the district could afford another guard. Neris said it could not afford one indefinitely. They would rotate trained watchmen from the road gate and pay the extra hours from the contingency allowance, then ask the governor to reimburse the cost if the threat was connected to an official transfer.
+
+Rusk said the men would do the work. He asked that the extra hours be written down. He had learned from Harl and the quarry crew that a duty performed without a record could become a duty that had never happened.
+
+### XV-B. The woman who counted sacks by touch
+
+The grain store's senior keeper was named Enna. She had worked there long enough to recognise a sack by its weave and a batch by the way the grain settled when lifted. She did not claim that touch could replace a scale. She claimed it could reveal when a number deserved another look.
+
+The corrected total had been reached by reconciling household deliveries with the command's transfer. Yet Enna believed one stack remained wrong. The sacks along the eastern wall were heavier than the entry suggested. The difference was not great enough to be obvious from the floor. It was visible when two keepers lifted matching sacks from separate batches.
+
+Hessa asked Enna to demonstrate. They chose three sacks from the eastern stack and three from the central one. Each was weighed on the store scale. The eastern sacks were heavier by a small but consistent margin. The tags showed that they had come from a mill whose grain was still damp when delivered. The first weighing had taken place before the sacks had been opened and aired.
+
+The grain had lost some moisture in the store. The sacks were now lighter than at receipt. The store's total had been entered using the first weight, while the usable grain estimate had been calculated from the later sample. The discrepancy did not indicate theft. It indicated that the account mixed gross receipt weight with current usable weight.
+
+Enna had noticed it because the eastern stack settled differently. She had not reported it earlier because she lacked the authority to alter a figure and feared that a second correction would make the keepers look careless.
+
+Hessa told her that a record was not made reliable by pretending it had never changed. They would preserve the receipt weight, add the current estimate and state the reason for the difference. The store's capacity would be reported in terms of usable grain, not the weight of sacks as first received.
+
+The correction reduced the amount available for the convoy by less than the first error had. It did not solve the supply problem. It did prevent the command from planning around grain that no longer existed in the same quantity.
+
+Enna asked whether the governor would accuse the district of hiding a shortage.
+
+"He may," Hessa said. "The record will show what we received, what changed, and how we measured it."
+
+Enna nodded. "Then he can accuse the record."
+
+"He can question it," Hessa replied. "That is why we keep the method."
+
+The keepers opened the eastern stack and aired the sacks in smaller groups. The work took most of the day. Enna remained until the final weights were entered. She did not ask for praise. She asked for the name of the person who would be responsible for the next measurement.
+
+Hessa wrote her name beside the task.
+
+### XV-C. The road crew's missing meal
+
+The winter road crew worked under a schedule that counted hours but not always the time required to reach the work. The men and women who cleared the drainage cuts lived in three separate hamlets. They assembled at the lower gate before dawn, walked to the northern bend, and returned after the light had begun to fail. Their wage sheet counted the hours at the site. Their meal allowance was calculated as though the work were beside the store.
+
+A crew member named Vessa brought the matter to Belden. Her husband had been injured in the autumn and could not carry the household's fuel. She had taken extra road shifts to make up the difference. The allowance was small, but the missing meal meant she had to carry food from home or lose time returning to the village.
+
+Belden said the schedule had been inherited from the previous road contract. Vessa said the previous contract had used a different work site. Belden checked the route. She was right.
+
+The crew's foreman, Tarek, had been distributing a portion of his own ration to workers who had not brought enough food. He had not told the district because he thought the allowance could not be changed during winter. His generosity had hidden the defect and made the workers dependent on his private supply.
+
+Neris asked the foreman to stop using his own ration. Tarek objected that the workers would go hungry. Neris said the district would issue a temporary meal allowance from the maintenance fund while the contract was reviewed. The foreman could not be expected to subsidise public work from his household.
+
+The factor who administered the contract argued that the allowance would create a precedent. Hessa asked whether the work site had changed. He said it had. She asked whether the allowance had changed. It had not. She asked which figure was wrong. He had no answer.
+
+The district approved a temporary payment for the affected shifts and sent the contract back to the regional office with the route schedule attached. Vessa received the allowance for the previous week after confirming the days worked. She used the first payment to buy grain and lamp oil. She did not call it justice. She said it meant she could finish the shift without deciding which meal to miss.
+
+The crew's work became slower for two days because the foreman no longer tried to stretch his own food across the group. The district had to provide what the contract had omitted. The cost appeared in the account. It was not large. It was also not imaginary.
+
+### XV-D. A bridge inspection in darkness
+
+The downstream bearing could not be fully inspected in daylight because the water's reflection obscured the lower joint. Sovan requested a lantern inspection after the evening flow dropped. Darel objected that the bridge should not be entered at night. Sovan agreed. The inspection would be made from the bank and from the maintenance platform, with a second man holding the line.
+
+The water was cold enough to numb a hand in moments. The platform had been built for maintenance, not for a crowd. Sovan went down with his assistant and a rope secured to the upper post. Darel remained above with two watchmen. Merovan stood near the approach, marking the water level and recording the time.
+
+The bearing showed a narrow line of fresh abrasion. It was not a fracture. It was evidence that the support had shifted slightly under repeated load. Sovan asked the assistant to move the lantern. The light revealed a second mark, older and darker, that had been hidden behind the first.
+
+The bridge had not failed. It had been moving by increments.
+
+Sovan recommended that the permitted load remain unchanged for ordinary traffic but that no convoy use the span until the bearing had been packed and the approach repaired. The command's quartermaster had asked for a crossing before the next snow. The repair would take three days if the stone and timber were available. The timber was in the district store. The packing stone had to come from the quarry, where the western cut remained closed.
+
+The factor said the quarry could provide a substitute. Merovan inspected the proposed stone and rejected it because its shape would not seat properly. The factor accused him of refusing material to delay the work. Merovan asked him to bring a piece that met the dimensions. The factor had none.
+
+Darel sent a message to the command explaining the delay and the reason. The quartermaster replied that the convoy could not wait indefinitely. He asked whether the district would accept responsibility if the crossing was postponed and the supply line suffered.
+
+Neris answered that the district would accept responsibility for the inspection and the repair it had authorised. It would not certify a bridge as safe when the bearing had not been repaired. The command could choose another route or send an engineer to review the finding. It could not turn a warning into a guarantee by assigning blame in advance.
+
+The reply was severe. It also left the decision where it belonged. The convoy would wait for the repair or use the upper route. The bridge would not be asked to carry a load its engineer had refused.
+
+### XV-E. The messenger from the ridge
+
+The upper route crossed a ridge where the road narrowed between a stand of oak and a slope of loose shale. It had been used by shepherds and local traders, not by a military convoy. The command's messenger arrived with a request for a full route description and a promise that the district would be compensated for any damage caused by the movement.
+
+Merovan refused to provide a full description from the old map. He offered a field survey. The messenger said the command needed an answer before the next morning.
+
+"Then the command needs a road that has been measured," Merovan said. "This one has not."
+
+The messenger accused the district of hiding behind uncertainty. Merovan took him to the ridge and showed him the place where the old map's line crossed the shale. A recent fall had narrowed the passage. A loaded wagon might pass in dry weather, but the outer wheel would travel close to the edge. The messenger looked down the slope and stopped speaking.
+
+They walked the route to the oak stand. A shepherd named Iven met them with a flock and asked whether the command intended to use the path. Merovan said no decision had been made. Iven said the path was the only dry approach to his winter shelter. If wagons passed, the flock would have to use the lower track, where the stream crossing froze.
+
+The messenger said the military had priority.
+
+Iven replied that priority did not make the animals able to cross ice. The messenger looked to Merovan, expecting him to dismiss the shepherd. Merovan asked Iven to show the lower crossing. They went there and found that the stream had already begun to freeze along the shaded bank. The route was not impossible for a man on foot. It was dangerous for a flock and unsuitable for loaded carts.
+
+The survey would have to include the shepherd's route, not because it outranked the command but because the command's movement could displace the only safe passage for a local livelihood. Merovan marked the alternative track and its limits. The messenger took the report back with the warning that a convoy would require a separate engineering inspection.
+
+Iven asked whether the military would pay for damage to the oak stand if the wagons came through. Merovan said the question would be entered in the route assessment. He did not promise payment. Iven said that was more honest than the last surveyor, who had told him the road would not touch his pasture and then placed a ditch through it.
+
+### XV-F. The list of names left off the return
+
+The winter capacity return named the workers who could be called for ordinary maintenance and those who could be summoned in an emergency. It did not name everyone who lived in the district. Hessa had insisted on that distinction, but the regional clerk's summary made it appear that the district had more available labour than it did.
+
+The missing names belonged to people whose work was essential but not counted in the road schedule: the miller's assistants, the women who carried water to the sick, the charcoal burners who supplied the smith, the children who watched animals while adults worked, and the elderly who kept household stores when the younger members were away. None could be transferred to a road crew without moving the burden elsewhere.
+
+Belden found the error when a clerk asked why the district had not supplied twelve additional labourers. The clerk had taken the number of adults in the household register and subtracted only those already listed as road workers. He had not accounted for disability, age, care work, seasonal obligations or the fact that some households had only one able adult.
+
+Belden returned the form. The clerk said the governor needed a total, not a social history.
+
+Belden replied that the total was being used to issue a demand. If the number did not represent available labour, the demand would take workers from somewhere the form had failed to name.
+
+Hessa prepared a revised schedule. It did not expose private medical details. It grouped capacity by function and stated the basis for each exclusion. A household with one adult responsible for a sick relative was not listed as available for a full shift. A mill worker could be called only when grain processing was not required. A charcoal burner could not be taken during a kiln cycle without risking the entire batch. Children were not counted as labour reserves.
+
+The regional clerk objected that the schedule made the district look weak.
+
+Neris said the district was not stronger because a clerk had added names to a column. It would be stronger if the governor understood what the district could actually provide and what would be lost if he demanded more.
+
+The revised return reduced the apparent labour reserve. It also prevented an order from being built on people who existed only as unused numbers.
+
+### XV-G. The winter decision
+
+The command's quartermaster sent a final notice. The convoy would use the upper route with a reduced load and a local guide, while the bridge repair proceeded. The grain transfer would be divided into two movements. The first would carry the urgent supply. The second would follow after the road and store inspections. The command accepted the district's condition that no household reserve be requisitioned without a separate written order.
+
+The decision did not satisfy the quartermaster. It did not satisfy the district. It was the only arrangement that matched the available road, grain and labour.
+
+Neris gathered the people responsible for the work. Darel would control the gate and record the loads. Merovan would mark the upper route and accompany the guide. Sovan would supervise the bridge repair. Enna would release the grain by batch. Belden would verify the crew hours. Hessa would preserve the orders and the receipts. Rusk would oversee the store watch.
+
+No one was asked to do everything. Each was assigned a task that could be checked.
+
+The convoy's first movement left before dawn. Its wagons carried less than the original request. The wheels were inspected. The guide walked ahead to the ridge. The grain was sealed and counted at the yard door. At the first narrow turn, the lead wagon stopped while Merovan checked the ground. The second wagon waited rather than crowding the bend. The movement took longer than the quartermaster wanted and less time than a damaged wagon would have required.
+
+At the ridge, the guide pointed out the shale fall. The convoy passed on the inner line, one wagon at a time. The shepherd's flock had been moved to the lower pasture under an agreement that the command would restore the track after the passage. Iven watched from the oak stand. He did not wave. He counted the wagons.
+
+By the time the last cart reached the far side, the light had strengthened. No axle had broken. No animal had fallen. The grain had not been lost. The convoy was not complete, and the bridge was not yet repaired. The district had delivered a limited movement without pretending that the original order had been safe.
+
+The quartermaster sent a short acknowledgement. He did not praise the district. He asked for the next load schedule.
+
+Hessa entered the acknowledgement beside the order. The work continued.
+
+
 ### XV. The district's winter meeting
 
 Neris called the winter meeting in the lower store. The room was cold, and the fire had to be fed twice during the discussion. The agenda included the convoy, the grain transfer, the bridge inspection, the damaged cart, the worker's claim, the quarry schedule and the unmeasured road section.
