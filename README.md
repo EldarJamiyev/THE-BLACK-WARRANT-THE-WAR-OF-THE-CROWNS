@@ -20,7 +20,7 @@
 
 [**▶ PLAY THE CAMPAIGN**](./game.html) · [**✦ OPEN THE WORLD ARCHIVE**](./black_warrant_fandom_ultimate.html) · [**⌖ EXPLORE THE ATLAS**](./black_warrant_fandom_ultimate.html#worldmap)
 
-[Pre-Game Novel](./The_Black_Warrant_The_War_of_the_Crowns.docx) · [Expanded Manuscript Source](./manuscript/README.md) · [Core Canon](./game/canon-data.js) · [1,000 Extended Story Cards](./adventure-USN2mtkSgpdm-story-cards-548.json) · [World Atlas Reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)
+[Pre-Game Novel (DOCX)](./The_Black_Warrant_The_War_of_the_Crowns.docx) · [Pre-Game Novel (Markdown)](./docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md) · [Expanded Manuscript Source](./manuscript/README.md) · [Core Canon](./game/canon-data.js) · [1,000 Extended Story Cards](./adventure-USN2mtkSgpdm-story-cards-548.json) · [World Atlas Reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)
 
 </div>
 
@@ -89,7 +89,7 @@ This is not a predetermined coronation story. It is a campaign about the struggl
 
 An 18-chapter historical epic in six parts. It traces the fall of Elyrath, the rise of the seven empires, the formation of the Black Banner, the crises preceding the succession, and the final morning of King Aldric III.
 
-[Read the manuscript](./The_Black_Warrant_The_War_of_the_Crowns.docx)
+[Read the original Word edition](./The_Black_Warrant_The_War_of_the_Crowns.docx) · [Read the Markdown edition](./docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md)
 
 </td>
 <td width="33%" valign="top">
