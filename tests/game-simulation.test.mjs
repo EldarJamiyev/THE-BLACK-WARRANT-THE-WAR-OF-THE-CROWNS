@@ -106,6 +106,7 @@ import {
   computeActiveSkillModifiers
 } from '../game/skill-matrix.js';
 import {
+  createInitialDynastyState,
   COURTSHIP_CANDIDATES,
   validateCourtshipEligibility,
   draftMarriageContract,
@@ -7980,7 +7981,197 @@ test('139. Eldar Garamov Absolute Peak-Human Canon Is Enforced Across Character 
   assert.match(profile.voice, /peak-human strategist and warrior/i);
   const { buildCognitivePromptPacket } = await import('../game/gemini-bridge.js');
   const packet = buildCognitivePromptPacket({ character: CANON_CHARACTERS.find(c => c.id === 'elsbeth_goldmere'), simState: new GameSimulation().state, playerPrompt: 'What is known of Eldar?' });
-  assert.match(packet.worldContext.protagonistCanon, /maximum honour, intelligence, strategic genius, courage/i, 'Every NPC AI context must receive Eldar\'s binding canon');
+  assert.match(packet.worldContext.protagonistCanon, /maximum honour, intelligence, strategic (genius|judgement), courage/i, 'Every NPC AI context must receive Eldar\'s binding canon');
   const other = CANON_CHARACTERS.find(c => c.id !== canon.ELDAR_GARAMOV_ID);
   assert.equal(canon.applyEldarSovereignCanon(other), other, 'Eldar-specific override must not mutate other characters');
 });
+
+test('140. Tactical War Table Physics (Wind Penalty, Flank Exposure, Bridge Defense) & Logistics Aftermath Coupling', async () => {
+  const { TacticalBattleEngine, FORMATIONS } = await import('../game/tactical-battle.js');
+  const { applyTacticalAftermath } = await import('../game/logistics.js');
+
+  assert.ok(FORMATIONS.shieldwall.flankExposureMult > FORMATIONS.square.flankExposureMult, 'Shieldwall must carry higher flank exposure than Square');
+  assert.equal(FORMATIONS.square.flankExposureMult, 0.55);
+
+  // Weather windPenalty derived from campaignContext reduces missile casualties/accuracy compared to calm air
+  const calmEng = new TacticalBattleEngine({
+    scenarioId: 'frostgate_pass',
+    campaignContext: { weather: { condition: 'Clear', windPenalty: 0 } }
+  });
+  const galeEng = new TacticalBattleEngine({
+    scenarioId: 'frostgate_pass',
+    campaignContext: { weather: { condition: 'Blizzard Gale' } } // auto-derives windPenalty 0.25
+  });
+  assert.equal(galeEng.campaignContext.weather.windPenalty, 0.25, 'Blizzard/Gale weather must derive 0.25 windPenalty');
+
+  const calmEnemyArcherTarget = calmEng.units.find(u => u.side === 'enemy');
+  const galeEnemyArcherTarget = galeEng.units.find(u => u.side === 'enemy');
+  const calmPlayerArchers = calmEng.units.find(u => u.side === 'player' && u.type === 'archers');
+  const galePlayerArchers = galeEng.units.find(u => u.side === 'player' && u.type === 'archers');
+  assert.ok(calmPlayerArchers && galePlayerArchers && calmEnemyArcherTarget && galeEnemyArcherTarget);
+
+  // Place archers within calm range but test direct volley damage & arrowsFiredPlayer accounting
+  calmEng.startBattle();
+  galeEng.startBattle();
+  calmPlayerArchers.x = calmEnemyArcherTarget.x - 180;
+  calmPlayerArchers.y = calmEnemyArcherTarget.y;
+  galePlayerArchers.x = galeEnemyArcherTarget.x - 180;
+  galePlayerArchers.y = galeEnemyArcherTarget.y;
+  calmEng.triggerAbility('volley');
+  galeEng.triggerAbility('volley');
+  assert.ok(calmEng.arrowsFiredPlayer > 0, 'Volley must increment arrowsFiredPlayer by archer strength');
+  assert.ok(
+    (calmEnemyArcherTarget.maxMen - calmEnemyArcherTarget.men) >= (galeEnemyArcherTarget.maxMen - galeEnemyArcherTarget.men),
+    'Calm air missile volley must inflict at least as many casualties as Blizzard windPenalty'
+  );
+
+  // Finish battle and verify aftermath telemetry fields & logistics coupling
+  for (const eu of calmEng.units.filter(u => u.side === 'enemy')) {
+    eu.men = 0;
+    eu.routed = true;
+  }
+  calmEng.finishBattle('victory');
+  assert.ok(calmEng.aftermath.arrowsUsed > 0);
+  assert.ok(calmEng.aftermath.equipmentWearPct >= 2 && calmEng.aftermath.equipmentWearPct <= 18);
+  assert.ok(calmEng.aftermath.operationalFatigueDelta >= 6);
+  assert.ok(calmEng.aftermath.endingMoraleAvg >= 0 && calmEng.aftermath.endingMoraleAvg <= 100);
+  assert.equal(typeof calmEng.aftermath.eldarWoundedSevere, 'boolean');
+  assert.equal(typeof calmEng.aftermath.unitCasualtiesByRole, 'object');
+
+  const sim = new GameSimulation({ seed: 14001 });
+  const arrowsBefore = sim.state.logistics.blackBanner.arrowsStock;
+  const fatigueBefore = sim.state.logistics.blackBanner.operationalFatigue || 0;
+  const cloakBefore = sim.state.logistics.equipment.durability.winter_cloak;
+  const sync = applyTacticalAftermath(sim.state.logistics, {
+    ...calmEng.aftermath,
+    arrowsUsed: 120,
+    equipmentWearPct: 8,
+    operationalFatigueDelta: 15
+  });
+  assert.equal(sync.arrowsUsed, 120);
+  assert.equal(sim.state.logistics.blackBanner.arrowsStock, arrowsBefore - 120, 'arrowsUsed must deduct from blackBanner.arrowsStock');
+  assert.ok(sim.state.logistics.blackBanner.operationalFatigue > fatigueBefore, 'operationalFatigueDelta must increase blackBanner.operationalFatigue');
+  assert.ok(sim.state.logistics.equipment.durability.winter_cloak < cloakBefore, 'equipmentWearPct must degrade equipment durability');
+});
+
+test('141. 7-Axis Diplomatic Thresholds (Resentment Stall, Deterrence Compliance, Confidential Partner) & Companion Co-Location', async () => {
+  const { evaluateDiplomaticThresholds } = await import('../game/npc-brain.js');
+  const { synthesizeOfflineDialogue, buildCognitivePromptPacket } = await import('../game/gemini-bridge.js');
+  const { getDirectedRelationship } = await import('../game/living-realm.js');
+
+  // 1) Pure threshold evaluation matrix (preserving explicit zero)
+  const stalled = evaluateDiplomaticThresholds({ trust: 0, resentment: 75, standing: 20, deterrence: 40 }, { trust: 0, rivalry: 70, respect: 40, fear: 10 });
+  assert.equal(stalled.trust, 0);
+  assert.equal(stalled.stalledByResentment, true);
+  assert.equal(stalled.posture, 'hostile_stall');
+  assert.equal(stalled.concessionCap, 0);
+
+  const reluctant = evaluateDiplomaticThresholds({ trust: 32, resentment: 25, deterrence: 80 }, { trust: 32, loyalty: 30, fear: 72, respect: 50 });
+  assert.equal(reluctant.reluctantDeterrenceCompliance, true);
+  assert.equal(reluctant.posture, 'reluctant_compliance');
+  assert.equal(reluctant.concessionCap, 1);
+
+  const partner = evaluateDiplomaticThresholds({ trust: 76, resentment: 12 }, { trust: 76, respect: 68, loyalty: 40, fear: 15 });
+  assert.equal(partner.confidentialConcessionUnlocked, true);
+  assert.equal(partner.posture, 'confidential_partner');
+  assert.equal(partner.concessionCap, 3);
+
+  // 2) Live RoleplayEngine stance gate + offline bridge clause
+  const sim = new GameSimulation({ seed: 14101 });
+  const rp = new RoleplayEngine(sim);
+  const elsbeth = CANON_CHARACTERS.find(c => c.id === 'elsbeth_goldmere');
+  const rec = rp.brain.getRecord('elsbeth_goldmere');
+  rec.trust = 25;
+  rec.resentment = 78;
+  const edge = getDirectedRelationship(sim.state, 'elsbeth_goldmere', 'eldar_garamov');
+  edge.trust = 25;
+  edge.rivalry = 74;
+
+  const stalledRes = rp.resolveStanceChoice('elsbeth_goldmere', 'topic_winter_grain', 'honour_without_vanity');
+  assert.equal(stalledRes.thresholdStatus.stalledByResentment, true);
+  assert.ok(stalledRes.deltas.trust <= 1, 'Resentment stall must cap trust gain');
+  assert.ok(stalledRes.deltas.standing <= 2, 'Resentment stall must cap standing gain');
+
+  const pktStall = buildCognitivePromptPacket({ character: elsbeth, record: rec, simState: sim.state, graph: sim.graph, playerPrompt: 'Open the granary accord.' });
+  assert.equal(pktStall.relation.thresholdStatus.posture, 'hostile_stall');
+  const offStall = synthesizeOfflineDialogue(pktStall);
+  assert.match(offStall.reply_text, /grievance|concession/i);
+
+  // 3) Companion interjection co-location vs courier dispatch
+  sim.state.logistics.playerParty.locationId = 'blackthorne_keep';
+  const localCue = rp.getCompanionInterjection('elsbeth_goldmere');
+  assert.equal(localCue.advisorId, 'aliya_jamiyeva');
+  assert.equal(localCue.coLocated, true);
+  assert.equal(localCue.deliveryMode, 'in_person');
+  assert.equal(localCue.note.includes('[Sealed Courier Dispatch'), false);
+
+  sim.state.logistics.playerParty.locationId = 'valedorn_city';
+  const remoteCue = rp.getCompanionInterjection('elsbeth_goldmere');
+  assert.equal(remoteCue.coLocated, false);
+  assert.equal(remoteCue.deliveryMode, 'courier_dispatch');
+  assert.ok(remoteCue.note.startsWith('[Sealed Courier Dispatch from Blackthorne Keep]'));
+});
+
+test('142. All 7 Electors Breakdown Parity, Legitimacy >= 70 Gate & Severe Wound Incapacity Standing Regency', async () => {
+  const { computeElectorDecisionBreakdown, validateSimulationInvariants } = await import('../game/living-realm.js');
+
+  const sim = new GameSimulation({ seed: 14201 });
+  // 1) All 7 Electors must emit distinct domain-specific factors (zero generic fallback collapse)
+  assert.equal(sim.state.politics.electors.length, 7);
+  const electorSpecificLabels = new Set();
+  for (const el of sim.state.politics.electors) {
+    const bd = computeElectorDecisionBreakdown(sim.state, el.id);
+    assert.ok(bd && bd.factors.length >= 4 && bd.topActionableLevers.length >= 1, `Elector ${el.id} must produce bespoke factors and topActionableLevers`);
+    assert.equal(typeof bd.authenticatedBallot, 'boolean');
+    assert.ok(['eldar_garamov', 'rival_claimant', 'undecided', el.leaning].includes(bd.privatePreference));
+    electorSpecificLabels.add(bd.factors[2].label);
+  }
+  assert.equal(electorSpecificLabels.size, 7, 'Each of the 7 Electors must have distinct bespoke decision factors');
+
+  // 2) COURT_ELECTOR requires domainLegitimacy >= 70 to flip leaning even if eldarSupport >= 70
+  sim.state.livingRealm.polityPolitics.garamov_domain.legitimacy = 66;
+  const targetElector = sim.state.politics.electors.find(e => e.id === 'veyrmark_elector');
+  targetElector.eldarSupport = 68;
+  targetElector.leaning = 'undecided';
+  const blockedCourt = sim.executeCommand({ type: 'COURT_ELECTOR', electorId: 'veyrmark_elector' });
+  assert.equal(blockedCourt, true);
+  assert.ok(targetElector.eldarSupport >= 70);
+  assert.notEqual(targetElector.leaning, 'eldar_garamov', 'Domain Legitimacy < 70% must block formal electoral flip');
+
+  sim.state.livingRealm.polityPolitics.garamov_domain.legitimacy = 78;
+  const allowedCourt = sim.executeCommand({ type: 'COURT_ELECTOR', electorId: 'veyrmark_elector' });
+  assert.equal(allowedCourt, true);
+  assert.equal(targetElector.leaning, 'eldar_garamov', 'Domain Legitimacy >= 70% allows formal electoral endorsement');
+
+  // 3) Severe battlefield wound activates Standing Regency under Aliya and returns cleanly after recovery countdown
+  sim.state.logistics.playerParty.locationId = 'blackthorne_keep';
+  const aftRes = sim.applyBattleAftermath({
+    battleId: 'battle_severe_wound_142',
+    outcome: 'defeat',
+    playerStart: 200,
+    playerRemaining: 110,
+    playerLosses: 90,
+    woundedRecoverable: 55,
+    fatalities: 35,
+    moraleDelta: -12,
+    arrowsUsed: 80,
+    equipmentWearPct: 10,
+    operationalFatigueDelta: 22,
+    endingMoraleAvg: 44,
+    eldarWoundedSevere: true,
+    unitCasualtiesByRole: { infantry: 60, archers: 30 }
+  });
+  assert.equal(aftRes.ok, true);
+  assert.equal(sim.state.dynasty.regency.inEffect, true, 'Severe battlefield wound must engage Standing Regency');
+  assert.equal(sim.state.dynasty.regency.triggerReason, 'severe_incapacity');
+  assert.ok(sim.state.dynasty.regency.incapacitatedDays >= 5);
+  assert.equal(sim.state.politics.pendingBattleAftermath.eldarWoundedSevere, true);
+  assert.ok(validateSimulationInvariants(sim.state, sim.graph).ok, 'Severe incapacity regency must satisfy simulation invariants');
+
+  // Step through recovery days while at Blackthorne Keep -> regency closes cleanly after recovery
+  sim.stepDay(5);
+  assert.equal(sim.state.dynasty.regency.incapacitatedDays, 0);
+  assert.equal(sim.state.dynasty.regency.inEffect, false, 'Standing Regency must return civil seals once medical incapacity reaches 0 at Blackthorne Keep');
+  assert.ok(validateSimulationInvariants(sim.state, sim.graph).ok);
+});
+

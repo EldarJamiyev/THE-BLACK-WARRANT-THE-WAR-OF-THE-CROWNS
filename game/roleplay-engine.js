@@ -7,8 +7,8 @@
  *   - Strict Anti-Loop Topic Registry: once a topic or evidence confrontation is resolved, it never repeats verbatim
  */
 
-import { STORY_CARDS, resolveLocationId } from './canon-data.js';
-import { CognitiveNPCBrain } from './npc-brain.js';
+import { STORY_CARDS, CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
+import { CognitiveNPCBrain, evaluateDiplomaticThresholds } from './npc-brain.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue, generateCognitiveResponse } from './gemini-bridge.js';
 import { storyCardBridge } from './story-card-bridge.js';
 import { evaluateProposedAIActions, confirmProposedAIAction, resolveActorAuthority } from './ai-action-validator.js';
@@ -142,31 +142,53 @@ export class RoleplayEngine {
   getCompanionInterjection(charId, characterObj = null) {
     const ch = characterObj || this.brain.getCharacter(charId);
     const custom = {
-      aliya_jamiyeva: { speaker: 'Steward Garran Holt', note: 'Yearly receipts stand at 137,000 SM against 132,000 SM spending—our 5,000 SM surplus leaves zero room for unbudgeted vanity.' },
-      rovan_iii: { speaker: 'Serella Garamov', note: 'Remind his envoy gently: geographic inclusion within Garam never makes House Garamov a vassal fief.' },
-      isolde_valemont: { speaker: 'Cedric Ravenshield', note: 'Her writ assumes you will ride south immediately. Never move the Banner before verifying who holds Blackfen Bridge.' },
-      cassian_garamov: { speaker: 'Grand Duchess Aliya', note: 'Listen to Cassian\'s intelligence, Eldar, but corroborate every Veiled Court whisper before acting.' },
-      edric_aldricson: { speaker: 'Serella Garamov', note: 'Prince Edric carries Aldric III\'s legitimate name—yet ask cleanly whether his western captains obey him or Cedric Ashbourne.' },
-      roderic_vael: { speaker: 'Cedric Ravenshield', note: 'Roderic respects only pike ratios and closed flanks. Never speak vague threats where steel can back them up.' },
-      maerwynn_solmere: { speaker: 'Lady Ysabet Marlowe', note: 'Her elder Solmere charter predates two royal seals—let Blackthorne\'s archive clerk weigh every wax stamp.' },
-      veyra_sorn: { speaker: 'Master Lucien Veyne', note: 'Every sack of spoiled wheat north of Blackfen puts twenty more angry villagers behind the Ashen Voice.' },
-      elsbeth_goldmere: { speaker: 'Grand Duchess Aliya', note: 'Elsbeth watches two numbers above all crowns: Blackfen axle-flow and whether Goldmere contracts clear in silver on time.' },
-      severic_nhal: { speaker: 'Master Odran Voss', note: 'Severic Nhal never guesses in public—he only speaks where debt notes or intercepted couriers give him leverage. Guard every unverified word.' },
-      vhalzareth: { speaker: 'Master Odran Voss', note: 'Speak carefully: Vhalzareth exploits divided southern kings far faster than border patrols.' },
-      pale_marshal: { speaker: 'Cedric Ravenshield', note: 'Note every route name he lets slip—his strength lies in ambush logistics, never open fair ground.' },
-      darius_varkhan: { speaker: 'Master Lucien Veyne', note: 'Remember: Aurevannis builds roads and tax bureaus, completely separate from Vhalzareth\'s eastern wastes.' }
+      aliya_jamiyeva: { advisorId: 'garran_holt', speaker: 'Steward Garran Holt', note: 'Yearly receipts stand at 137,000 SM against 132,000 SM spending—our 5,000 SM surplus leaves zero room for unbudgeted vanity.' },
+      rovan_iii: { advisorId: 'serella_garamov', speaker: 'Serella Garamov', note: 'Remind his envoy gently: geographic inclusion within Garam never makes House Garamov a vassal fief.' },
+      isolde_valemont: { advisorId: 'cedric_ravenshield', speaker: 'Cedric Ravenshield', note: 'Her writ assumes you will ride south immediately. Never move the Banner before verifying who holds Blackfen Bridge.' },
+      cassian_garamov: { advisorId: 'aliya_jamiyeva', speaker: 'Grand Duchess Aliya', note: 'Listen to Cassian\'s intelligence, Eldar, but corroborate every Veiled Court whisper before acting.' },
+      edric_aldricson: { advisorId: 'serella_garamov', speaker: 'Serella Garamov', note: 'Prince Edric carries Aldric III\'s legitimate name—yet ask cleanly whether his western captains obey him or Cedric Ashbourne.' },
+      roderic_vael: { advisorId: 'cedric_ravenshield', speaker: 'Cedric Ravenshield', note: 'Roderic respects only pike ratios and closed flanks. Never speak vague threats where steel can back them up.' },
+      maerwynn_solmere: { advisorId: 'ysabet_marlowe', speaker: 'Lady Ysabet Marlowe', note: 'Her elder Solmere charter predates two royal seals—let Blackthorne\'s archive clerk weigh every wax stamp.' },
+      veyra_sorn: { advisorId: 'lucien_veyne', speaker: 'Master Lucien Veyne', note: 'Every sack of spoiled wheat north of Blackfen puts twenty more angry villagers behind the Ashen Voice.' },
+      elsbeth_goldmere: { advisorId: 'aliya_jamiyeva', speaker: 'Grand Duchess Aliya', note: 'Elsbeth watches two numbers above all crowns: Blackfen axle-flow and whether Goldmere contracts clear in silver on time.' },
+      severic_nhal: { advisorId: 'odran_voss', speaker: 'Master Odran Voss', note: 'Severic Nhal never guesses in public—he only speaks where debt notes or intercepted couriers give him leverage. Guard every unverified word.' },
+      vhalzareth: { advisorId: 'odran_voss', speaker: 'Master Odran Voss', note: 'Speak carefully: Vhalzareth exploits divided southern kings far faster than border patrols.' },
+      pale_marshal: { advisorId: 'cedric_ravenshield', speaker: 'Cedric Ravenshield', note: 'Note every route name he lets slip—his strength lies in ambush logistics, never open fair ground.' },
+      darius_varkhan: { advisorId: 'lucien_veyne', speaker: 'Master Lucien Veyne', note: 'Remember: Aurevannis builds roads and tax bureaus, completely separate from Vhalzareth\'s eastern wastes.' }
     };
-    if (custom[charId]) return custom[charId];
-    if (ch?.polityId === 'garamov_domain') {
-      return { speaker: 'Serella Garamov', note: `${ch.name} answers to your Black Hawthorne household roll; bind any order cleanly to ${(ch.vocabulary || 'domain duty').split(',')[0].trim()}.` };
+
+    let base;
+    if (custom[charId]) {
+      base = custom[charId];
+    } else if (ch?.polityId === 'garamov_domain') {
+      base = { advisorId: 'serella_garamov', speaker: 'Serella Garamov', note: `${ch.name} answers to your Blackthorne household roll; bind any order cleanly to ${(ch.vocabulary || 'domain duty').split(',')[0].trim()}.` };
+    } else if (ch?.role === 'elector') {
+      const cleanFear = String(ch.fears || 'stability').replace(/\.+$/, '').trim();
+      base = { advisorId: 'aliya_jamiyeva', speaker: 'Grand Duchess Aliya', note: `${ch.name} holds one of the Seven Elector hands (${ch.toneTag || 'Elector'})—weigh their fear cleanly: ${cleanFear}.` };
+    } else if (ch?.role === 'champion') {
+      base = { advisorId: 'kael_draven', speaker: 'Ser Kael Draven', note: `${ch.name} tests steel and nerve before words; watch their ${(ch.vocabulary || 'pride').split(',')[0].trim()}.` };
+    } else {
+      const cleanFear = String(ch?.fears || 'their political rivals').replace(/\.+$/, '').trim();
+      base = { advisorId: 'odran_voss', speaker: 'Master Odran Voss', note: `Keep an eye on ${ch?.name}'s main lever—${cleanFear}. Story Card evidence carries weight.` };
     }
-    if (ch?.role === 'elector') {
-      return { speaker: 'Grand Duchess Aliya', note: `${ch.name} holds one of the Seven Elector hands (${ch.toneTag || 'Elector'})—weigh their fear cleanly: ${ch.fears || 'stability'}.` };
-    }
-    if (ch?.role === 'champion') {
-      return { speaker: 'Ser Kael Draven', note: `${ch.name} tests steel and nerve before words; watch their ${(ch.vocabulary || 'pride').split(',')[0].trim()}.` };
-    }
-    return { speaker: 'Master Odran Voss', note: `Keep an eye on ${ch?.name}'s main lever—${ch?.fears || 'their political rivals'}. Story Card evidence carries weight.` };
+
+    const eldarLoc = resolveLocationId(this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep');
+    const advisorChar = this.brain.getCharacter(base.advisorId);
+    const advisorLoc = resolveLocationId(advisorChar?.locationId || 'blackthorne_keep');
+    const coLocated = Boolean(advisorLoc === eldarLoc || (base.advisorId === 'cedric_ravenshield' && (this.sim?.state?.logistics?.blackBanner?.mobilizedStrength || 200) > 200));
+    const deliveryMode = coLocated ? 'in_person' : 'courier_dispatch';
+    const seatName = CANON_SETTLEMENTS.find(s => s.id === advisorLoc)?.name?.split('—')[0]?.trim() || 'Blackthorne Keep';
+    const note = coLocated
+      ? base.note
+      : `[Sealed Courier Dispatch from ${seatName}] ${base.note}`;
+
+    return {
+      speaker: base.speaker,
+      advisorId: base.advisorId,
+      coLocated,
+      deliveryMode,
+      note
+    };
   }
 
   getAvailableTopics(charId) {
@@ -227,6 +249,30 @@ export class RoleplayEngine {
       this.brain.getRecord(charId).innerThoughtRevealed = true;
     }
 
+    const resolvedKeys = this.sim.state.resolvedTopics?.[charId] || [];
+    const presentedEvidenceCards = resolvedKeys
+      .filter(k => String(k).startsWith('evidence_card_'))
+      .map(k => STORY_CARDS.find(c => c.id === Number(String(k).replace('evidence_card_', ''))))
+      .filter(Boolean);
+    const evidenceCount = presentedEvidenceCards.length;
+    const thresholdStatus = this.brain.getDiplomaticThresholdStatus(charId);
+
+    if (stanceId === 'archive_evidence' && evidenceCount > 0) {
+      dStanding += Math.min(4, evidenceCount * 2);
+      dTrust += 1;
+    }
+    if (thresholdStatus.confidentialConcessionUnlocked && (stanceId === 'private_candor' || stanceId === 'honour_without_vanity' || stanceId === 'archive_evidence')) {
+      dTrust += 2;
+      dStanding += 2;
+    } else if (thresholdStatus.stalledByResentment) {
+      dTrust = Math.min(dTrust, 1);
+      dStanding = Math.min(dStanding, 2);
+      reply = `${reply} *Yet bitter resentment hardens ${character.name}'s jaw—no smooth wording buys concessions while old grievances burn.*`;
+    } else if (thresholdStatus.reluctantDeterrenceCompliance && stanceId === 'black_warrant') {
+      dDeterrence += 2;
+      reply = `${reply} *They yield carefully before the Black Banner's armed weight—compliance under pressure, not willing accord.*`;
+    }
+
     // Apply morality & skill XP
     const m = this.sim.state.morality;
     m.honour = Math.max(-100, Math.min(100, m.honour + (moralityDelta.honour || 0)));
@@ -237,7 +283,7 @@ export class RoleplayEngine {
 
     // Parley warms personal rapport & political sympathy (capped at 68); formal Elector endorsement requires explicit embassy (COURT_ELECTOR) or constitutional compact
     const elector = this.sim.state.politics.electors.find(e => e.characterId === charId);
-    if (elector && (dTrust + dStanding) > 0) {
+    if (elector && (dTrust + dStanding) > 0 && !thresholdStatus.stalledByResentment) {
       const cap = elector.leaning === 'eldar_garamov' ? 100 : 68;
       const gain = Math.min(4, Math.max(1, Math.round((dTrust + dStanding) * 0.25)));
       elector.eldarSupport = Math.min(cap, Math.max(elector.eldarSupport, elector.eldarSupport + gain));
@@ -254,11 +300,13 @@ export class RoleplayEngine {
       graph: this.sim.graph,
       stanceId,
       topicLabel: topicLabelText,
+      attachedEvidence: presentedEvidenceCards,
       rankedMemories,
       baselineReply: reply
     });
     const bridgeOut = synthesizeOfflineDialogue(packet);
     const enrichedReply = bridgeOut?.reply_text || reply;
+    const postThresholdStatus = evaluateDiplomaticThresholds(updated, this.brain.getDirectedState(charId, 'eldar_garamov') || {});
     this.sim.logChronicle('Parley', `Spoke with ${character.name} (${stanceId.replace(/_/g, ' ')}): Trust ${updated.trust}, Standing ${updated.standing}.`);
     this.sim.emit('stateChanged', this.sim.state);
 
@@ -267,6 +315,8 @@ export class RoleplayEngine {
       mode: bridgeOut?.mode || 'OFFLINE_FALLBACK',
       followUpHooks: bridgeOut?.follow_up_hooks || [],
       deltas: { trust: dTrust, standing: dStanding, deterrence: dDeterrence },
+      thresholdStatus: postThresholdStatus,
+      evidenceCount,
       record: updated,
       remainingTopics: this.getAvailableTopics(charId)
     };

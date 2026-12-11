@@ -1,124 +1,110 @@
 /**
- * Shared canonical history renderer for character and location dossiers.
- *
- * Renders full verified Story Card entries and direct Book I chapter links.
- * All lore is sourced from StoryCardBridge and chronicle-book.js; no lore is
- * generated, inferred, or fabricated by this presentation layer.
+ * Expanded Entity Chronicle & Archival History View
+ * Connects character dossiers, location dossiers, and Book I chapters without truncating records.
  */
+
 import { CHRONICLE_BOOK_CHAPTERS } from '../chronicle-book.js';
 import { esc } from '../ui-chrome.js';
 
-function normalizeAnchor(value = '') {
-  return String(value || '')
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[’']/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
+function normalizeTerms(entityName = '', aliases = []) {
+  const raw = [entityName, ...(Array.isArray(aliases) ? aliases : [])]
+    .map(v => String(v || '').trim())
+    .filter(v => v.length >= 3);
+  return [...new Set(raw)];
 }
 
-function renderRecordParagraphs(text) {
-  return String(text || '')
-    .replace(/\r\n?/g, '\n')
-    .trim()
-    .split(/\n{2,}/)
-    .filter(Boolean)
-    .map(paragraph => '<p>' + esc(paragraph).replace(/\n/g, '<br>') + '</p>')
-    .join('');
-}
-
-/**
- * Find actual Book I chapters connected to this dossier subject. Explicit
- * entity/location anchors rank first; exact full-phrase prose mentions follow.
- */
-export function getRelatedChronicleChapters(entityName = '', aliases = [], limit = 8) {
-  const terms = [...new Set([entityName, ...(Array.isArray(aliases) ? aliases : [])]
-    .map(normalizeAnchor)
-    .filter(term => term.length >= 4))];
+export function getRelatedChronicleChapters(entityName = '', aliases = [], limit = 6) {
+  const terms = normalizeTerms(entityName, aliases).map(t => t.toLowerCase());
   if (!terms.length) return [];
 
-  return CHRONICLE_BOOK_CHAPTERS.map(chapter => {
-    const anchors = new Set([
-      chapter.title,
-      ...(chapter.entities || []),
-      ...(chapter.locations || [])
-    ].map(normalizeAnchor));
-    const prose = ' ' + normalizeAnchor([
-      chapter.title,
-      chapter.epigraph,
-      ...(chapter.paragraphs || [])
-    ].join(' ')) + ' ';
+  const scored = [];
+  for (const ch of CHRONICLE_BOOK_CHAPTERS) {
+    const entitiesText = Array.isArray(ch.entities) ? ch.entities.join(' ').toLowerCase() : '';
+    const titleText = `${ch.title || ''} ${ch.epigraph || ''}`.toLowerCase();
+    const bodyText = Array.isArray(ch.paragraphs) ? ch.paragraphs.join(' ').toLowerCase() : '';
+
     let score = 0;
     for (const term of terms) {
-      if (anchors.has(term)) score += 20;
-      else if (prose.includes(' ' + term + ' ')) score += 2;
+      if (entitiesText.includes(term)) score += 6;
+      if (titleText.includes(term)) score += 4;
+      if (bodyText.includes(term)) score += 1;
     }
-    return { chapter, score };
-  })
-    .filter(item => item.score > 0)
-    .sort((a, b) => b.score - a.score || a.chapter.number - b.chapter.number)
-    .slice(0, Math.max(0, Number(limit) || 8))
-    .map(item => item.chapter);
+    if (score > 0) scored.push({ ch, score });
+  }
+
+  scored.sort((a, b) => (b.score - a.score) || ((a.ch.number || 0) - (b.ch.number || 0)));
+  return scored.slice(0, Math.max(1, limit)).map(item => item.ch);
 }
 
-/**
- * Render verified archive cards with full source text in expandable records,
- * plus direct links to relevant Book I chapters.
- */
+function splitArchivalParagraphs(card) {
+  const raw = String(card?.entry || card?.text || card?.summary || card?.excerpt || '').trim();
+  if (!raw) return [];
+  return raw.split(/\n{2,}|\r?\n(?=[A-Z0-9*—-])/).map(p => p.trim()).filter(Boolean);
+}
+
 export function renderEntityChronicleHistoryHTML({
   entityName = '',
   aliases = [],
   cards = [],
-  emptyMessage = 'No verified archival Story Cards are linked directly to this record.'
+  emptyMessage = 'No archived Story Cards are linked directly to this record yet.',
+  emptyTestId = ''
 } = {}) {
-  const records = Array.isArray(cards) ? cards : [];
   const chapters = getRelatedChronicleChapters(entityName, aliases);
+  const safeCards = Array.isArray(cards) ? cards.filter(Boolean) : [];
+  const emptyAttr = emptyTestId ? ` data-testid="${esc(emptyTestId)}"` : '';
 
-  const chapterHTML = chapters.length
-    ? '<div class="chronicle-related-chapters" data-testid="chronicle-related-chapters">' +
-      '<strong>Book I — Related Historical Chapters</strong>' +
-      '<div class="chronicle-related-chapter-list">' +
-      chapters.map(chapter =>
-        '<button type="button" class="cmd-btn" data-action="open-chronicle-chapter" data-chapter="' +
-        chapter.number + '">' + esc(chapter.numeral) + ' · ' + esc(chapter.title) + '</button>'
-      ).join('') +
-      '</div></div>'
-    : '';
+  if (!chapters.length && !safeCards.length) {
+    return `<div class="entity-chronicle-history"><p class="intel-empty chronicle-archive-empty"${emptyAttr}>${esc(emptyMessage)}</p></div>`;
+  }
 
-  const recordsHTML = records.length
-    ? '<div class="chronicle-archive-records" data-testid="chronicle-archive-records">' +
-      '<div class="chronicle-archive-heading">Verified Archive Records <span class="tabular">' +
-      records.length + '</span></div>' +
-      records.map(card => {
-        const fullText = String(card.entry || card.value || card.summary || '').trim();
-        const preview = String(card.excerpt || card.summary || fullText).trim();
-        const hasExpandedRecord = Boolean(fullText && fullText !== preview && fullText.length > preview.length);
-        const sourceLabel = card.source === 'core_canon'
-          ? 'Core Canon'
-          : card.source === 'political_register'
-            ? 'Political Register'
-            : card.source === 'extended_archive'
-              ? 'Extended Story Card Archive'
-              : (card.source || card.type || 'Verified Canon');
-        const fullRecordHTML = hasExpandedRecord
-          ? '<details class="chronicle-full-record"><summary>Read complete archival record <span class="tabular">(' +
-            fullText.length.toLocaleString() + ' characters)</span></summary><div class="chronicle-full-record-body">' +
-            renderRecordParagraphs(fullText) + '</div></details>'
-          : (!preview && fullText
-            ? '<div class="chronicle-full-record-body">' + renderRecordParagraphs(fullText) + '</div>'
-            : '');
-        return '<article class="chronicle-archive-card">' +
-          '<div class="chronicle-archive-card-head"><strong>' + esc(card.title || 'Untitled Canon Record') +
-          '</strong><span class="intel-meta-inline">' + esc(card.surveyCode || card.type || sourceLabel) + '</span></div>' +
-          '<div class="chronicle-archive-source">' + esc(sourceLabel) + '</div>' +
-          (preview ? '<div class="chronicle-archive-excerpt">' + esc(preview) + '</div>' : '') +
-          fullRecordHTML + '</article>';
-      }).join('') +
-      '</div>'
-    : '<div class="intel-empty chronicle-archive-empty" data-testid="chronicle-archive-empty">' +
-      esc(emptyMessage) + '</div>';
+  return `
+    <div class="entity-chronicle-history">
+      ${chapters.length ? `
+        <div class="chronicle-related-chapters">
+          <strong>Book I Narrative Chapters (${chapters.length})</strong>
+          <div class="chronicle-related-chapter-list">
+            ${chapters.map(ch => `
+              <button type="button" class="cmd-btn" data-action="open-chronicle-chapter" data-chapter="${esc(ch.number)}">
+                ${esc(ch.numeral)} · ${esc(ch.title)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
 
-  return '<div class="entity-chronicle-history" data-entity-name="' + esc(entityName) + '">' +
-    chapterHTML + recordsHTML + '</div>';
+      ${safeCards.length ? `
+        <div class="chronicle-archive-records">
+          <div class="chronicle-archive-heading">
+            <span>Verified Story Card Archive</span>
+            <span class="tabular">${safeCards.length} ${safeCards.length === 1 ? 'record' : 'records'}</span>
+          </div>
+          ${safeCards.map(card => {
+            const paragraphs = splitArchivalParagraphs(card);
+            const excerpt = String(card.excerpt || '').trim() || (paragraphs[0] ? paragraphs[0].slice(0, 220) : '');
+            const sourceLabel = card.source === 'core_story_cards'
+              ? 'Core Story Cards (10)'
+              : (card.source === 'extended_archive' ? 'Extended Archive (1,000)' : (card.source || 'Canonical Archive'));
+            return `
+              <article class="chronicle-archive-card">
+                <div class="chronicle-archive-card-head">
+                  <strong>${esc(card.title || card.id || 'Archival Record')}</strong>
+                  ${card.type ? `<span class="intel-rel-tag">${esc(card.type)}</span>` : ''}
+                </div>
+                <div class="chronicle-archive-source">${esc(sourceLabel)}${card.id ? ` · #${esc(card.id)}` : ''}</div>
+                ${excerpt ? `<div class="chronicle-archive-excerpt">${esc(excerpt)}</div>` : ''}
+                ${paragraphs.length ? `
+                  <details class="chronicle-full-record">
+                    <summary>Read complete archival record</summary>
+                    <div class="chronicle-full-record-body">
+                      ${paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}
+                    </div>
+                  </details>
+                ` : ''}
+              </article>
+            `;
+          }).join('')}
+        </div>
+      ` : `<p class="intel-empty chronicle-archive-empty"${emptyAttr}>${esc(emptyMessage)}</p>`}
+    </div>
+  `;
 }

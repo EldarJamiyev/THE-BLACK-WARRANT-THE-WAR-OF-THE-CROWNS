@@ -5738,12 +5738,39 @@ export function computeElectorDecisionBreakdown(state, electorId) {
     factors.push({ label: 'Seven Seals Forensic Integrity', score: sealsBonus, max: 12 });
     if (!flags.flag_seals_stage_3) levers.push({ label: 'Publish Corroborated Seven Seals Inquiry Dossier', action: 'open-drawer', target: 'chronicle' });
     levers.push({ label: 'Parley with Pontiff-King Aurelian IX', action: 'open-parley', target: el.characterId });
-  } else if (el.id === 'western_houses' || el.id === 'chartered_cities') {
-    const legalBonus = Math.min(18, Math.round(((mor.legality ?? 56) + 20) * 0.18));
-    const tradeBonus = Math.round((eco.tradeFlowMultiplier ?? 1) * 12);
-    factors.push({ label: 'Constitutional Quorum Legality', score: legalBonus, max: 18 });
-    factors.push({ label: 'Continental Chartered Trade', score: tradeBonus, max: 12 });
-    levers.push({ label: 'Cite Law of the Seven Electors in Parley', action: 'open-parley', target: el.characterId });
+  } else if (el.id === 'western_houses') {
+    const legalBonus = Math.min(15, Math.round(((mor.legality ?? 56) + 20) * 0.15));
+    const valedornPacts = (lr.diplomaticPacts || []).filter(p => p.status === 'active' && p.parties?.includes('garamov_domain') && (p.parties?.includes('valedorn') || p.type === 'defensive_pact')).length;
+    const orderBonus = Math.min(15, 6 + valedornPacts * 4 + (domainLegit >= 75 ? 5 : 0));
+    factors.push({ label: 'Constitutional Quorum Legality', score: legalBonus, max: 15 });
+    factors.push({ label: 'Western Peerage & Succession Order', score: orderBonus, max: 15 });
+    levers.push({ label: 'Cite Law of the Seven Electors with Lord Ashbourne', action: 'open-parley', target: el.characterId });
+    levers.push({ label: 'Send Formal Embassy (1,200 SM)', action: 'court-elector', target: el.id });
+  } else if (el.id === 'chartered_cities') {
+    const tradeBonus = Math.min(18, Math.round((eco.tradeFlowMultiplier ?? 1) * 14));
+    const solvencyScore = (eco.debtSM ?? 0) === 0 && (eco.treasurySM ?? 0) >= 20000 ? 12 : (eco.debtSM ?? 0) === 0 ? 8 : 3;
+    factors.push({ label: 'Continental Chartered Trade Flow', score: tradeBonus, max: 18 });
+    factors.push({ label: 'Bursar Solvency & Debt Covenant', score: solvencyScore, max: 12 });
+    if ((eco.tradeFlowMultiplier ?? 1) < 0.9) levers.push({ label: 'Protect Chartered Trade Corridors', action: 'open-drawer', target: 'trade' });
+    levers.push({ label: 'Parley with Magister Lysa Quill on Tariffs & Solvency', action: 'open-parley', target: el.characterId });
+  } else if (el.id === 'northern_marches') {
+    const mobilized = state.logistics?.blackBanner?.mobilizedStrength ?? 200;
+    const bannerMorale = state.logistics?.blackBanner?.morale ?? 94;
+    const readinessScore = Math.min(15, Math.round((mobilized / 800) * 8 + (bannerMorale / 100) * 7));
+    const frontierScore = permitsCount <= 1 ? 15 : 8;
+    factors.push({ label: 'Black Banner Frontier Readiness', score: readinessScore, max: 15 });
+    factors.push({ label: 'Closed-Frontier Mountain Covenant', score: frontierScore, max: 15 });
+    if (mobilized < 420) levers.push({ label: 'Muster Black Banner Field Billets', action: 'open-drawer', target: 'logistics' });
+    levers.push({ label: 'Parley with Marquess Valric Thornwall', action: 'open-parley', target: el.characterId });
+  } else if (el.id === 'veyrmark_elector') {
+    const silvercrossSt = lr.settlementStates?.silvercross;
+    const roadRoute = lr.tradeRoutes?.find(r => Array.isArray(r.nodes) && r.nodes.includes('silvercross'));
+    const crossroadsScore = Math.min(15, Math.round(((roadRoute?.currentFlowRatio ?? 0.85) * 10) + ((silvercrossSt && !silvercrossSt.underSiege && (silvercrossSt.unrest ?? 10) < 35) ? 5 : 1)));
+    const pactCount = (lr.diplomaticPacts || []).filter(p => p.status === 'active' && p.parties?.includes('garamov_domain')).length;
+    const accordsScore = Math.min(15, 5 + pactCount * 4);
+    factors.push({ label: 'Silvercross Crossroads Security', score: crossroadsScore, max: 15 });
+    factors.push({ label: 'Active Crownland Accords', score: accordsScore, max: 15 });
+    levers.push({ label: 'Parley with Grand Duke Othmar of Veyrmark', action: 'open-parley', target: el.characterId });
     levers.push({ label: 'Send Formal Embassy (1,200 SM)', action: 'court-elector', target: el.id });
   } else {
     const pactCount = (lr.diplomaticPacts || []).filter(p => p.status === 'active' && p.parties?.includes('garamov_domain')).length;
@@ -6509,14 +6536,16 @@ export function validateSimulationInvariants(state, graph = null) {
     }
   }
 
-  // Standing Regency consistency
+  // Standing Regency consistency (allows either 14-day unreachable absence or active severe_incapacity wound confinement)
   const reg = state.dynasty?.regency;
   if (reg && reg.inEffect === true) {
     if (reg.regentId !== 'aliya_jamiyeva') {
       errors.push(`Regency invariant violated: regentId must be aliya_jamiyeva, got "${reg.regentId}".`);
     }
-    if ((reg.daysAwayFromDomain || 0) < (state.dynasty.regencyTriggerDaysUnreachable || 14)) {
-      errors.push(`Regency invariant violated: active regency with only ${reg.daysAwayFromDomain || 0} days away.`);
+    const validAbsenceTrigger = (reg.daysAwayFromDomain || 0) >= (state.dynasty.regencyTriggerDaysUnreachable || 14);
+    const validIncapacityTrigger = reg.triggerReason === 'severe_incapacity' && (reg.incapacitatedDays || 0) > 0;
+    if (!validAbsenceTrigger && !validIncapacityTrigger) {
+      errors.push(`Regency invariant violated: active regency with only ${reg.daysAwayFromDomain || 0} days away and incapacitatedDays=${reg.incapacitatedDays || 0}.`);
     }
   }
 

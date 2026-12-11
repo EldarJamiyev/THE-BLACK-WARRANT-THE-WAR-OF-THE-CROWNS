@@ -859,7 +859,8 @@ export class GameSimulation {
           const gain = 10 + regaliaBonus + masteryDiplomacyBonus;
           elector.eldarSupport = Math.min(100, elector.eldarSupport + gain);
           const domainLegitimacy = s.livingRealm?.polityPolitics?.garamov_domain?.legitimacy ?? 84;
-          if (elector.eldarSupport >= 70 && domainLegitimacy >= 65) {
+          const flippedToEldar = elector.eldarSupport >= 70 && domainLegitimacy >= 70;
+          if (flippedToEldar) {
             elector.leaning = 'eldar_garamov';
           }
           if (elector.characterId && s.livingRealm) {
@@ -872,7 +873,9 @@ export class GameSimulation {
             );
           }
           this.awardSkillXp('diplomacy', 16);
-          feedback = `Embassy dispatched to ${elector.name} (+${gain} Support${regaliaBonus ? ', incl. Court Regalia' : ''}${masteryDiplomacyBonus ? `, +${masteryDiplomacyBonus} Mastery` : ''}).`;
+          feedback = elector.eldarSupport >= 70 && domainLegitimacy < 70
+            ? `Embassy dispatched to ${elector.name} (+${gain} Support -> ${elector.eldarSupport}%), but Domain Legitimacy (${domainLegitimacy}% < 70%) blocks formal electoral authentication.`
+            : `Embassy dispatched to ${elector.name} (+${gain} Support${regaliaBonus ? ', incl. Court Regalia' : ''}${masteryDiplomacyBonus ? `, +${masteryDiplomacyBonus} Mastery` : ''}).`;
           this.logChronicle('High Throne', feedback);
           this.evaluateCampaignEndings();
         } else {
@@ -1288,7 +1291,7 @@ export class GameSimulation {
           if (el) {
             el.eldarSupport = Math.min(100, Math.max(70, (el.eldarSupport || 50) + 18));
             const domainLegitimacy = s.livingRealm?.polityPolitics?.garamov_domain?.legitimacy ?? 84;
-            if (el.eldarSupport >= 70 && domainLegitimacy >= 65) {
+            if (el.eldarSupport >= 70 && domainLegitimacy >= 70) {
               el.leaning = 'eldar_garamov';
             }
             if (el.characterId && s.livingRealm) {
@@ -2004,6 +2007,34 @@ export class GameSimulation {
       s.skills.skillPoints = (s.skills.skillPoints || 0) + 1;
     }
 
+    // Defined Incapacity Clause (Standing Regency Writ): severe battlefield wound triggers temporary civil regency
+    let regencyIncapacityMsg = null;
+    if (aftermath.eldarWoundedSevere && s.dynasty?.regencyWritActive) {
+      const reg = s.dynasty.regency || (s.dynasty.regency = { inEffect: false, regentId: 'aliya_jamiyeva', daysAwayFromDomain: 0, stewardshipActionsLog: [], pendingDecisions: [], completedDecisions: [], disagreementState: 'none' });
+      const currentDay = (s.meta.totalDaysElapsed || 0) + 1;
+      reg.incapacitatedDays = Math.max(reg.incapacitatedDays || 0, 5);
+      if (!reg.inEffect) {
+        reg.inEffect = true;
+        reg.regentId = 'aliya_jamiyeva';
+        reg.triggerReason = 'severe_incapacity';
+        reg.activatedOnDay = currentDay;
+        if (!Array.isArray(reg.stewardshipActionsLog)) reg.stewardshipActionsLog = [];
+        regencyIncapacityMsg = `Severe battlefield wound sustained at ${aftermath.title}: Standing Regency Writ engaged for ${reg.incapacitatedDays}d recovery under Aliya Jamiyeva; Cedric holds temporary Banner custody.`;
+        reg.stewardshipActionsLog.unshift({ day: currentDay, text: regencyIncapacityMsg });
+        if (reg.stewardshipActionsLog.length > 16) reg.stewardshipActionsLog.length = 16;
+        if (Array.isArray(s.alerts)) {
+          s.alerts.unshift({
+            id: `regency_incapacity_${battleId}`,
+            kind: 'dynasty',
+            title: 'Standing Regency — Defined Incapacity',
+            detail: regencyIncapacityMsg,
+            read: false
+          });
+          if (s.alerts.length > 24) s.alerts.length = 24;
+        }
+      }
+    }
+
     // Synchronize active overland siege state if the engagement occurred at a besieged stronghold
     const siegeLocId = aftermath.locationId || s.logistics?.playerParty?.locationId || null;
     const activeSiege = siegeLocId && s.logistics?.activeSieges?.[siegeLocId];
@@ -2136,6 +2167,13 @@ export class GameSimulation {
       prisonersCaptured,
       nobleCaptives,
       baseRansomCollectedSM: aftermath.outcome === 'victory' ? aftermath.ransomValueSM : 0,
+      arrowsUsed: lossSync.arrowsUsed || aftermath.arrowsUsed || 0,
+      equipmentWearPct: lossSync.equipmentWearPct || aftermath.equipmentWearPct || 0,
+      operationalFatigueDelta: lossSync.operationalFatigueDelta || aftermath.operationalFatigueDelta || 0,
+      endingMoraleAvg: aftermath.endingMoraleAvg ?? null,
+      eldarWoundedSevere: Boolean(aftermath.eldarWoundedSevere),
+      unitCasualtiesByRole: aftermath.unitCasualtiesByRole || null,
+      regencyIncapacityMsg,
       resolved: false,
       choices
     };
@@ -2143,6 +2181,7 @@ export class GameSimulation {
     const message = `${label}: ${String(aftermath.outcome).toUpperCase()} (${lossSync.fatalities} slain, ${lossSync.woundedAdded} wounded in infirmary, ${enemyLosses} enemy casualties, ${prisonersCaptured} prisoners captured, +${aftermath.outcome === 'victory' ? aftermath.ransomValueSM : 0} SM ransoms).`;
     recordBattleCausalImpact(s, this.graph, aftermath);
     this.logChronicle('Tactical Battle', message);
+    if (regencyIncapacityMsg) this.logChronicle('Standing Regency', regencyIncapacityMsg);
     this.evaluateCampaignEndings();
     this.emit('battleAftermath', s.politics.pendingBattleAftermath);
     this.emit('stateChanged', s);

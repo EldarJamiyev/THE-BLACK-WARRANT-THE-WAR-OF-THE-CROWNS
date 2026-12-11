@@ -578,13 +578,26 @@ export function applyTacticalAftermath(logistics, aftermath) {
     ? Math.min(100, bb.morale + 7)
     : Math.max(15, bb.morale - 10);
 
-  // Persist post-battle operational fatigue and combat equipment wear so battle victories still incur physical strain
+  // Persist post-battle operational fatigue, arrow stock expenditure, and combat equipment wear
+  const arrowsUsed = Math.max(0, Math.round(Number(aftermath?.arrowsUsed || 0)));
+  if (arrowsUsed > 0) {
+    if (typeof logistics.arrowsStock === 'number') {
+      logistics.arrowsStock = Math.max(0, Math.round(logistics.arrowsStock - arrowsUsed));
+    } else if (typeof bb.arrowsStock === 'number') {
+      bb.arrowsStock = Math.max(0, Math.round(bb.arrowsStock - arrowsUsed));
+    }
+  }
   const fatigueAdded = aftermath?.outcome === 'victory' ? 14 : 22;
+  const opFatigueDelta = Number.isFinite(Number(aftermath?.operationalFatigueDelta))
+    ? Math.max(0, Math.round(Number(aftermath.operationalFatigueDelta)))
+    : (aftermath?.outcome === 'victory' ? 12 : 20);
   bb.fatigue = Math.min(100, (bb.fatigue || 0) + fatigueAdded);
-  bb.operationalFatigue = Math.min(100, (bb.operationalFatigue || 0) + (aftermath?.outcome === 'victory' ? 12 : 20));
+  bb.operationalFatigue = Math.min(100, (bb.operationalFatigue || 0) + opFatigueDelta);
+  const wear = Number.isFinite(Number(aftermath?.equipmentWearPct))
+    ? Math.max(0, Math.round(Number(aftermath.equipmentWearPct)))
+    : (aftermath?.outcome === 'victory' ? 4 : 7);
   if (logistics.equipment?.durability && logistics.equipment.activeOutfit) {
     const activeOutfit = logistics.equipment.activeOutfit;
-    const wear = aftermath?.outcome === 'victory' ? 4 : 7;
     logistics.equipment.durability[activeOutfit] = Math.max(10, (logistics.equipment.durability[activeOutfit] ?? 100) - wear);
   }
 
@@ -594,7 +607,12 @@ export function applyTacticalAftermath(logistics, aftermath) {
     woundedAdded: recoverable,
     remainingStrength: bb.mobilizedStrength,
     fatigueAdded,
-    operationalFatigue: bb.operationalFatigue
+    operationalFatigueDelta: opFatigueDelta,
+    operationalFatigue: bb.operationalFatigue,
+    arrowsUsed,
+    equipmentWearPct: wear,
+    eldarWoundedSevere: Boolean(aftermath?.eldarWoundedSevere),
+    unitCasualtiesByRole: aftermath?.unitCasualtiesByRole || null
   };
 }
 

@@ -171,7 +171,8 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
         entityName: loc.isCanonical ? loc.name : '',
         aliases: loc.isCanonical ? [loc.plateTitle, loc.subtitle].filter(Boolean) : [],
         cards: loc.storySections?.history?.matchedCards || [],
-        emptyMessage: loc.storySections?.history?.emptyMessage || (loc.isCanonical ? 'No archived Story Cards are linked directly to this canonical site yet.' : 'No separate historical chronicle or noble dynasty is recorded for this regional holding.')
+        emptyMessage: loc.storySections?.history?.emptyMessage || (loc.isCanonical ? 'No archived Story Cards are linked directly to this canonical site yet.' : 'No separate historical chronicle or noble dynasty is recorded for this regional holding.'),
+        emptyTestId: 'loc-history-empty'
       })}
 
       <div class="intel-subhead" data-loc-section="architecture">3. Architecture &amp; Defences</div>

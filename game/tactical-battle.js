@@ -29,10 +29,10 @@ export const GRID_COLS = 40;
 export const GRID_ROWS = 25;
 
 export const FORMATIONS = Object.freeze({
-  close:      { id: 'close',      label: 'Close Order', w: 56, h: 28, speedMult: 1.0,  defenseMult: 1.1,  chargeMult: 1.15 },
-  shieldwall: { id: 'shieldwall', label: 'Shieldwall',  w: 88, h: 18, speedMult: 0.58, defenseMult: 1.65, chargeMult: 0.7  },
-  loose:      { id: 'loose',      label: 'Loose Order', w: 72, h: 36, speedMult: 1.12, defenseMult: 0.9,  rangedDodge: 0.45, chargeMult: 0.85 },
-  square:     { id: 'square',     label: 'Square',      w: 40, h: 40, speedMult: 0.45, defenseMult: 1.55, antiCav: 1.85, chargeMult: 0.5 }
+  close:      { id: 'close',      label: 'Close Order', w: 56, h: 28, speedMult: 1.0,  defenseMult: 1.1,  chargeMult: 1.15, flankExposureMult: 1.0 },
+  shieldwall: { id: 'shieldwall', label: 'Shieldwall',  w: 88, h: 18, speedMult: 0.58, defenseMult: 1.65, chargeMult: 0.7,  flankExposureMult: 1.25 },
+  loose:      { id: 'loose',      label: 'Loose Order', w: 72, h: 36, speedMult: 1.12, defenseMult: 0.9,  rangedDodge: 0.45, chargeMult: 0.85, flankExposureMult: 1.15 },
+  square:     { id: 'square',     label: 'Square',      w: 40, h: 40, speedMult: 0.45, defenseMult: 1.55, antiCav: 1.85, chargeMult: 0.5,  flankExposureMult: 0.55 }
 });
 
 export const SCENARIOS = Object.freeze({
@@ -198,6 +198,11 @@ export class TacticalBattleEngine {
       ? 420
       : Math.max(0, Math.round(Number(rawStrength)));
     this.enemyEncircled = options.enemyEncircled ?? this.scenario.enemyEncircled;
+    const weatherCondition = options.campaignContext?.weather?.condition || 'Clear';
+    const derivedWindPenalty = options.campaignContext?.weather?.windPenalty !== undefined
+      ? Number(options.campaignContext.weather.windPenalty)
+      : (/blizzard|gale|storm/i.test(weatherCondition) ? 0.25 : /snow|rain|squall/i.test(weatherCondition) ? 0.12 : 0);
+
     this.campaignContext = {
       operationalFatigue: Math.max(0, Math.min(100, Number(options.campaignContext?.operationalFatigue ?? 0))),
       equipmentDurability: Math.max(0, Math.min(100, Number(options.campaignContext?.equipmentDurability ?? 98))),
@@ -208,10 +213,14 @@ export class TacticalBattleEngine {
       weather: {
         season: options.campaignContext?.weather?.season || 'Late Autumn',
         isWinter: Boolean(options.campaignContext?.weather?.isWinter),
-        condition: options.campaignContext?.weather?.condition || 'Clear',
-        windPenalty: Number(options.campaignContext?.weather?.windPenalty ?? 0)
+        condition: weatherCondition,
+        windPenalty: Math.max(0, Math.min(0.6, Number(derivedWindPenalty) || 0))
       }
     };
+    this.arrowsFiredPlayer = 0;
+    this.arrowsFiredEnemy = 0;
+    this.casualtiesByUnitId = {};
+    this.casualtiesByRole = { infantry: 0, heavy_infantry: 0, cavalry: 0, archers: 0 };
     this.siegeContext = options.siegeContext ? {
       wallIntegrityPct: Math.max(0, Math.min(100, Number(options.siegeContext.wallIntegrityPct ?? 100))),
       defenderGranaryDays: Math.max(0, Number(options.siegeContext.defenderGranaryDays ?? 14)),
@@ -784,6 +793,7 @@ export class TacticalBattleEngine {
           const kills = Math.max(2, Math.round(u.men * 0.075 * (u.attack / Math.max(8, target.defense))));
           this.applyCasualties(target, kills, true);
           u.ammo = Math.max(0, u.ammo - 1);
+          this.arrowsFiredPlayer = (this.arrowsFiredPlayer || 0) + Math.max(1, Math.round(u.men));
           this.spawnParticle(u.x, u.y, 0, 0, '#ffe49e', 0.65, 'volley_arc', { sx: u.x, sy: u.y, tx: target.x, ty: target.y });
           this.spawnParticle(u.x, u.y - 24, 0, -22, '#ffe49e', 0.9, 'callout', { text: 'BOLT STORM!' });
         }
@@ -975,7 +985,7 @@ export class TacticalBattleEngine {
       const dist = Math.hypot(dx, dy);
       const form = FORMATIONS[u.formation] || FORMATIONS.close;
       const curTile = this.getTileAt(u.x, u.y);
-      const terrainSpeedMult = curTile === 1 ? 0.48 : curTile === 5 ? 0.78 : 1.0;
+      const terrainSpeedMult = curTile === 1 ? 0.48 : curTile === 3 ? 0.95 : curTile === 5 ? 0.78 : 1.0;
 
       if (dist > 6) {
         const wedgeSpeedMult = u.wedgeSec > 0 ? 1.45 : 1.0;
@@ -1005,15 +1015,25 @@ export class TacticalBattleEngine {
         u.stamina = Math.min(100, u.stamina + dt * 2.5);
       }
 
-      // Parabolic Ranged Volley (respects loose-order dodge + woodland cover tile 5)
+      // Parabolic Ranged Volley (respects loose-order dodge, woodland cover tile 5, weather windPenalty, and bridge elevation)
       if (u.rangedCooldown > 0) u.rangedCooldown -= dt;
-      if (u.type === 'archers' && u.fireAtWill && u.ammo > 0 && nearestDist <= 420 && nearestDist > 55 && u.rangedCooldown <= 0) {
+      const windPen = Number(this.campaignContext?.weather?.windPenalty ?? 0);
+      const bridgeElevRangeMult = curTile === 3 ? 1.08 : 1.0;
+      const effectiveMissileRange = Math.round(420 * Math.max(0.65, 1 - windPen * 0.35) * bridgeElevRangeMult);
+      if (u.type === 'archers' && u.fireAtWill && u.ammo > 0 && nearestDist <= effectiveMissileRange && nearestDist > 55 && u.rangedCooldown <= 0) {
         u.rangedCooldown = 2.1;
         u.ammo = Math.max(0, u.ammo - 1);
+        if (u.side === 'player') {
+          this.arrowsFiredPlayer = (this.arrowsFiredPlayer || 0) + Math.max(1, Math.round(u.men));
+        } else {
+          this.arrowsFiredEnemy = (this.arrowsFiredEnemy || 0) + Math.max(1, Math.round(u.men));
+        }
         const targetForm = FORMATIONS[nearest.formation] || FORMATIONS.close;
         const dodge = targetForm.rangedDodge || 0;
         const coverMult = this.getTileAt(nearest.x, nearest.y) === 5 ? 0.72 : 1.0;
-        const rawKills = Math.max(1, Math.round((u.men * 0.045 * (u.attack / Math.max(8, nearest.defense))) * (1 - dodge) * coverMult));
+        const windAccMult = Math.max(0.55, 1 - windPen * 0.45);
+        const staminaAccMult = 0.75 + 0.25 * ((u.stamina ?? 100) / 100);
+        const rawKills = Math.max(1, Math.round((u.men * 0.045 * (u.attack / Math.max(8, nearest.defense))) * (1 - dodge) * coverMult * windAccMult * staminaAccMult));
         this.applyCasualties(nearest, rawKills, u.side === 'player');
         this.spawnParticle(u.x, u.y, 0, 0, '#f3e1b6', 0.55, 'volley_arc', {
           sx: u.x, sy: u.y, tx: nearest.x, ty: nearest.y
@@ -1026,7 +1046,7 @@ export class TacticalBattleEngine {
         }
       }
 
-      // Melee Clash (directional Flanking & Rear-Attack Morale Shock + Cavalry Charge + Bridge/Mud Modifiers)
+      // Melee Clash (directional Flanking & Rear-Attack Morale Shock + Cavalry Charge + Bridge/Mud/Formation Flank Exposure)
       if (u.attackCooldown > 0) u.attackCooldown -= dt;
       if (nearestDist <= 56 && u.attackCooldown <= 0) {
         u.attackCooldown = 0.85;
@@ -1038,20 +1058,21 @@ export class TacticalBattleEngine {
         const wedgeAtk = u.wedgeSec > 0 ? 1.35 : 1.0;
         const bracedDef = nearest.bracedSec > 0 ? (1.45 * (u.type === 'cavalry' ? 1.35 : 1.0)) : 1.0;
         const targetTile = this.getTileAt(nearest.x, nearest.y);
-        const targetTerrainDef = targetTile === 1 ? 0.82 : (targetTile === 3 && nearest.formation === 'shieldwall' ? 1.15 : 1.0);
+        const targetTerrainDef = targetTile === 1 ? 0.82 : (targetTile === 3 ? (nearest.formation === 'shieldwall' ? 1.18 : 1.10) : 1.0);
 
-        // Flanking check: compare attacker position angle against defender's facing vector
+        // Flanking check: compare attacker position angle against defender's facing vector, modulated by enForm.flankExposureMult
         const angToAtk = Math.atan2(u.y - nearest.y, u.x - nearest.x);
         const facingDot = Math.cos(angToAtk - nearest.facing);
+        const flankExp = Number(enForm.flankExposureMult ?? 1.0);
         let flankMult = 1.0;
         let extraMoraleShock = 0;
         if (facingDot < -0.55) {
-          flankMult = 1.85;
-          extraMoraleShock = 10;
+          flankMult = 1 + 0.85 * flankExp;
+          extraMoraleShock = Math.round(10 * flankExp);
           this.spawnParticle(nearest.x, nearest.y - 36, 0, -24, '#f5c278', 0.8, 'callout', { text: 'REAR SHOCK!' });
         } else if (facingDot < 0.25) {
-          flankMult = 1.40;
-          extraMoraleShock = 5;
+          flankMult = 1 + 0.40 * flankExp;
+          extraMoraleShock = Math.round(5 * flankExp);
           this.spawnParticle(nearest.x, nearest.y - 34, 0, -22, '#f1dfb2', 0.75, 'callout', { text: 'FLANKED!' });
         }
 
@@ -1080,12 +1101,34 @@ export class TacticalBattleEngine {
   }
 
   applyCasualties(target, kills, byPlayer, extraMoraleShock = 0) {
+    const actualKills = Math.min(target.men, Math.max(0, kills));
     target.men = Math.max(0, target.men - kills);
     target.hitFlash = 0.11;
+    if (actualKills > 0) {
+      this.casualtiesByUnitId[target.id] = (this.casualtiesByUnitId[target.id] || 0) + actualKills;
+      if (target.side === 'player') {
+        const roleKey = target.type || 'infantry';
+        this.casualtiesByRole[roleKey] = (this.casualtiesByRole[roleKey] || 0) + actualKills;
+      }
+    }
     const lossFrac = kills / Math.max(1, target.maxMen);
     target.morale = Math.max(0, target.morale - lossFrac * 95 - (byPlayer ? 2.4 : 1.4) - extraMoraleShock);
     this.spawnParticle(target.x, target.y - 24, 0, -28, '#f0a8a8', 0.75, 'callout', { text: `-${kills}` });
-    if (target.morale <= 16 && !target.routed && target.men > 0) {
+
+    // Dynamic rout threshold [10..28] based on hunger, operational fatigue, bannerMoralePct, and enemy encirclement
+    const cc = this.campaignContext || {};
+    let routThreshold = 16;
+    if (target.side === 'player') {
+      const fatigueBump = (cc.operationalFatigue || 0) >= 60 ? 3 : 0;
+      const hungerBump = Math.min(4, (cc.daysWithoutSupply || 0) * 1.5);
+      const bannerSteadiness = Math.min(5, Math.round(((this.skillModifiers?.bannerMoralePct || 0)) * 0.25));
+      routThreshold = Math.max(10, Math.min(28, Math.round(16 + fatigueBump + hungerBump - bannerSteadiness)));
+    } else {
+      const encircledBump = (this.enemyEncircled || this.siegeContext?.starvingDefenders) ? 6 : 0;
+      routThreshold = Math.max(10, Math.min(28, 16 + encircledBump));
+    }
+
+    if (target.morale <= routThreshold && !target.routed && target.men > 0) {
       target.routed = true;
       this.battleLog.unshift(`${target.name} broke formation and routed!`);
       this.spawnParticle(target.x, target.y - 34, 0, -20, '#f5d284', 1.2, 'callout', { text: 'ROUTING!' });
@@ -1095,8 +1138,9 @@ export class TacticalBattleEngine {
   finishBattle(outcome) {
     const resolvedOutcome = String(outcome || '').trim().toLowerCase() === 'victory' ? 'victory' : 'defeat';
     this.phase = resolvedOutcome;
-    const pRemaining = this.units.filter(u => u.side === 'player').reduce((s, u) => s + Math.max(0, Math.round(u.men || 0)), 0);
-    const pStart = this.units.filter(u => u.side === 'player').reduce((s, u) => s + Math.max(0, Math.round(u.maxMen || 0)), 0);
+    const playerUnits = this.units.filter(u => u.side === 'player');
+    const pRemaining = playerUnits.reduce((s, u) => s + Math.max(0, Math.round(u.men || 0)), 0);
+    const pStart = playerUnits.reduce((s, u) => s + Math.max(0, Math.round(u.maxMen || 0)), 0);
     const eRemaining = this.units.filter(u => u.side === 'enemy').reduce((s, u) => s + Math.max(0, Math.round(u.men || 0)), 0);
     const eStart = this.units.filter(u => u.side === 'enemy').reduce((s, u) => s + Math.max(0, Math.round(u.maxMen || 0)), 0);
     const playerLosses = Math.max(0, pStart - pRemaining);
@@ -1122,6 +1166,20 @@ export class TacticalBattleEngine {
       ? (prisonersTaken * 10 + nobleCaptives * 60)
       : 0;
 
+    const survivingPlayers = playerUnits.filter(u => (u.men || 0) > 0);
+    const moraleBasis = survivingPlayers.length ? survivingPlayers : playerUnits;
+    const endingMoraleAvg = moraleBasis.length
+      ? Math.round(moraleBasis.reduce((s, u) => s + Math.max(0, Math.min(100, u.morale || 0)), 0) / moraleBasis.length)
+      : 0;
+    const arrowsUsed = Math.max(0, Math.round(this.arrowsFiredPlayer || 0));
+    const lossFrac = playerLosses / Math.max(1, pStart);
+    const equipmentWearPct = Math.min(18, Math.max(2, Math.round((resolvedOutcome === 'victory' ? 4 : 7) + lossFrac * 10)));
+    const operationalFatigueDelta = Math.min(35, Math.max(6, Math.round((resolvedOutcome === 'victory' ? 12 : 20) + this.elapsedSec * 0.08)));
+    const eldarWoundedSevere = Boolean(
+      (resolvedOutcome === 'defeat' && playerLosses >= Math.max(20, Math.round(pStart * 0.35)))
+      || (playerLosses >= Math.max(40, Math.round(pStart * 0.55)))
+    );
+
     this.aftermath = {
       battleId: this.customBattleId || `battle_seq${this.battleSequence}_${scenarioId}_${this.locationId || 'field'}_${Math.round(this.elapsedSec * 10)}_${pRemaining}_${eRemaining}`,
       battleSequence: this.battleSequence,
@@ -1142,7 +1200,13 @@ export class TacticalBattleEngine {
       prisonersTaken,
       prisonersCaptured: prisonersTaken,
       nobleCaptives,
-      ransomValueSM
+      ransomValueSM,
+      arrowsUsed,
+      equipmentWearPct,
+      operationalFatigueDelta,
+      endingMoraleAvg,
+      eldarWoundedSevere,
+      unitCasualtiesByRole: { ...this.casualtiesByRole }
     };
   }
 
@@ -1804,7 +1868,15 @@ export function normalizeBattleAftermathResult(raw, options = {}) {
       prisonersTaken: prisonersCaptured,
       prisonersCaptured,
       nobleCaptives,
-      ransomValueSM
+      ransomValueSM,
+      arrowsUsed: raw.arrowsUsed !== undefined && raw.arrowsUsed !== null ? Math.max(0, Math.round(Number(raw.arrowsUsed))) : 0,
+      equipmentWearPct: raw.equipmentWearPct !== undefined && raw.equipmentWearPct !== null ? Math.max(0, Math.round(Number(raw.equipmentWearPct))) : (outcome === 'victory' ? 4 : 7),
+      operationalFatigueDelta: raw.operationalFatigueDelta !== undefined && raw.operationalFatigueDelta !== null ? Math.max(0, Math.round(Number(raw.operationalFatigueDelta))) : (outcome === 'victory' ? 12 : 20),
+      endingMoraleAvg: raw.endingMoraleAvg !== undefined && raw.endingMoraleAvg !== null ? Math.max(0, Math.min(100, Math.round(Number(raw.endingMoraleAvg)))) : null,
+      eldarWoundedSevere: Boolean(raw.eldarWoundedSevere),
+      unitCasualtiesByRole: (raw.unitCasualtiesByRole && typeof raw.unitCasualtiesByRole === 'object' && !Array.isArray(raw.unitCasualtiesByRole))
+        ? { ...raw.unitCasualtiesByRole }
+        : null
     }
   };
 }

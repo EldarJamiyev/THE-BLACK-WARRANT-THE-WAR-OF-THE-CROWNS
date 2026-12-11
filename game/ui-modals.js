@@ -1048,6 +1048,17 @@ export function renderBattleAftermathModalHTML(aftermathOrSim, maybeSim) {
             <small style="display:block;color:var(--ink-muted);font-size:10px">${bb.medicineChests ?? 18} Medicine Chests ready</small>
           </div>
         </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;padding:8px 10px;background:#0e121a;border:1px solid rgba(212,179,110,0.22);border-radius:5px;font-size:11.5px;color:var(--ink-muted)">
+          <span>Arrows Expended: <strong class="tabular" style="color:var(--ink)">${(aftermath.arrowsUsed || 0).toLocaleString()}</strong></span>
+          <span>Equipment Wear: <strong class="tabular" style="color:#e2a77b">-${aftermath.equipmentWearPct || 0}%</strong></span>
+          <span>Op. Fatigue Added: <strong class="tabular" style="color:#e2a77b">+${aftermath.operationalFatigueDelta || 0}%</strong></span>
+          ${aftermath.endingMoraleAvg != null ? `<span>Ending Banner Morale: <strong class="tabular" style="color:var(--emerald)">${aftermath.endingMoraleAvg}%</strong></span>` : ''}
+        </div>
+        ${aftermath.eldarWoundedSevere ? `
+          <div style="padding:9px 12px;background:rgba(161,67,72,0.18);border:1px solid rgba(226,123,126,0.45);border-radius:5px;font-size:12px;color:#f3c5c6">
+            <strong>Standing Regency Engaged:</strong> Eldar sustained a severe battlefield wound; Grand Duchess Aliya holds temporary civil seals during surgeon confinement while Cedric Ravenshield holds Banner defensive custody.
+          </div>
+        ` : ''}
         <div class="vellum-inlay" style="padding:12px 14px;font-size:13.5px;line-height:1.5;color:#231b13">
           <strong>Cedric Ravenshield &amp; Mistress Elowen await your field disposition:</strong> Permanent Black Banner fatalities enter the slow probationary oath pipeline (${bb.replacementPoolYear || 28} sworn/year), while wounded veterans and captured enemy levies depend on your immediate command.
         </div>

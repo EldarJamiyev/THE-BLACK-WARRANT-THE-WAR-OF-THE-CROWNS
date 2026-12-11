@@ -765,4 +765,71 @@ export class CognitiveNPCBrain {
       vectorSummary: `${dominant} (Honour ${p.honour} · Ambition ${p.ambition} · Compact Loyalty ${p.compactLoyalty})`
     };
   }
+
+  getDiplomaticThresholdStatus(charIdOrRec, relOverride = null) {
+    const isId = typeof charIdOrRec === 'string';
+    const rec = isId ? this.getRecord(charIdOrRec) : (charIdOrRec || {});
+    const directed = relOverride || (isId && this.state?.livingRealm ? getDirectedRelationship(this.state, charIdOrRec, 'eldar_garamov') : null);
+    return evaluateDiplomaticThresholds(rec, directed || {});
+  }
 }
+
+/**
+ * Evaluate 7-axis diplomatic thresholds governing parley concession gates,
+ * deterrence compliance, resentment stalls, and loyal dissent.
+ */
+export function evaluateDiplomaticThresholds(rec = {}, rel = {}) {
+  const trust = Number(rel.trust ?? rec.trust ?? 50);
+  const respect = Number(rel.respect ?? rec.respect ?? 50);
+  const loyalty = Number(rel.loyalty ?? rec.loyalty ?? 50);
+  const affection = Number(rel.affection ?? rec.affection ?? 45);
+  const fear = Number(rel.fear ?? rec.fear ?? 25);
+  const standing = Number(rec.standing ?? 50);
+  const deterrence = Number(rec.deterrence ?? 50);
+  const resentment = Number(rec.resentment ?? rel.rivalry ?? 10);
+  const rivalry = Number(rel.rivalry ?? resentment);
+
+  const stalledByResentment = Boolean((resentment >= 65 || rivalry >= 68) && trust < 45);
+  const reluctantDeterrenceCompliance = Boolean(!stalledByResentment && (fear >= 65 || deterrence >= 72) && trust < 48 && loyalty < 55);
+  const confidentialConcessionUnlocked = Boolean(!stalledByResentment && trust >= 70 && respect >= 60 && resentment < 40);
+  const loyalDissentActive = Boolean(loyalty >= 65 && (trust < 48 || resentment >= 45));
+
+  const posture = stalledByResentment
+    ? 'hostile_stall'
+    : loyalDissentActive
+      ? 'loyal_dissent'
+      : confidentialConcessionUnlocked
+        ? 'confidential_partner'
+        : reluctantDeterrenceCompliance
+          ? 'reluctant_compliance'
+          : respect >= 68 && trust < 48
+            ? 'guarded_respect'
+            : 'neutral_envoy';
+
+  const concessionCap = stalledByResentment
+    ? 0
+    : confidentialConcessionUnlocked
+      ? 3
+      : reluctantDeterrenceCompliance
+        ? 1
+        : 2;
+
+  return {
+    trust,
+    respect,
+    loyalty,
+    affection,
+    fear,
+    standing,
+    deterrence,
+    resentment,
+    rivalry,
+    stalledByResentment,
+    reluctantDeterrenceCompliance,
+    confidentialConcessionUnlocked,
+    loyalDissentActive,
+    posture,
+    concessionCap
+  };
+}
+

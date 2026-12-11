@@ -354,7 +354,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>Marital Partnership & Standing Regency Writ</h3>
         <div class="kv-row"><span>Grand Duke</span><strong>Eldar Garamov</strong></div>
         <div class="kv-row"><span>Grand Duchess & First Civil Regent</span><strong>Aliya Jamiyeva (Bond ${s.politics.aliyaBond}/100)</strong></div>
-        <div class="kv-row"><span>Standing Regency Status</span><strong style="color:${dyn.regency?.inEffect ? 'var(--gold-bright)' : 'var(--emerald)'}">${dyn.regency?.inEffect ? `ACTIVE (Day ${dyn.regency.activatedOnDay} · Aliya Holds Civil Seals)` : `Standby (${dyn.regency?.daysAwayFromDomain || 0} / ${dyn.regencyTriggerDaysUnreachable || 14}d away)`}</strong></div>
+        <div class="kv-row"><span>Standing Regency Status</span><strong style="color:${dyn.regency?.inEffect ? 'var(--gold-bright)' : 'var(--emerald)'}">${dyn.regency?.inEffect ? `ACTIVE (Day ${dyn.regency.activatedOnDay} · ${dyn.regency.triggerReason === 'severe_incapacity' ? `Medical Incapacity (${dyn.regency.incapacitatedDays || 0}d left)` : '14d Absence'} · Aliya Holds Civil Seals)` : `Standby (${dyn.regency?.daysAwayFromDomain || 0} / ${dyn.regencyTriggerDaysUnreachable || 14}d away)`}</strong></div>
         <div class="kv-row"><span>Banner Defensive Custody</span><strong>Cedric Ravenshield (60-Day Charter)</strong></div>
         <div class="kv-row"><span>Dynastic Legitimacy / Cohesion</span><strong>${dyn.dynasticLegitimacy || 84}% · ${dyn.familyCohesion || 82}%</strong></div>
         ${(dyn.regency?.stewardshipActionsLog || []).length ? `
@@ -779,6 +779,10 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             ${breakdown ? `
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;font-size:10.5px;color:var(--ink-muted);padding:5px 6px;margin-bottom:6px;background:#0c1017;border-radius:4px">
                 ${breakdown.factors.map(f => `<div style="display:flex;justify-content:space-between"><span>${esc(f.label)}</span><strong class="tabular" style="color:var(--ink)">${f.score}/${f.max}</strong></div>`).join('')}
+                <div style="grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.06);padding-top:3px;margin-top:2px">
+                  <span>Private Leaning: ${esc(String(breakdown.privatePreference || 'undecided').replace(/_/g, ' '))}</span>
+                  <strong style="color:${breakdown.authenticatedBallot ? 'var(--emerald)' : 'var(--gold)'}">${breakdown.authenticatedBallot ? 'Authenticated Ballot Ready' : breakdown.formalCommitment ? 'Pledged (Needs >=70% Legitimacy)' : 'Unauthenticated'}</strong>
+                </div>
               </div>
             ` : ''}
             <div class="action-row" style="margin-top:0">

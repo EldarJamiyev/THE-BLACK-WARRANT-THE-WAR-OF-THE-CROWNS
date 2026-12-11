@@ -107,7 +107,7 @@ export function createInitialEconomyState() {
     treasurySM: CANON_ANCHORS.startingCashReserveSM, // 38,500 SM
     treasuryPresenceProfileId: 'garamov_treasury',
     treasuryPresenceDescriptors: [...getPeakWorldPresence('garamov_treasury').descriptors],
-    treasuryPresenceSummary: getPeakWorldPresence('garamov_treasury').groundedExpression
+    treasuryPresenceSummary: getPeakWorldPresence('garamov_treasury').groundedExpression,
     annualReceiptsSM: CANON_ANCHORS.annualReceiptsSM, // 137,000 SM
     annualSpendingSM: CANON_ANCHORS.annualSpendingSM, // 132,000 SM
     taxRatePct: 10, // Standard assessment 8–12%

@@ -504,6 +504,8 @@ function ensureRegencyStructure(dyn) {
       inEffect: false,
       regentId: 'aliya_jamiyeva',
       daysAwayFromDomain: 0,
+      incapacitatedDays: 0,
+      triggerReason: null,
       activatedOnDay: null,
       lastAuditDay: null,
       stewardshipActionsLog: [],
@@ -514,6 +516,8 @@ function ensureRegencyStructure(dyn) {
     };
   }
   const reg = dyn.regency;
+  if (!Number.isFinite(Number(reg.incapacitatedDays))) reg.incapacitatedDays = 0;
+  if (reg.triggerReason === undefined) reg.triggerReason = null;
   if (!Array.isArray(reg.stewardshipActionsLog)) reg.stewardshipActionsLog = [];
   if (!Array.isArray(reg.pendingDecisions)) reg.pendingDecisions = [];
   if (!Array.isArray(reg.completedDecisions)) reg.completedDecisions = [];
@@ -523,11 +527,12 @@ function ensureRegencyStructure(dyn) {
 
 /**
  * Standing Regency Writ Daily Execution:
- * Tracks consecutive days Grand Duke Eldar spends outside Garamov Domain.
- * After regencyTriggerDaysUnreachable (14 days), formally transfers civil Domain
+ * Tracks consecutive days Grand Duke Eldar spends outside Garamov Domain or recovering from
+ * defined battlefield incapacity (`incapacitatedDays > 0`).
+ * After regencyTriggerDaysUnreachable (14 days) or severe incapacity, formally transfers civil Domain
  * administration to Grand Duchess Aliya Jamiyeva, who makes real grounded fiscal,
  * grain, and rationing decisions from live Domain numbers and preserves them for
- * council review upon Eldar's return.
+ * council review upon Eldar's recovery or return.
  */
 export function tickStandingRegencyDaily(simOrState, graph = null) {
   const s = unwrapState(simOrState);
@@ -542,20 +547,27 @@ export function tickStandingRegencyDaily(simOrState, graph = null) {
     || 'garamov_domain';
   const insideDomain = locPolity === 'garamov_domain' || locId === 'blackthorne_keep' || locId === 'frostgate';
 
-  if (insideDomain) {
+  if ((reg.incapacitatedDays || 0) > 0) {
+    reg.incapacitatedDays = Math.max(0, (reg.incapacitatedDays || 0) - 1);
+  }
+  const stillIncapacitated = (reg.incapacitatedDays || 0) > 0;
+
+  if (insideDomain && !stillIncapacitated) {
     let returnSummary = null;
     if (reg.inEffect) {
       const actions = reg.stewardshipActionsLog?.length || 0;
       const pendingCount = reg.pendingDecisions.length;
       const hasConflict = reg.pendingDecisions.some(d => d.clashesWithEldarPledge);
+      const wasIncapacity = reg.triggerReason === 'severe_incapacity';
       reg.inEffect = false;
+      reg.triggerReason = null;
       reg.lastAuditDay = currentDay;
       if (hasConflict) {
         reg.disagreementState = 'awaiting_council_review';
-        returnSummary = `Standing Regency concluded on Eldar's return (Day ${currentDay}): Aliya handed back civil seals with ${pendingCount} enacted decree(s) awaiting council review—and stands behind her numbers.`;
+        returnSummary = `Standing Regency concluded on Eldar's ${wasIncapacity ? 'recovery' : 'return'} (Day ${currentDay}): Aliya handed back civil seals with ${pendingCount} enacted decree(s) awaiting council review—and stands behind her numbers.`;
       } else {
         s.politics.aliyaBond = Math.min(100, (s.politics.aliyaBond || 86) + 3);
-        returnSummary = `Standing Regency concluded cleanly on Eldar's return (Day ${currentDay}): Grand Duchess Aliya surrendered civil seals with ${actions} audited stewardship decrees.`;
+        returnSummary = `Standing Regency concluded cleanly on Eldar's ${wasIncapacity ? 'recovery' : 'return'} (Day ${currentDay}): Grand Duchess Aliya surrendered civil seals with ${actions} audited stewardship decrees.`;
       }
       reg.lastReturnSummary = returnSummary;
       reg.stewardshipActionsLog.unshift({ day: currentDay, text: 'Formal return of civil seals to Grand Duke Eldar.' });
@@ -565,13 +577,20 @@ export function tickStandingRegencyDaily(simOrState, graph = null) {
     return returnSummary ? { transitioned: 'ended', message: returnSummary, pendingDecisions: reg.pendingDecisions } : null;
   }
 
-  reg.daysAwayFromDomain = (reg.daysAwayFromDomain || 0) + 1;
+  if (insideDomain) {
+    reg.daysAwayFromDomain = 0;
+  } else {
+    reg.daysAwayFromDomain = (reg.daysAwayFromDomain || 0) + 1;
+  }
 
-  if (!reg.inEffect && dyn.regencyWritActive && reg.daysAwayFromDomain >= threshold) {
+  if (!reg.inEffect && dyn.regencyWritActive && (reg.daysAwayFromDomain >= threshold || stillIncapacitated)) {
     reg.inEffect = true;
     reg.regentId = 'aliya_jamiyeva';
+    reg.triggerReason = stillIncapacitated ? 'severe_incapacity' : 'unreachable_14d';
     reg.activatedOnDay = currentDay;
-    const msg = `Standing Regency Writ Invoked (Day ${currentDay}): Eldar absent ${reg.daysAwayFromDomain} days; Grand Duchess Aliya Jamiyeva assumes civil Domain stewardship.`;
+    const msg = stillIncapacitated
+      ? `Standing Regency Writ Invoked (Day ${currentDay}): Eldar incapacitated (${reg.incapacitatedDays}d recovery); Grand Duchess Aliya Jamiyeva assumes civil Domain stewardship.`
+      : `Standing Regency Writ Invoked (Day ${currentDay}): Eldar absent ${reg.daysAwayFromDomain} days; Grand Duchess Aliya Jamiyeva assumes civil Domain stewardship.`;
     reg.stewardshipActionsLog.unshift({ day: currentDay, text: 'Civil seals assumed under Standing Regency Writ.' });
     if (Array.isArray(s.alerts)) {
       s.alerts.unshift({

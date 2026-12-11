@@ -13,6 +13,7 @@ import { MARCH_RATES_KM_DAY } from './logistics.js';
 import { resolveLocationId } from './canon-data.js';
 import { getChronicleContextForEntity } from './chronicle-book.js';
 import { ELDAR_SOVEREIGN_AI_CONTEXT } from './eldar-sovereign-canon.js';
+import { evaluateDiplomaticThresholds } from './npc-brain.js';
 import {
   getDirectedRelationship,
   getNpcEpistemicView,
@@ -851,6 +852,7 @@ export function buildCognitivePromptPacket({
       rivalry: directedEdge?.rivalry ?? record?.resentment ?? 10,
       resentment: record?.resentment ?? 10,
       bondType: directedEdge?.bondType || 'diplomatic_peer',
+      thresholdStatus: evaluateDiplomaticThresholds(record || {}, directedEdge || {}),
       betrayalMemory: directedEdge?.betrayalMemory || null,
       activeModifiers: (directedEdge?.activeModifiers || []).slice(0, 5),
       activeCommitments: {
@@ -900,6 +902,7 @@ export function buildCognitivePromptPacket({
       replacementsInductedTotal,
       storyFlags,
       resolvedStoryFlags,
+      evidenceCount: (attachedEvidence || []).length,
       domainLegitimacy: domainPolitics?.legitimacy ?? 84,
       conspiracyPressure: domainPolitics?.conspiracyPressure ?? 18,
       disruptedCorridors,
@@ -1240,17 +1243,27 @@ export function synthesizeOfflineDialogue(packet) {
   const relFear = Number(relation?.fear ?? 25);
   const relResentment = Number(relation?.resentment ?? 10);
 
+  const thresholdStatus = relation?.thresholdStatus || evaluateDiplomaticThresholds(relation || {}, relation || {});
   let relationshipPosture = 'balanced';
   let postureClause = '';
-  if (relLoyalty >= 65 && (relTrust < 48 || relResentment >= 45)) {
+  if (thresholdStatus.stalledByResentment) {
+    relationshipPosture = 'hostile_stall';
+    emotionPrimary = emotionPrimary === 'measured' ? 'resentful_restraint' : emotionPrimary;
+    dTrust = Math.min(dTrust, 0);
+    postureClause = ` Deep grievance bars any warm concession right now—settle the past ledger honestly before asking for new favours.`;
+  } else if (relLoyalty >= 65 && (relTrust < 48 || relResentment >= 45)) {
     relationshipPosture = 'loyal_dissent';
     emotionPrimary = emotionPrimary === 'measured' ? 'loyal_dissent' : emotionPrimary;
     postureClause = ` My oath to House Garamov does not waver, Eldar—yet loyalty obliges me to warn you plainly where I doubt this course.`;
+  } else if (thresholdStatus.confidentialConcessionUnlocked) {
+    relationshipPosture = 'confidential_partner';
+    emotionPrimary = emotionPrimary === 'measured' ? 'candid_accord' : emotionPrimary;
+    postureClause = ` Trust stands firm enough between us to speak beyond public ink and weigh confidential terms.`;
   } else if (relRespect >= 70 && relTrust < 48) {
     relationshipPosture = 'respectful_caution';
     emotionPrimary = emotionPrimary === 'measured' ? 'respectful_caution' : emotionPrimary;
     postureClause = ` Your standing and command merit full courtesy, Grand Duke, though until your actions prove reliable I will keep my seals guarded.`;
-  } else if (relFear >= 68 && relTrust < 45 && relLoyalty < 50) {
+  } else if (thresholdStatus.reluctantDeterrenceCompliance || (relFear >= 68 && relTrust < 45 && relLoyalty < 50)) {
     relationshipPosture = 'fearful_compliance';
     emotionPrimary = emotionPrimary === 'measured' ? 'wary_deference' : emotionPrimary;
     postureClause = ` No one forgets what Blackthorne's warrant can enforce—do not mistake careful compliance for easy trust.`;
