@@ -15,3 +15,8 @@ All skills are **strictly advisory and subordinate** to `AGENTS.md` invariants, 
 - Full canon + test build: `npm run build`
 - Bake 2D textures/sprites: `node scripts/bake-2d-assets.mjs`
 - Bake voices/SFX/ambience: `node scripts/bake-audio.mjs`
+
+
+## ELDAR GARAMOV — ABSOLUTE PEAK-HUMAN CANON
+
+Read and obey [`ELDAR_GARAMOV_CANON.md`](./ELDAR_GARAMOV_CANON.md) on every task. This is a non-negotiable global invariant across manuscript, story cards, character data, AI/NPC behavior, simulation, UI, save data, and all generated content. Eldar's relevant personal attributes are at 100/100 peak human; honour, mercy, loyalty, discipline, and resolve are maximal. He is godlike in human stature, never supernatural or consequence-free. Never contradict or weaken this canon.
