@@ -2,6 +2,9 @@
 
 Read and obey [AGENTS.md](./AGENTS.md) on every task.
 
+## Token-Efficient Context Loading
+Read [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md) after AGENTS.md. Use its task-to-file map and targeted search workflow; do not scan or load the entire repository by default. AGENTS.md remains the binding authority.
+
 ## Automatic Skill Routing
 Before starting any non-trivial task, consult `.agents/skills/black-warrant-router/SKILL.md` to route to the smallest matching set of installed skills in `.agents/skills/`.
 All skills are **strictly advisory and subordinate** to `AGENTS.md` invariants, canon rules, pure-2D Canvas2D/SVG zero-build architecture, and `npm run lint` / `npm test` / `npm run build` gates:
