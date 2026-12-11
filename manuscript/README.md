@@ -9,16 +9,16 @@
 
 The intended complete manuscript is approximately **1,740,000 words** and **4,224 typeset pages**. At that scale, the implied average is approximately **412 words per page**. The page figure is a production target, not a fixed property of the text: trim size, typeface, leading, margins, chapter openings, maps and front matter will change pagination. Word count is the primary progress measure; final pagination will be verified only after a complete typeset edition exists.
 
-The work is planned as six parts of approximately **290,000 words each**, with eighteen chapters retained from the established canon. The chapter allocations below sum to 1,740,000 words.
+The work retains the six established parts and eighteen canonical chapters. Part lengths vary with the number of chapters in each part; the allocations below sum to exactly 1,740,000 words.
 
 | Part | Chapters | Planned words |
 |---|---:|---:|
 | I — Ancient History: The Ash of Elyrath and the Seven Seals | I–III | 290,000 |
-| II — Age of Kingdoms: The Seven Crowns and the Weight of Borders | IV–VII | 290,000 |
-| III — The Rise of the Crowns: The Iron Education of Blackthorne | VIII–XI | 290,000 |
+| II — Age of Kingdoms: The Seven Crowns and the Weight of Borders | IV–VII | 386,667 |
+| III — The Rise of the Crowns: The Iron Education of Blackthorne | VIII–XI | 386,667 |
 | IV — The Road to War: Fever, Flood, and the Rose of Blackthorne | XII–XIV | 290,000 |
 | V — The Final Reign: The Lion in Autumn | XV–XVII | 290,000 |
-| VI — The Beginning: Dawn Watch | XVIII | 290,000 |
+| VI — The Beginning: Dawn Watch | XVIII | 96,666 |
 | **Total** | **I–XVIII** | **1,740,000** |
 
 The final part is deliberately not a campaign sequel. Chapter XVIII builds to Aldric's last moments and stops at his death. Its planned allocation includes the full run-up to that instant; it does not authorize an aftermath.
@@ -33,18 +33,18 @@ The final part is deliberately not a campaign sequel. Chapter XVIII builds to Al
 | IV | Silence on the Fogged Road | 92,000 |
 | V | Winter Ledgers and Copper Roads | 96,000 |
 | VI | Sky, Cliff, Current, Sea, and Oak | 102,000 |
-| VII | Seven Scars Beneath Seven Banners | 98,000 |
+| VII | Seven Scars Beneath Seven Banners | 96,667 |
 | VIII | Ink Never Feels Cold | 102,000 |
 | IX | Honour Without Vanity | 90,000 |
 | X | Blood in the Stone Throat | 100,000 |
-| XI | White, Red, and the Unbent Lion | 98,000 |
+| XI | White, Red, and the Unbent Lion | 94,667 |
 | XII | The Bridge Over the Glory | 92,000 |
 | XIII | The Rose Against the Black Stone | 98,000 |
 | XIV | Broken Banks and Empty Bins | 100,000 |
 | XV | Two Queens Under One Roof | 98,000 |
 | XVI | Seven Scales of Legitimacy | 102,000 |
-| XVII | The Last Physician and the Crimson Seal | 94,000 |
-| XVIII | The Breath That Ended the Peace | 100,000 |
+| XVII | The Last Physician and the Crimson Seal | 90,000 |
+| XVIII | The Breath That Ended the Peace | 96,666 |
 | **Total** |  | **1,740,000** |
 
 Each chapter is a substantial dramatic unit, not a synopsis stretched to a target length. Chapters will be written in sequential, numbered installments so that scenes can develop fully without rushing multi-year events into summary. Installments are assembly units; they are not separate novels and should be merged in order when a complete chapter edition is produced.
