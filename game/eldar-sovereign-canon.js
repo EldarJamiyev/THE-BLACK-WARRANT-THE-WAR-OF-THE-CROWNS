@@ -28,6 +28,133 @@ export const ELDAR_FORMATIVE_BETRAYALS = Object.freeze([
   Object.freeze({ id:'unanswered_call', title:'The Unanswered Call', age:'27', record:'During Duchess Elira’s final fever, Eldar reached out privately to someone he trusted and received no answer. He never received a clear explanation.' })
 ]);
 
+export const ELDAR_TRAUMAS_AND_SCARS = Object.freeze([
+  Object.freeze({ id: 'siege_of_frostwall', title: '1. Siege of Frostwall (Impossible Arithmetic)', record: 'Pre-Banner early-winter blizzard cut off Frostwall Watch & Blackfang Ridge mining settlement simultaneously via avalanches and raiders. Reaching only one before nightfall, Eldar rode through lethal whiteouts to save the larger civilian settlement, reaching Frostwall at dawn to find the garrison frozen at their posts holding out for his banner. Scar: the weight of mathematically optimal command vs. men who died trusting his arrival.' }),
+  Object.freeze({ id: 'widows_notch_aftermath', title: "2. Widow's Notch Aftermath (Cost of the Eleven)", record: 'Age 24: 11 sworn Black Banner killed, 22 wounded rescuing 14 Domain Wardens. With a shattered, bleeding shoulder, Eldar personally carried bodies down icy stairs, vowing never to waste the sacrifice of sworn men. Scar: chronic bone ache in the left shoulder in sub-zero damp.' }),
+  Object.freeze({ id: 'culling_of_first_cadre', title: '3. Culling of the First Cadre (The Price of Obedience)', record: 'Early disciplinary purge when an elite vanguard unit looted a neutral mountain hamlet against direct standing orders. Eldar executed the ringleaders by court-martial at midnight in freezing rain. Scar: absolute refusal to permit lawlessness in his ranks, knowing the personal agony of executing men he trained.' }),
+  Object.freeze({ id: 'winter_sealed_granary', title: '4. Winter of the Sealed Granary (The Bread of Judgment)', record: 'During a severe famine winter, Eldar rationed the last grain reserves strictly by calorie-work output, denying rations to idle malcontents who rioted. Three died of exposure before relief caravans arrived. Scar: memory of the faces behind the granary gate.' }),
+  Object.freeze({ id: 'execution_boy_scout', title: '5. Execution of the Boy-Scout (The Law’s Cold Edge)', record: 'A 15-year-old courier caught carrying encrypted Ashen spy dispatches across the closed frontier. By Domain martial compact, treason is unsparing; Eldar personally oversaw the trial and sentence. Scar: the burden of enforcing adult law upon a child caught in great empires’ gears.' }),
+  Object.freeze({ id: 'collapse_shaft_nine', title: '6. Collapse of Shaft Nine (The Stone That Remembers)', record: 'A structural cave-in at Blackfang Ridge iron mine trapped 42 miners. Eldar led the 72-hour unyielding shoring effort without sleep, emerging half-crushed when the final timber held. Scar: scarred lungs from sulphur gas and stone dust in deep galleries.' }),
+  Object.freeze({ id: 'boy_wore_cloak', title: '7. The Boy Who Wore His Cloak (The Orphan of Rill-Ford)', record: 'After a border skirmish, an orphaned enemy boy tried to assassinate Eldar with a rusted dagger. Eldar disarmed him without striking, fed him, and sent him to a safe monastery with a signed stipend. Scar: the constant reminder of what war breeds in the next generation.' }),
+  Object.freeze({ id: 'confessor_graveglass', title: '8. Confessor of Graveglass (The Silent Witness)', record: 'A captured Ashen inquisitor broke under interrogation only after revealing an imminent poison plot against Blackthorne Well, dying minutes later in Eldar’s arms before confession could be finished. Scar: the weight of extracting secrets under duress.' }),
+  Object.freeze({ id: 'fever_timberline', title: '9. Fever at the Timberline (The Shared Cup)', record: 'A virulent mountain fever swept through the outpost barracks. Eldar refused to quarantine himself in the Keep, living among the sick troopers and administering herbal drafts until the fever broke. Scar: faint white scars along his forearms from blood-letting purges.' }),
+  Object.freeze({ id: 'whisper_in_fog', title: '10. Whisper in the Fog (The Night Before the Warrant)', record: 'The night before issuing the Black Warrant, Eldar walked the perimeter alone in freezing fog, hearing the phantom voices of every fallen soldier and executed traitor whispering his name. Scar: the solitude of absolute command.' })
+]);
+
+export const ELDAR_FEATS_AND_MILESTONES = Object.freeze([
+  Object.freeze({ id: 'forty_league_march', title: '1. Forty-League Winter March', record: 'Moved 1,200 infantry and baggage trains across the impassable Crest of Night in a raging blizzard in 7 days without a single frozen casualty.' }),
+  Object.freeze({ id: 'audit_hundred_pillars', title: '2. Audit of the Hundred Pillars', record: 'Personally rode every league of the 565 km surveyed frontier in 14 days, inspecting all 121 pillars, 387 cairns, and 31 watch stations.' }),
+  Object.freeze({ id: 'duel_seven_captains', title: '3. Duel of the Seven Captains', record: 'Defeated the seven champions of the Northern Raiders in single combat at Frostgate in succession without resting between bouts.' }),
+  Object.freeze({ id: 'ice_break_greybridge', title: '4. Ice-Break of Greybridge', record: 'Personally led the engineering crew into freezing torrents to clear ice-jams threatening to destroy the principal stone arches.' }),
+  Object.freeze({ id: 'truce_three_clans', title: '5. Truce of the Three Clans', record: 'Negotiated the permanent cessation of blood-feuds between high mountain clans through unyielding integrity and personal arbitration.' }),
+  Object.freeze({ id: 'night_watch_widows_wall', title: '6. Night Watch of Widow’s Wall', record: 'Stood 48 hours without relief atop the freezing precipice during the great Ashen border infiltration.' }),
+  Object.freeze({ id: 'granary_reform', title: '7. Granary Reform', record: 'Established the Domain’s multi-year grain reserve system that sustained the entire population through the Great Frost.' }),
+  Object.freeze({ id: 'parley_frostgate', title: '8. Parley at Frostgate Outer Hall', record: 'Faced down an army of 10,000 hostile coalition troops with only twelve Black Banner guards, forcing their diplomatic withdrawal through sheer presence.' }),
+  Object.freeze({ id: 'rescue_sunken_barge', title: '9. Rescue of the Sunken Barge', record: 'Dived into the glacial rapids of the Rill to haul the royal treasury barge ashore before it plunged into the abyss.' }),
+  Object.freeze({ id: 'standard_thousand', title: '10. Standard of the Thousand', record: 'Forged the sworn brotherhood of the Black Banner into the world’s most disciplined combat force.' })
+]);
+
+export const ELDAR_CHARACTER_MATRIX = Object.freeze({
+  oaths: 'The Garamov Compact, The Sovereign Oath to the Realm, The Oath of the Black Banner.',
+  fears: 'Failing the domain’s people when they need him most; compromising honour for expediency.',
+  rituals: 'Dawn sword-sharpening at 05:00; evening ledger audit; inspecting barracks sentinel posts at midnight.',
+  debts: 'The unreturned lives of the 11 Black Bannermen at Widow’s Notch; the debt of survival to Aliya and Cedric.',
+  doctrine: 'Discipline over passion; logistics over rhetoric; unyielding defense of civilian life.',
+  myths: 'That he cannot bleed; that he never sleeps; that he holds an Ashen demon bound in the keep cellar. (All false—mortal flesh, mortal fatigue).',
+  regrets: 'Not reaching Frostwall Watch before the garrison froze; the rigid application of martial law to the boy courier.',
+  virtues: 'Honour (100), Courage (100), Justice (100), Mercy (100), Loyalty (100), Discipline (100).',
+  relics: 'The ancestral Garamov Signet Ring; Nightfall Greatsword; The First Compact Scroll.',
+  rivals: 'Vhalzareth, Marshal Severan Korr, Duke Roderic Vael.',
+  scars: 'Left shoulder bone ache; scarred forearms from fever purges; lung sensitivity from Shaft Nine.',
+  mentors: 'Grandfather Vane Garamov; Master Armorer Thorgar.',
+  allies: 'Aliya Jamiyeva, Cedric Ravenshield, Serella, Aldwin Crowe.',
+  enemies: 'Emperor Darius Varkhan, Master Severic Nhal, Veyra Sorn.',
+  secrets: 'The hidden vault beneath the Map-Vault containing the true lineage records of the Ashen Crown.',
+  vows: '"While a single hearth burns in Garamov, no enemy shall tread unpunished."',
+  principles: 'Power exists only to protect the defenseless; authority without justice is tyranny.',
+  shadows: 'The weight of command that requires righteous men to send others to die.',
+  legacy: 'The unbreakable sovereignty of the Garamov Domain and the survival of its people.',
+  weaknesses: 'Absolute refusal to delegate moral responsibility; carrying personal burdens alone.',
+  dilemmas: 'Balancing the immediate survival of the domain against continental war obligations.',
+  habits: 'Rising before dawn; drinking bitter pine-needle tea; touching the hilt of Nightfall when deep in thought.'
+});
+
+export const ELDAR_FAVOURITE_LOCATIONS = Object.freeze([
+  Object.freeze({ id: 'map_vault', name: 'Upper Library & Map-Vault', seat: 'Blackthorne Keep', description: 'Ancient parchment charts, topographical relief models, and candle-lit oak desks where operational campaigns are planned.' }),
+  Object.freeze({ id: 'nights_crown_battlements', name: "High Battlements Beneath Night's Crown", seat: 'Blackthorne Keep', description: 'Towering stone parapets overlooking the snow-swept mountain approaches and the valley below.' }),
+  Object.freeze({ id: 'greybridge_span', name: 'Rebuilt Span of Greybridge', seat: 'Greybridge', description: 'Sturdy stone arches spanning the rushing western river, symbolizing domain resilience and trade.' }),
+  Object.freeze({ id: 'training_yard', name: 'Training Yard & Armoury', seat: 'Blackthorne Keep', description: 'Ringed by forge smoke and weapon racks where the Black Banner hones its peerless discipline.' }),
+  Object.freeze({ id: 'frostgate_hall', name: 'Frostgate Outer Hall', seat: 'Frostgate Citadel', description: 'Imposing ceremonial hall where foreign envoys are received under strict protocol and sovereign authority.' })
+]);
+
+export const ELDAR_VALUED_PEOPLE = Object.freeze([
+  Object.freeze({ id: 'aliya_jamiyeva', name: 'Aliya Jamiyeva', title: 'Sovereign Consort & Trusted Advisor', note: 'Unwavering intellectual partner and emotional anchor in the Keep.' }),
+  Object.freeze({ id: 'cedric_ravenshield', name: 'Cedric Ravenshield', title: 'Castellan of Blackthorne', note: 'Steadfast military commander and brother-in-arms.' }),
+  Object.freeze({ id: 'elira', name: 'Duchess Elira', title: 'Trusted Confidante & Diplomat', note: 'Wise counsel on continental courts and aristocratic alliances.' }),
+  Object.freeze({ id: 'serella', name: 'Serella', title: 'Master Archivist & Healer', note: 'Keeper of domain records and herbal medicine.' }),
+  Object.freeze({ id: 'aldwin_crowe', name: 'Aldwin Crowe', title: 'Commander of Black Banner Cadre', note: 'Exemplary vanguard captain of unmatched tactical loyalty.' }),
+  Object.freeze({ id: 'lucien_veyne', name: 'Lucien Veyne', title: 'Master of Intelligence & Logistics', note: 'Sharp-eyed cipher chief managing couriers and frontier reports.' }),
+  Object.freeze({ id: 'kael_draven', name: 'Kael Draven', title: 'Captain of Frostgate Watch', note: 'Reliable gate warden enforcing compact law.' }),
+  Object.freeze({ id: 'harlan_wycliffe', name: 'Harlan Wycliffe', title: 'Chief Master of Coin & Granaries', note: 'Prudent auditor of domain stores and grain reserves.' }),
+  Object.freeze({ id: 'garrick_vane', name: 'Garrick Vane', title: 'Master Armourer & Smith', note: 'Master craftsman forging steel for the Black Banner.' }),
+  Object.freeze({ id: 'rovan_iii', name: 'Crown Heir Rovan III', title: 'Royal Ally & Envoy', note: 'Honourable imperial prince maintaining alliance ties.' })
+]);
+
+export const ELDAR_ENEMIES_AND_RIVALS = Object.freeze([
+  Object.freeze({ id: 'vhalzareth', name: 'Vhalzareth & Ancient Ashen Host', title: 'Ashen Warlord', note: 'Existential threat to human civilization.' }),
+  Object.freeze({ id: 'severic_nhal', name: 'Master Severic Nhal', title: 'Ashen High Inquisitor', note: 'Fanatical interrogator employing psychological warfare.' }),
+  Object.freeze({ id: 'severan_korr', name: 'Marshal Severan Korr', title: 'Imperial Vanguard Commander', note: 'Formidable tactical adversary in imperial service.' }),
+  Object.freeze({ id: 'roderic_vael', name: 'Duke Roderic Vael', title: 'Southern Coalition Leader', note: 'Ambitious lord seeking to subvert domain autonomy.' }),
+  Object.freeze({ id: 'darius_varkhan', name: 'Emperor Darius Varkhan', title: 'The Ashen Crown', note: 'Despotic ruler commanding vast hostile armies.' }),
+  Object.freeze({ id: 'isolde_valemont', name: 'Queen Isolde Valemont', title: 'Northern Crown Claimant', note: 'Calculating rival claimant in the Valedorn succession.' }),
+  Object.freeze({ id: 'mirena_vaust', name: 'Lady Mirena Vaust', title: 'Aristocratic Conspiratrix', note: 'Master of court intrigue and secret subversion.' }),
+  Object.freeze({ id: 'elsbeth', name: 'Countess Elsbeth', title: 'Borderland Intriguer', note: 'Opportunistic noble exploiting frontier friction.' }),
+  Object.freeze({ id: 'veyra_sorn', name: 'Veyra Sorn', title: "People's Rising Radical Leader", note: 'Demagogic agitator inciting peasant unrest.' }),
+  Object.freeze({ id: 'maerwynn_solmere', name: 'Lady Maerwynn Solmere & Prince Edric', title: 'Factional Opponents', note: 'Rival dynastic coalition opposing Garamov supremacy.' })
+]);
+
+export const ELDAR_MEALS_AND_DRINKS = Object.freeze({
+  meals: Object.freeze([
+    Object.freeze({ name: 'Blackthorne Hearth-Stew', description: 'Thick venison, root vegetables, and wild barley simmered slowly in dark broth.' }),
+    Object.freeze({ name: 'Hot Mountain Herb-Yogurt Soup', description: 'Warming garlic, dried mountain mint, and fermented ewe milk.' }),
+    Object.freeze({ name: 'Charred Alpine Trout', description: 'Freshly caught river trout smoked over pine embers with sea salt.' }),
+    Object.freeze({ name: 'Hardtack & Mutton', description: 'Durable campaign ration soaked in seasoned broth.' }),
+    Object.freeze({ name: 'Honey-Roasted Oats', description: 'Steeped mountain oats with autumn forest honey and dried currants.' })
+  ]),
+  drinks: Object.freeze([
+    Object.freeze({ name: 'Snowmelt Water', description: 'Pristine glacial spring water from the high ridges.' }),
+    Object.freeze({ name: 'Pine-Needle Tea', description: 'Steeped green pine tips rich in vitamin C against mountain scurvy.' }),
+    Object.freeze({ name: 'Dark Barley Brew', description: 'Strong, nourishing malt beverage brewed in the castle cellars.' }),
+    Object.freeze({ name: 'Bone & Juniper Broth', description: 'Clear marrow broth steeped with crushed juniper berries and peppercorns.' }),
+    Object.freeze({ name: 'Mountain Berry Cider', description: 'Tart fermented lingonberry and crabapple cider.' })
+  ])
+});
+
+export const ELDAR_ANIMALS = Object.freeze([
+  Object.freeze({ id: 'vargan', name: 'Vargan', species: 'War-Hound', summary: 'Fierce, iron-grey mastiff trained for camp defense and tracking across snow.' }),
+  Object.freeze({ id: 'mortuus', name: 'Mortuus', species: 'Battle-Stallion', summary: 'Massive, sure-footed grey destrier accustomed to cannon fire and steep terrain.' }),
+  Object.freeze({ id: 'direwolf', name: 'Northern Direwolf', species: 'Wild Pack Leader', summary: 'Respected apex predator of the northern forest observed during winter patrols.' }),
+  Object.freeze({ id: 'crageagle', name: 'Crag-Eagle', species: 'Alpine Scout Bird', summary: 'Trained raptor used for high-altitude reconnaissance across mountain passes.' }),
+  Object.freeze({ id: 'packmule', name: 'Pack-Mule', species: 'Logistical Beast of Burden', summary: 'Indispensable, stubborn mountain mule carrying ammunition and rations on rugged trails.' })
+]);
+
+export const ELDAR_WEAPONS_AND_COMBAT = Object.freeze({
+  weapons: Object.freeze([
+    Object.freeze({ name: 'Nightfall', description: 'Masterwork hand-and-a-half greatsword of folded high-carbon tempered steel.' }),
+    Object.freeze({ name: 'War-Hammer & Pollaxe', description: 'Heavy armored polearm designed to crush plate harness and shield bosses.' }),
+    Object.freeze({ name: 'Heavy Alpine Recurve Bow', description: '120-lb laminated yew and horn composite bow for long-range engagement.' }),
+    Object.freeze({ name: 'Misericorde', description: 'Concealed triangular backup dagger for close-quarters grappling and joint gaps.' }),
+    Object.freeze({ name: 'Boar Spear', description: 'Reinforced polearm with crossguard wings for chokepoint infantry defense.' })
+  ]),
+  methods: Object.freeze([
+    Object.freeze({ name: 'Single-Tempo Counter', description: 'Striking simultaneously with the enemy’s attack vector to bypass parry windows.' }),
+    Object.freeze({ name: 'Gap-Targeting in Plate', description: 'Precise armor-piercing thrusts into visor slits, armpit mail, and knee hinges.' }),
+    Object.freeze({ name: 'Weapon & Shield Shattering', description: 'Heavy crushing blows designed to splinter enemy wooden shields and break bones.' }),
+    Object.freeze({ name: 'Chokepoint Compression', description: 'Utilizing terrain funneling to neutralize enemy numerical superiority in passes.' }),
+    Object.freeze({ name: 'Silent Vanguard Neutralization', description: 'Advanced scout-reconnaissance infiltration and elimination without alarms.' })
+  ])
+});
+
 export const ELDAR_FORMATIVE_BETRAYAL_CONTEXT = [
   'FORMATIVE BETRAYALS — PRIVATE AUTHORIAL BIOGRAPHY, TEN BINDING EXPERIENCES:',
   ...ELDAR_FORMATIVE_BETRAYALS.map(item => item.title + ' (age ' + item.age + '): ' + item.record),
@@ -53,5 +180,23 @@ export const ELDAR_SOVEREIGN_AI_CONTEXT = [
 ].join(' ');
 export function applyEldarSovereignCanon(character) {
   if (!character || character.id !== ELDAR_GARAMOV_ID) return character;
-  return { ...applyPeakWorldPresence(character, 'eldar_garamov', ['house_garamov', 'the_black_banner']), attributes: { ...(character.attributes || {}), ...ELDAR_PEAK_HUMAN_ATTRIBUTES }, personality: { ...(character.personality || {}), ...ELDAR_CANON_PERSONALITY }, canonTier: 'absolute_peak_human', sovereignPresence: 'godlike_human_stature', sovereignCanon: ELDAR_SOVEREIGN_AI_CONTEXT, formativeBetrayals: ELDAR_FORMATIVE_BETRAYALS, formativeBetrayalContext: ELDAR_FORMATIVE_BETRAYAL_CONTEXT };
+  return {
+    ...applyPeakWorldPresence(character, 'eldar_garamov', ['house_garamov', 'the_black_banner']),
+    attributes: { ...(character.attributes || {}), ...ELDAR_PEAK_HUMAN_ATTRIBUTES },
+    personality: { ...(character.personality || {}), ...ELDAR_CANON_PERSONALITY },
+    canonTier: 'absolute_peak_human',
+    sovereignPresence: 'godlike_human_stature',
+    sovereignCanon: ELDAR_SOVEREIGN_AI_CONTEXT,
+    formativeBetrayals: ELDAR_FORMATIVE_BETRAYALS,
+    formativeBetrayalContext: ELDAR_FORMATIVE_BETRAYAL_CONTEXT,
+    traumasAndScars: ELDAR_TRAUMAS_AND_SCARS,
+    featsAndMilestones: ELDAR_FEATS_AND_MILESTONES,
+    characterMatrix: ELDAR_CHARACTER_MATRIX,
+    favouriteLocations: ELDAR_FAVOURITE_LOCATIONS,
+    valuedPeople: ELDAR_VALUED_PEOPLE,
+    enemiesAndRivals: ELDAR_ENEMIES_AND_RIVALS,
+    mealsAndDrinks: ELDAR_MEALS_AND_DRINKS,
+    animals: ELDAR_ANIMALS,
+    weaponsAndCombat: ELDAR_WEAPONS_AND_COMBAT
+  };
 }

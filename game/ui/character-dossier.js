@@ -208,6 +208,133 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                 `).join('')}
               </div>
             </div>
+
+            ${dossier.traumasAndScars ? `
+              <div class="dossier-section" data-testid="dossier-traumas-scars">
+                <h3>Traumas &amp; Scars (1–10)</h3>
+                <div class="intel-note">Binding historical memory and physical sacrifices shaping sovereign command.</div>
+                ${dossier.traumasAndScars.map(t => `
+                  <div class="intel-row-item">
+                    <div class="intel-row-title"><strong>${esc(t.title)}</strong></div>
+                    <div class="intel-row-sub">${esc(t.record)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${dossier.featsAndMilestones ? `
+              <div class="dossier-section" data-testid="dossier-feats-milestones">
+                <h3>Feats &amp; Milestones (1–10)</h3>
+                ${dossier.featsAndMilestones.map(f => `
+                  <div class="intel-row-item">
+                    <div class="intel-row-title"><strong>${esc(f.title)}</strong></div>
+                    <div class="intel-row-sub">${esc(f.record)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${dossier.characterMatrix ? `
+              <div class="dossier-section" data-testid="dossier-character-matrix">
+                <h3>Character Matrix &amp; Moral Code</h3>
+                <div class="dossier-trait-grid tabular">
+                  ${Object.entries(dossier.characterMatrix).map(([k, v]) => `
+                    <div class="dossier-trait-item" style="grid-column: span 2">
+                      <span style="color:var(--gold-bright)">${esc(k.charAt(0).toUpperCase() + k.slice(1))}</span>
+                      <span style="font-size:11.5px">${esc(v)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${dossier.favouriteLocations ? `
+              <div class="dossier-section" data-testid="dossier-favourite-locations">
+                <h3>Top 5 Favourite Locations</h3>
+                ${dossier.favouriteLocations.map(l => `
+                  <div class="intel-row-item">
+                    <div class="intel-row-title"><strong>${esc(l.name)}</strong> <span class="intel-meta-inline">${esc(l.seat)}</span></div>
+                    <div class="intel-row-sub">${esc(l.description)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${dossier.valuedPeople ? `
+              <div class="dossier-section" data-testid="dossier-valued-people">
+                <h3>Top 10 Most Valued People</h3>
+                ${dossier.valuedPeople.map(p => `
+                  <div class="intel-row-item">
+                    <div class="intel-row-title"><strong>${esc(p.name)}</strong> <span class="intel-meta-inline">${esc(p.title)}</span></div>
+                    <div class="intel-row-sub">${esc(p.note)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${dossier.enemiesAndRivals ? `
+              <div class="dossier-section" data-testid="dossier-enemies-rivals">
+                <h3>Top 10 Enemies &amp; Rivals</h3>
+                ${dossier.enemiesAndRivals.map(e => `
+                  <div class="intel-row-item">
+                    <div class="intel-row-title"><strong>${esc(e.name)}</strong> <span class="intel-meta-inline" style="color:var(--crimson)">${esc(e.title)}</span></div>
+                    <div class="intel-row-sub">${esc(e.note)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${dossier.mealsAndDrinks ? `
+              <div class="dossier-section" data-testid="dossier-meals-drinks">
+                <h3>Top 10 Meals &amp; Drinks</h3>
+                <div class="intel-subhead">Preferred Domain Meals (5)</div>
+                ${dossier.mealsAndDrinks.meals.map(m => `
+                  <div class="intel-row-item">
+                    <div class="intel-row-title"><strong>${esc(m.name)}</strong></div>
+                    <div class="intel-row-sub">${esc(m.description)}</div>
+                  </div>
+                `).join('')}
+                <div class="intel-subhead" style="margin-top:10px">Preferred Beverages (5)</div>
+                ${dossier.mealsAndDrinks.drinks.map(d => `
+                  <div class="intel-row-item">
+                    <div class="intel-row-title"><strong>${esc(d.name)}</strong></div>
+                    <div class="intel-row-sub">${esc(d.description)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${dossier.animals ? `
+              <div class="dossier-section" data-testid="dossier-animals">
+                <h3>Top 5 Animals</h3>
+                ${dossier.animals.map(a => `
+                  <div class="intel-row-item">
+                    <div class="intel-row-title"><strong>${esc(a.name)}</strong> <span class="intel-meta-inline">${esc(a.species)}</span></div>
+                    <div class="intel-row-sub">${esc(a.summary)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${dossier.weaponsAndCombat ? `
+              <div class="dossier-section" data-testid="dossier-weapons-combat">
+                <h3>Top 5 Weapons &amp; Combat Methods</h3>
+                <div class="intel-subhead">Sworn Arsenal (5)</div>
+                ${dossier.weaponsAndCombat.weapons.map(w => `
+                  <div class="intel-row-item">
+                    <div class="intel-row-title"><strong>${esc(w.name)}</strong></div>
+                    <div class="intel-row-sub">${esc(w.description)}</div>
+                  </div>
+                `).join('')}
+                <div class="intel-subhead" style="margin-top:10px">Combat Methods (5)</div>
+                ${dossier.weaponsAndCombat.methods.map(cm => `
+                  <div class="intel-row-item">
+                    <div class="intel-row-title"><strong>${esc(cm.name)}</strong></div>
+                    <div class="intel-row-sub">${esc(cm.description)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
           ` : ''}
 
           <div class="dossier-section">

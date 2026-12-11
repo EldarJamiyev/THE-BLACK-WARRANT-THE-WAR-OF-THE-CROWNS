@@ -1357,7 +1357,16 @@ export function selectCharacterDossier(sim, characterId) {
       capabilities,
       decisionReasoning: agent?.lastDecisionReasoning || null,
       matchedCards,
-      storySections
+      storySections,
+      traumasAndScars: character.traumasAndScars || null,
+      featsAndMilestones: character.featsAndMilestones || null,
+      characterMatrix: character.characterMatrix || null,
+      favouriteLocations: character.favouriteLocations || null,
+      valuedPeople: character.valuedPeople || null,
+      enemiesAndRivals: character.enemiesAndRivals || null,
+      mealsAndDrinks: character.mealsAndDrinks || null,
+      animals: character.animals || null,
+      weaponsAndCombat: character.weaponsAndCombat || null
     };
   });
 }
