@@ -41,6 +41,25 @@ Eldar Garamov is the setting's singular, near-mythic human standard: godlike in 
 
 The entire setting is strictly non-supernatural: magic, curses, divine intervention, miracles, undead, immortality and supernatural mechanics are not objective facts. Faith, folklore, rumours and propaganda remain attributed human beliefs, never confirmed supernatural truth. House Garamov, the Black Banner and every named Domain location follow the [binding 25-entry peak-presence register](./ELDAR_GARAMOV_CANON.md#the-absolute-peak-presence-register); frightening scenes must arise from human conduct, military discipline, architecture, weather, terrain, isolation, law and material consequences.
 
+## AI Quick Access — Token-Efficient Project Guide
+
+> **For ChatGPT, Claude, Gemini, Copilot, Cursor and other agents:** do not scan the whole repository. Start with [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md), then load only the files mapped to your task. This index contains the authoritative file map, canon hierarchy, targeted search workflow, skill routing and verification commands.
+
+| Shortcut | Open these sources first |
+|---|---|
+| **Every task** | [AGENTS.md](./AGENTS.md) · [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md) |
+| **Eldar / Black Banner / House Garamov** | [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) · [game/eldar-sovereign-canon.js](./game/eldar-sovereign-canon.js) |
+| **World / empires / capitals / political geography** | [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [game/world-gazetteer.js](./game/world-gazetteer.js) |
+| **Characters / dynasties / factions** | [game/canon-data.js](./game/canon-data.js) · [game/political-registry.js](./game/political-registry.js) |
+| **NPC AI / dialogue** | [AGENTS.md](./AGENTS.md) · [game/eldar-sovereign-canon.js](./game/eldar-sovereign-canon.js) · then search prompt builders and callers |
+| **Map / routes / terrain / scale** | [game/world-scale-manifest.js](./game/world-scale-manifest.js) · [game/world-gazetteer.js](./game/world-gazetteer.js) · [world-map.js](./world-map.js) |
+| **Story Cards / archive** | [game/story-card-bridge.js](./game/story-card-bridge.js) · [adventure-USN2mtkSgpdm-story-cards-548.json](./adventure-USN2mtkSgpdm-story-cards-548.json) |
+| **Manuscript / chapters** | [manuscript/README.md](./manuscript/README.md) · [manuscript/](./manuscript/) |
+| **Reader archive / History & Chronicle** | [black_warrant_fandom_ultimate.html](./black_warrant_fandom_ultimate.html) · [archive-experience.js](./archive-experience.js) · [chronicle-tools.js](./chronicle-tools.js) |
+| **Tests / CI / validation** | [package.json](./package.json) · [scripts/validate-world-canon.mjs](./scripts/validate-world-canon.mjs) · [tests/](./tests/) |
+
+**Fast rule:** search for the exact symbol or UI label first; inspect its definition, direct callers, data source and relevant test. Read larger files only when the dependency chain requires it. Never load all Story Cards, all manuscript installments or all assets by default.
+
 ## Contents
 
 - [The project](#the-project)
