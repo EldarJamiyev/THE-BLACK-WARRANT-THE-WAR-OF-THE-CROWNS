@@ -226,24 +226,7 @@ class BlackWarrantApp {
       this.refreshHUD(DIRTY_ALL);
     });
 
-    this.sim.subscribe((type, payload, _state, dirtyMask = DIRTY_ALL) => {
-      if (type !== 'tick' || (dirtyMask & DIRTY_MAP)) {
-        this.markMapDirty();
-      }
-      if (type === 'feedback') this.showFeedback(payload.message);
-      if (type === 'alert') {
-        audio.playWarHorn();
-        this.showFeedback(payload.title);
-      }
-      if (type === 'dilemma' && payload) {
-        audio.playSealStamp();
-        audio.playContextualMusic({ eventId: 'dilemma' });
-        this.openDilemmaModal(payload);
-      }
-      if (type === 'stateChanged' || type === 'tick') {
-        this.refreshHUD(dirtyMask || DIRTY_ALL);
-      }
-    });
+    this.bindSimEvents();
 
     // Check URL ?autostart=1 for immediate entry into Day 1
     const params = new URLSearchParams(window.location.search);
@@ -360,8 +343,24 @@ class BlackWarrantApp {
       this.mapRenderer.selectedSettlementId = startNode.id;
     }
 
-    this.sim.subscribe((type, payload) => {
-      this.markMapDirty();
+    this.bindSimEvents();
+
+    document.body.dataset.state = 'playing';
+    this.activeDrawerId = null;
+    this.closeDrawer();
+    this.closeModal();
+    this.mapWarmupUntil = performance.now() + 900;
+    this.markMapDirty();
+    audio.playContextualMusic({ characterId: this.selectedStartChar, locationId: this.sim.state.logistics.playerParty.locationId });
+    this.refreshHUD();
+    this.renderTutorial();
+  }
+
+  bindSimEvents() {
+    this.sim.subscribe((type, payload, _state, dirtyMask = DIRTY_ALL) => {
+      if (type !== 'tick' || (dirtyMask & DIRTY_MAP)) {
+        this.markMapDirty();
+      }
       if (type === 'feedback') this.showFeedback(payload.message);
       if (type === 'alert') {
         audio.playWarHorn();
@@ -386,19 +385,9 @@ class BlackWarrantApp {
         this.openBattleTable(payload.scenarioId || 'frostgate_ambush', payload.locationId || 'frostgate');
       }
       if (type === 'stateChanged' || type === 'tick') {
-        this.refreshHUD();
+        this.refreshHUD(dirtyMask || DIRTY_ALL);
       }
     });
-
-    document.body.dataset.state = 'playing';
-    this.activeDrawerId = null;
-    this.closeDrawer();
-    this.closeModal();
-    this.mapWarmupUntil = performance.now() + 900;
-    this.markMapDirty();
-    audio.playContextualMusic({ characterId: this.selectedStartChar, locationId: this.sim.state.logistics.playerParty.locationId });
-    this.refreshHUD();
-    this.renderTutorial();
   }
 
   markMapDirty() {

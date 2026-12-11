@@ -13,7 +13,7 @@
 
 import { CANON_ANCHORS, CANON_SETTLEMENTS, POLITIES, CANON_CHARACTERS } from './canon-data.js';
 import { REGIONAL_LEADERS_12, ALL_COGNITIVE_NPCS, getAuthoritativeCharacter } from './npc-dossiers.js';
-import { FRIENDLY_DEPOTS } from './logistics.js';
+import { FRIENDLY_DEPOTS, reconcileBlackBannerCompanies } from './logistics.js';
 import { computeReservistLaborPenalty, getTotalDomainPopulation } from './economy.js';
 
 export const SAVE_SCHEMA_VERSION = 4;
@@ -1117,7 +1117,21 @@ export function ensureNpcEpistemicRecord(state, npcId) {
         }
       ],
       knownRumors: [],
-      knownSecrets: []
+      knownSecrets: npcId === 'severic_nhal' || npcId === 'cassian_garamov'
+        ? [
+          {
+            id: 'secret_cassian_veiled',
+            eventId: 'ev_veiled_whispers',
+            summary: 'Cassian Garamov exchanged unsigned letters with Severic Nhal regarding Upper Keep brokerage.',
+            source: 'Firsthand',
+            tick: lr.tickCounter || 0,
+            day: 1,
+            confidence: 1.0,
+            originNodeId: npcId === 'severic_nhal' ? 'valedorn_city' : 'blackthorne_keep',
+            tags: ['secret', 'leverage']
+          }
+        ]
+        : []
     };
   }
   return lr.epistemicKnowledge[npcId];
@@ -1256,6 +1270,9 @@ export function recordDirectedRelationshipDelta(state, fromId, toId, deltas = {}
       edge[ax] = clamp(Math.round(edge[ax] + effectiveDeltas[ax]), 0, 100);
     }
   }
+  if (Number.isFinite(deltas.resentment) && deltas.resentment !== 0) {
+    edge.resentment = clamp(Math.round((edge.resentment ?? edge.rivalry ?? 10) + deltas.resentment), 0, 100);
+  }
   if (modifier && modifier.label) {
     const isBetrayalMod = Boolean(modifier.isBetrayal || /oath-breach|betray|broken oath|broken promise/i.test(modifier.label));
     if (isBetrayalMod) {
@@ -1298,7 +1315,9 @@ export function recordDirectedRelationshipDelta(state, fromId, toId, deltas = {}
     rec.affection = edge.affection;
     rec.respect = edge.respect;
     rec.fear = edge.fear;
-    if (Number.isFinite(effectiveDeltas.rivalry) && effectiveDeltas.rivalry !== 0) {
+    if (Number.isFinite(deltas.resentment) && deltas.resentment !== 0) {
+      rec.resentment = clamp((rec.resentment ?? 10) + Math.round(deltas.resentment), 0, 100);
+    } else if (Number.isFinite(effectiveDeltas.rivalry) && effectiveDeltas.rivalry !== 0) {
       rec.resentment = clamp((rec.resentment ?? 10) + Math.round(effectiveDeltas.rivalry * 0.7), 0, 100);
     }
     if (modifier && modifier.label) {
@@ -1554,9 +1573,14 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
 
   const memObj = {
     id: entry.id || `ep_${npcId}_d${day}_${rec.episodic.length + 1}`,
+    eventId: entry.eventId || entry.sourceEventId || null,
     tick,
     day,
     issuedDay: day,
+    discoveredDay: Number.isFinite(Number(entry.discoveredDay)) ? Number(entry.discoveredDay) : day,
+    witnessedDirectly: entry.witnessedDirectly !== undefined
+      ? Boolean(entry.witnessedDirectly)
+      : !['rumor', 'claim', 'suspicion'].includes(epistemicStatus),
     kind,
     topicCategory,
     beliefKey,
@@ -1573,29 +1597,39 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
     deadlineDay: Number.isFinite(Number(entry.deadlineDay)) ? Number(entry.deadlineDay) : null,
     conditions: entry.conditions ? String(entry.conditions).slice(0, 140) : null,
     actorIds: Array.isArray(entry.actorIds) ? [...entry.actorIds] : ['eldar_garamov'],
+    historicalFact: entry.historicalFact ? String(entry.historicalFact).slice(0, 220) : summary,
+    interpretation: entry.interpretation ? String(entry.interpretation).slice(0, 220) : null,
     summary,
     emotionalImpact,
+    emotionalSignificance: Number.isFinite(Number(entry.emotionalSignificance))
+      ? clamp(Number(entry.emotionalSignificance), 0.05, 1.0)
+      : clamp(Math.abs(emotionalImpact) * 0.65 + salience * 0.35, 0.1, 1.0),
     salience,
     importance: salience,
     decayRate: clamp(Number(entry.decayRate ?? 0.04), 0.0, 0.25),
     tags,
-    sourceEventId: entry.sourceEventId || null,
+    supportingEvidenceIds: Array.isArray(entry.supportingEvidenceIds) ? [...entry.supportingEvidenceIds] : [],
+    sourceEventId: entry.sourceEventId || entry.eventId || null,
     secretAccessVerified: Boolean(entry.secretAccessVerified),
     disclosedTo: entry.disclosedTo || null,
+    brokenPledge: Boolean(entry.brokenPledge || isBreachEvent),
+    fulfilledPledge: Boolean(entry.fulfilledPledge || isFulfilledEvent),
+    unresolved: entry.unresolved !== undefined ? Boolean(entry.unresolved) : (kind === 'PROMISE' ? !entry.resolved : false),
     resolved: Boolean(entry.resolved),
     resolutionStatus: entry.resolutionStatus || (kind === 'PROMISE' ? 'pending' : null)
   };
 
   if (resolvedPriorPromise) {
     resolvedPriorPromise.resolved = true;
+    resolvedPriorPromise.unresolved = false;
     resolvedPriorPromise.resolutionStatus = isBreachEvent ? 'broken' : 'fulfilled';
     resolvedPriorPromise.resolvedDay = day;
     resolvedPriorPromise.resolutionEventId = memObj.id;
     resolvedPriorPromise.resolutionEvidence = memObj.sourceEventId || memObj.summary.slice(0, 120);
   }
 
-  // Deduplicate by sourceEventId or identical summary
-  if (!rec.episodic.some(e => (memObj.sourceEventId && e.sourceEventId === memObj.sourceEventId) || e.summary === memObj.summary)) {
+  // Deduplicate by exact (sourceEventId + kind) or identical summary so distinct updates to the same event never clash silently
+  if (!rec.episodic.some(e => (memObj.sourceEventId && e.sourceEventId === memObj.sourceEventId && e.kind === memObj.kind) || e.summary === memObj.summary)) {
     rec.episodic.unshift(memObj);
     if (epistemicStatus !== 'secret') {
       rec.memories.unshift(`[Day ${day}] ${memObj.summary.slice(0, 150)}`);
@@ -1733,6 +1767,82 @@ export function writeNpcEpisodicMemory(state, npcId, entry) {
     rec.memories.length = 40;
   }
   return memObj;
+}
+
+/**
+ * Record a shared historical event as distinct, structured personal consequences across participating NPCs.
+ * Separates objective historical fact from each NPC's personal interpretation, witnessing mode,
+ * supporting evidence IDs, and independent 7-axis relationship transitions.
+ */
+export function recordPersonalConsequence(state, {
+  eventId,
+  locationId = 'blackthorne_keep',
+  day = null,
+  historicalFact = '',
+  kind = 'PERSONAL_CONSEQUENCE',
+  tags = ['campaign'],
+  participants = []
+} = {}) {
+  if (!state || !eventId || !Array.isArray(participants)) return [];
+  const effectiveDay = Number.isFinite(Number(day)) ? Number(day) : ((state.meta?.totalDaysElapsed || 0) + 1);
+  const participantIds = participants.map(p => p?.npcId).filter(Boolean);
+  const recorded = [];
+
+  for (const p of participants) {
+    if (!p?.npcId) continue;
+    const isDirect = p.witnessedDirectly !== undefined ? Boolean(p.witnessedDirectly) : true;
+    const summaryText = String(p.summary || p.interpretation || historicalFact || '').slice(0, 220);
+    const mem = writeNpcEpisodicMemory(state, p.npcId, {
+      eventId,
+      sourceEventId: eventId,
+      locationId,
+      day: effectiveDay,
+      discoveredDay: Number.isFinite(Number(p.discoveredDay)) ? Number(p.discoveredDay) : effectiveDay,
+      witnessedDirectly: isDirect,
+      kind: p.kind || kind,
+      epistemicStatus: p.epistemicStatus || (isDirect ? 'direct_experience' : 'confirmed_fact'),
+      provenance: p.provenance || (isDirect ? 'direct_witness' : 'delayed_discovery'),
+      confidence: p.confidence ?? (isDirect ? 0.94 : 0.78),
+      historicalFact: historicalFact || summaryText,
+      interpretation: p.interpretation || summaryText,
+      summary: summaryText,
+      emotionalImpact: p.emotionalImpact ?? 0,
+      emotionalSignificance: p.emotionalSignificance ?? 0.75,
+      salience: p.salience ?? 0.82,
+      actorIds: ['eldar_garamov', ...participantIds],
+      supportingEvidenceIds: p.supportingEvidenceIds || [],
+      brokenPledge: Boolean(p.brokenPledge),
+      fulfilledPledge: Boolean(p.fulfilledPledge),
+      unresolved: Boolean(p.unresolved),
+      secretAccessVerified: Boolean(p.secretAccessVerified),
+      disclosedTo: p.disclosedTo || null,
+      tags: [...new Set([...(Array.isArray(tags) ? tags : []), ...(Array.isArray(p.tags) ? p.tags : [])])]
+    });
+
+    if (p.relationDeltas && typeof p.relationDeltas === 'object') {
+      const d = p.relationDeltas;
+      const totalMod = (Number(d.trust) || 0) + (Number(d.respect) || 0) + (Number(d.affection) || 0) - (Number(d.resentment) || 0);
+      recordDirectedRelationshipDelta(
+        state,
+        p.npcId,
+        p.targetId || 'eldar_garamov',
+        d,
+        {
+          id: `conseq_${eventId}_${p.npcId}`,
+          label: p.modifierLabel || `${p.interpretation || historicalFact}`.slice(0, 100),
+          axis: (d.resentment || 0) > 0 && (d.trust || 0) < 0 ? 'rivalry' : 'trust',
+          delta: totalMod,
+          decayPerMonth: p.decayPerMonth ?? 0.5,
+          permanent: Boolean(p.permanent),
+          isBetrayal: Boolean(p.brokenPledge),
+          sourceEventId: eventId
+        }
+      );
+    }
+
+    recorded.push({ npcId: p.npcId, memory: mem });
+  }
+  return recorded;
 }
 
 /**
@@ -4140,6 +4250,13 @@ export function runCausalConsequencePass(state, graph) {
     }
   }
 
+  // 8. Winter Granaries Distress Evaluation (live-coupled to economy grainStoresT & settlement scarcity)
+  const grainStores = Number(state.economy?.grainStoresT ?? 1900);
+  const anyScarceSeat = Object.values(lr.settlementStates || {}).some(st => st && ((st.scarcityLevel || 0) >= 25 || (st.unrest || 0) >= 28));
+  if (grainStores < 1350 || anyScarceSeat) {
+    evaluateVeyraGrainDistress(state);
+  }
+
   return triggered;
 }
 
@@ -4227,14 +4344,865 @@ export function runLivingRealmDailyPasses(state, graph, rng, options = {}) {
   });
 }
 
+export function createInitialCassianInquiryState() {
+  return {
+    stage: 'latent', // latent | leak_active | human_cost_realized | evidence_gathering | confronted | judged
+    compelledByDebtSM: 4200,
+    leaksCount: 0,
+    leakedPatrolCost: {
+      intelExposurePct: 0,
+      patrolCasualties: 0,
+      supplyInterceptedT: 0,
+      affectedEvents: []
+    },
+    evidence: [],
+    corroborationScore: 0,
+    verifiedEvidenceCount: 0,
+    rumorOnlyAccusations: 0,
+    secretProtected: true,
+    authorizedSecretHolders: ['cassian_garamov', 'severic_nhal', 'eldar_garamov'],
+    confrontations: [],
+    judgment: null
+  };
+}
+
+export function ensureCassianInquiryState(state) {
+  if (!state) return createInitialCassianInquiryState();
+  if (!state.politics || typeof state.politics !== 'object') state.politics = {};
+  const base = createInitialCassianInquiryState();
+  if (!state.politics.cassianInquiry || typeof state.politics.cassianInquiry !== 'object') {
+    state.politics.cassianInquiry = base;
+    return state.politics.cassianInquiry;
+  }
+  const inq = state.politics.cassianInquiry;
+  if (!inq.leakedPatrolCost || typeof inq.leakedPatrolCost !== 'object') inq.leakedPatrolCost = { ...base.leakedPatrolCost };
+  if (!Array.isArray(inq.leakedPatrolCost.affectedEvents)) inq.leakedPatrolCost.affectedEvents = [];
+  if (!Array.isArray(inq.evidence)) inq.evidence = [];
+  if (!Array.isArray(inq.authorizedSecretHolders)) inq.authorizedSecretHolders = [...base.authorizedSecretHolders];
+  if (!Array.isArray(inq.confrontations)) inq.confrontations = [];
+  if (typeof inq.secretProtected !== 'boolean') inq.secretProtected = true;
+  return inq;
+}
+
+export function createInitialVeyraGrainCrisisState() {
+  return {
+    stage: 'latent', // latent | distress_reported | hoarding_audited | compact_negotiated | suppressed | stabilized
+    distressLevel: 0,
+    rootCauseAddressed: false,
+    suppressiveActionsCount: 0,
+    reliefActionsCount: 0,
+    merchantHoardingExposed: false,
+    affectedSettlements: [],
+    history: []
+  };
+}
+
+export function ensureVeyraGrainCrisisState(state) {
+  if (!state) return createInitialVeyraGrainCrisisState();
+  if (!state.politics || typeof state.politics !== 'object') state.politics = {};
+  const base = createInitialVeyraGrainCrisisState();
+  if (!state.politics.veyraGrainCrisis || typeof state.politics.veyraGrainCrisis !== 'object') {
+    state.politics.veyraGrainCrisis = base;
+    return state.politics.veyraGrainCrisis;
+  }
+  const vg = state.politics.veyraGrainCrisis;
+  if (!Array.isArray(vg.affectedSettlements)) vg.affectedSettlements = [];
+  if (!Array.isArray(vg.history)) vg.history = [];
+  return vg;
+}
+
+export function evaluateVeyraGrainDistress(state) {
+  const vg = ensureVeyraGrainCrisisState(state);
+  const eco = state?.economy || {};
+  const lr = state?.livingRealm || {};
+  const grainStoresT = Math.round(Number(eco.grainStoresT ?? 1900));
+  const grainCapacityT = Math.round(Number(eco.grainCapacityT ?? 2400));
+  const treasurySM = Math.round(Number(eco.treasurySM ?? 18500));
+
+  const grainRoutes = (lr.tradeRoutes || []).filter(
+    r => r && (r.commodity === 'grain' || r.criticalForDomain || (Array.isArray(r.nodes) && (r.nodes.includes('goldmere') || r.nodes.includes('frostgate'))))
+  );
+  const disruptedGrainRoutes = grainRoutes.filter(r => r.status === 'blockaded' || r.status === 'disrupted' || (r.currentFlowRatio ?? 1) < 0.72);
+
+  const watchSeats = ['blackfen', 'frostgate', 'blackthorne_keep', 'ironvein', 'goldmere'];
+  const highScarcitySeats = [];
+  for (const sid of watchSeats) {
+    const st = lr.settlementStates?.[sid];
+    if (st && ((st.scarcityLevel || 0) >= 24 || (st.unrest || 0) >= 28)) {
+      highScarcitySeats.push({
+        id: sid,
+        name: st.name || sid,
+        scarcityLevel: Math.round(st.scarcityLevel || 0),
+        unrest: Math.round(st.unrest || 0)
+      });
+    }
+  }
+
+  let distressLevel = 0;
+  if (grainStoresT < 1500) distressLevel += Math.min(45, Math.round((1500 - grainStoresT) / 22));
+  if (disruptedGrainRoutes.length > 0) distressLevel += Math.min(30, disruptedGrainRoutes.length * 14);
+  if (highScarcitySeats.length > 0) {
+    const avgScarcity = highScarcitySeats.reduce((s, x) => s + x.scarcityLevel, 0) / highScarcitySeats.length;
+    distressLevel += Math.min(35, Math.round(avgScarcity * 0.65));
+  }
+  if (vg.rootCauseAddressed) distressLevel = Math.max(0, distressLevel - 22);
+  distressLevel = clamp(distressLevel, 0, 100);
+
+  vg.distressLevel = distressLevel;
+  vg.affectedSettlements = highScarcitySeats.map(x => x.id);
+  if (distressLevel >= 24 && vg.stage === 'latent') {
+    vg.stage = 'distress_reported';
+  }
+
+  return {
+    stage: vg.stage,
+    distressLevel,
+    grainStoresT,
+    grainCapacityT,
+    treasurySM,
+    disruptedGrainRoutes: disruptedGrainRoutes.map(r => ({
+      id: r.id,
+      name: r.name,
+      status: r.status,
+      flowPct: Math.round((r.currentFlowRatio ?? 1) * 100)
+    })),
+    highScarcitySeats,
+    affectedSettlements: vg.affectedSettlements,
+    rootCauseAddressed: Boolean(vg.rootCauseAddressed),
+    merchantHoardingExposed: Boolean(vg.merchantHoardingExposed),
+    suppressiveActionsCount: Number(vg.suppressiveActionsCount || 0),
+    reliefActionsCount: Number(vg.reliefActionsCount || 0)
+  };
+}
+
+export function resolveVeyraGrainResponse(state, graph = null, decisionId = 'merchant_hoarding_audit', options = {}) {
+  const vg = ensureVeyraGrainCrisisState(state);
+  const eco = state?.economy || {};
+  const lr = state?.livingRealm || {};
+  const currentDay = (state?.meta?.totalDaysElapsed || 0) + 1;
+  const grainCap = Math.max(2000, Number(eco.grainCapacityT || 2600));
+  const treasurySM = Number(eco.treasurySM || 0);
+  const grainStoresT = Number(eco.grainStoresT || 0);
+
+  const adjustSeats = (scarcityDelta, unrestDelta, targetIds = ['blackfen', 'frostgate', 'blackthorne_keep']) => {
+    for (const sid of targetIds) {
+      const st = lr.settlementStates?.[sid];
+      if (st) {
+        st.scarcityLevel = clamp((st.scarcityLevel || 0) + scarcityDelta, 0, 100);
+        st.unrest = clamp((st.unrest || 0) + unrestDelta, 0, 100);
+      }
+    }
+  };
+
+  let label = '';
+  let interpretationVeyra = '';
+  let veyraDeltas = {};
+  let extraParticipants = [];
+  let message = '';
+  let rootFixed = false;
+  let suppressed = false;
+
+  if (decisionId === 'military_escort') {
+    const costSM = 350;
+    if (treasurySM < costSM) {
+      return { ok: false, message: `Escorting winter grain convoys requires ${costSM} SM.` };
+    }
+    eco.treasurySM = Math.max(0, treasurySM - costSM);
+    eco.pendingGrainImportsT = (eco.pendingGrainImportsT || 0) + 160;
+    for (const r of (lr.tradeRoutes || [])) {
+      if (r && (r.commodity === 'grain' || r.criticalForDomain)) {
+        r.currentFlowRatio = Math.min(1, Number(((r.currentFlowRatio ?? 0.6) + 0.22).toFixed(2)));
+        if (r.currentFlowRatio >= 0.72 && r.status !== 'open') r.status = 'open';
+      }
+    }
+    adjustSeats(-8, -6);
+    state.morality.honour = clamp((state.morality.honour || 42) + 4, -100, 100);
+    vg.reliefActionsCount += 1;
+    label = 'Escorted Grain Convoys Along Blackfen Causeway';
+    interpretationVeyra = 'Eldar sent riders to protect the actual grain wagons instead of cracking village heads.';
+    veyraDeltas = { trust: 5, respect: 7, resentment: -4 };
+    extraParticipants.push({
+      npcId: 'elsbeth_goldmere',
+      interpretation: 'Black Banner escorts kept Goldmere barley axles rolling past Blackfen bridge.',
+      emotionalImpact: 0.4,
+      relationDeltas: { trust: 6, respect: 6 }
+    });
+    message = `Black Banner escorts cleared the grain causeway (+160 t pending grain, -${costSM} SM).`;
+  } else if (decisionId === 'negotiated_distribution') {
+    const shareT = Math.min(Math.max(40, Math.round(grainStoresT * 0.12)), 140);
+    if (grainStoresT < 120) {
+      return { ok: false, message: `Granaries hold only ${Math.round(grainStoresT)} t; cannot release negotiated bulk relief without risking starvation.` };
+    }
+    eco.grainStoresT = Math.max(0, grainStoresT - shareT);
+    adjustSeats(-14, -12);
+    state.morality.mercy = clamp((state.morality.mercy || 22) + 10, -100, 100);
+    state.morality.honour = clamp((state.morality.honour || 42) + 6, -100, 100);
+    vg.reliefActionsCount += 1;
+    rootFixed = true;
+    vg.stage = 'compact_negotiated';
+    label = `Opened ${shareT}t Negotiated Granary Distribution`;
+    interpretationVeyra = `Eldar opened ${shareT} t of real Domain barley at regulated tally instead of hoarding behind stone.`;
+    veyraDeltas = { trust: 11, respect: 10, loyalty: 6, resentment: -10 };
+    extraParticipants.push({
+      npcId: 'mirelle_ashcombe',
+      interpretation: 'Regulated northern relief undercuts Blackfen factor price margins.',
+      emotionalImpact: -0.25,
+      relationDeltas: { trust: -4, resentment: 5 }
+    });
+    message = `Released ${shareT} t of regulated winter grain across distressed parishes (-${shareT} t stores, parish scarcity reduced).`;
+  } else if (decisionId === 'emergency_purchase') {
+    const unitP = Number(eco.marketHistory?.goldmereGrainPrice || 18);
+    const tonnes = 200;
+    const costSM = Math.round(tonnes * unitP);
+    if (treasurySM < costSM) {
+      return { ok: false, message: `Emergency grain purchase of ${tonnes} t requires ${costSM.toLocaleString()} SM.` };
+    }
+    eco.treasurySM = Math.max(0, treasurySM - costSM);
+    eco.grainStoresT = Math.min(grainCap, grainStoresT + tonnes);
+    adjustSeats(-10, -8);
+    state.morality.honour = clamp((state.morality.honour || 42) + 4, -100, 100);
+    vg.reliefActionsCount += 1;
+    label = `Purchased ${tonnes}t Emergency Relief Grain (${costSM.toLocaleString()} SM)`;
+    interpretationVeyra = 'Hard silver bought new sacks before the cold broke the river mills.';
+    veyraDeltas = { trust: 7, respect: 6, resentment: -6 };
+    message = `Purchased ${tonnes} t emergency Goldmere grain for distressed stores (-${costSM.toLocaleString()} SM).`;
+  } else if (decisionId === 'merchant_hoarding_audit') {
+    const recoveredT = Math.min(140, Math.max(60, grainCap - Math.round(grainStoresT)));
+    const fineSM = 450;
+    eco.treasurySM = treasurySM + fineSM;
+    eco.grainStoresT = Math.min(grainCap, grainStoresT + recoveredT);
+    adjustSeats(-16, -12);
+    state.morality.legality = clamp((state.morality.legality || 56) + 8, -100, 100);
+    state.morality.honour = clamp((state.morality.honour || 42) + 5, -100, 100);
+    vg.merchantHoardingExposed = true;
+    rootFixed = true;
+    vg.reliefActionsCount += 1;
+    vg.stage = 'hoarding_audited';
+    label = `Audited Merchant Hoarding (+${recoveredT}t Recovered, +${fineSM} SM Fines)`;
+    interpretationVeyra = 'Eldar went after the locked speculator warehouses in Blackfen and Frostgate, not the people pounding on them.';
+    veyraDeltas = { trust: 14, respect: 14, loyalty: 8, resentment: -12 };
+    extraParticipants.push({
+      npcId: 'elsbeth_goldmere',
+      interpretation: 'Auditing crooked middlemen keeps legitimate Goldmere grain contracts honest.',
+      emotionalImpact: 0.35,
+      relationDeltas: { trust: 4, respect: 6 }
+    });
+    message = `Merchant warehouse audit broke speculator hoarding: recovered ${recoveredT} t grain and levied ${fineSM} SM in statutory fines.`;
+  } else if (decisionId === 'labor_for_food_compact') {
+    if (grainStoresT < 110) {
+      return { ok: false, message: 'Insufficient granary reserves (<110 t) to back a winter labor-for-grain compact.' };
+    }
+    eco.grainStoresT = Math.max(0, grainStoresT - 110);
+    eco.treasurySM = treasurySM + 600;
+    adjustSeats(-15, -14);
+    state.morality.honour = clamp((state.morality.honour || 42) + 8, -100, 100);
+    state.morality.legality = clamp((state.morality.legality || 56) + 5, -100, 100);
+    rootFixed = true;
+    vg.reliefActionsCount += 1;
+    vg.stage = 'compact_negotiated';
+    label = 'Signed Winter Labor-for-Grain Compact (-110t Stores, +600 SM Roadworks)';
+    interpretationVeyra = 'He offered honest winter wages in weighed barley for clearing passes and dykes—work without begging.';
+    veyraDeltas = { trust: 12, respect: 12, loyalty: 10, resentment: -10 };
+    message = 'Ratified Labor-for-Grain Compact: -110 t grain feeds displaced families clearing winter roads (+600 SM works value).';
+  } else if (decisionId === 'conditional_amnesty') {
+    adjustSeats(-4, -9);
+    state.morality.mercy = clamp((state.morality.mercy || 22) + 8, -100, 100);
+    state.morality.honour = clamp((state.morality.honour || 42) + 4, -100, 100);
+    vg.reliefActionsCount += 1;
+    label = 'Granted Conditional Amnesty to Hungry Village Councils';
+    interpretationVeyra = 'Pardons stop the gallows, though empty sacks will test peace again unless wheat reaches the yard.';
+    veyraDeltas = { trust: 7, respect: 5, resentment: -6 };
+    message = 'Issued conditional Compact amnesty to non-violent grain protesters (-9 parish unrest).';
+  } else if (decisionId === 'arrest_organizers') {
+    suppressed = true;
+    vg.suppressiveActionsCount += 1;
+    vg.stage = 'suppressed';
+    // Symptom suppression: temporarily drops open street unrest slightly while real scarcity stays untouched or rises!
+    adjustSeats(4, -5);
+    state.morality.dread = clamp((state.morality.dread || 18) + 10, -100, 100);
+    state.morality.mercy = clamp((state.morality.mercy || 22) - 8, -100, 100);
+    label = 'Arrested Grain-Council Organizers Under Curfew';
+    interpretationVeyra = 'Eldar answered starving mill-hands with iron manacles while the speculator barns stayed locked—symptom suppression, nothing solved.';
+    veyraDeltas = { trust: -16, respect: -8, loyalty: -12, fear: 12, resentment: 18 };
+    message = 'Enforced curfew and arrested Ashen Voice organizers—granary scarcity remains unaddressed.';
+  } else {
+    return { ok: false, message: `Unknown Veyra grain crisis action: ${decisionId}` };
+  }
+
+  if (rootFixed) vg.rootCauseAddressed = true;
+  vg.history.unshift({
+    day: currentDay,
+    decisionId,
+    label,
+    grainStoresAfterT: Math.round(eco.grainStoresT || 0),
+    rootCauseAddressed: rootFixed,
+    suppressive: suppressed
+  });
+  if (vg.history.length > 16) vg.history.length = 16;
+
+  recordPersonalConsequence(state, {
+    eventId: `veyra_grain_${decisionId}_d${currentDay}`,
+    locationId: 'blackfen',
+    day: currentDay,
+    historicalFact: `During winter grain distress (${Math.round(eco.grainStoresT || 0)} t Domain stores), Eldar enacted: ${label}.`,
+    tags: ['veyra', 'grain', rootFixed ? 'root_cause' : suppressed ? 'suppression' : 'relief'],
+    participants: [
+      {
+        npcId: 'veyra_sorn',
+        witnessedDirectly: Boolean(options.witnessedDirectly ?? true),
+        interpretation: interpretationVeyra,
+        emotionalImpact: suppressed ? -0.82 : (rootFixed ? 0.72 : 0.42),
+        salience: 0.9,
+        unresolved: suppressed,
+        relationDeltas: veyraDeltas,
+        modifierLabel: label
+      },
+      ...extraParticipants
+    ]
+  });
+
+  const evalPost = evaluateVeyraGrainDistress(state);
+  if (evalPost.distressLevel < 20 && rootFixed) {
+    vg.stage = 'stabilized';
+  }
+  return { ok: true, decisionId, label, message, evaluation: evalPost, crisis: vg };
+}
+
+export function addCassianEvidencePiece(state, spec = {}) {
+  const inq = ensureCassianInquiryState(state);
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const evId = spec.id || `ev_cassian_${inq.evidence.length + 1}_d${currentDay}`;
+  if (inq.evidence.some(e => e.id === evId)) {
+    return { added: false, inquiry: inq, evaluation: evaluateCassianEvidence(state) };
+  }
+  const kind = String(spec.kind || 'cipher_stub');
+  const verified = spec.verified !== undefined ? Boolean(spec.verified) : (Number(spec.confidence ?? 0.7) >= 0.72 && kind !== 'rumor');
+  const piece = {
+    id: evId,
+    kind,
+    title: String(spec.title || 'Intercepted Ledger Fragment').slice(0, 120),
+    provenance: String(spec.provenance || 'Odran Voss Counter-Watch').slice(0, 120),
+    acquiredVia: String(spec.acquiredVia || 'counter_intelligence').slice(0, 80),
+    confidence: clamp(Number(spec.confidence ?? (verified ? 0.85 : 0.42)), 0.1, 1.0),
+    verified,
+    day: Number(spec.day ?? currentDay),
+    sourceAnomalyId: spec.sourceAnomalyId || null,
+    summary: String(spec.summary || '').slice(0, 220)
+  };
+  inq.evidence.push(piece);
+  const distinctVerifiedKinds = new Set(inq.evidence.filter(e => e.verified && e.confidence >= 0.72).map(e => e.kind));
+  inq.verifiedEvidenceCount = inq.evidence.filter(e => e.verified && e.confidence >= 0.72).length;
+  inq.corroborationScore = distinctVerifiedKinds.size + (inq.verifiedEvidenceCount >= 2 ? 1 : 0);
+  if (inq.stage === 'latent' || inq.stage === 'leak_active' || inq.stage === 'human_cost_realized') {
+    inq.stage = 'evidence_gathering';
+  }
+  return { added: true, piece, inquiry: inq, evaluation: evaluateCassianEvidence(state) };
+}
+
+export function evaluateCassianEvidence(state) {
+  const inq = ensureCassianInquiryState(state);
+  const verified = inq.evidence.filter(e => e.verified && Number(e.confidence || 0) >= 0.72);
+  const unverified = inq.evidence.filter(e => !e.verified || Number(e.confidence || 0) < 0.72);
+  const distinctKinds = new Set(verified.map(e => e.kind));
+  // Single uncorroborated rumor OR single standalone document cannot legally prove guilt
+  const hasSufficientEvidence = verified.length >= 2 && distinctKinds.size >= 2;
+  const rumorOnly = verified.length === 0 && unverified.length > 0;
+  return {
+    hasSufficientEvidence,
+    verifiedEvidenceCount: verified.length,
+    unverifiedCount: unverified.length,
+    distinctVerifiedKinds: [...distinctKinds],
+    corroborationScore: inq.corroborationScore,
+    rumorOnly,
+    reason: hasSufficientEvidence
+      ? `Corroborated across ${verified.length} verified records (${[...distinctKinds].join(', ')}).`
+      : verified.length === 1
+        ? 'Single uncorroborated record is insufficient under Sovereign Law; require a second independent source (ledger, matching seal, courier log, or witness).'
+        : 'Only unverified rumour exists; no authenticated proof connects Cassian Garamov to Severic Nhal.'
+  };
+}
+
+export function recordCassianLeakImpact(state, graphOrOpts = null, maybeOpts = {}) {
+  const isGraph = graphOrOpts && typeof graphOrOpts.getNode === 'function';
+  const graph = isGraph ? graphOrOpts : null;
+  const opts = isGraph ? (maybeOpts || {}) : (graphOrOpts && typeof graphOrOpts === 'object' ? graphOrOpts : {});
+  const leakKind = opts.leakKind || 'patrol_schedule';
+  const patrolCasualties = opts.patrolCasualties ?? opts.patrolLoss ?? 3;
+  const supplyInterceptedT = opts.supplyInterceptedT ?? opts.supplyLossT ?? 18;
+  const targetNode = opts.targetNode || 'blackfen';
+  const detail = opts.detail || opts.summary || '';
+  const inq = ensureCassianInquiryState(state);
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  inq.leaksCount += 1;
+  inq.leakedPatrolCost.intelExposurePct = Math.min(100, inq.leakedPatrolCost.intelExposurePct + (opts.exposurePct || 12));
+  inq.leakedPatrolCost.patrolCasualties += Math.max(0, Number(patrolCasualties) || 0);
+  inq.leakedPatrolCost.supplyInterceptedT += Math.max(0, Number(supplyInterceptedT) || 0);
+  const impactSummary = detail || `Leaked ${leakKind.replace(/_/g, ' ')} near ${targetNode}: ${patrolCasualties} patrol riders ambushed, ${supplyInterceptedT} t baggage lost.`;
+  inq.leakedPatrolCost.affectedEvents.unshift({ day: currentDay, leakKind, targetNode, patrolCasualties, supplyInterceptedT, summary: impactSummary });
+  if (inq.leakedPatrolCost.affectedEvents.length > 10) inq.leakedPatrolCost.affectedEvents.length = 10;
+
+  if (inq.stage === 'latent' || inq.stage === 'leak_active') {
+    inq.stage = inq.leakedPatrolCost.patrolCasualties > 0 ? 'human_cost_realized' : 'leak_active';
+  }
+
+  // Real campaign consequences: small patrol losses & foreign penetration on Garamov
+  if (state.logistics?.blackBanner && patrolCasualties > 0) {
+    const bb = state.logistics.blackBanner;
+    const actualLoss = Math.min(patrolCasualties, Math.max(0, (bb.mobilizedStrength || 200) - 50));
+    if (actualLoss > 0) {
+      bb.wounded = Math.min((bb.totalSworn || 1000) - (bb.permanentDeaths || 0), (bb.wounded || 0) + actualLoss);
+      bb.morale = Math.max(25, (bb.morale || 95) - 2);
+      reconcileBlackBannerCompanies(bb);
+    }
+  }
+  if (state.roguery) {
+    if (!state.roguery.foreignPenetrationOnGaramov) state.roguery.foreignPenetrationOnGaramov = {};
+    state.roguery.foreignPenetrationOnGaramov.valedorn = Math.min(100, (state.roguery.foreignPenetrationOnGaramov.valedorn || 12) + 8);
+  }
+
+  // Cassian feels the unintended human cost of what he thought were "controlled" ledger leaks, while keeping it secret
+  writeNpcEpisodicMemory(state, 'cassian_garamov', {
+    eventId: `cassian_cost_d${currentDay}_${inq.leaksCount}`,
+    locationId: 'blackthorne_keep',
+    day: currentDay,
+    kind: 'SECRET',
+    epistemicStatus: 'secret',
+    secretAccessVerified: true,
+    disclosedTo: 'cassian_garamov',
+    historicalFact: impactSummary,
+    interpretation: 'I only sold Severic harmless muster delays to cover my debts—never meant for northern riders to bleed on the road.',
+    summary: `Cassian carries secret guilt over patrol losses (${patrolCasualties} wounded) following his leaked cipher.`,
+    emotionalImpact: -0.72,
+    salience: 0.9,
+    supportingEvidenceIds: inq.evidence.map(e => e.id).slice(-2),
+    tags: ['secret', 'cassian', 'guilt']
+  });
+
+  // Deliver confirmed intel to Severic Nhal over ProvinceGraph courier delay (never instant omniscience!)
+  if (graph && state.livingRealm) {
+    queueEpistemicEvent(state, graph, {
+      eventId: `veiled_packet_d${currentDay}_${inq.leaksCount}`,
+      summary: `Upper Keep informant transmitted ${leakKind.replace(/_/g, ' ')} schedule around ${targetNode}.`,
+      originNodeId: 'blackthorne_keep',
+      source: 'Veiled Court Courier',
+      kind: 'secret',
+      confidence: 0.88,
+      targetNpcIds: ['severic_nhal'],
+      tags: ['secret', 'veiled', 'cipher']
+    });
+  }
+
+  return inq;
+}
+
+export function confrontCassian(state, graphOrOpts = null, maybeOpts = {}) {
+  const isGraph = graphOrOpts && typeof graphOrOpts.getNode === 'function';
+  const graph = isGraph ? graphOrOpts : null;
+  const opts = isGraph ? (maybeOpts || {}) : (graphOrOpts && typeof graphOrOpts === 'object' ? graphOrOpts : {});
+  const approach = opts.approach || opts.stance || 'evidence_backed';
+  const presentedEvidenceIds = Array.isArray(opts.presentedEvidenceIds) ? opts.presentedEvidenceIds : [];
+  const claimOnly = Boolean(opts.claimOnly);
+  const witnesses = Array.isArray(opts.witnesses) ? opts.witnesses : (Array.isArray(opts.witnessIds) ? opts.witnessIds : []);
+  const inq = ensureCassianInquiryState(state);
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const evalRes = evaluateCassianEvidence(state);
+  const selectedPieces = Array.isArray(presentedEvidenceIds) && presentedEvidenceIds.length > 0
+    ? inq.evidence.filter(e => presentedEvidenceIds.includes(e.id) && e.verified)
+    : inq.evidence.filter(e => e.verified);
+  const distinctPresentedKinds = new Set(selectedPieces.map(e => e.kind));
+  const corroboratedConfrontation = !claimOnly && selectedPieces.length >= 2 && distinctPresentedKinds.size >= 2;
+
+  if (!corroboratedConfrontation) {
+    inq.rumorOnlyAccusations += 1;
+    const outcome = selectedPieces.length === 1 ? 'single_doc_deflected' : 'insufficient_proof_denied';
+    inq.confrontations.push({ day: currentDay, approach, outcome, corroborated: false, evidenceCount: selectedPieces.length });
+
+    recordPersonalConsequence(state, {
+      eventId: `cassian_unproven_confront_d${currentDay}_${inq.confrontations.length}`,
+      locationId: 'blackthorne_keep',
+      day: currentDay,
+      historicalFact: `Eldar confronted Cassian Garamov (${approach}) without two corroborated sources.`,
+      tags: ['cassian', 'inquiry'],
+      participants: [
+        {
+          npcId: 'cassian_garamov',
+          witnessedDirectly: true,
+          interpretation: selectedPieces.length === 1
+            ? 'Eldar waved one half-matched paper; if he had real corroboration, I would already be in irons.'
+            : 'My cousin accused me on tavern whisper alone—fear and wounded pride now sit between us.',
+          emotionalImpact: -0.55,
+          salience: 0.84,
+          supportingEvidenceIds: selectedPieces.map(e => e.id),
+          relationDeltas: { trust: -10, resentment: 12, respect: -4, fear: 4 },
+          modifierLabel: 'Unverified Accusation Against House Kin'
+        }
+      ]
+    });
+
+    return {
+      ok: true,
+      confessed: false,
+      corroborated: false,
+      stage: inq.stage,
+      inquiry: inq,
+      outcome,
+      secretProtected: inq.secretProtected,
+      reply: selectedPieces.length === 1
+        ? '*Cassian inspects the solitary sheet without blinking, folding his hands behind his back.* "One unsigned slip proves sloppy clerks, Eldar—not treason. Sovereign Law requires two independent proofs before you stain your own cousin\'s name."'
+        : '*Cassian\'s easy smile vanishes, replaced by tight wounded pride.* "So Blackthorne tries its own blood on alley whispers now? Bring sworn ledgers or matching seals, cousin—not unverified suspicion."'
+    };
+  }
+
+  // Corroborated confrontation: Cassian cracks under authentic proof, admits Severic Nhal's promissory notes,
+  // and his secret is unlocked strictly for authorized participants (staying secret from outsiders until public tribunal).
+  inq.stage = 'confronted';
+  inq.secretProtected = true;
+  if (!state.politics.storyFlags) state.politics.storyFlags = {};
+  state.politics.storyFlags.cassian_confronted = true;
+
+  const authorizedViewers = [...new Set([...(inq.authorizedSecretHolders || []), 'eldar_garamov', 'cassian_garamov', 'severic_nhal', ...witnesses])];
+  inq.authorizedSecretHolders = authorizedViewers;
+  inq.confrontations.push({
+    day: currentDay,
+    approach,
+    outcome: 'corroborated_admission',
+    corroborated: true,
+    evidenceIds: selectedPieces.map(e => e.id),
+    witnesses: [...witnesses]
+  });
+
+  // Unlock verified secret epistemic record strictly for authorized viewers
+  for (const viewerId of authorizedViewers) {
+    if (viewerId === 'eldar_garamov') continue;
+    deliverEpistemicItem(state, viewerId, 'secret', {
+      id: `secret_cassian_proved_${viewerId}`,
+      eventId: 'ev_veiled_whispers',
+      summary: `Confirmed in evidentiary confrontation: Cassian Garamov passed cipher schedules to Severic Nhal to cover 4,200 SM in surety debts.`,
+      source: 'Blackthorne Vault Confrontation',
+      tick: state.livingRealm?.tickCounter || 0,
+      day: currentDay,
+      confidence: 0.96,
+      originNodeId: 'blackthorne_keep',
+      tags: ['secret', 'cassian', 'corroborated']
+    });
+  }
+
+  const respectfulApproach = approach === 'quiet_kinship' || approach === 'remorse_appeal' || approach === 'evidence_backed';
+  recordPersonalConsequence(state, {
+    eventId: `cassian_confronted_d${currentDay}`,
+    locationId: 'blackthorne_keep',
+    day: currentDay,
+    historicalFact: `Eldar confronted Cassian Garamov with ${selectedPieces.length} corroborated records linking his desk to Severic Nhal.`,
+    tags: ['cassian', 'veiled', 'evidence'],
+    participants: [
+      {
+        npcId: 'cassian_garamov',
+        witnessedDirectly: true,
+        interpretation: respectfulApproach
+          ? 'He brought ink, seal, and tally instead of shouting in the courtyard—I told him about Severic\'s 4,200 SM promissory notes and what those road leaks cost.'
+          : 'He cornered me with cold iron and ledgers; my name at Blackthorne hangs entirely on what Sovereign Law he chooses next.',
+        emotionalImpact: -0.82,
+        salience: 0.95,
+        supportingEvidenceIds: selectedPieces.map(e => e.id),
+        unresolved: true,
+        secretAccessVerified: true,
+        disclosedTo: 'cassian_garamov',
+        relationDeltas: respectfulApproach
+          ? { trust: -16, respect: 8, fear: 12, resentment: 6, loyalty: 4 }
+          : { trust: -26, fear: 20, resentment: 18, loyalty: -8 },
+        modifierLabel: 'Corroborated Vault Confrontation'
+      }
+    ]
+  });
+
+  if (state.npcMemories?.cassian_garamov) {
+    state.npcMemories.cassian_garamov.trust = Math.min(state.npcMemories.cassian_garamov.trust ?? 50, respectfulApproach ? 30 : 22);
+  }
+
+  return {
+    ok: true,
+    confessed: true,
+    corroborated: true,
+    stage: inq.stage,
+    inquiry: inq,
+    outcome: 'corroborated_admission',
+    secretProtected: inq.secretProtected,
+    evidenceUsed: selectedPieces.map(e => e.title),
+    reply: respectfulApproach
+      ? '*Cassian\'s shoulders drop beside the cold slate table as he looks from the decoded cylinder to his own matching tallow seal.* "You audited the Upper Keep blotters after all... Listen to me, Eldar: Severic Nhal holds four thousand two hundred Silver Marks of my old Valedorn surety notes. I thought I was selling harmless delays until riders died near Blackfen. Judge me by Sovereign Law—I will not run."'
+      : '*Cassian goes pale beneath the vault lamps, fingers gripping the desk edge as every corroborating ledger lines up.* "Keep the guards outside the door, cousin. Nhal bought my debts in Valedorn before Dawn Watch—if you strike my neck in Lion Square, he simply collects his ledger from another desperate clerk."'
+  };
+}
+
+export function judgeCassian(state, graphOrJudgment = null, judgmentOrOpts = 'household_confinement', maybeOpts = {}) {
+  const isGraph = graphOrJudgment && typeof graphOrJudgment.getNode === 'function';
+  const graph = isGraph ? graphOrJudgment : null;
+  const judgmentId = typeof graphOrJudgment === 'string'
+    ? graphOrJudgment
+    : (typeof judgmentOrOpts === 'string' ? judgmentOrOpts : 'household_confinement');
+  const options = typeof graphOrJudgment === 'string'
+    ? (judgmentOrOpts && typeof judgmentOrOpts === 'object' ? judgmentOrOpts : {})
+    : (maybeOpts && typeof maybeOpts === 'object' ? maybeOpts : {});
+  const inq = ensureCassianInquiryState(state);
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const evalRes = evaluateCassianEvidence(state);
+  const hasProof = evalRes.hasSufficientEvidence || inq.stage === 'confronted';
+
+  if (inq.judgment && !options.allowAmend) {
+    return { ok: false, duplicate: true, message: `Cassian Garamov's judgment already stands recorded (${inq.judgment.label}).`, judgment: inq.judgment };
+  }
+
+  const VALID_JUDGMENTS = {
+    public_tribunal: { label: 'Public Tribunal & Prosecution under Sovereign Law', punitive: true },
+    military_confinement: { label: 'Military Confinement Pending Full Inquiry', punitive: true },
+    household_confinement: { label: 'Restricted Household Confinement at Blackthorne', punitive: true },
+    negotiated_exile: { label: 'Exile from Garamov Domain Under Terms', punitive: true },
+    remove_clearance: { label: 'Removed from Sensitivity Clearance & Chancery Desk', punitive: true },
+    conditional_pardon: { label: 'Conditional Pardon Under Strict Surety & Debt Settlement', punitive: false },
+    monitored_double_courier: { label: 'Quiet Containment as Monitored Double-Courier', punitive: false },
+    private_reconciliation: { label: 'Private Reconciliation & Restitution Under Restored Oath', punitive: false },
+    acquittal_insufficient_proof: { label: 'Acquittal for Insufficient Evidence Under Sovereign Law', punitive: false }
+  };
+
+  const spec = VALID_JUDGMENTS[judgmentId];
+  if (!spec) {
+    return { ok: false, message: `Unknown judicial disposition: ${judgmentId}` };
+  }
+
+  if (spec.punitive && !hasProof && !options.forceWithoutProof) {
+    return {
+      ok: false,
+      insufficientEvidence: true,
+      message: 'Sovereign Law blocks punitive condemnation without two corroborated sources or formal admission. Acquit, hold inquiry, or gather corroborating evidence first.'
+    };
+  }
+
+  const legallySound = !spec.punitive || hasProof;
+  if (!state.politics.storyFlags) state.politics.storyFlags = {};
+  inq.stage = 'judged';
+  inq.secretProtected = judgmentId !== 'public_tribunal';
+  inq.judgment = {
+    outcomeId: judgmentId,
+    disposition: judgmentId,
+    label: spec.label,
+    day: currentDay,
+    legallySound,
+    evidenceCount: evalRes.verifiedEvidenceCount,
+    corroborationScore: evalRes.corroborationScore
+  };
+
+  const cassianAgent = state.livingRealm?.npcAgents?.cassian_garamov;
+  const participants = [];
+  let bannerMoraleDelta = 0;
+
+  if (judgmentId === 'acquittal_insufficient_proof') {
+    state.politics.storyFlags.cassian_acquitted = true;
+    state.morality.legality = clamp((state.morality.legality || 56) + 8, -100, 100);
+    state.morality.honour = clamp((state.morality.honour || 42) + 5, -100, 100);
+    participants.push({
+      npcId: 'cassian_garamov',
+      interpretation: 'Eldar refused to condemn family without two authenticated proofs—Sovereign Law protected even me.',
+      emotionalImpact: 0.45,
+      relationDeltas: { trust: 8, respect: 12, loyalty: 10, resentment: -8 },
+      modifierLabel: 'Acquitted Under Sovereign Evidentiary Law'
+    });
+    participants.push({
+      npcId: 'serella_garamov',
+      interpretation: 'Respecting evidentiary thresholds kept Blackthorne law untainted by rumour.',
+      emotionalImpact: 0.35,
+      relationDeltas: { trust: 5, respect: 8 },
+      modifierLabel: 'Sovereign Law Held Over Rumour'
+    });
+  } else if (!legallySound && options.forceWithoutProof) {
+    // Forced arbitrary punishment without corroborated proof shakes lawful pillars & household trust
+    state.politics.storyFlags.cassian_confronted = true;
+    state.politics.storyFlags.cassian_arbitrary_punishment = true;
+    state.morality.legality = clamp((state.morality.legality || 56) - 12, -100, 100);
+    state.morality.honour = clamp((state.morality.honour || 42) - 8, -100, 100);
+    state.morality.dread = clamp((state.morality.dread || 18) + 12, -100, 100);
+    bannerMoraleDelta = -6;
+    participants.push({
+      npcId: 'cassian_garamov',
+      interpretation: 'Condemned by Eldar without corroborated proof; blood and law both proved hollow.',
+      emotionalImpact: -0.95,
+      relationDeltas: { trust: -30, loyalty: -28, respect: -18, fear: 24, resentment: 34 },
+      modifierLabel: 'Condemned Without Corroborated Proof'
+    });
+    participants.push({
+      npcId: 'aliya_jamiyeva',
+      interpretation: 'He punished kin before proof stood firm—even I worry what fear replaces law.',
+      emotionalImpact: -0.45,
+      relationDeltas: { trust: -8, respect: -8, resentment: 8 },
+      modifierLabel: 'Arbitrary Family Sentence'
+    });
+    participants.push({
+      npcId: 'serella_garamov',
+      interpretation: 'A Grand Duke who waives two-source proof weakens the very Compact he invokes.',
+      emotionalImpact: -0.5,
+      relationDeltas: { trust: -10, respect: -12, resentment: 10 },
+      modifierLabel: 'Compact Evidentiary Breach'
+    });
+  } else if (judgmentId === 'public_tribunal' || judgmentId === 'military_confinement') {
+    state.politics.storyFlags.cassian_confronted = true;
+    state.politics.storyFlags.veiled_court_indicted = true;
+    state.politics.veiledCourtExposed = true;
+    state.morality.legality = clamp((state.morality.legality || 56) + 12, -100, 100);
+    state.morality.honour = clamp((state.morality.honour || 42) + 6, -100, 100);
+    state.morality.dread = clamp((state.morality.dread || 18) + 8, -100, 100);
+    bannerMoraleDelta = 6;
+    if (cassianAgent) cassianAgent.clearanceRevoked = true;
+    if (state.livingRealm?.polityPolitics?.garamov_domain) {
+      state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure = Math.max(4, state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure - 18);
+    }
+    participants.push(
+      {
+        npcId: 'cassian_garamov',
+        interpretation: 'Eldar placed Blackthorne law above shared blood; I face judgment in the cold light of verified rolls.',
+        emotionalImpact: -0.85,
+        relationDeltas: { trust: -22, loyalty: -12, respect: 10, fear: 22, resentment: 20 },
+        modifierLabel: spec.label
+      },
+      {
+        npcId: 'aliya_jamiyeva',
+        interpretation: 'Hard medicine, cleanly proven—better a bruised name than rotten beams inside the keep.',
+        emotionalImpact: 0.4,
+        relationDeltas: { trust: 8, respect: 10 },
+        modifierLabel: 'Unflinching Lawful Tribunal'
+      },
+      {
+        npcId: 'cedric_ravenshield',
+        interpretation: 'Black Banner men see no noble cousin sits above patrol blood.',
+        emotionalImpact: 0.55,
+        relationDeltas: { trust: 10, respect: 12, loyalty: 8 },
+        modifierLabel: 'Vindicated Patrol Blood Under Law'
+      },
+      {
+        npcId: 'severic_nhal',
+        interpretation: 'Garamov burned our Upper Keep debt-lever openly; Severic Nhal must sever that courier cell immediately.',
+        emotionalImpact: -0.7,
+        relationDeltas: { trust: -14, deterrence: 14, rivalry: 18 },
+        modifierLabel: 'Exposed Veiled Asset in Public Tribunal'
+      }
+    );
+  } else if (judgmentId === 'negotiated_exile') {
+    state.politics.storyFlags.cassian_confronted = true;
+    state.politics.storyFlags.cassian_exiled = true;
+    state.politics.storyFlags.veiled_leak_sealed = true;
+    state.morality.legality = clamp((state.morality.legality || 56) + 8, -100, 100);
+    state.morality.mercy = clamp((state.morality.mercy || 22) + 4, -100, 100);
+    if (cassianAgent) {
+      cassianAgent.locationId = 'silvercross';
+      cassianAgent.clearanceRevoked = true;
+    }
+    participants.push(
+      {
+        npcId: 'cassian_garamov',
+        interpretation: 'Exiled past Frostgate stones under signed terms—alive, stripped of keep keys, carrying only shame.',
+        emotionalImpact: -0.7,
+        relationDeltas: { trust: -12, respect: 6, loyalty: -8, fear: 12, resentment: 10 },
+        modifierLabel: 'Exiled Under Compact Terms'
+      },
+      {
+        npcId: 'serella_garamov',
+        interpretation: 'Clean separation spares House Garamov a blood-scaffold while removing his seal from the chancery.',
+        emotionalImpact: 0.35,
+        relationDeltas: { trust: 6, respect: 8 },
+        modifierLabel: 'Orderly Collateral Exile'
+      }
+    );
+  } else if (judgmentId === 'household_confinement' || judgmentId === 'remove_clearance') {
+    state.politics.storyFlags.cassian_confronted = true;
+    state.politics.storyFlags.veiled_leak_sealed = true;
+    state.morality.legality = clamp((state.morality.legality || 56) + 8, -100, 100);
+    state.morality.honour = clamp((state.morality.honour || 42) + 5, -100, 100);
+    if (cassianAgent) cassianAgent.clearanceRevoked = true;
+    participants.push(
+      {
+        npcId: 'cassian_garamov',
+        interpretation: 'Confined to the inner court without cipher keys—still breathing, still watched every hour.',
+        emotionalImpact: -0.5,
+        relationDeltas: { trust: -10, respect: 8, fear: 10, resentment: 6 },
+        modifierLabel: spec.label
+      },
+      {
+        npcId: 'aliya_jamiyeva',
+        interpretation: 'His desk keys and wax stamps are locked away without tearing the house apart in Lion Square.',
+        emotionalImpact: 0.45,
+        relationDeltas: { trust: 8, respect: 8, affection: 2 },
+        modifierLabel: 'Measured Household Containment'
+      }
+    );
+  } else {
+    // conditional_pardon | monitored_double_courier | private_reconciliation
+    state.politics.storyFlags.cassian_confronted = true;
+    if (judgmentId === 'monitored_double_courier') {
+      state.politics.storyFlags.veiled_leak_turned = true;
+      const valRing = state.roguery?.spyNetworks?.find(n => n.targetId === 'valedorn_city');
+      if (valRing) {
+        valRing.active = true;
+        valRing.strength = Math.min(100, (valRing.strength || 34) + 14);
+      }
+    } else {
+      state.politics.storyFlags.veiled_leak_sealed = true;
+    }
+    state.morality.mercy = clamp((state.morality.mercy || 22) + 10, -100, 100);
+    state.morality.honour = clamp((state.morality.honour || 42) + 4, -100, 100);
+    bannerMoraleDelta = -2;
+    participants.push(
+      {
+        npcId: 'cassian_garamov',
+        interpretation: 'Eldar paid my burden with mercy instead of steel; I owe Blackthorne a real debt now, not Severic.',
+        emotionalImpact: 0.55,
+        relationDeltas: { trust: 10, loyalty: 14, respect: 12, affection: 6, resentment: -10 },
+        modifierLabel: spec.label
+      },
+      {
+        npcId: 'odran_voss',
+        interpretation: 'Keeping a compromised cousin inside the wall demands strict watch—yet a turned channel can blind Nhal.',
+        emotionalImpact: 0.15,
+        relationDeltas: { trust: 4, respect: 6 },
+        modifierLabel: 'Controlled Intelligence Mercy'
+      },
+      {
+        npcId: 'aliya_jamiyeva',
+        interpretation: 'I respect the mercy behind it, though I will still count every dispatch leaving the upper ward myself.',
+        emotionalImpact: 0.1,
+        relationDeltas: { affection: 2, trust: -2, respect: 4 },
+        modifierLabel: 'Guarded Acceptance of Pardon'
+      }
+    );
+  }
+
+  if (bannerMoraleDelta && state.logistics?.blackBanner) {
+    state.logistics.blackBanner.morale = clamp((state.logistics.blackBanner.morale || 95) + bannerMoraleDelta, 15, 100);
+  }
+
+  recordPersonalConsequence(state, {
+    eventId: `cassian_judgment_${judgmentId}_d${currentDay}`,
+    locationId: 'blackthorne_keep',
+    day: currentDay,
+    historicalFact: `Grand Duke Eldar pronounced judgment on Cassian Garamov: ${spec.label}.`,
+    tags: ['cassian', 'judgment', 'sovereign_law'],
+    participants
+  });
+
+  return {
+    ok: true,
+    judgment: inq.judgment,
+    legallySound,
+    message: `Judgment sealed (${spec.label}).`
+  };
+}
+
 /**
  * Traceable Cassian Garamov -> Severic Nhal -> Odran Voss Counter-Intelligence Loop.
  * Generates verifiable cipher anomaly packets over ProvinceGraph routes until confronted/sealed/turned.
  */
 export function tickCassianEspionageLoopDaily(state, graph = null) {
   if (!state?.politics) return null;
+  const inq = ensureCassianInquiryState(state);
   const flags = state.politics.storyFlags || {};
-  if (flags.cassian_confronted || flags.veiled_leak_sealed || flags.veiled_leak_turned) {
+  if (flags.cassian_confronted || flags.veiled_leak_sealed || flags.veiled_leak_turned || inq.stage === 'judged') {
     return null;
   }
   if (!state.intelligence || typeof state.intelligence !== 'object') {
@@ -4250,6 +5218,7 @@ export function tickCassianEspionageLoopDaily(state, graph = null) {
   const espRank = state.skills?.disciplines?.find(d => d.id === 'espionage')?.rank || 22;
   const detectedByOdran = valSpy >= 28 || espRank >= 24;
 
+  const isSmelterLeak = currentDay % 16 === 0;
   const anomaly = {
     id: `anom_cassian_d${currentDay}`,
     day: currentDay,
@@ -4257,18 +5226,42 @@ export function tickCassianEspionageLoopDaily(state, graph = null) {
     recipientId: 'severic_nhal',
     originNode: 'blackthorne_keep',
     targetNode: 'valedorn_city',
-    routeHint: currentDay % 16 === 0 ? 'Upper Keep Ledger Archive -> Southern Smelter Relay' : 'Frostgate Exchange Pouch -> Blackfen Toll Factors',
+    routeHint: isSmelterLeak ? 'Upper Keep Ledger Archive -> Southern Smelter Relay' : 'Frostgate Exchange Pouch -> Blackfen Toll Factors',
     cipherHash: `CASS-D${currentDay}-${(currentDay * 97 + valSpy * 13) % 997}`,
     detectedByOdran,
     status: detectedByOdran ? 'flagged' : 'latent',
     summary: detectedByOdran
-      ? `Odran Voss intercepted an unlogged cipher stub dispatched toward Severic Nhal (${currentDay % 16 === 0 ? 'smelter tally leak' : 'muster roster excerpt'}).`
+      ? `Odran Voss intercepted an unlogged cipher stub dispatched toward Severic Nhal (${isSmelterLeak ? 'smelter tally leak' : 'muster roster excerpt'}).`
       : 'Unlogged correspondence slipped south past Frostgate outer clerks.'
   };
   state.intelligence.anomalies.unshift(anomaly);
   if (state.intelligence.anomalies.length > 12) state.intelligence.anomalies.length = 12;
 
+  if (inq.stage === 'latent') inq.stage = 'leak_active';
+
+  // Tie active leaks to real patrol/supply cost (Stage B: The Human Cost)
+  recordCassianLeakImpact(state, graph, {
+    leakKind: isSmelterLeak ? 'smelter_escort_schedule' : 'patrol_roster',
+    patrolCasualties: isSmelterLeak ? 2 : 3,
+    supplyInterceptedT: isSmelterLeak ? 14 : 20,
+    targetNode: isSmelterLeak ? 'ironvein' : 'blackfen',
+    detail: `Following cipher ${anomaly.cipherHash}, raiders struck a Blackthorne patrol near ${isSmelterLeak ? 'Ironvein' : 'Blackfen'}.`
+  });
+
   if (detectedByOdran) {
+    addCassianEvidencePiece(state, {
+      id: `ev_stub_${anomaly.id}`,
+      kind: isSmelterLeak ? 'payment_ledger' : 'cipher_stub',
+      title: `Odran Intercept (${anomaly.cipherHash})`,
+      provenance: 'Odran Voss Counter-Watch',
+      acquiredVia: 'cipher_interception',
+      confidence: 0.84,
+      verified: true,
+      day: currentDay,
+      sourceAnomalyId: anomaly.id,
+      summary: anomaly.summary
+    });
+
     state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure = Math.min(100, (state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure || 18) + 2);
     if (Array.isArray(state.alerts)) {
       state.alerts.unshift({
@@ -4287,6 +5280,7 @@ export function tickCassianEspionageLoopDaily(state, graph = null) {
       source: 'Odran Voss Counter-Watch',
       kind: 'secret',
       confidence: 0.92,
+      secretHolders: [...inq.authorizedSecretHolders, 'odran_voss'],
       tags: ['cassian', 'veiled', 'cipher']
     });
   }
@@ -4328,46 +5322,65 @@ export function resolveIntelligenceAnomaly(state, graph, anomalyId, decision = '
   }
 
   if (decision === 'public_indictment') {
-    state.politics.storyFlags.cassian_confronted = true;
-    state.politics.storyFlags.veiled_court_indicted = true;
-    state.politics.veiledCourtExposed = true;
-    if (state.npcMemories?.cassian_garamov) {
-      state.npcMemories.cassian_garamov.trust = Math.min(state.npcMemories.cassian_garamov.trust ?? 50, 22);
+    const inq = ensureCassianInquiryState(state);
+    if (!inq.evidence.some(e => e.sourceAnomalyId === anom.id && e.kind !== 'matching_seal')) {
+      addCassianEvidencePiece(state, {
+        id: `ev_stub_${anom.id}`,
+        kind: 'cipher_stub',
+        title: `Intercepted Anomaly Stub (${anom.cipherHash || anom.id})`,
+        provenance: 'Odran Voss Counter-Watch',
+        acquiredVia: 'anomaly_trace',
+        confidence: 0.85,
+        verified: true,
+        sourceAnomalyId: anom.id,
+        summary: anom.summary || `Flagged courier packet ${anom.cipherHash || anom.id}.`
+      });
     }
-    state.morality.legality = Math.min(100, (state.morality.legality || 56) + 8);
-    state.morality.dread = Math.min(100, (state.morality.dread || 18) + 6);
-    recordDirectedRelationshipDelta(state, 'cassian_garamov', 'eldar_garamov', { trust: -24, fear: 18, rivalry: 22 }, {
-      label: `Public Indictment of Veiled Court Cipher (${anom.cipherHash})`,
-      axis: 'trust',
-      delta: -24
+    addCassianEvidencePiece(state, {
+      id: `ev_match_${anom.id}`,
+      kind: 'matching_seal',
+      title: `Sealed Courier Trace (${anom.cipherHash})`,
+      provenance: 'Blackthorne Gate & Chancery Audit',
+      acquiredVia: 'forensic_audit',
+      confidence: 0.9,
+      verified: true,
+      sourceAnomalyId: anom.id,
+      summary: `Verified seal match tying ${anom.cipherHash} to Cassian Garamov's study.`
     });
-    if (state.livingRealm?.polityPolitics?.garamov_domain) {
-      state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure = Math.max(4, state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure - 16);
-    }
-    return { ok: true, exposedVeiledCourt: true, message: `Publicly indicted the Veiled Court blood-ledger (${anom.cipherHash}), exposing Cassian Garamov's channel before the High Court.` };
+    confrontCassian(state, graph, { approach: 'evidence_backed' });
+    const jRes = judgeCassian(state, graph, 'public_tribunal');
+    return { ok: true, exposedVeiledCourt: true, judgment: jRes.judgment, message: `Publicly indicted the Veiled Court blood-ledger (${anom.cipherHash}), exposing Cassian Garamov's channel before the High Court.` };
   }
 
   // confront_privately
-  state.politics.storyFlags.cassian_confronted = true;
-  state.politics.veiledCourtExposed = true;
-  if (state.npcMemories?.cassian_garamov) {
-    state.npcMemories.cassian_garamov.trust = Math.min(state.npcMemories.cassian_garamov.trust ?? 50, 28);
+  const inqPriv = ensureCassianInquiryState(state);
+  if (!inqPriv.evidence.some(e => e.sourceAnomalyId === anom.id && e.kind !== 'matching_seal')) {
+    addCassianEvidencePiece(state, {
+      id: `ev_stub_${anom.id}`,
+      kind: 'cipher_stub',
+      title: `Intercepted Anomaly Stub (${anom.cipherHash || anom.id})`,
+      provenance: 'Odran Voss Counter-Watch',
+      acquiredVia: 'anomaly_trace',
+      confidence: 0.85,
+      verified: true,
+      sourceAnomalyId: anom.id,
+      summary: anom.summary || `Flagged courier packet ${anom.cipherHash || anom.id}.`
+    });
   }
-  state.morality.honour = Math.min(100, (state.morality.honour || 42) + 5);
-  recordDirectedRelationshipDelta(state, 'cassian_garamov', 'eldar_garamov', { trust: -14, fear: 12, respect: 8 }, {
-    label: 'Private Bloodline Confrontation (Sealed Cipher Proof)',
-    axis: 'respect',
-    delta: 8
+  addCassianEvidencePiece(state, {
+    id: `ev_match_${anom.id}`,
+    kind: 'matching_seal',
+    title: `Sealed Courier Trace (${anom.cipherHash})`,
+    provenance: 'Odran Voss Vault Audit',
+    acquiredVia: 'forensic_audit',
+    confidence: 0.88,
+    verified: true,
+    sourceAnomalyId: anom.id,
+    summary: `Verified cipher blotter trace tying ${anom.cipherHash} to Cassian Garamov.`
   });
-  recordDirectedRelationshipDelta(state, 'odran_voss', 'eldar_garamov', { trust: 8, loyalty: 6 }, {
-    label: 'Closed Veiled Leak Without Public Scandal',
-    axis: 'trust',
-    delta: 8
-  });
-  if (state.livingRealm?.polityPolitics?.garamov_domain) {
-    state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure = Math.max(6, state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure - 10);
-  }
-  return { ok: true, exposedVeiledCourt: true, message: `Confronted Cassian Garamov privately with ${anom.cipherHash}; unmasked and sealed the Veiled Court leak.` };
+  const confRes = confrontCassian(state, graph, { approach: 'quiet_kinship' });
+  const jRes = judgeCassian(state, graph, 'household_confinement');
+  return { ok: true, exposedVeiledCourt: true, confrontation: confRes, judgment: jRes.judgment, message: `Confronted Cassian Garamov privately with ${anom.cipherHash}; unmasked and sealed the Veiled Court leak.` };
 }
 
 /**
@@ -4731,6 +5744,15 @@ export function migrateSaveStateToV4(parsed, graph) {
       status: VALID_PACT_STATUSES.includes(p.status) ? p.status : 'active',
       parties: Array.isArray(p.parties) ? [...p.parties] : []
     }));
+  }
+
+  parsed.politics = parsed.politics || {};
+  ensureCassianInquiryState(parsed);
+  ensureVeyraGrainCrisisState(parsed);
+  if (parsed.dynasty?.regency) {
+    if (!Array.isArray(parsed.dynasty.regency.pendingDecisions)) parsed.dynasty.regency.pendingDecisions = [];
+    if (!Array.isArray(parsed.dynasty.regency.completedDecisions)) parsed.dynasty.regency.completedDecisions = [];
+    if (!parsed.dynasty.regency.disagreementState) parsed.dynasty.regency.disagreementState = 'none';
   }
 
   parsed.meta = {

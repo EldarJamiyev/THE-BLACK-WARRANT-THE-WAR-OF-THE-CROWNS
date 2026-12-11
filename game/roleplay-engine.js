@@ -13,6 +13,7 @@ import { buildCognitivePromptPacket, synthesizeOfflineDialogue, generateCognitiv
 import { storyCardBridge } from './story-card-bridge.js';
 import { evaluateProposedAIActions, confirmProposedAIAction, resolveActorAuthority } from './ai-action-validator.js';
 import { compute30DayForecast, previewGrainImportOrder } from './economy.js';
+import { confrontCassian, evaluateCassianEvidence, evaluateVeyraGrainDistress } from './living-realm.js';
 
 export const ROLEPLAY_STANCES = [
   { id: 'sovereign_law', label: 'Sovereign Law', desc: 'Cite the Garamov Compact, written charters, and formal jurisdiction.' },
@@ -50,6 +51,18 @@ const OPENING_PROSE = {
   elsbeth_goldmere: {
     scene: 'Countess Elsbeth\'s chief factor opens his sealed brass tally-box at the Frostgate Exchange Yard, displaying Goldmere\'s grain prices and Blackfen toll receipts.',
     speech: '"Goldmere feeds both Valedorn and the northern passes, Grand Duke. Protect the Blackfen Causeway from toll-raiders and guarantee fair winter payment, and Goldmere\'s granaries—and perhaps its Electoral voice—will remember House Garamov."'
+  },
+  veyra_sorn: {
+    scene: 'Veyra Sorn stands beside two frozen grain carts outside Frostgate Gatehouse, slate tally-boards stacked beneath one wool-sleeved arm.',
+    speech: '"My parish mills don\'t eat council proclamations, Grand Duke. Tell me how many real barley sacks clear Blackfen this week—and whether your wardens mean to audit the hoarders or break the families knocking at the storehouse door."'
+  },
+  severic_nhal: {
+    scene: 'At Frostgate Outer Hall, Master Severic Nhal warms immaculate gloves over a charcoal brazier, his Valedorn silk cloak uncreased by three hundred miles of northern road.',
+    speech: '"Every crown in Lion Square quotes honour while signing private promissory notes beneath the table, Grand Duke. I merely clear debts that houses already owe—and price silence accurately."'
+  },
+  roderic_vael: {
+    scene: 'Duke Roderic Vael waits under strict Compact escort outside Frostgate Outer Hall, iron mail crisp beneath an unadorned slate surcoat.',
+    speech: '"Save court flatteries for Lion Square clerks, Eldar Garamov. Tell me how many sworn pikes can hold your winter passes and where your flank stands when Valedorn cracks."'
   }
 };
 
@@ -68,10 +81,40 @@ export class RoleplayEngine {
   openParley(charId) {
     const character = this.brain.getCharacter(charId);
     const record = this.brain.getRecord(charId);
-    const intro = OPENING_PROSE[charId] || {
+    let intro = OPENING_PROSE[charId] || {
       scene: `${character.title} meets you under Compact protocol. ${character.openerAction || ''}`.trim(),
       speech: `${character.openerAction ? character.openerAction + ' ' : ''}"${character.openerLine || character.publicStance}"`
     };
+    const cassianInq = this.sim.state.politics?.cassianInquiry;
+    const regency = this.sim.state.dynasty?.regency;
+    const veyraCrisis = this.sim.state.politics?.veyraGrainCrisis;
+    if (charId === 'cassian_garamov' && cassianInq && (cassianInq.stage === 'confronted' || cassianInq.stage === 'judged')) {
+      intro = {
+        scene: 'The shutters of Blackthorne\'s upper scriptorium stand latched. Cassian sits without his silver signet ring, hands flat upon the slate edge.',
+        speech: cassianInq.judgment?.disposition
+          ? `"Your ${cassianInq.judgment.disposition.replace(/_/g, ' ')} stands on the roll, Eldar. I owed Severic Nhal 4,200 silver marks and gambled our quiet ink against winter—say plainly what ward duty remains to me."`
+          : '"You brought Odran Voss\'s corroborated rolls instead of empty rumours. I won\'t waste your time lying about Nhal\'s debt notes now."'
+      };
+    } else if (charId === 'aliya_jamiyeva' && regency && ['active_divergence', 'awaiting_council_review', 'estranged_over_authority'].includes(regency.disagreementState)) {
+      const eco = this.sim.state.economy || {};
+      intro = {
+        scene: 'Two tallow lamps burn late over the Regency Council table. Grand Duchess Aliya keeps her regency ring on her right hand beside the live silver and granary tallies.',
+        speech: `"While you marched beyond the fourteen-day writ, treasury stood at ${Math.round(eco.treasurySM || 0).toLocaleString()} SM and grain at ${Math.round(eco.grainStoresT || 0).toLocaleString()} t. Disagree with my decrees in council if you will, Eldar—never pretend they were drafted out of spite or carelessness."`
+      };
+    } else if (charId === 'veyra_sorn' && veyraCrisis) {
+      const dist = evaluateVeyraGrainDistress(this.sim.state);
+      if (veyraCrisis.suppressiveActionsCount > 0 && !veyraCrisis.rootCauseAddressed) {
+        intro = {
+          scene: 'Veyra Sorn keeps the width of the table between herself and your Black Banner guards, ink-stained parish petitions clenched in both hands.',
+          speech: `"You put iron cuffs on mill-hands while Domain stores sit at ${dist.grainStoresT.toLocaleString()} t and speculator bins stay bolted. Hunger does not obey curfews, Grand Duke."`
+        };
+      } else if (veyraCrisis.rootCauseAddressed) {
+        intro = {
+          scene: 'Veyra Sorn unfolds the stamped parish distribution tally beside a fresh sack-sample of Goldmere barley.',
+          speech: `"Your inspectors broke the Blackfen hoarders and opened honest barley weights across ${dist.highScarcitySeats.length || 'the frost-line'} parishes. People remember who actually filled their bins when snow sealed the pass."`
+        };
+      }
+    }
 
     const interjection = this.getCompanionInterjection(charId, character);
     const extendedCards = storyCardBridge.getCardsForEntity(character.name, 4);
@@ -107,6 +150,8 @@ export class RoleplayEngine {
       roderic_vael: { speaker: 'Cedric Ravenshield', note: 'Roderic respects only pike ratios and closed flanks. Never speak vague threats where steel can back them up.' },
       maerwynn_solmere: { speaker: 'Lady Ysabet Marlowe', note: 'Her elder Solmere charter predates two royal seals—let Blackthorne\'s archive clerk weigh every wax stamp.' },
       veyra_sorn: { speaker: 'Master Lucien Veyne', note: 'Every sack of spoiled wheat north of Blackfen puts twenty more angry villagers behind the Ashen Voice.' },
+      elsbeth_goldmere: { speaker: 'Grand Duchess Aliya', note: 'Elsbeth watches two numbers above all crowns: Blackfen axle-flow and whether Goldmere contracts clear in silver on time.' },
+      severic_nhal: { speaker: 'Master Odran Voss', note: 'Severic Nhal never guesses in public—he only speaks where debt notes or intercepted couriers give him leverage. Guard every unverified word.' },
       vhalzareth: { speaker: 'Master Odran Voss', note: 'Speak carefully: Vhalzareth exploits divided southern kings far faster than border patrols.' },
       pale_marshal: { speaker: 'Cedric Ravenshield', note: 'Note every route name he lets slip—his strength lies in ambush logistics, never open fair ground.' },
       darius_varkhan: { speaker: 'Master Lucien Veyne', note: 'Remember: Aurevannis builds roads and tax bureaus, completely separate from Vhalzareth\'s eastern wastes.' }
@@ -1083,6 +1128,51 @@ export class RoleplayEngine {
       reply,
       deltas: { trust: dTrust, standing: dStanding, deterrence: dDeterrence },
       record: updated
+    };
+  }
+
+  /**
+   * Direct evidentiary confrontation mid-parley (enforces Sovereign Law >= 2 distinct verified sources).
+   */
+  confrontWithEvidence(charId, options = {}) {
+    const character = this.brain.getCharacter(charId);
+    if (charId === 'cassian_garamov') {
+      const res = confrontCassian(this.sim.state, this.sim.graph, {
+        approach: options.stance || options.approach || 'private_accountability',
+        witnesses: Array.isArray(options.witnessIds) ? options.witnessIds : []
+      });
+      this.sim.awardSkillXp('espionage', res.confessed ? 14 : 6);
+      this.sim.logChronicle('Cassian Confrontation', `${res.confessed ? 'Corroborated confession' : 'Deflected rumor claim'}: ${res.reply}`);
+      this.sim.emit('stateChanged', this.sim.state);
+      return {
+        ok: true,
+        character,
+        confessed: Boolean(res.confessed),
+        stage: res.stage,
+        inquiry: res.inquiry,
+        evidenceEvaluation: evaluateCassianEvidence(this.sim.state),
+        reply: res.reply,
+        record: this.brain.getRecord(charId)
+      };
+    }
+
+    const attached = Array.isArray(options.attachedEvidenceIds) ? options.attachedEvidenceIds : [];
+    if (attached.length === 0) {
+      return {
+        ok: true,
+        character,
+        confessed: false,
+        reply: `${character.name} sets down the unsigned accusation calmly. "Sovereign Law demands verified documents, not court suspicion."`,
+        record: this.brain.getRecord(charId)
+      };
+    }
+    const cardRes = this.presentEvidenceCard(charId, attached[0]);
+    return {
+      ok: true,
+      character,
+      confessed: false,
+      reply: cardRes?.reply || `${character.name} reviews your dossier under Compact law.`,
+      record: this.brain.getRecord(charId)
     };
   }
 }

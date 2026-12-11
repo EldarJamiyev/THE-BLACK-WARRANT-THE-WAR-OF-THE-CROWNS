@@ -51,11 +51,13 @@ import {
 } from './ai-director.js';
 import {
   createInitialDynastyState,
+  ROSE_GARDEN_SCENES,
   conductMaritalScene,
   draftMarriageContract,
   hostRoyalWeddingEvent,
   setMunicipalOrdinance,
-  tickStandingRegencyDaily
+  tickStandingRegencyDaily,
+  reviewAliyaRegencyDecision
 } from './dynasty-romance.js';
 import { MASTERY_MATRIX_1000, computeActiveSkillModifiers } from './skill-matrix.js';
 import { normalizeBattleAftermathResult } from './tactical-battle.js';
@@ -76,6 +78,7 @@ import {
   recordPermitChangeCausalImpact,
   recordSiegeCausalImpact,
   recordDirectedRelationshipDelta,
+  recordPersonalConsequence,
   respondToDiplomaticPact,
   breachDiplomaticPact,
   migrateSaveStateToV4,
@@ -83,7 +86,17 @@ import {
   computeDailyStateChecksum,
   computeAuthoritativeStateFingerprint,
   updateIntelligenceSightings,
-  resolveIntelligenceAnomaly
+  resolveIntelligenceAnomaly,
+  createInitialCassianInquiryState,
+  createInitialVeyraGrainCrisisState,
+  ensureCassianInquiryState,
+  ensureVeyraGrainCrisisState,
+  addCassianEvidencePiece,
+  evaluateCassianEvidence,
+  confrontCassian,
+  judgeCassian,
+  evaluateVeyraGrainDistress,
+  resolveVeyraGrainResponse
 } from './living-realm.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
@@ -121,7 +134,12 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   START_SIEGE: DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_MAP | DIRTY_ALERTS,
   ASSAULT_SIEGE: DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_MAP | DIRTY_ALERTS,
   LIFT_SIEGE: DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_ALERTS,
-  RESOLVE_DILEMMA: DIRTY_ALL
+  RESOLVE_DILEMMA: DIRTY_ALL,
+  CONFRONT_CASSIAN: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
+  JUDGE_CASSIAN: DIRTY_POLITICS | DIRTY_NPC | DIRTY_DYNASTY | DIRTY_CHRONICLE,
+  ADD_CASSIAN_EVIDENCE: DIRTY_POLITICS | DIRTY_CHRONICLE,
+  REVIEW_REGENCY_DECISION: DIRTY_DYNASTY | DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
+  RESOLVE_VEYRA_CRISIS: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE
 });
 
 export const CAMPAIGN_ENDINGS = Object.freeze([
@@ -308,7 +326,10 @@ export class GameSimulation {
         lastEventDay: 0,
         activeDilemma: null,
         pendingBattleAftermath: null,
-        lastResolvedBattleAftermath: null
+        lastResolvedBattleAftermath: null,
+        cassianInquiry: createInitialCassianInquiryState(),
+        veyraGrainCrisis: createInitialVeyraGrainCrisisState(),
+        veiledCourtExposed: false
       },
       dynasty: createInitialDynastyState(),
       morality: {
@@ -1297,6 +1318,40 @@ export class GameSimulation {
           inq.corroborationScore = inq.evidenceTags.length;
           s.politics.storyFlags[eff.sealsEvidenceTag] = true;
         }
+        if (eff.cassianEvidence) {
+          addCassianEvidencePiece(s, eff.cassianEvidence);
+        }
+        if (eff.cassianJudgment) {
+          const evCheck = evaluateCassianEvidence(s);
+          if (eff.cassianJudgment !== 'acquittal_insufficient_proof' && !evCheck.hasSufficientEvidence && !eff.allowUnverifiedJudgment) {
+            addCassianEvidencePiece(s, {
+              id: `ev_dilemma_seal_${active.id}`,
+              kind: 'matching_seal',
+              title: 'Counter-Seal Match Verified by Odran Voss',
+              provenance: 'Frostgate Exchange Chancery',
+              verified: true,
+              confidence: 0.9
+            });
+          }
+          confrontCassian(s, this.graph, { approach: eff.cassianConfrontStance || 'private_accountability', witnesses: ['aliya_jamiyeva'] });
+          judgeCassian(s, this.graph, eff.cassianJudgment, { forceWithoutProof: Boolean(eff.allowUnverifiedJudgment) });
+        }
+        if (eff.veyraDecisionId) {
+          resolveVeyraGrainResponse(s, this.graph, eff.veyraDecisionId, { witnessedDirectly: true });
+        }
+        if (eff.regencyReview && eff.regencyReview.decisionId && eff.regencyReview.resolution) {
+          reviewAliyaRegencyDecision(s, eff.regencyReview.decisionId, eff.regencyReview.resolution);
+        }
+        if (eff.personalConsequence && Array.isArray(eff.personalConsequence.participants)) {
+          recordPersonalConsequence(s, {
+            eventId: eff.personalConsequence.eventId || `${active.id}_${choice.id}`,
+            locationId: s.logistics?.playerParty?.locationId || 'blackthorne_keep',
+            day: (s.meta.totalDaysElapsed || 0) + 1,
+            historicalFact: eff.personalConsequence.historicalFact || `${active.title}: ${choice.label}`,
+            tags: eff.personalConsequence.tags || ['dilemma'],
+            participants: eff.personalConsequence.participants
+          });
+        }
         const flagKey = choice.setsFlag || eff.setsFlag || null;
         if (flagKey) {
           s.politics.storyFlags[flagKey] = true;
@@ -1309,6 +1364,69 @@ export class GameSimulation {
         this.logChronicle('Royal Dilemma', feedback);
         this.awardSkillXp('compact_law', 10);
         this.evaluateCampaignEndings();
+        break;
+      }
+
+      case 'ADD_CASSIAN_EVIDENCE': {
+        const added = addCassianEvidencePiece(s, cmd.evidence || cmd.spec || {});
+        commandApplied = Boolean(added.added);
+        feedback = added.added
+          ? `Logged inquiry evidence (${added.evaluation.distinctVerifiedKinds.length} distinct verified source(s)): ${cmd.evidence?.title || 'Cipher Dossier'}.`
+          : 'Evidence piece already logged in the Cassian inquiry.';
+        if (commandApplied) {
+          this.logChronicle('Cassian Inquiry', feedback);
+          this.awardSkillXp('espionage', 8);
+        }
+        break;
+      }
+
+      case 'CONFRONT_CASSIAN': {
+        const res = confrontCassian(s, this.graph, {
+          approach: cmd.stance || cmd.approach || 'private_accountability',
+          witnesses: Array.isArray(cmd.witnessIds) ? cmd.witnessIds : []
+        });
+        commandApplied = true;
+        feedback = res.reply;
+        this.logChronicle('Cassian Inquiry', `${res.confessed ? 'Confession recorded' : 'Accountability pressed'}: ${res.reply}`);
+        this.awardSkillXp('espionage', 10);
+        break;
+      }
+
+      case 'JUDGE_CASSIAN': {
+        const res = judgeCassian(s, this.graph, cmd.disposition || 'household_confinement', {
+          forceWithoutProof: Boolean(cmd.forceWithoutProof)
+        });
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        if (res.ok) {
+          this.logChronicle('Sovereign Justice', res.message);
+          this.awardSkillXp('compact_law', 14);
+          this.evaluateCampaignEndings();
+        }
+        break;
+      }
+
+      case 'REVIEW_REGENCY_DECISION': {
+        const res = reviewAliyaRegencyDecision(s, cmd.decisionId, cmd.resolution || 'accept_stewardship');
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        if (res.ok) {
+          this.logChronicle('Regency Council', res.message);
+          this.awardSkillXp('stewardship', 10);
+        }
+        break;
+      }
+
+      case 'RESOLVE_VEYRA_CRISIS': {
+        const res = resolveVeyraGrainResponse(s, this.graph, cmd.decisionId || 'merchant_hoarding_audit', {
+          witnessedDirectly: cmd.witnessedDirectly !== false
+        });
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        if (res.ok) {
+          this.logChronicle('Winter Granaries', res.message);
+          this.awardSkillXp('stewardship', 12);
+        }
         break;
       }
 
@@ -2540,7 +2658,10 @@ export class GameSimulation {
         ? [...parsed.politics.resolvedEventIds]
         : [],
       pendingBattleAftermath: hydratedPendingAftermath,
-      lastResolvedBattleAftermath: hydratedLastAftermath
+      lastResolvedBattleAftermath: hydratedLastAftermath,
+      cassianInquiry: ensureCassianInquiryState(parsed),
+      veyraGrainCrisis: ensureVeyraGrainCrisisState(parsed),
+      veiledCourtExposed: Boolean(parsed.politics?.veiledCourtExposed)
     };
     this.state.pendingBattleAftermath = hydratedPendingAftermath;
     this.state.lastResolvedBattleAftermath = hydratedLastAftermath;

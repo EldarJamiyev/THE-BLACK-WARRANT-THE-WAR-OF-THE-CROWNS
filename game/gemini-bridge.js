@@ -12,7 +12,7 @@ import { storyCardBridge } from './story-card-bridge.js';
 import { MARCH_RATES_KM_DAY } from './logistics.js';
 import { resolveLocationId } from './canon-data.js';
 import { getChronicleContextForEntity } from './chronicle-book.js';
-import { getDirectedRelationship, getNpcEpistemicView } from './living-realm.js';
+import { getDirectedRelationship, getNpcEpistemicView, evaluateCassianEvidence, evaluateVeyraGrainDistress } from './living-realm.js';
 
 const ENGINE_STORAGE_KEY = 'bw_ai_engine_settings_v1';
 
@@ -751,6 +751,64 @@ export function buildCognitivePromptPacket({
   else if (unresolvedPromises.length) stakesList.push(`Unfulfilled prior pledge: ${unresolvedPromises[0].summary.slice(0, 80)}`);
   if (!stakesList.length) stakesList.push('Succession alignment ahead of the four-of-seven Elector threshold in Valedorn');
 
+  const cassianInq = simState?.politics?.cassianInquiry || null;
+  const cassianEval = cassianInq ? evaluateCassianEvidence(simState) : null;
+  const authorizedHolders = Array.isArray(cassianInq?.authorizedSecretHolders) ? cassianInq.authorizedSecretHolders : [];
+  const knowsCassianDomainDossier = Boolean(
+    cassianInq && (
+      speakerId === 'cassian_garamov'
+      || speakerId === 'odran_voss'
+      || speakerId === 'aliya_jamiyeva'
+      || speakerId === 'serella_garamov'
+      || authorizedHolders.includes(speakerId)
+      || !cassianInq.secretProtected
+      || cassianInq.stage === 'judged'
+      || knownSecretsText.includes('cassian')
+    )
+  );
+  const cassianInquirySummary = cassianInq && knowsCassianDomainDossier
+    ? {
+        stage: cassianInq.stage,
+        compelledByDebtSM: cassianInq.compelledByDebtSM || 4200,
+        distinctVerifiedCount: cassianEval?.distinctVerifiedKinds?.length || 0,
+        hasSufficientEvidence: Boolean(cassianEval?.hasSufficientEvidence),
+        leaksCount: cassianInq.leaksCount || 0,
+        patrolCasualties: cassianInq.leakedPatrolCost?.patrolCasualties || 0,
+        judgment: cassianInq.judgment?.disposition || null,
+        secretProtected: Boolean(cassianInq.secretProtected)
+      }
+    : (cassianInq && speakerId === 'severic_nhal'
+        ? {
+            stage: cassianInq.stage === 'judged' ? 'judged' : 'leverage_active',
+            compelledByDebtSM: cassianInq.compelledByDebtSM || 4200,
+            judgment: cassianInq.stage === 'judged' ? (cassianInq.judgment?.disposition || 'settled') : null,
+            secretProtected: true
+          }
+        : null);
+
+  const regency = simState?.dynasty?.regency || null;
+  const aliyaRegencyContext = (speakerId === 'aliya_jamiyeva' || isAnonymousSystemQuery) && regency
+    ? {
+        inEffect: Boolean(regency.inEffect),
+        daysAwayFromDomain: Number(regency.daysAwayFromDomain || 0),
+        disagreementState: regency.disagreementState || 'none',
+        pendingDecisions: (regency.pendingDecisions || []).map(d => ({
+          id: d.id,
+          title: d.title,
+          rationale: d.rationale,
+          status: d.status
+        })),
+        completedDecisions: (regency.completedDecisions || []).slice(-4),
+        aliyaBond: Number(simState?.dynasty?.aliyaBond ?? 86),
+        netWeeklySurplusSM: Math.round((eco.projectedYearlyRevenueSM - eco.projectedYearlySpendSM) / 52)
+      }
+    : null;
+
+  const veyraCrisis = simState?.politics?.veyraGrainCrisis || null;
+  const veyraGrainContext = (speakerId === 'veyra_sorn' || speakerId === 'elsbeth_goldmere' || speakerId === 'aliya_jamiyeva' || isAnonymousSystemQuery) && veyraCrisis
+    ? evaluateVeyraGrainDistress(simState)
+    : null;
+
   return {
     speaker: {
       id: resolvedChar?.id,
@@ -841,6 +899,9 @@ export function buildCognitivePromptPacket({
       domainLegitimacy: domainPolitics?.legitimacy ?? 84,
       conspiracyPressure: domainPolitics?.conspiracyPressure ?? 18,
       disruptedCorridors,
+      cassianInquirySummary,
+      aliyaRegencyContext,
+      veyraGrainContext,
       morality: {
         honour: mor.honour ?? 42,
         legality: mor.legality ?? 56,
@@ -1041,6 +1102,10 @@ export function synthesizeOfflineDialogue(packet) {
   const epUncertainty = packet?.epistemicContext?.epistemicUncertainty || null;
   const firstRumor = (packet?.epistemicContext?.unverifiedRumors || [])[0] || null;
 
+  const cassianSum = worldContext.cassianInquirySummary || null;
+  const aliyaReg = worldContext.aliyaRegencyContext || null;
+  const veyraCtx = worldContext.veyraGrainContext || null;
+
   let line = '';
   if (isNarrate && rawPrompt) {
     emotionPrimary = 'startled_alert';
@@ -1050,6 +1115,66 @@ export function synthesizeOfflineDialogue(packet) {
     emotionPrimary = p.paranoia > 65 ? 'suspicious' : 'expectant';
     intensity = 0.52;
     line = `${beat} "${speaker.hiddenThought ? speaker.hiddenThought : speaker.publicStance} Remember what looms before midwinter: ${speaker.fears || `${grain.toLocaleString()} tonnes of grain will not stretch forever`}. Well—are we signing concrete terms on ${v0}, or standing on ceremony?"`;
+  } else if (speaker.id === 'cassian_garamov' && (hasSecretOrBetray || cassianSum?.stage === 'confronted' || cassianSum?.stage === 'judged')) {
+    if (cassianSum?.hasSufficientEvidence || cassianSum?.stage === 'confronted' || cassianSum?.stage === 'judged') {
+      emotionPrimary = cassianSum?.judgment ? 'chastened' : 'cornered_remorse';
+      intensity = 0.84;
+      dTrust += cassianSum?.judgment === 'monitored_double_courier' || cassianSum?.judgment === 'conditional_pardon' ? 2 : -1;
+      line = `${beat} "Severic Nhal held ${(cassianSum?.compelledByDebtSM || 4200).toLocaleString()} silver marks of my surety notes in Valedorn—I told myself a few northern patrol dates wouldn't spill blood. ${cassianSum?.patrolCasualties ? `Now ${cassianSum.patrolCasualties} Black Banner men carry wounds from my ink.` : ''} ${cassianSum?.judgment ? `Your sentence (${String(cassianSum.judgment).replace(/_/g, ' ')}) is entered on the Compact roll.` : 'You laid corroborated proof on the table; I will not insult our blood with further denial.'}"`;
+    } else {
+      emotionPrimary = 'defensive_poise';
+      intensity = 0.74;
+      line = `${beat} "Mind whose desk ink you impugn on whispers, cousin. Bring two distinct verified seals under Sovereign Law—not tavern conjecture—before asking a Garamov kinsman to bow his neck."`;
+    }
+  } else if (speaker.id === 'aliya_jamiyeva' && aliyaReg && (hasPersonal || hasGrainTrade || aliyaReg.pendingDecisions.length > 0 || aliyaReg.disagreementState !== 'none')) {
+    const aff = Number(relation?.affection ?? 84);
+    const pendingTitles = aliyaReg.pendingDecisions.map(d => d.title).slice(0, 2).join('; ');
+    const warmEdge = aff >= 60 ? 'Even when our council seats stand across from one another, my hand still reaches for yours when the lamps burn low.' : 'Keep our hearth clean between us, husband.';
+    if (aliyaReg.disagreementState === 'awaiting_council_review' || aliyaReg.disagreementState === 'active_divergence' || aliyaReg.disagreementState === 'estranged_over_authority') {
+      emotionPrimary = 'steadfast_dissent';
+      intensity = 0.78;
+      dStanding += 2;
+      line = `${beat} "Look at the ledgers rather than my patience, Eldar: ${worldContext.treasurySM.toLocaleString()} SM in the vault and ${grain.toLocaleString()} tonnes of grain against winter snow. ${pendingTitles ? `I signed ${pendingTitles} to keep the Domain upright while you were beyond reach.` : 'Every regency signature kept Frostgate paid and fed.'} ${warmEdge}"`;
+    } else {
+      emotionPrimary = 'earnest_partnership';
+      intensity = 0.68;
+      dTrust += 3;
+      line = `${beat} "You are back before Frostgate's ink dried—good. Treasury holds ${worldContext.treasurySM.toLocaleString()} SM with ${grain.toLocaleString()} t in store; let us settle hearth and granary tallies together before the southern envoys test us. ${warmEdge}"`;
+    }
+  } else if (speaker.id === 'veyra_sorn' && veyraCtx) {
+    if (veyraCtx.suppressiveActionsCount > 0 && !veyraCtx.rootCauseAddressed) {
+      emotionPrimary = 'bitter_resolve';
+      intensity = 0.86;
+      dTrust -= 2;
+      line = `${beat} "Manacles never milled a single bushel of oats, Grand Duke. With ${grain.toLocaleString()} tonnes in your keeps and distress at ${veyraCtx.distressLevel}/100, arresting hungry organizers only proved whose barns stay locked."`;
+    } else if (veyraCtx.rootCauseAddressed || veyraCtx.merchantHoardingExposed) {
+      emotionPrimary = 'guarded_credit';
+      intensity = 0.74;
+      dTrust += 3;
+      dStanding += 3;
+      line = `${beat} "You actually broke open the speculator hoardings instead of beating villagers down. Parish tally shows ${grain.toLocaleString()} tonnes back in honest circulation—keep the Blackfen wagons moving and the Ashen Voice won't need riots."`;
+    } else {
+      emotionPrimary = 'urgent_plea';
+      intensity = 0.76;
+      line = `${beat} "Count sacks, not parchment flourishes, Eldar. Domain reserves stand at ${grain.toLocaleString()} tonnes (${veyraCtx.distressLevel}/100 distress)—audit the factors before cold snaps the mill-races."`;
+    }
+  } else if (speaker.id === 'severic_nhal') {
+    const knownFactCount = packet?.epistemicContext?.verifiedFacts?.length || 0;
+    const asksUnknown = hasSecretOrBetray && knownFactCount === 0 && !cassianSum;
+    emotionPrimary = 'silken_calculus';
+    intensity = 0.68;
+    line = asksUnknown
+      ? `${beat} "Rumours fly faster than sledges across Night's Crown, Grand Duke, and I never buy gossip I haven't priced in coin. Bring signed surety or authenticated Valedorn bills if you wish to trade with Master Severic Nhal."`
+      : `${beat} "Sentimental loyalty never cleared a single bill of exchange in Lion Square, Grand Duke. A note for ${(cassianSum?.compelledByDebtSM || 4200).toLocaleString()} silver marks is quiet arithmetic—tell me plainly what coin or neutrality Blackthorne buys before spring."`;
+  } else if (speaker.id === 'roderic_vael' && (hasThreat || hasCrownOrElector || hasQuestion)) {
+    emotionPrimary = 'martial_appraisal';
+    intensity = 0.76;
+    line = `${beat} "${banner >= 420 ? `${banner} sworn Black Banner spears change the arithmetic on Blackfen Causeway—I respect real steel on cold stone.` : `Two hundred central cadre guard your gates cleanly, yet southern pikes outnumber mountain pride three to one.`} Give me pike ratios, pass readiness, and clear winter terms—never Lion Square rhetoric."`;
+  } else if (speaker.id === 'elsbeth_goldmere' && (hasGrainTrade || hasCrownOrElector || veyraCtx)) {
+    emotionPrimary = 'mercantile_candor';
+    intensity = 0.68;
+    dStanding += 2;
+    line = `${beat} "Goldmere speaks in wagon axles, barley grade, and cleared bridge tolls—currently ${grain.toLocaleString()} tonnes sit in Blackthorne stores. Keep Blackfen Causeway honest and Goldmere's tally-box stays open to House Garamov."`;
   } else if (hasSecretOrBetray) {
     emotionPrimary = 'guarded_edge';
     intensity = 0.78;

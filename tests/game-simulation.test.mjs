@@ -7135,6 +7135,457 @@ test('113. Personality-Driven NPC Utility Priority Differentiation, Prior-Outcom
   assert.ok(embargoCandAfter.score > embargoScoreBefore + 5, 'TRADE_EMBARGO utility must rise after a prior pact rejection');
 });
 
+test('114. Personal Consequence Recording: Direct Witness vs Delayed Discovery & Pledge Tracking', async () => {
+  const { recordPersonalConsequence, getDirectedRelationship } = await import('../game/living-realm.js');
+  const sim = new GameSimulation({ seed: 11401 });
+  const elsbethTrustBefore = getDirectedRelationship(sim.state, 'elsbeth_goldmere', 'eldar_garamov').trust;
+  const rec = recordPersonalConsequence(sim.state, {
+    eventId: 'conseq_winter_toll_1',
+    locationId: 'frostgate',
+    day: 5,
+    historicalFact: 'Eldar waived grain tariffs for distressed northern homesteads.',
+    participants: [
+      {
+        npcId: 'aliya_jamiyeva',
+        witnessedDirectly: true,
+        interpretation: 'Calculated grain relief prevented riots before midwinter.',
+        emotionalImpact: 0.65,
+        relationDeltas: { trust: 5, respect: 6 },
+        fulfilledPledge: true
+      },
+      {
+        npcId: 'elsbeth_goldmere',
+        witnessedDirectly: false,
+        discoveryDelayDays: 4,
+        interpretation: 'Frostgate waived customs without offsetting Goldmere factor bonds.',
+        emotionalImpact: -0.45,
+        unresolved: true,
+        brokenPledge: true,
+        relationDeltas: { trust: -6, resentment: 7 }
+      }
+    ]
+  });
+  assert.equal(rec.length, 2);
+  const aliyaMem = sim.state.npcMemories.aliya_jamiyeva.episodic.find(e => e.eventId === 'conseq_winter_toll_1');
+  const elsbethMem = sim.state.npcMemories.elsbeth_goldmere.episodic.find(e => e.eventId === 'conseq_winter_toll_1');
+  assert.equal(aliyaMem.witnessedDirectly, true);
+  assert.equal(aliyaMem.fulfilledPledge, true);
+  assert.equal(elsbethMem.witnessedDirectly, false);
+  assert.equal(elsbethMem.unresolved, true);
+  assert.equal(elsbethMem.brokenPledge, true);
+  assert.ok(getDirectedRelationship(sim.state, 'elsbeth_goldmere', 'eldar_garamov').trust < elsbethTrustBefore);
+});
+
+test('115. Shared Event Produces Divergent Character Interpretations & Independent 7-Axis Deltas', async () => {
+  const { recordPersonalConsequence, getDirectedRelationship } = await import('../game/living-realm.js');
+  const sim = new GameSimulation({ seed: 11501 });
+  const cedricRel = getDirectedRelationship(sim.state, 'cedric_ravenshield', 'eldar_garamov');
+  const veyraRel = getDirectedRelationship(sim.state, 'veyra_sorn', 'eldar_garamov');
+  const baseAffCedric = cedricRel.affection;
+
+  recordPersonalConsequence(sim.state, {
+    eventId: 'shared_frostgate_parley',
+    locationId: 'frostgate',
+    day: 6,
+    historicalFact: 'Eldar closed the northern grain gate under armed Banner escort.',
+    participants: [
+      {
+        npcId: 'cedric_ravenshield',
+        witnessedDirectly: true,
+        interpretation: 'Disciplined perimeter discipline kept Black Banner flanks clean.',
+        relationDeltas: { respect: 8, trust: 4 }
+      },
+      {
+        npcId: 'veyra_sorn',
+        witnessedDirectly: true,
+        interpretation: 'Armed pikes turned back hungry quarry wagons in freezing sleet.',
+        unresolved: true,
+        relationDeltas: { trust: -9, resentment: 12, affection: 0 }
+      }
+    ]
+  });
+
+  const cedricMem = sim.state.npcMemories.cedric_ravenshield.episodic.find(e => e.eventId === 'shared_frostgate_parley');
+  const veyraMem = sim.state.npcMemories.veyra_sorn.episodic.find(e => e.eventId === 'shared_frostgate_parley');
+  assert.notEqual(cedricMem.interpretation, veyraMem.interpretation);
+  assert.equal(cedricRel.affection, baseAffCedric, 'Respect/trust mutation must not overwrite unrelated affection axis');
+  assert.ok(veyraRel.rivalry >= 10 || (sim.state.npcMemories.veyra_sorn.resentment ?? 0) >= 12);
+});
+
+test('116. Independent Affection Preservation Alongside Rising Resentment & Dropped Trust', async () => {
+  const { recordDirectedRelationshipDelta, getDirectedRelationship } = await import('../game/living-realm.js');
+  const sim = new GameSimulation({ seed: 11601 });
+  const aliyaEdge = getDirectedRelationship(sim.state, 'aliya_jamiyeva', 'eldar_garamov');
+  const startAffection = aliyaEdge.affection;
+  const startTrust = aliyaEdge.trust;
+  recordDirectedRelationshipDelta(sim.state, 'aliya_jamiyeva', 'eldar_garamov', {
+    trust: -14,
+    respect: -6,
+    resentment: 15,
+    affection: 0
+  }, { label: 'Unilateral treasury override', axis: 'resentment', delta: 15 });
+
+  assert.equal(aliyaEdge.affection, startAffection, 'Marital affection must stay preserved when political trust drops');
+  assert.ok(sim.state.npcMemories.aliya_jamiyeva.resentment >= 15);
+  assert.ok(aliyaEdge.trust < startTrust);
+});
+
+test('117. Cassian Leak Impact Inflicts Real Black Banner Casualties, Exposure & Reconciles Companies', async () => {
+  const { recordCassianLeakImpact } = await import('../game/living-realm.js');
+  const sim = new GameSimulation({ seed: 11701 });
+  const beforeWounded = sim.state.logistics.blackBanner.wounded;
+  const beforeMorale = sim.state.logistics.blackBanner.morale;
+
+  const impact = recordCassianLeakImpact(sim.state, {
+    patrolLoss: 6,
+    exposurePct: 18,
+    supplyLossT: 14,
+    summary: 'Outrider sweep along Condemned Widow approach ambushed after cipher leak.'
+  });
+
+  assert.equal(impact.leaksCount, 1);
+  assert.equal(sim.state.logistics.blackBanner.wounded, beforeWounded + 6);
+  assert.ok(sim.state.logistics.blackBanner.morale < beforeMorale);
+  const coWoundedSum = sim.state.logistics.blackBanner.companies.reduce((s, c) => s + (c.wounded || 0), 0);
+  assert.equal(coWoundedSum, sim.state.logistics.blackBanner.wounded, 'Company wounded counts must stay reconciled with Black Banner total');
+});
+
+test('118. Strict Epistemic Gating Prevents Cassian Secret Leak to Unauthorized Outsiders', () => {
+  const sim = new GameSimulation({ seed: 11801 });
+  sim.enqueueCommand({
+    type: 'ADD_CASSIAN_EVIDENCE',
+    evidence: { id: 'ev_secret_cipher_1', kind: 'cipher_stub', title: 'Rookery Cipher Cylinder', verified: true, confidence: 0.9 }
+  });
+  sim.flushCommandQueue();
+
+  const roderic = CANON_CHARACTERS.find(c => c.id === 'roderic_vael');
+  const elsbeth = CANON_CHARACTERS.find(c => c.id === 'elsbeth_goldmere');
+  const odran = CANON_CHARACTERS.find(c => c.id === 'odran_voss');
+
+  const packetRoderic = buildCognitivePromptPacket({ character: roderic, simState: sim.state, playerPrompt: 'Speak of traitors.' });
+  const packetElsbeth = buildCognitivePromptPacket({ character: elsbeth, simState: sim.state, playerPrompt: 'Speak of spies.' });
+  const packetOdran = buildCognitivePromptPacket({ character: odran, simState: sim.state, playerPrompt: 'What did the trace show?' });
+
+  assert.equal(packetRoderic.worldContext.cassianInquirySummary, null, 'Roderic Vael must not see unpropagated Garamov family inquiry');
+  assert.equal(packetElsbeth.worldContext.cassianInquirySummary, null, 'Elsbeth Goldmere must not see unpropagated Garamov family inquiry');
+  assert.ok(packetOdran.worldContext.cassianInquirySummary, 'Odran Voss as Domain spymaster has authorized access');
+});
+
+test('119. Sovereign Law Blocks Cassian Confession on Single Rumor or Uncorroborated Accusation', () => {
+  const sim = new GameSimulation({ seed: 11901 });
+  sim.enqueueCommand({
+    type: 'ADD_CASSIAN_EVIDENCE',
+    evidence: { id: 'ev_rumor_only', kind: 'rumor', title: 'Tavern clerk whisper', verified: false, confidence: 0.4 }
+  });
+  sim.flushCommandQueue();
+
+  const rp = new RoleplayEngine(sim);
+  const resRumor = rp.confrontWithEvidence('cassian_garamov', { stance: 'black_warrant' });
+  assert.equal(resRumor.confessed, false, 'Rumour alone must never coerce confession');
+
+  // Even one verified document is still insufficient under Sovereign Law (requires >= 2 distinct verified kinds)
+  sim.enqueueCommand({
+    type: 'ADD_CASSIAN_EVIDENCE',
+    evidence: { id: 'ev_single_seal', kind: 'matching_seal', title: 'Single Seal Blotter', verified: true, confidence: 0.88 }
+  });
+  sim.flushCommandQueue();
+  const resSingle = rp.confrontWithEvidence('cassian_garamov', { stance: 'archive_evidence' });
+  assert.equal(resSingle.confessed, false, 'Single verified source must not satisfy two-source Sovereign Law requirement');
+});
+
+test('120. Two Distinct Verified Evidence Sources Compel Cassian Confession & Admits 4,200 SM Debt', () => {
+  const sim = new GameSimulation({ seed: 12001 });
+  sim.enqueueCommand({
+    type: 'ADD_CASSIAN_EVIDENCE',
+    evidence: { id: 'ev_match_seal', kind: 'matching_seal', title: 'Upper Keep Counter-Seal Blotter', verified: true, confidence: 0.9 }
+  });
+  sim.enqueueCommand({
+    type: 'ADD_CASSIAN_EVIDENCE',
+    evidence: { id: 'ev_debt_bond', kind: 'debt_ledger', title: 'Valedorn Surety Ledger (4,200 SM)', verified: true, confidence: 0.92 }
+  });
+  sim.flushCommandQueue();
+
+  const rp = new RoleplayEngine(sim);
+  const res = rp.confrontWithEvidence('cassian_garamov', { stance: 'private_accountability', witnessIds: ['aliya_jamiyeva'] });
+  assert.equal(res.confessed, true);
+  assert.equal(res.stage, 'confronted');
+  assert.ok(/4,200|severic|nhal/i.test(res.reply));
+});
+
+test('121. Cassian Judicial Dispositions Update Stage, Clearance & Public Exposure Cleanly', () => {
+  const sim = new GameSimulation({ seed: 12101 });
+  sim.enqueueCommand({ type: 'ADD_CASSIAN_EVIDENCE', evidence: { id: 'e1', kind: 'matching_seal', title: 'Blotter', verified: true, confidence: 0.9 } });
+  sim.enqueueCommand({ type: 'ADD_CASSIAN_EVIDENCE', evidence: { id: 'e2', kind: 'debt_ledger', title: 'Debt Note', verified: true, confidence: 0.9 } });
+  sim.enqueueCommand({ type: 'CONFRONT_CASSIAN', stance: 'sovereign_law' });
+  sim.enqueueCommand({ type: 'JUDGE_CASSIAN', disposition: 'monitored_double_courier' });
+  sim.flushCommandQueue();
+
+  assert.equal(sim.state.politics.cassianInquiry.stage, 'judged');
+  assert.equal(sim.state.politics.cassianInquiry.judgment.disposition, 'monitored_double_courier');
+  assert.equal(sim.state.politics.cassianInquiry.secretProtected, true, 'Double-courier containment keeps family scandal secret');
+
+  // Public tribunal exposes secret publicly & hits domain conspiracy pressure
+  const simPub = new GameSimulation({ seed: 12102 });
+  simPub.enqueueCommand({ type: 'ADD_CASSIAN_EVIDENCE', evidence: { id: 'e1', kind: 'matching_seal', title: 'Blotter', verified: true, confidence: 0.9 } });
+  simPub.enqueueCommand({ type: 'ADD_CASSIAN_EVIDENCE', evidence: { id: 'e2', kind: 'debt_ledger', title: 'Debt Note', verified: true, confidence: 0.9 } });
+  simPub.enqueueCommand({ type: 'JUDGE_CASSIAN', disposition: 'public_tribunal' });
+  simPub.flushCommandQueue();
+  assert.equal(simPub.state.politics.cassianInquiry.secretProtected, false);
+  assert.equal(simPub.state.politics.veiledCourtExposed, true);
+});
+
+test('122. Forcing Cassian Sentence Without Corroboration Penalizes Legality, Honour & Triggers Household Resentment', () => {
+  const sim = new GameSimulation({ seed: 12201 });
+  const legBefore = sim.state.morality.legality;
+  const honBefore = sim.state.morality.honour;
+
+  // Rejected unless forceWithoutProof is set
+  const blocked = sim.enqueueCommand({ type: 'JUDGE_CASSIAN', disposition: 'negotiated_exile' });
+  assert.equal(blocked.ok, false);
+
+  const forced = sim.enqueueCommand({ type: 'JUDGE_CASSIAN', disposition: 'negotiated_exile', forceWithoutProof: true });
+  assert.equal(forced.ok, true);
+  assert.ok(sim.state.morality.legality < legBefore);
+  assert.ok(sim.state.morality.honour < honBefore);
+  assert.ok((sim.state.npcMemories.serella_garamov?.resentment ?? 0) > 0);
+});
+
+test('123. Cassian Inquiry State & Dispositions Survive Export/Import Save Roundtrip', () => {
+  const sim = new GameSimulation({ seed: 12301 });
+  sim.enqueueCommand({ type: 'ADD_CASSIAN_EVIDENCE', evidence: { id: 'e1', kind: 'matching_seal', title: 'Seal', verified: true, confidence: 0.9 } });
+  sim.enqueueCommand({ type: 'ADD_CASSIAN_EVIDENCE', evidence: { id: 'e2', kind: 'debt_ledger', title: 'Ledger', verified: true, confidence: 0.9 } });
+  sim.enqueueCommand({ type: 'CONFRONT_CASSIAN', stance: 'sovereign_law' });
+  sim.enqueueCommand({ type: 'JUDGE_CASSIAN', disposition: 'household_confinement' });
+  sim.flushCommandQueue();
+
+  const snap = sim.exportSnapshot();
+  const sim2 = new GameSimulation({ seed: 12301 });
+  sim2.importSnapshot(snap);
+  assert.equal(sim2.state.politics.cassianInquiry.stage, 'judged');
+  assert.equal(sim2.state.politics.cassianInquiry.judgment.disposition, 'household_confinement');
+  assert.equal(sim2.state.politics.cassianInquiry.verifiedEvidenceCount, 2);
+});
+
+test('124. Aliya Standing Civil Regency Enacts State-Grounded Decisions Only When Metrics Warrant Them', async () => {
+  const { tickStandingRegencyDaily } = await import('../game/dynasty-romance.js');
+  const sim = new GameSimulation({ seed: 12401 });
+  sim.state.logistics.playerParty.locationId = 'valedorn_city';
+  sim.state.logistics.playerParty.currentNodeId = 'valedorn_city';
+  sim.state.economy.grainStoresT = 1320; // Below 1,450 t threshold -> justifies emergency_grain_contract
+  sim.state.economy.treasurySM = 22000;  // Below 24,000 SM -> justifies winter_levy
+
+  for (let d = 1; d <= 16; d++) {
+    sim.state.meta.totalDaysElapsed = d;
+    tickStandingRegencyDaily(sim.state);
+  }
+  const reg = sim.state.dynasty.regency;
+  assert.equal(reg.inEffect, true);
+  assert.ok(reg.pendingDecisions.length >= 1, 'Strained grain/treasury while away >=14d must trigger grounded Aliya regency decision');
+  assert.ok(reg.pendingDecisions.some(d => d.kind === 'emergency_grain_contract' || d.kind === 'winter_levy'));
+});
+
+test('125. Aliya Regency Decisions Persist on Eldar Return for Council Review (Zero Silent Auto-Reversal)', async () => {
+  const { tickStandingRegencyDaily } = await import('../game/dynasty-romance.js');
+  const sim = new GameSimulation({ seed: 12501 });
+  sim.state.logistics.playerParty.locationId = 'valedorn_city';
+  sim.state.logistics.playerParty.currentNodeId = 'valedorn_city';
+  sim.state.economy.grainStoresT = 1280;
+
+  for (let d = 1; d <= 15; d++) {
+    sim.state.meta.totalDaysElapsed = d;
+    tickStandingRegencyDaily(sim.state);
+  }
+  const enactedCount = sim.state.dynasty.regency.pendingDecisions.length;
+  assert.ok(enactedCount >= 1);
+
+  // Eldar returns to Blackthorne Keep
+  sim.state.logistics.playerParty.locationId = 'blackthorne_keep';
+  sim.state.logistics.playerParty.currentNodeId = 'blackthorne_keep';
+  sim.state.meta.totalDaysElapsed = 16;
+  tickStandingRegencyDaily(sim.state);
+
+  const reg = sim.state.dynasty.regency;
+  assert.equal(reg.inEffect, false);
+  assert.equal(reg.pendingDecisions.length, enactedCount, 'Pending regency decisions must persist for council review upon return');
+  assert.equal(reg.disagreementState, 'awaiting_council_review');
+});
+
+test('126. Council Review of Aliya Decisions: Unilateral Reversal Hurts Trust/Resentment While Preserving Affection', async () => {
+  const { tickStandingRegencyDaily, getDirectedRelationship } = await import('../game/dynasty-romance.js').then(async d => {
+    const lr = await import('../game/living-realm.js');
+    return { ...d, getDirectedRelationship: lr.getDirectedRelationship };
+  });
+  const sim = new GameSimulation({ seed: 12601 });
+  sim.state.logistics.playerParty.locationId = 'valedorn_city';
+  sim.state.logistics.playerParty.currentNodeId = 'valedorn_city';
+  sim.state.economy.grainStoresT = 1280;
+  for (let d = 1; d <= 15; d++) {
+    sim.state.meta.totalDaysElapsed = d;
+    tickStandingRegencyDaily(sim.state);
+  }
+  const decId = sim.state.dynasty.regency.pendingDecisions[0].id;
+  const aliyaEdge = getDirectedRelationship(sim.state, 'aliya_jamiyeva', 'eldar_garamov');
+  const affBefore = aliyaEdge.affection;
+  const trustBefore = aliyaEdge.trust;
+
+  const rev = sim.enqueueCommand({ type: 'REVIEW_REGENCY_DECISION', decisionId: decId, resolution: 'reverse_unilaterally' });
+  assert.equal(rev.ok, true);
+  assert.ok(aliyaEdge.trust < trustBefore, 'Unilateral reversal must reduce trust');
+  assert.equal(aliyaEdge.affection, affBefore, 'Affection must remain distinct from institutional resentment');
+  assert.equal(sim.state.dynasty.regency.disagreementState, 'estranged_over_authority');
+});
+
+test('127. Intimate Marital Scenes Reconcile Regency Tension Without Erasing History', async () => {
+  const { conductMaritalScene } = await import('../game/dynasty-romance.js');
+  const sim = new GameSimulation({ seed: 12701 });
+  sim.state.morality.stress = 48;
+  sim.state.dynasty.regency.disagreementState = 'estranged_over_authority';
+
+  const res = conductMaritalScene(sim, 'quiet_hearth_reconciliation');
+  assert.equal(res.ok, true);
+  assert.ok(sim.state.morality.stress < 48);
+  assert.equal(sim.state.dynasty.regency.disagreementState, 'reconciled');
+  assert.ok(sim.state.npcMemories.aliya_jamiyeva.episodic.some(e => e.eventId.includes('quiet_hearth_reconciliation')));
+});
+
+test('128. Veyra Grain Distress Evaluates Live Economy Stores, Scarcity & Disrupted Routes', async () => {
+  const { evaluateVeyraGrainDistress } = await import('../game/living-realm.js');
+  const sim = new GameSimulation({ seed: 12801 });
+  const healthy = evaluateVeyraGrainDistress(sim.state);
+  assert.equal(healthy.distressLevel, 0);
+
+  sim.state.economy.grainStoresT = 920;
+  sim.state.livingRealm.settlementStates.blackfen.scarcityLevel = 52;
+  const distressed = evaluateVeyraGrainDistress(sim.state);
+  assert.ok(distressed.distressLevel >= 40);
+  assert.ok(distressed.affectedSettlements.includes('blackfen'));
+});
+
+test('129. Veyra Root-Cause Actions (Hoarding Audit & Labor Compact) Reduce Scarcity & Build Trust', async () => {
+  const { evaluateVeyraGrainDistress, getDirectedRelationship } = await import('../game/living-realm.js');
+  const sim = new GameSimulation({ seed: 12901 });
+  sim.state.economy.grainStoresT = 980;
+  sim.state.livingRealm.settlementStates.blackfen.scarcityLevel = 48;
+  sim.state.livingRealm.settlementStates.frostgate.scarcityLevel = 34;
+  const veyraTrustBefore = getDirectedRelationship(sim.state, 'veyra_sorn', 'eldar_garamov').trust;
+
+  const auditRes = sim.enqueueCommand({ type: 'RESOLVE_VEYRA_CRISIS', decisionId: 'merchant_hoarding_audit' });
+  assert.equal(auditRes.ok, true);
+  assert.equal(sim.state.politics.veyraGrainCrisis.merchantHoardingExposed, true);
+  assert.equal(sim.state.politics.veyraGrainCrisis.rootCauseAddressed, true);
+  assert.ok(sim.state.economy.grainStoresT > 980, 'Hoarding audit must recover real hoarded grain');
+  assert.ok(sim.state.livingRealm.settlementStates.blackfen.scarcityLevel < 48);
+  assert.ok(evaluateVeyraGrainDistress(sim.state).distressLevel < 55);
+  assert.ok(getDirectedRelationship(sim.state, 'veyra_sorn', 'eldar_garamov').trust > veyraTrustBefore);
+});
+
+test('130. Veyra Symptom Suppression (Arrest Organizers) Leaves Scarcity Unresolved & Triggers Anger', async () => {
+  const { getDirectedRelationship } = await import('../game/living-realm.js');
+  const sim = new GameSimulation({ seed: 13001 });
+  sim.state.economy.grainStoresT = 950;
+  sim.state.livingRealm.settlementStates.blackfen.scarcityLevel = 45;
+  const trustBefore = getDirectedRelationship(sim.state, 'veyra_sorn', 'eldar_garamov').trust;
+
+  const arrRes = sim.enqueueCommand({ type: 'RESOLVE_VEYRA_CRISIS', decisionId: 'arrest_organizers' });
+  assert.equal(arrRes.ok, true);
+  assert.equal(sim.state.politics.veyraGrainCrisis.rootCauseAddressed, false);
+  assert.equal(sim.state.politics.veyraGrainCrisis.suppressiveActionsCount, 1);
+  assert.ok(sim.state.livingRealm.settlementStates.blackfen.scarcityLevel >= 45, 'Arrests must not fix underlying grain shortage');
+  assert.ok(getDirectedRelationship(sim.state, 'veyra_sorn', 'eldar_garamov').trust < trustBefore);
+  assert.ok(sim.state.npcMemories.veyra_sorn.episodic.some(e => e.unresolved === true));
+});
+
+test('131. Dynamic Dilemmas Hydrate Live Cipher Costs, Sovereign Law Holds & Broken Granaries', async () => {
+  const { resolveDynamicDilemmaEvent, buildVeyraGrainCrisisDilemma } = await import('../game/events-deck.js');
+  const sim = new GameSimulation({ seed: 13101 });
+  sim.state.politics.cassianInquiry.leakedPatrolCost.patrolCasualties = 4;
+  sim.state.economy.grainStoresT = 880;
+  sim.state.livingRealm.settlementStates.blackfen.scarcityLevel = 54;
+
+  const evTrace = resolveDynamicDilemmaEvent(DILEMMA_EVENTS.find(e => e.id === 'evt_chain_cipher_2_trace'), sim.state);
+  assert.ok(evTrace.summary.includes('4 Black Banner casualties'));
+
+  const evReckon = resolveDynamicDilemmaEvent(DILEMMA_EVENTS.find(e => e.id === 'evt_chain_cipher_3_reckoning'), sim.state);
+  assert.ok(evReckon.choices.some(c => c.id === 'acquittal_insufficient_proof'), 'Uncorroborated Stage III must present Sovereign Law acquittal/stay option');
+
+  const veyraDilemma = buildVeyraGrainCrisisDilemma(sim.state);
+  assert.equal(veyraDilemma.id, 'evt_veyra_broken_granaries');
+  assert.ok(veyraDilemma.summary.includes('880 t'));
+  assert.ok(veyraDilemma.choices.some(c => c.effects?.veyraDecisionId === 'merchant_hoarding_audit'));
+});
+
+test('132. Antagonists Respect Epistemic Bounds & Distinct Literary Voices Offline', () => {
+  const sim = new GameSimulation({ seed: 13201 });
+  sim.state.economy.grainStoresT = 990;
+  sim.state.livingRealm.settlementStates.blackfen.scarcityLevel = 44;
+  sim.enqueueCommand({ type: 'RESOLVE_VEYRA_CRISIS', decisionId: 'arrest_organizers' });
+  sim.flushCommandQueue();
+
+  const rp = new RoleplayEngine(sim);
+  const veyraOpen = rp.openParley('veyra_sorn');
+  assert.ok(/manacles|cuffs|speculator|curfew/i.test(veyraOpen.speech), 'Veyra opening must reflect unresolved arrest suppression');
+
+  const veyraChar = CANON_CHARACTERS.find(c => c.id === 'veyra_sorn');
+  const severicChar = CANON_CHARACTERS.find(c => c.id === 'severic_nhal');
+  const rodericChar = CANON_CHARACTERS.find(c => c.id === 'roderic_vael');
+  const elsbethChar = CANON_CHARACTERS.find(c => c.id === 'elsbeth_goldmere');
+
+  const severicOut = synthesizeOfflineDialogue(buildCognitivePromptPacket({
+    character: severicChar,
+    simState: sim.state,
+    playerPrompt: 'Tell me secret Valedorn troop movements.'
+  }));
+  assert.ok(/coin|surety|rumour|gossip|ledger|4,200/i.test(severicOut.reply_text));
+
+  const rodericOut = synthesizeOfflineDialogue(buildCognitivePromptPacket({
+    character: rodericChar,
+    simState: sim.state,
+    playerPrompt: 'How many pikes guard the frontier?'
+  }));
+  assert.ok(/pike|cadre|spear|flank|ratio/i.test(rodericOut.reply_text));
+
+  const elsbethOut = synthesizeOfflineDialogue(buildCognitivePromptPacket({
+    character: elsbethChar,
+    simState: sim.state,
+    playerPrompt: 'What of Goldmere barley wagons?'
+  }));
+  assert.ok(/wagon|barley|goldmere|blackfen|990/i.test(elsbethOut.reply_text));
+
+  const veyraOut = synthesizeOfflineDialogue(buildCognitivePromptPacket({
+    character: veyraChar,
+    simState: sim.state,
+    playerPrompt: 'Speak of grain relief.'
+  }));
+  assert.ok(/manacles|bushel|locked|barns/i.test(veyraOut.reply_text));
+});
+
+test('133. Full 6-Domain Authoritative Fingerprint Parity After Enacting Cassian, Aliya & Veyra Arcs', async () => {
+  const { computeAuthoritativeStateFingerprint } = await import('../game/living-realm.js');
+  const simA = new GameSimulation({ seed: 13301 });
+  simA.state.politics.resolvedEventIds = DILEMMA_EVENTS.map(d => d.id);
+  simA.enqueueCommand({ type: 'ADD_CASSIAN_EVIDENCE', evidence: { id: 'ev1', kind: 'matching_seal', title: 'Seal', verified: true, confidence: 0.9 } });
+  simA.enqueueCommand({ type: 'ADD_CASSIAN_EVIDENCE', evidence: { id: 'ev2', kind: 'debt_ledger', title: 'Debt', verified: true, confidence: 0.9 } });
+  simA.enqueueCommand({ type: 'CONFRONT_CASSIAN', stance: 'sovereign_law' });
+  simA.enqueueCommand({ type: 'JUDGE_CASSIAN', disposition: 'household_confinement' });
+  simA.state.economy.grainStoresT = 1040;
+  simA.state.livingRealm.settlementStates.blackfen.scarcityLevel = 42;
+  simA.enqueueCommand({ type: 'RESOLVE_VEYRA_CRISIS', decisionId: 'merchant_hoarding_audit' });
+  simA.flushCommandQueue();
+  simA.stepDay(5);
+
+  const snap = simA.exportSnapshot();
+  const simB = new GameSimulation({ seed: 13301 });
+  simB.importSnapshot(snap);
+
+  simA.stepDay(4);
+  simB.stepDay(4);
+
+  const fpA = computeAuthoritativeStateFingerprint(simA.state);
+  const fpB = computeAuthoritativeStateFingerprint(simB.state);
+  assert.deepEqual(fpA.domains, fpB.domains, 'All 6 authoritative domains must stay bit-for-bit deterministic across save/reload after Cassian & Veyra arcs');
+});
+
+
 
 
 

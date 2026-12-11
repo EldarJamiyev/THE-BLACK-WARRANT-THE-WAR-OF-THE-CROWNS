@@ -6,6 +6,7 @@
  * is the single source of truth that deterministically generates its UI `preview` string.
  */
 import { ART_ASSETS, EXTENDED_ART_ASSETS } from './canon-data.js';
+import { evaluateCassianEvidence, evaluateVeyraGrainDistress } from './living-realm.js';
 
 const SPY_TARGET_LABELS = {
   valedorn_city: 'Valedorn',
@@ -49,7 +50,10 @@ const NPC_SHORT_LABELS = {
   mirelle_ashcombe: 'Mirelle Ashcombe',
   cedric_ashbourne: 'Ashbourne',
   oswin_ironholt: 'Ironholt',
-  othmar_veyrmark: 'Othmar'
+  othmar_veyrmark: 'Othmar',
+  veyra_sorn: 'Veyra Sorn',
+  aliya_jamiyeva: 'Aliya',
+  cedric_ravenshield: 'Cedric'
 };
 
 const STORY_FLAG_LABELS = {
@@ -115,6 +119,12 @@ export function formatChoiceEffectsPreview(effectsOrChoice = {}) {
       const who = NPC_SHORT_LABELS[nd.id] || nd.id;
       parts.push(`${who}: ${sub.join(', ')}`);
     }
+  }
+  if (effects.cassianJudgment) {
+    parts.push(`Cassian Disposition: ${String(effects.cassianJudgment).replace(/_/g, ' ')}`);
+  }
+  if (effects.veyraDecisionId) {
+    parts.push(`Granary Action: ${String(effects.veyraDecisionId).replace(/_/g, ' ')}`);
   }
   const flagKey = effects.setsFlag || effectsOrChoice?.setsFlag;
   if (flagKey) {
@@ -992,7 +1002,7 @@ const RAW_DILEMMA_EVENTS = [
     category: 'The Shadow Cipher',
     art: ART_ASSETS.characters.serellaCassian,
     minDay: 8,
-    summary: 'Odran Voss lays two matching ink-blotter impressions before Eldar: thecanary numerals passed from Lord Cassian Garamov’s private study to a Veiled Court debt-broker in Valedorn run by Master Severic Nhal, who holds Cassian’s old gaming and surety notes.',
+    summary: 'Odran Voss lays two matching ink-blotter impressions before Eldar: the canary numerals passed from Lord Cassian Garamov’s private study to a Veiled Court debt-broker in Valedorn run by Master Severic Nhal, who holds Cassian’s old gaming and surety notes.',
     choices: [
       {
         id: 'turn_channel_against_nhal',
@@ -1002,6 +1012,14 @@ const RAW_DILEMMA_EVENTS = [
           spyBoost: { targetId: 'valedorn_city', amount: 12 },
           npcDelta: { id: 'severic_nhal', trust: -6, standing: -4, deterrence: 10 },
           skillPoints: 1,
+          cassianEvidence: {
+            id: 'ev_cipher_trace_matching_seal',
+            kind: 'matching_seal',
+            title: 'Canary Ink & Counter-Seal Blotter Match',
+            provenance: 'Odran Voss Upper Keep Scriptorium Trace',
+            verified: true,
+            confidence: 0.88
+          },
           setsFlag: 'flag_cipher_stage_2',
           chronicle: 'Turned Severic Nhal’s cipher conduit into a controlled deception channel under Odran Voss.'
         }
@@ -1015,6 +1033,14 @@ const RAW_DILEMMA_EVENTS = [
           legality: 6,
           exposeVeiledLead: true,
           npcDelta: { id: 'odran_voss', trust: 10, standing: 8 },
+          cassianEvidence: {
+            id: 'ev_cipher_trace_debt_ledger',
+            kind: 'debt_ledger',
+            title: 'Seized Valedorn Debt Bond (4,200 SM)',
+            provenance: 'Valedorn Chancellery Archive Purchase',
+            verified: true,
+            confidence: 0.92
+          },
           setsFlag: 'flag_cipher_stage_2',
           chronicle: 'Seized Master Severic Nhal’s Valedorn debt book to sever Veiled Court leverage over House Garamov.'
         }
@@ -1028,6 +1054,14 @@ const RAW_DILEMMA_EVENTS = [
           honour: 6,
           aliyaBond: 6,
           npcDelta: { id: 'serella_garamov', trust: 8, standing: 8 },
+          cassianEvidence: {
+            id: 'ev_cipher_trace_family_witness',
+            kind: 'family_witness',
+            title: 'Signed Household Registry Seal Audit',
+            provenance: 'Aliya Jamiyeva & Serella Garamov Sworn Attestation',
+            verified: true,
+            confidence: 0.86
+          },
           setsFlag: 'flag_cipher_stage_2',
           chronicle: 'Convened a sealed family evidentiary review with Aliya and Serella before confronting Cassian.'
         }
@@ -1054,6 +1088,7 @@ const RAW_DILEMMA_EVENTS = [
           honour: 8,
           dread: 6,
           exposeVeiledLead: true,
+          cassianJudgment: 'household_confinement',
           npcDelta: { id: 'cassian_garamov', trust: -10, standing: -8, deterrence: 14 },
           setsFlag: 'flag_cipher_stage_3',
           chronicle: 'Placed Cassian under formal Blackthorne ward supervision and broke Severic Nhal’s spy ring.'
@@ -1067,6 +1102,7 @@ const RAW_DILEMMA_EVENTS = [
           mercy: 8,
           honour: 4,
           spyBoost: { targetId: 'valedorn_city', amount: 14 },
+          cassianJudgment: 'monitored_double_courier',
           npcDelta: { id: 'cassian_garamov', trust: 14, standing: 6, deterrence: 8 },
           setsFlag: 'flag_cipher_stage_3',
           chronicle: 'Contained the Upper Keep leak quietly, binding a repentant Cassian under Odran Voss’s counter-cipher watch.'
@@ -1080,6 +1116,7 @@ const RAW_DILEMMA_EVENTS = [
           treasurySM: 1800,
           dread: 8,
           legality: 4,
+          cassianJudgment: 'remove_clearance',
           npcDelta: { id: 'severic_nhal', trust: -12, standing: -10, deterrence: 14 },
           setsFlag: 'flag_cipher_stage_3',
           chronicle: 'Confiscated 1,800 SM from Master Severic Nhal’s Valedorn escrow while shutting down his courier drop.'
@@ -1451,9 +1488,128 @@ export const DILEMMA_EVENTS = Object.freeze(
   }))
 );
 
+export function buildVeyraGrainCrisisDilemma(simState) {
+  const dist = evaluateVeyraGrainDistress(simState);
+  const seatsLabel = dist.highScarcitySeats.length
+    ? dist.highScarcitySeats.map(s => `${s.name} (scarcity ${s.scarcityLevel}%)`).join(', ')
+    : 'Frostgate & Blackfen out-parishes';
+  const makeChoice = (id, label, effects) => Object.freeze({
+    id,
+    label,
+    setsFlag: null,
+    effects: Object.freeze(effects),
+    preview: formatChoiceEffectsPreview(effects)
+  });
+
+  const choices = [
+    makeChoice('audit_hoarding_factors', 'Audit Speculator & Factor Grain Warehouses Under Compact Law', {
+      veyraDecisionId: 'merchant_hoarding_audit',
+      chronicle: `Ordered Veyra Sorn and Frostgate clerks to audit hoarded factor bins (${dist.grainStoresT} t baseline).`
+    }),
+    makeChoice('sign_labor_grain_compact', 'Offer Winter Road-Clearing Wages Paid in Regulated Barley', {
+      veyraDecisionId: 'labor_for_food_compact',
+      chronicle: 'Opened winter labor-for-grain tallies for displaced families.'
+    }),
+    makeChoice('release_regulated_granary_share', 'Open Regulated Granary Relief Rations Directly to Parish Wardens', {
+      veyraDecisionId: 'negotiated_distribution',
+      chronicle: 'Distributed weighed winter grain directly across distressed parishes.'
+    }),
+    makeChoice('grant_protester_amnesty', 'Grant Conditional Amnesty While Escorting New Convoys', {
+      veyraDecisionId: 'conditional_amnesty',
+      chronicle: 'Issued amnesty to hungry village councils pending river wagon arrivals.'
+    }),
+    makeChoice('arrest_grain_organizers', 'Enforce Curfew & Arrest Veyra’s Grain-Council Organizers', {
+      veyraDecisionId: 'arrest_organizers',
+      chronicle: 'Suppressed parish grain protests by arrest without resolving underlying scarcity.'
+    })
+  ];
+
+  return Object.freeze({
+    id: 'evt_veyra_broken_granaries',
+    chainId: 'veyra_winter_granaries',
+    stage: 1,
+    requiresFlag: null,
+    title: 'Veyra Sorn & The Winter of Broken Granaries',
+    category: 'Granary Distress',
+    art: EXTENDED_ART_ASSETS.veyraSorn || ART_ASSETS.locations.frostgate,
+    minDay: 4,
+    summary: `Veyra Sorn steps before the frost-line gatehouse with snow-caked flour sacks and parish tallies. Domain granaries hold ${dist.grainStoresT.toLocaleString()} t (${dist.grainCapacityT.toLocaleString()} t cap), distress stands at ${dist.distressLevel}/100, and scarcity bites hardest across ${seatsLabel}.`,
+    choices: Object.freeze(choices)
+  });
+}
+
 export function resolveDynamicDilemmaEvent(ev, simState) {
   if (!ev || !simState) return ev;
   const inq = simState?.politics?.sealsInquiry || null;
+  const cassianInq = simState?.politics?.cassianInquiry || null;
+
+  if (ev.id === 'evt_chain_cipher_2_trace' && cassianInq) {
+    const cost = cassianInq.leakedPatrolCost || {};
+    const costParts = [];
+    if (cost.intelExposurePct) costParts.push(`${cost.intelExposurePct}% patrol route exposure`);
+    if (cost.patrolCasualties) costParts.push(`${cost.patrolCasualties} Black Banner casualties`);
+    if (cost.supplyInterceptedT) costParts.push(`${cost.supplyInterceptedT} t intercepted grain`);
+    const costLead = costParts.length
+      ? `Real leak cost tallied by Cedric Ravenshield: ${costParts.join(', ')}. Cassian's hidden surety stands at ${(cassianInq.compelledByDebtSM || 4200).toLocaleString()} SM.`
+      : `Voss warns that Cassian carries ${(cassianInq.compelledByDebtSM || 4200).toLocaleString()} SM in private surety notes held by Severic Nhal.`;
+    return Object.freeze({
+      ...ev,
+      summary: `${costLead} ${ev.summary}`
+    });
+  }
+
+  if (ev.id === 'evt_chain_cipher_3_reckoning') {
+    const evEval = evaluateCassianEvidence(simState);
+    const proofBanner = evEval.hasSufficientEvidence
+      ? `Sovereign Law Corroboration Met (${evEval.distinctVerifiedKinds.length} distinct verified sources: ${evEval.distinctVerifiedKinds.join(', ')}).`
+      : `Sovereign Law Warning: only ${evEval.distinctVerifiedKinds.length} verified source(s) logged; two distinct verified sources are required before stripping a dynastic kinsman.`;
+    const extraChoices = [];
+    if (!evEval.hasSufficientEvidence) {
+      const holdEffects = Object.freeze({
+        legality: 6,
+        honour: 4,
+        cassianJudgment: 'acquittal_insufficient_proof',
+        setsFlag: 'flag_cipher_stage_3',
+        chronicle: 'Withheld sentence under Sovereign Law until two distinct verified evidence sources corroborate the ledger.'
+      });
+      extraChoices.push(Object.freeze({
+        id: 'acquittal_insufficient_proof',
+        label: '[Sovereign Law] Stay Sentence — Insufficient Corroborated Proof',
+        setsFlag: 'flag_cipher_stage_3',
+        effects: holdEffects,
+        preview: formatChoiceEffectsPreview(holdEffects)
+      }));
+    }
+    return Object.freeze({
+      ...ev,
+      summary: `${proofBanner} ${ev.summary}`,
+      choices: Object.freeze([...ev.choices, ...extraChoices])
+    });
+  }
+
+  if (ev.id === 'evt_chain_blackfen_3_granary') {
+    const dist = evaluateVeyraGrainDistress(simState);
+    if (dist.distressLevel >= 24) {
+      const veyraEffects = Object.freeze({
+        veyraDecisionId: 'merchant_hoarding_audit',
+        setsFlag: 'flag_blackfen_stage_3',
+        chronicle: `Paired winter granary settlement with Veyra Sorn's hoarding audit (${dist.grainStoresT} t live stores).`
+      });
+      const veyraChoice = Object.freeze({
+        id: 'veyra_hoarding_audit_settlement',
+        label: '[Veyra Sorn] Audit Speculator Hoarding & Open Parish Relief Tallies',
+        setsFlag: 'flag_blackfen_stage_3',
+        effects: veyraEffects,
+        preview: formatChoiceEffectsPreview(veyraEffects)
+      });
+      return Object.freeze({
+        ...ev,
+        summary: `Live Granary Tally: ${dist.grainStoresT.toLocaleString()} t stored (Distress ${dist.distressLevel}/100). ${ev.summary}`,
+        choices: Object.freeze([...ev.choices, veyraChoice])
+      });
+    }
+  }
+
   if (!inq) return ev;
 
   if (ev.id === 'evt_chain_seals_2_archives' && inq.stage1Evidence) {
@@ -1541,6 +1697,12 @@ export function pickNextTriggeredDilemma(simState) {
   const lastDay = simState?.politics?.lastEventDay || 0;
   // Never spam player: space organic events by >= 2 days, unless triggered cleanly
   if (days - lastDay < 2 && lastDay > 0) return null;
+  if (!seen.has('evt_veyra_broken_granaries') && days >= 4) {
+    const dist = evaluateVeyraGrainDistress(simState);
+    if (dist.distressLevel >= 30) {
+      return buildVeyraGrainCrisisDilemma(simState);
+    }
+  }
   for (const ev of DILEMMA_EVENTS) {
     if (!seen.has(ev.id) && days >= ev.minDay && hasRequiredStoryFlag(storyFlags, ev.requiresFlag)) {
       return resolveDynamicDilemmaEvent(ev, simState);
