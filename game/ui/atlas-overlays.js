@@ -8,6 +8,7 @@
 import { esc } from '../ui-chrome.js';
 import { formatArtUrl } from '../canon-data.js';
 import { renderHeraldicBannerHTML } from '../heraldry.js';
+import { renderEntityChronicleHistoryHTML } from './chronicle-history.js';
 import {
   selectAtlasLayerState,
   selectLocationDossier,
@@ -166,15 +167,12 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
       </div>
 
       <div class="intel-subhead" data-loc-section="history" data-testid="loc-history-section">2. History &amp; Origins</div>
-      ${loc.storySections?.history?.matchedCards?.length ? loc.storySections.history.matchedCards.slice(0, 3).map(card => `
-        <div class="intel-row-item">
-          <div class="intel-row-title">
-            <strong>${esc(card.title)}</strong>
-            <span class="intel-meta-inline">${esc(card.surveyCode || card.type || 'Canon')}</span>
-          </div>
-          <div class="intel-row-sub">${esc(card.excerpt)}</div>
-        </div>
-      `).join('') : `<div class="intel-empty" data-testid="loc-history-empty">${esc(loc.storySections?.history?.emptyMessage || (loc.isCanonical ? 'No archived Story Cards are linked directly to this canonical site yet.' : 'No separate historical chronicle or noble dynasty is recorded for this regional holding.'))}</div>`}
+      ${renderEntityChronicleHistoryHTML({
+        entityName: loc.isCanonical ? loc.name : '',
+        aliases: loc.isCanonical ? [loc.plateTitle, loc.subtitle].filter(Boolean) : [],
+        cards: loc.storySections?.history?.matchedCards || [],
+        emptyMessage: loc.storySections?.history?.emptyMessage || (loc.isCanonical ? 'No archived Story Cards are linked directly to this canonical site yet.' : 'No separate historical chronicle or noble dynasty is recorded for this regional holding.')
+      })}
 
       <div class="intel-subhead" data-loc-section="architecture">3. Architecture &amp; Defences</div>
       ${loc.infrastructure ? `<div class="loc-dossier-infra"><strong>Key Works:</strong> ${esc(loc.infrastructure)}</div>` : ''}
@@ -214,15 +212,16 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
       ` : '<div class="intel-empty">No named court figures stationed here.</div>'}
 
       <div class="intel-subhead" data-loc-section="chronicle">5. Chronicle &amp; Current Events</div>
-      ${loc.linkedEvents.length ? loc.linkedEvents.slice(0, 3).map(ev => `
-        <div class="intel-row-item">
+      ${loc.linkedEvents.length ? loc.linkedEvents.map(ev => `
+        <article class="chronicle-history-event">
           <div class="intel-row-title">
             <strong><button type="button" class="intel-link" data-action="open-chronicle-event" data-id="${esc(ev.id)}">${esc(ev.title)}</button></strong>
-            <span class="intel-meta-inline tabular">Day ${ev.day}</span>
+            <span class="intel-meta-inline tabular">${esc(ev.dateLabel || `Day ${ev.day}`)} · ${esc(ev.category || "Event")}</span>
           </div>
-        </div>
-      `).join('') : '<div class="intel-empty">No live campaign chronicle events recorded for this location yet.</div>'}
-
+          ${ev.text || ev.summary ? `<p>${esc(ev.text || ev.summary)}</p>` : ""}
+          ${ev.rootCauses?.length ? `<div class="chronicle-event-causes">Causal record: ${esc(ev.rootCauses.join(" → "))}</div>` : ""}
+        </article>
+      `).join("") : '<div class="intel-empty">No live campaign chronicle events recorded for this location yet.</div>'}
       <div class="intel-subhead" data-loc-section="connections">6. Connections &amp; Trade (${loc.connections.length})</div>
       ${loc.connections.length ? `
         <div class="intel-entity-strip">

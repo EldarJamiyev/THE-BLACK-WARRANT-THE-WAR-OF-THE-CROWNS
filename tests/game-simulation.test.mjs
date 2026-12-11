@@ -97,6 +97,7 @@ import { GameSimulation, CAMPAIGN_ENDINGS } from '../game/engine-core.js';
 import { TacticalBattleEngine, mapLocationToTacticalSpec } from '../game/tactical-battle.js';
 import { RoleplayEngine } from '../game/roleplay-engine.js';
 import { storyCardBridge, chunkCardText, getCardExcerpt } from '../game/story-card-bridge.js';
+import { renderEntityChronicleHistoryHTML, getRelatedChronicleChapters } from '../game/ui/chronicle-history.js';
 import {
   MASTERY_MATRIX_1000,
   EARNED_TRAITS_220,
@@ -1584,6 +1585,29 @@ test('31. Forensic Asset Integrity (MPEG-Only Unique MP3s, Rich SVGs, Scene WebP
   assert.equal(chunkCardText(eldarCard.entry, 3500).join('\n\n').replace(/\s+/g, ' '), eldarCard.entry.replace(/\s+/g, ' '));
   const excerpt = getCardExcerpt(eldarCard, 'Blackthorne sovereign survey', 320);
   assert.ok(excerpt.length <= 325 && excerpt.endsWith('…'));
+});
+
+test('32a. Dossier History & Chronicle renders full source records and navigable Book I chapters', () => {
+  const chapters = getRelatedChronicleChapters('Eldar Garamov');
+  assert.ok(chapters.length > 0, 'Eldar must resolve to real Book I chapters');
+  assert.ok(chapters.every(ch => CHRONICLE_BOOK_CHAPTERS.includes(ch)));
+
+  const html = renderEntityChronicleHistoryHTML({
+    entityName: 'Eldar Garamov',
+    cards: [{
+      id: 'TEST-HISTORY-1',
+      title: 'Eldar Garamov — Verified Historical Record',
+      source: 'extended_archive',
+      type: 'Character Dossier',
+      excerpt: 'A short verified preview…',
+      entry: 'Full archival passage, preserved without truncation.\n\nSecond paragraph with the complete record.'
+    }]
+  });
+  assert.ok(html.includes('Full archival passage, preserved without truncation.'));
+  assert.ok(html.includes('Second paragraph with the complete record.'));
+  assert.ok(html.includes('Read complete archival record'));
+  assert.ok(html.includes('data-action="open-chronicle-chapter"'));
+  assert.ok(html.includes('data-chapter="'));
 });
 
 test('32. Complete Book I Integration (18 Chapters, 6 Parts, Appendices I & II Survey Totals, AI Recall & Chronicle Export)', () => {

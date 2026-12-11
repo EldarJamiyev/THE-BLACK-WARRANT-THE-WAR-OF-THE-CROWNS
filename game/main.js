@@ -1618,6 +1618,9 @@ class BlackWarrantApp {
       } else if (action === 'open-chronicle-book') {
         audio.playClick();
         this.openChronicleBookModal({ tab: actEl.dataset.bookTab || 'novel' });
+      } else if (action === 'open-chronicle-chapter') {
+        audio.playClick();
+        this.openChronicleBookModal({ tab: 'novel', chapterNum: Number(actEl.dataset.chapter) || 1 });
       } else if (action === 'book-tab') {
         audio.playClick();
         this.bookReaderState.tab = actEl.dataset.tab || 'novel';
@@ -2396,7 +2399,11 @@ class BlackWarrantApp {
     this.activeSettlement = null;
     this.activeParley = null;
     if (opts.tab) this.bookReaderState.tab = opts.tab;
-    if (opts.chapterNum) this.bookReaderState.chapterNum = Math.max(1, Math.min(18, Number(opts.chapterNum) || 1));
+    if (opts.chapterNum) {
+      this.bookReaderState.chapterNum = Math.max(1, Math.min(18, Number(opts.chapterNum) || 1));
+      this.bookReaderState.query = '';
+      this.bookReaderState.partId = 'all';
+    }
     audio.playContextualMusic({ eventId: 'book_reader' });
     this.renderActiveBookReader();
   }
