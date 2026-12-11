@@ -126,7 +126,47 @@ npm run test:gemini-smoke # provider smoke test (requires valid configured crede
 - A credential-dependent smoke test must not be represented as passed if credentials are absent.
 - If commands cannot be run in the current environment, state that explicitly and provide the exact commands still required.
 
-## 8. Completion report format
+## 9. Copy/paste task shortcuts
+
+Use one of these as the opening instruction for a coding or writing agent. Replace only the bracketed task detail.
+
+### Locate and explain
+> Read AGENTS.md and AI_CONTEXT_INDEX.md. For **[topic / symbol / UI feature]**, locate the authoritative definition, every relevant caller, data source and test. Search first, then read only the required ranges. Do not modify files. Return exact paths and symbols, explain the real execution flow, and identify any conflicts or missing coverage.
+
+### Implement a defect or feature
+> Read AGENTS.md and AI_CONTEXT_INDEX.md. Implement **[specific outcome]** in the existing architecture. Trace the owning implementation, direct dependencies and tests before editing. Preserve unrelated behavior and existing data. Do not add mock, placeholder or simulated functionality. Add or update real tests, run the required verification gates, and report exact files and actual results.
+
+### Canon / continuity change
+> Read AGENTS.md, ELDAR_GARAMOV_CANON.md and the task-specific canon source identified by AI_CONTEXT_INDEX.md. Apply **[specific canon change]** consistently to the authoritative record and all dependent representations. Check for contradictions across Story Cards, manuscript, Atlas and game data. Do not invent facts or silently rewrite established chronology. Run canon validation and relevant tests.
+
+### Manuscript continuation
+> Read AGENTS.md, ELDAR_GARAMOV_CANON.md, manuscript/README.md, the target installment and its immediately adjacent installments. Continue **[chapter / scene / installment]** without retelling prior material. Preserve the manuscript's established voice, chronology, character relationships and chapter endpoint. Do not scan every manuscript file. Check word count and continuity before delivery.
+
+### Audit / diagnosis
+> Read AGENTS.md and AI_CONTEXT_INDEX.md. Audit **[system / feature / domain]** against its actual implementation, tests and authoritative canon. Trace definitions and callers, reproduce or prove each finding, and classify it by severity. Do not change code during the audit unless explicitly asked. Separate verified defects from risks and recommendations.
+
+## 10. Definitions — where truth lives
+
+| Information needed | Authoritative definition |
+|---|---|
+| Repository constraints and mandatory workflow | AGENTS.md |
+| Eldar's immutable identity and peak-human ratings | ELDAR_GARAMOV_CANON.md; game/eldar-sovereign-canon.js |
+| Core structured game canon and canonical IDs | game/canon-data.js |
+| Extended Story Card source and lookup behavior | adventure-USN2mtkSgpdm-story-cards-548.json; game/story-card-bridge.js |
+| Location IDs, coordinates, settlements and canonical place descriptions | game/world-gazetteer.js |
+| World dimensions, terrain classes, chunking and deterministic map generation | game/world-scale-manifest.js |
+| Houses, dynasties, institutions and political relationships | game/political-registry.js |
+| Seven empires and political geography | WORLD_ATLAS_SEVEN_EMPIRES.md |
+| Chapter order, manuscript rules and narrative continuity | manuscript/README.md and adjacent manuscript installments |
+| Runtime entry point and server routes | server.mjs |
+| Available developer commands | package.json |
+| Canon validation and integrity checks | scripts/validate-world-canon.mjs |
+| Syntax lint rules | scripts/lint-game.mjs |
+| Behavioral regression coverage | tests/game-simulation.test.mjs |
+
+A definition can have multiple representations. The table identifies the starting authority, not permission to ignore dependent copies. Trace the data flow and update the necessary representations together.
+
+## 11. Completion report format
 
 Keep the report short and evidence-based:
 1. **Changed:** exact files and behavior/content changed.
