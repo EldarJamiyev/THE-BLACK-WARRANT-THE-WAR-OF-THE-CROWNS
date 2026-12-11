@@ -490,7 +490,7 @@ const systems=[
  ['ui/tooltip-engine.js','Contextual tooltip presentation','game/ui/tooltip-engine.js'],
  ['ui/world-chronicle.js','Chronicle navigation and event reader','game/ui/world-chronicle.js']
 ];
-const cache={modules:null,extended:null,art:null,audio:null,sprites:null,textures:null,manuscript:null,sources:null};
+const cache={modules:null,extended:null,art:null,audio:null,sprites:null,textures:null,assetIndex:null,manuscript:null,sources:null};
 const state={tab:'overview',query:{},source:'all',page:0,filtered:[],selected:null,artPage:0};
 let loading=false;
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -542,85 +542,172 @@ function renderMarkdown(md){
 async function loadRepository(){
  if(cache.modules)return true;
  if(loading)return false;
- loading=true;status.textContent='Loading source-backed registries and manifests…';
- root.innerHTML='<div class="panel">Importing the canonical game registries and repository datasets…</div>';
+ loading=true;status.textContent='Loading canonical registries and the complete repository asset index…';
+ root.innerHTML='<div class="panel">Loading actual canon records, source manifests and every tracked asset path…</div>';
  try{
   const [C,N,P,G,B,W,E]=await Promise.all([
    import('./game/canon-data.js'),import('./game/npc-dossiers.js'),import('./game/political-registry.js'),
    import('./game/world-gazetteer.js'),import('./game/chronicle-book.js'),import('./game/world-scale-manifest.js'),
    import('./game/eldar-sovereign-canon.js')
   ]);
-  const [extended,art,audio,sprites,textures]=await Promise.all([
+  const [extended,art,audio,sprites,textures,treeResponse]=await Promise.all([
    fetchJson('adventure-USN2mtkSgpdm-story-cards-548.json'),fetchJson('assets/art/manifest.json'),
-   fetchJson('assets/audio/manifest.json'),fetchJson('assets/sprites/manifest.json'),fetchJson('assets/textures/manifest.json')
+   fetchJson('assets/audio/manifest.json'),fetchJson('assets/sprites/manifest.json'),fetchJson('assets/textures/manifest.json'),
+   fetch('https://api.github.com/repos/'+REPO+'/git/trees/main?recursive=1',{headers:{Accept:'application/vnd.github+json'}})
   ]);
+  if(!treeResponse.ok)throw new Error('GitHub repository tree returned HTTP '+treeResponse.status+'. The complete asset index cannot be verified.');
+  const tree=await treeResponse.json();
+  if(tree.truncated)throw new Error('GitHub returned a truncated repository tree; refusing to show an incomplete asset catalogue.');
   if(!Array.isArray(extended))throw new Error('Extended Story Card JSON is not an array.');
-  if(extended.length!==C.CANON_EXTENDED_STORY_CARD_COUNT)throw new Error('Story Card count mismatch: registry declares '+C.CANON_EXTENDED_STORY_CARD_COUNT+' extended cards, JSON returned '+extended.length+'.');
-  if(asArray(C.STORY_CARDS).length!==C.CANON_CORE_STORY_CARD_COUNT)throw new Error('Core Story Card count mismatch.');
-  cache.modules={C,N,P,G,B,W,E};cache.extended=extended;cache.art=art;cache.audio=audio;cache.sprites=sprites;cache.textures=textures;
-  const allAttrs=E.ELDAR_PEAK_HUMAN_ATTRIBUTES,attributes=Object.values(allAttrs);
-  status.textContent='Loaded from repository files: '+(C.STORY_CARDS.length+extended.length)+' Story Cards; '+N.ALL_COGNITIVE_NPCS.length+' cognitive NPCs; '+G.GAZETTEER_LOCATIONS.length+' gazetteer locations; '+G.GAZETTEER_ROUTES.length+' routes/corridors.';
+  const tracked=(tree.tree||[]).filter(x=>x.type==='blob');
+  const trackedPaths=new Set(tracked.map(x=>x.path));
+  const assetFiles=tracked.filter(x=>x.path.startsWith('assets/')).map(x=>{
+   const parts=x.path.split('/'),fileName=parts[parts.length-1],extension=(fileName.split('.').pop()||'').toLowerCase();
+   const mimeTypes={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',svg:'image/svg+xml',mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',json:'application/json'};
+   return {path:x.path,fileName,category:parts[1]||'other',subCategory:parts.slice(2,-1).join('/')||null,extension,mimeType:mimeTypes[extension]||'application/octet-stream',sizeBytes:x.size||0,gitBlobSha:x.sha};
+  }).sort((a,b)=>a.category.localeCompare(b.category)||a.path.localeCompare(b.path));
+  if(!assetFiles.length)throw new Error('No tracked repository assets were found.');
+  const missingModules=systems.filter(x=>!trackedPaths.has(x[2])).map(x=>x[2]);
+  if(missingModules.length)throw new Error('One or more linked implementation modules are absent: '+missingModules.join(', '));
+  const byCategory={},byExtension={};
+  let totalAssetBytes=0;
+  for(const file of assetFiles){
+   const cat=byCategory[file.category]||(byCategory[file.category]={files:0,bytes:0});
+   cat.files++;cat.bytes+=file.sizeBytes;totalAssetBytes+=file.sizeBytes;
+   byExtension[file.extension||'unknown']=(byExtension[file.extension||'unknown']||0)+1;
+  }
+  const checks=[
+   [C.STORY_CARDS.length===10,'10 core Story Cards'],
+   [extended.length===1000,'1,000 extended Story Cards'],
+   [C.CANON_TOTAL_STORY_CARD_COUNT===1010,'1,010 total Story Cards'],
+   [N.ALL_COGNITIVE_NPCS.length===99,'99 cognitive NPCs'],
+   [C.COMPANION_ANIMALS.length>=1,'companion-animal records'],
+   [C.POLITIES.length===13,'13 political polities'],
+   [C.SEVEN_ELECTORS.length===7,'7 Electors'],
+   [B.CHRONICLE_BOOK_PARTS.length===6,'6 chronicle parts'],
+   [B.CHRONICLE_BOOK_CHAPTERS.length===18,'18 chronicle chapters'],
+   [W.TOTAL_LOCATIONS===24000,'24,000 world cells'],
+   [systems.length===41,'41 implementation modules'],
+   [art.totals&&art.totals.originalArtworks===238,'238 original artwork records'],
+   [art.totals&&art.totals.derivedWebpTotal===77,'77 derived WebP variants'],
+   [Object.keys(audio.voices||{}).length===11,'11 voice assets'],
+   [Object.keys(audio.ambience||{}).length===3,'3 ambience assets'],
+   [Object.keys(audio.sfx||{}).length===6,'6 sound-effect assets'],
+   [Object.keys(sprites.sprites||{}).length===22,'22 manifest sprite records'],
+   [Object.keys(textures.textures||{}).length===6,'6 manifest texture records']
+  ];
+  const failed=checks.filter(x=>!x[0]).map(x=>x[1]);
+  if(failed.length)throw new Error('Source registry verification failed: '+failed.join(', ')+'.');
+  cache.modules={C,N,P,G,B,W,E};cache.extended=extended;cache.art=art;cache.audio=audio;
+  cache.sprites=sprites;cache.textures=textures;
+  cache.assetIndex={treeSha:tree.sha||null,assetFileCount:assetFiles.length,totalBytes:totalAssetBytes,
+   totalMiB:Number((totalAssetBytes/1048576).toFixed(2)),byCategory,byExtension,assets:assetFiles};
+  const attributes=Object.values(E.ELDAR_PEAK_HUMAN_ATTRIBUTES||{});
+  status.textContent='Verified live repository data: 1,010 Story Cards; 99 cognitive NPCs; '+C.COMPANION_ANIMALS.length+' companions; '+G.GAZETTEER_LOCATIONS.length+' locations; '+G.GAZETTEER_ROUTES.length+' routes; 6 chronicle parts / 18 chapters; 41 real modules; '+assetFiles.length+' tracked asset files.';
   kpis.innerHTML=[
-   [C.STORY_CARDS.length+extended.length,'Canonical Story Cards'],[N.ALL_COGNITIVE_NPCS.length,'Cognitive NPCs'],
-   [C.POLITIES.length,'Political polities'],[G.GAZETTEER_LOCATIONS.length,'Gazetteer locations'],
-   [art.totals&&art.totals.originalArtworks||0,'Original art plates'],[G.GAZETTEER_ROUTES.length,'Routes / corridors'],
-   [W.TOTAL_LOCATIONS.toLocaleString(),'World-map cells'],[B.CHRONICLE_BOOK_CHAPTERS.length,'Chronicle chapters'],
-   [C.CANON_SETTLEMENTS.length,'Canonical settlements'],
-   [allAttrs.honour===100&&attributes.every(x=>x===100)?'100/100':'CHECK','Eldar peak-human attributes']
+   [C.STORY_CARDS.length+' + '+extended.length,'Core / extended Story Cards'],
+   [N.ALL_COGNITIVE_NPCS.length,'Cognitive NPCs'],
+   [C.COMPANION_ANIMALS.length,'Companion animals'],
+   [C.POLITIES.length,'Political polities'],
+   [P.DYNASTIES_AND_HOUSES.length,'Houses / dynasties'],
+   [G.GAZETTEER_LOCATIONS.length,'Gazetteer locations'],
+   [G.GAZETTEER_ROUTES.length,'Routes / corridors'],
+   [B.CHRONICLE_BOOK_PARTS.length+' / '+B.CHRONICLE_BOOK_CHAPTERS.length,'Chronicle parts / chapters'],
+   [W.TOTAL_LOCATIONS.toLocaleString(),'World-map cells'],
+   [assetFiles.length.toLocaleString(),'Tracked asset files'],
+   [art.totals.originalArtworks,'Original art plates'],
+   [art.totals.derivedWebpTotal,'WebP variants'],
+   [systems.length,'Game implementation modules'],
+   [attributes.length&&attributes.every(x=>x===100)?'100/100':'CHECK','Eldar peak-human attributes']
   ].map(x=>'<div class="ca-kpi"><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span></div>').join('');
   return true;
  }catch(err){
   status.textContent='Repository load failed: '+err.message;
-  root.innerHTML='<div class="ca-warning"><strong>Archive data could not be loaded.</strong><br>'+esc(err.message)+'<br>Open this page through the repository site or its local server so relative ES modules and source files can load. Missing records are not substituted.</div>';
+  root.innerHTML='<div class="ca-warning"><strong>Repository data could not be loaded or verified.</strong><br>'+esc(err.message)+'<br>No records are fabricated or substituted. Open this page from a web server with access to the repository files and GitHub API, then reload.</div>';
   return false;
  }finally{loading=false;}
 }
 
 function datasets(tab){
  const M=cache.modules;if(!M)return [];
- const C=M.C,N=M.N,P=M.P,G=M.G,B=M.B;
- if(tab==='cards')return [...C.STORY_CARDS.map(x=>wrap(x,'Core Story Card','game/canon-data.js')),...cache.extended.map(x=>wrap(x,'Extended Story Card','adventure-USN2mtkSgpdm-story-cards-548.json'))];
- if(tab==='people')return [...N.ALL_COGNITIVE_NPCS.map(x=>wrap(x,'Cognitive character registry','game/npc-dossiers.js')),...C.COMPANION_ANIMALS.map(x=>wrap(x,'Companion animal registry','game/canon-data.js'))];
+ const C=M.C,N=M.N,P=M.P,G=M.G,B=M.B,W=M.W;
+ if(tab==='cards')return [
+  ...C.STORY_CARDS.map(x=>wrap(x,'Core Story Card','game/canon-data.js')),
+  ...cache.extended.map(x=>wrap(x,'Extended Story Card','adventure-USN2mtkSgpdm-story-cards-548.json'))
+ ];
+ if(tab==='people'){
+  const capabilities=N.CHARACTER_CAPABILITY_REGISTRY||{};
+  const people=N.ALL_COGNITIVE_NPCS.map(x=>wrap({...x,capabilityRegistry:capabilities[x.id]||null},'Cognitive NPC · complete registered character','game/npc-dossiers.js'));
+  const capabilityRecords=Object.entries(capabilities).map(([id,record])=>wrap({...record,id:id},'Character capability / AI boundary','game/npc-dossiers.js'));
+  const voiceProfiles=Object.entries(N.VOICE_PROFILES||{}).map(([id,record])=>wrap({...record,id:id},'Character voice profile','game/npc-dossiers.js'));
+  const voicePools=Object.entries(N.VOICE_CAST_POOLS||{}).map(([id,record])=>wrap({id:id,voicePool:record},'Voice provider / cast pool','game/npc-dossiers.js'));
+  const registrySummary=typeof N.getCharacterRegistrySummary==='function'?[wrap(N.getCharacterRegistrySummary(),'Cognitive registry summary','game/npc-dossiers.js')]:[];
+  return [
+   ...people,
+   ...C.COMPANION_ANIMALS.map(x=>wrap(x,'Companion animal registry','game/canon-data.js')),
+   ...capabilityRecords,...voiceProfiles,...voicePools,...registrySummary
+  ];
+ }
  if(tab==='places')return [
   ...G.GAZETTEER_LOCATIONS.map(x=>wrap(x,'Gazetteer location','game/world-gazetteer.js')),
   ...G.GAZETTEER_ROUTES.map(x=>wrap(x,'Gazetteer route / corridor','game/world-gazetteer.js')),
   ...C.CANON_SETTLEMENTS.map(x=>wrap(x,'Canonical settlement','game/canon-data.js')),
+  ...C.DOMAIN_SURVEY_REGISTRY.map(x=>wrap(x,'Garamov Domain survey registry','game/canon-data.js')),
   ...B.CHRONICLE_CONTINENTAL_GAZETTEER.map(x=>wrap(x,'Chronicle gazetteer entry','game/chronicle-book.js')),
   ...B.DOMAIN_AND_CONTINENTAL_LANDMARKS.map(x=>wrap(x,'Domain / continental landmark','game/chronicle-book.js')),
-  ...B.CHRONICLE_SURVEY_SECTORS.map(x=>wrap(x,'Great Garamov Survey sector','game/chronicle-book.js'))
+  ...B.CHRONICLE_SURVEY_SECTORS.map(x=>wrap(x,'Great Garamov Survey sector','game/chronicle-book.js')),
+  wrap({width:W.WORLD_WIDTH,height:W.WORLD_HEIGHT,totalLocations:W.TOTAL_LOCATIONS,chunkSize:W.CHUNK_SIZE,
+   chunksX:W.CHUNKS_X,chunksY:W.CHUNKS_Y,terrainTypes:W.TERRAIN_TYPES,
+   islands:W.SKELD_ARCHIPELAGO_ISLANDS,rivers:W.MAJOR_RIVERS},
+   'Generated world-scale manifest metadata','game/world-scale-manifest.js')
  ];
  if(tab==='politics'){
-  const institutions=Object.entries(P.POLITY_INSTITUTIONS).map(([polityId,record])=>wrap({polityId:polityId,institutions:record},'Political institutions · '+polityId,'game/political-registry.js',{name:polityId}));
+  const institutions=Object.entries(P.POLITY_INSTITUTIONS||{}).map(([polityId,record])=>
+   wrap({polityId:polityId,institutions:record},'Political institutions · '+polityId,'game/political-registry.js',{name:polityId}));
+  const lineage=Object.entries(P.CHARACTER_LINEAGE_MAP||{}).map(([characterId,record])=>
+   wrap({...record,characterId:characterId},'Character lineage / family / succession record','game/political-registry.js'));
   return [
    ...C.POLITIES.map(x=>wrap(x,'Polity / realm','game/canon-data.js')),
    ...P.DYNASTIES_AND_HOUSES.map(x=>wrap(x,'Dynasty / noble house','game/political-registry.js')),
    ...C.SEVEN_ELECTORS.map(x=>wrap(x,'Electoral office','game/canon-data.js')),
    ...P.POLITICAL_ARCHIVE_CARDS.map(x=>wrap(x,'Political archive card','game/political-registry.js')),
-   ...institutions
+   ...institutions,...lineage
   ];
  }
  if(tab==='history'){
-  const dramatis=B.CHRONICLE_DRAMATIS_PERSONAE.flatMap(group=>(group.entries||[]).map(entry=>wrap({...entry,group:group.group},'Dramatis Personae · '+group.group,'game/chronicle-book.js')));
+  const dramatis=B.CHRONICLE_DRAMATIS_PERSONAE.flatMap(group=>(group.entries||[]).map(entry=>
+   wrap({...entry,group:group.group},'Dramatis Personae · '+group.group,'game/chronicle-book.js')));
   return [
+   wrap(B.CHRONICLE_BOOK_META,'Chronicle metadata','game/chronicle-book.js'),
    ...B.CHRONICLE_BOOK_PARTS.map(x=>wrap(x,'Chronicle part','game/chronicle-book.js')),
-   ...B.CHRONICLE_BOOK_CHAPTERS.map(x=>wrap(x,'Chronicle chapter','game/chronicle-book.js')),
+   ...B.CHRONICLE_BOOK_CHAPTERS.map(x=>wrap(x,'Chronicle chapter · full registered record','game/chronicle-book.js')),
    ...B.HISTORICAL_MILESTONES_CODEX.map(x=>wrap(x,'Historical milestone','game/chronicle-book.js')),
-   ...dramatis,...B.CHRONICLE_CONTINENTAL_GAZETTEER.map(x=>wrap(x,'Chronicle gazetteer entry','game/chronicle-book.js')),
+   ...dramatis,
+   ...B.CHRONICLE_CONTINENTAL_GAZETTEER.map(x=>wrap(x,'Chronicle gazetteer entry','game/chronicle-book.js')),
    ...B.CHRONICLE_SURVEY_SECTORS.map(x=>wrap(x,'Survey sector','game/chronicle-book.js')),
    ...B.DOMAIN_AND_CONTINENTAL_LANDMARKS.map(x=>wrap(x,'Landmark','game/chronicle-book.js'))
   ];
  }
- if(tab==='sources')return (cache.sources||[]).map(x=>wrap({title:x.title,path:x.path,wordCount:x.wordCount,contentLength:x.content.length},'Repository source text',x.path,{fullText:x.content}));
- if(tab==='manuscript')return (cache.manuscript||[]).map(x=>wrap({title:x.title,path:x.path,wordCount:x.wordCount,contentLength:x.content.length},'Published manuscript installment',x.path,{fullText:x.content}));
+ if(tab==='sources')return (cache.sources||[]).map(x=>
+  wrap({title:x.title,path:x.path,wordCount:x.wordCount,contentLength:x.content.length},
+   'Repository source text',x.path,{fullText:x.content}));
+ if(tab==='manuscript')return (cache.manuscript||[]).map(x=>
+  wrap({title:x.title,path:x.path,wordCount:x.wordCount,contentLength:x.content.length},
+   'Committed Markdown manuscript installment',x.path,{fullText:x.content}));
  if(tab==='art'){
-  const art=[],audio=[];
-  ['characters','locations','factions'].forEach(group=>Object.entries(cache.art[group]||{}).forEach(([id,x])=>art.push(wrap({...x,id:id,group:group},'Original artwork · '+group,'assets/art/manifest.json'))));
-  ['voices','ambience','sfx'].forEach(group=>Object.entries(cache.audio[group]||{}).forEach(([id,x])=>audio.push(wrap({...x,id:id,group:group},'Audio asset · '+group,'assets/audio/manifest.json'))));
-  const sprites=Object.entries(cache.sprites.sprites||{}).map(([id,x])=>wrap({...x,id:id},'SVG sprite','assets/sprites/manifest.json'));
-  const textures=Object.entries(cache.textures.textures||{}).map(([id,x])=>wrap({...x,id:id},'Texture asset','assets/textures/manifest.json'));
-  return [...art,...audio,...sprites,...textures];
+  return (cache.assetIndex.assets||[]).map(file=>{
+   const manifestRecord={...file};
+   if(file.category==='art'){
+    for(const group of ['characters','locations','factions']){
+     const match=Object.entries(cache.art[group]||{}).find(([,item])=>item.path===file.path||item.webp===file.path);
+     if(match){manifestRecord.manifestGroup=group;manifestRecord.manifestId=match[0];manifestRecord.manifestRecord=match[1];break;}
+    }
+   }
+   return wrap({...manifestRecord,name:file.fileName},'Repository asset · '+file.category,file.path,{assetPath:file.path});
+  });
  }
- if(tab==='systems')return systems.map(x=>wrap({name:x[0],description:x[1],path:x[2]},'Implemented source module',x[2]));
+ if(tab==='systems')return systems.map(x=>
+  wrap({name:x[0],description:x[1],path:x[2]},'Verified implementation module',x[2]));
  return [];
 }
 function renderOverview(){
@@ -633,7 +720,8 @@ function renderOverview(){
   ['Political order',C.POLITIES.length+' polities · '+P.DYNASTIES_AND_HOUSES.length+' houses','Seven living empires, Valedorn and other constituent polities, dynasties, noble houses, institutions, lineage, electoral offices and political archive cards.','politics'],
   ['Chronicle and historical record',B.CHRONICLE_BOOK_CHAPTERS.length+' chapters · '+B.HISTORICAL_MILESTONES_CODEX.length+' milestones','Six parts, eighteen chapters, dramatis personae, historical codex, continental gazetteer, sectors and landmarks.','history'],
   ['Expanded manuscript',manuscriptFiles.length+' available files','Part I · Chapter I has 22 accessible Markdown files numbered 01–20 and 23–24. The production README names 21–22 as well, but those two files are absent from the current main tree. Full text loads from committed files.','manuscript'],
-  ['Artwork, voices and sound',artTotal+' original art plates · '+(cache.art.totals&&cache.art.totals.derivedWebpTotal||0)+' WebP variants','Original character/fauna, location/scene and faction art, plus actual voice, ambience, sound-effect, sprite and texture assets.','art'],
+  ['Artwork, voices and sound',artTotal+' original art plates · '+(cache.art.totals&&cache.art.totals.derivedWebpTotal||0)+' WebP variants','Original art, derived WebP files, voice lines, ambience, sound effects, sprites and textures. Browse every tracked file through the repository asset index.','art'],
+  ['Complete repository asset inventory',cache.assetIndex.assetFileCount.toLocaleString()+' files · '+cache.assetIndex.totalMiB+' MiB','Every tracked file under assets/, including banners, battlefields, portraits, map plates, music, original artwork, WebP derivatives, voices, ambience, sound effects, sprites and textures.','art'],
   ['Game systems and source texts',systems.length+' implementation modules','Direct links to the existing game modules, complete project README, full world atlas, binding canon and manuscript production reference.','systems']
  ];
  root.innerHTML='<div class="ca-overview-grid">'+overview.map(x=>'<article class="ca-overview-card"><div class="eyebrow">'+esc(x[0])+'</div><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p><button class="ca-action" data-ca-jump="'+esc(x[3])+'">Browse section ↗</button></article>').join('')+'</div>'+
@@ -755,20 +843,41 @@ function renderCatalog(tab){
  if(state.filtered.length)showDetail(state.filtered[0]);
 }
 function renderArt(){
- const items=datasets('art'),q=String(state.query.art||'').toLocaleLowerCase();
+ const items=datasets('art'),q=String(state.query.art||'').trim().toLocaleLowerCase();
  const filtered=items.filter(x=>(x.name+' '+x.source+' '+JSON.stringify(x.record)).toLocaleLowerCase().includes(q));
- const pageSize=48,totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
+ const pageSize=36,totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
  state.artPage=Math.max(0,Math.min(state.artPage,totalPages-1));
  const current=filtered.slice(state.artPage*pageSize,(state.artPage+1)*pageSize);
  const cards=current.map(x=>{
-  const r=x.record,path=r.path||r.svg||r.png||'',isAudio=/\.mp3$/i.test(path);
-  const isImage=/\.(jpe?g|png|webp|svg)$/i.test(path);
-  const imageMarkup=isImage?'<a href="./'+esc(path)+'" target="_blank" rel="noopener"><img loading="lazy" src="./'+esc(path)+'" alt="'+esc(x.name)+'"></a>':'<div style="padding:18px;color:var(--gold2);font-size:25px">'+(isAudio?'♫':'◈')+'</div>';
-  const webp=r.webp?'<a class="ca-source-link" href="./'+esc(r.webp)+'" target="_blank" rel="noopener">WebP variant ↗</a>':'';
-  const audioMarkup=isAudio?'<audio class="ca-audio" controls preload="none" src="./'+esc(path)+'"></audio>':'';
-  return '<article class="ca-art-card">'+imageMarkup+'<div class="ca-art-copy"><b>'+esc(x.name)+'</b><small>'+esc(x.source)+'</small><div><a class="ca-source-link" href="./'+esc(path)+'" target="_blank" rel="noopener">Open original asset ↗</a>'+webp+'</div>'+audioMarkup+'</div></article>';
+  const r=x.record,path=r.path||r.assetPath||'',ext=(r.extension||path.split('.').pop()||'').toLowerCase();
+  const isAudio=['mp3','wav','ogg','m4a','flac'].includes(ext);
+  const isImage=['jpg','jpeg','png','webp','svg','gif'].includes(ext);
+  const safePath=esc(path),label=esc(x.name);
+  const preview=isImage
+   ?'<a href="./'+safePath+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="./'+safePath+'" alt="'+label+'"></a>'
+   :isAudio
+    ?'<div style="padding:14px 12px 5px;color:var(--gold2);font:24px var(--serif)">♫ <span style="font:10px var(--sans);color:var(--muted)">Audio preview</span></div>'
+    :'<div style="padding:18px 12px 8px;color:var(--gold2);font:22px var(--serif)">◈ <span style="font:10px var(--sans);color:var(--muted)">'+esc(ext.toUpperCase()||'FILE')+'</span></div>';
+  const audioMarkup=isAudio?'<audio class="ca-audio" controls preload="none" src="./'+safePath+'"></audio>':'';
+  const size=(Number(r.sizeBytes)||0).toLocaleString()+' bytes';
+  const webp=r.manifestRecord&&r.manifestRecord.webp&&r.manifestRecord.webp!==path
+   ?'<a class="ca-source-link" href="./'+esc(r.manifestRecord.webp)+'" target="_blank" rel="noopener">WebP derivative ↗</a>':'';
+  return '<article class="ca-art-card">'+preview+'<div class="ca-art-copy"><b>'+label+'</b><small>'+esc(x.source)+' · '+size+'</small><div><a class="ca-source-link" href="./'+safePath+'" target="_blank" rel="noopener">Open actual file ↗</a>'+webp+'</div>'+audioMarkup+'</div></article>';
  }).join('');
- root.innerHTML='<div class="ca-toolbar"><input class="search" id="caArtSearch" placeholder="Search character art, locations, voices, audio, sprites or textures…" value="'+esc(state.query.art||'')+'"><span class="ca-note">'+filtered.length.toLocaleString()+' manifest records</span></div><div class="ca-art-grid">'+(cards||'<div class="empty">No manifest assets match this search.</div>')+'</div><div class="ca-pager"><button class="iconbtn" id="caArtPrev">◂ Previous</button><span>Page '+(state.artPage+1)+' / '+totalPages+'</span><button class="iconbtn" id="caArtNext">Next ▸</button></div><div class="panel" style="margin-top:12px"><h3>Artwork manifest integrity</h3><p class="ca-note">The repository manifest lists '+esc(cache.art.totals.originalArtworks)+' original artworks ('+esc(cache.art.totals.characters)+' character/fauna, '+esc(cache.art.totals.locations)+' location/scene, '+esc(cache.art.totals.factions)+' faction) and '+esc(cache.art.totals.derivedWebpTotal)+' derived WebP variants. '+esc(cache.art.totals.canonicalSettlementsIllustrated)+' of '+esc(cache.art.totals.canonicalSettlementsTotal)+' canonical settlements have dedicated plates; saints_rest uses the manifest fallback. Audio, sprite and texture paths load from their own manifests.</p><a class="ca-source-link" href="./assets/art/manifest.json" target="_blank" rel="noopener">Artwork manifest ↗</a><a class="ca-source-link" href="./assets/audio/manifest.json" target="_blank" rel="noopener">Audio manifest ↗</a><a class="ca-source-link" href="./assets/sprites/manifest.json" target="_blank" rel="noopener">Sprite manifest ↗</a><a class="ca-source-link" href="./assets/textures/manifest.json" target="_blank" rel="noopener">Texture manifest ↗</a></div>';
+ const categories=Object.entries(cache.assetIndex.byCategory).sort((a,b)=>a[0].localeCompare(b[0]))
+  .map(([name,info])=>'<span class="tag">'+esc(name)+': '+info.files+'</span>').join('');
+ root.innerHTML='<div class="ca-toolbar"><input class="search" id="caArtSearch" placeholder="Search every asset path, filename, category or file type…" value="'+esc(state.query.art||'')+'"><span class="ca-note">'+filtered.length.toLocaleString()+' of '+cache.assetIndex.assetFileCount.toLocaleString()+' tracked files</span></div>'+
+  '<div class="tagrow" style="margin:0 0 12px">'+categories+'</div>'+
+  '<div class="ca-art-grid">'+(cards||'<div class="empty">No repository assets match this search.</div>')+'</div>'+
+  '<div class="ca-pager"><button class="iconbtn" id="caArtPrev">◂ Previous</button><span>Page '+(state.artPage+1)+' / '+totalPages+'</span><button class="iconbtn" id="caArtNext">Next ▸</button></div>'+
+  '<div class="panel" style="margin-top:12px"><h3>Verified repository asset inventory</h3>'+
+  '<p class="ca-note">'+cache.assetIndex.assetFileCount.toLocaleString()+' tracked files · '+cache.assetIndex.totalMiB+' MiB · tree '+esc(cache.assetIndex.treeSha||'verified')+
+  '. This is a complete listing of tracked files under assets/, including files that are not referenced by the curated artwork/audio manifests.</p>'+
+  '<p>'+categories+'</p>'+
+  '<a class="ca-source-link" href="./assets/art/manifest.json" target="_blank" rel="noopener">Curated artwork manifest ↗</a>'+
+  '<a class="ca-source-link" href="./assets/audio/manifest.json" target="_blank" rel="noopener">Audio manifest ↗</a>'+
+  '<a class="ca-source-link" href="./assets/sprites/manifest.json" target="_blank" rel="noopener">Sprite manifest ↗</a>'+
+  '<a class="ca-source-link" href="./assets/textures/manifest.json" target="_blank" rel="noopener">Texture manifest ↗</a></div>';
  document.getElementById('caArtSearch').addEventListener('input',e=>{
   state.query.art=e.target.value;state.artPage=0;renderArt();
   const input=document.getElementById('caArtSearch');input.focus();input.setSelectionRange(input.value.length,input.value.length);
@@ -803,7 +912,12 @@ async function exportMaster(){
   metadata:{
    title:'The Black Warrant — Complete Canon Export',repository:REPO,createdAt:new Date().toISOString(),
    storyCardCount:C.STORY_CARDS.length+cache.extended.length,
-   note:'Structured source records and source texts are included. Binary art/audio files remain separate repository assets and are referenced by manifest paths. The optional 24,000-cell generated map has a separate export action.'
+   coreStoryCards:C.STORY_CARDS.length,extendedStoryCards:cache.extended.length,
+   cognitiveNPCs:N.ALL_COGNITIVE_NPCS.length,companions:C.COMPANION_ANIMALS.length,
+   chronicleParts:B.CHRONICLE_BOOK_PARTS.length,chronicleChapters:B.CHRONICLE_BOOK_CHAPTERS.length,
+   implementationModules:systems.length,trackedAssetFiles:cache.assetIndex.assetFileCount,
+   manuscriptFiles:cache.manuscript.length,
+   note:'All structured canon records, the complete source texts, all Markdown installments present on main, all 41 implementation-module links and a complete inventory of tracked assets are included. Binary asset contents remain as repository files and are referenced by their exact paths. The generated 24,000-cell world manifest has a separate export action.'
   },
   eldarCanon:{id:E.ELDAR_GARAMOV_ID,attributes:E.ELDAR_PEAK_HUMAN_ATTRIBUTES,personality:E.ELDAR_CANON_PERSONALITY,aiContext:E.ELDAR_SOVEREIGN_AI_CONTEXT},
   storyCards:{core:C.STORY_CARDS,extended:cache.extended},
@@ -811,7 +925,9 @@ async function exportMaster(){
    canonicalCharacters:C.CANON_CHARACTERS,coreCharacters:C.CORE_CHARACTERS_72,
    expandedPoliticalCast:C.EXPANDED_POLITICAL_CAST_15,cognitiveNPCs:N.ALL_COGNITIVE_NPCS,
    companionAnimals:C.COMPANION_ANIMALS,capabilityRegistry:N.CHARACTER_CAPABILITY_REGISTRY,
-   voiceProfiles:N.VOICE_PROFILES,voiceCastPools:N.VOICE_CAST_POOLS
+   voiceProfiles:N.VOICE_PROFILES,voiceCastPools:N.VOICE_CAST_POOLS,
+   regionalLeaders:N.REGIONAL_LEADERS_12,
+   registrySummary:typeof N.getCharacterRegistrySummary==='function'?N.getCharacterRegistrySummary():null
   },
   politics:{
    polities:C.POLITIES,electors:C.SEVEN_ELECTORS,dynastiesAndHouses:P.DYNASTIES_AND_HOUSES,
@@ -822,29 +938,32 @@ async function exportMaster(){
    locations:G.GAZETTEER_LOCATIONS,routes:G.GAZETTEER_ROUTES,
    chronicleGazetteer:B.CHRONICLE_CONTINENTAL_GAZETTEER,surveySectors:B.CHRONICLE_SURVEY_SECTORS,
    landmarks:B.DOMAIN_AND_CONTINENTAL_LANDMARKS,
-   worldScale:{
-    width:W.WORLD_WIDTH,height:W.WORLD_HEIGHT,totalLocations:W.TOTAL_LOCATIONS,
+   worldScale:{width:W.WORLD_WIDTH,height:W.WORLD_HEIGHT,totalLocations:W.TOTAL_LOCATIONS,
     chunkSize:W.CHUNK_SIZE,chunksX:W.CHUNKS_X,chunksY:W.CHUNKS_Y,
-    terrainTypes:W.TERRAIN_TYPES,islands:W.SKELD_ARCHIPELAGO_ISLANDS,rivers:W.MAJOR_RIVERS
-   }
+    terrainTypes:W.TERRAIN_TYPES,islands:W.SKELD_ARCHIPELAGO_ISLANDS,rivers:W.MAJOR_RIVERS}
   },
   chronicle:{
    meta:B.CHRONICLE_BOOK_META,parts:B.CHRONICLE_BOOK_PARTS,chapters:B.CHRONICLE_BOOK_CHAPTERS,
-   dramatisPersonae:B.CHRONICLE_DRAMATIS_PERSONAE,milestones:B.HISTORICAL_MILESTONES_CODEX
+   dramatisPersonae:B.CHRONICLE_DRAMATIS_PERSONAE,milestones:B.HISTORICAL_MILESTONES_CODEX,
+   continentalGazetteer:B.CHRONICLE_CONTINENTAL_GAZETTEER,surveySectors:B.CHRONICLE_SURVEY_SECTORS,
+   landmarks:B.DOMAIN_AND_CONTINENTAL_LANDMARKS
   },
-  assets:{art:cache.art,audio:cache.audio,sprites:cache.sprites,textures:cache.textures},
+  assets:{
+   art:cache.art,audio:cache.audio,sprites:cache.sprites,textures:cache.textures,
+   repositoryInventory:cache.assetIndex
+  },
   sourceDocuments:cache.sources.map(x=>({title:x.title,path:x.path,wordCount:x.wordCount,content:x.content})),
   expandedManuscript:{
    installmentCount:cache.manuscript.length,
    availableInstallmentNumbers:cache.manuscript.map(x=>Number(x.path.match(/\/(\d+)-/)?.[1])).sort((a,b)=>a-b),
    missingREADMEReferencedNumbers:[21,22],
-   completenessNote:'22 Markdown files are present in main: installments 01–20 and 23–24. The production README also references 21–22, but those source files are absent at this repository revision.',
+   completenessNote:'All Markdown installment files currently present on main are included in full. The manuscript README references 24 numbered installments, but the current repository contains 01–20 and 23–24; 21–22 are not present and are not fabricated.',
    installments:cache.manuscript.map(x=>({title:x.title,path:x.path,wordCount:x.wordCount,content:x.content}))
   },
   sourceModules:systems.map(x=>({module:x[0],description:x[1],path:x[2]}))
  };
  download('black-warrant-complete-canon-export.json',result);
- status.textContent='Complete structured canon export prepared. Includes all registries, source texts and all 22 manuscript files present on main (01–20 and 23–24); the README also references 21–22, but those two files are absent from the current tree.';
+ status.textContent='Complete canon export prepared from verified repository data: 1,010 Story Cards, all registered people/geography/politics/history, 4 full source texts, '+cache.manuscript.length+' available manuscript files, 41 source modules and '+cache.assetIndex.assetFileCount+' asset paths.';
 }
 async function activate(){if(!await loadRepository())return;await renderTab();}
 function activeTab(tab){
