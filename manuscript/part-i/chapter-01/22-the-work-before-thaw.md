@@ -321,7 +321,7 @@ The first crew was assigned to the outer face. The gallery remained closed. The 
 
 ### XVI. The first cart after winter
 
-The first cart from the quarry carried a modest load of cut stone. Its driver was instructed to take the lower route, stop at the marked bend and wait for the watchman to signal the bridge. The cart did not carry the full amount requested by the bridge stores. The driver had refused the larger load because the road surface had softened under the sun.
+The first cart carrying previously cut stone from the winter stockpile was loaded modestly. Its driver was instructed to take the lower route, stop at the marked bend and wait for the watchman to signal the bridge. The cart did not carry the full amount requested by the bridge stores. The driver had refused the larger load because the road surface had softened under the sun.
 
 Harlon inspected the cart when it arrived. The stone was within the approved weight. One block had a fresh fracture and was set aside. The remaining blocks were unloaded onto timber skids. The storemaster signed the receipt and recorded the quantity.
 
@@ -489,69 +489,67 @@ By evening the line was cleared and the first base stones were laid on public la
 
 Arven inspected the boundary stakes and signed that the day's work had remained outside his field. He did not withdraw his compensation claim. The agreement had worked for one day. It would have to work again the next.
 
-### XXV. The quarry opens under limits
+### XXV. The face remained closed
 
-The quarry's lower cutting area reopened after Calven completed the second inspection. The upper gallery remained closed. The men were permitted to remove stone from the accessible face, but the first shift would be limited to a set number of blocks. Each block had to be marked before loading, and any change in the face required a new inspection.
+Calven returned to the quarry gate after the last inspection and read the conditions aloud to Darric and Caldrin. The lower yard could be used for sorting and maintaining equipment. The old stockpile could be examined and measured. No new cutting could begin until the final hard frost had passed and the upper supports had been checked in daylight. The gallery remained closed.
 
-Caldrin briefed the workers. He showed them the safe line, the spoil boundary and the timber props. He reminded them that no one was to enter the gallery to retrieve a tool or a dropped wedge without permission. A man who saw a crack or heard a change in the roof was to stop work and call the foreman. The order was not a suggestion.
+Darric disliked the order. He had paid men through the winter to keep the tools, winch and drainage channels in working condition. The bridge stores still wanted stone, and the spring repair had used material that might otherwise have gone to the bridge. Every further delay reduced the value of the contract.
 
-Darric stood beside the scale. He had calculated the week's expected output and knew the limited shift would not cover the contract. He also knew that a further closure could cost more than a smaller first delivery. He signed the work order with the restriction written into the margin.
+Calven showed him the upper seam. The crack had widened since the first inspection. The prop beneath it had not failed, but its lower foot had shifted in the softened ground. A new brace would be required before anyone entered the gallery. Removing stone from the face before the brace was fitted could change the pressure on the roof.
 
-The first block was loosened without incident. The second exposed a seam and was rejected for structural use. It would be broken down for rubble. The third was sound and marked for the bridge stores. By midday the crew had enough stone for one cart.
+Darric asked whether the lower face could be cut while the gallery remained closed. Calven said it could be considered after the frost, when the accessible face could be sounded and the haul track inspected. He would not sign a production order before then.
 
-Jory watched from the yard, carrying water and wedges. He could see that the men were careful with each block. They did not celebrate when a stone came free. They checked it, measured it and moved it only when the foreman approved.
+Caldrin briefed the workers. The men could sort the old stockpile, sharpen tools, inspect ropes and repair the yard drainage. They would be paid for those tasks under the winter maintenance order. They would not be paid by an imagined production total.
 
-The first cart left before the ground softened. The quarry remained open for the next shift, subject to inspection. Its reopening did not mean the danger had passed. It meant the work had resumed within a limit that could be explained and checked.
+Jory arrived with Teren and watched the gate remain shut. He had expected to hear the hammering of the first shift. Instead he saw the men lay out wedges and check the winch. Teren explained that preparation was not the same as cutting, and that a closed gate could be the most important part of a safe day's work.
 
+The quarry remained quiet. The order had not cancelled the contract. It had set the condition under which the contract could resume.
 
+### XXVI. The stockpile under canvas
 
-### XXVI. The first count after reopening
+The old stockpile stood beneath a canvas cover at the lower edge of the quarry yard. It held blocks cut before the winter closure, some intended for the bridge and others left without a final destination. Water had entered the stack from the uphill side. Several blocks showed frost marks. One had split along a seam and could no longer be used as a support.
 
-At the end of the first shift, Caldrin counted the blocks removed from the lower face. The number was smaller than the contract had requested, but every piece had been inspected. The rejected stone was recorded separately. Darric wanted the whole quantity entered as production because the quarry had spent weeks maintaining the face without receiving payment. Calven refused. The contract paid for usable stone of a specified grade, not for every piece that had been moved.
+Caldrin assigned two men to inspect the pile. They uncovered each layer in turn, checked the faces and marked the blocks that remained sound. The rejected pieces were moved to a separate area for rubble. No block was described as bridge stone until Calven had examined it.
 
-They checked the scale together. The accepted blocks weighed less than the estimate because the lower pile contained more fractured stone than the old survey had suggested. Darric said the survey had been made before the winter and should not be treated as a guarantee. Calven agreed. The same condition applied to the estimate he had just made.
+Darric wanted the usable quantity entered against the current contract. The storemaster's old receipt showed that part of the pile had already been counted as a delivery, though it had remained at the quarry because the bridge stores could not receive it before the winter closure. The account needed to distinguish stone already paid for from stone still owned by the quarry.
 
-The storemaster's representative signed for the accepted load. He refused the rejected pieces because the bridge order did not include rubble. Darric asked whether the district would buy the rubble for the spring repair. Serran said the temporary channel could use some of it as fill, but only after the pieces were checked for size and stability. He would not accept broken stone as structural lining.
+Aven came from the lower store with copies of the receipts. He compared the block marks with the previous delivery list. Two pieces had been entered twice under different descriptions. One had been paid for; the other remained outstanding. The error was corrected before the material moved.
 
-The material was sorted. The sound blocks went to the bridge stores. A smaller pile was reserved for the lower channel. The rest remained on the quarry ground. Each pile had a different destination and payment basis.
+The inspection found enough sound stone for a small bridge repair and a few pieces for the lower water channel. It was not enough to meet the full contract. Darric accepted the count after Calven and Harlon signed the inventory. The material would remain on the yard until the road was approved for a loaded cart.
 
-The workers received their wages for the hours recorded. They were not paid by the number of blocks accepted, because their agreement paid for the shift. Darric's contract payment would be made after the bridge stores checked the load. The difference between labour wages and delivered stone value remained clear in the books.
+Jory asked why the stone could not be taken down immediately. Teren showed him the track. Its surface was frozen in the shade and soft where the sun reached it. A loaded cart could cut the roadbed and leave a rut that would collect water during thaw.
 
-The count showed how much work the quarry had completed, not how much it had promised. Caldrin closed the yard gate and instructed the crew to inspect the props again before the next shift.
+The stockpile was covered again. Its contents were now known, but they had not become a delivery. The quarry had preserved a supply through winter; the road would decide when it could move.
 
-### XXVII. The road takes the weight
+### XXVII. The empty cart test
 
-The accepted stone reached the bridge approach before dusk. The cart had been loaded below its usual limit, and the driver had taken the lower route under the watchman's signal. At the bend, one wheel entered a shallow rut and the cart leaned toward the bank. The driver stopped before the wheel reached the edge. The watchman brought a timber wedge and helped shift the load by hand.
+Serran asked the road crew to test the quarry approach with an empty cart before the first loaded delivery. The cart was inspected at the yard, its wheels and axle pins checked, and its weight recorded without cargo. The driver was instructed to stop at each marked bend and report any movement in the road surface.
 
-The cart did not overturn. The delay was entered in the road log. Serran inspected the rut the next morning and found that meltwater had softened the roadbed. The stone had not caused the rut, but its weight had made the weakness visible. The engineer ordered a short section of gravel placed before another cart used the route.
+The test was not intended to prove that the route could carry a full stone load. It would show whether the empty vehicle could pass without cutting the softened track or shifting the edge. Caldrin accompanied the driver. Merovan carried the field map and marked the places where the cart slowed.
 
-The quarry foreman complained that the road office had approved the delivery path. Serran replied that approval had been conditional on the inspection at the bend. The condition had been met, and the cart had been stopped when the ground showed a weakness. Neither fact made the road permanent.
+At the upper turn, the left wheel pressed into a shallow rut. The driver stopped before the bank. The road crew measured the depth and found that water had loosened the gravel beneath the surface. The cart returned to the yard by the same route. No stone had been carried, and no delivery was entered.
 
-The crew placed gravel and compacted it in layers. They did not cover the drain mouth. Water was directed beneath the road and away from the wheel track. The work took half a day and delayed the next delivery, but the approach held when the second cart passed with a lighter load.
+Serran ordered the rut cleared and filled in layers. He required the drain mouth to remain open. The crew used a small quantity of gravel from the road reserve and compacted it with hand tools. The repair would be checked after the next rain.
 
-The bridge stores accepted the stone. The receipt listed the accepted weight, the rejected pieces and the delay at the bend. Darric received the payment for the load, less the agreed cost of sorting and loading. He was disappointed by the amount, but the account was correct.
+Darric watched the work and said the delay was costing him the bridge payment. Serran replied that a loaded cart in the same rut could damage both the road and the stone. The empty test had prevented a larger loss. Darric did not agree that the delay was cheap, but he accepted that the test had found a weakness before the delivery.
 
-The road had taken the weight of one cart. The next cart would still need its own inspection.
+The second test passed without the wheel entering the rut. Serran still did not approve a full load. The roadbed needed to be observed after thaw, when the ground would be carrying water from the upper slope.
 
-### XXVIII. The season does not sign a contract
+The driver returned the cart to the yard. The test report recorded the route, the empty vehicle, the repaired section and the remaining restriction. The quarry stockpile remained under canvas.
+
+### XXVIII. The water report before thaw
 
 The lower store received the regional review of the water samples near the end of the week. The report found no clear evidence that the spring's earlier taste change had been caused by the temporary channel. It noted that mineral sediment could account for some of the observed colour, but it did not establish the exact source. The office authorised continued use of the protected intake for washing and limited household purposes, with the farm well remaining the preferred drinking source until further observation.
 
-Maela read the conclusion and asked whether the spring was safe.
+Maela read the conclusion and asked whether the spring was safe. Veylan explained that the report had not made that declaration. It described the samples and the limits of the tests. The district would continue collecting water after rain and after the next significant thaw. Maela accepted the paper but kept the household's own record beside it.
 
-Veylan explained that the report had not made that declaration. It described the samples and the limits of the tests. The district would continue collecting water after rain and after the next significant thaw. Maela accepted the paper but kept the household's own record beside it.
+The temporary basin had held through the last rain. The screen needed to be cleaned, and the lower outlet required another stone. The crew could prepare the work, but the final channel cut would wait until the ground was no longer frozen. The farmer's boundary agreement remained limited to the public strip.
 
-The first full day of mild weather arrived. Snow remained in the high gullies, and ice held beneath the shaded bank. The quarry had reopened below the closed gallery. The road crew had laid the first channel stones. The bridge stores had received a partial delivery. The mill had resumed a short water-assisted shift, though not at its previous capacity.
+The weather stayed cold. Snow remained in the high gullies, and ice held beneath the shaded bank. The mill continued on a reduced schedule. The farm well supplied drinking water under the agreed limit. Edran recorded each delivery and refused to promise more than the well could provide.
 
-People began to speak of spring, but the work orders still used conditional language. The ground could soften overnight. The river could rise. The quarry face could shift. The temporary water arrangement could fail if the farm well fell.
+Merovan updated the map with the basin, the public channel and the quarry's closed gallery. He marked the stockpile as inspected but not dispatched. The bridge approach carried an empty cart test, not a loaded delivery. The map showed the difference between work prepared and work completed.
 
-Merovan visited the upper path and checked the survey stakes. He found them standing. He recorded the thaw line and returned by the lower route. At the store, he and Aven updated the map with the new channel foundation and the quarry's limited work area.
-
-The season had begun to change. It had not signed the road office's contract, accepted the engineers' schedule or promised the households a steady supply.
-
-The next day the quarry crew would return to the face. The next rain would test the channel. The next cart would test the road. That was the measure by which the district would decide whether the work had held.
-
-
+People spoke of the coming thaw, but no one treated it as a date fixed by the office. The next rain might arrive before the frost lifted. The spring could carry more silt. The quarry face might need another brace. The road would have to be tested again before a heavy cart crossed.
 
 ### XXIX. The mark left for tomorrow
 
@@ -559,10 +557,18 @@ Before the store closed, Aven added one final line to the inspection register. I
 
 He sanded the ink, closed the book and placed it in the cabinet. Outside, the thaw water crossed the stones in a narrow line, carrying a few grains of earth toward the lower ditch.
 
-### XXX. The first crew after the thaw
+### XXX. The gate kept shut
 
-The crew returned to the spring channel at first light. The frost had lifted from the lower stones, and the water ran more freely through the outlet. Belden checked the stakes before assigning anyone to the trench. The public boundary remained clear. The workers removed the loose silt, reset one stone and recorded the depth of the flow. They did not extend the channel into the farmer's field. Serran inspected the work before the crew left.
+The final hard frost had not yet passed when Calven returned for the closing inspection of the winter period. He checked the upper support from the safe side of the barrier, examined the old seam and marked the place where the new brace would be fitted after the ground softened. The lower yard remained suitable for sorting and maintenance. The gallery remained closed.
 
-At the quarry, Caldrin opened the lower yard for the next measured shift. The upper gallery remained under restriction. A cart carried the accepted stone toward the bridge stores, where Harlon weighed it and checked the fracture marks. The load was smaller than the old schedule demanded, but it reached the yard without damage.
+Darric asked whether the quarry could reopen on the first mild day. Calven said the decision would depend on the condition of the face, not the appearance of the valley. A warm afternoon could soften the outer ground while ice remained beneath the ledge. The inspection would have to be repeated after the frost line withdrew.
 
-Neris entered both tasks in the district book. The work orders were separate, the wages were recorded separately, and each inspection had its own signature. The thaw had allowed more work to begin. It had not removed the need to measure what the ground could carry.
+Caldrin posted the maintenance schedule for the next few days. The workers would keep the tools dry, cover the winch, clear the yard drain and check the canvas over the stockpile. The men knew that the first cutting shift would require a separate order. No one was to enter the gallery simply because the weather looked favourable.
+
+Jory visited the gate with Teren. He asked when the hammering would begin. Teren told him that the crew would return when the inspector signed the face and the road could carry the stone. The boy looked at the closed barrier and then at the marked blocks beneath the canvas.
+
+At the lower store, Neris placed the quarry inventory beside the bridge work order. The first available stone had been identified. The approach had been tested with an empty cart. The upper gallery required a brace, and the water channel still needed inspection after thaw. The next order would depend on those conditions.
+
+The last hard frost held through the night. The yard remained quiet. Tools were ready, the stockpile was counted and the gate stayed shut.
+
+When the frost finally left the face, the quarry would be opened under a new inspection. Until then, preparation was the only authorised work.
