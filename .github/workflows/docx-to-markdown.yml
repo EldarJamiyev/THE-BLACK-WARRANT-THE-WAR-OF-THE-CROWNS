@@ -1,0 +1,51 @@
+name: Convert DOCX sources to Markdown
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.docx"
+      - "**/*.DOCX"
+      - "scripts/convert_docx_to_markdown.py"
+      - ".github/workflows/docx-to-markdown.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: docx-markdown-conversion
+  cancel-in-progress: false
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Convert every tracked DOCX
+        shell: bash
+        run: |
+          set -euo pipefail
+          find . -type f \( -iname '*.docx' \) -not -path './.git/*' -print0 |
+          while IFS= read -r -d '' source; do
+            filename="$(basename "$source")"
+            base="$(printf '%s' "$filename" | sed 's/\.[^.]*$//')"
+            python scripts/convert_docx_to_markdown.py \
+              --input "$source" \
+              --output "docs/source-documents/$base.md" \
+              --report "docs/source-documents/$base.audit.json"
+          done
+      - name: Commit generated Markdown and audit reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/source-documents/
+          if git diff --cached --quiet; then
+            echo "Generated documents are already up to date."
+            exit 0
+          fi
+          git commit -m "docs: generate loss-checked Markdown from DOCX sources"
+          git push
