@@ -1096,3 +1096,1023 @@ The road did not promise that.
 It only went there.
 
 She walked until the bridge stores disappeared behind the ridge.
+
+---
+
+### XII. The mill track
+
+The mill track began as a road and ended as a decision.
+
+For the first mile it followed the ridge above the river. The surface was packed gravel, patched with broken slate. Then it divided: one branch descended toward the marsh, the other climbed behind the old mill. The mill branch was longer, but the bridge over the marsh had lost a rail and the water beneath it had risen after the rain. Dena chose the climb.
+
+A wagon stood at the fork. Its driver was trying to persuade a mule to move. The mule had planted all four feet and lowered its head. A boy held the reins. An older woman sat on the wagon bed with a basket between her knees.
+
+"Is this the Bell Hollow road?" Dena asked.
+
+The driver looked at her boots.
+
+"It is one of them."
+
+"Does it reach the convalescent house?"
+
+"If the track is open."
+
+"Are you going that way?"
+
+"To the mill."
+
+"Could I ride as far as the mill?"
+
+The driver looked at the wagon, then at the woman.
+
+"Ask her."
+
+The woman examined Dena. "You can sit beside the basket. Do not put your weight on the left board. It is cracked."
+
+Dena thanked her and climbed up.
+
+The mule moved when the boy walked ahead and offered it a piece of apple. The driver clicked his tongue. The wagon rolled forward at a pace that made Dena feel every stone through the boards.
+
+The woman was called Sere. She was taking wool to the mill and carrying a jar of rendered fat to her sister, who lived beyond Bell Hollow. She asked Dena where she was going.
+
+"To the convalescent house."
+
+"Someone sick?"
+
+"My husband may be there."
+
+Sere nodded. She did not ask what may meant.
+
+"My brother was sent to a fever house once," she said. "He came back with no strength in his legs. He never told us what happened there. He would sit by the door and watch the road."
+
+"Did he recover?"
+
+"Enough to live. Not enough to be the man he had been."
+
+Dena looked at the track.
+
+"Did he speak of the people he met?"
+
+"Sometimes. He remembered a woman who sang while she washed the sheets. He said she had a voice like a cracked cup, but it made the room feel less like a grave."
+
+"Did he ever find her?"
+
+"No. He did not know her name."
+
+Sere adjusted the basket.
+
+"People remember strange things when they are ill. A cup. A song. The smell of wet wool. You may hear something from your husband that does not make sense. Do not force it to become a message."
+
+Dena thought of the boy at Saint Orra's, the question about the garden and the word that might have been her name.
+
+"I will try."
+
+The wagon reached the mill at midday. The mill wheel had stopped. A plank had lodged between two paddles, and the miller was trying to pull it free with a hooked pole. The driver unloaded the wool. Sere carried the jar to the miller's wife.
+
+Dena climbed down.
+
+"How far to Bell Hollow?"
+
+The miller wiped his hands.
+
+"By the upper path, three hours. By cart, longer. The convalescent house is beyond the old chapel."
+
+"Is the path open?"
+
+"It is open to feet."
+
+"Can I go now?"
+
+"You can. But the light will be gone before you reach the house."
+
+"I can walk in the dark."
+
+The miller looked at her.
+
+"That is not the same as being able to see."
+
+He pointed to a shed.
+
+"Sleep there tonight. The path crosses a cut where the last rain took the outer edge. Go in daylight."
+
+Dena wanted to refuse. She had reached another place where someone told her to wait. But the miller did not speak as an official. He had no list, no ledger, no authority to deny her. He had seen the path and did not want to send a tired woman into a broken slope.
+
+She accepted.
+
+---
+
+### XIII. The miller's debt
+
+The miller was called Oric, though not the Oric from the upper track office. He had a scar on his forearm where a gear had caught him. His wife, Nella, gave Dena a bowl of barley stew and a place near the stove.
+
+The mill had stopped because the river channel had carried branches into the wheel race. Oric had cleared most of them, but a heavy beam was trapped beneath the lower paddle. He could not remove it alone without risking the wheel.
+
+"Why not wait for the water to fall?" Dena asked.
+
+"Because the village needs flour."
+
+"Can the other mill take the grain?"
+
+"The other mill is two days away. Its wheel is cracked."
+
+"Then you must repair this one."
+
+"That is what I am doing."
+
+He spoke without complaint. His hands were swollen, and his sleeve was wet to the elbow.
+
+Nella set a loaf on the table.
+
+"He has been at it since dawn," she said. "He will lose the skin from his fingers before he admits he needs help."
+
+Oric ignored her.
+
+Dena looked toward the race. "How heavy is the beam?"
+
+"Too heavy for one man."
+
+"How many people do you need?"
+
+"Four, with a rope."
+
+"Then ask."
+
+Oric glanced at her.
+
+"The people who can help are working their own fields."
+
+"Then ask whether they can spare an hour."
+
+Nella smiled faintly.
+
+"He asked yesterday. They said they would come after the grain was ground."
+
+"Why is it not ground?"
+
+"Because the wheel is blocked."
+
+Dena understood the circle. Each household had a need that depended on another household first meeting its own need. The road office would have called the delay a failure to supply. The people here called it Tuesday.
+
+She finished her stew and went outside.
+
+The mill yard held a woodpile, a broken cart, three sacks of grain and a rope that had been patched in two places. Dena found the nearest farmhand, a woman carrying a basket of turnips.
+
+"Oric needs help with the wheel."
+
+"I know."
+
+"Can you spare an hour?"
+
+"I have a child with fever."
+
+"Then you cannot."
+
+The woman stopped.
+
+"I can send my eldest. He is strong enough to pull rope."
+
+"How old?"
+
+"Fifteen."
+
+"Will he know the wheel?"
+
+"He knows how to listen."
+
+Dena nodded.
+
+The woman called the boy. Another neighbour came from the upper field. The miller's apprentice brought a second rope. A man from the chapel arrived with a long pole. No one had been waiting for a command. They had been waiting for the work to become possible without abandoning their own.
+
+Oric explained the plan. They would tie the rope around the beam, secure the free end to a post and use the pole to lift the trapped end as the water was diverted. The work was dangerous. If the beam shifted suddenly, it could strike a leg or crush a hand.
+
+They waited until the wheel race was lowered.
+
+The first pull did nothing. The second moved the beam a finger's width. The third made the rope creak. The boy from the farm leaned backward, his boots sliding in the mud. Dena took the rope beside him. The chapel man wedged the pole beneath the beam.
+
+"Hold," Oric shouted.
+
+The beam rose.
+
+Water surged through the gap. The wheel turned once, struck the remaining branch and stopped. Oric cursed. They lowered the rope and began again.
+
+This time the branch came free.
+
+The wheel spun, slow at first, then with the steady force of the current. Water ran from the paddles in sheets. Oric stood beside the race, breathing hard.
+
+No one cheered. The farm boy sat down in the mud. The chapel man inspected his palms. The woman with the feverish child had sent help and now had to hurry home.
+
+Oric thanked them one by one.
+
+When he reached Dena, he said, "You are not from here."
+
+"No."
+
+"Yet you took the rope."
+
+"It was there."
+
+"That is not why."
+
+She looked at the water.
+
+"I needed to do something that had an end."
+
+Oric understood enough not to ask more.
+
+---
+
+### XIV. The song in the washhouse
+
+That night, Nella told Dena about the convalescent house.
+
+"It is not a hospital," she said. "It is a place where people go when they are no longer dying but cannot yet return to work. Some stay a week. Some stay through the season. Some never leave."
+
+"Who runs it?"
+
+"A woman called Elinor. Not Sister Elin from the infirmary. This one used to keep the chapel accounts. She knows how to make people obey without shouting."
+
+"Does she remember the men who arrive?"
+
+"She remembers their faces. The names are harder."
+
+"Do they have a list?"
+
+"They have a board in the kitchen. Names, if the men can give them. Otherwise a mark and the place they came from."
+
+Dena thought of the two unclaimed men at Saint Orra's.
+
+"What happens to those who cannot remember?"
+
+"They are given a bed. The valley has no rule that a man must know his own name before he can be fed."
+
+Nella sat down.
+
+"You are looking for a particular man. I understand. But do not think the house is a place where every question has an answer. The people there have been carried through too many doors."
+
+"Did you know someone who worked there?"
+
+"My sister. She washed the bedding. She used to sing while she worked. Her voice was not good, but the men listened."
+
+Dena remembered Sere's story.
+
+"What happened to her?"
+
+"She married a drover and left the valley."
+
+"Do you know the song?"
+
+Nella hummed a few notes. The melody was simple, with a rise at the end of each line. Dena did not recognise it.
+
+"She sang it to make the work go faster," Nella said. "It is about a woman waiting for a boat that does not come."
+
+Dena looked into the fire.
+
+"Did the boat come?"
+
+"In the song, no."
+
+"Then why sing it?"
+
+"Because the woman keeps waiting."
+
+Nella placed another log on the fire.
+
+"Some songs are not about the ending."
+
+---
+
+### XV. The cut in the path
+
+At first light, Dena set out for Bell Hollow.
+
+The path climbed behind the mill and crossed a narrow cut where the rain had carried away the outer edge. A rope had been fixed between two posts. The safe line was marked with white cloth. Dena moved slowly, testing each foothold before putting her weight on it.
+
+Halfway across, she heard a shout.
+
+A man stood on the far side with a handcart. One wheel had slipped into the soft edge. A sack of flour lay in the mud. He was trying to pull the cart backward, but the wheel had caught beneath a root.
+
+"Stop," Dena called.
+
+The man looked up.
+
+"Help me."
+
+"Do not pull."
+
+"I have to get it out."
+
+"You will take the edge with it."
+
+He swore.
+
+Dena reached the far side and examined the cart. The wheel was trapped, but the load was light enough to unload. The man resisted.
+
+"If I leave the sacks, they will get wet."
+
+"If you pull the cart, you may go with them."
+
+He looked at the drop.
+
+The two of them removed the sacks and carried them to firm ground. The cart lifted free with a small shift. One spoke had cracked. The man cursed again, more quietly.
+
+"Where are you taking the flour?" Dena asked.
+
+"Bell Hollow."
+
+"To the convalescent house?"
+
+"To the kitchen."
+
+"Do you know who is there?"
+
+"I know who is hungry."
+
+He introduced himself as Berren. He delivered flour twice a week. The convalescent house paid in coin when it could, in meal when it could not. He had no patience for its accounts, but he kept bringing the flour because his mother had once been carried there.
+
+"Did she recover?" Dena asked.
+
+"She came home."
+
+"Was she able to work?"
+
+"No. She lived another three years."
+
+"Was she cared for?"
+
+Berren tightened the strap on his cart.
+
+"She was fed. Someone sat with her when she was frightened. They washed her. That is more than some houses do."
+
+He looked at Dena's pack.
+
+"You are going there."
+
+"Yes."
+
+"Then take the path behind the chapel. The front gate is often blocked by carts."
+
+"Thank you."
+
+He hesitated.
+
+"Are you looking for someone?"
+
+"My husband."
+
+Berren nodded.
+
+"Then I hope he knows you are coming."
+
+Dena did not answer. She was no longer certain whether hope made the journey easier or merely gave the distance another way to hurt.
+
+---
+
+### XVI. Bell Hollow
+
+Bell Hollow lay in a fold between two low ridges. The valley was wider than Dena expected. A stream ran through it, feeding small fields and a row of cottages. The convalescent house stood on a rise near the old chapel. It had once been a manor storehouse, but its upper floor had been converted into sleeping rooms and its lower hall into a common ward.
+
+A bell hung above the door. It was small and cracked. It rang when the wind moved it.
+
+The yard held a wood cart, a rain barrel and a bench. Two men were splitting kindling. A woman sat in the sun with a blanket over her knees. A boy carried a bowl toward the kitchen.
+
+Dena stood at the gate.
+
+She had imagined this place in every possible way. She had imagined Harl walking out to meet her, leaning against a wall, unable to recognise her, lying in a bed, or being absent. She had imagined a keeper telling her that he had died. She had imagined finding only another record.
+
+Now she had to enter.
+
+A woman came from the house. She was in her fifties, with grey hair tied beneath a linen cap and a firm, unhurried manner.
+
+"You are Dena?"
+
+Dena looked at her.
+
+"Yes."
+
+"I am Elinor. Sister Elin sent word."
+
+"Is he here?"
+
+Elinor did not answer at once.
+
+"We have a man who arrived from Saint Orra's under the name Harlen. He has been with us for some weeks."
+
+Dena gripped the gate.
+
+"Is he alive?"
+
+"Yes."
+
+The valley seemed to go quiet.
+
+"Can I see him?"
+
+"Yes. But you must understand that he has been ill. He may not know you. He may not be able to speak for long."
+
+"I understand."
+
+"You may think you do. Come inside."
+
+---
+
+### XVII. The man by the window
+
+The room was warm. A row of beds stood beside the wall. Some were occupied by men who slept; others by men who sat quietly with their hands folded. A fire burned in a small iron stove. The window had been opened a finger's width.
+
+Elinor led Dena to the last bed.
+
+A man sat with his back against the wall. His hair had been cut unevenly. His beard had grown in patches. His left hand was wrapped in clean linen. His face was thinner than she remembered, and the skin around his eyes had darkened.
+
+He was looking out of the window.
+
+Dena stopped.
+
+She knew the line of his shoulders. She knew the way he held his head when he listened. She knew the scar above his eyebrow, the one she had asked the clerk to describe and no clerk could have described properly.
+
+"Harl."
+
+The man turned.
+
+His eyes moved over her face without recognition.
+
+Dena stepped closer.
+
+"It's me."
+
+He watched her.
+
+"Do you know me?"
+
+He frowned. His lips moved. No sound came.
+
+Elinor placed a chair beside the bed.
+
+"Sit. Do not rush him."
+
+Dena sat.
+
+"Harl, it's Dena. I'm from Oras. I came to bring you home."
+
+The man's gaze shifted to her hands.
+
+He looked at the belt in her lap.
+
+His right hand moved. It stopped halfway, trembling.
+
+Dena placed the belt on the blanket.
+
+"You had this with you."
+
+He touched the leather.
+
+A sound came from his throat.
+
+"Garden."
+
+Dena closed her eyes.
+
+"Yes."
+
+He looked at her again.
+
+"Beans?"
+
+"Yes. The beans are planted when the ground is ready. They are not planted in winter."
+
+He stared at her, then gave a small, uncertain shake of his head.
+
+"Wrong."
+
+A laugh broke out of Dena before she could stop it. It turned into a sob. She covered her mouth.
+
+Harl looked frightened.
+
+She lowered her hand.
+
+"I'm sorry. I am here. You are safe."
+
+He looked at the belt.
+
+"Home?"
+
+"Yes."
+
+He did not speak again.
+
+Elinor stood at the foot of the bed.
+
+"He has good days and bad days. The fever left him weak. He remembers fragments. Sometimes he knows the room. Sometimes he thinks he is still at the slate shed."
+
+"Can he walk?"
+
+"Not yet."
+
+"Can he travel?"
+
+"Not today."
+
+"How long?"
+
+Elinor shook her head.
+
+"We cannot know."
+
+Dena looked at Harl.
+
+"I can wait."
+
+---
+
+### XVIII. The work of staying
+
+Dena remained in Bell Hollow.
+
+The first days were harder than the journey. On the road she had always known what to do next. In the convalescent house, time did not move toward a destination. It moved through meals, washing, sleep, medicine, pain and the slow return of small abilities.
+
+Harl could sit without help for a short time. He could hold a cup with his right hand, though the fingers trembled. He could not stand without support. His left hand remained swollen and painful. The wound had healed badly, and two fingers had lost much of their movement.
+
+He did not remember every day.
+
+Sometimes he knew Dena. Sometimes he called her by his sister's name. Once he asked whether the road crew had come to take him back to the slate shed. Another time he asked for a man named Othen. Dena did not know whether that was someone from the quarry or a name he had heard during the fever.
+
+She did not correct him every time.
+
+Elinor taught her how to help him sit, how to keep the injured hand elevated and how to recognise the moment when exhaustion became confusion. Dena washed the linen, helped prepare food and carried water. She learned the names of the other patients. One had been a charcoal burner. Another had worked on a bridge. A third had no memory of his village and was called Grey by the kitchen staff because his hair had turned almost white.
+
+The house was not peaceful. Men argued over blankets. One refused to eat because he believed the food was poisoned. Another cried at night and called for a brother who had been dead for years. A patient with a broken hip struck a nurse when she tried to turn him. Elinor did not treat these things as moral failures. She treated them as problems that required patience, boundaries and sometimes more hands than the house possessed.
+
+Dena had thought that finding Harl would end the search.
+
+Instead, it began another kind of work.
+
+---
+
+### XIX. The question of return
+
+After a week, Elinor told Dena that Harl might be moved to Oras if a cart could carry him without worsening the hand and leg injuries. The journey would take several days. The roads were still poor. He would need a mattress, support for his arm and someone to watch him through the night.
+
+"Can I take him home?" Dena asked.
+
+"Eventually, perhaps."
+
+"What prevents it now?"
+
+"His strength. The road. The risk of fever returning. The fact that he cannot stand."
+
+"How long?"
+
+"Ask me again in a week."
+
+Dena looked toward the window.
+
+"I have waited months."
+
+"I know."
+
+"Every time someone tells me to wait, the road gets longer."
+
+Elinor did not become defensive.
+
+"Then let me tell you something else. If you take him now and he worsens, you may never forgive yourself. If you leave him here until he is stronger, you may hate the waiting. Neither choice is clean."
+
+"Can he decide?"
+
+"Sometimes. Ask him when he is clear."
+
+That evening, Harl was awake and knew her.
+
+Dena sat beside him.
+
+"Would you like to go home?"
+
+He looked at the window.
+
+"Road?"
+
+"Yes. The road is difficult."
+
+"Work?"
+
+"No. You will not be sent to work."
+
+He looked at his left hand.
+
+"Broken."
+
+"Your hand is injured. It may not recover fully."
+
+He was silent.
+
+"Home?" he asked.
+
+"Yes."
+
+He closed his eyes.
+
+"Garden."
+
+"The garden is there."
+
+He opened his eyes again.
+
+"Wait."
+
+Dena nodded.
+
+"We will wait until you are strong enough."
+
+He seemed relieved. Then his gaze drifted, and he began to speak to someone who was not in the room.
+
+Dena remained beside him.
+
+---
+
+### XX. The names of the living
+
+The convalescent house kept a board in the kitchen. Elinor wrote each patient's name, or the best name they could establish, beside the date of arrival and the place from which they had come. The board was not an official register. It was a practical reminder of who needed medicine, clean bedding, a visitor or a message sent.
+
+Dena began helping with it.
+
+She learned that the man called Grey was probably named Arven, though he could not remember his family name. The charcoal burner was called Rusk, not the Rusk from Vey Hollow, and he had lost two toes to frost. The bridge worker was named Loran. He had a wife in a settlement east of the river, but no one knew whether she had received the message.
+
+Dena wrote the names carefully.
+
+"Why do you do that?" Elinor asked.
+
+"Because someone should."
+
+"Names do not heal."
+
+"No. But they stop a man becoming only the place where he was found."
+
+Elinor considered that.
+
+"Then write clearly."
+
+Dena wrote.
+
+She did not know whether the board would survive the next winter. She did not know whether Harl would regain his strength or whether they would reach Oras before the road closed. But the house had given her a task with a beginning and an end. She could wash a blanket, carry a bowl, write a name, hold a cup while a hand trembled.
+
+She could not restore what had been taken.
+
+She could refuse to let the taking become the only thing remembered.
+
+---
+
+### XXI. A message from the south
+
+A letter arrived from Oras with the relief wagon.
+
+Teren had written in a cramped hand. The river crossing at Rill Ford had reopened for light carts. The quarry had begun a reduced schedule. Othen had refused a second labour transfer until the destination and return terms were stated. Rell had been fined for refusing the first order, but the settlement had paid the fine collectively. The road office had accepted the payment without admitting that the first order was defective.
+
+There was also a line about Harl's house.
+
+The roof had held through the rain. The garden had been cleared. Someone had repaired the gate. Teren did not say who.
+
+Dena read the letter twice.
+
+Harl was awake when she brought it to him.
+
+"Oras," she said.
+
+He watched her.
+
+"The house is standing. The garden is there. The gate has been repaired."
+
+He touched the blanket.
+
+"Who?"
+
+"I don't know. Teren says someone did it."
+
+Harl's brow furrowed.
+
+"Neighbour."
+
+"Perhaps."
+
+He closed his eyes, then opened them again.
+
+"Thank."
+
+"I will."
+
+He looked at her.
+
+"Go?"
+
+"Not yet."
+
+He seemed to understand.
+
+---
+
+### XXII. The price of a bed
+
+The convalescent house was running short of food.
+
+The relief wagon had brought flour, salt and lamp oil, but two carts had been delayed by the washed track. The kitchen reduced the evening portion. The patients complained. One man accused the kitchen staff of keeping food for themselves. Elinor told him that he could inspect the stores if he was able to stand.
+
+He was not.
+
+Dena spoke with Berren, the mill-track flour carrier, when he arrived with another load.
+
+"Can the mill send more?"
+
+"Not without grain."
+
+"Can the village lend some?"
+
+"Some can. Some cannot."
+
+"Then what happens?"
+
+"Then we stretch what we have."
+
+Dena looked at the patients.
+
+"Can the road office help?"
+
+Berren gave a short laugh.
+
+"The road office has meal for the road crews. It has no meal for the men who cannot work."
+
+"Can you sell to the house?"
+
+"If it pays."
+
+"It cannot pay much."
+
+"Then I cannot carry it for free."
+
+Dena knew he was right. He had a mule, a cart and a household. His work was not charity. The convalescent house could not live on the goodness of strangers.
+
+She asked Elinor how much the house owed.
+
+Elinor showed her the account. It was not a great sum, but it was more than Dena could pay. The house had promised payment after the next provincial delivery. The same promise had been made before.
+
+Dena wrote to Teren asking whether Oras could send money. She did not know whether it would arrive in time.
+
+Berren agreed to leave one sack on credit, but only because his mother had been cared for at Bell Hollow. He made the terms clear: the house would pay after the next delivery, and if it could not, he would take a sack of firewood in exchange.
+
+Elinor accepted.
+
+No one called it generosity. It was a bargain with memory in it.
+
+---
+
+### XXIII. The night of the bell
+
+The cracked bell rang after midnight.
+
+Dena woke to the sound of footsteps and a cry from the ward. A patient had fallen from his bed. Another was trying to climb through the window. The kitchen boy had run for Elinor. The fire had burned low, and the room was cold.
+
+Harl was awake.
+
+He was gripping the edge of the bed, breathing quickly.
+
+"Road," he said.
+
+Dena moved beside him.
+
+"You're at Bell Hollow."
+
+"Road."
+
+"You're safe."
+
+He shook his head.
+
+"Cart."
+
+"That was before."
+
+"Water."
+
+"Yes. They brought you water."
+
+His right hand began to tremble.
+
+"Don't leave."
+
+Dena took it.
+
+"I am here."
+
+He looked toward the door.
+
+"Men."
+
+"Other patients. They are being helped."
+
+He tried to stand.
+
+Dena held him back, not with force but with both hands around his shoulders.
+
+"You cannot stand yet."
+
+"Must go."
+
+"No."
+
+His face tightened. For a moment he was not in Bell Hollow. He was in the cart, or the slate shed, or some place that had no name. He pushed at her hand.
+
+She called Elinor.
+
+Together they helped him sit. Elinor spoke slowly, naming the room, the bed, the stove, the window. Dena repeated the names. Harl's breathing gradually slowed.
+
+When he finally lay back, his right hand remained closed around hers.
+
+Elinor checked his pulse and the dressing on his left hand.
+
+"Fever?"
+
+"Not now."
+
+"Could it return?"
+
+"Yes."
+
+Dena looked at Harl.
+
+"What did he remember?"
+
+"Perhaps nothing. Perhaps too much."
+
+Elinor sat beside the bed.
+
+"Some nights will be like this. You cannot prevent every fear by being here."
+
+"I can stay."
+
+"Yes. But you must sleep as well."
+
+Dena looked at the hand holding hers.
+
+"I will sleep when he does."
+
+Elinor did not argue. She brought a blanket and laid it over Dena's shoulders.
+
+The bell moved once more in the wind.
+
+No one in the house slept easily after that.
+
+---
+
+### XXIV. The first step
+
+Three days later, Harl stood.
+
+It was not a triumph. Two attendants held him beneath the arms. His right foot touched the floor. His left leg shook. He remained upright for the time it took Dena to count to four, then sat down hard on the bed.
+
+He was angry.
+
+"Again," he said.
+
+Elinor shook her head.
+
+"Tomorrow."
+
+"Again."
+
+"Tomorrow."
+
+He looked at Dena.
+
+She wanted to tell him that four seconds were enough. She wanted to tell him that he had already crossed a distance no one could measure. She said nothing.
+
+Harl looked at his left hand.
+
+"Useless."
+
+"Not useless," Dena said. "Injured."
+
+He stared at her.
+
+"Same."
+
+"No."
+
+He looked away.
+
+She sat beside him.
+
+"You carried me once when I twisted my ankle on the lower path. You carried a sack of flour for my mother when she could not lift it. You fixed the garden gate with one hand because I had burned mine. I remember those things. Your hand is not the whole of you."
+
+He listened, though she could not tell how much reached him.
+
+"Again," he said.
+
+"Tomorrow," she answered.
+
+He did not argue.
+
+---
+
+### XXV. The question of the road home
+
+When the next week ended, Elinor examined Harl and agreed that he could travel if the weather remained dry and the cart had proper padding. He would need to stop often. His hand would need daily care. The journey could take twice as long as a normal supply run.
+
+Dena asked whether the house could provide a cart.
+
+Elinor said it could not.
+
+Berren offered his wagon, but only after the flour delivery was complete. The miller offered a padded board and two blankets. Mara at the bridge stores sent word that she could arrange a place on the southern supply cart. The people who had met Dena for a single day had become part of the journey, each offering something they could spare without pretending to possess everything.
+
+Harl was told.
+
+"Home?" he asked.
+
+"Yes."
+
+He looked at the window.
+
+"Garden."
+
+"Yes."
+
+He was silent for a long time.
+
+"Slow."
+
+"We will go slowly."
+
+He nodded.
+
+Dena began packing.
+
+She folded the spare linen, wrapped the belt and knife, and placed the infirmary statement inside the packet. She took the list of drivers and the names written by Sister Elin. She would bring the record to Oras, not because it could restore the months that had passed, but because the next family might ask where a man had gone and deserve more than a shrug.
+
+On the morning of departure, Harl sat in a chair by the door. He was dressed in clean clothes. His left hand rested in a sling. He looked at the yard as if it were a road he had not yet decided to take.
+
+Dena knelt before him.
+
+"Are you ready?"
+
+He looked at her.
+
+"Home."
+
+"Yes."
+
+She helped him rise.
+
+The first step took a long time. The second was worse. By the third, he was sweating. They stopped. Elinor brought water. Berren waited with the wagon.
+
+Harl looked toward the gate.
+
+He did not smile.
+
+He did not speak.
+
+He took another step.
+
+---
+
+### XXVI. What the road carries
+
+The wagon left Bell Hollow after midday.
+
+Harl lay on a padded board with blankets beneath his legs. Dena sat beside him. Berren drove slowly, avoiding the deepest ruts. They would reach the mill by evening, then the bridge stores the next day if the weather held.
+
+At the edge of the valley, Elinor stood beside the chapel. She raised one hand. Dena raised hers in return.
+
+Harl watched the houses pass.
+
+"People," he said.
+
+"Yes."
+
+"Names?"
+
+"Elinor. Berren. Oric at the mill. Nella. Pell, who brought you water at Saint Orra's."
+
+He frowned.
+
+"Pell."
+
+"Yes."
+
+He looked at the road.
+
+"Thank."
+
+"I will tell him."
+
+The wagon crossed the stream. The wheel struck a stone, and Harl flinched. Dena steadied his shoulder.
+
+"Slow," he said.
+
+"We are going slowly."
+
+He closed his eyes.
+
+The valley receded behind them. The road ahead remained difficult, but it was no longer an empty line on a map. It carried the names of people who had held a rope, washed a wound, remembered a face, given a bed, delivered flour, and waited for a man to become strong enough to leave.
+
+Dena had gone north to find Harl.
+
+She was bringing him south, but not as the man who had left.
+
+The road had returned a life, not restored it.
+
+That would have to be enough for the first mile.
