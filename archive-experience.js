@@ -382,13 +382,59 @@ function renderPeoplePlus(){
  attachCardEvents(grid);
 }
 function enhanceCard(c,opts){
- const original=baseCardHTML(c,opts);
+ let original=baseCardHTML(c,opts);
+ if(c.canonicalRecord){
+  const tier=c.registryTier==='regional_leader'?'Regional leader':c.registryType==='companion'?'Companion animal':'Canonical character';
+  original=original.replace('<span class="mini-stat">Index '+overall(c)+'</span>','<span class="mini-stat">'+escapeHTML(tier)+'</span>');
+ }
  if(!person(c))return original;
  return original.replace('<article class="card"','<article class="card card-character"')
    .replace('</div><h3>','</div>'+portraitHTML(c,'portrait-card')+'<h3>');
 }
 const baseCardHTML=cardHTML;
 cardHTML=function(c,opts){return enhanceCard(c,opts);};
+const baseRenderRankings=renderRankings;
+renderRankings=function(){
+ const metric=document.getElementById('rankMetric').value,scope=document.getElementById('rankScope').value,count=+document.getElementById('rankCount').value;
+ let list=CARDS.filter(c=>!c.canonicalRecord&&(scope==='all'||c.group===scope));
+ list.sort((a,b)=>statVal(b,metric)-statVal(a,metric)||a.n-b.n);
+ list=list.slice(0,count);
+ const el=document.getElementById('rankList');
+ el.innerHTML=list.map((c,i)=>'<div class="rankrow"><div class="ranknum">'+String(i+1).padStart(2,'0')+'</div><div><div class="rankname">'+escapeHTML(c.title)+'</div><div class="rankmeta">'+escapeHTML(c.kind)+' · '+escapeHTML(c.faction)+'</div></div><div class="rankbar"><i style="--w:'+statVal(c,metric)+'%"></i></div><div class="rankscore">'+statVal(c,metric)+'</div><button class="openbtn" data-open-card="'+c.n+'" style="grid-column:2/-1;justify-self:start;margin-top:-4px">Inspect profile ↗</button></div>').join('')||'<div class="empty">No scored editorial records in this scope.</div>';
+ if(registeredProfileCards.length)el.insertAdjacentHTML('beforeend','<p class="muted" style="font-size:10px">Canonical character records are excluded because the repository does not assign them these editorial ranking scores.</p>');
+ attachCardEvents(el);
+};
+const baseRenderCompareResults=renderCompareResults;
+renderCompareResults=function(){
+ const el=document.getElementById('compareResults'),list=compareIds.map(byId).filter(Boolean);
+ if(list.length<2||!list.some(c=>c.canonicalRecord)){baseRenderCompareResults();return;}
+ const markup=list.map(c=>{
+  const r=c.canonicalRecord||{};
+  const fields=[
+   ['Role / office',r.title||r.role||c.kind],
+   ['Realm / affiliation',c.faction],
+   ['Seat / location',c.locationName||r.locationId],
+   ['Public position',r.publicStance||r.startSummary||r.summary||c.summary],
+   ['Personality',r.personality],
+   ['Attributes',r.attributes],
+   ['Registered capabilities',c.capabilityRegistry]
+  ].filter(([,value])=>value!==undefined&&value!==null&&value!=='').map(([label,value])=>{
+   const detail=typeof value==='object'?JSON.stringify(value,null,2):String(value);
+   return '<div class="field"><h3>'+escapeHTML(label)+'</h3><p>'+escapeHTML(detail)+'</p></div>';
+  }).join('');
+  return '<article class="field"><div class="eyebrow">'+(c.registryType==='companion'?'COMPANION REGISTER':'CANONICAL REGISTER')+'</div><h3>'+escapeHTML(c.title)+'</h3>'+fields+'<button class="openbtn" data-open-card="'+c.n+'">Read full dossier ↗</button></article>';
+ }).join('');
+ el.innerHTML='<div class="eyebrow">Source-backed comparison</div><h3 style="font:26px var(--serif);margin:8px 0 15px">Committed character records</h3><p class="muted">This comparison displays source fields only. No numerical power scores are invented for canonical profiles.</p><div class="grid two">'+markup+'</div>';
+ attachCardEvents(el);
+};
+const baseRefreshGlobal=refreshGlobal;
+refreshGlobal=function(){
+ baseRefreshGlobal();
+ const cards=document.getElementById('statCards'),navCards=document.getElementById('navCardCount'),people=document.getElementById('statPeople');
+ if(cards)cards.textContent=curatedStoryCards.length;
+ if(navCards)navCards.textContent=curatedStoryCards.length;
+ if(people&&registeredProfileCards.length)people.textContent=registeredProfileCards.length;
+};
 const baseRenderDossier=renderDossier;
 renderDossier=function(id){
  baseRenderDossier(id);
@@ -489,6 +535,8 @@ renderPeople=renderPeoplePlus;
 setFacets();
 renderArchivePlus();
 renderPeoplePlus();
+const peopleStatsNote=document.querySelector('#characters .resultline span:last-child');
+if(peopleStatsNote)peopleStatsNote.textContent='Committed character records and source fields; no synthetic power scores.';
 loadCanonicalPeople().then(()=>{
  setFacets();
  renderPeoplePlus();
