@@ -94,9 +94,9 @@ The surviving regional powers develop into distinct empires. The chapter follows
 
 ## Production state
 
-- **Current location:** Part I, Chapter I, Installment 5.
-- **Published Chapter I installments:** 01 — The Measure House; 02 — The River Remembers; 03 — The Measure of Winter; 04 — When the Banks Break; 05 — The Names Beneath the Water.
-- **Verified expanded narrative in this chapter:** 7,648 words in Installment 1, 5,919 words in Installment 2, 4,995 words in Installment 3, and 3,748 words in Installment 4, and 7,074 words in Installment 5, for **29,384 words** across the five committed installments. The full DOCX has not yet been reconciled with these Markdown installments, so no total-book progress figure is claimed.
-- **Current narrative task:** continue Chapter I through the next winter and the widening resistance network; broaden the coalition across forest, highland, river and archive communities; develop the eleven-winter conflict through distinct campaigns, failures, negotiations, political fractures and losses.
+- **Current location:** Part I, Chapter I, Installment 6.
+- **Published Chapter I installments:** 01 — The Measure House; 02 — The River Remembers; 03 — The Measure of Winter; 04 — When the Banks Break; 05 — The Names Beneath the Water; 06 — A Winter of Separate Fires.
+- **Verified expanded narrative in this chapter:** 7,648 words in Installment 1, 5,919 words in Installment 2, 4,995 words in Installment 3, and 3,748 words in Installment 4, and 7,074 words in Installment 5, and 5,154 words in Installment 6, for **34,538 words** across the six committed installments. The full DOCX has not yet been reconciled with these Markdown installments, so no total-book progress figure is claimed.
+- **Current narrative task:** continue Chapter I through the next resistance seasons, widening the network beyond the Oras valley while preserving its local fractures; develop the eleven-winter conflict through distinct campaigns, failures, negotiations, political fractures and losses.
 - **No final-book word count is claimed here.** Existing DOCX material has not yet been reconciled line-by-line with this expanded Markdown source, so it is not counted as verified expanded-manuscript progress.
 
