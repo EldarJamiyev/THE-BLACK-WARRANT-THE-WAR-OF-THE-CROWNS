@@ -1251,7 +1251,8 @@ export const CANON_SETTLEMENTS = [
     polityId: 'skeld',
     tier: 'capital',
     kind: 'Maritime Capital',
-    x: 1990, y: 3040,
+    x: 1816, y: 2906,
+    waterAngleDeg: 225,
     population: 92000,
     garrison: 3400,
     fortLevel: 4,
@@ -1358,6 +1359,12 @@ export const CANON_SETTLEMENTS = [
       if (!anchor.masterId) anchor.masterId = g.masterId;
       if (!anchor.region) anchor.region = g.region;
       if (!anchor.infrastructure) anchor.infrastructure = g.infrastructure;
+      anchor.x = g.x;
+      anchor.y = g.y;
+      if (['river_port', 'alpine_pass', 'coastal', 'port', 'harbor'].includes(g.terrain) || !anchor.terrain) {
+        anchor.terrain = g.terrain;
+      }
+      if (g.waterAngleDeg != null) anchor.waterAngleDeg = g.waterAngleDeg;
       if (g.plateTitle && !anchor.plateTitle) anchor.plateTitle = g.plateTitle;
       if (plate112) {
         anchor.art = plate112;

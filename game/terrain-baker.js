@@ -89,7 +89,12 @@ export const ARCH_SPRITE_PATHS = Object.freeze({
   'watchtower': './assets/sprites/architectural/watchtower.png',
   'boundary-pillar': './assets/sprites/architectural/boundary-pillar.png',
   'army-banner': './assets/sprites/architectural/army-banner.png',
-  'courier-rider': './assets/sprites/architectural/courier-rider.png'
+  'courier-rider': './assets/sprites/architectural/courier-rider.png',
+  'river-port': './assets/sprites/architectural/river-port.png',
+  'coastal-fortress': './assets/sprites/architectural/coastal-fortress.png',
+  'alpine-pass-fort': './assets/sprites/architectural/alpine-pass-fort.png',
+  'walled-citadel-sprawl': './assets/sprites/architectural/walled-citadel-sprawl.png',
+  'estate-village': './assets/sprites/architectural/estate-village.png'
 });
 
 export const BATTLEFIELD_PLATE_PATHS = Object.freeze({
@@ -1014,6 +1019,7 @@ export class TerrainChunkBaker {
 
     const elev = new Float32Array((N + 1) * (N + 1));
     const pol = new Int8Array((N + 1) * (N + 1));
+    const reg = new Int16Array((N + 1) * (N + 1));
     let anyLand = false;
     for (let j = 0; j <= N; j++) {
       const wy = y0 + j * step;
@@ -1025,14 +1031,18 @@ export class TerrainChunkBaker {
         if (e >= 0) {
           anyLand = true;
           pol[idx] = resolvePolityIndexAt(wx, wy);
+          const lid = this.lookupLocationIdAtWorld(wx, wy);
+          reg[idx] = (lid >= 0 && this.world?.locCounty) ? this.world.locCounty[lid] : -1;
         } else {
           pol[idx] = -1;
+          reg[idx] = -1;
         }
       }
     }
 
     const coastSegments = [];
     const borderSegments = [];
+    const countySegments = [];
     if (anyLand) {
       const interp = (va, vb) => {
         const den = vb - va;
@@ -1084,6 +1094,18 @@ export class TerrainChunkBaker {
                   borderSegments.push(bpts[2][0], bpts[2][1], bpts[3][0], bpts[3][1]);
                 }
               }
+            } else {
+              const c00 = reg[i00], c10 = reg[i10], c11 = reg[i11], c01 = reg[i01];
+              if (c00 >= 0 && (c10 !== c00 || c11 !== c00 || c01 !== c00)) {
+                const cpts = [];
+                if (c00 !== c10) cpts.push([wx + step * 0.5, wy]);
+                if (c10 !== c11) cpts.push([wx + step, wy + step * 0.5]);
+                if (c01 !== c11) cpts.push([wx + step * 0.5, wy + step]);
+                if (c00 !== c01) cpts.push([wx, wy + step * 0.5]);
+                if (cpts.length >= 2) {
+                  countySegments.push(cpts[0][0], cpts[0][1], cpts[1][0], cpts[1][1]);
+                }
+              }
             }
           }
         }
@@ -1092,6 +1114,7 @@ export class TerrainChunkBaker {
 
     let coastPath2D = null;
     let borderPath2D = null;
+    let countyPath2D = null;
     if (typeof Path2D !== 'undefined') {
       if (coastSegments.length) {
         coastPath2D = new Path2D();
@@ -1107,15 +1130,22 @@ export class TerrainChunkBaker {
           borderPath2D.lineTo(borderSegments[i + 2], borderSegments[i + 3]);
         }
       }
+      if (countySegments.length) {
+        countyPath2D = new Path2D();
+        for (let i = 0; i < countySegments.length; i += 4) {
+          countyPath2D.moveTo(countySegments[i], countySegments[i + 1]);
+          countyPath2D.lineTo(countySegments[i + 2], countySegments[i + 3]);
+        }
+      }
     }
 
-    const res = { coastSegments, borderSegments, coastPath2D, borderPath2D };
+    const res = { coastSegments, borderSegments, countySegments, coastPath2D, borderPath2D, countyPath2D };
     this.borderChunkCache.set(key, res);
     return res;
   }
 
   /**
-   * Draw razor-sharp anti-aliased vector borders & coastlines at L2-L4 zoom using cached Path2D.
+   * Draw razor-sharp anti-aliased vector borders, subtle county limits & coastlines at L2-L4 zoom using cached Path2D.
    */
   drawChunkVectorBorders(ctx, startCX, endCX, startCY, endCY, isParchment, scale, isTerrain) {
     if (scale < 0.35) return;
@@ -1123,17 +1153,27 @@ export class TerrainChunkBaker {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    const coastStrokeOuter = isParchment ? 'rgba(92, 118, 124, 0.24)' : 'rgba(104, 194, 214, 0.22)';
-    const coastStrokeInner = isParchment ? 'rgba(46, 32, 20, 0.85)' : 'rgba(10, 16, 22, 0.86)';
-    const borderStrokeOuter = isParchment ? 'rgba(138, 92, 46, 0.28)' : 'rgba(218, 186, 116, 0.26)';
-    const borderStrokeInner = isParchment ? 'rgba(54, 34, 22, 0.88)' : 'rgba(12, 15, 21, 0.90)';
+    const coastStrokeOuter = isParchment ? 'rgba(92, 118, 124, 0.28)' : 'rgba(116, 208, 224, 0.28)';
+    const coastStrokeInner = isParchment ? 'rgba(46, 32, 20, 0.85)' : 'rgba(10, 18, 26, 0.88)';
+    const borderStrokeOuter = isParchment ? 'rgba(138, 92, 46, 0.36)' : 'rgba(222, 190, 118, 0.38)';
+    const borderStrokeInner = isParchment ? 'rgba(54, 34, 22, 0.90)' : 'rgba(12, 15, 21, 0.92)';
+    const drawCounties = scale >= 0.48 && !isTerrain;
+    const countyStroke = isParchment ? 'rgba(72, 54, 36, 0.28)' : 'rgba(214, 198, 158, 0.22)';
 
     for (let cy = startCY; cy <= endCY; cy++) {
       for (let cx = startCX; cx <= endCX; cx++) {
         const contours = this.getChunkVectorContours(cx, cy);
+        if (drawCounties && contours.countyPath2D) {
+          ctx.save();
+          ctx.strokeStyle = countyStroke;
+          ctx.lineWidth = Math.max(0.8, 0.95 / scale);
+          ctx.setLineDash([7 / scale, 6 / scale]);
+          ctx.stroke(contours.countyPath2D);
+          ctx.restore();
+        }
         if (contours.coastPath2D) {
           ctx.strokeStyle = coastStrokeOuter;
-          ctx.lineWidth = Math.max(4.5, 5.2 / scale);
+          ctx.lineWidth = Math.max(4.5, 5.4 / scale);
           ctx.stroke(contours.coastPath2D);
           ctx.strokeStyle = coastStrokeInner;
           ctx.lineWidth = Math.max(1.8, 2.0 / scale);
@@ -1141,10 +1181,10 @@ export class TerrainChunkBaker {
         }
         if (contours.borderPath2D && !isTerrain) {
           ctx.strokeStyle = borderStrokeOuter;
-          ctx.lineWidth = Math.max(5.0, 5.8 / scale);
+          ctx.lineWidth = Math.max(5.5, 6.4 / scale);
           ctx.stroke(contours.borderPath2D);
           ctx.strokeStyle = borderStrokeInner;
-          ctx.lineWidth = Math.max(2.0, 2.2 / scale);
+          ctx.lineWidth = Math.max(2.1, 2.3 / scale);
           ctx.stroke(contours.borderPath2D);
         }
       }

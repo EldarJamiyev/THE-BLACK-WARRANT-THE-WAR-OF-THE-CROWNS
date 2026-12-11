@@ -960,6 +960,27 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
   `;
 }
 
+function renderCrimsonWaxSealSVG(inscription = 'GARAMOV · SEAL') {
+  const safeText = esc(String(inscription || 'GARAMOV').slice(0, 18));
+  return `
+    <span class="wax-seal-badge" aria-hidden="true" title="${safeText}">
+      <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="waxGrad" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#c83842"/>
+            <stop offset="58%" stop-color="#8b1b24"/>
+            <stop offset="100%" stop-color="#4e0c12"/>
+          </radialGradient>
+        </defs>
+        <path d="M32 3 L38 7 L45 5 L49 11 L56 12 L57 19 L61 25 L59 32 L61 39 L57 45 L55 52 L48 54 L43 59 L36 58 L32 61 L26 58 L19 59 L14 54 L8 51 L7 44 L3 38 L5 32 L3 25 L7 19 L9 12 L16 11 L20 5 L27 7 Z" fill="url(#waxGrad)" stroke="#38080c" stroke-width="1.5"/>
+        <circle cx="32" cy="32" r="20" fill="none" stroke="#e49a9e" stroke-opacity="0.45" stroke-width="1.4"/>
+        <circle cx="32" cy="32" r="16" fill="#6d121a" stroke="#c8656c" stroke-opacity="0.38" stroke-width="1"/>
+        <path d="M32 19 L36 27 L44 26 L38 33 L41 42 L32 37 L23 42 L26 33 L20 26 L28 27 Z" fill="#e9c894" fill-opacity="0.88"/>
+      </svg>
+    </span>
+  `;
+}
+
 export function renderDilemmaModalHTML(dilemma, sim) {
   if (!dilemma) return '';
   const day = (sim?.state?.meta?.totalDaysElapsed || 0) + 1;
@@ -971,6 +992,7 @@ export function renderDilemmaModalHTML(dilemma, sim) {
       : txt.includes('skeld') ? 'skeld'
       : txt.includes('ordel') ? 'ordel'
       : 'garamov_domain');
+  const sealedBy = dilemma.category ? `${dilemma.category.toUpperCase()} · DAY ${day}` : `DECREE · DAY ${day}`;
   return `
     <div class="dilemma-card" role="dialog" aria-label="${esc(dilemma.title)}">
       <div class="dilemma-banner">
@@ -984,8 +1006,16 @@ export function renderDilemmaModalHTML(dilemma, sim) {
         </div>
       </div>
       <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
-        <div class="vellum-inlay" style="padding:14px 16px;font-size:15px;line-height:1.58;color:#231b13">
-          ${esc(dilemma.summary)}
+        <div class="vellum-inlay decree-letter-vellum" style="padding:14px 16px;font-size:15px;line-height:1.58;color:#231b13">
+          <div class="decree-letter-head">
+            <span>By Sovereign &amp; Chancery Ledger</span>
+            <span>${esc(sealedBy)}</span>
+          </div>
+          <p class="decree-letter-body">${esc(dilemma.summary)}</p>
+          <div class="decree-letter-foot">
+            <span>Witnessed under High Law · 1,010 Canon Annals</span>
+            ${renderCrimsonWaxSealSVG(sealedBy)}
+          </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
           ${(dilemma.choices || []).map(ch => `
@@ -1218,8 +1248,16 @@ export function renderFrontierInterceptionModalHTML(interception, sim = null) {
         </div>
       </div>
       <div class="settlement-content" style="padding:18px;display:flex;flex-direction:column;gap:12px">
-        <div class="vellum-inlay" style="padding:12px 14px;font-size:13.5px;line-height:1.5;color:#231b13">
-          ${esc(rec.summary || 'Watch-station beacons along the 121 border pillars report a foreign column crossing into the Garamov Domain without a sealed Sovereign Permit.')}
+        <div class="vellum-inlay decree-letter-vellum" style="padding:12px 14px;font-size:13.5px;line-height:1.5;color:#231b13">
+          <div class="decree-letter-head">
+            <span>565 km Frontier Watch Dispatch</span>
+            <span>${esc(rec.locationName || 'Frostgate')}</span>
+          </div>
+          <p class="decree-letter-body">${esc(rec.summary || 'Watch-station beacons along the 121 border pillars report a foreign column crossing into the Garamov Domain without a sealed Sovereign Permit.')}</p>
+          <div class="decree-letter-foot">
+            <span>Closed-Frontier Rule · House Garamov</span>
+            ${renderCrimsonWaxSealSVG('BLACK WARRANT')}
+          </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
           ${choices.map(ch => `

@@ -156,10 +156,64 @@ export function computeCurvedEdgeControlPoints(a, b, edge = {}) {
 }
 
 /**
- * Sample a point along the curved cubic Bezier route edge at parameter t in [0..1].
+ * Trace an edge path (either smoothed waypoint polyline or cubic Bezier curve) onto a Canvas2D context or Path2D.
+ */
+export function traceEdgePath(target, a, b, edge = {}) {
+  const wps = edge?.waypoints;
+  if (Array.isArray(wps) && wps.length > 0) {
+    target.moveTo(a.x, a.y);
+    if (wps.length === 1) {
+      target.quadraticCurveTo(wps[0][0], wps[0][1], b.x, b.y);
+      return;
+    }
+    for (let i = 0; i < wps.length; i++) {
+      const curr = wps[i];
+      const next = i < wps.length - 1 ? wps[i + 1] : [b.x, b.y];
+      if (i < wps.length - 1) {
+        const mx = (curr[0] + next[0]) * 0.5;
+        const my = (curr[1] + next[1]) * 0.5;
+        target.quadraticCurveTo(curr[0], curr[1], mx, my);
+      } else {
+        target.quadraticCurveTo(curr[0], curr[1], b.x, b.y);
+      }
+    }
+    return;
+  }
+  const { cp1, cp2 } = computeCurvedEdgeControlPoints(a, b, edge);
+  target.moveTo(a.x, a.y);
+  target.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, b.x, b.y);
+}
+
+/**
+ * Sample a point along the curved route edge (or waypoint spline) at parameter t in [0..1].
  */
 export function sampleEdgeCurve(a, b, edge, t) {
   const clamped = Math.max(0, Math.min(1, t));
+  const wps = edge?.waypoints;
+  if (Array.isArray(wps) && wps.length > 0) {
+    // Evaluate quadratic chains matching traceEdgePath(target, a, b, edge)
+    const segs = [];
+    let sx = a.x;
+    let sy = a.y;
+    for (let i = 0; i < wps.length; i++) {
+      const curr = wps[i];
+      const next = i < wps.length - 1 ? wps[i + 1] : [b.x, b.y];
+      const ex = i < wps.length - 1 ? (curr[0] + next[0]) * 0.5 : b.x;
+      const ey = i < wps.length - 1 ? (curr[1] + next[1]) * 0.5 : b.y;
+      segs.push({ sx, sy, cx: curr[0], cy: curr[1], ex, ey });
+      sx = ex;
+      sy = ey;
+    }
+    const scaled = clamped * segs.length;
+    const idx = Math.min(segs.length - 1, Math.floor(scaled));
+    const lt = Math.max(0, Math.min(1, scaled - idx));
+    const s = segs[idx];
+    const it = 1 - lt;
+    return {
+      x: it * it * s.sx + 2 * it * lt * s.cx + lt * lt * s.ex,
+      y: it * it * s.sy + 2 * it * lt * s.cy + lt * lt * s.ey
+    };
+  }
   const { cp1, cp2 } = computeCurvedEdgeControlPoints(a, b, edge);
   const u = 1 - clamped;
   const tt = clamped * clamped;
@@ -222,7 +276,8 @@ export class ProvinceGraph {
         from: e.to,
         to: e.from,
         target: e.from,
-        curveBend: -(e.curveBend ?? 0.18)
+        curveBend: -(e.curveBend ?? 0.18),
+        waypoints: Array.isArray(e.waypoints) ? [...e.waypoints].reverse() : undefined
       });
 
       // Calibrate strict lower bound for admissible A* heuristic (never overestimates minimum step cost)

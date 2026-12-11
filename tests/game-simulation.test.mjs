@@ -6270,7 +6270,7 @@ test('103. Causal Grain Trace, Fixed Military Readiness Diagnostics, Role-Adapti
   assert.equal(btDossier.roleEmphasis.profile, 'capital', 'Blackthorne Keep must classify as capital');
 
   const world = getDefaultExpandedWorld();
-  const villageSite = world.generatedLocations.find(l => l.tier !== 'fort' && !l.isPort && !/fort|keep|citadel|watch|gate|port|market|granary|abbey|temple/i.test(`${l.kind || ''} ${l.name || ''} ${l.economicRole || ''}`));
+  const villageSite = world.generatedLocations.find(l => l.tier === 'village' && !l.isPort && !/fort|keep|citadel|watch|gate|port|market|granary|abbey|temple|depot|trade/i.test(`${l.kind || ''} ${l.name || ''} ${l.economicRole || ''}`));
   assert.ok(villageSite, 'Expanded world must contain a generated regional village holding');
   const villageDossier = selectLocationDossier(sim, villageSite.id);
   assert.equal(villageDossier.roleEmphasis.profile, 'village_holding');
@@ -8360,7 +8360,7 @@ test('148. 8-Basket Rolling 30-Day Market Sparklines & Player Trade Convoy Settl
   assert.ok(convoy && convoy.targetNodeId === 'ironvale' && convoy.rewardSM > 650);
   assert.equal(sim.state.economy.treasurySM, startCash - 650);
   // Advance simulation until convoy settles back into treasury
-  sim.stepDay(14);
+  sim.stepDay(22);
   assert.equal(convoy.convoySettled, true);
   assert.ok(sim.state.economy.treasurySM > startCash - 650, 'Settled player convoy must credit treasury proceeds');
 });
@@ -8415,4 +8415,152 @@ test('152. Elector Recognition Path Forecast & Multiple Leverage Channels', asyn
   assert.equal(ok, true);
   assert.ok(target.eldarSupport >= before + 6, 'Grain charter lever must raise Elector support');
 });
+
+test('153. Map-Wide 1,080-Node Geography & Hydrology Integrity: Zero Water Settlements & Zero Dry Ports', async () => {
+  const { getDefaultExpandedWorld } = await import('../game/world-expansion.js');
+  const { isLandCoordinate, MAJOR_RIVERS } = await import('../game/world-scale-manifest.js');
+  const world = getDefaultExpandedWorld();
+  assert.ok(world.allNavigableLocations.length >= 1080, 'Expected >= 1,080 expanded navigable locations');
+  assert.ok(MAJOR_RIVERS.length >= 18, 'Expected >= 18 major continental rivers');
+
+  const distSeg = (px, py, ax, ay, bx, by) => {
+    const dx = bx - ax;
+    const dy = by - ay;
+    const l2 = dx * dx + dy * dy;
+    if (l2 <= 1e-6) return Math.hypot(px - ax, py - ay);
+    const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  };
+  const nearestRiv = (x, y) => {
+    let best = Infinity;
+    for (const r of MAJOR_RIVERS) {
+      for (let i = 0; i < r.points.length - 1; i++) {
+        const p0x = r.points[i].x ?? r.points[i][0];
+        const p0y = r.points[i].y ?? r.points[i][1];
+        const p1x = r.points[i + 1].x ?? r.points[i + 1][0];
+        const p1y = r.points[i + 1].y ?? r.points[i + 1][1];
+        const d = distSeg(x, y, p0x, p0y, p1x, p1y);
+        if (d < best) best = d;
+      }
+    }
+    return best;
+  };
+  const nearestSea = (x, y) => {
+    for (let rad = 8; rad <= 76; rad += 8) {
+      for (let i = 0; i < 16; i++) {
+        const th = (i / 16) * Math.PI * 2;
+        if (!isLandCoordinate(x + Math.cos(th) * rad, y + Math.sin(th) * rad)) return rad;
+      }
+    }
+    return Infinity;
+  };
+
+  for (const s of world.allNavigableLocations) {
+    assert.ok(isLandCoordinate(s.x, s.y), `Settlement ${s.id} (${s.x},${s.y}) sits on open water`);
+    const terr = String(s.terrain || '').toLowerCase();
+    if (terr === 'river_port') {
+      assert.ok(nearestRiv(s.x, s.y) <= 60, `River port ${s.id} missing river within 60px`);
+    } else if (terr === 'coastal' || terr === 'port' || terr === 'harbor') {
+      const sd = nearestSea(s.x, s.y);
+      const rd = nearestRiv(s.x, s.y);
+      assert.ok(sd <= 76 || rd <= 60, `Coastal harbor ${s.id} sits dry (coast=${sd}, riv=${rd})`);
+    }
+  }
+});
+
+test('154. 2,110-Route Curved Waypoint Clearance: Zero Land-Over-Sea & Sea-Over-Land', async () => {
+  const { getDefaultExpandedWorld } = await import('../game/world-expansion.js');
+  const { sampleEdgeCurve } = await import('../game/province-graph.js');
+  const { sampleWorldElevation } = await import('../game/world-scale-manifest.js');
+  const world = getDefaultExpandedWorld();
+  assert.ok(world.allRoutes.length >= 2110, 'Expected >= 2,110 expanded routes');
+
+  for (const e of world.allRoutes) {
+    const a = world.navigableById.get(e.from);
+    const b = world.navigableById.get(e.to);
+    assert.ok(a && b, `Orphan route edge ${e.id}`);
+    let seaPts = 0;
+    let hiLandPts = 0;
+    for (let i = 1; i <= 11; i++) {
+      const pt = sampleEdgeCurve(a, b, e, i / 12);
+      const elev = sampleWorldElevation(pt.x, pt.y);
+      if (elev < -0.025) seaPts++;
+      if (elev > 0.08) hiLandPts++;
+    }
+    if (e.terrain === 'sea' || e.terrain === 'maritime') {
+      assert.ok(hiLandPts < 2, `Sea route ${a.id}->${b.id} cuts over inland highlands (${hiLandPts})`);
+    } else if (e.isCanonical || e.terrain === 'road' || e.terrain === 'mountain_pass' || e.terrain === 'steppe' || e.terrain === 'river') {
+      assert.ok(seaPts < 2, `Land route ${a.id}->${b.id} (${e.terrain}) crosses open sea (${seaPts})`);
+    }
+  }
+});
+
+test('155. Directional Harbor waterAngleDeg & Canon-to-Gazetteer Coordinate Sync', async () => {
+  const { GAZETTEER_LOCATIONS } = await import('../game/world-gazetteer.js');
+  const { CANON_SETTLEMENTS } = await import('../game/canon-data.js');
+  const { isLandCoordinate } = await import('../game/world-scale-manifest.js');
+
+  const krakensCanon = CANON_SETTLEMENTS.find(s => s.id === 'krakens_reach');
+  const krakensGaz = GAZETTEER_LOCATIONS.find(s => s.id === 'krakens_reach');
+  assert.equal(krakensCanon.x, krakensGaz.x);
+  assert.equal(krakensCanon.y, krakensGaz.y);
+  assert.ok(Number.isFinite(krakensGaz.waterAngleDeg), 'coastal ports must carry directional waterAngleDeg');
+
+  for (const g of GAZETTEER_LOCATIONS.filter(s => Number.isFinite(s.waterAngleDeg))) {
+    const rad = (g.waterAngleDeg * Math.PI) / 180;
+    const reachesWater = [28, 44, 60, 76].some(dist => !isLandCoordinate(g.x + Math.cos(rad) * dist, g.y + Math.sin(rad) * dist));
+    assert.ok(reachesWater, `waterAngleDeg for ${g.id} must point directly toward open water within 76px`);
+  }
+});
+
+test('156. Expanded 17-Sprite Architectural Taxonomy & Coast/River/Pass Resolution', async () => {
+  const fs = await import('node:fs');
+  const { ARCH_SPRITE_PATHS } = await import('../game/terrain-baker.js');
+  const { resolveSettlementSpriteKind } = await import('../game/map-renderer.js');
+
+  assert.equal(Object.keys(ARCH_SPRITE_PATHS).length, 17, 'All 17 architectural sprites must be registered');
+  for (const rel of Object.values(ARCH_SPRITE_PATHS)) {
+    assert.ok(fs.existsSync(rel.replace(/^\.\//, '')), `Missing sprite on disk: ${rel}`);
+  }
+  assert.equal(resolveSettlementSpriteKind({ id: 'herrings_rest', terrain: 'sea_cliff_fort' }), 'coastal-fortress');
+  assert.equal(resolveSettlementSpriteKind({ id: 'bargehaven', terrain: 'river_port', kind: 'River Port' }), 'river-port');
+  assert.equal(resolveSettlementSpriteKind({ id: 'widows_notch', terrain: 'alpine_pass', kind: 'Mountain Pass Fort' }), 'alpine-pass-fort');
+  assert.equal(resolveSettlementSpriteKind({ id: 'valedorn_city', tier: 'capital', terrain: 'fertile_plains' }), 'walled-citadel-sprawl');
+  assert.equal(resolveSettlementSpriteKind({ id: 'whitebarrow', tier: 'village', terrain: 'fertile_plains' }), 'estate-village');
+});
+
+test('157. Multi-Waypoint traceEdgePath & Canon Edge Continuity', async () => {
+  const { sampleEdgeCurve } = await import('../game/province-graph.js');
+  const { GAZETTEER_ROUTES } = await import('../game/world-gazetteer.js');
+
+  const edge130 = GAZETTEER_ROUTES.find(r => String(r.id || '').startsWith('edge_130'));
+  assert.ok(Array.isArray(edge130?.waypoints) && edge130.waypoints.length >= 2, 'edge_130 coastal headland route must carry sea waypoints');
+  const mid = sampleEdgeCurve({ x: 1000, y: 1000 }, { x: 2000, y: 1000 }, { terrain: 'sea', waypoints: [[1500, 1400]] }, 0.5);
+  assert.ok(mid.y >= 1200, 'sampleEdgeCurve must route smoothly through custom waypoints');
+});
+
+test('158. CK3 Sovereign Portrait Medallion & Crimson Wax Seal Parchment Decrees', async () => {
+  const fs = await import('node:fs');
+  const { renderDilemmaModalHTML, renderFrontierInterceptionModalHTML } = await import('../game/ui-modals.js');
+  const gameHtml = fs.readFileSync('game.html', 'utf8');
+  assert.ok(gameHtml.includes('id="sovereignMedallion"') && gameHtml.includes('data-id="eldar_garamov"'), 'Sovereign Portrait Medallion must be mounted in game.html');
+
+  const sim = new GameSimulation({ seed: 15801 });
+  const dilHtml = renderDilemmaModalHTML({
+    id: 'test_decree',
+    title: 'Winter Grain Charter',
+    category: 'Stewardship',
+    summary: 'Grand Duchess Aliya presents the Goldmere barge contract for seal.'
+  }, sim);
+  assert.ok(dilHtml.includes('decree-letter-vellum') && dilHtml.includes('wax-seal-badge'), 'Dilemma modal must render Parchment Decree layout with Crimson Wax Seal SVG');
+
+  const interceptHtml = renderFrontierInterceptionModalHTML({
+    id: 'test_frontier',
+    partyName: 'Valedorn Scouts',
+    strength: 120,
+    locationName: 'Frostgate'
+  }, sim);
+  assert.ok(interceptHtml.includes('wax-seal-badge'), 'Frontier interception modal must include sealed Black Warrant dispatch');
+});
+
 

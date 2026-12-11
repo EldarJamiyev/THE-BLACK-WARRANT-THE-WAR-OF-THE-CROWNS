@@ -289,26 +289,83 @@ for (let py = 0; py < H; py++) {
   }
 }
 
-// Single delicate thermal micro-pass (smooths 1-pixel stair steps without dulling alpine ridges!)
+// Multi-pass thermal/hydraulic micro-erosion (carves crisp gullies & valley floors while keeping alpine peaks sharp)
 let bufA = new Float32Array(demFloat);
 let bufB = new Float32Array(demFloat);
-for (let py = 1; py < H - 1; py++) {
-  const row = py * W;
-  for (let px = 1; px < W - 1; px++) {
-    const idx = row + px;
-    const h = bufA[idx];
-    if (h <= 0.025) {
-      bufB[idx] = h;
-      continue;
+for (let pass = 0; pass < 4; pass++) {
+  const talus = 0.012;
+  for (let py = 1; py < H - 1; py++) {
+    const row = py * W;
+    for (let px = 1; px < W - 1; px++) {
+      const idx = row + px;
+      const h = bufA[idx];
+      if (h <= 0.025) {
+        bufB[idx] = h;
+        continue;
+      }
+      const n1 = bufA[idx - 1], n2 = bufA[idx + 1], n3 = bufA[idx - W], n4 = bufA[idx + W];
+      const avg = (n1 + n2 + n3 + n4) * 0.25;
+      const minN = Math.min(n1, n2, n3, n4);
+      const slope = h - minN;
+      // Gently diffuse scree slopes exceeding talus threshold + soften 1px noise
+      const erode = slope > talus ? (slope - talus) * 0.22 : 0;
+      bufB[idx] = h * 0.88 + avg * 0.12 - erode;
     }
-    const avg = (bufA[idx - 1] + bufA[idx + 1] + bufA[idx - W] + bufA[idx + W]) * 0.25;
-    bufB[idx] = h * 0.90 + avg * 0.10;
+  }
+  bufA.set(bufB);
+}
+demFloat.set(bufA);
+
+// Fast 2-pass Chamfer Euclidean-like Coastal Distance Field (0..127 sea distance -> 128 shoreline -> 255 deep inland)
+const INF = 1e6;
+const seaDist = new Float32Array(W * H);
+const landDist = new Float32Array(W * H);
+for (let i = 0; i < W * H; i++) {
+  const land = demFloat[i] >= 0;
+  seaDist[i] = land ? 0 : INF;
+  landDist[i] = land ? INF : 0;
+}
+const chamfer = (arr) => {
+  for (let y = 1; y < H - 1; y++) {
+    const r = y * W;
+    for (let x = 1; x < W - 1; x++) {
+      const i = r + x;
+      let v = arr[i];
+      if (v === 0) continue;
+      v = Math.min(v, arr[i - 1] + 1.0, arr[i - W] + 1.0, arr[i - W - 1] + 1.414, arr[i - W + 1] + 1.414);
+      arr[i] = v;
+    }
+  }
+  for (let y = H - 2; y >= 1; y--) {
+    const r = y * W;
+    for (let x = W - 2; x >= 1; x--) {
+      const i = r + x;
+      let v = arr[i];
+      if (v === 0) continue;
+      v = Math.min(v, arr[i + 1] + 1.0, arr[i + W] + 1.0, arr[i + W + 1] + 1.414, arr[i + W - 1] + 1.414);
+      arr[i] = v;
+    }
+  }
+};
+chamfer(seaDist);
+chamfer(landDist);
+
+const coastU8 = new Uint8Array(W * H);
+const maxShelfPx = 56.0;
+for (let i = 0; i < W * H; i++) {
+  if (demFloat[i] < 0) {
+    const t = Math.max(0, Math.min(1, seaDist[i] / maxShelfPx));
+    coastU8[i] = Math.max(0, Math.min(127, Math.round(127 - t * 127)));
+  } else {
+    const t = Math.max(0, Math.min(1, landDist[i] / maxShelfPx));
+    coastU8[i] = Math.max(128, Math.min(255, Math.round(128 + t * 127)));
   }
 }
-demFloat.set(bufB);
 
 const demOutName = `world-dem-${W}x${H}.f32`;
 const maskOutName = `world-masks-${W}x${H}.rgba`;
+const coastOutName = `world-coast-${W}x${H}.u8`;
 fs.writeFileSync(path.join(OUT_DIR, demOutName), Buffer.from(demFloat.buffer));
 fs.writeFileSync(path.join(OUT_DIR, maskOutName), Buffer.from(maskRGBA.buffer));
-console.log(`Exported v4 sculpted alpine ${W}x${H} DEM (${demFloat.byteLength} B) -> ${OUT_DIR}`);
+fs.writeFileSync(path.join(OUT_DIR, coastOutName), Buffer.from(coastU8.buffer));
+console.log(`Exported v5 sculpted+eroded+coastal ${W}x${H} DEM (${demFloat.byteLength} B) -> ${OUT_DIR}`);

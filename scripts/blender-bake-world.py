@@ -70,7 +70,9 @@ TILE_PX = 1024
 ALL_SPRITE_KINDS = [
     'blackthorne-keep', 'imperial-capital', 'ancient-ruin', 'fortress-crossing',
     'walled-city', 'stone-bridge', 'harbor-port', 'steppe-ordu',
-    'watchtower', 'boundary-pillar', 'army-banner', 'courier-rider'
+    'watchtower', 'boundary-pillar', 'army-banner', 'courier-rider',
+    'river-port', 'coastal-fortress', 'alpine-pass-fort',
+    'walled-citadel-sprawl', 'estate-village'
 ]
 
 
@@ -681,31 +683,134 @@ def build_procedural_sprite(kind, mats):
             add_box(bm_ember, (sx, -0.34, 0.70), (0.04, 0.04, 0.06))
 
     elif kind == 'harbor-port':
-        # Stepped stone quay + sunlit cobble harbor apron + timber jetty + breakwater + lighthouse + galley
-        add_box(bm_basalt, (-0.12, -0.02, 0.10), (1.68, 1.36, 0.20))
-        add_box(bm_stone, (-0.12, -0.02, 0.22), (1.58, 1.24, 0.08))
-        add_box(bm_stone, (-0.18, -0.28, 0.27), (1.52, 0.64, 0.08))
-        add_box(bm_stone, (0.56, 0.10, 0.27), (0.38, 1.16, 0.08))
-        # Timber landing jetty along inner slipway
-        for pj in range(6):
-            add_box(bm_timber, (-0.10 + pj * 0.11, 0.10, 0.27), (0.09, 0.42, 0.05))
+        # Directional coastal harbor: stone breakwater quay at -X, long timber pier & moored caravel jutting +X seaward
+        add_box(bm_basalt, (-0.36, 0.0, 0.10), (1.06, 1.38, 0.20))
+        add_box(bm_stone, (-0.36, 0.0, 0.22), (0.98, 1.26, 0.08))
+        # Breakwater arm & cobblestone cargo wharf
+        add_box(bm_stone, (0.28, -0.34, 0.14), (1.18, 0.34, 0.22))
+        add_box(bm_stone, (-0.18, 0.42, 0.18), (0.68, 0.36, 0.18))
+        # Long timber jetty jutting +X into water
+        add_box(bm_timber, (0.48, 0.04, 0.18), (0.94, 0.28, 0.06))
+        for px_pil in (0.14, 0.38, 0.62, 0.86):
+            add_cyl(bm_timber, (px_pil, -0.09, 0.12), 0.032, 0.032, 0.24, segs=6)
+            add_cyl(bm_timber, (px_pil, 0.17, 0.12), 0.032, 0.032, 0.24, segs=6)
         # Lighthouse tower + lantern cage + glowing beacon + cupola
-        add_cyl(bm_basalt, (-0.60, 0.06, 0.36), 0.28, 0.24, 0.32, segs=12)
-        add_cyl(bm_stone, (-0.60, 0.06, 0.86), 0.23, 0.16, 0.76, segs=12)
-        add_cyl(bm_gold, (-0.60, 0.06, 1.28), 0.21, 0.21, 0.08, segs=12)
-        add_cyl(bm_ember, (-0.60, 0.06, 1.40), 0.13, 0.13, 0.18, segs=10)
-        add_cyl(bm_roof, (-0.60, 0.06, 1.60), 0.24, 0.01, 0.26, segs=12)
-        # Harbor crane + merchant warehouse
-        add_box(bm_timber, (0.06, -0.16, 0.56), (0.07, 0.07, 0.56))
-        add_box(bm_timber, (0.20, -0.16, 0.80), (0.44, 0.06, 0.06), rot_y=-0.32)
-        add_box(bm_stone, (-0.16, 0.28, 0.40), (0.52, 0.38, 0.34))
-        add_box(bm_roof, (-0.16, 0.28, 0.62), (0.58, 0.44, 0.14))
-        # Moored timber galley + mast + yard + sail + bollards
-        add_box(bm_timber, (0.18, 0.46, 0.22), (0.76, 0.24, 0.16))
-        add_cyl(bm_timber, (0.18, 0.46, 0.62), 0.03, 0.025, 0.68, segs=8)
-        add_fluttering_banner(bm_banner, 0.18, 0.46, 0.72, length=0.38, height=0.26, thick=0.018, segs=6)
-        for bx in (-0.75, -0.35, 0.05, 0.45):
-            add_cyl(bm_iron, (bx, -0.52, 0.33), 0.035, 0.04, 0.09, segs=8)
+        add_cyl(bm_basalt, (-0.56, -0.36, 0.34), 0.26, 0.22, 0.28, segs=12)
+        add_cyl(bm_stone, (-0.56, -0.36, 0.80), 0.21, 0.15, 0.72, segs=12)
+        add_cyl(bm_gold, (-0.56, -0.36, 1.20), 0.19, 0.19, 0.07, segs=12)
+        add_cyl(bm_ember, (-0.56, -0.36, 1.32), 0.12, 0.12, 0.16, segs=10)
+        add_cyl(bm_roof, (-0.56, -0.36, 1.50), 0.22, 0.01, 0.24, segs=12)
+        # Pivoting crane + customs warehouse on landward side (-X)
+        add_box(bm_timber, (-0.12, -0.14, 0.50), (0.065, 0.065, 0.52))
+        add_box(bm_timber, (0.04, -0.14, 0.72), (0.42, 0.055, 0.055), rot_y=-0.34)
+        add_box(bm_stone, (-0.42, 0.28, 0.40), (0.56, 0.42, 0.34))
+        add_box(bm_roof, (-0.42, 0.28, 0.62), (0.62, 0.48, 0.15))
+        # Moored sea-galley alongside the +X pier with twin masts & banner sail
+        add_box(bm_timber, (0.52, 0.36, 0.14), (0.76, 0.22, 0.16))
+        add_cyl(bm_timber, (0.52, 0.36, 0.54), 0.03, 0.024, 0.68, segs=8)
+        add_fluttering_banner(bm_banner, 0.52, 0.36, 0.62, length=0.38, height=0.28, thick=0.018, segs=6)
+
+    elif kind == 'river-port':
+        # Ordel/Valedorn inland river-barge quay: stone canal embankment + flat-bottomed river barge + customs granary + crane (26+ parts)
+        add_box(bm_basalt, (-0.14, 0.0, 0.09), (1.58, 1.12, 0.18))
+        add_box(bm_stone, (-0.14, 0.0, 0.20), (1.50, 1.04, 0.08))
+        for wx_bol in (-0.70, -0.25, 0.20, 0.52):
+            add_cyl(bm_iron, (wx_bol, 0.46, 0.29), 0.035, 0.04, 0.10, segs=8)
+        # Timber river-landing deck & cargo sacks/barrels
+        add_box(bm_timber, (0.04, 0.36, 0.22), (1.16, 0.26, 0.05))
+        add_box(bm_stone, (-0.36, -0.20, 0.44), (0.74, 0.48, 0.42))
+        add_box(bm_roof, (-0.36, -0.20, 0.72), (0.80, 0.54, 0.18))
+        add_box(bm_timber, (0.32, -0.18, 0.38), (0.42, 0.36, 0.30))
+        add_box(bm_roof, (0.32, -0.18, 0.58), (0.46, 0.40, 0.14))
+        add_box(bm_gold, (-0.36, -0.45, 0.38), (0.16, 0.04, 0.22))
+        # Pivot crane & flat river barge with slatted grain crates
+        add_box(bm_timber, (0.04, 0.14, 0.50), (0.06, 0.06, 0.52))
+        add_box(bm_timber, (0.18, 0.14, 0.72), (0.40, 0.05, 0.05), rot_y=-0.30)
+        add_box(bm_timber, (0.16, 0.62, 0.11), (0.94, 0.28, 0.10))
+        add_box(bm_timber, (0.04, 0.62, 0.20), (0.44, 0.20, 0.12))
+        add_fluttering_banner(bm_banner, 0.52, 0.62, 0.44, length=0.28, height=0.14)
+        add_box(bm_iron, (0.52, 0.62, 0.30), (0.03, 0.03, 0.44))
+
+    elif kind == 'coastal-fortress':
+        # Battered basalt sea-cliff citadel + heavy curtain wall + iron boom tower + sea-beacon (28+ parts)
+        add_cyl(bm_basalt, (0, 0, 0.12), 0.96, 0.86, 0.24, segs=8)
+        add_box(bm_basalt, (0, 0, 0.30), (1.38, 1.38, 0.16))
+        add_box(bm_stone, (0, 0, 0.52), (1.16, 1.16, 0.34))
+        add_crenellations_rect(bm_stone, 0, 0, 0.72, 1.12, 1.12, step=0.22)
+        for sx in (-0.54, 0.54):
+            for sy in (-0.54, 0.54):
+                add_cyl(bm_basalt, (sx, sy, 0.56), 0.20, 0.17, 0.52, segs=10)
+                add_cyl(bm_roof, (sx, sy, 0.90), 0.22, 0.02, 0.22, segs=10)
+        # Tall lighthouse keep + blazing brazier + heraldic pennant
+        add_cyl(bm_stone, (0.04, 0.04, 0.96), 0.32, 0.25, 0.72, segs=10)
+        add_cyl(bm_obsidian, (0.04, 0.04, 1.35), 0.27, 0.28, 0.10, segs=10)
+        add_cyl(bm_ember, (0.04, 0.04, 1.46), 0.13, 0.06, 0.16, segs=8)
+        add_box(bm_gold, (-0.36, 0.04, 1.08), (0.03, 0.03, 0.46))
+        add_fluttering_banner(bm_banner, -0.34, 0.04, 1.20, length=0.34, height=0.16)
+
+    elif kind == 'alpine-pass-fort':
+        # High crag stone shoulders flanking narrow defile arch + iron portcullis + beacon watchtower (28+ parts)
+        add_box(bm_basalt, (-0.56, 0, 0.22), (0.68, 1.24, 0.44))
+        add_box(bm_basalt, (0.56, 0, 0.22), (0.68, 1.24, 0.44))
+        add_box(bm_obsidian, (0, 0, 0.08), (1.68, 1.06, 0.16))
+        for sx in (-0.46, 0.46):
+            add_cyl(bm_stone, (sx, -0.06, 0.76), 0.26, 0.22, 0.74, segs=8)
+            add_cyl(bm_roof, (sx, -0.06, 1.24), 0.28, 0.02, 0.30, segs=8)
+            add_cyl(bm_gold, (sx, -0.06, 1.43), 0.03, 0.01, 0.12, segs=6)
+        add_box(bm_stone, (0, 0, 0.76), (0.76, 0.36, 0.28))
+        add_crenellations_rect(bm_stone, 0, 0, 0.92, 0.72, 0.34, step=0.16)
+        add_box(bm_timber, (0, -0.18, 0.80), (0.70, 0.10, 0.18))
+        for bx in (-0.12, -0.04, 0.04, 0.12):
+            add_box(bm_iron, (bx, -0.16, 0.38), (0.028, 0.028, 0.40))
+        add_cyl(bm_obsidian, (0, 0.24, 0.98), 0.14, 0.16, 0.14, segs=8)
+        add_cyl(bm_ember, (0, 0.24, 1.08), 0.09, 0.04, 0.12, segs=8)
+        add_fluttering_banner(bm_banner, -0.44, -0.06, 1.38, length=0.30, height=0.15)
+
+    elif kind == 'walled-citadel-sprawl':
+        # EU5 medieval city metropolis: polygonal curtain ring + outer burgh houses + nave + spire (38+ parts)
+        add_box(bm_basalt, (0, 0, 0.06), (2.10, 2.10, 0.12))
+        add_box(bm_stone, (0, 0, 0.14), (1.58, 1.58, 0.08))
+        for sx in (-0.64, 0.0, 0.64):
+            for sy in (-0.64, 0.64):
+                add_cyl(bm_stone, (sx, sy, 0.38), 0.14, 0.12, 0.42, segs=8)
+                add_cyl(bm_roof, (sx, sy, 0.66), 0.16, 0.015, 0.20, segs=8)
+        add_box(bm_stone, (0, -0.64, 0.34), (1.26, 0.10, 0.30))
+        add_box(bm_stone, (0, 0.64, 0.34), (1.26, 0.10, 0.30))
+        add_box(bm_stone, (-0.64, 0, 0.34), (0.10, 1.26, 0.30))
+        add_box(bm_stone, (0.64, 0, 0.34), (0.10, 1.26, 0.30))
+        # High guildhall & cathedral spire
+        add_box(bm_stone, (-0.06, 0.08, 0.48), (0.58, 0.42, 0.56))
+        add_box(bm_roof, (-0.06, 0.08, 0.84), (0.64, 0.48, 0.20))
+        add_cyl(bm_stone, (0.28, -0.18, 0.72), 0.14, 0.11, 0.96, segs=8)
+        add_cyl(bm_gold, (0.28, -0.18, 1.32), 0.14, 0.01, 0.34, segs=8)
+        # Extramural burgher quarter roofs surrounding walls
+        for bx, by, bw, bh, ang in [
+            (-0.88, -0.44, 0.24, 0.18, 0.18), (-0.88, 0.24, 0.26, 0.20, -0.12),
+            (0.88, -0.36, 0.24, 0.18, -0.22), (0.86, 0.38, 0.22, 0.22, 0.15),
+            (-0.42, -0.88, 0.26, 0.18, 0.06), (0.36, -0.88, 0.24, 0.18, -0.08),
+            (-0.28, 0.88, 0.24, 0.18, -0.14), (0.44, 0.86, 0.24, 0.18, 0.20)
+        ]:
+            add_box(bm_timber, (bx, by, 0.18), (bw, bh, 0.20), rot_z=ang)
+            add_box(bm_roof, (bx, by, 0.32), (bw + 0.03, bh + 0.03, 0.11), rot_z=ang)
+        add_fluttering_banner(bm_banner, 0.06, 0.08, 1.12, length=0.32, height=0.16)
+
+    elif kind == 'estate-village':
+        # Rural manor hall + chapel bellcote + 4 timber cottages + well + granary loft (25+ parts)
+        add_box(bm_basalt, (0, 0, 0.05), (1.62, 1.48, 0.10))
+        add_box(bm_stone, (-0.12, 0.18, 0.28), (0.58, 0.38, 0.34))
+        add_box(bm_roof, (-0.12, 0.18, 0.52), (0.64, 0.44, 0.18))
+        add_cyl(bm_stone, (0.32, 0.28, 0.44), 0.12, 0.10, 0.62, segs=6)
+        add_cyl(bm_roof, (0.32, 0.28, 0.82), 0.14, 0.01, 0.22, segs=6)
+        for vx, vy, vw, vh, ang in [
+            (-0.48, -0.28, 0.34, 0.24, 0.22),
+            (0.08, -0.34, 0.36, 0.24, -0.14),
+            (0.46, -0.18, 0.28, 0.26, 0.35),
+            (-0.46, 0.36, 0.28, 0.22, -0.25)
+        ]:
+            add_box(bm_timber, (vx, vy, 0.18), (vw, vh, 0.20), rot_z=ang)
+            add_box(bm_roof, (vx, vy, 0.32), (vw + 0.04, vh + 0.04, 0.12), rot_z=ang)
+        add_cyl(bm_stone, (-0.08, -0.06, 0.14), 0.10, 0.10, 0.14, segs=10)
+        add_box(bm_roof, (-0.08, -0.06, 0.28), (0.18, 0.18, 0.08))
 
     elif kind == 'steppe-ordu':
         # Raised stone terrace + monumental golden-domed Khagan ger + 4 clan yurts + carved arch (27+ parts)
@@ -869,7 +974,7 @@ def render_architectural_sprites(samples=48):
             if o.name in bpy.data.objects:
                 bpy.data.objects.remove(o, do_unlink=True)
 
-    sheet_path = os.path.join(SCRATCH_DIR, '_preview_sheet_v3.png')
+    sheet_path = os.path.join(SCRATCH_DIR, '_preview_sheet_v4.png')
     build_sprite_contact_sheet(SPRITES_DIR, ALL_SPRITE_KINDS, sheet_path, cell_px=256)
     print(f'Saved sprite contact sheet -> {sheet_path}')
 

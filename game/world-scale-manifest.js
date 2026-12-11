@@ -216,14 +216,24 @@ export const MAJOR_RIVERS = Object.freeze([
     ]
   },
   {
+    id: 'ordel_delta_barge_channel',
+    name: 'Bargehaven Eastern Estuary Arm',
+    points: [
+      { x: 11420, y: 5620, w: 6.0 },
+      { x: 11935, y: 5852, w: 8.5 }, // Five-Mouths Port Quay
+      { x: 12548, y: 5860, w: 10.0 }, // Bargehaven Rope-Yards
+      { x: 12660, y: 5940, w: 11.5 }  // Eastern Delta Coast Mouth
+    ]
+  },
+  {
     id: 'grimwater_torrent',
     name: 'Grimwater Alpine River',
     points: [
       { x: 5540, y: 2680, w: 2.0 }, // Night's Crown Glacier
-      { x: 5410, y: 3120, w: 3.5 }, // Blackthorne Keep Gorge
-      { x: 5180, y: 3420, w: 5.0 }, // Grimwater Ford
-      { x: 4720, y: 3680, w: 6.5 }, // Greybridge Bastion
-      { x: 3820, y: 3940, w: 8.5 }  // Western Fjord Outlet
+      { x: 5220, y: 3060, w: 3.5 }, // Greybridge Bastion
+      { x: 5005, y: 2972, w: 5.0 }, // Keld's Ford Crossing
+      { x: 4580, y: 3360, w: 6.5 }, // Western Garam Escarpment
+      { x: 3526, y: 3770, w: 9.0 }  // Western Fjord Sea Outlet
     ]
   },
   {
@@ -234,6 +244,105 @@ export const MAJOR_RIVERS = Object.freeze([
       { x: 7350, y: 4620, w: 6.5 },
       { x: 7780, y: 5180, w: 7.5 },
       { x: 8420, y: 4980, w: 8.5 }
+    ]
+  },
+  {
+    id: 'valedorn_crown_river',
+    name: 'Crownwater River',
+    points: [
+      { x: 7060, y: 3220, w: 2.2 }, // Northern Crownland Ridge
+      { x: 7170, y: 3569, w: 3.8 }, // Crownbridge Span
+      { x: 7075, y: 4030, w: 5.2 }, // Valedorn Citadel Moat
+      { x: 7350, y: 4620, w: 6.5 }  // Joins Great Ordel at Blackfen
+    ]
+  },
+  {
+    id: 'kings_reach_river',
+    name: 'Westcrown Barge River',
+    points: [
+      { x: 5460, y: 3910, w: 2.5 }, // Ironvale Piedmont Spring
+      { x: 5623, y: 4011, w: 4.5 }, // King's Reach River-Quay
+      { x: 6260, y: 4466, w: 5.8 }, // Moat Ashcombe Causeway
+      { x: 6680, y: 4480, w: 6.5 }  // Feeds Blackfen Bayou
+    ]
+  },
+  {
+    id: 'avarran_cloud_river',
+    name: 'Cloudwater Gorge River',
+    points: [
+      { x: 4580, y: 4340, w: 2.5 }, // Grey Pass Meltwater
+      { x: 4015, y: 4669, w: 4.2 }, // Cloudbridge Viaducts
+      { x: 3560, y: 4640, w: 6.0 }, // Lower Avarra Gorge
+      { x: 2840, y: 4580, w: 8.2 }  // Cliffhaven Sound Sea Mouth
+    ]
+  },
+  {
+    id: 'ashen_scholars_river',
+    name: 'Aurevan Scholar River',
+    points: [
+      { x: 5120, y: 4920, w: 2.5 }, // Ashen High Plateau
+      { x: 4813, y: 5360, w: 4.2 }, // Scholars' Ford Paper Mills
+      { x: 4360, y: 5720, w: 6.2 }, // Aurevannis Canal Basin
+      { x: 3610, y: 6065, w: 8.5 }  // Copperhaven Southern Bay Mouth
+    ]
+  },
+  {
+    id: 'veyrmark_silver_river',
+    name: 'Silvercross River',
+    points: [
+      { x: 10460, y: 3400, w: 2.4 }, // Northern Veyr Hills
+      { x: 10108, y: 3681, w: 3.8 }, // Othmar's Ford
+      { x: 10290, y: 3850, w: 5.0 }, // Silvercross Toll-Bridge
+      { x: 9913, y: 3941, w: 6.2 },  // Whitebridge Crossing
+      { x: 9680, y: 4720, w: 8.5 }   // Joins Great Ordel Confluence
+    ]
+  },
+  {
+    id: 'ordel_north_sluice',
+    name: 'Crown Sluice & Silverford Stream',
+    points: [
+      { x: 11030, y: 4172, w: 3.2 }, // Floodgate Keep Lockhead
+      { x: 10656, y: 4330, w: 4.8 }, // Sluicehaven Waterworks
+      { x: 10397, y: 4791, w: 6.2 }, // Silverford Bridge
+      { x: 10880, y: 5340, w: 8.0 }  // Rejoins Great Ordel Main Stem
+    ]
+  },
+  {
+    id: 'thornwald_moss_river',
+    name: 'Mossbrook Deepwood River',
+    points: [
+      { x: 8980, y: 5520, w: 2.5 }, // Central Thornwald Springs
+      { x: 9677, y: 5897, w: 4.8 }, // Mossbridge Forest Crossing
+      { x: 9760, y: 6595, w: 7.5 }  // Southern Ocean Forest Mouth
+    ]
+  },
+  {
+    id: 'steppe_windhorse_river',
+    name: 'Windhorse Steppe River',
+    points: [
+      { x: 8940, y: 2120, w: 2.4 }, // Northern Steppe Crest
+      { x: 9291, y: 2688, w: 4.2 }, // Windhorse Ford
+      { x: 10846, y: 3178, w: 5.8 }, // Iron-Hoof Ford
+      { x: 11420, y: 4280, w: 7.2 }, // Eastern Ordel Plain
+      { x: 11160, y: 4690, w: 8.5 }  // Joins Ordel at Tiravel
+    ]
+  },
+  {
+    id: 'domain_blackthorn_brook',
+    name: 'Blackthorn Gorge Stream',
+    points: [
+      { x: 5620, y: 2740, w: 1.8 }, // Rimewatch High Snowfield
+      { x: 5695, y: 3145, w: 2.4 }, // Blackthorne Gorge
+      { x: 5820, y: 3320, w: 2.8 }  // Upper Ordel Headwaters
+    ]
+  },
+  {
+    id: 'steppe_north_creek',
+    name: 'Ordu Steppe Wash',
+    points: [
+      { x: 11480, y: 1750, w: 2.0 }, // Northern Steppe Ridge
+      { x: 11260, y: 2450, w: 3.4 }, // Ordu-Tengir Cistern Wells
+      { x: 10846, y: 3178, w: 4.8 }  // Joins Iron-Hoof Ford
     ]
   }
 ]);
@@ -277,10 +386,19 @@ export function sampleWorldElevation(x, y) {
     }
   }
 
-  // 2. Check Hollow Crown / Ashen Wastes southeastern peninsula & obsidian island
+  // 2. Check Hollow Crown / Ashen Wastes southeastern peninsula & volcanic causeway neck
   const dHollow = Math.hypot((x - 14850) / 720, (y - 6540) / 560);
   const hollowNoise = (fbm2D(u * 12, v * 12, 4, 6612) - 0.45) * 0.35;
-  const hollowElev = (1.0 - dHollow) * 0.65 + hollowNoise;
+  let hollowElev = (1.0 - dHollow) * 0.65 + hollowNoise;
+  if (x >= 13100 && x <= 15100 && y >= 5400 && y <= 6500) {
+    const nx1 = 13620, ny1 = 5620, nx2 = 14680, ny2 = 6160;
+    const ndx = nx2 - nx1, ndy = ny2 - ny1;
+    const nt = Math.max(0, Math.min(1, ((x - nx1) * ndx + (y - ny1) * ndy) / (ndx * ndx + ndy * ndy)));
+    const neckDist = Math.hypot(x - (nx1 + ndx * nt), y - (ny1 + ndy * nt));
+    if (neckDist < 260) {
+      hollowElev = Math.max(hollowElev, (1.0 - neckDist / 260) * 0.24 + (fbm2D(u * 14, v * 14, 3, 6621) - 0.48) * 0.08);
+    }
+  }
 
   // 3. Main Seven-Empires Continental Mass with sculpted bays, peninsulas, and Garam fjords
   const cx = 0.535;
@@ -307,18 +425,20 @@ export function sampleWorldElevation(x, y) {
 
   const baseLand = (1.0 + coastHarmonic) - r;
   const fractalDetail = (fbm2D(wu * 9.5, wv * 9.5, 5, 8420914) - 0.48) * 0.28;
-  // Smooth continental plateau (eliminates the conical pyramid peak at center cx,cy)
-  const shelf = baseLand >= 0
-    ? 0.06 + 0.22 * (1.0 - Math.exp(-baseLand * 3.8))
-    : baseLand * 0.92;
-  let elev = shelf + fractalDetail * (baseLand >= 0 ? 0.65 : 1.0);
+  // C1-smooth coastal transition eliminates discontinuous shoreline cliffs & isolated sea spikes
+  const shelfPos = 0.06 + 0.22 * (1.0 - Math.exp(-Math.max(0, baseLand) * 3.8));
+  const shelfT = Math.max(0, Math.min(1, (baseLand + 0.025) / 0.05));
+  const smoothBlend = shelfT * shelfT * (3 - 2 * shelfT);
+  const shelf = baseLand * 0.92 * (1 - smoothBlend) + shelfPos * smoothBlend;
+  let elev = shelf + fractalDetail * (1.0 - 0.35 * smoothBlend);
 
   // Combine with Hollow Crown peninsula
   elev = Math.max(elev, hollowElev);
 
-  if (elev >= 0) {
+  if (elev > 0) {
+    const shoreFade = Math.min(1.0, elev * 14.0);
     // Broad rolling biome undulations across interior plains
-    elev += (fbm2D(u * 18.0, v * 18.0, 4, 202611) - 0.45) * 0.14;
+    elev += (fbm2D(u * 18.0, v * 18.0, 4, 202611) - 0.45) * 0.14 * shoreFade;
 
     // A) Night's Crown (5,460 m) & Northern Garam / Garamov Tectonic Alpine Spine
     const dNightsCrown = Math.hypot((x - 5640) / 1450, (y - 2850) / 620);

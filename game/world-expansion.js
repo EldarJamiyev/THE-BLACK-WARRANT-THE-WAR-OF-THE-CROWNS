@@ -23,6 +23,7 @@ import { GAZETTEER_ROUTES } from './world-gazetteer.js';
 import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
+  MAJOR_RIVERS,
   createSeededRng,
   sampleWorldElevation,
   sampleWorldMoisture,
@@ -31,6 +32,62 @@ import {
   isSkeldMaritimeZone,
   isHollowCrownIsland
 } from './world-scale-manifest.js';
+
+const COASTAL_SUFFIX_RE = /^(anchorage|haven|landing|dock|quay|cove|fjord|boom|skerry|bay)$/i;
+const RIVER_SUFFIX_RE = /^(ford|bridge|ferry|sluice|weir)$/i;
+const SAFE_LAND_FALLBACK_SUFFIXES = Object.freeze(['stead', 'wick', 'watch', 'hold', 'vale', 'croft', 'crag', 'hall']);
+
+function distToPointSegment(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const lenSq = dx * dx + dy * dy;
+  if (lenSq <= 0.0001) return Math.hypot(px - x1, py - y1);
+  const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq));
+  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+}
+
+function nearestMajorRiverInfo(x, y) {
+  let bestDist = Infinity;
+  let riverId = null;
+  for (let ri = 0; ri < MAJOR_RIVERS.length; ri++) {
+    const pts = MAJOR_RIVERS[ri].points;
+    if (!pts || pts.length < 2) continue;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const d = distToPointSegment(x, y, pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y);
+      if (d < bestDist) {
+        bestDist = d;
+        riverId = MAJOR_RIVERS[ri].id;
+      }
+    }
+  }
+  return { dist: bestDist, riverId };
+}
+
+function getCoastalShoreInfo(x, y) {
+  const radii = [24, 36, 48, 60];
+  for (let ri = 0; ri < radii.length; ri++) {
+    const rad = radii[ri];
+    for (let k = 0; k < 16; k++) {
+      const ang = (k / 16) * Math.PI * 2;
+      const nx = x + Math.cos(ang) * rad;
+      const ny = y + Math.sin(ang) * rad;
+      if (nx < 0 || nx >= WORLD_WIDTH || ny < 0 || ny >= WORLD_HEIGHT) continue;
+      if (sampleWorldElevation(nx, ny) < -0.005) {
+        return { isSeaCoast: true, waterDistPx: rad, waterAngleDeg: Math.round((ang * 180) / Math.PI) };
+      }
+    }
+  }
+  return { isSeaCoast: false, waterDistPx: Infinity, waterAngleDeg: null };
+}
+
+function hasSolidLandFootprint(x, y, halfBox = 28) {
+  for (let dx = -halfBox; dx <= halfBox; dx += halfBox) {
+    for (let dy = -halfBox; dy <= halfBox; dy += halfBox) {
+      if (sampleWorldElevation(x + dx, y + dy) < 0.005) return false;
+    }
+  }
+  return true;
+}
 
 export const EXPANSION_DEFAULT_SEED = 8420914;
 export const KM_PER_WORLD_PX = 0.28; // Calibrated continental scale (~4,580 km E–W × ~2,290 km N–S)
@@ -258,13 +315,14 @@ const SITE_KIND_SPECS = Object.freeze({
   }
 });
 
-function inferTerrainSlug(polityId, x, y, elev, moisture) {
-  if (elev < 0.02) return 'coastal_port';
-  if (elev > 0.56) return 'alpine_pass';
-  if (polityId === 'skeld') return 'sea_isle';
+function inferTerrainSlug(polityId, x, y, elev, moisture, coastInfo, riverDist, kindKey) {
+  if (kindKey === 'port' && riverDist <= 42 && !coastInfo.isSeaCoast) return 'river_port';
+  if (coastInfo.isSeaCoast && elev < 0.14) return polityId === 'skeld' ? 'harbour_coast' : 'coastal_port';
+  if (elev > 0.50) return 'alpine_pass';
+  if (polityId === 'skeld') return elev > 0.22 ? 'highland_mines' : 'sea_isle';
   if (polityId === 'steppe') return 'open_steppe';
   if (polityId === 'thornwald' || moisture > 0.68) return 'ancient_forest';
-  if (polityId === 'ordel') return 'river_valley';
+  if (polityId === 'ordel' || riverDist <= 64) return 'river_valley';
   if (polityId === 'hollow_crown') return 'ruined_wastes';
   if (polityId === 'avarran' || polityId === 'ashen') return elev > 0.34 ? 'highland_mines' : 'fertile_plains';
   if (polityId === 'garam') return y < 1850 ? 'tundra_steppe' : 'highland_pass';
@@ -283,9 +341,15 @@ function inferResources(kindKey, polityId, terrainSlug) {
   return ['grain', 'livestock', 'crafts'];
 }
 
-function chooseSiteKind(polityId, x, y, elev, moisture, isCoastal, rng) {
-  if (isCoastal && (polityId === 'skeld' || polityId === 'ordel' || rng() < 0.55)) {
+function chooseSiteKind(polityId, x, y, elev, moisture, coastInfo, riverDist, rng) {
+  if (coastInfo.isSeaCoast && elev <= 0.18 && (polityId === 'skeld' || rng() < 0.48)) {
     return 'port';
+  }
+  if (!coastInfo.isSeaCoast && riverDist <= 34 && (polityId === 'ordel' || rng() < 0.35)) {
+    return rng() < 0.5 ? 'port' : 'crossing';
+  }
+  if (!coastInfo.isSeaCoast && riverDist <= 48 && rng() < 0.42) {
+    return 'crossing';
   }
   if (elev > 0.48) {
     return rng() < 0.45 ? 'mine_camp' : rng() < 0.72 ? 'fort' : 'outpost';
@@ -297,37 +361,28 @@ function chooseSiteKind(polityId, x, y, elev, moisture, isCoastal, rng) {
     const r = rng();
     if (r < 0.34) return 'fort';
     if (r < 0.56) return 'outpost';
-    if (r < 0.76) return 'crossing';
+    if (r < 0.76 && riverDist <= 72) return 'crossing';
     return 'village';
   }
   if (polityId === 'steppe') {
     const r = rng();
-    if (r < 0.36) return 'trade_post';
-    if (r < 0.58) return 'village';
-    if (r < 0.74) return 'depot';
-    if (r < 0.88) return 'crossing';
+    if (r < 0.38) return 'trade_post';
+    if (r < 0.60) return 'village';
+    if (r < 0.78) return 'depot';
     return 'outpost';
   }
   const r = rng();
-  if (r < 0.30) return 'village';
-  if (r < 0.44) return 'town';
-  if (r < 0.56) return 'fort';
-  if (r < 0.68) return 'crossing';
-  if (r < 0.78) return 'depot';
-  if (r < 0.88) return 'trade_post';
-  if (r < 0.95) return 'mine_camp';
+  if (r < 0.34) return 'village';
+  if (r < 0.50) return 'town';
+  if (r < 0.62) return 'fort';
+  if (r < 0.74) return 'depot';
+  if (r < 0.86) return 'trade_post';
+  if (r < 0.94) return 'mine_camp';
   return 'outpost';
 }
 
 function isNearCoast(x, y) {
-  const offsets = [[70, 0], [-70, 0], [0, 70], [0, -70], [50, 50], [-50, -50]];
-  for (let i = 0; i < offsets.length; i++) {
-    const nx = x + offsets[i][0];
-    const ny = y + offsets[i][1];
-    if (nx < 0 || nx >= WORLD_WIDTH || ny < 0 || ny >= WORLD_HEIGHT) continue;
-    if (sampleWorldElevation(nx, ny) < 0) return true;
-  }
-  return false;
+  return getCoastalShoreInfo(x, y).isSeaCoast;
 }
 
 /**
@@ -403,23 +458,43 @@ export function computeCalibratedDistanceKm(a, b, tier = 'road') {
   return Math.max(12, Math.round(px * KM_PER_WORLD_PX * detour));
 }
 
-function classifyEdgeTerrain(a, b, polityA, polityB) {
-  const midX = (a.x + b.x) * 0.5;
-  const midY = (a.y + b.y) * 0.5;
-  const midElev = sampleWorldElevation(midX, midY);
-  const q1Elev = sampleWorldElevation(a.x * 0.75 + b.x * 0.25, a.y * 0.75 + b.y * 0.25);
-  const q3Elev = sampleWorldElevation(a.x * 0.25 + b.x * 0.75, a.y * 0.25 + b.y * 0.75);
+function classifyEdgeTerrain(a, b, polityA, polityB, curveBend = 0) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.max(1, Math.hypot(dx, dy));
+  const nx = -dy / len;
+  const ny = dx / len;
+  const offset = len * curveBend;
+  const cp1x = a.x + dx * 0.33 + nx * offset;
+  const cp1y = a.y + dy * 0.33 + ny * offset;
+  const cp2x = a.x + dx * 0.67 + nx * offset * 0.55;
+  const cp2y = a.y + dy * 0.67 + ny * offset * 0.55;
 
-  if (midElev < -0.01 || q1Elev < -0.02 || q3Elev < -0.02) {
-    if (a.tier === 'port' || b.tier === 'port' || polityA === 'skeld' || polityB === 'skeld' || polityA === 'hollow_crown' || polityB === 'hollow_crown') {
+  let waterSamples = 0;
+  let highLandSamples = 0;
+  let maxElev = -1;
+  for (let i = 1; i <= 11; i++) {
+    const t = i / 12;
+    const u = 1 - t;
+    const px = u * u * u * a.x + 3 * u * u * t * cp1x + 3 * u * t * t * cp2x + t * t * t * b.x;
+    const py = u * u * u * a.y + 3 * u * u * t * cp1y + 3 * u * t * t * cp2y + t * t * t * b.y;
+    const el = sampleWorldElevation(px, py);
+    if (el < -0.008) waterSamples++;
+    if (el >= 0.045) highLandSamples++;
+    if (el > maxElev) maxElev = el;
+  }
+
+  if (waterSamples > 0) {
+    const canMaritime = a.tier === 'port' || b.tier === 'port' || a.isPort || b.isPort || polityA === 'skeld' || polityB === 'skeld';
+    if (canMaritime && highLandSamples <= 1) {
       return { tier: 'sea', baseMovementCost: 0.92, winterPenalty: 1.48, capacity: 190 };
     }
-    return null; // Never draw overland roads across open sea!
+    return null; // Never draw overland roads across water or sea lanes across dry land!
   }
-  if (midElev > 0.48 || q1Elev > 0.52 || q3Elev > 0.52) {
+  if (maxElev > 0.52) {
     return { tier: 'mountain', baseMovementCost: 1.45, winterPenalty: 1.82, capacity: 75 };
   }
-  if (polityA === 'ordel' && polityB === 'ordel' && (a.tier === 'port' || b.tier === 'port' || a.tier === 'crossing' || b.tier === 'crossing')) {
+  if (polityA === 'ordel' && polityB === 'ordel' && (a.tier === 'port' || b.tier === 'port' || a.terrain === 'river_port' || b.terrain === 'river_port' || a.tier === 'crossing' || b.tier === 'crossing')) {
     return { tier: 'river', baseMovementCost: 0.95, winterPenalty: 1.24, capacity: 210 };
   }
   return { tier: 'road', baseMovementCost: 1.15, winterPenalty: 1.32, capacity: 135 };
@@ -657,7 +732,8 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
         const jx = Math.min(WORLD_WIDTH - 20, Math.max(20, Math.round(cand.x + (rng() - 0.5) * 44)));
         const jy = Math.min(WORLD_HEIGHT - 20, Math.max(20, Math.round(cand.y + (rng() - 0.5) * 44)));
         const elev = sampleWorldElevation(jx, jy);
-        if (elev < 0.02 || elev > 0.86) continue; // Solid land, below extreme impassable peaks
+        if (elev < 0.028 || elev > 0.86) continue; // Solid land, below extreme impassable peaks
+        if (!hasSolidLandFootprint(jx, jy, 24)) continue; // Prevent half-submerged cliff overhang
         if (isInsideGaramovEnclave(jx, jy)) continue; // Strict Garamov Domain canon sanctuary
         if (resolvePolityIdAt(jx, jy) !== pol.id) continue;
 
@@ -673,16 +749,23 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
         if (tooClose) continue;
 
         const moisture = sampleWorldMoisture(jx, jy);
-        const coastal = isNearCoast(jx, jy);
-        const kindKey = chooseSiteKind(pol.id, jx, jy, elev, moisture, coastal, rng);
+        const coastInfo = getCoastalShoreInfo(jx, jy);
+        const riverInfo = nearestMajorRiverInfo(jx, jy);
+        const kindKey = chooseSiteKind(pol.id, jx, jy, elev, moisture, coastInfo, riverInfo.dist, rng);
         const spec = SITE_KIND_SPECS[kindKey];
         const reg = resolveRegionForCoord(pol.id, jx, jy);
         const cnt = resolveCountyForCoord(pol.id, jx, jy);
-        const terrainSlug = inferTerrainSlug(pol.id, jx, jy, elev, moisture);
+        const terrainSlug = inferTerrainSlug(pol.id, jx, jy, elev, moisture, coastInfo, riverInfo.dist, kindKey);
 
-        // Deterministic unique cultural name
+        // Geography-locked unique cultural name: never stick sea-port or river-ford suffixes on dry inland dirt!
+        const allowedSuffixes = palette.suffixes.filter(sf => {
+          if (COASTAL_SUFFIX_RE.test(sf)) return coastInfo.isSeaCoast && elev <= 0.22;
+          if (RIVER_SUFFIX_RE.test(sf)) return riverInfo.dist <= 60;
+          return true;
+        });
+        const suffixPool = allowedSuffixes.length ? allowedSuffixes : SAFE_LAND_FALLBACK_SUFFIXES;
         const r1 = palette.roots[(placedForPolity * 7 + pass * 3 + Math.floor(rng() * palette.roots.length)) % palette.roots.length];
-        const s1 = palette.suffixes[(placedForPolity * 5 + Math.floor(rng() * palette.suffixes.length)) % palette.suffixes.length];
+        const s1 = suffixPool[(placedForPolity * 5 + Math.floor(rng() * suffixPool.length)) % suffixPool.length];
         let baseName = `${r1}${s1}`;
         baseName = baseName.charAt(0).toUpperCase() + baseName.slice(1);
         const qualifierList = ['North', 'South', 'East', 'West', 'Old', 'High', 'Low', 'Upper', 'Lower', 'New', 'Red', 'Grey', 'Black', 'White', 'Stone', 'Oak'];
@@ -732,6 +815,7 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
           fortLevel,
           depotCapacityT: spec.depotCapacityT,
           terrain: terrainSlug,
+          waterAngleDeg: coastInfo.waterAngleDeg,
           isDomainInterior: false,
           isOutsideBoundary: true,
           closedFrontier: false,
@@ -830,9 +914,66 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
     const key = a.id < b.id ? `${a.id}::${b.id}` : `${b.id}::${a.id}`;
     if (existingEdgeKeys.has(key)) return false;
 
-    let terrainMeta = classifyEdgeTerrain(a, b, a.polityId, b.polityId);
+    let chosenBend = ((routeSeq % 2 === 0 ? 1 : -1) * (0.08 + (routeSeq % 4) * 0.025));
+    let terrainMeta = null;
+    const candidateBends = [chosenBend, -chosenBend, 0.04, -0.04, 0.18, -0.18, 0.30, -0.30];
+    for (let bi = 0; bi < candidateBends.length; bi++) {
+      const m = classifyEdgeTerrain(a, b, a.polityId, b.polityId, candidateBends[bi]);
+      if (m) {
+        chosenBend = candidateBends[bi];
+        terrainMeta = m;
+        break;
+      }
+    }
+    let waypoints = undefined;
     if (!terrainMeta) {
-      if (forceMaritime) {
+      if (forceMaritime || a.polityId === 'skeld' || b.polityId === 'skeld') {
+        // Check single and paired offshore ocean waypoints avoiding island ridges
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const len = Math.max(1, Math.hypot(dx, dy));
+        const nx = -dy / len;
+        const ny = dx / len;
+        let bestWps = null;
+        let bestScore = Infinity;
+        const scorePoly = (pts) => {
+          let hits = 0;
+          for (let si = 0; si < pts.length - 1; si++) {
+            const p0 = pts[si], p1 = pts[si + 1];
+            for (let k = 1; k <= 10; k++) {
+              const t = k / 11;
+              const qx = p0[0] + (p1[0] - p0[0]) * t;
+              const qy = p0[1] + (p1[1] - p0[1]) * t;
+              if (Math.hypot(qx - a.x, qy - a.y) < 96 || Math.hypot(qx - b.x, qy - b.y) < 96) continue;
+              const el = sampleWorldElevation(qx, qy);
+              if (el >= 0.03) hits += 10;
+              else if (el >= -0.01) hits += 2;
+            }
+          }
+          return hits;
+        };
+        for (const sgn of [1, -1]) {
+          for (const mult of [0.28, 0.55, 0.85, 1.2]) {
+            const wx = Math.round((a.x + b.x) * 0.5 + nx * len * mult * sgn);
+            const wy = Math.round((a.y + b.y) * 0.5 + ny * len * mult * sgn);
+            if (wx < 120 || wx > WORLD_WIDTH - 120 || wy < 120 || wy > WORLD_HEIGHT - 120) continue;
+            if (sampleWorldElevation(wx, wy) >= -0.015) continue;
+            const sc = scorePoly([[a.x, a.y], [wx, wy], [b.x, b.y]]);
+            if (sc < bestScore) { bestScore = sc; bestWps = [[wx, wy]]; }
+          }
+          if (bestScore > 0) {
+            for (const mult of [0.42, 0.78, 1.18]) {
+              const w1x = Math.round(a.x + dx * 0.28 + nx * len * mult * sgn);
+              const w1y = Math.round(a.y + dy * 0.28 + ny * len * mult * sgn);
+              const w2x = Math.round(a.x + dx * 0.72 + nx * len * mult * sgn);
+              const w2y = Math.round(a.y + dy * 0.72 + ny * len * mult * sgn);
+              if (sampleWorldElevation(w1x, w1y) >= -0.015 || sampleWorldElevation(w2x, w2y) >= -0.015) continue;
+              const sc = scorePoly([[a.x, a.y], [w1x, w1y], [w2x, w2y], [b.x, b.y]]);
+              if (sc < bestScore) { bestScore = sc; bestWps = [[w1x, w1y], [w2x, w2y]]; }
+            }
+          }
+        }
+        if (bestWps) waypoints = bestWps;
         terrainMeta = { tier: 'sea', baseMovementCost: 0.95, winterPenalty: 1.5, capacity: 165 };
       } else {
         return false;
@@ -840,7 +981,7 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
     }
 
     const distanceKm = computeCalibratedDistanceKm(a, b, terrainMeta.tier);
-    const curveBend = ((routeSeq % 2 === 0 ? 1 : -1) * (0.08 + (routeSeq % 5) * 0.025));
+    const curveBend = chosenBend;
     existingEdgeKeys.add(key);
     generatedRoutes.push({
       id: `gen_edge_${String(routeSeq).padStart(4, '0')}`,
@@ -853,6 +994,7 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
       baseMovementCost: terrainMeta.baseMovementCost,
       winterPenalty: terrainMeta.winterPenalty,
       curveBend,
+      ...(waypoints ? { waypoints } : {}),
       domainCrossing: false,
       requiresEntryWrit: false,
       sealed: false,

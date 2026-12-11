@@ -2,11 +2,15 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { STORY_CARDS, POLITIES } from "../game/canon-data.js";
-import { GAZETTEER_LOCATIONS } from "../game/world-gazetteer.js";
+import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from "../game/world-gazetteer.js";
+import { getDefaultExpandedWorld } from "../game/world-expansion.js";
+import { sampleEdgeCurve } from "../game/province-graph.js";
 import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
+  MAJOR_RIVERS,
   sampleWorldElevation,
+  isLandCoordinate,
   resolveOuterPolityIdAt,
   resolvePolityIdAt,
   getCalibratedPolityVisualPoles
@@ -440,7 +444,134 @@ for (const p of POLITIES) {
   }
 }
 
+// 6. Permanent Geographic, Hydrologic, Route & Blender Plate Integrity Gate
+const distPointToSeg2D = (px, py, ax, ay, bx, by) => {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const len2 = dx * dx + dy * dy;
+  if (len2 <= 1e-6) return Math.hypot(px - ax, py - ay);
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2));
+  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+};
+const distToMajorRiverPx = (px, py) => {
+  let best = Infinity;
+  for (const r of MAJOR_RIVERS) {
+    const pts = r.points || [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0x = pts[i].x ?? pts[i][0];
+      const p0y = pts[i].y ?? pts[i][1];
+      const p1x = pts[i + 1].x ?? pts[i + 1][0];
+      const p1y = pts[i + 1].y ?? pts[i + 1][1];
+      const d = distPointToSeg2D(px, py, p0x, p0y, p1x, p1y);
+      if (d < best) best = d;
+    }
+  }
+  return best;
+};
+const minCoastSeaDistPx = (px, py, maxRadius = 80) => {
+  let best = Infinity;
+  for (let r = 8; r <= maxRadius; r += 8) {
+    for (let i = 0; i < 16; i++) {
+      const th = (i / 16) * Math.PI * 2;
+      const sx = px + Math.cos(th) * r;
+      const sy = py + Math.sin(th) * r;
+      if (!isLandCoordinate(sx, sy)) return r;
+    }
+  }
+  return best;
+};
+
+const expandedWorld = getDefaultExpandedWorld();
+const allLocations1080 = expandedWorld.allNavigableLocations || [];
+const allRoutes2110 = expandedWorld.allRoutes || [];
+if (allLocations1080.length < 1080) fail(`Expected >= 1,080 expanded navigable locations; got ${allLocations1080.length}`);
+if (allRoutes2110.length < 2110) fail(`Expected >= 2,110 validated routes; got ${allRoutes2110.length}`);
+if (MAJOR_RIVERS.length < 18) fail(`Expected >= 18 continental major rivers; got ${MAJOR_RIVERS.length}`);
+
+const locByIdMap = expandedWorld.navigableById || new Map(allLocations1080.map(l => [l.id, l]));
+const waterSettlements = [];
+const dryPorts = [];
+const riverlessBridges = [];
+for (const s of allLocations1080) {
+  if (!isLandCoordinate(s.x, s.y)) {
+    waterSettlements.push(`${s.id} (${s.x},${s.y})`);
+  }
+  const terr = String(s.terrain || "").toLowerCase();
+  const nm = String(s.name || "").toLowerCase();
+  if (s.isCanonical !== false) {
+    let landCount = 0;
+    for (let dx = -18; dx <= 18; dx += 18) {
+      for (let dy = -18; dy <= 18; dy += 18) {
+        if (isLandCoordinate(s.x + dx, s.y + dy)) landCount++;
+      }
+    }
+    const minSolid = terr.includes("coastal") || terr.includes("harb") || terr.includes("sea_cliff") || terr === "port" || terr === "archipelago" ? 4 : 7;
+    if (landCount < minSolid) {
+      waterSettlements.push(`${s.id} weak-footprint ${landCount}/9`);
+    }
+  }
+  if (terr === "river_port") {
+    const rd = distToMajorRiverPx(s.x, s.y);
+    if (rd > 60) dryPorts.push(`${s.id} (river_port dist=${rd.toFixed(1)}px)`);
+  } else if (terr === "coastal" || terr === "port" || terr === "harbor" || (s.isCanonical === false && /(harbor|haven|quay|dockyard|landing|cove|sound)\b/.test(nm))) {
+    const cd = minCoastSeaDistPx(s.x, s.y, 76);
+    const rd = distToMajorRiverPx(s.x, s.y);
+    if (cd > 76 && rd > 60) {
+      dryPorts.push(`${s.id} (coast>${cd}px, river>${rd.toFixed(0)}px)`);
+    }
+  }
+  if (s.isCanonical !== false && /(bridge|ford|crossing)\b/.test(nm) && !/bridge/.test(s.id) === false) {
+    const rd = distToMajorRiverPx(s.x, s.y);
+    if (rd > 85) riverlessBridges.push(`${s.id} (river dist=${rd.toFixed(0)}px)`);
+  }
+}
+if (waterSettlements.length > 0) fail("Settlements on open water / weak land footprint:\n  - " + waterSettlements.join("\n  - "));
+if (dryPorts.length > 0) fail("Harbors / River ports missing adjacent water:\n  - " + dryPorts.join("\n  - "));
+if (riverlessBridges.length > 0) fail("Canonical bridges/fords missing major river:\n  - " + riverlessBridges.join("\n  - "));
+
+const badLandEdges = [];
+const badSeaEdges = [];
+for (const e of allRoutes2110) {
+  const a = locByIdMap.get(e.from);
+  const b = locByIdMap.get(e.to);
+  if (!a || !b) fail(`Orphan route ${e.id || e.from + "->" + e.to}`);
+  let seaPts = 0;
+  let highLandPts = 0;
+  for (let i = 1; i <= 11; i++) {
+    const pt = sampleEdgeCurve(a, b, e, i / 12);
+    const elev = sampleWorldElevation(pt.x, pt.y);
+    if (elev < -0.025) seaPts++;
+    if (elev > 0.08) highLandPts++;
+  }
+  if (e.terrain === "sea" || e.terrain === "maritime") {
+    if (highLandPts >= 2) badSeaEdges.push(`${a.id}->${b.id} (highLand=${highLandPts})`);
+  } else if (e.isCanonical || e.terrain === "road" || e.terrain === "mountain_pass" || e.terrain === "steppe" || e.terrain === "river") {
+    if (seaPts >= 2) badLandEdges.push(`${a.id}->${b.id} (${e.terrain}, seaPts=${seaPts})`);
+  }
+}
+if (badLandEdges.length > 0) fail("Land routes crossing open sea:\n  - " + badLandEdges.slice(0, 12).join("\n  - "));
+if (badSeaEdges.length > 0) fail("Sea routes crossing inland highlands:\n  - " + badSeaEdges.slice(0, 12).join("\n  - "));
+
+const reqArchSprites = [
+  "blackthorne-keep", "imperial-capital", "ancient-ruin", "fortress-crossing", "walled-city",
+  "stone-bridge", "harbor-port", "steppe-ordu", "watchtower", "boundary-pillar",
+  "army-banner", "courier-rider", "river-port", "coastal-fortress", "alpine-pass-fort",
+  "walled-citadel-sprawl", "estate-village"
+];
+for (const sp of reqArchSprites) {
+  if (!fs.existsSync(`assets/sprites/architectural/${sp}.png`)) {
+    fail(`Missing architectural 2D sprite PNG: assets/sprites/architectural/${sp}.png`);
+  }
+}
+for (let r = 0; r < 4; r++) {
+  for (let c = 0; c < 8; c++) {
+    const tp = `assets/map-plates/hd/relief-color-r${r}-c${c}.webp`;
+    if (!fs.existsSync(tp)) fail(`Missing 8K HD relief plate: ${tp}`);
+  }
+}
+
 pass("Exactly 10 Core Story Cards (game/canon-data.js) + 1,000 Extended Story Cards = 1,010 verified cards (normalized types, SC-001..SC-1000 indexed).");
 pass("Unified 13-Polity registry, website open links, retrieval index, map, Atlas anchors, README, landing page, survey plate and CI are synchronized.");
 pass("238 original JPG/JPEG artworks (106 char + 123 loc + 9 fac) + 77 derived WebP variants, 95+ rich SVG portraits, 20 unique MPEG Layer III MP3s, and all pure-2D modules passed.");
 pass(`World partition verified: Steppe > Ashen > Garam > Ordel > Thornwald > Avarran, 12/12 required adjacencies, 0 Skeld mainland borders, ${GAZETTEER_LOCATIONS.length}/${GAZETTEER_LOCATIONS.length} settlements contained.`);
+pass(`Geographic & Blender plate CI gate passed: 0 open-water settlements, 0 dry ports, 0 riverless bridges, 0 invalid land/sea routes across ${allLocations1080.length} nodes & ${allRoutes2110.length} routes, ${MAJOR_RIVERS.length} rivers, 17 sprites, 32 HD plates.`);

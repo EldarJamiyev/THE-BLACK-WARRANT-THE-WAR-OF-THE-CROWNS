@@ -495,6 +495,42 @@ async function main() {
     const l4Shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-world-l4.png'), Buffer.from(l4Shot.data, 'base64'));
 
+    // 6-Region Geography & Coastal/Hydrology Audit Captures
+    const auditRegions = [
+      ['verify-audit-skeld.png', 2200, 3100, 0.72],
+      ['verify-audit-garam-nw.png', 4400, 2250, 0.72],
+      ['verify-audit-domain-valedorn.png', 5900, 3450, 0.75],
+      ['verify-audit-ashen-thornwald.png', 8650, 3750, 0.68],
+      ['verify-audit-ordel-delta.png', 11700, 5600, 0.72],
+      ['verify-audit-steppe-hollow.png', 12950, 5650, 0.65]
+    ];
+    for (const [fname, rx, ry, rScale] of auditRegions) {
+      await cdp.eval(`(() => {
+        const app = window.__BLACK_WARRANT_APP__;
+        app.setLens('political');
+        app.mapRenderer.centerOn(${rx}, ${ry}, ${rScale}, false);
+        app.markMapDirty?.();
+        app.syncZoomTierButtons?.();
+      })()`);
+      await new Promise(r => setTimeout(r, 420));
+      const rShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+      fs.writeFileSync(path.join(OUT_DIR, fname), Buffer.from(rShot.data, 'base64'));
+    }
+
+    // Verify Sovereign Portrait Medallion bounding box & click-to-dossier on Desktop
+    const medCheck = await cdp.eval(`(() => {
+      const med = document.getElementById('sovereignMedallion');
+      const dock = document.querySelector('.bottom-command-stack');
+      if (!med || !dock) return { exists: false };
+      const mr = med.getBoundingClientRect();
+      const dr = dock.getBoundingClientRect();
+      const overlap = !(mr.right <= dr.left + 2 || mr.left >= dr.right - 2 || mr.bottom <= dr.top + 2 || mr.top >= dr.bottom - 2);
+      return { exists: true, w: Math.round(mr.width), h: Math.round(mr.height), overlap };
+    })()`);
+    if (!medCheck.exists || medCheck.w < 120 || medCheck.overlap) {
+      throw new Error(`Sovereign Portrait Medallion layout invalid: ${JSON.stringify(medCheck)}`);
+    }
+
     await cdp.eval(`(() => {
       const app = window.__BLACK_WARRANT_APP__;
       app.setLens('parchment_atlas');
@@ -720,8 +756,16 @@ async function main() {
     await cdp.eval(`window.__BLACK_WARRANT_APP__.closeBattleTable()`);
 
     // Trigger & screenshot Illustrated Royal Court Dilemma Modal, then resolve cleanly
-    await cdp.eval(`window.__BLACK_WARRANT_APP__.sim.triggerDilemma('evt_rovan_winter_ultimatum')`);
+    await cdp.eval(`(() => {
+      const app = window.__BLACK_WARRANT_APP__;
+      const d = app.sim.triggerDilemma('evt_rovan_winter_ultimatum');
+      if (d && !document.getElementById('modalBackdrop')?.classList.contains('open')) {
+        app.openDilemmaModal(d);
+      }
+    })()`);
     await new Promise(r => setTimeout(r, 350));
+    const waxSealOk = await cdp.eval(`Boolean(document.querySelector('#modalBackdrop .decree-letter-vellum') && document.querySelector('#modalBackdrop .wax-seal-badge svg'))`);
+    if (!waxSealOk) throw new Error('Royal Court Dilemma modal missing illuminated Parchment Decree wax seal SVG.');
     const dilemmaShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-dilemma.png'), Buffer.from(dilemmaShot.data, 'base64'));
     await cdp.eval(`document.querySelector('[data-action="resolve-dilemma"]')?.click()`);

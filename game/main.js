@@ -882,6 +882,17 @@ class BlackWarrantApp {
       const artSrc = settlement.art ? formatArtUrl(settlement.art) : (isCanon && pol?.art ? formatArtUrl(pol.art) : '');
       const bannerSrc = `./assets/banners/thumb/${encodeURIComponent(settlement.polityId || 'garamov_domain')}.webp`;
       const tagLabel = isCanon ? '' : ' · Generated';
+      const terrRaw = String(settlement.terrain || settlement.kind || '').toLowerCase();
+      const hydroTag = terrRaw.includes('river_port')
+        ? 'River-Port Quay'
+        : (terrRaw.includes('port') || terrRaw.includes('harbor') || Number.isFinite(Number(settlement.waterAngleDeg)))
+          ? 'Coastal Harbor'
+          : terrRaw.includes('bridge') || terrRaw.includes('ford') || terrRaw.includes('crossing')
+            ? 'River Crossing'
+            : terrRaw.includes('pass')
+              ? 'Alpine Pass'
+              : (settlement.elevationM >= 1800 ? 'Highland Seat' : 'Inland Holding');
+      const elevStr = settlement.elevationM != null ? ` · ${Math.round(settlement.elevationM)} m` : '';
       const readLine = `${settlement.name}, ${settlement.kind} in ${pol?.name || settlement.polityId}, population ${(settlement.population || 0).toLocaleString()}. ${settlement.description || ''}`;
       const routeNote = route
         ? `<span class="mht-route ${route.legalWarning || route.bridgeWarning ? 'warn' : ''}">March: ${route.totalKm} km · ~${route.estimatedDays}d · ${route.grainCostT}t grain${route.bridgeWarning ? ` · ${escAttr(route.bridgeWarning)}` : ''}${route.legalWarning ? ` · ${escAttr(route.legalWarning)}` : ''}</span>`
@@ -895,7 +906,7 @@ class BlackWarrantApp {
                 <strong>${escAttr(settlement.name)}</strong>
                 <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(settlement.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
               </div>
-              <span style="color:var(--ink-muted)">${escAttr(pol?.shortName || settlement.polityId)} · ${escAttr(settlement.kind)}${tagLabel} · Pop ${(settlement.population || 0).toLocaleString()}</span>
+              <span style="color:var(--ink-muted)">${escAttr(pol?.shortName || settlement.polityId)} · ${escAttr(hydroTag)}${tagLabel} · Pop ${(settlement.population || 0).toLocaleString()}${elevStr}</span>
               ${routeNote}
             </div>
           </div>
@@ -907,8 +918,8 @@ class BlackWarrantApp {
             <img class="mht-banner" src="${escAttr(bannerSrc)}" alt="" onerror="this.style.display='none'">
             <div style="min-width:0">
               <strong>${escAttr(settlement.name)}</strong>
-              <small>${escAttr(pol?.name || settlement.polityId)} · ${escAttr(settlement.kind)}</small>
-              <span class="mht-stats tabular">Pop ${(settlement.population || 0).toLocaleString()}${settlement.fortLevel ? ` · Fort Lvl ${settlement.fortLevel}` : ''}${settlement.elevationM ? ` · ${settlement.elevationM} m` : ''}</span>
+              <small>${escAttr(pol?.name || settlement.polityId)} · ${escAttr(hydroTag)}</small>
+              <span class="mht-stats tabular">Pop ${(settlement.population || 0).toLocaleString()}${settlement.fortLevel ? ` · Fort Lvl ${settlement.fortLevel}` : ''}${elevStr}</span>
               ${routeNote}
             </div>
           </div>
@@ -2991,6 +3002,16 @@ class BlackWarrantApp {
       if (alertsEl) alertsEl.innerHTML = renderTopAlertRibbon(this.sim);
       const forceEl = document.getElementById('selectedForceStrip');
       if (forceEl) forceEl.innerHTML = renderSelectedForceStripHTML(this.sim);
+      const medSub = document.getElementById('sovereignMedallionSub');
+      if (medSub) {
+        const bb = this.sim.state?.logistics?.blackBanner || {};
+        const pLocId = this.sim.state?.logistics?.playerParty?.locationId || 'blackthorne_keep';
+        const pLoc = CANON_SETTLEMENTS.find(s => s.id === pLocId)?.name || 'Blackthorne';
+        const shortLoc = pLoc.replace(/ Keep| Citadel| Exchange Yard/g, '');
+        const activeBanner = bb.active ?? 200;
+        const maxBanner = bb.swornTotal ?? 1000;
+        medSub.textContent = `${shortLoc} · ${activeBanner}/${maxBanner} Sworn`;
+      }
     }
     if (dirtyMask & (DIRTY_POLITICS | DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_ALERTS)) {
       const rail = document.getElementById('leftStatecraftRail');

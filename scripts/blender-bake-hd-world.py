@@ -38,6 +38,7 @@ ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, '..'))
 SCRATCH_DIR = os.environ.get('BW_SCRATCH_DIR', r'C:\Users\eldar\.gemini\antigravity\brain\96ff49a2-a4d1-4945-a2a9-d9de2ea46ac3\scratch')
 DEM_PATH = os.environ.get('BW_DEM_4K', os.path.join(SCRATCH_DIR, 'world-dem-4096x2048.f32'))
 MASK_PATH = os.environ.get('BW_MASK_4K', os.path.join(SCRATCH_DIR, 'world-masks-4096x2048.rgba'))
+COAST_PATH = os.environ.get('BW_COAST_4K', os.path.join(SCRATCH_DIR, 'world-coast-4096x2048.u8'))
 PBR_TEX_DIR = os.path.join(SCRATCH_DIR, 'pbr-cache', 'textures')
 PBR_ALT_DIR = os.path.join(SCRATCH_DIR, 'pbr_cache')
 PLATES_DIR = os.path.join(ROOT_DIR, 'assets', 'map-plates')
@@ -109,9 +110,17 @@ def build_dem_images():
     tex_rgba[:, :, 2] = masks_flipped[:, :, 0].astype(np.float32) / 255.0
     tex_rgba[:, :, 3] = masks_flipped[:, :, 1].astype(np.float32) / 255.0
 
+    coast_norm = np.ones((DEM_H, DEM_W), dtype=np.float32) * 0.5
+    if os.path.exists(COAST_PATH):
+        coast_raw = np.fromfile(COAST_PATH, dtype=np.uint8).reshape((DEM_H, DEM_W))
+        coast_norm = np.flipud(coast_raw).astype(np.float32) / 255.0
+        # Blend exact Euclidean sea-shore distance into Green ocean shelf channel so shallow bays glow EU5 turquoise!
+        ocean_dist = np.where(dem_flipped < 0.0, np.clip((128.0 / 255.0 - coast_norm) * 2.0, 0.0, 1.0), 0.0)
+        tex_rgba[:, :, 1] = np.where(dem_flipped < 0.0, ocean_dist * 0.65 + np.clip(-dem_flipped, 0.0, 1.0) * 0.35, 0.0)
+
     biome_rgba = np.zeros((DEM_H, DEM_W, 4), dtype=np.float32)
     biome_rgba[:, :, 0] = masks_flipped[:, :, 2].astype(np.float32) / 255.0
-    biome_rgba[:, :, 1] = masks_flipped[:, :, 0].astype(np.float32) / 255.0
+    biome_rgba[:, :, 1] = coast_norm
     biome_rgba[:, :, 2] = masks_flipped[:, :, 2].astype(np.float32) / 255.0
     biome_rgba[:, :, 3] = masks_flipped[:, :, 3].astype(np.float32) / 255.0
 
@@ -235,37 +244,62 @@ def build_hd_relief_material(img_dem, img_biome):
     if not c_snow:
         c_snow, _ = sample_tiled_pbr(nt, tc, 'snow_02', (52.0, 26.0))
 
-    # Fallback ramps if any photo missing
+    # EU5 x CK3 Bathymetric Turquoise-Cerulean Ocean Ramp (surf foam -> turquoise shallows -> cerulean shelf -> deep abyss)
     ramp_sea = nodes.new('ShaderNodeValToRGB')
     ramp_sea.color_ramp.elements[0].position = 0.0
-    ramp_sea.color_ramp.elements[0].color = (0.068, 0.178, 0.218, 1.0)
-    e_shelf = ramp_sea.color_ramp.elements.new(0.11)
-    e_shelf.color = (0.032, 0.092, 0.132, 1.0)
-    e_mid_sea = ramp_sea.color_ramp.elements.new(0.28)
-    e_mid_sea.color = (0.018, 0.054, 0.088, 1.0)
-    ramp_sea.color_ramp.elements[-1].position = 0.55
-    ramp_sea.color_ramp.elements[-1].color = (0.010, 0.032, 0.056, 1.0)
+    ramp_sea.color_ramp.elements[0].color = (0.28, 0.56, 0.58, 1.0)       # Luminous coastal surf crest
+    e_lagoon = ramp_sea.color_ramp.elements.new(0.032)
+    e_lagoon.color = (0.095, 0.285, 0.325, 1.0)                            # EU5 Turquoise coastal shelf
+    e_shelf = ramp_sea.color_ramp.elements.new(0.14)
+    e_shelf.color = (0.042, 0.148, 0.205, 1.0)                             # Cerulean continental shelf
+    e_mid_sea = ramp_sea.color_ramp.elements.new(0.36)
+    e_mid_sea.color = (0.018, 0.072, 0.125, 1.0)                           # Mid sea sapphire
+    ramp_sea.color_ramp.elements[-1].position = 0.72
+    ramp_sea.color_ramp.elements[-1].color = (0.009, 0.034, 0.068, 1.0)    # Abyssal deep blue-slate
     links.new(sep_dem.outputs['Green'], ramp_sea.inputs['Fac'])
 
+    # Crisp sunlit EU5 coastline beach/cliff edge & fertile valley meadow tones
     ramp_land = nodes.new('ShaderNodeValToRGB')
     ramp_land.color_ramp.elements[0].position = 0.0
-    ramp_land.color_ramp.elements[0].color = (0.25, 0.21, 0.14, 1.0)
-    e_low = ramp_land.color_ramp.elements.new(0.05)
-    e_low.color = (0.12, 0.19, 0.11, 1.0)
-    e_mid = ramp_land.color_ramp.elements.new(0.30)
-    e_mid.color = (0.22, 0.19, 0.13, 1.0)
-    e_rock = ramp_land.color_ramp.elements.new(0.52)
-    e_rock.color = (0.25, 0.24, 0.26, 1.0)
-    e_high = ramp_land.color_ramp.elements.new(0.68)
-    e_high.color = (0.62, 0.63, 0.66, 1.0)
-    ramp_land.color_ramp.elements[-1].position = 0.78
-    ramp_land.color_ramp.elements[-1].color = (0.88, 0.91, 0.95, 1.0)
+    ramp_land.color_ramp.elements[0].color = (0.36, 0.31, 0.22, 1.0)       # Pale sunlit beach / coastal shingle
+    e_low = ramp_land.color_ramp.elements.new(0.04)
+    e_low.color = (0.145, 0.235, 0.115, 1.0)                               # Vivid EU5/CK3 olive valley pasture
+    e_mid = ramp_land.color_ramp.elements.new(0.28)
+    e_mid.color = (0.215, 0.225, 0.135, 1.0)                               # Rolling upland greens & heather
+    e_rock = ramp_land.color_ramp.elements.new(0.50)
+    e_rock.color = (0.25, 0.24, 0.25, 1.0)                                 # Alpine granite massif
+    e_high = ramp_land.color_ramp.elements.new(0.64)
+    e_high.color = (0.64, 0.65, 0.68, 1.0)                                 # High alpine frost scree
+    ramp_land.color_ramp.elements[-1].position = 0.75
+    ramp_land.color_ramp.elements[-1].color = (0.90, 0.93, 0.97, 1.0)      # Glacial alpine snow crown
     links.new(sep_dem.outputs['Red'], ramp_land.inputs['Fac'])
 
-    # Blend CC0 meadow detail into hypsometric lowlands so plains look rich & textured
+    # Blend CC0 meadow detail into hypsometric lowlands + subtle patchwork valley farmlands
     base_land = ramp_land.outputs['Color']
     if c_meadow:
-        base_land = mix_rgba(nt, 0.34, base_land, c_meadow, blend_type='SOFT_LIGHT')
+        base_land = mix_rgba(nt, 0.38, base_land, c_meadow, blend_type='SOFT_LIGHT')
+
+    patch_vor = nodes.new('ShaderNodeTexVoronoi')
+    patch_vor.feature = 'F1'
+    patch_vor.inputs['Scale'].default_value = 92.0
+    patch_vor.inputs['Randomness'].default_value = 0.52
+    links.new(tc.outputs['UV'], patch_vor.inputs['Vector'])
+
+    patch_ramp = nodes.new('ShaderNodeValToRGB')
+    patch_ramp.color_ramp.elements[0].position = 0.0
+    patch_ramp.color_ramp.elements[0].color = (0.18, 0.25, 0.12, 1.0)
+    patch_ramp.color_ramp.elements[1].position = 1.0
+    patch_ramp.color_ramp.elements[1].color = (0.29, 0.27, 0.15, 1.0)
+    links.new(patch_vor.outputs['Color'], patch_ramp.inputs['Fac'])
+
+    # Mask farmland patchwork to low fertile plains away from steppe/forests
+    alt_crop = nodes.new('ShaderNodeMapRange')
+    alt_crop.inputs['From Min'].default_value = 0.18
+    alt_crop.inputs['From Max'].default_value = 0.32
+    alt_crop.inputs['To Min'].default_value = 0.32
+    alt_crop.inputs['To Max'].default_value = 0.0
+    links.new(sep_dem.outputs['Red'], alt_crop.inputs['Value'])
+    base_land = mix_rgba(nt, alt_crop.outputs['Result'], base_land, patch_ramp.outputs['Color'])
 
     forest_col = (0.042, 0.118, 0.058, 1.0)
     if c_forest:
@@ -311,7 +345,7 @@ def build_hd_relief_material(img_dem, img_biome):
     links.new(sep_dem.outputs['Green'], is_sea.inputs[0])
     col_land_sea = mix_rgba(nt, is_sea.outputs['Value'], ao_shadowed, ramp_sea.outputs['Color'])
 
-    col_final = mix_rgba(nt, dem_node.outputs['Alpha'], col_land_sea, (0.085, 0.255, 0.345, 1.0))
+    col_final = mix_rgba(nt, dem_node.outputs['Alpha'], col_land_sea, (0.125, 0.365, 0.465, 1.0))
     links.new(col_final, bsdf.inputs['Base Color'])
 
     water_mask = nodes.new('ShaderNodeMath')
