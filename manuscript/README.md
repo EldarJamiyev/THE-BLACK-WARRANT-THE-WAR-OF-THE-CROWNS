@@ -1,0 +1,101 @@
+# The Valedorn Chronicle — Expanded Manuscript
+
+**Work:** *The Black Warrant: The War of the Crowns*  
+**Chronicle title:** *The Valedorn Chronicle · Book I*  
+**Repository source of truth:** this directory  
+**Continuity endpoint:** the instant King Aldric III dies.
+
+## The scale
+
+The intended complete manuscript is approximately **1,740,000 words** and **4,224 typeset pages**. At that scale, the implied average is approximately **412 words per page**. The page figure is a production target, not a fixed property of the text: trim size, typeface, leading, margins, chapter openings, maps and front matter will change pagination. Word count is the primary progress measure; final pagination will be verified only after a complete typeset edition exists.
+
+The work is planned as six parts of approximately **290,000 words each**, with eighteen chapters retained from the established canon. The chapter allocations below sum to 1,740,000 words.
+
+| Part | Chapters | Planned words |
+|---|---:|---:|
+| I — Ancient History: The Ash of Elyrath and the Seven Seals | I–III | 290,000 |
+| II — Age of Kingdoms: The Seven Crowns and the Weight of Borders | IV–VII | 290,000 |
+| III — The Rise of the Crowns: The Iron Education of Blackthorne | VIII–XI | 290,000 |
+| IV — The Road to War: Fever, Flood, and the Rose of Blackthorne | XII–XIV | 290,000 |
+| V — The Final Reign: The Lion in Autumn | XV–XVII | 290,000 |
+| VI — The Beginning: Dawn Watch | XVIII | 290,000 |
+| **Total** | **I–XVIII** | **1,740,000** |
+
+The final part is deliberately not a campaign sequel. Chapter XVIII builds to Aldric's last moments and stops at his death. Its planned allocation includes the full run-up to that instant; it does not authorize an aftermath.
+
+## Chapter plan and word allocations
+
+| Chapter | Canonical title | Planned words |
+|---|---|---:|
+| I | The Straight Road Through Bone | 96,000 |
+| II | Seven Shards in Tallow Light | 94,000 |
+| III | The Lion and the Mountain Lock | 100,000 |
+| IV | Silence on the Fogged Road | 92,000 |
+| V | Winter Ledgers and Copper Roads | 96,000 |
+| VI | Sky, Cliff, Current, Sea, and Oak | 102,000 |
+| VII | Seven Scars Beneath Seven Banners | 98,000 |
+| VIII | Ink Never Feels Cold | 102,000 |
+| IX | Honour Without Vanity | 90,000 |
+| X | Blood in the Stone Throat | 100,000 |
+| XI | White, Red, and the Unbent Lion | 98,000 |
+| XII | The Bridge Over the Glory | 92,000 |
+| XIII | The Rose Against the Black Stone | 98,000 |
+| XIV | Broken Banks and Empty Bins | 100,000 |
+| XV | Two Queens Under One Roof | 98,000 |
+| XVI | Seven Scales of Legitimacy | 102,000 |
+| XVII | The Last Physician and the Crimson Seal | 94,000 |
+| XVIII | The Breath That Ended the Peace | 100,000 |
+| **Total** |  | **1,740,000** |
+
+Each chapter is a substantial dramatic unit, not a synopsis stretched to a target length. Chapters will be written in sequential, numbered installments so that scenes can develop fully without rushing multi-year events into summary. Installments are assembly units; they are not separate novels and should be merged in order when a complete chapter edition is produced.
+
+## Narrative boundary — absolute
+
+**The book ends when King Aldric III dies.**
+
+The final narrative sentence must coincide with the King's final breath. The manuscript must not continue into:
+- the announcement or public confirmation of the death;
+- the Interregnum Protocol or the court's response;
+- the Electors' subsequent deliberations or ballot;
+- the courier's later arrival at the Frostgate Outer Hall or Blackthorne Keep;
+- Eldar receiving the news, deciding what to do, or travelling to Valedorn;
+- any Great Gathering, coronation, claimant outcome, execution, rescue, or campaign event after the King's death.
+
+Those events belong to the playable campaign and its separate continuity. They may be explained in reference material, but they are not scenes in this book. The novel may establish that the courier has been entrusted with the crimson-sealed letter and is still travelling before Aldric dies; it may not show what happens after the death.
+
+## Canon and storytelling rules
+
+1. **The repository's current canon is controlling.** Preserve the established chronology, titles, relationships, legal arrangements, geography, force totals and event outcomes in README.md, WORLD_ATLAS_SEVEN_EMPIRES.md, game/canon-data.js, and the extended Story Cards. Where these sources conflict, flag and reconcile the contradiction before making it narrative fact.
+2. **The ancient Ashen Host is not the modern Ashen Empire.** Vhalzareth belongs to the ancient history. Do not transfer his identity, command, army or responsibility to Emperor Darius Varkhan's modern state.
+3. **The Seven Seals are historical safeguards, not confirmed magic.** Their foundation is divided custody of archives, route records, physical closures, engineering, legal instruments and mutually dependent institutions. Folklore may exaggerate them; narration must distinguish legend from evidence.
+4. **The world is materially grounded.** Roads, weather, food, water, money, distance, labour, medicine, disease, transport, military readiness and communication impose real limits. No army appears instantly; no store refills because a scene needs it; no injury disappears without consequence.
+5. **Human beings are not counters.** Give named and minor characters desires, obligations, relationships, private contradictions and consequences. Do not use deaths, betrayals, poverty or suffering as decorative escalation.
+6. **Political antagonists must be intelligent and human.** Show the internal logic by which institutions and individuals justify decisions, while allowing those decisions to cause real harm. Do not turn opponents into caricatures.
+7. **Use viewpoint with discipline.** Each scene has a clear viewpoint character, a concrete immediate objective, resistance, a choice, and a consequence. Distinct viewpoints must have distinct voices and limits of knowledge.
+8. **Do not pad.** Expand through causality, dialogue, decisions, setting, aftermath, contested evidence and relationships—not repeated descriptions, empty battles or restated lore.
+9. **Preserve established events.** Creative freedom applies to the unrecorded human detail between canon anchors; it does not permit changing the eleven-winter coalition victory, Vhalzareth's escape, the eventual Seven-Seal safeguards, Eldar's fixed biography, or the final-morning events.
+10. **No post-death coda.** The endpoint is structural, not merely thematic. Stop the narrative at Aldric's death.
+
+## Part I — Ancient History: The Ash of Elyrath and the Seven Seals
+
+### Chapter I — The Straight Road Through Bone
+
+The chapter begins inside the Forgotten First Empire's road administration, following a junior imperial road clerk as the regime turns settlements, water, labour and graves into entries on a military route schedule. Its first installment, [The Measure House](./part-i/chapter-01/01-the-measure-house.md), establishes the clerk, the Oras valley road order, the first resistance to the survey, and the transfer of a truthful route-and-household record beyond the Empire's control.
+
+The rest of the chapter will follow the consequences across the first resistance season and the subsequent winters. It will gradually widen from one valley into the distinct communities whose cooperation becomes necessary to survive the Empire. The full eleven-winter conflict will be dramatized across the chapter and the ancient-history arc, not compressed into a single battle or a paragraph of retrospective summary.
+
+### Chapter II — Seven Shards in Tallow Light
+
+The survivors discover the archive, route charts, cistern systems, military plans, census records, cipher keys and collaborators' names. The chapter dramatizes the argument over destruction versus divided custody, the making of practical safeguards, and the later birth of the Seven Seals legend.
+
+### Chapter III — The Lion and the Mountain Lock
+
+The surviving regional powers develop into distinct empires. The chapter follows negotiations that create the Continental Compact, the High Throne in Valedorn, the four-of-seven Elector rule and the protected Garamov Compact. It must show why the institutions are designed as restraints, not present them as inevitable or universally trusted.
+
+## Production state
+
+- **Current location:** Part I, Chapter I, Installment 1.
+- **Current installment:** part-i/chapter-01/01-the-measure-house.md.
+- **Next narrative task:** continue Chapter I from the first resistance season; deepen the river, forest, highland and religious communities; follow the defector network; develop the eleven-winter coalition through distinct campaigns, failures, negotiations and losses.
+- **No final-book word count is claimed here.** Existing DOCX material has not yet been reconciled line-by-line with this expanded Markdown source, so it is not counted as verified expanded-manuscript progress.
+
