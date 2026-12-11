@@ -35,6 +35,10 @@
   <img src="./assets/art/factions/black-banner-war-council.webp" alt="The Black Banner War Council" width="31%">
 </div>
 
+## Eldar Garamov — The Absolute Peak-Human Standard
+
+Eldar Garamov is the setting's singular, near-mythic peak-human: absolute honour, intelligence, strategic genius, courage, physical capability, combat mastery, leadership, discipline, willpower, charisma, authority, and resolve. His relevant normalized attributes are 100/100. The entire narrative, game, AI, NPC, simulation, character-data, UI, and archive layers must preserve this standard. He is not supernatural or exempt from finite information, biology, logistics, law, uncertainty, or consequences. See [the binding global canon](./ELDAR_GARAMOV_CANON.md) and [the runtime attribute registry](./game/eldar-sovereign-canon.js).
+
 ## Contents
 
 - [The project](#the-project)

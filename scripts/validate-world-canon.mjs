@@ -17,6 +17,11 @@ const fail = m => { console.error("CANON VALIDATION FAILED: " + m); process.exit
 const pass = m => console.log("✓ " + m);
 
 const cards = STORY_CARDS;
+const eldar = (await import('../game/canon-data.js')).CANON_CHARACTERS.find(c => c.id === 'eldar_garamov');
+if (!eldar) fail('Missing canonical Eldar Garamov character');
+for (const [key, value] of Object.entries(ELDAR_PEAK_HUMAN_ATTRIBUTES)) if (eldar.attributes?.[key] !== value) fail(`Eldar peak-human attribute regression: ${key}`);
+for (const [key, value] of Object.entries(ELDAR_CANON_PERSONALITY)) if (eldar.personality?.[key] !== value) fail(`Eldar sovereign personality regression: ${key}`);
+pass('Eldar Garamov absolute peak-human canon is enforced');
 const html = read("black_warrant_fandom_ultimate.html");
 const map = read("world-map.js");
 const index = read("index.html");
@@ -27,6 +32,7 @@ const workflow = read(".github/workflows/validate-world-canon.yml");
 const archiveExperience = read("archive-experience.js");
 
 import { storyCardBridge } from "../game/story-card-bridge.js";
+import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY } from "../game/eldar-sovereign-canon.js";
 
 if (cards.length !== 10) fail("Expected exactly 10 Core Story Cards in game/canon-data.js; found " + cards.length);
 for (const c of cards) {

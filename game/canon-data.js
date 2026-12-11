@@ -1468,6 +1468,8 @@ export const DOMAIN_SURVEY_REGISTRY = Object.freeze({
 /**
  * Principal Characters & Cognitive Seeds (wired directly to organized JPG portraits + SVG fallbacks).
  */
+import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY } from './eldar-sovereign-canon.js';
+
 export const CORE_CHARACTERS_72 = [
   {
     id: 'eldar_garamov',
@@ -1479,7 +1481,10 @@ export const CORE_CHARACTERS_72 = [
     art: ART_ASSETS.characters.eldar,
     playableStart: true,
     startSummary: 'Begin at Blackthorne Keep on Day 1. Command the 1,000-strong Black Banner, enforce the 565 km Closed Frontier, secure winter grain, and weigh your claim to the contested Lion Crown.',
-    personality: { honour: 88, ambition: 55, cynicism: 48, paranoia: 40, mercy: 60, greed: 12, compactLoyalty: 96 },
+    personality: { ...ELDAR_CANON_PERSONALITY },
+    attributes: { ...ELDAR_PEAK_HUMAN_ATTRIBUTES },
+    canonTier: 'absolute_peak_human',
+    sovereignPresence: 'godlike_human_stature',
     publicStance: 'Sovereign under the Garamov Compact; awaits corroborated evidence from Valedorn.',
     hiddenThought: 'No crown is worth breaking the people who feed Blackthorne through eight months of snow.'
   },
