@@ -45,6 +45,10 @@ After every completed and verified change:
 3. Commit locally with a concise Conventional Commit message (`feat:`, `fix:`, `chore:`, `docs:`, `art:`).
 4. Push automatically to `origin main` (`git push origin main`).
 
+## AI Context Index — Required Navigation
+
+Before repository-wide exploration, consult [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md). It maps task types to authoritative files, defines the canon/technical precedence, and provides token-efficient search commands. Read only the relevant source files, direct dependencies and tests; do not dump whole directories or large data files into context. This index supplements and never overrides the invariants in this document.
+
 ## Skill Routing & Token Discipline
 - Follow `.agents/skills/black-warrant-router/SKILL.md` to load only the 1–3 skills needed for the active task (`router`, `game-ai`, `save-systems`, `game-ui-ux`, `camera-systems`, `performance-optimization`, `create-game-assets`, `blender-studio`, plus conditional `dialogue-systems`, `rpg`, `ai-behavior-trees-utility-ai`, `game-docs`).
 - **Subordination Rule**: All installed skills are strictly advisory and subordinate to these `AGENTS.md` invariants, canon rules, existing vanilla ES6 Canvas2D/SVG architecture, zero-runtime-dependency policy, and `npm run lint` / `npm test` / `npm run build` verification gates. Extend existing modules; never introduce external engines or frameworks.
