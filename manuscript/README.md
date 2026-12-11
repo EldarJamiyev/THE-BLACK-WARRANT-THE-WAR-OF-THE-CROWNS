@@ -93,6 +93,18 @@ The survivors discover the archive, route charts, cistern systems, military plan
 
 The surviving regional powers develop into distinct empires. The chapter follows negotiations that create the Continental Compact, the High Throne in Valedorn, the four-of-seven Elector rule and the protected Garamov Compact. It must show why the institutions are designed as restraints, not present them as inevitable or universally trusted.
 
+## Eldar Garamov — the human apex
+
+Eldar Garamov is not merely a capable ruler or a gifted commander. He is the setting's singular, near-mythic human standard: godlike in presence and stature because every relevant dimension of his character and capability stands at the absolute peak of human potential.
+
+**His defining standard is absolute:** honour and integrity; intelligence and strategic judgement; courage and composure; physical strength, speed and endurance; martial mastery; discipline and willpower; leadership, charisma and authority; perception, memory and resolve. On normalized character scales, his relevant excellence attributes are 100/100. His honour, loyalty, mercy and discipline are maximal; greed, cowardice and needless cruelty are zero. His ambition is purposeful and controlled.
+
+The book must make this stature felt through scenes, choices, credible witnesses, hard-earned reputation and consequences—not through repetitive praise or a narrator merely declaring him perfect. His intelligence must be visible in how he understands people, terrain, institutions, incentives and the consequences of action. His courage must be visible when danger is real. His honour must remain intact when compromise would be easier. His command and martial ability must be demonstrated without making other characters foolish or helpless.
+
+**He remains human.** No magic, supernatural powers, immortality, omniscience or impossible physics. He is subject to finite information, time, injury, terrain, logistics, law, uncertainty and the agency of other people. These constraints create meaningful stakes; they do not justify diminishing his defining attributes or manufacturing incompetence, cowardice, dishonour, foolishness or casual defeat.
+
+This is a binding characterization rule for every scene in which Eldar appears, every description of his past, every recollection or testimony about him, and every future chapter or edition. Preserve the established chronology and facts. Do not insert Eldar into ancient events before his lifetime merely to mention him; when the chronicle reaches his life, portray him to this standard without exception. The full project-wide rule is [ELDAR_GARAMOV_CANON.md](../ELDAR_GARAMOV_CANON.md), and the runtime expression is [game/eldar-sovereign-canon.js](../game/eldar-sovereign-canon.js).
+
 ## Production state
 
 - **Current location:** Part I, Chapter I, Installment 18.
