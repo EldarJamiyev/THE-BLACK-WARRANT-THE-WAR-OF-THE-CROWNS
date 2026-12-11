@@ -20,7 +20,7 @@
 
 [**▶ PLAY THE CAMPAIGN**](./game.html) · [**✦ OPEN THE WORLD ARCHIVE**](./black_warrant_fandom_ultimate.html) · [**⌖ EXPLORE THE ATLAS**](./black_warrant_fandom_ultimate.html#worldmap)
 
-[Pre-Game Novel](./The_Black_Warrant_The_War_of_the_Crowns.docx) · [Core Canon](./game/canon-data.js) · [1,000 Extended Story Cards](./adventure-USN2mtkSgpdm-story-cards-548.json) · [World Atlas Reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)
+[Pre-Game Novel](./The_Black_Warrant_The_War_of_the_Crowns.docx) · [Expanded Manuscript Source](./manuscript/README.md) · [Core Canon](./game/canon-data.js) · [1,000 Extended Story Cards](./adventure-USN2mtkSgpdm-story-cards-548.json) · [World Atlas Reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)
 
 </div>
 
@@ -155,7 +155,7 @@ At **Late Autumn Dawn Watch, Campaign Day 1, 06:00**, Aldric III dies. The High 
 
 The manuscript is titled **The Valedorn Chronicle · Book I: The Black Warrant — The War of the Crowns**. It is a complete pre-game historical novel, not a scripted ending for the game. Its six parts contain eighteen chapters, followed by dramatis personae and a geographic appendix.
 
-The chronology is anchored to historical eras and Eldar's recorded age. No artificial calendar year is imposed. The final chapter closes at the exact campaign opening, before the courier reaches Blackthorne Keep.
+The chronology is anchored to historical eras and Eldar's recorded age. No artificial calendar year is imposed. The expanded narrative is maintained in the versioned Markdown source under `manuscript/`. The novel's final narrative beat is the instant King Aldric III dies; no post-death scene, interregnum action, courier arrival, or playable-campaign event is included.
 
 <details>
 <summary><strong>PART I — ANCIENT HISTORY: The Ash of Elyrath and the Seven Seals</strong></summary>
