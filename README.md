@@ -60,7 +60,7 @@ The entire setting is strictly non-supernatural: magic, curses, divine intervent
 
 **Fast rule:** search for the exact symbol or UI label first; inspect its definition, direct callers, data source and relevant test. Read larger files only when the dependency chain requires it. Never load all Story Cards, all manuscript installments or all assets by default.
 
-**Ready-to-use AI task prompts:** [Locate & explain](./AI_CONTEXT_INDEX.md#locate-and-explain) · [Implement a feature](./AI_CONTEXT_INDEX.md#implement-a-defect-or-feature) · [Canon / continuity change](./AI_CONTEXT_INDEX.md#canon-continuity-change) · [Continue the manuscript](./AI_CONTEXT_INDEX.md#manuscript-continuation) · [Audit a system](./AI_CONTEXT_INDEX.md#audit--diagnosis).
+**Ready-to-use AI task prompts:** [Locate & explain](./AI_CONTEXT_INDEX.md#locate-and-explain) · [Implement a feature](./AI_CONTEXT_INDEX.md#implement-a-defect-or-feature) · [Canon / continuity change](./AI_CONTEXT_INDEX.md#canon-and-continuity-change) · [Continue the manuscript](./AI_CONTEXT_INDEX.md#manuscript-continuation) · [Audit a system](./AI_CONTEXT_INDEX.md#audit-and-diagnosis).
 
 ## Contents
 
