@@ -136,7 +136,7 @@
   <button data-view="vibeshot"><span class="ico">◈</span>Vibeshot</button>
   <button data-view="bookone"><span class="ico">❧</span>Book I: Novel (I–XVIII)</button>
  </nav>
- <div class="side-note"><b>Archive note</b><p>10 curated editorial guides plus the complete 1,010-card canon archive, registered cast, geographic gazetteer, political records, chronicle, 22 manuscript files present on main (01–20 and 23–24); the README also references 21–22, but those two files are absent from the current tree, and artwork manifests. Editorial scores remain separate from canon.</p></div>
+ <div class="side-note"><b>Archive note</b><p>10 curated editorial guides plus the complete 1,010-card canon archive, registered cast, geographic gazetteer, political records, chronicle, 24 manuscript files present on main (01–20 and 23–26); installments 21–22 remain absent from the current tree, and artwork manifests. Editorial scores remain separate from canon.</p></div>
  <div class="side-bottom"><button id="backupBtn">Export backup</button><button id="importBtn">Import backup</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
 </aside>
 <main class="main">
@@ -439,7 +439,9 @@ const manuscriptFiles=[
  {title:'19 · The Men at the Bridge Stores',path:'manuscript/part-i/chapter-01/19-the-men-at-the-bridge-stores.md'},
  {title:'20 · The Water Under the Hill',path:'manuscript/part-i/chapter-01/20-the-water-under-the-hill.md'},
  {title:'23 · The Stone That Would Not Break',path:'manuscript/part-i/chapter-01/23-the-stone-that-would-not-break.md'},
- {title:'24 · The Smoke Road',path:'manuscript/part-i/chapter-01/24-the-smoke-road.md'}
+ {title:'24 · The Smoke Road',path:'manuscript/part-i/chapter-01/24-the-smoke-road.md'},
+ {title:'25 · The First Frost Measure',path:'manuscript/part-i/chapter-01/25-the-first-frost-measure.md'},
+ {title:'26 · The Toll at Hollow Mile',path:'manuscript/part-i/chapter-01/26-the-toll-at-hollow-mile.md'}
 ];
 const sourceFiles=[
  {title:'Project README — complete project description',path:'README.md'},
@@ -715,7 +717,7 @@ function renderOverview(){
   ['Places, routes and survey',G.GAZETTEER_LOCATIONS.length+' locations · '+G.GAZETTEER_ROUTES.length+' routes','Full navigable gazetteer, route/corridor registry, settlement records, survey sectors and named landmarks.','places'],
   ['Political order',C.POLITIES.length+' polities · '+P.DYNASTIES_AND_HOUSES.length+' houses','Seven living empires, Valedorn and other constituent polities, dynasties, noble houses, institutions, lineage, electoral offices and political archive cards.','politics'],
   ['Chronicle and historical record',B.CHRONICLE_BOOK_CHAPTERS.length+' chapters · '+B.HISTORICAL_MILESTONES_CODEX.length+' milestones','Six parts, eighteen chapters, dramatis personae, historical codex, continental gazetteer, sectors and landmarks.','history'],
-  ['Expanded manuscript',manuscriptFiles.length+' available files','Part I · Chapter I has 22 accessible Markdown files numbered 01–20 and 23–24. The production README names 21–22 as well, but those two files are absent from the current main tree. Full text loads from committed files.','manuscript'],
+  ['Expanded manuscript',manuscriptFiles.length+' available files','Part I · Chapter I has 24 accessible Markdown files numbered 01–20 and 23–26. Installments 21–22 remain absent from the current main tree. Full text loads from committed files.','manuscript'],
   ['Artwork, voices and sound',artTotal+' original art plates · '+(cache.art.totals&&cache.art.totals.derivedWebpTotal||0)+' WebP variants','Original art, derived WebP files, voice lines, ambience, sound effects, sprites and textures. Browse every tracked file through the repository asset index.','art'],
   ['Complete repository asset inventory',cache.assetIndex.assetFileCount.toLocaleString()+' files · '+cache.assetIndex.totalMiB+' MiB','Every tracked file under assets/, including banners, battlefields, portraits, map plates, music, original artwork, WebP derivatives, voices, ambience, sound effects, sprites and textures.','art'],
   ['Game systems and source texts',systems.length+' implementation modules','Direct links to the existing game modules, complete project README, full world atlas, binding canon and manuscript production reference.','systems']
@@ -825,7 +827,7 @@ function showDetail(item){
 }
 function renderCatalog(tab){
  const list=datasets(tab),available=[...new Set(list.map(x=>x.source))].sort();
- const manuscriptNotice=tab==='manuscript'?'<div class="ca-warning"><strong>Manuscript source gap:</strong> the production README lists installments 01–24, but the current main branch contains only files 01–20 and 23–24. Installments 21–22 are referenced but absent from the repository tree at this revision; they are not fabricated or silently replaced.</div>':'';
+ const manuscriptNotice=tab==='manuscript'?'<div class="ca-warning"><strong>Manuscript source gap:</strong> the production README lists installments 01–24, but the current main branch contains files 01–20 and 23–26; installments 21–22 remain absent. Installments 21–22 are referenced but absent from the repository tree at this revision; they are not fabricated or silently replaced.</div>':'';
  root.innerHTML=manuscriptNotice+'<div class="ca-toolbar"><input class="search" id="caSearch" placeholder="Search every field, alias, value, description or full text…" value="'+esc(state.query[tab]||'')+'"><select class="select" id="caSource"><option value="all">All source types</option>'+available.map(x=>'<option value="'+esc(x)+'" '+(state.source===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></div><div class="resultline"><span id="caCount"></span><span id="caPageLabel"></span></div><div class="ca-grid"><div><div class="ca-results" id="caResults"></div><div class="ca-pager"><button class="iconbtn" id="caPrev">◂ Previous</button><button class="iconbtn" id="caNext">Next ▸</button></div></div><div id="caDetail"><div class="panel"><h3>Select a record</h3><p class="ca-note">The complete source record appears here, including every structured field.</p></div></div></div>';
  state.filtered=filteredRecords(tab);renderResultList();
  const search=document.getElementById('caSearch'),source=document.getElementById('caSource');
