@@ -94,9 +94,9 @@ The surviving regional powers develop into distinct empires. The chapter follows
 
 ## Production state
 
-- **Current location:** Part I, Chapter I, Installment 6.
-- **Published Chapter I installments:** 01 — The Measure House; 02 — The River Remembers; 03 — The Measure of Winter; 04 — When the Banks Break; 05 — The Names Beneath the Water; 06 — A Winter of Separate Fires.
-- **Verified expanded narrative in this chapter:** 7,648 words in Installment 1, 5,919 words in Installment 2, 4,995 words in Installment 3, and 3,748 words in Installment 4, and 7,074 words in Installment 5, and 5,154 words in Installment 6, for **34,538 words** across the six committed installments. The full DOCX has not yet been reconciled with these Markdown installments, so no total-book progress figure is claimed.
-- **Current narrative task:** continue Chapter I through the next resistance seasons, widening the network beyond the Oras valley while preserving its local fractures; develop the eleven-winter conflict through distinct campaigns, failures, negotiations, political fractures and losses.
+- **Current location:** Part I, Chapter I, Installment 7.
+- **Published Chapter I installments:** 01 — The Measure House; 02 — The River Remembers; 03 — The Measure of Winter; 04 — When the Banks Break; 05 — The Names Beneath the Water; 06 — A Winter of Separate Fires; 07 — The Weight of a Name.
+- **Verified expanded narrative in this chapter:** 7,648 words in Installment 1; 5,919 in Installment 2; 4,995 in Installment 3; 3,748 in Installment 4; 7,074 in Installment 5; 5,154 in Installment 6; and 9,056 in Installment 7, for **43,594 verified words** across the seven committed installments. The full DOCX has not yet been reconciled with these Markdown installments, so no total-book progress figure is claimed.
+- **Current narrative task:** continue Chapter I through the second and subsequent resistance seasons; develop the seven communities as distinct societies with competing interests, then make their cooperation costly and necessary through the eleven-winter conflict. Keep the road campaign grounded in transport, labour, supply, records, weather and political choices; do not rush the coalition's formation or Elyrath's fall.
 - **No final-book word count is claimed here.** Existing DOCX material has not yet been reconciled line-by-line with this expanded Markdown source, so it is not counted as verified expanded-manuscript progress.
 
