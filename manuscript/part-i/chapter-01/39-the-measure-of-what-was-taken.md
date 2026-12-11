@@ -392,6 +392,113 @@ Hessa placed the total below the categories rather than above them. The total wa
 
 The clerk returned the form for a shorter summary. Hessa prepared one page and attached the full schedule. She did not remove the conditions.
 
+
+
+### XI-F. The surveyor's apprentice
+
+Merovan's apprentice, Leth, had been sent to copy the revised measurements from the field book into the district plan. He was young enough to believe that a clean drawing was the same thing as a correct one. He had learned to use the chain, the sighting staff and the level, but he had not yet learned how easily a neat line could conceal a bad assumption.
+
+The error appeared in the turning curve. Leth had copied the old boundary point because it was already marked on the plan. He had included Merovan's note in the margin but had not moved the line. When Maela came to inspect the new drawing, she saw the old point immediately.
+
+"You have written that the stone is uncertain," she said. "Why have you drawn it as certain?"
+
+Leth looked at Merovan. The apprentice had not meant to deceive anyone. He had treated the note as a warning for the file and the line as a necessary part of the drawing. Merovan asked him to explain which measurement supported the point. Leth could not.
+
+They returned to the field with the chain. Maela walked the old fence line while Merovan checked the surviving stones. Jorin carried the staff and marked the spring channel. The three accounts did not agree at first. The old cloth measurement gave one distance; the stones gave another; the new road cut had removed the reference point that might have resolved the difference.
+
+Leth wanted to average the figures. Merovan stopped him. An average could be useful when measurements varied around the same point. It could not reconcile measurements taken from different boundaries. The first task was to identify what each figure described.
+
+They separated the records. The cloth represented the fence as maintained by Maela's family. The stones represented the boundary recognised by the earlier district survey. The road cut represented the new edge after the imperial work. None alone answered the legal question. Together they showed where the uncertainty began.
+
+Leth redrew the plan with a shaded band rather than a single line. He labelled the band as disputed and wrote the measurements beside it. The turning place would be designed to avoid the spring channel until the board decided the boundary. The temporary cattle passage would remain open.
+
+Maela examined the plan. It was less elegant than the first drawing. It was also more faithful to the field.
+
+"Will the governor accept a map with a band on it?" she asked.
+
+Merovan said the governor could accept or reject the evidence. He could not make the ground narrower by ordering the draughtsman to draw a sharper line.
+
+Leth copied the revised plan twice. One copy went into the compensation file. The other remained in the field book, with the earlier version preserved and marked superseded. He asked Merovan whether keeping the old drawing would confuse the next surveyor.
+
+"It will confuse him if we hide why it changed," Merovan said. "It will teach him if we preserve the reason."
+
+The apprentice began to understand that a survey did not end when the ink dried. It ended when another person could follow the method and discover where the uncertainty remained.
+
+### XI-G. The cost of refusing a shortcut
+
+The quarry factor returned with a proposal to move the remaining stone by hiring private carts from the market plain. The carts would not use the district's inspection schedule. They would load at the quarry, take the upper road and deliver directly to the road crew. The factor said the arrangement would recover two days and keep the governor's deadline within reach.
+
+Darel asked who would inspect the carts.
+
+The factor said the drivers were experienced.
+
+"Experience is not a wheel measurement," Darel replied.
+
+The factor said the district was turning a simple delivery into a procession of permissions. He offered to pay for any damage caused by the carts. Neris asked whether the factor had enough money to repair the bridge if a wagon broke the bearing. The factor said the bridge was not his responsibility.
+
+"Then your promise does not cover the risk you are asking us to accept," Neris said.
+
+The private carts arrived the following morning. Their drivers were indeed experienced. One had carried timber over the ridge for twenty years. Another knew the lower bridge from childhood. Neither had been told that the bridge's bearing was under inspection. They had been given a destination and a quantity.
+
+Merovan measured the first cart. Its wheel spacing differed from the approved pattern. The driver said it had never caused trouble. Sovan explained the bearing issue and showed him the inspection mark. The driver listened, then asked whether the district would pay him for the wasted journey.
+
+Neris said the factor had hired him without securing a route approval. The district would record the driver's arrival and the fact that he had not been given the necessary information. It would not authorise the crossing.
+
+The driver was angry with the factor, not the district. He said he had lost a day and would have to explain the failure to his household. The factor insisted the driver should have known the route. The driver replied that a man could know a bridge and still not know that its bearing had shifted after the last inspection.
+
+Hessa recorded the dispute. The driver asked for a copy. She gave him one.
+
+The factor withdrew the private-cart proposal. He submitted a revised delivery schedule using inspected vehicles and the upper route. The revised schedule was slower and more expensive. It was also possible to execute without transferring an undisclosed risk to the drivers.
+
+The district paid no compensation for the factor's lost time. It did, however, record the driver's wasted journey and require the factor to settle his hiring fee. The driver left with less money than he had expected, but he did not have to bear the cost of a decision made without his knowledge.
+
+That evening Neris stood at the lower gate while the approved carts passed. The road had not become fair. The quarry still had an order to meet. Maela still waited for compensation. The workers still wanted wages for the hours lost to safety closures. Yet the shortcut had been refused before it became a broken axle or a damaged bridge.
+
+The refusal had a price. So would the shortcut. The district had chosen the price it could identify.
+
+### XI-H. A copy for the people who could not attend
+
+Hessa noticed that the public hearing had been attended by people who could afford to leave their work for half a day. The miller's assistants, the charcoal burners, the women who carried water, and the families living beyond the ridge had not been represented. Their absence did not mean they had no interest in the road. It meant the hearing's hour and place had excluded them.
+
+She prepared a plain-language copy of the decisions and posted it at the lower store, the mill, the quarry gate and the market shelter. It listed the unresolved matters, the dates of the next inspections and the office responsible for each answer. It did not reproduce private wage claims or household information. It gave people a way to submit a correction without attending the hearing.
+
+The first response came from a mill assistant who said the new road diverted water toward the mill's lower channel. Merovan inspected the site and found that a drainage outlet had been cut too close to the old runnel. The water had not yet damaged the mill wheel, but the next heavy rain could carry silt into the channel.
+
+The road crew had followed the plan. The plan had not shown the mill's small feeder ditch because it was absent from the imperial survey. The miller had mentioned it once, but the note had not reached the engineering file.
+
+Neris ordered a temporary earth barrier and asked Merovan to revise the drainage drawing. The work would take a day and require two labourers. The miller agreed to provide a guide to the feeder ditch. He did not offer to pay for the repair because the road work had created the risk.
+
+The second response came from a charcoal burner who said the road crew had used a stand of deadwood that he had reserved for the winter kiln. The crew had believed the wood was abandoned. The charcoal burner had marked it with a small cut that did not appear on the survey. The matter was referred to the foreman, who confirmed that the wood had been moved.
+
+The crew would replace the material or pay its recorded value. The charcoal burner chose replacement because he needed fuel more than coin. The exchange delayed the road crew by half a day.
+
+Neither claim had been raised at the public hearing. Both came from the posted copy. Hessa added them to the next account. The road's effect could not be measured only at the gate or the bridge. It travelled through watercourses, fuel stores, pasture tracks and the hours people spent reaching their work.
+
+The district did not become a council against the Empire. It became a place where a person who had not been invited to the table could still put a fact into the record.
+
+### XI-I. The last count before frost
+
+The final quarry count before frost was conducted by three people who had different reasons to distrust the total. Orven wanted the accepted loads credited to his contract. The factor wanted the delivered quantity to match the governor's order. Hessa wanted the record to distinguish what had left the quarry from what had reached the road. Merovan wanted the material grades to be correct.
+
+They counted the remaining stock by category. Foundation blocks were stacked separately from drainage rubble. Dressed edge pieces were covered against weather. The rejected stone remained outside the accepted total. The western cut was still closed. The lower bench had produced less than the original forecast.
+
+The factor argued that the district had received enough material to complete the first road section. Merovan replied that the section had not been defined in the original order. The factor said everyone knew which road was meant. Hessa asked him to identify the chainage and the specification. He could not do so without referring to the revised schedule.
+
+The schedule had been issued after the first dispute. It named the section, the material grades, the inspection point and the maximum load permitted over the bridge. The factor's claim was therefore possible to test. They measured the road section and compared the accepted stone with the quantities required by the design. The first section was not complete. It was closer than before, but the drainage work and the bridge approach still required material.
+
+Orven signed the stock return. The factor signed that he had received a copy, not that he agreed with every figure. Hessa recorded the distinction. The total was sent to the governor with the reasons for the shortfall and the proposed date for the next delivery.
+
+The frost came two nights later. The quarry did not close entirely, but the exposed bench became dangerous. The foreman reduced the crew and moved the remaining workers to covered tasks. Tavin received the reassignment wage that had been delayed. He used part of it to buy a pair of gloves for his sister, who worked at the mill.
+
+The road did not reach the governor's original target. The account did not conceal that fact. It also showed why the target had been impossible: the bridge limit, the unsafe cut, the material grades, the disputed field and the need to protect the workers who produced the stone.
+
+Neris read the final count and asked Hessa whether the governor would regard the explanation as an excuse.
+
+"An excuse asks to be believed," she said. "This asks to be checked."
+
+He signed the return. The district's winter instruction remained in force. The work would continue when the ground allowed it, and the next account would begin with the quantity that had actually been accepted.
+
+
 ### XII. The account remains open
 
 By the first frost, the lower road was better than it had been a year earlier. The bridge had received a new inspection and a revised restricted limit. The drainage outlet had reduced the standing water near the approach. The quarry had delivered the accepted stone. Maela's turning place had been approved in principle, but the final compensation agreement awaited the board's signature. Harl's wage difference had been paid for the first authorised period, and his next medical review remained scheduled.
