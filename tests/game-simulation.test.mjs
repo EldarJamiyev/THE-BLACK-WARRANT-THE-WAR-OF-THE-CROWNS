@@ -7882,3 +7882,25 @@ test('138. Procedural Web Audio Wind & Lute Soundscape State Machine & index.htm
 
 
 
+
+
+test('139. Eldar Garamov Absolute Peak-Human Canon Is Enforced Across Character Data and NPC Dossiers', async () => {
+  const canon = await import('../game/eldar-sovereign-canon.js');
+  const eldar = CANON_CHARACTERS.find(c => c.id === canon.ELDAR_GARAMOV_ID);
+  assert.ok(eldar, 'Eldar must remain a canonical character');
+  assert.equal(eldar.personality.honour, 100);
+  assert.equal(eldar.personality.mercy, 100);
+  assert.equal(eldar.personality.greed, 0);
+  assert.equal(eldar.personality.compactLoyalty, 100);
+  for (const [attribute, value] of Object.entries(canon.ELDAR_PEAK_HUMAN_ATTRIBUTES)) {
+    assert.equal(eldar.attributes[attribute], 100, `Eldar ${attribute} must remain at peak human potential`);
+  }
+  const { getFullCharacterProfile } = await import('../game/npc-dossiers.js');
+  const profile = getFullCharacterProfile(eldar);
+  assert.equal(profile.canonTier, 'absolute_peak_human');
+  assert.equal(profile.sovereignPresence, 'godlike_human_stature');
+  assert.match(profile.sovereignCanon, /NON-NEGOTIABLE/);
+  assert.match(profile.voice, /peak-human strategist and warrior/i);
+  const other = CANON_CHARACTERS.find(c => c.id !== canon.ELDAR_GARAMOV_ID);
+  assert.equal(canon.applyEldarSovereignCanon(other), other, 'Eldar-specific override must not mutate other characters');
+});
