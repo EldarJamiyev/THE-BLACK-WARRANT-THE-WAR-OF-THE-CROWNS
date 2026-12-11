@@ -1572,3 +1572,389 @@ Lysa rose.
 They walked home together.
 
 Behind them, the spring continued to run.
+
+---
+
+### XXVI. The culvert in the dark
+
+Perrin's first month with the road crew ended in rain.
+
+He had been assigned to the upper culvert, where the new channel crossed beneath the track. The work was almost complete. Stone had been laid on the sides, the timber frame had been removed and the outlet had been cleared. The engineer wanted one final inspection before the road carried the winter supply wagons.
+
+The rain began before dawn.
+
+At first it was light enough to work through. By midmorning, water ran across the track in thin sheets. The crew continued because the stone cart had arrived and the foreman wanted the last load placed before the road softened.
+
+Perrin heard the change before he saw it.
+
+The water beneath the culvert made a hollow knocking sound. It was not the steady rush of the channel. It was a repeated impact, as if something were striking the underside of the stone.
+
+He called the engineer.
+
+The younger man was measuring the upper ditch.
+
+"Listen," Perrin said.
+
+"I hear water."
+
+"Not that. Beneath."
+
+The engineer crouched. The knocking came again.
+
+"Could be a branch."
+
+"Could be the frame."
+
+They moved toward the outlet. A piece of timber had lodged against the lower stone. Water pressed behind it. The channel was filling, and the pressure was beginning to lift the loose stones.
+
+"Get the crew back," Perrin said.
+
+The engineer hesitated.
+
+"We need to clear the obstruction."
+
+"Not while the water is rising."
+
+"If the stones move, the track will go."
+
+"If we stand above it, the track may take us."
+
+The engineer shouted for the workers to move. One man had already stepped into the channel with a pole. He tried to hook the timber. The current pulled the pole from his hands and knocked him against the side.
+
+Perrin went down the bank.
+
+The man was caught between the stone wall and the water. Perrin reached for his collar, but the current pushed him sideways. Another worker threw a rope. Perrin caught it with his right hand and pulled the man toward the bank.
+
+The man's boot slipped. His knee struck the stone. Perrin braced his feet and held.
+
+The crew hauled them both clear.
+
+The obstruction remained.
+
+The engineer ordered the road closed. Rusk arrived and objected that the supply wagons were already on the lower track. Arven, who had been inspecting another section, came up through the rain.
+
+He listened to the knocking and ordered the crew to open the upper ditch, allowing the water to run over the road rather than through the culvert. It would damage the surface, but it would relieve the pressure.
+
+The men moved quickly.
+
+The first stone shifted as the water level fell. A second followed. The timber came free and spun into the lower channel. The culvert remained standing, but one side had been undermined.
+
+Rusk looked at the damaged work.
+
+"How long to repair?"
+
+Arven said, "Longer than it would have taken to stop when the first sound changed."
+
+Rusk turned toward Perrin.
+
+"Who told you to stop the crew?"
+
+"No one."
+
+"You are not the engineer."
+
+"No."
+
+"Then why did you interfere?"
+
+Perrin looked at the injured worker, who was sitting beside the tool cart with his knee wrapped in cloth.
+
+"Because he was in the water."
+
+Rusk had no answer.
+
+The road was closed for the rest of the day. The wagons waited. The crew rebuilt the lower stonework after the water fell. No one called it a victory. The worker's knee was badly bruised, and the road would need another day of labour.
+
+That evening, the engineer wrote Perrin's name into the incident account.
+
+"What did you write?" Perrin asked.
+
+"That you heard the change in the culvert and warned the crew."
+
+"Will that help?"
+
+"It may prevent someone from repeating the mistake."
+
+Perrin looked at the wet track.
+
+"Then write that we should have stopped sooner."
+
+Arven added the sentence.
+
+---
+
+### XXVII. A wage for a warning
+
+The injured worker was named Aric. He could walk, but not lift. The camp's first response was to move him to light duty without changing his wage. Rusk argued that the injury had occurred during authorised work and should not cost him his pay.
+
+The clerk said there was no separate allowance for a worker who could not perform his assigned task.
+
+Perrin heard the argument in the storehouse.
+
+"Then pay him for the work he can do," he said.
+
+The clerk looked up.
+
+"He cannot work."
+
+"He can sort the tools. He can check the rope. He can keep the count."
+
+"Those are not his duties."
+
+"They are duties that need doing."
+
+Rusk told Perrin to leave the matter to the office.
+
+Perrin left, but he spoke to Aric after supper. The injured man was angry. He had been saving to buy a small plot near the lower settlement. A lost week would delay the purchase.
+
+"I should have stayed out of the channel," Aric said.
+
+"You were told to clear it."
+
+"I could have refused."
+
+"Could you?"
+
+Aric did not answer.
+
+Perrin thought of the quarry workers who had refused the transfer, the men who had accepted it and the fine imposed on Rell. A choice made under pressure was still a choice, but the pressure belonged to someone.
+
+The next morning, Perrin offered to take Aric's heavier work for two days. He did not ask the crew to pay him extra. He wanted Aric to keep his wage until he could return.
+
+Aric refused.
+
+"I will not owe you."
+
+"You don't."
+
+"Then why?"
+
+"Because I was on the rope."
+
+Aric looked at him for a long time.
+
+"Two days," he said.
+
+Perrin took the work.
+
+The clerk recorded the exchange as a temporary reassignment. The account did not mention why it had happened. Aric's wage remained unchanged.
+
+---
+
+### XXVIII. The boundary stone
+
+When Perrin returned to Vey Hollow, he found that someone had moved the boundary stone beside the upper coppice.
+
+The stone marked the limit beyond which no tree could be cut without the settlement's agreement. It had been set into the ground after the spring dispute. Now it stood several paces farther downhill.
+
+Lysa examined the soil around it.
+
+"It was moved deliberately."
+
+Perrin looked toward the road.
+
+"By the crew?"
+
+"Perhaps."
+
+"Should we put it back?"
+
+"Not until we know who moved it."
+
+He frowned.
+
+"Why wait?"
+
+"Because if we put it back and someone moves it again, we will have a quarrel over a stone. I want to know who believes the boundary has changed."
+
+They asked the shepherds, the charcoal burners and the road crew. No one admitted moving it. The younger engineer said he had seen it in its original place during the last inspection. Rusk said the road office had not authorised a change.
+
+A boy from the upper cottages finally spoke. He had seen two men move it at dusk. One had been a timber contractor from the lower valley. The other was a local landholder who wanted to sell the upper stand.
+
+The landholder denied it.
+
+Lysa asked him to walk to the stone.
+
+He came.
+
+She pointed to the fresh earth.
+
+"Did you move it?"
+
+"No."
+
+"Then show me where it stood."
+
+He looked at the ground.
+
+"I don't know."
+
+"Who does?"
+
+He said nothing.
+
+The contractor was found at the road camp. He admitted moving the stone but claimed he had been asked to mark a new boundary for a timber buyer.
+
+"Who asked you?" Perrin said.
+
+The contractor named the landholder.
+
+The landholder accused him of lying.
+
+The dispute threatened to divide the settlement. Some households wanted the upper timber sold. Others feared that the spring boundary would be lost. The road office said it had no authority over private land claims.
+
+Lysa asked Arven to examine the old survey. The engineer found that the boundary stone had never been a legal property marker. It was a local protection agreed after the spring damage. The landholder owned a strip of the upper slope, but the spring channel crossed it and fed the shared watercourse.
+
+The question was no longer whether the stone marked ownership. It marked a promise.
+
+The settlement called another meeting.
+
+The landholder argued that he could sell his trees. Lysa agreed that he could sell timber from his land, but not cut through the protected spring line without the consent of those who depended on it. The contractor would be paid only for work authorised by the landholder and the settlement's water agreement. The road office would not accept timber from the disputed stand until the survey was clarified.
+
+The landholder called this an attack on his rights.
+
+Sella answered, "Your rights do not include making our water dirty."
+
+He left before the meeting ended.
+
+The boundary stone was reset the next morning. This time, the settlement placed three smaller stones around it and recorded the position in the chapel book. The arrangement did not settle ownership. It made the next attempt to move the marker harder to deny.
+
+---
+
+### XXIX. The spring's keeper
+
+The settlement chose no permanent keeper for the spring.
+
+A permanent keeper would have needed wages, authority and time. No household could spare all three. Instead, six households agreed to rotate inspection after rain. The charcoal burners would clear the basin after heavy storms. The road crew would inspect the upper ditch whenever it worked above the spring. The chapel would keep the record of each inspection.
+
+Sella asked whether this was enough.
+
+Lysa said, "It is enough to begin."
+
+"What if someone does not come?"
+
+"Then the next household goes."
+
+"What if the road crew ignores the agreement?"
+
+"Then we close the track until the water is safe."
+
+Sella considered that.
+
+"Can we close the track?"
+
+"Not by ourselves."
+
+"Then it is not a real threat."
+
+"It is a real consequence. Whether the office listens is another matter."
+
+The first rotation began with Heddan and Sella. They walked the channel together. They found a small branch in the settling basin and removed it. They checked the stone lining and marked a place where the earth had settled.
+
+Heddan asked Sella whether she had received the remaining payment.
+
+"Not yet."
+
+"Will you?"
+
+"I have the receipt."
+
+"That was not my question."
+
+Sella smiled faintly.
+
+"I will ask again."
+
+They continued along the channel.
+
+The spring ran beneath the roots. The water did not care who owned the land above it. It did not recognise the road office, the settlement meeting or the chapel book. It followed the ground.
+
+The people had to learn to follow it.
+
+---
+
+### XXX. The winter contract
+
+The road office returned with a revised contract before the first frost.
+
+It offered a fixed price for stormfall timber and a limited amount of coppice charcoal. The payment would be split: one portion on signing, one on delivery. The contract included the spring boundary and required the road engineer to inspect the upper slope before any new cut.
+
+Sella read the price.
+
+"It is low."
+
+Rusk said, "It is what the office can pay."
+
+"Then the office can buy less."
+
+The charcoal burners discussed the offer. Some wanted the work. Others believed the price did not cover the labour. Heddan calculated the cost of rebuilding his kiln and the amount of charcoal he could produce without cutting the spring stand.
+
+He proposed a smaller delivery at the same total price.
+
+Rusk objected.
+
+"The road needs the full quantity."
+
+"Then pay for the full quantity."
+
+"The budget is fixed."
+
+"Then the quantity is fixed by the budget."
+
+The negotiation lasted two days. In the end, the office accepted a smaller load at the same unit price, with the option to buy more after the winter inspection. The settlement would not meet the road's full demand, but it would avoid cutting the upper shelter stand.
+
+The contract was signed in the meeting shed.
+
+Sella insisted that the first payment be counted in front of the households. Rusk did so. The coins were divided according to the agreed shares. Heddan received enough to buy clay and repair his kiln door. Sella received enough to settle the carpenter's remaining account.
+
+The settlement had not won a generous price. It had secured terms that could be understood before the work began.
+
+---
+
+### XXXI. The first frost
+
+The first frost came before dawn.
+
+It silvered the grass, stiffened the mud and made the road stones slippery. The spring continued to run. The settling basin held a thin skin of ice at its edges. The charcoal burners covered their woodpiles. The road crew placed grit on the steep turn.
+
+Perrin stood beside Lysa at the upper path.
+
+He had decided to return to the road crew for the winter contract. He would work on drainage and culverts, but he would come home every seventh day to inspect the spring. The arrangement was not perfect. It meant long hours and cold nights away from the settlement. It also meant that he could learn work that might protect the hill.
+
+Lysa gave him a small bundle of food.
+
+"Do not take the upper track after dark."
+
+"I know."
+
+"Do not stand in a culvert when the water is rising."
+
+"I know."
+
+"Do not let a foreman make you believe that a schedule is stronger than the ground."
+
+Perrin smiled.
+
+"I know that one."
+
+She touched his sleeve.
+
+"Then remember it."
+
+He started down the path.
+
+At the bend, he looked back.
+
+Lysa raised her hand.
+
+He raised his.
+
+The hill was quiet. Smoke rose from the kilns. The road carried a wagon toward the bridge stores. The spring ran beneath the roots, unseen except where it emerged into the channel.
+
+The water had changed its taste. The settlement had changed its habits. The road office had changed its order, though not its nature. The people had learned that a boundary had to be watched, that a bargain had to be counted and that the cost of a tree could not be measured only in timber.
+
+Lysa turned toward home.
+
+There would be another storm. There would be another order. There would be another argument over what the hill could give.
+
+For now, the water ran clear.
