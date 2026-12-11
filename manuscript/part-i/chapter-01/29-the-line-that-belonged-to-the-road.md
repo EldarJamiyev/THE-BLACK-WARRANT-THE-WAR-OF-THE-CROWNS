@@ -369,7 +369,132 @@ Aven attached the inspection, the material inventory and the payment request. He
 
 The account was sent in separate pages. The district had learned not to make one number carry more meaning than it could bear.
 
-### XX. The line remains
+### XX. The stone chosen for the passage
+
+Calven arrived at the quarry with Serran's measurement and the regional engineer's note. The old stockpile had been inspected once already, but the lintel needed a block of a particular length and a face that could be dressed without opening a hidden seam. Calven asked Caldrin to uncover the soundest pieces first. He did not want the men to move every block simply to make the pile look smaller.
+
+The first candidate was too short. The second had a dark line running from one edge toward the centre. Calven tapped it with a small hammer, listened, and rejected it. Darric argued that the line might be superficial. Calven asked him whether he was prepared to sign that judgement and accept responsibility if the block split under load. Darric did not answer. The inspector placed the block in the rejected group.
+
+A third stone had the required length, but its underside was uneven. The quarry men could dress it, though doing so would reduce its depth. Serran measured the remaining section and said it would still meet the minimum, provided the bearing faces were cut square and the finished block was re-inspected. Calven marked it with chalk and wrote the quarry lot on the inventory.
+
+Jory watched the chalk mark appear. He asked whether the stone had now become a lintel. Calven said it had become a candidate. It would be measured after dressing, checked for cracks and compared with the drawing. Only then could the storemaster sign for it.
+
+Darric asked whether the quarry would be paid for the dressing time. Aven checked the contract. The agreed price included ordinary dressing for approved blocks, but not repeated cutting after a rejected selection. Darric said the first two stones had already cost the crew time. Aven wrote the objection into the delivery note and said it could be reviewed with the final account.
+
+The candidate block remained on a separate skid. A canvas cover was placed over it, not because it was precious, but because water entering a seam could make the next inspection harder to interpret. The quarry had identified one possible answer to the old drain. It had not yet supplied a finished stone.
+
+### XXI. The courier's second journey
+
+The regional engineer's office sent a short clarification two days after receiving the district's drawing. It did not approve a new wall design. It confirmed that the existing channel had to remain open and that the lintel should bear on sound material outside the channel's side stones. The district was instructed to measure the bearing points before placing the block and to stop if the channel cap shifted during the work.
+
+The courier brought the letter to Neris just before the noon meal. He had travelled the lower road because the upper route remained soft. His horse was tired, and one of the papers in his case had taken moisture at the corner. Neris checked the seal and opened the letter only after the courier had signed the delivery register.
+
+Serran read the instruction with Merovan. They compared it against the site drawing. The new note did not settle the exact position of the lintel; that depended on the exposed stonework. It did remove one uncertainty. The district would not be required to divert the old channel merely because its outlet had not yet been found.
+
+Merovan asked whether the old map should now show the channel as active. Serran said no. The inspection had recorded water at the exposed section, but the full route remained unknown. The map would say "observed flow at exposed section; outlet unverified". It would not turn one observation into a complete description.
+
+Neris asked whether the letter allowed the district to use the candidate stone. Serran said it allowed the district to inspect and measure a lintel. The candidate still had to be dressed and accepted. Neris did not release the remaining money on the basis of a clarification. The first allocation remained the first allocation.
+
+The courier asked whether he could carry the wall's progress report on his return. Neris gave him a copy with the inspection sheet and a note explaining that the bridge capital request was still pending. He sealed the documents separately so that the engineer's clarification would not be confused with the financial report.
+
+The journey had produced a narrow answer. The workers could continue toward the next inspection, but they could not skip it. The district's task was more precise than before and no larger than the authority it had received.
+
+### XXII. The sample taken after rain
+
+The next rain came at night, light at first and heavier before dawn. Veylan reached the spring after sunrise and found the protected intake running clearly over the upper lip of the basin. The lower channel carried a faint brown line near its edge. The farm well remained within the measured range, though the level had fallen slightly after the households collected water during the previous dry period.
+
+He took three samples. One came from the protected intake before the screen was cleaned. One came from the lower channel after the basin had settled. The third came from the farm well. Each jar was labelled with the collection point, date and time. Maela watched him seal them and asked whether the same person would open them at the regional office.
+
+Veylan said the laboratory clerk would record the seal and compare it with the number on the dispatch sheet. Maela asked whether the sample could be blamed on the jar if the result differed from the last test. Veylan explained that the glass had been cleaned and prepared for collection. The household jar she had kept was still useful for visual comparison, but it was not part of the formal test.
+
+Edran measured the well before allowing another delivery. He had received requests from two more households, but the well could not support them without reducing the reserve for the farm. He offered a smaller quantity to one household and asked the other to wait until the next measurement. The decision was unpopular. He showed the figures rather than pretending that the water was unlimited.
+
+The samples left with the same courier who carried the engineering report. Veylan retained a copy of the collection record. He did not write that the spring was safe, unsafe or contaminated. He wrote what he had seen and where each jar had come from.
+
+Maela carried her bucket home from the well. She had hoped the new report would give the household a simple answer. It had given her another date, another set of labels and a reason to continue using the source that the district had already recommended for drinking.
+
+She placed the collection record beside the household jar. Neither paper filled the jar. The household still needed water, and the well still had a limit.
+
+### XXIII. A market that could not wait for the bridge
+
+At the lower market, the merchants learned that the bridge had reopened under the reduced load limit. Daren wanted the district to publish the restriction before the next delivery day. Soren wanted to know whether he could bring salt in two smaller loads without paying an additional charge for the same order. A grain seller asked whether the ferry schedule would remain available if the river rose.
+
+The questions were not identical. Hessa came to the market with copies of the public notices and explained the current rules. The toll applied at Hollow Mile under the revised tariff. The bridge load limit was a separate safety restriction. The ferry collected its own fare and could close when the river or rope condition made a crossing unsafe.
+
+Soren said that this separation made sense to the office because the office did not have to pay for the extra journeys. Hessa replied that she was not claiming the system was painless. She was trying to ensure that a merchant knew which charge and restriction applied before he chose a route. Daren supported her on that point, then asked why the tariff office had not answered his petition.
+
+Hessa did not know. She had recorded its dispatch date and sent a follow-up with the monthly traffic return. She gave Daren the reference number. He copied it into his book.
+
+The grain seller decided to use the road for a smaller load and hold the remainder until the bridge inspector reviewed the next report. Soren booked a ferry crossing for salt, subject to the river level. A third merchant chose to keep his goods at the lower store rather than risk a delay. Each decision changed the market's supply in a different way.
+
+The prices did not fall simply because the bridge had reopened. The merchants had paid for storage, transport and extra handling. Some passed those costs to buyers; others accepted a smaller margin to keep their customers. Households compared the prices and bought what they could afford.
+
+Hessa returned to Hollow Mile with three written route choices and no single answer. The traffic report would show a movement away from the bridge, but it could not say that every merchant had made the same calculation. The market had made its own decisions while the road office worked through its orders.
+
+### XXIV. The lintel under inspection
+
+The candidate lintel was dressed at the quarry and brought to the lower store on a light cart. It travelled without a full load. The driver stopped at the marked bend and waited while Merovan checked the road surface. The bridge watchman signalled that the temporary span was open under its current limit. The cart crossed after the inspector confirmed that the combined weight remained below the permitted amount.
+
+At the yard, Serran measured the block's length, depth and bearing faces. Calven examined the dressed surface and tapped the stone along the marked line. No clear fracture appeared. The inspector checked the lot number against the quarry record. He signed that the block was suitable for a trial placement, subject to the final bearing measurement at the trench.
+
+Belden asked when the crew could set it. Serran said the trench had to be inspected again after the last rain. The temporary sump had removed most of the seepage, but the lower side had softened. A stone could be sound and still be placed on an unsuitable base.
+
+The crew carried the lintel on rollers to the work area and set it on timber supports beside the trench. They did not lower it into position. Merovan checked the boundary stakes and recorded the temporary storage point. Arven came to observe and asked whether the block's weight would press against his field. Serran showed him the line and explained that the bearing supports were entirely within the public strip.
+
+Arven said he would not object to the approved placement. He repeated that his earlier damage claim remained unresolved. The inspector recorded both statements. The work crew did not ask him to withdraw the claim in exchange for a safe foundation.
+
+The lintel was covered before nightfall. It had passed the quarry inspection and the store measurement. It had not yet been accepted as part of the completed foundation. The final bearing points would decide whether it could be placed without shifting the old channel.
+
+### XXV. The last measurement before placement
+
+The morning inspection began with the trench rather than the stone. Serran and the inspector checked the sump level, the temporary drain and the exposed capstones. The water had continued to pass through the old channel. The stones had not shifted during the night, and the timber support showed no fresh compression. The damp seam remained visible below the lower bearing point.
+
+Merovan set the survey staff on the verified public line. The inspector checked the distance from the boundary stone and compared it with the approved drawing. The lintel would sit clear of Arven's field, but its lower bearing needed a small adjustment to avoid loading the old channel's side stone. Serran marked the new bearing points and measured them twice.
+
+Belden asked whether the adjustment changed the amount of stone required. Serran said it changed the dressing at one end, not the length of the block. The cut could be made without reducing the lintel below the approved depth. Calven inspected the proposed cut and agreed. The quarry record would be amended to show the final dimensions.
+
+The crew prepared the rollers and lifting frames. They checked the ropes, wedges and timber supports before moving the stone. The inspector watched the setup and asked who would direct the lift. Belden named Heddan, who had handled the earlier channel stones. Heddan would give the commands; the others would move only when he signalled.
+
+The placement did not begin until every worker had repeated the instruction. No one was to stand beneath the block or place a hand between the stone and the bearing. The old channel remained covered except for the section needed for the lintel. A plank barrier kept the footpath users outside the work area.
+
+Arven watched from the public side of the stakes. He could see that the work did not cross his boundary. He did not withdraw his earlier claim. The inspector did not ask him to.
+
+The stone was ready to move. The foundation was ready only if the bearing faces remained sound under the first contact. Serran kept the placement order open on the table until the final check.
+
+### XXVI. The lintel set in place
+
+The crew moved the lintel at a slow pace. Heddan called each turn, and the men shifted the rollers by hand. When the block reached the trench, the lifting frame took its weight. The ropes tightened evenly. The stone came clear of the timber supports and was lowered toward the prepared bearing points.
+
+Serran watched the lower edge. The inspector watched the channel cap. Merovan stood by the survey marks. Belden held the crew back until Heddan called for the final descent. The block touched the first bearing, then the second. A small wedge was inserted to check the contact. The stone settled without a visible shift in the old channel.
+
+The crew released the lifting frame gradually. Serran checked the level along the top face. The lintel was within the measured line. One corner sat slightly proud, but the difference could be corrected with a thin bedding adjustment approved by the engineer's note. The inspector required the crew to record the adjustment rather than conceal it beneath the next course.
+
+The old passage remained open beneath the lintel. Water moved through the channel, carrying a small amount of suspended grit. Veylan was not present to test it, so Serran did not describe the flow as clean or suitable for household use. He recorded only that the passage remained visibly open and that water had passed beneath the placed stone during the inspection.
+
+The inspector signed the placement as accepted for the lower foundation stage. He did not certify the wall above it, because no upper course had been authorised. He also required a second check after the next heavy rain to confirm that the bearing and channel remained stable.
+
+Jory asked whether this meant the wall had begun. Belden said the foundation had begun. A wall was more than one block, and the full release had not arrived.
+
+The crew cleared the tools and covered the exposed work. The lintel carried its first measured load: the weight of the stone above the old passage had not yet been added. The next course would depend on the second inspection and the remaining material allocation.
+
+### XXVII. The line remains
+
+The first stage ended with the lintel set beneath the lower foundation and the remaining trench covered against rain. The temporary drain carried seepage toward the public ditch. The footpath remained open, though it was narrower than before. The approved stakes stood beyond Arven's field, and the older compensation claim remained in the regional assessor's hands.
+
+At Hollow Mile, Hessa posted the inspection result beside the toll rate. The note said that the retaining-edge foundation preparation had passed its first inspection and that the lintel had been accepted for the lower stage. It did not say that the wall was complete. The bridge notice continued to show the reduced load limit.
+
+Maela received the new water report request. She kept the household's jar record and followed the instruction to use the farm well for drinking. Veylan prepared another collection after the next rain. The question of the spring's condition remained open.
+
+The widow received a notice confirming that her remaining wage file had reached the regional examiner. The notice did not state a payment date. She wrote the file number beside the earlier receipts and returned to her household work.
+
+Iven inspected the ferry rope and announced a limited crossing schedule until a replacement could be fitted. Soren reserved space for a smaller salt load. Daren's petition about notice before bridge restrictions remained unanswered.
+
+At dusk, Belden counted the tools and checked the trench covers. Serran walked the public line once more. The retaining edge would begin from ground that the district had measured, not from a boundary pin that had drifted. The old channel would be preserved rather than concealed. The next stone had to be inspected before it could carry the wall.
+
+Merovan stood beside the boundary stone and looked down the road. The public strip was narrow. The work was slower than the first drawing had suggested. It was still possible, and the line was now recorded well enough that the next crew could know where it began and where it must stop.
+
+The district had not won a road. It had made a defensible start on one part of it.
+
 
 The first stage ended with the trench covered by boards and the lower bedding layer protected from rain. The temporary drain carried seepage toward the public ditch. The footpath remained open, though it was narrower than before. The approved stakes stood beyond Arven's field, and the older compensation claim remained in the regional assessor's hands.
 
