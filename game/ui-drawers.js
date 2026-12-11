@@ -24,7 +24,24 @@ import {
 } from './canon-data.js';
 import { REGIONAL_LEADERS_12 } from './npc-dossiers.js';
 import { OUTFITS } from './logistics.js';
-import { BUILDING_CATALOG, getTotalDomainPopulation, compute30DayForecast, computeReservistLaborPenalty } from './economy.js';
+import { BUILDING_CATALOG, CONVOY_CHARTER_TARGETS, previewTradeConvoy, getTotalDomainPopulation, compute30DayForecast, computeReservistLaborPenalty } from './economy.js';
+
+function renderBasketSparklineSVG(history = [], strokeCol = '#d4b36e') {
+  const pts = Array.isArray(history) && history.length ? history : [1];
+  const min = Math.min(...pts);
+  const max = Math.max(...pts);
+  const span = Math.max(1, max - min);
+  const w = 62;
+  const h = 16;
+  const coords = pts.length === 1
+    ? `0,${h * 0.5} ${w},${h * 0.5}`
+    : pts.map((v, idx) => {
+        const x = ((idx / Math.max(1, pts.length - 1)) * w).toFixed(1);
+        const y = (h - 2 - ((v - min) / span) * (h - 4)).toFixed(1);
+        return `${x},${y}`;
+      }).join(' ');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" style="display:block;flex-shrink:0"><polyline fill="none" stroke="${strokeCol}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" points="${coords}"/></svg>`;
+}
 import { computeElectorDecisionBreakdown } from './living-realm.js';
 import { SCENARIOS, mapLocationToTacticalSpec } from './tactical-battle.js';
 import { storyCardBridge, STORY_CARD_CATEGORY_LABELS, getCardExcerpt } from './story-card-bridge.js';
@@ -553,10 +570,14 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;font-size:11.5px">
             ${Object.values(eco.marketBaskets).map(b => {
               const primaryDriver = Array.isArray(b.drivers) && b.drivers.length ? b.drivers[0] : 'Balanced seasonal supply';
+              const sparkCol = b.changePct > 10 ? '#e27b7e' : b.changePct < -3 ? '#5ab884' : '#d4b36e';
               return `
               <div style="padding:6px 7px;background:#10141d;border:1px solid rgba(212,179,110,0.22);border-radius:4px">
-                <div style="display:flex;justify-content:space-between;gap:6px"><strong>${esc(b.label)}</strong><span class="tabular" style="color:var(--gold-bright)">${b.spotPrice} SM</span></div>
-                <small style="display:block;color:${b.changePct > 10 ? '#e27b7e' : 'var(--ink-muted)'}">Δ ${b.changePct >= 0 ? '+' : ''}${b.changePct}% · Supply ${b.supplyIndex}%</small>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><strong>${esc(b.label)}</strong><span class="tabular" style="color:var(--gold-bright)">${b.spotPrice} SM</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px">
+                  <small style="color:${b.changePct > 10 ? '#e27b7e' : 'var(--ink-muted)'}">Δ ${b.changePct >= 0 ? '+' : ''}${b.changePct}% · Sup ${b.supplyIndex}%</small>
+                  ${renderBasketSparklineSVG(b.history, sparkCol)}
+                </div>
                 <small style="display:block;margin-top:2px;font-size:10.5px;color:var(--ink-muted);opacity:0.9">${esc(primaryDriver)}</small>
               </div>
               `;
@@ -617,6 +638,15 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             <div class="action-row">
               <button type="button" class="cmd-btn gold" data-action="import-grain" data-tonnes="350">${allGrainBlocked ? `Smuggle 120 t Grain (${est350Cost.toLocaleString()} SM)` : `Import 350 t Grain (${est350Cost.toLocaleString()} SM)`}</button>
               <button type="button" class="cmd-btn" data-action="import-grain" data-tonnes="700">${allGrainBlocked ? 'Emergency 120 t Bypass' : 'Emergency 700 t Convoy'}</button>
+            </div>
+            <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border-hairline)" data-testid="convoy-charter-desk">
+              <strong style="display:block;font-size:11px;color:var(--gold);margin-bottom:6px">Dispatch Domain Merchant Convoys (Live ProvinceGraph Profit)</strong>
+              <div class="action-row" style="margin:0;gap:6px;flex-wrap:wrap">
+                ${Object.values(CONVOY_CHARTER_TARGETS).map(ct => {
+                  const cp = previewTradeConvoy(eco, ct.id, s, null);
+                  return `<button type="button" class="cmd-btn" style="font-size:11px;padding:4px 8px" data-action="dispatch-convoy" data-target="${esc(ct.id)}" ${cp.ok ? '' : 'disabled'} title="${esc(cp.reason || `Escort ${ct.bondSM} SM -> ~${cp.rewardSM} SM`)}">${esc(ct.name.split(' ')[0])} Convoy (${ct.bondSM} → ~${cp.ok ? cp.rewardSM : ct.baseYieldSM} SM)</button>`;
+                }).join('')}
+              </div>
             </div>
           `;
         })()}
@@ -757,6 +787,13 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>The Seven Electors of the High Throne (${votes} / 4 Needed)</h3>
         <img class="drawer-section-banner" src="${esc(formatArtUrl(ART_ASSETS.factions.sevenElectors))}" alt="The Seven Electors of the High Throne" referrerPolicy="no-referrer">
         <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Four of Seven Elector votes confer formal Recognition at Valedorn. Electors are distinct from the seven imperial rulers.</p>
+        <div style="padding:7px 9px;margin-bottom:8px;background:#0c1017;border:1px solid rgba(212,179,110,0.28);border-radius:5px;font-size:11.5px" data-testid="elector-path-forecast">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <strong style="color:var(--gold)">Path to 4/7 High Throne Recognition</strong>
+            <span class="tabular" style="color:${votes >= 4 ? 'var(--emerald)' : 'var(--gold-bright)'}">${votes} / 4 Authenticated · Domain Legitimacy ${Math.round(s.livingRealm?.polityPolitics?.garamov_domain?.legitimacy ?? 84)}%</span>
+          </div>
+          <small style="color:var(--ink-muted)">Requires Elector Support ≥ 70% AND Domain Legitimacy ≥ 70%. Convoys, Grain Charters &amp; Embassies swing hesitant seats.</small>
+        </div>
         ${s.politics.electors.map(e => {
           const electorChar = CANON_CHARACTERS.find(c => c.id === e.characterId);
           const electorPolityId = electorChar?.polityId || 'valedorn';
@@ -785,9 +822,11 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
                 </div>
               </div>
             ` : ''}
-            <div class="action-row" style="margin-top:0">
-              <button type="button" class="cmd-btn" data-action="court-elector" data-id="${e.id}">Send Embassy (1,200 SM)</button>
-              <button type="button" class="cmd-btn" data-action="open-parley" data-id="${e.characterId}">Parley</button>
+            <div class="action-row" style="margin-top:0;gap:5px;flex-wrap:wrap">
+              <button type="button" class="cmd-btn" data-action="court-elector" data-id="${e.id}" data-lever="embassy">Embassy (1,200 SM · +10)</button>
+              <button type="button" class="cmd-btn" data-action="court-elector" data-id="${e.id}" data-lever="grain_charter">Grain Charter (-80 t · +6)</button>
+              <button type="button" class="cmd-btn" data-action="court-elector" data-id="${e.id}" data-lever="pact">Security Pact (850 SM · +7)</button>
+              <button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${e.characterId}">Parley</button>
             </div>
           </div>`;
         }).join('')}

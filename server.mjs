@@ -1332,21 +1332,49 @@ const server = http.createServer(async (req, res) => {
     }
     try {
       const body = await readJsonBody(req);
-      const reply = await queryProvidersWithFailover(body?.packet || {}, body?.model, null, body?.engineConfig || null);
-      if (!reply || reply.error) {
-        const status = Number(reply?.errorCode) || 502;
-        res.writeHead(status >= 400 ? status : 502, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({
-          error: true,
-          errorCode: status,
-          errorMessage: reply?.errorMessage || 'Upstream AI provider unavailable or rate-limited.',
-          errors: reply?.errors || [],
-          mode: 'LIVE_ERROR'
-        }));
-        return;
+      const wantsStream = Boolean(body?.stream);
+      if (!wantsStream) {
+        const reply = await queryProvidersWithFailover(body?.packet || {}, body?.model, null, body?.engineConfig || null);
+        if (!reply || reply.error) {
+          const status = Number(reply?.errorCode) || 502;
+          res.writeHead(status >= 400 ? status : 502, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({
+            error: true,
+            errorCode: status,
+            errorMessage: reply?.errorMessage || 'Upstream AI provider unavailable or rate-limited.',
+            errors: reply?.errors || [],
+            mode: 'LIVE_ERROR'
+          }));
+          return;
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify(reply));
+      } else {
+        res.writeHead(200, {
+          'Content-Type': 'text/event-stream; charset=utf-8',
+          'Cache-Control': 'no-store',
+          Connection: 'keep-alive'
+        });
+        const reply = await queryProvidersWithFailover(body?.packet || {}, body?.model, null, body?.engineConfig || null);
+        if (!reply || reply.error) {
+          res.write(`data: ${JSON.stringify({
+            error: true,
+            errorCode: Number(reply?.errorCode) || 502,
+            errorMessage: reply?.errorMessage || 'Upstream AI provider unavailable or rate-limited.',
+            errors: reply?.errors || [],
+            mode: 'LIVE_ERROR'
+          })}\n\n`);
+          res.end();
+          return;
+        }
+        const fullText = String(reply.reply_text || '');
+        const chunkStep = Math.max(24, Math.ceil(fullText.length / 8));
+        for (let pos = chunkStep; pos < fullText.length; pos += chunkStep) {
+          res.write(`data: ${JSON.stringify({ partial: fullText.slice(0, pos) })}\n\n`);
+        }
+        res.write(`data: ${JSON.stringify({ partial: fullText, done: true, result: reply })}\n\n`);
+        res.end();
       }
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-      res.end(JSON.stringify(reply));
     } catch (err) {
       res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ error: true, errorCode: 400, errorMessage: err.message, mode: 'LIVE_ERROR' }));

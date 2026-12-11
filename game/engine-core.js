@@ -37,6 +37,7 @@ import {
   tickEconomyWeekly,
   queueBuilding,
   orderGrainImport,
+  previewTradeConvoy,
   tickEconomyDaily,
   tickEconomyMonthly,
   reconcileTreasuryAndDebt,
@@ -116,6 +117,7 @@ export const DIRTY_ALL       = 0x3ff;
 const COMMAND_DIRTY_MASK = Object.freeze({
   SET_TAX_RATE: DIRTY_ECONOMY,
   IMPORT_GRAIN: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_CHRONICLE,
+  DISPATCH_TRADE_CONVOY: DIRTY_ECONOMY | DIRTY_MAP | DIRTY_POLITICS | DIRTY_CHRONICLE,
   QUEUE_BUILDING: DIRTY_ECONOMY | DIRTY_CHRONICLE,
   BUY_IRON_STOCK: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_CHRONICLE,
   REPAIR_EQUIPMENT: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_CHRONICLE,
@@ -846,17 +848,26 @@ export class GameSimulation {
       case 'COURT_ELECTOR': {
         const elector = s.politics.electors.find(e => e.id === cmd.electorId);
         if (elector) {
-          const costSM = Number(cmd.budgetSM) > 0 ? Number(cmd.budgetSM) : 1200;
+          const mode = cmd.lever || 'embassy';
+          const costSM = mode === 'pact' ? 850 : mode === 'grain_charter' ? 350 : (Number(cmd.budgetSM) > 0 ? Number(cmd.budgetSM) : 1200);
+          const grainCostT = mode === 'grain_charter' ? 80 : 0;
           if (s.economy.treasurySM < costSM) {
             commandApplied = false;
-            feedback = `Dispatching a formal Electoral Embassy requires ${costSM.toLocaleString()} SM.`;
+            feedback = `Electoral outreach requires ${costSM.toLocaleString('en-US')} SM.`;
+            break;
+          }
+          if (grainCostT > 0 && s.economy.grainStoresT < grainCostT + 300) {
+            commandApplied = false;
+            feedback = `Signing a Grain Charter requires at least ${grainCostT + 300} t stored reserve.`;
             break;
           }
           s.economy.treasurySM -= costSM;
+          if (grainCostT > 0) s.economy.grainStoresT = Math.max(0, s.economy.grainStoresT - grainCostT);
           const mods = this.getActiveSkillModifiers();
           const regaliaBonus = s.logistics.equipment.activeOutfit === 'court_regalia' ? 6 : 0;
           const masteryDiplomacyBonus = Math.floor((mods.electorPersuasionPct || 0) / 8);
-          const gain = 10 + regaliaBonus + masteryDiplomacyBonus;
+          const baseGain = mode === 'pact' ? 7 : mode === 'grain_charter' ? 6 : 10;
+          const gain = baseGain + regaliaBonus + masteryDiplomacyBonus;
           elector.eldarSupport = Math.min(100, elector.eldarSupport + gain);
           const domainLegitimacy = s.livingRealm?.polityPolitics?.garamov_domain?.legitimacy ?? 84;
           const flippedToEldar = elector.eldarSupport >= 70 && domainLegitimacy >= 70;
@@ -868,20 +879,57 @@ export class GameSimulation {
               s,
               elector.characterId,
               'eldar_garamov',
-              { trust: 4, respect: 6 },
-              { label: 'Formal Electoral Embassy', axis: 'respect', delta: 6, decayPerMonth: 1 }
+              { trust: mode === 'grain_charter' ? 6 : 4, respect: 6 },
+              { label: mode === 'grain_charter' ? 'Sovereign Grain Charter' : mode === 'pact' ? 'Border Security Guarantee' : 'Formal Electoral Embassy', axis: 'respect', delta: 6, decayPerMonth: 1 }
             );
           }
-          this.awardSkillXp('diplomacy', 16);
+          this.awardSkillXp('diplomacy', mode === 'embassy' ? 16 : 12);
           feedback = elector.eldarSupport >= 70 && domainLegitimacy < 70
-            ? `Embassy dispatched to ${elector.name} (+${gain} Support -> ${elector.eldarSupport}%), but Domain Legitimacy (${domainLegitimacy}% < 70%) blocks formal electoral authentication.`
-            : `Embassy dispatched to ${elector.name} (+${gain} Support${regaliaBonus ? ', incl. Court Regalia' : ''}${masteryDiplomacyBonus ? `, +${masteryDiplomacyBonus} Mastery` : ''}).`;
+            ? `Outreach delivered to ${elector.name} (+${gain} Support -> ${elector.eldarSupport}%), but Domain Legitimacy (${domainLegitimacy}% < 70%) blocks formal electoral authentication.`
+            : `${mode === 'grain_charter' ? 'Grain Charter sealed' : mode === 'pact' ? 'Security Guarantee dispatched' : 'Embassy dispatched'} with ${elector.name} (+${gain} Support${regaliaBonus ? ', incl. Court Regalia' : ''}${masteryDiplomacyBonus ? `, +${masteryDiplomacyBonus} Mastery` : ''}).`;
           this.logChronicle('High Throne', feedback);
           this.evaluateCampaignEndings();
         } else {
           commandApplied = false;
           feedback = `Unknown Elector ID: ${cmd.electorId || 'none'}.`;
         }
+        break;
+      }
+
+      case 'DISPATCH_TRADE_CONVOY': {
+        const preview = previewTradeConvoy(s.economy, cmd.targetId, s, this.graph);
+        if (!preview.ok) {
+          commandApplied = false;
+          feedback = preview.reason || 'Trade convoy could not be chartered.';
+          break;
+        }
+        applyTreasuryDelta(s.economy, -preview.bondSM);
+        const startNode = this.graph.getNode(preview.originId) || { x: 5680, y: 3120 };
+        s.parties.push({
+          id: `player_convoy_${s.meta.totalHoursElapsed}_${preview.targetId}`,
+          name: preview.cfg.name,
+          polityId: 'garamov_domain',
+          archetype: 'caravan',
+          isPlayerConvoy: true,
+          convoySettled: false,
+          currentNodeId: preview.originId,
+          locationId: preview.originId,
+          startNodeId: preview.originId,
+          targetNodeId: preview.targetId,
+          route: preview.route,
+          routeIndex: 0,
+          edgeProgressKm: 0,
+          speedKmDay: s.weather?.isWinter ? 38 : 52,
+          strength: 45,
+          rewardSM: preview.rewardSM,
+          electorId: preview.cfg.electorId || null,
+          hasDomainPermit: true,
+          x: startNode.x,
+          y: startNode.y
+        });
+        this.awardSkillXp('logistics', 10);
+        feedback = `Chartered ${preview.cfg.name} (${preview.bondSM} SM bond -> est. ${preview.rewardSM.toLocaleString('en-US')} SM gross yield, ${preview.etaDays}d).`;
+        this.logChronicle('Trade & Convoys', feedback);
         break;
       }
 
@@ -1695,6 +1743,13 @@ export class GameSimulation {
     // 4. Autonomous AI parties & physical couriers hourly pulse
     const partyNotes = tickPartiesHourly(s.parties, this.graph, s.weather.isWinter, s);
     for (const note of partyNotes) {
+      if (note.id === 'convoy_arrived' && note.rewardSM) {
+        applyTreasuryDelta(s.economy, note.rewardSM);
+        if (note.electorId) {
+          const el = s.politics?.electors?.find(x => x.id === note.electorId);
+          if (el) el.eldarSupport = Math.min(100, (el.eldarSupport || 50) + 3);
+        }
+      }
       s.alerts.unshift({ ...note, id: `${note.id || 'alert'}_${s.meta.totalHoursElapsed}`, read: false });
       if (s.alerts.length > 24) s.alerts.length = 24;
       this.logChronicle(note.kind === 'courier' ? 'Courier Dispatch' : 'Frontier Alert', note.title);

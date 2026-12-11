@@ -176,7 +176,21 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
       continue;
     }
     if (!p.route || p.route.length < 2 || p.routeIndex >= p.route.length - 1) {
-      // Handle arrival payload (couriers!) or pick next loop waypoint
+      // Handle arrival payload (couriers & player trade convoys!) or pick next loop waypoint
+      if (p.isPlayerConvoy && !p.convoySettled) {
+        p.convoySettled = true;
+        notifications.push({
+          kind: 'trade',
+          id: 'convoy_arrived',
+          title: `Trade Convoy Settled: ${p.name}`,
+          summary: `Merchant train safely reached ${p.targetNodeId}, settling ${Math.round(p.rewardSM || 960).toLocaleString('en-US')} SM gross trade proceeds.`,
+          senderPolity: 'garamov_domain',
+          rewardSM: p.rewardSM || 960,
+          electorId: p.electorId || null,
+          targetNodeId: p.targetNodeId
+        });
+        continue;
+      }
       if (p.payload && !p.payloadDelivered) {
         p.payloadDelivered = true;
         notifications.push({

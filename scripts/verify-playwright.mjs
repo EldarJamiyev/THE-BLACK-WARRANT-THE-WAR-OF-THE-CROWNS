@@ -533,17 +533,23 @@ async function main() {
       await new Promise(r => setTimeout(r, 80));
       const paletteCount = document.querySelectorAll('#commandPaletteResults .cmd-palette-item').length;
       app.commandPalette.close();
-      return { l1, l4, tickMs, alertsCount, tooltipsWired, paletteCount };
+      app.commandPalette.open('~skellig');
+      await new Promise(r => setTimeout(r, 60));
+      const musicHits = document.querySelectorAll('#commandPaletteResults .cmd-palette-item').length;
+      app.commandPalette.close();
+      return { l1, l4, tickMs, alertsCount, tooltipsWired, paletteCount, musicHits };
     })()`);
-    if (perfBench.alertsCount < 1 || perfBench.tooltipsWired < 5 || perfBench.paletteCount < 4) {
+    if (perfBench.alertsCount < 1 || perfBench.tooltipsWired < 5 || perfBench.paletteCount < 4 || perfBench.musicHits < 1) {
       throw new Error(`UX chrome incomplete: ${JSON.stringify(perfBench)}`);
     }
-    if (perfBench.tickMs > 250) {
+    if (perfBench.tickMs > 180) {
       throw new Error(`Daily stepDay benchmark too slow: ${perfBench.tickMs}ms`);
     }
 
     await cdp.eval(`document.querySelector('[data-drawer="diplomacy"]')?.click()`);
     await new Promise(r => setTimeout(r, 400));
+    const hasElectorForecast = await cdp.eval(`Boolean(document.querySelector('[data-testid="elector-path-forecast"]'))`);
+    if (!hasElectorForecast) throw new Error('Elector recognition path forecast widget missing in Diplomacy drawer.');
     const diplomacyPortraitCheck = await cdp.eval(`(async () => {
       const imgs = Array.from(document.querySelectorAll('#drawerBody img[data-portrait-tier="1"]'));
       await Promise.all(imgs.map(i => (i.complete ? Promise.resolve() : new Promise(res => {
@@ -705,6 +711,10 @@ async function main() {
     await new Promise(r => setTimeout(r, 500));
     const battleTitle = await cdp.eval(`document.getElementById('battleScenarioTitle')?.textContent || ''`);
     if (!battleTitle.includes('Frostgate')) throw new Error(`Expected Frostgate War-Table title, got: ${battleTitle}`);
+    await cdp.eval(`document.getElementById('btnBattleSpeed')?.click()`);
+    const speedLabel = await cdp.eval(`document.getElementById('btnBattleSpeed')?.textContent || ''`);
+    if (!speedLabel.includes('2×')) throw new Error(`Expected War-Table Speed button to toggle to 2×, got: ${speedLabel}`);
+    await cdp.eval(`document.getElementById('btnBattleSpeed')?.click(); document.getElementById('btnBattleSpeed')?.click();`);
     const battleShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-battle.png'), Buffer.from(battleShot.data, 'base64'));
     await cdp.eval(`window.__BLACK_WARRANT_APP__.closeBattleTable()`);
@@ -759,10 +769,14 @@ async function main() {
       innerWidth: window.innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
       hasCanvas: Boolean(document.getElementById('worldCanvas')),
-      minimapW: document.getElementById('minimapCanvas')?.getBoundingClientRect().width || 0
+      minimapW: document.getElementById('minimapCanvas')?.getBoundingClientRect().width || 0,
+      topbarH: Math.round(document.querySelector('.hud-topbar')?.getBoundingClientRect().height || 0)
     }))()`);
     if (mobileCheck.scrollWidth > mobileCheck.innerWidth + 1) {
       throw new Error(`Mobile horizontal overflow detected: scrollWidth=${mobileCheck.scrollWidth} > innerWidth=${mobileCheck.innerWidth}`);
+    }
+    if (mobileCheck.topbarH > 96) {
+      throw new Error(`Mobile topbar height exceeded compact budget: ${mobileCheck.topbarH}px`);
     }
 
     // Check Military Drawer on 411x823 mobile

@@ -8,11 +8,16 @@ import { CANON_SETTLEMENTS, POLITIES } from '../canon-data.js';
 import { ALL_COGNITIVE_NPCS } from '../npc-dossiers.js';
 import { MASTERY_MATRIX_1000 } from '../skill-matrix.js';
 import { storyCardBridge } from '../story-card-bridge.js';
+import { SOUNDTRACK_ALL, audio } from '../audio.js';
 import { esc } from '../ui-chrome.js';
 
 const SOVEREIGN_COMMANDS = [
   { id: 'cmd_center_eldar', label: 'Center Map on Eldar & Keep', meta: 'Camera · Blackthorne Keep / Party', action: 'center-capital' },
   { id: 'cmd_settlement', label: 'Open Current Settlement Hub', meta: 'Enter Keep / Garrison / Market', action: 'open-settlement' },
+  { id: 'cmd_war_council', label: 'Convene Blackthorne War Council', meta: 'Roundtable · Aliya, Cedric, Lucien, Odran', action: 'open-council' },
+  { id: 'cmd_muster_24h', label: 'Sound 24h Black Banner Muster (420 Arms)', meta: 'Military · Instant Frontier Readiness', action: 'muster-24h' },
+  { id: 'cmd_mixer', label: 'Open 5-Bus Audio Mixer & 40-Track Chronicle', meta: 'Sound · Real Ambience & Soundtrack', action: 'open-mixer' },
+  { id: 'cmd_quicksave', label: 'Quick Save Chronicle [F5]', meta: 'IndexedDB · Autosave Slot', action: 'quick-save' },
   { id: 'cmd_budget', label: 'Treasury & 30-Day Fiscal Forecast', meta: 'Drawer · Budget & Minting', action: 'open-drawer', target: 'budget' },
   { id: 'cmd_trade', label: 'Grain Supply Chain & Ironvale Exchange', meta: 'Drawer · Trade & Caravans', action: 'open-drawer', target: 'trade' },
   { id: 'cmd_military', label: 'Black Banner Muster & Iron Repair', meta: 'Drawer · Black Banner & Logistics', action: 'open-drawer', target: 'military' },
@@ -21,7 +26,7 @@ const SOVEREIGN_COMMANDS = [
   { id: 'cmd_dynasty', label: 'Dynasty & Standing Regency Status', meta: 'Drawer · Dynasty & Regency', action: 'open-drawer', target: 'dynasty' },
   { id: 'cmd_mastery', label: 'Open 1,000-Node Mastery Matrix [Ctrl+K]', meta: 'Dock · Character & Skills', action: 'open-dock', target: 'character' },
   { id: 'cmd_chronicle_book', label: 'Read Book I Chronicle', meta: 'Chronicle · 18 Chapters + Survey', action: 'open-book' },
-  { id: 'cmd_parchment', label: 'Switch Lens: Illuminated Parchment Atlas [W]', meta: 'Cartographic Lens', action: 'set-lens', target: 'parchment_atlas' },
+  { id: 'cmd_parchment', label: 'Switch Lens: Illuminated Parchment Atlas [O]', meta: 'Cartographic Lens', action: 'set-lens', target: 'parchment_atlas' },
   { id: 'cmd_political', label: 'Switch Lens: Dark Prestige Political [Q]', meta: 'Cartographic Lens', action: 'set-lens', target: 'political' },
   { id: 'cmd_omniscient', label: 'Toggle Epistemic Omniscient Map Debug', meta: 'Diagnostics · Fog-of-War Override', action: 'toggle-omniscient' }
 ];
@@ -33,6 +38,7 @@ export function queryCommandPalette(sim, rawQuery = '', { limit = 14 } = {}) {
   if (trimmed.startsWith('@')) { mode = 'npc'; term = trimmed.slice(1).trim(); }
   else if (trimmed.startsWith('#')) { mode = 'card'; term = trimmed.slice(1).trim(); }
   else if (trimmed.startsWith('>')) { mode = 'cmd'; term = trimmed.slice(1).trim(); }
+  else if (trimmed.startsWith('♪') || trimmed.startsWith('~')) { mode = 'music'; term = trimmed.slice(1).trim(); }
   const getPolityName = (pid) => {
     if (!pid) return 'Domain';
     if (Array.isArray(POLITIES)) return POLITIES.find(p => p.id === pid)?.name || pid;
@@ -137,6 +143,26 @@ export function queryCommandPalette(sim, rawQuery = '', { limit = 14 } = {}) {
     }
   }
 
+  if (mode === 'music' || (mode === 'all' && q.length >= 2)) {
+    let musicHits = 0;
+    for (const tr of SOUNDTRACK_ALL || []) {
+      const hay = `${tr.title || ''} ${tr.artist || ''} ${tr.mood || ''} ${tr.theme || ''}`.toLowerCase();
+      if (!q || hay.includes(q)) {
+        results.push({
+          kind: 'music',
+          kindLabel: 'Soundtrack',
+          id: `track_${tr.id}`,
+          label: tr.title,
+          meta: `${tr.artist} · ${tr.mood} · ${tr.theme}`,
+          action: 'play-track',
+          target: tr.id
+        });
+        musicHits++;
+        if (musicHits >= (mode === 'music' ? 12 : 3)) break;
+      }
+    }
+  }
+
   return results.slice(0, limit);
 }
 
@@ -163,6 +189,7 @@ export function createCommandPaletteController(getApp) {
           <button type="button" class="rp-mini-btn" data-prefix="">All</button>
           <button type="button" class="rp-mini-btn" data-prefix="@">@ Characters</button>
           <button type="button" class="rp-mini-btn" data-prefix="#"># Story Cards</button>
+          <button type="button" class="rp-mini-btn" data-prefix="~">~ 40 Tracks</button>
           <button type="button" class="rp-mini-btn" data-prefix=">">&gt; Commands</button>
         </div>
         <div id="commandPaletteResults" class="cmd-palette-results" role="listbox"></div>
@@ -261,6 +288,18 @@ export function createCommandPaletteController(getApp) {
       app.openChronicleBookModal();
     } else if (item.action === 'set-lens') {
       app.setLens(item.target);
+    } else if (item.action === 'open-council') {
+      app.openWarCouncilModal?.();
+    } else if (item.action === 'open-mixer') {
+      app.openAudioMixerModal?.();
+    } else if (item.action === 'muster-24h') {
+      app.sim?.enqueueCommand({ type: 'MUSTER_BANNER', tier: '24h', targetTier: '24h' });
+      app.refreshHUD?.();
+    } else if (item.action === 'quick-save') {
+      app.quickSave?.();
+    } else if (item.action === 'play-track') {
+      if (item.target) audio.setMusicTrack(item.target);
+      app.showFeedback?.(`Playing track: ${item.label}`, 'gold');
     } else if (item.action === 'toggle-omniscient') {
       app.sim.state.intelligence.omniscientMapDebug = !app.sim.state.intelligence.omniscientMapDebug;
       app.showFeedback(

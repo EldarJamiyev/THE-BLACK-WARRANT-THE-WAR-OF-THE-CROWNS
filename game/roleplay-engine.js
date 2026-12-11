@@ -353,7 +353,8 @@ export class RoleplayEngine {
       variationSeed,
       attachedEvidence,
       rankedMemories,
-      allowOfflineFallback: Boolean(options.allowOfflineFallback)
+      allowOfflineFallback: Boolean(options.allowOfflineFallback),
+      onStreamToken: typeof options.onStreamToken === 'function' ? options.onStreamToken : undefined
     });
 
     if (aiOut?.error) {
@@ -1062,10 +1063,12 @@ export class RoleplayEngine {
   /**
    * Multi-NPC War Council Group Parley: queries 2-5 advisors on one strategic question.
    */
-  async conveneWarCouncil(memberIds = ['aliya_jamiyeva', 'cedric_ravenshield', 'lucien_veyne', 'odran_voss'], playerQuestion = '') {
+  async conveneWarCouncil(memberIds = ['aliya_jamiyeva', 'cedric_ravenshield', 'lucien_veyne', 'odran_voss'], playerQuestion = '', onAdvisorReady = null) {
     const cleanQ = String(playerQuestion || '').trim() || 'Advise House Garamov on our winter frontier, granary margin, and Valedorn posture.';
-    const responses = await Promise.all(
-      memberIds.slice(0, 5).map(async (cid) => {
+    const list = memberIds.slice(0, 5);
+    const ordered = new Array(list.length);
+    await Promise.all(
+      list.map(async (cid, idx) => {
         const ch = this.brain.getCharacter(cid);
         const rec = this.brain.getRecord(cid);
         const out = await generateCognitiveResponse({
@@ -1076,7 +1079,7 @@ export class RoleplayEngine {
           topicLabel: 'Blackthorne War Council',
           playerPrompt: cleanQ
         });
-        return {
+        const entry = {
           characterId: ch.id,
           name: ch.name,
           title: ch.title,
@@ -1084,10 +1087,39 @@ export class RoleplayEngine {
           reply: out.reply_text || out.text,
           motion: this._finalizeCouncilMotion(this.buildAdvisorCouncilMotion(ch.id, cleanQ))
         };
+        ordered[idx] = entry;
+        if (typeof onAdvisorReady === 'function') {
+          try { onAdvisorReady(entry, ordered.filter(Boolean)); } catch {}
+        }
+        return entry;
       })
     );
+    const responses = ordered.filter(Boolean);
     this.sim.logChronicle('War Council', `Convened ${responses.length} advisors: "${cleanQ.slice(0, 70)}"`);
     return { question: cleanQ, responses };
+  }
+
+  /**
+   * Generate a grounded tactical/political companion whisper anchored to active co-located companions.
+   */
+  askCoLocatedCompanionWhisper(targetCharId, topicHint = '') {
+    const ch = this.brain.getCharacter(targetCharId);
+    const companions = this.getCompanionInterjections ? this.getCompanionInterjections(ch) : [];
+    const primary = companions?.[0] || null;
+    if (primary) return primary;
+    const s = this.sim?.state || {};
+    const eco = s.economy || {};
+    const grainT = Math.round(eco.grainStoresT ?? 1900);
+    const leg = Math.round(s.livingRealm?.polityPolitics?.garamov_domain?.legitimacy ?? 84);
+    const rec = this.brain.getRecord(targetCharId) || {};
+    const speaker = this.sim?.state?.logistics?.playerParty?.locationId === 'blackthorne_keep'
+      ? 'Grand Duchess Aliya'
+      : 'Ser Cedric Ravenshield';
+    const topicNote = topicHint ? ` regarding "${String(topicHint).slice(0, 48)}"` : '';
+    const note = speaker.includes('Aliya')
+      ? `Hold the Compact line${topicNote}: our granaries hold ${grainT.toLocaleString('en-US')} t and Domain Legitimacy stands at ${leg}%. Press ${ch?.name || 'their envoy'} for concrete pledges rather than warm promises.`
+      : `${ch?.name || 'They'} measures deterrence closely (Standing ${rec.standing ?? 50}/100)${topicNote}. Remind the hall that 200 active Black Banner arms answer your horn at an hour's notice.`;
+    return { speaker, note };
   }
 
   /**

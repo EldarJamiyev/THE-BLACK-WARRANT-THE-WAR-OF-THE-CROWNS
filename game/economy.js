@@ -150,7 +150,8 @@ export function createInitialEconomyState() {
     prices,
     marketHistory: {
       goldmereGrainPrice: 18,
-      ironvaleSteelPrice: 68
+      ironvaleSteelPrice: 68,
+      baskets: {}
     },
     buildingsCompleted: ['Winter Reserve Granaries', 'Frostgate Gateworks', 'Great Survey Archive', 'Garamov Mint'],
     completedBuildingIds: [],
@@ -247,6 +248,19 @@ export function updateCommodityMarketBaskets(economy, logistics, isWinter, rng =
     }
     if (drivers.length === 0) drivers.push('Normal open-season equilibrium');
 
+    const prevBasket = ledger[basket.id];
+    const dayTag = state?.meta?.totalDaysElapsed ?? 0;
+    let history = Array.isArray(prevBasket?.history) ? [...prevBasket.history] : [];
+    if (history.length === 0) {
+      history.push(nextPrice);
+    } else if (state !== null && prevBasket?._lastDayTag !== dayTag) {
+      history.push(nextPrice);
+      if (history.length > 30) history = history.slice(history.length - 30);
+    }
+    if (!economy.marketHistory || typeof economy.marketHistory !== 'object') economy.marketHistory = {};
+    if (!economy.marketHistory.baskets || typeof economy.marketHistory.baskets !== 'object') economy.marketHistory.baskets = {};
+    economy.marketHistory.baskets[basket.id] = history;
+
     ledger[basket.id] = {
       id: basket.id,
       label: basket.label,
@@ -254,11 +268,49 @@ export function updateCommodityMarketBaskets(economy, logistics, isWinter, rng =
       basePrice,
       changePct: Math.round(((nextPrice - basePrice) / Math.max(1, basePrice)) * 100),
       supplyIndex: Math.max(25, Math.min(120, Math.round(100 * flowRatio * (1 - laborPenalty * 0.4) * (1 - basketSiege * 0.5)))),
-      drivers
+      drivers,
+      history,
+      _lastDayTag: dayTag
     };
   }
   economy.marketBaskets = ledger;
   return ledger;
+}
+
+export const CONVOY_CHARTER_TARGETS = Object.freeze({
+  ironvale: { id: 'ironvale', name: 'Ironvale Foundry Convoy', bondSM: 650, baseYieldSM: 1080, basketId: 'steel_iron', electorId: 'ironvale_elector' },
+  goldmere: { id: 'goldmere', name: 'Goldmere Granary Convoy', bondSM: 650, baseYieldSM: 1020, basketId: 'grain', electorId: 'river_elector' },
+  valedorn_city: { id: 'valedorn_city', name: 'Valedorn Royal Fair Caravan', bondSM: 750, baseYieldSM: 1260, basketId: 'wool_furs', electorId: null }
+});
+
+export function previewTradeConvoy(economy, targetId, state, graph) {
+  const cfg = CONVOY_CHARTER_TARGETS[targetId] || CONVOY_CHARTER_TARGETS.goldmere;
+  const originId = 'blackthorne_keep';
+  const bondSM = cfg.bondSM;
+  if (!economy || Number(economy.treasurySM || 0) < bondSM) {
+    return { ok: false, targetId: cfg.id, cfg, reason: `Requires ${bondSM} SM escort bond.` };
+  }
+  const activeConvoys = (state?.parties || []).filter(p => p.isPlayerConvoy && !p.convoySettled).length;
+  if (activeConvoys >= 2) {
+    return { ok: false, targetId: cfg.id, cfg, reason: 'Maximum 2 active Domain trade convoys in transit.' };
+  }
+  const plan = graph?.findPath ? graph.findPath(originId, cfg.id, { polityId: 'garamov_domain', hasDomainPermit: true, isWinter: Boolean(state?.weather?.isWinter) }) : null;
+  const distanceKm = Math.max(85, Math.round(plan?.distanceKm || 260));
+  const basketMult = Number(economy.marketBaskets?.[cfg.basketId]?.spotPrice || 20) / Math.max(1, Number(economy.marketBaskets?.[cfg.basketId]?.basePrice || 20));
+  const flow = Math.max(0.55, Number(economy.tradeFlowMultiplier ?? 1.0));
+  const rewardSM = Math.round(cfg.baseYieldSM * Math.max(0.85, Math.min(1.45, basketMult)) * (0.7 + 0.3 * flow));
+  return {
+    ok: true,
+    targetId: cfg.id,
+    originId,
+    cfg,
+    route: plan?.path || [originId, cfg.id],
+    distanceKm,
+    bondSM,
+    rewardSM,
+    netProfitSM: rewardSM - bondSM,
+    etaDays: Math.max(1, Math.ceil(distanceKm / (state?.weather?.isWinter ? 38 : 52)))
+  };
 }
 
 /**

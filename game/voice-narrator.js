@@ -290,6 +290,10 @@ class CloudVoiceNarrator {
     this.isPaused = false;
     this.activeLabel = '';
     this.activeVoice = '';
+    if (this._prefetchAbort) {
+      try { this._prefetchAbort.abort(); } catch {}
+      this._prefetchAbort = null;
+    }
     if (this.currentAudio) {
       try {
         this.currentAudio.pause();
@@ -405,7 +409,7 @@ class CloudVoiceNarrator {
   async speakSegments(segments = []) {
     const cleanList = (Array.isArray(segments) ? segments : [])
       .filter(s => s && s.text && stripMarkdownForSpeech(s.text))
-      .flatMap(s => chunkSpeechText(s.text, 550).map(chunk => ({ ...s, text: chunk })));
+      .flatMap(s => chunkSpeechText(s.text, 220).map(chunk => ({ ...s, text: chunk })));
 
     if (!cleanList.length || audio.muted) return false;
     this.stop();
@@ -415,13 +419,23 @@ class CloudVoiceNarrator {
     this.isPaused = false;
     this.notify();
 
-    // Sequential play avoids parallel /api/tts bursts that trigger free-tier 429 RPM throttling
+    // Rolling 1-ahead prefetch: fetch chunk N+1 while chunk N plays, avoiding simultaneous RPM spikes
+    let nextPrefetch = null;
     while (this.queue.length && mySeq === this.playSeq && !audio.muted) {
       const current = this.queue.shift();
-      await this.playSingleSegment(current, mySeq, null);
+      const curPrefetch = nextPrefetch;
+      nextPrefetch = null;
+      if (this.queue.length > 0 && typeof AbortController !== 'undefined') {
+        const nextSeg = this.queue[0];
+        const ac = new AbortController();
+        this._prefetchAbort = ac;
+        nextPrefetch = this.fetchSegmentBlobUrl(nextSeg, ac.signal).catch(() => null);
+      }
+      await this.playSingleSegment(current, mySeq, curPrefetch);
     }
 
     if (mySeq === this.playSeq) {
+      this._prefetchAbort = null;
       this.isSpeaking = false;
       this.isPaused = false;
       this.activeLabel = '';

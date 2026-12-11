@@ -6290,18 +6290,145 @@ export function extractAuthoritativeDomains(state) {
   };
 }
 
+function hashStep(h, code) {
+  h ^= (code & 0xffff);
+  return Math.imul(h, 0x01000193) >>> 0;
+}
+
+function hashStrInto(h, str) {
+  h = hashStep(h, str.length);
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h;
+}
+
+function hashAuthoritativeInto(h, value, seen = new WeakSet()) {
+  if (value === null || value === undefined) return hashStep(h, 0x10);
+  const t = typeof value;
+  if (t === 'boolean') return hashStep(h, value ? 0x11 : 0x12);
+  if (t === 'number') {
+    if (Number.isNaN(value)) return hashStep(h, 0x13);
+    if (value === Infinity) return hashStep(h, 0x14);
+    if (value === -Infinity) return hashStep(h, 0x15);
+    const norm = Object.is(value, -0) ? 0 : value;
+    return hashStrInto(hashStep(h, 0x16), String(norm));
+  }
+  if (t === 'string') return hashStrInto(hashStep(h, 0x17), value);
+  if (t === 'function' || t === 'symbol') return hashStep(h, 0x10);
+  if (value instanceof Set) {
+    if (seen.has(value)) return hashStep(h, 0x1f);
+    seen.add(value);
+    const items = Array.from(value, v => canonicalizeAuthoritativeValue(v, seen))
+      .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+    h = hashStep(h, 0x18 + items.length);
+    for (let i = 0; i < items.length; i++) h = hashAuthoritativeInto(h, items[i], seen);
+    seen.delete(value);
+    return h;
+  }
+  if (value instanceof Map) {
+    if (seen.has(value)) return hashStep(h, 0x1f);
+    seen.add(value);
+    const entries = Array.from(value.entries(), ([k, v]) => [canonicalizeAuthoritativeValue(k, seen), canonicalizeAuthoritativeValue(v, seen)])
+      .sort((a, b) => JSON.stringify(a[0]).localeCompare(JSON.stringify(b[0])));
+    h = hashStep(h, 0x19 + entries.length);
+    for (let i = 0; i < entries.length; i++) {
+      h = hashAuthoritativeInto(h, entries[i][0], seen);
+      h = hashAuthoritativeInto(h, entries[i][1], seen);
+    }
+    seen.delete(value);
+    return h;
+  }
+  if (ArrayBuffer.isView(value)) {
+    h = hashStep(h, 0x1a + value.length);
+    for (let i = 0; i < value.length; i++) h = hashAuthoritativeInto(h, value[i], seen);
+    return h;
+  }
+  if (Array.isArray(value)) {
+    if (seen.has(value)) return hashStep(h, 0x1f);
+    seen.add(value);
+    h = hashStep(h, 0x1b + value.length);
+    for (let i = 0; i < value.length; i++) h = hashAuthoritativeInto(h, value[i], seen);
+    seen.delete(value);
+    return h;
+  }
+  if (t === 'object') {
+    if (seen.has(value)) return hashStep(h, 0x1f);
+    seen.add(value);
+    const keys = Object.keys(value).sort();
+    h = hashStep(h, 0x1c);
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (TRANSIENT_STATE_KEYS.has(k) || k.startsWith('_')) continue;
+      const v = value[k];
+      if (v === undefined || typeof v === 'function' || typeof v === 'symbol') continue;
+      h = hashStrInto(h, k);
+      h = hashAuthoritativeInto(h, v, seen);
+    }
+    seen.delete(value);
+    return h;
+  }
+  return hashStep(h, 0x10);
+}
+
+function hashDomain64(rawObj) {
+  const hi = hashAuthoritativeInto(0x811c9dc5, rawObj).toString(16).padStart(8, '0');
+  const lo = hashAuthoritativeInto(0x9e3779b1, rawObj).toString(16).padStart(8, '0');
+  return `${hi}${lo}`;
+}
+
 /**
- * Compute comprehensive 64-bit authoritative state fingerprint across all 6 simulation domains.
+ * Compute comprehensive 64-bit authoritative state fingerprint across all 6 simulation domains
+ * using a zero-clone, zero-JSON-stringify streaming FNV-1a accumulator.
  */
 export function computeAuthoritativeStateFingerprint(state) {
-  const domains = extractAuthoritativeDomains(state);
+  if (!state || typeof state !== 'object') {
+    const emptyHash = hashDomain64(null);
+    const domains = { campaign: emptyHash, economy: emptyHash, military: emptyHash, politics: emptyHash, livingRealm: emptyHash, npcMemories: emptyHash };
+    const composite = `${emptyHash}|${emptyHash}|${emptyHash}|${emptyHash}|${emptyHash}|${emptyHash}`;
+    return { fullHash: fnv1a64Hex(composite), checksum8: fnv1a32Hex(composite), domains };
+  }
+  const meta = state.meta || {};
+  const lr = state.livingRealm || null;
+  const campaignRaw = {
+    meta: {
+      seed: meta.seed ?? 0,
+      rngCalls: meta.rngCalls ?? 0,
+      toneMode: meta.toneMode || 'canon_grounded',
+      playerCharacterId: meta.playerCharacterId || 'eldar_garamov',
+      playerPolityId: meta.playerPolityId || 'garamov_domain',
+      totalDaysElapsed: meta.totalDaysElapsed ?? 0,
+      totalHoursElapsed: meta.totalHoursElapsed ?? 0,
+      battlesWon: meta.battlesWon ?? 0,
+      battlesLost: meta.battlesLost ?? 0,
+      battleSequence: meta.battleSequence ?? 0,
+      appliedBattleIds: meta.appliedBattleIds || [],
+      ending: meta.ending || null,
+      schemaVersion: meta.schemaVersion ?? SAVE_SCHEMA_VERSION
+    },
+    clock: state.clock || null,
+    weather: state.weather || null,
+    morality: state.morality || null,
+    dynasty: state.dynasty || null,
+    skills: state.skills || null,
+    roguery: state.roguery || null,
+    quests: state.quests || [],
+    chronicleLog: state.chronicleLog || []
+  };
   const domainHashes = {
-    campaign: fnv1a64Hex(JSON.stringify(domains.campaign)),
-    economy: fnv1a64Hex(JSON.stringify(domains.economy)),
-    military: fnv1a64Hex(JSON.stringify(domains.military)),
-    politics: fnv1a64Hex(JSON.stringify(domains.politics)),
-    livingRealm: fnv1a64Hex(JSON.stringify(domains.livingRealm)),
-    npcMemories: fnv1a64Hex(JSON.stringify(domains.npcMemories))
+    campaign: hashDomain64(campaignRaw),
+    economy: hashDomain64(state.economy || null),
+    military: hashDomain64({ logistics: state.logistics || null, parties: state.parties || [] }),
+    politics: hashDomain64({ politics: state.politics || null, dispatchResponses: state.dispatchResponses || {}, worldEvents: state.worldEvents || [] }),
+    livingRealm: hashDomain64({
+      livingRealm: lr,
+      worldExpansion: state.worldExpansion || null,
+      intelligence: state.intelligence
+        ? { lastKnownSightings: state.intelligence.lastKnownSightings || {}, anomalies: state.intelligence.anomalies || [] }
+        : null
+    }),
+    npcMemories: hashDomain64({ npcMemories: state.npcMemories || {}, resolvedTopics: state.resolvedTopics || {} })
   };
   const composite = [
     domainHashes.campaign,

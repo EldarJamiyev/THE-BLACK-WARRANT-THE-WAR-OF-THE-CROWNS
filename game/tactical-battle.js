@@ -238,6 +238,9 @@ export class TacticalBattleEngine {
     this.showRadar = false;
     this.useNatoSymbols = false;
     this.selectedDivision = 0;
+    this.selectedUnitIds = null;
+    this.marqueeRect = null;
+    this.speedMult = 1;
     this.elapsedSec = 0;
     this.hitstop = 0;
     this.shakeTrauma = 0;
@@ -688,10 +691,54 @@ export class TacticalBattleEngine {
 
   selectDivision(divNum) {
     this.selectedDivision = divNum;
+    this.selectedUnitIds = null;
+  }
+
+  setBattleSpeed(mult) {
+    const allowed = [0.5, 1, 2];
+    const num = Number(mult);
+    this.speedMult = allowed.includes(num) ? num : 1;
+    return this.speedMult;
+  }
+
+  _getSelectedPlayerUnits() {
+    return this.units.filter(u => {
+      if (u.side !== 'player' || u.routed || u.men <= 0) return false;
+      if (this.selectedUnitIds && this.selectedUnitIds.size > 0) {
+        return this.selectedUnitIds.has(u.id);
+      }
+      return this.selectedDivision === 0 || u.division === this.selectedDivision;
+    });
+  }
+
+  selectUnitsInBox(x0, y0, x1, y1) {
+    const minX = Math.min(x0, x1);
+    const maxX = Math.max(x0, x1);
+    const minY = Math.min(y0, y1);
+    const maxY = Math.max(y0, y1);
+    const picked = this.units.filter(u => u.side === 'player' && !u.routed && u.men > 0 && u.x >= minX && u.x <= maxX && u.y >= minY && u.y <= maxY);
+    if (picked.length > 0) {
+      this.selectedUnitIds = new Set(picked.map(u => u.id));
+      this.selectedDivision = picked.length === 1 ? picked[0].division : 0;
+      return picked.length;
+    }
+    return 0;
+  }
+
+  trySelectUnitAt(worldX, worldY) {
+    for (const u of this.units) {
+      if (u.side !== 'player' || u.routed || u.men <= 0) continue;
+      if (Math.hypot(u.x - worldX, u.y - worldY) <= 38) {
+        this.selectedDivision = u.division;
+        this.selectedUnitIds = new Set([u.id]);
+        return u;
+      }
+    }
+    return null;
   }
 
   issueOrder(orderKey) {
-    const targets = this.units.filter(u => u.side === 'player' && !u.routed && u.men > 0 && (this.selectedDivision === 0 || u.division === this.selectedDivision));
+    const targets = this._getSelectedPlayerUnits();
     if (!targets.length) return null;
 
     let desc = '';
@@ -732,7 +779,7 @@ export class TacticalBattleEngine {
   moveSelectedTo(worldX, worldY) {
     const clampedX = Math.max(60, Math.min(BATTLE_W - 60, worldX));
     const clampedY = Math.max(60, Math.min(BATTLE_H - 60, worldY));
-    const targets = this.units.filter(u => u.side === 'player' && !u.routed && u.men > 0 && (this.selectedDivision === 0 || u.division === this.selectedDivision));
+    const targets = this._getSelectedPlayerUnits();
     targets.forEach((u, idx) => {
       const offsetY = (idx - (targets.length - 1) / 2) * 76;
       const desiredY = Math.max(60, Math.min(BATTLE_H - 60, clampedY + offsetY));
@@ -855,7 +902,7 @@ export class TacticalBattleEngine {
   }
 
   step(rawDt) {
-    const clampedDt = Math.min(0.25, Math.max(0, Number(rawDt) || 0));
+    const clampedDt = Math.min(0.25, Math.max(0, Number(rawDt) || 0)) * (this.speedMult || 1);
     if (clampedDt <= 0) return;
     this._accumulatedMicros = (this._accumulatedMicros || 0) + Math.round(clampedDt * 1000000);
     while (this._accumulatedMicros >= FIXED_STEP_MICROS) {
@@ -985,9 +1032,19 @@ export class TacticalBattleEngine {
             goalY = flankDist > 210 ? this.findNearestPassableY(goalX, rawFlankY) : flankTarget.y;
           }
         } else if (u.policy === 'shield_front') {
-          // Adapt formation to counter charging cavalry when threatened
+          // Adapt formation to counter charging cavalry when threatened, and hold pass/bridgeheads cleanly
           const closeCav = enemies.find(e => e.type === 'cavalry' && Math.hypot(e.x - u.x, e.y - u.y) < 135);
           u.formation = closeCav ? 'square' : 'shieldwall';
+          if (tType === 'frostgate_pass' && u.x > 880 && nearest.x < 700) {
+            goalX = 820;
+            goalY = Math.max(360, Math.min(640, nearest.y));
+          } else if (tType === 'blackfen_bridge' && u.x > 800 && nearest.x < 680) {
+            goalX = 780;
+            goalY = 500;
+          } else {
+            goalX = nearest.x;
+            goalY = nearest.y;
+          }
           goalX = tType === 'blackfen_bridge' ? 860 : Math.max(660, nearest.x + 20);
           goalY = tType === 'blackfen_bridge' ? 480 : this.findNearestPassableY(goalX, nearest.y);
         } else {
@@ -1353,21 +1410,98 @@ export class TacticalBattleEngine {
     ctx.fillText(`${this.supplyWagon.stockLeft} bolts`, 0, 26);
     ctx.restore();
 
+    // Engagement Mode Badge & Siege Mantlet Ram Indicator
+    const modeLabel = this.scenario.terrainType === 'walled_siege'
+      ? 'FORTRESS SIEGE ASSAULT'
+      : this.scenario.terrainType === 'frostgate_pass'
+        ? 'GORGE AMBUSH'
+        : this.scenario.terrainType === 'blackfen_bridge'
+          ? 'BRIDGEHEAD CROSSING'
+          : 'OPEN FIELD BATTLE';
+    ctx.save();
+    ctx.fillStyle = 'rgba(11, 14, 21, 0.86)';
+    ctx.strokeStyle = 'rgba(212, 179, 110, 0.55)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.roundRect(18, 16, 224, 28, 4);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#f4dfaa';
+    ctx.font = '700 12px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(modeLabel, 130, 30);
+    ctx.restore();
+
+    if (this.scenario.terrainType === 'walled_siege' && this.siegeContext && Number(this.siegeContext.timberSiegeWorksPct || 0) >= 40) {
+      const ramX = this.siegeContext.centralBreachOpen ? 920 : 815;
+      ctx.save();
+      ctx.translate(ramX, 500);
+      ctx.fillStyle = '#3b2b1a';
+      ctx.strokeStyle = '#d4b36e';
+      ctx.lineWidth = 2;
+      ctx.fillRect(-30, -14, 60, 28);
+      ctx.strokeRect(-30, -14, 60, 28);
+      ctx.fillStyle = '#9ea6b2';
+      ctx.fillRect(26, -6, 14, 12);
+      ctx.fillStyle = '#f1dfb2';
+      ctx.font = '700 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('RAM', 0, 3);
+      ctx.restore();
+    }
+
     // 3. Formation blocks (Micro-Soldier Heraldic Formations vs 2D NATO Military Symbols)
     for (const u of this.units) {
       if (u.men <= 0) continue;
       const form = FORMATIONS[u.formation] || FORMATIONS.close;
-      const isSelected = u.side === 'player' && (this.selectedDivision === 0 || this.selectedDivision === u.division);
+      const isSelected = u.side === 'player' && (
+        this.selectedUnitIds && this.selectedUnitIds.size > 0
+          ? this.selectedUnitIds.has(u.id)
+          : (this.selectedDivision === 0 || this.selectedDivision === u.division)
+      );
+
+      if (isSelected && u.type === 'archers' && !u.routed) {
+        const windPen = Number(this.campaignContext?.weather?.windPenalty ?? 0);
+        const curTile = this.getTileAt(u.x, u.y);
+        const effRange = Math.round(420 * Math.max(0.65, 1 - windPen * 0.35) * (curTile === 3 ? 1.08 : 1.0));
+        ctx.save();
+        ctx.strokeStyle = 'rgba(245, 210, 132, 0.24)';
+        ctx.fillStyle = 'rgba(245, 210, 132, 0.045)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        ctx.moveTo(u.x, u.y);
+        ctx.arc(u.x, u.y, effRange, u.facing - 0.65, u.facing + 0.65);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
 
       if (u.side === 'player' && !u.routed && Math.hypot(u.targetX - u.x, u.targetY - u.y) > 12) {
-        ctx.strokeStyle = 'rgba(212, 179, 110, 0.45)';
-        ctx.setLineDash([6, 5]);
-        ctx.lineWidth = 1.6;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(244, 208, 126, 0.68)';
+        ctx.setLineDash([7, 5]);
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.moveTo(u.x, u.y);
         ctx.lineTo(u.targetX, u.targetY);
         ctx.stroke();
         ctx.setLineDash([]);
+        const ang = Math.atan2(u.targetY - u.y, u.targetX - u.x);
+        ctx.translate(u.targetX, u.targetY);
+        ctx.rotate(ang);
+        ctx.fillStyle = '#f4d07e';
+        ctx.beginPath();
+        ctx.moveTo(8, 0);
+        ctx.lineTo(-5, -5);
+        ctx.lineTo(-5, 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(244, 208, 126, 0.35)';
+        ctx.strokeRect(-form.w * 0.5, -form.h * 0.5, form.w, form.h);
+        ctx.restore();
       }
 
       ctx.save();
@@ -1578,6 +1712,18 @@ export class TacticalBattleEngine {
 
     // 6. Opposing Battle Force Heraldic Crest Lockups (Left = Black Banner, Right = Opposing Host)
     this._drawBattleCrestOverlay(ctx);
+
+    if (this.marqueeRect) {
+      const mx0 = Math.min(this.marqueeRect.x0, this.marqueeRect.x1);
+      const my0 = Math.min(this.marqueeRect.y0, this.marqueeRect.y1);
+      const mw = Math.abs(this.marqueeRect.x1 - this.marqueeRect.x0);
+      const mh = Math.abs(this.marqueeRect.y1 - this.marqueeRect.y0);
+      ctx.fillStyle = 'rgba(244, 208, 126, 0.12)';
+      ctx.strokeStyle = '#f4d07e';
+      ctx.lineWidth = 2;
+      ctx.fillRect(mx0, my0, mw, mh);
+      ctx.strokeRect(mx0, my0, mw, mh);
+    }
 
     ctx.restore();
   }

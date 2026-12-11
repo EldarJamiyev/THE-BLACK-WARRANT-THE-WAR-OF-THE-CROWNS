@@ -1050,7 +1050,12 @@ class BlackWarrantApp {
         this.sim.enqueueCommand({ type: 'TOGGLE_DOMAIN_PERMIT', polityId: actEl.dataset.id });
       } else if (action === 'court-elector') {
         audio.playSealStamp();
-        this.sim.enqueueCommand({ type: 'COURT_ELECTOR', electorId: actEl.dataset.id });
+        this.sim.enqueueCommand({ type: 'COURT_ELECTOR', electorId: actEl.dataset.id, lever: actEl.dataset.lever || 'embassy' });
+        this.renderDrawer();
+      } else if (action === 'dispatch-convoy') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'DISPATCH_TRADE_CONVOY', targetId: actEl.dataset.target });
+        this.renderDrawer();
       } else if (action === 'resolve-case') {
         audio.playSealStamp();
         this.sim.enqueueCommand({ type: 'RESOLVE_COURT_CASE', caseId: actEl.dataset.case, choiceId: actEl.dataset.choice });
@@ -1499,6 +1504,17 @@ class BlackWarrantApp {
         audio.playClick();
         this.parleyThought = this.roleplay.brain.readInnerThought(actEl.dataset.id);
         this.renderActiveParley();
+      } else if (action === 'ask-companion-whisper') {
+        audio.playClick();
+        const cid = actEl.dataset.char || this.activeParley?.character?.id;
+        if (cid && this.activeParley) {
+          const hint = this.parleyBridgeState?.lastPlayerPrompt?.text || '';
+          const whisper = this.roleplay.askCoLocatedCompanionWhisper(cid, hint);
+          this.activeParley.interjection = whisper;
+          this.renderActiveParley();
+          const pane = document.getElementById('parleyScrollPane');
+          if (pane) pane.scrollTop = pane.scrollHeight;
+        }
       } else if (action === 'speak-topic') {
         audio.playSealStamp();
         const cid = actEl.dataset.char;
@@ -1844,7 +1860,9 @@ class BlackWarrantApp {
         if (!q) return;
         const backdrop = document.getElementById('modalBackdrop');
         backdrop.innerHTML = renderWarCouncilHTML(null, true);
-        const councilRes = await this.roleplay.conveneWarCouncil(undefined, q);
+        const councilRes = await this.roleplay.conveneWarCouncil(undefined, q, (_entry, partial) => {
+          backdrop.innerHTML = renderWarCouncilHTML({ question: q, responses: partial }, partial.length < 4);
+        });
         this.lastWarCouncilResult = councilRes;
         backdrop.innerHTML = renderWarCouncilHTML(councilRes, false);
         if (getVoiceSettings().autoVoice && Array.isArray(councilRes?.responses) && councilRes.responses.length) {
@@ -1969,8 +1987,8 @@ class BlackWarrantApp {
 
   bindKeyboardShortcuts() {
     window.addEventListener('keydown', (e) => {
-      // Ctrl+Shift+K or '/' opens Universal Command Palette; Ctrl+K stays dedicated to 1,000-Node Mastery Matrix
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'k') {
+      // Ctrl+Shift+K, Ctrl+P, or '/' opens Universal Command Palette; Ctrl+K stays dedicated to 1,000-Node Mastery Matrix
+      if ((e.ctrlKey || e.metaKey) && ((e.shiftKey && e.key.toLowerCase() === 'k') || e.key.toLowerCase() === 'p')) {
         e.preventDefault();
         if (document.body.dataset.state === 'playing') {
           this.commandPalette.open('');
@@ -2270,7 +2288,11 @@ class BlackWarrantApp {
         {
           rpMode: isContinue ? 'do' : rpMode,
           allowEmptyContinue: isContinue,
-          allowOfflineFallback: Boolean(extraOpts.allowOfflineFallback)
+          allowOfflineFallback: Boolean(extraOpts.allowOfflineFallback),
+          onStreamToken: (partial) => {
+            const st = document.getElementById('parleyStreamingText');
+            if (st) st.textContent = partial;
+          }
         }
       );
     } catch (err) {
@@ -2420,6 +2442,11 @@ class BlackWarrantApp {
     this.activeSettlement = null;
     this.activeParley = null;
     this.activeDossierCharId = null;
+    const snap = audio.getStatusSnapshot?.();
+    const mixBtn = document.getElementById('btnAudioMixer');
+    if (mixBtn && snap?.activeTrack?.title) {
+      mixBtn.title = `Audio Mixer · Now Playing: ${snap.activeTrack.title} (${snap.activeTrack.artist})`;
+    }
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderAudioMixerModalHTML(audio, this.mixerMoodFilter || 'all');
     backdrop.classList.add('open');
@@ -2622,17 +2649,75 @@ class BlackWarrantApp {
     if (bCanvas.dataset.bound === '1') return;
     bCanvas.dataset.bound = '1';
 
-    bCanvas.addEventListener('click', (e) => {
-      if (!this.activeBattle) return;
+    const toBattleCoords = (clientX, clientY) => {
       const rect = bCanvas.getBoundingClientRect();
       const scale = Math.min(rect.width / BATTLE_W, rect.height / BATTLE_H);
       const offX = (rect.width - BATTLE_W * scale) * 0.5;
       const offY = (rect.height - BATTLE_H * scale) * 0.5;
-      const wx = (e.clientX - rect.left - offX) / scale;
-      const wy = (e.clientY - rect.top - offY) / scale;
-      this.activeBattle.moveSelectedTo(wx, wy);
+      return {
+        wx: (clientX - rect.left - offX) / scale,
+        wy: (clientY - rect.top - offY) / scale
+      };
+    };
+
+    let dragBoxStart = null;
+    let suppressNextClick = false;
+    bCanvas.addEventListener('pointerdown', (e) => {
+      if (!this.activeBattle || e.button !== 0) return;
+      dragBoxStart = toBattleCoords(e.clientX, e.clientY);
+      suppressNextClick = false;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragBoxStart || !this.activeBattle) return;
+      const cur = toBattleCoords(e.clientX, e.clientY);
+      if (Math.hypot(cur.wx - dragBoxStart.wx, cur.wy - dragBoxStart.wy) > 14) {
+        this.activeBattle.marqueeRect = { x0: dragBoxStart.wx, y0: dragBoxStart.wy, x1: cur.wx, y1: cur.wy };
+        this.battleDirty = true;
+      }
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (!dragBoxStart || !this.activeBattle) return;
+      const cur = toBattleCoords(e.clientX, e.clientY);
+      const mr = this.activeBattle.marqueeRect;
+      dragBoxStart = null;
+      this.activeBattle.marqueeRect = null;
+      if (mr) {
+        const picked = this.activeBattle.selectUnitsInBox(mr.x0, mr.y0, cur.wx, cur.wy);
+        if (picked > 0) {
+          audio.playClick();
+          this.showFeedback(`Selected ${picked} division${picked > 1 ? 's' : ''} — click destination to reposition.`);
+          this.updateBattleToolbar();
+        }
+        suppressNextClick = true;
+        this.battleDirty = true;
+      }
+    });
+
+    bCanvas.addEventListener('click', (e) => {
+      if (!this.activeBattle) return;
+      if (suppressNextClick) {
+        suppressNextClick = false;
+        return;
+      }
+      const { wx, wy } = toBattleCoords(e.clientX, e.clientY);
+      if (e.shiftKey || !this.activeBattle.trySelectUnitAt(wx, wy)) {
+        this.activeBattle.moveSelectedTo(wx, wy);
+      } else {
+        this.updateBattleToolbar();
+      }
       this.battleDirty = true;
       audio.playClick();
+    });
+
+    document.getElementById('btnBattleSpeed')?.addEventListener('click', (e) => {
+      if (!this.activeBattle) return;
+      audio.playClick();
+      const order = [1, 2, 0.5];
+      const next = order[(order.indexOf(this.activeBattle.speedMult || 1) + 1) % order.length];
+      this.activeBattle.setBattleSpeed(next);
+      e.currentTarget.textContent = `Speed: ${next}×`;
+      e.currentTarget.classList.toggle('gold', next !== 1);
+      this.battleDirty = true;
     });
 
     document.getElementById('btnBattleStart').addEventListener('click', () => {

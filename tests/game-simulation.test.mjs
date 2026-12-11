@@ -8324,3 +8324,95 @@ test('146. War Council Actionable Advisor Motion & Rich Chronicle Save Card Rend
   assert.ok(savesHtml.includes('data-testid="save-card"') && savesHtml.includes('420/1000') && savesHtml.includes('deadbeef'));
 });
 
+test('147. Streaming Checksum Parity, Determinism & Diff Invariant Compatibility', async () => {
+  const { computeAuthoritativeStateFingerprint, diffAuthoritativeStates } = await import('../game/living-realm.js');
+  const simA = new GameSimulation({ seed: 14701 });
+  const simB = new GameSimulation({ seed: 14701 });
+  simA.stepDay(4);
+  simB.stepDay(4);
+  const fpA = computeAuthoritativeStateFingerprint(simA.state);
+  const fpB = computeAuthoritativeStateFingerprint(simB.state);
+  assert.equal(fpA.fullHash, fpB.fullHash);
+  assert.equal(fpA.checksum8, fpB.checksum8);
+  assert.equal(diffAuthoritativeStates(simA.state, simB.state).identical, true);
+  simB.state.economy.treasurySM += 50;
+  const diff = diffAuthoritativeStates(simA.state, simB.state);
+  assert.equal(diff.identical, false);
+  assert.equal(diff.firstDivergentDomain, 'economy');
+});
+
+test('148. 8-Basket Rolling 30-Day Market Sparklines & Player Trade Convoy Settlement', async () => {
+  const { renderDrawerContent } = await import('../game/ui-drawers.js');
+  const sim = new GameSimulation({ seed: 14801 });
+  sim.stepDay(5);
+  const baskets = Object.values(sim.state.economy.marketBaskets || {});
+  assert.equal(baskets.length, 8);
+  for (const b of baskets) {
+    assert.ok(Array.isArray(b.history) && b.history.length >= 2 && b.history.length <= 30, `Basket ${b.id} must record multi-day history`);
+  }
+  const prodHtml = renderDrawerContent('production', sim);
+  assert.ok(prodHtml.includes('<svg') && prodHtml.includes('<polyline'), 'Production drawer must render SVG sparklines for 8 market baskets');
+
+  const startCash = sim.state.economy.treasurySM;
+  const ok = sim.executeCommand({ type: 'DISPATCH_TRADE_CONVOY', targetId: 'ironvale' });
+  assert.equal(ok, true);
+  const convoy = sim.state.parties.find(p => p.isPlayerConvoy);
+  assert.ok(convoy && convoy.targetNodeId === 'ironvale' && convoy.rewardSM > 650);
+  assert.equal(sim.state.economy.treasurySM, startCash - 650);
+  // Advance simulation until convoy settles back into treasury
+  sim.stepDay(14);
+  assert.equal(convoy.convoySettled, true);
+  assert.ok(sim.state.economy.treasurySM > startCash - 650, 'Settled player convoy must credit treasury proceeds');
+});
+
+test('149. Tactical Battle v2: Marquee Selection, Speed Multiplier & Flanking Cavalry AI', async () => {
+  const { TacticalBattleEngine } = await import('../game/tactical-battle.js');
+  const eng = new TacticalBattleEngine({
+    scenarioId: 'walled_siege',
+    locationId: 'blackthorne_keep',
+    siegeContext: { wallIntegrityPct: 80, timberSiegeWorksPct: 65, defenderMoralePct: 75 }
+  });
+  assert.equal(eng.setBattleSpeed(2), 2);
+  const picked = eng.selectUnitsInBox(250, 250, 480, 620);
+  assert.ok(picked >= 3, 'Marquee box must select multiple Black Banner divisions cleanly');
+  eng.startBattle();
+  for (let i = 0; i < 5; i++) eng.step(0.1); // at 2x speed, executes 1.0s simulated time
+  assert.ok(Math.abs(eng.elapsedSec - 1.0) <= 0.05, `Expected 2x speed elapsed ~1.0s, got ${eng.elapsedSec}`);
+});
+
+test('150. SSE Partial Reply Extraction & Companion Co-Located Whisper', async () => {
+  const { extractPartialReplyText, generateCognitiveResponse } = await import('../game/gemini-bridge.js');
+  const { RoleplayEngine } = await import('../game/roleplay-engine.js');
+
+  assert.equal(extractPartialReplyText('{"reply_text":"Hold the northern pass, '), 'Hold the northern pass, ');
+  assert.equal(extractPartialReplyText('{"reply_text":"Well said,\\nGrand Duke."'), 'Well said,\nGrand Duke.');
+
+  const sim = new GameSimulation({ seed: 15001 });
+  const rp = new RoleplayEngine(sim);
+  const whisper = rp.askCoLocatedCompanionWhisper('rovan_iii', 'Frostgate tariff');
+  assert.ok(whisper && whisper.speaker && whisper.note.includes('Frostgate'));
+  assert.equal(typeof generateCognitiveResponse, 'function');
+});
+
+test('151. Universal Command Palette: 40 Soundtrack Track Search & Quick Actions', async () => {
+  const { queryCommandPalette } = await import('../game/ui/command-palette.js');
+  const sim = new GameSimulation({ seed: 15101 });
+  const musicRes = queryCommandPalette(sim, '~skellig', { limit: 12 });
+  assert.ok(musicRes.some(r => r.kind === 'music' && /skellig/i.test(r.label)), 'Music prefix ~ must find soundtrack tracks cleanly');
+  const cmdRes = queryCommandPalette(sim, '>council', { limit: 10 });
+  assert.ok(cmdRes.some(r => r.action === 'open-council'), 'Command search must surface War Council launcher');
+});
+
+test('152. Elector Recognition Path Forecast & Multiple Leverage Channels', async () => {
+  const { renderDrawerContent } = await import('../game/ui-drawers.js');
+  const sim = new GameSimulation({ seed: 15201 });
+  const polHtml = renderDrawerContent('diplomacy', sim);
+  assert.ok(polHtml.includes('data-testid="elector-path-forecast"') && polHtml.includes('data-lever="grain_charter"'));
+
+  const target = sim.state.politics.electors.find(e => e.id === 'veyrmark_elector');
+  const before = target.eldarSupport;
+  const ok = sim.executeCommand({ type: 'COURT_ELECTOR', electorId: 'veyrmark_elector', lever: 'grain_charter' });
+  assert.equal(ok, true);
+  assert.ok(target.eldarSupport >= before + 6, 'Grain charter lever must raise Elector support');
+});
+

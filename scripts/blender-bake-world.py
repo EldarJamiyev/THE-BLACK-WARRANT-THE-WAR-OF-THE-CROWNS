@@ -681,13 +681,14 @@ def build_procedural_sprite(kind, mats):
             add_box(bm_ember, (sx, -0.34, 0.70), (0.04, 0.04, 0.06))
 
     elif kind == 'harbor-port':
-        # Stepped stone quay + timber boardwalk dock + breakwater pier + lighthouse + crane + moored galley
+        # Stepped stone quay + sunlit cobble harbor apron + timber jetty + breakwater + lighthouse + galley
         add_box(bm_basalt, (-0.12, -0.02, 0.10), (1.68, 1.36, 0.20))
-        add_box(bm_stone, (-0.18, -0.26, 0.24), (1.56, 0.68, 0.10))
-        add_box(bm_stone, (0.56, 0.10, 0.24), (0.38, 1.16, 0.10))
-        # Timber landing jetty filling inner slipway cleanly
+        add_box(bm_stone, (-0.12, -0.02, 0.22), (1.58, 1.24, 0.08))
+        add_box(bm_stone, (-0.18, -0.28, 0.27), (1.52, 0.64, 0.08))
+        add_box(bm_stone, (0.56, 0.10, 0.27), (0.38, 1.16, 0.08))
+        # Timber landing jetty along inner slipway
         for pj in range(6):
-            add_box(bm_timber, (-0.10 + pj * 0.11, 0.10, 0.23), (0.09, 0.42, 0.06))
+            add_box(bm_timber, (-0.10 + pj * 0.11, 0.10, 0.27), (0.09, 0.42, 0.05))
         # Lighthouse tower + lantern cage + glowing beacon + cupola
         add_cyl(bm_basalt, (-0.60, 0.06, 0.36), 0.28, 0.24, 0.32, segs=12)
         add_cyl(bm_stone, (-0.60, 0.06, 0.86), 0.23, 0.16, 0.76, segs=12)
@@ -735,12 +736,12 @@ def build_procedural_sprite(kind, mats):
         for i in range(4):
             ang = i * math.pi * 0.5 + math.pi * 0.25
             add_box(bm_basalt, (math.cos(ang) * 0.35, math.sin(ang) * 0.35, 0.52), (0.12, 0.12, 0.56), rot_z=ang)
-        # Darkened basalt parapet deck + iron signal brazier & ember bed (avoids specular blow-out)
+        # Darkened obsidian parapet deck & charcoal fire-basket (prevents metallic white glare)
         add_box(bm_timber, (0, 0, 1.24), (0.72, 0.72, 0.16))
-        add_box(bm_basalt, (0, 0, 1.36), (0.76, 0.76, 0.12))
+        add_box(bm_obsidian, (0, 0, 1.36), (0.76, 0.76, 0.12))
         add_crenellations_rect(bm_stone, 0, 0, 1.42, 0.70, 0.70, merlon_w=0.10, merlon_h=0.10, step=0.22)
-        add_cyl(bm_iron, (0, 0, 1.54), 0.19, 0.25, 0.20, segs=8)
-        add_cyl(bm_ember, (0, 0, 1.62), 0.12, 0.05, 0.16, segs=8)
+        add_cyl(bm_obsidian, (0, 0, 1.50), 0.19, 0.23, 0.14, segs=8)
+        add_cyl(bm_ember, (0, 0, 1.60), 0.11, 0.05, 0.14, segs=8)
         # Side wooden barracks hut
         add_box(bm_timber, (0.44, -0.22, 0.36), (0.34, 0.42, 0.24))
         add_box(bm_roof, (0.44, -0.22, 0.53), (0.38, 0.46, 0.12))

@@ -217,6 +217,8 @@ export class TerrainChunkBaker {
     this.fogMaskCanvas = create2DSurface(this.fogMaskW, this.fogMaskH);
     this.fogMaskKey = '';
     this.garamovVisionMaskCanvas = null;
+    this.seasonalSurface = create2DSurface(512, 256);
+    this.seasonalKey = '';
 
     this.preloadStaticAssets();
     if (typeof requestIdleCallback === 'function') {
@@ -1088,13 +1090,32 @@ export class TerrainChunkBaker {
       }
     }
 
-    const res = { coastSegments, borderSegments };
+    let coastPath2D = null;
+    let borderPath2D = null;
+    if (typeof Path2D !== 'undefined') {
+      if (coastSegments.length) {
+        coastPath2D = new Path2D();
+        for (let i = 0; i < coastSegments.length; i += 4) {
+          coastPath2D.moveTo(coastSegments[i], coastSegments[i + 1]);
+          coastPath2D.lineTo(coastSegments[i + 2], coastSegments[i + 3]);
+        }
+      }
+      if (borderSegments.length) {
+        borderPath2D = new Path2D();
+        for (let i = 0; i < borderSegments.length; i += 4) {
+          borderPath2D.moveTo(borderSegments[i], borderSegments[i + 1]);
+          borderPath2D.lineTo(borderSegments[i + 2], borderSegments[i + 3]);
+        }
+      }
+    }
+
+    const res = { coastSegments, borderSegments, coastPath2D, borderPath2D };
     this.borderChunkCache.set(key, res);
     return res;
   }
 
   /**
-   * Draw razor-sharp anti-aliased vector borders & coastlines at L2-L4 zoom.
+   * Draw razor-sharp anti-aliased vector borders & coastlines at L2-L4 zoom using cached Path2D.
    */
   drawChunkVectorBorders(ctx, startCX, endCX, startCY, endCY, isParchment, scale, isTerrain) {
     if (scale < 0.35) return;
@@ -1102,51 +1123,89 @@ export class TerrainChunkBaker {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    const coastPath = [];
-    const borderPath = [];
+    const coastStrokeOuter = isParchment ? 'rgba(92, 118, 124, 0.24)' : 'rgba(104, 194, 214, 0.22)';
+    const coastStrokeInner = isParchment ? 'rgba(46, 32, 20, 0.85)' : 'rgba(10, 16, 22, 0.86)';
+    const borderStrokeOuter = isParchment ? 'rgba(138, 92, 46, 0.28)' : 'rgba(218, 186, 116, 0.26)';
+    const borderStrokeInner = isParchment ? 'rgba(54, 34, 22, 0.88)' : 'rgba(12, 15, 21, 0.90)';
+
     for (let cy = startCY; cy <= endCY; cy++) {
       for (let cx = startCX; cx <= endCX; cx++) {
-        const { coastSegments, borderSegments } = this.getChunkVectorContours(cx, cy);
-        for (let i = 0; i < coastSegments.length; i += 4) {
-          coastPath.push(coastSegments[i], coastSegments[i + 1], coastSegments[i + 2], coastSegments[i + 3]);
+        const contours = this.getChunkVectorContours(cx, cy);
+        if (contours.coastPath2D) {
+          ctx.strokeStyle = coastStrokeOuter;
+          ctx.lineWidth = Math.max(4.5, 5.2 / scale);
+          ctx.stroke(contours.coastPath2D);
+          ctx.strokeStyle = coastStrokeInner;
+          ctx.lineWidth = Math.max(1.8, 2.0 / scale);
+          ctx.stroke(contours.coastPath2D);
         }
-        for (let i = 0; i < borderSegments.length; i += 4) {
-          borderPath.push(borderSegments[i], borderSegments[i + 1], borderSegments[i + 2], borderSegments[i + 3]);
+        if (contours.borderPath2D && !isTerrain) {
+          ctx.strokeStyle = borderStrokeOuter;
+          ctx.lineWidth = Math.max(5.0, 5.8 / scale);
+          ctx.stroke(contours.borderPath2D);
+          ctx.strokeStyle = borderStrokeInner;
+          ctx.lineWidth = Math.max(2.0, 2.2 / scale);
+          ctx.stroke(contours.borderPath2D);
         }
       }
-    }
-
-    if (coastPath.length) {
-      ctx.strokeStyle = isParchment ? 'rgba(92, 118, 124, 0.24)' : 'rgba(104, 194, 214, 0.22)';
-      ctx.lineWidth = Math.max(4.5, 5.2 / scale);
-      ctx.beginPath();
-      for (let i = 0; i < coastPath.length; i += 4) {
-        ctx.moveTo(coastPath[i], coastPath[i + 1]);
-        ctx.lineTo(coastPath[i + 2], coastPath[i + 3]);
-      }
-      ctx.stroke();
-
-      ctx.strokeStyle = isParchment ? 'rgba(46, 32, 20, 0.85)' : 'rgba(10, 16, 22, 0.86)';
-      ctx.lineWidth = Math.max(1.8, 2.0 / scale);
-      ctx.stroke();
-    }
-
-    if (borderPath.length && !isTerrain) {
-      ctx.strokeStyle = isParchment ? 'rgba(138, 92, 46, 0.28)' : 'rgba(218, 186, 116, 0.26)';
-      ctx.lineWidth = Math.max(5.0, 5.8 / scale);
-      ctx.beginPath();
-      for (let i = 0; i < borderPath.length; i += 4) {
-        ctx.moveTo(borderPath[i], borderPath[i + 1]);
-        ctx.lineTo(borderPath[i + 2], borderPath[i + 3]);
-      }
-      ctx.stroke();
-
-      ctx.strokeStyle = isParchment ? 'rgba(54, 34, 22, 0.88)' : 'rgba(12, 15, 21, 0.90)';
-      ctx.lineWidth = Math.max(2.0, 2.2 / scale);
-      ctx.stroke();
     }
 
     ctx.restore();
+  }
+
+  /**
+   * Cached 512x256 seasonal frost / spring thaw climate overlay driven by weather state.
+   */
+  getSeasonalClimateSurface(sim) {
+    const surface = this.seasonalSurface;
+    if (!surface) return null;
+    const season = String(sim?.state?.weather?.season || 'Late Autumn');
+    const isWinter = Boolean(sim?.state?.weather?.isWinter || /winter|freeze/i.test(season));
+    const key = `${season}:${isWinter ? 1 : 0}`;
+    if (this.seasonalKey === key) return surface;
+    this.seasonalKey = key;
+
+    const sctx = surface.getContext('2d');
+    const w = surface.width;
+    const h = surface.height;
+    sctx.clearRect(0, 0, w, h);
+    if (!isWinter && !/spring|summer|early autumn/i.test(season)) {
+      return surface;
+    }
+
+    const img = sctx.createImageData(w, h);
+    const data = img.data;
+    const isSpring = !isWinter && /spring|thaw/i.test(season);
+    for (let py = 0; py < h; py++) {
+      const wy = (py / h) * WORLD_HEIGHT;
+      const ny = py / h;
+      for (let px = 0; px < w; px++) {
+        const wx = (px / w) * WORLD_WIDTH;
+        const elev = sampleWorldElevation(wx, wy);
+        if (elev <= 0.01) continue;
+        const idx = (py * w + px) * 4;
+        if (isWinter) {
+          // Winter frost & high-elevation snowpack sweeping from White Spine southward
+          const northWeight = Math.max(0, 1.0 - ny / 0.62);
+          const frost = Math.min(1, Math.max(0, (elev - 0.14) * 1.45 + northWeight * 0.48));
+          if (frost > 0.08) {
+            data[idx] = 224;
+            data[idx + 1] = 236;
+            data[idx + 2] = 248;
+            data[idx + 3] = Math.round(frost * 92);
+          }
+        } else if (isSpring && elev < 0.36) {
+          // Soft vernal meadow warmth in fertile lowlands
+          const low = 1.0 - elev / 0.36;
+          data[idx] = 74;
+          data[idx + 1] = 132;
+          data[idx + 2] = 68;
+          data[idx + 3] = Math.round(low * 34);
+        }
+      }
+    }
+    sctx.putImageData(img, 0, 0);
+    return surface;
   }
 
   /**
@@ -1273,8 +1332,8 @@ export class TerrainChunkBaker {
 
     const isParchment = lens === 'parchment_atlas';
     if (lens !== 'locations_24k' && this.hasReliefPlates('relief-color')) {
-      this.chunkCache.set(key, surface);
-      return surface;
+      this.chunkCache.set(key, null);
+      return null;
     }
     ctx.strokeStyle = isParchment ? 'rgba(64, 46, 26, 0.20)' : 'rgba(238, 222, 186, 0.14)';
     ctx.fillStyle = isParchment ? 'rgba(64, 46, 26, 0.30)' : 'rgba(244, 228, 192, 0.24)';

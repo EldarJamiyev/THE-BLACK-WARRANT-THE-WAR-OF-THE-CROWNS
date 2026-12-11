@@ -520,7 +520,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
               </blockquote>
             `;
           }).join('')}
-          ${isLoading ? `<div class="ai-typing-indicator">${esc(character.name)} is composing a reply…</div>` : ''}
+          ${isLoading ? `<div class="ai-typing-indicator" id="parleyStreamingIndicator">${esc(character.name)} is composing a reply…<div id="parleyStreamingText" style="margin-top:4px;color:var(--ink);font-style:italic"></div></div>` : ''}
           ${lastError ? `
             <div class="ai-error-banner" role="alert">
               <div><strong>Live AI Notice (${esc(lastError.code || 'Notice')}):</strong> ${esc(lastError.message)}</div>
@@ -649,6 +649,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
             <button type="button" class="cmd-btn" style="font-size:11px;padding:4px 9px" data-action="toggle-parley-topics">
               ${topicsExpanded ? 'Hide Diplomacy Topics ▴' : `Suggested Diplomacy Topics (${availableTopics.length}) ▾`}
             </button>
+            <button type="button" class="cmd-btn" style="font-size:11px;padding:4px 9px" data-action="ask-companion-whisper" data-char="${character.id}">Companion Counsel</button>
             <span style="font-size:11px;color:var(--ink-muted)">Stance: <strong>${esc(stances.find(s => s.id === activeStanceId)?.label || activeStanceId)}</strong></span>
           </div>
           ${topicsExpanded ? `

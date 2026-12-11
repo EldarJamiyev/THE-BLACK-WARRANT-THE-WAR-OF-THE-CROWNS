@@ -1343,6 +1343,16 @@ export function synthesizeOfflineDialogue(packet) {
  * when online mode is active; returns clean LIVE_ERROR when upstream fails unless allowOfflineFallback is true,
  * and falls back seamlessly to deterministic offline synthesis when mode is offline_local.
  */
+export function extractPartialReplyText(rawJsonBuffer = '') {
+  const m = String(rawJsonBuffer || '').match(/"reply_text"\s*:\s*"((?:\\.|[^"\\])*)/);
+  if (!m) return '';
+  try {
+    return JSON.parse(`"${m[1]}"`);
+  } catch {
+    return m[1].replace(/\\n/g, '\n').replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+  }
+}
+
 export async function generateCognitiveResponse(params) {
   const packet = buildCognitivePromptPacket(params);
   const status = getGeminiBridgeStatus();
@@ -1364,12 +1374,13 @@ export async function generateCognitiveResponse(params) {
         let resp;
         if (isProxyPath) {
           const bwToken = (typeof document !== 'undefined' && document.querySelector('meta[name="bw-token"]')?.getAttribute('content')) || '';
+          const wantsStream = typeof params?.onStreamToken === 'function';
           const proxyHeaders = { 'Content-Type': 'application/json' };
           if (bwToken) proxyHeaders['X-BW-Token'] = bwToken;
           resp = await fetchFn(url, {
             method: 'POST',
             headers: proxyHeaders,
-            body: JSON.stringify({ model: status.model, packet, engineConfig: userCfg }),
+            body: JSON.stringify({ model: status.model, packet, engineConfig: userCfg, stream: wantsStream }),
             signal: controller.signal
           });
         } else {
@@ -1394,7 +1405,37 @@ export async function generateCognitiveResponse(params) {
           });
         }
         clearTimeout(timer);
-        const data = await resp.json().catch(() => null);
+        let data = null;
+        const ctype = String(resp.headers?.get?.('content-type') || '').toLowerCase();
+        if (resp.ok && ctype.includes('text/event-stream') && resp.body && typeof resp.body.getReader === 'function') {
+          const reader = resp.body.getReader();
+          const dec = new TextDecoder();
+          let buf = '';
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            const frames = buf.split('\n\n');
+            buf = frames.pop() || '';
+            for (const frame of frames) {
+              for (const line of frame.split('\n')) {
+                if (!line.startsWith('data:')) continue;
+                const jsonStr = line.slice(5).trim();
+                if (!jsonStr || jsonStr === '[DONE]') continue;
+                try {
+                  const evt = JSON.parse(jsonStr);
+                  if (typeof evt.partial === 'string' && evt.partial && typeof params?.onStreamToken === 'function') {
+                    params.onStreamToken(evt.partial);
+                  }
+                  if (evt.done && evt.result) data = evt.result;
+                  else if (evt.error) data = evt;
+                } catch {}
+              }
+            }
+          }
+        } else {
+          data = await resp.json().catch(() => null);
+        }
         const validated = resp.ok ? validateCognitiveResponsePayload(data) : { valid: false, reason: data?.errorMessage || data?.error?.message || `HTTP ${resp.status}` };
         if (resp.ok && validated.valid) {
           const norm = validated.normalized;
