@@ -248,10 +248,321 @@ export const SOUNDTRACK_16 = Object.freeze([
   }
 ]);
 
+export const SOUNDTRACK_EXTENDED = Object.freeze([
+  {
+    id: 'ck3_royal_court',
+    title: 'Royal Court (Orchestral)',
+    artist: 'Crusader Kings III OST',
+    path: './assets/songs/ck3-royal-court.mp3',
+    mood: 'court',
+    theme: 'Sovereign Audience · High Throne Conclave · Coronation Protocol',
+    characters: ['eldric_merrin', 'garret_holt'],
+    locations: ['high_court', 'royal_archives'],
+    factions: ['valedorn', 'electoral_college'],
+    events: ['coronation', 'crown_recognition', 'high_court_session']
+  },
+  {
+    id: 'bannerlord_main_theme',
+    title: 'Bannerlord Main Theme',
+    artist: 'Mount & Blade II OST',
+    path: './assets/songs/bannerlord-main-theme.mp3',
+    mood: 'world',
+    theme: 'Continental March · Mounted Column Recon & Steppe Approach',
+    characters: [],
+    locations: ['steppe_gate'],
+    factions: ['steppe'],
+    events: ['march', 'field_campaign']
+  },
+  {
+    id: 'skyrim_far_horizons',
+    title: 'Far Horizons',
+    artist: 'Jeremy Soule',
+    path: './assets/songs/skyrim-far-horizons.mp3',
+    mood: 'world',
+    theme: 'Highland Patrol · Northern Valleys & Morning Watch',
+    characters: [],
+    locations: ['blackthorne_ward'],
+    factions: ['garamov_domain'],
+    events: ['world_explore', 'dawn_march']
+  },
+  {
+    id: 'wardruna_lyfjaberg',
+    title: 'Lyfjaberg (Healing-Mountain)',
+    artist: 'Wardruna',
+    path: './assets/songs/wardruna-lyfjaberg.mp3',
+    mood: 'world',
+    theme: 'Night’s Crown Passes · Endurance & Deep Frost Watches',
+    characters: [],
+    locations: ['widows_notch', 'monolith'],
+    factions: ['garam'],
+    events: ['winter_storm', 'northern_march']
+  },
+  {
+    id: 'wardruna_helvegen',
+    title: 'Helvegen',
+    artist: 'Wardruna',
+    path: './assets/songs/wardruna-helvegen.mp3',
+    mood: 'mourning',
+    theme: 'Fallen Sworn of the Black Banner · Family Vault Vigil',
+    characters: [],
+    locations: ['family_vault'],
+    factions: ['house_garamov'],
+    events: ['vault_vigil', 'mourning_northern']
+  },
+  {
+    id: 'witcher3_ard_skellig',
+    title: 'The Fields of Ard Skellig',
+    artist: 'The Witcher 3 OST',
+    path: './assets/songs/witcher3-ard-skellig.mp3',
+    mood: 'world',
+    theme: 'Skeld Archipelago & Wind-Swept Granite Cliffs',
+    characters: [],
+    locations: ['krakens_reach'],
+    factions: ['skeld'],
+    events: ['maritime_voyage', 'northern_sea']
+  },
+  {
+    id: 'witcher3_silver_for_monsters',
+    title: 'Silver for Monsters',
+    artist: 'The Witcher 3 Remix',
+    path: './assets/songs/witcher3-silver-for-monsters.mp3',
+    mood: 'battle',
+    theme: 'Skirmish & Frontier Ambush',
+    characters: [],
+    locations: [],
+    factions: ['combat'],
+    events: ['ambush', 'skirmish']
+  },
+  {
+    id: 'witcher3_eredin_wild_hunt',
+    title: 'Eredin, King of the Hunt',
+    artist: 'The Witcher 3 OST',
+    path: './assets/songs/witcher3-eredin-wild-hunt.mp3',
+    mood: 'battle',
+    theme: 'Hollow Crown & Unbroken Siege Assault',
+    characters: [],
+    locations: ['hollow_crown'],
+    factions: ['ancient_threat'],
+    events: ['hollow_assault', 'northern_bastion']
+  },
+  {
+    id: 'witcher3_yes_i_do',
+    title: 'Yes, I Do',
+    artist: 'The Witcher 3 OST',
+    path: './assets/songs/witcher3-yes-i-do.mp3',
+    mood: 'parley',
+    theme: 'Aliya & Eldar · Rose Garden & Royal Dynasty Bonds',
+    characters: [],
+    locations: ['rose_garden'],
+    factions: ['house_garamov'],
+    events: ['dynasty_wedding', 'courtship']
+  },
+  {
+    id: 'got_light_of_the_seven',
+    title: 'Light of the Seven',
+    artist: 'Ramin Djawadi',
+    path: './assets/songs/got-light-of-the-seven.mp3',
+    mood: 'parley',
+    theme: 'Seven Seals Inquiry · Silent Court Reckoning',
+    characters: [],
+    locations: ['high_court'],
+    factions: ['electoral_college'],
+    events: ['shadow_reckoning', 'seals_trial']
+  },
+  {
+    id: 'got_rains_of_castamere',
+    title: 'The Rains of Castamere',
+    artist: 'Ramin Djawadi',
+    path: './assets/songs/got-rains-of-castamere.mp3',
+    mood: 'court',
+    theme: 'Whispered Betrayal & Rival Bloodlines',
+    characters: [],
+    locations: [],
+    factions: ['veiled_court'],
+    events: ['cassian_confrontation', 'rival_pact']
+  },
+  {
+    id: 'got_the_night_king',
+    title: 'The Night King',
+    artist: 'Ramin Djawadi',
+    path: './assets/songs/got-the-night-king.mp3',
+    mood: 'battle',
+    theme: 'Winter Crisis & Frontier Desperation',
+    characters: [],
+    locations: [],
+    factions: ['garam_frontier'],
+    events: ['winter_famine_collapse', 'blizzard_siege']
+  },
+  {
+    id: 'ds3_main_theme',
+    title: 'Dark Souls III Main Theme',
+    artist: 'Yuka Kitamura',
+    path: './assets/songs/ds3-main-theme.mp3',
+    mood: 'battle',
+    theme: 'War-Table Finale · Clashing Imperial Hosts',
+    characters: [],
+    locations: [],
+    factions: ['combat'],
+    events: ['grand_battle']
+  },
+  {
+    id: 'ds3_firelink_shrine',
+    title: 'Firelink Shrine',
+    artist: 'Yuka Kitamura',
+    path: './assets/songs/ds3-firelink-shrine.mp3',
+    mood: 'world',
+    theme: 'Night Watch by the Brazier · Quiet Reflection',
+    characters: [],
+    locations: ['blackthorne_keep'],
+    factions: ['garamov_domain'],
+    events: ['night_watch', 'camp']
+  },
+  {
+    id: 'ds3_gwyn_lord_of_cinder',
+    title: 'Gwyn, Lord of Cinder',
+    artist: 'Motoi Sakuraba',
+    path: './assets/songs/ds3-gwyn-lord-of-cinder.mp3',
+    mood: 'mourning',
+    theme: 'End of an Era · Sovereign Burden',
+    characters: [],
+    locations: [],
+    factions: [],
+    events: ['aldric_memorial', 'tragic_ending']
+  },
+  {
+    id: 'kcd_a_wise_ruler',
+    title: 'A Wise Ruler',
+    artist: 'Jan Valta (KCD OST)',
+    path: './assets/songs/kcd-a-wise-ruler.mp3',
+    mood: 'court',
+    theme: 'Civil Governance · Estate Ledgers & Standing Regency',
+    characters: [],
+    locations: ['blackthorne_keep'],
+    factions: ['garamov_domain'],
+    events: ['velden_compact', 'governance']
+  },
+  {
+    id: 'kcd_royal_counsel',
+    title: 'Royal Counsel',
+    artist: 'Jan Valta (KCD OST)',
+    path: './assets/songs/kcd-royal-counsel.mp3',
+    mood: 'court',
+    theme: 'Privy Council & Elector Strategy',
+    characters: [],
+    locations: ['valedorn'],
+    factions: ['valedorn'],
+    events: ['court', 'council']
+  },
+  {
+    id: 'kcd_sigismund_army',
+    title: "Sigismund's Army at the Gates",
+    artist: 'Jan Valta (KCD OST)',
+    path: './assets/songs/kcd-sigismund-army-at-gates.mp3',
+    mood: 'battle',
+    theme: 'Closed-Frontier Trespass & Frontier Interception',
+    characters: [],
+    locations: ['frostgate'],
+    factions: ['garam_frontier'],
+    events: ['frontier_interception', 'border_clash']
+  },
+  {
+    id: 'kcd_skalitz_is_dying',
+    title: 'Skalitz Is Dying',
+    artist: 'Jan Valta (KCD OST)',
+    path: './assets/songs/kcd-skalitz-is-dying.mp3',
+    mood: 'mourning',
+    theme: 'Burned Villages & War Aftermath',
+    characters: [],
+    locations: [],
+    factions: [],
+    events: ['famine', 'unrest_crisis']
+  },
+  {
+    id: 'kcd_people_of_the_land',
+    title: 'People of the Land',
+    artist: 'Jan Valta (KCD OST)',
+    path: './assets/songs/kcd-people-of-the-land.mp3',
+    mood: 'world',
+    theme: 'Domain Census · Harvest & Rural Commons',
+    characters: [],
+    locations: ['goldmere'],
+    factions: ['ordel'],
+    events: ['pops', 'harvest']
+  },
+  {
+    id: 'tsfh_victory',
+    title: 'Victory',
+    artist: 'Two Steps From Hell',
+    path: './assets/songs/tsfh-victory.mp3',
+    mood: 'coronation',
+    theme: 'Triumph of the Black Banner · Coronation Fanfare',
+    characters: [],
+    locations: [],
+    factions: ['black_banner'],
+    events: ['ending', 'victory']
+  },
+  {
+    id: 'tsfh_blackheart',
+    title: 'Blackheart',
+    artist: 'Two Steps From Hell',
+    path: './assets/songs/tsfh-blackheart.mp3',
+    mood: 'parley',
+    theme: 'Noble Sacrifice & Heroic Charge',
+    characters: [],
+    locations: [],
+    factions: ['avarran'],
+    events: ['heroic_stand']
+  },
+  {
+    id: 'audiomachine_guardians',
+    title: 'Guardians at the Gate',
+    artist: 'Audiomachine',
+    path: './assets/songs/audiomachine-guardians-at-the-gate.mp3',
+    mood: 'battle',
+    theme: 'Breach Assault & Sapper Charge',
+    characters: [],
+    locations: [],
+    factions: ['combat'],
+    events: ['siege_assault', 'wall_breach']
+  },
+  {
+    id: 'max_richter_daylight',
+    title: 'On The Nature Of Daylight',
+    artist: 'Max Richter',
+    path: './assets/songs/max-richter-nature-of-daylight.mp3',
+    mood: 'mourning',
+    theme: 'Deep Winter Elegy & Reflective Epilogue',
+    characters: [],
+    locations: [],
+    factions: [],
+    events: ['elegy', 'deep_winter']
+  }
+]);
+
+export const SOUNDTRACK_ALL = Object.freeze([...SOUNDTRACK_16, ...SOUNDTRACK_EXTENDED]);
+
+export function resolveBiomeAmbience(context = {}) {
+  const scene = String(context.scene || context.eventType || context.eventId || '').toLowerCase();
+  const loc = String(context.locationId || '').toLowerCase();
+  const pol = String(context.polityId || context.factionId || '').toLowerCase();
+  const isWinter = Boolean(context.isWinter) || /winter|blizzard|freeze/i.test(String(context.season || ''));
+
+  if (/parley|council|court|settlement|book_reader|dilemma|coronation/.test(scene) || /keep|ward|hall|rose_garden|valedorn|lumenhold/.test(loc)) {
+    return 'great-hall-hearth';
+  }
+  if (/blackfen|ordel|thornwald|skeld|goldmere|sluice|marsh|swamp/.test(loc) || /ordel|thornwald|skeld|marcher/.test(pol)) {
+    return 'blackfen-marsh';
+  }
+  if (isWinter || /frostgate|rimegard|grey_pass|falcrest|monolith|widows_notch|hollow_crown|garam/.test(loc) || /garamov_domain|garam|avarran/.test(pol)) {
+    return 'mountain-blizzard';
+  }
+  return 'mountain-blizzard';
+}
+
 export function resolveContextualMusicTrack(context = {}, recentIds = []) {
   const trackId = String(context.trackId || '').trim();
   if (trackId) {
-    const exact = SOUNDTRACK_16.find(t => t.id === trackId);
+    const exact = SOUNDTRACK_ALL.find(t => t.id === trackId);
     if (exact) return exact;
   }
   const eventId = String(context.eventId || context.eventType || context.scene || '').toLowerCase();
@@ -264,29 +575,33 @@ export function resolveContextualMusicTrack(context = {}, recentIds = []) {
     return SOUNDTRACK_16.find(t => t.id === 'realm_of_the_fallen_king');
   }
   if (eventId && (eventId.includes('battle') || eventId.includes('siege'))) {
+    if (eventId.includes('siege_assault') || eventId.includes('wall_breach')) {
+      return SOUNDTRACK_ALL.find(t => t.id === 'audiomachine_guardians') || SOUNDTRACK_16.find(t => t.id === 'the_wolf_and_the_moon');
+    }
     return SOUNDTRACK_16.find(t => t.id === 'the_wolf_and_the_moon');
   }
   if (charId) {
-    const byChar = SOUNDTRACK_16.find(t => t.characters.includes(charId));
+    const byChar = SOUNDTRACK_ALL.find(t => t.characters.includes(charId));
     if (byChar) return byChar;
   }
   if (eventId) {
-    const byEvent = SOUNDTRACK_16.find(t => t.events.includes(eventId));
+    const byEvent = SOUNDTRACK_ALL.find(t => t.events.includes(eventId));
     if (byEvent) return byEvent;
   }
   if (locId) {
-    const byLoc = SOUNDTRACK_16.find(t => t.locations.includes(locId));
+    const byLoc = SOUNDTRACK_ALL.find(t => t.locations.includes(locId));
     if (byLoc) return byLoc;
   }
   if (factionId) {
-    const byFaction = SOUNDTRACK_16.find(t => t.factions.includes(factionId));
+    const byFaction = SOUNDTRACK_ALL.find(t => t.factions.includes(factionId));
     if (byFaction) return byFaction;
   }
   if (isWinter) {
-    return SOUNDTRACK_16.find(t => t.id === 'winterwolf');
+    return SOUNDTRACK_ALL.find(t => !recentIds.includes(t.id) && (t.id === 'winterwolf' || t.id === 'wardruna_lyfjaberg'))
+      || SOUNDTRACK_16.find(t => t.id === 'winterwolf');
   }
-  // Rotate cleanly through world / domain exploration tracks to avoid single-track fatigue
-  const worldPool = SOUNDTRACK_16.filter(t => ['the_sealed_kingdom', 'for_the_king', 'folkvangr', 'winterwolf', 'golden_brown_court'].includes(t.id));
+  // Rotate cleanly through world exploration tracks across the 40-track library
+  const worldPool = SOUNDTRACK_ALL.filter(t => t.mood === 'world' || t.mood === 'court');
   const unplayed = worldPool.filter(t => !recentIds.includes(t.id));
   return unplayed[0] || worldPool[0] || SOUNDTRACK_16[0];
 }
@@ -302,15 +617,18 @@ export class MultiChannelAudioEngine {
       master: 0.85,
       music: 0.42,
       ambience: 0.45,
-      sfx: 0.8,
-      voice: 0.95
+      voice: 0.95,
+      sfx: 0.8
     };
+    this.loadMixerPreferences();
     this.activeAmbienceId = null;
     this.activeAmbienceEl = null;
+    this.ambiencePlaybackToken = 0;
     this.activeMusicTrackId = null;
     this.activeMusicTrack = null;
     this.activeMusicEl = null;
     this.recentMusicIds = [];
+    this.shuffleEnabled = false;
     this.activeVoiceEl = null;
     this.clipCache = new Map();
     this.musicMood = 'world';
@@ -404,12 +722,101 @@ export class MultiChannelAudioEngine {
     return this.muted;
   }
 
+  loadMixerPreferences() {
+    try {
+      if (typeof localStorage === 'undefined') return;
+      const raw = localStorage.getItem('bw_audio_mixer_v1');
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      for (const ch of ['master', 'music', 'ambience', 'sfx', 'voice']) {
+        if (Number.isFinite(parsed[ch])) {
+          this.volumes[ch] = Math.max(0, Math.min(1, Number(parsed[ch])));
+        }
+      }
+      if (typeof parsed.shuffleEnabled === 'boolean') this.shuffleEnabled = parsed.shuffleEnabled;
+    } catch {}
+  }
+
+  saveMixerPreferences() {
+    try {
+      if (typeof localStorage === 'undefined') return;
+      localStorage.setItem('bw_audio_mixer_v1', JSON.stringify({
+        ...this.volumes,
+        shuffleEnabled: Boolean(this.shuffleEnabled)
+      }));
+    } catch {}
+  }
+
   setVolume(channel, value) {
     if (channel in this.volumes) {
       this.volumes[channel] = Math.max(0, Math.min(1, Number(value) || 0));
       this.syncBusGains();
+      this.saveMixerPreferences();
     }
     return { ...this.volumes };
+  }
+
+  resolveBiomeAmbience(context = {}) {
+    return resolveBiomeAmbience(context);
+  }
+
+  getTrackCatalog() {
+    return SOUNDTRACK_ALL;
+  }
+
+  toggleShuffle() {
+    this.shuffleEnabled = !this.shuffleEnabled;
+    this.saveMixerPreferences();
+    return this.shuffleEnabled;
+  }
+
+  getStatusSnapshot() {
+    return {
+      muted: this.muted,
+      shuffleEnabled: this.shuffleEnabled,
+      soundscapeActive: this.soundscapeActive,
+      activeAmbienceId: this.activeAmbienceId,
+      activeTrack: this.activeMusicTrack || null,
+      musicMood: this.musicMood,
+      paused: Boolean(this.activeMusicEl ? this.activeMusicEl.paused : false),
+      volumes: { ...this.volumes },
+      trackCount: SOUNDTRACK_ALL.length
+    };
+  }
+
+  playNextTrack(moodFilter = null) {
+    const pool = moodFilter && moodFilter !== 'all'
+      ? SOUNDTRACK_ALL.filter(t => t.mood === moodFilter)
+      : SOUNDTRACK_ALL;
+    const list = pool.length ? pool : SOUNDTRACK_ALL;
+    if (this.shuffleEnabled) {
+      const candidates = list.filter(t => t.id !== this.activeMusicTrackId);
+      const pick = candidates[Math.floor(Math.random() * candidates.length)] || list[0];
+      return this.setMusicTrack(pick.id);
+    }
+    const idx = list.findIndex(t => t.id === this.activeMusicTrackId);
+    const next = list[(idx + 1) % list.length] || list[0];
+    return this.setMusicTrack(next.id);
+  }
+
+  playPrevTrack() {
+    const idx = SOUNDTRACK_ALL.findIndex(t => t.id === this.activeMusicTrackId);
+    const prev = SOUNDTRACK_ALL[(idx - 1 + SOUNDTRACK_ALL.length) % SOUNDTRACK_ALL.length] || SOUNDTRACK_ALL[0];
+    return this.setMusicTrack(prev.id);
+  }
+
+  toggleMusicPlayback() {
+    if (this.activeMusicEl) {
+      if (this.activeMusicEl.paused) {
+        const p = this.activeMusicEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+        return true;
+      }
+      this.activeMusicEl.pause();
+      return false;
+    }
+    const tr = this.playContextualMusic({ eventId: 'world_default' });
+    return Boolean(tr);
   }
 
   getVolumes() {
@@ -461,24 +868,54 @@ export class MultiChannelAudioEngine {
   }
 
   setAmbience(ambienceId) {
-    if (this.activeAmbienceId === ambienceId) return;
+    return this.startAmbience(ambienceId);
+  }
+
+  startAmbience(ambienceId) {
+    if (!ambienceId || ambienceId === 'off') {
+      this.stopAmbience();
+      return null;
+    }
+    if (this.activeAmbienceId === ambienceId && this.activeAmbienceEl && !this.activeAmbienceEl.paused) {
+      return ambienceId;
+    }
+    const token = ++this.ambiencePlaybackToken;
     this.activeAmbienceId = ambienceId;
-    if (this.activeAmbienceEl) {
-      try {
-        this.activeAmbienceEl.pause();
-      } catch {}
-      this.activeAmbienceEl = null;
+    const prev = this.activeAmbienceEl;
+    this.activeAmbienceEl = null;
+    if (prev) {
+      try { prev.pause(); prev.currentTime = 0; } catch {}
     }
     const url = AUDIO_PACK.ambience[ambienceId];
-    if (!url || this.muted || !this.hasUserActivation() || typeof Audio === 'undefined') return;
+    if (!url || this.muted || !this.hasUserActivation() || typeof Audio === 'undefined') return ambienceId;
     try {
       const el = new Audio(url);
       el.loop = true;
-      el.volume = Math.max(0, Math.min(1, this.volumes.master * this.volumes.ambience));
+      el.preload = 'auto';
+      const duckMult = this.isDucked ? dbToGain(-8) : 1.0;
+      el.volume = Math.max(0, Math.min(1, this.volumes.master * this.volumes.ambience * duckMult));
       this.activeAmbienceEl = el;
+      el.addEventListener('playing', () => {
+        if (this.ambiencePlaybackToken !== token || this.activeAmbienceEl !== el) {
+          try { el.pause(); } catch {}
+        }
+      }, { once: true });
       const p = el.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
     } catch {}
+    return ambienceId;
+  }
+
+  stopAmbience() {
+    this.ambiencePlaybackToken += 1;
+    this.activeAmbienceId = null;
+    if (this.activeAmbienceEl) {
+      try {
+        this.activeAmbienceEl.pause();
+        this.activeAmbienceEl.currentTime = 0;
+      } catch {}
+      this.activeAmbienceEl = null;
+    }
   }
 
   playVoice(voiceClipId) {
@@ -698,7 +1135,7 @@ export class MultiChannelAudioEngine {
   }
 
   setMusicTrack(trackId) {
-    const track = SOUNDTRACK_16.find(t => t.id === trackId) || SOUNDTRACK_16[0];
+    const track = SOUNDTRACK_ALL.find(t => t.id === trackId) || SOUNDTRACK_16[0];
     if (!track) return null;
     this.musicMood = track.mood || 'world';
     if (this.activeMusicTrackId === track.id && this.activeMusicEl && !this.activeMusicEl.paused) {
@@ -752,10 +1189,14 @@ export class MultiChannelAudioEngine {
       el.addEventListener('ended', () => {
         if (!isCurrentPlayback()) return;
         this.activeMusicEl = null;
-        const nextPool = SOUNDTRACK_16.filter(t =>
+        if (this.shuffleEnabled) {
+          this.playNextTrack(null);
+          return;
+        }
+        const nextPool = SOUNDTRACK_ALL.filter(t =>
           t.mood === this.musicMood && !this.recentMusicIds.includes(t.id)
         );
-        const nextTrack = nextPool[0] || SOUNDTRACK_16.find(t => t.id !== track.id) || track;
+        const nextTrack = nextPool[0] || SOUNDTRACK_ALL.find(t => t.id !== track.id) || track;
         this.setMusicTrack(nextTrack.id);
       }, { once: true });
 

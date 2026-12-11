@@ -8181,3 +8181,146 @@ test('142. All 7 Electors Breakdown Parity, Legitimacy >= 70 Gate & Severe Wound
   assert.ok(validateSimulationInvariants(sim.state, sim.graph).ok);
 });
 
+test('143. Real Ambience Audio, 40-Track Soundtrack Catalog, Biome Resolver & Mixer Modal HTML', async () => {
+  const {
+    SOUNDTRACK_16,
+    SOUNDTRACK_EXTENDED,
+    SOUNDTRACK_ALL,
+    MultiChannelAudioEngine
+  } = await import('../game/audio.js');
+  const { renderAudioMixerModalHTML } = await import('../game/ui-modals.js');
+
+  const manifest = JSON.parse(fs.readFileSync('assets/audio/manifest.json', 'utf8'));
+  const entries = [
+    ...Object.values(manifest.voices || {}),
+    ...Object.values(manifest.ambience || {}),
+    ...Object.values(manifest.sfx || {})
+  ];
+  assert.equal(entries.length, 20, 'Canonical audio manifest must retain exact 20 base entries');
+  const ambEntries = Object.values(manifest.ambience || {});
+  assert.equal(ambEntries.length, 3);
+  for (const ae of ambEntries) {
+    const fp = ae.path || ae.filePath;
+    assert.ok(fs.existsSync(fp), `Missing ambience MP3: ${fp}`);
+    const buf = fs.readFileSync(fp);
+    assert.ok(buf.byteLength > 200000, `Ambience ${ae.id} must be full real audio (>200KB), got ${buf.byteLength}B`);
+    assert.notEqual(buf.subarray(0, 4).toString('ascii'), 'RIFF', `${ae.id} must not be raw RIFF WAV`);
+  }
+
+  assert.equal(SOUNDTRACK_16.length, 16);
+  assert.equal(SOUNDTRACK_EXTENDED.length, 24);
+  assert.equal(SOUNDTRACK_ALL.length, 40);
+  for (const t of SOUNDTRACK_ALL) {
+    const fp = String(t.path || t.file || '').replace(/^\.\//, '');
+    assert.ok(fp && fs.existsSync(fp), `Missing soundtrack file: ${fp}`);
+    assert.ok(fs.statSync(fp).size > 200000, `Soundtrack file ${fp} must be >= 200KB`);
+  }
+
+  const engine = new MultiChannelAudioEngine();
+  assert.equal(engine.resolveBiomeAmbience({ locationId: 'frostgate' }), 'mountain-blizzard');
+  assert.equal(engine.resolveBiomeAmbience({ locationId: 'blackfen' }), 'blackfen-marsh');
+  assert.equal(engine.resolveBiomeAmbience({ locationId: 'valedorn' }), 'great-hall-hearth');
+
+  const mixerHtml = renderAudioMixerModalHTML(engine, 'all');
+  assert.ok(mixerHtml.includes('data-testid="audio-mixer-modal"') && mixerHtml.includes('mixer-track-list'), 'Mixer modal must render track catalog and volume buses');
+  assert.ok(mixerHtml.includes('Mountain Blizzard') && mixerHtml.includes('5-Bus Gain Mixer'), 'Mixer modal must include real ambient channels and 5-bus gain sliders');
+});
+
+test('144. Pure-2D Blender 5.3 Visual Assets Integrity (Relief Plates, 12 Miniatures, 11 Props, 4 Battlefields)', () => {
+  const sprites = [
+    'blackthorne-keep', 'imperial-capital', 'ancient-ruin', 'fortress-crossing',
+    'walled-city', 'stone-bridge', 'harbor-port', 'steppe-ordu',
+    'watchtower', 'boundary-pillar', 'army-banner', 'courier-rider'
+  ];
+  for (const s of sprites) {
+    const p = `assets/sprites/architectural/${s}.png`;
+    assert.ok(fs.existsSync(p) && fs.statSync(p).size > 4000, `Expected non-empty miniature PNG: ${p}`);
+  }
+
+  const props = [
+    'pine-dense', 'pine-snow', 'oak-forest', 'alpine-crag', 'marsh-reeds',
+    'farmland-plots', 'hamlet-village', 'mine-camp', 'trade-wagon', 'merchant-ship', 'river-barge'
+  ];
+  for (const pr of props) {
+    const p = `assets/sprites/props/${pr}.png`;
+    assert.ok(fs.existsSync(p) && fs.statSync(p).size > 3000, `Expected non-empty prop PNG: ${p}`);
+  }
+
+  for (const bf of ['frostgate-pass', 'blackfen-bridge', 'valedorn-field', 'walled-siege']) {
+    const p = `assets/battlefields/${bf}.webp`;
+    assert.ok(fs.existsSync(p) && fs.statSync(p).size > 20000, `Expected HD battlefield WebP: ${p}`);
+  }
+
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 4; c++) {
+      assert.ok(fs.statSync(`assets/map-plates/relief-color-r${r}-c${c}.webp`).size > 4000);
+      assert.ok(fs.statSync(`assets/map-plates/relief-shade-r${r}-c${c}.webp`).size > 2000);
+    }
+  }
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 8; c++) {
+      assert.ok(fs.statSync(`assets/map-plates/hd/relief-color-r${r}-c${c}.webp`).size > 1500);
+    }
+  }
+});
+
+test('145. Tactical Battle Zero-GC Ambient Particles & Throttled Sound Foley Callbacks', async () => {
+  const { TacticalBattleEngine } = await import('../game/tactical-battle.js');
+  const foleyEvents = [];
+  const eng = new TacticalBattleEngine({
+    scenarioId: 'walled_siege',
+    locationId: 'blackthorne_keep',
+    onSoundEvent: (k) => foleyEvents.push(k)
+  });
+  eng.startBattle();
+  for (let i = 0; i < 36; i++) eng.step(1 / 12);
+  const ambientKinds = new Set(eng.particlePool.filter(p => p.active).map(p => p.kind));
+  assert.ok(ambientKinds.has('ember') || ambientKinds.has('smoke'), 'Siege battlefield must spawn zero-GC ember/smoke particles');
+  eng.triggerAbility('wedge');
+  eng.emitBattleSound('charge');
+  eng.emitBattleSound('charge'); // throttled duplicate
+  assert.equal(foleyEvents.filter(k => k === 'charge').length, 1, 'Battle foley emitter must rate-limit back-to-back calls');
+
+  const frostEng = new TacticalBattleEngine({ scenarioId: 'frostgate_pass' });
+  frostEng.startBattle();
+  for (let i = 0; i < 20; i++) frostEng.step(1 / 12);
+  assert.ok(frostEng.particlePool.some(p => p.active && p.kind === 'snow'), 'Frostgate pass must emit snow drift');
+
+  const fenEng = new TacticalBattleEngine({ scenarioId: 'blackfen_bridge' });
+  fenEng.startBattle();
+  for (let i = 0; i < 20; i++) fenEng.step(1 / 12);
+  assert.ok(fenEng.particlePool.some(p => p.active && p.kind === 'mist'), 'Blackfen bridge must emit fen mist');
+});
+
+test('146. War Council Actionable Advisor Motion & Rich Chronicle Save Card Rendering', async () => {
+  const { RoleplayEngine } = await import('../game/roleplay-engine.js');
+  const { renderDrawerContent } = await import('../game/ui-drawers.js');
+  const sim = new GameSimulation({ seed: 14601 });
+  const roleplay = new RoleplayEngine(sim);
+
+  const council = await roleplay.conveneWarCouncil(['aliya_jamiyeva', 'cedric_ravenshield'], 'Should we mobilize banner companies for Blackfen?');
+  assert.ok(Array.isArray(council.responses) && council.responses.length >= 2);
+  const withMotion = council.responses.find(r => r.motion && r.motion.command);
+  assert.ok(withMotion, 'War Council advisors must emit actionable motion definitions');
+  const sealed = roleplay.sealCouncilMotion(withMotion.motion);
+  assert.ok(sealed && typeof sealed.status === 'string');
+
+  const savesHtml = renderDrawerContent('saves', sim, [{
+    slotId: 'slot_1',
+    label: 'Blackthorne Dawn Watch',
+    day: 4,
+    season: 'Late Autumn',
+    locationName: 'Blackthorne Keep',
+    schemaVersion: 4,
+    invariantOk: true,
+    bannerMobilized: 420,
+    bannerTotal: 1000,
+    treasurySM: 38100,
+    electorsBacked: 3,
+    granaryStoredT: 1840,
+    dailyChecksum: 'deadbeef1234',
+    savedAt: '2026-12-11T19:00:00Z'
+  }]);
+  assert.ok(savesHtml.includes('data-testid="save-card"') && savesHtml.includes('420/1000') && savesHtml.includes('deadbeef'));
+});
+

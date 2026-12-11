@@ -1,5 +1,5 @@
 {
-  "version": "3.2.0",
+  "version": "3.3.0",
   "ffmpegNormalized": true,
   "voices": {
     "eldar-greeting": {
@@ -53,13 +53,13 @@
     "order-volley": {
       "id": "order-volley",
       "path": "assets/audio/voices/order-volley.mp3",
-      "line": "Frostbows—draw and loose!",
+      "line": "Frostbows\u2014draw and loose!",
       "source": "cached_baked_audio"
     },
     "order-charge": {
       "id": "order-charge",
       "path": "assets/audio/voices/order-charge.mp3",
-      "line": "Sound the horn! Black Banner—advance!",
+      "line": "Sound the horn! Black Banner\u2014advance!",
       "source": "cached_baked_audio"
     },
     "order-retreat": {
@@ -73,17 +73,20 @@
     "mountain-blizzard": {
       "id": "mountain-blizzard",
       "path": "assets/audio/ambience/mountain-blizzard.mp3",
-      "source": "acoustic_ambience_mp3_baked"
+      "source": "curated_new_songs_mp3",
+      "line": "Jeremy Soule - Secunda (Winter Night Watch & Mountain Domain Ambience)"
     },
     "blackfen-marsh": {
       "id": "blackfen-marsh",
       "path": "assets/audio/ambience/blackfen-marsh.mp3",
-      "source": "acoustic_ambience_mp3_baked"
+      "source": "curated_new_songs_mp3",
+      "line": "The Witcher 3 - Ladies of the Woods (Blackfen Marsh & Moorland Ambience)"
     },
     "great-hall-hearth": {
       "id": "great-hall-hearth",
       "path": "assets/audio/ambience/great-hall-hearth.mp3",
-      "source": "cached_baked_audio"
+      "source": "curated_new_songs_mp3",
+      "line": "The European Court (Great Hall Council & Hearth Ambience)"
     }
   },
   "sfx": {

@@ -473,6 +473,56 @@ def add_crenellations_ring(bm, cx, cy, z_base, radius, count=8, merlon_sz=0.065,
         add_box(bm, (cx + math.cos(ang) * radius, cy + math.sin(ang) * radius, z_base + merlon_h * 0.5), (merlon_sz, merlon_sz * 0.8, merlon_h), rot_z=ang)
 
 
+def add_smooth_dome(bm, cx, cy, z_base, radius, height, u_segs=28, v_segs=10):
+    """Build a smooth-shaded domed cupola/cathedral dome (no 12-sided faceted cone)."""
+    ring_verts = []
+    for iv in range(v_segs):
+        phi = (iv / float(v_segs)) * (math.pi * 0.5)
+        r = radius * math.cos(phi)
+        z = z_base + height * math.sin(phi)
+        row = []
+        for iu in range(u_segs):
+            th = (iu / float(u_segs)) * (math.pi * 2.0)
+            row.append(bm.verts.new((cx + math.cos(th) * r, cy + math.sin(th) * r, z)))
+        ring_verts.append(row)
+    top_v = bm.verts.new((cx, cy, z_base + height))
+    bot_c = bm.verts.new((cx, cy, z_base))
+    for iv in range(v_segs - 1):
+        for iu in range(u_segs):
+            nu = (iu + 1) % u_segs
+            f = bm.faces.new((ring_verts[iv][iu], ring_verts[iv][nu], ring_verts[iv + 1][nu], ring_verts[iv + 1][iu]))
+            f.smooth = True
+    for iu in range(u_segs):
+        nu = (iu + 1) % u_segs
+        f_top = bm.faces.new((ring_verts[-1][iu], ring_verts[-1][nu], top_v))
+        f_top.smooth = True
+        bm.faces.new((ring_verts[0][nu], ring_verts[0][iu], bot_c))
+
+
+def add_fluttering_banner(bm, x0, y0, z_mid, length=0.38, height=0.17, thick=0.016, segs=10):
+    """Build a continuous curved sinusoidal wind-rippled pennant ribbon with swallowtail tip."""
+    cols = []
+    for i in range(segs + 1):
+        t = i / float(segs)
+        h_half = 0.5 * height * (1.0 - 0.42 * t)
+        x = x0 + t * length
+        wave_y = y0 + math.sin(t * math.pi * 2.1) * 0.042 * (0.25 + 0.75 * t)
+        ht = thick * 0.5
+        v0 = bm.verts.new((x, wave_y - ht, z_mid - h_half))
+        v1 = bm.verts.new((x, wave_y + ht, z_mid - h_half))
+        v2 = bm.verts.new((x, wave_y + ht, z_mid + h_half))
+        v3 = bm.verts.new((x, wave_y - ht, z_mid + h_half))
+        cols.append((v0, v1, v2, v3))
+    for i in range(segs):
+        a, b = cols[i], cols[i + 1]
+        for k in range(4):
+            nk = (k + 1) % 4
+            bm.faces.new((a[k], b[k], b[nk], a[nk]))
+    bm.faces.new((cols[0][3], cols[0][2], cols[0][1], cols[0][0]))
+    bm.faces.new((cols[-1][0], cols[-1][1], cols[-1][2], cols[-1][3]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+
+
 def add_buttresses_rect(bm, cx, cy, z_base, w, d, h):
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -506,17 +556,22 @@ def build_procedural_sprite(kind, mats):
         add_box(bm_basalt, (0, 0.04, 1.08), (0.84, 0.84, 0.08))
         add_crenellations_rect(bm_stone, 0, 0.04, 1.12, 0.78, 0.78, step=0.20)
         add_box(bm_stone, (0, 0.04, 1.28), (0.48, 0.48, 0.34))
-        add_cyl(bm_roof, (0, 0.04, 1.62), 0.39, 0.02, 0.38, segs=4, rot_z=math.pi * 0.25)
+        add_cyl(bm_roof, (0, 0.04, 1.62), 0.39, 0.03, 0.38, segs=4, rot_z=math.pi * 0.25)
         add_box(bm_gold, (0, 0.04, 1.92), (0.04, 0.04, 0.42))
-        add_box(bm_banner, (0.20, 0.04, 2.02), (0.36, 0.03, 0.18))
+        add_fluttering_banner(bm_banner, 0.02, 0.04, 2.02, length=0.40, height=0.18)
+        # Warm glowing arrow-slit hearth windows
+        for wx, wy, wz in [(-0.18, -0.34, 0.72), (0.18, -0.34, 0.72), (0.0, -0.34, 0.94), (-0.39, 0.04, 0.76)]:
+            add_box(bm_ember, (wx, wy, wz), (0.045, 0.045, 0.09))
         # 4 corner bastion towers + roofs + finials (12 parts)
         for sx in (-0.60, 0.60):
             for sy in (-0.56, 0.60):
-                add_cyl(bm_basalt, (sx, sy, 0.56), 0.20, 0.17, 0.68, segs=8)
-                add_cyl(bm_stone, (sx, sy, 0.92), 0.21, 0.21, 0.08, segs=8)
-                add_cyl(bm_roof, (sx, sy, 1.12), 0.23, 0.01, 0.32, segs=8)
-        # Gatehouse portcullis ribs (5 parts)
+                add_cyl(bm_basalt, (sx, sy, 0.56), 0.20, 0.17, 0.68, segs=12)
+                add_cyl(bm_stone, (sx, sy, 0.92), 0.21, 0.21, 0.08, segs=12)
+                add_cyl(bm_roof, (sx, sy, 1.12), 0.23, 0.03, 0.32, segs=12)
+        # Gatehouse portcullis ribs & twin gate braziers
         add_box(bm_basalt, (0, -0.66, 0.44), (0.36, 0.12, 0.38))
+        add_box(bm_ember, (-0.16, -0.73, 0.48), (0.05, 0.05, 0.06))
+        add_box(bm_ember, (0.16, -0.73, 0.48), (0.05, 0.05, 0.06))
         for bx in (-0.08, 0.0, 0.08):
             add_box(bm_iron, (bx, -0.71, 0.38), (0.025, 0.025, 0.24))
 
@@ -527,20 +582,22 @@ def build_procedural_sprite(kind, mats):
         add_box(bm_stone, (0, 0, 0.40), (1.42, 1.32, 0.42))
         add_crenellations_rect(bm_stone, 0, 0, 0.61, 1.36, 1.26, step=0.22)
         add_box(bm_stone, (0, 0.05, 0.78), (0.76, 0.72, 0.48))
-        add_cyl(bm_stone, (0, 0.05, 1.08), 0.38, 0.36, 0.32, segs=16)
-        add_cyl(bm_gold, (0, 0.05, 1.36), 0.36, 0.04, 0.32, segs=16)
-        add_cyl(bm_gold, (0, 0.05, 1.56), 0.04, 0.01, 0.22, segs=8)
+        add_cyl(bm_stone, (0, 0.05, 1.08), 0.38, 0.36, 0.32, segs=24)
+        add_smooth_dome(bm_gold, 0, 0.05, 1.22, 0.36, 0.33, u_segs=28, v_segs=10)
+        add_cyl(bm_gold, (0, 0.05, 1.56), 0.035, 0.028, 0.20, segs=10)
+        for wx, wy, wz in [(-0.22, -0.32, 0.78), (0.22, -0.32, 0.78), (-0.40, 0.05, 0.80)]:
+            add_box(bm_ember, (wx, wy, wz), (0.045, 0.045, 0.10))
         for sx in (-0.68, 0.68):
             for sy in (-0.62, 0.62):
-                add_cyl(bm_stone, (sx, sy, 0.56), 0.19, 0.16, 0.74, segs=10)
-                add_cyl(bm_roof, (sx, sy, 1.08), 0.21, 0.01, 0.34, segs=10)
-                add_cyl(bm_gold, (sx, sy, 1.27), 0.03, 0.01, 0.10, segs=6)
+                add_cyl(bm_stone, (sx, sy, 0.56), 0.19, 0.16, 0.74, segs=14)
+                add_cyl(bm_roof, (sx, sy, 1.08), 0.21, 0.03, 0.34, segs=14)
+                add_cyl(bm_gold, (sx, sy, 1.27), 0.03, 0.028, 0.10, segs=8)
         # Wing townhouses with terracotta/slate roofs
         for tx, ty, tw in [(-0.42, -0.35, 0.28), (0.42, -0.35, 0.28), (-0.42, 0.40, 0.26), (0.42, 0.40, 0.26)]:
             add_box(bm_stone, (tx, ty, 0.68), (tw, 0.24, 0.24))
             add_box(bm_roof, (tx, ty, 0.84), (tw + 0.04, 0.28, 0.10))
         add_box(bm_gold, (0.20, 0.05, 1.62), (0.03, 0.03, 0.28))
-        add_box(bm_banner, (0.36, 0.05, 1.68), (0.32, 0.03, 0.16))
+        add_fluttering_banner(bm_banner, 0.22, 0.05, 1.68, length=0.34, height=0.16)
 
     elif kind == 'ancient-ruin':
         add_box(bm_basalt, (0, 0, 0.07), (1.84, 1.84, 0.14))
@@ -552,9 +609,9 @@ def build_procedural_sprite(kind, mats):
             h = 0.72 + (i % 3) * 0.28
             add_box(bm_obsidian, (math.cos(ang) * r, math.sin(ang) * r, 0.22 + h * 0.5), (0.19, 0.17, h), rot_z=ang, rot_y=(0.12 if i % 2 else -0.09))
             add_cyl(bm_basalt, (math.cos(ang) * r, math.sin(ang) * r, 0.22 + h + 0.08), 0.12, 0.02, 0.22, segs=4, rot_z=ang)
-        # Central shattered crown monolith + ember rift
-        add_cyl(bm_obsidian, (0, 0, 0.46), 0.34, 0.26, 0.52, segs=6)
-        add_box(bm_ember, (0, 0, 0.36), (0.18, 0.18, 0.14), rot_z=0.5)
+        # Central shattered crown monolith + recessed bronze rune core
+        add_cyl(bm_obsidian, (0, 0, 0.44), 0.34, 0.26, 0.52, segs=6)
+        add_cyl(bm_gold, (0, 0, 0.72), 0.14, 0.08, 0.09, segs=6)
         add_box(bm_iron, (0, -0.52, 0.52), (0.58, 0.12, 0.12))
 
     elif kind == 'fortress-crossing':
@@ -578,7 +635,7 @@ def build_procedural_sprite(kind, mats):
         add_box(bm_iron, (0, -0.18, 0.54), (0.38, 0.03, 0.03))
         # War banner
         add_box(bm_gold, (0, 0.08, 1.16), (0.03, 0.03, 0.46))
-        add_box(bm_banner, (0.18, 0.08, 1.28), (0.34, 0.03, 0.18))
+        add_fluttering_banner(bm_banner, 0.02, 0.08, 1.28, length=0.36, height=0.17)
 
     elif kind == 'walled-city':
         # Polygonal curtain walls + 6 bastions + town halls + bell spire (34+ parts)
@@ -624,10 +681,13 @@ def build_procedural_sprite(kind, mats):
             add_box(bm_ember, (sx, -0.34, 0.70), (0.04, 0.04, 0.06))
 
     elif kind == 'harbor-port':
-        # Stepped stone quay + breakwater pier + fluted lighthouse + crane + moored galley (28+ parts)
-        add_box(bm_basalt, (-0.18, -0.24, 0.12), (1.64, 0.72, 0.24))
-        add_box(bm_stone, (-0.18, -0.24, 0.27), (1.58, 0.66, 0.08))
-        add_box(bm_stone, (0.58, 0.12, 0.16), (0.34, 1.22, 0.30))
+        # Stepped stone quay + timber boardwalk dock + breakwater pier + lighthouse + crane + moored galley
+        add_box(bm_basalt, (-0.12, -0.02, 0.10), (1.68, 1.36, 0.20))
+        add_box(bm_stone, (-0.18, -0.26, 0.24), (1.56, 0.68, 0.10))
+        add_box(bm_stone, (0.56, 0.10, 0.24), (0.38, 1.16, 0.10))
+        # Timber landing jetty filling inner slipway cleanly
+        for pj in range(6):
+            add_box(bm_timber, (-0.10 + pj * 0.11, 0.10, 0.23), (0.09, 0.42, 0.06))
         # Lighthouse tower + lantern cage + glowing beacon + cupola
         add_cyl(bm_basalt, (-0.60, 0.06, 0.36), 0.28, 0.24, 0.32, segs=12)
         add_cyl(bm_stone, (-0.60, 0.06, 0.86), 0.23, 0.16, 0.76, segs=12)
@@ -637,12 +697,12 @@ def build_procedural_sprite(kind, mats):
         # Harbor crane + merchant warehouse
         add_box(bm_timber, (0.06, -0.16, 0.56), (0.07, 0.07, 0.56))
         add_box(bm_timber, (0.20, -0.16, 0.80), (0.44, 0.06, 0.06), rot_y=-0.32)
-        add_box(bm_stone, (-0.16, 0.24, 0.42), (0.52, 0.38, 0.34))
-        add_box(bm_roof, (-0.16, 0.24, 0.64), (0.58, 0.44, 0.14))
+        add_box(bm_stone, (-0.16, 0.28, 0.40), (0.52, 0.38, 0.34))
+        add_box(bm_roof, (-0.16, 0.28, 0.62), (0.58, 0.44, 0.14))
         # Moored timber galley + mast + yard + sail + bollards
-        add_box(bm_timber, (0.18, 0.44, 0.14), (0.76, 0.24, 0.16))
-        add_cyl(bm_timber, (0.18, 0.44, 0.54), 0.03, 0.025, 0.68, segs=8)
-        add_box(bm_banner, (0.18, 0.44, 0.64), (0.38, 0.04, 0.28))
+        add_box(bm_timber, (0.18, 0.46, 0.22), (0.76, 0.24, 0.16))
+        add_cyl(bm_timber, (0.18, 0.46, 0.62), 0.03, 0.025, 0.68, segs=8)
+        add_fluttering_banner(bm_banner, 0.18, 0.46, 0.72, length=0.38, height=0.26, thick=0.018, segs=6)
         for bx in (-0.75, -0.35, 0.05, 0.45):
             add_cyl(bm_iron, (bx, -0.52, 0.33), 0.035, 0.04, 0.09, segs=8)
 
@@ -675,12 +735,12 @@ def build_procedural_sprite(kind, mats):
         for i in range(4):
             ang = i * math.pi * 0.5 + math.pi * 0.25
             add_box(bm_basalt, (math.cos(ang) * 0.35, math.sin(ang) * 0.35, 0.52), (0.12, 0.12, 0.56), rot_z=ang)
+        # Darkened basalt parapet deck + iron signal brazier & ember bed (avoids specular blow-out)
         add_box(bm_timber, (0, 0, 1.24), (0.72, 0.72, 0.16))
-        add_box(bm_stone, (0, 0, 1.36), (0.76, 0.76, 0.12))
+        add_box(bm_basalt, (0, 0, 1.36), (0.76, 0.76, 0.12))
         add_crenellations_rect(bm_stone, 0, 0, 1.42, 0.70, 0.70, merlon_w=0.10, merlon_h=0.10, step=0.22)
-        # Signal beacon iron cage & glowing fire brazier
-        add_cyl(bm_iron, (0, 0, 1.54), 0.18, 0.24, 0.18, segs=8)
-        add_cyl(bm_ember, (0, 0, 1.62), 0.13, 0.04, 0.20, segs=8)
+        add_cyl(bm_iron, (0, 0, 1.54), 0.19, 0.25, 0.20, segs=8)
+        add_cyl(bm_ember, (0, 0, 1.62), 0.12, 0.05, 0.16, segs=8)
         # Side wooden barracks hut
         add_box(bm_timber, (0.44, -0.22, 0.36), (0.34, 0.42, 0.24))
         add_box(bm_roof, (0.44, -0.22, 0.53), (0.38, 0.46, 0.12))
@@ -701,38 +761,38 @@ def build_procedural_sprite(kind, mats):
                 add_cyl(bm_stone, (sx, sy, 0.20), 0.11, 0.06, 0.22, segs=5)
 
     elif kind == 'army-banner':
-        # Carved command plinth + forged iron spear-pike + cross-bar + rippled heraldic war-banner + shield rack (26+ parts)
-        add_cyl(bm_obsidian, (0, 0, 0.08), 0.72, 0.64, 0.16, segs=12)
-        add_cyl(bm_gold, (0, 0, 0.18), 0.56, 0.54, 0.06, segs=12)
-        add_cyl(bm_iron, (-0.18, 0, 1.04), 0.055, 0.045, 1.72, segs=8)
-        add_cyl(bm_gold, (-0.18, 0, 1.98), 0.10, 0.01, 0.24, segs=4, rot_z=math.pi * 0.25)
-        add_box(bm_gold, (0.20, 0, 1.68), (0.86, 0.06, 0.06))
-        add_cyl(bm_gold, (0.64, 0, 1.68), 0.05, 0.05, 0.10, segs=8, rot_x=math.pi * 0.5)
-        # Wind-rippled multi-strip heraldic cloth banner + gold hem bars
-        for i in range(6):
-            bx = -0.10 + i * 0.14
-            by = math.sin(i * 0.9) * 0.045
-            add_box(bm_banner, (bx, by, 1.22), (0.16, 0.045, 0.84), rot_z=math.cos(i) * 0.12)
-            add_box(bm_gold, (bx, by, 0.78), (0.16, 0.05, 0.05), rot_z=math.cos(i) * 0.12)
-        # Resting shield & crossed lances at plinth base
-        add_box(bm_obsidian, (0.28, -0.22, 0.38), (0.28, 0.06, 0.42), rot_z=0.35)
-        add_box(bm_gold, (0.28, -0.24, 0.38), (0.14, 0.07, 0.16), rot_z=0.35)
+        # Dark slate stone plinth + iron spear-pike + brass cross-bar + continuous curved heraldic war-banner + shield rack
+        add_cyl(bm_basalt, (0, 0, 0.08), 0.74, 0.66, 0.16, segs=16)
+        add_cyl(bm_obsidian, (0, 0, 0.19), 0.56, 0.54, 0.07, segs=16)
+        add_cyl(bm_iron, (-0.22, 0, 1.04), 0.055, 0.045, 1.72, segs=8)
+        add_cyl(bm_gold, (-0.22, 0, 1.98), 0.10, 0.028, 0.24, segs=4, rot_z=math.pi * 0.25)
+        add_box(bm_gold, (0.20, 0, 1.68), (0.90, 0.06, 0.06))
+        add_cyl(bm_gold, (0.66, 0, 1.68), 0.05, 0.05, 0.10, segs=8, rot_x=math.pi * 0.5)
+        # Continuous undulating heraldic cloth war-standard + gold fringe trim
+        add_fluttering_banner(bm_banner, -0.18, 0.0, 1.24, length=0.84, height=0.86, thick=0.036, segs=12)
+        add_box(bm_gold, (0.22, 0.0, 0.80), (0.80, 0.05, 0.05))
+        # Resting shield & crossed halberds at plinth base
+        add_box(bm_obsidian, (0.30, -0.24, 0.38), (0.28, 0.06, 0.42), rot_z=0.35)
+        add_box(bm_gold, (0.30, -0.26, 0.38), (0.14, 0.07, 0.16), rot_z=0.35)
+        add_box(bm_iron, (-0.42, -0.24, 0.42), (0.04, 0.04, 0.58), rot_y=0.35)
 
     elif kind == 'courier-rider':
-        # Embossed burnished gold & crimson dispatch crest + crossed scroll + heraldic seal (25+ parts)
-        add_cyl(bm_obsidian, (0, 0, 0.10), 0.68, 0.64, 0.20, segs=24)
-        add_cyl(bm_gold, (0, 0, 0.24), 0.62, 0.58, 0.10, segs=24)
-        add_cyl(bm_banner, (0, 0, 0.33), 0.46, 0.44, 0.08, segs=24)
-        # Crowned central dispatch shield & stylized wing feathers
-        add_box(bm_gold, (0, 0, 0.46), (0.28, 0.28, 0.22), rot_z=math.pi * 0.25)
-        for side in (-1, 1):
-            for fi in range(4):
-                add_box(bm_gold, (side * (0.26 + fi * 0.08), -0.05 + fi * 0.04, 0.44 + fi * 0.06), (0.22, 0.06, 0.07), rot_z=side * 0.25)
-        # Rolled royal writ scroll with twin wax seals
-        add_cyl(bm_stone, (0, -0.32, 0.40), 0.07, 0.07, 0.68, segs=12, rot_x=math.pi * 0.5, rot_z=math.pi * 0.5)
-        add_cyl(bm_gold, (-0.34, -0.32, 0.40), 0.085, 0.085, 0.05, segs=12, rot_x=math.pi * 0.5, rot_z=math.pi * 0.5)
-        add_cyl(bm_gold, (0.34, -0.32, 0.40), 0.085, 0.085, 0.05, segs=12, rot_x=math.pi * 0.5, rot_z=math.pi * 0.5)
-        add_cyl(bm_banner, (0, -0.26, 0.46), 0.12, 0.12, 0.05, segs=16)
+        # Dark slate stone plinth + sculpted galloping courier warhorse + cloaked rider + crimson saddlecloth + writ scroll
+        add_cyl(bm_basalt, (0, 0, 0.08), 0.66, 0.60, 0.16, segs=16)
+        add_cyl(bm_stone, (0, 0, 0.18), 0.52, 0.50, 0.06, segs=16)
+        # Warhorse barrel torso, barding blanket, arched neck & head facing +X
+        add_box(bm_timber, (0.0, 0.0, 0.56), (0.64, 0.24, 0.24))
+        add_box(bm_banner, (-0.02, 0.0, 0.58), (0.34, 0.27, 0.22))
+        add_box(bm_timber, (0.34, 0.0, 0.74), (0.18, 0.14, 0.30), rot_y=-0.42)
+        add_box(bm_timber, (0.48, 0.0, 0.86), (0.20, 0.11, 0.12), rot_y=0.32)
+        # Four galloping legs
+        for lx, ly, ang in [(0.26, -0.09, -0.45), (0.24, 0.09, 0.28), (-0.26, -0.09, 0.42), (-0.28, 0.09, -0.25)]:
+            add_box(bm_timber, (lx, ly, 0.34), (0.065, 0.065, 0.32), rot_y=ang)
+        # Cloaked Black Banner dispatch rider + gold helm + fluttering cloak + strapped brass scroll tube
+        add_box(bm_obsidian, (-0.02, 0.0, 0.84), (0.18, 0.20, 0.30))
+        add_cyl(bm_gold, (0.0, 0.0, 1.06), 0.085, 0.075, 0.16, segs=10)
+        add_fluttering_banner(bm_banner, -0.38, 0.0, 0.84, length=0.34, height=0.22, thick=0.025, segs=6)
+        add_cyl(bm_gold, (-0.16, -0.14, 0.74), 0.045, 0.045, 0.32, segs=8, rot_x=0.6)
 
     objs = []
     buckets = [
@@ -777,12 +837,12 @@ def load_or_build_sprite(kind, mats):
     return build_procedural_sprite(kind, mats)
 
 
-def render_architectural_sprites(samples=36):
+def render_architectural_sprites(samples=48):
     clear_scene()
     setup_agx_studio(samples=samples, use_transparent=True, fmt='PNG', contrast_look=True)
     add_three_point_sprite_lights()
     add_shadow_catcher_plane(size=10.0)
-    add_isometric_sprite_camera(ortho_scale=2.70, pitch_deg=40.0, yaw_deg=45.0, target_z=0.52)
+    add_isometric_sprite_camera(ortho_scale=3.05, pitch_deg=40.0, yaw_deg=45.0, target_z=0.56)
 
     mats = {
         'stone': make_weathered_stone_mat(),
@@ -797,8 +857,8 @@ def render_architectural_sprites(samples=36):
     }
 
     scene = bpy.context.scene
-    scene.render.resolution_x = 256
-    scene.render.resolution_y = 256
+    scene.render.resolution_x = 384
+    scene.render.resolution_y = 384
 
     for kind in ALL_SPRITE_KINDS:
         parts = load_or_build_sprite(kind, mats)
@@ -808,7 +868,7 @@ def render_architectural_sprites(samples=36):
             if o.name in bpy.data.objects:
                 bpy.data.objects.remove(o, do_unlink=True)
 
-    sheet_path = os.path.join(SCRATCH_DIR, '_preview_sheet.png')
+    sheet_path = os.path.join(SCRATCH_DIR, '_preview_sheet_v3.png')
     build_sprite_contact_sheet(SPRITES_DIR, ALL_SPRITE_KINDS, sheet_path, cell_px=256)
     print(f'Saved sprite contact sheet -> {sheet_path}')
 
@@ -837,9 +897,9 @@ def main():
 
     if run_sprites:
         t1 = time.time()
-        print('=== Phase 3: Baking 12 Hybrid Tripo / PBR Kitbashed Architectural Sprites ===')
-        render_architectural_sprites(samples=36)
-        print(f'12 architectural sprites + _preview_sheet.png finished in {time.time() - t1:.1f}s.')
+        print('=== Phase 3: Baking 12 CC0 PBR Architectural Sprites ===')
+        render_architectural_sprites(samples=48)
+        print(f'12 architectural sprites + _preview_sheet_v3.png finished in {time.time() - t1:.1f}s.')
 
 
 if __name__ == '__main__':

@@ -29,12 +29,15 @@ from blender_studio_lib import (
     setup_agx_studio,
     add_nw_terrain_lights,
     apply_bevel,
+    _find_pbr_map,
     make_weathered_stone_mat,
     make_dark_basalt_mat,
     make_slate_roof_mat,
     make_timber_mat,
     make_ember_glow_mat,
     make_forged_iron_mat,
+    make_forged_gold_mat,
+    make_banner_cloth_mat,
 )
 
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, '..'))
@@ -112,7 +115,58 @@ def create_ground_mesh(name, height_fn, water_fn=None, gw=320, gh=200):
     return obj
 
 
-def make_battle_terrain_mat(name, low_col, mid_col, cliff_col, snow_top=False, mud_band=False, water_band=False):
+def _sample_role_triplanar(nt, mapping_vec, role, tint_col=None, tint_mix=0.35, fallback_a=(0.14, 0.16, 0.11, 1.0), fallback_b=(0.22, 0.21, 0.14, 1.0)):
+    """Load CC0 Poly Haven albedo + roughness + normal maps from pbr_cache if available, else procedural."""
+    nodes = nt.nodes
+    links = nt.links
+    diff_path = _find_pbr_map(role, 'diff')
+    if not diff_path:
+        noise = nodes.new('ShaderNodeTexNoise')
+        noise.inputs['Scale'].default_value = 7.5
+        noise.inputs['Detail'].default_value = 10.0
+        links.new(mapping_vec, noise.inputs['Vector'])
+        col = mix_rgba(nt, noise.outputs['Fac'], fallback_a, fallback_b)
+        return col, None, None
+
+    td = nodes.new('ShaderNodeTexImage')
+    td.image = bpy.data.images.load(diff_path, check_existing=True)
+    td.image.colorspace_settings.name = 'sRGB'
+    td.projection = 'BOX'
+    td.projection_blend = 0.30
+    td.extension = 'REPEAT'
+    links.new(mapping_vec, td.inputs['Vector'])
+    col = td.outputs['Color']
+    if tint_col is not None:
+        col = mix_rgba(nt, tint_mix, col, tint_col, blend_type='MULTIPLY')
+
+    nor_path = _find_pbr_map(role, 'nor_gl')
+    rough_path = _find_pbr_map(role, 'rough')
+    tr_out = None
+    if rough_path:
+        tr = nodes.new('ShaderNodeTexImage')
+        tr.image = bpy.data.images.load(rough_path, check_existing=True)
+        tr.image.colorspace_settings.name = 'Non-Color'
+        tr.projection = 'BOX'
+        tr.projection_blend = 0.30
+        links.new(mapping_vec, tr.inputs['Vector'])
+        tr_out = tr.outputs['Color']
+    tn_out = None
+    if nor_path:
+        tn = nodes.new('ShaderNodeTexImage')
+        tn.image = bpy.data.images.load(nor_path, check_existing=True)
+        tn.image.colorspace_settings.name = 'Non-Color'
+        tn.projection = 'BOX'
+        tn.projection_blend = 0.30
+        links.new(mapping_vec, tn.inputs['Vector'])
+        tn_out = tn.outputs['Color']
+    return col, tr_out, tn_out
+
+
+def make_battle_terrain_mat(
+    name, low_col, mid_col, cliff_col,
+    snow_top=False, mud_band=False, water_band=False,
+    ground_role='meadow_grass', cliff_role='cliff_rock', mud_role='marsh_mud', tex_scale=0.65
+):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -123,10 +177,14 @@ def make_battle_terrain_mat(name, low_col, mid_col, cliff_col, snow_top=False, m
     out = nodes.new('ShaderNodeOutputMaterial')
     bsdf = nodes.new('ShaderNodeBsdfPrincipled')
     if 'Specular IOR Level' in bsdf.inputs:
-        bsdf.inputs['Specular IOR Level'].default_value = 0.22
+        bsdf.inputs['Specular IOR Level'].default_value = 0.30
     links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
 
     tc = nodes.new('ShaderNodeTexCoord')
+    mp = nodes.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (tex_scale, tex_scale, tex_scale)
+    links.new(tc.outputs['Object'], mp.inputs['Vector'])
+
     geom = nodes.new('ShaderNodeNewGeometry')
     sep_pos = nodes.new('ShaderNodeSeparateXYZ')
     links.new(geom.outputs['Position'], sep_pos.inputs['Vector'])
@@ -134,103 +192,147 @@ def make_battle_terrain_mat(name, low_col, mid_col, cliff_col, snow_top=False, m
     links.new(geom.outputs['Normal'], sep_nrm.inputs['Vector'])
 
     noise = nodes.new('ShaderNodeTexNoise')
-    noise.inputs['Scale'].default_value = 4.2
+    noise.inputs['Scale'].default_value = 1.65
     noise.inputs['Detail'].default_value = 11.0
     noise.inputs['Roughness'].default_value = 0.68
     links.new(tc.outputs['Object'], noise.inputs['Vector'])
 
     fine = nodes.new('ShaderNodeTexNoise')
-    fine.inputs['Scale'].default_value = 26.0
+    fine.inputs['Scale'].default_value = 18.0
     fine.inputs['Detail'].default_value = 10.0
     links.new(tc.outputs['Object'], fine.inputs['Vector'])
 
-    vor = nodes.new('ShaderNodeTexVoronoi')
-    vor.feature = 'DISTANCE_TO_EDGE'
-    vor.inputs['Scale'].default_value = 9.0
-    links.new(tc.outputs['Object'], vor.inputs['Vector'])
+    # Sample CC0 ground albedo/normal/rough + CC0 cliff rock albedo/normal
+    g_col, g_rough, g_nor = _sample_role_triplanar(
+        nt, mp.outputs['Vector'], ground_role, tint_col=mid_col, tint_mix=0.22,
+        fallback_a=low_col, fallback_b=mid_col
+    )
+    c_col, _, c_nor = _sample_role_triplanar(
+        nt, mp.outputs['Vector'], cliff_role, tint_col=cliff_col, tint_mix=0.28,
+        fallback_a=cliff_col, fallback_b=(cliff_col[0] * 1.25, cliff_col[1] * 1.25, cliff_col[2] * 1.25, 1.0)
+    )
 
-    # Blend turf/road base with macro patches
-    base_col = mix_rgba(nt, noise.outputs['Fac'], low_col, mid_col)
+    macro_tint = mix_rgba(nt, noise.outputs['Fac'], (0.86, 0.85, 0.82, 1.0), (1.06, 1.04, 1.00, 1.0))
+    base_col = mix_rgba(nt, 1.0, g_col, macro_tint, blend_type='MULTIPLY')
 
-    # Steep cliff exposure via Normal.Z < 0.88
+    # Steep cliff exposure via Normal.Z
     cliff_ramp = nodes.new('ShaderNodeValToRGB')
-    cliff_ramp.color_ramp.elements[0].position = 0.62
+    cliff_ramp.color_ramp.elements[0].position = 0.64
     cliff_ramp.color_ramp.elements[0].color = (1.0, 1.0, 1.0, 1.0)
     cliff_ramp.color_ramp.elements[1].position = 0.90
     cliff_ramp.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1.0)
     links.new(sep_nrm.outputs['Z'], cliff_ramp.inputs['Fac'])
 
-    with_cliffs = mix_rgba(nt, cliff_ramp.outputs['Color'], base_col, cliff_col)
+    cur = mix_rgba(nt, cliff_ramp.outputs['Color'], base_col, c_col)
 
-    cur = with_cliffs
     if snow_top:
+        s_col, _, _ = _sample_role_triplanar(
+            nt, mp.outputs['Vector'], 'snow_crust', tint_col=(0.90, 0.94, 0.99, 1.0), tint_mix=0.18,
+            fallback_a=(0.76, 0.82, 0.88, 1.0), fallback_b=(0.92, 0.95, 0.98, 1.0)
+        )
         snow_map = nodes.new('ShaderNodeMapRange')
-        snow_map.inputs['From Min'].default_value = 0.82
-        snow_map.inputs['From Max'].default_value = 1.65
+        snow_map.inputs['From Min'].default_value = 0.72
+        snow_map.inputs['From Max'].default_value = 1.55
         snow_map.inputs['To Min'].default_value = 0.0
-        snow_map.inputs['To Max'].default_value = 0.86
+        snow_map.inputs['To Max'].default_value = 0.88
         links.new(sep_pos.outputs['Z'], snow_map.inputs['Value'])
-        cur = mix_rgba(nt, snow_map.outputs['Result'], cur, (0.82, 0.86, 0.92, 1.0))
+        cur = mix_rgba(nt, snow_map.outputs['Result'], cur, s_col)
 
     if mud_band:
+        m_col, _, _ = _sample_role_triplanar(
+            nt, mp.outputs['Vector'], mud_role, tint_col=(0.48, 0.44, 0.38, 1.0), tint_mix=0.22,
+            fallback_a=(0.14, 0.11, 0.08, 1.0), fallback_b=(0.20, 0.16, 0.11, 1.0)
+        )
         mud_map = nodes.new('ShaderNodeMapRange')
-        mud_map.inputs['From Min'].default_value = 0.02
+        mud_map.inputs['From Min'].default_value = 0.04
         mud_map.inputs['From Max'].default_value = -0.14
         mud_map.inputs['To Min'].default_value = 0.0
-        mud_map.inputs['To Max'].default_value = 0.85
+        mud_map.inputs['To Max'].default_value = 0.88
         links.new(sep_pos.outputs['Z'], mud_map.inputs['Value'])
-        cur = mix_rgba(nt, mud_map.outputs['Result'], cur, (0.14, 0.11, 0.08, 1.0))
+        cur = mix_rgba(nt, mud_map.outputs['Result'], cur, m_col)
 
     if water_band:
         wat_map = nodes.new('ShaderNodeMapRange')
-        wat_map.inputs['From Min'].default_value = -0.16
+        wat_map.inputs['From Min'].default_value = -0.15
         wat_map.inputs['From Max'].default_value = -0.30
         wat_map.inputs['To Min'].default_value = 0.0
-        wat_map.inputs['To Max'].default_value = 0.96
+        wat_map.inputs['To Max'].default_value = 0.97
         links.new(sep_pos.outputs['Z'], wat_map.inputs['Value'])
-        cur = mix_rgba(nt, wat_map.outputs['Result'], cur, (0.055, 0.145, 0.185, 1.0))
+        ripple_col = mix_rgba(nt, fine.outputs['Fac'], (0.045, 0.125, 0.165, 1.0), (0.075, 0.195, 0.235, 1.0))
+        cur = mix_rgba(nt, wat_map.outputs['Result'], cur, ripple_col)
 
     ao = nodes.new('ShaderNodeAmbientOcclusion')
     ao.samples = 8
-    ao.inputs['Distance'].default_value = 0.45
+    ao.inputs['Distance'].default_value = 0.55
     links.new(cur, ao.inputs['Color'])
-    final_col = mix_rgba(nt, ao.outputs['AO'], (0.03, 0.035, 0.04, 1.0), ao.outputs['Color'])
+    final_col = mix_rgba(nt, ao.outputs['AO'], (0.025, 0.028, 0.032, 1.0), ao.outputs['Color'])
     links.new(final_col, bsdf.inputs['Base Color'])
 
-    # Roughness (matte terrain, shiny if sunken water)
+    # Roughness: wet specular reflection on river water, PBR roughness on dry ground
     if water_band:
         r_map = nodes.new('ShaderNodeMapRange')
-        r_map.inputs['From Min'].default_value = -0.15
-        r_map.inputs['From Max'].default_value = -0.32
+        r_map.inputs['From Min'].default_value = -0.14
+        r_map.inputs['From Max'].default_value = -0.30
         r_map.inputs['To Min'].default_value = 0.84
-        r_map.inputs['To Max'].default_value = 0.18
+        r_map.inputs['To Max'].default_value = 0.08
         links.new(sep_pos.outputs['Z'], r_map.inputs['Value'])
         links.new(r_map.outputs['Result'], bsdf.inputs['Roughness'])
+    elif g_rough is not None:
+        r_map = nodes.new('ShaderNodeMapRange')
+        r_map.inputs['To Min'].default_value = 0.62
+        r_map.inputs['To Max'].default_value = 0.92
+        links.new(g_rough, r_map.inputs['Value'])
+        links.new(r_map.outputs['Result'], bsdf.inputs['Roughness'])
     else:
-        bsdf.inputs['Roughness'].default_value = 0.86
+        bsdf.inputs['Roughness'].default_value = 0.84
 
-    # Multi-scale bump
-    comb = nodes.new('ShaderNodeMath')
-    comb.operation = 'ADD'
-    links.new(vor.outputs['Distance'], comb.inputs[0])
-    links.new(fine.outputs['Fac'], comb.inputs[1])
-
+    # Normal chain: CC0 ground/cliff normal map -> wave/micro bump
     bump = nodes.new('ShaderNodeBump')
-    bump.inputs['Strength'].default_value = 0.36
-    bump.inputs['Distance'].default_value = 0.045
-    links.new(comb.outputs['Value'], bump.inputs['Height'])
+    bump.inputs['Strength'].default_value = 0.24
+    bump.inputs['Distance'].default_value = 0.035
+    links.new(fine.outputs['Fac'], bump.inputs['Height'])
+    if g_nor is not None:
+        nor_col = mix_rgba(nt, cliff_ramp.outputs['Color'], g_nor, c_nor if c_nor is not None else g_nor)
+        nmap = nodes.new('ShaderNodeNormalMap')
+        nmap.inputs['Strength'].default_value = 0.65
+        links.new(nor_col, nmap.inputs['Color'])
+        links.new(nmap.outputs['Normal'], bump.inputs['Normal'])
     links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
     return mat
 
 
 def make_foliage_mat():
-    return make_weathered_stone_mat(
+    mat = make_weathered_stone_mat(
         'WoodlandCanopyPBR',
-        dark_col=(0.045, 0.095, 0.048, 1.0),
-        light_col=(0.135, 0.225, 0.095, 1.0),
-        scale=8.5,
-        bump_strength=0.45
+        dark_col=(0.045, 0.105, 0.045, 1.0),
+        light_col=(0.155, 0.255, 0.095, 1.0),
+        scale=10.5,
+        bump_strength=0.48
     )
+    return mat
+
+
+def add_jagged_boulders(positions, mat):
+    bm = bmesh.new()
+    for idx, (bx, by, bz, r) in enumerate(positions):
+        ret = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r)
+        for v in ret['verts']:
+            # Deterministic crag facets so boulders read as fractured alpine granite rather than spheres
+            warp = 1.0 + 0.26 * math.sin(v.co.x * 9.0 + idx) * math.cos(v.co.y * 8.0 - idx * 0.7)
+            v.co.x *= 1.18 * warp
+            v.co.y *= 0.86 * warp
+            v.co.z *= 0.68 * warp
+            v.co.x += bx
+            v.co.y += by
+            v.co.z += bz
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new('ScreeBoulders')
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new('ScreeBoulders', mesh)
+    obj.data.materials.append(mat)
+    bpy.context.collection.objects.link(obj)
+    return obj
 
 
 def add_top_cam():
@@ -248,23 +350,7 @@ def add_top_cam():
 
 
 def add_scree_boulders(positions, mat):
-    bm = bmesh.new()
-    for (bx, by, bz, r) in positions:
-        ret = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r)
-        for i, v in enumerate(ret['verts']):
-            v.co.x *= 1.15
-            v.co.y *= 0.85
-            v.co.z *= 0.65
-            v.co.x += bx
-            v.co.y += by
-            v.co.z += bz
-    mesh = bpy.data.meshes.new('ScreeBoulders')
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new('ScreeBoulders', mesh)
-    obj.data.materials.append(mat)
-    bpy.context.collection.objects.link(obj)
-    return obj
+    return add_jagged_boulders(positions, mat)
 
 
 def bake_frostgate_pass():
@@ -285,32 +371,40 @@ def bake_frostgate_pass():
     ground = create_ground_mesh('FrostgateTerrain', height_fn)
     mat = make_battle_terrain_mat(
         'FrostgateMat',
-        low_col=(0.17, 0.17, 0.18, 1.0),
-        mid_col=(0.25, 0.24, 0.23, 1.0),
-        cliff_col=(0.11, 0.12, 0.14, 1.0),
-        snow_top=True
+        low_col=(0.30, 0.30, 0.31, 1.0),
+        mid_col=(0.42, 0.40, 0.38, 1.0),
+        cliff_col=(0.24, 0.25, 0.28, 1.0),
+        snow_top=True,
+        ground_role='cobblestone',
+        cliff_role='cliff_rock',
+        tex_scale=0.68
     )
     ground.data.materials.append(mat)
 
     stone = make_weathered_stone_mat()
     iron = make_forged_iron_mat()
+    timber = make_timber_mat()
     ember = make_ember_glow_mat()
 
     boulders = []
-    for i in range(44):
-        ang = i * 2.399
-        bx = -6.8 + (i / 44.0) * 13.6
-        by = (1.75 + (i % 4) * 0.48) * (1.0 if i % 2 == 0 else -1.0)
-        boulders.append((bx, by, 0.24, 0.12 + (i % 3) * 0.07))
+    for i in range(56):
+        bx = -7.0 + (i / 56.0) * 14.0
+        by = (1.68 + (i % 5) * 0.44) * (1.0 if i % 2 == 0 else -1.0)
+        boulders.append((bx, by, 0.24, 0.14 + (i % 4) * 0.06))
     add_scree_boulders(boulders, stone)
 
-    # Stone signal braziers & ruined guard milestones flanking pass entrance
-    bm_st, bm_ir, bm_em = bmesh.new(), bmesh.new(), bmesh.new()
+    # Stone signal braziers, milestone cairns & timber cheval-de-frise spikes flanking pass
+    bm_st, bm_ir, bm_ti, bm_em = bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new()
     for bx, by in [(-2.6, 1.55), (2.6, 1.55), (-2.6, -1.55), (2.6, -1.55)]:
-        add_box(bm_st, (bx, by, 0.12), (0.48, 0.48, 0.24))
-        add_cyl(bm_ir, (bx, by, 0.34), 0.16, 0.22, 0.22, segs=8)
+        add_box(bm_st, (bx, by, 0.12), (0.52, 0.52, 0.24))
+        add_cyl(bm_ir, (bx, by, 0.34), 0.17, 0.23, 0.24, segs=8)
         add_cyl(bm_em, (bx, by, 0.44), 0.12, 0.06, 0.14, segs=8)
-    for name, bm, m in [('BeaconsStone', bm_st, stone), ('BeaconsIron', bm_ir, iron), ('BeaconsEmber', bm_em, ember)]:
+    for tx in (-4.4, 4.4):
+        for sy in (-1.52, 1.52):
+            add_box(bm_ti, (tx, sy, 0.14), (0.92, 0.10, 0.10))
+            for k in (-0.32, 0.0, 0.32):
+                add_cyl(bm_ti, (tx + k, sy, 0.22), 0.04, 0.03, 0.42, segs=6)
+    for name, bm, m in [('BeaconsStone', bm_st, stone), ('BeaconsIron', bm_ir, iron), ('PassSpikes', bm_ti, timber), ('BeaconsEmber', bm_em, ember)]:
         mesh = bpy.data.meshes.new(name)
         bm.to_mesh(mesh)
         bm.free()
@@ -340,11 +434,15 @@ def bake_blackfen_bridge():
     ground = create_ground_mesh('BlackfenTerrain', height_fn)
     mat = make_battle_terrain_mat(
         'BlackfenMat',
-        low_col=(0.11, 0.15, 0.10, 1.0),
-        mid_col=(0.18, 0.20, 0.13, 1.0),
-        cliff_col=(0.14, 0.13, 0.11, 1.0),
+        low_col=(0.38, 0.46, 0.32, 1.0),
+        mid_col=(0.48, 0.50, 0.36, 1.0),
+        cliff_col=(0.34, 0.30, 0.24, 1.0),
         mud_band=True,
-        water_band=True
+        water_band=True,
+        ground_role='meadow_grass',
+        cliff_role='marsh_mud',
+        mud_role='marsh_mud',
+        tex_scale=0.62
     )
     ground.data.materials.append(mat)
 
@@ -352,8 +450,9 @@ def bake_blackfen_bridge():
     basalt = make_dark_basalt_mat()
     slate = make_slate_roof_mat()
     ember = make_ember_glow_mat()
+    foliage = make_foliage_mat()
 
-    bm_st, bm_ba, bm_rf, bm_em = bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new()
+    bm_st, bm_ba, bm_rf, bm_em, bm_rd = bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new()
     # Multi-arch flagstone causeway bridge spanning center river (-1.6..+1.6)
     add_box(bm_ba, (-1.1, 0, 0.04), (0.45, 2.2, 0.36))
     add_box(bm_ba, (1.1, 0, 0.04), (0.45, 2.2, 0.36))
@@ -366,12 +465,22 @@ def bake_blackfen_bridge():
 
     # Twin Basalt Watchtowers guarding West bank (canon Card #4/#5 Blackfen)
     for ty in (-1.28, 1.28):
-        add_cyl(bm_ba, (-1.15, ty, 0.42), 0.38, 0.34, 0.65, segs=8)
-        add_cyl(bm_st, (-1.15, ty, 0.78), 0.41, 0.41, 0.10, segs=8)
-        add_cyl(bm_rf, (-1.15, ty, 0.98), 0.36, 0.03, 0.34, segs=8)
+        add_cyl(bm_ba, (-1.15, ty, 0.42), 0.38, 0.34, 0.65, segs=10)
+        add_cyl(bm_st, (-1.15, ty, 0.78), 0.41, 0.41, 0.10, segs=10)
+        add_cyl(bm_rf, (-1.15, ty, 0.98), 0.36, 0.03, 0.34, segs=10)
         add_box(bm_em, (-0.75, ty * 0.85, 0.58), (0.08, 0.08, 0.08))
 
-    for name, bm, m in [('BridgeStone', bm_st, stone), ('BridgeBasalt', bm_ba, basalt), ('BridgeRoof', bm_rf, slate), ('BridgeEmber', bm_em, ember)]:
+    # Wetland reeds & bog tussocks along banks
+    for k in range(28):
+        ry = -4.5 + (k / 27.0) * 9.0
+        if abs(ry) < 1.5:
+            continue
+        side = -1.25 if k % 2 == 0 else 1.25
+        rx = side + 0.28 * math.sin(ry * 0.55) + 0.22 * math.cos(k * 1.7)
+        for s in range(3):
+            add_cyl(bm_rd, (rx + s * 0.08, ry + (s - 1) * 0.07, 0.18), 0.035, 0.025, 0.34, segs=5)
+
+    for name, bm, m in [('BridgeStone', bm_st, stone), ('BridgeBasalt', bm_ba, basalt), ('BridgeRoof', bm_rf, slate), ('BridgeEmber', bm_em, ember), ('FenReeds', bm_rd, foliage)]:
         mesh = bpy.data.meshes.new(name)
         bm.to_mesh(mesh)
         bm.free()
@@ -399,9 +508,12 @@ def bake_valedorn_field():
     ground = create_ground_mesh('ValedornTerrain', height_fn)
     mat = make_battle_terrain_mat(
         'ValedornMat',
-        low_col=(0.12, 0.17, 0.09, 1.0),
-        mid_col=(0.24, 0.22, 0.13, 1.0),
-        cliff_col=(0.18, 0.16, 0.12, 1.0)
+        low_col=(0.44, 0.52, 0.34, 1.0),
+        mid_col=(0.56, 0.50, 0.36, 1.0),
+        cliff_col=(0.38, 0.34, 0.28, 1.0),
+        ground_role='meadow_grass',
+        cliff_role='cliff_rock',
+        tex_scale=0.60
     )
     ground.data.materials.append(mat)
 
@@ -464,18 +576,25 @@ def bake_walled_siege():
     ground = create_ground_mesh('SiegeTerrain', height_fn)
     mat = make_battle_terrain_mat(
         'SiegeGroundMat',
-        low_col=(0.14, 0.15, 0.11, 1.0),
-        mid_col=(0.20, 0.17, 0.13, 1.0),
-        cliff_col=(0.14, 0.12, 0.10, 1.0),
-        mud_band=True
+        low_col=(0.40, 0.38, 0.32, 1.0),
+        mid_col=(0.48, 0.42, 0.34, 1.0),
+        cliff_col=(0.30, 0.27, 0.23, 1.0),
+        mud_band=True,
+        ground_role='forest_floor',
+        cliff_role='cliff_rock',
+        mud_role='marsh_mud',
+        tex_scale=0.62
     )
     ground.data.materials.append(mat)
 
     stone = make_weathered_stone_mat()
     basalt = make_dark_basalt_mat()
     timber = make_timber_mat()
+    banner = make_banner_cloth_mat()
+    gold = make_forged_gold_mat()
+    ember = make_ember_glow_mat()
 
-    bm_st, bm_ba, bm_ti = bmesh.new(), bmesh.new(), bmesh.new()
+    bm_st, bm_ba, bm_ti, bm_bn, bm_gd, bm_em = bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new()
     # Curtain wall aligned with col 24 (x = 960/1600 -> +1.6 BU in Blender [-8..+8])
     wall_x = 1.6
     # Three unbroken wall stretches (world y top +5..+2.2, +1.0..-1.0, -2.2..-5.0) with breaches around +1.6 and -1.6
@@ -490,21 +609,33 @@ def bake_walled_siege():
 
     # Bastion flank towers along wall
     for ty in (4.3, 0.0, -4.3):
-        add_cyl(bm_ba, (wall_x, ty, 0.48), 0.52, 0.48, 0.96, segs=8)
-        add_cyl(bm_st, (wall_x, ty, 1.02), 0.54, 0.54, 0.12, segs=8)
+        add_cyl(bm_ba, (wall_x, ty, 0.48), 0.52, 0.48, 0.96, segs=10)
+        add_cyl(bm_st, (wall_x, ty, 1.02), 0.54, 0.54, 0.12, segs=10)
 
     # Siege timber fascines / gabions & sapper trench props at x = 0.85
-    for py in np.linspace(-3.0, 3.0, 12):
+    for py in np.linspace(-3.0, 3.0, 14):
         add_cyl(bm_ti, (0.52, py, 0.14), 0.09, 0.09, 0.28, segs=8)
 
-    for name, bm, m in [('SiegeStone', bm_st, stone), ('SiegeBasalt', bm_ba, basalt), ('SiegeTimber', bm_ti, timber)]:
+    # Royal command siege pavilions & camp braziers on western edge (-6.2)
+    for py, sz in [(-3.4, 0.62), (3.4, 0.56)]:
+        add_cyl(bm_bn, (-6.2, py, 0.26), sz * 0.78, sz * 0.78, 0.36, segs=8)
+        add_cyl(bm_bn, (-6.2, py, 0.54), sz * 0.84, 0.04, 0.32, segs=8)
+        add_cyl(bm_gd, (-6.2, py, 0.72), 0.03, 0.03, 0.24, segs=6)
+        add_cyl(bm_em, (-5.4, py * 0.85, 0.12), 0.13, 0.06, 0.14, segs=8)
+
+    for name, bm, m in [
+        ('SiegeStone', bm_st, stone), ('SiegeBasalt', bm_ba, basalt),
+        ('SiegeTimber', bm_ti, timber), ('SiegeTents', bm_bn, banner),
+        ('SiegeFinials', bm_gd, gold), ('SiegeFires', bm_em, ember),
+    ]:
         mesh = bpy.data.meshes.new(name)
         bm.to_mesh(mesh)
         bm.free()
         o = bpy.data.objects.new(name, mesh)
         o.data.materials.append(m)
         bpy.context.collection.objects.link(o)
-        apply_bevel(o, width=0.012, segments=2)
+        if 'Fires' not in name:
+            apply_bevel(o, width=0.009, segments=2)
 
     # Rubble masonry debris in the two breaches (y = +1.6 and y = -1.6)
     rubble = []
@@ -537,7 +668,7 @@ def stitch_battle_preview():
 
     out = bpy.data.images.new('BattlePreview', width=cw * 2, height=ch * 2, alpha=True)
     out.pixels.foreach_set(sheet.ravel())
-    out.filepath_raw = os.path.join(SCRATCH_DIR, 'preview_battlefields.png')
+    out.filepath_raw = os.path.join(SCRATCH_DIR, 'preview_battlefields_v3.png')
     out.file_format = 'PNG'
     out.save()
     bpy.data.images.remove(out)

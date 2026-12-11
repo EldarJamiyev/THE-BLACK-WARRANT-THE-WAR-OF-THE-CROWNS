@@ -687,6 +687,19 @@ async function main() {
     fs.writeFileSync(path.join(OUT_DIR, 'verify-desktop.png'), Buffer.from(desktopShot.data, 'base64'));
     await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
 
+    // Smoke-check Audio & Ambience Mixer modal (#btnAudioMixer) on 1920x1080 desktop
+    await cdp.eval(`document.getElementById('btnAudioMixer')?.click()`);
+    await new Promise(r => setTimeout(r, 200));
+    const mixerCheck = await cdp.eval(`(() => ({
+      open: Boolean(document.querySelector('[data-testid="audio-mixer-modal"]')),
+      tracks: document.querySelectorAll('.mixer-track-list .mixer-track-row').length,
+      overflowX: document.documentElement.scrollWidth - window.innerWidth
+    }))()`);
+    if (!mixerCheck.open || mixerCheck.tracks < 40 || mixerCheck.overflowX > 0) {
+      throw new Error(`Audio Mixer modal check failed: ${JSON.stringify(mixerCheck)}`);
+    }
+    await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
+
     // Launch Tactical War-Table and capture battle screenshot
     await cdp.eval(`window.__BLACK_WARRANT_APP__.openBattleTable('frostgate_pass', 'frostgate')`);
     await new Promise(r => setTimeout(r, 500));

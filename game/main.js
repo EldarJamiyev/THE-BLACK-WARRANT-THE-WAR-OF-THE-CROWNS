@@ -72,6 +72,7 @@ import {
   renderOverlandSiegeModalHTML,
   renderCampaignEndingModalHTML,
   renderFrontierInterceptionModalHTML,
+  renderAudioMixerModalHTML,
   renderChronicleBookModalHTML,
   renderCharacterDossierModalHTML,
   renderAtlasOverlayControlsHTML,
@@ -359,6 +360,12 @@ class BlackWarrantApp {
     this.mapWarmupUntil = performance.now() + 900;
     this.markMapDirty();
     audio.playContextualMusic({ characterId: this.selectedStartChar, locationId: this.sim.state.logistics.playerParty.locationId });
+    audio.startAmbience(audio.resolveBiomeAmbience({
+      locationId: this.sim.state.logistics.playerParty.locationId,
+      polityId: startNode?.polityId || 'garamov_domain',
+      season: this.sim.state.weather?.season,
+      isWinter: Boolean(this.sim.state.weather?.isWinter)
+    }));
     this.refreshHUD();
     this.renderTutorial();
   }
@@ -504,6 +511,12 @@ class BlackWarrantApp {
       this.showFeedback(`Medieval Soundscape (Wind & Lute): ${on ? 'ON' : 'OFF'}`);
     });
     syncSoundscapeHUD();
+
+    document.getElementById('btnAudioMixer')?.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      audio.playClick();
+      this.openAudioMixerModal();
+    });
 
     document.getElementById('btnMuteAudio').addEventListener('click', (e) => {
       e.currentTarget.blur();
@@ -1522,6 +1535,35 @@ class BlackWarrantApp {
             voiceNarrator.speakParleyMessage(res.reply, this.activeParley?.character);
           }
         }
+      } else if (action === 'mixer-prev-track') {
+        audio.playPrevTrack();
+        this.openAudioMixerModal();
+      } else if (action === 'mixer-next-track') {
+        audio.playNextTrack(this.mixerMoodFilter || 'all');
+        this.openAudioMixerModal();
+      } else if (action === 'mixer-toggle-play') {
+        audio.toggleMusicPlayback();
+        this.openAudioMixerModal();
+      } else if (action === 'mixer-toggle-shuffle') {
+        audio.toggleShuffle();
+        this.openAudioMixerModal();
+      } else if (action === 'mixer-set-ambience') {
+        audio.playClick();
+        const aid = actEl.dataset.ambience || 'off';
+        if (aid === 'off') audio.stopAmbience();
+        else audio.startAmbience(aid);
+        this.openAudioMixerModal();
+      } else if (action === 'mixer-toggle-synth') {
+        audio.toggleSoundscape();
+        this.openAudioMixerModal();
+      } else if (action === 'mixer-filter-mood') {
+        audio.playClick();
+        this.mixerMoodFilter = actEl.dataset.mood || 'all';
+        this.openAudioMixerModal();
+      } else if (action === 'mixer-play-track') {
+        const tid = actEl.dataset.trackId;
+        if (tid) audio.setMusicTrack(tid);
+        this.openAudioMixerModal();
       } else if (action === 'launch-battle') {
         audio.playWarHorn();
         this.openBattleTable(actEl.dataset.scenario, actEl.dataset.location || null);
@@ -1759,6 +1801,12 @@ class BlackWarrantApp {
           restored.focus();
           restored.setSelectionRange(pos, pos);
         }
+      } else if (e.target && e.target.dataset?.action === 'mixer-volume') {
+        const ch = e.target.dataset.channel;
+        const val = Math.max(0, Math.min(1, Number(e.target.value) / 100));
+        audio.setVolume(ch, val);
+        const valEl = e.target.parentElement?.querySelector('strong');
+        if (valEl) valEl.textContent = `${Math.round(val * 100)}%`;
       } else if (e.target && e.target.id === 'encyclopediaLocationSearch') {
         const pos = e.target.selectionStart;
         this.uiFilters.encLocationQuery = e.target.value;
@@ -2127,6 +2175,7 @@ class BlackWarrantApp {
     this.activeSettlementTab = 'lords_hall';
     this.activeParley = null;
     audio.playContextualMusic({ locationId: settlement?.id, polityId: settlement?.polityId });
+    audio.startAmbience('great-hall-hearth');
     this.renderActiveSettlementHub();
   }
 
@@ -2142,6 +2191,7 @@ class BlackWarrantApp {
     this.activeParley = this.roleplay.openParley(charId);
     this.activeStance = 'sovereign_law';
     audio.playContextualMusic({ characterId: charId, polityId: this.activeParley?.character?.polityId });
+    audio.startAmbience('great-hall-hearth');
     this.parleyTranscript = [{
       speaker: this.activeParley.character.name,
       text: this.activeParley.speech,
@@ -2360,8 +2410,18 @@ class BlackWarrantApp {
     this.activeSettlement = null;
     this.activeParley = null;
     this.activeDossierCharId = null;
+    audio.playContextualMusic({ eventId: ending?.id === 'winter_famine_collapse' ? 'tragic_ending' : 'coronation' });
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderCampaignEndingModalHTML(this.sim, ending);
+    backdrop.classList.add('open');
+  }
+
+  openAudioMixerModal() {
+    this.activeSettlement = null;
+    this.activeParley = null;
+    this.activeDossierCharId = null;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderAudioMixerModalHTML(audio, this.mixerMoodFilter || 'all');
     backdrop.classList.add('open');
   }
 
@@ -2447,6 +2507,12 @@ class BlackWarrantApp {
     }
     this.updateHoverReadout(loc, -1);
     this.refreshOutlinerOnly();
+    audio.startAmbience(audio.resolveBiomeAmbience({
+      locationId: loc.id,
+      polityId: loc.polityId,
+      season: this.sim.state.weather?.season,
+      isWinter: Boolean(this.sim.state.weather?.isWinter)
+    }));
     this.showFeedback(`Focused Atlas on ${loc.name}.`);
     if (opts.openHub && loc.isCanonical !== false) this.openSettlementHub(loc);
   }
@@ -2497,7 +2563,15 @@ class BlackWarrantApp {
     this.closeModal();
     this.closeDrawer();
     this.sim.state.meta.paused = true;
-    audio.playContextualMusic({ eventId: 'tactical_battle', locationId });
+    const resolvedBattleLoc = locationId ? resolveLocationId(locationId) : null;
+    const activeSiege = resolvedBattleLoc ? (this.sim.state.logistics?.activeSieges?.[resolvedBattleLoc] || null) : null;
+    audio.playContextualMusic({ eventId: activeSiege ? 'siege_assault' : 'tactical_battle', locationId });
+    audio.startAmbience(audio.resolveBiomeAmbience({
+      locationId: locationId || scenarioId,
+      polityId: this.sim.state.logistics?.playerParty?.polityId,
+      season: this.sim.state.weather?.season,
+      isWinter: Boolean(this.sim.state.weather?.isWinter)
+    }));
     const enemyPolity = locationId
       ? (CANON_SETTLEMENTS.find(s => s.id === resolveLocationId(locationId))?.polityId || 'valedorn')
       : 'valedorn';
@@ -2506,8 +2580,6 @@ class BlackWarrantApp {
     const pp = this.sim.state.logistics.playerParty;
     const activeOutfit = eq?.activeOutfit || 'winter_cloak';
     const maxSafeDays = this.sim.state.weather?.isWinter ? 18 : 30;
-    const resolvedBattleLoc = locationId ? resolveLocationId(locationId) : null;
-    const activeSiege = resolvedBattleLoc ? (this.sim.state.logistics?.activeSieges?.[resolvedBattleLoc] || null) : null;
     this.activeBattle = new TacticalBattleEngine({
       scenarioId,
       locationId,
@@ -2525,7 +2597,12 @@ class BlackWarrantApp {
         arrowsStock: Number(bb.arrowsStock || 18000),
         weather: { ...this.sim.state.weather }
       },
-      onBannerLoad: () => { this.battleDirty = true; }
+      onBannerLoad: () => { this.battleDirty = true; },
+      onSoundEvent: (kind) => {
+        if (kind === 'volley') audio.playCrossbowVolley();
+        else if (kind === 'clash') audio.playSteelClash();
+        else if (kind === 'charge') audio.playMarchingHooves();
+      }
     });
     this.battleDirty = true;
     const plateKey = this.activeBattle.scenario.terrainType || this.activeBattle.scenario.baseScenarioId || scenarioId;
@@ -2672,7 +2749,9 @@ class BlackWarrantApp {
     this.activeSettlement = null;
     this.activeParley = null;
     this.activeDossierCharId = null;
-    audio.playContextualMusic({ locationId: this.sim.state.logistics.playerParty.locationId, isWinter: this.sim.state.weather?.isWinter });
+    const partyLoc = this.sim.state.logistics.playerParty.locationId;
+    audio.playContextualMusic({ locationId: partyLoc, isWinter: this.sim.state.weather?.isWinter });
+    audio.startAmbience(audio.resolveBiomeAmbience({ locationId: partyLoc, isWinter: this.sim.state.weather?.isWinter }));
     document.getElementById('modalBackdrop').classList.remove('open');
     this.markMapDirty();
   }

@@ -40,7 +40,8 @@ export {
   renderBattleAftermathModalHTML,
   renderOverlandSiegeModalHTML,
   renderCampaignEndingModalHTML,
-  renderFrontierInterceptionModalHTML
+  renderFrontierInterceptionModalHTML,
+  renderAudioMixerModalHTML
 } from './ui-modals.js';
 
 export { renderChronicleBookModalHTML } from './ui-book-reader.js';

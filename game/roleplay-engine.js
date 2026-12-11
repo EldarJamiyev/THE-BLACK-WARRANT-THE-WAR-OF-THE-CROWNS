@@ -558,7 +558,7 @@ export class RoleplayEngine {
       const executable = canAffordIron && !ironCapReached;
       const blockedReason = ironCapReached
         ? 'Armoury iron stock is already at maximum capacity (180 t).'
-        : (!canAffordIron ? `Insufficient treasury (${treasurySM.toLocaleString()} SM available vs ${ironCostSM.toLocaleString()} SM required).` : null);
+        : (!canAffordIron ? `Insufficient treasury (${treasurySM.toLocaleString('en-US')} SM available vs ${ironCostSM.toLocaleString('en-US')} SM required).` : null);
 
       return {
         id: 'motion_cedric_iron',
@@ -571,12 +571,12 @@ export class RoleplayEngine {
         supportingFacts: [
           `Armoury iron stock: ${currentIronT.toFixed(1)} / 180 t`,
           `Ironvale steel price: ${Math.round(ironUnitPrice)} SM/t${ironDisrupted ? ' (corridor surcharge active)' : ''}`,
-          `Domain treasury: ${treasurySM.toLocaleString()} SM`
+          `Domain treasury: ${treasurySM.toLocaleString('en-US')} SM`
         ],
         evidence: [`Iron stock ${currentIronT.toFixed(1)} t`, `Unit cost ${Math.round(ironUnitPrice)} SM/t`],
         costSM: ironCostSM,
-        preconditions: [`Treasury >= ${ironCostSM.toLocaleString()} SM`, 'Armoury iron stock < 180 t'],
-        expectedEffects: [`+${ironTonnes} t armoury repair iron`, `-${ironCostSM.toLocaleString()} SM treasury`, '+6 Logistics XP'],
+        preconditions: [`Treasury >= ${ironCostSM.toLocaleString('en-US')} SM`, 'Armoury iron stock < 180 t'],
+        expectedEffects: [`+${ironTonnes} t armoury repair iron`, `-${ironCostSM.toLocaleString('en-US')} SM treasury`, '+6 Logistics XP'],
         risks: [ironDisrupted ? 'Ironvale route disruption applies a 1.45x detour surcharge' : 'Reduces liquid treasury reserve before winter'],
         executable,
         blockedReason,
@@ -611,25 +611,25 @@ export class RoleplayEngine {
             ? `Smuggle ${orderTonnes}t Emergency Winter Grain`
             : `Contract ${orderTonnes}t Goldmere Winter Grain`,
           recommendedAction: `Dispatch sealed purchase bills for ${orderTonnes} t of winter grain via Frostgate Exchange Yard.`,
-          summary: `Queues ${orderTonnes}t of grain for delivery into Blackthorne Reserve Granaries (${grainStoresT.toLocaleString()} / ${grainCapacityT.toLocaleString()} t currently stored).`,
-          strategicProblem: `Granaries hold ${grainStoresT.toLocaleString()} t (${grainWeeks} wks; 30-day projection ${projectedGrain30d.toLocaleString()} t, risk: ${shortageRisk}, cause: ${primaryShortageCause.replace(/_/g, ' ')}).`,
+          summary: `Queues ${orderTonnes}t of grain for delivery into Blackthorne Reserve Granaries (${grainStoresT.toLocaleString('en-US')} / ${grainCapacityT.toLocaleString('en-US')} t currently stored).`,
+          strategicProblem: `Granaries hold ${grainStoresT.toLocaleString('en-US')} t (${grainWeeks} wks; 30-day projection ${projectedGrain30d.toLocaleString('en-US')} t, risk: ${shortageRisk}, cause: ${primaryShortageCause.replace(/_/g, ' ')}).`,
           supportingFacts: [
-            `Granary stores: ${grainStoresT.toLocaleString()} / ${grainCapacityT.toLocaleString()} t (${grainWeeks} weeks cover)`,
-            `30-day projected reserve: ${projectedGrain30d.toLocaleString()} t (${pendingGrainImportsT} t already in transit)`,
-            `Goldmere market price: ${grainPreview.unitPrice} SM/t · Total contract: ${grainCostSM.toLocaleString()} SM`
+            `Granary stores: ${grainStoresT.toLocaleString('en-US')} / ${grainCapacityT.toLocaleString('en-US')} t (${grainWeeks} weeks cover)`,
+            `30-day projected reserve: ${projectedGrain30d.toLocaleString('en-US')} t (${pendingGrainImportsT} t already in transit)`,
+            `Goldmere market price: ${grainPreview.unitPrice} SM/t · Total contract: ${grainCostSM.toLocaleString('en-US')} SM`
           ],
           evidence: [
             `Stored grain ${grainStoresT} t / ${grainCapacityT} t`,
             `Projected 30d ${projectedGrain30d} t (${shortageRisk} risk)`
           ],
           costSM: grainCostSM,
-          preconditions: [`Treasury >= ${grainCostSM.toLocaleString()} SM`],
-          expectedEffects: [`+${orderTonnes} t pending grain convoy queued`, `-${grainCostSM.toLocaleString()} SM treasury`, '+10 Logistics XP'],
+          preconditions: [`Treasury >= ${grainCostSM.toLocaleString('en-US')} SM`],
+          expectedEffects: [`+${orderTonnes} t pending grain convoy queued`, `-${grainCostSM.toLocaleString('en-US')} SM treasury`, '+10 Logistics XP'],
           risks: [
             grainPreview.allBlockaded
               ? 'Major corridors blockaded — emergency mule-train cap (120 t at 1.65x tariff)'
               : (grainPreview.overflowRiskT > 0
-                ? `Exceeds ${grainCapacityT.toLocaleString()} t vault capacity by ~${grainPreview.overflowRiskT} t unless Vaulted Reserve Granaries are expanded`
+                ? `Exceeds ${grainCapacityT.toLocaleString('en-US')} t vault capacity by ~${grainPreview.overflowRiskT} t unless Vaulted Reserve Granaries are expanded`
                 : 'Draws down liquid Silver Mark reserves prior to winter tax assize')
           ],
           executable: canAffordGrain,
@@ -648,11 +648,11 @@ export class RoleplayEngine {
           ? 'Restore strict closed-frontier seal against Garam envoys at Frostgate Pass.'
           : 'Grant a revocable Compact entry warrant for Garam trade & diplomatic factors at Frostgate.',
         summary: 'Toggles sovereign Garamov permit enforcement along the 565 km border.',
-        strategicProblem: `Granary reserves are stable at ${grainStoresT.toLocaleString()} t (30d projection: ${projectedGrain30d.toLocaleString()} t); frontier customs and Compact jurisdiction at Frostgate now govern northern leverage.`,
+        strategicProblem: `Granary reserves are stable at ${grainStoresT.toLocaleString('en-US')} t (30d projection: ${projectedGrain30d.toLocaleString('en-US')} t); frontier customs and Compact jurisdiction at Frostgate now govern northern leverage.`,
         supportingFacts: [
-          `Granary stores: ${grainStoresT.toLocaleString()} / ${grainCapacityT.toLocaleString()} t (${grainWeeks} wks · ${shortageRisk} shortage risk)`,
+          `Granary stores: ${grainStoresT.toLocaleString('en-US')} / ${grainCapacityT.toLocaleString('en-US')} t (${grainWeeks} wks · ${shortageRisk} shortage risk)`,
           `Frostgate permit status for Garam: ${garamPermitted ? 'PERMITTED' : 'SEALED (Outer Hall only)'}`,
-          `Domain treasury: ${treasurySM.toLocaleString()} SM`
+          `Domain treasury: ${treasurySM.toLocaleString('en-US')} SM`
         ],
         evidence: [`Granary ${grainStoresT} t`, `Garam permit: ${garamPermitted ? 'open' : 'sealed'}`],
         costSM: 0,

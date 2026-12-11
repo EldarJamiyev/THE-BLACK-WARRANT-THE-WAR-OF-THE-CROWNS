@@ -29,6 +29,7 @@ import { renderEntityChronicleHistoryHTML } from './ui/chronicle-history.js';
 import { renderDrawerContent } from './ui-drawers.js';
 import { selectLocationDossier, selectParleyContextCue } from './selectors/world-intelligence.js';
 import { renderHeraldicBannerHTML, getCharacterOrganizationBanner } from './heraldry.js';
+import { SOUNDTRACK_ALL } from './audio.js';
 
 export function renderSettlementHubHTML(settlement, activeTab, sim) {
   const pol = POLITIES.find(p => p.id === settlement.polityId) || POLITIES[0];
@@ -1226,6 +1227,121 @@ export function renderFrontierInterceptionModalHTML(interception, sim = null) {
               <small style="display:block;color:#8ec8a2;font-family:var(--font-mono);font-size:11px;margin-top:3px">${esc(ch.preview || '')}</small>
             </button>
           `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all') {
+  const snap = audioEngine?.getStatusSnapshot ? audioEngine.getStatusSnapshot() : {
+    muted: false,
+    shuffleEnabled: false,
+    soundscapeActive: false,
+    activeAmbienceId: null,
+    activeTrack: SOUNDTRACK_ALL[0],
+    paused: true,
+    volumes: { master: 0.85, music: 0.42, ambience: 0.45, voice: 0.95, sfx: 0.8 }
+  };
+  const tracks = SOUNDTRACK_ALL.filter(t => activeMoodFilter === 'all' || t.mood === activeMoodFilter);
+  const vols = snap.volumes || {};
+  const busList = [
+    { key: 'master', label: 'Master Bus' },
+    { key: 'music', label: 'Orchestral Music' },
+    { key: 'ambience', label: 'World Ambience' },
+    { key: 'voice', label: 'Dialogue Voice' },
+    { key: 'sfx', label: 'Tactical & Seal SFX' }
+  ];
+  const ambList = [
+    { id: 'mountain-blizzard', label: 'Mountain Blizzard (Secunda)' },
+    { id: 'blackfen-marsh', label: 'Blackfen Marsh (Ladies of the Woods)' },
+    { id: 'great-hall-hearth', label: 'Great Hall Hearth (European Court)' }
+  ];
+  const moodFilters = [
+    { id: 'all', label: `All (${SOUNDTRACK_ALL.length})` },
+    { id: 'world', label: 'World' },
+    { id: 'court', label: 'Court' },
+    { id: 'parley', label: 'Parley' },
+    { id: 'battle', label: 'Battle & Siege' },
+    { id: 'mourning', label: 'Elegy' },
+    { id: 'coronation', label: 'Coronation' }
+  ];
+
+  return `
+    <div class="settlement-hub mixer-modal" role="dialog" aria-label="Sovereign Sound & Audio Mixer" data-testid="audio-mixer-modal" style="max-width:860px">
+      <div class="drawer-header" style="padding:14px 18px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <h2 style="margin:0;color:var(--gold-bright)">Sovereign Audio Mixer &amp; 40-Track Chronicle</h2>
+          <small style="color:var(--ink-muted)">5-Bus WebAudio Routing · -8 dB Voice Ducking · Real Ambient Biomes</small>
+        </div>
+        <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
+      </div>
+      <div class="settlement-content" style="padding:16px 18px;display:flex;flex-direction:column;gap:14px;max-height:76vh;overflow-y:auto">
+        <div class="mixer-now-playing">
+          <div>
+            <small style="color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">Now Playing</small>
+            <h3 style="margin:2px 0;color:var(--gold-bright)">${esc(snap.activeTrack?.title || 'None Selected')}</h3>
+            <small style="color:var(--ink-muted)">${esc(snap.activeTrack?.artist || '')} · ${esc(snap.activeTrack?.theme || '')}</small>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="cmd-btn" data-action="mixer-prev-track">◀ Prev</button>
+            <button type="button" class="cmd-btn gold" data-action="mixer-toggle-play">${snap.paused ? '▶ Play' : '❚❚ Pause'}</button>
+            <button type="button" class="cmd-btn" data-action="mixer-next-track">Next ▶</button>
+            <button type="button" class="cmd-btn ${snap.shuffleEnabled ? 'gold' : ''}" data-action="mixer-toggle-shuffle">Shuffle: ${snap.shuffleEnabled ? 'ON' : 'OFF'}</button>
+          </div>
+        </div>
+
+        <div class="mixer-grid">
+          <div class="mixer-card">
+            <h4 style="margin:0 0 8px;color:var(--gold)">5-Bus Gain Mixer</h4>
+            ${busList.map(b => `
+              <label class="mixer-slider-row">
+                <span>${esc(b.label)}</span>
+                <input type="range" min="0" max="100" value="${Math.round((vols[b.key] ?? 0.8) * 100)}" data-action="mixer-volume" data-channel="${b.key}">
+                <strong class="tabular">${Math.round((vols[b.key] ?? 0.8) * 100)}%</strong>
+              </label>
+            `).join('')}
+          </div>
+
+          <div class="mixer-card">
+            <h4 style="margin:0 0 8px;color:var(--gold)">Biome Ambience Channels</h4>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              ${ambList.map(a => `
+                <button type="button" class="cmd-btn ${snap.activeAmbienceId === a.id ? 'gold' : ''}" style="justify-content:flex-start;text-align:left" data-action="mixer-set-ambience" data-ambience="${a.id}">
+                  ${snap.activeAmbienceId === a.id ? '● ' : '○ '}${esc(a.label)}
+                </button>
+              `).join('')}
+              <div style="display:flex;gap:6px;margin-top:4px">
+                <button type="button" class="cmd-btn ${snap.soundscapeActive ? 'gold' : ''}" style="flex:1" data-action="mixer-toggle-synth">Procedural Wind &amp; Lute</button>
+                <button type="button" class="cmd-btn" data-action="mixer-set-ambience" data-ambience="off">Stop Ambience</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <h4 style="margin:0;color:var(--gold)">Soundtrack Library (${tracks.length} tracks)</h4>
+            <div style="display:flex;gap:4px;flex-wrap:wrap">
+              ${moodFilters.map(f => `
+                <button type="button" class="rp-mini-btn ${activeMoodFilter === f.id ? 'gold' : ''}" data-action="mixer-filter-mood" data-mood="${f.id}">${esc(f.label)}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="mixer-track-list">
+            ${tracks.map(t => {
+              const isCur = snap.activeTrack?.id === t.id;
+              return `
+                <button type="button" class="mixer-track-row ${isCur ? 'active' : ''}" data-action="mixer-play-track" data-track-id="${esc(t.id)}">
+                  <div style="min-width:0;text-align:left">
+                    <strong>${isCur ? '▶ ' : ''}${esc(t.title)}</strong>
+                    <small>${esc(t.artist)} · ${esc(t.theme)}</small>
+                  </div>
+                  <span class="mixer-mood-pill">${esc(t.mood)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
         </div>
       </div>
     </div>

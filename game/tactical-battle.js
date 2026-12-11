@@ -254,6 +254,8 @@ export class TacticalBattleEngine {
     this.locationPresenceSummary = settleObj?.presenceSummary || null;
     this.bannerCache = new Map();
     this.onBannerLoad = options.onBannerLoad || null;
+    this.onSoundEvent = options.onSoundEvent || null;
+    this._lastSoundAt = { volley: 0, clash: 0, charge: 0 };
     if (typeof Image !== 'undefined') {
       this._loadBannerThumb(this.playerPolityId);
       this._loadBannerThumb('garamov_domain');
@@ -871,6 +873,28 @@ export class TacticalBattleEngine {
 
     this.fixedStepsExecuted = (this.fixedStepsExecuted || 0) + 1;
 
+    // Deterministic, zero-GC ambient battlefield particles (snow drift, fen mist, siege brazier embers/smoke, dust)
+    if (this.fixedStepsExecuted % 4 === 0) {
+      const terr = this.scenario?.terrainType || 'open_field';
+      const step = this.fixedStepsExecuted;
+      const rx = ((step * 397) % 1520) + 40;
+      const ry = ((step * 613) % 920) + 40;
+      if (terr === 'frostgate_pass' || terr === 'mountain_pass' || this.campaignContext?.weather?.isWinter) {
+        this.spawnParticle(rx, (ry % 480) + 10, 48, 34, 'rgba(226, 236, 248, 0.52)', 2.4, 'snow');
+      } else if (terr === 'blackfen_bridge' || terr === 'marsh_river') {
+        this.spawnParticle(720 + ((step * 79) % 160), ry, 10, -7, 'rgba(182, 206, 202, 0.30)', 2.6, 'mist');
+      } else if (terr === 'walled_siege') {
+        const braziers = [[260, 210], [260, 790], [960, 340], [960, 660]];
+        const [bx, by] = braziers[(step >> 2) % braziers.length];
+        this.spawnParticle(bx + Math.sin(step) * 8, by, -8 + Math.cos(step) * 6, -34, 'rgba(248, 162, 72, 0.72)', 1.05, 'ember');
+        if (step % 8 === 0) {
+          this.spawnParticle(bx, by - 6, -12, -22, 'rgba(62, 58, 54, 0.36)', 2.1, 'smoke');
+        }
+      } else if (step % 8 === 0) {
+        this.spawnParticle(rx, ry, 24, -4, 'rgba(218, 202, 162, 0.28)', 2.2, 'dust');
+      }
+    }
+
     this.shakeTrauma = Math.max(0, this.shakeTrauma - dt * 2.2);
     for (const p of this.particlePool) {
       if (!p.active) continue;
@@ -1035,6 +1059,7 @@ export class TacticalBattleEngine {
         const staminaAccMult = 0.75 + 0.25 * ((u.stamina ?? 100) / 100);
         const rawKills = Math.max(1, Math.round((u.men * 0.045 * (u.attack / Math.max(8, nearest.defense))) * (1 - dodge) * coverMult * windAccMult * staminaAccMult));
         this.applyCasualties(nearest, rawKills, u.side === 'player');
+        this.emitBattleSound('volley');
         this.spawnParticle(u.x, u.y, 0, 0, '#f3e1b6', 0.55, 'volley_arc', {
           sx: u.x, sy: u.y, tx: nearest.x, ty: nearest.y
         });
@@ -1080,6 +1105,7 @@ export class TacticalBattleEngine {
         const effectiveDef = Math.max(8, nearest.defense * enForm.defenseMult * bracedDef * targetTerrainDef);
         const kills = Math.max(1, Math.round((u.men * 0.048) * (effectiveAtk / effectiveDef)));
         this.applyCasualties(nearest, kills, u.side === 'player', extraMoraleShock);
+        this.emitBattleSound(cavChargeBonus > 1.15 ? 'charge' : 'clash');
         this.hitstop = 0.032;
         this.shakeTrauma = Math.min(0.65, this.shakeTrauma + 0.22);
         const mx = (u.x + nearest.x) * 0.5;
@@ -1098,6 +1124,16 @@ export class TacticalBattleEngine {
     } else if (activePlayers.length === 0) {
       this.finishBattle('defeat');
     }
+  }
+
+  emitBattleSound(kind) {
+    if (typeof this.onSoundEvent !== 'function') return;
+    const now = this.elapsedSec || 0;
+    const prev = this._lastSoundAt[kind] ?? -9;
+    const minInterval = kind === 'clash' ? 0.45 : kind === 'volley' ? 0.65 : 1.1;
+    if (now - prev < minInterval) return;
+    this._lastSoundAt[kind] = now;
+    try { this.onSoundEvent(kind); } catch {}
   }
 
   applyCasualties(target, kills, byPlayer, extraMoraleShock = 0) {
@@ -1487,6 +1523,28 @@ export class TacticalBattleEngine {
         ctx.textAlign = 'center';
         ctx.fillStyle = p.color;
         ctx.fillText(p.text, p.x, p.y);
+      } else if (p.kind === 'snow') {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.kind === 'mist' || p.kind === 'smoke') {
+        const rad = p.kind === 'mist' ? 18 + (1 - alpha) * 14 : 7 + (1 - alpha) * 10;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.kind === 'dust') {
+        const rad = 3.5 + (1 - alpha) * 4.5;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.kind === 'ember') {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2 * alpha + 0.8, 0, Math.PI * 2);
+        ctx.fill();
       } else {
         ctx.fillStyle = p.color;
         ctx.fillRect(p.x - 2, p.y - 2, 4, 4);

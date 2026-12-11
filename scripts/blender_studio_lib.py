@@ -120,43 +120,43 @@ def add_nw_terrain_lights():
 
 
 def add_three_point_sprite_lights():
-    """3-point studio lighting (NW warm key sun + cool opposite fill AREA + warm rim light)."""
+    """3-point studio lighting (38 deg elevation NW warm key sun for tight contact shadows + cool SE fill + warm rim)."""
     scene = bpy.context.scene
     world = bpy.data.worlds.new('SpriteStudioWorld')
     scene.world = world
     world.use_nodes = True
     bg = world.node_tree.nodes.get('Background')
     if bg:
-        bg.inputs['Color'].default_value = (0.20, 0.23, 0.28, 1.0)
-        bg.inputs['Strength'].default_value = 0.70
+        bg.inputs['Color'].default_value = (0.20, 0.24, 0.30, 1.0)
+        bg.inputs['Strength'].default_value = 0.78
 
-    # Key sun: 26 deg elevation, 315 deg NW azimuth
+    # Key sun: 38 deg elevation (zenith 52 deg), 315 deg NW azimuth -> tight grounded shadow inside tile bounds
     key_data = bpy.data.lights.new('Sprite_KeySun', type='SUN')
-    key_data.energy = 3.8
-    key_data.angle = math.radians(4.0)
-    key_data.color = (1.0, 0.94, 0.84)
+    key_data.energy = 3.9
+    key_data.angle = math.radians(5.5)
+    key_data.color = (1.0, 0.94, 0.85)
     key_obj = bpy.data.objects.new('Sprite_KeySun', key_data)
     scene.collection.objects.link(key_obj)
-    key_obj.rotation_euler = Euler((math.radians(64), 0.0, math.radians(-135)), 'XYZ')
+    key_obj.rotation_euler = Euler((math.radians(52), 0.0, math.radians(-135)), 'XYZ')
 
     # Cool sky-blue fill area light from opposite SE side
     fill_data = bpy.data.lights.new('Sprite_CoolFill', type='AREA')
-    fill_data.energy = 95.0
-    fill_data.size = 5.0
+    fill_data.energy = 115.0
+    fill_data.size = 5.5
     fill_data.color = (0.64, 0.78, 1.0)
     fill_obj = bpy.data.objects.new('Sprite_CoolFill', fill_data)
     scene.collection.objects.link(fill_obj)
-    fill_obj.location = (3.4, 2.2, 3.2)
+    fill_obj.location = (3.4, 2.2, 3.4)
     fill_obj.rotation_euler = (Vector((0, 0, 0.45)) - fill_obj.location).to_track_quat('-Z', 'Y').to_euler()
 
-    # Subtle warm rim backlight to silhouette turrets/roofs cleanly at 256x256
+    # Subtle warm rim backlight to silhouette turrets/roofs cleanly at sprite scale
     rim_data = bpy.data.lights.new('Sprite_WarmRim', type='AREA')
-    rim_data.energy = 115.0
-    rim_data.size = 4.2
+    rim_data.energy = 125.0
+    rim_data.size = 4.4
     rim_data.color = (1.0, 0.84, 0.62)
     rim_obj = bpy.data.objects.new('Sprite_WarmRim', rim_data)
     scene.collection.objects.link(rim_obj)
-    rim_obj.location = (-2.6, 3.8, 2.4)
+    rim_obj.location = (-2.6, 3.8, 2.5)
     rim_obj.rotation_euler = (Vector((0, 0, 0.55)) - rim_obj.location).to_track_quat('-Z', 'Y').to_euler()
 
 
@@ -168,7 +168,7 @@ def add_shadow_catcher_plane(size=10.0):
     return ground
 
 
-def add_isometric_sprite_camera(ortho_scale=2.75, pitch_deg=40.0, yaw_deg=45.0, target_z=0.52):
+def add_isometric_sprite_camera(ortho_scale=3.05, pitch_deg=40.0, yaw_deg=45.0, target_z=0.56):
     """40 deg pitch, 45 deg yaw tilted isometric orthographic camera (CK3 / Civ6 style)."""
     scene = bpy.context.scene
     cam_data = bpy.data.cameras.new('SpriteIsometricCam')
@@ -201,7 +201,125 @@ def apply_bevel(obj, width=0.0075, segments=2):
     return mod
 
 
+PBR_CACHE_DEFAULT = os.environ.get(
+    'BW_PBR_CACHE',
+    r'C:\Users\eldar\.gemini\antigravity\brain\96ff49a2-a4d1-4945-a2a9-d9de2ea46ac3\scratch\pbr_cache',
+)
+
+
+def _find_pbr_map(role, map_key):
+    role_dir = os.path.join(PBR_CACHE_DEFAULT, role)
+    for ext in ('jpg', 'png'):
+        p = os.path.join(role_dir, f'{map_key}.{ext}')
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def make_cc0_box_pbr_mat(
+    name,
+    role,
+    tex_scale=1.6,
+    tint_col=None,
+    tint_mix=0.45,
+    rough_min=0.58,
+    rough_max=0.92,
+    normal_strength=0.45,
+    ao_distance=0.28,
+):
+    """Build a true CC0 scanned PBR triplanar Box-mapped material with AO crevice darkening & optional top moss/snow."""
+    diff_path = _find_pbr_map(role, 'diff')
+    if not diff_path:
+        return None
+    nor_path = _find_pbr_map(role, 'nor_gl')
+    rough_path = _find_pbr_map(role, 'rough')
+
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nodes = nt.nodes
+    links = nt.links
+    nodes.clear()
+
+    out = nodes.new('ShaderNodeOutputMaterial')
+    bsdf = nodes.new('ShaderNodeBsdfPrincipled')
+    if 'Specular IOR Level' in bsdf.inputs:
+        bsdf.inputs['Specular IOR Level'].default_value = 0.28
+    links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
+
+    tc = nodes.new('ShaderNodeTexCoord')
+    mp = nodes.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (tex_scale, tex_scale, tex_scale)
+    links.new(tc.outputs['Object'], mp.inputs['Vector'])
+
+    td = nodes.new('ShaderNodeTexImage')
+    td.image = bpy.data.images.load(diff_path, check_existing=True)
+    td.image.colorspace_settings.name = 'sRGB'
+    td.projection = 'BOX'
+    td.projection_blend = 0.28
+    td.extension = 'REPEAT'
+    links.new(mp.outputs['Vector'], td.inputs['Vector'])
+
+    base_col = td.outputs['Color']
+    if tint_col is not None:
+        base_col = mix_rgba(nt, tint_mix, base_col, tint_col, blend_type='MULTIPLY')
+
+    ao = nodes.new('ShaderNodeAmbientOcclusion')
+    ao.samples = 8
+    ao.inputs['Distance'].default_value = ao_distance
+    links.new(base_col, ao.inputs['Color'])
+    dark_crevice = (
+        tint_col[0] * 0.25 if tint_col else 0.04,
+        tint_col[1] * 0.25 if tint_col else 0.045,
+        tint_col[2] * 0.28 if tint_col else 0.05,
+        1.0,
+    )
+    ao_dark = mix_rgba(nt, ao.outputs['AO'], dark_crevice, ao.outputs['Color'])
+    links.new(ao_dark, bsdf.inputs['Base Color'])
+
+    if rough_path:
+        tr = nodes.new('ShaderNodeTexImage')
+        tr.image = bpy.data.images.load(rough_path, check_existing=True)
+        tr.image.colorspace_settings.name = 'Non-Color'
+        tr.projection = 'BOX'
+        tr.projection_blend = 0.28
+        links.new(mp.outputs['Vector'], tr.inputs['Vector'])
+        r_map = nodes.new('ShaderNodeMapRange')
+        r_map.inputs['To Min'].default_value = rough_min
+        r_map.inputs['To Max'].default_value = rough_max
+        links.new(tr.outputs['Color'], r_map.inputs['Value'])
+        links.new(r_map.outputs['Result'], bsdf.inputs['Roughness'])
+    else:
+        bsdf.inputs['Roughness'].default_value = (rough_min + rough_max) * 0.5
+
+    if nor_path:
+        tn = nodes.new('ShaderNodeTexImage')
+        tn.image = bpy.data.images.load(nor_path, check_existing=True)
+        tn.image.colorspace_settings.name = 'Non-Color'
+        tn.projection = 'BOX'
+        tn.projection_blend = 0.28
+        links.new(mp.outputs['Vector'], tn.inputs['Vector'])
+        nmap = nodes.new('ShaderNodeNormalMap')
+        nmap.inputs['Strength'].default_value = normal_strength
+        links.new(tn.outputs['Color'], nmap.inputs['Color'])
+        links.new(nmap.outputs['Normal'], bsdf.inputs['Normal'])
+
+    return mat
+
+
 def make_weathered_stone_mat(name='WeatheredStone', dark_col=(0.16, 0.15, 0.14, 1.0), light_col=(0.54, 0.50, 0.44, 1.0), scale=12.0, bump_strength=0.35):
+    cc0 = make_cc0_box_pbr_mat(
+        name,
+        'ashlar_stone',
+        tex_scale=max(1.2, scale * 0.14),
+        tint_col=light_col,
+        tint_mix=0.45,
+        rough_min=0.66,
+        rough_max=0.92,
+        normal_strength=max(0.4, bump_strength * 1.6),
+    )
+    if cc0 is not None:
+        return cc0
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -270,6 +388,18 @@ def make_weathered_stone_mat(name='WeatheredStone', dark_col=(0.16, 0.15, 0.14, 
 
 
 def make_dark_basalt_mat():
+    cc0 = make_cc0_box_pbr_mat(
+        'DarkBasaltPBR',
+        'ashlar_stone',
+        tex_scale=1.9,
+        tint_col=(0.30, 0.32, 0.36, 1.0),
+        tint_mix=0.68,
+        rough_min=0.60,
+        rough_max=0.88,
+        normal_strength=0.68,
+    )
+    if cc0 is not None:
+        return cc0
     return make_weathered_stone_mat(
         'DarkBasaltPBR',
         dark_col=(0.08, 0.09, 0.10, 1.0),
@@ -280,6 +410,18 @@ def make_dark_basalt_mat():
 
 
 def make_obsidian_ruin_mat():
+    cc0 = make_cc0_box_pbr_mat(
+        'ObsidianRuinPBR',
+        'cliff_rock',
+        tex_scale=1.6,
+        tint_col=(0.22, 0.19, 0.30, 1.0),
+        tint_mix=0.72,
+        rough_min=0.38,
+        rough_max=0.72,
+        normal_strength=0.75,
+    )
+    if cc0 is not None:
+        return cc0
     return make_weathered_stone_mat(
         'ObsidianRuinPBR',
         dark_col=(0.04, 0.04, 0.07, 1.0),
@@ -290,6 +432,18 @@ def make_obsidian_ruin_mat():
 
 
 def make_slate_roof_mat(name='SlateRoofPBR', dark_col=(0.09, 0.13, 0.18, 1.0), light_col=(0.20, 0.27, 0.35, 1.0)):
+    cc0 = make_cc0_box_pbr_mat(
+        name,
+        'slate_roof',
+        tex_scale=2.2,
+        tint_col=(0.45, 0.56, 0.72, 1.0),
+        tint_mix=0.52,
+        rough_min=0.40,
+        rough_max=0.70,
+        normal_strength=0.62,
+    )
+    if cc0 is not None:
+        return cc0
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -395,6 +549,18 @@ def make_forged_iron_mat():
 
 
 def make_timber_mat():
+    cc0 = make_cc0_box_pbr_mat(
+        'CharredTimberPBR',
+        'rough_timber',
+        tex_scale=2.4,
+        tint_col=(0.56, 0.40, 0.26, 1.0),
+        tint_mix=0.45,
+        rough_min=0.62,
+        rough_max=0.90,
+        normal_strength=0.55,
+    )
+    if cc0 is not None:
+        return cc0
     return make_weathered_stone_mat(
         'CharredTimberPBR',
         dark_col=(0.11, 0.07, 0.04, 1.0),
@@ -557,14 +723,19 @@ def build_sprite_contact_sheet(sprites_dir, kinds, out_png_path, cell_px=256):
         img = bpy.data.images.load(p, check_existing=False)
         w, h = img.size[0], img.size[1]
         arr = np.array(img.pixels[:], dtype=np.float32).reshape((h, w, 4))
+        if w != cell_px or h != cell_px:
+            # Clean box downsample (e.g. 384 or 512 -> 256) via bilinear step sampling
+            ys = np.linspace(0, h - 1, cell_px).astype(np.int32)
+            xs = np.linspace(0, w - 1, cell_px).astype(np.int32)
+            arr = arr[np.ix_(ys, xs)]
         row_top = idx // cols
         col = idx % cols
         # In Blender bottom-to-top pixels, visual top row is row_top=0 -> bottom slice index (rows-1-row_top)
         y0 = (rows - 1 - row_top) * cell_px
         x0 = col * cell_px
         alpha = arr[:, :, 3:4]
-        bg = sheet[y0:y0 + h, x0:x0 + w, :3]
-        sheet[y0:y0 + h, x0:x0 + w, :3] = arr[:, :, :3] * alpha + bg * (1.0 - alpha)
+        bg = sheet[y0:y0 + cell_px, x0:x0 + cell_px, :3]
+        sheet[y0:y0 + cell_px, x0:x0 + cell_px, :3] = arr[:, :, :3] * alpha + bg * (1.0 - alpha)
         bpy.data.images.remove(img)
 
     out_img = bpy.data.images.new('SpritePreviewSheet', width=sheet_w, height=sheet_h, alpha=True)

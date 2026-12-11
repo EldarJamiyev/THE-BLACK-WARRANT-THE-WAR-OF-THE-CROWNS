@@ -39,6 +39,7 @@ SCRATCH_DIR = os.environ.get('BW_SCRATCH_DIR', r'C:\Users\eldar\.gemini\antigrav
 DEM_PATH = os.environ.get('BW_DEM_4K', os.path.join(SCRATCH_DIR, 'world-dem-4096x2048.f32'))
 MASK_PATH = os.environ.get('BW_MASK_4K', os.path.join(SCRATCH_DIR, 'world-masks-4096x2048.rgba'))
 PBR_TEX_DIR = os.path.join(SCRATCH_DIR, 'pbr-cache', 'textures')
+PBR_ALT_DIR = os.path.join(SCRATCH_DIR, 'pbr_cache')
 PLATES_DIR = os.path.join(ROOT_DIR, 'assets', 'map-plates')
 HD_PLATES_DIR = os.path.join(PLATES_DIR, 'hd')
 
@@ -51,12 +52,19 @@ TILE_PX = 1024
 
 
 def load_pbr_tex(asset_id, kind='diffuse', colorspace='sRGB'):
-    for ext in ('.jpg', '.png'):
-        p = os.path.join(PBR_TEX_DIR, asset_id, f'{kind}{ext}')
-        if os.path.exists(p):
-            im = bpy.data.images.load(p, check_existing=True)
-            im.colorspace_settings.name = colorspace
-            return im
+    alt_names = [kind]
+    if kind == 'diffuse':
+        alt_names.append('diff')
+    elif kind == 'normal':
+        alt_names.append('nor_gl')
+    for base_dir in (PBR_TEX_DIR, PBR_ALT_DIR):
+        for nm in alt_names:
+            for ext in ('.jpg', '.png'):
+                p = os.path.join(base_dir, asset_id, f'{nm}{ext}')
+                if os.path.exists(p):
+                    im = bpy.data.images.load(p, check_existing=True)
+                    im.colorspace_settings.name = colorspace
+                    return im
     return None
 
 
@@ -112,19 +120,35 @@ def build_dem_images():
     return dem, masks, img_dem, img_biome
 
 
+def _smooth_2d(arr, passes=3):
+    cur = arr.copy()
+    for _ in range(passes):
+        p = np.pad(cur, ((1, 1), (1, 1)), mode='edge')
+        cur = (
+            p[1:-1, 1:-1] * 0.4 +
+            (p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]) * 0.15
+        )
+    return cur
+
+
 def build_hd_terrain_mesh(dem, masks):
-    # 2048x1024 geometry = 4x resolution over v2 mesh, giving razor-sharp valley/cliff relief
+    # 2048x1024 geometry = 4x resolution over v2 mesh, smoothed riverbeds eliminating black cliff-wall gouges
     gw, gh = 2048, 1024
     dem_ds = dem.reshape(gh, 2, gw, 2).mean(axis=(1, 3))
+    # Thermal spike damping on steep inland discontinuities while keeping jagged mountain ridges intact
+    dem_smooth = _smooth_2d(dem_ds, passes=1)
+    dem_ds = np.where(dem_ds >= 0.0, dem_ds * 0.72 + dem_smooth * 0.28, dem_ds)
+
     river_ds = masks[:, :, 1].astype(np.float32).reshape(gh, 2, gw, 2).mean(axis=(1, 3)) / 255.0
+    river_soft = _smooth_2d(river_ds, passes=4)
 
     xs = np.linspace(-WORLD_BU_W * 0.5, WORLD_BU_W * 0.5, gw, dtype=np.float32)
     ys = np.linspace(WORLD_BU_H * 0.5, -WORLD_BU_H * 0.5, gh, dtype=np.float32)
     gx, gy = np.meshgrid(xs, ys)
 
-    land_z = 0.010 + 0.022 * np.tanh(np.maximum(0.0, dem_ds) * 26.0) + np.power(np.clip(dem_ds, 0.0, 1.0), 1.12) * 0.74
+    land_z = 0.012 + 0.024 * np.tanh(np.maximum(0.0, dem_ds) * 24.0) + np.power(np.clip(dem_ds, 0.0, 1.0), 1.12) * 0.74
     sea_z = dem_ds * 0.14
-    gz = np.where(dem_ds >= 0.0, land_z, sea_z) - river_ds * 0.026
+    gz = np.where(dem_ds >= 0.0, land_z - river_soft * 0.0045, sea_z)
 
     verts = np.stack([gx, gy, gz], axis=-1).reshape(-1, 3).astype(np.float32)
 
@@ -196,12 +220,20 @@ def build_hd_relief_material(img_dem, img_biome):
     sep_bio = nodes.new('ShaderNodeSeparateColor')
     links.new(biome_node.outputs['Color'], sep_bio.inputs['Color'])
 
-    # Sample CC0 Poly Haven photogrammetry textures for true stone/meadow/forest/steppe/snow surface detail
-    c_meadow, _ = sample_tiled_pbr(nt, tc, 'aerial_grass_rock', (48.0, 24.0))
-    c_forest, _ = sample_tiled_pbr(nt, tc, 'forrest_ground_01', (56.0, 28.0))
-    c_rock, n_rock = sample_tiled_pbr(nt, tc, 'aerial_rocks_02', (44.0, 22.0))
+    # Sample CC0 Poly Haven photogrammetry textures across pbr-cache & pbr_cache
+    c_meadow, _ = sample_tiled_pbr(nt, tc, 'meadow_grass', (54.0, 27.0))
+    if not c_meadow:
+        c_meadow, _ = sample_tiled_pbr(nt, tc, 'aerial_grass_rock', (48.0, 24.0))
+    c_forest, _ = sample_tiled_pbr(nt, tc, 'forest_floor', (58.0, 29.0))
+    if not c_forest:
+        c_forest, _ = sample_tiled_pbr(nt, tc, 'forrest_ground_01', (56.0, 28.0))
+    c_rock, n_rock = sample_tiled_pbr(nt, tc, 'cliff_rock', (48.0, 24.0))
+    if not c_rock:
+        c_rock, n_rock = sample_tiled_pbr(nt, tc, 'aerial_rocks_02', (44.0, 22.0))
     c_steppe, _ = sample_tiled_pbr(nt, tc, 'coast_sand_01', (42.0, 21.0))
-    c_snow, _ = sample_tiled_pbr(nt, tc, 'snow_02', (52.0, 26.0))
+    c_snow, _ = sample_tiled_pbr(nt, tc, 'snow_crust', (56.0, 28.0))
+    if not c_snow:
+        c_snow, _ = sample_tiled_pbr(nt, tc, 'snow_02', (52.0, 26.0))
 
     # Fallback ramps if any photo missing
     ramp_sea = nodes.new('ShaderNodeValToRGB')

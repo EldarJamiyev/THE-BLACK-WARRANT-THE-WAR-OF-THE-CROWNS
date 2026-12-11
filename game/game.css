@@ -4196,3 +4196,105 @@ body[data-state="paused"] #gameShell {
     align-items: stretch;
   }
 }
+
+@media (max-width: 960px) {
+  .feedback-banner {
+    top: 112px;
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+/* 5-Bus Audio Mixer & 40-Track Chronicle Modal */
+.mixer-now-playing {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  background: linear-gradient(125deg, #161b26, #11151d);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+
+.mixer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .mixer-grid { grid-template-columns: 1fr; }
+}
+
+.mixer-card {
+  padding: 12px;
+  background: #10141c;
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+}
+
+.mixer-slider-row {
+  display: grid;
+  grid-template-columns: 132px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.mixer-slider-row input[type="range"] {
+  accent-color: var(--gold);
+  width: 100%;
+}
+
+.mixer-track-list {
+  display: grid;
+  gap: 5px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.mixer-track-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: #0e1219;
+  border: 1px solid var(--border-hairline);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.mixer-track-row:hover,
+.mixer-track-row.active {
+  background: #232018;
+  border-color: var(--gold);
+}
+
+.mixer-track-row strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--gold-bright);
+}
+
+.mixer-track-row small {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.mixer-mood-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  color: var(--gold);
+  flex-shrink: 0;
+}

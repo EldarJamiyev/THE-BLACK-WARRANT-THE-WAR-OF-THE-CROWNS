@@ -33,6 +33,7 @@ from blender_studio_lib import (
     add_shadow_catcher_plane,
     add_isometric_sprite_camera,
     apply_bevel,
+    make_cc0_box_pbr_mat,
     make_weathered_stone_mat,
     make_dark_basalt_mat,
     make_slate_roof_mat,
@@ -310,18 +311,33 @@ def build_prop(kind, mats):
         return normalize_and_ground_objects(objs, target_extent=1.64)
 
     elif kind == 'hamlet-village':
+        bm_earth = bmesh.new()
         bm_stone = bmesh.new()
         bm_timber = bmesh.new()
         bm_roof = bmesh.new()
-        bm_ember = bmesh.new()
-        add_cyl(bm_stone, (0.0, 0.0, 0.03), 0.78, 0.74, 0.06, segs=12)
-        for hx, hy, sx, sy, rz in [(-0.34, 0.18, 0.42, 0.30, 0.14), (0.30, 0.24, 0.38, 0.28, -0.24), (-0.08, -0.34, 0.46, 0.30, 0.05)]:
-            add_box(bm_timber, (hx, hy, 0.18), (sx, sy, 0.24), rot_z=rz)
-            add_gable_roof(bm_roof, (hx, hy, 0.30), (sx + 0.08, sy + 0.08, 0.19), rot_z=rz)
-        add_cyl(bm_stone, (0.42, -0.22, 0.18), 0.13, 0.13, 0.20, segs=10)
-        add_cyl(bm_roof, (0.42, -0.22, 0.34), 0.16, 0.03, 0.14, segs=10)
-        add_box(bm_ember, (0.05, 0.0, 0.10), (0.08, 0.08, 0.08))
-        for name, bm, mat in [('Stone', bm_stone, mats['stone']), ('Timber', bm_timber, mats['timber']), ('Roof', bm_roof, mats['roof']), ('Hearth', bm_ember, mats['ember'])]:
+        bm_wheat = bmesh.new()
+        # Irregular cobble green yard (replaces geometric octagon disc & bright orange block)
+        for ox, oy, rx in [(-0.22, 0.14, 0.44), (0.24, 0.12, 0.42), (0.0, -0.22, 0.46)]:
+            add_cyl(bm_earth, (ox, oy, 0.015), rx, rx * 0.94, 0.03, segs=12)
+        for hx, hy, sx, sy, rz in [
+            (-0.36, 0.22, 0.44, 0.30, 0.16),
+            (0.32, 0.24, 0.38, 0.28, -0.26),
+            (-0.14, -0.34, 0.48, 0.32, 0.06),
+            (0.38, -0.20, 0.28, 0.24, 0.34),
+        ]:
+            add_box(bm_stone, (hx, hy, 0.08), (sx + 0.04, sy + 0.04, 0.08), rot_z=rz)
+            add_box(bm_timber, (hx, hy, 0.19), (sx, sy, 0.18), rot_z=rz)
+            add_gable_roof(bm_roof, (hx, hy, 0.28), (sx + 0.09, sy + 0.09, 0.20), rot_z=rz)
+            # Stone chimney
+            add_box(bm_stone, (hx + sx * 0.22, hy, 0.34), (0.08, 0.08, 0.22), rot_z=rz)
+        # Village stone draw-well & wheat cart in square
+        add_cyl(bm_stone, (0.04, 0.02, 0.09), 0.12, 0.11, 0.12, segs=10)
+        add_gable_roof(bm_roof, (0.04, 0.02, 0.22), (0.18, 0.16, 0.09))
+        add_cyl(bm_wheat, (-0.36, -0.10, 0.09), 0.12, 0.04, 0.12, segs=8)
+        for name, bm, mat in [
+            ('Yard', bm_earth, mats['earth']), ('Stone', bm_stone, mats['stone']),
+            ('Timber', bm_timber, mats['timber']), ('Roof', bm_roof, mats['roof']), ('Hay', bm_wheat, mats['wheat']),
+        ]:
             m = bpy.data.meshes.new(f'{kind}_{name}')
             bm.to_mesh(m)
             bm.free()
@@ -330,7 +346,7 @@ def build_prop(kind, mats):
             bpy.context.collection.objects.link(o)
             apply_bevel(o, width=0.005, segments=1)
             objs.append(o)
-        return normalize_and_ground_objects(objs, target_extent=1.58)
+        return normalize_and_ground_objects(objs, target_extent=1.62)
 
     elif kind == 'mine-camp':
         imp = import_cc0_model('boulder_01', offset=(0.14, 0.22, 0.0), scale=0.82, rot_z=0.5)
@@ -343,7 +359,7 @@ def build_prop(kind, mats):
         add_box(bm_timber, (-0.18, -0.44, 0.04), (0.48, 0.04, 0.03), rot_z=0.2)
         add_box(bm_iron, (-0.42, -0.46, 0.14), (0.24, 0.16, 0.14), rot_z=0.2)
         add_cyl(bm_ember, (0.36, -0.34, 0.12), 0.10, 0.05, 0.14, segs=8)
-        for name, bm, mat in [('Timber', bm_timber, mats['timber']), ('Iron', bm_iron, mats['iron']), ('Forge', bm_ember, mats['ember'])]:
+        for name, bm, mat in [('Timber', bm_timber, mats['timber']), ('Iron', bm_iron, mats['dark_iron']), ('Forge', bm_ember, mats['ember'])]:
             m = bpy.data.meshes.new(f'{kind}_{name}')
             bm.to_mesh(m)
             bm.free()
@@ -367,7 +383,7 @@ def build_prop(kind, mats):
         # Draft yoke & barrels
         add_box(bm_timber, (0.58, 0.0, 0.18), (0.36, 0.06, 0.05))
         add_cyl(bm_timber, (0.48, 0.14, 0.22), 0.11, 0.11, 0.26, segs=8, rot_x=math.pi * 0.5)
-        for name, bm, mat in [('Timber', bm_timber, mats['timber']), ('Canvas', bm_canvas, mats['canvas']), ('Iron', bm_iron, mats['iron'])]:
+        for name, bm, mat in [('Timber', bm_timber, mats['timber']), ('Canvas', bm_canvas, mats['canvas']), ('Iron', bm_iron, mats['dark_iron'])]:
             m = bpy.data.meshes.new(f'{kind}_{name}')
             bm.to_mesh(m)
             bm.free()
@@ -408,7 +424,7 @@ def build_prop(kind, mats):
         for bx in (-0.08, 0.14, 0.34):
             add_cyl(bm_cargo, (bx, -0.05, 0.24), 0.08, 0.08, 0.16, segs=10)
             add_box(bm_canvas, (bx, 0.08, 0.23), (0.16, 0.12, 0.12))
-        for name, bm, mat in [('Hull', bm_timber, mats['timber']), ('Cargo', bm_cargo, mats['gold']), ('Sack', bm_canvas, mats['canvas'])]:
+        for name, bm, mat in [('Hull', bm_timber, mats['timber']), ('Cargo', bm_cargo, mats['cargo_wood']), ('Sack', bm_canvas, mats['canvas'])]:
             m = bpy.data.meshes.new(f'{kind}_{name}')
             bm.to_mesh(m)
             bm.free()
@@ -428,7 +444,7 @@ def main():
     setup_agx_studio(samples=24, use_transparent=True, fmt='PNG', contrast_look=True)
     add_three_point_sprite_lights()
     add_shadow_catcher_plane(size=10.0)
-    add_isometric_sprite_camera(ortho_scale=2.55, pitch_deg=40.0, yaw_deg=45.0, target_z=0.45)
+    add_isometric_sprite_camera(ortho_scale=2.92, pitch_deg=40.0, yaw_deg=45.0, target_z=0.50)
 
     mats = {
         'stone': make_weathered_stone_mat(),
@@ -436,13 +452,21 @@ def main():
         'roof': make_slate_roof_mat(),
         'gold': make_forged_gold_mat(),
         'iron': make_forged_iron_mat(),
+        'dark_iron': make_cc0_box_pbr_mat('DarkMineIronCC0', 'cliff_rock', tex_scale=2.6, tint_col=(0.24, 0.25, 0.28, 1.0), tint_mix=0.65, rough_min=0.45, rough_max=0.68)
+            or make_dark_basalt_mat(),
+        'cargo_wood': make_cc0_box_pbr_mat('CargoGoldOakCC0', 'rough_timber', tex_scale=2.2, tint_col=(0.68, 0.56, 0.28, 1.0), tint_mix=0.42)
+            or make_timber_mat(),
         'timber': make_timber_mat(),
         'banner': make_banner_cloth_mat(),
         'ember': make_ember_glow_mat(),
-        'pine': make_foliage_mat('PineNeedlePBR', (0.04, 0.11, 0.05, 1.0), (0.11, 0.24, 0.10, 1.0), scale=22.0),
-        'oak': make_foliage_mat('OakCanopyPBR', (0.06, 0.14, 0.05, 1.0), (0.16, 0.28, 0.11, 1.0), scale=16.0),
-        'snow': make_foliage_mat('SnowCapPBR', (0.68, 0.74, 0.80, 1.0), (0.94, 0.96, 1.0, 1.0), scale=14.0),
-        'earth': make_weathered_stone_mat('BogEarthPBR', dark_col=(0.10, 0.08, 0.06, 1.0), light_col=(0.24, 0.20, 0.14, 1.0), scale=14.0, bump_strength=0.35),
+        'pine': make_cc0_box_pbr_mat('PineNeedleCC0', 'meadow_grass', tex_scale=2.4, tint_col=(0.45, 0.62, 0.42, 1.0), tint_mix=0.42)
+            or make_foliage_mat('PineNeedlePBR', (0.04, 0.11, 0.05, 1.0), (0.11, 0.24, 0.10, 1.0), scale=22.0),
+        'oak': make_cc0_box_pbr_mat('OakCanopyCC0', 'forest_floor', tex_scale=2.2, tint_col=(0.56, 0.72, 0.44, 1.0), tint_mix=0.45)
+            or make_foliage_mat('OakCanopyPBR', (0.06, 0.14, 0.05, 1.0), (0.16, 0.28, 0.11, 1.0), scale=16.0),
+        'snow': make_cc0_box_pbr_mat('SnowCapCC0', 'snow_crust', tex_scale=2.2, tint_col=(0.94, 0.96, 1.0, 1.0), tint_mix=0.16)
+            or make_foliage_mat('SnowCapPBR', (0.68, 0.74, 0.80, 1.0), (0.94, 0.96, 1.0, 1.0), scale=14.0),
+        'earth': make_cc0_box_pbr_mat('BogEarthCC0', 'marsh_mud', tex_scale=2.0, tint_col=(0.58, 0.52, 0.42, 1.0), tint_mix=0.32)
+            or make_weathered_stone_mat('BogEarthPBR', dark_col=(0.10, 0.08, 0.06, 1.0), light_col=(0.24, 0.20, 0.14, 1.0), scale=14.0, bump_strength=0.35),
         'wheat': make_weathered_stone_mat('CropWheatPBR', dark_col=(0.26, 0.24, 0.10, 1.0), light_col=(0.56, 0.46, 0.18, 1.0), scale=26.0, bump_strength=0.30),
         'canvas': make_banner_cloth_mat('CanvasPBR', base_col=(0.48, 0.43, 0.34, 1.0), hi_col=(0.68, 0.62, 0.50, 1.0)),
     }
@@ -464,7 +488,7 @@ def main():
                 bpy.data.objects.remove(o, do_unlink=True)
         print(f'Rendered prop sprite: {kind}.png')
 
-    sheet_path = os.path.join(SCRATCH_DIR, 'preview_props_sheet.png')
+    sheet_path = os.path.join(SCRATCH_DIR, 'preview_props_v3.png')
     build_sprite_contact_sheet(PROPS_DIR, PROP_KINDS, sheet_path, cell_px=256)
     print(f'Baked 11 prop sprites + contact sheet in {time.time() - t0:.1f}s -> {sheet_path}')
 
