@@ -96,7 +96,7 @@ The surviving regional powers develop into distinct empires. The chapter follows
 
 - **Current location:** Part I, Chapter I, Installment 2.
 - **Published Chapter I installments:** 01 — The Measure House; 02 — The River Remembers.
-- **Verified expanded narrative in this chapter:** 7,648 words in Installment 1; Installment 2 is committed as a separate sequential source file. The full DOCX has not yet been reconciled with these Markdown installments, so no total-book progress figure is claimed.
+- **Verified expanded narrative in this chapter:** 7,648 words in Installment 1 and 5,919 words in Installment 2, for **13,567 words** across the two committed installments. The full DOCX has not yet been reconciled with these Markdown installments, so no total-book progress figure is claimed.
 - **Current narrative task:** continue Chapter I through the first resistance season; deepen the forest, highland and religious communities; follow the defector network; develop the eleven-winter coalition through distinct campaigns, failures, negotiations and losses.
 - **No final-book word count is claimed here.** Existing DOCX material has not yet been reconciled line-by-line with this expanded Markdown source, so it is not counted as verified expanded-manuscript progress.
 
