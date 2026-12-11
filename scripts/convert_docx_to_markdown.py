@@ -93,7 +93,10 @@ def convert(source, output):
             parts += [f"- {Path(n).name} (original package path: {n})" for n in media]
         source_strings = []
         for filename in xml_names:
-            try: source_strings.append(text_of(ET.fromstring(zf.read(filename))))
+            try:
+                root = ET.fromstring(zf.read(filename))
+                paragraphs = [text_of(p) for p in root.iter(q("p"))]
+                source_strings.append("\n".join(paragraphs) if paragraphs else text_of(root))
             except ET.ParseError: pass
         source_text = "\n".join(source_strings)
         markdown = "\n\n".join(parts).rstrip() + "\n"
