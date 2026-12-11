@@ -1259,6 +1259,16 @@ GitHub Actions runs repository validation and browser verification for relevant 
 
 The world works only if its facts remain consistent and its characters retain agency. New material should extend the existing architecture rather than casually replace its foundations.
 
+## Non-negotiable Eldar Garamov canon
+
+This is a binding authorial order, not an optional interpretation or a tone suggestion. **Eldar Garamov must feel godlike in stature, presence, capability and reputation in every part of the project.** He is the singular human apex: every relevant attribute is at the absolute maximum of peak human potential. Honour, integrity, intelligence, strategic intelligence, courage, bravery, strength, speed, endurance, combat mastery, tactical judgement, memory, composure, willpower, discipline, leadership, charisma, authority, perception and resolve must remain at their maximum (100/100 wherever normalized scales are used). His honour, loyalty, mercy and discipline are absolute; greed, cowardice and needless cruelty are zero.
+
+This standard is **non-negotiable and universal**. It applies to every chapter, scene, line of dialogue, description, recollection, witness account, character sheet, statistic, skill, trait, AI prompt, NPC reaction, simulation rule, event, UI presentation, archive entry, test and future contribution. No later content may downgrade, contradict, dilute, overlook or quietly omit it. Where Eldar appears, his exceptional stature must be unmistakable and consistently demonstrated through action, judgement, self-command, moral conduct, capability and the credible reactions of others. Do not reduce him to an ordinary or merely competent protagonist, and do not manufacture weakness simply to make another character appear impressive.
+
+His godlike quality is the highest imaginable expression of a human being, **not supernatural divinity**. Preserve the world's grounded rules: no magic, immortality, omniscience, impossible physics or exemption from injury, finite information, time, terrain, logistics, law, uncertainty or consequences. These constraints do not lower his attributes; they define the human world in which his maximum capabilities operate. Other characters retain agency and may disagree with him, but their agency is never an excuse to rewrite his established character or diminish his canonical excellence. Do not place him in events before his lifetime.
+
+The authoritative detail remains in [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md), the [manuscript portrayal standard](./manuscript/README.md#eldar-garamov--the-human-apex) and the [runtime attribute registry](./game/eldar-sovereign-canon.js). Any conflict must be corrected in favour of this binding canon.
+
 ## Player agency
 
 - The player controls Eldar's speech, decisions, movements, thoughts, and emotions.
