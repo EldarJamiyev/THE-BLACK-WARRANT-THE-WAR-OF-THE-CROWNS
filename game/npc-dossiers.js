@@ -7,6 +7,7 @@
 
 import { CANON_CHARACTERS, EXTENDED_ART_ASSETS, CHARACTER_28_ART_ASSETS } from './canon-data.js';
 import { getCharacterPoliticalProfile } from './political-registry.js';
+import { applyEldarSovereignCanon, ELDAR_SOVEREIGN_AI_CONTEXT } from './eldar-sovereign-canon.js';
 
 export const REGIONAL_LEADERS_12 = [
   {
@@ -169,13 +170,13 @@ export const REGIONAL_LEADERS_12 = [
 
 export const VOICE_PROFILES = Object.freeze({
   eldar_garamov: {
-    toneTag: 'Iron Sovereign',
+    toneTag: 'The Unconquered Iron Sovereign',
     pitchHz: 112,
-    voice: 'Measured, dry, authoritative; weighs Compact pillars and winter grain before drawing steel.',
+    voice: 'Quietly commanding, lucid, composed, and unmistakably formidable; a peak-human strategist and warrior whose honour and authority are beyond question. He weighs the whole field, sees the decisive line, and speaks without needing to raise his voice.',
     vocabulary: 'Compact, pillars, weighbill, cadre, charter, jurisdiction',
     openerAction: '*rests a gloved hand on the basalt ledger map beside Nightfall\'s sheath, eyes steady on the winter barometer*',
-    openerLine: 'Every pass is measured, every ration counted. Speak to the facts on the table.',
-    redLines: 'Never slaughters civilians; never surrenders independent Black Banner command.',
+    openerLine: 'I have weighed the road, the men, the law, and the cost. Put the truth before me; I will decide what must be done.',
+    redLines: 'Absolute honour: never betrays a sworn oath, targets civilians, abuses the powerless, or surrenders the Black Banner’s lawful independence.',
     fears: 'A fragmented winter famine breaking Blackthorne.',
     rivalries: 'King Rovan III (frontier friction), Queen Isolde (presumptive summons)',
     politicalGoal: 'Preserve Garamov sovereignty while forcing a lawful continental settlement.'
@@ -1468,6 +1469,7 @@ export function resolveCharacterVoiceCast({ characterId = 'narrator', voiceRole 
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;
+  character = applyEldarSovereignCanon(character);
   const p = character.personality || {};
   const custom = VOICE_PROFILES[character.id] || {};
   const exposeSecret = Boolean(simState?.politics?.veiledCourtExposed);
@@ -1487,6 +1489,7 @@ export function getFullCharacterProfile(character, simState = null) {
 
   return {
     ...character,
+    ...(character.id === 'eldar_garamov' ? { sovereignCanon: ELDAR_SOVEREIGN_AI_CONTEXT, attributes: character.attributes } : {}),
     gender,
     toneTag: custom.toneTag || 'Compact Envoy',
     pitchHz: custom.pitchHz || (gender === 'female' ? 196 : 124),
