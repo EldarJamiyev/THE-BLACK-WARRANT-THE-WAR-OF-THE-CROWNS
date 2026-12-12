@@ -327,6 +327,8 @@ Varo looked at her. "And who decides that?"
 
 "Then let the command ask them."
 
+---
+
 The next morning, the command did.
 
 Vey met the charcoal burners on the lower track. He brought no soldiers beyond the two who accompanied him as a matter of office. He had read the previous report and knew that a show of force would produce a short answer and a long shortage.
@@ -738,6 +740,8 @@ Dena nodded.
 "I will not."
 
 She left with the corrected animal record and no news of her husband.
+
+---
 
 Vey watched the door close.
 
