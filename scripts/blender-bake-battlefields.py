@@ -46,7 +46,7 @@ OUT_DIR = os.path.join(ROOT_DIR, 'assets', 'battlefields')
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(SCRATCH_DIR, exist_ok=True)
 
-BATTLE_W_PX, BATTLE_H_PX = 1600, 1000
+BATTLE_W_PX, BATTLE_H_PX = 2048, 1280
 SPAN_X, SPAN_Y = 16.0, 10.0
 
 
@@ -590,14 +590,23 @@ def bake_walled_siege():
     stone = make_weathered_stone_mat()
     basalt = make_dark_basalt_mat()
     timber = make_timber_mat()
-    banner = make_banner_cloth_mat()
+    obsidian_cloth = make_weathered_stone_mat(
+        'BlackBannerPavilionCloth',
+        dark_col=(0.022, 0.025, 0.032, 1.0),
+        light_col=(0.055, 0.062, 0.075, 1.0),
+        scale=12.0,
+        bump_strength=0.22
+    )
+    iron = make_forged_iron_mat()
     gold = make_forged_gold_mat()
     ember = make_ember_glow_mat()
 
-    bm_st, bm_ba, bm_ti, bm_bn, bm_gd, bm_em = bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new()
+    bm_st, bm_ba, bm_ti, bm_pv, bm_ir, bm_gd, bm_em = (
+        bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new()
+    )
     # Curtain wall aligned with col 24 (x = 960/1600 -> +1.6 BU in Blender [-8..+8])
     wall_x = 1.6
-    # Three unbroken wall stretches (world y top +5..+2.2, +1.0..-1.0, -2.2..-5.0) with breaches around +1.6 and -1.6
+    # Three unbroken wall stretches (world y top +5..+2.2, +1.0..-1.0, -2.2..-5.0) with multi-stone breaches around +1.6 and -1.6
     for y0, y1 in [(2.25, 5.0), (-1.0, 1.0), (-5.0, -2.25)]:
         cy = (y0 + y1) * 0.5
         hlen = y1 - y0
@@ -607,26 +616,45 @@ def bake_walled_siege():
             add_box(bm_st, (wall_x - 0.24, my, 0.86), (0.14, 0.18, 0.14))
             add_box(bm_st, (wall_x + 0.24, my, 0.86), (0.14, 0.18, 0.14))
 
-    # Bastion flank towers along wall
+    # Bastion flank towers along wall with iron-ringed corner braziers
     for ty in (4.3, 0.0, -4.3):
-        add_cyl(bm_ba, (wall_x, ty, 0.48), 0.52, 0.48, 0.96, segs=10)
-        add_cyl(bm_st, (wall_x, ty, 1.02), 0.54, 0.54, 0.12, segs=10)
+        add_cyl(bm_ba, (wall_x, ty, 0.48), 0.52, 0.48, 0.96, segs=12)
+        add_cyl(bm_st, (wall_x, ty, 1.02), 0.54, 0.54, 0.12, segs=12)
+        add_cyl(bm_ir, (wall_x - 0.30, ty, 1.14), 0.10, 0.14, 0.16, segs=8)
+        add_cyl(bm_em, (wall_x - 0.30, ty, 1.24), 0.08, 0.04, 0.10, segs=8)
 
-    # Siege timber fascines / gabions & sapper trench props at x = 0.85
-    for py in np.linspace(-3.0, 3.0, 14):
-        add_cyl(bm_ti, (0.52, py, 0.14), 0.09, 0.09, 0.28, segs=8)
+    # Sapper gabion wickerwork trench parapets (x = 0.52) & angled timber siege mantlets (x = -0.35)
+    for py in np.linspace(-3.2, 3.2, 18):
+        add_cyl(bm_ti, (0.52, py, 0.16), 0.10, 0.10, 0.32, segs=10)
+        add_cyl(bm_st, (0.52, py, 0.28), 0.07, 0.07, 0.08, segs=8)
+    for py in (-2.4, -1.2, 0.0, 1.2, 2.4):
+        # Heavy oak siege mantlet shield & rear A-frame braces
+        add_box(bm_ti, (-0.35, py, 0.28), (0.12, 0.86, 0.54), rot_z=0.05 if py >= 0 else -0.05)
+        add_box(bm_ir, (-0.28, py, 0.28), (0.04, 0.84, 0.08), rot_z=0.05 if py >= 0 else -0.05)
+        add_box(bm_ti, (-0.56, py - 0.26, 0.16), (0.38, 0.08, 0.08))
+        add_box(bm_ti, (-0.56, py + 0.26, 0.16), (0.38, 0.08, 0.08))
 
-    # Royal command siege pavilions & camp braziers on western edge (-6.2)
-    for py, sz in [(-3.4, 0.62), (3.4, 0.56)]:
-        add_cyl(bm_bn, (-6.2, py, 0.26), sz * 0.78, sz * 0.78, 0.36, segs=8)
-        add_cyl(bm_bn, (-6.2, py, 0.54), sz * 0.84, 0.04, 0.32, segs=8)
-        add_cyl(bm_gd, (-6.2, py, 0.72), 0.03, 0.03, 0.24, segs=6)
-        add_cyl(bm_em, (-5.4, py * 0.85, 0.12), 0.13, 0.06, 0.14, segs=8)
+    # Obsidian-and-Gold Black Banner Command Pavilions (rectangular pitched-ridge war tents, zero pink cones!)
+    for px, py, pw, pl in [(-6.15, -3.25, 1.18, 1.56), (-6.15, 3.25, 1.05, 1.38), (-5.35, 0.0, 0.92, 1.22)]:
+        # Main obsidian canvas walls + pitched roof ridge
+        add_box(bm_pv, (px, py, 0.22), (pw, pl, 0.42))
+        add_box(bm_pv, (px, py, 0.48), (pw * 0.72, pl * 0.96, 0.20))
+        add_box(bm_pv, (px, py, 0.62), (pw * 0.36, pl * 0.92, 0.14))
+        # Burnished gold ridge bar & twin mast finials
+        add_box(bm_gd, (px, py, 0.72), (0.09, pl * 0.98, 0.06))
+        for fy in (-pl * 0.44, pl * 0.44):
+            add_cyl(bm_gd, (px, py + fy, 0.86), 0.035, 0.025, 0.28, segs=8)
+        # Corner timber guy-stakes & iron watch braziers
+        for sx in (-pw * 0.62, pw * 0.62):
+            for sy in (-pl * 0.56, pl * 0.56):
+                add_cyl(bm_ti, (px + sx, py + sy, 0.12), 0.035, 0.025, 0.24, segs=6)
+        add_cyl(bm_ir, (px + pw * 0.78, py, 0.14), 0.12, 0.16, 0.22, segs=8)
+        add_cyl(bm_em, (px + pw * 0.78, py, 0.26), 0.09, 0.05, 0.12, segs=8)
 
     for name, bm, m in [
         ('SiegeStone', bm_st, stone), ('SiegeBasalt', bm_ba, basalt),
-        ('SiegeTimber', bm_ti, timber), ('SiegeTents', bm_bn, banner),
-        ('SiegeFinials', bm_gd, gold), ('SiegeFires', bm_em, ember),
+        ('SiegeTimber', bm_ti, timber), ('SiegePavilions', bm_pv, obsidian_cloth),
+        ('SiegeIron', bm_ir, iron), ('SiegeFinials', bm_gd, gold), ('SiegeFires', bm_em, ember),
     ]:
         mesh = bpy.data.meshes.new(name)
         bm.to_mesh(mesh)
@@ -637,11 +665,11 @@ def bake_walled_siege():
         if 'Fires' not in name:
             apply_bevel(o, width=0.009, segments=2)
 
-    # Rubble masonry debris in the two breaches (y = +1.6 and y = -1.6)
+    # Multi-stone shattered masonry breaches (y = +1.6 and y = -1.6) with fractured merlons & rubble apron
     rubble = []
     for by in (1.6, -1.6):
-        for k in range(18):
-            rubble.append((wall_x + ((k % 5) - 2) * 0.22, by + ((k % 4) - 1.5) * 0.26, 0.14, 0.11 + (k % 3) * 0.05))
+        for k in range(28):
+            rubble.append((wall_x + ((k % 7) - 3) * 0.20, by + ((k % 5) - 2) * 0.24, 0.14 + (k % 2) * 0.05, 0.10 + (k % 4) * 0.045))
     add_scree_boulders(rubble, stone)
 
     bpy.context.scene.render.filepath = os.path.join(OUT_DIR, 'walled-siege.webp')
@@ -650,7 +678,7 @@ def bake_walled_siege():
 
 def stitch_battle_preview():
     files = ['frostgate-pass.webp', 'blackfen-bridge.webp', 'valedorn-field.webp', 'walled-siege.webp']
-    cw, ch = 800, 500
+    cw, ch = BATTLE_W_PX // 2, BATTLE_H_PX // 2
     sheet = np.zeros((ch * 2, cw * 2, 4), dtype=np.float32)
     for idx, fname in enumerate(files):
         p = os.path.join(OUT_DIR, fname)
@@ -668,7 +696,7 @@ def stitch_battle_preview():
 
     out = bpy.data.images.new('BattlePreview', width=cw * 2, height=ch * 2, alpha=True)
     out.pixels.foreach_set(sheet.ravel())
-    out.filepath_raw = os.path.join(SCRATCH_DIR, 'preview_battlefields_v3.png')
+    out.filepath_raw = os.path.join(SCRATCH_DIR, 'preview_battlefields_v5_2k.png')
     out.file_format = 'PNG'
     out.save()
     bpy.data.images.remove(out)
@@ -681,7 +709,7 @@ def main():
     bake_valedorn_field()
     bake_walled_siege()
     stitch_battle_preview()
-    print(f'Baked all 4 Pure-2D 1600x1000 Blender PBR battlefields in {time.time() - t0:.1f}s.')
+    print(f'Baked all 4 Pure-2D {BATTLE_W_PX}x{BATTLE_H_PX} Blender PBR battlefields in {time.time() - t0:.1f}s.')
 
 
 if __name__ == '__main__':

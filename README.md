@@ -669,10 +669,10 @@ Central event cards in the extended archive include the Great Gathering of Crown
 
 # The world map and geographic scale
 
-The project contains two related mapping experiences:
+The project contains two synchronized mapping experiences sharing the same `16,384 × 8,192` canonical coordinate plane:
 
-1. **The reader-facing World Atlas** in the interactive archive, with political layers, named places, routes, and dossiers.
-2. **The game world map**, a larger Canvas2D simulation surface used by the strategy campaign.
+1. **The unified reader-facing World Atlas** (`black_warrant_fandom_ultimate.html#worldmap`), layering the baked Blender relief plates beneath interactive SVG polity boundaries, all **18** Catmull-Rom continental watersheds, **120** canonical seats, **190** canonical routes, **1,010** Story Card references, and direct `?focus=<seat>` links into the live campaign.
+2. **The game world map** (`game.html`), a high-resolution Canvas2D simulation surface with 3-tier road cartography, glacial northern sea-lochs, parchment copperplate optics, and **17** architectural miniatures.
 
 <div align="center">
   <img src="./assets/art/locations/valedorn.webp" alt="Valedorn, the High Capital" width="32%">
@@ -689,12 +689,15 @@ The project contains two related mapping experiences:
 | Spatial partition | **32 × 16 = 512 chunks** |
 | Typed world-location records | **24,000** |
 | Navigable strategic & regional locations | **1,080** (`120` canonical seats + `960` generated regional sites; `0` generated inside Garamov Domain) |
-| Typed corridor records | **2,110** continental links (`190` core canonical corridors) |
+| Typed corridor records | **2,110** continental links (`190` core canonical corridors across 3 visual road tiers) |
+| Continental watersheds | **18** smooth Catmull-Rom meandering rivers (`64–96` points each) |
+| Architectural 2D miniatures | **17** baked isometric sprites (`assets/sprites/architectural/`) |
 | Registered political entities | **13** (`68` regions · `420` counties) |
+| Story Cards indexed | **1,010** (`10` core + `1,000` extended) |
 | Terrain classes | **10** |
 | Skeld archipelago | **38 islands** |
 
-The **24,000** typed world records are not 24,000 named cities—they pack spatial terrain, elevation, polity, and chunk occupancy across the 16,384 × 8,192 world surface into compact `TypedArray` buffers. Over that continental field sits the navigable A* graph of **1,080** settlements and holdings (`120` illustrated canonical core seats plus `960` deterministic outer-realm regional sites—explicitly keeping `0` generated sites inside Eldar Garamov's surveyed `18,240 km²` Garamov Domain) linked by **2,110** road, river, pass, and maritime corridors (built atop the **190** core canonical corridors).
+The **24,000** typed world records are not 24,000 named cities—they pack spatial terrain, elevation, polity, and chunk occupancy across the 16,384 × 8,192 world surface into compact `TypedArray` buffers. Over that continental field sits the navigable A* graph of **1,080** settlements and holdings (`120` illustrated canonical core seats plus `960` deterministic outer-realm regional sites—explicitly keeping `0` generated sites inside Eldar Garamov's surveyed `18,240 km²` Garamov Domain) linked by **2,110** road, river, pass, and maritime corridors (built atop the **190** core canonical corridors) and traversed by **18** subdivided meandering watersheds.
 
 The world generator uses a deterministic seed and a terrain heightfield. Its terrain vocabulary includes tundra, alpine peaks, highland passes, fertile plains, marsh causeways, ancient forest, river valleys, open steppe, coastal sea, and ruined wastes.
 

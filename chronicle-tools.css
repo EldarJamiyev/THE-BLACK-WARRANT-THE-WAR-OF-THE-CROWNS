@@ -138,3 +138,9 @@
 .portrait-art.portrait-fallback-only:after{display:none}
 .portrait-note{z-index:2;max-width:calc(100% - 14px);letter-spacing:.1em;backdrop-filter:blur(8px)}
 .card-character .portrait-card{aspect-ratio:3/4}
+.ct-table-wrap,.ct-output,.ct-panel,.ct-list,.ct-timeline{scrollbar-width:thin;scrollbar-color:#7c673f #0f141c}
+.ct-table-wrap::-webkit-scrollbar,.ct-output::-webkit-scrollbar,.ct-panel::-webkit-scrollbar,.ct-list::-webkit-scrollbar,.ct-timeline::-webkit-scrollbar{width:7px;height:7px}
+.ct-table-wrap::-webkit-scrollbar-track,.ct-output::-webkit-scrollbar-track,.ct-panel::-webkit-scrollbar-track,.ct-list::-webkit-scrollbar-track,.ct-timeline::-webkit-scrollbar-track{background:#0f141c;border-radius:4px}
+.ct-table-wrap::-webkit-scrollbar-thumb,.ct-output::-webkit-scrollbar-thumb,.ct-panel::-webkit-scrollbar-thumb,.ct-list::-webkit-scrollbar-thumb,.ct-timeline::-webkit-scrollbar-thumb{background:#7c673f;border-radius:4px;border:1px solid #0f141c}
+.ct-table-wrap::-webkit-scrollbar-thumb:hover,.ct-output::-webkit-scrollbar-thumb:hover,.ct-panel::-webkit-scrollbar-thumb:hover,.ct-list::-webkit-scrollbar-thumb:hover,.ct-timeline::-webkit-scrollbar-thumb:hover{background:#c8a862}
+

@@ -982,14 +982,19 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
 
     const distanceKm = computeCalibratedDistanceKm(a, b, terrainMeta.tier);
     const curveBend = chosenBend;
+    const isMajorAnchor = (n) => Boolean(n.isCanonical || n.tier === 'town' || n.tier === 'fort' || n.tier === 'port' || n.tier === 'depot');
+    const roadHierarchy = (isMajorAnchor(a) || isMajorAnchor(b) || terrainMeta.tier === 'sea' || terrainMeta.tier === 'river')
+      ? 'regional'
+      : 'local';
     existingEdgeKeys.add(key);
     generatedRoutes.push({
       id: `gen_edge_${String(routeSeq).padStart(4, '0')}`,
       from: a.id,
       to: b.id,
-      roadName: `${a.name}–${b.name} ${terrainMeta.tier === 'sea' ? 'Sea Lane' : terrainMeta.tier === 'river' ? 'River Reach' : terrainMeta.tier === 'mountain' ? 'Pass Track' : 'Local Road'}`,
-      corridorType: terrainMeta.tier === 'sea' ? 'maritime_local' : terrainMeta.tier === 'river' ? 'river_local' : 'local_regional',
+      roadName: `${a.name}–${b.name} ${terrainMeta.tier === 'sea' ? 'Sea Lane' : terrainMeta.tier === 'river' ? 'River Reach' : terrainMeta.tier === 'mountain' ? 'Pass Track' : roadHierarchy === 'regional' ? 'County Road' : 'Parish Track'}`,
+      corridorType: terrainMeta.tier === 'sea' ? 'maritime_local' : terrainMeta.tier === 'river' ? 'river_local' : roadHierarchy === 'regional' ? 'regional_county' : 'local_parish',
       tier: terrainMeta.tier,
+      roadHierarchy,
       distanceKm,
       baseMovementCost: terrainMeta.baseMovementCost,
       winterPenalty: terrainMeta.winterPenalty,

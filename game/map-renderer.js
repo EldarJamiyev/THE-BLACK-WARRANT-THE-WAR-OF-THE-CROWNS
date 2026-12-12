@@ -24,13 +24,14 @@ import {
   CHUNKS_Y,
   LOCATION_CLASS,
   MAJOR_RIVERS,
+  getSubdividedMajorRivers,
   SKELD_ARCHIPELAGO_ISLANDS,
   getCalibratedPolityVisualPoles,
   isLandCoordinate,
   sampleWorldElevation,
   sampleWorldMoisture
 } from './world-scale-manifest.js';
-import { ROUTE_EDGES, computeCurvedEdgeControlPoints, sampleEdgeCurve, traceEdgePath } from './province-graph.js';
+import { ROUTE_EDGES, classifyRoadHierarchyTier, computeCurvedEdgeControlPoints, sampleEdgeCurve, traceEdgePath } from './province-graph.js';
 import { TerrainChunkBaker } from './terrain-baker.js';
 import { resolveEffectiveBannerUrl } from './heraldry.js';
 
@@ -289,16 +290,13 @@ export class WorldMapRenderer {
   getCachedStaticVectorBatches() {
     if (this.staticVectorBatches || typeof Path2D === 'undefined') return this.staticVectorBatches;
     const riverCore = new Path2D();
-    for (const river of MAJOR_RIVERS) {
+    const subdividedRivers = getSubdividedMajorRivers();
+    for (const river of subdividedRivers) {
       const pts = river.points;
       if (!pts || pts.length < 2) continue;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const p0 = pts[i];
-        const p1 = pts[i + 1];
-        const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * ((i % 2 === 0 ? 1 : -1) * 0.14);
-        const cpy = (p0.y + p1.y) * 0.5 - (p1.x - p0.x) * ((i % 2 === 0 ? 1 : -1) * 0.14);
-        riverCore.moveTo(p0.x, p0.y);
-        riverCore.quadraticCurveTo(cpx, cpy, p1.x, p1.y);
+      riverCore.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) {
+        riverCore.lineTo(pts[i].x, pts[i].y);
       }
     }
     const imperialHighway = new Path2D();
@@ -331,23 +329,20 @@ export class WorldMapRenderer {
   getCachedRoadAndBridgeData() {
     if (this.roadCache) return this.roadCache;
     const riverSegs = [];
-    for (const river of MAJOR_RIVERS) {
+    const subdividedRivers = getSubdividedMajorRivers();
+    for (const river of subdividedRivers) {
       const pts = river.points || [];
       for (let i = 0; i < pts.length - 1; i++) {
         const p0 = pts[i];
         const p1 = pts[i + 1];
-        const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * ((i % 2 === 0 ? 1 : -1) * 0.14);
-        const cpy = (p0.y + p1.y) * 0.5 - (p1.x - p0.x) * ((i % 2 === 0 ? 1 : -1) * 0.14);
-        let px = p0.x, py = p0.y;
-        for (let s = 1; s <= 6; s++) {
-          const t = s / 6;
-          const it = 1 - t;
-          const nx = it * it * p0.x + 2 * it * t * cpx + t * t * p1.x;
-          const ny = it * it * p0.y + 2 * it * t * cpy + t * t * p1.y;
-          riverSegs.push({ x1: px, y1: py, x2: nx, y2: ny, w: (p0.w + p1.w) * 0.5 });
-          px = nx;
-          py = ny;
-        }
+        riverSegs.push({
+          x1: p0.x,
+          y1: p0.y,
+          x2: p1.x,
+          y2: p1.y,
+          w: (p0.w + p1.w) * 0.5,
+          riverAngle: Math.atan2(p1.y - p0.y, p1.x - p0.x)
+        });
       }
     }
 
@@ -359,7 +354,8 @@ export class WorldMapRenderer {
       const t = ((cx - ax) * sY - (cy - ay) * sX) / denom;
       const u = ((cx - ax) * rY - (cy - ay) * rX) / denom;
       if (t >= 0.05 && t <= 0.95 && u >= 0 && u <= 1) {
-        return { x: ax + t * rX, y: ay + t * rY, angle: Math.atan2(rY, rX) };
+        // Bridge deck spans perpendicular to local river tangent (sX, sY)
+        return { x: ax + t * rX, y: ay + t * rY, angle: Math.atan2(sY, sX) + Math.PI * 0.5 };
       }
       return null;
     };
@@ -505,9 +501,11 @@ export class WorldMapRenderer {
         }
         const seaP = new Path2D();
         const rivP = new Path2D();
-        const mtnP = new Path2D();
-        const dirtP = new Path2D();
-        let hasSea = false, hasRiv = false, hasMtn = false, hasDirt = false;
+        const regMtnP = new Path2D();
+        const regDirtP = new Path2D();
+        const locMtnP = new Path2D();
+        const locDirtP = new Path2D();
+        let hasSea = false, hasRiv = false, hasRegMtn = false, hasRegDirt = false, hasLocMtn = false, hasLocDirt = false;
         const edgeKeys = [];
         for (let ei = 0; ei < list.length; ei++) {
           const edge = list[ei];
@@ -516,25 +514,36 @@ export class WorldMapRenderer {
           if (!a || !b) continue;
           const ek = edge.from < edge.to ? `${edge.from}::${edge.to}` : `${edge.to}::${edge.from}`;
           edgeKeys.push(ek);
+          const hTier = classifyRoadHierarchyTier(edge, a, b);
           if (edge.tier === 'sea') {
             hasSea = true;
             traceEdgePath(seaP, a, b, edge);
           } else if (edge.tier === 'river') {
             hasRiv = true;
             traceEdgePath(rivP, a, b, edge);
+          } else if (hTier === 'local') {
+            if (edge.tier === 'mountain') {
+              hasLocMtn = true;
+              traceEdgePath(locMtnP, a, b, edge);
+            } else {
+              hasLocDirt = true;
+              traceEdgePath(locDirtP, a, b, edge);
+            }
           } else if (edge.tier === 'mountain') {
-            hasMtn = true;
-            traceEdgePath(mtnP, a, b, edge);
+            hasRegMtn = true;
+            traceEdgePath(regMtnP, a, b, edge);
           } else {
-            hasDirt = true;
-            traceEdgePath(dirtP, a, b, edge);
+            hasRegDirt = true;
+            traceEdgePath(regDirtP, a, b, edge);
           }
         }
         chunkFeederBatches[i] = {
           sea: hasSea ? seaP : null,
           river: hasRiv ? rivP : null,
-          mountain: hasMtn ? mtnP : null,
-          dirt: hasDirt ? dirtP : null,
+          regMountain: hasRegMtn ? regMtnP : null,
+          regDirt: hasRegDirt ? regDirtP : null,
+          locMountain: hasLocMtn ? locMtnP : null,
+          locDirt: hasLocDirt ? locDirtP : null,
           edgeKeys
         };
       }
@@ -1059,9 +1068,9 @@ export class WorldMapRenderer {
       }
     }
 
-    // 3. Navigational Rhumb Lines & Maritime Chart Graticule (Tier 1–2)
+    // 3. Navigational Rhumb Lines & Maritime Chart Graticule (Tier 1–2 + Engraved Windrose Rays in Parchment)
     if (tier <= 2) {
-      ctx.strokeStyle = 'rgba(212, 195, 152, 0.07)';
+      ctx.strokeStyle = isParchment ? 'rgba(64, 48, 30, 0.12)' : 'rgba(212, 195, 152, 0.07)';
       ctx.lineWidth = 1.1 / this.scale;
       const step = 1024;
       const gx0 = Math.floor(minWX / step) * step;
@@ -1076,81 +1085,133 @@ export class WorldMapRenderer {
         ctx.lineTo(maxWX, gy);
       }
       ctx.stroke();
+
+      // Engraved Royal Parchment Windrose Rhumb-Line Rays across open seas
+      if (isParchment) {
+        const roseCenters = [
+          { x: 1680, y: 6320, r: 2400 },
+          { x: 14780, y: 2040, r: 2200 },
+          { x: 8420, y: 7420, r: 1950 }
+        ];
+        ctx.save();
+        ctx.strokeStyle = 'rgba(72, 54, 34, 0.15)';
+        ctx.lineWidth = 0.9 / this.scale;
+        for (let rci = 0; rci < roseCenters.length; rci++) {
+          const rc = roseCenters[rci];
+          if (rc.x + rc.r < minWX || rc.x - rc.r > maxWX || rc.y + rc.r < minWY || rc.y - rc.r > maxWY) continue;
+          ctx.beginPath();
+          for (let ray = 0; ray < 16; ray++) {
+            const ang = (ray / 16) * Math.PI * 2;
+            ctx.moveTo(rc.x, rc.y);
+            ctx.lineTo(rc.x + Math.cos(ang) * rc.r, rc.y + Math.sin(ang) * rc.r);
+          }
+          ctx.stroke();
+          // Small engraved windrose medallion at hub
+          const medR = 76 / Math.max(0.22, this.scale * 2.2);
+          ctx.beginPath();
+          ctx.arc(rc.x, rc.y, medR, 0, Math.PI * 2);
+          ctx.arc(rc.x, rc.y, medR * 0.56, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
     }
 
-    // 4. Multi-Pass Sculpted River Channels, Pebble Shoals & Current Ribbons (Batched Path2D at Tier 1)
+    // 4. Multi-Pass Sub-Pixel Meandering Catmull-Rom Rivers, Estuary Deltas & Current Ribbons
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     const riverScaleNorm = Math.max(0.45, Math.sqrt(this.scale) * 1.10);
     const vecBatches = this.getCachedStaticVectorBatches();
+    const subdividedRivers = getSubdividedMajorRivers();
     if (tier === 1 && vecBatches?.riverCore) {
-      const rw = 26 / riverScaleNorm;
-      ctx.strokeStyle = isParchment ? 'rgba(54, 42, 30, 0.58)' : 'rgba(8, 18, 26, 0.80)';
+      const rw = 22 / riverScaleNorm;
+      ctx.strokeStyle = isParchment ? 'rgba(46, 38, 28, 0.62)' : 'rgba(8, 18, 26, 0.80)';
       ctx.lineWidth = rw * 1.45;
       ctx.stroke(vecBatches.riverCore);
-      ctx.strokeStyle = isParchment ? 'rgba(66, 102, 112, 0.84)' : 'rgba(28, 86, 114, 0.90)';
+      ctx.strokeStyle = isParchment ? 'rgba(42, 74, 88, 0.86)' : 'rgba(28, 86, 114, 0.90)';
       ctx.lineWidth = rw * 0.86;
       ctx.stroke(vecBatches.riverCore);
-      ctx.strokeStyle = isParchment ? 'rgba(116, 152, 158, 0.56)' : 'rgba(78, 166, 198, 0.58)';
+      ctx.strokeStyle = isParchment ? 'rgba(84, 122, 134, 0.56)' : 'rgba(78, 166, 198, 0.58)';
       ctx.lineWidth = rw * 0.36;
       ctx.stroke(vecBatches.riverCore);
     } else {
-      for (const river of MAJOR_RIVERS) {
+      for (let ri = 0; ri < subdividedRivers.length; ri++) {
+        const river = subdividedRivers[ri];
         const pts = river.points;
-        if (pts.length < 2) continue;
+        if (!pts || pts.length < 2) continue;
 
-        for (let i = 0; i < pts.length - 1; i++) {
-          const p0 = pts[i];
-          const p1 = pts[i + 1];
-          if (Math.max(p0.x, p1.x) < minWX - 120 || Math.min(p0.x, p1.x) > maxWX + 120 ||
-              Math.max(p0.y, p1.y) < minWY - 120 || Math.min(p0.y, p1.y) > maxWY + 120) {
-            continue;
+        // Tapered Catmull-Rom watershed rendering in 6 width-banded runs for silky zero-kink curves
+        const bands = 6;
+        const stepLen = Math.max(1, Math.floor((pts.length - 1) / bands));
+        for (let bStart = 0; bStart < pts.length - 1; bStart += stepLen) {
+          const bEnd = Math.min(pts.length - 1, bStart + stepLen);
+          let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
+          let wSum = 0;
+          for (let k = bStart; k <= bEnd; k++) {
+            const p = pts[k];
+            if (p.x < bx0) bx0 = p.x;
+            if (p.x > bx1) bx1 = p.x;
+            if (p.y < by0) by0 = p.y;
+            if (p.y > by1) by1 = p.y;
+            wSum += p.w;
           }
-          const segW = ((p0.w + p1.w) * 0.5) / riverScaleNorm;
-          const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * ((i % 2 === 0 ? 1 : -1) * 0.14);
-          const cpy = (p0.y + p1.y) * 0.5 - (p1.x - p0.x) * ((i % 2 === 0 ? 1 : -1) * 0.14);
+          if (bx1 < minWX - 120 || bx0 > maxWX + 120 || by1 < minWY - 120 || by0 > maxWY + 120) continue;
+          const segW = (wSum / (bEnd - bStart + 1)) / riverScaleNorm;
 
-          ctx.strokeStyle = isParchment ? 'rgba(54, 42, 30, 0.58)' : 'rgba(8, 18, 26, 0.80)';
-          ctx.lineWidth = segW * 1.52;
           ctx.beginPath();
-          ctx.moveTo(p0.x, p0.y);
-          ctx.quadraticCurveTo(cpx, cpy, p1.x, p1.y);
+          ctx.moveTo(pts[bStart].x, pts[bStart].y);
+          for (let k = bStart + 1; k <= bEnd; k++) {
+            ctx.lineTo(pts[k].x, pts[k].y);
+          }
+
+          ctx.strokeStyle = isParchment ? 'rgba(46, 38, 28, 0.62)' : 'rgba(8, 18, 26, 0.80)';
+          ctx.lineWidth = segW * 1.52;
           ctx.stroke();
 
-          ctx.strokeStyle = isParchment ? 'rgba(136, 118, 86, 0.55)' : 'rgba(42, 62, 68, 0.65)';
+          ctx.strokeStyle = isParchment ? 'rgba(132, 114, 82, 0.52)' : 'rgba(42, 62, 68, 0.65)';
           ctx.lineWidth = segW * 1.16;
           ctx.stroke();
 
-          ctx.strokeStyle = isParchment ? 'rgba(66, 102, 112, 0.84)' : 'rgba(28, 86, 114, 0.90)';
+          ctx.strokeStyle = isParchment ? 'rgba(38, 68, 84, 0.88)' : 'rgba(28, 86, 114, 0.90)';
           ctx.lineWidth = segW * 0.86;
           ctx.stroke();
 
-          ctx.strokeStyle = isParchment ? 'rgba(116, 152, 158, 0.56)' : 'rgba(78, 166, 198, 0.58)';
+          ctx.strokeStyle = isParchment ? 'rgba(92, 128, 138, 0.58)' : 'rgba(78, 166, 198, 0.58)';
           ctx.lineWidth = segW * 0.36;
           ctx.stroke();
         }
+
+        // Sandbar estuary deltas at coastal river mouths
+        if (river.estuaryDelta && tier >= 2) {
+          const ed = river.estuaryDelta;
+          if (ed.x >= minWX - 160 && ed.x <= maxWX + 160 && ed.y >= minWY - 160 && ed.y <= maxWY + 160) {
+            ctx.save();
+            ctx.fillStyle = isParchment ? 'rgba(176, 152, 110, 0.72)' : 'rgba(134, 126, 98, 0.58)';
+            ctx.strokeStyle = isParchment ? 'rgba(64, 52, 36, 0.48)' : 'rgba(26, 48, 56, 0.55)';
+            ctx.lineWidth = 1.0 / this.scale;
+            for (let si = 0; si < ed.sandbars.length; si++) {
+              const sb = ed.sandbars[si];
+              ctx.beginPath();
+              ctx.ellipse(sb.x, sb.y, sb.rx / riverScaleNorm, sb.ry / riverScaleNorm, sb.rot, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        }
+
+        // Animated flow glints aligned along exact Catmull-Rom unit tangents
         ctx.strokeStyle = isParchment ? 'rgba(248, 240, 218, 0.34)' : 'rgba(198, 238, 252, 0.42)';
         ctx.lineWidth = Math.max(1.4, 1.4 / this.scale);
-        for (let i = 0; i < pts.length - 1; i++) {
-          const p0 = pts[i];
-          const p1 = pts[i + 1];
-          if (Math.max(p0.x, p1.x) < minWX - 80 || Math.min(p0.x, p1.x) > maxWX + 80 ||
-              Math.max(p0.y, p1.y) < minWY - 80 || Math.min(p0.y, p1.y) > maxWY + 80) {
-            continue;
-          }
-          const phase = ((this.animTime * 0.22) + i * 0.37) % 1;
-          const ip = 1 - phase;
-          const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * ((i % 2 === 0 ? 1 : -1) * 0.14);
-          const cpy = (p0.y + p1.y) * 0.5 - (p1.x - p0.x) * ((i % 2 === 0 ? 1 : -1) * 0.14);
-          const gx = ip * ip * p0.x + 2 * ip * phase * cpx + phase * phase * p1.x;
-          const gy = ip * ip * p0.y + 2 * ip * phase * cpy + phase * phase * p1.y;
-          const tx = 2 * ip * (cpx - p0.x) + 2 * phase * (p1.x - cpx);
-          const ty = 2 * ip * (cpy - p0.y) + 2 * phase * (p1.y - cpy);
-          const len = Math.max(1, Math.hypot(tx, ty));
-          const rLen = Math.max(8, 12 / this.scale);
+        const glintStride = Math.max(8, Math.floor(pts.length / 7));
+        const rLen = Math.max(8, 12 / this.scale);
+        for (let gi = 4; gi < pts.length - 4; gi += glintStride) {
+          const offsetIdx = Math.min(pts.length - 2, Math.floor(gi + ((this.animTime * 4.5 + ri * 3.1) % glintStride)));
+          const gp = pts[offsetIdx];
+          if (gp.x < minWX - 80 || gp.x > maxWX + 80 || gp.y < minWY - 80 || gp.y > maxWY + 80) continue;
           ctx.beginPath();
-          ctx.moveTo(gx - (tx / len) * rLen, gy - (ty / len) * rLen);
-          ctx.lineTo(gx + (tx / len) * rLen, gy + (ty / len) * rLen);
+          ctx.moveTo(gp.x - gp.tx * rLen, gp.y - gp.ty * rLen);
+          ctx.lineTo(gp.x + gp.tx * rLen, gp.y + gp.ty * rLen);
           ctx.stroke();
         }
       }
@@ -1286,12 +1347,16 @@ export class WorldMapRenderer {
     const shipSprite = this.terrainBaker.getPropSprite('merchant-ship');
     const bargeSprite = this.terrainBaker.getPropSprite('river-barge');
 
-    // 7A. Spatially-Culled Local Feeder Roads (Batched per chunk when undamaged for 60 FPS L3/L4)
-    if (tier >= 3 && (showTradeOverlay || this.lens === 'trade') && roadData?.feederBuckets) {
+    // 7A. 3-Tier Progressive EU5 Feeder Roads:
+    //   - Tier-2 Regional County Roads visible at L2.5–L4 (`scale >= 0.42`)
+    //   - Tier-3 Local Parish Tracks visible at L3.5–L4 (`scale >= 0.72`) as subtle dashed earth tracks
+    const showRegionalFeeders = this.scale >= 0.42;
+    const showLocalParishTracks = this.scale >= 0.72;
+    if (showRegionalFeeders && (showTradeOverlay || this.lens === 'trade') && roadData?.feederBuckets) {
       const roadConds = this.sim?.state?.worldExpansion?.roadConditions || null;
       const chunkBatches = roadData.chunkFeederBatches;
-      const vergeW = Math.min(5.8, Math.max(2.6, 3.6 / Math.max(0.5, this.scale)));
-      const trackW = Math.min(3.4, Math.max(1.5, 2.0 / Math.max(0.5, this.scale)));
+      const vergeW = Math.min(5.2, Math.max(2.4, 3.2 / Math.max(0.5, this.scale)));
+      const trackW = Math.min(3.0, Math.max(1.3, 1.8 / Math.max(0.5, this.scale)));
       const drawnFeeder = roadConds ? new Set() : null;
       ctx.save();
       ctx.lineCap = 'round';
@@ -1303,38 +1368,52 @@ export class WorldMapRenderer {
           const hasDamaged = roadConds && batch && batch.edgeKeys.some(ek => typeof roadConds[ek] === 'number' && roadConds[ek] < 55);
           if (batch && !hasDamaged) {
             if (batch.sea) {
-              ctx.strokeStyle = isParchment ? 'rgba(48, 66, 78, 0.30)' : 'rgba(116, 186, 206, 0.30)';
+              ctx.strokeStyle = isParchment ? 'rgba(48, 66, 78, 0.28)' : 'rgba(116, 186, 206, 0.28)';
               ctx.setLineDash([16, 12]);
               ctx.lineWidth = Math.max(2.0, 1.3 / this.scale);
               ctx.stroke(batch.sea);
             }
             if (batch.river) {
-              ctx.strokeStyle = isParchment ? 'rgba(48, 86, 98, 0.38)' : 'rgba(118, 198, 218, 0.38)';
+              ctx.strokeStyle = isParchment ? 'rgba(48, 86, 98, 0.36)' : 'rgba(118, 198, 218, 0.36)';
               ctx.setLineDash([12, 8]);
-              ctx.lineWidth = Math.max(2.4, 1.5 / this.scale);
+              ctx.lineWidth = Math.max(2.2, 1.4 / this.scale);
               ctx.stroke(batch.river);
             }
-            if (batch.mountain || batch.dirt) {
+            // Tier-2 Regional County Roads (L2.5–L4)
+            if (batch.regMountain || batch.regDirt) {
               ctx.setLineDash([]);
-              ctx.strokeStyle = isParchment ? 'rgba(48, 36, 24, 0.34)' : 'rgba(16, 18, 14, 0.54)';
+              ctx.strokeStyle = isParchment ? 'rgba(48, 36, 24, 0.34)' : 'rgba(16, 18, 14, 0.50)';
               ctx.lineWidth = vergeW;
-              if (batch.mountain) ctx.stroke(batch.mountain);
-              if (batch.dirt) ctx.stroke(batch.dirt);
+              if (batch.regMountain) ctx.stroke(batch.regMountain);
+              if (batch.regDirt) ctx.stroke(batch.regDirt);
 
               ctx.lineWidth = trackW;
-              if (batch.mountain) {
+              if (batch.regMountain) {
                 ctx.strokeStyle = isParchment ? 'rgba(112, 92, 68, 0.65)' : 'rgba(138, 124, 98, 0.72)';
-                ctx.stroke(batch.mountain);
+                ctx.stroke(batch.regMountain);
               }
-              if (batch.dirt) {
-                ctx.strokeStyle = isParchment ? 'rgba(118, 88, 56, 0.62)' : 'rgba(156, 132, 96, 0.74)';
-                ctx.stroke(batch.dirt);
+              if (batch.regDirt) {
+                ctx.strokeStyle = isParchment ? 'rgba(118, 88, 56, 0.62)' : 'rgba(156, 132, 96, 0.72)';
+                ctx.stroke(batch.regDirt);
               }
               if (tier >= 4) {
-                ctx.strokeStyle = 'rgba(218, 196, 154, 0.34)';
+                ctx.strokeStyle = 'rgba(218, 196, 154, 0.32)';
                 ctx.lineWidth = 0.75;
-                if (batch.mountain) ctx.stroke(batch.mountain);
-                if (batch.dirt) ctx.stroke(batch.dirt);
+                if (batch.regMountain) ctx.stroke(batch.regMountain);
+                if (batch.regDirt) ctx.stroke(batch.regDirt);
+              }
+            }
+            // Tier-3 Local Parish Tracks (L3.5–L4, subtle dashed paths eliminating spiderweb clutter)
+            if (showLocalParishTracks && (batch.locMountain || batch.locDirt)) {
+              ctx.setLineDash([7 / Math.max(0.7, this.scale), 6 / Math.max(0.7, this.scale)]);
+              ctx.lineWidth = Math.max(1.1, trackW * 0.68);
+              if (batch.locMountain) {
+                ctx.strokeStyle = isParchment ? 'rgba(98, 80, 58, 0.42)' : 'rgba(146, 134, 108, 0.44)';
+                ctx.stroke(batch.locMountain);
+              }
+              if (batch.locDirt) {
+                ctx.strokeStyle = isParchment ? 'rgba(108, 82, 54, 0.40)' : 'rgba(162, 138, 102, 0.42)';
+                ctx.stroke(batch.locDirt);
               }
             }
             continue;
@@ -1352,24 +1431,33 @@ export class WorldMapRenderer {
             const a = this.sim.graph.getNode(edge.from);
             const b = this.sim.graph.getNode(edge.to);
             if (!a || !b) continue;
+            const hTier = classifyRoadHierarchyTier(edge, a, b);
+            if (hTier === 'local' && !showLocalParishTracks) continue;
             const damaged = roadConds && typeof roadConds[ek] === 'number' && roadConds[ek] < 55;
 
             ctx.beginPath();
             traceEdgePath(ctx, a, b, edge);
 
             if (edge.tier === 'sea') {
-              ctx.strokeStyle = isParchment ? 'rgba(48, 66, 78, 0.30)' : 'rgba(116, 186, 206, 0.30)';
+              ctx.strokeStyle = isParchment ? 'rgba(48, 66, 78, 0.28)' : 'rgba(116, 186, 206, 0.28)';
               ctx.setLineDash([16, 12]);
               ctx.lineWidth = Math.max(2.0, 1.3 / this.scale);
               ctx.stroke();
             } else if (edge.tier === 'river') {
-              ctx.strokeStyle = isParchment ? 'rgba(48, 86, 98, 0.38)' : 'rgba(118, 198, 218, 0.38)';
+              ctx.strokeStyle = isParchment ? 'rgba(48, 86, 98, 0.36)' : 'rgba(118, 198, 218, 0.36)';
               ctx.setLineDash([12, 8]);
-              ctx.lineWidth = Math.max(2.4, 1.5 / this.scale);
+              ctx.lineWidth = Math.max(2.2, 1.4 / this.scale);
+              ctx.stroke();
+            } else if (hTier === 'local') {
+              ctx.setLineDash([7 / Math.max(0.7, this.scale), 6 / Math.max(0.7, this.scale)]);
+              ctx.strokeStyle = damaged
+                ? 'rgba(148, 88, 62, 0.60)'
+                : (isParchment ? 'rgba(108, 82, 54, 0.42)' : 'rgba(162, 138, 102, 0.44)');
+              ctx.lineWidth = Math.max(1.1, trackW * 0.68);
               ctx.stroke();
             } else {
               ctx.setLineDash([]);
-              ctx.strokeStyle = isParchment ? 'rgba(48, 36, 24, 0.34)' : 'rgba(16, 18, 14, 0.54)';
+              ctx.strokeStyle = isParchment ? 'rgba(48, 36, 24, 0.34)' : 'rgba(16, 18, 14, 0.50)';
               ctx.lineWidth = vergeW;
               ctx.stroke();
 
@@ -1377,14 +1465,14 @@ export class WorldMapRenderer {
                 ? 'rgba(148, 88, 62, 0.72)'
                 : edge.tier === 'mountain'
                   ? (isParchment ? 'rgba(112, 92, 68, 0.65)' : 'rgba(138, 124, 98, 0.72)')
-                  : (isParchment ? 'rgba(118, 88, 56, 0.62)' : 'rgba(156, 132, 96, 0.74)');
+                  : (isParchment ? 'rgba(118, 88, 56, 0.62)' : 'rgba(156, 132, 96, 0.72)');
               ctx.setLineDash(damaged ? [10, 8] : []);
               ctx.lineWidth = trackW;
               ctx.stroke();
 
               if (tier >= 4 && !damaged) {
                 ctx.setLineDash([]);
-                ctx.strokeStyle = 'rgba(218, 196, 154, 0.38)';
+                ctx.strokeStyle = 'rgba(218, 196, 154, 0.36)';
                 ctx.lineWidth = 0.75;
                 ctx.stroke();
               }
@@ -1967,53 +2055,102 @@ export class WorldMapRenderer {
               ctx.drawImage(genSprite, g.x - gSz * 0.5, g.y - gSz * 0.72, gSz, gSz);
             }
           } else if (g.tier === 'fort' || g.tier === 'outpost') {
-            // Square bastion glyph
-            ctx.fillRect(g.x - r, g.y - r, r * 2, r * 2);
-            ctx.strokeRect(g.x - r, g.y - r, r * 2, r * 2);
-            ctx.fillStyle = pol.color;
-            ctx.fillRect(g.x - r * 0.48, g.y - r * 0.48, r * 0.96, r * 0.96);
-          } else if (g.tier === 'port') {
-            // Maritime circle + teal inner ring
+            // Diegetic watch-cairn diamond bastion medallion
             ctx.beginPath();
-            ctx.arc(g.x, g.y, r * 1.05, 0, Math.PI * 2);
+            ctx.moveTo(g.x, g.y - r * 1.15);
+            ctx.lineTo(g.x + r * 0.95, g.y);
+            ctx.lineTo(g.x, g.y + r * 1.15);
+            ctx.lineTo(g.x - r * 0.95, g.y);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            // Inner crenellated turret pip
+            ctx.fillStyle = pol.color;
+            ctx.fillRect(g.x - r * 0.42, g.y - r * 0.42, r * 0.84, r * 0.84);
+            ctx.fillStyle = '#f2d992';
+            ctx.beginPath();
+            ctx.arc(g.x, g.y - r * 0.52, r * 0.16, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (g.tier === 'port') {
+            // Diegetic maritime harbor anchor medallion
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, r * 1.12, 0, Math.PI * 2);
             ctx.fill();
             ctx.strokeStyle = '#7ad4e6';
             ctx.stroke();
-            ctx.fillStyle = '#7ad4e6';
+            ctx.strokeStyle = '#cbeeff';
+            ctx.lineWidth = Math.max(0.9, 1.05 / this.scale);
             ctx.beginPath();
-            ctx.arc(g.x, g.y, r * 0.42, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (g.tier === 'depot' || g.tier === 'trade_post') {
-            // Hex/octagon supply depot glyph
+            ctx.moveTo(g.x, g.y - r * 0.56);
+            ctx.lineTo(g.x, g.y + r * 0.52);
+            ctx.moveTo(g.x - r * 0.42, g.y - r * 0.22);
+            ctx.lineTo(g.x + r * 0.42, g.y - r * 0.22);
+            ctx.arc(g.x, g.y + r * 0.16, r * 0.42, 0.15 * Math.PI, 0.85 * Math.PI);
+            ctx.stroke();
+          } else if (g.tier === 'mine_camp') {
+            // Diegetic mine iron-pick micro-medallion
             ctx.beginPath();
-            for (let k = 0; k < 6; k++) {
-              const a = (k / 6) * Math.PI * 2;
-              const px = g.x + Math.cos(a) * r;
-              const py = g.y + Math.sin(a) * r;
-              if (k === 0) ctx.moveTo(px, py);
-              else ctx.lineTo(px, py);
-            }
-            ctx.closePath();
+            ctx.arc(g.x, g.y, r * 1.08, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
-            ctx.fillStyle = '#e5c16c';
+            ctx.strokeStyle = '#d9cbb4';
+            ctx.lineWidth = Math.max(0.95, 1.15 / this.scale);
             ctx.beginPath();
-            ctx.arc(g.x, g.y, r * 0.36, 0, Math.PI * 2);
+            ctx.moveTo(g.x - r * 0.52, g.y + r * 0.52);
+            ctx.lineTo(g.x + r * 0.42, g.y - r * 0.42);
+            ctx.moveTo(g.x - r * 0.16, g.y - r * 0.62);
+            ctx.quadraticCurveTo(g.x + r * 0.46, g.y - r * 0.46, g.x + r * 0.62, g.y + r * 0.16);
+            ctx.stroke();
+          } else if (g.tier === 'depot' || g.tier === 'trade_post') {
+            // Diegetic granary wheat-sheaf medallion
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, r * 1.08, 0, Math.PI * 2);
             ctx.fill();
-          } else {
-            // Subtle diamond glyph for villages, towns, crossings, mine camps
+            ctx.stroke();
+            ctx.strokeStyle = '#e5c16c';
+            ctx.lineWidth = Math.max(0.9, 1.05 / this.scale);
             ctx.beginPath();
-            ctx.moveTo(g.x, g.y - r);
-            ctx.lineTo(g.x + r, g.y);
-            ctx.lineTo(g.x, g.y + r);
-            ctx.lineTo(g.x - r, g.y);
-            ctx.closePath();
+            ctx.moveTo(g.x, g.y - r * 0.62);
+            ctx.lineTo(g.x, g.y + r * 0.56);
+            ctx.moveTo(g.x - r * 0.36, g.y - r * 0.28);
+            ctx.lineTo(g.x, g.y - r * 0.04);
+            ctx.lineTo(g.x + r * 0.36, g.y - r * 0.28);
+            ctx.moveTo(g.x - r * 0.38, g.y + r * 0.12);
+            ctx.lineTo(g.x, g.y + r * 0.34);
+            ctx.lineTo(g.x + r * 0.38, g.y + r * 0.12);
+            ctx.stroke();
+          } else if (g.polityId === 'lumenhold' || /abbey|priory|sanctuary|chapel|cloister/i.test(g.name || '')) {
+            // Diegetic abbey crosslet micro-medallion
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, r * 1.08, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.strokeStyle = '#f2d992';
+            ctx.lineWidth = Math.max(0.95, 1.15 / this.scale);
+            ctx.beginPath();
+            ctx.moveTo(g.x, g.y - r * 0.6);
+            ctx.lineTo(g.x, g.y + r * 0.6);
+            ctx.moveTo(g.x - r * 0.45, g.y - r * 0.12);
+            ctx.lineTo(g.x + r * 0.45, g.y - r * 0.12);
+            ctx.stroke();
+          } else {
+            // Diegetic cottage gable cluster medallion (towns, villages, crossings)
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, r * 1.08, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
             ctx.fillStyle = pol.color;
             ctx.beginPath();
-            ctx.arc(g.x, g.y, r * 0.36, 0, Math.PI * 2);
+            ctx.moveTo(g.x - r * 0.54, g.y + r * 0.42);
+            ctx.lineTo(g.x - r * 0.54, g.y - r * 0.06);
+            ctx.lineTo(g.x, g.y - r * 0.56);
+            ctx.lineTo(g.x + r * 0.54, g.y - r * 0.06);
+            ctx.lineTo(g.x + r * 0.54, g.y + r * 0.42);
+            ctx.closePath();
             ctx.fill();
+            ctx.strokeStyle = isParchment ? '#2a2015' : '#f2e8d2';
+            ctx.lineWidth = Math.max(0.75, 0.85 / this.scale);
+            ctx.stroke();
           }
 
           // Collision-culled subtle label at Tier 3–4 (always yields to canonical settlements)

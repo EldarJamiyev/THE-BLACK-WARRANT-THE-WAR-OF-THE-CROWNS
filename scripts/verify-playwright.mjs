@@ -724,6 +724,13 @@ async function main() {
     if (chatCheck.msgs < 2 || !chatCheck.hasItalicBeat || !chatCheck.voicePill) {
       throw new Error(`RP chat failed to render rich response (badge=${badgeBefore}): ${JSON.stringify(chatCheck)}`);
     }
+    const falseBlockedProposals = await cdp.eval(`(() => {
+      const txt = document.getElementById('modalBackdrop')?.textContent || '';
+      return /Invalid Proposal|Unknown command/i.test(txt);
+    })()`);
+    if (falseBlockedProposals) {
+      throw new Error('Parley rendered false-positive Invalid Proposal / Unknown command block on standard RP turn.');
+    }
 
     const desktopShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-desktop.png'), Buffer.from(desktopShot.data, 'base64'));
@@ -742,11 +749,16 @@ async function main() {
     }
     await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
 
-    // Launch Tactical War-Table and capture battle screenshot
+    // Launch Tactical War-Table and capture battle screenshot (verify frostgate_pass != walled_siege)
     await cdp.eval(`window.__BLACK_WARRANT_APP__.openBattleTable('frostgate_pass', 'frostgate')`);
     await new Promise(r => setTimeout(r, 500));
-    const battleTitle = await cdp.eval(`document.getElementById('battleScenarioTitle')?.textContent || ''`);
-    if (!battleTitle.includes('Frostgate')) throw new Error(`Expected Frostgate War-Table title, got: ${battleTitle}`);
+    const battleCheck = await cdp.eval(`(() => ({
+      title: document.getElementById('battleScenarioTitle')?.textContent || '',
+      scenarioId: window.__BLACK_WARRANT_APP__.activeBattle?.scenarioId || ''
+    }))()`);
+    if (!battleCheck.title.includes('Frostgate') || battleCheck.scenarioId !== 'frostgate_pass') {
+      throw new Error(`Expected frostgate_pass War-Table, got: ${JSON.stringify(battleCheck)}`);
+    }
     await cdp.eval(`document.getElementById('btnBattleSpeed')?.click()`);
     const speedLabel = await cdp.eval(`document.getElementById('btnBattleSpeed')?.textContent || ''`);
     if (!speedLabel.includes('2×')) throw new Error(`Expected War-Table Speed button to toggle to 2×, got: ${speedLabel}`);
@@ -754,6 +766,18 @@ async function main() {
     const battleShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-battle.png'), Buffer.from(battleShot.data, 'base64'));
     await cdp.eval(`window.__BLACK_WARRANT_APP__.closeBattleTable()`);
+
+    // Verify Morning Ledger collapse pill toggle cleanly collapses and re-expands
+    const ledgerCollapseOk = await cdp.eval(`(() => {
+      const btn = document.querySelector('#tutorialToast [data-action="tutorial-toggle-collapse"]');
+      if (!btn) return true; // already dismissed
+      btn.click();
+      const collapsed = document.getElementById('tutorialToast')?.classList.contains('is-collapsed');
+      document.querySelector('#tutorialToast [data-action="tutorial-toggle-collapse"]')?.click();
+      const expanded = !document.getElementById('tutorialToast')?.classList.contains('is-collapsed');
+      return Boolean(collapsed && expanded);
+    })()`);
+    if (!ledgerCollapseOk) throw new Error('Morning Ledger minimize/expand pill toggle failed.');
 
     // Trigger & screenshot Illustrated Royal Court Dilemma Modal, then resolve cleanly
     await cdp.eval(`(() => {
@@ -895,8 +919,39 @@ async function main() {
     }
     await cdp.eval(`window.__BLACK_WARRANT_APP__.closeModal()`);
 
+    // Verify mobile #feedbackBanner does NOT overlap #tutorialToast
+    const mobileBannerOverlap = await cdp.eval(`(() => {
+      const app = window.__BLACK_WARRANT_APP__;
+      app.showFeedback('Mobile non-overlap verification notice');
+      const fb = document.getElementById('feedbackBanner')?.getBoundingClientRect();
+      const tt = document.getElementById('tutorialToast')?.getBoundingClientRect();
+      if (!fb || !tt || tt.height === 0) return false;
+      return !(fb.right <= tt.left || fb.left >= tt.right || fb.bottom <= tt.top || fb.top >= tt.bottom);
+    })()`);
+    if (mobileBannerOverlap) {
+      throw new Error('Mobile #feedbackBanner overlapped #tutorialToast at 411x823.');
+    }
+
     const mobileShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(OUT_DIR, 'verify-mobile.png'), Buffer.from(mobileShot.data, 'base64'));
+
+    // 3. Unified Reader Archive World Atlas (#worldmap) verification
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: 1440, height: 900, deviceScaleFactor: 1, mobile: false
+    });
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${TEST_PORT}/black_warrant_fandom_ultimate.html#worldmap` });
+    await new Promise(r => setTimeout(r, 1500));
+    const atlasCheck = await cdp.eval(`(() => {
+      if (typeof window.initWorldMap === 'function') window.initWorldMap();
+      const info = window.__worldAtlasUnified || null;
+      const firstPin = document.querySelector('#worldMapMarkers .wm-marker');
+      if (firstPin) firstPin.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      const campaignLink = document.getElementById('worldMapOpenCampaign')?.getAttribute('href') || '';
+      return { info, campaignLink, reliefTiles: document.querySelectorAll('#mapLayerRelief image').length };
+    })()`);
+    if (!atlasCheck.info || atlasCheck.info.canonicalLocationsCount !== 120 || atlasCheck.info.riverCount < 18 || atlasCheck.reliefTiles !== 8 || !atlasCheck.campaignLink.includes('./game.html?focus=')) {
+      throw new Error(`Unified Archive World Atlas verification failed: ${JSON.stringify(atlasCheck)}`);
+    }
 
     // Audit zero console errors, zero uncaught exceptions, zero HTTP 404/500
     const consoleErrors = cdp.events.filter(e =>

@@ -12,7 +12,7 @@ import path from 'node:path';
 import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
-  MAJOR_RIVERS,
+  getSubdividedMajorRivers,
   sampleWorldElevation,
   sampleWorldMoisture,
   generateWorldScaleManifest
@@ -114,38 +114,21 @@ function distToSegmentSq(px, py, x1, y1, x2, y2) {
   return (px - cx) * (px - cx) + (py - cy) * (py - cy);
 }
 
+// Exact parity with game/map-renderer.js via shared 64-96 pt Catmull-Rom + fractal meander splines
 const riverSegs = [];
-const SUBDIV = 16;
-for (const r of MAJOR_RIVERS) {
-  const pts = r.points;
+for (const r of getSubdividedMajorRivers()) {
+  const pts = r.points || [];
   for (let i = 0; i < pts.length - 1; i++) {
     const p0 = pts[i];
     const p1 = pts[i + 1];
-    const sign = i % 2 === 0 ? 1 : -1;
-    const cpx = (p0.x + p1.x) * 0.5 + (p1.y - p0.y) * (sign * 0.14);
-    const cpy = (p0.y + p1.y) * 0.5 - (p1.x - p0.x) * (sign * 0.14);
-
-    let prevX = p0.x;
-    let prevY = p0.y;
-    let prevW = p0.w;
-    for (let s = 1; s <= SUBDIV; s++) {
-      const t = s / SUBDIV;
-      const it = 1 - t;
-      const nx = it * it * p0.x + 2 * it * t * cpx + t * t * p1.x;
-      const ny = it * it * p0.y + 2 * it * t * cpy + t * t * p1.y;
-      const nw = p0.w + (p1.w - p0.w) * t;
-      const w = (prevW + nw) * 0.5;
-      riverSegs.push({
-        x1: prevX, y1: prevY, x2: nx, y2: ny, w,
-        minX: Math.min(prevX, nx) - 180,
-        maxX: Math.max(prevX, nx) + 180,
-        minY: Math.min(prevY, ny) - 180,
-        maxY: Math.max(prevY, ny) + 180
-      });
-      prevX = nx;
-      prevY = ny;
-      prevW = nw;
-    }
+    const w = (p0.w + p1.w) * 0.5;
+    riverSegs.push({
+      x1: p0.x, y1: p0.y, x2: p1.x, y2: p1.y, w,
+      minX: Math.min(p0.x, p1.x) - 180,
+      maxX: Math.max(p0.x, p1.x) + 180,
+      minY: Math.min(p0.y, p1.y) - 180,
+      maxY: Math.max(p0.y, p1.y) + 180
+    });
   }
 }
 

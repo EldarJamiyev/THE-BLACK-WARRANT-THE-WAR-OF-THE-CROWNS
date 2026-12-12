@@ -395,3 +395,31 @@
 #worldmap .gd-card-index-note{margin:14px 0 0;padding-top:12px;border-top:1px solid #ffffff11;color:#92968e;font-size:10px;line-height:1.8}
 @media(max-width:850px){#worldmap .gd-card-index-groups{grid-template-columns:1fr}}
 @media(max-width:600px){#worldmap .gd-individual-index{padding:13px}#worldmap .gd-card-index-group summary{align-items:flex-start;font-size:13px}#worldmap .gd-card-row{grid-template-columns:1fr;gap:3px}#worldmap .gd-card-row span{text-align:left}}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   UNIFIED READER ARCHIVE ATLAS — Blender Relief Plates, 18 Watersheds,
+   120 Canonical Seats & Live Campaign Deep-Link Action
+   ───────────────────────────────────────────────────────────────────────── */
+#worldmap #worldMapSvg.wm-relief-active .wm-land-base{fill-opacity:.04;stroke-opacity:.35;stroke-width:2.5}
+#worldmap #worldMapSvg.wm-relief-active #mapLayerRegions path{fill-opacity:.24;stroke-opacity:.78;stroke-width:1.8}
+#worldmap #worldMapSvg.wm-relief-active #mapLayerRegions path[data-region]{fill-opacity:.34;stroke-opacity:.9}
+#worldmap #worldMapSvg.wm-relief-active #mapLayerIslands path{fill-opacity:.18;stroke-opacity:.5}
+#worldmap #worldMapSvg.wm-relief-active #mapLayerTerrain{opacity:.22}
+#worldmap #worldMapSvg.wm-relief-active #mapLayerTerrainDetails{opacity:.38}
+#worldmap .wm-river-halo{stroke:#0e2530;stroke-opacity:.52}
+#worldmap .wm-river-stream{stroke:#7cc2d1;stroke-opacity:.88}
+#worldmap .wm-canon-road-route{stroke:#e4cc92;stroke-width:.95;stroke-opacity:.32}
+#worldmap .wm-canon-sea-route{stroke:#7ab7c4;stroke-width:1.05;stroke-dasharray:3 5;stroke-opacity:.42}
+#worldmap .wm-marker.wm-canon-extra .wm-marker-ring{stroke-width:1.4;stroke:#d5be87;fill:#131f22}
+#worldmap .wm-marker.wm-canon-extra .wm-marker-core{stroke-width:.6}
+#worldmap .wm-marker.wm-canon-extra:hover .wm-marker-ring,#worldmap .wm-marker.wm-canon-extra.is-selected .wm-marker-ring{stroke-width:3;stroke:#fff4cc}
+#worldmap .wm-selection-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#worldmap .wm-open-campaign{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 1 210px;text-decoration:none;border:1px solid #d7b76e;background:linear-gradient(135deg,#3b2e19,#241c10);color:#f9e7bc;padding:10px 14px;border-radius:6px;font:700 11px var(--sans);letter-spacing:.04em;transition:background .16s,border-color .16s,transform .16s}
+#worldmap .wm-open-campaign:hover{background:linear-gradient(135deg,#503e21,#2e2313);border-color:#f6df9f;color:#fff6dc;transform:translateY(-1px)}
+#worldmap .wm-selection-actions .wm-open-dossier{flex:1 1 180px;width:auto;margin-top:0;text-align:center}
+#worldmap .wm-quick-list,#worldmap .wm-search-results{scrollbar-width:thin;scrollbar-color:#7c673f #0f141c}
+#worldmap .wm-quick-list::-webkit-scrollbar,#worldmap .wm-search-results::-webkit-scrollbar{width:7px;height:7px}
+#worldmap .wm-quick-list::-webkit-scrollbar-track,#worldmap .wm-search-results::-webkit-scrollbar-track{background:#0f141c;border-radius:4px}
+#worldmap .wm-quick-list::-webkit-scrollbar-thumb,#worldmap .wm-search-results::-webkit-scrollbar-thumb{background:#7c673f;border-radius:4px;border:1px solid #0f141c}
+#worldmap .wm-quick-list::-webkit-scrollbar-thumb:hover,#worldmap .wm-search-results::-webkit-scrollbar-thumb:hover{background:#c8a862}
+

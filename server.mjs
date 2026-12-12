@@ -330,11 +330,47 @@ function buildStructuredDialoguePrompts(packet = {}) {
           : `PLAYER INPUT: "${packet.playerPrompt}"`)
       : 'PLAYER PAUSES AND WATCHES YOU WAIT FOR YOUR NEXT MOVE.',
     snippets ? `VERIFIED CANON & KNOWLEDGE FOG-OF-WAR ANCHORS:\n- ${snippets}` : '',
+    (() => {
+      const cmdCtx = world.availableCommandsContext || {};
+      const electors = Array.isArray(cmdCtx.electorIds) && cmdCtx.electorIds.length
+        ? cmdCtx.electorIds.join(', ')
+        : 'valedorn, veyrmark, lumenhold, marcher, ordel, garam, thornwald';
+      const pendingPacts = Array.isArray(cmdCtx.pendingPactIds) && cmdCtx.pendingPactIds.length
+        ? cmdCtx.pendingPactIds.join(', ')
+        : 'none';
+      const convoys = Array.isArray(cmdCtx.tradeConvoyTargets) && cmdCtx.tradeConvoyTargets.length
+        ? cmdCtx.tradeConvoyTargets.join(', ')
+        : 'veyrmark, valedorn_city, tiravel, rimegard';
+      return [
+        'SOVEREIGN ORDER BRIDGE (proposed_actions rules — return [] if no concrete state decree is proposed; NEVER invent custom command strings):',
+        '- ISSUE_DIPLOMATIC_PERMIT: { polityId: "<garam|valedorn|ashen|steppe|avarran|ordel|skeld|thornwald|veyrmark|lumenhold|marcher|hollow_crown>", crossing: "frostgate" } (NEVER widows_notch)',
+        '- REVOKE_DIPLOMATIC_PERMIT: { polityId: "<polityId>" }',
+        '- MUSTER_BANNER: { tier: "cadre"|"24h"|"72h"|"7d" }',
+        '- ORDER_GRAIN_IMPORT: { tonnes: 50..800 }',
+        `- COURT_ELECTOR: { electorId: "<${electors}>", budgetSM: 200..5000 }`,
+        '- SET_ORDINANCE: { policy: "regulated"|"prohibition"|"strict_compact"|"open_trade_yard" } OR { taxRatePct: 6..16 }',
+        `- RESPOND_TO_PACT: { pactId: "<${pendingPacts}>", decision: "accept"|"reject" }`,
+        `- DISPATCH_TRADE_CONVOY: { targetId: "<${convoys}>" }`,
+        '- COMMISSION_CHANCERY_INQUIRY: { targetId: "<polityId|npcId>", subject: "<short audit subject>", costSM: 250 }'
+      ].join('\n');
+    })(),
     'Return ONLY valid JSON (no prose outside JSON) with keys: reply_text (string), emotional_state ({primary, intensity}), hidden_thought (string), conversational_intent (string), relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]).'
   ].filter(Boolean).join('\n');
 
   return { system, user, historyMessages };
 }
+
+const SERVER_ALLOWED_AI_COMMANDS = [
+  'ISSUE_DIPLOMATIC_PERMIT',
+  'REVOKE_DIPLOMATIC_PERMIT',
+  'MUSTER_BANNER',
+  'ORDER_GRAIN_IMPORT',
+  'COURT_ELECTOR',
+  'SET_ORDINANCE',
+  'RESPOND_TO_PACT',
+  'DISPATCH_TRADE_CONVOY',
+  'COMMISSION_CHANCERY_INQUIRY'
+];
 
 const GEMINI_RESPONSE_SCHEMA = {
   type: 'OBJECT',
@@ -375,8 +411,27 @@ const GEMINI_RESPONSE_SCHEMA = {
       type: 'ARRAY',
       items: {
         type: 'OBJECT',
+        required: ['command', 'params', 'justification'],
         properties: {
-          command: { type: 'STRING' },
+          command: { type: 'STRING', enum: SERVER_ALLOWED_AI_COMMANDS },
+          params: {
+            type: 'OBJECT',
+            properties: {
+              polityId: { type: 'STRING' },
+              crossing: { type: 'STRING' },
+              tier: { type: 'STRING' },
+              tonnes: { type: 'INTEGER' },
+              electorId: { type: 'STRING' },
+              budgetSM: { type: 'INTEGER' },
+              policy: { type: 'STRING' },
+              taxRatePct: { type: 'INTEGER' },
+              pactId: { type: 'STRING' },
+              decision: { type: 'STRING' },
+              targetId: { type: 'STRING' },
+              subject: { type: 'STRING' },
+              costSM: { type: 'INTEGER' }
+            }
+          },
           justification: { type: 'STRING' }
         }
       }

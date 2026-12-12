@@ -187,9 +187,24 @@ export class TacticalBattleEngine {
     const resolvedSpec = options.locationId
       ? mapLocationToTacticalSpec(options.locationId, options.scenarioId || 'blackfen_bridge')
       : (SCENARIOS[options.scenarioId] || SCENARIOS.blackfen_bridge);
-    this.scenario = (options.scenarioId === 'walled_siege' || options.siegeContext)
-      ? { ...SCENARIOS.walled_siege, ...resolvedSpec, terrainType: 'walled_siege', baseScenarioId: 'walled_siege' }
-      : resolvedSpec;
+    const explicitScenario = (options.scenarioId && SCENARIOS[options.scenarioId]) ? SCENARIOS[options.scenarioId] : null;
+    if (explicitScenario && options.scenarioId !== 'walled_siege') {
+      // Honor explicit non-siege scenarioId (e.g. 'frostgate_pass') even when siegeContext or a walled locationId is provided
+      this.scenario = {
+        ...resolvedSpec,
+        ...explicitScenario,
+        id: options.locationId ? `${explicitScenario.id}@${resolvedSpec.locationId || options.locationId}` : explicitScenario.id,
+        baseScenarioId: explicitScenario.id,
+        terrainType: explicitScenario.terrainType,
+        locationId: resolvedSpec.locationId || options.locationId || null,
+        settlementName: resolvedSpec.settlementName || explicitScenario.title
+      };
+    } else if (options.scenarioId === 'walled_siege' || (!explicitScenario && options.siegeContext)) {
+      this.scenario = { ...SCENARIOS.walled_siege, ...resolvedSpec, terrainType: 'walled_siege', baseScenarioId: 'walled_siege' };
+    } else {
+      this.scenario = resolvedSpec;
+    }
+    this.scenarioId = this.scenario.baseScenarioId || this.scenario.terrainType || this.scenario.id;
     this.locationId = this.scenario.locationId || options.locationId || null;
     this.skillModifiers = options.skillModifiers || {};
     // Explicit playerStrength (including 0) must be respected; only default to 420 when omitted.
@@ -240,6 +255,7 @@ export class TacticalBattleEngine {
     this.selectedDivision = 0;
     this.selectedUnitIds = null;
     this.marqueeRect = null;
+    this.hoverPoint = null;
     this.speedMult = 1;
     this.elapsedSec = 0;
     this.hitstop = 0;
@@ -1395,59 +1411,153 @@ export class TacticalBattleEngine {
       ctx.fillText('BLACK BANNER DEPLOYMENT ZONE (Click to reposition divisions)', 105, 152);
     }
 
-    // 2. Rear Supply Wagon baggage chest
+    // 2. Top-Down Wooden Supply Wagon Silhouette (canvas tilt hoops, wheels & bolts stock)
     ctx.save();
     ctx.translate(this.supplyWagon.x, this.supplyWagon.y);
-    ctx.fillStyle = '#4e3b25';
+    // Ground contact shadow
+    ctx.fillStyle = 'rgba(6, 8, 12, 0.48)';
+    ctx.beginPath();
+    ctx.ellipse(2, 4, 30, 17, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Four iron-rimmed wooden wheels
+    ctx.fillStyle = '#241b12';
+    ctx.strokeStyle = '#7c6a52';
+    ctx.lineWidth = 1.4;
+    for (const [wx, wy] of [[-18, -14], [14, -14], [-18, 11], [14, 11]]) {
+      ctx.fillRect(wx, wy, 10, 3.5);
+      ctx.strokeRect(wx, wy, 10, 3.5);
+    }
+    // Draft tongue & yoke facing east toward the battle line
+    ctx.strokeStyle = '#6c4f31';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(24, 0);
+    ctx.lineTo(36, 0);
+    ctx.moveTo(33, -7);
+    ctx.lineTo(33, 7);
+    ctx.stroke();
+    // Wagon timber bed & arched oiled-canvas tilt canopy
+    ctx.fillStyle = '#523c24';
     ctx.strokeStyle = '#d4b36e';
-    ctx.lineWidth = 2.2;
-    ctx.fillRect(-22, -14, 44, 28);
-    ctx.strokeRect(-22, -14, 44, 28);
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.roundRect(-24, -12, 48, 24, 4);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#c8baa0';
+    ctx.beginPath();
+    ctx.roundRect(-20, -9.5, 36, 19, 5);
+    ctx.fill();
+    // Canvas hoop ribs
+    ctx.strokeStyle = 'rgba(72, 54, 36, 0.55)';
+    ctx.lineWidth = 1.4;
+    for (const hx of [-12, -2, 8]) {
+      ctx.beginPath();
+      ctx.moveTo(hx, -9.5);
+      ctx.lineTo(hx, 9.5);
+      ctx.stroke();
+    }
+    // Ammo bolt badge beneath wagon
+    ctx.fillStyle = 'rgba(11, 14, 20, 0.84)';
+    ctx.strokeStyle = 'rgba(212, 179, 110, 0.55)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.roundRect(-36, 17, 72, 16, 3);
+    ctx.fill();
+    ctx.stroke();
     ctx.fillStyle = '#f1dfb2';
-    ctx.font = '600 11px monospace';
+    ctx.font = '700 10px monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('SUPPLY', 0, 4);
-    ctx.fillText(`${this.supplyWagon.stockLeft} bolts`, 0, 26);
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`${this.supplyWagon.stockLeft} BOLTS`, 0, 25);
     ctx.restore();
 
-    // Engagement Mode Badge & Siege Mantlet Ram Indicator
+    // Engagement Mode Badge (centered cleanly below campaign condition strip, zero plaque overlap)
     const modeLabel = this.scenario.terrainType === 'walled_siege'
       ? 'FORTRESS SIEGE ASSAULT'
       : this.scenario.terrainType === 'frostgate_pass'
-        ? 'GORGE AMBUSH'
+        ? 'GORGE AMBUSH · FROSTGATE PASS'
         : this.scenario.terrainType === 'blackfen_bridge'
-          ? 'BRIDGEHEAD CROSSING'
-          : 'OPEN FIELD BATTLE';
+          ? 'BRIDGEHEAD CROSSING · BLACKFEN'
+          : 'OPEN FIELD BATTLE · VALEDORN';
     ctx.save();
     ctx.fillStyle = 'rgba(11, 14, 21, 0.86)';
     ctx.strokeStyle = 'rgba(212, 179, 110, 0.55)';
     ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.roundRect(18, 16, 224, 28, 4);
+    ctx.roundRect(BATTLE_W * 0.5 - 142, 50, 284, 24, 4);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = '#f4dfaa';
-    ctx.font = '700 12px monospace';
+    ctx.font = '700 11px monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(modeLabel, 130, 30);
+    ctx.fillText(modeLabel, BATTLE_W * 0.5, 62);
     ctx.restore();
 
+    // Top-Down Iron-Capped Timber Battering Ram Silhouette (Pent-Roof Shed + Ram Head)
     if (this.scenario.terrainType === 'walled_siege' && this.siegeContext && Number(this.siegeContext.timberSiegeWorksPct || 0) >= 40) {
       const ramX = this.siegeContext.centralBreachOpen ? 920 : 815;
       ctx.save();
       ctx.translate(ramX, 500);
-      ctx.fillStyle = '#3b2b1a';
+      // Ground shadow
+      ctx.fillStyle = 'rgba(6, 8, 12, 0.50)';
+      ctx.beginPath();
+      ctx.ellipse(4, 5, 42, 20, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Four siege carriage wheels
+      ctx.fillStyle = '#1f1812';
+      ctx.strokeStyle = '#7e705c';
+      ctx.lineWidth = 1.3;
+      for (const [wx, wy] of [[-24, -17], [12, -17], [-24, 13], [12, 13]]) {
+        ctx.fillRect(wx, wy, 12, 4);
+        ctx.strokeRect(wx, wy, 12, 4);
+      }
+      // Heavy oak ram beam protruding forward + forged iron ram cap
+      ctx.fillStyle = '#4e3520';
+      ctx.strokeStyle = '#23170d';
+      ctx.lineWidth = 1.4;
+      ctx.fillRect(-34, -4.5, 66, 9);
+      ctx.strokeRect(-34, -4.5, 66, 9);
+      ctx.fillStyle = '#9aa4b2';
+      ctx.strokeStyle = '#d8dee6';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(30, -7);
+      ctx.lineTo(44, -4);
+      ctx.lineTo(48, 0);
+      ctx.lineTo(44, 4);
+      ctx.lineTo(30, 7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Sloped timber & hide-sheathed pent-roof shelter
+      ctx.fillStyle = '#3d2c1c';
       ctx.strokeStyle = '#d4b36e';
-      ctx.lineWidth = 2;
-      ctx.fillRect(-30, -14, 60, 28);
-      ctx.strokeRect(-30, -14, 60, 28);
-      ctx.fillStyle = '#9ea6b2';
-      ctx.fillRect(26, -6, 14, 12);
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(-28, -14, 56, 28, 3);
+      ctx.fill();
+      ctx.stroke();
+      // Roof ridge beam & iron banding ribs
+      ctx.strokeStyle = '#b99658';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-26, 0);
+      ctx.lineTo(26, 0);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(212, 179, 110, 0.45)';
+      ctx.lineWidth = 1.1;
+      for (const rx of [-16, 0, 16]) {
+        ctx.beginPath();
+        ctx.moveTo(rx, -13);
+        ctx.lineTo(rx, 13);
+        ctx.stroke();
+      }
       ctx.fillStyle = '#f1dfb2';
-      ctx.font = '700 10px monospace';
+      ctx.font = '700 9.5px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('RAM', 0, 3);
+      ctx.fillText('SIEGE RAM', 0, 26);
       ctx.restore();
     }
 
@@ -1528,25 +1638,49 @@ export class TacticalBattleEngine {
       ctx.fillRect(-form.w / 2, -form.h / 2, form.w, form.h);
       ctx.strokeRect(-form.w / 2, -form.h / 2, form.w, form.h);
 
-      // Directional facing wedge (front arc & flank clarity) + chevron + fluttering war pennant
+      // Directional facing wedge, flank-exposure arcs & fluttering swallowtail company pennant
       ctx.save();
-      ctx.fillStyle = u.side === 'player' ? 'rgba(212, 179, 110, 0.14)' : 'rgba(223, 140, 143, 0.12)';
+      const arcR = Math.max(form.w, form.h) * 0.68;
+      // Front fire/engagement arc
+      ctx.fillStyle = u.side === 'player' ? 'rgba(212, 179, 110, 0.16)' : 'rgba(223, 140, 143, 0.14)';
       ctx.beginPath();
       ctx.moveTo(form.w / 2, 0);
       ctx.arc(form.w / 2, 0, form.w * 0.72, -0.45, 0.45);
       ctx.closePath();
       ctx.fill();
+      // Flank-exposure arcs (amber side arcs + crimson rear arc when selected or in close engagement)
+      if (isSelected && !u.routed) {
+        const flankMult = FORMATIONS[u.formation]?.flankExposureMult ?? 1.0;
+        ctx.strokeStyle = flankMult > 1.0 ? 'rgba(240, 168, 72, 0.56)' : 'rgba(130, 195, 245, 0.46)';
+        ctx.lineWidth = 2.0;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.arc(0, 0, arcR, Math.PI * 0.28, Math.PI * 0.72);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, arcR, -Math.PI * 0.72, -Math.PI * 0.28);
+        ctx.stroke();
+        // Exposed rear arc
+        ctx.strokeStyle = 'rgba(224, 96, 96, 0.58)';
+        ctx.beginPath();
+        ctx.arc(0, 0, arcR, Math.PI * 0.78, Math.PI * 1.22);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
       ctx.restore();
 
+      // Double-line directional facing chevron at front edge
       ctx.fillStyle = strokeBase;
       ctx.beginPath();
-      ctx.moveTo(form.w / 2 + 9, 0);
-      ctx.lineTo(form.w / 2 - 1, -6);
-      ctx.lineTo(form.w / 2 - 1, 6);
+      ctx.moveTo(form.w / 2 + 10, 0);
+      ctx.lineTo(form.w / 2 - 1, -6.5);
+      ctx.lineTo(form.w / 2 + 2.5, 0);
+      ctx.lineTo(form.w / 2 - 1, 6.5);
       ctx.closePath();
       ctx.fill();
 
-      const wave = Math.sin(this.elapsedSec * 7.5 + u.division) * 3.0;
+      const wave = Math.sin(this.elapsedSec * 7.5 + u.division) * 3.2;
+      const wave2 = Math.cos(this.elapsedSec * 5.2 + u.division * 1.4) * 2.1;
       const bImg = this._getBannerThumb(u.side === 'player' ? this.playerPolityId : this.enemyPolityId);
       if (bImg) {
         ctx.save();
@@ -1559,13 +1693,24 @@ export class TacticalBattleEngine {
         ctx.lineTo(0, -26);
         ctx.stroke();
         ctx.drawImage(bImg, 1, -25, 16, 21);
+        // Rippling swallowtail company pennant above crest
+        ctx.fillStyle = u.side === 'player' ? '#d4b36e' : '#c9565a';
+        ctx.beginPath();
+        ctx.moveTo(0, -26);
+        ctx.quadraticCurveTo(-8, -28 + wave * 0.45, -18, -25 + wave2);
+        ctx.lineTo(-13, -21 + wave * 0.35);
+        ctx.lineTo(-18, -18 + wave2);
+        ctx.quadraticCurveTo(-8, -20 + wave * 0.35, 0, -20);
+        ctx.closePath();
+        ctx.fill();
         ctx.restore();
       } else {
         ctx.fillStyle = u.side === 'player' ? '#d4b36e' : '#b84a4e';
         ctx.beginPath();
         ctx.moveTo(0, -form.h / 2 - 2);
-        ctx.lineTo(-14, -form.h / 2 - 8 + wave);
-        ctx.lineTo(-10, -form.h / 2 + 1);
+        ctx.quadraticCurveTo(-8, -form.h / 2 - 9 + wave * 0.5, -18, -form.h / 2 - 7 + wave2);
+        ctx.lineTo(-12, -form.h / 2 - 2 + wave * 0.3);
+        ctx.lineTo(-17, -form.h / 2 + 2 + wave2);
         ctx.closePath();
         ctx.fill();
       }
@@ -1713,6 +1858,9 @@ export class TacticalBattleEngine {
     // 6. Opposing Battle Force Heraldic Crest Lockups (Left = Black Banner, Right = Opposing Host)
     this._drawBattleCrestOverlay(ctx);
 
+    // 7. Hoverable Terrain Modifier Badges (High Ground +15%, Bog -35% Speed, Gabion Cover, Stone Bridge)
+    this._drawTerrainModifierBadges(ctx);
+
     if (this.marqueeRect) {
       const mx0 = Math.min(this.marqueeRect.x0, this.marqueeRect.x1);
       const my0 = Math.min(this.marqueeRect.y0, this.marqueeRect.y1);
@@ -1725,6 +1873,117 @@ export class TacticalBattleEngine {
       ctx.strokeRect(mx0, my0, mw, mh);
     }
 
+    ctx.restore();
+  }
+
+  setHoverPoint(wx, wy) {
+    if (wx == null || wy == null || wx < 0 || wx > BATTLE_W || wy < 0 || wy > BATTLE_H) {
+      const changed = this.hoverPoint !== null;
+      this.hoverPoint = null;
+      return changed;
+    }
+    const prevKey = this.hoverPoint ? `${Math.floor(this.hoverPoint.x / TILE_PX)},${Math.floor(this.hoverPoint.y / TILE_PX)}` : '';
+    const nextKey = `${Math.floor(wx / TILE_PX)},${Math.floor(wy / TILE_PX)}`;
+    this.hoverPoint = { x: wx, y: wy };
+    return prevKey !== nextKey;
+  }
+
+  getTerrainModifierAt(wx, wy) {
+    const tile = this.getTileAt(wx, wy);
+    const tType = this.scenario?.terrainType || 'valedorn_field';
+    if (tile === 1) {
+      return {
+        tile,
+        badge: tType === 'walled_siege' ? 'Sapper Trench · -35% Speed' : 'Bog / Scree · -35% Speed',
+        accent: '#d99a54'
+      };
+    }
+    if (tile === 2) {
+      return { tile, badge: 'Deep River · Impassable', accent: '#68b4d8' };
+    }
+    if (tile === 3) {
+      return { tile, badge: 'High Ground / Stone Bridge · +15% Def & +8% Range', accent: '#e8c97a' };
+    }
+    if (tile === 4) {
+      return {
+        tile,
+        badge: tType === 'walled_siege' ? 'Curtain Rampart · Impassable' : 'Alpine Cliff · Impassable',
+        accent: '#b6a89c'
+      };
+    }
+    if (tile === 5) {
+      return {
+        tile,
+        badge: tType === 'walled_siege' ? 'Gabion Cover · -30% Missile Dmg' : 'Woodland Cover · -25% Missile Dmg',
+        accent: '#78c28a'
+      };
+    }
+    if (tType === 'frostgate_pass' && wy >= 300 && wy <= 700 && wx >= 560 && wx <= 1040) {
+      return { tile, badge: 'High Ground Bottleneck · +15% Def', accent: '#e8c97a' };
+    }
+    return { tile: 0, badge: 'Firm Ground · Standard Footing', accent: '#b7ab94' };
+  }
+
+  _drawTerrainModifierBadges(ctx) {
+    // Key scenario terrain pins during deployment so commanders immediately read tactical ground
+    const tType = this.scenario?.terrainType || 'valedorn_field';
+    const staticPins = tType === 'frostgate_pass'
+      ? [
+          { x: 800, y: 310, text: 'High Ground +15%', accent: '#e8c97a' },
+          { x: 800, y: 780, text: 'Scree Bog -35% Speed', accent: '#d99a54' }
+        ]
+      : tType === 'blackfen_bridge'
+        ? [
+            { x: 800, y: 500, text: 'Stone Bridge +15%', accent: '#e8c97a' },
+            { x: 640, y: 260, text: 'Bog -35% Speed', accent: '#d99a54' }
+          ]
+        : tType === 'walled_siege'
+          ? [
+              { x: 820, y: 420, text: 'Gabion Cover', accent: '#78c28a' },
+              { x: 900, y: 660, text: 'Sapper Bog -35% Speed', accent: '#d99a54' }
+            ]
+          : [
+              { x: 630, y: 240, text: 'Woodland Cover', accent: '#78c28a' },
+              { x: 960, y: 740, text: 'High Ground +15%', accent: '#e8c97a' }
+            ];
+
+    ctx.save();
+    ctx.font = '600 10.5px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    if (this.phase === 'deployment') {
+      for (const pin of staticPins) {
+        const w = ctx.measureText(pin.text).width + 18;
+        ctx.fillStyle = 'rgba(11, 14, 21, 0.78)';
+        ctx.strokeStyle = pin.accent;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.roundRect(pin.x - w * 0.5, pin.y - 11, w, 22, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#f2e8d2';
+        ctx.fillText(pin.text, pin.x, pin.y);
+      }
+    }
+
+    // Dynamic hover badge under cursor
+    if (this.hoverPoint) {
+      const mod = this.getTerrainModifierAt(this.hoverPoint.x, this.hoverPoint.y);
+      const label = mod.badge;
+      const bw = ctx.measureText(label).width + 20;
+      const bx = Math.max(bw * 0.5 + 16, Math.min(BATTLE_W - bw * 0.5 - 16, this.hoverPoint.x));
+      const by = Math.max(92, this.hoverPoint.y - 26);
+      ctx.fillStyle = 'rgba(10, 13, 19, 0.90)';
+      ctx.strokeStyle = mod.accent;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.roundRect(bx - bw * 0.5, by - 12, bw, 24, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = mod.accent;
+      ctx.fillText(label, bx, by);
+    }
     ctx.restore();
   }
 

@@ -141,7 +141,8 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   JUDGE_CASSIAN: DIRTY_POLITICS | DIRTY_NPC | DIRTY_DYNASTY | DIRTY_CHRONICLE,
   ADD_CASSIAN_EVIDENCE: DIRTY_POLITICS | DIRTY_CHRONICLE,
   REVIEW_REGENCY_DECISION: DIRTY_DYNASTY | DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
-  RESOLVE_VEYRA_CRISIS: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE
+  RESOLVE_VEYRA_CRISIS: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
+  COMMISSION_CHANCERY_INQUIRY: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE
 });
 
 export const CAMPAIGN_ENDINGS = Object.freeze([
@@ -930,6 +931,40 @@ export class GameSimulation {
         this.awardSkillXp('logistics', 10);
         feedback = `Chartered ${preview.cfg.name} (${preview.bondSM} SM bond -> est. ${preview.rewardSM.toLocaleString('en-US')} SM gross yield, ${preview.etaDays}d).`;
         this.logChronicle('Trade & Convoys', feedback);
+        break;
+      }
+
+      case 'COMMISSION_CHANCERY_INQUIRY': {
+        const costSM = Math.max(150, Math.min(1200, Math.round(Number(cmd.costSM ?? 250))));
+        if (s.economy.treasurySM < costSM) {
+          commandApplied = false;
+          feedback = `Insufficient treasury (${Math.round(s.economy.treasurySM)} SM available; ${costSM} SM required for Chancery inquiry).`;
+          break;
+        }
+        const targetId = String(cmd.targetId || cmd.polityId || 'valedorn').trim().slice(0, 64);
+        const subject = String(cmd.subject || `Charter & ledger verification (${targetId})`).trim().slice(0, 140);
+        applyTreasuryDelta(s.economy, -costSM);
+        if (!Array.isArray(s.politics.chanceryInquiries)) {
+          s.politics.chanceryInquiries = [];
+        }
+        const inquiryRecord = {
+          id: `inq_d${(s.meta.totalDaysElapsed || 0) + 1}_${s.politics.chanceryInquiries.length + 1}`,
+          day: (s.meta.totalDaysElapsed || 0) + 1,
+          targetId,
+          subject,
+          costSM,
+          status: 'active'
+        };
+        s.politics.chanceryInquiries.push(inquiryRecord);
+        if (s.livingRealm?.polityPolitics?.garamov_domain) {
+          s.livingRealm.polityPolitics.garamov_domain.legitimacy = Math.min(
+            100,
+            Number(s.livingRealm.polityPolitics.garamov_domain.legitimacy ?? 84) + 1
+          );
+        }
+        this.awardSkillXp('diplomacy', 8);
+        feedback = `Commissioned Chancery Inquiry (${costSM} SM): ${subject}.`;
+        this.logChronicle('Chancery Inquiry', feedback);
         break;
       }
 

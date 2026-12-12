@@ -149,7 +149,8 @@ def build_hd_terrain_mesh(dem, masks):
     dem_ds = np.where(dem_ds >= 0.0, dem_ds * 0.72 + dem_smooth * 0.28, dem_ds)
 
     river_ds = masks[:, :, 1].astype(np.float32).reshape(gh, 2, gw, 2).mean(axis=(1, 3)) / 255.0
-    river_soft = _smooth_2d(river_ds, passes=4)
+    # Preserve crisp Catmull-Rom meander channels (v5 export-world-dem.mjs) with 2 gentle bank-feathering passes
+    river_soft = _smooth_2d(river_ds, passes=2)
 
     xs = np.linspace(-WORLD_BU_W * 0.5, WORLD_BU_W * 0.5, gw, dtype=np.float32)
     ys = np.linspace(WORLD_BU_H * 0.5, -WORLD_BU_H * 0.5, gh, dtype=np.float32)
@@ -157,7 +158,7 @@ def build_hd_terrain_mesh(dem, masks):
 
     land_z = 0.012 + 0.024 * np.tanh(np.maximum(0.0, dem_ds) * 24.0) + np.power(np.clip(dem_ds, 0.0, 1.0), 1.12) * 0.74
     sea_z = dem_ds * 0.14
-    gz = np.where(dem_ds >= 0.0, land_z - river_soft * 0.0045, sea_z)
+    gz = np.where(dem_ds >= 0.0, land_z - river_soft * 0.0052, sea_z)
 
     verts = np.stack([gx, gy, gz], axis=-1).reshape(-1, 3).astype(np.float32)
 

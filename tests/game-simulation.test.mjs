@@ -3266,7 +3266,9 @@ test('52. Priority 4 Complete AI Action Validator & Multi-Tier NPC Memory Rankin
     'ORDER_GRAIN_IMPORT',
     'COURT_ELECTOR',
     'SET_ORDINANCE',
-    'RESPOND_TO_PACT'
+    'RESPOND_TO_PACT',
+    'DISPATCH_TRADE_CONVOY',
+    'COMMISSION_CHANCERY_INQUIRY'
   ]);
 
   const sim = new GameSimulation({ seed: 662288 });
@@ -8561,6 +8563,187 @@ test('158. CK3 Sovereign Portrait Medallion & Crimson Wax Seal Parchment Decrees
     locationName: 'Frostgate'
   }, sim);
   assert.ok(interceptHtml.includes('wax-seal-badge'), 'Frontier interception modal must include sealed Black Warrant dispatch');
+});
+
+test('159. Subdivided Meandering Catmull-Rom Watersheds, Zero Wet Sites & DEM Alignment', async () => {
+  const {
+    MAJOR_RIVERS,
+    getSubdividedMajorRivers,
+    sampleWorldElevation
+  } = await import('../game/world-scale-manifest.js');
+  const { getDefaultExpandedWorld } = await import('../game/world-expansion.js');
+  const subRivers = getSubdividedMajorRivers();
+  assert.equal(subRivers.length, MAJOR_RIVERS.length, 'All 18 continental rivers must be subdivided');
+  assert.ok(subRivers.length >= 18);
+  for (let i = 0; i < subRivers.length; i++) {
+    const r = subRivers[i];
+    const orig = MAJOR_RIVERS[i];
+    assert.ok(r.points.length >= 64 && r.points.length <= 96, `River ${r.id} point count ${r.points.length} must be in 64..96`);
+    const firstOrig = orig.points[0];
+    const lastOrig = orig.points[orig.points.length - 1];
+    assert.ok(Math.hypot(r.points[0].x - (firstOrig.x ?? firstOrig[0]), r.points[0].y - (firstOrig.y ?? firstOrig[1])) < 1.5, `River ${r.id} headwater endpoint drifted`);
+    const lastSub = r.points[r.points.length - 1];
+    assert.ok(Math.hypot(lastSub.x - (lastOrig.x ?? lastOrig[0]), lastSub.y - (lastOrig.y ?? lastOrig[1])) < 1.5, `River ${r.id} mouth endpoint drifted`);
+    assert.ok(Number.isFinite(r.points[0].tx) && Number.isFinite(r.points[0].ty), `River ${r.id} must expose unit tangents`);
+    assert.ok(r.points[r.points.length - 1].w > r.points[0].w, `River ${r.id} must widen smoothly from headwater to estuary`);
+  }
+  const estuaryRivers = subRivers.filter(r => r.estuaryDelta && Array.isArray(r.estuaryDelta.sandbars) && r.estuaryDelta.sandbars.length === 3);
+  assert.ok(estuaryRivers.length >= 8, `Expected at least 8 sea-draining rivers with 3-sandbar estuaryDelta metadata, got ${estuaryRivers.length}`);
+  const expanded = getDefaultExpandedWorld();
+  const wetSites = expanded.allNavigableLocations.filter(loc => sampleWorldElevation(loc.x, loc.y) < 0);
+  assert.equal(wetSites.length, 0, `Expected 0 wet navigable locations after sea-loch refactor, got: ${wetSites.map(w => w.id).join(', ')}`);
+  const demSrc = fs.readFileSync('scripts/export-world-dem.mjs', 'utf8');
+  assert.ok(demSrc.includes('getSubdividedMajorRivers'), 'export-world-dem.mjs must carve watersheds from getSubdividedMajorRivers()');
+});
+
+test('160. 3-Tier Road Hierarchy Classification & Highland Mountain-Contour Deflection', async () => {
+  const { classifyRoadHierarchyTier, computeCurvedEdgeControlPoints } = await import('../game/province-graph.js');
+  const { getDefaultExpandedWorld } = await import('../game/world-expansion.js');
+  assert.equal(classifyRoadHierarchyTier({ isCanonical: true, terrain: 'road' }), 'trunk');
+  assert.equal(classifyRoadHierarchyTier({ isCanonical: false, roadHierarchy: 'regional' }), 'regional');
+  assert.equal(classifyRoadHierarchyTier({ isCanonical: false, roadHierarchy: 'local' }), 'local');
+  assert.equal(classifyRoadHierarchyTier({ isCanonical: false }, { tier: 'town' }, { tier: 'hamlet' }), 'regional');
+  assert.equal(classifyRoadHierarchyTier({ isCanonical: false }, { tier: 'village' }, { tier: 'hamlet' }), 'local');
+
+  const expanded = getDefaultExpandedWorld();
+  const tierCounts = { trunk: 0, regional: 0, local: 0 };
+  for (const e of expanded.allRoutes) {
+    const a = expanded.navigableById.get(e.from);
+    const b = expanded.navigableById.get(e.to);
+    const tier = classifyRoadHierarchyTier(e, a, b);
+    tierCounts[tier]++;
+  }
+  assert.equal(tierCounts.trunk, 190, 'Exactly 190 canonical routes should classify as Tier-1 trunk');
+  assert.ok(tierCounts.regional > 0 && tierCounts.local > 0, `Expected both Tier-2 regional (${tierCounts.regional}) and Tier-3 local (${tierCounts.local}) feeder roads`);
+
+  const cp = computeCurvedEdgeControlPoints({ x: 3800, y: 3900 }, { x: 4600, y: 4200 }, { terrain: 'mountain_pass', isCanonical: true });
+  assert.ok(Number.isFinite(cp.cp1?.x) && Number.isFinite(cp.cp1?.y) && Number.isFinite(cp.cp2?.x) && Number.isFinite(cp.cp2?.y));
+});
+
+test('161. Live AI Sovereign Order Schema, Alias Normalizer, Zero False Blocks & Hard-Lock Security', async () => {
+  const {
+    ALLOWED_AI_COMMANDS,
+    normalizeProposedAIActionIntent,
+    evaluateProposedAIActions,
+    validateAndExecuteAIActions
+  } = await import('../game/ai-action-validator.js');
+  const serverSrc = fs.readFileSync('server.mjs', 'utf8');
+  const bridgeSrc = fs.readFileSync('game/gemini-bridge.js', 'utf8');
+
+  assert.equal(ALLOWED_AI_COMMANDS.length, 9);
+  for (const cmd of ALLOWED_AI_COMMANDS) {
+    assert.ok(serverSrc.includes(cmd), `server.mjs prompt/schema must whitelist ${cmd}`);
+    assert.ok(bridgeSrc.includes(cmd), `gemini-bridge.js must expose ${cmd}`);
+  }
+  assert.ok(serverSrc.includes('SERVER_ALLOWED_AI_COMMANDS'), 'server.mjs must enforce enum schema on proposed_actions.command');
+
+  // Alias normalization & benign prose flavour filtering
+  const sim = new GameSimulation({ seed: 16101 });
+  sim.state.economy.treasurySM = 20000;
+  const normCourt = normalizeProposedAIActionIntent({ command: 'LOBBY_ELECTOR', params: { elector: 'church_first_light' } });
+  assert.equal(normCourt.action.command, 'COURT_ELECTOR');
+  assert.equal(normCourt.action.params.electorId, 'church_first_light');
+
+  const normConvoy = normalizeProposedAIActionIntent({ command: 'SEND_CONVOY', params: { destination: 'valedorn', goods: 'iron' } });
+  assert.equal(normConvoy.action.command, 'DISPATCH_TRADE_CONVOY');
+
+  const normAudit = normalizeProposedAIActionIntent({ command: 'VERIFY_CHARTER', params: { subject: 'Aldric III seal' } });
+  assert.equal(normAudit.action.command, 'COMMISSION_CHANCERY_INQUIRY');
+
+  const normFlavour = normalizeProposedAIActionIntent({ command: 'WAIT', params: {} });
+  assert.equal(normFlavour.isNarrativeFlavour, true);
+
+  // Benign prose actions must produce zero false BLOCKED cards, while forged-authority & widows_notch stay hard-blocked
+  const evalMixed = evaluateProposedAIActions(sim, [
+    { command: 'OBSERVE', params: {} },
+    { command: 'VERIFY_CHARTER', params: { subject: 'Goldmere Grain Tally', costSM: 300 } },
+    { command: 'SEND_CONVOY', params: { toId: 'goldmere', commodity: 'iron' } },
+    { command: 'ISSUE_DIPLOMATIC_PERMIT', params: { party: 'garam', crossing: 'widows_notch' } },
+    { command: 'GRANT_HIGH_THRONE', params: { target: 'eldar_garamov' } },
+    { command: 'COURT_ELECTOR', actorId: 'eldar_garamov', params: { electorId: 'church_first_light' } }
+  ], 'garamov_domain');
+  assert.equal(evalMixed.pendingConfirmation.length, 2, 'Normalized audit + convoy should be pending confirmation cleanly');
+  assert.equal(evalMixed.rejected.length, 3, 'Widows Notch + non-whitelist + forged-authority must remain strictly blocked (zero false block for OBSERVE)');
+  assert.ok(evalMixed.rejected.some(r => r.reason.includes("Widow's Notch")));
+  assert.ok(evalMixed.rejected.some(r => /whitelist/i.test(r.reason)));
+  assert.ok(evalMixed.rejected.some(r => r.forgedAuthority === true && /Security violation/i.test(r.reason)));
+
+  // Execute the 2 newly supported sovereign commands cleanly through EngineCore
+  const treasuryBefore = sim.state.economy.treasurySM;
+  const execRes = validateAndExecuteAIActions(sim, [
+    { command: 'COMMISSION_CHANCERY_INQUIRY', params: { subject: 'Royal Charter Provenance', costSM: 450 } },
+    { command: 'DISPATCH_TRADE_CONVOY', params: { toId: 'goldmere', commodity: 'iron' } }
+  ]);
+  assert.equal(execRes.accepted.length, 2);
+  assert.equal(execRes.rejected.length, 0);
+  assert.ok(sim.state.economy.treasurySM < treasuryBefore, 'COMMISSION_CHANCERY_INQUIRY must deduct treasurySM authoritatively');
+  assert.ok(Array.isArray(sim.state.politics.chanceryInquiries) && sim.state.politics.chanceryInquiries.length >= 1);
+});
+
+test('162. 2K Tactical War-Table Scenario Separation, Hover Terrain Modifiers & Blender 2K Bake Spec', async () => {
+  const { TacticalBattleEngine } = await import('../game/tactical-battle.js');
+
+  // Explicit non-siege scenarioId must NEVER be hijacked into walled_siege even when siegeContext or walled locationId is passed
+  const passBattle = new TacticalBattleEngine({
+    scenarioId: 'frostgate_pass',
+    locationId: 'frostgate',
+    siegeContext: { wallIntegrity: 85, defenderCount: 300 }
+  });
+  assert.equal(passBattle.scenarioId, 'frostgate_pass', 'Explicit frostgate_pass scenarioId must be preserved');
+
+  // Explicit walled_siege or omitted scenarioId with siegeContext resolves to walled_siege
+  const siegeBattle = new TacticalBattleEngine({
+    scenarioId: 'walled_siege',
+    locationId: 'frostgate',
+    siegeContext: { wallIntegrity: 75 }
+  });
+  assert.equal(siegeBattle.scenarioId, 'walled_siege');
+  const implicitSiege = new TacticalBattleEngine({
+    locationId: 'frostgate',
+    siegeContext: { wallIntegrity: 75 }
+  });
+  assert.equal(implicitSiege.scenarioId, 'walled_siege');
+
+  // Terrain hover modifiers & setHoverPoint
+  assert.equal(typeof passBattle.setHoverPoint, 'function');
+  assert.equal(typeof passBattle.getTerrainModifierAt, 'function');
+  const ridges = passBattle.terrain?.ridges || [];
+  if (ridges.length > 0) {
+    const r0 = ridges[0];
+    const mod = passBattle.getTerrainModifierAt(r0.x, r0.y);
+    assert.ok(mod && /High Ground/i.test(mod.label), `Expected High Ground modifier over ridge, got: ${JSON.stringify(mod)}`);
+  }
+  const pySrc = fs.readFileSync('scripts/blender-bake-battlefields.py', 'utf8');
+  assert.ok(pySrc.includes('2048') && pySrc.includes('1280'), 'blender-bake-battlefields.py must target 2048x1280 2K output');
+});
+
+test('163. Unified Reader Archive World Atlas: 120 Seats, 18 Rivers, Relief Plates, 1,010 Cards & Campaign Deep-Link', () => {
+  const wmSrc = fs.readFileSync('world-map.js', 'utf8');
+  const wmCss = fs.readFileSync('world-map.css', 'utf8');
+  assert.ok(!wmSrc.includes('10 core + 548 extended'), 'world-map.js must not contain stale 548 card copy');
+  assert.ok(wmSrc.includes('1,000 extended cards (1,010 total)'), 'world-map.js must display 1,010 total Story Cards');
+  assert.ok(wmSrc.includes('relief-color-r0-c0.webp') && wmSrc.includes('relief-color-r1-c3.webp'), 'world-map.js must wire all 8 baked Blender relief tiles');
+  assert.ok(wmSrc.includes('getSubdividedMajorRivers') && wmSrc.includes('GAZETTEER_LOCATIONS'), 'world-map.js must dynamically project 120 canonical settlements and 18 rivers');
+  assert.ok(wmSrc.includes('Open Seat in Live Campaign') && wmSrc.includes('./game.html?focus='), 'world-map.js must expose Open Seat in Live Campaign deep-link CTA');
+  for (const reqRegion of ['data-region="veyrmark"', 'data-region="lumenhold"', 'data-region="marcher-league"', 'data-region="garamov-domain"', 'data-region="hollow-crown-shore"']) {
+    assert.ok(wmSrc.includes(reqRegion), `world-map.js must preserve ${reqRegion}`);
+  }
+  assert.ok(wmCss.includes('.wm-open-campaign') && wmCss.includes('.wm-relief-active'));
+});
+
+test('164. URL ?focus= Deep-Link, Collapsible Morning Ledger Pill, Obsidian-Brass Scrollbars & Mobile Non-Overlap', () => {
+  const mainSrc = fs.readFileSync('game/main.js', 'utf8');
+  const gameCss = fs.readFileSync('game/game.css', 'utf8');
+  const toolsCss = fs.readFileSync('chronicle-tools.css', 'utf8');
+
+  assert.ok(mainSrc.includes("params.get('focus')") && mainSrc.includes('focusSettlementById('), 'game/main.js must support ?focus=<settlementId> deep-linking');
+  assert.ok(mainSrc.includes('tutorial-toggle-collapse') && mainSrc.includes('tutorialCollapsed'), 'game/main.js must support 1-click Morning Ledger minimize/expand pill');
+  assert.ok(gameCss.includes('.tutorial-toast.is-collapsed') && gameCss.includes('scrollbar-color: #7c673f #0f141c'), 'game/game.css must style collapsible Morning Ledger pill and obsidian-brass scrollbars');
+  assert.ok(toolsCss.includes('scrollbar-color:#7c673f #0f141c'), 'chronicle-tools.css must style obsidian-brass scrollbars');
+  // Verify mobile .feedback-banner sits at top (not bottom: 72px overlapping #tutorialToast)
+  const mobileFeedbackIdx = gameCss.lastIndexOf('.feedback-banner {');
+  const mobileFeedbackBlock = gameCss.slice(mobileFeedbackIdx, mobileFeedbackIdx + 220);
+  assert.ok(mobileFeedbackBlock.includes('top: 94px') && mobileFeedbackBlock.includes('bottom: auto'), 'Mobile .feedback-banner must anchor top: 94px; bottom: auto to clear both the wrapped mobile top bar and #tutorialToast');
 });
 
 

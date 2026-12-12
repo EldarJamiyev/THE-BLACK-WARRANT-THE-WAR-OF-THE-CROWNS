@@ -743,8 +743,35 @@ export class TerrainChunkBaker {
 
         if (hrLand[idx] === 0) {
           if (isParchment) {
-            const wave = ((py % 8 === 0) && ((px + py) % 14 < 6)) ? -14 : 0;
-            data[pOff] = 198 + wave; data[pOff + 1] = 188 + wave; data[pOff + 2] = 158 + wave; data[pOff + 3] = 148;
+            // Concentric engraved copperplate coastal water-lining ripples (2px, 5px, 9px offshore)
+            let coastRing = 0;
+            const ringRadii = [2, 5, 9];
+            for (let ri = 0; ri < ringRadii.length; ri++) {
+              const rd = ringRadii[ri];
+              const lHit =
+                hrLand[py * w + Math.max(0, px - rd)] === 1 ||
+                hrLand[py * w + Math.min(w - 1, px + rd)] === 1 ||
+                hrLand[Math.max(0, py - rd) * w + px] === 1 ||
+                hrLand[Math.min(h - 1, py + rd) * w + px] === 1 ||
+                hrLand[Math.max(0, py - rd) * w + Math.max(0, px - rd)] === 1 ||
+                hrLand[Math.min(h - 1, py + rd) * w + Math.min(w - 1, px + rd)] === 1;
+              if (lHit) {
+                coastRing = ri + 1;
+                break;
+              }
+            }
+            if (coastRing === 1) {
+              data[pOff] = 112; data[pOff + 1] = 104; data[pOff + 2] = 88; data[pOff + 3] = 186;
+            } else if (coastRing === 2) {
+              const dash2 = ((px + py) % 5) < 4;
+              data[pOff] = dash2 ? 142 : 194; data[pOff + 1] = dash2 ? 134 : 184; data[pOff + 2] = dash2 ? 114 : 154; data[pOff + 3] = dash2 ? 168 : 146;
+            } else if (coastRing === 3) {
+              const dash3 = ((px - py + 4096) % 7) < 4;
+              data[pOff] = dash3 ? 166 : 196; data[pOff + 1] = dash3 ? 156 : 186; data[pOff + 2] = dash3 ? 132 : 156; data[pOff + 3] = dash3 ? 156 : 144;
+            } else {
+              const wave = ((py % 8 === 0) && ((px + py) % 14 < 6)) ? -14 : 0;
+              data[pOff] = 198 + wave; data[pOff + 1] = 188 + wave; data[pOff + 2] = 158 + wave; data[pOff + 3] = 148;
+            }
           } else {
             data[pOff + 3] = 0;
           }

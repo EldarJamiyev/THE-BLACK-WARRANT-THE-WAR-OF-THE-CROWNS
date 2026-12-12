@@ -347,6 +347,156 @@ export const MAJOR_RIVERS = Object.freeze([
   }
 ]);
 
+let _cachedSubdividedMajorRivers = null;
+
+/**
+ * Shared Catmull-Rom + Fractal Meander River Spline Builder (64–96 points per river).
+ * Consumed identically by `scripts/export-world-dem.mjs`, `scripts/blender-bake-hd-world.py`,
+ * `game/map-renderer.js`, and `world-map.js` so DEM carving, bridges, and Canvas2D water
+ * ribbons achieve exact sub-pixel alignment with zero polygonal elbow kinks.
+ */
+export function getSubdividedMajorRivers() {
+  if (_cachedSubdividedMajorRivers) return _cachedSubdividedMajorRivers;
+
+  const evalCatmullRom = (p0, p1, p2, p3, t) => {
+    const t2 = t * t;
+    const t3 = t2 * t;
+    return 0.5 * (
+      (2 * p1) +
+      (-p0 + p2) * t +
+      (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
+      (-p0 + 3 * p1 - 3 * p2 + p3) * t3
+    );
+  };
+
+  _cachedSubdividedMajorRivers = MAJOR_RIVERS.map((river, rIdx) => {
+    const ctrl = river.points || [];
+    if (ctrl.length < 2) {
+      return { id: river.id, name: river.name, points: [], estuaryDelta: null };
+    }
+
+    // Target 64–96 points per river inclusive: totalPts = segCount * (stepsPerSeg - 1) + 2
+    const segCount = ctrl.length - 1;
+    const minSteps = Math.ceil((64 - 2) / segCount) + 1;
+    const maxSteps = Math.max(minSteps, Math.floor((96 - 2) / segCount) + 1);
+    const stepsPerSeg = Math.min(maxSteps, Math.max(minSteps, 15));
+    const rawPts = [];
+
+    for (let i = 0; i < segCount; i++) {
+      const p0 = ctrl[Math.max(0, i - 1)];
+      const p1 = ctrl[i];
+      const p2 = ctrl[i + 1];
+      const p3 = ctrl[Math.min(ctrl.length - 1, i + 2)];
+      const segLen = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      const isLastSeg = i === segCount - 1;
+
+      for (let s = 0; s < stepsPerSeg; s++) {
+        if (s === 0 && i > 0) continue;
+        const lt = s / stepsPerSeg;
+        const globalT = (i + lt) / segCount;
+        const bx = evalCatmullRom(p0.x, p1.x, p2.x, p3.x, lt);
+        const by = evalCatmullRom(p0.y, p1.y, p2.y, p3.y, lt);
+        // Smooth headwater-to-estuary width tapering with gentle cubic acceleration near estuary
+        const wLerp = p1.w + (p2.w - p1.w) * (lt * lt * (3 - 2 * lt));
+        const estuaryBoost = 1 + 0.14 * Math.pow(globalT, 2.2);
+        rawPts.push({
+          x: bx,
+          y: by,
+          w: Number((wLerp * estuaryBoost).toFixed(2)),
+          t: globalT,
+          segLen
+        });
+      }
+      if (isLastSeg) {
+        const last = ctrl[ctrl.length - 1];
+        rawPts.push({
+          x: last.x,
+          y: last.y,
+          w: Number((last.w * 1.14).toFixed(2)),
+          t: 1,
+          segLen
+        });
+      }
+    }
+
+    // Apply subtle deterministic multi-harmonic lateral fractal meander (pinned strictly to 0 at endpoints)
+    const phaseA = (rIdx * 1.91 + 0.63);
+    const phaseB = (rIdx * 3.17 + 1.42);
+    const displaced = rawPts.map((pt, idx) => {
+      const prev = rawPts[Math.max(0, idx - 1)];
+      const next = rawPts[Math.min(rawPts.length - 1, idx + 1)];
+      const dx = next.x - prev.x;
+      const dy = next.y - prev.y;
+      const dLen = Math.max(1e-4, Math.hypot(dx, dy));
+      const nx = -dy / dLen;
+      const ny = dx / dLen;
+      // Smooth envelope: 0 at headwater & mouth, peaks across mid-valley lowlands
+      const env = Math.sin(pt.t * Math.PI);
+      const envSmooth = env * env;
+      const wave =
+        Math.sin(pt.t * Math.PI * (3.5 + (rIdx % 3)) + phaseA) * 0.68 +
+        Math.sin(pt.t * Math.PI * (8.5 + (rIdx % 4)) + phaseB) * 0.32;
+      const amp = Math.min(46, Math.max(12, pt.segLen * 0.042)) * envSmooth;
+      return {
+        x: Number((pt.x + nx * wave * amp).toFixed(2)),
+        y: Number((pt.y + ny * wave * amp).toFixed(2)),
+        w: pt.w,
+        t: Number(pt.t.toFixed(4)),
+        tx: 0,
+        ty: 0
+      };
+    });
+
+    // Compute exact unit tangent vectors along the final meandering polyline
+    for (let i = 0; i < displaced.length; i++) {
+      const prev = displaced[Math.max(0, i - 1)];
+      const next = displaced[Math.min(displaced.length - 1, i + 1)];
+      const dx = next.x - prev.x;
+      const dy = next.y - prev.y;
+      const len = Math.max(1e-4, Math.hypot(dx, dy));
+      displaced[i].tx = Number((dx / len).toFixed(5));
+      displaced[i].ty = Number((dy / len).toFixed(5));
+    }
+
+    // Build coastal estuary delta sandbar metadata for major sea-draining rivers
+    const mouth = displaced[displaced.length - 1];
+    const mouthElev = sampleWorldElevation(mouth.x, mouth.y);
+    let estuaryDelta = null;
+    if (mouth.w >= 7.5 || mouthElev < 0.06) {
+      const mAngle = Math.atan2(mouth.ty, mouth.tx);
+      const fanSpread = Math.min(0.62, 0.28 + mouth.w * 0.016);
+      const fanLen = Math.max(42, mouth.w * 7.2);
+      estuaryDelta = {
+        x: mouth.x,
+        y: mouth.y,
+        angle: mAngle,
+        width: mouth.w,
+        fanLen,
+        sandbars: [-0.55, 0.0, 0.55].map((off, si) => {
+          const a = mAngle + off * fanSpread;
+          const dist = fanLen * (si === 1 ? 0.62 : 0.48);
+          return {
+            x: Number((mouth.x + Math.cos(a) * dist).toFixed(1)),
+            y: Number((mouth.y + Math.sin(a) * dist).toFixed(1)),
+            rx: Number((mouth.w * (si === 1 ? 1.45 : 1.05)).toFixed(1)),
+            ry: Number((mouth.w * (si === 1 ? 0.62 : 0.44)).toFixed(1)),
+            rot: a
+          };
+        })
+      };
+    }
+
+    return Object.freeze({
+      id: river.id,
+      name: river.name,
+      points: Object.freeze(displaced),
+      estuaryDelta
+    });
+  });
+
+  return _cachedSubdividedMajorRivers;
+}
+
 /**
  * Continuous Domain-Warped Cartographic Elevation Sampler:
  * Returns normalized elevation in [-1.0 .. +1.0]:
@@ -415,12 +565,22 @@ export function sampleWorldElevation(x, y) {
     0.06 * Math.sin(angle * 7 + 2.1) -
     0.09 * Math.exp(-Math.pow(angle - 0.85, 2) / 0.08); // Ordel Delta Estuarine Bay!
 
-  // Northern Garam Fjord carving (deep jagged glacial inlets along the north coast)
-  if (wv < 0.28 && wu > 0.25 && wu < 0.72) {
-    const fjordWave = Math.sin(wu * 85) * Math.cos(wu * 37);
-    if (fjordWave > 0.22) {
-      coastHarmonic -= (fjordWave - 0.22) * 0.24 * Math.max(0, (0.28 - wv) / 0.16);
-    }
+  // Organic Northern Glacial Sea-Lochs & Rocky Skerries (angled tectonic fault valleys instead of vertical saw-tooth slits)
+  if (wv < 0.27 && wu > 0.24 && wu < 0.72) {
+    const northWeight = Math.max(0, Math.min(1, (0.27 - wv) / 0.16));
+    // Shear coordinates along NW-SE (~34°) and NE-SW (~-28°) glacial fault lines
+    const lochU1 = wu * 11.5 + wv * 6.8;
+    const lochV1 = -wu * 3.4 + wv * 9.2;
+    const lochU2 = wu * 9.2 - wv * 5.6;
+    const lochV2 = wu * 4.1 + wv * 8.4;
+    const tectonicChannel1 = ridgedFbm2D(lochU1, lochV1, 3, 44109);
+    const tectonicChannel2 = ridgedFbm2D(lochU2, lochV2, 3, 77321);
+    const seaLoch = Math.max(0, tectonicChannel1 - 0.56) * 0.24 + Math.max(0, tectonicChannel2 - 0.62) * 0.14;
+    // Small coastal rocky skerries jutting organically outside deep lochs
+    const skerryNoise = fbm2D(wu * 28.0, wv * 24.0, 3, 91207);
+    const skerryBoost = (wv < 0.16 && skerryNoise > 0.69) ? (skerryNoise - 0.69) * 0.16 : 0;
+    coastHarmonic -= seaLoch * northWeight;
+    coastHarmonic += skerryBoost * northWeight;
   }
 
   const baseLand = (1.0 + coastHarmonic) - r;

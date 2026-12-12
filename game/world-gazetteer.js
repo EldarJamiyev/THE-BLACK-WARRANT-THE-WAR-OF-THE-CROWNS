@@ -756,7 +756,7 @@ export const GAZETTEER_LOCATIONS = [
     "kind": "Port-Depot",
     "x": 4430,
     "y": 1835,
-    "waterAngleDeg": 225,
+    "waterAngleDeg": 275,
     "population": 5600,
     "garrison": 1200,
     "fortLevel": 3,

@@ -4259,10 +4259,12 @@ body[data-state="paused"] #gameShell {
 
 @media (max-width: 960px) {
   .feedback-banner {
-    top: auto;
-    bottom: 72px;
+    top: 94px;
+    bottom: auto;
+    max-width: calc(100vw - 24px);
     font-size: 12px;
     padding: 6px 12px;
+    pointer-events: none;
   }
 }
 
@@ -4445,3 +4447,207 @@ body[data-state="paused"] #gameShell {
     display: none;
   }
 }
+
+/* ================================================================
+   OBSIDIAN-BRASS SCROLLBARS & COLLAPSIBLE MORNING LEDGER PILL
+   ================================================================ */
+.drawer-body,
+.outliner-body,
+.modal-body,
+.modal-card,
+.parley-stage,
+.parley-body,
+.parley-dossier-col,
+.parley-transcript-col,
+.parley-transcript,
+.parley-options-col,
+.parley-choices,
+.parley-proposals,
+.chronicle-body,
+.codex-list,
+.save-list,
+.war-table-sidebar,
+.battle-log,
+.location-dossier-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #7c673f #0f141c;
+}
+
+.drawer-body::-webkit-scrollbar,
+.outliner-body::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar,
+.modal-card::-webkit-scrollbar,
+.parley-stage::-webkit-scrollbar,
+.parley-body::-webkit-scrollbar,
+.parley-dossier-col::-webkit-scrollbar,
+.parley-transcript-col::-webkit-scrollbar,
+.parley-transcript::-webkit-scrollbar,
+.parley-options-col::-webkit-scrollbar,
+.parley-choices::-webkit-scrollbar,
+.parley-proposals::-webkit-scrollbar,
+.chronicle-body::-webkit-scrollbar,
+.codex-list::-webkit-scrollbar,
+.save-list::-webkit-scrollbar,
+.war-table-sidebar::-webkit-scrollbar,
+.battle-log::-webkit-scrollbar,
+.location-dossier-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.drawer-body::-webkit-scrollbar-track,
+.outliner-body::-webkit-scrollbar-track,
+.modal-body::-webkit-scrollbar-track,
+.modal-card::-webkit-scrollbar-track,
+.parley-stage::-webkit-scrollbar-track,
+.parley-body::-webkit-scrollbar-track,
+.parley-dossier-col::-webkit-scrollbar-track,
+.parley-transcript-col::-webkit-scrollbar-track,
+.parley-transcript::-webkit-scrollbar-track,
+.parley-options-col::-webkit-scrollbar-track,
+.parley-choices::-webkit-scrollbar-track,
+.parley-proposals::-webkit-scrollbar-track,
+.chronicle-body::-webkit-scrollbar-track,
+.codex-list::-webkit-scrollbar-track,
+.save-list::-webkit-scrollbar-track,
+.war-table-sidebar::-webkit-scrollbar-track,
+.battle-log::-webkit-scrollbar-track,
+.location-dossier-scroll::-webkit-scrollbar-track {
+  background: #0f141c;
+  border-radius: 4px;
+}
+
+.drawer-body::-webkit-scrollbar-thumb,
+.outliner-body::-webkit-scrollbar-thumb,
+.modal-body::-webkit-scrollbar-thumb,
+.modal-card::-webkit-scrollbar-thumb,
+.parley-stage::-webkit-scrollbar-thumb,
+.parley-body::-webkit-scrollbar-thumb,
+.parley-dossier-col::-webkit-scrollbar-thumb,
+.parley-transcript-col::-webkit-scrollbar-thumb,
+.parley-transcript::-webkit-scrollbar-thumb,
+.parley-options-col::-webkit-scrollbar-thumb,
+.parley-choices::-webkit-scrollbar-thumb,
+.parley-proposals::-webkit-scrollbar-thumb,
+.chronicle-body::-webkit-scrollbar-thumb,
+.codex-list::-webkit-scrollbar-thumb,
+.save-list::-webkit-scrollbar-thumb,
+.war-table-sidebar::-webkit-scrollbar-thumb,
+.battle-log::-webkit-scrollbar-thumb,
+.location-dossier-scroll::-webkit-scrollbar-thumb {
+  background: #7c673f;
+  border-radius: 4px;
+  border: 1px solid #0f141c;
+}
+
+.drawer-body::-webkit-scrollbar-thumb:hover,
+.outliner-body::-webkit-scrollbar-thumb:hover,
+.modal-body::-webkit-scrollbar-thumb:hover,
+.modal-card::-webkit-scrollbar-thumb:hover,
+.parley-stage::-webkit-scrollbar-thumb:hover,
+.parley-body::-webkit-scrollbar-thumb:hover,
+.parley-dossier-col::-webkit-scrollbar-thumb:hover,
+.parley-transcript-col::-webkit-scrollbar-thumb:hover,
+.parley-transcript::-webkit-scrollbar-thumb:hover,
+.parley-options-col::-webkit-scrollbar-thumb:hover,
+.parley-choices::-webkit-scrollbar-thumb:hover,
+.parley-proposals::-webkit-scrollbar-thumb:hover,
+.chronicle-body::-webkit-scrollbar-thumb:hover,
+.codex-list::-webkit-scrollbar-thumb:hover,
+.save-list::-webkit-scrollbar-thumb:hover,
+.war-table-sidebar::-webkit-scrollbar-thumb:hover,
+.battle-log::-webkit-scrollbar-thumb:hover,
+.location-dossier-scroll::-webkit-scrollbar-thumb:hover {
+  background: #c8a862;
+}
+
+.tutorial-toast-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.tutorial-toast-head h4 {
+  margin: 0;
+}
+
+.tutorial-collapse-btn {
+  background: rgba(15, 20, 28, 0.9);
+  border: 1px solid rgba(200, 168, 98, 0.45);
+  border-radius: 4px;
+  color: var(--gold-bright);
+  font-size: 10.5px;
+  padding: 2px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tutorial-collapse-btn:hover {
+  background: rgba(200, 168, 98, 0.16);
+  border-color: var(--gold-bright);
+}
+
+.tutorial-toast.is-collapsed {
+  width: auto;
+  max-width: min(320px, calc(100vw - 76px));
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(16, 20, 28, 0.96);
+  border: 1px solid var(--gold);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+}
+
+.tutorial-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tutorial-pill-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 0;
+  color: var(--gold-bright);
+  font-size: 11.5px;
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  padding: 3px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tutorial-pill-sigil {
+  color: var(--gold);
+}
+
+.tutorial-pill-cta {
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-size: 10.5px;
+  color: #e4d8bc;
+  opacity: 0.9;
+}
+
+.tutorial-pill-close {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(200, 168, 98, 0.35);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tutorial-pill-close:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
+

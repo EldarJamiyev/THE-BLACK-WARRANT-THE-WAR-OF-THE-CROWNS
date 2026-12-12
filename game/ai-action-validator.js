@@ -15,7 +15,7 @@
 
 import { POLITIES, CANON_CHARACTERS, resolveLocationId } from './canon-data.js';
 import { REGIONAL_LEADERS_12 } from './npc-dossiers.js';
-import { previewGrainImportOrder } from './economy.js';
+import { previewGrainImportOrder, previewTradeConvoy, CONVOY_CHARTER_TARGETS } from './economy.js';
 
 export const ALLOWED_AI_COMMANDS = Object.freeze([
   'ISSUE_DIPLOMATIC_PERMIT',
@@ -24,8 +24,189 @@ export const ALLOWED_AI_COMMANDS = Object.freeze([
   'ORDER_GRAIN_IMPORT',
   'COURT_ELECTOR',
   'SET_ORDINANCE',
-  'RESPOND_TO_PACT'
+  'RESPOND_TO_PACT',
+  'DISPATCH_TRADE_CONVOY',
+  'COMMISSION_CHANCERY_INQUIRY'
 ]);
+
+const AI_COMMAND_ALIASES = Object.freeze({
+  SEND_MESSENGER: 'COURT_ELECTOR',
+  DISPATCH_MESSENGER: 'COURT_ELECTOR',
+  LOBBY_ELECTOR: 'COURT_ELECTOR',
+  PETITION_ELECTOR: 'COURT_ELECTOR',
+  DISPATCH_EMBASSY: 'COURT_ELECTOR',
+  SEND_ENVOY: 'COURT_ELECTOR',
+  IMPORT_GRAIN: 'ORDER_GRAIN_IMPORT',
+  BUY_GRAIN: 'ORDER_GRAIN_IMPORT',
+  PURCHASE_GRAIN: 'ORDER_GRAIN_IMPORT',
+  PROCURE_GRAIN: 'ORDER_GRAIN_IMPORT',
+  GRAIN_RELIEF: 'ORDER_GRAIN_IMPORT',
+  GRANT_TRANSIT: 'ISSUE_DIPLOMATIC_PERMIT',
+  ISSUE_PERMIT: 'ISSUE_DIPLOMATIC_PERMIT',
+  GRANT_PERMIT: 'ISSUE_DIPLOMATIC_PERMIT',
+  APPROVE_PASSAGE: 'ISSUE_DIPLOMATIC_PERMIT',
+  OPEN_TRANSIT: 'ISSUE_DIPLOMATIC_PERMIT',
+  REVOKE_PERMIT: 'REVOKE_DIPLOMATIC_PERMIT',
+  DENY_TRANSIT: 'REVOKE_DIPLOMATIC_PERMIT',
+  CLOSE_TRANSIT: 'REVOKE_DIPLOMATIC_PERMIT',
+  RAISE_BANNER: 'MUSTER_BANNER',
+  CALL_BANNER: 'MUSTER_BANNER',
+  MOBILIZE_BANNER: 'MUSTER_BANNER',
+  DEPLOY_PATROL: 'MUSTER_BANNER',
+  SEND_CONVOY: 'DISPATCH_TRADE_CONVOY',
+  CHARTER_CONVOY: 'DISPATCH_TRADE_CONVOY',
+  TRADE_CONVOY: 'DISPATCH_TRADE_CONVOY',
+  DISPATCH_CARAVAN: 'DISPATCH_TRADE_CONVOY',
+  VERIFY_CHARTER: 'COMMISSION_CHANCERY_INQUIRY',
+  AUDIT_CHARTER: 'COMMISSION_CHANCERY_INQUIRY',
+  AUDIT_LEDGER: 'COMMISSION_CHANCERY_INQUIRY',
+  GATHER_INTELLIGENCE: 'COMMISSION_CHANCERY_INQUIRY',
+  INVESTIGATE_SEALS: 'COMMISSION_CHANCERY_INQUIRY',
+  OPEN_INQUIRY: 'COMMISSION_CHANCERY_INQUIRY',
+  CHANCERY_AUDIT: 'COMMISSION_CHANCERY_INQUIRY',
+  SET_TAX_RATE: 'SET_ORDINANCE',
+  ADJUST_TAX: 'SET_ORDINANCE',
+  DECREE_ORDINANCE: 'SET_ORDINANCE',
+  ACCEPT_PACT: 'RESPOND_TO_PACT',
+  RATIFY_PACT: 'RESPOND_TO_PACT',
+  REJECT_PACT: 'RESPOND_TO_PACT',
+  DECLINE_PACT: 'RESPOND_TO_PACT'
+});
+
+const BENIGN_NARRATIVE_FLAVOUR_COMMANDS = new Set([
+  '',
+  'NONE',
+  'NO_ACTION',
+  'WAIT',
+  'OBSERVE',
+  'LISTEN',
+  'PAUSE',
+  'HOLD_PARLEY',
+  'CONTINUE_PARLEY',
+  'DISCUSS',
+  'CONSIDER',
+  'REFLECT',
+  'MAINTAIN_SILENCE',
+  'AWAIT_REPLY'
+]);
+
+/**
+ * Deterministic Intent-to-Command Alias Normalizer:
+ * Maps common LLM action synonyms into canonical whitelisted engine commands using
+ * speaker/world context WITHOUT stripping or masking any forged authority fields or
+ * canon violations (e.g. widows_notch). Pure non-command conversational flavour strings
+ * are flagged `{ isNarrativeFlavour: true }` so Parley displays zero false-positive red blocks.
+ */
+export function normalizeProposedAIActionIntent(rawAct, context = {}) {
+  if (typeof rawAct === 'string') {
+    const trimmed = rawAct.trim();
+    const upper = trimmed.toUpperCase().replace(/[^A-Z0-9_]+/g, '_').replace(/^_|_$/g, '');
+    if (!trimmed || BENIGN_NARRATIVE_FLAVOUR_COMMANDS.has(upper) || (trimmed.includes(' ') && !AI_COMMAND_ALIASES[upper] && !ALLOWED_AI_COMMANDS.includes(upper))) {
+      return { isNarrativeFlavour: true, original: rawAct };
+    }
+    rawAct = { command: upper, params: {} };
+  }
+  if (!rawAct || typeof rawAct !== 'object' || Array.isArray(rawAct)) {
+    return { isNarrativeFlavour: false, action: rawAct };
+  }
+
+  // Never treat an object carrying forged authority fields or widows_notch references as benign flavour!
+  const rawStr = JSON.stringify(rawAct).toLowerCase();
+  const hasSensitiveAttempt = rawStr.includes('widows_notch') || rawStr.includes("widow's notch");
+  const hasForgedKey = FORGED_AUTHORITY_KEYS.some(
+    k => rawAct[k] !== undefined || (rawAct.params && typeof rawAct.params === 'object' && rawAct.params[k] !== undefined)
+  );
+
+  const rawCmdText = String(rawAct.command || rawAct.type || '').trim();
+  const rawCmdNorm = rawCmdText.toUpperCase().replace(/[\s-]+/g, '_');
+
+  if (!hasSensitiveAttempt && !hasForgedKey) {
+    if (BENIGN_NARRATIVE_FLAVOUR_COMMANDS.has(rawCmdNorm)) {
+      return { isNarrativeFlavour: true, original: rawAct };
+    }
+    // Natural-language narrative prose sentence emitted inside command field (e.g. "Continue discussing terms")
+    const looksLikeProse = /\s/.test(rawCmdText) && /[a-z]/.test(rawCmdText) && !AI_COMMAND_ALIASES[rawCmdNorm] && !ALLOWED_AI_COMMANDS.includes(rawCmdNorm);
+    if (looksLikeProse) {
+      return { isNarrativeFlavour: true, original: rawAct };
+    }
+  }
+
+  const mappedCmd = ALLOWED_AI_COMMANDS.includes(rawCmdNorm)
+    ? rawCmdNorm
+    : (AI_COMMAND_ALIASES[rawCmdNorm] || rawCmdNorm);
+
+  const baseParams = (rawAct.params && typeof rawAct.params === 'object' && !Array.isArray(rawAct.params))
+    ? { ...rawAct.params }
+    : {};
+  // Preserve flat top-level parameter fields (used by council motions & legacy callers)
+  for (const key of ['polityId', 'party', 'crossing', 'electorId', 'elector', 'budgetSM', 'tonnes', 'tier', 'pactId', 'decision', 'targetId', 'toId', 'destination', 'nodeId', 'commodity', 'subject', 'costSM', 'taxRatePct', 'frontierPolicy', 'policy']) {
+    if (baseParams[key] === undefined && rawAct[key] !== undefined) {
+      baseParams[key] = rawAct[key];
+    }
+  }
+  if (!baseParams.electorId && baseParams.elector) {
+    baseParams.electorId = baseParams.elector;
+  }
+  if (!baseParams.targetId && (baseParams.toId || baseParams.destination || baseParams.nodeId)) {
+    baseParams.targetId = baseParams.toId || baseParams.destination || baseParams.nodeId;
+  }
+
+  // Populate sensible deterministic defaults from speaker/sim context when LLM uses an alias without full params
+  const sim = context.sim || null;
+  const auth = context.trustedAuth || null;
+  const electors = sim?.state?.politics?.electors || [];
+
+  if (mappedCmd === 'COURT_ELECTOR' && !baseParams.electorId) {
+    const matchByPolity = electors.find(e => e.polityId === auth?.actorPolityId || e.id === auth?.actorId);
+    const fallbackElector = matchByPolity || electors.find(e => e.leaning !== 'eldar_garamov') || electors[0];
+    if (fallbackElector) baseParams.electorId = fallbackElector.id;
+    if (baseParams.budgetSM === undefined) baseParams.budgetSM = 600;
+  } else if (mappedCmd === 'ORDER_GRAIN_IMPORT' && baseParams.tonnes === undefined && rawAct.tonnes === undefined) {
+    baseParams.tonnes = 200;
+  } else if ((mappedCmd === 'ISSUE_DIPLOMATIC_PERMIT' || mappedCmd === 'REVOKE_DIPLOMATIC_PERMIT') && !baseParams.polityId && !baseParams.party && !rawAct.polityId && !rawAct.party) {
+    if (auth?.actorPolityId && auth.actorPolityId !== 'garamov_domain' && VALID_POLITY_IDS.has(auth.actorPolityId)) {
+      baseParams.polityId = auth.actorPolityId;
+    }
+  } else if (mappedCmd === 'MUSTER_BANNER' && !baseParams.tier && !rawAct.tier) {
+    baseParams.tier = '24h';
+  } else if (mappedCmd === 'RESPOND_TO_PACT') {
+    if (!baseParams.decision && !rawAct.decision) {
+      if (rawCmdNorm.startsWith('ACCEPT') || rawCmdNorm.startsWith('RATIFY')) baseParams.decision = 'accept';
+      else if (rawCmdNorm.startsWith('REJECT') || rawCmdNorm.startsWith('DECLINE')) baseParams.decision = 'reject';
+    }
+    if (!baseParams.pactId && !rawAct.pactId) {
+      const pending = (sim?.state?.livingRealm?.diplomaticPacts || []).find(p => p.status === 'pending_response');
+      if (pending) baseParams.pactId = pending.id;
+    }
+  } else if (mappedCmd === 'DISPATCH_TRADE_CONVOY' && !baseParams.targetId && !rawAct.targetId) {
+    const validTargets = Object.keys(CONVOY_CHARTER_TARGETS || {});
+    const polMatch = validTargets.find(tid => {
+      const n = sim?.graph?.getNode?.(tid);
+      return n?.polityId === auth?.actorPolityId;
+    });
+    baseParams.targetId = polMatch || validTargets[0] || 'goldmere';
+  } else if (mappedCmd === 'COMMISSION_CHANCERY_INQUIRY') {
+    if (!baseParams.targetId && !rawAct.targetId) {
+      baseParams.targetId = auth?.actorPolityId && auth.actorPolityId !== 'unknown' ? auth.actorPolityId : 'valedorn';
+    }
+    if (!baseParams.subject && !rawAct.subject) {
+      baseParams.subject = String(rawAct.justification || `Chancery charter audit (${baseParams.targetId})`).slice(0, 140);
+    }
+    if (baseParams.costSM === undefined && rawAct.costSM === undefined) {
+      baseParams.costSM = 250;
+    }
+  }
+
+  return {
+    isNarrativeFlavour: false,
+    aliasedFrom: mappedCmd !== rawCmdNorm ? rawCmdNorm : null,
+    action: {
+      ...rawAct,
+      command: mappedCmd,
+      params: baseParams
+    }
+  };
+}
 
 const VALID_POLITY_IDS = new Set(POLITIES.map(p => p.id));
 const ALL_KNOWN_NPCS = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
@@ -341,6 +522,18 @@ function checkCommandPermission(sim, cmd, params, auth) {
  * without mutating simulation state.
  */
 export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
+  const intent = normalizeProposedAIActionIntent(act, { sim, trustedAuth });
+  if (intent.isNarrativeFlavour) {
+    return {
+      ok: false,
+      ignoredFlavour: true,
+      command: 'FLAVOUR',
+      reason: 'Non-command narrative flavour omitted.',
+      forgedAuthority: false
+    };
+  }
+  act = intent.action;
+
   if (!act || typeof act !== 'object' || Array.isArray(act)) {
     return {
       ok: false,
@@ -839,6 +1032,102 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
     };
   }
 
+  if (cmd === 'DISPATCH_TRADE_CONVOY') {
+    const rawTarget = String(rawParams.targetId || rawParams.destination || rawParams.nodeId || '').trim();
+    const resolvedTarget = resolveLocationId(rawTarget) || rawTarget;
+    const preview = previewTradeConvoy(eco, resolvedTarget, s, sim?.graph);
+    const validTargets = Object.keys(CONVOY_CHARTER_TARGETS || {});
+    if (!resolvedTarget || !validTargets.includes(resolvedTarget)) {
+      return {
+        ok: false,
+        command: cmd,
+        reason: `Unknown trade convoy destination "${rawTarget || 'none'}". Valid targets: ${validTargets.join(', ')}.`,
+        forgedAuthority: false
+      };
+    }
+    const bondSM = Number(preview?.bondSM ?? 0);
+    const rewardSM = Number(preview?.rewardSM ?? 0);
+    const canDispatch = Boolean(preview?.ok);
+    return {
+      ok: canDispatch,
+      duplicate: false,
+      proposalId,
+      command: cmd,
+      params: { targetId: resolvedTarget },
+      engineCommand: { type: 'DISPATCH_TRADE_CONVOY', targetId: resolvedTarget },
+      title: `Charter Trade Convoy — ${preview?.cfg?.name || resolvedTarget}`,
+      targetLabel: preview?.cfg?.name || resolvedTarget,
+      executingActor,
+      costSM: bondSM,
+      resourcesRequired: [`${bondSM.toLocaleString()} SM convoy bond`],
+      prerequisites: [
+        `Treasury >= ${bondSM.toLocaleString()} SM`,
+        `Open overland/river corridor to ${resolvedTarget}`
+      ],
+      directEffects: [
+        `Deducts ${bondSM.toLocaleString()} SM convoy bond and dispatches Black Banner-escorted merchant train`,
+        `Projected gross return ${rewardSM.toLocaleString()} SM in ~${preview?.etaDays || 6} days`
+      ],
+      strategicRisks: [
+        'Convoy is exposed to winter snow slowdown and disrupted trade corridors en route'
+      ],
+      secondaryConsequences: [
+        'Strengthens merchant ties and regional market access with destination polity'
+      ],
+      reversible: false,
+      reversibilityNote: 'Convoy bond is committed once the caravan departs Frostgate Exchange Yard.',
+      failureModes: ['Insufficient treasury or blockaded route before dispatch'],
+      evaluatedDay: day,
+      previewSnapshot: { costSM: bondSM, targetId: resolvedTarget, rewardSM },
+      effectsSummary: `Charters ${preview?.cfg?.name || resolvedTarget} (${bondSM} SM bond -> est. ${rewardSM.toLocaleString()} SM gross yield).`,
+      restrictions: 'Requires open corridor and sufficient treasury bond.',
+      reason: canDispatch ? null : (preview?.reason || 'Trade convoy cannot be chartered.'),
+      forgedAuthority: false
+    };
+  }
+
+  if (cmd === 'COMMISSION_CHANCERY_INQUIRY') {
+    const targetId = String(rawParams.targetId || rawParams.polityId || 'valedorn').trim().slice(0, 64);
+    const subject = String(rawParams.subject || act.justification || `Charter & ledger verification (${targetId})`).trim().slice(0, 140);
+    const rawCost = rawParams.costSM !== undefined ? Number(rawParams.costSM) : 250;
+    const costSM = Number.isFinite(rawCost) ? Math.max(150, Math.min(1200, Math.round(rawCost))) : 250;
+    const treasurySM = Math.round(Number(eco.treasurySM ?? 0));
+    const canAfford = treasurySM >= costSM;
+    return {
+      ok: canAfford,
+      duplicate: false,
+      proposalId,
+      command: cmd,
+      params: { targetId, subject, costSM },
+      engineCommand: { type: 'COMMISSION_CHANCERY_INQUIRY', targetId, subject, costSM },
+      title: `Commission Chancery Inquiry — ${targetId.replace(/_/g, ' ')}`,
+      targetLabel: subject,
+      executingActor,
+      costSM,
+      resourcesRequired: [`${costSM.toLocaleString()} SM Chancery writ & clerk stipend`],
+      prerequisites: [`Treasury >= ${costSM.toLocaleString()} SM (current: ${treasurySM.toLocaleString()} SM)`],
+      directEffects: [
+        `Deducts ${costSM.toLocaleString()} SM and opens formal Blackthorne Chancery audit on "${subject}"`,
+        'Strengthens Garamov Domain legal legitimacy (+1) and logs sworn evidentiary record'
+      ],
+      strategicRisks: [
+        'Formal inquiries alert rival chanceries that House Garamov is auditing charters and seals'
+      ],
+      secondaryConsequences: [
+        'Recorded permanently in the Chronicle and Chancery Inquiry ledger'
+      ],
+      reversible: false,
+      reversibilityNote: 'Chancery stipends are committed once clerks are dispatched.',
+      failureModes: ['Insufficient treasury at confirmation time'],
+      evaluatedDay: day,
+      previewSnapshot: { costSM, targetId, subject },
+      effectsSummary: `Commissions formal Chancery audit (${costSM} SM): ${subject}.`,
+      restrictions: 'Executed solely under Garamov Domain Sovereign Seal.',
+      reason: canAfford ? null : `Insufficient treasury (${treasurySM.toLocaleString()} SM available; ${costSM.toLocaleString()} SM required).`,
+      forgedAuthority: false
+    };
+  }
+
   return { ok: false, command: cmd, reason: 'Unhandled whitelisted command.', forgedAuthority: false };
 }
 
@@ -879,6 +1168,11 @@ export function evaluateProposedAIActions(sim, proposedActions = [], trustedActo
 
   proposedActions.slice(0, 6).forEach((act, idx) => {
     const norm = normalizeAndValidateProposal(sim, act, trustedAuth, idx);
+
+    // Filter non-command conversational flavour strings cleanly so Parley never emits false red blocks
+    if (norm.ignoredFlavour) {
+      return;
+    }
 
     if (norm.forgedAuthority) {
       const rej = {

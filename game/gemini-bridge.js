@@ -909,6 +909,25 @@ export function buildCognitivePromptPacket({
       cassianInquirySummary,
       aliyaRegencyContext,
       veyraGrainContext,
+      availableCommandsContext: {
+        allowedCommands: [
+          'ISSUE_DIPLOMATIC_PERMIT',
+          'REVOKE_DIPLOMATIC_PERMIT',
+          'MUSTER_BANNER',
+          'ORDER_GRAIN_IMPORT',
+          'COURT_ELECTOR',
+          'SET_ORDINANCE',
+          'RESPOND_TO_PACT',
+          'DISPATCH_TRADE_CONVOY',
+          'COMMISSION_CHANCERY_INQUIRY'
+        ],
+        validPolityIds: ['garam', 'valedorn', 'ashen', 'steppe', 'avarran', 'ordel', 'skeld', 'thornwald', 'veyrmark', 'lumenhold', 'marcher', 'hollow_crown'],
+        electorIds: (simState?.politics?.electors || []).map(e => e.id).filter(Boolean),
+        pendingPactIds: (lr?.diplomaticPacts || []).filter(p => p.status === 'pending_response').map(p => p.id),
+        tradeConvoyTargets: ['veyrmark', 'valedorn_city', 'tiravel', 'rimegard'],
+        musterTiers: ['cadre', '24h', '72h', '7d'],
+        ordinancePolicies: ['regulated', 'prohibition', 'strict_compact', 'open_trade_yard']
+      },
       morality: {
         honour: mor.honour ?? 42,
         legality: mor.legality ?? 56,
@@ -1395,7 +1414,7 @@ export async function generateCognitiveResponse(params) {
             body: JSON.stringify({
               model: status.model,
               messages: [
-                { role: 'system', content: `You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}. Reply in character with *action* and "dialogue". Return JSON with reply_text, emotional_state, hidden_thought.` },
+                { role: 'system', content: `You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}. Reply in character with *action* and "dialogue". Return ONLY JSON with reply_text, emotional_state, hidden_thought, proposed_actions. If proposing an action, command MUST be one of [ISSUE_DIPLOMATIC_PERMIT, REVOKE_DIPLOMATIC_PERMIT, MUSTER_BANNER, ORDER_GRAIN_IMPORT, COURT_ELECTOR, SET_ORDINANCE, RESPOND_TO_PACT, DISPATCH_TRADE_CONVOY, COMMISSION_CHANCERY_INQUIRY] with valid params (or [] if none).` },
                 { role: 'user', content: packet.playerPrompt || 'Continue.' }
               ],
               max_tokens: isLocalTarget ? 420 : 680,

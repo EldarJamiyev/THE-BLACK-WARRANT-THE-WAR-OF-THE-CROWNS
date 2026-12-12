@@ -229,12 +229,16 @@ class BlackWarrantApp {
 
     this.bindSimEvents();
 
-    // Check URL ?autostart=1 for immediate entry into Day 1
+    // Check URL ?autostart=1 or ?focus=<settlementId> for immediate entry into Day 1
     const params = new URLSearchParams(window.location.search);
     const focusFactionId = String(params.get('faction') || '').trim();
-    if (params.get('autostart') === '1') {
+    const focusSeatId = String(params.get('focus') || '').trim();
+    this.tutorialCollapsed = false;
+    if (params.get('autostart') === '1' || focusSeatId) {
       this.startCampaign();
-      if (focusFactionId && focusFactionId !== 'garamov_domain') {
+      if (focusSeatId) {
+        this.focusSettlementById(focusSeatId);
+      } else if (focusFactionId && focusFactionId !== 'garamov_domain') {
         const focusPol = POLITIES.find(p => p.id === focusFactionId);
         if (focusPol) {
           this.showFeedback(`Strategic Focus: ${focusPol.name} (${focusPol.capitalName}) — Blackthorne Keep holds Day 1 readiness.`);
@@ -368,6 +372,30 @@ class BlackWarrantApp {
     }));
     this.refreshHUD();
     this.renderTutorial();
+  }
+
+  focusSettlementById(rawId) {
+    const clean = String(rawId || '').trim();
+    if (!clean || !this.sim?.graph) return null;
+    const normalized = clean.toLowerCase().replace(/[\s-]+/g, '_');
+    const resolvedId = resolveLocationId(normalized);
+    let node = this.sim.graph.getNode(resolvedId) || this.sim.graph.getNode(clean) || this.sim.graph.getNode(normalized);
+    if (!node && Array.isArray(this.sim.graph.nodes)) {
+      node = this.sim.graph.nodes.find(n =>
+        String(n.id || '').toLowerCase() === normalized ||
+        String(n.name || '').toLowerCase() === clean.toLowerCase()
+      ) || null;
+    }
+    if (!node) return null;
+    const targetScale = Math.max(this.mapRenderer.fitScale * 2.2, 0.42);
+    this.mapRenderer.centerOn(node.x, node.y, targetScale, true);
+    this.mapRenderer.selectedSettlementId = node.id;
+    this.selectedLocationDossierId = node.id;
+    this.selectedWildernessLocId = null;
+    this.markMapDirty();
+    this.refreshOutlinerOnly(false, false);
+    this.showFeedback(`Focused on ${node.name} (${node.kind || node.region || 'Canonical Seat'}).`);
+    return node;
   }
 
   bindSimEvents() {
@@ -1665,9 +1693,14 @@ class BlackWarrantApp {
         if (stepObj?.showMeDrawer) {
           this.openDrawer(stepObj.showMeDrawer);
         }
+      } else if (action === 'tutorial-toggle-collapse') {
+        audio.playClick();
+        this.tutorialCollapsed = !this.tutorialCollapsed;
+        this.renderTutorial();
       } else if (action === 'tutorial-dismiss') {
         audio.playClick();
         this.sim.state.tutorialStep = -1;
+        this.tutorialCollapsed = false;
         this.renderTutorial();
       } else if (action === 'tutorial-resume') {
         audio.playClick();
@@ -2678,6 +2711,18 @@ class BlackWarrantApp {
       dragBoxStart = toBattleCoords(e.clientX, e.clientY);
       suppressNextClick = false;
     });
+    bCanvas.addEventListener('pointermove', (e) => {
+      if (!this.activeBattle) return;
+      const cur = toBattleCoords(e.clientX, e.clientY);
+      if (this.activeBattle.setHoverPoint?.(cur.wx, cur.wy)) {
+        this.battleDirty = true;
+      }
+    });
+    bCanvas.addEventListener('pointerleave', () => {
+      if (this.activeBattle?.setHoverPoint?.(null, null)) {
+        this.battleDirty = true;
+      }
+    });
     window.addEventListener('pointermove', (e) => {
       if (!dragBoxStart || !this.activeBattle) return;
       const cur = toBattleCoords(e.clientX, e.clientY);
@@ -2922,13 +2967,31 @@ class BlackWarrantApp {
     const step = this.sim.state.tutorialStep;
     if (step < 0 || step >= TUTORIAL_STEPS.length) {
       box.style.display = 'none';
+      box.classList.remove('is-collapsed');
       return;
     }
     const t = TUTORIAL_STEPS[step];
     const guidanceLevel = this.sim.state.meta?.guidanceLevel || 'standard';
     box.style.display = 'block';
+    box.classList.toggle('is-collapsed', Boolean(this.tutorialCollapsed));
+    if (this.tutorialCollapsed) {
+      box.innerHTML = `
+        <div class="tutorial-pill-row">
+          <button type="button" class="tutorial-pill-expand" data-action="tutorial-toggle-collapse" aria-expanded="false">
+            <span class="tutorial-pill-sigil">✦</span>
+            <span>Morning Ledger · Step ${step + 1}/${TUTORIAL_STEPS.length}</span>
+            <span class="tutorial-pill-cta">Expand ↗</span>
+          </button>
+          <button type="button" class="tutorial-pill-close" data-action="tutorial-dismiss" title="Dismiss guide" aria-label="Dismiss guide">×</button>
+        </div>
+      `;
+      return;
+    }
     box.innerHTML = `
-      <h4>${t.title}</h4>
+      <div class="tutorial-toast-head">
+        <h4>${t.title}</h4>
+        <button type="button" class="tutorial-collapse-btn" data-action="tutorial-toggle-collapse" aria-expanded="true" title="Minimize into compact pill">− Minimize</button>
+      </div>
       <p>${t.text}</p>
       ${guidanceLevel !== 'expert' ? `
         <div style="font-size:11.5px;color:#d6ceb8;margin:6px 0 8px;display:flex;flex-direction:column;gap:3px;border-left:2px solid var(--gold);padding-left:8px">

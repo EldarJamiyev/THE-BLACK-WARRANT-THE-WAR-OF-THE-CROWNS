@@ -15,6 +15,7 @@
 import { CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
 import { GAZETTEER_ROUTES } from './world-gazetteer.js';
 import { getDefaultExpandedWorld, buildExpandedWorldRegistry } from './world-expansion.js';
+import { sampleWorldElevation } from './world-scale-manifest.js';
 
 export const ROUTE_EDGES = GAZETTEER_ROUTES;
 
@@ -132,8 +133,33 @@ class MinHeap {
 }
 
 /**
+ * Classify any route edge into the 3-tier EU5 progressive road hierarchy:
+ *   - 'trunk'    (Tier 1): 190 Canonical Trunk Roads / Imperial Highways / Maritime Corridors (L1–L4)
+ *   - 'regional' (Tier 2): Regional County Roads connecting canonical anchors or major towns/forts/ports (L2.5–L4)
+ *   - 'local'    (Tier 3): Local Parish Tracks between minor villages, mines, outposts, and depots (L3.5–L4)
+ */
+export function classifyRoadHierarchyTier(edge = {}, nodeA = null, nodeB = null) {
+  if (edge.roadHierarchy === 'trunk' || edge.roadHierarchy === 'regional' || edge.roadHierarchy === 'local') {
+    return edge.roadHierarchy;
+  }
+  if (edge.isCanonical !== false && !String(edge.id || '').startsWith('gen_edge_')) {
+    return 'trunk';
+  }
+  const majorSiteTiers = new Set(['town', 'fort', 'port', 'depot', 'capital', 'city', 'stronghold']);
+  if (
+    nodeA?.isCanonical || nodeB?.isCanonical ||
+    majorSiteTiers.has(nodeA?.tier) || majorSiteTiers.has(nodeB?.tier) ||
+    edge.tier === 'sea' || edge.tier === 'river'
+  ) {
+    return 'regional';
+  }
+  return 'local';
+}
+
+/**
  * Compute organic cubic Bezier control points (cp1, cp2) between two settlement nodes
- * so roads, mountain passes, sea lanes, and river barge corridors follow terrain contours.
+ * with highland mountain-contour deflection so alpine roads wind through lower saddles
+ * instead of cutting ruler-straight across mountain peaks.
  */
 export function computeCurvedEdgeControlPoints(a, b, edge = {}) {
   const dx = b.x - a.x;
@@ -152,6 +178,44 @@ export function computeCurvedEdgeControlPoints(a, b, edge = {}) {
     x: a.x + dx * 0.67 + nx * offset * 0.55,
     y: a.y + dy * 0.67 + ny * offset * 0.55
   };
+
+  // Highland / Mountain Contour Deflection for land roads: nudge control points down-gradient toward saddles
+  const isWater = edge?.tier === 'sea' || edge?.tier === 'river';
+  if (!isWater && len >= 90) {
+    const probeStep = Math.min(110, Math.max(32, len * 0.14));
+    const maxShift = Math.min(130, Math.max(24, len * 0.18));
+    const deflectTowardSaddle = (pt) => {
+      const eCenter = sampleWorldElevation(pt.x, pt.y);
+      if (eCenter < 0.32) return;
+      const ePos = sampleWorldElevation(pt.x + nx * probeStep, pt.y + ny * probeStep);
+      const eNeg = sampleWorldElevation(pt.x - nx * probeStep, pt.y - ny * probeStep);
+      // Never deflect a land road into open ocean
+      const canPos = ePos >= 0.025 && ePos < eCenter;
+      const canNeg = eNeg >= 0.025 && eNeg < eCenter;
+      if (!canPos && !canNeg) return;
+      let dir = 0;
+      let drop = 0;
+      if (canPos && (!canNeg || ePos <= eNeg)) {
+        dir = 1;
+        drop = eCenter - ePos;
+      } else if (canNeg) {
+        dir = -1;
+        drop = eCenter - eNeg;
+      }
+      if (dir !== 0 && drop > 0.015) {
+        const shift = Math.min(maxShift, probeStep * (0.45 + Math.min(1.1, drop * 3.8)));
+        const candX = pt.x + nx * dir * shift;
+        const candY = pt.y + ny * dir * shift;
+        if (sampleWorldElevation(candX, candY) >= 0.02) {
+          pt.x = candX;
+          pt.y = candY;
+        }
+      }
+    };
+    deflectTowardSaddle(cp1);
+    deflectTowardSaddle(cp2);
+  }
+
   return { cp1, cp2 };
 }
 
