@@ -1475,7 +1475,7 @@ export const DOMAIN_SURVEY_REGISTRY = Object.freeze({
 /**
  * Principal Characters & Cognitive Seeds (wired directly to organized JPG portraits + SVG fallbacks).
  */
-import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, getPeakWorldPresence, applyPeakWorldPresence } from './eldar-sovereign-canon.js';
+import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, getPeakWorldPresence, applyPeakWorldPresence, applyEldarSovereignCanon } from './eldar-sovereign-canon.js';
 
 export const CORE_CHARACTERS_72 = [
   {
@@ -2958,7 +2958,7 @@ export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img')
     "garamov_fortifications", "garamov_military", "garamov_household", "garamov_treasury"
   ]));
   const eldar = CANON_CHARACTERS.find(character => character.id === "eldar_garamov");
-  if (eldar) Object.assign(eldar, applyPeakWorldPresence(eldar, "eldar_garamov", ["house_garamov", "the_black_banner"]));
+  if (eldar) Object.assign(eldar, applyEldarSovereignCanon(eldar));
   const sectorProfiles = {
     crown_of_night: ["crown_of_night", ["nights_crown"]],
     graveglass_wall: ["graveglass_wall", []],
