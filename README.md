@@ -873,7 +873,7 @@ A ruler's decision should reflect their own goals, information, resources, oblig
 
 ## Events and consequences
 
-The campaign event deck contains **16 canon-grounded dilemmas** with staged event chains and trigger conditions tied to campaign time, seasons, frontier conditions, diplomacy, and espionage.
+The Royal Court & Frontier Dilemma Engine contains **28 authored canon-grounded dilemmas (84 player choices)** and four staged story arcs. After eligible authored content is exhausted, it continues producing recurring, state-driven dilemmas from real grain, trade, unrest, legitimacy, garrison, war-exhaustion, harvest, and autonomous-NPC conditions. Recurrences carry persistent cooldowns, lifetime counts, prior choices, and bounded recent history rather than replaying the same one-shot card.
 
 Its central chains include:
 
@@ -1255,7 +1255,8 @@ GitHub Actions runs repository validation and browser verification for relevant 
 | [<code>game/economy.js</code>](./game/economy.js) | Economy, budget ledger, commodities, population, construction, and grain. |
 | [<code>game/logistics.js</code>](./game/logistics.js) | Muster, supplies, movement, fatigue, equipment, and recovery. |
 | [<code>game/tactical-battle.js</code>](./game/tactical-battle.js) | 2D tactical battlefield and formations. |
-| [<code>game/events-deck.js</code>](./game/events-deck.js) | Triggered dilemmas and event chains. |
+| [<code>game/events-deck.js</code>](./game/events-deck.js) | Authored dilemmas, story arcs, and the Royal Court & Frontier Dilemma trigger. |
+| [<code>game/continuity-dilemmas.js</code>](./game/continuity-dilemmas.js) | State-driven recurring dilemmas, consequence tracking, and bounded long-horizon event history. |
 | [<code>game/npc-brain.js</code>](./game/npc-brain.js) | NPC profiles and three-tier conversational memory. |
 | [<code>game/roleplay-engine.js</code>](./game/roleplay-engine.js) | Interactive parley, roleplay stances, and evidence presentation. |
 | [<code>game/gemini-bridge.js</code>](./game/gemini-bridge.js) | Cognitive prompt assembly, offline dialogue, and configured live AI bridge. |
