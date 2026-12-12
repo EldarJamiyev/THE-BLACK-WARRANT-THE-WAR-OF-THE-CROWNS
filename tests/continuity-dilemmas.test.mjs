@@ -51,10 +51,10 @@ test('continuity engine preserves the authored deck and initializes compact pers
 test('procedural dilemmas are generated only from real campaign-state thresholds', () => {
   const grain = makeSimulation();
   grain.state.economy.grainStoresT = 240;
-  grain.state.livingRealm.settlementStates.blackfen.scarcityLevel = 72;
-  grain.state.livingRealm.settlementStates.blackfen.foodBalanceT = 55;
+  grain.state.livingRealm.settlementStates.blackthorne_keep.scarcityLevel = 72;
+  grain.state.livingRealm.settlementStates.blackthorne_keep.foodBalanceT = 55;
   const grainEvent = pickNextContinuityDilemma(grain.state);
-  assert.ok(grainEvent?.continuityKey.startsWith('grain_distress:blackfen'));
+  assert.ok(grainEvent?.continuityKey.startsWith('grain_distress:blackthorne_keep'));
   assert.match(grainEvent.summary, /240|72%|scarcity/i);
   assert.equal(grainEvent.choices.length, 3);
 
@@ -198,8 +198,8 @@ test('world consequences are whitelisted, bounded, and can alter actual NPC goal
 test('resolving a continuity dilemma uses the existing command path and writes durable NPC memory', () => {
   const sim = makeSimulation();
   sim.state.economy.grainStoresT = 700;
-  sim.state.livingRealm.settlementStates.blackfen.scarcityLevel = 72;
-  sim.state.livingRealm.settlementStates.blackfen.foodBalanceT = 55;
+  sim.state.livingRealm.settlementStates.blackthorne_keep.scarcityLevel = 72;
+  sim.state.livingRealm.settlementStates.blackthorne_keep.foodBalanceT = 55;
 
   const event = pickNextTriggeredDilemma(sim.state);
   assert.ok(event?.continuityKey);
@@ -217,7 +217,7 @@ test('resolving a continuity dilemma uses the existing command path and writes d
   assert.equal(sim.state.politics.activeDilemma, null);
   assert.equal(sim.state.economy.treasurySM, treasuryBefore - 180);
   assert.equal(sim.state.economy.grainStoresT, storesBefore - 140);
-  assert.ok(sim.state.livingRealm.settlementStates.blackfen.foodBalanceT >= 140);
+  assert.ok(sim.state.livingRealm.settlementStates.blackthorne_keep.foodBalanceT >= 140);
   assert.equal(sim.state.livingRealm.dilemmaContinuity.totalResolved, 1);
   assert.ok(sim.state.livingRealm.dilemmaContinuity.recentInstances.some(item => item.id === event.id));
   assert.equal(sim.state.politics.resolvedEventIds.includes(event.id), false,
@@ -261,16 +261,16 @@ test('schema-v4 migration adds continuity state without discarding existing camp
   snapshot.livingRealm.dilemmaContinuity = {
     version: 1,
     totalResolved: 12,
-    nextEligibleDayByKey: { 'grain_distress:blackfen': 140 },
-    occurrenceCountsByKey: { 'grain_distress:blackfen': 3 },
-    lastChoiceByKey: { 'grain_distress:blackfen': 'release_reserves' },
-    lastOutcomeByKey: { 'grain_distress:blackfen': { day: 100, choiceId: 'release_reserves' } },
+    nextEligibleDayByKey: { 'grain_distress:blackthorne_keep': 140 },
+    occurrenceCountsByKey: { 'grain_distress:blackthorne_keep': 3 },
+    lastChoiceByKey: { 'grain_distress:blackthorne_keep': 'release_reserves' },
+    lastOutcomeByKey: { 'grain_distress:blackthorne_keep': { day: 100, choiceId: 'release_reserves' } },
     recentInstances: [{ id: 'evt_continuity_preserved', day: 100 }]
   };
 
   const migrated = migrateSaveStateToV4(snapshot, sim.graph);
   assert.equal(migrated.livingRealm.dilemmaContinuity.totalResolved, 12);
-  assert.equal(migrated.livingRealm.dilemmaContinuity.nextEligibleDayByKey['grain_distress:blackfen'], 140);
+  assert.equal(migrated.livingRealm.dilemmaContinuity.nextEligibleDayByKey['grain_distress:blackthorne_keep'], 140);
   assert.equal(migrated.livingRealm.dilemmaContinuity.recentInstances[0].id, 'evt_continuity_preserved');
 
   delete snapshot.livingRealm.dilemmaContinuity;
