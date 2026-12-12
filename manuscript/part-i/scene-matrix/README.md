@@ -6,21 +6,22 @@
 
 ## Audit status
 
-This is a **complete-coverage first-pass baseline, not a completed POV or chronology adjudication**. The matrix contains 3,540 narrative scene-boundary entries across SRC-001–SRC-096. It does not claim that every candidate is a confirmed scene or that every proposed focalizer is correct.
+This is a **complete-coverage source inventory with a mixed audit status**, not a completed Phase 2.1 sign-off. The matrix contains 3,540 candidate narrative entries across SRC-001–SRC-096. The 192 opening candidates (SRC-001–018) have now received a separate prose-level manual adjudication in [SRC-001–018-MANUAL-ADJUDICATION.md](SRC-001-018-MANUAL-ADJUDICATION.md). That document records focalizer and chronology findings plus recommended splits, merges and POV repairs; those editorial changes have not yet been applied to the source prose. The remaining ranges are still awaiting their respective manual reviews.
 
 | Source span | Matrix entries | Method | Current status |
 |---|---:|---|---|
-| SRC-001–018 | 192 | Candidate prose units split at horizontal rules; imprint-only metadata rows excluded | All 192 require boundary and POV review |
+| SRC-001–018 | 192 | 18 prose files; candidate units independently checked against actual prose | 192 manually adjudicated; recommended boundary/POV edits pending source-level application and verification |
 | SRC-019–066 | 1,846 | Authored `###` scene headings, source order, chronology cues and entry/exit evidence | All 1,846 require POV adjudication |
 | SRC-067–096 | 1,502 | Authored `###` scene headings; installment-title character used as a working focalizer | 1,473 VERIFY; 29 FLAG for competing interior-access review |
 | **Total** | **3,540** | | **0 PASS; no definitive CH identifiers assigned** |
 
 Current validation labels across the 3,540 entries:
 
-- **2,038 REVIEW** — SRC-001–066; no final scene-level POV decision has been certified.
+- **1,846 REVIEW** — SRC-019–066; no final scene-level POV decision has been certified.
 - **1,473 VERIFY** — SRC-067–096; no detected alternate marker is not proof of POV consistency.
 - **29 FLAG** — scanner-detected competing interior-access candidates listed in [POV-EXCEPTIONS.md](POV-EXCEPTIONS.md).
-- **0 PASS** — the matrix deliberately does not claim completed manual validation.
+- **192 MANUALLY REVIEWED** — SRC-001–018; adjudication is recorded in the dedicated report, but editorial changes are pending.
+- **0 PASS** — no entry has passed final editorial verification.
 
 ## Matrix pages
 
@@ -31,6 +32,7 @@ Current validation labels across the 3,540 entries:
 - [SRC-009–012](SRC-009-012.md)
 - [SRC-013–015](SRC-013-015.md)
 - [SRC-016–018](SRC-016-018.md)
+- [SRC-001–018 manual prose adjudication](SRC-001-018-MANUAL-ADJUDICATION.md)
 
 ### Scene-rich ensemble sources
 
@@ -71,7 +73,7 @@ Current validation labels across the 3,540 entries:
 
 The source chronology remains in the ancient-era narrative track and authored order. Use explicit scene cues; do not invent absolute dates.
 
-1. SRC-001–018: opening road, river, quarry, forest, labour and household disruptions; exact chronology still needs reconstruction.
+1. SRC-001–018: the manual pass reconstructs relative order across the opening road, river, quarry, forest, labour and household disruptions. Absolute dates and some cross-source placements remain unresolved; see the adjudication report.
 2. SRC-019–052: corridor road, ferry, store, labour, tariff and administrative systems develop; individual scene dates remain open where unstated.
 3. SRC-053: explicit third winter.
 4. SRC-054–056: fourth-winter transition and broken-dispatch / divided-oath aftermath.
@@ -111,7 +113,7 @@ The source chronology remains in the ancient-era narrative track and authored or
 ## Completion gate before restructuring
 
 1. Close every REVIEW / VERIFY / FLAG entry with direct full-scene POV and character-knowledge evidence.
-2. Confirm each SRC-001–018 boundary against actual narrative transitions.
+2. Apply and verify the SRC-001–018 SPLIT, MERGE, CODA/MONTAGE and focalization decisions recorded in the manual adjudication report; preserve all original prose while making transitions explicit.
 3. Resolve chronology at scene level, noting conflicts instead of smoothing them over.
 4. Verify repeated character identities and relationships where names recur across distant sources.
 5. Identify true repeated scenes versus deliberate later retellings from another viewpoint.
