@@ -1,11 +1,12 @@
 /**
- * Track D: Illustrated CK3-Style Royal Court & Frontier Dilemma Engine (game/events-deck.js)
+ * Track D: Illustrated Royal Court & Frontier Dilemma Engine (game/events-deck.js)
  *
- * Provides 16 canon-grounded campaign dilemmas triggered by days elapsed, winter/autumn shifts,
+ * Provides 500 canon-grounded authored campaign dilemmas, augmented by a separate state-driven procedural engine. Events are triggered by days elapsed, winter/autumn shifts,
  * frontier security, elector diplomacy, and espionage hooks. Every choice's `effects` object
  * is the single source of truth that deterministically generates its UI `preview` string.
  */
 import { ART_ASSETS, EXTENDED_ART_ASSETS } from './canon-data.js';
+import { AUTHORED_EVENT_EXPANSION, AUTHORED_STORY_ARCS } from './authored-event-expansion.js';
 import { evaluateCassianEvidence, evaluateVeyraGrainDistress } from './living-realm.js';
 
 const SPY_TARGET_LABELS = {
@@ -1464,11 +1465,14 @@ export const STORY_ARC_CHAINS = Object.freeze([
     id: 'blackfen_winter_granary',
     title: 'Blackfen & The Winter Granary',
     stages: ['evt_chain_blackfen_1_toll', 'evt_chain_blackfen_2_convoy', 'evt_chain_blackfen_3_granary']
-  }
+  },
+  ...AUTHORED_STORY_ARCS
 ]);
 
+const ALL_RAW_DILEMMA_EVENTS = [...RAW_DILEMMA_EVENTS, ...AUTHORED_EVENT_EXPANSION];
+
 export const DILEMMA_EVENTS = Object.freeze(
-  RAW_DILEMMA_EVENTS.map(ev => Object.freeze({
+  ALL_RAW_DILEMMA_EVENTS.map(ev => Object.freeze({
     ...ev,
     requiresFlag: ev.requiresFlag || null,
     choices: Object.freeze(
@@ -1540,6 +1544,12 @@ export function buildVeyraGrainCrisisDilemma(simState) {
 
 export function resolveDynamicDilemmaEvent(ev, simState) {
   if (!ev || !simState) return ev;
+  const followUpContext = ev.followUpContexts?.find(context =>
+    hasRequiredStoryFlag(simState?.politics?.storyFlags, context.requiresFlag)
+  );
+  if (followUpContext) {
+    ev = Object.freeze({ ...ev, summary: followUpContext.summary + ev.summary });
+  }
   const inq = simState?.politics?.sealsInquiry || null;
   const cassianInq = simState?.politics?.cassianInquiry || null;
 
