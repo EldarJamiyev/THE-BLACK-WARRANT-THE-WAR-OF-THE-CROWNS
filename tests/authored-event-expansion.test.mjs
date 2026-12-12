@@ -199,7 +199,7 @@ test('all 472 authored events provide three deterministic, event-targeted conseq
       goalDeltas.push(effects.npcGoalDelta.weightDelta);
     }
     assert.equal(new Set(goalDeltas).size, 3, event.id + ' must make all three options mechanically distinct for NPC ambition');
-    if (event.authoredDomain === 'military') {
+    if (event.choices[0].effects.authoredOutcome.topic === 'military') {
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
