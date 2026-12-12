@@ -16,7 +16,7 @@ import {
   pickNextContinuityDilemma,
   recordContinuityDilemmaResolution
 } from '../game/continuity-dilemmas.js';
-import { migrateSaveStateToV4 } from '../game/living-realm.js';
+import { ensureCausalEventArchiveState, migrateSaveStateToV4 } from '../game/living-realm.js';
 
 function makeSimulation(day = 70) {
   const sim = new GameSimulation({ seed: 7212026 });
@@ -244,15 +244,15 @@ test('continuity history keeps lifetime counts while bounding recent instances',
     label: 'Hear the petition',
     effects: { chronicle: 'Petition heard.' }
   };
-  for (let day = 1; day <= 165; day++) {
+  for (let day = 1; day <= 10000; day++) {
     sim.state.meta.totalDaysElapsed = day - 1;
     recordContinuityDilemmaResolution(sim.state, event, choice);
   }
-  assert.equal(continuity.totalResolved, 165);
-  assert.equal(continuity.occurrenceCountsByKey[event.continuityKey], 165);
+  assert.equal(continuity.totalResolved, 10000);
+  assert.equal(continuity.occurrenceCountsByKey[event.continuityKey], 10000);
   assert.equal(continuity.recentInstances.length, 160);
-  assert.equal(continuity.recentInstances[0].day, 165);
-  assert.equal(continuity.recentInstances.at(-1).day, 6);
+  assert.equal(continuity.recentInstances[0].day, 10000);
+  assert.equal(continuity.recentInstances.at(-1).day, 9841);
 });
 
 test('schema-v4 migration adds continuity state without discarding existing campaign records', () => {
@@ -278,4 +278,23 @@ test('schema-v4 migration adds continuity state without discarding existing camp
   assert.equal(legacyShape.livingRealm.dilemmaContinuity.version, 1);
   assert.equal(legacyShape.livingRealm.dilemmaContinuity.totalResolved, 0);
   assert.deepEqual(legacyShape.livingRealm.dilemmaContinuity.recentInstances, []);
+});
+
+test('causal archive compaction retains recent lookups and lifetime aggregate counts', () => {
+  const livingRealm = {
+    archivedCausalEventIndex: {
+      ev_old: { id: 'ev_old', type: 'TRADE_ROUTE_DISRUPTED' },
+      ev_mid: { id: 'ev_mid', type: 'SIEGE_DECLARED' },
+      ev_new: { id: 'ev_new', type: 'TRADE_ROUTE_DISRUPTED' }
+    }
+  };
+  const stats = ensureCausalEventArchiveState(livingRealm, 2);
+  assert.deepEqual(Object.keys(livingRealm.archivedCausalEventIndex), ['ev_mid', 'ev_new']);
+  assert.equal(stats.totalArchived, 3);
+  assert.equal(stats.byType.TRADE_ROUTE_DISRUPTED, 2);
+  assert.equal(stats.byType.SIEGE_DECLARED, 1);
+  assert.equal(livingRealm.archivedCausalEventOrder.length - livingRealm.archivedCausalEventHead, 2);
+
+  const sameStats = ensureCausalEventArchiveState(livingRealm, 2);
+  assert.equal(sameStats.totalArchived, 3, 'Repeated migration/normalization must not double-count archived events.');
 });
