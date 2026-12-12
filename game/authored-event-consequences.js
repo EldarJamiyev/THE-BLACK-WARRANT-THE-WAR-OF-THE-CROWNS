@@ -1,6 +1,5 @@
 import { CANON_SETTLEMENTS, CANON_CHARACTERS } from './canon-data.js';
 
-const clamp = (value, min, max) => Math.max(min, Math.min(max, Number(value) || 0));
 const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const SETTLEMENT_IDS = new Set(CANON_SETTLEMENTS.map(item => item.id));
 
@@ -146,9 +145,16 @@ function deltasFor(topic, tone, scale, choiceIndex) {
     base.tradeIntegrity = tone === 'coercive' ? -n(0.6) : n(0.8);
   }
 
-  // Choice position makes mechanically similar wordings remain distinguishable.
-  if (choiceIndex === 1 && tone !== 'coercive') base.unrest -= 1;
-  if (choiceIndex === 2 && tone === 'coercive') base.garrisonReadiness += 1;
+  // Every option has a deterministic branch-specific impact even when its wording
+  // falls into the same response family as another option.
+  const branchOffset = choiceIndex - 1;
+  if (topic === 'grain') base.foodBalanceT += branchOffset * 2;
+  else if (topic === 'infrastructure') {
+    base.tradeIntegrity += branchOffset;
+    base.commercialActivity += branchOffset;
+  } else if (topic === 'military' || topic === 'intelligence') base.garrisonReadiness += branchOffset;
+  else if (topic === 'trade') base.commercialActivity += branchOffset;
+  else base.unrest -= branchOffset;
 
   const polityDirection = tone === 'coercive' ? -1 : 1;
   const institutionSign = tone === 'coercive' ? -1 : 1;
@@ -170,17 +176,17 @@ function deltasFor(topic, tone, scale, choiceIndex) {
   return {
     settlement: base,
     polity: {
-      legitimacyDelta: polityDirection * n(topic === 'dynastic' || topic === 'governance' ? 1.1 : 0.6),
+      legitimacyDelta: polityDirection * n(topic === 'dynastic' || topic === 'governance' ? 1.1 : 0.6) + branchOffset,
       warExhaustionDelta: topic === 'military' ? (tone === 'coercive' ? n(1.1) : -n(0.7)) : 0,
       treasurySolvencyDelta: topic === 'trade' || topic === 'grain' ? (tone === 'investment' ? -n(0.7) : n(0.3)) : 0,
       conspiracyPressureDelta: topic === 'intelligence' ? (tone === 'coercive' ? -n(1) : -n(0.4)) : 0,
-      vassalLoyaltyAvgDelta: polityDirection * n(topic === 'dynastic' || topic === 'social' ? 1 : 0.5)
+      vassalLoyaltyAvgDelta: polityDirection * n(topic === 'dynastic' || topic === 'social' ? 1 : 0.5) + branchOffset
     },
     institution: {
       type: institutionType,
-      healthPctDelta: institutionSign * n(topic === 'military' && tone === 'investment' ? 2.4 : 1.5),
+      healthPctDelta: institutionSign * n(topic === 'military' && tone === 'investment' ? 2.4 : 1.5) + branchOffset,
       staffingPctDelta: tone === 'investment' ? n(1.2) : tone === 'coercive' ? -n(0.8) : n(0.4),
-      authorityCompliancePctDelta: tone === 'coercive' ? -n(1.3) : n(1.1),
+      authorityCompliancePctDelta: (tone === 'coercive' ? -n(1.3) : n(1.1)) + branchOffset,
       authorityLegitimacyPctDelta: polityDirection * n(0.8),
       infrastructureField,
       infrastructureDelta: infrastructureField ? institutionSign * n(1.1) : 0,
@@ -200,7 +206,7 @@ function deltasFor(topic, tone, scale, choiceIndex) {
   };
 }
 
-export function buildAuthoredEventConsequenceProfile({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale }) {
+export function buildAuthoredEventConsequenceProfile({ domain, title, summary, location, npcId, choiceLabel, choiceIndex, scale }) {
   const settlement = resolveSettlement(location, npcId, domain);
   const topic = classifyTopic(domain, title, summary, location);
   const tone = classifyTone(choiceLabel, choiceIndex);
