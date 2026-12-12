@@ -7993,7 +7993,7 @@ test('139. Eldar Garamov Absolute Peak-Human Canon Is Enforced Across Character 
   const packet = buildCognitivePromptPacket({ character: CANON_CHARACTERS.find(c => c.id === 'elsbeth_goldmere'), simState: new GameSimulation().state, playerPrompt: 'What is known of Eldar?' });
   assert.match(packet.worldContext.protagonistCanon, /maximum honour, intelligence, strategic (genius|judgement), courage/i, 'Every NPC AI context must receive Eldar\'s binding canon');
   assert.match(packet.worldContext.protagonistBiography, /Frostgate Relief/);
-  assert.doesNotMatch(packet.worldContext.protagonistBiography, /Trusted Friend|Unanswered Call|family crisis/i, 'private biography must not be placed in universal NPC context');
+  assert.doesNotMatch(packet.worldContext.protagonistBiography, /A friend exposes a vulnerability|unauthorised requisition is falsely attributed|reached out privately to someone he trusted/i, 'private biography details must not be placed in universal NPC context');
   const other = CANON_CHARACTERS.find(c => c.id !== canon.ELDAR_GARAMOV_ID);
   assert.equal(canon.applyEldarSovereignCanon(other), other, 'Eldar-specific override must not mutate other characters');
 });
