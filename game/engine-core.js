@@ -99,6 +99,7 @@ import {
   evaluateVeyraGrainDistress,
   resolveVeyraGrainResponse
 } from './living-realm.js';
+import { applyContinuityWorldEffects, recordContinuityDilemmaResolution } from './continuity-dilemmas.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
 
@@ -1299,6 +1300,8 @@ export class GameSimulation {
           feedback = `Insufficient treasury (${s.economy.treasurySM.toLocaleString()} SM available; ${Math.abs(eff.treasurySM).toLocaleString()} SM required).`;
           break;
         }
+        // Apply only the continuity engine's explicit, bounded campaign-state effects after affordability validation.
+        applyContinuityWorldEffects(s, eff);
         if (eff.treasurySM) s.economy.treasurySM = Math.max(0, s.economy.treasurySM + eff.treasurySM);
         if (eff.grainStoresT) {
           const cap = s.economy.grainCapacityT || 2600;
@@ -1439,12 +1442,32 @@ export class GameSimulation {
             graph: this.graph
           });
         }
+        if (active.continuityKey && Array.isArray(active.participantNpcIds) && active.participantNpcIds.length) {
+          recordPersonalConsequence(s, {
+            eventId: `${active.id}:${choice.id}`,
+            locationId: active.continuityLocationId || s.logistics?.playerParty?.locationId || 'blackthorne_keep',
+            day: (s.meta.totalDaysElapsed || 0) + 1,
+            historicalFact: `${active.title}: ${choice.label}. ${eff.chronicle || ''}`.slice(0, 220),
+            kind: 'CAMPAIGN_DECISION',
+            tags: ['dilemma', active.continuityDomain || 'campaign', 'player_decision'],
+            participants: active.participantNpcIds.map(npcId => ({
+              npcId,
+              targetId: 'eldar_garamov',
+              witnessedDirectly: true
+            })),
+            graph: this.graph
+          });
+        }
         const flagKey = choice.setsFlag || eff.setsFlag || null;
         if (flagKey) {
           s.politics.storyFlags[flagKey] = true;
         }
         s.politics.storyFlags[`${active.id}:${choice.id}`] = true;
-        s.politics.resolvedEventIds.push(active.id);
+        if (active.continuityKey) {
+          recordContinuityDilemmaResolution(s, active, choice);
+        } else {
+          s.politics.resolvedEventIds.push(active.id);
+        }
         s.politics.lastEventDay = (s.meta.totalDaysElapsed || 0) + 1;
         s.politics.activeDilemma = null;
         feedback = eff.chronicle || `${active.title}: ${choice.label}`;
