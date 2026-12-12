@@ -2,7 +2,7 @@
 
 **Review date:** 13 December 2026  
 **Scope:** The complete prose of the 18 opening source installments, all 192 horizontal-rule-delimited candidate units.  
-**Status:** Manual prose review recorded. Editorial subdivision/merging and any prose-level POV repairs are recommendations only; original manuscript files are unchanged. **No definitive chapter clusters, arc boundaries or CH identifiers are assigned.**
+**Status:** The original 192 candidate units were manually adjudicated, and the documented Phase 2.1B source-level corrections have now been applied. They reconcile to 207 post-edit scene IDs in [the applied boundary register](SRC-001-018-APPLIED-BOUNDARY-REGISTER.md). The original candidate IDs, line ranges and blob SHAs below are retained as historical references. **No definitive chapter clusters, arc boundaries or CH identifiers are assigned.**
 
 ## Method and decision vocabulary
 
@@ -16,11 +16,11 @@ Each candidate below was read as prose, not accepted on the basis of its first s
 
 Confidence is **High**, **Medium** or **Low**. High means the prose sustains one accessible viewpoint. Medium means a dominant focalizer is inferable but a sentence, transition or brief reportorial passage needs care. Low means the text does not establish one viewpoint. Chronology is stated only at the precision supplied by the prose; relative phrases are not converted into invented calendar dates.
 
-Line ranges refer to the source-file lines on the reviewed main revision. Source blob SHAs below identify the exact texts reviewed. Candidate ranges include prose only, excluding front matter and horizontal-rule separators.
+Line ranges and blob SHAs below refer to the pre-edit source revision that was manually reviewed. They are historical references after this application; use the applied boundary register for current scene IDs and post-edit blob SHAs. Candidate ranges include prose only, excluding front matter and horizontal-rule separators.
 
 ## Source fingerprints and independently checked candidate counts
 
-| Source | Original prose | Blob SHA | Candidate units |
+| Source | Original prose | Pre-edit blob SHA | Pre-edit candidate units |
 |---|---|---|---:|
 | SRC-001 | [01-the-measure-house.md](../chapter-01/01-the-measure-house.md) | bf00c5f31ee686e9c392441d77793ee9c9df09d5 | 10 |
 | SRC-002 | [02-the-river-remembers.md](../chapter-01/02-the-river-remembers.md) | cdbaa1c71ec479da2a8b21f0ddb20b493516d113 | 9 |
@@ -121,7 +121,7 @@ Line ranges refer to the source-file lines on the reviewed main revision. Source
 
 | Candidate / lines | Actual focalizer | Boundary / POV decision | Chronology, knowledge and causal finding |
 |---|---|---|---|
-| S01 · 7–45 | Soren, with Joric interior access — Low | SPLIT or repair the Joric paragraph. | Soren detects the forest fire and rescues Pellin. The paragraph describing Joric's fear and family burdens enters Joric's private reasoning. Keep Soren as the opening anchor, but split or reframe that interior access. |
+| S01 · 7–45 | Joric — Medium | KEEP with Joric as the focalizer. | The charcoal-delivery order and the competing risks are considered through Joric's family and debt pressures. His private reasoning belongs to this focalized scene. The earlier Soren/forest-fire description was a misplaced carry-over from SRC-011 and does not describe this source. |
 | S02 · 47–113 | Ensemble; Mara/Teren/Varo interior cues — Low | MONTAGE / UNANCHORED. | Chapel books, marks and the timber levy are discussed by several people; Mara's learning and Teren's assessment are privately narrated. It is a multi-person deliberation, not one limited POV. |
 | S03 · 115–179 | Varo — High | KEEP. | Joric delivers eight loads; Varo confronts him, understands the pressure behind his decision and reports the broken agreement to Caldus. |
 | S04 · 181–245 | Pell — High | KEEP. | At the camp, Pell finds the ration discrepancy, missing sacks and names hidden in a paper seam. His knowledge is limited to the tally, the boy's account and the evidence he discovers. |
@@ -371,12 +371,17 @@ These findings distinguish confirmed continuity from unresolved same-name collis
 | Mira and Nella | Mira manages Rill Ford ferry with son Tovin in SRC-013; Nella is Ilven's daughter at the upper landing in SRC-009. | Separate people and crossings unless later prose expressly links their routes or households. |
 | Pell / Pellan / Pellin | Pell is a camp worker injured in earlier bridge events; Pellan/Pellin are young workers/children in kiln and forest events. | Do not merge on similar names. Preserve exact spelling and family/location context. |
 
-## Required editorial follow-through before any chapter clustering
+## Phase 2.1B application result before further adjudication
 
-1. Repair the explicit composite/split candidates: SRC-003-S05/S06/S08; SRC-004-S01/S04; SRC-005-S05/S08; SRC-006-S01/S02/S11/S13; SRC-007-S03; SRC-008-S05/S09; SRC-010-S04; SRC-011-S06; SRC-014-S04; SRC-018-S07/S09. Review each in the source prose and make any transition explicit.
-2. Merge SRC-010-S05 and SRC-010-S06 into one continuous healer-house encounter; the current separator creates a false scene boundary.
-3. Keep coda/montage units separate from the limited-POV ledger: SRC-002-S09, SRC-004-S06/S09, SRC-005-S12, SRC-006-S12, SRC-007-S18/S20, SRC-008-S10/S13, SRC-009-S16, SRC-010-S10/S16/S19, SRC-011-S06, SRC-018-S08.
-4. Repair or explicitly own narrow POV leaks: SRC-001-S04, SRC-002-S06, SRC-003-S06/S10, SRC-006-S01/S11, SRC-014-S04. Re-read exact sentences before choosing a rewrite.
-5. Do not use this opening-range review to create chapter clusters yet. SRC-019–096 remain outside this pass. Once all source ranges have equivalent manual adjudication, reconcile duplicates and causal timelines across the full manuscript, then cluster scenes and assign CH identifiers.
+**Applied to source prose and reconciled:**
 
-**Integrity statement:** This file records a manual editorial assessment of the original prose at the listed source SHAs. It does not claim the recommended splits, merges or POV repairs have already been applied to the manuscript. No original scene text was deleted, shortened or rewritten in this pass.
+1. The documented composite boundaries were split at the reviewed transition points in SRC-003, SRC-004, SRC-005, SRC-006, SRC-007, SRC-008, SRC-011 and SRC-018. SRC-006-S01 was not split: its fingerprinted prose is the Joric-centred charcoal-order scene, and the former Soren/forest-fire description was a misplaced SRC-011 reference.
+2. The false separator between SRC-010-S05 and SRC-010-S06 was removed; the mill-to-healer sequence now reads as one continuous encounter.
+3. CODA/MONTAGE material remains classified separately from limited-POV scenes in the applied register. No single-character viewpoint is inferred for a summary or multi-location passage.
+4. The explicit focalization leaks in SRC-001-S04, SRC-002-S06, SRC-003-S06/S10 and SRC-014-S04 were rewritten as the established focalizer's inference, attributed speech or observable evidence. No plot event, character action, dialogue outcome or causal information was intentionally removed.
+5. The original 192 candidate references are cross-mapped to 207 current source-scene IDs. The applied register records each split segment, the merged SRC-010 scene, scene class, and both pre-edit and post-edit blob fingerprints.
+6. The post-edit scene inventory and scene-level crosswalk are checked by `scripts/validate-manuscript-boundaries.mjs` and `tests/manuscript-boundary-register.test.mjs`.
+
+**Deferred by design:** SRC-019–066 remain unadjudicated. No definitive chapter clusters, arc boundaries, chapter word-count targets or CH identifiers are assigned. Continue with manual adjudication of SRC-019–066 only after this application is merged.
+
+**Integrity statement:** The 18 original source filenames and source order remain unchanged. Six localized POV/access passages were reframed, 16 scene separators were inserted, and one false separator was removed. All original narrative events, character actions, dialogue, causal consequences and source material are retained; no chapter or scene prose was deleted or shortened as a result of the boundary work. The pre-edit line ranges and SHAs in this report remain useful historical evidence and are not presented as current fingerprints.
