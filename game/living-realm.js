@@ -15,6 +15,7 @@ import { CANON_ANCHORS, CANON_SETTLEMENTS, POLITIES, CANON_CHARACTERS } from './
 import { REGIONAL_LEADERS_12, ALL_COGNITIVE_NPCS, getAuthoritativeCharacter } from './npc-dossiers.js';
 import { FRIENDLY_DEPOTS, reconcileBlackBannerCompanies } from './logistics.js';
 import { computeReservistLaborPenalty, getTotalDomainPopulation } from './economy.js';
+import { createInitialDilemmaContinuityState, ensureDilemmaContinuityState } from './continuity-dilemmas.js';
 
 export const SAVE_SCHEMA_VERSION = 4;
 
@@ -1093,6 +1094,7 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
     archivedCausalEventIndex: {},
     crisisBacklogDays: {},
     eventCooldowns: { opening_dawn_watch: 9999 },
+    dilemmaContinuity: createInitialDilemmaContinuityState(),
     lastTickReport: {
       day: 1,
       passesExecuted: [],
@@ -6096,6 +6098,11 @@ export function migrateSaveStateToV4(parsed, graph) {
     parsed.livingRealm = migrated;
   } else if (!parsed.livingRealm.archivedCausalEventIndex || typeof parsed.livingRealm.archivedCausalEventIndex !== 'object') {
     parsed.livingRealm.archivedCausalEventIndex = {};
+  }
+
+  // Ensure additive long-horizon continuity state exists in both current and migrated schema-v4 saves.
+  if (parsed.livingRealm) {
+    ensureDilemmaContinuityState(parsed.livingRealm);
   }
 
   // Ensure new schema-v4 causal fields (corridorDamage, harvestYieldRatio, commercialActivity, consequenceIds) always exist after load/migration
