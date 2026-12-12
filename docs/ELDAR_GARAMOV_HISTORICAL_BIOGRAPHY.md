@@ -553,3 +553,14 @@ No new birth date, birth emergency, named betrayer, secret sponsor, casualty tot
 The early household years and the staged development through age fourteen are expanded in [manuscript/eldar-garamov/childhood-before-the-watershed.md](../manuscript/eldar-garamov/childhood-before-the-watershed.md). The interlude adds scene-level development around the environment already described in Parts I and II: family life, ordinary household responsibility, the different lessons of Roderan and Elira, Serella's independence, Cassian's early family presence, Blackthorne Ward, the age-12 Frostgate Citadel inspection and pre-adolescent training.
 
 It intentionally leaves birth date and circumstances unresolved. Its new scenes are literary additions, not evidence of an otherwise undocumented birth crisis or a retcon of the recorded family history.
+
+
+---
+
+## Named adversaries — identity amendment
+
+The identities previously left open in selected interpersonal betrayals and human attacks have now been established by explicit authorial amendment. Full descriptions and evidentiary limits are maintained in [docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md](./ELDAR_GARAMOV_NAMED_ADVERSARIES.md).
+
+The principal interpersonal actors are Soren Halvek, Master Othren Malrec, Captain-Major Dacien Rhyve, Tavian Merrow, Ilyan Sorell, Steward Pellor Dain, Lord Arcten Varr, Merek Thorn, Dain Corven, Orric Fen and Lord Corvin Garamov. The campaign actors are Kharven Sorn, Ser Jorik Vale, Ser Bastian Rell, the field aliases “Veyr” and “Salk”, Teren Vask, Miraq Dorr, Factor Osvan Pell and Factor Renna Vey. The captured Confessor used the name Vaust Renn, which is not independently verified.
+
+The name amendment does not change the fixed chronology, casualties, outcomes or relationships. It does not identify the Unanswered Call recipient, any Boy-Scout handler, any alleged Blackthorne Well poison conspirator, the Widow's Notch sponsor or the Sealed Granary riot instigator. Vaust Renn's incomplete confession remains incomplete evidence. No guilt is assigned beyond the specific conduct recorded in the Named Adversaries Register.

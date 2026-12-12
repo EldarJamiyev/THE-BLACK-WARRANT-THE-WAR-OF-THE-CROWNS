@@ -236,3 +236,6 @@ The seven-movement chronicle is a substantial expansion, not a declaration that 
 
 
 The childhood stage now has a dedicated companion interlude: [eldar-garamov/childhood-before-the-watershed.md](./eldar-garamov/childhood-before-the-watershed.md). It covers the household years through age fourteen and complements Movement I of the main chronicle; the birth date and birth circumstances remain deliberately unresolved.
+
+
+The new [Named Adversaries Register](../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md) identifies culpable actors in the formative betrayals, Lost Brotherhood opposition, Frostwall raiders, Culling of the First Cadre, Widow's Notch and Greybridge sabotage. It also distinguishes named perpetrators from cases where evidence does not establish guilt.

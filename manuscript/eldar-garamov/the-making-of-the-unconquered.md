@@ -108,13 +108,13 @@ The first betrayal did not arrive with a drawn blade.
 
 Eldar defended a close friend when the friend's conduct was challenged in a household dispute. He spoke because he believed the accusation had outrun its evidence. He did not claim the friend was incapable of wrongdoing. He asked that the matter be heard properly and that a person not be condemned because the easiest account had already reached the hall.
 
-The defence cost him some standing with people who preferred a clean verdict to a careful one. He accepted that cost. For a time, the friendship seemed strengthened by it. Then the friend began repeating private claims that Eldar had acted to secure influence and gain a favour. The lies were not shouted in the Ward. They moved through correspondence and private conversations, each repetition made safer by the fact that the person repeating it had not written the first version.
+The defence cost him some standing with people who preferred a clean verdict to a careful one. He accepted that cost. For a time, the friendship seemed strengthened by it. Then **Soren Halvek** began repeating private claims that Eldar had acted to secure influence and gain a favour. The lies were not shouted in the Ward. They moved through correspondence and private conversations, each repetition made safer by the fact that the person repeating it had not written the first version.
 
 Eldar did not answer the rumour with a counter-rumour. He assembled the letters, compared statements and asked witnesses to distinguish what they had heard from what they had personally seen. The record corrected the accusation. The friendship did not return to what it had been.
 
 He learned a distinction that would remain difficult: a person could be worth defending in one matter and still be accountable for dishonesty in another. He would not stop defending people who lacked power to answer a charge. He would stop confusing affection with proof.
 
-At sixteen, the failure came from someone whose instruction he had respected. The instructor had praised Eldar in public while altering recommendations in private and interfering with an opportunity. Eldar discovered the contradiction through the records sent to the office responsible for advancement. The public words and private document could not both be honest.
+At sixteen, the failure came from **Master Othren Malrec**, an appointed instructor distinct from Ser Tristan Valehart and Hadrik Stonehand, whose instruction Eldar had respected. Malrec had praised Eldar in public while altering recommendations in private and interfering with an opportunity. Eldar discovered the contradiction through the records sent to the office responsible for advancement. The public words and private document could not both be honest.
 
 He met the instructor without an audience. He placed the two records on the table and asked which one was true.
 
@@ -122,7 +122,7 @@ The answer shifted toward procedure, then toward misunderstanding, then toward t
 
 On the walk back to Blackthorne Keep, he wanted to believe that the whole matter had a simple explanation. It would have been easier to make one person the measure of every mentor. But that would have been another false conclusion. The betrayal taught him to test authority, not to despise learning. He would continue to seek counsel. He would insist that the counsel be examined.
 
-At seventeen, an older officer claimed Eldar's winter route and supply plan as his own. The plan had been designed for frontier movement, where the route, baggage, weather and timing had to agree. The officer changed parts of the schedule and then left Eldar to answer for the delays created by the revised version.
+At seventeen, **Captain-Major Dacien Rhyve** claimed Eldar's winter route and supply plan as his own. The plan had been designed for frontier movement, where the route, baggage, weather and timing had to agree. Rhyve changed parts of the schedule and then left Eldar to answer for the delays created by the revised version.
 
 Eldar brought the original calculations, the altered copy and the dated instructions to the review. He did not demand the officer's disgrace. He demanded that the record show who had written the first plan, who had changed it and which decision had produced the consequences.
 
@@ -160,15 +160,15 @@ The bell rang in celebration. Eldar did not join the wine tables. Castellan Garr
 
 He knew that the rescue was a success. He also knew that the two dead men would not be returned by the successful count. The dead and wounded were part of the operation, not a subtraction to be hidden behind its result.
 
-During the inquiry, a companion who had promised to stand beside him disappeared. The person did not come forward when testimony and support were needed. Eldar answered the questions himself, gave the casualty figures and accepted responsibility for the command. He did not identify the absent companion or use their failure to avoid his own duty.
+During the inquiry, **Tavian Merrow**, a companion who had promised to stand beside him, disappeared. The person did not come forward when testimony and support were needed. Eldar answered the questions himself, gave the casualty figures and accepted responsibility for the command. He did not identify the absent companion or use their failure to avoid his own duty.
 
 The Abandoned Promise hurt because it came after a mission in which lives had depended on trust. It did not teach Eldar to abandon trust. It taught him that a promise must be measured by what a person does when keeping it becomes costly.
 
-At nineteen, a friend exposed Eldar's private vulnerabilities after Eldar had protected the friend's secret despite a strained relationship. The exposure was meant to gain leverage. Eldar could have answered by revealing what he knew. He did not. The promise had been made when the friendship was intact, but the confidence was still not his to weaponise.
+At nineteen, **Ilyan Sorell** exposed Eldar's private vulnerabilities after Eldar had protected Sorell's secret despite a strained relationship. The exposure was meant to gain leverage. Eldar could have answered by revealing what he knew. He did not. The promise had been made when the friendship was intact, but the confidence was still not his to weaponise.
 
 He learned that loyalty was not blindness. It was also not a temporary bargain that expired when someone became unpleasant. The friend had broken the bond. Eldar would not turn the friend's secret into a second injury.
 
-At twenty, the accusation concerned an unauthorised requisition. Eldar had not ordered it. The administrator responsible was protected by a powerful patron. Dated orders and store ledgers cleared Eldar, but the patron prevented a complete public reckoning.
+At twenty, the accusation concerned an unauthorised requisition. Eldar had not ordered it. **Steward Pellor Dain** was responsible and was protected by his patron, **Lord Arcten Varr**. Dated orders and store ledgers cleared Eldar, but the patron prevented a complete public reckoning.
 
 By then Roderan had died after a northern outpost inspection. His death came from winter illness and lung-fever. It was not an assassination. The House High Court confirmed Eldar's succession under the Garamov Compact. A father who had taught him to inspect the stores and roads was no longer there to examine the young Duke's decisions.
 
@@ -180,13 +180,13 @@ King Rovan III came north with two hundred Direwolf lancers and halted outside F
 
 The young Grand Duke had inherited a lawful office. He had not inherited the High Throne, nor command of the Garam Imperial Army. The Compact made that distinction clear. Eldar's sovereignty would have to be exercised through its limits, not by pretending that the limits did not exist.
 
-At twenty-one, the Lost Brotherhood fractured. It had been an early circle of frontier volunteers and young officers, formed before the mature Black Banner. Some left when Eldar refused to compromise a principle for convenience and patronage. Others actively opposed him. Its membership and exact internal structure remain unrecorded; it was never the sworn six hundred and never the later thousand.
+At twenty-one, the Lost Brotherhood fractured. It had been an early circle of frontier volunteers and young officers, formed before the mature Black Banner. Some left when Eldar refused to compromise a principle for convenience and patronage. **Merek Thorn, Dain Corven and Orric Fen** became identifiable organisers of separate strands of withdrawal and active opposition. Its membership and exact internal structure remain unrecorded; it was never the sworn six hundred and never the later thousand.
 
 Eldar did not answer the fracture by demanding that every person who had once stood beside him renew an oath. He asked why the group could not survive a refusal to bend. The answer was not a single enemy or a hidden conspiracy. Shared hardship had made the circle close, but it had not settled what would happen when private advantage and public duty separated.
 
 He began to imagine an institution whose standards would apply to its leaders as well as its members. It would have a founding oath, a chain of command, training, duties, discipline, justice and responsibility for those who depended on it. Loyalty would not mean obedience without thought. The brotherhood would be strongest when a member could refuse an unlawful order and when the commander could punish a favoured soldier for breaking the law.
 
-At twenty-two, Eldar set aside a significant personal ambition and advancement opportunity to help a close member of the wider family through a serious private crisis. The relative later dismissed the sacrifice as an ordinary obligation requiring no acknowledgement. The person remains unnamed. Eldar did not withdraw the help or demand gratitude, but the dismissal hurt. Duty had cost him something real, and the person for whom he had paid the cost did not recognise it.
+At twenty-two, Eldar set aside a significant personal ambition and advancement opportunity to help a close member of the wider family through a serious private crisis. **Lord Corvin Garamov**, a collateral cousin in the wider family, later dismissed the sacrifice as an ordinary obligation requiring no acknowledgement. The nature of the crisis remains private. Eldar did not withdraw the help or demand gratitude, but the dismissal hurt. Duty had cost him something real, and the person for whom he had paid the cost did not recognise it.
 
 The years left him more exact about private promises, credit and responsibility. They did not make him cruel. He still defended people when a charge was unfair. He still kept confidences. He still sought counsel. He had become harder to deceive in the narrow sense of accepting an unverified statement, but he had not confused caution with hatred.
 
@@ -199,7 +199,7 @@ That difference would matter when he began building the Black Banner. A brotherh
 
 The Siege of Frostwall belongs to the years before the Black Banner. The surviving record does not fix Eldar's exact age or give a full chain of orders, but it preserves the choice at the centre of the event.
 
-An early-winter blizzard and raiders isolated Frostwall Watch and the Blackfang Ridge mining settlement at the same time. Eldar faced two emergencies separated by difficult ground and a closing weather window. He could reach one in time, or attempt a movement that risked losing both. The larger civilian settlement held more people who could not defend themselves and no wall designed to hold an armed attack.
+An early-winter blizzard and raiders under the field command of **Kharven Sorn** isolated Frostwall Watch and the Blackfang Ridge mining settlement at the same time. Eldar faced two emergencies separated by difficult ground and a closing weather window. He could reach one in time, or attempt a movement that risked losing both. The larger civilian settlement held more people who could not defend themselves and no wall designed to hold an armed attack.
 
 He chose the miners and their families.
 
@@ -221,13 +221,13 @@ Eldar's oath did not promise that no Banner brother would die. It promised that 
 
 The Culling of the First Cadre tested that promise.
 
-An elite vanguard unit looted a neutral mountain hamlet despite direct standing orders. The record does not preserve the ringleaders' names, the hamlet's name, the exact date, the number of perpetrators, the detailed procedure or a full list of victims and losses. It does preserve the outcome: Eldar had the ringleaders court-martialled and executed.
+An elite vanguard unit looted a neutral mountain hamlet despite direct standing orders. The record now names **Ser Jorik Vale** and **Ser Bastian Rell** as two principal ringleaders. The hamlet's name, exact date, full perpetrator count, detailed procedure and victim list remain unrecorded. It does preserve the outcome: Eldar had the ringleaders court-martialled and executed.
 
 The unit's reputation did not protect it. Its service did not erase the offence. Eldar did not describe the looting as an excess committed by men under pressure. The standing orders were clear. The hamlet was neutral. The oath had meaning only if its protection applied when a soldier could benefit by violating it.
 
 The decision was not easy because some of the accused had trained under the same standards Eldar had established. A commander could feel the pull of loyalty to men who had served well. He could also feel the anger of a village that had been violated by people who wore the colours meant to protect it. If he softened the sentence because the offenders belonged to his own elite, every future order about civilian protection would become negotiable.
 
-He did not turn the case into a spectacle. The court-martial and execution were an act of military justice, not a parade of vengeance. The names and evidence not preserved in the record remain open; the manuscript does not manufacture them. The lesson for the Banner was severe and plain: no oath could be used to shield a man from the law he had sworn to uphold.
+He did not turn the case into a spectacle. The court-martial and execution were an act of military justice, not a parade of vengeance. Vale and Rell are the principal ringleaders named in the present canon amendment; the other names and evidence not preserved in the record remain open. The lesson for the Banner was severe and plain: no oath could be used to shield a man from the law he had sworn to uphold.
 
 The Winter of the Sealed Granary came in a separate famine winter, its exact date and detailed policy record still unplaced. The last reserves had fallen. The Domain's local harvest did not meet ordinary need, and the passes were not generous. Grain had become the measure by which every household calculated whether it could reach the next thaw.
 
@@ -276,7 +276,7 @@ Fever at the Timberline was another unplaced event. A virulent outbreak spread a
 
 He was not immune to infection. His decision to stay did not make the fever harmless. It placed him near men who would otherwise have faced illness and uncertainty without the presence of their commander. Those who could still stand saw him return to the same work after the night watch. Those who could not stand heard his voice beside the beds. The act did not require a claim that he could cure them. He helped organise care, ensured that orders were carried out and refused to treat the sick as a problem that could be moved beyond the Keep's sight.
 
-At Graveglass, a captured Ashen inquisitor began to disclose an alleged threat against Blackthorne Well. The confession stopped before the account was complete, and the captive died. The evidence chain remained unfinished. The report could not be ignored, but it could not be treated as proof that a poison plot had been completed, that the well had been poisoned, or that every suspected person was guilty.
+At Graveglass, a captured Ashen inquisitor using the name **Vaust Renn** began to disclose an alleged threat against Blackthorne Well. The confession stopped before the account was complete, and the captive died. The evidence chain remained unfinished. The report could not be ignored, but it could not be treated as proof that a poison plot had been completed, that the well had been poisoned, or that every suspected person was guilty.
 
 Eldar ordered the warning handled as an incomplete intelligence report. The well could be inspected. Water could be checked. The statement could be preserved. But a dead man's unfinished words could not become a warrant to punish people whose names the evidence had not established.
 
@@ -288,7 +288,7 @@ The track had been legally condemned and sealed for generations. Widow's Notch S
 
 A warning sequence sounded from Widow's Wall Tower and broke off.
 
-Eldar moved quickly. Two Banner field companies deployed along the Crowglass approaches. The outer timber gate had been broken inward. A disciplined hostile force was pressing up the stone stair toward the frontier register room. Fourteen Domain Wardens held the inner archway with broken pikes. The attackers ignored the strongbox and concentrated on the survey chests and signal room.
+Eldar moved quickly. Two Banner field companies deployed along the Crowglass approaches. The outer timber gate had been broken inward. A disciplined hostile force, with two field commanders recorded under the operational aliases **“Veyr”** and **“Salk”**, was pressing up the stone stair toward the frontier register room. Fourteen Domain Wardens held the inner archway with broken pikes. The attackers ignored the strongbox and concentrated on the survey chests and signal room.
 
 The register mattered because it carried the legal memory of the frontier. A stolen chest could be used to misrepresent the line, confuse the courts or create a dispute that outlasted the battle. The fourteen Wardens mattered because they were living people who had been left holding the inner archway. Eldar's order was that they be brought out alive and the frontier register protected.
 
@@ -300,7 +300,7 @@ Rain had made the stone stair wet and treacherous. The narrowness of the route p
 
 The right shoulder did not become an inconvenience that vanished when the next order was spoken. He carried the pain as he kept the stair-lip until the wounded Wardens and the sealed register cleared the rear postern. The work after the fighting would be different: blood to be cleaned, names entered, wounded placed in care and families told what had happened.
 
-The attackers broke contact without leaving a banner, royal mark or imperial insignia. Their affiliation remained disputed in Odran Voss's reports. No sponsor was established. The record does not authorize the story to assign the attack to the Veiled Court, a claimant, a current empire or remnants of the ancient Ashen Host.
+The attackers broke contact without leaving a banner, royal mark or imperial insignia. The names “Veyr” and “Salk” were recorded as field aliases in Odran Voss's disputed investigation. Their legal identities, wider affiliation and sponsor remained unknown. No sponsor was established. The record does not authorize the story to assign the attack to the Veiled Court, a claimant, a current empire or remnants of the ancient Ashen Host.
 
 The cost was fixed: eleven Bannermen killed, twenty-two wounded and fourteen Domain Wardens rescued. Eldar was treated by Mistress Elowen in Blackthorne's infirmary. The Chronicle of Fallen Names preserved the dead. Their families were not reduced to an entry in a military ledger. The wounded required treatment, time, reassignment and continuing obligation. The Banner had lost men whose experience could not be replaced by opening a recruitment ledger.
 
@@ -362,7 +362,7 @@ At twenty-eight, Greybridge was the test of what Eldar had learned about the dif
 
 The western crossing carried timber, livestock and vital imported grain into the Domain. The Greybridge Road linked the crossing to the western settlements. A failure at the bridge would not remain a local inconvenience. It would reach the markets, the storehouses and the winter accounts. The crossing was a piece of infrastructure, but the people who depended on it made it a matter of sovereignty.
 
-Paid saboteurs burned the southern timber apron and attacked a supply convoy withdrawing along the road. The established motive was commercial: southern speculators sought to squeeze the northern winter markets. Odran Voss traced the operation through merchant intermediaries. The evidence did not establish a larger hidden sponsor.
+Paid saboteurs **Teren Vask** and **Miraq Dorr** burned the southern timber apron and attacked a supply convoy withdrawing along the road. Principal southern market speculators **Factor Osvan Pell** and **Factor Renna Vey** financed the action to squeeze northern winter markets. Odran Voss traced the commercial chain through merchant intermediaries. The evidence did not establish a larger hidden sponsor or a later legal disposition.
 
 Kael Draven proposed pursuit into the wooded gorge. He saw the opportunity to strike the retreating attackers before they could disappear. The proposal was bold and militarily understandable. Kael was an assault commander; his instinct was to prevent an enemy from choosing when the fighting ended.
 
@@ -475,4 +475,4 @@ These themes are embodied in the scenes above, not used as decorative labels.
 | VI. The Bridge Over Glory | Strategy, logistics, sabotage, diplomacy, leadership, partnership, succession, authority, recovery, trust |
 | VII. The Black Warrant | Sovereignty, legitimacy, law, conscience, power, mercy, vengeance, legacy, discipline, humanity |
 
-**Continuity boundary:** Nothing in this manuscript identifies the unnamed betrayers, the unanswered-call recipient, the age-twenty-two relative, the Widow's Notch attackers or their sponsor, the Boy-Scout's unrecorded evidentiary details, the Confessor's unfinished conspiracy, or the exact dates of undated events. It does not attribute any betrayal to Serella, Aliya, Cedric, Lucien, the sworn Black Banner or another named person. It does not add a birth date, a new death in the Garamov family, a child or descendant, supernatural power, resurrection or immortality.
+**Continuity boundary:** Principal interpersonal betrayers and documented campaign perpetrators are named in the canonical Named Adversaries Register. The Unanswered Call recipient, Boy-Scout handlers, alleged poison conspirators, Widow's Notch sponsor and the legal identities behind “Veyr” and “Salk” remain unresolved. No betrayal is attributed to Serella, Aliya, Cassian, Cedric, Lucien, the sworn Black Banner or any previously established principal character. No birth date, new family death, child or descendant, supernatural power, resurrection or immortality is added.

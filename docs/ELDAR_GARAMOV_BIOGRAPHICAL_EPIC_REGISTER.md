@@ -58,16 +58,16 @@ The labels describe repository evidence, not story quality. A fact may be establ
 
 ## 3. Adolescence and formative experiences
 
-The ten experiences below are already registered in the shared canon. Their narrative scenes require distinct causes, evidence, dialogue and consequences; do not make them ten copies of the same betrayal. Unnamed people stay unnamed.
+The ten experiences below are already registered in the shared canon. Their narrative scenes require distinct causes, evidence, dialogue and consequences; do not make them ten copies of the same betrayal. Principal actors are now named in the Named Adversaries Register; identities outside that defined list remain unresolved.
 
-26. **The Trusted Friend, ages 15–16 — ESTABLISHED / SCENE EXPANSION.** Eldar publicly defends a close friend; the friend later spreads deliberate private lies. Eldar establishes the truth through corroborated statements and correspondence, without retaliatory falsehood.
-27. **The Mentor's Betrayal, age 16 — ESTABLISHED / SCENE EXPANSION.** A respected instructor undermines Eldar's standing through altered recommendations and interference with an opportunity. The instructor remains unidentified.
-28. **The Stolen Achievement, age 17 — ESTABLISHED / SCENE EXPANSION.** An older officer takes credit for Eldar's route and supply plan, alters it and leaves Eldar answering for the altered version. Eldar corrects the record with evidence.
-29. **The Abandoned Promise, age 18 — ESTABLISHED / SCENE EXPANSION.** Following Frostgate Relief, a companion who pledged to stand beside Eldar during the inquiry disappears. Eldar answers for the recorded losses himself.
-30. **The Loyalty Test, age 19 — ESTABLISHED / SCENE EXPANSION.** Eldar protects a friend's secret; the friend exposes Eldar's vulnerabilities. Eldar does not retaliate by revealing the protected secret.
-31. **The False Accusation, age 20 — ESTABLISHED / SCENE EXPANSION.** Eldar is blamed for an unauthorized requisition. Records clear him; a powerful patron shields the responsible administrator.
-32. **The Lost Brotherhood, age 21 — ESTABLISHED / SCENE EXPANSION.** A pre-Banner frontier volunteer circle turns against Eldar when he refuses compromise for convenience or patronage. It is distinct from the Black Banner.
-33. **The Family Disappointment, age 22 — ESTABLISHED / SCENE EXPANSION.** Eldar sacrifices a significant personal ambition to assist a close member of the wider family through a serious crisis; the sacrifice is dismissed. The relative is deliberately unnamed.
+26. **The Trusted Friend, ages 15–16 — ESTABLISHED / SCENE EXPANSION.** Eldar publicly defends a close friend; **Soren Halvek** later spreads deliberate private lies. Eldar establishes the truth through corroborated statements and correspondence, without retaliatory falsehood.
+27. **The Mentor's Betrayal, age 16 — ESTABLISHED / SCENE EXPANSION.** **Master Othren Malrec**, an appointed instructor distinct from Ser Tristan Valehart and Hadrik Stonehand, undermines Eldar through altered recommendations and interference with an opportunity.
+28. **The Stolen Achievement, age 17 — ESTABLISHED / SCENE EXPANSION.** **Captain-Major Dacien Rhyve** takes credit for Eldar's route and supply plan, alters it and leaves Eldar answering for the altered version. Eldar corrects the record with evidence.
+29. **The Abandoned Promise, age 18 — ESTABLISHED / SCENE EXPANSION.** Following Frostgate Relief, **Tavian Merrow**, a companion who pledged to stand beside Eldar during the inquiry, disappears. Eldar answers for the recorded losses himself.
+30. **The Loyalty Test, age 19 — ESTABLISHED / SCENE EXPANSION.** Eldar protects **Ilyan Sorell's** secret; Sorell exposes Eldar's vulnerabilities. Eldar does not retaliate by revealing the protected secret.
+31. **The False Accusation, age 20 — ESTABLISHED / SCENE EXPANSION.** Eldar is blamed for an unauthorized requisition. Records clear him; **Lord Arcten Varr** shields the responsible administrator, **Steward Pellor Dain**.
+32. **The Lost Brotherhood, age 21 — ESTABLISHED / SCENE EXPANSION.** A pre-Banner frontier volunteer circle turns against Eldar when he refuses compromise for convenience or patronage. Identifiable opponents include **Merek Thorn, Dain Corven and Orric Fen**. It is distinct from the Black Banner.
+33. **The Family Disappointment, age 22 — ESTABLISHED / SCENE EXPANSION.** Eldar sacrifices a significant personal ambition to assist a close member of the wider family through a serious crisis; the sacrifice is dismissed. The relative is identified as **Lord Corvin Garamov**, a collateral cousin; the crisis remains private.
 34. **The Unforgiven Mistake, age 26 — ESTABLISHED / SCENE EXPANSION.** Eldar misjudges a thaw-weakened lower crossing using the best survey available. A household party suffers serious exposure and loss. He stops movement, leads recovery, publishes the review, pays restitution and accepts responsibility; one affected person refuses reconciliation.
 35. **The Unanswered Call, age 27 — ESTABLISHED / SCENE EXPANSION.** During Elira's final fever, Eldar privately reaches out to a trusted person and receives no answer. The recipient and reason remain unknown.
 
@@ -120,7 +120,7 @@ The ten experiences below are already registered in the shared canon. Their narr
 74. **Black Banner Bastion — ESTABLISHED / PARTIAL.** The Bastion is part of Blackthorne's military institution; construction phases and dates require source evidence.
 75. **Command continuity — ESTABLISHED.** The Command Continuity Charter provides military continuity through Cedric Ravenshield; Aliya's Standing Regency Writ concerns civil regency and is distinct.
 
-**Key Banner episode — Culling of the First Cadre:** retain the recorded court-martial and execution of the ringleaders after elite vanguard members loot a neutral mountain hamlet against direct standing orders. Do not invent the perpetrators' names, casualty totals, date or legal details.
+**Key Banner episode — Culling of the First Cadre:** retain the recorded court-martial and execution of the ringleaders after elite vanguard members loot a neutral mountain hamlet against direct standing orders. Two principal ringleaders are now named as **Ser Jorik Vale** and **Ser Bastian Rell**; the complete perpetrator count, casualty totals, date and detailed legal record remain open.
 
 ## 7. Military history and ten recorded feats
 
@@ -150,7 +150,7 @@ These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another 
 80. **Execution of the Boy-Scout — UNDATED.** A fifteen-year-old courier is tried under Domain martial law for carrying encrypted Ashen dispatches. Eldar's regret is recorded; evidence, procedure, judgment wording and date require source confirmation.
 81. **Collapse of Shaft Nine — UNDATED.** Forty-two miners trapped in Blackfang Ridge; Eldar directs seventy-two hours of shoring and emerges half-crushed, with lung damage from sulphur gas and stone dust. This is not Frostgate Relief.
 82. **The Boy Who Wore His Cloak — UNDATED.** An orphaned enemy boy attempts to kill Eldar; Eldar disarms him without striking, feeds him and arranges safe monastery care with a stipend.
-83. **Confessor of Graveglass — UNDATED.** A captured Ashen inquisitor reveals an alleged imminent poison plot against Blackthorne Well and dies before finishing the confession. Keep the evidence chain and identity unresolved.
+83. **Confessor of Graveglass — UNDATED.** A captured Ashen inquisitor reveals an alleged imminent poison plot against Blackthorne Well and dies before finishing the confession. The captured inquisitor used the name **Vaust Renn**; independent identity verification and the complete evidence chain for the alleged plot remain unresolved.
 84. **Fever at the Timberline — UNDATED.** Eldar remains among sick troopers and assists their care; forearm scars are recorded. Keep this distinct from Elira's illness.
 85. **Whisper in the Fog — UNDATED.** On the night before the Black Warrant, Eldar experiences remembered/perceived voices of the fallen under exhaustion and grief. This is not a literal ghost or supernatural event.
 
@@ -162,7 +162,7 @@ These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another 
 89. **Medical treatment and recovery — ESTABLISHED / PARTIAL.** Eldar is wounded through the right shoulder-lames, changes to his left-hand arming sword, and is treated by the recorded medical officer. Keep the side consistent.
 90. **Chronicle of Fallen Names — ESTABLISHED / SCENE EXPANSION.** Preserve the memorial record for the eleven Bannermen killed.
 91. **Wounded soldiers and families — PARTIAL.** Twenty-two wounded are recorded. Individual family histories require independent evidence.
-92. **Odran Voss investigation — PARTIAL.** Attacker identity remains disputed/unknown. Do not invent a sponsor or falsely resolve the investigation.
+92. **Odran Voss investigation — PARTIAL.** Two field commanders are recorded under the operational aliases **“Veyr”** and **“Salk”**; their legal identities, wider affiliation and sponsor remain unknown.
 93. **Frontier military implications — PARTIAL.** The track remains condemned and sealed; expand only from registered policy and operational consequences.
 94. **Eldar and survivors — PARTIAL.** His debt to fallen and wounded Bannermen is recorded. Specific survivor dialogues and later lives need source support.
 
@@ -181,7 +181,7 @@ These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another 
 105. **Unanswered Call — ESTABLISHED / PRIVATE.** The request and silence are recorded; non-responder identity stays unknown.
 106. **Sealing the Family Vault — SOURCE AUDIT.** Preserve the recorded family-vault/lineage materials; confirm exact action and timing before expanding it.
 107. **Next-morning response — ESTABLISHED / SCENE EXPANSION.** Eldar's immediate granary and infirmary audits follow Elira's death.
-108. **Greybridge sabotage — ESTABLISHED.** Paid saboteurs burn the southern timber apron to interrupt the Domain's supply route. Preserve the recorded commercial/strategic motive.
+108. **Greybridge sabotage — ESTABLISHED.** Paid saboteurs **Teren Vask** and **Miraq Dorr** burn the southern timber apron; principal commercial paymasters are **Factor Osvan Pell** and **Factor Renna Vey**. Preserve the recorded commercial/strategic motive.
 109. **Bridge recovery and both banks — PARTIAL.** The bridge and supply artery are secured and repaired; exact engineering stages need source-grounded expansion.
 110. **Kael's pursuit proposal — ESTABLISHED.** Kael urges the glory-chase; Eldar chooses to protect the crossing.
 111. **Four-day operation — ESTABLISHED.** Preserve the four-day duration.
@@ -266,15 +266,15 @@ These are not gaps that an author should quietly fill. Track an explicit decisio
 174. **Seven Northern Raider captains — OPEN.** Names, motives and duel details are not established.
 175. **10,000-strong Frostgate coalition — OPEN.** Composition, command structure and diplomatic objective need source.
 176. **Sunken Barge — OPEN.** Royal owner, cargo context and exact rescue circumstances are not established.
-177. **First Cadre purge — PARTIAL / OPEN DETAILS.** Ringleaders are court-martialled and executed after unlawful looting; names, full legal record and exact date are not supplied.
+177. **First Cadre purge — PARTIAL / OPEN DETAILS.** Principal ringleaders **Ser Jorik Vale** and **Ser Bastian Rell** are named and court-martialled and executed after unlawful looting; full perpetrator count, legal record and exact date remain open.
 178. **Sealed Granary — PARTIAL / OPEN DETAILS.** Famine, rationing and three exposure deaths are recorded; timing, distribution rules and full policy context need sources.
 179. **Boy-Scout case — PARTIAL / OPEN DETAILS.** Age fifteen, encrypted Ashen dispatches and Eldar's regret are recorded; exact evidence, procedure and sentence details remain open.
 180. **Shaft Nine timing — OPEN.** Forty-two miners and 72-hour rescue are recorded; age and sequence relative to Frostgate Relief are not.
-181. **Confessor of Graveglass — OPEN.** Identity and complete evidence chain for the Blackthorne Well poison plot are unresolved.
+181. **Confessor of Graveglass — OPEN.** The captured inquisitor used the name **Vaust Renn**; independent identity verification and the complete evidence chain for the alleged Blackthorne Well poison plot remain unresolved.
 182. **Fever at the Timberline — OPEN.** Exact chronology is unknown; maintain its distinction from Elira's illness.
 183. **Unanswered Call recipient — OPEN.** Keep the non-responder unnamed.
-184. **Lost Brotherhood membership — OPEN.** Existence and fracture are established; membership, ranks and exact structure are not.
-185. **Family Disappointment relative — OPEN.** Keep the relative unnamed.
+184. **Lost Brotherhood membership — OPEN.** Merek Thorn, Dain Corven and Orric Fen are named among identifiable opponents; the full membership, ranks and exact structure remain open.
+185. **Family Disappointment relative — OPEN.** Lord Corvin Garamov is identified as the collateral cousin; the private crisis and its underlying details remain undisclosed.
 186. **First meeting with Aliya — OPEN.** Marriage at age 31 is established; the first encounter is not.
 187. **“Eldar Jamiyev” significance — OPEN.** One earlier record contains the phrase; it is not a confirmed alias or second identity.
 188. **Vargan species — RECONCILED.** Runtime and in-game character record now use the scarred black highland/Northern Wolf, matching the original novel's black-wolf depiction. Do not reintroduce mastiff/war-hound variants.
@@ -430,9 +430,9 @@ Paranoia is not a character trait: Eldar's canonical paranoia and cynicism remai
 - Exact birth date, circumstances and full genealogy remain unresolved.
 - Vane Garamov's life and precise mentorship record remain unresolved.
 - The exact childhood chronology before the age-12 Watershed inspection is still subject to further source-backed expansion; new scenes do not create a birth date.
-- Unnamed betrayers, the age-22 relative and the Unanswered Call recipient remain unnamed.
+- The principal betrayers and the age-22 relative are now named in the Named Adversaries Register; the Unanswered Call recipient remains unknown.
 - The Siege of Frostwall, Culling, Sealed Granary, Boy-Scout case, Shaft Nine, Fever at the Timberline and Confessor of Graveglass remain undated.
-- Widow's Notch attackers and any sponsor remain unidentified.
+- The Widow's Notch field commanders are recorded under aliases “Veyr” and “Salk”; their legal identities, affiliation and sponsor remain unknown.
 - Aliya's first meeting with Eldar remains open.
 - No direct child or descendant is added; the campaign opening remains at age 32, before Eldar receives physical confirmation of Aldric III's death and before the Great Gathering.
 
@@ -442,7 +442,7 @@ Paranoia is not a character trait: Eldar's canonical paranoia and cynicism remai
 2. Preserve each established age, casualty figure, legal boundary, name and outcome.
 3. Keep the pre-Banner Siege of Frostwall separate from Frostgate Relief, Shaft Nine and Widow's Notch.
 4. Keep the Lost Brotherhood distinct from the Black Banner; never transfer the Lost Brotherhood's fracture to the sworn cadre.
-5. Do not assign unnamed betrayal events to Serella, Aliya, Cedric, Lucien, a sworn Bannerman or another established character.
+5. Do not reassign the newly named betrayal events to Serella, Aliya, Cassian, Cedric, Lucien, a sworn Bannerman or another established principal character.
 6. Preserve Aliya's independent identity and the separate civil and military continuity charters.
 7. Keep the world entirely non-supernatural and Eldar at absolute peak-human capability.
 8. Treat this 11,505-word file as one substantial manuscript installment, not as proof that the complete twenty-two-part biography is finished.
@@ -453,3 +453,14 @@ Paranoia is not a character trait: Eldar's canonical paranoia and cynicism remai
 The supplemental interlude [manuscript/eldar-garamov/childhood-before-the-watershed.md](../manuscript/eldar-garamov/childhood-before-the-watershed.md) adds separate childhood stages from the earliest household years through age fourteen. It develops the ordinary family environment, the distinction between parental lessons, Serella's independent role as an elder sister, Cassian's early cousin relationship, age-appropriate household duties, a market-weight dispute, an early petition hearing, the fixed age-12 Frostgate Citadel inspection and the beginning of mounted and martial training.
 
 These are newly established literary scenes and conversations authorised by the present manuscript expansion. They do not create a birth date, birth emergency, named childhood betrayer, family death or change to the fixed age-12 lesson. Eldar's first independent command remains at eighteen. The age-15 formative experience sequence remains unchanged.
+
+
+## 20. Named Adversaries Register and identity decisions
+
+The explicit authorial instruction to name previously unnamed perpetrators has been implemented. Authoritative identities, roles and remaining evidentiary limits are recorded in ELDAR_GARAMOV_CANON.md and docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md.
+
+**Interpersonal actors:** Soren Halvek (Trusted Friend); Master Othren Malrec (Mentor's Betrayal); Captain-Major Dacien Rhyve (Stolen Achievement); Tavian Merrow (Abandoned Promise); Ilyan Sorell (Loyalty Test); Steward Pellor Dain and Lord Arcten Varr (False Accusation); Merek Thorn, Dain Corven and Orric Fen (Lost Brotherhood opposition); Lord Corvin Garamov (Family Disappointment).
+
+**Campaign identities:** Kharven Sorn (Frostwall raider commander); Ser Jorik Vale and Ser Bastian Rell (principal Culling ringleaders); “Veyr” and “Salk” (Widow's Notch field-command aliases); Teren Vask and Miraq Dorr (Greybridge saboteurs); Factor Osvan Pell and Factor Renna Vey (commercial paymasters); Vaust Renn (name used by the captured Confessor, not independently verified).
+
+The Unanswered Call recipient, Boy-Scout handlers, alleged poison conspirators, Widow's Notch sponsor and full affiliation, Sealed Granary riot instigator, and any other unsupported identity remain unresolved. Naming an actor does not prove allegations beyond the role expressly recorded.

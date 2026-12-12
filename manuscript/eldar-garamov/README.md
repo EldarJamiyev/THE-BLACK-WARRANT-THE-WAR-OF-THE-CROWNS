@@ -45,3 +45,8 @@ The full inspiration crosswalk and thematic register are maintained in the biogr
 - [childhood-before-the-watershed.md](./childhood-before-the-watershed.md) — 2,638 words of additional childhood scenes, from infancy/early household life through age fourteen, complementing Movement I.
 
 The interlude gives clearer stages for the early household years, small duties, Serella and Cassian, Blackthorne Ward, Elira's legal teaching, Roderan's practical instruction, age-12 Frostgate Citadel and the threshold of adolescence. It does not invent a birth date or birth emergency. Read it before the seven-movement chronicle for the most detailed childhood sequence.
+
+
+## Named adversaries
+
+- [../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md](../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md) — authoritative identity register for newly named perpetrators, principal opponents, operational aliases, commercial paymasters and unresolved cases. The names are also inserted into the relevant scenes of the main chronicle.
