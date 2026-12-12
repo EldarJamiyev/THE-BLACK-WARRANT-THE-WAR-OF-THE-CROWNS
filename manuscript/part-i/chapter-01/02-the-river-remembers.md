@@ -603,7 +603,7 @@ Rava arrived with Sava. Ilven came from the lower channel, carrying no ferry pol
 
 He gave his name as Captain Arven.
 
-He had been attached to the road guard for six years. He was not a commander of great rank, and he had no soldiers with him. His left hand was wrapped in linen. He had left the garrison after refusing an order to burn a storehouse whose owners had not completed their transfer. He did not claim to have defected for noble reasons. He said he had been afraid that if he obeyed once more, the next order would be easier.
+Arven told them that he had served with the road guard for six years. He was not a commander of great rank, and he had no soldiers with him. His left hand was wrapped in linen. He said he had left the garrison after refusing an order to burn a storehouse whose owners had not completed their transfer. He did not claim to have defected for noble reasons. He admitted that he had been afraid that if he obeyed once more, the next order would be easier.
 
 Rava looked at him without offering a greeting.
 
