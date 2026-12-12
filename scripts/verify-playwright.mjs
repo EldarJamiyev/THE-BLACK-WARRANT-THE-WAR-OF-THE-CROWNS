@@ -618,6 +618,14 @@ async function main() {
     const exportBtnOk = await cdp.eval(`Boolean(document.querySelector('[data-action="export-illuminated-chronicle"]'))`);
     if (!exportBtnOk) throw new Error('Chronicle export button missing from Chronicle drawer.');
     await cdp.eval(`document.getElementById('closeDrawerBtn')?.click()`);
+    const hudQuickSave = await cdp.eval(`(async () => {
+      const btn = document.getElementById('btnQuickSave');
+      if (!btn) return { ok: false, reason: 'missing btnQuickSave' };
+      btn.click();
+      await new Promise(r => setTimeout(r, 250));
+      return { ok: true, label: btn.textContent?.trim() || '' };
+    })()`);
+    if (!hudQuickSave?.ok) throw new Error(`Campaign HUD #btnQuickSave check failed: ${JSON.stringify(hudQuickSave)}`);
     await new Promise(r => setTimeout(r, 200));
 
     // Peak-State III Governed Living Continent E2E check: inspect dossier & execute sovereign Chancery Audit
@@ -1045,6 +1053,13 @@ async function main() {
       const readerBody = (document.querySelector('#loreReaderPane')?.textContent || '').trim();
       const readerPopulated = readerHeading.length > 2 && readerBody.length > 40 && /Eldar|Garamov|Black Warrant|Blackthorne/i.test(readerBody);
 
+      // 8b. Hover/focus first polity crest SVG inside #factionModal & verify #crestTooltip renders troop composition + dynastic history
+      const firstCrest = document.querySelector('#factionModal .faction-crest-wrap');
+      const tooltipEl = document.getElementById('crestTooltip');
+      firstCrest?.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }));
+      await wait(80);
+      const crestTooltipVisible = Boolean(tooltipEl?.classList.contains('visible') && /Troop Composition/i.test(tooltipEl.textContent || '') && /Dynastic History/i.test(tooltipEl.textContent || ''));
+
       // 9. Close glossary drawer
       document.getElementById('closeLoreDrawerBtn')?.click();
       await wait(120);
@@ -1055,6 +1070,14 @@ async function main() {
       await wait(120);
       const modalClosedAfterClose = !backdrop.classList.contains('open') && backdrop.getAttribute('aria-hidden') === 'true';
 
+      // 12. Click Quick Save on landing actions toolbar and verify #quickSaveStatus feedback
+      const quickSaveBtn = document.getElementById('quickSaveBtn');
+      const quickSaveStatus = document.getElementById('quickSaveStatus');
+      quickSaveBtn?.click();
+      await wait(280);
+      const quickSaveStatusText = (quickSaveStatus?.textContent || '').trim();
+      const quickSaveOk = Boolean(quickSaveBtn && /Saved Day/i.test(quickSaveStatusText));
+
       return {
         modalBackdropOpen,
         modalVisible,
@@ -1062,8 +1085,11 @@ async function main() {
         itemsFound,
         readerHeading,
         readerPopulated,
+        crestTooltipVisible,
         drawerClosedAfterHide,
-        modalClosedAfterClose
+        modalClosedAfterClose,
+        quickSaveOk,
+        quickSaveStatusText
       };
     })()`);
     if (
@@ -1073,8 +1099,10 @@ async function main() {
       || !landingGlossaryCheck.drawerOpen
       || landingGlossaryCheck.itemsFound < 1
       || !landingGlossaryCheck.readerPopulated
+      || !landingGlossaryCheck.crestTooltipVisible
       || !landingGlossaryCheck.drawerClosedAfterHide
       || !landingGlossaryCheck.modalClosedAfterClose
+      || !landingGlossaryCheck.quickSaveOk
     ) {
       throw new Error(`Landing Lore Glossary verification failed: ${JSON.stringify(landingGlossaryCheck)}`);
     }

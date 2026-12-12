@@ -487,18 +487,23 @@ for (const e of allRoutes2110) {
   if (e.isCanonical === false && (a.isDomainInterior || b.isDomainInterior)) {
     domainLawViolations.push(`${a.id}->${b.id} violates Closed-Frontier Law`);
   }
+  const edgeTier = e.tier || e.terrain || 'road';
+  const isSeaEdge = edgeTier === 'sea' || edgeTier === 'maritime' || e.terrain === 'sea' || e.terrain === 'maritime';
   let seaPts = 0;
-  let highLandPts = 0;
-  for (let i = 1; i <= 15; i++) {
-    const pt = sampleEdgeCurve(a, b, e, i / 16);
+  let landPts = 0;
+  for (let i = 1; i <= 31; i++) {
+    const pt = sampleEdgeCurve(a, b, e, i / 32);
+    const da = Math.hypot(pt.x - a.x, pt.y - a.y);
+    const db = Math.hypot(pt.x - b.x, pt.y - b.y);
+    if (da < 34 || db < 34) continue;
     const elev = sampleWorldElevation(pt.x, pt.y);
     if (elev < -0.025) seaPts++;
-    if (elev > 0.08) highLandPts++;
+    if (elev >= 0.015) landPts++;
   }
-  if (e.terrain === "sea" || e.terrain === "maritime") {
-    if (highLandPts >= 2) badSeaEdges.push(`${a.id}->${b.id} (highLand=${highLandPts})`);
-  } else if (e.isCanonical || e.terrain === "road" || e.terrain === "mountain_pass" || e.terrain === "steppe" || e.terrain === "river") {
-    if (seaPts >= 2) badLandEdges.push(`${a.id}->${b.id} (${e.terrain}, seaPts=${seaPts})`);
+  if (isSeaEdge) {
+    if (landPts >= 1) badSeaEdges.push(`${a.id}->${b.id} (${edgeTier}, landPts=${landPts})`);
+  } else {
+    if (seaPts >= 2) badLandEdges.push(`${a.id}->${b.id} (${edgeTier}, seaPts=${seaPts})`);
   }
 }
 if (!widowsNotchSealed) fail("Widow's Notch must retain its canonical sealed route status");

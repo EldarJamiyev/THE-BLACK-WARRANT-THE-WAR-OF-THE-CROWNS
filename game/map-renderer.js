@@ -335,6 +335,9 @@ export class WorldMapRenderer {
   getCachedStaticVectorBatches() {
     if (this.staticVectorBatches || typeof Path2D === 'undefined') return this.staticVectorBatches;
     const riverCore = new Path2D();
+    const riverNarrow = new Path2D();
+    const riverMid = new Path2D();
+    const riverWide = new Path2D();
     const subdividedRivers = getSubdividedMajorRivers();
     for (const river of subdividedRivers) {
       const pts = river.points;
@@ -342,6 +345,18 @@ export class WorldMapRenderer {
       riverCore.moveTo(pts[0].x, pts[0].y);
       for (let i = 1; i < pts.length; i++) {
         riverCore.lineTo(pts[i].x, pts[i].y);
+      }
+      let activeBucket = null;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i];
+        const p1 = pts[i + 1];
+        const w = (p0.w + p1.w) * 0.5;
+        const target = w <= 4.5 ? riverNarrow : w <= 9.5 ? riverMid : riverWide;
+        if (target !== activeBucket) {
+          target.moveTo(p0.x, p0.y);
+          activeBucket = target;
+        }
+        target.lineTo(p1.x, p1.y);
       }
     }
     const imperialHighway = new Path2D();
@@ -363,7 +378,17 @@ export class WorldMapRenderer {
             : ((edge.from === 'blackfen' || edge.to === 'blackfen') ? causewayRoad : regionalRoad);
       traceEdgePath(bucket, a, b, edge);
     }
-    this.staticVectorBatches = { riverCore, imperialHighway, regionalRoad, causewayRoad, seaLane, riverLane };
+    this.staticVectorBatches = {
+      riverCore,
+      riverNarrow,
+      riverMid,
+      riverWide,
+      imperialHighway,
+      regionalRoad,
+      causewayRoad,
+      seaLane,
+      riverLane
+    };
     return this.staticVectorBatches;
   }
 
@@ -1168,28 +1193,42 @@ export class WorldMapRenderer {
     const riverScaleNorm = Math.max(0.45, Math.sqrt(this.scale) * 1.10);
     const vecBatches = this.getCachedStaticVectorBatches();
     const subdividedRivers = getSubdividedMajorRivers();
-    if (tier === 1 && vecBatches?.riverCore) {
+    if (tier === 1 && vecBatches?.riverNarrow && vecBatches?.riverMid && vecBatches?.riverWide) {
       const rw = 22 / riverScaleNorm;
-      ctx.strokeStyle = isParchment ? 'rgba(46, 38, 28, 0.62)' : 'rgba(8, 18, 26, 0.80)';
-      ctx.lineWidth = rw * 1.45;
-      ctx.stroke(vecBatches.riverCore);
-      ctx.strokeStyle = isParchment ? 'rgba(42, 74, 88, 0.86)' : 'rgba(28, 86, 114, 0.90)';
-      ctx.lineWidth = rw * 0.86;
-      ctx.stroke(vecBatches.riverCore);
-      ctx.strokeStyle = isParchment ? 'rgba(84, 122, 134, 0.56)' : 'rgba(78, 166, 198, 0.58)';
-      ctx.lineWidth = rw * 0.36;
-      ctx.stroke(vecBatches.riverCore);
+      const drawL1Bucket = (path, mult) => {
+        const bw = rw * mult;
+        ctx.strokeStyle = isParchment ? 'rgba(46, 38, 28, 0.58)' : 'rgba(8, 18, 26, 0.78)';
+        ctx.lineWidth = bw * 1.45;
+        ctx.stroke(path);
+        ctx.strokeStyle = isParchment ? 'rgba(42, 74, 88, 0.86)' : 'rgba(28, 86, 114, 0.90)';
+        ctx.lineWidth = bw * 0.86;
+        ctx.stroke(path);
+        ctx.strokeStyle = isParchment ? 'rgba(84, 122, 134, 0.56)' : 'rgba(78, 166, 198, 0.58)';
+        ctx.lineWidth = bw * 0.36;
+        ctx.stroke(path);
+      };
+      ctx.lineCap = 'round';
+      drawL1Bucket(vecBatches.riverNarrow, 0.42);
+      drawL1Bucket(vecBatches.riverMid, 0.74);
+      ctx.lineCap = 'butt';
+      drawL1Bucket(vecBatches.riverWide, 1.08);
+      ctx.lineCap = 'round';
     } else {
       for (let ri = 0; ri < subdividedRivers.length; ri++) {
         const river = subdividedRivers[ri];
         const pts = river.points;
         if (!pts || pts.length < 2) continue;
 
-        // Tapered Catmull-Rom watershed rendering in 6 width-banded runs for silky zero-kink curves
-        const bands = 6;
+        const mouthPt = pts[pts.length - 1];
+        const endsInSea = sampleWorldElevation(mouthPt.x, mouthPt.y) < -0.005;
+
+        // Tapered Catmull-Rom watershed rendering in 8 width-banded runs for silky zero-kink curves
+        const bands = 8;
         const stepLen = Math.max(1, Math.floor((pts.length - 1) / bands));
         for (let bStart = 0; bStart < pts.length - 1; bStart += stepLen) {
           const bEnd = Math.min(pts.length - 1, bStart + stepLen);
+          const isSpringBand = bStart === 0;
+          const isMouthBand = bEnd === pts.length - 1;
           let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
           let wSum = 0;
           for (let k = bStart; k <= bEnd; k++) {
@@ -1201,21 +1240,39 @@ export class WorldMapRenderer {
             wSum += p.w;
           }
           if (bx1 < minWX - 120 || bx0 > maxWX + 120 || by1 < minWY - 120 || by0 > maxWY + 120) continue;
-          const segW = (wSum / (bEnd - bStart + 1)) / riverScaleNorm;
+          const springTaper = isSpringBand ? 0.68 : 1.0;
+          const segW = ((wSum / (bEnd - bStart + 1)) * springTaper) / riverScaleNorm;
 
+          ctx.lineCap = 'round';
+          let bankEnd = bEnd;
+          if (isMouthBand && endsInSea) {
+            while (bankEnd > bStart && sampleWorldElevation(pts[bankEnd].x, pts[bankEnd].y) < -0.002) {
+              bankEnd--;
+            }
+          }
+
+          if (bankEnd > bStart) {
+            ctx.lineCap = (isMouthBand && endsInSea) ? 'butt' : 'round';
+            ctx.beginPath();
+            ctx.moveTo(pts[bStart].x, pts[bStart].y);
+            for (let k = bStart + 1; k <= bankEnd; k++) {
+              ctx.lineTo(pts[k].x, pts[k].y);
+            }
+            ctx.strokeStyle = isParchment ? 'rgba(46, 38, 28, 0.58)' : 'rgba(8, 18, 26, 0.78)';
+            ctx.lineWidth = segW * 1.52;
+            ctx.stroke();
+
+            ctx.strokeStyle = isParchment ? 'rgba(132, 114, 82, 0.50)' : 'rgba(42, 62, 68, 0.62)';
+            ctx.lineWidth = segW * 1.16;
+            ctx.stroke();
+          }
+
+          ctx.lineCap = (isMouthBand && endsInSea) ? 'butt' : 'round';
           ctx.beginPath();
           ctx.moveTo(pts[bStart].x, pts[bStart].y);
           for (let k = bStart + 1; k <= bEnd; k++) {
             ctx.lineTo(pts[k].x, pts[k].y);
           }
-
-          ctx.strokeStyle = isParchment ? 'rgba(46, 38, 28, 0.62)' : 'rgba(8, 18, 26, 0.80)';
-          ctx.lineWidth = segW * 1.52;
-          ctx.stroke();
-
-          ctx.strokeStyle = isParchment ? 'rgba(132, 114, 82, 0.52)' : 'rgba(42, 62, 68, 0.65)';
-          ctx.lineWidth = segW * 1.16;
-          ctx.stroke();
 
           ctx.strokeStyle = isParchment ? 'rgba(38, 68, 84, 0.88)' : 'rgba(28, 86, 114, 0.90)';
           ctx.lineWidth = segW * 0.86;
@@ -1225,14 +1282,15 @@ export class WorldMapRenderer {
           ctx.lineWidth = segW * 0.36;
           ctx.stroke();
         }
+        ctx.lineCap = 'round';
 
         // Sandbar estuary deltas at coastal river mouths
         if (river.estuaryDelta && tier >= 2) {
           const ed = river.estuaryDelta;
           if (ed.x >= minWX - 160 && ed.x <= maxWX + 160 && ed.y >= minWY - 160 && ed.y <= maxWY + 160) {
             ctx.save();
-            ctx.fillStyle = isParchment ? 'rgba(176, 152, 110, 0.72)' : 'rgba(134, 126, 98, 0.58)';
-            ctx.strokeStyle = isParchment ? 'rgba(64, 52, 36, 0.48)' : 'rgba(26, 48, 56, 0.55)';
+            ctx.fillStyle = isParchment ? 'rgba(182, 158, 114, 0.84)' : 'rgba(142, 132, 102, 0.76)';
+            ctx.strokeStyle = isParchment ? 'rgba(64, 52, 36, 0.52)' : 'rgba(26, 48, 56, 0.60)';
             ctx.lineWidth = 1.0 / this.scale;
             for (let si = 0; si < ed.sandbars.length; si++) {
               const sb = ed.sandbars[si];

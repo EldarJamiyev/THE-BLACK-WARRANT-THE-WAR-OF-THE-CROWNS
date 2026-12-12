@@ -124,10 +124,10 @@ export function validateStrategicLocationGeography(s) {
 
   // 2. River & coastal port hydrology + directional water orientation
   const riverInfo = nearestMajorRiverInfo(s.x, s.y);
-  const findNearestSeaDist = (maxR = 76) => {
-    for (let r = 8; r <= maxR; r += 8) {
-      for (let i = 0; i < 16; i++) {
-        const th = (i / 16) * Math.PI * 2;
+  const findNearestSeaDist = (maxR = 60) => {
+    for (let r = 4; r <= maxR; r += 4) {
+      for (let i = 0; i < 24; i++) {
+        const th = (i / 24) * Math.PI * 2;
         if (!isLandCoordinate(s.x + Math.cos(th) * r, s.y + Math.sin(th) * r)) return r;
       }
     }
@@ -135,8 +135,9 @@ export function validateStrategicLocationGeography(s) {
   };
 
   if (terr === 'river_port') {
-    if (riverInfo.dist > 60) {
-      errors.push(`river_port too far from subdivided major river (${riverInfo.dist.toFixed(1)}px > 60px)`);
+    const maxRivPort = isCanon ? 60 : 34;
+    if (riverInfo.dist > maxRivPort) {
+      errors.push(`river_port too far from subdivided major river (${riverInfo.dist.toFixed(1)}px > ${maxRivPort}px)`);
     }
     if (s.waterAngleDeg != null && riverInfo.dist > 4) {
       let diff = Math.abs((((s.waterAngleDeg - riverInfo.riverAngleDeg) % 360) + 540) % 360 - 180);
@@ -149,16 +150,24 @@ export function validateStrategicLocationGeography(s) {
     terr === 'port' || terr === 'harbor' || s.tier === 'port' ||
     (!isCanon && /(harbor|haven|quay|dockyard|landing|cove|sound)\b/.test(nm))
   ) {
-    const cd = findNearestSeaDist(76);
-    if (cd > 76 && riverInfo.dist > 60) {
-      errors.push(`Port/harbor missing adjacent sea (>76px) or river (${riverInfo.dist.toFixed(0)}px)`);
+    const maxSeaDist = isCanon ? 48 : 42;
+    const maxRivDist = isCanon ? 48 : 34;
+    const cd = findNearestSeaDist(maxSeaDist);
+    if (cd > maxSeaDist && riverInfo.dist > maxRivDist) {
+      errors.push(`Port/harbor missing adjacent sea (>${maxSeaDist}px) or river (${riverInfo.dist.toFixed(0)}px)`);
     }
-    if (s.waterAngleDeg != null && cd <= 76) {
+    if (!isCanon && cd <= maxSeaDist) {
+      const portElev = sampleWorldElevation(s.x, s.y);
+      if (portElev > 0.13) {
+        errors.push(`Coastal port sits on elevated inland ridge (elev=${portElev.toFixed(3)} > 0.13)`);
+      }
+    }
+    if (s.waterAngleDeg != null && cd <= maxSeaDist) {
       let hitsSea = false;
       const baseRad = (s.waterAngleDeg * Math.PI) / 180;
       for (const offsetDeg of [0, -18, 18, -32, 32]) {
         const rad = baseRad + (offsetDeg * Math.PI) / 180;
-        for (let dist = 16; dist <= 96; dist += 12) {
+        for (let dist = 8; dist <= 96; dist += 8) {
           if (sampleWorldElevation(s.x + Math.cos(rad) * dist, s.y + Math.sin(rad) * dist) < -0.005) {
             hitsSea = true;
             break;
@@ -181,7 +190,7 @@ export function validateStrategicLocationGeography(s) {
   const isGeneratedRiverCrossing = !isCanon && s.tier === 'crossing' && !isPassOrStrait;
   const isRiverCrossing = isRiverCrossingName || isRiverCrossingTerrain || isGeneratedRiverCrossing;
   if (isRiverCrossing) {
-    const maxRiverDist = isCanon ? 85 : 65;
+    const maxRiverDist = isCanon ? 85 : 34;
     if (riverInfo.dist > maxRiverDist) {
       errors.push(`River bridge/ford/crossing missing major river (${riverInfo.dist.toFixed(1)}px > ${maxRiverDist}px)`);
     }
@@ -196,11 +205,11 @@ export function validateStrategicLocationGeography(s) {
 }
 
 function getCoastalShoreInfo(x, y) {
-  const radii = [24, 36, 48, 60];
+  const radii = [12, 20, 28, 38];
   for (let ri = 0; ri < radii.length; ri++) {
     const rad = radii[ri];
-    for (let k = 0; k < 16; k++) {
-      const ang = (k / 16) * Math.PI * 2;
+    for (let k = 0; k < 20; k++) {
+      const ang = (k / 20) * Math.PI * 2;
       const nx = x + Math.cos(ang) * rad;
       const ny = y + Math.sin(ang) * rad;
       if (nx < 0 || nx >= WORLD_WIDTH || ny < 0 || ny >= WORLD_HEIGHT) continue;
@@ -448,8 +457,10 @@ const SITE_KIND_SPECS = Object.freeze({
 });
 
 function inferTerrainSlug(polityId, x, y, elev, moisture, coastInfo, riverDist, kindKey) {
-  if (kindKey === 'port' && riverDist <= 42 && !coastInfo.isSeaCoast) return 'river_port';
-  if (coastInfo.isSeaCoast && elev < 0.14) return polityId === 'skeld' ? 'harbour_coast' : 'coastal_port';
+  if (kindKey === 'port' && riverDist <= 34 && !coastInfo.isSeaCoast) return 'river_port';
+  if (coastInfo.isSeaCoast && coastInfo.waterDistPx <= 38 && elev < 0.11) {
+    return polityId === 'skeld' ? 'harbour_coast' : 'coastal_port';
+  }
   if (elev > 0.50) return 'alpine_pass';
   if (polityId === 'skeld') return elev > 0.22 ? 'highland_mines' : 'sea_isle';
   if (polityId === 'steppe') return 'open_steppe';
@@ -474,13 +485,13 @@ function inferResources(kindKey, polityId, terrainSlug) {
 }
 
 function chooseSiteKind(polityId, x, y, elev, moisture, coastInfo, riverDist, rng) {
-  if (coastInfo.isSeaCoast && elev <= 0.18 && (polityId === 'skeld' || rng() < 0.48)) {
+  if (coastInfo.isSeaCoast && coastInfo.waterDistPx <= 38 && elev <= 0.11 && (polityId === 'skeld' || rng() < 0.48)) {
     return 'port';
   }
-  if (!coastInfo.isSeaCoast && riverDist <= 34 && (polityId === 'ordel' || rng() < 0.35)) {
+  if (!coastInfo.isSeaCoast && riverDist <= 32 && (polityId === 'ordel' || rng() < 0.35)) {
     return rng() < 0.5 ? 'port' : 'crossing';
   }
-  if (!coastInfo.isSeaCoast && riverDist <= 48 && rng() < 0.42) {
+  if (!coastInfo.isSeaCoast && riverDist <= 34 && rng() < 0.42) {
     return 'crossing';
   }
   if (elev > 0.48) {
@@ -493,7 +504,7 @@ function chooseSiteKind(polityId, x, y, elev, moisture, coastInfo, riverDist, rn
     const r = rng();
     if (r < 0.34) return 'fort';
     if (r < 0.56) return 'outpost';
-    if (r < 0.76 && riverDist <= 58) return 'crossing';
+    if (r < 0.76 && riverDist <= 32) return 'crossing';
     return 'village';
   }
   if (polityId === 'steppe') {
@@ -590,6 +601,64 @@ export function computeCalibratedDistanceKm(a, b, tier = 'road') {
   return Math.max(12, Math.round(px * KM_PER_WORLD_PX * detour));
 }
 
+function evalLocalEdgeCurve(a, b, edge, t) {
+  const clamped = Math.max(0, Math.min(1, t));
+  const wps = edge?.waypoints;
+  if (Array.isArray(wps) && wps.length > 0) {
+    const segs = [];
+    let sx = a.x;
+    let sy = a.y;
+    for (let i = 0; i < wps.length; i++) {
+      const curr = wps[i];
+      const next = i < wps.length - 1 ? wps[i + 1] : [b.x, b.y];
+      const ex = i < wps.length - 1 ? (curr[0] + next[0]) * 0.5 : b.x;
+      const ey = i < wps.length - 1 ? (curr[1] + next[1]) * 0.5 : b.y;
+      segs.push({ sx, sy, cx: curr[0], cy: curr[1], ex, ey });
+      sx = ex;
+      sy = ey;
+    }
+    const scaled = clamped * segs.length;
+    const idx = Math.min(segs.length - 1, Math.floor(scaled));
+    const lt = Math.max(0, Math.min(1, scaled - idx));
+    const s = segs[idx];
+    const it = 1 - lt;
+    return {
+      x: it * it * s.sx + 2 * it * lt * s.cx + lt * lt * s.ex,
+      y: it * it * s.sy + 2 * it * lt * s.cy + lt * lt * s.ey
+    };
+  }
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.max(1, Math.hypot(dx, dy));
+  const nx = -dy / len;
+  const ny = dx / len;
+  const offset = len * (edge?.curveBend ?? 0);
+  const cp1x = a.x + dx * 0.33 + nx * offset;
+  const cp1y = a.y + dy * 0.33 + ny * offset;
+  const cp2x = a.x + dx * 0.67 + nx * offset * 0.55;
+  const cp2y = a.y + dy * 0.67 + ny * offset * 0.55;
+  const u = 1 - clamped;
+  const tt = clamped * clamped;
+  const uu = u * u;
+  const uuu = uu * u;
+  const ttt = tt * clamped;
+  return {
+    x: uuu * a.x + 3 * uu * clamped * cp1x + 3 * u * tt * cp2x + ttt * b.x,
+    y: uuu * a.y + 3 * uu * clamped * cp1y + 3 * u * tt * cp2y + ttt * b.y
+  };
+}
+
+function countInteriorLandHits(a, b, waypoints = null, curveBend = 0) {
+  let bad = 0;
+  const edge = { waypoints, curveBend };
+  for (let i = 1; i < 32; i++) {
+    const pt = evalLocalEdgeCurve(a, b, edge, i / 32);
+    if (Math.hypot(pt.x - a.x, pt.y - a.y) <= 34 || Math.hypot(pt.x - b.x, pt.y - b.y) <= 34) continue;
+    if (sampleWorldElevation(pt.x, pt.y) >= 0.015) bad++;
+  }
+  return bad;
+}
+
 function classifyEdgeTerrain(a, b, polityA, polityB, curveBend = 0) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
@@ -603,22 +672,24 @@ function classifyEdgeTerrain(a, b, polityA, polityB, curveBend = 0) {
   const cp2y = a.y + dy * 0.67 + ny * offset * 0.55;
 
   let waterSamples = 0;
-  let highLandSamples = 0;
+  let landHitsOutsideHarbor = 0;
   let maxElev = -1;
-  for (let i = 1; i <= 11; i++) {
-    const t = i / 12;
+  for (let i = 1; i <= 23; i++) {
+    const t = i / 24;
     const u = 1 - t;
     const px = u * u * u * a.x + 3 * u * u * t * cp1x + 3 * u * t * t * cp2x + t * t * t * b.x;
     const py = u * u * u * a.y + 3 * u * u * t * cp1y + 3 * u * t * t * cp2y + t * t * t * b.y;
     const el = sampleWorldElevation(px, py);
     if (el < -0.008) waterSamples++;
-    if (el >= 0.045) highLandSamples++;
+    if (el >= 0.015 && Math.hypot(px - a.x, py - a.y) > 34 && Math.hypot(px - b.x, py - b.y) > 34) {
+      landHitsOutsideHarbor++;
+    }
     if (el > maxElev) maxElev = el;
   }
 
   if (waterSamples > 0) {
     const canMaritime = a.tier === 'port' || b.tier === 'port' || a.isPort || b.isPort || polityA === 'skeld' || polityB === 'skeld';
-    if (canMaritime && highLandSamples <= 1) {
+    if (canMaritime && landHitsOutsideHarbor === 0 && countInteriorLandHits(a, b, null, curveBend) === 0) {
       return { tier: 'sea', baseMovementCost: 0.92, winterPenalty: 1.48, capacity: 190 };
     }
     return null; // Never draw overland roads across water or sea lanes across dry land!
@@ -861,29 +932,85 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
       for (let i = 0; i < candidates.length && placedForPolity < quota; i++) {
         const cand = candidates[i];
         // Slight deterministic jitter within sample cell while remaining on land and inside polity
-        const jx = Math.min(WORLD_WIDTH - 20, Math.max(20, Math.round(cand.x + (rng() - 0.5) * 44)));
-        const jy = Math.min(WORLD_HEIGHT - 20, Math.max(20, Math.round(cand.y + (rng() - 0.5) * 44)));
-        const elev = sampleWorldElevation(jx, jy);
+        let jx = Math.min(WORLD_WIDTH - 20, Math.max(20, Math.round(cand.x + (rng() - 0.5) * 44)));
+        let jy = Math.min(WORLD_HEIGHT - 20, Math.max(20, Math.round(cand.y + (rng() - 0.5) * 44)));
+        let elev = sampleWorldElevation(jx, jy);
         if (elev < 0.028 || elev > 0.86) continue; // Solid land, below extreme impassable peaks
         if (!hasSolidLandFootprint(jx, jy, 24)) continue; // Prevent half-submerged cliff overhang
         if (isInsideGaramovEnclave(jx, jy)) continue; // Strict Garamov Domain canon sanctuary
         if (resolvePolityIdAt(jx, jy) !== pol.id) continue;
 
-        let tooClose = false;
-        for (let k = 0; k < existingCoords.length; k++) {
-          const dx = jx - existingCoords[k].x;
-          const dy = jy - existingCoords[k].y;
-          if (dx * dx + dy * dy < spacingSq) {
-            tooClose = true;
-            break;
+        const isSpaceFree = (tx, ty) => {
+          for (let k = 0; k < existingCoords.length; k++) {
+            const dx = tx - existingCoords[k].x;
+            const dy = ty - existingCoords[k].y;
+            if (dx * dx + dy * dy < spacingSq) return false;
+          }
+          return true;
+        };
+        if (!isSpaceFree(jx, jy)) continue;
+
+        let moisture = sampleWorldMoisture(jx, jy);
+        let coastInfo = getCoastalShoreInfo(jx, jy);
+        let riverInfo = nearestMajorRiverInfo(jx, jy);
+        let kindKey = chooseSiteKind(pol.id, jx, jy, elev, moisture, coastInfo, riverInfo.dist, rng);
+
+        // Snap generated waterfront ports & river crossings cleanly onto true shorelines / riverbanks
+        if (kindKey === 'port' && coastInfo.isSeaCoast) {
+          let snapped = false;
+          const baseRad = ((coastInfo.waterAngleDeg ?? 0) * Math.PI) / 180;
+          for (const dAng of [0, -0.35, 0.35]) {
+            const ang = baseRad + dAng;
+            for (let step = 8; step <= 32; step += 8) {
+              const sx = Math.min(WORLD_WIDTH - 20, Math.max(20, Math.round(jx + Math.cos(ang) * step)));
+              const sy = Math.min(WORLD_HEIGHT - 20, Math.max(20, Math.round(jy + Math.sin(ang) * step)));
+              const sel = sampleWorldElevation(sx, sy);
+              if (sel < 0.015 || sel > 0.105) continue;
+              if (!hasSolidLandFootprint(sx, sy, 18)) continue;
+              if (isInsideGaramovEnclave(sx, sy) || resolvePolityIdAt(sx, sy) !== pol.id) continue;
+              const sCoast = getCoastalShoreInfo(sx, sy);
+              if (!sCoast.isSeaCoast || sCoast.waterDistPx > 28) continue;
+              if (!isSpaceFree(sx, sy)) continue;
+              jx = sx; jy = sy; elev = sel;
+              moisture = sampleWorldMoisture(jx, jy);
+              coastInfo = sCoast;
+              riverInfo = nearestMajorRiverInfo(jx, jy);
+              snapped = true;
+              break;
+            }
+            if (snapped) break;
+          }
+          if (!coastInfo.isSeaCoast || coastInfo.waterDistPx > 38 || elev > 0.11) {
+            kindKey = pol.id === 'skeld' ? 'village' : 'outpost';
+          }
+        } else if ((kindKey === 'crossing' || (kindKey === 'port' && !coastInfo.isSeaCoast)) && riverInfo.closestPoint) {
+          if (riverInfo.dist > 22) {
+            const ang = Math.atan2(riverInfo.closestPoint.y - jy, riverInfo.closestPoint.x - jx);
+            const pull = Math.max(0, riverInfo.dist - 12);
+            const sx = Math.min(WORLD_WIDTH - 20, Math.max(20, Math.round(jx + Math.cos(ang) * pull)));
+            const sy = Math.min(WORLD_HEIGHT - 20, Math.max(20, Math.round(jy + Math.sin(ang) * pull)));
+            const sel = sampleWorldElevation(sx, sy);
+            if (
+              sel >= 0.020 && sel <= 0.80 &&
+              hasSolidLandFootprint(sx, sy, 20) &&
+              !isInsideGaramovEnclave(sx, sy) &&
+              resolvePolityIdAt(sx, sy) === pol.id &&
+              isSpaceFree(sx, sy)
+            ) {
+              const sRiv = nearestMajorRiverInfo(sx, sy);
+              if (sRiv.dist <= 30) {
+                jx = sx; jy = sy; elev = sel;
+                moisture = sampleWorldMoisture(jx, jy);
+                coastInfo = getCoastalShoreInfo(jx, jy);
+                riverInfo = sRiv;
+              }
+            }
+          }
+          if (riverInfo.dist > 34) {
+            kindKey = pol.id === 'steppe' ? 'trade_post' : 'village';
           }
         }
-        if (tooClose) continue;
 
-        const moisture = sampleWorldMoisture(jx, jy);
-        const coastInfo = getCoastalShoreInfo(jx, jy);
-        const riverInfo = nearestMajorRiverInfo(jx, jy);
-        const kindKey = chooseSiteKind(pol.id, jx, jy, elev, moisture, coastInfo, riverInfo.dist, rng);
         const spec = SITE_KIND_SPECS[kindKey];
         const reg = resolveRegionForCoord(pol.id, jx, jy);
         const cnt = resolveCountyForCoord(pol.id, jx, jy);
@@ -891,8 +1018,8 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
 
         // Geography-locked unique cultural name: never stick sea-port or river-ford suffixes on dry inland dirt!
         const allowedSuffixes = palette.suffixes.filter(sf => {
-          if (COASTAL_SUFFIX_RE.test(sf)) return coastInfo.isSeaCoast && elev <= 0.22;
-          if (RIVER_SUFFIX_RE.test(sf)) return riverInfo.dist <= 60;
+          if (COASTAL_SUFFIX_RE.test(sf)) return coastInfo.isSeaCoast && coastInfo.waterDistPx <= 38 && elev <= 0.11;
+          if (RIVER_SUFFIX_RE.test(sf)) return riverInfo.dist <= 34;
           return true;
         });
         const suffixPool = allowedSuffixes.length ? allowedSuffixes : SAFE_LAND_FALLBACK_SUFFIXES;
@@ -1048,6 +1175,158 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
     return out;
   };
 
+  // 40px continental water grid for zero-land-crossing maritime A* + line-of-sight smoothing
+  const WCELL = 40;
+  const WGW = Math.ceil(WORLD_WIDTH / WCELL);
+  const WGH = Math.ceil(WORLD_HEIGHT / WCELL);
+  const waterGrid = new Uint8Array(WGW * WGH);
+  for (let gy = 0; gy < WGH; gy++) {
+    const wy = gy * WCELL + WCELL * 0.5;
+    for (let gx = 0; gx < WGW; gx++) {
+      const wx = gx * WCELL + WCELL * 0.5;
+      const ok = sampleWorldElevation(wx, wy) < -0.010 &&
+        sampleWorldElevation(wx - 14, wy) < -0.004 &&
+        sampleWorldElevation(wx + 14, wy) < -0.004 &&
+        sampleWorldElevation(wx, wy - 14) < -0.004 &&
+        sampleWorldElevation(wx, wy + 14) < -0.004;
+      waterGrid[gy * WGW + gx] = ok ? 1 : 0;
+    }
+  }
+
+  const findNearestWaterCell = (x, y) => {
+    const cx = Math.floor(x / WCELL);
+    const cy = Math.floor(y / WCELL);
+    let best = null;
+    let bestD2 = Infinity;
+    for (let r = 0; r <= 7; r++) {
+      for (let dy = -r; dy <= r; dy++) {
+        for (let dx = -r; dx <= r; dx++) {
+          const gx = cx + dx;
+          const gy = cy + dy;
+          if (gx < 0 || gx >= WGW || gy < 0 || gy >= WGH) continue;
+          if (waterGrid[gy * WGW + gx]) {
+            const wx = gx * WCELL + WCELL * 0.5;
+            const wy = gy * WCELL + WCELL * 0.5;
+            const d2 = (wx - x) ** 2 + (wy - y) ** 2;
+            if (d2 < bestD2) { bestD2 = d2; best = [gx, gy]; }
+          }
+        }
+      }
+      if (best) return best;
+    }
+    return null;
+  };
+
+  const losWater = (p0, p1) => {
+    const dist = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+    const steps = Math.max(8, Math.ceil(dist / 16));
+    for (let k = 1; k < steps; k++) {
+      const t = k / steps;
+      const qx = p0[0] + (p1[0] - p0[0]) * t;
+      const qy = p0[1] + (p1[1] - p0[1]) * t;
+      if (sampleWorldElevation(qx, qy) >= -0.006) return false;
+    }
+    return true;
+  };
+
+  const gScore = new Float32Array(WGW * WGH);
+  const parent = new Int32Array(WGW * WGH);
+  const closed = new Uint8Array(WGW * WGH);
+  const wDirs = [[-1, 0, 1], [1, 0, 1], [0, -1, 1], [0, 1, 1], [-1, -1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [1, 1, 1.414]];
+
+  const findWaterRouteWaypoints = (a, b) => {
+    if (countInteriorLandHits(a, b, null, 0) === 0) return [];
+    const sc = findNearestWaterCell(a.x, a.y);
+    const ec = findNearestWaterCell(b.x, b.y);
+    if (!sc || !ec) return null;
+    const startIdx = sc[1] * WGW + sc[0];
+    const endIdx = ec[1] * WGW + ec[0];
+    gScore.fill(Infinity);
+    parent.fill(-1);
+    closed.fill(0);
+    gScore[startIdx] = 0;
+
+    const heap = [{ idx: startIdx, f: Math.hypot(ec[0] - sc[0], ec[1] - sc[1]) }];
+    const hPush = (n) => {
+      heap.push(n);
+      let i = heap.length - 1;
+      while (i > 0) {
+        const p = (i - 1) >> 1;
+        if (heap[p].f <= heap[i].f) break;
+        const tmp = heap[p]; heap[p] = heap[i]; heap[i] = tmp;
+        i = p;
+      }
+    };
+    const hPop = () => {
+      const top = heap[0];
+      const last = heap.pop();
+      if (heap.length) {
+        heap[0] = last;
+        let i = 0;
+        while (true) {
+          let l = 2 * i + 1;
+          let r = l + 1;
+          let sm = i;
+          if (l < heap.length && heap[l].f < heap[sm].f) sm = l;
+          if (r < heap.length && heap[r].f < heap[sm].f) sm = r;
+          if (sm === i) break;
+          const tmp = heap[i]; heap[i] = heap[sm]; heap[sm] = tmp;
+          i = sm;
+        }
+      }
+      return top;
+    };
+
+    let found = false;
+    let expanded = 0;
+    while (heap.length && expanded < 28000) {
+      const cur = hPop();
+      if (cur.idx === endIdx) { found = true; break; }
+      if (closed[cur.idx]) continue;
+      closed[cur.idx] = 1;
+      expanded++;
+      const cx = cur.idx % WGW;
+      const cy = (cur.idx / WGW) | 0;
+      for (let di = 0; di < wDirs.length; di++) {
+        const nx = cx + wDirs[di][0];
+        const ny = cy + wDirs[di][1];
+        if (nx < 0 || nx >= WGW || ny < 0 || ny >= WGH) continue;
+        const ni = ny * WGW + nx;
+        if (!waterGrid[ni] || closed[ni]) continue;
+        const ng = gScore[cur.idx] + wDirs[di][2];
+        if (ng < gScore[ni]) {
+          gScore[ni] = ng;
+          parent[ni] = cur.idx;
+          hPush({ idx: ni, f: ng + Math.hypot(ec[0] - nx, ec[1] - ny) });
+        }
+      }
+    }
+    if (!found) return null;
+    const raw = [];
+    let c = endIdx;
+    while (c !== -1) {
+      raw.push([Math.round((c % WGW) * WCELL + WCELL * 0.5), Math.round(((c / WGW) | 0) * WCELL + WCELL * 0.5)]);
+      c = parent[c];
+    }
+    raw.reverse();
+    const pulled = [raw[0]];
+    let idx = 0;
+    while (idx < raw.length - 1) {
+      let next = raw.length - 1;
+      while (next > idx + 1 && !losWater(raw[idx], raw[next])) next--;
+      pulled.push(raw[next]);
+      idx = next;
+    }
+    if (countInteriorLandHits(a, b, pulled, 0) === 0) return pulled;
+    // Fallback: denser raw waypoints so quadratic midpoint smoothing hugs narrow channels cleanly
+    const dense = [];
+    for (let i = 0; i < raw.length; i += 2) dense.push(raw[i]);
+    if (dense[dense.length - 1] !== raw[raw.length - 1]) dense.push(raw[raw.length - 1]);
+    if (countInteriorLandHits(a, b, dense, 0) === 0) return dense;
+    if (countInteriorLandHits(a, b, raw, 0) === 0) return raw;
+    return null;
+  };
+
   let routeSeq = 1;
   const tryAddRoute = (a, b, forceMaritime = false) => {
     if (!a || !b || a.id === b.id) return false;
@@ -1068,53 +1347,12 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
     }
     let waypoints = undefined;
     if (!terrainMeta) {
-      if (forceMaritime || a.polityId === 'skeld' || b.polityId === 'skeld') {
-        // Check single and paired offshore ocean waypoints avoiding island ridges
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const len = Math.max(1, Math.hypot(dx, dy));
-        const nx = -dy / len;
-        const ny = dx / len;
-        let bestWps = null;
-        let bestScore = Infinity;
-        const scorePoly = (pts) => {
-          let hits = 0;
-          for (let si = 0; si < pts.length - 1; si++) {
-            const p0 = pts[si], p1 = pts[si + 1];
-            for (let k = 1; k <= 10; k++) {
-              const t = k / 11;
-              const qx = p0[0] + (p1[0] - p0[0]) * t;
-              const qy = p0[1] + (p1[1] - p0[1]) * t;
-              if (Math.hypot(qx - a.x, qy - a.y) < 96 || Math.hypot(qx - b.x, qy - b.y) < 96) continue;
-              const el = sampleWorldElevation(qx, qy);
-              if (el >= 0.03) hits += 10;
-              else if (el >= -0.01) hits += 2;
-            }
-          }
-          return hits;
-        };
-        for (const sgn of [1, -1]) {
-          for (const mult of [0.28, 0.55, 0.85, 1.2]) {
-            const wx = Math.round((a.x + b.x) * 0.5 + nx * len * mult * sgn);
-            const wy = Math.round((a.y + b.y) * 0.5 + ny * len * mult * sgn);
-            if (wx < 120 || wx > WORLD_WIDTH - 120 || wy < 120 || wy > WORLD_HEIGHT - 120) continue;
-            if (sampleWorldElevation(wx, wy) >= -0.015) continue;
-            const sc = scorePoly([[a.x, a.y], [wx, wy], [b.x, b.y]]);
-            if (sc < bestScore) { bestScore = sc; bestWps = [[wx, wy]]; }
-          }
-          if (bestScore > 0) {
-            for (const mult of [0.42, 0.78, 1.18]) {
-              const w1x = Math.round(a.x + dx * 0.28 + nx * len * mult * sgn);
-              const w1y = Math.round(a.y + dy * 0.28 + ny * len * mult * sgn);
-              const w2x = Math.round(a.x + dx * 0.72 + nx * len * mult * sgn);
-              const w2y = Math.round(a.y + dy * 0.72 + ny * len * mult * sgn);
-              if (sampleWorldElevation(w1x, w1y) >= -0.015 || sampleWorldElevation(w2x, w2y) >= -0.015) continue;
-              const sc = scorePoly([[a.x, a.y], [w1x, w1y], [w2x, w2y], [b.x, b.y]]);
-              if (sc < bestScore) { bestScore = sc; bestWps = [[w1x, w1y], [w2x, w2y]]; }
-            }
-          }
-        }
-        if (bestWps) waypoints = bestWps;
+      const canMaritime = forceMaritime || a.tier === 'port' || b.tier === 'port' || a.isPort || b.isPort || a.polityId === 'skeld' || b.polityId === 'skeld';
+      if (canMaritime) {
+        const wps = findWaterRouteWaypoints(a, b);
+        if (wps === null) return false; // Never emit an unverified sea route that cuts across dry land
+        if (wps.length > 0) waypoints = wps;
+        chosenBend = 0;
         terrainMeta = { tier: 'sea', baseMovementCost: 0.95, winterPenalty: 1.5, capacity: 165 };
       } else {
         return false;
@@ -1171,20 +1409,33 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
       return du - dv;
     });
 
+    const targetLinks = (g.tier === 'town' || g.tier === 'fort' || g.tier === 'port') ? 3 : 2;
     let added = 0;
-    for (let i = 0; i < nearby.length && added < 2; i++) {
+    for (let i = 0; i < nearby.length && added < targetLinks; i++) {
       const cand = nearby[i];
-      if ((degree.get(cand.id) || 0) >= 7 && !cand.isCanonical) continue;
+      if ((degree.get(cand.id) || 0) >= 8 && !cand.isCanonical) continue;
       if (tryAddRoute(g, cand, false)) {
         bumpDeg(g.id, cand.id);
         added++;
       }
     }
+    // Second pass relaxing degree cap if fewer than 2 connections were established
+    if (added < 2 && nearby.length > 0) {
+      for (let i = 0; i < nearby.length && added < 2; i++) {
+        const cand = nearby[i];
+        if (tryAddRoute(g, cand, added === 0)) {
+          bumpDeg(g.id, cand.id);
+          added++;
+        }
+      }
+    }
     // Guarantee every generated node connects to at least 1 canonical/mainland anchor (using maritime ferry if on island)
     if (added === 0 && nearby.length > 0) {
-      if (tryAddRoute(g, nearby[0], true)) {
-        bumpDeg(g.id, nearby[0].id);
-        added++;
+      for (let i = 0; i < nearby.length && added === 0; i++) {
+        if (tryAddRoute(g, nearby[i], true)) {
+          bumpDeg(g.id, nearby[i].id);
+          added++;
+        }
       }
     }
   }
@@ -1219,21 +1470,21 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
   const reachableList = [...visited].map(id => navigableById.get(id)).filter(n => n && !n.isDomainInterior);
   for (const g of generatedLocations) {
     if (visited.has(g.id)) continue;
-    // Find nearest already-connected non-domain node
-    let best = null;
-    let bestD2 = Infinity;
-    for (let i = 0; i < reachableList.length; i++) {
-      const r = reachableList[i];
-      const d2 = (r.x - g.x) ** 2 + (r.y - g.y) ** 2;
-      if (d2 < bestD2) {
-        bestD2 = d2;
-        best = r;
+    const sortedTargets = reachableList
+      .map(r => ({ r, d2: (r.x - g.x) ** 2 + (r.y - g.y) ** 2 }))
+      .sort((u, v) => u.d2 - v.d2);
+    let bridged = null;
+    for (let i = 0; i < Math.min(24, sortedTargets.length); i++) {
+      const cand = sortedTargets[i].r;
+      if (tryAddRoute(g, cand, true)) {
+        bridged = cand;
+        break;
       }
     }
-    if (best && tryAddRoute(g, best, true)) {
+    if (bridged) {
       // Flood-fill newly connected component
-      adjCheck.get(g.id).push(best.id);
-      adjCheck.get(best.id).push(g.id);
+      adjCheck.get(g.id).push(bridged.id);
+      adjCheck.get(bridged.id).push(g.id);
       const subQ = [g.id];
       visited.add(g.id);
       for (let h = 0; h < subQ.length; h++) {

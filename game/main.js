@@ -560,6 +560,12 @@ class BlackWarrantApp {
       e.currentTarget.classList.toggle('active', muted);
     });
 
+    document.getElementById('btnQuickSave')?.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      audio.playClick();
+      this.quickSave();
+    });
+
     document.getElementById('btnMenuPause').addEventListener('click', (e) => {
       e.currentTarget.blur();
       this.togglePauseModal();
@@ -2531,13 +2537,16 @@ class BlackWarrantApp {
   async openAISettingsModal(testResult = null) {
     this.activeSettlement = null;
     this.activeParley = null;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderAISettingsModalHTML(getGeminiBridgeStatus(), getAIEngineSettings(), testResult);
+    backdrop.classList.add('open');
     await Promise.all([
       probeLiveCognitiveProxy().catch(() => {}),
       voiceNarrator.probeTtsStatus().catch(() => {})
     ]);
-    const backdrop = document.getElementById('modalBackdrop');
-    backdrop.innerHTML = renderAISettingsModalHTML(getGeminiBridgeStatus(), getAIEngineSettings(), testResult);
-    backdrop.classList.add('open');
+    if (backdrop.classList.contains('open') && backdrop.querySelector('[data-action="test-ai-connection"]')) {
+      backdrop.innerHTML = renderAISettingsModalHTML(getGeminiBridgeStatus(), getAIEngineSettings(), testResult);
+    }
   }
 
   openChronicleBookModal(opts = {}) {

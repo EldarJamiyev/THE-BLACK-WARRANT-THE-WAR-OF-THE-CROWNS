@@ -9687,5 +9687,67 @@ test('183. Governed Living Continent V: Selectors, Location Dossier, Settlement 
   assert.ok(offlineReply.text.length > 30);
 });
 
+test('184. Interactive Crest Tooltips (Troop Composition & Dynastic History) & Quick-Save Controls', async () => {
+  const fs = await import('node:fs');
+  const indexHtml = fs.readFileSync('index.html', 'utf8');
+  const gameHtml = fs.readFileSync('game.html', 'utf8');
+  const mainJs = fs.readFileSync('game/main.js', 'utf8');
+
+  assert.ok(indexHtml.includes('id="crestTooltip"'), 'Landing page must define #crestTooltip');
+  assert.ok(indexHtml.includes('id="quickSaveBtn"'), 'Landing page must define #quickSaveBtn');
+  assert.ok(indexHtml.includes('id="quickSaveStatus"'), 'Landing page must define #quickSaveStatus');
+  assert.ok(indexHtml.includes('troopComposition') && indexHtml.includes('dynasticHistory'), 'Polity crest metadata must include troopComposition and dynasticHistory');
+  for (const pid of ['garamov_domain', 'garam', 'ashen', 'steppe', 'avarran', 'ordel', 'skeld', 'thornwald', 'valedorn']) {
+    assert.ok(indexHtml.includes(`${pid}:`), `Missing crest tooltip metadata entry for polity ${pid}`);
+  }
+  assert.ok(gameHtml.includes('id="btnQuickSave"'), 'Campaign HUD must expose #btnQuickSave button');
+  assert.ok(mainJs.includes('async quickSave()'), 'GameApp must implement async quickSave()');
+});
+
+test('185. Continental World Integrity: Strict Coastal/River Placement & 0-Land-Hit Sea Routes across 1,080 Nodes & 2,110+ Routes', async () => {
+  const { buildExpandedWorldRegistry, validateStrategicLocationGeography } = await import('../game/world-expansion.js');
+  const { sampleEdgeCurve } = await import('../game/province-graph.js');
+  const { sampleWorldElevation } = await import('../game/world-scale-manifest.js');
+  const { CANON_SETTLEMENTS } = await import('../game/canon-data.js');
+  const { GAZETTEER_LOCATIONS } = await import('../game/world-gazetteer.js');
+
+  const world = buildExpandedWorldRegistry();
+  assert.equal(world.allNavigableLocations.length, 1080);
+  assert.ok(world.allRoutes.length >= 2110);
+
+  for (const s of world.allNavigableLocations) {
+    const res = validateStrategicLocationGeography(s);
+    assert.equal(res.valid, true, `Geographic check failed for ${s.id}: ${res.errors.join('; ')}`);
+  }
+
+  for (const e of world.allRoutes) {
+    const a = world.navigableById.get(e.from);
+    const b = world.navigableById.get(e.to);
+    const tier = e.tier || e.terrain || 'road';
+    const isSea = tier === 'sea' || tier === 'maritime' || e.terrain === 'sea' || e.terrain === 'maritime';
+    let seaPts = 0;
+    for (let i = 1; i <= 31; i++) {
+      const pt = sampleEdgeCurve(a, b, e, i / 32);
+      if (Math.hypot(pt.x - a.x, pt.y - a.y) < 34 || Math.hypot(pt.x - b.x, pt.y - b.y) < 34) continue;
+      const elev = sampleWorldElevation(pt.x, pt.y);
+      if (isSea) {
+        assert.ok(elev < 0.015, `Sea route ${e.id || a.id + '->' + b.id} cuts dry land (${elev.toFixed(3)}) at (${Math.round(pt.x)},${Math.round(pt.y)})`);
+      } else if (elev < -0.025) {
+        seaPts++;
+      }
+    }
+    assert.ok(seaPts < 2, `Land route ${e.id || a.id + '->' + b.id} (${tier}) crosses open sea (${seaPts} samples)`);
+  }
+
+  // Canonical shore sync checks
+  const krakens = CANON_SETTLEMENTS.find(s => s.id === 'krakens_reach');
+  const krakensGaz = GAZETTEER_LOCATIONS.find(s => s.id === 'krakens_reach');
+  assert.equal(krakens.x, krakensGaz.x);
+  assert.equal(krakens.y, krakensGaz.y);
+  const willow = GAZETTEER_LOCATIONS.find(s => s.id === 'willowbend');
+  assert.ok(validateStrategicLocationGeography(willow).valid, 'Willowbend river_port must sit cleanly on river bank');
+});
+
+
 
 

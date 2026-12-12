@@ -61,8 +61,19 @@
     .faction-choice{width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-left:4px solid transparent;border-radius:6px;background:#161a23;color:var(--ink);cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:10px;transition:border-color 150ms ease,background 150ms ease,transform 150ms ease}
     .faction-choice:hover{background:#1d222e;transform:translateX(2px)}
     .faction-choice[aria-selected="true"]{background:#231f17;border-color:#d4b36e90;color:#f7e8c1}
-    .faction-crest-wrap{width:28px;height:30px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+    .faction-crest-wrap{position:relative;width:28px;height:30px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;cursor:help;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));transition:transform 150ms cubic-bezier(.22,1,.36,1),filter 150ms ease,box-shadow 150ms ease}
+    .faction-crest-wrap:hover,.faction-crest-wrap:focus-visible{transform:scale(1.12);filter:drop-shadow(0 0 8px rgba(226,194,120,.58));outline:1px solid rgba(241,223,178,.72);outline-offset:2px}
     .faction-crest-svg{width:26px;height:28px;display:block}
+    .crest-tooltip{position:absolute;z-index:40;width:min(330px,calc(100vw - 44px));padding:11px 13px;border:1px solid #d4b36eb5;border-radius:8px;background:linear-gradient(160deg,#181c28fa,#0e1118fa);box-shadow:0 18px 44px rgba(0,0,0,.85),0 0 18px rgba(212,179,110,.18);color:var(--ink);font-size:12px;line-height:1.48;pointer-events:none;opacity:0;transform:translateY(4px) scale(.98);transition:opacity 140ms ease,transform 140ms cubic-bezier(.22,1,.36,1)}
+    .crest-tooltip.visible{opacity:1;transform:translateY(0) scale(1)}
+    .crest-tooltip-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:6px;margin-bottom:7px;border-bottom:1px solid rgba(212,179,110,.28)}
+    .crest-tooltip-head strong{font:700 13.5px Georgia,"Times New Roman",serif;color:#f5e4b8}
+    .crest-tooltip-head span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+    .crest-tooltip-block{margin-top:6px}
+    .crest-tooltip-block em{display:block;font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:2px}
+    .crest-tooltip-block p{margin:0;color:#d6d0c4;font-size:11.8px;line-height:1.45}
+    .quick-save-status{margin-top:10px;min-height:18px;font-size:12px;color:#e5c67d}
+    .quick-save-status.error{color:#f09c94}
     .faction-choice-copy{min-width:0;flex:1}
     .faction-choice strong{display:block;font:14px Georgia,"Times New Roman",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .faction-choice small{display:block;font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -181,9 +192,11 @@
       <a class="primary" href="./game.html">Play 2D Campaign ▸</a>
       <button type="button" id="openFactionModalBtn" class="btn-secondary">Inspect Factions &amp; Bonuses</button>
       <button type="button" id="openLoreGlossaryBtn" class="btn-secondary">Lore Index &amp; Glossary</button>
+      <button type="button" id="quickSaveBtn" class="btn-secondary" title="Save campaign state to Quick Save slot">Quick Save</button>
       <a class="secondary" href="./game.html?chronicle=1">Read Book I Novel</a>
       <a class="secondary" href="./black_warrant_fandom_ultimate.html">Enter Lore Archive ↗</a>
     </div>
+    <div id="quickSaveStatus" class="quick-save-status" role="status" aria-live="polite"></div>
   </main>
 
   <!-- Interactive Faction Selector Modal + Integrated Lore Index & Searchable Glossary Drawer -->
@@ -239,6 +252,7 @@
           <a id="launchFactionCampaignLink" class="primary" href="./game.html?autostart=1&faction=garamov_domain">Launch 2D Campaign ▸</a>
         </div>
       </footer>
+      <div id="crestTooltip" class="crest-tooltip" role="tooltip" aria-hidden="true"></div>
     </section>
   </div>
 
@@ -252,6 +266,8 @@
       formatArtUrl
     } from './game/canon-data.js';
     import { audio } from './game/audio.js';
+    import { saveGameSlot, loadGameSlot } from './game/storage.js';
+    import { GameSimulation } from './game/engine-core.js';
 
     const FACTION_DOSSIER_LORE = {
       garamov_domain: {
@@ -527,68 +543,96 @@
         field: '#171922',
         trim: '#e2c278',
         label: 'Black Warrant Wolf & Frontier Pillar',
+        troopComposition: '200 active Black Banner cadre at Blackthorne Keep; 5×160 sworn companies (1,000 total) + 700 Domain garrison infantry & mountain scouts.',
+        dynasticHistory: 'House Garamov holds sovereign Compact autonomy under the Black Warrant across 18,240 km² and 565 km of closed frontier, led by Grand Duke Eldar Garamov with Grand Duchess Aliya Jamiyeva as Standing Regent.',
         charge: '<path d="M12 5.4l2.1 2.9 2.3-1.2-.5 3.6 1.5 2.4-2.5 1.8L12 18.8l-2.9-3.9-2.5-1.8 1.5-2.4-.5-3.6 2.3 1.2L12 5.4z" fill="#e2c278"/><path d="M12 8.2v8.4M9.5 11.4h5" stroke="#171922" stroke-width="1.35" stroke-linecap="round"/>'
       },
       garam: {
         field: '#1c2f44',
         trim: '#c9d7e6',
         label: 'Monolith Iron Peaks',
+        troopComposition: '26,000–32,000 heavy wolf-banner infantry, frost-hardened Monolith shieldwalls, spear levees & noble winter lance escorts.',
+        dynasticHistory: 'Northern royal line of House Garam reigning from Rimegard beneath King Rovan III, guarding the 300-mile Monolith defense zone by timber-sledge logistics and winter tribute.',
         charge: '<path d="M5.5 17.8L9.6 10l2.4 3.4 2.8-5 3.7 9.4z" fill="#d8e4f0"/><path d="M5.5 17.8h13" stroke="#96b3cf" stroke-width="1.4"/><circle cx="12" cy="7.2" r="1.5" fill="#e2c278"/>'
       },
       ashen: {
         field: '#3a1717',
         trim: '#e4985a',
         label: 'Ashen Anvil & Ember Crown',
+        troopComposition: '46,000 standing imperial soldiers: salaried iron-plate legionary cohorts, Aurevannis siege engineers, crossbow batteries & supply trains.',
+        dynasticHistory: 'House Varkhan reigns from Aurevannis under Emperor Darius Varkhan, uniting bureaucratic Quillspire ledgers with an unbroken succession of disciplined southern conquest.',
         charge: '<path d="M6.8 11.2h10.4l-1.5 2.6h-1.8v2.6h2.2v1.6H7.9v-1.6h2.2v-2.6H8.3l-1.5-2.6z" fill="#e6b07a"/><path d="M8.5 9.6L10.3 6.8 12 8.9 13.7 6.8 15.5 9.6z" fill="#f27f3d"/>'
       },
       steppe: {
         field: '#423018',
         trim: '#e6c373',
         label: 'Steppe Crescent & Twin Sabers',
+        troopComposition: '19,000 mounted steppe warriors: composite horse archers, armored lancer guards & vast Ordu-Tengir remount herds.',
+        dynasticHistory: 'The Temur Khaganate rules the federated clans from Ordu-Tengir under Great Khan Arslan Temur, binding pasture confederacies by blood-reciprocity and mobility.',
         charge: '<path d="M15.6 7.5a4.8 4.8 0 1 0 0 8.8 3.9 3.9 0 1 1 0-8.8z" fill="#f0d284"/><path d="M7.8 18.2L16.5 8.2M16.2 18.2L7.5 8.2" stroke="#d8b464" stroke-width="1.35" stroke-linecap="round"/>'
       },
       avarran: {
         field: '#13344a',
         trim: '#7ad0e0',
         label: 'Avarran Trident & Sea Wave',
+        troopComposition: '21,000 highland garrison footmen, granite pass arbalests, beacon wardens & coastal fleet detachments.',
+        dynasticHistory: 'House Avarenne governs the western passes and coastal cliffs under Empress Yseld Avarenne, preserving centuries of fortress charters above the Grey Pass.',
         charge: '<path d="M12 6.2v11.6M8.6 8.2v2.9c0 1.5 1.5 2.4 3.4 2.4s3.4-.9 3.4-2.4V8.2" fill="none" stroke="#e4c678" stroke-width="1.55" stroke-linecap="round"/><path d="M6.2 17.6c1.5-1.1 3-1.1 4.4 0 1.4 1.1 2.9 1.1 4.4 0 1.4-1.1 2.3-1.1 2.8-.6" fill="none" stroke="#85d7e8" stroke-width="1.45" stroke-linecap="round"/>'
       },
       ordel: {
         field: '#362d1b',
         trim: '#f4dc95',
         label: 'Ordelian Sunburst & Scales',
+        troopComposition: '24,000 river levies, armoured barge-escort pikemen, lock-gate wardens & silver-contracted mercenary companies.',
+        dynasticHistory: 'Empress Talia Ordel descends from the charter-lords of Tiravel who sealed river locks and grain-credit syndicates into the richest mercantile crown on the continent.',
         charge: '<circle cx="12" cy="9.4" r="2.7" fill="#f5d87e"/><path d="M12 4.8v1.5M12 12.6v5.4M7.4 9.4h1.4M15.2 9.4h1.4M8.5 14.5h7" stroke="#f5d87e" stroke-width="1.35" stroke-linecap="round"/><path d="M8.5 14.5l-1.5 2.7h3zM15.5 14.5l-1.5 2.7h3z" fill="#d9bb6c"/>'
       },
       skeld: {
         field: '#1f3038',
         trim: '#b8ced9',
         label: 'Skeld Crossed Axes',
+        troopComposition: '19,000 naval & amphibious fighters: Kraken longship crews, storm-coast boarding huscarls & archipelago harbour garrisons.',
+        dynasticHistory: 'Sea-Empress Ysra Hald leads the maritime sea-kings of Kraken’s Reach, tracing blood-oaths back to the First Compact sea-captains who broke blockade fleets.',
         charge: '<path d="M7.2 17.8L16.8 7.6M16.8 17.8L7.2 7.6" stroke="#d4e2ea" stroke-width="1.65" stroke-linecap="round"/><path d="M7.4 7.5c2.2-.8 3.2.5 2.6 2.5L7.4 7.5zm9.2 0c-2.2-.8-3.2.5-2.6 2.5l2.6-2.5z" fill="#e2c278"/>'
       },
       thornwald: {
         field: '#1a3624',
         trim: '#a9d48d',
         label: 'Thornwald Crowned Antlers',
+        troopComposition: '27,000 forest militia, longbow ranger companies, road-warden skirmishers & hearth-oath clan levies.',
+        dynasticHistory: 'Empress Maelin Thornhart holds the woodland crown of Thornhall through unbroken timberland hearth-law and ancient guest-right treaties.',
         charge: '<path d="M12 18.2v-5.6m0 0c-2.4-.7-4.1-2.6-4.5-5.3m4.5 5.3c2.4-.7 4.1-2.6 4.5-5.3M8.9 9.7L7 8.5m8.1 1.2l1.9-1.2" fill="none" stroke="#e4cf8b" stroke-width="1.45" stroke-linecap="round"/><circle cx="12" cy="8.1" r="1.4" fill="#9fd383"/>'
       },
       valedorn: {
         field: '#4a1824',
         trim: '#f3d078',
         label: 'Lion Crown of Valedorn',
+        troopComposition: '12,000 High Capital crown guards, Lion Square halberdiers, customs-house patrols & heraldic courier escorts.',
+        dynasticHistory: 'Seat of the High Throne of All Crowns following King Aldric III’s death; disputed among five claimants requiring 4 of 7 Electors for lawful coronation.',
         charge: '<path d="M6.4 15.8L7.6 9.3l2.6 2.6L12 7.6l1.8 4.3 2.6-2.6 1.2 6.5z" fill="#f3d078"/><rect x="6.6" y="16.4" width="10.8" height="1.8" rx="0.8" fill="#d4a648"/>'
       }
     };
 
-    function renderPolityCrestSvg(pol) {
-      const spec = HERALDIC_CREST_CHARGES[pol.id] || {
+    function getPolityCrestMetadata(pol) {
+      const base = HERALDIC_CREST_CHARGES[pol.id] || {
         field: pol.color || '#222836',
         trim: '#d4b36e',
         label: pol.emblem || pol.name,
         charge: '<polygon points="12,6.5 16.5,12 12,17.5 7.5,12" fill="#e2c278"/>'
       };
+      const lore = FACTION_DOSSIER_LORE[pol.id];
+      return {
+        ...base,
+        troopComposition: base.troopComposition || `${lore?.strengthLabel || `${Number(pol.standingArmy || 0).toLocaleString()} troops`} · Standing garrison and provincial levies.`,
+        dynasticHistory: base.dynasticHistory || lore?.history || `${pol.rulerName} governs ${pol.name} from ${pol.capitalName} under the Continental Compact.`
+      };
+    }
+
+    function renderPolityCrestSvg(pol) {
+      const spec = getPolityCrestMetadata(pol);
       return `
-        <span class="faction-crest-wrap" title="${escapeHtml(spec.label)}">
-          <svg class="faction-crest-svg" viewBox="0 0 24 26" role="img" aria-label="${escapeHtml(pol.name)} heraldic crest: ${escapeHtml(spec.label)}" data-crest-polity="${escapeHtml(pol.id)}">
+        <span class="faction-crest-wrap" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(pol.name)} heraldic crest, troop composition, and dynastic history" data-crest-polity="${escapeHtml(pol.id)}">
+          <svg class="faction-crest-svg" viewBox="0 0 24 26" role="img" aria-hidden="true">
             <path d="M3 3.2C3 2.4 3.6 2 4.4 2h15.2c.8 0 1.4.4 1.4 1.2v8.9c0 5.6-3.7 9.9-9 11.9-5.3-2-9-6.3-9-11.9V3.2z" fill="${escapeHtml(spec.field)}" stroke="${escapeHtml(spec.trim)}" stroke-width="1.5"/>
             <path d="M4.8 3.9h14.4v8.1c0 4.5-2.9 8-7.2 9.8-4.3-1.8-7.2-5.3-7.2-9.8V3.9z" fill="none" stroke="rgba(255,244,210,0.22)" stroke-width="0.75"/>
             ${spec.charge}
@@ -903,6 +947,144 @@
       renderFactionDetail();
     });
 
+    const crestTooltipEl = document.getElementById('crestTooltip');
+    const quickSaveBtn = document.getElementById('quickSaveBtn');
+    const quickSaveStatusEl = document.getElementById('quickSaveStatus');
+    let activeCrestAnchor = null;
+
+    function hideCrestTooltip() {
+      activeCrestAnchor = null;
+      if (!crestTooltipEl) return;
+      crestTooltipEl.classList.remove('visible');
+      crestTooltipEl.setAttribute('aria-hidden', 'true');
+    }
+
+    function showCrestTooltip(anchorEl) {
+      if (!crestTooltipEl || !anchorEl) return;
+      const polityId = anchorEl.dataset.crestPolity;
+      const pol = polityById.get(polityId);
+      if (!pol) return;
+      const spec = getPolityCrestMetadata(pol);
+      activeCrestAnchor = anchorEl;
+      crestTooltipEl.innerHTML = `
+        <div class="crest-tooltip-head">
+          <strong>${escapeHtml(pol.name)}</strong>
+          <span>${escapeHtml(spec.label)}</span>
+        </div>
+        <div class="crest-tooltip-block">
+          <em>Troop Composition</em>
+          <p>${escapeHtml(spec.troopComposition)}</p>
+        </div>
+        <div class="crest-tooltip-block">
+          <em>Dynastic History</em>
+          <p>${escapeHtml(spec.dynasticHistory)}</p>
+        </div>
+      `;
+      crestTooltipEl.classList.add('visible');
+      crestTooltipEl.setAttribute('aria-hidden', 'false');
+
+      const modalRect = modalEl.getBoundingClientRect();
+      const anchorRect = anchorEl.getBoundingClientRect();
+      const tipW = crestTooltipEl.offsetWidth || 320;
+      const tipH = crestTooltipEl.offsetHeight || 160;
+      let left = anchorRect.right - modalRect.left + 10;
+      if (left + tipW > modalRect.width - 12) {
+        left = Math.max(12, anchorRect.left - modalRect.left - tipW - 10);
+      }
+      if (left + tipW > modalRect.width - 12) {
+        left = Math.max(12, Math.min(modalRect.width - tipW - 12, anchorRect.left - modalRect.left));
+      }
+      let top = anchorRect.top - modalRect.top - 6;
+      if (top + tipH > modalRect.height - 12) {
+        top = Math.max(12, modalRect.height - tipH - 12);
+      }
+      crestTooltipEl.style.left = `${Math.round(left)}px`;
+      crestTooltipEl.style.top = `${Math.round(top)}px`;
+    }
+
+    modalEl.addEventListener('pointerover', (e) => {
+      const crest = e.target.closest('.faction-crest-wrap');
+      if (crest) showCrestTooltip(crest);
+    });
+    modalEl.addEventListener('pointerout', (e) => {
+      const crest = e.target.closest('.faction-crest-wrap');
+      if (crest && (!e.relatedTarget || !crest.contains(e.relatedTarget))) {
+        hideCrestTooltip();
+      }
+    });
+    modalEl.addEventListener('focusin', (e) => {
+      const crest = e.target.closest('.faction-crest-wrap');
+      if (crest) showCrestTooltip(crest);
+    });
+    modalEl.addEventListener('focusout', (e) => {
+      const crest = e.target.closest('.faction-crest-wrap');
+      if (crest && (!e.relatedTarget || !crest.contains(e.relatedTarget))) {
+        hideCrestTooltip();
+      }
+    });
+    modalEl.addEventListener('click', (e) => {
+      const crest = e.target.closest('.faction-crest-wrap');
+      if (crest) {
+        if (activeCrestAnchor === crest && crestTooltipEl.classList.contains('visible')) {
+          hideCrestTooltip();
+        } else {
+          showCrestTooltip(crest);
+        }
+        return;
+      }
+      if (crestTooltipEl.classList.contains('visible')) hideCrestTooltip();
+    });
+
+    async function handleQuickSaveFromLanding() {
+      if (!quickSaveBtn) return;
+      quickSaveBtn.disabled = true;
+      quickSaveBtn.textContent = 'Saving…';
+      try {
+        const existing = await loadGameSlot('autosave');
+        let snapshot = existing?.ok && existing.state ? existing.state : null;
+        if (!snapshot) {
+          const sim = new GameSimulation();
+          sim.state.meta.startingFocusPolityId = selectedId;
+          snapshot = sim.exportSnapshot();
+        } else if ((snapshot.meta?.totalDaysElapsed || 0) === 0 && snapshot.meta) {
+          snapshot.meta.startingFocusPolityId = selectedId;
+        }
+        const day = (snapshot.meta?.totalDaysElapsed || 0) + 1;
+        const locName = snapshot.logistics?.playerParty?.locationName || 'Blackthorne Keep';
+        const label = `Autosave · Day ${day}`;
+        const res = await saveGameSlot('autosave', label, snapshot);
+        if (res?.ok) {
+          quickSaveBtn.textContent = '✓ Quick-Saved';
+          if (quickSaveStatusEl) {
+            quickSaveStatusEl.classList.remove('error');
+            quickSaveStatusEl.textContent = `Saved Day ${day} chronicle at ${locName} (${res.backend} · autosave slot ready).`;
+          }
+          setTimeout(() => {
+            if (quickSaveBtn) quickSaveBtn.textContent = 'Quick Save';
+          }, 1800);
+        } else {
+          quickSaveBtn.textContent = 'Quick Save';
+          if (quickSaveStatusEl) {
+            quickSaveStatusEl.classList.add('error');
+            quickSaveStatusEl.textContent = res?.error || 'Quick Save failed: browser storage unavailable.';
+          }
+        }
+      } catch (err) {
+        quickSaveBtn.textContent = 'Quick Save';
+        if (quickSaveStatusEl) {
+          quickSaveStatusEl.classList.add('error');
+          quickSaveStatusEl.textContent = `Quick Save failed: ${err?.message || String(err)}`;
+        }
+      } finally {
+        quickSaveBtn.disabled = false;
+      }
+    }
+
+    quickSaveBtn?.addEventListener('click', () => {
+      audio.playClick();
+      handleQuickSaveFromLanding();
+    });
+
     document.getElementById('closeFactionModalBtn').addEventListener('click', closeFactionModal);
     document.getElementById('closeFactionModalFootBtn').addEventListener('click', closeFactionModal);
     backdrop.addEventListener('click', (e) => {
@@ -910,7 +1092,9 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && backdrop.classList.contains('open')) {
-        if (loreOpen) {
+        if (crestTooltipEl.classList.contains('visible')) {
+          hideCrestTooltip();
+        } else if (loreOpen) {
           setLoreDrawerOpen(false);
           modalEl.focus();
         } else {

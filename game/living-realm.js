@@ -2223,6 +2223,12 @@ export function queueEpistemicEvent(state, graph, {
       tags: Array.isArray(tags) ? [...tags] : []
     };
 
+    const isTargeted = Boolean(
+      kind === 'secret' ||
+      Array.isArray(targetNpcIds) ||
+      Array.isArray(secretHolders) ||
+      confidence >= 0.94
+    );
     if (travelDays === 0) {
       deliverEpistemicItem(state, npcId, kind, payload);
     } else if (!existingPendingNpcs.has(npcId)) {
@@ -2231,6 +2237,7 @@ export function queueEpistemicEvent(state, graph, {
         id: `disp_${payload.id}`,
         npcId,
         kind,
+        isTargeted,
         deliverOnDay: currentDay + travelDays,
         distanceKm: distKm,
         payload
@@ -2238,10 +2245,15 @@ export function queueEpistemicEvent(state, graph, {
       queuedCount++;
     }
   }
-  // Cap dispatch queue while preserving earliest-due dispatches in flight
-  if (lr.pendingDispatches.length > 600) {
-    lr.pendingDispatches.sort((a, b) => a.deliverOnDay - b.deliverOnDay);
-    lr.pendingDispatches.length = 600;
+  // Cap dispatch queue while protecting targeted/secret/high-priority couriers from broadcast eviction
+  if (lr.pendingDispatches.length > 3000) {
+    lr.pendingDispatches.sort((a, b) => {
+      const aPrio = (a.kind === 'secret' ? 3 : a.isTargeted ? 2 : 0);
+      const bPrio = (b.kind === 'secret' ? 3 : b.isTargeted ? 2 : 0);
+      if (aPrio !== bPrio) return bPrio - aPrio;
+      return (a.deliverOnDay || 0) - (b.deliverOnDay || 0);
+    });
+    lr.pendingDispatches.length = 3000;
   }
   return queuedCount;
 }
@@ -2253,7 +2265,17 @@ export function deliverEpistemicItem(state, npcId, kind, payload) {
   const bucket = kind === 'secret' ? rec.knownSecrets : kind === 'rumor' ? rec.knownRumors : rec.knownFacts;
   if (bucket.some(x => x.eventId === payload.eventId && x.summary === payload.summary)) return false;
   bucket.unshift(payload);
-  if (bucket.length > 24) bucket.length = 24;
+  if (bucket.length > 64) {
+    let evictIdx = -1;
+    for (let i = bucket.length - 1; i >= 0; i--) {
+      if (String(bucket[i]?.eventId || '').includes('polity_strategic_action')) {
+        evictIdx = i;
+        break;
+      }
+    }
+    if (evictIdx >= 0) bucket.splice(evictIdx, 1);
+    else bucket.length = 64;
+  }
   return true;
 }
 
