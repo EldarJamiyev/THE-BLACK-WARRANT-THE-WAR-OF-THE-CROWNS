@@ -175,6 +175,11 @@ function deltasFor(topic, tone, scale, choiceIndex, institutionType) {
   else if (topic === 'trade') base.commercialActivity += branchOffset;
   else base.unrest -= branchOffset;
 
+  // Even a procedurally neutral option must make a real, reversible settlement change.
+  if (!Object.values(base).some(value => Number(value) !== 0)) {
+    base.unrest = choiceIndex === 0 ? -1 : choiceIndex === 1 ? 1 : 2;
+  }
+
   const polityDirection = tone === 'coercive' ? -1 : 1;
   const institutionSign = tone === 'coercive' ? -1 : 1;
   const goalId = topic === 'grain' ? 'survival'
