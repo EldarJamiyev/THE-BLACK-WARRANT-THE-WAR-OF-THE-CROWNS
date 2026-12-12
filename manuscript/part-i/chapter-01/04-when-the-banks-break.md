@@ -17,6 +17,8 @@ The river was being told where it was allowed to go.
 
 It did not obey.
 
+---
+
 At noon, the first warning came from the mill. The water level beneath the wheel rose against the stonework, then dropped so quickly that the wheel's lower paddles struck the channel bed. Heddan sent a boy to the chapel. By the time the boy arrived, the rain had begun.
 
 Caldus read the message and looked at the sky.
@@ -32,6 +34,8 @@ Caldus read the message and looked at the sky.
 Caldus took his staff. "Find Mara. Tell her to move the meal sacks above the store steps. Tell the bell keeper to stand by."
 
 The boy ran.
+
+---
 
 At the upper fold, Rava saw the cloud line first. She sent Erenna and Loran toward the shepherd's shelter and went down to the spring with a shovel. The spring had become a brown stream. Leaves and small branches turned in the water. The old stone lip was already undercut.
 
@@ -219,6 +223,8 @@ Halen took the sack and left.
 
 The lower houses were already filling. Water came through the yards, then beneath the doors. A woman named Sella climbed onto her table with two children and a wooden chest. Her husband was away at the road camp. She shouted for help until the sound of the river swallowed her voice.
 
+---
+
 Halen reached the house with a rope and two neighbours. The current in the yard was knee-high. They tied the rope to the gatepost and moved one at a time. Sella handed the children across first. The older boy clung to Halen's coat. The younger girl had stopped crying and stared at the water as if she had forgotten what it was.
 
 The chest remained on the table.
@@ -288,6 +294,8 @@ The first labourer raised both hands. "We are not running. The houses are floodi
 "No."
 
 The sergeant hit him across the shoulder. Pell pushed the man behind him. One of the soldiers struck Pell in the face. His crooked fingers opened and closed uselessly.
+
+---
 
 The camp officer came out of the storehouse.
 
