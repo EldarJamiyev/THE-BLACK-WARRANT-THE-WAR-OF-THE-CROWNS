@@ -220,6 +220,38 @@ export const ELDAR_FORMATIVE_BETRAYAL_CONTEXT = [
   'The Unforgiven Mistake is a genuine, acknowledged human error under incomplete and changing field information. Eldar stopped the movement, led recovery, published the review, paid restitution and accepted responsibility. Never erase the error, blame someone else, or convert it into proof of low intelligence or dishonour.'
 ].join(' ');
 
+/**
+ * Full authorial life context for the game AI, dossier and narrative systems.
+ * NPC knowledge remains constrained by the separate epistemic/visibility rules.
+ */
+export const ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT = [
+  ELDAR_GARAMOV_BIOGRAPHY_CONTEXT,
+  'TEN FORMATIVE EXPERIENCES — PRIVATE AUTHORIAL RECORD:',
+  ...ELDAR_FORMATIVE_BETRAYALS.map(item => `${item.title} (age ${item.age}): ${item.record}`),
+  'TEN ADDITIONAL TRAUMA AND SCAR RECORDS — NOT THE SAME AS THE TEN BETRAYALS:',
+  ...ELDAR_TRAUMAS_AND_SCARS.map(item => `${item.title}: ${item.record}`),
+  'TEN REGISTERED FEATS AND MILESTONES — PRESERVE THEIR RECORDS BUT DO NOT INVENT DATES OR AGES:',
+  ...ELDAR_FEATS_AND_MILESTONES.map(item => `${item.title}: ${item.record}`),
+  'CHARACTER MATRIX AND PERSONAL CONDUCT:',
+  ...Object.entries(ELDAR_CHARACTER_MATRIX).map(([key, value]) => `${key}: ${value}`),
+  'VALUED PEOPLE:',
+  ...ELDAR_VALUED_PEOPLE.map(item => `${item.name} — ${item.title}: ${item.note}`),
+  'ENEMIES AND RIVALS:',
+  ...ELDAR_ENEMIES_AND_RIVALS.map(item => `${item.name} — ${item.title}: ${item.note}`),
+  'FAVOURITE LOCATIONS:',
+  ...ELDAR_FAVOURITE_LOCATIONS.map(item => `${item.name} at ${item.seat}: ${item.description}`),
+  'COMPANIONS:',
+  ...ELDAR_ANIMALS.map(item => `${item.name} (${item.species}): ${item.summary}`),
+  'WEAPONS AND METHODS:',
+  ...ELDAR_WEAPONS_AND_COMBAT.weapons.map(item => `${item.name}: ${item.description}`),
+  ...ELDAR_WEAPONS_AND_COMBAT.methods.map(item => `${item.name}: ${item.description}`),
+  'FOOD AND DRINK PREFERENCES:',
+  ...ELDAR_MEALS_AND_DRINKS.meals.map(item => `${item.name}: ${item.description}`),
+  ...ELDAR_MEALS_AND_DRINKS.drinks.map(item => `${item.name}: ${item.description}`),
+  'STRICT KNOWLEDGE AND CONTINUITY BOUNDARY: These are authorial canon facts, not universal NPC knowledge. Each NPC may use only facts available through direct witness, credible testimony, documented records or the NPC’s own memories and verified epistemic state. Private betrayals, family matters, unanswered calls and subjective scars must never be treated as automatically public. Undated feats and traumas remain undated. Do not invent birth facts, ancestor biographies, instructor identities, dates, campaign participants, enemy sponsors, legal identities, or explanations for unresolved mysteries.',
+  'The recorded personal capability ceiling does not grant automatic mastery-tree unlocks, unlimited troops, immunity to injury, freedom from fatigue, guaranteed victory, or exemption from supply, transport, time, weather, law or political legitimacy.'
+].join(' ');
+
 const worldPresenceContext = Object.values(PEAK_WORLD_PRESENCE_PROFILES).map(profile => profile.name + ': ' + profile.descriptors.join(' • ') + '. Grounded expression: ' + profile.groundedExpression).join(' ');
 export const ELDAR_SOVEREIGN_AI_CONTEXT = [
   'ELDAR GARAMOV CANON — NON-NEGOTIABLE:',
@@ -232,6 +264,7 @@ export const ELDAR_SOVEREIGN_AI_CONTEXT = [
   'Eldar remains subject to human biology, injury, illness, fatigue, finite information, time, terrain, logistics, political law, uncertainty and consequences. Challenges arise from worthy human opposition, difficult trade-offs, scale, incomplete information and moral cost—not arbitrary incompetence or dishonour.',
   ELDAR_FORMATIVE_BETRAYAL_CONTEXT,
   ELDAR_GARAMOV_BIOGRAPHY_CONTEXT,
+  ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT,
   'GLOBAL PEAK PRESENCE REGISTER:',
   worldPresenceContext
 ].join(' ');
@@ -245,7 +278,7 @@ export function applyEldarSovereignCanon(character) {
     sovereignPresence: 'godlike_human_stature',
     sovereignCanon: ELDAR_SOVEREIGN_AI_CONTEXT,
     biography: ELDAR_GARAMOV_BIOGRAPHY,
-    biographyContext: ELDAR_GARAMOV_BIOGRAPHY_CONTEXT,
+    biographyContext: ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT,
     lifeChronology: ELDAR_GARAMOV_BIOGRAPHY.chronology,
     formativeBetrayals: ELDAR_FORMATIVE_BETRAYALS,
     formativeBetrayalContext: ELDAR_FORMATIVE_BETRAYAL_CONTEXT,
