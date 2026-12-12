@@ -21,19 +21,19 @@ A completed chapter must contain **more than 10,000 words (minimum 10,001)**. Wo
 
 The source directory contains 98 files carrying legacy installment labels 1–96. Labels 21 and 22 each occur twice. The [source register](./CHAPTER-REGISTER.md) assigns stable source-reference IDs without changing the original files or breaking their existing GitHub links:
 
-- `CH-021A` — *The Waters Account*
-- `CH-021B` — *The Weight of a Crossing*
-- `CH-022A` — *The Work Before Thaw*
-- `CH-022B` — *What the Granary Keeps*
+- `SRC-021A` — *The Waters Account*
+- `SRC-021B` — *The Weight of a Crossing*
+- `SRC-022A` — *The Work Before Thaw*
+- `SRC-022B` — *What the Granary Keeps*
 
-All other canonical identifiers retain their legacy number (`CH-001` through `CH-020`, then `CH-023` through `CH-096`). The A/B suffixes disambiguate existing duplicate source labels; they do not assert a new chronology. These SRC identifiers are not chapter numbers. Any future source files should receive source-reference IDs only; final chapter IDs will be assigned after viewpoint and chronology reconstruction. Keep source filenames unchanged until a full cross-reference audit establishes a safe physical migration.
+All other source-reference identifiers retain the legacy number (`SRC-001` through `SRC-020`, then `SRC-023` through `SRC-096`). The A/B suffixes disambiguate existing duplicate source labels; they do not assert a new chronology. These SRC identifiers are not chapter numbers. Any future source files should receive source-reference IDs only; final chapter IDs will be assigned after viewpoint and chronology reconstruction. Keep source filenames unchanged until a full cross-reference audit establishes a safe physical migration.
 
 ## Current measured state
 
 - 98 source files are present.
 - 80 source files meet or exceed 10,001 words; this does not establish chapter completion.
 - 18 opening source files, SRC-001 through SRC-018, are below the benchmark.
-- The 18 short files need a combined **100,479 additional words** to reach 10,001 each.
+- If all 18 short files were independent chapters, they would need a hypothetical combined **100,479 additional words** to reach 10,001 each. This is not the final expansion requirement; determine the actual chapter groups first.
 - SRC-043 through SRC-096 have previously read-back-verified counts recorded in the existing manuscript continuity file. SRC-001 through SRC-042 were counted directly from their full GitHub blobs in this audit.
 - The scene-level POV audit, exact chapter clustering and final chronological arc audit remain incomplete. Do not infer a final chapter count from this source register. Do not interpret a word-count pass as proof that a chapter's viewpoint, title or plot function is final.
 
