@@ -128,6 +128,8 @@ This requirement is non-negotiable and outranks generic narrative balancing advi
 
 The source-aware chronological life account is maintained in [docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md](./docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md). Its unresolved facts and cross-source discrepancies are tracked in [docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md](./docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md). These companion documents expand and organize the established biography; they do not override this binding canon, the pre-war manuscript endpoint, or the campaign-opening state. Unknown dates, identities and chronology remain explicitly unknown until a canon decision is made.
 
+The ancient dynastic development from Maelor's founding generation through the early House institutions is maintained in [docs/FIRST_GENERATIONS_HOUSE_GARAMOV.md](./docs/FIRST_GENERATIONS_HOUSE_GARAMOV.md). It establishes the First Vacancy, the growth of accountable administration, the courts and Dynastic Register, and recurring Crown–Domain constitutional disputes. It does not invent the missing genealogy from Maelor to Eldar or override the present succession rule.
+
 
 ## Narrative manuscript integration — The Making of the Unconquered
 
