@@ -1,0 +1,278 @@
+import { ART_ASSETS } from './canon-data.js';
+import { POLITICAL_EVENT_SEEDS } from './authored-events/political.js';
+import { MILITARY_EVENT_SEEDS } from './authored-events/military.js';
+import { ECONOMIC_EVENT_SEEDS } from './authored-events/economic.js';
+import { DIPLOMATIC_EVENT_SEEDS } from './authored-events/diplomatic.js';
+import { SOCIAL_EVENT_SEEDS } from './authored-events/social.js';
+import { DYNASTIC_EVENT_SEEDS } from './authored-events/dynastic.js';
+import { PERSONAL_EVENT_SEEDS } from './authored-events/personal.js';
+
+const CHOICE_SUFFIXES = Object.freeze(['charter', 'balance', 'force']);
+
+const DOMAIN_CONFIG = Object.freeze({
+  political: {
+    label: 'Political & Constitutional',
+    art: ART_ASSETS.factions.sevenElectors || ART_ASSETS.factions.householdKeep,
+    effects: [
+      scale => ({ legality: 3 * scale, honour: 2 * scale, boostElectorId: 'western_houses' }),
+      scale => ({ treasurySM: -75 * scale, legality: scale }),
+      scale => ({ dread: 3 * scale, legality: -scale, mercy: -scale })
+    ],
+    relationship: [
+      scale => ({ trust: 3 * scale, standing: 2 * scale }),
+      scale => ({ trust: scale, standing: scale }),
+      scale => ({ trust: -3 * scale, standing: -scale, deterrence: 2 * scale })
+    ]
+  },
+  military: {
+    label: 'Military & Frontier',
+    art: ART_ASSETS.factions.blackBanner || ART_ASSETS.locations.rimegard,
+    effects: [
+      scale => ({ treasurySM: -100 * scale, bannerMorale: 3 * scale, honour: scale }),
+      scale => ({ bannerMorale: scale, skillPoints: 1, legality: scale }),
+      scale => ({ dread: 3 * scale, bannerMorale: scale, mercy: -2 * scale })
+    ],
+    relationship: [
+      scale => ({ trust: 2 * scale, standing: 3 * scale }),
+      scale => ({ trust: scale, standing: scale }),
+      scale => ({ trust: -2 * scale, standing: -scale, deterrence: 3 * scale })
+    ]
+  },
+  economic: {
+    label: 'Economic & Trade',
+    art: ART_ASSETS.locations.goldmere || ART_ASSETS.locations.garamovDomain,
+    effects: [
+      scale => ({ treasurySM: -90 * scale, pendingGrainImportsT: 10 * scale, legality: scale }),
+      scale => ({ treasurySM: 120 * scale, legality: -scale }),
+      scale => ({ treasurySM: -50 * scale, grainStoresT: 10 * scale, mercy: scale })
+    ],
+    relationship: [
+      scale => ({ trust: 2 * scale, standing: 2 * scale }),
+      scale => ({ trust: scale, standing: scale }),
+      scale => ({ trust: -2 * scale, standing: -scale, deterrence: scale })
+    ]
+  },
+  diplomatic: {
+    label: 'Diplomacy & Treaties',
+    art: ART_ASSETS.factions.sevenElectors || ART_ASSETS.locations.goldmere,
+    effects: [
+      scale => ({ legality: 2 * scale, honour: scale, boostElectorId: 'western_houses' }),
+      scale => ({ treasurySM: -80 * scale, honour: scale }),
+      scale => ({ dread: 2 * scale, legality: -scale })
+    ],
+    relationship: [
+      scale => ({ trust: 3 * scale, standing: 2 * scale }),
+      scale => ({ trust: 2 * scale, standing: scale }),
+      scale => ({ trust: -3 * scale, standing: -scale, deterrence: 2 * scale })
+    ]
+  },
+  social: {
+    label: 'Society & Local Order',
+    art: ART_ASSETS.locations.blackfen || ART_ASSETS.locations.goldmere,
+    effects: [
+      scale => ({ mercy: 3 * scale, honour: scale }),
+      scale => ({ treasurySM: -60 * scale, mercy: 4 * scale }),
+      scale => ({ dread: 2 * scale, mercy: -3 * scale })
+    ],
+    relationship: [
+      scale => ({ trust: 3 * scale, standing: 2 * scale }),
+      scale => ({ trust: 2 * scale, standing: scale }),
+      scale => ({ trust: -2 * scale, standing: -scale, deterrence: scale })
+    ]
+  },
+  dynastic: {
+    label: 'Dynasty & Succession',
+    art: ART_ASSETS.characters.eldarAliya || ART_ASSETS.factions.householdKeep,
+    effects: [
+      scale => ({ aliyaBond: 2 * scale, honour: scale }),
+      scale => ({ legality: 2 * scale, mercy: scale }),
+      scale => ({ dread: 2 * scale, mercy: -scale })
+    ],
+    relationship: [
+      scale => ({ trust: 3 * scale, standing: 2 * scale }),
+      scale => ({ trust: scale, standing: 2 * scale }),
+      scale => ({ trust: -3 * scale, standing: -scale, deterrence: scale })
+    ]
+  },
+  personal: {
+    label: 'Personal & Household',
+    art: ART_ASSETS.characters.eldarAliya || ART_ASSETS.factions.blackBanner,
+    effects: [
+      scale => ({ honour: 2 * scale, mercy: scale }),
+      scale => ({ skillPoints: 1, legality: scale }),
+      scale => ({ dread: 2 * scale, mercy: -scale })
+    ],
+    relationship: [
+      scale => ({ trust: 4 * scale, standing: scale }),
+      scale => ({ trust: 2 * scale, standing: scale }),
+      scale => ({ trust: -3 * scale, standing: -scale, deterrence: scale })
+    ]
+  }
+});
+
+const DOMAIN_SEEDS = Object.freeze([
+  ['political', POLITICAL_EVENT_SEEDS],
+  ['military', MILITARY_EVENT_SEEDS],
+  ['economic', ECONOMIC_EVENT_SEEDS],
+  ['diplomatic', DIPLOMATIC_EVENT_SEEDS],
+  ['social', SOCIAL_EVENT_SEEDS],
+  ['dynastic', DYNASTIC_EVENT_SEEDS],
+  ['personal', PERSONAL_EVENT_SEEDS]
+]);
+
+const flatSeeds = DOMAIN_SEEDS.flatMap(([domain, seeds]) =>
+  seeds.map((row, index) => ({ domain, row, index }))
+);
+
+function eventIdFor(domain, index) {
+  return `evt_authored_${domain}_${String(index + 1).padStart(3, '0')}`;
+}
+
+function choiceFlag(arcId, stage, choiceIndex) {
+  return `flag_authored_${arcId}_s${stage}_${CHOICE_SUFFIXES[choiceIndex]}`;
+}
+
+const chains = new Map();
+for (const { row } of flatSeeds) {
+  const [title, summary, npcId, location, scale, choiceLabels, arcId, arcTitle, stage] = row;
+  if (!arcId) continue;
+  if (!chains.has(arcId)) chains.set(arcId, { id: arcId, title: arcTitle, stages: new Map() });
+  const chain = chains.get(arcId);
+  const stageNumber = Number(stage);
+  if (!Number.isInteger(stageNumber) || stageNumber < 1 || stageNumber > 3 || chain.stages.has(stageNumber)) {
+    throw new Error(`Invalid or duplicated authored story stage: ${arcId} / ${stage}`);
+  }
+  chain.stages.set(stageNumber, { title, summary, npcId, location, scale, choiceLabels });
+}
+
+for (const chain of chains.values()) {
+  const stageNumbers = [...chain.stages.keys()].sort((a, b) => a - b);
+  if (stageNumbers.length !== 3 || stageNumbers.some((stage, index) => stage !== index + 1)) {
+    throw new Error(`Authored story arc must contain stages 1, 2 and 3: ${chain.id}`);
+  }
+  for (const stage of stageNumbers) {
+    const source = chain.stages.get(stage);
+    if (!Array.isArray(source.choiceLabels) || source.choiceLabels.length !== 3) {
+      throw new Error(`Authored story stage must contain exactly three choices: ${chain.id} / ${stage}`);
+    }
+  }
+}
+
+function buildAuthoredChoice({ domain, eventId, title, npcId, choiceLabel, choiceIndex, scale, arcId, stage }) {
+  const config = DOMAIN_CONFIG[domain];
+  const choiceId = `${eventId}_${CHOICE_SUFFIXES[choiceIndex]}`;
+  const effectProfile = config.effects[choiceIndex](scale);
+  const relationship = config.relationship[choiceIndex](scale);
+  const choiceFlagKey = arcId && stage < 3 ? choiceFlag(arcId, stage, choiceIndex) : null;
+  const completionFlag = arcId && stage === 3 ? `flag_authored_${arcId}_complete` : null;
+  const effects = {
+    ...effectProfile,
+    npcDelta: {
+      id: npcId,
+      ...relationship
+    },
+    personalConsequence: {
+      eventId: `${eventId}:${choiceId}`,
+      historicalFact: `${title}: Eldar chose "${choiceLabel}".`.slice(0, 220),
+      kind: 'AUTHORED_DILEMMA',
+      tags: ['authored-dilemma', domain, ...(arcId ? [arcId] : [])],
+      participants: [{
+        npcId,
+        witnessedDirectly: true,
+        kind: 'AUTHORED_DILEMMA',
+        summary: `Eldar chose "${choiceLabel}" in "${title}".`,
+        interpretation: choiceIndex === 0
+          ? 'The decision was perceived as a cooperative or principled response.'
+          : choiceIndex === 1
+            ? 'The decision was perceived as a measured compromise.'
+            : 'The decision was perceived as a hard or coercive response.',
+        epistemicStatus: 'direct_witness',
+        provenance: `Campaign event: ${eventId}`,
+        confidence: 1,
+        emotionalImpact: choiceIndex === 0 ? 0.18 : choiceIndex === 1 ? 0.08 : -0.22,
+        emotionalSignificance: 0.72,
+        salience: 0.78
+      }]
+    },
+    chronicle: `${title}: ${choiceLabel}.`,
+    ...(choiceFlagKey ? { setsFlag: choiceFlagKey } : {}),
+    ...(completionFlag ? { setsFlag: completionFlag } : {})
+  };
+
+  return Object.freeze({
+    id: choiceId,
+    label: choiceLabel,
+    setsFlag: choiceFlagKey || completionFlag,
+    effects: Object.freeze(effects),
+    preview: null
+  });
+}
+
+function buildAuthoredEvent(seed, expansionIndex) {
+  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0] = seed.row;
+  const domain = seed.domain;
+  const config = DOMAIN_CONFIG[domain];
+  if (!config) throw new Error(`Unknown authored event domain: ${domain}`);
+  if (!title || !summary || !npcId || !location || !Array.isArray(choiceLabels) || choiceLabels.length !== 3) {
+    throw new Error(`Malformed authored event seed in ${domain} at index ${seed.index}`);
+  }
+  const scale = Math.max(1, Math.min(5, Number(rawScale) || 1));
+  const id = eventIdFor(domain, seed.index);
+  const stage = arcId ? Number(rawStage) : 0;
+  const priorStage = arcId && stage > 1 ? chains.get(arcId)?.stages.get(stage - 1) : null;
+  const requiresFlag = priorStage
+    ? Object.freeze(priorStage.choiceLabels.map((_, choiceIndex) => choiceFlag(arcId, stage - 1, choiceIndex)))
+    : null;
+  const followUpContexts = priorStage
+    ? Object.freeze(priorStage.choiceLabels.map((priorChoice, choiceIndex) => Object.freeze({
+      requiresFlag: choiceFlag(arcId, stage - 1, choiceIndex),
+      summary: `The court returns to this matter after the earlier decision to "${priorChoice}". `
+    })))
+    : Object.freeze([]);
+
+  const choices = Object.freeze(choiceLabels.map((choiceLabel, choiceIndex) =>
+    buildAuthoredChoice({ domain, eventId: id, title, npcId, choiceLabel, choiceIndex, scale, arcId, stage })
+  ));
+
+  return Object.freeze({
+    id,
+    chainId: arcId,
+    stage: arcId ? stage : null,
+    title,
+    category: config.label,
+    art: config.art,
+    minDay: 29 + expansionIndex * 2,
+    summary: `${summary} The decision is presented to ${npcId.replace(/_/g, ' ')} at ${location}.`,
+    location,
+    authoredDomain: domain,
+    requiresFlag,
+    followUpContexts,
+    choices
+  });
+}
+
+export const AUTHORED_EVENT_EXPANSION = Object.freeze(
+  flatSeeds.map((seed, index) => buildAuthoredEvent(seed, index))
+);
+
+export const AUTHORED_STORY_ARCS = Object.freeze(
+  [...chains.values()].map(chain => Object.freeze({
+    id: chain.id,
+    title: chain.title,
+    stages: Object.freeze(
+      AUTHORED_EVENT_EXPANSION
+        .filter(event => event.chainId === chain.id)
+        .sort((a, b) => a.stage - b.stage)
+        .map(event => event.id)
+    )
+  }))
+);
+
+export const AUTHORED_EVENT_EXPANSION_STATS = Object.freeze({
+  total: AUTHORED_EVENT_EXPANSION.length,
+  byDomain: Object.freeze(Object.fromEntries(
+    DOMAIN_SEEDS.map(([domain, seeds]) => [domain, seeds.length])
+  )),
+  storyArcs: AUTHORED_STORY_ARCS.length,
+  storyArcStages: AUTHORED_EVENT_EXPANSION.filter(event => event.chainId).length
+});
