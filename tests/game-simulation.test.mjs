@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { PEAK_WORLD_PRESENCE_PROFILES, getPeakWorldPresence, ELDAR_SOVEREIGN_AI_CONTEXT, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, ELDAR_GARAMOV_BIOGRAPHY, ELDAR_GARAMOV_BIOGRAPHY_CONTEXT, ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_ANIMALS, ELDAR_TRAUMAS_AND_SCARS, ELDAR_CHARACTER_MATRIX } from '../game/eldar-sovereign-canon.js';
+import { PEAK_WORLD_PRESENCE_PROFILES, getPeakWorldPresence, ELDAR_SOVEREIGN_AI_CONTEXT, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, ELDAR_GARAMOV_BIOGRAPHY, ELDAR_GARAMOV_BIOGRAPHY_CONTEXT, ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT, ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_ANIMALS, ELDAR_TRAUMAS_AND_SCARS, ELDAR_CHARACTER_MATRIX } from '../game/eldar-sovereign-canon.js';
 import {
   ART_ASSETS,
   EXTENDED_ART_ASSETS,
@@ -8759,6 +8759,9 @@ test('Eldar biography, chronology, continuity and dossier canon are globally int
   assert.ok(eldar.biography.chronology.some(item => item.age === '18' && item.title === 'Frostgate Relief'));
   assert.ok(eldar.biography.chronology.some(item => item.age === '32 · Campaign Day 1'));
   assert.ok(ELDAR_GARAMOV_BIOGRAPHY_CONTEXT.includes('The Unforgiven Mistake'));
+  assert.ok(ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT.includes('TEN REGISTERED FEATS AND MILESTONES'));
+  for (const record of [...ELDAR_FORMATIVE_BETRAYALS, ...ELDAR_TRAUMAS_AND_SCARS]) assert.ok(ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT.includes(record.title), record.title);
+  for (const record of ELDAR_FEATS_AND_MILESTONES) assert.ok(ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT.includes(record.title), record.title);
   assert.equal(ELDAR_ANIMALS.find(item => item.id === 'vargan').species, 'Northern Wolf');
   assert.match(ELDAR_ANIMALS.find(item => item.id === 'vargan').summary, /black highland wolf/i);
   assert.match(ELDAR_TRAUMAS_AND_SCARS.find(item => item.id === 'widows_notch_aftermath').record, /right shoulder/i);
