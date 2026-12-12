@@ -152,7 +152,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
   assert.equal(result.ok, true);
   assert.equal(sim.state.politics.activeDilemma, null);
   assert.equal(sim.state.politics.resolvedEventIds.includes(event.id), true);
-  assert.equal(sim.state.morality.honour, initialHonour + choice.effects.honour);
+  assert.equal(sim.state.morality.honour, Math.max(-100, Math.min(100, initialHonour + choice.effects.honour)));
   assert.ok(sim.state.npcMemories[npcId], 'the NPC relationship record must be updated');
 
   const consequenceEventId = choice.effects.personalConsequence.eventId;
