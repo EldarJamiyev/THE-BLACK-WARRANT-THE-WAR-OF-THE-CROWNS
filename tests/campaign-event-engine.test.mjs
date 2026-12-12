@@ -115,7 +115,7 @@ test('event state migrates old saves without losing existing fields', () => {
   assert.equal(getCampaignEventSystemStats(oldState).retainedHistory, 0);
 });
 
-test('one million event-engine days retain bounded state and deterministic recurrence', { timeout: 120000 }, () => {
+test('one million event-engine days retain bounded state and repeat eligible events', { timeout: 120000 }, () => {
   const state = makeCampaignState();
   state.economy.treasurySM = 1700;
   const initial = createInitialCampaignEventState();
@@ -234,4 +234,22 @@ test('branch follow-ups depend on previous player choices and current campaign c
   state.economy.grainStoresT = 900;
   keys = new Set(evaluateCampaignEventCandidates(state).map(candidate => candidate.template.key));
   assert.ok(keys.has('rationing_aftermath'), 'rationing branch must re-enter only when current grain or settlement facts still justify it');
+});
+
+
+test('identical seeded campaign states produce identical incident and dilemma sequences', () => {
+  const replay = () => {
+    const state = makeCampaignState();
+    state.economy.treasurySM = 1700;
+    const sequence = [];
+    for (let day = 1; day <= 1200; day++) {
+      state.meta.totalDaysElapsed = day - 1;
+      const incident = tickCampaignWorldEvents(state);
+      const event = pickNextCampaignDilemma(state);
+      sequence.push([incident?.id || null, event?.id || null, event?.choices?.[0]?.id || null]);
+      if (event) recordCampaignDilemmaResolution(state, event, event.choices[0].id, day);
+    }
+    return sequence;
+  };
+  assert.deepEqual(replay(), replay());
 });
