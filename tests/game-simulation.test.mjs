@@ -1298,7 +1298,7 @@ test('27. Cloud Neural TTS Proxy, 84-NPC Strict Gender Casting, Non-Robotic Brow
   }
 });
 
-test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 16 Dilemma Events, WebP Portrait Thumbs & Adaptive Music', () => {
+test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 500 Dilemma Events, WebP Portrait Thumbs & Adaptive Music', () => {
   // 1) All 4 Blender Cycles battlefields exist & are non-empty
   for (const [id, url] of Object.entries(BATTLEFIELD_PLATE_PATHS)) {
     const rel = url.replace(/^\.\//, '');
@@ -1334,8 +1334,8 @@ test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 16 Dilem
   battle.step(0.04);
   assert.ok(enemy.morale < moraleBefore - 8, `Expected rear attack shock morale drop, got ${moraleBefore} -> ${enemy.morale}`);
 
-  // 4) 28 Illustrated Dilemma Events (16 Core + 12 Multi-Stage Arcs) & Deterministic Trigger/Resolution
-  assert.equal(DILEMMA_EVENTS.length, 28, 'Expected all 28 Royal Court, Frontier & Multi-Stage Arc dilemma events');
+  // 4) 500 Illustrated Dilemma Events (28 legacy + 472 authored expansion) & Deterministic Trigger/Resolution
+  assert.equal(DILEMMA_EVENTS.length, 500, 'Expected the complete 500-event Royal Court, Frontier & Multi-Stage Arc deck');
   for (const ev of DILEMMA_EVENTS) {
     assert.ok(fs.existsSync(ev.art), `Missing canonical art for dilemma ${ev.id}: ${ev.art}`);
     assert.equal(ev.choices.length, 3, `Dilemma ${ev.id} must offer 3 choices`);
@@ -1467,9 +1467,9 @@ test('29. P0 Server Security: 127.0.0.1 Bind, Per-Launch Token, Origin/Referer G
   }
 });
 
-test('30. P1 Dilemma Idempotency, 84-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
-  // 1) 100% deterministic preview-to-effect parity across all 28 dilemmas / 84 choices
-  assert.equal(DILEMMA_EVENTS.length, 28);
+test('30. P1 Dilemma Idempotency, 1,500-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
+  // 1) 100% deterministic preview-to-effect parity across all 500 dilemmas / 1,500 choices
+  assert.equal(DILEMMA_EVENTS.length, 500);
   let choiceCount = 0;
   for (const ev of DILEMMA_EVENTS) {
     assert.equal(ev.choices.length, 3);
@@ -1487,7 +1487,7 @@ test('30. P1 Dilemma Idempotency, 84-Choice Effect-to-Preview Parity & Rovan Win
       );
     }
   }
-  assert.equal(choiceCount, 84);
+  assert.equal(choiceCount, 1500);
 
   // 2) Rovan's Winter Dispatch fixes (no Clause IV, aligned cost/cart grain import, Rimegard counter-ciphers + 48h envoy delay + 2 Skill Pts)
   const rovanEv = DILEMMA_EVENTS.find(e => e.id === 'evt_rovan_winter_ultimatum');
@@ -1745,7 +1745,7 @@ test('33. Sprint 1 Audit: Modular HUD Barrel, [P]/[O] Hotkey Separation, Elector
   assert.ok(wolfhavenHtml.includes('Castellan Boren Kael'), 'Settlement Hub must also display 12 regional leaders');
 });
 
-test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Black Banner Replacement Pipeline, 4 Multi-Stage Story Chains & Post-Battle Aftermath / Overland Siege', () => {
+test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Black Banner Replacement Pipeline, 20 Multi-Stage Story Chains & Post-Battle Aftermath / Overland Siege', () => {
   // 1) Reservist Workforce Trade-Off (0-1,800 reservists -> up to -22% mine/quarry/mill receipts + visible in Budget & Military drawers)
   const sim = new GameSimulation();
   assert.equal(sim.state.economy.activeLaborPenaltyPct, 0);
@@ -1852,8 +1852,10 @@ test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Bl
   assert.equal(bb.replacementsInductedTotal, 1);
   assert.equal(bb.totalSworn, 998);
 
-  // 4) 4 Multi-Part Branching Story Chains (12 cohesive stages, requiresFlag / setsFlag, strict idempotency)
-  assert.equal(STORY_ARC_CHAINS.length, 4);
+  // 4) 20 Multi-Part Branching Story Chains (4 original + 16 authored expansion arcs)
+  const originalArcIds = new Set(['crimson_letter_conclave', 'shadow_cipher', 'seven_seals_inquiry', 'blackfen_winter_granary']);
+  assert.equal(STORY_ARC_CHAINS.length, 20);
+  assert.equal(STORY_ARC_CHAINS.filter(chain => originalArcIds.has(chain.id)).length, 4);
   for (const chain of STORY_ARC_CHAINS) {
     assert.equal(chain.stages.length, 3, `Story chain ${chain.id} must have 3 linked stages`);
   }

@@ -873,16 +873,11 @@ A ruler's decision should reflect their own goals, information, resources, oblig
 
 ## Events and consequences
 
-The campaign event deck contains **16 canon-grounded dilemmas** with staged event chains and trigger conditions tied to campaign time, seasons, frontier conditions, diplomacy, and espionage.
+The authored **Royal Court & Frontier Dilemma Engine** contains **500 distinct canon-grounded dilemmas**: the original 28 campaign cards plus 472 additional authored events across political, military, economic, diplomatic, social, dynastic, and personal domains. The expansion adds **1,416 choice paths** and **16 new three-stage story arcs**, while retaining the four existing authored arcs.
 
-Its central chains include:
+The authored deck is selected through the existing deterministic campaign-day and story-flag path. Follow-up stages require a branch chosen in the preceding stage, and their summaries reflect that recorded decision. Every new choice carries supported simulation effects, a chronicle entry, a directed NPC relationship change, and a persistent personal-consequence record routed through the existing NPC memory system.
 
-- The Crimson-Sealed Letter and Elector Conclave.
-- The Shadow Cipher.
-- The Seven Seals Inquiry.
-- Blackfen and the Winter Granary.
-
-Choices have effect data that is used to generate their previews. A decision is not simply a piece of narrative text: its consequences can affect the relevant political, military, economic, or relationship state.
+The separate condition-driven procedural event ecosystem remains intact and continues to generate recurring campaign developments after one-off authored cards are exhausted. The authored library expands that system rather than replacing it.
 
 ---
 
