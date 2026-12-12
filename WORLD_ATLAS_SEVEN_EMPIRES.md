@@ -36,6 +36,10 @@ House Garamov's domain remains a protected self-governing jurisdiction inside Ga
 
 The **Garamov Domain** is a self-governing sovereign jurisdiction inside Garam's formal borders, protected by the ancient Garamov Compact. This is a deliberate local exception to the wider atlas: continental borders and long-distance routes remain schematic where the cards say so, while the Domain has a fixed local survey, settlement register, road and crossing register, resource inventory, and fortification list. It is not an eighth empire. Eldar does not rule the whole Garam Empire.
 
+### Founding and constitutional status
+
+The Domain was founded by **Maelor Garamov, the Measure-Keeper**, after the **War of the Broken Passes**. Its founding instrument, the **First Garamov Compact**, was a reciprocal settlement sealed by House Garamov, the Seven Hearths community assembly, and the Crown of Garam. It established bounded hereditary self-government in return for accountable local defence, protected passage, lawful tolls, and mutual obligations. It was not a revocable royal grant. The later Continental Compact preserved the Domain as a protected jurisdiction within Garam; it did not make it an eighth empire. Neither the Garam monarch nor the High Sovereign may lawfully annex it by unilateral decree. A military seizure remains possible but is a breach of the Compact, not lawful title. The complete genealogy from Maelor to Eldar, and exact founding dates, remain open. See [The Founding of the Garamov Domain](./docs/GARAMOV_DOMAIN_FOUNDING_HISTORY.md) for the binding history and amendment rules.
+
 ### Peak-presence register — binding descriptive canon
 
 These are the authoritative descriptions of House Garamov, Eldar, the Black Banner and the Domain's named locations and institutions. They must shape scene-setting, gameplay text and AI-generated dialogue without changing surveyed geography, population, force totals, finances or access law.
