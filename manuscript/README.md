@@ -1,4 +1,4 @@
-> **Manuscript navigation:** [Complete manuscript index](./INDEX.md) · [Part I structure and chapter register](./part-i/README.md) · [Part I word-count audit](./part-i/CHAPTER-REGISTER.md)
+> **Manuscript navigation:** [Complete manuscript index](./INDEX.md) · [Part I guide](./part-i/README.md) · [Architecture audit](./part-i/ARCHITECTURE-AUDIT.md) · [Master outline](./part-i/MASTER-OUTLINE.md) · [Source register](./part-i/CHAPTER-REGISTER.md) · [Candidate narrative movements](./part-i/ARCS.md)
 
 # NON-NEGOTIABLE CANON REQUIREMENT: THE COMPLETE LIFE OF ELDAR GARAMOV
 
