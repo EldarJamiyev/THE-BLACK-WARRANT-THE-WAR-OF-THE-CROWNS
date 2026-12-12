@@ -49,6 +49,7 @@ The entire setting is strictly non-supernatural: magic, curses, divine intervent
 |---|---|
 | **Every task** | [AGENTS.md](./AGENTS.md) · [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md) |
 | **Eldar / Black Banner / House Garamov** | [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) · [game/eldar-sovereign-canon.js](./game/eldar-sovereign-canon.js) |
+| **Eldar's full biography / 22-part chronicle plan** | [docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md](./docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md) · [manuscript/README.md](./manuscript/README.md) |
 | **World / empires / capitals / political geography** | [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [game/world-gazetteer.js](./game/world-gazetteer.js) |
 | **Characters / dynasties / factions** | [game/canon-data.js](./game/canon-data.js) · [game/political-registry.js](./game/political-registry.js) |
 | **NPC AI / dialogue** | [AGENTS.md](./AGENTS.md) · [game/eldar-sovereign-canon.js](./game/eldar-sovereign-canon.js) · then search prompt builders and callers |
