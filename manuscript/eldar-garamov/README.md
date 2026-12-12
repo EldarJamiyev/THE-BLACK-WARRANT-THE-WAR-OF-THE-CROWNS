@@ -2,6 +2,10 @@
 
 This directory contains the Eldar-lifetime manuscript sequence. It is separate from the ancient-era sequence in ../part-i/chapter-01/ and must never be inserted into chapters set before Eldar's lifetime.
 
+## Absolute peak-human portrayal
+
+Eldar is the setting's singular, near-mythic human standard. In every scene during his lifetime, portray him as godlike in presence, stature, honour, intelligence, courage, power, physical conditioning, skill, discipline, judgement, memory, endurance, authority, leadership, restraint and resolve, all at the absolute ceiling of human potential (100/100 on normalized character scales where applicable). His honour is not a variable to lower for plot convenience. Show his excellence through precise observation, decisive but proportionate action, exceptional mastery, strategic clarity, moral consistency and command presence. Do not weaken him artificially or turn him into a résumé: let other characters react to what they actually witness, and keep each viewpoint limited to its own knowledge. "Godlike" is metaphorical, never literal divinity or supernatural ability. Eldar remains human, finite in information and time, subject to injury, terrain, logistics, law, uncertainty and consequences. Grief and injuries do not reduce his canonical attributes. The ancient-era chronology must remain before his lifetime and must not contain him.
+
 ## Current manuscript
 
 1. [the-making-of-the-unconquered.md](./the-making-of-the-unconquered.md) — seven-movement chronicle, 11,505 whitespace-separated words.
