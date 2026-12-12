@@ -219,7 +219,10 @@ test('resolving a continuity dilemma uses the existing command path and writes d
   assert.equal(sim.state.economy.grainStoresT, storesBefore - 140);
   assert.ok(sim.state.livingRealm.settlementStates.blackthorne_keep.foodBalanceT >= 140);
   assert.equal(sim.state.livingRealm.dilemmaContinuity.totalResolved, 1);
-  assert.ok(sim.state.livingRealm.dilemmaContinuity.recentInstances.some(item => item.id === event.id));
+  const historyEntry = sim.state.livingRealm.dilemmaContinuity.recentInstances.find(item => item.id === event.id);
+  assert.ok(historyEntry);
+  assert.equal(historyEntry.summary, event.summary);
+  assert.equal(historyEntry.triggerSnapshot.settlementId, 'blackthorne_keep');
   assert.equal(sim.state.politics.resolvedEventIds.includes(event.id), false,
     'Recurring instances must not inflate the one-time resolvedEventIds ledger.');
 
