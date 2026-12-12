@@ -436,7 +436,7 @@ Eldar is thirty-two at the beginning of the campaign. The official pre-war novel
 
 The Black Banner's 200-person central cadre is on morning readiness at the Keep. The other 800 sworn members belong to the five field companies and are distributed through the order's established structure. The full sworn establishment remains 1,000. The Domain's 700 permanent territorial/security personnel remain separate. The Black Banner is not the Garam Imperial Army and does not answer to King Rovan III or Grand Constable Hadran Keld.
 
-Mortuus stands in the stable yard. Aliya is in the private chambers. Vargan is present, although the species conflict remains unresolved. Eldar is unarmoured, looking across the mist-filled valley. Nightfall rests within reach. The crimson-sealed letter entrusted to the Royal Messenger Relay has not yet arrived at Frostgate Outer Hall. The Electors have not been summoned. The Great Gathering has not convened. Eldar has not yet chosen what to do about a crisis he has not yet received.
+Mortuus stands in the stable yard. Aliya is in the private chambers. Vargan, the scarred black highland wolf, is near the outer threshold. Eldar is unarmoured, looking across the mist-filled valley. Nightfall rests within reach. The crimson-sealed letter entrusted to the Royal Messenger Relay has not yet arrived at Frostgate Outer Hall. The Electors have not been summoned. The Great Gathering has not convened. Eldar has not yet chosen what to do about a crisis he has not yet received.
 
 That is the boundary between history and play. The biography ends with the world poised, not with Eldar's response decided. His authority, training, relationships and reputation are established. His next choice belongs to the campaign.
 
