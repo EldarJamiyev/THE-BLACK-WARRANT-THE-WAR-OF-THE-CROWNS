@@ -87,6 +87,15 @@ const PRIORITY_SETTLEMENT_IDS = new Set([
 ]);
 
 function settlementLabelPriority(s) {
+  if (s.isCanonical === false) {
+    if (s.tier === 'town') return 28;
+    if (s.tier === 'fort') return 26;
+    if (s.tier === 'port') return 25;
+    if (s.tier === 'crossing') return 24;
+    if (s.tier === 'depot' || s.tier === 'trade_post') return 20;
+    if (s.tier === 'outpost' || s.tier === 'mine_camp') return 16;
+    return 12;
+  }
   if (s.id === 'blackthorne_keep') return 100;
   if (s.id === 'valedorn_city') return 98;
   if (s.id === 'rimegard' || s.id === 'aurevannis' || s.id === 'thornhall') return 95;
@@ -99,19 +108,28 @@ function settlementLabelPriority(s) {
 }
 
 export function resolveSettlementSpriteKind(s) {
+  if (!s) return 'watchtower';
   if (s.id === 'blackthorne_keep') return 'blackthorne-keep';
-  if (s.id === 'hollow_crown_citadel' || s.id === 'elyrath_ruins' || s.id === 'the_monolith') return 'ancient-ruin';
+  if (s.id === 'hollow_crown_citadel' || s.id === 'elyrath_ruins' || s.id === 'the_monolith' || s.tier === 'ruin') return 'ancient-ruin';
   const terr = String(s.terrain || '').toLowerCase();
+  const nm = String(s.name || '').toLowerCase();
   if (s.id === 'blackfen' || s.id === 'greybridge' || s.id === 'crownbridge' || s.id === 'floodgate_keep' || terr.includes('bridge')) return 'stone-bridge';
   if (terr === 'river_port') return 'river-port';
   if (terr === 'sea_cliff_fort') return 'coastal-fortress';
   if (s.tier === 'port' || s.id === 'krakens_reach' || terr.includes('harb') || terr.includes('port')) return 'harbor-port';
   if (terr === 'alpine_pass' || terr === 'cliff_pass' || s.id === 'frostgate' || s.id === 'ashen_stair' || s.id === 'widows_notch' || s.id === 'rimewatch_fort') return 'alpine-pass-fort';
-  if (s.polityId === 'steppe' && (s.tier === 'capital' || s.tier === 'city')) return 'steppe-ordu';
+  if (s.tier === 'crossing') {
+    if (/(bridge|ford|ferry|sluice|weir)\b/.test(nm) || terr.includes('river') || terr.includes('ford') || (s.isCanonical === false && terr !== 'alpine_pass' && terr !== 'cliff_pass')) {
+      return 'stone-bridge';
+    }
+    return 'fortress-crossing';
+  }
+  if (s.polityId === 'steppe' && (s.tier === 'capital' || s.tier === 'city' || (s.isCanonical === false && s.tier === 'town'))) return 'steppe-ordu';
   if (s.tier === 'capital') return 'walled-citadel-sprawl';
   if (s.isCrossing || s.tier === 'fort') return 'fortress-crossing';
   if (s.tier === 'city') return 'walled-city';
-  if (s.tier === 'town' || s.tier === 'village') return 'estate-village';
+  if (s.isCanonical === false && s.tier === 'town') return 'walled-city';
+  if (s.tier === 'town' || s.tier === 'village' || s.tier === 'depot' || s.tier === 'trade_post') return 'estate-village';
   return 'watchtower';
 }
 
@@ -207,10 +225,16 @@ export class WorldMapRenderer {
       this._weatherPool[off + 2] = 0.018 + ((i * 37) % 19) * 0.0014;
       this._weatherPool[off + 3] = 0.048 + ((i * 53) % 23) * 0.0022;
     }
+    this.strategicLocations = (Array.isArray(this.world?.allNavigableLocations) && this.world.allNavigableLocations.length)
+      ? this.world.allNavigableLocations
+      : CANON_SETTLEMENTS;
+    this.strategicById = new Map();
     this.settlementChunks = new Array(CHUNKS_X * CHUNKS_Y);
     for (let i = 0; i < this.settlementChunks.length; i++) this.settlementChunks[i] = [];
-    for (let i = 0; i < CANON_SETTLEMENTS.length; i++) {
-      const st = CANON_SETTLEMENTS[i];
+    for (let i = 0; i < this.strategicLocations.length; i++) {
+      const st = this.strategicLocations[i];
+      if (!st || !Number.isFinite(st.x) || !Number.isFinite(st.y)) continue;
+      this.strategicById.set(st.id, st);
       const cx = Math.max(0, Math.min(CHUNKS_X - 1, Math.floor(st.x / CHUNK_SIZE)));
       const cy = Math.max(0, Math.min(CHUNKS_Y - 1, Math.floor(st.y / CHUNK_SIZE)));
       this.settlementChunks[cy * CHUNKS_X + cx].push(st);
@@ -221,7 +245,7 @@ export class WorldMapRenderer {
     };
   }
 
-  hasNearbySettlement(wx, wy, radius = 140) {
+  hasNearbySettlement(wx, wy, radius = 140, canonicalOnly = false) {
     const cx0 = Math.max(0, Math.floor((wx - radius) / CHUNK_SIZE));
     const cx1 = Math.min(CHUNKS_X - 1, Math.floor((wx + radius) / CHUNK_SIZE));
     const cy0 = Math.max(0, Math.floor((wy - radius) / CHUNK_SIZE));
@@ -231,13 +255,33 @@ export class WorldMapRenderer {
       for (let cx = cx0; cx <= cx1; cx++) {
         const list = this.settlementChunks[cy * CHUNKS_X + cx];
         for (let i = 0; i < list.length; i++) {
-          const dx = wx - list[i].x;
-          const dy = wy - list[i].y;
+          const item = list[i];
+          if (canonicalOnly && item.isCanonical === false) continue;
+          const dx = wx - item.x;
+          const dy = wy - item.y;
           if (dx * dx + dy * dy < r2) return true;
         }
       }
     }
     return false;
+  }
+
+  /**
+   * Single authoritative visibility predicate shared by both rendering and hit-testing
+   * across all 1,080 navigable strategic locations (120 canonical + 960 generated).
+   */
+  isLocationVisibleAtTier(s, tier) {
+    if (!s) return false;
+    if (s.id === this.selectedSettlementId || s.id === this.hoveredSettlementId) return true;
+    if (s.isCanonical !== false) {
+      const isIconicL1 = PRIORITY_SETTLEMENT_IDS.has(s.id) || s.tier === 'capital' || s.id === 'blackfen' || s.id === 'goldmere' || s.id === 'ironvale';
+      if (tier === 1) return isIconicL1;
+      if (tier === 2) return isIconicL1 || Boolean(s.hasIllustratedPlate) || s.tier === 'city' || Boolean(s.isDomainInterior) || Boolean(s.isCrossing);
+      return true;
+    }
+    if (tier === 1) return false;
+    if (tier === 2) return s.tier === 'town' || s.tier === 'port' || s.tier === 'fort' || s.tier === 'crossing';
+    return true;
   }
 
   getBrazierHaloSprite() {
@@ -451,15 +495,9 @@ export class WorldMapRenderer {
             continue;
           }
           if (minRiverDistSq(wx, wy) < 1600) continue; // Keep trees/crops strictly out of river channels (>=40px)
-          let nearSet = false;
-          for (let si = 0; si < CANON_SETTLEMENTS.length; si++) {
-            const st = CANON_SETTLEMENTS[si];
-            if (Math.hypot(st.x - wx, st.y - wy) < 105) {
-              nearSet = true;
-              break;
-            }
+          if (this.hasNearbySettlement(wx, wy, 92, true) || this.hasNearbySettlement(wx, wy, 48, false)) {
+            continue;
           }
-          if (nearSet) continue;
           const moist = sampleWorldMoisture(wx, wy);
           let kind = null;
           if (elev > 0.48) kind = 'alpine-crag';
@@ -714,38 +752,44 @@ export class WorldMapRenderer {
   }
 
   findSettlementNear(worldX, worldY) {
-    const hitRadius = Math.max(120, 26 / this.scale);
-    let best = null;
-    let bestDist = hitRadius;
-    for (const s of CANON_SETTLEMENTS) {
-      const d = Math.hypot(s.x - worldX, s.y - worldY);
-      if (d < bestDist) {
-        bestDist = d;
-        best = s;
-      }
-    }
-    if (best) return best;
-
-    // At Regional/Local/Operational zoom (tier >= 2), allow selecting generated navigable strategic locations
     const { tier } = this.getZoomTier();
-    const genList = this.world?.generatedLocations;
-    if (tier >= 2 && Array.isArray(genList) && genList.length) {
-      const genHitRadius = Math.max(36, 20 / this.scale);
-      let genBest = null;
-      let genBestDist = genHitRadius;
-      for (let i = 0; i < genList.length; i++) {
-        const g = genList[i];
-        const dx = g.x - worldX;
-        const dy = g.y - worldY;
-        if (Math.abs(dx) > genHitRadius || Math.abs(dy) > genHitRadius) continue;
-        const d = Math.hypot(dx, dy);
-        if (d < genBestDist) {
-          genBestDist = d;
-          genBest = g;
+    const canonHitRadius = tier >= 3 ? Math.max(44, 26 / this.scale) : Math.max(110, 26 / this.scale);
+    const genHitRadius = Math.max(30, 20 / this.scale);
+    const searchRadius = Math.max(canonHitRadius, genHitRadius);
+    const cx0 = Math.max(0, Math.floor((worldX - searchRadius) / CHUNK_SIZE));
+    const cx1 = Math.min(CHUNKS_X - 1, Math.floor((worldX + searchRadius) / CHUNK_SIZE));
+    const cy0 = Math.max(0, Math.floor((worldY - searchRadius) / CHUNK_SIZE));
+    const cy1 = Math.min(CHUNKS_Y - 1, Math.floor((worldY + searchRadius) / CHUNK_SIZE));
+
+    let bestCanon = null;
+    let bestCanonDist = canonHitRadius;
+    let bestGen = null;
+    let bestGenDist = genHitRadius;
+
+    for (let cy = cy0; cy <= cy1; cy++) {
+      for (let cx = cx0; cx <= cx1; cx++) {
+        const bucket = this.settlementChunks[cy * CHUNKS_X + cx];
+        for (let i = 0; i < bucket.length; i++) {
+          const s = bucket[i];
+          if (!this.isLocationVisibleAtTier(s, tier)) continue;
+          const dx = s.x - worldX;
+          const dy = s.y - worldY;
+          if (Math.abs(dx) > searchRadius || Math.abs(dy) > searchRadius) continue;
+          const d = Math.hypot(dx, dy);
+          if (s.isCanonical !== false) {
+            if (d < bestCanonDist) {
+              bestCanonDist = d;
+              bestCanon = s;
+            }
+          } else if (d < bestGenDist) {
+            bestGenDist = d;
+            bestGen = s;
+          }
         }
       }
-      if (genBest) return genBest;
     }
+    if (bestCanon) return bestCanon;
+    if (bestGen) return bestGen;
     return null;
   }
 
@@ -1768,23 +1812,41 @@ export class WorldMapRenderer {
     };
 
     if (showSettlementOverlay) {
-      const visibleSettlements = [];
-      for (const s of CANON_SETTLEMENTS) {
-        if (s.x < minWX - 260 || s.x > maxWX + 260 || s.y < minWY - 260 || s.y > maxWY + 260) continue;
-        const isSelected = s.id === this.selectedSettlementId;
-        const isIconicL1 = PRIORITY_SETTLEMENT_IDS.has(s.id) || s.tier === 'capital' || s.id === 'blackfen' || s.id === 'goldmere' || s.id === 'ironvale';
-        if (tier === 1 && !isIconicL1 && !isSelected) continue;
-        if (tier === 2 && !isIconicL1 && !s.hasIllustratedPlate && s.tier !== 'city' && !s.isDomainInterior && !s.isCrossing && !isSelected) continue;
-        visibleSettlements.push(s);
-      }
-      visibleSettlements.sort((a, b) => settlementLabelPriority(b) - settlementLabelPriority(a));
+      // Unified spatial-chunked visibility query across ALL 1,080 strategic locations (120 Canon + 960 Generated)
+      const visibleCanon = [];
+      const visibleGenerated = [];
+      const padW = tier <= 2 ? 260 : 120;
+      const sx0 = Math.max(0, Math.floor((minWX - padW) / CHUNK_SIZE));
+      const sx1 = Math.min(CHUNKS_X - 1, Math.floor((maxWX + padW) / CHUNK_SIZE));
+      const sy0 = Math.max(0, Math.floor((minWY - padW) / CHUNK_SIZE));
+      const sy1 = Math.min(CHUNKS_Y - 1, Math.floor((maxWY + padW) / CHUNK_SIZE));
+      const polMap = this.polityMap;
 
-      for (const s of visibleSettlements) {
+      for (let cy = sy0; cy <= sy1; cy++) {
+        for (let cx = sx0; cx <= sx1; cx++) {
+          const bucket = this.settlementChunks[cy * CHUNKS_X + cx];
+          for (let bi = 0; bi < bucket.length; bi++) {
+            const s = bucket[bi];
+            if (s.x < minWX - padW || s.x > maxWX + padW || s.y < minWY - padW || s.y > maxWY + padW) continue;
+            if (!this.isLocationVisibleAtTier(s, tier)) continue;
+            if (s.isCanonical !== false) {
+              visibleCanon.push(s);
+            } else {
+              visibleGenerated.push(s);
+            }
+          }
+        }
+      }
+      visibleCanon.sort((a, b) => settlementLabelPriority(b) - settlementLabelPriority(a));
+      visibleGenerated.sort((a, b) => settlementLabelPriority(b) - settlementLabelPriority(a));
+
+      // 9A-1. Canonical Settlements (highest visual hierarchy & priority labels)
+      for (const s of visibleCanon) {
         const isSelected = s.id === this.selectedSettlementId;
         const isHovered = s.id === this.hoveredSettlementId;
         const isIconicL1 = PRIORITY_SETTLEMENT_IDS.has(s.id) || s.tier === 'capital' || s.id === 'blackfen' || s.id === 'goldmere' || s.id === 'ironvale';
 
-        const pol = POLITIES.find(p => p.id === s.polityId) || POLITIES[0];
+        const pol = polMap.get(s.polityId) || POLITIES[0];
         const spriteKind = resolveSettlementSpriteKind(s);
         const archSprite = this.terrainBaker.getArchSprite(spriteKind);
         const isHeroLandmark = spriteKind === 'blackthorne-keep' || s.tier === 'capital' || s.id === 'hollow_crown_citadel';
@@ -1821,7 +1883,7 @@ export class WorldMapRenderer {
         }
 
         if (archSprite) {
-          const flipHarborWest = spriteKind === 'harbor-port' && s.waterAngleDeg != null && Math.cos((s.waterAngleDeg * Math.PI) / 180) < -0.15;
+          const flipHarborWest = (spriteKind === 'harbor-port' || spriteKind === 'river-port') && s.waterAngleDeg != null && Math.cos((s.waterAngleDeg * Math.PI) / 180) < -0.15;
           if (flipHarborWest) {
             ctx.save();
             ctx.translate(s.x, s.y);
@@ -1832,7 +1894,6 @@ export class WorldMapRenderer {
             ctx.drawImage(archSprite, s.x - iconW * 0.5, s.y - iconH * 0.72, iconW, iconH);
           }
         } else {
-          // Fallback heraldic diamond marker (no polka-dot circles)
           const dr = (iconW * 0.28);
           ctx.fillStyle = s.id === 'blackthorne_keep' ? '#d4b36e' : pol.color;
           ctx.strokeStyle = '#0d1016';
@@ -1857,7 +1918,7 @@ export class WorldMapRenderer {
           this.drawWorldBannerFlag(ctx, bannerId, bx, by, bw, bh, pol, s.x * 0.01);
         }
 
-        // Framed pure-2D circular JPEG artwork cameo for the 50 illustrated locations (Tier 2+ or selected/hovered)
+        // Framed pure-2D circular JPEG artwork cameo for illustrated locations (Tier 2+ or selected/hovered)
         if (s.hasIllustratedPlate && s.art && (tier >= 2 || isSelected || isHovered)) {
           const cameoImg = this.getLocationArtworkImage(s.art);
           if (cameoImg) {
@@ -1870,7 +1931,6 @@ export class WorldMapRenderer {
             ctx.fillStyle = '#0e1118';
             ctx.fill();
             ctx.clip();
-            // Center-crop square fit from landscape JPEG
             const iw = cameoImg.naturalWidth;
             const ih = cameoImg.naturalHeight;
             const side = Math.min(iw, ih);
@@ -1904,7 +1964,6 @@ export class WorldMapRenderer {
           const boxH = fontSize + padY * 2;
           const padGap = 4 / this.scale;
 
-          // Multi-candidate anchor offsets around settlement pin (below, above, right, left, diagonal)
           const candidates = [
             { cx: s.x, cy: s.y + iconH * 0.30 + boxH * 0.52 },
             { cx: s.x, cy: s.y - iconH * 0.78 - boxH * 0.52 },
@@ -1926,7 +1985,6 @@ export class WorldMapRenderer {
               break;
             }
           }
-          // Skip non-priority secondary settlement labels if crowded at low zoom; always place priority capitals
           if (!chosen && !isKey && tier <= 2) {
             continue;
           }
@@ -1994,168 +2052,89 @@ export class WorldMapRenderer {
         ctx.restore();
       }
 
-      // 9A-3. Generated Navigable Strategic Locations (~960 villages, forts, ports, depots, crossings, outposts)
-      // Rendered cleanly at Tier 2 (major forts/ports/towns) and Tier 3–4 (all generated sites in viewport)
-      // Visually distinct from Canon Settlements so canon vs generated status is unmistakable.
-      if (tier >= 2 && Array.isArray(this.world?.generatedLocations)) {
-        const genList = this.world.generatedLocations;
-        const polMap = this.polityMap;
-        for (let gi = 0; gi < genList.length; gi++) {
-          const g = genList[gi];
-          if (g.x < minWX - 90 || g.x > maxWX + 90 || g.y < minWY - 90 || g.y > maxWY + 90) continue;
+      // 9A-3. Unified Architectural Rendering for Generated Navigable Strategic Locations (960 sites)
+      // Rendered via chunk culling + resolveSettlementSpriteKind() across L2 (hubs) and L3–L4 (all holdings).
+      if (visibleGenerated.length) {
+        const weState = this.sim?.state?.worldExpansion;
+        for (let gi = 0; gi < visibleGenerated.length; gi++) {
+          const g = visibleGenerated[gi];
           const isSelected = g.id === this.selectedSettlementId;
           const isHovered = g.id === this.hoveredSettlementId;
-          if (tier === 2 && !isSelected && !isHovered && g.tier !== 'town' && g.tier !== 'port' && g.tier !== 'fort') {
-            continue;
-          }
-
           const pol = polMap.get(g.polityId) || POLITIES[0];
-          const r = ((tier >= 3 ? (isSelected || isHovered ? 7.2 : 5.4) : 3.6) * uiScale) / this.scale;
+          const spriteKind = resolveSettlementSpriteKind(g);
+          const archSprite = (g.tier === 'mine_camp' && this.terrainBaker.getPropSprite('mine-camp'))
+            || this.terrainBaker.getArchSprite(spriteKind);
+          const isMajorGen = g.tier === 'town' || g.tier === 'fort' || g.tier === 'port' || g.tier === 'crossing';
+          const baseGenPx = tier >= 4
+            ? (isMajorGen ? 30 : 23)
+            : tier === 3
+              ? (isMajorGen ? 24 : 18)
+              : (isSelected || isHovered ? 20 : 14);
+          const minWorldGen = isMajorGen ? 15 : 11;
+          const gSz = Math.max(minWorldGen * uiScale, (baseGenPx * uiScale) / this.scale);
+          const r = ((tier >= 3 ? (isSelected || isHovered ? 7.0 : 5.2) : 3.8) * uiScale) / this.scale;
+          const activeSiege = this.sim?.state?.logistics?.activeSieges?.[g.id] || null;
+          const regStab = g.regionId && weState?.regionalStability?.[g.regionId] != null
+            ? weState.regionalStability[g.regionId]
+            : 75;
 
           ctx.save();
+          if (showFlashpointOverlay && (activeSiege || regStab < 42)) {
+            ctx.strokeStyle = activeSiege ? 'rgba(226, 96, 100, 0.88)' : 'rgba(232, 164, 78, 0.65)';
+            ctx.lineWidth = 1.8 / this.scale;
+            ctx.setLineDash([4 / this.scale, 3 / this.scale]);
+            ctx.beginPath();
+            ctx.ellipse(g.x, g.y + gSz * 0.08, gSz * 0.58, gSz * 0.30, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
           if (isSelected || isHovered) {
             ctx.strokeStyle = '#f7e1a0';
             ctx.lineWidth = 2.0 / this.scale;
             ctx.beginPath();
-            ctx.arc(g.x, g.y, r * 1.75, 0, Math.PI * 2);
+            ctx.ellipse(g.x, g.y + gSz * 0.08, gSz * 0.52, gSz * 0.28, 0, 0, Math.PI * 2);
             ctx.stroke();
           }
 
-          ctx.fillStyle = isParchment ? 'rgba(244, 234, 210, 0.88)' : 'rgba(18, 22, 30, 0.86)';
-          ctx.strokeStyle = isSelected ? '#f7e1a0' : (pol.border || pol.color || '#b8a47a');
-          ctx.lineWidth = 1.25 / this.scale;
-
-          const genPropKey = tier >= 3
-            ? (g.terrain === 'river_port' ? 'river-port'
-              : g.terrain === 'sea_cliff_fort' ? 'coastal-fortress'
-              : (g.tier === 'fort' || g.tier === 'outpost') ? 'watchtower'
-              : g.tier === 'port' ? 'harbor-port'
-              : g.tier === 'mine_camp' ? 'mine-camp'
-              : g.tier === 'town' ? 'walled-city'
-              : (g.tier === 'village' ? 'estate-village' : 'farmland-plots'))
-            : null;
-          const genSprite = genPropKey
-            ? (this.terrainBaker.getArchSprite(genPropKey) || this.terrainBaker.getPropSprite(genPropKey))
-            : null;
-
-          if (genSprite && tier >= 3) {
-            const gSz = ((g.tier === 'town' || g.tier === 'fort' || g.tier === 'port' ? 20 : 16) * uiScale) / this.scale;
-            ctx.fillStyle = pol.color;
+          if (archSprite) {
+            // Subtle polity-coded plinth under architectural sprite to distinguish generated holdings cleanly from canonical seats
+            ctx.fillStyle = isParchment ? 'rgba(236, 224, 196, 0.72)' : 'rgba(14, 18, 26, 0.68)';
+            ctx.strokeStyle = isSelected ? '#f7e1a0' : (pol.border || pol.color || '#a69470');
+            ctx.lineWidth = (isSelected ? 1.5 : 1.0) / this.scale;
             ctx.beginPath();
-            ctx.ellipse(g.x, g.y + gSz * 0.08, gSz * 0.34, gSz * 0.18, 0, 0, Math.PI * 2);
+            ctx.ellipse(g.x, g.y + gSz * 0.08, gSz * 0.36, gSz * 0.19, 0, 0, Math.PI * 2);
             ctx.fill();
-            const flipGenWest = genPropKey === 'harbor-port' && g.waterAngleDeg != null && Math.cos((g.waterAngleDeg * Math.PI) / 180) < -0.15;
+            ctx.stroke();
+
+            const flipGenWest = (spriteKind === 'harbor-port' || spriteKind === 'river-port') && g.waterAngleDeg != null && Math.cos((g.waterAngleDeg * Math.PI) / 180) < -0.15;
             if (flipGenWest) {
               ctx.save();
               ctx.translate(g.x, g.y);
               ctx.scale(-1, 1);
-              ctx.drawImage(genSprite, -gSz * 0.5, -gSz * 0.72, gSz, gSz);
+              ctx.drawImage(archSprite, -gSz * 0.5, -gSz * 0.72, gSz, gSz);
               ctx.restore();
             } else {
-              ctx.drawImage(genSprite, g.x - gSz * 0.5, g.y - gSz * 0.72, gSz, gSz);
+              ctx.drawImage(archSprite, g.x - gSz * 0.5, g.y - gSz * 0.72, gSz, gSz);
             }
-          } else if (g.tier === 'fort' || g.tier === 'outpost') {
-            // Diegetic watch-cairn diamond bastion medallion
-            ctx.beginPath();
-            ctx.moveTo(g.x, g.y - r * 1.15);
-            ctx.lineTo(g.x + r * 0.95, g.y);
-            ctx.lineTo(g.x, g.y + r * 1.15);
-            ctx.lineTo(g.x - r * 0.95, g.y);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-            // Inner crenellated turret pip
-            ctx.fillStyle = pol.color;
-            ctx.fillRect(g.x - r * 0.42, g.y - r * 0.42, r * 0.84, r * 0.84);
-            ctx.fillStyle = '#f2d992';
-            ctx.beginPath();
-            ctx.arc(g.x, g.y - r * 0.52, r * 0.16, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (g.tier === 'port') {
-            // Diegetic maritime harbor anchor medallion
-            ctx.beginPath();
-            ctx.arc(g.x, g.y, r * 1.12, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.strokeStyle = '#7ad4e6';
-            ctx.stroke();
-            ctx.strokeStyle = '#cbeeff';
-            ctx.lineWidth = Math.max(0.9, 1.05 / this.scale);
-            ctx.beginPath();
-            ctx.moveTo(g.x, g.y - r * 0.56);
-            ctx.lineTo(g.x, g.y + r * 0.52);
-            ctx.moveTo(g.x - r * 0.42, g.y - r * 0.22);
-            ctx.lineTo(g.x + r * 0.42, g.y - r * 0.22);
-            ctx.arc(g.x, g.y + r * 0.16, r * 0.42, 0.15 * Math.PI, 0.85 * Math.PI);
-            ctx.stroke();
-          } else if (g.tier === 'mine_camp') {
-            // Diegetic mine iron-pick micro-medallion
-            ctx.beginPath();
-            ctx.arc(g.x, g.y, r * 1.08, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.strokeStyle = '#d9cbb4';
-            ctx.lineWidth = Math.max(0.95, 1.15 / this.scale);
-            ctx.beginPath();
-            ctx.moveTo(g.x - r * 0.52, g.y + r * 0.52);
-            ctx.lineTo(g.x + r * 0.42, g.y - r * 0.42);
-            ctx.moveTo(g.x - r * 0.16, g.y - r * 0.62);
-            ctx.quadraticCurveTo(g.x + r * 0.46, g.y - r * 0.46, g.x + r * 0.62, g.y + r * 0.16);
-            ctx.stroke();
-          } else if (g.tier === 'depot' || g.tier === 'trade_post') {
-            // Diegetic granary wheat-sheaf medallion
-            ctx.beginPath();
-            ctx.arc(g.x, g.y, r * 1.08, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.strokeStyle = '#e5c16c';
-            ctx.lineWidth = Math.max(0.9, 1.05 / this.scale);
-            ctx.beginPath();
-            ctx.moveTo(g.x, g.y - r * 0.62);
-            ctx.lineTo(g.x, g.y + r * 0.56);
-            ctx.moveTo(g.x - r * 0.36, g.y - r * 0.28);
-            ctx.lineTo(g.x, g.y - r * 0.04);
-            ctx.lineTo(g.x + r * 0.36, g.y - r * 0.28);
-            ctx.moveTo(g.x - r * 0.38, g.y + r * 0.12);
-            ctx.lineTo(g.x, g.y + r * 0.34);
-            ctx.lineTo(g.x + r * 0.38, g.y + r * 0.12);
-            ctx.stroke();
-          } else if (g.polityId === 'lumenhold' || /abbey|priory|sanctuary|chapel|cloister/i.test(g.name || '')) {
-            // Diegetic abbey crosslet micro-medallion
-            ctx.beginPath();
-            ctx.arc(g.x, g.y, r * 1.08, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.strokeStyle = '#f2d992';
-            ctx.lineWidth = Math.max(0.95, 1.15 / this.scale);
-            ctx.beginPath();
-            ctx.moveTo(g.x, g.y - r * 0.6);
-            ctx.lineTo(g.x, g.y + r * 0.6);
-            ctx.moveTo(g.x - r * 0.45, g.y - r * 0.12);
-            ctx.lineTo(g.x + r * 0.45, g.y - r * 0.12);
-            ctx.stroke();
           } else {
-            // Diegetic cottage gable cluster medallion (towns, villages, crossings)
+            // Clean heraldic fallback diamond if sprite is still loading
+            ctx.fillStyle = isParchment ? 'rgba(244, 234, 210, 0.88)' : 'rgba(18, 22, 30, 0.86)';
+            ctx.strokeStyle = isSelected ? '#f7e1a0' : (pol.border || pol.color || '#b8a47a');
+            ctx.lineWidth = 1.25 / this.scale;
             ctx.beginPath();
-            ctx.arc(g.x, g.y, r * 1.08, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = pol.color;
-            ctx.beginPath();
-            ctx.moveTo(g.x - r * 0.54, g.y + r * 0.42);
-            ctx.lineTo(g.x - r * 0.54, g.y - r * 0.06);
-            ctx.lineTo(g.x, g.y - r * 0.56);
-            ctx.lineTo(g.x + r * 0.54, g.y - r * 0.06);
-            ctx.lineTo(g.x + r * 0.54, g.y + r * 0.42);
+            ctx.moveTo(g.x, g.y - r);
+            ctx.lineTo(g.x + r, g.y);
+            ctx.lineTo(g.x, g.y + r);
+            ctx.lineTo(g.x - r, g.y);
             ctx.closePath();
             ctx.fill();
-            ctx.strokeStyle = isParchment ? '#2a2015' : '#f2e8d2';
-            ctx.lineWidth = Math.max(0.75, 0.85 / this.scale);
             ctx.stroke();
           }
 
-          // Collision-culled subtle label at Tier 3–4 (always yields to canonical settlements)
+          // Collision-culled subtle label at Tier 3–4 (or when selected/hovered at Tier 2; always yields to canonical seats)
           if (tier >= 3 || isSelected || isHovered) {
-            const fs = Math.round((8.4 * uiScale) / this.scale);
+            const fs = Math.round(((isMajorGen ? 8.8 : 8.0) * uiScale) / this.scale);
             ctx.font = `500 ${fs}px 'Cinzel', Georgia, serif`;
             const tw = ctx.measureText(g.name).width;
             const padX = 4.5 / this.scale;
@@ -2163,10 +2142,10 @@ export class WorldMapRenderer {
             const bw = tw + padX * 2;
             const bh = fs + padY * 2;
             const lx = g.x - bw * 0.5;
-            const ly = g.y + r + 3.5 / this.scale;
-            if (isSelected || isHovered || !boxesOverlap(lx, ly, lx + bw, ly + bh, 3 / this.scale)) {
+            const ly = g.y + gSz * 0.28 + 2.5 / this.scale;
+            if (isSelected || isHovered || !boxesOverlap(lx, ly, lx + bw, ly + bh, 3.5 / this.scale)) {
               registerLabelBox({ kind: 'generated', id: g.id, text: g.name, x1: lx, y1: ly, x2: lx + bw, y2: ly + bh });
-              ctx.fillStyle = isParchment ? 'rgba(240, 229, 198, 0.78)' : 'rgba(12, 16, 23, 0.72)';
+              ctx.fillStyle = isParchment ? 'rgba(240, 229, 198, 0.80)' : 'rgba(12, 16, 23, 0.74)';
               ctx.strokeStyle = isSelected ? '#f7e1a0' : 'rgba(182, 168, 138, 0.42)';
               ctx.lineWidth = 0.85 / this.scale;
               ctx.beginPath();
@@ -2861,21 +2840,55 @@ export class WorldMapRenderer {
     const sx = w / WORLD_WIDTH;
     const sy = h / WORLD_HEIGHT;
 
+    // Draw all 960 generated strategic holdings subtly, then all 120 canonical settlements prominently
     const genLocs = this.world?.generatedLocations;
     if (genLocs && genLocs.length) {
-      mctx.fillStyle = 'rgba(196, 182, 152, 0.24)';
-      for (let i = 0; i < genLocs.length; i += 2) {
+      mctx.fillStyle = 'rgba(202, 188, 158, 0.30)';
+      for (let i = 0; i < genLocs.length; i++) {
         const g = genLocs[i];
-        mctx.fillRect(g.x * sx - 0.4, g.y * sy - 0.4, 0.9, 0.9);
+        mctx.fillRect(g.x * sx - 0.45, g.y * sy - 0.45, 0.9, 0.9);
       }
     }
 
     for (const s of CANON_SETTLEMENTS) {
-      mctx.fillStyle = s.isDomainInterior ? '#f4d58d' : (s.tier === 'capital' ? '#e8dfd0' : 'rgba(220,210,190,0.55)');
+      mctx.fillStyle = s.isDomainInterior ? '#f4d58d' : (s.tier === 'capital' ? '#efe7d6' : 'rgba(224,214,194,0.68)');
       const r = s.tier === 'capital' ? 2.2 : 1.3;
       mctx.beginPath();
       mctx.arc(s.x * sx, s.y * sy, r, 0, Math.PI * 2);
       mctx.fill();
+    }
+
+    // Active sieges (crimson alert beacon)
+    const activeSieges = this.sim?.state?.logistics?.activeSieges || {};
+    for (const sgId of Object.keys(activeSieges)) {
+      const targetLoc = this.strategicById.get(sgId) || this.sim?.graph?.getNode?.(sgId);
+      if (!targetLoc) continue;
+      mctx.fillStyle = '#e05858';
+      mctx.strokeStyle = '#ffd0d0';
+      mctx.lineWidth = 0.8;
+      mctx.beginPath();
+      mctx.arc(targetLoc.x * sx, targetLoc.y * sy, 2.8, 0, Math.PI * 2);
+      mctx.fill();
+      mctx.stroke();
+    }
+
+    // Autonomous mobile parties & couriers (compact tactical pips)
+    for (const p of (this.sim?.state?.parties || [])) {
+      if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+      mctx.fillStyle = p.archetype === 'courier' ? '#7acde0' : '#d69c5c';
+      mctx.fillRect(p.x * sx - 1.1, p.y * sy - 1.1, 2.2, 2.2);
+    }
+
+    // Highlight currently selected location (canonical OR generated)
+    if (this.selectedSettlementId) {
+      const selLoc = this.strategicById.get(this.selectedSettlementId) || this.sim?.graph?.getNode?.(this.selectedSettlementId);
+      if (selLoc) {
+        mctx.strokeStyle = '#f7e1a0';
+        mctx.lineWidth = 1.4;
+        mctx.beginPath();
+        mctx.arc(selLoc.x * sx, selLoc.y * sy, 4.2, 0, Math.PI * 2);
+        mctx.stroke();
+      }
     }
 
     const pp = this.sim?.state?.logistics?.playerParty;

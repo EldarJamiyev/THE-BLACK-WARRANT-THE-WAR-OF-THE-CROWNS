@@ -1875,6 +1875,27 @@ export function selectLocationDossier(sim, locationId) {
       }
     };
 
+    const resources = Array.isArray(settlement.resources) ? [...settlement.resources] : [];
+    const playerHere = s?.logistics?.playerParty?.locationId === settlement.id;
+    const visitedGen = Array.isArray(s?.worldExpansion?.visitedGeneratedIds) && s.worldExpansion.visitedGeneratedIds.includes(settlement.id);
+    const visited = Boolean(playerHere || visitedGen || s?.worldExpansion?.visitedLocations?.[settlement.id]);
+    const availableActions = [];
+    const unavailableActions = [];
+    if (isCanonical) {
+      availableActions.push({ id: 'open-settlement-hub', label: 'Enter Sovereign Seat' });
+    } else {
+      unavailableActions.push({ id: 'open-settlement-hub', label: 'Enter Sovereign Seat', reason: 'Regional survey holding — no royal court or seat hall located here.' });
+    }
+    if (!playerHere) {
+      availableActions.push({ id: 'march-to-settlement', label: 'March Party Here' });
+    }
+    if (activeSiege) {
+      availableActions.push({ id: 'open-siege-modal', label: 'Manage Siege' });
+    }
+    if (!isCanonical && settlement.parentCanonId) {
+      availableActions.push({ id: 'focus-location', label: 'Inspect Parent Seat', targetId: settlement.parentCanonId });
+    }
+
     return {
       available: true,
       id: settlement.id,
@@ -1894,6 +1915,11 @@ export function selectLocationDossier(sim, locationId) {
       countyName: adminCounty?.name || '',
       terrain: settlement.terrain || 'highlands',
       elevationM: settlement.elevationM || 240,
+      waterAngleDeg: settlement.waterAngleDeg ?? null,
+      resources,
+      visited,
+      availableActions,
+      unavailableActions,
       infrastructure: settlement.infrastructure || '',
       economicRole: settlement.economicRole || '',
       depotCapacityT,

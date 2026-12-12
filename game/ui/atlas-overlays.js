@@ -144,6 +144,11 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
           ? `<button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="trade">Trade Ledger →</button>`
           : ''}
       </div>
+      ${!loc.isCanonical && loc.unavailableActions?.length ? `
+        <div class="intel-empty" data-testid="loc-generated-scope-note" style="margin-bottom:8px;font-size:11px">
+          <strong>Regional Holding Scope:</strong> March, supply inspection, and road routing are supported here. ${esc(loc.unavailableActions[0].reason)}
+        </div>
+      ` : ''}
 
       <div class="intel-subhead" data-loc-section="overview">1. Overview</div>
       ${loc.roleEmphasis ? `
@@ -177,8 +182,10 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
 
       <div class="intel-subhead" data-loc-section="architecture">3. Architecture &amp; Defences</div>
       ${loc.infrastructure ? `<div class="loc-dossier-infra"><strong>Key Works:</strong> ${esc(loc.infrastructure)}</div>` : ''}
+      ${loc.resources?.length ? `<div class="kv-row"><span>Local Resources</span><strong>${esc(loc.resources.join(', '))}</strong></div>` : ''}
       <div class="kv-row"><span>Terrain &amp; Elevation</span><strong class="tabular">${esc(loc.terrain)} · ${loc.elevationM} m</strong></div>
       <div class="kv-row"><span>Depot Capacity / Frontier</span><strong class="tabular">${loc.depotCapacityT} t · ${loc.closedFrontier ? 'Closed Writ' : (loc.isPort ? 'Port / Open' : 'Open Road')}</strong></div>
+      <div class="kv-row"><span>Survey / Visit Status</span><strong>${loc.visited ? 'Visited by Black Banner' : 'Surveyed Only'}</strong></div>
       ${cond ? `
         <div class="kv-row"><span>Unrest / Scarcity</span><strong class="tabular" style="color:${cond.unrest >= 42 || cond.scarcityLevel >= 40 ? 'var(--crimson)' : 'var(--ink)'}">${cond.unrest}% · ${cond.scarcityLevel}%</strong></div>
         <div class="kv-row"><span>Readiness / Trade Integrity</span><strong class="tabular">${cond.garrisonReadiness}% · ${cond.tradeIntegrity}%</strong></div>

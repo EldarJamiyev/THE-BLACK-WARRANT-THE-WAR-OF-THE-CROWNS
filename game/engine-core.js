@@ -920,7 +920,7 @@ export class GameSimulation {
           route: preview.route,
           routeIndex: 0,
           edgeProgressKm: 0,
-          speedKmDay: s.weather?.isWinter ? 38 : 52,
+          speedKmDay: s.weather?.isWinter ? 42 : 58,
           strength: 45,
           rewardSM: preview.rewardSM,
           electorId: preview.cfg.electorId || null,
@@ -2781,6 +2781,12 @@ export class GameSimulation {
     this.state.politics = {
       ...this.state.politics,
       ...(parsed.politics || {}),
+      factionPostures: parsed.politics?.factionPostures && typeof parsed.politics.factionPostures === 'object'
+        ? Object.fromEntries(Object.entries(parsed.politics.factionPostures).map(([k, v]) => [k, v && typeof v === 'object' ? { ...v, actionCooldowns: { ...(v.actionCooldowns || {}) } } : v]))
+        : {},
+      polityActionLog: Array.isArray(parsed.politics?.polityActionLog)
+        ? parsed.politics.polityActionLog.map(entry => ({ ...entry }))
+        : [],
       storyFlags: {
         ...(parsed.politics?.storyFlags || {})
       },

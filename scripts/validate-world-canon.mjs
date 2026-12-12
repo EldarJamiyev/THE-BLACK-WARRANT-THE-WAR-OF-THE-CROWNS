@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { STORY_CARDS, POLITIES } from "../game/canon-data.js";
 import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from "../game/world-gazetteer.js";
-import { getDefaultExpandedWorld } from "../game/world-expansion.js";
+import { getDefaultExpandedWorld, validateStrategicLocationGeography } from "../game/world-expansion.js";
 import { sampleEdgeCurve } from "../game/province-graph.js";
 import {
   WORLD_WIDTH,
@@ -453,43 +453,7 @@ for (const p of POLITIES) {
   }
 }
 
-// 6. Permanent Geographic, Hydrologic, Route & Blender Plate Integrity Gate
-const distPointToSeg2D = (px, py, ax, ay, bx, by) => {
-  const dx = bx - ax;
-  const dy = by - ay;
-  const len2 = dx * dx + dy * dy;
-  if (len2 <= 1e-6) return Math.hypot(px - ax, py - ay);
-  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2));
-  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
-};
-const distToMajorRiverPx = (px, py) => {
-  let best = Infinity;
-  for (const r of MAJOR_RIVERS) {
-    const pts = r.points || [];
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0x = pts[i].x ?? pts[i][0];
-      const p0y = pts[i].y ?? pts[i][1];
-      const p1x = pts[i + 1].x ?? pts[i + 1][0];
-      const p1y = pts[i + 1].y ?? pts[i + 1][1];
-      const d = distPointToSeg2D(px, py, p0x, p0y, p1x, p1y);
-      if (d < best) best = d;
-    }
-  }
-  return best;
-};
-const minCoastSeaDistPx = (px, py, maxRadius = 80) => {
-  let best = Infinity;
-  for (let r = 8; r <= maxRadius; r += 8) {
-    for (let i = 0; i < 16; i++) {
-      const th = (i / 16) * Math.PI * 2;
-      const sx = px + Math.cos(th) * r;
-      const sy = py + Math.sin(th) * r;
-      if (!isLandCoordinate(sx, sy)) return r;
-    }
-  }
-  return best;
-};
-
+// 6. Permanent Geographic, Hydrologic, Architectural Footprint & Route Integrity Gate
 const expandedWorld = getDefaultExpandedWorld();
 const allLocations1080 = expandedWorld.allNavigableLocations || [];
 const allRoutes2110 = expandedWorld.allRoutes || [];
@@ -498,56 +462,35 @@ if (allRoutes2110.length < 2110) fail(`Expected >= 2,110 validated routes; got $
 if (MAJOR_RIVERS.length < 18) fail(`Expected >= 18 continental major rivers; got ${MAJOR_RIVERS.length}`);
 
 const locByIdMap = expandedWorld.navigableById || new Map(allLocations1080.map(l => [l.id, l]));
-const waterSettlements = [];
-const dryPorts = [];
-const riverlessBridges = [];
+const geoFailures = [];
 for (const s of allLocations1080) {
-  if (!isLandCoordinate(s.x, s.y)) {
-    waterSettlements.push(`${s.id} (${s.x},${s.y})`);
-  }
-  const terr = String(s.terrain || "").toLowerCase();
-  const nm = String(s.name || "").toLowerCase();
-  if (s.isCanonical !== false) {
-    let landCount = 0;
-    for (let dx = -18; dx <= 18; dx += 18) {
-      for (let dy = -18; dy <= 18; dy += 18) {
-        if (isLandCoordinate(s.x + dx, s.y + dy)) landCount++;
-      }
-    }
-    const minSolid = terr.includes("coastal") || terr.includes("harb") || terr.includes("sea_cliff") || terr === "port" || terr === "archipelago" ? 4 : 7;
-    if (landCount < minSolid) {
-      waterSettlements.push(`${s.id} weak-footprint ${landCount}/9`);
-    }
-  }
-  if (terr === "river_port") {
-    const rd = distToMajorRiverPx(s.x, s.y);
-    if (rd > 60) dryPorts.push(`${s.id} (river_port dist=${rd.toFixed(1)}px)`);
-  } else if (terr === "coastal" || terr === "port" || terr === "harbor" || (s.isCanonical === false && /(harbor|haven|quay|dockyard|landing|cove|sound)\b/.test(nm))) {
-    const cd = minCoastSeaDistPx(s.x, s.y, 76);
-    const rd = distToMajorRiverPx(s.x, s.y);
-    if (cd > 76 && rd > 60) {
-      dryPorts.push(`${s.id} (coast>${cd}px, river>${rd.toFixed(0)}px)`);
-    }
-  }
-  if (s.isCanonical !== false && /(bridge|ford|crossing)\b/.test(nm) && !/bridge/.test(s.id) === false) {
-    const rd = distToMajorRiverPx(s.x, s.y);
-    if (rd > 85) riverlessBridges.push(`${s.id} (river dist=${rd.toFixed(0)}px)`);
+  const res = validateStrategicLocationGeography(s);
+  if (!res.valid) {
+    geoFailures.push(`${s.id} [${s.isCanonical !== false ? 'CANON' : 'GEN'} · ${s.terrain}]: ${res.errors.join('; ')}`);
   }
 }
-if (waterSettlements.length > 0) fail("Settlements on open water / weak land footprint:\n  - " + waterSettlements.join("\n  - "));
-if (dryPorts.length > 0) fail("Harbors / River ports missing adjacent water:\n  - " + dryPorts.join("\n  - "));
-if (riverlessBridges.length > 0) fail("Canonical bridges/fords missing major river:\n  - " + riverlessBridges.join("\n  - "));
+if (geoFailures.length > 0) {
+  fail(`Geographic / hydrologic / architectural footprint violations (${geoFailures.length}):\n  - ` + geoFailures.slice(0, 20).join("\n  - "));
+}
 
 const badLandEdges = [];
 const badSeaEdges = [];
+const domainLawViolations = [];
+let widowsNotchSealed = false;
 for (const e of allRoutes2110) {
   const a = locByIdMap.get(e.from);
   const b = locByIdMap.get(e.to);
   if (!a || !b) fail(`Orphan route ${e.id || e.from + "->" + e.to}`);
+  if ((a.id === "widows_notch" || b.id === "widows_notch") && e.sealed) {
+    widowsNotchSealed = true;
+  }
+  if (e.isCanonical === false && (a.isDomainInterior || b.isDomainInterior)) {
+    domainLawViolations.push(`${a.id}->${b.id} violates Closed-Frontier Law`);
+  }
   let seaPts = 0;
   let highLandPts = 0;
-  for (let i = 1; i <= 11; i++) {
-    const pt = sampleEdgeCurve(a, b, e, i / 12);
+  for (let i = 1; i <= 15; i++) {
+    const pt = sampleEdgeCurve(a, b, e, i / 16);
     const elev = sampleWorldElevation(pt.x, pt.y);
     if (elev < -0.025) seaPts++;
     if (elev > 0.08) highLandPts++;
@@ -558,6 +501,8 @@ for (const e of allRoutes2110) {
     if (seaPts >= 2) badLandEdges.push(`${a.id}->${b.id} (${e.terrain}, seaPts=${seaPts})`);
   }
 }
+if (!widowsNotchSealed) fail("Widow's Notch must retain its canonical sealed route status");
+if (domainLawViolations.length > 0) fail("Closed-Frontier Law violations:\n  - " + domainLawViolations.slice(0, 12).join("\n  - "));
 if (badLandEdges.length > 0) fail("Land routes crossing open sea:\n  - " + badLandEdges.slice(0, 12).join("\n  - "));
 if (badSeaEdges.length > 0) fail("Sea routes crossing inland highlands:\n  - " + badSeaEdges.slice(0, 12).join("\n  - "));
 

@@ -8755,6 +8755,224 @@ test('164. URL ?focus= Deep-Link, Collapsible Morning Ledger Pill, Obsidian-Bras
   assert.ok(mobileFeedbackBlock.includes('top: 94px') && mobileFeedbackBlock.includes('bottom: auto'), 'Mobile .feedback-banner must anchor top: 94px; bottom: auto to clear both the wrapped mobile top bar and #tutorialToast');
 });
 
+test('165. Landing Page Header Sigil Golden Pulse, Realm Hover Scaling & Canonical Lore Index / Glossary Drawer', () => {
+  const html = fs.readFileSync('index.html', 'utf8');
+  assert.ok(html.includes('@keyframes sigilGoldenPulse'), 'index.html must define sigilGoldenPulse keyframe for header sigil');
+  assert.match(html, /animation:\s*sigilGoldenPulse/, 'index.html .sigil must apply subtle golden pulse animation');
+  assert.ok(html.includes('.realm:hover') && html.includes('scale('), 'index.html .realm buttons must include smooth hover scaling transitions');
+  assert.match(html, /prefers-reduced-motion:\s*reduce/, 'index.html must respect prefers-reduced-motion');
+  assert.ok(html.includes('id="loreGlossaryDrawer"') && html.includes('id="loreGlossarySearch"') && html.includes('id="toggleLoreDrawerBtn"'), 'index.html modal must include the integrated searchable Lore Index & Glossary drawer');
+  assert.ok(html.includes('STORY_CARDS') && html.includes('CANON_CHARACTERS') && html.includes('CANON_SETTLEMENTS') && html.includes('SEVEN_ELECTORS'), 'index.html lore glossary must import real canonical exports from ./game/canon-data.js');
+  assert.ok(!html.includes('window.alert(') && !html.includes('window.open('), 'index.html must never use window.alert or window.open');
+});
+
+test('166. Unified 1,080 Strategic Map Registry, Architectural Sprite Coverage, LOD Visibility & Hit-Test Parity', async () => {
+  const { WorldMapRenderer, resolveSettlementSpriteKind } = await import('../game/map-renderer.js');
+  const { ARCH_SPRITE_PATHS } = await import('../game/terrain-baker.js');
+  const { getDefaultExpandedWorld } = await import('../game/world-expansion.js');
+  const { selectLocationDossier } = await import('../game/selectors/world-intelligence.js');
+  const { renderLocationDossierPanelHTML } = await import('../game/ui/atlas-overlays.js');
+
+  const expanded = getDefaultExpandedWorld();
+  const sim = new GameSimulation(8420914);
+  const fakeCanvas = {
+    clientWidth: 1440,
+    clientHeight: 900,
+    getBoundingClientRect: () => ({ width: 1440, height: 900, left: 0, top: 0 }),
+    getContext: () => ({})
+  };
+  const worldStub = {
+    allNavigableLocations: expanded.allNavigableLocations,
+    generatedLocations: expanded.generatedLocations,
+    regions: expanded.regions
+  };
+  const renderer = new WorldMapRenderer(fakeCanvas, worldStub, sim);
+
+  // 1. All 1,080 strategic sites must be indexed in settlementChunks & strategicById
+  let indexedCount = 0;
+  for (const bucket of renderer.settlementChunks) indexedCount += bucket.length;
+  assert.equal(indexedCount, expanded.allNavigableLocations.length, 'settlementChunks must index all 1,080 navigable strategic locations');
+  assert.ok(indexedCount >= 1080, `Expected >= 1,080 chunk-indexed strategic locations, got ${indexedCount}`);
+
+  // 2. Every canonical and generated location resolves to a real architectural sprite key in ARCH_SPRITE_PATHS
+  const validSpriteKeys = new Set(Object.keys(ARCH_SPRITE_PATHS));
+  const usedSprites = new Set();
+  for (const loc of expanded.allNavigableLocations) {
+    const kind = resolveSettlementSpriteKind(loc);
+    assert.ok(validSpriteKeys.has(kind), `Location ${loc.id} resolved to unknown sprite "${kind}"`);
+    usedSprites.add(kind);
+  }
+  assert.ok(usedSprites.size >= 8, `Expected rich architectural sprite variety (>=8 distinct kinds), got ${usedSprites.size}`);
+
+  // 3. LOD visibility & chunked findSettlementNear hit-test parity
+  const sampleVillage = expanded.generatedLocations.find(g => g.tier === 'village');
+  const sampleTown = expanded.generatedLocations.find(g => g.tier === 'town');
+  assert.ok(sampleVillage && sampleTown, 'Must have generated village and town samples');
+
+  // At L1 Continental, unselected generated village is hidden and not hit-tested
+  renderer.scale = 0.14;
+  assert.equal(renderer.isLocationVisibleAtTier(sampleVillage, 1), false, 'Unselected generated village hidden at L1');
+  assert.equal(renderer.findSettlementNear(sampleVillage.x, sampleVillage.y)?.id === sampleVillage.id, false, 'Hidden L1 generated village must not steal hit-test clicks');
+
+  // At L2 Regional, generated towns are visible & clickable; villages wait for L3
+  renderer.scale = 0.55;
+  assert.equal(renderer.isLocationVisibleAtTier(sampleTown, 2), true, 'Generated town visible at L2');
+  assert.equal(renderer.isLocationVisibleAtTier(sampleVillage, 2), false, 'Generated village deferred until L3');
+
+  // At L3 Local, generated village is visible AND clickable via chunked findSettlementNear
+  renderer.scale = 1.45;
+  assert.equal(renderer.isLocationVisibleAtTier(sampleVillage, 3), true, 'Generated village visible at L3');
+  const hit = renderer.findSettlementNear(sampleVillage.x, sampleVillage.y);
+  assert.equal(hit?.id, sampleVillage.id, 'Chunked findSettlementNear must return exact generated holding at L3');
+
+  // 4. Generated location dossier exposes resources & explicit supported/unavailable actions
+  const dossier = selectLocationDossier(sim, sampleTown.id);
+  assert.equal(dossier.available, true);
+  assert.equal(dossier.isCanonical, false);
+  assert.ok(Array.isArray(dossier.resources) && dossier.resources.length > 0, 'Generated holding dossier must expose local resources');
+  assert.ok(dossier.availableActions.some(a => a.id === 'march-to-settlement'), 'Generated holding must support marching');
+  assert.ok(dossier.unavailableActions.some(a => a.id === 'open-settlement-hub'), 'Generated holding must clearly mark Sovereign Court unavailable');
+  const html = renderLocationDossierPanelHTML(sim, sampleTown.id);
+  assert.ok(html.includes('loc-generated-scope-note') && html.includes('Local Resources'), 'Dossier HTML must display holding scope note and local resources');
+});
+
+test('167. Geographic Integrity, Fixed Bridge/Ford/Crossing Classifier (Positive + Negative) & Hydrology Alignment', async () => {
+  const { getDefaultExpandedWorld, validateStrategicLocationGeography } = await import('../game/world-expansion.js');
+  const expanded = getDefaultExpandedWorld();
+
+  // 1. Positive gate: ALL 1,080 canonical & generated strategic sites must pass full geographic, footprint & hydrology checks
+  const failures = [];
+  let riverPortCount = 0;
+  let generatedCrossingCount = 0;
+  for (const s of expanded.allNavigableLocations) {
+    const res = validateStrategicLocationGeography(s);
+    if (!res.valid) failures.push(`${s.id}: ${res.errors.join('; ')}`);
+    if (s.terrain === 'river_port') {
+      riverPortCount++;
+      assert.ok(Number.isFinite(s.waterAngleDeg), `River port ${s.id} must have a finite directional waterAngleDeg`);
+    }
+    if (s.isCanonical === false && s.tier === 'crossing') generatedCrossingCount++;
+  }
+  assert.equal(failures.length, 0, `Expected 0 geographic/hydrologic violations across 1,080 sites, got:\n${failures.slice(0, 10).join('\n')}`);
+  assert.ok(riverPortCount >= 5 && generatedCrossingCount >= 5, `Expected river ports (${riverPortCount}) and generated river crossings (${generatedCrossingCount})`);
+
+  // 2. Negative gate: synthetic riverless ford / crossing far from any river MUST be rejected (verifying old L523 bug is permanently fixed)
+  const fakeCanonFord = {
+    id: 'synthetic_dry_ford',
+    name: 'Dryridge Ford',
+    x: 11200,
+    y: 4200,
+    terrain: 'fertile_plains',
+    tier: 'town',
+    isCanonical: true
+  };
+  const fakeCanonRes = validateStrategicLocationGeography(fakeCanonFord);
+  assert.equal(fakeCanonRes.valid, false, 'Synthetic canonical ford far from any major river must fail validation');
+  assert.ok(fakeCanonRes.errors.some(e => /missing major river/i.test(e)), `Expected missing major river error, got: ${fakeCanonRes.errors.join(', ')}`);
+
+  const fakeGenCrossing = {
+    id: 'gen_test_crossing_999',
+    name: 'Dustplain Crossing',
+    x: 11200,
+    y: 4200,
+    terrain: 'open_steppe',
+    tier: 'crossing',
+    isCanonical: false
+  };
+  const fakeGenRes = validateStrategicLocationGeography(fakeGenCrossing);
+  assert.equal(fakeGenRes.valid, false, 'Synthetic generated crossing far from any major river must fail validation');
+});
+
+test('168. Autonomous 13-Polity Strategic Utility AI: Real State-Driven Decisions, Resource Consumption & Determinism', async () => {
+  const { POLITY_STRATEGIC_DOCTRINES, evaluatePolityStrategicDecision, tickDailyFactionAI } = await import('../game/ai-director.js');
+
+  // 1. All 13 polities have explicit strategic doctrine profiles
+  assert.equal(Object.keys(POLITY_STRATEGIC_DOCTRINES).length, POLITIES.length, 'All 13 polities must have explicit strategic doctrine profiles');
+  for (const pol of POLITIES) {
+    assert.ok(POLITY_STRATEGIC_DOCTRINES[pol.id]?.actions?.length >= 3, `Polity ${pol.id} must define >=3 distinct strategic actions`);
+  }
+
+  // 2. Same seed produces byte-identical strategic decisions and polityActionLog
+  const simA = new GameSimulation(8420914);
+  const simB = new GameSimulation(8420914);
+  for (let d = 0; d < 12; d++) {
+    simA.stepDay(1);
+    simB.stepDay(1);
+  }
+  assert.deepEqual(
+    simA.state.politics.polityActionLog.map(e => ({ day: e.day, polityId: e.polityId, actionId: e.actionId, spent: e.resourcesConsumed.treasurySM })),
+    simB.state.politics.polityActionLog.map(e => ({ day: e.day, polityId: e.polityId, actionId: e.actionId, spent: e.resourcesConsumed.treasurySM })),
+    '13-polity Utility AI must be 100% deterministic under identical seed'
+  );
+
+  // 3. Every single one of the 13 polities executed at least one real structured action with state changes
+  const actedPolities = new Set(simA.state.politics.polityActionLog.map(e => e.polityId));
+  assert.equal(actedPolities.size, POLITIES.length, `Expected all 13 polities to execute strategic actions, got ${actedPolities.size}`);
+  for (const pol of POLITIES) {
+    const p = simA.state.politics.factionPostures[pol.id];
+    assert.ok(p && p.actionCount >= 1 && p.activeActionId, `Polity ${pol.id} must have activeActionId and actionCount >= 1`);
+  }
+
+  // 4. Context sensitivity: Winter grain crisis drives Garam to prioritize Sledge-Ramp Grain Requisition; Siege drives Ashen to Foundry Mobilization
+  const garamWinterCrisis = evaluatePolityStrategicDecision('garam', { treasuryReserve: 30000, actionCooldowns: {} }, {
+    day: 20, isWinter: true, isDeepWinter: true, grainWeeks: 7, treasuryReserve: 30000, readiness: 0.72, avgStability: 70, avgMarket: 68, tradeDisruption: 0, hasSiege: false, legitimacy: 75
+  });
+  assert.equal(garamWinterCrisis.selected.id, 'garam_sledge_ramp_requisition', 'Garam must prioritize grain requisition under winter grain crisis');
+
+  const ashenSiegeCrisis = evaluatePolityStrategicDecision('ashen', { treasuryReserve: 40000, actionCooldowns: {} }, {
+    day: 20, isWinter: false, isDeepWinter: false, grainWeeks: 18, treasuryReserve: 40000, readiness: 0.65, avgStability: 70, avgMarket: 72, tradeDisruption: 0, hasSiege: true, legitimacy: 78
+  });
+  assert.equal(ashenSiegeCrisis.selected.id, 'ashen_foundry_mobilization', 'Ashen must prioritize foundry mobilization when besieged');
+
+  // 5. Resource preconditions: zero treasury forces zero-cost austerity fallback
+  const brokeDecision = evaluatePolityStrategicDecision('skeld', { treasuryReserve: 0, actionCooldowns: {} }, {
+    day: 20, isWinter: false, isDeepWinter: false, grainWeeks: 16, treasuryReserve: 0, readiness: 0.7, avgStability: 70, avgMarket: 68, tradeDisruption: 0, hasSiege: false, legitimacy: 72
+  });
+  assert.equal(brokeDecision.fallback, true, 'Polity with 0 treasury must fall back to zero-cost consolidation');
+  assert.equal(brokeDecision.selected.treasuryCost, 0);
+});
+
+test('169. Living-World Causal/Epistemic Propagation from Great-Power AI, Generated Site Loop & Save/Load Round-Trip', () => {
+  const sim = new GameSimulation(8420914);
+  for (let d = 0; d < 8; d++) sim.stepDay(1);
+
+  // 1. Significant polity strategic actions propagate into Living Realm causal DAG & epistemic layer without leaking secrets
+  const causalPolityEvents = (sim.state.livingRealm?.causalEvents || []).filter(e => e.type === 'POLITY_STRATEGIC_ACTION');
+  assert.ok(causalPolityEvents.length >= 3, `Expected >=3 POLITY_STRATEGIC_ACTION causal events, got ${causalPolityEvents.length}`);
+  const loggedWithCausal = sim.state.politics.polityActionLog.filter(e => Boolean(e.causalEventId));
+  assert.ok(loggedWithCausal.length >= 3, 'Polity action log entries must link to emitted causalEventId');
+  assert.equal((sim.state.livingRealm?.rejectedEpistemicDispatches || []).length, 0, 'Great-power epistemic broadcasts must never trigger secret-leak rejections');
+
+  // 2. Regional 68-region metrics remain bounded and coupled after daily ticks
+  const stabVals = Object.values(sim.state.worldExpansion.regionalStability || {});
+  assert.equal(stabVals.length, 68, 'All 68 administrative regions must track live stability');
+  assert.ok(stabVals.every(v => Number.isFinite(v) && v >= 15 && v <= 100), 'All 68 regional stability values must stay finite and bounded');
+
+  // 3. Save/Load round-trip preserves factionPostures & polityActionLog + backward compatibility with legacy save lacking polityActionLog
+  const serialized = sim.exportSnapshot();
+  const restored = new GameSimulation(8420914);
+  restored.loadFromSnapshot(serialized);
+  assert.equal(restored.state.politics.polityActionLog.length, sim.state.politics.polityActionLog.length, 'Save/load must preserve polityActionLog');
+  assert.equal(restored.state.politics.factionPostures.ashen.activeActionId, sim.state.politics.factionPostures.ashen.activeActionId, 'Save/load must preserve factionPostures');
+
+  const legacyObj = JSON.parse(serialized);
+  delete legacyObj.politics.polityActionLog;
+  delete legacyObj.politics.factionPostures;
+  const legacySim = new GameSimulation(8420914);
+  legacySim.loadFromSnapshot(JSON.stringify(legacyObj));
+  assert.ok(Array.isArray(legacySim.state.politics.polityActionLog), 'Legacy saves missing polityActionLog must hydrate cleanly');
+  legacySim.stepDay(1);
+  assert.ok(legacySim.state.politics.polityActionLog.length >= 1, 'Legacy save resumes autonomous 13-polity Utility AI cleanly on next day');
+
+  // 4. Eldar Garamov Absolute Peak-Human Canon remains intact throughout
+  const eldar = CANON_CHARACTERS.find(c => c.id === 'eldar_garamov');
+  assert.equal(eldar.attributes.honour, 100);
+  assert.equal(eldar.attributes.intelligence, 100);
+  assert.equal(eldar.attributes.combatMastery, 100);
+  assert.equal(eldar.personality.honour, 100);
+});
+
+
 
 
 

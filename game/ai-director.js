@@ -10,7 +10,12 @@
 
 import { CANON_SETTLEMENTS, POLITIES, resolveLocationId } from './canon-data.js';
 import { MARCH_RATES_KM_DAY } from './logistics.js';
-import { computeHostileBlockedNodesForPolity, resolvePartyLocation } from './living-realm.js';
+import {
+  appendCausalEvent,
+  computeHostileBlockedNodesForPolity,
+  queueEpistemicEvent,
+  resolvePartyLocation
+} from './living-realm.js';
 
 export function createInitialAutonomousParties(graph) {
   const byId = id => graph.getNode(id);
@@ -263,74 +268,1145 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
 }
 
 /**
- * Tier B — Daily 13-Polity Strategic Utility AI (0 LLM calls).
- * Updates faction posture, grain/monolith ledgers, sluice/pass states, and Elector campaigning.
+ * Canonical 13-Polity Strategic Doctrine Profiles (Zero LLM Calls · Seeded Deterministic Utility AI)
+ * Every polity responds autonomously to winter weather, grain reserves, treasury solvency,
+ * trade disruptions, active sieges, regional stability, and High Throne interregnum politics.
+ */
+export const POLITY_STRATEGIC_DOCTRINES = Object.freeze({
+  garam: {
+    doctrineLabel: 'Boreal Winter Ledger & Monolith Watch',
+    baseTreasury: 42000,
+    baseGrainWeeks: 17,
+    baseReadiness: 0.72,
+    capitalNodeId: 'rimegard',
+    actions: [
+      {
+        id: 'garam_sledge_ramp_requisition',
+        label: 'Sledge-Ramp Grain Requisition & Monolith Rationing',
+        category: 'logistics',
+        targetNodeId: 'rimegard',
+        cooldownDays: 4,
+        treasuryCost: 1400,
+        grainDelta: 3.4,
+        readinessDelta: 0.02,
+        stabilityDelta: 3,
+        marketBoost: 4,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => (c.grainWeeks < 12 ? 94 : 38) + (c.isWinter ? 28 : 0) + (c.isDeepWinter ? 18 : 0)
+      },
+      {
+        id: 'garam_monolith_garrison_rotation',
+        label: 'Northern Watch & Monolith Garrison Rotation',
+        category: 'military',
+        targetNodeId: 'the_monolith',
+        cooldownDays: 5,
+        treasuryCost: 1800,
+        grainDelta: -0.6,
+        readinessDelta: 0.07,
+        stabilityDelta: 2,
+        marketBoost: 0,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => (c.hasSiege ? 92 : 52) + (c.readiness < 0.72 ? 26 : 6) + (c.isWinter ? 10 : 0)
+      },
+      {
+        id: 'garam_boreal_corridor_escort',
+        label: 'Direwolf Escort Along Frostmarch Grain Roads',
+        category: 'economic',
+        targetNodeId: 'frostgate',
+        cooldownDays: 4,
+        treasuryCost: 1100,
+        grainDelta: 1.5,
+        readinessDelta: 0.01,
+        stabilityDelta: 2,
+        marketBoost: 9,
+        legitimacyDelta: 0,
+        significant: false,
+        score: (c) => 36 + c.tradeDisruption * 2.4 + (c.avgMarket < 65 ? 24 : 0)
+      },
+      {
+        id: 'garam_electoral_winter_audit',
+        label: 'Crown Winter Audit & Northern Vassal Writs',
+        category: 'diplomatic',
+        targetNodeId: 'rimegard',
+        cooldownDays: 6,
+        treasuryCost: 900,
+        grainDelta: 0.4,
+        readinessDelta: 0.01,
+        stabilityDelta: 4,
+        marketBoost: 3,
+        legitimacyDelta: 2,
+        diplomaticDelta: 4,
+        significant: false,
+        score: (c) => 34 + (c.avgStability < 68 ? 28 : 8) + (c.legitimacy < 72 ? 18 : 0)
+      }
+    ]
+  },
+  ashen: {
+    doctrineLabel: 'Foundry Logistics & Imperial Supply Road Supremacy',
+    baseTreasury: 58000,
+    baseGrainWeeks: 19,
+    baseReadiness: 0.78,
+    capitalNodeId: 'aurevannis',
+    actions: [
+      {
+        id: 'ashen_foundry_mobilization',
+        label: 'Aurevannis Foundry Surge & Legion Drilling',
+        category: 'military',
+        targetNodeId: 'aurevannis',
+        cooldownDays: 5,
+        treasuryCost: 2600,
+        grainDelta: -0.7,
+        readinessDelta: 0.08,
+        stabilityDelta: 1,
+        marketBoost: 2,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => (c.hasSiege ? 96 : 56) + (c.readiness < 0.80 ? 28 : 6)
+      },
+      {
+        id: 'ashen_supply_road_paving',
+        label: 'Southern Supply Road Paving & Ironvale Customs Depot',
+        category: 'economic',
+        targetNodeId: 'ironvale',
+        cooldownDays: 4,
+        treasuryCost: 1900,
+        grainDelta: 1.2,
+        readinessDelta: 0.02,
+        stabilityDelta: 2,
+        marketBoost: 11,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => 46 + c.tradeDisruption * 2.5 + (c.avgMarket < 70 ? 22 : 6)
+      },
+      {
+        id: 'ashen_granary_requisition',
+        label: 'Cindervale Cistern & Granary Requisition',
+        category: 'logistics',
+        targetNodeId: 'aurevannis',
+        cooldownDays: 4,
+        treasuryCost: 1200,
+        grainDelta: 3.1,
+        readinessDelta: 0.0,
+        stabilityDelta: 3,
+        marketBoost: 4,
+        legitimacyDelta: 0,
+        significant: false,
+        score: (c) => (c.grainWeeks < 13 ? 88 : 28) + (c.isWinter ? 18 : 0)
+      },
+      {
+        id: 'ashen_chancery_embassy',
+        label: 'Imperial Chancery Dispatch to Valedorn Electors',
+        category: 'diplomatic',
+        targetNodeId: 'valedorn_city',
+        cooldownDays: 6,
+        treasuryCost: 1500,
+        grainDelta: 0,
+        readinessDelta: 0,
+        stabilityDelta: 2,
+        marketBoost: 2,
+        legitimacyDelta: 2,
+        diplomaticDelta: 5,
+        significant: true,
+        score: (c) => 44 + (c.readiness >= 0.78 ? 16 : 0) + (c.avgStability >= 66 ? 10 : 0)
+      }
+    ]
+  },
+  steppe: {
+    doctrineLabel: 'Ordu Mobility & Seasonal Pasture Consolidation',
+    baseTreasury: 29000,
+    baseGrainWeeks: 16,
+    baseReadiness: 0.74,
+    capitalNodeId: 'ordu_tengir',
+    actions: [
+      {
+        id: 'steppe_winter_corrals',
+        label: 'Consolidating Winter Corrals Around Kara-Kuduk Wells',
+        category: 'logistics',
+        targetNodeId: 'kara_kuduk',
+        cooldownDays: 4,
+        treasuryCost: 750,
+        grainDelta: 3.0,
+        readinessDelta: 0.02,
+        stabilityDelta: 3,
+        marketBoost: 3,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => (c.isWinter ? 78 : 24) + (c.grainWeeks < 12 ? 32 : 0)
+      },
+      {
+        id: 'steppe_outrider_screening',
+        label: 'Ordu-Tengir Tumen Outrider Screening & Remount Levy',
+        category: 'military',
+        targetNodeId: 'ordu_tengir',
+        cooldownDays: 5,
+        treasuryCost: 1200,
+        grainDelta: -0.5,
+        readinessDelta: 0.07,
+        stabilityDelta: 2,
+        marketBoost: 0,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => (c.hasSiege ? 90 : 54) + (c.isWinter ? -12 : 14) + (c.readiness < 0.76 ? 20 : 4)
+      },
+      {
+        id: 'steppe_caravan_waystations',
+        label: 'Escorting Eastern Silk & Horse-Trade Waystations',
+        category: 'economic',
+        targetNodeId: 'ordu_tengir',
+        cooldownDays: 4,
+        treasuryCost: 700,
+        grainDelta: 1.1,
+        readinessDelta: 0.01,
+        stabilityDelta: 2,
+        marketBoost: 10,
+        legitimacyDelta: 0,
+        significant: false,
+        score: (c) => 38 + c.tradeDisruption * 2.2 + (c.avgMarket < 62 ? 22 : 4)
+      },
+      {
+        id: 'steppe_kurultai_council',
+        label: 'Khaganate Clan Kurultai & Pasture Tribute Audit',
+        category: 'diplomatic',
+        targetNodeId: 'ordu_tengir',
+        cooldownDays: 6,
+        treasuryCost: 600,
+        grainDelta: 0.6,
+        readinessDelta: 0.02,
+        stabilityDelta: 5,
+        marketBoost: 2,
+        legitimacyDelta: 2,
+        diplomaticDelta: 4,
+        significant: false,
+        score: (c) => 32 + (c.avgStability < 68 ? 28 : 8)
+      }
+    ]
+  },
+  avarran: {
+    doctrineLabel: 'Passchain Fortifications & Highland Silver Vaults',
+    baseTreasury: 44000,
+    baseGrainWeeks: 18,
+    baseReadiness: 0.70,
+    capitalNodeId: 'falcrest',
+    actions: [
+      {
+        id: 'avarran_passchain_beacons',
+        label: 'Sealing High Switchbacks & Lighting Passchain Beacons',
+        category: 'military',
+        targetNodeId: 'falcrest',
+        cooldownDays: 5,
+        treasuryCost: 1300,
+        grainDelta: -0.3,
+        readinessDelta: 0.07,
+        stabilityDelta: 3,
+        marketBoost: 1,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => (c.isWinter ? 64 : 40) + (c.hasSiege ? 35 : 0) + (c.readiness < 0.72 ? 22 : 4)
+      },
+      {
+        id: 'avarran_silver_caravans',
+        label: 'Escorting Falcrest & Cloudbridge Silver Caravans',
+        category: 'economic',
+        targetNodeId: 'cloudbridge_city',
+        cooldownDays: 4,
+        treasuryCost: 950,
+        grainDelta: 1.0,
+        readinessDelta: 0.01,
+        stabilityDelta: 2,
+        marketBoost: 10,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => 46 + c.tradeDisruption * 2.4 + (c.avgMarket < 68 ? 22 : 8)
+      },
+      {
+        id: 'avarran_terrace_granaries',
+        label: 'Stocking Highland Terrace Granaries Against Snowfall',
+        category: 'logistics',
+        targetNodeId: 'falcrest',
+        cooldownDays: 4,
+        treasuryCost: 1100,
+        grainDelta: 3.2,
+        readinessDelta: 0,
+        stabilityDelta: 3,
+        marketBoost: 3,
+        legitimacyDelta: 0,
+        significant: false,
+        score: (c) => (c.grainWeeks < 13 ? 86 : 26) + (c.isWinter ? 20 : 0)
+      },
+      {
+        id: 'avarran_engineering_guild_charter',
+        label: 'Cloudbridge Viaduct Charter & Diplomatic Envoy',
+        category: 'diplomatic',
+        targetNodeId: 'cloudbridge_city',
+        cooldownDays: 6,
+        treasuryCost: 1000,
+        grainDelta: 0,
+        readinessDelta: 0.01,
+        stabilityDelta: 4,
+        marketBoost: 5,
+        legitimacyDelta: 2,
+        diplomaticDelta: 4,
+        significant: false,
+        score: (c) => 36 + (c.avgStability < 70 ? 24 : 6)
+      }
+    ]
+  },
+  ordel: {
+    doctrineLabel: 'Crown Sluice-Gates & River Barge Hegemony',
+    baseTreasury: 48000,
+    baseGrainWeeks: 22,
+    baseReadiness: 0.66,
+    capitalNodeId: 'tiravel',
+    actions: [
+      {
+        id: 'ordel_sluice_barge_relief',
+        label: 'Balancing Crown Sluice-Gates & Dispatching Grain Barges',
+        category: 'economic',
+        targetNodeId: 'tiravel',
+        cooldownDays: 4,
+        treasuryCost: 1200,
+        grainDelta: 2.6,
+        readinessDelta: 0.01,
+        stabilityDelta: 3,
+        marketBoost: 12,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => 52 + c.tradeDisruption * 2.5 + (c.avgMarket < 72 ? 20 : 8)
+      },
+      {
+        id: 'ordel_river_flotilla_patrol',
+        label: 'Arming Delta River Flotillas & Weir Fortifications',
+        category: 'military',
+        targetNodeId: 'tiravel',
+        cooldownDays: 5,
+        treasuryCost: 1500,
+        grainDelta: -0.4,
+        readinessDelta: 0.07,
+        stabilityDelta: 2,
+        marketBoost: 2,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => (c.hasSiege ? 92 : 44) + (c.readiness < 0.70 ? 24 : 6)
+      },
+      {
+        id: 'ordel_delta_dike_reserve',
+        label: 'Delta Flood-Control & Emergency Granary Release',
+        category: 'logistics',
+        targetNodeId: 'tiravel',
+        cooldownDays: 4,
+        treasuryCost: 900,
+        grainDelta: 3.4,
+        readinessDelta: 0,
+        stabilityDelta: 4,
+        marketBoost: 4,
+        legitimacyDelta: 1,
+        significant: false,
+        score: (c) => (c.grainWeeks < 14 ? 85 : 24) + (c.isWinter ? 16 : 0)
+      },
+      {
+        id: 'ordel_barge_compact_diplomacy',
+        label: 'Empress Talia River-Tariff Compact & Envoy Exchange',
+        category: 'diplomatic',
+        targetNodeId: 'tiravel',
+        cooldownDays: 6,
+        treasuryCost: 1100,
+        grainDelta: 0.4,
+        readinessDelta: 0,
+        stabilityDelta: 3,
+        marketBoost: 5,
+        legitimacyDelta: 2,
+        diplomaticDelta: 5,
+        significant: false,
+        score: (c) => 38 + (c.legitimacy < 74 ? 22 : 6)
+      }
+    ]
+  },
+  skeld: {
+    doctrineLabel: 'Salt Road Sea-Lanes & Iron Boom Maritime Watch',
+    baseTreasury: 46000,
+    baseGrainWeeks: 15,
+    baseReadiness: 0.76,
+    capitalNodeId: 'krakens_reach',
+    actions: [
+      {
+        id: 'skeld_salt_road_patrol',
+        label: 'Patrolling Salt Road Sea-Lanes & Iron Boom Readiness',
+        category: 'military',
+        targetNodeId: 'krakens_reach',
+        cooldownDays: 4,
+        treasuryCost: 1500,
+        grainDelta: -0.3,
+        readinessDelta: 0.07,
+        stabilityDelta: 2,
+        marketBoost: 6,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => (c.hasSiege ? 92 : 54) + c.tradeDisruption * 1.8 + (c.readiness < 0.78 ? 18 : 4)
+      },
+      {
+        id: 'skeld_grain_freight_charter',
+        label: 'Chartering Archipelago Grain & Salt-Fish Hulks',
+        category: 'logistics',
+        targetNodeId: 'krakens_reach',
+        cooldownDays: 4,
+        treasuryCost: 1300,
+        grainDelta: 3.3,
+        readinessDelta: 0,
+        stabilityDelta: 3,
+        marketBoost: 9,
+        legitimacyDelta: 0,
+        significant: true,
+        score: (c) => (c.grainWeeks < 13 ? 90 : 34) + (c.isWinter ? 20 : 0) + (c.avgMarket < 68 ? 16 : 0)
+      },
+      {
+        id: 'skeld_harbor_customs_audit',
+        label: 'Archipelago Dockyard Refit & Maritime Tariff Audit',
+        category: 'economic',
+        targetNodeId: 'krakens_reach',
+        cooldownDays: 5,
+        treasuryCost: 900,
+        grainDelta: 0.8,
+        readinessDelta: 0.02,
+        stabilityDelta: 2,
+        marketBoost: 10,
+        legitimacyDelta: 1,
+        significant: false,
+        score: (c) => 42 + c.tradeDisruption * 2.1 + (c.treasuryReserve < 28000 ? 24 : 0)
+      },
+      {
+        id: 'skeld_admiralty_council',
+        label: 'Sea-Captains Admiralty Conclave & Island Treaties',
+        category: 'diplomatic',
+        targetNodeId: 'krakens_reach',
+        cooldownDays: 6,
+        treasuryCost: 850,
+        grainDelta: 0,
+        readinessDelta: 0.01,
+        stabilityDelta: 4,
+        marketBoost: 3,
+        legitimacyDelta: 2,
+        diplomaticDelta: 4,
+        significant: false,
+        score: (c) => 34 + (c.avgStability < 68 ? 26 : 6)
+      }
+    ]
+  },
+  thornwald: {
+    doctrineLabel: 'Charcoal Trenches, Timber Wardens & Guest Right',
+    baseTreasury: 34000,
+    baseGrainWeeks: 18,
+    baseReadiness: 0.69,
+    capitalNodeId: 'thornhall',
+    actions: [
+      {
+        id: 'thornwald_charcoal_trenches',
+        label: 'Maintaining Charcoal Trenches & Deepwood Watchfires',
+        category: 'military',
+        targetNodeId: 'thornhall',
+        cooldownDays: 5,
+        treasuryCost: 1100,
+        grainDelta: -0.3,
+        readinessDelta: 0.06,
+        stabilityDelta: 3,
+        marketBoost: 1,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => (c.hasSiege ? 90 : 48) + (c.readiness < 0.72 ? 22 : 6) + (c.isWinter ? 10 : 0)
+      },
+      {
+        id: 'thornwald_guest_right_wayhouses',
+        label: 'Stocking Guest Right Wayhouses & Timber Rafts',
+        category: 'economic',
+        targetNodeId: 'thornhall',
+        cooldownDays: 4,
+        treasuryCost: 900,
+        grainDelta: 1.8,
+        readinessDelta: 0.01,
+        stabilityDelta: 4,
+        marketBoost: 9,
+        legitimacyDelta: 1,
+        significant: false,
+        score: (c) => 44 + c.tradeDisruption * 2.0 + (c.avgMarket < 66 ? 20 : 6)
+      },
+      {
+        id: 'thornwald_hearth_levy_granary',
+        label: 'Forest Hearth-Levy & Acorn/Grain Winter Stores',
+        category: 'logistics',
+        targetNodeId: 'thornhall',
+        cooldownDays: 4,
+        treasuryCost: 850,
+        grainDelta: 3.1,
+        readinessDelta: 0.01,
+        stabilityDelta: 3,
+        marketBoost: 3,
+        legitimacyDelta: 0,
+        significant: true,
+        score: (c) => (c.grainWeeks < 13 ? 86 : 28) + (c.isWinter ? 22 : 0)
+      },
+      {
+        id: 'thornwald_stag_court_writ',
+        label: 'Thornhall Forest Barons Conclave & Border Compact',
+        category: 'diplomatic',
+        targetNodeId: 'thornhall',
+        cooldownDays: 6,
+        treasuryCost: 800,
+        grainDelta: 0,
+        readinessDelta: 0,
+        stabilityDelta: 4,
+        marketBoost: 2,
+        legitimacyDelta: 2,
+        diplomaticDelta: 4,
+        significant: false,
+        score: (c) => 36 + (c.avgStability < 70 ? 24 : 6)
+      }
+    ]
+  },
+  valedorn: {
+    doctrineLabel: 'Interregnum Regency & Seven Electors Statecraft',
+    baseTreasury: 52000,
+    baseGrainWeeks: 19,
+    baseReadiness: 0.68,
+    capitalNodeId: 'valedorn_city',
+    actions: [
+      {
+        id: 'valedorn_elector_canvassing',
+        label: 'Regency Canvassing of the Seven Electors in Lion Square',
+        category: 'diplomatic',
+        targetNodeId: 'valedorn_city',
+        cooldownDays: 4,
+        treasuryCost: 1600,
+        grainDelta: 0,
+        readinessDelta: 0.01,
+        stabilityDelta: 3,
+        marketBoost: 3,
+        legitimacyDelta: 2,
+        diplomaticDelta: 6,
+        significant: true,
+        score: (c) => 56 + (c.legitimacy < 72 ? 26 : 10) + (c.avgStability < 66 ? 12 : 0)
+      },
+      {
+        id: 'valedorn_goldmere_grain_release',
+        label: 'Goldmere Granary Exchange & Crown Road Relief',
+        category: 'logistics',
+        targetNodeId: 'goldmere',
+        cooldownDays: 4,
+        treasuryCost: 1400,
+        grainDelta: 3.5,
+        readinessDelta: 0,
+        stabilityDelta: 4,
+        marketBoost: 11,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => (c.grainWeeks < 14 ? 88 : 38) + c.tradeDisruption * 2.3 + (c.isWinter ? 16 : 0)
+      },
+      {
+        id: 'valedorn_crown_guard_muster',
+        label: 'Reinforcing Crownbridge & Valedorn City Guard',
+        category: 'military',
+        targetNodeId: 'crownbridge',
+        cooldownDays: 5,
+        treasuryCost: 1900,
+        grainDelta: -0.5,
+        readinessDelta: 0.07,
+        stabilityDelta: 3,
+        marketBoost: 0,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => (c.hasSiege ? 96 : 46) + (c.readiness < 0.70 ? 24 : 6)
+      },
+      {
+        id: 'valedorn_blackfen_toll_audit',
+        label: 'Auditing Blackfen Span Tolls & Royal Post Couriers',
+        category: 'economic',
+        targetNodeId: 'blackfen',
+        cooldownDays: 5,
+        treasuryCost: 900,
+        grainDelta: 0.8,
+        readinessDelta: 0,
+        stabilityDelta: 2,
+        marketBoost: 9,
+        legitimacyDelta: 0,
+        significant: false,
+        score: (c) => 40 + c.tradeDisruption * 2.0 + (c.avgMarket < 68 ? 18 : 4)
+      }
+    ]
+  },
+  lumenhold: {
+    doctrineLabel: 'Coronation Charter Jurisprudence & Sanctuary Relief',
+    baseTreasury: 26000,
+    baseGrainWeeks: 18,
+    baseReadiness: 0.58,
+    capitalNodeId: 'lumenhold',
+    actions: [
+      {
+        id: 'lumenhold_charter_audit',
+        label: 'Pontiff-King Auditing Coronation Charter Petitions',
+        category: 'diplomatic',
+        targetNodeId: 'lumenhold',
+        cooldownDays: 5,
+        treasuryCost: 650,
+        grainDelta: 0,
+        readinessDelta: 0,
+        stabilityDelta: 4,
+        marketBoost: 3,
+        legitimacyDelta: 3,
+        diplomaticDelta: 6,
+        significant: true,
+        score: (c) => 56 + (c.legitimacy < 78 ? 20 : 8)
+      },
+      {
+        id: 'lumenhold_sanctuary_almonry',
+        label: 'Opening Sanctuary Granaries & Winter Pilgrimage Almonry',
+        category: 'logistics',
+        targetNodeId: 'lumenhold',
+        cooldownDays: 4,
+        treasuryCost: 700,
+        grainDelta: 2.8,
+        readinessDelta: 0,
+        stabilityDelta: 5,
+        marketBoost: 5,
+        legitimacyDelta: 2,
+        significant: false,
+        score: (c) => (c.grainWeeks < 14 ? 86 : 32) + (c.isWinter ? 22 : 0) + (c.avgStability < 70 ? 16 : 0)
+      },
+      {
+        id: 'lumenhold_abbey_wardens',
+        label: 'Deploying Sanctuary Wardens Along Pilgrimage Roads',
+        category: 'military',
+        targetNodeId: 'lumenhold',
+        cooldownDays: 5,
+        treasuryCost: 850,
+        grainDelta: -0.2,
+        readinessDelta: 0.06,
+        stabilityDelta: 2,
+        marketBoost: 4,
+        legitimacyDelta: 1,
+        significant: false,
+        score: (c) => (c.hasSiege ? 92 : 36) + (c.readiness < 0.62 ? 22 : 4) + c.tradeDisruption * 1.4
+      }
+    ]
+  },
+  veyrmark: {
+    doctrineLabel: 'Neutrality Statute & Silvercross Banking Arbitration',
+    baseTreasury: 39000,
+    baseGrainWeeks: 17,
+    baseReadiness: 0.64,
+    capitalNodeId: 'silvercross',
+    actions: [
+      {
+        id: 'veyrmark_neutrality_tolls',
+        label: 'Enforcing Veyrmark Neutrality Statute at Silvercross Tolls',
+        category: 'economic',
+        targetNodeId: 'silvercross',
+        cooldownDays: 4,
+        treasuryCost: 800,
+        grainDelta: 1.0,
+        readinessDelta: 0.01,
+        stabilityDelta: 3,
+        marketBoost: 11,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => 52 + c.tradeDisruption * 2.4 + (c.avgMarket < 72 ? 20 : 8)
+      },
+      {
+        id: 'veyrmark_credit_clearing',
+        label: 'Clearing Inter-Imperial Bills of Exchange & Grain Credits',
+        category: 'diplomatic',
+        targetNodeId: 'silvercross',
+        cooldownDays: 5,
+        treasuryCost: 700,
+        grainDelta: 2.2,
+        readinessDelta: 0,
+        stabilityDelta: 3,
+        marketBoost: 8,
+        legitimacyDelta: 1,
+        diplomaticDelta: 5,
+        significant: false,
+        score: (c) => (c.grainWeeks < 14 ? 82 : 42) + (c.isWinter ? 12 : 0)
+      },
+      {
+        id: 'veyrmark_bridge_pikes',
+        label: 'Contracting Silvercross Bridge-Pike Neutrality Guard',
+        category: 'military',
+        targetNodeId: 'silvercross',
+        cooldownDays: 5,
+        treasuryCost: 1100,
+        grainDelta: -0.2,
+        readinessDelta: 0.06,
+        stabilityDelta: 2,
+        marketBoost: 2,
+        legitimacyDelta: 1,
+        significant: false,
+        score: (c) => (c.hasSiege ? 94 : 38) + (c.readiness < 0.66 ? 24 : 4)
+      }
+    ]
+  },
+  marcher: {
+    doctrineLabel: 'Marcher League Frontier Watch & River-Crossing Tolls',
+    baseTreasury: 24000,
+    baseGrainWeeks: 15,
+    baseReadiness: 0.74,
+    capitalNodeId: 'marchhold',
+    actions: [
+      {
+        id: 'marcher_crossing_scouts',
+        label: 'Scouting Ordel & Steppe River Crossings in Force',
+        category: 'military',
+        targetNodeId: 'marchhold',
+        cooldownDays: 4,
+        treasuryCost: 900,
+        grainDelta: -0.4,
+        readinessDelta: 0.07,
+        stabilityDelta: 3,
+        marketBoost: 2,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => (c.hasSiege ? 94 : 56) + (c.readiness < 0.76 ? 22 : 6)
+      },
+      {
+        id: 'marcher_frontier_granaries',
+        label: 'Fortifying Marcher Border Depots & Winter Fodder',
+        category: 'logistics',
+        targetNodeId: 'marchhold',
+        cooldownDays: 4,
+        treasuryCost: 750,
+        grainDelta: 3.0,
+        readinessDelta: 0.01,
+        stabilityDelta: 3,
+        marketBoost: 4,
+        legitimacyDelta: 0,
+        significant: false,
+        score: (c) => (c.grainWeeks < 12 ? 90 : 30) + (c.isWinter ? 22 : 0)
+      },
+      {
+        id: 'marcher_league_assembly',
+        label: 'Convening Marcher Captains Mutual-Defence Charter',
+        category: 'diplomatic',
+        targetNodeId: 'marchhold',
+        cooldownDays: 6,
+        treasuryCost: 650,
+        grainDelta: 0.5,
+        readinessDelta: 0.02,
+        stabilityDelta: 4,
+        marketBoost: 6,
+        legitimacyDelta: 2,
+        diplomaticDelta: 4,
+        significant: false,
+        score: (c) => 36 + c.tradeDisruption * 1.8 + (c.avgStability < 68 ? 22 : 6)
+      }
+    ]
+  },
+  hollow_crown: {
+    doctrineLabel: 'Elyrath Ruins Vigil & Frontier Incursion Screening',
+    baseTreasury: 16000,
+    baseGrainWeeks: 13,
+    baseReadiness: 0.71,
+    capitalNodeId: 'hollow_crown_citadel',
+    actions: [
+      {
+        id: 'hollow_crown_elyrath_recon',
+        label: 'Unconfirmed Outrider Probing Near Elyrath Ruins',
+        category: 'military',
+        targetNodeId: 'elyrath_ruins',
+        cooldownDays: 5,
+        treasuryCost: 500,
+        grainDelta: -0.4,
+        readinessDelta: 0.07,
+        stabilityDelta: 1,
+        marketBoost: 0,
+        legitimacyDelta: 1,
+        significant: true,
+        score: (c) => (c.hasSiege ? 90 : 54) + (c.readiness < 0.74 ? 22 : 8)
+      },
+      {
+        id: 'hollow_crown_ash_caches',
+        label: 'Replenishing Ruin-Vault Dry-Ration Caches',
+        category: 'logistics',
+        targetNodeId: 'hollow_crown_citadel',
+        cooldownDays: 4,
+        treasuryCost: 400,
+        grainDelta: 2.8,
+        readinessDelta: 0,
+        stabilityDelta: 3,
+        marketBoost: 2,
+        legitimacyDelta: 0,
+        significant: false,
+        score: (c) => (c.grainWeeks < 11 ? 92 : 28) + (c.isWinter ? 20 : 0)
+      },
+      {
+        id: 'hollow_crown_cipher_whispers',
+        label: 'Dispatching Sealed Smuggler Whispers Across the Wastes',
+        category: 'diplomatic',
+        targetNodeId: 'hollow_crown_citadel',
+        cooldownDays: 6,
+        treasuryCost: 450,
+        grainDelta: 0.4,
+        readinessDelta: 0.01,
+        stabilityDelta: 2,
+        marketBoost: 4,
+        legitimacyDelta: 1,
+        diplomaticDelta: 3,
+        significant: false,
+        score: (c) => 38 + c.tradeDisruption * 1.5
+      }
+    ]
+  },
+  garamov_domain: {
+    doctrineLabel: 'Closed-Frontier Compact & 565 km Boundary Pillar Watch',
+    baseTreasury: 31000,
+    baseGrainWeeks: 20,
+    baseReadiness: 0.88,
+    capitalNodeId: 'blackthorne_keep',
+    actions: [
+      {
+        id: 'domain_frontier_watch',
+        label: 'Enforcing 565 km Garamov Closed Frontier & 31 Watch Stations',
+        category: 'military',
+        targetNodeId: 'frostgate',
+        cooldownDays: 4,
+        treasuryCost: 0, // Domain treasury is strictly player-authoritative; never silently drain player SM here
+        grainDelta: 0,
+        readinessDelta: 0.03,
+        stabilityDelta: 3,
+        marketBoost: 2,
+        legitimacyDelta: 1,
+        significant: false,
+        score: (c) => (c.hasSiege ? 96 : 58) + (c.isWinter ? 12 : 6)
+      },
+      {
+        id: 'domain_frostgate_exchange_audit',
+        label: 'Auditing Frostgate Exchange Yard & Granary Measures',
+        category: 'economic',
+        targetNodeId: 'frostgate',
+        cooldownDays: 4,
+        treasuryCost: 0,
+        grainDelta: 0,
+        readinessDelta: 0.01,
+        stabilityDelta: 2,
+        marketBoost: 8,
+        legitimacyDelta: 1,
+        significant: false,
+        score: (c) => 42 + c.tradeDisruption * 2.2 + (c.avgMarket < 70 ? 22 : 4)
+      },
+      {
+        id: 'domain_winter_pillar_inspection',
+        label: 'Inspecting 121 Boundary Pillars & 387 Cairns Against Snowdrift',
+        category: 'logistics',
+        targetNodeId: 'blackthorne_keep',
+        cooldownDays: 5,
+        treasuryCost: 0,
+        grainDelta: 0,
+        readinessDelta: 0.02,
+        stabilityDelta: 4,
+        marketBoost: 3,
+        legitimacyDelta: 1,
+        significant: false,
+        score: (c) => (c.isWinter ? 70 : 30) + (c.avgStability < 80 ? 20 : 0)
+      }
+    ]
+  }
+});
+
+/**
+ * Pure deterministic Utility-AI scorer for a single polity given live world context.
+ * Enforces preconditions (treasury reserve), per-action cooldowns, and hysteresis.
+ */
+export function evaluatePolityStrategicDecision(polityId, posture, ctx, rng = () => 0.5) {
+  const profile = POLITY_STRATEGIC_DOCTRINES[polityId] || POLITY_STRATEGIC_DOCTRINES.valedorn;
+  const cooldowns = posture?.actionCooldowns || {};
+  const day = ctx.day || 1;
+  const candidates = [];
+
+  for (const act of profile.actions) {
+    const readyDay = cooldowns[act.id] || 0;
+    const onCooldown = day < readyDay;
+    const canAfford = (posture?.treasuryReserve ?? profile.baseTreasury) >= (act.treasuryCost || 0);
+    const preconditionsMet = !onCooldown && canAfford;
+    let utility = act.score(ctx);
+    // Hysteresis: discourage repeating the exact same action consecutively unless in acute crisis
+    if (posture?.activeActionId === act.id && !ctx.hasSiege && ctx.grainWeeks >= 10) {
+      utility -= 14;
+    }
+    // Small seeded deterministic tie-breaker (<= 0.45 so real simulation state dominates)
+    const tieBreak = (typeof rng === 'function' ? rng() : 0.5) * 0.45;
+    candidates.push({
+      action: act,
+      utility: Math.round((utility + tieBreak) * 100) / 100,
+      preconditionsMet,
+      blockedReason: !canAfford ? 'insufficient_treasury' : (onCooldown ? 'on_cooldown' : null)
+    });
+  }
+
+  candidates.sort((a, b) => b.utility - a.utility || a.action.id.localeCompare(b.action.id));
+  const bestLegal = candidates.find(c => c.preconditionsMet) || null;
+  if (bestLegal) {
+    return { selected: bestLegal.action, utility: bestLegal.utility, fallback: false, candidates };
+  }
+
+  // Zero-cost austerity / consolidation fallback when treasury is exhausted or all actions cooling down
+  return {
+    selected: {
+      id: `${polityId}_fiscal_consolidation`,
+      label: `Treasury Consolidation & Garrison Hold (${profile.doctrineLabel})`,
+      category: 'logistics',
+      targetNodeId: profile.capitalNodeId,
+      cooldownDays: 2,
+      treasuryCost: 0,
+      grainDelta: 0.6,
+      readinessDelta: 0.01,
+      stabilityDelta: 1,
+      marketBoost: 1,
+      legitimacyDelta: 0,
+      significant: false
+    },
+    utility: 12,
+    fallback: true,
+    candidates
+  };
+}
+
+/**
+ * Tier B — Daily 13-Polity Strategic Utility AI (0 LLM calls · Fully Deterministic).
+ * Every polity evaluates real winter, grain, treasury, trade disruption, siege, stability,
+ * and diplomatic signals, executes authoritative state changes, logs structured action
+ * records (`state.politics.polityActionLog`), and propagates significant great-power moves
+ * into the Living Realm causal DAG & epistemic courier layer.
  */
 export function tickDailyFactionAI(state, graph, rng) {
-  if (!state.politics.factionPostures) {
-    state.politics.factionPostures = {};
-  }
-  const events = [];
-  const isWinter = Boolean(state.weather?.isWinter);
+  if (!state.politics) state.politics = {};
+  if (!state.politics.factionPostures) state.politics.factionPostures = {};
+  if (!Array.isArray(state.politics.polityActionLog)) state.politics.polityActionLog = [];
 
+  const events = [];
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const isWinter = Boolean(state.weather?.isWinter);
+  const isDeepWinter = state.weather?.season === 'Deep Winter';
+  const tradeRoutes = state.livingRealm?.tradeRoutes || [];
+  const activeSieges = state.logistics?.activeSieges || {};
+  const we = state.worldExpansion;
+  const expanded = graph?.expandedWorld || null;
+
+  // 1. Pre-aggregate live trade disruptions, sieges, and regional metrics per polity
+  const tradeDisruptionByPolity = {};
+  for (const r of tradeRoutes) {
+    if (r.status === 'open' && (r.currentFlowRatio ?? 1) >= 0.92) continue;
+    const pen = r.status === 'blockaded' ? 16 : r.status === 'disrupted' ? 10 : 4;
+    const touched = new Set();
+    for (const nid of (r.nodes || [])) {
+      const node = graph?.getNode?.(nid);
+      if (node?.polityId) touched.add(node.polityId);
+    }
+    for (const pid of touched) {
+      tradeDisruptionByPolity[pid] = Math.min(30, (tradeDisruptionByPolity[pid] || 0) + pen);
+    }
+  }
+
+  const siegePolities = new Set();
+  for (const sid of Object.keys(activeSieges)) {
+    const node = graph?.getNode?.(sid);
+    if (node?.polityId) siegePolities.add(node.polityId);
+  }
+
+  const regionMetricsByPolity = {};
+  if (expanded && Array.isArray(expanded.regions)) {
+    for (const reg of expanded.regions) {
+      if (!regionMetricsByPolity[reg.polityId]) {
+        regionMetricsByPolity[reg.polityId] = { stabSum: 0, mktSum: 0, count: 0 };
+      }
+      const bucket = regionMetricsByPolity[reg.polityId];
+      bucket.stabSum += Number(we?.regionalStability?.[reg.id] ?? 72);
+      bucket.mktSum += Number(we?.regionalMarketAccess?.[reg.id] ?? 68);
+      bucket.count++;
+    }
+  }
+
+  // 2. Evaluate and execute strategic decisions for all 13 polities
   for (const pol of POLITIES) {
-    const prev = state.politics.factionPostures[pol.id] || {
-      doctrine: pol.kind,
-      readiness: 0.65,
-      grainWeeks: 18,
-      lastAction: 'Observing interregnum'
+    const profile = POLITY_STRATEGIC_DOCTRINES[pol.id] || POLITY_STRATEGIC_DOCTRINES.valedorn;
+    const polPolit = state.livingRealm?.polityPolitics?.[pol.id] || null;
+    const regAgg = regionMetricsByPolity[pol.id];
+    const avgStability = regAgg && regAgg.count > 0 ? regAgg.stabSum / regAgg.count : (polPolit?.legitimacy ?? 72);
+    const avgMarket = regAgg && regAgg.count > 0 ? regAgg.mktSum / regAgg.count : 68;
+    const tradeDisruption = tradeDisruptionByPolity[pol.id] || 0;
+    const hasSiege = siegePolities.has(pol.id);
+
+    const existing = state.politics.factionPostures[pol.id] || {};
+    const posture = {
+      doctrine: existing.doctrine || profile.doctrineLabel || pol.kind,
+      readiness: Number.isFinite(existing.readiness) ? existing.readiness : profile.baseReadiness,
+      grainWeeks: Number.isFinite(existing.grainWeeks) ? existing.grainWeeks : profile.baseGrainWeeks,
+      treasuryReserve: Number.isFinite(existing.treasuryReserve) ? existing.treasuryReserve : profile.baseTreasury,
+      stability: Number.isFinite(existing.stability) ? existing.stability : Math.round(avgStability),
+      diplomaticLeverage: Number.isFinite(existing.diplomaticLeverage) ? existing.diplomaticLeverage : 50,
+      marketModifier: Number.isFinite(existing.marketModifier) ? existing.marketModifier : 0,
+      stabilityModifier: Number.isFinite(existing.stabilityModifier) ? existing.stabilityModifier : 0,
+      activeActionId: existing.activeActionId || null,
+      cooldownUntilDay: existing.cooldownUntilDay || 0,
+      lastActionDay: existing.lastActionDay || 0,
+      lastAction: existing.lastAction || 'Observing interregnum',
+      lastActionTarget: existing.lastActionTarget || profile.capitalNodeId,
+      lastOutcome: existing.lastOutcome || 'Standing posture',
+      actionCount: existing.actionCount || 0,
+      actionCooldowns: existing.actionCooldowns && typeof existing.actionCooldowns === 'object'
+        ? { ...existing.actionCooldowns }
+        : {}
     };
 
-    if (pol.id === 'garam') {
-      prev.grainWeeks = Math.max(4, prev.grainWeeks - (isWinter ? 0.14 : 0.05));
-      prev.lastAction = prev.grainWeeks < 12 ? 'Winter Ledger audit & Monolith rationing' : 'Garam northern patrol rotation';
-    } else if (pol.id === 'ashen') {
-      prev.readiness = Math.min(1, prev.readiness + 0.01);
-      prev.lastAction = 'Southern Supply Road paving & Aurevannis chancery dispatch';
-    } else if (pol.id === 'steppe') {
-      prev.lastAction = isWinter ? 'Consolidating winter corrals around Kara-Kuduk wells' : 'Rotating Ordu-Tengir cavalry pastures';
-    } else if (pol.id === 'avarran') {
-      prev.lastAction = isWinter ? 'Sealing high switchbacks & lighting Passchain beacons' : 'Escorting Falcrest silver caravans';
-    } else if (pol.id === 'ordel') {
-      prev.lastAction = 'Balancing Crown Sluice-Gates & dispatch of grain barges';
-    } else if (pol.id === 'skeld') {
-      prev.lastAction = 'Patrolling Salt Road sea-lanes & Iron Boom readiness';
-    } else if (pol.id === 'thornwald') {
-      prev.lastAction = 'Maintaining Charcoal Trenches & Guest Right wayhouses';
-    } else if (pol.id === 'valedorn') {
-      prev.lastAction = 'Claimants lobbying Seven Electors in Lion Square';
-    } else if (pol.id === 'lumenhold') {
-      prev.lastAction = 'Pontiff-King auditing Coronation Charter petitions';
-    } else if (pol.id === 'veyrmark') {
-      prev.lastAction = 'Enforcing Veyrmark Neutrality Statute at Silvercross tolls';
-    } else if (pol.id === 'marcher') {
-      prev.lastAction = 'Scouting Ordel & Steppe river crossings';
-    } else if (pol.id === 'hollow_crown') {
-      prev.lastAction = 'Unconfirmed movement near Elyrath ruins';
+    // Daily baseline burn / replenishment & modifier decay
+    if (pol.id === 'garamov_domain') {
+      // Mirror live Domain stores without mutating player treasury/grain directly
+      const eco = state.economy || {};
+      posture.treasuryReserve = Math.round(eco.treasurySM || profile.baseTreasury);
+      posture.grainWeeks = Math.max(2, Math.round(((eco.grainStoresT || 1800) / 115) * 10) / 10);
     } else {
-      prev.lastAction = 'Enforcing 565 km Garamov Closed Frontier';
+      const dailyGrainBurn = (isDeepWinter ? 0.34 : isWinter ? 0.22 : 0.09) + (hasSiege ? 0.18 : 0);
+      const dailyTaxIncome = Math.round(Math.max(120, (profile.baseTreasury * 0.011) * (1 - tradeDisruption * 0.015) * (isWinter ? 0.85 : 1.0)));
+      posture.grainWeeks = Math.round(Math.max(3, Math.min(30, posture.grainWeeks - dailyGrainBurn)) * 100) / 100;
+      posture.treasuryReserve = Math.max(0, Math.min(180000, posture.treasuryReserve + dailyTaxIncome));
+      if (hasSiege) {
+        posture.readiness = Math.max(0.25, Math.round((posture.readiness - 0.025) * 1000) / 1000);
+      }
+    }
+    posture.marketModifier = Math.round(posture.marketModifier * 0.82 * 100) / 100;
+    posture.stabilityModifier = Math.round(posture.stabilityModifier * 0.84 * 100) / 100;
+
+    // Decision hysteresis: act when cooldown expires OR when acute winter/grain/siege crisis triggers override
+    const acuteCrisis = hasSiege || posture.grainWeeks < 9 || tradeDisruption >= 14;
+    const shouldAct = currentDay >= (posture.cooldownUntilDay || 0) || acuteCrisis;
+
+    if (shouldAct) {
+      const ctx = {
+        day: currentDay,
+        isWinter,
+        isDeepWinter,
+        grainWeeks: posture.grainWeeks,
+        treasuryReserve: posture.treasuryReserve,
+        readiness: posture.readiness,
+        avgStability,
+        avgMarket,
+        tradeDisruption,
+        hasSiege,
+        legitimacy: polPolit?.legitimacy ?? 72,
+        warExhaustion: polPolit?.warExhaustion ?? 15
+      };
+      const decision = evaluatePolityStrategicDecision(pol.id, posture, ctx, rng);
+      const act = decision.selected;
+      const targetId = act.targetNodeId || profile.capitalNodeId;
+      const spentSM = pol.id === 'garamov_domain' ? 0 : Math.min(posture.treasuryReserve, act.treasuryCost || 0);
+
+      // Apply authoritative state mutations
+      if (pol.id !== 'garamov_domain') {
+        posture.treasuryReserve = Math.max(0, posture.treasuryReserve - spentSM);
+        if (act.grainDelta) {
+          posture.grainWeeks = Math.round(Math.max(3, Math.min(30, posture.grainWeeks + act.grainDelta)) * 100) / 100;
+        }
+      }
+      if (act.readinessDelta) {
+        posture.readiness = Math.round(Math.max(0.20, Math.min(1.0, posture.readiness + act.readinessDelta)) * 1000) / 1000;
+      }
+      if (act.marketBoost) {
+        posture.marketModifier = Math.round(Math.max(-12, Math.min(14, posture.marketModifier + act.marketBoost * 0.55)) * 100) / 100;
+      }
+      if (act.stabilityDelta) {
+        posture.stabilityModifier = Math.round(Math.max(-10, Math.min(12, posture.stabilityModifier + act.stabilityDelta * 0.5)) * 100) / 100;
+        posture.stability = Math.max(18, Math.min(98, Math.round(avgStability + posture.stabilityModifier)));
+      }
+      if (act.diplomaticDelta) {
+        posture.diplomaticLeverage = Math.max(15, Math.min(95, Math.round(posture.diplomaticLeverage + act.diplomaticDelta)));
+      }
+      if (polPolit && act.legitimacyDelta) {
+        polPolit.legitimacy = Math.max(20, Math.min(96, Math.round((polPolit.legitimacy ?? 72) + act.legitimacyDelta)));
+      }
+
+      const cdDays = Math.max(2, act.cooldownDays || 4);
+      posture.activeActionId = act.id;
+      posture.lastAction = act.label;
+      posture.lastActionDay = currentDay;
+      posture.lastActionTarget = targetId;
+      posture.cooldownUntilDay = currentDay + (acuteCrisis ? Math.min(2, cdDays) : cdDays);
+      posture.actionCooldowns[act.id] = currentDay + cdDays;
+      posture.actionCount = (posture.actionCount || 0) + 1;
+
+      const stateChanges = {
+        grainWeeks: posture.grainWeeks,
+        readiness: posture.readiness,
+        treasuryReserve: posture.treasuryReserve,
+        marketModifier: posture.marketModifier,
+        stabilityModifier: posture.stabilityModifier
+      };
+      const outcomeSummary = `${pol.shortName || pol.name} executed ${act.label} (readiness ${Math.round(posture.readiness * 100)}%, grain ${posture.grainWeeks}w).`;
+      posture.lastOutcome = outcomeSummary;
+
+      // Workstream D: Propagate significant great-power decisions into Causal DAG & Epistemic Courier Layer
+      let causalEventId = null;
+      if (act.significant && state.livingRealm && !decision.fallback) {
+        const targetNode = graph?.getNode?.(targetId);
+        const targetLabel = targetNode?.name || targetId;
+        const ev = appendCausalEvent(state, graph, {
+          type: 'POLITY_STRATEGIC_ACTION',
+          title: `${pol.shortName || pol.name}: ${act.label}`,
+          summary: `${pol.name} committed ${spentSM.toLocaleString('en-US')} SM at ${targetLabel} (${act.category}). Grain reserve ${posture.grainWeeks}w; readiness ${Math.round(posture.readiness * 100)}%.`,
+          primaryEntityId: pol.id,
+          affectedEntities: [pol.id, targetId],
+          affectedDomains: ['politics', act.category === 'military' ? 'military' : 'economy'],
+          cooldownKey: `polity_act_${pol.id}_${act.id}`
+        });
+        if (ev?.id) {
+          causalEventId = ev.id;
+          queueEpistemicEvent(state, graph, {
+            eventId: ev.id,
+            summary: `${pol.name} enacted "${act.label}" around ${targetLabel}.`,
+            originNodeId: targetId,
+            source: `${pol.shortName || pol.name} Chancery Dispatch`,
+            kind: 'fact',
+            confidence: 0.88,
+            tags: ['geopolitics', pol.id, act.category]
+          });
+          if (!state.worldEvents) state.worldEvents = [];
+          state.worldEvents.unshift({
+            id: `wev_d${currentDay}_${pol.id}_${posture.actionCount}`,
+            title: ev.title,
+            summary: ev.summary,
+            originNodeId: targetId,
+            polityId: pol.id,
+            actionId: act.id,
+            reliability: 'VERIFIED_DOCUMENT',
+            timestampHour: state.meta?.totalHoursElapsed || 0
+          });
+          if (state.worldEvents.length > 40) state.worldEvents.length = 40;
+          events.push(ev.title);
+        }
+      }
+
+      state.politics.polityActionLog.unshift({
+        id: `pact_d${currentDay}_${pol.id}_${posture.actionCount}`,
+        day: currentDay,
+        polityId: pol.id,
+        actionId: act.id,
+        label: act.label,
+        category: act.category,
+        targetId,
+        utilityScore: decision.utility,
+        preconditions: {
+          isWinter,
+          grainWeeksBefore: ctx.grainWeeks,
+          tradeDisruption,
+          hasSiege,
+          fallback: decision.fallback
+        },
+        resourcesConsumed: { treasurySM: spentSM },
+        stateChanges,
+        causalEventId,
+        outcome: outcomeSummary
+      });
+      if (state.politics.polityActionLog.length > 90) {
+        state.politics.polityActionLog.length = 90;
+      }
     }
 
-    state.politics.factionPostures[pol.id] = prev;
-  }
-
-  // Occasional world event generated for courier Fog-of-War propagation
-  if (rng() < 0.18) {
-    const sampleEvents = [
-      { title: 'Rimegard Sledge-Ramp Dispatch', summary: 'King Rovan III ordered fresh winter grain tallies for the Monolith.', originNodeId: 'rimegard', reliability: 'VERIFIED_DOCUMENT' },
-      { title: 'Ashen Supply Road Decree', summary: 'Emperor Darius Varkhan reinforced Aurevannis customs depots.', originNodeId: 'aurevannis', reliability: 'VERIFIED_DOCUMENT' },
-      { title: 'Ordel Sluice-Gate Gauge Report', summary: 'Empress Talia Ordel cleared 40 grain barges through Sluicehaven.', originNodeId: 'tiravel', reliability: 'VERIFIED_DOCUMENT' },
-      { title: 'Rumour from Kara-Kuduk Wells', summary: 'Steppe riders report Tumar Bek probing western pastures.', originNodeId: 'kara_kuduk', reliability: 'RUMOR' }
-    ];
-    const picked = sampleEvents[Math.floor(rng() * sampleEvents.length)];
-    if (!state.worldEvents) state.worldEvents = [];
-    state.worldEvents.unshift({
-      id: `wev_${state.meta.totalHoursElapsed}_${state.worldEvents.length}`,
-      ...picked,
-      timestampHour: state.meta.totalHoursElapsed || 0
-    });
-    if (state.worldEvents.length > 30) state.worldEvents.length = 30;
-    events.push(picked.title);
+    state.politics.factionPostures[pol.id] = posture;
   }
 
   return events;

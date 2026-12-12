@@ -911,11 +911,12 @@ class BlackWarrantApp {
       const bannerSrc = `./assets/banners/thumb/${encodeURIComponent(settlement.polityId || 'garamov_domain')}.webp`;
       const tagLabel = isCanon ? '' : ' · Generated';
       const terrRaw = String(settlement.terrain || settlement.kind || '').toLowerCase();
+      const hasWaterAngle = settlement.waterAngleDeg != null && Number.isFinite(Number(settlement.waterAngleDeg));
       const hydroTag = terrRaw.includes('river_port')
         ? 'River-Port Quay'
-        : (terrRaw.includes('port') || terrRaw.includes('harbor') || Number.isFinite(Number(settlement.waterAngleDeg)))
+        : (terrRaw.includes('port') || terrRaw.includes('harbor') || terrRaw.includes('harbour') || terrRaw.includes('coastal') || hasWaterAngle)
           ? 'Coastal Harbor'
-          : terrRaw.includes('bridge') || terrRaw.includes('ford') || terrRaw.includes('crossing')
+          : (terrRaw.includes('bridge') || terrRaw.includes('ford') || terrRaw.includes('crossing') || settlement.tier === 'crossing')
             ? 'River Crossing'
             : terrRaw.includes('pass')
               ? 'Alpine Pass'

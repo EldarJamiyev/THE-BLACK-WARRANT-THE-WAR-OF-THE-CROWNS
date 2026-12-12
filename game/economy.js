@@ -295,7 +295,7 @@ export function previewTradeConvoy(economy, targetId, state, graph) {
     return { ok: false, targetId: cfg.id, cfg, reason: 'Maximum 2 active Domain trade convoys in transit.' };
   }
   const plan = graph?.findPath ? graph.findPath(originId, cfg.id, { polityId: 'garamov_domain', hasDomainPermit: true, isWinter: Boolean(state?.weather?.isWinter) }) : null;
-  const distanceKm = Math.max(85, Math.round(plan?.distanceKm || 260));
+  const distanceKm = Math.max(85, Math.round(plan?.totalKm || plan?.distanceKm || 260));
   const basketMult = Number(economy.marketBaskets?.[cfg.basketId]?.spotPrice || 20) / Math.max(1, Number(economy.marketBaskets?.[cfg.basketId]?.basePrice || 20));
   const flow = Math.max(0.55, Number(economy.tradeFlowMultiplier ?? 1.0));
   const rewardSM = Math.round(cfg.baseYieldSM * Math.max(0.85, Math.min(1.45, basketMult)) * (0.7 + 0.3 * flow));
@@ -309,7 +309,7 @@ export function previewTradeConvoy(economy, targetId, state, graph) {
     bondSM,
     rewardSM,
     netProfitSM: rewardSM - bondSM,
-    etaDays: Math.max(1, Math.ceil(distanceKm / (state?.weather?.isWinter ? 38 : 52)))
+    etaDays: Math.max(1, Math.ceil(distanceKm / (state?.weather?.isWinter ? 42 : 58)))
   };
 }
 

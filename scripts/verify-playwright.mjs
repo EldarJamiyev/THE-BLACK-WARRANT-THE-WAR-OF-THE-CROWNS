@@ -953,6 +953,28 @@ async function main() {
       throw new Error(`Unified Archive World Atlas verification failed: ${JSON.stringify(atlasCheck)}`);
     }
 
+    // 4. Peak-State v6 Landing Lore Glossary Drawer & Unified 1,080 Strategic World Check
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${TEST_PORT}/index.html` });
+    await new Promise(r => setTimeout(r, 900));
+    const landingGlossaryCheck = await cdp.eval(`(() => {
+      document.getElementById('openLoreGlossaryBtn')?.click();
+      const drawer = document.getElementById('loreGlossaryDrawer');
+      const search = document.getElementById('loreGlossarySearch');
+      if (search) {
+        search.value = 'Eldar';
+        search.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      const items = document.querySelectorAll('#loreGlossaryList .lore-item').length;
+      return {
+        modalOpen: document.getElementById('factionModal')?.classList.contains('open') || false,
+        drawerOpen: drawer?.classList.contains('open') || false,
+        itemsFound: items
+      };
+    })()`);
+    if (!landingGlossaryCheck.modalOpen || !landingGlossaryCheck.drawerOpen || landingGlossaryCheck.itemsFound < 1) {
+      throw new Error(`Landing Lore Glossary verification failed: ${JSON.stringify(landingGlossaryCheck)}`);
+    }
+
     // Audit zero console errors, zero uncaught exceptions, zero HTTP 404/500
     const consoleErrors = cdp.events.filter(e =>
       (e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error')

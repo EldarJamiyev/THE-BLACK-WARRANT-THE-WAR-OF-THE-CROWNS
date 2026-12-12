@@ -14,38 +14,52 @@
     body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 16% -15%,#382027 0,transparent 45%),radial-gradient(ellipse at 95% 10%,#252536 0,transparent 36%),var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
     main{width:min(900px,100%);padding:clamp(22px,5vw,52px);border:1px solid #d4b36e55;border-radius:14px;background:linear-gradient(135deg,#181a22f5,#111319f5);box-shadow:0 25px 80px #0008}
     .eyebrow-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
-    .sigil{font-size:44px;color:var(--gold);line-height:1}
+    .sigil{display:inline-flex;align-items:center;justify-content:center;font-size:44px;color:var(--gold);line-height:1;width:54px;height:54px;border-radius:8px;border:1px solid rgba(212,179,110,.28);background:radial-gradient(circle at 50% 42%,rgba(212,179,110,.16),rgba(20,23,32,.6) 72%);animation:sigilGoldenPulse 3.6s ease-in-out infinite;transition:transform 180ms cubic-bezier(.22,1,.36,1),filter 180ms ease,border-color 180ms ease;cursor:default;will-change:transform,filter}
+    .sigil:hover{transform:scale(1.07);border-color:rgba(241,223,178,.72);filter:drop-shadow(0 0 14px rgba(212,179,110,.55))}
+    @keyframes sigilGoldenPulse{
+      0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px rgba(212,179,110,.24))}
+      50%{transform:scale(1.035);filter:drop-shadow(0 0 14px rgba(235,204,132,.48))}
+    }
     .eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:var(--gold);font-weight:750}
     h1{margin:12px 0;font:clamp(34px,6.5vw,62px)/.98 Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em}
     h1 span{color:#f1dfb2}
     .lede{color:#cfcbc2;font:clamp(16px,2.2vw,19px)/1.65 Georgia,"Times New Roman",serif;max-width:720px}
     .realm-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:24px 0}
-    .realm{display:block;width:100%;text-align:left;padding:11px 10px;border:1px solid var(--line);border-radius:6px;background:#ffffff04;color:inherit;font:inherit;cursor:pointer;transition:border-color .16s ease,background .16s ease,transform .16s ease}
-    .realm:hover{border-color:#d4b36e99;background:#d4b36e12;transform:translateY(-1px)}
-    .realm:focus-visible{outline:2px solid #fff;outline-offset:2px}
-    .realm b{display:block;font:15px Georgia,"Times New Roman",serif;color:#f1dfb2}
+    .realm{position:relative;display:block;width:100%;text-align:left;padding:11px 10px;border:1px solid var(--line);border-radius:6px;background:#ffffff04;color:inherit;font:inherit;cursor:pointer;transition:border-color 180ms cubic-bezier(.22,1,.36,1),background 180ms ease,transform 180ms cubic-bezier(.22,1,.36,1),box-shadow 180ms ease;will-change:transform}
+    .realm:hover{border-color:#e5c67d;background:linear-gradient(155deg,rgba(212,179,110,.15),rgba(24,28,38,.78));transform:translateY(-2px) scale(1.018);box-shadow:0 8px 22px rgba(0,0,0,.38),0 0 16px rgba(212,179,110,.18)}
+    .realm:active{transform:translateY(0) scale(.992)}
+    .realm:focus-visible{outline:2px solid #f4dfa9;outline-offset:2px;transform:translateY(-1px) scale(1.01)}
+    .realm b{display:block;font:15px Georgia,"Times New Roman",serif;color:#f1dfb2;transition:color 160ms ease}
+    .realm:hover b{color:#fbf0d0}
     .realm small{display:block;margin-top:4px;font-size:10px;color:var(--muted)}
     .rule{height:1px;background:linear-gradient(90deg,transparent,#d4b36e70,transparent);margin:20px 0}
     .meta{display:flex;flex-wrap:wrap;gap:9px;color:var(--muted);font-size:11px}
     .meta span{padding:5px 9px;border:1px solid var(--line);border-radius:4px}
     .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
-    a.primary,.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:1px solid var(--gold);border-radius:4px;color:#141008;background:linear-gradient(180deg,#e4c57f,#c79f52);font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;font-family:inherit}
-    a.secondary,.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:1px solid #d4b36e55;border-radius:4px;color:var(--ink);background:#1b202b;font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer;font-family:inherit}
-    .btn-soundscape{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #d4b36e55;border-radius:4px;color:#dfd7c6;background:#161a24;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+    a.primary,.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:1px solid var(--gold);border-radius:4px;color:#141008;background:linear-gradient(180deg,#e4c57f,#c79f52);font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;font-family:inherit;transition:transform 160ms cubic-bezier(.22,1,.36,1),filter 160ms ease,box-shadow 160ms ease}
+    a.primary:hover,.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(212,179,110,.26)}
+    a.secondary,.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:1px solid #d4b36e55;border-radius:4px;color:var(--ink);background:#1b202b;font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer;font-family:inherit;transition:border-color 160ms ease,background 160ms ease,transform 160ms cubic-bezier(.22,1,.36,1)}
+    a.secondary:hover,.btn-secondary:hover{border-color:#d4b36eb0;background:#232937;transform:translateY(-1px)}
+    .btn-soundscape{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #d4b36e55;border-radius:4px;color:#dfd7c6;background:#161a24;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:border-color 160ms ease,background 160ms ease,box-shadow 160ms ease}
     .btn-soundscape[aria-pressed="true"]{border-color:#e4c57f;color:#f4dfa9;background:#292216;box-shadow:0 0 18px rgba(212,179,110,.22)}
-    a:hover,button:hover{filter:brightness(1.08)}
+    a:hover,button:hover{filter:brightness(1.06)}
     a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
-    /* Faction Selector Modal */
+    /* Faction Selector Modal & Integrated Lore Glossary Drawer */
     .modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(6,8,12,.84);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
     .modal-backdrop.open{display:flex}
-    .faction-modal{width:min(980px,100%);max-height:92vh;background:#12151d;border:1px solid #d4b36e80;border-radius:10px;box-shadow:0 30px 90px #000c;display:flex;flex-direction:column;overflow:hidden}
+    .faction-modal{position:relative;width:min(1060px,100%);max-height:92vh;background:#12151d;border:1px solid #d4b36e80;border-radius:10px;box-shadow:0 30px 90px #000c;display:flex;flex-direction:column;overflow:hidden}
     .faction-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:#171b26}
     .faction-modal-head h2{margin:0;font:20px Georgia,"Times New Roman",serif;color:#f1dfb2}
     .faction-modal-sub{font-size:12px;color:var(--muted);margin-top:2px}
-    .faction-modal-body{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:0;flex:1;overflow:hidden}
+    .faction-modal-head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .btn-glossary-toggle{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid #d4b36e70;border-radius:4px;background:#201d16;color:#f1dfb2;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:background 160ms ease,border-color 160ms ease}
+    .btn-glossary-toggle[aria-expanded="true"]{background:#302718;border-color:#efd28c;color:#fff2cc}
+    .faction-modal-stage{position:relative;display:flex;flex:1;min-height:0;overflow:hidden}
+    .faction-modal-body{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:0;flex:1;overflow:hidden}
     .faction-roster{border-right:1px solid var(--line);background:#10131a;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
-    .faction-choice{width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-left:4px solid transparent;border-radius:6px;background:#161a23;color:var(--ink);cursor:pointer;font-family:inherit}
+    .faction-choice{width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-left:4px solid transparent;border-radius:6px;background:#161a23;color:var(--ink);cursor:pointer;font-family:inherit;transition:border-color 150ms ease,background 150ms ease,transform 150ms ease}
+    .faction-choice:hover{background:#1d222e;transform:translateX(2px)}
     .faction-choice[aria-selected="true"]{background:#231f17;border-color:#d4b36e90;color:#f7e8c1}
     .faction-choice strong{display:block;font:14px Georgia,"Times New Roman",serif}
     .faction-choice small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
@@ -69,10 +83,48 @@
     .faction-modal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);background:#151822}
     .btn-close-modal{padding:9px 14px;border:1px solid var(--line);border-radius:4px;background:#1c212c;color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
 
+    /* Integrated Searchable Lore Index & Glossary Drawer */
+    .lore-drawer{position:absolute;inset:0 0 0 auto;width:min(680px,100%);background:#0f131b;border-left:1px solid #d4b36e88;box-shadow:-24px 0 60px rgba(0,0,0,.78);display:flex;flex-direction:column;transform:translateX(102%);opacity:0;pointer-events:none;transition:transform 200ms cubic-bezier(.22,1,.36,1),opacity 180ms ease;z-index:12}
+    .lore-drawer.open{transform:translateX(0);opacity:1;pointer-events:auto}
+    .lore-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:#151a25}
+    .lore-drawer-head h3{margin:0;font:16px Georgia,"Times New Roman",serif;color:#f5e4b8}
+    .lore-drawer-count{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .lore-drawer-controls{padding:10px 16px;border-bottom:1px solid var(--line);background:#11151f;display:flex;flex-direction:column;gap:8px}
+    .lore-search-input{width:100%;padding:9px 12px;border:1px solid #d4b36e55;border-radius:5px;background:#0a0d13;color:var(--ink);font:13px inherit}
+    .lore-search-input:focus{outline:none;border-color:#efd28c;box-shadow:0 0 0 2px rgba(212,179,110,.22)}
+    .lore-cat-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);padding-bottom:6px}
+    .lore-cat-tab{padding:5px 10px;border:1px solid var(--line);border-radius:4px;background:#161b26;color:#c7c1b4;font:600 11.5px inherit;cursor:pointer;transition:border-color 140ms ease,background 140ms ease,color 140ms ease}
+    .lore-cat-tab[aria-selected="true"]{border-color:#e5c67d;background:#272115;color:#f9e9bd}
+    .lore-drawer-grid{display:grid;grid-template-columns:250px minmax(0,1fr);flex:1;min-height:0;overflow:hidden}
+    .lore-index-list{border-right:1px solid var(--line);overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:4px;background:#0d1017}
+    .lore-item-btn{width:100%;text-align:left;padding:8px 10px;border:1px solid transparent;border-left:3px solid transparent;border-radius:4px;background:#141822;color:var(--ink);cursor:pointer;font-family:inherit;transition:background 140ms ease,border-color 140ms ease}
+    .lore-item-btn:hover{background:#1b2130;border-color:rgba(212,179,110,.26)}
+    .lore-item-btn[aria-selected="true"]{background:#231e14;border-color:rgba(212,179,110,.52);border-left-color:#e5c67d}
+    .lore-item-btn strong{display:block;font:600 13px Georgia,"Times New Roman",serif;color:#f3e5c0;line-height:1.25}
+    .lore-item-btn small{display:block;margin-top:2px;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .lore-reader{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+    .lore-reader-head{display:flex;gap:12px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid var(--line)}
+    .lore-reader-thumb{width:76px;height:76px;object-fit:cover;border-radius:6px;border:1px solid #d4b36e66;flex-shrink:0;background:#0a0c10}
+    .lore-reader-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .lore-reader h4{margin:3px 0 4px;font:20px/1.2 Georgia,"Times New Roman",serif;color:#f6e6bc}
+    .lore-reader-sub{font-size:12px;color:var(--muted)}
+    .lore-reader-body{margin:0;font:13.5px/1.65 Georgia,"Times New Roman",serif;color:#dcd6c9}
+    .lore-reader-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .lore-reader-kv div{padding:7px 9px;background:#151924;border:1px solid var(--line);border-radius:4px}
+    .lore-reader-kv span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+    .lore-reader-kv strong{display:block;margin-top:2px;font-size:12.5px;color:#efe0b8}
+    .lore-reader-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
+    .lore-empty{padding:18px 12px;color:var(--muted);font-size:12.5px;text-align:center}
+
+    @media (prefers-reduced-motion:reduce){
+      .sigil{animation:none}
+      .sigil,.realm,.faction-choice,.lore-drawer,a.primary,a.secondary,.btn-secondary,.btn-glossary-toggle{transition:none}
+    }
+
     @media(max-width:760px){
       body{padding:12px}
       .faction-modal{max-height:94vh}
-      .faction-modal-head{padding:12px 14px}
+      .faction-modal-head{padding:12px 14px;flex-wrap:wrap}
       .faction-modal-head .faction-modal-sub{display:none}
       .faction-modal-body{display:flex;flex-direction:column;overflow-y:auto}
       .faction-roster{border-right:0;border-bottom:1px solid var(--line);flex:0 0 auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:8px 10px;gap:6px}
@@ -86,6 +138,10 @@
       .faction-modal-foot{padding:10px 14px;gap:8px}
       .faction-modal-foot .faction-modal-sub{display:none}
       .faction-modal-foot a.primary{padding:10px 14px;font-size:12px}
+      .lore-drawer{width:100%;border-left:0}
+      .lore-drawer-grid{grid-template-columns:1fr;grid-template-rows:190px minmax(0,1fr)}
+      .lore-index-list{border-right:0;border-bottom:1px solid var(--line)}
+      .lore-reader-kv{grid-template-columns:1fr}
     }
     @media(max-width:560px){.realm-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
@@ -112,18 +168,19 @@
       <button type="button" class="realm" data-faction-trigger="thornwald"><b>Stag</b><small>Thornwald · Forest warfare</small></button>
       <button type="button" class="realm" data-faction-trigger="valedorn"><b>Lion Crown</b><small>Valedorn · Legitimacy</small></button>
     </div>
-    <p class="lede">The High Throne of All Crowns stands in Valedorn, the High Capital. Seven constituent empires retain their local rulers beneath the Continental Compact. Launch the pure-2D strategy campaign from Blackthorne Keep or inspect every realm's military bonuses and chronicle first.</p>
+    <p class="lede">The High Throne of All Crowns stands in Valedorn, the High Capital. Seven constituent empires retain their local rulers beneath the Continental Compact. Launch the pure-2D strategy campaign from Blackthorne Keep or inspect every realm's military bonuses, characters, and imperial glossary first.</p>
     <div class="rule"></div>
-    <div class="meta"><span>10 Story Cards</span><span>Book I: 18-Chapter Novel</span><span>Pure-2D 24,000-Location Map</span><span>Offline Strategy RPG</span><span>Player agency preserved</span></div>
+    <div class="meta"><span>10 Core + 1,000 Story Cards</span><span>Book I: 18-Chapter Novel</span><span>1,080 Strategic Sites · 24,000 Survey Cells</span><span>Offline Strategy RPG</span><span>Player agency preserved</span></div>
     <div class="actions">
       <a class="primary" href="./game.html">Play 2D Campaign ▸</a>
       <button type="button" id="openFactionModalBtn" class="btn-secondary">Inspect Factions &amp; Bonuses</button>
+      <button type="button" id="openLoreGlossaryBtn" class="btn-secondary">Lore Index &amp; Glossary</button>
       <a class="secondary" href="./game.html?chronicle=1">Read Book I Novel</a>
       <a class="secondary" href="./black_warrant_fandom_ultimate.html">Enter Lore Archive ↗</a>
     </div>
   </main>
 
-  <!-- Interactive Faction Selector Modal -->
+  <!-- Interactive Faction Selector Modal + Integrated Lore Index & Searchable Glossary Drawer -->
   <div id="factionModalBackdrop" class="modal-backdrop" aria-hidden="true">
     <section id="factionModal" class="faction-modal" role="dialog" aria-modal="true" aria-labelledby="factionModalTitle" tabindex="-1">
       <header class="faction-modal-head">
@@ -131,11 +188,43 @@
           <h2 id="factionModalTitle">Imperial Faction Selector &amp; Military Dossier</h2>
           <div class="faction-modal-sub">Inspect unique military bonuses, standing hosts, and historical background across the Continental Compact.</div>
         </div>
-        <button type="button" id="closeFactionModalBtn" class="btn-close-modal" aria-label="Close faction selector">Close [Esc]</button>
+        <div class="faction-modal-head-actions">
+          <button type="button" id="toggleLoreDrawerBtn" class="btn-glossary-toggle" aria-expanded="false" aria-controls="loreGlossaryDrawer">
+            Lore Index &amp; Glossary
+          </button>
+          <button type="button" id="closeFactionModalBtn" class="btn-close-modal" aria-label="Close faction selector">Close [Esc]</button>
+        </div>
       </header>
-      <div class="faction-modal-body">
-        <div id="factionRoster" class="faction-roster" role="tablist" aria-label="Playable and rival realms"></div>
-        <div id="factionDetail" class="faction-detail" aria-live="polite"></div>
+      <div class="faction-modal-stage">
+        <div class="faction-modal-body">
+          <div id="factionRoster" class="faction-roster" role="tablist" aria-label="Playable and rival realms"></div>
+          <div id="factionDetail" class="faction-detail" aria-live="polite"></div>
+        </div>
+
+        <!-- Integrated Searchable Lore Index & Glossary Drawer -->
+        <aside id="loreGlossaryDrawer" class="lore-drawer" role="region" aria-label="Imperial Lore Index and Searchable Glossary" aria-hidden="true">
+          <div class="lore-drawer-head">
+            <div>
+              <h3>Imperial Lore Index &amp; Glossary</h3>
+              <div id="loreDrawerCount" class="lore-drawer-count">Loading canonical archive…</div>
+            </div>
+            <button type="button" id="closeLoreDrawerBtn" class="btn-close-modal" aria-label="Close lore glossary drawer">Hide Glossary</button>
+          </div>
+          <div class="lore-drawer-controls">
+            <input type="search" id="loreGlossarySearch" class="lore-search-input" placeholder="Search imperial characters, realms, fortresses, treaties, or terms…" aria-label="Search imperial lore index and glossary">
+            <div id="loreCatTabs" class="lore-cat-tabs" role="tablist" aria-label="Glossary categories">
+              <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="all" aria-selected="true">All</button>
+              <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="characters" aria-selected="false">Characters</button>
+              <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="polities" aria-selected="false">Polities</button>
+              <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="locations" aria-selected="false">Locations</button>
+              <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="terms" aria-selected="false">Terms &amp; Laws</button>
+            </div>
+          </div>
+          <div class="lore-drawer-grid">
+            <div id="loreIndexList" class="lore-index-list" role="listbox" aria-label="Matching lore entries"></div>
+            <div id="loreReaderPane" class="lore-reader" aria-live="polite"></div>
+          </div>
+        </aside>
       </div>
       <footer class="faction-modal-foot">
         <div class="faction-modal-sub" id="factionFooterSummary">Canonical Day 1 Opening · Blackthorne Keep · Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)</div>
@@ -148,7 +237,14 @@
   </div>
 
   <script type="module">
-    import { POLITIES } from './game/canon-data.js';
+    import {
+      POLITIES,
+      CANON_CHARACTERS,
+      CANON_SETTLEMENTS,
+      STORY_CARDS,
+      SEVEN_ELECTORS,
+      formatArtUrl
+    } from './game/canon-data.js';
     import { audio } from './game/audio.js';
 
     const FACTION_DOSSIER_LORE = {
@@ -227,8 +323,167 @@
       }
     };
 
+    const CANON_GLOSSARY_TERMS = [
+      {
+        id: 'term_black_warrant',
+        title: 'The Black Warrant (Crown of Steel)',
+        category: 'terms',
+        tag: 'Sovereign Compact Title',
+        polityId: 'garamov_domain',
+        summary: 'The ancient sovereign writ and epithet of Grand Duke Eldar Garamov, certifying House Garamov’s self-governing status inside Garam’s northern mountains.',
+        body: 'Under the Continental Compact, the Black Warrant affirms that House Garamov governs its 18,240 km² domain independently—neither an eighth empire nor an ordinary vassal fief of King Rovan III. Its authority is enforced by law, survey stones, and the 1,000 sworn men of the Black Banner.'
+      },
+      {
+        id: 'term_closed_frontier',
+        title: 'Closed-Frontier Law (565.0 km)',
+        category: 'terms',
+        tag: 'Domain Border Statute',
+        polityId: 'garamov_domain',
+        summary: 'No outsider—including foreign monarchs, imperial marshals, or Garam levies—may lawfully cross the 565.0 km Garamov perimeter without Eldar’s written entry warrant.',
+        body: 'Demarcated by 121 carved boundary pillars, 387 stone cairns, 7 major forts, and 31 watch stations. Foreign envoys are received at Frostgate Outer Hall; lawful commerce clears through Frostgate Exchange Yard. Widow’s Notch remains permanently sealed.'
+      },
+      {
+        id: 'term_seven_electors',
+        title: 'Law of the Seven Electors (4 of 7)',
+        category: 'terms',
+        tag: 'Imperial Constitutional Law',
+        polityId: 'valedorn',
+        summary: 'Formal recognition to the High Throne of All Crowns requires at least four of seven Electoral votes ratified in Valedorn.',
+        body: `The Seven Electors are: ${SEVEN_ELECTORS.map(e => `${e.name} (${e.seat || e.holder || 'Electoral Seat'})`).join('; ')}. Following King Aldric III’s death, five principal claimants—Isolde Valemont, Edric Aldricson, Roderic Vael, Maerwynn Solmere, and Eldar Garamov—contest lawful recognition.`
+      },
+      {
+        id: 'term_black_banner',
+        title: 'The Black Banner Brotherhood',
+        category: 'terms',
+        tag: 'Independent Military Order',
+        polityId: 'garamov_domain',
+        summary: '1,000 sworn veterans answered exclusively to Grand Duke Eldar Garamov: a 200-person central cadre at Blackthorne Keep plus five 160-person field companies.',
+        body: 'Ordinary mobilization readiness stands at 420 within 24 hours, 650 within 72 hours, and 800 within seven days, alongside 700 Domain garrison troops. Eldar commands; Cedric Ravenshield serves as Second-in-Command. Strictly separate from King Rovan III’s Garam Imperial Army.'
+      },
+      {
+        id: 'term_standing_regency',
+        title: 'Standing Regency Writ',
+        category: 'terms',
+        tag: 'House Garamov Succession Law',
+        polityId: 'garamov_domain',
+        summary: 'Constitutional house instrument vesting civil regency in Grand Duchess Aliya Jamiyeva upon Eldar’s defined incapacity or 14 days unreachable.',
+        body: 'Preserves lawful administration of Blackthorne Keep and the Garamov Domain without interrupting frontier writs or treasury accounts. Succession follows Eldar’s descendants, Serella’s line, Cassian’s line, and then a High Court-confirmed adult dynast.'
+      },
+      {
+        id: 'term_continental_compact',
+        title: 'The Continental Compact',
+        category: 'terms',
+        tag: 'Founding Treaty',
+        polityId: 'valedorn',
+        summary: 'The supreme constitutional pact binding the High Throne of Valedorn, the Seven Living Empires, and autonomous Compact domains.',
+        body: 'Encompasses the First Coronation Charter, Interregnum Protocol, Act of Continuing Offices, Covenant of Vassalage, Oath of Safe Conduct, Veyrmark Neutrality Statute, and Law of Occupation. Treaties require formal ratification, funding, and physical enforcement—victory alone does not erase legal liability.'
+      },
+      {
+        id: 'term_monolith',
+        title: 'The Monolith (Northern Defence Zone)',
+        category: 'terms',
+        tag: 'Strategic Infrastructure',
+        polityId: 'garam',
+        summary: 'A 300-mile northern frontier defense zone maintained by the Garam Empire, consuming vast winter grain shipments via Rimegard’s timber sledge-ramps.',
+        body: 'King Rovan III’s Winter Ledger hinges on keeping Monolith garrisons supplied before deep snows seal northern roads—making Goldmere grain convoys and Garamov pass access urgent political flashpoints.'
+      },
+      {
+        id: 'term_seven_seals',
+        title: 'Elyrath, the Seven Seals & Hollow Crown',
+        category: 'terms',
+        tag: 'Ancient Historical Mystery',
+        polityId: 'hollow_crown',
+        summary: 'The Forgotten First Empire (capital Elyrath) and its ancient Ashen Host are strictly distinct from Emperor Darius Varkhan’s modern Ashen Empire.',
+        body: 'Vhalzareth, the Pale Marshal, and Hollow Crown Citadel survive in conflicting chronicles. The Seven Seals remain unresolved physical, legal, and logistical evidence with no confirmed supernatural magic; investigators reconstruct truth through corroborated patrol logs and supply records.'
+      }
+    ];
+
     const SELECTABLE_IDS = ['garamov_domain', 'garam', 'ashen', 'steppe', 'avarran', 'ordel', 'skeld', 'thornwald', 'valedorn'];
     const factions = SELECTABLE_IDS.map(id => POLITIES.find(p => p.id === id)).filter(Boolean);
+    const polityById = new Map(POLITIES.map(p => [p.id, p]));
+
+    // Build unified searchable canonical Lore Index (Characters, Polities, Key Locations, Story Cards & Legal Terms)
+    const LORE_ENTRIES = [
+      ...CANON_GLOSSARY_TERMS.map(t => ({
+        ...t,
+        subtitle: t.tag,
+        searchBlob: `${t.title} ${t.tag} ${t.summary} ${t.body}`.toLowerCase()
+      })),
+      ...STORY_CARDS.map(sc => ({
+        id: `card_${sc.id}`,
+        title: sc.title,
+        category: 'terms',
+        tag: `Story Card ${sc.id} · ${sc.type}`,
+        polityId: sc.slug.includes('garamov') || sc.slug.includes('eldar') || sc.slug.includes('black-banner') ? 'garamov_domain' : 'valedorn',
+        art: sc.art || null,
+        summary: sc.summary,
+        body: sc.text,
+        subtitle: sc.evidenceTag || sc.type,
+        searchBlob: `${sc.title} ${sc.type} ${sc.evidenceTag || ''} ${sc.summary} ${sc.text}`.toLowerCase()
+      })),
+      ...POLITIES.map(p => ({
+        id: `pol_${p.id}`,
+        title: p.name,
+        category: 'polities',
+        tag: `${p.kind} · ${p.emblem}`,
+        polityId: p.id,
+        art: p.art || null,
+        summary: `${p.rulerName} rules from ${p.capitalName}. “${p.motto}”`,
+        body: FACTION_DOSSIER_LORE[p.id]?.history || `${p.name} (${p.kind}) spans ${Number(p.areaKm2 || 0).toLocaleString()} km² with ${Number(p.population || 0).toLocaleString()} residents and ${Number(p.standingArmy || 0).toLocaleString()} standing troops under ${p.rulerName}.`,
+        subtitle: `${p.rulerName} · ${p.capitalName}`,
+        metaPairs: [
+          ['Ruler', p.rulerName],
+          ['Capital', p.capitalName],
+          ['Population', Number(p.population || 0).toLocaleString()],
+          ['Standing Force', Number(p.standingArmy || 0).toLocaleString()]
+        ],
+        searchBlob: `${p.name} ${p.shortName} ${p.kind} ${p.emblem} ${p.rulerName} ${p.capitalName} ${p.motto}`.toLowerCase()
+      })),
+      ...CANON_CHARACTERS.map(ch => {
+        const pol = polityById.get(ch.polityId);
+        return {
+          id: `char_${ch.id}`,
+          title: ch.name,
+          category: 'characters',
+          tag: `${ch.title || ch.role || 'Imperial Figure'} · ${pol?.shortName || ch.polityId}`,
+          polityId: ch.polityId,
+          locationId: ch.locationId || null,
+          art: ch.art || null,
+          summary: ch.summary || ch.bio || `${ch.name} (${ch.title || ch.role || 'Notable'}) of ${pol?.name || 'the Continent'}.`,
+          body: [ch.bio, ch.background, ch.doctrine, ch.agenda, ch.signatureQuote ? `“${ch.signatureQuote}”` : ''].filter(Boolean).join(' ') || ch.summary || `${ch.name} serves as ${ch.title || ch.role || 'a figure of note'} in ${pol?.name || 'the Continental Compact'}.`,
+          subtitle: `${ch.title || ch.role || 'Notable'} · ${pol?.name || ch.polityId}`,
+          metaPairs: [
+            ['Polity', pol?.name || ch.polityId],
+            ['Role', ch.title || ch.role || 'Recorded Figure'],
+            ['House / Faction', ch.house || pol?.shortName || 'Compact'],
+            ['Seat', CANON_SETTLEMENTS.find(s => s.id === ch.locationId)?.name || 'Mobile / Unfixed']
+          ],
+          searchBlob: `${ch.name} ${ch.title || ''} ${ch.role || ''} ${ch.house || ''} ${pol?.name || ''} ${ch.summary || ''} ${ch.bio || ''} ${(ch.tags || []).join(' ')}`.toLowerCase()
+        };
+      }),
+      ...CANON_SETTLEMENTS.map(st => {
+        const pol = polityById.get(st.polityId);
+        return {
+          id: `loc_${st.id}`,
+          title: st.name,
+          category: 'locations',
+          tag: `${st.kind || st.tier || 'Settlement'} · ${pol?.shortName || st.polityId}`,
+          polityId: st.polityId,
+          locationId: st.id,
+          art: st.art || null,
+          summary: st.subtitle || `${st.name} in ${st.region || pol?.name || 'the Continent'}.`,
+          body: st.description || `${st.name} is a surveyed ${st.kind || st.tier || 'holding'} in ${st.region || pol?.name || 'the Continent'}.`,
+          subtitle: `${pol?.name || st.polityId} · ${st.region || st.kind}`,
+          metaPairs: [
+            ['Polity', pol?.name || st.polityId],
+            ['Region', st.region || 'Surveyed Territory'],
+            ['Population', Number(st.population || 0).toLocaleString()],
+            ['Fortification / Garrison', `Tier ${st.fortLevel ?? 1} · ${Number(st.garrison || 0).toLocaleString()}`]
+          ],
+          searchBlob: `${st.name} ${st.subtitle || ''} ${st.region || ''} ${st.kind || ''} ${st.terrain || ''} ${st.infrastructure || ''} ${pol?.name || ''} ${st.description || ''}`.toLowerCase()
+        };
+      })
+    ];
 
     const backdrop = document.getElementById('factionModalBackdrop');
     const modalEl = document.getElementById('factionModal');
@@ -239,8 +494,21 @@
     const soundBtn = document.getElementById('toggleSoundscapeBtn');
     const soundLabel = document.getElementById('soundscapeBtnLabel');
 
+    const loreDrawer = document.getElementById('loreGlossaryDrawer');
+    const toggleLoreDrawerBtn = document.getElementById('toggleLoreDrawerBtn');
+    const closeLoreDrawerBtn = document.getElementById('closeLoreDrawerBtn');
+    const loreSearchInput = document.getElementById('loreGlossarySearch');
+    const loreCatTabs = document.getElementById('loreCatTabs');
+    const loreIndexList = document.getElementById('loreIndexList');
+    const loreReaderPane = document.getElementById('loreReaderPane');
+    const loreDrawerCount = document.getElementById('loreDrawerCount');
+
     let selectedId = 'garamov_domain';
     let lastFocused = null;
+    let loreOpen = false;
+    let loreCategory = 'all';
+    let loreQuery = '';
+    let selectedLoreId = LORE_ENTRIES[0]?.id || null;
 
     const escapeHtml = (v) => String(v ?? '')
       .replace(/&/g, '&amp;')
@@ -309,7 +577,80 @@
       footerSummary.textContent = `Selected: ${pol.name} (${pol.capitalName}) · 4 of 7 Electors required for High Throne recognition`;
     }
 
-    function openFactionModal(initialId = null) {
+    function getFilteredLoreEntries() {
+      const q = loreQuery.trim().toLowerCase();
+      return LORE_ENTRIES.filter(entry => {
+        if (loreCategory !== 'all' && entry.category !== loreCategory) return false;
+        if (q && !entry.searchBlob.includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderLoreGlossary() {
+      const matches = getFilteredLoreEntries();
+      loreDrawerCount.textContent = `${matches.length} of ${LORE_ENTRIES.length} canonical records · ${CANON_CHARACTERS.length} characters · ${CANON_SETTLEMENTS.length} seats`;
+
+      if (!matches.some(m => m.id === selectedLoreId)) {
+        selectedLoreId = matches[0]?.id || null;
+      }
+
+      const visibleMatches = matches.slice(0, 140);
+      loreIndexList.innerHTML = visibleMatches.length
+        ? visibleMatches.map(item => `
+            <button
+              type="button"
+              class="lore-item-btn"
+              role="option"
+              aria-selected="${item.id === selectedLoreId ? 'true' : 'false'}"
+              data-lore-id="${escapeHtml(item.id)}">
+              <strong>${escapeHtml(item.title)}</strong>
+              <small>${escapeHtml(item.subtitle || item.tag)}</small>
+            </button>
+          `).join('')
+        : '<div class="lore-empty">No canonical entries match that search term.</div>';
+
+      const active = matches.find(m => m.id === selectedLoreId);
+      if (!active) {
+        loreReaderPane.innerHTML = '<div class="lore-empty">Select an entry from the Lore Index to read its canonical dossier.</div>';
+        return;
+      }
+
+      const artUrl = active.art ? formatArtUrl(active.art) : '';
+      const hasSelectableFaction = active.polityId && factions.some(f => f.id === active.polityId);
+      loreReaderPane.innerHTML = `
+        <div class="lore-reader-head">
+          ${artUrl ? `<img class="lore-reader-thumb" src="${escapeHtml(artUrl)}" alt="${escapeHtml(active.title)}" referrerpolicy="no-referrer">` : ''}
+          <div style="min-width:0">
+            <div class="lore-reader-kicker">${escapeHtml(active.tag)}</div>
+            <h4>${escapeHtml(active.title)}</h4>
+            <div class="lore-reader-sub">${escapeHtml(active.summary)}</div>
+          </div>
+        </div>
+        ${Array.isArray(active.metaPairs) && active.metaPairs.length ? `
+          <div class="lore-reader-kv">
+            ${active.metaPairs.map(([k, v]) => `<div><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('')}
+          </div>
+        ` : ''}
+        <p class="lore-reader-body">${escapeHtml(active.body)}</p>
+        <div class="lore-reader-actions">
+          ${hasSelectableFaction ? `<button type="button" class="btn-secondary" style="padding:7px 12px;font-size:12px" data-lore-inspect-faction="${escapeHtml(active.polityId)}">Inspect ${escapeHtml(polityById.get(active.polityId)?.shortName || 'Realm')} Dossier</button>` : ''}
+          ${active.locationId ? `<a class="btn-secondary" style="padding:7px 12px;font-size:12px" href="./game.html?autostart=1&focus=${encodeURIComponent(active.locationId)}">Focus Seat in 2D Map ▸</a>` : ''}
+        </div>
+      `;
+    }
+
+    function setLoreDrawerOpen(nextOpen) {
+      loreOpen = Boolean(nextOpen);
+      loreDrawer.classList.toggle('open', loreOpen);
+      loreDrawer.setAttribute('aria-hidden', loreOpen ? 'false' : 'true');
+      toggleLoreDrawerBtn.setAttribute('aria-expanded', loreOpen ? 'true' : 'false');
+      if (loreOpen) {
+        renderLoreGlossary();
+        setTimeout(() => loreSearchInput?.focus(), 40);
+      }
+    }
+
+    function openFactionModal(initialId = null, openGlossary = false) {
       if (initialId && factions.some(f => f.id === initialId)) {
         selectedId = initialId;
       }
@@ -317,10 +658,14 @@
       renderFactionDetail();
       backdrop.classList.add('open');
       backdrop.setAttribute('aria-hidden', 'false');
-      modalEl.focus();
+      setLoreDrawerOpen(openGlossary);
+      if (!openGlossary) {
+        modalEl.focus();
+      }
     }
 
     function closeFactionModal() {
+      setLoreDrawerOpen(false);
       backdrop.classList.remove('open');
       backdrop.setAttribute('aria-hidden', 'true');
       if (lastFocused && typeof lastFocused.focus === 'function') {
@@ -330,14 +675,61 @@
 
     document.getElementById('openFactionModalBtn').addEventListener('click', () => {
       audio.playClick();
-      openFactionModal(selectedId);
+      openFactionModal(selectedId, false);
+    });
+
+    document.getElementById('openLoreGlossaryBtn').addEventListener('click', () => {
+      audio.playClick();
+      openFactionModal(selectedId, true);
     });
 
     document.querySelectorAll('[data-faction-trigger]').forEach(btn => {
       btn.addEventListener('click', () => {
         audio.playClick();
-        openFactionModal(btn.dataset.factionTrigger);
+        openFactionModal(btn.dataset.factionTrigger, false);
       });
+    });
+
+    toggleLoreDrawerBtn.addEventListener('click', () => {
+      audio.playClick();
+      setLoreDrawerOpen(!loreOpen);
+    });
+    closeLoreDrawerBtn.addEventListener('click', () => {
+      audio.playClick();
+      setLoreDrawerOpen(false);
+    });
+
+    loreSearchInput.addEventListener('input', () => {
+      loreQuery = loreSearchInput.value || '';
+      renderLoreGlossary();
+    });
+
+    loreCatTabs.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-lore-cat]');
+      if (!tab) return;
+      audio.playClick();
+      loreCategory = tab.dataset.loreCat;
+      loreCatTabs.querySelectorAll('[data-lore-cat]').forEach(btn => {
+        btn.setAttribute('aria-selected', btn === tab ? 'true' : 'false');
+      });
+      renderLoreGlossary();
+    });
+
+    loreIndexList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-lore-id]');
+      if (!btn) return;
+      audio.playClick();
+      selectedLoreId = btn.dataset.loreId;
+      renderLoreGlossary();
+    });
+
+    loreReaderPane.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-lore-inspect-faction]');
+      if (!btn) return;
+      audio.playClick();
+      selectedId = btn.dataset.loreInspectFaction;
+      renderFactionDetail();
+      setLoreDrawerOpen(false);
     });
 
     rosterEl.addEventListener('click', (e) => {
@@ -355,7 +747,15 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && backdrop.classList.contains('open')) {
-        closeFactionModal();
+        if (loreOpen) {
+          setLoreDrawerOpen(false);
+          modalEl.focus();
+        } else {
+          closeFactionModal();
+        }
+      } else if (e.key === '/' && loreOpen && document.activeElement !== loreSearchInput) {
+        e.preventDefault();
+        loreSearchInput.focus();
       }
     });
 

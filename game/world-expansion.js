@@ -24,7 +24,9 @@ import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
   MAJOR_RIVERS,
+  getSubdividedMajorRivers,
   createSeededRng,
+  isLandCoordinate,
   sampleWorldElevation,
   sampleWorldMoisture,
   resolvePolityIdAt,
@@ -34,33 +36,163 @@ import {
 } from './world-scale-manifest.js';
 
 const COASTAL_SUFFIX_RE = /^(anchorage|haven|landing|dock|quay|cove|fjord|boom|skerry|bay)$/i;
-const RIVER_SUFFIX_RE = /^(ford|bridge|ferry|sluice|weir)$/i;
+const RIVER_SUFFIX_RE = /^(ford|bridge|ferry|sluice|weir|crossing)$/i;
 const SAFE_LAND_FALLBACK_SUFFIXES = Object.freeze(['stead', 'wick', 'watch', 'hold', 'vale', 'croft', 'crag', 'hall']);
 
-function distToPointSegment(px, py, x1, y1, x2, y2) {
+function closestPointOnSegment(px, py, x1, y1, x2, y2) {
   const dx = x2 - x1;
   const dy = y2 - y1;
   const lenSq = dx * dx + dy * dy;
-  if (lenSq <= 0.0001) return Math.hypot(px - x1, py - y1);
-  const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq));
-  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+  const t = lenSq <= 0.0001 ? 0 : Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq));
+  const cx = x1 + t * dx;
+  const cy = y1 + t * dy;
+  return { x: cx, y: cy, dist: Math.hypot(px - cx, py - cy) };
 }
 
-function nearestMajorRiverInfo(x, y) {
+export function nearestMajorRiverInfo(x, y) {
   let bestDist = Infinity;
   let riverId = null;
+  let bestPt = null;
+  const rivers = getSubdividedMajorRivers();
+  for (let ri = 0; ri < rivers.length; ri++) {
+    const pts = rivers[ri].points;
+    if (!pts || pts.length < 2) continue;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0x = pts[i].x ?? pts[i][0];
+      const p0y = pts[i].y ?? pts[i][1];
+      const p1x = pts[i + 1].x ?? pts[i + 1][0];
+      const p1y = pts[i + 1].y ?? pts[i + 1][1];
+      const hit = closestPointOnSegment(x, y, p0x, p0y, p1x, p1y);
+      if (hit.dist < bestDist) {
+        bestDist = hit.dist;
+        riverId = rivers[ri].id;
+        bestPt = hit;
+      }
+    }
+  }
+  let rawDist = Infinity;
   for (let ri = 0; ri < MAJOR_RIVERS.length; ri++) {
     const pts = MAJOR_RIVERS[ri].points;
     if (!pts || pts.length < 2) continue;
     for (let i = 0; i < pts.length - 1; i++) {
-      const d = distToPointSegment(x, y, pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y);
-      if (d < bestDist) {
-        bestDist = d;
-        riverId = MAJOR_RIVERS[ri].id;
+      const hit = closestPointOnSegment(x, y, pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y);
+      if (hit.dist < rawDist) rawDist = hit.dist;
+    }
+  }
+  const riverAngleDeg = bestPt && bestDist > 0.5
+    ? Math.round((Math.atan2(bestPt.y - y, bestPt.x - x) * 180) / Math.PI)
+    : 0;
+  return { dist: Math.max(bestDist, rawDist), subdividedDist: bestDist, rawDist, riverId, riverAngleDeg, closestPoint: bestPt };
+}
+
+/**
+ * Pure geographic, architectural-footprint, and directional-hydrology validator
+ * shared by scripts/validate-world-canon.mjs and regression tests.
+ */
+export function validateStrategicLocationGeography(s) {
+  const errors = [];
+  if (!s || !Number.isFinite(s.x) || !Number.isFinite(s.y)) {
+    return { valid: false, errors: ['Missing valid numeric coordinates'] };
+  }
+  const isCanon = s.isCanonical !== false;
+  const terr = String(s.terrain || '').toLowerCase();
+  const nm = String(s.name || '').toLowerCase();
+
+  // 1. Land anchor & architecture-aware 3x3 footprint
+  if (!isLandCoordinate(s.x, s.y)) {
+    errors.push(`Anchor (${s.x},${s.y}) sits in open water`);
+  }
+  const isWaterfront = Boolean(
+    s.isPort ||
+    s.tier === 'port' ||
+    terr.includes('coastal') ||
+    terr.includes('harb') ||
+    terr.includes('sea_cliff') ||
+    terr === 'port' ||
+    terr === 'archipelago'
+  );
+  let landCount = 0;
+  for (let dx = -18; dx <= 18; dx += 18) {
+    for (let dy = -18; dy <= 18; dy += 18) {
+      if (isLandCoordinate(s.x + dx, s.y + dy)) landCount++;
+    }
+  }
+  const minSolid = isWaterfront ? 4 : 7;
+  if (landCount < minSolid) {
+    errors.push(`Weak architectural footprint (${landCount}/9 land samples; need >=${minSolid})`);
+  }
+
+  // 2. River & coastal port hydrology + directional water orientation
+  const riverInfo = nearestMajorRiverInfo(s.x, s.y);
+  const findNearestSeaDist = (maxR = 76) => {
+    for (let r = 8; r <= maxR; r += 8) {
+      for (let i = 0; i < 16; i++) {
+        const th = (i / 16) * Math.PI * 2;
+        if (!isLandCoordinate(s.x + Math.cos(th) * r, s.y + Math.sin(th) * r)) return r;
+      }
+    }
+    return Infinity;
+  };
+
+  if (terr === 'river_port') {
+    if (riverInfo.dist > 60) {
+      errors.push(`river_port too far from subdivided major river (${riverInfo.dist.toFixed(1)}px > 60px)`);
+    }
+    if (s.waterAngleDeg != null && riverInfo.dist > 4) {
+      let diff = Math.abs((((s.waterAngleDeg - riverInfo.riverAngleDeg) % 360) + 540) % 360 - 180);
+      if (diff > 55) {
+        errors.push(`river_port waterAngleDeg (${s.waterAngleDeg}°) misaligned with river channel (${riverInfo.riverAngleDeg}°)`);
+      }
+    }
+  } else if (
+    terr === 'coastal' || terr === 'coastal_port' || terr === 'harbour_coast' ||
+    terr === 'port' || terr === 'harbor' || s.tier === 'port' ||
+    (!isCanon && /(harbor|haven|quay|dockyard|landing|cove|sound)\b/.test(nm))
+  ) {
+    const cd = findNearestSeaDist(76);
+    if (cd > 76 && riverInfo.dist > 60) {
+      errors.push(`Port/harbor missing adjacent sea (>76px) or river (${riverInfo.dist.toFixed(0)}px)`);
+    }
+    if (s.waterAngleDeg != null && cd <= 76) {
+      let hitsSea = false;
+      const baseRad = (s.waterAngleDeg * Math.PI) / 180;
+      for (const offsetDeg of [0, -18, 18, -32, 32]) {
+        const rad = baseRad + (offsetDeg * Math.PI) / 180;
+        for (let dist = 16; dist <= 96; dist += 12) {
+          if (sampleWorldElevation(s.x + Math.cos(rad) * dist, s.y + Math.sin(rad) * dist) < -0.005) {
+            hitsSea = true;
+            break;
+          }
+        }
+        if (hitsSea) break;
+      }
+      if (!hitsSea) {
+        errors.push(`Sea port waterAngleDeg (${s.waterAngleDeg}°) does not face open sea`);
       }
     }
   }
-  return { dist: bestDist, riverId };
+
+  // 3. Explicit river crossing / bridge / ford / ferry validation (both canonical AND generated)
+  // Distinguishes true river spans/fords/ferries (must sit on a subdivided major river)
+  // from canonical border/gorge/strait chokepoints whose tier='crossing' denotes a road/frontier transit point.
+  const isPassOrStrait = terr === 'alpine_pass' || terr === 'cliff_pass' || terr === 'sea_cliff_fort' || /(pass|gap|notch|stair|gorge|light|inn)\b/.test(nm);
+  const isRiverCrossingName = /(bridge|ford|ferry|sluice|weir)\b/.test(nm) || (!isCanon && /\bcrossing\b/.test(nm) && !isPassOrStrait);
+  const isRiverCrossingTerrain = terr.includes('bridge') || terr.includes('river_crossing') || terr.includes('ford');
+  const isGeneratedRiverCrossing = !isCanon && s.tier === 'crossing' && !isPassOrStrait;
+  const isRiverCrossing = isRiverCrossingName || isRiverCrossingTerrain || isGeneratedRiverCrossing;
+  if (isRiverCrossing) {
+    const maxRiverDist = isCanon ? 85 : 65;
+    if (riverInfo.dist > maxRiverDist) {
+      errors.push(`River bridge/ford/crossing missing major river (${riverInfo.dist.toFixed(1)}px > ${maxRiverDist}px)`);
+    }
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    riverDistPx: riverInfo.dist,
+    crossingClassification: isRiverCrossing ? 'river_crossing' : (s.tier === 'crossing' || s.isCrossing ? 'frontier_or_pass_crossing' : 'none')
+  };
 }
 
 function getCoastalShoreInfo(x, y) {
@@ -361,7 +493,7 @@ function chooseSiteKind(polityId, x, y, elev, moisture, coastInfo, riverDist, rn
     const r = rng();
     if (r < 0.34) return 'fort';
     if (r < 0.56) return 'outpost';
-    if (r < 0.76 && riverDist <= 72) return 'crossing';
+    if (r < 0.76 && riverDist <= 58) return 'crossing';
     return 'village';
   }
   if (polityId === 'steppe') {
@@ -815,7 +947,7 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
           fortLevel,
           depotCapacityT: spec.depotCapacityT,
           terrain: terrainSlug,
-          waterAngleDeg: coastInfo.waterAngleDeg,
+          waterAngleDeg: terrainSlug === 'river_port' ? riverInfo.riverAngleDeg : coastInfo.waterAngleDeg,
           isDomainInterior: false,
           isOutsideBoundary: true,
           closedFrontier: false,
@@ -846,8 +978,17 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
   const navigableById = new Map();
   for (const s of CANON_SETTLEMENTS) {
     const h = canonicalHierarchyById[s.id];
+    let waterAngleDeg = Number.isFinite(s.waterAngleDeg) ? s.waterAngleDeg : null;
+    if (waterAngleDeg === null) {
+      if (s.terrain === 'river_port') {
+        waterAngleDeg = nearestMajorRiverInfo(s.x, s.y).riverAngleDeg;
+      } else if (s.terrain === 'coastal_port') {
+        waterAngleDeg = getCoastalShoreInfo(s.x, s.y).waterAngleDeg;
+      }
+    }
     const enriched = {
       ...s,
+      waterAngleDeg,
       regionId: h.regionId,
       regionIndex: h.regionIndex,
       adminRegionName: h.regionName,
@@ -1306,18 +1447,24 @@ export function tickRegionalGeographyDaily(state, graph = null) {
     }
   }
 
-  // Update all 68 regions deterministically
+  // Update all 68 regions deterministically (coupled to weather, trade disruptions, sieges, and 13-polity strategic AI)
   let marketSum = 0;
+  const factionPostures = state.politics?.factionPostures || {};
   for (const reg of expanded.regions) {
     const stats = expanded.regionStats[reg.id] || { totalLocations: 1, portCount: 0 };
     const polPolit = state.livingRealm?.polityPolitics?.[reg.polityId];
+    const posture = factionPostures[reg.polityId] || null;
     const baseMarket = Math.min(96, Math.max(44,
       54 + Math.min(20, stats.totalLocations) + (stats.portCount > 0 ? 10 : 0) + (reg.polityId === 'garamov_domain' ? 6 : 0)
     ));
     const winterDrag = isWinter && reg.centroidY < 3900 ? (isDeepWinter ? 9 : 4) : 0;
     const tradeDrag = polityTradeDisruption.get(reg.polityId) || 0;
     const siegeDrag = besiegedRegions.has(reg.id) ? 18 : 0;
-    const targetMarket = Math.max(18, Math.min(98, baseMarket - winterDrag - tradeDrag - siegeDrag));
+    const grainShortageDrag = posture && Number.isFinite(posture.grainWeeks) && posture.grainWeeks < 9
+      ? Math.round((9 - posture.grainWeeks) * 2.2)
+      : 0;
+    const postureMarketMod = posture && Number.isFinite(posture.marketModifier) ? posture.marketModifier : 0;
+    const targetMarket = Math.max(18, Math.min(98, baseMarket - winterDrag - tradeDrag - siegeDrag - grainShortageDrag + postureMarketMod));
 
     const prevMarket = Number(we.regionalMarketAccess[reg.id] ?? baseMarket);
     const nextMarket = Math.round((prevMarket * 0.72 + targetMarket * 0.28) * 10) / 10;
@@ -1325,8 +1472,9 @@ export function tickRegionalGeographyDaily(state, graph = null) {
     marketSum += nextMarket;
 
     const polLegit = polPolit?.legitimacy ?? (reg.polityId === 'garamov_domain' ? 84 : 70);
+    const postureStabMod = posture && Number.isFinite(posture.stabilityModifier) ? posture.stabilityModifier : 0;
     const targetStab = Math.max(20, Math.min(96,
-      polLegit * 0.62 + nextMarket * 0.38 - (besiegedRegions.has(reg.id) ? 14 : 0)
+      polLegit * 0.62 + nextMarket * 0.38 - (besiegedRegions.has(reg.id) ? 14 : 0) - grainShortageDrag * 0.8 + postureStabMod
     ));
     const prevStab = Number(we.regionalStability[reg.id] ?? 72);
     we.regionalStability[reg.id] = Math.round((prevStab * 0.8 + targetStab * 0.2) * 10) / 10;
