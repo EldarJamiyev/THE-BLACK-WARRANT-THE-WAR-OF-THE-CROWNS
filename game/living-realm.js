@@ -6481,7 +6481,7 @@ export function computeAuthoritativeStateFingerprint(state) {
     campaign: hashDomain64(campaignRaw),
     economy: hashDomain64(state.economy || null),
     military: hashDomain64({ logistics: state.logistics || null, parties: state.parties || [] }),
-    politics: hashDomain64({ politics: state.politics || null, dispatchResponses: state.dispatchResponses || {}, worldEvents: state.worldEvents || [] }),
+    politics: hashDomain64({ politics: state.politics || null, dispatchResponses: state.dispatchResponses || {}, worldEvents: state.worldEvents || [], eventEcosystem: state.eventEcosystem || null }),
     livingRealm: hashDomain64({
       livingRealm: lr,
       worldExpansion: state.worldExpansion || null,

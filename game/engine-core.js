@@ -1337,7 +1337,7 @@ export class GameSimulation {
             ? s.logistics.activeSieges.find(item => item && (item.settlementId || item.id) === eff.siegeDelta.settlementId)
             : s.logistics.activeSieges[eff.siegeDelta.settlementId];
           if (siege) {
-            if (Number.isFinite(Number(eff.siegeDelta.wallIntegrityPct))) siege.wallIntegrityPct = Math.max(0, Math.min(100, Number(siege.wallIntegrityPct || 0) + Number(eff.siegeDelta.wallIntegrityPct)));
+            if (Number.isFinite(Number(eff.siegeDelta.wallIntegrityPct))) siege.wallIntegrityPct = Math.max(0, Math.min(100, Number(siege.wallIntegrityPct ?? 100) + Number(eff.siegeDelta.wallIntegrityPct)));
             if (Number.isFinite(Number(eff.siegeDelta.defenderGranaryDays))) siege.defenderGranaryDays = Math.max(0, Number(siege.defenderGranaryDays || 0) + Number(eff.siegeDelta.defenderGranaryDays));
             if (Number.isFinite(Number(eff.siegeDelta.attackerSupplyDays))) siege.attackerSupplyDays = Math.max(0, Number(siege.attackerSupplyDays || 0) + Number(eff.siegeDelta.attackerSupplyDays));
             if (Number.isFinite(Number(eff.siegeDelta.parleyAttempts))) siege.parleyAttempts = Math.max(0, Number(siege.parleyAttempts || 0) + Number(eff.siegeDelta.parleyAttempts));

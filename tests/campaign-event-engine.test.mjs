@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+import { GameSimulation } from '../game/engine-core.js';
+import { DILEMMA_EVENTS } from '../game/events-deck.js';
+import { computeAuthoritativeStateFingerprint } from '../game/living-realm.js';
+
 import {
   CAMPAIGN_EVENT_HISTORY_LIMIT,
   CAMPAIGN_EVENT_TEMPLATES,
@@ -133,4 +137,68 @@ test('one million event-engine days retain bounded state and deterministic recur
   assert.ok(state.worldEvents.length <= 240);
   assert.ok(stats.cooldownKeys <= CAMPAIGN_EVENT_TEMPLATES.length + 6);
   assert.ok(stats.nextSerial > stats.dilemmasResolved);
+});
+
+
+test('daily engine integrates generated dilemmas with the existing UI command, save and checksum paths', () => {
+  const sim = new GameSimulation({ seed: 44291 });
+  sim.state.meta.totalDaysElapsed = 300;
+  sim.state.politics.resolvedEventIds = DILEMMA_EVENTS.map(event => event.id);
+  sim.state.politics.lastEventDay = 0;
+  sim.state.economy.treasurySM = 1700;
+  sim.state.economy.grainStoresT = 1900;
+  sim.state.economy.debtSM = 0;
+  sim.state.economy.outstandingDebtSM = 0;
+  sim.state.logistics.blackBanner.morale = 80;
+  sim.state.logistics.activeSieges = {};
+  sim.state.logistics.domainForces.readiness = 80;
+  sim.state.npcMemories = {};
+
+  for (const settlement of Object.values(sim.state.livingRealm.settlementStates || {})) {
+    settlement.unrest = 0;
+    settlement.scarcityLevel = 0;
+  }
+  for (const route of sim.state.livingRealm.tradeRoutes || []) {
+    route.status = 'open';
+    route.currentFlowRatio = 1;
+  }
+  for (const polity of Object.values(sim.state.livingRealm.polityPolitics || {})) {
+    polity.legitimacy = 85;
+    polity.warExhaustion = 0;
+  }
+  for (const agent of Object.values(sim.state.livingRealm.npcAgents || {})) {
+    agent.lastActionType = null;
+    agent.lastActionDay = 0;
+    if (agent.traitVector) agent.traitVector.ambition = 20;
+  }
+
+  sim.state.meta.paused = false;
+  sim.stepDay(1);
+
+  const event = sim.state.politics.activeDilemma;
+  assert.ok(event?.campaignEngine, 'daily pulse should reach the procedural event engine after the authored deck');
+  assert.equal(event.recurrenceKey, 'treasury_liquidity');
+  assert.ok(event.choices.some(option => option.id === 'temporary_customs_levy'));
+
+  const treasuryBefore = sim.state.economy.treasurySM;
+  const resolution = sim.enqueueCommand({
+    type: 'RESOLVE_DILEMMA',
+    eventId: event.id,
+    choiceId: 'temporary_customs_levy'
+  });
+  assert.equal(resolution.ok, true);
+  assert.equal(sim.state.economy.treasurySM, treasuryBefore + 650);
+  assert.equal(sim.state.politics.activeDilemma, null);
+  assert.ok(sim.state.eventEcosystem.cooldowns['dilemma:treasury_liquidity'] > sim.state.meta.totalDaysElapsed);
+  assert.equal(sim.state.politics.resolvedEventIds.includes(event.id), false, 'recurring IDs must not grow the legacy one-off resolved list');
+
+  const fingerprintBefore = computeAuthoritativeStateFingerprint(sim.state).domains.politics;
+  sim.state.eventEcosystem.cooldowns.fingerprint_probe = 123456;
+  const fingerprintAfter = computeAuthoritativeStateFingerprint(sim.state).domains.politics;
+  assert.notEqual(fingerprintAfter, fingerprintBefore, 'daily integrity fingerprint must include recurring-event state');
+
+  const snapshot = sim.exportSnapshot();
+  const restored = new GameSimulation({ seed: 44291 });
+  restored.importSnapshot(snapshot);
+  assert.deepEqual(restored.state.eventEcosystem, sim.state.eventEcosystem);
 });
