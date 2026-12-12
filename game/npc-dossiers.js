@@ -7,7 +7,23 @@
 
 import { CANON_CHARACTERS, EXTENDED_ART_ASSETS, CHARACTER_28_ART_ASSETS } from './canon-data.js';
 import { getCharacterPoliticalProfile } from './political-registry.js';
-import { applyEldarSovereignCanon, ELDAR_SOVEREIGN_AI_CONTEXT } from './eldar-sovereign-canon.js';
+import { applyEldarSovereignCanon, ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT } from './eldar-sovereign-canon.js';
+
+const PRIVATE_ELDAR_AUTHORED_PROFILE_FIELDS = new Set([
+  'biography',
+  'lifeChronology',
+  'formativeBetrayals',
+  'formativeBetrayalContext',
+  'traumasAndScars',
+  'featsAndMilestones',
+  'characterMatrix',
+  'favouriteLocations',
+  'valuedPeople',
+  'enemiesAndRivals',
+  'mealsAndDrinks',
+  'animals',
+  'weaponsAndCombat'
+]);
 
 export const REGIONAL_LEADERS_12 = [
   {
@@ -1469,7 +1485,11 @@ export function resolveCharacterVoiceCast({ characterId = 'narrator', voiceRole 
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;
+  const isEldar = character.id === 'eldar_garamov';
   character = applyEldarSovereignCanon(character);
+  const profileCharacter = isEldar
+    ? Object.fromEntries(Object.entries(character).filter(([key]) => !PRIVATE_ELDAR_AUTHORED_PROFILE_FIELDS.has(key)))
+    : character;
   const p = character.personality || {};
   const custom = VOICE_PROFILES[character.id] || {};
   const exposeSecret = Boolean(simState?.politics?.veiledCourtExposed);
@@ -1488,8 +1508,8 @@ export function getFullCharacterProfile(character, simState = null) {
         : 'Measured, grounded feudal speech shaped by regional duty and winter scarcity.';
 
   return {
-    ...character,
-    ...(character.id === 'eldar_garamov' ? { sovereignCanon: ELDAR_SOVEREIGN_AI_CONTEXT, attributes: character.attributes } : {}),
+    ...profileCharacter,
+    ...(isEldar ? { sovereignCanon: ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT, attributes: character.attributes } : {}),
     gender,
     toneTag: custom.toneTag || 'Compact Envoy',
     pitchHz: custom.pitchHz || (gender === 'female' ? 196 : 124),

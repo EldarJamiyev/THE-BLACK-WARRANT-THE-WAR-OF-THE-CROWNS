@@ -7986,6 +7986,12 @@ test('139. Eldar Garamov Absolute Peak-Human Canon Is Enforced Across Character 
   assert.equal(profile.canonTier, 'absolute_peak_human');
   assert.equal(profile.sovereignPresence, 'godlike_human_stature');
   assert.match(profile.sovereignCanon, /NON-NEGOTIABLE/);
+  assert.match(profile.sovereignCanon, /Peak Godlike/);
+  assert.doesNotMatch(profile.sovereignCanon, /spread deliberate private lies|reached out privately to someone he trusted/i, 'private Eldar incidents must not be universal NPC knowledge');
+  assert.match(profile.biographyContext, /PUBLIC BIOGRAPHY/);
+  for (const field of ['biography', 'lifeChronology', 'formativeBetrayals', 'formativeBetrayalContext', 'traumasAndScars', 'featsAndMilestones', 'characterMatrix', 'favouriteLocations', 'valuedPeople', 'enemiesAndRivals', 'mealsAndDrinks', 'animals', 'weaponsAndCombat']) {
+    assert.equal(profile[field], undefined, `NPC dossier must not expose Eldar's private authored field: ${field}`);
+  }
   assert.match(profile.voice, /peak-human strategist and warrior/i);
   const { buildCognitivePromptPacket } = await import('../game/gemini-bridge.js');
   const packet = buildCognitivePromptPacket({ character: CANON_CHARACTERS.find(c => c.id === 'elsbeth_goldmere'), simState: new GameSimulation().state, playerPrompt: 'What is known of Eldar?' });
