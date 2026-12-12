@@ -124,9 +124,9 @@ The four duplicate labels are disambiguated by A/B suffixes in stable source-ref
 
 ## Expansion backlog
 
-The following files do not yet satisfy the minimum. The final column is the additional number of words required to reach 10,001; this is a measurable minimum, not a suggested amount of padding.
+The following source files fall below the 10,001-word reference benchmark. The final column shows the hypothetical number of additional words required only under the assumption that each source file remains an independent chapter. This is not the final expansion target; actual chapter grouping must be established first.
 
-| Canonical ID | Current words | Additional words required |
+| Source ID | Current source words | Hypothetical additional words if independent |
 |---|---:|---:|
 | SRC-001 | 7,645 | 2,356 |
 | SRC-002 | 5,930 | 4,071 |
