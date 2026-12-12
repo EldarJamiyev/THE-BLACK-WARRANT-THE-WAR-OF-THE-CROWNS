@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { GameSimulation } from '../game/engine-core.js';
+import { formatCapturedAuthoredEventOutcome } from '../game/authored-event-consequences.js';
 import { getAuthoritativeCharacter } from '../game/npc-dossiers.js';
 import {
   AUTHORED_EVENT_EXPANSION,
@@ -171,4 +172,152 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
   assert.ok(restored.state.politics.resolvedEventIds.includes(event.id));
   assert.ok(restored.state.livingRealm.deliveredPersonalConsequenceIds.includes(expectedMemoryId)
     || restored.state.livingRealm.pendingPersonalConsequences.some(item => item.id === expectedMemoryId));
+});
+
+
+test('all 472 authored events provide three deterministic, event-targeted consequence profiles', () => {
+  const sim = new GameSimulation({ seed: 90733 });
+  for (const event of AUTHORED_EVENT_EXPANSION) {
+    assert.equal(event.choices.length, 3, event.id);
+    const goalDeltas = [];
+    for (const choice of event.choices) {
+      const effects = choice.effects;
+      const profile = effects.authoredOutcome;
+      assert.ok(profile?.topic, event.id + ' must classify its mechanical subject');
+      assert.ok(profile?.tone, event.id + ' must classify the selected response');
+      assert.ok(profile?.settlementId, event.id + ' must resolve to a canonical settlement');
+      assert.equal(effects.settlementDelta?.id, profile.settlementId);
+      assert.equal(effects.polityDelta?.id, profile.polityId);
+      assert.equal(effects.institutionDelta?.settlementId, profile.settlementId);
+      assert.ok(effects.institutionDelta?.institutionType, event.id + ' needs a local institution target');
+      assert.equal(effects.npcGoalDelta?.id, profile.npcId);
+      assert.equal(effects.npcGoalDelta?.goalId, profile.goalId);
+      assert.ok(Number.isFinite(effects.npcGoalDelta?.weightDelta));
+      assert.ok(Object.keys(effects.settlementDelta).some(key => key !== 'id' && Number(effects.settlementDelta[key]) !== 0));
+      assert.ok(effects.personalConsequence?.participants?.length);
+      assert.ok(effects.chronicle);
+      goalDeltas.push(effects.npcGoalDelta.weightDelta);
+    }
+    assert.equal(new Set(goalDeltas).size, 3, event.id + ' must make all three options mechanically distinct for NPC ambition');
+    if (event.authoredDomain === 'military') {
+      assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
+    }
+  }
+  assert.equal(DILEMMA_EVENTS.length, 500, 'consequence profiles must not change the 500-event deck size');
+  assert.equal(sim.state.livingRealm.schemaVersion, 4, 'consequence profiles must not require a save-schema bump');
+});
+
+test('different authored choices change the targeted live settlement, polity, institution and NPC goal', () => {
+  const probe = new GameSimulation({ seed: 90734 });
+  const event = AUTHORED_EVENT_EXPANSION.find(candidate => {
+    if (candidate.chainId) return false;
+    const effects = candidate.choices[0].effects;
+    const npc = probe.state.livingRealm.npcAgents?.[effects.npcGoalDelta?.id];
+    const goal = npc?.goalStack?.find(item => item.id === effects.npcGoalDelta.goalId);
+    const governance = probe.state.livingRealm.governedContinent?.settlementGovernance?.[effects.institutionDelta?.settlementId];
+    const institution = governance?.institutions?.find(item => item.type === effects.institutionDelta.institutionType);
+    return goal && Number(goal.weight) > 25 && Number(goal.weight) < 75 && institution;
+  });
+  assert.ok(event, 'the authored catalog must include a live NPC/institution target suitable for a state-transition test');
+
+  const runChoice = choiceIndex => {
+    const sim = new GameSimulation({ seed: 90734 });
+    const choice = event.choices[choiceIndex];
+    sim.state.politics.activeDilemma = event;
+    sim.state.politics.resolvedEventIds = sim.state.politics.resolvedEventIds.filter(id => id !== event.id);
+    const effects = choice.effects;
+    const settlementId = effects.settlementDelta.id;
+    const polityId = effects.polityDelta.id;
+    const institutionType = effects.institutionDelta.institutionType;
+    const npcId = effects.npcGoalDelta.id;
+    const goalId = effects.npcGoalDelta.goalId;
+    const result = sim.enqueueCommand({ type: 'RESOLVE_DILEMMA', eventId: event.id, choiceId: choice.id });
+    assert.equal(result.ok, true, event.id + ' / ' + choice.id + ' must resolve');
+    const governance = sim.state.livingRealm.governedContinent.settlementGovernance[settlementId];
+    return {
+      sim,
+      settlement: { ...sim.state.livingRealm.settlementStates[settlementId] },
+      polity: { ...sim.state.livingRealm.polityPolitics[polityId] },
+      institution: { ...governance.institutions.find(item => item.type === institutionType) },
+      authority: { ...governance.authority },
+      npcGoal: { ...sim.state.livingRealm.npcAgents[npcId].goalStack.find(item => item.id === goalId) }
+    };
+  };
+
+  const first = runChoice(0);
+  const third = runChoice(2);
+  const effects = event.choices[0].effects;
+  const settlementFields = Object.keys(effects.settlementDelta).filter(key => key !== 'id' && Number(effects.settlementDelta[key]) !== 0);
+  assert.ok(settlementFields.some(field => first.settlement[field] !== third.settlement[field]));
+  assert.notEqual(first.polity.legitimacy, third.polity.legitimacy);
+  assert.notEqual(first.institution.healthPct, third.institution.healthPct);
+  assert.notEqual(first.authority.compliancePct, third.authority.compliancePct);
+  assert.notEqual(first.npcGoal.weight, third.npcGoal.weight);
+});
+
+test('story-arc follow-ups use persisted observed outcomes after save/load, not only choice labels', () => {
+  const chain = AUTHORED_STORY_ARCS[0];
+  const firstStage = DILEMMA_EVENTS.find(event => event.id === chain.stages[0]);
+  const secondStage = DILEMMA_EVENTS.find(event => event.id === chain.stages[1]);
+  const sim = new GameSimulation({ seed: 90735 });
+  const selectedChoice = firstStage.choices[2];
+  sim.state.politics.activeDilemma = firstStage;
+  const result = sim.enqueueCommand({
+    type: 'RESOLVE_DILEMMA',
+    eventId: firstStage.id,
+    choiceId: selectedChoice.id
+  });
+  assert.equal(result.ok, true);
+  const stored = sim.state.politics.authoredEventOutcomes?.[chain.id]?.['1'];
+  assert.ok(stored?.observed?.settlement, 'the resolution must persist an observed live settlement record');
+  assert.equal(stored.choiceLabel, selectedChoice.label);
+
+  const snapshot = sim.exportSnapshot();
+  const restored = new GameSimulation({ seed: 90735 });
+  restored.importSnapshot(snapshot);
+  const contextual = resolveDynamicDilemmaEvent(secondStage, restored.state);
+  const measuredOutcome = formatCapturedAuthoredEventOutcome(stored);
+  assert.ok(contextual.summary.includes('Recorded world outcome'));
+  assert.ok(contextual.summary.includes(measuredOutcome));
+  assert.ok(contextual.summary.includes(stored.observed.settlement.name));
+
+  // A schema-v4 save from before this optional ledger existed must still hydrate.
+  const legacySnapshot = sim.exportSnapshot();
+  delete legacySnapshot.politics.authoredEventOutcomes;
+  const legacyRestored = new GameSimulation({ seed: 90735 });
+  legacyRestored.importSnapshot(legacySnapshot);
+  assert.equal(legacyRestored.state.politics.activeDilemma, null);
+  assert.equal(legacyRestored.state.livingRealm.schemaVersion, 4);
+});
+
+test('authored consequence resolution is deterministic and duplicate application is rejected', () => {
+  const event = AUTHORED_EVENT_EXPANSION.find(candidate => !candidate.chainId);
+  const choice = event.choices[1];
+  const resolveOnce = () => {
+    const sim = new GameSimulation({ seed: 90736 });
+    sim.state.politics.activeDilemma = event;
+    const result = sim.enqueueCommand({ type: 'RESOLVE_DILEMMA', eventId: event.id, choiceId: choice.id });
+    assert.equal(result.ok, true);
+    return sim;
+  };
+  const first = resolveOnce();
+  const replay = resolveOnce();
+  assert.deepEqual(first.state.politics.authoredEventOutcomes, replay.state.politics.authoredEventOutcomes);
+  assert.deepEqual(first.state.livingRealm.settlementStates, replay.state.livingRealm.settlementStates);
+  assert.deepEqual(first.state.livingRealm.polityPolitics, replay.state.livingRealm.polityPolitics);
+
+  const before = JSON.stringify({
+    settlementStates: first.state.livingRealm.settlementStates,
+    polityPolitics: first.state.livingRealm.polityPolitics,
+    authoredEventOutcomes: first.state.politics.authoredEventOutcomes
+  });
+  first.state.politics.activeDilemma = event;
+  first.enqueueCommand({ type: 'RESOLVE_DILEMMA', eventId: event.id, choiceId: choice.id });
+  const after = JSON.stringify({
+    settlementStates: first.state.livingRealm.settlementStates,
+    polityPolitics: first.state.livingRealm.polityPolitics,
+    authoredEventOutcomes: first.state.politics.authoredEventOutcomes
+  });
+  assert.equal(after, before, 'a previously resolved authored event must not apply its mechanical effects twice');
+  assert.equal(first.state.politics.resolvedEventIds.filter(id => id === event.id).length, 1);
 });
