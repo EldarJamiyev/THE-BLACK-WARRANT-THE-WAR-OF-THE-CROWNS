@@ -15,6 +15,62 @@ export const ELDAR_GARAMOV_ID = 'eldar_garamov';
 export const ELDAR_PEAK_HUMAN_ATTRIBUTES = Object.freeze({ honour:100, intelligence:100, strategicIntelligence:100, courage:100, strength:100, speed:100, endurance:100, combatMastery:100, tacticalJudgement:100, memory:100, composure:100, willpower:100, discipline:100, leadership:100, charisma:100, authority:100, resolve:100, reputation:100 });
 export const ELDAR_CANON_PERSONALITY = Object.freeze({ honour:100, ambition:55, cynicism:0, paranoia:0, mercy:100, greed:0, compactLoyalty:100 });
 
+
+/**
+ * Verified pre-campaign biography. Ages are the only chronology anchors in
+ * canon; no calendar birth date or invented year is inferred.
+ */
+export const ELDAR_GARAMOV_BIOGRAPHY = Object.freeze({
+  ageAtCampaignStart: 32,
+  birthDate: null,
+  identity: 'Eldar Garamov, sovereign Grand Duke of House Garamov and the Garamov Domain; The Black Warrant / Crown of Steel.',
+  physicalProfile: 'Approximately 7 feet 5 inches and 250 pounds; powerful, conditioned build, long pale-blond hair, steel-blue eyes and visible battle scars.',
+  seat: 'Blackthorne Keep, ancestral seat of House Garamov and sovereign residence within the self-governing Garamov Domain.',
+  summary: 'Eldar Garamov is the sovereign Grand Duke of House Garamov, a peerless peak-human commander and the sworn head of the Black Banner. Raised at Blackthorne Keep by Grand Duke Roderan and Duchess Elira, he learned that sovereignty means protecting people, law, stores, roads and livelihoods as well as defending borders. He combines the practical education of a frontier ruler with exceptional martial mastery, strategic intelligence, command, composure and moral discipline. His record includes the Frostgate Relief at eighteen, the succession to his father at twenty, the founding and growth of the Black Banner, the defence of Widow’s Notch at twenty-four, the accepted error and restitution of the winter crossing at twenty-six, his mother’s death at twenty-seven, the Greybridge operation at twenty-eight, and his marriage to Aliya Jamiyeva at thirty-one. On Campaign Day 1, aged thirty-two, he is at Blackthorne Keep; he has not yet received physical confirmation of King Aldric III’s death, and the Great Gathering has not convened.',
+  upbringing: Object.freeze([
+    'Grand Duke Roderan Garamov taught frontier inspections, fortification readiness, winter logistics, stores, route discipline and the practical burdens of sovereignty.',
+    'Duchess Elira Garamov taught petitions, household law, accounts, relief obligations and the duty to hear ordinary residents.',
+    'At twelve, Eldar accompanied Roderan to the Frostgate Watershed to inspect timber gateworks, salt-barrels and winter boots; civic observation was joined to hands-on military and logistical education.',
+    'His training included swordsmanship, mounted combat, formation command, reconnaissance, siegecraft, route planning and the limits of supply. Ser Tristan Valehart is recorded as a mounted-training instructor; Master Hadrik Stonehand made lengthened practice swords and later forged Nightfall and the armour.',
+    'Serella is Eldar’s elder sister, four years older. Cassian is his cousin. Their family roles must not be reassigned or conflated.'
+  ]),
+  chronology: Object.freeze([
+    Object.freeze({ age:'12', title:'The Watershed Lessons', record:'Roderan takes Eldar to inspect the Frostgate Watershed’s timber gateworks, salt stores and winter equipment. Elira’s instruction in petitions, law, accounts and relief obligations gives the young heir a practical understanding of the people behind the ledgers.' }),
+    Object.freeze({ age:'15–17', title:'The First Betrayals', record:'The Trusted Friend, the Mentor’s Betrayal and the Stolen Achievement test Eldar’s judgement and restraint. He answers falsehood with corroboration and evidence, not retaliatory lies.' }),
+    Object.freeze({ age:'18', title:'Frostgate Relief', record:'Eldar receives his first independent operational command. He leads thirty mounted escorts and rescues all forty-two trapped miners and travellers in a fourteen-hour operation. Two escorts are killed and seven wounded. This is distinct from the later Collapse of Shaft Nine, which also involves forty-two miners.' }),
+    Object.freeze({ age:'19', title:'The Loyalty Test', record:'A friend exposes a vulnerability after Eldar protected that person’s private secret. Eldar does not retaliate by disclosing the secret.' }),
+    Object.freeze({ age:'20', title:'Inheritance and the False Accusation', record:'Grand Duke Roderan dies from winter illness after a northern outpost inspection. The High Court confirms Eldar’s succession under the Garamov Compact. An unauthorised requisition is falsely attributed to Eldar; the records clear him, though the responsible administrator is protected.' }),
+    Object.freeze({ age:'21–22', title:'The Lost Circle and Family Sacrifice', record:'A pre-Banner frontier volunteer circle turns against Eldar after he refuses compromise. At twenty-two, he sets aside a significant personal ambition to assist a close member of the wider family through a serious crisis; the sacrifice is later dismissed. The relative is intentionally unnamed in canon.' }),
+    Object.freeze({ age:'Early twenties', title:'The Black Banner Founded', record:'Eldar and his founding circle establish the Black Banner with an initial cadre of approximately six hundred experienced volunteers from varied backgrounds. Over the following decade the brotherhood grows to one thousand sworn members: eight hundred field billets and a two-hundred-person central cadre. The Lost Brotherhood is a separate earlier volunteer circle.' }),
+    Object.freeze({ age:'24', title:'Widow’s Notch', record:'Eldar commands two Black Banner field companies in the defence of Widow’s Notch Sealfort and the rescue of fourteen Domain Wardens. He is wounded through the right shoulder-lames, changes to his arming sword in his left hand and holds the stair. Eleven Bannermen are killed and twenty-two wounded.' }),
+    Object.freeze({ age:'26', title:'The Unforgiven Mistake', record:'During a winter movement emergency, Eldar misjudges a thaw-weakened lower crossing using the best survey then available. A household party suffers serious exposure and loss. He stops the movement, leads the recovery, publishes the review, pays restitution and accepts responsibility. One affected person refuses reconciliation.' }),
+    Object.freeze({ age:'27', title:'Elira’s Final Illness', record:'Duchess Elira suffers a prolonged fever and lung sickness and dies. There is no established evidence of poisoning or assassination. During her final illness Eldar’s private call to a trusted person goes unanswered; the reason remains unknown.' }),
+    Object.freeze({ age:'28', title:'Greybridge Supply Operation', record:'Eldar chooses to secure and rebuild the critical bridge rather than pursue glory against raiders. During the four-day operation he suffers three cracked ribs while freeing a pinned sapper. Four personnel are killed and nine wounded.' }),
+    Object.freeze({ age:'31', title:'Marriage and Continuity', record:'Eldar marries Aliya Jamiyeva. Their marriage preserves Aliya’s own identity, independent judgement and ability to disagree. The Standing Regency Writ and Command Continuity Charter establish civil and military continuity.' }),
+    Object.freeze({ age:'32 · Campaign Day 1', title:'The Morning Before the Succession News', record:'The campaign opens at Blackthorne Keep at Late Autumn, 06:00. Eldar is not at Valedorn, has not yet learned of King Aldric III’s death, and the Electors have not been summoned. A physical courier and verified evidence must precede any response.' })
+  ]),
+  chronologyLimits: Object.freeze([
+    'No exact birth date or absolute calendar year is established; do not invent either.',
+    'The ages not represented in the chronology are not permission to invent formative events.',
+    'The ten additional feats and ten trauma/scar records remain canon, but events without an assigned age stay undated until an authoritative source dates them.',
+    'The Unanswered Call does not identify the person who failed to answer.',
+    'The family crisis at age twenty-two does not identify the relative.',
+    'Eldar has no direct child or descendant at the opening of the campaign.',
+    'The Siege of Frostwall, Frostgate Relief and Collapse of Shaft Nine are distinct events. Frostgate Relief and Shaft Nine each involve forty-two people, but only Frostgate Relief concerns trapped miners and travellers on the Rimegate Road.',
+    'The Black Warrant is both Eldar’s epithet and the name of a doctrine/extraordinary authority; the two uses must remain distinct.'
+  ])
+});
+
+export const ELDAR_GARAMOV_BIOGRAPHY_CONTEXT = [
+  'VERIFIED ELDAR GARAMOV BIOGRAPHY AND PRE-CAMPAIGN CHRONOLOGY:',
+  ELDAR_GARAMOV_BIOGRAPHY.summary,
+  ...ELDAR_GARAMOV_BIOGRAPHY.upbringing,
+  ...ELDAR_GARAMOV_BIOGRAPHY.chronology.map(item => `${item.age} — ${item.title}: ${item.record}`),
+  'CHRONOLOGY LIMITS: ' + ELDAR_GARAMOV_BIOGRAPHY.chronologyLimits.join(' '),
+  'The ten canonical feats and ten trauma/scar records are also part of his biography. They are additional registered events, not permission to assign dates or insert them into the wrong era.',
+  'Knowledge boundary: biography is authorial canon, not universal NPC knowledge. NPCs may cite only facts they witnessed, were told, obtained through a credible record or can reasonably infer. The private betrayal set, unanswered call, family crisis and undisclosed scars are not automatically known to every character.',
+  'Eldar’s peak-human attributes describe his inherent capability; mastery-tree ranks describe campaign specialisation, doctrine unlocks and operational investment. Do not downgrade his personal capability to make progression work, and do not set every mastery node to unlocked or erase the RPG progression system.'
+].join(' ');
 export const ELDAR_FORMATIVE_BETRAYALS = Object.freeze([
   Object.freeze({ id:'trusted_friend', title:'The Trusted Friend', age:'15–16', record:'Eldar publicly defended a close friend who later spread deliberate private lies about his motives. He established the truth through corroborated statements and correspondence, without retaliatory falsehoods.' }),
   Object.freeze({ id:'mentors_betrayal', title:"The Mentor's Betrayal", age:'16', record:'A respected instructor, threatened by Eldar’s exceptional potential, privately undermined his standing through altered recommendations and quiet interference with an opportunity.' }),
@@ -30,7 +86,7 @@ export const ELDAR_FORMATIVE_BETRAYALS = Object.freeze([
 
 export const ELDAR_TRAUMAS_AND_SCARS = Object.freeze([
   Object.freeze({ id: 'siege_of_frostwall', title: '1. Siege of Frostwall (Impossible Arithmetic)', record: 'Pre-Banner early-winter blizzard cut off Frostwall Watch & Blackfang Ridge mining settlement simultaneously via avalanches and raiders. Reaching only one before nightfall, Eldar rode through lethal whiteouts to save the larger civilian settlement, reaching Frostwall at dawn to find the garrison frozen at their posts holding out for his banner. Scar: the weight of mathematically optimal command vs. men who died trusting his arrival.' }),
-  Object.freeze({ id: 'widows_notch_aftermath', title: "2. Widow's Notch Aftermath (Cost of the Eleven)", record: 'Age 24: 11 sworn Black Banner killed, 22 wounded rescuing 14 Domain Wardens. With a shattered, bleeding shoulder, Eldar personally carried bodies down icy stairs, vowing never to waste the sacrifice of sworn men. Scar: chronic bone ache in the left shoulder in sub-zero damp.' }),
+  Object.freeze({ id: 'widows_notch_aftermath', title: "2. Widow's Notch Aftermath (Cost of the Eleven)", record: 'Age 24: 11 sworn Black Banner killed, 22 wounded rescuing 14 Domain Wardens. With a shattered, bleeding shoulder, Eldar personally carried bodies down icy stairs, vowing never to waste the sacrifice of sworn men. Scar: chronic bone ache in the right shoulder in sub-zero damp.' }),
   Object.freeze({ id: 'culling_of_first_cadre', title: '3. Culling of the First Cadre (The Price of Obedience)', record: 'Early disciplinary purge when an elite vanguard unit looted a neutral mountain hamlet against direct standing orders. Eldar executed the ringleaders by court-martial at midnight in freezing rain. Scar: absolute refusal to permit lawlessness in his ranks, knowing the personal agony of executing men he trained.' }),
   Object.freeze({ id: 'winter_sealed_granary', title: '4. Winter of the Sealed Granary (The Bread of Judgment)', record: 'During a severe famine winter, Eldar rationed the last grain reserves strictly by calorie-work output, denying rations to idle malcontents who rioted. Three died of exposure before relief caravans arrived. Scar: memory of the faces behind the granary gate.' }),
   Object.freeze({ id: 'execution_boy_scout', title: '5. Execution of the Boy-Scout (The Law’s Cold Edge)', record: 'A 15-year-old courier caught carrying encrypted Ashen spy dispatches across the closed frontier. By Domain martial compact, treason is unsparing; Eldar personally oversaw the trial and sentence. Scar: the burden of enforcing adult law upon a child caught in great empires’ gears.' }),
@@ -38,7 +94,7 @@ export const ELDAR_TRAUMAS_AND_SCARS = Object.freeze([
   Object.freeze({ id: 'boy_wore_cloak', title: '7. The Boy Who Wore His Cloak (The Orphan of Rill-Ford)', record: 'After a border skirmish, an orphaned enemy boy tried to assassinate Eldar with a rusted dagger. Eldar disarmed him without striking, fed him, and sent him to a safe monastery with a signed stipend. Scar: the constant reminder of what war breeds in the next generation.' }),
   Object.freeze({ id: 'confessor_graveglass', title: '8. Confessor of Graveglass (The Silent Witness)', record: 'A captured Ashen inquisitor broke under interrogation only after revealing an imminent poison plot against Blackthorne Well, dying minutes later in Eldar’s arms before confession could be finished. Scar: the weight of extracting secrets under duress.' }),
   Object.freeze({ id: 'fever_timberline', title: '9. Fever at the Timberline (The Shared Cup)', record: 'A virulent mountain fever swept through the outpost barracks. Eldar refused to quarantine himself in the Keep, living among the sick troopers and administering herbal drafts until the fever broke. Scar: faint white scars along his forearms from blood-letting purges.' }),
-  Object.freeze({ id: 'whisper_in_fog', title: '10. Whisper in the Fog (The Night Before the Warrant)', record: 'The night before issuing the Black Warrant, Eldar walked the perimeter alone in freezing fog, hearing the phantom voices of every fallen soldier and executed traitor whispering his name. Scar: the solitude of absolute command.' })
+  Object.freeze({ id: 'whisper_in_fog', title: '10. Whisper in the Fog (The Night Before the Warrant)', record: 'The night before issuing the Black Warrant, Eldar walked the perimeter alone in freezing fog, experiencing the remembered voices of the fallen and executed during a night of exhaustion, grief and solitude. These are subjective memories, not ghosts or supernatural contact. Scar: the solitude of absolute command.' })
 ]);
 
 export const ELDAR_FEATS_AND_MILESTONES = Object.freeze([
@@ -65,7 +121,7 @@ export const ELDAR_CHARACTER_MATRIX = Object.freeze({
   virtues: 'Honour (100), Courage (100), Justice (100), Mercy (100), Loyalty (100), Discipline (100).',
   relics: 'The ancestral Garamov Signet Ring; Nightfall Greatsword; The First Compact Scroll.',
   rivals: 'Vhalzareth, Marshal Severan Korr, Duke Roderic Vael.',
-  scars: 'Left shoulder bone ache; scarred forearms from fever purges; lung sensitivity from Shaft Nine.',
+  scars: 'Right shoulder bone ache after Widow’s Notch; scarred forearms from fever purges; lung sensitivity from Shaft Nine.',
   mentors: 'Grandfather Vane Garamov; Master Armorer Thorgar.',
   allies: 'Aliya Jamiyeva, Cedric Ravenshield, Serella, Aldwin Crowe.',
   enemies: 'Emperor Darius Varkhan, Master Severic Nhal, Veyra Sorn.',
@@ -131,8 +187,8 @@ export const ELDAR_MEALS_AND_DRINKS = Object.freeze({
 });
 
 export const ELDAR_ANIMALS = Object.freeze([
-  Object.freeze({ id: 'vargan', name: 'Vargan', species: 'War-Hound', summary: 'Fierce, iron-grey mastiff trained for camp defense and tracking across snow.' }),
-  Object.freeze({ id: 'mortuus', name: 'Mortuus', species: 'Battle-Stallion', summary: 'Massive, sure-footed grey destrier accustomed to cannon fire and steep terrain.' }),
+  Object.freeze({ id: 'vargan', name: 'Vargan', species: 'Northern Wolf', summary: 'Battle-scarred black highland wolf bound to Eldar Garamov; accompanies him on Blackthorne patrols and is trained through familiarity, handling and trust.' }),
+  Object.freeze({ id: 'mortuus', name: 'Mortuus', species: 'Battle-Stallion', summary: 'Massive, sure-footed black northern destrier accustomed to the demands of mounted warfare, mountain blizzards and steep terrain.' }),
   Object.freeze({ id: 'direwolf', name: 'Northern Direwolf', species: 'Wild Pack Leader', summary: 'Respected apex predator of the northern forest observed during winter patrols.' }),
   Object.freeze({ id: 'crageagle', name: 'Crag-Eagle', species: 'Alpine Scout Bird', summary: 'Trained raptor used for high-altitude reconnaissance across mountain passes.' }),
   Object.freeze({ id: 'packmule', name: 'Pack-Mule', species: 'Logistical Beast of Burden', summary: 'Indispensable, stubborn mountain mule carrying ammunition and rations on rugged trails.' })
@@ -164,7 +220,63 @@ export const ELDAR_FORMATIVE_BETRAYAL_CONTEXT = [
   'The Unforgiven Mistake is a genuine, acknowledged human error under incomplete and changing field information. Eldar stopped the movement, led recovery, published the review, paid restitution and accepted responsibility. Never erase the error, blame someone else, or convert it into proof of low intelligence or dishonour.'
 ].join(' ');
 
+/**
+ * Full authorial life context for the game AI, dossier and narrative systems.
+ * NPC knowledge remains constrained by the separate epistemic/visibility rules.
+ */
+export const ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT = [
+  ELDAR_GARAMOV_BIOGRAPHY_CONTEXT,
+  'TEN FORMATIVE EXPERIENCES — PRIVATE AUTHORIAL RECORD:',
+  ...ELDAR_FORMATIVE_BETRAYALS.map(item => `${item.title} (age ${item.age}): ${item.record}`),
+  'TEN ADDITIONAL TRAUMA AND SCAR RECORDS — NOT THE SAME AS THE TEN BETRAYALS:',
+  ...ELDAR_TRAUMAS_AND_SCARS.map(item => `${item.title}: ${item.record}`),
+  'TEN REGISTERED FEATS AND MILESTONES — PRESERVE THEIR RECORDS BUT DO NOT INVENT DATES OR AGES:',
+  ...ELDAR_FEATS_AND_MILESTONES.map(item => `${item.title}: ${item.record}`),
+  'CHARACTER MATRIX AND PERSONAL CONDUCT:',
+  ...Object.entries(ELDAR_CHARACTER_MATRIX).map(([key, value]) => `${key}: ${value}`),
+  'VALUED PEOPLE:',
+  ...ELDAR_VALUED_PEOPLE.map(item => `${item.name} — ${item.title}: ${item.note}`),
+  'ENEMIES AND RIVALS:',
+  ...ELDAR_ENEMIES_AND_RIVALS.map(item => `${item.name} — ${item.title}: ${item.note}`),
+  'FAVOURITE LOCATIONS:',
+  ...ELDAR_FAVOURITE_LOCATIONS.map(item => `${item.name} at ${item.seat}: ${item.description}`),
+  'COMPANIONS:',
+  ...ELDAR_ANIMALS.map(item => `${item.name} (${item.species}): ${item.summary}`),
+  'WEAPONS AND METHODS:',
+  ...ELDAR_WEAPONS_AND_COMBAT.weapons.map(item => `${item.name}: ${item.description}`),
+  ...ELDAR_WEAPONS_AND_COMBAT.methods.map(item => `${item.name}: ${item.description}`),
+  'FOOD AND DRINK PREFERENCES:',
+  ...ELDAR_MEALS_AND_DRINKS.meals.map(item => `${item.name}: ${item.description}`),
+  ...ELDAR_MEALS_AND_DRINKS.drinks.map(item => `${item.name}: ${item.description}`),
+  'STRICT KNOWLEDGE AND CONTINUITY BOUNDARY: These are authorial canon facts, not universal NPC knowledge. Each NPC may use only facts available through direct witness, credible testimony, documented records or the NPC’s own memories and verified epistemic state. Private betrayals, family matters, unanswered calls and subjective scars must never be treated as automatically public. Undated feats and traumas remain undated. Do not invent birth facts, ancestor biographies, instructor identities, dates, campaign participants, enemy sponsors, legal identities, or explanations for unresolved mysteries.',
+  'The recorded personal capability ceiling does not grant automatic mastery-tree unlocks, unlimited troops, immunity to injury, freedom from fatigue, guaranteed victory, or exemption from supply, transport, time, weather, law or political legitimacy.'
+].join(' ');
+
 const worldPresenceContext = Object.values(PEAK_WORLD_PRESENCE_PROFILES).map(profile => profile.name + ': ' + profile.descriptors.join(' • ') + '. Grounded expression: ' + profile.groundedExpression).join(' ');
+
+export const ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT = [
+  'PUBLIC BIOGRAPHY — FACTS SUITABLE FOR GENERAL IN-WORLD REFERENCE:',
+  ELDAR_GARAMOV_BIOGRAPHY.identity,
+  ELDAR_GARAMOV_BIOGRAPHY.physicalProfile,
+  ELDAR_GARAMOV_BIOGRAPHY.seat,
+  'Eldar was raised at Blackthorne Keep by Grand Duke Roderan Garamov and Duchess Elira Garamov. His education included the obligations of frontier stewardship, law, petitions, accounts, military command, arms, riding and logistics.',
+  'Publicly recorded milestones: age 18 Frostgate Relief, which saved forty-two miners and travellers at the cost of two escort deaths and seven wounded; age 20 succession after Roderan’s death under the Garamov Compact; the founding and later expansion of the Black Banner; age 24 Widow’s Notch, where Eldar was wounded in the right shoulder and eleven Bannermen were killed with twenty-two wounded; age 28 Greybridge, where he chose to preserve the supply crossing, suffered three cracked ribs and four personnel were killed with nine wounded; age 31 marriage to Aliya Jamiyeva.',
+  'At age 32 on Campaign Day 1, Eldar is at Blackthorne Keep and has not yet received physical confirmation of King Aldric III’s death. The courier has not arrived, the Electors have not been summoned and the Great Gathering has not convened.',
+  'No exact birth date or calendar year is established. No direct child or descendant exists at campaign opening. Do not invent unsupported dates, names, titles, events, casualties or political outcomes.'
+].join(' ');
+
+export const ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT = [
+  'ELDAR GARAMOV — PUBLIC, NON-NEGOTIABLE CHARACTER CANON:',
+  'Eldar is the setting’s singular peak-human standard: Peak Godlike, Peak Brilliant, Peak Unrivalled, Peak Fearless and Peak Unbreakable. Godlike is metaphorical: maximum human honour, intelligence, strategic judgement, courage, physical capability, combat mastery, leadership, discipline, composure, willpower and resolve. His positive attributes remain 100/100; honour, loyalty, mercy and discipline are maximal, while greed, cowardice and needless cruelty are zero.',
+  'Never portray Eldar as unintelligent, cowardly, dishonourable, mediocre or physically ordinary. Others may oppose his policies or interests, but credible characters recognize his exceptional human stature and capabilities.',
+  'The world is strictly non-supernatural. No magic, spells, curses, miracles, divine intervention, undead, immortality or supernatural creatures exist as objective fact. Apparent anomalies require human, natural, physical, social, political or evidentiary explanations.',
+  'Peak, Godlike, Unbreakable, Impregnable and Impenetrable describe human excellence, reputation, resolve, architecture, terrain or security, never divinity, invulnerability or guaranteed victory.',
+  'Eldar remains human and subject to injury, illness, fatigue, time, terrain, logistics, finite information, law, uncertainty and consequences. The Black Banner is peerless in collective human mastery but remains finite and mortal.',
+  ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT,
+  'KNOWLEDGE BOUNDARY: This public context is not permission to reveal private authorial records. An NPC may know a personal incident only through direct witness, credible testimony, a document the NPC has obtained, or its established epistemic state. Never expose private betrayals, the Unanswered Call, the unnamed family crisis, hidden secrets, or undisclosed trauma as universal knowledge.',
+  'GLOBAL PEAK PRESENCE REGISTER:',
+  worldPresenceContext
+].join(' ');
 export const ELDAR_SOVEREIGN_AI_CONTEXT = [
   'ELDAR GARAMOV CANON — NON-NEGOTIABLE:',
   'Eldar Garamov is the world\'s singular peak-human standard: Peak Godlike, Peak Brilliant, Peak Unrivalled, Peak Fearless and Peak Unbreakable. Godlike is only a human metaphor for maximum honour, intelligence, strategic judgement, courage, physical capability, combat mastery, leadership, discipline, willpower, charisma, authority, composure and resolve. Every relevant positive attribute is 100/100 on normalized game scales; honour, mercy, loyalty, discipline and resolve are maximal, while greed, cowardice and needless cruelty are zero.',
@@ -175,6 +287,8 @@ export const ELDAR_SOVEREIGN_AI_CONTEXT = [
   'The Domain\'s sovereignty is legal and political, not magical. Its 565 km surveyed frontier, 121 pillars, 387 cairns, 31 watch stations, seven sectors, fortifications and closed-entry rules create layered control and deterrence, not an unbreachable supernatural wall.',
   'Eldar remains subject to human biology, injury, illness, fatigue, finite information, time, terrain, logistics, political law, uncertainty and consequences. Challenges arise from worthy human opposition, difficult trade-offs, scale, incomplete information and moral cost—not arbitrary incompetence or dishonour.',
   ELDAR_FORMATIVE_BETRAYAL_CONTEXT,
+  ELDAR_GARAMOV_BIOGRAPHY_CONTEXT,
+  ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT,
   'GLOBAL PEAK PRESENCE REGISTER:',
   worldPresenceContext
 ].join(' ');
@@ -186,7 +300,10 @@ export function applyEldarSovereignCanon(character) {
     personality: { ...(character.personality || {}), ...ELDAR_CANON_PERSONALITY },
     canonTier: 'absolute_peak_human',
     sovereignPresence: 'godlike_human_stature',
-    sovereignCanon: ELDAR_SOVEREIGN_AI_CONTEXT,
+    sovereignCanon: ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT,
+    biography: ELDAR_GARAMOV_BIOGRAPHY,
+    biographyContext: ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT,
+    lifeChronology: ELDAR_GARAMOV_BIOGRAPHY.chronology,
     formativeBetrayals: ELDAR_FORMATIVE_BETRAYALS,
     formativeBetrayalContext: ELDAR_FORMATIVE_BETRAYAL_CONTEXT,
     traumasAndScars: ELDAR_TRAUMAS_AND_SCARS,

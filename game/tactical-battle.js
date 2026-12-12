@@ -207,6 +207,9 @@ export class TacticalBattleEngine {
     this.scenarioId = this.scenario.baseScenarioId || this.scenario.terrainType || this.scenario.id;
     this.locationId = this.scenario.locationId || options.locationId || null;
     this.skillModifiers = options.skillModifiers || {};
+    this.commanderAttributes = options.commanderAttributes && typeof options.commanderAttributes === 'object'
+      ? options.commanderAttributes
+      : null;
     // Explicit playerStrength (including 0) must be respected; only default to 420 when omitted.
     const rawStrength = options.playerStrength;
     this.playerStrength = (rawStrength === undefined || rawStrength === null || !Number.isFinite(Number(rawStrength)))
@@ -615,7 +618,15 @@ export class TacticalBattleEngine {
     const atkMult = 1 + Math.min(0.30, (mods.personalProwess || 0) * 0.012) + (outfit === 'war_harness' ? 0.08 : 0);
     const defMult = (1 + Math.min(0.35, (mods.tacticalDefensePct || 0) / 100)) * kitArmorMult * outfitDefBonus;
     const spdMult = (1 + Math.min(0.25, (mods.marchSpeedPct || 0) / 100)) * outfitSpdBonus * winterSpeedMult * fatigueSpeedMult;
-    const moraleBonus = Math.min(12, Math.round((mods.bannerMoralePct || 0) * 0.45)) - supplyMoralePenalty;
+    // Eldar's peak leadership/composure/courage steadies the line modestly; this
+    // does not prevent casualties, fatigue, equipment wear or supply attrition.
+    const commanderMoraleBonus = this.commanderAttributes
+      ? Math.min(3, Math.max(0, Math.round((Number(this.commanderAttributes.leadership || 0)
+        + Number(this.commanderAttributes.composure || 0)
+        + Number(this.commanderAttributes.courage || 0)) / 100)))
+      : 0;
+    const moraleBonus = Math.min(12, Math.round((mods.bannerMoralePct || 0) * 0.45))
+      + commanderMoraleBonus - supplyMoralePenalty;
     const arrowsAvailable = Math.max(0, Number(cc.arrowsStock ?? 18000));
     const startAmmo = arrowsAvailable <= 0
       ? 0

@@ -32,7 +32,12 @@ for (const required of ['The Trusted Friend', "The Abandoned Promise", 'The Stol
 }
 if (!eldar.formativeBetrayals || eldar.formativeBetrayals.length !== 10) fail('Live Eldar character must receive all ten formative-betrayal records');
 if (ELDAR_CANON_PERSONALITY.paranoia !== 0 || ELDAR_CANON_PERSONALITY.cynicism !== 0 || ELDAR_CANON_PERSONALITY.honour !== 100) fail('Formative betrayals must not downgrade Eldar moral/personality canon');
-pass('Eldar Garamov absolute peak-human canon and ten formative-betrayal records are enforced');
+if (!eldar.biography || eldar.biography.ageAtCampaignStart !== 32) fail('Eldar live record is missing the verified age-32 campaign biography');
+if (!eldar.lifeChronology?.some(item => item.age === '32 · Campaign Day 1')) fail('Eldar chronology must anchor Campaign Day 1 at age 32');
+if (!ELDAR_GARAMOV_BIOGRAPHY_CONTEXT.includes('not yet received physical confirmation of King Aldric III')) fail('Eldar biography context contradicts or omits the canon opening');
+if (ELDAR_ANIMALS.find(item => item.id === 'vargan')?.species !== 'Northern Wolf') fail('Vargan must remain the canonical black highland wolf');
+if (!/right shoulder/i.test(ELDAR_TRAUMAS_AND_SCARS.find(item => item.id === 'widows_notch_aftermath')?.record || '')) fail('Widow\'s Notch must use Eldar\'s canonical right-shoulder injury');
+pass('Eldar peak-human attributes, biography chronology, companions and formative-betrayal records are enforced');
 
 if (Object.keys(PEAK_WORLD_PRESENCE_PROFILES).length !== 25) fail("Expected the complete 25-entry peak-presence register");
 for (const profile of Object.values(PEAK_WORLD_PRESENCE_PROFILES)) {
@@ -61,7 +66,7 @@ const workflow = read(".github/workflows/validate-world-canon.yml");
 const archiveExperience = read("archive-experience.js");
 
 import { storyCardBridge } from "../game/story-card-bridge.js";
-import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, PEAK_WORLD_PRESENCE_PROFILES, ELDAR_SOVEREIGN_AI_CONTEXT, getPeakWorldPresence } from "../game/eldar-sovereign-canon.js";
+import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, PEAK_WORLD_PRESENCE_PROFILES, ELDAR_SOVEREIGN_AI_CONTEXT, ELDAR_GARAMOV_BIOGRAPHY, ELDAR_GARAMOV_BIOGRAPHY_CONTEXT, ELDAR_ANIMALS, ELDAR_TRAUMAS_AND_SCARS, getPeakWorldPresence } from "../game/eldar-sovereign-canon.js";
 
 if (cards.length !== 10) fail("Expected exactly 10 Core Story Cards in game/canon-data.js; found " + cards.length);
 for (const c of cards) {
@@ -223,6 +228,10 @@ for (const gf of fs.readdirSync("game").filter(f => f.endsWith(".js"))) {
 
 const ext548 = JSON.parse(read("adventure-USN2mtkSgpdm-story-cards-548.json"));
 if (!Array.isArray(ext548) || ext548.length !== 1000) fail("Expected 1000 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
+const eldarExtendedCard = ext548[547];
+if (!eldarExtendedCard?.value?.includes("At age thirty-two on Campaign Day 1, Eldar is at Blackthorne Keep")) fail("Eldar Extended Story Card must preserve the Day 1 Blackthorne Keep opening");
+if (eldarExtendedCard.value.includes("also identified in the character record as Eldar Jamiyev") || eldarExtendedCard.value.includes("At the current age of thirty-two, Eldar attends the Great Gathering at Valedorn")) fail("Eldar Extended Story Card contains an unsupported alternate-identity assertion or premature Great Gathering placement");
+if (!eldarExtendedCard.value.includes("its meaning and relationship to Eldar Garamov have not been established")) fail("Eldar Extended Story Card must preserve the unresolved archive-name note without treating it as a confirmed alias");
 
 for (const [index, profileId] of [[0, "garamov_domain"], [309, "the_black_banner"], [547, "eldar_garamov"], [967, "nights_crown"], [982, "the_black_banner"]]) {
   if (!String(ext548[index]?.value || "").includes("[PEAK PRESENCE: " + profileId + "]")) fail("Missing canonical peak-presence block on extended story card index " + index);

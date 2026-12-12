@@ -1279,7 +1279,7 @@ export function selectCharacterDossier(sim, characterId) {
             return !m || Number(m[1]) <= currentDay;
           })
           .slice(0, 10);
-    const summaryText = character.startSummary || character.bio || character.voice || '';
+    const summaryText = character.biography?.summary || character.bio || character.startSummary || character.voice || '';
     const voiceProfile = agent?.voiceProfile || (character.voice ? { register: character.toneTag || 'Court Register', cadence: character.voice } : unavailable('No voice profile registered.'));
     const traits = agent?.traitVector ? Object.entries(agent.traitVector).map(([k, v]) => ({ key: k, value: Math.round(v) })) : (
       Array.isArray(character.traits) && character.traits.length
@@ -1338,6 +1338,8 @@ export function selectCharacterDossier(sim, characterId) {
       locationName: loc?.name || 'Uncharted Seat',
       character,
       summary: summaryText,
+      biography: character.biography || null,
+      lifeChronology: character.lifeChronology || character.biography?.chronology || null,
       voiceProfile,
       traits,
       ambitions,

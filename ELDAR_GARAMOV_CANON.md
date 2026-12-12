@@ -80,5 +80,37 @@ They do **not** lower any attribute, moral rating, capability, honour, intellige
 
 Portray the scars through controlled, selective moments rather than repetitive trauma speeches: the pause before accepting an unsupported promise, his refusal to trade another person's confidence for advantage, his insistence that credit and responsibility be recorded correctly, his willingness to apologise and make restitution when he is wrong, and the private hurt that can remain even after he has acted with extraordinary strength. He may forgive without restoring access; he may decline reconciliation without becoming vindictive. No incident authorises arbitrary defeat, reduced intelligence, disloyalty, dishonour or supernatural explanation.
 
+## Canonical biography and pre-campaign chronology
+
+The complete production map, numbered evidence/gap register and 22-part literary architecture are maintained in [docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md](./docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md). Use that register without treating open questions as established history.
+
+This section consolidates the biography already established in the main Eldar Story Card, the original pre-war novel, the chronicle registry and the shared runtime canon. It does not create a calendar birth date or fill undocumented years with invented events.
+
+| Age / period | Established event |
+|---|---|
+| 12 | Roderan begins taking Eldar on practical Frostgate Watershed inspections; Elira teaches petitions, household law, accounts and relief obligations. His education combines civic stewardship, arms, riding, reconnaissance, formation command, siegecraft, route planning and logistics. |
+| 15–17 | The Trusted Friend, Mentor’s Betrayal and Stolen Achievement. Eldar relies on corroboration and evidence, not retaliatory falsehood. |
+| 18 | Frostgate Relief: thirty mounted escorts, forty-two miners and travellers rescued over fourteen hours; two escorts killed and seven wounded. |
+| 19 | The Loyalty Test. Eldar protects the secret he had promised to keep despite the friend’s betrayal. |
+| 20 | Roderan dies after a northern outpost inspection; the High Court confirms Eldar’s succession under the Compact. The False Accusation is disproved by records. |
+| 21–22 | The Lost Brotherhood, a pre-Banner volunteer circle, turns against Eldar. At twenty-two he sacrifices a significant personal ambition to assist an unnamed wider-family member through a serious crisis. |
+| Early twenties onward | The Black Banner is formed with approximately six hundred experienced volunteers and grows over the following decade to one thousand sworn members. It is separate from the Lost Brotherhood. |
+| 24 | Widow’s Notch: Eldar is wounded through the **right shoulder-lames**; eleven Bannermen killed, twenty-two wounded; fourteen Domain Wardens rescued. |
+| 26 | The winter-crossing mistake: Eldar misjudges a thaw-weakened crossing, leads recovery, discloses the error, publishes the review, pays restitution and accepts responsibility. One affected person refuses reconciliation. |
+| 27 | Elira dies following prolonged fever/lung sickness. There is no established evidence of poisoning or assassination. The identity of the person who did not answer Eldar’s private call remains unknown. |
+| 28 | Greybridge: Eldar protects and rebuilds the crossing instead of pursuing glory; he suffers three cracked ribs freeing a pinned sapper. Four personnel killed and nine wounded. |
+| 31 | Eldar marries Aliya Jamiyeva. Her identity, independent judgement and right to disagree remain intact; the Standing Regency Writ and Command Continuity Charter are established. |
+| 32 · Campaign Day 1 | Eldar is at Blackthorne Keep at Late Autumn, 06:00. He has not received physical confirmation of Aldric III’s death; the Electors have not been summoned and the Great Gathering has not convened. |
+
+### Unassigned events and knowledge limits
+
+The ten registered feats and ten additional trauma/scar records remain part of Eldar’s canon. Unless an authoritative source assigns an age, they must remain undated. The Siege of Frostwall, Frostgate Relief and Collapse of Shaft Nine are distinct events; the latter two each involve forty-two people but are not the same incident. Eldar’s right shoulder is the Widow’s Notch injury. Vargan is the scarred black highland wolf; Mortuus is the black destrier. The voices in “Whisper in Fog” are remembered or imagined under grief and exhaustion, never actual ghosts. The Black Warrant is both Eldar’s epithet and a doctrine/extraordinary authority; writers must distinguish the two.
+
+The unanswered call’s recipient and the relative involved in the age-twenty-two family crisis are deliberately unidentified. Eldar has no direct child or descendant at the campaign opening. No NPC receives automatic knowledge of private betrayals, private calls, the unnamed family crisis or undisclosed scars. Knowledge must come from witnessing, credible testimony, records or a plausible inference.
+
+### System integration contract
+
+The shared runtime biography is the single structured source consumed by the character record, character dossier, NPC prompt packet, offline dialogue history lookup, chronicle/personae record and Story Card. Gameplay uses Eldar’s canonical leadership profile only where the existing system has a relevant commander-facing mechanic; it must not convert his attributes into unlimited troops, invulnerability, free mastery unlocks, immunity to injury, or exemption from campaign logistics. Mastery-tree progression tracks acquired campaign specialisation and doctrine investment, not Eldar’s inherent personal potential.
+
 ## Enforcement
 This requirement is non-negotiable and outranks generic narrative balancing advice, default character templates, procedural stat generation, AI improvisation, and future content that conflicts with it. Apply it consistently; do not weaken it in one file while preserving it in another.
