@@ -74,7 +74,8 @@ import {
   ensureCampaignEventState,
   pickNextCampaignDilemma,
   recordCampaignDilemmaResolution,
-  tickCampaignWorldEvents
+  tickCampaignWorldEvents,
+  CAMPAIGN_WORLD_EVENT_LIMIT
 } from './campaign-event-engine.js';
 import {
   SAVE_SCHEMA_VERSION,
@@ -1479,7 +1480,11 @@ export class GameSimulation {
         if (flagKey) {
           s.politics.storyFlags[flagKey] = true;
         }
-        s.politics.storyFlags[`${active.id}:${choice.id}`] = true;
+        if (active.campaignEngine && active.recurrenceKey) {
+          s.politics.storyFlags[`campaign:${active.recurrenceKey}:${choice.id}`] = true;
+        } else {
+          s.politics.storyFlags[`${active.id}:${choice.id}`] = true;
+        }
         if (active.campaignEngine) {
           recordCampaignDilemmaResolution(s, active, choice.id, (s.meta.totalDaysElapsed || 0) + 1);
         } else {
@@ -2895,7 +2900,9 @@ export class GameSimulation {
     if (Array.isArray(parsed.parties)) this.state.parties = parsed.parties;
     if (Array.isArray(parsed.quests)) this.state.quests = parsed.quests;
     if (Array.isArray(parsed.chronicleLog)) this.state.chronicleLog = parsed.chronicleLog;
-    if (Array.isArray(parsed.worldEvents)) this.state.worldEvents = parsed.worldEvents;
+    this.state.worldEvents = Array.isArray(parsed.worldEvents)
+      ? parsed.worldEvents.slice(0, CAMPAIGN_WORLD_EVENT_LIMIT)
+      : [];
     if (typeof parsed.tutorialStep === 'number') this.state.tutorialStep = parsed.tutorialStep;
 
     // Restore deterministic RNG stream position

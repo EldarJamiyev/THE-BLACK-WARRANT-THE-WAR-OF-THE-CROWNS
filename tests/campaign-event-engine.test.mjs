@@ -191,16 +191,22 @@ test('daily engine integrates generated dilemmas with the existing UI command, s
   assert.equal(sim.state.politics.activeDilemma, null);
   assert.ok(sim.state.eventEcosystem.cooldowns['dilemma:treasury_liquidity'] > sim.state.meta.totalDaysElapsed);
   assert.equal(sim.state.politics.resolvedEventIds.includes(event.id), false, 'recurring IDs must not grow the legacy one-off resolved list');
+  const stableChoiceFlag = 'campaign:' + event.recurrenceKey + ':temporary_customs_levy';
+  assert.equal(sim.state.politics.storyFlags[stableChoiceFlag], true);
+  assert.equal(sim.state.politics.storyFlags[event.id + ':temporary_customs_levy'], undefined,
+    'per-occurrence generated IDs must not create unbounded story-flag keys');
 
   const fingerprintBefore = computeAuthoritativeStateFingerprint(sim.state).domains.politics;
   sim.state.eventEcosystem.cooldowns.fingerprint_probe = 123456;
   const fingerprintAfter = computeAuthoritativeStateFingerprint(sim.state).domains.politics;
   assert.notEqual(fingerprintAfter, fingerprintBefore, 'daily integrity fingerprint must include recurring-event state');
 
+  sim.state.worldEvents = Array.from({ length: 300 }, (_, index) => ({ id: 'legacy_' + index, day: 300 - index }));
   const snapshot = sim.exportSnapshot();
   const restored = new GameSimulation({ seed: 44291 });
   restored.importSnapshot(snapshot);
   assert.deepEqual(restored.state.eventEcosystem, sim.state.eventEcosystem);
+  assert.equal(restored.state.worldEvents.length, 240, 'loading a legacy event list must normalize retained history to the configured bound');
 });
 
 
