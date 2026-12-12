@@ -122,7 +122,7 @@ test('authored dilemmas enter the existing daily selection path after the legacy
   const selectedBranch = first.choices[2];
   sim.state.politics.resolvedEventIds.push(first.id);
   sim.state.politics.storyFlags[selectedBranch.setsFlag] = true;
-  sim.state.meta.totalDaysElapsed = first.minDay;
+  sim.state.meta.totalDaysElapsed = first.minDay + 1;
   sim.state.politics.lastEventDay = first.minDay - 1;
 
   const next = pickNextTriggeredDilemma(sim.state);
