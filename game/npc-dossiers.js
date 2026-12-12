@@ -1480,6 +1480,204 @@ export function resolveCharacterVoiceCast({ characterId = 'narrator', voiceRole 
   };
 }
 
+const ARCHETYPE_PROFILES = Object.freeze({
+  mercantile: Object.freeze({
+    ideology: 'Solvent trade ledgers, enforceable contracts, and predictable road tariffs outweigh court slogans.',
+    negotiationStyle: 'ledger_and_collateral',
+    authorityStance: 'Respects sovereign power only when backed by silver, dry grain, and honoured waybills.',
+    persuasionHooks: Object.freeze(['verified_toll_charter', 'grain_margin', 'convoy_escort_guarantee']),
+    communicationStyle: 'Crisp, transactional, quotes tonnage, silver marks, and bridge tolls.',
+    triggers: Object.freeze({
+      praise: { trust: 0, standing: 0, deterrence: 0, resentment: 1, note: 'Treats hollow flattery as an attempt to renegotiate a bill downward.' },
+      disrespect: { trust: -4, standing: -3, deterrence: 0, resentment: 5, note: 'Marks courtly contempt as bad credit risk.' },
+      threat: { trust: -4, standing: -1, deterrence: 3, resentment: 5, note: 'Prices intimidation into higher risk premiums and closed shutters.' },
+      betrayal: { trust: -12, standing: -6, deterrence: 0, resentment: 12, note: 'Blacklists oath-breakers across every clearing house.' },
+      evidence: { trust: 3, standing: 4, deterrence: 1, resentment: -2, note: 'Respects audited ledgers, tallies, and authenticated seals.' },
+      promise: { trust: 2, standing: 2, deterrence: 0, resentment: -1, note: 'Logs every spoken pledge with a due date and collateral expectation.' }
+    })
+  }),
+  ecclesiastical: Object.freeze({
+    ideology: 'Canonical covenant, lawful succession, and mercy toward the commons stand above faction expediency.',
+    negotiationStyle: 'canon_and_covenant',
+    authorityStance: 'Weighs crowns by lawful oath and stewardship of the vulnerable rather than steel alone.',
+    persuasionHooks: Object.freeze(['canonical_precedent', 'mercy_for_commons', 'oath_sanctity']),
+    communicationStyle: 'Deliberate, formal, grounded in scripture, charter law, and moral witness.',
+    triggers: Object.freeze({
+      praise: { trust: 0, standing: 1, deterrence: 0, resentment: 0, note: 'Receives courtesy calmly but judges by conduct, not ornament.' },
+      disrespect: { trust: -5, standing: -4, deterrence: 0, resentment: 6, note: 'Views scorn toward lawful office as moral disorder.' },
+      threat: { trust: -6, standing: -3, deterrence: 1, resentment: 8, note: 'Refuses coercion on principle; threats stiffen canonical opposition.' },
+      betrayal: { trust: -14, standing: -8, deterrence: 0, resentment: 12, note: 'Treats oath-breaking as a public stain requiring penance.' },
+      evidence: { trust: 3, standing: 4, deterrence: 0, resentment: -2, note: 'Values corroborated testimony and written charters.' },
+      promise: { trust: 3, standing: 2, deterrence: 0, resentment: -1, note: 'Holds spoken vows sacred and remembers every broken word.' }
+    })
+  }),
+  spymaster: Object.freeze({
+    ideology: 'Verified information, quiet leverage, and deniable contingencies decide survival before banners march.',
+    negotiationStyle: 'leverage_and_deniability',
+    authorityStance: 'Measures rulers by vigilance, discretion, and what secrets they can protect.',
+    persuasionHooks: Object.freeze(['corroborated_seals', 'mutual_leverage', 'strict_discretion']),
+    communicationStyle: 'Elliptical, watchful, tests claims against independent couriers.',
+    triggers: Object.freeze({
+      praise: { trust: -1, standing: 0, deterrence: 0, resentment: 2, note: 'Reads unsolicited praise as misdirection or a probe.' },
+      disrespect: { trust: -3, standing: -2, deterrence: 0, resentment: 4, note: 'Files insults away as future leverage rather than losing composure.' },
+      threat: { trust: -3, standing: 0, deterrence: 3, resentment: 4, note: 'Evaluates whether the threat is backed by actual reach before conceding.' },
+      betrayal: { trust: -11, standing: -5, deterrence: 0, resentment: 10, note: 'Cuts compromised channels immediately and prepares retaliation.' },
+      evidence: { trust: 4, standing: 5, deterrence: 2, resentment: -2, note: 'Rewards hard, corroborated proof over court gossip.' },
+      promise: { trust: 1, standing: 1, deterrence: 0, resentment: 0, note: 'Treats promises as provisional until verified by action.' }
+    })
+  }),
+  martial: Object.freeze({
+    ideology: 'Disciplined steel, supplied garrisons, and commanders who keep faith with their dead hold the frontier.',
+    negotiationStyle: 'steel_and_deterrence',
+    authorityStance: 'Yields genuine respect only to proven command, clear logistics, and personal courage.',
+    persuasionHooks: Object.freeze(['ready_spears', 'winter_supply_discipline', 'honoured_command_word']),
+    communicationStyle: 'Direct, unsentimental, focused on passes, headcount, and winter forage.',
+    triggers: Object.freeze({
+      praise: { trust: 0, standing: 1, deterrence: 0, resentment: 0, note: 'Dislikes soft court praise; prefers blunt tactical honesty.' },
+      disrespect: { trust: -5, standing: -4, deterrence: 1, resentment: 6, note: 'Takes slights to garrison honour or fallen comrades seriously.' },
+      threat: { trust: -2, standing: 0, deterrence: 5, resentment: 3, note: 'Measures threats calmly against real banner strength and terrain.' },
+      betrayal: { trust: -14, standing: -7, deterrence: 0, resentment: 14, note: 'Never forgets an abandoned flank or broken field oath.' },
+      evidence: { trust: 2, standing: 3, deterrence: 2, resentment: -1, note: 'Accepts concrete scouts, dispatches, and muster tallies.' },
+      promise: { trust: 3, standing: 2, deterrence: 1, resentment: -1, note: 'Expects field commitments to be kept on schedule.' }
+    })
+  }),
+  sovereign: Object.freeze({
+    ideology: 'Dynastic continuity, Elector arithmetic, and sovereign prestige govern every treaty worth signing.',
+    negotiationStyle: 'dynastic_protocol',
+    authorityStance: 'Demands peer-level protocol and guards royal prerogative against overreach.',
+    persuasionHooks: Object.freeze(['electoral_arithmetic', 'compact_legality', 'dynastic_dignity']),
+    communicationStyle: 'Measured, regal, balances public majesty with sharp succession calculus.',
+    triggers: Object.freeze({
+      praise: { trust: 0, standing: 1, deterrence: 0, resentment: 0, note: 'Expects courtly deference as baseline protocol, not a concession.' },
+      disrespect: { trust: -5, standing: -5, deterrence: 0, resentment: 7, note: 'Treats public disrespect as a direct challenge to crown legitimacy.' },
+      threat: { trust: -5, standing: -2, deterrence: 4, resentment: 7, note: 'Resists overt coercion to avoid looking weak before vassals.' },
+      betrayal: { trust: -13, standing: -8, deterrence: 0, resentment: 13, note: 'Answers broken charters with diplomatic isolation and retaliation.' },
+      evidence: { trust: 3, standing: 4, deterrence: 1, resentment: -1, note: 'Uses authenticated charters and seals to justify council rulings.' },
+      promise: { trust: 2, standing: 3, deterrence: 0, resentment: -1, note: 'Ties royal promises to reciprocal concessions and witnesses.' }
+    })
+  }),
+  steward: Object.freeze({
+    ideology: 'Granaries, hearth solvency, and disciplined household stewardship keep people alive when nobles quarrel.',
+    negotiationStyle: 'principled_partnership',
+    authorityStance: 'Supports rightful authority firmly, yet speaks candid truth when policy endangers the realm.',
+    persuasionHooks: Object.freeze(['granary_security', 'fair_household_rule', 'shared_winter_burden']),
+    communicationStyle: 'Grounded, candid, anchors grand strategy in real stores and human cost.',
+    triggers: Object.freeze({
+      praise: { trust: 1, standing: 0, deterrence: 0, resentment: 0, note: 'Appreciates genuine gratitude only when matched by fair action.' },
+      disrespect: { trust: -4, standing: -3, deterrence: 0, resentment: 5, note: 'Pushes back firmly against dismissive or arbitrary command.' },
+      threat: { trust: -6, standing: -3, deterrence: 1, resentment: 7, note: 'Rejects intimidation within council halls; demands lawful reason.' },
+      betrayal: { trust: -13, standing: -7, deterrence: 0, resentment: 12, note: 'Suffers deep personal breach when sworn trust is abused.' },
+      evidence: { trust: 3, standing: 4, deterrence: 0, resentment: -2, note: 'Relies on clear tallies, witness records, and winter forecasts.' },
+      promise: { trust: 3, standing: 2, deterrence: 0, resentment: -1, note: 'Holds household pledges to strict, measurable follow-through.' }
+    })
+  }),
+  diplomat: Object.freeze({
+    ideology: 'Balanced treaties, face-saving compromises, and verifiable corridors prevent ruinous continental war.',
+    negotiationStyle: 'oath_and_precedent',
+    authorityStance: 'Engages sovereign stature with formal respect while probing real concessions.',
+    persuasionHooks: Object.freeze(['mutual_concessions', 'compact_precedent', 'corridor_stability']),
+    communicationStyle: 'Articulate, balanced, frames conditions and counteroffers with precision.',
+    triggers: Object.freeze({
+      praise: { trust: 0, standing: 1, deterrence: 0, resentment: 0, note: 'Notes diplomatic polish without mistaking courtesy for agreement.' },
+      disrespect: { trust: -4, standing: -4, deterrence: 0, resentment: 5, note: 'Tightens protocol and raises the price of concessions.' },
+      threat: { trust: -4, standing: -2, deterrence: 3, resentment: 5, note: 'Counters threats with conditional terms and coalition warnings.' },
+      betrayal: { trust: -12, standing: -6, deterrence: 0, resentment: 11, note: 'Refuses uncollateralized deals after any broken compact.' },
+      evidence: { trust: 3, standing: 4, deterrence: 1, resentment: -2, note: 'Welcomes authenticated compacts and verifiable proof.' },
+      promise: { trust: 2, standing: 2, deterrence: 0, resentment: -1, note: 'Turns verbal pledges into concrete written stipulations.' }
+    })
+  })
+});
+
+function inferCognitiveArchetype(character = {}, custom = {}) {
+  const hay = `${character.title || ''} ${character.role || ''} ${custom.toneTag || ''}`.toLowerCase();
+  if (/\b(bank|syndic|merchant|treasur|guild|tariff|coin|bursar|ledger|factor|goldmere|ironvale)\b/.test(hay)) return 'mercantile';
+  if (/\b(pontiff|archimandrite|prelate|canon|synod|shrine|cleric|ecclesia|abbot|confessor|priest|sister)\b/.test(hay)) return 'ecclesiastical';
+  if (/\b(spy|cipher|whisper|informant|intelligenc|shadow|agent|veiled|spymaster|broker)\b/.test(hay)) return 'spymaster';
+  if (/\b(marshal|captain|commander|warden|general|vanguard|hetman|banner|kagan|khan|constable)\b/.test(hay)) return 'martial';
+  if (/\b(grand duchess|steward|chancellor|regent|castellan|mistress|healer|seneschal)\b/.test(hay) && character.polityId === 'garamov_domain') return 'steward';
+  if (/\b(queen|king|regent|emperor|empress|elector|claimant|duke|duchess|archduke|prince|sovereign|jarl)\b/.test(hay)) return 'sovereign';
+  return 'diplomat';
+}
+
+const CHARACTER_CONFLICTING_OBLIGATIONS = Object.freeze({
+  aliya_jamiyeva: 'Balancing unconditional partnership with Eldar against independent stewardship of the Garamov Domain and granaries during his absences.',
+  cassian_garamov: 'Torn between House Garamov kinship and coercive Valedorn surety debts exploited by Severic Nhal.',
+  cedric_ravenshield: 'Unflinching loyalty to Eldar\'s Black Banner oath weighed against keeping a 200-man winter cadre unbroken across 565 km of frontier.',
+  isolde_valemont: 'Preserving Valedorn royal legitimacy and her son\'s claim without alienating proud Electors or triggering civil collapse.',
+  rovan_iii: 'Holding Garam\'s northern levies and Monolith watch intact while contesting High Throne leverage.',
+  roderic_vael: 'Safeguarding Elector martial independence while deterring Ashen and southern opportunism.',
+  elsbeth_goldmere: 'Protecting Goldmere\'s grain profits and wagon roads without provoking famine riots or royal seizure.',
+  veyra_sorn: 'Preventing winter starvation in border parishes without letting desperate unrest spiral into bloody reprisals.',
+  severic_nhal: 'Multiplying Valedorn debt leverage and Veiled Court reach without leaving traceable seals that invite execution.',
+  odran_voss: 'Maintaining ironclad counter-intelligence discipline while honouring Sovereign Law\'s requirement for corroborated proof.',
+  darius_varkhan: 'Projecting Ashen Legion supremacy northward without overextending imperial supply trains in winter mud.',
+  zahra_khalid: 'Advancing Aurevannis primacy through silver and highways while restraining military hawks from a ruinous winter siege.'
+});
+
+/**
+ * Derive a structured, archetype-distinct cognitive identity profile for any NPC.
+ * Used by RoleplayEngine, CognitiveNPCBrain, GeminiBridge, and Character Dossiers.
+ */
+export function buildCharacterCognitiveIdentity(character = {}, custom = {}) {
+  const p = character.personality || {};
+  const archetype = inferCognitiveArchetype(character, custom);
+  const base = ARCHETYPE_PROFILES[archetype] || ARCHETYPE_PROFILES.diplomat;
+  const honour = Number(p.honour ?? 55);
+  const cynicism = Number(p.cynicism ?? 45);
+  const paranoia = Number(p.paranoia ?? 45);
+  const ambition = Number(p.ambition ?? 55);
+  const pragmatism = Number(p.pragmatism ?? 60);
+
+  const moralBoundaries = [
+    custom.redLines || 'Refuses reckless vows that sacrifice sworn households without cause.',
+    honour >= 75 ? 'Rejects treacherous ambushes and unsigned secret assassinations.' : null,
+    cynicism >= 72 ? 'Refuses uncollateralized trust built solely on courtly sentiment.' : null,
+    character.polityId === 'garamov_domain' ? 'Never concedes Garamov Domain frontier sovereignty without Eldar\'s seal.' : null
+  ].filter(Boolean).slice(0, 3);
+
+  const persuasionHooks = [...base.persuasionHooks];
+  if (honour >= 75 && !persuasionHooks.includes('open_oath_accountability')) {
+    persuasionHooks.push('open_oath_accountability');
+  } else if (pragmatism >= 75 && !persuasionHooks.includes('measurable_winter_return')) {
+    persuasionHooks.push('measurable_winter_return');
+  }
+
+  const reactionTriggers = {
+    praise: {
+      ...base.triggers.praise,
+      trust: (cynicism >= 68 || paranoia >= 68) ? Math.min(0, base.triggers.praise.trust - 1) : base.triggers.praise.trust,
+      resentment: (cynicism >= 72 || paranoia >= 72) ? Math.max(1, base.triggers.praise.resentment) : base.triggers.praise.resentment
+    },
+    disrespect: { ...base.triggers.disrespect },
+    threat: {
+      ...base.triggers.threat,
+      deterrence: Number(p.courage ?? 65) >= 75 ? Math.max(1, base.triggers.threat.deterrence - 1) : base.triggers.threat.deterrence
+    },
+    betrayal: { ...base.triggers.betrayal },
+    evidence: { ...base.triggers.evidence },
+    promise: { ...base.triggers.promise }
+  };
+
+  const conflictingObligations = CHARACTER_CONFLICTING_OBLIGATIONS[character.id]
+    || (ambition >= 75
+      ? `Balancing personal advancement (${custom.politicalGoal || 'securing leverage'}) against house survival through winter.`
+      : `Balancing ${character.polityId ? `${character.polityId.replace(/_/g, ' ')} obligations` : 'regional duty'} against winter scarcity and High Throne pressure.`);
+
+  return {
+    archetype,
+    ideology: base.ideology,
+    negotiationStyle: base.negotiationStyle,
+    authorityStance: base.authorityStance,
+    communicationStyle: custom.voice || base.communicationStyle,
+    persuasionHooks: persuasionHooks.slice(0, 4),
+    moralBoundaries,
+    vulnerabilities: custom.fears || 'Supply collapse or sudden betrayal during winter.',
+    conflictingObligations,
+    reactionTriggers,
+    skepticalOfFlattery: Boolean(cynicism >= 60 || paranoia >= 60 || archetype === 'mercantile' || archetype === 'spymaster' || archetype === 'martial')
+  };
+}
+
 /**
  * Synthesize a complete 24-trait identity profile for any of the 84 cognitive NPCs.
  */
@@ -1506,6 +1704,8 @@ export function getFullCharacterProfile(character, simState = null) {
       : p.cynicism >= 68
         ? 'Dry, skeptical, calculating; probes motives and supply costs before trusting.'
         : 'Measured, grounded feudal speech shaped by regional duty and winter scarcity.';
+
+  const cognitiveIdentity = buildCharacterCognitiveIdentity(profileCharacter, custom);
 
   return {
     ...profileCharacter,
@@ -1537,6 +1737,7 @@ export function getFullCharacterProfile(character, simState = null) {
     },
     knowledgeScope: character.polityId === 'garamov_domain' ? 'Domain & Northern Frontier' : `${character.polityId} & Regional Rumours`,
     politicalProfile: getCharacterPoliticalProfile(character.id),
+    cognitiveIdentity,
     traitCount: 24
   };
 }

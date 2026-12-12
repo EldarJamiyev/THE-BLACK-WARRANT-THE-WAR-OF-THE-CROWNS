@@ -226,20 +226,73 @@ export class CognitiveNPCBrain {
       rec.longTermSummary = `${rec.longTermSummary} [T${rec.turnCount}: ${digest}]`.trim().slice(-3600);
     }
 
+    if (!rec.conversationThread || typeof rec.conversationThread !== 'object') {
+      rec.conversationThread = {
+        activeTopic: '',
+        lastIntent: 'opening',
+        openCounteroffer: null,
+        unresolvedGrievances: [],
+        praiseCountToday: 0,
+        lastPraiseDay: 0,
+        lastTurnDay: day
+      };
+    }
+    rec.conversationThread.lastTurnDay = day;
+
     if (Array.isArray(episodicWrites)) {
+      const existingKeys = new Set(
+        (rec.episodic || [])
+          .filter(e => Math.abs((Number(e.day ?? 1)) - day) <= 2)
+          .map(e => `${String(e.kind || '').toUpperCase()}::${String(e.summary || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').slice(0, 44)}`)
+      );
       for (const ew of episodicWrites.slice(0, 4)) {
         if (!ew?.summary) continue;
+        const cleanSummary = String(ew.summary).slice(0, 220);
+        const normKind = String(ew.kind || 'NOTE').toUpperCase();
+        const dedupeKey = `${normKind}::${cleanSummary.toLowerCase().replace(/[^a-z0-9\s]/g, '').slice(0, 44)}`;
+        if (existingKeys.has(dedupeKey)) continue;
+        existingKeys.add(dedupeKey);
+
         writeNpcEpisodicMemory(this.state, charId, {
           day,
           tick: this.state.livingRealm?.tickCounter || rec.turnCount,
-          kind: String(ew.kind || 'NOTE').toUpperCase(),
+          kind: normKind,
           actorIds: Array.isArray(ew.actorIds) ? ew.actorIds : ['eldar_garamov', charId],
-          summary: String(ew.summary).slice(0, 220),
+          summary: cleanSummary,
           emotionalImpact: Number(ew.emotionalImpact ?? 0),
           salience: Number(ew.salience ?? ew.importance ?? 0.62),
           decayRate: Number(ew.decayRate ?? 0.04),
           tags: Array.isArray(ew.tags) ? ew.tags : ['parley']
         });
+
+        // Consolidate high-salience grievances or recurring themes into durable semantic beliefs
+        const salienceVal = Number(ew.salience ?? ew.importance ?? 0.62);
+        if (salienceVal >= 0.78 || normKind === 'GRIEVANCE' || normKind === 'BETRAYAL') {
+          if (!Array.isArray(rec.semanticMemories)) rec.semanticMemories = [];
+          const beliefType = (normKind === 'GRIEVANCE' || normKind === 'BETRAYAL') ? 'grievance' : 'parley_commitment';
+          const existingSem = rec.semanticMemories.find(
+            sm => sm.beliefType === beliefType && String(sm.summary || '').toLowerCase().slice(0, 40) === cleanSummary.toLowerCase().slice(0, 40)
+          );
+          if (existingSem) {
+            existingSem.evidenceCount = (Number(existingSem.evidenceCount) || 1) + 1;
+            existingSem.day = day;
+            existingSem.salience = Math.min(0.98, Math.max(Number(existingSem.salience || 0.78), salienceVal));
+          } else {
+            rec.semanticMemories.unshift({
+              id: `sem_${beliefType}_d${day}_${rec.turnCount}`,
+              day,
+              category: normKind.toLowerCase(),
+              beliefType,
+              contradicted: normKind === 'BETRAYAL',
+              salience: Math.min(0.96, Math.max(0.76, salienceVal)),
+              confidence: 0.9,
+              evidenceCount: 1,
+              epistemicStatus: 'verified',
+              summary: cleanSummary
+            });
+            if (rec.semanticMemories.length > 24) rec.semanticMemories.length = 24;
+          }
+        }
       }
     }
 
@@ -478,6 +531,15 @@ export class CognitiveNPCBrain {
       rec._archiveIndexedCount = 0;
       rec.longTermSummary = '';
       rec.turnCount = 0;
+      rec.conversationThread = {
+        activeTopic: '',
+        lastIntent: 'opening',
+        openCounteroffer: null,
+        unresolvedGrievances: [],
+        praiseCountToday: 0,
+        lastPraiseDay: 0,
+        lastTurnDay: (this.state.meta?.totalDaysElapsed || 0) + 1
+      };
       return rec;
     }
 
@@ -512,6 +574,15 @@ export class CognitiveNPCBrain {
       _archiveIndexedCount: 0,
       longTermSummary: '',
       turnCount: 0,
+      conversationThread: {
+        activeTopic: '',
+        lastIntent: 'opening',
+        openCounteroffer: null,
+        unresolvedGrievances: [],
+        praiseCountToday: 0,
+        lastPraiseDay: 0,
+        lastTurnDay: (this.state.meta?.totalDaysElapsed || 0) + 1
+      },
       opinionModifiers: [
         {
           label: base?.polityId === 'garamov_domain' ? 'Blackthorne Oath' : 'Initial Diplomatic Stance',
@@ -771,6 +842,158 @@ export class CognitiveNPCBrain {
     const rec = isId ? this.getRecord(charIdOrRec) : (charIdOrRec || {});
     const directed = relOverride || (isId && this.state?.livingRealm ? getDirectedRelationship(this.state, charIdOrRec, 'eldar_garamov') : null);
     return evaluateDiplomaticThresholds(rec, directed || {});
+  }
+
+  /**
+   * Epistemically-filtered bundle of an NPC's active commitments, overdue promises,
+   * broken oaths, unresolved grievances, and current conversation thread.
+   */
+  getActiveCommitmentsAndGrievances(charId) {
+    const rec = this.getRecord(charId);
+    const currentDay = (this.state.meta?.totalDaysElapsed || 0) + 1;
+    const ep = getNpcEpistemicView(this.state, charId, currentDay);
+    const knownSecretIds = new Set((ep?.knownSecrets || []).map(s => s.eventId).filter(Boolean));
+    const ledger = this.getPromiseLedger(charId, currentDay);
+    const activeGrievances = (rec.episodic || [])
+      .filter(m => this._isSecretMemoryAllowed(m, charId, knownSecretIds, currentDay))
+      .filter(m => {
+        const k = String(m.kind || '').toUpperCase();
+        return !m.resolved && (k === 'GRIEVANCE' || k === 'BETRAYAL' || k === 'BROKEN_PROMISE' || Number(m.emotionalImpact ?? 0) <= -0.45);
+      })
+      .slice(0, 4)
+      .map(m => ({
+        day: Number(m.day ?? 1),
+        kind: String(m.kind || 'GRIEVANCE').toUpperCase(),
+        summary: String(m.summary || '').slice(0, 160)
+      }));
+
+    const thread = rec.conversationThread && typeof rec.conversationThread === 'object'
+      ? rec.conversationThread
+      : { activeTopic: '', lastIntent: 'opening', openCounteroffer: null, unresolvedGrievances: [], praiseCountToday: 0, lastPraiseDay: 0, lastTurnDay: currentDay };
+
+    return {
+      overduePromises: ledger.overdue,
+      activePromises: ledger.active,
+      brokenOaths: ledger.broken,
+      fulfilledPromises: ledger.fulfilled,
+      activeGrievances,
+      openCounteroffer: thread.openCounteroffer || null,
+      activeTopic: thread.activeTopic || '',
+      lastIntent: thread.lastIntent || 'opening',
+      recentTurns: (rec.shortTerm || []).slice(-6)
+    };
+  }
+
+  /**
+   * Classify a player's utterance against this character's cognitiveIdentity reaction triggers,
+   * enforce anti-flattery / earned-trust discipline, and detect explicit promises or grievances.
+   */
+  evaluateReactionToUtterance(charId, playerText = '', { stanceId = 'sovereign_law', attachedEvidenceCount = 0, currentDay = null } = {}) {
+    const character = this.getCharacter(charId);
+    const rec = this.getRecord(charId);
+    const day = Number.isFinite(Number(currentDay)) ? Number(currentDay) : ((this.state.meta?.totalDaysElapsed || 0) + 1);
+    const cog = character?.cognitiveIdentity || {};
+    const triggers = cog.reactionTriggers || {};
+    const raw = String(playerText || '').trim();
+    const low = raw.toLowerCase();
+
+    if (!rec.conversationThread || typeof rec.conversationThread !== 'object') {
+      rec.conversationThread = {
+        activeTopic: '',
+        lastIntent: 'opening',
+        openCounteroffer: null,
+        unresolvedGrievances: [],
+        praiseCountToday: 0,
+        lastPraiseDay: 0,
+        lastTurnDay: day
+      };
+    }
+    const thread = rec.conversationThread;
+    if (thread.lastPraiseDay !== day) {
+      thread.lastPraiseDay = day;
+      thread.praiseCountToday = 0;
+    }
+
+    const hasDisrespect = /\b(fool|coward|weak|pathetic|idiot|beggar|dog|traitor|worthless|shut up|kneel|grovel|incompetent|liar)\b/.test(low);
+    const hasThreat = /\b(burn|hang|execute|crush|destroy|slaughter|blade at your throat|seize your|march on your|raze|kill you|threaten)\b/.test(low) || stanceId === 'black_warrant';
+    const hasBetrayalRef = /\b(break our pact|void the treaty|abandon you|rescind my oath|break my word)\b/.test(low);
+    const hasPromise = /\b(i promise|i swear|you have my word|i pledge|on my honour|i guarantee|by day \d+)\b/.test(low);
+    const hasEvidenceAppeal = attachedEvidenceCount > 0 || /\b(seal|charter|ledger|proof|evidence|witness|tally|compact|documented)\b/.test(low);
+    const hasSubstance = /\b(grain|silver|toll|wagon|convoy|elector|valedorn|garrison|frontier|treaty|pact|winter|iron|coalition|cassian|monolith|audit|relief|escort|bridge|border|supply)\b/.test(low) || attachedEvidenceCount > 0;
+    const hasPraise = /\b(wonderful|brilliant|magnificent|wise|admire|flatter|greatest|splendid|finest|dear friend|you are the best|truly noble|generous soul|charming)\b/.test(low);
+    const isHollowFlattery = hasPraise && !hasSubstance && !hasPromise && !hasEvidenceAppeal;
+    const hasGrievanceRedress = /\b(apologize|regret|make amends|repay|compensate|restore|honour my word|fulfill|deliver the)\b/.test(low);
+
+    let intent = 'strategic_inquiry';
+    let triggerKey = null;
+    let flatteryRejected = false;
+    let promiseCandidate = null;
+    let grievanceNote = null;
+
+    if (hasBetrayalRef) {
+      intent = 'betrayal';
+      triggerKey = 'betrayal';
+      grievanceNote = `Eldar threatened or declared a breach of pledged terms: "${raw.slice(0, 110)}"`;
+    } else if (hasDisrespect) {
+      intent = 'disrespect';
+      triggerKey = 'disrespect';
+      grievanceNote = `Eldar spoke with open disrespect in parley: "${raw.slice(0, 110)}"`;
+    } else if (hasThreat) {
+      intent = 'threat';
+      triggerKey = 'threat';
+      if (cog.archetype !== 'martial') {
+        grievanceNote = `Eldar used overt intimidation during parley: "${raw.slice(0, 110)}"`;
+      }
+    } else if (isHollowFlattery) {
+      intent = 'hollow_flattery';
+      triggerKey = 'praise';
+      thread.praiseCountToday = (thread.praiseCountToday || 0) + 1;
+      flatteryRejected = Boolean(cog.skepticalOfFlattery || thread.praiseCountToday >= 2);
+    } else if (hasPromise) {
+      intent = 'promise_offer';
+      triggerKey = 'promise';
+      const dueMatch = low.match(/by day\s+(\d+)/i);
+      const dueDay = dueMatch ? Number(dueMatch[1]) : (day + 10);
+      promiseCandidate = {
+        summary: raw.slice(0, 180),
+        dueDay: Math.max(day + 1, dueDay),
+        category: hasSubstance ? 'diplomatic_pledge' : 'oath',
+        stakes: cog.vulnerabilities || 'Winter standing between courts'
+      };
+    } else if (hasEvidenceAppeal) {
+      intent = 'evidence_appeal';
+      triggerKey = 'evidence';
+    } else if (hasGrievanceRedress) {
+      intent = 'grievance_redress';
+      triggerKey = 'evidence';
+    }
+
+    const trig = triggerKey && triggers[triggerKey] ? triggers[triggerKey] : null;
+    const deltas = {
+      trust: trig ? Number(trig.trust || 0) : 0,
+      standing: trig ? Number(trig.standing || 0) : 0,
+      deterrence: trig ? Number(trig.deterrence || 0) : 0,
+      resentment: trig ? Number(trig.resentment || 0) : 0
+    };
+
+    if (flatteryRejected) {
+      deltas.trust = Math.min(0, deltas.trust);
+      deltas.standing = Math.min(0, deltas.standing);
+      if (thread.praiseCountToday >= 2) {
+        deltas.resentment = Math.max(1, deltas.resentment + 1);
+      }
+    }
+
+    return {
+      intent,
+      archetype: cog.archetype || 'diplomat',
+      negotiationStyle: cog.negotiationStyle || 'oath_and_precedent',
+      reactionNote: trig?.note || '',
+      flatteryRejected,
+      deltas,
+      promiseCandidate,
+      grievanceNote
+    };
   }
 }
 

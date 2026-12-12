@@ -860,6 +860,10 @@ export function computeHostileBlockedNodesForPolity(state, graph, polityId = 'ga
 
 function computeDistanceKm(graph, fromNodeId, toNodeId) {
   if (!fromNodeId || !toNodeId || fromNodeId === toNodeId) return 0;
+  if (graph && typeof graph.getStaticDistanceKm === 'function') {
+    const km = graph.getStaticDistanceKm(fromNodeId, toNodeId);
+    if (Number.isFinite(km)) return Math.round(km);
+  }
   if (graph && typeof graph.findPath === 'function') {
     const res = graph.findPath(fromNodeId, toNodeId, { hasDomainPermit: true, forceViolation: true });
     if (res && Number.isFinite(res.totalKm)) return Math.round(res.totalKm);
@@ -2136,6 +2140,20 @@ export function queueEpistemicEvent(state, graph, {
     return 0;
   }
 
+  const normalizedSummary = String(summary).slice(0, 220);
+  const resolvedEventId = eventId || `ev_manual_${tick}`;
+  const existingPendingNpcs = new Set();
+  for (let i = 0; i < lr.pendingDispatches.length; i++) {
+    const d = lr.pendingDispatches[i];
+    if (
+      d.kind === kind &&
+      d.payload?.eventId === resolvedEventId &&
+      d.payload?.summary === normalizedSummary
+    ) {
+      existingPendingNpcs.add(d.npcId);
+    }
+  }
+
   let queuedCount = 0;
   for (const npcId of validRecipients) {
     const agent = lr.npcAgents[npcId];
@@ -2146,8 +2164,8 @@ export function queueEpistemicEvent(state, graph, {
 
     const payload = {
       id: `epk_${eventId || tick}_${npcId}_${kind}`,
-      eventId: eventId || `ev_manual_${tick}`,
-      summary: String(summary).slice(0, 220),
+      eventId: resolvedEventId,
+      summary: normalizedSummary,
       source,
       tick,
       day: currentDay + travelDays,
@@ -2158,24 +2176,17 @@ export function queueEpistemicEvent(state, graph, {
 
     if (travelDays === 0) {
       deliverEpistemicItem(state, npcId, kind, payload);
-    } else {
-      const duplicatePending = lr.pendingDispatches.some(d =>
-        d.npcId === npcId &&
-        d.kind === kind &&
-        d.payload?.eventId === payload.eventId &&
-        d.payload?.summary === payload.summary
-      );
-      if (!duplicatePending) {
-        lr.pendingDispatches.push({
-          id: `disp_${payload.id}`,
-          npcId,
-          kind,
-          deliverOnDay: currentDay + travelDays,
-          distanceKm: distKm,
-          payload
-        });
-        queuedCount++;
-      }
+    } else if (!existingPendingNpcs.has(npcId)) {
+      existingPendingNpcs.add(npcId);
+      lr.pendingDispatches.push({
+        id: `disp_${payload.id}`,
+        npcId,
+        kind,
+        deliverOnDay: currentDay + travelDays,
+        distanceKm: distKm,
+        payload
+      });
+      queuedCount++;
     }
   }
   // Cap dispatch queue while preserving earliest-due dispatches in flight
@@ -3159,6 +3170,18 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
   const emittedEvents = [];
   const agents = Object.values(lr.npcAgents);
 
+  // Pre-index non-Eldar outgoing directed relationships once per pass (avoids O(agents * edges) inner scans)
+  const outgoingByFromId = new Map();
+  for (const edge of Object.values(lr.directedRelationships || {})) {
+    if (!edge || edge.toId === 'eldar_garamov') continue;
+    let bucket = outgoingByFromId.get(edge.fromId);
+    if (!bucket) {
+      bucket = [];
+      outgoingByFromId.set(edge.fromId, bucket);
+    }
+    bucket.push(edge);
+  }
+
   for (let i = 0; i < agents.length; i++) {
     const agent = agents[i];
     // Evaluate each agent every 5 days (staggered by index) so 30-50 tick runs produce crisp emergent decisions
@@ -3422,7 +3445,7 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
     }
 
     // Action 6: PRESSURE_RIVAL_COURT (inter-NPC court rivalry / continental tension independent of Eldar)
-    const outgoingEdges = Object.values(lr.directedRelationships).filter(e => e.fromId === agent.id && e.toId !== 'eldar_garamov');
+    const outgoingEdges = outgoingByFromId.get(agent.id) || [];
     const topRivalEdge = outgoingEdges
       .filter(e => (e.rivalry ?? 0) >= 52 && !isEventOnCooldown(state, `npc_rival_${agent.id}_${e.toId}`))
       .sort((a, b) => (b.rivalry ?? 0) - (a.rivalry ?? 0))[0] || null;
@@ -3774,6 +3797,10 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
           delta: spec.rivalryDelta,
           decayPerMonth: 1
         });
+        const polPosture = state.politics?.factionPostures?.[agent.polityId];
+        if (polPosture) {
+          polPosture.marketModifier = Math.round(clamp((polPosture.marketModifier ?? 0) - 2.5, -12, 14) * 100) / 100;
+        }
       }
     } else if (chosen.type === 'PROPOSE_PACT') {
       // Proposals enter 'pending_response' — NEVER silently marked 'active' without acceptance
@@ -3877,6 +3904,10 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
       if (emitted && localSettlement) {
         localSettlement.garrisonReadiness = clamp((localSettlement.garrisonReadiness ?? 80) + spec.readinessDelta, 0, 100);
         localSettlement.unrest = clamp((localSettlement.unrest ?? 0) + spec.unrestDelta, 0, 100);
+        const polPosture = state.politics?.factionPostures?.[agent.polityId];
+        if (polPosture && Number.isFinite(polPosture.readiness)) {
+          polPosture.readiness = Math.round(clamp(polPosture.readiness + 0.02, 0.2, 1.0) * 1000) / 1000;
+        }
       }
     } else if (chosen.type === 'DEMAND_LEVERAGE') {
       const spec = AUTONOMOUS_ACTION_EFFECT_SPECS.DEMAND_LEVERAGE;
@@ -4017,6 +4048,23 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
       };
       const actionModel = chosen.outcome || evaluateActionOutcomeModel(chosen.type, chosen.targetId || null);
       const chosenTargetChar = chosen.targetId ? getAuthoritativeCharacter(chosen.targetId) : null;
+      const decisionProvenance = {
+        actorId: agent.id,
+        polityId: agent.polityId,
+        decisionId: chosen.type,
+        label: emitted.title || chosen.type,
+        motivatingConditions: Array.isArray(chosen.factors) ? chosen.factors : [],
+        resourcesConsumed: resourceImpactByAction[chosen.type] || 'neutral',
+        stateAffected: Array.isArray(emitted.stateMutations) ? emitted.stateMutations : [],
+        consequences: actionSummary,
+        executedDay: currentDay,
+        executedHour: state.meta?.totalHoursElapsed || 0,
+        causalEventId: emitted.id,
+        epistemicDelivery: 'courier_queued'
+      };
+      if (agent.actionHistory.length > 0) {
+        agent.actionHistory[agent.actionHistory.length - 1].provenance = decisionProvenance;
+      }
       agent.lastDecisionReasoning = {
         actionType: chosen.type,
         chosenAction: chosen.type,
@@ -4045,6 +4093,7 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         },
         resourceContext,
         expectedConsequence: expectedConsequenceByAction[chosen.type] || actionSummary,
+        provenance: decisionProvenance,
         consideredCandidates: candidates.map(c => ({
           actionType: c.type,
           baseScore: c.baseScore,
@@ -6099,6 +6148,18 @@ export function migrateSaveStateToV4(parsed, graph) {
   }
 
   parsed.politics = parsed.politics || {};
+  if (!Array.isArray(parsed.politics.polityActionLog)) parsed.politics.polityActionLog = [];
+  if (!parsed.politics.factionPostures || typeof parsed.politics.factionPostures !== 'object') {
+    parsed.politics.factionPostures = {};
+  }
+  if (parsed.npcMemories && typeof parsed.npcMemories === 'object') {
+    for (const rec of Object.values(parsed.npcMemories)) {
+      if (!rec || typeof rec !== 'object' || !rec.conversationThread || typeof rec.conversationThread !== 'object') continue;
+      if (!Array.isArray(rec.conversationThread.unresolvedGrievances)) {
+        rec.conversationThread.unresolvedGrievances = [];
+      }
+    }
+  }
   ensureCassianInquiryState(parsed);
   ensureVeyraGrainCrisisState(parsed);
   if (parsed.dynasty?.regency) {

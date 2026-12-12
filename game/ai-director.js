@@ -13,6 +13,8 @@ import { MARCH_RATES_KM_DAY } from './logistics.js';
 import {
   appendCausalEvent,
   computeHostileBlockedNodesForPolity,
+  findEligibleCausalParent,
+  getDirectedRelationship,
   queueEpistemicEvent,
   resolvePartyLocation
 } from './living-realm.js';
@@ -1210,15 +1212,18 @@ export function tickDailyFactionAI(state, graph, rng) {
   }
 
   const regionMetricsByPolity = {};
+  const regionIdsByPolity = {};
   if (expanded && Array.isArray(expanded.regions)) {
     for (const reg of expanded.regions) {
       if (!regionMetricsByPolity[reg.polityId]) {
         regionMetricsByPolity[reg.polityId] = { stabSum: 0, mktSum: 0, count: 0 };
+        regionIdsByPolity[reg.polityId] = [];
       }
       const bucket = regionMetricsByPolity[reg.polityId];
       bucket.stabSum += Number(we?.regionalStability?.[reg.id] ?? 72);
       bucket.mktSum += Number(we?.regionalMarketAccess?.[reg.id] ?? 68);
       bucket.count++;
+      regionIdsByPolity[reg.polityId].push(reg.id);
     }
   }
 
@@ -1277,6 +1282,13 @@ export function tickDailyFactionAI(state, graph, rng) {
     const shouldAct = currentDay >= (posture.cooldownUntilDay || 0) || acuteCrisis;
 
     if (shouldAct) {
+      const rulerRel = pol.rulerId && pol.id !== 'garamov_domain' && state.livingRealm
+        ? getDirectedRelationship(state, pol.rulerId, 'eldar_garamov')
+        : null;
+      const eldarTrust = rulerRel ? Math.round(rulerRel.trust ?? 50) : 50;
+      const eldarRivalry = rulerRel ? Math.round(rulerRel.rivalry ?? 15) : 15;
+      const betrayedByEldar = Boolean(rulerRel?.betrayalMemory?.count > 0);
+
       const ctx = {
         day: currentDay,
         isWinter,
@@ -1289,35 +1301,64 @@ export function tickDailyFactionAI(state, graph, rng) {
         tradeDisruption,
         hasSiege,
         legitimacy: polPolit?.legitimacy ?? 72,
-        warExhaustion: polPolit?.warExhaustion ?? 15
+        warExhaustion: polPolit?.warExhaustion ?? 15,
+        eldarTrust,
+        eldarRivalry,
+        betrayedByEldar
       };
       const decision = evaluatePolityStrategicDecision(pol.id, posture, ctx, rng);
       const act = decision.selected;
       const targetId = act.targetNodeId || profile.capitalNodeId;
       const spentSM = pol.id === 'garamov_domain' ? 0 : Math.min(posture.treasuryReserve, act.treasuryCost || 0);
+      const stateAffected = [];
 
       // Apply authoritative state mutations
       if (pol.id !== 'garamov_domain') {
         posture.treasuryReserve = Math.max(0, posture.treasuryReserve - spentSM);
+        if (spentSM > 0) stateAffected.push(`polity(${pol.id}).treasuryReserve:-${spentSM}SM`);
         if (act.grainDelta) {
           posture.grainWeeks = Math.round(Math.max(3, Math.min(30, posture.grainWeeks + act.grainDelta)) * 100) / 100;
+          stateAffected.push(`polity(${pol.id}).grainWeeks:${act.grainDelta > 0 ? '+' : ''}${act.grainDelta}`);
         }
       }
       if (act.readinessDelta) {
         posture.readiness = Math.round(Math.max(0.20, Math.min(1.0, posture.readiness + act.readinessDelta)) * 1000) / 1000;
+        stateAffected.push(`polity(${pol.id}).readiness:${act.readinessDelta > 0 ? '+' : ''}${act.readinessDelta}`);
       }
       if (act.marketBoost) {
         posture.marketModifier = Math.round(Math.max(-12, Math.min(14, posture.marketModifier + act.marketBoost * 0.55)) * 100) / 100;
+        stateAffected.push(`polity(${pol.id}).marketModifier:${posture.marketModifier}`);
       }
       if (act.stabilityDelta) {
         posture.stabilityModifier = Math.round(Math.max(-10, Math.min(12, posture.stabilityModifier + act.stabilityDelta * 0.5)) * 100) / 100;
         posture.stability = Math.max(18, Math.min(98, Math.round(avgStability + posture.stabilityModifier)));
+        stateAffected.push(`polity(${pol.id}).stability:${posture.stability}`);
       }
       if (act.diplomaticDelta) {
         posture.diplomaticLeverage = Math.max(15, Math.min(95, Math.round(posture.diplomaticLeverage + act.diplomaticDelta)));
+        stateAffected.push(`polity(${pol.id}).diplomaticLeverage:${posture.diplomaticLeverage}`);
       }
       if (polPolit && act.legitimacyDelta) {
         polPolit.legitimacy = Math.max(20, Math.min(96, Math.round((polPolit.legitimacy ?? 72) + act.legitimacyDelta)));
+        stateAffected.push(`polityPolitics(${pol.id}).legitimacy:${polPolit.legitimacy}`);
+      }
+
+      // Cross-system regional propagation: bounded stability & market access adjustments in the acting polity's regions
+      const ownedRegionIds = regionIdsByPolity[pol.id] || [];
+      if (we && ownedRegionIds.length > 0 && (act.stabilityDelta || act.marketBoost)) {
+        const regStabStep = act.stabilityDelta ? Math.max(-3, Math.min(3, Math.round(act.stabilityDelta * 0.4))) : 0;
+        const regMktStep = act.marketBoost ? Math.max(-3, Math.min(4, Math.round(act.marketBoost * 0.35))) : 0;
+        for (let ri = 0; ri < ownedRegionIds.length; ri++) {
+          const rid = ownedRegionIds[ri];
+          if (regStabStep && we.regionalStability && Number.isFinite(we.regionalStability[rid])) {
+            we.regionalStability[rid] = Math.max(15, Math.min(98, Math.round(we.regionalStability[rid] + regStabStep)));
+          }
+          if (regMktStep && we.regionalMarketAccess && Number.isFinite(we.regionalMarketAccess[rid])) {
+            we.regionalMarketAccess[rid] = Math.max(15, Math.min(98, Math.round(we.regionalMarketAccess[rid] + regMktStep)));
+          }
+        }
+        if (regStabStep) stateAffected.push(`worldExpansion.regionalStability(${pol.id}):${regStabStep > 0 ? '+' : ''}${regStabStep}`);
+        if (regMktStep) stateAffected.push(`worldExpansion.regionalMarketAccess(${pol.id}):${regMktStep > 0 ? '+' : ''}${regMktStep}`);
       }
 
       const cdDays = Math.max(2, act.cooldownDays || 4);
@@ -1336,21 +1377,37 @@ export function tickDailyFactionAI(state, graph, rng) {
         marketModifier: posture.marketModifier,
         stabilityModifier: posture.stabilityModifier
       };
+      const motivatingConditions = [
+        isDeepWinter ? 'deep_winter_pressure' : (isWinter ? 'winter_season' : 'autumn_preparation'),
+        ctx.grainWeeks < 12 ? `low_grain_reserves:${ctx.grainWeeks}w` : null,
+        tradeDisruption > 0 ? `trade_disruption:${tradeDisruption}` : null,
+        hasSiege ? 'active_siege_emergency' : null,
+        avgStability < 65 ? `low_regional_stability:${Math.round(avgStability)}` : null,
+        betrayedByEldar ? 'eldar_oath_breach_strain' : (eldarRivalry >= 55 ? `high_rivalry_eldar:${eldarRivalry}` : null)
+      ].filter(Boolean);
+
       const outcomeSummary = `${pol.shortName || pol.name} executed ${act.label} (readiness ${Math.round(posture.readiness * 100)}%, grain ${posture.grainWeeks}w).`;
       posture.lastOutcome = outcomeSummary;
 
       // Workstream D: Propagate significant great-power decisions into Causal DAG & Epistemic Courier Layer
       let causalEventId = null;
+      let epistemicQueued = false;
       if (act.significant && state.livingRealm && !decision.fallback) {
         const targetNode = graph?.getNode?.(targetId);
         const targetLabel = targetNode?.name || targetId;
+        const parentEv = findEligibleCausalParent(state, {
+          entities: [pol.id, targetId, pol.rulerId].filter(Boolean),
+          maxAgeDays: 30
+        });
         const ev = appendCausalEvent(state, graph, {
           type: 'POLITY_STRATEGIC_ACTION',
           title: `${pol.shortName || pol.name}: ${act.label}`,
           summary: `${pol.name} committed ${spentSM.toLocaleString('en-US')} SM at ${targetLabel} (${act.category}). Grain reserve ${posture.grainWeeks}w; readiness ${Math.round(posture.readiness * 100)}%.`,
+          causeEventId: parentEv?.id || null,
           primaryEntityId: pol.id,
-          affectedEntities: [pol.id, targetId],
+          affectedEntities: [pol.id, targetId, ...(pol.rulerId ? [pol.rulerId] : [])],
           affectedDomains: ['politics', act.category === 'military' ? 'military' : 'economy'],
+          stateMutations: stateAffected.slice(0, 6),
           cooldownKey: `polity_act_${pol.id}_${act.id}`
         });
         if (ev?.id) {
@@ -1364,6 +1421,7 @@ export function tickDailyFactionAI(state, graph, rng) {
             confidence: 0.88,
             tags: ['geopolitics', pol.id, act.category]
           });
+          epistemicQueued = true;
           if (!state.worldEvents) state.worldEvents = [];
           state.worldEvents.unshift({
             id: `wev_d${currentDay}_${pol.id}_${posture.actionCount}`,
@@ -1380,10 +1438,28 @@ export function tickDailyFactionAI(state, graph, rng) {
         }
       }
 
+      const provenance = {
+        actorId: pol.rulerId || pol.id,
+        polityId: pol.id,
+        decisionId: act.id,
+        label: act.label,
+        category: act.category,
+        motivatingConditions,
+        resourcesConsumed: { treasurySM: spentSM },
+        stateAffected,
+        consequences: outcomeSummary,
+        executedDay: currentDay,
+        executedHour: state.meta?.totalHoursElapsed || 0,
+        causalEventId,
+        epistemicDelivery: epistemicQueued ? 'courier_queued' : 'local_only'
+      };
+      posture.lastProvenance = provenance;
+
       state.politics.polityActionLog.unshift({
         id: `pact_d${currentDay}_${pol.id}_${posture.actionCount}`,
         day: currentDay,
         polityId: pol.id,
+        actorId: pol.rulerId || pol.id,
         actionId: act.id,
         label: act.label,
         category: act.category,
@@ -1394,11 +1470,16 @@ export function tickDailyFactionAI(state, graph, rng) {
           grainWeeksBefore: ctx.grainWeeks,
           tradeDisruption,
           hasSiege,
+          eldarTrust,
+          eldarRivalry,
           fallback: decision.fallback
         },
+        motivatingConditions,
         resourcesConsumed: { treasurySM: spentSM },
+        stateAffected,
         stateChanges,
         causalEventId,
+        provenance,
         outcome: outcomeSummary
       });
       if (state.politics.polityActionLog.length > 90) {

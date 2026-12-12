@@ -308,6 +308,7 @@ export class ProvinceGraph {
     this.canonicalEdgeCount = 0;
     this.generatedEdgeCount = 0;
     this.dailyPathCache = new Map();
+    this._staticDistanceMaps = new Map();
 
     // 1. Register all 120 Canonical Settlements + ~960 Generated Navigable Strategic Locations
     const navList = expanded?.allNavigableLocations || CANON_SETTLEMENTS;
@@ -610,6 +611,61 @@ export class ProvinceGraph {
       this.dailyPathCache.set(cacheKey, null);
     }
     return null;
+  }
+
+  /**
+   * Single-source Dijkstra cached static distance (km) along the exact same
+   * minimum-effective-cost route as `findPath(start, goal, { hasDomainPermit: true, forceViolation: true })`.
+   * Eliminates repeated per-NPC A* queries during epistemic dispatch broadcasts.
+   */
+  getStaticDistanceKm(rawStartId, rawGoalId) {
+    const startId = this.nodes.has(rawStartId) ? rawStartId : resolveLocationId(rawStartId);
+    const goalId = this.nodes.has(rawGoalId) ? rawGoalId : resolveLocationId(rawGoalId);
+    if (!this.nodes.has(startId) || !this.nodes.has(goalId)) return null;
+    if (startId === goalId) return 0;
+
+    let kmMap = this._staticDistanceMaps.get(startId);
+    if (!kmMap) {
+      const openHeap = new MinHeap();
+      const closed = new Set();
+      const gScore = new Map([[startId, 0]]);
+      kmMap = new Map([[startId, 0]]);
+      openHeap.push(startId, 0);
+
+      while (openHeap.size > 0) {
+        const top = openHeap.pop();
+        const current = top.id;
+        if (closed.has(current)) continue;
+        closed.add(current);
+
+        const currG = gScore.get(current);
+        const currKm = kmMap.get(current);
+        const neighbors = this.adj.get(current) || [];
+        for (let i = 0; i < neighbors.length; i++) {
+          const edge = neighbors[i];
+          if (edge.sealed) continue;
+          const nextId = edge.target;
+          if (closed.has(nextId)) continue;
+          const stepCost = this.computeEdgeStepCost(edge, {});
+          const tentativeG = currG + stepCost;
+          const prevBestG = gScore.get(nextId);
+          if (prevBestG === undefined || tentativeG < prevBestG) {
+            gScore.set(nextId, tentativeG);
+            kmMap.set(nextId, currKm + edge.distanceKm);
+            openHeap.push(nextId, tentativeG);
+          }
+        }
+      }
+
+      if (this._staticDistanceMaps.size >= 128) {
+        const oldestKey = this._staticDistanceMaps.keys().next().value;
+        this._staticDistanceMaps.delete(oldestKey);
+      }
+      this._staticDistanceMaps.set(startId, kmMap);
+    }
+
+    const totalKm = kmMap.get(goalId);
+    return Number.isFinite(totalKm) ? totalKm : null;
   }
 
   /**

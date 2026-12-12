@@ -20,6 +20,8 @@ import {
 } from '../canon-data.js';
 import {
   ALL_COGNITIVE_NPCS,
+  VOICE_PROFILES,
+  buildCharacterCognitiveIdentity,
   getAuthoritativeCharacter,
   getCharacterCapabilities
 } from '../npc-dossiers.js';
@@ -1156,6 +1158,8 @@ export function selectCharacterDossier(sim, characterId) {
         day: agent.lastActionDay || currentDay,
         label: agent.lastAction,
         detail: detailParts.join(' · '),
+        provenance: dr?.provenance || null,
+        eventId: dr?.eventId || null,
         source: 'Autonomous Decision'
       });
     } else if (agent?.lastDecisionReasoning?.actionType === 'WAIT_AND_OBSERVE') {
@@ -1164,19 +1168,35 @@ export function selectCharacterDossier(sim, characterId) {
         day: dr.day || currentDay,
         label: `Held council (${String(dr.restraintReason || 'observing').replace(/_/g, ' ')})`,
         detail: dr.expectedConsequence || '',
+        provenance: null,
         source: 'Autonomous Restraint'
+      });
+    }
+    const polityActionsForActor = (s?.politics?.polityActionLog || [])
+      .filter(entry => entry && (entry.actorId === characterId || (pol?.rulerId === characterId && entry.polityId === character.polityId)))
+      .slice(0, 3);
+    for (const pa of polityActionsForActor) {
+      recentDecisions.push({
+        day: pa.day || currentDay,
+        label: pa.label,
+        detail: pa.outcome || '',
+        eventId: pa.causalEventId || null,
+        provenance: pa.provenance || null,
+        source: 'Polity Strategy'
       });
     }
     for (const ev of (lr?.causalEvents || []).slice().reverse()) {
       if ((ev.day || 1) > currentDay) continue;
       if ((ev.affectedEntities || []).includes(characterId) || (ev.summary || '').toLowerCase().includes(character.name.toLowerCase())) {
-        recentDecisions.push({
-          day: ev.day,
-          label: ev.title,
-          detail: ev.summary,
-          eventId: ev.id,
-          source: 'Causal Chronicle'
-        });
+        if (!recentDecisions.some(d => d.eventId && d.eventId === ev.id)) {
+          recentDecisions.push({
+            day: ev.day,
+            label: ev.title,
+            detail: ev.summary,
+            eventId: ev.id,
+            source: 'Causal Chronicle'
+          });
+        }
       }
       if (recentDecisions.length >= 6) break;
     }
@@ -1325,6 +1345,26 @@ export function selectCharacterDossier(sim, characterId) {
       }
     };
 
+    const customVoice = VOICE_PROFILES[character.id] || {};
+    const cognitiveIdentity = buildCharacterCognitiveIdentity(character, customVoice);
+    const activePromises = visibleEpisodic
+      .filter(m => String(m.kind || '').toUpperCase() === 'PROMISE' && !m.resolved)
+      .slice(0, 3)
+      .map(m => ({
+        day: Number(m.day ?? 1),
+        dueDay: Number.isFinite(Number(m.dueDay)) ? Number(m.dueDay) : null,
+        overdue: Number.isFinite(Number(m.dueDay)) && currentDay > Number(m.dueDay),
+        summary: String(m.summary || '').slice(0, 140)
+      }));
+    const activeGrievances = visibleEpisodic
+      .filter(m => !m.resolved && ['GRIEVANCE', 'BETRAYAL', 'BROKEN_PROMISE'].includes(String(m.kind || '').toUpperCase()))
+      .slice(0, 3)
+      .map(m => ({
+        day: Number(m.day ?? 1),
+        kind: String(m.kind || 'GRIEVANCE').toUpperCase(),
+        summary: String(m.summary || '').slice(0, 140)
+      }));
+
     return {
       available: true,
       id: character.id,
@@ -1341,6 +1381,12 @@ export function selectCharacterDossier(sim, characterId) {
       biography: character.biography || null,
       lifeChronology: character.lifeChronology || character.biography?.chronology || null,
       voiceProfile,
+      cognitiveIdentity,
+      commitments: {
+        activePromises,
+        activeGrievances,
+        openCounteroffer: memRec?.conversationThread?.openCounteroffer || null
+      },
       traits,
       ambitions,
       leverageScore: agent?.leverageScore ?? null,

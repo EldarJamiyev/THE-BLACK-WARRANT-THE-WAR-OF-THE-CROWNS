@@ -953,25 +953,72 @@ async function main() {
       throw new Error(`Unified Archive World Atlas verification failed: ${JSON.stringify(atlasCheck)}`);
     }
 
-    // 4. Peak-State v6 Landing Lore Glossary Drawer & Unified 1,080 Strategic World Check
+    // 4. Peak-State Landing Lore Glossary Drawer Full 11-Step E2E Lifecycle
     await cdp.send('Page.navigate', { url: `http://127.0.0.1:${TEST_PORT}/index.html` });
     await new Promise(r => setTimeout(r, 900));
-    const landingGlossaryCheck = await cdp.eval(`(() => {
-      document.getElementById('openLoreGlossaryBtn')?.click();
+    const landingGlossaryCheck = await cdp.eval(`(async () => {
+      const wait = (ms) => new Promise(res => setTimeout(res, ms));
+      const backdrop = document.getElementById('factionModalBackdrop');
+      const modal = document.getElementById('factionModal');
       const drawer = document.getElementById('loreGlossaryDrawer');
       const search = document.getElementById('loreGlossarySearch');
-      if (search) {
-        search.value = 'Eldar';
-        search.dispatchEvent(new Event('input', { bubbles: true }));
+      const openBtn = document.getElementById('openLoreGlossaryBtn');
+      if (!openBtn || !backdrop || !modal || !drawer || !search) {
+        return { error: 'Missing required landing modal/glossary elements' };
       }
-      const items = document.querySelectorAll('#loreGlossaryList .lore-item').length;
+
+      // 1-4. Open modal backdrop & glossary drawer via button
+      openBtn.click();
+      await wait(120);
+      const modalBackdropOpen = backdrop.classList.contains('open') && backdrop.getAttribute('aria-hidden') === 'false';
+      const modalVisible = modal.getBoundingClientRect().width > 200 && modal.getBoundingClientRect().height > 200;
+      const drawerOpen = drawer.classList.contains('open') && drawer.getAttribute('aria-hidden') === 'false';
+
+      // 5-6. Search "Eldar" and verify matching canonical entries render in #loreIndexList .lore-item-btn
+      search.value = 'Eldar';
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+      await wait(100);
+      const itemEls = Array.from(document.querySelectorAll('#loreIndexList .lore-item-btn'));
+      const itemsFound = itemEls.length;
+
+      // 7-8. Select first entry and verify canonical content appears in #loreReaderPane
+      if (itemEls[0]) itemEls[0].click();
+      await wait(100);
+      const readerHeading = (document.querySelector('#loreReaderPane h4')?.textContent || '').trim();
+      const readerBody = (document.querySelector('#loreReaderPane')?.textContent || '').trim();
+      const readerPopulated = readerHeading.length > 2 && readerBody.length > 40 && /Eldar|Garamov|Black Warrant|Blackthorne/i.test(readerBody);
+
+      // 9. Close glossary drawer
+      document.getElementById('closeLoreDrawerBtn')?.click();
+      await wait(120);
+      const drawerClosedAfterHide = !drawer.classList.contains('open') && drawer.getAttribute('aria-hidden') === 'true';
+
+      // 10-11. Close faction modal and verify clean original state
+      document.getElementById('closeFactionModalBtn')?.click();
+      await wait(120);
+      const modalClosedAfterClose = !backdrop.classList.contains('open') && backdrop.getAttribute('aria-hidden') === 'true';
+
       return {
-        modalOpen: document.getElementById('factionModal')?.classList.contains('open') || false,
-        drawerOpen: drawer?.classList.contains('open') || false,
-        itemsFound: items
+        modalBackdropOpen,
+        modalVisible,
+        drawerOpen,
+        itemsFound,
+        readerHeading,
+        readerPopulated,
+        drawerClosedAfterHide,
+        modalClosedAfterClose
       };
     })()`);
-    if (!landingGlossaryCheck.modalOpen || !landingGlossaryCheck.drawerOpen || landingGlossaryCheck.itemsFound < 1) {
+    if (
+      landingGlossaryCheck?.error
+      || !landingGlossaryCheck.modalBackdropOpen
+      || !landingGlossaryCheck.modalVisible
+      || !landingGlossaryCheck.drawerOpen
+      || landingGlossaryCheck.itemsFound < 1
+      || !landingGlossaryCheck.readerPopulated
+      || !landingGlossaryCheck.drawerClosedAfterHide
+      || !landingGlossaryCheck.modalClosedAfterClose
+    ) {
       throw new Error(`Landing Lore Glossary verification failed: ${JSON.stringify(landingGlossaryCheck)}`);
     }
 

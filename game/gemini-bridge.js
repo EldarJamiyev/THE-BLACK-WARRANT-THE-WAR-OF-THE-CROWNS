@@ -14,6 +14,7 @@ import { resolveLocationId } from './canon-data.js';
 import { getChronicleContextForEntity } from './chronicle-book.js';
 import { ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT, ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT } from './eldar-sovereign-canon.js';
 import { evaluateDiplomaticThresholds } from './npc-brain.js';
+import { buildCharacterCognitiveIdentity } from './npc-dossiers.js';
 import {
   getDirectedRelationship,
   getNpcEpistemicView,
@@ -836,6 +837,13 @@ export function buildCognitivePromptPacket({
       personality: resolvedChar?.personality || {},
       traitVector: agentProfile?.traitVector || null,
       voiceProfile: agentProfile?.voiceProfile || null,
+      cognitiveIdentity: resolvedChar?.cognitiveIdentity || buildCharacterCognitiveIdentity(resolvedChar, {
+        toneTag: resolvedChar?.toneTag,
+        voice: resolvedChar?.voice,
+        redLines: resolvedChar?.redLines,
+        fears: resolvedChar?.fears,
+        politicalGoal: resolvedChar?.privateAgenda || resolvedChar?.politicalGoal
+      }),
       activeGoals: (agentProfile?.goalStack || []).slice(0, 3),
       lastAutonomousAction: agentProfile?.lastAction || null,
       lastDecisionReasoning: agentProfile?.lastDecisionReasoning || null,
@@ -863,6 +871,11 @@ export function buildCognitivePromptPacket({
         promiseLedger
       },
       promiseLedger,
+      conversationThread: record?.conversationThread || null,
+      activeGrievances: topEpisodic
+        .filter(e => !e.resolved && ['GRIEVANCE', 'BETRAYAL', 'BROKEN_PROMISE'].includes(String(e.kind || '').toUpperCase()))
+        .slice(0, 3)
+        .map(e => ({ day: Number(e.day ?? 1), kind: String(e.kind || 'GRIEVANCE').toUpperCase(), summary: String(e.summary || '').slice(0, 140) })),
       recentMemories: mergedRecentMemories,
       shortTermTurns: (record?.shortTerm || []).slice(-8),
       episodicPromises: topEpisodic,
@@ -1041,7 +1054,13 @@ export function synthesizeOfflineDialogue(packet) {
   const name = speaker.name || 'The Envoy';
   const firstName = name.split(' ')[0];
   const p = speaker.personality || {};
-  const archetype = resolveSpeakerArchetype(speaker);
+  const cogIdentity = speaker.cognitiveIdentity || buildCharacterCognitiveIdentity(speaker, {
+    toneTag: speaker.toneTag,
+    voice: speaker.voice,
+    redLines: speaker.redLines,
+    fears: speaker.fears
+  });
+  const archetype = cogIdentity?.archetype || resolveSpeakerArchetype(speaker);
   const grain = worldContext.grainStoresT;
   const banner = worldContext.blackBannerReady;
   const season = worldContext.season;
@@ -1062,12 +1081,16 @@ export function synthesizeOfflineDialogue(packet) {
   const isNarrate = rpMode === 'narrate';
   const isActionOnly = rpMode === 'do' || (rawPrompt.startsWith('*') && rawPrompt.endsWith('*') && !rawPrompt.slice(1, -1).includes('"'));
   const hasQuestion = rawPrompt.includes('?') || /^(who|what|where|when|why|how|will|do|are|can)\b/i.test(low);
-  const hasThreat = /\b(war|kill|blade|sword|hang|crush|siege|march|army|banner|force|warn|threat|blood)\b/.test(low) || stanceId === 'black_warrant';
+  const hasDisrespect = /\b(fool|coward|weak|pathetic|idiot|beggar|dog|traitor|worthless|shut up|kneel|grovel|incompetent|liar)\b/.test(low);
+  const hasThreat = /\b(war|kill|blade|sword|hang|crush|siege|march|army|banner|force|warn|threat|blood|burn|execute|seize)\b/.test(low) || stanceId === 'black_warrant';
+  const hasPromiseOffer = /\b(i promise|i swear|you have my word|i pledge|on my honour|i guarantee|by day \d+)\b/.test(low);
   const hasGrainTrade = /\b(grain|food|bread|barley|wheat|starv|trade|toll|gold|silver|coin|sm|wagon|convoy|iron|steel)\b/.test(low);
   const hasCrownOrElector = /\b(crown|throne|elector|valedorn|isolde|edric|roderic|maerwynn|aldric|vote|gathering|king|queen)\b/.test(low);
   const hasSecretOrBetray = /\b(secret|veiled|cassian|spy|betray|lie|treason|whisper|letter|evidence|proof|severic|nhal)\b/.test(low);
   const hasHistoryOrChronicle = /\b(eldar garamov|black warrant|nightfall|elyrath|seven seals|three lanterns|frostgate relief|greybridge|widow'?s notch|frostwall|shaft nine|corvin hale|maeron dusk|othric pell|roderan|elira|garrick vane|unbent lion|empty hearths|grey pass|river marches|broken granaries|first incursion|pale marshal|crimson seal|regency writ|continuity charter|rose garden|hadrik|orren of the low fords|sledge-ramp|sun-dial|scaffold|sluice-gates|iron boom|charcoal trenches|storehouse oath|chronicle of fallen|ashkar|vhalzareth)\b/.test(low);
   const hasPersonal = /\b(aliya|wife|family|love|trust|friend|past|afraid|fear|dream|sorry|thank|respect)\b/.test(low) || stanceId === 'private_candor';
+  const hasPraise = /\b(wonderful|brilliant|magnificent|wise|admire|flatter|greatest|splendid|finest|dear friend|you are the best|truly noble|generous soul|charming)\b/.test(low);
+  const isHollowFlattery = hasPraise && !hasGrainTrade && !hasCrownOrElector && !hasSecretOrBetray && !hasPromiseOffer && !hasThreat && !hasDisrespect;
 
   const tv = speaker.traitVector || {};
   const traitParanoia = Number(tv.paranoia ?? p.paranoia ?? 45);
@@ -1133,15 +1156,80 @@ export function synthesizeOfflineDialogue(packet) {
   const aliyaReg = worldContext.aliyaRegencyContext || null;
   const veyraCtx = worldContext.veyraGrainContext || null;
 
+  let reactionIntent = 'parley';
+  let conditionalOffer = null;
+  let dResentment = 0;
+
   let line = '';
   if (isNarrate && rawPrompt) {
+    reactionIntent = 'scene_reaction';
     emotionPrimary = 'startled_alert';
     intensity = 0.72;
     line = `${beat} "${firstName} reacts at once as the shift in the room registers. ${archetypeFrame} Speak quickly, Eldar: how does Blackthorne turn this turn of events to your Compact's favour?"`;
   } else if (isContinue) {
+    reactionIntent = 'prompt_decision';
     emotionPrimary = p.paranoia > 65 ? 'suspicious' : 'expectant';
     intensity = 0.52;
     line = `${beat} "${speaker.hiddenThought ? speaker.hiddenThought : speaker.publicStance} Remember what looms before midwinter: ${speaker.fears || `${grain.toLocaleString()} tonnes of grain will not stretch forever`}. Well—are we signing concrete terms on ${v0}, or standing on ceremony?"`;
+  } else if (hasDisrespect) {
+    reactionIntent = 'disrespect_rebuke';
+    const trig = cogIdentity?.reactionTriggers?.disrespect || { trust: -4, standing: -3, resentment: 5 };
+    emotionPrimary = archetype === 'spymaster' ? 'icy_composure' : 'offended_steel';
+    intensity = 0.85;
+    dTrust = trig.trust;
+    dStanding = trig.standing;
+    dResentment = trig.resentment;
+    const rebukeByArchetype = archetype === 'mercantile'
+      ? `Contempt never cleared a single invoice on ${v0}, Grand Duke. Keep that tone and every ledger in my counting-house closes until you pay double surety.`
+      : archetype === 'ecclesiastical'
+        ? `Even the Black Warrant does not excuse scorn toward lawful office. Weigh your tongue before speaking of ${v0} in this chamber again.`
+        : archetype === 'spymaster'
+          ? `Insults are inexpensive, Grand Duke, and remarkably easy to remember when couriers carry your seals across ${v0}. I will keep my counsel until courtesy returns.`
+          : archetype === 'martial'
+            ? `Your name commands respect across every winter pass, Eldar, yet no commander swallows unearned contempt. Speak plainly on steel and terms, or end this parley.`
+            : `Mind your phrasing before my court, Grand Duke. Until you address ${name} with lawful dignity, no seal moves on ${v0}.`;
+    line = `${beat} "${rebukeByArchetype}"`;
+  } else if (isHollowFlattery) {
+    reactionIntent = 'flattery_skepticism';
+    const trig = cogIdentity?.reactionTriggers?.praise || { trust: 0, standing: 0, resentment: 1 };
+    emotionPrimary = cogIdentity?.skepticalOfFlattery ? 'dry_skepticism' : 'measured_restraint';
+    intensity = 0.62;
+    dTrust = Math.min(0, trig.trust);
+    dStanding = Math.min(0, trig.standing);
+    dResentment = trig.resentment || 0;
+    const flatteryReply = archetype === 'mercantile'
+      ? `Warm adjectives weigh zero silver marks on ${v0}, Grand Duke. Spare the court perfume and put concrete tonnage, tolls, or collateral on the table.`
+      : archetype === 'spymaster'
+        ? `When a sovereign opens with effortless praise, I check which courier just disappeared near ${v0}. State what you actually want from ${name}.`
+        : archetype === 'martial'
+          ? `Save gilded compliments for Lion Square salons, Eldar. Tell me how many spears hold the pass and what ${v0} requires before frost.`
+          : archetype === 'ecclesiastical'
+            ? `Courtesy is welcome, Grand Duke, yet scripture judges a house by fulfilled oaths and fed parishes, not polished words.`
+            : `Smooth words travel cheaply across an interregnum, Grand Duke. If House Garamov seeks real accord on ${v0}, bring concrete terms rather than flattery.`;
+    line = `${beat} "${flatteryReply}"`;
+  } else if (hasPromiseOffer) {
+    reactionIntent = 'promise_logged';
+    const trig = cogIdentity?.reactionTriggers?.promise || { trust: 2, standing: 2, resentment: -1 };
+    emotionPrimary = 'solemn_reckoning';
+    intensity = 0.74;
+    dTrust = trig.trust;
+    dStanding = trig.standing;
+    dResentment = trig.resentment;
+    const dueMatch = low.match(/by day\s+(\d+)/i);
+    const dueNote = dueMatch ? `by Day ${dueMatch[1]}` : `before the winter ledger turns`;
+    conditionalOffer = {
+      type: 'binding_pledge_watch',
+      style: cogIdentity.negotiationStyle,
+      condition: `Fulfill "${rawPrompt.slice(0, 90)}" ${dueNote}`
+    };
+    const promiseReply = archetype === 'mercantile'
+      ? `I am writing that pledge into the margin beside today's date, Grand Duke—deliver ${dueNote} and my ledgers on ${v0} stay open; default, and credit closes overnight.`
+      : archetype === 'ecclesiastical'
+        ? `An oath spoken before witnesses binds both throne and conscience. Keep that word ${dueNote} and the archive will attest to House Garamov's good faith.`
+        : archetype === 'spymaster'
+          ? `Your word is noted and dated, Grand Duke. I will judge it not by today's polish, but by what arrives on ${v0} ${dueNote}.`
+          : `I hold you to that pledge ${dueNote}, Grand Duke. Honour it cleanly and our houses can build firmer terms on ${v0}.`;
+    line = `${beat} "${promiseReply}"`;
   } else if (speaker.id === 'cassian_garamov' && (hasSecretOrBetray || cassianSum?.stage === 'confronted' || cassianSum?.stage === 'judged')) {
     if (cassianSum?.hasSufficientEvidence || cassianSum?.stage === 'confronted' || cassianSum?.stage === 'judged') {
       emotionPrimary = cassianSum?.judgment ? 'chastened' : 'cornered_remorse';
@@ -1198,11 +1286,18 @@ export function synthesizeOfflineDialogue(packet) {
     intensity = 0.76;
     line = `${beat} "${banner >= 420 ? `${banner} sworn Black Banner spears change the arithmetic on Blackfen Causeway—I respect real steel on cold stone.` : `Two hundred central cadre guard your gates cleanly, yet southern pikes outnumber mountain pride three to one.`} Give me pike ratios, pass readiness, and clear winter terms—never Lion Square rhetoric."`;
   } else if (speaker.id === 'elsbeth_goldmere' && (hasGrainTrade || hasCrownOrElector || veyraCtx)) {
+    reactionIntent = 'conditional_trade_counteroffer';
     emotionPrimary = 'mercantile_candor';
     intensity = 0.68;
     dStanding += 2;
+    conditionalOffer = {
+      type: 'goldmere_grain_charter',
+      style: cogIdentity.negotiationStyle,
+      condition: 'Keep Blackfen Causeway tolls audited and clear of extortion'
+    };
     line = `${beat} "Goldmere speaks in wagon axles, barley grade, and cleared bridge tolls—currently ${grain.toLocaleString()} tonnes sit in Blackthorne stores. Keep Blackfen Causeway honest and Goldmere's tally-box stays open to House Garamov."`;
   } else if (hasSecretOrBetray) {
+    reactionIntent = 'evidence_demanded';
     emotionPrimary = 'guarded_edge';
     intensity = 0.78;
     dTrust += stanceId === 'archive_evidence' ? 4 : -1;
@@ -1210,17 +1305,31 @@ export function synthesizeOfflineDialogue(packet) {
     const red = speaker.redLines || 'Never act on uncorroborated whispers.';
     line = `${beat} "${speaker.id === 'cassian_garamov' ? 'Mind whose desk ink you impugn, cousin—court rumours hang innocent kin as easily as spies.' : `Whispered ink cuts deeper than arrows in an interregnum, Grand Duke.`} My line stands fixed: ${red} Bring authenticated seals touching ${v0}, not tavern conjecture."`;
   } else if (hasThreat) {
-    emotionPrimary = p.deterrence > 60 || (p.courage ?? 70) > 65 ? 'defiant' : 'tense';
+    reactionIntent = 'threat_response';
+    const trig = cogIdentity?.reactionTriggers?.threat || { trust: -3, deterrence: 4, resentment: 4 };
+    emotionPrimary = archetype === 'martial' ? 'cold_appraisal' : (p.deterrence > 60 || (p.courage ?? 70) > 65 ? 'defiant' : 'tense');
     intensity = 0.82;
-    dDeterrence += 6;
-    dTrust -= p.paranoia > 60 ? 3 : 0;
-    line = `${beat} "${banner >= 400 ? `${banner} armed Black Banner veterans earn anyone's cold calculation.` : `Two hundred central cadre still guard frost passes cleanly, I know.`} Even so, hear ${name}'s counter-weight before shouting at ${v0}: ${speaker.rivalries ? `I already watch ${speaker.rivalries.split(',')[0].trim()}` : `force alone buys fragile compliance`}—test my patience carelessly and you trigger what neither of us wants: ${speaker.redLines || 'a closed road across midwinter'}."`;
+    dDeterrence += Math.max(2, trig.deterrence + 2);
+    dTrust += trig.trust;
+    dResentment += trig.resentment;
+    const threatCounter = archetype === 'ecclesiastical'
+      ? `Iron at the gate cannot coerce canonical witness on ${v0}. Withdraw the threat if you wish lawful accord.`
+      : archetype === 'mercantile'
+        ? `Threaten my wagons on ${v0} and winter grain prices double overnight across three marches. Price steel carefully against bread.`
+        : `${speaker.rivalries ? `I already watch ${speaker.rivalries.split(',')[0].trim()}` : `force alone buys fragile compliance`}—test my patience carelessly and you trigger what neither of us wants: ${speaker.redLines || 'a closed road across midwinter'}.`;
+    line = `${beat} "${banner >= 400 ? `${banner} armed Black Banner veterans earn anyone's cold calculation.` : `Two hundred central cadre still guard frost passes cleanly, I know.`} Even so, hear ${name}'s counter-weight before shouting at ${v0}: ${threatCounter}"`;
   } else if (hasGrainTrade) {
+    reactionIntent = 'conditional_trade_counteroffer';
     emotionPrimary = 'calculating';
     intensity = 0.64;
-    dStanding += 4;
-    dTrust += 3;
-    line = `${beat} "${grain.toLocaleString()} tonnes in Blackthorne's stone vaults buys breathing room through ${season}, not endless indulgence. ${archetypeFrame} Keep every wagon tariff clean on ${v0} and protect ${v1}, and you will see numbers move faster than any Lion Square promise."`;
+    dStanding += 3;
+    dTrust += 2;
+    conditionalOffer = {
+      type: 'winter_corridor_counteroffer',
+      style: cogIdentity.negotiationStyle,
+      condition: `Guarantee clean bridge tolls and escort along ${v0} before deep snow`
+    };
+    line = `${beat} "${grain.toLocaleString()} tonnes in Blackthorne's stone vaults buys breathing room through ${season}, not endless indulgence. ${archetypeFrame} My counteroffer is simple: guarantee clean wagon tolls and escort discipline on ${v0} and ${v1}, and you will see numbers move faster than any Lion Square promise."`;
   } else if (hasHistoryOrChronicle) {
     const bookEntity = /\b(eldar garamov|black warrant|nightfall|frostgate relief|widow'?s notch|frostwall|shaft nine|greybridge|roderan|elira)\b/i.test(rawPrompt) ? 'Eldar Garamov' : name;
     const bookHits = getChronicleContextForEntity(bookEntity, rawPrompt, 1);
@@ -1231,30 +1340,52 @@ export function synthesizeOfflineDialogue(packet) {
     dTrust += 3;
     line = `${beat} "You reach deep into the chronicle ledger, Grand Duke. ${refSnippet ? refSnippet + ' ' : ''}Measure today's oath on ${v0} against what that history already cost in blood and ink: ${speaker.publicStance}"`;
   } else if (hasCrownOrElector) {
+    reactionIntent = 'succession_calculus';
     emotionPrimary = 'strategic';
     intensity = 0.70;
-    dStanding += 4;
+    dStanding += 3;
+    conditionalOffer = {
+      type: 'electoral_condition',
+      style: cogIdentity.negotiationStyle,
+      condition: `Demonstrate Compact legality and concrete protection for ${v0}`
+    };
     line = `${beat} "Valedorn counts four Elector hands before anyone wears Gold safely, Grand Duke. ${speaker.politicalGoal || speaker.publicStance} Watch ${speaker.rivalries || 'quiet rivals at court'} carefully—one misstep over ${v0} hands the initiative away before spring."`;
   } else if (hasPersonal || isActionOnly) {
     emotionPrimary = p.mercy > 60 ? 'earnest' : 'candid';
     intensity = 0.68;
-    dTrust += 5;
+    dTrust += Number(relation?.trust ?? 50) >= 60 ? 3 : 2;
     line = `${beat} "${isActionOnly ? 'I read your gesture plainly without scribes staring over my collar. ' : ''}Speaking openly past gilded ink: ${speaker.hiddenThought || speaker.publicStance} What keeps me awake across ${season} is simple—${speaker.fears || `keeping ${v0} unbroken`}."`;
   } else if (hasQuestion) {
     emotionPrimary = 'attentive';
     intensity = 0.60;
-    dStanding += 3;
-    dTrust += 2;
+    dStanding += 2;
+    dTrust += 1;
     line = `${beat} "${speaker.publicStance} ${archetypeFrame} Weigh every promise I make by ${v0} and ${v1}—and by my open stake: ${speaker.politicalGoal || 'maintaining real order before deep snow hits'}."`;
   } else {
     emotionPrimary = 'measured';
     intensity = 0.56;
-    dTrust += stanceId === 'honour_without_vanity' ? 5 : 2;
-    dStanding += stanceId === 'sovereign_law' ? 5 : 2;
+    dTrust += stanceId === 'honour_without_vanity' ? 3 : 1;
+    dStanding += stanceId === 'sovereign_law' ? 3 : 1;
     line = `${beat} "${pick([
       `Words carry weight here only where ${v0} and ${v1} match reality. ${archetypeFrame} ${speaker.publicStance}`,
       `${speaker.politicalGoal || speaker.publicStance} Guard ${v0} closely across ${season}—${speaker.fears || 'every frontier cracks fastest from neglect'}.`
     ])}"`;
+  }
+
+  // Multi-turn conversational continuity: explicitly link back to the previous turn when continuing an active exchange
+  const priorPlayerTurn = [...(relation?.shortTermTurns || [])].reverse().find(t => t && t.speaker === 'Eldar' && t.text);
+  const activeGrievance = (relation?.activeGrievances || [])[0] || null;
+  let continuityClause = '';
+  if (priorPlayerTurn && !isContinue && rawPrompt && priorPlayerTurn.text.toLowerCase() !== rawPrompt.toLowerCase()) {
+    const prevSnippet = String(priorPlayerTurn.text).replace(/\s+/g, ' ').slice(0, 64);
+    if (relation?.conversationThread?.openCounteroffer?.condition) {
+      continuityClause = ` Following your earlier point ("${prevSnippet}"), my condition still stands: ${relation.conversationThread.openCounteroffer.condition}.`;
+    } else if (!hasDisrespect && !isHollowFlattery && (relation?.shortTermTurns?.length || 0) >= 2) {
+      continuityClause = ` Bearing in mind what you just placed before me ("${prevSnippet}"), I expect consistency between your words and the winter ledger.`;
+    }
+  }
+  if (activeGrievance && !hasDisrespect && !brokenOathBelief && !overduePromise) {
+    continuityClause += ` Nor have I set aside Day ${activeGrievance.day}: ${activeGrievance.summary.slice(0, 96)}.`;
   }
 
   // 7-axis relationship posture differentiation (high loyalty + low trust = loyal dissent; high respect + low trust = respectful caution; high fear + low trust = fearful compliance)
@@ -1330,8 +1461,8 @@ export function synthesizeOfflineDialogue(packet) {
   }
 
   const fullText = baselineReply
-    ? `${baselineReply} ${line}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`
-    : `${line}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`;
+    ? `${baselineReply} ${line}${continuityClause}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`
+    : `${line}${continuityClause}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`;
 
   return {
     source: 'offline_cognitive_engine',
@@ -1341,18 +1472,21 @@ export function synthesizeOfflineDialogue(packet) {
     mode: 'OFFLINE_FALLBACK',
     provider: 'offline',
     archetype,
+    negotiationStyle: cogIdentity.negotiationStyle,
+    reactionIntent,
+    conditionalOffer,
     relationshipPosture,
     text: fullText,
     reply: fullText,
     reply_text: fullText,
     emotional_state: { primary: emotionPrimary, intensity },
     hidden_thought: speaker.hiddenThought || '',
-    relationship_deltas: { trust: dTrust, standing: dStanding, deterrence: dDeterrence },
-    memory_writes: rawPrompt && !isContinue ? [{ kind: 'EXCHANGE', summary: `Discussed "${rawPrompt.slice(0, 70)}"`, salience: 0.55, importance: 0.55 }] : [],
+    relationship_deltas: { trust: dTrust, standing: dStanding, deterrence: dDeterrence, resentment: dResentment },
+    memory_writes: rawPrompt && !isContinue ? [{ kind: hasDisrespect ? 'GRIEVANCE' : 'EXCHANGE', summary: `Discussed "${rawPrompt.slice(0, 70)}"`, salience: hasDisrespect ? 0.8 : 0.55, importance: hasDisrespect ? 0.8 : 0.55, emotionalImpact: hasDisrespect ? -0.55 : 0.1 }] : [],
     proposed_actions: [],
     follow_up_hooks: [
-      `Ask ${firstName} about ${v0}`,
-      hasPersonal ? `*Offer ${firstName} an unspoken pledge*` : `Ask ${firstName} what they fear most about ${season}`,
+      conditionalOffer ? `Negotiate ${firstName}'s condition on ${v0}` : `Ask ${firstName} about ${v0}`,
+      hasPersonal ? `*Offer ${firstName} a concrete winter pledge*` : `Ask ${firstName} what they fear most about ${season}`,
       speaker.rivalries ? `Ask ${firstName} about ${speaker.rivalries.split(',')[0].trim()}` : `Ask ${firstName}'s price for a signed pact`
     ],
     canonCitations: canonSnippets.slice(0, 2)

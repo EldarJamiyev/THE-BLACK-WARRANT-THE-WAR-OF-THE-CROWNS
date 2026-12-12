@@ -422,6 +422,14 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
             ${agentProfile?.traitVector ? `<div style="color:var(--ink-muted);font-size:10px;margin-top:3px">Hon ${agentProfile.traitVector.honor} · Amb ${agentProfile.traitVector.ambition} · Prag ${agentProfile.traitVector.pragmatism} · Mar ${agentProfile.traitVector.martial}</div>` : ''}
           </div>
         ` : ''}
+        ${character.cognitiveIdentity ? `
+          <div data-testid="parley-cognitive-profile" style="padding:6px 7px;background:#0e121a;border:1px solid rgba(212,179,110,0.2);border-radius:4px;margin-bottom:6px;font-size:10.5px;line-height:1.38">
+            <strong style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:3px">Negotiation Profile · ${esc(character.cognitiveIdentity.archetype)}</strong>
+            <div style="color:var(--ink);margin-bottom:2px">Style: <strong>${esc(String(character.cognitiveIdentity.negotiationStyle || '').replace(/_/g, ' '))}</strong>${character.cognitiveIdentity.skepticalOfFlattery ? ' · Skeptical of flattery' : ''}</div>
+            ${character.cognitiveIdentity.moralBoundaries?.[0] ? `<div style="color:var(--ink-muted);font-size:10px">Red-line: ${esc(character.cognitiveIdentity.moralBoundaries[0].slice(0, 96))}</div>` : ''}
+            ${record?.conversationThread?.openCounteroffer?.condition ? `<div style="color:var(--gold-bright);font-size:10px;margin-top:2px">Open Condition: ${esc(record.conversationThread.openCounteroffer.condition.slice(0, 90))}</div>` : ''}
+          </div>
+        ` : ''}
         ${activeMods.length ? `
           <div style="padding:6px 7px;background:#0e121a;border:1px solid rgba(255,255,255,0.07);border-radius:4px;margin-bottom:6px;font-size:10.5px">
             <strong style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:3px">Why They Judge You</strong>
@@ -641,7 +649,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           ${followUpHooks.length ? `
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               ${followUpHooks.map(hook => `
-                <button type="button" class="cmd-btn" style="font-size:11px;padding:3px 7px" data-action="use-followup-hook" data-char="${character.id}" data-hook="${esc(hook)}">${esc(hook)}</button>
+                <button type="button" class="cmd-btn" style="font-size:11px;padding:4px 8px;white-space:normal;text-align:left;max-width:100%;line-height:1.3" data-action="use-followup-hook" data-char="${character.id}" data-hook="${esc(hook)}">${esc(hook)}</button>
               `).join('')}
             </div>
           ` : ''}

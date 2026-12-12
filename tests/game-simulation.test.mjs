@@ -9043,3 +9043,221 @@ test('Eldar Garamov expanded chronology preserves age anchors and unresolved per
   const eldar = CANON_CHARACTERS.find(character => character.id === 'eldar_garamov');
   assert.equal(eldar.biographicalChronology.length, ELDAR_BIOGRAPHICAL_CHRONOLOGY.length);
 });
+
+test('170. Archetype-Distinct Cognitive Identity, Anti-Flattery Earned Trust, Multi-Turn Promise Recall & Epistemic Privacy', async () => {
+  const sim = new GameSimulation(42170);
+  const rp = new RoleplayEngine(sim);
+  configureGeminiBridge({ mode: 'offline_local', endpointUrl: '' });
+
+  // 1. Distinct archetypes expose different negotiation styles & reaction triggers
+  const elsbeth = rp.brain.getCharacter('elsbeth_goldmere'); // mercantile
+  const severic = rp.brain.getCharacter('severic_nhal'); // spymaster
+  const roderic = rp.brain.getCharacter('roderic_vael'); // martial / sovereign
+  const aliya = rp.brain.getCharacter('aliya_jamiyeva'); // steward
+
+  assert.equal(elsbeth.cognitiveIdentity.archetype, 'mercantile');
+  assert.equal(elsbeth.cognitiveIdentity.negotiationStyle, 'ledger_and_collateral');
+  assert.equal(severic.cognitiveIdentity.archetype, 'spymaster');
+  assert.equal(severic.cognitiveIdentity.negotiationStyle, 'leverage_and_deniability');
+  assert.equal(aliya.cognitiveIdentity.archetype, 'steward');
+  assert.ok(elsbeth.cognitiveIdentity.skepticalOfFlattery);
+  assert.ok(severic.cognitiveIdentity.skepticalOfFlattery);
+  assert.ok(Array.isArray(elsbeth.cognitiveIdentity.moralBoundaries) && elsbeth.cognitiveIdentity.moralBoundaries.length >= 1);
+  assert.ok(Array.isArray(elsbeth.cognitiveIdentity.persuasionHooks) && elsbeth.cognitiveIdentity.persuasionHooks.length >= 3);
+
+  // 2. Anti-flattery guard: hollow compliments cannot farm trust from skeptical mercantile/spymaster characters
+  const trustBeforeFlattery = rp.brain.getRecord('severic_nhal').trust;
+  const flat1 = await rp.submitPlayerMessage('severic_nhal', 'You are truly wonderful and magnificent, my dear friend.', [], 'honour_without_vanity', { allowOfflineFallback: true });
+  assert.equal(flat1.mode, 'OFFLINE_FALLBACK');
+  assert.equal(flat1.flatteryRejected, true);
+  assert.equal(flat1.xpAwarded, 0);
+  assert.ok(rp.brain.getRecord('severic_nhal').trust <= trustBeforeFlattery, 'Hollow flattery must not increase trust on skeptical spymaster');
+
+  // 3. Explicit spoken promise is automatically logged into the Promise Ledger and recalled on follow-up turns
+  const pledgeRes = await rp.submitPlayerMessage('elsbeth_goldmere', 'I promise to keep Blackfen Causeway tolls clean and escort your grain wagons by Day 9.', [], 'sovereign_law', { allowOfflineFallback: true });
+  assert.ok(pledgeRes.recordedPromise, 'Explicit player promise should be logged into NPC episodic ledger');
+  assert.equal(pledgeRes.recordedPromise.dueDay, 9);
+  const ledger = rp.brain.getPromiseLedger('elsbeth_goldmere');
+  assert.ok(ledger.active.length >= 1);
+
+  // 4. Multi-turn continuity + conditional counteroffer + disrespect grievance consolidation
+  const followUp = await rp.submitPlayerMessage('elsbeth_goldmere', 'What barley tonnage can Goldmere ship this winter?', [], 'sovereign_law', { allowOfflineFallback: true });
+  assert.ok(followUp.reply.includes('Following your earlier point') || followUp.reply.includes('open pledge') || followUp.reply.includes('Bearing in mind'), 'Follow-up turn should reference prior turn or active pledge');
+  assert.ok(followUp.conditionalOffer, 'Mercantile grain discussion should produce a conditional counteroffer');
+
+  const insultRes = await rp.submitPlayerMessage('roderic_vael', 'You are a weak fool and incompetent coward.', [], 'sovereign_law', { allowOfflineFallback: true });
+  assert.equal(insultRes.reactionIntent, 'disrespect');
+  assert.ok(insultRes.deltas.trust < 0 && insultRes.deltas.resentment > 0, 'Disrespect must reduce trust and raise resentment');
+  const rodericCommitments = rp.brain.getActiveCommitmentsAndGrievances('roderic_vael');
+  assert.ok(rodericCommitments.activeGrievances.length >= 1, 'Disrespect must be retained as an active grievance');
+
+  // 5. Duplicate memory suppression: repeating same episodic write within 2 days does not spam duplicates
+  const epCountBefore = rp.brain.getRecord('roderic_vael').episodic.length;
+  rp.brain.recordExchange('roderic_vael', {
+    playerText: 'Testing dedupe',
+    npcReply: 'Noted.',
+    day: 1,
+    episodicWrites: [
+      { kind: 'GRIEVANCE', summary: 'Repeated grievance check for deduplication verification', salience: 0.85 },
+      { kind: 'GRIEVANCE', summary: 'Repeated grievance check for deduplication verification', salience: 0.85 }
+    ]
+  });
+  const epCountAfter = rp.brain.getRecord('roderic_vael').episodic.length;
+  assert.equal(epCountAfter - epCountBefore, 1, 'Duplicate episodic writes on the same day must be deduplicated');
+
+  // 6. Strict Epistemic Privacy: private Eldar biographical records NEVER leak into NPC prompt packets
+  const packet = buildCognitivePromptPacket({
+    character: severic,
+    record: rp.brain.getRecord('severic_nhal'),
+    simState: sim.state,
+    graph: sim.graph,
+    playerPrompt: 'Tell me about Eldar Garamov.'
+  });
+  const serializedPacket = JSON.stringify(packet);
+  assert.ok(!serializedPacket.includes('The Unanswered Call'), 'Private Eldar record must not leak into NPC prompt packet');
+  assert.ok(!serializedPacket.includes('The Trusted Friend'), 'Private Eldar betrayal must not leak into NPC prompt packet');
+  assert.equal(synthesizeOfflineDialogue(packet).isLiveLLM, false, 'Offline synthesis must honestly identify as non-LLM deterministic engine');
+});
+
+test('171. Autonomous Character Agency & 13-Polity Strategic Provenance with Cross-System Causality', () => {
+  const sim = new GameSimulation(42171);
+  // Advance 14 days so both 13-polity utility AI and staggered 5-day autonomous NPC passes execute
+  sim.stepDay(14);
+
+  const actionLog = sim.state.politics.polityActionLog || [];
+  assert.ok(actionLog.length >= 13, `Expected >= 13 polity strategic actions over 14 days, got ${actionLog.length}`);
+
+  // Verify structured provenance on every polity action log entry
+  const sampleLog = actionLog[0];
+  assert.ok(sampleLog.provenance, 'Polity action log entry must carry structured provenance');
+  assert.ok(sampleLog.provenance.actorId && sampleLog.provenance.polityId && sampleLog.provenance.decisionId);
+  assert.ok(Array.isArray(sampleLog.provenance.motivatingConditions) && sampleLog.provenance.motivatingConditions.length >= 1);
+  assert.ok(Array.isArray(sampleLog.provenance.stateAffected));
+  assert.ok(Number.isFinite(sampleLog.provenance.executedDay) && sampleLog.provenance.executedDay >= 1);
+
+  // Verify significant polity decisions propagated to Causal DAG & Epistemic Courier Layer
+  const significantWithCausal = actionLog.filter(a => a.causalEventId && a.provenance?.epistemicDelivery === 'courier_queued');
+  assert.ok(significantWithCausal.length >= 1, 'Significant polity actions must emit causal events and courier dispatches');
+  const linkedCausal = sim.state.livingRealm.causalEvents.find(ev => ev.id === significantWithCausal[0].causalEventId);
+  assert.ok(linkedCausal, 'polityActionLog.causalEventId must resolve in livingRealm.causalEvents');
+
+  // Verify autonomous NPC agents attach structured provenance to executed decisions
+  const actedAgents = Object.values(sim.state.livingRealm.npcAgents).filter(a => a.lastDecisionReasoning?.provenance);
+  assert.ok(actedAgents.length >= 1, 'At least one autonomous NPC should have executed a decision with structured provenance');
+  const prov = actedAgents[0].lastDecisionReasoning.provenance;
+  assert.equal(prov.actorId, actedAgents[0].id);
+  assert.ok(prov.causalEventId && prov.epistemicDelivery === 'courier_queued');
+
+  // Verify cross-system regional stability / market access remains bounded and updated
+  const stabVals = Object.values(sim.state.worldExpansion.regionalStability || {});
+  assert.ok(stabVals.length > 0 && stabVals.every(v => v >= 15 && v <= 98), 'Regional stability must stay strictly bounded [15, 98]');
+});
+
+test('172. Schema v4 Full Campaign Persistence Round-Trip, Continuation Determinism & Corrupt/Future Save Rejection', async () => {
+  const { saveGameSlot, loadGameSlot } = await import('../game/storage.js');
+  const memStoreMap = new Map();
+  const mockStorage = {
+    getItem: (k) => (memStoreMap.has(k) ? memStoreMap.get(k) : null),
+    setItem: (k, v) => { memStoreMap.set(k, String(v)); },
+    removeItem: (k) => { memStoreMap.delete(k); }
+  };
+
+  const simA = new GameSimulation(42172);
+  const rpA = new RoleplayEngine(simA);
+  configureGeminiBridge({ mode: 'offline_local', endpointUrl: '' });
+
+  // Progress world, log spoken promise, disrespect grievance, and advance 8 days
+  await rpA.submitPlayerMessage('elsbeth_goldmere', 'I promise to escort Goldmere grain convoys through Frostgate by Day 14.', [], 'sovereign_law', { allowOfflineFallback: true });
+  await rpA.submitPlayerMessage('roderic_vael', 'You are a weak fool to doubt Blackthorne.', [], 'sovereign_law', { allowOfflineFallback: true });
+  simA.stepDay(8);
+
+  const snapshotJson = simA.exportSnapshot();
+  assert.equal(typeof snapshotJson, 'string');
+  assert.ok(!snapshotJson.includes('sk-or-'), 'Save snapshot must never serialize API key patterns');
+  assert.ok(!snapshotJson.includes('AIza'), 'Save snapshot must never serialize Google API keys');
+
+  // Exercise real saveGameSlot + loadGameSlot persistence wrapper
+  const saveRes = await saveGameSlot('slot_test_172', 'Round-Trip Check', snapshotJson, mockStorage);
+  assert.equal(saveRes.ok, true);
+  const loadedSlot = await loadGameSlot('slot_test_172', mockStorage);
+  assert.equal(loadedSlot.ok, true);
+  assert.equal(loadedSlot.state.meta.schemaVersion, SAVE_SCHEMA_VERSION);
+
+  // Reload into a brand-new simulation instance and compare full state
+  const simB = new GameSimulation(99999);
+  simB.loadFromSnapshot(loadedSlot.data);
+  assert.equal(simB.state.meta.totalDaysElapsed, simA.state.meta.totalDaysElapsed);
+  assert.equal(simB.state.politics.polityActionLog.length, simA.state.politics.polityActionLog.length);
+  assert.deepEqual(
+    simB.state.npcMemories.elsbeth_goldmere.conversationThread,
+    simA.state.npcMemories.elsbeth_goldmere.conversationThread
+  );
+  const rpB = new RoleplayEngine(simB);
+  assert.equal(
+    rpB.brain.getPromiseLedger('elsbeth_goldmere').active.length,
+    rpA.brain.getPromiseLedger('elsbeth_goldmere').active.length
+  );
+  assert.equal(
+    rpB.brain.getActiveCommitmentsAndGrievances('roderic_vael').activeGrievances.length,
+    rpA.brain.getActiveCommitmentsAndGrievances('roderic_vael').activeGrievances.length
+  );
+
+  // Continue both simulations 4 more days and verify deterministic progression after reload
+  simA.stepDay(4);
+  simB.stepDay(4);
+  assert.equal(simB.state.meta.totalDaysElapsed, simA.state.meta.totalDaysElapsed);
+  assert.equal(simB.state.economy.treasurySM, simA.state.economy.treasurySM);
+  assert.equal(simB.state.politics.polityActionLog[0]?.actionId, simA.state.politics.polityActionLog[0]?.actionId);
+
+  // Corrupt & unsupported future schema (> v4) saves must be rejected truthfully
+  mockStorage.setItem('bw_save_corrupt_172', '{not valid json');
+  const corruptCheck = await loadGameSlot('corrupt_172', mockStorage);
+  assert.equal(corruptCheck.ok, false);
+  assert.equal(corruptCheck.corrupt, true);
+
+  const parsedPayload = JSON.parse(snapshotJson);
+  mockStorage.setItem('bw_save_future_172', JSON.stringify({
+    slotId: 'future_172',
+    stateJson: JSON.stringify({ ...parsedPayload, meta: { ...parsedPayload.meta, schemaVersion: 99 } })
+  }));
+  const futureCheck = await loadGameSlot('future_172', mockStorage);
+  assert.equal(futureCheck.ok, false);
+  assert.equal(futureCheck.corrupt, true);
+  assert.match(futureCheck.error, /Unsupported save schema version/i);
+});
+
+test('173. Character Dossier & Parley UI Clarity: Cognitive Identity, Commitments & Decision Provenance', async () => {
+  const { selectCharacterDossier } = await import('../game/selectors/world-intelligence.js');
+  const { renderCharacterDossierModalHTML } = await import('../game/ui/character-dossier.js');
+  const { renderDialogueStageHTML } = await import('../game/ui-modals.js');
+
+  const sim = new GameSimulation(42173);
+  const rp = new RoleplayEngine(sim);
+  configureGeminiBridge({ mode: 'offline_local', endpointUrl: '' });
+
+  await rp.submitPlayerMessage('elsbeth_goldmere', 'I promise to keep Blackfen tolls fair by Day 12.', [], 'sovereign_law', { allowOfflineFallback: true });
+  sim.stepDay(6);
+
+  const dossier = selectCharacterDossier(sim, 'elsbeth_goldmere');
+  assert.equal(dossier.available, true);
+  assert.equal(dossier.cognitiveIdentity.archetype, 'mercantile');
+  assert.ok(dossier.commitments.activePromises.length >= 1, 'Dossier selector should surface active promises');
+
+  const dossierHtml = renderCharacterDossierModalHTML(sim, 'elsbeth_goldmere');
+  assert.ok(dossierHtml.includes('dossier-cognitive-identity'), 'Dossier modal must render cognitive identity block');
+  assert.ok(dossierHtml.includes('Negotiation &amp; Cognitive Profile'));
+  assert.ok(dossierHtml.includes('Active Pledge'));
+  assert.ok(dossierHtml.includes('Established Facts') && dossierHtml.includes('Rumors / Unverified Intelligence'));
+
+  // Ruler dossier should surface polity strategy provenance
+  const rovanDossierHtml = renderCharacterDossierModalHTML(sim, 'rovan_iii');
+  assert.ok(rovanDossierHtml.includes('dossier-recent-decisions'));
+  assert.ok(rovanDossierHtml.includes('Polity Strategy') || rovanDossierHtml.includes('Autonomous Decision'));
+
+  // Parley stage renders negotiation profile without breaking layout
+  const parleyData = rp.openParley('elsbeth_goldmere');
+  const parleyHtml = renderDialogueStageHTML(parleyData, 'sovereign_law', [], null, { mode: 'OFFLINE_FALLBACK' });
+  assert.ok(parleyHtml.includes('parley-cognitive-profile'), 'Parley stage must render Negotiation Profile block');
+  assert.ok(parleyHtml.includes('ledger and collateral'));
+});
+

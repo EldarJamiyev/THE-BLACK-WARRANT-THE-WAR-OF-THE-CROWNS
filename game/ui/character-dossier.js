@@ -138,6 +138,42 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                 </div>
               </div>
             `).join('') : `<div class="intel-empty">${esc(dossier.ambitions.reason)}</div>`}
+
+            ${dossier.cognitiveIdentity ? `
+              <div class="intel-subhead" style="margin-top:10px">Negotiation &amp; Cognitive Profile</div>
+              <div class="intel-row-item" data-testid="dossier-cognitive-identity">
+                <div class="intel-row-title">
+                  <strong>${esc(dossier.cognitiveIdentity.archetype.charAt(0).toUpperCase() + dossier.cognitiveIdentity.archetype.slice(1))} Archetype</strong>
+                  <span class="intel-meta-inline">${esc(String(dossier.cognitiveIdentity.negotiationStyle || '').replace(/_/g, ' '))}</span>
+                </div>
+                <div class="intel-row-sub">${esc(dossier.cognitiveIdentity.ideology)}</div>
+                <div class="intel-row-sub" style="margin-top:4px"><strong style="color:var(--gold)">Conflicting Obligation:</strong> ${esc(dossier.cognitiveIdentity.conflictingObligations)}</div>
+                ${dossier.cognitiveIdentity.moralBoundaries?.length ? `<div class="intel-row-sub" style="margin-top:4px"><strong style="color:var(--crimson)">Moral Red-Line:</strong> ${esc(dossier.cognitiveIdentity.moralBoundaries[0])}</div>` : ''}
+                ${dossier.cognitiveIdentity.persuasionHooks?.length ? `<div class="intel-meta-line" style="margin-top:5px"><span>Persuasion Hooks: ${esc(dossier.cognitiveIdentity.persuasionHooks.map(h => h.replace(/_/g, ' ')).join(' · '))}</span></div>` : ''}
+              </div>
+            ` : ''}
+
+            ${(dossier.commitments?.activePromises?.length || dossier.commitments?.activeGrievances?.length) ? `
+              <div class="intel-subhead" style="margin-top:10px">Active Pledges &amp; Grievances</div>
+              ${(dossier.commitments.activePromises || []).map(pr => `
+                <div class="intel-row-item">
+                  <div class="intel-row-title">
+                    <strong style="color:${pr.overdue ? 'var(--crimson)' : 'var(--gold-bright)'}">${pr.overdue ? 'Overdue Pledge' : 'Active Pledge'}</strong>
+                    <span class="intel-meta-inline tabular">Day ${pr.day}${pr.dueDay ? ` · Due Day ${pr.dueDay}` : ''}</span>
+                  </div>
+                  <div class="intel-row-sub">${esc(pr.summary)}</div>
+                </div>
+              `).join('')}
+              ${(dossier.commitments.activeGrievances || []).map(gr => `
+                <div class="intel-row-item">
+                  <div class="intel-row-title">
+                    <strong style="color:var(--crimson)">${esc(gr.kind)}</strong>
+                    <span class="intel-meta-inline tabular">Day ${gr.day}</span>
+                  </div>
+                  <div class="intel-row-sub">${esc(gr.summary)}</div>
+                </div>
+              `).join('')}
+            ` : ''}
           </div>
 
           ${dossier.id === 'eldar_garamov' && dossier.biography ? `
@@ -356,7 +392,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
             ` : ''}
           ` : ''}
 
-          <div class="dossier-section">
+          <div class="dossier-section" data-testid="dossier-recent-decisions">
             <h3>Recent Consequential Decisions</h3>
             ${Array.isArray(dossier.recentDecisions) ? dossier.recentDecisions.map(dec => `
               <div class="intel-row-item">
@@ -365,6 +401,13 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                   <span class="intel-meta-inline tabular">Day ${dec.day} · ${esc(dec.source)}</span>
                 </div>
                 ${dec.detail ? `<div class="intel-row-sub">${esc(dec.detail)}</div>` : ''}
+                ${dec.provenance ? `
+                  <div class="intel-meta-line" style="margin-top:4px">
+                    ${dec.provenance.motivatingConditions?.length ? `<span>Motive: ${esc(dec.provenance.motivatingConditions.slice(0, 2).map(m => String(m).replace(/_/g, ' ')).join(', '))}</span>` : ''}
+                    ${dec.provenance.stateAffected?.length ? `<span aria-hidden="true">·</span><span>Effect: ${esc(dec.provenance.stateAffected.slice(0, 2).join(', '))}</span>` : ''}
+                    ${dec.provenance.epistemicDelivery ? `<span aria-hidden="true">·</span><span>${dec.provenance.epistemicDelivery === 'courier_queued' ? 'Courier Dispatched' : 'Local Record'}</span>` : ''}
+                  </div>
+                ` : ''}
               </div>
             `).join('') : `<div class="intel-empty">${esc(dossier.recentDecisions.reason)}</div>`}
           </div>

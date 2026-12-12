@@ -366,11 +366,18 @@ export class RoleplayEngine {
       };
     }
 
+    const currentDay = (this.sim.state.meta.totalDaysElapsed || 0) + 1;
+    const reaction = this.brain.evaluateReactionToUtterance(charId, cleanText, {
+      stanceId,
+      attachedEvidenceCount: attachedEvidence.length,
+      currentDay
+    });
+
     const deltas = aiOut.relationship_deltas || {};
     const clampDelta = (v) => Math.max(-12, Math.min(12, Math.round(Number(v) || 0)));
 
     // Anti-farming & diminishing returns guard: empty continuations, trivial greetings,
-    // and recycled duplicate prompts do not farm unlimited diplomacy XP or trust.
+    // hollow flattery on skeptical/repeated turns, and recycled duplicate prompts do not farm unlimited diplomacy XP or trust.
     const normalizedPromptKey = cleanText.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
     const isTrivialGreeting = Boolean(options.allowEmptyContinue)
       || normalizedPromptKey.length < 4
@@ -378,7 +385,6 @@ export class RoleplayEngine {
 
     if (!Array.isArray(record.recentPromptKeys)) record.recentPromptKeys = [];
     const isDuplicatePrompt = Boolean(normalizedPromptKey && record.recentPromptKeys.includes(normalizedPromptKey));
-    const currentDay = (this.sim.state.meta.totalDaysElapsed || 0) + 1;
     if (record.lastParleyXpDay !== currentDay) {
       record.lastParleyXpDay = currentDay;
       record.meaningfulParleyCountToday = 0;
@@ -386,7 +392,7 @@ export class RoleplayEngine {
 
     let deltaScale = 1.0;
     let xpAward = 8;
-    if (isTrivialGreeting || isDuplicatePrompt) {
+    if (isTrivialGreeting || isDuplicatePrompt || reaction.flatteryRejected) {
       deltaScale = 0;
       xpAward = 0;
     } else {
@@ -405,39 +411,114 @@ export class RoleplayEngine {
 
     const scalePos = (v) => {
       const clamped = clampDelta(v);
-      // Negative consequences (insults/threats/breaches) still apply; only positive farming is dampened
+      // Negative consequences (insults/threats/breaches/skepticism) still apply; only positive farming is dampened
       return clamped > 0 ? Math.round(clamped * deltaScale) : clamped;
     };
 
-    const dTrust = scalePos(deltas.trust);
-    const dStanding = scalePos(deltas.standing);
-    const dDeterrence = scalePos(deltas.deterrence);
+    // Blend AI/offline deltas with deterministic cognitiveIdentity triggers without double-counting negative shocks
+    const rawTrust = Number(deltas.trust || 0);
+    const rawStanding = Number(deltas.standing || 0);
+    const rawDeterrence = Number(deltas.deterrence || 0);
+    const rawResentment = Number(deltas.resentment || 0);
+
+    const combinedTrust = reaction.flatteryRejected
+      ? Math.min(0, rawTrust, reaction.deltas.trust)
+      : (reaction.deltas.trust < 0 ? Math.min(rawTrust, reaction.deltas.trust) : rawTrust + Math.round(reaction.deltas.trust * 0.5));
+    const combinedStanding = reaction.flatteryRejected
+      ? Math.min(0, rawStanding, reaction.deltas.standing)
+      : (reaction.deltas.standing < 0 ? Math.min(rawStanding, reaction.deltas.standing) : rawStanding + Math.round(reaction.deltas.standing * 0.5));
+    const combinedDeterrence = reaction.deltas.deterrence > 0
+      ? Math.max(rawDeterrence, reaction.deltas.deterrence)
+      : rawDeterrence;
+    const combinedResentment = reaction.deltas.resentment > 0
+      ? Math.max(rawResentment, reaction.deltas.resentment)
+      : rawResentment + reaction.deltas.resentment;
+
+    const dTrust = scalePos(combinedTrust);
+    const dStanding = scalePos(combinedStanding);
+    const dDeterrence = scalePos(combinedDeterrence);
     const dRespect = scalePos(deltas.respect);
     const dLoyalty = scalePos(deltas.loyalty);
-    const dResentment = clampDelta(deltas.resentment);
+    const dResentment = clampDelta(combinedResentment);
 
     const updated = (dTrust || dStanding || dDeterrence || dRespect || dLoyalty || dResentment)
       ? this.brain.adjustRelations(
           charId,
           { trust: dTrust, standing: dStanding, deterrence: dDeterrence, respect: dRespect, loyalty: dLoyalty, resentment: dResentment },
-          `Free parley: "${cleanText.slice(0, 48)}"`
+          reaction.intent === 'disrespect'
+            ? `Disrespect in parley (${character.cognitiveIdentity?.archetype || 'envoy'})`
+            : reaction.flatteryRejected
+              ? 'Hollow flattery met with skepticism'
+              : `Free parley: "${cleanText.slice(0, 48)}"`
         )
       : record;
+
+    // Record explicit spoken promises into the persistent Promise Ledger so the NPC remembers and enforces deadlines
+    let recordedPromise = null;
+    if (reaction.promiseCandidate && !isDuplicatePrompt) {
+      recordedPromise = this.brain.recordPromise(charId, {
+        ...reaction.promiseCandidate,
+        day: currentDay
+      });
+    }
+
+    const episodicWrites = Array.isArray(aiOut.memory_writes) ? [...aiOut.memory_writes] : [];
+    if (reaction.grievanceNote && !isDuplicatePrompt) {
+      episodicWrites.unshift({
+        kind: reaction.intent === 'betrayal' ? 'BETRAYAL' : 'GRIEVANCE',
+        summary: reaction.grievanceNote,
+        emotionalImpact: reaction.intent === 'betrayal' ? -0.85 : -0.6,
+        salience: reaction.intent === 'betrayal' ? 0.92 : 0.82,
+        tags: ['parley', reaction.intent]
+      });
+    }
 
     const replyText = aiOut.reply_text || aiOut.text;
     this.brain.recordExchange(charId, {
       playerText: cleanText,
       npcReply: replyText,
       day: currentDay,
-      episodicWrites: aiOut.memory_writes || []
+      episodicWrites
     });
 
+    // Update persistent conversationThread continuity state
+    const threadRec = this.brain.getRecord(charId);
+    if (threadRec.conversationThread) {
+      threadRec.conversationThread.activeTopic = options.topicLabel || reaction.intent;
+      threadRec.conversationThread.lastIntent = reaction.intent;
+      if (aiOut.conditionalOffer) {
+        threadRec.conversationThread.openCounteroffer = {
+          ...aiOut.conditionalOffer,
+          day: currentDay
+        };
+      }
+      if (reaction.grievanceNote) {
+        if (!Array.isArray(threadRec.conversationThread.unresolvedGrievances)) {
+          threadRec.conversationThread.unresolvedGrievances = [];
+        }
+        threadRec.conversationThread.unresolvedGrievances.unshift({
+          day: currentDay,
+          intent: reaction.intent,
+          note: reaction.grievanceNote
+        });
+        if (threadRec.conversationThread.unresolvedGrievances.length > 5) {
+          threadRec.conversationThread.unresolvedGrievances.length = 5;
+        }
+      }
+    }
+
     // Casual free-form chat warms personal trust & political sympathy (capped at 68) — NEVER auto-grants formal Elector endorsement!
+    // Conversely, sharp disrespect/betrayal reduces Elector sympathy proportionally so dialogue affects politics truthfully.
     const elector = this.sim.state.politics.electors.find(e => e.characterId === charId);
-    if (elector && (dTrust + dStanding) > 0 && deltaScale > 0) {
-      const cap = elector.leaning === 'eldar_garamov' ? 100 : 68;
-      const sympathyGain = Math.min(3, Math.max(1, Math.round((dTrust + dStanding) * 0.25)));
-      elector.eldarSupport = Math.min(cap, Math.max(elector.eldarSupport, elector.eldarSupport + sympathyGain));
+    if (elector) {
+      if ((dTrust + dStanding) > 0 && deltaScale > 0) {
+        const cap = elector.leaning === 'eldar_garamov' ? 100 : 68;
+        const sympathyGain = Math.min(3, Math.max(1, Math.round((dTrust + dStanding) * 0.25)));
+        elector.eldarSupport = Math.min(cap, Math.max(elector.eldarSupport, elector.eldarSupport + sympathyGain));
+      } else if ((dTrust + dStanding) <= -5 || dResentment >= 5) {
+        const sympathyLoss = Math.min(5, Math.max(1, Math.round((Math.abs(dTrust + dStanding) + dResentment) * 0.25)));
+        elector.eldarSupport = Math.max(0, elector.eldarSupport - sympathyLoss);
+      }
     }
 
     if (xpAward > 0) {
@@ -460,6 +541,11 @@ export class RoleplayEngine {
       mode: aiOut.mode || 'OFFLINE_FALLBACK',
       provider: aiOut.provider || 'offline',
       toneTag: character.toneTag || 'Compact Envoy',
+      archetype: character.cognitiveIdentity?.archetype || aiOut.archetype || 'diplomat',
+      reactionIntent: reaction.intent,
+      flatteryRejected: reaction.flatteryRejected,
+      recordedPromise,
+      conditionalOffer: aiOut.conditionalOffer || null,
       emotionalState: aiOut.emotional_state,
       hiddenThought: aiOut.hidden_thought || '',
       followUpHooks: aiOut.follow_up_hooks || [],
@@ -468,7 +554,7 @@ export class RoleplayEngine {
       proposalSummary: evaluatedProposals,
       xpAwarded: xpAward,
       diminishedReturn: deltaScale < 1,
-      deltas: { trust: dTrust, standing: dStanding, deterrence: dDeterrence },
+      deltas: { trust: dTrust, standing: dStanding, deterrence: dDeterrence, resentment: dResentment },
       record: updated
     };
   }
