@@ -1,3 +1,73 @@
+# NON-NEGOTIABLE CANON REQUIREMENT: THE COMPLETE LIFE OF ELDAR GARAMOV
+
+**The manuscript must contain the complete, deeply developed life story of Eldar Garamov. Everything significant about him must be established in the narrative, from his birth and earliest survival struggles through every formative period, relationship, achievement, failure, wound, responsibility, decision, sacrifice, consequence and the full extent of his eventual legacy. This is a core manuscript requirement, not an optional subplot, a short biography, a character-sheet entry or a collection of scattered references.**
+
+Readers must be able to understand not only what Eldar becomes, but exactly how he becomes that person. They must witness his life in chronological, emotionally credible, causally connected scenes. Do not introduce him only as an already exceptional young heir, established warrior, political figure, founder or legendary commander and expect brief retrospective summaries to substitute for his lived history.
+
+## 1. Begin at the beginning: birth, survival and childhood
+
+Eldar's personal chronology must begin at the beginning of his life. Cover his birth and the circumstances surrounding it, including the traumatic birth struggles, danger, pain, uncertainty, immediate survival and consequences for the people around him. Establish the facts consistently with the world's medical, cultural, political and family context. Do not invent unsupported medical explanations or supernatural causes; where a detail has not yet been fixed in canon, develop and document it deliberately before relying on it.
+
+Continue through infancy, earliest memories, childhood and adolescence. Show his home, family, parents, household, upbringing, daily environment, early fears and attachments, first lessons, first friendships, first losses, first conflicts, first acts of courage, early mistakes and the experiences that shape his conscience. Give meaningful attention to the people who raise, teach, protect, challenge, neglect, love, betray or influence him. Establish his relationship with House Garamov, Blackthorne Keep, its people and the wider world around it.
+
+Do not compress childhood into a paragraph, montage or convenient exposition. Show distinct stages of development and the events that make those stages matter. Include ordinary days as well as defining crises: play, study, meals, work, celebrations, illness, discipline, family tensions, dangerous incidents, obligations, grief and recovery. Make the passage of time, his changing understanding and the consequences of experience clear.
+
+## 2. Cover his entire development, not only famous milestones
+
+Continue chronologically through education, training, adolescence, early adulthood, sovereignty, leadership, war, later life and every subsequent period established by canon. Account for the years between major events. Do not allow unexplained age gaps, abrupt transformations, contradictory dates or important experiences that exist only in a character profile.
+
+Show, through earned events and sustained practice, the development of his intellect, memory, judgement, strategic ability, military understanding, physical conditioning, martial skill, swordsmanship, mastery of Nightfall, discipline, composure, diplomacy, legal and administrative knowledge, economic understanding, logistical competence, leadership and command. Show teachers, training methods, tests, failures, corrections, costs and the people affected by his development. His exceptional capability must be demonstrated rather than repeatedly asserted.
+
+His established characterization remains binding: Eldar is non-magical and within the absolute peak of human potential. His presence, honour, intelligence, courage, strength, mastery and capability may be extraordinary, but must not be explained through supernatural powers or used to break the world's established rules. Preserve all approved canon, relationships, ages, dates, titles, events and cause-and-effect. Do not silently rewrite established facts to make a new scene easier.
+
+## 3. Required thematic breadth: no sanitized or one-dimensional biography
+
+Eldar's life must confront the full range of experiences and forces that genuinely shape it. The following are explicit thematic requirements for the life narrative. They are not decorative keywords: where a theme applies, develop it through concrete events, choices, relationships, institutions and lasting consequences.
+
+**Traumatic birth; struggles; Betrayal; Bloodshed; Ambition; Honor; Paranoia; Loyalty; Grief; Deceit; Brotherhood; Cruelty; Duty; Famine; Courage; Conspiracy; Sacrifice; Vengeance; Resilience; Tyranny; Love; Fear; Strategy; Doom; Redemption; Poison; Survival; Brutality; Hope; Scheming; Chivalry; Ruin; Justice; Corruption; Power; Despair; Oaths; Murder; Winter; Pride; Mercy; Chaos; Legacy; Treason; Glory; Suffering; Intrigue; Sorrow; Wisdom; Dread; Heartbreak; Triumph; Sovereignty; Logistics; Scarcity; Law; Conscience; Siege; Diplomacy; Endurance; Resolve; Steel; Borders; Vigilance; Succession; Secrecy; Discipline; Rebellion; Composure; Legitimacy; Frost; Memory; Restraint; Authority; Sabotage; Integrity; Doubt; Burden; Mastery; Cost.**
+
+The list is deliberately not exhaustive. Include everything else that materially belongs to his life: family, friendship, childhood, education, faith and belief where canon supports them, health, injury, recovery, intimacy, parenthood if established, private habits, public duty, social class, reputation, wealth, poverty, labour, law, administration, taxation, diplomacy, intelligence, warfare, governance, culture, loyalty, moral compromise, unintended consequences and the human cost of power.
+
+Do not force every theme into every chapter or manufacture melodrama to tick boxes. Each theme must appear where it is causally and historically credible, with appropriate depth. Some may recur and change meaning over time. Track who suffers, who benefits, what Eldar knows, what he misunderstands, what choices are available, what those choices cost and what remains unresolved. No suffering, victory, betrayal, romance, act of mercy or political decision should exist solely for spectacle.
+
+## 4. Make the private person and the public figure equally real
+
+Develop the full network of Eldar's relationships: parents and family, household members, tutors, mentors, servants, guards, companions, friends, rivals, enemies, fellow soldiers, commanders, political allies, adversaries, subjects and intimate relationships established by canon. Show how trust is earned, tested, broken, repaired or permanently lost. Give other people independent motives and agency; they must not exist merely to praise Eldar, serve his plans or deliver exposition.
+
+Show his private thoughts and vulnerabilities alongside his public responsibilities. Explore how fear, grief, affection, anger, doubt, pride, restraint, ambition, conscience and memory affect his decisions without reducing him to a flawless statue. His honour and exceptional ability do not remove the need to make difficult choices, endure consequences, learn, compromise where justified or accept responsibility for harm.
+
+## 5. Treat sovereignty, war and logistics as lived systems
+
+His rise and rule must be grounded in the actual operation of a medieval sovereign domain. Show the people, institutions and systems behind authority: succession, legitimacy, law, courts, councils, land rights, borders, taxation, treasury, debts, wages, trade, harvests, famine, food stores, roads, bridges, fortifications, horses, transport, weapons, armour, medicine, communications, intelligence, training, recruitment, supply, weather, winter, siege preparation, diplomacy and reconstruction.
+
+Military victories must have credible planning, intelligence, terrain, timing, supply, command, uncertainty, resistance, casualties, recovery and political aftermath. Show the burden placed on civilians, soldiers, families, workers and the treasury. A brilliant strategy does not erase scarcity, friction, mistakes or cost. Political power must create obligations as well as opportunities.
+
+## 6. Chronology and manuscript placement rules
+
+The ancient historical storyline must remain chronologically intact. **Do not place Eldar, his actions, dialogue, influence or personal-life events into chapters set before his lifetime.** The current Chapter I ancient-era narrative must continue to respect that boundary. His complete personal story must be developed when the manuscript reaches the appropriate period; do not force a premature appearance merely to satisfy this requirement.
+
+When the narrative reaches Eldar's lifetime, his account must start with the earliest part of his life and proceed through a deliberate, comprehensive chronology. Expand, redistribute or restructure the relevant later chapters and installments as necessary rather than treating one chapter as sufficient by assumption. Preserve the established historical sequence and all fixed milestones unless an explicit, documented canon revision authorizes a change. In particular, reconcile every new scene with the established ages and events, including the age-24 events, his mother's death at 27, his marriage at 31 and the age-32 campaign opening. Do not move, contradict or overwrite those anchors casually.
+
+Use memories, letters, testimony, records and flashbacks only as supplements to lived chronological scenes, not as substitutes for telling his life directly. Any flashback must have a clear temporal placement and must not create conflicting versions of events.
+
+## 7. Mandatory continuity and completeness checks
+
+Before declaring Eldar's life coverage complete, verify all of the following against the manuscript and the project's canonical reference files:
+
+- A coherent chronology from birth through every established life period, with ages, dates, locations and transitions reconciled.
+- Birth circumstances, early survival, infancy, childhood, adolescence, education, training and formative relationships shown in narrative scenes.
+- The causes and consequences of his defining virtues, skills, beliefs, fears, vulnerabilities, ambitions and decisions dramatized rather than merely listed.
+- Every established relationship, major event, wound, loss, oath, betrayal, achievement and responsibility represented consistently.
+- The required themes above meaningfully addressed wherever they belong, including their human, political, moral, economic and logistical costs.
+- The development of House Garamov, Blackthorne Keep, the Black Banner, sovereignty and Eldar's public reputation shown through credible steps and consequences.
+- No unexplained life-stage gaps, contradictory characterization, premature appearances, anachronisms, unsupported retcons or convenient knowledge.
+- A clear distinction between what is confirmed canon, what is newly established by the manuscript and what remains intentionally unresolved.
+- The consequences of Eldar's choices carried forward across relationships, institutions, campaigns, law, memory and legacy.
+
+**Completion standard:** Eldar Garamov must feel like a fully lived human life rendered in epic historical fiction, not a legendary résumé surrounded by other people's stories. The reader must know where he came from, what he endured, whom he loved, whom he lost, what he feared, what he protected, what he built, what he destroyed or failed to prevent, what he sacrificed, what his power cost others and what remains after him. Nothing essential about his life may be left as an unexplained gap simply because it is difficult, painful, politically complicated or less glorious to write.
+
+---
+
 
 
 
