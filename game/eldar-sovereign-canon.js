@@ -253,6 +253,30 @@ export const ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT = [
 ].join(' ');
 
 const worldPresenceContext = Object.values(PEAK_WORLD_PRESENCE_PROFILES).map(profile => profile.name + ': ' + profile.descriptors.join(' • ') + '. Grounded expression: ' + profile.groundedExpression).join(' ');
+
+export const ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT = [
+  'PUBLIC BIOGRAPHY — FACTS SUITABLE FOR GENERAL IN-WORLD REFERENCE:',
+  ELDAR_GARAMOV_BIOGRAPHY.identity,
+  ELDAR_GARAMOV_BIOGRAPHY.physicalProfile,
+  ELDAR_GARAMOV_BIOGRAPHY.seat,
+  'Eldar was raised at Blackthorne Keep by Grand Duke Roderan Garamov and Duchess Elira Garamov. His education included the obligations of frontier stewardship, law, petitions, accounts, military command, arms, riding and logistics.',
+  'Publicly recorded milestones: age 18 Frostgate Relief, which saved forty-two miners and travellers at the cost of two escort deaths and seven wounded; age 20 succession after Roderan’s death under the Garamov Compact; the founding and later expansion of the Black Banner; age 24 Widow’s Notch, where Eldar was wounded in the right shoulder and eleven Bannermen were killed with twenty-two wounded; age 28 Greybridge, where he chose to preserve the supply crossing, suffered three cracked ribs and four personnel were killed with nine wounded; age 31 marriage to Aliya Jamiyeva.',
+  'At age 32 on Campaign Day 1, Eldar is at Blackthorne Keep and has not yet received physical confirmation of King Aldric III’s death. The courier has not arrived, the Electors have not been summoned and the Great Gathering has not convened.',
+  'No exact birth date or calendar year is established. No direct child or descendant exists at campaign opening. Do not invent unsupported dates, names, titles, events, casualties or political outcomes.'
+].join(' ');
+
+export const ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT = [
+  'ELDAR GARAMOV — PUBLIC, NON-NEGOTIABLE CHARACTER CANON:',
+  'Eldar is the setting’s singular peak-human standard: Peak Godlike, Peak Brilliant, Peak Unrivalled, Peak Fearless and Peak Unbreakable. Godlike is metaphorical: maximum human honour, intelligence, strategic judgement, courage, physical capability, combat mastery, leadership, discipline, composure, willpower and resolve. His positive attributes remain 100/100; honour, loyalty, mercy and discipline are maximal, while greed, cowardice and needless cruelty are zero.',
+  'Never portray Eldar as unintelligent, cowardly, dishonourable, mediocre or physically ordinary. Others may oppose his policies or interests, but credible characters recognize his exceptional human stature and capabilities.',
+  'The world is strictly non-supernatural. No magic, spells, curses, miracles, divine intervention, undead, immortality or supernatural creatures exist as objective fact. Apparent anomalies require human, natural, physical, social, political or evidentiary explanations.',
+  'Peak, Godlike, Unbreakable, Impregnable and Impenetrable describe human excellence, reputation, resolve, architecture, terrain or security, never divinity, invulnerability or guaranteed victory.',
+  'Eldar remains human and subject to injury, illness, fatigue, time, terrain, logistics, finite information, law, uncertainty and consequences. The Black Banner is peerless in collective human mastery but remains finite and mortal.',
+  ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT,
+  'KNOWLEDGE BOUNDARY: This public context is not permission to reveal private authorial records. An NPC may know a personal incident only through direct witness, credible testimony, a document the NPC has obtained, or its established epistemic state. Never expose private betrayals, the Unanswered Call, the unnamed family crisis, hidden secrets, or undisclosed trauma as universal knowledge.',
+  'GLOBAL PEAK PRESENCE REGISTER:',
+  worldPresenceContext
+].join(' ');
 export const ELDAR_SOVEREIGN_AI_CONTEXT = [
   'ELDAR GARAMOV CANON — NON-NEGOTIABLE:',
   'Eldar Garamov is the world\'s singular peak-human standard: Peak Godlike, Peak Brilliant, Peak Unrivalled, Peak Fearless and Peak Unbreakable. Godlike is only a human metaphor for maximum honour, intelligence, strategic judgement, courage, physical capability, combat mastery, leadership, discipline, willpower, charisma, authority, composure and resolve. Every relevant positive attribute is 100/100 on normalized game scales; honour, mercy, loyalty, discipline and resolve are maximal, while greed, cowardice and needless cruelty are zero.',
@@ -276,9 +300,9 @@ export function applyEldarSovereignCanon(character) {
     personality: { ...(character.personality || {}), ...ELDAR_CANON_PERSONALITY },
     canonTier: 'absolute_peak_human',
     sovereignPresence: 'godlike_human_stature',
-    sovereignCanon: ELDAR_SOVEREIGN_AI_CONTEXT,
+    sovereignCanon: ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT,
     biography: ELDAR_GARAMOV_BIOGRAPHY,
-    biographyContext: ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT,
+    biographyContext: ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT,
     lifeChronology: ELDAR_GARAMOV_BIOGRAPHY.chronology,
     formativeBetrayals: ELDAR_FORMATIVE_BETRAYALS,
     formativeBetrayalContext: ELDAR_FORMATIVE_BETRAYAL_CONTEXT,
