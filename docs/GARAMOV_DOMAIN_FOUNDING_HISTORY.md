@@ -26,6 +26,18 @@ The war demonstrated two facts that shaped the settlement that followed. First, 
 
 After the fighting, Maelor rejected both a return to fragmented local rule and absorption as an ordinary royal province. He negotiated a permanent constitutional settlement with the Crown of Garam and the communities whose service had sustained the league.
 
+### Who forged the Compact
+
+The Compact was not the work of a lone lawgiver, nor was it simply dictated by a victorious king. It was forged by **three principal hands**, each representing a party whose consent was indispensable:
+
+- **Maelor Garamov, the Measure-Keeper — the architect.** Maelor supplied the constitutional design and led the negotiations for House Garamov. He insisted that the defensive league become a lawful, hereditary jurisdiction with duties, courts, protected passage, and limits on both local and royal power. He would accept stewardship, not ownership of the people.
+- **Ysara Venn, First Speaker of the Seven Hearths — the voice of the communities.** Venn carried the assembly's mandate into the settlement. She pressed for protected customary rights, a genuine route of appeal, recorded obligations, and safeguards against forced levies and arbitrary requisition. Her role ensured that the Seven Hearths assented as a represented community, not as subjects merely told to obey.
+- **Lord Chancellor Odran Vaust, Crown plenipotentiary — the Crown's binding hand.** Vaust negotiated and authenticated the Crown's undertaking under its authority. He secured the Crown's recognition of the Domain's bounded jurisdiction in exchange for lawful passage, mutual defence, and predictable obligations. He did not grant the Domain as personal property; he committed the Crown to a reciprocal constitutional settlement.
+
+These are remembered as the **Three Hands of the Compact**: Maelor conceived and negotiated its structure, Ysara secured the communities' assent, and Odran bound the Crown to its terms. None could create the Compact alone. Maelor's military success gave him leverage, not the legal authority to bind every hearth; the Seven Hearths could not impose obligations on the Crown; and a royal instrument without the House and community assents would have been another revocable-looking command rather than this reciprocal settlement.
+
+The First Compact Scroll records the three institutional seals, not three private signatures standing in for the parties. The surviving canon does not identify the individual copyist, the exact place of drafting, or the precise day of sealing. Those details remain deliberately open. The Compact's authority rests on the represented assents and their obligations, not on an invented scribe or ceremonial anecdote.
+
 The resulting instrument became known as the **First Garamov Compact**, later referred to simply as the **Garamov Compact**. Its original sealed text is the **First Compact Scroll** preserved by House Garamov. The founding settlement rested on three necessary assents:
 
 1. **The Seal of House Garamov**, accepting hereditary stewardship and responsibility for the common defence, courts, roads, stores, and lawful administration.
