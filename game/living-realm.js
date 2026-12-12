@@ -16,6 +16,78 @@ import { REGIONAL_LEADERS_12, ALL_COGNITIVE_NPCS, getAuthoritativeCharacter } fr
 import { FRIENDLY_DEPOTS, reconcileBlackBannerCompanies } from './logistics.js';
 import { computeReservistLaborPenalty, getTotalDomainPopulation } from './economy.js';
 import { createInitialDilemmaContinuityState, ensureDilemmaContinuityState } from './continuity-dilemmas.js';
+const MAX_ARCHIVED_CAUSAL_EVENT_SUMMARIES = 50000;
+
+/**
+ * Keep causal lookup history bounded while preserving lifetime event totals by type.
+ * A small cursor avoids Array.shift() on every eviction in very long campaigns.
+ */
+export function ensureCausalEventArchiveState(livingRealm, maxEntries = MAX_ARCHIVED_CAUSAL_EVENT_SUMMARIES) {
+  if (!livingRealm || typeof livingRealm !== 'object') return null;
+  if (!livingRealm.archivedCausalEventIndex || typeof livingRealm.archivedCausalEventIndex !== 'object' || Array.isArray(livingRealm.archivedCausalEventIndex)) {
+    livingRealm.archivedCausalEventIndex = {};
+  }
+  const index = livingRealm.archivedCausalEventIndex;
+  let order = Array.isArray(livingRealm.archivedCausalEventOrder)
+    ? livingRealm.archivedCausalEventOrder
+    : Object.keys(index);
+  let head = Math.max(0, Math.floor(Number(livingRealm.archivedCausalEventHead) || 0));
+  if (head > order.length) head = order.length;
+
+  let stats = livingRealm.archivedCausalEventStats;
+  if (!stats || typeof stats !== 'object' || Array.isArray(stats)) {
+    const byType = {};
+    const ids = Object.keys(index);
+    for (const id of ids) {
+      const type = String(index[id]?.type || 'UNKNOWN');
+      byType[type] = (byType[type] || 0) + 1;
+    }
+    stats = { totalArchived: ids.length, byType };
+  } else {
+    if (!stats.byType || typeof stats.byType !== 'object' || Array.isArray(stats.byType)) stats.byType = {};
+    stats.totalArchived = Math.max(0, Math.floor(Number(stats.totalArchived) || 0));
+  }
+
+  const limit = Math.max(1, Math.floor(Number(maxEntries) || MAX_ARCHIVED_CAUSAL_EVENT_SUMMARIES));
+  while (order.length - head > limit) {
+    const oldestId = order[head++];
+    if (oldestId) delete index[oldestId];
+  }
+  if (head > 4096 && head * 2 >= order.length) {
+    order = order.slice(head);
+    head = 0;
+  }
+
+  livingRealm.archivedCausalEventOrder = order;
+  livingRealm.archivedCausalEventHead = head;
+  livingRealm.archivedCausalEventStats = stats;
+  return stats;
+}
+
+function archiveCausalEventSummary(livingRealm, event) {
+  if (!livingRealm || !event?.id) return;
+  const stats = ensureCausalEventArchiveState(livingRealm);
+  const index = livingRealm.archivedCausalEventIndex;
+  if (index[event.id]) return;
+  index[event.id] = {
+    id: event.id,
+    type: event.type,
+    day: event.day,
+    tick: event.tick,
+    title: event.title,
+    originNodeId: event.originNodeId || null,
+    affectedEntities: Array.isArray(event.affectedEntities) ? [...event.affectedEntities] : [],
+    affectedDomains: Array.isArray(event.affectedDomains) ? [...event.affectedDomains] : [],
+    causeEventId: event.causeEventId || null,
+    rootCauses: Array.isArray(event.rootCauses) ? [...event.rootCauses] : [],
+    consequenceIds: Array.isArray(event.consequenceIds) ? [...event.consequenceIds] : []
+  };
+  livingRealm.archivedCausalEventOrder.push(event.id);
+  stats.totalArchived++;
+  const type = String(event.type || 'UNKNOWN');
+  stats.byType[type] = (Number(stats.byType[type]) || 0) + 1;
+  ensureCausalEventArchiveState(livingRealm);
+}
 
 export const SAVE_SCHEMA_VERSION = 4;
 
@@ -1092,6 +1164,9 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
       }
     ],
     archivedCausalEventIndex: {},
+    archivedCausalEventOrder: [],
+    archivedCausalEventHead: 0,
+    archivedCausalEventStats: { totalArchived: 0, byType: {} },
     crisisBacklogDays: {},
     eventCooldowns: { opening_dawn_watch: 9999 },
     dilemmaContinuity: createInitialDilemmaContinuityState(),
@@ -2348,9 +2423,7 @@ export function appendCausalEvent(state, graph, ev) {
   const key = ev.cooldownKey || `${ev.type}_${ev.primaryEntityId || 'realm'}`;
   if (isEventOnCooldown(state, key)) return null;
 
-  if (!lr.archivedCausalEventIndex || typeof lr.archivedCausalEventIndex !== 'object') {
-    lr.archivedCausalEventIndex = {};
-  }
+  ensureCausalEventArchiveState(lr);
 
   const nextSeq = (lr.eventSequence || 1) + 1;
   const id = `ev_d${day}_${nextSeq}_${ev.type.toLowerCase()}`;
@@ -2433,21 +2506,7 @@ export function appendCausalEvent(state, graph, ev) {
   lr.causalEvents.unshift(fullEvent);
   while (lr.causalEvents.length > 120) {
     const pruned = lr.causalEvents.pop();
-    if (pruned && pruned.id) {
-      lr.archivedCausalEventIndex[pruned.id] = {
-        id: pruned.id,
-        type: pruned.type,
-        day: pruned.day,
-        tick: pruned.tick,
-        title: pruned.title,
-        originNodeId: pruned.originNodeId || null,
-        affectedEntities: Array.isArray(pruned.affectedEntities) ? [...pruned.affectedEntities] : [],
-        affectedDomains: Array.isArray(pruned.affectedDomains) ? [...pruned.affectedDomains] : [],
-        causeEventId: pruned.causeEventId || null,
-        rootCauses: Array.isArray(pruned.rootCauses) ? [...pruned.rootCauses] : [],
-        consequenceIds: Array.isArray(pruned.consequenceIds) ? [...pruned.consequenceIds] : []
-      };
-    }
+    if (pruned?.id) archiveCausalEventSummary(lr, pruned);
   }
   lr.eventCooldowns[key] = day + (ev.cooldownDays || 10);
 
@@ -6103,6 +6162,7 @@ export function migrateSaveStateToV4(parsed, graph) {
   // Ensure additive long-horizon continuity state exists in both current and migrated schema-v4 saves.
   if (parsed.livingRealm) {
     ensureDilemmaContinuityState(parsed.livingRealm);
+    ensureCausalEventArchiveState(parsed.livingRealm);
   }
 
   // Ensure new schema-v4 causal fields (corridorDamage, harvestYieldRatio, commercialActivity, consequenceIds) always exist after load/migration
