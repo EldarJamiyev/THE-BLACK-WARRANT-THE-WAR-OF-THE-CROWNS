@@ -638,6 +638,96 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
       };
     }
   }
+
+  ,
+  {
+    key: 'curfew_aftermath', domain: 'social', priority: 89, cooldownDays: 150,
+    inspect(state) {
+      const day = currentDay(state);
+      const prior = (state?.eventEcosystem?.history || []).find(entry =>
+        entry?.key === 'settlement_unrest' && entry.status === 'resolved' && entry.choiceId === 'impose_curfew' &&
+        day - Number(entry.day || 0) >= 14 && day - Number(entry.day || 0) <= 120
+      );
+      const settlement = prior?.subjectId ? state?.livingRealm?.settlementStates?.[prior.subjectId] : null;
+      if (!prior || !settlement || Number(settlement.unrest || 0) < 20) return null;
+      return { bucket: prior.id + '_' + Math.floor(Number(settlement.unrest || 0) / 10), prior, settlement };
+    },
+    build(state, facts) {
+      const settlement = facts.settlement;
+      return {
+        title: 'The Curfew Has Not Settled ' + (settlement.name || settlement.id),
+        category: 'Branching Social Consequences',
+        summary: 'The earlier curfew order on day ' + facts.prior.day + ' did not end the dispute. ' +
+          (settlement.name || settlement.id) + ' still records unrest ' + Math.round(settlement.unrest || 0) +
+          '/100. The previous decision has created a second political obligation.',
+        choices: [
+          choice('lift_curfew_and_negotiate', 'Lift the curfew and reopen witnessed negotiations', { mercy: 7, honour: 3, legality: 2, ...settlementEffect(settlement, { unrest: -9 }) }),
+          choice('audit_curfew_costs', 'Audit arrests, losses and the local command record', { legality: 7, skillPoints: 1, ...settlementEffect(settlement, { unrest: -4 }) }),
+          choice('renew_emergency_enforcement', 'Renew emergency enforcement for another term', { dread: 6, mercy: -6, ...settlementEffect(settlement, { unrest: 3, garrisonReadiness: 3 }) })
+        ]
+      };
+    }
+  },
+  {
+    key: 'rationing_aftermath', domain: 'economic', priority: 87, cooldownDays: 145,
+    inspect(state) {
+      const day = currentDay(state);
+      const prior = (state?.eventEcosystem?.history || []).find(entry =>
+        entry?.key === 'granary_pressure' && entry.status === 'resolved' && entry.choiceId === 'ration_by_charter' &&
+        day - Number(entry.day || 0) >= 14 && day - Number(entry.day || 0) <= 120
+      );
+      const settlement = prior?.subjectId ? state?.livingRealm?.settlementStates?.[prior.subjectId] : worstSettlement(state, 'scarcityLevel', 25);
+      const grainStores = Number(state?.economy?.grainStoresT || 0);
+      if (!prior || !(grainStores < 1500 || Number(settlement?.scarcityLevel || 0) >= 25)) return null;
+      return { bucket: prior.id + '_grain_' + Math.floor(grainStores / 250), prior, settlement, grainStores };
+    },
+    build(state, facts) {
+      return {
+        title: 'The Ration Charter Comes Before the Court Again',
+        category: 'Branching Economic Consequences',
+        summary: 'The court chose rationing on day ' + facts.prior.day + '. Current stores are ' +
+          Math.round(facts.grainStores).toLocaleString() + ' t' +
+          (facts.settlement ? '; ' + (facts.settlement.name || facts.settlement.id) + ' still records scarcity ' + Math.round(facts.settlement.scarcityLevel || 0) + '/100.' : '.') +
+          ' The original order now requires review against current conditions.',
+        choices: [
+          choice('fund_ration_charter_relief', 'Fund targeted relief and review the ration schedule', { treasurySM: -180, mercy: 6, legality: 3, ...(facts.settlement ? settlementEffect(facts.settlement, { scarcityLevel: -8, unrest: -4 }) : {}) }),
+          choice('end_emergency_rationing', 'End emergency rationing and restore ordinary market access', { honour: 4, mercy: 5, legality: -1, ...(facts.settlement ? settlementEffect(facts.settlement, { unrest: -3 }) : {}) }),
+          choice('extend_ration_charter', 'Extend the charter with a published end date', { legality: 6, mercy: -2, ...(facts.settlement ? settlementEffect(facts.settlement, { scarcityLevel: 2 }) : {}) })
+        ]
+      };
+    }
+  },
+  {
+    key: 'office_grant_rivalry', domain: 'personal', priority: 76, cooldownDays: 170,
+    inspect(state) {
+      const day = currentDay(state);
+      const prior = (state?.eventEcosystem?.history || []).find(entry =>
+        entry?.key === 'npc_ambition_petition' && entry.status === 'resolved' && entry.choiceId === 'grant_measured_office' &&
+        day - Number(entry.day || 0) >= 21 && day - Number(entry.day || 0) <= 160
+      );
+      const agent = prior?.subjectId ? state?.livingRealm?.npcAgents?.[prior.subjectId] : null;
+      const memory = prior?.subjectId ? state?.npcMemories?.[prior.subjectId] : null;
+      if (!prior || !agent || Number(agent.traitVector?.ambition || 0) < 72) return null;
+      return { bucket: prior.id + '_ambition_' + Math.floor(Number(agent.traitVector?.ambition || 0) / 10), prior, agent, memory };
+    },
+    build(state, facts) {
+      const name = npcName(facts.agent);
+      return {
+        title: 'The New Office Has Drawn Rival Claims',
+        category: 'Branching Court & Character Consequences',
+        summary: name + ' received a measured office on day ' + facts.prior.day +
+          '. Their ambition remains ' + Number(facts.agent.traitVector?.ambition || 0) +
+          '/100' + (facts.memory ? ' and their current trust is ' + Math.round(facts.memory.trust ?? 50) + '/100.' : '.') +
+          ' Other court interests now challenge the appointment.',
+        choices: [
+          choice('confirm_office_and_set_bounds', 'Confirm the appointment with explicit limits and public duties', { legality: 5, honour: 2, npcDelta: { id: facts.agent.id, trust: 5, standing: 5 } }),
+          choice('commission_performance_review', 'Commission a witnessed review of the office-holder’s work', { legality: 7, npcDelta: { id: facts.agent.id, trust: 1, standing: 2 } }),
+          choice('revoke_office_after_review', 'Revoke the office after a formal review', { dread: 4, legality: 3, npcDelta: { id: facts.agent.id, trust: -8, standing: -5, deterrence: 3 } })
+        ]
+      };
+    }
+  }
+
 ]);
 
 function isOnCooldown(ecosystem, key, day) {
@@ -697,6 +787,7 @@ export function pickNextCampaignDilemma(state) {
     recurrenceKey: candidate.template.key,
     conditionFingerprint: candidate.fingerprint,
     domain: candidate.template.domain,
+    subjectId: candidate.facts.settlement?.id || candidate.facts.route?.id || candidate.facts.siege?.settlementId || candidate.facts.siege?.id || candidate.facts.elector?.id || candidate.facts.agent?.id || candidate.facts.polity?.id || null,
     generatedOnDay: day
   };
 
@@ -728,6 +819,7 @@ export function recordCampaignDilemmaResolution(state, event, choiceId, resolved
     record.status = 'resolved';
     record.resolvedOnDay = day;
     record.choiceId = String(choiceId || '');
+    record.subjectId = event.subjectId || record.subjectId || null;
   } else {
     pushBounded(ecosystem.history, {
       id: event.id,
@@ -736,6 +828,7 @@ export function recordCampaignDilemmaResolution(state, event, choiceId, resolved
       day,
       resolvedOnDay: day,
       choiceId: String(choiceId || ''),
+      subjectId: event.subjectId || null,
       type: 'dilemma',
       status: 'resolved',
       domain: event.domain || template.domain

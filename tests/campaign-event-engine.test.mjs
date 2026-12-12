@@ -202,3 +202,36 @@ test('daily engine integrates generated dilemmas with the existing UI command, s
   restored.importSnapshot(snapshot);
   assert.deepEqual(restored.state.eventEcosystem, sim.state.eventEcosystem);
 });
+
+
+test('branch follow-ups depend on previous player choices and current campaign consequences', () => {
+  const state = makeCampaignState();
+  state.livingRealm.settlementStates.frostgate = {
+    id: 'frostgate', name: 'Frostgate', unrest: 42, scarcityLevel: 28, population: 4200
+  };
+  state.eventEcosystem = {
+    ...createInitialCampaignEventState(),
+    history: [{
+      id: 'campaign_settlement_unrest_4',
+      key: 'settlement_unrest',
+      day: 100,
+      type: 'dilemma',
+      status: 'resolved',
+      choiceId: 'impose_curfew',
+      subjectId: 'frostgate'
+    }]
+  };
+  state.meta.totalDaysElapsed = 129;
+  let keys = new Set(evaluateCampaignEventCandidates(state).map(candidate => candidate.template.key));
+  assert.ok(keys.has('curfew_aftermath'), 'curfew choice must unlock a later consequence when unrest remains high');
+
+  state.eventEcosystem.history[0].choiceId = 'hold_public_hearing';
+  keys = new Set(evaluateCampaignEventCandidates(state).map(candidate => candidate.template.key));
+  assert.equal(keys.has('curfew_aftermath'), false, 'different earlier choice must not unlock the curfew branch');
+
+  state.eventEcosystem.history[0].key = 'granary_pressure';
+  state.eventEcosystem.history[0].choiceId = 'ration_by_charter';
+  state.economy.grainStoresT = 900;
+  keys = new Set(evaluateCampaignEventCandidates(state).map(candidate => candidate.template.key));
+  assert.ok(keys.has('rationing_aftermath'), 'rationing branch must re-enter only when current grain or settlement facts still justify it');
+});
