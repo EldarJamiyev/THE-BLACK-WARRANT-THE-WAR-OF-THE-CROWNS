@@ -2658,6 +2658,9 @@ class BlackWarrantApp {
       enemyPolityId: enemyPolity === 'garamov_domain' ? 'garam' : enemyPolity,
       playerStrength: Math.max(200, bb.mobilizedStrength),
       skillModifiers: this.sim.getActiveSkillModifiers(),
+      commanderAttributes: this.sim.state.meta.playerCharacterId === 'eldar_garamov'
+        ? (CANON_CHARACTERS.find(character => character.id === 'eldar_garamov')?.attributes || null)
+        : null,
       siegeContext: activeSiege,
       campaignContext: {
         operationalFatigue: Math.round(bb.operationalFatigue ?? bb.fatigue ?? 0),
