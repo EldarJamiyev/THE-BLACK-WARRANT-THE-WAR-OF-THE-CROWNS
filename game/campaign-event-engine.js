@@ -12,6 +12,19 @@ export const CAMPAIGN_EVENT_HISTORY_LIMIT = 240;
 export const CAMPAIGN_WORLD_EVENT_LIMIT = 240;
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, Number(value) || 0));
+const EVALUATION_CACHE = new WeakMap();
+function memoized(state, key, compute) {
+  if (!state || typeof state !== 'object') return compute();
+  let cache = EVALUATION_CACHE.get(state);
+  if (!cache) { cache = new Map(); EVALUATION_CACHE.set(state, cache); }
+  if (cache.has(key)) return cache.get(key);
+  const value = compute();
+  cache.set(key, value);
+  return value;
+}
+function clearEvaluationCache(state) {
+  if (state && typeof state === 'object') EVALUATION_CACHE.delete(state);
+}
 const currentDay = state => Math.max(1, Math.floor(Number(state?.meta?.totalDaysElapsed || 0)) + 1);
 const entries = value => value && typeof value === 'object' ? Object.entries(value) : [];
 
@@ -76,58 +89,62 @@ function pushBounded(array, item, limit = CAMPAIGN_EVENT_HISTORY_LIMIT) {
 }
 
 function getSettlements(state) {
-  return entries(state?.livingRealm?.settlementStates).map(([id, value]) => ({ id, ...(value || {}) }));
+  return memoized(state, 'settlements', () => entries(state?.livingRealm?.settlementStates).map(([id, value]) => ({ id, ...(value || {}) })));
 }
 
 function worstSettlement(state, field, threshold) {
-  return getSettlements(state)
+  return memoized(state, 'worst-settlement:' + field + ':' + threshold, () => getSettlements(state)
     .filter(settlement => Number(settlement[field] || 0) >= threshold)
-    .sort((a, b) => Number(b[field] || 0) - Number(a[field] || 0))[0] || null;
+    .sort((a, b) => Number(b[field] || 0) - Number(a[field] || 0))[0] || null);
 }
 
 function disruptedRoutes(state) {
-  return (state?.livingRealm?.tradeRoutes || []).filter(route =>
+  return memoized(state, 'disrupted-routes', () => (state?.livingRealm?.tradeRoutes || []).filter(route =>
     route && (route.status === 'blockaded' || route.status === 'disrupted' || Number(route.currentFlowRatio ?? 1) < 0.72)
-  );
+  ));
 }
 
 function activeSieges(state) {
-  const source = state?.logistics?.activeSieges;
-  if (Array.isArray(source)) return source.filter(siege => siege && siege.status !== 'lifted' && siege.status !== 'resolved');
-  return entries(source).map(([id, siege]) => ({ settlementId: id, ...(siege || {}) }))
-    .filter(siege => siege && siege.status !== 'lifted' && siege.status !== 'resolved');
+  return memoized(state, 'active-sieges', () => {
+    const source = state?.logistics?.activeSieges;
+    if (Array.isArray(source)) return source.filter(siege => siege && siege.status !== 'lifted' && siege.status !== 'resolved');
+    return entries(source).map(([id, siege]) => ({ settlementId: id, ...(siege || {}) }))
+      .filter(siege => siege && siege.status !== 'lifted' && siege.status !== 'resolved');
+  });
 }
 
 function ambitiousAgent(state) {
-  return Object.values(state?.livingRealm?.npcAgents || {})
+  return memoized(state, 'ambitious-agent', () => Object.values(state?.livingRealm?.npcAgents || {})
     .filter(agent => agent && Number(agent.traitVector?.ambition ?? 0) >= 72)
     .map(agent => ({
       ...agent,
       ambition: Number(agent.traitVector?.ambition || 0),
       highestGoal: (agent.goalStack || []).slice().sort((a, b) => Number(b.weight || 0) - Number(a.weight || 0))[0] || null
     }))
-    .sort((a, b) => b.ambition - a.ambition)[0] || null;
+    .sort((a, b) => b.ambition - a.ambition)[0] || null);
 }
 
 function recentAgentAction(state) {
-  const day = currentDay(state);
-  return Object.values(state?.livingRealm?.npcAgents || {})
-    .filter(agent => agent && agent.lastActionType && day - Number(agent.lastActionDay || 0) <= 3 && day >= Number(agent.lastActionDay || 0))
-    .sort((a, b) => Number(b.lastActionDay || 0) - Number(a.lastActionDay || 0))[0] || null;
+  return memoized(state, 'recent-agent-action', () => {
+    const day = currentDay(state);
+    return Object.values(state?.livingRealm?.npcAgents || {})
+      .filter(agent => agent && agent.lastActionType && day - Number(agent.lastActionDay || 0) <= 3 && day >= Number(agent.lastActionDay || 0))
+      .sort((a, b) => Number(b.lastActionDay || 0) - Number(a.lastActionDay || 0))[0] || null;
+  });
 }
 
 function weakestElector(state) {
-  return (state?.politics?.electors || [])
+  return memoized(state, 'weakest-elector', () => (state?.politics?.electors || [])
     .filter(elector => elector && elector.id)
     .slice()
-    .sort((a, b) => Number(a.eldarSupport ?? 50) - Number(b.eldarSupport ?? 50))[0] || null;
+    .sort((a, b) => Number(a.eldarSupport ?? 50) - Number(b.eldarSupport ?? 50))[0] || null);
 }
 
 function weakestPolity(state) {
-  return entries(state?.livingRealm?.polityPolitics)
+  return memoized(state, 'weakest-polity', () => entries(state?.livingRealm?.polityPolitics)
     .map(([id, polity]) => ({ id, ...(polity || {}) }))
     .filter(polity => polity.id !== 'garamov_domain')
-    .sort((a, b) => Number(b.warExhaustion || 0) - Number(a.warExhaustion || 0))[0] || null;
+    .sort((a, b) => Number(b.warExhaustion || 0) - Number(a.warExhaustion || 0))[0] || null);
 }
 
 function npcName(agent) {
@@ -741,10 +758,19 @@ function recentFingerprintExists(ecosystem, fingerprint, day, windowDays) {
 }
 
 export function evaluateCampaignEventCandidates(state) {
+  clearEvaluationCache(state);
   const ecosystem = ensureCampaignEventState(state);
   const day = currentDay(state);
   const storyFlags = state?.politics?.storyFlags || {};
   const candidates = [];
+  const recentFingerprints = new Map();
+  for (const entry of ecosystem.history) {
+    if (!entry?.fingerprint) continue;
+    const entryDay = Number(entry.day || 0);
+    if (day - entryDay > 45) continue;
+    const prior = recentFingerprints.get(entry.fingerprint);
+    if (prior === undefined || entryDay > prior) recentFingerprints.set(entry.fingerprint, entryDay);
+  }
 
   for (const template of CAMPAIGN_EVENT_TEMPLATES) {
     const cooldownKey = 'dilemma:' + template.key;
@@ -752,7 +778,8 @@ export function evaluateCampaignEventCandidates(state) {
     const facts = template.inspect(state);
     if (!facts) continue;
     const fingerprint = template.key + ':' + facts.bucket;
-    if (recentFingerprintExists(ecosystem, fingerprint, day, Math.min(45, template.cooldownDays))) continue;
+    const lastFingerprintDay = recentFingerprints.get(fingerprint);
+    if (lastFingerprintDay !== undefined && day - lastFingerprintDay <= Math.min(45, template.cooldownDays)) continue;
     candidates.push({
       template,
       facts,
@@ -916,6 +943,7 @@ const INCIDENT_RULES = Object.freeze([
  * it does not invent a new actor, resource balance or outcome.
  */
 export function tickCampaignWorldEvents(state) {
+  clearEvaluationCache(state);
   const ecosystem = ensureCampaignEventState(state);
   if (!state || typeof state !== 'object') return null;
   const day = currentDay(state);
