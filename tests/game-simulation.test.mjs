@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { PEAK_WORLD_PRESENCE_PROFILES, getPeakWorldPresence, ELDAR_SOVEREIGN_AI_CONTEXT, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, ELDAR_GARAMOV_BIOGRAPHY, ELDAR_GARAMOV_BIOGRAPHY_CONTEXT, ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT, ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_ANIMALS, ELDAR_TRAUMAS_AND_SCARS, ELDAR_CHARACTER_MATRIX } from '../game/eldar-sovereign-canon.js';
+import { PEAK_WORLD_PRESENCE_PROFILES, getPeakWorldPresence, ELDAR_SOVEREIGN_AI_CONTEXT, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, ELDAR_GARAMOV_BIOGRAPHY, ELDAR_GARAMOV_BIOGRAPHY_CONTEXT, ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT, ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT, ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT, ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_ANIMALS, ELDAR_TRAUMAS_AND_SCARS, ELDAR_CHARACTER_MATRIX } from '../game/eldar-sovereign-canon.js';
 import {
   ART_ASSETS,
   EXTENDED_ART_ASSETS,
@@ -8767,6 +8767,10 @@ test('Eldar biography, chronology, continuity and dossier canon are globally int
   assert.match(ELDAR_TRAUMAS_AND_SCARS.find(item => item.id === 'widows_notch_aftermath').record, /right shoulder/i);
   assert.match(ELDAR_CHARACTER_MATRIX.scars, /Right shoulder/i);
   assert.match(ELDAR_SOVEREIGN_AI_CONTEXT, /VERIFIED ELDAR GARAMOV BIOGRAPHY AND PRE-CAMPAIGN CHRONOLOGY/);
+  assert.ok(ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT.includes('Peak Godlike'));
+  assert.ok(ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT.includes('Frostgate Relief'));
+  assert.ok(!ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT.includes('The Unanswered Call'), 'private call must not enter universal NPC knowledge');
+  assert.ok(!ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT.includes('The Trusted Friend'), 'private betrayal must not enter universal NPC knowledge');
 });
 
 test('Eldar commander presence supports the Black Banner without bypassing attrition', () => {
