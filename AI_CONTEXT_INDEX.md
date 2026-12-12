@@ -25,6 +25,7 @@ For every task:
 
 ### Fiction / continuity
 - [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) — binding Eldar and peak-presence canon.
+- [docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md](./docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md) — 202-item evidence/status register and 22-part biographical chronicle structure; use it to keep established facts, undated records and open decisions separate.
 - [game/canon-data.js](./game/canon-data.js) — core structured canon, character records, cards and canonical data bridge.
 - [adventure-USN2mtkSgpdm-story-cards-548.json](./adventure-USN2mtkSgpdm-story-cards-548.json) — extended Story Card source; inspect relevant records, not the entire JSON.
 - [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) — political geography, realms, capitals, institutions and world reference.
