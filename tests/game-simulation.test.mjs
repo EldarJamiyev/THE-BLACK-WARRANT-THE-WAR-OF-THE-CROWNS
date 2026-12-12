@@ -7989,7 +7989,10 @@ test('139. Eldar Garamov Absolute Peak-Human Canon Is Enforced Across Character 
   assert.match(profile.voice, /peak-human strategist and warrior/i);
   const { buildCognitivePromptPacket } = await import('../game/gemini-bridge.js');
   const packet = buildCognitivePromptPacket({ character: CANON_CHARACTERS.find(c => c.id === 'elsbeth_goldmere'), simState: new GameSimulation().state, playerPrompt: 'What is known of Eldar?' });
-  assert.match(packet.worldContext.protagonistCanon, /maximum honour, intelligence, strategic (genius|judgement), courage/i, 'Every NPC AI context must receive Eldar\'s binding canon');
+  assert.match(packet.worldContext.protagonistCanon, /maximum human honour, intelligence, strategic judgement, courage/i, 'Every NPC AI context must receive Eldar\'s public binding canon');
+  assert.match(packet.worldContext.protagonistCanon, /KNOWLEDGE BOUNDARY/, 'NPC prompt context must state the evidence-based knowledge boundary');
+  assert.match(packet.worldContext.protagonistBiography, /PUBLIC BIOGRAPHY/, 'NPCs receive the public biography context');
+  assert.doesNotMatch(packet.worldContext.protagonistBiography, /TEN FORMATIVE EXPERIENCES|The Trusted Friend|The Mentor’s Betrayal|The Unanswered Call/i, 'NPC biography context must not expose private authorial history');
   const other = CANON_CHARACTERS.find(c => c.id !== canon.ELDAR_GARAMOV_ID);
   assert.equal(canon.applyEldarSovereignCanon(other), other, 'Eldar-specific override must not mutate other characters');
 });
