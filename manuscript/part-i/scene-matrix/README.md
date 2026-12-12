@@ -15,7 +15,7 @@ This is a **complete-coverage source inventory with a mixed audit status**, not 
 | SRC-067–096 | 1,502 | Authored `###` scene headings; installment-title character used as a working focalizer | 1,473 VERIFY; 29 FLAG for competing interior-access review |
 | **Total** | **3,555** | | **SRC-001–018 corrections applied; remaining scene ranges not yet manually adjudicated; no definitive CH identifiers assigned** |
 
-Current validation labels across the 3,540 entries:
+Current validation labels across the 3,555 current entries:
 
 - **1,846 REVIEW** — SRC-019–066; no final scene-level POV decision has been certified.
 - **1,473 VERIFY** — SRC-067–096; no detected alternate marker is not proof of POV consistency.
