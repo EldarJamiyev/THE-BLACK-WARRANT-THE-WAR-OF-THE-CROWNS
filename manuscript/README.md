@@ -233,3 +233,6 @@ Keep the full theme inventory in the biographical register active across the com
 - The campaign opening remains age thirty-two, Campaign Day 1, at Blackthorne Keep, before physical confirmation of Aldric III's death and before the Great Gathering.
 
 The seven-movement chronicle is a substantial expansion, not a declaration that the complete biography is finished. Continue the remaining age gaps, the full twenty-two-part architecture, the unresolved childhood-source questions and the campaign-prelude material without inventing answers to facts that canon deliberately leaves open.
+
+
+The childhood stage now has a dedicated companion interlude: [eldar-garamov/childhood-before-the-watershed.md](./eldar-garamov/childhood-before-the-watershed.md). It covers the household years through age fourteen and complements Movement I of the main chronicle; the birth date and birth circumstances remain deliberately unresolved.

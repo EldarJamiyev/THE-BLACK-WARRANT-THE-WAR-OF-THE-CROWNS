@@ -446,3 +446,10 @@ Paranoia is not a character trait: Eldar's canonical paranoia and cynicism remai
 6. Preserve Aliya's independent identity and the separate civil and military continuity charters.
 7. Keep the world entirely non-supernatural and Eldar at absolute peak-human capability.
 8. Treat this 11,505-word file as one substantial manuscript installment, not as proof that the complete twenty-two-part biography is finished.
+
+
+### Childhood scene expansion — ages 0–14
+
+The supplemental interlude [manuscript/eldar-garamov/childhood-before-the-watershed.md](../manuscript/eldar-garamov/childhood-before-the-watershed.md) adds separate childhood stages from the earliest household years through age fourteen. It develops the ordinary family environment, the distinction between parental lessons, Serella's independent role as an elder sister, Cassian's early cousin relationship, age-appropriate household duties, a market-weight dispute, an early petition hearing, the fixed age-12 Frostgate Citadel inspection and the beginning of mounted and martial training.
+
+These are newly established literary scenes and conversations authorised by the present manuscript expansion. They do not create a birth date, birth emergency, named childhood betrayer, family death or change to the fixed age-12 lesson. Eldar's first independent command remains at eighteen. The age-15 formative experience sequence remains unchanged.

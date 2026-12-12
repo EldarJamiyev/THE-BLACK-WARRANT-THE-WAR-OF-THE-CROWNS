@@ -546,3 +546,10 @@ The scenes are newly authored additions within the spaces identified by the sour
 The literary treatment translates the full set of named inspirations into original motifs: disciplined vigilance, practical survival, honour under pressure, identity after betrayal, the moral injury of war, the movement away from vengeance, compassion alongside accountability, bodily endurance, professional restraint, grief held beneath public duty and persistence without supernatural mechanisms. The inspiration names are not inserted into the fictional setting.
 
 No new birth date, birth emergency, named betrayer, secret sponsor, casualty total for an unplaced event, completed poison plot, personal captivity episode, family death, direct descendant, resurrection or magical ability is established. The campaign endpoint remains Campaign Day 1, age thirty-two, at Blackthorne Keep, before Eldar receives physical confirmation of Aldric III's death.
+
+
+### Childhood scene supplement
+
+The early household years and the staged development through age fourteen are expanded in [manuscript/eldar-garamov/childhood-before-the-watershed.md](../manuscript/eldar-garamov/childhood-before-the-watershed.md). The interlude adds scene-level development around the environment already described in Parts I and II: family life, ordinary household responsibility, the different lessons of Roderan and Elira, Serella's independence, Cassian's early family presence, Blackthorne Ward, the age-12 Frostgate Citadel inspection and pre-adolescent training.
+
+It intentionally leaves birth date and circumstances unresolved. Its new scenes are literary additions, not evidence of an otherwise undocumented birth crisis or a retcon of the recorded family history.

@@ -38,3 +38,10 @@ The chronicle covers childhood and family foundations, adolescence and the ten f
 The named inspirations are authorial reference points only. Translate their themes into Eldar's original life: disciplined vigilance, practical survival, principled duty, brotherhood, betrayal, moral injury, grief, accountability, restraint, endurance, love and leadership. Never import their characters, universes, plot events, dialogue or supernatural abilities.
 
 The full inspiration crosswalk and thematic register are maintained in the biographical epic register. The seven-movement chronicle is one substantial installment in a larger life story; it is not a claim that every year, every open record or all twenty-two planned movements are complete.
+
+
+## Childhood companion interlude
+
+- [childhood-before-the-watershed.md](./childhood-before-the-watershed.md) — 2,638 words of additional childhood scenes, from infancy/early household life through age fourteen, complementing Movement I.
+
+The interlude gives clearer stages for the early household years, small duties, Serella and Cassian, Blackthorne Ward, Elira's legal teaching, Roderan's practical instruction, age-12 Frostgate Citadel and the threshold of adolescence. It does not invent a birth date or birth emergency. Read it before the seven-movement chronicle for the most detailed childhood sequence.

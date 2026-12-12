@@ -132,3 +132,10 @@ The chronicle develops the childhood and family foundations at Blackthorne Keep,
 The Siege of Frostwall, Culling of the First Cadre, Winter of the Sealed Granary, Execution of the Boy-Scout, Collapse of Shaft Nine, Fever at the Timberline and Confessor of Graveglass remain unplaced unless a primary canon source supplies their chronology. Do not invent casualty totals, perpetrators, sponsors, identities, legal evidence or dialogue where the authoritative records leave them open. Captivity motifs do not establish a new personal captivity episode for Eldar. The captured Confessor remains a prisoner whose unfinished statement is incomplete evidence.
 
 All listed inspirations are translated into original themes and pressures; their names and fictional histories are not imported into the world. No supernatural ability, magic, resurrection, immortality, prophecy or literal divinity is introduced. Eldar remains at absolute peak-human capability, with grief, injury, error and material consequences intact.
+
+
+### Childhood scene supplement
+
+The early-years scenes are additionally expanded in [manuscript/eldar-garamov/childhood-before-the-watershed.md](./manuscript/eldar-garamov/childhood-before-the-watershed.md). This interlude develops the earliest household years through age fourteen, including the distinct influence of Roderan, Elira, Serella and Cassian; small household duties; early lessons in evidence and fairness; Blackthorne Ward; the age-12 Frostgate Citadel inspection; and the beginning of formal training.
+
+These newly authored childhood scenes establish ordinary developmental experiences, not a new birth account. The exact birth date, medical circumstances and first recorded memory remain unresolved. No death, injury to a family member, hidden family betrayal or supernatural event is added.
