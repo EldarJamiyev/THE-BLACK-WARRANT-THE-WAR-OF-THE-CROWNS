@@ -14,7 +14,7 @@ const DOMAIN_CONFIG = Object.freeze({
     label: 'Political & Constitutional',
     art: ART_ASSETS.factions.sevenElectors || ART_ASSETS.factions.householdKeep,
     effects: [
-      scale => ({ legality: 3 * scale, honour: 2 * scale, boostElectorId: 'western_houses' }),
+      scale => ({ legality: 3 * scale, honour: 2 * scale }),
       scale => ({ treasurySM: -75 * scale, legality: scale }),
       scale => ({ dread: 3 * scale, legality: -scale, mercy: -scale })
     ],
@@ -42,9 +42,9 @@ const DOMAIN_CONFIG = Object.freeze({
     label: 'Economic & Trade',
     art: ART_ASSETS.locations.goldmere || ART_ASSETS.locations.garamovDomain,
     effects: [
-      scale => ({ treasurySM: -90 * scale, pendingGrainImportsT: 10 * scale, legality: scale }),
+      scale => ({ treasurySM: -90 * scale, legality: scale, honour: scale }),
       scale => ({ treasurySM: 120 * scale, legality: -scale }),
-      scale => ({ treasurySM: -50 * scale, grainStoresT: 10 * scale, mercy: scale })
+      scale => ({ treasurySM: -50 * scale, legality: scale, mercy: scale })
     ],
     relationship: [
       scale => ({ trust: 2 * scale, standing: 2 * scale }),
@@ -56,7 +56,7 @@ const DOMAIN_CONFIG = Object.freeze({
     label: 'Diplomacy & Treaties',
     art: ART_ASSETS.factions.sevenElectors || ART_ASSETS.locations.goldmere,
     effects: [
-      scale => ({ legality: 2 * scale, honour: scale, boostElectorId: 'western_houses' }),
+      scale => ({ legality: 2 * scale, honour: scale }),
       scale => ({ treasurySM: -80 * scale, honour: scale }),
       scale => ({ dread: 2 * scale, legality: -scale })
     ],
@@ -84,7 +84,7 @@ const DOMAIN_CONFIG = Object.freeze({
     label: 'Dynasty & Succession',
     art: ART_ASSETS.characters.eldarAliya || ART_ASSETS.factions.householdKeep,
     effects: [
-      scale => ({ aliyaBond: 2 * scale, honour: scale }),
+      scale => ({ honour: 2 * scale, legality: scale }),
       scale => ({ legality: 2 * scale, mercy: scale }),
       scale => ({ dread: 2 * scale, mercy: -scale })
     ],
@@ -242,7 +242,7 @@ function buildAuthoredEvent(seed, expansionIndex) {
     category: config.label,
     art: config.art,
     minDay: 29 + expansionIndex * 2,
-    summary: `${summary} The decision is presented to ${npcId.replace(/_/g, ' ')} at ${location}.`,
+    summary: `${summary} The matter unfolds at ${location}.`,
     location,
     authoredDomain: domain,
     requiresFlag,
