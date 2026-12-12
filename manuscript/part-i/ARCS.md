@@ -1,30 +1,38 @@
-# Part I — Provisional Narrative Arc Outline
+# Part I — Candidate Narrative Movements
 
-These four arc groupings are **editorial working hypotheses**, not newly established canon. They organize the existing source sequence for review; their boundaries and titles must be checked against the full chronology and character-knowledge audit before being treated as final.
+**Status: working movement map, not final arc boundaries or chapter assignments.**
 
-| Arc | Canonical range | Working title | Narrative function to validate |
+The ranges below refer to source installments (SRC-*), not chapters. The division follows the broad development visible in the existing chronology and is useful for organizing the audit. Final arc boundaries must be chosen at verified dramatic turns, not simply at convenient source-file numbers.
+
+| Working movement | Source range | Working title | Narrative development to validate |
 |---|---|---|---|
-| I | CH-001–CH-018 | **The First Fractures** | Establish the river, road, bridge and winter pressures; show how labour orders, displacement, local witnesses and failed transport turn material disruption into human conflict. |
-| II | CH-019–CH-042 | **The Corridor and Its Authorities** | Expand the conflict into stores, water, grain, tolls, treasury, engineering, surveys and competing levels of authority. Test whether the corridor becomes a political system rather than a sequence of isolated repairs. |
-| III | CH-043–CH-074 | **The Price of the Corridor** | Track the accumulated cost of seasonal orders, contested roads, dispatches, oaths, exemptions, military readiness and the longer political threat. Vhalzareth's position and the ninth-winter material must remain chronologically grounded. |
-| IV | CH-075–CH-096 | **Communities Under Restriction** | Bring the wider consequences into schools, infirmaries, relief, mills, households, ferries, grain contracts, garrison supply and the unresolved upper-gate petition. End at the documented non-allocating inter-office status index, without resolving the larger conflict prematurely. |
+| A | SRC-001–SRC-018 | **The First Fractures** | The imperial road project disrupts river crossings, labour, forests, stores and households. Displacement, missing workers, witness records and the first winter expose the difference between imperial plans and local survival. |
+| B | SRC-019–SRC-042 | **The Corridor Takes Shape** | Bridge stores, water, quarry work, grain, tolls, treasury decisions, surveys and local jurisdiction become an interconnected system. The conflict moves beyond isolated repairs into competing claims over authority, capacity and evidence. |
+| C | SRC-043–SRC-066 | **The Cost of Coercion** | Seasonal requisitions and the corridor authority escalate into armed pressure, unlawful tolls, dispatch failures, military restraint and successive winters. The ninth-winter material at SRC-066 is a major chronological anchor, not a resolution. |
+| D | SRC-067–SRC-096 | **Lives Under Restriction** | The narrative narrows into sustained community and institutional viewpoints: guard duty, military readiness, river use, land, taxation, school meals, infirmary care, labour, markets, stores and local jurisdiction. The sequence ends with the non-allocating status index, not with a political or military settlement. |
 
-## Arc design requirements
+## Chronology anchors
 
-- Each arc must have a distinct dramatic question, a consequential turning point and an ending that changes the conditions of the next arc.
-- Each chapter must advance the larger conflict, deepen a character, alter a relationship, expose new evidence or create a durable consequence. Administrative detail is valuable only when it changes what people can do, risk, lose or decide.
-- A material problem must not repeatedly resolve through the same sequence of discovery, jurisdictional argument, conditional approval and deferral. Vary the human and political consequences while preserving realistic logistics.
-- Viewpoint changes must provide genuinely new access, not simply repeat a prior event from another observer. One viewpoint character per chapter; no head-hopping.
-- Titles must be distinctive and causally meaningful. Do not mechanically retain or mechanically replace every title containing phrases such as “could not”, “measure”, “account” or “road”. Review title and chapter content together.
-- Preserve uncertainty where evidence is unresolved. A new viewpoint cannot know a collector's identity, a conspiracy, an unrecorded motive or another character's private decision without a credible source.
-- Do not force military escalation into every chapter. Escalation may be legal, familial, economic, social, institutional or personal, but it must be visible and consequential.
+- SRC-001–SRC-018 cover the road's initial disruption, the first winter and its immediate aftermath; the early installments are short and lack explicit scene-heading structure.
+- SRC-053 explicitly identifies the third winter; SRC-054 and SRC-055 establish the fourth-winter sequence.
+- SRC-058 is the fifth-winter measure; SRC-059 opens the sixth spring; SRC-060 covers the sixth winter.
+- SRC-061 identifies the seventh year; SRC-062 the seventh winter; SRC-064 the eighth year; SRC-066 the ninth winter.
+- SRC-067 opens the tenth-year material; SRC-068 carries the tenth-winter consequences.
+- The current handoff is after SRC-096, in the early growing-season aftermath. The eleventh winter, Elyrath's fall, coalition victory, Vhalzareth's escape and discovery of the hidden archives remain future events.
 
-## Validation gates before these arcs become canonical
+These anchors support the four working movements, but they do not prove every installment's exact placement. Cross-file dates, travel times, season transitions and character knowledge still require a dedicated chronology ledger.
 
-1. Compare every chapter's dates, seasons, travel times, route status and event references against the previous and following chapters.
-2. Record each chapter's viewpoint character and verify every scene stays within that character's knowledge.
-3. Identify repeated conflict/resolution patterns and replace only those that add no new consequence; preserve evidence, logistics and continuity-bearing details.
-4. Verify that arc endings create the conditions for the next arc rather than merely ending on another unresolved administrative question.
-5. Revisit the CH-074/CH-075 boundary and every proposed turning point after the full text review.
+## Why these are not final arcs yet
 
-No source chapter has been moved or rewritten as part of this planning document.
+1. Source installments 19–66 contain 20–56 scene sections per file, but the headings do not consistently identify the viewpoint character.
+2. Installments 67–96 have named focal characters in their titles and openings, but only 95–96 are explicitly read-back documented as strict third-person limited in the current continuity record. The remaining scene sequences still need an internal POV audit.
+3. The boundary at SRC-067 is a useful change in narrative method, but it is not automatically a dramatic arc boundary.
+4. The current ending at SRC-096 preserves unresolved legal, military and material questions. It is an active continuation point, not a completed arc climax.
+
+## Arc approval requirements
+
+A final arc must have a distinct dramatic question, a causally earned turning point, a consequential ending and a clear relationship to the next arc. An arc cannot be approved solely because a source range has a round number or a convenient word-count total.
+
+Do not force military escalation into every movement. Legal, economic, social, institutional, familial and personal consequences are valid forms of escalation when they change what characters can do, risk, lose or decide.
+
+No source installment has been moved, renamed, shortened, merged or rewritten as part of this movement map.
