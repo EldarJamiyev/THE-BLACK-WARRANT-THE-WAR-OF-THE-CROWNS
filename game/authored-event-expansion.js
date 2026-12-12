@@ -1,4 +1,5 @@
 import { ART_ASSETS } from './canon-data.js';
+import { buildAuthoredEventConsequenceProfile } from './authored-event-consequences.js';
 import { POLITICAL_EVENT_SEEDS } from './authored-events/political.js';
 import { MILITARY_EVENT_SEEDS } from './authored-events/military.js';
 import { ECONOMIC_EVENT_SEEDS } from './authored-events/economic.js';
@@ -158,15 +159,18 @@ for (const chain of chains.values()) {
   }
 }
 
-function buildAuthoredChoice({ domain, eventId, title, npcId, choiceLabel, choiceIndex, scale, arcId, stage }) {
+function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage }) {
   const config = DOMAIN_CONFIG[domain];
   const choiceId = `${eventId}_${CHOICE_SUFFIXES[choiceIndex]}`;
   const effectProfile = config.effects[choiceIndex](scale);
   const relationship = config.relationship[choiceIndex](scale);
+  const consequence = buildAuthoredEventConsequenceProfile({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale });
   const choiceFlagKey = arcId && stage < 3 ? choiceFlag(arcId, stage, choiceIndex) : null;
   const completionFlag = arcId && stage === 3 ? `flag_authored_${arcId}_complete` : null;
   const effects = {
     ...effectProfile,
+    ...consequence.effects,
+    authoredOutcome: consequence.outcome,
     npcDelta: {
       id: npcId,
       ...relationship
@@ -231,7 +235,7 @@ function buildAuthoredEvent(seed, expansionIndex) {
     : Object.freeze([]);
 
   const choices = Object.freeze(choiceLabels.map((choiceLabel, choiceIndex) =>
-    buildAuthoredChoice({ domain, eventId: id, title, npcId, choiceLabel, choiceIndex, scale, arcId, stage })
+    buildAuthoredChoice({ domain, eventId: id, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage })
   ));
 
   return Object.freeze({

@@ -8,6 +8,7 @@
 import { ART_ASSETS, EXTENDED_ART_ASSETS } from './canon-data.js';
 import { AUTHORED_EVENT_EXPANSION, AUTHORED_STORY_ARCS } from './authored-event-expansion.js';
 import { evaluateCassianEvidence, evaluateVeyraGrainDistress } from './living-realm.js';
+import { formatCapturedAuthoredEventOutcome } from './authored-event-consequences.js';
 
 const SPY_TARGET_LABELS = {
   valedorn_city: 'Valedorn',
@@ -126,6 +127,74 @@ export function formatChoiceEffectsPreview(effectsOrChoice = {}) {
   }
   if (effects.veyraDecisionId) {
     parts.push(`Granary Action: ${String(effects.veyraDecisionId).replace(/_/g, ' ')}`);
+  }
+  if (effects.settlementDelta) {
+    const changes = Array.isArray(effects.settlementDelta) ? effects.settlementDelta : [effects.settlementDelta];
+    for (const change of changes) {
+      if (!change) continue;
+      const fields = [
+        ['foodBalanceT', 'Food'],
+        ['scarcityLevel', 'Scarcity'],
+        ['unrest', 'Unrest'],
+        ['garrisonReadiness', 'Garrison readiness'],
+        ['manpowerPool', 'Manpower'],
+        ['tradeIntegrity', 'Trade integrity'],
+        ['commercialActivity', 'Commercial activity'],
+        ['harvestYieldRatio', 'Harvest yield']
+      ];
+      const deltas = fields.filter(([field]) => Number.isFinite(Number(change[field])) && Number(change[field]) !== 0)
+        .map(([field, label]) => `${fmtSigned(change[field])} ${label}`);
+      if (deltas.length) parts.push(`${change.id || 'Settlement'}: ${deltas.join(', ')}`);
+    }
+  }
+  if (effects.polityDelta) {
+    const labels = [
+      ['legitimacyDelta', 'Legitimacy'],
+      ['warExhaustionDelta', 'War exhaustion'],
+      ['treasurySolvencyDelta', 'Treasury solvency'],
+      ['conspiracyPressureDelta', 'Conspiracy pressure'],
+      ['vassalLoyaltyAvgDelta', 'Vassal loyalty']
+    ];
+    const deltas = labels.filter(([field]) => Number.isFinite(Number(effects.polityDelta[field])) && Number(effects.polityDelta[field]) !== 0)
+      .map(([field, label]) => `${fmtSigned(effects.polityDelta[field])} ${label}`);
+    if (deltas.length) parts.push(`${effects.polityDelta.id || 'Polity'}: ${deltas.join(', ')}`);
+  }
+  if (effects.institutionDelta) {
+    const delta = effects.institutionDelta;
+    const changes = [
+      ['healthPctDelta', 'health'],
+      ['staffingPctDelta', 'staffing'],
+      ['authorityCompliancePctDelta', 'compliance'],
+      ['authorityLegitimacyPctDelta', 'authority legitimacy'],
+      ['infrastructureDelta', delta.infrastructureField || 'infrastructure'],
+      ['taxCompliancePctDelta', 'tax compliance'],
+      ['outputEfficiencyPctDelta', 'output efficiency']
+    ].filter(([field]) => Number.isFinite(Number(delta[field])) && Number(delta[field]) !== 0)
+      .map(([field, label]) => `${fmtSigned(delta[field])} ${label}`);
+    if (changes.length) parts.push(`${delta.institutionType || 'Local institution'}: ${changes.join(', ')}`);
+  }
+  if (effects.militaryDelta) {
+    const delta = effects.militaryDelta;
+    const changes = [
+      ['blackBannerMoraleDelta', 'Banner morale'],
+      ['operationalFatigueDelta', 'operational fatigue'],
+      ['reservistsCalledDelta', 'reservists called']
+    ].filter(([field]) => Number.isFinite(Number(delta[field])) && Number(delta[field]) !== 0)
+      .map(([field, label]) => `${fmtSigned(delta[field])} ${label}`);
+    if (changes.length) parts.push(changes.join(', '));
+  }
+  if (effects.npcGoalDelta) {
+    const delta = effects.npcGoalDelta;
+    const who = NPC_SHORT_LABELS[delta.id] || delta.id;
+    if (Number.isFinite(Number(delta.weightDelta)) && Number(delta.weightDelta) !== 0) {
+      parts.push(`${who}: ${delta.goalId.replace(/_/g, ' ')} ambition ${fmtSigned(delta.weightDelta)}`);
+    }
+  }
+  if (effects.routeDelta && Number(effects.routeDelta.flowRatioDelta)) {
+    parts.push(`${effects.routeDelta.id.replace(/_/g, ' ')} flow ${fmtSigned(effects.routeDelta.flowRatioDelta * 100, ' pts')}`);
+  }
+  if (effects.authoredOutcome?.topic) {
+    parts.push(`Event consequence: ${effects.authoredOutcome.topic} / ${effects.authoredOutcome.tone}`);
   }
   const flagKey = effects.setsFlag || effectsOrChoice?.setsFlag;
   if (flagKey) {
@@ -1548,7 +1617,13 @@ export function resolveDynamicDilemmaEvent(ev, simState) {
     hasRequiredStoryFlag(simState?.politics?.storyFlags, context.requiresFlag)
   );
   if (followUpContext) {
-    ev = Object.freeze({ ...ev, summary: followUpContext.summary + ev.summary });
+    const previousOutcome = ev.chainId && Number(ev.stage) > 1
+      ? simState?.politics?.authoredEventOutcomes?.[ev.chainId]?.[String(Number(ev.stage) - 1)]
+      : null;
+    const outcomeText = previousOutcome
+      ? `Recorded world outcome from "${previousOutcome.choiceLabel}": ${formatCapturedAuthoredEventOutcome(previousOutcome)} `
+      : '';
+    ev = Object.freeze({ ...ev, summary: followUpContext.summary + outcomeText + ev.summary });
   }
   const inq = simState?.politics?.sealsInquiry || null;
   const cassianInq = simState?.politics?.cassianInquiry || null;
