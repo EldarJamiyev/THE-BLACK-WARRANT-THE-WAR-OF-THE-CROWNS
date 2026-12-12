@@ -1,3 +1,5 @@
+> **Manuscript navigation:** [Complete manuscript index](./INDEX.md) · [Part I guide](./part-i/README.md) · [Architecture audit](./part-i/ARCHITECTURE-AUDIT.md) · [Master outline](./part-i/MASTER-OUTLINE.md) · [Source register](./part-i/CHAPTER-REGISTER.md) · [Candidate narrative movements](./part-i/ARCS.md)
+
 # NON-NEGOTIABLE CANON REQUIREMENT: THE COMPLETE LIFE OF ELDAR GARAMOV
 
 **The manuscript must contain the complete, deeply developed life story of Eldar Garamov. Everything significant about him must be established in the narrative, from his birth and earliest survival struggles through every formative period, relationship, achievement, failure, wound, responsibility, decision, sacrifice, consequence and the full extent of his eventual legacy. This is a core manuscript requirement, not an optional subplot, a short biography, a character-sheet entry or a collection of scattered references.**
