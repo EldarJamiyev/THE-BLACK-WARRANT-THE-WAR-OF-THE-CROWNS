@@ -60,6 +60,7 @@ export const CONTINUITY_DILEMMA_ARCHETYPES = Object.freeze([
   Object.freeze({ id: 'harvest_failure', domain: 'economic', label: 'Harvest and Seasonal Reserves', cooldownDays: 30 }),
   Object.freeze({ id: 'autonomous_court_action', domain: 'personal_political', label: 'Autonomous NPC Decisions', cooldownDays: 18 })
 ]);
+const CONTINUITY_DILEMMA_ARCHETYPE_IDS = new Set(CONTINUITY_DILEMMA_ARCHETYPES.map(archetype => archetype.id));
 
 export function createInitialDilemmaContinuityState() {
   return {
@@ -221,7 +222,9 @@ export function pickNextContinuityDilemma(state, day = (state?.meta?.totalDaysEl
   const currentDay = Math.max(1, Math.floor(Number(day) || 1));
   const candidates = [];
   const add = (key, priority, build) => {
-    if (!key || currentDay < Number(memory.nextEligibleDayByKey[key] || 0)) return;
+    const archetypeId = String(key || '').split(':', 1)[0];
+    if (!key || !CONTINUITY_DILEMMA_ARCHETYPE_IDS.has(archetypeId)) return;
+    if (currentDay < Number(memory.nextEligibleDayByKey[key] || 0)) return;
     if (typeof build === 'function') candidates.push({ key, priority, build });
   };
 
