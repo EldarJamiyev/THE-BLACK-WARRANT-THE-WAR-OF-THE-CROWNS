@@ -1,12 +1,13 @@
 /**
  * Track D: Illustrated CK3-Style Royal Court & Frontier Dilemma Engine (game/events-deck.js)
  *
- * Provides 16 canon-grounded campaign dilemmas triggered by days elapsed, winter/autumn shifts,
+ * Provides 28 canon-grounded authored campaign dilemmas plus state-driven recurring dilemmas triggered by campaign conditions, winter/autumn shifts,
  * frontier security, elector diplomacy, and espionage hooks. Every choice's `effects` object
  * is the single source of truth that deterministically generates its UI `preview` string.
  */
 import { ART_ASSETS, EXTENDED_ART_ASSETS } from './canon-data.js';
 import { evaluateCassianEvidence, evaluateVeyraGrainDistress } from './living-realm.js';
+import { pickNextContinuityDilemma } from './continuity-dilemmas.js';
 
 const SPY_TARGET_LABELS = {
   valedorn_city: 'Valedorn',
@@ -1708,5 +1709,21 @@ export function pickNextTriggeredDilemma(simState) {
       return resolveDynamicDilemmaEvent(ev, simState);
     }
   }
-  return null;
+
+  // After eligible authored content, derive the next dilemma from live campaign conditions.
+  // The generated event reuses the existing Royal Court modal and command-resolution path.
+  const continuityEvent = pickNextContinuityDilemma(simState, days);
+  if (!continuityEvent) return null;
+  return Object.freeze({
+    ...continuityEvent,
+    choices: Object.freeze((continuityEvent.choices || []).map(choice => {
+      const effects = Object.freeze({ ...(choice.effects || {}) });
+      return Object.freeze({
+        ...choice,
+        setsFlag: choice.setsFlag || effects.setsFlag || null,
+        effects,
+        preview: formatChoiceEffectsPreview(effects)
+      });
+    }))
+  });
 }
