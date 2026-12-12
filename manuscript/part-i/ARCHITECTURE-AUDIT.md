@@ -12,7 +12,7 @@ The source material has three different structural patterns:
 
 - **SRC-001–SRC-018:** short opening installments, all below 10,001 words. They have no explicit scene headings and need scene boundaries and viewpoint changes reconstructed from the prose before they can be grouped safely.
 - **SRC-019–SRC-066:** long ensemble-style source installments with approximately 20–56 numbered scene sections per file. Their headings describe actions, places and developments but do not consistently declare a POV character. Treating each file as one chapter would risk mixing unrelated viewpoints.
-- **SRC-067–SRC-096:** thirty long source installments with named focal characters in their titles and openings, each containing approximately 26–68 scene sections. They provide thirty strong chapter nuclei, but title/opening alignment alone does not prove every scene remains inside one viewpoint. The existing continuity record explicitly confirms strict third-person limited POV for SRC-095 (Edda) and SRC-096 (Aven); SRC-067–SRC-094 still require full scene-level validation.
+- **SRC-067–SRC-096:** thirty long source installments with named focal characters in their titles and openings, each containing approximately 26–68 scene sections. They provide thirty strong chapter nuclei, but title/opening alignment alone does not prove every scene remains inside one viewpoint. Earlier continuity notes described intended single-focalizer treatment in SRC-095 (Edda) and SRC-096 (Aven), but the Phase 2.1 scene review identifies a direct interior-access leak in SRC-095 Scene XXXVII and other review candidates. Neither installment is certified as fully POV-clean. The 29 marker flags across SRC-067–SRC-096 are inventoried separately; full scene-level adjudication remains incomplete.
 
 **Conclusion:** the definitive chapter count cannot responsibly be set from file count or word count alone. The final structure must be produced from a scene-by-scene viewpoint and chronology map. The 18-file, 100,479-word shortfall is only a hypothetical calculation under the assumption that all 18 short files become separate chapters. It is not the final expansion target.
 
@@ -46,7 +46,7 @@ The first paragraphs identify several distinct focal characters and settings: Te
 
 ### SRC-019–SRC-066: scene-rich ensemble source files
 
-These forty-eight files are already long enough to satisfy the raw 10,001-word benchmark, but their internal scene headings range from roughly 20 to 56 per source file. The sequence develops the bridge stores, water and drainage, mills, quarry and road work, household and grain accounts, tolls, treasury and regional authority, winter logistics, the corridor authority, armed coercion, dispatch failures and the ninth-winter military position.
+These fifty source files (48 distinct numeric labels plus the two additional files using duplicated labels 21 and 22) are already long enough to satisfy the raw 10,001-word benchmark, but their internal scene headings range from roughly 20 to 56 per source file. The sequence develops the bridge stores, water and drainage, mills, quarry and road work, household and grain accounts, tolls, treasury and regional authority, winter logistics, the corridor authority, armed coercion, dispatch failures and the ninth-winter military position.
 
 The scene headings alone do not establish a single viewpoint for each whole file. Many headings move between distinct people, institutions and locations. Before assigning chapters, create one row per scene with:
 
@@ -93,8 +93,8 @@ The following are **chapter nuclei**, not yet approved chapter IDs. Their focal 
 | SRC-092 | Varrin | 55 | Grain ownership, market contracts, funding and the risk of selling or promising the crop twice. |
 | SRC-093 | Dela | 50 | Infirmary care, water, medicine, labour and the limits of what care can promise. |
 | SRC-094 | Sera | 60 | Garden boundary, restoration, household loss, consent and compensation. |
-| SRC-095 | Edda | 52 | The limited pasture-care agreement for the injured mare; strict third-person limited is documented in the continuity record. |
-| SRC-096 | Aven | 50 | Correction of the mare's misclassified payment and the non-allocating inter-office status index; strict third-person limited is documented in the continuity record. |
+| SRC-095 | Edda | 52 | The limited pasture-care agreement for the injured mare; Edda is the working focalizer, but Scene XXXVII contains a direct Talla interior-access leak requiring correction. |
+| SRC-096 | Aven | 50 | Correction of the mare's misclassified payment and the non-allocating inter-office status index; Aven is the working focalizer. Three scanner flags were reviewed as reported requests or documentary proposals, not confirmed unmediated access to Harl. |
 
 Repeated focal-character names (Aven, Dela and Sera) do not automatically mean their separated source installments belong to one chapter. Their chronology, intervening consequences and dramatic shape must decide whether they remain distinct chapters or contribute scenes to a larger same-POV chapter.
 
@@ -123,7 +123,7 @@ A separate cross-reference ledger is still required for exact day/date reference
 
 The later source titles repeatedly use constructions such as “could not”, “measure”, “account”, “road”, “price” and “promise”. These phrases are often thematically relevant, but the pattern becomes mechanically similar across consecutive installments. The final chapter titles must be reviewed against each chapter's actual dramatic turn and focal character rather than mechanically preserving or replacing the wording.
 
-The scene lists also revisit recurring administrative processes: a demand arrives, capacity is measured, authority is disputed, a limited permission or refusal is recorded, and the issue is deferred. Preserve the logistical and legal facts that matter, but ensure each recurrence changes a relationship, reveals evidence, imposes a different cost or advances a new institutional or personal consequence. Repeated accounting language is not itself a new plot event.
+The scene lists also revisit recurring administrative processes: a demand arrives, capacity is measured, authority is disputed, a limited permission or refusal is recorded, and the issue is deferred. Preserve the logistical and legal facts that matter, but ensure each recurrence changes a relationship, reveals evidence, imposes a different cost or advances a new institutional or personal consequence. Repeated accounting language is not itself a new plot event. A direct source comparison also confirms that SRC-030 Scene VIII and Scene XXIV, both titled “A hedge is not a receipt”, contain the same 2,133-character body after whitespace normalisation. This is an exact duplicate candidate, not a confirmed alternate-POV retelling. Preserve both source positions until the intended sequence and any overwritten material are resolved.
 
 ## 6. Master-architecture decision
 
@@ -141,8 +141,8 @@ The source files are preserved as source records. A final chapter may draw scene
 
 ## 7. Audit completion gates still outstanding
 
-- [ ] Produce the complete scene-level POV matrix for SRC-001–SRC-066.
-- [ ] Verify every scene in SRC-067–SRC-096 for viewpoint continuity, including any scene where the focal character is absent.
+- [ ] Complete manual full-scene POV, chronology and character-knowledge adjudication for the 2,038 REVIEW entries in SRC-001–SRC-066; confirm the 192 opening boundaries rather than treating separators as automatically valid scenes.
+- [ ] Verify all 1,502 scenes in SRC-067–SRC-096 for third-person-limited continuity, including the 29 flagged markers and the 1,473 VERIFY entries; resolve the two currently recorded direct/high-confidence access leaks.
 - [ ] Build the dated chronology and character-presence ledger across all 98 source files.
 - [ ] Identify repeated scenes, duplicated information, title patterns and repeated conflict/resolution structures.
 - [ ] Assemble same-POV scene clusters into actual chapters without combining unrelated viewpoints.
@@ -153,4 +153,4 @@ The source files are preserved as source records. A final chapter may draw scene
 
 ## 8. Immediate next task
 
-Create the full scene-level POV and chronology matrix for SRC-001–SRC-066, then validate the thirty named focal-character sequences in SRC-067–SRC-096. Use that evidence to produce the definitive chapter clusters and final chapter count. Keep SRC-097–SRC-098 on hold until the architecture is approved. Do not expand the eighteen short source files yet.
+The first-pass matrix now covers 3,540 scene/boundary entries: 2,038 REVIEW, 1,473 VERIFY, 29 FLAG and zero PASS. The next task is manual adjudication against complete source scenes: establish focalizer evidence and knowledge limits, reconcile scene chronology and relationships, resolve the exact SRC-030 duplicate, and distinguish repeated scenes from later retellings. Only after every entry is resolved should same-POV chapters and final arc boundaries be approved. Keep Installments 97–98 and all expansion work on hold; do not move or rewrite source files during this validation stage.
