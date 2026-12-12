@@ -259,3 +259,41 @@ test('identical seeded campaign states produce identical incident and dilemma se
   };
   assert.deepEqual(replay(), replay());
 });
+
+
+test('grain relief never creates imported stock without paying the live market price', () => {
+  const state = makeCampaignState();
+  state.economy.grainStoresT = 0;
+  state.economy.grainCapacityT = 2600;
+  state.economy.treasurySM = 0;
+  state.economy.marketHistory.goldmereGrainPrice = 18;
+
+  const granary = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === 'granary_pressure');
+  const granaryEvent = granary.build(state, granary.inspect(state));
+  for (const option of granaryEvent.choices) {
+    const effects = option.effects || {};
+    if (effects.pendingGrainImportsT > 0) {
+      assert.ok(effects.treasurySM < 0, option.id + ' must charge treasury for imported grain');
+      assert.equal(Math.abs(effects.treasurySM), effects.pendingGrainImportsT * 18,
+        option.id + ' must use the live Goldmere grain benchmark');
+    }
+  }
+  assert.ok(granaryEvent.choices.some(option => option.id === 'audit_import_contracts'));
+  assert.ok(granaryEvent.choices.some(option => option.id === 'publish_emergency_ration_register'));
+
+  state.livingRealm.settlementStates.frostgate = {
+    id: 'frostgate', name: 'Frostgate', unrest: 45, scarcityLevel: 60, population: 4200
+  };
+  const scarcity = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === 'frontier_settlement_scarcity');
+  const scarcityEvent = scarcity.build(state, scarcity.inspect(state));
+  for (const option of scarcityEvent.choices) {
+    const effects = option.effects || {};
+    if (effects.pendingGrainImportsT > 0) {
+      assert.ok(effects.treasurySM < 0, option.id + ' must not grant unpaid imported grain');
+      assert.equal(Math.abs(effects.treasurySM), effects.pendingGrainImportsT * 18,
+        option.id + ' must use the live market benchmark');
+    }
+  }
+  assert.ok(scarcityEvent.choices.some(option => option.id === 'audit_local_distribution'));
+  assert.ok(scarcityEvent.choices.some(option => option.id === 'audit_local_weighbills'));
+});

@@ -150,6 +150,9 @@ function weakestPolity(state) {
 function npcName(agent) {
   return agent?.name || agent?.displayName || agent?.id || 'the petitioner';
 }
+function grainUnitPrice(state) {
+  return Math.max(1, Number(state?.economy?.marketHistory?.goldmereGrainPrice || 18));
+}
 
 function choice(id, label, effects) {
   return {
@@ -183,11 +186,24 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
     build(state, facts) {
       const route = facts.routes[0];
       const settlement = facts.settlement;
-      const cost = Math.min(900, Math.max(0, Math.round(Math.max(0, 1500 - facts.stores) * 0.45)));
+      const unitPrice = grainUnitPrice(state);
+      const treasury = Number(state?.economy?.treasurySM || 0);
+      const requiredTonnes = Math.min(120, Math.max(20, Math.round(Math.max(0, facts.cap - facts.stores) * 0.18)));
+      const contractCost = requiredTonnes * unitPrice;
+      const contractChoice = treasury >= contractCost
+        ? choice('secure_import_contract', 'Pay ' + contractCost.toLocaleString() + ' SM for ' + requiredTonnes + ' tonnes of imported grain', {
+            treasurySM: -contractCost, pendingGrainImportsT: requiredTonnes, honour: 3, npcDelta: { id: 'elsbeth_goldmere', trust: 5, standing: 3 },
+            ...(route ? { routeDelta: { id: route.id, flowRatioDelta: 0.12 } } : {})
+          })
+        : choice('audit_import_contracts', 'Audit import claims and publish a ration schedule before committing unavailable silver', {
+            legality: 5, honour: 2, ...settlementEffect(settlement, { unrest: -2 })
+          });
       const reserveRelease = Math.min(90, Math.max(0, facts.stores));
       const reserveChoice = reserveRelease >= 10
         ? choice('open_domain_reserves', 'Release ' + Math.round(reserveRelease) + ' tonnes from the domain reserve to distressed parishes', { grainStoresT: -reserveRelease, mercy: 8, honour: 4, ...settlementEffect(settlement, { scarcityLevel: -10, unrest: -5 }) })
-        : choice('commission_small_import', 'Commission a small emergency relief shipment', { treasurySM: -Math.min(180, Math.max(0, Number(state?.economy?.treasurySM || 0))), pendingGrainImportsT: 30, mercy: 4, honour: 2, ...settlementEffect(settlement, { scarcityLevel: -5 }) });
+        : treasury >= 30 * unitPrice
+          ? choice('commission_small_import', 'Purchase 30 tonnes of emergency relief grain for ' + (30 * unitPrice).toLocaleString() + ' SM', { treasurySM: -(30 * unitPrice), pendingGrainImportsT: 30, mercy: 4, honour: 2, ...settlementEffect(settlement, { scarcityLevel: -5 }) })
+          : choice('publish_emergency_ration_register', 'Publish an emergency ration register and protect the remaining household stores', { legality: 5, mercy: 1, ...settlementEffect(settlement, { unrest: -2 }) });
       return {
         title: 'A Deficit in the Winter Granary Ledgers',
         category: 'Economic & Social Stability',
@@ -195,10 +211,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
           (route ? ' ' + (route.name || route.id) + ' is ' + route.status + ' at ' + Math.round(Number(route.currentFlowRatio ?? 1) * 100) + '% flow.' : '') +
           (settlement ? ' ' + (settlement.name || settlement.id) + ' reports scarcity at ' + Math.round(settlement.scarcityLevel || 0) + '/100.' : ''),
         choices: [
-          choice('secure_import_contract', 'Pay ' + cost.toLocaleString() + ' SM for an emergency grain contract', {
-            treasurySM: -cost, pendingGrainImportsT: 120, honour: 3, npcDelta: { id: 'elsbeth_goldmere', trust: 5, standing: 3 },
-            ...(route ? { routeDelta: { id: route.id, flowRatioDelta: 0.12 } } : {})
-          }),
+          contractChoice,
           reserveChoice,
           choice('ration_by_charter', 'Enforce measured rationing under the winter charter', {
             legality: 5, dread: 2, mercy: -4,
@@ -514,9 +527,17 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
     build(state, facts) {
       const settlement = facts.settlement;
       const available = Math.min(60, Math.max(0, Number(state?.economy?.grainStoresT || 0)));
+      const unitPrice = grainUnitPrice(state);
+      const treasury = Number(state?.economy?.treasurySM || 0);
       const reliefChoice = available >= 10
         ? choice('dispatch_food_relief', 'Dispatch ' + Math.round(available) + ' tonnes from available stores', { grainStoresT: -available, mercy: 6, honour: 2, ...settlementEffect(settlement, { scarcityLevel: -12, unrest: -5 }) })
-        : choice('purchase_emergency_relief', 'Purchase an emergency relief shipment', { treasurySM: -Math.min(200, Math.max(0, Number(state?.economy?.treasurySM || 0))), pendingGrainImportsT: 30, mercy: 5, honour: 2, ...settlementEffect(settlement, { scarcityLevel: -6, unrest: -3 }) });
+        : treasury >= 30 * unitPrice
+          ? choice('purchase_emergency_relief', 'Purchase 30 tonnes of emergency relief for ' + (30 * unitPrice).toLocaleString() + ' SM', { treasurySM: -(30 * unitPrice), pendingGrainImportsT: 30, mercy: 5, honour: 2, ...settlementEffect(settlement, { scarcityLevel: -6, unrest: -3 }) })
+          : choice('audit_local_distribution', 'Audit local grain distribution and publish the verified household register', { legality: 5, honour: 2, ...settlementEffect(settlement, { unrest: -3 }) });
+      const localSupplyCost = 40 * unitPrice;
+      const localSupplyChoice = treasury >= localSupplyCost
+        ? choice('buy_local_supplies', 'Purchase 40 tonnes of local supplies for ' + localSupplyCost.toLocaleString() + ' SM', { treasurySM: -localSupplyCost, pendingGrainImportsT: 40, legality: 2, ...settlementEffect(settlement, { scarcityLevel: -8 }) })
+        : choice('audit_local_weighbills', 'Audit local weighbills and investigate unrecorded losses', { legality: 5, honour: 1, ...settlementEffect(settlement, { unrest: -2 }) });
       return {
         title: 'The Stores at ' + (settlement.name || settlement.id) + ' Are Thinning',
         category: 'Settlement & Population',
@@ -525,7 +546,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
           '. The report is based on the settlement ledger, not a random seasonal event.',
         choices: [
           reliefChoice,
-          choice('buy_local_supplies', 'Purchase additional supplies for the settlement', { treasurySM: -300, pendingGrainImportsT: 40, legality: 2, ...settlementEffect(settlement, { scarcityLevel: -8 }) }),
+          localSupplyChoice,
           choice('protect_existing_stocks', 'Protect the remaining stores and investigate losses', { legality: 5, dread: 3, ...settlementEffect(settlement, { scarcityLevel: -2, unrest: 1 }) })
         ]
       };
