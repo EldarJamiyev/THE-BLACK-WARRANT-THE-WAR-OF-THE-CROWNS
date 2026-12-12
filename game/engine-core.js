@@ -108,6 +108,7 @@ import {
   resolveVeyraGrainResponse
 } from './living-realm.js';
 import { executePlayerGovernanceAction } from './governed-continent.js';
+import { captureAuthoredEventOutcome } from './authored-event-consequences.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
 
@@ -1323,8 +1324,20 @@ export class GameSimulation {
           for (const change of changes) {
             const settlement = change?.id ? s.livingRealm.settlementStates[change.id] : null;
             if (!settlement) continue;
-            for (const field of ['unrest', 'scarcityLevel', 'garrisonReadiness']) {
-              if (Number.isFinite(Number(change[field]))) settlement[field] = Math.max(0, Math.min(100, Number(settlement[field] || 0) + Number(change[field])));
+            const settlementBounds = {
+              unrest: [0, 100],
+              scarcityLevel: [0, 100],
+              garrisonReadiness: [0, 100],
+              foodBalanceT: [0, 1000000],
+              manpowerPool: [0, 1000000],
+              tradeIntegrity: [0, 100],
+              commercialActivity: [0, 200],
+              harvestYieldRatio: [0.4, 1.3]
+            };
+            for (const [field, [minimum, maximum]] of Object.entries(settlementBounds)) {
+              if (Number.isFinite(Number(change[field]))) {
+                settlement[field] = Math.max(minimum, Math.min(maximum, Number(settlement[field] || 0) + Number(change[field])));
+              }
             }
           }
         }
@@ -1333,6 +1346,91 @@ export class GameSimulation {
           if (route) {
             route.currentFlowRatio = Math.max(0, Math.min(1, Number(((route.currentFlowRatio ?? 1) + Number(eff.routeDelta.flowRatioDelta || 0)).toFixed(3))));
             if (route.currentFlowRatio >= 0.72 && (route.status === 'disrupted' || route.status === 'blockaded')) route.status = 'open';
+          }
+        }
+
+        if (eff.polityDelta && s.livingRealm?.polityPolitics) {
+          const polity = s.livingRealm.polityPolitics[eff.polityDelta.id];
+          if (polity) {
+            const fields = {
+              legitimacyDelta: 'legitimacy',
+              warExhaustionDelta: 'warExhaustion',
+              treasurySolvencyDelta: 'treasurySolvency',
+              conspiracyPressureDelta: 'conspiracyPressure',
+              vassalLoyaltyAvgDelta: 'vassalLoyaltyAvg'
+            };
+            for (const [deltaField, stateField] of Object.entries(fields)) {
+              if (Number.isFinite(Number(eff.polityDelta[deltaField]))) {
+                polity[stateField] = Math.max(0, Math.min(100, Number(polity[stateField] ?? 0) + Number(eff.polityDelta[deltaField])));
+              }
+            }
+          }
+        }
+
+        if (eff.institutionDelta && s.livingRealm?.governedContinent?.settlementGovernance) {
+          const change = eff.institutionDelta;
+          const governance = s.livingRealm.governedContinent.settlementGovernance[change.settlementId];
+          if (governance) {
+            const institution = governance.institutions?.find(item => item.type === change.institutionType);
+            if (institution) {
+              for (const [deltaField, stateField] of [['healthPctDelta', 'healthPct'], ['staffingPctDelta', 'staffingPct']]) {
+                if (Number.isFinite(Number(change[deltaField]))) {
+                  institution[stateField] = Math.max(0, Math.min(100, Number(institution[stateField] ?? 0) + Number(change[deltaField])));
+                }
+              }
+              institution.pressureState = institution.healthPct >= 72 ? 'steady' : institution.healthPct >= 48 ? 'strained' : 'imperiled';
+              institution.lastAffectedDay = (s.meta.totalDaysElapsed || 0) + 1;
+              institution.lastActorId = 'eldar_garamov';
+            }
+
+            const authorityFields = [
+              ['authorityCompliancePctDelta', 'compliancePct'],
+              ['authorityLegitimacyPctDelta', 'legitimacyPct']
+            ];
+            for (const [deltaField, stateField] of authorityFields) {
+              if (Number.isFinite(Number(change[deltaField])) && governance.authority) {
+                governance.authority[stateField] = Math.max(0, Math.min(100, Number(governance.authority[stateField] ?? 0) + Number(change[deltaField])));
+              }
+            }
+
+            const infrastructureFields = new Set(['roadRepairPct', 'granaryConditionPct', 'wallConditionPct', 'crossingConditionPct']);
+            if (infrastructureFields.has(change.infrastructureField) && Number.isFinite(Number(change.infrastructureDelta)) && governance.infrastructure) {
+              const field = change.infrastructureField;
+              governance.infrastructure[field] = Math.max(0, Math.min(100, Number(governance.infrastructure[field] ?? 0) + Number(change.infrastructureDelta)));
+            }
+
+            const localEconomyFields = [
+              ['taxCompliancePctDelta', 'taxCompliancePct'],
+              ['outputEfficiencyPctDelta', 'outputEfficiencyPct']
+            ];
+            for (const [deltaField, stateField] of localEconomyFields) {
+              if (Number.isFinite(Number(change[deltaField])) && governance.localEconomy) {
+                governance.localEconomy[stateField] = Math.max(0, Math.min(100, Number(governance.localEconomy[stateField] ?? 0) + Number(change[deltaField])));
+              }
+            }
+          }
+        }
+
+        if (eff.militaryDelta) {
+          const military = eff.militaryDelta;
+          const banner = s.logistics?.blackBanner;
+          if (banner && Number.isFinite(Number(military.blackBannerMoraleDelta))) {
+            banner.morale = Math.max(10, Math.min(100, Number(banner.morale ?? 90) + Number(military.blackBannerMoraleDelta)));
+          }
+          if (banner && Number.isFinite(Number(military.operationalFatigueDelta))) {
+            banner.operationalFatigue = Math.max(0, Math.min(100, Number(banner.operationalFatigue ?? 0) + Number(military.operationalFatigueDelta)));
+          }
+          const forces = s.logistics?.domainForces;
+          if (forces && Number.isFinite(Number(military.reservistsCalledDelta))) {
+            forces.reservistsCalled = Math.max(0, Number(forces.reservistsCalled || 0) + Number(military.reservistsCalledDelta));
+          }
+        }
+
+        if (eff.npcGoalDelta && s.livingRealm?.npcAgents) {
+          const delta = eff.npcGoalDelta;
+          const goal = s.livingRealm.npcAgents[delta.id]?.goalStack?.find(item => item.id === delta.goalId);
+          if (goal && Number.isFinite(Number(delta.weightDelta))) {
+            goal.weight = Math.max(0, Math.min(100, Number(goal.weight ?? 50) + Number(delta.weightDelta)));
           }
         }
         if (eff.siegeDelta && s.logistics?.activeSieges) {
@@ -1478,6 +1576,23 @@ export class GameSimulation {
             graph: this.graph
           });
         }
+        if (active.authoredDomain && active.chainId && Number.isInteger(active.stage) && eff.authoredOutcome) {
+          if (!s.politics.authoredEventOutcomes || typeof s.politics.authoredEventOutcomes !== 'object') {
+            s.politics.authoredEventOutcomes = {};
+          }
+          if (!s.politics.authoredEventOutcomes[active.chainId] || typeof s.politics.authoredEventOutcomes[active.chainId] !== 'object') {
+            s.politics.authoredEventOutcomes[active.chainId] = {};
+          }
+          s.politics.authoredEventOutcomes[active.chainId][String(active.stage)] = {
+            eventId: active.id,
+            choiceId: choice.id,
+            choiceLabel: choice.label,
+            day: (s.meta.totalDaysElapsed || 0) + 1,
+            profile: eff.authoredOutcome,
+            observed: captureAuthoredEventOutcome(s, eff.authoredOutcome)
+          };
+        }
+
         const flagKey = choice.setsFlag || eff.setsFlag || null;
         if (flagKey) {
           s.politics.storyFlags[flagKey] = true;
