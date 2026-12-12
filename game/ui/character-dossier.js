@@ -140,6 +140,25 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
             `).join('') : `<div class="intel-empty">${esc(dossier.ambitions.reason)}</div>`}
           </div>
 
+          ${dossier.id === 'eldar_garamov' && dossier.biography ? `
+            <div class="dossier-section" data-testid="dossier-eldar-biography" data-dossier-section="eldar-biography">
+              <h3>Pre-Campaign Life Chronicle</h3>
+              <p class="dossier-prose">${esc(dossier.biography.summary)}</p>
+              <div class="intel-subhead">Upbringing &amp; Education</div>
+              ${(dossier.biography.upbringing || []).map(item => `
+                <div class="intel-row-item"><div class="intel-row-sub">${esc(item)}</div></div>
+              `).join('')}
+              <div class="intel-subhead" style="margin-top:10px">Age-Anchored Timeline</div>
+              ${(dossier.lifeChronology || []).map(item => `
+                <div class="intel-row-item" data-timeline-age="${esc(item.age)}">
+                  <div class="intel-row-title"><strong>${esc(item.age)} · ${esc(item.title)}</strong></div>
+                  <div class="intel-row-sub">${esc(item.record)}</div>
+                </div>
+              `).join('')}
+              <div class="intel-note">Calendar birth date and exact years are not established. Unaged events remain undated; this chronology does not create new canon.</div>
+            </div>
+          ` : ''}
+
           <div class="dossier-section" data-testid="dossier-house-lineage" data-dossier-section="political-position">
             <h3>3. Political Position — House, Lineage &amp; Institutional Standing</h3>
             <div class="intel-meta-line" style="margin-bottom:6px">
