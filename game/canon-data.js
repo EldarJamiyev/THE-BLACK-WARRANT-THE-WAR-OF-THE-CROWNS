@@ -1475,7 +1475,7 @@ export const DOMAIN_SURVEY_REGISTRY = Object.freeze({
 /**
  * Principal Characters & Cognitive Seeds (wired directly to organized JPG portraits + SVG fallbacks).
  */
-import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, getPeakWorldPresence, applyPeakWorldPresence, applyEldarSovereignCanon } from './eldar-sovereign-canon.js';
+import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, ELDAR_BIOGRAPHICAL_CHRONOLOGY, getPeakWorldPresence, applyPeakWorldPresence, applyEldarSovereignCanon } from './eldar-sovereign-canon.js';
 
 export const CORE_CHARACTERS_72 = [
   {
@@ -1492,6 +1492,7 @@ export const CORE_CHARACTERS_72 = [
     attributes: { ...ELDAR_PEAK_HUMAN_ATTRIBUTES },
     formativeBetrayals: ELDAR_FORMATIVE_BETRAYALS,
     formativeBetrayalContext: ELDAR_FORMATIVE_BETRAYAL_CONTEXT,
+    biographicalChronology: ELDAR_BIOGRAPHICAL_CHRONOLOGY,
     canonTier: 'absolute_peak_human',
     sovereignPresence: 'godlike_human_stature',
     presenceProfileId: 'eldar_garamov',

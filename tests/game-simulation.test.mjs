@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { PEAK_WORLD_PRESENCE_PROFILES, getPeakWorldPresence, ELDAR_SOVEREIGN_AI_CONTEXT, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, ELDAR_GARAMOV_BIOGRAPHY, ELDAR_GARAMOV_BIOGRAPHY_CONTEXT, ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT, ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT, ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT, ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_ANIMALS, ELDAR_TRAUMAS_AND_SCARS, ELDAR_FEATS_AND_MILESTONES, ELDAR_CHARACTER_MATRIX } from '../game/eldar-sovereign-canon.js';
+import { PEAK_WORLD_PRESENCE_PROFILES, getPeakWorldPresence, ELDAR_SOVEREIGN_AI_CONTEXT, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, ELDAR_BIOGRAPHICAL_CHRONOLOGY, ELDAR_GARAMOV_BIOGRAPHY, ELDAR_GARAMOV_BIOGRAPHY_CONTEXT, ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT, ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT, ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT, ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_ANIMALS, ELDAR_TRAUMAS_AND_SCARS, ELDAR_FEATS_AND_MILESTONES, ELDAR_CHARACTER_MATRIX } from '../game/eldar-sovereign-canon.js';
 import {
   ART_ASSETS,
   EXTENDED_ART_ASSETS,
@@ -9017,4 +9017,29 @@ test('Eldar commander presence supports the Black Banner without bypassing attri
     campaignContext: { daysWithoutSupply: 2 }
   }).spawnInitialForces().find(unit => unit.side === 'player');
   assert.ok(undersupplied.morale < sovereignFirst.morale, 'supply penalties still overpower the small command aura');
+});
+
+
+test('Eldar Garamov expanded chronology preserves age anchors and unresolved periods', () => {
+  assert.ok(Array.isArray(ELDAR_BIOGRAPHICAL_CHRONOLOGY));
+  const byId = new Map(ELDAR_BIOGRAPHICAL_CHRONOLOGY.map(event => [event.id, event]));
+  assert.equal(byId.get('frostgate_watershed_lesson')?.age, 12);
+  assert.deepEqual(byId.get('trusted_friend')?.ageRange, [15, 16]);
+  assert.equal(byId.get('frostgate_relief')?.age, 18);
+  assert.equal(byId.get('roderan_death_inheritance')?.age, 20);
+  assert.equal(byId.get('widows_notch')?.age, 24);
+  assert.equal(byId.get('unforgiven_mistake')?.age, 26);
+  assert.equal(byId.get('elira_death')?.age, 27);
+  assert.equal(byId.get('greybridge')?.age, 28);
+  assert.equal(byId.get('marriage_aliya')?.age, 31);
+  assert.equal(byId.get('campaign_opening')?.age, 32);
+  assert.equal(byId.get('campaign_opening')?.chronologyStatus, 'campaign_opening');
+  assert.match(byId.get('campaign_opening')?.summary ?? '', /Blackthorne Keep/);
+  assert.match(byId.get('campaign_opening')?.summary ?? '', /Great Gathering has not convened/);
+  assert.equal(byId.get('birth_and_ancestry')?.age, null);
+  assert.equal(byId.get('siege_of_frostwall')?.chronologyStatus, 'relative_period_only');
+  assert.equal(byId.get('culling_first_cadre')?.chronologyStatus, 'chronology_unplaced');
+  assert.equal(new Set(ELDAR_BIOGRAPHICAL_CHRONOLOGY.map(event => event.id)).size, ELDAR_BIOGRAPHICAL_CHRONOLOGY.length);
+  const eldar = CANON_CHARACTERS.find(character => character.id === 'eldar_garamov');
+  assert.equal(eldar.biographicalChronology.length, ELDAR_BIOGRAPHICAL_CHRONOLOGY.length);
 });
