@@ -1462,7 +1462,9 @@ export class GameSimulation {
         if (flagKey) {
           s.politics.storyFlags[flagKey] = true;
         }
-        s.politics.storyFlags[`${active.id}:${choice.id}`] = true;
+        if (!active.continuityKey) {
+          s.politics.storyFlags[`${active.id}:${choice.id}`] = true;
+        }
         if (active.continuityKey) {
           recordContinuityDilemmaResolution(s, active, choice);
         } else {
