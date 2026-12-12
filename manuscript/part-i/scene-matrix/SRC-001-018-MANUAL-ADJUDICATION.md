@@ -373,7 +373,7 @@ These findings distinguish confirmed continuity from unresolved same-name collis
 
 ## Required editorial follow-through before any chapter clustering
 
-1. Repair the explicit composite/split candidates: SRC-003-S05/S06/S08; SRC-004-S01/S04; SRC-005-S05/S08; SRC-006-S01/S02/S11/S13; SRC-007-S03; SRC-008-S05/S09; SRC-010-S04; SRC-011-S06; SRC-018-S07/S09. Review each in the source prose and make any transition explicit.
+1. Repair the explicit composite/split candidates: SRC-003-S05/S06/S08; SRC-004-S01/S04; SRC-005-S05/S08; SRC-006-S01/S02/S11/S13; SRC-007-S03; SRC-008-S05/S09; SRC-010-S04; SRC-011-S06; SRC-014-S04; SRC-018-S07/S09. Review each in the source prose and make any transition explicit.
 2. Merge SRC-010-S05 and SRC-010-S06 into one continuous healer-house encounter; the current separator creates a false scene boundary.
 3. Keep coda/montage units separate from the limited-POV ledger: SRC-002-S09, SRC-004-S06/S09, SRC-005-S12, SRC-006-S12, SRC-007-S18/S20, SRC-008-S10/S13, SRC-009-S16, SRC-010-S10/S16/S19, SRC-011-S06, SRC-018-S08.
 4. Repair or explicitly own narrow POV leaks: SRC-001-S04, SRC-002-S06, SRC-003-S06/S10, SRC-006-S01/S11, SRC-014-S04. Re-read exact sentences before choosing a rewrite.
