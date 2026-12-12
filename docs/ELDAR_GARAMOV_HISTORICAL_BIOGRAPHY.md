@@ -531,3 +531,18 @@ Across the biography, Eldar's philosophy is demonstrated through decisions rathe
 8. Distinguish inherited House authority, lawful Domain sovereignty, military reputation and High Throne legitimacy. Four of seven Electors are required; military power alone cannot supply recognition.
 9. Keep the Black Banner's 1,000 sworn members distinct from the Domain's 700 permanent security personnel and Garam's Imperial Army. Reconcile overlapping duty and company counts without double-counting.
 10. Preserve the official manuscript's six-part, eighteen-chapter architecture and its final sentence at Aldric III's death. This companion biography does not authorize a post-death novel scene or decide the player's campaign actions.
+
+
+---
+
+## Narrative edition addendum — The Making of the Unconquered
+
+The seven-movement literary manuscript at [manuscript/eldar-garamov/the-making-of-the-unconquered.md](../manuscript/eldar-garamov/the-making-of-the-unconquered.md) is the scene-level expansion for the life stages and incidents cross-referenced in this chronicle. It does not replace the twenty-two-movement structure above and does not declare every life period complete.
+
+The new manuscript develops the ordinary household environment at Blackthorne Keep and Blackthorne Ward, the separate educations offered by Roderan and Elira, Serella's role as an elder sister, Cassian's early family presence, the age-12 Frostgate Watershed lesson, the adolescent betrayals, the first command at Frostgate Relief, the inheritance, the Lost Brotherhood, the Black Banner's oath, the impossible choice at Frostwall, the Culling, famine, the Boy-Scout case, Shaft Nine, Fever at the Timberline, the incomplete Graveglass confession, Widow's Notch, the age-26 error, Elira's five-week final illness, Greybridge, the marriage to Aliya and Eldar's public/private identity.
+
+The scenes are newly authored additions within the spaces identified by the source register as requiring dramatization. They do not move fixed events or settle open identities. Roderan's death at twenty, Elira's death at twenty-seven, the marriage at thirty-one, Widow's Notch at twenty-four and Greybridge at twenty-eight remain unchanged. The age-24 injury remains on the right shoulder. Frostgate Relief remains the rescue of forty-two miners and travellers, with two escorts killed and seven wounded. Widow's Notch remains eleven Bannermen killed, twenty-two wounded and fourteen Wardens rescued. Greybridge remains a four-day operation with three cracked ribs, four personnel killed and nine wounded.
+
+The literary treatment translates the full set of named inspirations into original motifs: disciplined vigilance, practical survival, honour under pressure, identity after betrayal, the moral injury of war, the movement away from vengeance, compassion alongside accountability, bodily endurance, professional restraint, grief held beneath public duty and persistence without supernatural mechanisms. The inspiration names are not inserted into the fictional setting.
+
+No new birth date, birth emergency, named betrayer, secret sponsor, casualty total for an unplaced event, completed poison plot, personal captivity episode, family death, direct descendant, resurrection or magical ability is established. The campaign endpoint remains Campaign Day 1, age thirty-two, at Blackthorne Keep, before Eldar receives physical confirmation of Aldric III's death.

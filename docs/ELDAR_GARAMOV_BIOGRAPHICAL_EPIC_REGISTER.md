@@ -369,3 +369,80 @@ This is the future literary structure, not a claim that all 22 parts already exi
 - Pre-war chronicle dramatis personae aligned to the Day 1 opening.
 - Global canon, README and manuscript continuity guidance updated.
 - Regression tests and validator assertions added; execution status must be checked before merge.
+
+
+## 19. Narrative scene integration — The Making of the Unconquered
+
+**New manuscript source:** [manuscript/eldar-garamov/the-making-of-the-unconquered.md](../manuscript/eldar-garamov/the-making-of-the-unconquered.md)  
+**Reading guide:** [manuscript/eldar-garamov/README.md](../manuscript/eldar-garamov/README.md)
+
+This seven-movement, 11,505-word literary chronicle expands the existing twenty-two-part biographical architecture through connected scenes, dialogue, lived institutional detail and consequences. It does not claim that all twenty-two movements of the full lifetime biography are complete. It is a substantial scene-expansion installment within the still-open pre-campaign life record.
+
+### Scene coverage and canon status
+
+| Movement | Integrated material | Status and limits |
+|---|---|---|
+| I. The Keep That Taught Him to Listen | Blackthorne Keep and Ward, Roderan, Elira, Serella, Cassian, the Compact, petitioning, Frostgate Watershed, Frostgate Citadel, training and the age-12 inspection lesson | Childhood and family scenes expanded. Birth date and birth circumstances remain open; no family death is added. The twelve-year lesson and Roderan's “ink never feels cold” maxim remain fixed. |
+| II. The Years in Which Trust Was Tested | Trusted Friend, Mentor's Betrayal, Stolen Achievement, Frostgate Relief, Abandoned Promise, Loyalty Test, Roderan's death, False Accusation, Lost Brotherhood and Family Disappointment | Existing ages and outcomes retained. All unnamed actors and the age-22 relative remain unnamed. Frostgate Relief remains 42 rescued, two escorts killed and seven wounded; Roderan dies at 20. |
+| III. The Winters That Would Not Be Won | Siege of Frostwall, Black Banner founding, Culling of the First Cadre, Winter of the Sealed Granary and Execution of the Boy-Scout | The impossible choice, lawful discipline, famine and moral cost are dramatized. Exact event dates, unnamed perpetrators, the hamlet identity, ration formula and the Boy-Scout's detailed evidence/procedure remain open. |
+| IV. The Stone, the Dark and the Eleven | Shaft Nine, Fever at the Timberline, Confessor of Graveglass and age-24 Widow's Notch | The 72-hour shoring effort, lasting lung sensitivity, unplaced fever, incomplete confession and exact Widow's Notch totals are retained. Right shoulder only; eleven dead, twenty-two wounded, fourteen Wardens rescued. |
+| V. The Winter He Could Not Undo | Age-26 crossing error; Elira's five-week final illness, Unanswered Call and death at 27 | Eldar accepts responsibility, recovery and restitution; one affected person refuses reconciliation. Elira's cause remains prolonged fever/lung sickness; no poisoning or assassination is inferred. |
+| VI. The Bridge Over Glory | Age-28 Greybridge sabotage and four-day recovery; Kael's pursuit proposal; relationships with Cedric, Aldwin, Lucien, Kael, Odran and Harlan; age-31 marriage to Aliya | Three cracked ribs, four dead, nine wounded and the commercial/strategic sabotage motive remain fixed. Aliya's first meeting remains open; marriage, identity and Regency Writ boundaries remain unchanged. |
+| VII. The Black Warrant | Private grief, public composure, doctrine, command, sovereignty, law, conscience and legacy | Connects character and institutional identity without granting omniscience, literal divinity, invulnerability or campaign outcomes. |
+
+### Inspiration translation crosswalk
+
+The influences are a private authorial design vocabulary, not people or histories in the setting. The manuscript must remain original.
+
+| Inspiration | Theme translated into Eldar's original life |
+|---|---|
+| Bruce Wayne | Disciplined vigilance, early responsibility, controlled private grief and protection of a vulnerable community; no murdered-parent retcon. |
+| Henry of Skalitz | Practical competence learned through work, social realities, survival and the difference between title and earned trust. |
+| Conan | Physical fortitude, self-command and endurance under severe terrain and scarcity without barbaric cruelty or supernatural strength. |
+| Jon Snow | Duty, difficult belonging, brotherhood and decisions made without guaranteed approval. |
+| Eddard Stark | Honour, legal responsibility, family obligation and the cost of refusing convenient falsehoods. |
+| Kratos | Grief and anger disciplined into restraint; no divine lineage, god-slaying or supernatural power. |
+| Guts | Severe physical suffering, repeated survival, loss and continued purpose; no imitation of his biography or endless violence as identity. |
+| Jaime Lannister | The tension between reputation, honour and the choices that prove character; no imported Kingslayer event. |
+| Theon Greyjoy | Betrayal, wounded identity, shame and the possibility of moral recovery without assigning a named Garamov as a betrayer. |
+| Niko Bellic | Veteran's moral injury, the human cost of armed conflict and the refusal to romanticize violence. |
+| Thorfinn | Movement away from vengeance as a life purpose and toward restraint, responsibility and repair. |
+| Arthur Morgan | Compassion, accountability and moral clarity while living with consequences; no imported illness or death. |
+| Maximus | Command under loss, disciplined leadership, service and sacrifice for people rather than applause. |
+| William Wallace | Courage in resistance to coercion and the political cost of defiance; no imported rebellion or martyrdom. |
+| Talion | Persistence under grief, memory and sustained opposition; no wraith, possession, resurrection or supernatural return. |
+| Joshua Graham | Survival after profound bodily suffering and the refusal to let pain define moral purpose; no imported burning or religious history. |
+| Geralt | Professional judgement, restraint and moral ambiguity where every available choice has a cost; no monster-hunting or magical abilities. |
+| Sandor Clegane | Harsh survival, recognition of cruelty and an unsentimental view of violence; no copied facial injury or biography. |
+| The Tarnished | Persistence through a long, punishing path and repeated setbacks; no magic, respawning, divine guidance or game-world mechanics. |
+| Max Payne | Private grief carried beneath public function, emotional isolation and the danger of vengeance. |
+| Eric Draven | The enduring force of love and bereavement; no supernatural return from death. |
+| John Wick | Devotion, precision and the emotional gravity of loss; no revenge fantasy, impossible body or copied personal tragedy. |
+
+### Thematic implementation register
+
+The required themes are to recur where the chronology supports them, rather than being forced into every scene: **Tragedy, Trauma, Betrayal, Bloodshed, Ambition, Honor, Paranoia, Loyalty, Grief, Deceit, Brotherhood, Cruelty, Duty, Famine, Courage, Conspiracy, Sacrifice, Vengeance, Resilience, Tyranny, Love, Fear, Strategy, Doom, Redemption, Poison, Survival, Brutality, Hope, Scheming, Chivalry, Ruin, Justice, Corruption, Power, Despair, Oaths, Murder, Winter, Pride, Mercy, Chaos, Legacy, Treason, Glory, Suffering, Intrigue, Sorrow, Wisdom, Dread, Heartbreak, Triumph, Sovereignty, Logistics, Scarcity, Law, Conscience, Siege, Diplomacy, Endurance, Resolve, Steel, Borders, Vigilance, Succession, Secrecy, Discipline, Rebellion, Composure, Legitimacy, Frost, Memory, Restraint, Authority, Sabotage, Integrity, Doubt, Burden, Mastery and Cost.**
+
+Paranoia is not a character trait: Eldar's canonical paranoia and cynicism remain zero. The story may show vigilance, verification and caution without universal suspicion. Captivity is not a newly established personal episode for Eldar; do not add one without canon approval. It may be explored through the ethical and evidentiary obligations around the captured Confessor or through another independently established event. Poison remains an allegation in an incomplete confession, not a proven attack. Rebellion, treason, murder and conspiracy must be tied to specific evidence, not used as generic atmosphere.
+
+### Remaining open decisions
+
+- Exact birth date, circumstances and full genealogy remain unresolved.
+- Vane Garamov's life and precise mentorship record remain unresolved.
+- The exact childhood chronology before the age-12 Watershed inspection is still subject to further source-backed expansion; new scenes do not create a birth date.
+- Unnamed betrayers, the age-22 relative and the Unanswered Call recipient remain unnamed.
+- The Siege of Frostwall, Culling, Sealed Granary, Boy-Scout case, Shaft Nine, Fever at the Timberline and Confessor of Graveglass remain undated.
+- Widow's Notch attackers and any sponsor remain unidentified.
+- Aliya's first meeting with Eldar remains open.
+- No direct child or descendant is added; the campaign opening remains at age 32, before Eldar receives physical confirmation of Aldric III's death and before the Great Gathering.
+
+### Production acceptance checks
+
+1. Confirm every new scene against ELDAR_GARAMOV_CANON.md, this register, the World Atlas and the existing historical biography.
+2. Preserve each established age, casualty figure, legal boundary, name and outcome.
+3. Keep the pre-Banner Siege of Frostwall separate from Frostgate Relief, Shaft Nine and Widow's Notch.
+4. Keep the Lost Brotherhood distinct from the Black Banner; never transfer the Lost Brotherhood's fracture to the sworn cadre.
+5. Do not assign unnamed betrayal events to Serella, Aliya, Cedric, Lucien, a sworn Bannerman or another established character.
+6. Preserve Aliya's independent identity and the separate civil and military continuity charters.
+7. Keep the world entirely non-supernatural and Eldar at absolute peak-human capability.
+8. Treat this 11,505-word file as one substantial manuscript installment, not as proof that the complete twenty-two-part biography is finished.

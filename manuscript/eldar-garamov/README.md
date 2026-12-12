@@ -1,0 +1,40 @@
+# Eldar Garamov — Lifetime Manuscript
+
+This directory contains the Eldar-lifetime manuscript sequence. It is separate from the ancient-era sequence in ../part-i/chapter-01/ and must never be inserted into chapters set before Eldar's lifetime.
+
+## Current manuscript
+
+1. [the-making-of-the-unconquered.md](./the-making-of-the-unconquered.md) — seven-movement chronicle, 11,505 whitespace-separated words.
+
+The chronicle covers childhood and family foundations, adolescence and the ten formative experiences, Frostgate Relief, succession, the Lost Brotherhood and Black Banner, war and frontier trauma, Widow's Notch, the age-26 winter-crossing mistake, Elira's final illness and death, Greybridge, marriage to Aliya, and Eldar's public/private identity.
+
+## Canon hierarchy
+
+1. ELDAR_GARAMOV_CANON.md is binding for Eldar's characterization, fixed chronology, relationships, injuries, outcomes and the non-supernatural boundary.
+2. docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md tracks what is established, expanded, partial or unresolved and maps every inspiration to original themes.
+3. docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md is the source-aware twenty-two-movement companion chronicle.
+4. WORLD_ATLAS_SEVEN_EMPIRES.md governs geography, routes, institutions, borders, settlement names and material constraints.
+5. This directory carries literary scenes. It may add connective scenes where requested, but it may not silently override the sources above.
+
+## Editorial rules
+
+- Use established locations: Blackthorne Keep, Blackthorne Ward, Frostgate Watershed, Frostgate Citadel, Frostgate Outer Hall, Frostwall Watch, Blackfang Ridge, Widow's Notch Sealfort, Widow's Wall, Graveglass, Greybridge, the Upper Library and Map-Vault, High Battlements, Training Yard and Armoury, Family Vault and Garamov Domain.
+- Preserve all established ages and event outcomes. Do not create a new family death or assign an existing betrayal to Serella, Cassian, Aliya, Cedric, Lucien, the sworn Banner or another named person.
+- Keep unnamed actors unnamed. Do not invent dates, casualties, sponsors, evidence, legal procedure or final dialogue for undated or unresolved events.
+- Birth date and circumstances remain unresolved. Childhood scenes may deepen the lived family environment without fabricating a birth emergency or calendar date.
+- Keep Roderan's death at age twenty and Elira's death at age twenty-seven exactly as canon records.
+- Keep Widow's Notch at age twenty-four, with the right-shoulder-lames wound, eleven dead, twenty-two wounded and fourteen Wardens rescued.
+- Keep Greybridge at age twenty-eight, with the four-day operation, three cracked ribs, four dead and nine wounded.
+- Keep Aliya's marriage at age thirty-one and preserve her independent identity and Regency Writ limits.
+- Frostgate Relief, Siege of Frostwall, Shaft Nine and Widow's Notch are separate incidents. The Lost Brotherhood is not the Black Banner.
+- Do not turn the incomplete Graveglass confession into proof of poisoning. Do not create a personal captivity episode for Eldar without new canon.
+- No magic, resurrection, immortality, literal divinity, supernatural ghosts or impossible physical abilities.
+- Eldar remains at absolute peak-human potential. His honour, intelligence, courage, physical capability, discipline, resolve and leadership are not reduced by grief, injury or trauma.
+- Show real logistics, law, command, evidence, civilian cost, recovery and institutional consequences.
+- The campaign opening remains age thirty-two, Campaign Day 1, at Blackthorne Keep, before physical confirmation of Aldric III's death and before the Great Gathering.
+
+## Inspiration principle
+
+The named inspirations are authorial reference points only. Translate their themes into Eldar's original life: disciplined vigilance, practical survival, principled duty, brotherhood, betrayal, moral injury, grief, accountability, restraint, endurance, love and leadership. Never import their characters, universes, plot events, dialogue or supernatural abilities.
+
+The full inspiration crosswalk and thematic register are maintained in the biographical epic register. The seven-movement chronicle is one substantial installment in a larger life story; it is not a claim that every year, every open record or all twenty-two planned movements are complete.

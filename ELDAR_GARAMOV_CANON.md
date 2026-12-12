@@ -119,3 +119,16 @@ This requirement is non-negotiable and outranks generic narrative balancing advi
 ## Biographical chronicle companion
 
 The source-aware chronological life account is maintained in [docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md](./docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md). Its unresolved facts and cross-source discrepancies are tracked in [docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md](./docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md). These companion documents expand and organize the established biography; they do not override this binding canon, the pre-war manuscript endpoint, or the campaign-opening state. Unknown dates, identities and chronology remain explicitly unknown until a canon decision is made.
+
+
+## Narrative manuscript integration — The Making of the Unconquered
+
+The seven-movement literary chronicle is now maintained at [manuscript/eldar-garamov/the-making-of-the-unconquered.md](./manuscript/eldar-garamov/the-making-of-the-unconquered.md), with its scope and reading order in that directory's README. It is an Eldar-lifetime manuscript track and does not alter the ancient-era sequence in manuscript/part-i/chapter-01/.
+
+The chronicle develops the childhood and family foundations at Blackthorne Keep, Blackthorne Ward and Frostgate Watershed; the ten canonical formative experiences; Frostgate Relief; succession; the Lost Brotherhood and Black Banner; the documented war and frontier traumas; Widow's Notch; the age-26 winter-crossing mistake; Elira's final five-week illness and death at age 27; Greybridge at age 28; and Eldar's marriage to Aliya at age 31. It connects these events to the established relationships and to his sovereign identity while retaining the age-32 Campaign Day 1 boundary.
+
+**New narrative scenes are additions, not retcons.** The fixed outcomes, identities, ages, casualty figures, legal limits and unresolved facts in this file and the biographical register remain controlling. Roderan dies at age 20; Elira dies at age 27 after prolonged fever/lung sickness; Eldar's age-24 wound is through the right shoulder-lames; Widow's Notch records eleven Bannermen killed, twenty-two wounded and fourteen Wardens rescued; Greybridge remains the separate age-28 four-day operation with three cracked ribs, four dead and nine wounded; and marriage to Aliya remains age 31.
+
+The Siege of Frostwall, Culling of the First Cadre, Winter of the Sealed Granary, Execution of the Boy-Scout, Collapse of Shaft Nine, Fever at the Timberline and Confessor of Graveglass remain unplaced unless a primary canon source supplies their chronology. Do not invent casualty totals, perpetrators, sponsors, identities, legal evidence or dialogue where the authoritative records leave them open. Captivity motifs do not establish a new personal captivity episode for Eldar. The captured Confessor remains a prisoner whose unfinished statement is incomplete evidence.
+
+All listed inspirations are translated into original themes and pressures; their names and fictional histories are not imported into the world. No supernatural ability, magic, resurrection, immortality, prophecy or literal divinity is introduced. Eldar remains at absolute peak-human capability, with grief, injury, error and material consequences intact.
