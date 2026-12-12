@@ -12,9 +12,24 @@
  */
 
 import { CANON_ANCHORS, CANON_SETTLEMENTS, POLITIES, CANON_CHARACTERS } from './canon-data.js';
-import { REGIONAL_LEADERS_12, ALL_COGNITIVE_NPCS, getAuthoritativeCharacter } from './npc-dossiers.js';
+import {
+  REGIONAL_LEADERS_12,
+  ALL_COGNITIVE_NPCS,
+  getAuthoritativeCharacter,
+  buildIndividualCharacterSchedule,
+  isDeceasedHistoricalCharacter,
+  buildCharacterCognitiveIdentity
+} from './npc-dossiers.js';
 import { FRIENDLY_DEPOTS, reconcileBlackBannerCompanies } from './logistics.js';
 import { computeReservistLaborPenalty, getTotalDomainPopulation } from './economy.js';
+import {
+  GOVERNED_LOG_MAX,
+  GOVERNED_GENERATED_OVERRIDES_MAX,
+  createInitialGovernedContinentState,
+  ensureGovernedContinentState,
+  tickGovernedContinentDaily,
+  applyNpcCivicDecision
+} from './governed-continent.js';
 
 export const SAVE_SCHEMA_VERSION = 4;
 
@@ -693,6 +708,29 @@ export const AUTONOMOUS_ACTION_EFFECT_SPECS = Object.freeze({
     targetTrustDelta: 2,
     targetRespectDelta: 2,
     cooldownDays: 22
+  }),
+  CIVIC_RELIEF_GRANT: Object.freeze({
+    scarcityDelta: -10,
+    unrestDelta: -7,
+    institutionDelta: 9,
+    cooldownDays: 18
+  }),
+  REPAIR_LOCAL_WORKS: Object.freeze({
+    infrastructureDelta: 12,
+    institutionDelta: 10,
+    cooldownDays: 18
+  }),
+  AUDIT_LOCAL_GUILD: Object.freeze({
+    complianceDelta: 7,
+    tradeIntegrityDelta: 6,
+    institutionDelta: 8,
+    cooldownDays: 20
+  }),
+  EXPLOIT_LOCAL_TOLLS: Object.freeze({
+    unrestDelta: 6,
+    tradeIntegrityDelta: -7,
+    institutionDelta: -8,
+    cooldownDays: 22
   })
 });
 
@@ -1049,6 +1087,13 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
     };
   }
 
+  const characterLives = createInitialCharacterLivesState(graph, npcAgents);
+  const governedContinent = createInitialGovernedContinentState(graph, economy, logistics, {
+    settlementStates,
+    polityPolitics,
+    characterLives
+  });
+
   return {
     schemaVersion: SAVE_SCHEMA_VERSION,
     tickCounter: 0,
@@ -1071,6 +1116,9 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
     deliveredPersonalConsequenceIds: [],
     rejectedEpistemicDispatches: [],
     npcAgents,
+    characterLives,
+    governedContinent,
+    socialEncounterLog: [],
     causalEvents: [
       {
         id: 'ev_canon_dawn_watch',
@@ -1101,6 +1149,7 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
       npcDecisionsMade: 0,
       causalEventsEmitted: 0,
       dispatchesDelivered: 0,
+      governedActiveCrises: governedContinent.lastDailySummary?.activeCrisisCount ?? 2,
       supplyLineIntact: true
     }
   };
@@ -3486,6 +3535,75 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
       });
     }
 
+    // Action 8: CIVIC_RELIEF_GRANT / REPAIR_LOCAL_WORKS / AUDIT_LOCAL_GUILD / EXPLOIT_LOCAL_TOLLS (Governed Continent institutional influence)
+    const activeLocId = lr.characterLives?.[agent.id]?.locationId || agent.locationId;
+    const localGov = activeLocId && activeLocId !== 'widows_notch'
+      ? lr.governedContinent?.settlementGovernance?.[activeLocId]
+      : null;
+    if (localGov) {
+      const hasGrainCrisis = (localGov.activeCrises || []).some(c => c.type === 'grain_shortage' || c.type === 'winter_exposure_strain');
+      const hasBridgeCrisis = (localGov.activeCrises || []).some(c => c.type === 'bridge_work_strain');
+      const hasTollOrPetitionCrisis = (localGov.activeCrises || []).some(c => c.type === 'bandit_toll_squeeze' || c.type === 'unrest_petition');
+      const civicSolvent = !pol || polSolvency >= 40;
+      const civicSolvencyCaution = pol && polSolvency < 55 ? 10 : 0;
+
+      const reliefKey = `npc_civic_relief_${localGov.id}`;
+      if (civicSolvent && (localScarcity >= 22 || hasGrainCrisis) && traitCruelty < 68 && !isEventOnCooldown(state, reliefKey)) {
+        const score = traitHonor * 0.3 + traitDiplomacy * 0.16 + localScarcity * 0.55 + (hasGrainCrisis ? 20 : 0) + (isReligiousAuthority ? 8 : 0) - civicSolvencyCaution - repeatPenalty('CIVIC_RELIEF_GRANT');
+        candidates.push({
+          type: 'CIVIC_RELIEF_GRANT',
+          score,
+          targetId: localGov.id,
+          cooldownKey: reliefKey,
+          factors: [`seat:${localGov.id}`, `scarcity:${Math.round(localScarcity)}`, hasGrainCrisis ? 'active_grain_crisis' : 'preventive_aid']
+        });
+      } else if (!civicSolvent) {
+        ineligibleCandidates.push({ actionType: 'CIVIC_RELIEF_GRANT', reason: 'insufficient_solvency' });
+      }
+
+      const repairKey = `npc_civic_repair_${localGov.id}`;
+      const roadPct = localGov.infrastructure?.roadRepairPct ?? 80;
+      if (civicSolvent && (roadPct <= 78 || hasBridgeCrisis) && !isEventOnCooldown(state, repairKey)) {
+        const score = traitPragmatism * 0.35 + (100 - roadPct) * 0.72 + (hasBridgeCrisis ? 22 : 0) - civicSolvencyCaution - repeatPenalty('REPAIR_LOCAL_WORKS');
+        candidates.push({
+          type: 'REPAIR_LOCAL_WORKS',
+          score,
+          targetId: localGov.id,
+          cooldownKey: repairKey,
+          factors: [`seat:${localGov.id}`, `road_pct:${Math.round(roadPct)}`, hasBridgeCrisis ? 'bridge_work_strain' : 'corridor_upkeep']
+        });
+      } else if (!civicSolvent) {
+        ineligibleCandidates.push({ actionType: 'REPAIR_LOCAL_WORKS', reason: 'insufficient_solvency' });
+      }
+
+      const auditKey = `npc_civic_audit_${localGov.id}`;
+      const compPct = localGov.authority?.compliancePct ?? 80;
+      if (civicSolvent && (compPct <= 78 || hasTollOrPetitionCrisis) && (traitHonor >= 45 || traitPragmatism >= 55) && !isEventOnCooldown(state, auditKey)) {
+        const score = traitPragmatism * 0.3 + traitHonor * 0.28 + (100 - compPct) * 0.65 + (hasTollOrPetitionCrisis ? 18 : 0) - civicSolvencyCaution - repeatPenalty('AUDIT_LOCAL_GUILD');
+        candidates.push({
+          type: 'AUDIT_LOCAL_GUILD',
+          score,
+          targetId: localGov.id,
+          cooldownKey: auditKey,
+          factors: [`seat:${localGov.id}`, `compliance:${Math.round(compPct)}`, hasTollOrPetitionCrisis ? 'active_guild_crisis' : 'weighhouse_audit']
+        });
+      } else if (!civicSolvent) {
+        ineligibleCandidates.push({ actionType: 'AUDIT_LOCAL_GUILD', reason: 'insufficient_solvency' });
+      }
+
+      const tollKey = `npc_civic_toll_${localGov.id}`;
+      if (agent.polityId !== 'garamov_domain' && traitHonor < 65 && (traitCruelty >= 55 || (traitAmbition >= 72 && traitHonor <= 42)) && !isEventOnCooldown(state, tollKey)) {
+        const score = traitAmbition * 0.38 + traitCruelty * 0.42 - traitHonor * 0.25 + (polSolvency < 55 ? 14 : 0) - repeatPenalty('EXPLOIT_LOCAL_TOLLS');
+        candidates.push({
+          type: 'EXPLOIT_LOCAL_TOLLS',
+          score,
+          targetId: localGov.id,
+          cooldownKey: tollKey,
+          factors: [`seat:${localGov.id}`, `cruelty:${traitCruelty}`, `ambition:${traitAmbition}`]
+        });
+      }
+    }
+
     const competingGoals = (agent.goalStack || [])
       .slice()
       .sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0))
@@ -3510,6 +3628,10 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
       DEMAND_LEVERAGE: /victory|battle|muster|leverage|council|succession|prestige|banner|command/i,
       PRESSURE_RIVAL_COURT: /rival|court|succession|embargo|conspir|treaty|diplom|dispute|betray/i,
       BROKER_COALITION: /coalition|ally|pact|treaty|diplom|succession|winter|corridor|legitim|council/i,
+      CIVIC_RELIEF_GRANT: /grain|scarcity|winter|granary|hunger|unrest|relief|harvest/i,
+      REPAIR_LOCAL_WORKS: /bridge|road|crossing|corridor|damaged|timber|repair|convoy/i,
+      AUDIT_LOCAL_GUILD: /guild|weigh|toll|tariff|unrest|petition|charter|audit|silver/i,
+      EXPLOIT_LOCAL_TOLLS: /toll|tariff|customs|solvency|corridor|caravan|silver/i,
       WAIT_AND_OBSERVE: /./i
     };
     const isItemRelevant = (item, actionType, targetId = null) => {
@@ -3636,6 +3758,26 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
           const longTerm = round1(10.5 + (traitDiplomacy * 0.12) + (ownRealmStrained ? 4 : 0));
           const retaliationRisk = 1.0;
           return { immediateOutcome: immediate, longTermOutcome: longTerm, retaliationRisk, confidence: confInfo.confidence, confidenceEvidence: confInfo, expectedEffects: spec, basis: 'inter_court_coalition_stability' };
+        }
+        case 'CIVIC_RELIEF_GRANT': {
+          const immediate = round1(Math.abs(spec.scarcityDelta) + Math.abs(spec.unrestDelta) * 0.8);
+          const longTerm = round1(spec.institutionDelta + (localScarcity * 0.25));
+          return { immediateOutcome: immediate, longTermOutcome: longTerm, retaliationRisk: 0.4, confidence: confInfo.confidence, confidenceEvidence: confInfo, expectedEffects: spec, basis: 'civic_granary_and_unrest_relief' };
+        }
+        case 'REPAIR_LOCAL_WORKS': {
+          const immediate = round1(spec.infrastructureDelta * 0.85);
+          const longTerm = round1(spec.institutionDelta + 5);
+          return { immediateOutcome: immediate, longTermOutcome: longTerm, retaliationRisk: 0.3, confidence: confInfo.confidence, confidenceEvidence: confInfo, expectedEffects: spec, basis: 'road_and_crossing_infrastructure_recovery' };
+        }
+        case 'AUDIT_LOCAL_GUILD': {
+          const immediate = round1(spec.complianceDelta + spec.tradeIntegrityDelta);
+          const longTerm = round1(spec.institutionDelta + 4);
+          return { immediateOutcome: immediate, longTermOutcome: longTerm, retaliationRisk: 1.5, confidence: confInfo.confidence, confidenceEvidence: confInfo, expectedEffects: spec, basis: 'weighhouse_compliance_and_trade_integrity' };
+        }
+        case 'EXPLOIT_LOCAL_TOLLS': {
+          const immediate = round1(traitAmbition * 0.12 + 4);
+          const longTerm = round1(-6 - (traitHonor * 0.08));
+          return { immediateOutcome: immediate, longTermOutcome: longTerm, retaliationRisk: 7.5, confidence: confInfo.confidence, confidenceEvidence: confInfo, expectedEffects: spec, basis: 'irregular_toll_extraction_vs_unrest' };
         }
         case 'WAIT_AND_OBSERVE':
         default: {
@@ -4002,6 +4144,32 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
           decayPerMonth: 1
         });
       }
+    } else if (
+      chosen.type === 'CIVIC_RELIEF_GRANT' ||
+      chosen.type === 'REPAIR_LOCAL_WORKS' ||
+      chosen.type === 'AUDIT_LOCAL_GUILD' ||
+      chosen.type === 'EXPLOIT_LOCAL_TOLLS'
+    ) {
+      const spec = AUTONOMOUS_ACTION_EFFECT_SPECS[chosen.type];
+      const civicResult = applyNpcCivicDecision(state, graph, agent, chosen.type);
+      if (civicResult) {
+        actionSummary = civicResult.summary;
+        const isExploit = chosen.type === 'EXPLOIT_LOCAL_TOLLS';
+        emitted = appendCausalEvent(state, graph, {
+          type: isExploit ? 'NPC_PREDATORY_TOLL' : 'NPC_CIVIC_INTERVENTION',
+          title: `${npcName}: ${civicResult.label} (${civicResult.locationName})`,
+          summary: civicResult.summary,
+          causeEventId: realCauseId,
+          affectedEntities: [agent.id, agent.polityId, civicResult.targetCanonId].filter(Boolean),
+          stateMutations: [`governed(${civicResult.targetCanonId}).${chosen.type}`],
+          cooldownKey: chosen.cooldownKey,
+          cooldownDays: spec.cooldownDays,
+          originNodeId: civicResult.targetCanonId,
+          notifyNpcs: [agent.id, 'aliya_jamiyeva'],
+          emotionalImpact: isExploit ? -0.35 : 0.28,
+          salience: isExploit ? 0.68 : 0.62
+        });
+      }
     }
 
     if (emitted && actionSummary) {
@@ -4026,7 +4194,11 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         RALLY_GARRISON: 'local_readiness_+6_unrest_-4',
         DEMAND_LEVERAGE: 'council_leverage_+4',
         PRESSURE_RIVAL_COURT: 'inter_npc_rivalry_+4',
-        BROKER_COALITION: 'inter_npc_trust_+3'
+        BROKER_COALITION: 'inter_npc_trust_+3',
+        CIVIC_RELIEF_GRANT: 'local_scarcity_-10_granary_+9',
+        REPAIR_LOCAL_WORKS: 'local_roads_+12_works_+10',
+        AUDIT_LOCAL_GUILD: 'local_compliance_+7_trade_+6',
+        EXPLOIT_LOCAL_TOLLS: 'local_unrest_+6_guild_-8'
       };
       const riskByAction = {
         TRADE_EMBARGO: 'high',
@@ -4035,7 +4207,11 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         RALLY_GARRISON: 'low',
         DEMAND_LEVERAGE: 'moderate',
         PRESSURE_RIVAL_COURT: 'moderate',
-        BROKER_COALITION: 'low'
+        BROKER_COALITION: 'low',
+        CIVIC_RELIEF_GRANT: 'low',
+        REPAIR_LOCAL_WORKS: 'low',
+        AUDIT_LOCAL_GUILD: 'low',
+        EXPLOIT_LOCAL_TOLLS: 'high'
       };
       const expectedConsequenceByAction = {
         TRADE_EMBARGO: 'Restrict northern caravan flow, raise grain tariff pressure, and signal court hostility.',
@@ -4044,7 +4220,11 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
         RALLY_GARRISON: 'Raise local watch readiness and dampen settlement unrest.',
         DEMAND_LEVERAGE: 'Increase personal bargaining leverage in war council deliberations.',
         PRESSURE_RIVAL_COURT: 'Deepen inter-court rivalry and contest rival influence.',
-        BROKER_COALITION: 'Strengthen mutual inter-court trust and winter diplomatic coordination.'
+        BROKER_COALITION: 'Strengthen mutual inter-court trust and winter diplomatic coordination.',
+        CIVIC_RELIEF_GRANT: 'Ease local scarcity and unrest while reinforcing the settlement granary.',
+        REPAIR_LOCAL_WORKS: 'Mend damaged roads and bridges, reducing corridor friction across the county.',
+        AUDIT_LOCAL_GUILD: 'Verify guild weighhouse tallies, curb informal tolls, and raise compliance.',
+        EXPLOIT_LOCAL_TOLLS: 'Extract irregular road surcharges at the cost of merchant confidence and unrest.'
       };
       const actionModel = chosen.outcome || evaluateActionOutcomeModel(chosen.type, chosen.targetId || null);
       const chosenTargetChar = chosen.targetId ? getAuthoritativeCharacter(chosen.targetId) : null;
@@ -4658,6 +4838,7 @@ export function runChronicleSnapshotPass(state, passStats) {
     npcDecisionsMade: passStats.decisionsMade || 0,
     causalEventsEmitted: allNewEvents.length,
     dispatchesDelivered: passStats.deliveredCount || 0,
+    governedActiveCrises: passStats.governedPass?.activeCrisisCount ?? 0,
     supplyLineIntact: Boolean(passStats.supplyLineIntact)
   };
 
@@ -4684,6 +4865,9 @@ export function runLivingRealmDailyPasses(state, graph, rng, options = {}) {
   const milPass = runMilitaryLogisticsPass(state, graph);
   const polPass = runPoliticsStabilityPass(state);
   const npcPass = runAutonomousNpcDecisionPass(state, graph, rng);
+  const lifePass = runCharacterLifeDailyPass(state, graph, rng);
+  const socialPass = runNpcSocialSimulationPass(state, graph, rng);
+  const governedPass = tickGovernedContinentDaily(state, graph, rng);
   const causalEvents = runCausalConsequencePass(state, graph);
   tickCassianEspionageLoopDaily(state, graph);
 
@@ -4694,8 +4878,774 @@ export function runLivingRealmDailyPasses(state, graph, rng, options = {}) {
     deliveredCount: npcPass.deliveredCount,
     decisionsMade: npcPass.decisionsMade,
     npcEvents: npcPass.emittedEvents,
+    characterLifeUpdates: lifePass.updatedCount,
+    socialEncounters: socialPass.encountersCount,
+    governedPass,
     causalEvents
   });
+}
+
+// ============================================================================
+// LIVING WORLD II — FULL-CAST CHARACTER LIFE, PHYSICAL PRESENCE & SOCIAL ENGINE
+// ============================================================================
+
+export function resolveTimeBlockForHour(hour = 6) {
+  const h = ((Number(hour) || 0) % 24 + 24) % 24;
+  if (h >= 6 && h < 12) return 'dawn';
+  if (h >= 12 && h < 17) return 'midday';
+  if (h >= 17 && h < 21) return 'dusk';
+  return 'night';
+}
+
+function resolveCanonicalValidNode(graph, candidateId, fallbackId = 'valedorn_city') {
+  if (candidateId && graph?.getNode?.(candidateId)) return candidateId;
+  if (candidateId && CANON_SETTLEMENTS.some(s => s.id === candidateId)) return candidateId;
+  return fallbackId;
+}
+
+export function createInitialCharacterLivesState(graph, npcAgents = {}) {
+  const lives = {};
+  for (let i = 0; i < ALL_COGNITIVE_NPCS.length; i++) {
+    const ch = ALL_COGNITIVE_NPCS[i];
+    const isEldar = ch.id === 'eldar_garamov';
+    const isDeceased = isDeceasedHistoricalCharacter(ch);
+    const isStrategic = Boolean(npcAgents?.[ch.id]);
+    const tier = isEldar
+      ? 'player_sovereign'
+      : isDeceased
+        ? 'historical_record'
+        : isStrategic
+          ? 'strategic_actor'
+          : 'independent_character';
+    const cognitive = buildCharacterCognitiveIdentity(ch, {});
+    const schedule = buildIndividualCharacterSchedule(ch, {}, cognitive);
+    const homeLocationId = resolveCanonicalValidNode(
+      graph,
+      npcAgents?.[ch.id]?.locationId || ch.locationId,
+      ch.polityId === 'garamov_domain' ? 'blackthorne_keep' : 'valedorn_city'
+    );
+    const dawnBlock = schedule.find(b => b.timeBlock === 'dawn') || schedule[0] || {
+      timeBlock: 'dawn',
+      activity: 'Morning Duties',
+      purpose: 'Attend to daily obligations.',
+      availability: 'available',
+      obligation: 'Stewardship of office'
+    };
+
+    lives[ch.id] = {
+      id: ch.id,
+      name: ch.name,
+      role: ch.role || 'official',
+      polityId: ch.polityId || 'independent',
+      archetype: cognitive.archetype,
+      tier,
+      autonomouslyControlled: !isEldar && !isDeceased,
+      homeLocationId,
+      locationId: homeLocationId,
+      lastKnownLocationId: homeLocationId,
+      intendedDestinationId: null,
+      travelStatus: isEldar ? 'player_controlled' : isDeceased ? 'archived' : 'stationary',
+      travelRoute: [],
+      travelProgressKm: 0,
+      travelNextLegKm: 0,
+      travelPurpose: null,
+      travelEscortIds: [],
+      visitStayUntilDay: 0,
+      schedule,
+      currentTimeBlock: 'dawn',
+      currentActivity: dawnBlock.activity,
+      currentPurpose: dawnBlock.purpose || '',
+      currentObligation: dawnBlock.obligation || '',
+      availability: isEldar ? 'player_controlled' : isDeceased ? 'deceased_historical' : (dawnBlock.availability || 'available'),
+      interruptedBy: null,
+      lastCompletedActivity: null,
+      emotionalState: isDeceased ? 'archived' : (ch.personality?.paranoia >= 70 ? 'vigilant' : ch.personality?.ambition >= 75 ? 'driven' : 'composed'),
+      recentActivities: [],
+      socialEncounters: [],
+      personalHistory: isDeceased
+        ? []
+        : [
+          {
+            id: `ph_open_${ch.id}`,
+            day: 1,
+            epistemicKind: ch.polityId === 'valedorn' ? 'direct_experience' : 'verified_knowledge',
+            category: 'world_turning_point',
+            summary: ch.polityId === 'garamov_domain'
+              ? `Stood watch at ${homeLocationId.replace(/_/g, ' ')} on Dawn Watch as word arrived of King Aldric III's death.`
+              : `Received official notice of King Aldric III's death and the High Throne interregnum.`,
+            source: ch.polityId === 'valedorn' ? 'Witnessed at Valedorn' : 'Chancery Dispatch',
+            involvedIds: []
+          }
+        ],
+      personalCommitments: [],
+      staggerBucket: i % 5,
+      lastUpdatedDay: 1
+    };
+  }
+  return lives;
+}
+
+export function recordCharacterPersonalHistory(state, charId, entry = {}) {
+  const life = state?.livingRealm?.characterLives?.[charId];
+  if (!life || life.tier === 'historical_record' || !entry.summary) return null;
+  if (!Array.isArray(life.personalHistory)) life.personalHistory = [];
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const summary = String(entry.summary).slice(0, 220);
+  if (life.personalHistory.some(h => h.summary === summary && Math.abs((h.day || 0) - currentDay) <= 2)) {
+    return null;
+  }
+  const rec = {
+    id: entry.id || `ph_d${currentDay}_${charId}_${life.personalHistory.length + 1}`,
+    day: entry.day ?? currentDay,
+    epistemicKind: entry.epistemicKind || 'direct_experience', // direct_experience | verified_knowledge | rumor | private_knowledge
+    category: entry.category || 'personal_event',
+    summary,
+    source: entry.source || (entry.epistemicKind === 'direct_experience' ? 'Firsthand Experience' : 'Verified Report'),
+    involvedIds: Array.isArray(entry.involvedIds) ? entry.involvedIds.slice(0, 4) : []
+  };
+  life.personalHistory.unshift(rec);
+  if (life.personalHistory.length > 12) life.personalHistory.length = 12;
+  return rec;
+}
+
+function buildPolityConditionFlags(state) {
+  const lr = state?.livingRealm;
+  const disruptedPolities = new Set();
+  const disruptedNodes = new Set();
+  for (const r of (lr?.tradeRoutes || [])) {
+    if (r.status === 'disrupted' || r.status === 'blockaded') {
+      for (const n of (r.nodes || [])) disruptedNodes.add(n);
+      if (r.criticalForDomain) disruptedPolities.add('garamov_domain');
+      if (r.nodes?.includes('goldmere')) disruptedPolities.add('valedorn');
+      if (r.nodes?.includes('rimegard')) disruptedPolities.add('garam');
+      if (r.nodes?.includes('tiravel')) disruptedPolities.add('ordel');
+    }
+  }
+  const warPolities = new Set();
+  const postures = state?.politics?.factionPostures || {};
+  for (const [pid, pos] of Object.entries(postures)) {
+    if (pos?.lastActionCategory === 'military' || Number(pos?.readiness || 0) >= 0.84) {
+      warPolities.add(pid);
+    }
+  }
+  for (const p of (lr?.diplomaticPacts || [])) {
+    if (p.status === 'active' && (p.type === 'war' || p.type === 'hostility')) {
+      for (const party of (p.parties || [])) warPolities.add(party);
+    }
+  }
+  const valedornLegit = lr?.polityPolitics?.valedorn?.legitimacy ?? 52;
+  const domainAlert = Boolean(
+    state?.politics?.frontierAlert ||
+    (lr?.polityPolitics?.garamov_domain?.conspiracyPressure ?? 0) >= 55 ||
+    (state?.politics?.cassianInquiry?.stage && state.politics.cassianInquiry.stage !== 'latent')
+  );
+  const regencyActive = Boolean(state?.politics?.regencyActive || (state?.meta?.daysOutsideDomain || 0) >= 14);
+  const veiledExposed = Boolean(state?.politics?.veiledCourtExposed);
+  return {
+    disruptedPolities,
+    disruptedNodes,
+    warPolities,
+    successionCrisis: valedornLegit <= 55,
+    domainAlert,
+    regencyActive,
+    veiledExposed
+  };
+}
+
+export function evaluateDynamicScheduleForCharacter(state, life, hour = null, cachedFlags = null) {
+  if (!life || life.tier === 'historical_record') return null;
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const timeBlock = resolveTimeBlockForHour(hour ?? state.meta?.hour ?? 6);
+  const baseBlock = (life.schedule || []).find(b => b.timeBlock === timeBlock) || life.schedule?.[0] || {
+    timeBlock,
+    activity: 'Stewardship & Correspondence',
+    locationId: life.homeLocationId,
+    purpose: 'Attend to daily responsibilities.',
+    participants: [],
+    availability: 'available',
+    obligation: 'Institutional duty',
+    interruptionTriggers: []
+  };
+
+  if (life.tier === 'player_sovereign') {
+    const ppNode = state?.logistics?.playerParty?.currentNodeId || 'blackthorne_keep';
+    life.locationId = ppNode;
+    life.lastKnownLocationId = ppNode;
+    life.currentTimeBlock = timeBlock;
+    life.currentActivity = baseBlock.activity;
+    life.currentPurpose = baseBlock.purpose;
+    life.currentObligation = baseBlock.obligation;
+    life.availability = 'player_controlled';
+    life.travelStatus = 'player_controlled';
+    life.lastUpdatedDay = currentDay;
+    return life;
+  }
+
+  const prevActivity = life.currentActivity;
+  const flags = cachedFlags || buildPolityConditionFlags(state);
+  const polPol = state?.livingRealm?.polityPolitics?.[life.polityId] || {};
+  const triggers = new Set(baseBlock.interruptionTriggers || []);
+
+  // Priority 1: Active Physical Travel overrides static routine
+  if (life.travelStatus === 'traveling' && life.intendedDestinationId) {
+    const destName = CANON_SETTLEMENTS.find(s => s.id === life.intendedDestinationId)?.name || life.intendedDestinationId.replace(/_/g, ' ');
+    life.currentTimeBlock = timeBlock;
+    life.currentActivity = `In Transit to ${destName}${life.travelPurpose ? ` (${life.travelPurpose})` : ''}`;
+    life.currentPurpose = life.travelPurpose || `Journeying along established roads to ${destName}.`;
+    life.availability = 'unavailable_travel';
+    life.interruptedBy = {
+      trigger: 'active_travel',
+      reason: `Traveling to ${destName}`,
+      sinceDay: life.interruptedBy?.trigger === 'active_travel' ? life.interruptedBy.sinceDay : currentDay,
+      overrideActivity: life.currentActivity
+    };
+    if (prevActivity && prevActivity !== life.currentActivity) {
+      life.lastCompletedActivity = prevActivity;
+    }
+    life.lastUpdatedDay = currentDay;
+    return life;
+  }
+
+  // Priority 2: Real Campaign Crises dynamically alter character schedule
+  let interruption = null;
+  if (life.id === 'aliya_jamiyeva' && flags.regencyActive) {
+    interruption = {
+      trigger: 'regency_duty',
+      reason: 'Standing Regency Writ active while Eldar campaigns outside the Domain',
+      overrideActivity: 'Civil Regent Chancery — Directing Domain Granaries, Courts & Frontier Writs',
+      overridePurpose: 'Exercise lawful civil regency of Blackthorne Keep during Eldar’s absence.',
+      availability: 'busy_audience_by_writ',
+      emotionalState: 'resolute'
+    };
+  } else if (triggers.has('conspiracy_alert') && ((polPol.conspiracyPressure || 0) >= 58 || flags.veiledExposed || (life.polityId === 'garamov_domain' && flags.domainAlert))) {
+    interruption = {
+      trigger: 'conspiracy_alert',
+      reason: 'Elevated cipher and conspiracy pressure in realm chanceries',
+      overrideActivity: 'Emergency Counter-Conspiracy Audit & Sealed Informant Interrogation',
+      overridePurpose: 'Trace compromised seals and protect institutional security.',
+      availability: 'busy_audience_by_writ',
+      emotionalState: 'vigilant'
+    };
+  } else if (triggers.has('trade_disruption') && (flags.disruptedNodes.has(life.locationId) || flags.disruptedNodes.has(life.homeLocationId) || flags.disruptedPolities.has(life.polityId))) {
+    interruption = {
+      trigger: 'trade_disruption',
+      reason: 'Disrupted winter trade corridor threatening grain and silver flow',
+      overrideActivity: 'Crisis Convoy Rerouting & Emergency Granary Tally',
+      overridePurpose: 'Secure road escorts and renegotiate stalled winter deliveries.',
+      availability: 'busy_audience_by_writ',
+      emotionalState: 'strained'
+    };
+  } else if (triggers.has('frontier_alert') && (flags.domainAlert || flags.warPolities.has(life.polityId))) {
+    interruption = {
+      trigger: 'frontier_alert',
+      reason: 'Heightened frontier readiness and border patrol alert',
+      overrideActivity: 'Forward Watch-Station Inspection & Perimeter Readiness Drill',
+      overridePurpose: 'Reinforce exposed watch posts and verify sealed crossings.',
+      availability: 'field_duty',
+      emotionalState: 'alert'
+    };
+  } else if (triggers.has('war_crisis') && flags.warPolities.has(life.polityId)) {
+    interruption = {
+      trigger: 'war_crisis',
+      reason: 'Active military mobilization or heightened hostilities',
+      overrideActivity: 'War-Room Muster & Threatened Garrison Logistics Review',
+      overridePurpose: 'Coordinate supply wagons, winter forage, and defensive deployments.',
+      availability: 'field_duty',
+      emotionalState: 'tense'
+    };
+  } else if (triggers.has('religious_dispute') && ((polPol.legitimacy || 70) < 58 || (polPol.unrest || 15) >= 35)) {
+    interruption = {
+      trigger: 'religious_dispute',
+      reason: 'Institutional and doctrinal dispute across regional parishes',
+      overrideActivity: 'Extraordinary Chapter Synod & Canonical Mediation',
+      overridePurpose: 'Defend ecclesiastical authority and calm parish unrest.',
+      availability: 'busy_audience_by_writ',
+      emotionalState: 'stern'
+    };
+  } else if (triggers.has('succession_crisis') && flags.successionCrisis && (life.role === 'elector' || life.role === 'claimant' || life.polityId === 'valedorn')) {
+    interruption = {
+      trigger: 'succession_crisis',
+      reason: 'Contested High Throne interregnum in Valedorn (4 of 7 Electors unresolved)',
+      overrideActivity: 'Urgent Electoral Caucus & Compact Precedent Bargaining',
+      overridePurpose: 'Test rival claims and secure binding guarantees before winter locks roads.',
+      availability: 'busy_audience_by_writ',
+      emotionalState: 'calculating'
+    };
+  }
+
+  life.currentTimeBlock = timeBlock;
+  if (interruption) {
+    life.currentActivity = interruption.overrideActivity;
+    life.currentPurpose = interruption.overridePurpose;
+    life.currentObligation = baseBlock.obligation;
+    life.availability = interruption.availability;
+    life.emotionalState = interruption.emotionalState;
+    const sameTrigger = life.interruptedBy?.trigger === interruption.trigger;
+    life.interruptedBy = {
+      trigger: interruption.trigger,
+      reason: interruption.reason,
+      sinceDay: sameTrigger ? life.interruptedBy.sinceDay : currentDay,
+      overrideActivity: interruption.overrideActivity
+    };
+  } else {
+    life.currentActivity = baseBlock.activity;
+    life.currentPurpose = baseBlock.purpose;
+    life.currentObligation = baseBlock.obligation;
+    life.availability = life.travelStatus === 'visiting' ? 'busy_audience_by_writ' : (baseBlock.availability || 'available');
+    life.interruptedBy = null;
+  }
+
+  if (prevActivity && prevActivity !== life.currentActivity) {
+    life.lastCompletedActivity = prevActivity;
+    if (!Array.isArray(life.recentActivities)) life.recentActivities = [];
+    life.recentActivities.unshift({
+      day: currentDay,
+      timeBlock,
+      locationId: life.locationId,
+      activity: life.currentActivity,
+      interruptedBy: life.interruptedBy?.trigger || null
+    });
+    if (life.recentActivities.length > 8) life.recentActivities.length = 8;
+  }
+  life.lastUpdatedDay = currentDay;
+  return life;
+}
+
+/**
+ * Initiate route-validated physical travel for an autonomous character along ProvinceGraph.
+ * Respects Closed-Frontier Law, never teleports, and refuses to move Eldar or deceased figures.
+ */
+export function initiateCharacterTravel(state, graph, charId, destinationNodeId, options = {}) {
+  const lr = state?.livingRealm;
+  const life = lr?.characterLives?.[charId];
+  if (!life || !life.autonomouslyControlled || life.tier === 'player_sovereign' || life.tier === 'historical_record') {
+    return { ok: false, reason: 'character_not_autonomous' };
+  }
+  if (!destinationNodeId || destinationNodeId === life.locationId) {
+    return { ok: false, reason: 'already_at_destination' };
+  }
+  if (!graph || typeof graph.findPath !== 'function') {
+    return { ok: false, reason: 'missing_world_graph' };
+  }
+  const hasDomainPermit = Boolean(options.hasDomainPermit || life.polityId === 'garamov_domain');
+  const plan = graph.findPath(life.locationId, destinationNodeId, {
+    polityId: life.polityId,
+    hasDomainPermit,
+    isWinter: Boolean(state?.weather?.isWinter)
+  });
+  if (!plan || !Array.isArray(plan.path) || plan.path.length < 2) {
+    return { ok: false, reason: 'no_lawful_route' };
+  }
+  if (plan.violatesClosedFrontier && !hasDomainPermit) {
+    return { ok: false, reason: 'blocked_by_closed_frontier' };
+  }
+
+  const nextNode = plan.path[1];
+  const legKm = Math.max(18, computeDistanceKm(graph, life.locationId, nextNode) || 55);
+  life.intendedDestinationId = destinationNodeId;
+  life.travelRoute = plan.path.slice(1);
+  life.travelProgressKm = 0;
+  life.travelNextLegKm = legKm;
+  life.travelStatus = 'traveling';
+  life.travelPurpose = options.purpose || 'Diplomatic or institutional mission';
+  life.travelEscortIds = Array.isArray(options.escortIds) ? options.escortIds.slice(0, 3) : [];
+  life.availability = 'unavailable_travel';
+  life.visitStayUntilDay = Number(options.stayDays || 3);
+
+  const destName = graph.getNode?.(destinationNodeId)?.name || destinationNodeId;
+  recordCharacterPersonalHistory(state, charId, {
+    epistemicKind: 'direct_experience',
+    category: 'travel_departure',
+    summary: `Departed ${graph.getNode?.(life.locationId)?.name || life.locationId} for ${destName} (${life.travelPurpose}).`,
+    source: 'Personal Travel Log',
+    involvedIds: life.travelEscortIds
+  });
+
+  evaluateDynamicScheduleForCharacter(state, life);
+  return { ok: true, route: plan.path, totalKm: plan.totalKm };
+}
+
+export function advanceCharacterTravelDaily(state, graph, life) {
+  if (!life || !life.autonomouslyControlled) return false;
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+
+  if (life.travelStatus === 'visiting' && life.locationId !== life.homeLocationId) {
+    if (currentDay >= (life.visitStayUntilDay || 0)) {
+      initiateCharacterTravel(state, graph, life.id, life.homeLocationId, {
+        purpose: 'Returning to seat of office',
+        stayDays: 0
+      });
+    }
+    return false;
+  }
+
+  if (life.travelStatus !== 'traveling' || !Array.isArray(life.travelRoute) || life.travelRoute.length === 0) {
+    return false;
+  }
+
+  const dailyRideKm = state?.weather?.isWinter ? 46 : 64;
+  life.travelProgressKm = (life.travelProgressKm || 0) + dailyRideKm;
+  let moved = false;
+
+  while (life.travelRoute.length > 0 && life.travelProgressKm >= Math.max(18, life.travelNextLegKm || 55)) {
+    life.travelProgressKm -= Math.max(18, life.travelNextLegKm || 55);
+    const nextNodeId = life.travelRoute.shift();
+    if (!nextNodeId) break;
+    life.locationId = nextNodeId;
+    life.lastKnownLocationId = nextNodeId;
+    if (state.livingRealm?.npcAgents?.[life.id]) {
+      state.livingRealm.npcAgents[life.id].locationId = nextNodeId;
+    }
+    moved = true;
+
+    if (life.travelRoute.length > 0) {
+      life.travelNextLegKm = Math.max(18, computeDistanceKm(graph, life.locationId, life.travelRoute[0]) || 55);
+    } else {
+      const arrivedAtHome = life.locationId === life.homeLocationId;
+      const arrivedName = graph?.getNode?.(life.locationId)?.name || life.locationId;
+      life.travelStatus = arrivedAtHome ? 'stationary' : 'visiting';
+      life.visitStayUntilDay = arrivedAtHome ? 0 : currentDay + Math.max(2, Number(life.visitStayUntilDay || 3));
+      life.intendedDestinationId = null;
+      life.travelProgressKm = 0;
+      life.travelNextLegKm = 0;
+      life.availability = arrivedAtHome ? 'available' : 'busy_audience_by_writ';
+      recordCharacterPersonalHistory(state, life.id, {
+        epistemicKind: 'direct_experience',
+        category: 'travel_arrival',
+        summary: `Arrived at ${arrivedName}${life.travelPurpose ? ` for ${life.travelPurpose}` : ''}.`,
+        source: 'Personal Travel Log',
+        involvedIds: life.travelEscortIds || []
+      });
+      life.travelPurpose = null;
+      life.travelEscortIds = [];
+      break;
+    }
+  }
+  return moved;
+}
+
+const AUTONOMOUS_TRAVEL_CIRCUITS = Object.freeze({
+  elsbeth_goldmere: { dest: 'valedorn_city', purpose: 'Electoral grain contract negotiations', minDay: 4, interval: 18 },
+  cedric_ravenshield: { dest: 'frostgate', purpose: 'Frostgate Citadel garrison inspection', minDay: 3, interval: 14 },
+  hadrik_stonehand: { dest: 'blackthorne_keep', purpose: 'Closed-Frontier watch-station audit', minDay: 6, interval: 16 },
+  odran_voss: { dest: 'frostgate', purpose: 'Exchange Yard cipher & manifest inspection', minDay: 5, interval: 15 },
+  othmar_veyrmark: { dest: 'valedorn_city', purpose: 'Compact neutrality arbitration session', minDay: 7, interval: 20 },
+  mirelle_ashcombe: { dest: 'goldmere', purpose: 'Blackfen causeway escort coordination', minDay: 3, interval: 14 },
+  oswin_ironholt: { dest: 'valedorn_city', purpose: 'Ironvale steel charter verification', minDay: 8, interval: 19 },
+  hadran_keld: { dest: 'the_monolith', purpose: 'Monolith winter garrison supply inspection', minDay: 4, interval: 15 }
+});
+
+export function runCharacterLifeDailyPass(state, graph, rng = null) {
+  const lr = state?.livingRealm;
+  if (!lr) return { updatedCount: 0, movedCount: 0 };
+  if (!lr.characterLives || typeof lr.characterLives !== 'object') {
+    lr.characterLives = createInitialCharacterLivesState(graph, lr.npcAgents);
+  }
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const hour = state.meta?.hour ?? 6;
+  const flags = buildPolityConditionFlags(state);
+  let updatedCount = 0;
+  let movedCount = 0;
+
+  for (const life of Object.values(lr.characterLives)) {
+    if (!life || life.tier === 'historical_record') continue;
+
+    // Sync Eldar read-only from player party (never autonomously operated)
+    if (life.tier === 'player_sovereign') {
+      evaluateDynamicScheduleForCharacter(state, life, hour, flags);
+      continue;
+    }
+
+    // Advance ongoing route-validated travel every day
+    if (life.travelStatus === 'traveling' || life.travelStatus === 'visiting') {
+      if (advanceCharacterTravelDaily(state, graph, life)) {
+        movedCount++;
+      }
+      evaluateDynamicScheduleForCharacter(state, life, hour, flags);
+      updatedCount++;
+      continue;
+    }
+
+    // Sync strategic actor locations if moved externally
+    const agentLoc = lr.npcAgents?.[life.id]?.locationId;
+    if (agentLoc && agentLoc !== life.locationId && life.travelStatus === 'stationary') {
+      life.locationId = agentLoc;
+      life.lastKnownLocationId = agentLoc;
+    }
+
+    // Trigger purposeful, route-valid travel missions on deterministic schedule
+    const circuit = AUTONOMOUS_TRAVEL_CIRCUITS[life.id];
+    if (
+      circuit &&
+      currentDay >= circuit.minDay &&
+      (currentDay - circuit.minDay) % circuit.interval === 0 &&
+      life.locationId === life.homeLocationId &&
+      life.travelStatus === 'stationary'
+    ) {
+      const res = initiateCharacterTravel(state, graph, life.id, circuit.dest, {
+        purpose: circuit.purpose,
+        stayDays: 3
+      });
+      if (res.ok) {
+        updatedCount++;
+        continue;
+      }
+    }
+
+    // Staggered daily evaluation for supporting cast (strategic actors + bucket-matched supporting cast + crisis-triggered)
+    const isStaggeredTurn = life.tier === 'strategic_actor' || (currentDay % 5 === life.staggerBucket) || currentDay <= 2;
+    if (isStaggeredTurn) {
+      evaluateDynamicScheduleForCharacter(state, life, hour, flags);
+      updatedCount++;
+    }
+  }
+
+  return { updatedCount, movedCount };
+}
+
+function classifySocialInteraction(edgeAB, edgeBA, lifeA, lifeB, flags) {
+  const trustAB = edgeAB?.trust ?? 50;
+  const trustBA = edgeBA?.trust ?? 50;
+  const rivalryAB = edgeAB?.rivalry ?? 25;
+  const rivalryBA = edgeBA?.rivalry ?? 25;
+  const maxRivalry = Math.max(rivalryAB, rivalryBA);
+  const avgTrust = (trustAB + trustBA) * 0.5;
+
+  if (maxRivalry >= 62 || avgTrust <= 32) {
+    return {
+      kind: 'disagreement',
+      label: 'Tense Dispute',
+      deltaAB: { trust: -2, rivalry: +3 },
+      deltaBA: { trust: -3, rivalry: +2 },
+      significant: maxRivalry >= 72
+    };
+  }
+  if (flags.disruptedPolities.has(lifeA.polityId) || flags.disruptedPolities.has(lifeB.polityId)) {
+    if (lifeA.archetype === 'mercantile' || lifeB.archetype === 'mercantile' || lifeA.polityId === lifeB.polityId) {
+      return {
+        kind: 'assistance_request',
+        label: 'Emergency Supply Coordination',
+        deltaAB: { trust: +2, respect: +2 },
+        deltaBA: { trust: +1, respect: +2 },
+        significant: false
+      };
+    }
+  }
+  if (avgTrust >= 64) {
+    return {
+      kind: 'cooperation',
+      label: 'Strategic Counsel & Pact Alignment',
+      deltaAB: { trust: +2, loyalty: +1, respect: +1 },
+      deltaBA: { trust: +1, loyalty: +1, respect: +2 },
+      significant: false
+    };
+  }
+  if (lifeA.archetype === 'spymaster' || lifeB.archetype === 'spymaster') {
+    return {
+      kind: 'cautious_probe',
+      label: 'Guarded Information Exchange',
+      deltaAB: { respect: +1, trust: 0 },
+      deltaBA: { respect: +1, rivalry: +1 },
+      significant: false
+    };
+  }
+  return {
+    kind: 'negotiation',
+    label: 'Measured Diplomatic Parley',
+    deltaAB: { respect: +1, trust: trustAB >= 50 ? +1 : -1 },
+    deltaBA: { respect: +1, trust: trustBA >= 50 ? +1 : 0 },
+    significant: false
+  };
+}
+
+/**
+ * Authentic NPC-to-NPC Social Intelligence Pass:
+ * Runs strictly between co-located living characters (or established diplomatic channel pairs),
+ * mutates directed relationships asymmetrically, exchanges genuinely known epistemic facts,
+ * and logs bounded personal history & causal events without omniscient leaks.
+ */
+export function runNpcSocialSimulationPass(state, graph, rng = null) {
+  const lr = state?.livingRealm;
+  if (!lr || !lr.characterLives) return { encountersCount: 0, encounters: [] };
+  if (!Array.isArray(lr.socialEncounterLog)) lr.socialEncounterLog = [];
+
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const flags = buildPolityConditionFlags(state);
+
+  // Group stationary/visiting autonomous living characters by actual physical settlement
+  const byLocation = new Map();
+  for (const life of Object.values(lr.characterLives)) {
+    if (!life || !life.autonomouslyControlled || life.travelStatus === 'traveling') continue;
+    if (!byLocation.has(life.locationId)) byLocation.set(life.locationId, []);
+    byLocation.get(life.locationId).push(life);
+  }
+
+  // Deterministic sorted locations with 2+ co-located characters
+  const activeLocs = [...byLocation.entries()]
+    .filter(([, list]) => list.length >= 2)
+    .sort((a, b) => a[0].localeCompare(b[0]));
+
+  if (activeLocs.length === 0) return { encountersCount: 0, encounters: [] };
+
+  const maxEncountersToday = Math.min(3, activeLocs.length);
+  const encounters = [];
+  const startOffset = (currentDay * 3) % activeLocs.length;
+
+  for (let i = 0; i < maxEncountersToday; i++) {
+    const [locId, occupants] = activeLocs[(startOffset + i) % activeLocs.length];
+    const sorted = [...occupants].sort((a, b) => a.id.localeCompare(b.id));
+    const idxA = (currentDay + i) % sorted.length;
+    const idxB = (idxA + 1 + ((currentDay + i * 2) % (sorted.length - 1))) % sorted.length;
+    const lifeA = sorted[idxA];
+    const lifeB = sorted[idxB];
+    if (!lifeA || !lifeB || lifeA.id === lifeB.id) continue;
+
+    const edgeAB = getDirectedRelationship(state, lifeA.id, lifeB.id);
+    const edgeBA = getDirectedRelationship(state, lifeB.id, lifeA.id);
+    const outcome = classifySocialInteraction(edgeAB, edgeBA, lifeA, lifeB, flags);
+
+    const locName = graph?.getNode?.(locId)?.name || CANON_SETTLEMENTS.find(s => s.id === locId)?.name || locId.replace(/_/g, ' ');
+    const encId = `soc_d${currentDay}_${lifeA.id}_${lifeB.id}`;
+
+    // Apply asymmetric directional relationship deltas
+    recordDirectedRelationshipDelta(state, lifeA.id, lifeB.id, outcome.deltaAB, {
+      id: `${encId}_ab`,
+      label: `${outcome.label} at ${locName}`,
+      axis: outcome.kind === 'disagreement' ? 'rivalry' : 'trust',
+      delta: outcome.kind === 'disagreement' ? (outcome.deltaAB.rivalry || 2) : (outcome.deltaAB.trust || 1),
+      decayPerMonth: 1,
+      permanent: false,
+      sourceEventId: encId
+    });
+    recordDirectedRelationshipDelta(state, lifeB.id, lifeA.id, outcome.deltaBA, {
+      id: `${encId}_ba`,
+      label: `${outcome.label} with ${lifeA.name} at ${locName}`,
+      axis: outcome.kind === 'disagreement' ? 'rivalry' : 'trust',
+      delta: outcome.kind === 'disagreement' ? (outcome.deltaBA.rivalry || 2) : (outcome.deltaBA.trust || 1),
+      decayPerMonth: 1,
+      permanent: false,
+      sourceEventId: encId
+    });
+
+    // Epistemically valid information exchange: A can only share a verified fact A genuinely possesses
+    let sharedFactSummary = null;
+    if (outcome.kind !== 'disagreement') {
+      const aFacts = lr.epistemicKnowledge?.[lifeA.id]?.knownFacts || [];
+      const bRec = ensureNpcEpistemicRecord(state, lifeB.id);
+      const bKnownIds = new Set((bRec?.knownFacts || []).map(f => f.eventId));
+      const shareable = aFacts.find(f => f.eventId && !bKnownIds.has(f.eventId));
+      if (shareable && bRec) {
+        deliverEpistemicItem(state, lifeB.id, 'fact', {
+          ...shareable,
+          id: `epk_soc_${currentDay}_${lifeB.id}_${shareable.eventId}`,
+          source: `In-person counsel from ${lifeA.name} at ${locName}`,
+          day: currentDay,
+          confidence: clamp((shareable.confidence || 0.85) - 0.04, 0.45, 0.98)
+        });
+        sharedFactSummary = shareable.summary;
+      }
+    }
+
+    const summary = outcome.kind === 'disagreement'
+      ? `${lifeA.name} and ${lifeB.name} clashed during a ${outcome.label.toLowerCase()} at ${locName} over competing priorities.`
+      : sharedFactSummary
+        ? `${lifeA.name} met ${lifeB.name} at ${locName} for ${outcome.label.toLowerCase()} and shared verified dispatches.`
+        : `${lifeA.name} and ${lifeB.name} held a ${outcome.label.toLowerCase()} at ${locName}.`;
+
+    const encounterRecord = {
+      id: encId,
+      day: currentDay,
+      locationId: locId,
+      locationName: locName,
+      channel: 'co_located_meeting',
+      participantIds: [lifeA.id, lifeB.id],
+      participantNames: [lifeA.name, lifeB.name],
+      kind: outcome.kind,
+      label: outcome.label,
+      summary,
+      sharedFact: sharedFactSummary ? sharedFactSummary.slice(0, 140) : null,
+      deltaAB: outcome.deltaAB,
+      deltaBA: outcome.deltaBA
+    };
+
+    // Update participant personal histories & bounded social encounter logs (strictly epistemic — only participants witness directly)
+    for (const [selfLife, otherLife] of [[lifeA, lifeB], [lifeB, lifeA]]) {
+      if (!Array.isArray(selfLife.socialEncounters)) selfLife.socialEncounters = [];
+      selfLife.socialEncounters.unshift(encounterRecord);
+      if (selfLife.socialEncounters.length > 8) selfLife.socialEncounters.length = 8;
+
+      recordCharacterPersonalHistory(state, selfLife.id, {
+        id: `ph_${encId}_${selfLife.id}`,
+        day: currentDay,
+        epistemicKind: 'direct_experience',
+        category: outcome.kind === 'disagreement' ? 'social_friction' : 'social_counsel',
+        summary,
+        source: `Direct Meeting with ${otherLife.name} at ${locName}`,
+        involvedIds: [otherLife.id]
+      });
+
+      if (outcome.kind === 'cooperation' || outcome.kind === 'assistance_request') {
+        if (!Array.isArray(selfLife.personalCommitments)) selfLife.personalCommitments = [];
+        const commitText = `Coordinated ${outcome.label.toLowerCase()} with ${otherLife.name} at ${locName}.`;
+        if (!selfLife.personalCommitments.some(c => c.withId === otherLife.id && c.status === 'active')) {
+          selfLife.personalCommitments.unshift({
+            id: `pcm_${encId}_${selfLife.id}`,
+            withId: otherLife.id,
+            withName: otherLife.name,
+            day: currentDay,
+            status: 'active',
+            summary: commitText
+          });
+          if (selfLife.personalCommitments.length > 6) selfLife.personalCommitments.length = 6;
+        }
+      }
+    }
+
+    lr.socialEncounterLog.unshift(encounterRecord);
+    if (lr.socialEncounterLog.length > 48) lr.socialEncounterLog.length = 48;
+
+    // Emit causal event + localized epistemic dispatch only on major ruptures
+    if (outcome.significant) {
+      const ev = appendCausalEvent(state, graph, {
+        type: 'NPC_SOCIAL_RUPTURE',
+        title: `${lifeA.name} & ${lifeB.name}: ${outcome.label}`,
+        summary,
+        primaryEntityId: lifeA.id,
+        affectedEntities: [lifeA.id, lifeB.id, locId],
+        affectedDomains: ['politics', 'social'],
+        stateMutations: [`directedRelationships.${lifeA.id}->${lifeB.id}.rivalry+${outcome.deltaAB.rivalry || 0}`],
+        cooldownKey: `soc_rupture_${lifeA.id}_${lifeB.id}`
+      });
+      if (ev?.id) {
+        queueEpistemicEvent(state, graph, {
+          eventId: ev.id,
+          summary,
+          originNodeId: locId,
+          source: `${locName} Court Witness`,
+          kind: 'rumor',
+          confidence: 0.72,
+          tags: ['social', 'rivalry', lifeA.polityId],
+          targetNpcIds: sorted.map(s => s.id)
+        });
+      }
+    }
+
+    encounters.push(encounterRecord);
+  }
+
+  return { encountersCount: encounters.length, encounters };
+}
+
+export function getCharacterLifeSnapshot(state, charId) {
+  const lr = state?.livingRealm;
+  if (!lr || !charId) return null;
+  if (!lr.characterLives || !lr.characterLives[charId]) {
+    const ch = getAuthoritativeCharacter(charId);
+    if (!ch) return null;
+    const lives = createInitialCharacterLivesState(null, lr.npcAgents || {});
+    return lives[charId] || null;
+  }
+  return lr.characterLives[charId];
 }
 
 export function createInitialCassianInquiryState() {
@@ -6044,6 +6994,13 @@ export function migrateSaveStateToV4(parsed, graph) {
       ...baseLiving.npcAgents,
       ...(parsed.livingRealm?.npcAgents || {})
     };
+    migrated.characterLives = {
+      ...baseLiving.characterLives,
+      ...(parsed.livingRealm?.characterLives || {})
+    };
+    migrated.socialEncounterLog = Array.isArray(parsed.livingRealm?.socialEncounterLog)
+      ? parsed.livingRealm.socialEncounterLog
+      : [];
     migrated.causalEvents = Array.isArray(parsed.livingRealm?.causalEvents) && parsed.livingRealm.causalEvents.length
       ? parsed.livingRealm.causalEvents
       : baseLiving.causalEvents;
@@ -6115,6 +7072,12 @@ export function migrateSaveStateToV4(parsed, graph) {
     if (!Array.isArray(parsed.livingRealm.rejectedEpistemicDispatches)) {
       parsed.livingRealm.rejectedEpistemicDispatches = [];
     }
+    if (!parsed.livingRealm.characterLives || typeof parsed.livingRealm.characterLives !== 'object') {
+      parsed.livingRealm.characterLives = baseLiving.characterLives;
+    }
+    if (!Array.isArray(parsed.livingRealm.socialEncounterLog)) {
+      parsed.livingRealm.socialEncounterLog = [];
+    }
     if (parsed.livingRealm.settlementStates && typeof parsed.livingRealm.settlementStates === 'object') {
       for (const st of Object.values(parsed.livingRealm.settlementStates)) {
         if (st && !Number.isFinite(st.harvestYieldRatio)) st.harvestYieldRatio = 1.0;
@@ -6162,6 +7125,7 @@ export function migrateSaveStateToV4(parsed, graph) {
   }
   ensureCassianInquiryState(parsed);
   ensureVeyraGrainCrisisState(parsed);
+  ensureGovernedContinentState(parsed, null);
   if (parsed.dynasty?.regency) {
     if (!Array.isArray(parsed.dynasty.regency.pendingDecisions)) parsed.dynasty.regency.pendingDecisions = [];
     if (!Array.isArray(parsed.dynasty.regency.completedDecisions)) parsed.dynasty.regency.completedDecisions = [];
@@ -6950,6 +7914,41 @@ export function validateSimulationInvariants(state, graph = null) {
       } else if (!hasKnownEventId(rc)) {
         errors.push(`Causal event "${ev.id}" references missing rootCause "${rc}".`);
       }
+    }
+  }
+
+  // Governed Continent (Peak-State III) bounded collections & metric sanity
+  const gc = lr.governedContinent;
+  if (gc) {
+    if (Array.isArray(gc.civicActionLog) && gc.civicActionLog.length > GOVERNED_LOG_MAX) {
+      errors.push(`governedContinent.civicActionLog exceeds bounded max (${gc.civicActionLog.length} > ${GOVERNED_LOG_MAX}).`);
+    }
+    const ovKeys = gc.generatedOverrides ? Object.keys(gc.generatedOverrides) : [];
+    if (ovKeys.length > GOVERNED_GENERATED_OVERRIDES_MAX) {
+      errors.push(`governedContinent.generatedOverrides exceeds bounded max (${ovKeys.length} > ${GOVERNED_GENERATED_OVERRIDES_MAX}).`);
+    }
+    for (const [sid, rec] of Object.entries(gc.settlementGovernance || {})) {
+      if (rec?.authority) {
+        checkNum(rec.authority.legitimacyPct, `governed(${sid}).authority.legitimacyPct`, 0, 100);
+        checkNum(rec.authority.compliancePct, `governed(${sid}).authority.compliancePct`, 0, 100);
+      }
+      if (rec?.infrastructure) {
+        checkNum(rec.infrastructure.roadRepairPct, `governed(${sid}).roadRepairPct`, 0, 100);
+        checkNum(rec.infrastructure.granaryConditionPct, `governed(${sid}).granaryConditionPct`, 0, 100);
+      }
+      for (const inst of (rec?.institutions || [])) {
+        checkNum(inst.healthPct, `governed(${sid}).inst(${inst.type}).healthPct`, 0, 100);
+        checkNum(inst.staffingPct, `governed(${sid}).inst(${inst.type}).staffingPct`, 0, 100);
+      }
+      if (Array.isArray(rec?.activeCrises) && rec.activeCrises.length > 2) {
+        errors.push(`governed(${sid}).activeCrises exceeded cap (${rec.activeCrises.length} > 2).`);
+      }
+    }
+    for (const [cid, cRec] of Object.entries(gc.countyLedger || {})) {
+      checkNum(cRec.infrastructurePct, `county(${cid}).infrastructurePct`, 0, 100);
+      checkNum(cRec.institutionHealthPct, `county(${cid}).institutionHealthPct`, 0, 100);
+      checkNum(cRec.economicOutputPct, `county(${cid}).economicOutputPct`, 0, 100);
+      checkNum(cRec.civicCompliancePct, `county(${cid}).civicCompliancePct`, 0, 100);
     }
   }
 

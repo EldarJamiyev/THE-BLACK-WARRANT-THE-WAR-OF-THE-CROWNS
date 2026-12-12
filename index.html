@@ -58,11 +58,15 @@
     .faction-modal-stage{position:relative;display:flex;flex:1;min-height:0;overflow:hidden}
     .faction-modal-body{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:0;flex:1;overflow:hidden}
     .faction-roster{border-right:1px solid var(--line);background:#10131a;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
-    .faction-choice{width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-left:4px solid transparent;border-radius:6px;background:#161a23;color:var(--ink);cursor:pointer;font-family:inherit;transition:border-color 150ms ease,background 150ms ease,transform 150ms ease}
+    .faction-choice{width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-left:4px solid transparent;border-radius:6px;background:#161a23;color:var(--ink);cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:10px;transition:border-color 150ms ease,background 150ms ease,transform 150ms ease}
     .faction-choice:hover{background:#1d222e;transform:translateX(2px)}
     .faction-choice[aria-selected="true"]{background:#231f17;border-color:#d4b36e90;color:#f7e8c1}
-    .faction-choice strong{display:block;font:14px Georgia,"Times New Roman",serif}
-    .faction-choice small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+    .faction-crest-wrap{width:28px;height:30px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+    .faction-crest-svg{width:26px;height:28px;display:block}
+    .faction-choice-copy{min-width:0;flex:1}
+    .faction-choice strong{display:block;font:14px Georgia,"Times New Roman",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .faction-choice small{display:block;font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .faction-banner-title-row{display:flex;align-items:center;gap:10px}
     .faction-detail{padding:20px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
     .faction-banner{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
     .faction-banner img{width:150px;height:106px;object-fit:cover;border-radius:6px;border:1px solid #d4b36e66;background:#0a0c10}
@@ -128,7 +132,9 @@
       .faction-modal-head .faction-modal-sub{display:none}
       .faction-modal-body{display:flex;flex-direction:column;overflow-y:auto}
       .faction-roster{border-right:0;border-bottom:1px solid var(--line);flex:0 0 auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:8px 10px;gap:6px}
-      .faction-choice{min-width:auto;flex:0 0 auto;padding:7px 11px;border-left-width:3px}
+      .faction-choice{min-width:auto;flex:0 0 auto;padding:7px 11px;border-left-width:3px;gap:7px}
+      .faction-crest-wrap{width:22px;height:24px}
+      .faction-crest-svg{width:20px;height:22px}
       .faction-choice small{display:none}
       .faction-detail{padding:14px;overflow-y:visible;gap:12px}
       .faction-banner{grid-template-columns:1fr;gap:10px;padding-bottom:10px}
@@ -516,6 +522,142 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
 
+    const HERALDIC_CREST_CHARGES = {
+      garamov_domain: {
+        field: '#171922',
+        trim: '#e2c278',
+        label: 'Black Warrant Wolf & Frontier Pillar',
+        charge: '<path d="M12 5.4l2.1 2.9 2.3-1.2-.5 3.6 1.5 2.4-2.5 1.8L12 18.8l-2.9-3.9-2.5-1.8 1.5-2.4-.5-3.6 2.3 1.2L12 5.4z" fill="#e2c278"/><path d="M12 8.2v8.4M9.5 11.4h5" stroke="#171922" stroke-width="1.35" stroke-linecap="round"/>'
+      },
+      garam: {
+        field: '#1c2f44',
+        trim: '#c9d7e6',
+        label: 'Monolith Iron Peaks',
+        charge: '<path d="M5.5 17.8L9.6 10l2.4 3.4 2.8-5 3.7 9.4z" fill="#d8e4f0"/><path d="M5.5 17.8h13" stroke="#96b3cf" stroke-width="1.4"/><circle cx="12" cy="7.2" r="1.5" fill="#e2c278"/>'
+      },
+      ashen: {
+        field: '#3a1717',
+        trim: '#e4985a',
+        label: 'Ashen Anvil & Ember Crown',
+        charge: '<path d="M6.8 11.2h10.4l-1.5 2.6h-1.8v2.6h2.2v1.6H7.9v-1.6h2.2v-2.6H8.3l-1.5-2.6z" fill="#e6b07a"/><path d="M8.5 9.6L10.3 6.8 12 8.9 13.7 6.8 15.5 9.6z" fill="#f27f3d"/>'
+      },
+      steppe: {
+        field: '#423018',
+        trim: '#e6c373',
+        label: 'Steppe Crescent & Twin Sabers',
+        charge: '<path d="M15.6 7.5a4.8 4.8 0 1 0 0 8.8 3.9 3.9 0 1 1 0-8.8z" fill="#f0d284"/><path d="M7.8 18.2L16.5 8.2M16.2 18.2L7.5 8.2" stroke="#d8b464" stroke-width="1.35" stroke-linecap="round"/>'
+      },
+      avarran: {
+        field: '#13344a',
+        trim: '#7ad0e0',
+        label: 'Avarran Trident & Sea Wave',
+        charge: '<path d="M12 6.2v11.6M8.6 8.2v2.9c0 1.5 1.5 2.4 3.4 2.4s3.4-.9 3.4-2.4V8.2" fill="none" stroke="#e4c678" stroke-width="1.55" stroke-linecap="round"/><path d="M6.2 17.6c1.5-1.1 3-1.1 4.4 0 1.4 1.1 2.9 1.1 4.4 0 1.4-1.1 2.3-1.1 2.8-.6" fill="none" stroke="#85d7e8" stroke-width="1.45" stroke-linecap="round"/>'
+      },
+      ordel: {
+        field: '#362d1b',
+        trim: '#f4dc95',
+        label: 'Ordelian Sunburst & Scales',
+        charge: '<circle cx="12" cy="9.4" r="2.7" fill="#f5d87e"/><path d="M12 4.8v1.5M12 12.6v5.4M7.4 9.4h1.4M15.2 9.4h1.4M8.5 14.5h7" stroke="#f5d87e" stroke-width="1.35" stroke-linecap="round"/><path d="M8.5 14.5l-1.5 2.7h3zM15.5 14.5l-1.5 2.7h3z" fill="#d9bb6c"/>'
+      },
+      skeld: {
+        field: '#1f3038',
+        trim: '#b8ced9',
+        label: 'Skeld Crossed Axes',
+        charge: '<path d="M7.2 17.8L16.8 7.6M16.8 17.8L7.2 7.6" stroke="#d4e2ea" stroke-width="1.65" stroke-linecap="round"/><path d="M7.4 7.5c2.2-.8 3.2.5 2.6 2.5L7.4 7.5zm9.2 0c-2.2-.8-3.2.5-2.6 2.5l2.6-2.5z" fill="#e2c278"/>'
+      },
+      thornwald: {
+        field: '#1a3624',
+        trim: '#a9d48d',
+        label: 'Thornwald Crowned Antlers',
+        charge: '<path d="M12 18.2v-5.6m0 0c-2.4-.7-4.1-2.6-4.5-5.3m4.5 5.3c2.4-.7 4.1-2.6 4.5-5.3M8.9 9.7L7 8.5m8.1 1.2l1.9-1.2" fill="none" stroke="#e4cf8b" stroke-width="1.45" stroke-linecap="round"/><circle cx="12" cy="8.1" r="1.4" fill="#9fd383"/>'
+      },
+      valedorn: {
+        field: '#4a1824',
+        trim: '#f3d078',
+        label: 'Lion Crown of Valedorn',
+        charge: '<path d="M6.4 15.8L7.6 9.3l2.6 2.6L12 7.6l1.8 4.3 2.6-2.6 1.2 6.5z" fill="#f3d078"/><rect x="6.6" y="16.4" width="10.8" height="1.8" rx="0.8" fill="#d4a648"/>'
+      }
+    };
+
+    function renderPolityCrestSvg(pol) {
+      const spec = HERALDIC_CREST_CHARGES[pol.id] || {
+        field: pol.color || '#222836',
+        trim: '#d4b36e',
+        label: pol.emblem || pol.name,
+        charge: '<polygon points="12,6.5 16.5,12 12,17.5 7.5,12" fill="#e2c278"/>'
+      };
+      return `
+        <span class="faction-crest-wrap" title="${escapeHtml(spec.label)}">
+          <svg class="faction-crest-svg" viewBox="0 0 24 26" role="img" aria-label="${escapeHtml(pol.name)} heraldic crest: ${escapeHtml(spec.label)}" data-crest-polity="${escapeHtml(pol.id)}">
+            <path d="M3 3.2C3 2.4 3.6 2 4.4 2h15.2c.8 0 1.4.4 1.4 1.2v8.9c0 5.6-3.7 9.9-9 11.9-5.3-2-9-6.3-9-11.9V3.2z" fill="${escapeHtml(spec.field)}" stroke="${escapeHtml(spec.trim)}" stroke-width="1.5"/>
+            <path d="M4.8 3.9h14.4v8.1c0 4.5-2.9 8-7.2 9.8-4.3-1.8-7.2-5.3-7.2-9.8V3.9z" fill="none" stroke="rgba(255,244,210,0.22)" stroke-width="0.75"/>
+            ${spec.charge}
+          </svg>
+        </span>
+      `;
+    }
+
+    function formatLoreEntryAsText(entry) {
+      const lines = [
+        '========================================================================',
+        'THE BLACK WARRANT: THE WAR OF THE CROWNS — CANONICAL LORE ARCHIVE',
+        '========================================================================',
+        '',
+        `TITLE:    ${entry.title || 'Untitled Entry'}`,
+        `CATEGORY: ${entry.tag || entry.category || 'Canonical Record'}`,
+        `RECORD ID:${entry.id ? ` ${entry.id}` : ' N/A'}`,
+        ''
+      ];
+      if (entry.summary) {
+        lines.push('SUMMARY', '------------------------------------------------------------------------', entry.summary, '');
+      }
+      if (Array.isArray(entry.metaPairs) && entry.metaPairs.length) {
+        lines.push('CANONICAL DETAILS', '------------------------------------------------------------------------');
+        for (const [k, v] of entry.metaPairs) {
+          lines.push(`${String(k).padEnd(24, ' ')}: ${v}`);
+        }
+        lines.push('');
+      }
+      lines.push(
+        'ARCHIVE RECORD',
+        '------------------------------------------------------------------------',
+        entry.body || entry.summary || '',
+        '',
+        '------------------------------------------------------------------------',
+        'Exported from The Black Warrant: The War of the Crowns (Pure-2D Archive)',
+        '========================================================================'
+      );
+      return lines.join('\n');
+    }
+
+    function downloadLoreEntryTxt(entry) {
+      if (!entry) return;
+      const textContent = formatLoreEntryAsText(entry);
+      const slug = String(entry.title || entry.id || 'canonical-entry')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 64) || 'canonical-entry';
+      const filename = `black-warrant-${slug}.txt`;
+      const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      return { filename, textContent };
+    }
+
+    window.__BW_LANDING_LORE__ = {
+      formatLoreEntryAsText,
+      downloadLoreEntryTxt,
+      getSelectedLoreEntry: () => LORE_ENTRIES.find(m => m.id === selectedLoreId) || null
+    };
+
     function renderFactionDetail() {
       const pol = factions.find(f => f.id === selectedId) || factions[0];
       const lore = FACTION_DOSSIER_LORE[pol.id] || { bonuses: [], history: '', strengthLabel: `${pol.standingArmy.toLocaleString()} Troops` };
@@ -528,8 +670,11 @@
           aria-selected="${f.id === pol.id ? 'true' : 'false'}"
           data-faction-id="${escapeHtml(f.id)}"
           style="border-left-color:${escapeHtml(f.color || '#d4b36e')}">
-          <strong>${escapeHtml(f.name)}</strong>
-          <small>${escapeHtml(f.emblem)} · ${escapeHtml(f.capitalName)}</small>
+          ${renderPolityCrestSvg(f)}
+          <span class="faction-choice-copy">
+            <strong>${escapeHtml(f.name)}</strong>
+            <small>${escapeHtml(f.emblem)} · ${escapeHtml(f.capitalName)}</small>
+          </span>
         </button>
       `).join('');
 
@@ -538,7 +683,10 @@
           <img src="./${escapeHtml(pol.art || 'assets/art/factions/oath-of-the-crowns.jpg')}" alt="${escapeHtml(pol.name)} heraldic view" referrerpolicy="no-referrer">
           <div>
             <div class="faction-kicker">${escapeHtml(pol.kind)} · ${escapeHtml(pol.emblem)}</div>
-            <h3>${escapeHtml(pol.name)}</h3>
+            <div class="faction-banner-title-row">
+              ${renderPolityCrestSvg(pol)}
+              <h3>${escapeHtml(pol.name)}</h3>
+            </div>
             <p class="faction-motto">“${escapeHtml(pol.motto)}”</p>
           </div>
         </div>
@@ -633,6 +781,7 @@
         ` : ''}
         <p class="lore-reader-body">${escapeHtml(active.body)}</p>
         <div class="lore-reader-actions">
+          <button type="button" id="downloadLoreEntryBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px" data-lore-download="${escapeHtml(active.id)}" aria-label="Download ${escapeHtml(active.title)} as text file">⬇ Download Entry (.txt)</button>
           ${hasSelectableFaction ? `<button type="button" class="btn-secondary" style="padding:7px 12px;font-size:12px" data-lore-inspect-faction="${escapeHtml(active.polityId)}">Inspect ${escapeHtml(polityById.get(active.polityId)?.shortName || 'Realm')} Dossier</button>` : ''}
           ${active.locationId ? `<a class="btn-secondary" style="padding:7px 12px;font-size:12px" href="./game.html?autostart=1&focus=${encodeURIComponent(active.locationId)}">Focus Seat in 2D Map ▸</a>` : ''}
         </div>
@@ -724,6 +873,20 @@
     });
 
     loreReaderPane.addEventListener('click', (e) => {
+      const downloadBtn = e.target.closest('[data-lore-download]');
+      if (downloadBtn) {
+        audio.playClick();
+        const entry = LORE_ENTRIES.find(m => m.id === downloadBtn.dataset.loreDownload);
+        if (entry) {
+          downloadLoreEntryTxt(entry);
+          const originalLabel = downloadBtn.textContent;
+          downloadBtn.textContent = '✓ Exported (.txt)';
+          setTimeout(() => {
+            if (downloadBtn.isConnected) downloadBtn.textContent = originalLabel;
+          }, 1400);
+        }
+        return;
+      }
       const btn = e.target.closest('[data-lore-inspect-faction]');
       if (!btn) return;
       audio.playClick();

@@ -620,6 +620,63 @@ async function main() {
     await cdp.eval(`document.getElementById('closeDrawerBtn')?.click()`);
     await new Promise(r => setTimeout(r, 200));
 
+    // Peak-State III Governed Living Continent E2E check: inspect dossier & execute sovereign Chancery Audit
+    const govE2E = await cdp.eval(`(async () => {
+      const app = window.__BLACK_WARRANT_APP__;
+      const outliner = document.getElementById('rightOutliner');
+      if (outliner && outliner.classList.contains('collapsed')) {
+        outliner.classList.remove('collapsed');
+      }
+      app.focusSettlementById('blackthorne_keep');
+      await new Promise(r => setTimeout(r, 150));
+      const panel = document.querySelector('[data-testid="loc-governance-panel"]');
+      const auditBtn = document.querySelector('[data-action="govern-settlement-action"][data-gov-action="inspect_audit"]');
+      if (!panel || !auditBtn || auditBtn.disabled) {
+        return { ok: false, reason: 'Missing loc-governance-panel or enabled inspect_audit button' };
+      }
+      const treasuryBefore = app.sim.state.economy.treasurySM;
+      auditBtn.click();
+      app.sim.flushCommandQueue?.();
+      await new Promise(r => setTimeout(r, 150));
+      const treasuryAfter = app.sim.state.economy.treasurySM;
+      const logCount = app.sim.state.livingRealm?.governedContinent?.civicActionLog?.length || 0;
+      return {
+        ok: treasuryAfter === treasuryBefore - 180 && logCount >= 1,
+        treasuryBefore,
+        treasuryAfter,
+        logCount
+      };
+    })()`);
+    if (!govE2E?.ok) {
+      throw new Error(`Peak-State III Governed Living Continent E2E check failed: ${JSON.stringify(govE2E)}`);
+    }
+
+    // Regression check: clicking open terrain/wilderness on the canvas inspects the cell with zero TypeError
+    const terrainClickOk = await cdp.eval(`(() => {
+      const app = window.__BLACK_WARRANT_APP__;
+      const canvas = app.canvas;
+      const rect = canvas.getBoundingClientRect();
+      // Find a screen point away from settlement markers
+      let clickX = rect.left + rect.width * 0.12;
+      let clickY = rect.top + rect.height * 0.14;
+      for (let step = 0; step < 12; step++) {
+        const tx = rect.left + rect.width * (0.12 + step * 0.06);
+        const ty = rect.top + rect.height * 0.16;
+        const pt = app.mapRenderer.screenToWorld(tx, ty);
+        if (!app.mapRenderer.findSettlementNear(pt.x, pt.y)) {
+          clickX = tx;
+          clickY = ty;
+          break;
+        }
+      }
+      canvas.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: clickX, clientY: clickY }));
+      canvas.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: clickX, clientY: clickY }));
+      return typeof app.world.findNearestLocation === 'function' && app.selectedWildernessLocId !== null && app.selectedWildernessLocId >= 0;
+    })()`);
+    if (!terrainClickOk) {
+      throw new Error('Clicking open terrain on world canvas did not select a wilderness cell cleanly.');
+    }
+
     // Verify AI Engine Settings Modal opens cleanly with OpenRouter + Locally Uncensored + Ollama presets + One-Click Diagnostic
     await cdp.eval(`document.getElementById('btnAISettings')?.click()`);
     await new Promise(r => setTimeout(r, 250));

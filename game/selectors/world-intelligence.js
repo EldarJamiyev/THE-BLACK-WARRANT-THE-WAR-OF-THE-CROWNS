@@ -28,6 +28,7 @@ import {
 import { ROUTE_EDGES } from '../province-graph.js';
 import { getDefaultExpandedWorld } from '../world-expansion.js';
 import {
+  getCharacterLifeSnapshot,
   getDirectedRelationship,
   getNpcEpistemicView,
   isNpcMemoryVisible,
@@ -43,6 +44,10 @@ import {
   getPolityInstitutions
 } from '../political-registry.js';
 import { compute30DayForecast, traceGrainEconomics } from '../economy.js';
+import {
+  resolveLocationGovernanceProfile,
+  ensureGovernedContinentState
+} from '../governed-continent.js';
 
 const CHAR_BY_ID = new Map();
 for (const c of CANON_CHARACTERS) CHAR_BY_ID.set(c.id, c);
@@ -1365,6 +1370,46 @@ export function selectCharacterDossier(sim, characterId) {
         summary: String(m.summary || '').slice(0, 140)
       }));
 
+    const lifeSnap = getCharacterLifeSnapshot(sim?.state, character.id);
+    const currentLocNode = lifeSnap?.locationId
+      ? (SETTLEMENT_BY_ID.get(lifeSnap.locationId) || sim?.graph?.getNode?.(lifeSnap.locationId))
+      : loc;
+    const homeLocNode = lifeSnap?.homeLocationId
+      ? (SETTLEMENT_BY_ID.get(lifeSnap.homeLocationId) || sim?.graph?.getNode?.(lifeSnap.homeLocationId))
+      : loc;
+    const destLocNode = lifeSnap?.intendedDestinationId
+      ? (SETTLEMENT_BY_ID.get(lifeSnap.intendedDestinationId) || sim?.graph?.getNode?.(lifeSnap.intendedDestinationId))
+      : null;
+
+    const characterLife = lifeSnap
+      ? {
+        available: true,
+        tier: lifeSnap.tier,
+        autonomouslyControlled: Boolean(lifeSnap.autonomouslyControlled),
+        currentLocationId: lifeSnap.locationId,
+        currentLocationName: currentLocNode?.name || lifeSnap.locationId || 'Uncharted Seat',
+        homeLocationId: lifeSnap.homeLocationId,
+        homeLocationName: homeLocNode?.name || lifeSnap.homeLocationId || 'Uncharted Seat',
+        travelStatus: lifeSnap.travelStatus || 'stationary',
+        intendedDestinationId: lifeSnap.intendedDestinationId || null,
+        intendedDestinationName: destLocNode?.name || (lifeSnap.intendedDestinationId ? lifeSnap.intendedDestinationId.replace(/_/g, ' ') : null),
+        travelPurpose: lifeSnap.travelPurpose || null,
+        availability: lifeSnap.availability || 'available',
+        emotionalState: lifeSnap.emotionalState || 'composed',
+        currentTimeBlock: lifeSnap.currentTimeBlock || 'dawn',
+        currentActivity: lifeSnap.currentActivity || '',
+        currentPurpose: lifeSnap.currentPurpose || '',
+        currentObligation: lifeSnap.currentObligation || '',
+        interruptedBy: lifeSnap.interruptedBy || null,
+        lastCompletedActivity: lifeSnap.lastCompletedActivity || null,
+        dailySchedule: Array.isArray(lifeSnap.schedule) ? lifeSnap.schedule : [],
+        recentActivities: Array.isArray(lifeSnap.recentActivities) ? lifeSnap.recentActivities.slice(0, 6) : [],
+        socialEncounters: Array.isArray(lifeSnap.socialEncounters) ? lifeSnap.socialEncounters.slice(0, 6) : [],
+        personalHistory: Array.isArray(lifeSnap.personalHistory) ? lifeSnap.personalHistory.slice(0, 8) : [],
+        personalCommitments: Array.isArray(lifeSnap.personalCommitments) ? lifeSnap.personalCommitments.slice(0, 5) : []
+      }
+      : unavailable('No daily life record available yet.');
+
     return {
       available: true,
       id: character.id,
@@ -1374,14 +1419,15 @@ export function selectCharacterDossier(sim, characterId) {
       polityId: character.polityId || null,
       polityName: pol?.name || 'Independent',
       polityColor: pol?.color || '#d4b36e',
-      locationId: character.locationId || null,
-      locationName: loc?.name || 'Uncharted Seat',
+      locationId: lifeSnap?.locationId || character.locationId || null,
+      locationName: currentLocNode?.name || loc?.name || 'Uncharted Seat',
       character,
       summary: summaryText,
       biography: character.biography || null,
       lifeChronology: character.lifeChronology || character.biography?.chronology || null,
       voiceProfile,
       cognitiveIdentity,
+      characterLife,
       commitments: {
         activePromises,
         activeGrievances,
@@ -2009,6 +2055,7 @@ export function selectLocationDossier(sim, locationId) {
       presentCharacters,
       seatedHouses,
       localInstitutions,
+      governance: s ? resolveLocationGovernanceProfile(s, sim?.graph, settlement.id) : null,
       forces,
       linkedEvents,
       matchedCards,
@@ -2035,6 +2082,9 @@ export function selectWildernessCellInspection(world, locId, sim = null) {
   const regionalStabilityPct = desc.regionId && we?.regionalStability?.[desc.regionId] != null
     ? Math.round(we.regionalStability[desc.regionId])
     : null;
+  const countyGov = desc.countyId && sim?.state?.livingRealm?.governedContinent?.countyLedger?.[desc.countyId]
+    ? sim.state.livingRealm.governedContinent.countyLedger[desc.countyId]
+    : null;
 
   return {
     available: true,
@@ -2060,7 +2110,14 @@ export function selectWildernessCellInspection(world, locId, sim = null) {
     nearestNavigableName: desc.nearestNavigableName || null,
     nearestNavigableIsCanon: Boolean(desc.nearestNavigableIsCanon),
     marketAccessPct,
-    regionalStabilityPct
+    regionalStabilityPct,
+    countyGovernance: countyGov ? {
+      infrastructurePct: countyGov.infrastructurePct,
+      institutionHealthPct: countyGov.institutionHealthPct,
+      economicOutputPct: countyGov.economicOutputPct,
+      civicCompliancePct: countyGov.civicCompliancePct,
+      activeCrisisType: countyGov.activeCrisisType || null
+    } : null
   };
 }
 
@@ -2328,3 +2385,183 @@ export function selectContinentalHousesAndInstitutions(sim, polityFilter = 'all'
     };
   });
 }
+
+/**
+ * Filterable Character Presence Selector for the 2D Strategic Atlas.
+ * Groups actual living character locations from `state.livingRealm.characterLives`
+ * per settlement so the map stays crisp and clutter-free.
+ */
+export function selectCharacterMapPresence(sim, filterMode = 'strategic') {
+  const lives = sim?.state?.livingRealm?.characterLives;
+  if (!lives || typeof lives !== 'object') {
+    return { available: false, filterMode, groups: [], totalVisible: 0, travelingCount: 0 };
+  }
+
+  const byNode = new Map();
+  let totalVisible = 0;
+  let travelingCount = 0;
+
+  for (const life of Object.values(lives)) {
+    if (!life || life.tier === 'historical_record' || life.tier === 'player_sovereign') continue;
+    const isTraveling = life.travelStatus === 'traveling';
+    if (isTraveling) travelingCount++;
+    if (filterMode === 'traveling' && !isTraveling) continue;
+    if (filterMode === 'strategic' && life.tier !== 'strategic_actor' && !isTraveling) continue;
+
+    const locId = life.locationId || life.homeLocationId;
+    const node = SETTLEMENT_BY_ID.get(locId) || sim?.graph?.getNode?.(locId);
+    if (!node || !Number.isFinite(node.x) || !Number.isFinite(node.y)) continue;
+
+    if (!byNode.has(locId)) {
+      byNode.set(locId, {
+        locationId: locId,
+        locationName: node.name || locId,
+        x: node.x,
+        y: node.y,
+        characters: []
+      });
+    }
+    const destNode = life.intendedDestinationId
+      ? (SETTLEMENT_BY_ID.get(life.intendedDestinationId) || sim?.graph?.getNode?.(life.intendedDestinationId))
+      : null;
+
+    byNode.get(locId).characters.push({
+      id: life.id,
+      name: life.name,
+      tier: life.tier,
+      polityId: life.polityId,
+      travelStatus: life.travelStatus,
+      availability: life.availability,
+      currentActivity: life.currentActivity,
+      intendedDestinationId: life.intendedDestinationId || null,
+      destX: destNode?.x ?? null,
+      destY: destNode?.y ?? null
+    });
+    totalVisible++;
+  }
+
+  const groups = [...byNode.values()]
+    .map(g => {
+      g.characters.sort((a, b) => {
+        const aRank = a.travelStatus === 'traveling' ? 0 : a.tier === 'strategic_actor' ? 1 : 2;
+        const bRank = b.travelStatus === 'traveling' ? 0 : b.tier === 'strategic_actor' ? 1 : 2;
+        return aRank - bRank || a.name.localeCompare(b.name);
+      });
+      return {
+        ...g,
+        count: g.characters.length,
+        hasTraveler: g.characters.some(c => c.travelStatus === 'traveling'),
+        lead: g.characters[0]
+      };
+    })
+    .sort((a, b) => b.count - a.count || a.locationId.localeCompare(b.locationId));
+
+  return {
+    available: true,
+    filterMode,
+    groups,
+    totalVisible,
+    travelingCount
+  };
+}
+
+/**
+ * Peak-State III Continental Governance, Institutions, Infrastructure & Crises Summary Selector.
+ */
+export function selectGovernedContinentSummary(sim) {
+  return memoize(sim, 'governedContinentSummary', '', () => {
+    const s = sim?.state;
+    if (!s?.livingRealm) {
+      return unavailable('Governed continent ledger is not initialized.');
+    }
+    const gc = ensureGovernedContinentState(s, sim?.graph);
+    if (!gc) return unavailable('Governed continent state unavailable.');
+
+    const govRecords = Object.values(gc.settlementGovernance || {});
+    const counties = Object.values(gc.countyLedger || {});
+    const activeCrises = [];
+    const strainedSettlements = [];
+
+    for (const rec of govRecords) {
+      const sMeta = SETTLEMENT_BY_ID.get(rec.id);
+      const sName = sMeta?.name || rec.id;
+      const pMeta = POLITY_BY_ID.get(rec.polityId);
+      const strainedCount = (rec.institutions || []).filter(i => i.pressureState !== 'steady').length;
+      if (strainedCount > 0 || (rec.activeCrises?.length || 0) > 0) {
+        const avgInst = rec.institutions?.length
+          ? Math.round(rec.institutions.reduce((a, b) => a + b.healthPct, 0) / rec.institutions.length)
+          : 70;
+        strainedSettlements.push({
+          id: rec.id,
+          name: sName,
+          polityId: rec.polityId,
+          polityName: pMeta?.shortName || rec.polityId,
+          strainedInstitutions: strainedCount,
+          avgInstitutionHealthPct: avgInst,
+          roadRepairPct: Math.round(rec.infrastructure?.roadRepairPct ?? 75),
+          outputEfficiencyPct: Math.round(rec.localEconomy?.outputEfficiencyPct ?? 75),
+          crisisCount: rec.activeCrises?.length || 0
+        });
+      }
+      for (const cr of (rec.activeCrises || [])) {
+        activeCrises.push({
+          ...cr,
+          locationId: rec.id,
+          locationName: sName,
+          polityId: rec.polityId,
+          polityName: pMeta?.shortName || rec.polityId
+        });
+      }
+    }
+
+    activeCrises.sort((a, b) => (b.severity || 0) - (a.severity || 0) || a.locationId.localeCompare(b.locationId));
+    strainedSettlements.sort((a, b) => (b.crisisCount - a.crisisCount) || (a.avgInstitutionHealthPct - b.avgInstitutionHealthPct));
+
+    const byPolityMap = new Map();
+    for (const p of POLITIES) {
+      byPolityMap.set(p.id, {
+        polityId: p.id,
+        polityName: p.shortName || p.name,
+        countyCount: 0,
+        infraSum: 0,
+        instSum: 0,
+        effSum: 0,
+        crisisCount: 0
+      });
+    }
+    for (const c of counties) {
+      const bucket = byPolityMap.get(c.polityId);
+      if (!bucket) continue;
+      bucket.countyCount++;
+      bucket.infraSum += c.infrastructurePct || 0;
+      bucket.instSum += c.institutionHealthPct || 0;
+      bucket.effSum += c.economicOutputPct || 0;
+      if (c.activeCrisisType) bucket.crisisCount++;
+    }
+    const politySummaries = [...byPolityMap.values()].map(b => ({
+      polityId: b.polityId,
+      polityName: b.polityName,
+      countyCount: b.countyCount,
+      avgInfrastructurePct: b.countyCount ? Math.round(b.infraSum / b.countyCount) : 70,
+      avgInstitutionHealthPct: b.countyCount ? Math.round(b.instSum / b.countyCount) : 70,
+      avgEconomicOutputPct: b.countyCount ? Math.round(b.effSum / b.countyCount) : 70,
+      countyCrisisCount: b.crisisCount
+    }));
+
+    return {
+      available: true,
+      totalCanonicalSeats: govRecords.length,
+      totalCounties: counties.length,
+      activeCrisisCount: activeCrises.length,
+      strainedInstitutionsCount: gc.lastDailySummary?.strainedInstitutionsCount ?? strainedSettlements.reduce((sum, x) => sum + x.strainedInstitutions, 0),
+      avgInfrastructurePct: gc.lastDailySummary?.avgInfrastructurePct ?? 76,
+      avgInstitutionHealthPct: gc.lastDailySummary?.avgInstitutionHealthPct ?? 74,
+      npcInfluencesApplied: gc.lastDailySummary?.npcInfluencesApplied ?? 0,
+      activeCrises: activeCrises.slice(0, 14),
+      strainedSettlements: strainedSettlements.slice(0, 10),
+      politySummaries,
+      recentCivicActions: (gc.civicActionLog || []).slice(0, 10)
+    };
+  });
+}
+

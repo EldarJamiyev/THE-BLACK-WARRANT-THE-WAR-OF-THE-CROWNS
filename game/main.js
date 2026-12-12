@@ -792,7 +792,8 @@ class BlackWarrantApp {
             this.showFeedback(`Inspected generated site: ${set.name} (${set.kind}).`);
           }
         } else {
-          const locId = this.world.findNearestLocation(pt.x, pt.y);
+          const pickedLocId = this.mapRenderer.lookupLocationIdO1(pt.x, pt.y);
+          const locId = pickedLocId >= 0 ? pickedLocId : this.world.findNearestLocation(pt.x, pt.y);
           if (locId >= 0) {
             audio.playClick();
             this.selectedWildernessLocId = locId;
@@ -1298,6 +1299,18 @@ class BlackWarrantApp {
           this.sim.enqueueCommand({ type: 'MARCH_TO', targetNodeId: targetId });
           this.markMapDirty();
           this.refreshOutlinerOnly();
+        }
+      } else if (action === 'govern-settlement-action') {
+        audio.playClick();
+        const locationId = actEl.dataset.id || this.activeSettlement?.id || this.selectedLocationDossierId;
+        const actionId = actEl.dataset.govAction;
+        if (locationId && actionId) {
+          this.sim.enqueueCommand({ type: 'GOVERN_SETTLEMENT_ACTION', locationId, actionId });
+          this.markMapDirty();
+          if (this.activeSettlement) this.renderActiveSettlementHub();
+          this.renderDrawer();
+          this.refreshOutlinerOnly();
+          this.refreshHUD();
         }
       } else if (action === 'open-siege-modal') {
         audio.playClick();

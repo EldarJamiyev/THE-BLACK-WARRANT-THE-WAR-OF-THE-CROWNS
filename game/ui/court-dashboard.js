@@ -26,6 +26,7 @@ import {
   selectMilitarySituation,
   selectFilteredChronicle,
   selectContinentalHousesAndInstitutions,
+  selectGovernedContinentSummary,
   getCharacterById,
   getSettlementById
 } from '../selectors/world-intelligence.js';
@@ -538,6 +539,38 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
                   </div>
                 </div>
               `).join('')}
+            </div>
+          </details>
+        `;
+      })()}
+
+      ${(() => {
+        const govSum = selectGovernedContinentSummary(sim);
+        if (!govSum.available) return '';
+        return `
+          <details class="intel-collapsible" data-testid="court-governed-continent">
+            <summary>
+              <span>Governed Continent · Institutions, Works &amp; Crises</span>
+              <span class="intel-meta-inline tabular">${govSum.activeCrisisCount} Crises · ${govSum.avgInfrastructurePct}% Infra · ${govSum.totalCounties} Counties</span>
+            </summary>
+            <div class="intel-collapsible-body">
+              <div class="kv-row"><span>Surveyed Governance</span><strong class="tabular">${govSum.totalCanonicalSeats} Canonical Seats · ${govSum.totalCounties} Counties</strong></div>
+              <div class="kv-row"><span>Avg Works / Institution Health</span><strong class="tabular">${govSum.avgInfrastructurePct}% · ${govSum.avgInstitutionHealthPct}%</strong></div>
+              ${govSum.activeCrises.length ? `
+                <div class="intel-subhead">Active Provincial Crises (${govSum.activeCrisisCount})</div>
+                ${govSum.activeCrises.slice(0, 6).map(cr => `
+                  <div class="kv-row">
+                    <span><button type="button" class="intel-link" data-action="focus-location" data-id="${esc(cr.locationId)}">${esc(cr.locationName)}</button> — ${esc(cr.title)}</span>
+                    <strong class="tabular" style="color:var(--crimson)">Sev ${cr.severity}% · ${cr.daysActive}d</strong>
+                  </div>
+                `).join('')}
+              ` : '<div class="intel-empty">No severe continental civic crises reported today.</div>'}
+              ${govSum.recentCivicActions.length ? `
+                <div class="intel-subhead">Recent Civic Interventions (${govSum.recentCivicActions.length})</div>
+                ${govSum.recentCivicActions.slice(0, 5).map(lg => `
+                  <div class="intel-row-sub">Day ${lg.day} · <strong>${esc(lg.actorName)}</strong> (<button type="button" class="intel-link" data-action="focus-location" data-id="${esc(lg.locationId)}">${esc(lg.locationName)}</button>): ${esc(lg.label)}</div>
+                `).join('')}
+              ` : ''}
             </div>
           </details>
         `;

@@ -83,6 +83,27 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
           </div>
         </div>
       ` : ''}
+      ${locDossier?.governance ? (() => {
+        const gov = locDossier.governance;
+        return `
+          <div style="margin-top:14px;padding:10px;background:#10141d;border:1px solid var(--border-hairline);border-radius:6px" data-testid="settlement-hub-governance">
+            <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px">Civic Authority, Institutions &amp; Works (${esc(gov.authority.title)})</strong>
+            <div class="kv-row"><span>Steward / Status</span><strong>${esc(gov.authority.governorName)} (${gov.authority.governorStatus === 'deputized' ? `Deputized: ${esc(gov.authority.actingDeputy)}` : 'On Station'})</strong></div>
+            <div class="kv-row"><span>Roads / Granaries / Output</span><strong class="tabular">${Math.round(gov.infrastructure.roadRepairPct)}% · ${Math.round(gov.infrastructure.granaryConditionPct)}% · ${gov.localEconomy.outputEfficiencyPct}%</strong></div>
+            ${gov.institutions.map(i => `
+              <div class="kv-row"><span>${esc(i.name)}</span><strong class="tabular" style="color:${i.pressureState === 'steady' ? 'var(--emerald)' : i.pressureState === 'strained' ? 'var(--gold)' : 'var(--crimson)'}">${i.healthPct}% (${esc(i.pressureState)})</strong></div>
+            `).join('')}
+            ${gov.activeCrises.length ? `
+              <div style="margin-top:6px;padding:6px 8px;border-left:2px solid var(--crimson);background:rgba(192,57,43,0.08)">
+                ${gov.activeCrises.map(c => `<div style="font-size:12px"><strong style="color:var(--crimson)">${esc(c.title)}</strong> (Sev ${c.severity}% · ${c.daysActive}d) — ${esc(c.source)}</div>`).join('')}
+              </div>
+            ` : ''}
+            <div class="action-row" style="margin-top:8px;flex-wrap:wrap">
+              ${gov.actions.map(act => `<button type="button" class="cmd-btn ${act.available && act.id === 'resolve_local_crisis' ? 'gold' : ''}" data-action="govern-settlement-action" data-id="${esc(settlement.id)}" data-gov-action="${esc(act.id)}" ${act.available ? '' : 'disabled'} title="${esc(act.available ? act.summary : act.blockedReason)}">${esc(act.label)} (${act.costSM} SM)</button>`).join('')}
+            </div>
+          </div>
+        `;
+      })() : ''}
       <div class="action-row" style="margin-top:14px">
         ${isPlayerHere
           ? '<button type="button" class="cmd-btn gold" data-action="settlement-tab" data-tab="garrison">Stationed Here · Garrison & Muster</button>'
@@ -284,6 +305,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
     record,
     directedRelation = null,
     agentProfile = null,
+    characterLife = null,
     epistemicView = null,
     salientMemories = null,
     scene,
@@ -422,6 +444,28 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
             ${agentProfile?.traitVector ? `<div style="color:var(--ink-muted);font-size:10px;margin-top:3px">Hon ${agentProfile.traitVector.honor} · Amb ${agentProfile.traitVector.ambition} · Prag ${agentProfile.traitVector.pragmatism} · Mar ${agentProfile.traitVector.martial}</div>` : ''}
           </div>
         ` : ''}
+        ${(() => {
+          const cLife = characterLife;
+          if (!cLife) return '';
+          const locLabel = String(cLife.locationId || character.locationId || '')
+            .replace(/_/g, ' ')
+            .replace(/\b\w/g, m => m.toUpperCase());
+          const availLabel = ({
+            available: 'Available',
+            busy_council: 'In Council',
+            busy_duty: 'On Duty',
+            unavailable_travel: 'In Transit',
+            unavailable_war: 'On Campaign',
+            deceased_historical: 'Historical'
+          }[cLife.availability]) || String(cLife.availability || 'Available').replace(/_/g, ' ');
+          return `
+            <div data-testid="parley-character-life" style="padding:6px 7px;background:#0e121a;border:1px solid rgba(212,179,110,0.2);border-radius:4px;margin-bottom:6px;font-size:10.5px;line-height:1.38">
+              <strong style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:3px">Live Presence · ${esc(cLife.travelStatus === 'traveling' ? 'In Transit' : availLabel)}</strong>
+              <div style="color:var(--ink);margin-bottom:2px">At <strong>${esc(locLabel)}</strong> · ${esc(cLife.currentActivity || 'Stewardship')}</div>
+              ${cLife.interruptedBy?.reason ? `<div style="color:#e5a96e;font-size:10px">Interrupted: ${esc(cLife.interruptedBy.reason.slice(0, 88))}</div>` : ''}
+            </div>
+          `;
+        })()}
         ${character.cognitiveIdentity ? `
           <div data-testid="parley-cognitive-profile" style="padding:6px 7px;background:#0e121a;border:1px solid rgba(212,179,110,0.2);border-radius:4px;margin-bottom:6px;font-size:10.5px;line-height:1.38">
             <strong style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:3px">Negotiation Profile · ${esc(character.cognitiveIdentity.archetype)}</strong>

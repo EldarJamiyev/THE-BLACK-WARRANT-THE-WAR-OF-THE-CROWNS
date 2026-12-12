@@ -1458,6 +1458,53 @@ export function generateWorldScaleManifest(seed = 8420914) {
         y: locY[locId],
         closedFrontier: polity.id === 'garamov_domain'
       };
+    },
+    findNearestLocation(worldX, worldY, maxDistPx = Infinity) {
+      const wx = Number(worldX);
+      const wy = Number(worldY);
+      if (!Number.isFinite(wx) || !Number.isFinite(wy)) return -1;
+      const clampedX = Math.max(0, Math.min(WORLD_WIDTH - 1, wx));
+      const clampedY = Math.max(0, Math.min(WORLD_HEIGHT - 1, wy));
+      const maxSq = Number.isFinite(maxDistPx) && maxDistPx >= 0 ? maxDistPx * maxDistPx : Infinity;
+
+      const cx = Math.min(CHUNKS_X - 1, Math.max(0, Math.floor(clampedX / CHUNK_SIZE)));
+      const cy = Math.min(CHUNKS_Y - 1, Math.max(0, Math.floor(clampedY / CHUNK_SIZE)));
+
+      let bestId = -1;
+      let bestDistSq = maxSq;
+
+      for (let dy = -1; dy <= 1; dy++) {
+        const ny = cy + dy;
+        if (ny < 0 || ny >= CHUNKS_Y) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = cx + dx;
+          if (nx < 0 || nx >= CHUNKS_X) continue;
+          const bucket = chunks[ny * CHUNKS_X + nx];
+          for (let i = 0; i < bucket.length; i++) {
+            const id = bucket[i];
+            const ddx = locX[id] - clampedX;
+            const ddy = locY[id] - clampedY;
+            const dSq = ddx * ddx + ddy * ddy;
+            if (dSq < bestDistSq) {
+              bestDistSq = dSq;
+              bestId = id;
+            }
+          }
+        }
+      }
+
+      if (bestId >= 0) return bestId;
+
+      for (let id = 0; id < TOTAL_LOCATIONS; id++) {
+        const ddx = locX[id] - clampedX;
+        const ddy = locY[id] - clampedY;
+        const dSq = ddx * ddx + ddy * ddy;
+        if (dSq < bestDistSq) {
+          bestDistSq = dSq;
+          bestId = id;
+        }
+      }
+      return bestId;
     }
   };
 }

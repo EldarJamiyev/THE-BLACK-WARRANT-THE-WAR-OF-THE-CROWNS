@@ -22,7 +22,8 @@ export const DEFAULT_ATLAS_OVERLAYS = Object.freeze({
   trade: true,
   couriers: true,
   flashpoints: true,
-  watchLighting: true
+  watchLighting: true,
+  characterPresence: false
 });
 
 export function renderAtlasOverlayControlsHTML(sim, overlays = DEFAULT_ATLAS_OVERLAYS) {
@@ -64,13 +65,23 @@ export function renderAtlasOverlayControlsHTML(sim, overlays = DEFAULT_ATLAS_OVE
       id: 'watchLighting',
       label: 'Watch Lighting',
       meta: `${watchLabel} · 24h`
+    },
+    {
+      id: 'characterPresence',
+      label: 'Character Presence',
+      meta: (() => {
+        const lives = Object.values(sim?.state?.livingRealm?.characterLives || {});
+        const strat = lives.filter(l => l.tier === 'strategic_actor').length;
+        const moving = lives.filter(l => l.travelStatus === 'traveling').length;
+        return `${strat} key · ${moving} traveling`;
+      })()
     }
   ];
 
   return `
     <div class="atlas-overlay-list" role="group" aria-label="Living World Atlas Overlays">
       ${items.map(it => {
-        const active = overlays[it.id] !== false;
+        const active = it.id === 'characterPresence' ? Boolean(overlays[it.id]) : overlays[it.id] !== false;
         return `
           <button type="button" class="atlas-overlay-toggle ${active ? 'active' : ''}" data-action="toggle-atlas-overlay" data-overlay="${it.id}" aria-pressed="${active ? 'true' : 'false'}">
             <span class="atlas-overlay-name">${esc(it.label)}</span>
@@ -219,6 +230,58 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
         </div>
       ` : '<div class="intel-empty">No named court figures stationed here.</div>'}
 
+      ${loc.governance ? (() => {
+        const gov = loc.governance;
+        return `
+          <div data-testid="loc-governance-panel">
+            <div class="intel-subhead" data-loc-section="governance">4B. Civic Governance, Institutions &amp; Works</div>
+            <div class="kv-row"><span>Local Authority</span><strong>${esc(gov.authority.title)}</strong></div>
+            <div class="kv-row"><span>Steward / Governor</span><strong>${gov.authority.governorId ? `<button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(gov.authority.governorId)}">${esc(gov.authority.governorName)}</button>` : esc(gov.authority.governorName)} (${gov.authority.governorStatus === 'deputized' ? `Deputized: ${esc(gov.authority.actingDeputy)}` : 'On Station'})</strong></div>
+            <div class="kv-row"><span>Compliance &amp; Efficiency</span><strong class="tabular">${gov.authority.compliancePct}% compliance · ${gov.localEconomy.outputEfficiencyPct}% output</strong></div>
+            <div class="loc-kv-grid tabular" style="margin:6px 0">
+              <div><small>Roads</small><strong>${Math.round(gov.infrastructure.roadRepairPct)}%</strong></div>
+              <div><small>Granaries</small><strong>${Math.round(gov.infrastructure.granaryConditionPct)}%</strong></div>
+              <div><small>Walls</small><strong>${Math.round(gov.infrastructure.wallConditionPct)}%</strong></div>
+              <div><small>Price Index</small><strong>${gov.localEconomy.localPriceIndexPct}%</strong></div>
+            </div>
+            ${gov.institutions.map(inst => `
+              <div class="kv-row">
+                <span>${esc(inst.name)}</span>
+                <strong class="tabular" style="color:${inst.pressureState === 'steady' ? 'var(--emerald)' : inst.pressureState === 'strained' ? 'var(--gold)' : 'var(--crimson)'}">${inst.healthPct}% (${esc(inst.pressureState.toUpperCase())})</strong>
+              </div>
+            `).join('')}
+            ${gov.activeCrises.length ? `
+              <div data-testid="loc-active-crises" style="margin-top:6px">
+                ${gov.activeCrises.map(cr => `
+                  <div class="intel-row-item" style="border-left:2px solid var(--crimson);padding-left:8px;margin-bottom:4px">
+                    <div class="intel-row-title">
+                      <strong style="color:var(--crimson)">${esc(cr.title)}</strong>
+                      <span class="intel-meta-inline tabular">Sev ${cr.severity}% · ${cr.daysActive}d</span>
+                    </div>
+                    <div class="intel-row-sub">${esc(cr.source)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : '<div class="intel-empty" style="margin:4px 0">No active civic crises reported here today.</div>'}
+            <div class="intel-section-actions" style="margin-top:6px;flex-wrap:wrap">
+              ${gov.actions.map(act => {
+                const costBits = [`${act.costSM} SM`];
+                if (act.grainCostT > 0) costBits.push(`${act.grainCostT}t grain`);
+                if (act.ironCostT > 0) costBits.push(`${act.ironCostT}t iron`);
+                return `<button type="button" class="cmd-btn ${act.available && act.id === 'resolve_local_crisis' ? 'gold' : ''}" data-action="govern-settlement-action" data-id="${esc(loc.id)}" data-gov-action="${esc(act.id)}" ${act.available ? '' : 'disabled'} title="${esc(act.available ? act.summary : act.blockedReason)}">${esc(act.label)} (${esc(costBits.join(' + '))})</button>`;
+              }).join('')}
+            </div>
+            ${gov.recentCivicActions.length ? `
+              <div style="margin-top:6px">
+                ${gov.recentCivicActions.slice(0, 3).map(lg => `
+                  <div class="intel-row-sub">Day ${lg.day} · <strong>${esc(lg.actorName)}</strong>: ${esc(lg.summary)}</div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      })() : ''}
+
       <div class="intel-subhead" data-loc-section="chronicle">5. Chronicle &amp; Current Events</div>
       ${loc.linkedEvents.length ? loc.linkedEvents.map(ev => `
         <article class="chronicle-history-event">
@@ -295,6 +358,10 @@ export function renderWildernessCellPanelHTML(world, locId, sim = null) {
       ${cell.marketAccessPct !== null || cell.regionalStabilityPct !== null ? `
         <div class="kv-row"><span>Regional Market Access</span><strong class="tabular">${cell.marketAccessPct ?? '—'}%</strong></div>
         <div class="kv-row"><span>Regional Stability</span><strong class="tabular">${cell.regionalStabilityPct ?? '—'}%</strong></div>
+      ` : ''}
+      ${cell.countyGovernance ? `
+        <div class="kv-row"><span>County Infrastructure / Output</span><strong class="tabular">${cell.countyGovernance.infrastructurePct}% · ${cell.countyGovernance.economicOutputPct}%</strong></div>
+        <div class="kv-row"><span>County Civic Strain</span><strong style="color:${cell.countyGovernance.activeCrisisType ? 'var(--crimson)' : 'var(--emerald)'}">${esc(cell.countyGovernance.activeCrisisType ? cell.countyGovernance.activeCrisisType.replace(/_/g, ' ') : 'Steady')}</strong></div>
       ` : ''}
 
       ${cell.nearestNavigableId ? `

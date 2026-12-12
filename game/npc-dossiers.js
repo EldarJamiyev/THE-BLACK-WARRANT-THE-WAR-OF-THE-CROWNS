@@ -1678,8 +1678,823 @@ export function buildCharacterCognitiveIdentity(character = {}, custom = {}) {
   };
 }
 
+export function isDeceasedHistoricalCharacter(character) {
+  if (!character) return false;
+  return (
+    character.role === 'historical_monarch' ||
+    character.alive === false ||
+    /\(deceased\)/i.test(String(character.name || ''))
+  );
+}
+
+const NAMED_CHARACTER_SCHEDULES = Object.freeze({
+  eldar_garamov: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Dawn Watch Banner Muster & Closed-Frontier Dispatch Review',
+      locationId: 'blackthorne_keep',
+      purpose: 'Inspect the 200-man Black Banner cadre, sign boundary writs, and verify watch-station logs.',
+      participants: ['cedric_ravenshield', 'hadrik_stonehand'],
+      availability: 'player_controlled',
+      obligation: 'Enforce the 565 km Closed Frontier and Black Banner readiness',
+      interruptionTriggers: ['frontier_alert', 'war_crisis', 'succession_crisis']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Domain Treasury, Granary Audit & Diplomatic Audiences',
+      locationId: 'blackthorne_keep',
+      purpose: 'Review winter grain stores with Aliya and weigh envoys at Frostgate Outer Hall.',
+      participants: ['aliya_jamiyeva', 'serella_garamov'],
+      availability: 'player_controlled',
+      obligation: 'Sustain 31,600 Domain residents and 18,240 km² governance',
+      interruptionTriggers: ['trade_disruption', 'succession_crisis', 'conspiracy_alert']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Strategic Map Table & Cipher Intelligence Review',
+      locationId: 'blackthorne_keep',
+      purpose: 'Cross-examine courier reports from Valedorn, Rimegard, and the Seven Empires.',
+      participants: ['odran_voss', 'cedric_ravenshield'],
+      availability: 'player_controlled',
+      obligation: 'Weigh the Seven Electors and northern defense',
+      interruptionTriggers: ['conspiracy_alert', 'war_crisis']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Private Family Supper & High Keep Vigil',
+      locationId: 'blackthorne_keep',
+      purpose: 'Household counsel with Aliya and quiet preparation before Dawn Watch.',
+      participants: ['aliya_jamiyeva'],
+      availability: 'player_controlled',
+      obligation: 'House Garamov dynastic continuity',
+      interruptionTriggers: ['frontier_alert', 'war_crisis']
+    }
+  ],
+  aliya_jamiyeva: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Winter Granary Measure & Blackthorne Household Ledger',
+      locationId: 'blackthorne_keep',
+      purpose: 'Audit grain moisture, salt allocations, and parish fuel rations across the Domain.',
+      participants: ['ysabet_marlowe', 'mistress_elowen'],
+      availability: 'available',
+      obligation: 'Preserve 31,600 residents through late-autumn scarcity',
+      interruptionTriggers: ['regency_duty', 'trade_disruption', 'frontier_alert']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Standing Regency Chancery & Merchant Writ Oversight',
+      locationId: 'blackthorne_keep',
+      purpose: 'Sign civil writs, mediate valley court petitions, and coordinate exchange-yard silver.',
+      participants: ['serella_garamov', 'lucien_veyne'],
+      availability: 'available',
+      obligation: 'Maintain unbroken civil authority under the Standing Regency Writ',
+      interruptionTriggers: ['regency_duty', 'succession_crisis', 'conspiracy_alert']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Confidential Correspondence & Domestic Counsel',
+      locationId: 'blackthorne_keep',
+      purpose: 'Review sealed reports on Cassian’s contacts and household welfare.',
+      participants: ['odran_voss', 'serella_garamov'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Guard House Garamov from internal compromise',
+      interruptionTriggers: ['conspiracy_alert', 'regency_duty']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Upper Keep Hearth & Private Reflection',
+      locationId: 'blackthorne_keep',
+      purpose: 'Rest and private counsel in the solar.',
+      participants: ['eldar_garamov'],
+      availability: 'private',
+      obligation: 'Household steadiness',
+      interruptionTriggers: ['frontier_alert', 'war_crisis']
+    }
+  ],
+  cedric_ravenshield: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Black Banner Cadre Drill & Armory Readiness Check',
+      locationId: 'blackthorne_keep',
+      purpose: 'Inspect weapons, winter tack, and 24-hour mobilization rosters for the 1,000 sworn.',
+      participants: ['garran_holt', 'seraphine_ashford'],
+      availability: 'available',
+      obligation: 'Maintain 420-within-24h Black Banner combat readiness',
+      interruptionTriggers: ['war_crisis', 'frontier_alert']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Watch-Station Signal Relay & Frontier Patrol Briefing',
+      locationId: 'blackthorne_keep',
+      purpose: 'Audit dispatches from the 31 watch stations and Frostgate Citadel garrisons.',
+      participants: ['hadrik_stonehand', 'kael_draven'],
+      availability: 'field_duty',
+      obligation: 'Hold the 565 km perimeter without unauthorized crossings',
+      interruptionTriggers: ['frontier_alert', 'war_crisis']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Field-Company Mess & Veteran Officer Debrief',
+      locationId: 'blackthorne_keep',
+      purpose: 'Weigh troop morale, winter forage, and northern Garam troop movements.',
+      participants: ['garran_holt', 'aldwin_crowe'],
+      availability: 'available',
+      obligation: 'Keep the brotherhood cohesive and disciplined',
+      interruptionTriggers: ['war_crisis', 'frontier_alert']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Rampart Watch Rounds & Barrack Quarters',
+      locationId: 'blackthorne_keep',
+      purpose: 'Verify night sentries before resting in the command quarters.',
+      participants: ['seraphine_ashford'],
+      availability: 'private',
+      obligation: 'Night security of Blackthorne Keep',
+      interruptionTriggers: ['frontier_alert', 'war_crisis']
+    }
+  ],
+  serella_garamov: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'High Court Charter Review & Compact Precedent Desk',
+      locationId: 'blackthorne_keep',
+      purpose: 'Verify treaty clauses, Elector jurisprudence, and Domain seal authenticity.',
+      participants: ['aliya_jamiyeva', 'lucien_veyne'],
+      availability: 'available',
+      obligation: 'Protect House Garamov’s constitutional standing',
+      interruptionTriggers: ['succession_crisis', 'conspiracy_alert']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Diplomatic Dispatch Drafting & Envoy Screening',
+      locationId: 'blackthorne_keep',
+      purpose: 'Prepare formal letters to Goldmere, Veyrmark, and Valedorn chanceries.',
+      participants: ['aliya_jamiyeva', 'odran_voss'],
+      availability: 'available',
+      obligation: 'Keep diplomatic channels disciplined and lawful',
+      interruptionTriggers: ['succession_crisis', 'trade_disruption']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Dynastic Archives & Lineage Counsel',
+      locationId: 'blackthorne_keep',
+      purpose: 'Review House Garamov succession instruments and northern noble correspondence.',
+      participants: ['cassian_garamov', 'aliya_jamiyeva'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Preserve family unity and lawful regency succession',
+      interruptionTriggers: ['conspiracy_alert', 'regency_duty']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Private Study & Correspondence Archive',
+      locationId: 'blackthorne_keep',
+      purpose: 'Quiet reading and rest in the eastern tower.',
+      participants: [],
+      availability: 'private',
+      obligation: 'Personal study and recovery',
+      interruptionTriggers: ['conspiracy_alert']
+    }
+  ],
+  cassian_garamov: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Private Breakfast & Broker Courier Sorting',
+      locationId: 'blackthorne_keep',
+      purpose: 'Inspect incoming trade bills and private letters from southern houses.',
+      participants: ['lucien_veyne'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Cultivate independent leverage beyond Blackthorne’s gates',
+      interruptionTriggers: ['conspiracy_alert', 'trade_disruption']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Frostgate Exchange Lobbying & Merchant Credit Talks',
+      locationId: 'blackthorne_keep',
+      purpose: 'Negotiate timber, iron, and brokerage terms with visiting factors.',
+      participants: ['elsbeth_goldmere', 'harlan_wycliffe'],
+      availability: 'available',
+      obligation: 'Expand House Garamov commercial leverage and personal standing',
+      interruptionTriggers: ['trade_disruption', 'succession_crisis']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Closed-Door Salon & Quiet Cipher Exchange',
+      locationId: 'blackthorne_keep',
+      purpose: 'Weigh sensitive Valedorn brokerage whispers away from public halls.',
+      participants: ['odran_voss'],
+      availability: 'private',
+      obligation: 'Manage confidential Veiled Court channels without exposure',
+      interruptionTriggers: ['conspiracy_alert', 'succession_crisis']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Private Wing Ledger & Late Correspondence',
+      locationId: 'blackthorne_keep',
+      purpose: 'Maintain private accounts and retire late.',
+      participants: [],
+      availability: 'private',
+      obligation: 'Personal discretion',
+      interruptionTriggers: ['conspiracy_alert']
+    }
+  ],
+  odran_voss: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Cipher Desk Decryption & Border Informant Debrief',
+      locationId: 'blackthorne_keep',
+      purpose: 'Cross-check seal wax, ink signatures, and courier intervals from Frostgate.',
+      participants: ['kael_draven', 'aldwin_crowe'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Detect Veiled Court and foreign espionage before infiltration',
+      interruptionTriggers: ['conspiracy_alert', 'frontier_alert']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Chancery Audit & Transit Permit Verification',
+      locationId: 'blackthorne_keep',
+      purpose: 'Compare declared caravan manifests against watcher tallies at Frostgate.',
+      participants: ['hadrik_stonehand', 'aliya_jamiyeva'],
+      availability: 'available',
+      obligation: 'Verify who enters and leaves the Closed Frontier',
+      interruptionTriggers: ['conspiracy_alert', 'trade_disruption']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Intelligence Summary & Counter-Espionage Briefing',
+      locationId: 'blackthorne_keep',
+      purpose: 'Separate corroborated facts from tavern rumor for command review.',
+      participants: ['cedric_ravenshield', 'serella_garamov'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Maintain strict epistemic discipline in intelligence packets',
+      interruptionTriggers: ['conspiracy_alert', 'war_crisis']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Night Courier Drop & Vaulted Cipher Study',
+      locationId: 'blackthorne_keep',
+      purpose: 'Receive late northern riders and lock cipher ledgers.',
+      participants: ['kael_draven'],
+      availability: 'private',
+      obligation: 'Unbroken intelligence watch',
+      interruptionTriggers: ['conspiracy_alert', 'frontier_alert']
+    }
+  ],
+  rovan_iii: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Monolith Winter-Sledge & Provisioning Council',
+      locationId: 'rimegard',
+      purpose: 'Review timber sledge-ramps and winter grain shortfalls for the 300-mile Monolith.',
+      participants: ['hadran_keld', 'amara_garam'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Prevent Monolith garrison starvation before deep snow',
+      interruptionTriggers: ['war_crisis', 'trade_disruption', 'frontier_alert']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Rimegard Iron Hall Audience & Northern Lord Petitions',
+      locationId: 'rimegard',
+      purpose: 'Adjudicate levy quotas, road tolls, and Garamov pass disputes.',
+      participants: ['torvan_keld', 'valric_thornwall'],
+      availability: 'available',
+      obligation: 'Project imperial cohesion across the Garam Empire',
+      interruptionTriggers: ['succession_crisis', 'war_crisis']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'War-Table Review with Northern Marshals',
+      locationId: 'rimegard',
+      purpose: 'Assess southern succession alignments and northern frontier garrisons.',
+      participants: ['hadran_keld'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Keep the Garam Imperial Army supplied and loyal',
+      interruptionTriggers: ['war_crisis', 'frontier_alert']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Royal Winter Ledger & Dynastic Supper',
+      locationId: 'rimegard',
+      purpose: 'Counsel with Princess Amara and review sealed dispatches.',
+      participants: ['amara_garam'],
+      availability: 'private',
+      obligation: 'Garam imperial succession stability',
+      interruptionTriggers: ['war_crisis']
+    }
+  ],
+  isolde_valemont: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Palace Continuity Council & Privy Seal Dispatches',
+      locationId: 'valedorn_city',
+      purpose: 'Hold Valedorn’s continuing offices steady during the High Throne interregnum.',
+      participants: ['cedric_ashbourne', 'elenora_valemont'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Secure four of seven Elector votes without civil collapse',
+      interruptionTriggers: ['succession_crisis', 'conspiracy_alert', 'war_crisis']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Throne-Hall Diplomatic Audiences & Elector Envoys',
+      locationId: 'valedorn_city',
+      purpose: 'Receive imperial ambassadors, guild wardens, and western houses.',
+      participants: ['lysa_quill', 'edwyn_marr'],
+      availability: 'available',
+      obligation: 'Demonstrate lawful regnal authority in Valedorn',
+      interruptionTriggers: ['succession_crisis', 'trade_disruption']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Private Elector Canvas & Counter-Claimant Assessment',
+      locationId: 'valedorn_city',
+      purpose: 'Weigh Edric’s military faction, Roderic’s legal claims, and northern posture.',
+      participants: ['cedric_ashbourne', 'garrick_vane'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Protect the Valemont coalition',
+      interruptionTriggers: ['succession_crisis', 'conspiracy_alert']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Royal Chapel Vigil & Private Chambers',
+      locationId: 'valedorn_city',
+      purpose: 'Quiet mourning for Aldric III and private correspondence.',
+      participants: ['elenora_valemont'],
+      availability: 'private',
+      obligation: 'Personal composure and dynastic memory',
+      interruptionTriggers: ['succession_crisis']
+    }
+  ],
+  darius_varkhan: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Aurevannis Iron Foundry & Legion Readiness Inspection',
+      locationId: 'aurevannis',
+      purpose: 'Audit steel output, siege trains, and frontier cohort logistics.',
+      participants: ['severan_korr', 'nadir_varkhan'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Sustain Ashen imperial military supremacy',
+      interruptionTriggers: ['war_crisis', 'trade_disruption']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Ember Court Audience & Imperial Tribute Ledger',
+      locationId: 'aurevannis',
+      purpose: 'Enforce provincial quotas and receive emissaries from Valedorn and the Steppe.',
+      participants: ['seraphine_varkhan', 'mahir_qadren'],
+      availability: 'available',
+      obligation: 'Project calculated leverage across the Seven Empires',
+      interruptionTriggers: ['succession_crisis', 'war_crisis']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'High Strategy Table & Diplomatic Contingency Planning',
+      locationId: 'aurevannis',
+      purpose: 'Evaluate border corridors, silver reserves, and rival claimants.',
+      participants: ['severan_korr', 'vaelora_varkhan'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Exploit interregnum openings without overextension',
+      interruptionTriggers: ['war_crisis', 'conspiracy_alert']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Imperial Study & Private Heir Instruction',
+      locationId: 'aurevannis',
+      purpose: 'Review statecraft memoranda with Prince Nadir.',
+      participants: ['nadir_varkhan'],
+      availability: 'private',
+      obligation: 'Dynastic continuity of House Varkhan',
+      interruptionTriggers: ['war_crisis']
+    }
+  ],
+  elsbeth_goldmere: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Goldmere Granary Weighhouse & River Barge Dispatch',
+      locationId: 'goldmere',
+      purpose: 'Inspect grain moisture, seal barge tallies, and set morning freight contracts.',
+      participants: ['mirelle_ashcombe'],
+      availability: 'available',
+      obligation: 'Keep Goldmere’s grain convoys solvent and moving north',
+      interruptionTriggers: ['trade_disruption', 'war_crisis']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Electoral Counting-House & Promissory Settlement',
+      locationId: 'goldmere',
+      purpose: 'Settle silver drafts with Valedorn brokers and northern convoy captains.',
+      participants: ['oswin_ironholt', 'cassian_garamov'],
+      availability: 'available',
+      obligation: 'Guard Goldmere’s credit and prevent famine riots',
+      interruptionTriggers: ['trade_disruption', 'succession_crisis']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Blackfen Road-Warden Debrief & Escort Contracting',
+      locationId: 'goldmere',
+      purpose: 'Review bandit incidents along the causeway and weigh Elector leverage.',
+      participants: ['mirelle_ashcombe'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Never dispatch undefended winter grain into ambush roads',
+      interruptionTriggers: ['trade_disruption', 'war_crisis', 'succession_crisis']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Private Ledger Audit & Estate Quarters',
+      locationId: 'goldmere',
+      purpose: 'Close day’s silver balance and rest.',
+      participants: [],
+      availability: 'private',
+      obligation: 'Personal stewardship of Goldmere',
+      interruptionTriggers: ['trade_disruption']
+    }
+  ],
+  cedric_ashbourne: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Western Houses Caucus & Crownland Garrison Review',
+      locationId: 'valedorn_city',
+      purpose: 'Align western bannerlords behind Valedorn order and check city gates.',
+      participants: ['isolde_valemont', 'garrick_vane'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Preserve Western Houses primacy during the succession',
+      interruptionTriggers: ['succession_crisis', 'war_crisis']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Electoral Chamber Sessions & Compact Petitions',
+      locationId: 'valedorn_city',
+      purpose: 'Chair formal procedural debates among Valedorn’s electors and jurists.',
+      participants: ['lysa_quill', 'edwyn_marr'],
+      availability: 'available',
+      obligation: 'Enforce lawful Electoral quorum and constitutional procedure',
+      interruptionTriggers: ['succession_crisis', 'conspiracy_alert']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Noble Dinner & Quiet Coalition Negotiation',
+      locationId: 'valedorn_city',
+      purpose: 'Sound out undecided electors and restrain impulsive claimants.',
+      participants: ['isolde_valemont', 'maerwynn_solmere'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Broker a durable four-vote majority',
+      interruptionTriggers: ['succession_crisis']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Ashbourne Townhouse Study',
+      locationId: 'valedorn_city',
+      purpose: 'Seal western courier packets and retire.',
+      participants: [],
+      availability: 'private',
+      obligation: 'House Ashbourne security',
+      interruptionTriggers: ['conspiracy_alert']
+    }
+  ],
+  edric_aldricson: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Royal Guard Yard Drill & Loyalist Officer Muster',
+      locationId: 'valedorn_city',
+      purpose: 'Inspect loyalist blades and keep command presence visible in the capital.',
+      participants: ['garrick_vane'],
+      availability: 'field_duty',
+      obligation: 'Rally martial legitimacy behind Aldric III’s bloodline',
+      interruptionTriggers: ['succession_crisis', 'war_crisis']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Claimant Council & Noble Banner Petitions',
+      locationId: 'valedorn_city',
+      purpose: 'Meet sympathetic lords and contest rival regency decrees.',
+      participants: ['tomas_veyr', 'roderic_vael'],
+      availability: 'available',
+      obligation: 'Advance direct dynastic claim to the Lion Crown',
+      interruptionTriggers: ['succession_crisis', 'conspiracy_alert']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Strategy Table & Elector Lobbying Brief',
+      locationId: 'valedorn_city',
+      purpose: 'Assess which electors can be won through security guarantees.',
+      participants: ['garrick_vane'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Prevent Isolde or Vael from locking four votes unchallenged',
+      interruptionTriggers: ['succession_crisis', 'war_crisis']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Prince’s Quarters & Guard Rotation Check',
+      locationId: 'valedorn_city',
+      purpose: 'Ensure trusted watchmen hold the inner corridor.',
+      participants: [],
+      availability: 'private',
+      obligation: 'Personal safety amid palace intrigue',
+      interruptionTriggers: ['conspiracy_alert']
+    }
+  ],
+  roderic_vael: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Charter Archive Verification & Jurist Consultation',
+      locationId: 'valedorn_city',
+      purpose: 'Assemble legal precedents supporting his Compact claim and disqualifying rivals.',
+      participants: ['edwyn_marr', 'lysa_quill'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Build an unassailable legal dossier for Electoral recognition',
+      interruptionTriggers: ['succession_crisis', 'conspiracy_alert']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Valedorn Chancellery Lobbying & Patronage Meetings',
+      locationId: 'valedorn_city',
+      purpose: 'Secure administrative allies and negotiate committee appointments.',
+      participants: ['maerwynn_solmere', 'tomas_veyr'],
+      availability: 'available',
+      obligation: 'Convert legal leverage into Electoral votes',
+      interruptionTriggers: ['succession_crisis']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Private Envoy Reception & Financial Tally',
+      locationId: 'valedorn_city',
+      purpose: 'Review debt notes and secret dispatches from provincial houses.',
+      participants: ['lysa_quill'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Fund long-term succession maneuvering',
+      interruptionTriggers: ['conspiracy_alert', 'trade_disruption']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Vael Mansion Study',
+      locationId: 'valedorn_city',
+      purpose: 'Draft legal memorials by candlelight.',
+      participants: [],
+      availability: 'private',
+      obligation: 'Intellectual preparation',
+      interruptionTriggers: ['conspiracy_alert']
+    }
+  ],
+  aurelian_ix: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Matins Liturgy & Lumenhold Chapter Convocation',
+      locationId: 'lumenhold',
+      purpose: 'Lead morning canonical prayers and review clerical petitions.',
+      participants: ['talia_ordel'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Uphold canonical doctrine and ecclesiastical independence',
+      interruptionTriggers: ['religious_dispute', 'succession_crisis']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Ecclesiastical Court & Almonry Winter Relief Audit',
+      locationId: 'lumenhold',
+      purpose: 'Oversee parish grain alms and weigh moral legitimacy of High Throne claimants.',
+      participants: ['othmar_veyrmark'],
+      availability: 'available',
+      obligation: 'Guard moral authority of the Electoral bench',
+      interruptionTriggers: ['religious_dispute', 'trade_disruption']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Vespers Counsel & Sealed Papal-Chapter Letters',
+      locationId: 'lumenhold',
+      purpose: 'Correspond with Valedorn prelates and Tiravel inquisitors.',
+      participants: ['talia_ordel'],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Prevent crown interference in sacred offices',
+      interruptionTriggers: ['religious_dispute', 'conspiracy_alert']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Compline Reflection & Cloister Rest',
+      locationId: 'lumenhold',
+      purpose: 'Quiet devotion and rest.',
+      participants: [],
+      availability: 'private',
+      obligation: 'Spiritual discipline',
+      interruptionTriggers: ['religious_dispute']
+    }
+  ],
+  othmar_veyrmark: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Silvercross Neutrality Court & Safe-Conduct Seals',
+      locationId: 'silvercross',
+      purpose: 'Certify neutral envoy writs and inspect Veyrmark treaty archives.',
+      participants: ['edwyn_marr'],
+      availability: 'available',
+      obligation: 'Enforce the Veyrmark Neutrality Statute',
+      interruptionTriggers: ['succession_crisis', 'war_crisis']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Inter-Imperial Arbitration & Tariff Mediation',
+      locationId: 'silvercross',
+      purpose: 'Hear border and caravan disputes between northern and southern houses.',
+      participants: ['elsbeth_goldmere', 'aurelian_ix'],
+      availability: 'available',
+      obligation: 'Keep Silvercross trusted as neutral ground',
+      interruptionTriggers: ['trade_disruption', 'succession_crisis']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Electoral Jurisprudence & Legal Precedent Review',
+      locationId: 'silvercross',
+      purpose: 'Audit claimant conduct against the Continental Compact.',
+      participants: [],
+      availability: 'busy_audience_by_writ',
+      obligation: 'Weigh Electoral vote strictly on constitutional fitness',
+      interruptionTriggers: ['succession_crisis']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Arbiter’s Study & Archival Indexing',
+      locationId: 'silvercross',
+      purpose: 'Record day’s rulings and retire.',
+      participants: [],
+      availability: 'private',
+      obligation: 'Unbroken legal record',
+      interruptionTriggers: ['war_crisis']
+    }
+  ],
+  hadrik_stonehand: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Frostgate Portcullis Watch & Boundary Pillar Check',
+      locationId: 'frostgate',
+      purpose: 'Verify overnight sentries, beacon wood, and closed-frontier seal inspections.',
+      participants: ['cedric_ravenshield'],
+      availability: 'field_duty',
+      obligation: 'Hold Frostgate Citadel and enforce entry warrants',
+      interruptionTriggers: ['frontier_alert', 'war_crisis']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Frostgate Exchange Yard Customs & Writ Inspection',
+      locationId: 'frostgate',
+      purpose: 'Clear lawful merchant wagons and turn back unpermitted riders at Outer Hall.',
+      participants: ['odran_voss'],
+      availability: 'available',
+      obligation: 'Keep commerce moving without breaching the 565 km border',
+      interruptionTriggers: ['frontier_alert', 'trade_disruption']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Citadel Garrison Mess & Signal-Horn Drill',
+      locationId: 'frostgate',
+      purpose: 'Review pass weather, snowdrifts, and watch-station horn relays.',
+      participants: ['garran_holt'],
+      availability: 'available',
+      obligation: 'Keep Frostgate’s winter garrison alert',
+      interruptionTriggers: ['frontier_alert', 'war_crisis']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Outer Wall Inspection & Warden Quarters',
+      locationId: 'frostgate',
+      purpose: 'Check gate chains before resting beside the barracks.',
+      participants: [],
+      availability: 'private',
+      obligation: 'Frostgate night security',
+      interruptionTriggers: ['frontier_alert', 'war_crisis']
+    }
+  ]
+});
+
+const ROLE_SCHEDULE_TEMPLATES = Object.freeze({
+  ruler: (loc, polityLabel) => [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: `${polityLabel} Privy Council & Frontier Dispatches`, locationId: loc, purpose: 'Review realm garrisons, winter provisions, and royal correspondence.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Maintain sovereign authority and territorial defense', interruptionTriggers: ['war_crisis', 'succession_crisis'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'High Hall Audiences & Provincial Petitions', locationId: loc, purpose: 'Hear vassal grievances, adjudicate charters, and receive foreign envoys.', participants: [], availability: 'available', obligation: 'Balance noble houses and crown treasury', interruptionTriggers: ['succession_crisis', 'trade_disruption'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'War-Table & Diplomatic Strategy Review', locationId: loc, purpose: 'Assess continental alliances, border pressures, and succession stakes.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Guard long-term dynastic standing', interruptionTriggers: ['war_crisis', 'conspiracy_alert'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Royal Household Supper & Sealed Correspondence', locationId: loc, purpose: 'Private dynastic counsel and rest.', participants: [], availability: 'private', obligation: 'Dynastic stability', interruptionTriggers: ['war_crisis'] }
+  ],
+  elector: (loc, polityLabel) => [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: `${polityLabel} Electoral Estate Audit & Dispatch Reading`, locationId: loc, purpose: 'Review regional taxes, food security, and claimant letters.', participants: [], availability: 'available', obligation: 'Protect home constituency through interregnum', interruptionTriggers: ['succession_crisis', 'trade_disruption'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Council Audiences & Claimant Envoy Reception', locationId: loc, purpose: 'Test claimant promises against verifiable guarantees and treaty law.', participants: [], availability: 'available', obligation: 'Weigh one of the Seven Electoral votes responsibly', interruptionTriggers: ['succession_crisis', 'conspiracy_alert'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'House Advisors Debrief & Ledger Verification', locationId: loc, purpose: 'Verify road safety, garrison morale, and regional alignments.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Avoid ruinous commitments', interruptionTriggers: ['war_crisis', 'trade_disruption'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Private Study & Estate Quarters', locationId: loc, purpose: 'Review sealed writs and rest.', participants: [], availability: 'private', obligation: 'Personal discernment', interruptionTriggers: ['succession_crisis'] }
+  ],
+  marshal: (loc, polityLabel) => [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: `${polityLabel} Garrison Muster & Armory Inspection`, locationId: loc, purpose: 'Check troop discipline, winter cloaks, mounts, and rations.', participants: [], availability: 'field_duty', obligation: 'Maintain combat-ready command formations', interruptionTriggers: ['war_crisis', 'frontier_alert'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Supply-Line Audit & Scout Dispatch Briefing', locationId: loc, purpose: 'Plot road conditions, fodder depots, and border sightings.', participants: [], availability: 'available', obligation: 'Prevent supply collapse on winter marches', interruptionTriggers: ['war_crisis', 'trade_disruption'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Commanders’ Mess & Tactical Drills Review', locationId: loc, purpose: 'Debrief junior officers and update defensive orders.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Preserve officer cohesion', interruptionTriggers: ['war_crisis', 'frontier_alert'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Watch Perimeter Check & Barracks Quarters', locationId: loc, purpose: 'Inspect sentry changes and rest.', participants: [], availability: 'private', obligation: 'Camp and citadel security', interruptionTriggers: ['war_crisis', 'frontier_alert'] }
+  ],
+  merchant: (loc, polityLabel) => [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: `${polityLabel} Warehouse Weigh-In & Caravan Loading`, locationId: loc, purpose: 'Verify cargo weights, toll receipts, and winter packing.', participants: [], availability: 'available', obligation: 'Keep commercial convoys solvent and insured', interruptionTriggers: ['trade_disruption', 'war_crisis'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Counting-House Brokerage & Credit Clearing', locationId: loc, purpose: 'Negotiate silver exchange rates, grain futures, and escort fees.', participants: [], availability: 'available', obligation: 'Protect liquidity and merchant network trust', interruptionTriggers: ['trade_disruption', 'succession_crisis'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Factor Correspondence & Route-Risk Review', locationId: loc, purpose: 'Assess toll hikes, customs seals, and road-warden reports.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Avoid uninsured losses on hostile corridors', interruptionTriggers: ['trade_disruption', 'frontier_alert'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Private Account Books & Household Supper', locationId: loc, purpose: 'Balance double-entry ledgers and rest.', participants: [], availability: 'private', obligation: 'House solvency', interruptionTriggers: ['trade_disruption'] }
+  ],
+  cleric: (loc, polityLabel) => [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: `${polityLabel} Morning Liturgy & Chapter Devotions`, locationId: loc, purpose: 'Conduct canonical prayers and instruct junior clerks.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Maintain sacred observance and institutional discipline', interruptionTriggers: ['religious_dispute', 'succession_crisis'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Parish Almonry Oversight & Canonical Petitions', locationId: loc, purpose: 'Distribute winter charity and adjudicate moral disputes.', participants: [], availability: 'available', obligation: 'Protect commoners and canonical law', interruptionTriggers: ['religious_dispute', 'trade_disruption'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Vespers Council & Ecclesiastical Dispatches', locationId: loc, purpose: 'Review letters from regional prelates and lay rulers.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Guard church autonomy from secular coercion', interruptionTriggers: ['religious_dispute', 'conspiracy_alert'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Compline Vigil & Scriptorium Rest', locationId: loc, purpose: 'Quiet study and rest.', participants: [], availability: 'private', obligation: 'Spiritual stewardship', interruptionTriggers: ['religious_dispute'] }
+  ],
+  intelligence: (loc, polityLabel) => [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: `${polityLabel} Cipher Sorting & Night-Courier Intake`, locationId: loc, purpose: 'Verify informant reliability, seal tampering, and travel times.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Separate verified intelligence from planted rumor', interruptionTriggers: ['conspiracy_alert', 'frontier_alert'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Quiet Dockside & Chancery Observation', locationId: loc, purpose: 'Track envoy movements, debt transfers, and unusual caravan cargoes.', participants: [], availability: 'field_duty', obligation: 'Identify hidden faction realignments early', interruptionTriggers: ['conspiracy_alert', 'succession_crisis'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Confidential Handler Briefing & Dead-Drop Review', locationId: loc, purpose: 'Issue cautious instructions to field watchers.', participants: [], availability: 'private', obligation: 'Protect sources and counter foreign agents', interruptionTriggers: ['conspiracy_alert', 'war_crisis'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Encrypted Ledger Maintenance & Watch', locationId: loc, purpose: 'Lock cipher books and monitor late arrivals.', participants: [], availability: 'private', obligation: 'Operational security', interruptionTriggers: ['conspiracy_alert'] }
+  ],
+  jurist: (loc, polityLabel) => [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: `${polityLabel} Charter Roll Inspection & Writ Drafting`, locationId: loc, purpose: 'Verify treaty language, legal seals, and precedent books.', participants: [], availability: 'available', obligation: 'Uphold written Compact law over arbitrary force', interruptionTriggers: ['succession_crisis', 'conspiracy_alert'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Magistrate Bench & Property/Treaty Hearings', locationId: loc, purpose: 'Adjudicate boundary petitions, merchant contracts, and noble appeals.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Deliver lawful, enforceable judgements', interruptionTriggers: ['succession_crisis', 'trade_disruption'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Legal Commentary & Envoy Counsel', locationId: loc, purpose: 'Advise principals on constitutional limits and diplomatic liability.', participants: [], availability: 'available', obligation: 'Prevent unlawful escalation', interruptionTriggers: ['succession_crisis'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Archive Lamp Study & Quarters', locationId: loc, purpose: 'Catalog sealed judgements and rest.', participants: [], availability: 'private', obligation: 'Preservation of law', interruptionTriggers: ['conspiracy_alert'] }
+  ],
+  admiral: (loc, polityLabel) => [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: `${polityLabel} Harbor Tide Check & Fleet Mooring Inspection`, locationId: loc, purpose: 'Inspect ship hulls, winter rigging, and coastal patrol logs.', participants: [], availability: 'field_duty', obligation: 'Keep sea-lanes and port defenses operational', interruptionTriggers: ['war_crisis', 'trade_disruption'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Admiralty Customs Desk & Merchant Convoy Escorts', locationId: loc, purpose: 'Assign escort sloops and audit harbor tariffs.', participants: [], availability: 'available', obligation: 'Protect maritime supply lifelines', interruptionTriggers: ['trade_disruption', 'war_crisis'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Captains’ Signal-Chart Briefing', locationId: loc, purpose: 'Review storm forecasts, blockade risks, and coastal sightings.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Prevent naval ambush and port closure', interruptionTriggers: ['war_crisis'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Harbor Lighthouse Watch & Admiralty Quarters', locationId: loc, purpose: 'Confirm harbor chain security and rest.', participants: [], availability: 'private', obligation: 'Port vigilance', interruptionTriggers: ['war_crisis'] }
+  ],
+  steward: (loc, polityLabel) => [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: `${polityLabel} Granary, Mill & Provisioning Inspection`, locationId: loc, purpose: 'Check stored grain, firewood stacks, and household work crews.', participants: [], availability: 'available', obligation: 'Keep household and estate provisions balanced', interruptionTriggers: ['trade_disruption', 'regency_duty'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Estate Accounts, Rent Rolls & Maintenance Desk', locationId: loc, purpose: 'Settle artisan wages, supply invoices, and tenant petitions.', participants: [], availability: 'available', obligation: 'Maintain fiscal order without waste', interruptionTriggers: ['trade_disruption', 'regency_duty'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Household Briefing & Key-Keeper Rounds', locationId: loc, purpose: 'Deliver evening summary to the seat’s lord or council.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Ensure unbroken daily governance', interruptionTriggers: ['regency_duty', 'frontier_alert'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Cellar Seal Check & Steward’s Quarters', locationId: loc, purpose: 'Lock stores and retire.', participants: [], availability: 'private', obligation: 'Custodianship of stores', interruptionTriggers: ['frontier_alert'] }
+  ],
+  physician: (loc, polityLabel) => [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: `${polityLabel} Infirmary Rounds & Winter Herb Inventory`, locationId: loc, purpose: 'Examine injured guards, check fever wards, and stock poultices.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Preserve garrison and household health in winter', interruptionTriggers: ['war_crisis', 'frontier_alert'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Apothecary Distillation & Parish Sick Calls', locationId: loc, purpose: 'Prepare remedies and verify clean water/latrine discipline.', participants: [], availability: 'available', obligation: 'Prevent winter camp sickness', interruptionTriggers: ['war_crisis', 'trade_disruption'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Medical Ledger & Household Health Counsel', locationId: loc, purpose: 'Update patient notes and advise command on march fatigue.', participants: [], availability: 'available', obligation: 'Keep leadership honestly informed of casualties and illness', interruptionTriggers: ['war_crisis'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'On-Call Infirmary Watch & Study', locationId: loc, purpose: 'Remain reachable for night trauma or fever.', participants: [], availability: 'private', obligation: 'Medical duty', interruptionTriggers: ['war_crisis', 'frontier_alert'] }
+  ],
+  royal_court: (loc, polityLabel) => [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: `${polityLabel} Household Correspondence & Morning Salon`, locationId: loc, purpose: 'Read family letters, receive petitioners, and track court alignments.', participants: [], availability: 'available', obligation: 'Protect dynastic reputation and household ties', interruptionTriggers: ['succession_crisis', 'conspiracy_alert'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Court Gallery Attendance & Patronage Audiences', locationId: loc, purpose: 'Cultivate allies, mediate disputes, and observe rival houses.', participants: [], availability: 'available', obligation: 'Advance house influence through credible alliances', interruptionTriggers: ['succession_crisis', 'regency_duty'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Dynastic Council & Evening Reception', locationId: loc, purpose: 'Exchange assessments with kin and trusted retainers.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Guard household unity under political strain', interruptionTriggers: ['succession_crisis', 'conspiracy_alert'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Private Chambers & Personal Reflection', locationId: loc, purpose: 'Quiet correspondence and rest.', participants: [], availability: 'private', obligation: 'Personal composure', interruptionTriggers: ['conspiracy_alert'] }
+  ]
+});
+
+function resolveScheduleTemplateKey(character, cognitiveIdentity) {
+  const role = String(character?.role || '').toLowerCase();
+  if (role === 'ruler' || role === 'claimant' || role === 'challenger') return 'ruler';
+  if (role === 'elector' || role === 'regional_lord' || role === 'regional_leader' || role === 'clan_lord') return 'elector';
+  if (role === 'marshal' || role === 'officer' || role === 'companion_marshal' || role === 'ancient_threat') return 'marshal';
+  if (role === 'merchant' || role === 'banker' || role === 'guildmaster') return 'merchant';
+  if (role === 'cleric') return 'cleric';
+  if (role === 'intelligence' || role === 'operative' || role === 'companion_intrigue' || role === 'revolutionary') return 'intelligence';
+  if (role === 'jurist' || role === 'chancellor' || role === 'diplomat' || role === 'companion_advisor') return 'jurist';
+  if (role === 'admiral') return 'admiral';
+  if (role === 'steward' || role === 'official' || role === 'engineer' || role === 'companion_spouse') return 'steward';
+  if (role === 'physician') return 'physician';
+  if (role === 'royal_court' || role === 'royal_heir' || role === 'ward') return 'royal_court';
+  const arch = cognitiveIdentity?.archetype || 'noble_house';
+  if (arch === 'martial') return 'marshal';
+  if (arch === 'mercantile') return 'merchant';
+  if (arch === 'spymaster') return 'intelligence';
+  if (arch === 'clerical') return 'cleric';
+  if (arch === 'legalist') return 'jurist';
+  if (arch === 'sovereign') return 'ruler';
+  return 'royal_court';
+}
+
+export function buildIndividualCharacterSchedule(character, custom = {}, cognitiveIdentity = null) {
+  if (!character) return [];
+  if (isDeceasedHistoricalCharacter(character)) {
+    return [
+      {
+        timeBlock: 'dawn', hours: 'Archive Record',
+        activity: 'Deceased Historical Figure — Archived Chronicle Entry',
+        locationId: character.locationId || 'valedorn_city',
+        purpose: 'Preserved for dynastic lineage, succession precedent, and historical memory.',
+        participants: [],
+        availability: 'deceased_historical',
+        obligation: 'Historical record only',
+        interruptionTriggers: []
+      }
+    ];
+  }
+  const named = NAMED_CHARACTER_SCHEDULES[character.id];
+  if (named) {
+    return named.map(b => ({ ...b, participants: [...b.participants], interruptionTriggers: [...b.interruptionTriggers] }));
+  }
+  const loc = character.locationId || 'valedorn_city';
+  const polityLabel = String(character.polityId || 'Regional')
+    .split('_')
+    .map(w => w ? w[0].toUpperCase() + w.slice(1) : '')
+    .join(' ');
+  const key = resolveScheduleTemplateKey(character, cognitiveIdentity);
+  const builder = ROLE_SCHEDULE_TEMPLATES[key] || ROLE_SCHEDULE_TEMPLATES.royal_court;
+  const blocks = builder(loc, polityLabel);
+  const titleHint = character.title ? ` (${character.title.split('·')[0].trim()})` : '';
+  const goalHint = custom.politicalGoal || character.publicStance || null;
+  return blocks.map((b, idx) => ({
+    ...b,
+    activity: idx === 0 && titleHint ? `${b.activity}${titleHint}` : b.activity,
+    obligation: idx === 1 && goalHint ? String(goalHint).slice(0, 120) : b.obligation,
+    participants: [...b.participants],
+    interruptionTriggers: [...b.interruptionTriggers]
+  }));
+}
+
 /**
- * Synthesize a complete 24-trait identity profile for any of the 84 cognitive NPCs.
+ * Synthesize a complete 24-trait identity profile for any of the 99 cognitive NPCs.
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;
@@ -1706,6 +2521,13 @@ export function getFullCharacterProfile(character, simState = null) {
         : 'Measured, grounded feudal speech shaped by regional duty and winter scarcity.';
 
   const cognitiveIdentity = buildCharacterCognitiveIdentity(profileCharacter, custom);
+  const dailySchedule = buildIndividualCharacterSchedule(profileCharacter, custom, cognitiveIdentity);
+  const districtSchedule = {
+    dawn: dailySchedule.find(b => b.timeBlock === 'dawn')?.activity || dailySchedule[0]?.activity || 'Morning Duties',
+    midday: dailySchedule.find(b => b.timeBlock === 'midday')?.activity || dailySchedule[0]?.activity || 'Midday Duties',
+    dusk: dailySchedule.find(b => b.timeBlock === 'dusk')?.activity || dailySchedule[0]?.activity || 'Evening Duties',
+    night: dailySchedule.find(b => b.timeBlock === 'night')?.activity || dailySchedule[0]?.activity || 'Quarters'
+  };
 
   return {
     ...profileCharacter,
@@ -1729,12 +2551,9 @@ export function getFullCharacterProfile(character, simState = null) {
     cadence: p.ambition > 70 ? 'Assertive, strategic' : (p.paranoia > 65 ? 'Guarded, elliptical' : 'Measured, deliberate'),
     openingDisposition: character.polityId === 'garamov_domain' ? 'Sworn Ally' : 'Formal Protocol',
     homeLocationId: character.locationId || 'blackthorne_keep',
-    districtSchedule: {
-      dawn: 'Council / Garrison Inspection',
-      midday: 'Market / Chancery Desk',
-      dusk: 'Private Chambers / Watch Review',
-      night: 'Quarters'
-    },
+    isDeceasedHistorical: isDeceasedHistoricalCharacter(profileCharacter),
+    dailySchedule,
+    districtSchedule,
     knowledgeScope: character.polityId === 'garamov_domain' ? 'Domain & Northern Frontier' : `${character.polityId} & Regional Rumours`,
     politicalProfile: getCharacterPoliticalProfile(character.id),
     cognitiveIdentity,

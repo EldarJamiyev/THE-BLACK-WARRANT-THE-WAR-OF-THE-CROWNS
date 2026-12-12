@@ -139,6 +139,80 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
               </div>
             `).join('') : `<div class="intel-empty">${esc(dossier.ambitions.reason)}</div>`}
 
+            ${dossier.characterLife?.available ? `
+              <div class="intel-subhead" style="margin-top:10px">Current Life, Presence &amp; Daily Routine</div>
+              <div class="intel-row-item" data-testid="dossier-character-life">
+                <div class="intel-row-title">
+                  <strong>${esc(dossier.characterLife.currentLocationName)}</strong>
+                  <span class="intel-meta-inline">${esc(
+                    dossier.characterLife.tier === 'player_sovereign'
+                      ? 'Player Controlled'
+                      : dossier.characterLife.tier === 'historical_record'
+                        ? 'Historical Record'
+                        : dossier.characterLife.tier === 'strategic_actor'
+                          ? 'Strategic Actor'
+                          : 'Independent Cast'
+                  )} · ${esc(({
+                    available: 'Available',
+                    busy_council: 'In Council',
+                    busy_duty: 'On Duty',
+                    unavailable_travel: 'In Transit',
+                    unavailable_war: 'On Campaign',
+                    deceased_historical: 'Historical'
+                  }[dossier.characterLife.availability]) || String(dossier.characterLife.availability || 'Available').replace(/_/g, ' '))}</span>
+                </div>
+                <div class="intel-row-sub" style="margin-top:3px"><strong style="color:var(--gold)">Now (${esc(dossier.characterLife.currentTimeBlock || 'dawn')}):</strong> ${esc(dossier.characterLife.currentActivity)}</div>
+                ${dossier.characterLife.currentPurpose ? `<div class="intel-row-sub" style="margin-top:2px">${esc(dossier.characterLife.currentPurpose)}</div>` : ''}
+                ${dossier.characterLife.travelStatus === 'traveling' && dossier.characterLife.intendedDestinationName ? `
+                  <div class="intel-row-sub" style="margin-top:4px;color:var(--gold-bright)"><strong>In Transit:</strong> Heading to ${esc(dossier.characterLife.intendedDestinationName)}${dossier.characterLife.travelPurpose ? ` (${esc(dossier.characterLife.travelPurpose)})` : ''}</div>
+                ` : ''}
+                ${dossier.characterLife.interruptedBy?.reason ? `
+                  <div class="intel-row-sub" style="margin-top:4px;color:#e5a96e"><strong>Schedule Interrupted (Day ${dossier.characterLife.interruptedBy.sinceDay}):</strong> ${esc(dossier.characterLife.interruptedBy.reason)}</div>
+                ` : ''}
+                <div class="intel-meta-line" style="margin-top:5px">
+                  <span>Disposition: ${esc(dossier.characterLife.emotionalState || 'composed')}</span>
+                  <span>Home Seat: ${esc(dossier.characterLife.homeLocationName)}</span>
+                  ${dossier.characterLife.lastCompletedActivity ? `<span>Previous: ${esc(dossier.characterLife.lastCompletedActivity.slice(0, 68))}</span>` : ''}
+                </div>
+                ${dossier.characterLife.dailySchedule?.length ? `
+                  <details style="margin-top:6px">
+                    <summary style="cursor:pointer;font-size:11px;color:var(--gold)">View Individual Daily Schedule (${dossier.characterLife.dailySchedule.length} watches)</summary>
+                    <div style="display:flex;flex-direction:column;gap:4px;margin-top:5px">
+                      ${dossier.characterLife.dailySchedule.map(b => `
+                        <div style="padding:4px 6px;background:rgba(10,13,20,0.65);border:1px solid rgba(212,179,110,0.16);border-radius:4px;font-size:11px">
+                          <strong style="color:var(--gold-bright)">${esc(b.timeBlock.toUpperCase())} (${esc(b.hours || '')}):</strong> ${esc(b.activity)}
+                          <div style="color:var(--ink-muted);font-size:10.5px">${esc(b.purpose || '')}</div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </details>
+                ` : ''}
+              </div>
+              ${(dossier.characterLife.socialEncounters?.length || dossier.characterLife.personalHistory?.length) ? `
+                <div class="intel-subhead" style="margin-top:10px">Personal History &amp; Recent Social Encounters</div>
+                <div data-testid="dossier-personal-history">
+                  ${(dossier.characterLife.socialEncounters || []).slice(0, 3).map(enc => `
+                    <div class="intel-row-item">
+                      <div class="intel-row-title">
+                        <strong>${esc(enc.label)}</strong>
+                        <span class="intel-meta-inline tabular">Day ${enc.day} · ${esc(enc.locationName || enc.locationId)}</span>
+                      </div>
+                      <div class="intel-row-sub">${esc(enc.summary)}</div>
+                    </div>
+                  `).join('')}
+                  ${(dossier.characterLife.personalHistory || []).slice(0, 4).map(ph => `
+                    <div class="intel-row-item">
+                      <div class="intel-row-title">
+                        <strong>${esc(String(ph.epistemicKind || 'direct_experience').replace(/_/g, ' '))}</strong>
+                        <span class="intel-meta-inline tabular">Day ${ph.day} · ${esc(ph.source || 'Record')}</span>
+                      </div>
+                      <div class="intel-row-sub">${esc(ph.summary)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            ` : ''}
+
             ${dossier.cognitiveIdentity ? `
               <div class="intel-subhead" style="margin-top:10px">Negotiation &amp; Cognitive Profile</div>
               <div class="intel-row-item" data-testid="dossier-cognitive-identity">

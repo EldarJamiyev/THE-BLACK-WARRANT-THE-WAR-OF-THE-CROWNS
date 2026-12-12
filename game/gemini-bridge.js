@@ -22,6 +22,7 @@ import {
   evaluateCassianEvidence,
   evaluateVeyraGrainDistress
 } from './living-realm.js';
+import { resolveLocationGovernanceProfile } from './governed-continent.js';
 
 const ENGINE_STORAGE_KEY = 'bw_ai_engine_settings_v1';
 
@@ -847,7 +848,57 @@ export function buildCognitivePromptPacket({
       activeGoals: (agentProfile?.goalStack || []).slice(0, 3),
       lastAutonomousAction: agentProfile?.lastAction || null,
       lastDecisionReasoning: agentProfile?.lastDecisionReasoning || null,
-      leverageScore: agentProfile?.leverageScore ?? null
+      leverageScore: agentProfile?.leverageScore ?? null,
+      characterLife: (() => {
+        const life = simState?.livingRealm?.characterLives?.[resolvedChar?.id];
+        if (!life) return null;
+        return {
+          tier: life.tier,
+          locationId: life.locationId,
+          homeLocationId: life.homeLocationId,
+          travelStatus: life.travelStatus,
+          intendedDestinationId: life.intendedDestinationId || null,
+          travelPurpose: life.travelPurpose || null,
+          availability: life.availability,
+          emotionalState: life.emotionalState || 'composed',
+          currentTimeBlock: life.currentTimeBlock || 'dawn',
+          currentActivity: life.currentActivity || '',
+          currentObligation: life.currentObligation || '',
+          interruptedBy: life.interruptedBy || null,
+          lastCompletedActivity: life.lastCompletedActivity || null,
+          recentPersonalHistory: (life.personalHistory || []).slice(0, 4).map(h => ({
+            day: h.day,
+            epistemicKind: h.epistemicKind,
+            summary: h.summary
+          })),
+          recentSocialEncounters: (life.socialEncounters || []).slice(0, 3).map(e => ({
+            day: e.day,
+            label: e.label,
+            summary: e.summary
+          })),
+          personalCommitments: (life.personalCommitments || []).slice(0, 3)
+        };
+      })(),
+      localGovernance: (() => {
+        const life = simState?.livingRealm?.characterLives?.[resolvedChar?.id];
+        const locId = life?.locationId || agentProfile?.locationId || resolvedChar?.locationId || character?.locationId;
+        if (!simState || !locId) return null;
+        const gov = resolveLocationGovernanceProfile(simState, null, locId);
+        if (!gov) return null;
+        return {
+          locationId: gov.locationId,
+          locationName: gov.locationName,
+          countyName: gov.countyName,
+          authorityTitle: gov.authority?.title || '',
+          governorStatus: gov.authority?.governorStatus || 'on_station',
+          avgInfrastructurePct: gov.avgInfrastructurePct,
+          avgInstitutionHealthPct: gov.avgInstitutionHealthPct,
+          outputEfficiencyPct: gov.localEconomy?.outputEfficiencyPct ?? 75,
+          activeCrises: (gov.activeCrises || []).slice(0, 2).map(c => ({ type: c.type, title: c.title, severity: c.severity })),
+          strainedInstitutions: (gov.institutions || []).filter(i => i.pressureState !== 'steady').map(i => i.name),
+          recentCivicActions: (gov.recentCivicActions || []).slice(0, 2).map(a => a.summary)
+        };
+      })()
     },
     relation: {
       trust: directedEdge?.trust ?? record?.trust ?? 50,
@@ -933,7 +984,8 @@ export function buildCognitivePromptPacket({
           'SET_ORDINANCE',
           'RESPOND_TO_PACT',
           'DISPATCH_TRADE_CONVOY',
-          'COMMISSION_CHANCERY_INQUIRY'
+          'COMMISSION_CHANCERY_INQUIRY',
+          'GOVERN_SETTLEMENT_ACTION'
         ],
         validPolityIds: ['garam', 'valedorn', 'ashen', 'steppe', 'avarran', 'ordel', 'skeld', 'thornwald', 'veyrmark', 'lumenhold', 'marcher', 'hollow_crown'],
         electorIds: (simState?.politics?.electors || []).map(e => e.id).filter(Boolean),
@@ -1454,15 +1506,30 @@ export function synthesizeOfflineDialogue(packet) {
   const breachedPactsList = packet?.relation?.activeCommitments?.breachedPacts || worldContext?.breachedPacts || [];
   if (seatCond?.underSiege) {
     seatAndPactClause = ` Siege lines draw tight around ${seatCond.name || v0}, so every barrel and courier gate counts doubly.`;
+  } else if (speaker.localGovernance?.activeCrises?.length) {
+    const cr = speaker.localGovernance.activeCrises[0];
+    seatAndPactClause = ` Locally in ${speaker.localGovernance.locationName}, ${cr.title.toLowerCase()} (severity ${cr.severity}%) already tests every clerk and weighhouse ledger.`;
   } else if ((seatCond?.scarcityLevel || 0) >= 42 && !hasGrainTrade) {
     seatAndPactClause = ` Grain scarcity in ${seatCond.name || v0} (${Math.round(seatCond.scarcityLevel)}/100) narrows what patience anyone can afford.`;
   } else if (breachedPactsList.length > 0 && !brokenOathBelief && !betrayalRec) {
     seatAndPactClause = ` Remember also the breached charter already staining Valedorn's ledger (${breachedPactsList[0].label}).`;
   }
 
+  let lifeContextClause = '';
+  const cLife = speaker.characterLife || null;
+  if (cLife) {
+    if (cLife.travelStatus === 'traveling' && cLife.intendedDestinationId) {
+      lifeContextClause = ` I speak to you on the road toward ${String(cLife.intendedDestinationId).replace(/_/g, ' ')} (${cLife.travelPurpose || 'urgent business'}), so keep terms brief.`;
+    } else if (cLife.interruptedBy?.reason && !line.includes(String(cLife.interruptedBy.trigger || ''))) {
+      lifeContextClause = ` My ordinary duties have been set aside by ${cLife.interruptedBy.reason.toLowerCase()}—${cLife.currentActivity}.`;
+    } else if (cLife.recentSocialEncounters?.[0]?.summary && (worldContext?.day || 1) >= 2 && isContinue) {
+      lifeContextClause = ` Only recently, ${cLife.recentSocialEncounters[0].summary.charAt(0).toLowerCase()}${cLife.recentSocialEncounters[0].summary.slice(1)}`;
+    }
+  }
+
   const fullText = baselineReply
-    ? `${baselineReply} ${line}${continuityClause}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`
-    : `${line}${continuityClause}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`;
+    ? `${baselineReply} ${line}${continuityClause}${lifeContextClause}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`
+    : `${line}${continuityClause}${lifeContextClause}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`;
 
   return {
     source: 'offline_cognitive_engine',

@@ -99,6 +99,7 @@ import {
   evaluateVeyraGrainDistress,
   resolveVeyraGrainResponse
 } from './living-realm.js';
+import { executePlayerGovernanceAction } from './governed-continent.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
 
@@ -142,7 +143,8 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   ADD_CASSIAN_EVIDENCE: DIRTY_POLITICS | DIRTY_CHRONICLE,
   REVIEW_REGENCY_DECISION: DIRTY_DYNASTY | DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
   RESOLVE_VEYRA_CRISIS: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
-  COMMISSION_CHANCERY_INQUIRY: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE
+  COMMISSION_CHANCERY_INQUIRY: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
+  GOVERN_SETTLEMENT_ACTION: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE | DIRTY_MAP
 });
 
 export const CAMPAIGN_ENDINGS = Object.freeze([
@@ -1597,6 +1599,27 @@ export class GameSimulation {
         break;
       }
 
+      case 'GOVERN_SETTLEMENT_ACTION': {
+        const res = executePlayerGovernanceAction(s, this.graph, cmd);
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        if (res.ok) {
+          recalculateBudgetProjection(s.economy, s.logistics);
+          if (s.livingRealm) {
+            runProductionEconomyPass(s, this.graph, { priceAndFlowSyncOnly: true });
+          }
+          const xpDisc = cmd.actionId === 'grant_civic_relief' || cmd.actionId === 'resolve_local_crisis'
+            ? 'compact_law'
+            : cmd.actionId === 'inspect_audit'
+              ? 'diplomacy'
+              : 'stewardship';
+          this.awardSkillXp(xpDisc, 10);
+          this.logChronicle('Civic Governance', res.message);
+          this.evaluateCampaignEndings();
+        }
+        break;
+      }
+
       default: {
         commandApplied = false;
         feedback = `Unsupported command type: ${cmd.type || 'UNKNOWN'}.`;
@@ -1725,6 +1748,32 @@ export class GameSimulation {
             : `Cannot march to ${st.name}.`);
         }
       }
+    }
+
+    // 6. Civic governance order on a named settlement (audit, repair, relief, endow, adjudicate crisis)
+    const govVerbMatch = /\b(audit|inspect|repair|mend|relief|charter|endow|adjudicate|resolve\s+crisis)\b/i.test(text);
+    if (govVerbMatch) {
+      const actionId = /\b(repair|mend|bridge|road)\b/i.test(text)
+        ? 'repair_infrastructure'
+        : /\b(relief|grain|provisions|aid)\b/i.test(text)
+          ? 'grant_civic_relief'
+          : /\b(charter|endow|institution|staff)\b/i.test(text)
+            ? 'charter_institution'
+            : /\b(adjudicate|crisis)\b/i.test(text)
+              ? 'resolve_local_crisis'
+              : 'inspect_audit';
+      let targetLocId = this.state.logistics?.playerParty?.locationId || 'blackthorne_keep';
+      for (const st of CANON_SETTLEMENTS) {
+        const primaryTitle = String(st.name || '').split('—')[0].trim().toLowerCase();
+        const canonicalIdWords = String(st.id || '').replace(/_/g, ' ').toLowerCase();
+        if ((primaryTitle.length >= 4 && low.includes(primaryTitle)) || (canonicalIdWords.length >= 4 && low.includes(canonicalIdWords))) {
+          targetLocId = st.id;
+          break;
+        }
+      }
+      const govOk = this.executeCommand({ type: 'GOVERN_SETTLEMENT_ACTION', locationId: targetLocId, actionId });
+      this._lastDecreeOk = Boolean(govOk);
+      return this.lastCommandResult?.message || (govOk ? `Civic order executed at ${targetLocId}.` : `Civic order blocked at ${targetLocId}.`);
     }
 
     // Unrecognized or unsupported free-text decree: reject honestly with zero gameplay rewards

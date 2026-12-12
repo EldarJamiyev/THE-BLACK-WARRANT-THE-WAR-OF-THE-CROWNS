@@ -182,7 +182,8 @@ export class WorldMapRenderer {
       trade: true,
       couriers: true,
       flashpoints: true,
-      watchLighting: true
+      watchLighting: true,
+      characterPresence: false
     };
     this.hoveredLocId = -1;
     this.hoveredSettlementId = null;
@@ -2521,6 +2522,63 @@ export class WorldMapRenderer {
         { color: '#14171d', border: '#e5c16c' },
         0.7
       );
+    }
+
+    // 12b. Opt-in Living World II Character Presence Layer (grouped per settlement, zero clutter)
+    if (this.overlayToggles.characterPresence && this.sim?.state?.livingRealm?.characterLives) {
+      const lives = Object.values(this.sim.state.livingRealm.characterLives);
+      const grouped = new Map();
+      for (let i = 0; i < lives.length; i++) {
+        const life = lives[i];
+        if (!life || life.tier === 'historical_record' || life.tier === 'player_sovereign') continue;
+        if (life.tier !== 'strategic_actor' && life.travelStatus !== 'traveling') continue;
+        const node = this.sim.graph?.getNode?.(life.locationId);
+        if (!node) continue;
+        if (node.x < minWX - 220 || node.x > maxWX + 220 || node.y < minWY - 220 || node.y > maxWY + 220) continue;
+        let bucket = grouped.get(life.locationId);
+        if (!bucket) {
+          bucket = { node, count: 0, traveling: 0, lead: life };
+          grouped.set(life.locationId, bucket);
+        }
+        bucket.count++;
+        if (life.travelStatus === 'traveling') {
+          bucket.traveling++;
+          bucket.lead = life;
+        }
+      }
+      ctx.save();
+      const invS = 1 / Math.max(0.16, this.scale);
+      const pillR = 9.5 * invS;
+      for (const b of grouped.values()) {
+        const bx = b.node.x + 16 * invS;
+        const by = b.node.y - 18 * invS;
+        if (b.lead?.travelStatus === 'traveling' && b.lead.intendedDestinationId) {
+          const destNode = this.sim.graph?.getNode?.(b.lead.intendedDestinationId);
+          if (destNode) {
+            ctx.beginPath();
+            ctx.setLineDash([5 * invS, 4 * invS]);
+            ctx.moveTo(b.node.x, b.node.y);
+            ctx.lineTo(destNode.x, destNode.y);
+            ctx.strokeStyle = 'rgba(235, 200, 118, 0.72)';
+            ctx.lineWidth = 1.6 * invS;
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+        }
+        ctx.beginPath();
+        ctx.arc(bx, by, pillR, 0, Math.PI * 2);
+        ctx.fillStyle = b.traveling > 0 ? '#3b2812' : '#141923';
+        ctx.fill();
+        ctx.lineWidth = 1.4 * invS;
+        ctx.strokeStyle = b.traveling > 0 ? '#f3cf78' : '#c8a85e';
+        ctx.stroke();
+        ctx.fillStyle = '#f8ebc6';
+        ctx.font = `700 ${Math.max(8, 9.5 * invS)}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(b.count), bx, by + 0.5 * invS);
+      }
+      ctx.restore();
     }
 
     // 13. Atmospheric FX: Drifting 2D Cloud Shadows, Blackfen Mist & Watch-Fire Brazier Halos

@@ -358,6 +358,12 @@ test('3. 24,000-Location TypedArray World Manifest (< 5 MB RAM, 512 Spatial Chun
   assert.ok(world.estimatedBytes < 5_000_000, `Expected < 5 MB TypedArray RAM, got ${world.estimatedBytes}`);
   assert.equal(world.garamovSurvey.vertices.length, 121, '121 principal boundary pillars');
   assert.equal(world.garamovSurvey.watchStations.length, 31, '31 watch stations (11 signal towers + 20 seasonal posts)');
+  assert.equal(typeof world.findNearestLocation, 'function', 'world manifest must expose findNearestLocation');
+  const btLocId = world.locIdBySettlementId.get('blackthorne_keep');
+  assert.ok(btLocId >= 0);
+  const nearestBt = world.findNearestLocation(world.locX[btLocId], world.locY[btLocId]);
+  assert.equal(nearestBt, btLocId, 'findNearestLocation at exact Blackthorne Keep coordinates must return its locId');
+  assert.equal(world.findNearestLocation(NaN, 100), -1, 'findNearestLocation must reject non-finite coordinates');
 });
 
 test('4. A* Route Graph Enforces Closed-Frontier Law & Sealed Widow\'s Notch Track', () => {
@@ -3268,7 +3274,8 @@ test('52. Priority 4 Complete AI Action Validator & Multi-Tier NPC Memory Rankin
     'SET_ORDINANCE',
     'RESPOND_TO_PACT',
     'DISPATCH_TRADE_CONVOY',
-    'COMMISSION_CHANCERY_INQUIRY'
+    'COMMISSION_CHANCERY_INQUIRY',
+    'GOVERN_SETTLEMENT_ACTION'
   ]);
 
   const sim = new GameSimulation({ seed: 662288 });
@@ -8639,7 +8646,7 @@ test('161. Live AI Sovereign Order Schema, Alias Normalizer, Zero False Blocks &
   const serverSrc = fs.readFileSync('server.mjs', 'utf8');
   const bridgeSrc = fs.readFileSync('game/gemini-bridge.js', 'utf8');
 
-  assert.equal(ALLOWED_AI_COMMANDS.length, 9);
+  assert.equal(ALLOWED_AI_COMMANDS.length, 10);
   for (const cmd of ALLOWED_AI_COMMANDS) {
     assert.ok(serverSrc.includes(cmd), `server.mjs prompt/schema must whitelist ${cmd}`);
     assert.ok(bridgeSrc.includes(cmd), `gemini-bridge.js must expose ${cmd}`);
@@ -9260,4 +9267,423 @@ test('173. Character Dossier & Parley UI Clarity: Cognitive Identity, Commitment
   assert.ok(parleyHtml.includes('parley-cognitive-profile'), 'Parley stage must render Negotiation Profile block');
   assert.ok(parleyHtml.includes('ledger and collateral'));
 });
+
+test('174. Landing Faction Roster Heraldic SVG Crests & Lore Reader Formatted .txt Export', async () => {
+  const indexHtml = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.ok(indexHtml.includes('HERALDIC_CREST_CHARGES'), 'index.html must define distinct heraldic crest charges');
+  assert.ok(indexHtml.includes('renderPolityCrestSvg'), 'index.html must render SVG heraldic crests next to polity names');
+  for (const pid of ['garamov_domain', 'garam', 'ashen', 'steppe', 'avarran', 'ordel', 'skeld', 'thornwald', 'valedorn']) {
+    assert.ok(indexHtml.includes(`${pid}:`), `Heraldic crest charge missing for selectable polity ${pid}`);
+  }
+  assert.ok(indexHtml.includes('id="downloadLoreEntryBtn"'), 'Lore reader pane must expose Download Entry (.txt) button');
+  assert.ok(indexHtml.includes('formatLoreEntryAsText') && indexHtml.includes('downloadLoreEntryTxt'), 'Lore reader must export selected canonical entry as formatted .txt');
+});
+
+test('175. Living World II: Full-Cast 99-Character Life Tiers, Individualized Schedules & Crisis Interruptions', async () => {
+  const { ALL_COGNITIVE_NPCS, getFullCharacterProfile } = await import('../game/npc-dossiers.js');
+  const { evaluateDynamicScheduleForCharacter } = await import('../game/living-realm.js');
+
+  const sim = new GameSimulation(20261212);
+  const lives = sim.state.livingRealm.characterLives;
+  assert.ok(lives && typeof lives === 'object', 'characterLives must initialize on campaign creation');
+  assert.equal(Object.keys(lives).length, ALL_COGNITIVE_NPCS.length, 'All 99 registered characters must have a life record');
+
+  // Strict tier accounting: 1 player_sovereign (Eldar), 2 historical_record (deceased), 36 strategic_actor, 60 independent_character
+  const tierCounts = { player_sovereign: 0, historical_record: 0, strategic_actor: 0, independent_character: 0 };
+  for (const life of Object.values(lives)) {
+    tierCounts[life.tier] = (tierCounts[life.tier] || 0) + 1;
+    assert.ok(sim.graph.getNode(life.locationId), `Character ${life.id} must resolve to a valid graph node (${life.locationId})`);
+  }
+  assert.equal(tierCounts.player_sovereign, 1);
+  assert.equal(lives.eldar_garamov.tier, 'player_sovereign');
+  assert.equal(lives.eldar_garamov.autonomouslyControlled, false, 'Eldar Garamov must never be autonomously operated');
+  assert.equal(tierCounts.historical_record, 2, 'Deceased historical monarchs must remain archived');
+  assert.equal(lives.aldric_iii.availability, 'deceased_historical');
+  assert.equal(tierCounts.strategic_actor, 36);
+  assert.equal(tierCounts.independent_character, 60);
+
+  // Schedule differentiation: roles must NOT share universal generic boilerplate
+  const elsbethProfile = getFullCharacterProfile(ALL_COGNITIVE_NPCS.find(c => c.id === 'elsbeth_goldmere'), sim.state);
+  const cedricProfile = getFullCharacterProfile(ALL_COGNITIVE_NPCS.find(c => c.id === 'cedric_ravenshield'), sim.state);
+  const aurelianProfile = getFullCharacterProfile(ALL_COGNITIVE_NPCS.find(c => c.id === 'aurelian_ix'), sim.state);
+  assert.notEqual(elsbethProfile.districtSchedule.dawn, cedricProfile.districtSchedule.dawn);
+  assert.notEqual(aurelianProfile.districtSchedule.dawn, cedricProfile.districtSchedule.dawn);
+  assert.notEqual(elsbethProfile.districtSchedule.dawn, 'Council / Garrison Inspection');
+  assert.equal(elsbethProfile.dailySchedule.length, 4);
+
+  // Dynamic schedule interruption: regency & trade disruption shift real character routines
+  sim.state.politics.regencyActive = true;
+  evaluateDynamicScheduleForCharacter(sim.state, lives.aliya_jamiyeva, 9);
+  assert.equal(lives.aliya_jamiyeva.interruptedBy?.trigger, 'regency_duty');
+  assert.ok(lives.aliya_jamiyeva.currentActivity.includes('Civil Regent'));
+
+  const grainRoute = sim.state.livingRealm.tradeRoutes.find(r => r.id === 'route_goldmere_frostgate');
+  grainRoute.status = 'disrupted';
+  evaluateDynamicScheduleForCharacter(sim.state, lives.elsbeth_goldmere, 10);
+  assert.equal(lives.elsbeth_goldmere.interruptedBy?.trigger, 'trade_disruption');
+  assert.ok(lives.elsbeth_goldmere.currentActivity.includes('Convoy Rerouting'));
+});
+
+test('176. Living World II: Route-Valid Physical Travel, Closed-Frontier Respect & Zero Teleportation', async () => {
+  const { initiateCharacterTravel, advanceCharacterTravelDaily } = await import('../game/living-realm.js');
+  const sim = new GameSimulation(20261213);
+
+  // Refuse to autonomously travel Eldar or deceased monarchs
+  assert.equal(initiateCharacterTravel(sim.state, sim.graph, 'eldar_garamov', 'valedorn_city').ok, false);
+  assert.equal(initiateCharacterTravel(sim.state, sim.graph, 'aldric_iii', 'goldmere').ok, false);
+
+  // Closed-Frontier enforcement: foreign NPC without permit cannot lawfully enter blackthorne_keep
+  const unlawful = initiateCharacterTravel(sim.state, sim.graph, 'rovan_iii', 'blackthorne_keep', { hasDomainPermit: false });
+  assert.equal(unlawful.ok, false, 'Foreign ruler without Domain permit must be blocked by Closed-Frontier Law');
+
+  // Lawful route-valid travel for Elsbeth Goldmere from goldmere -> valedorn_city
+  const travelRes = initiateCharacterTravel(sim.state, sim.graph, 'elsbeth_goldmere', 'valedorn_city', {
+    purpose: 'Electoral grain compact summit',
+    stayDays: 2
+  });
+  assert.equal(travelRes.ok, true, 'Lawful road travel along ProvinceGraph must succeed');
+  assert.ok(travelRes.route.length >= 2);
+  const elsbethLife = sim.state.livingRealm.characterLives.elsbeth_goldmere;
+  assert.equal(elsbethLife.travelStatus, 'traveling');
+  assert.equal(elsbethLife.availability, 'unavailable_travel');
+  assert.equal(elsbethLife.locationId, 'goldmere', 'Character must not teleport immediately upon departure');
+
+  // Step travel day-by-day until arrival
+  let days = 0;
+  while (elsbethLife.travelStatus === 'traveling' && days < 30) {
+    sim.state.meta.totalDaysElapsed += 1;
+    advanceCharacterTravelDaily(sim.state, sim.graph, elsbethLife);
+    days++;
+  }
+  assert.equal(elsbethLife.locationId, 'valedorn_city');
+  assert.equal(sim.state.livingRealm.npcAgents.elsbeth_goldmere.locationId, 'valedorn_city', 'Strategic actor location must stay synced');
+  assert.equal(elsbethLife.travelStatus, 'visiting');
+  assert.ok(elsbethLife.personalHistory.some(h => h.category === 'travel_arrival'));
+});
+
+test('177. Living World II: Authentic NPC-to-NPC Social Intelligence, Epistemic Isolation & Dialogue Continuity', async () => {
+  const { buildCognitivePromptPacket, synthesizeOfflineDialogue } = await import('../game/gemini-bridge.js');
+  const { ALL_COGNITIVE_NPCS } = await import('../game/npc-dossiers.js');
+
+  const sim = new GameSimulation(20261214);
+  for (let d = 0; d < 6; d++) sim.stepDay(1);
+
+  const encLog = sim.state.livingRealm.socialEncounterLog || [];
+  assert.ok(encLog.length >= 6, 'Multi-day simulation must produce authentic co-located NPC-to-NPC social encounters');
+  const sampleEnc = encLog[0];
+  assert.equal(sampleEnc.channel, 'co_located_meeting');
+  assert.equal(sampleEnc.participantIds.length, 2);
+  assert.ok(!sampleEnc.participantIds.includes('eldar_garamov'), 'Player sovereign must not be autonomously simulated in NPC-to-NPC pass');
+  assert.ok(!sampleEnc.participantIds.includes('aldric_iii'), 'Deceased monarchs must not attend live meetings');
+
+  // Epistemic isolation: participants receive direct_experience history while a distant unrelated character does not
+  const [pA, pB] = sampleEnc.participantIds;
+  assert.ok(sim.state.livingRealm.characterLives[pA].personalHistory.some(h => h.id.includes(sampleEnc.id)));
+  assert.ok(sim.state.livingRealm.characterLives[pB].personalHistory.some(h => h.id.includes(sampleEnc.id)));
+  const distantId = Object.values(sim.state.livingRealm.characterLives)
+    .find(l => l.autonomouslyControlled && l.locationId !== sampleEnc.locationId && !sampleEnc.participantIds.includes(l.id))?.id;
+  assert.ok(distantId);
+  assert.equal(
+    sim.state.livingRealm.characterLives[distantId].personalHistory.some(h => h.id.includes(sampleEnc.id)),
+    false,
+    'Distant non-participant must not gain direct_experience memory of another settlement meeting'
+  );
+
+  // Dialogue packet & offline synthesis reflect live characterLife context
+  const elsbeth = ALL_COGNITIVE_NPCS.find(c => c.id === 'elsbeth_goldmere');
+  const grainRoute = sim.state.livingRealm.tradeRoutes.find(r => r.id === 'route_goldmere_frostgate');
+  grainRoute.status = 'disrupted';
+  sim.stepDay(1);
+  const packet = buildCognitivePromptPacket({
+    character: elsbeth,
+    simState: sim.state,
+    playerPrompt: 'Continue',
+    rpMode: 'say'
+  });
+  assert.ok(packet.speaker.characterLife, 'Cognitive prompt packet must include live characterLife context');
+  assert.ok(packet.speaker.characterLife.currentActivity.length > 5);
+  const offline = synthesizeOfflineDialogue(packet);
+  assert.equal(offline.isLiveLLM, false);
+  assert.equal(offline.mode, 'OFFLINE_FALLBACK');
+  assert.ok(offline.text.length > 30);
+});
+
+test('178. Living World II: 40-Day Determinism, 90-Day Bounded Soak, Persistence Round-Trip, Dossier & Map Presence', async () => {
+  const { diffAuthoritativeStates } = await import('../game/living-realm.js');
+  const { selectCharacterDossier, selectCharacterMapPresence } = await import('../game/selectors/world-intelligence.js');
+  const { renderCharacterDossierModalHTML } = await import('../game/ui/character-dossier.js');
+
+  // 40-day deterministic parity across two identical seeds
+  const simA = new GameSimulation(919191);
+  const simB = new GameSimulation(919191);
+  const tStart = performance.now();
+  for (let d = 0; d < 40; d++) {
+    simA.stepDay(1);
+    simB.stepDay(1);
+  }
+  const avgDailyMs = (performance.now() - tStart) / 80;
+  assert.ok(avgDailyMs < 180, `Average daily step must remain well below 180ms budget (measured ${avgDailyMs.toFixed(2)}ms)`);
+
+  const diff40 = diffAuthoritativeStates(simA.state, simB.state);
+  assert.equal(diff40.identical, true, `40-day soak must stay bit-for-bit identical: ${diff40.summary}`);
+
+  // Save/load round-trip preserves characterLives & socialEncounterLog cleanly
+  const snapshotJson = simA.exportSnapshot();
+  const restored = new GameSimulation(111111);
+  restored.loadFromSnapshot(snapshotJson);
+  const diffRestored = diffAuthoritativeStates(simA.state, restored.state);
+  assert.equal(diffRestored.identical, true, `Save/load round-trip must preserve 6-domain parity: ${diffRestored.summary}`);
+
+  // Continue to 90 days on simA and verify bounded storage caps
+  for (let d = 40; d < 90; d++) {
+    simA.stepDay(1);
+  }
+  assert.ok(simA.state.livingRealm.socialEncounterLog.length <= 48, 'socialEncounterLog must stay bounded <= 48');
+  for (const life of Object.values(simA.state.livingRealm.characterLives)) {
+    assert.ok((life.personalHistory || []).length <= 12, `personalHistory bounded <= 12 for ${life.id}`);
+    assert.ok((life.socialEncounters || []).length <= 8, `socialEncounters bounded <= 8 for ${life.id}`);
+    assert.ok((life.recentActivities || []).length <= 8, `recentActivities bounded <= 8 for ${life.id}`);
+    assert.ok((life.personalCommitments || []).length <= 6, `personalCommitments bounded <= 6 for ${life.id}`);
+  }
+
+  // Dossier UI & Map Presence selectors reflect real state
+  const dossier = selectCharacterDossier(simA, 'elsbeth_goldmere');
+  assert.equal(dossier.characterLife.available, true);
+  assert.equal(dossier.characterLife.dailySchedule.length, 4);
+  const html = renderCharacterDossierModalHTML(simA, 'elsbeth_goldmere');
+  assert.ok(html.includes('dossier-character-life'), 'Dossier HTML must render Current Life & Daily Routine');
+  assert.ok(html.includes('dossier-personal-history'), 'Dossier HTML must render Personal History & Social Encounters');
+
+  const presence = selectCharacterMapPresence(simA, 'strategic');
+  assert.equal(presence.available, true);
+  assert.ok(presence.groups.length >= 8 && presence.totalVisible >= 30);
+});
+
+test('179. Governed Living Continent I: 120 Canonical Seats, ~960 Generated Holdings, 420 Counties & Canon Hard-Locks', async () => {
+  const { resolveLocationGovernanceProfile } = await import('../game/governed-continent.js');
+  const { CANON_SETTLEMENTS } = await import('../game/canon-data.js');
+
+  const sim = new GameSimulation(30179);
+  const gc = sim.state.livingRealm.governedContinent;
+  assert.ok(gc && typeof gc === 'object', 'governedContinent must initialize on campaign start');
+  assert.equal(Object.keys(gc.settlementGovernance).length, CANON_SETTLEMENTS.length, 'All 120 canonical settlements must have governance state');
+  assert.equal(Object.keys(gc.countyLedger).length, 420, 'All 420 counties must be tracked in countyLedger');
+
+  // Verify Blackfen & Valedorn baseline crises and institutions
+  const blackfenProf = resolveLocationGovernanceProfile(sim.state, sim.graph, 'blackfen');
+  assert.equal(blackfenProf.isCanonical, true);
+  assert.ok(blackfenProf.institutions.length >= 3);
+  assert.ok(blackfenProf.activeCrises.some(c => c.type === 'bridge_work_strain'), 'Blackfen Causeway opens with bridge_work_strain');
+
+  const valedornProf = resolveLocationGovernanceProfile(sim.state, sim.graph, 'valedorn_city');
+  assert.ok(valedornProf.activeCrises.some(c => c.type === 'unrest_petition'), 'Valedorn City opens with succession petition crisis');
+
+  // Generated holding (~960 sites) resolves deterministically from county ledger + sparse override
+  const sampleGen = sim.graph.expandedWorld.generatedLocations[0];
+  const genProf = resolveLocationGovernanceProfile(sim.state, sim.graph, sampleGen.id);
+  assert.equal(genProf.isCanonical, false);
+  assert.ok(genProf.countyId && genProf.countyName);
+  assert.ok(genProf.institutions.length >= 2);
+  assert.ok(genProf.actions.length === 5);
+
+  // Canon hard-lock: Widow's Notch permanently sealed & condemned
+  const notchProf = resolveLocationGovernanceProfile(sim.state, sim.graph, 'widows_notch');
+  const charterAct = notchProf.actions.find(a => a.id === 'charter_institution');
+  const reliefAct = notchProf.actions.find(a => a.id === 'grant_civic_relief');
+  assert.equal(charterAct.available, false);
+  assert.match(charterAct.blockedReason, /sealed and condemned/i);
+  assert.equal(reliefAct.available, false);
+});
+
+test('180. Governed Living Continent II: Autonomous NPC Institutional Influence, County Coupling & Governor Deputization', async () => {
+  const { applyNpcCivicDecision, resolveLocationGovernanceProfile } = await import('../game/governed-continent.js');
+
+  const sim = new GameSimulation(30180);
+  const elsbethAgent = sim.state.livingRealm.npcAgents.elsbeth_goldmere;
+  assert.ok(elsbethAgent);
+
+  // Move Elsbeth temporarily to blackfen in characterLives and verify deputization + civic repair
+  const blackfenGov = sim.state.livingRealm.governedContinent.settlementGovernance.blackfen;
+  const beforeRoad = blackfenGov.infrastructure.roadRepairPct;
+  sim.state.livingRealm.characterLives.elsbeth_goldmere.locationId = 'blackfen';
+  sim.state.livingRealm.characterLives.elsbeth_goldmere.travelStatus = 'visiting';
+  const goldmereProfWhileAway = resolveLocationGovernanceProfile(sim.state, sim.graph, 'goldmere');
+  assert.equal(goldmereProfWhileAway.authority.governorStatus, 'deputized', 'Absent governor should mark Goldmere authority as deputized');
+
+  const repairRes = applyNpcCivicDecision(sim.state, sim.graph, elsbethAgent, 'REPAIR_LOCAL_WORKS');
+  assert.ok(repairRes && repairRes.targetCanonId === 'blackfen');
+  assert.ok(blackfenGov.infrastructure.roadRepairPct > beforeRoad, 'REPAIR_LOCAL_WORKS must lift local roadRepairPct');
+  assert.ok(sim.state.livingRealm.governedContinent.civicActionLog.length >= 1);
+
+  // Refusal on condemned Widow's Notch
+  sim.state.livingRealm.characterLives.elsbeth_goldmere.locationId = 'widows_notch';
+  assert.equal(applyNpcCivicDecision(sim.state, sim.graph, elsbethAgent, 'CIVIC_RELIEF_GRANT'), null);
+
+  // Multi-day simulation propagates into countyLedger and emits NPC civic interventions
+  for (let d = 0; d < 12; d++) sim.stepDay(1);
+  const blackfenCounty = sim.state.livingRealm.governedContinent.countyLedger[blackfenGov.countyId];
+  assert.ok(blackfenCounty && blackfenCounty.lastUpdatedDay >= 10);
+});
+
+test('181. Governed Living Continent III: Eldar Sovereign Orders, Jurisdiction Gating, Resource Deduction & AI Firewall', async () => {
+  const { resolveLocationGovernanceProfile } = await import('../game/governed-continent.js');
+  const { evaluateProposedAIActions } = await import('../game/ai-action-validator.js');
+
+  const sim = new GameSimulation(30181);
+  const startTreasury = sim.state.economy.treasurySM;
+  const startGrain = sim.state.economy.grainStoresT;
+  const startIron = sim.state.logistics.equipment.ironRepairStockT;
+
+  // Domain sovereign audit + relief at Blackthorne Keep succeeds and deducts real treasury/grain
+  const auditOk = sim.executeCommand({ type: 'GOVERN_SETTLEMENT_ACTION', locationId: 'blackthorne_keep', actionId: 'inspect_audit' });
+  assert.equal(auditOk, true);
+  assert.equal(sim.state.economy.treasurySM, startTreasury - 180);
+
+  const reliefOk = sim.executeCommand({ type: 'GOVERN_SETTLEMENT_ACTION', locationId: 'blackthorne_keep', actionId: 'grant_civic_relief' });
+  assert.equal(reliefOk, true);
+  assert.equal(sim.state.economy.grainStoresT, startGrain - 35);
+
+  const repairOk = sim.executeCommand({ type: 'GOVERN_SETTLEMENT_ACTION', locationId: 'frostgate', actionId: 'repair_infrastructure' });
+  assert.equal(repairOk, true);
+  assert.ok(sim.state.logistics.equipment.ironRepairStockT < startIron);
+
+  // Natural-language civic decree parses and applies to named settlement
+  const decreeMsg = sim.parseAndExecuteDecree('Repair roads at Frostgate');
+  assert.equal(sim._lastDecreeOk, true, `Civic decree should succeed: ${decreeMsg}`);
+
+  // Foreign site without Eldar present or active treaty/permit is rejected cleanly
+  const foreignBlocked = sim.executeCommand({ type: 'GOVERN_SETTLEMENT_ACTION', locationId: 'valedorn_city', actionId: 'resolve_local_crisis' });
+  assert.equal(foreignBlocked, false, 'Must block intervention at Valedorn City without treaty or presence');
+
+  // Grant trade treaty -> Eldar can lawfully repair Blackfen Causeway & resolve crisis
+  sim.state.livingRealm.diplomaticPacts.push({
+    id: 'pact_test_valedorn_181',
+    label: 'Blackfen Roadway Accord',
+    type: 'trade_treaty',
+    status: 'active',
+    parties: ['garamov_domain', 'valedorn'],
+    proposedDay: 1,
+    signedDay: 1,
+    expiresDay: 60
+  });
+  const blackfenResolve = sim.executeCommand({ type: 'GOVERN_SETTLEMENT_ACTION', locationId: 'blackfen', actionId: 'resolve_local_crisis' });
+  assert.equal(blackfenResolve, true, 'Active treaty enables resolving Blackfen crisis');
+  assert.equal(resolveLocationGovernanceProfile(sim.state, sim.graph, 'blackfen').activeCrises.length, 0);
+
+  // Generated holding sparse override & county propagation
+  const genSite = sim.graph.expandedWorld.generatedLocations.find(l => l.polityId === 'garamov_domain') || sim.graph.expandedWorld.generatedLocations[0];
+  if (genSite.polityId !== 'garamov_domain') {
+    sim.state.politics.domainPermits.push(genSite.polityId);
+  }
+  const genAudit = sim.executeCommand({ type: 'GOVERN_SETTLEMENT_ACTION', locationId: genSite.id, actionId: 'charter_institution' });
+  assert.equal(genAudit, true, 'Eldar can endow generated strategic holdings inside permitted jurisdiction');
+  assert.ok(sim.state.livingRealm.governedContinent.generatedOverrides[genSite.id]);
+
+  // AI Validator checks: sovereign permitted, Widow's Notch blocked, foreign ruler blocked
+  const aiAllowed = evaluateProposedAIActions(sim, [{ command: 'REPAIR_INFRASTRUCTURE', params: { locationId: 'blackthorne_keep' } }], 'eldar_garamov', { requirePlayerConfirmation: true });
+  assert.equal(aiAllowed.pendingConfirmation.length, 1);
+  assert.equal(aiAllowed.pendingConfirmation[0].authorized, true);
+
+  const aiNotch = evaluateProposedAIActions(sim, [{ command: 'GOVERN_SETTLEMENT_ACTION', params: { locationId: 'widows_notch', actionId: 'charter_institution' } }], 'eldar_garamov', { requirePlayerConfirmation: true });
+  assert.equal(aiNotch.rejected.length, 1);
+
+  const aiForeign = evaluateProposedAIActions(sim, [{ command: 'GOVERN_SETTLEMENT_ACTION', params: { locationId: 'blackthorne_keep', actionId: 'inspect_audit' } }], 'rovan_iii', { requirePlayerConfirmation: true });
+  assert.equal(aiForeign.rejected.length, 1);
+  assert.equal(aiForeign.rejected[0].authorized, false);
+});
+
+test('182. Governed Living Continent IV: 40-Day Determinism, 90-Day Bounded Soak & Legacy Save Migration Parity', async () => {
+  const { diffAuthoritativeStates, migrateSaveStateToV4, validateSimulationInvariants } = await import('../game/living-realm.js');
+  const { GOVERNED_LOG_MAX, GOVERNED_GENERATED_OVERRIDES_MAX } = await import('../game/governed-continent.js');
+
+  const simA = new GameSimulation(77182);
+  const simB = new GameSimulation(77182);
+  const t0 = performance.now();
+  for (let d = 0; d < 40; d++) {
+    simA.stepDay(1);
+    simB.stepDay(1);
+  }
+  const avgMs = (performance.now() - t0) / 80;
+  assert.ok(avgMs < 180, `40-day step latency budget exceeded: ${avgMs.toFixed(2)}ms`);
+
+  const diff = diffAuthoritativeStates(simA.state, simB.state);
+  assert.equal(diff.identical, true, `Governed continent 40-day run must be deterministic: ${diff.summary}`);
+
+  // Legacy save migration (strip governedContinent -> migrateSaveStateToV4 rehydrates cleanly)
+  const legacyPayload = JSON.parse(simA.exportSnapshot());
+  delete legacyPayload.livingRealm.governedContinent;
+  const migrated = migrateSaveStateToV4(legacyPayload);
+  assert.ok(migrated.livingRealm.governedContinent, 'migrateSaveStateToV4 must hydrate governedContinent when absent');
+  assert.equal(Object.keys(migrated.livingRealm.governedContinent.settlementGovernance).length, 120);
+  assert.equal(Object.keys(migrated.livingRealm.governedContinent.countyLedger).length, 420);
+
+  // 90-day soak & strict invariant check
+  for (let d = 40; d < 90; d++) simA.stepDay(1);
+  const gc = simA.state.livingRealm.governedContinent;
+  assert.ok(gc.civicActionLog.length <= GOVERNED_LOG_MAX);
+  assert.ok(Object.keys(gc.generatedOverrides).length <= GOVERNED_GENERATED_OVERRIDES_MAX);
+  const inv = validateSimulationInvariants(simA.state, simA.graph);
+  assert.equal(inv.ok, true, `90-day simulation invariants failed: ${inv.errors.join('; ')}`);
+});
+
+test('183. Governed Living Continent V: Selectors, Location Dossier, Settlement Hub, Court Dashboard & AI Dialogue Integration', async () => {
+  const { selectLocationDossier, selectGovernedContinentSummary, selectWildernessCellInspection } = await import('../game/selectors/world-intelligence.js');
+  const { renderLocationDossierPanelHTML, renderWildernessCellPanelHTML } = await import('../game/ui/atlas-overlays.js');
+  const { renderSettlementHubHTML } = await import('../game/ui-modals.js');
+  const { renderRoyalCourtDashboardHTML } = await import('../game/ui/court-dashboard.js');
+  const { buildCognitivePromptPacket, synthesizeOfflineDialogue } = await import('../game/gemini-bridge.js');
+  const { CANON_SETTLEMENTS } = await import('../game/canon-data.js');
+  const { ALL_COGNITIVE_NPCS } = await import('../game/npc-dossiers.js');
+
+  const sim = new GameSimulation(30183);
+  const blackfenDossier = selectLocationDossier(sim, 'blackfen');
+  assert.ok(blackfenDossier.governance, 'selectLocationDossier must include live governance');
+  assert.ok(blackfenDossier.governance.activeCrises.some(c => c.type === 'bridge_work_strain'));
+
+  const dossierHtml = renderLocationDossierPanelHTML(sim, 'blackfen');
+  assert.ok(dossierHtml.includes('data-testid="loc-governance-panel"'));
+  assert.ok(dossierHtml.includes('data-action="govern-settlement-action"'));
+  assert.ok(dossierHtml.includes('data-testid="loc-active-crises"'));
+
+  const btCanon = CANON_SETTLEMENTS.find(s => s.id === 'blackthorne_keep');
+  const hubHtml = renderSettlementHubHTML(btCanon, 'lords_hall', sim);
+  assert.ok(hubHtml.includes('data-testid="settlement-hub-governance"'));
+  assert.ok(hubHtml.includes('data-action="govern-settlement-action"'));
+
+  const govSummary = selectGovernedContinentSummary(sim);
+  assert.equal(govSummary.available, true);
+  assert.equal(govSummary.totalCanonicalSeats, 120);
+  assert.equal(govSummary.totalCounties, 420);
+  const courtHtml = renderRoyalCourtDashboardHTML(sim, { courtTab: 'realm_intel' });
+  assert.ok(courtHtml.includes('data-testid="court-governed-continent"'));
+
+  // Wilderness cell surfaces county governance health
+  const manifest = generateWorldScaleManifest();
+  let wildId = -1;
+  for (let i = 1080; i < TOTAL_LOCATIONS; i++) {
+    if (!manifest.strategicByLocId.has(i)) { wildId = i; break; }
+  }
+  const sampleCell = selectWildernessCellInspection(manifest, wildId, sim);
+  assert.ok(sampleCell.available);
+  if (sampleCell.countyId) {
+    assert.ok(sampleCell.countyGovernance);
+    const wildHtml = renderWildernessCellPanelHTML(manifest, wildId, sim);
+    assert.ok(wildHtml.includes('County Infrastructure / Output'));
+  }
+
+  // AI Parley reflects speaker's local governance & active civic crisis
+  const roderic = ALL_COGNITIVE_NPCS.find(c => c.id === 'roderic_vael');
+  const packet = buildCognitivePromptPacket({
+    character: roderic,
+    simState: sim.state,
+    playerPrompt: 'How do local courts and granaries fare in your seat?',
+    rpMode: 'say'
+  });
+  assert.ok(packet.speaker.localGovernance, 'Cognitive packet must include speaker.localGovernance');
+  assert.ok(packet.worldContext.availableCommandsContext.allowedCommands.includes('GOVERN_SETTLEMENT_ACTION'));
+  const offlineReply = synthesizeOfflineDialogue(packet);
+  assert.ok(offlineReply.text.length > 30);
+});
+
+
 

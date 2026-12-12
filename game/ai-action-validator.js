@@ -16,6 +16,7 @@
 import { POLITIES, CANON_CHARACTERS, resolveLocationId } from './canon-data.js';
 import { REGIONAL_LEADERS_12 } from './npc-dossiers.js';
 import { previewGrainImportOrder, previewTradeConvoy, CONVOY_CHARTER_TARGETS } from './economy.js';
+import { GOVERNANCE_ACTION_CATALOG, resolveLocationGovernanceProfile } from './governed-continent.js';
 
 export const ALLOWED_AI_COMMANDS = Object.freeze([
   'ISSUE_DIPLOMATIC_PERMIT',
@@ -26,7 +27,8 @@ export const ALLOWED_AI_COMMANDS = Object.freeze([
   'SET_ORDINANCE',
   'RESPOND_TO_PACT',
   'DISPATCH_TRADE_CONVOY',
-  'COMMISSION_CHANCERY_INQUIRY'
+  'COMMISSION_CHANCERY_INQUIRY',
+  'GOVERN_SETTLEMENT_ACTION'
 ]);
 
 const AI_COMMAND_ALIASES = Object.freeze({
@@ -70,7 +72,16 @@ const AI_COMMAND_ALIASES = Object.freeze({
   ACCEPT_PACT: 'RESPOND_TO_PACT',
   RATIFY_PACT: 'RESPOND_TO_PACT',
   REJECT_PACT: 'RESPOND_TO_PACT',
-  DECLINE_PACT: 'RESPOND_TO_PACT'
+  DECLINE_PACT: 'RESPOND_TO_PACT',
+  GOVERN_SETTLEMENT: 'GOVERN_SETTLEMENT_ACTION',
+  REPAIR_INFRASTRUCTURE: 'GOVERN_SETTLEMENT_ACTION',
+  GRANT_CIVIC_RELIEF: 'GOVERN_SETTLEMENT_ACTION',
+  ISSUE_CIVIC_RELIEF: 'GOVERN_SETTLEMENT_ACTION',
+  INSPECT_AUDIT: 'GOVERN_SETTLEMENT_ACTION',
+  ENDOW_INSTITUTION: 'GOVERN_SETTLEMENT_ACTION',
+  CHARTER_INSTITUTION: 'GOVERN_SETTLEMENT_ACTION',
+  RESOLVE_LOCAL_CRISIS: 'GOVERN_SETTLEMENT_ACTION',
+  ADJUDICATE_CRISIS: 'GOVERN_SETTLEMENT_ACTION'
 });
 
 const BENIGN_NARRATIVE_FLAVOUR_COMMANDS = new Set([
@@ -139,7 +150,7 @@ export function normalizeProposedAIActionIntent(rawAct, context = {}) {
     ? { ...rawAct.params }
     : {};
   // Preserve flat top-level parameter fields (used by council motions & legacy callers)
-  for (const key of ['polityId', 'party', 'crossing', 'electorId', 'elector', 'budgetSM', 'tonnes', 'tier', 'pactId', 'decision', 'targetId', 'toId', 'destination', 'nodeId', 'commodity', 'subject', 'costSM', 'taxRatePct', 'frontierPolicy', 'policy']) {
+  for (const key of ['polityId', 'party', 'crossing', 'electorId', 'elector', 'budgetSM', 'tonnes', 'tier', 'pactId', 'decision', 'targetId', 'toId', 'destination', 'nodeId', 'locationId', 'actionId', 'commodity', 'subject', 'costSM', 'taxRatePct', 'frontierPolicy', 'policy']) {
     if (baseParams[key] === undefined && rawAct[key] !== undefined) {
       baseParams[key] = rawAct[key];
     }
@@ -194,6 +205,23 @@ export function normalizeProposedAIActionIntent(rawAct, context = {}) {
     }
     if (baseParams.costSM === undefined && rawAct.costSM === undefined) {
       baseParams.costSM = 250;
+    }
+  } else if (mappedCmd === 'GOVERN_SETTLEMENT_ACTION') {
+    if (!baseParams.locationId) {
+      baseParams.locationId = baseParams.targetId || sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep';
+    }
+    if (!baseParams.actionId) {
+      const aliasActionMap = {
+        REPAIR_INFRASTRUCTURE: 'repair_infrastructure',
+        GRANT_CIVIC_RELIEF: 'grant_civic_relief',
+        ISSUE_CIVIC_RELIEF: 'grant_civic_relief',
+        INSPECT_AUDIT: 'inspect_audit',
+        ENDOW_INSTITUTION: 'charter_institution',
+        CHARTER_INSTITUTION: 'charter_institution',
+        RESOLVE_LOCAL_CRISIS: 'resolve_local_crisis',
+        ADJUDICATE_CRISIS: 'resolve_local_crisis'
+      };
+      baseParams.actionId = aliasActionMap[rawCmdNorm] || 'inspect_audit';
     }
   }
 
@@ -1124,6 +1152,59 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
       effectsSummary: `Commissions formal Chancery audit (${costSM} SM): ${subject}.`,
       restrictions: 'Executed solely under Garamov Domain Sovereign Seal.',
       reason: canAfford ? null : `Insufficient treasury (${treasurySM.toLocaleString()} SM available; ${costSM.toLocaleString()} SM required).`,
+      forgedAuthority: false
+    };
+  }
+
+  if (cmd === 'GOVERN_SETTLEMENT_ACTION') {
+    const rawLoc = String(rawParams.locationId || rawParams.targetId || s.logistics?.playerParty?.locationId || 'blackthorne_keep').trim();
+    const actionId = String(rawParams.actionId || 'inspect_audit').trim();
+    const spec = GOVERNANCE_ACTION_CATALOG[actionId];
+    if (!spec) {
+      return { ok: false, command: cmd, reason: `Unknown governance action "${actionId}".`, forgedAuthority: false };
+    }
+    const locId = resolveLocationId(rawLoc);
+    const profile = resolveLocationGovernanceProfile(s, sim?.graph, locId);
+    if (!profile) {
+      return { ok: false, command: cmd, reason: `Unknown location "${rawLoc}".`, forgedAuthority: false };
+    }
+    const actRule = profile.actions.find(a => a.id === actionId);
+    const allowed = Boolean(actRule?.available);
+    const reqs = [`${spec.costSM.toLocaleString()} SM treasury`];
+    if (spec.grainCostT > 0) reqs.push(`${spec.grainCostT} t grain (above 150 t reserve floor)`);
+    if (spec.ironCostT > 0) reqs.push(`${spec.ironCostT} t iron repair stock`);
+
+    return {
+      ok: allowed,
+      duplicate: false,
+      proposalId,
+      command: cmd,
+      params: { locationId: profile.locationId, actionId },
+      engineCommand: { type: 'GOVERN_SETTLEMENT_ACTION', locationId: profile.locationId, actionId },
+      title: `${spec.label} — ${profile.locationName}`,
+      targetLabel: profile.locationName,
+      executingActor,
+      costSM: spec.costSM,
+      resourcesRequired: reqs,
+      prerequisites: [
+        profile.inJurisdiction
+          ? `Lawful jurisdiction active (${profile.jurisdictionType.replace(/_/g, ' ')})`
+          : `Requires Domain sovereignty, on-site stationing, or treaty charter at ${profile.locationName}`
+      ],
+      directEffects: [spec.summary],
+      strategicRisks: ['Deducts real treasury/material stores and commits provincial governance capital'],
+      secondaryConsequences: [`Updates ${profile.locationName} institutions, county ledger, and regional stability`],
+      reversible: false,
+      reversibilityNote: 'Committed civic works and disbursements remain on provincial ledger.',
+      failureModes: [
+        "Attempted civic charter or relief at permanently condemned Widow's Notch",
+        'Unauthorized foreign intervention without treaty or Eldar present'
+      ],
+      evaluatedDay: day,
+      previewSnapshot: { costSM: spec.costSM, grainCostT: spec.grainCostT, ironCostT: spec.ironCostT, locationId: profile.locationId, actionId },
+      effectsSummary: `${spec.label} at ${profile.locationName}: ${spec.summary}`,
+      restrictions: "Subject to Garamov Compact, active siege lock, and Widow's Notch condemnation.",
+      reason: allowed ? null : (actRule?.blockedReason || 'Governance action is blocked by jurisdiction or resources.'),
       forgedAuthority: false
     };
   }

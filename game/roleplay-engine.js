@@ -120,6 +120,7 @@ export class RoleplayEngine {
     const extendedCards = storyCardBridge.getCardsForEntity(character.name, 4);
     const directedRelation = this.brain.getDirectedState(charId, 'eldar_garamov');
     const agentProfile = this.sim.state.livingRealm?.npcAgents?.[charId] || null;
+    const characterLife = this.sim.state.livingRealm?.characterLives?.[charId] || null;
     const epistemicView = this.brain.getEpistemicBoundary(charId);
     const salientMemories = this.brain.getTopSalientMemories(charId, 5);
     return {
@@ -127,6 +128,7 @@ export class RoleplayEngine {
       record,
       directedRelation,
       agentProfile,
+      characterLife,
       epistemicView,
       salientMemories,
       scene: intro.scene,
