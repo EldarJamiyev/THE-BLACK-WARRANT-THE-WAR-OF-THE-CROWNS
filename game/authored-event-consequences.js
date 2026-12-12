@@ -188,7 +188,7 @@ function deltasFor(topic, tone, scale, choiceIndex) {
       outputEfficiencyPctDelta: topic === 'trade' || topic === 'grain' ? institutionSign * n(0.8) : 0
     },
     goalId,
-    goalWeightDelta: tone === 'coercive' ? -n(1) : tone === 'investment' ? n(1) : n(2),
+    goalWeightDelta: (choiceIndex - 1) * (n(2) + 2) + (tone === 'coercive' ? -n(1) : tone === 'investment' ? n(1) : tone === 'compromise' ? 1 : 0),
     military: topic === 'military' ? {
       blackBannerMoraleDelta: tone === 'coercive' ? n(1.1) : n(0.7),
       operationalFatigueDelta: tone === 'coercive' ? n(1.2) : -n(0.8),
