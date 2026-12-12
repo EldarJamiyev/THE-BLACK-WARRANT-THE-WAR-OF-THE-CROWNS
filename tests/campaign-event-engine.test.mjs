@@ -281,11 +281,16 @@ test('grain relief never creates imported stock without paying the live market p
   assert.ok(granaryEvent.choices.some(option => option.id === 'audit_import_contracts'));
   assert.ok(granaryEvent.choices.some(option => option.id === 'publish_emergency_ration_register'));
 
-  state.livingRealm.settlementStates.frostgate = {
+  const scarcityState = makeCampaignState();
+  scarcityState.economy.grainStoresT = 0;
+  scarcityState.economy.grainCapacityT = 2600;
+  scarcityState.economy.treasurySM = 0;
+  scarcityState.economy.marketHistory.goldmereGrainPrice = 18;
+  scarcityState.livingRealm.settlementStates.frostgate = {
     id: 'frostgate', name: 'Frostgate', unrest: 45, scarcityLevel: 60, population: 4200
   };
   const scarcity = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === 'frontier_settlement_scarcity');
-  const scarcityEvent = scarcity.build(state, scarcity.inspect(state));
+  const scarcityEvent = scarcity.build(scarcityState, scarcity.inspect(scarcityState));
   for (const option of scarcityEvent.choices) {
     const effects = option.effects || {};
     if (effects.pendingGrainImportsT > 0) {
