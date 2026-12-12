@@ -114,3 +114,8 @@ The shared runtime biography is the single structured source consumed by the cha
 
 ## Enforcement
 This requirement is non-negotiable and outranks generic narrative balancing advice, default character templates, procedural stat generation, AI improvisation, and future content that conflicts with it. Apply it consistently; do not weaken it in one file while preserving it in another.
+
+
+## Biographical chronicle companion
+
+The source-aware chronological life account is maintained in [docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md](./docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md). Its unresolved facts and cross-source discrepancies are tracked in [docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md](./docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md). These companion documents expand and organize the established biography; they do not override this binding canon, the pre-war manuscript endpoint, or the campaign-opening state. Unknown dates, identities and chronology remain explicitly unknown until a canon decision is made.
