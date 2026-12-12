@@ -1,0 +1,261 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { GameSimulation } from '../game/engine-core.js';
+import { DILEMMA_EVENTS } from '../game/events-deck.js';
+import { computeAuthoritativeStateFingerprint } from '../game/living-realm.js';
+
+import {
+  CAMPAIGN_EVENT_HISTORY_LIMIT,
+  CAMPAIGN_EVENT_TEMPLATES,
+  createInitialCampaignEventState,
+  ensureCampaignEventState,
+  evaluateCampaignEventCandidates,
+  pickNextCampaignDilemma,
+  recordCampaignDilemmaResolution,
+  tickCampaignWorldEvents,
+  getCampaignEventSystemStats
+} from '../game/campaign-event-engine.js';
+
+function makeCampaignState() {
+  return {
+    meta: { seed: 88421, totalDaysElapsed: 200 },
+    politics: { lastEventDay: 0, storyFlags: {}, resolvedEventIds: [], electors: [] },
+    economy: { treasurySM: 20000, grainStoresT: 1900, grainCapacityT: 2600, marketHistory: { goldmereGrainPrice: 18 } },
+    logistics: { blackBanner: { morale: 80 }, activeSieges: {}, domainForces: { readiness: 80, reservistsCalled: 0 } },
+    weather: { isWinter: false, season: 'Summer' },
+    morality: { honour: 40, legality: 50, dread: 10, mercy: 20 },
+    npcMemories: {},
+    livingRealm: {
+      settlementStates: {},
+      tradeRoutes: [],
+      polityPolitics: {},
+      npcAgents: {},
+      pendingDispatches: [],
+      diplomaticPacts: []
+    }
+  };
+}
+
+test('campaign event catalog contains distinct conditional archetypes, not duplicated count padding', () => {
+  const keys = CAMPAIGN_EVENT_TEMPLATES.map(item => item.key);
+  assert.ok(keys.length >= 16);
+  assert.equal(new Set(keys).size, keys.length);
+  for (const template of CAMPAIGN_EVENT_TEMPLATES) {
+    assert.equal(typeof template.inspect, 'function', template.key + ' must inspect campaign state');
+    assert.equal(typeof template.build, 'function', template.key + ' must build state-specific content');
+    assert.ok(template.cooldownDays > 0, template.key + ' must define a recurrence cooldown');
+  }
+});
+
+test('low treasury dilemma is generated from live campaign values and resolves into persistent cooldown history', () => {
+  const state = makeCampaignState();
+  state.economy.treasurySM = 1700;
+  const candidates = evaluateCampaignEventCandidates(state);
+  assert.ok(candidates.some(candidate => candidate.template.key === 'treasury_liquidity'));
+
+  const event = pickNextCampaignDilemma(state);
+  assert.ok(event);
+  assert.equal(event.campaignEngine, true);
+  assert.match(event.summary, /1,700 SM/);
+  assert.equal(event.choices.length, 3);
+  assert.ok(event.choices.some(option => option.id === 'temporary_customs_levy'));
+
+  assert.equal(recordCampaignDilemmaResolution(state, event, 'temporary_customs_levy', 201), true);
+  assert.equal(state.eventEcosystem.totals.dilemmasResolved, 1);
+  assert.equal(state.eventEcosystem.history[0].status, 'resolved');
+  assert.equal(state.eventEcosystem.cooldowns['dilemma:treasury_liquidity'], 321);
+
+  state.meta.totalDaysElapsed = 250;
+  assert.equal(pickNextCampaignDilemma(state), null, 'same template must remain on cooldown');
+});
+
+test('settlement, route and autonomous NPC events use actual state records', () => {
+  const state = makeCampaignState();
+  state.livingRealm.settlementStates.frostgate = {
+    id: 'frostgate', name: 'Frostgate', unrest: 46, scarcityLevel: 39, population: 4200
+  };
+  state.livingRealm.tradeRoutes.push({
+    id: 'route_goldmere_frostgate', name: 'Goldmere Grain Corridor',
+    commodity: 'grain', status: 'disrupted', currentFlowRatio: 0.51
+  });
+  state.livingRealm.npcAgents.elsbeth_goldmere = {
+    id: 'elsbeth_goldmere', name: 'Elsbeth of Goldmere',
+    traitVector: { ambition: 83 },
+    goalStack: [{ id: 'wealth', weight: 78 }],
+    lastActionType: 'PROPOSE_PACT',
+    lastActionDay: 199
+  };
+  const keys = new Set(evaluateCampaignEventCandidates(state).map(candidate => candidate.template.key));
+  assert.ok(keys.has('settlement_unrest'));
+  assert.ok(keys.has('frontier_settlement_scarcity'));
+  assert.ok(keys.has('trade_route_disruption'));
+  assert.ok(keys.has('npc_ambition_petition'));
+  assert.ok(keys.has('npc_action_consequence'));
+});
+
+test('ambient incident records contain evidence from the real simulation state and stay bounded', () => {
+  const state = makeCampaignState();
+  state.economy.grainStoresT = 700;
+  state.economy.grainCapacityT = 2600;
+  const incident = tickCampaignWorldEvents(state);
+  assert.ok(incident);
+  assert.equal(incident.evidence.grainStoresT, 700);
+  assert.equal(incident.evidence.grainCapacityT, 2600);
+  assert.equal(state.worldEvents[0].id, incident.id);
+  assert.equal(tickCampaignWorldEvents(state), null, 'one daily incident cannot be duplicated in the same day');
+});
+
+test('event state migrates old saves without losing existing fields', () => {
+  const oldState = { meta: { totalDaysElapsed: 12 }, politics: { storyFlags: { old_arc: true } } };
+  const ecosystem = ensureCampaignEventState(oldState);
+  assert.equal(ecosystem.version, 1);
+  assert.deepEqual(ecosystem.history, []);
+  assert.equal(oldState.politics.storyFlags.old_arc, true);
+  assert.equal(getCampaignEventSystemStats(oldState).retainedHistory, 0);
+});
+
+test('one million event-engine days retain bounded state and repeat eligible events', { timeout: 120000 }, () => {
+  const state = makeCampaignState();
+  state.economy.treasurySM = 1700;
+  const initial = createInitialCampaignEventState();
+  state.eventEcosystem = initial;
+
+  for (let day = 1; day <= 1_000_000; day++) {
+    state.meta.totalDaysElapsed = day - 1;
+    tickCampaignWorldEvents(state);
+    const event = pickNextCampaignDilemma(state);
+    if (event) {
+      recordCampaignDilemmaResolution(state, event, 'temporary_customs_levy', day);
+    }
+  }
+
+  const stats = getCampaignEventSystemStats(state);
+  assert.ok(stats.dilemmasResolved > 1000);
+  assert.ok(stats.incidents > 1000);
+  assert.ok(stats.retainedHistory <= CAMPAIGN_EVENT_HISTORY_LIMIT);
+  assert.ok(state.worldEvents.length <= 240);
+  assert.ok(stats.cooldownKeys <= CAMPAIGN_EVENT_TEMPLATES.length + 6);
+  assert.ok(stats.nextSerial > stats.dilemmasResolved);
+});
+
+
+test('daily engine integrates generated dilemmas with the existing UI command, save and checksum paths', () => {
+  const sim = new GameSimulation({ seed: 44291 });
+  sim.state.meta.totalDaysElapsed = 300;
+  sim.state.politics.resolvedEventIds = DILEMMA_EVENTS.map(event => event.id);
+  sim.state.politics.lastEventDay = 0;
+  sim.state.economy.treasurySM = 1700;
+  sim.state.economy.grainStoresT = 1900;
+  sim.state.economy.debtSM = 0;
+  sim.state.economy.outstandingDebtSM = 0;
+  sim.state.logistics.blackBanner.morale = 80;
+  sim.state.logistics.activeSieges = {};
+  sim.state.logistics.domainForces.readiness = 80;
+  sim.state.npcMemories = {};
+
+  for (const settlement of Object.values(sim.state.livingRealm.settlementStates || {})) {
+    settlement.unrest = 0;
+    settlement.scarcityLevel = 0;
+  }
+  for (const route of sim.state.livingRealm.tradeRoutes || []) {
+    route.status = 'open';
+    route.currentFlowRatio = 1;
+  }
+  for (const polity of Object.values(sim.state.livingRealm.polityPolitics || {})) {
+    polity.legitimacy = 85;
+    polity.warExhaustion = 0;
+  }
+  for (const agent of Object.values(sim.state.livingRealm.npcAgents || {})) {
+    agent.lastActionType = null;
+    agent.lastActionDay = 0;
+    if (agent.traitVector) agent.traitVector.ambition = 20;
+  }
+
+  sim.state.meta.paused = false;
+  sim.stepDay(1);
+
+  const event = sim.state.politics.activeDilemma;
+  assert.ok(event?.campaignEngine, 'daily pulse should reach the procedural event engine after the authored deck');
+  assert.equal(event.recurrenceKey, 'treasury_liquidity');
+  assert.ok(event.choices.some(option => option.id === 'temporary_customs_levy'));
+
+  const treasuryBefore = sim.state.economy.treasurySM;
+  const resolution = sim.enqueueCommand({
+    type: 'RESOLVE_DILEMMA',
+    eventId: event.id,
+    choiceId: 'temporary_customs_levy'
+  });
+  assert.equal(resolution.ok, true);
+  assert.equal(sim.state.economy.treasurySM, treasuryBefore + 650);
+  assert.equal(sim.state.politics.activeDilemma, null);
+  assert.ok(sim.state.eventEcosystem.cooldowns['dilemma:treasury_liquidity'] > sim.state.meta.totalDaysElapsed);
+  assert.equal(sim.state.politics.resolvedEventIds.includes(event.id), false, 'recurring IDs must not grow the legacy one-off resolved list');
+  const stableChoiceFlag = 'campaign:' + event.recurrenceKey + ':temporary_customs_levy';
+  assert.equal(sim.state.politics.storyFlags[stableChoiceFlag], true);
+  assert.equal(sim.state.politics.storyFlags[event.id + ':temporary_customs_levy'], undefined,
+    'per-occurrence generated IDs must not create unbounded story-flag keys');
+
+  const fingerprintBefore = computeAuthoritativeStateFingerprint(sim.state).domains.politics;
+  sim.state.eventEcosystem.cooldowns.fingerprint_probe = 123456;
+  const fingerprintAfter = computeAuthoritativeStateFingerprint(sim.state).domains.politics;
+  assert.notEqual(fingerprintAfter, fingerprintBefore, 'daily integrity fingerprint must include recurring-event state');
+
+  sim.state.worldEvents = Array.from({ length: 300 }, (_, index) => ({ id: 'legacy_' + index, day: 300 - index }));
+  const snapshot = sim.exportSnapshot();
+  const restored = new GameSimulation({ seed: 44291 });
+  restored.importSnapshot(snapshot);
+  assert.deepEqual(restored.state.eventEcosystem, sim.state.eventEcosystem);
+  assert.equal(restored.state.worldEvents.length, 240, 'loading a legacy event list must normalize retained history to the configured bound');
+});
+
+
+test('branch follow-ups depend on previous player choices and current campaign consequences', () => {
+  const state = makeCampaignState();
+  state.livingRealm.settlementStates.frostgate = {
+    id: 'frostgate', name: 'Frostgate', unrest: 42, scarcityLevel: 28, population: 4200
+  };
+  state.eventEcosystem = {
+    ...createInitialCampaignEventState(),
+    history: [{
+      id: 'campaign_settlement_unrest_4',
+      key: 'settlement_unrest',
+      day: 100,
+      type: 'dilemma',
+      status: 'resolved',
+      choiceId: 'impose_curfew',
+      subjectId: 'frostgate'
+    }]
+  };
+  state.meta.totalDaysElapsed = 129;
+  let keys = new Set(evaluateCampaignEventCandidates(state).map(candidate => candidate.template.key));
+  assert.ok(keys.has('curfew_aftermath'), 'curfew choice must unlock a later consequence when unrest remains high');
+
+  state.eventEcosystem.history[0].choiceId = 'hold_public_hearing';
+  keys = new Set(evaluateCampaignEventCandidates(state).map(candidate => candidate.template.key));
+  assert.equal(keys.has('curfew_aftermath'), false, 'different earlier choice must not unlock the curfew branch');
+
+  state.eventEcosystem.history[0].key = 'granary_pressure';
+  state.eventEcosystem.history[0].choiceId = 'ration_by_charter';
+  state.economy.grainStoresT = 900;
+  keys = new Set(evaluateCampaignEventCandidates(state).map(candidate => candidate.template.key));
+  assert.ok(keys.has('rationing_aftermath'), 'rationing branch must re-enter only when current grain or settlement facts still justify it');
+});
+
+
+test('identical seeded campaign states produce identical incident and dilemma sequences', () => {
+  const replay = () => {
+    const state = makeCampaignState();
+    state.economy.treasurySM = 1700;
+    const sequence = [];
+    for (let day = 1; day <= 1200; day++) {
+      state.meta.totalDaysElapsed = day - 1;
+      const incident = tickCampaignWorldEvents(state);
+      const event = pickNextCampaignDilemma(state);
+      sequence.push([incident?.id || null, event?.id || null, event?.choices?.[0]?.id || null]);
+      if (event) recordCampaignDilemmaResolution(state, event, event.choices[0].id, day);
+    }
+    return sequence;
+  };
+  assert.deepEqual(replay(), replay());
+});

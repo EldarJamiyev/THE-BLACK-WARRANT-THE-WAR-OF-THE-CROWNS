@@ -70,6 +70,14 @@ import {
   formatChoiceEffectsPreview
 } from './events-deck.js';
 import {
+  createInitialCampaignEventState,
+  ensureCampaignEventState,
+  pickNextCampaignDilemma,
+  recordCampaignDilemmaResolution,
+  tickCampaignWorldEvents,
+  CAMPAIGN_WORLD_EVENT_LIMIT
+} from './campaign-event-engine.js';
+import {
   SAVE_SCHEMA_VERSION,
   createInitialLivingRealmState,
   applySeasonEnvironmentPass,
@@ -399,7 +407,8 @@ export class GameSimulation {
         omniscientMapDebug: false
       },
       livingRealm,
-      worldExpansion
+      worldExpansion,
+      eventEcosystem: createInitialCampaignEventState()
     };
   }
 
@@ -1307,6 +1316,34 @@ export class GameSimulation {
         if (eff.pendingGrainImportsT) {
           s.economy.pendingGrainImportsT = Math.max(0, (s.economy.pendingGrainImportsT || 0) + eff.pendingGrainImportsT);
         }
+        if (eff.settlementDelta && s.livingRealm?.settlementStates) {
+          const changes = Array.isArray(eff.settlementDelta) ? eff.settlementDelta : [eff.settlementDelta];
+          for (const change of changes) {
+            const settlement = change?.id ? s.livingRealm.settlementStates[change.id] : null;
+            if (!settlement) continue;
+            for (const field of ['unrest', 'scarcityLevel', 'garrisonReadiness']) {
+              if (Number.isFinite(Number(change[field]))) settlement[field] = Math.max(0, Math.min(100, Number(settlement[field] || 0) + Number(change[field])));
+            }
+          }
+        }
+        if (eff.routeDelta && s.livingRealm?.tradeRoutes) {
+          const route = s.livingRealm.tradeRoutes.find(item => item?.id === eff.routeDelta.id);
+          if (route) {
+            route.currentFlowRatio = Math.max(0, Math.min(1, Number(((route.currentFlowRatio ?? 1) + Number(eff.routeDelta.flowRatioDelta || 0)).toFixed(3))));
+            if (route.currentFlowRatio >= 0.72 && (route.status === 'disrupted' || route.status === 'blockaded')) route.status = 'open';
+          }
+        }
+        if (eff.siegeDelta && s.logistics?.activeSieges) {
+          const siege = Array.isArray(s.logistics.activeSieges)
+            ? s.logistics.activeSieges.find(item => item && (item.settlementId || item.id) === eff.siegeDelta.settlementId)
+            : s.logistics.activeSieges[eff.siegeDelta.settlementId];
+          if (siege) {
+            if (Number.isFinite(Number(eff.siegeDelta.wallIntegrityPct))) siege.wallIntegrityPct = Math.max(0, Math.min(100, Number(siege.wallIntegrityPct ?? 100) + Number(eff.siegeDelta.wallIntegrityPct)));
+            if (Number.isFinite(Number(eff.siegeDelta.defenderGranaryDays))) siege.defenderGranaryDays = Math.max(0, Number(siege.defenderGranaryDays || 0) + Number(eff.siegeDelta.defenderGranaryDays));
+            if (Number.isFinite(Number(eff.siegeDelta.attackerSupplyDays))) siege.attackerSupplyDays = Math.max(0, Number(siege.attackerSupplyDays || 0) + Number(eff.siegeDelta.attackerSupplyDays));
+            if (Number.isFinite(Number(eff.siegeDelta.parleyAttempts))) siege.parleyAttempts = Math.max(0, Number(siege.parleyAttempts || 0) + Number(eff.siegeDelta.parleyAttempts));
+          }
+        }
         if (eff.honour) s.morality.honour = Math.max(-100, Math.min(100, s.morality.honour + eff.honour));
         if (eff.legality) s.morality.legality = Math.max(-100, Math.min(100, s.morality.legality + eff.legality));
         if (eff.dread) s.morality.dread = Math.max(-100, Math.min(100, s.morality.dread + eff.dread));
@@ -1443,8 +1480,16 @@ export class GameSimulation {
         if (flagKey) {
           s.politics.storyFlags[flagKey] = true;
         }
-        s.politics.storyFlags[`${active.id}:${choice.id}`] = true;
-        s.politics.resolvedEventIds.push(active.id);
+        if (active.campaignEngine && active.recurrenceKey) {
+          s.politics.storyFlags[`campaign:${active.recurrenceKey}:${choice.id}`] = true;
+        } else {
+          s.politics.storyFlags[`${active.id}:${choice.id}`] = true;
+        }
+        if (active.campaignEngine) {
+          recordCampaignDilemmaResolution(s, active, choice.id, (s.meta.totalDaysElapsed || 0) + 1);
+        } else {
+          s.politics.resolvedEventIds.push(active.id);
+        }
         s.politics.lastEventDay = (s.meta.totalDaysElapsed || 0) + 1;
         s.politics.activeDilemma = null;
         feedback = eff.chronicle || `${active.title}: ${choice.label}`;
@@ -1832,11 +1877,13 @@ export class GameSimulation {
         this.emit('alert', { kind: 'dynasty', title: regencyTransition.message });
       }
       tickRegionalGeographyDaily(s, this.graph);
+      const ambientIncident = tickCampaignWorldEvents(s);
+      if (ambientIncident) this.logChronicle('World Development', ambientIncident.text);
       recalculateBudgetProjection(s.economy, s.logistics);
 
       // Dynamic Illustrated Royal Court & Frontier Dilemma trigger
       if (!s.politics.activeDilemma) {
-        const nextDilemma = pickNextTriggeredDilemma(s);
+        const nextDilemma = pickNextTriggeredDilemma(s) || pickNextCampaignDilemma(s);
         if (nextDilemma) {
           s.politics.activeDilemma = nextDilemma;
           s.meta.paused = true;
@@ -2828,6 +2875,7 @@ export class GameSimulation {
         }
       : { lastKnownSightings: {}, anomalies: [], omniscientMapDebug: false };
     if (parsed.livingRealm) this.state.livingRealm = parsed.livingRealm;
+    this.state.eventEcosystem = ensureCampaignEventState(parsed);
     const baseExpansion = createInitialWorldExpansionState(this.state.meta.seed, this.graph);
     if (parsed.worldExpansion && typeof parsed.worldExpansion === 'object') {
       this.state.worldExpansion = {
@@ -2852,7 +2900,9 @@ export class GameSimulation {
     if (Array.isArray(parsed.parties)) this.state.parties = parsed.parties;
     if (Array.isArray(parsed.quests)) this.state.quests = parsed.quests;
     if (Array.isArray(parsed.chronicleLog)) this.state.chronicleLog = parsed.chronicleLog;
-    if (Array.isArray(parsed.worldEvents)) this.state.worldEvents = parsed.worldEvents;
+    this.state.worldEvents = Array.isArray(parsed.worldEvents)
+      ? parsed.worldEvents.slice(0, CAMPAIGN_WORLD_EVENT_LIMIT)
+      : [];
     if (typeof parsed.tutorialStep === 'number') this.state.tutorialStep = parsed.tutorialStep;
 
     // Restore deterministic RNG stream position

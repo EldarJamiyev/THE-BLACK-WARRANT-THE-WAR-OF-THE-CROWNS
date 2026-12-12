@@ -1,0 +1,1009 @@
+/**
+ * Living campaign event ecosystem.
+ *
+ * This module extends the existing Royal Court & Frontier Dilemma Engine with
+ * evidence-driven recurring incidents and procedural, replayable dilemmas.
+ * It deliberately stores bounded history and finite cooldown indexes: campaign
+ * duration does not increase the cost of event selection or retained event data.
+ */
+import { formatChoiceEffectsPreview } from './events-deck.js';
+
+export const CAMPAIGN_EVENT_HISTORY_LIMIT = 240;
+export const CAMPAIGN_WORLD_EVENT_LIMIT = 240;
+
+const clamp = (value, min, max) => Math.max(min, Math.min(max, Number(value) || 0));
+const EVALUATION_CACHE = new WeakMap();
+function memoized(state, key, compute) {
+  if (!state || typeof state !== 'object') return compute();
+  let cache = EVALUATION_CACHE.get(state);
+  if (!cache) { cache = new Map(); EVALUATION_CACHE.set(state, cache); }
+  if (cache.has(key)) return cache.get(key);
+  const value = compute();
+  cache.set(key, value);
+  return value;
+}
+function clearEvaluationCache(state) {
+  if (state && typeof state === 'object') EVALUATION_CACHE.delete(state);
+}
+const currentDay = state => Math.max(1, Math.floor(Number(state?.meta?.totalDaysElapsed || 0)) + 1);
+const entries = value => value && typeof value === 'object' ? Object.entries(value) : [];
+
+function stableHash(value) {
+  let hash = 2166136261;
+  const text = String(value);
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+function stableOrder(state, day, key) {
+  return stableHash(String(state?.meta?.seed || 0) + ':' + day + ':' + key);
+}
+
+function ensureArray(owner, key) {
+  if (!Array.isArray(owner[key])) owner[key] = [];
+  return owner[key];
+}
+
+export function createInitialCampaignEventState() {
+  return {
+    version: 1,
+    nextSerial: 1,
+    lastIncidentDay: 0,
+    lastDilemmaDay: 0,
+    cooldowns: {},
+    history: [],
+    totals: { incidents: 0, dilemmasTriggered: 0, dilemmasResolved: 0 }
+  };
+}
+
+export function ensureCampaignEventState(state) {
+  if (!state || typeof state !== 'object') return createInitialCampaignEventState();
+  if (!state.eventEcosystem || typeof state.eventEcosystem !== 'object') {
+    state.eventEcosystem = createInitialCampaignEventState();
+  }
+  const ecosystem = state.eventEcosystem;
+  ecosystem.version = 1;
+  ecosystem.nextSerial = Math.max(1, Math.floor(Number(ecosystem.nextSerial) || 1));
+  ecosystem.lastIncidentDay = Math.max(0, Math.floor(Number(ecosystem.lastIncidentDay) || 0));
+  ecosystem.lastDilemmaDay = Math.max(0, Math.floor(Number(ecosystem.lastDilemmaDay) || 0));
+  ecosystem.cooldowns = ecosystem.cooldowns && typeof ecosystem.cooldowns === 'object' && !Array.isArray(ecosystem.cooldowns)
+    ? ecosystem.cooldowns
+    : {};
+  ecosystem.history = Array.isArray(ecosystem.history)
+    ? ecosystem.history.slice(0, CAMPAIGN_EVENT_HISTORY_LIMIT)
+    : [];
+  ecosystem.totals = {
+    incidents: Math.max(0, Number(ecosystem.totals?.incidents) || 0),
+    dilemmasTriggered: Math.max(0, Number(ecosystem.totals?.dilemmasTriggered) || 0),
+    dilemmasResolved: Math.max(0, Number(ecosystem.totals?.dilemmasResolved) || 0)
+  };
+  return ecosystem;
+}
+
+function pushBounded(array, item, limit = CAMPAIGN_EVENT_HISTORY_LIMIT) {
+  array.unshift(item);
+  if (array.length > limit) array.length = limit;
+}
+
+function getSettlements(state) {
+  return memoized(state, 'settlements', () => entries(state?.livingRealm?.settlementStates).map(([id, value]) => ({ id, ...(value || {}) })));
+}
+
+function worstSettlement(state, field, threshold) {
+  return memoized(state, 'worst-settlement:' + field + ':' + threshold, () => getSettlements(state)
+    .filter(settlement => Number(settlement[field] || 0) >= threshold)
+    .sort((a, b) => Number(b[field] || 0) - Number(a[field] || 0))[0] || null);
+}
+
+function disruptedRoutes(state) {
+  return memoized(state, 'disrupted-routes', () => (state?.livingRealm?.tradeRoutes || []).filter(route =>
+    route && (route.status === 'blockaded' || route.status === 'disrupted' || Number(route.currentFlowRatio ?? 1) < 0.72)
+  ));
+}
+
+function activeSieges(state) {
+  return memoized(state, 'active-sieges', () => {
+    const source = state?.logistics?.activeSieges;
+    if (Array.isArray(source)) return source.filter(siege => siege && siege.status !== 'lifted' && siege.status !== 'resolved');
+    return entries(source).map(([id, siege]) => ({ settlementId: id, ...(siege || {}) }))
+      .filter(siege => siege && siege.status !== 'lifted' && siege.status !== 'resolved');
+  });
+}
+
+function ambitiousAgent(state) {
+  return memoized(state, 'ambitious-agent', () => Object.values(state?.livingRealm?.npcAgents || {})
+    .filter(agent => agent && Number(agent.traitVector?.ambition ?? 0) >= 72)
+    .map(agent => ({
+      ...agent,
+      ambition: Number(agent.traitVector?.ambition || 0),
+      highestGoal: (agent.goalStack || []).slice().sort((a, b) => Number(b.weight || 0) - Number(a.weight || 0))[0] || null
+    }))
+    .sort((a, b) => b.ambition - a.ambition)[0] || null);
+}
+
+function recentAgentAction(state) {
+  return memoized(state, 'recent-agent-action', () => {
+    const day = currentDay(state);
+    return Object.values(state?.livingRealm?.npcAgents || {})
+      .filter(agent => agent && agent.lastActionType && day - Number(agent.lastActionDay || 0) <= 3 && day >= Number(agent.lastActionDay || 0))
+      .sort((a, b) => Number(b.lastActionDay || 0) - Number(a.lastActionDay || 0))[0] || null;
+  });
+}
+
+function weakestElector(state) {
+  return memoized(state, 'weakest-elector', () => (state?.politics?.electors || [])
+    .filter(elector => elector && elector.id)
+    .slice()
+    .sort((a, b) => Number(a.eldarSupport ?? 50) - Number(b.eldarSupport ?? 50))[0] || null);
+}
+
+function weakestPolity(state) {
+  return memoized(state, 'weakest-polity', () => entries(state?.livingRealm?.polityPolitics)
+    .map(([id, polity]) => ({ id, ...(polity || {}) }))
+    .filter(polity => polity.id !== 'garamov_domain')
+    .sort((a, b) => Number(b.warExhaustion || 0) - Number(a.warExhaustion || 0))[0] || null);
+}
+
+function npcName(agent) {
+  return agent?.name || agent?.displayName || agent?.id || 'the petitioner';
+}
+
+function choice(id, label, effects) {
+  return {
+    id,
+    label,
+    effects,
+    preview: formatChoiceEffectsPreview(effects)
+  };
+}
+
+function settlementEffect(settlement, deltas) {
+  return settlement ? { settlementDelta: { id: settlement.id, ...deltas } } : {};
+}
+
+/**
+ * The templates are procedural archetypes, not fake content-count entries.
+ * Each one requires a live, inspectable campaign condition and composes its
+ * copy, target, choices and effects from the current authoritative state.
+ */
+export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
+  {
+    key: 'granary_pressure', domain: 'economic', priority: 120, cooldownDays: 90,
+    inspect(state) {
+      const stores = Number(state?.economy?.grainStoresT || 0);
+      const cap = Math.max(1, Number(state?.economy?.grainCapacityT || 1));
+      const routes = disruptedRoutes(state);
+      const settlement = worstSettlement(state, 'scarcityLevel', 22);
+      if (!(stores / cap < 0.62 || (routes.length && stores / cap < 0.82) || settlement)) return null;
+      return { bucket: 'grain_' + Math.floor(stores / 250) + '_routes_' + routes.length + (settlement ? '_' + settlement.id : ''), stores, cap, routes, settlement };
+    },
+    build(state, facts) {
+      const route = facts.routes[0];
+      const settlement = facts.settlement;
+      const cost = Math.min(900, Math.max(0, Math.round(Math.max(0, 1500 - facts.stores) * 0.45)));
+      const reserveRelease = Math.min(90, Math.max(0, facts.stores));
+      const reserveChoice = reserveRelease >= 10
+        ? choice('open_domain_reserves', 'Release ' + Math.round(reserveRelease) + ' tonnes from the domain reserve to distressed parishes', { grainStoresT: -reserveRelease, mercy: 8, honour: 4, ...settlementEffect(settlement, { scarcityLevel: -10, unrest: -5 }) })
+        : choice('commission_small_import', 'Commission a small emergency relief shipment', { treasurySM: -Math.min(180, Math.max(0, Number(state?.economy?.treasurySM || 0))), pendingGrainImportsT: 30, mercy: 4, honour: 2, ...settlementEffect(settlement, { scarcityLevel: -5 }) });
+      return {
+        title: 'A Deficit in the Winter Granary Ledgers',
+        category: 'Economic & Social Stability',
+        summary: 'The current stores stand at ' + Math.round(facts.stores).toLocaleString() + ' t of ' + Math.round(facts.cap).toLocaleString() + ' t capacity.' +
+          (route ? ' ' + (route.name || route.id) + ' is ' + route.status + ' at ' + Math.round(Number(route.currentFlowRatio ?? 1) * 100) + '% flow.' : '') +
+          (settlement ? ' ' + (settlement.name || settlement.id) + ' reports scarcity at ' + Math.round(settlement.scarcityLevel || 0) + '/100.' : ''),
+        choices: [
+          choice('secure_import_contract', 'Pay ' + cost.toLocaleString() + ' SM for an emergency grain contract', {
+            treasurySM: -cost, pendingGrainImportsT: 120, honour: 3, npcDelta: { id: 'elsbeth_goldmere', trust: 5, standing: 3 },
+            ...(route ? { routeDelta: { id: route.id, flowRatioDelta: 0.12 } } : {})
+          }),
+          reserveChoice,
+          choice('ration_by_charter', 'Enforce measured rationing under the winter charter', {
+            legality: 5, dread: 2, mercy: -4,
+            ...settlementEffect(settlement, { scarcityLevel: 4, unrest: 2 })
+          })
+        ]
+      };
+    }
+  },
+  {
+    key: 'treasury_liquidity', domain: 'economic', priority: 105, cooldownDays: 120,
+    inspect(state) {
+      const treasury = Number(state?.economy?.treasurySM || 0);
+      const polity = state?.livingRealm?.polityPolitics?.garamov_domain;
+      if (!(treasury < 4200 || Number(polity?.treasurySolvency ?? 100) < 32)) return null;
+      return { bucket: 'silver_' + Math.floor(treasury / 500), treasury, solvency: Number(polity?.treasurySolvency ?? 100) };
+    },
+    build(state, facts) {
+      return {
+        title: 'The Mint Cannot Meet Every Claim',
+        category: 'Treasury & Administration',
+        summary: 'The treasury holds ' + Math.round(facts.treasury).toLocaleString() + ' SM; the recorded domain solvency index is ' + Math.round(facts.solvency) + '/100. The chancery has submitted three measures.',
+        choices: [
+          choice('temporary_customs_levy', 'Apply a temporary customs levy to external caravans', { treasurySM: 650, legality: 3, mercy: -3 }),
+          choice('household_austerity', 'Reduce non-essential household expenditure', { treasurySM: 320, honour: 3, bannerMorale: -2 }),
+          choice('goldmere_credit', 'Request a documented short-term credit from Elsbeth of Goldmere', { treasurySM: 900, npcDelta: { id: 'elsbeth_goldmere', trust: 4, standing: 2 }, legality: 2 })
+        ]
+      };
+    }
+  },
+  {
+    key: 'settlement_unrest', domain: 'social', priority: 115, cooldownDays: 75,
+    inspect(state) {
+      const settlement = worstSettlement(state, 'unrest', 34);
+      if (!settlement) return null;
+      return { bucket: settlement.id + '_unrest_' + Math.floor(Number(settlement.unrest || 0) / 10), settlement };
+    },
+    build(state, facts) {
+      const settlement = facts.settlement;
+      const cost = Math.min(500, Math.max(100, Math.round(Number(settlement.population || 1000) / 20)));
+      return {
+        title: 'Petitions Gather at ' + (settlement.name || settlement.id),
+        category: 'Social Order & Local Governance',
+        summary: 'Local unrest has reached ' + Math.round(settlement.unrest || 0) + '/100 at ' + (settlement.name || settlement.id) +
+          '. Recorded scarcity is ' + Math.round(settlement.scarcityLevel || 0) + '/100. The local administration requests a sovereign ruling.',
+        choices: [
+          choice('fund_local_relief', 'Commit ' + cost + ' SM to targeted relief and public works', { treasurySM: -cost, mercy: 7, legality: 2, ...settlementEffect(settlement, { unrest: -12, scarcityLevel: -7 }) }),
+          choice('hold_public_hearing', 'Hear the petition under the Great Survey Register', { legality: 7, honour: 3, ...settlementEffect(settlement, { unrest: -6 }) }),
+          choice('impose_curfew', 'Authorize a temporary curfew and arrest warrants', { dread: 8, mercy: -7, legality: 2, ...settlementEffect(settlement, { unrest: 3, garrisonReadiness: 4 }) })
+        ]
+      };
+    }
+  },
+  {
+    key: 'frontier_siege', domain: 'military', priority: 118, cooldownDays: 45,
+    inspect(state) {
+      const siege = activeSieges(state)[0];
+      if (!siege) return null;
+      return { bucket: (siege.settlementId || siege.id || 'frontier') + '_wall_' + Math.floor(Number(siege.wallIntegrityPct ?? 100) / 20), siege };
+    },
+    build(state, facts) {
+      const siege = facts.siege;
+      const settlementId = siege.settlementId || siege.id;
+      return {
+        title: 'A Field Report from the ' + (siege.settlementName || settlementId || 'Frontier') + ' Siege Lines',
+        category: 'Military & Frontier',
+        summary: 'The active siege ledger records ' + (siege.settlementName || settlementId || 'an unnamed position') +
+          ', wall integrity ' + Math.round(Number(siege.wallIntegrityPct ?? 100)) + '% and defender reserves of ' +
+          Math.round(Number(siege.defenderGranaryDays ?? 0)) + ' days. The command tent awaits instruction.',
+        choices: [
+          choice('reinforce_siege_defences', 'Fund immediate repairs and reinforce the garrison', { treasurySM: -350, bannerMorale: 5, honour: 2, siegeDelta: { settlementId, wallIntegrityPct: 8, defenderGranaryDays: 2 } }),
+          choice('open_siege_parley', 'Offer a formal parley under witnessed terms', { legality: 5, honour: 4, siegeDelta: { settlementId, parleyAttempts: 1 } }),
+          choice('disrupt_besieger_supply', 'Commit scouts to disrupt the besieger supply train', { treasurySM: -120, dread: 4, skillPoints: 1, siegeDelta: { settlementId, attackerSupplyDays: -2 } })
+        ]
+      };
+    }
+  },
+  {
+    key: 'trade_route_disruption', domain: 'economic', priority: 110, cooldownDays: 60,
+    inspect(state) {
+      const route = disruptedRoutes(state)[0];
+      if (!route) return null;
+      return { bucket: route.id + '_' + route.status + '_' + Math.floor(Number(route.currentFlowRatio ?? 1) * 10), route };
+    },
+    build(state, facts) {
+      const route = facts.route;
+      return {
+        title: 'Merchants Refuse the ' + (route.name || route.id) + ' Road',
+        category: 'Trade & Infrastructure',
+        summary: 'The living trade ledger records ' + (route.name || route.id) + ' as ' + route.status +
+          ' with ' + Math.round(Number(route.currentFlowRatio ?? 1) * 100) + '% of normal flow. Caravans are not reaching their recorded destinations at the expected rate.',
+        choices: [
+          choice('escort_trade_corridor', 'Pay for a protected convoy and reopen movement', { treasurySM: -240, honour: 4, routeDelta: { id: route.id, flowRatioDelta: 0.24 } }),
+          choice('charter_alternate_route', 'Charter an alternate corridor at additional cost', { treasurySM: -380, legality: 4, routeDelta: { id: route.id, flowRatioDelta: 0.14 } }),
+          choice('suspend_foreign_traffic', 'Suspend foreign traffic until the road is secured', { legality: 5, mercy: -2, routeDelta: { id: route.id, flowRatioDelta: -0.04 } })
+        ]
+      };
+    }
+  },
+  {
+    key: 'elector_alignment', domain: 'political', priority: 82, cooldownDays: 150,
+    inspect(state) {
+      const elector = weakestElector(state);
+      if (!elector || Number(elector.eldarSupport ?? 50) > 38) return null;
+      return { bucket: elector.id + '_support_' + Math.floor(Number(elector.eldarSupport ?? 50) / 10), elector };
+    },
+    build(state, facts) {
+      const elector = facts.elector;
+      const support = Math.round(Number(elector.eldarSupport ?? 50));
+      return {
+        title: 'An Elector’s Confidence Has Fallen',
+        category: 'High Throne & Elector Diplomacy',
+        summary: (elector.name || elector.id) + ' records only ' + support + '/100 support for Eldar. The court can pursue a lawful concession, personal audience or public pressure.',
+        choices: [
+          choice('lawful_elector_concession', 'Offer a written concession under the Continental Compact', { treasurySM: -300, legality: 5, boostElectorId: elector.id, npcDelta: elector.characterId ? { id: elector.characterId, trust: 5, standing: 4 } : undefined }),
+          choice('private_elector_audience', 'Request a private audience and answer the elector’s stated objections', { honour: 4, mercy: 2, boostElectorId: elector.id, npcDelta: elector.characterId ? { id: elector.characterId, trust: 7, standing: 2 } : undefined }),
+          choice('publish_sovereign_muster', 'Publish the Black Banner readiness register as a warning', { dread: 6, bannerMorale: 4, npcDelta: elector.characterId ? { id: elector.characterId, trust: -5, deterrence: 6 } : undefined })
+        ]
+      };
+    }
+  },
+  {
+    key: 'npc_ambition_petition', domain: 'personal', priority: 72, cooldownDays: 100,
+    inspect(state) {
+      const agent = ambitiousAgent(state);
+      if (!agent || !agent.highestGoal || Number(agent.lastActionDay || 0) > currentDay(state)) return null;
+      return { bucket: agent.id + '_' + agent.highestGoal.id, agent };
+    },
+    build(state, facts) {
+      const agent = facts.agent;
+      const name = npcName(agent);
+      const goal = String(agent.highestGoal?.id || 'private ambition').replace(/_/g, ' ');
+      return {
+        title: name + ' Seeks a Greater Place at Court',
+        category: 'Character Ambition & Court Politics',
+        summary: name + ' has an ambition score of ' + agent.ambition + '/100 and a recorded priority of ' + goal +
+          '. Their current rank, relationships and campaign position make this petition consequential.',
+        choices: [
+          choice('grant_measured_office', 'Grant a measured office with explicit limits', { honour: 2, legality: 3, npcDelta: { id: agent.id, trust: 7, standing: 5 } }),
+          choice('demand_service_first', 'Require a demonstrated service before advancement', { legality: 5, npcDelta: { id: agent.id, trust: -2, standing: 4, deterrence: 2 } }),
+          choice('deny_court_access', 'Deny the petition and restrict access to the sovereign chamber', { dread: 5, npcDelta: { id: agent.id, trust: -8, standing: -3, deterrence: 4 } })
+        ]
+      };
+    }
+  },
+  {
+    key: 'npc_action_consequence', domain: 'personal', priority: 68, cooldownDays: 55,
+    inspect(state) {
+      const agent = recentAgentAction(state);
+      if (!agent) return null;
+      return { bucket: agent.id + '_' + agent.lastActionType + '_' + Number(agent.lastActionDay || 0), agent };
+    },
+    build(state, facts) {
+      const agent = facts.agent;
+      const name = npcName(agent);
+      const action = String(agent.lastActionType).replace(/_/g, ' ').toLowerCase();
+      return {
+        title: name + ' Acts Without Waiting for the High Court',
+        category: 'Autonomous Character Decisions',
+        summary: 'The autonomous realm record shows ' + name + ' completed ' + action + ' on campaign day ' + Number(agent.lastActionDay || 0) +
+          '. Their action history and current relationships are now part of the court’s decision.',
+        choices: [
+          choice('ratify_npc_action', 'Ratify the action and recognize the initiative', { honour: 3, npcDelta: { id: agent.id, trust: 6, standing: 5 } }),
+          choice('review_npc_action', 'Order a formal review before granting recognition', { legality: 5, npcDelta: { id: agent.id, trust: 1, standing: 2 } }),
+          choice('reprimand_npc_action', 'Reprimand the character for acting beyond their remit', { dread: 3, legality: 2, npcDelta: { id: agent.id, trust: -7, standing: -4 } })
+        ]
+      };
+    }
+  },
+  {
+    key: 'banner_morale', domain: 'military', priority: 88, cooldownDays: 80,
+    inspect(state) {
+      const morale = Number(state?.logistics?.blackBanner?.morale ?? 100);
+      if (morale >= 48) return null;
+      return { bucket: 'morale_' + Math.floor(morale / 10), morale };
+    },
+    build(state, facts) {
+      return {
+        title: 'The Black Banner’s Muster Is Uneasy',
+        category: 'Military & Household',
+        summary: 'The Black Banner morale ledger stands at ' + Math.round(facts.morale) + '/100. Quartermasters report that the companies require a decision before the next muster.',
+        choices: [
+          choice('pay_rations_and_arrears', 'Pay arrears and issue the recorded winter ration allowance', { treasurySM: -420, bannerMorale: 10, honour: 3 }),
+          choice('hold_oath_muster', 'Hold an oath muster under the sovereign standard', { bannerMorale: 5, honour: 5, legality: 2 }),
+          choice('tighten_discipline', 'Enforce stricter discipline and additional watches', { bannerMorale: -2, dread: 5, legality: 4 })
+        ]
+      };
+    }
+  },
+  {
+    key: 'polity_war_exhaustion', domain: 'political', priority: 78, cooldownDays: 110,
+    inspect(state) {
+      const polity = weakestPolity(state);
+      if (!polity || Number(polity.warExhaustion || 0) < 55) return null;
+      return { bucket: polity.id + '_war_' + Math.floor(Number(polity.warExhaustion || 0) / 10), polity };
+    },
+    build(state, facts) {
+      const polity = facts.polity;
+      return {
+        title: 'War Weariness Reaches ' + (polity.name || polity.id),
+        category: 'International Politics & War',
+        summary: (polity.name || polity.id) + ' has a recorded war-exhaustion index of ' + Math.round(polity.warExhaustion || 0) +
+          '/100 and legitimacy of ' + Math.round(polity.legitimacy ?? 50) + '/100. Its weakness changes the regional balance.',
+        choices: [
+          choice('offer_neutral_mediation', 'Offer neutral mediation through the Compact', { honour: 5, legality: 4, npcDelta: polity.rulerId ? { id: polity.rulerId, trust: 5, standing: 3 } : undefined }),
+          choice('secure_border_readiness', 'Increase frontier readiness while the rival realm is strained', { treasurySM: -180, bannerMorale: 4, dread: 2 }),
+          choice('negotiate_trade_access', 'Offer a trade concession in exchange for a non-aggression undertaking', { treasurySM: -240, mercy: 2, npcDelta: polity.rulerId ? { id: polity.rulerId, trust: 4, standing: 4 } : undefined })
+        ]
+      };
+    }
+  },
+  {
+    key: 'religious_legitimacy', domain: 'political', priority: 66, cooldownDays: 160,
+    inspect(state) {
+      const polity = state?.livingRealm?.polityPolitics?.lumenhold;
+      if (!polity || Number(polity.legitimacy ?? 100) >= 48) return null;
+      return { bucket: 'lumenhold_legitimacy_' + Math.floor(Number(polity.legitimacy || 0) / 10), legitimacy: Number(polity.legitimacy || 0) };
+    },
+    build(state, facts) {
+      return {
+        title: 'The First Light Questions the Crowns',
+        category: 'Ecclesiastical Politics',
+        summary: 'Lumenhold’s recorded legitimacy has fallen to ' + Math.round(facts.legitimacy) + '/100. The Church’s political standing may influence the next recognition dispute.',
+        choices: [
+          choice('fund_lumenhold_relief', 'Fund relief and repairs under ecclesiastical witnesses', { treasurySM: -260, mercy: 5, honour: 3, npcDelta: { id: 'aurelian_ix', trust: 5, standing: 3 } }),
+          choice('affirm_compact_law', 'Require the Church to recognize the Continental Compact', { legality: 7, honour: 2, npcDelta: { id: 'aurelian_ix', trust: -3, standing: 4 } }),
+          choice('seek_private_concord', 'Seek a private concord with Pontiff-King Aurelian IX', { mercy: 3, honour: 4, npcDelta: { id: 'aurelian_ix', trust: 7, standing: 4 } })
+        ]
+      };
+    }
+  },
+  {
+    key: 'dynastic_relationship', domain: 'personal', priority: 74, cooldownDays: 130,
+    inspect(state) {
+      const candidates = entries(state?.npcMemories)
+        .map(([id, memory]) => ({ id, ...(memory || {}) }))
+        .filter(memory => memory.id !== 'eldar_garamov' && Number(memory.trust ?? 50) <= 28 && Number(memory.interactions ?? 0) > 0)
+        .sort((a, b) => Number(a.trust ?? 50) - Number(b.trust ?? 50));
+      const memory = candidates[0];
+      if (!memory) return null;
+      return { bucket: memory.id + '_trust_' + Math.floor(Number(memory.trust || 0) / 10), memory };
+    },
+    build(state, facts) {
+      const memory = facts.memory;
+      const name = String(memory.id).replace(/_/g, ' ');
+      return {
+        title: 'A Strained Bond Demands a Sovereign Answer',
+        category: 'Dynasty & Personal Relationships',
+        summary: name + ' has a recorded trust level of ' + Math.round(memory.trust || 0) + '/100 after ' +
+          Math.round(memory.interactions || 0) + ' interactions. Earlier decisions have not been forgotten.',
+        choices: [
+          choice('offer_personal_reconciliation', 'Offer a private reconciliation backed by a concrete promise', { honour: 4, mercy: 4, npcDelta: { id: memory.id, trust: 10, standing: 2 } }),
+          choice('seek_witnessed_mediation', 'Invite a trusted household witness to mediate', { legality: 4, npcDelta: { id: memory.id, trust: 5, standing: 3 } }),
+          choice('accept_the_rift', 'Accept the estrangement and protect the sovereign household', { dread: 3, npcDelta: { id: memory.id, trust: -2, deterrence: 5 } })
+        ]
+      };
+    }
+  },
+  {
+    key: 'harvest_surplus', domain: 'economic', priority: 40, cooldownDays: 180,
+    inspect(state) {
+      const stores = Number(state?.economy?.grainStoresT || 0);
+      const cap = Math.max(1, Number(state?.economy?.grainCapacityT || 1));
+      const price = Number(state?.economy?.marketHistory?.goldmereGrainPrice || 0);
+      if (!(stores / cap >= 0.9 && Number(state?.economy?.treasurySM || 0) >= 12000)) return null;
+      return { bucket: 'surplus_' + Math.floor(stores / cap * 10) + '_price_' + Math.floor(price / 5), stores, cap, price };
+    },
+    build(state, facts) {
+      return {
+        title: 'The Granaries Hold a Marketable Surplus',
+        category: 'Trade & Stewardship',
+        summary: 'Recorded grain reserves are ' + Math.round(facts.stores).toLocaleString() + ' t of ' + Math.round(facts.cap).toLocaleString() +
+          ' t capacity; the Goldmere benchmark is ' + Math.round(facts.price) + ' SM/t. The surplus can be held, traded or used for relief.',
+        choices: [
+          choice('charter_surplus_export', 'Charter a measured export to Goldmere', { treasurySM: 520, honour: 3, npcDelta: { id: 'elsbeth_goldmere', trust: 4, standing: 3 } }),
+          choice('retain_strategic_reserve', 'Retain the surplus for the next winter', { legality: 3, honour: 2, bannerMorale: 2 }),
+          choice('relieve_neighbouring_parishes', 'Release 100 tonnes to distressed neighbouring parishes', { grainStoresT: -100, mercy: 7, honour: 3 })
+        ]
+      };
+    }
+  },
+  {
+    key: 'secure_trade_opportunity', domain: 'economic', priority: 35, cooldownDays: 210,
+    inspect(state) {
+      const routes = state?.livingRealm?.tradeRoutes || [];
+      const route = routes.find(r => r && r.status === 'open' && Number(r.currentFlowRatio ?? 1) >= 0.95);
+      const treasury = Number(state?.economy?.treasurySM || 0);
+      if (!route || treasury < 18000) return null;
+      return { bucket: route.id + '_flow_' + Math.floor(Number(route.currentFlowRatio ?? 1) * 10), route };
+    },
+    build(state, facts) {
+      const route = facts.route;
+      return {
+        title: 'A Reliable Corridor Invites a Long Charter',
+        category: 'Trade & Infrastructure',
+        summary: (route.name || route.id) + ' is open at ' + Math.round(Number(route.currentFlowRatio ?? 1) * 100) +
+          '% flow. The treasury can finance a durable commercial agreement without compromising current reserves.',
+        choices: [
+          choice('sign_long_trade_charter', 'Sign a long-term merchant charter', { treasurySM: -700, legality: 6, honour: 3, routeDelta: { id: route.id, flowRatioDelta: 0.03 } }),
+          choice('reserve_corridor_for_grain', 'Reserve priority passage for food and essential cargo', { legality: 5, mercy: 3, routeDelta: { id: route.id, flowRatioDelta: 0.05 } }),
+          choice('collect_charter_fees', 'Collect a lawful charter fee from foreign merchants', { treasurySM: 420, legality: 2, mercy: -1 })
+        ]
+      };
+    }
+  },
+  {
+    key: 'frontier_settlement_scarcity', domain: 'social', priority: 92, cooldownDays: 90,
+    inspect(state) {
+      const settlement = worstSettlement(state, 'scarcityLevel', 38);
+      if (!settlement) return null;
+      return { bucket: settlement.id + '_scarcity_' + Math.floor(Number(settlement.scarcityLevel || 0) / 10), settlement };
+    },
+    build(state, facts) {
+      const settlement = facts.settlement;
+      const available = Math.min(60, Math.max(0, Number(state?.economy?.grainStoresT || 0)));
+      const reliefChoice = available >= 10
+        ? choice('dispatch_food_relief', 'Dispatch ' + Math.round(available) + ' tonnes from available stores', { grainStoresT: -available, mercy: 6, honour: 2, ...settlementEffect(settlement, { scarcityLevel: -12, unrest: -5 }) })
+        : choice('purchase_emergency_relief', 'Purchase an emergency relief shipment', { treasurySM: -Math.min(200, Math.max(0, Number(state?.economy?.treasurySM || 0))), pendingGrainImportsT: 30, mercy: 5, honour: 2, ...settlementEffect(settlement, { scarcityLevel: -6, unrest: -3 }) });
+      return {
+        title: 'The Stores at ' + (settlement.name || settlement.id) + ' Are Thinning',
+        category: 'Settlement & Population',
+        summary: (settlement.name || settlement.id) + ' records scarcity at ' + Math.round(settlement.scarcityLevel || 0) +
+          '/100 and local population of ' + Math.round(settlement.population || 0).toLocaleString() +
+          '. The report is based on the settlement ledger, not a random seasonal event.',
+        choices: [
+          reliefChoice,
+          choice('buy_local_supplies', 'Purchase additional supplies for the settlement', { treasurySM: -300, pendingGrainImportsT: 40, legality: 2, ...settlementEffect(settlement, { scarcityLevel: -8 }) }),
+          choice('protect_existing_stocks', 'Protect the remaining stores and investigate losses', { legality: 5, dread: 3, ...settlementEffect(settlement, { scarcityLevel: -2, unrest: 1 }) })
+        ]
+      };
+    }
+  },
+  {
+    key: 'war_frontier_readiness', domain: 'military', priority: 86, cooldownDays: 100,
+    inspect(state) {
+      const forces = state?.logistics?.domainForces || {};
+      const readiness = Number(forces.readiness ?? forces.musterReadiness ?? 100);
+      const reservists = Number(forces.reservistsCalled || 0);
+      if (!(readiness < 42 || reservists > 0 && readiness < 58)) return null;
+      return { bucket: 'readiness_' + Math.floor(readiness / 10) + '_reservists_' + Math.floor(reservists / 25), readiness, reservists };
+    },
+    build(state, facts) {
+      return {
+        title: 'The Domain Forces Require Reorganization',
+        category: 'Military Administration',
+        summary: 'Domain force readiness is recorded at ' + Math.round(facts.readiness) + '/100 with ' +
+          Math.round(facts.reservists).toLocaleString() + ' reservists currently called. Commanders request a sustainable order.',
+        choices: [
+          choice('fund_readiness_repair', 'Fund equipment repair and paid readiness drills', { treasurySM: -460, bannerMorale: 4, honour: 2 }),
+          choice('rotate_frontier_companies', 'Rotate companies away from prolonged field duty', { mercy: 3, bannerMorale: 3, legality: 2 }),
+          choice('maintain_current_posture', 'Maintain the present posture and prioritize the frontier', { dread: 3, bannerMorale: -1, legality: 3 })
+        ]
+      };
+    }
+  },
+  {
+    key: 'intelligence_dispatch', domain: 'political', priority: 64, cooldownDays: 65,
+    inspect(state) {
+      const pending = state?.livingRealm?.pendingDispatches || [];
+      const anomalies = state?.intelligence?.anomalies || [];
+      const unresolved = anomalies.find(item => item && item.resolved !== true);
+      const dispatch = pending.find(item => item && item.kind && item.payload?.summary);
+      if (!unresolved && !dispatch) return null;
+      const subject = unresolved?.id || dispatch?.payload?.eventId || dispatch?.npcId || 'courier';
+      return { bucket: String(subject) + '_dispatch', unresolved, dispatch };
+    },
+    build(state, facts) {
+      const evidence = facts.unresolved || facts.dispatch?.payload || {};
+      const summary = evidence.summary || evidence.title || 'A physical dispatch remains unresolved in the intelligence ledger.';
+      return {
+        title: 'The Intelligence Office Requests a Decision',
+        category: 'Espionage & Information',
+        summary: String(summary) + ' The item is present in the campaign’s actual dispatch or anomaly records; its source and verification state remain attached to that record.',
+        choices: [
+          choice('commission_verification', 'Commission independent verification', { treasurySM: -180, legality: 5, skillPoints: 1 }),
+          choice('protect_source', 'Protect the source and restrict circulation', { legality: 3, dread: 2, honour: 2 }),
+          choice('publish_caveated_warning', 'Issue a caveated warning without claiming certainty', { honour: 3, mercy: 2, legality: 2 })
+        ]
+      };
+    }
+  },
+  {
+    key: 'administrative_debt', domain: 'economic', priority: 90, cooldownDays: 140,
+    inspect(state) {
+      const debt = Number(state?.economy?.debtSM || state?.economy?.outstandingDebtSM || 0);
+      if (debt < 2500) return null;
+      return { bucket: 'debt_' + Math.floor(debt / 1000), debt };
+    },
+    build(state, facts) {
+      return {
+        title: 'The Chancery Presents the Outstanding Debt Roll',
+        category: 'Treasury & Public Administration',
+        summary: 'Outstanding debt is recorded at ' + Math.round(facts.debt).toLocaleString() +
+          ' SM. The administration must choose between repayment discipline, creditor negotiation and temporary revenue measures.',
+        choices: [
+          choice('repay_debt_reserves', 'Commit available reserves to debt repayment', { treasurySM: -Math.min(650, Math.max(100, Math.round(facts.debt * 0.12))), legality: 5, honour: 3 }),
+          choice('negotiate_credit_terms', 'Negotiate revised terms with the recorded creditors', { legality: 3, mercy: 2, honour: 2 }),
+          choice('raise_temporary_revenue', 'Raise a temporary, published revenue measure', { treasurySM: 360, legality: 2, mercy: -2 })
+        ]
+      };
+    }
+  },
+  {
+    key: 'npc_relationship_reckoning', domain: 'personal', priority: 58, cooldownDays: 180,
+    inspect(state) {
+      const agents = Object.values(state?.livingRealm?.npcAgents || {});
+      const candidate = agents
+        .map(agent => ({ agent, relation: state?.npcMemories?.[agent?.id] }))
+        .filter(x => x.agent && x.relation && Number(x.relation.trust ?? 50) <= 35 && Number(x.relation.interactions || 0) >= 2)
+        .sort((a, b) => Number(a.relation.trust || 50) - Number(b.relation.trust || 50))[0];
+      if (!candidate) return null;
+      return { bucket: candidate.agent.id + '_relationship_' + Math.floor(Number(candidate.relation.trust || 0) / 10), ...candidate };
+    },
+    build(state, facts) {
+      const name = npcName(facts.agent);
+      return {
+        title: name + ' Remembers the Earlier Dispute',
+        category: 'Personal Consequences & NPC Memory',
+        summary: name + ' has ' + Number(facts.relation.interactions || 0) +
+          ' recorded interactions and trust ' + Math.round(facts.relation.trust || 0) +
+          '/100. The current grievance is a consequence of prior campaign decisions.',
+        choices: [
+          choice('acknowledge_prior_harm', 'Acknowledge the earlier harm and offer restitution', { treasurySM: -160, mercy: 5, npcDelta: { id: facts.agent.id, trust: 9, standing: 2 } }),
+          choice('appoint_neutral_witness', 'Appoint a neutral witness to review the grievance', { legality: 5, honour: 2, npcDelta: { id: facts.agent.id, trust: 3, standing: 3 } }),
+          choice('refuse_reopening_dispute', 'Refuse to reopen the matter', { dread: 3, npcDelta: { id: facts.agent.id, trust: -5, deterrence: 3 } })
+        ]
+      };
+    }
+  },
+  {
+    key: 'regional_legitimacy', domain: 'political', priority: 70, cooldownDays: 125,
+    inspect(state) {
+      const polities = entries(state?.livingRealm?.polityPolitics)
+        .map(([id, polity]) => ({ id, ...(polity || {}) }))
+        .filter(polity => polity.id !== 'garamov_domain' && Number(polity.legitimacy ?? 100) < 42)
+        .sort((a, b) => Number(a.legitimacy || 0) - Number(b.legitimacy || 0));
+      const polity = polities[0];
+      if (!polity) return null;
+      return { bucket: polity.id + '_legitimacy_' + Math.floor(Number(polity.legitimacy || 0) / 10), polity };
+    },
+    build(state, facts) {
+      const polity = facts.polity;
+      return {
+        title: 'A Neighbouring Crown Faces a Legitimacy Dispute',
+        category: 'International Politics & Succession',
+        summary: (polity.name || polity.id) + ' has a recorded legitimacy index of ' + Math.round(polity.legitimacy || 0) +
+          '/100 and conspiracy pressure of ' + Math.round(polity.conspiracyPressure || 0) +
+          '/100. Its instability may alter the balance of the Seven Crowns.',
+        choices: [
+          choice('recognize_lawful_arbitration', 'Offer lawful arbitration under witnessed terms', { honour: 5, legality: 4, npcDelta: polity.rulerId ? { id: polity.rulerId, trust: 5, standing: 3 } : undefined }),
+          choice('secure_domain_neutrality', 'Issue a neutrality writ and secure the frontier', { legality: 5, bannerMorale: 2 }),
+          choice('support_opposition_pressure', 'Quietly support constitutional pressure against the ruler', { dread: 4, legality: -3, npcDelta: polity.rulerId ? { id: polity.rulerId, trust: -6, deterrence: 3 } : undefined })
+        ]
+      };
+    }
+  }
+
+  ,
+  {
+    key: 'curfew_aftermath', domain: 'social', priority: 89, cooldownDays: 150,
+    inspect(state) {
+      const day = currentDay(state);
+      const prior = (state?.eventEcosystem?.history || []).find(entry =>
+        entry?.key === 'settlement_unrest' && entry.status === 'resolved' && entry.choiceId === 'impose_curfew' &&
+        day - Number(entry.day || 0) >= 14 && day - Number(entry.day || 0) <= 120
+      );
+      const settlement = prior?.subjectId ? state?.livingRealm?.settlementStates?.[prior.subjectId] : null;
+      if (!prior || !settlement || Number(settlement.unrest || 0) < 20) return null;
+      return { bucket: prior.id + '_' + Math.floor(Number(settlement.unrest || 0) / 10), prior, settlement };
+    },
+    build(state, facts) {
+      const settlement = facts.settlement;
+      return {
+        title: 'The Curfew Has Not Settled ' + (settlement.name || settlement.id),
+        category: 'Branching Social Consequences',
+        summary: 'The earlier curfew order on day ' + facts.prior.day + ' did not end the dispute. ' +
+          (settlement.name || settlement.id) + ' still records unrest ' + Math.round(settlement.unrest || 0) +
+          '/100. The previous decision has created a second political obligation.',
+        choices: [
+          choice('lift_curfew_and_negotiate', 'Lift the curfew and reopen witnessed negotiations', { mercy: 7, honour: 3, legality: 2, ...settlementEffect(settlement, { unrest: -9 }) }),
+          choice('audit_curfew_costs', 'Audit arrests, losses and the local command record', { legality: 7, skillPoints: 1, ...settlementEffect(settlement, { unrest: -4 }) }),
+          choice('renew_emergency_enforcement', 'Renew emergency enforcement for another term', { dread: 6, mercy: -6, ...settlementEffect(settlement, { unrest: 3, garrisonReadiness: 3 }) })
+        ]
+      };
+    }
+  },
+  {
+    key: 'rationing_aftermath', domain: 'economic', priority: 87, cooldownDays: 145,
+    inspect(state) {
+      const day = currentDay(state);
+      const prior = (state?.eventEcosystem?.history || []).find(entry =>
+        entry?.key === 'granary_pressure' && entry.status === 'resolved' && entry.choiceId === 'ration_by_charter' &&
+        day - Number(entry.day || 0) >= 14 && day - Number(entry.day || 0) <= 120
+      );
+      const settlement = prior?.subjectId ? state?.livingRealm?.settlementStates?.[prior.subjectId] : worstSettlement(state, 'scarcityLevel', 25);
+      const grainStores = Number(state?.economy?.grainStoresT || 0);
+      if (!prior || !(grainStores < 1500 || Number(settlement?.scarcityLevel || 0) >= 25)) return null;
+      return { bucket: prior.id + '_grain_' + Math.floor(grainStores / 250), prior, settlement, grainStores };
+    },
+    build(state, facts) {
+      return {
+        title: 'The Ration Charter Comes Before the Court Again',
+        category: 'Branching Economic Consequences',
+        summary: 'The court chose rationing on day ' + facts.prior.day + '. Current stores are ' +
+          Math.round(facts.grainStores).toLocaleString() + ' t' +
+          (facts.settlement ? '; ' + (facts.settlement.name || facts.settlement.id) + ' still records scarcity ' + Math.round(facts.settlement.scarcityLevel || 0) + '/100.' : '.') +
+          ' The original order now requires review against current conditions.',
+        choices: [
+          choice('fund_ration_charter_relief', 'Fund targeted relief and review the ration schedule', { treasurySM: -180, mercy: 6, legality: 3, ...(facts.settlement ? settlementEffect(facts.settlement, { scarcityLevel: -8, unrest: -4 }) : {}) }),
+          choice('end_emergency_rationing', 'End emergency rationing and restore ordinary market access', { honour: 4, mercy: 5, legality: -1, ...(facts.settlement ? settlementEffect(facts.settlement, { unrest: -3 }) : {}) }),
+          choice('extend_ration_charter', 'Extend the charter with a published end date', { legality: 6, mercy: -2, ...(facts.settlement ? settlementEffect(facts.settlement, { scarcityLevel: 2 }) : {}) })
+        ]
+      };
+    }
+  },
+  {
+    key: 'office_grant_rivalry', domain: 'personal', priority: 76, cooldownDays: 170,
+    inspect(state) {
+      const day = currentDay(state);
+      const prior = (state?.eventEcosystem?.history || []).find(entry =>
+        entry?.key === 'npc_ambition_petition' && entry.status === 'resolved' && entry.choiceId === 'grant_measured_office' &&
+        day - Number(entry.day || 0) >= 21 && day - Number(entry.day || 0) <= 160
+      );
+      const agent = prior?.subjectId ? state?.livingRealm?.npcAgents?.[prior.subjectId] : null;
+      const memory = prior?.subjectId ? state?.npcMemories?.[prior.subjectId] : null;
+      if (!prior || !agent || Number(agent.traitVector?.ambition || 0) < 72) return null;
+      return { bucket: prior.id + '_ambition_' + Math.floor(Number(agent.traitVector?.ambition || 0) / 10), prior, agent, memory };
+    },
+    build(state, facts) {
+      const name = npcName(facts.agent);
+      return {
+        title: 'The New Office Has Drawn Rival Claims',
+        category: 'Branching Court & Character Consequences',
+        summary: name + ' received a measured office on day ' + facts.prior.day +
+          '. Their ambition remains ' + Number(facts.agent.traitVector?.ambition || 0) +
+          '/100' + (facts.memory ? ' and their current trust is ' + Math.round(facts.memory.trust ?? 50) + '/100.' : '.') +
+          ' Other court interests now challenge the appointment.',
+        choices: [
+          choice('confirm_office_and_set_bounds', 'Confirm the appointment with explicit limits and public duties', { legality: 5, honour: 2, npcDelta: { id: facts.agent.id, trust: 5, standing: 5 } }),
+          choice('commission_performance_review', 'Commission a witnessed review of the office-holder’s work', { legality: 7, npcDelta: { id: facts.agent.id, trust: 1, standing: 2 } }),
+          choice('revoke_office_after_review', 'Revoke the office after a formal review', { dread: 4, legality: 3, npcDelta: { id: facts.agent.id, trust: -8, standing: -5, deterrence: 3 } })
+        ]
+      };
+    }
+  }
+
+]);
+
+function isOnCooldown(ecosystem, key, day) {
+  return Number(ecosystem.cooldowns[key] || 0) > day;
+}
+
+function recentFingerprintExists(ecosystem, fingerprint, day, windowDays) {
+  return ecosystem.history.some(entry =>
+    entry && entry.fingerprint === fingerprint && day - Number(entry.day || 0) <= windowDays
+  );
+}
+
+export function evaluateCampaignEventCandidates(state) {
+  clearEvaluationCache(state);
+  const ecosystem = ensureCampaignEventState(state);
+  const day = currentDay(state);
+  const storyFlags = state?.politics?.storyFlags || {};
+  const candidates = [];
+  const recentFingerprints = new Map();
+  for (const entry of ecosystem.history) {
+    if (!entry?.fingerprint) continue;
+    const entryDay = Number(entry.day || 0);
+    if (day - entryDay > 45) continue;
+    const prior = recentFingerprints.get(entry.fingerprint);
+    if (prior === undefined || entryDay > prior) recentFingerprints.set(entry.fingerprint, entryDay);
+  }
+
+  for (const template of CAMPAIGN_EVENT_TEMPLATES) {
+    const cooldownKey = 'dilemma:' + template.key;
+    if (isOnCooldown(ecosystem, cooldownKey, day)) continue;
+    const facts = template.inspect(state);
+    if (!facts) continue;
+    const fingerprint = template.key + ':' + facts.bucket;
+    const lastFingerprintDay = recentFingerprints.get(fingerprint);
+    if (lastFingerprintDay !== undefined && day - lastFingerprintDay <= Math.min(45, template.cooldownDays)) continue;
+    candidates.push({
+      template,
+      facts,
+      fingerprint,
+      score: template.priority * 1000000 + (stableOrder(state, day, template.key) % 1000000),
+      storyFlags
+    });
+  }
+  return candidates.sort((a, b) => b.score - a.score);
+}
+
+export function pickNextCampaignDilemma(state) {
+  if (!state || !state.politics || state.politics.activeDilemma) return null;
+  const ecosystem = ensureCampaignEventState(state);
+  const day = currentDay(state);
+  if (day - ecosystem.lastDilemmaDay < 2 && ecosystem.lastDilemmaDay > 0) return null;
+
+  const candidate = evaluateCampaignEventCandidates(state)[0];
+  if (!candidate) return null;
+
+  const serial = ecosystem.nextSerial++;
+  const built = candidate.template.build(state, candidate.facts);
+  const event = {
+    id: 'campaign_' + candidate.template.key + '_' + serial,
+    title: built.title,
+    category: built.category,
+    summary: built.summary,
+    art: null,
+    minDay: day,
+    choices: built.choices,
+    campaignEngine: true,
+    recurrenceKey: candidate.template.key,
+    conditionFingerprint: candidate.fingerprint,
+    domain: candidate.template.domain,
+    subjectId: candidate.facts.settlement?.id || candidate.facts.route?.id || candidate.facts.siege?.settlementId || candidate.facts.siege?.id || candidate.facts.elector?.id || candidate.facts.agent?.id || candidate.facts.polity?.id || null,
+    generatedOnDay: day
+  };
+
+  ecosystem.lastDilemmaDay = day;
+  ecosystem.totals.dilemmasTriggered++;
+  pushBounded(ecosystem.history, {
+    id: event.id,
+    key: candidate.template.key,
+    fingerprint: candidate.fingerprint,
+    day,
+    type: 'dilemma',
+    status: 'triggered',
+    domain: candidate.template.domain
+  });
+  return event;
+}
+
+export function recordCampaignDilemmaResolution(state, event, choiceId, resolvedDay = null) {
+  if (!event?.campaignEngine || !event.recurrenceKey) return false;
+  const ecosystem = ensureCampaignEventState(state);
+  const day = Math.max(1, Math.floor(Number(resolvedDay) || currentDay(state)));
+  const template = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === event.recurrenceKey);
+  if (!template) return false;
+
+  ecosystem.cooldowns['dilemma:' + template.key] = day + template.cooldownDays;
+  ecosystem.totals.dilemmasResolved++;
+  const record = ecosystem.history.find(entry => entry && entry.id === event.id);
+  if (record) {
+    record.status = 'resolved';
+    record.resolvedOnDay = day;
+    record.choiceId = String(choiceId || '');
+    record.subjectId = event.subjectId || record.subjectId || null;
+  } else {
+    pushBounded(ecosystem.history, {
+      id: event.id,
+      key: event.recurrenceKey,
+      fingerprint: event.conditionFingerprint || '',
+      day,
+      resolvedOnDay: day,
+      choiceId: String(choiceId || ''),
+      subjectId: event.subjectId || null,
+      type: 'dilemma',
+      status: 'resolved',
+      domain: event.domain || template.domain
+    });
+  }
+  return true;
+}
+
+const INCIDENT_RULES = Object.freeze([
+  {
+    key: 'incident_grain_watch', priority: 100, cooldownDays: 5,
+    inspect(state) {
+      const stores = Number(state?.economy?.grainStoresT || 0);
+      const cap = Math.max(1, Number(state?.economy?.grainCapacityT || 1));
+      const routes = disruptedRoutes(state).length;
+      if (!(stores / cap < 0.58 || routes >= 2)) return null;
+      return { grainStoresT: Math.round(stores), grainCapacityT: Math.round(cap), disruptedRoutes: routes };
+    },
+    text(facts) {
+      return 'The daily granary watch records ' + facts.grainStoresT.toLocaleString() + ' t against ' +
+        facts.grainCapacityT.toLocaleString() + ' t capacity; ' + facts.disruptedRoutes + ' critical route(s) are disrupted.';
+    }
+  },
+  {
+    key: 'incident_unrest_watch', priority: 95, cooldownDays: 4,
+    inspect(state) {
+      const settlement = worstSettlement(state, 'unrest', 35);
+      if (!settlement) return null;
+      return { settlementId: settlement.id, settlementName: settlement.name || settlement.id, unrest: Math.round(settlement.unrest || 0), scarcityLevel: Math.round(settlement.scarcityLevel || 0) };
+    },
+    text(facts) {
+      return 'The settlement register reports ' + facts.settlementName + ' at unrest ' + facts.unrest + '/100 and scarcity ' + facts.scarcityLevel + '/100.';
+    }
+  },
+  {
+    key: 'incident_siege_watch', priority: 98, cooldownDays: 3,
+    inspect(state) {
+      const siege = activeSieges(state)[0];
+      if (!siege) return null;
+      return { settlementId: siege.settlementId || siege.id || 'frontier', settlementName: siege.settlementName || siege.settlementId || siege.id || 'frontier', wallIntegrityPct: Math.round(Number(siege.wallIntegrityPct ?? 100)), defenderGranaryDays: Math.round(Number(siege.defenderGranaryDays ?? 0)) };
+    },
+    text(facts) {
+      return 'The active siege ledger at ' + facts.settlementName + ' records wall integrity ' + facts.wallIntegrityPct + '% and ' + facts.defenderGranaryDays + ' defender-granary day(s) remaining.';
+    }
+  },
+  {
+    key: 'incident_npc_decision', priority: 80, cooldownDays: 6,
+    inspect(state) {
+      const agent = recentAgentAction(state);
+      if (!agent) return null;
+      return { npcId: agent.id, npcName: npcName(agent), actionType: agent.lastActionType, actionDay: Number(agent.lastActionDay || 0) };
+    },
+    text(facts) {
+      return 'The autonomous court register records ' + facts.npcName + ' carrying out ' +
+        String(facts.actionType).replace(/_/g, ' ').toLowerCase() + ' on campaign day ' + facts.actionDay + '.';
+    }
+  },
+  {
+    key: 'incident_war_weariness', priority: 72, cooldownDays: 8,
+    inspect(state) {
+      const polity = weakestPolity(state);
+      if (!polity || Number(polity.warExhaustion || 0) < 50) return null;
+      return { polityId: polity.id, polityName: polity.name || polity.id, warExhaustion: Math.round(polity.warExhaustion || 0), legitimacy: Math.round(polity.legitimacy || 0) };
+    },
+    text(facts) {
+      return facts.polityName + ' records war exhaustion ' + facts.warExhaustion + '/100 and legitimacy ' + facts.legitimacy + '/100 in the political register.';
+    }
+  },
+  {
+    key: 'incident_treasury_watch', priority: 68, cooldownDays: 7,
+    inspect(state) {
+      const treasury = Number(state?.economy?.treasurySM || 0);
+      if (treasury >= 3000) return null;
+      return { treasurySM: Math.round(treasury) };
+    },
+    text(facts) {
+      return 'The mint ledger closes the day with ' + facts.treasurySM.toLocaleString() + ' SM in available treasury.';
+    }
+  }
+]);
+
+/**
+ * Records one evidence-backed ambient development at most every two days.
+ * It reports an actual campaign condition or an actual autonomous NPC action;
+ * it does not invent a new actor, resource balance or outcome.
+ */
+export function tickCampaignWorldEvents(state) {
+  clearEvaluationCache(state);
+  const ecosystem = ensureCampaignEventState(state);
+  if (!state || typeof state !== 'object') return null;
+  const day = currentDay(state);
+  if (day - ecosystem.lastIncidentDay < 2 && ecosystem.lastIncidentDay > 0) return null;
+
+  const candidates = [];
+  for (const rule of INCIDENT_RULES) {
+    const cooldownKey = 'incident:' + rule.key;
+    if (isOnCooldown(ecosystem, cooldownKey, day)) continue;
+    const facts = rule.inspect(state);
+    if (!facts) continue;
+    candidates.push({
+      rule,
+      facts,
+      score: rule.priority * 1000000 + (stableOrder(state, day, rule.key) % 1000000)
+    });
+  }
+  candidates.sort((a, b) => b.score - a.score);
+  const selected = candidates[0];
+  if (!selected) return null;
+
+  const incident = {
+    id: 'world_' + selected.rule.key + '_' + day,
+    day,
+    type: 'campaign_incident',
+    category: selected.rule.key,
+    title: selected.rule.key.replace(/^incident_/, '').replace(/_/g, ' '),
+    text: selected.rule.text(selected.facts),
+    evidence: selected.facts
+  };
+
+  ecosystem.cooldowns['incident:' + selected.rule.key] = day + selected.rule.cooldownDays;
+  ecosystem.lastIncidentDay = day;
+  ecosystem.totals.incidents++;
+  pushBounded(ecosystem.history, {
+    id: incident.id,
+    key: selected.rule.key,
+    day,
+    type: 'incident',
+    status: 'recorded',
+    evidence: selected.facts
+  });
+
+  if (!Array.isArray(state.worldEvents)) state.worldEvents = [];
+  state.worldEvents.unshift(incident);
+  if (state.worldEvents.length > CAMPAIGN_WORLD_EVENT_LIMIT) {
+    state.worldEvents.length = CAMPAIGN_WORLD_EVENT_LIMIT;
+  }
+  return incident;
+}
+
+export function getCampaignEventSystemStats(state) {
+  const ecosystem = ensureCampaignEventState(state);
+  return {
+    authoredProceduralArchetypes: CAMPAIGN_EVENT_TEMPLATES.length,
+    retainedHistory: ecosystem.history.length,
+    historyLimit: CAMPAIGN_EVENT_HISTORY_LIMIT,
+    worldEventLimit: CAMPAIGN_WORLD_EVENT_LIMIT,
+    cooldownKeys: Object.keys(ecosystem.cooldowns).length,
+    ...ecosystem.totals,
+    nextSerial: ecosystem.nextSerial
+  };
+}
