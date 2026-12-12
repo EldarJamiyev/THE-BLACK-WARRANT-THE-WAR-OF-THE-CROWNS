@@ -179,7 +179,7 @@ The soldier looked at Othen.
 
 Othen answered. "That is what we have been asking."
 
-The soldier's face tightened. He was not cruel. He was frightened of being made responsible for an order he had not written.
+The soldier's face tightened. Rell could not tell whether the man was cruel; he looked as though he feared being made responsible for an order he had not written.
 
 "Men who do not report will be detained," he said.
 

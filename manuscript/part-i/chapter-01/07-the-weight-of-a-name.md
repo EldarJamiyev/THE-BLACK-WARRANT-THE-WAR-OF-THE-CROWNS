@@ -187,6 +187,8 @@ Teren looked toward the shelves. The books were uneven, their spines worn, their
 
 Caldus folded his hands. "A record can outlive the person who made it. That gives it authority. We must be careful not to mistake that authority for wisdom."
 
+---
+
 Teren thought of Merovan's office, where an approved estimate could overrule a delivered count.
 
 "Then we should write down who made each entry."

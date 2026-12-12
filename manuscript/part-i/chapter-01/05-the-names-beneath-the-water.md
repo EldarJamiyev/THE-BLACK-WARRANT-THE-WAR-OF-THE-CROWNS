@@ -549,7 +549,11 @@ The mill stopped.
 
 By afternoon, the lower households had no meal to collect. By evening, the camp store requested flour from the northern depot. The request was delayed because the bridge was gone and the ridge road could not carry the required carts. The corporal had obeyed the warrant. The warrant had produced a shortage. The shortage would be blamed on the mill.
 
-Caldus sent Halen to the upper fold. Othen went to the road camp to ask for Heddan's release. Teren went to the Measure House, though he had been warned not to return.
+Caldus sent Halen to the upper fold. Othen went to the road camp to ask for Heddan's release.
+
+---
+
+Teren went to the Measure House, though he had been warned not to return.
 
 Merovan received him in the registry.
 
@@ -816,6 +820,8 @@ Rava looked at the charcoal mark. "The cloth was a route sign."
 "Or a warning," Sava said.
 
 Teren folded Nerin's account. "We need to see the cellar."
+
+---
 
 They went before dawn, taking no weapons beyond work knives and one old spear. The kiln stood above the ravine, its stone mouth black with soot. The western wall had slumped, but the lower stones were still set. Anwen found the old opening by counting the courses from the corner. Othen and Halen moved the loose stones.
 

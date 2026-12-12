@@ -383,6 +383,8 @@ Caldus looked at the paper. "The household register lists four."
 
 Caldus did not answer.
 
+---
+
 Teren had come with a copy of the transfer schedule. He was not supposed to leave the office, but the depot reconciliation had sent him to verify the number of beds required at the camp. He had found Maela's house on the list and recognized the mark beside it.
 
 "Your mother is not on the ration order," he said.
@@ -495,7 +497,7 @@ Maela stood behind Caldus. Her mother sat on a chair beside the hearth, wrapped 
 
 "That is not relevant."
 
-The driver shifted on the bench. He was a local man named Halen, and his eyes kept moving between the soldiers and the old woman. He had a daughter of his own, but no one in the house knew whether that fact mattered to him.
+The driver shifted on the bench. Caldus recognized him as Halen, a local man. Halen's eyes moved between the soldiers and the old woman. Caldus knew Halen had a daughter of his own, but could not tell whether that fact mattered to him.
 
 Caldus placed the chapel register on the table. "Here is her baptism. Here is her marriage. Here is the record of her husband's burial. Here are the names of her children. Here are twelve years of chapel entries showing her at this address."
 
@@ -527,7 +529,7 @@ The clerk turned. "The approved load is four."
 
 The older soldier looked at Halen. "You have been told."
 
-Halen lowered his eyes. He had a family, a wage and a cart that belonged to the road office. He did not move.
+Halen lowered his eyes. Caldus could only guess what held him in place: a family, a wage and a cart that belonged to the road office. He did not move.
 
 The old woman stood.
 
@@ -801,7 +803,7 @@ Heddan stared at the table. The mill had lost its wheel, its water and much of i
 
 "Bring them," Heddan said. "For as long as the meal lasts."
 
-Mara nodded. She did not thank him. She would be the one to stretch the flour, and both of them knew it.
+Mara nodded. She did not thank him. Heddan understood that the work of stretching the flour would fall to her. Her silence gave him no reason to think she had missed the cost.
 
 Sava looked at the four record sheets. "We have names, water, roads and orders. What about food?"
 

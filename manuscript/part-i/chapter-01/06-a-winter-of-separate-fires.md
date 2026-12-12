@@ -677,6 +677,8 @@ The quartermaster did not know.
 
 The flour was issued.
 
+---
+
 Pell was assigned to supervise the distribution. He saw the list of households and recognized several names from the paper hidden in the store ledger. The five missing sacks had been accounted for, but not returned. The sergeant had been transferred to the northern depot. The cook had been reprimanded. The guard had lost a week's pay.
 
 The camp had punished the smallest men and moved the largest one.
@@ -778,6 +780,8 @@ Avedon sealed the inventory.
 "Because the next officer should know what he is inheriting."
 
 He left the district before dawn.
+
+---
 
 The new commander arrived with a larger escort and a shorter temper. He ordered the charcoal pits inspected, the quarry track closed to unauthorized traffic and the mill's remaining grain assessed for levy. He had been given a clear task: finish the road.
 

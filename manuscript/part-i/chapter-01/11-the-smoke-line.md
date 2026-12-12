@@ -329,6 +329,8 @@ The Prefect almost smiled. Almost.
 
 The burned clearing did not recover with the agreement. The store remained roofless. Pellin's arm healed stiffly, and he could not lift a full bucket for weeks. The injured ox was sold at a loss because it could no longer pull a loaded sledge. Jast left the charcoal camp and took work with a timber merchant who paid in coin but demanded longer hours. Soren remained, partly because the road contract was still the best way to obtain salt, and partly because he would not leave his mother to rebuild alone.
 
+---
+
 At the chapel in Oras, Teren received a copy of the revised watch terms. He set it beside the lists of kiln fuel, animal assignments and crossing obligations.
 
 Caldus read the names.

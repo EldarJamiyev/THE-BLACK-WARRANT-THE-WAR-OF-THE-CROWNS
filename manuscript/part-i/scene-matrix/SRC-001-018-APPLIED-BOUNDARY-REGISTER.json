@@ -1,0 +1,2166 @@
+{
+  "schema_version": 1,
+  "phase": "2.1B",
+  "title": "SRC-001–018 Applied Boundary, POV and Continuity Register",
+  "applied_date": "2026-12-13",
+  "legacy_candidate_count": 192,
+  "post_edit_scene_count": 207,
+  "inserted_scene_boundaries": 16,
+  "split_legacy_candidates": 15,
+  "removed_false_boundaries": 1,
+  "post_edit_matrix_total": 3555,
+  "scene_id_convention": "SRC-###-SC### is a post-edit source-scene identifier only; it is not a chapter (CH) identifier.",
+  "assignment_policy": {
+    "chapter_clusters": "deferred",
+    "arc_boundaries": "deferred",
+    "chapter_ids": "deferred"
+  },
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "path": "manuscript/part-i/chapter-01/01-the-measure-house.md",
+      "pre_edit_blob_sha": "bf00c5f31ee686e9c392441d77793ee9c9df09d5",
+      "post_edit_blob_sha": "e479a001afa5e0b7a67c659d4a7365ead20d5edb",
+      "pre_edit_candidate_count": 10,
+      "post_edit_scene_count": 10,
+      "scenes": [
+        {
+          "current_id": "SRC-001-SC001",
+          "legacy_ids": [
+            "SRC-001-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-001-SC002",
+          "legacy_ids": [
+            "SRC-001-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-001-SC003",
+          "legacy_ids": [
+            "SRC-001-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-001-SC004",
+          "legacy_ids": [
+            "SRC-001-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-001-SC005",
+          "legacy_ids": [
+            "SRC-001-S05"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-001-SC006",
+          "legacy_ids": [
+            "SRC-001-S06"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-001-SC007",
+          "legacy_ids": [
+            "SRC-001-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-001-SC008",
+          "legacy_ids": [
+            "SRC-001-S08"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-001-SC009",
+          "legacy_ids": [
+            "SRC-001-S09"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-001-SC010",
+          "legacy_ids": [
+            "SRC-001-S10"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-002",
+      "path": "manuscript/part-i/chapter-01/02-the-river-remembers.md",
+      "pre_edit_blob_sha": "cdbaa1c71ec479da2a8b21f0ddb20b493516d113",
+      "post_edit_blob_sha": "03e54c25b12d2bcd4d8830e608ed4a68ccb52be1",
+      "pre_edit_candidate_count": 9,
+      "post_edit_scene_count": 9,
+      "scenes": [
+        {
+          "current_id": "SRC-002-SC001",
+          "legacy_ids": [
+            "SRC-002-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-002-SC002",
+          "legacy_ids": [
+            "SRC-002-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-002-SC003",
+          "legacy_ids": [
+            "SRC-002-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-002-SC004",
+          "legacy_ids": [
+            "SRC-002-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-002-SC005",
+          "legacy_ids": [
+            "SRC-002-S05"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-002-SC006",
+          "legacy_ids": [
+            "SRC-002-S06"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-002-SC007",
+          "legacy_ids": [
+            "SRC-002-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-002-SC008",
+          "legacy_ids": [
+            "SRC-002-S08"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-002-SC009",
+          "legacy_ids": [
+            "SRC-002-S09"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-003",
+      "path": "manuscript/part-i/chapter-01/03-the-measure-of-winter.md",
+      "pre_edit_blob_sha": "1b13997d47983aedc329268e166c1d7cf9284d6c",
+      "post_edit_blob_sha": "6dca42bd24ef8ccdb53aea3e4c789dcf3d5e50f8",
+      "pre_edit_candidate_count": 10,
+      "post_edit_scene_count": 11,
+      "scenes": [
+        {
+          "current_id": "SRC-003-SC001",
+          "legacy_ids": [
+            "SRC-003-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-003-SC002",
+          "legacy_ids": [
+            "SRC-003-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-003-SC003",
+          "legacy_ids": [
+            "SRC-003-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-003-SC004",
+          "legacy_ids": [
+            "SRC-003-S04"
+          ],
+          "operation": "retained",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-003-SC005",
+          "legacy_ids": [
+            "SRC-003-S05"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-003-SC006",
+          "legacy_ids": [
+            "SRC-003-S05"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-003-SC007",
+          "legacy_ids": [
+            "SRC-003-S06"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-003-SC008",
+          "legacy_ids": [
+            "SRC-003-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-003-SC009",
+          "legacy_ids": [
+            "SRC-003-S08"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        },
+        {
+          "current_id": "SRC-003-SC010",
+          "legacy_ids": [
+            "SRC-003-S09"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-003-SC011",
+          "legacy_ids": [
+            "SRC-003-S10"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-004",
+      "path": "manuscript/part-i/chapter-01/04-when-the-banks-break.md",
+      "pre_edit_blob_sha": "dd328a5c5e3d47300dd514c7170e7e1df3798520",
+      "post_edit_blob_sha": "4c9e4d8c21d1f570d3a71bc6f77d278f15e84970",
+      "pre_edit_candidate_count": 9,
+      "post_edit_scene_count": 13,
+      "scenes": [
+        {
+          "current_id": "SRC-004-SC001",
+          "legacy_ids": [
+            "SRC-004-S01"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-004-SC002",
+          "legacy_ids": [
+            "SRC-004-S01"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-004-SC003",
+          "legacy_ids": [
+            "SRC-004-S01"
+          ],
+          "operation": "split",
+          "segment": "C",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-004-SC004",
+          "legacy_ids": [
+            "SRC-004-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-004-SC005",
+          "legacy_ids": [
+            "SRC-004-S03"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-004-SC006",
+          "legacy_ids": [
+            "SRC-004-S03"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-004-SC007",
+          "legacy_ids": [
+            "SRC-004-S04"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-004-SC008",
+          "legacy_ids": [
+            "SRC-004-S04"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-004-SC009",
+          "legacy_ids": [
+            "SRC-004-S05"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-004-SC010",
+          "legacy_ids": [
+            "SRC-004-S06"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        },
+        {
+          "current_id": "SRC-004-SC011",
+          "legacy_ids": [
+            "SRC-004-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-004-SC012",
+          "legacy_ids": [
+            "SRC-004-S08"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-004-SC013",
+          "legacy_ids": [
+            "SRC-004-S09"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-005",
+      "path": "manuscript/part-i/chapter-01/05-the-names-beneath-the-water.md",
+      "pre_edit_blob_sha": "dc627e6480d7c9cc0d25b93c8f35b7f80ba7282f",
+      "post_edit_blob_sha": "1d6db243a6901d8fad5ea9cdca85a67b8f96696e",
+      "pre_edit_candidate_count": 12,
+      "post_edit_scene_count": 14,
+      "scenes": [
+        {
+          "current_id": "SRC-005-SC001",
+          "legacy_ids": [
+            "SRC-005-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-005-SC002",
+          "legacy_ids": [
+            "SRC-005-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-005-SC003",
+          "legacy_ids": [
+            "SRC-005-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-005-SC004",
+          "legacy_ids": [
+            "SRC-005-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-005-SC005",
+          "legacy_ids": [
+            "SRC-005-S05"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-005-SC006",
+          "legacy_ids": [
+            "SRC-005-S05"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-005-SC007",
+          "legacy_ids": [
+            "SRC-005-S06"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-005-SC008",
+          "legacy_ids": [
+            "SRC-005-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-005-SC009",
+          "legacy_ids": [
+            "SRC-005-S08"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-005-SC010",
+          "legacy_ids": [
+            "SRC-005-S08"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-005-SC011",
+          "legacy_ids": [
+            "SRC-005-S09"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-005-SC012",
+          "legacy_ids": [
+            "SRC-005-S10"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-005-SC013",
+          "legacy_ids": [
+            "SRC-005-S11"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-005-SC014",
+          "legacy_ids": [
+            "SRC-005-S12"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-006",
+      "path": "manuscript/part-i/chapter-01/06-a-winter-of-separate-fires.md",
+      "pre_edit_blob_sha": "62d8c70fa60d8095ade0fa025daa3f70482f40d9",
+      "post_edit_blob_sha": "65cb6e134e278d069fe02754cf6ecf9a72040691",
+      "pre_edit_candidate_count": 13,
+      "post_edit_scene_count": 15,
+      "scenes": [
+        {
+          "current_id": "SRC-006-SC001",
+          "legacy_ids": [
+            "SRC-006-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-006-SC002",
+          "legacy_ids": [
+            "SRC-006-S02"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        },
+        {
+          "current_id": "SRC-006-SC003",
+          "legacy_ids": [
+            "SRC-006-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-006-SC004",
+          "legacy_ids": [
+            "SRC-006-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-006-SC005",
+          "legacy_ids": [
+            "SRC-006-S05"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-006-SC006",
+          "legacy_ids": [
+            "SRC-006-S06"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-006-SC007",
+          "legacy_ids": [
+            "SRC-006-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-006-SC008",
+          "legacy_ids": [
+            "SRC-006-S08"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-006-SC009",
+          "legacy_ids": [
+            "SRC-006-S09"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-006-SC010",
+          "legacy_ids": [
+            "SRC-006-S10"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-006-SC011",
+          "legacy_ids": [
+            "SRC-006-S11"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-006-SC012",
+          "legacy_ids": [
+            "SRC-006-S11"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-006-SC013",
+          "legacy_ids": [
+            "SRC-006-S12"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        },
+        {
+          "current_id": "SRC-006-SC014",
+          "legacy_ids": [
+            "SRC-006-S13"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-006-SC015",
+          "legacy_ids": [
+            "SRC-006-S13"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "external-unnanchored"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-007",
+      "path": "manuscript/part-i/chapter-01/07-the-weight-of-a-name.md",
+      "pre_edit_blob_sha": "fcff5447c794caf0c27f5ba172132e10de903a8a",
+      "post_edit_blob_sha": "1acec8055fca6da41b38240096e344c2d6815a01",
+      "pre_edit_candidate_count": 20,
+      "post_edit_scene_count": 21,
+      "scenes": [
+        {
+          "current_id": "SRC-007-SC001",
+          "legacy_ids": [
+            "SRC-007-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC002",
+          "legacy_ids": [
+            "SRC-007-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC003",
+          "legacy_ids": [
+            "SRC-007-S03"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC004",
+          "legacy_ids": [
+            "SRC-007-S03"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC005",
+          "legacy_ids": [
+            "SRC-007-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC006",
+          "legacy_ids": [
+            "SRC-007-S05"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        },
+        {
+          "current_id": "SRC-007-SC007",
+          "legacy_ids": [
+            "SRC-007-S06"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC008",
+          "legacy_ids": [
+            "SRC-007-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC009",
+          "legacy_ids": [
+            "SRC-007-S08"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC010",
+          "legacy_ids": [
+            "SRC-007-S09"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC011",
+          "legacy_ids": [
+            "SRC-007-S10"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC012",
+          "legacy_ids": [
+            "SRC-007-S11"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC013",
+          "legacy_ids": [
+            "SRC-007-S12"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC014",
+          "legacy_ids": [
+            "SRC-007-S13"
+          ],
+          "operation": "retained",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-007-SC015",
+          "legacy_ids": [
+            "SRC-007-S14"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC016",
+          "legacy_ids": [
+            "SRC-007-S15"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC017",
+          "legacy_ids": [
+            "SRC-007-S16"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC018",
+          "legacy_ids": [
+            "SRC-007-S17"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC019",
+          "legacy_ids": [
+            "SRC-007-S18"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        },
+        {
+          "current_id": "SRC-007-SC020",
+          "legacy_ids": [
+            "SRC-007-S19"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-007-SC021",
+          "legacy_ids": [
+            "SRC-007-S20"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-008",
+      "path": "manuscript/part-i/chapter-01/08-the-price-of-lime.md",
+      "pre_edit_blob_sha": "7b8d4c46408b462d5f6a0f9d9ec89f44f5a4e629",
+      "post_edit_blob_sha": "8e33391fb223ef7019dab69a391fce90393837ce",
+      "pre_edit_candidate_count": 13,
+      "post_edit_scene_count": 15,
+      "scenes": [
+        {
+          "current_id": "SRC-008-SC001",
+          "legacy_ids": [
+            "SRC-008-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-008-SC002",
+          "legacy_ids": [
+            "SRC-008-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-008-SC003",
+          "legacy_ids": [
+            "SRC-008-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-008-SC004",
+          "legacy_ids": [
+            "SRC-008-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-008-SC005",
+          "legacy_ids": [
+            "SRC-008-S05"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-008-SC006",
+          "legacy_ids": [
+            "SRC-008-S05"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-008-SC007",
+          "legacy_ids": [
+            "SRC-008-S06"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-008-SC008",
+          "legacy_ids": [
+            "SRC-008-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-008-SC009",
+          "legacy_ids": [
+            "SRC-008-S08"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-008-SC010",
+          "legacy_ids": [
+            "SRC-008-S09"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-008-SC011",
+          "legacy_ids": [
+            "SRC-008-S09"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-008-SC012",
+          "legacy_ids": [
+            "SRC-008-S10"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        },
+        {
+          "current_id": "SRC-008-SC013",
+          "legacy_ids": [
+            "SRC-008-S11"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-008-SC014",
+          "legacy_ids": [
+            "SRC-008-S12"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-008-SC015",
+          "legacy_ids": [
+            "SRC-008-S13"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-009",
+      "path": "manuscript/part-i/chapter-01/09-the-water-between-us.md",
+      "pre_edit_blob_sha": "d0774d557bc7aa410205534204ff66316a3271e8",
+      "post_edit_blob_sha": "d0774d557bc7aa410205534204ff66316a3271e8",
+      "pre_edit_candidate_count": 16,
+      "post_edit_scene_count": 16,
+      "scenes": [
+        {
+          "current_id": "SRC-009-SC001",
+          "legacy_ids": [
+            "SRC-009-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC002",
+          "legacy_ids": [
+            "SRC-009-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC003",
+          "legacy_ids": [
+            "SRC-009-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC004",
+          "legacy_ids": [
+            "SRC-009-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC005",
+          "legacy_ids": [
+            "SRC-009-S05"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC006",
+          "legacy_ids": [
+            "SRC-009-S06"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC007",
+          "legacy_ids": [
+            "SRC-009-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC008",
+          "legacy_ids": [
+            "SRC-009-S08"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC009",
+          "legacy_ids": [
+            "SRC-009-S09"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC010",
+          "legacy_ids": [
+            "SRC-009-S10"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC011",
+          "legacy_ids": [
+            "SRC-009-S11"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC012",
+          "legacy_ids": [
+            "SRC-009-S12"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC013",
+          "legacy_ids": [
+            "SRC-009-S13"
+          ],
+          "operation": "retained",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-009-SC014",
+          "legacy_ids": [
+            "SRC-009-S14"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC015",
+          "legacy_ids": [
+            "SRC-009-S15"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-009-SC016",
+          "legacy_ids": [
+            "SRC-009-S16"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-010",
+      "path": "manuscript/part-i/chapter-01/10-the-seed-account.md",
+      "pre_edit_blob_sha": "382299a13034e1591972672547abb4ec5ffc4cb2",
+      "post_edit_blob_sha": "6c6aef62e072f98c0d2b28f7f4c1ea4384e6bc5a",
+      "pre_edit_candidate_count": 19,
+      "post_edit_scene_count": 19,
+      "scenes": [
+        {
+          "current_id": "SRC-010-SC001",
+          "legacy_ids": [
+            "SRC-010-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC002",
+          "legacy_ids": [
+            "SRC-010-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC003",
+          "legacy_ids": [
+            "SRC-010-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC004",
+          "legacy_ids": [
+            "SRC-010-S04"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC005",
+          "legacy_ids": [
+            "SRC-010-S04"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC006",
+          "legacy_ids": [
+            "SRC-010-S05",
+            "SRC-010-S06"
+          ],
+          "operation": "merge",
+          "classification": "limited-pov",
+          "segment": "merged"
+        },
+        {
+          "current_id": "SRC-010-SC007",
+          "legacy_ids": [
+            "SRC-010-S07"
+          ],
+          "operation": "retained",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-010-SC008",
+          "legacy_ids": [
+            "SRC-010-S08"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC009",
+          "legacy_ids": [
+            "SRC-010-S09"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC010",
+          "legacy_ids": [
+            "SRC-010-S10"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        },
+        {
+          "current_id": "SRC-010-SC011",
+          "legacy_ids": [
+            "SRC-010-S11"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC012",
+          "legacy_ids": [
+            "SRC-010-S12"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC013",
+          "legacy_ids": [
+            "SRC-010-S13"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC014",
+          "legacy_ids": [
+            "SRC-010-S14"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC015",
+          "legacy_ids": [
+            "SRC-010-S15"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC016",
+          "legacy_ids": [
+            "SRC-010-S16"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        },
+        {
+          "current_id": "SRC-010-SC017",
+          "legacy_ids": [
+            "SRC-010-S17"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC018",
+          "legacy_ids": [
+            "SRC-010-S18"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-010-SC019",
+          "legacy_ids": [
+            "SRC-010-S19"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-011",
+      "path": "manuscript/part-i/chapter-01/11-the-smoke-line.md",
+      "pre_edit_blob_sha": "ebaf96a66e9498c5d08ea617ef3eb02d140ae326",
+      "post_edit_blob_sha": "0833bf542fab53d37a7df0b869313d066cea502b",
+      "pre_edit_candidate_count": 6,
+      "post_edit_scene_count": 7,
+      "scenes": [
+        {
+          "current_id": "SRC-011-SC001",
+          "legacy_ids": [
+            "SRC-011-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-011-SC002",
+          "legacy_ids": [
+            "SRC-011-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-011-SC003",
+          "legacy_ids": [
+            "SRC-011-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-011-SC004",
+          "legacy_ids": [
+            "SRC-011-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-011-SC005",
+          "legacy_ids": [
+            "SRC-011-S05"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-011-SC006",
+          "legacy_ids": [
+            "SRC-011-S06"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "coda-montage"
+        },
+        {
+          "current_id": "SRC-011-SC007",
+          "legacy_ids": [
+            "SRC-011-S06"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "external-unnanchored"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-012",
+      "path": "manuscript/part-i/chapter-01/12-the-weight-of-returning.md",
+      "pre_edit_blob_sha": "d5a7ee228720421765294e6cfb35594ab4c1ddd0",
+      "post_edit_blob_sha": "d5a7ee228720421765294e6cfb35594ab4c1ddd0",
+      "pre_edit_candidate_count": 7,
+      "post_edit_scene_count": 7,
+      "scenes": [
+        {
+          "current_id": "SRC-012-SC001",
+          "legacy_ids": [
+            "SRC-012-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-012-SC002",
+          "legacy_ids": [
+            "SRC-012-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-012-SC003",
+          "legacy_ids": [
+            "SRC-012-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-012-SC004",
+          "legacy_ids": [
+            "SRC-012-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-012-SC005",
+          "legacy_ids": [
+            "SRC-012-S05"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-012-SC006",
+          "legacy_ids": [
+            "SRC-012-S06"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-012-SC007",
+          "legacy_ids": [
+            "SRC-012-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-013",
+      "path": "manuscript/part-i/chapter-01/13-the-bridge-at-rill-ford.md",
+      "pre_edit_blob_sha": "aa56a3432a210adbfb0ced5ae9ed36e7fd6a356d",
+      "post_edit_blob_sha": "aa56a3432a210adbfb0ced5ae9ed36e7fd6a356d",
+      "pre_edit_candidate_count": 8,
+      "post_edit_scene_count": 8,
+      "scenes": [
+        {
+          "current_id": "SRC-013-SC001",
+          "legacy_ids": [
+            "SRC-013-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-013-SC002",
+          "legacy_ids": [
+            "SRC-013-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-013-SC003",
+          "legacy_ids": [
+            "SRC-013-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-013-SC004",
+          "legacy_ids": [
+            "SRC-013-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-013-SC005",
+          "legacy_ids": [
+            "SRC-013-S05"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-013-SC006",
+          "legacy_ids": [
+            "SRC-013-S06"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-013-SC007",
+          "legacy_ids": [
+            "SRC-013-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-013-SC008",
+          "legacy_ids": [
+            "SRC-013-S08"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-014",
+      "path": "manuscript/part-i/chapter-01/14-the-men-who-would-not-march.md",
+      "pre_edit_blob_sha": "27751190f6c74e5a8814ff577641a3e80c9e6323",
+      "post_edit_blob_sha": "1b1587ef5cf1066983a96d84244c343378a7281d",
+      "pre_edit_candidate_count": 9,
+      "post_edit_scene_count": 9,
+      "scenes": [
+        {
+          "current_id": "SRC-014-SC001",
+          "legacy_ids": [
+            "SRC-014-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-014-SC002",
+          "legacy_ids": [
+            "SRC-014-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-014-SC003",
+          "legacy_ids": [
+            "SRC-014-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-014-SC004",
+          "legacy_ids": [
+            "SRC-014-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-014-SC005",
+          "legacy_ids": [
+            "SRC-014-S05"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-014-SC006",
+          "legacy_ids": [
+            "SRC-014-S06"
+          ],
+          "operation": "retained",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-014-SC007",
+          "legacy_ids": [
+            "SRC-014-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-014-SC008",
+          "legacy_ids": [
+            "SRC-014-S08"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-014-SC009",
+          "legacy_ids": [
+            "SRC-014-S09"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-015",
+      "path": "manuscript/part-i/chapter-01/15-the-price-of-a-witness.md",
+      "pre_edit_blob_sha": "8bfd53793760b8649e4d26f7b99e5d677506ba23",
+      "post_edit_blob_sha": "8bfd53793760b8649e4d26f7b99e5d677506ba23",
+      "pre_edit_candidate_count": 8,
+      "post_edit_scene_count": 8,
+      "scenes": [
+        {
+          "current_id": "SRC-015-SC001",
+          "legacy_ids": [
+            "SRC-015-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-015-SC002",
+          "legacy_ids": [
+            "SRC-015-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-015-SC003",
+          "legacy_ids": [
+            "SRC-015-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-015-SC004",
+          "legacy_ids": [
+            "SRC-015-S04"
+          ],
+          "operation": "retained",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-015-SC005",
+          "legacy_ids": [
+            "SRC-015-S05"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-015-SC006",
+          "legacy_ids": [
+            "SRC-015-S06"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-015-SC007",
+          "legacy_ids": [
+            "SRC-015-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-015-SC008",
+          "legacy_ids": [
+            "SRC-015-S08"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-016",
+      "path": "manuscript/part-i/chapter-01/16-the-north-road-does-not-answer.md",
+      "pre_edit_blob_sha": "50cab277778782d4dcfebdd707c1bc5b767af735",
+      "post_edit_blob_sha": "50cab277778782d4dcfebdd707c1bc5b767af735",
+      "pre_edit_candidate_count": 6,
+      "post_edit_scene_count": 6,
+      "scenes": [
+        {
+          "current_id": "SRC-016-SC001",
+          "legacy_ids": [
+            "SRC-016-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-016-SC002",
+          "legacy_ids": [
+            "SRC-016-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-016-SC003",
+          "legacy_ids": [
+            "SRC-016-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-016-SC004",
+          "legacy_ids": [
+            "SRC-016-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-016-SC005",
+          "legacy_ids": [
+            "SRC-016-S05"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-016-SC006",
+          "legacy_ids": [
+            "SRC-016-S06"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-017",
+      "path": "manuscript/part-i/chapter-01/17-the-price-of-a-green-hill.md",
+      "pre_edit_blob_sha": "f53460e924b43afdbc46c6daac19cf0e8d257d95",
+      "post_edit_blob_sha": "f53460e924b43afdbc46c6daac19cf0e8d257d95",
+      "pre_edit_candidate_count": 8,
+      "post_edit_scene_count": 8,
+      "scenes": [
+        {
+          "current_id": "SRC-017-SC001",
+          "legacy_ids": [
+            "SRC-017-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-017-SC002",
+          "legacy_ids": [
+            "SRC-017-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-017-SC003",
+          "legacy_ids": [
+            "SRC-017-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-017-SC004",
+          "legacy_ids": [
+            "SRC-017-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-017-SC005",
+          "legacy_ids": [
+            "SRC-017-S05"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-017-SC006",
+          "legacy_ids": [
+            "SRC-017-S06"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-017-SC007",
+          "legacy_ids": [
+            "SRC-017-S07"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-017-SC008",
+          "legacy_ids": [
+            "SRC-017-S08"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-018",
+      "path": "manuscript/part-i/chapter-01/18-the-road-that-broke-the-wheels.md",
+      "pre_edit_blob_sha": "130e1cceaaf76520ba56a21b2e8ce8af324f087b",
+      "post_edit_blob_sha": "99d9b1b3acc6bf9f7b7a4c2d5ea497ef1178c608",
+      "pre_edit_candidate_count": 9,
+      "post_edit_scene_count": 11,
+      "scenes": [
+        {
+          "current_id": "SRC-018-SC001",
+          "legacy_ids": [
+            "SRC-018-S01"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-018-SC002",
+          "legacy_ids": [
+            "SRC-018-S02"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-018-SC003",
+          "legacy_ids": [
+            "SRC-018-S03"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-018-SC004",
+          "legacy_ids": [
+            "SRC-018-S04"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-018-SC005",
+          "legacy_ids": [
+            "SRC-018-S05"
+          ],
+          "operation": "retained",
+          "classification": "limited-pov"
+        },
+        {
+          "current_id": "SRC-018-SC006",
+          "legacy_ids": [
+            "SRC-018-S06"
+          ],
+          "operation": "retained",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-018-SC007",
+          "legacy_ids": [
+            "SRC-018-S07"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-018-SC008",
+          "legacy_ids": [
+            "SRC-018-S07"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-018-SC009",
+          "legacy_ids": [
+            "SRC-018-S08"
+          ],
+          "operation": "retained",
+          "classification": "coda-montage"
+        },
+        {
+          "current_id": "SRC-018-SC010",
+          "legacy_ids": [
+            "SRC-018-S09"
+          ],
+          "operation": "split",
+          "segment": "A",
+          "classification": "external-unnanchored"
+        },
+        {
+          "current_id": "SRC-018-SC011",
+          "legacy_ids": [
+            "SRC-018-S09"
+          ],
+          "operation": "split",
+          "segment": "B",
+          "classification": "external-unnanchored"
+        }
+      ]
+    }
+  ],
+  "coda_montage_scenes": [
+    {
+      "source_id": "SRC-002",
+      "current_id": "SRC-002-SC009",
+      "legacy_ids": [
+        "SRC-002-S09"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-003",
+      "current_id": "SRC-003-SC009",
+      "legacy_ids": [
+        "SRC-003-S08"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-004",
+      "current_id": "SRC-004-SC010",
+      "legacy_ids": [
+        "SRC-004-S06"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-004",
+      "current_id": "SRC-004-SC013",
+      "legacy_ids": [
+        "SRC-004-S09"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-005",
+      "current_id": "SRC-005-SC014",
+      "legacy_ids": [
+        "SRC-005-S12"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-006",
+      "current_id": "SRC-006-SC002",
+      "legacy_ids": [
+        "SRC-006-S02"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-006",
+      "current_id": "SRC-006-SC013",
+      "legacy_ids": [
+        "SRC-006-S12"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-007",
+      "current_id": "SRC-007-SC006",
+      "legacy_ids": [
+        "SRC-007-S05"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-007",
+      "current_id": "SRC-007-SC019",
+      "legacy_ids": [
+        "SRC-007-S18"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-007",
+      "current_id": "SRC-007-SC021",
+      "legacy_ids": [
+        "SRC-007-S20"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-008",
+      "current_id": "SRC-008-SC012",
+      "legacy_ids": [
+        "SRC-008-S10"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-008",
+      "current_id": "SRC-008-SC015",
+      "legacy_ids": [
+        "SRC-008-S13"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-009",
+      "current_id": "SRC-009-SC016",
+      "legacy_ids": [
+        "SRC-009-S16"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-010",
+      "current_id": "SRC-010-SC010",
+      "legacy_ids": [
+        "SRC-010-S10"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-010",
+      "current_id": "SRC-010-SC016",
+      "legacy_ids": [
+        "SRC-010-S16"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-010",
+      "current_id": "SRC-010-SC019",
+      "legacy_ids": [
+        "SRC-010-S19"
+      ],
+      "segment": null
+    },
+    {
+      "source_id": "SRC-011",
+      "current_id": "SRC-011-SC006",
+      "legacy_ids": [
+        "SRC-011-S06"
+      ],
+      "segment": "A"
+    },
+    {
+      "source_id": "SRC-018",
+      "current_id": "SRC-018-SC009",
+      "legacy_ids": [
+        "SRC-018-S08"
+      ],
+      "segment": null
+    }
+  ],
+  "pov_repairs": [
+    {
+      "legacy_ref": "SRC-001-S04",
+      "kind": "interior-access-attribution",
+      "description": "Othen's motives and experience are reframed as Teren's evidence-based inference."
+    },
+    {
+      "legacy_ref": "SRC-002-S06",
+      "kind": "background-access-attribution",
+      "description": "Arven's prior service and fear are attributed to what he tells the group, not direct access to his private mind."
+    },
+    {
+      "legacy_ref": "SRC-003-S06",
+      "kind": "interior-access-attribution",
+      "description": "Halen's reasons for not moving are framed as Caldus's uncertain inference."
+    },
+    {
+      "legacy_ref": "SRC-003-S10",
+      "kind": "interior-access-attribution",
+      "description": "Mara's future burden is framed as Heddan's understanding, not unmarked access to Mara's thoughts."
+    },
+    {
+      "legacy_ref": "SRC-014-S04",
+      "kind": "interior-access-attribution",
+      "description": "The soldier's fear is framed as Rell's uncertain inference."
+    },
+    {
+      "legacy_ref": "SRC-006-S01",
+      "kind": "adjudication-record-correction",
+      "description": "The scene is Joric-centred. The prior Soren/forest-fire description was a misplaced carry-over from SRC-011; no source prose change was appropriate."
+    }
+  ],
+  "boundary_operations": [
+    {
+      "source_id": "SRC-003",
+      "legacy_ref": "SRC-003-S05",
+      "operation": "split",
+      "reason": "Teren's arrival begins a distinct administrative inspection sequence."
+    },
+    {
+      "source_id": "SRC-004",
+      "legacy_ref": "SRC-004-S01",
+      "operation": "split",
+      "resulting_segments": 3,
+      "reason": "Ilven's river warning, Caldus's chapel response and Rava's upper-fold warning are separate passages."
+    },
+    {
+      "source_id": "SRC-004",
+      "legacy_ref": "SRC-004-S03",
+      "operation": "split",
+      "reason": "Mara's preparation is separated from Halen's rescue sequence."
+    },
+    {
+      "source_id": "SRC-004",
+      "legacy_ref": "SRC-004-S04",
+      "operation": "split",
+      "reason": "Pell's camp-yard actions are separated from the camp officer's private decision."
+    },
+    {
+      "source_id": "SRC-005",
+      "legacy_ref": "SRC-005-S05",
+      "operation": "split",
+      "reason": "The mill consequences are separated from Teren's Measure House return."
+    },
+    {
+      "source_id": "SRC-005",
+      "legacy_ref": "SRC-005-S08",
+      "operation": "split",
+      "reason": "Nerin's account is separated from Teren's dawn archive search."
+    },
+    {
+      "source_id": "SRC-006",
+      "legacy_ref": "SRC-006-S11",
+      "operation": "split",
+      "reason": "Avedon's ration decision is separated from Pell's distribution sequence."
+    },
+    {
+      "source_id": "SRC-006",
+      "legacy_ref": "SRC-006-S13",
+      "operation": "split",
+      "reason": "Avedon's departure/inventory is separated from the incoming commander's arrival."
+    },
+    {
+      "source_id": "SRC-007",
+      "legacy_ref": "SRC-007-S03",
+      "operation": "split",
+      "reason": "Caldus's chapel concerns are separated from Teren's private reflection."
+    },
+    {
+      "source_id": "SRC-008",
+      "legacy_ref": "SRC-008-S05",
+      "operation": "split",
+      "reason": "The charcoal-household dispute is separated from Vey's next-morning meeting."
+    },
+    {
+      "source_id": "SRC-008",
+      "legacy_ref": "SRC-008-S09",
+      "operation": "split",
+      "reason": "Dena's appeal is separated from Vey's subsequent private response."
+    },
+    {
+      "source_id": "SRC-010",
+      "legacy_ref": "SRC-010-S04",
+      "operation": "split",
+      "reason": "Calven's mill report is separated from Vey's office decision."
+    },
+    {
+      "source_id": "SRC-010",
+      "legacy_ref": "SRC-010-S05 + SRC-010-S06",
+      "operation": "merge",
+      "reason": "Mara's movement of Aric to the healer and the healer-house assessment are one continuous encounter."
+    },
+    {
+      "source_id": "SRC-011",
+      "legacy_ref": "SRC-011-S06",
+      "operation": "split",
+      "reason": "Soren's aftermath coda is separated from Teren's receipt of revised watch terms."
+    },
+    {
+      "source_id": "SRC-018",
+      "legacy_ref": "SRC-018-S07",
+      "operation": "split",
+      "reason": "Erenna's compensation questions are separated from Joric's negotiation."
+    },
+    {
+      "source_id": "SRC-018",
+      "legacy_ref": "SRC-018-S09",
+      "operation": "split",
+      "reason": "Erenna's compensation receipt is separated from Joric's bedside visit."
+    }
+  ]
+}

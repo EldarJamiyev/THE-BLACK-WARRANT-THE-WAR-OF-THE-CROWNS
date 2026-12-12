@@ -341,6 +341,8 @@ He sent a report to Vey.
 
 The report did not recommend that the levy be cancelled. It recommended that the reserve be divided into three categories: grain that could be purchased immediately, grain pledged against existing debts, and seed that would be required for the next planting. It proposed a fixed price for the first category and a delayed assessment for the third.
 
+---
+
 Vey read it.
 
 "Can the camp pay?"
@@ -490,8 +492,6 @@ She had come to the mill to save her grain from the levy. She had left it there 
 Mara took Aric to the healer's house.
 
 She did not ask Sella for permission.
-
----
 
 The healer had no medicine for a fever that had not yet declared itself.
 

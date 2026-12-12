@@ -275,6 +275,8 @@ It instructed the settlement to provide labour for emergency repair. The order i
 
 "No."
 
+---
+
 Joric took the paper.
 
 "It says we must repair the road."
@@ -334,6 +336,8 @@ The clerk went to the officer. The officer returned with a different form. It de
 Erenna signed.
 
 It was not justice. It was enough to buy medicine and keep the roof over their daughter for another month.
+
+---
 
 Joric visited Balen before leaving.
 
