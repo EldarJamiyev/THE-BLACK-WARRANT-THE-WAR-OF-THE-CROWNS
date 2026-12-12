@@ -82,6 +82,8 @@ Portray the scars through controlled, selective moments rather than repetitive t
 
 ## Canonical biography and pre-campaign chronology
 
+The complete production map, numbered evidence/gap register and 22-part literary architecture are maintained in [docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md](./docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md). Use that register without treating open questions as established history.
+
 This section consolidates the biography already established in the main Eldar Story Card, the original pre-war novel, the chronicle registry and the shared runtime canon. It does not create a calendar birth date or fill undocumented years with invented events.
 
 | Age / period | Established event |
