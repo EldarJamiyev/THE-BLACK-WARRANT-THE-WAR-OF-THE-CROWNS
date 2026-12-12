@@ -6,22 +6,22 @@
 
 ## Audit status
 
-This is a **complete-coverage source inventory with a mixed audit status**, not a completed Phase 2.1 sign-off. The matrix contains 3,540 candidate narrative entries across SRC-001–SRC-096. The 192 opening candidates (SRC-001–018) have now received a separate prose-level manual adjudication in [SRC-001–018-MANUAL-ADJUDICATION.md](SRC-001-018-MANUAL-ADJUDICATION.md). That document records focalizer and chronology findings plus recommended splits, merges and POV repairs; those editorial changes have not yet been applied to the source prose. The remaining ranges are still awaiting their respective manual reviews.
+This is a **complete-coverage source inventory with a mixed audit status**, not a completed Phase 2.1 sign-off. The matrix contains **3,555 current source-scene entries** across SRC-001–SRC-096. The 192 opening candidates (SRC-001–018) received manual prose adjudication, and Phase 2.1B has applied the documented splits, the false-boundary merge and localized POV corrections. Those 192 legacy references now reconcile to **207 post-edit source-scene IDs** in the [applied boundary register](SRC-001-018-APPLIED-BOUNDARY-REGISTER.md). The remaining ranges are still awaiting their respective manual reviews.
 
 | Source span | Matrix entries | Method | Current status |
 |---|---:|---|---|
-| SRC-001–018 | 192 | 18 prose files; candidate units independently checked against actual prose | 192 manually adjudicated; recommended boundary/POV edits pending source-level application and verification |
+| SRC-001–018 | 207 | 18 prose files; 192 legacy candidates manually adjudicated and source-level corrections applied | 207 post-edit scene IDs reconciled to the legacy adjudication; boundary/POV corrections applied and checked |
 | SRC-019–066 | 1,846 | Authored `###` scene headings, source order, chronology cues and entry/exit evidence | All 1,846 require POV adjudication |
 | SRC-067–096 | 1,502 | Authored `###` scene headings; installment-title character used as a working focalizer | 1,473 VERIFY; 29 FLAG for competing interior-access review |
-| **Total** | **3,540** | | **0 PASS; no definitive CH identifiers assigned** |
+| **Total** | **3,555** | | **SRC-001–018 corrections applied; remaining scene ranges not yet manually adjudicated; no definitive CH identifiers assigned** |
 
 Current validation labels across the 3,540 entries:
 
 - **1,846 REVIEW** — SRC-019–066; no final scene-level POV decision has been certified.
 - **1,473 VERIFY** — SRC-067–096; no detected alternate marker is not proof of POV consistency.
 - **29 FLAG** — scanner-detected competing interior-access candidates listed in [POV-EXCEPTIONS.md](POV-EXCEPTIONS.md).
-- **192 MANUALLY REVIEWED** — SRC-001–018; adjudication is recorded in the dedicated report, but editorial changes are pending.
-- **0 PASS** — no entry has passed final editorial verification.
+- **207 APPLIED / RECONCILED** — SRC-001–018; the 192 original adjudication keys map to 207 current scene IDs after the documented split/merge pass.
+- **No final chapter sign-off** — this phase verifies source boundaries and focalization corrections only; it does not approve chapter clusters or arc boundaries.
 
 ## Matrix pages
 
@@ -33,6 +33,8 @@ Current validation labels across the 3,540 entries:
 - [SRC-013–015](SRC-013-015.md)
 - [SRC-016–018](SRC-016-018.md)
 - [SRC-001–018 manual prose adjudication](SRC-001-018-MANUAL-ADJUDICATION.md)
+- [SRC-001–018 applied boundary register and current scene-ID crosswalk](SRC-001-018-APPLIED-BOUNDARY-REGISTER.md)
+- [Machine-readable applied boundary register](SRC-001-018-APPLIED-BOUNDARY-REGISTER.json)
 
 ### Scene-rich ensemble sources
 
@@ -101,7 +103,7 @@ The source chronology remains in the ancient-era narrative track and authored or
 
 ## Non-destructive safeguards
 
-- Original source filenames, contents and positions remain unchanged.
+- Original source filenames, file order and narrative events remain unchanged. Phase 2.1B only inserted 16 reviewed scene separators, removed one false separator and reframed six focalization/access passages.
 - Duplicate legacy source numbers 21 and 22 remain distinguished as SRC-021A/B and SRC-022A/B.
 - Original scene heading labels, including irregular or repeated numerals and lettered sub-scenes, are retained in the scene-rich matrices.
 - The 18 imprint-only rows previously included at the start of SRC-001–018 candidate tables have been removed from the matrix and the remaining candidate rows renumbered. The underlying source installments were not modified.
@@ -113,7 +115,7 @@ The source chronology remains in the ancient-era narrative track and authored or
 ## Completion gate before restructuring
 
 1. Close every REVIEW / VERIFY / FLAG entry with direct full-scene POV and character-knowledge evidence.
-2. Apply and verify the SRC-001–018 SPLIT, MERGE, CODA/MONTAGE and focalization decisions recorded in the manual adjudication report; preserve all original prose while making transitions explicit.
+2. **Complete:** apply and verify the SRC-001–018 SPLIT, MERGE, CODA/MONTAGE and focalization decisions. The 192 legacy candidates now reconcile to 207 current scene IDs in the applied register; all original narrative material is retained.
 3. Resolve chronology at scene level, noting conflicts instead of smoothing them over.
 4. Verify repeated character identities and relationships where names recur across distant sources.
 5. Identify true repeated scenes versus deliberate later retellings from another viewpoint.
