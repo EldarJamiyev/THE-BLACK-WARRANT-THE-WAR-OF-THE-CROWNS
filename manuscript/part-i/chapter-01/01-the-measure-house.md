@@ -337,7 +337,7 @@ She studied him for a moment. Then she released the stake.
 
 The road engineer was called Master Othen. He had been sent from Elyrath with a team of stonewrights, surveyors, drainage men, and military overseers. His equipment was better than anything Teren had seen in the northern districts: calibrated levels, weighted rods, a brass instrument for checking horizontal angles, and a set of sectional drawings that showed the ridge as layers of stone rather than a single obstacle.
 
-Othen was not a cruel man. He had spent twenty years building roads through country that killed careless workers. He knew how to brace a tunnel, how to drain a cutting, how to calculate the load a bridge could bear, and how to recognize a slope that would fail after a hard frost. His problem was not ignorance. It was that the road had already been ordered, and the skills he possessed had been hired to make the order possible.
+Teren had no reason to think Othen cruel. From Othen's equipment and the way he spoke about the works, he seemed to have spent twenty years building roads through country that killed careless workers. His command of tunnel bracing, cutting drainage, bridge loads and the signs of a slope that would fail after a hard frost was evident in the calibrated tools and sectional drawings he carried. Teren read the problem as something other than ignorance: the road had already been ordered, and Othen's skills had been hired to make the order possible.
 
 "The ridge is stable," he told Teren, pointing to a section drawing. "The upper layer is fractured, but the bed below is sound."
 
