@@ -361,7 +361,8 @@ This is the future literary structure, not a claim that all 22 parts already exi
 - Shared structured biography and age-anchored timeline added to `game/eldar-sovereign-canon.js`.
 - Canonical character record now receives the shared biography through `applyEldarSovereignCanon`.
 - Character dossier selector and in-game UI expose the biography and timeline.
-- NPC prompt context receives the shared biography; offline history lookup recognizes Eldar-life topics.
+- NPC prompt context receives Eldar’s peak-human/public biography, while the full authorial record remains in the player-facing dossier and canon. Private betrayals, family matters and hidden records are not placed in universal NPC knowledge; NPC dialogue must still rely on evidence and epistemic state.
+- Offline history lookup recognizes Eldar-life topics.
 - Tactical battle receives Eldar's canonical commander attributes and applies only a bounded, small morale contribution; supply and casualty systems remain intact.
 - Right-shoulder injury and black-wolf companion records reconciled.
 - Story Card Day 1 location, Great Gathering status and unverified alternate-name note corrected.
