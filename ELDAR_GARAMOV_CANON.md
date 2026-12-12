@@ -17,6 +17,14 @@ His moral profile is principled rather than self-serving: honour, mercy, loyalty
 ## Grounded-world boundary
 Eldar is not supernatural, magical, immortal, omniscient, or exempt from causality. "Godlike" describes the awe, excellence, stature, and impact of the greatest conceivable human being. He remains subject to human biology, finite information, time, terrain, logistics, political law, uncertainty, and consequences. Challenges must come from worthy opposition, difficult trade-offs, incomplete information, scale, and moral cost—not from arbitrarily making Eldar incompetent or dishonourable.
 
+## The Garamov Domain — founding and constitutional invariant
+
+The Garamov Domain was founded by **Maelor Garamov, the Measure-Keeper**, following the **War of the Broken Passes**. The founding instrument was the **First Garamov Compact**, sealed by House Garamov, the Seven Hearths community assembly, and the Crown of Garam. It created a bounded hereditary self-governing jurisdiction in return for accountable defence, protected passage, lawful tolls, and reciprocal obligations. The Compact is a binding constitutional settlement, not a revocable grant from a monarch.
+
+The later Continental Compact of Crowns preserved this pre-existing protected jurisdiction within Garam. The High Sovereign's supremacy does not confer a unilateral power to dissolve the Garamov Compact, appoint the Domain's ruler, impose an unconsented garrison, or annex its territory. Such an act would be unlawful under the Compact and the wider constitutional order. Military occupation remains physically possible, but it is a breach and cannot create lawful title. Amendments require the lawful House sovereign, the Domain High Court acting through its constitutional procedure, and the Crown of Garam; any change affecting the Continental Compact must also comply with that wider order.
+
+Maelor is established as the founding figure, but the complete genealogy connecting him to Eldar remains open. No exact founding year, intervening generations, or unrecorded succession events may be invented. The authoritative account is [The Founding of the Garamov Domain](./docs/GARAMOV_DOMAIN_FOUNDING_HISTORY.md). This history does not alter the Domain's surveyed geography, population, forces, resources, or present operating baseline.
+
 ## The absolute peak-presence register
 
 The following descriptors govern all stories, gameplay, campaign narration, NPC dialogue, location records, faction material, event text, user-interface copy, generated content and future contributions. They are not permission to contradict physical reality.
