@@ -107,6 +107,7 @@ Eldar inherits the obligations created by the founding bargain. His authority is
 
 ## Related canon
 
+- [The Three Hands of the First Compact](./THREE_HANDS_OF_THE_FIRST_COMPACT.md)
 - [World Atlas — Seven Empires](../WORLD_ATLAS_SEVEN_EMPIRES.md)
 - [Eldar Garamov — Binding Canon](../ELDAR_GARAMOV_CANON.md)
 - [Biographical Canon Ledger](./ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md)
