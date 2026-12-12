@@ -49,6 +49,25 @@ const INSTITUTION_FOR_TOPIC = Object.freeze({
   governance: 'court'
 });
 
+function availableInstitutionTypes(settlement) {
+  const types = ['court', 'granary'];
+  const terrain = String(settlement?.terrain || '').toLowerCase();
+  const description = `${settlement?.kind || ''} ${settlement?.name || ''} ${settlement?.infrastructure || ''} ${settlement?.economicRole || ''}`.toLowerCase();
+  if (settlement?.fortLevel >= 3 || settlement?.garrison >= 300 || /fort|keep|bastion|watch|gate|citadel|redoubt/.test(description)) types.push('watchworks');
+  if (settlement?.isPort || settlement?.tier === 'port' || /port|harb|quay|ferry|barge|bridge|ford|crossing/.test(description) || terrain.includes('port') || terrain.includes('coastal')) types.push('harbor');
+  if (/market|trade|guild|mint|weigh|exchange|foundry|smelt|granary/.test(description) || settlement?.tier === 'capital' || (settlement?.population || 0) >= 6000) types.push('guild');
+  if (/road|bridge|causeway|pass|ramp|ford|gate|switchback/.test(description) || settlement?.tier === 'crossing') types.push('roads');
+  if (/infirmary|hospice|abbey|sanctuary|keep|ward/.test(description) || settlement?.tier === 'capital' || settlement?.polityId === 'garamov_domain') types.push('infirmary');
+  if (types.length < 3) types.push('roads');
+  return [...new Set(types)].slice(0, 5);
+}
+
+function resolveInstitutionType(topic, settlement) {
+  const preferred = INSTITUTION_FOR_TOPIC[topic] || 'court';
+  const available = availableInstitutionTypes(settlement);
+  return available.includes(preferred) ? preferred : 'court';
+}
+
 function resolveSettlement(location, npcId, domain) {
   const wanted = normalize(location);
   const alias = LOCATION_ALIASES[wanted];
@@ -110,7 +129,7 @@ function classifyTone(label, index) {
   return ['procedural', 'compromise', 'coercive'][index] || 'procedural';
 }
 
-function deltasFor(topic, tone, scale, choiceIndex) {
+function deltasFor(topic, tone, scale, choiceIndex, institutionType) {
   const direction = tone === 'coercive' ? -1 : 1;
   const magnitude = tone === 'investment' ? 1.35 : tone === 'compromise' ? 0.85 : tone === 'coercive' ? 1.15 : 0.6;
   const n = factor => Math.max(1, Math.round(factor * scale * magnitude));
@@ -166,7 +185,6 @@ function deltasFor(topic, tone, scale, choiceIndex) {
             : topic === 'social' ? 'loyalty_duty'
               : 'loyalty_duty';
 
-  const institutionType = INSTITUTION_FOR_TOPIC[topic] || 'court';
   const infrastructureField = institutionType === 'roads' ? 'roadRepairPct'
     : institutionType === 'granary' ? 'granaryConditionPct'
       : institutionType === 'watchworks' ? 'wallConditionPct'
@@ -210,7 +228,8 @@ export function buildAuthoredEventConsequenceProfile({ domain, title, summary, l
   const settlement = resolveSettlement(location, npcId, domain);
   const topic = classifyTopic(domain, title, summary, location);
   const tone = classifyTone(choiceLabel, choiceIndex);
-  const delta = deltasFor(topic, tone, scale, choiceIndex);
+  const institutionType = resolveInstitutionType(topic, settlement);
+  const delta = deltasFor(topic, tone, scale, choiceIndex, institutionType);
   const polityId = settlement?.polityId || 'garamov_domain';
   const character = CANON_CHARACTERS.find(item => item.id === npcId);
   const npcName = character?.name || character?.displayName || npcId;
