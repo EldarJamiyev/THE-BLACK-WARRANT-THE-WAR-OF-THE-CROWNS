@@ -608,6 +608,11 @@ export function recordContinuityDilemmaResolution(state, activeDilemma, choice) 
   const day = Math.max(1, Math.floor(Number(state.meta?.totalDaysElapsed || 0) + 1));
   const count = Number(memory.occurrenceCountsByKey[key] || 0) + 1;
   const cooldown = Math.max(1, Math.floor(Number(activeDilemma.continuityCooldownDays) || 24));
+  const triggerSnapshot = activeDilemma.triggerSnapshot && typeof activeDilemma.triggerSnapshot === 'object'
+    ? Object.fromEntries(Object.entries(activeDilemma.triggerSnapshot)
+      .filter(([, value]) => ['string', 'number', 'boolean'].includes(typeof value))
+      .slice(0, 12))
+    : {};
   const record = {
     id: activeDilemma.id,
     key,
@@ -615,9 +620,11 @@ export function recordContinuityDilemmaResolution(state, activeDilemma, choice) 
     choiceId: choice.id,
     choiceLabel: String(choice.label || choice.id).slice(0, 160),
     title: String(activeDilemma.title || key).slice(0, 180),
+    summary: String(activeDilemma.summary || '').slice(0, 320),
     domain: activeDilemma.continuityDomain || 'world',
     locationId: activeDilemma.continuityLocationId || null,
-    participantNpcIds: Array.isArray(activeDilemma.participantNpcIds) ? [...activeDilemma.participantNpcIds] : []
+    participantNpcIds: Array.isArray(activeDilemma.participantNpcIds) ? [...activeDilemma.participantNpcIds] : [],
+    triggerSnapshot
   };
   memory.totalResolved++;
   memory.occurrenceCountsByKey[key] = count;
