@@ -7,7 +7,7 @@
 
 import { CANON_CHARACTERS, EXTENDED_ART_ASSETS, CHARACTER_28_ART_ASSETS } from './canon-data.js';
 import { getCharacterPoliticalProfile } from './political-registry.js';
-import { applyEldarSovereignCanon, ELDAR_SOVEREIGN_AI_CONTEXT } from './eldar-sovereign-canon.js';
+import { applyEldarSovereignCanon, ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT } from './eldar-sovereign-canon.js';
 
 export const REGIONAL_LEADERS_12 = [
   {
@@ -1489,7 +1489,7 @@ export function getFullCharacterProfile(character, simState = null) {
 
   return {
     ...character,
-    ...(character.id === 'eldar_garamov' ? { sovereignCanon: ELDAR_SOVEREIGN_AI_CONTEXT, attributes: character.attributes } : {}),
+    ...(character.id === 'eldar_garamov' ? { sovereignCanon: ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT, attributes: character.attributes } : {}),
     gender,
     toneTag: custom.toneTag || 'Compact Envoy',
     pitchHz: custom.pitchHz || (gender === 'female' ? 196 : 124),
