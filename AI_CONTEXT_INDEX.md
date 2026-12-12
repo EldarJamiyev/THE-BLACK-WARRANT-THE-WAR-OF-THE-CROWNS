@@ -181,5 +181,6 @@ Do not claim commits, pushes, merges, deployments, live API calls or successful 
 
 - [Historical Biography](./docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md) — 22-part source-aware life chronicle, from childhood and education through the campaign opening.
 - [Biography Canon Ledger](./docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md) — explicit unresolved fact and contradiction register.
+- [First Generations of House Garamov](./docs/FIRST_GENERATIONS_HOUSE_GARAMOV.md) — founding-to-early-dynasty succession, Compact disputes, and institutional formation; does not fill the Maelor-to-Eldar genealogy.
 - Runtime chronology: ELDAR_BIOGRAPHICAL_CHRONOLOGY in game/eldar-sovereign-canon.js, exposed on the canonical Eldar character record in game/canon-data.js.
 - The companion biography does not replace the six-part, eighteen-chapter manuscript or extend its endpoint beyond King Aldric III's death.
