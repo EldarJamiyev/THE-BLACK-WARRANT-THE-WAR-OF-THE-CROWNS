@@ -235,6 +235,12 @@ export function buildAuthoredEventConsequenceProfile({ domain, title, summary, l
   const npcName = character?.name || character?.displayName || npcId;
   const goalId = delta.goalId;
   const routeId = ROUTES_BY_SETTLEMENT[settlement?.id] || null;
+  const choiceText = normalize(choiceLabel);
+  const grainStoreDelta = topic === 'grain'
+    ? (/seize|confiscate|recover|reclaim|impound|collect/.test(choiceText) ? Math.max(1, Math.round(scale * 3))
+      : /release|ration|issue|distribut|supply|dispatch|feed|seed|deliver|draw|import/.test(choiceText) ? -Math.max(1, Math.round(scale * 3))
+        : 0)
+    : 0;
   const profile = {
     topic,
     tone,
@@ -251,6 +257,7 @@ export function buildAuthoredEventConsequenceProfile({ domain, title, summary, l
   };
 
   const effects = {
+    ...(grainStoreDelta ? { grainStoresT: grainStoreDelta } : {}),
     settlementDelta: { id: profile.settlementId, ...delta.settlement },
     polityDelta: { id: polityId, ...delta.polity },
     institutionDelta: {
