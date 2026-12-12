@@ -230,7 +230,8 @@ const ext548 = JSON.parse(read("adventure-USN2mtkSgpdm-story-cards-548.json"));
 if (!Array.isArray(ext548) || ext548.length !== 1000) fail("Expected 1000 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
 const eldarExtendedCard = ext548[547];
 if (!eldarExtendedCard?.value?.includes("At age thirty-two on Campaign Day 1, Eldar is at Blackthorne Keep")) fail("Eldar Extended Story Card must preserve the Day 1 Blackthorne Keep opening");
-if (eldarExtendedCard.value.includes("Eldar Jamiyev") || eldarExtendedCard.value.includes("Eldar attends the Great Gathering at Valedorn")) fail("Eldar Extended Story Card contains unsupported alternate identity or premature Great Gathering placement");
+if (eldarExtendedCard.value.includes("also identified in the character record as Eldar Jamiyev") || eldarExtendedCard.value.includes("At the current age of thirty-two, Eldar attends the Great Gathering at Valedorn")) fail("Eldar Extended Story Card contains an unsupported alternate-identity assertion or premature Great Gathering placement");
+if (!eldarExtendedCard.value.includes("its meaning and relationship to Eldar Garamov have not been established")) fail("Eldar Extended Story Card must preserve the unresolved archive-name note without treating it as a confirmed alias");
 
 for (const [index, profileId] of [[0, "garamov_domain"], [309, "the_black_banner"], [547, "eldar_garamov"], [967, "nights_crown"], [982, "the_black_banner"]]) {
   if (!String(ext548[index]?.value || "").includes("[PEAK PRESENCE: " + profileId + "]")) fail("Missing canonical peak-presence block on extended story card index " + index);
