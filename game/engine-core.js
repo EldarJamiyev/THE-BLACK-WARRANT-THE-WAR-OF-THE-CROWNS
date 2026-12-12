@@ -1422,7 +1422,11 @@ export class GameSimulation {
           }
           const forces = s.logistics?.domainForces;
           if (forces && Number.isFinite(Number(military.reservistsCalledDelta))) {
-            forces.reservistsCalled = Math.max(0, Number(forces.reservistsCalled || 0) + Number(military.reservistsCalledDelta));
+            const reserveCap = Number.isFinite(Number(forces.reservistsMax)) ? Number(forces.reservistsMax) : Number(forces.reservistsCalled || 0);
+            forces.reservistsCalled = Math.max(0, Math.min(reserveCap, Number(forces.reservistsCalled || 0) + Number(military.reservistsCalledDelta)));
+            if (forces.reservistsCalled > 0 && Number(military.reservistsCalledDelta) > 0 && forces.reservistDaysActive === 0) {
+              forces.reservistDaysActive = 1;
+            }
           }
         }
 
