@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { GameSimulation } from '../game/engine-core.js';
+import { getAuthoritativeCharacter } from '../game/npc-dossiers.js';
 import {
   AUTHORED_EVENT_EXPANSION,
   AUTHORED_EVENT_EXPANSION_STATS,
@@ -46,6 +47,7 @@ test('authored expansion contains exactly 472 new entries and the complete 500-e
 test('every authored event has three meaningful options and real NPC consequence records', () => {
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.ok(event.id.startsWith('evt_authored_'));
+    assert.ok(getAuthoritativeCharacter(event.choices[0].effects.npcDelta.id), event.id + ' must reference a canonical living NPC');
     assert.ok(event.title && event.summary && event.category && event.art);
     assert.equal(event.choices.length, 3, event.id + ' must offer exactly three choices');
     assert.equal(new Set(event.choices.map(choice => choice.id)).size, 3);
