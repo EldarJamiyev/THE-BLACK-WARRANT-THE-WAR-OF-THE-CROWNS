@@ -1,7 +1,7 @@
 # Part I — Source Register and Word-Count Audit
 
-**Counting rule:** whitespace-separated tokens in the complete Markdown file.  
-**Completion threshold:** 10,001 words.  
+**Counting rule:** whitespace-separated tokens in the complete source Markdown file.  
+**Reference benchmark:** 10,001 words; meeting this source-file benchmark does not prove a chapter is complete.  
 **Inventory source:** live `main` branch at the time of this audit.  
 **Scope:** all Markdown files in `manuscript/part-i/chapter-01/`.
 
@@ -15,7 +15,7 @@
 | Uniquely identified source files | 98 |
 | At or above 10,001 words | 80 |
 | Below 10,001 words | 18 |
-| Additional words needed across short files | 100,479 |
+| Hypothetical words needed if all short sources stayed independent | 100,479 |
 
 The four duplicate labels are disambiguated by A/B suffixes in stable source-reference IDs. These IDs identify files only; they are not final chapter numbers. Legacy filenames and source text are intentionally preserved.
 
