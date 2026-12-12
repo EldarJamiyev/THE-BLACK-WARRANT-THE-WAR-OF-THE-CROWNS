@@ -70,11 +70,11 @@ The clerk asked whether the road office was withholding wages. Calven said the r
 
 ### IX. The lower bridge in the rain
 
-The bridge keeper had sent a note that the river’s level had changed and the approach should be observed before another cart crossed. Calven left Enna with the road crew and walked to the bridge. The keeper, Evin, stood beneath the shelter with a wooden gauge and the posted load notice. Rain ran from the edge of the roof in a steady line. The bridge surface was damp but not submerged. The downstream pier remained visible, though the water around it moved faster than it had the previous morning.
+The bridge keeper had sent a note that the river’s level had changed and the approach should be observed before another cart crossed. Calven left Enna with the road crew and walked to the bridge. The keeper, Marren, stood beneath the shelter with a wooden gauge and the posted load notice. Rain ran from the edge of the roof in a steady line. The bridge surface was damp but not submerged. The downstream pier remained visible, though the water around it moved faster than it had the previous morning.
 
-Evin showed Calven the latest gauge marks. The bridge had not suffered a newly observed movement. The posted restrictions remained in force. The keeper had delayed one heavy cart because its axle and load were not presented for inspection. A lighter vehicle had crossed after the keeper measured its load and confirmed its wheels. The distinction had angered the heavy cart’s owner. He had claimed that the apron work meant the whole crossing was stronger.
+Marren showed Calven the latest gauge marks. The bridge had not suffered a newly observed movement. The posted restrictions remained in force. The keeper had delayed one heavy cart because its axle and load were not presented for inspection. A lighter vehicle had crossed after the keeper measured its load and confirmed its wheels. The distinction had angered the heavy cart’s owner. He had claimed that the apron work meant the whole crossing was stronger.
 
-Calven told him the apron and bridge were separate structures with separate purposes. The apron protected a bank and channel edge; it did not repair the bridge’s foundations or increase the bridge’s permitted load. Evin nodded. He had already made the same explanation. Calven asked whether the notice had been copied at the approach where drivers could read it before joining the queue. Evin said yes, but one copy had been torn by the wind. They arranged for a replacement, not a higher limit. The rain had changed the day, not the bridge’s authority.
+Calven told him the apron and bridge were separate structures with separate purposes. The apron protected a bank and channel edge; it did not repair the bridge’s foundations or increase the bridge’s permitted load. Marren nodded. He had already made the same explanation. Calven asked whether the notice had been copied at the approach where drivers could read it before joining the queue. Marren said yes, but one copy had been torn by the wind. They arranged for a replacement, not a higher limit. The rain had changed the day, not the bridge’s authority.
 
 ### X. A carrier who had turned back
 
@@ -134,11 +134,11 @@ Meron asked whether the inspector intended to hold every payment until the whole
 
 ### XVII. The old bridge carpenter
 
-Evin, the bridge keeper, sent for Calven after the afternoon observation. An old carpenter had come to complain that the posted restriction was unnecessarily severe. The man had repaired bridge planks in his youth and believed he could judge the structure by the sound of a cart wheel. He said the bridge had carried heavier loads before the latest restrictions, and that the new apron works had strengthened the bank. Evin had refused his cart. The man now wanted Calven to overrule the keeper.
+Marren, the bridge keeper, sent for Calven after the afternoon observation. An old carpenter had come to complain that the posted restriction was unnecessarily severe. The man had repaired bridge planks in his youth and believed he could judge the structure by the sound of a cart wheel. He said the bridge had carried heavier loads before the latest restrictions, and that the new apron works had strengthened the bank. Marren had refused his cart. The man now wanted Calven to overrule the keeper.
 
 Calven listened. The carpenter's memory was not worthless. He knew how the bridge had been built, where the older timbers had been replaced and which joints had once creaked under weight. But he had not inspected the present structure, the recent water level or the wagon's axle. The bridge keeper had the current duty, and the road inspector's certificate concerned the apron, not the bridge. Calven asked the man whether he would carry his own child across the bridge in the disputed cart. The carpenter said he would. Calven asked whether he would do so after hearing that the rear wheel had not been inspected under load. The man did not answer at once.
 
-The old carpenter left angry, but he did not cross. Calven told Evin to keep the restriction posted and to record the refusal. He would review the approach on the next dry day. A structure's history could guide inspection, but it could not replace it. The carpenter had given the road years of his life. Calven respected him too much to pretend that memory was a load test.
+The old carpenter left angry, but he did not cross. Calven told Marren to keep the restriction posted and to record the refusal. He would review the approach on the next dry day. A structure's history could guide inspection, but it could not replace it. The carpenter had given the road years of his life. Calven respected him too much to pretend that memory was a load test.
 
 ### XVIII. A petition misdirected by hope
 
@@ -246,11 +246,11 @@ The reeve looked at the crew and then at the water. He said the district would b
 
 ### XXXI. A bridge keeper's night watch
 
-Evin sent a note after the evening watch. The bridge had held under the permitted traffic. One cart had been turned away because the load description did not match the sacks visible on the wagon. The driver had offered to remove a sack and cross with the remaining load, but the keeper had not permitted the change until the cart was reweighed. The driver had returned the next day with the correct measure. No damage had been reported.
+Marren sent a note after the evening watch. The bridge had held under the permitted traffic. One cart had been turned away because the load description did not match the sacks visible on the wagon. The driver had offered to remove a sack and cross with the remaining load, but the keeper had not permitted the change until the cart was reweighed. The driver had returned the next day with the correct measure. No damage had been reported.
 
-Calven read the note and considered the pressure on Evin. A keeper could become the man whom every delayed trader blamed. The office could support him by keeping the notice clear and ensuring that refusal had a written reason. Calven copied the keeper's report into the bridge file and asked the district to replace the weather-damaged board. He did not write that the bridge was safe for all use. It had remained serviceable under the permitted traffic during the recorded period.
+Calven read the note and considered the pressure on Marren. A keeper could become the man whom every delayed trader blamed. The office could support him by keeping the notice clear and ensuring that refusal had a written reason. Calven copied the keeper's report into the bridge file and asked the district to replace the weather-damaged board. He did not write that the bridge was safe for all use. It had remained serviceable under the permitted traffic during the recorded period.
 
-The next morning, Evin came to the office. He asked whether his refusal would be reviewed if the driver complained. Calven said it could be reviewed against the notice and the measurement. The driver had the right to submit a complaint; the keeper had the right and duty to enforce the current limit. If the evidence showed that the keeper had misapplied the rule, the office would correct it. If the refusal had been proper, the report would stand. Evin seemed relieved. A lawful refusal did not need to be popular. It needed to be reviewable.
+The next morning, Marren came to the office. He asked whether his refusal would be reviewed if the driver complained. Calven said it could be reviewed against the notice and the measurement. The driver had the right to submit a complaint; the keeper had the right and duty to enforce the current limit. If the evidence showed that the keeper had misapplied the rule, the office would correct it. If the refusal had been proper, the report would stand. Marren seemed relieved. A lawful refusal did not need to be popular. It needed to be reviewable.
 
 ### XXXII. The unpaid day in the contractor's book
 
@@ -302,7 +302,7 @@ The broker said the district had made the road unusable. Calven asked which road
 
 ### XXXVIII. The school cart that did not belong to the garrison
 
-A school steward arrived with a small cart and a request to use the lower bridge for flour. The load was within the size ordinarily permitted, but the wheel and axle still required inspection. The steward said the school had already lost one morning because the ferry was closed. He wanted the bridge keeper to let the cart pass without delay. Calven accompanied him to the bridge, where Evin examined the vehicle.
+A school steward arrived with a small cart and a request to use the lower bridge for flour. The load was within the size ordinarily permitted, but the wheel and axle still required inspection. The steward said the school had already lost one morning because the ferry was closed. He wanted the bridge keeper to let the cart pass without delay. Calven accompanied him to the bridge, where Marren examined the vehicle.
 
 The cart passed the inspection. Its load was recorded, and the keeper permitted the crossing under the posted rule. The steward thanked him, then asked whether the garrison might bring the school's next flour load in the same cart. Calven said the school could make its own arrangement with the carrier, but the garrison could not claim the cart or use the school's freight as a military reserve. The school had a contract and a separate account. The garrison's winter request remained unfunded. No transfer had been authorised.
 
@@ -358,11 +358,11 @@ The contractor said the delay would weaken the crew's ability to finish. Calven 
 
 ### XLV. The bridge keeper's small mercy
 
-Evin told Calven that a woman with a child had come to the bridge late in the afternoon. She had been delayed by the ferry closure and was trying to reach the infirmary before evening. She had no cart, only a small bundle and a child who complained of a sore foot. The bridge was within its permitted service at the time. Evin had allowed them to cross after checking the surface and making sure the child could walk without slipping.
+Marren told Calven that a woman with a child had come to the bridge late in the afternoon. She had been delayed by the ferry closure and was trying to reach the infirmary before evening. She had no cart, only a small bundle and a child who complained of a sore foot. The bridge was within its permitted service at the time. Marren had allowed them to cross after checking the surface and making sure the child could walk without slipping.
 
-Calven asked whether the crossing had been entered in the foot register. Evin said yes. The keeper had not waived a restriction; the rule permitted foot passage under the current condition. Calven asked whether the woman had needed help. Evin said he had walked beside them to the far end and then returned to his post. He had not charged a fee. He had not used the bridge as a private favour. He had applied the rule as written and shown common care.
+Calven asked whether the crossing had been entered in the foot register. Marren said yes. The keeper had not waived a restriction; the rule permitted foot passage under the current condition. Calven asked whether the woman had needed help. Marren said he had walked beside them to the far end and then returned to his post. He had not charged a fee. He had not used the bridge as a private favour. He had applied the rule as written and shown common care.
 
-Calven entered the note as a normal foot crossing, not an exceptional opening. The woman might have reached the infirmary in time. He did not know whether the child's foot would recover. The story did not belong in the bridge's structural report, but Evin's small act belonged in the keeper's duty account as an example of the service the bridge was meant to provide. Calven thanked him. The keeper shrugged and returned to the gauge.
+Calven entered the note as a normal foot crossing, not an exceptional opening. The woman might have reached the infirmary in time. He did not know whether the child's foot would recover. The story did not belong in the bridge's structural report, but Marren's small act belonged in the keeper's duty account as an example of the service the bridge was meant to provide. Calven thanked him. The keeper shrugged and returned to the gauge.
 
 ### XLVI. The upper gate's shadow at market
 
