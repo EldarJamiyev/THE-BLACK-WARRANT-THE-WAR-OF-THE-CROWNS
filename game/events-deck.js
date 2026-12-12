@@ -121,6 +121,37 @@ export function formatChoiceEffectsPreview(effectsOrChoice = {}) {
       parts.push(`${who}: ${sub.join(', ')}`);
     }
   }
+  if (effects.settlementDelta?.settlementId && effects.settlementDelta.deltas) {
+    const changes = Object.entries(effects.settlementDelta.deltas).map(([field, delta]) => {
+      const units = {
+        foodBalanceT: ' t Food',
+        scarcityLevel: ' Scarcity',
+        unrest: ' Unrest',
+        garrisonReadiness: ' Garrison',
+        manpowerPool: ' Manpower',
+        tradeIntegrity: ' Trade Integrity',
+        harvestYieldRatio: ' Harvest',
+        commercialActivity: ' Commerce'
+      };
+      return units[field] && Number.isFinite(Number(delta))
+        ? `${fmtSigned(delta, units[field])}`
+        : null;
+    }).filter(Boolean);
+    if (changes.length) parts.push(`${String(effects.settlementDelta.settlementId).replace(/_/g, ' ')}: ${changes.join(', ')}`);
+  }
+  if (effects.polityDelta?.polityId && effects.polityDelta.deltas) {
+    const changes = Object.entries(effects.polityDelta.deltas)
+      .filter(([field, delta]) => ['legitimacy', 'warExhaustion', 'treasurySolvency', 'conspiracyPressure', 'vassalLoyaltyAvg'].includes(field) && Number.isFinite(Number(delta)))
+      .map(([field, delta]) => `${fmtSigned(delta)} ${field.replace(/([A-Z])/g, ' $1')}`);
+    if (changes.length) parts.push(`${String(effects.polityDelta.polityId).replace(/_/g, ' ')}: ${changes.join(', ')}`);
+  }
+  if (effects.tradeRouteDelta?.routeId && Number.isFinite(Number(effects.tradeRouteDelta.flowRatioDelta))) {
+    parts.push(`${String(effects.tradeRouteDelta.routeId).replace(/_/g, ' ')}: ${fmtSigned(Math.round(Number(effects.tradeRouteDelta.flowRatioDelta) * 100), '% Flow')}`);
+  }
+  if (effects.npcGoalDelta?.npcId && Number.isFinite(Number(effects.npcGoalDelta.weightDelta))) {
+    const who = NPC_SHORT_LABELS[effects.npcGoalDelta.npcId] || effects.npcGoalDelta.npcId;
+    parts.push(`${who} Goal Priority: ${fmtSigned(effects.npcGoalDelta.weightDelta)}`);
+  }
   if (effects.cassianJudgment) {
     parts.push(`Cassian Disposition: ${String(effects.cassianJudgment).replace(/_/g, ' ')}`);
   }
