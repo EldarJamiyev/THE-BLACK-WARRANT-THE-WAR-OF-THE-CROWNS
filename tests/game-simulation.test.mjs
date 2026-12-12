@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { PEAK_WORLD_PRESENCE_PROFILES, getPeakWorldPresence, ELDAR_SOVEREIGN_AI_CONTEXT, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT } from '../game/eldar-sovereign-canon.js';
+import { PEAK_WORLD_PRESENCE_PROFILES, getPeakWorldPresence, ELDAR_SOVEREIGN_AI_CONTEXT, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, ELDAR_GARAMOV_BIOGRAPHY, ELDAR_GARAMOV_BIOGRAPHY_CONTEXT, ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_ANIMALS, ELDAR_TRAUMAS_AND_SCARS, ELDAR_CHARACTER_MATRIX } from '../game/eldar-sovereign-canon.js';
 import {
   ART_ASSETS,
   EXTENDED_ART_ASSETS,
@@ -8747,3 +8747,40 @@ test('164. URL ?focus= Deep-Link, Collapsible Morning Ledger Pill, Obsidian-Bras
 });
 
 
+
+
+test('Eldar biography, chronology, continuity and dossier canon are globally integrated', () => {
+  const eldar = CANON_CHARACTERS.find(character => character.id === 'eldar_garamov');
+  assert.ok(eldar?.biography, 'shared biography is attached to the canonical live character');
+  assert.equal(eldar.biography.ageAtCampaignStart, 32);
+  assert.equal(eldar.biography.birthDate, null, 'no calendar birth date is invented');
+  assert.equal(eldar.lifeChronology.length, ELDAR_GARAMOV_BIOGRAPHY.chronology.length);
+  assert.ok(eldar.biography.summary.includes('not yet received physical confirmation'));
+  assert.ok(eldar.biography.chronology.some(item => item.age === '18' && item.title === 'Frostgate Relief'));
+  assert.ok(eldar.biography.chronology.some(item => item.age === '32 · Campaign Day 1'));
+  assert.ok(ELDAR_GARAMOV_BIOGRAPHY_CONTEXT.includes('The Unforgiven Mistake'));
+  assert.equal(ELDAR_ANIMALS.find(item => item.id === 'vargan').species, 'Northern Wolf');
+  assert.match(ELDAR_ANIMALS.find(item => item.id === 'vargan').summary, /black highland wolf/i);
+  assert.match(ELDAR_TRAUMAS_AND_SCARS.find(item => item.id === 'widows_notch_aftermath').record, /right shoulder/i);
+  assert.match(ELDAR_CHARACTER_MATRIX.scars, /Right shoulder/i);
+  assert.match(ELDAR_SOVEREIGN_AI_CONTEXT, /VERIFIED ELDAR GARAMOV BIOGRAPHY AND PRE-CAMPAIGN CHRONOLOGY/);
+});
+
+test('Eldar commander presence supports the Black Banner without bypassing attrition', () => {
+  const baseline = new TacticalBattleEngine({ scenarioId: 'blackfen_bridge', playerStrength: 420 });
+  const sovereign = new TacticalBattleEngine({
+    scenarioId: 'blackfen_bridge',
+    playerStrength: 420,
+    commanderAttributes: ELDAR_PEAK_HUMAN_ATTRIBUTES
+  });
+  const baselineFirst = baseline.spawnInitialForces().find(unit => unit.side === 'player');
+  const sovereignFirst = sovereign.spawnInitialForces().find(unit => unit.side === 'player');
+  assert.equal(sovereignFirst.morale, Math.min(100, baselineFirst.morale + 3));
+  const undersupplied = new TacticalBattleEngine({
+    scenarioId: 'blackfen_bridge',
+    playerStrength: 420,
+    commanderAttributes: ELDAR_PEAK_HUMAN_ATTRIBUTES,
+    campaignContext: { daysWithoutSupply: 2 }
+  }).spawnInitialForces().find(unit => unit.side === 'player');
+  assert.ok(undersupplied.morale < sovereignFirst.morale, 'supply penalties still overpower the small command aura');
+});
