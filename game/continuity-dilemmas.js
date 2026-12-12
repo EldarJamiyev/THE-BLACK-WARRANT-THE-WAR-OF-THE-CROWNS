@@ -80,36 +80,26 @@ export function createInitialDilemmaContinuityState() {
  */
 export function ensureDilemmaContinuityState(livingRealm) {
   if (!livingRealm || typeof livingRealm !== 'object') return null;
-  const source = livingRealm.dilemmaContinuity && typeof livingRealm.dilemmaContinuity === 'object'
-    ? livingRealm.dilemmaContinuity
-    : {};
-  const base = createInitialDilemmaContinuityState();
-  livingRealm.dilemmaContinuity = {
-    ...base,
-    ...source,
-    nextEligibleDayByKey: {
-      ...base.nextEligibleDayByKey,
-      ...(source.nextEligibleDayByKey && typeof source.nextEligibleDayByKey === 'object' ? source.nextEligibleDayByKey : {})
-    },
-    occurrenceCountsByKey: {
-      ...base.occurrenceCountsByKey,
-      ...(source.occurrenceCountsByKey && typeof source.occurrenceCountsByKey === 'object' ? source.occurrenceCountsByKey : {})
-    },
-    lastChoiceByKey: {
-      ...base.lastChoiceByKey,
-      ...(source.lastChoiceByKey && typeof source.lastChoiceByKey === 'object' ? source.lastChoiceByKey : {})
-    },
-    lastOutcomeByKey: {
-      ...base.lastOutcomeByKey,
-      ...(source.lastOutcomeByKey && typeof source.lastOutcomeByKey === 'object' ? source.lastOutcomeByKey : {})
-    },
-    recentInstances: Array.isArray(source.recentInstances)
-      ? source.recentInstances.slice(0, RECENT_INSTANCE_LIMIT)
-      : []
-  };
-  livingRealm.dilemmaContinuity.version = 1;
-  livingRealm.dilemmaContinuity.totalResolved = Math.max(0, Math.floor(Number(livingRealm.dilemmaContinuity.totalResolved) || 0));
-  return livingRealm.dilemmaContinuity;
+  let memory = livingRealm.dilemmaContinuity;
+  if (!memory || typeof memory !== 'object' || Array.isArray(memory)) {
+    memory = createInitialDilemmaContinuityState();
+    livingRealm.dilemmaContinuity = memory;
+  }
+
+  // Hydrate in place so save/load, UI, and simulation references remain stable.
+  // Map objects are retained rather than copied on every daily trigger check.
+  memory.version = 1;
+  memory.totalResolved = Math.max(0, Math.floor(Number(memory.totalResolved) || 0));
+  for (const field of ['nextEligibleDayByKey', 'occurrenceCountsByKey', 'lastChoiceByKey', 'lastOutcomeByKey']) {
+    if (!memory[field] || typeof memory[field] !== 'object' || Array.isArray(memory[field])) {
+      memory[field] = {};
+    }
+  }
+  if (!Array.isArray(memory.recentInstances)) memory.recentInstances = [];
+  if (memory.recentInstances.length > RECENT_INSTANCE_LIMIT) {
+    memory.recentInstances.length = RECENT_INSTANCE_LIMIT;
+  }
+  return memory;
 }
 
 function clamp(value, min, max) {
