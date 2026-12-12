@@ -399,7 +399,7 @@ Edda watched the ruling being copied. The paper did not remove the upper-gate ob
 
 The market's late-summer prices had risen again. A woman named Alen had brought a wool cloak to sell because her household needed coin for lamp oil and a roof repair. She asked Edda whether the store could buy it against a future grain payment. Edda said the store bought grain and essential supplies under contract, not clothing.
 
-Alen said she had already sold one cloak and did not want to sell the second. Her husband had been injured while unloading stone and had not returned to work. The contractor's payment was delayed because the work sheet lacked the second witness mark. The foreman was away, and the office had refused to accept the widow's statement as a substitute.
+Alen said she had already sold one cloak and did not want to sell the second. Her husband had been injured while unloading stone and had not returned to work. The contractor's payment was delayed because the work sheet lacked the second witness mark. The foreman was away, and the office had refused to accept Alen's statement as a substitute.
 
 Edda looked at the cloak. It was thick, repaired at the cuff and still warm. She could not buy it from the public grain account. She could, however, help Alen find the wage office and ask for a review. The missing mark was a procedural problem, not proof that the work had not occurred.
 
