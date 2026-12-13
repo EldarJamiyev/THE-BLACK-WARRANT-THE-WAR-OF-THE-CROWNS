@@ -40,7 +40,16 @@ jobs:
         with:
           node-version: "20"
       - name: Validate Story Cards, assets, canon integrity, security, and simulation tests
-        run: npm run lint && npm run build
+        run: npm run lint && npm test && npm run build
+
+      - name: Upload deterministic campaign evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-2-2a-full-campaign-evidence
+          path: ${{ runner.temp }}/full-campaign-harness-results.json
+          if-no-files-found: warn
+          retention-days: 30
 
   playwright-e2e:
     runs-on: ubuntu-latest
