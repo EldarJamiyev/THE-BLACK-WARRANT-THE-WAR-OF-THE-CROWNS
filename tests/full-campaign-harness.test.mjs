@@ -444,7 +444,12 @@ function captureDailyCampaignEvidence(simulation, record, campaignDay, before) {
       lastActionDay: Number(agent.lastActionDay || 0),
       lastAction: agent.lastAction || null,
       decisionReasoning: cloneEvidence(agent.lastDecisionReasoning),
-      actionHistory: cloneEvidence(agent.actionHistory || [])
+      // Full histories are captured once per campaign below; daily traces retain the
+      // history position and newest entry without repeatedly cloning prior history.
+      actionHistoryCount: Array.isArray(agent.actionHistory) ? agent.actionHistory.length : 0,
+      latestActionHistoryEntry: Array.isArray(agent.actionHistory) && agent.actionHistory.length
+        ? cloneEvidence(agent.actionHistory[agent.actionHistory.length - 1])
+        : null
     });
   }
 
@@ -483,6 +488,24 @@ function captureDailyCampaignEvidence(simulation, record, campaignDay, before) {
   });
 }
 
+function evidenceRange(items, startDay, endDay, field = 'campaignDay') {
+  let firstIndex = -1;
+  let lastIndex = -1;
+  let count = 0;
+  for (let index = 0; index < items.length; index++) {
+    const day = Number(items[index]?.[field] || 0);
+    if (day <= startDay || day > endDay) continue;
+    if (firstIndex < 0) firstIndex = index;
+    lastIndex = index;
+    count++;
+  }
+  return {
+    count,
+    startIndex: firstIndex < 0 ? null : firstIndex,
+    endIndexExclusive: lastIndex < 0 ? null : lastIndex + 1
+  };
+}
+
 function buildYearlyCausalLedger(record, year, before, after) {
   const startDay = (year - 1) * DAYS_PER_CAMPAIGN_YEAR;
   const endDay = year * DAYS_PER_CAMPAIGN_YEAR;
@@ -507,12 +530,14 @@ function buildYearlyCausalLedger(record, year, before, after) {
   const dailyPasses = inYear(record.dailyPassEvidence, 'campaignDay');
   return {
     year, startDay, endDay, domains,
+    // Raw evidence remains in the campaign-level arrays. These index ranges keep
+    // annual ledgers traceable without duplicating large records five times.
     causalAttribution: {
-      appliedDecisions: decisions,
-      autonomousNpcDecisionTraces: npcTraces,
-      directedRelationshipChanges: relationshipChanges,
-      causalEvents,
-      institutionalActions
+      appliedDecisions: evidenceRange(record.decisions, startDay, endDay),
+      autonomousNpcDecisionTraces: evidenceRange(record.npcDecisionTraces, startDay, endDay),
+      directedRelationshipChanges: evidenceRange(record.relationshipChanges, startDay, endDay),
+      causalEvents: evidenceRange(record.causalEvents, startDay, endDay),
+      institutionalActions: evidenceRange(record.institutionalActions, startDay, endDay)
     },
     coverage: {
       dailyPasses: dailyPasses.length,
@@ -614,6 +639,13 @@ function runCampaign(seed, policy) {
     },
     decisions: record.decisions,
     npcDecisionTraces: record.npcDecisionTraces,
+    // Preserve each agent's complete action history once; daily traces above retain
+    // the exact observation count and latest action at every decision point.
+    npcActionHistories: Object.fromEntries(
+      Object.values(simulation.state.livingRealm?.npcAgents || {})
+        .filter(agent => agent?.id)
+        .map(agent => [agent.id, cloneEvidence(agent.actionHistory || [])])
+    ),
     relationshipChanges: record.relationshipChanges,
     causalEvents: record.causalEvents,
     institutionalActions: record.institutionalActions,
