@@ -295,7 +295,7 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
   }
 
   // Advance two independently reloaded copies by one full day. At the terminal checkpoint,
-  // this proves continuation beyond day 1,460 without changing the campaign's final-day result.
+  // this proves continuation beyond day 1,800 without changing the campaign's final-day result.
   const controlDay = advanceOneDay(simulation, policy);
   const controlContinuationState = JSON.parse(simulation.exportSnapshot());
   const controlContinuationFingerprint = computeAuthoritativeStateFingerprint(controlContinuationState);
