@@ -284,7 +284,9 @@ export const ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT = [
   ...ELDAR_FORMATIVE_BETRAYALS.map(item => `${item.title} (age ${item.age}): ${item.record}`),
   'TEN ADDITIONAL TRAUMA AND SCAR RECORDS — NOT THE SAME AS THE TEN BETRAYALS:',
   ...ELDAR_TRAUMAS_AND_SCARS.map(item => `${item.title}: ${item.record}`),
-  'TEN REGISTERED FEATS AND MILESTONES — PRESERVE THEIR RECORDS BUT DO NOT INVENT DATES OR AGES:',
+  'COMPLETE AGE-ORDERED BIOGRAPHY — ALL PRE-CAMPAIGN AGES ARE FIXED:',
+  ...ELDAR_BIOGRAPHICAL_CHRONOLOGY.map(item => `${item.age}: ${item.title} — ${item.summary}`),
+  'TEN REGISTERED FEATS AND MILESTONES — their ages and descriptions are authorially fixed; preserve the recorded limits:',
   ...ELDAR_FEATS_AND_MILESTONES.map(item => `${item.title}: ${item.record}`),
   'CHARACTER MATRIX AND PERSONAL CONDUCT:',
   ...Object.entries(ELDAR_CHARACTER_MATRIX).map(([key, value]) => `${key}: ${value}`),
@@ -313,8 +315,8 @@ export const ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT = [
   ELDAR_GARAMOV_BIOGRAPHY.identity,
   ELDAR_GARAMOV_BIOGRAPHY.physicalProfile,
   ELDAR_GARAMOV_BIOGRAPHY.seat,
-  'Eldar was raised at Blackthorne Keep by Grand Duke Roderan Garamov and Duchess Elira Garamov. His education included the obligations of frontier stewardship, law, petitions, accounts, military command, arms, riding and logistics.',
-  'Publicly recorded milestones: age 18 Frostgate Relief, which saved forty-two miners and travellers at the cost of two escort deaths and seven wounded; age 20 succession after Roderan’s death under the Garamov Compact; the founding and later expansion of the Black Banner; age 24 Widow’s Notch, where Eldar was wounded in the right shoulder and eleven Bannermen were killed with twenty-two wounded; age 28 Greybridge, where he chose to preserve the supply crossing, suffered three cracked ribs and four personnel were killed with nine wounded; age 31 marriage to Aliya Jamiyeva.',
+  'Eldar was born on the seventeenth day of First Thaw at Blackthorne Keep. His paternal line is Maelor, Arven, Torren, Halric, Edren, Maelor II, Othric, Vane, Roderan and Eldar. He was raised at Blackthorne Keep by Grand Duke Roderan and Duchess Elira. His education included frontier stewardship, law, petitions, accounts, military command, arms, riding and logistics.',
+  'Publicly recorded milestones: age 16 Siege of Frostwall before the Banner; age 18 Frostgate Relief, which saved forty-two miners and travellers at the cost of two escort deaths and seven wounded; age 20 succession after Roderan’s death under the Garamov Compact; founding of the Black Banner at 22 and growth to one thousand sworn by 31; age 24 Widow’s Notch, where Eldar was wounded in the right shoulder and eleven Bannermen were killed with twenty-two wounded; age 27 Frostgate Parley; age 28 Greybridge, where he chose to preserve the supply crossing, suffered three cracked ribs and four personnel were killed with nine wounded; age 30 rescue of King Rovan III’s treasury barge; age 31 marriage to Aliya Jamiyeva.',
   'At age 32 on Campaign Day 1, Eldar is at Blackthorne Keep and has not yet received physical confirmation of King Aldric III’s death. The courier has not arrived, the Electors have not been summoned and the Great Gathering has not convened.',
   'Birth is fixed to the seventeenth day of First Thaw in the East Family Chamber at Blackthorne Keep; no absolute continental year is imposed. No direct child or descendant exists at campaign opening. Do not contradict the complete paternal line or age-ordered biography, and do not predetermine later political outcomes.'
 ].join(' ');
