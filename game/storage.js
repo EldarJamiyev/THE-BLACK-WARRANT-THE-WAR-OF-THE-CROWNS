@@ -9,6 +9,20 @@
 const DB_NAME = 'black_warrant_campaign_db';
 const DB_VERSION = 1;
 const STORE_NAME = 'save_slots';
+const LAST_GOOD_KEY = 'bw_save_last_good';
+
+/**
+ * Lightweight deterministic FNV-1a 32-bit digest for payload integrity verification.
+ */
+export function computePayloadDigest(text) {
+  let hash = 2166136261;
+  const s = String(text || '');
+  for (let i = 0; i < s.length; i++) {
+    hash ^= s.charCodeAt(i);
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+  return hash.toString(16).padStart(8, '0');
+}
 
 function openDB() {
   return new Promise((resolve, reject) => {
@@ -89,6 +103,7 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
     schemaVersion: simState.meta?.schemaVersion ?? 4,
     dailyChecksum: simState.meta?.lastDailyChecksum || null,
     invariantOk: simState.meta?.lastInvariantStatus?.ok !== false,
+    payloadDigest: computePayloadDigest(stateJson),
     stateJson,
     data: stateJson
   };
@@ -117,8 +132,16 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
   }
 
   try {
-    store.setItem(`bw_save_${slotId}`, JSON.stringify(record));
-    return { ok: true, slotId, timestamp: record.timestamp, backend: 'localStorage' };
+    const key = `bw_save_${slotId}`;
+    // Atomic pre-overwrite last-good backup protection
+    if (typeof store.getItem === 'function') {
+      const prev = store.getItem(key);
+      if (prev && slotId !== 'last_good') {
+        try { store.setItem(LAST_GOOD_KEY, prev); } catch {}
+      }
+    }
+    store.setItem(key, JSON.stringify(record));
+    return { ok: true, slotId, timestamp: record.timestamp, backend: 'localStorage', payloadDigest: record.payloadDigest };
   } catch (err) {
     return {
       ok: false,

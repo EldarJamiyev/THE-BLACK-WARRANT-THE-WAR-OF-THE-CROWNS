@@ -6,6 +6,24 @@ import zlib from 'node:zlib';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolveCharacterVoiceCast } from './game/npc-dossiers.js';
+import { GameSimulation } from './game/engine-core.js';
+
+const SIM_BRIDGE_SESSIONS = new Map();
+const MAX_SIM_BRIDGE_SESSIONS = 8;
+const SIM_BRIDGE_TTL_MS = 30 * 60 * 1000;
+
+function pruneSimBridgeSessions() {
+  const now = Date.now();
+  for (const [id, entry] of SIM_BRIDGE_SESSIONS.entries()) {
+    if (now - entry.lastAccess > SIM_BRIDGE_TTL_MS) {
+      SIM_BRIDGE_SESSIONS.delete(id);
+    }
+  }
+  while (SIM_BRIDGE_SESSIONS.size >= MAX_SIM_BRIDGE_SESSIONS) {
+    const oldest = SIM_BRIDGE_SESSIONS.keys().next().value;
+    SIM_BRIDGE_SESSIONS.delete(oldest);
+  }
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
@@ -1256,6 +1274,113 @@ const server = http.createServer(async (req, res) => {
   }
 
   const reqPath = req.url.split('?')[0];
+
+  if (req.method === 'GET' && reqPath === '/api/health') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
+    res.end(JSON.stringify({
+      ok: true,
+      service: 'the-black-warrant-2d',
+      pure2d: true,
+      zeroRuntimeDeps: true,
+      bindHost: BIND_HOST,
+      allowLan: ALLOW_LAN,
+      nodeVersion: process.versions.node,
+      uptimeSec: Math.round(process.uptime()),
+      activeSimSessions: SIM_BRIDGE_SESSIONS.size,
+      providersConfigured: {
+        openrouter: Boolean(LOCAL_ENV.OPENROUTER_API_KEY),
+        groq: Boolean(LOCAL_ENV.GROQ_API_KEY),
+        mistral: Boolean(LOCAL_ENV.MISTRAL_API_KEY),
+        gemini: Boolean(LOCAL_ENV.GEMINI_API_KEY),
+        elevenlabs: Boolean(LOCAL_ENV.ELEVENLABS_API_KEY || LOCAL_ENV.ELEVENLABS_BACKUP_KEY),
+        fal: Boolean(LOCAL_ENV.FAL_KEY),
+        hf: Boolean(LOCAL_ENV.HF_TOKEN)
+      }
+    }));
+    return;
+  }
+
+  if (req.method === 'POST' && reqPath === '/api/sim/session') {
+    const auth = verifyProtectedApiRequest(req);
+    if (!auth.ok) {
+      res.writeHead(auth.status, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: auth.reason }));
+      return;
+    }
+    try {
+      const body = await readJsonBody(req);
+      pruneSimBridgeSessions();
+      const sessionId = `sim_${crypto.randomBytes(6).toString('hex')}`;
+      const sim = new GameSimulation({
+        seed: Number.isFinite(Number(body?.seed)) ? Number(body.seed) : 424242,
+        startCharacterId: body?.startCharacterId || 'eldar_garamov',
+        toneMode: body?.toneMode || 'canon_grounded'
+      });
+      SIM_BRIDGE_SESSIONS.set(sessionId, { sim, lastAccess: Date.now() });
+      res.writeHead(201, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({
+        ok: true,
+        sessionId,
+        day: sim.state.meta.totalDaysElapsed + 1,
+        locationId: sim.state.logistics.playerParty.locationId,
+        treasurySM: Math.round(sim.state.economy.treasurySM),
+        grainStoresT: Math.round(sim.state.economy.grainStoresT)
+      }));
+    } catch (err) {
+      res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: err.message }));
+    }
+    return;
+  }
+
+  const simMatch = /^\/api\/sim\/(sim_[a-f0-9]+)\/(snapshot|command)$/.exec(reqPath);
+  if (simMatch) {
+    const auth = verifyProtectedApiRequest(req);
+    if (!auth.ok) {
+      res.writeHead(auth.status, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: auth.reason }));
+      return;
+    }
+    const [, sid, action] = simMatch;
+    const entry = SIM_BRIDGE_SESSIONS.get(sid);
+    if (!entry) {
+      res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: 'Unknown or expired simulation session.' }));
+      return;
+    }
+    entry.lastAccess = Date.now();
+    if (req.method === 'GET' && action === 'snapshot') {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(entry.sim.exportSnapshot());
+      return;
+    }
+    if (req.method === 'POST' && action === 'command') {
+      try {
+        const body = await readJsonBody(req);
+        let result = null;
+        if (body?.type === 'STEP_HOURS') {
+          const hrs = Math.max(1, Math.min(240, Number(body.hours || 24)));
+          for (let i = 0; i < hrs; i++) entry.sim.stepHour();
+          result = { steppedHours: hrs };
+        } else {
+          result = entry.sim.executeCommand(body || {});
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({
+          ok: true,
+          result,
+          day: entry.sim.state.meta.totalDaysElapsed + 1,
+          treasurySM: Math.round(entry.sim.state.economy.treasurySM),
+          grainStoresT: Math.round(entry.sim.state.economy.grainStoresT),
+          invariantOk: entry.sim.validateInvariants().ok
+        }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+      return;
+    }
+  }
 
   if (req.method === 'GET' && reqPath === '/api/tts-status') {
     const activeProvider = LOCAL_ENV.TTS_BASE_URL

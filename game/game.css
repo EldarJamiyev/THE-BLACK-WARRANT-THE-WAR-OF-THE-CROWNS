@@ -4791,15 +4791,19 @@ a:focus-visible {
   }
 
   .rail-btn,
-  .speed-btn,
-  .util-btn,
-  .topbar-crest,
-  .hud-metric,
   .outliner-tab-btn,
   .zoom-pill,
   .cmd-btn {
     min-height: 44px;
     min-width: 44px;
+  }
+
+  .hud-topbar .speed-btn,
+  .hud-topbar .util-btn,
+  .hud-topbar .hud-metric,
+  .hud-topbar .topbar-crest {
+    min-height: 36px;
+    min-width: 36px;
   }
 
   /* Prevent voice bar and onboarding toast from overlapping open mobile drawers */

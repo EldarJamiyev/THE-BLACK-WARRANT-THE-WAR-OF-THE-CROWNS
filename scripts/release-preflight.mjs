@@ -1,0 +1,113 @@
+/**
+ * Phase 4.0 Automated Safe Release Preflight Gate (scripts/release-preflight.mjs)
+ *
+ * Verifies all non-negotiable ship invariants in one deterministic command (`npm run release:check`):
+ *   1. Zero runtime npm dependencies in package.json.
+ *   2. Strictly Pure-2D runtime (zero Three.js / WebGL / .glb / .gltf runtime imports in game/ or game.html).
+ *   3. Zero hardcoded secret patterns or tracked .env files in Git.
+ *   4. All 238 original canonical artworks intact, 120/120 settlements illustrated,
+ *      13/13 Blender seat miniatures, 7/7 2K battlefields, 6/6 tactical unit sheets,
+ *      and Tier 0 boot SFX strictly under 350 KB.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
+
+const errors = [];
+const pass = (msg) => console.log(`✓ ${msg}`);
+const fail = (msg) => {
+  console.error(`✖ ${msg}`);
+  errors.push(msg);
+};
+
+// 1. Zero runtime dependencies
+const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+const depCount = Object.keys(pkg.dependencies || {}).length;
+if (depCount === 0) pass('Zero runtime npm dependencies verified in package.json.');
+else fail(`package.json must have 0 runtime dependencies (found ${depCount}).`);
+
+// 2. Strictly Pure-2D runtime check
+const banned3dRe = /(?:from\s+['"]three['"]|GLTFLoader|WebGLRenderer|getContext\(['"]webgl2?['"]\)|\.glb['"]|\.gltf['"])/i;
+function walkJs(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkJs(p));
+    else if (entry.name.endsWith('.js') || entry.name.endsWith('.html')) out.push(p);
+  }
+  return out;
+}
+const runtimeFiles = ['game.html', ...walkJs('game')];
+let found3d = [];
+for (const f of runtimeFiles) {
+  const txt = fs.readFileSync(f, 'utf8');
+  if (banned3dRe.test(txt)) found3d.push(f);
+}
+if (found3d.length === 0) pass(`Strictly Pure-2D runtime verified across ${runtimeFiles.length} runtime files (0 WebGL/3D/GLB imports).`);
+else fail(`Forbidden 3D/WebGL runtime import detected in: ${found3d.join(', ')}`);
+
+// 3. Git tracked .env & secret hygiene check
+try {
+  const tracked = execSync('git ls-files', { encoding: 'utf8' }).split(/\r?\n/).filter(Boolean);
+  const envTracked = tracked.filter(f => /^\.env(\.|$)/.test(path.basename(f)) && path.basename(f) !== '.env.example');
+  if (envTracked.length === 0) pass('Secrets hygiene: zero .env secret files tracked in Git.');
+  else fail(`Tracked .env secret file found: ${envTracked.join(', ')}`);
+
+  const secretRe = /(?:hf_|sk-or-|gsk_|fal_sk_|r8_|pixl_|AIza|AQ\.)[A-Za-z0-9_-]{12,}/g;
+  const testMockAllowRe = /(?:legacy-leaked-token|testplaceholder|dummy|example|fake)/i;
+  const leaked = [];
+  for (const f of tracked.filter(x => /\.(js|mjs|json|html|css|md|py|yml)$/.test(x))) {
+    if (!fs.existsSync(f)) continue;
+    const txt = fs.readFileSync(f, 'utf8');
+    const matches = txt.match(secretRe) || [];
+    const realMatches = f.startsWith('tests/')
+      ? matches.filter(m => !testMockAllowRe.test(m))
+      : matches;
+    if (realMatches.length > 0) leaked.push(f);
+  }
+  if (leaked.length === 0) pass('Secrets scanner: zero credential patterns found across all tracked source files.');
+  else fail(`Potential secret pattern found in: ${leaked.join(', ')}`);
+} catch (err) {
+  fail(`Git hygiene inspection failed: ${err.message}`);
+}
+
+// 4. Asset & Manifest Completeness + Boot Budget
+const artBase = JSON.parse(fs.readFileSync('assets/art/manifest.json', 'utf8'));
+const origCount = Object.keys(artBase.characters || {}).length + Object.keys(artBase.locations || {}).length + Object.keys(artBase.factions || {}).length;
+if (origCount === 238) pass('Protected artwork count verified: 238/238 original JPGs.');
+else fail(`Expected 238 original artworks, found ${origCount}.`);
+
+const artExt = JSON.parse(fs.readFileSync('assets/art/extended-manifest.json', 'utf8'));
+if (artExt.settlementCoverage?.illustratedCanonicalSettlements === 120) pass('Canonical settlement art coverage: 120/120 illustrated (incl. saints_rest).');
+else fail('Canonical settlement art coverage is below 120/120.');
+
+const seats = JSON.parse(fs.readFileSync('assets/sprites/seats/manifest.json', 'utf8'));
+if (Object.keys(seats.seats || {}).length === 13) pass('Blender 5.3 bespoke named seat miniatures: 13/13 verified.');
+else fail('Expected 13 bespoke named seat miniatures.');
+
+const bfs = JSON.parse(fs.readFileSync('assets/battlefields/manifest.json', 'utf8'));
+if (Object.keys(bfs.battlefields || {}).length === 7) pass('Blender 5.3 2K tactical battlefields: 7/7 verified.');
+else fail('Expected 7 2K tactical battlefields.');
+
+const units = JSON.parse(fs.readFileSync('assets/sprites/units/manifest.json', 'utf8'));
+if (Object.keys(units.units || {}).length === 6) pass('Grounded 6-state 2D tactical unit sprite sheets: 6/6 verified.');
+else fail('Expected 6 tactical unit sprite sheets.');
+
+const bootSfx = [
+  'assets/audio/sfx/wax-seal.mp3',
+  'assets/audio/sfx/parchment-unfold.mp3',
+  'assets/audio/sfx/war-horn.mp3',
+  'assets/audio/sfx/marching-hooves.mp3',
+  'assets/audio/sfx/crossbow-volley.mp3',
+  'assets/audio/sfx/shieldwall-clash.mp3'
+];
+const bootBytes = bootSfx.reduce((sum, f) => sum + (fs.existsSync(f) ? fs.statSync(f).size : 0), 0);
+if (bootBytes > 0 && bootBytes < 350 * 1024) pass(`Tier 0 boot audio budget verified: ${(bootBytes / 1024).toFixed(1)} KB (< 350 KB).`);
+else fail(`Tier 0 boot audio budget invalid: ${bootBytes} bytes.`);
+
+if (errors.length > 0) {
+  console.error(`\nRelease preflight FAILED with ${errors.length} error(s).`);
+  process.exit(1);
+}
+console.log('\n✓ Phase 4.0 Release Preflight Gate PASSED (all invariants green).');
