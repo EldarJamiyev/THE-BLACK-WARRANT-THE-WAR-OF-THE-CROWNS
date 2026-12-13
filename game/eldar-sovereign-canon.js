@@ -65,8 +65,6 @@ export const ELDAR_GARAMOV_BIOGRAPHY = Object.freeze({
     'Frostgate Relief, Siege of Frostwall and Shaft Nine are distinct events with separate dates, causes and outcomes.',
     'The Black Warrant remains both Eldar’s epithet and the name of a doctrine/extraordinary authority; keep the two uses distinct.',
     'The age-twenty treasury snapshot is not the age-thirty-two campaign baseline.'
-  ]),
-
   ])
 });
 
@@ -79,7 +77,6 @@ export const ELDAR_GARAMOV_BIOGRAPHY_CONTEXT = [
   ...ELDAR_GARAMOV_BIOGRAPHY.upbringing,
   ...ELDAR_GARAMOV_BIOGRAPHY.chronology.map(item => `${item.age} — ${item.title}: ${item.record}`),
   'CHRONOLOGY LIMITS: ' + ELDAR_GARAMOV_BIOGRAPHY.chronologyLimits.join(' '),
-  ELDAR_GARAMOV_COMPLETE_CHRONOLOGY_SUMMARY,
   'The ten canonical feats and ten trauma/scar records are age-placed in ELDAR_BIOGRAPHICAL_CHRONOLOGY and the Complete Life Chronology; do not repeat former unresolved wording.',
   'Knowledge boundary: biography is authorial canon, not universal NPC knowledge. NPCs may cite only facts they witnessed, were told, obtained through a credible record or can reasonably infer. The private betrayal set, unanswered call, family crisis and undisclosed scars are not automatically known to every character.',
   'Eldar’s peak-human attributes describe his inherent capability; mastery-tree ranks describe campaign specialisation, doctrine unlocks and operational investment. Do not downgrade his personal capability to make progression work, and do not set every mastery node to unlocked or erase the RPG progression system.'
