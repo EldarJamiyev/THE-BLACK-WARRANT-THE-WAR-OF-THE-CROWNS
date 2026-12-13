@@ -269,9 +269,8 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
       'Reloaded checkpoint must satisfy invariants at day ' + checkpointDay);
   }
 
-  // Advance the original and reloaded copy by one full day. At the terminal checkpoint,
-  // two reloaded copies are advanced instead, proving continuation beyond day 1,460
-  // without changing the campaign's required final-day result.
+  // Advance two independently reloaded copies by one full day. At the terminal checkpoint,
+  // this proves continuation beyond day 1,460 without changing the campaign's final-day result.
   const left = restored;
   const right = replay;
   const leftDay = advanceOneDay(left, policy);
