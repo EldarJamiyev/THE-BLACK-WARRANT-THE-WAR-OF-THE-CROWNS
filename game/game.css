@@ -4743,3 +4743,77 @@ body[data-state="paused"] #gameShell {
   border-color: var(--gold);
 }
 
+/* ============================================================================
+   PHASE 3.6: DIEGETIC CONTROL STATES, ACCESSIBILITY & MOBILE TOUCH ERGONOMICS
+   Strictly isolated to :focus-visible / coarse-pointer / <=768px viewports
+   so desktop 1920x1080 layout remains untouched.
+   ============================================================================ */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold-bright, #f1dfb2);
+  outline-offset: 2px;
+}
+
+.cmd-btn:active:not(:disabled),
+.rail-btn:active:not(:disabled),
+.speed-btn:active:not(:disabled),
+.util-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.cmd-btn:disabled,
+.rail-btn:disabled,
+.util-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .hud-topbar {
+    padding-top: max(4px, env(safe-area-inset-top));
+    padding-left: max(6px, env(safe-area-inset-left));
+    padding-right: max(6px, env(safe-area-inset-right));
+  }
+
+  .bottom-command-stack {
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+
+  .rail-btn,
+  .speed-btn,
+  .util-btn,
+  .topbar-crest,
+  .hud-metric,
+  .outliner-tab-btn,
+  .zoom-pill,
+  .cmd-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Prevent voice bar and onboarding toast from overlapping open mobile drawers */
+  .statecraft-drawer.open ~ .tutorial-toast,
+  .statecraft-drawer.open ~ .voice-player-bar {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .voice-player-bar {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+    z-index: 45;
+  }
+}
+
+

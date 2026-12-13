@@ -100,6 +100,7 @@ import { voiceNarrator, getVoiceSettings, saveVoiceSettings } from './voice-narr
 import { initLocaleFromEnvironment, setLocale, getLocale, getTextDirection, t } from './i18n.js';
 import { telemetry, TELEMETRY_EVENTS } from './telemetry.js';
 import { installAutomationBridge } from './automation-bridge.js';
+import { OnboardingFunnelController, DAWN_WATCH_BEATS } from './onboarding.js';
 
 export const TUTORIAL_STEPS = [
   {
@@ -209,6 +210,10 @@ class BlackWarrantApp {
     };
 
     this.dragState = null;
+    this._activePointers = new Map();
+    this._pinchPrevDist = null;
+    this._longPressTimer = null;
+    this.onboarding = new OnboardingFunnelController({ telemetry });
     this.mapDirty = true;
     this.battleDirty = true;
     this.mapWarmupUntil = performance.now() + 1200;
@@ -861,11 +866,32 @@ class BlackWarrantApp {
   bindMapInteractions() {
     this.canvas.addEventListener('pointerdown', (e) => {
       if (document.body.dataset.state !== 'playing') return;
+      this._activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this._activePointers.size === 2) {
+        clearTimeout(this._longPressTimer);
+        this.dragState = null;
+        const pts = Array.from(this._activePointers.values());
+        this._pinchPrevDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        return;
+      }
       const worldPt = this.mapRenderer.screenToWorld(e.clientX, e.clientY);
       if (this.mapRenderer.penActive) {
         this.mapRenderer.activeStroke = [worldPt];
         this.mapRenderer.penStrokes.push(this.mapRenderer.activeStroke);
         return;
+      }
+      if (e.pointerType === 'touch') {
+        clearTimeout(this._longPressTimer);
+        this._longPressTimer = setTimeout(() => {
+          if (this.dragState && !this.dragState.moved) {
+            const pt = this.mapRenderer.screenToWorld(e.clientX, e.clientY);
+            const nearSet = this.mapRenderer.findSettlementNear(pt.x, pt.y);
+            if (nearSet) {
+              this.updateHoverReadout(nearSet, -1, e.clientX, e.clientY);
+              this.showFeedback(`Inspecting ${nearSet.name} — tap again to enter seat.`);
+            }
+          }
+        }, 450);
       }
       this.dragState = {
         startX: e.clientX,
@@ -878,6 +904,22 @@ class BlackWarrantApp {
 
     window.addEventListener('pointermove', (e) => {
       if (document.body.dataset.state !== 'playing') return;
+      if (this._activePointers.has(e.pointerId)) {
+        this._activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (this._activePointers.size === 2 && this._pinchPrevDist) {
+        const pts = Array.from(this._activePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const midX = (pts[0].x + pts[1].x) * 0.5;
+        const midY = (pts[0].y + pts[1].y) * 0.5;
+        if (dist > 10 && this._pinchPrevDist > 10 && typeof this.mapRenderer.zoomAt === 'function') {
+          const factor = Math.max(0.85, Math.min(1.18, dist / this._pinchPrevDist));
+          this.mapRenderer.zoomAt(midX, midY, factor);
+          this.markMapDirty();
+        }
+        this._pinchPrevDist = dist;
+        return;
+      }
       if (this.mapRenderer.activeStroke) {
         const pt = this.mapRenderer.screenToWorld(e.clientX, e.clientY);
         this.mapRenderer.activeStroke.push(pt);
@@ -888,6 +930,7 @@ class BlackWarrantApp {
         const dy = e.clientY - this.dragState.lastY;
         if (Math.hypot(e.clientX - this.dragState.startX, e.clientY - this.dragState.startY) > 5) {
           this.dragState.moved = true;
+          clearTimeout(this._longPressTimer);
         }
         this.mapRenderer.panBy(dx, dy);
         this.dragState.lastX = e.clientX;
@@ -915,6 +958,9 @@ class BlackWarrantApp {
     this.canvas.addEventListener('pointerleave', () => this.hideMapTooltip());
 
     window.addEventListener('pointerup', (e) => {
+      clearTimeout(this._longPressTimer);
+      this._activePointers.delete(e.pointerId);
+      if (this._activePointers.size < 2) this._pinchPrevDist = null;
       if (this.mapRenderer.activeStroke) {
         this.mapRenderer.activeStroke = null;
         this.markMapDirty();
@@ -923,6 +969,10 @@ class BlackWarrantApp {
       if (!this.dragState) return;
       const wasClick = !this.dragState.moved;
       this.dragState = null;
+    this._activePointers = new Map();
+    this._pinchPrevDist = null;
+    this._longPressTimer = null;
+    this.onboarding = new OnboardingFunnelController({ telemetry });
       this.markMapDirty();
 
       if (wasClick && e.target === this.canvas) {
@@ -2329,6 +2379,10 @@ class BlackWarrantApp {
 
     window.addEventListener('blur', () => {
       this.dragState = null;
+    this._activePointers = new Map();
+    this._pinchPrevDist = null;
+    this._longPressTimer = null;
+    this.onboarding = new OnboardingFunnelController({ telemetry });
       this.mapRenderer.activeStroke = null;
     });
   }
