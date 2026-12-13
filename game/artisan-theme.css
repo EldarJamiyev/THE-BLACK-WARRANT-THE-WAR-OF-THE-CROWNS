@@ -1,0 +1,328 @@
+/* ==========================================================================
+ * THE BLACK WARRANT: THE WAR OF THE CROWNS — ILLUMINATED SOVEREIGN EDITION
+ * Phase 6.0 Artisan Design System (game/artisan-theme.css)
+ *
+ * Tactile Dark Oak, Hammered Brass, Illuminated Vellum Parchment & Wax Seal
+ * Zero external image/network dependencies — 100% pure CSS gradients & inline SVG.
+ * ========================================================================== */
+
+:root {
+  /* Core Artisan Palette */
+  --oak-deep: #15110d;
+  --oak-panel: #211a14;
+  --oak-raised: #2d231a;
+  --oak-border: #4a3723;
+  --brass-bright: #e6c67c;
+  --brass-mid: #c49b4e;
+  --brass-dark: #745526;
+  --vellum-light: #efe3c4;
+  --vellum-mid: #e1cfa5;
+  --vellum-edge: #bda371;
+  --ink-vellum: #241910;
+  --ink-vellum-muted: #5a4630;
+  --wax-crimson: #992225;
+  --wax-crimson-dark: #5f1114;
+  --sea-slate: #1d303b;
+
+  /* Harmonize base game.css variables to warm Oak & Brass */
+  --bg-obsidian: #13100d;
+  --surface-iron: #1f1913;
+  --surface-raised: #2b2219;
+  --surface-panel: rgba(31, 24, 18, 0.97);
+  --border-hairline: rgba(196, 155, 78, 0.32);
+  --border-strong: rgba(230, 198, 124, 0.64);
+  --gold: #c9a255;
+  --gold-bright: #f2d896;
+  --ink: #efe6d2;
+  --ink-muted: #b9a98e;
+  --crimson: #b84245;
+  --emerald: #57a974;
+  --steel-blue: #6d95b0;
+
+  /* Reusable Wood Grain & Brass Bevel Gradients */
+  --oak-surface-grad: linear-gradient(180deg, #2a2118 0%, #1d1610 52%, #17120d 100%);
+  --oak-horizontal-grad: linear-gradient(90deg, #1d1610 0%, #261d15 50%, #1b1510 100%);
+  --brass-bar-grad: linear-gradient(180deg, #e7c87e 0%, #b88e42 55%, #8a6629 100%);
+  --vellum-grad: linear-gradient(180deg, #f3e8cb 0%, #e7d6ae 58%, #dac394 100%);
+  --oak-bevel-shadow: inset 0 1px 0 rgba(236, 206, 138, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.72), 0 8px 26px rgba(0, 0, 0, 0.62);
+}
+
+/* Reusable Artisan Material Primitives */
+.artisan-oak-frame {
+  background: var(--oak-surface-grad);
+  border: 1.5px solid var(--brass-dark);
+  box-shadow: var(--oak-bevel-shadow), 0 0 0 1px rgba(10, 7, 4, 0.85);
+  position: relative;
+}
+
+.artisan-oak-frame::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(212, 179, 110, 0.16);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.artisan-vellum-sheet {
+  background: var(--vellum-grad);
+  color: var(--ink-vellum);
+  border: 1px solid var(--vellum-edge);
+  box-shadow:
+    inset 0 0 24px rgba(116, 85, 38, 0.22),
+    inset 0 1px 0 rgba(255, 249, 232, 0.72),
+    0 4px 14px rgba(0, 0, 0, 0.44);
+}
+
+.artisan-vellum-sheet h1,
+.artisan-vellum-sheet h2,
+.artisan-vellum-sheet h3,
+.artisan-vellum-sheet h4,
+.artisan-vellum-sheet strong {
+  color: #21160d;
+}
+
+.artisan-vellum-sheet small,
+.artisan-vellum-sheet .intel-meta-line {
+  color: var(--ink-vellum-muted);
+}
+
+/* Embossed Crimson Wax Seal Medallion */
+.artisan-wax-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #c83d40 0%, var(--wax-crimson) 48%, var(--wax-crimson-dark) 100%);
+  border: 1.5px solid rgba(242, 186, 152, 0.35);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 200, 180, 0.32),
+    inset 0 -2px 4px rgba(38, 4, 6, 0.75),
+    0 2px 6px rgba(0, 0, 0, 0.58);
+  color: #f3d5a5;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.artisan-wax-seal--lg {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+}
+
+/* Tactile Oak & Brass Buttons */
+.cmd-btn,
+.util-btn,
+.speed-btn,
+.dock-btn {
+  background: linear-gradient(180deg, #32261c 0%, #231a13 55%, #1a130e 100%);
+  border: 1px solid rgba(196, 155, 78, 0.38);
+  box-shadow: inset 0 1px 0 rgba(240, 212, 146, 0.16), 0 1px 3px rgba(0, 0, 0, 0.45);
+  color: var(--ink);
+  transition: border-color 140ms ease, background 140ms ease, transform 90ms ease, box-shadow 140ms ease;
+}
+
+.cmd-btn:hover:not(:disabled),
+.util-btn:hover:not(:disabled),
+.speed-btn:hover:not(:disabled),
+.dock-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3f3022 0%, #2c2117 100%);
+  border-color: var(--brass-bright);
+  color: var(--gold-bright);
+}
+
+.cmd-btn.gold,
+.btn-primary-gold,
+.speed-btn.active {
+  background: linear-gradient(180deg, #6e5225 0%, #4d3716 55%, #3b290f 100%);
+  border-color: var(--brass-bright);
+  color: #fff3d2;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 182, 0.38), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.cmd-btn.gold:hover:not(:disabled),
+.btn-primary-gold:hover:not(:disabled) {
+  background: linear-gradient(180deg, #84632c 0%, #5e441b 100%);
+  border-color: #f8e2a5;
+}
+
+/* Custom Hammered Brass Range Sliders (Parley & Sovereign Audio Mixer) */
+input[type="range"].artisan-brass-slider,
+.artisan-mixer-modal input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 9px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #120e0a 0%, #241b13 100%);
+  border: 1px solid rgba(196, 155, 78, 0.45);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+}
+
+input[type="range"].artisan-brass-slider::-webkit-slider-thumb,
+.artisan-mixer-modal input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--brass-bar-grad);
+  border: 1px solid #f7dfa0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 248, 224, 0.55);
+  cursor: grab;
+}
+
+input[type="range"].artisan-brass-slider::-moz-range-thumb,
+.artisan-mixer-modal input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--brass-bar-grad);
+  border: 1px solid #f7dfa0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.72);
+  cursor: grab;
+}
+
+/* Carved-Oak Ornamental Top Crest Ribbon (Desktop >= 1180px only — preserves mobile <= 96px topbar!) */
+.artisan-crown-banner {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .artisan-crown-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    height: 30px;
+    background: linear-gradient(180deg, #2d231a 0%, #1c1510 55%, #140f0b 100%);
+    border-bottom: 1.5px solid var(--brass-dark);
+    box-shadow: inset 0 1px 0 rgba(236, 206, 138, 0.24), 0 2px 10px rgba(0, 0, 0, 0.65);
+    padding: 0 16px;
+    pointer-events: auto;
+    position: relative;
+    z-index: 22;
+  }
+
+  .artisan-crown-banner-filigree {
+    flex: 1;
+    max-width: 240px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--brass-dark) 35%, var(--brass-bright) 100%);
+    opacity: 0.72;
+  }
+
+  .artisan-crown-banner-filigree.right {
+    background: linear-gradient(90deg, var(--brass-bright) 0%, var(--brass-dark) 65%, transparent 100%);
+  }
+
+  .artisan-crown-banner-crest {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    object-fit: cover;
+    border: 1px solid var(--brass-bright);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  }
+
+  .artisan-crown-banner-title {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--gold-bright);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    white-space: nowrap;
+  }
+
+  .hud-topbar {
+    top: 30px !important;
+  }
+
+  .left-statecraft-rail {
+    top: 88px !important;
+  }
+
+  .statecraft-drawer {
+    top: 88px !important;
+  }
+
+  .right-outliner {
+    top: 88px !important;
+  }
+}
+
+/* Warm Oak Chrome Overrides for Global Panels */
+.hud-topbar {
+  background: var(--oak-surface-grad);
+  border-bottom: 1.5px solid var(--brass-dark);
+  box-shadow: inset 0 1px 0 rgba(230, 198, 124, 0.18), 0 4px 16px rgba(0, 0, 0, 0.62);
+}
+
+.hud-metric {
+  background: rgba(18, 13, 9, 0.68);
+  border: 1px solid rgba(196, 155, 78, 0.24);
+  border-radius: 4px;
+}
+
+.right-outliner,
+.statecraft-drawer,
+.bottom-command-dock,
+.tutorial-toast,
+.pause-card {
+  background: var(--oak-surface-grad);
+  border-color: var(--brass-dark);
+  box-shadow: var(--oak-bevel-shadow);
+}
+
+.outliner-head,
+.drawer-header {
+  background: linear-gradient(180deg, #32271d 0%, #221a13 100%);
+  border-bottom: 1px solid rgba(196, 155, 78, 0.34);
+}
+
+.hover-readout-card,
+.drawer-section,
+.timer-item {
+  background: rgba(20, 15, 11, 0.78);
+  border-color: rgba(196, 155, 78, 0.24);
+}
+
+.sovereign-medallion {
+  background: var(--oak-surface-grad) !important;
+  border: 1.5px solid var(--brass-mid) !important;
+  box-shadow: var(--oak-bevel-shadow) !important;
+}
+
+.minimap-wrap,
+.minimap-card {
+  border: 1.5px solid var(--brass-mid);
+  background: #17120d;
+  box-shadow: inset 0 0 0 1px rgba(230, 198, 124, 0.2), 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* Accessible High-Contrast Focus Ring */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 2px;
+}
+
+/* Strict Mobile Safe-Area & Topbar <= 96px Guarantee */
+@media (max-width: 768px) {
+  .artisan-crown-banner {
+    display: none !important;
+  }
+  .hud-topbar {
+    top: 0 !important;
+  }
+}
