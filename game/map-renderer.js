@@ -2400,7 +2400,8 @@ export class WorldMapRenderer {
       } else if (this.lens === 'jurisdiction') {
         for (const site of this.strategicLocations || []) {
           if (!site || !Number.isFinite(site.x) || !Number.isFinite(site.y)) continue;
-          const polityId = site.polityId || site.ownerPolityId;
+          const ownershipRecord = lr.settlementStates?.[site.id];
+          const polityId = ownershipRecord?.ownerPolityId || ownershipRecord?.polityId || site.polityId || site.ownerPolityId;
           const polity = POLITIES.find(item => item.id === polityId);
           if (polityId === 'garamov_domain') drawStrategicMarker(site.x, site.y, '#c9a65b', site.isCanonical ? site.name : '', site.isCanonical ? 4.8 : 2.2);
           else if (polity) drawStrategicMarker(site.x, site.y, polity.color || '#8b8175', '', site.isCanonical ? 3.4 : 1.5);
@@ -2409,7 +2410,10 @@ export class WorldMapRenderer {
           if (route.status !== 'open' || !Array.isArray(route.nodes)) continue;
           for (const nodeId of route.nodes) {
             const site = this.strategicById.get(nodeId);
-            if (site) drawStrategicMarker(site.x, site.y, '#5f9d87', '', 2.8);
+            if (site) {
+              const permitted = Array.isArray(route.militaryAccessPolities) && route.militaryAccessPolities.includes('garamov_domain');
+              drawStrategicMarker(site.x, site.y, permitted ? '#d6a04b' : '#5f9d87', permitted ? 'Treaty military transit' : '', permitted ? 3.6 : 2.8);
+            }
           }
         }
       } else if (this.lens === 'elector_alignment') {

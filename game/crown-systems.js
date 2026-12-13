@@ -798,11 +798,20 @@ export function researchStateDoctrine(state, { doctrineId } = {}) {
   return { ok: true, message: `${doctrine.label} entered the research and ratification queue (${doctrine.days} days).` };
 }
 
-function deriveGovernmentConditions(state) {
+function routeTouchesPolity(route, polityId, graph = null) {
+  if (route.polityId === polityId || route.ownerPolityId === polityId) return true;
+  return (route.nodes || []).some(nodeId => graph?.getNode?.(nodeId)?.polityId === polityId);
+}
+
+function deriveGovernmentConditions(state, graph = null) {
   const cs = ensureCrownSystems(state);
   const routes = state.livingRealm?.tradeRoutes || [];
-  cs.governmentConditions.skeld.activeSeaLaneBlockades = routes.filter(r => r.tier === 'sea' && r.status === 'blockaded').length;
-  cs.governmentConditions.ashen.functioningSupplyRoutes = routes.filter(r => r.status === 'open' && (r.currentFlowRatio ?? 1) >= 0.7).length;
+  cs.governmentConditions.skeld.activeSeaLaneBlockades = routes.filter(r =>
+    (r.tier === 'sea' || r.type === 'sea') && r.status === 'blockaded' && routeTouchesPolity(r, 'skeld', graph)
+  ).length;
+  cs.governmentConditions.ashen.functioningSupplyRoutes = routes.filter(r =>
+    r.status === 'open' && (r.currentFlowRatio ?? 1) >= 0.7 && routeTouchesPolity(r, 'ashen', graph)
+  ).length;
   const neutralityPacts = (state.livingRealm?.diplomaticPacts || []).filter(p =>
     p.status === 'active' && (p.type === 'non_aggression' || p.type === 'neutrality')
   );
@@ -826,10 +835,13 @@ export function evaluateGovernmentConstraint(state, polityId, actionType, option
   if (polityId === 'avarran' && actionType === 'major_campaign' && cs.governmentConditions.avarran.councilConsent !== true) {
     return { allowed: false, reason: 'A major Avarran campaign requires an authenticated Council of Banner Lords consent record.' };
   }
-  if (polityId === 'ordel' && actionType === 'river_campaign' && !(state.livingRealm?.tradeRoutes || []).some(route => (route.tier === 'river' || route.type === 'river') && route.status === 'open')) {
+  if (polityId === 'ordel' && actionType === 'river_campaign' && !(state.livingRealm?.tradeRoutes || []).some(route => (route.tier === 'river' || route.type === 'river') && route.status === 'open' && routeTouchesPolity(route, 'ordel', options.graph))) {
     return { allowed: false, reason: 'The Ordel River Customs Chancery has no open surveyed river supply corridor.' };
   }
-  if (polityId === 'thornwald' && actionType === 'extended_campaign' && Number(state.livingRealm?.regionalGarrisons?.thornwald || 0) < 2) {
+  const thornwaldGarrisons = Object.entries(state.livingRealm?.settlementStates || {}).filter(([locationId, site]) =>
+    (site.ownerPolityId || graphPolityAt(options.graph, locationId, site.polityId)) === 'thornwald' && Number(site.garrisonReadiness || 0) >= 60
+  ).length;
+  if (polityId === 'thornwald' && actionType === 'extended_campaign' && thornwaldGarrisons < 2) {
     return { allowed: false, reason: 'Thornwald cannot sustain an extended march without two recorded regional garrisons.' };
   }
   if (polityId === 'veyrmark' && actionType === 'declare_war' && cs.governmentConditions.veyrmark.neutralityActive) {
@@ -837,6 +849,8 @@ export function evaluateGovernmentConstraint(state, polityId, actionType, option
   }
   return { allowed: true, reason: null };
 }
+
+function graphPolityAt(graph, locationId, fallback = null) { return graph?.getNode?.(locationId)?.polityId || fallback; }
 
 export function recordAvarranCouncilDecision(state, { consented, assemblyRecord } = {}) {
   const cs = ensureCrownSystems(state);
@@ -922,10 +936,10 @@ export function declareCampaign(state, graph, {
     veyrmark: 'declare_war'
   };
   const hasCoastalSupply = (state.livingRealm?.tradeRoutes || []).some(route =>
-    route.status === 'open' && (route.tier === 'sea' || route.type === 'sea') && (route.polityId === targetPolityId || (route.nodes || []).some(nodeId => graph?.getNode?.(nodeId)?.polityId === targetPolityId))
+    route.status === 'open' && (route.tier === 'sea' || route.type === 'sea') && routeTouchesPolity(route, targetPolityId, graph)
   );
   const governmentCheck = evaluateGovernmentConstraint(
-    state, targetPolityId, actionByGovernment[targetPolityId] || 'declare_war', { hasCoastalSupply }
+    state, targetPolityId, actionByGovernment[targetPolityId] || 'declare_war', { hasCoastalSupply, graph }
   );
   if (!governmentCheck.allowed) return { ok: false, message: governmentCheck.reason };
   const current = cs.wars.find(w => w.defenderPolityId === targetPolityId && w.status === 'active');
@@ -1049,6 +1063,10 @@ export function sealPeaceTreaty(state, graph, { draftId } = {}) {
       const posture = state.politics?.factionPostures?.[war.defenderPolityId];
       if (!posture || Number(posture.treasuryReserve || 0) < demand.amountSM) return { ok: false, message: 'The opposing treasury can no longer meet the reparations amount.' };
     }
+    if (demand.type === 'military_access') {
+      const route = (state.livingRealm?.tradeRoutes || []).find(item => item.id === demand.routeId);
+      if (!route || route.status !== 'open' || !(route.nodes || []).length || route.nodes.includes('widows_notch')) return { ok: false, message: 'Military-access route is no longer open and surveyed; renegotiate the treaty term.' };
+    }
     if (demand.type === 'cede_location') {
       const siege = state.logistics?.activeSieges?.[demand.locationId];
       const progress = clamp(Math.max(Number(siege?.progressPct ?? siege?.progress ?? siege?.siegeProgressPct ?? 0), 100 - Number(siege?.wallIntegrityPct ?? 100), Number(siege?.timberSiegeWorksPct || 0)), 0, 100);
@@ -1064,13 +1082,31 @@ export function sealPeaceTreaty(state, graph, { draftId } = {}) {
       const site = state.livingRealm?.settlementStates?.[demand.locationId];
       if (site) {
         site.ownerPolityId = war.attackerPolityId;
+        site.polityId = war.attackerPolityId;
         site.underOccupation = false;
         site.occupationPolityId = null;
+        site.lastTerritorialTransferDay = currentDay(state);
+        site.lastTerritorialTransferTreatyId = draft.id;
         if (!war.occupiedLocations.includes(demand.locationId)) war.occupiedLocations.push(demand.locationId);
       }
+      const transferredNode = graph?.getNode?.(demand.locationId);
+      if (transferredNode) {
+        transferredNode.polityId = war.attackerPolityId;
+        transferredNode.ownerPolityId = war.attackerPolityId;
+      }
+      const generatedLocation = state.worldExpansion?.generatedLocations?.find(location => location.id === demand.locationId);
+      if (generatedLocation) {
+        generatedLocation.polityId = war.attackerPolityId;
+        generatedLocation.ownerPolityId = war.attackerPolityId;
+      }
     } else if (demand.type === 'military_access') {
+      const route = (state.livingRealm?.tradeRoutes || []).find(item => item.id === demand.routeId);
+      if (!route) return { ok: false, message: 'Military-access route record disappeared before ratification.' };
       war.treatyRights = Array.isArray(war.treatyRights) ? war.treatyRights : [];
-      war.treatyRights.push({ type: 'military_access', routeId: demand.routeId });
+      war.treatyRights.push({ type: 'military_access', routeId: demand.routeId, grantedDay: currentDay(state), treatyId: draft.id });
+      route.militaryAccessPolities = Array.isArray(route.militaryAccessPolities) ? route.militaryAccessPolities : [];
+      if (!route.militaryAccessPolities.includes(war.attackerPolityId)) route.militaryAccessPolities.push(war.attackerPolityId);
+      route.militaryAccessTreatyId = draft.id;
     } else if (demand.type === 'hostage_exchange') {
       war.hostageExchanges.push({ personId: demand.personId, recordedDay: currentDay(state), status: 'awaiting_physical_exchange' });
     } else if (demand.type === 'claim_recognition') {
@@ -1345,7 +1381,7 @@ export function tickCrownSystemsDaily(state, graph) {
   dailyTickIntelligence(state, graph, events);
   dailyTickCoalitions(state, graph, events);
   dailyTickWorksAndDoctrine(state, events);
-  deriveGovernmentConditions(state);
+  deriveGovernmentConditions(state, graph);
 
   for (const coalition of cs.coalitions) {
     if (coalition.status === 'ultimatum_delivered' && day - Number(coalition.deliveredDay || day) >= 7) {

@@ -8,6 +8,7 @@ import {
   callPoliticalFavor,
   castCouncilVote,
   recordKurultaiDecision,
+  recordAvarranCouncilDecision,
   evaluateGovernmentConstraint,
   declareCampaign,
   recordCampaignBattleResult,
@@ -110,28 +111,56 @@ test('Crown Systems: seven-elector threshold, war evidence and modular peace res
   });
   assert.equal(campaign.ok, true);
 
-  state.meta.appliedBattleIds.push('test_verified_battle_001');
-  assert.equal(recordCampaignBattleResult(state, {
+  for (let index = 1; index <= 3; index++) {
+    const battleId = `test_verified_battle_${String(index).padStart(3, '0')}`;
+    state.meta.appliedBattleIds.push(battleId);
+    assert.equal(recordCampaignBattleResult(state, {
+      warId: campaign.war.id,
+      battleId,
+      winnerPolityId: 'garamov_domain',
+      locationId: 'valedorn_city',
+      evidenceRef: battleId
+    }).ok, true);
+  }
+  const targetSite = state.livingRealm.settlementStates.valedorn_city;
+  assert.ok(targetSite);
+  targetSite.ownerPolityId = 'valedorn';
+  targetSite.occupationPolityId = null;
+  state.logistics.activeSieges.valedorn_city = {
+    active: true,
+    polityId: 'valedorn',
+    progressPct: 90,
+    wallIntegrityPct: 10
+  };
+  const unsupportedCession = draftPeaceTreaty(state, sim.graph, {
     warId: campaign.war.id,
-    battleId: 'test_verified_battle_001',
-    winnerPolityId: 'garamov_domain',
-    locationId: 'valedorn_city',
-    evidenceRef: 'test_verified_battle_001'
-  }).ok, true);
+    demands: [{ type: 'cede_location', locationId: 'valedorn_city' }]
+  });
+  assert.equal(unsupportedCession.ok, false);
+  assert.match(unsupportedCession.message, /physical occupation/i);
+
+  targetSite.occupationPolityId = 'garamov_domain';
   const score = calculateWarScore(state, sim.graph, campaign.war.id);
   assert.equal(score.ok, true);
-  assert.equal(score.score, 12);
-  assert.equal(score.components.verifiedBattles, 12);
+  assert.ok(score.score >= 52);
+  assert.equal(score.components.verifiedBattles, 36);
 
   const draft = draftPeaceTreaty(state, sim.graph, {
     warId: campaign.war.id,
-    demands: [{ type: 'truce', days: 30 }]
+    demands: [
+      { type: 'cede_location', locationId: 'valedorn_city' },
+      { type: 'truce', days: 30 }
+    ]
   });
   assert.equal(draft.ok, true);
   const sealed = sealPeaceTreaty(state, sim.graph, { draftId: draft.draft.id });
   assert.equal(sealed.ok, true);
-  assert.equal(sealed.treaty.clauses[0].type, 'truce');
+  assert.equal(sealed.treaty.clauses[0].type, 'cede_location');
   assert.equal(campaign.war.status, 'peace_signed');
+  assert.equal(targetSite.ownerPolityId, 'garamov_domain');
+  assert.equal(targetSite.occupationPolityId, null);
+  assert.equal(sim.graph.getNode('valedorn_city').polityId, 'garamov_domain');
+  assert.equal(targetSite.lastTerritorialTransferTreatyId, draft.draft.id);
 
   const renewedWar = declareCampaign(state, sim.graph, {
     targetPolityId: 'valedorn',
@@ -291,4 +320,24 @@ test('Crown Systems: passed council authority is required for law changes and th
   assert.deepEqual(roundTrip.state.politics.crownSystems.domainLaws, state.politics.crownSystems.domainLaws);
   assert.equal(roundTrip.state.politics.crownSystems.dynasticRenown, state.politics.crownSystems.dynasticRenown);
   assert.equal(roundTrip.state.logistics.domainForces.reservistCallUpMax, state.logistics.domainForces.reservistCallUpMax);
+});
+
+
+test('Crown Systems: asymmetric governments enforce their actual institutional and supply constraints', () => {
+  const sim = new GameSimulation();
+  const state = sim.state;
+  state.livingRealm.tradeRoutes = [];
+  assert.equal(evaluateGovernmentConstraint(state, 'ashen', 'extended_campaign').allowed, false);
+  assert.equal(evaluateGovernmentConstraint(state, 'ordel', 'river_campaign', { graph: sim.graph }).allowed, false);
+  assert.equal(evaluateGovernmentConstraint(state, 'skeld', 'inland_siege', { hasCoastalSupply: false }).allowed, false);
+  assert.equal(evaluateGovernmentConstraint(state, 'avarran', 'major_campaign').allowed, false);
+  assert.equal(evaluateGovernmentConstraint(state, 'thornwald', 'extended_campaign', { graph: sim.graph }).allowed, false);
+  assert.equal(evaluateGovernmentConstraint(state, 'veyrmark', 'declare_war').allowed, false);
+
+  const council = recordAvarranCouncilDecision(state, {
+    consented: true,
+    assemblyRecord: 'Council of Banner Lords minutes authorize the seasonal host.'
+  });
+  assert.equal(council.ok, true);
+  assert.equal(evaluateGovernmentConstraint(state, 'avarran', 'major_campaign').allowed, true);
 });
