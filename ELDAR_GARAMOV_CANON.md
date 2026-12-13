@@ -90,9 +90,9 @@ Portray the scars through controlled, selective moments rather than repetitive t
 
 ## Canonical biography and pre-campaign chronology
 
-The complete production map, numbered evidence/gap register and 22-part literary architecture are maintained in [docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md](./docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md). Use that register without treating open questions as established history.
+The complete production map and 22-part literary architecture are maintained in [docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md](./docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md). The binding authorial resolutions from birth through Campaign Day 1 are in [docs/ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md](./docs/ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md); that source supersedes older OPEN markers for these biographical facts.
 
-This section consolidates the biography already established in the main Eldar Story Card, the original pre-war novel, the chronicle registry and the shared runtime canon. It does not create a calendar birth date or fill undocumented years with invented events.
+This section consolidates established biography and explicit authorial decisions approved on 14 December 2026. Eldar's birth is fixed to the seventeenth day of First Thaw; the full paternal line, childhood chronology and previously missing biographical events are resolved in the Complete Life Chronology. No absolute continental year is imposed.
 
 | Age / period | Established event |
 |---|---|
@@ -116,7 +116,7 @@ This section consolidates the biography already established in the main Eldar St
 
 The ten registered feats and ten additional trauma/scar records remain part of Eldar’s canon. Unless an authoritative source assigns an age, they must remain undated. The Siege of Frostwall, Frostgate Relief and Collapse of Shaft Nine are distinct events; the latter two each involve forty-two people but are not the same incident. Eldar’s right shoulder is the Widow’s Notch injury. Vargan is the scarred black highland wolf; Mortuus is the black destrier. The voices in “Whisper in Fog” are remembered or imagined under grief and exhaustion, never actual ghosts. The Black Warrant is both Eldar’s epithet and a doctrine/extraordinary authority; writers must distinguish the two.
 
-The Unanswered Call recipient remains unidentified because silence alone does not establish motive or guilt. The age-twenty-two relative is now identified as Lord Corvin Garamov; the private crisis remains unspecified. Eldar has no direct child or descendant at the campaign opening. No NPC receives automatic knowledge of private betrayals, private calls, the unnamed family crisis or undisclosed scars. Knowledge must come from witnessing, credible testimony, records or a plausible inference.
+The Unanswered Call recipient is Ser Caldus Verne; the note failed to reach him because the East Ridge courier relay was snowbound, and the recovered message later confirms that he did not deliberately refuse Eldar. The age-twenty-two family crisis concerned Lord Corvin Garamov's failed quarry contract and Eldar's 7,800-crown guarantee. Eldar has no direct child or descendant at the campaign opening. No NPC receives automatic knowledge of private events; knowledge must come through witnessing, credible testimony, records or plausible inference.
 
 ### System integration contract
 
@@ -128,7 +128,7 @@ This requirement is non-negotiable and outranks generic narrative balancing advi
 
 ## Biographical chronicle companion
 
-The source-aware chronological life account is maintained in [docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md](./docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md). Its unresolved facts and cross-source discrepancies are tracked in [docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md](./docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md). These companion documents expand and organize the established biography; they do not override this binding canon, the pre-war manuscript endpoint, or the campaign-opening state. Unknown dates, identities and chronology remain explicitly unknown until a canon decision is made.
+The source-aware chronological life account is maintained in [docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md](./docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md). The closed question ledger is [docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md](./docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md). The Complete Life Chronology is the controlling authorial supplement for the birth, genealogy, childhood, event chronology and identities resolved in this edition. These documents do not override the pre-war novel's endpoint or the player's control after Campaign Day 1.
 
 The ancient dynastic development from Maelor's founding generation through the early House institutions is maintained in [docs/FIRST_GENERATIONS_HOUSE_GARAMOV.md](./docs/FIRST_GENERATIONS_HOUSE_GARAMOV.md). It establishes the First Vacancy, the growth of accountable administration, the courts and Dynastic Register, and recurring Crown–Domain constitutional disputes. It does not invent the missing genealogy from Maelor to Eldar or override the present succession rule.
 
@@ -185,3 +185,8 @@ This amendment authorises original identities for culpable actors in documented 
 - **The Boy Who Wore His Cloak:** the child's identity remains open; he is a victim of war, not a named antagonist.
 
 The new names are authoritative within this repository from this amendment forward. Their biographies, family connections and later fates remain open unless separately established.
+
+
+## Complete authorial life chronology — 14 December 2026
+
+The birth account, direct paternal genealogy, childhood, Vane Garamov, Thorgar and Hadrik, Lost Brotherhood, formative incidents, trauma chronology, feats, named identities, Aliya's first meeting and age-twenty inheritance snapshot are binding. Read [The Complete Life Chronology](./docs/ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md). It supersedes older unresolved biographical notes and does not predetermine player choices after Campaign Day 1.

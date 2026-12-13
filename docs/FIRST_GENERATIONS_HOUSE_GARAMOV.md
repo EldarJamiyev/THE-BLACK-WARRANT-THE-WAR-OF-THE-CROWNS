@@ -117,7 +117,7 @@ The later House maintained the sovereign office through successive generations, 
 
 Eldar's immediate family history is separately established: he was raised at Blackthorne Keep by Grand Duke Roderan Garamov and Duchess Elira Garamov; Roderan died after a northern outpost inspection when Eldar was twenty, and the High Court confirmed Eldar's succession under the Compact. Eldar's grandfather Vane Garamov is referenced in the runtime character matrix as a grandfather and mentor, but his biography, dates, office, and deeds remain open.
 
-This chronicle does **not** assert that Vane, Roderan, or any other presently known relative is directly descended from a particular named successor of Maelor. The missing genealogical chain remains a genuine evidence gap.
+This chronicle does **not** assert that Vane, Roderan, or any other presently known relative is directly descended from a particular named successor of Maelor. The complete direct paternal chain is resolved in the authorial amendment below; the succession and institutional sequence above remain unchanged.
 
 The current succession mechanism recorded in the political registry—eligible descendants, then Serella's line, then Cassian's line, then a High Court-confirmed adult dynast—belongs to the present House's binding succession framework. Do not retroactively claim that the same detailed order governed the first generations.
 
@@ -161,3 +161,10 @@ Do not turn the phases in this chronicle into a fabricated family tree. New gene
 - [Eldar Garamov — Binding Canon](../ELDAR_GARAMOV_CANON.md)
 - [Biographical Canon Ledger](./ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md)
 - [World Atlas — Seven Empires](../WORLD_ATLAS_SEVEN_EMPIRES.md)
+
+
+## Authorial genealogy amendment — complete direct line to Eldar
+
+The direct paternal line is now fixed: **Maelor Garamov → Arven Garamov → Torren Garamov → Halric Garamov → Edren Garamov → Maelor II Garamov → Othric Garamov → Vane Garamov → Roderan Garamov → Eldar Garamov.** Arven, Maelor's son, was the first recognised successor after the First Vacancy. Each name is a direct parent-to-child link. Not every person in the line held the Warden-Lord office; lineage and office-holding are not interchangeable. The Dynastic Register preserves this authorised sequence. No unnamed intervening ancestor is to be inserted.
+
+The crowned-raven signet was commissioned for Maelor II from local black silver and passed through the inheriting line. It is a House signet, not one of the three institutional seals of the First Compact. This amendment does not change the Three Hands, the First Vacancy's constitutional outcome or the founding Compact.

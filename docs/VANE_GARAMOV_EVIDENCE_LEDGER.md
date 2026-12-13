@@ -8,21 +8,21 @@
 
 Vane Garamov is the father of Grand Duke Roderan Garamov and the paternal grandfather of Eldar. The relationship is now fixed: Vane belongs to the paternal line of House Garamov, not the family of Duchess Elira. He is an elder of the ruling House whose influence comes from family memory, personal counsel and long familiarity with the Compact, not from a separate constitutional office.
 
-Vane is not a former Grand Duke, Warden-Lord, High Court judge, military commander or Keeper of the Dynastic Register. He never held sovereign authority in his own right. Roderan's office and Eldar's succession remain governed by the House's constitutional order and the Garamov Compact. Vane's age, birth date, spouse and any children beyond the established parentage of Roderan remain unrecorded.
+Vane is not a former Grand Duke, Warden-Lord, High Court judge, military commander or Keeper of the Dynastic Register. He never held sovereign authority in his own right. He is seventy-four at Campaign Day 1. His wife was Merelle Tollen, who died before Eldar's birth; Roderan was their only child. Roderan's office and Eldar's succession remain governed by the House's constitutional order and the Garamov Compact.
 
 He is alive at the campaign opening. He resides within the household of Blackthorne Keep, but he does not direct its guards, administer the Domain, command the Black Banner, control the High Court or hold the formal custody of the dynastic register. His presence is familial and advisory. Eldar may seek his counsel; Vane cannot make the sovereign's decisions for him.
 
 ## 2. Historical period and life chronology
 
-No calendar year or exact age is assigned to Vane. The binding relative chronology is:
+Vane's exact age at the campaign opening is seventy-four. The binding chronology is:
 
-- Vane was already an adult and father when Roderan's generation came of age.
-- He remained part of the Blackthorne household during Eldar's childhood and adolescence.
-- He mentored Eldar in selected matters of House memory, constitutional understanding and the discipline of judgment.
-- He remained alive through Roderan's death and Eldar's confirmation as Grand Duke.
-- He remains alive at Campaign Day 1.
+- Vane was seventy-four at Campaign Day 1 and was the father of Roderan, Eldar's father.
+- His wife was Merelle Tollen; Roderan was their only child. Merelle died before Eldar's birth.
+- Vane remained part of the Blackthorne household during Eldar's childhood and adolescence.
+- He mentored Eldar in family memory, Compact history, evidence and the discipline of judgement.
+- He remained alive through Roderan's death and Eldar's confirmation as Grand Duke, and remains alive at Campaign Day 1.
 
-This establishes Vane's historical period and present status without fabricating a birth year, exact lifespan, age at parenthood or a calendar chronology. His eventual death and the transfer of his personal effects are not yet part of canon.
+His immediate family and life status are now fixed. He holds no formal constitutional or military office, and his counsel does not replace Roderan's practical sovereignty lessons or Elira's civil education.
 
 ## 3. Character and contribution
 
@@ -72,17 +72,7 @@ Use him as a distinct, living family presence: patient but not passive, historic
 
 ## 7. Explicitly unresolved facts
 
-The following remain open and must not be invented:
-
-- Exact birth date, age, lifespan and eventual death.
-- Name and history of his spouse.
-- Whether he has children other than Roderan.
-- Physical appearance, voice details, health conditions and personal possessions.
-- Any formal title, office, military service or public career before his role as a House elder; current canon establishes that he holds no present constitutional office and was not a former sovereign.
-- Detailed private history between Vane and Roderan.
-- Any direct genealogical link between Vane's line and Maelor Garamov.
-- Any involvement in the First Vacancy, the First Compact negotiations or the founding generations.
-- Any specific action in the current campaign beyond his availability as a living member of the Blackthorne household.
+The prior open questions are closed for this biography: Vane is seventy-four at Campaign Day 1, husband of Merelle Tollen, father of Roderan and a direct descendant of Othric in the line Othric → Vane → Roderan → Eldar. He remains a living House elder with no formal constitutional or military office. His two formal lessons remain the age-nine and age-fourteen episodes. Full lineage is in the Complete Life Chronology.
 
 ## 8. Canon integration rules
 
@@ -104,3 +94,6 @@ The following remain open and must not be invented:
 - [Biography canon ledger](./ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md)
 - [First Generations of House Garamov](./FIRST_GENERATIONS_HOUSE_GARAMOV.md)
 - [Founding of the Garamov Domain](./GARAMOV_DOMAIN_FOUNDING_HISTORY.md)
+
+
+The complete approved genealogy and Eldar chronology are in [ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md](./ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md).
