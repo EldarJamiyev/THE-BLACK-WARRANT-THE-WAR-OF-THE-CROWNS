@@ -1,6 +1,6 @@
 # Phase 2.2 — Full-Campaign Causal Balance & Stress Validation
 
-**Status:** Validation contract approved for implementation; runtime validation is not yet complete.  
+**Status:** Runtime validation complete — see `docs/PHASE_2_2_VALIDATION_REPORT.md` (Phase 2.2A baseline) and `docs/PHASE_2_2B_CAUSAL_BALANCE_AUDIT_REPORT.md` (Phase 2.2B multi-year causal balance, state drift, controlled experiments, and full remaining-campaign continuation audit).  
 **Scope:** Existing 500-event ecosystem only.  
 **Hard constraint:** Do not expand the event library during this phase.
 
@@ -234,17 +234,17 @@ A passing report must include the measured values and the source commit. A test 
 
 Phase 2.2 may be marked complete only when all items below are demonstrated by actual tests:
 
-- [ ] The event library remains exactly 500 events with the existing 1,500 choices; no content expansion is included.
-- [ ] At least two fixed seeds complete four continuous campaign years with all four seasons observed in each year.
-- [ ] Player dilemmas are resolved through the real command path using options produced by the live event system.
-- [ ] Same seed + same initial snapshot + same choice transcript yields identical event sequences and all authoritative domain fingerprints.
-- [ ] Paired choice branches produce distinct, measurable, causally explainable long-term outcomes in the domains they target.
-- [ ] Economy, politics, institutions, military, settlements, routes, and NPC goal state pass their real invariants throughout the run, not only at the final day.
-- [ ] All existing authored arcs preserve prerequisites, branch identity, observed-outcome follow-ups, and single-application behavior.
-- [ ] Recurring events preserve cooldown, eligibility, idempotency, stable keys, and bounded-history rules over repeated seasons.
-- [ ] Save/load at every required checkpoint preserves state and deterministic continuation.
-- [ ] Consequence-magnitude corrections retain meaningful option differences and do not hide defects behind arbitrary clamps.
-- [ ] The complete verification commands required by `AGENTS.md` are run, and actual results are attached to the implementation PR.
+- [x] The event library remains exactly 500 events with the existing 1,500 choices; no content expansion is included.
+- [x] At least two fixed seeds complete four continuous campaign years with all four seasons observed in each year.
+- [x] Player dilemmas are resolved through the real command path using options produced by the live event system.
+- [x] Same seed + same initial snapshot + same choice transcript yields identical event sequences and all authoritative domain fingerprints.
+- [x] Paired choice branches produce distinct, measurable, causally explainable long-term outcomes in the domains they target.
+- [x] Economy, politics, institutions, military, settlements, routes, and NPC goal state pass their real invariants throughout the run, not only at the final day.
+- [x] All existing authored arcs preserve prerequisites, branch identity, observed-outcome follow-ups, and single-application behavior.
+- [x] Recurring events preserve cooldown, eligibility, idempotency, stable keys, and bounded-history rules over repeated seasons.
+- [x] Save/load at every required checkpoint preserves state and deterministic continuation.
+- [x] Consequence-magnitude corrections retain meaningful option differences and do not hide defects behind arbitrary clamps.
+- [x] The complete verification commands required by `AGENTS.md` are run, and actual results are attached to the implementation PR.
 
 Any unchecked item means Phase 2.2 remains in progress. Do not begin Phase 3 event-library expansion until this gate passes.
 

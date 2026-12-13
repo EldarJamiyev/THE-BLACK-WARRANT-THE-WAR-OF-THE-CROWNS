@@ -40,10 +40,25 @@
     a.primary:hover,.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(212,179,110,.26)}
     a.secondary,.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:1px solid #d4b36e55;border-radius:4px;color:var(--ink);background:#1b202b;font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer;font-family:inherit;transition:border-color 160ms ease,background 160ms ease,transform 160ms cubic-bezier(.22,1,.36,1)}
     a.secondary:hover,.btn-secondary:hover{border-color:#d4b36eb0;background:#232937;transform:translateY(-1px)}
+    .soundscape-controls{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%}
+    .soundscape-select{padding:8px 10px;border:1px solid #d4b36e55;border-radius:4px;color:#f1dfb2;background:#161a24;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;max-width:100%;transition:border-color 160ms ease,background 160ms ease}
+    .soundscape-select:hover,.soundscape-select:focus-visible{border-color:#e4c57f;background:#1e2330;outline:none}
     .btn-soundscape{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #d4b36e55;border-radius:4px;color:#dfd7c6;background:#161a24;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:border-color 160ms ease,background 160ms ease,box-shadow 160ms ease}
-    .btn-soundscape[aria-pressed="true"]{border-color:#e4c57f;color:#f4dfa9;background:#292216;box-shadow:0 0 18px rgba(212,179,110,.22)}
+    .btn-soundscape[aria-pressed="true"],.btn-soundscape[aria-expanded="true"]{border-color:#e4c57f;color:#f4dfa9;background:#292216;box-shadow:0 0 18px rgba(212,179,110,.22)}
+    .soundscape-customizer{margin-top:12px;padding:12px 14px;border:1px solid #d4b36e48;border-radius:8px;background:linear-gradient(155deg,#141822f0,#0f121af2)}
+    .soundscape-customizer[hidden]{display:none}
+    .soundscape-customizer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+    .soundscape-customizer-title{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .soundscape-customizer-reset{padding:5px 10px;border:1px solid #d4b36e55;border-radius:4px;background:#1b202b;color:#f1dfb2;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
+    .soundscape-layer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .soundscape-layer-card{padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:#171c27;display:flex;flex-direction:column;gap:6px}
+    .soundscape-layer-name{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#f3e2b7;font-weight:700}
+    .soundscape-slider-row{display:grid;grid-template-columns:46px 1fr 54px;align-items:center;gap:8px;font-size:11.5px;color:#d6d0c4}
+    .soundscape-slider-row input[type="range"]{accent-color:#d4b36e;width:100%;cursor:pointer}
+    .soundscape-slider-row output{text-align:right;font-size:11px;font-variant-numeric:tabular-nums;color:#f1dfb2;font-weight:700}
     a:hover,button:hover{filter:brightness(1.06)}
     a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
     /* Faction Selector Modal & Integrated Lore Glossary Drawer */
     .modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(6,8,12,.84);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
@@ -95,6 +110,32 @@
     .bonus-card p{margin:0;font-size:12.5px;line-height:1.45;color:#cbc6ba}
     .faction-history{margin:0;color:#d6d0c4;font-size:14px;line-height:1.65;font-family:Georgia,"Times New Roman",serif}
     .faction-canon-note{padding:10px 12px;border-left:3px solid var(--gold);background:#1a1915;border-radius:4px;font-size:12px;color:#d5ccb8;line-height:1.5}
+    .faction-timeline-card{padding:13px 14px;background:#131722;border:1px solid #d4b36e45;border-radius:8px;display:flex;flex-direction:column;gap:10px}
+    .timeline-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .timeline-filter-group{display:flex;flex-wrap:wrap;gap:5px}
+    .timeline-filter-btn{padding:4px 9px;border:1px solid var(--line);border-radius:4px;background:#181d29;color:#cfc7b8;font:600 11px inherit;cursor:pointer;transition:border-color 140ms ease,background 140ms ease,color 140ms ease}
+    .timeline-filter-btn[aria-pressed="true"]{border-color:#e5c67d;background:#2a2214;color:#f8e8be}
+    .timeline-select-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;background:#0f131d;border:1px solid var(--line);border-radius:6px}
+    .timeline-select-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#cfc7b8;font-weight:600}
+    .timeline-select{padding:5px 8px;border:1px solid #d4b36e55;border-radius:4px;background:#171c28;color:#f3e5c0;font:600 11.5px inherit;cursor:pointer;max-width:210px}
+    .timeline-select:focus-visible{outline:2px solid #e5c67d;outline-offset:1px}
+    .timeline-filter-summary{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .timeline-detail-chips{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px;font-size:11px;color:#d8c89c}
+    .timeline-detail-chip{padding:2px 7px;border:1px solid rgba(212,179,110,.32);border-radius:4px;background:#161b27}
+    .timeline-empty-state{padding:14px 12px;border:1px dashed rgba(212,179,110,.38);border-radius:6px;background:#0e121a;color:#cfc7b8;font-size:12.5px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .timeline-track{position:relative;display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin;scrollbar-color:#7c673f #0f131b}
+    .timeline-node-btn{flex:0 0 176px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-top:3px solid rgba(212,179,110,.35);border-radius:5px;background:#171c28;color:var(--ink);cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:3px;transition:border-color 140ms ease,background 140ms ease,transform 140ms ease}
+    .timeline-node-btn:hover{background:#1f2535;border-color:#d4b36e88;transform:translateY(-1px)}
+    .timeline-node-btn[aria-selected="true"]{background:#262015;border-color:#e5c67d;border-top-color:#f3d488}
+    .timeline-node-btn.is-polity-match{box-shadow:inset 0 -2px 0 rgba(229,198,125,.45)}
+    .timeline-node-era{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .timeline-node-title{font:600 12px/1.3 Georgia,"Times New Roman",serif;color:#f3e5c0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .timeline-node-tag{font-size:10px;color:var(--muted)}
+    .timeline-detail-box{padding:11px 13px;background:#0e121a;border:1px solid rgba(212,179,110,.3);border-left:3px solid var(--gold);border-radius:6px;display:flex;flex-direction:column;gap:5px}
+    .timeline-detail-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:700}
+    .timeline-detail-box h5{margin:0;font:15.5px/1.28 Georgia,"Times New Roman",serif;color:#f7e8c1}
+    .timeline-detail-box p{margin:0;font:13px/1.55 Georgia,"Times New Roman",serif;color:#d6d0c4}
+    .timeline-detail-impact{font-size:11.8px;color:#b9c7d6;line-height:1.45;padding-top:4px;border-top:1px solid var(--line)}
     .faction-modal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);background:#151822}
     .btn-close-modal{padding:9px 14px;border:1px solid var(--line);border-radius:4px;background:#1c212c;color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
 
@@ -159,6 +200,10 @@
       .lore-drawer-grid{grid-template-columns:1fr;grid-template-rows:190px minmax(0,1fr)}
       .lore-index-list{border-right:0;border-bottom:1px solid var(--line)}
       .lore-reader-kv{grid-template-columns:1fr}
+      .soundscape-layer-grid{grid-template-columns:1fr}
+      .timeline-select-row{flex-direction:column;align-items:stretch}
+      .timeline-select{max-width:none;width:100%}
+      .timeline-filter-summary{margin-left:0}
     }
     @media(max-width:560px){.realm-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
@@ -168,11 +213,29 @@
     <div class="sigil" aria-hidden="true">♜</div>
     <div class="eyebrow-row">
       <div class="eyebrow">The War of the Crowns · Valedorn Chronicle</div>
-      <button type="button" id="toggleSoundscapeBtn" class="btn-soundscape" aria-pressed="false" aria-label="Toggle atmospheric medieval wind and lute soundscape">
-        <span aria-hidden="true">♫</span>
-        <span id="soundscapeBtnLabel">Soundscape: Wind &amp; Lute (Off)</span>
-      </button>
+      <div class="soundscape-controls">
+        <label for="soundscapePresetSelect" class="sr-only">Soundscape preset</label>
+        <select id="soundscapePresetSelect" class="soundscape-select" aria-label="Soundscape preset">
+          <option value="wind-and-lute">Wind &amp; Lute</option>
+          <option value="tavern">Tavern Ambience</option>
+          <option value="battle-drums">Distant Battle Drums</option>
+        </select>
+        <button type="button" id="toggleSoundscapeBtn" class="btn-soundscape" aria-pressed="false" aria-label="Toggle atmospheric medieval soundscape">
+          <span aria-hidden="true">♫</span>
+          <span id="soundscapeBtnLabel">Soundscape: Wind &amp; Lute (Off)</span>
+        </button>
+        <button type="button" id="toggleSoundscapeMixerBtn" class="btn-soundscape" aria-expanded="false" aria-controls="soundscapeCustomizer" aria-label="Tune individual soundscape layer volumes and frequencies">
+          Tune Mix
+        </button>
+      </div>
     </div>
+    <section id="soundscapeCustomizer" class="soundscape-customizer" aria-label="Soundscape Layer Volume and Frequency Controls" hidden>
+      <div class="soundscape-customizer-head">
+        <span class="soundscape-customizer-title">Independent Soundscape Layer Mixer · Volume &amp; Frequency</span>
+        <button type="button" id="resetSoundscapeLayersBtn" class="soundscape-customizer-reset">Reset Preset Defaults</button>
+      </div>
+      <div id="soundscapeLayerGrid" class="soundscape-layer-grid"></div>
+    </section>
     <h1>THE BLACK <span>WARRANT</span></h1>
     <p class="lede">Seven empires, seven champions, one contested Lion Crown—and an ancient fortress whose history may change every realm.</p>
     <div class="realm-strip" aria-label="The seven living empires (select any realm to inspect military bonuses and history)">
@@ -265,9 +328,10 @@
       SEVEN_ELECTORS,
       formatArtUrl
     } from './game/canon-data.js';
-    import { audio } from './game/audio.js';
+    import { audio, SOUNDSCAPE_LAYER_SPECS } from './game/audio.js';
     import { saveGameSlot, loadGameSlot } from './game/storage.js';
     import { GameSimulation } from './game/engine-core.js';
+    import { HISTORICAL_MILESTONES_CODEX } from './game/chronicle-book.js';
 
     const FACTION_DOSSIER_LORE = {
       garamov_domain: {
@@ -515,6 +579,11 @@
     const footerSummary = document.getElementById('factionFooterSummary');
     const soundBtn = document.getElementById('toggleSoundscapeBtn');
     const soundLabel = document.getElementById('soundscapeBtnLabel');
+    const soundPresetSelect = document.getElementById('soundscapePresetSelect');
+    const toggleSoundscapeMixerBtn = document.getElementById('toggleSoundscapeMixerBtn');
+    const soundscapeCustomizerEl = document.getElementById('soundscapeCustomizer');
+    const soundscapeLayerGridEl = document.getElementById('soundscapeLayerGrid');
+    const resetSoundscapeLayersBtn = document.getElementById('resetSoundscapeLayersBtn');
 
     const loreDrawer = document.getElementById('loreGlossaryDrawer');
     const toggleLoreDrawerBtn = document.getElementById('toggleLoreDrawerBtn');
@@ -525,7 +594,136 @@
     const loreReaderPane = document.getElementById('loreReaderPane');
     const loreDrawerCount = document.getElementById('loreDrawerCount');
 
+    const TIMELINE_HOUSE_OPTIONS = [
+      { id: 'all', label: 'All Imperial Houses' },
+      { id: 'house_garamov', label: 'House Garamov' },
+      { id: 'house_garam', label: 'House Garam' },
+      { id: 'house_valemont', label: 'House Valemont (Lion Crown)' },
+      { id: 'house_varkhan', label: 'House Varkhan (Ashen)' },
+      { id: 'house_ordel', label: 'House Ordel' },
+      { id: 'house_avarenne', label: 'House Avarenne' },
+      { id: 'temur_khaganate', label: 'Temur Khaganate' },
+      { id: 'house_hald', label: 'House Hald (Skeld)' },
+      { id: 'house_thornhart', label: 'House Thornhart' }
+    ];
+
+    const TIMELINE_REGION_OPTIONS = [
+      { id: 'all', label: 'All Regions' },
+      { id: 'garamov_domain', label: 'Garamov Domain (Night’s Crown)' },
+      { id: 'northern_frontier', label: 'Northern Frontier & Garam' },
+      { id: 'valedorn_crownlands', label: 'Valedorn Crownlands' },
+      { id: 'ashen_aurevannis', label: 'Ashen Empire (Aurevannis)' },
+      { id: 'river_marches', label: 'River Marches & Ordel' },
+      { id: 'continental_compact', label: 'Continental Compact (All Realms)' }
+    ];
+
+    const TIMELINE_HOUSE_LABEL = new Map(TIMELINE_HOUSE_OPTIONS.map(o => [o.id, o.label]));
+    const TIMELINE_REGION_LABEL = new Map(TIMELINE_REGION_OPTIONS.map(o => [o.id, o.label]));
+
+    const HISTORICAL_TIMELINE_EVENTS = [
+      {
+        id: 'tl_elyrath_seven_seals',
+        era: 'Ancient Era (Relative Sequence)',
+        bucket: 'compact',
+        categoryLabel: 'Continental Compact Precursor',
+        title: HISTORICAL_MILESTONES_CODEX[0]?.title || 'Fall of Elyrath & the Seven Seals of Vhalzareth',
+        polityIds: ['ashen', 'valedorn', 'garam'],
+        houses: ['house_varkhan', 'house_valemont', 'house_garam'],
+        regions: ['ashen_aurevannis', 'northern_frontier', 'valedorn_crownlands'],
+        summary: `${HISTORICAL_MILESTONES_CODEX[0]?.summary || ''} ${HISTORICAL_MILESTONES_CODEX[1]?.summary || ''}`,
+        significance: 'Split-custody of route ledgers and choked passes warned the later realms that no single throne should hold unchecked continental archives.'
+      },
+      {
+        id: 'tl_first_garamov_compact',
+        era: 'Founding Era · War of the Broken Passes',
+        bucket: 'compact',
+        categoryLabel: 'Continental Compact',
+        title: 'The First Garamov Compact & The Three Hands',
+        polityIds: ['garamov_domain', 'garam'],
+        houses: ['house_garamov', 'house_garam'],
+        regions: ['garamov_domain', 'northern_frontier'],
+        summary: 'Maelor Garamov (the Measure-Keeper), Ysara Venn (First Speaker of the Seven Hearths), and Lord Chancellor Odran Vaust (Garam Crown plenipotentiary) sealed a reciprocal settlement of three indispensable seals: hereditary Domain stewardship inseparable from courts, measured grain stores, and maintained roads.',
+        significance: 'Established that inheritance carries the office while the Compact defines its limits and reciprocal Crown–Hearth–House duties.'
+      },
+      {
+        id: 'tl_first_vacancy_succession',
+        era: 'First Successor Generation',
+        bucket: 'succession',
+        categoryLabel: 'Succession Crisis',
+        title: 'The First Vacancy & Dynastic Register Precedent',
+        polityIds: ['garamov_domain', 'garam'],
+        houses: ['house_garamov', 'house_garam'],
+        regions: ['garamov_domain', 'northern_frontier'],
+        summary: 'The first succession transfer after Maelor Garamov tested whether the Compact ruled the office or dissolved upon the founder’s passing. Settled without inventing a civil war, the outcome confirmed House Garamov’s hereditary Domain stewardship alongside Seven Hearths assent, Crown recognition, and High Court verification via the Dynastic Register.',
+        significance: 'Established enduring constitutional law: descent supplies a claim, the Compact supplies boundaries, and lawful High Court procedure confirms continuity.'
+      },
+      {
+        id: 'tl_continental_compact_electors',
+        era: 'Continental Settlement Order',
+        bucket: 'compact',
+        categoryLabel: 'Continental Compact',
+        title: 'Continental Compact of Crowns & Law of Seven Electors',
+        polityIds: ['valedorn', 'garam', 'ashen', 'steppe', 'avarran', 'ordel', 'skeld', 'thornwald', 'garamov_domain'],
+        houses: ['house_valemont', 'house_garam', 'house_varkhan', 'temur_khaganate', 'house_avarenne', 'house_ordel', 'house_hald', 'house_thornhart', 'house_garamov'],
+        regions: ['continental_compact', 'valedorn_crownlands', 'garamov_domain'],
+        summary: 'The Continental Compact bound the High Throne of Valedorn, the Seven Living Empires, and existing protected domains beneath the First Coronation Charter, Interregnum Protocol, Act of Continuing Offices, and the 4-of-7 Electoral threshold in Lion Square.',
+        significance: 'House Garamov entered the High Throne order as an existing protected jurisdiction (18,240 km², 565 km closed frontier), not as a revocable royal estate.'
+      },
+      {
+        id: 'tl_eldar_high_court_confirmation',
+        era: 'Eldar Age 20 · Valedorn / Domain',
+        bucket: 'succession',
+        categoryLabel: 'Succession Crisis',
+        title: 'Grand Duke Roderan’s Death & Eldar Garamov’s High Court Confirmation',
+        polityIds: ['garamov_domain', 'garam'],
+        houses: ['house_garamov', 'house_garam'],
+        regions: ['garamov_domain', 'valedorn_crownlands'],
+        summary: 'Following Grand Duke Roderan Garamov’s death after a northern outpost inspection when Eldar was twenty, the Domain High Court formally confirmed Eldar’s lawful succession under the Compact, preventing external royal encroachment on Blackthorne Keep’s closed-frontier writs.',
+        significance: 'Verified lawful continuity under the Dynastic Register; Eldar later enacted the Standing Regency Writ (14-day threshold naming Aliya Jamiyeva) and Command Continuity Charter with Cedric Ravenshield.'
+      },
+      {
+        id: 'tl_three_lanterns_incursion',
+        era: 'Recent Era · Frontier & Borderlines',
+        bucket: 'compact',
+        categoryLabel: 'Succession & Security Stress',
+        title: HISTORICAL_MILESTONES_CODEX.find(m => m.id === 'ms_three_lanterns')?.title || 'Battle of Three Lanterns & Northern Incursion Watch',
+        polityIds: ['valedorn', 'garamov_domain', 'ashen'],
+        houses: ['house_valemont', 'house_garamov', 'house_varkhan'],
+        regions: ['northern_frontier', 'garamov_domain', 'ashen_aurevannis'],
+        summary: HISTORICAL_MILESTONES_CODEX.find(m => m.id === 'ms_three_lanterns')?.summary || '',
+        significance: 'Botched Valedorn command signals cost 300 borderers, fractured trust in the High Capital, and intensified Compact boundary vigilance from Blackfen to Widow’s Notch (Pillar P-116).'
+      },
+      {
+        id: 'tl_great_flood_famine',
+        era: 'Eve of Campaign · Interregnum Crisis',
+        bucket: 'compact',
+        categoryLabel: 'Compact & Logistics Strain',
+        title: HISTORICAL_MILESTONES_CODEX.find(m => m.id === 'ms_flood_famine')?.title || 'Great Flood of the River Marches & Winter of Broken Granaries',
+        polityIds: ['ordel', 'valedorn', 'garam', 'garamov_domain'],
+        houses: ['house_ordel', 'house_valemont', 'house_garam', 'house_garamov'],
+        regions: ['river_marches', 'valedorn_crownlands', 'northern_frontier'],
+        summary: HISTORICAL_MILESTONES_CODEX.find(m => m.id === 'ms_flood_famine')?.summary || '',
+        significance: 'Eighteen days of river-flooding tripled bread prices across lowland markets, elevating Veyra Sorn’s rising and straining Goldmere–Monolith grain charters before King Aldric III’s final week.'
+      },
+      {
+        id: 'tl_aldrics_death_five_claimants',
+        era: 'Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)',
+        bucket: 'succession',
+        categoryLabel: 'Succession Crisis',
+        title: 'Death of King Aldric III & Five-Claimant Lion Crown Interregnum',
+        polityIds: ['valedorn', 'garam', 'ashen', 'ordel', 'steppe', 'avarran', 'skeld', 'thornwald', 'garamov_domain'],
+        houses: ['house_valemont', 'house_garamov', 'house_garam', 'house_varkhan', 'house_ordel', 'temur_khaganate', 'house_avarenne', 'house_hald', 'house_thornhart'],
+        regions: ['valedorn_crownlands', 'continental_compact', 'garamov_domain'],
+        summary: HISTORICAL_MILESTONES_CODEX.find(m => m.id === 'ms_aldrics_seal')?.summary || '',
+        significance: 'Triggers the active Day 1 Interregnum: five principal claimants contend while 4 of 7 Electors must ratify recognition in Valedorn.'
+      }
+    ];
+
     let selectedId = 'garamov_domain';
+    let timelineFilter = 'all';
+    let timelineHouseFilter = 'all';
+    let timelineRegionFilter = 'all';
+    let selectedTimelineId = HISTORICAL_TIMELINE_EVENTS[HISTORICAL_TIMELINE_EVENTS.length - 1].id;
     let lastFocused = null;
     let loreOpen = false;
     let loreCategory = 'all';
@@ -755,6 +953,83 @@
           <h4 class="faction-section-title">Historical Background</h4>
           <p class="faction-history">${escapeHtml(lore.history)}</p>
         </div>
+        <section class="faction-timeline-card" aria-label="Interactive Continental Compact and Succession Crisis Timeline">
+          <div class="timeline-head">
+            <h4 class="faction-section-title" style="margin:0">Interactive Historical Timeline · Continental Compact &amp; Succession Crises</h4>
+            <div class="timeline-filter-group" role="group" aria-label="Filter timeline events by category">
+              <button type="button" class="timeline-filter-btn" data-timeline-filter="all" aria-pressed="${timelineFilter === 'all' ? 'true' : 'false'}">All</button>
+              <button type="button" class="timeline-filter-btn" data-timeline-filter="compact" aria-pressed="${timelineFilter === 'compact' ? 'true' : 'false'}">Continental Compact</button>
+              <button type="button" class="timeline-filter-btn" data-timeline-filter="succession" aria-pressed="${timelineFilter === 'succession' ? 'true' : 'false'}">Succession Crises</button>
+            </div>
+          </div>
+          ${(() => {
+            const visibleTimeline = HISTORICAL_TIMELINE_EVENTS.filter(ev => {
+              if (timelineFilter !== 'all' && ev.bucket !== timelineFilter) return false;
+              if (timelineHouseFilter !== 'all' && !(ev.houses || []).includes(timelineHouseFilter)) return false;
+              if (timelineRegionFilter !== 'all' && !(ev.regions || []).includes(timelineRegionFilter)) return false;
+              return true;
+            });
+            const activeEv = visibleTimeline.find(ev => ev.id === selectedTimelineId) || visibleTimeline[0] || null;
+            if (activeEv) selectedTimelineId = activeEv.id;
+            return `
+              <div class="timeline-select-row" role="group" aria-label="Filter timeline by imperial house and region">
+                <label class="timeline-select-label" for="timelineHouseFilter">
+                  <span>Imperial House</span>
+                  <select id="timelineHouseFilter" class="timeline-select" data-timeline-house-filter="1" aria-label="Filter timeline by imperial house">
+                    ${TIMELINE_HOUSE_OPTIONS.map(opt => `<option value="${escapeHtml(opt.id)}" ${timelineHouseFilter === opt.id ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`).join('')}
+                  </select>
+                </label>
+                <label class="timeline-select-label" for="timelineRegionFilter">
+                  <span>Region</span>
+                  <select id="timelineRegionFilter" class="timeline-select" data-timeline-region-filter="1" aria-label="Filter timeline by region">
+                    ${TIMELINE_REGION_OPTIONS.map(opt => `<option value="${escapeHtml(opt.id)}" ${timelineRegionFilter === opt.id ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`).join('')}
+                  </select>
+                </label>
+                <span class="timeline-filter-summary">${visibleTimeline.length} of ${HISTORICAL_TIMELINE_EVENTS.length} milestones</span>
+              </div>
+              ${visibleTimeline.length ? `
+                <div class="timeline-track" role="tablist" aria-label="Historical milestones">
+                  ${visibleTimeline.map(ev => {
+                    const isSel = ev.id === activeEv?.id;
+                    const touchesPol = ev.polityIds?.includes(pol.id);
+                    return `
+                      <button
+                        type="button"
+                        class="timeline-node-btn ${touchesPol ? 'is-polity-match' : ''}"
+                        role="tab"
+                        aria-selected="${isSel ? 'true' : 'false'}"
+                        data-timeline-event="${escapeHtml(ev.id)}">
+                        <span class="timeline-node-era">${escapeHtml(ev.era)}</span>
+                        <span class="timeline-node-title">${escapeHtml(ev.title)}</span>
+                        <span class="timeline-node-tag">${escapeHtml(ev.categoryLabel)}${touchesPol ? ` · ${escapeHtml(pol.shortName)}` : ''}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                ${activeEv ? `
+                  <div class="timeline-detail-box" aria-live="polite">
+                    <div class="timeline-detail-meta">
+                      <span>${escapeHtml(activeEv.era)}</span>
+                      <span>${escapeHtml(activeEv.categoryLabel)}</span>
+                    </div>
+                    <h5>${escapeHtml(activeEv.title)}</h5>
+                    <p>${escapeHtml(activeEv.summary)}</p>
+                    <div class="timeline-detail-chips">
+                      <span class="timeline-detail-chip"><strong>Houses:</strong> ${escapeHtml((activeEv.houses || []).slice(0, 4).map(h => TIMELINE_HOUSE_LABEL.get(h) || h).join(', '))}${(activeEv.houses || []).length > 4 ? ` +${activeEv.houses.length - 4} more` : ''}</span>
+                      <span class="timeline-detail-chip"><strong>Regions:</strong> ${escapeHtml((activeEv.regions || []).map(r => TIMELINE_REGION_LABEL.get(r) || r).join(', '))}</span>
+                    </div>
+                    <div class="timeline-detail-impact"><strong>Constitutional &amp; Strategic Bearing:</strong> ${escapeHtml(activeEv.significance)}</div>
+                  </div>
+                ` : ''}
+              ` : `
+                <div class="timeline-empty-state" role="status">
+                  <span>No recorded timeline milestones match the selected Imperial House and Region filters.</span>
+                  <button type="button" class="timeline-filter-btn" data-timeline-reset="1">Reset Timeline Filters</button>
+                </div>
+              `}
+            `;
+          })()}
+        </section>
         <div class="faction-canon-note">
           ${pol.id === 'garamov_domain'
             ? '<strong>Canonical Campaign Anchor:</strong> Campaign opens at Blackthorne Keep on Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch) with 200 active Black Banner cadre (1,000 sworn total) defending 31,600 residents across 18,240 km².'
@@ -834,6 +1109,7 @@
 
     function setLoreDrawerOpen(nextOpen) {
       loreOpen = Boolean(nextOpen);
+      hideCrestTooltip();
       loreDrawer.classList.toggle('open', loreOpen);
       loreDrawer.setAttribute('aria-hidden', loreOpen ? 'false' : 'true');
       toggleLoreDrawerBtn.setAttribute('aria-expanded', loreOpen ? 'true' : 'false');
@@ -946,6 +1222,48 @@
       selectedId = btn.dataset.factionId;
       renderFactionDetail();
     });
+
+    detailEl.addEventListener('click', (e) => {
+      const resetBtn = e.target.closest('[data-timeline-reset]');
+      if (resetBtn) {
+        audio.playClick();
+        timelineFilter = 'all';
+        timelineHouseFilter = 'all';
+        timelineRegionFilter = 'all';
+        renderFactionDetail();
+        return;
+      }
+      const filterBtn = e.target.closest('[data-timeline-filter]');
+      if (filterBtn) {
+        audio.playClick();
+        timelineFilter = filterBtn.dataset.timelineFilter || 'all';
+        renderFactionDetail();
+        return;
+      }
+      const eventBtn = e.target.closest('[data-timeline-event]');
+      if (eventBtn) {
+        audio.playClick();
+        selectedTimelineId = eventBtn.dataset.timelineEvent;
+        renderFactionDetail();
+      }
+    });
+
+    detailEl.addEventListener('change', (e) => {
+      if (e.target && e.target.dataset?.timelineHouseFilter) {
+        audio.playClick();
+        timelineHouseFilter = e.target.value || 'all';
+        renderFactionDetail();
+        return;
+      }
+      if (e.target && e.target.dataset?.timelineRegionFilter) {
+        audio.playClick();
+        timelineRegionFilter = e.target.value || 'all';
+        renderFactionDetail();
+      }
+    });
+
+    rosterEl.addEventListener('scroll', () => hideCrestTooltip(), { passive: true });
+    detailEl.addEventListener('scroll', () => hideCrestTooltip(), { passive: true });
 
     const crestTooltipEl = document.getElementById('crestTooltip');
     const quickSaveBtn = document.getElementById('quickSaveBtn');
@@ -1106,19 +1424,86 @@
       }
     });
 
-    function syncSoundscapeButton() {
-      const active = audio.isSoundscapeActive();
-      soundBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      soundLabel.textContent = active
-        ? 'Soundscape: Wind & Lute (Playing)'
-        : 'Soundscape: Wind & Lute (Off)';
+    function renderSoundscapeLayerControls() {
+      if (!soundscapeLayerGridEl) return;
+      const layers = audio.getSoundscapeLayers ? audio.getSoundscapeLayers() : {};
+      soundscapeLayerGridEl.innerHTML = SOUNDSCAPE_LAYER_SPECS.map(spec => {
+        const cfg = layers[spec.id] || { volume: 0, frequency: spec.defaultFreq };
+        const volPct = Math.round((cfg.volume ?? 0) * 100);
+        const freqHz = Math.round(cfg.frequency ?? spec.defaultFreq);
+        return `
+          <div class="soundscape-layer-card" data-soundscape-layer="${escapeHtml(spec.id)}">
+            <div class="soundscape-layer-name">${escapeHtml(spec.label)}</div>
+            <label class="soundscape-slider-row">
+              <span>Level</span>
+              <input type="range" min="0" max="100" step="1" value="${volPct}" data-layer-control="volume" data-layer-id="${escapeHtml(spec.id)}" aria-label="${escapeHtml(spec.label)} volume">
+              <output data-layer-output="volume" data-layer-id="${escapeHtml(spec.id)}">${volPct}%</output>
+            </label>
+            <label class="soundscape-slider-row">
+              <span>Freq</span>
+              <input type="range" min="${spec.minFreq}" max="${spec.maxFreq}" step="${spec.stepFreq}" value="${freqHz}" data-layer-control="frequency" data-layer-id="${escapeHtml(spec.id)}" aria-label="${escapeHtml(spec.label)} frequency">
+              <output data-layer-output="frequency" data-layer-id="${escapeHtml(spec.id)}">${freqHz} ${escapeHtml(spec.unit)}</output>
+            </label>
+          </div>
+        `;
+      }).join('');
     }
 
+    function syncSoundscapeButton() {
+      const active = audio.isSoundscapeActive();
+      const meta = audio.getSoundscapePresetMeta ? audio.getSoundscapePresetMeta() : { id: 'wind-and-lute', label: 'Wind & Lute' };
+      if (soundPresetSelect && meta.id && soundPresetSelect.value !== meta.id) {
+        soundPresetSelect.value = meta.id;
+      }
+      soundBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      soundLabel.textContent = active
+        ? `Soundscape: ${meta.label} (Playing)`
+        : `Soundscape: ${meta.label} (Off)`;
+    }
+
+    soundPresetSelect?.addEventListener('change', () => {
+      audio.setSoundscapePreset(soundPresetSelect.value, { autoStart: audio.isSoundscapeActive(), resetLayers: true });
+      syncSoundscapeButton();
+      renderSoundscapeLayerControls();
+    });
+
     soundBtn.addEventListener('click', () => {
-      audio.toggleSoundscape();
+      audio.toggleSoundscape(soundPresetSelect?.value || null);
       syncSoundscapeButton();
     });
 
+    toggleSoundscapeMixerBtn?.addEventListener('click', () => {
+      if (!soundscapeCustomizerEl) return;
+      const nextOpen = soundscapeCustomizerEl.hidden;
+      soundscapeCustomizerEl.hidden = !nextOpen;
+      toggleSoundscapeMixerBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      if (nextOpen) renderSoundscapeLayerControls();
+    });
+
+    resetSoundscapeLayersBtn?.addEventListener('click', () => {
+      audio.resetSoundscapeLayers(soundPresetSelect?.value || audio.getSoundscapePreset());
+      renderSoundscapeLayerControls();
+    });
+
+    soundscapeLayerGridEl?.addEventListener('input', (e) => {
+      const input = e.target;
+      if (!input || !input.dataset?.layerControl || !input.dataset?.layerId) return;
+      const layerId = input.dataset.layerId;
+      const control = input.dataset.layerControl;
+      if (control === 'volume') {
+        const vol = Math.max(0, Math.min(1, Number(input.value) / 100));
+        audio.setSoundscapeLayer(layerId, { volume: vol });
+        const out = soundscapeLayerGridEl.querySelector(`output[data-layer-output="volume"][data-layer-id="${layerId}"]`);
+        if (out) out.textContent = `${Math.round(vol * 100)}%`;
+      } else if (control === 'frequency') {
+        const hz = Number(input.value);
+        const layers = audio.setSoundscapeLayer(layerId, { frequency: hz });
+        const out = soundscapeLayerGridEl.querySelector(`output[data-layer-output="frequency"][data-layer-id="${layerId}"]`);
+        if (out && layers?.[layerId]) out.textContent = `${Math.round(layers[layerId].frequency)} Hz`;
+      }
+    });
+
+    renderSoundscapeLayerControls();
     syncSoundscapeButton();
   </script>
 </body>
