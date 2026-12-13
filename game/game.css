@@ -488,11 +488,16 @@ body[data-state="paused"] #gameShell {
   position: fixed;
   top: 56px;
   left: 10px;
+  max-height: calc(100vh - 128px);
+  overflow-y: auto;
+  overflow-x: visible;
+  scrollbar-width: none;
   display: flex;
   flex-direction: column;
   gap: 4px;
   z-index: 18;
 }
+.left-statecraft-rail::-webkit-scrollbar { display: none; }
 
 .rail-btn {
   width: 40px;
@@ -666,30 +671,37 @@ body[data-state="paused"] #gameShell {
   max-width: calc(100vw - 24px);
 }
 
+@media (min-width: 1120px) {
+  .bottom-command-stack {
+    left: calc(50% - 44px);
+    max-width: calc(100vw - 560px);
+  }
+}
+
 .bottom-rpg-dock {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 8px;
+  gap: 3px;
+  padding: 5px 7px;
   background: var(--surface-panel);
   border: 1px solid var(--border-strong);
   border-radius: 6px;
-  max-width: calc(100vw - 24px);
+  max-width: 100%;
   overflow-x: auto;
 }
 
 .dock-btn {
-  padding: 7px 10px;
+  padding: 6px 8px;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 4px;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 11.5px;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .dock-btn kbd {
@@ -1036,9 +1048,11 @@ body[data-state="paused"] #gameShell {
 /* Optional 3-Step Playable Tutorial Card (bottom-left above dock, never blocking map) */
 .tutorial-toast {
   position: fixed;
-  bottom: 66px;
+  bottom: 96px;
   left: 58px;
-  width: min(360px, calc(100vw - 80px));
+  width: min(350px, calc(100vw - 80px));
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
   background: var(--surface-panel);
   border: 1px solid var(--gold);
   border-radius: 6px;
@@ -2026,17 +2040,17 @@ body[data-state="paused"] #gameShell {
     padding: 0 5px;
     font-size: 11px;
   }
-  .left-statecraft-rail { top: 72px; left: 6px; }
+  .left-statecraft-rail { top: 82px; left: 6px; max-height: calc(100vh - 152px); }
   .rail-btn { min-width: 40px; min-height: 32px; }
   .cmd-btn, .dock-btn { min-height: 38px; }
   .statecraft-drawer {
-    top: 72px;
+    top: 82px;
     left: 52px;
     width: calc(100vw - 60px);
-    max-height: calc(100vh - 140px);
+    max-height: calc(100vh - 152px);
   }
   .minimap-hud {
-    top: 72px;
+    top: 82px;
     bottom: auto;
     right: 8px;
     width: 116px;
@@ -2052,7 +2066,7 @@ body[data-state="paused"] #gameShell {
     overflow-x: auto;
   }
   .tutorial-toast {
-    bottom: 106px;
+    bottom: 108px;
     left: 54px;
     width: calc(100vw - 64px);
     padding: 10px 12px;
@@ -2067,17 +2081,18 @@ body[data-state="paused"] #gameShell {
 
 .voice-player-bar {
   position: fixed;
-  top: 52px;
-  right: 12px;
+  top: 54px;
+  right: 282px;
   display: none;
   align-items: center;
   gap: 6px;
   padding: 5px 10px;
+  max-width: calc(100vw - 560px);
   background: rgba(14, 18, 26, 0.96);
   border: 1px solid var(--gold);
   border-radius: 6px;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
-  z-index: 102;
+  z-index: 23;
 }
 .voice-player-bar.show {
   display: inline-flex;
@@ -2085,10 +2100,20 @@ body[data-state="paused"] #gameShell {
 .voice-player-label {
   font-size: 11px;
   color: var(--gold-bright);
-  max-width: 190px;
+  max-width: 185px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+@media (max-width: 960px) {
+  .voice-player-bar {
+    top: auto;
+    bottom: 108px;
+    left: 54px;
+    right: auto;
+    max-width: calc(100vw - 64px);
+    z-index: 25;
+  }
 }
 
 /* ==========================
@@ -4076,41 +4101,43 @@ body[data-state="paused"] #gameShell {
     scrollbar-width: none;
   }
   .topbar-clock-controls {
+    width: 100%;
     flex-wrap: nowrap;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 3px;
     overflow-x: auto;
     scrollbar-width: none;
   }
   .clock-readout {
-    flex: 1 1 auto;
-    min-width: 56px;
+    flex: 1 1 0;
+    min-width: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     font-size: 10px;
     padding: 0 2px;
     margin-bottom: 0;
+    text-align: left;
   }
   .speed-btn, .util-btn {
     height: 26px;
     min-width: 24px;
-    padding: 0 5px;
-    font-size: 10.5px;
+    padding: 0 4px;
+    font-size: 10px;
     flex-shrink: 0;
   }
   .left-statecraft-rail {
-    top: 76px;
-    max-height: calc(100vh - 146px);
+    top: 82px;
+    max-height: calc(100vh - 152px);
     overflow-y: auto;
     scrollbar-width: none;
   }
   .statecraft-drawer {
-    top: 76px;
-    max-height: calc(100vh - 146px);
+    top: 82px;
+    max-height: calc(100vh - 152px);
   }
   .minimap-hud {
-    top: 76px;
+    top: 82px;
   }
   .feedback-toast {
     top: auto !important;
@@ -4260,12 +4287,35 @@ body[data-state="paused"] #gameShell {
 @media (max-width: 960px) {
   .feedback-banner {
     top: 94px;
+    left: 54px;
+    right: 132px;
+    transform: none;
     bottom: auto;
-    max-width: calc(100vw - 24px);
-    font-size: 12px;
-    padding: 6px 12px;
+    max-width: none;
+    font-size: 11.5px;
+    padding: 6px 10px;
     pointer-events: none;
   }
+}
+
+.mixer-preset-row {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.mixer-select {
+  width: 100%;
+  padding: 6px 8px;
+  background: #0e1219;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  color: var(--gold-bright);
+  font-size: 12px;
 }
 
 /* 5-Bus Audio Mixer & 40-Track Chronicle Modal */
@@ -4309,6 +4359,48 @@ body[data-state="paused"] #gameShell {
 }
 
 .mixer-slider-row input[type="range"] {
+  accent-color: var(--gold);
+  width: 100%;
+}
+
+.mixer-layer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .mixer-layer-grid { grid-template-columns: 1fr; }
+}
+
+.mixer-layer-box {
+  padding: 8px 10px;
+  background: #141925;
+  border: 1px solid var(--border-hairline);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mixer-layer-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.mixer-layer-slider-row {
+  display: grid;
+  grid-template-columns: 42px 1fr 56px;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+.mixer-layer-slider-row input[type="range"] {
   accent-color: var(--gold);
   width: 100%;
 }

@@ -522,11 +522,13 @@ class BlackWarrantApp {
       const btn = document.getElementById('btnSoundscape');
       if (!btn) return;
       const on = audio.isSoundscapeActive();
+      const meta = audio.getSoundscapePresetMeta ? audio.getSoundscapePresetMeta() : { label: 'Wind & Lute', shortLabel: 'Lute' };
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       btn.classList.toggle('active', on);
-      btn.textContent = '♪ Lute';
-      btn.title = `Toggle procedural Wind & Lute medieval soundscape (${on ? 'ON' : 'OFF'})`;
+      btn.textContent = `♪ ${meta.shortLabel || 'Lute'}`;
+      btn.title = `Toggle procedural ${meta.label} soundscape (${on ? 'ON' : 'OFF'})`;
     };
+    this._syncSoundscapeHUD = syncSoundscapeHUD;
     document.getElementById('btnSoundscape')?.addEventListener('click', (e) => {
       e.currentTarget.blur();
       const on = audio.toggleSoundscape();
@@ -536,7 +538,8 @@ class BlackWarrantApp {
         muteBtn.textContent = 'Audio';
         muteBtn.classList.remove('active');
       }
-      this.showFeedback(`Medieval Soundscape (Wind & Lute): ${on ? 'ON' : 'OFF'}`);
+      const meta = audio.getSoundscapePresetMeta ? audio.getSoundscapePresetMeta() : { label: 'Wind & Lute' };
+      this.showFeedback(`Medieval Soundscape (${meta.label}): ${on ? 'ON' : 'OFF'}`);
     });
     syncSoundscapeHUD();
 
@@ -1627,10 +1630,16 @@ class BlackWarrantApp {
         const aid = actEl.dataset.ambience || 'off';
         if (aid === 'off') audio.stopAmbience();
         else audio.startAmbience(aid);
+        this._syncSoundscapeHUD?.();
         this.openAudioMixerModal();
       } else if (action === 'mixer-toggle-synth') {
         audio.toggleSoundscape();
+        this._syncSoundscapeHUD?.();
         this.openAudioMixerModal();
+      } else if (action === 'mixer-soundscape-reset') {
+        audio.resetSoundscapeLayers();
+        this.openAudioMixerModal();
+        this.showFeedback(`Reset ${audio.getSoundscapePresetMeta().label} layer mix`);
       } else if (action === 'mixer-filter-mood') {
         audio.playClick();
         this.mixerMoodFilter = actEl.dataset.mood || 'all';
@@ -1887,6 +1896,18 @@ class BlackWarrantApp {
         audio.setVolume(ch, val);
         const valEl = e.target.parentElement?.querySelector('strong');
         if (valEl) valEl.textContent = `${Math.round(val * 100)}%`;
+      } else if (e.target && e.target.dataset?.action === 'mixer-soundscape-layer-vol') {
+        const layer = e.target.dataset.layer;
+        const val = Math.max(0, Math.min(1, Number(e.target.value) / 100));
+        audio.setSoundscapeLayer(layer, { volume: val });
+        const valEl = e.target.parentElement?.querySelector('strong');
+        if (valEl) valEl.textContent = `${Math.round(val * 100)}%`;
+      } else if (e.target && e.target.dataset?.action === 'mixer-soundscape-layer-freq') {
+        const layer = e.target.dataset.layer;
+        const hz = Number(e.target.value);
+        const layers = audio.setSoundscapeLayer(layer, { frequency: hz });
+        const valEl = e.target.parentElement?.querySelector('strong');
+        if (valEl && layers?.[layer]) valEl.textContent = `${Math.round(layers[layer].frequency)} Hz`;
       } else if (e.target && e.target.id === 'encyclopediaLocationSearch') {
         const pos = e.target.selectionStart;
         this.uiFilters.encLocationQuery = e.target.value;
@@ -1984,6 +2005,14 @@ class BlackWarrantApp {
     });
 
     document.addEventListener('change', (e) => {
+      if (e.target && e.target.dataset?.action === 'mixer-soundscape-preset') {
+        const presetId = audio.setSoundscapePreset(e.target.value, { autoStart: audio.isSoundscapeActive() });
+        const meta = audio.getSoundscapePresetMeta(presetId);
+        this._syncSoundscapeHUD?.();
+        this.openAudioMixerModal();
+        this.showFeedback(`Soundscape Preset: ${meta.label}`);
+        return;
+      }
       if (e.target && e.target.id === 'parleyQuickModelSelect') {
         const [preset, model] = String(e.target.value || '').split('::');
         const p = AI_ENGINE_PRESETS[preset] || AI_ENGINE_PRESETS.openrouter;

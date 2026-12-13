@@ -29,7 +29,7 @@ import { renderEntityChronicleHistoryHTML } from './ui/chronicle-history.js';
 import { renderDrawerContent } from './ui-drawers.js';
 import { selectLocationDossier, selectParleyContextCue } from './selectors/world-intelligence.js';
 import { renderHeraldicBannerHTML, getCharacterOrganizationBanner } from './heraldry.js';
-import { SOUNDTRACK_ALL } from './audio.js';
+import { SOUNDTRACK_ALL, SOUNDSCAPE_PRESETS, SOUNDSCAPE_LAYER_SPECS } from './audio.js';
 
 export function renderSettlementHubHTML(settlement, activeTab, sim) {
   const pol = POLITIES.find(p => p.id === settlement.polityId) || POLITIES[0];
@@ -1329,6 +1329,8 @@ export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all')
     muted: false,
     shuffleEnabled: false,
     soundscapeActive: false,
+    soundscapePreset: 'wind-and-lute',
+    soundscapePresetLabel: 'Wind & Lute',
     activeAmbienceId: null,
     activeTrack: SOUNDTRACK_ALL[0],
     paused: true,
@@ -1402,11 +1404,48 @@ export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all')
                   ${snap.activeAmbienceId === a.id ? '● ' : '○ '}${esc(a.label)}
                 </button>
               `).join('')}
+              <label class="mixer-preset-row">
+                <span>Soundscape Preset</span>
+                <select class="mixer-select" data-action="mixer-soundscape-preset" aria-label="Procedural soundscape preset">
+                  ${Object.values(SOUNDSCAPE_PRESETS).map(preset => `
+                    <option value="${esc(preset.id)}" ${snap.soundscapePreset === preset.id ? 'selected' : ''}>${esc(preset.label)}</option>
+                  `).join('')}
+                </select>
+              </label>
               <div style="display:flex;gap:6px;margin-top:4px">
-                <button type="button" class="cmd-btn ${snap.soundscapeActive ? 'gold' : ''}" style="flex:1" data-action="mixer-toggle-synth">Procedural Wind &amp; Lute</button>
+                <button type="button" class="cmd-btn ${snap.soundscapeActive ? 'gold' : ''}" style="flex:1" data-action="mixer-toggle-synth">Procedural: ${esc(snap.soundscapePresetLabel || 'Wind & Lute')}</button>
                 <button type="button" class="cmd-btn" data-action="mixer-set-ambience" data-ambience="off">Stop Ambience</button>
               </div>
             </div>
+          </div>
+        </div>
+
+        <div class="mixer-card" data-testid="mixer-soundscape-layers">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <h4 style="margin:0;color:var(--gold)">Soundscape Layer Tuning (Volume &amp; Frequency)</h4>
+            <button type="button" class="rp-mini-btn" data-action="mixer-soundscape-reset">Reset Preset Mix</button>
+          </div>
+          <div class="mixer-layer-grid">
+            ${SOUNDSCAPE_LAYER_SPECS.map(spec => {
+              const cfg = snap.soundscapeLayers?.[spec.id] || { volume: 0.5, frequency: spec.defaultFreq };
+              const volPct = Math.round((cfg.volume ?? 0) * 100);
+              const freqHz = Math.round(cfg.frequency ?? spec.defaultFreq);
+              return `
+                <div class="mixer-layer-box">
+                  <div class="mixer-layer-title">${esc(spec.label)}</div>
+                  <label class="mixer-layer-slider-row">
+                    <span>Level</span>
+                    <input type="range" min="0" max="100" step="1" value="${volPct}" data-action="mixer-soundscape-layer-vol" data-layer="${esc(spec.id)}" aria-label="${esc(spec.label)} volume">
+                    <strong class="tabular">${volPct}%</strong>
+                  </label>
+                  <label class="mixer-layer-slider-row">
+                    <span>Freq</span>
+                    <input type="range" min="${spec.minFreq}" max="${spec.maxFreq}" step="${spec.stepFreq}" value="${freqHz}" data-action="mixer-soundscape-layer-freq" data-layer="${esc(spec.id)}" aria-label="${esc(spec.label)} frequency">
+                    <strong class="tabular">${freqHz} ${esc(spec.unit)}</strong>
+                  </label>
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
 
