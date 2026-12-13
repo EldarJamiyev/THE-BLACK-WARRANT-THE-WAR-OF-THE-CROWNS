@@ -7,7 +7,7 @@
 
 For Eldar's identity, traits and binding history, consult ELDAR_GARAMOV_CANON.md and game/eldar-sovereign-canon.js. For dramatized events, consult the original pre-war manuscript and its source document. For structured summaries, consult Story Card #547 and the related institution, relationship and doctrine cards. For runtime character linkage, consult game/canon-data.js.
 
-When records conflict, do not blend the versions or choose whichever one sounds more dramatic. Record the conflicting statements and the source of each. A clear binding campaign invariant or the explicit final scene of the original novel takes precedence over an inconsistent summary line. Other conflicts remain open pending an explicit canon decision and updates to all dependent representations.
+When records conflict, do not blend versions or choose whichever sounds more dramatic. Record the conflicting statements and their source. A binding campaign invariant, the original novel's final scene or the explicit authorial resolutions dated 14 December 2026 takes precedence over an inconsistent summary line. Remaining uncertainties concern player-controlled campaign outcomes, not Eldar's birth-to-Day-1 biography.
 
 ### Resolved continuity correction
 
@@ -63,7 +63,7 @@ See [Eldar Garamov — Complete Life Chronology](./ELDAR_GARAMOV_COMPLETE_LIFE_C
 
 - **Frostgate Relief (age 18):** Forty-two miners and winter travellers trapped in a gorge after a snow-gallery failure; thirty mounted escorts; all forty-two rescued; two escorts killed and seven wounded; fourteen-hour return journey under blizzard conditions.
 - **Siege of Frostwall (pre-Banner):** Simultaneous crisis at Frostwall Watch and the Blackfang Ridge mining settlement; Eldar saves the larger civilian settlement and reaches Frostwall at dawn to find the garrison frozen at their posts.
-- **Shaft Nine (age unknown):** Forty-two miners trapped by a mine cave-in; seventy-two-hour shoring and rescue effort.
+- **Shaft Nine (age 26):** Structural timber fatigue trapped forty-two miners; thirty-nine survived and three died during the seventy-two-hour shoring rescue.
 
 ### Injury and recovery controls
 
@@ -91,28 +91,29 @@ See [Eldar Garamov — Complete Life Chronology](./ELDAR_GARAMOV_COMPLETE_LIFE_C
 
 ## Coverage map for the requested biographical expansion
 
-| Requested area | Chronicle treatment | Evidence status |
+| Requested area | Chronicle treatment | Closed canon status |
 |---|---|---|
-| Birth, childhood and ancestry | Part I | Parents and upbringing established; birth date, early anecdotes, full lineage and Vane biography open. |
-| Education and physical development | Part II | Age-12 inspection and named instructors established; full curriculum and exact milestones partly open. |
-| Ten formative betrayals | Part III | Ten episodes age-ordered; unidentified actors protected. |
-| Frostgate Relief and first command | Part IV | Core circumstances, force, duration and outcome fixed. |
-| Inheritance and early rule | Parts V–VI | Age twenty, cause of Roderan's death and succession fixed; full financial opening balance remains dependent on records. |
-| Lost Brotherhood | Part VII | Fracture and age fixed; membership and structure open. |
-| Black Banner founding and growth | Parts VIII–IX | Founding six hundred, oath, officers, recruitment pipeline, mature establishment and support institutions covered. |
-| Culling of the First Cadre | Part IX | Outcome established; individuals and procedural detail open. |
-| Frostwall | Part X | Core dilemma and outcome recorded; chronology open. |
-| Widow's Notch | Part XI | Age, duration, participants, outcome and casualties established; attacker identity unknown; right-shoulder injury resolved in current canon. |
-| Ten recorded feats | Part XII | All ten listed without invented dates. |
-| Granary reform and famine | Part XIII | Policy achievement and separate famine trauma recorded; timing and policy details partly open. |
-| Shaft Nine and other traumas | Part XIV | Ten trauma events represented across Parts X, XI, XIII, XIV and XVI; unknown ages retained. |
-| Unforgiven Mistake | Part XV | Age, error, response, restitution and refusal of reconciliation fixed. |
-| Elira's final illness and death | Part XVI | Age, fever cause, Unanswered Call and post-death audits recorded; non-responder unknown. |
-| Greybridge | Part XVII | Age, duration, motive, choice, casualties and injury fixed. |
-| Aliya and private life | Part XVIII and relationship register | Marriage, agency and regency established; first meeting details open. |
-| House and Veiled Court relationships | Part XIX | Family and command relationships covered; unresolved actors remain unnamed. |
-| Black Warrant, philosophy and reputation | Part XX | Institutional and ethical principles covered; avoid invented universal praise or anonymous testimony. |
-| Claims and Electors | Part XXI | Five claims, Elector rule and political distinction established. |
-| Final morning / campaign opening | Part XXII | Age 32, Blackthorne location and exact endpoint preserved. |
-| Equipment, routines and heritage | Private-life appendix | Recorded objects, routines, animals and preferences included with contradictions marked. |
+| Birth, childhood and ancestry | Part I and childhood interlude | Birth day/chamber/attendants fixed; earliest memory age three; complete paternal line and Vane's immediate family fixed. |
+| Education and physical development | Part II | Ages six through fourteen milestones fixed; Roderan, Elira, Vane, Serella, Hadrik and Thorgar roles distinguished. |
+| Ten formative betrayals | Part III | Ten events, ages and named participants fixed; none assigned to Aliya, Serella, Cassian, Cedric, Lucien or sworn Banner members. |
+| Frostgate Relief and first command | Part IV | Thirty escorts, fourteen hours, forty-two rescued, two dead and seven wounded; Tavian Merrow's abandoned promise fixed. |
+| Inheritance and early rule | Parts V–VI | Age twenty succession and inheritance snapshot fixed; historical values explicitly separated from campaign-day values. |
+| Lost Brotherhood | Part VII | Complete eleven-person organising core named; separate from the Black Banner. |
+| Black Banner founding and growth | Parts VIII–IX | Founded at age twenty-two with approximately six hundred; reached one thousand sworn by thirty-one, with eight hundred field billets and two hundred central cadre. |
+| Culling of the First Cadre | Part IX | Age twenty-three, Low Ash, five participants, two executions after court-martial and three referrals to civil justice fixed. |
+| Frostwall | Part X | Age sixteen, pre-Banner, Kharven Sorn named as raider field commander; no added casualty count. |
+| Widow's Notch | Part XI | Age twenty-four, nine hours, eleven dead, twenty-two wounded, fourteen Wardens rescued, right-shoulder wound; aliases and sponsor identified. |
+| Ten recorded feats | Part XII | All ten feats age-placed, with named captains, clans, coalition delegates and barge owner/cargo. |
+| Granary reform and famine | Part XIII | Reform age twenty-six; Sealed Granary age twenty-five; Edrin Vask named; minimum survival issue and supplemental work-ration distinction fixed. |
+| Shaft Nine and other traumas | Part XIV | All ten traumas age-placed; causes, identities and outcomes fixed within the approved chronology. |
+| Unforgiven Mistake | Part XV | Age twenty-six; survey wording, cause, recovery, restitution and Mara Venn's refusal of reconciliation fixed. |
+| Elira's final illness and death | Part XVI | Age twenty-seven; five-week fever; Ser Caldus Verne's failed relay and non-deliberate non-delivery fixed. |
+| Greybridge | Part XVII | Age twenty-eight; four days, three cracked ribs, four dead, nine wounded; commercial actors fixed. |
+| Aliya and private life | Part XVIII and relationship register | First meeting at twenty-nine, two-year relationship and marriage at thirty-one fixed; her agency and regency limits preserved. |
+| House and Veiled Court relationships | Part XIX | Family and command relationships, named supporting actors and knowledge boundaries synchronised. |
+| Black Warrant, philosophy and reputation | Part XX | Institution and ethical principles established; no universal NPC knowledge or predetermined High Throne claim. |
+| Claims and Electors | Part XXI | Five claims, Elector rule and political distinctions established; final claimant selection remains player-controlled. |
+| Final morning / campaign opening | Part XXII | Age thirty-two, Blackthorne Keep, 06:00; courier not yet arrived; Aldric's death not physically confirmed; Gathering not convened. |
+| Equipment, routines and heritage | Private-life appendix | Signet commissioned for Maelor II; Hadrik forged Nightfall and armour; Thorgar maintained armoury; objects and routines synchronised. |
 
+**Status:** No birth-to-Day-1 biographical decision remains open. The High Throne outcome, Elector votes, later campaign events, and post-opening fates are player-controlled by design.
