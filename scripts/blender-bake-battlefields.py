@@ -14,6 +14,7 @@ import os
 import sys
 import math
 import time
+import tempfile
 import numpy as np
 import bpy
 import bmesh
@@ -41,7 +42,7 @@ from blender_studio_lib import (
 )
 
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, '..'))
-SCRATCH_DIR = os.environ.get('BW_SCRATCH_DIR', r'C:\Users\eldar\.gemini\antigravity\brain\96ff49a2-a4d1-4945-a2a9-d9de2ea46ac3\scratch')
+SCRATCH_DIR = os.environ.get('BW_SCRATCH_DIR', os.path.join(tempfile.gettempdir(), 'bw-blender-scratch'))
 OUT_DIR = os.path.join(ROOT_DIR, 'assets', 'battlefields')
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(SCRATCH_DIR, exist_ok=True)

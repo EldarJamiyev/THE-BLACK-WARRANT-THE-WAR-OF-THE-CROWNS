@@ -18,6 +18,7 @@ import os
 import sys
 import math
 import time
+import tempfile
 import numpy as np
 import bpy
 
@@ -35,7 +36,7 @@ from blender_studio_lib import (
 )
 
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, '..'))
-SCRATCH_DIR = os.environ.get('BW_SCRATCH_DIR', r'C:\Users\eldar\.gemini\antigravity\brain\96ff49a2-a4d1-4945-a2a9-d9de2ea46ac3\scratch')
+SCRATCH_DIR = os.environ.get('BW_SCRATCH_DIR', os.path.join(tempfile.gettempdir(), 'bw-blender-scratch'))
 DEM_PATH = os.environ.get('BW_DEM_4K', os.path.join(SCRATCH_DIR, 'world-dem-4096x2048.f32'))
 MASK_PATH = os.environ.get('BW_MASK_4K', os.path.join(SCRATCH_DIR, 'world-masks-4096x2048.rgba'))
 COAST_PATH = os.environ.get('BW_COAST_4K', os.path.join(SCRATCH_DIR, 'world-coast-4096x2048.u8'))

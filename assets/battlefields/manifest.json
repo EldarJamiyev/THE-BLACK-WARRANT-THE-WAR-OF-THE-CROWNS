@@ -1,0 +1,76 @@
+{
+  "version": "3.3.0",
+  "resolution": [
+    2048,
+    1280
+  ],
+  "grid": [
+    40,
+    25
+  ],
+  "battlefields": {
+    "blackfen_bridge": {
+      "plate": "assets/battlefields/blackfen-bridge.webp",
+      "elevationRange": [
+        0,
+        2
+      ],
+      "hasChoke": true,
+      "hasCover": true
+    },
+    "frostgate_pass": {
+      "plate": "assets/battlefields/frostgate-pass.webp",
+      "elevationRange": [
+        0,
+        4
+      ],
+      "hasChoke": true,
+      "hasCover": true
+    },
+    "valedorn_field": {
+      "plate": "assets/battlefields/valedorn-field.webp",
+      "elevationRange": [
+        0,
+        2
+      ],
+      "hasChoke": false,
+      "hasCover": true
+    },
+    "walled_siege": {
+      "plate": "assets/battlefields/walled-siege.webp",
+      "elevationRange": [
+        0,
+        4
+      ],
+      "hasChoke": true,
+      "hasCover": true
+    },
+    "greybridge_crossing": {
+      "plate": "assets/battlefields/greybridge-crossing.webp",
+      "elevationRange": [
+        0,
+        2
+      ],
+      "hasChoke": true,
+      "hasCover": true
+    },
+    "widows_notch_defile": {
+      "plate": "assets/battlefields/widows-notch-defile.webp",
+      "elevationRange": [
+        0,
+        4
+      ],
+      "hasChoke": true,
+      "hasCover": true
+    },
+    "frostwall_breach": {
+      "plate": "assets/battlefields/frostwall-breach.webp",
+      "elevationRange": [
+        0,
+        4
+      ],
+      "hasChoke": true,
+      "hasCover": true
+    }
+  }
+}

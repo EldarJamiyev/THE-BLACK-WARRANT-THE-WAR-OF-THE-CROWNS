@@ -101,7 +101,10 @@ export const BATTLEFIELD_PLATE_PATHS = Object.freeze({
   frostgate_pass: './assets/battlefields/frostgate-pass.webp',
   blackfen_bridge: './assets/battlefields/blackfen-bridge.webp',
   valedorn_field: './assets/battlefields/valedorn-field.webp',
-  walled_siege: './assets/battlefields/walled-siege.webp'
+  walled_siege: './assets/battlefields/walled-siege.webp',
+  greybridge_crossing: './assets/battlefields/greybridge-crossing.webp',
+  widows_notch_defile: './assets/battlefields/widows-notch-defile.webp',
+  frostwall_breach: './assets/battlefields/frostwall-breach.webp'
 });
 
 // Keyed by stable polity string ID (zero fragile positional assumptions)

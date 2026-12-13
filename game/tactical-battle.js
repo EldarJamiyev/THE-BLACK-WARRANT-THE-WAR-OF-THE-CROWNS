@@ -71,6 +71,33 @@ export const SCENARIOS = Object.freeze({
     enemyName: 'Citadel Garrison & Rampart Crossbowmen',
     enemyEncircled: true,
     enemyCountScale: 1.4
+  },
+  greybridge_crossing: {
+    id: 'greybridge_crossing',
+    title: 'Greybridge Western Crossing',
+    subtitle: 'Vital glacial-river arch bridge & oak repair scaffolding · Western Domain supply artery',
+    terrainType: 'greybridge_crossing',
+    enemyName: 'Western Sabotage & Raiding Column',
+    enemyEncircled: false,
+    enemyCountScale: 1.55
+  },
+  widows_notch_defile: {
+    id: 'widows_notch_defile',
+    title: "Widow's Notch Condemned Defile",
+    subtitle: 'Scarred black-slate gorge & sealed sealfort choke · Hazardous scree cliffs',
+    terrainType: 'widows_notch_defile',
+    enemyName: 'Hostile Pass-Breakers (Unmarked Banner)',
+    enemyEncircled: false,
+    enemyCountScale: 1.65
+  },
+  frostwall_breach: {
+    id: 'frostwall_breach',
+    title: 'Frostwall High Escarpment',
+    subtitle: 'Snow-loaded alpine saddle & palisaded watch ridge · Severe high-ground terrain',
+    terrainType: 'frostwall_breach',
+    enemyName: 'Northern Ridge Assault Host',
+    enemyEncircled: false,
+    enemyCountScale: 1.6
   }
 });
 
@@ -104,6 +131,22 @@ export function buildBattleTerrain(terrainType, siegeContext = null) {
         if (c === 24 && !inNorthBreach && !inSouthBreach && !inCenterBreach) tile = 4;
         else if (c === 22 && r >= 5 && r <= 19) tile = 1;
         else if (gabionsBuilt && c === 20 && r >= 8 && r <= 16) tile = 5;
+      } else if (terrainType === 'greybridge_crossing') {
+        if (c >= 17 && c <= 22) {
+          tile = (r >= 10 && r <= 14) ? 3 : 2;
+        } else if ((c === 16 || c === 23) && (r < 9 || r > 15)) {
+          tile = 1;
+        } else if (r <= 4 && c >= 10 && c <= 14) {
+          tile = 5;
+        }
+      } else if (terrainType === 'widows_notch_defile') {
+        if (r <= 5 || r >= 19) tile = 4;
+        else if (c >= 20 && c <= 23 && (r <= 8 || r >= 16)) tile = 4;
+        else if (r === 6 || r === 18) tile = 1;
+      } else if (terrainType === 'frostwall_breach') {
+        if (c >= 22 && c <= 24 && (r <= 8 || r >= 16)) tile = 4;
+        else if (r <= 3 || r >= 21) tile = 5;
+        else if (c >= 19 && c <= 21) tile = 1;
       } else {
         if ((c >= 14 && c <= 17 && r >= 4 && r <= 7) || (c >= 22 && c <= 25 && r >= 17 && r <= 20)) tile = 5;
       }
@@ -111,6 +154,50 @@ export function buildBattleTerrain(terrainType, siegeContext = null) {
     }
   }
   return grid;
+}
+
+/**
+ * Deterministic 40 × 25 elevation (0..4) & cover (0..0.45) masks aligned with Blender battlefield geometry.
+ */
+export function buildBattleTerrainElevationCover(terrainType) {
+  const elevation = new Float32Array(GRID_COLS * GRID_ROWS);
+  const cover = new Float32Array(GRID_COLS * GRID_ROWS);
+  const grid = buildBattleTerrain(terrainType);
+  for (let r = 0; r < GRID_ROWS; r++) {
+    for (let c = 0; c < GRID_COLS; c++) {
+      const idx = r * GRID_COLS + c;
+      const tile = grid[idx];
+      let elev = 1.0;
+      let cov = 0.0;
+      if (terrainType === 'frostwall_breach') {
+        elev = c >= 22 ? 3.2 : (c >= 18 ? 2.0 : 0.8);
+      } else if (terrainType === 'frostgate_pass' || terrainType === 'widows_notch_defile') {
+        elev = (r <= 7 || r >= 17) ? 3.0 : (c >= 22 ? 2.1 : 1.0);
+      } else if (terrainType === 'walled_siege') {
+        elev = c >= 24 ? 3.4 : 1.0;
+      } else if (terrainType === 'greybridge_crossing' || terrainType === 'blackfen_bridge') {
+        elev = tile === 2 ? 0.0 : (tile === 3 ? 1.6 : 1.1);
+      } else {
+        elev = 1.0 + 0.4 * Math.sin(c * 0.25) * Math.cos(r * 0.25);
+      }
+      if (tile === 5) cov = 0.30; // Forest / gabion cover (-30% incoming missile damage)
+      else if (tile === 3) cov = 0.15; // Bridge parapet partial cover
+      else if (terrainType === 'walled_siege' && c >= 24) cov = 0.35; // Rampart merlons
+      elevation[idx] = Number(elev.toFixed(2));
+      cover[idx] = Number(cov.toFixed(2));
+    }
+  }
+  return { elevation, cover };
+}
+
+/**
+ * Compute grounded high-ground & cover combat modifiers (strictly non-supernatural).
+ */
+export function computeTerrainCombatModifiers(attackerElev = 1.0, targetElev = 1.0, targetCover = 0.0) {
+  const delta = Number(attackerElev) - Number(targetElev);
+  const highGroundBonus = delta >= 0.75 ? 1.15 : (delta <= -0.75 ? 0.90 : 1.0);
+  const coverMissileMult = Math.max(0.55, 1.0 - Math.max(0, Math.min(0.45, Number(targetCover) || 0)));
+  return { highGroundBonus, coverMissileMult };
 }
 
 export const TERRAIN_TO_SCENARIO_ID = Object.freeze({
@@ -150,11 +237,17 @@ export function mapLocationToTacticalSpec(locationId, fallbackScenarioId = 'blac
   const terrainKey = String(settlement.terrain || '').toLowerCase();
   const baseId = settlement.id === 'valedorn_city'
     ? 'valedorn_field'
-    : (TERRAIN_TO_SCENARIO_ID[terrainKey]
-      || (terrainKey.includes('bridge') || terrainKey.includes('river') || terrainKey.includes('harb') || terrainKey.includes('swamp') || terrainKey.includes('marsh') ? 'blackfen_bridge'
-      : terrainKey.includes('mount') || terrainKey.includes('pass') || terrainKey.includes('glacier') || terrainKey.includes('cliff') ? 'frostgate_pass'
-      : terrainKey.includes('wall') || terrainKey.includes('fort') || terrainKey.includes('citadel') || terrainKey.includes('keep') ? 'walled_siege'
-      : 'valedorn_field'));
+    : settlement.id === 'greybridge'
+      ? 'greybridge_crossing'
+      : settlement.id === 'widows_notch' || settlement.id === 'widows_notch_sealfort'
+        ? 'widows_notch_defile'
+        : settlement.id === 'frostwall' || settlement.id === 'blackfang_ridge'
+          ? 'frostwall_breach'
+          : (TERRAIN_TO_SCENARIO_ID[terrainKey]
+            || (terrainKey.includes('bridge') || terrainKey.includes('river') || terrainKey.includes('harb') || terrainKey.includes('swamp') || terrainKey.includes('marsh') ? 'blackfen_bridge'
+            : terrainKey.includes('mount') || terrainKey.includes('pass') || terrainKey.includes('glacier') || terrainKey.includes('cliff') ? 'frostgate_pass'
+            : terrainKey.includes('wall') || terrainKey.includes('fort') || terrainKey.includes('citadel') || terrainKey.includes('keep') ? 'walled_siege'
+            : 'valedorn_field'));
   const base = SCENARIOS[baseId] || preset;
   const fortScale = 1 + Math.max(0, (settlement.fortLevel || 1) - 2) * 0.08;
   return {
@@ -829,6 +922,24 @@ export class TacticalBattleEngine {
     const c = Math.max(0, Math.min(GRID_COLS - 1, Math.floor(x / TILE_PX)));
     const r = Math.max(0, Math.min(GRID_ROWS - 1, Math.floor(y / TILE_PX)));
     return this.terrain[r * GRID_COLS + c];
+  }
+
+  getElevationAt(x, y) {
+    if (!this._terrainMasks) {
+      this._terrainMasks = buildBattleTerrainElevationCover(this.scenario.terrainType);
+    }
+    const c = Math.max(0, Math.min(GRID_COLS - 1, Math.floor(x / TILE_PX)));
+    const r = Math.max(0, Math.min(GRID_ROWS - 1, Math.floor(y / TILE_PX)));
+    return this._terrainMasks.elevation[r * GRID_COLS + c];
+  }
+
+  getCoverAt(x, y) {
+    if (!this._terrainMasks) {
+      this._terrainMasks = buildBattleTerrainElevationCover(this.scenario.terrainType);
+    }
+    const c = Math.max(0, Math.min(GRID_COLS - 1, Math.floor(x / TILE_PX)));
+    const r = Math.max(0, Math.min(GRID_ROWS - 1, Math.floor(y / TILE_PX)));
+    return this._terrainMasks.cover[r * GRID_COLS + c];
   }
 
   setBackdropImage(img) {

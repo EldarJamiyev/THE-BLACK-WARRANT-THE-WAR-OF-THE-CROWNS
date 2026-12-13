@@ -18,6 +18,7 @@ import os
 import sys
 import math
 import time
+import tempfile
 import bpy
 import bmesh
 from mathutils import Euler, Vector
@@ -47,7 +48,7 @@ from blender_studio_lib import (
 )
 
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, '..'))
-SCRATCH_DIR = os.environ.get('BW_SCRATCH_DIR', r'C:\Users\eldar\.gemini\antigravity\brain\96ff49a2-a4d1-4945-a2a9-d9de2ea46ac3\scratch')
+SCRATCH_DIR = os.environ.get('BW_SCRATCH_DIR', os.path.join(tempfile.gettempdir(), 'bw-blender-scratch'))
 PBR_MODELS_DIR = os.path.join(SCRATCH_DIR, 'pbr-cache', 'models')
 PROPS_DIR = os.path.join(ROOT_DIR, 'assets', 'sprites', 'props')
 os.makedirs(PROPS_DIR, exist_ok=True)
