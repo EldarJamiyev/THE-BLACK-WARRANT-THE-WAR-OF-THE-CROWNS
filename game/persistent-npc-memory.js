@@ -2,9 +2,9 @@
  * Persistent Epistemic NPC Memory Architecture & Vane Garamov Runtime (game/persistent-npc-memory.js)
  *
  * Implements docs/VANE_GARAMOV_PERSISTENT_NPC_SPEC.md (10/10 acceptance criteria):
- *   - Immutable canon identity (Roderan's father, Eldar's paternal grandfather, alive Day 1
- *     at Blackthorne Keep household; senior House elder & private mentor with ZERO office,
- *     ZERO command authority, ZERO invented age/spouse/appearance/genealogy).
+ *   - Immutable canon identity (age 74 at Day 1; Merelle Tollen was his wife; Roderan is
+ *     their only child; direct descendant of Othric in the Maelor-to-Eldar line; alive at
+ *     Blackthorne Keep; senior House elder with ZERO office and ZERO command authority).
  *   - 3-layer persistent memory:
  *       1. coreIdentity (immutable canon + hard knowledge boundaries)
  *       2. autobiographicalMemory (2 documented childhood mentorship lessons w/ provenance)
@@ -254,6 +254,10 @@ export const VANE_GARAMOV_CHARACTER = Object.freeze({
   locationId: 'blackthorne_keep',
   role: 'house_elder',
   gender: 'male',
+  ageAtCampaignOpening: 74,
+  spouse: Object.freeze({ name: 'Merelle Tollen', status: 'deceased_before_eldar_birth' }),
+  children: Object.freeze(['Roderan Garamov']),
+  directLineageToEldar: Object.freeze(['Othric Garamov','Vane Garamov','Roderan Garamov','Eldar Garamov']),
   holdsConstitutionalOffice: false,
   hasCommandAuthority: false,
   art: null,
@@ -266,7 +270,7 @@ export const VANE_GARAMOV_CHARACTER = Object.freeze({
     greed: 4,
     compactLoyalty: 96
   }),
-  publicStance: 'Resides privately within the household of Blackthorne Keep. Offers measured counsel on family memory, Compact history, evidence, and the boundary between custom and law.',
+  publicStance: 'Seventy-four-year-old paternal grandfather of Eldar, husband of the late Merelle Tollen and father of Roderan. Resides privately within the household of Blackthorne Keep. Offers measured counsel on family memory, Compact history, evidence, and the boundary between custom and law.',
   hiddenThought: 'Family pride is never proof; Eldar holds the lawful seal, and my duty as his grandfather is to ask the hard question before a hasty witness answers it for him.',
   openerAction: 'sets a brass-clasped ledger beside the hearth without rising from his timber chair',
   openerLine: 'You have the weight of the Keep on your shoulders today, Eldar. Before we weigh any claim, tell me who witnessed it and what record stands behind it.',
@@ -277,6 +281,10 @@ export const VANE_CORE_IDENTITY = Object.freeze({
   characterId: 'vane_garamov',
   relationToEldar: 'paternal_grandfather',
   relationToRoderan: 'father',
+  ageAtCampaignOpening: 74,
+  spouse: 'Merelle Tollen (deceased before Eldar’s birth)',
+  children: Object.freeze(['Roderan Garamov']),
+  directLineageToEldar: Object.freeze(['Othric Garamov','Vane Garamov','Roderan Garamov','Eldar Garamov']),
   residence: 'blackthorne_keep',
   officeStatus: 'none',
   establishedSphere: ['family_memory', 'compact_history', 'evidence_evaluation', 'custom_vs_law', 'private_counsel'],

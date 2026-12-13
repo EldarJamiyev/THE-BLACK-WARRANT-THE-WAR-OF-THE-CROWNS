@@ -31,12 +31,19 @@ test('Phase 3.2 Vane Garamov (Criteria 1–3): Discoverable at Blackthorne Keep,
   const char = rp.brain.getCharacter('vane_garamov');
   assert.equal(char.id, 'vane_garamov');
   assert.equal(char.locationId, 'blackthorne_keep');
+  assert.equal(char.ageAtCampaignOpening, 74);
+  assert.equal(char.spouse.name, 'Merelle Tollen');
+  assert.deepEqual(char.children, ['Roderan Garamov']);
   assert.equal(char.holdsConstitutionalOffice, false);
   assert.equal(char.hasCommandAuthority, false);
 
   const mem = ensurePersistentNpcMemories(sim.state);
   assert.equal(mem.coreIdentity.relationToEldar, 'paternal_grandfather');
   assert.equal(mem.coreIdentity.relationToRoderan, 'father');
+  assert.equal(mem.coreIdentity.ageAtCampaignOpening, 74);
+  assert.equal(mem.coreIdentity.spouse, 'Merelle Tollen (deceased before Eldar’s birth)');
+  assert.deepEqual(mem.coreIdentity.children, ['Roderan Garamov']);
+  assert.deepEqual(mem.coreIdentity.directLineageToEldar, ['Othric Garamov','Vane Garamov','Roderan Garamov','Eldar Garamov']);
   assert.equal(mem.coreIdentity.officeStatus, 'none');
   assert.equal(mem.autobiographicalMemory.length, 2);
   assert.equal(mem.relationshipCampaignMemory.length, 0, 'Zero fabricated prior conversations on Day 1');
