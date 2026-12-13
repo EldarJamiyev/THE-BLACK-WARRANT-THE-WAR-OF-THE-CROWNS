@@ -16,9 +16,12 @@ import { compute30DayForecast, previewGrainImportOrder } from './economy.js';
 import { confrontCassian, evaluateCassianEvidence, evaluateVeyraGrainDistress } from './living-realm.js';
 import {
   VANE_GARAMOV_CHARACTER,
+  PERSISTENT_PRINCIPAL_IDS,
   ensurePersistentNpcMemories,
   generateVaneGroundedResponse,
-  evaluateVaneEpistemicAccess
+  evaluateVaneEpistemicAccess,
+  recordPrincipalMemory,
+  recordCommitment
 } from './persistent-npc-memory.js';
 
 export const ROLEPLAY_STANCES = [
@@ -500,6 +503,28 @@ export class RoleplayEngine {
       recordedPromise = this.brain.recordPromise(charId, {
         ...reaction.promiseCandidate,
         day: currentDay
+      });
+      if (PERSISTENT_PRINCIPAL_IDS.includes(charId)) {
+        recordCommitment(this.sim.state, charId, {
+          kind: reaction.promiseCandidate.kind || 'promise_parley',
+          summary: reaction.promiseCandidate.summary || cleanText.slice(0, 120),
+          issuedDay: currentDay,
+          dueDay: currentDay + (Number(reaction.promiseCandidate.deadlineDays) || 14)
+        });
+      }
+    }
+
+    if (PERSISTENT_PRINCIPAL_IDS.includes(charId) && charId !== 'vane_garamov' && !isDuplicatePrompt && cleanText.length >= 6) {
+      recordPrincipalMemory(this.sim.state, charId, {
+        topic: options.topicLabel || reaction.intent || 'parley',
+        summary: `Parley with Eldar (${options.stanceId || 'sovereign_law'}): "${cleanText.slice(0, 110)}"`,
+        playerPromptExcerpt: cleanText.slice(0, 120),
+        provenance: 'told',
+        visibility: 'private',
+        sourceActor: 'eldar_garamov',
+        campaignDay: currentDay,
+        confidence: 'corroborated',
+        disputed: reaction.intent === 'betrayal' || reaction.intent === 'threat'
       });
     }
 

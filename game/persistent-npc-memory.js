@@ -17,6 +17,235 @@
 
 export const MAX_PERSISTENT_CAMPAIGN_MEMORIES = 64;
 
+export const PERSISTENT_PRINCIPAL_IDS = Object.freeze([
+  'vane_garamov',
+  'aliya_jamiyeva',
+  'cedric_ravenshield',
+  'serella_garamov',
+  'cassian_garamov',
+  'odran_voss',
+  'rovan_iii',
+  'isolde_valemont',
+  'aurelian_ix',
+  'elsbeth_goldmere',
+  'othmar_veyrmark',
+  'severic_nhal'
+]);
+
+export const PRINCIPAL_MEMORY_PROFILES = Object.freeze({
+  aliya_jamiyeva: {
+    characterId: 'aliya_jamiyeva',
+    familiarity: 'sovereign_spouse',
+    officeStatus: 'grand_duchess_regent_designate',
+    establishedSphere: ['standing_regency_writ', 'civil_governance', 'winter_granaries', 'household_security', 'marriage_partnership'],
+    hardKnowledgeBoundaries: ['veiled_court_private_operations', 'undelivered_distant_military_dispatches'],
+    autobiographical: [
+      {
+        id: 'aliya_bio_regency_writ',
+        topic: 'standing_regency_writ',
+        summary: 'Countersigned the Standing Regency Writ authorizing independent civil governance during any 14-day sovereign absence or incapacity.',
+        provenance: 'recorded',
+        sourceActor: 'aliya_jamiyeva',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      }
+    ]
+  },
+  cedric_ravenshield: {
+    characterId: 'cedric_ravenshield',
+    familiarity: 'sworn_brother_in_arms',
+    officeStatus: 'black_banner_second_in_command',
+    establishedSphere: ['black_banner_muster', 'field_logistics', 'frontier_defence', 'veteran_morale'],
+    hardKnowledgeBoundaries: ['sealed_dynastic_register_entries', 'veiled_court_private_operations'],
+    autobiographical: [
+      {
+        id: 'cedric_bio_muster_cadence',
+        topic: 'black_banner_muster',
+        summary: 'Maintains the 200-man central cadre and timed field billet rosters (420 in 24h, 650 in 72h, 800 in 7d) strictly separate from Garam imperial levies.',
+        provenance: 'witnessed',
+        sourceActor: 'cedric_ravenshield',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      }
+    ]
+  },
+  serella_garamov: {
+    characterId: 'serella_garamov',
+    familiarity: 'close_kin',
+    officeStatus: 'keeper_of_dynastic_register',
+    establishedSphere: ['dynastic_register', 'first_compact_law', 'electoral_precedent', 'sealed_archives'],
+    hardKnowledgeBoundaries: ['veiled_court_private_operations', 'undelivered_distant_military_dispatches'],
+    autobiographical: [
+      {
+        id: 'serella_bio_register_seal',
+        topic: 'dynastic_register',
+        summary: 'Keeps the authenticated House Garamov Dynastic Register and verified copies of the First Compact under her personal wax clasp.',
+        provenance: 'recorded',
+        sourceActor: 'serella_garamov',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      }
+    ]
+  },
+  cassian_garamov: {
+    characterId: 'cassian_garamov',
+    familiarity: 'close_kin',
+    officeStatus: 'household_envoy',
+    establishedSphere: ['southern_correspondence', 'house_grievances', 'valedorn_rumours'],
+    hardKnowledgeBoundaries: ['sealed_dynastic_register_entries', 'odran_voss_cipher_ledger'],
+    autobiographical: [
+      {
+        id: 'cassian_bio_southern_debts',
+        topic: 'southern_correspondence',
+        summary: 'Maintained private correspondence with southern brokers prior to Late Autumn; details remain concealed unless Odran Voss intercepts cipher traffic.',
+        provenance: 'witnessed',
+        sourceActor: 'cassian_garamov',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false,
+        playerHidden: true
+      }
+    ]
+  },
+  odran_voss: {
+    characterId: 'odran_voss',
+    familiarity: 'sworn_officer',
+    officeStatus: 'upper_keep_cipher_master',
+    establishedSphere: ['cipher_watch', 'frontier_31_stations', 'frostgate_entry_logs', 'counter_espionage'],
+    hardKnowledgeBoundaries: ['sealed_dynastic_register_entries'],
+    autobiographical: [
+      {
+        id: 'odran_bio_watch_network',
+        topic: 'frontier_31_stations',
+        summary: 'Coordinates the 31 watch stations, 11 signal towers, and Frostgate Outer Hall courier verification logs across all 7 surveyed sectors.',
+        provenance: 'witnessed',
+        sourceActor: 'odran_voss',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      }
+    ]
+  },
+  rovan_iii: {
+    characterId: 'rovan_iii',
+    familiarity: 'northern_crown',
+    officeStatus: 'king_of_garam',
+    establishedSphere: ['garam_imperial_army', 'first_compact_treaty', 'northern_grain_timber'],
+    hardKnowledgeBoundaries: ['blackthorne_private_council', 'veiled_court_private_operations'],
+    autobiographical: [
+      {
+        id: 'rovan_bio_compact_boundary',
+        topic: 'first_compact_treaty',
+        summary: 'Commands the 26,000–32,000 Garam Imperial Army from Rimegard while bound by Compact law to respect the 121 Garamov boundary pillars.',
+        provenance: 'recorded',
+        sourceActor: 'rovan_iii',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      }
+    ]
+  },
+  isolde_valemont: {
+    characterId: 'isolde_valemont',
+    familiarity: 'rival_claimant',
+    officeStatus: 'crown_princess_claimant',
+    establishedSphere: ['valedorn_succession', 'high_throne_chancery', 'elector_coalitions'],
+    hardKnowledgeBoundaries: ['blackthorne_private_council', 'garamov_granary_tallies'],
+    autobiographical: [
+      {
+        id: 'isolde_bio_crown_claim',
+        topic: 'valedorn_succession',
+        summary: 'Daughter of King Aldric III preparing her High Throne claim in Valedorn under the strict 4-of-7 Elector recognition rule.',
+        provenance: 'public',
+        sourceActor: 'isolde_valemont',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      }
+    ]
+  },
+  aurelian_ix: {
+    characterId: 'aurelian_ix',
+    familiarity: 'elector_prelate',
+    officeStatus: 'pontiff_king_lumenhold',
+    establishedSphere: ['coronation_law', 'elector_seat_church', 'oath_authentication'],
+    hardKnowledgeBoundaries: ['blackthorne_private_council', 'veiled_court_private_operations'],
+    autobiographical: [
+      {
+        id: 'aurelian_bio_canon_seal',
+        topic: 'coronation_law',
+        summary: 'Holds the Church of First Light Electoral Seal at Lumenhold; authenticates only lawful, oath-backed succession.',
+        provenance: 'recorded',
+        sourceActor: 'aurelian_ix',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      }
+    ]
+  },
+  elsbeth_goldmere: {
+    characterId: 'elsbeth_goldmere',
+    familiarity: 'elector_magnate',
+    officeStatus: 'countess_of_goldmere',
+    establishedSphere: ['grain_contracts', 'river_barge_corridors', 'elector_seat_goldmere'],
+    hardKnowledgeBoundaries: ['blackthorne_private_council', 'veiled_court_private_operations'],
+    autobiographical: [
+      {
+        id: 'elsbeth_bio_granary_leverage',
+        topic: 'grain_contracts',
+        summary: 'Controls Goldmere harvest ledgers and river-barge grain deliveries critical to feeding northern winter markets.',
+        provenance: 'recorded',
+        sourceActor: 'elsbeth_goldmere',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      }
+    ]
+  },
+  othmar_veyrmark: {
+    characterId: 'othmar_veyrmark',
+    familiarity: 'elector_sovereign',
+    officeStatus: 'grand_duke_of_veyrmark',
+    establishedSphere: ['silvercross_banking', 'veyrmark_neutrality', 'elector_seat_veyrmark'],
+    hardKnowledgeBoundaries: ['blackthorne_private_council', 'veiled_court_private_operations'],
+    autobiographical: [
+      {
+        id: 'othmar_bio_silvercross',
+        topic: 'silvercross_banking',
+        summary: 'Guards independent Veyrmark neutrality and Silvercross clearinghouse solvency against reckless imperial war debt.',
+        provenance: 'recorded',
+        sourceActor: 'othmar_veyrmark',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      }
+    ]
+  },
+  severic_nhal: {
+    characterId: 'severic_nhal',
+    familiarity: 'clandestine_rival',
+    officeStatus: 'master_of_veiled_court',
+    establishedSphere: ['veiled_court_network', 'valedorn_espionage', 'leverage_brokering'],
+    hardKnowledgeBoundaries: ['blackthorne_inner_hearth_private_speech'],
+    autobiographical: [
+      {
+        id: 'severic_bio_shadow_ledger',
+        topic: 'veiled_court_network',
+        summary: 'Operates clandestine courier cutouts across Valedorn and the northern approaches; active operations remain hidden until intercepted.',
+        provenance: 'witnessed',
+        sourceActor: 'severic_nhal',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false,
+        playerHidden: true
+      }
+    ]
+  }
+});
+
 export const VANE_GARAMOV_CHARACTER = Object.freeze({
   id: 'vane_garamov',
   name: 'Vane Garamov',
@@ -89,6 +318,7 @@ export function createInitialVaneMemoryState(campaignInstanceId = 'campaign_defa
       }
     ],
     relationshipCampaignMemory: [],
+    commitments: [],
     relationshipContext: {
       familiarity: 'close_kin',
       disagreementsCount: 0,
@@ -97,6 +327,50 @@ export function createInitialVaneMemoryState(campaignInstanceId = 'campaign_defa
       lastTopic: null
     }
   };
+}
+
+export function createInitialPrincipalMemoryState(characterId, campaignInstanceId = 'campaign_default') {
+  if (characterId === 'vane_garamov') {
+    const vane = createInitialVaneMemoryState(campaignInstanceId);
+    vane.commitments = [];
+    return vane;
+  }
+  const prof = PRINCIPAL_MEMORY_PROFILES[characterId] || {
+    characterId,
+    familiarity: 'political_peer',
+    officeStatus: 'regional_figure',
+    establishedSphere: ['court_affairs'],
+    hardKnowledgeBoundaries: ['blackthorne_private_council', 'veiled_court_private_operations'],
+    autobiographical: []
+  };
+  return {
+    characterId,
+    campaignInstanceId: String(campaignInstanceId || 'campaign_default'),
+    coreIdentity: {
+      characterId,
+      officeStatus: prof.officeStatus,
+      establishedSphere: [...prof.establishedSphere],
+      hardKnowledgeBoundaries: [...prof.hardKnowledgeBoundaries]
+    },
+    autobiographicalMemory: (prof.autobiographical || []).map(m => ({ ...m })),
+    relationshipCampaignMemory: [],
+    commitments: [],
+    relationshipContext: {
+      familiarity: prof.familiarity || 'political_peer',
+      disagreementsCount: 0,
+      conversationsCount: 0,
+      lastConversationDay: null,
+      lastTopic: null
+    }
+  };
+}
+
+export function createInitialPersistentNpcMemories(campaignInstanceId = 'campaign_default') {
+  const out = {};
+  for (const charId of PERSISTENT_PRINCIPAL_IDS) {
+    out[charId] = createInitialPrincipalMemoryState(charId, campaignInstanceId);
+  }
+  return out;
 }
 
 export function ensurePersistentNpcMemories(state) {
@@ -110,31 +384,233 @@ export function ensurePersistentNpcMemories(state) {
   if (!state.persistentNpcMemories || typeof state.persistentNpcMemories !== 'object' || Array.isArray(state.persistentNpcMemories)) {
     state.persistentNpcMemories = {};
   }
-  const existing = state.persistentNpcMemories.vane_garamov;
-  if (!existing || typeof existing !== 'object' || existing.campaignInstanceId !== cid) {
-    state.persistentNpcMemories.vane_garamov = createInitialVaneMemoryState(cid);
-  } else {
-    // Hydrate safely without fabricating prior conversations
-    if (!Array.isArray(existing.autobiographicalMemory) || existing.autobiographicalMemory.length === 0) {
-      existing.autobiographicalMemory = createInitialVaneMemoryState(cid).autobiographicalMemory;
+
+  for (const charId of PERSISTENT_PRINCIPAL_IDS) {
+    const existing = state.persistentNpcMemories[charId];
+    if (!existing || typeof existing !== 'object' || existing.campaignInstanceId !== cid) {
+      state.persistentNpcMemories[charId] = createInitialPrincipalMemoryState(charId, cid);
+    } else {
+      const fresh = createInitialPrincipalMemoryState(charId, cid);
+      if (!Array.isArray(existing.autobiographicalMemory) || existing.autobiographicalMemory.length === 0) {
+        existing.autobiographicalMemory = fresh.autobiographicalMemory;
+      }
+      if (!Array.isArray(existing.relationshipCampaignMemory)) {
+        existing.relationshipCampaignMemory = [];
+      }
+      if (existing.relationshipCampaignMemory.length > MAX_PERSISTENT_CAMPAIGN_MEMORIES) {
+        existing.relationshipCampaignMemory = existing.relationshipCampaignMemory.slice(-MAX_PERSISTENT_CAMPAIGN_MEMORIES);
+      }
+      if (!Array.isArray(existing.commitments)) {
+        existing.commitments = [];
+      }
+      existing.coreIdentity = fresh.coreIdentity;
+      existing.relationshipContext = {
+        ...fresh.relationshipContext,
+        conversationsCount: existing.relationshipCampaignMemory.length,
+        ...(existing.relationshipContext || {})
+      };
     }
-    if (!Array.isArray(existing.relationshipCampaignMemory)) {
-      existing.relationshipCampaignMemory = [];
-    }
-    if (existing.relationshipCampaignMemory.length > MAX_PERSISTENT_CAMPAIGN_MEMORIES) {
-      existing.relationshipCampaignMemory = existing.relationshipCampaignMemory.slice(-MAX_PERSISTENT_CAMPAIGN_MEMORIES);
-    }
-    existing.coreIdentity = { ...VANE_CORE_IDENTITY };
-    existing.relationshipContext = {
-      familiarity: 'close_kin',
-      disagreementsCount: 0,
-      conversationsCount: existing.relationshipCampaignMemory.length,
-      lastConversationDay: null,
-      lastTopic: null,
-      ...(existing.relationshipContext || {})
-    };
   }
   return state.persistentNpcMemories.vane_garamov;
+}
+
+export function getPersistentNpcMemory(state, characterId) {
+  ensurePersistentNpcMemories(state);
+  if (!state?.persistentNpcMemories || !characterId) return null;
+  return state.persistentNpcMemories[characterId] || null;
+}
+
+/**
+ * Append a durable, provenance-tagged, deduplicated campaign memory for any persistent principal.
+ */
+export function recordPrincipalMemory(state, characterId, entry = {}) {
+  ensurePersistentNpcMemories(state);
+  if (!state?.persistentNpcMemories) return { recorded: false, reason: 'No campaign state.' };
+  if (!state.persistentNpcMemories[characterId]) {
+    state.persistentNpcMemories[characterId] = createInitialPrincipalMemoryState(characterId, state.meta.campaignInstanceId);
+  }
+  const mem = state.persistentNpcMemories[characterId];
+  const campaignDay = Math.max(1, Math.floor(Number(entry.campaignDay ?? ((state.meta?.totalDaysElapsed || 0) + 1))));
+  const topic = String(entry.topic || 'court_counsel').toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 48);
+  const summary = String(entry.summary || '').trim().slice(0, 220);
+  if (!summary) return { recorded: false, reason: 'Empty memory summary.' };
+
+  const dedupeKey = `${topic}:${summary.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 48)}`;
+  const duplicate = mem.relationshipCampaignMemory.find(m => m.dedupeKey === dedupeKey && m.campaignDay === campaignDay);
+  if (duplicate) {
+    return { recorded: false, duplicate: true, memory: duplicate };
+  }
+
+  const record = {
+    id: `${characterId}_mem_d${campaignDay}_${mem.relationshipCampaignMemory.length + 1}`,
+    campaignInstanceId: mem.campaignInstanceId,
+    dedupeKey,
+    topic,
+    summary,
+    playerPromptExcerpt: String(entry.playerPromptExcerpt || '').trim().slice(0, 140),
+    provenance: ['witnessed', 'told', 'recorded', 'public', 'rumour'].includes(entry.provenance) ? entry.provenance : 'told',
+    visibility: ['private', 'council', 'public'].includes(entry.visibility) ? entry.visibility : 'private',
+    sourceActor: String(entry.sourceActor || 'eldar_garamov'),
+    campaignDay,
+    confidence: ['established', 'corroborated', 'unverified', 'disputed'].includes(entry.confidence) ? entry.confidence : 'corroborated',
+    disputed: Boolean(entry.disputed),
+    playerHidden: Boolean(entry.playerHidden),
+    originMemoryId: entry.originMemoryId || null
+  };
+
+  mem.relationshipCampaignMemory.push(record);
+  if (mem.relationshipCampaignMemory.length > MAX_PERSISTENT_CAMPAIGN_MEMORIES) {
+    mem.relationshipCampaignMemory.splice(0, mem.relationshipCampaignMemory.length - MAX_PERSISTENT_CAMPAIGN_MEMORIES);
+  }
+  mem.relationshipContext.conversationsCount = (mem.relationshipContext.conversationsCount || 0) + 1;
+  mem.relationshipContext.lastConversationDay = campaignDay;
+  mem.relationshipContext.lastTopic = topic;
+  if (entry.isDisagreement) {
+    mem.relationshipContext.disagreementsCount = (mem.relationshipContext.disagreementsCount || 0) + 1;
+  }
+  return { recorded: true, duplicate: false, memory: record };
+}
+
+/**
+ * Explicit Cross-NPC Information Handoff.
+ * Private memories NEVER leak unless transferred via an authorized channel
+ * ('war_council' | 'public_chronicle' | 'espionage_intercept' | 'sovereign_briefing').
+ */
+export function shareMemoryBetweenNpcs(state, fromCharacterId, toCharacterId, memoryId, opts = {}) {
+  const fromMem = getPersistentNpcMemory(state, fromCharacterId);
+  const toMem = getPersistentNpcMemory(state, toCharacterId);
+  if (!fromMem || !toMem) return { shared: false, reason: 'Unknown principal memory record.' };
+  const sourceRecord = fromMem.relationshipCampaignMemory.find(m => m.id === memoryId);
+  if (!sourceRecord) return { shared: false, reason: 'Source memory not found.' };
+
+  const channel = opts.channel || 'none';
+  const validChannels = new Set(['war_council', 'public_chronicle', 'espionage_intercept', 'sovereign_briefing']);
+  if (sourceRecord.visibility === 'private' && !validChannels.has(channel)) {
+    return {
+      shared: false,
+      blockedByPrivacy: true,
+      reason: 'Private confidence cannot transfer between NPCs without an explicit War Council, Public Chronicle, Sovereign Briefing, or Espionage Intercept channel.'
+    };
+  }
+
+  const mappedProvenance = channel === 'public_chronicle'
+    ? 'public'
+    : (channel === 'espionage_intercept' ? 'rumour' : 'told');
+  const mappedConfidence = channel === 'espionage_intercept' ? 'unverified' : 'corroborated';
+
+  const writeRes = recordPrincipalMemory(state, toCharacterId, {
+    topic: sourceRecord.topic,
+    summary: `[${channel.replace(/_/g, ' ')}] ${sourceRecord.summary}`,
+    provenance: mappedProvenance,
+    visibility: channel === 'public_chronicle' ? 'public' : (channel === 'war_council' ? 'council' : 'private'),
+    sourceActor: fromCharacterId,
+    campaignDay: opts.campaignDay ?? ((state.meta?.totalDaysElapsed || 0) + 1),
+    confidence: mappedConfidence,
+    disputed: sourceRecord.disputed,
+    originMemoryId: sourceRecord.id
+  });
+  return { shared: Boolean(writeRes.recorded), channel, provenance: mappedProvenance, memory: writeRes.memory || null };
+}
+
+/**
+ * Record a tracked commitment/promise made to a principal with an explicit due day.
+ */
+export function recordCommitment(state, characterId, commitment = {}) {
+  const mem = getPersistentNpcMemory(state, characterId);
+  if (!mem) return { ok: false, reason: 'Principal does not have persistent memory registry.' };
+  const issuedDay = Math.max(1, Math.floor(Number(commitment.issuedDay ?? ((state.meta?.totalDaysElapsed || 0) + 1))));
+  const dueDay = Math.max(issuedDay + 1, Math.floor(Number(commitment.dueDay ?? (issuedDay + 14))));
+  const id = commitment.id || `commit_${characterId}_d${issuedDay}_${mem.commitments.length + 1}`;
+  const entry = {
+    id,
+    kind: String(commitment.kind || 'promise_general'),
+    summary: String(commitment.summary || 'Sovereign undertaking').slice(0, 180),
+    issuedDay,
+    dueDay,
+    status: 'pending',
+    resolvedDay: null
+  };
+  mem.commitments.push(entry);
+  if (mem.commitments.length > 24) mem.commitments.splice(0, mem.commitments.length - 24);
+  recordPrincipalMemory(state, characterId, {
+    topic: entry.kind,
+    summary: `Eldar pledged (${entry.kind.replace(/_/g, ' ')}): ${entry.summary} (due Day ${dueDay}).`,
+    provenance: 'told',
+    visibility: 'private',
+    sourceActor: 'eldar_garamov',
+    campaignDay: issuedDay,
+    confidence: 'established'
+  });
+  return { ok: true, commitment: entry };
+}
+
+/**
+ * Resolve a tracked commitment as 'kept' or 'breached', recording provenance-cited recall and returning 7-axis deltas.
+ */
+export function resolveCommitment(state, characterId, commitmentId, outcome = 'kept') {
+  const mem = getPersistentNpcMemory(state, characterId);
+  if (!mem) return { ok: false, reason: 'Principal not found.' };
+  const entry = (mem.commitments || []).find(c => c.id === commitmentId);
+  if (!entry) return { ok: false, reason: 'Commitment not found.' };
+  const resolvedDay = Math.max(1, Math.floor(Number((state.meta?.totalDaysElapsed || 0) + 1)));
+  entry.status = outcome === 'breached' ? 'breached' : 'kept';
+  entry.resolvedDay = resolvedDay;
+
+  const isKept = entry.status === 'kept';
+  recordPrincipalMemory(state, characterId, {
+    topic: entry.kind,
+    summary: isKept
+      ? `Eldar fulfilled pledge (${entry.summary}) on Day ${resolvedDay}.`
+      : `Pledge (${entry.summary}) went unfulfilled past Day ${entry.dueDay} (recorded Day ${resolvedDay}).`,
+    provenance: 'witnessed',
+    visibility: 'private',
+    sourceActor: characterId,
+    campaignDay: resolvedDay,
+    confidence: 'established',
+    disputed: !isKept,
+    isDisagreement: !isKept
+  });
+
+  return {
+    ok: true,
+    commitment: entry,
+    relationshipDeltas: isKept
+      ? { trust: 6, respect: 5, loyalty: 4, standing: 3, resentment: -3 }
+      : { trust: -12, respect: -10, loyalty: -8, standing: -5, resentment: 14 }
+  };
+}
+
+/**
+ * Return player-safe visible Provenance Memory Ledger for the Character Dossier UI.
+ * Strictly hides undiscovered `playerHidden: true` secrets!
+ */
+export function getVisibleProvenanceLedger(state, characterId) {
+  const mem = getPersistentNpcMemory(state, characterId);
+  if (!mem) return null;
+  const rawFlags = state?.politics?.storyFlags;
+  const discoveredFlags = new Set(
+    Array.isArray(rawFlags)
+      ? rawFlags
+      : (rawFlags && typeof rawFlags === 'object' ? Object.keys(rawFlags).filter(k => rawFlags[k]) : [])
+  );
+  const filterVisible = (list) => (list || []).filter(item => {
+    if (!item.playerHidden) return true;
+    if (characterId === 'cassian_garamov' && discoveredFlags.has('cassian_veiled_contact_confirmed')) return true;
+    if (characterId === 'severic_nhal' && discoveredFlags.has('veiled_court_network_exposed')) return true;
+    return false;
+  });
+
+  return {
+    characterId,
+    campaignInstanceId: mem.campaignInstanceId,
+    officeStatus: mem.coreIdentity?.officeStatus || 'none',
+    establishedSphere: mem.coreIdentity?.establishedSphere || [],
+    autobiographical: filterVisible(mem.autobiographicalMemory),
+    campaignMemories: filterVisible(mem.relationshipCampaignMemory).slice().reverse(),
+    commitments: (mem.commitments || []).slice().reverse(),
+    conversationsCount: mem.relationshipContext?.conversationsCount || 0,
+    disagreementsCount: mem.relationshipContext?.disagreementsCount || 0
+  };
 }
 
 const RESTRICTED_TOPIC_PATTERNS = Object.freeze([

@@ -15,6 +15,7 @@ import { esc } from '../ui-chrome.js';
 import { selectCharacterDossier } from '../selectors/world-intelligence.js';
 import { getCharacterOrganizationBanner, renderHeraldicBannerHTML } from '../heraldry.js';
 import { renderEntityChronicleHistoryHTML } from './chronicle-history.js';
+import { getVisibleProvenanceLedger } from '../persistent-npc-memory.js';
 
 const TITLE_PREFIXES = new Set([
   'king', 'queen', 'emperor', 'empress', 'sea-empress', 'prince', 'princess',
@@ -542,6 +543,52 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
               `).join('') : `<div class="intel-empty">${esc(dossier.epistemic.rumors.reason)}</div>`}
             </div>
           </div>
+
+          ${(() => {
+            const provLedger = getVisibleProvenanceLedger(sim?.state, dossier.id);
+            if (!provLedger) return '';
+            const badgeStyle = (prov) => {
+              if (prov === 'witnessed') return 'color:#8ed3a8;border-color:rgba(142,211,168,0.4)';
+              if (prov === 'recorded') return 'color:#e5c67e;border-color:rgba(229,198,126,0.4)';
+              if (prov === 'told') return 'color:#9cc6eb;border-color:rgba(156,198,235,0.4)';
+              if (prov === 'public') return 'color:#d4c7ad;border-color:rgba(212,199,173,0.35)';
+              return 'color:#e69b8a;border-color:rgba(230,155,138,0.4)';
+            };
+            const labelMap = {
+              witnessed: 'Witnessed',
+              told: 'Told by Eldar',
+              recorded: 'Authenticated Record',
+              public: 'Public Record',
+              rumour: 'Unverified Rumour'
+            };
+            const entries = [...provLedger.campaignMemories.slice(0, 8), ...provLedger.autobiographical.slice(0, 4)];
+            return `
+              <div class="dossier-section" data-dossier-section="provenance-ledger" data-testid="dossier-provenance-ledger">
+                <h3>What They Know &amp; Remember (3-Layer Provenance)</h3>
+                <p class="intel-note">Campaign-isolated memory with source attribution (${provLedger.conversationsCount} recorded exchanges). Undiscovered private secrets remain concealed.</p>
+                ${entries.length ? entries.map(m => `
+                  <div class="intel-row-item">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px">
+                      <span style="font-size:10px;padding:1px 6px;border-radius:3px;border:1px solid;${badgeStyle(m.provenance)}">${esc(labelMap[m.provenance] || m.provenance)}</span>
+                      <span class="intel-meta-inline tabular">${m.campaignDay > 0 ? `Day ${m.campaignDay}` : 'Pre-Campaign'} · ${esc(m.confidence)}</span>
+                    </div>
+                    <div class="intel-row-sub" style="color:var(--ink)">${esc(m.summary)}</div>
+                  </div>
+                `).join('') : '<div class="intel-empty">No campaign memories recorded yet.</div>'}
+                ${provLedger.commitments.length ? `
+                  <div class="intel-subhead" style="margin-top:8px">Active Pledges &amp; Commitments (${provLedger.commitments.length})</div>
+                  ${provLedger.commitments.slice(0, 5).map(c => `
+                    <div class="intel-row-item">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                        <strong style="font-size:11.5px;color:var(--gold-bright)">${esc(c.summary)}</strong>
+                        <span class="intel-meta-inline tabular" style="color:${c.status === 'kept' ? 'var(--emerald)' : c.status === 'breached' ? '#e27b7e' : 'var(--gold)'}">${esc(c.status.toUpperCase())} · Due Day ${c.dueDay}</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                ` : ''}
+              </div>
+            `;
+          })()}
 
           <div class="dossier-section" data-dossier-section="personal-chronicle" data-testid="dossier-personal-chronicle">
             <h3>5. Personal Chronicle &amp; Story Cards (${dossier.matchedCards.length})</h3>

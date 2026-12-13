@@ -10,7 +10,7 @@
  */
 
 import { CANON_ANCHORS, CANON_SETTLEMENTS, SEVEN_ELECTORS, POLITIES, CANON_CHARACTERS, resolveLocationId } from './canon-data.js';
-import { createInitialVaneMemoryState, ensurePersistentNpcMemories } from './persistent-npc-memory.js';
+import { createInitialPersistentNpcMemories, ensurePersistentNpcMemories } from './persistent-npc-memory.js';
 import { CHRONICLE_BOOK_META, CHRONICLE_SURVEY_SECTORS, HISTORICAL_MILESTONES_CODEX } from './chronicle-book.js';
 import { createSeededRng } from './world-scale-manifest.js';
 import { ProvinceGraph, PARTY_MARCH_PROFILES } from './province-graph.js';
@@ -409,9 +409,7 @@ export class GameSimulation {
       ],
       tutorialStep: 0, // 0, 1, 2, or -1 (dismissed)
       npcMemories: {},
-      persistentNpcMemories: {
-        vane_garamov: createInitialVaneMemoryState(`bw_camp_${Number(this.seed || 0).toString(36)}`)
-      },
+      persistentNpcMemories: createInitialPersistentNpcMemories(`bw_camp_${Number(this.seed || 0).toString(36)}`),
       resolvedTopics: {},
       dispatchResponses: {},
       intelligence: {
