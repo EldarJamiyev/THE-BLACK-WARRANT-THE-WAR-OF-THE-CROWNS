@@ -434,7 +434,7 @@ function captureDailyCampaignEvidence(simulation, record, campaignDay, before) {
   for (let index = 0; index < agents.length; index++) {
     const agent = agents[index];
     if ((engineDay + index) % 5 !== 0 || engineDay - Number(agent.lastActionDay || 0) < 4) continue;
-    if (!agent.lastDecisionReasoning) continue;
+    if (!agent.lastDecisionReasoning || Number(agent.lastDecisionReasoning.day) !== engineDay) continue;
     npcDecisionTraceCount++;
     record.npcDecisionTraces.push({
       campaignDay, engineDay, actorId: agent.id, polityId: agent.polityId || null,
