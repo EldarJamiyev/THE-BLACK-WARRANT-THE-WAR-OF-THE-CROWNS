@@ -42,6 +42,15 @@ jobs:
       - name: Validate Story Cards, assets, canon integrity, security, and simulation tests
         run: npm run lint && npm run build
 
+      - name: Upload deterministic campaign evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-2-2a-full-campaign-evidence
+          path: ${{ runner.temp }}/full-campaign-harness-results.json
+          if-no-files-found: warn
+          retention-days: 30
+
   playwright-e2e:
     runs-on: ubuntu-latest
     needs: validate-canon
@@ -66,15 +75,6 @@ jobs:
           VERIFY_OUT_DIR: ${{ runner.temp }}/bw-verify
           VERIFY_CDP_PORT: "0"
         run: npm run verify:e2e
-      - name: Upload deterministic campaign evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: phase-2-2a-full-campaign-evidence
-          path: ${{ runner.temp }}/full-campaign-harness-results.json
-          if-no-files-found: warn
-          retention-days: 30
-
       - name: Upload Playwright screenshots and diagnostics on failure
         if: failure()
         uses: actions/upload-artifact@v4
