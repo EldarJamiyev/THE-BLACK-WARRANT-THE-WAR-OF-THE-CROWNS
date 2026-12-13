@@ -8,8 +8,23 @@ import path from 'node:path';
 import { GameSimulation } from '../game/engine-core.js';
 import {
   SAVE_SCHEMA_VERSION,
-  computeAuthoritativeStateFingerprint
+  computeAuthoritativeStateFingerprint,
+  diffAuthoritativeStates
 } from '../game/living-realm.js';
+import {
+  CAMPAIGN_EVENT_HISTORY_LIMIT,
+  CAMPAIGN_WORLD_EVENT_LIMIT,
+  CAMPAIGN_EVENT_TEMPLATES
+} from '../game/campaign-event-engine.js';
+import {
+  DILEMMA_EVENTS,
+  STORY_ARC_CHAINS,
+  hasRequiredStoryFlag
+} from '../game/events-deck.js';
+import {
+  AUTHORED_EVENT_EXPANSION_STATS,
+  AUTHORED_STORY_ARCS
+} from '../game/authored-event-expansion.js';
 
 const CAMPAIGN_DAYS = 1460;
 const DAYS_PER_CAMPAIGN_YEAR = 360;
@@ -36,6 +51,279 @@ const POLICIES = Object.freeze({
 });
 
 const numberOrZero = value => Number.isFinite(Number(value)) ? Number(value) : 0;
+
+function numericSummary(values) {
+  const finite = values.map(Number).filter(Number.isFinite);
+  if (!finite.length) return { min: 0, max: 0, mean: 0 };
+  return {
+    min: Math.min(...finite),
+    max: Math.max(...finite),
+    mean: finite.reduce((sum, value) => sum + value, 0) / finite.length
+  };
+}
+
+function captureCampaignMetrics(simulation) {
+  const state = simulation.state;
+  const realm = state.livingRealm || {};
+  const settlements = Object.values(realm.settlementStates || {}).filter(Boolean);
+  const routes = (realm.tradeRoutes || []).filter(Boolean);
+  const polities = Object.values(realm.polityPolitics || {}).filter(Boolean);
+  const institutions = Object.values(realm.governedContinent?.settlementGovernance || {})
+    .flatMap(record => Array.isArray(record?.institutions) ? record.institutions : []);
+  const agents = Object.values(realm.npcAgents || {}).filter(Boolean);
+  const goals = agents.flatMap(agent => Array.isArray(agent.goalStack) ? agent.goalStack : []);
+  const relationships = Object.values(realm.directedRelationships || {}).filter(Boolean);
+  const electors = (state.politics?.electors || []).filter(Boolean);
+  const banner = state.logistics?.blackBanner || {};
+  const forces = state.logistics?.domainForces || {};
+  const domainPolity = realm.polityPolitics?.garamov_domain || {};
+  const ecosystem = state.eventEcosystem || {};
+
+  return {
+    economy: {
+      treasurySM: numberOrZero(state.economy?.treasurySM),
+      debtSM: numberOrZero(state.economy?.debtSM),
+      grainStoresT: numberOrZero(state.economy?.grainStoresT),
+      grainCapacityT: numberOrZero(state.economy?.grainCapacityT),
+      pendingGrainImportsT: numberOrZero(state.economy?.pendingGrainImportsT),
+      annualReceiptsSM: numberOrZero(state.economy?.annualReceiptsSM),
+      annualSpendingSM: numberOrZero(state.economy?.annualSpendingSM),
+      population: numberOrZero(state.economy?.population)
+    },
+    politics: {
+      honour: numberOrZero(state.morality?.honour),
+      legality: numberOrZero(state.morality?.legality),
+      dread: numberOrZero(state.morality?.dread),
+      mercy: numberOrZero(state.morality?.mercy),
+      electorSupportCount: simulation.getElectorSupportCount(),
+      electorSupport: numericSummary(electors.map(elector => elector.eldarSupport)),
+      garamovLegitimacy: numberOrZero(domainPolity.legitimacy),
+      garamovWarExhaustion: numberOrZero(domainPolity.warExhaustion),
+      garamovTreasurySolvency: numberOrZero(domainPolity.treasurySolvency),
+      garamovConspiracyPressure: numberOrZero(domainPolity.conspiracyPressure),
+      garamovVassalLoyalty: numberOrZero(domainPolity.vassalLoyaltyAvg)
+    },
+    military: {
+      blackBannerMorale: numberOrZero(banner.morale),
+      blackBannerFatigue: numberOrZero(banner.operationalFatigue),
+      mobilizedStrength: numberOrZero(banner.mobilizedStrength),
+      wounded: numberOrZero(banner.wounded),
+      domainReadiness: numberOrZero(forces.readiness),
+      reservistsCalled: numberOrZero(forces.reservistsCalled),
+      ironRepairStockT: numberOrZero(state.logistics?.equipment?.ironRepairStockT)
+    },
+    settlements: {
+      count: settlements.length,
+      scarcityLevel: numericSummary(settlements.map(item => item.scarcityLevel)),
+      unrest: numericSummary(settlements.map(item => item.unrest)),
+      foodBalanceT: numericSummary(settlements.map(item => item.foodBalanceT)),
+      garrisonReadiness: numericSummary(settlements.map(item => item.garrisonReadiness)),
+      manpowerPool: numericSummary(settlements.map(item => item.manpowerPool))
+    },
+    routes: {
+      count: routes.length,
+      currentFlowRatio: numericSummary(routes.map(item => item.currentFlowRatio)),
+      pricePressurePct: numericSummary(routes.map(item => item.pricePressurePct))
+    },
+    institutions: {
+      count: institutions.length,
+      healthPct: numericSummary(institutions.map(item => item.healthPct)),
+      staffingPct: numericSummary(institutions.map(item => item.staffingPct))
+    },
+    npcs: {
+      agentCount: agents.length,
+      goalCount: goals.length,
+      goalWeight: numericSummary(goals.map(item => item.weight)),
+      relationshipCount: relationships.length,
+      relationshipTrust: numericSummary(relationships.map(item => item.trust)),
+      relationshipLoyalty: numericSummary(relationships.map(item => item.loyalty))
+    },
+    persistence: {
+      campaignHistoryEntries: (ecosystem.history || []).length,
+      campaignCooldownKeys: Object.keys(ecosystem.cooldowns || {}).length,
+      worldEventEntries: (state.worldEvents || []).length,
+      resolvedOneOffEventIds: (state.politics?.resolvedEventIds || []).length,
+      recurringDilemmasTriggered: numberOrZero(ecosystem.totals?.dilemmasTriggered),
+      recurringDilemmasResolved: numberOrZero(ecosystem.totals?.dilemmasResolved),
+      authoredOutcomeChains: Object.keys(state.politics?.authoredEventOutcomes || {}).length
+    }
+  };
+}
+
+function flattenNumericMetrics(value, prefix = '', output = {}) {
+  for (const [key, entry] of Object.entries(value || {})) {
+    const path = prefix ? prefix + '.' + key : key;
+    if (typeof entry === 'number' && Number.isFinite(entry)) output[path] = entry;
+    else if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+      flattenNumericMetrics(entry, path, output);
+    }
+  }
+  return output;
+}
+
+function observeMetricEnvelope(envelope, metrics) {
+  const values = flattenNumericMetrics(metrics);
+  for (const [path, value] of Object.entries(values)) {
+    const entry = envelope[path] || {
+      start: value,
+      min: value,
+      max: value,
+      final: value,
+      rollingSamples: []
+    };
+    entry.min = Math.min(entry.min, value);
+    entry.max = Math.max(entry.max, value);
+    entry.final = value;
+    entry.rollingSamples.push(value);
+    if (entry.rollingSamples.length > 31) entry.rollingSamples.shift();
+    envelope[path] = entry;
+  }
+}
+
+function finishMetricEnvelope(envelope) {
+  return Object.fromEntries(Object.entries(envelope).map(([path, entry]) => [
+    path,
+    {
+      start: entry.start,
+      min: entry.min,
+      max: entry.max,
+      final: entry.final,
+      totalDelta: entry.final - entry.start,
+      rolling30DayDelta: entry.rollingSamples.length === 31
+        ? entry.rollingSamples[30] - entry.rollingSamples[0]
+        : null
+    }
+  ]));
+}
+
+function pickNumericFields(record, fields) {
+  const result = {};
+  for (const field of fields) {
+    const value = record?.[field];
+    if (Number.isFinite(Number(value))) result[field] = Number(value);
+  }
+  return result;
+}
+
+function captureDecisionEffectTargets(state, effects) {
+  const result = {};
+  const owns = key => Object.prototype.hasOwnProperty.call(effects || {}, key);
+
+  if (['treasurySM', 'grainStoresT', 'pendingGrainImportsT'].some(owns)) {
+    result.economy = pickNumericFields(state.economy, ['treasurySM', 'grainStoresT', 'pendingGrainImportsT']);
+  }
+  if (['honour', 'legality', 'dread', 'mercy'].some(owns)) {
+    result.morality = pickNumericFields(state.morality, ['honour', 'legality', 'dread', 'mercy']);
+  }
+  if (owns('bannerMorale') || owns('militaryDelta')) {
+    result.military = {
+      banner: pickNumericFields(state.logistics?.blackBanner, ['morale', 'operationalFatigue', 'mobilizedStrength']),
+      forces: pickNumericFields(state.logistics?.domainForces, ['readiness', 'reservistsCalled'])
+    };
+  }
+  if (owns('settlementDelta')) {
+    result.settlements = {};
+    const changes = Array.isArray(effects.settlementDelta) ? effects.settlementDelta : [effects.settlementDelta];
+    for (const change of changes) {
+      if (!change?.id) continue;
+      const settlement = state.livingRealm?.settlementStates?.[change.id];
+      if (settlement) {
+        result.settlements[change.id] = pickNumericFields(settlement, [
+          'unrest', 'scarcityLevel', 'garrisonReadiness', 'foodBalanceT',
+          'manpowerPool', 'tradeIntegrity', 'commercialActivity', 'harvestYieldRatio'
+        ]);
+      }
+    }
+  }
+  if (owns('routeDelta')) {
+    const route = state.livingRealm?.tradeRoutes?.find(item => item?.id === effects.routeDelta?.id);
+    if (route) result.route = pickNumericFields(route, ['currentFlowRatio', 'pricePressurePct']);
+  }
+  if (owns('polityDelta')) {
+    const polity = state.livingRealm?.polityPolitics?.[effects.polityDelta?.id];
+    if (polity) result.polity = pickNumericFields(polity, [
+      'legitimacy', 'warExhaustion', 'treasurySolvency', 'conspiracyPressure', 'vassalLoyaltyAvg'
+    ]);
+  }
+  if (owns('institutionDelta')) {
+    const delta = effects.institutionDelta;
+    const governance = state.livingRealm?.governedContinent?.settlementGovernance?.[delta?.settlementId];
+    const institution = governance?.institutions?.find(item => item.type === delta?.institutionType);
+    if (governance) {
+      result.institution = {
+        institution: pickNumericFields(institution, ['healthPct', 'staffingPct']),
+        authority: pickNumericFields(governance.authority, ['legitimacyPct', 'compliancePct']),
+        infrastructure: pickNumericFields(governance.infrastructure, [
+          'roadRepairPct', 'granaryConditionPct', 'wallConditionPct', 'crossingConditionPct'
+        ]),
+        localEconomy: pickNumericFields(governance.localEconomy, ['taxCompliancePct', 'outputEfficiencyPct'])
+      };
+    }
+  }
+  if (owns('npcGoalDelta')) {
+    const delta = effects.npcGoalDelta;
+    const goal = state.livingRealm?.npcAgents?.[delta?.id]?.goalStack?.find(item => item.id === delta?.goalId);
+    if (goal) result.npcGoal = { id: delta.id, goalId: delta.goalId, weight: numberOrZero(goal.weight) };
+  }
+  if (owns('npcDelta')) {
+    const targetId = effects.npcDelta?.id;
+    const relationship = Object.values(state.livingRealm?.directedRelationships || {}).find(edge =>
+      edge?.fromId === targetId && edge?.toId === 'eldar_garamov'
+    );
+    if (relationship) result.relationship = pickNumericFields(relationship, [
+      'trust', 'loyalty', 'affection', 'respect', 'fear', 'rivalry'
+    ]);
+    const memory = state.npcMemories?.[targetId];
+    if (memory) result.npcMemory = pickNumericFields(memory, ['trust', 'standing', 'deterrence', 'interactions']);
+  }
+  if (owns('boostElectorId')) {
+    const elector = (state.politics?.electors || []).find(item =>
+      item?.id === effects.boostElectorId || item?.characterId === effects.boostElectorId
+    );
+    if (elector) result.elector = pickNumericFields(elector, ['eldarSupport']);
+  }
+  if (owns('siegeDelta')) {
+    const siegeId = effects.siegeDelta?.settlementId;
+    const source = state.logistics?.activeSieges;
+    const siege = Array.isArray(source)
+      ? source.find(item => item && (item.settlementId || item.id) === siegeId)
+      : source?.[siegeId];
+    if (siege) result.siege = pickNumericFields(siege, [
+      'wallIntegrityPct', 'defenderGranaryDays', 'attackerSupplyDays', 'parleyAttempts'
+    ]);
+  }
+  return result;
+}
+
+function effectDomains(effects) {
+  const groups = {
+    economic: ['treasurySM', 'grainStoresT', 'pendingGrainImportsT', 'settlementDelta', 'routeDelta'],
+    political: ['legality', 'honour', 'mercy', 'polityDelta', 'institutionDelta', 'boostElectorId', 'setsFlag', 'sealsEvidenceTag'],
+    military: ['bannerMorale', 'militaryDelta', 'siegeDelta', 'spyBoost', 'delayParty'],
+    npcAmbition: ['npcGoalDelta', 'npcDelta', 'personalConsequence']
+  };
+  return Object.entries(groups)
+    .filter(([, keys]) => keys.some(key => Object.prototype.hasOwnProperty.call(effects || {}, key)))
+    .map(([domain]) => domain);
+}
+
+function validateCampaignEventRetention(simulation) {
+  const state = simulation.state;
+  const history = state.eventEcosystem?.history || [];
+  const worldEvents = state.worldEvents || [];
+  const historyIds = history.map(item => item?.id).filter(Boolean);
+  const worldIds = worldEvents.map(item => item?.id).filter(Boolean);
+  assert.ok(history.length <= CAMPAIGN_EVENT_HISTORY_LIMIT, 'Recurring-event history exceeded its configured retention limit.');
+  assert.ok(worldEvents.length <= CAMPAIGN_WORLD_EVENT_LIMIT, 'World-event history exceeded its configured retention limit.');
+  assert.equal(new Set(historyIds).size, historyIds.length, 'Retained recurring-event IDs must be unique.');
+  assert.equal(new Set(worldIds).size, worldIds.length, 'Retained world-event IDs must be unique.');
+  assert.ok(Object.keys(state.eventEcosystem?.cooldowns || {}).length <= CAMPAIGN_EVENT_TEMPLATES.length + 6,
+    'Recurring-event cooldown keys must remain bounded by the template catalog.');
+  assert.ok(
+    numberOrZero(state.eventEcosystem?.totals?.dilemmasResolved) <= numberOrZero(state.eventEcosystem?.totals?.dilemmasTriggered),
+    'Recurring-event resolution totals cannot exceed triggered totals.'
+  );
+}
 
 function stableHash(value) {
   let hash = 2166136261;
@@ -176,6 +464,49 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
     return false;
   }
 
+  const decisionDay = numberOrZero(simulation.state.meta?.totalDaysElapsed) + 1;
+  const effects = selected.choice.effects || {};
+  const targetStateBefore = captureDecisionEffectTargets(simulation.state, effects);
+  let arc = null;
+  let recurringTemplate = null;
+
+  if (campaignRecord) {
+    assert.ok(!campaignRecord.resolvedEventIds.has(active.id),
+      'A one-off or recurring dilemma ID must not be resolved twice: ' + active.id);
+
+    if (active.requiresFlag) {
+      assert.equal(hasRequiredStoryFlag(simulation.state.politics?.storyFlags, active.requiresFlag), true,
+        'A live authored follow-up must have its actual prerequisite at resolution: ' + active.id);
+    }
+
+    if (active.authoredDomain && active.chainId && Number.isInteger(active.stage)) {
+      arc = STORY_ARC_CHAINS.find(chain => chain.id === active.chainId);
+      assert.ok(arc, 'Authored stage must belong to the registered arc catalog: ' + active.chainId);
+      assert.equal(arc.stages[active.stage - 1], active.id,
+        'Authored stage ordering must match its registered arc: ' + active.id);
+      if (active.stage > 1) {
+        const previous = simulation.state.politics?.authoredEventOutcomes?.[active.chainId]?.[String(active.stage - 1)];
+        assert.ok(previous, 'Authored follow-up must have a persisted prior-stage outcome: ' + active.chainId);
+        assert.equal(previous.eventId, arc.stages[active.stage - 2]);
+        assert.ok(previous.day <= decisionDay);
+        assert.equal(hasRequiredStoryFlag(simulation.state.politics?.storyFlags, active.requiresFlag), true);
+      }
+    }
+
+    if (active.campaignEngine && active.recurrenceKey) {
+      recurringTemplate = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === active.recurrenceKey);
+      assert.ok(recurringTemplate, 'Recurring dilemma must resolve to an existing template: ' + active.recurrenceKey);
+      const previous = campaignRecord.recurrenceByKey.get(active.recurrenceKey);
+      const triggerDay = numberOrZero(active.generatedOnDay) || decisionDay;
+      if (previous) {
+        assert.ok(triggerDay > previous.cooldownUntil,
+          'Recurring template ' + active.recurrenceKey + ' triggered before its previous cooldown expired.');
+      }
+      const triggerRecord = simulation.state.eventEcosystem?.history?.find(item => item?.id === active.id);
+      assert.equal(triggerRecord?.status, 'triggered',
+        'A recurring dilemma must have a retained trigger record before resolution: ' + active.id);
+    }
+  }
   const applied = simulation.executeCommand({
     type: 'RESOLVE_DILEMMA',
     eventId: active.id,
@@ -188,6 +519,62 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
   assert.equal(result?.type, 'RESOLVE_DILEMMA');
   assert.equal(result?.status, 'applied',
     'Only an authoritative applied command counts as a resolved dilemma.');
+
+  const targetStateAfter = captureDecisionEffectTargets(simulation.state, effects);
+
+  if (campaignRecord) {
+    campaignRecord.resolvedEventIds.add(active.id);
+    const actualTargetChanged = JSON.stringify(targetStateBefore) !== JSON.stringify(targetStateAfter);
+    const affected = effectDomains(effects);
+    for (const domain of affected) {
+      campaignRecord.effectDomainCounts[domain]++;
+      if (actualTargetChanged) campaignRecord.causalDomainChanges[domain]++;
+    }
+
+    if (active.campaignEngine && recurringTemplate) {
+      const resolvedDay = numberOrZero(simulation.state.meta.totalDaysElapsed) + 1;
+      const cooldownUntil = simulation.state.eventEcosystem.cooldowns['dilemma:' + active.recurrenceKey];
+      assert.equal(cooldownUntil, resolvedDay + recurringTemplate.cooldownDays,
+        'Recurring cooldown must be set from the actual resolution day: ' + active.recurrenceKey);
+      const record = simulation.state.eventEcosystem.history.find(item => item?.id === active.id);
+      assert.equal(record?.status, 'resolved',
+        'Recurring event history must transition from triggered to resolved: ' + active.id);
+      assert.equal(record?.choiceId, selected.choice.id);
+      assert.equal(
+        simulation.state.politics.storyFlags['campaign:' + active.recurrenceKey + ':' + selected.choice.id],
+        true,
+        'Recurring choice must use one stable key rather than a per-occurrence flag.'
+      );
+      assert.equal(
+        simulation.state.politics.storyFlags[active.id + ':' + selected.choice.id],
+        undefined,
+        'Recurring choice must not allocate a per-occurrence story flag.'
+      );
+      const previous = campaignRecord.recurrenceByKey.get(active.recurrenceKey) || {
+        triggered: 0,
+        resolved: 0,
+        lastResolvedDay: 0,
+        cooldownUntil: 0
+      };
+      previous.triggered++;
+      previous.resolved++;
+      previous.lastResolvedDay = resolvedDay;
+      previous.cooldownUntil = cooldownUntil;
+      campaignRecord.recurrenceByKey.set(active.recurrenceKey, previous);
+    } else if (!active.campaignEngine) {
+      const count = simulation.state.politics.resolvedEventIds.filter(id => id === active.id).length;
+      assert.equal(count, 1, 'A one-off event must be marked resolved exactly once: ' + active.id);
+    }
+
+    if (arc) {
+      const outcome = simulation.state.politics?.authoredEventOutcomes?.[active.chainId]?.[String(active.stage)];
+      assert.equal(outcome?.eventId, active.id, 'Resolved authored stage must persist its event outcome.');
+      assert.equal(outcome?.choiceId, selected.choice.id, 'Persisted authored outcome must retain the selected choice.');
+      assert.ok(outcome?.observed && typeof outcome.observed === 'object',
+        'Persisted authored outcome must contain an observed world result.');
+      campaignRecord.arcStageOutcomes.add(active.chainId + ':' + active.stage);
+    }
+  }
 
   if (campaignRecord) {
     const domain = decisionDomain(active, selected.domainScores);
@@ -203,6 +590,15 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
       scoreByDomain: selected.domainScores,
       annualWeights: selected.weights,
       commandStatus: result.status,
+      source: active.campaignEngine ? 'recurring' : active.authoredDomain ? 'authored' : 'legacy',
+      chainId: active.chainId || null,
+      stage: Number.isInteger(active.stage) ? active.stage : null,
+      recurrenceKey: active.recurrenceKey || null,
+      affectedDomains: effectDomains(selected.choice.effects || {}),
+      effects: selected.choice.effects || {},
+      causalStateBefore: targetStateBefore,
+      causalStateAfter: targetStateAfter,
+      causalTargetChanged: JSON.stringify(targetStateBefore) !== JSON.stringify(targetStateAfter),
       postDecision: {
         treasurySM: numberOrZero(simulation.state.economy?.treasurySM),
         grainStoresT: numberOrZero(simulation.state.economy?.grainStoresT),
@@ -264,6 +660,9 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     assert.equal(candidate.state.meta.seed, seed);
     assert.equal(candidate.state.meta.rngCalls, simulation.state.meta.rngCalls,
       'RNG stream position must survive the day ' + checkpointDay + ' save.');
+    const restoredFingerprint = computeAuthoritativeStateFingerprint(candidate.state);
+    assert.equal(restoredFingerprint.fullHash, sourceFingerprint.fullHash,
+      'Every authoritative field must match immediately after reload at day ' + checkpointDay + '.');
     assert.equal(candidate.state.meta.lastDailyChecksum, sourceFingerprint.checksum8,
       'Reload must restore the authoritative state fingerprint at day ' + checkpointDay + '.');
     assert.equal(candidate.validateInvariants().ok, true,
@@ -272,6 +671,16 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
 
   // Advance two independently reloaded copies by one full day. At the terminal checkpoint,
   // this proves continuation beyond day 1,460 without changing the campaign's final-day result.
+  const controlDay = advanceOneDay(simulation, policy);
+  const controlSnapshotDigest = sha256(simulation.exportSnapshot());
+  assert.ok(simulation.loadFromSnapshot(snapshot),
+    'The original campaign instance must be restored after the continuation comparison.');
+  assert.equal(
+    computeAuthoritativeStateFingerprint(simulation.state).fullHash,
+    sourceFingerprint.fullHash,
+    'The original campaign instance must return to the saved checkpoint before the main loop continues.'
+  );
+
   const left = restored;
   const right = replay;
   const leftDay = advanceOneDay(left, policy);
@@ -285,6 +694,10 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     'Reloaded continuation must consume the same deterministic RNG stream at checkpoint ' + checkpointDay);
   assert.equal(leftDay.checksum, rightDay.checksum,
     'Daily authoritative checksums must agree after reload continuation at checkpoint ' + checkpointDay);
+  assert.equal(controlDay.checksum, leftDay.checksum,
+    'The uninterrupted source instance and reloaded instance must continue identically at checkpoint ' + checkpointDay);
+  assert.equal(controlSnapshotDigest, leftSnapshotDigest,
+    'The uninterrupted source instance and reloaded instance must serialize identically after one continuation day.');
   assert.equal(leftSnapshotDigest, rightSnapshotDigest,
     'Full serialized state must agree after reload continuation at checkpoint ' + checkpointDay);
 
@@ -294,6 +707,9 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     schemaVersion: SAVE_SCHEMA_VERSION,
     savedRngCalls: numberOrZero(parsed.meta.rngCalls),
     savedDailyChecksum: sourceFingerprint.checksum8,
+    sourceSnapshotSha256: sha256(snapshot),
+    sourceContinuationChecksum: controlDay.checksum,
+    sourceContinuationSha256: controlSnapshotDigest,
     continuationDay: checkpointDay + 1,
     continuationRngCalls: right.state.meta.rngCalls,
     continuationChecksum: fingerprint.checksum8,
@@ -304,10 +720,21 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
 
 function runCampaign(seed, policy) {
   const simulation = new GameSimulation({ seed });
+  const initialFingerprint = computeAuthoritativeStateFingerprint(simulation.state);
+  const initialMetrics = captureCampaignMetrics(simulation);
+  const metricEnvelope = {};
+  observeMetricEnvelope(metricEnvelope, initialMetrics);
   const campaignRecord = {
     seed,
     policy: policy.id,
     days: CAMPAIGN_DAYS,
+    resolvedEventIds: new Set(),
+    arcStageOutcomes: new Set(),
+    recurrenceByKey: new Map(),
+    effectDomainCounts: Object.fromEntries(DECISION_DOMAINS.map(domain => [domain, 0])),
+    causalDomainChanges: Object.fromEntries(DECISION_DOMAINS.map(domain => [domain, 0])),
+    metricEnvelope,
+    observedSeasons: new Set([String(simulation.state.weather?.season || 'Unknown')]),
     decisions: [],
     deferredDilemmas: [],
     deferredKeys: new Set(),
@@ -322,6 +749,9 @@ function runCampaign(seed, policy) {
     assert.ok(typeof daily.checksum === 'string' && daily.checksum.length > 0,
       'Every completed day must expose an authoritative checksum.');
     campaignRecord.dailyChecksums.push(daily.checksum);
+    observeMetricEnvelope(campaignRecord.metricEnvelope, captureCampaignMetrics(simulation));
+    if (simulation.state.weather?.season) campaignRecord.observedSeasons.add(String(simulation.state.weather.season));
+    validateCampaignEventRetention(simulation);
 
     if (CHECKPOINT_DAYS.includes(day)) {
       campaignRecord.checkpoints.push(
@@ -339,6 +769,38 @@ function runCampaign(seed, policy) {
     'No actual dilemma may remain unresolved at the end of the four-year campaign.');
   assert.ok(campaignRecord.decisions.length > 0,
     'The campaign must resolve actual dilemmas through RESOLVE_DILEMMA.');
+  assert.ok(campaignRecord.observedSeasons.size >= 4,
+    'Four continuous campaign years must observe all four seasonal states.');
+  for (const domain of DECISION_DOMAINS) {
+    assert.ok(campaignRecord.effectDomainCounts[domain] > 0,
+      'The live choice transcript must include actual ' + domain + ' effect payloads.');
+    assert.ok(campaignRecord.causalDomainChanges[domain] > 0,
+      'The live choice transcript must show before/after changes in ' + domain + ' target state.');
+  }
+  assert.equal(DILEMMA_EVENTS.length, 500, 'The existing event ecosystem must remain exactly 500 events.');
+  assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 1500,
+    'The existing choice ecosystem must remain exactly 1,500 options.');
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 472);
+  assert.equal(AUTHORED_STORY_ARCS.length, 16);
+  assert.equal(STORY_ARC_CHAINS.length, 20);
+  const finalEventStats = {
+    retainedHistory: simulation.state.eventEcosystem.history.length,
+    historyLimit: CAMPAIGN_EVENT_HISTORY_LIMIT,
+    worldEventEntries: simulation.state.worldEvents.length,
+    worldEventLimit: CAMPAIGN_WORLD_EVENT_LIMIT,
+    cooldownKeys: Object.keys(simulation.state.eventEcosystem.cooldowns).length,
+    recurringTemplates: CAMPAIGN_EVENT_TEMPLATES.length,
+    dilemmasTriggered: simulation.state.eventEcosystem.totals.dilemmasTriggered,
+    dilemmasResolved: simulation.state.eventEcosystem.totals.dilemmasResolved,
+    incidents: simulation.state.eventEcosystem.totals.incidents,
+    nextSerial: simulation.state.eventEcosystem.nextSerial
+  };
+  assert.ok(finalEventStats.dilemmasTriggered > 0, 'The full campaign must exercise recurring dilemmas.');
+  assert.equal(finalEventStats.dilemmasTriggered, finalEventStats.dilemmasResolved,
+    'Every recurring dilemma triggered during the completed campaign must be resolved.');
+  assert.ok(finalEventStats.nextSerial > finalEventStats.dilemmasTriggered);
+  const finalFingerprint = computeAuthoritativeStateFingerprint(simulation.state);
+  const finalMetrics = finishMetricEnvelope(campaignRecord.metricEnvelope);
 
   const report = {
     seed,
@@ -362,8 +824,17 @@ function runCampaign(seed, policy) {
       activeDilemmaId: simulation.state.politics.activeDilemma?.id || null,
       campaignEventHistoryEntries: simulation.state.eventEcosystem?.history?.length || 0,
       npcAgentCount: Object.keys(simulation.state.livingRealm?.npcAgents || {}).length,
-      invariantStatus: simulation.validateInvariants()
+      invariantStatus: simulation.validateInvariants(),
+      authoritativeFingerprint: finalFingerprint,
+      recurringEventStats: finalEventStats
     },
+    initialAuthoritativeFingerprint: initialFingerprint,
+    domainMetrics: finalMetrics,
+    observedSeasons: [...campaignRecord.observedSeasons].sort(),
+    arcStageOutcomes: [...campaignRecord.arcStageOutcomes].sort(),
+    recurringTemplatesExercised: Object.fromEntries(campaignRecord.recurrenceByKey),
+    effectDomainCounts: campaignRecord.effectDomainCounts,
+    causalDomainChanges: campaignRecord.causalDomainChanges,
     decisions: campaignRecord.decisions
   };
 
@@ -376,6 +847,28 @@ function decisionSignature(campaign) {
     .join('|');
 }
 
+function comparePairedCampaigns(left, right) {
+  const leftDomains = left.finalState.authoritativeFingerprint.domains;
+  const rightDomains = right.finalState.authoritativeFingerprint.domains;
+  const divergentDomains = Object.keys(leftDomains).filter(domain => leftDomains[domain] !== rightDomains[domain]);
+  const leftMetrics = Object.fromEntries(Object.entries(left.domainMetrics).map(([path, metric]) => [path, metric.final]));
+  const rightMetrics = Object.fromEntries(Object.entries(right.domainMetrics).map(([path, metric]) => [path, metric.final]));
+  const changedMetrics = Object.keys(leftMetrics).filter(path =>
+    Number.isFinite(leftMetrics[path]) && Number.isFinite(rightMetrics[path])
+      && Math.abs(leftMetrics[path] - rightMetrics[path]) > 1e-9
+  );
+  return {
+    seed: left.seed,
+    initialStateIdentical: left.initialAuthoritativeFingerprint.fullHash === right.initialAuthoritativeFingerprint.fullHash,
+    decisionTranscriptsDifferent: decisionSignature(left) !== decisionSignature(right),
+    finalAuthoritativeStateDifferent:
+      left.finalState.authoritativeFingerprint.fullHash !== right.finalState.authoritativeFingerprint.fullHash,
+    divergentDomains,
+    changedMetricPaths: changedMetrics,
+    changedMetricCount: changedMetrics.length
+  };
+}
+
 function writeEvidenceReport(report) {
   const requestedPath = process.env.FULL_CAMPAIGN_REPORT_PATH;
   const outputPath = requestedPath
@@ -386,8 +879,9 @@ function writeEvidenceReport(report) {
   return outputPath;
 }
 
-test('Phase 2.2A: paired deterministic 1,460-day campaigns, authoritative dilemmas and v4 persistence', () => {
+test('Phase 2.2B: multi-year causal balance, event stress, paired outcomes and v4 replay parity', () => {
   const campaignResults = [];
+  const pairedComparisons = [];
 
   for (const seed of SEEDS) {
     const paired = [];
@@ -414,6 +908,16 @@ test('Phase 2.2A: paired deterministic 1,460-day campaigns, authoritative dilemm
       decisionSignature(paired[1]),
       'Contrasting policies must produce different authoritative choices for seed ' + seed + '.'
     );
+    const comparison = comparePairedCampaigns(paired[0], paired[1]);
+    assert.equal(comparison.initialStateIdentical, true,
+      'Paired policy runs must begin from an identical seed-derived authoritative state.');
+    assert.equal(comparison.finalAuthoritativeStateDifferent, true,
+      'Different real choices must produce different final authoritative campaign states for seed ' + seed + '.');
+    assert.ok(comparison.divergentDomains.length > 0,
+      'Paired campaigns must identify the authoritative domains changed by different decisions.');
+    assert.ok(comparison.changedMetricCount > 0,
+      'Paired campaigns must show measurable final metric differences.');
+    pairedComparisons.push(comparison);
   }
 
   const aggregateDomainCounts = Object.fromEntries(DECISION_DOMAINS.map(domain => [
@@ -434,7 +938,15 @@ test('Phase 2.2A: paired deterministic 1,460-day campaigns, authoritative dilemm
     seeds: SEEDS,
     policies: Object.keys(POLICIES),
     campaigns: campaignResults,
-    aggregateDomainCounts
+    aggregateDomainCounts,
+    pairedComparisons,
+    acceptanceEvidence: {
+      eventCount: DILEMMA_EVENTS.length,
+      choiceCount: DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0),
+      authoredExpansionCount: AUTHORED_EVENT_EXPANSION_STATS.total,
+      authoredArcCount: AUTHORED_STORY_ARCS.length,
+      registeredArcChainCount: STORY_ARC_CHAINS.length
+    }
   };
   const reportPath = writeEvidenceReport(report);
 
@@ -447,7 +959,11 @@ test('Phase 2.2A: paired deterministic 1,460-day campaigns, authoritative dilemm
       resolvedDilemmas: campaign.resolvedDilemmas,
       domainCounts: campaign.domainCounts,
       dailyChecksumSha256: campaign.dailyChecksumSha256,
-      finalDailyChecksum: campaign.finalDailyChecksum
+      finalDailyChecksum: campaign.finalDailyChecksum,
+      effectDomainCounts: campaign.effectDomainCounts,
+      causalDomainChanges: campaign.causalDomainChanges,
+      observedSeasons: campaign.observedSeasons,
+      recurringDilemmasResolved: campaign.finalState.recurringEventStats.dilemmasResolved
     })),
     aggregateDomainCounts
   }));
