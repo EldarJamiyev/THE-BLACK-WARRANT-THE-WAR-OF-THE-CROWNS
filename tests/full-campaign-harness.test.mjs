@@ -626,13 +626,76 @@ function decisionSignature(campaign) {
     .join('|');
 }
 
+function* iterateJsonChunks(value, ancestors = new Set()) {
+  if (value === null || typeof value !== 'object') {
+    const encoded = JSON.stringify(value);
+    yield encoded === undefined ? 'null' : encoded;
+    return;
+  }
+
+  if (ancestors.has(value)) {
+    throw new TypeError('Campaign evidence contains a circular reference.');
+  }
+  ancestors.add(value);
+  try {
+    if (Array.isArray(value)) {
+      yield '[';
+      for (let index = 0; index < value.length; index++) {
+        if (index > 0) yield ',';
+        yield* iterateJsonChunks(value[index], ancestors);
+      }
+      yield ']';
+      return;
+    }
+
+    yield '{';
+    let first = true;
+    for (const key of Object.keys(value)) {
+      const entry = value[key];
+      if (entry === undefined || typeof entry === 'function' || typeof entry === 'symbol') continue;
+      if (!first) yield ',';
+      first = false;
+      yield JSON.stringify(key);
+      yield ':';
+      yield* iterateJsonChunks(entry, ancestors);
+    }
+    yield '}';
+  } finally {
+    ancestors.delete(value);
+  }
+}
+
 function writeEvidenceReport(report) {
   const requestedPath = process.env.FULL_CAMPAIGN_REPORT_PATH;
   const outputPath = requestedPath
     ? path.resolve(requestedPath)
     : path.join(process.env.RUNNER_TEMP || os.tmpdir(), 'full-campaign-harness-results.json');
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(outputPath, JSON.stringify(report, null, 2) + '\n', 'utf8');
+
+  const descriptor = fs.openSync(outputPath, 'w');
+  let pending = '';
+  const flush = () => {
+    if (!pending) return;
+    const buffer = Buffer.from(pending, 'utf8');
+    let offset = 0;
+    while (offset < buffer.length) {
+      const written = fs.writeSync(descriptor, buffer, offset, buffer.length - offset);
+      if (written <= 0) throw new Error('Unable to write campaign evidence report.');
+      offset += written;
+    }
+    pending = '';
+  };
+
+  try {
+    for (const chunk of iterateJsonChunks(report)) {
+      pending += chunk;
+      if (pending.length >= 64 * 1024) flush();
+    }
+    pending += '\n';
+    flush();
+  } finally {
+    fs.closeSync(descriptor);
+  }
   return outputPath;
 }
 
