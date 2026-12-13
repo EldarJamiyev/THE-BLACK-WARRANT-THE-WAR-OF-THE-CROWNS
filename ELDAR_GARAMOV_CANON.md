@@ -96,7 +96,9 @@ This section consolidates the biography already established in the main Eldar St
 
 | Age / period | Established event |
 |---|---|
+| 9 | Vane Garamov, Roderan's father and Eldar's paternal grandfather, teaches the distinction between inherited family recollection and authenticated evidence. |
 | 12 | Roderan begins taking Eldar on practical Frostgate Watershed inspections; Elira teaches petitions, household law, accounts and relief obligations. His education combines civic stewardship, arms, riding, reconnaissance, formation command, siegecraft, route planning and logistics. |
+| 14 | Vane asks Eldar to state the strongest evidence against his own conclusion and identify what would change his judgment. |
 | 15–17 | The Trusted Friend, Mentor’s Betrayal and Stolen Achievement. Eldar relies on corroboration and evidence, not retaliatory falsehood. |
 | 18 | Frostgate Relief: thirty mounted escorts, forty-two miners and travellers rescued over fourteen hours; two escorts killed and seven wounded. |
 | 19 | The Loyalty Test. Eldar protects the secret he had promised to keep despite the friend’s betrayal. |
