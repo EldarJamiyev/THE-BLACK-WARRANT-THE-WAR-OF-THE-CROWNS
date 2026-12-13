@@ -12,7 +12,8 @@ This is a **complete-coverage source inventory with a mixed audit status**, not 
 |---|---:|---|---|
 | SRC-001–018 | 207 | 18 prose files; 192 legacy candidates manually adjudicated and source-level corrections applied | 207 post-edit scene IDs reconciled to the legacy adjudication; boundary/POV corrections applied and checked |
 | SRC-019–066 | 1,846 | Authored `###` scene headings, source order, chronology cues and entry/exit evidence | **ADJUDICATED:** all 1,846 have ordered scene-level findings for F/S/T/K/E/C/M; unresolved evidence retained explicitly |
-| SRC-067–070 | 237 | Full source prose manually reviewed; seven-dimension scene adjudication | **ADJUDICATED:** 237 scenes; all five scanner flags reviewed, none establishes competing interior access |\n| SRC-071–096 | 1,265 | Authored `###` scene headings; title character remains a provisional focalizer candidate | 1,241 VERIFY; 24 FLAG remain for direct manual review |
+| SRC-067–070 | 237 | Full source prose manually reviewed; seven-dimension scene adjudication | **ADJUDICATED:** 237 scenes; all five scanner flags reviewed, none establishes competing interior access |
+| SRC-071–096 | 1,265 | Authored `###` scene headings; title character remains a provisional focalizer candidate | 1,241 VERIFY; 24 FLAG remain for direct manual review |
 | **Total** | **3,555** | | **SRC-001–066 corrections/adjudication reconciled; SRC-067–096 still require their own manual review; no definitive CH identifiers assigned** |
 
 Current validation labels across the 3,555 current entries:
@@ -61,7 +62,9 @@ Current validation labels across the 3,555 current entries:
 - [SRC-047–050](SRC-047-050-SCENE-ADJUDICATION.md)
 - [SRC-051–058](SRC-051-SCENE-ADJUDICATION.md) through [SRC-058](SRC-058-SCENE-ADJUDICATION.md)
 - [SRC-059](SRC-059-SCENE-ADJUDICATION.md) through [SRC-066](SRC-066-SCENE-ADJUDICATION.md)
-- [SRC-019–066 completion and exception register](SRC-019-066-MANUAL-ADJUDICATION.md)\n- [SRC-067–070 combined manual adjudication dossier](SRC-067-070-MANUAL-ADJUDICATION.md)\n- [SRC-067–070 scene-level ledgers](SRC-067-SCENE-ADJUDICATION.md) · [SRC-068](SRC-068-SCENE-ADJUDICATION.md) · [SRC-069](SRC-069-SCENE-ADJUDICATION.md) · [SRC-070](SRC-070-SCENE-ADJUDICATION.md)
+- [SRC-019–066 completion and exception register](SRC-019-066-MANUAL-ADJUDICATION.md)
+- [SRC-067–070 combined manual adjudication dossier](SRC-067-070-MANUAL-ADJUDICATION.md)
+- [SRC-067–070 scene-level ledgers](SRC-067-SCENE-ADJUDICATION.md) · [SRC-068](SRC-068-SCENE-ADJUDICATION.md) · [SRC-069](SRC-069-SCENE-ADJUDICATION.md) · [SRC-070](SRC-070-SCENE-ADJUDICATION.md)
 
 ### Named-focalizer sources
 
@@ -136,7 +139,8 @@ The source chronology remains in the ancient-era narrative track and authored or
 
 1. **Complete:** SRC-001–018 split/merge, CODA/MONTAGE and focalization corrections are applied and reconciled to 207 current scene IDs.
 2. **Complete:** SRC-019–066 are individually adjudicated and reconciled to all 1,846 original prose headings, with seven findings per scene and explicit unresolved exceptions where necessary.
-3. **Complete:** SRC-067–070 were manually adjudicated across all 237 authored scenes and seven review dimensions.\n4. **Remaining:** close the 1,241 VERIFY and 24 FLAG entries in SRC-071–096 through direct full-scene focalization and character-knowledge review.
+3. **Complete:** SRC-067–070 were manually adjudicated across all 237 authored scenes and seven review dimensions.
+4. **Remaining:** close the 1,241 VERIFY and 24 FLAG entries in SRC-071–096 through direct full-scene focalization and character-knowledge review.
 5. Continue chronology, repeated-identity, retelling, knowledge-provenance and cross-source causal reconciliation through the remaining source range; preserve uncertainty rather than smoothing it away.
 6. Only after all required source-level scene reviews are complete may the narrative scenes be clustered by stable focalizer, chronology and causal continuity.
 7. Establish final narrative-arc boundaries; only then assign definitive CH identifiers.
