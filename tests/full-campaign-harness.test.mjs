@@ -428,12 +428,14 @@ function captureDailyCampaignEvidence(simulation, record, campaignDay, before) {
   const governance = realm.governedContinent || {};
   const engineDay = Number(state.meta?.totalDaysElapsed || 0) + 1;
   const agents = Object.values(realm.npcAgents || {});
+  let npcDecisionTraceCount = 0;
 
   // Mirror the engine's actual five-day cohort and last-action cooldown checks.
   for (let index = 0; index < agents.length; index++) {
     const agent = agents[index];
     if ((engineDay + index) % 5 !== 0 || engineDay - Number(agent.lastActionDay || 0) < 4) continue;
     if (!agent.lastDecisionReasoning) continue;
+    npcDecisionTraceCount++;
     record.npcDecisionTraces.push({
       campaignDay, engineDay, actorId: agent.id, polityId: agent.polityId || null,
       goalStack: cloneEvidence(agent.goalStack || []),
@@ -452,15 +454,19 @@ function captureDailyCampaignEvidence(simulation, record, campaignDay, before) {
   }
 
   const causalEvents = Array.isArray(realm.causalEvents) ? realm.causalEvents : [];
+  let emittedCausalEventCount = 0;
   for (const event of causalEvents) {
     if (event?.id && !before.causalEventIds.has(event.id)) {
+      emittedCausalEventCount++;
       record.causalEvents.push({ campaignDay, engineDay, event: cloneEvidence(event) });
     }
   }
 
   const civicActions = Array.isArray(governance.civicActionLog) ? governance.civicActionLog : [];
+  let institutionalActionCount = 0;
   for (const action of civicActions) {
     if (action?.id && !before.civicActionIds.has(action.id)) {
+      institutionalActionCount++;
       record.institutionalActions.push({ campaignDay, engineDay, action: cloneEvidence(action) });
     }
   }
@@ -471,8 +477,9 @@ function captureDailyCampaignEvidence(simulation, record, campaignDay, before) {
     authoritativeChecksum: state.meta?.lastDailyChecksum || null,
     rngCalls: Number(state.meta?.rngCalls || 0),
     invariantStatus: cloneEvidence(state.meta?.lastInvariantStatus || simulation.validateInvariants()),
-    livingRealmDailyReport: cloneEvidence(realm.lastTickReport || {}),
-    npcDecisionsMade: Number(realm.lastTickReport?.npcDecisionsMade || 0)
+    capturedNpcDecisionTraces: npcDecisionTraceCount,
+    emittedCausalEventCount,
+    institutionalActionCount
   });
 }
 
