@@ -111,7 +111,7 @@ test('Chronological War Record PDF is a complete PDF 1.4 byte stream with campai
 
 test('Save snapshots refresh authoritative checksums and reload repairs stale checksum metadata', () => {
   const sim = new GameSimulation({ seed: 9042026 });
-  for (let hour = 0; hour < 5; hour++) sim.stepHour();
+  sim.stepDay(90); // Match the stable persistence checkpoint exercised by the long-run harness.
 
   const sourceFingerprint = computeAuthoritativeStateFingerprint(sim.state);
   const snapshot = sim.exportSnapshot();
