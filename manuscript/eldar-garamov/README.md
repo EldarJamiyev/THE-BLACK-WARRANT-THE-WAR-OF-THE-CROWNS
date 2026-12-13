@@ -24,8 +24,8 @@ The chronicle covers childhood and family foundations, adolescence and the ten f
 
 - Use established locations: Blackthorne Keep, Blackthorne Ward, Frostgate Watershed, Frostgate Citadel, Frostgate Outer Hall, Frostwall Watch, Blackfang Ridge, Widow's Notch Sealfort, Widow's Wall, Graveglass, Greybridge, the Upper Library and Map-Vault, High Battlements, Training Yard and Armoury, Family Vault and Garamov Domain.
 - Preserve all established ages and event outcomes. Do not create a new family death or assign an existing betrayal to Serella, Cassian, Aliya, Cedric, Lucien, the sworn Banner or another named person.
-- Keep unnamed actors unnamed. Do not invent dates, casualties, sponsors, evidence, legal procedure or final dialogue for undated or unresolved events.
-- Birth date and circumstances remain unresolved. Childhood scenes may deepen the lived family environment without fabricating a birth emergency or calendar date.
+- Use the authorially resolved names, dates and event details in the Complete Life Chronology. Do not invent additional perpetrators, casualties, sponsors or evidence beyond that binding account.
+- Birth is fixed to the seventeenth day of First Thaw in the East Family Chamber; the difficult but survivable sixteen-hour birth and age-three earliest memory are binding. See the Complete Life Chronology.
 - Keep Roderan's death at age twenty and Elira's death at age twenty-seven exactly as canon records.
 - Keep Widow's Notch at age twenty-four, with the right-shoulder-lames wound, eleven dead, twenty-two wounded and fourteen Wardens rescued.
 - Keep Greybridge at age twenty-eight, with the four-day operation, three cracked ribs, four dead and nine wounded.
@@ -48,9 +48,14 @@ The full inspiration crosswalk and thematic register are maintained in the biogr
 
 - [childhood-before-the-watershed.md](./childhood-before-the-watershed.md) — 2,638 words of additional childhood scenes, from infancy/early household life through age fourteen, complementing Movement I.
 
-The interlude gives clearer stages for the early household years, small duties, Serella and Cassian, Blackthorne Ward, Elira's legal teaching, Roderan's practical instruction, age-12 Frostgate Citadel and the threshold of adolescence. It does not invent a birth date or birth emergency. Read it before the seven-movement chronicle for the most detailed childhood sequence.
+The interlude gives the age-zero-to-fourteen sequence, including the fixed birth account, age-three first memory, household duties, Serella and Cassian, Blackthorne Ward, Elira's legal teaching, Roderan's practical instruction and age-12 Frostgate Watershed lesson. Read it before the seven-movement chronicle.
 
 
 ## Named adversaries
 
 - [../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md](../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md) — authoritative identity register for newly named perpetrators, principal opponents, operational aliases, commercial paymasters and unresolved cases. The names are also inserted into the relevant scenes of the main chronicle.
+
+
+## Completed authorial life chronology
+
+[The Complete Life Chronology](../../docs/ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md) is the controlling record for birth, genealogy, childhood, all age placements, the ten registered traumas, ten feats, Lost Brotherhood roster, named identities, Vane's family and Aliya's first meeting. It supersedes older OPEN/PARTIAL labels for Eldar's life through Campaign Day 1. Later campaign choices remain player-directed.
