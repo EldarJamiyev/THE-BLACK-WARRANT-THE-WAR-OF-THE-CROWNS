@@ -9029,7 +9029,7 @@ test('Eldar commander presence supports the Black Banner without bypassing attri
 });
 
 
-test('Eldar Garamov expanded chronology preserves age anchors and unresolved periods', () => {
+test('Eldar Garamov expanded chronology preserves authorially resolved age anchors', () => {
   assert.ok(Array.isArray(ELDAR_BIOGRAPHICAL_CHRONOLOGY));
   const byId = new Map(ELDAR_BIOGRAPHICAL_CHRONOLOGY.map(event => [event.id, event]));
   assert.equal(byId.get('frostgate_watershed_lesson')?.age, 12);
@@ -9041,7 +9041,7 @@ test('Eldar Garamov expanded chronology preserves age anchors and unresolved per
   assert.equal(byId.get('elira_death')?.age, 27);
   assert.equal(byId.get('greybridge')?.age, 28);
   assert.equal(byId.get('marriage_aliya')?.age, 31);
-  assert.equal(byId.get('campaign_opening')?.age, 32);
+  assert.equal(byId.get('campaign_opening')?.age, '32 · Campaign Day 1');
   assert.equal(byId.get('campaign_opening')?.chronologyStatus, 'campaign_opening');
   assert.match(byId.get('campaign_opening')?.summary ?? '', /Blackthorne Keep/);
   assert.match(byId.get('campaign_opening')?.summary ?? '', /Great Gathering has not convened/);
