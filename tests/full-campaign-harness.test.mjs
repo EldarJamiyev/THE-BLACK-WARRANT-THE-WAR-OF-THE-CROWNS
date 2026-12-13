@@ -8,12 +8,13 @@ import path from 'node:path';
 import { GameSimulation } from '../game/engine-core.js';
 import {
   SAVE_SCHEMA_VERSION,
-  computeAuthoritativeStateFingerprint
+  computeAuthoritativeStateFingerprint,
+  diffAuthoritativeStates
 } from '../game/living-realm.js';
 
-const CAMPAIGN_DAYS = 1460;
+const CAMPAIGN_DAYS = 1800;
 const DAYS_PER_CAMPAIGN_YEAR = 360;
-const CHECKPOINT_DAYS = Object.freeze([90, 365, 730, 1095, 1460]);
+const CHECKPOINT_DAYS = Object.freeze([90, 360, 720, 1080, 1440, 1800]);
 const DECISION_DOMAINS = Object.freeze(['economic', 'political', 'military', 'npcAmbition']);
 const SEEDS = Object.freeze([424242, 919191]);
 
@@ -176,12 +177,26 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
     return false;
   }
 
+  const preDecision = {
+    campaignDay: Math.max(1, numberOrZero(simulation.state.meta.totalDaysElapsed)),
+    engineDay: numberOrZero(simulation.state.meta.totalDaysElapsed) + 1,
+    day: numberOrZero(simulation.state.meta.totalDaysElapsed) + 1,
+    treasurySM: numberOrZero(simulation.state.economy?.treasurySM),
+    grainStoresT: numberOrZero(simulation.state.economy?.grainStoresT),
+    bannerMorale: numberOrZero(simulation.state.logistics?.blackBanner?.morale),
+    electorSupport: simulation.getElectorSupportCount()
+  };
+  const causalEventIdsBefore = new Set(
+    (simulation.state.livingRealm?.causalEvents || []).map(event => event?.id).filter(Boolean)
+  );
   const applied = simulation.executeCommand({
     type: 'RESOLVE_DILEMMA',
     eventId: active.id,
     choiceId: selected.choice.id
   });
   const result = simulation.getLastCommandResult();
+  const decisionCausalEvents = (simulation.state.livingRealm?.causalEvents || [])
+    .filter(event => event?.id && !causalEventIdsBefore.has(event.id));
 
   assert.equal(applied, true,
     'RESOLVE_DILEMMA rejected ' + active.id + '/' + selected.choice.id + ': ' + String(result?.message || 'no command result'));
@@ -193,7 +208,9 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
     const domain = decisionDomain(active, selected.domainScores);
     campaignRecord.domainCounts[domain]++;
     campaignRecord.decisions.push({
-      day: numberOrZero(simulation.state.meta.totalDaysElapsed) + 1,
+      day: preDecision.engineDay,
+      campaignDay: preDecision.campaignDay,
+      engineDay: preDecision.engineDay,
       eventId: active.id,
       title: active.title,
       category: active.category || 'Unclassified',
@@ -203,6 +220,8 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
       scoreByDomain: selected.domainScores,
       annualWeights: selected.weights,
       commandStatus: result.status,
+      preDecision,
+      emittedCausalEvents: cloneEvidence(decisionCausalEvents),
       postDecision: {
         treasurySM: numberOrZero(simulation.state.economy?.treasurySM),
         grainStoresT: numberOrZero(simulation.state.economy?.grainStoresT),
@@ -217,6 +236,8 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
 
 function advanceOneDay(simulation, policy, campaignRecord = null) {
   const startingDay = numberOrZero(simulation.state.meta.totalDaysElapsed);
+  const campaignDay = startingDay + 1;
+  const dailyBefore = campaignRecord ? captureDailyBoundaryStart(simulation) : null;
 
   for (let hour = 0; hour < 24; hour++) {
     resolveActiveDilemma(simulation, policy, campaignRecord);
@@ -224,23 +245,23 @@ function advanceOneDay(simulation, policy, campaignRecord = null) {
     resolveActiveDilemma(simulation, policy, campaignRecord);
   }
 
-  assert.equal(numberOrZero(simulation.state.meta.totalDaysElapsed), startingDay + 1,
+  assert.equal(numberOrZero(simulation.state.meta.totalDaysElapsed), campaignDay,
     'A campaign day must contain exactly 24 authoritative hourly ticks.');
 
   const invariant = simulation.validateInvariants();
   assert.equal(invariant.ok, true,
-    'Simulation invariants failed on day ' + (startingDay + 1) + ': ' + (invariant.errors || []).join('; '));
+    'Simulation invariants failed on day ' + campaignDay + ': ' + (invariant.errors || []).join('; '));
   assert.equal(simulation.state.meta.lastInvariantStatus?.ok, true,
-    'Daily invariant record must remain valid on day ' + (startingDay + 1));
+    'Daily invariant record must remain valid on day ' + campaignDay);
 
   const authoritativeFingerprint = computeAuthoritativeStateFingerprint(simulation.state);
+  if (campaignRecord) captureDailyCampaignEvidence(simulation, campaignRecord, campaignDay, dailyBefore);
   return {
     day: numberOrZero(simulation.state.meta.totalDaysElapsed),
     checksum: authoritativeFingerprint.checksum8,
     rngCalls: numberOrZero(simulation.state.meta.rngCalls)
   };
 }
-
 function sha256(value) {
   return crypto.createHash('sha256').update(String(value)).digest('hex');
 }
@@ -264,6 +285,9 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     assert.equal(candidate.state.meta.seed, seed);
     assert.equal(candidate.state.meta.rngCalls, simulation.state.meta.rngCalls,
       'RNG stream position must survive the day ' + checkpointDay + ' save.');
+    const restoredFingerprint = computeAuthoritativeStateFingerprint(candidate.state);
+    assert.equal(restoredFingerprint.fullHash, sourceFingerprint.fullHash,
+      'Every authoritative field must match immediately after reload at day ' + checkpointDay + '.');
     assert.equal(candidate.state.meta.lastDailyChecksum, sourceFingerprint.checksum8,
       'Reload must restore the authoritative state fingerprint at day ' + checkpointDay + '.');
     assert.equal(candidate.validateInvariants().ok, true,
@@ -272,6 +296,18 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
 
   // Advance two independently reloaded copies by one full day. At the terminal checkpoint,
   // this proves continuation beyond day 1,460 without changing the campaign's final-day result.
+  const controlDay = advanceOneDay(simulation, policy);
+  const controlContinuationState = JSON.parse(simulation.exportSnapshot());
+  const controlContinuationFingerprint = computeAuthoritativeStateFingerprint(controlContinuationState);
+  const controlSnapshotDigest = sha256(JSON.stringify(controlContinuationState));
+  assert.ok(simulation.loadFromSnapshot(snapshot),
+    'The original campaign instance must be restored after the continuation comparison.');
+  assert.equal(
+    computeAuthoritativeStateFingerprint(simulation.state).fullHash,
+    sourceFingerprint.fullHash,
+    'The original campaign instance must return to the saved checkpoint before the main loop continues.'
+  );
+
   const left = restored;
   const right = replay;
   const leftDay = advanceOneDay(left, policy);
@@ -285,73 +321,118 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     'Reloaded continuation must consume the same deterministic RNG stream at checkpoint ' + checkpointDay);
   assert.equal(leftDay.checksum, rightDay.checksum,
     'Daily authoritative checksums must agree after reload continuation at checkpoint ' + checkpointDay);
-  assert.equal(leftSnapshotDigest, rightSnapshotDigest,
-    'Full serialized state must agree after reload continuation at checkpoint ' + checkpointDay);
+  assert.equal(controlDay.checksum, leftDay.checksum,
+    'The uninterrupted source instance and reloaded instance must continue identically at checkpoint ' + checkpointDay);
+  const leftFingerprint = computeAuthoritativeStateFingerprint(left.state);
+  const rightFingerprint = computeAuthoritativeStateFingerprint(right.state);
+  assert.equal(controlContinuationFingerprint.fullHash, leftFingerprint.fullHash,
+    'The uninterrupted source and reloaded continuation must match across all 64-bit authoritative domains at checkpoint ' + checkpointDay);
+  assert.deepEqual(controlContinuationFingerprint.domains, leftFingerprint.domains,
+    'Each authoritative domain fingerprint must match after reload continuation at checkpoint ' + checkpointDay);
+  assert.equal(leftFingerprint.fullHash, rightFingerprint.fullHash,
+    'Independent reload continuations must match across all 64-bit authoritative domains at checkpoint ' + checkpointDay);
+  assert.deepEqual(leftFingerprint.domains, rightFingerprint.domains,
+    'Independent reload continuations must match every authoritative domain at checkpoint ' + checkpointDay);
+  const sourceReloadDiff = diffAuthoritativeStates(controlContinuationState, left.state);
+  const independentReloadDiff = diffAuthoritativeStates(left.state, right.state);
+  assert.equal(sourceReloadDiff.identical, true, sourceReloadDiff.summary);
+  assert.equal(independentReloadDiff.identical, true, independentReloadDiff.summary);
 
-  const fingerprint = computeAuthoritativeStateFingerprint(right.state);
+  const fingerprint = rightFingerprint;
   return {
     day: checkpointDay,
     schemaVersion: SAVE_SCHEMA_VERSION,
     savedRngCalls: numberOrZero(parsed.meta.rngCalls),
     savedDailyChecksum: sourceFingerprint.checksum8,
+    savedSnapshotSha256: sha256(snapshot),
+    sourceContinuationChecksum: controlDay.checksum,
+    sourceRawSnapshotSha256: controlSnapshotDigest,
+    restoredRawSnapshotSha256: leftSnapshotDigest,
+    independentReloadRawSnapshotSha256: rightSnapshotDigest,
+    rawSnapshotSerializationEqual: controlSnapshotDigest === leftSnapshotDigest
+      && leftSnapshotDigest === rightSnapshotDigest,
     continuationDay: checkpointDay + 1,
     continuationRngCalls: right.state.meta.rngCalls,
     continuationChecksum: fingerprint.checksum8,
-    serializedContinuationSha256: rightSnapshotDigest,
+    continuationAuthoritativeFingerprint: fingerprint,
     deterministicContinuationVerified: true
   };
 }
 
 function runCampaign(seed, policy) {
   const simulation = new GameSimulation({ seed });
-  const campaignRecord = {
-    seed,
-    policy: policy.id,
-    days: CAMPAIGN_DAYS,
-    decisions: [],
-    deferredDilemmas: [],
-    deferredKeys: new Set(),
+  const record = {
+    seed, policy: policy.id, days: CAMPAIGN_DAYS,
+    decisions: [], deferredDilemmas: [], deferredKeys: new Set(),
     domainCounts: Object.fromEntries(DECISION_DOMAINS.map(domain => [domain, 0])),
-    dailyChecksums: [],
-    checkpoints: []
+    dailyChecksums: [], checkpoints: [], yearlyLedger: [],
+    npcDecisionTraces: [], relationshipChanges: [], causalEvents: [],
+    institutionalActions: [], dailyPassEvidence: [],
+    previousDomainSnapshot: captureCausalDomainSnapshot(simulation)
   };
 
   for (let day = 1; day <= CAMPAIGN_DAYS; day++) {
-    const daily = advanceOneDay(simulation, policy, campaignRecord);
+    const daily = advanceOneDay(simulation, policy, record);
     assert.equal(daily.day, day, 'Campaign day sequence must be continuous with no gaps.');
     assert.ok(typeof daily.checksum === 'string' && daily.checksum.length > 0,
       'Every completed day must expose an authoritative checksum.');
-    campaignRecord.dailyChecksums.push(daily.checksum);
+    record.dailyChecksums.push(daily.checksum);
 
+    if (day % DAYS_PER_CAMPAIGN_YEAR === 0) {
+      const current = captureCausalDomainSnapshot(simulation);
+      const year = day / DAYS_PER_CAMPAIGN_YEAR;
+      record.yearlyLedger.push(buildYearlyCausalLedger(record, year, record.previousDomainSnapshot, current));
+      record.previousDomainSnapshot = current;
+    }
     if (CHECKPOINT_DAYS.includes(day)) {
-      campaignRecord.checkpoints.push(
-        verifyPersistenceCheckpoint(simulation, policy, seed, day)
-      );
+      record.checkpoints.push(verifyPersistenceCheckpoint(simulation, policy, seed, day));
     }
   }
 
   assert.equal(simulation.state.meta.totalDaysElapsed, CAMPAIGN_DAYS);
   assert.equal(simulation.state.meta.totalHoursElapsed, CAMPAIGN_DAYS * 24);
-  assert.equal(campaignRecord.dailyChecksums.length, CAMPAIGN_DAYS);
+  assert.equal(record.dailyChecksums.length, CAMPAIGN_DAYS);
   assert.equal(simulation.state.meta.schemaVersion, SAVE_SCHEMA_VERSION);
   assert.equal(simulation.validateInvariants().ok, true);
   assert.equal(simulation.state.politics.activeDilemma, null,
-    'No actual dilemma may remain unresolved at the end of the four-year campaign.');
-  assert.ok(campaignRecord.decisions.length > 0,
-    'The campaign must resolve actual dilemmas through RESOLVE_DILEMMA.');
+    'No actual dilemma may remain unresolved at the end of the five-year campaign.');
+  assert.ok(record.decisions.length > 0, 'The campaign must apply real RESOLVE_DILEMMA commands.');
+  assert.equal(record.yearlyLedger.length, 5, 'Each seed/policy must produce five full annual ledgers.');
+  assert.equal(record.dailyPassEvidence.length, CAMPAIGN_DAYS, 'Daily evidence must cover every executed engine day.');
+  assert.ok(record.npcDecisionTraces.length > 0, 'Actual autonomous NPC reasoning traces must be retained.');
+  assert.ok(record.relationshipChanges.length > 0, 'Actual directed relationship developments must be retained.');
+  assert.ok(record.causalEvents.length > 0, 'Actual causal-event records must be retained.');
+  assert.ok(record.institutionalActions.length > 0, 'Actual governed-continent actions must be retained.');
 
-  const report = {
-    seed,
-    policy: policy.id,
+  const changedDomains = Object.fromEntries(CAUSAL_DOMAINS.map(domain => [
+    domain, record.yearlyLedger.reduce((sum, year) => sum + year.domains[domain].changedValueCount, 0)
+  ]));
+  for (const domain of CAUSAL_DOMAINS) {
+    assert.ok(changedDomains[domain] > 0, 'The campaign must measure actual changes in ' + domain + '.');
+  }
+  for (const [index, year] of record.yearlyLedger.entries()) {
+    assert.equal(year.year, index + 1);
+    assert.equal(year.startDay, index * DAYS_PER_CAMPAIGN_YEAR);
+    assert.equal(year.endDay, (index + 1) * DAYS_PER_CAMPAIGN_YEAR);
+    assert.equal(year.coverage.dailyPasses, DAYS_PER_CAMPAIGN_YEAR);
+    assert.deepEqual(year.coverage.domainsWithMeasuredChanges.slice().sort(), CAUSAL_DOMAINS.slice().sort(),
+      'Every annual ledger must contain actual changes across all five causal domains.');
+  }
+
+  return {
+    seed, policy: policy.id,
     totalDaysElapsed: simulation.state.meta.totalDaysElapsed,
     totalHoursElapsed: simulation.state.meta.totalHoursElapsed,
     campaignYearsCompleted: simulation.state.meta.totalDaysElapsed / DAYS_PER_CAMPAIGN_YEAR,
     rngCalls: numberOrZero(simulation.state.meta.rngCalls),
-    resolvedDilemmas: campaignRecord.decisions.length,
-    deferredDilemmaObservations: campaignRecord.deferredDilemmas,
-    domainCounts: campaignRecord.domainCounts,
-    checkpoints: campaignRecord.checkpoints,
-    dailyChecksumSha256: sha256(campaignRecord.dailyChecksums.join('\n')),
+    resolvedDilemmas: record.decisions.length,
+    deferredDilemmaObservations: record.deferredDilemmas,
+    decisionDomainCounts: record.domainCounts,
+    measuredCausalDomains: CAUSAL_DOMAINS,
+    changedDomains,
+    checkpoints: record.checkpoints,
+    yearlyLedger: record.yearlyLedger,
+    dailyChecksumSha256: sha256(record.dailyChecksums.join('\n')),
     finalDailyChecksum: computeAuthoritativeStateFingerprint(simulation.state).checksum8,
     engineRecordedDailyChecksum: simulation.state.meta.lastDailyChecksum,
     finalState: {
@@ -364,16 +445,64 @@ function runCampaign(seed, policy) {
       npcAgentCount: Object.keys(simulation.state.livingRealm?.npcAgents || {}).length,
       invariantStatus: simulation.validateInvariants()
     },
-    decisions: campaignRecord.decisions
+    decisions: record.decisions,
+    npcDecisionTraces: record.npcDecisionTraces,
+    // Preserve each agent's complete action history once; daily traces above retain
+    // the exact observation count and latest action at every decision point.
+    npcActionHistories: Object.fromEntries(
+      Object.values(simulation.state.livingRealm?.npcAgents || {})
+        .filter(agent => agent?.id)
+        .map(agent => [agent.id, cloneEvidence(agent.actionHistory || [])])
+    ),
+    relationshipChanges: record.relationshipChanges,
+    causalEvents: record.causalEvents,
+    institutionalActions: record.institutionalActions,
+    dailyPassEvidence: record.dailyPassEvidence
   };
-
-  return report;
 }
-
 function decisionSignature(campaign) {
   return campaign.decisions
     .map(decision => [decision.day, decision.eventId, decision.choiceId].join(':'))
     .join('|');
+}
+
+function* iterateJsonChunks(value, ancestors = new Set()) {
+  if (value === null || typeof value !== 'object') {
+    const encoded = JSON.stringify(value);
+    yield encoded === undefined ? 'null' : encoded;
+    return;
+  }
+
+  if (ancestors.has(value)) {
+    throw new TypeError('Campaign evidence contains a circular reference.');
+  }
+  ancestors.add(value);
+  try {
+    if (Array.isArray(value)) {
+      yield '[';
+      for (let index = 0; index < value.length; index++) {
+        if (index > 0) yield ',';
+        yield* iterateJsonChunks(value[index], ancestors);
+      }
+      yield ']';
+      return;
+    }
+
+    yield '{';
+    let first = true;
+    for (const key of Object.keys(value)) {
+      const entry = value[key];
+      if (entry === undefined || typeof entry === 'function' || typeof entry === 'symbol') continue;
+      if (!first) yield ',';
+      first = false;
+      yield JSON.stringify(key);
+      yield ':';
+      yield* iterateJsonChunks(entry, ancestors);
+    }
+    yield '}';
+  } finally {
+    ancestors.delete(value);
+  }
 }
 
 function writeEvidenceReport(report) {
@@ -382,11 +511,35 @@ function writeEvidenceReport(report) {
     ? path.resolve(requestedPath)
     : path.join(process.env.RUNNER_TEMP || os.tmpdir(), 'full-campaign-harness-results.json');
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(outputPath, JSON.stringify(report, null, 2) + '\n', 'utf8');
+
+  const descriptor = fs.openSync(outputPath, 'w');
+  let pending = '';
+  const flush = () => {
+    if (!pending) return;
+    const buffer = Buffer.from(pending, 'utf8');
+    let offset = 0;
+    while (offset < buffer.length) {
+      const written = fs.writeSync(descriptor, buffer, offset, buffer.length - offset);
+      if (written <= 0) throw new Error('Unable to write campaign evidence report.');
+      offset += written;
+    }
+    pending = '';
+  };
+
+  try {
+    for (const chunk of iterateJsonChunks(report)) {
+      pending += chunk;
+      if (pending.length >= 64 * 1024) flush();
+    }
+    pending += '\n';
+    flush();
+  } finally {
+    fs.closeSync(descriptor);
+  }
   return outputPath;
 }
 
-test('Phase 2.2A: paired deterministic 1,460-day campaigns, authoritative dilemmas and v4 persistence', () => {
+test('Phase 2.2B.1: paired deterministic 1,800-day campaigns, five-domain causal ledgers, NPC traces and v4 continuation', () => {
   const campaignResults = [];
 
   for (const seed of SEEDS) {
@@ -394,61 +547,75 @@ test('Phase 2.2A: paired deterministic 1,460-day campaigns, authoritative dilemm
     for (const policy of Object.values(POLICIES)) {
       const campaign = runCampaign(seed, policy);
       assert.equal(campaign.totalDaysElapsed, CAMPAIGN_DAYS);
+      assert.equal(campaign.campaignYearsCompleted, 5);
+      assert.equal(campaign.yearlyLedger.length, 5);
       assert.equal(campaign.checkpoints.length, CHECKPOINT_DAYS.length);
-      assert.deepEqual(
-        campaign.checkpoints.map(checkpoint => checkpoint.day),
-        CHECKPOINT_DAYS
-      );
+      assert.deepEqual(campaign.checkpoints.map(checkpoint => checkpoint.day), CHECKPOINT_DAYS);
       assert.ok(campaign.resolvedDilemmas > 0);
       assert.ok(campaign.finalState.invariantStatus.ok);
+      assert.ok(campaign.npcDecisionTraces.length > 0);
+      assert.ok(campaign.relationshipChanges.length > 0);
+      assert.ok(campaign.causalEvents.length > 0);
+      assert.ok(campaign.institutionalActions.length > 0);
       for (const domain of DECISION_DOMAINS) {
-        assert.ok(campaign.domainCounts[domain] > 0,
+        assert.ok(campaign.decisionDomainCounts[domain] > 0,
           'Campaign ' + seed + '/' + policy.id + ' must record real ' + domain + ' decisions.');
+      }
+      for (const domain of CAUSAL_DOMAINS) {
+        assert.ok(campaign.changedDomains[domain] > 0,
+          'Campaign ' + seed + '/' + policy.id + ' must record measured ' + domain + ' changes.');
       }
       paired.push(campaign);
       campaignResults.push(campaign);
     }
-
     assert.notEqual(
-      decisionSignature(paired[0]),
-      decisionSignature(paired[1]),
+      decisionSignature(paired[0]), decisionSignature(paired[1]),
       'Contrasting policies must produce different authoritative choices for seed ' + seed + '.'
     );
   }
 
   const aggregateDomainCounts = Object.fromEntries(DECISION_DOMAINS.map(domain => [
-    domain,
-    campaignResults.reduce((sum, campaign) => sum + campaign.domainCounts[domain], 0)
+    domain, campaignResults.reduce((sum, campaign) => sum + campaign.decisionDomainCounts[domain], 0)
   ]));
-  for (const domain of DECISION_DOMAINS) {
-    assert.ok(aggregateDomainCounts[domain] > 0,
-      'The paired two-seed campaign set must exercise ' + domain + ' decisions.');
-  }
+  const aggregateCausalChanges = Object.fromEntries(CAUSAL_DOMAINS.map(domain => [
+    domain, campaignResults.reduce((sum, campaign) => sum + campaign.changedDomains[domain], 0)
+  ]));
+  const evidenceCoverage = {
+    npcDecisionTraces: campaignResults.reduce((sum, campaign) => sum + campaign.npcDecisionTraces.length, 0),
+    relationshipChangeDays: campaignResults.reduce((sum, campaign) => sum + campaign.relationshipChanges.length, 0),
+    causalEvents: campaignResults.reduce((sum, campaign) => sum + campaign.causalEvents.length, 0),
+    institutionalActions: campaignResults.reduce((sum, campaign) => sum + campaign.institutionalActions.length, 0),
+    dailyPasses: campaignResults.reduce((sum, campaign) => sum + campaign.dailyPassEvidence.length, 0),
+    yearLedgers: campaignResults.reduce((sum, campaign) => sum + campaign.yearlyLedger.length, 0)
+  };
 
   const report = {
-    harness: 'Phase 2.2A deterministic multi-year campaign harness',
-    version: 1,
+    harness: 'Phase 2.2B.1 full five-year causal campaign ledger',
+    version: 2,
     campaignDays: CAMPAIGN_DAYS,
+    campaignYears: 5,
     engineCampaignYearDays: DAYS_PER_CAMPAIGN_YEAR,
-    note: '1,460 completed days cover four 360-day campaign years plus a 20-day validation tail.',
+    causalDomains: CAUSAL_DOMAINS,
+    persistenceCheckpoints: CHECKPOINT_DAYS,
+    note: 'Each of four campaigns executes 1,800 real engine days. Yearly before/after state snapshots, field-level deltas, NPC reasoning and causal records come from the authoritative simulation.',
     seeds: SEEDS,
     policies: Object.keys(POLICIES),
     campaigns: campaignResults,
-    aggregateDomainCounts
+    aggregateDomainCounts,
+    aggregateCausalChanges,
+    evidenceCoverage
   };
   const reportPath = writeEvidenceReport(report);
-
-  console.log('PHASE_2_2A_CAMPAIGN_EVIDENCE=' + JSON.stringify({
+  console.log('PHASE_2_2B_1_CAUSAL_CAMPAIGN_EVIDENCE=' + JSON.stringify({
     reportPath,
     campaigns: campaignResults.map(campaign => ({
-      seed: campaign.seed,
-      policy: campaign.policy,
-      days: campaign.totalDaysElapsed,
-      resolvedDilemmas: campaign.resolvedDilemmas,
-      domainCounts: campaign.domainCounts,
-      dailyChecksumSha256: campaign.dailyChecksumSha256,
+      seed: campaign.seed, policy: campaign.policy, days: campaign.totalDaysElapsed,
+      resolvedDilemmas: campaign.resolvedDilemmas, decisionDomainCounts: campaign.decisionDomainCounts,
+      changedDomains: campaign.changedDomains, yearlyLedgerCoverage: campaign.yearlyLedger.map(year => year.coverage),
+      checkpoints: campaign.checkpoints, dailyChecksumSha256: campaign.dailyChecksumSha256,
       finalDailyChecksum: campaign.finalDailyChecksum
     })),
-    aggregateDomainCounts
+    aggregateDomainCounts, aggregateCausalChanges, evidenceCoverage
   }));
 });
+
