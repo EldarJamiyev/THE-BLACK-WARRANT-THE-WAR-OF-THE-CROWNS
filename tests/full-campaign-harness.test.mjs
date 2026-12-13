@@ -694,7 +694,9 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
   // Advance two independently reloaded copies by one full day. At the terminal checkpoint,
   // this proves continuation beyond day 1,460 without changing the campaign's final-day result.
   const controlDay = advanceOneDay(simulation, policy);
-  const controlSnapshotDigest = sha256(simulation.exportSnapshot());
+  const controlContinuationState = JSON.parse(simulation.exportSnapshot());
+  const controlContinuationFingerprint = computeAuthoritativeStateFingerprint(controlContinuationState);
+  const controlSnapshotDigest = sha256(JSON.stringify(controlContinuationState));
   assert.ok(simulation.loadFromSnapshot(snapshot),
     'The original campaign instance must be restored after the continuation comparison.');
   assert.equal(
@@ -718,18 +720,17 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     'Daily authoritative checksums must agree after reload continuation at checkpoint ' + checkpointDay);
   assert.equal(controlDay.checksum, leftDay.checksum,
     'The uninterrupted source instance and reloaded instance must continue identically at checkpoint ' + checkpointDay);
-  const controlFingerprint = computeAuthoritativeStateFingerprint(simulation.state);
   const leftFingerprint = computeAuthoritativeStateFingerprint(left.state);
   const rightFingerprint = computeAuthoritativeStateFingerprint(right.state);
-  assert.equal(controlFingerprint.fullHash, leftFingerprint.fullHash,
+  assert.equal(controlContinuationFingerprint.fullHash, leftFingerprint.fullHash,
     'The uninterrupted source and reloaded continuation must match across all 64-bit authoritative domains at checkpoint ' + checkpointDay);
-  assert.deepEqual(controlFingerprint.domains, leftFingerprint.domains,
+  assert.deepEqual(controlContinuationFingerprint.domains, leftFingerprint.domains,
     'Each authoritative domain fingerprint must match after reload continuation at checkpoint ' + checkpointDay);
   assert.equal(leftFingerprint.fullHash, rightFingerprint.fullHash,
     'Independent reload continuations must match across all 64-bit authoritative domains at checkpoint ' + checkpointDay);
   assert.deepEqual(leftFingerprint.domains, rightFingerprint.domains,
     'Independent reload continuations must match every authoritative domain at checkpoint ' + checkpointDay);
-  const sourceReloadDiff = diffAuthoritativeStates(simulation.state, left.state);
+  const sourceReloadDiff = diffAuthoritativeStates(controlContinuationState, left.state);
   const independentReloadDiff = diffAuthoritativeStates(left.state, right.state);
   assert.equal(sourceReloadDiff.identical, true, sourceReloadDiff.summary);
   assert.equal(independentReloadDiff.identical, true, independentReloadDiff.summary);
