@@ -66,6 +66,7 @@ import {
   renderWarCouncilHTML,
   renderGreatGatheringSummitHTML,
   renderTreatyDrafterHTML,
+  renderTimelapseModalHTML,
   renderWritDrafterHTML,
   renderAISettingsModalHTML,
   renderMapLensesHTML,
@@ -108,6 +109,8 @@ import {
   buildGreatGatheringSummitState,
   castGreatGatheringRollCall
 } from './war-council-engine.js';
+import { renderTimelapseCanvasFrame, ensureTimelapseState } from './timelapse.js';
+import { buildSovereignAnnalsHTML, buildSovereignAnnalsMarkdown, formatCampaignSeedCode } from './annals-exporter.js';
 
 export const TUTORIAL_STEPS = [
   {
@@ -1916,6 +1919,31 @@ class BlackWarrantApp {
       } else if (action === 'export-save') {
         triggerJsonExport(this.sim.exportSnapshot(), `black-warrant-day-${this.sim.state.meta.totalDaysElapsed + 1}.json`);
         this.showFeedback('Exported portable JSON chronicle file.');
+      } else if (action === 'open-timelapse') {
+        audio.playClick();
+        document.getElementById('pauseModal')?.classList.remove('open');
+        this.openTimelapseModal();
+      } else if (action === 'timelapse-toggle-play') {
+        this._timelapsePlaying = !this._timelapsePlaying;
+        const btn = document.getElementById('timelapsePlayBtn');
+        if (btn) btn.textContent = this._timelapsePlaying ? '⏸ Pause' : '▶ Play';
+        if (this._timelapsePlaying) this._stepTimelapsePlayback();
+      } else if (action === 'timelapse-speed') {
+        this._timelapseSpeed = Math.max(1, Number(actEl.dataset.speed) || 1);
+        this.showFeedback(`Timelapse speed set to ${this._timelapseSpeed}×.`);
+      } else if (action === 'export-annals-html' || action === 'export-annals-md') {
+        audio.playSealStamp();
+        const isMd = action === 'export-annals-md';
+        const content = isMd ? buildSovereignAnnalsMarkdown(this.sim.state) : buildSovereignAnnalsHTML(this.sim.state);
+        const blob = new Blob([content], { type: isMd ? 'text/markdown;charset=utf-8' : 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const seedCode = formatCampaignSeedCode(this.sim.state.meta?.seed || 424242);
+        a.download = `black-warrant-annals-${seedCode}-day-${(this.sim.state.meta.totalDaysElapsed || 0) + 1}.${isMd ? 'md' : 'html'}`;
+        a.click();
+        URL.revokeObjectURL(url);
+        this.showFeedback(`Exported Sovereign Annals Book (${isMd ? '.md' : '.html'}).`);
       } else if (action === 'open-treaty-drafter') {
         audio.playClick();
         this.treatyDraftState = { targetPolityId: actEl.dataset.polity || 'valedorn', clauses: ['grain_import_quota', 'customs_toll_schedule'], sweetenerSM: 0 };
@@ -2823,6 +2851,52 @@ class BlackWarrantApp {
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderTreatyDrafterHTML(this.sim, this.treatyDraftState || {});
     backdrop.classList.add('open');
+  }
+
+  openTimelapseModal() {
+    this.activeSettlement = null;
+    this.activeParley = null;
+    this.closeDrawer();
+    const tl = ensureTimelapseState(this.sim.state);
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderTimelapseModalHTML(tl);
+    backdrop.classList.add('open');
+    this._timelapsePlaying = false;
+    this._timelapseSpeed = 2;
+    this._timelapseIndex = Math.max(0, (tl?.keyframes?.length || 1) - 1);
+    const drawCur = () => {
+      const cv = document.getElementById('timelapseCanvas');
+      const frames = tl?.keyframes || [];
+      if (cv) {
+        const ctx = cv.getContext('2d');
+        renderTimelapseCanvasFrame(ctx, cv.width, cv.height, frames, this._timelapseIndex);
+      }
+      const lbl = document.getElementById('timelapseFrameLabel');
+      if (lbl) lbl.textContent = `${this._timelapseIndex + 1} / ${Math.max(1, frames.length)}`;
+      const sl = document.getElementById('timelapseSlider');
+      if (sl) sl.value = String(this._timelapseIndex);
+    };
+    drawCur();
+    const slider = document.getElementById('timelapseSlider');
+    slider?.addEventListener('input', () => {
+      this._timelapsePlaying = false;
+      this._timelapseIndex = Number(slider.value) || 0;
+      drawCur();
+    });
+    this._drawTimelapseFrame = drawCur;
+  }
+
+  _stepTimelapsePlayback() {
+    if (!this._timelapsePlaying) return;
+    const frames = this.sim.state.timelapse?.keyframes || [];
+    if (!frames.length || !document.getElementById('timelapseCanvas')) {
+      this._timelapsePlaying = false;
+      return;
+    }
+    this._timelapseIndex = (this._timelapseIndex + 1) % frames.length;
+    if (typeof this._drawTimelapseFrame === 'function') this._drawTimelapseFrame();
+    const delayMs = Math.max(80, Math.round(700 / (this._timelapseSpeed || 2)));
+    setTimeout(() => this._stepTimelapsePlayback(), delayMs);
   }
 
   openDilemmaModal(dilemma) {

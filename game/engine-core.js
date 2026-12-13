@@ -12,6 +12,7 @@
 import { CANON_ANCHORS, CANON_SETTLEMENTS, SEVEN_ELECTORS, POLITIES, CANON_CHARACTERS, resolveLocationId } from './canon-data.js';
 import { createInitialPersistentNpcMemories, ensurePersistentNpcMemories } from './persistent-npc-memory.js';
 import { sealBilateralTreaty, tickActiveTreatiesDaily, breachTreaty } from './treaty-engine.js';
+import { createInitialTimelapseState, ensureTimelapseState, recordTimelapseKeyframe } from './timelapse.js';
 import { CHRONICLE_BOOK_META, CHRONICLE_SURVEY_SECTORS, HISTORICAL_MILESTONES_CODEX } from './chronicle-book.js';
 import { createSeededRng } from './world-scale-manifest.js';
 import { ProvinceGraph, PARTY_MARCH_PROFILES } from './province-graph.js';
@@ -415,6 +416,7 @@ export class GameSimulation {
       tutorialStep: 0, // 0, 1, 2, or -1 (dismissed)
       npcMemories: {},
       persistentNpcMemories: createInitialPersistentNpcMemories(`bw_camp_${Number(this.seed || 0).toString(36)}`),
+      timelapse: createInitialTimelapseState(),
       resolvedTopics: {},
       dispatchResponses: {},
       intelligence: {
@@ -2166,6 +2168,7 @@ export class GameSimulation {
       for (const ev of ecoEvents) this.logChronicle('Economy', ev);
       const treatyEvents = tickActiveTreatiesDaily(s);
       for (const te of treatyEvents) this.logChronicle('Diplomacy', te);
+      recordTimelapseKeyframe(s);
 
       const siegeEvents = this.tickActiveSiegesDaily();
       for (const ev of siegeEvents) this.logChronicle('Siege Works', ev);
@@ -3180,6 +3183,12 @@ export class GameSimulation {
       this.state.persistentNpcMemories = {};
     }
     ensurePersistentNpcMemories(this.state);
+    if (parsed.timelapse && typeof parsed.timelapse === 'object') {
+      this.state.timelapse = JSON.parse(JSON.stringify(parsed.timelapse));
+    } else {
+      this.state.timelapse = createInitialTimelapseState();
+    }
+    ensureTimelapseState(this.state);
     if (parsed.resolvedTopics) this.state.resolvedTopics = { ...parsed.resolvedTopics };
     this.state.dispatchResponses = parsed.dispatchResponses && typeof parsed.dispatchResponses === 'object'
       ? { ...parsed.dispatchResponses }

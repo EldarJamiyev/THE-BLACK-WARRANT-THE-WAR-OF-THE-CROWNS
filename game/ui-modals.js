@@ -997,6 +997,36 @@ export function renderTreatyDrafterHTML(sim, draft = {}) {
   `;
 }
 
+export function renderTimelapseModalHTML(timelapseState) {
+  const frames = timelapseState?.keyframes || [];
+  const maxIdx = Math.max(0, frames.length - 1);
+  return `
+    <div class="settlement-hub" role="dialog" aria-label="Historical Campaign Map Timelapse" style="max-width:920px" data-testid="timelapse-modal">
+      <div class="settlement-banner">
+        <img src="${esc(formatArtUrl(ART_ASSETS.locations.garamovDomain))}" alt="Historical Map Timelapse">
+        <div class="settlement-banner-overlay">
+          <div>
+            <h2>Historical Campaign Map Timelapse</h2>
+            <small style="color:#d6ceb8">${frames.length} Recorded Chronicle Keyframes · Pure-2D Canvas Replay</small>
+          </div>
+          <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
+        </div>
+      </div>
+      <div class="settlement-content" style="display:flex;flex-direction:column;gap:10px;padding:14px">
+        <canvas id="timelapseCanvas" width="840" height="420" style="width:100%;height:auto;border-radius:6px;border:1px solid var(--border-hairline);background:#0d1119"></canvas>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <button type="button" id="timelapsePlayBtn" class="cmd-btn gold" data-action="timelapse-toggle-play">▶ Play</button>
+          <button type="button" class="cmd-btn" data-action="timelapse-speed" data-speed="1">1×</button>
+          <button type="button" class="cmd-btn" data-action="timelapse-speed" data-speed="4">4×</button>
+          <button type="button" class="cmd-btn" data-action="timelapse-speed" data-speed="10">10×</button>
+          <input id="timelapseSlider" type="range" min="0" max="${maxIdx}" value="${maxIdx}" style="flex:1;min-width:160px">
+          <span id="timelapseFrameLabel" class="tabular" style="font-size:12px;color:var(--ink-muted)">${maxIdx + 1} / ${Math.max(1, frames.length)}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 export function renderWritDrafterHTML(sim) {
   const writs = sim?.state?.politics?.writs || [];
   return `

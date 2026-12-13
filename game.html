@@ -65,6 +65,19 @@
           </div>
         </div>
 
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px">
+          <label style="font-size:11.5px;color:#bfb7a6;display:flex;align-items:center;gap:6px">
+            <span>Seed:</span>
+            <input id="titleSeedInput" type="text" value="BW-424242" maxlength="12" aria-label="Campaign Seed Code" style="width:104px;padding:4px 7px;background:#0d1017;color:var(--gold-bright);border:1px solid var(--border-hairline);border-radius:4px;font-family:monospace;font-size:12px">
+          </label>
+          <label style="font-size:11.5px;color:#bfb7a6;display:flex;align-items:center;gap:5px;cursor:pointer">
+            <input id="titleHarshWinterChk" type="checkbox"> Harsh Winter Logistics
+          </label>
+          <label style="font-size:11.5px;color:#bfb7a6;display:flex;align-items:center;gap:5px;cursor:pointer">
+            <input id="titleIronmanChk" type="checkbox"> Ironman Single-Slot
+          </label>
+        </div>
+
         <div class="title-cta-row">
           <button type="button" id="startCampaignBtn" class="btn-primary-gold" data-start="true" data-i18n="ui.title.start_btn">
             Begin Day 1 Campaign
@@ -332,6 +345,10 @@
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <button type="button" id="btnResumeGame" data-bw-id="btn-resume-game" data-i18n="ui.menu.resume" class="btn-primary-gold">Resume Campaign</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <button type="button" data-action="open-timelapse" data-i18n="ui.timelapse.open" class="btn-secondary-iron" style="justify-content:center;font-size:12px">Historical Map Timelapse</button>
+          <button type="button" data-action="export-annals-html" data-i18n="ui.annals.export" class="btn-secondary-iron" style="justify-content:center;font-size:12px">Export Sovereign Annals Book</button>
+        </div>
         <button type="button" id="btnExportTelemetry" data-bw-id="btn-export-telemetry" data-i18n="ui.menu.export_telemetry" class="btn-secondary-iron" style="justify-content:center">Export Playtest Telemetry (JSON)</button>
         <button type="button" id="btnRestartGame" data-bw-id="btn-restart-game" data-i18n="ui.menu.restart" class="btn-secondary-iron" style="justify-content:center">Restart Day 1</button>
         <button type="button" id="btnReturnTitle" data-bw-id="btn-return-title" data-i18n="ui.menu.return_title" class="btn-secondary-iron" style="justify-content:center">Return to Title Screen</button>

@@ -36,6 +36,7 @@ export {
   renderWarCouncilHTML,
   renderGreatGatheringSummitHTML,
   renderTreatyDrafterHTML,
+  renderTimelapseModalHTML,
   renderWritDrafterHTML,
   renderAISettingsModalHTML,
   renderDilemmaModalHTML,
