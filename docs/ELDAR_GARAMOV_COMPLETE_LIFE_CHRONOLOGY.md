@@ -92,6 +92,12 @@ The Sealed Granary crisis occurred at age twenty-five. **Edrin Vask**, a travell
 
 The Boy-Scout courier was **Neris Tal**, aged fifteen; the event occurred when Eldar was twenty-four. Recruiter **Sivren Dask**, an Ashen intelligence courier-master, recruited and paid him. The file contained a cipher strip, two independent relay logs and a coded payment receipt. Neris received an advocate and a closed hearing under the martial compact. No coerced confession was used. The sentence was execution under the law then in force. Eldar later recorded regret that the law left too little room to distinguish a manipulated child from an adult recruiter.
 
+### The Unforgiven Mistake — survey, affected party and refusal
+
+The original survey's last certified line stated: “The lower crossing bears ordinary foot carriage while frost binds the bank; no finding is given for a thaw-softened bank under a full household party.” The survey did not guarantee the route after the first full thaw. Eldar nevertheless approved the transfer and misjudged the rate at which the crossing would fail.
+
+The seven-person household party suffered no fatalities. Three members required treatment for serious exposure, one pack mule was lost, and stored provisions were spoiled. The party was led by **Mara Venn**. After recovery and full assessed restitution, Mara declined Eldar's later attempt at reconciliation. Eldar respected her decision, did not retaliate, and did not treat restitution as a purchase of forgiveness.
+
 ## 9. Widow's Notch, Unanswered Call and family crisis
 
 At Widow's Notch, the operational alias **Veyr** belonged to **Captain Arven Dask**; **Salk** belonged to **Lieutenant Kerren Voss**. The sponsor was **Malvek Dast**, an Ashen Frontier Prefect seeking to test the Domain's response and seize frontier-register material. The evidence does not establish that the Ashen Emperor personally ordered the attack. The battle remains age twenty-four, nine hours, eleven Bannermen killed, twenty-two wounded, fourteen Wardens rescued, and Eldar's right-shoulder-lames wound.

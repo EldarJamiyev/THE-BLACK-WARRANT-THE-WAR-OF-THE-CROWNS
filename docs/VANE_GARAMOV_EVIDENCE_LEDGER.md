@@ -70,7 +70,7 @@ Other characters may know Vane as Eldar's grandfather or as an elder of the Hous
 
 Use him as a distinct, living family presence: patient but not passive, historically minded but not infallible, capable of disagreement without becoming an antagonist. He may advise Eldar, ask difficult questions or challenge an unsupported assumption. He cannot seize player agency, command troops, issue legal rulings or decide the campaign's outcome.
 
-## 7. Explicitly unresolved facts
+## 7. Closed authorial facts and scope boundaries
 
 The prior open questions are closed for this biography: Vane is seventy-four at Campaign Day 1, husband of Merelle Tollen, father of Roderan and a direct descendant of Othric in the line Othric → Vane → Roderan → Eldar. He remains a living House elder with no formal constitutional or military office. His two formal lessons remain the age-nine and age-fourteen episodes. Full lineage is in the Complete Life Chronology.
 
@@ -83,7 +83,7 @@ The prior open questions are closed for this biography: Vane is seventy-four at 
 5. Only the ninth-year and fourteenth-year lessons described here are established.
 6. Roderan's, Elira's and Serella's established roles remain unchanged.
 7. The High Court, not Vane, confirmed Eldar's succession after Roderan's death.
-8. No genealogy from Vane to Maelor is implied.
+8. Vane's place in the direct line is Othric → Vane → Roderan → Eldar, continuing back through Maelor as listed in the Complete Life Chronology.
 9. Private authorial facts are not automatically shared knowledge among NPCs.
 
 ## Related canon
