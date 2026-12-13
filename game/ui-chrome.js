@@ -6,7 +6,7 @@
 import { MAP_LENSES } from './map-renderer.js';
 import { storyCardBridge } from './story-card-bridge.js';
 import { renderHeraldicBannerHTML } from './heraldry.js';
-import { compute30DayForecast } from './economy.js';
+import { compute30DayForecast, computeSupplyWarningTier } from './economy.js';
 import { t, formatCanonicalNumber } from './i18n.js';
 
 export function esc(v) {
@@ -128,10 +128,25 @@ export function renderTopAlertRibbon(sim) {
 
   const grain = Math.round(s.economy?.grainStoresT || 0);
   const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter));
+  const supplyWarn = computeSupplyWarningTier(s.economy, s.logistics, Boolean(s.weather?.isWinter));
   const grainDays = forecast.daysUntilGrainDeficit !== null
     ? Math.max(0, Math.round(forecast.daysUntilGrainDeficit))
     : Math.max(0, Math.round(grain / Math.max(1, forecast.grossDailyGrainBurnT || 17)));
-  if (grainDays <= 35) {
+  if (supplyWarn.tier !== 'nominal') {
+    const labelByTier = {
+      attrition_0d: 'Supply Exhausted (0d)',
+      alert_5d: `Supply Alert (${supplyWarn.daysToGrainShortage ?? grainDays}d)`,
+      advisory_14d: `Supply Advisory (${supplyWarn.daysToGrainShortage ?? grainDays}d)`
+    };
+    pills.push({
+      severity: supplyWarn.tier === 'advisory_14d' ? 'warn' : 'critical',
+      icon: supplyWarn.tier === 'attrition_0d' ? '⚠' : '✦',
+      label: labelByTier[supplyWarn.tier] || `Grain ${grainDays}d`,
+      action: 'open-drawer-metric',
+      drawerTarget: 'trade',
+      extraClass: supplyWarn.tier === 'attrition_0d' ? 'alert-pill--pulse' : ''
+    });
+  } else if (grainDays <= 35) {
     pills.push({
       severity: grainDays <= 18 ? 'critical' : 'warn',
       icon: '✦',
@@ -198,7 +213,7 @@ export function renderTopAlertRibbon(sim) {
   }
 
   return pills.slice(0, 4).map(p => `
-    <button type="button" class="alert-pill alert-pill--${esc(p.severity)}" data-action="alert-jump"
+    <button type="button" class="alert-pill alert-pill--${esc(p.severity)}${p.extraClass ? ` ${esc(p.extraClass)}` : ''}" data-action="alert-jump"
       data-jump-kind="${esc(p.action)}"
       data-drawer-target="${esc(p.drawerTarget || '')}"
       data-node-target="${esc(p.nodeTarget || '')}"

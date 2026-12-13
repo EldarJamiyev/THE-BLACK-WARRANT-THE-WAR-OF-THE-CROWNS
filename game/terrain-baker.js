@@ -123,6 +123,15 @@ export const BATTLEFIELD_PLATE_PATHS = Object.freeze({
   frostwall_breach: './assets/battlefields/frostwall-breach.webp'
 });
 
+export const UNIT_SPRITE_PATHS = Object.freeze({
+  black_banner: './assets/sprites/units/black_banner.svg',
+  domain_wardens: './assets/sprites/units/domain_wardens.svg',
+  steppe_horse_archers: './assets/sprites/units/steppe_horse_archers.svg',
+  avarran_lancers: './assets/sprites/units/avarran_lancers.svg',
+  ordel_pikemen: './assets/sprites/units/ordel_pikemen.svg',
+  thornwald_vanguard: './assets/sprites/units/thornwald_vanguard.svg'
+});
+
 // Keyed by stable polity string ID (zero fragile positional assumptions)
 const POLITY_RGB_BY_ID = Object.freeze({
   garamov_domain: [208, 168, 88],  // burnished gold
@@ -207,6 +216,7 @@ export class TerrainChunkBaker {
     this.namedSeatSprites = {};
     this.propSprites = {};
     this.battlePlates = {};
+    this.unitSprites = {};
     this.reliefPlates = { 'relief-color': [], 'relief-shade': [] };
     this.hdReliefCache = new Map();
     this.hdMaxCached = 16;
@@ -331,6 +341,15 @@ export class TerrainChunkBaker {
       this.battlePlates[key] = img;
     }
 
+    for (const [key, url] of Object.entries(UNIT_SPRITE_PATHS)) {
+      pending++;
+      const img = new Image();
+      img.onload = onDone;
+      img.onerror = onDone;
+      img.src = url;
+      this.unitSprites[key] = img;
+    }
+
     for (const pass of ['relief-color', 'relief-shade']) {
       this.reliefPlates[pass] = [];
       for (let r = 0; r < RELIEF_PLATE_GRID.rows; r++) {
@@ -362,6 +381,12 @@ export class TerrainChunkBaker {
 
   getNamedSeatSprite(seatId) {
     const img = this.namedSeatSprites?.[seatId];
+    if (img && img.complete && img.naturalWidth > 0) return img;
+    return null;
+  }
+
+  getUnitSprite(archetypeId) {
+    const img = this.unitSprites?.[archetypeId];
     if (img && img.complete && img.naturalWidth > 0) return img;
     return null;
   }

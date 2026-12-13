@@ -396,6 +396,74 @@ export function computeSupplyWarningTier(economy, logistics, isWinter = false) {
 }
 
 /**
+ * Causal Emergency Winter Grain Procurement levers.
+ * Strictly grounded in market silver, Frostgate Exchange capacity, Elector Elsbeth barges, or livestock culling.
+ */
+export function executeEmergencyGrainOrder(economy, mode = 'frostgate_exchange', state = null) {
+  if (!economy) return { ok: false, message: 'Domain economy state unavailable.' };
+  const spotPrice = Number(economy.marketHistory?.goldmereGrainPrice || 8.5);
+  const spaceLeft = Math.max(0, Math.round((economy.grainCapacityT || 2600) - (economy.grainStoresT || 0) - (economy.pendingGrainImportsT || 0)));
+
+  if (mode === 'winter_herd_culling') {
+    if ((economy.fodderStoresT || 0) < 120) {
+      return { ok: false, message: 'Herd fodder stocks too low for winter culling triage.' };
+    }
+    const gainedT = Math.min(160, Math.max(40, Math.round((economy.grainCapacityT || 2600) - (economy.grainStoresT || 0))));
+    economy.fodderStoresT = Math.max(0, (economy.fodderStoresT || 0) - 180);
+    economy.grainStoresT = Math.min(economy.grainCapacityT || 2600, (economy.grainStoresT || 0) + gainedT);
+    for (const pop of (economy.pops || [])) {
+      if (pop.id === 'highland_pastoralists' || pop.id === 'tenant_farmers' || pop.id === 'domain_smallholders') {
+        pop.satisfaction = Math.max(15, (pop.satisfaction ?? 75) - 6);
+      }
+    }
+    return {
+      ok: true,
+      mode,
+      tonnesAdded: gainedT,
+      costSM: 0,
+      message: `Winter Herd Culling enacted: +${gainedT} t immediate provisions salted into Blackthorne Keep (-180 t fodder, -6 pastoral satisfaction).`
+    };
+  }
+
+  if (mode === 'elsbeth_barge') {
+    const elsbeth = (state?.politics?.electors || []).find(e => e.id === 'goldmere_elector');
+    const friendly = (elsbeth?.eldarSupport ?? 50) >= 55;
+    const tonnes = Math.min(450, Math.max(120, spaceLeft || 450));
+    const premium = friendly ? 1.08 : 1.28;
+    const costSM = Math.round(tonnes * spotPrice * premium);
+    if ((economy.treasurySM || 0) < costSM) {
+      return { ok: false, message: `Insufficient treasury (${Math.round(economy.treasurySM || 0).toLocaleString()} SM) for Elsbeth Emergency Barge (${costSM.toLocaleString()} SM).` };
+    }
+    applyTreasuryDelta(economy, -costSM);
+    economy.pendingGrainImportsT = (economy.pendingGrainImportsT || 0) + tonnes;
+    if (elsbeth) elsbeth.eldarSupport = Math.min(100, (elsbeth.eldarSupport || 50) + 2);
+    return {
+      ok: true,
+      mode,
+      tonnesQueued: tonnes,
+      costSM,
+      message: `Elsbeth Emergency River Barge chartered: +${tonnes} t queued via Goldmere river factors for ${costSM.toLocaleString()} SM (+2 Goldmere trade standing).`
+    };
+  }
+
+  // Default: frostgate_exchange
+  const tonnes = Math.min(240, Math.max(100, spaceLeft || 240));
+  const costSM = Math.round(tonnes * spotPrice * 1.15);
+  if ((economy.treasurySM || 0) < costSM) {
+    return { ok: false, message: `Insufficient treasury (${Math.round(economy.treasurySM || 0).toLocaleString()} SM) for Frostgate Exchange Charter (${costSM.toLocaleString()} SM).` };
+  }
+  applyTreasuryDelta(economy, -costSM);
+  economy.pendingGrainImportsT = (economy.pendingGrainImportsT || 0) + tonnes;
+  return {
+    ok: true,
+    mode: 'frostgate_exchange',
+    tonnesQueued: tonnes,
+    costSM,
+    message: `Frostgate Exchange Charter sealed: +${tonnes} t priority mountain grain queued for ${costSM.toLocaleString()} SM.`
+  };
+}
+
+/**
  * Pure, non-mutating budget projection calculation.
  * Used by both compute30DayForecast() (without mutating live state) and recalculateBudgetProjection().
  */

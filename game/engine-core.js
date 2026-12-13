@@ -38,6 +38,7 @@ import {
   tickEconomyWeekly,
   queueBuilding,
   orderGrainImport,
+  executeEmergencyGrainOrder,
   previewTradeConvoy,
   tickEconomyDaily,
   tickEconomyMonthly,
@@ -688,6 +689,18 @@ export class GameSimulation {
         if (res.ok) {
           this.logChronicle('Granary', res.message);
           this.awardSkillXp('logistics', 10);
+        }
+        break;
+      }
+
+      case 'EMERGENCY_GRAIN_PROCUREMENT': {
+        const res = executeEmergencyGrainOrder(s.economy, cmd.mode || 'frostgate_exchange', s);
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        if (res.ok) {
+          this.logChronicle('Granary', res.message);
+          this.awardSkillXp('logistics', 12);
+          recalculateBudgetProjection(s.economy, s.logistics);
         }
         break;
       }

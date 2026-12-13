@@ -1494,6 +1494,14 @@ class BlackWarrantApp {
           tonnes: Number(actEl.dataset.tonnes) || 350
         });
         this.renderDrawer();
+      } else if (action === 'emergency-grain') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({
+          type: 'EMERGENCY_GRAIN_PROCUREMENT',
+          mode: actEl.dataset.mode || 'frostgate_exchange'
+        });
+        this.refreshHUD();
+        this.renderDrawer();
       } else if (action === 'march-to-settlement') {
         audio.playClick();
         const targetId = actEl.dataset.id;
@@ -1903,17 +1911,33 @@ class BlackWarrantApp {
         this.showFeedback('Exported portable JSON chronicle file.');
       } else if (action === 'tutorial-prev') {
         audio.playClick();
-        this.sim.state.tutorialStep = Math.max(0, (this.sim.state.tutorialStep || 0) - 1);
+        this.onboarding?.previousBeat();
+        this.sim.state.tutorialStep = this.onboarding ? this.onboarding.index : Math.max(0, (this.sim.state.tutorialStep || 0) - 1);
         this.renderTutorial();
       } else if (action === 'tutorial-next') {
         audio.playClick();
-        this.sim.state.tutorialStep = this.sim.state.tutorialStep >= TUTORIAL_STEPS.length - 1 ? -1 : this.sim.state.tutorialStep + 1;
+        const nextBeat = this.onboarding?.completeCurrentBeat('manual_next');
+        this.sim.state.tutorialStep = nextBeat ? this.onboarding.index : -1;
         this.renderTutorial();
-      } else if (action === 'tutorial-show-me') {
+      } else if (action === 'tutorial-show-me' || action === 'onboarding-cta') {
         audio.playClick();
-        const stepObj = TUTORIAL_STEPS[this.sim.state.tutorialStep] || TUTORIAL_STEPS[0];
-        if (stepObj?.showMeDrawer) {
-          this.openDrawer(stepObj.showMeDrawer);
+        const cta = actEl.dataset.cta || this.onboarding?.getCurrentBeat()?.ctaAction || '';
+        if (cta === 'focus_frostgate') {
+          this.entityNav?.focusLocation('frostgate', { openLocationDossier: true });
+          this.notifyOnboardingAction('inspect_settlement_or_pan');
+        } else if (cta === 'open_military') {
+          this.openDrawer('military');
+        } else if (cta === 'parley_vane') {
+          this.openParleyStage('vane_garamov');
+        } else if (cta === 'open_drill') {
+          this.openBattleTable('greybridge_crossing', 'greybridge');
+        } else if (cta === 'seal_save') {
+          await this.quickSave();
+          this.sim.state.meta.paused = false;
+          this.refreshClockUI();
+        } else {
+          const beat = this.onboarding?.getCurrentBeat();
+          if (beat?.drawerTarget) this.openDrawer(beat.drawerTarget);
         }
       } else if (action === 'tutorial-toggle-collapse') {
         audio.playClick();
@@ -1921,12 +1945,14 @@ class BlackWarrantApp {
         this.renderTutorial();
       } else if (action === 'tutorial-dismiss') {
         audio.playClick();
+        this.onboarding?.skip();
         this.sim.state.tutorialStep = -1;
         this.tutorialCollapsed = false;
         this.renderTutorial();
       } else if (action === 'tutorial-resume') {
         audio.playClick();
         this.sim.state.meta.paused = true;
+        this.onboarding?.start();
         this.sim.state.tutorialStep = 0;
         this.refreshClockUI();
         this.renderTutorial();
@@ -2435,6 +2461,9 @@ class BlackWarrantApp {
     this.renderDrawer();
     const drawerBody = document.getElementById('drawerBody');
     if (drawerBody) drawerBody.scrollTop = 0;
+    if (id === 'military' || id === 'trade' || id === 'budget' || id === 'production') {
+      this.notifyOnboardingAction('open_economy_or_military');
+    }
   }
 
   closeDrawer() {
@@ -2497,6 +2526,7 @@ class BlackWarrantApp {
   openParleyStage(charId) {
     this.activeSettlement = null;
     this.activeParley = this.roleplay.openParley(charId);
+    this.notifyOnboardingAction('open_parley');
     this.activeStance = 'sovereign_law';
     audio.playContextualMusic({ characterId: charId, polityId: this.activeParley?.character?.polityId });
     audio.startAmbience('great-hall-hearth');
@@ -2931,6 +2961,8 @@ class BlackWarrantApp {
     const plateKey = this.activeBattle.scenario.terrainType || this.activeBattle.scenario.baseScenarioId || scenarioId;
     const plateImg = this.mapRenderer?.terrainBaker?.getBattlefieldPlate?.(plateKey) || null;
     if (plateImg) this.activeBattle.setBackdropImage(plateImg);
+    this.activeBattle.setUnitSpriteLookup(archId => this.mapRenderer?.terrainBaker?.getUnitSprite?.(archId) || null);
+    this.notifyOnboardingAction('open_battle_or_advance');
 
     const backdrop = document.getElementById('battleModalBackdrop');
     backdrop.classList.add('open');
@@ -3156,6 +3188,7 @@ class BlackWarrantApp {
     if (res?.ok) {
       telemetry.trackEvent(TELEMETRY_EVENTS.SAVE_COMPLETED, { slot: 'autosave', backend: res.backend });
       this.showFeedback(`Quick-saved chronicle (${res.backend}).`);
+      this.notifyOnboardingAction('quick_save');
     } else {
       telemetry.trackEvent(TELEMETRY_EVENTS.SAVE_FAILED, { slot: 'autosave' });
       this.showFeedback(res?.error || 'Quick-save failed: storage backend unavailable.');
@@ -3215,25 +3248,44 @@ class BlackWarrantApp {
     this.feedbackTimer = setTimeout(() => el.classList.remove('show'), 4200);
   }
 
+  notifyOnboardingAction(actionName) {
+    if (!this.onboarding || this.sim.state.tutorialStep < 0) return false;
+    const advanced = this.onboarding.notifyPlayerAction(actionName);
+    if (advanced) {
+      const next = this.onboarding.getCurrentBeat();
+      this.sim.state.tutorialStep = next ? this.onboarding.index : -1;
+      this.renderTutorial();
+    }
+    return advanced;
+  }
+
   renderTutorial() {
     const box = document.getElementById('tutorialToast');
     if (!box) return;
     const step = this.sim.state.tutorialStep;
-    if (step < 0 || step >= TUTORIAL_STEPS.length) {
+    if (step < 0 || step >= DAWN_WATCH_BEATS.length || this.onboarding?.skipped || this.onboarding?.finished) {
       box.style.display = 'none';
       box.classList.remove('is-collapsed');
       return;
     }
-    const t = TUTORIAL_STEPS[step];
+    if (this.onboarding && this.onboarding.index !== step) {
+      this.onboarding.index = Math.max(0, Math.min(DAWN_WATCH_BEATS.length - 1, step));
+    }
+    const beat = this.onboarding?.getCurrentBeat() || DAWN_WATCH_BEATS[step];
+    if (!beat) {
+      box.style.display = 'none';
+      return;
+    }
     const guidanceLevel = this.sim.state.meta?.guidanceLevel || 'standard';
     box.style.display = 'block';
+    box.dataset.beatId = beat.id;
     box.classList.toggle('is-collapsed', Boolean(this.tutorialCollapsed));
     if (this.tutorialCollapsed) {
       box.innerHTML = `
         <div class="tutorial-pill-row">
           <button type="button" class="tutorial-pill-expand" data-action="tutorial-toggle-collapse" aria-expanded="false">
             <span class="tutorial-pill-sigil">✦</span>
-            <span>Morning Ledger · Step ${step + 1}/${TUTORIAL_STEPS.length}</span>
+            <span>Dawn Watch · Beat ${beat.step}/${DAWN_WATCH_BEATS.length}</span>
             <span class="tutorial-pill-cta">Expand ↗</span>
           </button>
           <button type="button" class="tutorial-pill-close" data-action="tutorial-dismiss" title="Dismiss guide" aria-label="Dismiss guide">×</button>
@@ -3241,25 +3293,29 @@ class BlackWarrantApp {
       `;
       return;
     }
+    const pipsHtml = DAWN_WATCH_BEATS.map((b, i) => {
+      const cls = i < step ? 'done' : (i === step ? 'active' : 'pending');
+      return `<span class="dawn-pip dawn-pip--${cls}" title="${b.title}"></span>`;
+    }).join('');
     box.innerHTML = `
       <div class="tutorial-toast-head">
-        <h4>${t.title}</h4>
+        <div>
+          <h4>${beat.title}</h4>
+          <div class="dawn-pip-row" aria-label="Dawn Watch progress ${beat.step} of ${DAWN_WATCH_BEATS.length}">${pipsHtml}</div>
+        </div>
         <button type="button" class="tutorial-collapse-btn" data-action="tutorial-toggle-collapse" aria-expanded="true" title="Minimize into compact pill">− Minimize</button>
       </div>
-      <p>${t.text}</p>
+      <p>${beat.summary}</p>
       ${guidanceLevel !== 'expert' ? `
-        <div style="font-size:11.5px;color:#d6ceb8;margin:6px 0 8px;display:flex;flex-direction:column;gap:3px;border-left:2px solid var(--gold);padding-left:8px">
-          ${t.whatIsThis ? `<div><strong>What is this?</strong> ${t.whatIsThis}</div>` : ''}
-          ${t.whyItMatters ? `<div><strong>Why it matters:</strong> ${t.whyItMatters}</div>` : ''}
-          ${t.whatCanIDo ? `<div><strong>What can I do here?</strong> ${t.whatCanIDo}</div>` : ''}
-          ${t.whatMightHappen ? `<div><strong>What might happen:</strong> ${t.whatMightHappen}</div>` : ''}
+        <div style="font-size:11px;color:#cfc5ad;margin:4px 0 8px;border-left:2px solid var(--gold);padding-left:8px">
+          Adaptive trigger: completes automatically when you perform this watch duty, or press <strong>${beat.ctaLabel}</strong> below.
         </div>
       ` : ''}
       <div class="action-row" style="margin-top:0;flex-wrap:wrap;gap:6px">
         ${step > 0 ? `<button type="button" class="cmd-btn" data-action="tutorial-prev">← Back</button>` : ''}
-        ${t.showMeDrawer ? `<button type="button" class="cmd-btn" data-action="tutorial-show-me">Show Me</button>` : ''}
-        <button type="button" class="cmd-btn gold" data-action="tutorial-next">${step === TUTORIAL_STEPS.length - 1 ? 'Finish Guide' : 'Next Step →'}</button>
-        <button type="button" class="cmd-btn" data-action="tutorial-dismiss">Explore Freely</button>
+        <button type="button" class="cmd-btn gold" data-action="onboarding-cta" data-cta="${beat.ctaAction}">${beat.ctaLabel}</button>
+        <button type="button" class="cmd-btn" data-action="tutorial-next">${step === DAWN_WATCH_BEATS.length - 1 ? 'Finish Guide' : 'Next Beat →'}</button>
+        <button type="button" class="cmd-btn" data-action="tutorial-dismiss">Skip Guide</button>
       </div>
     `;
   }

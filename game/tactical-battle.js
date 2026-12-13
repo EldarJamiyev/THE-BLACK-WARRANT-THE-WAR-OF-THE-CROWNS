@@ -190,6 +190,46 @@ export function buildBattleTerrainElevationCover(terrainType) {
   return { elevation, cover };
 }
 
+export const UNIT_SPRITE_STATES = Object.freeze([
+  'idle',
+  'march',
+  'shieldwall',
+  'attack',
+  'wounded',
+  'routed'
+]);
+
+/**
+ * Resolve a tactical division's baked 6-state unit sprite sheet archetype.
+ */
+export function resolveUnitSpriteArchetype(unit, polityId = 'black_banner') {
+  if (!unit) return 'black_banner';
+  if (unit.side === 'player') {
+    return unit.type === 'archers' ? 'domain_wardens' : 'black_banner';
+  }
+  const pol = String(polityId || '').toLowerCase();
+  if (pol === 'steppe' || unit.type === 'archers') return 'steppe_horse_archers';
+  if (pol === 'avarran' || unit.type === 'cavalry') return 'avarran_lancers';
+  if (pol === 'ordel' || unit.type === 'infantry') return 'ordel_pikemen';
+  if (pol === 'thornwald' || pol === 'garam' || unit.type === 'heavy_infantry') return 'thornwald_vanguard';
+  return 'ordel_pikemen';
+}
+
+/**
+ * Resolve the active frame index [0..5] in the 384x64 (6x64px) unit sprite sheet.
+ */
+export function resolveUnitSpriteState(unit) {
+  if (!unit) return { state: 'idle', frameIndex: 0 };
+  if (unit.routed || unit.men <= 0) return { state: 'routed', frameIndex: 5 };
+  const hpRatio = unit.maxMen > 0 ? unit.men / unit.maxMen : 1;
+  if ((unit.hitFlash || 0) > 0 || hpRatio < 0.42) return { state: 'wounded', frameIndex: 4 };
+  if ((unit.attackCooldown || 0) > 0.35 || (unit.rangedCooldown || 0) > 1.35) return { state: 'attack', frameIndex: 3 };
+  if (unit.formation === 'shieldwall' || (unit.bracedSec || 0) > 0) return { state: 'shieldwall', frameIndex: 2 };
+  const moving = Math.hypot((unit.targetX ?? unit.x) - unit.x, (unit.targetY ?? unit.y) - unit.y) > 8;
+  if (moving) return { state: 'march', frameIndex: 1 };
+  return { state: 'idle', frameIndex: 0 };
+}
+
 /**
  * Compute grounded high-ground & cover combat modifiers (strictly non-supernatural).
  */
@@ -197,7 +237,14 @@ export function computeTerrainCombatModifiers(attackerElev = 1.0, targetElev = 1
   const delta = Number(attackerElev) - Number(targetElev);
   const highGroundBonus = delta >= 0.75 ? 1.15 : (delta <= -0.75 ? 0.90 : 1.0);
   const coverMissileMult = Math.max(0.55, 1.0 - Math.max(0, Math.min(0.45, Number(targetCover) || 0)));
-  return { highGroundBonus, coverMissileMult };
+  return {
+    highGroundBonus,
+    coverMissileMult,
+    meleeDamageMult: highGroundBonus,
+    missileDamageMult: Number((highGroundBonus * coverMissileMult).toFixed(4)),
+    highGround: highGroundBonus > 1.0,
+    coverActive: coverMissileMult < 1.0
+  };
 }
 
 export const TERRAIN_TO_SCENARIO_ID = Object.freeze({
@@ -348,6 +395,8 @@ export class TacticalBattleEngine {
     this.paused = false;
     this.showRadar = false;
     this.useNatoSymbols = false;
+    this.unitSpriteLookup = typeof options.unitSpriteLookup === 'function' ? options.unitSpriteLookup : null;
+    this._terrainCalloutCooldown = {};
     this.selectedDivision = 0;
     this.selectedUnitIds = null;
     this.marqueeRect = null;
@@ -946,6 +995,10 @@ export class TacticalBattleEngine {
     this.battlePlateImg = img || null;
   }
 
+  setUnitSpriteLookup(fn) {
+    this.unitSpriteLookup = typeof fn === 'function' ? fn : null;
+  }
+
   getAbilityStates() {
     return Object.values(this.abilities).map(a => ({ ...a, ready: a.cd <= 0.01 }));
   }
@@ -1249,11 +1302,23 @@ export class TacticalBattleEngine {
         }
         const targetForm = FORMATIONS[nearest.formation] || FORMATIONS.close;
         const dodge = targetForm.rangedDodge || 0;
-        const coverMult = this.getTileAt(nearest.x, nearest.y) === 5 ? 0.72 : 1.0;
+        const terrainMods = computeTerrainCombatModifiers(
+          this.getElevationAt(u.x, u.y),
+          this.getElevationAt(nearest.x, nearest.y),
+          this.getCoverAt(nearest.x, nearest.y)
+        );
         const windAccMult = Math.max(0.55, 1 - windPen * 0.45);
         const staminaAccMult = 0.75 + 0.25 * ((u.stamina ?? 100) / 100);
-        const rawKills = Math.max(1, Math.round((u.men * 0.045 * (u.attack / Math.max(8, nearest.defense))) * (1 - dodge) * coverMult * windAccMult * staminaAccMult));
+        const rawKills = Math.max(1, Math.round((u.men * 0.045 * (u.attack / Math.max(8, nearest.defense))) * (1 - dodge) * terrainMods.missileDamageMult * windAccMult * staminaAccMult));
         this.applyCasualties(nearest, rawKills, u.side === 'player');
+        const nowSec = this.elapsedSec || 0;
+        if (terrainMods.highGround && (nowSec - (this._terrainCalloutCooldown[u.id] ?? -9)) >= 3.0) {
+          this._terrainCalloutCooldown[u.id] = nowSec;
+          this.spawnParticle(u.x, u.y - 34, 0, -22, '#f3d284', 0.85, 'callout', { text: 'HIGH GROUND +15%' });
+        } else if (terrainMods.coverActive && (nowSec - (this._terrainCalloutCooldown[nearest.id] ?? -9)) >= 3.0) {
+          this._terrainCalloutCooldown[nearest.id] = nowSec;
+          this.spawnParticle(nearest.x, nearest.y - 34, 0, -22, '#8ed3a8', 0.85, 'callout', { text: 'COVER -30%' });
+        }
         this.emitBattleSound('volley');
         this.spawnParticle(u.x, u.y, 0, 0, '#f3e1b6', 0.55, 'volley_arc', {
           sx: u.x, sy: u.y, tx: nearest.x, ty: nearest.y
@@ -1296,10 +1361,20 @@ export class TacticalBattleEngine {
           this.spawnParticle(nearest.x, nearest.y - 34, 0, -22, '#f1dfb2', 0.75, 'callout', { text: 'FLANKED!' });
         }
 
-        const effectiveAtk = u.attack * myForm.chargeMult * staminaMult * antiCavBonus * cavChargeBonus * wedgeAtk * flankMult;
+        const terrainMods = computeTerrainCombatModifiers(
+          this.getElevationAt(u.x, u.y),
+          this.getElevationAt(nearest.x, nearest.y),
+          this.getCoverAt(nearest.x, nearest.y)
+        );
+        const effectiveAtk = u.attack * myForm.chargeMult * staminaMult * antiCavBonus * cavChargeBonus * wedgeAtk * flankMult * terrainMods.meleeDamageMult;
         const effectiveDef = Math.max(8, nearest.defense * enForm.defenseMult * bracedDef * targetTerrainDef);
         const kills = Math.max(1, Math.round((u.men * 0.048) * (effectiveAtk / effectiveDef)));
         this.applyCasualties(nearest, kills, u.side === 'player', extraMoraleShock);
+        const nowMeleeSec = this.elapsedSec || 0;
+        if (terrainMods.highGround && (nowMeleeSec - (this._terrainCalloutCooldown[u.id] ?? -9)) >= 3.0) {
+          this._terrainCalloutCooldown[u.id] = nowMeleeSec;
+          this.spawnParticle(u.x, u.y - 36, 0, -22, '#f3d284', 0.85, 'callout', { text: 'HIGH GROUND +15%' });
+        }
         this.emitBattleSound(cavChargeBonus > 1.15 ? 'charge' : 'clash');
         this.hitstop = 0.032;
         this.shakeTrauma = Math.min(0.65, this.shakeTrauma + 0.22);
@@ -1868,7 +1943,19 @@ export class TacticalBattleEngine {
           ctx.stroke();
         }
       } else {
-        this.drawMicroSoldiers(ctx, u, form, strokeBase);
+        const spriteArch = resolveUnitSpriteArchetype(u, u.side === 'player' ? this.playerPolityId : this.enemyPolityId);
+        const spriteImg = this.unitSpriteLookup ? this.unitSpriteLookup(spriteArch) : null;
+        if (spriteImg && spriteImg.complete && spriteImg.naturalWidth >= 384) {
+          const { state, frameIndex } = resolveUnitSpriteState(u);
+          const bob = (state === 'march' || state === 'attack') ? Math.sin(this.elapsedSec * 9.5 + u.division) * 1.8 : 0;
+          const sprSize = Math.max(30, Math.min(form.w, form.h) * 0.96);
+          ctx.save();
+          ctx.rotate(-u.facing);
+          ctx.drawImage(spriteImg, frameIndex * 64, 0, 64, 64, -sprSize * 0.5, -sprSize * 0.5 + bob, sprSize, sprSize);
+          ctx.restore();
+        } else {
+          this.drawMicroSoldiers(ctx, u, form, strokeBase);
+        }
       }
       ctx.restore();
 

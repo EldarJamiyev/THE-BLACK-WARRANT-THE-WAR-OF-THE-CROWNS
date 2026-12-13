@@ -4820,4 +4820,39 @@ a:focus-visible {
   }
 }
 
+/* Phase 4.1: Dawn Watch Progress Pips & Critical Supply Pulse */
+.dawn-pip-row {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.dawn-pip {
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background-color 180ms ease;
+}
+
+.dawn-pip--done {
+  background: var(--emerald, #57b278);
+}
+
+.dawn-pip--active {
+  background: var(--gold-bright, #e5c67e);
+  box-shadow: 0 0 6px rgba(229, 198, 126, 0.45);
+}
+
+@keyframes bwAlertPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(226, 90, 94, 0.45); }
+  50% { box-shadow: 0 0 0 5px rgba(226, 90, 94, 0); }
+}
+
+.alert-pill--pulse {
+  animation: bwAlertPulse 1.8s ease-in-out infinite;
+  border-color: #e25a5e;
+}
+
+
 

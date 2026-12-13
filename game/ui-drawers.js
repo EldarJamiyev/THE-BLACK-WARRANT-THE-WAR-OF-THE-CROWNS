@@ -24,7 +24,8 @@ import {
 } from './canon-data.js';
 import { REGIONAL_LEADERS_12 } from './npc-dossiers.js';
 import { OUTFITS } from './logistics.js';
-import { BUILDING_CATALOG, CONVOY_CHARTER_TARGETS, previewTradeConvoy, getTotalDomainPopulation, compute30DayForecast, computeReservistLaborPenalty } from './economy.js';
+import { BUILDING_CATALOG, CONVOY_CHARTER_TARGETS, previewTradeConvoy, getTotalDomainPopulation, compute30DayForecast, computeReservistLaborPenalty, computeSupplyWarningTier } from './economy.js';
+import { computeAllElectorBreakdowns } from './political-registry.js';
 
 function renderBasketSparklineSVG(history = [], strokeCol = '#d4b36e') {
   const pts = Array.isArray(history) && history.length ? history : [1];
@@ -615,6 +616,14 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>Winter Granary & Frostgate Exchange Yard</h3>
         ${(() => {
           const fc = compute30DayForecast(eco, log, Boolean(s.weather?.isWinter));
+          const warn = computeSupplyWarningTier(eco, log, Boolean(s.weather?.isWinter));
+          const warnColors = {
+            nominal: { border: 'rgba(87,178,120,0.38)', bg: '#0c1614', text: '#8ed3a8', label: 'NOMINAL SUPPLY RUNWAY' },
+            advisory_14d: { border: 'rgba(212,179,110,0.65)', bg: '#18140c', text: '#f0cf88', label: '14-DAY SUPPLY ADVISORY' },
+            alert_5d: { border: 'rgba(214,95,95,0.75)', bg: '#1d1012', text: '#f09496', label: '5-DAY CRITICAL SUPPLY ALERT' },
+            attrition_0d: { border: '#e25a5e', bg: '#261013', text: '#ff9fa2', label: '0-DAY GRANARY EXHAUSTION — ACTIVE ATTRITION' }
+          };
+          const wc = warnColors[warn.tier] || warnColors.nominal;
           const roadOk = fc.corridorFlowPct >= 65;
           const spaceLeft = Math.max(0, Math.round(eco.grainCapacityT - eco.grainStoresT));
           const pendingT = Math.round(eco.pendingGrainImportsT || 0);
@@ -622,6 +631,21 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           const allGrainBlocked = grainRoutes.length > 0 && grainRoutes.every(r => r.status === 'blockaded' || (r.currentFlowRatio ?? 1) <= 0.15);
           const est350Cost = Math.round((allGrainBlocked ? 120 : 350) * eco.marketHistory.goldmereGrainPrice * (allGrainBlocked ? 1.65 : 1));
           return `
+            <div style="padding:8px 9px;margin-bottom:8px;background:${wc.bg};border:1px solid ${wc.border};border-radius:5px;font-size:11.5px" data-testid="supply-warning-banner" data-tier="${esc(warn.tier)}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+                <strong style="color:${wc.text};font-size:10.5px;text-transform:uppercase;letter-spacing:0.04em">${esc(wc.label)}</strong>
+                <span class="tabular" style="font-size:11px;color:${wc.text}">Fodder ${warn.fodderDaysRemaining}d · Flow ${warn.corridorFlowPct}%</span>
+              </div>
+              ${warn.reasons.length
+                ? `<ul style="margin:0 0 6px;padding-left:15px;color:#e8dfc8;font-size:11px">${warn.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`
+                : `<div style="font-size:11px;color:var(--ink-muted);margin-bottom:6px">Granaries, fodder, baggage carts, and Frostgate corridors operating within safe winter margins.</div>`
+              }
+              <div class="action-row" style="margin:0;gap:5px;flex-wrap:wrap">
+                <button type="button" class="cmd-btn gold" style="font-size:11px;padding:4px 8px" data-action="emergency-grain" data-mode="frostgate_exchange">Frostgate Exchange Charter (+240 t)</button>
+                <button type="button" class="cmd-btn" style="font-size:11px;padding:4px 8px" data-action="emergency-grain" data-mode="elsbeth_barge">Elsbeth River Barge (+450 t)</button>
+                <button type="button" class="cmd-btn" style="font-size:11px;padding:4px 8px" data-action="emergency-grain" data-mode="winter_herd_culling">Winter Herd Culling (+160 t)</button>
+              </div>
+            </div>
             <div style="padding:7px 8px;margin-bottom:8px;background:#0e121a;border:1px solid ${allGrainBlocked ? '#a14348' : 'rgba(212,179,110,0.28)'};border-radius:4px;font-size:11px" data-testid="supply-chain-custody">
               <strong style="display:block;color:var(--gold);font-size:10px;text-transform:uppercase;margin-bottom:3px">Supply Chain-of-Custody</strong>
               Treasury ${(eco.treasurySM || 0) >= 6000 ? '✓' : '⚠'} → Carts ${fc.effectiveCartsDay}/day → Corridors ${fc.corridorFlowPct}% ${roadOk ? '✓' : '⚠ Strained'} → Granary Space ${spaceLeft.toLocaleString()} t free${pendingT > 0 ? ` · <strong>${pendingT.toLocaleString()} t in transit</strong>` : ''}
@@ -794,25 +818,50 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           </div>
           <small style="color:var(--ink-muted)">Requires Elector Support ≥ 70% AND Domain Legitimacy ≥ 70%. Convoys, Grain Charters &amp; Embassies swing hesitant seats.</small>
         </div>
-        ${s.politics.electors.map(e => {
+        ${(() => {
+          const institutionalQuorum = computeAllElectorBreakdowns(s);
+          const instById = new Map(institutionalQuorum.electors.map(item => [item.id, item]));
+          return s.politics.electors.map(e => {
           const electorChar = CANON_CHARACTERS.find(c => c.id === e.characterId);
           const electorPolityId = electorChar?.polityId || 'valedorn';
           const breakdown = computeElectorDecisionBreakdown(s, e.id);
+          const inst = instById.get(e.id);
+          const supportPct = Math.max(0, Math.min(100, Math.round(inst?.support ?? e.eldarSupport ?? 0)));
+          const legitOk = (inst?.domainLegitimacy ?? 75) >= (inst?.legitimacyGate ?? 70);
+          const recLever = inst?.topBlockers?.length
+            ? (e.id === 'goldmere_elector' || e.id === 'ironvale_elector' ? 'grain_charter' : (e.id === 'northern_marches' || e.id === 'western_houses' ? 'pact' : 'embassy'))
+            : 'embassy';
           return `
-          <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:6px">
+          <div style="padding:8px;background:#10141c;border:1px solid ${inst?.isPledged ? 'rgba(87,178,120,0.45)' : 'var(--border-hairline)'};border-radius:5px;margin-bottom:6px" data-testid="elector-institutional-card" data-elector-id="${esc(e.id)}">
             <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
               ${electorChar ? `<div class="portrait-list-thumb">${getCharacterPortraitMarkup(electorChar, 'portrait-thumb')}</div>` : ''}
               <div style="flex:1;min-width:0">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
                   <strong style="font-size:12px;color:var(--gold-bright)">${esc(e.name)}</strong>
                   <span class="tabular" style="font-size:11px;color:${e.leaning === 'eldar_garamov' ? 'var(--emerald)' : 'var(--ink-muted)'}">
-                    ${breakdown ? esc(breakdown.currentLeaning) : esc(e.leaning.replace(/_/g, ' '))} (${e.eldarSupport}%${breakdown && breakdown.pointsToFlip > 0 ? ` · needs +${breakdown.pointsToFlip}%` : ''})
+                    ${breakdown ? esc(breakdown.currentLeaning) : esc(e.leaning.replace(/_/g, ' '))} (${supportPct}%${breakdown && breakdown.pointsToFlip > 0 ? ` · needs +${breakdown.pointsToFlip}%` : ''})
                   </span>
                 </div>
                 <small style="display:block;color:var(--ink-muted)">${esc(e.holder)}</small>
+                ${inst ? `<span style="display:inline-block;margin-top:3px;padding:1px 6px;border-radius:3px;background:rgba(212,179,110,0.12);border:1px solid rgba(212,179,110,0.28);color:var(--gold-bright);font-size:10px">${esc(inst.priorityDomain)}</span>` : ''}
               </div>
               ${renderHeraldicBannerHTML(electorPolityId, { size: 'sm' })}
             </div>
+            ${inst ? `
+              <div style="margin-bottom:6px;padding:5px 7px;background:#0b0f16;border:1px solid rgba(255,255,255,0.06);border-radius:4px;font-size:10.5px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+                  <span style="color:var(--ink-muted)">Seal Support Threshold</span>
+                  <strong class="tabular" style="color:${supportPct >= 70 ? 'var(--emerald)' : 'var(--gold-bright)'}">${supportPct} / 70 · Legitimacy ${legitOk ? '✓' : '🔒 <70'}</strong>
+                </div>
+                <div style="height:5px;background:#1a2130;border-radius:3px;overflow:hidden;margin-bottom:5px">
+                  <div style="height:100%;width:${Math.min(100, Math.round((supportPct / 70) * 100))}%;background:${supportPct >= 70 ? '#57b278' : '#d4b36e'}"></div>
+                </div>
+                ${inst.topBlockers.length
+                  ? `<div style="color:#e69b8a;line-height:1.35"><strong>Why Not Pledged:</strong> ${inst.topBlockers.map(b => esc(b)).join(' · ')}</div>`
+                  : `<div style="color:#8ed3a8"><strong>Authenticated Alignment:</strong> Seal criteria satisfied for the Great Gathering roll call.</div>`
+                }
+              </div>
+            ` : ''}
             ${breakdown ? `
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;font-size:10.5px;color:var(--ink-muted);padding:5px 6px;margin-bottom:6px;background:#0c1017;border-radius:4px">
                 ${breakdown.factors.map(f => `<div style="display:flex;justify-content:space-between"><span>${esc(f.label)}</span><strong class="tabular" style="color:var(--ink)">${f.score}/${f.max}</strong></div>`).join('')}
@@ -823,13 +872,14 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
               </div>
             ` : ''}
             <div class="action-row" style="margin-top:0;gap:5px;flex-wrap:wrap">
-              <button type="button" class="cmd-btn" data-action="court-elector" data-id="${e.id}" data-lever="embassy">Embassy (1,200 SM · +10)</button>
-              <button type="button" class="cmd-btn" data-action="court-elector" data-id="${e.id}" data-lever="grain_charter">Grain Charter (-80 t · +6)</button>
-              <button type="button" class="cmd-btn" data-action="court-elector" data-id="${e.id}" data-lever="pact">Security Pact (850 SM · +7)</button>
+              <button type="button" class="cmd-btn ${recLever === 'embassy' ? 'gold' : ''}" data-action="court-elector" data-id="${e.id}" data-lever="embassy">Embassy (1,200 SM · +10)</button>
+              <button type="button" class="cmd-btn ${recLever === 'grain_charter' ? 'gold' : ''}" data-action="court-elector" data-id="${e.id}" data-lever="grain_charter">Grain Charter (-80 t · +6)</button>
+              <button type="button" class="cmd-btn ${recLever === 'pact' ? 'gold' : ''}" data-action="court-elector" data-id="${e.id}" data-lever="pact">Security Pact (850 SM · +7)</button>
               <button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${e.characterId}">Parley</button>
             </div>
           </div>`;
-        }).join('')}
+        }).join('');
+        })()}
       </div>
       <div class="drawer-section">
         <h3>Valedorn Court, Claimants &amp; Continental Figures</h3>
