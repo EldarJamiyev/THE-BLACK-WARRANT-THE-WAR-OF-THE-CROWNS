@@ -45,7 +45,7 @@ He also learned that a family could be loving without always being easy. Roderan
 
 His first fears were not grand. They were practical and private: the sound of a warning bell before he understood the report; the thought that a gate might fail while men were still beneath it; the sudden knowledge that an adult could look at a map and still be wrong about the weather. He feared being too young to help. He feared that an answer spoken too quickly might cause work to be done in the wrong place. He learned to be quiet long enough to discover what he did not know.
 
-The record does not give a verified birth date or a complete birth narrative. This manuscript does not invent a medical crisis, a prophecy, or a dramatic scene of infancy to make the chronology appear more certain than it is. His early years are established through the world and family that raised him, and through the scenes now written to develop that childhood. The beginning of a life does not need a false miracle to matter.
+Eldar's birth is fixed to the seventeenth day of First Thaw in the East Family Chamber at Blackthorne Keep. Labour lasted approximately sixteen hours; Dema Holl and Alwen Rusk assisted; Elira and the child survived without lasting injury. This was a difficult human birth, not a prophecy or supernatural event.
 
 At the Frostgate Watershed, Roderan began teaching him that the land itself was a record. Water descended through channels older than any living steward. Snowmelt filled the streams, but not at the same rate on every slope. A small change in the upper catchment could become a large problem below. A path that looked safe under a clear sky could become a chute of ice after sunset. Frostgate was not merely a place on a map; it was the point where terrain, trade, water and defence met.
 
@@ -343,7 +343,7 @@ Eldar reached out privately to someone he had trusted and asked them to stand wi
 
 At the bedside, there was no order he could give that would make the fever break. His military training could not make a body obey. His strategic intelligence could not create certainty. The stores could be counted, the infirmary audited and the guards rotated, but none of those actions could bargain with the illness.
 
-Elira died at twenty-seven following prolonged fever and lung sickness. There is no canonical evidence of poisoning or assassination. Her death is not connected to the incomplete Confessor of Graveglass report or the separate allegation about Blackthorne Well. The unanswered call remains unexplained.
+Elira died at twenty-seven following prolonged fever and lung sickness. There is no canonical evidence of poisoning or assassination. Her death is not connected to the incomplete Confessor of Graveglass report or the separate allegation about Blackthorne Well. The unanswered call was sent to Ser Caldus Verne; a blizzard closed the East Ridge relay, and the recovered note later confirmed there was no deliberate refusal.
 
 The Family Vault was sealed. In the morning, Eldar returned to the granaries and infirmary accounts. The act was not proof that he had mastered grief. It was proof that the living still needed what the dead had taught him to protect.
 
@@ -400,7 +400,7 @@ The command relationships around Eldar matured through responsibilities rather t
 
 Their roles were not interchangeable. Eldar could be the centre of command without requiring every useful person to become an echo of him. A leader who wanted only agreement would eventually receive it at the cost of truth. A leader who could hear disagreement and decide without humiliating the person who had offered it made his authority stronger.
 
-At thirty-one, Eldar married Aliya Jamiyeva. The first meeting remains unresolved and is not invented in this chronicle. Their marriage is not introduced as a reward for suffering or a cure for grief. Aliya entered the life of the Domain with her own identity and judgment. She kept her name. She was not a decorative bride placed beside a famous commander.
+At thirty-one, Eldar married Aliya Jamiyeva. The first meeting is fixed at age twenty-nine at Frostgate Outer Hall, where Aliya represented a merchant-caravan consortium and corrected a duplicated cargo/toll receipt. Their marriage is not introduced as a reward for suffering or a cure for grief. Aliya entered the life of the Domain with her own identity and judgment. She kept her name. She was not a decorative bride placed beside a famous commander.
 
 The marriage brought a different form of intimacy into Blackthorne Keep. Aliya saw how the household changed when Eldar came back from the yard or council. She could tell when the right shoulder had stiffened in the damp. She knew that his stillness after a report did not always mean he had accepted its conclusion. She did not treat him as a statue that needed admiration. She asked whether he had eaten, whether a decision could wait until the evidence was complete, and whether the people who worked under him had been told what the plan required.
 
@@ -475,4 +475,13 @@ These themes are embodied in the scenes above, not used as decorative labels.
 | VI. The Bridge Over Glory | Strategy, logistics, sabotage, diplomacy, leadership, partnership, succession, authority, recovery, trust |
 | VII. The Black Warrant | Sovereignty, legitimacy, law, conscience, power, mercy, vengeance, legacy, discipline, humanity |
 
-**Continuity boundary:** Principal interpersonal betrayers and documented campaign perpetrators are named in the canonical Named Adversaries Register. The Unanswered Call recipient, Boy-Scout handlers, alleged poison conspirators, Widow's Notch sponsor and the legal identities behind “Veyr” and “Salk” remain unresolved. No betrayal is attributed to Serella, Aliya, Cassian, Cedric, Lucien, the sworn Black Banner or any previously established principal character. No birth date, new family death, child or descendant, supernatural power, resurrection or immortality is added.
+**Continuity boundary:** Principal interpersonal betrayers and documented campaign perpetrators are named in the canonical Named Adversaries Register and Complete Life Chronology. The Unanswered Call recipient is Ser Caldus Verne; the Boy-Scout handler is Sivren Dask; Graveglass agents are Dervan Voss and Hesta Rill; the Widow's Notch aliases and sponsor are resolved. No betrayal is attributed to Serella, Aliya, Cassian, Cedric, Lucien or the sworn Black Banner. No supernatural power, resurrection or immortality is added.
+
+
+---
+
+## Authorial chronology closure
+
+The complete birth-to-Day-1 facts are binding in [docs/ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md](../../docs/ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md). Frostwall is age sixteen; Culling age twenty-three; Widow's Notch and the Boy-Scout case age twenty-four; Sealed Granary and the Three-Clan Truce age twenty-five; Shaft Nine, the Unforgiven Mistake and Widow's Wall age twenty-six; Elira's death and Frostgate Parley age twenty-seven; Greybridge age twenty-eight; Fever at Timberline, Orin Tallow and Aliya's first meeting age twenty-nine; the Sunken Barge and Graveglass age thirty; marriage, Standard of the Thousand and Whisper in Fog age thirty-one. Frostgate Relief remains age eighteen and all fixed casualty/injury figures remain unchanged.
+
+The paternal line is Maelor–Arven–Torren–Halric–Edren–Maelor II–Othric–Vane–Roderan–Eldar. The Lost Brotherhood's eleven-person core is fully named and remains separate from the Black Banner. The Unanswered Call was a failed snowbound relay to Ser Caldus Verne; the age-twenty-two family crisis concerned Lord Corvin Garamov; and Aliya first met Eldar at age twenty-nine. Prior OPEN labels for these facts are superseded. Later campaign outcomes remain player-directed.

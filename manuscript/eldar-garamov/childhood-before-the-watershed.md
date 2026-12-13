@@ -2,7 +2,7 @@
 ## A childhood interlude for Eldar Garamov, from earliest household life to the threshold of adolescence
 
 **Placement:** Companion to Movement I of The Making of the Unconquered.  
-**Chronology:** Birth circumstances and calendar date remain unknown. The age bands below are developmental placements; no date or medical event is added to the birth record.
+**Chronology:** Birth is fixed to the seventeenth day of First Thaw in the East Family Chamber at Blackthorne Keep. The birth account and exact early-life sequence are binding authorial canon.
 
 Blackthorne Keep was large enough for a child to disappear inside it without leaving the household.
 
@@ -10,7 +10,7 @@ There were corridors that held the smell of lamp oil and old stone, stairwells t
 
 Eldar's earliest years were not a succession of public trials. They were the slow accumulation of what a child saw before he had words for it.
 
-No reliable record preserves his exact birth date, the circumstances of his birth, the people present, or a medical account. No one should turn that silence into a tragedy invented for effect. The House had no need to manufacture a dangerous birth to explain why its son became serious about the people around him. The mountain, the work of the Keep and the example of his parents were enough to give his childhood weight.
+Eldar was born on the seventeenth day of First Thaw in the East Family Chamber. Labour lasted approximately sixteen hours. Midwife Dema Holl and physician Alwen Rusk repositioned the child and worked to establish his breathing after he was slow to cry. Elira lost a dangerous amount of blood but stabilised and recovered; Eldar suffered no lasting injury. Roderan waited outside until both were safe, Vane kept the corridor clear, and four-year-old Serella was brought in after the room had settled. It was difficult, human and survivable—not a supernatural sign or prophecy.
 
 ### The first household years — infancy to five
 
@@ -151,3 +151,12 @@ He stood on the High Battlements and looked toward the Frostgate Watershed. Belo
 His childhood had not made him fearless. It had given him a way to act while afraid. It had not made him certain. It had taught him to test what he thought he knew. It had not made him the owner of those around him. It had shown him that love required respect for another person's duties and limits.
 
 The boy who entered adolescence carried no prophecy and no supernatural inheritance. He carried a family name, the lessons of two parents, the example of an older sister, the companionship of a cousin, a practical education in a severe mountain domain and the growing knowledge that authority without responsibility was only noise.
+
+
+## The first memory and the fixed childhood sequence
+
+The first memory Eldar later recognised as his own belonged to a rainy day at the eastern window when he was three. Roderan had opened a map on the table and held one corner down with a brass weight. Elira sat near the hearth, speaking to Serella in the even voice she used when explaining a task. Serella sat close enough to keep Eldar's hands from the wax seals. He could not remember the map's name or the adults' words in full. What endured was the arrangement: his father looking outward, his mother keeping the room in order, and his sister beside him.
+
+At six Eldar carried internal household messages and learned not to alter them. At seven he received supervised stable-yard instruction. At eight Elira taught him to check market scales against a certified weight. At nine Vane taught the distinction between inherited recollection and authenticated evidence. At ten Serella showed him how duplicated entries distort a register. At eleven he observed Elira hear a charcoal-burner's winter toll petition and consider both household means and road obligations. At twelve Roderan took him to inspect Frostgate Watershed timber gateworks, salt stores and winter equipment. At thirteen formal arms, riding, reconnaissance, formation and logistics instruction expanded. At fourteen Vane asked Eldar to state the strongest evidence against his own conclusion and identify what would change his mind.
+
+These decisions supersede earlier wording that left the birth and early chronology unknown. The complete family line and age-by-age record are in [The Complete Life Chronology](../../docs/ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md).
