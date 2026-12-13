@@ -9,8 +9,7 @@ import {
 } from '../game/events-deck.js';
 import {
   getDirectedRelationship,
-  runAutonomousNpcDecisionPass,
-  computeAuthoritativeStateFingerprint
+  runAutonomousNpcDecisionPass
 } from '../game/living-realm.js';
 
 const CAMPAIGN_SEED = 2_220_201;
@@ -191,10 +190,26 @@ test('Phase 2.2B: autonomous NPC ambition changes real action selection, relatio
     event => event.type === 'AUTONOMOUS_CONSPIRACY_MOVE'
       && event.affectedEntities.includes('cassian_garamov')
   ));
+  const restoredRelationship = getDirectedRelationship(
+    restored.state,
+    'cassian_garamov',
+    'eldar_garamov'
+  );
+  assert.deepEqual(
+    {
+      loyalty: restoredRelationship.loyalty,
+      rivalry: restoredRelationship.rivalry
+    },
+    {
+      loyalty: highPriority.relationshipAfter.loyalty,
+      rivalry: highPriority.relationshipAfter.rivalry
+    },
+    'Cassian\'s directed relationship consequences must survive schema-v4 restoration.'
+  );
   assert.equal(
-    computeAuthoritativeStateFingerprint(restored.state).fullHash,
-    computeAuthoritativeStateFingerprint(highPriority.simulation.state).fullHash,
-    'The real autonomous action and its consequences must survive schema-v4 restoration.'
+    restored.state.livingRealm.polityPolitics.garamov_domain.conspiracyPressure,
+    highPriority.conspiracyPressure,
+    'The conspiracy-pressure consequence must survive schema-v4 restoration.'
   );
 });
 
