@@ -177,6 +177,8 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
   }
 
   const preDecision = {
+    campaignDay: Math.max(1, numberOrZero(simulation.state.meta.totalDaysElapsed)),
+    engineDay: numberOrZero(simulation.state.meta.totalDaysElapsed) + 1,
     day: numberOrZero(simulation.state.meta.totalDaysElapsed) + 1,
     treasurySM: numberOrZero(simulation.state.economy?.treasurySM),
     grainStoresT: numberOrZero(simulation.state.economy?.grainStoresT),
@@ -205,7 +207,9 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
     const domain = decisionDomain(active, selected.domainScores);
     campaignRecord.domainCounts[domain]++;
     campaignRecord.decisions.push({
-      day: numberOrZero(simulation.state.meta.totalDaysElapsed) + 1,
+      day: preDecision.engineDay,
+      campaignDay: preDecision.campaignDay,
+      engineDay: preDecision.engineDay,
       eventId: active.id,
       title: active.title,
       category: active.category || 'Unclassified',
@@ -488,7 +492,7 @@ function buildYearlyCausalLedger(record, year, before, after) {
     };
   }
   const inYear = (items, field) => items.filter(item => Number(item[field] || 0) > startDay && Number(item[field] || 0) <= endDay);
-  const decisions = inYear(record.decisions, 'day');
+  const decisions = inYear(record.decisions, 'campaignDay');
   const npcTraces = inYear(record.npcDecisionTraces, 'campaignDay');
   const relationshipChanges = inYear(record.relationshipChanges, 'campaignDay');
   const causalEvents = inYear(record.causalEvents, 'campaignDay');
