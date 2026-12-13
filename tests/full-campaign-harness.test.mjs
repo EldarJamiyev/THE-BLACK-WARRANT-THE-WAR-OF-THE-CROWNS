@@ -233,9 +233,10 @@ function advanceOneDay(simulation, policy, campaignRecord = null) {
   assert.equal(simulation.state.meta.lastInvariantStatus?.ok, true,
     'Daily invariant record must remain valid on day ' + (startingDay + 1));
 
+  const authoritativeFingerprint = computeAuthoritativeStateFingerprint(simulation.state);
   return {
     day: numberOrZero(simulation.state.meta.totalDaysElapsed),
-    checksum: simulation.state.meta.lastDailyChecksum,
+    checksum: authoritativeFingerprint.checksum8,
     rngCalls: numberOrZero(simulation.state.meta.rngCalls)
   };
 }
@@ -351,7 +352,8 @@ function runCampaign(seed, policy) {
     domainCounts: campaignRecord.domainCounts,
     checkpoints: campaignRecord.checkpoints,
     dailyChecksumSha256: sha256(campaignRecord.dailyChecksums.join('\n')),
-    finalDailyChecksum: simulation.state.meta.lastDailyChecksum,
+    finalDailyChecksum: computeAuthoritativeStateFingerprint(simulation.state).checksum8,
+    engineRecordedDailyChecksum: simulation.state.meta.lastDailyChecksum,
     finalState: {
       treasurySM: numberOrZero(simulation.state.economy.treasurySM),
       grainStoresT: numberOrZero(simulation.state.economy.grainStoresT),
