@@ -15,38 +15,47 @@ When records conflict, do not blend the versions or choose whichever one sounds 
 |---|---|---|
 | Great Gathering timing at age 32 | Story Card #547 says Eldar attends the Great Gathering at Valedorn. The pre-war novel's final chapter and AGENTS.md establish that Eldar is at Blackthorne Keep at Campaign Day 1, 06:00; Aldric has died, the courier has not arrived, the Electors have not been summoned and the Gathering has not convened. | The story-card wording is corrected to match the manuscript endpoint and binding campaign opening. Eldar is not at Valedorn at the opening. The campaign outcome remains open. |
 
-## Open canon questions
+## Closed biographical canon questions — authorial resolution, 14 December 2026
 
-| # | Question | Current evidence | Status and handling |
-|---:|---|---|---|
-| 166 | Exact birth circumstances and date | Eldar's parents and Blackthorne upbringing are established; no exact birth date or birth scene is supplied. | **Open.** Do not assign a date, season, attendants or event. |
-| 167 | Full House Garamov ancestry and succession history | Maelor, the First Compact, and the three founding assents are established. The First Generations chronicle now establishes the First Vacancy as the first post-founder succession test and records the early development of the House's institutions. | **Partially resolved.** The founding sequence and institutional evolution are binding. The identities, parentage, spouses, reigns, dates, and exact number of intervening rulers between Maelor and Eldar remain open. Do not infer a genealogical chain from the relative historical phases. |
-| 168 | Vane Garamov's biography | The binding Eldar Story Card, runtime mentor field, and Vane biography establish him as Roderan's father, Eldar's paternal grandfather, a living House elder at Campaign Day 1, and a private mentor in family memory, Compact history and evidence-based judgment. Two lessons are fixed at Eldar's ages nine and fourteen. | **Partially resolved.** Parentage, present status, household role and mentor scope are binding. Exact age, birth date, spouse, other children, appearance, eventual death and wider deeds remain open. See [Vane Garamov's canonical historical biography](./VANE_GARAMOV_EVIDENCE_LEDGER.md). |
-| 169 | Master Armorer Thorgar vs. Master Hadrik Stonehand | The matrix names Thorgar as mentor/armorer; the novel and Story Card #489 identify Hadrik as smith/armorer responsible for Nightfall and armor. | **Open.** Keep Hadrik for documented novel scenes; do not assume Thorgar is a pseudonym or the same person. |
-| 170 | Exact chronology / age of Siege of Frostwall | Runtime trauma registry places it before the Black Banner; exact age and date absent. | **Open.** Retain pre-Banner relative placement only. |
-| 171 | Chronology of the ten additional traumatic events | Some are age-fixed (Widow's Notch, age 24; others unplaced); the registry provides no full sequence for all ten. | **Open.** Use exact ages only where recorded. Do not force a total order. |
-| 172 | Dates and chronological order of the ten feats | Runtime feat registry records ten feats but not their ages or sequence. | **Open.** Present as separate recorded achievements, not an invented timeline. |
-| 173 | Three clans' identities and truce terms | Permanent end to blood-feuds among three high mountain clans is recorded. | **Open.** Do not name clans, invent terms or assign a date. |
-| 174 | Seven Captains' identities and duel details | Eldar defeated seven Northern Raider champions in successive single combat at Frostgate. | **Open.** Names, individual motives, weapons and exact duel sequence are not supplied. |
-| 175 | Frostgate coalition composition and diplomatic goal | A hostile coalition of 10,000 was faced by Eldar with twelve Black Banner guards; withdrawal was secured. | **Open.** Do not invent a sponsor, named leaders, force composition or terms beyond the recorded outcome. |
-| 176 | Royal owner and context of the Sunken Barge | A royal treasury barge was rescued from the glacial Rill rapids. | **Open.** Owner, date, cargo context and crew are not identified. |
-| 177 | First Cadre purge individuals, proceedings and exact date | Elite vanguard members looted a neutral mountain hamlet against direct standing orders; Eldar court-martialled and executed ringleaders. | **Open.** Preserve the outcome; do not invent names, counts, victims, transcript or date. |
-| 178 | Sealed-granary crisis timing and distribution policy | Runtime trauma registry records famine, rationing by calorie-work output, three exposure deaths before relief and a riot. | **Open.** Do not invent a date, legal order, full formula, identities or a moral justification not in the source. |
-| 179 | Boy-Scout case legal evidence and procedure | A fifteen-year-old courier was caught with encrypted Ashen spy dispatches; Eldar oversaw trial and sentence under martial compact and recorded regret. | **Open.** Keep the established age and broad event; do not add confession, trial transcript, evidence details or sentence mechanics. |
-| 180 | Shaft Nine age and timing vs. Frostgate Relief | Shaft Nine was a mine cave-in; 42 miners trapped; Eldar led a 72-hour shoring rescue. Frostgate Relief involved 42 miners and travellers trapped in a winter gorge and a 14-hour return movement. | **Open chronology; event distinction resolved.** Never conflate them because the trapped-person count matches. |
-| 181 | Confessor of Graveglass identity and evidence chain | A captured Ashen inquisitor made an incomplete disclosure about a possible poison threat to Blackthorne Well, then died. | **Open.** Do not claim the plot was completed or proven; do not identify conspirators. |
-| 182 | Fever at the Timberline chronology and distinction from Elira's illness | Virulent fever among soldiers at an outpost; Eldar stayed to assist care. Elira separately died at age 27 after prolonged fever. | **Event distinction resolved; chronology open.** Do not merge the two illnesses. |
-| 183 | Identity of the Unanswered Call non-responder | Eldar asked a trusted person to stand with him during Elira's final fever; no answer or explanation followed. | **Open by design.** Keep the person unidentified. |
-| 184 | Lost Brotherhood membership and structure | Early frontier volunteer circle at age 21 fractured before the mature Black Banner. | **Open.** Do not invent membership, officers, oath, roster or claim it was the sworn Banner. |
-| 185 | Identity of the person involved in Family Disappointment | Eldar sacrificed an advancement opportunity for a close wider-family member at age 22; the sacrifice was dismissed. | **Open by design.** Do not assign to Serella, Aliya, Roderan or Elira. |
-| 186 | First meeting with Aliya | Marriage at age 31, her identity and agency, and their established relationship are recorded; the first encounter is not fully detailed in the authoritative material. | **Open.** Do not invent an exact meeting scene, date or prior relationship. |
-| 187 | Alternate name “Eldar Jamiyev” | Character dossier identifies Eldar Garamov as “also identified in the character record as Eldar Jamiyev.” | **Open.** The significance is not explained; retain as a record alias only and do not invent ancestry or legal status. |
-| 188 | Vargan species | The original novel describes a scarred black wolf; the latest runtime animal record identifies Vargan as a battle-scarred black highland wolf. | **Resolved in current main canon.** Use the black highland wolf consistently; the older mastiff / war-hound runtime entry is superseded. |
-| 189 | Shoulder injury side | Chapter X of the original novel describes a right-shoulder wound at Widow's Notch; the latest runtime scar matrix also records right-shoulder bone ache. | **Resolved in current main canon.** Eldar's Widow's Notch injury and chronic ache are on the right shoulder; the former left-side entry is superseded. |
-| 190 | Great Gathering timing | Story Card #547 previously said age 32 at Valedorn; manuscript and campaign invariant put Eldar at Blackthorne, unaware of Aldric III's death, before the Gathering. | **Resolved in this change.** Dossier wording aligns to the campaign opening; future sources must retain that position. |
-| 191 | Founding and constitutional basis of the Garamov Domain | Earlier canon established an ancient compact and old ruling dynasty but did not identify the founder, founding crisis, original assenting parties, or why the High Throne must preserve the jurisdiction. | **Resolved.** Maelor Garamov, the War of the Broken Passes, the Three Hands, the three institutional seals, and preservation under the Continental Compact are binding. Exact dates, full belligerent roster, and full genealogy remain open. |
-| 192 | Early House succession and institutional formation | The First Generations chronicle establishes the First Vacancy as the first post-founder succession test, the evolution of the Seven Hearths' petition role into courts, the Dynastic Register's evidentiary function, accountable stores and levies, maintained roads, and recurring Crown–Domain disputes. | **Partially resolved by new canon.** The relative sequence and institutional principles are binding; names, dates, genealogical links, precise court/register foundation dates, and detailed proceedings remain open. |
-| 193 | Vane's exact place in the Garamov family tree | Binding canon now identifies Vane as Roderan's father and Eldar's paternal grandfather. | **Resolved.** Vane belongs to Roderan's line, not Elira's. The genealogy from Vane to Maelor and the intervening generations remains open. |
+The following decisions supersede earlier OPEN or PARTIAL statuses. All entries are **RESOLVED BY AUTHORIAL CANON AMENDMENT** and synchronised with the binding canon and runtime record.
+
+| Ref. | Former question | Binding resolution |
+|---:|---|---|
+| 166 | Birth circumstances and date | 17th day of First Thaw, East Family Chamber, Blackthorne Keep; difficult sixteen-hour labour assisted by Dema Holl and Alwen Rusk; Elira and Eldar survived without lasting injury. |
+| 167 | Complete paternal ancestry | Maelor → Arven → Torren → Halric → Edren → Maelor II → Othric → Vane → Roderan → Eldar. Arven was Maelor's son and first recognised successor after the First Vacancy. |
+| 168 | Vane Garamov | Age 74 at Campaign Day 1; wife Merelle Tollen; Roderan their only child; alive at opening; no sovereign or formal military office. |
+| 169 | Hadrik vs. Thorgar | Separate people: Hadrik forged Nightfall and the armour; Thorgar was Master Armorer responsible for fit, inspection and maintenance. |
+| 170 | Siege of Frostwall timing | Age 16, pre-Banner; Eldar prioritised the larger civilian settlement and reached Frostwall Watch at dawn. |
+| 171 | Ten trauma chronology | Frostwall 16; Culling 23; Widow's Notch 24; Boy-Scout case 24; Sealed Granary 25; Shaft Nine 26; Fever at Timberline 29; Orin Tallow episode 29; Graveglass 30; Whisper in Fog 31. |
+| 172 | Ten feat chronology | Forty-League March and Audit of Hundred Pillars 23; Seven Captains 24; Three-Clan Truce 25; Widow's Wall and Granary Reform 26; Frostgate Parley 27; Greybridge 28; Sunken Barge 30; Standard of Thousand 31. |
+| 173 | Three clans and truce | Harth, Velm and Orrun; seasonal grazing calendar, neutral arbitration, restitution for proven harm and permanent end of blood-feud reprisals; age 25. |
+| 174 | Seven Northern Raider champions | Rauk Tor, Hessel Varn, Brann Oric, Dain Harth, Korr Vey, Tovan Kest and Meren Ul; defeated or surrendered in successive bouts; none recorded as killed in the challenge. |
+| 175 | Ten-thousand-person Frostgate coalition | 3,600 infantry, 1,600 archers, 1,200 cavalry, 1,000 engineers, 1,400 levies and 1,200 wagon/support personnel; delegates Orven Khar, Maelis Tern and Savaq Dhel; withdrew after a lawful and logistical parley with Eldar and twelve Banner guards. |
+| 176 | Sunken Barge | King Rovan III's treasury barge; eighteen crew, payroll coin and six sealed northern-post archive boxes recovered at age 30. |
+| 177 | First Cadre Culling | Age 23, Low Ash; five participants: Jorik Vale, Bastian Rell, Halen Dorr, Perrin Voss and Oric Vale. Two principals executed after court-martial; three stripped of the oath and referred to civil justice. |
+| 178 | Sealed Granary | Age 25. Edrin Vask forged emergency issue chits and spread a false closure order. Three exposure deaths remain fixed. Minimum survival rations were protected; work output governed supplements only. |
+| 179 | Boy-Scout case | Neris Tal, age 15; recruiter Sivren Dask; cipher strip, two relay logs and coded receipt; closed hearing with advocate, no coerced confession; execution under martial compact. Eldar later recorded regret. |
+| 180 | Shaft Nine chronology and outcome | Age 26; structural timber fatigue; 42 miners trapped, 39 survived and three died; 72-hour rescue. Distinct from Frostgate Relief. |
+| 181 | Confessor of Graveglass | Vaust Renn's identity independently confirmed; Dervan Voss and Hesta Rill identified as agents in an interrupted well-contamination attempt. No contaminant entered the water. |
+| 182 | Fever at Timberline | Age 29; cistern contamination after spring melt; 19 soldiers ill, all survived; not merged with Elira's age-27 illness. |
+| 183 | Unanswered Call | Ser Caldus Verne; East Ridge courier relay failed in a blizzard; recovered note confirms no deliberate refusal. |
+| 184 | Lost Brotherhood | Complete eleven-person organising core recorded: Merek Thorn, Dain Corven, Orric Fen, Selwin Hart, Torren Vale, Jessa Dorn, Hadrin Malk, Edris Pell, Voren Dask, Calen Rusk and Meret Sorn. |
+| 185 | Family Disappointment | Lord Corvin Garamov; failed quarry contract; Eldar relinquished Crown Northern Liaison opportunity and guaranteed 7,800 crowns. |
+| 186 | Aliya's first meeting | Age 29, Frostgate Outer Hall; Aliya represented a merchant-caravan consortium and corrected a duplicated cargo/toll receipt; relationship developed over two years before marriage at 31. |
+| 187 | “Eldar Jamiyev” label | Repository/export author metadata, not an in-world alias or identity. |
+| 188 | Vargan species | Reconciled: scarred black highland/Northern Wolf. |
+| 189 | Widow's Notch shoulder | Reconciled: right shoulder-lames wound and chronic ache. |
+| 190 | Great Gathering timing | Reconciled: age 32 at Blackthorne Keep, unaware of Aldric III's death, before the courier and Gathering. |
+| 191 | Domain founding | Maelor, the War of the Broken Passes, the Three Hands and the First Compact remain binding. |
+| 192 | Early House succession | First Vacancy and institutional evolution remain binding; Arven is fixed as Maelor's direct son and first recognised successor. |
+| 193 | Vane's line | Othric → Vane → Roderan → Eldar, continuing through the complete paternal line. |
+| 194–199 | Equipment and heritage | Signet commissioned for Maelor II; Nightfall forged by Hadrik over seven months; Thorgar maintained armoury standards; existing weapon, maintenance and Mortuus records remain intact. |
+
+The age-twenty treasury snapshot is 28,100 residents, 560 permanent territorial/security personnel, 18,600 silver crowns liquid reserve, 82,400 annual receipts, 79,300 authorised obligations, four months of ordinary grain and 9,700 crowns in road-maintenance arrears. These are not the age-thirty-two campaign values.
+
+See [Eldar Garamov — Complete Life Chronology](./ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md) for the full authorial decisions and [Named Adversaries](./ELDAR_GARAMOV_NAMED_ADVERSARIES.md) for named identities.
+
+**Closure:** No unresolved biographical question remains between Eldar's birth and Campaign Day 1. Post-opening outcomes remain player-directed rather than pre-written biography.
 
 ## Additional continuity controls
 
@@ -106,3 +115,4 @@ When records conflict, do not blend the versions or choose whichever one sounds 
 | Claims and Electors | Part XXI | Five claims, Elector rule and political distinction established. |
 | Final morning / campaign opening | Part XXII | Age 32, Blackthorne location and exact endpoint preserved. |
 | Equipment, routines and heritage | Private-life appendix | Recorded objects, routines, animals and preferences included with contradictions marked. |
+

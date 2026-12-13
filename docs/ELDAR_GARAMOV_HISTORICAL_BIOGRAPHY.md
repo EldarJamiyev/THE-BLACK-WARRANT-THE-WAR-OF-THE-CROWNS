@@ -501,9 +501,9 @@ Across the biography, Eldar's philosophy is demonstrated through decisions rathe
 
 | Age / period | Established event | Chronology status |
 |---|---|---|
-| Birth | Born into House Garamov; exact circumstances and date not supplied. | Unresolved |
-| Ages 0–5 | Raised at Blackthorne Keep; no detailed episodes preserved. | Period established; scenes unknown |
-| Ages 6–11 | Upbringing before the recorded Frostgate Watershed lesson. | Period established; scenes unknown |
+| Birth | Born on the seventeenth day of First Thaw in the East Family Chamber; difficult but survivable sixteen-hour labour. | Authorially fixed |
+| Ages 0–5 | Raised at Blackthorne Keep; first reliable memory at age three. | Authorially fixed |
+| Ages 6–11 | Household messages, stable care, certified market weights, Vane's evidence lesson, Serella's register lesson and Elira's petition session. | Authorially fixed |
 | 12 | Roderan's winter inspection lesson at Frostgate Citadel. | Age-fixed |
 | 15–16 | The Trusted Friend. | Age range |
 | 16 | The Mentor's Betrayal. | Age-fixed |
@@ -513,14 +513,17 @@ Across the biography, Eldar's philosophy is demonstrated through decisions rathe
 | 21 | The Lost Brotherhood fractures. | Age-fixed |
 | 22 | The Family Disappointment. | Age-fixed |
 | Early twenties | Black Banner founding and early institutional development. | Period-only |
-| Pre-Banner | Siege of Frostwall. | Relative period only; exact age unknown |
-| Unplaced | Culling of the First Cadre. | Established outcome; date unknown |
-| 24 | Widow's Notch defence. | Age-fixed |
-| Unplaced | Other feats and additional traumas unless an age is separately given. | Chronology-unplaced |
+| 16 | Siege of Frostwall, before the Black Banner. | Authorially fixed |
+| 23 | Culling of the First Cadre; Forty-League March; Audit of the Hundred Pillars. | Authorially fixed |
+| 24 | Seven Captains, Boy-Scout case and Widow's Notch. | Authorially fixed |
+| 25 | Sealed Granary and Truce of the Three Clans. | Authorially fixed |
+| 26 | Shaft Nine, Unforgiven Mistake and Night Watch of Widow's Wall. | Authorially fixed |
 | 26 | The Unforgiven Mistake. | Age-fixed |
-| 27 | Elira's final fever; The Unanswered Call; Elira's death. | Age-fixed |
+| 27 | Elira's final fever and death; Unanswered Call to Ser Caldus Verne; Frostgate coalition parley. | Authorially fixed |
 | 28 | Greybridge Supply Operation. | Age-fixed |
-| 31 | Marriage to Aliya Jamiyeva. | Age-fixed |
+| 29 | Fever at Timberline, Orin Tallow episode and first meeting with Aliya. | Authorially fixed |
+| 30 | Sunken Barge and Confessor of Graveglass. | Authorially fixed |
+| 31 | Marriage to Aliya, Standard of the Thousand and Whisper in Fog. | Authorially fixed |
 | 32 | Campaign opening at Blackthorne Keep, before Aldric's letter arrives and before the Great Gathering. | Age-fixed |
 
 ---
@@ -570,3 +573,28 @@ The identities previously left open in selected interpersonal betrayals and huma
 The principal interpersonal actors are Soren Halvek, Master Othren Malrec, Captain-Major Dacien Rhyve, Tavian Merrow, Ilyan Sorell, Steward Pellor Dain, Lord Arcten Varr, Merek Thorn, Dain Corven, Orric Fen and Lord Corvin Garamov. The campaign actors are Kharven Sorn, Ser Jorik Vale, Ser Bastian Rell, the field aliases “Veyr” and “Salk”, Teren Vask, Miraq Dorr, Factor Osvan Pell and Factor Renna Vey. The captured Confessor used the name Vaust Renn, which is not independently verified.
 
 The name amendment does not change the fixed chronology, casualties, outcomes or relationships. It does not identify the Unanswered Call recipient, any Boy-Scout handler, any alleged Blackthorne Well poison conspirator, the Widow's Notch sponsor or the Sealed Granary riot instigator. Vaust Renn's incomplete confession remains incomplete evidence. No guilt is assigned beyond the specific conduct recorded in the Named Adversaries Register.
+
+
+---
+
+## Authorial canon resolution — complete chronology and event identities
+
+The authorial resolution dated 14 December 2026 is binding for this companion biography. Eldar was born on the seventeenth day of First Thaw in the East Family Chamber at Blackthorne Keep after a difficult sixteen-hour labour attended by Dema Holl and Alwen Rusk. Elira and the child survived without lasting injury. Eldar's earliest reliable memory is at age three: rain at the eastern window, Roderan at a map table, Elira by the hearth and Serella beside him.
+
+The direct paternal line is Maelor, Arven, Torren, Halric, Edren, Maelor II, Othric, Vane, Roderan and Eldar. Arven was Maelor's son and the first recognised successor after the First Vacancy. Vane is seventy-four at Campaign Day 1, was married to Merelle Tollen and had one child, Roderan. He remained a family elder, not a former sovereign or formal officer. Hadrik Stonehand and Thorgar are separate: Hadrik forged Nightfall and the armour; Thorgar was Master Armorer responsible for fit, inspection and maintenance.
+
+The chronological placements are: Siege of Frostwall at sixteen; Culling of the First Cadre at twenty-three; Widow's Notch and the Boy-Scout case at twenty-four; Sealed Granary and the Three-Clan Truce at twenty-five; Shaft Nine, the Unforgiven Mistake and Night Watch of Widow's Wall at twenty-six; Elira's final illness and the Frostgate coalition parley at twenty-seven; Greybridge at twenty-eight; Fever at the Timberline, Orin Tallow and Eldar's first meeting with Aliya at twenty-nine; the Sunken Barge and Confessor of Graveglass at thirty; and marriage, the Standard of the Thousand and Whisper in Fog at thirty-one.
+
+The age-twenty treasury snapshot is distinct from the age-thirty-two campaign baseline: 28,100 residents, 560 permanent territorial/security personnel, 18,600 silver crowns liquid reserve, annual receipts of 82,400 crowns, authorised obligations of 79,300 crowns, four months of ordinary grain and 9,700 crowns in road-maintenance arrears.
+
+The Unanswered Call was directed to Ser Caldus Verne. A snowbound East Ridge relay prevented delivery; the returned sealed note later proved Caldus had not deliberately refused. Lord Corvin Garamov was the relative involved in the age-twenty-two crisis; Eldar surrendered the Crown Northern Liaison opportunity and guaranteed 7,800 crowns after Corvin's quarry contract failed. Aliya's first meeting with Eldar occurred at age twenty-nine at Frostgate Outer Hall, where she represented a merchant-caravan consortium and corrected a duplicated cargo/toll receipt.
+
+The complete Lost Brotherhood organising core comprised Merek Thorn, Dain Corven, Orric Fen, Selwin Hart, Torren Vale, Jessa Dorn, Hadrin Malk, Edris Pell, Voren Dask, Calen Rusk and Meret Sorn. This circle was distinct from the sworn Black Banner. At age twenty-three, the five Low Ash looters were Jorik Vale, Bastian Rell, Halen Dorr, Perrin Voss and Oric Vale; the first two were executed after court-martial, the other three stripped of the oath and referred to civil justice.
+
+The Boy-Scout courier was Neris Tal, fifteen, recruited by Sivren Dask; the cipher strip, two relay logs and coded receipt supported the hearing. The Sealed Granary instigator was Edrin Vask, who forged issue chits and circulated a false closure order. Household minimum survival rations remained protected; work output governed supplemental issues only. The Widow's Notch aliases were Captain Arven Dask and Lieutenant Kerren Voss, with Ashen Frontier Prefect Malvek Dast as sponsor; no order by the Ashen Emperor is established.
+
+Shaft Nine occurred at age twenty-six after structural timber fatigue. Forty-two miners were trapped; thirty-nine survived and three died in the seventy-two-hour rescue. Fever at the Timberline occurred at age twenty-nine after cistern contamination during spring melt; nineteen soldiers were ill and all survived. Orin Tallow, twelve, was the child disarmed and placed in a supervised monastery after attempting to attack Eldar. The Confessor was Vaust Renn, independently identified through an Ashen register and two witnesses; Dervan Voss and Hesta Rill prepared the interrupted well-contamination attempt, but no contaminant entered Blackthorne Well.
+
+The Seven Captains were Rauk Tor, Hessel Varn, Brann Oric, Dain Harth, Korr Vey, Tovan Kest and Meren Ul. The Three Clans were Harth, Velm and Orrun. The Frostgate coalition numbered ten thousand with 3,600 infantry, 1,600 archers, 1,200 cavalry, 1,000 engineers, 1,400 levies and 1,200 support personnel; its delegates were Orven Khar, Maelis Tern and Savaq Dhel. The Sunken Barge belonged to King Rovan III, carried payroll coin and six sealed northern-post archive boxes, and had eighteen crew; all were recovered.
+
+The metadata string “Eldar Jamiyev” is an author/export label, not an in-world alias. The complete age-by-age decisions are in [ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md](./ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md). No biographical question from birth through Campaign Day 1 remains unresolved; future campaign decisions remain player-controlled.

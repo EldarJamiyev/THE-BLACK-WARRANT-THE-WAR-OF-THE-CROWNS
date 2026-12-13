@@ -40,17 +40,23 @@ All characters named here are newly created supporting characters. None is a sub
 
 **Inquisitor Vaust Renn** is the name used by the captured Ashen inquisitor in the Confessor of Graveglass episode. He is a captured intelligence figure whose incomplete statement alleges an imminent threat against Blackthorne Well. His claimed identity is not independently verified. The confession ends before completion and does not prove that a poisoning occurred, identify co-conspirators or establish a completed plot. Vaust Renn is listed as a named source/captive, not as proof of the alleged conspiracy.
 
-## Identities that remain unresolved
+## Closed identity and event resolutions
 
-- **The Unanswered Call recipient:** the record establishes silence but not deliberate betrayal or motive.
-- **The Boy-Scout's handlers/recruiters:** no handler is established by the evidence register.
-- **The alleged Blackthorne Well poison conspirators:** unidentified because Vaust Renn's statement was incomplete; no poisoning is proven.
-- **The Widow's Notch sponsor and wider affiliation:** unknown. “Veyr” and “Salk” are operational aliases, not proof of a faction.
-- **The Sealed Granary riot instigator:** no mastermind is established. Do not turn famine and exposure deaths into a fabricated conspiracy.
-- **Shaft Nine:** no human perpetrator; the established cause is a structural mine collapse.
-- **Fever at the Timberline:** no human perpetrator; the established cause is an outbreak.
-- **The age-26 winter-crossing harm:** Eldar's own decision is the established cause; surveyors are not saboteurs or betrayers.
-- **The Boy Who Wore His Cloak:** the child's identity and later life remain open; he is a victim of war, not an antagonist.
+- **Unanswered Call:** Ser Caldus Verne, former East Ridge field liaison. The sealed note was lost when the snowbound relay failed; he did not deliberately ignore Eldar.
+- **Boy-Scout case:** Neris Tal, fifteen, knowingly carried encrypted military dispatches; recruiter Sivren Dask paid him. The cipher strip, two relay logs and coded receipt supported the hearing; no coerced confession was used.
+- **Blackthorne Well:** the captured inquisitor was Vaust Renn, independently identified through an Ashen register and two witnesses. Dervan Voss and Hesta Rill prepared the attempt; they were intercepted before any contaminant reached the water.
+- **Widow's Notch:** Veyr was Captain Arven Dask; Salk was Lieutenant Kerren Voss; the authorising sponsor was Ashen Frontier Prefect Malvek Dast. No order by the Ashen Emperor is established.
+- **Sealed Granary:** Edrin Vask forged emergency issue chits and spread the false closure order. No wider conspiracy or hidden sponsor existed.
+- **Shaft Nine:** structural timber fatigue after an inspection interval was extended during a supply shortage; no saboteur was involved.
+- **Fever at the Timberline:** the outbreak followed cistern contamination after spring melt; it was not deliberate poisoning.
+- **The Boy Who Wore His Cloak:** Orin Tallow, aged twelve, was disarmed and placed in a supervised monastery with a stipend. He was a war-affected child, not an antagonist.
+- **Culling of the First Cadre:** the five participants were Ser Jorik Vale, Ser Bastian Rell, Halen Dorr, Perrin Voss and Oric Vale. The first two were executed after court-martial; the other three were stripped of the oath and referred to civil justice.
+- **Lost Brotherhood:** the complete eleven-person organising core is Merek Thorn, Dain Corven, Orric Fen, Selwin Hart, Torren Vale, Jessa Dorn, Hadrin Malk, Edris Pell, Voren Dask, Calen Rusk and Meret Sorn.
+- **Family Disappointment:** Lord Corvin Garamov's quarry contract and estate crisis prompted Eldar to give up the Crown Northern Liaison opportunity and guarantee 7,800 silver crowns.
+- **Aliya's first meeting:** age twenty-nine at Frostgate Outer Hall; Aliya represented a merchant-caravan consortium in a cargo-and-toll dispute and corrected a duplicated receipt.
+- **Seven Northern Raider captains:** Rauk Tor, Hessel Varn, Brann Oric, Dain Harth, Korr Vey, Tovan Kest and Meren Ul.
+
+No fact above transfers a betrayal to Aliya, Serella, Cassian, Cedric, Lucien or the sworn Black Banner. The Lost Brotherhood remains a separate pre-Banner circle. Natural accident and disease remain natural causes, not concealed conspiracies.
 
 ## Prohibitions and continuity
 
@@ -59,9 +65,12 @@ All characters named here are newly created supporting characters. None is a sub
 3. The Lost Brotherhood is not the Black Banner.
 4. The Widow's Notch aliases do not prove a foreign faction or sponsor.
 5. Vaust Renn's incomplete confession does not prove poisoning.
-6. Do not invent the Boy-Scout's handler, the Unanswered Call recipient or a Sealed Granary mastermind.
+6. The resolved names and limits in the Closed Identity and Event Resolutions section are binding; do not add another handler, conspiracy or sponsor.
 7. Preserve all established ages, outcomes and casualty totals.
 8. Eldar's paranoia and cynicism remain zero. Vigilance is evidence-based, not universal suspicion.
 9. The setting remains non-supernatural; no magic, resurrection, immortality or supernatural identity revelation is introduced.
 
 This register is authoritative for the names and roles above. Further biographies, motives beyond the conduct stated, family connections and later fates remain open for future canon decisions.
+
+
+The full age-by-age canon is in [ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md](./ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md).

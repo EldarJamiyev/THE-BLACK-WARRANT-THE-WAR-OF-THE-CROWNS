@@ -251,35 +251,41 @@ These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another 
 164. **Duty — ESTABLISHED.** Law, citizens, family, Compact, Banner and sovereign obligations.
 165. **Legacy — ESTABLISHED.** Domain sovereignty, people's survival and the Banner's oath; not merely conquest or throne acquisition.
 
-## 14. Open canon decisions and continuity register
+## 14. Closed canon decisions and continuity register
 
-These are not gaps that an author should quietly fill. Track an explicit decision or keep them unresolved.
+The previous entries 166–187 and the corresponding partial entries are resolved by explicit authorial decision dated 14 December 2026. The full source of truth is [docs/ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md](./ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md), with the cross-file question ledger in [docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md](./docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md).
 
-166. **Exact birth circumstances — OPEN.** No confirmed date, location-specific birth account or birth-scene witnesses.
-167. **Full ancestry — OPEN.** Known House lineage does not establish all generations or every branch.
-168. **Vane Garamov biography — OPEN.** The grandfather is named as mentor; biography and exact deeds are not supplied.
-169. **Thorgar versus Hadrik Stonehand — OPEN.** Character matrix lists Master Armorer Thorgar; original novel names Master Hadrik Stonehand. Keep them separate in records unless authorial canon confirms they are the same person.
-170. **Siege of Frostwall age — OPEN.** It is pre-Banner/early-winter; exact age and year are not supplied.
-171. **Ages of ten additional traumas — OPEN / UNDATED.** Keep the ten registry entries without forcing chronology.
-172. **Dates/order of ten feats — OPEN / UNDATED.** Keep them as achievement records until a source gives anchors.
-173. **Three clan identities and truce terms — OPEN.**
-174. **Seven Northern Raider captains — OPEN.** Names, motives and duel details are not established.
-175. **10,000-strong Frostgate coalition — OPEN.** Composition, command structure and diplomatic objective need source.
-176. **Sunken Barge — OPEN.** Royal owner, cargo context and exact rescue circumstances are not established.
-177. **First Cadre purge — PARTIAL / OPEN DETAILS.** Principal ringleaders **Ser Jorik Vale** and **Ser Bastian Rell** are named and court-martialled and executed after unlawful looting; full perpetrator count, legal record and exact date remain open.
-178. **Sealed Granary — PARTIAL / OPEN DETAILS.** Famine, rationing and three exposure deaths are recorded; timing, distribution rules and full policy context need sources.
-179. **Boy-Scout case — PARTIAL / OPEN DETAILS.** Age fifteen, encrypted Ashen dispatches and Eldar's regret are recorded; exact evidence, procedure and sentence details remain open.
-180. **Shaft Nine timing — OPEN.** Forty-two miners and 72-hour rescue are recorded; age and sequence relative to Frostgate Relief are not.
-181. **Confessor of Graveglass — OPEN.** The captured inquisitor used the name **Vaust Renn**; independent identity verification and the complete evidence chain for the alleged Blackthorne Well poison plot remain unresolved.
-182. **Fever at the Timberline — OPEN.** Exact chronology is unknown; maintain its distinction from Elira's illness.
-183. **Unanswered Call recipient — OPEN.** Keep the non-responder unnamed.
-184. **Lost Brotherhood membership — OPEN.** Merek Thorn, Dain Corven and Orric Fen are named among identifiable opponents; the full membership, ranks and exact structure remain open.
-185. **Family Disappointment relative — OPEN.** Lord Corvin Garamov is identified as the collateral cousin; the private crisis and its underlying details remain undisclosed.
-186. **First meeting with Aliya — OPEN.** Marriage at age 31 is established; the first encounter is not.
-187. **“Eldar Jamiyev” significance — OPEN.** One earlier record contains the phrase; it is not a confirmed alias or second identity.
-188. **Vargan species — RECONCILED.** Runtime and in-game character record now use the scarred black highland/Northern Wolf, matching the original novel's black-wolf depiction. Do not reintroduce mastiff/war-hound variants.
-189. **Widow's Notch shoulder — RECONCILED.** Injury and chronic ache are on the right shoulder, not the left.
-190. **Great Gathering timing — RECONCILED.** On Campaign Day 1, age 32, Eldar is at Blackthorne Keep and does not yet know Aldric III is dead; the Great Gathering has not convened. Any later Valedorn attendance must be caused by a later campaign event.
+| Ref. | Resolution |
+|---:|---|
+| 166 | Birth fixed: 17th day of First Thaw, East Family Chamber, Blackthorne Keep; difficult but survivable sixteen-hour birth. |
+| 167 | Complete paternal genealogy fixed from Maelor through Arven, Torren, Halric, Edren, Maelor II, Othric, Vane and Roderan to Eldar. |
+| 168 | Vane: age 74 at campaign opening; wife Merelle Tollen; one child Roderan; no sovereign or formal office. |
+| 169 | Hadrik Stonehand and Thorgar are distinct: forge master and Master Armorer respectively. |
+| 170 | Siege of Frostwall: age 16, pre-Banner. |
+| 171 | All ten trauma/scar events placed at ages 16, 23, 24, 24, 25, 26, 29, 29, 30 and 31. |
+| 172 | All ten feats placed at ages 23, 24, 25, 26, 26, 27, 28, 30 and 31, with two age-23 feats paired. |
+| 173 | Harth, Velm and Orrun; truce terms fixed at age 25. |
+| 174 | Seven Northern Raider captains named; all defeated or surrendered, no deaths asserted. |
+| 175 | Ten-thousand-person coalition composition, three delegates and withdrawal terms fixed. |
+| 176 | Sunken Barge: King Rovan III's treasury barge; eighteen crew and six sealed archive boxes recovered. |
+| 177 | Culling: five Low Ash looters; Jorik Vale and Bastian Rell executed after court-martial; three others stripped of oath and referred to civil justice. |
+| 178 | Sealed Granary: Edrin Vask forged issue chits; minimum survival rations remained protected; work output governed supplements. |
+| 179 | Boy-Scout case: Neris Tal, recruiter Sivren Dask, documentary evidence and martial hearing fixed. |
+| 180 | Shaft Nine: age 26; structural fatigue, 42 trapped, 39 saved, three dead, 72-hour effort. |
+| 181 | Vaust Renn independently identified; Dervan Voss and Hesta Rill agents in a foiled, not completed, water-contamination attempt. |
+| 182 | Fever at Timberline: age 29, cistern contamination, nineteen ill and all survived. |
+| 183 | Unanswered Call recipient: Ser Caldus Verne; snowbound relay failure, no deliberate rejection. |
+| 184 | Lost Brotherhood complete core membership: eleven named persons, all distinct from the Black Banner. |
+| 185 | Family Disappointment: Lord Corvin Garamov's quarry crisis and Eldar's 7,800-crown guarantee after surrendering the Crown Northern Liaison opportunity. |
+| 186 | Aliya's first meeting: age 29, Frostgate Outer Hall, merchant-caravan dispute; marriage at age 31 after two years of contact. |
+| 187 | “Eldar Jamiyev” is an export/author metadata label, not an in-world identity. |
+| 188–190 | Vargan, right-shoulder injury and Campaign Day 1 position remain reconciled as previously recorded. |
+
+The age-twenty inheritance snapshot is 28,100 residents, 560 permanent territorial/security personnel, 18,600 silver crowns liquid reserve, 82,400 annual receipts, 79,300 authorised obligations, a four-month ordinary grain reserve and 9,700 crowns in road-maintenance arrears. These are not the age-thirty-two campaign baseline.
+
+### Completed continuity rule
+
+No biographical fact between birth and Campaign Day 1 remains OPEN. Earlier OPEN or PARTIAL labels in the preceding project history are superseded by the authorial amendment. Future campaign choices remain under player control.
 
 ## 15. Equipment and personal heritage
 
@@ -425,16 +431,9 @@ The required themes are to recur where the chronology supports them, rather than
 
 Paranoia is not a character trait: Eldar's canonical paranoia and cynicism remain zero. The story may show vigilance, verification and caution without universal suspicion. Captivity is not a newly established personal episode for Eldar; do not add one without canon approval. It may be explored through the ethical and evidentiary obligations around the captured Confessor or through another independently established event. Poison remains an allegation in an incomplete confession, not a proven attack. Rebellion, treason, murder and conspiracy must be tied to specific evidence, not used as generic atmosphere.
 
-### Remaining open decisions
+### Final status after authorial resolution
 
-- Exact birth date, circumstances and full genealogy remain unresolved.
-- Vane Garamov's life and precise mentorship record remain unresolved.
-- The exact childhood chronology before the age-12 Watershed inspection is still subject to further source-backed expansion; new scenes do not create a birth date.
-- The principal betrayers and the age-22 relative are now named in the Named Adversaries Register; the Unanswered Call recipient remains unknown.
-- The Siege of Frostwall, Culling, Sealed Granary, Boy-Scout case, Shaft Nine, Fever at the Timberline and Confessor of Graveglass remain undated.
-- The Widow's Notch field commanders are recorded under aliases “Veyr” and “Salk”; their legal identities, affiliation and sponsor remain unknown.
-- Aliya's first meeting with Eldar remains open.
-- No direct child or descendant is added; the campaign opening remains at age 32, before Eldar receives physical confirmation of Aldric III's death and before the Great Gathering.
+All previously listed biographical decisions are closed and synchronised in the Complete Life Chronology, Biography Canon Ledger, binding canon, named-adversary register and runtime record. The birth, genealogy, childhood, Vane's family, Thorgar/Hadrik distinction, trauma and feat chronology, event identities and Aliya's first meeting are no longer open. The campaign still starts at age 32, at Blackthorne Keep, before Eldar receives physical confirmation of Aldric III's death and before the Great Gathering. Later player choices are intentionally not predetermined.
 
 ### Production acceptance checks
 
@@ -464,3 +463,8 @@ The explicit authorial instruction to name previously unnamed perpetrators has b
 **Campaign identities:** Kharven Sorn (Frostwall raider commander); Ser Jorik Vale and Ser Bastian Rell (principal Culling ringleaders); “Veyr” and “Salk” (Widow's Notch field-command aliases); Teren Vask and Miraq Dorr (Greybridge saboteurs); Factor Osvan Pell and Factor Renna Vey (commercial paymasters); Vaust Renn (name used by the captured Confessor, not independently verified).
 
 The Unanswered Call recipient, Boy-Scout handlers, alleged poison conspirators, Widow's Notch sponsor and full affiliation, Sealed Granary riot instigator, and any other unsupported identity remain unresolved. Naming an actor does not prove allegations beyond the role expressly recorded.
+
+
+## 21. Authorial resolution pointer
+
+[ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md](./ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md) is the controlling consolidated resolution of the former open biographical register. Every former open entry 166–187 is authorially resolved; later campaign choices remain player-directed.
