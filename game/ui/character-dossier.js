@@ -71,28 +71,11 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
   const orgBanner = getCharacterOrganizationBanner(dossier.id);
 
   return `
-    <div class="dossier-modal" role="dialog" aria-label="Character Dossier: ${esc(dossier.name)}" data-testid="character-dossier-modal">
-      <div class="dossier-header">
-        <div class="dossier-identity">
-          <div class="dossier-portrait-wrap">
-            ${getCharacterPortraitMarkup(dossier.character, 'dossier-portrait-img')}
-          </div>
-          <div style="min-width:0">
-            <div class="dossier-kicker">
-              <button type="button" class="intel-link" data-action="focus-polity" data-id="${esc(dossier.polityId || 'garamov_domain')}">${esc(dossier.polityName)}</button>
-              <span aria-hidden="true">·</span>
-              ${dossier.locationId
-                ? `<button type="button" class="intel-link" data-action="focus-location" data-id="${esc(dossier.locationId)}">${esc(dossier.locationName)}</button>`
-                : esc(dossier.locationName)}
-              ${dossier.leverageScore != null ? `<span aria-hidden="true">·</span><span class="tabular">Political Leverage ${dossier.leverageScore}%</span>` : ''}
-            </div>
-            <h2 class="dossier-name">${esc(dossier.name)}</h2>
-            <div class="dossier-title">${esc(dossier.title)}</div>
-            <div class="dossier-heraldry-row">
-              ${renderHeraldicBannerHTML(dossier.polityId || 'garamov_domain', { size: 'sm' })}
-              ${orgBanner ? renderHeraldicBannerHTML(orgBanner.id, { size: 'sm' }) : ''}
-            </div>
-          </div>
+    <div class="dossier-modal artisan-book-dossier artisan-oak-frame" role="dialog" aria-label="Character Dossier: ${esc(dossier.name)}" data-testid="character-dossier-modal">
+      <div class="artisan-book-topbar">
+        <div class="artisan-book-topbar-title">
+          <strong>SOVEREIGN ARCHIVE · CHARACTER DOSSIER · ${esc(dossier.name.toUpperCase())}</strong>
+          <small>${esc(dossier.polityName)} · ${esc(dossier.locationName)} · Campaign Day ${(sim?.state?.meta?.totalDaysElapsed || 0) + 1}</small>
         </div>
         <div class="dossier-header-actions">
           ${canGoBack ? '<button type="button" class="cmd-btn" data-action="nav-back">← Back</button>' : ''}
@@ -105,11 +88,37 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
         </div>
       </div>
 
-      <div class="dossier-grid">
-        <section class="dossier-col">
-          <div class="dossier-section" data-dossier-section="biography-personality">
-            <h3>1. Biography &amp; 2. Personality</h3>
-            <p class="dossier-prose">${esc(dossier.storySections?.biography?.summary || dossier.summary || 'No extended biographical entry is archived for this figure yet.')}</p>
+      <div class="artisan-book-cover">
+        <div class="dossier-header artisan-book-hero">
+          <div class="dossier-identity">
+            <div class="dossier-portrait-wrap artisan-book-portrait">
+              ${getCharacterPortraitMarkup(dossier.character, 'dossier-portrait-img')}
+            </div>
+            <div style="min-width:0;flex:1">
+              <div class="dossier-kicker">
+                <button type="button" class="intel-link" data-action="focus-polity" data-id="${esc(dossier.polityId || 'garamov_domain')}">${esc(dossier.polityName)}</button>
+                <span aria-hidden="true">·</span>
+                ${dossier.locationId
+                  ? `<button type="button" class="intel-link" data-action="focus-location" data-id="${esc(dossier.locationId)}">${esc(dossier.locationName)}</button>`
+                  : esc(dossier.locationName)}
+                ${dossier.leverageScore != null ? `<span aria-hidden="true">·</span><span class="tabular">Political Leverage ${dossier.leverageScore}%</span>` : ''}
+              </div>
+              <h2 class="dossier-name">${esc(dossier.name.toUpperCase())}</h2>
+              <div class="dossier-title">${esc(dossier.title)}</div>
+              <div class="dossier-heraldry-row">
+                ${renderHeraldicBannerHTML(dossier.polityId || 'garamov_domain', { size: 'sm' })}
+                ${orgBanner ? renderHeraldicBannerHTML(orgBanner.id, { size: 'sm' }) : ''}
+                <span class="artisan-wax-seal artisan-wax-seal--lg" title="Authenticated House Garamov Archival Seal" aria-hidden="true">♛</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dossier-grid artisan-book-spread">
+          <section class="dossier-col artisan-book-page-left artisan-vellum-sheet">
+            <div class="dossier-section" data-dossier-section="biography-personality">
+              <h3 class="artisan-book-ribbon">I. Biography &amp; Personality</h3>
+              <p class="dossier-prose artisan-dropcap">${esc(dossier.storySections?.biography?.summary || dossier.summary || 'No extended biographical entry is archived for this figure yet.')}</p>
             ${dossier.voiceProfile && dossier.voiceProfile.available !== false ? `
               <div class="intel-meta-line" style="margin-bottom:10px">
                 <span>Register: ${esc(dossier.voiceProfile.register || 'Court')}</span>
@@ -508,9 +517,9 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
           </div>
         </section>
 
-        <section class="dossier-col">
-          <div class="dossier-section" data-dossier-section="secrets-intelligence">
-            <h3>6. Secrets &amp; Intelligence (Epistemic Separation)</h3>
+          <section class="dossier-col artisan-book-page-right">
+            <div class="dossier-section artisan-book-dark-card" data-dossier-section="secrets-intelligence">
+              <h3 class="artisan-book-ribbon dark">II. Secrets &amp; Intelligence (Epistemic Separation)</h3>
             <p class="intel-note">Strictly distinguishes verified knowledge from subjective convictions and unconfirmed rumors held by ${esc(dossier.name)}.</p>
 
             <div class="epistemic-group">
@@ -617,6 +626,14 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
           </div>
         </section>
       </div>
+      </div>
+      <footer class="artisan-book-footer">
+        <span>HOUSE GARAMOV ARCHIVAL LEDGER · SEALED BY THE BLACK WARRANT</span>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="cmd-btn" data-action="export-annals-html">Export Chronicle</button>
+          <button type="button" class="cmd-btn" data-action="close-modal">Close Ledger</button>
+        </div>
+      </footer>
     </div>
   `;
 }
