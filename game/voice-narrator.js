@@ -11,6 +11,7 @@
  */
 
 import { audio, selectBestBrowserVoice, attachTimbreToUtterance } from './audio.js';
+import { BoundedMediaLRUCache, MAX_TTS_CACHE_BYTES } from './media-pipeline.js';
 
 const VOICE_STORAGE_KEY = 'bw_voice_settings_v1';
 
@@ -161,7 +162,13 @@ class CloudVoiceNarrator {
     this.activeProvider = '';
     this.serverTtsInfo = null;
     this.listeners = new Set();
-    this.blobUrlCache = new Map();
+    this.blobUrlCache = new BoundedMediaLRUCache({
+      maxBytes: MAX_TTS_CACHE_BYTES,
+      maxEntries: 64,
+      onEvict: (old) => {
+        try { if (old?.url) URL.revokeObjectURL(old.url); } catch {}
+      }
+    });
     this.playSeq = 0;
   }
 
@@ -267,16 +274,11 @@ class CloudVoiceNarrator {
       const url = URL.createObjectURL(blob);
       const entry = {
         url,
+        sizeBytes: blob.size || 32768,
         provider: res.headers.get('X-TTS-Provider') || 'cloud',
         voice: res.headers.get('X-TTS-Voice') || ''
       };
-      this.blobUrlCache.set(cacheKey, entry);
-      if (this.blobUrlCache.size > 32) {
-        const oldestKey = this.blobUrlCache.keys().next().value;
-        const old = this.blobUrlCache.get(oldestKey);
-        this.blobUrlCache.delete(oldestKey);
-        try { if (old?.url) URL.revokeObjectURL(old.url); } catch {}
-      }
+      this.blobUrlCache.set(cacheKey, entry, entry.sizeBytes);
       return entry;
     } catch {
       return null;

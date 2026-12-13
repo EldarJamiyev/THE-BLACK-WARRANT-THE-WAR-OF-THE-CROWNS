@@ -1080,31 +1080,37 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
     }
   }
 
-  // 4. Tier 3 High-Realism 23-Actor Cinema Overflow: ElevenLabs Cloud Neural TTS
-  const elKey = cfg.apiKey && providerPref === 'elevenlabs' ? cfg.apiKey : env.ELEVENLABS_API_KEY;
-  if (elKey && (providerPref === 'elevenlabs' || (providerPref === 'auto' && (!useCooldown || !isCoolingDown('tts:elevenlabs'))))) {
-    try {
-      const res = await fetchWithRetry(`https://api.elevenlabs.io/v1/text-to-speech/${voiceCast.elevenlabs}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'xi-api-key': elKey },
-        body: JSON.stringify({
-          text: cleanText,
-          model_id: 'eleven_multilingual_v2',
-          voice_settings: { stability: 0.55, similarity_boost: 0.78 }
-        })
-      }, 25000, 1);
-      if (res.ok) {
-        const buf = Buffer.from(await res.arrayBuffer());
-        const out = { buffer: buf, contentType: 'audio/mpeg', provider: 'elevenlabs', voice: voiceCast.elevenlabs, cached: false };
-        setTtsCache(cacheKey, out);
-        return out;
+  // 4. Tier 3 High-Realism 23-Actor Cinema Overflow: ElevenLabs Cloud Neural TTS (with ELEVENLABS_BACKUP_KEY failover)
+  const elKeys = [];
+  if (cfg.apiKey && providerPref === 'elevenlabs') elKeys.push({ label: 'custom', key: cfg.apiKey });
+  if (env.ELEVENLABS_API_KEY) elKeys.push({ label: 'primary', key: env.ELEVENLABS_API_KEY });
+  if (env.ELEVENLABS_BACKUP_KEY && env.ELEVENLABS_BACKUP_KEY !== env.ELEVENLABS_API_KEY) {
+    elKeys.push({ label: 'backup', key: env.ELEVENLABS_BACKUP_KEY });
+  }
+  if (elKeys.length > 0 && (providerPref === 'elevenlabs' || (providerPref === 'auto' && (!useCooldown || !isCoolingDown('tts:elevenlabs'))))) {
+    for (const elCred of elKeys) {
+      try {
+        const res = await fetchWithRetry(`https://api.elevenlabs.io/v1/text-to-speech/${voiceCast.elevenlabs}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'xi-api-key': elCred.key },
+          body: JSON.stringify({
+            text: cleanText,
+            model_id: 'eleven_multilingual_v2',
+            voice_settings: { stability: 0.55, similarity_boost: 0.78 }
+          })
+        }, 25000, 1);
+        if (res.ok) {
+          const buf = Buffer.from(await res.arrayBuffer());
+          const out = { buffer: buf, contentType: 'audio/mpeg', provider: elCred.label === 'backup' ? 'elevenlabs_backup' : 'elevenlabs', voice: voiceCast.elevenlabs, cached: false };
+          setTtsCache(cacheKey, out);
+          return out;
+        }
+        errors.push(`elevenlabs(${elCred.label}): HTTP ${res.status}`);
+      } catch (err) {
+        errors.push(`elevenlabs(${elCred.label}): ${err.message}`);
       }
-      if (useCooldown) markCooldown('tts:elevenlabs', res.status, `HTTP ${res.status}`);
-      errors.push(`elevenlabs: HTTP ${res.status}`);
-    } catch (err) {
-      if (useCooldown) markCooldown('tts:elevenlabs', 503, err.message);
-      errors.push(`elevenlabs: ${err.message}`);
     }
+    if (useCooldown) markCooldown('tts:elevenlabs', 503, errors[errors.length - 1] || 'elevenlabs failed');
   }
 
   return {
@@ -1258,7 +1264,7 @@ const server = http.createServer(async (req, res) => {
         ? 'gemini_tts'
         : (LOCAL_ENV.GROQ_API_KEY && !isCoolingDown('tts:groq'))
           ? 'groq_tts'
-          : LOCAL_ENV.ELEVENLABS_API_KEY
+          : (LOCAL_ENV.ELEVENLABS_API_KEY || LOCAL_ENV.ELEVENLABS_BACKUP_KEY)
             ? 'elevenlabs'
             : 'browser';
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
@@ -1270,7 +1276,8 @@ const server = http.createServer(async (req, res) => {
       providers: {
         groq: Boolean(LOCAL_ENV.GROQ_API_KEY),
         gemini: Boolean(LOCAL_ENV.GEMINI_API_KEY),
-        elevenlabs: Boolean(LOCAL_ENV.ELEVENLABS_API_KEY),
+        elevenlabs: Boolean(LOCAL_ENV.ELEVENLABS_API_KEY || LOCAL_ENV.ELEVENLABS_BACKUP_KEY),
+        elevenlabsBackup: Boolean(LOCAL_ENV.ELEVENLABS_BACKUP_KEY),
         custom: Boolean(LOCAL_ENV.TTS_BASE_URL)
       }
     }));
