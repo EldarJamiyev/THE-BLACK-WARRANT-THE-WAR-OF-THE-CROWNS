@@ -231,7 +231,8 @@ if (!Array.isArray(ext548) || ext548.length !== 1000) fail("Expected 1000 extend
 const eldarExtendedCard = ext548[547];
 if (!eldarExtendedCard?.value?.includes("At age thirty-two on Campaign Day 1, Eldar is at Blackthorne Keep")) fail("Eldar Extended Story Card must preserve the Day 1 Blackthorne Keep opening");
 if (eldarExtendedCard.value.includes("also identified in the character record as Eldar Jamiyev") || eldarExtendedCard.value.includes("At the current age of thirty-two, Eldar attends the Great Gathering at Valedorn")) fail("Eldar Extended Story Card contains an unsupported alternate-identity assertion or premature Great Gathering placement");
-if (!eldarExtendedCard.value.includes("its meaning and relationship to Eldar Garamov have not been established")) fail("Eldar Extended Story Card must preserve the unresolved archive-name note without treating it as a confirmed alias");
+if (!eldarExtendedCard.value.includes("repository/export author metadata carried into an early development record")) fail("Eldar Extended Story Card must preserve the resolved author-metadata explanation and reject an in-world alias");
+if (!eldarExtendedCard.value.includes("AUTHORIAL CANON RESOLUTION — 14 DECEMBER 2026")) fail("Eldar Extended Story Card must include the complete authorial chronology resolution");
 
 for (const [index, profileId] of [[0, "garamov_domain"], [309, "the_black_banner"], [547, "eldar_garamov"], [967, "nights_crown"], [982, "the_black_banner"]]) {
   if (!String(ext548[index]?.value || "").includes("[PEAK PRESENCE: " + profileId + "]")) fail("Missing canonical peak-presence block on extended story card index " + index);
