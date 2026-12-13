@@ -56,9 +56,9 @@ This is a companion biography, not a replacement for the official six-part, eigh
 
 House Garamov is an old ruling house whose authority rests on continuity, compact law, the custody of records and the difficult work of governing a mountain domain. Its ancestral seat is Blackthorne Keep, a stone stronghold above Blackthorne Ward, beneath the immense northern presence of Night's Crown. Its standing is not the same as the authority of the Garam Empire. The Garamov Domain lies within Garam's formal borders, but its ancient Compact protects extensive internal self-government. It is not an eighth empire, and the Grand Duke is not the King of Garam.
 
-Eldar was raised at Blackthorne Keep by Grand Duke Roderan Garamov and Duchess Elira Garamov. The records name his parents and establish the house in which he grew, but they do not provide a verified birth date, a full birth narrative, or a complete genealogical sequence of earlier Garamovs. They do not establish the circumstances of his birth, the witnesses present, or the state of the household on that day. No calendar year should be invented to make the opening of the biography appear more complete.
+Eldar was born on the seventeenth day of First Thaw in the East Family Chamber of Blackthorne Keep. Labour lasted approximately sixteen hours; midwife Dema Holl and physician Alwen Rusk assisted when the child was slow to cry. Elira suffered dangerous blood loss but recovered, and neither mother nor child retained a lasting injury. Roderan waited outside until both were safe; Vane kept the corridor clear; four-year-old Serella was brought in after the room settled. Eldar's earliest reliable first-person memory dates to age three: rain at the eastern window, Roderan at the map table, Elira by the hearth and Serella beside him. The direct paternal line is Maelor, Arven, Torren, Halric, Edren, Maelor II, Othric, Vane, Roderan and Eldar; Arven was Maelor's son and first recognised successor after the First Vacancy.
 
-The family record also establishes Vane Garamov as Roderan's father and Eldar's paternal grandfather. Vane is alive at the campaign opening and remains within the household of Blackthorne Keep as a House elder, not a former Grand Duke or constitutional office-holder. His influence is personal: he taught Eldar to distinguish inherited memory from authenticated history, custom from law, and confidence from proof. His age, birth date, spouse and eventual lifespan remain open. The binding details and two recorded lessons are set out in [Vane Garamov's canonical historical biography](./VANE_GARAMOV_EVIDENCE_LEDGER.md).
+The family record establishes Vane Garamov as Roderan's father and Eldar's paternal grandfather. Vane is seventy-four at Campaign Day 1; his wife was Merelle Tollen, who died before Eldar's birth, and Roderan was their only child. Vane remains alive in the Blackthorne household as a family elder, not a former Grand Duke or constitutional office-holder. His age, spouse and parentage are fixed in the Vane ledger and the Complete Life Chronology.
 
 The earliest years at Blackthorne must therefore be described through the environment known to have formed Eldar, not through invented childhood anecdotes. Blackthorne was both residence and working seat of government. Its household, workshops, armoury, kitchens, infirmary, archives, stores, stables and guarded approaches existed to sustain a living jurisdiction. The Great Survey Archive preserved the records by which the Domain knew its boundary. The Hall of Petitions and High Court gave residents a place to contest decisions. The mint, granaries, road offices, fortresses and watch stations made sovereignty a material system rather than a title spoken in a hall.
 
@@ -96,7 +96,7 @@ His formal military education developed alongside these civic lessons. He traine
 
 His physical development was exceptional. The character dossier describes extraordinary height and strength, while the novel records that by eighteen Master Hadrik Stonehand had to make lengthened practice swords to suit his reach. The point of this detail is not that size alone made him a master. His movement was controlled, balanced and economical; his skill came from years of training and the ability to match technique to the weapon and terrain.
 
-The record establishes Master Hadrik Stonehand as House Garamov's smith and armorer and attributes the Black Warrant Armor and Nightfall to his work. The runtime character matrix also names a Master Armorer Thorgar. Whether Thorgar is a separate figure, an earlier title, or an inconsistent naming entry has not been established. This chronicle uses Hadrik when referring to the documented work in the novel and keeps the Thorgar question open.
+The record establishes Master Hadrik Stonehand as the smith who forged Nightfall and the Black Warrant armour over a seven-month documented process. Master Thorgar is a separate Master Armorer responsible for armour fit, harness adjustment, inspection, inventory and maintenance. They are not aliases or duplicate entries.
 
 Eldar's strategic education also included political, legal and economic judgment. The Compact defined the limits of external authority. The High Court determined succession and heard disputes. Treasury and mint records made solvency visible. Mining, timber, grain, roads and trade created the material base that made a fortified Domain possible. No single surviving source lists every instructor or gives a dated curriculum. The known teachers and lessons are therefore recorded without assigning unsupported certificates or exact ages of mastery.
 
@@ -258,13 +258,13 @@ The Black Banner Bastion became the order's institutional centre and military he
 
 The runtime trauma registry preserves a grave disciplinary event. Members of an elite vanguard unit looted a neutral mountain hamlet despite direct standing orders. Eldar had the ringleaders court-martialled and executed. The outcome is established and must not be softened into an ordinary reprimand or rewritten as a battlefield misunderstanding.
 
-The surviving record supplied for this chronicle does not settle the ringleaders' names, number, exact date, detailed court-martial procedure, the hamlet's name or the full list of victims and losses. Those points remain open. The narrative meaning is nevertheless clear: the oath bound the Banner to protect civilians, and a unit's elite status did not exempt it from law. Eldar enforced the standard even when the accused were men he had trained. Command authority became credible because it was willing to apply the rule to the commander's own chosen soldiers.
+The Low Ash Culling occurred at Eldar's age twenty-three. Five vanguard members looted the neutral hamlet against direct orders: Ser Jorik Vale, Ser Bastian Rell, Halen Dorr, Perrin Voss and Oric Vale. Jorik and Bastian were convicted as principal organisers and executed after court-martial; Halen, Perrin and Oric were stripped of the oath and referred to civil justice. No additional victim or casualty total is added. The oath bound the Banner to protect civilians, and elite status did not exempt a soldier from law.
 
 # Part X — Frostwall and the cost of an impossible choice
 
 The Siege of Frostwall is recorded as a pre-Banner event. During an early-winter blizzard, avalanches and raiders cut off Frostwall Watch and the Blackfang Ridge mining settlement at the same time. Eldar faced a choice: reach only one before nightfall or attempt a movement that risked losing both. The surviving account says he rode through lethal whiteouts to save the larger civilian settlement. He reached Frostwall at dawn and found the garrison frozen at their posts, still holding for the Banner that had not arrived.
 
-The event's exact age, date and detailed chain of orders are not established. It must remain separate from Widow's Notch and Frostgate Relief. It is also distinct from Shaft Nine, which involved miners trapped in a mine. Frostwall concerns two simultaneous emergencies and the terrible arithmetic of choosing which population could be reached in time.
+The Siege of Frostwall occurred at Eldar's age sixteen, before the Black Banner existed. A blizzard and raider attack isolated Frostwall Watch and the Blackfang Ridge mining settlement simultaneously. Eldar chose to reach the larger civilian settlement first and arrived at Frostwall at dawn, finding the garrison dead at their posts. The raider field commander was Kharven Sorn. No further faction, sponsor or casualty total is added.
 
 The recorded scar is the knowledge that a mathematically defensible choice can still leave men dead who trusted the commander to arrive. Eldar's regret is not evidence that the decision was cowardly or foolish. The choice was made under a closing weather window and incomplete time. Its burden remained with him because command does not erase the human reality of those who cannot be saved.
 
@@ -278,7 +278,7 @@ Eldar's orders divided the defence by role. Aldwin formed an infantry wedge. Osw
 
 The battle lasted nine hours. On the narrow, wet stair, the advantage belonged to balance, control and the ability to make terrain count. Eldar fought with Nightfall until a concealed crossbowman drove a steel bodkin through the shoulder lames on his **right** side. He broke the shaft and changed to the blacksteel arming sword, maintaining the stair-lip until the wounded Wardens and the sealed register had cleared the rear postern.
 
-The attackers broke contact without leaving a banner, royal mark or imperial insignia. Their affiliation remained disputed in Odran Voss's reports. No secret sponsor is established. No later account should assign them to the Veiled Court, a claimant, a modern empire or the remnants of the ancient Ashen Host without new evidence.
+The attackers broke contact without leaving a banner, royal mark or imperial insignia. The aliases are now authorially resolved: “Veyr” was Captain Arven Dask, “Salk” was Lieutenant Kerren Voss, and their sponsor was Ashen Frontier Prefect Malvek Dast, who sought to test Domain readiness and obtain frontier-register material. No order by the Ashen Emperor is established.
 
 The confirmed cost was eleven Black Bannermen killed and twenty-two wounded. Eldar was treated by Mistress Elowen in Blackthorne's infirmary. The Chronicle of Fallen Names preserved the dead. The records also describe a memorial and ongoing obligations to the wounded and to the families of those killed. The deaths did not become a decorative statistic. Each name represented a member of a finite institution whose training and experience could not be restored instantly.
 
@@ -306,7 +306,7 @@ Eldar personally led engineering crews into freezing torrents to clear ice jams 
 
 ## The Truce of the Three Clans
 
-Eldar negotiated a permanent end to blood feuds among three high mountain clans. The registry records personal arbitration and unyielding integrity as central to the result. The clans' identities, their specific grievances, the terms of the truce and the witnesses are not established here. The truce's permanence is the canonical outcome; its full legal instrument remains a source gap.
+Eldar negotiated a permanent end to blood feuds among the Harth, Velm and Orrun clans at age twenty-five. The truce used seasonal grazing calendars, neutral arbitration for water and pasture disputes, restitution for proven theft or injury, and a permanent end to hereditary blood-feud reprisals.
 
 ## The Night Watch of Widow's Wall
 
@@ -314,15 +314,15 @@ During an Ashen border infiltration, Eldar stood forty-eight hours without relie
 
 ## The Granary Reform
 
-Eldar established a multi-year grain reserve system that sustained the Domain through the Great Frost. It translated his parents' lessons into a durable public policy: stores had to be measured, protected, rotated and distributed with records that could withstand scrutiny. The exact date, initial stock target and complete reserve schedule are not established in the available biographical text.
+Eldar established a multi-year grain reserve system at age twenty-six, after the Sealed Granary crisis. It protected each household's minimum survival issue, set supplemental work-ration rules and required recorded store balances and public inspection. It did not make the Domain independent of harvests, trade or weather.
 
 ## The Parley at Frostgate Outer Hall
 
-Eldar faced a hostile coalition of 10,000 troops with twelve Black Banner guards and secured a diplomatic withdrawal. The feat demonstrates political composure and the force of a sovereign who knows the law and the value of his position. The coalition's composition, leaders, precise diplomatic objective, terms and route of withdrawal are unresolved. The record does not authorize a secret sponsor or a fabricated list of commanders.
+Eldar faced a hostile coalition of 10,000 troops with twelve Black Banner guards at Frostgate Outer Hall at age twenty-seven. The force comprised 3,600 infantry, 1,600 archers, 1,200 cavalry, 1,000 engineers, 1,400 levies and 1,200 wagon/support personnel. Its authorised delegates were General Orven Khar, Lady Maelis Tern and Prince Savaq Dhel. Eldar presented the Compact, supply exposure and winter attrition risk; the coalition withdrew without a battle.
 
 ## The Rescue of the Sunken Barge
 
-Eldar entered the glacial rapids of the Rill and rescued a royal treasury barge before it was carried away. The incident is recorded as a dangerous rescue, but the royal owner, cargo context, date, river conditions and full crew list have not been identified. The episode must not be turned into a supernatural feat or made physically impossible by exaggeration.
+Eldar entered the glacial rapids of the Rill at age thirty and rescued King Rovan III's treasury barge. All eighteen crew members, payroll coin and six sealed northern-post archive boxes were recovered.
 
 ## The Standard of the Thousand
 
@@ -332,7 +332,7 @@ The final feat is the institutional result of the years of work described in Par
 
 Eldar's military reputation was never a substitute for civil government. The Domain's survival depended on food reserves, imports, roads, mines, courts, repairs and public trust. The Granary Reform established multi-year reserves intended to carry the population through the Great Frost. This system did not make the Domain independent of harvests, trade or weather. The annual grain requirement remained greater than the ordinary local harvest, and blocked passes or a poor yield could still threaten winter supply.
 
-The Winter of the Sealed Granary is a separate trauma. A famine winter reduced the last reserves. The runtime record says Eldar rationed grain according to calorie-work output; three people died of exposure before relief caravans arrived. It also records a riot and the memory of faces behind the granary gate. The exact winter, distribution formula, legal review, identities of the dead and precise arrival of relief are not fixed in the current sources. The description of a ration policy must not be expanded into a new legal principle or presented as an unchallenged measure of human worth. The record establishes that the event occurred and that Eldar carried its cost; it leaves the full administrative reconstruction open.
+The Winter of the Sealed Granary occurred at age twenty-five. Travelling grain broker Edrin Vask forged emergency issue chits and spread a false claim that Eldar had ordered the gates closed to punish the poor. Three exposure deaths before relief remain fixed. Each household retained a minimum survival issue; labour-based measures governed supplemental work rations only. The famine was real, but no wider conspiracy existed.
 
 Sovereignty required the ability to hear petitions and correct injustice. Elira's lessons continued in the way Eldar treated petitions, property and store accounts. A ruler could order a road repaired, but could not pretend that timber, labour or land rights had no owners. He could defend the frontier, but could not count an ordinary resident as an expendable military resource. His political philosophy was that power existed to protect the defenceless and that authority without justice became tyranny.
 
@@ -342,21 +342,21 @@ The same discipline governed the treasury. A vault balance was not proof that th
 
 Shaft Nine was a structural cave-in at the Blackfang Ridge iron mine. Forty-two miners were trapped below ground. Eldar led a seventy-two-hour shoring effort to support the compromised workings and reach them. The record describes the final timber holding and Eldar emerging half-crushed. It also attributes lasting lung sensitivity to the sulphur gas and stone dust of deep galleries.
 
-The number forty-two does not make Shaft Nine a second version of Frostgate Relief. Frostgate's forty-two miners and winter travellers were trapped in an exposed gorge after a snow-gallery collapsed. Shaft Nine's forty-two miners were trapped underground after a mine collapse. The environments, rescue methods, durations and consequences are different.
+The number forty-two does not make Shaft Nine a second version of Frostgate Relief. Shaft Nine occurred at age twenty-six. Structural timber fatigue at the Blackfang Ridge iron mine trapped forty-two miners; Eldar led a seventy-two-hour shoring effort. Thirty-nine survived and three died before safe extraction. The cause was an inspection interval extended during a supply shortage, not sabotage. Eldar retained lung sensitivity from the exposure.
 
-The Confessor of Graveglass belongs to the frontier's intelligence history. A captured Ashen inquisitor disclosed part of an alleged threat against Blackthorne Well and died before completing the confession. The source describes the disclosure as incomplete. It does not establish a completed poison plot, the identities of any co-conspirators, or an evidence chain sufficient to prove that the well was actually poisoned. Eldar's burden was that a dangerous report could not simply be ignored, but neither could an unfinished statement be treated as complete proof.
+The Confessor of Graveglass belongs to the frontier's intelligence history and occurred at age thirty. The captured Ashen inquisitor was independently identified as Vaust Renn through a recovered register and two witnesses. Recovered material and correspondence identified Dervan Voss and Hesta Rill as agents preparing an attempt to contaminate Blackthorne Well. They were intercepted before any contaminant entered the water. Vaust died from capture wounds; his incomplete statement was corroborated by independent evidence, not treated as proof by itself.
 
-The Execution of the Boy-Scout is a separate legal and moral trauma. A fifteen-year-old courier was caught carrying encrypted Ashen spy dispatches across the closed frontier. The record says Eldar oversaw a trial and sentence under the Domain's martial compact and remembered the burden of applying adult law to a child caught in the machinery of empires. The exact evidence, procedure, legal submissions, sentence details and age in the broader timeline require verification. This chronicle does not embellish the judgment or create a scene of confession.
+The Execution of the Boy-Scout is a separate legal and moral trauma, and occurred when Eldar was twenty-four. The courier was Neris Tal, fifteen, recruited and paid by Ashen intelligence courier-master Sivren Dask. A cipher strip, two independent relay logs and a coded receipt supported the closed martial hearing. Neris had an advocate; no coerced confession was used. He was sentenced under the martial compact. Eldar later recorded regret at the law's inability to distinguish a manipulated child from the adult recruiter.
 
-The Boy Who Wore His Cloak records a different response to a child shaped by war. After a border skirmish, an orphaned enemy boy tried to kill Eldar with a rusted dagger. Eldar disarmed him without striking, fed him and arranged safe placement at a monastery with a signed stipend. The boy's identity and later life are not established. The episode does not cancel the Boy-Scout case, nor does the Boy-Scout case cancel the mercy shown here. Each arose under different circumstances and legal facts.
+The Boy Who Wore His Cloak records a different response to a child shaped by war. The orphan was Orin Tallow, aged twelve. After a border skirmish he tried to attack Eldar with a rusted dagger; Eldar disarmed him without striking, arranged food and supervised monastery placement, and provided a signed stipend. Orin was a war-affected child, not an antagonist.
 
-Fever at the Timberline was a virulent outbreak among soldiers at an outpost. Eldar refused to isolate himself in the Keep and stayed among the sick, assisting care and the administration of herbal drafts until the fever broke. The registry associates faint white scars on his forearms with blood-letting purges and describes the event as the sharing of danger with the men under his command. Its age and exact relation to the other campaigns remain unplaced. It is not Elira's illness.
+Fever at the Timberline occurred at age twenty-nine and was separate from Elira's illness. Spring melt carried animal waste into an unprotected outpost cistern. Nineteen soldiers fell ill; all nineteen survived after the source was closed, boiled-water supply arranged and the catchment improved. It was not malicious poisoning.
 
 Whisper in the Fog occurred on the night before the Black Warrant was issued. Eldar walked alone around the perimeter in freezing fog and experienced the remembered or perceived voices of fallen soldiers and executed traitors. The event represents the solitude and psychological burden of command. The voices were not literal ghosts. The world remains non-supernatural; the experience is an expression of memory, grief, exhaustion and conscience, not evidence of spirits or magic.
 
 # Part XV — The Unforgiven Mistake
 
-At twenty-six, Eldar approved a route-transfer decision during a winter movement emergency. He used the best survey then available but misjudged how quickly thaw would undermine a lower crossing. A household party was stranded longer than planned and suffered serious exposure and loss.
+At twenty-six, Eldar approved a route-transfer decision during a winter movement emergency. The original survey's last certified line stated: “The lower crossing bears ordinary foot carriage while frost binds the bank; no finding is given for a thaw-softened bank under a full household party.” The survey did not guarantee the route after the first full thaw. Eldar still made the transfer decision and misjudged how quickly the lower crossing would fail. The affected party was led by Mara Venn, who later declined reconciliation even after the recovery and restitution. Eldar respected her refusal.
 
 When the conditions became clear, Eldar stopped further movement and led the recovery. He published the full review, accepted that the decision had been his and paid the assessed restitution. He did not blame the surveyors or hide behind the fact that the original information had been reasonable. One affected person refused later attempts to rebuild trust. Eldar respected that refusal.
 
@@ -370,7 +370,7 @@ At twenty-seven, Eldar sat beside his mother's bed through the final period of h
 
 The cause of death remains prolonged fever. There is no canonical evidence establishing poisoning or assassination. The death must not be retroactively connected to the incomplete Graveglass confession or to the separate Blackthorne Well threat. The sources do not establish that those matters were linked.
 
-During this illness Eldar made the private request remembered as The Unanswered Call. He reached out to a trusted person and asked them to stand with him. No answer came. He did not receive a clear explanation. The person's identity remains unresolved; no named relative, friend or officer may be blamed by implication.
+During this illness Eldar made the private request remembered as The Unanswered Call. The recipient was Ser Caldus Verne, a trusted companion and former East Ridge liaison. A blizzard closed the relay, the rider was lost, and the note did not reach Caldus. The sealed message was recovered with the courier's effects and returned after Elira's funeral; Caldus had not deliberately ignored Eldar.
 
 After Elira's death, the Garamov Family Vault was sealed. The next morning, Eldar returned to administration through audits of the granaries and infirmary. This detail captures the collision that defined his office: grief did not end the work, and the work did not erase grief. The ledgers were opened because other people still depended on the stores and medical service. His mother's teaching continued through decisions he had to make without her.
 
@@ -463,7 +463,7 @@ That is the boundary between history and play. The biography ends with the world
 | Kael Draven | Personal champion and assault commander. | Not the Banner-wide successor. |
 | Odran Voss | Discreet spymaster and intelligence coordinator. | Reports require corroboration; his network is not omniscient. |
 | Harlan Wycliffe | Quartermaster for stores and movement. | Logistics depend on stock, routes, animals and records. |
-| Master Hadrik Stonehand | Documented smith and armorer for Nightfall and the Black Warrant Armor. | Relation to Thorgar remains unresolved. |
+| Master Hadrik Stonehand | Smith who forged Nightfall and the Black Warrant armour over seven months. | Master Thorgar is a separate Master Armorer responsible for armour fitting, inspection and maintenance. |
 | Mistress Elowen Thorne | Healer and battlefield surgeon. | Medical care requires time, supplies and recovery. |
 | Mortuus | Eldar's black destrier. | Living animal with needs, limits and risk. |
 | Vargan | Eldar's companion. | Latest binding canon identifies him as a scarred black highland wolf. |
@@ -550,7 +550,7 @@ The seven-movement literary manuscript at [manuscript/eldar-garamov/the-making-o
 
 The new manuscript develops the ordinary household environment at Blackthorne Keep and Blackthorne Ward, the separate educations offered by Roderan and Elira, Serella's role as an elder sister, Cassian's early family presence, the age-12 Frostgate Watershed lesson, the adolescent betrayals, the first command at Frostgate Relief, the inheritance, the Lost Brotherhood, the Black Banner's oath, the impossible choice at Frostwall, the Culling, famine, the Boy-Scout case, Shaft Nine, Fever at the Timberline, the incomplete Graveglass confession, Widow's Notch, the age-26 error, Elira's five-week final illness, Greybridge, the marriage to Aliya and Eldar's public/private identity.
 
-The scenes are newly authored additions within the spaces identified by the source register as requiring dramatization. They do not move fixed events or settle open identities. Roderan's death at twenty, Elira's death at twenty-seven, the marriage at thirty-one, Widow's Notch at twenty-four and Greybridge at twenty-eight remain unchanged. The age-24 injury remains on the right shoulder. Frostgate Relief remains the rescue of forty-two miners and travellers, with two escorts killed and seven wounded. Widow's Notch remains eleven Bannermen killed, twenty-two wounded and fourteen Wardens rescued. Greybridge remains a four-day operation with three cracked ribs, four personnel killed and nine wounded.
+The scenes are newly authored additions and the authorial resolution of 14 December 2026 closes the former birth, lineage and event-identity gaps. Roderan's death at twenty, Elira's death at twenty-seven, marriage at thirty-one, Widow's Notch at twenty-four and Greybridge at twenty-eight remain unchanged.
 
 The literary treatment translates the full set of named inspirations into original motifs: disciplined vigilance, practical survival, honour under pressure, identity after betrayal, the moral injury of war, the movement away from vengeance, compassion alongside accountability, bodily endurance, professional restraint, grief held beneath public duty and persistence without supernatural mechanisms. The inspiration names are not inserted into the fictional setting.
 
@@ -561,7 +561,7 @@ No new birth date, birth emergency, named betrayer, secret sponsor, casualty tot
 
 The early household years and the staged development through age fourteen are expanded in [manuscript/eldar-garamov/childhood-before-the-watershed.md](../manuscript/eldar-garamov/childhood-before-the-watershed.md). The interlude adds scene-level development around the environment already described in Parts I and II: family life, ordinary household responsibility, the different lessons of Roderan and Elira, Serella's independence, Cassian's early family presence, Blackthorne Ward, the age-12 Frostgate Citadel inspection and pre-adolescent training.
 
-It intentionally leaves birth date and circumstances unresolved. Its new scenes are literary additions, not evidence of an otherwise undocumented birth crisis or a retcon of the recorded family history.
+The childhood interlude follows the fixed birth date, survivable birth circumstances and age-three first memory.
 
 
 ---
@@ -572,7 +572,7 @@ The identities previously left open in selected interpersonal betrayals and huma
 
 The principal interpersonal actors are Soren Halvek, Master Othren Malrec, Captain-Major Dacien Rhyve, Tavian Merrow, Ilyan Sorell, Steward Pellor Dain, Lord Arcten Varr, Merek Thorn, Dain Corven, Orric Fen and Lord Corvin Garamov. The campaign actors are Kharven Sorn, Ser Jorik Vale, Ser Bastian Rell, the field aliases “Veyr” and “Salk”, Teren Vask, Miraq Dorr, Factor Osvan Pell and Factor Renna Vey. The captured Confessor used the name Vaust Renn, which is not independently verified.
 
-The name amendment does not change the fixed chronology, casualties, outcomes or relationships. It does not identify the Unanswered Call recipient, any Boy-Scout handler, any alleged Blackthorne Well poison conspirator, the Widow's Notch sponsor or the Sealed Granary riot instigator. Vaust Renn's incomplete confession remains incomplete evidence. No guilt is assigned beyond the specific conduct recorded in the Named Adversaries Register.
+The identity amendment does not change the fixed chronology, casualties, outcomes or relationships. The Unanswered Call recipient is Ser Caldus Verne; the Boy-Scout recruiter is Sivren Dask; Graveglass agents are Dervan Voss and Hesta Rill; the Widow's Notch aliases and sponsor are Captain Arven Dask, Lieutenant Kerren Voss and Malvek Dast. No completed poison plot or unsupported guilt is implied.
 
 
 ---
