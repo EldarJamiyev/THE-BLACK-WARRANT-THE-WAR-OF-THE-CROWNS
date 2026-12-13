@@ -3245,12 +3245,9 @@ export class GameSimulation {
       updateIntelligenceSightings(this.state, this.graph);
     }
     const loadedFp = computeAuthoritativeStateFingerprint(this.state);
-    if (!this.state.meta.lastDailyChecksum) {
-      this.state.meta.lastDailyChecksum = loadedFp.checksum8;
-    }
-    if (!this.state.meta.lastDomainFingerprints) {
-      this.state.meta.lastDomainFingerprints = loadedFp.domains;
-    }
+    // Recompute after migration and reconciliation: a persisted diagnostic checksum may be stale.
+    this.state.meta.lastDailyChecksum = loadedFp.checksum8;
+    this.state.meta.lastDomainFingerprints = loadedFp.domains;
     this.state.meta.lastInvariantStatus = this.validateInvariants();
 
     this.markDirty(DIRTY_ALL);
