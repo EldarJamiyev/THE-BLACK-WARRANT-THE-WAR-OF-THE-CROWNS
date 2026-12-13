@@ -23,7 +23,7 @@ The Garamov Domain was founded by **Maelor Garamov, the Measure-Keeper**, follow
 
 The later Continental Compact of Crowns preserved this pre-existing protected jurisdiction within Garam. The High Sovereign's supremacy does not confer a unilateral power to dissolve the Garamov Compact, appoint the Domain's ruler, impose an unconsented garrison, or annex its territory. Such an act would be unlawful under the Compact and the wider constitutional order. Military occupation remains physically possible, but it is a breach and cannot create lawful title. Amendments require the lawful House sovereign, the Domain High Court acting through its constitutional procedure, and the Crown of Garam; any change affecting the Continental Compact must also comply with that wider order.
 
-Maelor is established as the founding figure, but the complete genealogy connecting him to Eldar remains open. No exact founding year, intervening generations, or unrecorded succession events may be invented. The authoritative account is [The Founding of the Garamov Domain](./docs/GARAMOV_DOMAIN_FOUNDING_HISTORY.md). This history does not alter the Domain's surveyed geography, population, forces, resources, or present operating baseline.
+Maelor is the founding figure, and the complete direct paternal line to Eldar is authorially fixed as Maelor → Arven → Torren → Halric → Edren → Maelor II → Othric → Vane → Roderan → Eldar. Arven, Maelor's son, was the first recognised successor after the First Vacancy. The founding year and wider collateral branches remain separate historical matters; the full direct line is in [The Complete Life Chronology](./docs/ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md). This genealogy does not alter the Domain's surveyed geography, population, forces, resources, or present operating baseline.
 
 ## The absolute peak-presence register
 
@@ -139,9 +139,9 @@ The seven-movement literary chronicle is now maintained at [manuscript/eldar-gar
 
 The chronicle develops the childhood and family foundations at Blackthorne Keep, Blackthorne Ward and Frostgate Watershed; the ten canonical formative experiences; Frostgate Relief; succession; the Lost Brotherhood and Black Banner; the documented war and frontier traumas; Widow's Notch; the age-26 winter-crossing mistake; Elira's final five-week illness and death at age 27; Greybridge at age 28; and Eldar's marriage to Aliya at age 31. It connects these events to the established relationships and to his sovereign identity while retaining the age-32 Campaign Day 1 boundary.
 
-**New narrative scenes are additions, not retcons.** The fixed outcomes, identities, ages, casualty figures, legal limits and unresolved facts in this file and the biographical register remain controlling. Roderan dies at age 20; Elira dies at age 27 after prolonged fever/lung sickness; Eldar's age-24 wound is through the right shoulder-lames; Widow's Notch records eleven Bannermen killed, twenty-two wounded and fourteen Wardens rescued; Greybridge remains the separate age-28 four-day operation with three cracked ribs, four dead and nine wounded; and marriage to Aliya remains age 31.
+**New narrative scenes are additions, not retcons.** The fixed outcomes, authorially resolved identities, ages, casualty figures and legal limits in this file and the biographical register remain controlling. Roderan dies at age 20; Elira dies at age 27 after prolonged fever/lung sickness; Eldar's age-24 wound is through the right shoulder-lames; Widow's Notch records eleven Bannermen killed, twenty-two wounded and fourteen Wardens rescued; Greybridge remains the separate age-28 four-day operation with three cracked ribs, four dead and nine wounded; and marriage to Aliya remains age 31.
 
-The Siege of Frostwall, Culling of the First Cadre, Winter of the Sealed Granary, Execution of the Boy-Scout, Collapse of Shaft Nine, Fever at the Timberline and Confessor of Graveglass remain unplaced unless a primary canon source supplies their chronology. Do not invent casualty totals, perpetrators, sponsors, identities, legal evidence or dialogue where the authoritative records leave them open. Captivity motifs do not establish a new personal captivity episode for Eldar. The captured Confessor remains a prisoner whose unfinished statement is incomplete evidence.
+The Siege of Frostwall is fixed at age sixteen; the Culling at twenty-three; the Sealed Granary at twenty-five; the Boy-Scout case at Eldar's age twenty-four (the courier was fifteen); Shaft Nine at twenty-six; Fever at the Timberline at twenty-nine; and the Confessor of Graveglass at thirty. Their participants, evidence, causes and limits are consolidated in the Complete Life Chronology. The Graveglass attempt was foiled before any contaminant entered Blackthorne Well. Captivity motifs do not establish a personal captivity episode for Eldar.
 
 All listed inspirations are translated into original themes and pressures; their names and fictional histories are not imported into the world. No supernatural ability, magic, resurrection, immortality, prophecy or literal divinity is introduced. Eldar remains at absolute peak-human capability, with grief, injury, error and material consequences intact.
 
@@ -150,42 +150,37 @@ All listed inspirations are translated into original themes and pressures; their
 
 The early-years scenes are additionally expanded in [manuscript/eldar-garamov/childhood-before-the-watershed.md](./manuscript/eldar-garamov/childhood-before-the-watershed.md). This interlude develops the earliest household years through age fourteen, including the distinct influence of Roderan, Elira, Serella and Cassian; small household duties; early lessons in evidence and fairness; Blackthorne Ward; the age-12 Frostgate Citadel inspection; and the beginning of formal training.
 
-These newly authored childhood scenes establish ordinary developmental experiences, not a new birth account. The exact birth date, medical circumstances and first recorded memory remain unresolved. No death, injury to a family member, hidden family betrayal or supernatural event is added.
+These childhood scenes now follow the authorially fixed birth account and age-three first memory. The birth was difficult but survivable; no supernatural cause, lasting injury or additional family death is introduced.
 
 
-## Named Adversaries Register — canonical identity amendment
+## Named Adversaries Register — closed authorial identity amendment
 
-This amendment authorises original identities for culpable actors in documented episodes. All names below are newly established supporting characters. None is a renaming of an existing principal character. The amendment changes previously open identity fields only; it does not alter fixed event outcomes, ages, casualty totals, the Black Banner's composition, or any unresolved sponsor and evidence question.
+All identities and event explanations below are binding authorial decisions dated 14 December 2026. They do not rename any established principal character or assign betrayal to Aliya, Serella, Cassian, Cedric, Lucien or the sworn Black Banner.
 
-| Incident | Newly established identity | Recorded responsibility | Limits preserved |
-|---|---|---|---|
-| Trusted Friend, age 15–16 | **Soren Halvek** | Close friend who spread deliberate private lies after Eldar defended him. | No other betrayal is attributed to Halvek. |
-| Mentor's Betrayal, age 16 | **Master Othren Malrec** | Appointed instructor who altered recommendations and privately obstructed an opportunity through envy. | Distinct from Ser Tristan Valehart, Hadrik Stonehand and unresolved Thorgar references. |
-| Stolen Achievement, age 17 | **Captain-Major Dacien Rhyve** | Older officer who claimed Eldar's route-and-supply plan, altered it and left Eldar answering for the altered version. | No new casualty or exact operational outcome. |
-| Abandoned Promise, age 18 | **Tavian Merrow** | Companion who promised support during the Frostgate Relief inquiry and disappeared when testimony was needed. | Eldar accepts command responsibility; Frostgate figures do not change. |
-| Loyalty Test, age 19 | **Ilyan Sorell** | Friend whose private secret Eldar protected, then exposed Eldar's vulnerabilities for leverage. | Eldar does not retaliate by revealing Sorell's secret. |
-| False Accusation, age 20 | **Steward Pellor Dain** and **Lord Arcten Varr** | Dain arranged the unauthorised requisition and allowed blame to fall on Eldar; Varr used patronage to shield Dain. | Dated orders and stores clear Eldar. No new punishment or public verdict is invented. |
-| Lost Brotherhood, age 21 | **Merek Thorn**, **Dain Corven** and **Orric Fen** | Identifiable organisers of distinct strands of withdrawal and active opposition after Eldar refused patronage and compromise. | Not an exhaustive membership roll and not Black Banner members. |
-| Family Disappointment, age 22 | **Lord Corvin Garamov** | Collateral cousin who dismissed Eldar's sacrifice after receiving support through a serious private crisis. | The crisis itself remains private; Corvin is not assigned other misconduct. |
-| Siege of Frostwall, pre-Banner, undated | **Kharven Sorn** | Named field commander of the raiders who attacked the isolated watch and Blackfang Ridge settlement. | Event remains pre-Banner and undated; no added casualty count, faction or external sponsor. |
-| Culling of the First Cadre, undated | **Ser Jorik Vale** and **Ser Bastian Rell** | Two principal ringleaders among the elite vanguard members who looted the neutral hamlet against orders. | Both were court-martialled and executed. They are not the complete perpetrator count; no hamlet name, date or extra casualty total is supplied. |
-| Widow's Notch, age 24 | **“Veyr”** and **“Salk”** | Two hostile field commanders recorded under operational aliases in the contested investigation. | Legal identities, affiliation and sponsor remain unknown. Eleven dead, twenty-two wounded and fourteen rescued remain fixed. |
-| Greybridge sabotage, age 28 | **Teren Vask** and **Miraq Dorr**; commercial principals **Factor Osvan Pell** and **Factor Renna Vey** | Vask and Dorr carried out the paid sabotage; Pell and Vey financed it to squeeze northern winter trade. | No larger hidden sponsor or unrecorded legal outcome is added. |
-| Confessor of Graveglass, undated | **Inquisitor Vaust Renn** | Name used by the captured Ashen inquisitor who gave the incomplete statement about an alleged threat to Blackthorne Well. | The name he gave is not independently verified; the confession is incomplete and does not prove a completed poison plot or identify conspirators. |
+| Incident | Identity or identities | Fixed responsibility and limits |
+|---|---|---|
+| Trusted Friend, ages 15–16 | **Soren Halvek** | Close friend who spread deliberate private lies after Eldar defended him. |
+| Mentor's Betrayal, age 16 | **Master Othren Malrec** | Appointed instructor who altered recommendations and obstructed an opportunity through envy; distinct from Hadrik, Thorgar and Ser Tristan Valehart. |
+| Stolen Achievement, age 17 | **Captain-Major Dacien Rhyve** | Claimed Eldar's logistics plan, altered it and left Eldar answering for the altered copy. |
+| Abandoned Promise, age 18 | **Tavian Merrow** | Companion who failed to support Eldar during the Frostgate Relief inquiry. |
+| Loyalty Test, age 19 | **Ilyan Sorell** | Exposed Eldar's vulnerabilities after Eldar protected Sorell's secret; Eldar did not retaliate by disclosing it. |
+| False Accusation, age 20 | **Steward Pellor Dain** and **Lord Arcten Varr** | Dain arranged the unauthorised requisition; Varr shielded him through patronage. Records cleared Eldar. |
+| Lost Brotherhood, age 21 | **Merek Thorn, Dain Corven, Orric Fen, Selwin Hart, Torren Vale, Jessa Dorn, Hadrin Malk, Edris Pell, Voren Dask, Calen Rusk, Meret Sorn** | Complete recognised eleven-person organising core of the pre-Banner volunteer circle; never the sworn Black Banner. |
+| Family Disappointment, age 22 | **Lord Corvin Garamov** | His failed quarry contract exposed his household to foreclosure; Eldar gave up the Crown Northern Liaison opportunity and guaranteed 7,800 crowns. Corvin later dismissed the sacrifice as ordinary family duty. |
+| Siege of Frostwall, age 16 | **Kharven Sorn** | Field commander of the raiders attacking the isolated watch and Blackfang Ridge settlement. No further faction or casualty count is added. |
+| Culling of the First Cadre, age 23 | **Ser Jorik Vale, Ser Bastian Rell, Halen Dorr, Perrin Voss, Oric Vale** | Five looters at Low Ash. Jorik and Bastian were executed after court-martial; the other three were stripped of the oath and referred to civil justice. |
+| Widow's Notch, age 24 | **Captain Arven Dask** (“Veyr”), **Lieutenant Kerren Voss** (“Salk”), sponsor **Malvek Dast** | Malvek was an Ashen Frontier Prefect seeking to test the Domain's response and seize frontier-register material. No order by the Ashen Emperor is established. |
+| Greybridge, age 28 | **Teren Vask, Miraq Dorr; Factor Osvan Pell and Factor Renna Vey** | Vask and Dorr carried out the paid sabotage; Pell and Vey financed it to squeeze northern winter trade. No larger sponsor is established. |
+| Sealed Granary, age 25 | **Edrin Vask** | Forged emergency issue chits and spread a false closure order during famine. No wider conspiracy existed. |
+| Boy-Scout case | **Neris Tal**, recruiter **Sivren Dask** | Neris was fifteen. A cipher strip, two relay logs and a coded receipt supported the hearing; no coerced confession was used. |
+| Shaft Nine, age 26 | **No human perpetrator** | Structural timber fatigue after an inspection interval was extended during a supply shortage; no sabotage. |
+| Fever at the Timberline, age 29 | **No human perpetrator** | Spring-melt contamination of an unprotected cistern by animal waste; nineteen soldiers fell ill and all survived. |
+| The Unanswered Call, age 27 | **Ser Caldus Verne** | The sealed note was lost in a blizzard-closed East Ridge relay. Caldus did not deliberately ignore Eldar. |
+| Boy Who Wore His Cloak, age 29 | **Orin Tallow** | Twelve-year-old war orphan disarmed without injury and placed in a supervised monastery with a stipend. |
+| Confessor of Graveglass, age 30 | **Vaust Renn; Dervan Voss and Hesta Rill** | Vaust's identity was independently verified; Dervan and Hesta prepared the foiled well-contamination attempt and were intercepted before any contaminant entered the water. |
+| Unforgiven Mistake, age 26 | **Mara Venn** | Head of the affected household party; after restitution and recovery, she declined reconciliation. Eldar respected her decision. |
 
-### Identities that remain unresolved
-
-- **The Unanswered Call recipient:** remains unknown; silence alone does not establish deliberate betrayal, motive or culpability.
-- **The Boy-Scout's handlers/recruiters:** no handler is established by the evidence register. Do not invent one or fabricate a wider conspiracy.
-- **The alleged Blackthorne Well poison conspirators:** remain unidentified because Vaust Renn's statement was incomplete; no completed poisoning is proven.
-- **The Widow's Notch sponsor and the attackers' wider affiliation:** remain unknown. “Veyr” and “Salk” are operational aliases, not proof of a faction.
-- **The Sealed Granary riot participants:** no mastermind or instigator is established. Do not turn famine and exposure deaths into a fabricated conspiracy.
-- **Shaft Nine and Fever at the Timberline:** no human perpetrator is established; retain collapse and outbreak as recorded causes.
-- **The age-26 winter-crossing harm:** Eldar's own decision is the established cause; surveyors are not saboteurs or betrayers.
-- **The Boy Who Wore His Cloak:** the child's identity remains open; he is a victim of war, not a named antagonist.
-
-The new names are authoritative within this repository from this amendment forward. Their biographies, family connections and later fates remain open unless separately established.
-
+The complete event chronology, evidence, and consequences are in [The Complete Life Chronology](./docs/ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md). Later biographies and fates of supporting figures remain open only where they concern events after Campaign Day 1; they do not reopen Eldar's completed pre-campaign biography.
 
 ## Complete authorial life chronology — 14 December 2026
 
