@@ -319,3 +319,81 @@ test('Phase 2.2B: every existing story chain and each authored branch prerequisi
   assert.equal(completedPaths, STORY_ARC_CHAINS.length * 3);
   assert.equal(appliedStages, STORY_ARC_CHAINS.length * 3 * 3);
 });
+
+
+test('Phase 2.2B: schema-v4 saves with omitted optional ledgers restore and continue deterministically', () => {
+  const seed = 2_220_204;
+  const source = new GameSimulation({ seed });
+  for (let hour = 0; hour < 24; hour++) source.stepHour();
+
+  const legacyV4 = JSON.parse(source.exportSnapshot());
+  assert.equal(legacyV4.meta.schemaVersion, 4);
+  assert.ok(legacyV4.livingRealm, 'The fixture must be an existing schema-v4 save, not a pre-v4 migration.');
+
+  // These ledgers were added after the initial schema-v4 shape and must remain optional
+  // when an older v4 save is opened. Core campaign state and causal history stay intact.
+  for (const key of [
+    'archivedCausalEventIndex',
+    'corridorDamage',
+    'crisisBacklogDays',
+    'pendingPersonalConsequences',
+    'deliveredPersonalConsequenceIds',
+    'rejectedEpistemicDispatches',
+    'characterLives',
+    'socialEncounterLog',
+    'governedContinent'
+  ]) {
+    delete legacyV4.livingRealm[key];
+  }
+  delete legacyV4.eventEcosystem;
+  delete legacyV4.politics.polityActionLog;
+  delete legacyV4.politics.factionPostures;
+  delete legacyV4.meta.appliedBattleIds;
+  delete legacyV4.worldExpansion.roadConditions;
+  delete legacyV4.worldExpansion.visitedGeneratedIds;
+
+  const snapshot = JSON.stringify(legacyV4);
+  const first = new GameSimulation({ seed });
+  const second = new GameSimulation({ seed });
+  first.loadFromSnapshot(snapshot);
+  second.loadFromSnapshot(snapshot);
+
+  for (const simulation of [first, second]) {
+    const realm = simulation.state.livingRealm;
+    assert.deepEqual(realm.archivedCausalEventIndex, {});
+    assert.deepEqual(realm.corridorDamage, {});
+    assert.deepEqual(realm.crisisBacklogDays, {});
+    assert.deepEqual(realm.pendingPersonalConsequences, []);
+    assert.deepEqual(realm.deliveredPersonalConsequenceIds, []);
+    assert.deepEqual(realm.rejectedEpistemicDispatches, []);
+    assert.ok(realm.characterLives && typeof realm.characterLives === 'object');
+    assert.deepEqual(realm.socialEncounterLog, []);
+    assert.ok(realm.governedContinent && typeof realm.governedContinent === 'object');
+    assert.deepEqual(simulation.state.eventEcosystem.cooldowns, {});
+    assert.deepEqual(simulation.state.eventEcosystem.history, []);
+    assert.deepEqual(simulation.state.politics.polityActionLog, []);
+    assert.deepEqual(simulation.state.politics.factionPostures, {});
+    assert.deepEqual(simulation.state.meta.appliedBattleIds, []);
+    assert.deepEqual(simulation.state.worldExpansion.roadConditions, {});
+    assert.deepEqual(simulation.state.worldExpansion.visitedGeneratedIds, []);
+    assert.equal(simulation.state.meta.schemaVersion, 4);
+    assert.equal(simulation.validateInvariants().ok, true);
+  }
+
+  assert.equal(first.state.meta.rngCalls, second.state.meta.rngCalls);
+  for (let hour = 0; hour < 24; hour++) {
+    first.stepHour();
+    second.stepHour();
+  }
+
+  assert.deepEqual(
+    JSON.parse(first.exportSnapshot()),
+    JSON.parse(second.exportSnapshot()),
+    'Two independently restored v4 saves with omitted optional ledgers must continue identically.'
+  );
+  assert.equal(first.state.meta.rngCalls, second.state.meta.rngCalls);
+  assert.equal(first.state.meta.totalDaysElapsed, 2);
+  assert.equal(second.state.meta.totalDaysElapsed, 2);
+  assert.equal(first.validateInvariants().ok, true);
+  assert.equal(second.validateInvariants().ok, true);
+});
