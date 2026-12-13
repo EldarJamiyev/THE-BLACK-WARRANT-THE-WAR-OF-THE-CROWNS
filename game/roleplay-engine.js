@@ -14,6 +14,12 @@ import { storyCardBridge } from './story-card-bridge.js';
 import { evaluateProposedAIActions, confirmProposedAIAction, resolveActorAuthority } from './ai-action-validator.js';
 import { compute30DayForecast, previewGrainImportOrder } from './economy.js';
 import { confrontCassian, evaluateCassianEvidence, evaluateVeyraGrainDistress } from './living-realm.js';
+import {
+  VANE_GARAMOV_CHARACTER,
+  ensurePersistentNpcMemories,
+  generateVaneGroundedResponse,
+  evaluateVaneEpistemicAccess
+} from './persistent-npc-memory.js';
 
 export const ROLEPLAY_STANCES = [
   { id: 'sovereign_law', label: 'Sovereign Law', desc: 'Cite the Garamov Compact, written charters, and formal jurisdiction.' },
@@ -63,6 +69,10 @@ const OPENING_PROSE = {
   roderic_vael: {
     scene: 'Duke Roderic Vael waits under strict Compact escort outside Frostgate Outer Hall, iron mail crisp beneath an unadorned slate surcoat.',
     speech: '"Save court flatteries for Lion Square clerks, Eldar Garamov. Tell me how many sworn pikes can hold your winter passes and where your flank stands when Valedorn cracks."'
+  },
+  vane_garamov: {
+    scene: 'A peat fire burns low in the quiet upper study of Blackthorne Keep. Vane Garamov—Roderan\'s father and Eldar\'s paternal grandfather—sets aside an old watershed survey book without presumption of office.',
+    speech: '"You carry the lawful seal of the Domain, Eldar, not I. Before we weigh any report or custom today, tell me plainly who witnessed it and what record stands behind it."'
   }
 };
 
@@ -336,6 +346,35 @@ export class RoleplayEngine {
     if (!cleanText && !options.allowEmptyContinue) return null;
     const character = this.brain.getCharacter(charId);
     const record = this.brain.getRecord(charId);
+
+    if (charId === 'vane_garamov') {
+      ensurePersistentNpcMemories(this.sim.state);
+      const vaneOut = generateVaneGroundedResponse(this.sim.state, cleanText, {
+        stanceId,
+        attachedEvidenceIds
+      });
+      record.turnCount = (record.turnCount || 0) + 1;
+      record.shortTerm.push({ player: cleanText, npc: vaneOut.reply_text, day: (this.sim.state.meta.totalDaysElapsed || 0) + 1 });
+      if (record.shortTerm.length > 16) record.shortTerm.shift();
+      this.sim.emit('stateChanged', this.sim.state);
+      return {
+        character,
+        reply: vaneOut.reply_text,
+        innerThought: vaneOut.inner_thought,
+        mode: vaneOut.mode,
+        epistemicAccess: vaneOut.epistemicAccess,
+        topic: vaneOut.topic,
+        recalledMemoryId: vaneOut.recalledMemoryId,
+        memoryWrite: vaneOut.memoryWrite,
+        relationship: { ...record },
+        evaluatedProposals: [],
+        followUpHooks: [
+          'Ask about the First Compact and custom vs. written law',
+          'State the strongest evidence against your current course',
+          'Ask what he recalls from our previous conversation'
+        ]
+      };
+    }
 
     const attachedEvidence = (attachedEvidenceIds || [])
       .map(cid => STORY_CARDS.find(c => c.id === Number(cid)))

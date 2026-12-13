@@ -20,6 +20,8 @@ import {
   isNpcMemoryVisible
 } from './living-realm.js';
 
+import { VANE_GARAMOV_CHARACTER, ensurePersistentNpcMemories } from './persistent-npc-memory.js';
+
 export class CognitiveNPCBrain {
   constructor(simState) {
     this.state = simState;
@@ -152,6 +154,13 @@ export class CognitiveNPCBrain {
   }
 
   getCharacter(charId) {
+    if (charId === 'vane_garamov') {
+      return {
+        ...VANE_GARAMOV_CHARACTER,
+        personality: { ...VANE_GARAMOV_CHARACTER.personality },
+        initialRelation: { ...VANE_GARAMOV_CHARACTER.initialRelation }
+      };
+    }
     const base = ALL_COGNITIVE_NPCS.find(c => c.id === charId) || ALL_COGNITIVE_NPCS[1];
     return getFullCharacterProfile(base, this.state);
   }
@@ -162,6 +171,34 @@ export class CognitiveNPCBrain {
 
   getRecord(charId) {
     this.ensureInitialized();
+    if (charId === 'vane_garamov') {
+      ensurePersistentNpcMemories(this.state);
+      if (!this.state.npcMemories.vane_garamov) {
+        const initRel = VANE_GARAMOV_CHARACTER.initialRelation;
+        this.state.npcMemories.vane_garamov = {
+          trust: initRel.trust,
+          standing: initRel.standing,
+          deterrence: initRel.deterrence,
+          respect: initRel.respect,
+          loyalty: initRel.loyalty,
+          affection: initRel.affection,
+          fear: 12,
+          resentment: initRel.resentment,
+          opinionModifiers: [{ label: 'House Garamov Kinship', value: 25, decayPerMonth: 0 }],
+          memories: ['Senior House elder residing privately within Blackthorne Keep household.'],
+          shortTerm: [],
+          episodic: [],
+          semanticMemories: [],
+          archiveLog: [],
+          archiveIndex: {},
+          longTermSummary: '',
+          turnCount: 0,
+          innerThoughtRevealed: false,
+          leverageHook: null
+        };
+      }
+      return this.state.npcMemories.vane_garamov;
+    }
     return this.state.npcMemories[charId] || this.state.npcMemories.aliya_jamiyeva;
   }
 

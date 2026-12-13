@@ -1427,7 +1427,18 @@ const SIGNATURE_VOICE_CASTS = Object.freeze({
   eldar_garamov: { gemini: 'Alnilam', elevenlabs: 'pNInz6obpgDQGcFmaJgB', groq: 'troy', openai: 'onyx' },
   rovan_iii: { gemini: 'Orus', elevenlabs: 'onwK4e9ZLuTAKqWW03F9', groq: 'daniel', openai: 'onyx' },
   cedric_ravenshield: { gemini: 'Fenrir', elevenlabs: 'SOYHLrjzK2X1ezoPC6cr', groq: 'troy', openai: 'onyx' },
-  cassian_garamov: { gemini: 'Umbriel', elevenlabs: 'N2lVS1w4EtoT3dr4eOWO', groq: 'austin', openai: 'echo' },
+  cassian_garamov: {
+    gemini: 'Umbriel',
+    elevenlabs: 'N2lVS1w4EtoT3dr4eOWO',
+    groq: 'austin',
+    openai: 'echo'
+  },
+  vane_garamov: {
+    gemini: 'Orus',
+    elevenlabs: 'onwK4e9ZLuTAKqWW03F9',
+    groq: 'daniel',
+    openai: 'onyx'
+  },
   darius_varkhan: { gemini: 'Iapetus', elevenlabs: 'nPczCjzI2devNBz1zQrb', groq: 'daniel', openai: 'onyx' },
   arslan_temur: { gemini: 'Algieba', elevenlabs: '9UkSzT7q6hHn2816dPE1', groq: 'troy', openai: 'onyx' },
   edric_aldricson: { gemini: 'Puck', elevenlabs: 'IKne3meq5aSn9XLyUdCD', groq: 'austin', openai: 'echo' },

@@ -10,6 +10,7 @@
  */
 
 import { CANON_ANCHORS, CANON_SETTLEMENTS, SEVEN_ELECTORS, POLITIES, CANON_CHARACTERS, resolveLocationId } from './canon-data.js';
+import { createInitialVaneMemoryState, ensurePersistentNpcMemories } from './persistent-npc-memory.js';
 import { CHRONICLE_BOOK_META, CHRONICLE_SURVEY_SECTORS, HISTORICAL_MILESTONES_CODEX } from './chronicle-book.js';
 import { createSeededRng } from './world-scale-manifest.js';
 import { ProvinceGraph, PARTY_MARCH_PROFILES } from './province-graph.js';
@@ -273,6 +274,7 @@ export class GameSimulation {
         version: '4.0.0',
         schemaVersion: SAVE_SCHEMA_VERSION,
         migratedFromVersion: null,
+        campaignInstanceId: `bw_camp_${Number(this.seed || 0).toString(36)}`,
         seed: this.seed,
         rngCalls: this._rngCalls,
         toneMode,
@@ -406,6 +408,9 @@ export class GameSimulation {
       ],
       tutorialStep: 0, // 0, 1, 2, or -1 (dismissed)
       npcMemories: {},
+      persistentNpcMemories: {
+        vane_garamov: createInitialVaneMemoryState(`bw_camp_${Number(this.seed || 0).toString(36)}`)
+      },
       resolvedTopics: {},
       dispatchResponses: {},
       intelligence: {
@@ -3035,6 +3040,12 @@ export class GameSimulation {
     if (parsed.skills) this.state.skills = { ...this.state.skills, ...parsed.skills };
     if (parsed.dynasty) this.state.dynasty = { ...this.state.dynasty, ...parsed.dynasty };
     if (parsed.npcMemories) this.state.npcMemories = { ...parsed.npcMemories };
+    if (parsed.persistentNpcMemories && typeof parsed.persistentNpcMemories === 'object') {
+      this.state.persistentNpcMemories = JSON.parse(JSON.stringify(parsed.persistentNpcMemories));
+    } else {
+      this.state.persistentNpcMemories = {};
+    }
+    ensurePersistentNpcMemories(this.state);
     if (parsed.resolvedTopics) this.state.resolvedTopics = { ...parsed.resolvedTopics };
     this.state.dispatchResponses = parsed.dispatchResponses && typeof parsed.dispatchResponses === 'object'
       ? { ...parsed.dispatchResponses }

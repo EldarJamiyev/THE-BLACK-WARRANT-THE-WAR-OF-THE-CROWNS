@@ -1,6 +1,6 @@
 # Vane Garamov — Persistent NPC Design Specification
 
-**Status:** Documentation specification only; not an implemented runtime feature.  
+**Status:** Implemented & verified in runtime (`game/persistent-npc-memory.js`, `game/npc-brain.js`, `game/roleplay-engine.js`, `game/engine-core.js`, `game/ui-modals.js`, `tests/vane-persistent-npc.test.mjs`).  
 **Canon authority:** [Vane Garamov — Canonical Historical Biography](./VANE_GARAMOV_EVIDENCE_LEDGER.md).  
 **Scope:** Define the intended persistent, context-aware campaign presence of Vane Garamov while preserving the existing NPC, dialogue, world-simulation and save architecture.
 

@@ -110,7 +110,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
           : `<button type="button" class="cmd-btn gold" data-action="march-here" data-id="${settlement.id}">Order Eldar to March Here</button>`}
         <button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="history">History &amp; Story Cards (${locDossier?.matchedCards?.length || 0})</button>
         ${settlement.id === 'blackthorne_keep'
-          ? '<button type="button" class="cmd-btn" data-action="visit-rose-garden">Visit Aliya\'s Rose Garden</button>'
+          ? '<button type="button" class="cmd-btn" data-action="visit-rose-garden">Visit Aliya\'s Rose Garden</button><button type="button" class="cmd-btn" data-action="open-parley" data-id="vane_garamov" data-bw-id="btn-visit-vane">Counsel with Grandfather Vane Garamov</button>'
           : ''}
       </div>
     `;

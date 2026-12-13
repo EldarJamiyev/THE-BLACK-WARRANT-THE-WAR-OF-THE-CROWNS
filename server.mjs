@@ -1355,6 +1355,18 @@ const server = http.createServer(async (req, res) => {
       activeProvider,
       activeBadge,
       activeModel,
+      tieredRouting: {
+        simulation_fast: LOCAL_ENV.GROQ_API_KEY
+          ? { provider: 'groq', model: GROQ_OPEN_MODELS[0] }
+          : (LOCAL_ENV.MISTRAL_API_KEY
+            ? { provider: 'mistral', model: MISTRAL_MODELS[0] }
+            : (LOCAL_ENV.OPENROUTER_API_KEY ? { provider: 'openrouter', model: LOCAL_ENV.OPENROUTER_MODEL || OPENROUTER_FREE_MODELS[0] } : { provider: 'offline', model: 'deterministic_offline' })),
+        parley_deep: LOCAL_ENV.OPENROUTER_API_KEY
+          ? { provider: 'openrouter', model: LOCAL_ENV.OPENROUTER_ROLEPLAY_MODEL || LOCAL_ENV.OPENROUTER_MODEL || OPENROUTER_FREE_MODELS[0] }
+          : (LOCAL_ENV.LLM_BASE_URL
+            ? { provider: 'openai_compatible', model: LOCAL_ENV.LLM_MODEL || 'custom' }
+            : (LOCAL_ENV.GROQ_API_KEY ? { provider: 'groq', model: GROQ_OPEN_MODELS[0] } : { provider: 'offline', model: 'deterministic_offline' }))
+      },
       openrouterFreeModels: OPENROUTER_FREE_MODELS,
       groqModels: GROQ_OPEN_MODELS,
       mistralModels: MISTRAL_MODELS,
@@ -1389,8 +1401,22 @@ const server = http.createServer(async (req, res) => {
     try {
       const body = await readJsonBody(req);
       const wantsStream = Boolean(body?.stream);
+      const tier = String(body?.tier || 'parley_deep').toLowerCase();
+      const effectiveEngineConfig = { ...(body?.engineConfig || {}) };
+      if (!effectiveEngineConfig.preset) {
+        if (tier === 'simulation_fast' && LOCAL_ENV.GROQ_API_KEY) {
+          effectiveEngineConfig.preset = 'groq';
+        } else if (tier === 'simulation_fast' && LOCAL_ENV.MISTRAL_API_KEY) {
+          effectiveEngineConfig.preset = 'mistral';
+        }
+      }
+      const effectiveModel = body?.model || (
+        tier === 'parley_deep' && LOCAL_ENV.OPENROUTER_ROLEPLAY_MODEL
+          ? LOCAL_ENV.OPENROUTER_ROLEPLAY_MODEL
+          : undefined
+      );
       if (!wantsStream) {
-        const reply = await queryProvidersWithFailover(body?.packet || {}, body?.model, null, body?.engineConfig || null);
+        const reply = await queryProvidersWithFailover(body?.packet || {}, effectiveModel, null, effectiveEngineConfig);
         if (!reply || reply.error) {
           const status = Number(reply?.errorCode) || 502;
           res.writeHead(status >= 400 ? status : 502, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -1411,7 +1437,7 @@ const server = http.createServer(async (req, res) => {
           'Cache-Control': 'no-store',
           Connection: 'keep-alive'
         });
-        const reply = await queryProvidersWithFailover(body?.packet || {}, body?.model, null, body?.engineConfig || null);
+        const reply = await queryProvidersWithFailover(body?.packet || {}, effectiveModel, null, effectiveEngineConfig);
         if (!reply || reply.error) {
           res.write(`data: ${JSON.stringify({
             error: true,
