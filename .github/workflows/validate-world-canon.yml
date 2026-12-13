@@ -40,7 +40,7 @@ jobs:
         with:
           node-version: "20"
       - name: Validate Story Cards, assets, canon integrity, security, and simulation tests
-        run: npm run lint && npm test && npm run build
+        run: npm run lint && npm run build && npm run test:multiyear
 
       - name: Upload deterministic campaign evidence
         if: always()
