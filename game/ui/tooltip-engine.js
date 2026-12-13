@@ -5,7 +5,9 @@
  */
 
 import { STORY_CARDS, POLITIES } from '../canon-data.js';
-import { compute30DayForecast } from '../economy.js';
+import { compute30DayForecast, computeReservistLaborPenalty, computeSupplyWarningTier } from '../economy.js';
+import { computeAllElectorBreakdowns } from '../political-registry.js';
+import { formatCanonicalNumber } from '../i18n.js';
 import { storyCardBridge } from '../story-card-bridge.js';
 import { esc } from '../ui-chrome.js';
 
@@ -67,17 +69,18 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
   if (metric === 'treasury') {
     const forecast = compute30DayForecast(s.economy, s.logistics, isWinter);
     const projectedNet30d = Math.round((forecast.dailyCashDeltaSM || 0) * 30);
-    const activeRes = s.logistics?.reservists?.activeCalled || 0;
-    const laborPenalty = eco.reservistLaborPenaltySM || 0;
+    const resPenalty = computeReservistLaborPenalty(s.logistics);
+    const activeRes = resPenalty.called;
+    const laborPenalty = eco.weeklyLaborLossSM || 0;
     const netCls = projectedNet30d >= 0 ? 'good' : 'warn';
     return {
       title: 'Sovereign Treasury & Receipts',
-      badge: `${Math.round(eco.treasurySM || 0).toLocaleString()} SM`,
+      badge: `${formatCanonicalNumber(Math.round(eco.treasurySM || 0))} SM`,
       rows: [
-        { label: 'Annual Baseline', value: `${(eco.annualReceiptsSM || 137000).toLocaleString()} in / ${(eco.annualExpendituresSM || 132000).toLocaleString()} out` },
-        { label: '30-Day Net Forecast', value: `${projectedNet30d >= 0 ? '+' : ''}${projectedNet30d.toLocaleString()} SM`, cls: netCls },
-        { label: '30-Day Projected Balance', value: `${Math.round(forecast.projectedTreasury30d || 0).toLocaleString()} SM` },
-        { label: 'Reservist Labor Trade-off', value: activeRes > 0 ? `-${Math.round(laborPenalty)} SM/wk (${activeRes} called)` : '0 called (mines full staff)' }
+        { label: 'Annual Baseline', value: `${formatCanonicalNumber(eco.annualReceiptsSM || 137000)} in / ${formatCanonicalNumber(eco.annualSpendingSM || 132000)} out` },
+        { label: '30-Day Net Forecast', value: `${projectedNet30d >= 0 ? '+' : ''}${formatCanonicalNumber(projectedNet30d)} SM`, cls: netCls },
+        { label: '30-Day Projected Balance', value: `${formatCanonicalNumber(Math.round(forecast.projectedTreasury30d || 0))} SM` },
+        { label: 'Reservist Labor Trade-off', value: activeRes > 0 ? `-${formatCanonicalNumber(Math.round(laborPenalty))} SM/wk (${formatCanonicalNumber(activeRes)} called · -${resPenalty.penaltyPct.toFixed(1)}% mines/farms)` : '0 called (mines & farms full staff)', cls: activeRes > 0 ? 'warn' : 'good' }
       ],
       links: [
         { label: 'Garamov Compact', canonTerm: 'garamov_compact' }
@@ -88,6 +91,7 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
 
   if (metric === 'grain') {
     const forecast = compute30DayForecast(s.economy, s.logistics, isWinter);
+    const supplyWarn = computeSupplyWarningTier(s.economy, s.logistics, isWinter);
     const stores = Math.round(eco.grainStoresT || 0);
     const dailyBurn = forecast.grossDailyGrainBurnT || (12 + (bb.mobilizedStrength || 200) * 0.015);
     const daysLeft = forecast.daysUntilGrainDeficit ?? Math.round(stores / Math.max(1, dailyBurn));
@@ -95,12 +99,13 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
     const ratio = Math.round((route?.currentFlowRatio ?? 1) * 100);
     return {
       title: 'Winter Granary & Supply Chain',
-      badge: `${stores.toLocaleString()} t`,
+      badge: `${formatCanonicalNumber(stores)} t`,
       rows: [
+        { label: 'Supply Warning Tier', value: supplyWarn.tier === 'nominal' ? 'Nominal' : supplyWarn.tier.replace(/_/g, ' ').toUpperCase(), cls: supplyWarn.tier === 'nominal' ? 'good' : 'warn' },
         { label: 'Daily Domain & Banner Burn', value: `${dailyBurn.toFixed(1)} t / day (~${daysLeft} days)` },
-        { label: '30-Day Projected Stores', value: `${Math.round(forecast.projectedGrain30d || 0).toLocaleString()} t`, cls: (forecast.projectedGrain30d || 0) < 800 ? 'warn' : 'good' },
-        { label: 'Pending Goldmere Convoy', value: `${Math.round(eco.pendingGrainImportsT || 0)} t clearing Frostgate` },
-        { label: 'Goldmere Corridor Flow', value: `${ratio}% capacity (${forecast.effectiveCartsDay} carts/d)`, cls: ratio < 70 ? 'warn' : 'good' }
+        { label: '30-Day Projected Stores', value: `${formatCanonicalNumber(Math.round(forecast.projectedGrain30d || 0))} t`, cls: (forecast.projectedGrain30d || 0) < 800 ? 'warn' : 'good' },
+        { label: 'Pending Goldmere Convoy', value: `${formatCanonicalNumber(Math.round(eco.pendingGrainImportsT || 0))} t clearing Frostgate` },
+        { label: 'Goldmere Corridor & Fodder', value: `${ratio}% flow (${forecast.effectiveCartsDay} carts/d) · ${supplyWarn.fodderDaysRemaining}d fodder`, cls: ratio < 70 ? 'warn' : 'good' }
       ],
       links: [
         { label: 'Closed-Frontier Rule', canonTerm: 'closed_frontier_rule' }
@@ -116,7 +121,7 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
       badge: `${bb.mobilizedStrength || 200} / ${bb.totalSworn || 1000}`,
       rows: [
         { label: 'Muster Horizon', value: bb.musterHoursRemaining > 0 ? `${bb.musterStage} (${bb.mobilizedStrength} → ${bb.targetMuster}, ${bb.musterHoursRemaining}h)` : `${bb.musterStage} (Steady)` },
-        { label: 'Domain Security (Separate)', value: `${s.logistics?.domainSecurity?.permanentStrength || 700} permanent watch` },
+        { label: 'Domain Security (Separate)', value: `${s.logistics?.domainForces?.permanentSecurity || 700} permanent watch · ${s.logistics?.domainForces?.reservistsCalled || 0} reservists` },
         { label: 'Field Fatigue & Gear', value: `${Math.round(s.logistics?.playerParty?.fatigue || 0)}% fatigue · ${Math.round(eq.durabilityPct ?? 100)}% gear` },
         { label: 'Ironvale Repair Stock', value: `${(eq.ironRepairStockT ?? 12).toFixed(1)} t wrought iron` }
       ],
@@ -129,16 +134,19 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
   }
 
   if (metric === 'electors') {
-    const pledged = (s.politics?.electors || []).filter(e => e.leaning === 'eldar_garamov');
-    const undecided = (s.politics?.electors || []).filter(e => !e.leaning || e.leaning === 'undecided');
-    const forCount = sim.getElectorSupportCount();
+    const breakdown = computeAllElectorBreakdowns(s);
+    const pledged = breakdown.electors.filter(e => e.isPledged);
+    const nextTarget = breakdown.electors
+      .filter(e => !e.isPledged)
+      .sort((a, b) => a.supportGap - b.supportGap)[0];
     return {
       title: 'Seven Electors Quorum',
-      badge: `${forCount} / 7 Pledged`,
+      badge: `${breakdown.pledgedCount} / 7 Pledged`,
       rows: [
-        { label: 'Coronation Quorum', value: '4 of 7 Electors Required', cls: forCount >= 4 ? 'good' : 'gold' },
+        { label: 'Coronation Quorum', value: breakdown.quorumMet ? 'Quorum Met (4+ of 7)' : `4 of 7 Required (${breakdown.votesNeeded} more needed)`, cls: breakdown.quorumMet ? 'good' : 'gold' },
         { label: 'Pledged to House Garamov', value: pledged.length ? pledged.map(e => e.name).join(', ') : 'None yet' },
-        { label: 'Swinging / Undecided', value: `${undecided.length} seats open to negotiation` }
+        { label: 'Closest Swing Elector', value: nextTarget ? `${nextTarget.holder} (${nextTarget.support}/70 · ${nextTarget.priorityDomain})` : 'All Electors aligned' },
+        ...(nextTarget?.topBlockers?.[0] ? [{ label: 'Primary Blocker', value: nextTarget.topBlockers[0], cls: 'warn' }] : [])
       ],
       links: [
         { label: 'Law of the Seven Electors', canonTerm: 'seven_electors' }

@@ -1014,3 +1014,132 @@ export function getCharacterKinLinks(characterId) {
   if (rec.patronageId) links.push({ relation: 'Patron / Superior', targetId: rec.patronageId, status: rec.lineageStatus });
   return links;
 }
+
+/**
+ * Institutional priority profiles for each of the Seven Electors of Valedorn.
+ * Drives transparent "Why This Elector Votes This Way" breakdowns & 4-of-7 quorum math.
+ */
+export const ELECTOR_INSTITUTIONAL_PRIORITIES = Object.freeze({
+  goldmere_elector: {
+    priorityDomain: 'Grain Contracts & River Barge Security',
+    keyLever: 'grain_charter',
+    summary: 'Countess Elsbeth weighs Goldmere granary contracts, Blackfen barge transit, and solvency.'
+  },
+  veyrmark_elector: {
+    priorityDomain: 'Banking Neutrality & Sovereign Solvency',
+    keyLever: 'embassy',
+    summary: 'Grand Duke Othmar demands Silvercross debt discipline, treaty neutrality, and low war debt.'
+  },
+  northern_marches: {
+    priorityDomain: 'Frontier Garrison Readiness & Watch Integrity',
+    keyLever: 'pact',
+    summary: 'Marquess Valric Thornwall backs disciplined mountain defence and credible northern deterrence.'
+  },
+  ironvale_elector: {
+    priorityDomain: 'Foundry Fuel, Iron & Skilled Labour Retention',
+    keyLever: 'grain_charter',
+    summary: 'Lord Oswin Ironholt prioritizes steel/charcoal synergy and uninterrupted foundry workforce.'
+  },
+  chartered_cities: {
+    priorityDomain: 'Guild Charters, Safe Roads & Customs Law',
+    keyLever: 'embassy',
+    summary: 'Magister Lysa Quill requires open trade corridors, predictable tolls, and lawful municipal writs.'
+  },
+  western_houses: {
+    priorityDomain: 'Feudal Constitutional Balance & Compact Compliance',
+    keyLever: 'pact',
+    summary: 'Lord Cedric Ashbourne demands constitutional legality and balanced western noble rights.'
+  },
+  church_first_light: {
+    priorityDomain: 'Canonical Legitimacy, Oath-Keeping & Coronation Law',
+    keyLever: 'embassy',
+    summary: 'Pontiff-King Aurelian IX authenticates only lawful, honourable succession backed by verified records.'
+  }
+});
+
+/**
+ * Pure, deterministic institutional evaluation breakdown for a single Elector.
+ */
+export function computeElectorBreakdown(state, electorId) {
+  const electors = state?.politics?.electors || [];
+  const elector = electors.find(e => e.id === electorId || e.characterId === electorId);
+  if (!elector) return null;
+
+  const meta = ELECTOR_INSTITUTIONAL_PRIORITIES[elector.id] || {
+    priorityDomain: 'Constitutional & Strategic Alignment',
+    keyLever: 'embassy',
+    summary: 'Weighs Compact legality, solvency, and proven conduct.'
+  };
+  const support = Math.round(Number(elector.eldarSupport ?? 0));
+  const supportThreshold = 70;
+  const domainLegitimacy = Math.round(Number(state?.livingRealm?.polityPolitics?.garamov_domain?.legitimacy ?? state?.politics?.legitimacy ?? 75));
+  const legitimacyGate = 70;
+  const isPledged = elector.leaning === 'eldar_garamov' || elector.backing === 'eldar';
+
+  const topBlockers = [];
+  if (support < supportThreshold) {
+    topBlockers.push(`Support ${support}/100 (requires ${supportThreshold}+ to pledge seal)`);
+  }
+  if (domainLegitimacy < legitimacyGate) {
+    topBlockers.push(`Domain Legitimacy ${domainLegitimacy}/100 (requires ${legitimacyGate}+ for formal authentication)`);
+  }
+  if (elector.id === 'veyrmark_elector' && Number(state?.economy?.debtSM || 0) > 2000) {
+    topBlockers.push(`Elevated sovereign debt (${Math.round(state.economy.debtSM)} SM) alarms Silvercross bankers`);
+  }
+  if (elector.id === 'goldmere_elector' && Number(state?.economy?.tradeFlowMultiplier ?? 1) < 0.75) {
+    topBlockers.push('Disrupted river/road grain flow slows Goldmere barge charters');
+  }
+  if (elector.id === 'ironvale_elector' && Number(state?.economy?.activeLaborPenaltyPct || 0) >= 10) {
+    topBlockers.push(`Heavy reservist call-up (-${Number(state.economy.activeLaborPenaltyPct).toFixed(1)}% mine/foundry output)`);
+  }
+  if (elector.id === 'church_first_light' && Number(state?.morality?.legality ?? 70) < 60) {
+    topBlockers.push('Lumenhold canonists require stronger documented legality (>= 60)');
+  }
+  if (elector.id === 'chartered_cities' && Number(state?.economy?.cargoTollPct ?? 3) > 4) {
+    topBlockers.push('Punitive external cargo tolls alienate Chartered Cities guilds');
+  }
+
+  const recommendedLevers = [];
+  if (!isPledged) {
+    recommendedLevers.push(meta.keyLever === 'grain_charter'
+      ? 'Dispatch Grain / Trade Charter'
+      : (meta.keyLever === 'pact' ? 'Offer Frontier Security Guarantee' : 'Send Formal Electoral Embassy'));
+    recommendedLevers.push('Present verified Story Card evidence in Parley');
+  }
+
+  return {
+    id: elector.id,
+    name: elector.name,
+    holder: elector.holder,
+    characterId: elector.characterId,
+    seatId: elector.seatId,
+    leaning: elector.leaning,
+    isPledged,
+    support,
+    supportThreshold,
+    supportGap: Math.max(0, supportThreshold - support),
+    domainLegitimacy,
+    legitimacyGate,
+    priorityDomain: meta.priorityDomain,
+    summary: meta.summary,
+    topBlockers,
+    recommendedLevers
+  };
+}
+
+/**
+ * Evaluate all Seven Electors and return strict 4-of-7 High Throne quorum status.
+ */
+export function computeAllElectorBreakdowns(state) {
+  const electors = state?.politics?.electors || [];
+  const list = electors.map(e => computeElectorBreakdown(state, e.id)).filter(Boolean);
+  const pledgedCount = list.filter(e => e.isPledged).length;
+  return {
+    totalSeats: 7,
+    quorumRequired: 4,
+    pledgedCount,
+    votesNeeded: Math.max(0, 4 - pledgedCount),
+    quorumMet: pledgedCount >= 4,
+    electors: list
+  };
+}

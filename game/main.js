@@ -374,7 +374,7 @@ class BlackWarrantApp {
             const optIdx = Number(payload.optionIndex || 0);
             const opt = d.choices?.[optIdx] || d.options?.[optIdx];
             if (!opt) return { ok: false, error: `Invalid optionIndex ${optIdx}` };
-            const res = this.sim.dispatch({ type: 'RESOLVE_DILEMMA', dilemmaId: d.id, choiceId: opt.id });
+            const res = this.sim.executeCommand({ type: 'RESOLVE_DILEMMA', dilemmaId: d.id, choiceId: opt.id });
             this.refreshHUD(DIRTY_ALL);
             return { ok: Boolean(res?.ok !== false), dilemmaId: d.id, choiceId: opt.id };
           }

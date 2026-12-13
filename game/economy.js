@@ -315,7 +315,7 @@ export function previewTradeConvoy(economy, targetId, state, graph) {
 
 /**
  * Compute proportional Domain workforce penalty when emergency reservists (0–1,800) are called away
- * from surveyed mines, quarries, and timber mills (up to -22% at 1,800 reservists).
+ * from surveyed mines, quarries, farms, and timber/cart teams (up to -22% at 1,800 reservists).
  */
 export function computeReservistLaborPenalty(logistics) {
   const maxRes = Number(logistics?.domainForces?.reservistsMax || 1800);
@@ -323,7 +323,76 @@ export function computeReservistLaborPenalty(logistics) {
   const penaltyRatio = (called / 1800) * 0.22;
   const penaltyPct = Math.round(penaltyRatio * 1000) / 10;
   const multiplier = Math.max(0.78, 1 - penaltyRatio);
-  return { called, penaltyRatio, penaltyPct, multiplier };
+  // Deterministic allocation across the 4 primary Domain working strata
+  const strataImpact = {
+    miners: Math.round(called * 0.32),
+    quarrymen: Math.round(called * 0.22),
+    highlandFarmers: Math.round(called * 0.28),
+    cartersTeamsters: Math.max(0, called - Math.round(called * 0.32) - Math.round(called * 0.22) - Math.round(called * 0.28))
+  };
+  const cartCapacityPenaltyPct = Math.round((strataImpact.cartersTeamsters / 360) * 18 * 10) / 10;
+  return { called, penaltyRatio, penaltyPct, multiplier, strataImpact, cartCapacityPenaltyPct };
+}
+
+/**
+ * Pure, non-mutating early supply warning ladder (nominal -> advisory_14d -> alert_5d -> attrition_0d).
+ * Surfaces concrete physical logistics bottlenecks (grain runway, fodder, baggage load, winter/corridor drag)
+ * before catastrophic campaign attrition hits.
+ */
+export function computeSupplyWarningTier(economy, logistics, isWinter = false) {
+  const forecast = compute30DayForecast(economy, logistics, isWinter);
+  const daysToGrainShortage = forecast.daysUntilGrainDeficit;
+  const fodderT = Number(economy?.fodderStoresT ?? 2300);
+  const horses = Number(logistics?.blackBanner?.mobilizedStrength ?? 200) * 0.35 + 180;
+  const fodderDailyT = Math.max(1, horses * 0.012 * (isWinter ? 1.35 : 1.0));
+  const fodderDaysRemaining = Math.floor(fodderT / fodderDailyT);
+  const carriedGrainT = Number(logistics?.blackBanner?.carriedGrainT ?? 24);
+  const maxBaggageT = Math.max(12, Number(logistics?.blackBanner?.baggageCapacityT ?? 32));
+  const baggageOverloadPct = carriedGrainT > maxBaggageT
+    ? Math.round(((carriedGrainT - maxBaggageT) / maxBaggageT) * 100)
+    : 0;
+  const partyFatigue = Number(logistics?.playerParty?.fatigue ?? 0);
+
+  const reasons = [];
+  if (daysToGrainShortage !== null && daysToGrainShortage <= 0) {
+    reasons.push('Domain granaries exhausted — active winter/civilian attrition');
+  } else if (daysToGrainShortage !== null && daysToGrainShortage <= 5) {
+    reasons.push(`Critical granary reserve: ${daysToGrainShortage}d remaining`);
+  } else if (daysToGrainShortage !== null && daysToGrainShortage <= 14) {
+    reasons.push(`Low granary runway: ${daysToGrainShortage}d remaining`);
+  }
+  if (fodderDaysRemaining <= 14) {
+    reasons.push(`Low fodder stores (${fodderDaysRemaining}d for mounts & draft oxen)`);
+  }
+  if (baggageOverloadPct > 0) {
+    reasons.push(`Baggage train overloaded (+${baggageOverloadPct}% over cart rating)`);
+  }
+  if (forecast.corridorFlowPct < 70) {
+    reasons.push(`Supply corridor degraded (${forecast.corridorFlowPct}% flow · ${forecast.effectiveCartsDay} carts/d)`);
+  }
+  if (partyFatigue >= 75) {
+    reasons.push(`Column march fatigue elevated (${Math.round(partyFatigue)}%)`);
+  }
+
+  let tier = 'nominal';
+  if ((daysToGrainShortage !== null && daysToGrainShortage <= 0) || fodderDaysRemaining <= 0) {
+    tier = 'attrition_0d';
+  } else if ((daysToGrainShortage !== null && daysToGrainShortage <= 5) || fodderDaysRemaining <= 5 || baggageOverloadPct >= 25) {
+    tier = 'alert_5d';
+  } else if ((daysToGrainShortage !== null && daysToGrainShortage <= 14) || fodderDaysRemaining <= 14 || baggageOverloadPct > 0 || forecast.corridorFlowPct < 70 || partyFatigue >= 75) {
+    tier = 'advisory_14d';
+  }
+
+  return {
+    tier,
+    daysToGrainShortage,
+    fodderDaysRemaining,
+    baggageOverloadPct,
+    corridorFlowPct: forecast.corridorFlowPct,
+    effectiveCartsDay: forecast.effectiveCartsDay,
+    primaryShortageCause: forecast.primaryShortageCause,
+    reasons
+  };
 }
 
 /**
