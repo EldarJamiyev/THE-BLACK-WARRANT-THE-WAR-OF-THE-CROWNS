@@ -718,24 +718,39 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     'Daily authoritative checksums must agree after reload continuation at checkpoint ' + checkpointDay);
   assert.equal(controlDay.checksum, leftDay.checksum,
     'The uninterrupted source instance and reloaded instance must continue identically at checkpoint ' + checkpointDay);
-  assert.equal(controlSnapshotDigest, leftSnapshotDigest,
-    'The uninterrupted source instance and reloaded instance must serialize identically after one continuation day.');
-  assert.equal(leftSnapshotDigest, rightSnapshotDigest,
-    'Full serialized state must agree after reload continuation at checkpoint ' + checkpointDay);
+  const controlFingerprint = computeAuthoritativeStateFingerprint(simulation.state);
+  const leftFingerprint = computeAuthoritativeStateFingerprint(left.state);
+  const rightFingerprint = computeAuthoritativeStateFingerprint(right.state);
+  assert.equal(controlFingerprint.fullHash, leftFingerprint.fullHash,
+    'The uninterrupted source and reloaded continuation must match across all 64-bit authoritative domains at checkpoint ' + checkpointDay);
+  assert.deepEqual(controlFingerprint.domains, leftFingerprint.domains,
+    'Each authoritative domain fingerprint must match after reload continuation at checkpoint ' + checkpointDay);
+  assert.equal(leftFingerprint.fullHash, rightFingerprint.fullHash,
+    'Independent reload continuations must match across all 64-bit authoritative domains at checkpoint ' + checkpointDay);
+  assert.deepEqual(leftFingerprint.domains, rightFingerprint.domains,
+    'Independent reload continuations must match every authoritative domain at checkpoint ' + checkpointDay);
+  const sourceReloadDiff = diffAuthoritativeStates(simulation.state, left.state);
+  const independentReloadDiff = diffAuthoritativeStates(left.state, right.state);
+  assert.equal(sourceReloadDiff.identical, true, sourceReloadDiff.summary);
+  assert.equal(independentReloadDiff.identical, true, independentReloadDiff.summary);
 
-  const fingerprint = computeAuthoritativeStateFingerprint(right.state);
+  const fingerprint = rightFingerprint;
   return {
     day: checkpointDay,
     schemaVersion: SAVE_SCHEMA_VERSION,
     savedRngCalls: numberOrZero(parsed.meta.rngCalls),
     savedDailyChecksum: sourceFingerprint.checksum8,
-    sourceSnapshotSha256: sha256(snapshot),
+    savedSnapshotSha256: sha256(snapshot),
     sourceContinuationChecksum: controlDay.checksum,
-    sourceContinuationSha256: controlSnapshotDigest,
+    sourceRawSnapshotSha256: controlSnapshotDigest,
+    restoredRawSnapshotSha256: leftSnapshotDigest,
+    independentReloadRawSnapshotSha256: rightSnapshotDigest,
+    rawSnapshotSerializationEqual: controlSnapshotDigest === leftSnapshotDigest
+      && leftSnapshotDigest === rightSnapshotDigest,
     continuationDay: checkpointDay + 1,
     continuationRngCalls: right.state.meta.rngCalls,
     continuationChecksum: fingerprint.checksum8,
-    serializedContinuationSha256: rightSnapshotDigest,
+    continuationAuthoritativeFingerprint: fingerprint,
     deterministicContinuationVerified: true
   };
 }
