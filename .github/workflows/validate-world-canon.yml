@@ -46,7 +46,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: phase-2-2a-full-campaign-evidence
+          name: phase-2-2b-1-five-year-causal-ledger
           path: ${{ runner.temp }}/full-campaign-harness-results.json
           if-no-files-found: warn
           retention-days: 30
