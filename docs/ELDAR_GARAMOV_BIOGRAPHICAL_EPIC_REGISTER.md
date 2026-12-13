@@ -7,11 +7,11 @@
 ## Status language
 
 - **ESTABLISHED — scene expansion:** the fact exists in authoritative repository material; expand it into scenes without changing the outcome.
-- **PARTIAL — deepen from evidence:** a foundation exists, but circumstances, dialogue, decisions or consequences are not fully dramatized.
+- **PARTIAL — scene-drafting status:** a fact or event is established but its full literary treatment may still require expansion. This does not mean an authorially resolved identity, date, or outcome is open.
 - **UNDATED — legacy status only:** any former UNDATED entry for Eldar's life is superseded by the binding age placements in the Complete Life Chronology. Do not treat this old label as current.
 - **OPEN — historical register status:** entries marked OPEN in earlier source snapshots are superseded where a later binding authorial amendment resolves them. Do not treat this legacy label as current when the Complete Life Chronology provides a fixed decision.
 - **RECONCILED — aligned in this branch:** competing records have been brought into agreement, subject to test verification.
-- **SOURCE AUDIT — confirm before prose:** sources contain insufficient detail or conflicting names/claims; retain the uncertainty until resolved.
+- **SOURCE AUDIT — legacy status:** older source-audit labels are superseded where the Complete Life Chronology, Binding Canon, and closed Biography Canon Ledger provide an authorial resolution. No birth-to-Day-1 biographical gap remains open.
 
 The labels describe repository evidence, not story quality. A fact may be established while its literary scene remains unwritten.
 
@@ -351,7 +351,7 @@ This is the future literary structure, not a claim that all 22 parts already exi
 
 ## 18. Acceptance gates for every future batch
 
-1. No unsupported birth date, ancestor, relative, betrayer, instructor identity, event date, casualty count, enemy sponsor or dialogue is introduced.
+1. The authorially fixed birth date, direct genealogy, relatives, betrayers, instructors, event dates, casualty counts and sponsors in the Complete Life Chronology are binding. Do not add contradictory or unsupported replacements.
 2. All known age anchors and outcomes match the main Story Card, original novel and runtime canon.
 3. Frostgate Relief, Siege of Frostwall and Shaft Nine remain distinct; only Frostgate Relief and Shaft Nine each involve a recorded group of forty-two people.
 4. Widow's Notch always records the right shoulder; Vargan remains a black highland wolf; Mortuus remains the black destrier.
@@ -391,7 +391,7 @@ This seven-movement, 11,505-word literary chronicle expands selected parts of th
 | I. The Keep That Taught Him to Listen | Blackthorne Keep and Ward, Roderan, Elira, Serella, Cassian, the Compact, petitioning, Frostgate Watershed, Frostgate Citadel, training and the age-12 inspection lesson | Birth, age-three first memory and age-zero-to-fourteen milestones are fixed; no childhood family death is added. |
 | II. The Years in Which Trust Was Tested | Trusted Friend, Mentor's Betrayal, Stolen Achievement, Frostgate Relief, Abandoned Promise, Loyalty Test, Roderan's death, False Accusation, Lost Brotherhood and Family Disappointment | Existing ages and outcomes retained. All unnamed actors and the age-22 relative remain unnamed. Frostgate Relief remains 42 rescued, two escorts killed and seven wounded; Roderan dies at 20. |
 | III. The Winters That Would Not Be Won | Siege of Frostwall, Black Banner founding, Culling of the First Cadre, Winter of the Sealed Granary and Execution of the Boy-Scout | Ages, Low Ash perpetrators, Edrin Vask, Neris Tal, Sivren Dask and the legal evidence/policy limits are fixed in the Complete Life Chronology. |
-| IV. The Stone, the Dark and the Eleven | Shaft Nine, Fever at the Timberline, Confessor of Graveglass and age-24 Widow's Notch | The 72-hour shoring effort, lasting lung sensitivity, unplaced fever, incomplete confession and exact Widow's Notch totals are retained. Right shoulder only; eleven dead, twenty-two wounded, fourteen Wardens rescued. |
+| IV. The Stone, the Dark and the Eleven | Shaft Nine, Fever at the Timberline, Confessor of Graveglass and age-24 Widow's Notch | Shaft Nine is age 26 with 42 trapped, 39 survivors and three dead; Timberline fever is age 29, nineteen ill and all survive; Vaust Renn and the intercepted agents are identified. Widow's Notch remains right shoulder only; eleven dead, twenty-two wounded, fourteen Wardens rescued. |
 | V. The Winter He Could Not Undo | Age-26 crossing error; Elira's five-week final illness, Unanswered Call and death at 27 | Eldar accepts responsibility, recovery and restitution; one affected person refuses reconciliation. Elira's cause remains prolonged fever/lung sickness; no poisoning or assassination is inferred. |
 | VI. The Bridge Over Glory | Age-28 Greybridge sabotage and four-day recovery; Kael's pursuit proposal; relationships with Cedric, Aldwin, Lucien, Kael, Odran and Harlan; age-31 marriage to Aliya | Greybridge outcomes remain fixed; Aliya's first meeting at age twenty-nine and the two-year relationship before marriage are authorially fixed. |
 | VII. The Black Warrant | Private grief, public composure, doctrine, command, sovereignty, law, conscience and legacy | Connects character and institutional identity without granting omniscience, literal divinity, invulnerability or campaign outcomes. |
@@ -429,7 +429,7 @@ The influences are a private authorial design vocabulary, not people or historie
 
 The required themes are to recur where the chronology supports them, rather than being forced into every scene: **Tragedy, Trauma, Betrayal, Bloodshed, Ambition, Honor, Paranoia, Loyalty, Grief, Deceit, Brotherhood, Cruelty, Duty, Famine, Courage, Conspiracy, Sacrifice, Vengeance, Resilience, Tyranny, Love, Fear, Strategy, Doom, Redemption, Poison, Survival, Brutality, Hope, Scheming, Chivalry, Ruin, Justice, Corruption, Power, Despair, Oaths, Murder, Winter, Pride, Mercy, Chaos, Legacy, Treason, Glory, Suffering, Intrigue, Sorrow, Wisdom, Dread, Heartbreak, Triumph, Sovereignty, Logistics, Scarcity, Law, Conscience, Siege, Diplomacy, Endurance, Resolve, Steel, Borders, Vigilance, Succession, Secrecy, Discipline, Rebellion, Composure, Legitimacy, Frost, Memory, Restraint, Authority, Sabotage, Integrity, Doubt, Burden, Mastery and Cost.**
 
-Paranoia is not a character trait: Eldar's canonical paranoia and cynicism remain zero. The story may show vigilance, verification and caution without universal suspicion. Captivity is not a newly established personal episode for Eldar; do not add one without canon approval. It may be explored through the ethical and evidentiary obligations around the captured Confessor or through another independently established event. Poison remains an allegation in an incomplete confession, not a proven attack. Rebellion, treason, murder and conspiracy must be tied to specific evidence, not used as generic atmosphere.
+Paranoia is not a character trait: Eldar's canonical paranoia and cynicism remain zero. The story may show vigilance, verification and caution without universal suspicion. Captivity is not a newly established personal episode for Eldar; do not add one without canon approval. It may be explored through the ethical and evidentiary obligations around the captured Confessor or through another independently established event. Poison remains an allegation in an corroborated, foiled Graveglass attempt, not a proven attack. Rebellion, treason, murder and conspiracy must be tied to specific evidence, not used as generic atmosphere.
 
 ### Final status after authorial resolution
 
@@ -451,7 +451,7 @@ All previously listed biographical decisions are closed and synchronised in the 
 
 The supplemental interlude [manuscript/eldar-garamov/childhood-before-the-watershed.md](../manuscript/eldar-garamov/childhood-before-the-watershed.md) adds separate childhood stages from the earliest household years through age fourteen. It develops the ordinary family environment, the distinction between parental lessons, Serella's independent role as an elder sister, Cassian's early cousin relationship, age-appropriate household duties, a market-weight dispute, an early petition hearing, the fixed age-12 Frostgate Citadel inspection and the beginning of mounted and martial training.
 
-These are newly established literary scenes and conversations authorised by the present manuscript expansion. They do not create a birth date, birth emergency, named childhood betrayer, family death or change to the fixed age-12 lesson. Eldar's first independent command remains at eighteen. The age-15 formative experience sequence remains unchanged.
+These are newly established literary scenes and conversations authorised by the present manuscript expansion. The birth date and survivable birth account are authorially fixed in the Complete Life Chronology; these scenes do not change that event or add an unsupported family death. The age-12 lesson and Frostgate Relief at eighteen remain fixed. The age-15 formative experience sequence remains unchanged.
 
 
 ## 20. Named Adversaries Register and identity decisions
