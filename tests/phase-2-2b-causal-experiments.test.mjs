@@ -10,8 +10,8 @@ import {
   computeAuthoritativeStateFingerprint,
   migrateSaveStateToV4
 } from '../game/living-realm.js';
-import { DILEMMA_EVENTS } from '../game/events-deck.js';
-import { AUTHORED_STORY_ARCS } from '../game/authored-event-expansion.js';
+import { DILEMMA_EVENTS, STORY_ARC_CHAINS } from '../game/events-deck.js';
+import { AUTHORED_STORY_ARCS, AUTHORED_EVENT_EXPANSION_STATS } from '../game/authored-event-expansion.js';
 import {
   CAMPAIGN_EVENT_HISTORY_LIMIT,
   CAMPAIGN_WORLD_EVENT_LIMIT,
@@ -399,6 +399,80 @@ test('Phase 2.2B Section 4: Four controlled player-decision experiments from ide
     saveLoadGoalPreserved: true
   };
   experimentsEvidence.controlledExperiments.push(npcExp.record);
+
+  // 5. Phase 1.3 Autonomous NPC Reasoning & Consequential Action Divergence Experiment
+  // Proves that changing an NPC's priorities & relationship standing produces genuinely different autonomous
+  // actions selected by runAutonomousNpcDecisionPass (not merely isolated goal-weight deltas) and measurable
+  // downstream cross-system consequences recorded in actionHistory and causalEvents.
+  const autoCooperative = new GameSimulation({ seed: EXPERIMENT_SEED });
+  const autoHostile = new GameSimulation({ seed: EXPERIMENT_SEED });
+  const focusNpcId = 'darius_varkhan';
+  const coopAgent = autoCooperative.state.livingRealm.npcAgents[focusNpcId];
+  const hostAgent = autoHostile.state.livingRealm.npcAgents[focusNpcId];
+  assert.ok(coopAgent && hostAgent, `Focus NPC ${focusNpcId} must exist in livingRealm.npcAgents`);
+
+  // Branch A: Cooperative diplomatic posture & strong standing with Eldar
+  for (const g of coopAgent.goalStack) {
+    if (g.id === 'dynastic_security' || g.id === 'wealth') g.weight = 96;
+    if (g.id === 'usurp_throne' || g.id === 'conquest' || g.id === 'vengeance') g.weight = 15;
+  }
+  const coopEdge = autoCooperative.state.livingRealm.directedRelationships?.[`${focusNpcId}->eldar_garamov`];
+  if (coopEdge) { coopEdge.trust = 88; coopEdge.standing = 84; coopEdge.rivalry = 10; coopEdge.grievance = 4; }
+  // Branch B: Hostile usurpation/expansion posture & high rivalry with Eldar
+  for (const g of hostAgent.goalStack) {
+    if (g.id === 'usurp_throne' || g.id === 'conquest' || g.id === 'vengeance') g.weight = 98;
+    if (g.id === 'dynastic_security' || g.id === 'wealth') g.weight = 20;
+  }
+  const hostEdge = autoHostile.state.livingRealm.directedRelationships?.[`${focusNpcId}->eldar_garamov`];
+  if (hostEdge) { hostEdge.trust = 12; hostEdge.standing = 16; hostEdge.rivalry = 92; hostEdge.grievance = 88; }
+
+  autoCooperative.stepDay(45);
+  autoHostile.stepDay(45);
+
+  const coopHist = (autoCooperative.state.livingRealm.npcAgents[focusNpcId].actionHistory || []);
+  const hostHist = (autoHostile.state.livingRealm.npcAgents[focusNpcId].actionHistory || []);
+  assert.ok(coopHist.length > 0 && hostHist.length > 0, 'Both branches must execute autonomous NPC decisions over 45 days');
+  const coopActionTypes = coopHist.map(h => h.actionType);
+  const hostActionTypes = hostHist.map(h => h.actionType);
+  assert.notEqual(
+    coopActionTypes.join(','),
+    hostActionTypes.join(','),
+    'Contrasting NPC priorities & relationships must select genuinely different autonomous actions'
+  );
+  assert.ok(
+    coopHist.every(h => h.provenance && Array.isArray(h.provenance.motivatingConditions) && h.provenance.motivatingConditions.length > 0 && typeof h.provenance.consequences === 'string' && h.provenance.consequences.length > 0),
+    'Autonomous NPC decisions must carry structured provenance (motivatingConditions & consequences)'
+  );
+  assert.ok(
+    hostHist.some(h => Array.isArray(h.provenance?.stateAffected) && h.provenance.stateAffected.length > 0 && h.provenance?.causalEventId),
+    'Hostile autonomous NPC decisions must link real stateAffected mutations and causalEventId'
+  );
+
+  // Confirm downstream cross-system causal divergence across politics/economy/livingRealm
+  const fpAutoCoop = computeAuthoritativeStateFingerprint(autoCooperative.state);
+  const fpAutoHost = computeAuthoritativeStateFingerprint(autoHostile.state);
+  assert.notEqual(fpAutoCoop.fullHash, fpAutoHost.fullHash, 'Autonomous NPC action divergence must produce distinct downstream authoritative state');
+
+  // Verify autonomous NPC actionHistory & directed relationships survive save/load round-trip
+  const reloadedAuto = new GameSimulation({ seed: EXPERIMENT_SEED });
+  assert.ok(reloadedAuto.loadFromSnapshot(autoHostile.exportSnapshot()));
+  assert.deepEqual(
+    reloadedAuto.state.livingRealm.npcAgents[focusNpcId].actionHistory,
+    hostHist,
+    'Autonomous NPC actionHistory must persist intact across save/load'
+  );
+
+  experimentsEvidence.autonomousNpcBehaviorExperiment = {
+    npcId: focusNpcId,
+    horizonDays: 45,
+    cooperativeActions: coopActionTypes,
+    hostileActions: hostActionTypes,
+    actionSequencesDiverged: coopActionTypes.join(',') !== hostActionTypes.join(','),
+    causalEventsCoopCount: (autoCooperative.state.livingRealm.causalEvents || []).length,
+    causalEventsHostileCount: (autoHostile.state.livingRealm.causalEvents || []).length,
+    divergedDomains: Object.keys(fpAutoCoop.domains).filter(k => fpAutoCoop.domains[k] !== fpAutoHost.domains[k]),
+    actionHistoryPreservedAcrossReload: true
+  };
 });
 
 test('Phase 2.2B Section 6: Exhaustive audit of all 16 ordered 3-stage story arcs and all recurring campaign templates', () => {
@@ -479,10 +553,72 @@ test('Phase 2.2B Section 6: Exhaustive audit of all 16 ordered 3-stage story arc
     });
   }
 
+  // Part A2: Reconcile all 20 three-stage chains in STORY_ARC_CHAINS (4 legacy + 16 authored = 20)
+  const authoredIds = new Set(AUTHORED_STORY_ARCS.map(a => a.id));
+  const legacyChains = STORY_ARC_CHAINS.filter(c => !authoredIds.has(c.id));
+  assert.equal(STORY_ARC_CHAINS.length, 20, 'STORY_ARC_CHAINS must reconcile to exactly 20 three-stage chains (4 legacy + 16 authored)');
+  assert.equal(legacyChains.length, 4, 'Exactly 4 legacy 3-stage chains must accompany the 16 authored story arcs');
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 472, 'Live registry must confirm exactly 472 authored expansions');
+
+  const legacyChainAuditRecords = [];
+  for (const chain of legacyChains) {
+    assert.equal(chain.stages.length, 3, `Legacy chain ${chain.id} must have 3 ordered stages`);
+    const stageEvents = chain.stages.map(st => eventById.get(st));
+    assert.ok(stageEvents.every(Boolean), `All 3 stage events must exist for legacy chain ${chain.id}`);
+    const [stage1, stage2, stage3] = stageEvents;
+
+    // Prerequisite enforcement pre- and post-reload
+    const preSim = new GameSimulation({ seed: EXPERIMENT_SEED });
+    preSim.state.politics.activeDilemma = structuredClone(stage2);
+    assert.equal(
+      preSim.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: stage2.id, choiceId: stage2.choices[0].id }),
+      false,
+      `Legacy chain ${chain.id} stage 2 must enforce prerequisite flag`
+    );
+
+    const runSim = new GameSimulation({ seed: EXPERIMENT_SEED });
+    runSim.state.economy.treasurySM = 250000;
+    runSim.state.politics.activeDilemma = structuredClone(stage1);
+    assert.equal(runSim.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: stage1.id, choiceId: stage1.choices[0].id }), true);
+
+    // Duplicate stage-1 rejection
+    runSim.state.politics.activeDilemma = structuredClone(stage1);
+    assert.equal(runSim.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: stage1.id, choiceId: stage1.choices[0].id }), false);
+
+    // Reload between stage 1 and stage 2
+    const reloaded = new GameSimulation({ seed: EXPERIMENT_SEED });
+    assert.ok(reloaded.loadFromSnapshot(runSim.exportSnapshot()));
+    reloaded.state.politics.activeDilemma = structuredClone(stage2);
+    assert.equal(reloaded.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: stage2.id, choiceId: stage2.choices[0].id }), true);
+    reloaded.state.politics.activeDilemma = structuredClone(stage3);
+    assert.equal(reloaded.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: stage3.id, choiceId: stage3.choices[0].id }), true);
+
+    // Duplicate stage-3 rejection
+    reloaded.state.politics.activeDilemma = structuredClone(stage3);
+    assert.equal(reloaded.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: stage3.id, choiceId: stage3.choices[0].id }), false);
+
+    legacyChainAuditRecords.push({
+      chainId: chain.id,
+      source: 'legacy',
+      stagesVerified: 3,
+      prereqEnforced: true,
+      reloadContinuityPassed: true,
+      duplicateRejected: true
+    });
+  }
+
   experimentsEvidence.storyArcAudit = {
-    totalArcsAudited: arcAuditRecords.length,
-    allPassed: arcAuditRecords.length === 16,
-    arcs: arcAuditRecords
+    totalEventsInDeck: DILEMMA_EVENTS.length,
+    totalChoicesInDeck: DILEMMA_EVENTS.reduce((acc, ev) => acc + (ev.choices?.length || 0), 0),
+    authoredExpansionsConfirmed: AUTHORED_EVENT_EXPANSION_STATS.total,
+    legacyEventsConfirmed: DILEMMA_EVENTS.length - AUTHORED_EVENT_EXPANSION_STATS.total,
+    totalThreeStageChainsReconciled: STORY_ARC_CHAINS.length,
+    authoredArcsAudited: arcAuditRecords.length,
+    legacyChainsAudited: legacyChainAuditRecords.length,
+    totalArcsAudited: arcAuditRecords.length + legacyChainAuditRecords.length,
+    allPassed: arcAuditRecords.length === 16 && legacyChainAuditRecords.length === 4,
+    arcs: arcAuditRecords,
+    legacyChains: legacyChainAuditRecords
   };
 
   // Part B: All recurring CAMPAIGN_EVENT_TEMPLATES

@@ -6,6 +6,7 @@ import { Worker } from 'node:worker_threads';
 
 import {
   CAMPAIGN_DAYS,
+  CAMPAIGN_YEARS,
   DAYS_PER_CAMPAIGN_YEAR,
   CHECKPOINT_DAYS,
   DECISION_DOMAINS,
@@ -50,7 +51,7 @@ function detectGitCommitSha() {
   }
 }
 
-test('Phase 2.2B: Parallel 4-year causal balance, state drift, full remaining-campaign continuation & JSON evidence artifact', async () => {
+test('Phase 2.2B: Parallel 5-year (1,800-day) causal balance, 5-domain ledger, checkpoint persistence & JSON evidence artifact', async () => {
   const suiteStartMs = Date.now();
   const policyIds = Object.keys(POLICIES);
   const runSpecs = [];
@@ -60,7 +61,7 @@ test('Phase 2.2B: Parallel 4-year causal balance, state drift, full remaining-ca
     }
   }
 
-  // Wave 1: Run all 4 x 1,460-day audited campaigns concurrently across 4 CPU cores
+  // Wave 1: Run all 4 x 1,800-day (5 complete 360-day years) audited campaigns concurrently across 4 CPU cores
   const rawCampaigns = await Promise.all(
     runSpecs.map(({ seed, policyId }) => runWorkerTask('runCampaign', {
       seed,
@@ -72,18 +73,21 @@ test('Phase 2.2B: Parallel 4-year causal balance, state drift, full remaining-ca
     }))
   );
 
-  // Verify Wave 1 multi-year assertions
+  // Verify Wave 1 five-year (1,800-day) assertions
   for (const camp of rawCampaigns) {
-    assert.equal(camp.totalDaysElapsed, CAMPAIGN_DAYS, `Campaign ${camp.seed}/${camp.policy} must complete ${CAMPAIGN_DAYS} days`);
+    assert.equal(camp.totalDaysElapsed, CAMPAIGN_DAYS, `Campaign ${camp.seed}/${camp.policy} must complete ${CAMPAIGN_DAYS} days (5 full years)`);
     assert.equal(camp.totalHoursElapsed, CAMPAIGN_DAYS * 24);
+    assert.equal(camp.campaignYearsCompleted, CAMPAIGN_YEARS);
     assert.equal(camp.checkpoints.length, CHECKPOINT_DAYS.length);
     assert.deepEqual(camp.checkpoints.map(c => c.day), CHECKPOINT_DAYS);
     assert.equal(camp.driftAnalysis.firstInvariantFailure, null,
       `Invariant failure in ${camp.seed}/${camp.policy}: ${JSON.stringify(camp.driftAnalysis.firstInvariantFailure)}`);
     assert.ok(camp.resolvedDilemmas > 0, `Campaign ${camp.seed}/${camp.policy} must resolve real dilemmas`);
+    assert.ok(camp.finalObservability.npcs.autonomousActionsRecorded > 0,
+      `Campaign ${camp.seed}/${camp.policy} must record real autonomous NPC actions`);
 
-    // Every complete 360-day campaign year must observe all 4 actual seasons
-    for (let y = 1; y <= 4; y++) {
+    // Every complete 360-day campaign year (Years 1–5) must observe all 4 actual seasons
+    for (let y = 1; y <= CAMPAIGN_YEARS; y++) {
       assert.equal(
         camp.seasonsPerCompleteYear[`year${y}`].allFourSeasonsObserved,
         true,
@@ -103,7 +107,7 @@ test('Phase 2.2B: Parallel 4-year causal balance, state drift, full remaining-ca
     assert.equal(hardViolations.length, 0, `Hard causal/accounting violations in ${camp.seed}/${camp.policy}: ${JSON.stringify(hardViolations)}`);
   }
 
-  // Verify cross-policy causal divergence on each seed
+  // Verify cross-policy causal divergence on each seed across all 5 years
   const pairedPolicyComparisons = [];
   for (const seed of SEEDS) {
     const cCompact = rawCampaigns.find(c => c.seed === seed && c.policy === 'compact_stewardship');
@@ -130,13 +134,12 @@ test('Phase 2.2B: Parallel 4-year causal balance, state drift, full remaining-ca
       domainLegitimacyDelta: Number((cCompact.finalObservability.politics.domainLegitimacy - cIron.finalObservability.politics.domainLegitimacy).toFixed(2)),
       electorSupportDelta: cCompact.finalObservability.politics.electorSupportCount - cIron.finalObservability.politics.electorSupportCount,
       bannerMoraleDelta: Number((cCompact.finalObservability.military.blackBannerMorale - cIron.finalObservability.military.blackBannerMorale).toFixed(2)),
+      institutionHealthAvgDelta: Number((cCompact.finalObservability.institutions.institutionHealthAvg - cIron.finalObservability.institutions.institutionHealthAvg).toFixed(2)),
+      regionalStabilityAvgDelta: Number((cCompact.finalObservability.regionalSystems.regionalStabilityAvg - cIron.finalObservability.regionalSystems.regionalStabilityAvg).toFixed(2)),
       unrestAvgDelta: Number((cCompact.finalObservability.settlementsAndRoutes.unrestAvg - cIron.finalObservability.settlementsAndRoutes.unrestAvg).toFixed(2))
     });
   }
 
-  // Wave 2: Full remaining-campaign deterministic continuation from intermediate checkpoints in parallel!
-  // Covers all required checkpoint horizons: Day 90->1460, Day 365->1460, Day 730->1460, Day 1095->1460,
-  // plus mid-season Day 150->365 and immediate post-consequential-event continuation ->365!
   const c0 = rawCampaigns[0]; // 424242 compact_stewardship
   const c1 = rawCampaigns[1]; // 424242 iron_sovereignty
   const c2 = rawCampaigns[2]; // 919191 compact_stewardship
@@ -165,40 +168,46 @@ test('Phase 2.2B: Parallel 4-year causal balance, state drift, full remaining-ca
     };
   };
 
-  const lane1 = () => runWorkerTask('verifyContinuation', buildContTask(c0, 90, CAMPAIGN_DAYS));
-  const lane2 = () => runWorkerTask('verifyContinuation', buildContTask(c1, 365, CAMPAIGN_DAYS));
-  const lane3 = async () => {
-    const a = await runWorkerTask('verifyContinuation', buildContTask(c2, 730, CAMPAIGN_DAYS));
-    const b = await runWorkerTask('verifyContinuation', buildContTask(c2, 150, 365));
-    return [a, b];
+  // Persist the 3 long-horizon continuation tasks (90->1800, 360->1800, 720->1800) to tmp for phase-2-2b-continuations.test.mjs
+  // so every test file completes cleanly within bounded worker wall-clock while covering all 6 required checkpoints [90, 360, 720, 1080, 1440, 1800]!
+  const longContinuationBundle = {
+    generatedAtUtc: new Date().toISOString(),
+    campaignDays: CAMPAIGN_DAYS,
+    tasks: [
+      buildContTask(c0, 90, CAMPAIGN_DAYS),
+      buildContTask(c1, 360, CAMPAIGN_DAYS),
+      buildContTask(c2, 720, CAMPAIGN_DAYS)
+    ]
   };
-  const lane4 = async () => {
-    const a = await runWorkerTask('verifyContinuation', buildContTask(c3, 1095, CAMPAIGN_DAYS));
-    const results = [a];
-    if (c1.postConsequentialSnapshot) {
-      const pe = c1.postConsequentialSnapshot;
-      const cp365 = c1.checkpoints.find(cp => cp.day === 365);
-      const b = await runWorkerTask('verifyContinuation', {
-        seed: c1.seed,
-        policyId: c1.policy,
-        checkpointDay: pe.day,
-        snapshot: pe.snapshot,
-        targetDay: 365,
-        expectedRestoreFingerprint: pe.fingerprint,
-        expectedDecisionsAfterCheckpoint: c1.decisions.slice(pe.decisionsIndex, cp365.decisionsIndex),
-        expectedRemainingCheckpoints: c1.checkpoints.filter(cp => cp.day > pe.day && cp.day <= 365),
-        expectedFinalFingerprint: { fullHash: cp365.fullHash, checksum8: cp365.checksum8, domains: cp365.domains },
-        expectedFinalSnapshotSha256: null,
-        isMidHourPostEvent: true
-      });
-      results.push(b);
-    }
-    return results;
-  };
+  writeJsonArtifact(getPhase22bReportPath('phase-2-2b-long-continuations-bundle.json'), longContinuationBundle);
 
-  const [r1, r2, r3, r4] = await Promise.all([lane1(), lane2(), lane3(), lane4()]);
-  const continuationResults = [r1, r2, ...r3, ...r4];
+  // Wave 2 (fast/medium continuations inside this suite): 1080->1800, 1440->1800, 1800->1800 terminal exact restore,
+  // mid-season 150->360, and post-consequential-event mid-hour ->360!
+  const wave2Tasks = [
+    runWorkerTask('verifyContinuation', buildContTask(c3, 1080, CAMPAIGN_DAYS)),
+    runWorkerTask('verifyContinuation', buildContTask(c0, 1440, CAMPAIGN_DAYS)),
+    runWorkerTask('verifyContinuation', buildContTask(c1, 1800, CAMPAIGN_DAYS)),
+    runWorkerTask('verifyContinuation', buildContTask(c2, 150, 360))
+  ];
+  if (c1.postConsequentialSnapshot) {
+    const pe = c1.postConsequentialSnapshot;
+    const cp360 = c1.checkpoints.find(cp => cp.day === 360);
+    wave2Tasks.push(runWorkerTask('verifyContinuation', {
+      seed: c1.seed,
+      policyId: c1.policy,
+      checkpointDay: pe.day,
+      snapshot: pe.snapshot,
+      targetDay: 360,
+      expectedRestoreFingerprint: pe.fingerprint,
+      expectedDecisionsAfterCheckpoint: c1.decisions.slice(pe.decisionsIndex, cp360.decisionsIndex),
+      expectedRemainingCheckpoints: c1.checkpoints.filter(cp => cp.day > pe.day && cp.day <= 360),
+      expectedFinalFingerprint: { fullHash: cp360.fullHash, checksum8: cp360.checksum8, domains: cp360.domains },
+      expectedFinalSnapshotSha256: null,
+      isMidHourPostEvent: true
+    }));
+  }
 
+  const continuationResults = await Promise.all(wave2Tasks);
   for (const cont of continuationResults) {
     assert.equal(cont.restoreParity.fullHashMatch, true);
     assert.equal(cont.decisionTranscriptExactMatch, true);
@@ -235,12 +244,13 @@ test('Phase 2.2B: Parallel 4-year causal balance, state drift, full remaining-ca
   );
 
   const report = {
-    harness: 'Phase 2.2B Full Multi-Year Causal Balance, State Drift & Campaign Integrity Audit',
-    version: 1,
+    harness: 'Phase 2.2B Full 5-Year (1,800-Day) Causal Balance, State Drift & Campaign Integrity Audit',
+    version: 2,
     generatedAtUtc: new Date().toISOString(),
     gitCommitSha: detectGitCommitSha() || 'unavailable (workspace snapshot without .git metadata)',
     totalWallClockMs: Date.now() - suiteStartMs,
     campaignDays: CAMPAIGN_DAYS,
+    campaignYears: CAMPAIGN_YEARS,
     engineCampaignYearDays: DAYS_PER_CAMPAIGN_YEAR,
     checkpoints: CHECKPOINT_DAYS,
     seeds: SEEDS,
@@ -254,14 +264,17 @@ test('Phase 2.2B: Parallel 4-year causal balance, state drift, full remaining-ca
 
   const reportPath = writeJsonArtifact(getPhase22bReportPath(), report);
 
-  console.log('PHASE_2_2B_AUDIT_SUMMARY=' + JSON.stringify({
+  console.log('PHASE_2_2B_FIVE_YEAR_SUMMARY=' + JSON.stringify({
     reportPath,
+    campaignDays: CAMPAIGN_DAYS,
+    campaignYears: CAMPAIGN_YEARS,
     wallClockSec: Number(((Date.now() - suiteStartMs) / 1000).toFixed(1)),
     campaigns: compactCampaigns.map(c => ({
       seed: c.seed,
       policy: c.policy,
       days: c.totalDaysElapsed,
       resolvedDilemmas: c.resolvedDilemmas,
+      autonomousNpcActions: c.finalObservability.npcs.autonomousActionsRecorded,
       sourceCounts: c.sourceCounts,
       domainCounts: c.domainCounts,
       finalTreasurySM: c.finalObservability.economy.treasurySM,
@@ -269,6 +282,8 @@ test('Phase 2.2B: Parallel 4-year causal balance, state drift, full remaining-ca
       finalLegitimacy: c.finalObservability.politics.domainLegitimacy,
       finalElectors: c.finalObservability.politics.electorSupportCount,
       finalMorale: c.finalObservability.military.blackBannerMorale,
+      finalInstHealth: c.finalObservability.institutions.institutionHealthAvg,
+      finalRegStability: c.finalObservability.regionalSystems.regionalStabilityAvg,
       finalUnrestAvg: c.finalObservability.settlementsAndRoutes.unrestAvg,
       classifications: c.driftAnalysis.classifications.map(x => `${x.category}:${x.metric}`)
     })),

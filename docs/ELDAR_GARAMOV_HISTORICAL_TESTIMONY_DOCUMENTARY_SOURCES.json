@@ -1,0 +1,895 @@
+{
+  "schemaVersion": "2.3D.1",
+  "phase": "2.3D — Documentary Source Creation, Evidence-Backed Resolution & Adjudication Continuity",
+  "preservedAdjudicationPhase": "2.3C — Evidence Acquisition and Canon Adjudication",
+  "generatedAtUtc": "2026-12-13T14:00:00Z",
+  "authority": {
+    "subordinateTo": [
+      "AGENTS.md",
+      "ELDAR_GARAMOV_CANON.md",
+      "manuscript/README.md",
+      "docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md",
+      "docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md",
+      "docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md",
+      "docs/ELDAR_GARAMOV_HISTORICAL_TESTIMONY_SPEAKER_REGISTER.md",
+      "docs/ELDAR_GARAMOV_HISTORICAL_TESTIMONY_CHRONOLOGY_PROVENANCE_MATRIX.md",
+      "adventure-USN2mtkSgpdm-story-cards-548.json",
+      "game/canon-data.js",
+      "game/political-registry.js"
+    ],
+    "nonSupernaturalConstraint": true,
+    "eldarPeakHumanCanonPreserved": true,
+    "storyCardExportCap": 1000,
+    "coreStoryCardCount": 10,
+    "runtimePromotionAuthorizedCount": 0
+  },
+  "evidenceGradeScale": {
+    "E0": "proposal_only — Exists solely in editorial proposal material; planning only, no historical assertion.",
+    "E1": "secondary_reference — Contextual institutional/secondary reference exists in canon; does not authenticate proposed speaker, encounter, quotation, or death.",
+    "E2": "located_record — Specific retrievable record identified with repository/collection/locator, authorship/date/integrity not fully verified.",
+    "E3": "authenticated_primary_source — Verified author/recorder, defensible dating, custody chain, and textual integrity. NEVER auto-assigned to project-authored candidate drafts.",
+    "E4": "corroborated — Independently corroborated E3 record with contradictions assessed; eligible for deliberate canon review."
+  },
+  "summary": {
+    "totalSubjects": 8,
+    "phase23cCharacterRejectionsPreserved": 8,
+    "phase23cQuotationRejectionsPreserved": 8,
+    "subjectsPromotedToRuntimeCanon": 0,
+    "subjectsAuthorizedForStoryCardExport": 0,
+    "subjectsReopenedForPromotion": 0,
+    "subjectsRemainingRejectedDeferred": 8,
+    "autoAssignedE3OrE4Count": 0
+  },
+  "subjects": [
+    {
+      "index": 1,
+      "proposalId": "ser_arcturus_blackthorne",
+      "proposedName": "Ser Arcturus Blackthorne",
+      "proposedEpithet": "the last knight of the old guard",
+      "dossierPath": "docs/historical-testimony-sources/01-ser-arcturus-blackthorne.md",
+      "phase23cAdjudication": {
+        "characterDecision": "rejected",
+        "quotationDecision": "rejected",
+        "rationale": "Zero audited canon records establish Ser Arcturus Blackthorne, a royal-champion appointment, an encounter crossing blades with Eldar, a death record, or a surviving knightly testament."
+      },
+      "identityAndCollisionControls": {
+        "proposedRole": "Proposed veteran knight and former royal champion",
+        "existingCanonCollisions": [
+          "Blackthorne Keep (House Garamov sovereign seat)",
+          "Blackthorne Ward (Domain administrative ward)"
+        ],
+        "mandatoryControl": "Shared place-name 'Blackthorne' is NOT evidence of House Blackthorne, kinship with House Garamov, ownership of Blackthorne Keep, or Domain office.",
+        "collisionResolved": false
+      },
+      "chronology": {
+        "birthDate": "unassigned_unresolved",
+        "deathDate": "unassigned_unresolved",
+        "deathPlace": "unassigned_unresolved",
+        "deathCause": "unassigned_unresolved",
+        "candidateEraConstraint": "Must predate Campaign Day 1 · Late Autumn · 06:00 (Eldar age 32) and overlap Eldar's documented martial maturity (age 18–32) if first-hand swordsmanship observation is claimed.",
+        "prohibitedFabrications": [
+          "Do not invent a duel with Eldar or make Eldar responsible for his death.",
+          "Do not fabricate an undefeated tournament record or royal-champion tenure dates."
+        ]
+      },
+      "candidateDocumentaryArtifact": {
+        "candidateArtifactId": "CAND-23D-01-BLACKTHORNE-TESTAMENT",
+        "artifactOrigin": "project_authored_candidate_fiction",
+        "isAuthenticatedPrimarySource": false,
+        "proposedForm": "Knightly testament / chapter-house attestation preserved by a successor",
+        "documentaryAuthorship": {
+          "status": "unlocated_in_world_author",
+          "inWorldSpeaker": "Ser Arcturus Blackthorne (unverified proposed speaker)",
+          "inWorldTranscriber": "unassigned_unresolved",
+          "editorialNote": "Any drafted excerpt is a project-authored structural candidate showing what an authentic knightly testament would need to supply; it is NOT an authenticated primary source."
+        },
+        "documentaryIntegrity": {
+          "repositoryAndCollection": "unlocated — no verified chapter archive or royal household ledger entry exists in repository canon",
+          "custodyChain": "unestablished",
+          "textualStatus": "unverified_editorial_proposal",
+          "integrityChecksPerformed": "Cross-checked against 1,000 extended Story Cards, 10 core Story Cards, game/canon-data.js, game/political-registry.js, and ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md: zero matching records."
+        },
+        "narrativeApplicability": {
+          "usableInRuntime": false,
+          "usableInManuscript": false,
+          "permittedUse": "Editorial reference and reopening specification only."
+        }
+      },
+      "quotationVerification": {
+        "proposedQuotation": "I have crossed blades with men who could split shields, men who could break formations, and men whose names emptied entire taverns. But I have never witnessed a warrior combine strength, discipline and judgment as Eldar Garamov does. If the sword has a living master in this age, it is he.",
+        "verificationStatus": "rejected_pending_corroboration",
+        "knowledgeBasisRequired": "Documented martial encounter or witnessed demonstration involving Eldar; otherwise wording claiming direct observation ('never witnessed') is unsupported.",
+        "wordingIssues": [
+          "Claims personal observation of Eldar's swordsmanship with no documented encounter in the age-anchored biography.",
+          "Lacks named witness, date range, and custodial provenance."
+        ]
+      },
+      "claims": [
+        {
+          "claimId": "C01-1",
+          "statement": "Ser Arcturus Blackthorne existed as a veteran knight and former royal champion.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C01-2",
+          "statement": "He personally observed Eldar Garamov's strength, discipline, and judgment in arms.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C01-3",
+          "statement": "Blackthorne Keep and House Garamov's martial reputation exist in canonical records prior to Campaign Day 1.",
+          "evidenceGrade": "E1",
+          "supportingSources": [
+            "ELDAR_GARAMOV_CANON.md",
+            "game/canon-data.js",
+            "docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md"
+          ],
+          "status": "contextual_canon_anchor_only"
+        },
+        {
+          "claimId": "C01-4",
+          "statement": "The attributed quotation is an authentic preserved knightly testament.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "rejected_unverified_quotation"
+        }
+      ],
+      "reopenDecision": {
+        "reopenStatus": "remains_rejected_deferred",
+        "canonPromotionAuthorized": false,
+        "requiredPrerequisitesToReopen": [
+          "Establish which existing crown granted the former royal-champion office without inventing a new polity.",
+          "Resolve the 'Blackthorne' surname collision explicitly against Blackthorne Keep.",
+          "Corroborate a specific encounter or demonstration during Eldar's documented age 18–32 window.",
+          "Supply an independently corroborated E3/E4 source record with named custodian and dating basis before re-evaluating quotation wording."
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "proposalId": "general_valerius_draven",
+      "proposedName": "General Valerius Draven",
+      "proposedEpithet": "the conqueror of nine battles",
+      "dossierPath": "docs/historical-testimony-sources/02-general-valerius-draven.md",
+      "phase23cAdjudication": {
+        "characterDecision": "rejected",
+        "quotationDecision": "rejected",
+        "rationale": "No service roll, command appointment, nine-battle campaign record, military memoir, or death record exists in audited canon sources."
+      },
+      "identityAndCollisionControls": {
+        "proposedRole": "Proposed former imperial commander",
+        "existingCanonCollisions": [
+          "Kael Draven (established Black Banner assault commander in game/canon-data.js and Story Cards)"
+        ],
+        "mandatoryControl": "Shared surname 'Draven' does NOT establish kinship, mentorship, or institutional continuity with Kael Draven.",
+        "collisionResolved": false
+      },
+      "chronology": {
+        "birthDate": "unassigned_unresolved",
+        "deathDate": "unassigned_unresolved",
+        "deathPlace": "unassigned_unresolved",
+        "deathCause": "unassigned_unresolved",
+        "candidateEraConstraint": "Must overlap Eldar's field command period (Frostgate Relief at age 18, Widow's Notch at age 24, Greybridge at age 28, or pre-war Black Banner stewardship before age 32).",
+        "prohibitedFabrications": [
+          "Do not invent nine named battles or victory statistics to validate the epithet.",
+          "Do not link Valerius to Kael Draven's family tree without independent evidence."
+        ]
+      },
+      "candidateDocumentaryArtifact": {
+        "candidateArtifactId": "CAND-23D-02-DRAVEN-DEPOSITION",
+        "artifactOrigin": "project_authored_candidate_fiction",
+        "isAuthenticatedPrimarySource": false,
+        "proposedForm": "Military memoir excerpt or retirement deposition preserved in an imperial army archive",
+        "documentaryAuthorship": {
+          "status": "unlocated_in_world_author",
+          "inWorldSpeaker": "General Valerius Draven (unverified proposed speaker)",
+          "inWorldTranscriber": "unassigned_unresolved",
+          "editorialNote": "Candidate archival specification only; not an authenticated imperial army record."
+        },
+        "documentaryIntegrity": {
+          "repositoryAndCollection": "unlocated — no named Seven Empires army archive contains a Valerius Draven service roll or deposition",
+          "custodyChain": "unestablished",
+          "textualStatus": "unverified_editorial_proposal",
+          "integrityChecksPerformed": "Verified absence from 1,000 extended Story Cards, 10 core Story Cards, game/canon-data.js, and game/political-registry.js."
+        },
+        "narrativeApplicability": {
+          "usableInRuntime": false,
+          "usableInManuscript": false,
+          "permittedUse": "Editorial reference and reopening specification only."
+        }
+      },
+      "quotationVerification": {
+        "proposedQuotation": "I conquered territories. Eldar commands loyalty. I defeated armies. Eldar understands how to preserve the people who stand behind his banners. I once believed victory was the highest achievement of a commander. I was wrong.",
+        "verificationStatus": "rejected_pending_corroboration",
+        "knowledgeBasisRequired": "Traceable campaign contact (ally, opponent, observer) or verifiable campaign dispatches by which Valerius assessed Eldar's stewardship.",
+        "wordingIssues": [
+          "Rests on an unverified 'conqueror of nine battles' career premise.",
+          "Provides no named campaign, imperial service affiliation, or recorder."
+        ]
+      },
+      "claims": [
+        {
+          "claimId": "C02-1",
+          "statement": "General Valerius Draven served as an imperial commander famed as 'the conqueror of nine battles'.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C02-2",
+          "statement": "Valerius observed Eldar's command or reviewed reliable campaign records establishing Eldar's preservation of followers.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C02-3",
+          "statement": "Eldar's command doctrine and Black Banner cohesion are established prior to Campaign Day 1, and Kael Draven is a distinct canonical officer.",
+          "evidenceGrade": "E1",
+          "supportingSources": [
+            "ELDAR_GARAMOV_CANON.md",
+            "game/canon-data.js"
+          ],
+          "status": "contextual_canon_anchor_only"
+        },
+        {
+          "claimId": "C02-4",
+          "statement": "The attributed quotation is an authenticated military memoir or deposition.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "rejected_unverified_quotation"
+        }
+      ],
+      "reopenDecision": {
+        "reopenStatus": "remains_rejected_deferred",
+        "canonPromotionAuthorized": false,
+        "requiredPrerequisitesToReopen": [
+          "Assign Valerius to a verified existing empire within the Seven Empires order with documented military commission.",
+          "Preserve explicit non-kinship separation from Kael Draven unless independent canonical genealogy establishes otherwise.",
+          "Document the specific campaign or dispatch chain through which Valerius evaluated Eldar's command.",
+          "Treat 'nine battles' as an unverified contemporary reputation unless independently corroborated."
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "proposalId": "master_odran_seven_blades",
+      "proposedName": "Master Odran of the Seven Blades",
+      "proposedEpithet": "the sword philosopher",
+      "dossierPath": "docs/historical-testimony-sources/03-master-odran-of-the-seven-blades.md",
+      "phase23cAdjudication": {
+        "characterDecision": "rejected",
+        "quotationDecision": "rejected",
+        "rationale": "High-severity name collision with living canonical spymaster Master Odran Voss; neither a separate historical sword philosopher nor a 'Seven Blades' school/institution is verified in canon."
+      },
+      "identityAndCollisionControls": {
+        "proposedRole": "Proposed historical sword instructor and philosopher",
+        "existingCanonCollisions": [
+          "Master Odran Voss (established LIVING spymaster and intelligence head of House Garamov)"
+        ],
+        "mandatoryControl": "CRITICAL SEPARATION: Master Odran of the Seven Blades MUST NEVER be merged with, treated as an alias/ancestor/mentor/predecessor of, or confused with living Master Odran Voss.",
+        "collisionResolved": false
+      },
+      "chronology": {
+        "birthDate": "unassigned_unresolved",
+        "deathDate": "unassigned_unresolved",
+        "deathPlace": "unassigned_unresolved",
+        "deathCause": "unassigned_unresolved",
+        "candidateEraConstraint": "Must predate Campaign Day 1 and not retroactively occupy the unnamed 'Mentor's Betrayal' slot (Eldar age 15–17) or invent an unrecorded mentorship.",
+        "prohibitedFabrications": [
+          "Never make him Eldar's mentor unless the primary manuscript explicitly establishes it.",
+          "Never invent a 'Seven Blades' formal academy or martial guild without canon review.",
+          "Never alter or mark Master Odran Voss as deceased."
+        ]
+      },
+      "candidateDocumentaryArtifact": {
+        "candidateArtifactId": "CAND-23D-03-SEVEN-BLADES-TREATISE",
+        "artifactOrigin": "project_authored_candidate_fiction",
+        "isAuthenticatedPrimarySource": false,
+        "proposedForm": "Philosophical martial treatise with later reader marginalia or testamentary colophon",
+        "documentaryAuthorship": {
+          "status": "unlocated_in_world_author",
+          "inWorldSpeaker": "Master Odran of the Seven Blades (unverified proposed speaker; strictly distinct from Odran Voss)",
+          "inWorldTranscriber": "unassigned_unresolved",
+          "editorialNote": "Structural candidate only; does not establish a historical treatise or school."
+        },
+        "documentaryIntegrity": {
+          "repositoryAndCollection": "unlocated — no manuscript, treatise, or library colophon attributed to 'Master Odran of the Seven Blades' exists in canon",
+          "custodyChain": "unestablished",
+          "textualStatus": "unverified_editorial_proposal",
+          "integrityChecksPerformed": "Confirmed Master Odran Voss is living and distinct in game/canon-data.js, ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md (Greybridge age 28), and Story Cards; zero records for 'Seven Blades'."
+        },
+        "narrativeApplicability": {
+          "usableInRuntime": false,
+          "usableInManuscript": false,
+          "permittedUse": "Editorial reference and collision-control specification only."
+        }
+      },
+      "quotationVerification": {
+        "proposedQuotation": "A thousand men may learn to swing a sword. A hundred may learn to master it. Perhaps ten may understand the art behind it. But the rarest warrior understands when the sword must remain sheathed. In Eldar, I recognize that rarest understanding.",
+        "verificationStatus": "rejected_pending_corroboration",
+        "knowledgeBasisRequired": "Verified demonstration, meeting, or credible report distinguishing the speaker from Master Odran Voss.",
+        "wordingIssues": [
+          "High risk of reader/system misattribution to living spymaster Master Odran Voss.",
+          "Implies personal recognition ('In Eldar, I recognize') without any documented encounter."
+        ]
+      },
+      "claims": [
+        {
+          "claimId": "C03-1",
+          "statement": "A historical sword philosopher named Master Odran of the Seven Blades existed independently of Odran Voss.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C03-2",
+          "statement": "A 'Seven Blades' martial school, lineage, or treatise tradition existed.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C03-3",
+          "statement": "Master Odran Voss is a living canonical spymaster of House Garamov active through Campaign Day 1.",
+          "evidenceGrade": "E1",
+          "supportingSources": [
+            "game/canon-data.js",
+            "docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md"
+          ],
+          "status": "contextual_canon_anchor_only"
+        },
+        {
+          "claimId": "C03-4",
+          "statement": "The attributed quotation is an authenticated philosophical testament.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "rejected_unverified_quotation"
+        }
+      ],
+      "reopenDecision": {
+        "reopenStatus": "remains_rejected_deferred",
+        "canonPromotionAuthorized": false,
+        "requiredPrerequisitesToReopen": [
+          "Establish unambiguous nomenclature (ideally disambiguated honorific/region) proving zero identity overlap with Master Odran Voss.",
+          "Define whether 'Seven Blades' is a personal epithet or a documented tradition before referencing any institution.",
+          "Corroborate the encounter or text-transmission route through an independent E3/E4 source."
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "proposalId": "emperor_theron_iv",
+      "proposedName": "Emperor Theron IV",
+      "proposedEpithet": "the fallen golden emperor",
+      "dossierPath": "docs/historical-testimony-sources/04-emperor-theron-iv.md",
+      "phase23cAdjudication": {
+        "characterDecision": "rejected",
+        "quotationDecision": "rejected",
+        "rationale": "Severe constitutional and polity ambiguity: no Emperor Theron IV, regnal list, abdication, or 'golden' imperial polity exists in the Seven Empires framework."
+      },
+      "identityAndCollisionControls": {
+        "proposedRole": "Proposed former emperor of an unnamed separate imperial polity or coalition",
+        "existingCanonCollisions": [
+          "The Seven Living Empires (Garam, Ashen, Eastern Steppe, Avarran, Ordel, Skeld, Thornwald)",
+          "The High Throne of All Crowns at Valedorn (King Aldric III recently deceased on Campaign Day 1)"
+        ],
+        "mandatoryControl": "NEVER create an eighth empire, invent a rival continental High Throne, or use this quotation to claim Eldar sought or held the High Throne.",
+        "collisionResolved": false
+      },
+      "chronology": {
+        "birthDate": "unassigned_unresolved",
+        "deathDate": "unassigned_unresolved",
+        "deathPlace": "unassigned_unresolved",
+        "deathCause": "unassigned_unresolved",
+        "candidateEraConstraint": "Must fit inside the constitutional history of one existing recognized polity without contradicting King Aldric III's reign or the Seven Empires roster.",
+        "prohibitedFabrications": [
+          "Do not invent a new empire, regnal dates, abdication crisis, or war with Eldar.",
+          "Do not frame Eldar as an active claimant prior to Campaign Day 1."
+        ]
+      },
+      "candidateDocumentaryArtifact": {
+        "candidateArtifactId": "CAND-23D-04-THERON-DECLARATION",
+        "artifactOrigin": "project_authored_candidate_fiction",
+        "isAuthenticatedPrimarySource": false,
+        "proposedForm": "Final royal/imperial declaration preserved in a verified constituent imperial archive",
+        "documentaryAuthorship": {
+          "status": "unlocated_in_world_author",
+          "inWorldSpeaker": "Emperor Theron IV (unverified proposed speaker; polity unassigned)",
+          "inWorldTranscriber": "unassigned_unresolved",
+          "editorialNote": "Candidate specification only; cannot be anchored to any archive until a lawful polity and regnal sequence are canonically settled."
+        },
+        "documentaryIntegrity": {
+          "repositoryAndCollection": "unlocated — no constituent empire regnal roll lists Theron IV",
+          "custodyChain": "unestablished",
+          "textualStatus": "unverified_editorial_proposal",
+          "integrityChecksPerformed": "Checked WORLD_ATLAS_SEVEN_EMPIRES.md, game/political-registry.js (13 polities, 7 empires), and Story Cards: zero references to Theron IV."
+        },
+        "narrativeApplicability": {
+          "usableInRuntime": false,
+          "usableInManuscript": false,
+          "permittedUse": "Editorial reference and constitutional-constraint specification only."
+        }
+      },
+      "quotationVerification": {
+        "proposedQuotation": "I once feared that a man like Eldar would bring every crown beneath his sword. Now I understand that the greater danger is a world without men capable of standing between tyranny and the innocent. Should he ever seek the High Throne, let his deeds be examined before his enemies are permitted to judge him.",
+        "verificationStatus": "rejected_pending_corroboration",
+        "knowledgeBasisRequired": "Verified diplomatic or political crisis connecting an existing imperial sovereign to Eldar's pre-war conduct.",
+        "wordingIssues": [
+          "Polity and title ('Emperor Theron IV') conflict with unassigned seat in the Seven Empires framework.",
+          "Reference to the High Throne must not be misread as evidence that Eldar sought the throne before Campaign Day 1."
+        ]
+      },
+      "claims": [
+        {
+          "claimId": "C04-1",
+          "statement": "Emperor Theron IV reigned over and fell from a recognized imperial throne.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C04-2",
+          "statement": "Theron IV revised his assessment of Eldar following a diplomatic or political crisis.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C04-3",
+          "statement": "The Seven Living Empires and High Throne of All Crowns at Valedorn form the canonical continental order.",
+          "evidenceGrade": "E1",
+          "supportingSources": [
+            "WORLD_ATLAS_SEVEN_EMPIRES.md",
+            "game/political-registry.js"
+          ],
+          "status": "contextual_canon_anchor_only"
+        },
+        {
+          "claimId": "C04-4",
+          "statement": "The attributed quotation is an authenticated royal declaration.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "rejected_unverified_quotation"
+        }
+      ],
+      "reopenDecision": {
+        "reopenStatus": "remains_rejected_deferred",
+        "canonPromotionAuthorized": false,
+        "requiredPrerequisitesToReopen": [
+          "Separate world-canon constitutional ruling assigning Theron IV's title to a verified existing polity and regnal line without creating an 8th empire.",
+          "Documented diplomatic or crisis interaction explaining his change of view regarding Eldar.",
+          "Independently corroborated E3/E4 archival declaration with custody chain."
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "proposalId": "lady_ysandra_veyne",
+      "proposedName": "Lady Ysandra Veyne",
+      "proposedEpithet": "the shield of the northern marches",
+      "dossierPath": "docs/historical-testimony-sources/05-lady-ysandra-veyne.md",
+      "phase23cAdjudication": {
+        "characterDecision": "rejected",
+        "quotationDecision": "rejected",
+        "rationale": "No Northern Marches office, campaign diary, dispatch archive, kinship record, or death record exists for Lady Ysandra Veyne in audited canon sources."
+      },
+      "identityAndCollisionControls": {
+        "proposedRole": "Proposed noble commander of the Northern Marches",
+        "existingCanonCollisions": [
+          "Lord Lucien Veyne (established living counsellor in game/canon-data.js and Story Cards)",
+          "Northern Marches Elector office (currently associated with Valric Thornwall in core canon)"
+        ],
+        "mandatoryControl": "Shared surname 'Veyne' does NOT establish kinship or House affiliation with Lord Lucien Veyne; office must not displace established Northern Marches governance without evidence.",
+        "collisionResolved": false
+      },
+      "chronology": {
+        "birthDate": "unassigned_unresolved",
+        "deathDate": "unassigned_unresolved",
+        "deathPlace": "unassigned_unresolved",
+        "deathCause": "unassigned_unresolved",
+        "candidateEraConstraint": "Must fit prior to Campaign Day 1 without contradicting the living Northern Marches leadership or Eldar's northern frontier operations.",
+        "prohibitedFabrications": [
+          "Do not attach her to Lucien Veyne's family tree by surname.",
+          "Do not invent a joint northern battle or mutual-defence treaty absent primary records."
+        ]
+      },
+      "candidateDocumentaryArtifact": {
+        "candidateArtifactId": "CAND-23D-05-YSANDRA-DISPATCHES",
+        "artifactOrigin": "project_authored_candidate_fiction",
+        "isAuthenticatedPrimarySource": false,
+        "proposedForm": "Campaign diary entry or frontier dispatch archive",
+        "documentaryAuthorship": {
+          "status": "unlocated_in_world_author",
+          "inWorldSpeaker": "Lady Ysandra Veyne (unverified proposed speaker)",
+          "inWorldTranscriber": "unassigned_unresolved",
+          "editorialNote": "Candidate editorial specification only; not an authenticated Northern Marches dispatch."
+        },
+        "documentaryIntegrity": {
+          "repositoryAndCollection": "unlocated — no Northern Marches registry or campaign archive holds dispatches by Ysandra Veyne",
+          "custodyChain": "unestablished",
+          "textualStatus": "unverified_editorial_proposal",
+          "integrityChecksPerformed": "Cross-checked against game/political-registry.js, game/canon-data.js, and 1,000 Story Cards: Lord Lucien Veyne and Valric Thornwall verified; zero records for Ysandra Veyne."
+        },
+        "narrativeApplicability": {
+          "usableInRuntime": false,
+          "usableInManuscript": false,
+          "permittedUse": "Editorial reference and reopening specification only."
+        }
+      },
+      "quotationVerification": {
+        "proposedQuotation": "I have watched men abandon their soldiers to save their reputations. I have watched nobles sacrifice entire villages to preserve their estates. Eldar is not beyond error, but I believe he understands something those men never did: a ruler's greatness is measured by the lives he considers worth protecting.",
+        "verificationStatus": "rejected_pending_corroboration",
+        "knowledgeBasisRequired": "Documented campaign, diplomatic exchange, or frontier mutual-defence dispatch giving Ysandra credible basis to evaluate Eldar's stewardship.",
+        "wordingIssues": [
+          "No verified Northern Marches jurisdiction or campaign link to Eldar.",
+          "Potential unverified kinship implication with Lord Lucien Veyne."
+        ]
+      },
+      "claims": [
+        {
+          "claimId": "C05-1",
+          "statement": "Lady Ysandra Veyne held command as 'the shield of the Northern Marches'.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C05-2",
+          "statement": "She observed Eldar's protective leadership through a campaign or dispatch exchange.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C05-3",
+          "statement": "The Northern Marches Elector jurisdiction and Lord Lucien Veyne exist as separate established elements of canon.",
+          "evidenceGrade": "E1",
+          "supportingSources": [
+            "game/political-registry.js",
+            "game/canon-data.js"
+          ],
+          "status": "contextual_canon_anchor_only"
+        },
+        {
+          "claimId": "C05-4",
+          "statement": "The attributed quotation is an authenticated campaign diary or dispatch excerpt.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "rejected_unverified_quotation"
+        }
+      ],
+      "reopenDecision": {
+        "reopenStatus": "remains_rejected_deferred",
+        "canonPromotionAuthorized": false,
+        "requiredPrerequisitesToReopen": [
+          "Establish her exact office and jurisdiction inside the canonical Northern Marches structure without conflicting with Valric Thornwall.",
+          "Rule explicitly on non-kinship (or independently documented kinship) with Lord Lucien Veyne.",
+          "Corroborate the frontier event or dispatch chain through an E3/E4 source record."
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "proposalId": "archhistorian_magnus_edevane",
+      "proposedName": "Archhistorian Magnus Edevane",
+      "proposedEpithet": "keeper of the imperial chronicles",
+      "dossierPath": "docs/historical-testimony-sources/06-archhistorian-magnus-edevane.md",
+      "phase23cAdjudication": {
+        "characterDecision": "rejected",
+        "quotationDecision": "rejected",
+        "rationale": "No archivist named Magnus Edevane, no named 'Imperial Chronicles' repository/office, and no surviving chronicle preface or annotation exists in audited canon sources."
+      },
+      "identityAndCollisionControls": {
+        "proposedRole": "Proposed archivist and historian attached to an imperial record-keeping institution",
+        "existingCanonCollisions": [
+          "Valedorn Royal Archives and Court of Heralds (canonical record institutions without an 'Archhistorian Magnus Edevane' appointment)"
+        ],
+        "mandatoryControl": "Do not treat 'Imperial Chronicles' as an already-identified repository or grant Magnus impossible knowledge of private events.",
+        "collisionResolved": false
+      },
+      "chronology": {
+        "birthDate": "unassigned_unresolved",
+        "deathDate": "unassigned_unresolved",
+        "deathPlace": "unassigned_unresolved",
+        "deathCause": "unassigned_unresolved",
+        "candidateEraConstraint": "Must hold a verified office tenure prior to Campaign Day 1 and comment strictly within publicly accessible records or witnessed audiences.",
+        "prohibitedFabrications": [
+          "Do not invent a shelfmark, folio number, or custodial chain for an unlocated chronicle.",
+          "Do not attribute post-Campaign-Day-1 hindsight to a pre-war historian."
+        ]
+      },
+      "candidateDocumentaryArtifact": {
+        "candidateArtifactId": "CAND-23D-06-EDEVANE-PREFACE",
+        "artifactOrigin": "project_authored_candidate_fiction",
+        "isAuthenticatedPrimarySource": false,
+        "proposedForm": "Final chronicle annotation or preface preserved in an identified royal/imperial archive",
+        "documentaryAuthorship": {
+          "status": "unlocated_in_world_author",
+          "inWorldSpeaker": "Archhistorian Magnus Edevane (unverified proposed speaker)",
+          "inWorldTranscriber": "unassigned_unresolved",
+          "editorialNote": "Candidate structural template only; not an authenticated chronicle folio."
+        },
+        "documentaryIntegrity": {
+          "repositoryAndCollection": "unlocated — 'Imperial Chronicles' is an editorial concept, not an audited repository shelfmark",
+          "custodyChain": "unestablished",
+          "textualStatus": "unverified_editorial_proposal",
+          "integrityChecksPerformed": "Verified absence from Valedorn archive references, Story Cards, game/canon-data.js, and ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md."
+        },
+        "narrativeApplicability": {
+          "usableInRuntime": false,
+          "usableInManuscript": false,
+          "permittedUse": "Editorial reference and reopening specification only."
+        }
+      },
+      "quotationVerification": {
+        "proposedQuotation": "I have recorded the rise and fall of dynasties, the ambitions of conquerors, and the promises of kings. History is merciless toward those who mistake power for greatness. Eldar Garamov may yet become one of its greatest names, but it will not be his victories alone that decide it. It will be what survives him.",
+        "verificationStatus": "rejected_pending_corroboration",
+        "knowledgeBasisRequired": "Identified institutional archive, verified appointment record, and documented access to records of Eldar's pre-war career.",
+        "wordingIssues": [
+          "Attributed to an unverified office ('Keeper of the Imperial Chronicles') with no identified repository or folio.",
+          "Must be verified against contemporary knowledge boundaries so it does not smuggle future campaign hindsight into pre-war history."
+        ]
+      },
+      "claims": [
+        {
+          "claimId": "C06-1",
+          "statement": "Magnus Edevane held the office of Archhistorian and Keeper of the Imperial Chronicles.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C06-2",
+          "statement": "He authored a surviving chronicle annotation assessing Eldar Garamov's legacy.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C06-3",
+          "statement": "Valedorn maintains royal archives, legal registers, and the Court of Heralds in canonical worldbuilding.",
+          "evidenceGrade": "E1",
+          "supportingSources": [
+            "WORLD_ATLAS_SEVEN_EMPIRES.md",
+            "game/canon-data.js"
+          ],
+          "status": "contextual_canon_anchor_only"
+        },
+        {
+          "claimId": "C06-4",
+          "statement": "The attributed quotation is an authenticated historical preface.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "rejected_unverified_quotation"
+        }
+      ],
+      "reopenDecision": {
+        "reopenStatus": "remains_rejected_deferred",
+        "canonPromotionAuthorized": false,
+        "requiredPrerequisitesToReopen": [
+          "Identify the exact canonical repository (e.g., Valedorn Royal Archives or a specific constituent imperial archive) and lawful office.",
+          "Verify appointment tenure, manuscript title, copy history, and custodial chain.",
+          "Confirm the preface rests strictly on records accessible before the speaker's death."
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "proposalId": "kharzug_iron_wolf",
+      "proposedName": "Kharzug the Iron Wolf",
+      "proposedEpithet": "the fallen enemy",
+      "dossierPath": "docs/historical-testimony-sources/07-kharzug-the-iron-wolf.md",
+      "phase23cAdjudication": {
+        "characterDecision": "rejected",
+        "quotationDecision": "rejected",
+        "rationale": "No warlord named Kharzug, no 'Iron Wolf' faction/epithet, no recorded war/captivity/mercy scene, and no neutral witness transcription exist in audited canon sources."
+      },
+      "identityAndCollisionControls": {
+        "proposedRole": "Proposed hostile warlord and defeated enemy of Eldar",
+        "existingCanonCollisions": [
+          "Modern Ashen Empire (Darius Varkhan) and Ancient Ashen Host (Vhalzareth)",
+          "Named Adversaries register (docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md)"
+        ],
+        "mandatoryControl": "Do NOT assign Kharzug to the Ashen Empire, the Ancient Ashen Host, Eastern Steppe, or any existing adversary network without independent primary evidence.",
+        "collisionResolved": false
+      },
+      "chronology": {
+        "birthDate": "unassigned_unresolved",
+        "deathDate": "unassigned_unresolved",
+        "deathPlace": "unassigned_unresolved",
+        "deathCause": "unassigned_unresolved",
+        "candidateEraConstraint": "If ever corroborated, the conflict and captivity must precede Campaign Day 1 without overwriting Widow's Notch, Siege of Frostwall, or named adversary records.",
+        "prohibitedFabrications": [
+          "Do not invent a kingdom, battle, execution, or captivity scene.",
+          "Do not assert the mercy premise as established historical fact."
+        ]
+      },
+      "candidateDocumentaryArtifact": {
+        "candidateArtifactId": "CAND-23D-07-KHARZUG-STATEMENT",
+        "artifactOrigin": "project_authored_candidate_fiction",
+        "isAuthenticatedPrimarySource": false,
+        "proposedForm": "Captivity deposition or final statement transcribed by a named court official or neutral witness",
+        "documentaryAuthorship": {
+          "status": "unlocated_in_world_author",
+          "inWorldSpeaker": "Kharzug the Iron Wolf (unverified proposed speaker)",
+          "inWorldTranscriber": "unassigned_unresolved (mandatory distinct transcriber required for any deathbed/final statement)",
+          "editorialNote": "Candidate structural record only; distinguishes speaker from transcriber and is NOT an authenticated captivity transcript."
+        },
+        "documentaryIntegrity": {
+          "repositoryAndCollection": "unlocated — absent from ELDAR_GARAMOV_NAMED_ADVERSARIES.md, Story Cards, and military registers",
+          "custodyChain": "unestablished",
+          "textualStatus": "unverified_editorial_proposal",
+          "integrityChecksPerformed": "Verified absence from docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md, ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md, and all 1,010 Story Cards."
+        },
+        "narrativeApplicability": {
+          "usableInRuntime": false,
+          "usableInManuscript": false,
+          "permittedUse": "Editorial reference and reopening specification only."
+        }
+      },
+      "quotationVerification": {
+        "proposedQuotation": "I hated his banners. I despised his name. I would have given half my kingdom to see him defeated. Yet when my own men abandoned me, he offered me the dignity of facing my fate without begging. I die his enemy, but I will not die a liar: Eldar Garamov is a greater man than I ever was.",
+        "verificationStatus": "rejected_pending_corroboration",
+        "knowledgeBasisRequired": "Authoritative campaign source establishing the conflict, captivity, abandonment by his own men, Eldar's dignified treatment, and a named contemporaneous transcriber.",
+        "wordingIssues": [
+          "Reference to 'half my kingdom' implies an unestablished realm/polity.",
+          "Deathbed/final-statement form requires an identified contemporaneous transcriber to separate exact speech from later legend."
+        ]
+      },
+      "claims": [
+        {
+          "claimId": "C07-1",
+          "statement": "Kharzug the Iron Wolf was a hostile warlord ruling a kingdom who fought Eldar Garamov.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C07-2",
+          "statement": "After Kharzug's men abandoned him, Eldar offered him dignified treatment in defeat.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C07-3",
+          "statement": "Eldar's canonical moral profile combines maximal honour and mercy with disciplined command against worthy opposition.",
+          "evidenceGrade": "E1",
+          "supportingSources": [
+            "ELDAR_GARAMOV_CANON.md",
+            "docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md"
+          ],
+          "status": "contextual_canon_anchor_only"
+        },
+        {
+          "claimId": "C07-4",
+          "statement": "The attributed final statement was contemporaneously transcribed and preserved.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "rejected_unverified_quotation"
+        }
+      ],
+      "reopenDecision": {
+        "reopenStatus": "remains_rejected_deferred",
+        "canonPromotionAuthorized": false,
+        "requiredPrerequisitesToReopen": [
+          "Establish the conflict and Kharzug's political identity cleanly without violating the Seven Empires polity map or misassigning him to the Ashen faction.",
+          "Corroborate the captivity and dignified treatment through an authoritative campaign or legal record.",
+          "Identify the contemporaneous transcriber, date, legal disposition, and custody chain of the final statement."
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "proposalId": "captain_edric_thornwall",
+      "proposedName": "Captain Edric Thornwall",
+      "proposedEpithet": "the forgotten soldier",
+      "dossierPath": "docs/historical-testimony-sources/08-captain-edric-thornwall.md",
+      "phase23cAdjudication": {
+        "characterDecision": "rejected",
+        "quotationDecision": "rejected",
+        "rationale": "No muster roll, brother's casualty record, named burned-village incident, Domain treasury relief ledger entry, or Chronicle of Fallen Names folio establishes Captain Edric Thornwall."
+      },
+      "identityAndCollisionControls": {
+        "proposedRole": "Proposed common-born veteran and captain",
+        "existingCanonCollisions": [
+          "Thornwald Empire (existing Living Empire)",
+          "Valric Thornwall (established Northern Marches watcher in Core Story Card BW-005)",
+          "Prince Edric Aldricson (established living Valedorn claimant)"
+        ],
+        "mandatoryControl": "NEVER infer citizenship in Thornwald Empire, kinship with Valric Thornwall, or confusion with Prince Edric Aldricson. Do NOT invent his brother's name, casualty totals, or a village identity.",
+        "collisionResolved": false
+      },
+      "chronology": {
+        "birthDate": "unassigned_unresolved",
+        "deathDate": "unassigned_unresolved",
+        "deathPlace": "unassigned_unresolved",
+        "deathCause": "unassigned_unresolved",
+        "candidateEraConstraint": "Must align with Eldar's documented period of Domain command (age 20–32) and the established scope of the Chronicle of Fallen Names (which preserves the 11 dead of Widow's Notch at age 24).",
+        "prohibitedFabrications": [
+          "Do not invent his brother's name or insert him into the 11 Widow's Notch casualties without primary records.",
+          "Do not invent a burned village name, casualty count, or household treasury voucher."
+        ]
+      },
+      "candidateDocumentaryArtifact": {
+        "candidateArtifactId": "CAND-23D-08-THORNWALL-MEMORIAL",
+        "artifactOrigin": "project_authored_candidate_fiction",
+        "isAuthenticatedPrimarySource": false,
+        "proposedForm": "Sworn soldier deposition later copied into a supplemental memorial roll alongside Domain household relief accounts",
+        "documentaryAuthorship": {
+          "status": "unlocated_in_world_author",
+          "inWorldSpeaker": "Captain Edric Thornwall (unverified proposed speaker)",
+          "inWorldTranscriber": "unassigned_unresolved",
+          "editorialNote": "Candidate structural template only; the canonical Chronicle of Fallen Names exists, but contains no verified Edric Thornwall entry."
+        },
+        "documentaryIntegrity": {
+          "repositoryAndCollection": "unlocated — Chronicle of Fallen Names is a canonical institution, but no Edric Thornwall folio, muster entry, or village relief voucher exists",
+          "custodyChain": "unestablished",
+          "textualStatus": "unverified_editorial_proposal",
+          "integrityChecksPerformed": "Verified Chronicle of Fallen Names references (Widow's Notch, 11 dead) in ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md and Story Cards; zero matching entries for Captain Edric Thornwall."
+        },
+        "narrativeApplicability": {
+          "usableInRuntime": false,
+          "usableInManuscript": false,
+          "permittedUse": "Editorial reference and reopening specification only."
+        }
+      },
+      "quotationVerification": {
+        "proposedQuotation": "I was no lord, no champion, and no man whose name would ever be carved into a throne. I was simply a soldier. Yet the Grand Duke knew the names of men like me. When my brother fell, his family received protection. When my village burned, it received aid. If the great men of this world are measured by how they treat the smallest among them, then Eldar Garamov is greater than they can comprehend.",
+        "verificationStatus": "rejected_pending_corroboration",
+        "knowledgeBasisRequired": "Independent corroboration across three separate record classes: (1) service/muster roll, (2) brother's casualty/family protection entry, and (3) named village fire and Domain aid ledger.",
+        "wordingIssues": [
+          "Asserts three concrete factual incidents (personal acquaintance, brother's death/family protection, village burning/aid) with zero corroborating records.",
+          "Given name 'Edric' and surname 'Thornwall' require explicit disambiguation from Prince Edric Aldricson and Valric Thornwall."
+        ]
+      },
+      "claims": [
+        {
+          "claimId": "C08-1",
+          "statement": "Captain Edric Thornwall served as a common-born soldier and captain under or alongside Eldar.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C08-2",
+          "statement": "Eldar protected the family of Edric's fallen brother and delivered aid after Edric's village burned.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "uncorroborated_proposal"
+        },
+        {
+          "claimId": "C08-3",
+          "statement": "The Chronicle of Fallen Names and Black Banner Family Compact are established canonical memorial and welfare institutions.",
+          "evidenceGrade": "E1",
+          "supportingSources": [
+            "docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md",
+            "game/canon-data.js"
+          ],
+          "status": "contextual_canon_anchor_only"
+        },
+        {
+          "claimId": "C08-4",
+          "statement": "The attributed quotation is an authenticated Chronicle of Fallen Names deposition.",
+          "evidenceGrade": "E0",
+          "supportingSources": [],
+          "status": "rejected_unverified_quotation"
+        }
+      ],
+      "reopenDecision": {
+        "reopenStatus": "remains_rejected_deferred",
+        "canonPromotionAuthorized": false,
+        "requiredPrerequisitesToReopen": [
+          "Disambiguate surname/given name from Valric Thornwall, Thornwald Empire, and Prince Edric Aldricson.",
+          "Corroborate service muster, brother's casualty record, and a real Domain/frontier village relief record in separate audited sources.",
+          "Distinguish original soldier deposition from later memorial editing before authenticating quotation wording."
+        ]
+      }
+    }
+  ]
+}

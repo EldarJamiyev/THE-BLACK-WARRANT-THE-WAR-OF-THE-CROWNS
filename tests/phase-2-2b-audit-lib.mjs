@@ -11,9 +11,10 @@ import {
   diffAuthoritativeStates
 } from '../game/living-realm.js';
 
-export const CAMPAIGN_DAYS = 1460;
+export const CAMPAIGN_YEARS = 5;
 export const DAYS_PER_CAMPAIGN_YEAR = 360;
-export const CHECKPOINT_DAYS = Object.freeze([90, 365, 730, 1095, 1460]);
+export const CAMPAIGN_DAYS = CAMPAIGN_YEARS * DAYS_PER_CAMPAIGN_YEAR; // 1,800 actual simulation days (5 complete 360-day years)
+export const CHECKPOINT_DAYS = Object.freeze([90, 360, 720, 1080, 1440, 1800]);
 export const REQUIRED_SEASONS = Object.freeze(['Late Autumn', 'Deep Winter', 'Late Winter', 'High Summer']);
 export const DECISION_DOMAINS = Object.freeze(['economic', 'political', 'military', 'npcAmbition']);
 export const SEEDS = Object.freeze([424242, 919191]);
@@ -402,6 +403,9 @@ export function captureMultiDomainObservability(simulation, includeFingerprint =
   const npcs = Object.values(lr.npcAgents || {});
   let goalMin = Infinity, goalMax = -Infinity, goalAllFinite = true;
   let maxKnownFacts = 0, maxKnownRumors = 0;
+  let autonomousActionsRecorded = 0;
+  let activeAutonomousAgentsCount = 0;
+  const autonomousActionTypes = {};
   for (const npc of npcs) {
     for (const g of (npc.goalStack || [])) {
       const w = Number(g.weight);
@@ -415,7 +419,32 @@ export function captureMultiDomainObservability(simulation, includeFingerprint =
     const kr = Array.isArray(npc.knownRumors) ? npc.knownRumors.length : 0;
     if (kf > maxKnownFacts) maxKnownFacts = kf;
     if (kr > maxKnownRumors) maxKnownRumors = kr;
+    const hist = Array.isArray(npc.actionHistory) ? npc.actionHistory : [];
+    if (hist.length > 0) activeAutonomousAgentsCount += 1;
+    autonomousActionsRecorded += hist.length;
+    for (const entry of hist) {
+      const at = entry?.actionType || 'UNKNOWN';
+      autonomousActionTypes[at] = (autonomousActionTypes[at] || 0) + 1;
+    }
   }
+
+  const directedEdges = Object.values(lr.directedRelationships || {});
+  let rivalryEdgesCount = 0;
+  let allianceEdgesCount = 0;
+  for (const edge of directedEdges) {
+    if (!edge) continue;
+    if (numberOrZero(edge.rivalry) >= 50) rivalryEdgesCount += 1;
+    if (numberOrZero(edge.trust) >= 60 && numberOrZero(edge.rivalry) <= 40) allianceEdgesCount += 1;
+  }
+
+  const regionalStabilityVals = Object.values(s.worldExpansion?.regionalStability || {}).map(numberOrZero);
+  const regionalMarketVals = Object.values(s.worldExpansion?.regionalMarketAccess || {}).map(numberOrZero);
+  const regionalStabilityAvg = regionalStabilityVals.length
+    ? Number((regionalStabilityVals.reduce((a, b) => a + b, 0) / regionalStabilityVals.length).toFixed(2))
+    : 0;
+  const regionalMarketAccessAvg = regionalMarketVals.length
+    ? Number((regionalMarketVals.reduce((a, b) => a + b, 0) / regionalMarketVals.length).toFixed(2))
+    : 0;
 
   let trustMin = Infinity, trustMax = -Infinity;
   for (const mem of Object.values(s.npcMemories || {})) {
@@ -493,17 +522,44 @@ export function captureMultiDomainObservability(simulation, includeFingerprint =
       disruptedRoutesCount: disruptedRoutes,
       blockadedRoutesCount: blockadedRoutes
     },
+    institutions: {
+      governedSeatsCount: govEntries.length,
+      institutionsTotalCount: instCount,
+      institutionHealthMin: instCount ? Number(instHealthMin.toFixed(2)) : 0,
+      institutionHealthAvg: Number((instHealthSum / iCount).toFixed(2)),
+      institutionStaffingAvg: Number((instStaffSum / iCount).toFixed(2)),
+      authorityComplianceAvg: Number((authCompSum / gCount).toFixed(2)),
+      authorityLegitimacyAvg: Number((authLegSum / gCount).toFixed(2))
+    },
+    regionalSystems: {
+      regionsTrackedCount: regionalStabilityVals.length,
+      regionalStabilityAvg,
+      regionalMarketAccessAvg,
+      settlementCount: settlements.length,
+      unrestAvg: Number((unrestSum / sCount).toFixed(2)),
+      scarcityAvg: Number((scarcitySum / sCount).toFixed(2)),
+      roadConditionAvg: Number((roadCondSum / gCount).toFixed(2)),
+      granaryConditionAvg: Number((granaryCondSum / gCount).toFixed(2)),
+      routeFlowAvg: Number((routeSum / rCount).toFixed(3)),
+      disruptedRoutesCount: disruptedRoutes,
+      blockadedRoutesCount: blockadedRoutes
+    },
     npcs: {
       npcAgentCount: npcs.length,
+      activeAutonomousAgentsCount,
       goalWeightMin: goalMin === Infinity ? 0 : Number(goalMin.toFixed(2)),
       goalWeightMax: goalMax === -Infinity ? 0 : Number(goalMax.toFixed(2)),
       goalWeightsAllFinite: goalAllFinite,
       relationshipTrustMin: trustMin === Infinity ? 50 : Number(trustMin.toFixed(2)),
       relationshipTrustMax: trustMax === -Infinity ? 50 : Number(trustMax.toFixed(2)),
+      directedRelationshipsCount: directedEdges.length,
+      rivalryEdgesCount,
+      allianceEdgesCount,
       maxKnownFactsPerNpc: maxKnownFacts,
       maxKnownRumorsPerNpc: maxKnownRumors,
       pendingDispatchesCount: Array.isArray(lr.pendingDispatches) ? lr.pendingDispatches.length : 0,
-      autonomousActionsRecorded: Array.isArray(lr.autonomousActionLog) ? lr.autonomousActionLog.length : 0
+      autonomousActionsRecorded,
+      autonomousActionTypes
     },
     ecosystemAndPersistence: {
       eventHistoryCount: Array.isArray(s.eventEcosystem?.history) ? s.eventEcosystem.history.length : 0,
@@ -511,8 +567,11 @@ export function captureMultiDomainObservability(simulation, includeFingerprint =
       resolvedEventIdsCount: Array.isArray(s.politics?.resolvedEventIds) ? s.politics.resolvedEventIds.length : 0,
       cooldownKeysCount: Object.keys(s.eventEcosystem?.cooldowns || {}).length,
       storyFlagsCount: Object.keys(s.politics?.storyFlags || {}).length,
+      causalEventsLiveCount: Array.isArray(lr.causalEvents) ? lr.causalEvents.length : 0,
       archivedCausalIndexCount: Array.isArray(lr.archivedCausalEventIndex) ? lr.archivedCausalEventIndex.length : 0,
-      chronicleCount: Array.isArray(s.chronicle) ? s.chronicle.length : 0,
+      alertsCount: Array.isArray(s.alerts) ? s.alerts.length : 0,
+      unreadAlertsCount: Array.isArray(s.alerts) ? s.alerts.filter(a => a && !a.read).length : 0,
+      chronicleCount: Array.isArray(s.chronicleLog) ? s.chronicleLog.length : 0,
       schemaVersion: s.meta?.schemaVersion ?? null,
       rngCalls: numberOrZero(s.meta?.rngCalls),
       fingerprint: fp
@@ -635,7 +694,7 @@ export function analyzeMultiYearDrift({ initialObs, finalObs, dailyMin, dailyMax
     classifications.push({
       category: 'legitimate_campaign_consequence',
       metric: 'treasurySM',
-      detail: `Treasury moved from ${startFlat.treasurySM} SM to ${finalFlat.treasurySM} SM across 1,460 days (decision net=${inflowsOutflows.decisionTreasuryNetSM} SM, economic ledger net=${inflowsOutflows.ledgerTreasuryNetSM} SM).`
+      detail: `Treasury moved from ${startFlat.treasurySM} SM to ${finalFlat.treasurySM} SM across ${CAMPAIGN_DAYS.toLocaleString('en-US')} days (${CAMPAIGN_YEARS} complete 360-day years; decision net=${inflowsOutflows.decisionTreasuryNetSM} SM, economic ledger net=${inflowsOutflows.ledgerTreasuryNetSM} SM).`
     });
   }
 
@@ -704,7 +763,9 @@ export function runAuditedMultiYearCampaign({
   const rollingWindows = [{ day: 0, metrics: initialFlat }];
   const checkpoints = [];
   const savedSnapshots = {};
-  const seasonsByYear = { 1: new Set(), 2: new Set(), 3: new Set(), 4: new Set() };
+  const seasonsByYear = Object.fromEntries(
+    Array.from({ length: CAMPAIGN_YEARS }, (_, idx) => [idx + 1, new Set()])
+  );
   const dailyChecksums = [];
 
   let firstInvariantFailure = null;
@@ -818,6 +879,8 @@ export function runAuditedMultiYearCampaign({
           economy: obs.economy,
           politics: obs.politics,
           military: obs.military,
+          institutions: obs.institutions,
+          regionalSystems: obs.regionalSystems,
           settlementsAndRoutes: obs.settlementsAndRoutes,
           npcs: obs.npcs,
           ecosystemAndPersistence: {
@@ -825,7 +888,10 @@ export function runAuditedMultiYearCampaign({
             worldEventsCount: obs.ecosystemAndPersistence.worldEventsCount,
             resolvedEventIdsCount: obs.ecosystemAndPersistence.resolvedEventIdsCount,
             cooldownKeysCount: obs.ecosystemAndPersistence.cooldownKeysCount,
+            causalEventsLiveCount: obs.ecosystemAndPersistence.causalEventsLiveCount,
             archivedCausalIndexCount: obs.ecosystemAndPersistence.archivedCausalIndexCount,
+            alertsCount: obs.ecosystemAndPersistence.alertsCount,
+            unreadAlertsCount: obs.ecosystemAndPersistence.unreadAlertsCount,
             schemaVersion: obs.ecosystemAndPersistence.schemaVersion
           }
         }
@@ -866,7 +932,7 @@ export function runAuditedMultiYearCampaign({
   });
 
   const seasonsPerCompleteYear = {};
-  for (let y = 1; y <= 4; y++) {
+  for (let y = 1; y <= CAMPAIGN_YEARS; y++) {
     const arr = Array.from(seasonsByYear[y]);
     seasonsPerCompleteYear[`year${y}`] = {
       observed: arr,
@@ -922,12 +988,19 @@ export function verifyRemainingCampaignContinuation({
   assert.ok(restored.loadFromSnapshot(snapshot), `Failed to restore checkpoint day ${checkpointDay}`);
   const restoreFp = computeAuthoritativeStateFingerprint(restored.state);
 
+  const restoredObs = captureMultiDomainObservability(restored, false);
   const restoreParity = {
     schemaVersion: restored.state.meta.schemaVersion,
     rngCalls: numberOrZero(restored.state.meta.rngCalls),
     day: numberOrZero(restored.state.meta.totalDaysElapsed),
     hour: numberOrZero(restored.state.clock?.hour),
     invariantOk: restored.validateInvariants().ok,
+    alertsCount: restoredObs.ecosystemAndPersistence.alertsCount,
+    unreadAlertsCount: restoredObs.ecosystemAndPersistence.unreadAlertsCount,
+    authoredOutcomesCount: Object.keys(restored.state.politics?.authoredEventOutcomes || {}).length,
+    autonomousActionsRecorded: restoredObs.npcs.autonomousActionsRecorded,
+    causalEventsLiveCount: restoredObs.ecosystemAndPersistence.causalEventsLiveCount,
+    cooldownKeysCount: restoredObs.ecosystemAndPersistence.cooldownKeysCount,
     fullHashMatch: restoreFp.fullHash === expectedRestoreFingerprint.fullHash,
     checksum8Match: restoreFp.checksum8 === expectedRestoreFingerprint.checksum8,
     domainMatches: Object.fromEntries(
