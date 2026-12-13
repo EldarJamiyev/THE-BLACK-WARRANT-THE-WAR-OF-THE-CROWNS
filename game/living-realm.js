@@ -2246,14 +2246,14 @@ export function queueEpistemicEvent(state, graph, {
     }
   }
   // Cap dispatch queue while protecting targeted/secret/high-priority couriers from broadcast eviction
-  if (lr.pendingDispatches.length > 3000) {
+  if (lr.pendingDispatches.length > 750) {
     lr.pendingDispatches.sort((a, b) => {
       const aPrio = (a.kind === 'secret' ? 3 : a.isTargeted ? 2 : 0);
       const bPrio = (b.kind === 'secret' ? 3 : b.isTargeted ? 2 : 0);
       if (aPrio !== bPrio) return bPrio - aPrio;
       return (a.deliverOnDay || 0) - (b.deliverOnDay || 0);
     });
-    lr.pendingDispatches.length = 3000;
+    lr.pendingDispatches.length = 750;
   }
   return queuedCount;
 }
@@ -2265,7 +2265,7 @@ export function deliverEpistemicItem(state, npcId, kind, payload) {
   const bucket = kind === 'secret' ? rec.knownSecrets : kind === 'rumor' ? rec.knownRumors : rec.knownFacts;
   if (bucket.some(x => x.eventId === payload.eventId && x.summary === payload.summary)) return false;
   bucket.unshift(payload);
-  if (bucket.length > 64) {
+  if (bucket.length > 40) {
     let evictIdx = -1;
     for (let i = bucket.length - 1; i >= 0; i--) {
       if (String(bucket[i]?.eventId || '').includes('polity_strategic_action')) {
@@ -2274,7 +2274,7 @@ export function deliverEpistemicItem(state, npcId, kind, payload) {
       }
     }
     if (evictIdx >= 0) bucket.splice(evictIdx, 1);
-    else bucket.length = 64;
+    else bucket.length = 40;
   }
   return true;
 }
@@ -2516,6 +2516,41 @@ export function appendCausalEvent(state, graph, ev) {
         rootCauses: Array.isArray(pruned.rootCauses) ? [...pruned.rootCauses] : [],
         consequenceIds: Array.isArray(pruned.consequenceIds) ? [...pruned.consequenceIds] : []
       };
+    }
+  }
+  const archKeys = Object.keys(lr.archivedCausalEventIndex);
+  if (archKeys.length > 420) {
+    // Preserve every archived ancestor referenced directly or transitively by active causalEvents
+    const protectedIds = new Set();
+    const stack = [];
+    for (const activeEv of lr.causalEvents) {
+      if (activeEv?.causeEventId) stack.push(activeEv.causeEventId);
+      if (Array.isArray(activeEv?.rootCauses)) {
+        for (const rc of activeEv.rootCauses) stack.push(rc);
+      }
+    }
+    while (stack.length > 0 && protectedIds.size < 360) {
+      const refId = stack.pop();
+      if (!refId || protectedIds.has(refId)) continue;
+      protectedIds.add(refId);
+      const arch = lr.archivedCausalEventIndex[refId];
+      if (arch) {
+        if (arch.causeEventId) stack.push(arch.causeEventId);
+        if (Array.isArray(arch.rootCauses)) {
+          for (const rc of arch.rootCauses) stack.push(rc);
+        }
+      }
+    }
+    const evictable = archKeys
+      .filter(k => !protectedIds.has(k))
+      .sort((a, b) => {
+        const ea = lr.archivedCausalEventIndex[a];
+        const eb = lr.archivedCausalEventIndex[b];
+        return ((ea?.day || 0) - (eb?.day || 0)) || ((ea?.tick || 0) - (eb?.tick || 0));
+      });
+    let excess = archKeys.length - 360;
+    for (let i = 0; i < evictable.length && excess > 0; i++, excess--) {
+      delete lr.archivedCausalEventIndex[evictable[i]];
     }
   }
   lr.eventCooldowns[key] = day + (ev.cooldownDays || 10);
@@ -4332,6 +4367,18 @@ export function runAutonomousNpcDecisionPass(state, graph, rng) {
     ) {
       p.status = 'expired';
     }
+  }
+
+  // Bound historic inactive pacts (expired/rejected/cancelled) to keep multi-year saves compact while keeping all live/breached treaties
+  if (lr.diplomaticPacts.length > 48) {
+    let inactiveKept = 0;
+    lr.diplomaticPacts = lr.diplomaticPacts.filter(p => {
+      if (p && (p.status === 'expired' || p.status === 'rejected' || p.status === 'cancelled')) {
+        if (inactiveKept >= 24) return false;
+        inactiveKept++;
+      }
+      return true;
+    });
   }
 
   return { deliveredCount, decisionsMade, emittedEvents };
@@ -7337,92 +7384,108 @@ export function extractAuthoritativeDomains(state) {
   };
 }
 
-function hashStep(h, code) {
-  h ^= (code & 0xffff);
-  return Math.imul(h, 0x01000193) >>> 0;
+function hashDualStep(pair, code) {
+  pair[0] = Math.imul(pair[0] ^ (code & 0xffff), 0x01000193) >>> 0;
+  pair[1] = Math.imul(pair[1] ^ ((code + 0x9e37) & 0xffff), 0x01000193) >>> 0;
 }
 
-function hashStrInto(h, str) {
-  h = hashStep(h, str.length);
+function hashDualStr(pair, str) {
+  let h0 = Math.imul(pair[0] ^ (str.length & 0xffff), 0x01000193) >>> 0;
+  let h1 = Math.imul(pair[1] ^ ((str.length + 0x9e37) & 0xffff), 0x01000193) >>> 0;
   for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 0x01000193) >>> 0;
+    const c = str.charCodeAt(i);
+    h0 = Math.imul(h0 ^ c, 0x01000193) >>> 0;
+    h1 = Math.imul(h1 ^ (c + (i & 0xff)), 0x01000193) >>> 0;
   }
-  return h;
+  pair[0] = h0;
+  pair[1] = h1;
 }
 
-function hashAuthoritativeInto(h, value, seen = new WeakSet()) {
-  if (value === null || value === undefined) return hashStep(h, 0x10);
+function hashAuthoritativePair(pair, value, seen = new WeakSet()) {
+  if (value === null || value === undefined) { hashDualStep(pair, 0x10); return; }
   const t = typeof value;
-  if (t === 'boolean') return hashStep(h, value ? 0x11 : 0x12);
+  if (t === 'boolean') { hashDualStep(pair, value ? 0x11 : 0x12); return; }
   if (t === 'number') {
-    if (Number.isNaN(value)) return hashStep(h, 0x13);
-    if (value === Infinity) return hashStep(h, 0x14);
-    if (value === -Infinity) return hashStep(h, 0x15);
+    if (Number.isNaN(value)) { hashDualStep(pair, 0x13); return; }
+    if (value === Infinity) { hashDualStep(pair, 0x14); return; }
+    if (value === -Infinity) { hashDualStep(pair, 0x15); return; }
     const norm = Object.is(value, -0) ? 0 : value;
-    return hashStrInto(hashStep(h, 0x16), String(norm));
+    if (Number.isInteger(norm) && norm >= -2147483648 && norm <= 2147483647) {
+      hashDualStep(pair, 0x16);
+      const u = norm >>> 0;
+      pair[0] = Math.imul(pair[0] ^ u, 0x01000193) >>> 0;
+      pair[1] = Math.imul(pair[1] ^ ((u >>> 16) | ((u & 0xffff) << 16)), 0x01000193) >>> 0;
+      return;
+    }
+    hashDualStep(pair, 0x26);
+    hashDualStr(pair, String(norm));
+    return;
   }
-  if (t === 'string') return hashStrInto(hashStep(h, 0x17), value);
-  if (t === 'function' || t === 'symbol') return hashStep(h, 0x10);
+  if (t === 'string') {
+    hashDualStep(pair, 0x17);
+    hashDualStr(pair, value);
+    return;
+  }
+  if (t === 'function' || t === 'symbol') { hashDualStep(pair, 0x10); return; }
   if (value instanceof Set) {
-    if (seen.has(value)) return hashStep(h, 0x1f);
+    if (seen.has(value)) { hashDualStep(pair, 0x1f); return; }
     seen.add(value);
     const items = Array.from(value, v => canonicalizeAuthoritativeValue(v, seen))
       .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
-    h = hashStep(h, 0x18 + items.length);
-    for (let i = 0; i < items.length; i++) h = hashAuthoritativeInto(h, items[i], seen);
+    hashDualStep(pair, 0x18 + items.length);
+    for (let i = 0; i < items.length; i++) hashAuthoritativePair(pair, items[i], seen);
     seen.delete(value);
-    return h;
+    return;
   }
   if (value instanceof Map) {
-    if (seen.has(value)) return hashStep(h, 0x1f);
+    if (seen.has(value)) { hashDualStep(pair, 0x1f); return; }
     seen.add(value);
     const entries = Array.from(value.entries(), ([k, v]) => [canonicalizeAuthoritativeValue(k, seen), canonicalizeAuthoritativeValue(v, seen)])
       .sort((a, b) => JSON.stringify(a[0]).localeCompare(JSON.stringify(b[0])));
-    h = hashStep(h, 0x19 + entries.length);
+    hashDualStep(pair, 0x19 + entries.length);
     for (let i = 0; i < entries.length; i++) {
-      h = hashAuthoritativeInto(h, entries[i][0], seen);
-      h = hashAuthoritativeInto(h, entries[i][1], seen);
+      hashAuthoritativePair(pair, entries[i][0], seen);
+      hashAuthoritativePair(pair, entries[i][1], seen);
     }
     seen.delete(value);
-    return h;
+    return;
   }
   if (ArrayBuffer.isView(value)) {
-    h = hashStep(h, 0x1a + value.length);
-    for (let i = 0; i < value.length; i++) h = hashAuthoritativeInto(h, value[i], seen);
-    return h;
+    hashDualStep(pair, 0x1a + value.length);
+    for (let i = 0; i < value.length; i++) hashAuthoritativePair(pair, value[i], seen);
+    return;
   }
   if (Array.isArray(value)) {
-    if (seen.has(value)) return hashStep(h, 0x1f);
+    if (seen.has(value)) { hashDualStep(pair, 0x1f); return; }
     seen.add(value);
-    h = hashStep(h, 0x1b + value.length);
-    for (let i = 0; i < value.length; i++) h = hashAuthoritativeInto(h, value[i], seen);
+    hashDualStep(pair, 0x1b + value.length);
+    for (let i = 0; i < value.length; i++) hashAuthoritativePair(pair, value[i], seen);
     seen.delete(value);
-    return h;
+    return;
   }
   if (t === 'object') {
-    if (seen.has(value)) return hashStep(h, 0x1f);
+    if (seen.has(value)) { hashDualStep(pair, 0x1f); return; }
     seen.add(value);
     const keys = Object.keys(value).sort();
-    h = hashStep(h, 0x1c);
+    hashDualStep(pair, 0x1c);
     for (let i = 0; i < keys.length; i++) {
       const k = keys[i];
       if (TRANSIENT_STATE_KEYS.has(k) || k.startsWith('_')) continue;
       const v = value[k];
       if (v === undefined || typeof v === 'function' || typeof v === 'symbol') continue;
-      h = hashStrInto(h, k);
-      h = hashAuthoritativeInto(h, v, seen);
+      hashDualStr(pair, k);
+      hashAuthoritativePair(pair, v, seen);
     }
     seen.delete(value);
-    return h;
+    return;
   }
-  return hashStep(h, 0x10);
+  hashDualStep(pair, 0x10);
 }
 
 function hashDomain64(rawObj) {
-  const hi = hashAuthoritativeInto(0x811c9dc5, rawObj).toString(16).padStart(8, '0');
-  const lo = hashAuthoritativeInto(0x9e3779b1, rawObj).toString(16).padStart(8, '0');
-  return `${hi}${lo}`;
+  const pair = [0x811c9dc5, 0x9e3779b1];
+  hashAuthoritativePair(pair, rawObj);
+  return `${pair[0].toString(16).padStart(8, '0')}${pair[1].toString(16).padStart(8, '0')}`;
 }
 
 /**

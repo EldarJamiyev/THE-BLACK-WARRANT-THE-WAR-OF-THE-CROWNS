@@ -304,7 +304,7 @@ class CloudVoiceNarrator {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch {}
     }
-    audio.duckUnderVoice(false, 0);
+    audio.stopAllVoices?.({ resetDuck: true });
     this.notify();
   }
 

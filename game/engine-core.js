@@ -272,6 +272,7 @@ export class GameSimulation {
       meta: {
         version: '4.0.0',
         schemaVersion: SAVE_SCHEMA_VERSION,
+        migratedFromVersion: null,
         seed: this.seed,
         rngCalls: this._rngCalls,
         toneMode,
@@ -392,6 +393,9 @@ export class GameSimulation {
         { id: 'q_elector_majority', title: 'Weigh the Lion Crown (4 of 7 Electors)', status: 'active', summary: 'Four of Seven Elector votes confer formal Recognition—or use your leverage to enforce the Continental Compact from the mountains.' }
       ],
       alerts: [],
+      worldEvents: [],
+      pendingBattleAftermath: null,
+      lastResolvedBattleAftermath: null,
       chronicleLog: [
         {
           day: 1,
@@ -3067,6 +3071,9 @@ export class GameSimulation {
     }
     if (Array.isArray(parsed.parties)) this.state.parties = parsed.parties;
     if (Array.isArray(parsed.quests)) this.state.quests = parsed.quests;
+    this.state.alerts = Array.isArray(parsed.alerts)
+      ? parsed.alerts.slice(0, 24).map(a => (a && typeof a === 'object' ? { ...a } : a))
+      : [];
     if (Array.isArray(parsed.chronicleLog)) this.state.chronicleLog = parsed.chronicleLog;
     this.state.worldEvents = Array.isArray(parsed.worldEvents)
       ? parsed.worldEvents.slice(0, CAMPAIGN_WORLD_EVENT_LIMIT)
