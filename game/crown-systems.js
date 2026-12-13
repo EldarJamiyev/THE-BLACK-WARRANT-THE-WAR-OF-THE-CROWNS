@@ -6,7 +6,7 @@
  * instant intelligence are introduced.
  */
 import { CANON_CHARACTERS, CANON_SETTLEMENTS, POLITIES } from './canon-data.js';
-import { getNpcEpistemicView, queueEpistemicEvent, recordCorridorDamage, recordPermitChangeCausalImpact } from './living-realm.js';
+import { getNpcEpistemicView, getDirectedRelationship, queueEpistemicEvent, recordCorridorDamage, recordPermitChangeCausalImpact } from './living-realm.js';
 import { recalculateBudgetProjection } from './economy.js';
 
 const COUNCIL_SEATS = Object.freeze([
@@ -823,13 +823,16 @@ export function evaluateGovernmentConstraint(state, polityId, actionType, option
   const rules = POLITY_GOVERNMENT_RULES[polityId];
   if (!rules) return { allowed: true, reason: null };
   const cs = ensureCrownSystems(state);
+  const functioningAshenRoutes = (state.livingRealm?.tradeRoutes || []).filter(route =>
+    route.status === 'open' && (route.currentFlowRatio ?? 1) >= 0.7 && routeTouchesPolity(route, 'ashen', options.graph)
+  ).length;
   if (polityId === 'steppe' && actionType === 'major_campaign' && !cs.governmentConditions.steppe.kurultaiConsent) {
     return { allowed: false, reason: 'The Kurultai has not recorded clan consent for a major seasonal campaign.' };
   }
   if (polityId === 'skeld' && actionType === 'inland_siege' && !options.hasCoastalSupply) {
     return { allowed: false, reason: 'Skeld’s maritime league doctrine requires sea-lane supply or a harbour objective before an inland siege.' };
   }
-  if (polityId === 'ashen' && actionType === 'extended_campaign' && Number(cs.governmentConditions.ashen.functioningSupplyRoutes || 0) < 2) {
+  if (polityId === 'ashen' && actionType === 'extended_campaign' && functioningAshenRoutes < 2) {
     return { allowed: false, reason: 'The Ashen bureaucracy lacks two functioning supply corridors for an extended campaign.' };
   }
   if (polityId === 'avarran' && actionType === 'major_campaign' && cs.governmentConditions.avarran.councilConsent !== true) {
@@ -1205,7 +1208,39 @@ function dailyTickCoalitions(state, graph, events) {
       pushBounded(cs.coalitions, coalition, 120);
     }
     coalition.unrestMeter = unrest;
-    coalition.recruitmentEstimate = Math.round(Math.max(0, Number(settlement.manpowerPool || 0)) * (unrest / 100) * 0.18);
+    const localAgents = Object.values(state.livingRealm?.npcAgents || {}).filter(agent =>
+      agent.locationId === settlement.id && agent.id !== 'eldar_garamov'
+    );
+    const relationshipReadings = localAgents.map(agent => {
+      const edge = getDirectedRelationship(state, agent.id, 'eldar_garamov') || {};
+      const memory = state.npcMemories?.[agent.id] || {};
+      const axes = [
+        100 - Number(edge.trust ?? 50),
+        100 - Number(edge.loyalty ?? 50),
+        100 - Number(edge.affection ?? 50),
+        100 - Number(edge.respect ?? 50),
+        Number(edge.rivalry ?? 50),
+        Number(memory.resentment ?? edge.rivalry ?? 50),
+        100 - Number(memory.deterrence ?? 50)
+      ];
+      const rawGrievance = axes.reduce((sum, value) => sum + value, 0) / axes.length;
+      return {
+        npcId: agent.id,
+        grievancePressure: clamp(rawGrievance * (1 - clamp(edge.fear ?? 0, 0, 100) / 180), 0, 100)
+      };
+    });
+    const averageRelationshipGrievance = relationshipReadings.length
+      ? relationshipReadings.reduce((sum, item) => sum + item.grievancePressure, 0) / relationshipReadings.length
+      : 50;
+    coalition.relationshipGrievance = Math.round(averageRelationshipGrievance);
+    coalition.recruitingNpcIds = relationshipReadings
+      .filter(item => item.grievancePressure >= 52)
+      .map(item => item.npcId);
+    coalition.recruitmentEstimate = Math.round(
+      Math.max(0, Number(settlement.manpowerPool || 0)) * (unrest / 100) * 0.18 *
+      (0.75 + averageRelationshipGrievance / 200)
+    );
+    if (averageRelationshipGrievance >= 62) coalition.grievance = 'relationship_and_tax_and_grain';
     if (unrest >= 72 && !coalition.ultimatumEventId) {
       const eventId = `ultimatum_${coalition.id}_d${day}`;
       const recipients = ['eldar_garamov'].filter(id => isKnownNpc(state, id));
