@@ -93,7 +93,7 @@ The **High Court** and the **Dynastic Register** therefore came to perform compl
 - the High Court examined disputes and confirmed lawful procedure;
 - the Compact constrained the House, the Crown, and any claimant who sought to bypass the settlement.
 
-The modern archive's precise foundation date, original keeper, first volume, and complete list of early entries remain unknown. Do not supply invented names or archival details.
+The modern Dynastic Register was formally established in the **third year of Arven's confirmed tenure**. Its first keeper was **Sella Venn**, appointed jointly by the High Court and the Seven Hearths' record-keepers. The first surviving volume, *The Bound Continuance*, recorded Maelor's founding instrument, the First Vacancy, Arven's confirmation and the original obligations of the Compact. Its later copies were maintained in the lower Map Vault at Blackthorne Keep. This archive history is an authorial clarification; it does not change the direct paternal line or create a new sovereign.
 
 ## 7. Blackthorne Keep becomes the ancestral seat
 
@@ -117,7 +117,7 @@ The later House maintained the sovereign office through successive generations, 
 
 Eldar's immediate family history is separately established: he was raised at Blackthorne Keep by Grand Duke Roderan and Duchess Elira; Roderan died after a northern outpost inspection when Eldar was twenty, and the High Court confirmed the succession. His paternal grandfather Vane Garamov is seventy-four at Campaign Day 1, husband of Merelle Tollen, father of Roderan and a living House elder with no formal constitutional or military office. The complete direct genealogy runs from Maelor through Arven, Torren, Halric, Edren, Maelor II, Othric, Vane and Roderan to Eldar, as set out in the Complete Life Chronology.
 
-This chronicle does **not** assert that Vane, Roderan, or any other presently known relative is directly descended from a particular named successor of Maelor. The complete direct paternal chain is resolved in the authorial amendment below; the succession and institutional sequence above remain unchanged.
+This chronicle **does** establish the direct paternal descent from Maelor to Eldar by the authorial amendment dated 14 December 2026: Maelor → Arven → Torren → Halric → Edren → Maelor II → Othric → Vane → Roderan → Eldar. Arven, Maelor's son, was the first recognised successor after the First Vacancy. The sequence is authoritative and must not be replaced with invented intervening generations.
 
 The current succession mechanism recorded in the political registry—eligible descendants, then Serella's line, then Cassian's line, then a High Court-confirmed adult dynast—belongs to the present House's binding succession framework. Do not retroactively claim that the same detailed order governed the first generations.
 
@@ -135,25 +135,18 @@ The current succession mechanism recorded in the political registry—eligible d
 | Blackthorne Keep and Ward | Became the enduring sovereign and administrative seat through gradual institutional growth. |
 | Continental recognition | Preserved the Domain's older constitutional position within the later High Throne order. |
 
-## 11. Canon boundaries and unresolved evidence
+## 11. Canon scope and resolved genealogy
 
-**Established by this chronicle**
-- Maelor founded the Domain and established the hereditary office under the First Garamov Compact.
-- The first post-founder transfer preserved the House's lawful continuity; the founding settlement did not collapse when Maelor's personal leadership ended.
-- The early House developed accountable stores, recorded levies, maintained routes, petition practices, courts, and succession records.
-- The Crown and House experienced recurring disputes over the interpretation and practical limits of the Compact; no lawful unilateral annexation occurred.
-- Blackthorne Keep became the ancestral sovereign seat through gradual development.
+**Resolved by the authorial amendment dated 14 December 2026**
+- Maelor founded the Domain and established the hereditary Warden-Lord office under the First Garamov Compact.
+- Arven, his direct son, was the first recognised successor after the First Vacancy.
+- The complete direct paternal sequence to Eldar is fixed: Maelor, Arven, Torren, Halric, Edren, Maelor II, Othric, Vane, Roderan and Eldar.
+- The first-generation institutional transition, the establishment of the Dynastic Register and the first volume *The Bound Continuance* are defined in this chronicle.
+- Vane's family, age, role and two formal mentorship lessons are fixed in the Complete Life Chronology and Vane evidence ledger.
+- Blackthorne Keep became the ancestral sovereign seat through gradual institutional development; modern measurements and institutions are not projected backwards.
 - The later Continental Compact preserved the Domain as an existing protected jurisdiction.
 
-**Still open**
-- The exact founding year, Maelor's lifespan, and the date of his death or retirement.
-- The identity, parentage, spouse, reign, and deeds of the first successor and every intervening ruler.
-- The number and order of generations between Maelor and Eldar.
-- The names, dates, belligerents, casualties, and detailed proceedings of the early constitutional confrontations.
-- The precise founding dates, first officeholders, and earliest surviving volumes of the Dynastic Register and High Court.
-- The full biography of Vane Garamov and the complete ancestry linking him, Roderan, and Eldar to Maelor.
-
-Do not turn the phases in this chronicle into a fabricated family tree. New genealogical facts require a separate, explicit canon decision supported by cross-file updates.
+The direct ancestry of Eldar is complete. The names, dates and individual reigns of every collateral House member are outside this direct line and are not required to establish Eldar's biography. The First Compact's constitutional and institutional history remains subject to its own chronology and cannot be silently rewritten to add additional ancestors. Later campaign choices remain player-directed.
 
 ## Related canon
 - [The Founding of the Garamov Domain](./GARAMOV_DOMAIN_FOUNDING_HISTORY.md)
