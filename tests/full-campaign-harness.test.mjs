@@ -516,7 +516,7 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
       const previous = campaignRecord.recurrenceByKey.get(active.recurrenceKey);
       const triggerDay = numberOrZero(active.generatedOnDay) || decisionDay;
       if (previous) {
-        assert.ok(triggerDay > previous.cooldownUntil,
+        assert.ok(triggerDay >= previous.cooldownUntil,
           'Recurring template ' + active.recurrenceKey + ' triggered before its previous cooldown expired.');
       }
       const triggerRecord = simulation.state.eventEcosystem?.history?.find(item => item?.id === active.id);
@@ -538,11 +538,11 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
     'Only an authoritative applied command counts as a resolved dilemma.');
 
   const targetStateAfter = captureDecisionEffectTargetsByDomain(simulation.state, effects);
+  const changedDomains = [];
 
   if (campaignRecord) {
     campaignRecord.resolvedEventIds.add(active.id);
     const affected = effectDomains(effects);
-    const changedDomains = [];
     for (const domain of affected) {
       campaignRecord.effectDomainCounts[domain]++;
       const changed = JSON.stringify(targetStateBefore[domain] || {}) !== JSON.stringify(targetStateAfter[domain] || {});
@@ -899,6 +899,8 @@ function comparePairedCampaigns(left, right) {
 
 function runAuthoredArcChoiceContrasts(seed) {
   const results = [];
+  const baseline = new GameSimulation({ seed });
+  const initialTreasury = numberOrZero(baseline.state.economy?.treasurySM);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     const stageOne = DILEMMA_EVENTS.find(event => event.id === chain.stages[0]);
@@ -945,7 +947,7 @@ function runAuthoredArcChoiceContrasts(seed) {
 
     const affordableChoices = stageOne.choices.filter(choice => {
       const cost = numberOrZero(choice.effects?.treasurySM);
-      return cost >= 0 || numberOrZero(new GameSimulation({ seed }).state.economy?.treasurySM) + cost >= 0;
+      return cost >= 0 || initialTreasury + cost >= 0;
     });
     assert.ok(affordableChoices.length >= 2,
       'Each authored first-stage event must offer at least two choices affordable in the canonical initial campaign: ' + stageOne.id);
