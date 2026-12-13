@@ -1573,12 +1573,19 @@ export class TacticalBattleEngine {
     // 1. Draw 2K Blender PBR Battlefield Plate (or fallback painted canvas while loading)
     if (this.battlePlateImg && this.battlePlateImg.complete && this.battlePlateImg.naturalWidth > 0) {
       ctx.drawImage(this.battlePlateImg, 0, 0, BATTLE_W, BATTLE_H);
-      ctx.strokeStyle = 'rgba(212, 179, 110, 0.44)';
+      ctx.strokeStyle = 'rgba(212, 179, 110, 0.52)';
       ctx.lineWidth = 4;
       ctx.strokeRect(6, 6, BATTLE_W - 12, BATTLE_H - 12);
     } else if (this.backdropCanvas) {
       ctx.drawImage(this.backdropCanvas, 0, 0);
     }
+
+    // 1b. Artisan Unrolled Parchment Vignette Border
+    ctx.save();
+    ctx.strokeStyle = 'rgba(235, 214, 166, 0.34)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(14, 14, BATTLE_W - 28, BATTLE_H - 28);
+    ctx.restore();
 
     // Persistent spent arrow shafts from volleys
     if (this.battleMarks.length) {
@@ -2164,17 +2171,34 @@ export class TacticalBattleEngine {
 
     if (this.phase === 'deployment') {
       for (const pin of staticPins) {
-        const w = ctx.measureText(pin.text).width + 18;
-        ctx.fillStyle = 'rgba(11, 14, 21, 0.78)';
-        ctx.strokeStyle = pin.accent;
-        ctx.lineWidth = 1.1;
+        const parts = String(pin.text).split(/(?=[+\-])|(?=\s\()/);
+        const title = (parts[0] || pin.text).trim().toUpperCase();
+        const sub = parts.length > 1 ? parts.slice(1).join('').trim() : 'Tactical Ground';
+        ctx.font = '700 11px Georgia, serif';
+        const tw = ctx.measureText(title).width;
+        ctx.font = '600 9.5px Georgia, serif';
+        const sw = ctx.measureText(sub).width;
+        const w = Math.max(148, Math.max(tw, sw) + 24);
+        const h = 36;
+        ctx.fillStyle = 'rgba(12, 9, 6, 0.48)';
         ctx.beginPath();
-        ctx.roundRect(pin.x - w * 0.5, pin.y - 11, w, 22, 4);
+        ctx.roundRect(pin.x - w * 0.5 + 3, pin.y - h * 0.5 + 4, w, h, 4);
+        ctx.fill();
+        ctx.fillStyle = '#efe1be';
+        ctx.strokeStyle = '#7e5d2c';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(pin.x - w * 0.5, pin.y - h * 0.5, w, h, 4);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = '#f2e8d2';
-        ctx.fillText(pin.text, pin.x, pin.y);
+        ctx.fillStyle = '#2b1d10';
+        ctx.font = '700 11px Georgia, serif';
+        ctx.fillText(title, pin.x, pin.y - 6);
+        ctx.fillStyle = '#5c3f1f';
+        ctx.font = '600 9.5px Georgia, serif';
+        ctx.fillText(sub, pin.x, pin.y + 8);
       }
+      ctx.font = '600 10.5px monospace';
     }
 
     // Dynamic hover badge under cursor

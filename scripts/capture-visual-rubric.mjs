@@ -190,12 +190,24 @@ async function main() {
     await cdp.evalJS(`window.__BW_AUTOMATION__?.dispatchSemanticAction('close_drawer'); window.__BW_AUTOMATION__?.dispatchSemanticAction('start_tactical_scenario', { scenarioId: 'blackfen_bridge' });`);
     await capture('S7_tactical_blackfen_combat');
 
+    // S9: Settlement Hub (Blackthorne Keep)
+    await cdp.evalJS(`window.__BW_AUTOMATION__?.dispatchSemanticAction('close_battle'); document.querySelector('[data-action="enter-current-settlement"]')?.click();`);
+    await capture('S9_settlement_hub');
+
+    // S10: Illuminated Open Book Character Dossier (Eldar Garamov)
+    await cdp.evalJS(`document.getElementById('modalBackdrop')?.classList.remove('open'); document.getElementById('sovereignMedallion')?.click();`);
+    await capture('S10_character_dossier');
+
+    // S11: Tactile 3-Column Sovereign Audio Mixer
+    await cdp.evalJS(`document.getElementById('modalBackdrop')?.classList.remove('open'); document.getElementById('btnAudioMixer')?.click();`);
+    await capture('S11_audio_mixer');
+
     // Collect desktop summary & frame metrics
+    await cdp.evalJS(`document.getElementById('modalBackdrop')?.classList.remove('open');`);
     report.metrics.desktop = await cdp.evalJS(`window.__BW_AUTOMATION__?.getStateSummary()`);
     report.metrics.desktopA11y = await cdp.evalJS(`window.__BW_AUTOMATION__?.getDOMAccessibilitySnapshot()`);
 
     // S8: Mobile Portrait (390x844)
-    await cdp.evalJS(`window.__BW_AUTOMATION__?.dispatchSemanticAction('close_battle');`);
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
     await sleep(600);
     await cdp.evalJS(`window.__BW_AUTOMATION__?.dispatchSemanticAction('open_drawer', { drawerId: 'court' });`);

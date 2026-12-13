@@ -1,0 +1,115 @@
+/**
+ * Phase 6.8 — Visual Artisan Transformation ("The Illuminated Sovereign Edition")
+ * Certification Suite: verifies Artisan theme registration, SW precache,
+ * 3-column Settlement Hub, Open Book Character Dossier, Candlelit Parley Stage
+ * (with 7-axis gauges & wax-sealed Evidence Cards), Tabletop Tactical War-Map,
+ * and 3-column Sovereign Audio Mixer (with illustrated biome cards & 40-track scroll).
+ */
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+import {
+  renderSettlementHubHTML,
+  renderDialogueStageHTML,
+  renderAudioMixerModalHTML
+} from '../game/ui-modals.js';
+import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js';
+import { renderLeftRailHTML } from '../game/ui-chrome.js';
+import { CANON_SETTLEMENTS } from '../game/canon-data.js';
+import { ALL_COGNITIVE_NPCS } from '../game/npc-dossiers.js';
+import { GameSimulation } from '../game/engine-core.js';
+
+const ROOT = process.cwd();
+
+test('Phase 6.8: Artisan theme CSS exists, is linked in game.html, and precached in sw.js', () => {
+  const cssPath = path.join(ROOT, 'game', 'artisan-theme.css');
+  assert.ok(fs.existsSync(cssPath), 'game/artisan-theme.css must exist');
+  const css = fs.readFileSync(cssPath, 'utf8');
+  assert.match(css, /--oak-deep:/, 'artisan-theme.css defines dark-oak tokens');
+  assert.match(css, /\.artisan-wax-seal/, 'artisan-theme.css defines crimson wax seal styling');
+  assert.match(css, /\.artisan-vellum-sheet/, 'artisan-theme.css defines vellum parchment styling');
+  assert.match(css, /\.artisan-mixer-grid/, 'artisan-theme.css defines 3-column Sovereign Audio Mixer grid');
+
+  const html = fs.readFileSync(path.join(ROOT, 'game.html'), 'utf8');
+  assert.match(html, /href="\.\/game\/artisan-theme\.css"/, 'game.html links artisan-theme.css');
+  assert.match(html, /class="artisan-crown-banner"/, 'game.html renders carved-oak crown banner');
+  assert.match(html, /class="battle-shell artisan-battle-table artisan-oak-frame"/, 'game.html applies tabletop war-map frame');
+  assert.match(html, /Division Selectors/, 'game.html renders grouped tactical command console');
+
+  const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.match(sw, /\.\/game\/artisan-theme\.css/, 'sw.js precaches artisan-theme.css');
+});
+
+test('Phase 6.8: Left Statecraft Rail preserves all 12 drawers with labeled oak-and-brass styling & wax seal', () => {
+  const sim = new GameSimulation({ seed: 6801 });
+  const html = renderLeftRailHTML(sim, 'court', { court: 2 });
+  const matches = html.match(/data-drawer="/g) || [];
+  assert.equal(matches.length, 12, 'All 12 LEFT_DRAWERS must remain mounted');
+  assert.match(html, /artisan-wax-seal/, 'Active drawer renders crimson wax seal');
+  assert.match(html, /rail-btn-title/, 'Rail buttons render labeled oak-and-brass text');
+});
+
+test('Phase 6.8: Settlement Hub renders 3-column Blackthorne Keep hall with 6+ figures gallery', () => {
+  const sim = new GameSimulation({ seed: 6801 });
+  const blackthorne = CANON_SETTLEMENTS.find(s => s.id === 'blackthorne_keep');
+  assert.ok(blackthorne, 'Blackthorne Keep canon settlement exists');
+
+  const html = renderSettlementHubHTML(blackthorne, 'lords_hall', sim);
+  assert.match(html, /artisan-settlement-hub/, 'Settlement Hub uses artisan 3-column layout');
+  assert.match(html, /data-testid="settlement-hub-governance"/, 'Preserves settlement-hub-governance testid');
+  assert.match(html, /Court &amp; Figures Present/i, 'Renders right-column Court & Figures Present gallery');
+  assert.match(html, /artisan-vellum-sheet/, 'Renders vellum scroll lore panel');
+  assert.match(html, /Eldar Garamov/, 'Displays Eldar Garamov in Blackthorne Keep');
+  assert.match(html, /Aliya Jamiyeva/, 'Displays Aliya Jamiyeva in Blackthorne Keep');
+});
+
+test('Phase 6.8: Character Dossier renders open two-page archival book with dropcap & epistemic separation', () => {
+  const sim = new GameSimulation({ seed: 6801 });
+  const html = renderCharacterDossierModalHTML(sim, 'eldar_garamov');
+  assert.match(html, /artisan-book-dossier/, 'Dossier uses open-book leather frame');
+  assert.match(html, /artisan-book-spread/, 'Dossier renders two-page book spread');
+  assert.match(html, /artisan-dropcap/, 'Biography uses illuminated dropcap initial');
+  assert.match(html, /Secrets &amp; Intelligence/, 'Preserves Secrets & Intelligence epistemic panel');
+  assert.match(html, /100\/100|Peak-Human/i, 'Preserves Eldar Garamov peak-human canon');
+});
+
+test('Phase 6.8: Candlelit Sovereign Parley Stage preserves 7-axis gauges and wax-sealed Evidence Cards', () => {
+  const sim = new GameSimulation({ seed: 6801 });
+  const aliya = ALL_COGNITIVE_NPCS.find(c => c.id === 'aliya_jamiyeva') || ALL_COGNITIVE_NPCS[0];
+  const record = sim.state.relationships?.[aliya.id] || {
+    trust: 80, standing: 80, deterrence: 50, respect: 95, loyalty: 95, affection: 90, resentment: 0,
+    memories: ['Sworn Compact at Blackthorne Keep.']
+  };
+  const html = renderDialogueStageHTML({
+    character: aliya,
+    record,
+    scene: 'Morning light filters across Blackthorne Keep as maps are unrolled.',
+    availableTopics: [{ id: 1, label: 'Compact Law' }],
+    stances: [{ id: 'sovereign_law', label: 'Sovereign Law', desc: 'Compact protocol' }],
+    evidenceCards: [{ id: 1, evidenceTag: 'Sovereign Standing & Regency Writ', summary: 'Eldar rules the self-governing Garamov Domain.' }],
+    interjection: null
+  }, 'sovereign_law', ['We hold the Compact by law and by watch.'], null, { sim });
+  assert.match(html, /artisan-parley-stage/, 'Parley stage uses candlelit artisan frame');
+  assert.match(html, /data-testid="parley-7-axis-gauges"/, 'Preserves 7-axis gauges container');
+  const gaugeMatches = html.match(/class="rel-gauge"/g) || [];
+  assert.equal(gaugeMatches.length, 7, 'All 7 relationship gauges must render');
+  assert.match(html, /artisan-evidence-card/, 'Evidence cards use vellum scroll styling');
+  assert.match(html, /artisan-evidence-seal/, 'Evidence cards render crimson wax seals');
+});
+
+test('Phase 6.8: Sovereign Audio Mixer renders 3-column acoustic console, brass sliders, 3 illustrated biomes & 40-track library', () => {
+  const html = renderAudioMixerModalHTML(null, 'all');
+  assert.match(html, /data-testid="audio-mixer-modal"/, 'Preserves audio-mixer-modal testid');
+  assert.match(html, /artisan-mixer-grid/, 'Uses 3-column artisan acoustic grid');
+  assert.match(html, /class="mixer-track-list artisan-vellum-sheet"/, 'Preserves .mixer-track-list on vellum scroll');
+  assert.match(html, /artisan-brass-slider/, 'Uses tactile metallic brass range sliders');
+  assert.match(html, /data-testid="mixer-soundscape-layers"/, 'Preserves soundscape layer tuning testid');
+  const biomeCards = html.match(/class="artisan-biome-card/g) || [];
+  assert.equal(biomeCards.length, 3, 'Renders all 3 illustrated Biome Ambience cards');
+  assert.match(html, /Mountain Blizzard/, 'Includes Mountain Blizzard biome card');
+  assert.match(html, /Blackfen Marsh/, 'Includes Blackfen Marsh biome card');
+  assert.match(html, /Great Hall Hearth/, 'Includes Great Hall Hearth biome card');
+});

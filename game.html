@@ -274,8 +274,8 @@
 
   <!-- Pure-2D Top-Down Tactical War-Table Backdrop -->
   <div id="battleModalBackdrop" class="modal-backdrop">
-    <div class="battle-shell" role="dialog" aria-label="Pure-2D Tactical War-Table">
-      <div class="battle-topbar">
+    <div class="battle-shell artisan-battle-table artisan-oak-frame" role="dialog" aria-label="Pure-2D Tactical War-Table">
+      <div class="battle-topbar artisan-battle-topbar">
         <div>
           <strong id="battleScenarioTitle" style="font-family:var(--font-display);font-size:16px;color:var(--gold-bright)">Blackfen Causeway</strong>
           <small id="battleScenarioSub" style="display:block;color:var(--ink-muted);font-size:12px">Pure-2D Top-Down War-Table (1600 × 1000)</small>
@@ -289,37 +289,46 @@
         </div>
       </div>
 
-      <div class="battle-canvas-wrap">
+      <div class="battle-canvas-wrap artisan-battle-canvas-frame">
         <canvas id="battleCanvas" data-testid="tactical-battle-canvas"></canvas>
       </div>
 
-      <div class="battle-bottom-bar">
-        <div class="action-row" style="margin:0">
-          <button type="button" class="cmd-btn gold" data-battle-div="0">[0] All</button>
-          <button type="button" class="cmd-btn" data-battle-div="1">[1] Shieldwall</button>
-          <button type="button" class="cmd-btn" data-battle-div="2">[2] Breach</button>
-          <button type="button" class="cmd-btn" data-battle-div="3">[3] Lancers</button>
-          <button type="button" class="cmd-btn" data-battle-div="4">[4] Archers</button>
+      <div class="battle-bottom-bar artisan-battle-console">
+        <div class="artisan-cmd-group">
+          <span class="artisan-cmd-group-label">Division Selectors</span>
+          <div class="action-row" style="margin:0">
+            <button type="button" class="cmd-btn gold" data-battle-div="0">[0] All</button>
+            <button type="button" class="cmd-btn" data-battle-div="1">[1] Shieldwall</button>
+            <button type="button" class="cmd-btn" data-battle-div="2">[2] Breach</button>
+            <button type="button" class="cmd-btn" data-battle-div="3">[3] Lancers</button>
+            <button type="button" class="cmd-btn" data-battle-div="4">[4] Archers</button>
+          </div>
         </div>
-        <div class="action-row" style="margin:0">
-          <button type="button" class="cmd-btn" data-battle-order="F1">F1 Hold</button>
-          <button type="button" class="cmd-btn" data-battle-order="F2">F2 Follow</button>
-          <button type="button" class="cmd-btn gold" data-battle-order="F3">F3 Charge</button>
-          <button type="button" class="cmd-btn" data-battle-order="F4">F4 Fall Back</button>
-          <button type="button" class="cmd-btn" data-battle-order="F5">F5 Shieldwall</button>
-          <button type="button" class="cmd-btn" data-battle-order="F6">F6 Loose</button>
-          <button type="button" class="cmd-btn" data-battle-order="F7">F7 Square</button>
-          <button type="button" class="cmd-btn" data-battle-order="F8">F8 Fire</button>
-          <button type="button" class="cmd-btn" data-battle-order="F9">F9 Hold Fire</button>
+        <div class="artisan-cmd-group">
+          <span class="artisan-cmd-group-label">Tactical Orders</span>
+          <div class="action-row" style="margin:0">
+            <button type="button" class="cmd-btn" data-battle-order="F1">F1 Hold</button>
+            <button type="button" class="cmd-btn" data-battle-order="F2">F2 Follow</button>
+            <button type="button" class="cmd-btn gold" data-battle-order="F3">F3 Charge</button>
+            <button type="button" class="cmd-btn" data-battle-order="F4">F4 Fall Back</button>
+            <button type="button" class="cmd-btn" data-battle-order="F5">F5 Shieldwall</button>
+            <button type="button" class="cmd-btn" data-battle-order="F6">F6 Loose</button>
+            <button type="button" class="cmd-btn" data-battle-order="F7">F7 Square</button>
+            <button type="button" class="cmd-btn" data-battle-order="F8">F8 Fire</button>
+            <button type="button" class="cmd-btn" data-battle-order="F9">F9 Hold Fire</button>
+          </div>
         </div>
-        <div class="ability-bar" aria-label="Commander Abilities">
-          <button type="button" class="cmd-btn gold" data-battle-ability="rally">[Q] Banner Rally</button>
-          <button type="button" class="cmd-btn" data-battle-ability="brace">[W] Ironwatch Brace</button>
-          <button type="button" class="cmd-btn" data-battle-ability="volley">[E] Bolt Storm</button>
-          <button type="button" class="cmd-btn" data-battle-ability="wedge">[R] Lancer Wedge</button>
-          <button type="button" class="cmd-btn" data-battle-ability="sapper_charge" style="display:none">[T] Sapper Charge</button>
+        <div class="artisan-cmd-group">
+          <span class="artisan-cmd-group-label">Special Abilities · Eldar's Tactics</span>
+          <div class="ability-bar" aria-label="Commander Abilities">
+            <button type="button" class="cmd-btn gold" data-battle-ability="rally">[Q] Banner Rally</button>
+            <button type="button" class="cmd-btn" data-battle-ability="brace">[W] Ironwatch Brace</button>
+            <button type="button" class="cmd-btn" data-battle-ability="volley">[E] Bolt Storm</button>
+            <button type="button" class="cmd-btn" data-battle-ability="wedge">[R] Lancer Wedge</button>
+            <button type="button" class="cmd-btn" data-battle-ability="sapper_charge" style="display:none">[T] Sapper Charge</button>
+          </div>
         </div>
-        <div id="battleLogLine" style="width:100%;font-size:12px;color:var(--gold-bright);padding-top:4px;border-top:1px solid rgba(255,255,255,0.06)"></div>
+        <div id="battleLogLine" style="width:100%;font-size:12px;color:var(--gold-bright);padding-top:4px;border-top:1px solid rgba(212,179,110,0.22)"></div>
       </div>
     </div>
   </div>

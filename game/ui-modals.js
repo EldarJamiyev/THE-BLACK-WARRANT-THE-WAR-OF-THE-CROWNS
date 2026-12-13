@@ -417,7 +417,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
   });
 
   return `
-    <div class="dialogue-stage" data-mobile-tab="${esc(mobileParleyTab)}" role="dialog" aria-label="Parley with ${esc(character.name)}">
+    <div class="dialogue-stage artisan-parley-stage artisan-oak-frame" data-mobile-tab="${esc(mobileParleyTab)}" role="dialog" aria-label="Parley with ${esc(character.name)}">
       <div class="parley-mobile-tabs" role="tablist" aria-label="Parley panes">
         <button type="button" class="cmd-btn ${mobileParleyTab === 'chat' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="chat">Dialogue</button>
         <button type="button" class="cmd-btn ${mobileParleyTab === 'dossier' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="dossier">7-Axis Dossier</button>
@@ -542,6 +542,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
       </aside>
 
       <section class="dialogue-col-center">
+        <img class="artisan-parley-chamber-img" src="${esc(formatArtUrl(locArt))}" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer">
         <div class="dialogue-prose-scroll" id="parleyScrollPane">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -786,12 +787,13 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           </div>
         ` : ''}
         ${evidenceCards.map(card => `
-          <div class="evidence-card-btn" style="gap:5px">
-            <strong>Card #${card.id} · ${esc(card.evidenceTag)}</strong>
-            <small>${esc(card.summary.slice(0, 88))}…</small>
-            <div style="display:flex;gap:6px;margin-top:2px">
-              <button type="button" class="cmd-btn" style="padding:3px 7px;font-size:11px" data-action="present-evidence" data-char="${character.id}" data-card="${card.id}">Present</button>
-              <button type="button" class="cmd-btn ${attachedIds.includes(card.id) ? 'gold' : ''}" style="padding:3px 7px;font-size:11px" data-action="toggle-attach-evidence" data-card="${card.id}">
+          <div class="evidence-card-btn artisan-evidence-card artisan-vellum-sheet" style="gap:5px">
+            <span class="artisan-wax-seal artisan-evidence-seal" aria-hidden="true">#${card.id}</span>
+            <strong class="artisan-evidence-title">Card #${card.id} · ${esc(card.evidenceTag)}</strong>
+            <small class="artisan-evidence-summary">${esc(card.summary.slice(0, 88))}…</small>
+            <div style="display:flex;gap:6px;margin-top:4px">
+              <button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="present-evidence" data-char="${character.id}" data-card="${card.id}">Present</button>
+              <button type="button" class="cmd-btn ${attachedIds.includes(card.id) ? 'gold' : ''}" style="padding:3px 8px;font-size:11px" data-action="toggle-attach-evidence" data-card="${card.id}">
                 ${attachedIds.includes(card.id) ? 'Attached ✓' : 'Attach'}
               </button>
             </div>
@@ -1593,9 +1595,24 @@ export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all')
     { key: 'sfx', label: 'Tactical & Seal SFX' }
   ];
   const ambList = [
-    { id: 'mountain-blizzard', label: 'Mountain Blizzard (Secunda)' },
-    { id: 'blackfen-marsh', label: 'Blackfen Marsh (Ladies of the Woods)' },
-    { id: 'great-hall-hearth', label: 'Great Hall Hearth (European Court)' }
+    {
+      id: 'mountain-blizzard',
+      title: 'Mountain Blizzard',
+      sub: '(Secunda)',
+      art: ART_ASSETS.locations.rimegard
+    },
+    {
+      id: 'blackfen-marsh',
+      title: 'Blackfen Marsh',
+      sub: '(Ladies of the Woods)',
+      art: ART_ASSETS.locations.blackfen
+    },
+    {
+      id: 'great-hall-hearth',
+      title: 'Great Hall Hearth',
+      sub: '(European Court)',
+      art: ART_ASSETS.factions.householdKeep || ART_ASSETS.locations.blackthorneKeep
+    }
   ];
   const moodFilters = [
     { id: 'all', label: `All (${SOUNDTRACK_ALL.length})` },
@@ -1608,50 +1625,130 @@ export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all')
   ];
 
   return `
-    <div class="settlement-hub mixer-modal" role="dialog" aria-label="Sovereign Sound & Audio Mixer" data-testid="audio-mixer-modal" style="max-width:860px">
-      <div class="drawer-header" style="padding:14px 18px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center">
+    <div class="settlement-hub mixer-modal artisan-mixer-modal artisan-oak-frame" role="dialog" aria-label="Sovereign Sound & Audio Mixer" data-testid="audio-mixer-modal">
+      <div class="drawer-header artisan-mixer-header">
         <div>
-          <h2 style="margin:0;color:var(--gold-bright)">Sovereign Audio Mixer &amp; 40-Track Chronicle</h2>
-          <small style="color:var(--ink-muted)">5-Bus WebAudio Routing · -8 dB Voice Ducking · Real Ambient Biomes</small>
+          <h2 class="artisan-mixer-title">Sovereign Audio Mixer &amp; 40-Track Chronicle</h2>
+          <small class="artisan-mixer-sub">5-Bus WebAudio Routing · -8 dB Voice Ducking · Real Ambient Biomes</small>
         </div>
         <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
       </div>
-      <div class="settlement-content" style="padding:16px 18px;display:flex;flex-direction:column;gap:14px;max-height:76vh;overflow-y:auto">
-        <div class="mixer-now-playing">
-          <div>
-            <small style="color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">Now Playing</small>
-            <h3 style="margin:2px 0;color:var(--gold-bright)">${esc(snap.activeTrack?.title || 'None Selected')}</h3>
-            <small style="color:var(--ink-muted)">${esc(snap.activeTrack?.artist || '')} · ${esc(snap.activeTrack?.theme || '')}</small>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-            <button type="button" class="cmd-btn" data-action="mixer-prev-track">◀ Prev</button>
-            <button type="button" class="cmd-btn gold" data-action="mixer-toggle-play">${snap.paused ? '▶ Play' : '❚❚ Pause'}</button>
-            <button type="button" class="cmd-btn" data-action="mixer-next-track">Next ▶</button>
-            <button type="button" class="cmd-btn ${snap.shuffleEnabled ? 'gold' : ''}" data-action="mixer-toggle-shuffle">Shuffle: ${snap.shuffleEnabled ? 'ON' : 'OFF'}</button>
-          </div>
-        </div>
 
-        <div class="mixer-grid">
-          <div class="mixer-card">
-            <h4 style="margin:0 0 8px;color:var(--gold)">5-Bus Gain Mixer</h4>
-            ${busList.map(b => `
-              <label class="mixer-slider-row">
-                <span>${esc(b.label)}</span>
-                <input type="range" min="0" max="100" value="${Math.round((vols[b.key] ?? 0.8) * 100)}" data-action="mixer-volume" data-channel="${b.key}">
-                <strong class="tabular">${Math.round((vols[b.key] ?? 0.8) * 100)}%</strong>
-              </label>
-            `).join('')}
+      <div class="settlement-content artisan-mixer-body">
+        <div class="artisan-mixer-grid">
+          <div class="artisan-mixer-col-left">
+            <div class="mixer-now-playing artisan-mixer-now-playing artisan-vellum-sheet">
+              <div class="artisan-now-playing-top">
+                <span class="artisan-now-playing-crest" aria-hidden="true">
+                  <img src="./assets/banners/thumb/garamov_domain.webp" alt="" onerror="this.style.display='none'">
+                </span>
+                <div style="min-width:0;flex:1">
+                  <small class="artisan-np-kicker">Now Playing</small>
+                  <h3 class="artisan-np-title">${esc(snap.activeTrack?.title || 'None Selected')}</h3>
+                  <small class="artisan-np-meta">${esc(snap.activeTrack?.artist || '')} · ${esc(snap.activeTrack?.theme || '')}</small>
+                </div>
+              </div>
+              <div class="artisan-np-controls">
+                <button type="button" class="cmd-btn" data-action="mixer-prev-track">◀ Prev</button>
+                <button type="button" class="cmd-btn gold" data-action="mixer-toggle-play">${snap.paused ? '▶ Play' : '❚❚ Pause'}</button>
+                <button type="button" class="cmd-btn" data-action="mixer-next-track">Next ▶</button>
+                <button type="button" class="cmd-btn ${snap.shuffleEnabled ? 'gold' : ''}" data-action="mixer-toggle-shuffle">Shuffle: ${snap.shuffleEnabled ? 'ON' : 'OFF'}</button>
+              </div>
+            </div>
+
+            <div class="mixer-card artisan-mixer-library">
+              <div class="artisan-mixer-card-head">
+                <h4>Soundtrack Library (${tracks.length} Tracks)</h4>
+              </div>
+              <div class="artisan-mood-pills">
+                ${moodFilters.map(f => `
+                  <button type="button" class="rp-mini-btn ${activeMoodFilter === f.id ? 'gold' : ''}" data-action="mixer-filter-mood" data-mood="${f.id}">${esc(f.label)}</button>
+                `).join('')}
+              </div>
+              <div class="mixer-track-list artisan-vellum-sheet">
+                ${tracks.map((t, idx) => {
+                  const isCur = snap.activeTrack?.id === t.id;
+                  return `
+                    <button type="button" class="mixer-track-row artisan-track-row ${isCur ? 'active' : ''}" data-action="mixer-play-track" data-track-id="${esc(t.id)}">
+                      <div style="min-width:0;text-align:left">
+                        <strong>${isCur ? '▶ ' : `${String(idx + 1).padStart(2, '0')}. `}${esc(t.title)}</strong>
+                        <small>${esc(t.artist)} · ${esc(t.theme)}</small>
+                      </div>
+                      <span class="mixer-mood-pill">${isCur ? '● ' : ''}${esc(t.mood)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
           </div>
 
-          <div class="mixer-card">
-            <h4 style="margin:0 0 8px;color:var(--gold)">Biome Ambience Channels</h4>
-            <div style="display:flex;flex-direction:column;gap:6px">
-              ${ambList.map(a => `
-                <button type="button" class="cmd-btn ${snap.activeAmbienceId === a.id ? 'gold' : ''}" style="justify-content:flex-start;text-align:left" data-action="mixer-set-ambience" data-ambience="${a.id}">
-                  ${snap.activeAmbienceId === a.id ? '● ' : '○ '}${esc(a.label)}
-                </button>
+          <div class="artisan-mixer-col-center">
+            <div class="mixer-card artisan-mixer-panel">
+              <div class="artisan-mixer-card-head">
+                <h4>Tactile Acoustic Console · 5-Bus Gain Mixer</h4>
+              </div>
+              ${busList.map(b => `
+                <label class="mixer-slider-row artisan-slider-row">
+                  <span>${esc(b.label)}</span>
+                  <input class="artisan-brass-slider" type="range" min="0" max="100" value="${Math.round((vols[b.key] ?? 0.8) * 100)}" data-action="mixer-volume" data-channel="${b.key}">
+                  <strong class="tabular">${Math.round((vols[b.key] ?? 0.8) * 100)}%</strong>
+                </label>
               `).join('')}
-              <label class="mixer-preset-row">
+            </div>
+
+            <div class="mixer-card artisan-mixer-panel" data-testid="mixer-soundscape-layers">
+              <div class="artisan-mixer-card-head">
+                <h4>Soundscape Layer Tuning (Volume &amp; Frequency)</h4>
+                <button type="button" class="rp-mini-btn" data-action="mixer-soundscape-reset">Reset Preset Mix</button>
+              </div>
+              <div class="mixer-layer-grid artisan-layer-grid">
+                ${SOUNDSCAPE_LAYER_SPECS.map(spec => {
+                  const cfg = snap.soundscapeLayers?.[spec.id] || { volume: 0.5, frequency: spec.defaultFreq };
+                  const volPct = Math.round((cfg.volume ?? 0) * 100);
+                  const freqHz = Math.round(cfg.frequency ?? spec.defaultFreq);
+                  return `
+                    <div class="mixer-layer-box artisan-layer-box">
+                      <div class="mixer-layer-title">${esc(spec.label)}</div>
+                      <label class="mixer-layer-slider-row">
+                        <span>Level</span>
+                        <input class="artisan-brass-slider" type="range" min="0" max="100" step="1" value="${volPct}" data-action="mixer-soundscape-layer-vol" data-layer="${esc(spec.id)}" aria-label="${esc(spec.label)} volume">
+                        <strong class="tabular">${volPct}%</strong>
+                      </label>
+                      <label class="mixer-layer-slider-row">
+                        <span>Freq</span>
+                        <input class="artisan-brass-slider" type="range" min="${spec.minFreq}" max="${spec.maxFreq}" step="${spec.stepFreq}" value="${freqHz}" data-action="mixer-soundscape-layer-freq" data-layer="${esc(spec.id)}" aria-label="${esc(spec.label)} frequency">
+                        <strong class="tabular">${freqHz} ${esc(spec.unit)}</strong>
+                      </label>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="artisan-mixer-col-right">
+            <div class="mixer-card artisan-mixer-panel">
+              <div class="artisan-mixer-card-head">
+                <h4>Biome Ambience Channels</h4>
+              </div>
+              <div class="artisan-biome-stack">
+                ${ambList.map(a => {
+                  const isActive = snap.activeAmbienceId === a.id;
+                  return `
+                    <button type="button" class="artisan-biome-card ${isActive ? 'active' : ''}" data-action="mixer-set-ambience" data-ambience="${a.id}">
+                      <img class="artisan-biome-bg" src="${esc(formatArtUrl(a.art))}" alt="${esc(a.title)}" loading="lazy" referrerpolicy="no-referrer">
+                      <span class="artisan-biome-scrim"></span>
+                      <span class="artisan-biome-copy">
+                        <strong>${esc(a.title)}</strong>
+                        <small>${esc(a.sub)}</small>
+                      </span>
+                      ${isActive ? '<span class="artisan-wax-seal artisan-biome-seal" aria-hidden="true">●</span>' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <label class="mixer-preset-row artisan-preset-box">
                 <span>Soundscape Preset</span>
                 <select class="mixer-select" data-action="mixer-soundscape-preset" aria-label="Procedural soundscape preset">
                   ${Object.values(SOUNDSCAPE_PRESETS).map(preset => `
@@ -1659,67 +1756,19 @@ export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all')
                   `).join('')}
                 </select>
               </label>
-              <div style="display:flex;gap:6px;margin-top:4px">
+
+              <div style="display:flex;gap:6px;margin-top:8px">
                 <button type="button" class="cmd-btn ${snap.soundscapeActive ? 'gold' : ''}" style="flex:1" data-action="mixer-toggle-synth">Procedural: ${esc(snap.soundscapePresetLabel || 'Wind & Lute')}</button>
                 <button type="button" class="cmd-btn" data-action="mixer-set-ambience" data-ambience="off">Stop Ambience</button>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="mixer-card" data-testid="mixer-soundscape-layers">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-            <h4 style="margin:0;color:var(--gold)">Soundscape Layer Tuning (Volume &amp; Frequency)</h4>
-            <button type="button" class="rp-mini-btn" data-action="mixer-soundscape-reset">Reset Preset Mix</button>
-          </div>
-          <div class="mixer-layer-grid">
-            ${SOUNDSCAPE_LAYER_SPECS.map(spec => {
-              const cfg = snap.soundscapeLayers?.[spec.id] || { volume: 0.5, frequency: spec.defaultFreq };
-              const volPct = Math.round((cfg.volume ?? 0) * 100);
-              const freqHz = Math.round(cfg.frequency ?? spec.defaultFreq);
-              return `
-                <div class="mixer-layer-box">
-                  <div class="mixer-layer-title">${esc(spec.label)}</div>
-                  <label class="mixer-layer-slider-row">
-                    <span>Level</span>
-                    <input type="range" min="0" max="100" step="1" value="${volPct}" data-action="mixer-soundscape-layer-vol" data-layer="${esc(spec.id)}" aria-label="${esc(spec.label)} volume">
-                    <strong class="tabular">${volPct}%</strong>
-                  </label>
-                  <label class="mixer-layer-slider-row">
-                    <span>Freq</span>
-                    <input type="range" min="${spec.minFreq}" max="${spec.maxFreq}" step="${spec.stepFreq}" value="${freqHz}" data-action="mixer-soundscape-layer-freq" data-layer="${esc(spec.id)}" aria-label="${esc(spec.label)} frequency">
-                    <strong class="tabular">${freqHz} ${esc(spec.unit)}</strong>
-                  </label>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-            <h4 style="margin:0;color:var(--gold)">Soundtrack Library (${tracks.length} tracks)</h4>
-            <div style="display:flex;gap:4px;flex-wrap:wrap">
-              ${moodFilters.map(f => `
-                <button type="button" class="rp-mini-btn ${activeMoodFilter === f.id ? 'gold' : ''}" data-action="mixer-filter-mood" data-mood="${f.id}">${esc(f.label)}</button>
-              `).join('')}
-            </div>
-          </div>
-          <div class="mixer-track-list">
-            ${tracks.map(t => {
-              const isCur = snap.activeTrack?.id === t.id;
-              return `
-                <button type="button" class="mixer-track-row ${isCur ? 'active' : ''}" data-action="mixer-play-track" data-track-id="${esc(t.id)}">
-                  <div style="min-width:0;text-align:left">
-                    <strong>${isCur ? '▶ ' : ''}${esc(t.title)}</strong>
-                    <small>${esc(t.artist)} · ${esc(t.theme)}</small>
-                  </div>
-                  <span class="mixer-mood-pill">${esc(t.mood)}</span>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </div>
+      <div class="artisan-book-footer">
+        <span>HOUSE GARAMOV AUDIO CHRONICLE · ROYAL COUNCIL ACOUSTIC LEDGER</span>
+        <span style="color:var(--ink-muted)">40 Curated Tracks · 5-Bus Engine</span>
       </div>
     </div>
   `;
