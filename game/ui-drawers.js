@@ -817,6 +817,9 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             <span class="tabular" style="color:${votes >= 4 ? 'var(--emerald)' : 'var(--gold-bright)'}">${votes} / 4 Authenticated · Domain Legitimacy ${Math.round(s.livingRealm?.polityPolitics?.garamov_domain?.legitimacy ?? 84)}%</span>
           </div>
           <small style="color:var(--ink-muted)">Requires Elector Support ≥ 70% AND Domain Legitimacy ≥ 70%. Convoys, Grain Charters &amp; Embassies swing hesitant seats.</small>
+          <div class="action-row" style="margin-top:6px;gap:6px">
+            <button type="button" class="cmd-btn gold" style="font-size:11px;padding:4px 9px" data-action="open-great-gathering">Convene Great Gathering Roll-Call (7 Electors)</button>
+          </div>
         </div>
         ${(() => {
           const institutionalQuorum = computeAllElectorBreakdowns(s);

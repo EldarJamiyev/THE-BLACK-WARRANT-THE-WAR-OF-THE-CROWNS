@@ -30,6 +30,7 @@ import { renderDrawerContent } from './ui-drawers.js';
 import { selectLocationDossier, selectParleyContextCue } from './selectors/world-intelligence.js';
 import { renderHeraldicBannerHTML, getCharacterOrganizationBanner } from './heraldry.js';
 import { SOUNDTRACK_ALL, SOUNDSCAPE_PRESETS, SOUNDSCAPE_LAYER_SPECS } from './audio.js';
+import { COUNCIL_STANCES } from './war-council-engine.js';
 
 export function renderSettlementHubHTML(settlement, activeTab, sim) {
   const pol = POLITIES.find(p => p.id === settlement.polityId) || POLITIES[0];
@@ -761,14 +762,16 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
 
 export function renderWarCouncilHTML(councilData = null, isLoading = false) {
   const responses = councilData?.responses || [];
+  const rebuttals = councilData?.rebuttals || [];
+  const arbitration = councilData?.arbitration || null;
   return `
-    <div class="settlement-hub" role="dialog" aria-label="Blackthorne War Council Roundtable" style="max-width:960px">
+    <div class="settlement-hub" role="dialog" aria-label="Blackthorne War Council Roundtable" style="max-width:980px">
       <div class="settlement-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.factions.warCouncil))}" alt="War Council">
         <div class="settlement-banner-overlay">
           <div>
-            <h2>Blackthorne Keep — Inner Circle War Council</h2>
-            <small style="color:#d6ceb8">Multi-NPC Roundtable Parley · Aliya, Cedric, Lucien, Odran & Serella</small>
+            <h2>Blackthorne Keep — Multi-Round War Council</h2>
+            <small style="color:#d6ceb8">Round 1 Positions · Round 2 Cross-Rebuttals · Round 3 Sovereign Arbitration</small>
           </div>
           <button type="button" class="cmd-btn" data-action="close-modal">Adjourn [Esc]</button>
         </div>
@@ -776,10 +779,10 @@ export function renderWarCouncilHTML(councilData = null, isLoading = false) {
       <div class="settlement-content" style="display:flex;flex-direction:column;gap:12px;padding:16px">
         <form id="warCouncilForm" class="parley-chat-form">
           <input id="warCouncilInput" type="text" placeholder="Pose a strategic question to your Inner Circle (e.g. Blackfen Bridge, Winter Grain, Rovan's envoy)…" ${isLoading ? 'disabled' : ''}>
-          <button type="submit" class="cmd-btn gold" ${isLoading ? 'disabled' : ''}>Ask Council</button>
+          <button type="submit" class="cmd-btn gold" ${isLoading ? 'disabled' : ''}>Convene Round 1</button>
         </form>
         ${isLoading ? `<div class="ai-typing-indicator">Council advisors are weighing the survey ledgers…</div>` : ''}
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;max-height:46vh;overflow-y:auto">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;max-height:36vh;overflow-y:auto">
           ${responses.length ? responses.map((r, idx) => `
             <div style="padding:10px;background:#10141d;border:1px solid var(--border-hairline);border-radius:6px;display:flex;flex-direction:column;gap:6px">
               <div style="display:flex;justify-content:space-between;align-items:center">
@@ -790,7 +793,7 @@ export function renderWarCouncilHTML(councilData = null, isLoading = false) {
                 </div>
               </div>
               <small style="display:block;color:var(--ink-muted)">${esc(r.title)}</small>
-              <p style="margin:0;font-size:13px;line-height:1.45">${esc(r.reply)}</p>
+              <p style="margin:0;font-size:12.5px;line-height:1.45">${esc(r.reply)}</p>
               ${r.motion ? `
                 <div style="margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:5px">
                   <small style="color:#d6ceb8;font-size:11px;line-height:1.35"><strong>Motion:</strong> ${esc(r.motion.label)}${r.motion.costSM > 0 ? ` · ${r.motion.costSM.toLocaleString()} SM` : ''}</small>
@@ -814,8 +817,101 @@ export function renderWarCouncilHTML(councilData = null, isLoading = false) {
                 </div>
               ` : ''}
             </div>
-          `).join('') : '<p style="color:var(--ink-muted);margin:0">Ask any question above to hear contrasting counsel from Aliya, Cedric, Lucien, and Odran simultaneously.</p>'}
+          `).join('') : '<p style="color:var(--ink-muted);margin:0">Ask any question above to hear contrasting counsel from Aliya, Cedric, Lucien, and Odran simultaneously, followed by Round 2 cross-rebuttals and your Round 3 Sovereign Arbitration.</p>'}
         </div>
+        ${rebuttals.length ? `
+          <div style="padding:10px 12px;background:#0d1119;border:1px solid rgba(212,179,110,0.32);border-radius:6px" data-testid="war-council-rebuttals">
+            <strong style="display:block;font-size:11.5px;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Round 2 — Adviser Cross-Rebuttals (${rebuttals.length})</strong>
+            <div style="display:flex;flex-direction:column;gap:7px">
+              ${rebuttals.map(rb => `
+                <div style="padding:7px 9px;background:#121722;border-left:2px solid var(--gold);border-radius:4px;font-size:12px">
+                  <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:2px">
+                    <strong style="color:var(--gold-bright)">${esc(rb.speakerName)} → ${esc(rb.targetName)}</strong>
+                    <span style="font-size:10.5px;color:var(--ink-muted)">${esc(rb.tension)}</span>
+                  </div>
+                  <p style="margin:0;color:var(--ink);line-height:1.4">${esc(rb.text)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+        ${responses.length ? `
+          <form id="warCouncilArbitrationForm" style="padding:10px 12px;background:#10151f;border:1px solid var(--border-hairline);border-radius:6px;display:flex;flex-direction:column;gap:8px" data-testid="war-council-arbitration">
+            <strong style="font-size:11.5px;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.05em">Round 3 — Sovereign Arbitration (Eldar's Binding Decree)</strong>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <select id="councilStanceSelect" style="padding:6px 8px;background:#0b0f17;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;font-size:12px">
+                ${COUNCIL_STANCES.map(st => `<option value="${esc(st.id)}">${esc(st.label)}</option>`).join('')}
+              </select>
+              <input id="councilDecreeInput" type="text" placeholder="Record your binding Sovereign Decree for all present advisers to witness…" style="flex:1;min-width:220px;padding:6px 8px;background:#0b0f17;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;font-size:12px">
+              <button type="submit" class="cmd-btn gold">Seal Sovereign Decree</button>
+            </div>
+            ${arbitration ? `<div style="font-size:11.5px;color:var(--emerald)">✓ ${esc(arbitration.chronicleLine)} (${arbitration.memoryWrites.length} persistent council memories recorded)</div>` : ''}
+          </form>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+export function renderGreatGatheringSummitHTML(summitState, rollCallResult = null) {
+  if (!summitState) return '';
+  const el = summitState.eligibility;
+  const pct = Math.min(100, Math.round((summitState.authenticatedVotes / summitState.quorumRequired) * 100));
+  return `
+    <div class="settlement-hub" role="dialog" aria-label="The Great Gathering of Crowns — 7-Elector Summit" style="max-width:980px" data-testid="great-gathering-summit">
+      <div class="settlement-banner">
+        <img src="${esc(formatArtUrl(ART_ASSETS.factions.sevenElectors))}" alt="The Great Gathering of Crowns">
+        <div class="settlement-banner-overlay">
+          <div>
+            <h2>The Great Gathering of Crowns — 7-Elector Quorum Chamber</h2>
+            <small style="color:#d6ceb8">Strict Constitutional Rule: 4 of 7 Authenticated Electoral Seals Confer High Throne Recognition</small>
+          </div>
+          <button type="button" class="cmd-btn" data-action="close-modal">Leave Chamber [Esc]</button>
+        </div>
+      </div>
+      <div class="settlement-content" style="display:flex;flex-direction:column;gap:12px;padding:16px">
+        <div style="padding:10px 12px;background:#0e131c;border:1px solid ${summitState.quorumMet ? 'rgba(87,178,120,0.55)' : 'rgba(212,179,110,0.35)'};border-radius:6px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px">
+            <strong style="color:${summitState.quorumMet ? 'var(--emerald)' : 'var(--gold-bright)'}">Authenticated High Throne Quorum: ${summitState.authenticatedVotes} / 4 Needed (${summitState.pledgedCount} / 7 Pledged)</strong>
+            <span class="tabular" style="font-size:11.5px;color:var(--ink-muted)">Day ${el.day} · ${el.atValedorn ? 'In Person at Valedorn' : 'Proxy Seal Chamber'}</span>
+          </div>
+          <div style="height:7px;background:#1a2130;border-radius:4px;overflow:hidden;margin-bottom:6px">
+            <div style="height:100%;width:${pct}%;background:${summitState.quorumMet ? '#57b278' : '#d4b36e'}"></div>
+          </div>
+          <small style="color:var(--ink-muted);display:block">${esc(el.statusNote)}</small>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:9px;max-height:42vh;overflow-y:auto">
+          ${summitState.seats.map(seat => `
+            <div style="padding:9px 10px;background:#10151f;border:1px solid ${seat.authenticated ? 'rgba(87,178,120,0.5)' : 'var(--border-hairline)'};border-radius:5px" data-testid="summit-elector-seat">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px">
+                <strong style="font-size:12px;color:var(--gold-bright)">${esc(seat.name)}</strong>
+                <span class="tabular" style="font-size:11px;color:${seat.authenticated ? 'var(--emerald)' : 'var(--gold)'}">${seat.authenticated ? '✓ SEAL AUTHENTICATED' : `${seat.support} / 70`}</span>
+              </div>
+              <small style="display:block;color:var(--ink-muted);margin-bottom:4px">${esc(seat.holder)} · <em>${esc(seat.priorityDomain)}</em></small>
+              <div style="font-size:11px;color:#d6ceb8;margin-bottom:4px"><strong>Rival Offer (${esc(seat.rivalClaimant)}):</strong> ${esc(seat.rivalCounterOffer)}</div>
+              ${seat.topBlockers.length
+                ? `<div style="font-size:10.5px;color:#e69b8a"><strong>Objection:</strong> ${esc(seat.topBlockers[0])}</div>`
+                : `<div style="font-size:10.5px;color:#8ed3a8"><strong>Conclave Ready:</strong> No constitutional objections remaining.</div>`
+              }
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:8px;border-top:1px solid var(--border-hairline)">
+          <select id="summitStanceSelect" style="padding:6px 8px;background:#0b0f17;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;font-size:12px">
+            ${COUNCIL_STANCES.map(st => `<option value="${esc(st.id)}">${esc(st.label)}</option>`).join('')}
+          </select>
+          <button type="button" class="cmd-btn gold" data-action="cast-summit-roll-call" ${el.canConveneFormalRollCall ? '' : 'disabled'} title="${esc(el.statusNote)}">
+            ${el.canConveneFormalRollCall ? 'Call Formal 7-Elector Roll Call' : 'Awaiting Physical Interregnum Summons (Day 3+)'}
+          </button>
+        </div>
+        ${rollCallResult ? `
+          <div style="padding:8px 10px;background:#0d1613;border:1px solid ${rollCallResult.recognized ? 'var(--emerald)' : 'var(--gold)'};border-radius:5px;font-size:12px" data-testid="summit-roll-call-result">
+            <strong>${rollCallResult.recognized ? 'HIGH THRONE QUORUM ACHIEVED (4/7+)' : `ROLL CALL RECORDED (${rollCallResult.summit.authenticatedVotes}/7 — ${rollCallResult.summit.votesNeeded} MORE NEEDED)`}</strong>
+            ${rollCallResult.shifts?.length ? `<div style="margin-top:4px;color:var(--ink-muted)">Electoral shifts: ${rollCallResult.shifts.map(sh => `${esc(sh.name)} (${sh.delta > 0 ? '+' : ''}${sh.delta} → ${sh.newSupport}%)`).join(' · ')}</div>` : ''}
+          </div>
+        ` : ''}
       </div>
     </div>
   `;

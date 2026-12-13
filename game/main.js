@@ -64,6 +64,7 @@ import {
   renderSettlementHubHTML,
   renderDialogueStageHTML,
   renderWarCouncilHTML,
+  renderGreatGatheringSummitHTML,
   renderWritDrafterHTML,
   renderAISettingsModalHTML,
   renderMapLensesHTML,
@@ -101,6 +102,11 @@ import { initLocaleFromEnvironment, setLocale, getLocale, getTextDirection, t } 
 import { telemetry, TELEMETRY_EVENTS } from './telemetry.js';
 import { installAutomationBridge } from './automation-bridge.js';
 import { OnboardingFunnelController, DAWN_WATCH_BEATS } from './onboarding.js';
+import {
+  arbitrateWarCouncilDecree,
+  buildGreatGatheringSummitState,
+  castGreatGatheringRollCall
+} from './war-council-engine.js';
 
 export const TUTORIAL_STEPS = [
   {
@@ -1909,6 +1915,23 @@ class BlackWarrantApp {
       } else if (action === 'export-save') {
         triggerJsonExport(this.sim.exportSnapshot(), `black-warrant-day-${this.sim.state.meta.totalDaysElapsed + 1}.json`);
         this.showFeedback('Exported portable JSON chronicle file.');
+      } else if (action === 'open-great-gathering') {
+        audio.playWarHorn();
+        this.openGreatGatheringModal();
+      } else if (action === 'cast-summit-roll-call') {
+        audio.playSealStamp();
+        const stanceSel = document.getElementById('summitStanceSelect');
+        const stanceId = stanceSel ? stanceSel.value : 'sovereign_law';
+        const res = castGreatGatheringRollCall(this.sim, { stanceId });
+        if (!res.ok) {
+          this.showFeedback(res.reason || 'Great Gathering roll call blocked.');
+        } else {
+          this.showFeedback(res.recognized ? 'High Throne 4-of-7 Quorum Achieved!' : `Roll Call tallied: ${res.summit.authenticatedVotes}/7 authenticated seals.`);
+          this.refreshHUD();
+          if (this.activeDrawerId === 'diplomacy') this.renderDrawer();
+          const backdrop = document.getElementById('modalBackdrop');
+          if (backdrop) backdrop.innerHTML = renderGreatGatheringSummitHTML(res.summit, res);
+        }
       } else if (action === 'tutorial-prev') {
         audio.playClick();
         this.onboarding?.previousBeat();
@@ -2165,10 +2188,28 @@ class BlackWarrantApp {
         const backdrop = document.getElementById('modalBackdrop');
         backdrop.innerHTML = renderWarCouncilHTML(null, true);
         const councilRes = await this.roleplay.conveneWarCouncil(undefined, q, (_entry, partial) => {
-          backdrop.innerHTML = renderWarCouncilHTML({ question: q, responses: partial }, partial.length < 4);
+          backdrop.innerHTML = renderWarCouncilHTML({ question: q, responses: partial, rebuttals: [] }, partial.length < 4);
         });
         this.lastWarCouncilResult = councilRes;
         backdrop.innerHTML = renderWarCouncilHTML(councilRes, false);
+      } else if (e.target && e.target.id === 'warCouncilArbitrationForm') {
+        e.preventDefault();
+        const stanceSel = document.getElementById('councilStanceSelect');
+        const decreeInp = document.getElementById('councilDecreeInput');
+        const res = arbitrateWarCouncilDecree(this.sim, this.lastWarCouncilResult, {
+          stanceId: stanceSel ? stanceSel.value : 'sovereign_law',
+          decreeText: decreeInp ? decreeInp.value : ''
+        });
+        if (!res.ok) {
+          this.showFeedback(res.reason);
+        } else {
+          audio.playSealStamp();
+          if (this.lastWarCouncilResult) this.lastWarCouncilResult.arbitration = res;
+          const backdrop = document.getElementById('modalBackdrop');
+          if (backdrop) backdrop.innerHTML = renderWarCouncilHTML(this.lastWarCouncilResult, false);
+          this.refreshHUD();
+          this.showFeedback(`Sovereign Decree sealed (${res.memoryWrites.length} council memories logged).`);
+        }
         if (getVoiceSettings().autoVoice && Array.isArray(councilRes?.responses) && councilRes.responses.length) {
           voiceNarrator.speakSegments(councilRes.responses.map(r => {
             const ch = this.roleplay.brain.getCharacter(r.characterId);
@@ -2714,6 +2755,17 @@ class BlackWarrantApp {
     audio.playContextualMusic({ eventId: 'war_council' });
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderWarCouncilHTML(null, false);
+    backdrop.classList.add('open');
+  }
+
+  openGreatGatheringModal() {
+    this.activeSettlement = null;
+    this.activeParley = null;
+    this.closeDrawer();
+    audio.playContextualMusic({ eventId: 'diplomacy' });
+    const summit = buildGreatGatheringSummitState(this.sim.state);
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderGreatGatheringSummitHTML(summit, null);
     backdrop.classList.add('open');
   }
 

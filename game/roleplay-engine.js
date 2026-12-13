@@ -14,6 +14,7 @@ import { storyCardBridge } from './story-card-bridge.js';
 import { evaluateProposedAIActions, confirmProposedAIAction, resolveActorAuthority } from './ai-action-validator.js';
 import { compute30DayForecast, previewGrainImportOrder } from './economy.js';
 import { confrontCassian, evaluateCassianEvidence, evaluateVeyraGrainDistress } from './living-realm.js';
+import { generateCouncilCrossRebuttals } from './war-council-engine.js';
 import {
   VANE_GARAMOV_CHARACTER,
   PERSISTENT_PRINCIPAL_IDS,
@@ -1247,8 +1248,9 @@ export class RoleplayEngine {
       })
     );
     const responses = ordered.filter(Boolean);
-    this.sim.logChronicle('War Council', `Convened ${responses.length} advisors: "${cleanQ.slice(0, 70)}"`);
-    return { question: cleanQ, responses };
+    const rebuttals = generateCouncilCrossRebuttals(this.sim.state, cleanQ, responses);
+    this.sim.logChronicle('War Council', `Convened ${responses.length} advisors (${rebuttals.length} cross-rebuttals): "${cleanQ.slice(0, 70)}"`);
+    return { question: cleanQ, responses, rebuttals, arbitration: null };
   }
 
   /**
