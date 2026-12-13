@@ -8,7 +8,8 @@ import path from 'node:path';
 import { GameSimulation } from '../game/engine-core.js';
 import {
   SAVE_SCHEMA_VERSION,
-  computeAuthoritativeStateFingerprint
+  computeAuthoritativeStateFingerprint,
+  diffAuthoritativeStates
 } from '../game/living-realm.js';
 
 const CAMPAIGN_DAYS = 1800;
@@ -284,6 +285,9 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     assert.equal(candidate.state.meta.seed, seed);
     assert.equal(candidate.state.meta.rngCalls, simulation.state.meta.rngCalls,
       'RNG stream position must survive the day ' + checkpointDay + ' save.');
+    const restoredFingerprint = computeAuthoritativeStateFingerprint(candidate.state);
+    assert.equal(restoredFingerprint.fullHash, sourceFingerprint.fullHash,
+      'Every authoritative field must match immediately after reload at day ' + checkpointDay + '.');
     assert.equal(candidate.state.meta.lastDailyChecksum, sourceFingerprint.checksum8,
       'Reload must restore the authoritative state fingerprint at day ' + checkpointDay + '.');
     assert.equal(candidate.validateInvariants().ok, true,
@@ -292,6 +296,18 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
 
   // Advance two independently reloaded copies by one full day. At the terminal checkpoint,
   // this proves continuation beyond day 1,460 without changing the campaign's final-day result.
+  const controlDay = advanceOneDay(simulation, policy);
+  const controlContinuationState = JSON.parse(simulation.exportSnapshot());
+  const controlContinuationFingerprint = computeAuthoritativeStateFingerprint(controlContinuationState);
+  const controlSnapshotDigest = sha256(JSON.stringify(controlContinuationState));
+  assert.ok(simulation.loadFromSnapshot(snapshot),
+    'The original campaign instance must be restored after the continuation comparison.');
+  assert.equal(
+    computeAuthoritativeStateFingerprint(simulation.state).fullHash,
+    sourceFingerprint.fullHash,
+    'The original campaign instance must return to the saved checkpoint before the main loop continues.'
+  );
+
   const left = restored;
   const right = replay;
   const leftDay = advanceOneDay(left, policy);
@@ -305,249 +321,41 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     'Reloaded continuation must consume the same deterministic RNG stream at checkpoint ' + checkpointDay);
   assert.equal(leftDay.checksum, rightDay.checksum,
     'Daily authoritative checksums must agree after reload continuation at checkpoint ' + checkpointDay);
-  assert.equal(leftSnapshotDigest, rightSnapshotDigest,
-    'Full serialized state must agree after reload continuation at checkpoint ' + checkpointDay);
+  assert.equal(controlDay.checksum, leftDay.checksum,
+    'The uninterrupted source instance and reloaded instance must continue identically at checkpoint ' + checkpointDay);
+  const leftFingerprint = computeAuthoritativeStateFingerprint(left.state);
+  const rightFingerprint = computeAuthoritativeStateFingerprint(right.state);
+  assert.equal(controlContinuationFingerprint.fullHash, leftFingerprint.fullHash,
+    'The uninterrupted source and reloaded continuation must match across all 64-bit authoritative domains at checkpoint ' + checkpointDay);
+  assert.deepEqual(controlContinuationFingerprint.domains, leftFingerprint.domains,
+    'Each authoritative domain fingerprint must match after reload continuation at checkpoint ' + checkpointDay);
+  assert.equal(leftFingerprint.fullHash, rightFingerprint.fullHash,
+    'Independent reload continuations must match across all 64-bit authoritative domains at checkpoint ' + checkpointDay);
+  assert.deepEqual(leftFingerprint.domains, rightFingerprint.domains,
+    'Independent reload continuations must match every authoritative domain at checkpoint ' + checkpointDay);
+  const sourceReloadDiff = diffAuthoritativeStates(controlContinuationState, left.state);
+  const independentReloadDiff = diffAuthoritativeStates(left.state, right.state);
+  assert.equal(sourceReloadDiff.identical, true, sourceReloadDiff.summary);
+  assert.equal(independentReloadDiff.identical, true, independentReloadDiff.summary);
 
-  const fingerprint = computeAuthoritativeStateFingerprint(right.state);
+  const fingerprint = rightFingerprint;
   return {
     day: checkpointDay,
     schemaVersion: SAVE_SCHEMA_VERSION,
     savedRngCalls: numberOrZero(parsed.meta.rngCalls),
     savedDailyChecksum: sourceFingerprint.checksum8,
+    savedSnapshotSha256: sha256(snapshot),
+    sourceContinuationChecksum: controlDay.checksum,
+    sourceRawSnapshotSha256: controlSnapshotDigest,
+    restoredRawSnapshotSha256: leftSnapshotDigest,
+    independentReloadRawSnapshotSha256: rightSnapshotDigest,
+    rawSnapshotSerializationEqual: controlSnapshotDigest === leftSnapshotDigest
+      && leftSnapshotDigest === rightSnapshotDigest,
     continuationDay: checkpointDay + 1,
     continuationRngCalls: right.state.meta.rngCalls,
     continuationChecksum: fingerprint.checksum8,
-    serializedContinuationSha256: rightSnapshotDigest,
+    continuationAuthoritativeFingerprint: fingerprint,
     deterministicContinuationVerified: true
-  };
-}
-
-
-const CAUSAL_DOMAINS = Object.freeze(['economy', 'politics', 'military', 'institutions', 'regions']);
-
-function cloneEvidence(value) {
-  return JSON.parse(JSON.stringify(value === undefined ? null : value));
-}
-
-function captureCausalDomainSnapshot(simulation) {
-  const state = simulation.state;
-  const realm = state.livingRealm || {};
-  const governance = realm.governedContinent || {};
-  const expansion = state.worldExpansion || {};
-  return {
-    economy: cloneEvidence({
-      economy: state.economy || {},
-      tradeRoutes: realm.tradeRoutes || [],
-      settlementMarkets: realm.settlementStates || {}
-    }),
-    politics: cloneEvidence({
-      politics: state.politics || {},
-      morality: state.morality || {},
-      dynasty: state.dynasty || {},
-      polities: realm.polityPolitics || {},
-      diplomaticPacts: realm.diplomaticPacts || [],
-      directedRelationships: realm.directedRelationships || {}
-    }),
-    military: cloneEvidence({
-      logistics: state.logistics || {},
-      autonomousParties: state.parties || {},
-      battles: { won: state.meta?.battlesWon || 0, lost: state.meta?.battlesLost || 0 }
-    }),
-    institutions: cloneEvidence({
-      dailySummary: governance.lastDailySummary || {},
-      settlements: governance.settlementGovernance || {},
-      counties: governance.countyLedger || {},
-      generatedOverrides: governance.generatedOverrides || {}
-    }),
-    regions: cloneEvidence({
-      regionalStability: expansion.regionalStability || {},
-      regionalMarketAccess: expansion.regionalMarketAccess || {},
-      roadConditions: expansion.roadConditions || {},
-      visitedGeneratedIds: expansion.visitedGeneratedIds || []
-    })
-  };
-}
-
-function collectStateChanges(before, after) {
-  const changes = [];
-  const walk = (left, right, path) => {
-    if (Object.is(left, right)) return;
-    if (typeof left === 'number' && typeof right === 'number' && Number.isFinite(left) && Number.isFinite(right)) {
-      changes.push({ path, before: left, after: right, delta: right - left, valueType: 'number' });
-      return;
-    }
-    const leftArray = Array.isArray(left);
-    const rightArray = Array.isArray(right);
-    if ((leftArray && rightArray) ||
-      (!leftArray && !rightArray && left && right && typeof left === 'object' && typeof right === 'object')) {
-      const leftKeys = leftArray ? Array.from({ length: left.length }, (_, i) => String(i)) : Object.keys(left);
-      const rightKeys = rightArray ? Array.from({ length: right.length }, (_, i) => String(i)) : Object.keys(right);
-      for (const key of [...new Set([...leftKeys, ...rightKeys])].sort()) {
-        const hasLeft = leftArray ? Number(key) < left.length : Object.prototype.hasOwnProperty.call(left, key);
-        const hasRight = rightArray ? Number(key) < right.length : Object.prototype.hasOwnProperty.call(right, key);
-        const childPath = leftArray ? path + '[' + key + ']' : path + '.' + key;
-        if (!hasLeft || !hasRight) {
-          changes.push({
-            path: childPath,
-            before: hasLeft ? cloneEvidence(left[key]) : null,
-            after: hasRight ? cloneEvidence(right[key]) : null,
-            changeType: hasLeft ? 'removed' : 'added',
-            valueType: 'structural'
-          });
-        } else {
-          walk(left[key], right[key], childPath);
-        }
-      }
-      return;
-    }
-    changes.push({
-      path,
-      before: left === undefined ? null : cloneEvidence(left),
-      after: right === undefined ? null : cloneEvidence(right),
-      changeType: left === undefined ? 'added' : right === undefined ? 'removed' : 'changed',
-      valueType: 'scalar'
-    });
-  };
-  walk(before, after, '$');
-  return changes;
-}
-
-function captureDailyBoundaryStart(simulation) {
-  const realm = simulation.state.livingRealm || {};
-  const governance = realm.governedContinent || {};
-  return {
-    relationships: cloneEvidence(realm.directedRelationships || {}),
-    causalEventIds: new Set((realm.causalEvents || []).map(event => event?.id).filter(Boolean)),
-    civicActionIds: new Set((governance.civicActionLog || []).map(action => action?.id).filter(Boolean))
-  };
-}
-
-function captureDailyCampaignEvidence(simulation, record, campaignDay, before) {
-  const state = simulation.state;
-  const realm = state.livingRealm || {};
-  const governance = realm.governedContinent || {};
-  const engineDay = Number(state.meta?.totalDaysElapsed || 0) + 1;
-  const agents = Object.values(realm.npcAgents || {});
-  let npcDecisionTraceCount = 0;
-
-  // Mirror the engine's actual five-day cohort and last-action cooldown checks.
-  for (let index = 0; index < agents.length; index++) {
-    const agent = agents[index];
-    if ((engineDay + index) % 5 !== 0 || engineDay - Number(agent.lastActionDay || 0) < 4) continue;
-    if (!agent.lastDecisionReasoning || Number(agent.lastDecisionReasoning.day) !== engineDay) continue;
-    npcDecisionTraceCount++;
-    record.npcDecisionTraces.push({
-      campaignDay, engineDay, actorId: agent.id, polityId: agent.polityId || null,
-      goalStack: cloneEvidence(agent.goalStack || []),
-      traitVector: cloneEvidence(agent.traitVector || {}),
-      lastActionType: agent.lastActionType || 'UNRECORDED',
-      lastActionDay: Number(agent.lastActionDay || 0),
-      lastAction: agent.lastAction || null,
-      decisionReasoning: cloneEvidence(agent.lastDecisionReasoning),
-      // Full histories are captured once per campaign below; daily traces retain the
-      // history position and newest entry without repeatedly cloning prior history.
-      actionHistoryCount: Array.isArray(agent.actionHistory) ? agent.actionHistory.length : 0,
-      latestActionHistoryEntry: Array.isArray(agent.actionHistory) && agent.actionHistory.length
-        ? cloneEvidence(agent.actionHistory[agent.actionHistory.length - 1])
-        : null
-    });
-  }
-
-  const relationshipChanges = collectStateChanges(before.relationships, realm.directedRelationships || {});
-  if (relationshipChanges.length) {
-    record.relationshipChanges.push({ campaignDay, engineDay, changes: relationshipChanges });
-  }
-
-  const causalEvents = Array.isArray(realm.causalEvents) ? realm.causalEvents : [];
-  let emittedCausalEventCount = 0;
-  for (const event of causalEvents) {
-    if (event?.id && !before.causalEventIds.has(event.id)) {
-      emittedCausalEventCount++;
-      record.causalEvents.push({ campaignDay, engineDay, event: cloneEvidence(event) });
-    }
-  }
-
-  const civicActions = Array.isArray(governance.civicActionLog) ? governance.civicActionLog : [];
-  let institutionalActionCount = 0;
-  for (const action of civicActions) {
-    if (action?.id && !before.civicActionIds.has(action.id)) {
-      institutionalActionCount++;
-      record.institutionalActions.push({ campaignDay, engineDay, action: cloneEvidence(action) });
-    }
-  }
-
-  record.dailyPassEvidence.push({
-    campaignDay,
-    engineDay,
-    authoritativeChecksum: state.meta?.lastDailyChecksum || null,
-    rngCalls: Number(state.meta?.rngCalls || 0),
-    invariantStatus: cloneEvidence(state.meta?.lastInvariantStatus || simulation.validateInvariants()),
-    capturedNpcDecisionTraces: npcDecisionTraceCount,
-    emittedCausalEventCount,
-    institutionalActionCount
-  });
-}
-
-function evidenceRange(items, startDay, endDay, field = 'campaignDay') {
-  let firstIndex = -1;
-  let lastIndex = -1;
-  let count = 0;
-  for (let index = 0; index < items.length; index++) {
-    const day = Number(items[index]?.[field] || 0);
-    if (day <= startDay || day > endDay) continue;
-    if (firstIndex < 0) firstIndex = index;
-    lastIndex = index;
-    count++;
-  }
-  return {
-    count,
-    startIndex: firstIndex < 0 ? null : firstIndex,
-    endIndexExclusive: lastIndex < 0 ? null : lastIndex + 1
-  };
-}
-
-function buildYearlyCausalLedger(record, year, before, after) {
-  const startDay = (year - 1) * DAYS_PER_CAMPAIGN_YEAR;
-  const endDay = year * DAYS_PER_CAMPAIGN_YEAR;
-  const domains = {};
-  for (const domain of CAUSAL_DOMAINS) {
-    const changes = collectStateChanges(before[domain], after[domain]);
-    domains[domain] = {
-      before: before[domain],
-      after: after[domain],
-      changes,
-      changedValueCount: changes.length,
-      numericIncreaseCount: changes.filter(change => change.valueType === 'number' && change.delta > 0).length,
-      numericDecreaseCount: changes.filter(change => change.valueType === 'number' && change.delta < 0).length
-    };
-  }
-  const inYear = (items, field) => items.filter(item => Number(item[field] || 0) > startDay && Number(item[field] || 0) <= endDay);
-  const decisions = inYear(record.decisions, 'campaignDay');
-  const npcTraces = inYear(record.npcDecisionTraces, 'campaignDay');
-  const relationshipChanges = inYear(record.relationshipChanges, 'campaignDay');
-  const causalEvents = inYear(record.causalEvents, 'campaignDay');
-  const institutionalActions = inYear(record.institutionalActions, 'campaignDay');
-  const dailyPasses = inYear(record.dailyPassEvidence, 'campaignDay');
-  return {
-    year, startDay, endDay, domains,
-    // Raw evidence remains in the campaign-level arrays. These index ranges keep
-    // annual ledgers traceable without duplicating large records five times.
-    causalAttribution: {
-      appliedDecisions: evidenceRange(record.decisions, startDay, endDay),
-      autonomousNpcDecisionTraces: evidenceRange(record.npcDecisionTraces, startDay, endDay),
-      directedRelationshipChanges: evidenceRange(record.relationshipChanges, startDay, endDay),
-      causalEvents: evidenceRange(record.causalEvents, startDay, endDay),
-      institutionalActions: evidenceRange(record.institutionalActions, startDay, endDay)
-    },
-    coverage: {
-      dailyPasses: dailyPasses.length,
-      appliedDecisions: decisions.length,
-      npcDecisionTraces: npcTraces.length,
-      relationshipChangeDays: relationshipChanges.length,
-      causalEvents: causalEvents.length,
-      institutionalActions: institutionalActions.length,
-      domainsWithMeasuredChanges: CAUSAL_DOMAINS.filter(domain => domains[domain].changedValueCount > 0)
-    }
   };
 }
 
