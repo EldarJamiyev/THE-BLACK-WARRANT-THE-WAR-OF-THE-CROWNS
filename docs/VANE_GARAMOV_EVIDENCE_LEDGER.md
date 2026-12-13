@@ -1,103 +1,106 @@
-# Vane Garamov — Evidence-Led Family Dossier
+# Vane Garamov — Canonical Historical Biography
 
-**Canon status:** Binding relationship reference; biographical details intentionally unresolved.  
-**Purpose:** Establish exactly what the current canon supports about Vane Garamov, distinguish him from other named mentors, and prevent unsupported genealogy or invented historical episodes from entering House Garamov's record.
+**Canon status:** Binding family and character canon.  
+**Campaign status:** Alive at Campaign Day 1; resident within the household of Blackthorne Keep.  
+**Genealogical position:** Father of Grand Duke Roderan Garamov; paternal grandfather of Eldar Garamov.
 
-## 1. Established identity
+## 1. Identity and place in the House
 
-The runtime Eldar character record in `game/eldar-sovereign-canon.js` includes the mentor entry:
+Vane Garamov is the father of Grand Duke Roderan Garamov and the paternal grandfather of Eldar. The relationship is now fixed: Vane belongs to the paternal line of House Garamov, not the family of Duchess Elira. He is an elder of the ruling House whose influence comes from family memory, personal counsel and long familiarity with the Compact, not from a separate constitutional office.
 
-> Grandfather Vane Garamov; Master Armorer Thorgar.
+Vane is not a former Grand Duke, Warden-Lord, High Court judge, military commander or Keeper of the Dynastic Register. He never held sovereign authority in his own right. Roderan's office and Eldar's succession remain governed by the House's constitutional order and the Garamov Compact. Vane's age, birth date, spouse and any children beyond the established parentage of Roderan remain unrecorded.
 
-The same source separately identifies Grand Duke Roderan Garamov and Duchess Elira Garamov as Eldar's parents and principal childhood guardians at Blackthorne Keep. The binding biography records that Roderan taught frontier inspections, fortification readiness, winter logistics, stores and route discipline, while Elira taught petitions, household law, accounts and relief obligations.
+He is alive at the campaign opening. He resides within the household of Blackthorne Keep, but he does not direct its guards, administer the Domain, command the Black Banner, control the High Court or hold the formal custody of the dynastic register. His presence is familial and advisory. Eldar may seek his counsel; Vane cannot make the sovereign's decisions for him.
 
-Accordingly, the following relationship facts are established:
+## 2. Historical period and life chronology
 
-- **Vane Garamov is Eldar's grandfather.**
-- **Vane is also identified as one of Eldar's mentors.**
-- **Roderan Garamov is Eldar's father.**
-- **Elira Garamov is Eldar's mother.**
-- Vane is a distinct named person in the family/mentor record; the record does not identify him as Roderan or Elira, nor does it describe him as Eldar's father.
+No calendar year or exact age is assigned to Vane. The binding relative chronology is:
 
-The mentor entry is an authorial/runtime fact. It does not automatically mean that every NPC, public chronicle, court official or historical source knows Vane's identity or relationship. In-world knowledge requires a credible source, witness, document or personal memory.
+- Vane was already an adult and father when Roderan's generation came of age.
+- He remained part of the Blackthorne household during Eldar's childhood and adolescence.
+- He mentored Eldar in selected matters of House memory, constitutional understanding and the discipline of judgment.
+- He remained alive through Roderan's death and Eldar's confirmation as Grand Duke.
+- He remains alive at Campaign Day 1.
 
-## 2. What is not established
+This establishes Vane's historical period and present status without fabricating a birth year, exact lifespan, age at parenthood or a calendar chronology. His eventual death and the transfer of his personal effects are not yet part of canon.
 
-The existing authoritative sources do not currently establish:
+## 3. Character and contribution
 
-- Whether Vane is Roderan's father or Elira's father.
-- Vane's spouse, other children, siblings or wider family.
-- His birth, age, lifespan, death, or whether he is alive at the campaign opening.
-- Any formal title, rank, office, military command, court appointment or sovereign reign.
-- Whether he ever ruled the Domain or held the office of Warden-Lord.
-- His residence, principal place of work, travels or relationship to Blackthorne Keep beyond his family connection.
-- Specific lessons, conversations, training sessions, campaigns, political interventions or deeds attributed to him.
-- His place in the chain of descent from Maelor Garamov.
-- Any connection to the First Compact, the First Vacancy, the founding generations or the Continental Compact.
+Vane's contribution is not a second military career layered over Roderan's. He is the household elder who teaches the difference between inherited memory and verified history.
 
-These absences are not invitations to fill gaps with plausible-sounding lore. They remain unresolved until an explicit canon decision is made and all dependent sources are updated.
+His counsel is measured, patient and exacting. He asks what supports a claim, whose account is missing, whether a custom has the force of law, and what evidence would change a judgment. He respects the House's history without treating family pride as proof. He can be wrong, can lack current information, and does not possess secret knowledge merely because he is old.
 
-## 3. Vane and Roderan: the unresolved generational link
+Vane's role is deliberately distinct from the other foundations of Eldar's education:
 
-The family record establishes Eldar's father as Roderan and identifies Vane as Eldar's grandfather. It does not identify which of Eldar's parents is Vane's child.
+- **Roderan** taught practical sovereignty: frontier inspections, fortification readiness, winter logistics, stores and route discipline.
+- **Elira** taught civil responsibility: petitions, household law, accounts, relief obligations and the duty to hear residents.
+- **Vane** taught historical judgment: how to test inherited accounts, distinguish custom from law, and resist conclusions that outrun the evidence.
 
-Two genealogical possibilities therefore remain open:
+Vane is not an alternative instructor in arms, mounted warfare, tactics or command. Nor is he the formal keeper of records. Serella's later role as Keeper of the Dynastic Register remains separate.
 
-1. Vane is Roderan's father.
-2. Vane is Elira's father.
+## 4. The two recorded lessons
 
-Neither possibility is preferred by the present evidence. Do not draw a family tree that silently chooses one. Do not describe Vane as the former Grand Duke, former Warden-Lord, or predecessor to Roderan without a separate authoritative record.
+### Eldar's ninth year — The Account and Its Source
 
-Roderan's own recorded history remains unchanged: he raised Eldar at Blackthorne Keep, taught practical frontier stewardship, and died from winter illness after a northern outpost inspection when Eldar was twenty. The House High Court confirmed Eldar's succession under the Garamov Compact. Nothing in the Vane reference changes those facts or explains Roderan's succession.
+Vane introduced Eldar to a family account that had been repeated across generations. Rather than asking the child to memorize it, he asked where the account had come from, who had preserved it, whether a surviving record supported it, and which parts were recollection rather than proof. He showed Eldar how a family may preserve a valuable memory while still needing to qualify what it can establish.
 
-## 4. The mentor relationship
+The lesson did not disclose a new secret lineage or settle the descent from Maelor. Its purpose was methodological: inherited stories deserve attention, but they do not become authenticated history through repetition.
 
-The canon supports the relationship label **mentor**, but it does not yet preserve a specific Vane teaching episode. The documented childhood curriculum is attributed to Roderan and Elira. Those lessons must not be reassigned to Vane merely because he is also a mentor.
+### Eldar's fourteenth year — The Judgment That Can Change
 
-A future account may establish Vane's area of guidance only through an explicit canon decision. Until then:
+When Eldar formed a firm conclusion about a disputed household account, Vane asked him to state the strongest evidence against his own view and identify what new evidence would cause him to revise it. Vane did not supply the answer or overrule the boy. He required Eldar to separate confidence from certainty and to leave room for correction.
 
-- Do not claim Vane trained Eldar in swordsmanship, command, law, diplomacy, statecraft, horsemanship, logistics or any other specific discipline.
-- Do not attribute a named maxim, oath, keepsake, ritual, weapon, campaign or defining anecdote to him.
-- Do not invent a conflict, betrayal, reconciliation, deathbed scene or succession intervention involving him.
-- Do not treat the separate unresolved Master Armorer Thorgar reference as evidence of Vane's craft, profession or office.
+This lesson complements, rather than replaces, Roderan's practical instruction and Elira's civil education. It is an early expression of Eldar's later preference for corroboration, accountable records and correction without humiliation.
 
-The distinction matters: a confirmed relationship is not a complete biography.
+These are the only two Vane-led teaching episodes fixed in the current biography. Do not add a third lesson, quotation, ceremony, gift, weapon or campaign without a further canon decision.
 
-## 5. Distinction from other mentors and instructors
+## 5. Vane, Roderan and the succession
 
-The existing canon names several different figures and roles:
+Roderan is Vane's son. Their private relationship is not defined as either a feud or an idealized bond; no detailed record supports either extreme. Vane's counsel did not make him a co-ruler or substitute sovereign.
 
-- **Vane Garamov:** Eldar's grandfather and a mentor; biography and teaching episodes unresolved.
-- **Roderan Garamov:** Eldar's father and childhood educator in frontier stewardship, fortification readiness, winter logistics, stores and route discipline.
-- **Elira Garamov:** Eldar's mother and childhood educator in petitions, household law, accounts and relief obligations.
-- **Master Othren Malrec:** the appointed instructor responsible for the age-sixteen Mentor's Betrayal; distinct from Vane.
-- **Master Armorer Thorgar:** appears in the runtime mentor field; identity and relationship to the documented armorer remain unresolved.
-- **Hadrik Stonehand:** documented smith/armorer responsible for Nightfall and Eldar's armour in the novel and Story Card #489.
+When Roderan died from winter illness after the northern outpost inspection, the House High Court confirmed Eldar's succession under the Garamov Compact. Vane did not inherit the office, displace Eldar, appoint the successor or replace the Court's constitutional function. His status as grandfather did not confer a veto over the lawful succession.
 
-Do not merge these people or roles without explicit evidence. In particular, the phrase “The Mentor's Betrayal” refers to Master Othren Malrec, not Vane.
+The House's later succession framework remains the controlling legal order. Vane's personal wishes cannot supersede it.
 
-## 6. Relationship to the ancient House chronology
+## 6. Knowledge, access and roleplay boundaries
 
-The First Generations of House Garamov chronicle establishes Maelor Garamov as the founding figure and records the early succession and institutional development of the Domain. It deliberately leaves the intervening genealogy between Maelor and Eldar unresolved.
+Vane knows his own life, his relationship to Roderan and Eldar, and the family memories he personally witnessed or was told. He is not omniscient. He does not automatically know the private operations of the Veiled Court, every fact in the Dynastic Register, the details of distant campaigns or information received after his last reliable report.
 
-Vane's identity as Eldar's grandfather does not, by itself, establish a direct line from Maelor. No generation count, succession sequence, title, reign or historical deed can be inferred from the grandfather relationship alone.
+Other characters may know Vane as Eldar's grandfather or as an elder of the House if they have a credible reason to know. His private teaching episodes are not universal public knowledge. Do not make every courtier, soldier, petitioner or foreign envoy aware of his personal counsel.
 
-The First Vacancy remains the first post-founder succession test in the established chronicle. No evidence currently connects Vane to that event or any other early dynastic phase.
+Use him as a distinct, living family presence: patient but not passive, historically minded but not infallible, capable of disagreement without becoming an antagonist. He may advise Eldar, ask difficult questions or challenge an unsupported assumption. He cannot seize player agency, command troops, issue legal rulings or decide the campaign's outcome.
 
-## 7. Canon handling rules
+## 7. Explicitly unresolved facts
 
-1. Treat “Eldar's grandfather and mentor” as the complete currently established Vane relationship.
-2. Preserve the parentage of Eldar: Roderan and Elira.
-3. Keep Vane's placement on the paternal or maternal side unresolved.
-4. Do not assign Vane dates, offices, deeds, spouse, descendants, survival status or teaching episodes.
-5. Keep Vane distinct from Roderan, Elira, Othren Malrec, Thorgar and Hadrik Stonehand.
-6. Do not expose private authorial relationship facts as universal NPC knowledge.
-7. Any future expansion must update this dossier, the biography ledger, the relevant runtime character record and any affected Story Cards or manuscript passages together.
+The following remain open and must not be invented:
+
+- Exact birth date, age, lifespan and eventual death.
+- Name and history of his spouse.
+- Whether he has children other than Roderan.
+- Physical appearance, voice details, health conditions and personal possessions.
+- Any formal title, office, military service or public career before his role as a House elder; current canon establishes that he holds no present constitutional office and was not a former sovereign.
+- Detailed private history between Vane and Roderan.
+- Any direct genealogical link between Vane's line and Maelor Garamov.
+- Any involvement in the First Vacancy, the First Compact negotiations or the founding generations.
+- Any specific action in the current campaign beyond his availability as a living member of the Blackthorne household.
+
+## 8. Canon integration rules
+
+1. Vane is Roderan's father and Eldar's paternal grandfather.
+2. Vane is alive at Campaign Day 1 and resides within the Blackthorne Keep household.
+3. Vane is a House elder and private mentor, not a former sovereign or formal office-holder.
+4. His established mentorship concerns family memory, Compact understanding, evidence and judgment.
+5. Only the ninth-year and fourteenth-year lessons described here are established.
+6. Roderan's, Elira's and Serella's established roles remain unchanged.
+7. The High Court, not Vane, confirmed Eldar's succession after Roderan's death.
+8. No genealogy from Vane to Maelor is implied.
+9. Private authorial facts are not automatically shared knowledge among NPCs.
 
 ## Related canon
 
-- [Eldar Garamov — Binding Canon](../ELDAR_GARAMOV_CANON.md)
-- [Eldar Garamov — Runtime Character Canon](../game/eldar-sovereign-canon.js)
-- [Biographical Canon Ledger](./ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md)
+- [Binding Eldar Garamov canon](../ELDAR_GARAMOV_CANON.md)
+- [Runtime Eldar character canon](../game/eldar-sovereign-canon.js)
+- [Eldar's historical biography](./ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md)
+- [Biography canon ledger](./ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md)
 - [First Generations of House Garamov](./FIRST_GENERATIONS_HOUSE_GARAMOV.md)
-- [The Founding of the Garamov Domain](./GARAMOV_DOMAIN_FOUNDING_HISTORY.md)
+- [Founding of the Garamov Domain](./GARAMOV_DOMAIN_FOUNDING_HISTORY.md)
