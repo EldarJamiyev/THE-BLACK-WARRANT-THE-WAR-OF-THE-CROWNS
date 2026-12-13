@@ -97,6 +97,9 @@ import {
 import { saveGameSlot, loadGameSlot, listSaveSlots, deleteGameSlot, duplicateGameSlot, triggerJsonExport } from './storage.js';
 import { audio } from './audio.js';
 import { voiceNarrator, getVoiceSettings, saveVoiceSettings } from './voice-narrator.js';
+import { initLocaleFromEnvironment, setLocale, getLocale, getTextDirection, t } from './i18n.js';
+import { telemetry, TELEMETRY_EVENTS } from './telemetry.js';
+import { installAutomationBridge } from './automation-bridge.js';
 
 export const TUTORIAL_STEPS = [
   {
@@ -210,6 +213,24 @@ class BlackWarrantApp {
     this.battleDirty = true;
     this.mapWarmupUntil = performance.now() + 1200;
     this.lastFrameTime = performance.now();
+    this.lastTelemetryFlushAt = performance.now();
+    this.graphicsProfile = (() => {
+      try {
+        return localStorage.getItem('bw_graphics_profile') || 'balanced';
+      } catch {
+        return 'balanced';
+      }
+    })();
+    initLocaleFromEnvironment();
+    telemetry.setContextProvider(() => ({
+      locale: getLocale(),
+      viewportClass: window.innerWidth <= 768 ? 'mobile' : window.innerWidth <= 1100 ? 'tablet' : 'desktop',
+      graphicsProfile: this.graphicsProfile,
+      campaignDay: (this.sim?.state?.meta?.totalDaysElapsed || 0) + 1
+    }));
+    telemetry.trackEvent(TELEMETRY_EVENTS.SESSION_START, {
+      autostart: new URLSearchParams(window.location.search).get('autostart') === '1'
+    });
     this.tickAccumulator = 0;
     this.feedbackTimer = null;
     this._routePreviewCache = new Map();
@@ -252,7 +273,118 @@ class BlackWarrantApp {
     }
 
     this.refreshSaveList();
+    this._installSemanticAutomation();
     requestAnimationFrame(t => this.loop(t));
+  }
+
+  setGraphicsProfile(profile) {
+    const allowed = new Set(['auto', 'low', 'balanced', 'ultra']);
+    const next = allowed.has(String(profile || '').toLowerCase()) ? String(profile).toLowerCase() : 'balanced';
+    this.graphicsProfile = next;
+    try { localStorage.setItem('bw_graphics_profile', next); } catch {}
+    if (this.mapRenderer && typeof this.mapRenderer.setGraphicsProfile === 'function') {
+      this.mapRenderer.setGraphicsProfile(next);
+    }
+    const sel = document.getElementById('selectGraphicsProfile');
+    if (sel) sel.value = next;
+    telemetry.trackEvent(TELEMETRY_EVENTS.GRAPHICS_PROFILE_CHANGED, { profile: next });
+    this.markMapDirty();
+    this.battleDirty = true;
+    return next;
+  }
+
+  setInterfaceLocale(code) {
+    const next = setLocale(code);
+    try { localStorage.setItem('bw_locale', next); } catch {}
+    const sel = document.getElementById('selectUiLocale');
+    if (sel) sel.value = next;
+    telemetry.trackEvent(TELEMETRY_EVENTS.LOCALE_CHANGED, { locale: next, dir: getTextDirection(next) });
+    this.refreshHUD(DIRTY_ALL);
+    return next;
+  }
+
+  exportPlaytestTelemetry() {
+    const bundle = telemetry.exportPlaytestBundle();
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `black-warrant-playtest-telemetry-day-${(this.sim?.state?.meta?.totalDaysElapsed || 0) + 1}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    this.showFeedback(`Exported anonymized playtest telemetry (${bundle.events.length} events).`);
+    return bundle;
+  }
+
+  _installSemanticAutomation() {
+    this.automationApi = installAutomationBridge({
+      getSim: () => this.sim,
+      getRenderer: () => this.mapRenderer,
+      getTelemetry: () => telemetry,
+      getLocaleInfo: () => ({ locale: getLocale(), dir: getTextDirection() }),
+      getGraphicsProfile: () => this.graphicsProfile,
+      getActiveUIState: () => ({
+        activeDrawer: this.activeDrawerId,
+        activeModal: this.activeParley ? 'parley' : this.activeSettlement ? 'settlement' : (document.getElementById('modalBackdrop')?.classList.contains('open') ? 'modal' : null),
+        battleOpen: Boolean(this.activeBattle),
+        onboardingStep: this.sim?.state?.tutorialStep ?? null
+      }),
+      dispatchSemanticAction: (actionId, payload = {}) => {
+        switch (actionId) {
+          case 'start_campaign':
+            this.startCampaign();
+            return { ok: true };
+          case 'open_drawer':
+            this.openDrawer(payload.drawerId || 'court');
+            return { ok: true, drawerId: this.activeDrawerId };
+          case 'close_drawer':
+            this.closeDrawer();
+            return { ok: true };
+          case 'focus_settlement':
+            this.focusSettlementById(payload.settlementId || 'blackthorne_keep');
+            return { ok: true, settlementId: payload.settlementId || 'blackthorne_keep' };
+          case 'select_lens':
+            this.setLens(payload.lensId || 'political');
+            return { ok: true, lensId: this.mapRenderer?.activeLens };
+          case 'open_parley':
+            this.openParleyStage(payload.characterId || 'aliya_jamiyeva');
+            return { ok: true, characterId: payload.characterId || 'aliya_jamiyeva' };
+          case 'start_tactical_scenario':
+            this.openBattleTable(payload.scenarioId || 'blackfen_bridge', payload.locationId || null);
+            return { ok: true, scenarioId: payload.scenarioId || 'blackfen_bridge' };
+          case 'close_battle':
+            this.closeBattleTable();
+            return { ok: true };
+          case 'set_graphics_profile':
+            return { ok: true, profile: this.setGraphicsProfile(payload.profile || 'balanced') };
+          case 'set_locale':
+            return { ok: true, locale: this.setInterfaceLocale(payload.locale || 'en') };
+          case 'advance_hours': {
+            const hrs = Math.max(1, Math.min(720, Number(payload.hours || 24)));
+            for (let i = 0; i < hrs; i++) this.sim.stepHour();
+            this.refreshHUD(DIRTY_ALL);
+            this.markMapDirty();
+            return { ok: true, day: this.sim.state.meta.totalDaysElapsed + 1, hour: this.sim.state.meta.hour };
+          }
+          case 'resolve_dilemma': {
+            const d = this.sim.state.politics?.activeDilemma;
+            if (!d) return { ok: false, error: 'No active dilemma.' };
+            const optIdx = Number(payload.optionIndex || 0);
+            const opt = d.choices?.[optIdx] || d.options?.[optIdx];
+            if (!opt) return { ok: false, error: `Invalid optionIndex ${optIdx}` };
+            const res = this.sim.dispatch({ type: 'RESOLVE_DILEMMA', dilemmaId: d.id, choiceId: opt.id });
+            this.refreshHUD(DIRTY_ALL);
+            return { ok: Boolean(res?.ok !== false), dilemmaId: d.id, choiceId: opt.id };
+          }
+          case 'trigger_quick_save':
+            return this.quickSave();
+          default:
+            return { ok: false, error: `Unknown semantic action: ${actionId}` };
+        }
+      }
+    });
   }
 
   initTitleScreen() {
@@ -708,6 +840,17 @@ class BlackWarrantApp {
 
     // Pause Modal actions
     document.getElementById('btnResumeGame').addEventListener('click', () => this.togglePauseModal(false));
+    document.getElementById('btnExportTelemetry')?.addEventListener('click', () => this.exportPlaytestTelemetry());
+    const gfxSel = document.getElementById('selectGraphicsProfile');
+    if (gfxSel) {
+      gfxSel.value = this.graphicsProfile || 'balanced';
+      gfxSel.addEventListener('change', () => this.setGraphicsProfile(gfxSel.value));
+    }
+    const locSel = document.getElementById('selectUiLocale');
+    if (locSel) {
+      locSel.value = getLocale();
+      locSel.addEventListener('change', () => this.setInterfaceLocale(locSel.value));
+    }
     document.getElementById('btnRestartGame').addEventListener('click', () => this.startCampaign());
     document.getElementById('btnReturnTitle').addEventListener('click', () => {
       document.getElementById('pauseModal').classList.remove('open');
@@ -2957,8 +3100,10 @@ class BlackWarrantApp {
     const res = await saveGameSlot('autosave', label, this.sim.exportSnapshot());
     await this.refreshSaveList();
     if (res?.ok) {
+      telemetry.trackEvent(TELEMETRY_EVENTS.SAVE_COMPLETED, { slot: 'autosave', backend: res.backend });
       this.showFeedback(`Quick-saved chronicle (${res.backend}).`);
     } else {
+      telemetry.trackEvent(TELEMETRY_EVENTS.SAVE_FAILED, { slot: 'autosave' });
       this.showFeedback(res?.error || 'Quick-save failed: storage backend unavailable.');
     }
     return res;
@@ -3203,8 +3348,15 @@ class BlackWarrantApp {
             now < this.mapWarmupUntil;
           if (needsRender) {
             this.mapDirty = false;
+            const drawStart = performance.now();
             this.mapRenderer.render(dt);
             this.mapRenderer.renderMinimap(document.getElementById('minimapCanvas'));
+            const drawMs = performance.now() - drawStart;
+            telemetry.recordFrameSample(drawMs);
+            if (now - this.lastTelemetryFlushAt >= 60000) {
+              this.lastTelemetryFlushAt = now;
+              telemetry.flushFramePacingEvent(this.mapRenderer?.getZoomTier ? this.mapRenderer.getZoomTier() : 1);
+            }
             this.syncZoomTierButtons();
           }
         }

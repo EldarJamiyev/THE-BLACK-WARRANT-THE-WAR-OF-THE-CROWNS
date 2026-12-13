@@ -7,6 +7,7 @@
  * duration does not increase the cost of event selection or retained event data.
  */
 import { formatChoiceEffectsPreview } from './events-deck.js';
+import { formatCanonicalNumber } from './i18n.js';
 
 export const CAMPAIGN_EVENT_HISTORY_LIMIT = 240;
 export const CAMPAIGN_WORLD_EVENT_LIMIT = 240;
@@ -191,7 +192,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
       const requiredTonnes = Math.min(120, Math.max(20, Math.round(Math.max(0, facts.cap - facts.stores) * 0.18)));
       const contractCost = requiredTonnes * unitPrice;
       const contractChoice = treasury >= contractCost
-        ? choice('secure_import_contract', 'Pay ' + contractCost.toLocaleString() + ' SM for ' + requiredTonnes + ' tonnes of imported grain', {
+        ? choice('secure_import_contract', 'Pay ' + formatCanonicalNumber(contractCost) + ' SM for ' + requiredTonnes + ' tonnes of imported grain', {
             treasurySM: -contractCost, pendingGrainImportsT: requiredTonnes, honour: 3, npcDelta: { id: 'elsbeth_goldmere', trust: 5, standing: 3 },
             ...(route ? { routeDelta: { id: route.id, flowRatioDelta: 0.12 } } : {})
           })
@@ -202,12 +203,12 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
       const reserveChoice = reserveRelease >= 10
         ? choice('open_domain_reserves', 'Release ' + Math.round(reserveRelease) + ' tonnes from the domain reserve to distressed parishes', { grainStoresT: -reserveRelease, mercy: 8, honour: 4, ...settlementEffect(settlement, { scarcityLevel: -10, unrest: -5 }) })
         : treasury >= 30 * unitPrice
-          ? choice('commission_small_import', 'Purchase 30 tonnes of emergency relief grain for ' + (30 * unitPrice).toLocaleString() + ' SM', { treasurySM: -(30 * unitPrice), pendingGrainImportsT: 30, mercy: 4, honour: 2, ...settlementEffect(settlement, { scarcityLevel: -5 }) })
+          ? choice('commission_small_import', 'Purchase 30 tonnes of emergency relief grain for ' + formatCanonicalNumber(30 * unitPrice) + ' SM', { treasurySM: -(30 * unitPrice), pendingGrainImportsT: 30, mercy: 4, honour: 2, ...settlementEffect(settlement, { scarcityLevel: -5 }) })
           : choice('publish_emergency_ration_register', 'Publish an emergency ration register and protect the remaining household stores', { legality: 5, mercy: 1, ...settlementEffect(settlement, { unrest: -2 }) });
       return {
         title: 'A Deficit in the Winter Granary Ledgers',
         category: 'Economic & Social Stability',
-        summary: 'The current stores stand at ' + Math.round(facts.stores).toLocaleString() + ' t of ' + Math.round(facts.cap).toLocaleString() + ' t capacity.' +
+        summary: 'The current stores stand at ' + formatCanonicalNumber(Math.round(facts.stores)) + ' t of ' + formatCanonicalNumber(Math.round(facts.cap)) + ' t capacity.' +
           (route ? ' ' + (route.name || route.id) + ' is ' + route.status + ' at ' + Math.round(Number(route.currentFlowRatio ?? 1) * 100) + '% flow.' : '') +
           (settlement ? ' ' + (settlement.name || settlement.id) + ' reports scarcity at ' + Math.round(settlement.scarcityLevel || 0) + '/100.' : ''),
         choices: [
@@ -233,7 +234,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
       return {
         title: 'The Mint Cannot Meet Every Claim',
         category: 'Treasury & Administration',
-        summary: 'The treasury holds ' + Math.round(facts.treasury).toLocaleString() + ' SM; the recorded domain solvency index is ' + Math.round(facts.solvency) + '/100. The chancery has submitted three measures.',
+        summary: 'The treasury holds ' + formatCanonicalNumber(Math.round(facts.treasury)) + ' SM; the recorded domain solvency index is ' + Math.round(facts.solvency) + '/100. The chancery has submitted three measures.',
         choices: [
           choice('temporary_customs_levy', 'Apply a temporary customs levy to external caravans', { treasurySM: 650, legality: 3, mercy: -3 }),
           choice('household_austerity', 'Reduce non-essential household expenditure', { treasurySM: 320, honour: 3, bannerMorale: -2 }),
@@ -483,7 +484,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
       return {
         title: 'The Granaries Hold a Marketable Surplus',
         category: 'Trade & Stewardship',
-        summary: 'Recorded grain reserves are ' + Math.round(facts.stores).toLocaleString() + ' t of ' + Math.round(facts.cap).toLocaleString() +
+        summary: 'Recorded grain reserves are ' + formatCanonicalNumber(Math.round(facts.stores)) + ' t of ' + formatCanonicalNumber(Math.round(facts.cap)) +
           ' t capacity; the Goldmere benchmark is ' + Math.round(facts.price) + ' SM/t. The surplus can be held, traded or used for relief.',
         choices: [
           choice('charter_surplus_export', 'Charter a measured export to Goldmere', { treasurySM: 520, honour: 3, npcDelta: { id: 'elsbeth_goldmere', trust: 4, standing: 3 } }),
@@ -532,17 +533,17 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
       const reliefChoice = available >= 10
         ? choice('dispatch_food_relief', 'Dispatch ' + Math.round(available) + ' tonnes from available stores', { grainStoresT: -available, mercy: 6, honour: 2, ...settlementEffect(settlement, { scarcityLevel: -12, unrest: -5 }) })
         : treasury >= 30 * unitPrice
-          ? choice('purchase_emergency_relief', 'Purchase 30 tonnes of emergency relief for ' + (30 * unitPrice).toLocaleString() + ' SM', { treasurySM: -(30 * unitPrice), pendingGrainImportsT: 30, mercy: 5, honour: 2, ...settlementEffect(settlement, { scarcityLevel: -6, unrest: -3 }) })
+          ? choice('purchase_emergency_relief', 'Purchase 30 tonnes of emergency relief for ' + formatCanonicalNumber(30 * unitPrice) + ' SM', { treasurySM: -(30 * unitPrice), pendingGrainImportsT: 30, mercy: 5, honour: 2, ...settlementEffect(settlement, { scarcityLevel: -6, unrest: -3 }) })
           : choice('audit_local_distribution', 'Audit local grain distribution and publish the verified household register', { legality: 5, honour: 2, ...settlementEffect(settlement, { unrest: -3 }) });
       const localSupplyCost = 40 * unitPrice;
       const localSupplyChoice = treasury >= localSupplyCost
-        ? choice('buy_local_supplies', 'Purchase 40 tonnes of local supplies for ' + localSupplyCost.toLocaleString() + ' SM', { treasurySM: -localSupplyCost, pendingGrainImportsT: 40, legality: 2, ...settlementEffect(settlement, { scarcityLevel: -8 }) })
+        ? choice('buy_local_supplies', 'Purchase 40 tonnes of local supplies for ' + formatCanonicalNumber(localSupplyCost) + ' SM', { treasurySM: -localSupplyCost, pendingGrainImportsT: 40, legality: 2, ...settlementEffect(settlement, { scarcityLevel: -8 }) })
         : choice('audit_local_weighbills', 'Audit local weighbills and investigate unrecorded losses', { legality: 5, honour: 1, ...settlementEffect(settlement, { unrest: -2 }) });
       return {
         title: 'The Stores at ' + (settlement.name || settlement.id) + ' Are Thinning',
         category: 'Settlement & Population',
         summary: (settlement.name || settlement.id) + ' records scarcity at ' + Math.round(settlement.scarcityLevel || 0) +
-          '/100 and local population of ' + Math.round(settlement.population || 0).toLocaleString() +
+          '/100 and local population of ' + formatCanonicalNumber(Math.round(settlement.population || 0)) +
           '. The report is based on the settlement ledger, not a random seasonal event.',
         choices: [
           reliefChoice,
@@ -566,7 +567,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
         title: 'The Domain Forces Require Reorganization',
         category: 'Military Administration',
         summary: 'Domain force readiness is recorded at ' + Math.round(facts.readiness) + '/100 with ' +
-          Math.round(facts.reservists).toLocaleString() + ' reservists currently called. Commanders request a sustainable order.',
+          formatCanonicalNumber(Math.round(facts.reservists)) + ' reservists currently called. Commanders request a sustainable order.',
         choices: [
           choice('fund_readiness_repair', 'Fund equipment repair and paid readiness drills', { treasurySM: -460, bannerMorale: 4, honour: 2 }),
           choice('rotate_frontier_companies', 'Rotate companies away from prolonged field duty', { mercy: 3, bannerMorale: 3, legality: 2 }),
@@ -612,7 +613,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
       return {
         title: 'The Chancery Presents the Outstanding Debt Roll',
         category: 'Treasury & Public Administration',
-        summary: 'Outstanding debt is recorded at ' + Math.round(facts.debt).toLocaleString() +
+        summary: 'Outstanding debt is recorded at ' + formatCanonicalNumber(Math.round(facts.debt)) +
           ' SM. The administration must choose between repayment discipline, creditor negotiation and temporary revenue measures.',
         choices: [
           choice('repay_debt_reserves', 'Commit available reserves to debt repayment', { treasurySM: -Math.min(650, Math.max(100, Math.round(facts.debt * 0.12))), legality: 5, honour: 3 }),
@@ -724,7 +725,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
         title: 'The Ration Charter Comes Before the Court Again',
         category: 'Branching Economic Consequences',
         summary: 'The court chose rationing on day ' + facts.prior.day + '. Current stores are ' +
-          Math.round(facts.grainStores).toLocaleString() + ' t' +
+          formatCanonicalNumber(Math.round(facts.grainStores)) + ' t' +
           (facts.settlement ? '; ' + (facts.settlement.name || facts.settlement.id) + ' still records scarcity ' + Math.round(facts.settlement.scarcityLevel || 0) + '/100.' : '.') +
           ' The original order now requires review against current conditions.',
         choices: [
@@ -896,8 +897,8 @@ const INCIDENT_RULES = Object.freeze([
       return { grainStoresT: Math.round(stores), grainCapacityT: Math.round(cap), disruptedRoutes: routes };
     },
     text(facts) {
-      return 'The daily granary watch records ' + facts.grainStoresT.toLocaleString() + ' t against ' +
-        facts.grainCapacityT.toLocaleString() + ' t capacity; ' + facts.disruptedRoutes + ' critical route(s) are disrupted.';
+      return 'The daily granary watch records ' + formatCanonicalNumber(facts.grainStoresT) + ' t against ' +
+        formatCanonicalNumber(facts.grainCapacityT) + ' t capacity; ' + facts.disruptedRoutes + ' critical route(s) are disrupted.';
     }
   },
   {
@@ -953,7 +954,7 @@ const INCIDENT_RULES = Object.freeze([
       return { treasurySM: Math.round(treasury) };
     },
     text(facts) {
-      return 'The mint ledger closes the day with ' + facts.treasurySM.toLocaleString() + ' SM in available treasury.';
+      return 'The mint ledger closes the day with ' + formatCanonicalNumber(facts.treasurySM) + ' SM in available treasury.';
     }
   }
 ]);

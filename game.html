@@ -303,17 +303,37 @@
 
   <!-- Focused Pause Modal -->
   <div id="pauseModal" class="modal-backdrop">
-    <div class="pause-card" role="dialog" aria-label="Campaign Paused">
+    <div class="pause-card" role="dialog" aria-label="Campaign Paused" data-bw-id="pause-modal">
       <h2>Campaign Paused</h2>
       <div class="pause-stats">
         <div class="pause-stat-tile"><small>Day</small><strong id="pauseDays">1</strong></div>
         <div class="pause-stat-tile"><small>Treasury</small><strong id="pauseTreasury">38,500 SM</strong></div>
         <div class="pause-stat-tile"><small>Electors</small><strong id="pauseElectors">1 / 7</strong></div>
       </div>
+      <div class="pause-settings-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;text-align:left">
+        <label style="font-size:11px;color:var(--ink-muted);display:flex;flex-direction:column;gap:4px">
+          <span>Graphics Profile</span>
+          <select id="selectGraphicsProfile" data-bw-id="select-graphics-profile" class="cmd-btn" style="text-align:left">
+            <option value="auto">Auto (Frame Governor)</option>
+            <option value="low">Low (Mobile / Battery)</option>
+            <option value="balanced" selected>Balanced (Desktop)</option>
+            <option value="ultra">Ultra (High-DPI Showcase)</option>
+          </select>
+        </label>
+        <label style="font-size:11px;color:var(--ink-muted);display:flex;flex-direction:column;gap:4px">
+          <span>Interface Locale</span>
+          <select id="selectUiLocale" data-bw-id="select-ui-locale" class="cmd-btn" style="text-align:left">
+            <option value="en" selected>English (Canonical)</option>
+            <option value="pseudo">Pseudolocale (+35% QA)</option>
+            <option value="pseudo-rtl">Pseudolocale RTL (QA)</option>
+          </select>
+        </label>
+      </div>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <button type="button" id="btnResumeGame" class="btn-primary-gold">Resume Campaign</button>
-        <button type="button" id="btnRestartGame" class="btn-secondary-iron" style="justify-content:center">Restart Day 1</button>
-        <button type="button" id="btnReturnTitle" class="btn-secondary-iron" style="justify-content:center">Return to Title Screen</button>
+        <button type="button" id="btnResumeGame" data-bw-id="btn-resume-game" class="btn-primary-gold">Resume Campaign</button>
+        <button type="button" id="btnExportTelemetry" data-bw-id="btn-export-telemetry" class="btn-secondary-iron" style="justify-content:center">Export Playtest Telemetry (JSON)</button>
+        <button type="button" id="btnRestartGame" data-bw-id="btn-restart-game" class="btn-secondary-iron" style="justify-content:center">Restart Day 1</button>
+        <button type="button" id="btnReturnTitle" data-bw-id="btn-return-title" class="btn-secondary-iron" style="justify-content:center">Return to Title Screen</button>
       </div>
     </div>
   </div>

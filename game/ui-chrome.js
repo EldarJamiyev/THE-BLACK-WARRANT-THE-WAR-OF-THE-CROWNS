@@ -7,6 +7,7 @@ import { MAP_LENSES } from './map-renderer.js';
 import { storyCardBridge } from './story-card-bridge.js';
 import { renderHeraldicBannerHTML } from './heraldry.js';
 import { compute30DayForecast } from './economy.js';
+import { t, formatCanonicalNumber } from './i18n.js';
 
 export function esc(v) {
   return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({
@@ -52,8 +53,9 @@ export function renderLeftRailHTML(sim, activeDrawerId = null) {
     lastGroup = d.group;
     const b = badges[d.id];
     const badgeHtml = b ? `<span class="rail-badge">${esc(b)}</span>` : '';
+    const localizedLabel = t(`ui.drawer.${d.id}`, null, d.label);
     return `${divider}
-      <button type="button" class="rail-btn ${activeDrawerId === d.id ? 'active' : ''}" data-drawer="${d.id}" data-group="${esc(d.group)}" data-tooltip="${esc(d.label)} (${esc(d.hotkey)})" title="${esc(d.label)} (${esc(d.hotkey)})" aria-label="${esc(d.label)}">
+      <button type="button" class="rail-btn ${activeDrawerId === d.id ? 'active' : ''}" data-drawer="${d.id}" data-bw-id="drawer-btn-${d.id}" data-testid="drawer-btn-${d.id}" data-group="${esc(d.group)}" data-tooltip="${esc(localizedLabel)} (${esc(d.hotkey)})" title="${esc(localizedLabel)} (${esc(d.hotkey)})" aria-label="${esc(localizedLabel)}">
         ${d.icon}${badgeHtml}
       </button>
     `;
@@ -83,27 +85,27 @@ export function renderTopMetrics(sim) {
   const grainClass = grain < 900 ? 'warn' : 'good';
   const treasuryClass = s.economy.treasurySM < 4000 ? 'warn' : 'gold';
   return `
-    <button type="button" class="hud-metric hud-metric--interactive" data-action="open-drawer-metric" data-drawer-target="budget" data-tooltip-metric="treasury" aria-label="Treasury details">
-      <small>Treasury</small>
-      <strong class="${treasuryClass}">${Math.round(s.economy.treasurySM).toLocaleString()} SM</strong>
+    <button type="button" class="hud-metric hud-metric--interactive" data-bw-id="metric-treasury" data-action="open-drawer-metric" data-drawer-target="budget" data-tooltip-metric="treasury" aria-label="Treasury details">
+      <small>${esc(t('ui.topbar.treasury', null, 'Treasury'))}</small>
+      <strong class="${treasuryClass}">${formatCanonicalNumber(Math.round(s.economy.treasurySM))} SM</strong>
     </button>
-    <button type="button" class="hud-metric hud-metric--interactive" data-action="open-drawer-metric" data-drawer-target="trade" data-tooltip-metric="grain" aria-label="Winter Grain details">
-      <small>Winter Grain</small>
-      <strong class="${grainClass}">${grain.toLocaleString()} t (${grainWeeks}w)</strong>
+    <button type="button" class="hud-metric hud-metric--interactive" data-bw-id="metric-grain" data-action="open-drawer-metric" data-drawer-target="trade" data-tooltip-metric="grain" aria-label="Winter Grain details">
+      <small>${esc(t('ui.topbar.winter_grain', null, 'Winter Grain'))}</small>
+      <strong class="${grainClass}">${formatCanonicalNumber(grain)} t (${grainWeeks}w)</strong>
     </button>
-    <button type="button" class="hud-metric hud-metric--banner hud-metric--interactive" data-action="open-drawer-metric" data-drawer-target="military" data-tooltip-metric="banner" aria-label="Black Banner readiness">
-      <small>Black Banner</small>
+    <button type="button" class="hud-metric hud-metric--banner hud-metric--interactive" data-bw-id="metric-banner" data-action="open-drawer-metric" data-drawer-target="military" data-tooltip-metric="banner" aria-label="Black Banner readiness">
+      <small>${esc(t('ui.topbar.black_banner', null, 'Black Banner'))}</small>
       <div class="hud-metric-inline">
         ${renderHeraldicBannerHTML('black_banner', { size: 'sm', className: 'hud-mini-banner' })}
         <strong>${bb.mobilizedStrength} / ${bb.totalSworn}</strong>
       </div>
     </button>
-    <button type="button" class="hud-metric hud-metric--interactive" data-action="open-drawer-metric" data-drawer-target="diplomacy" data-tooltip-metric="electors" aria-label="Elector quorum breakdown">
-      <small>Electors</small>
+    <button type="button" class="hud-metric hud-metric--interactive" data-bw-id="metric-electors" data-action="open-drawer-metric" data-drawer-target="diplomacy" data-tooltip-metric="electors" aria-label="Elector quorum breakdown">
+      <small>${esc(t('ui.topbar.electors', null, 'Electors'))}</small>
       <strong class="${electorsFor >= 4 ? 'good' : 'gold'}">${electorsFor} / 7</strong>
     </button>
-    <button type="button" class="hud-metric hud-metric--interactive" data-action="open-drawer-metric" data-drawer-target="chronicle" data-tooltip-metric="epithet" aria-label="Epithet and Chronicle">
-      <small>Epithet</small>
+    <button type="button" class="hud-metric hud-metric--interactive" data-bw-id="metric-epithet" data-action="open-drawer-metric" data-drawer-target="chronicle" data-tooltip-metric="epithet" aria-label="Epithet and Chronicle">
+      <small>${esc(t('ui.topbar.epithet', null, 'Epithet'))}</small>
       <strong>${esc(sim.getPublicEpithet())}</strong>
     </button>
   `;

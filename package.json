@@ -10,9 +10,9 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "build": "node scripts/validate-manuscript-boundaries.mjs && node scripts/validate-world-canon.mjs && node --test tests/game-simulation.test.mjs tests/phase-2-2b-causal-experiments.test.mjs tests/campaign-event-engine.test.mjs tests/authored-event-expansion.test.mjs tests/manuscript-boundary-register.test.mjs tests/phase-2-2b-adjudication.test.mjs tests/historical-testimony-adjudication.test.mjs",
+    "build": "node scripts/validate-manuscript-boundaries.mjs && node scripts/validate-world-canon.mjs && node --test tests/game-simulation.test.mjs tests/phase-2-2b-causal-experiments.test.mjs tests/campaign-event-engine.test.mjs tests/authored-event-expansion.test.mjs tests/manuscript-boundary-register.test.mjs tests/phase-2-2b-adjudication.test.mjs tests/historical-testimony-adjudication.test.mjs tests/phase-3-0-foundations.test.mjs",
     "lint": "node scripts/lint-game.mjs",
-    "test": "node --test tests/game-simulation.test.mjs tests/phase-2-2b-causal-experiments.test.mjs tests/campaign-event-engine.test.mjs tests/authored-event-expansion.test.mjs tests/manuscript-boundary-register.test.mjs tests/phase-2-2b-adjudication.test.mjs tests/historical-testimony-adjudication.test.mjs",
+    "test": "node --test tests/game-simulation.test.mjs tests/phase-2-2b-causal-experiments.test.mjs tests/campaign-event-engine.test.mjs tests/authored-event-expansion.test.mjs tests/manuscript-boundary-register.test.mjs tests/phase-2-2b-adjudication.test.mjs tests/historical-testimony-adjudication.test.mjs tests/phase-3-0-foundations.test.mjs",
     "test:multiyear": "node --test tests/full-campaign-harness.test.mjs tests/phase-2-2b-multiyear-audit.test.mjs",
     "audit:phase22b": "node --test tests/phase-2-2b-causal-experiments.test.mjs tests/phase-2-2b-multiyear-audit.test.mjs",
     "verify:e2e": "node scripts/verify-playwright.mjs",
