@@ -43,11 +43,11 @@ test('Phase 6.8: Artisan theme CSS exists, is linked in game.html, and precached
   assert.match(sw, /\.\/game\/artisan-theme\.css/, 'sw.js precaches artisan-theme.css');
 });
 
-test('Phase 6.8: Left Statecraft Rail preserves all 12 drawers with labeled oak-and-brass styling & wax seal', () => {
+test('Phase 6.8: Left Statecraft Rail preserves all 13 drawers with labeled oak-and-brass styling & wax seal', () => {
   const sim = new GameSimulation({ seed: 6801 });
   const html = renderLeftRailHTML(sim, 'court', { court: 2 });
   const matches = html.match(/data-drawer="/g) || [];
-  assert.equal(matches.length, 12, 'All 12 LEFT_DRAWERS must remain mounted');
+  assert.equal(matches.length, 13, 'All 13 LEFT_DRAWERS must remain mounted');
   assert.match(html, /artisan-wax-seal/, 'Active drawer renders crimson wax seal');
   assert.match(html, /rail-btn-title/, 'Rail buttons render labeled oak-and-brass text');
 });

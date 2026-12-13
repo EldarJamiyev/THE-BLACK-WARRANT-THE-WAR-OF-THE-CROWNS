@@ -1713,7 +1713,7 @@ test('32. Complete Book I Integration (18 Chapters, 6 Parts, Appendices I & II S
 
 test('33. Sprint 1 Audit: Modular HUD Barrel, [P]/[O] Hotkey Separation, Elector Wiring & Unique Portrait IDs', () => {
   // 1) Barrel re-exports & modular submodules intact
-  assert.equal(LEFT_DRAWERS.length, 12);
+  assert.equal(LEFT_DRAWERS.length, 13, 'The Crown Systems drawer is included in the navigation barrel');
   assert.equal(typeof renderDrawerContent, 'function');
   assert.equal(typeof renderSettlementHubHTML, 'function');
   assert.equal(typeof renderChronicleBookModalHTML, 'function');

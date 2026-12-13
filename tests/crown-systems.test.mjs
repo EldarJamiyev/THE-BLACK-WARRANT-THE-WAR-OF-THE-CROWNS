@@ -33,7 +33,12 @@ function deliverMotionTo(state, voterId, eventId) {
     item.npcId === voterId && item.payload?.eventId === eventId
   );
   if (!pending) return false;
-  return deliverEpistemicItem(state, voterId, pending.kind, pending.payload);
+  const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  const deliveryDay = Math.max(currentDay, Number(pending.deliverOnDay || currentDay));
+  state.meta.totalDaysElapsed = deliveryDay - 1;
+  const delivered = deliverEpistemicItem(state, voterId, pending.kind, pending.payload);
+  state.livingRealm.pendingDispatches = state.livingRealm.pendingDispatches.filter(item => item.id !== pending.id);
+  return delivered || getNpcEpistemicView(state, voterId, deliveryDay).knownFacts.some(item => item.eventId === eventId);
 }
 
 function deliverAllForMotion(state, motion) {
@@ -327,6 +332,10 @@ test('Crown Systems: asymmetric governments enforce their actual institutional a
   const sim = new GameSimulation();
   const state = sim.state;
   state.livingRealm.tradeRoutes = [];
+  for (const [locationId, site] of Object.entries(state.livingRealm.settlementStates || {})) {
+    const owner = site.ownerPolityId || sim.graph.getNode(locationId)?.polityId;
+    if (owner === 'thornwald') site.garrisonReadiness = 0;
+  }
   assert.equal(evaluateGovernmentConstraint(state, 'ashen', 'extended_campaign').allowed, false);
   assert.equal(evaluateGovernmentConstraint(state, 'ordel', 'river_campaign', { graph: sim.graph }).allowed, false);
   assert.equal(evaluateGovernmentConstraint(state, 'skeld', 'inland_siege', { hasCoastalSupply: false }).allowed, false);
