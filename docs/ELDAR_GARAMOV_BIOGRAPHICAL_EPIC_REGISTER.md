@@ -9,7 +9,7 @@
 - **ESTABLISHED — scene expansion:** the fact exists in authoritative repository material; expand it into scenes without changing the outcome.
 - **PARTIAL — deepen from evidence:** a foundation exists, but circumstances, dialogue, decisions or consequences are not fully dramatized.
 - **UNDATED — preserve order-neutrality:** the event is registered, but its age/date is not established. Do not force it into the timeline.
-- **OPEN — author decision required:** the repository does not establish the fact. Do not invent it.
+- **OPEN — historical register status:** entries marked OPEN in earlier source snapshots are superseded where a later binding authorial amendment resolves them. Do not treat this legacy label as current when the Complete Life Chronology provides a fixed decision.
 - **RECONCILED — aligned in this branch:** competing records have been brought into agreement, subject to test verification.
 - **SOURCE AUDIT — confirm before prose:** sources contain insufficient detail or conflicting names/claims; retain the uncertainty until resolved.
 
@@ -27,18 +27,18 @@ The labels describe repository evidence, not story quality. A fact may be establ
 
 ## 1. Birth, ancestry and childhood
 
-1. **Birth circumstances — OPEN.** No exact date, place-specific birth scene or circumstances are established. Do not invent a date or year.
-2. **House Garamov ancestry — PARTIAL / OPEN.** House Garamov, its Compact sovereignty and ancestral seat are established. A full multi-generation genealogy is not.
-3. **Childhood, ages 0–5 — OPEN.** No detailed scene record is established.
-4. **Childhood, ages 6–11 — OPEN.** Do not manufacture a childhood incident to fill the chronology.
-5. **First memories — OPEN.** The Keep, family and Domain are established settings; Eldar's first subjective memory is not.
-6. **Father–son relationship — PARTIAL.** Roderan's instruction in frontier inspections, fortifications, winter logistics and the age-12 Watershed visit are established. Earlier scenes and the full emotional arc require source-backed expansion.
-7. **Mother–son relationship — PARTIAL.** Elira's instruction in petitions, household law, accounts, relief obligations and hearing residents is established. Private childhood scenes are not fully documented.
-8. **Serella relationship — PARTIAL.** Serella is Eldar's elder sister, four years older. Their early sibling history and detailed mutual development need expansion.
-9. **Cassian relationship — PARTIAL.** Cassian is Eldar's cousin and later becomes compromised by Veiled Court influence. Their early bond and stages of change need evidence-led dramatization.
-10. **Grandfather Vane Garamov — SOURCE AUDIT.** Vane is named as a mentor in the character matrix; his biography, exact relationship history and specific lessons are not yet fully established.
-11. **Family traditions — PARTIAL.** The ancestral signet, First Compact Scroll, dawn sharpening, evening ledger audit and midnight inspections are recorded. Broader household ceremonies and traditions need documentary support.
-12. **Blackthorne childhood environment — PARTIAL.** Blackthorne Keep's operations, archive, armoury, household staff, infirmary, mint and granaries are established. Ages 0–11 daily-life scenes remain open.
+1. **Birth circumstances — AUTHORIALLY FIXED.** 17th day of First Thaw, East Family Chamber, Blackthorne Keep; sixteen-hour difficult labour attended by Dema Holl and Alwen Rusk; Elira and Eldar survived without lasting injury.
+2. **House Garamov ancestry — AUTHORIALLY FIXED.** Direct paternal line: Maelor → Arven → Torren → Halric → Edren → Maelor II → Othric → Vane → Roderan → Eldar. Arven was Maelor's son and first recognised successor after the First Vacancy.
+3. **Childhood, ages 0–5 — AUTHORIALLY FIXED.** Household care at Blackthorne Keep; earliest reliable first-person memory at age three.
+4. **Childhood, ages 6–11 — AUTHORIALLY FIXED.** Internal message delivery (6), stable care (7), certified market weights (8), Vane's evidence lesson (9), Serella's register lesson (10), and Elira's toll petition session (11).
+5. **First memories — AUTHORIALLY FIXED.** Age-three memory: rain at the eastern window, Roderan at the map table, Elira by the hearth and Serella beside him.
+6. **Father–son relationship — AUTHORIALLY FIXED / EXPANSION.** Roderan's practical sovereignty instruction, age-twelve Frostgate Watershed inspection and continued frontier lessons are binding.
+7. **Mother–son relationship — AUTHORIALLY FIXED / EXPANSION.** Elira's certified market-weight lesson, petition hearing, household law, accounts and civil responsibility are binding.
+8. **Serella relationship — AUTHORIALLY FIXED / EXPANSION.** Serella is Eldar's elder sister, four years older; her register lesson at his age ten is fixed. Keep her independent and do not assign betrayals to her.
+9. **Cassian relationship — ESTABLISHED / EXPANSION.** Cassian is Eldar's cousin; early family contact remains distinct from his later compromise through Master Severic Nhal and the Veiled Court.
+10. **Grandfather Vane Garamov — AUTHORIALLY FIXED.** Vane is seventy-four at Campaign Day 1; husband of Merelle Tollen; Roderan was their only child; Vane remains alive as a House elder and private mentor without formal sovereign or military office.
+11. **Family traditions — AUTHORIALLY FIXED / SCOPE.** The crowned-raven signet was commissioned for Maelor II from local black silver and passed through the direct line. No undocumented ceremonial or magical origin is implied.
+12. **Blackthorne childhood environment — AUTHORIALLY FIXED.** The age-zero-to-fourteen developmental sequence, family environment and named lessons are specified in the Complete Life Chronology.
 
 ## 2. Education, training and physical development
 
@@ -69,7 +69,7 @@ The ten experiences below are already registered in the shared canon. Their narr
 32. **The Lost Brotherhood, age 21 — ESTABLISHED / SCENE EXPANSION.** A pre-Banner frontier volunteer circle turns against Eldar when he refuses compromise for convenience or patronage. Identifiable opponents include **Merek Thorn, Dain Corven and Orric Fen**. It is distinct from the Black Banner.
 33. **The Family Disappointment, age 22 — ESTABLISHED / SCENE EXPANSION.** Eldar sacrifices a significant personal ambition to assist a close member of the wider family through a serious crisis; the sacrifice is dismissed. The relative is identified as **Lord Corvin Garamov**, a collateral cousin; the crisis remains private.
 34. **The Unforgiven Mistake, age 26 — ESTABLISHED / SCENE EXPANSION.** Eldar misjudges a thaw-weakened lower crossing using the best survey available. A household party suffers serious exposure and loss. He stops movement, leads recovery, publishes the review, pays restitution and accepts responsibility; one affected person refuses reconciliation.
-35. **The Unanswered Call, age 27 — ESTABLISHED / SCENE EXPANSION.** During Elira's final fever, Eldar privately reaches out to a trusted person and receives no answer. The recipient and reason remain unknown.
+35. **The Unanswered Call, age 27 — AUTHORIALLY FIXED / SCENE EXPANSION.** The recipient was Ser Caldus Verne; the note was lost when the East Ridge relay was closed by a blizzard. A recovered sealed note later confirms no deliberate refusal.
 
 ## 4. Early military career and Frostgate Relief
 
@@ -79,7 +79,7 @@ The ten experiences below are already registered in the shared canon. Their narr
 39. **Rescue and return journey — PARTIAL.** Keep the rescue stage and return stage distinct in the prose. All 42 miners and travellers are rescued.
 40. **Dead and wounded — ESTABLISHED.** Two escorts are killed and seven wounded. These outcomes must remain unchanged.
 41. **Inquiry and command responsibility — ESTABLISHED / SCENE EXPANSION.** Eldar discloses losses honestly and accepts responsibility for the command.
-42. **Abandoned Promise link — ESTABLISHED.** The companion's disappearance occurs during the inquiry; keep the person's identity unresolved.
+42. **Abandoned Promise link — AUTHORIALLY FIXED.** The companion was Tavian Merrow, who failed to support Eldar during the Frostgate Relief inquiry.
 43. **Reputation after first command — PARTIAL.** The operation is a defining early record. Specific named contemporary reactions require records or later testimony.
 
 ## 5. Inheritance and establishment of House authority
@@ -91,7 +91,7 @@ The ten experiences below are already registered in the shared canon. Their narr
 48. **House High Court proceedings — ESTABLISHED / SCENE EXPANSION.** The High Court confirms Eldar's succession under the Garamov Compact.
 49. **Transfer of sovereign responsibilities — PARTIAL.** Succession is confirmed; the handover of each office, seal and ledger needs supported detail.
 50. **First administrative decisions — PARTIAL.** Eldar's later stewardship is recorded. Do not invent specific early decrees or their dates.
-51. **Treasury, military, settlements and frontier at inheritance — OPEN / SOURCE AUDIT.** A verified age-20 snapshot has not been identified. Current campaign values must not be backdated.
+51. **Treasury, military, settlements and frontier at inheritance — AUTHORIALLY FIXED.** At age twenty: 28,100 residents; 560 permanent territorial/security personnel; 18,600 silver crowns liquid reserve; annual receipts 82,400; authorised obligations 79,300; four-month ordinary grain reserve; 9,700 crowns in road-maintenance arrears. These are not age-thirty-two campaign values.
 52. **King Rovan III relationship — ESTABLISHED / PARTIAL.** Rovan visits and respects the Compact. Later relationship development must follow recorded interactions.
 53. **Heir to sovereign transition — ESTABLISHED / SCENE EXPANSION.** The age-20 succession is the hinge; show the difference between inherited legal authority and earned service.
 54. **Inherited versus earned authority — THEMATIC REQUIREMENT.** This is a narrative lens, not a new historical event. Ground it in established rule, service, law and conduct.
@@ -126,18 +126,18 @@ The ten experiences below are already registered in the shared canon. Their narr
 
 These ten feats are already in `ELDAR_FEATS_AND_MILESTONES`. They belong in the biography and dossier as undated achievement records unless an authoritative source supplies a date or age.
 
-- **Forty-League Winter March — UNDATED.** 1,200 infantry and baggage trains cross Crest of Night in seven days of blizzard; no frozen casualties.
-- **Audit of the Hundred Pillars — UNDATED.** Eldar personally rides the 565-km surveyed frontier in fourteen days; 121 pillars, 387 cairns and 31 watch stations.
-- **Duel of the Seven Captains — UNDATED.** Seven Northern Raider champions defeated successively in single combat at Frostgate.
-- **Ice-Break of Greybridge — UNDATED / RELATION TO AGE-28 OPERATION TO VERIFY.** Eldar leads an engineering crew into freezing torrents to clear ice jams threatening the stone arches. Do not automatically merge this with every event of the age-28 supply operation.
-- **Truce of the Three Clans — UNDATED.** Permanent cessation of blood-feuds among three high mountain clans; clan identities and terms remain open.
-- **Night Watch of Widow's Wall — UNDATED / RELATION TO WIDOW'S NOTCH TO VERIFY.** Forty-eight hours without relief during an Ashen border infiltration. Do not silently merge it with the age-24 nine-hour battle at Widow's Notch.
-- **Granary Reform — UNDATED.** Multi-year grain reserve system sustains the Domain through the Great Frost.
-- **Parley at Frostgate Outer Hall — UNDATED.** Eldar faces a 10,000-strong hostile coalition with twelve Banner guards and secures a diplomatic withdrawal; coalition composition and terms remain open.
-- **Rescue of the Sunken Barge — UNDATED.** Eldar enters the Rill's glacial rapids and rescues a royal treasury barge; the royal owner and context remain unresolved.
-- **Standard of the Thousand — UNDATED / LONG-ARC MILESTONE.** The Black Banner becomes the world's most disciplined combat brotherhood; the growth timeline is established broadly, not as a dated single battle.
+- **Forty-League Winter March — AGE 23.** 1,200 infantry and baggage trains crossed Crest of Night in seven days during a blizzard.
+- **Audit of the Hundred Pillars — AGE 23.** Eldar rode the surveyed 565-km frontier in fourteen days, inspecting 121 pillars, 387 cairns and 31 watch stations.
+- **Duel of the Seven Captains — AGE 24.** Rauk Tor, Hessel Varn, Brann Oric, Dain Harth, Korr Vey, Tovan Kest and Meren Ul were defeated or surrendered; none is recorded as killed in the challenge.
+- **Ice-Break of Greybridge — AGE 28.** It occurred during the four-day Greybridge operation and helped protect the crossing and winter supply.
+- **Truce of the Three Clans — AGE 25.** Harth, Velm and Orrun accepted seasonal grazing calendars, neutral arbitration and restitution for proven harm, ending hereditary blood-feud reprisals.
+- **Night Watch of Widow's Wall — AGE 26.** Forty-eight hours without relief during a documented Ashen border infiltration; distinct from the age-24 Widow's Notch battle.
+- **Granary Reform — AGE 26.** Multi-year reserves, protected household minimum issues, supplemental work-ration rules and recorded store balances.
+- **Parley at Frostgate Outer Hall — AGE 27.** A ten-thousand-person coalition withdrew after a lawful and logistical parley with Eldar and twelve Banner guards; the Complete Life Chronology lists force composition and delegates.
+- **Rescue of the Sunken Barge — AGE 30.** King Rovan III's barge, eighteen crew, payroll coin and six sealed northern-post archive boxes were recovered.
+- **Standard of the Thousand — AGE 31.** The Black Banner reached 1,000 sworn members, with 800 field billets and a 200-person central cadre.
 
-For each eventual literary scene, develop only what sources support: objective, terrain, weather, known participants, actual decision, operational cost, records and later reputation. Unknown details stay unknown.
+For each literary scene, use the closed ages, identities, objective, terrain, known participants, decisions and cost in the Complete Life Chronology. Do not add facts beyond that approved record.
 
 ## 8. Ten additional traumatic events — separate from the ten betrayals
 
@@ -468,3 +468,8 @@ The Unanswered Call recipient, Boy-Scout handlers, alleged poison conspirators, 
 ## 21. Authorial resolution pointer
 
 [ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md](./ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md) is the controlling consolidated resolution of the former open biographical register. Every former open entry 166–187 is authorially resolved; later campaign choices remain player-directed.
+
+
+### Canon status after 14 December 2026 authorial resolution
+
+The Complete Life Chronology supersedes every earlier OPEN, PARTIAL or UNDATED marker for Eldar's life through Campaign Day 1. This includes the formerly open birth, ancestry, childhood, first memories, Vane biography, Abandoned Promise, Unanswered Call, inheritance snapshot, Lost Brotherhood core, Culling, Frostwall, Sealed Granary, Boy-Scout case, Shaft Nine, Timberline fever, Graveglass, Widow's Notch identities, Aliya's first meeting, the ten feats and the ten traumatic events. Mara Venn is the person who declined reconciliation after the age-twenty-six winter-crossing mistake. The chronology is complete; only events after the player-controlled campaign opening remain undecided.
