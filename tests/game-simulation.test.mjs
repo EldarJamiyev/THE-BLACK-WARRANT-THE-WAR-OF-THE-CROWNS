@@ -8989,7 +8989,7 @@ test('Eldar biography, chronology, continuity and dossier canon are globally int
   const eldar = CANON_CHARACTERS.find(character => character.id === 'eldar_garamov');
   assert.ok(eldar?.biography, 'shared biography is attached to the canonical live character');
   assert.equal(eldar.biography.ageAtCampaignStart, 32);
-  assert.equal(eldar.biography.birthDate, null, 'no calendar birth date is invented');
+  assert.equal(eldar.biography.birthDate, '17th day of First Thaw (relative Domain calendar)', 'birth date uses the authorially fixed Domain calendar, not an invented Gregorian date');
   assert.equal(eldar.lifeChronology.length, ELDAR_GARAMOV_BIOGRAPHY.chronology.length);
   assert.ok(eldar.biography.summary.includes('not yet received physical confirmation'));
   assert.ok(eldar.biography.chronology.some(item => item.age === '18' && item.title === 'Frostgate Relief'));
@@ -9045,9 +9045,12 @@ test('Eldar Garamov expanded chronology preserves age anchors and unresolved per
   assert.equal(byId.get('campaign_opening')?.chronologyStatus, 'campaign_opening');
   assert.match(byId.get('campaign_opening')?.summary ?? '', /Blackthorne Keep/);
   assert.match(byId.get('campaign_opening')?.summary ?? '', /Great Gathering has not convened/);
-  assert.equal(byId.get('birth_and_ancestry')?.age, null);
-  assert.equal(byId.get('siege_of_frostwall')?.chronologyStatus, 'relative_period_only');
-  assert.equal(byId.get('culling_first_cadre')?.chronologyStatus, 'chronology_unplaced');
+  assert.equal(byId.get('birth_and_ancestry')?.age, 0);
+  assert.equal(byId.get('birth_and_ancestry')?.chronologyStatus, 'authorially_fixed');
+  assert.equal(byId.get('siege_of_frostwall')?.age, 16);
+  assert.equal(byId.get('siege_of_frostwall')?.chronologyStatus, 'age_fixed');
+  assert.equal(byId.get('culling_first_cadre')?.age, 23);
+  assert.equal(byId.get('culling_first_cadre')?.chronologyStatus, 'age_fixed');
   assert.equal(new Set(ELDAR_BIOGRAPHICAL_CHRONOLOGY.map(event => event.id)).size, ELDAR_BIOGRAPHICAL_CHRONOLOGY.length);
   const eldar = CANON_CHARACTERS.find(character => character.id === 'eldar_garamov');
   assert.equal(eldar.biographicalChronology.length, ELDAR_BIOGRAPHICAL_CHRONOLOGY.length);
