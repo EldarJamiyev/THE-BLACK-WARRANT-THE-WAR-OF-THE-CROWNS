@@ -15,7 +15,7 @@
  *     particles, and smooth 4-tier semantic zoom morphing.
  */
 
-import { POLITIES, CANON_SETTLEMENTS, formatArtUrl } from './canon-data.js';
+import { POLITIES, CANON_SETTLEMENTS, SEVEN_ELECTORS, formatArtUrl } from './canon-data.js';
 import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
@@ -76,7 +76,14 @@ export const MAP_LENSES = [
   { id: 'electors',       label: 'Electors',        key: '' },
   { id: 'terrain',        label: 'Terrain',         key: '' },
   { id: 'weather',        label: 'Weather',         key: '' },
-  { id: 'fog_of_war',     label: 'Fog of War',      key: '' }
+  { id: 'fog_of_war',     label: 'Fog of War',      key: '' },
+  { id: 'grain_famine',   label: 'Grain / Famine',  key: 'G' },
+  { id: 'courier_delay',  label: 'Courier Delay',   key: 'U' },
+  { id: 'jurisdiction',   label: 'Jurisdiction',    key: 'H' },
+  { id: 'elector_alignment', label: 'Elector Alignment', key: 'V' },
+  { id: 'coalitions',     label: 'Coalitions',      key: 'K' },
+  { id: 'fortifications', label: 'Fortifications',  key: 'X' },
+  { id: 'physical_assets', label: 'Physical Assets', key: 'Z' }
 ];
 
 /**
@@ -2340,6 +2347,107 @@ export class WorldMapRenderer {
             }
           }
           ctx.restore();
+        }
+      }
+    }
+
+    // 9A-3. Crown Systems strategic lenses. Every marker reads authoritative Living Realm records.
+    if (['grain_famine','courier_delay','jurisdiction','elector_alignment','coalitions','fortifications','physical_assets'].includes(this.lens)) {
+      const state = this.sim.state;
+      const lr = state.livingRealm || {};
+      const drawStrategicMarker = (x, y, fill, label = '', radius = 5) => {
+        if (!Number.isFinite(x) || !Number.isFinite(y) || x < minWX - 80 || x > maxWX + 80 || y < minWY - 80 || y > maxWY + 80) return;
+        ctx.beginPath();
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = 'rgba(18,15,11,0.88)';
+        ctx.lineWidth = 1.1 / this.scale;
+        ctx.arc(x, y, radius / this.scale, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        if (label) {
+          ctx.font = `600 ${Math.max(8, 10 / this.scale)}px Georgia, serif`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = isParchment ? '#2b2118' : '#f2e7d2';
+          ctx.fillText(String(label).slice(0, 24), x + 8 / this.scale, y);
+        }
+      };
+
+      if (this.lens === 'grain_famine') {
+        for (const [locationId, settlement] of Object.entries(lr.settlementStates || {})) {
+          const site = this.strategicById.get(locationId);
+          if (!site) continue;
+          const scarcity = Math.max(0, Math.min(100, Number(settlement.scarcityLevel || 0)));
+          const food = Number(settlement.foodBalanceT || 0);
+          const fill = scarcity >= 70 || food < 0 ? '#a52c24' : scarcity >= 40 ? '#d18a2c' : '#63845a';
+          drawStrategicMarker(site.x, site.y, fill, `${site.name}: ${Math.round(scarcity)}% scarcity`, 5 + scarcity / 30);
+        }
+      } else if (this.lens === 'courier_delay') {
+        const day = (state.meta?.totalDaysElapsed || 0) + 1;
+        for (const dispatch of (lr.pendingDispatches || [])) {
+          const agent = lr.npcAgents?.[dispatch.npcId];
+          const destinationId = agent?.locationId;
+          const site = destinationId ? this.strategicById.get(destinationId) : null;
+          if (!site) continue;
+          const eta = Math.max(0, Number(dispatch.deliverOnDay || day) - day);
+          drawStrategicMarker(site.x, site.y, '#5da7c8', `${dispatch.npcId} · ${eta}d · ${Math.round(dispatch.distanceKm || 0)} km`, 4.5);
+        }
+        for (const party of (state.parties || [])) {
+          if (party.archetype !== 'courier' && party.type !== 'courier') continue;
+          const site = this.strategicById.get(party.locationId || party.currentNodeId);
+          if (site) drawStrategicMarker(site.x, site.y, '#e4c36b', 'Mounted courier', 6);
+        }
+      } else if (this.lens === 'jurisdiction') {
+        for (const site of this.strategicLocations || []) {
+          if (!site || !Number.isFinite(site.x) || !Number.isFinite(site.y)) continue;
+          const polityId = site.polityId || site.ownerPolityId;
+          const polity = POLITIES.find(item => item.id === polityId);
+          if (polityId === 'garamov_domain') drawStrategicMarker(site.x, site.y, '#c9a65b', site.isCanonical ? site.name : '', site.isCanonical ? 4.8 : 2.2);
+          else if (polity) drawStrategicMarker(site.x, site.y, polity.color || '#8b8175', '', site.isCanonical ? 3.4 : 1.5);
+        }
+        for (const route of (lr.tradeRoutes || [])) {
+          if (route.status !== 'open' || !Array.isArray(route.nodes)) continue;
+          for (const nodeId of route.nodes) {
+            const site = this.strategicById.get(nodeId);
+            if (site) drawStrategicMarker(site.x, site.y, '#5f9d87', '', 2.8);
+          }
+        }
+      } else if (this.lens === 'elector_alignment') {
+        const electors = state.politics?.electors?.length ? state.politics.electors : SEVEN_ELECTORS;
+        for (const elector of electors) {
+          const site = this.strategicById.get(elector.seatId);
+          if (!site) continue;
+          const support = Number(elector.eldarSupport || 0);
+          const fill = support >= 65 ? '#54845d' : support >= 48 ? '#bd984c' : '#a34a42';
+          drawStrategicMarker(site.x, site.y, fill, `${elector.holder || elector.name} · ${elector.leaning || 'undecided'} · ${support}`, 7);
+        }
+      } else if (this.lens === 'coalitions') {
+        const crown = state.politics?.crownSystems || {};
+        for (const coalition of (crown.coalitions || []).filter(item => item.status !== 'resolved')) {
+          const site = this.strategicById.get(coalition.locationId);
+          if (!site) continue;
+          const unrest = Math.max(0, Math.min(100, Number(coalition.unrestMeter || 0)));
+          drawStrategicMarker(site.x, site.y, unrest >= 72 ? '#b53d31' : '#d29b49', `${coalition.name} · ${unrest}%`, 6 + unrest / 28);
+        }
+      } else if (this.lens === 'fortifications') {
+        const sieges = state.logistics?.activeSieges || {};
+        for (const [locationId, siege] of Object.entries(sieges)) {
+          if (!siege || siege.active === false) continue;
+          const site = this.strategicById.get(locationId);
+          if (!site) continue;
+          const progress = Math.max(Number(siege.progressPct || 0), 100 - Number(siege.wallIntegrityPct ?? 100), Number(siege.timberSiegeWorksPct || 0));
+          drawStrategicMarker(site.x, site.y, '#b44b3a', `Siege · ${Math.round(progress)}%`, 7);
+        }
+        for (const site of this.strategicLocations || []) {
+          if (!site || !(site.isFortification || /fort|keep|citadel|castle/i.test(`${site.kind || ''} ${site.tier || ''} ${site.type || ''}`))) continue;
+          drawStrategicMarker(site.x, site.y, '#c7a65d', site.name, 5.5);
+        }
+      } else if (this.lens === 'physical_assets') {
+        for (const asset of (state.politics?.crownSystems?.physicalAssets || [])) {
+          if (!asset.currentLocationId || ['location_unverified','locations_unverified'].includes(asset.status)) continue;
+          const site = this.strategicById.get(asset.currentLocationId);
+          if (!site) continue;
+          drawStrategicMarker(site.x, site.y, '#dfc16e', asset.name, 7);
         }
       }
     }

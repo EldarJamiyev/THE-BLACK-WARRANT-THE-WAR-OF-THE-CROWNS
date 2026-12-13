@@ -112,6 +112,7 @@ import {
   resolveVeyraGrainResponse
 } from './living-realm.js';
 import { executePlayerGovernanceAction } from './governed-continent.js';
+import { createInitialCrownSystemsState, ensureCrownSystems, createCouncilMotion, purchasePoliticalFavor, callPoliticalFavor, startIntelligenceOperation, sendDiplomaticDispatch, setDomainLaw, movePhysicalAsset, presentPhysicalAsset, setCompanyLoadout, queueProvincialInfrastructure, researchStateDoctrine, recordKurultaiDecision, recordAvarranCouncilDecision, declareCampaign, recordCampaignBattleResult, draftPeaceTreaty, sealPeaceTreaty, suppressInsurgency, distributeEmergencyGrain, tickCrownSystemsDaily } from './crown-systems.js';
 import { captureAuthoredEventOutcome } from './authored-event-consequences.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
@@ -129,6 +130,25 @@ export const DIRTY_SELECTION = 1 << 9;
 export const DIRTY_ALL       = 0x3ff;
 
 const COMMAND_DIRTY_MASK = Object.freeze({
+  CREATE_COUNCIL_MOTION: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
+  PURCHASE_POLITICAL_FAVOR: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_CHRONICLE,
+  CALL_POLITICAL_FAVOR: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
+  START_INTELLIGENCE_OPERATION: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
+  SEND_DIPLOMATIC_DISPATCH: DIRTY_POLITICS | DIRTY_NPC | DIRTY_ALERTS | DIRTY_CHRONICLE,
+  SET_DOMAIN_LAW: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_CHRONICLE,
+  MOVE_PHYSICAL_ASSET: DIRTY_POLITICS | DIRTY_CHRONICLE,
+  PRESENT_PHYSICAL_ASSET: DIRTY_POLITICS | DIRTY_CHRONICLE,
+  SET_COMPANY_LOADOUT: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_CHRONICLE,
+  QUEUE_PROVINCIAL_INFRASTRUCTURE: DIRTY_ECONOMY | DIRTY_MAP | DIRTY_CHRONICLE,
+  RESEARCH_STATE_DOCTRINE: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_CHRONICLE,
+  DECLARE_CAMPAIGN: DIRTY_POLITICS | DIRTY_MAP | DIRTY_ALERTS | DIRTY_CHRONICLE,
+  RECORD_CAMPAIGN_BATTLE_RESULT: DIRTY_POLITICS | DIRTY_CHRONICLE,
+  DRAFT_PEACE_TREATY: DIRTY_POLITICS | DIRTY_CHRONICLE,
+  SEAL_PEACE_TREATY: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE,
+  SUPPRESS_INSURGENCY: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE,
+  DISTRIBUTE_EMERGENCY_GRAIN: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE,
+  RECORD_KURULTAI_DECISION: DIRTY_POLITICS | DIRTY_CHRONICLE,
+  RECORD_AVARRAN_COUNCIL_DECISION: DIRTY_POLITICS | DIRTY_CHRONICLE,
   SET_TAX_RATE: DIRTY_ECONOMY,
   IMPORT_GRAIN: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_CHRONICLE,
   DISPATCH_TRADE_CONVOY: DIRTY_ECONOMY | DIRTY_MAP | DIRTY_POLITICS | DIRTY_CHRONICLE,
@@ -357,7 +377,8 @@ export class GameSimulation {
         activeTreaties: [],
         greybridgeRepaired: false,
         watchStationsFortified: 0,
-        lastCipherSweepDay: 0
+        lastCipherSweepDay: 0,
+        crownSystems: createInitialCrownSystemsState()
       },
       dynasty: createInitialDynastyState(),
       morality: {
@@ -637,7 +658,14 @@ export class GameSimulation {
           feedback = 'Invalid reservist mobilization count.';
           break;
         }
-        const target = Math.max(0, Math.min(s.logistics.domainForces.reservistsMax, Math.round(rawCount)));
+        const domainForces = s.logistics.domainForces;
+        const statutoryLimit = Math.min(
+          Number(domainForces.reservistsMax || 0),
+          Number.isFinite(Number(domainForces.reservistCallUpMax))
+            ? Math.max(0, Number(domainForces.reservistCallUpMax))
+            : Number(domainForces.reservistsMax || 0)
+        );
+        const target = Math.max(0, Math.min(statutoryLimit, Math.round(rawCount)));
         if (s.logistics.domainForces.reservistsCalled === target) {
           commandApplied = false;
           isDuplicate = true;
@@ -1925,6 +1953,26 @@ export class GameSimulation {
         break;
       }
 
+      case 'CREATE_COUNCIL_MOTION': { const res = createCouncilMotion(s, this.graph, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'PURCHASE_POLITICAL_FAVOR': { const res = purchasePoliticalFavor(s, this.graph, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'CALL_POLITICAL_FAVOR': { const res = callPoliticalFavor(s, cmd.favorId, cmd.motionId); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'START_INTELLIGENCE_OPERATION': { const res = startIntelligenceOperation(s, this.graph, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'SEND_DIPLOMATIC_DISPATCH': { const res = sendDiplomaticDispatch(s, this.graph, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'SET_DOMAIN_LAW': { const res = setDomainLaw(s, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'MOVE_PHYSICAL_ASSET': { const res = movePhysicalAsset(s, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'PRESENT_PHYSICAL_ASSET': { const res = presentPhysicalAsset(s, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'SET_COMPANY_LOADOUT': { const res = setCompanyLoadout(s, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'QUEUE_PROVINCIAL_INFRASTRUCTURE': { const res = queueProvincialInfrastructure(s, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'RESEARCH_STATE_DOCTRINE': { const res = researchStateDoctrine(s, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'DECLARE_CAMPAIGN': { const res = declareCampaign(s, this.graph, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'RECORD_CAMPAIGN_BATTLE_RESULT': { const res = recordCampaignBattleResult(s, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'DRAFT_PEACE_TREATY': { const res = draftPeaceTreaty(s, this.graph, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'SEAL_PEACE_TREATY': { const res = sealPeaceTreaty(s, this.graph, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'SUPPRESS_INSURGENCY': { const res = suppressInsurgency(s, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'DISTRIBUTE_EMERGENCY_GRAIN': { const res = distributeEmergencyGrain(s, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'RECORD_KURULTAI_DECISION': { const res = recordKurultaiDecision(s, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+      case 'RECORD_AVARRAN_COUNCIL_DECISION': { const res = recordAvarranCouncilDecision(s, cmd); commandApplied = Boolean(res.ok); feedback = res.message; break; }
+
       default: {
         commandApplied = false;
         feedback = `Unsupported command type: ${cmd.type || 'UNKNOWN'}.`;
@@ -2183,6 +2231,7 @@ export class GameSimulation {
       // Sprint 4 Unified 7-Pass Living Realm Daily Simulation Pipeline
       // Season modifiers were already applied once above before logistics/economy; avoid redundant re-application
       runLivingRealmDailyPasses(s, this.graph, this.rng, { seasonAlreadyApplied: true });
+      for (const ev of tickCrownSystemsDaily(s, this.graph)) this.logChronicle('House & Crown Statecraft', ev);
       const regencyTransition = tickStandingRegencyDaily(s, this.graph);
       if (regencyTransition?.message) {
         this.logChronicle('Standing Regency', regencyTransition.message);
@@ -2629,6 +2678,15 @@ export class GameSimulation {
 
     const message = `${label}: ${String(aftermath.outcome).toUpperCase()} (${lossSync.fatalities} slain, ${lossSync.woundedAdded} wounded in infirmary, ${enemyLosses} enemy casualties, ${prisonersCaptured} prisoners captured, +${aftermath.outcome === 'victory' ? aftermath.ransomValueSM : 0} SM ransoms).`;
     recordBattleCausalImpact(s, this.graph, aftermath);
+    const activeCampaign = ensureCrownSystems(s).wars.find(w => w.status === 'active');
+    const battleNode = aftermath.locationId ? this.graph.getNode(aftermath.locationId) : null;
+    if (activeCampaign && battleNode?.polityId === activeCampaign.defenderPolityId) {
+      recordCampaignBattleResult(s, {
+        warId: activeCampaign.id, battleId,
+        winnerPolityId: aftermath.outcome === 'victory' ? activeCampaign.attackerPolityId : activeCampaign.defenderPolityId,
+        locationId: aftermath.locationId, evidenceRef: battleId
+      });
+    }
     this.logChronicle('Tactical Battle', message);
     if (regencyIncapacityMsg) this.logChronicle('Standing Regency', regencyIncapacityMsg);
     this.evaluateCampaignEndings();
@@ -3162,8 +3220,10 @@ export class GameSimulation {
         : [],
       greybridgeRepaired: Boolean(parsed.politics?.greybridgeRepaired),
       watchStationsFortified: Math.max(0, Math.min(31, Number(parsed.politics?.watchStationsFortified || 0))),
-      lastCipherSweepDay: Math.max(0, Number(parsed.politics?.lastCipherSweepDay || 0))
+      lastCipherSweepDay: Math.max(0, Number(parsed.politics?.lastCipherSweepDay || 0)),
+      crownSystems: parsed.politics?.crownSystems && typeof parsed.politics.crownSystems === 'object' ? JSON.parse(JSON.stringify(parsed.politics.crownSystems)) : createInitialCrownSystemsState()
     };
+    ensureCrownSystems(this.state);
     this.state.pendingBattleAftermath = hydratedPendingAftermath;
     this.state.lastResolvedBattleAftermath = hydratedLastAftermath;
 

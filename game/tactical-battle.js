@@ -347,6 +347,9 @@ export class TacticalBattleEngine {
     this.scenarioId = this.scenario.baseScenarioId || this.scenario.terrainType || this.scenario.id;
     this.locationId = this.scenario.locationId || options.locationId || null;
     this.skillModifiers = options.skillModifiers || {};
+    this.companyComposition = options.companyComposition && typeof options.companyComposition === 'object'
+      ? Object.fromEntries(['shieldbearers','mountainScouts','crossbowmen','sappers'].map(key => [key, Math.max(0, Math.min(100, Number(options.companyComposition[key] || 0)))]))
+      : null;
     this.commanderAttributes = options.commanderAttributes && typeof options.commanderAttributes === 'object'
       ? options.commanderAttributes
       : null;
@@ -431,7 +434,7 @@ export class TacticalBattleEngine {
       volley: { id: 'volley', key: 'E', label: 'Bolt Storm',      cd: 0, maxCd: 15 },
       wedge:  { id: 'wedge',  key: 'R', label: 'Lancer Wedge',    cd: 0, maxCd: 22 }
     };
-    if (this.scenario.terrainType === 'walled_siege' && Number(this.siegeContext?.timberSiegeWorksPct ?? 0) >= 40) {
+    if (this.scenario.terrainType === 'walled_siege' && (Number(this.siegeContext?.timberSiegeWorksPct ?? 0) >= 40 || Number(this.companyComposition?.sappers || 0) >= 18)) {
       this.abilities.sapper_charge = {
         id: 'sapper_charge',
         key: 'T',
@@ -734,9 +737,15 @@ export class TacticalBattleEngine {
 
   spawnInitialForces() {
     const s = this.playerStrength;
-    const inf1 = s <= 0 ? 0 : Math.round(s * 0.30);
-    const inf2 = s <= 0 ? 0 : Math.round(s * 0.28);
-    const cav  = s <= 0 ? 0 : Math.round(s * 0.20);
+    const composition = this.companyComposition;
+    const compositionTotal = composition
+      ? composition.shieldbearers + composition.mountainScouts + composition.crossbowmen + composition.sappers
+      : 0;
+    const useLoadout = Boolean(composition && compositionTotal > 0);
+    const share = key => useLoadout ? composition[key] / compositionTotal : 0;
+    const inf1 = s <= 0 ? 0 : (useLoadout ? Math.floor(s * share('shieldbearers')) : Math.round(s * 0.30));
+    const inf2 = s <= 0 ? 0 : (useLoadout ? Math.floor(s * share('sappers')) : Math.round(s * 0.28));
+    const cav = s <= 0 ? 0 : (useLoadout ? Math.floor(s * share('mountainScouts')) : Math.round(s * 0.20));
     const arch = s <= 0 ? 0 : Math.max(0, s - inf1 - inf2 - cav);
 
     const mods = this.skillModifiers || {};
@@ -775,26 +784,30 @@ export class TacticalBattleEngine {
       : Math.max(4, Math.round((hungryDays > 0 ? 19 : 24) * Math.min(1, arrowsAvailable / 6000)));
 
     const gabionDefMult = this.siegeContext?.gabionCoverActive ? 1.25 : 1.0;
+    const shieldWallLoadoutMult = useLoadout ? 1 + share('shieldbearers') * 0.14 : 1.0;
+    const scoutLoadoutSpeedMult = useLoadout ? 1 + share('mountainScouts') * 0.16 : 1.0;
+    const crossbowLoadoutAttackMult = useLoadout ? 1 + share('crossbowmen') * 0.14 : 1.0;
+    const sapperLoadoutAttackMult = useLoadout && this.siegeContext ? 1 + share('sappers') * 0.18 : 1.0;
     const playerUnits = [
       this.makeUnit({
         id: 'p_1', side: 'player', division: 1, name: '1st Ironwatch Shieldwall',
         type: 'infantry', men: inf1, x: 420, y: 430, facing: 0,
-        formation: 'shieldwall', attack: Math.round(26 * atkMult), defense: Math.round(30 * defMult * gabionDefMult), speed: Math.round(58 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
+        formation: 'shieldwall', attack: Math.round(26 * atkMult), defense: Math.round(30 * defMult * gabionDefMult * shieldWallLoadoutMult), speed: Math.round(58 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
         id: 'p_2', side: 'player', division: 2, name: '2nd Nightfall Breach',
         type: 'heavy_infantry', men: inf2, x: 420, y: 570, facing: 0,
-        formation: 'close', attack: Math.round(32 * atkMult), defense: Math.round(26 * defMult * gabionDefMult), speed: Math.round(56 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
+        formation: 'close', attack: Math.round(32 * atkMult * sapperLoadoutAttackMult), defense: Math.round(26 * defMult * gabionDefMult), speed: Math.round(56 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
         id: 'p_3', side: 'player', division: 3, name: '3rd Ravenshield Lancers',
         type: 'cavalry', men: cav, x: 340, y: 310, facing: 0,
-        formation: 'close', attack: Math.round(34 * atkMult), defense: Math.round(20 * defMult), speed: Math.round(108 * spdMult), morale: Math.max(34, Math.min(100, 94 + moraleBonus)), stamina: startStamina
+        formation: 'close', attack: Math.round(34 * atkMult), defense: Math.round(20 * defMult), speed: Math.round(108 * spdMult * scoutLoadoutSpeedMult), morale: Math.max(34, Math.min(100, 94 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
         id: 'p_4', side: 'player', division: 4, name: '4th Frostbow Archers',
         type: 'archers', men: arch, x: 290, y: 500, facing: 0,
-        formation: 'loose', attack: Math.round(24 * atkMult), defense: Math.round(12 * defMult * gabionDefMult), speed: Math.round(62 * spdMult), morale: Math.max(34, Math.min(100, 92 + moraleBonus)), stamina: startStamina, ammo: startAmmo, maxAmmo: 24, fireAtWill: true
+        formation: 'loose', attack: Math.round(24 * atkMult * crossbowLoadoutAttackMult), defense: Math.round(12 * defMult * gabionDefMult), speed: Math.round(62 * spdMult), morale: Math.max(34, Math.min(100, 92 + moraleBonus)), stamina: startStamina, ammo: startAmmo, maxAmmo: 24, fireAtWill: true
       })
     ];
 

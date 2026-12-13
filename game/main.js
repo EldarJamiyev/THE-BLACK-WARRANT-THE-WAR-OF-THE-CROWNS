@@ -14,6 +14,7 @@ import { ART_ASSETS, CANON_CHARACTERS, CANON_SETTLEMENTS, POLITIES, formatArtUrl
 import { generateWorldScaleManifest } from './world-scale-manifest.js';
 import { getDirectedRelationship } from './living-realm.js';
 import { computeHoveredRoutePreview } from './province-graph.js';
+import { computeCompanyLoadoutModifiers } from './crown-systems.js';
 import {
   GameSimulation,
   DIRTY_CLOCK,
@@ -39,6 +40,7 @@ const DRAWER_DIRTY_MASK = Object.freeze({
   trade:        DIRTY_ECONOMY | DIRTY_POLITICS,
   construction: DIRTY_ECONOMY,
   diplomacy:    DIRTY_POLITICS | DIRTY_NPC | DIRTY_ALERTS,
+  statecraft:   DIRTY_POLITICS | DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_NPC | DIRTY_MAP | DIRTY_CHRONICLE,
   intrigue:     DIRTY_POLITICS | DIRTY_ALERTS | DIRTY_NPC,
   military:     DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_MAP,
   chronicle:    DIRTY_CHRONICLE | DIRTY_POLITICS,
@@ -1361,6 +1363,11 @@ class BlackWarrantApp {
       const actEl = e.target.closest('[data-action]');
       if (!actEl) return;
       const action = actEl.dataset.action;
+      const crownCommand = (type, payload = {}) => {
+        this.sim.enqueueCommand({ type, ...payload });
+        this.renderDrawer();
+        this.refreshHUD();
+      };
 
       if (action === 'close-modal') {
         audio.playClick();
@@ -1512,6 +1519,99 @@ class BlackWarrantApp {
         this.uiFilters.chronicleVerification = 'all';
         this.uiFilters.highlightEventId = null;
         this.renderDrawer();
+      } else if (action === 'crown-create-motion') {
+        crownCommand('CREATE_COUNCIL_MOTION', {
+          title: document.getElementById('crown-motion-title')?.value || '',
+          type: document.getElementById('crown-motion-type')?.value || 'domain_law',
+          scope: document.getElementById('crown-motion-scope')?.value || 'war_council'
+        });
+      } else if (action === 'crown-buy-favor') {
+        crownCommand('PURCHASE_POLITICAL_FAVOR', {
+          obligorId: document.getElementById('crown-favor-holder')?.value,
+          paidSM: Number(document.getElementById('crown-favor-silver')?.value || 0),
+          grainT: Number(document.getElementById('crown-favor-grain')?.value || 0),
+          transitPermitPolityId: document.getElementById('crown-favor-permit')?.value || null,
+          writtenTerms: 'Written council or elector favor entered from Crown Systems ledger.'
+        });
+      } else if (action === 'crown-call-favor') {
+        const favor = this.sim.state.politics?.crownSystems?.council?.favors?.find(f => f.id === actEl.dataset.favor);
+        const motion = this.sim.state.politics?.crownSystems?.council?.motions?.find(m => m.status !== 'passed' && m.status !== 'rejected' && m.voterIds.includes(favor?.obligorId));
+        if (!favor || !motion) this.showFeedback('No open motion contains this favor obligor.');
+        else crownCommand('CALL_POLITICAL_FAVOR', { favorId: favor.id, motionId: motion.id });
+      } else if (action === 'crown-start-intel') {
+        crownCommand('START_INTELLIGENCE_OPERATION', {
+          targetId: document.getElementById('crown-intel-target')?.value,
+          operationType: document.getElementById('crown-intel-type')?.value || 'counter_espionage'
+        });
+      } else if (action === 'crown-send-dispatch') {
+        crownCommand('SEND_DIPLOMATIC_DISPATCH', {
+          targetPolityId: document.getElementById('crown-dispatch-polity')?.value,
+          dispatchType: document.getElementById('crown-dispatch-type')?.value || 'non_aggression',
+          message: document.getElementById('crown-dispatch-message')?.value || ''
+        });
+      } else if (action === 'crown-set-law') {
+        const lawId = document.getElementById('crown-law-id')?.value;
+        const raw = document.getElementById('crown-law-value')?.value || '';
+        crownCommand('SET_DOMAIN_LAW', {
+          councilMotionId: document.getElementById('crown-law-motion')?.value,
+          lawId,
+          value: ['frontierTariffPct','reservistCallUpPct'].includes(lawId) ? Number(raw) : raw
+        });
+      } else if (action === 'crown-declare-campaign') {
+        crownCommand('DECLARE_CAMPAIGN', {
+          targetPolityId: document.getElementById('crown-war-target')?.value,
+          councilMotionId: document.getElementById('crown-war-motion')?.value
+        });
+      } else if (action === 'crown-draft-peace') {
+        const type = document.getElementById('crown-peace-type')?.value || 'truce';
+        const raw = document.getElementById('crown-peace-ref')?.value || '';
+        const amount = Number(document.getElementById('crown-peace-value')?.value || 30);
+        const demand = type === 'truce' ? { type, days: amount }
+          : type === 'reparations' ? { type, amountSM: amount }
+          : type === 'cede_location' ? { type, locationId: raw }
+          : type === 'military_access' ? { type, routeId: raw }
+          : type === 'hostage_exchange' ? { type, personId: raw }
+          : { type, claimantId: raw };
+        crownCommand('DRAFT_PEACE_TREATY', {
+          warId: document.getElementById('crown-peace-war')?.value,
+          demands: [demand]
+        });
+      } else if (action === 'crown-seal-peace') {
+        crownCommand('SEAL_PEACE_TREATY', { draftId: actEl.dataset.draft });
+      } else if (action === 'crown-set-loadout') {
+        const panel = actEl.closest('.crown-loadout');
+        const composition = {};
+        panel?.querySelectorAll('[data-loadout]').forEach(input => { composition[input.dataset.loadout] = Number(input.value); });
+        crownCommand('SET_COMPANY_LOADOUT', { companyId: actEl.dataset.company, composition });
+      } else if (action === 'crown-build') {
+        crownCommand('QUEUE_PROVINCIAL_INFRASTRUCTURE', {
+          locationId: document.getElementById('crown-work-site')?.value,
+          buildingId: document.getElementById('crown-work-type')?.value
+        });
+      } else if (action === 'crown-research') {
+        crownCommand('RESEARCH_STATE_DOCTRINE', { doctrineId: document.getElementById('crown-doctrine')?.value });
+      } else if (action === 'crown-relief') {
+        crownCommand('DISTRIBUTE_EMERGENCY_GRAIN', {
+          locationId: document.getElementById('crown-relief-site')?.value,
+          tonnes: Number(document.getElementById('crown-relief-tonnes')?.value || 40)
+        });
+      } else if (action === 'crown-suppress') {
+        crownCommand('SUPPRESS_INSURGENCY', {
+          locationId: document.getElementById('crown-relief-site')?.value,
+          method: actEl.dataset.method || 'warden_patrol'
+        });
+      } else if (action === 'crown-present-asset') {
+        crownCommand('PRESENT_PHYSICAL_ASSET', { assetId: actEl.dataset.asset, recipientId: document.getElementById('crown-asset-recipient')?.value || 'eldar_garamov' });
+      } else if (action === 'crown-avarran-council') {
+        crownCommand('RECORD_AVARRAN_COUNCIL_DECISION', {
+          consented: actEl.dataset.consent === 'true',
+          assemblyRecord: document.getElementById('crown-avarran-minute')?.value || ''
+        });
+      } else if (action === 'crown-kurultai') {
+        crownCommand('RECORD_KURULTAI_DECISION', {
+          consented: actEl.dataset.consent === 'true',
+          assemblyRecord: document.getElementById('crown-kurultai-minute')?.value || ''
+        });
       } else if (action === 'open-war-council') {
         audio.playClick();
         this.openWarCouncilModal();
@@ -2643,7 +2743,7 @@ class BlackWarrantApp {
 
       const k = e.key.toLowerCase();
       // Map lenses Q W E R T Y O
-      const lensMap = { q: 'political', w: 'locations_24k', e: 'frontier_writs', r: 'trade', t: 'supply', y: 'pops_unrest', o: 'parchment_atlas' };
+      const lensMap = { q: 'political', w: 'locations_24k', e: 'frontier_writs', r: 'trade', t: 'supply', y: 'pops_unrest', o: 'parchment_atlas', g: 'grain_famine', u: 'courier_delay', h: 'jurisdiction', v: 'elector_alignment', k: 'coalitions', x: 'fortifications', z: 'physical_assets' };
       if (lensMap[k]) { this.setLens(lensMap[k]); return; }
 
       // Bannerlord RPG Hotkeys
@@ -3264,6 +3364,7 @@ class BlackWarrantApp {
       enemyPolityId: enemyPolity === 'garamov_domain' ? 'garam' : enemyPolity,
       playerStrength: Math.max(200, bb.mobilizedStrength),
       skillModifiers: this.sim.getActiveSkillModifiers(),
+      companyComposition: computeCompanyLoadoutModifiers(this.sim.state).compositionPct,
       commanderAttributes: this.sim.state.meta.playerCharacterId === 'eldar_garamov'
         ? (CANON_CHARACTERS.find(character => character.id === 'eldar_garamov')?.attributes || null)
         : null,

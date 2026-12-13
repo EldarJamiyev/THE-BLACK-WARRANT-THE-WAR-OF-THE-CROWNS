@@ -26,6 +26,7 @@ export const LEFT_DRAWERS = [
   { id: 'trade',        group: 'domain',     icon: '⇄', label: 'Trade & Caravans',       hotkey: 'Shift+7' },
   { id: 'construction', group: 'domain',     icon: '⌂', label: 'Fief Construction',      hotkey: 'Shift+8' },
   { id: 'intrigue',     group: 'operations', icon: '◈', label: 'Intelligence & Roguery', hotkey: 'Shift+0' },
+  { id: 'statecraft',   group: 'operations', icon: '♜', label: 'Crown Systems',           hotkey: '' },
   { id: 'military',     group: 'operations', icon: '⚔', label: 'Black Banner & Logistics', hotkey: 'F11' },
   { id: 'chronicle',    group: 'operations', icon: '▤', label: 'Chronicle & Decrees',    hotkey: 'F12' }
 ];
@@ -56,6 +57,7 @@ export function renderLeftRailHTML(sim, activeDrawerId = null) {
     trade: 'Grain & Convoys',
     construction: 'Works & Forts',
     intrigue: 'Ciphers & Watch',
+    statecraft: 'Charters · War · Works',
     military: `${s.logistics?.blackBanner?.mobilizedStrength ?? 200}/1,000 Sworn`,
     chronicle: 'Annals & Cards'
   };
@@ -329,7 +331,14 @@ const LENS_META = {
   electors:        { icon: '✦', short: 'Electors',   desc: 'High Throne Elector seats and leanings' },
   terrain:         { icon: '⛰', short: 'Terrain',    desc: 'Elevation contours, passes, and fens' },
   weather:         { icon: '☁', short: 'Weather',    desc: 'Late Autumn frost, rain, and snow fronts' },
-  fog_of_war:      { icon: '◐', short: 'Fog',        desc: 'Courier visibility and watchtower sightlines' }
+  fog_of_war:      { icon: '◐', short: 'Fog',        desc: 'Courier visibility and watchtower sightlines' },
+  grain_famine:    { icon: '⚑', short: 'Grain',      desc: 'Regional grain balance and measured scarcity' },
+  courier_delay:   { icon: '✉', short: 'Couriers',   desc: 'Pending courier destinations, recorded distance and delivery ETA' },
+  jurisdiction:    { icon: '⚖', short: 'Law',        desc: 'Recorded polity jurisdiction and open trade corridors' },
+  elector_alignment:{ icon: '✦', short: 'Electors',  desc: 'Seven Elector seats, current recorded leanings and support' },
+  coalitions:      { icon: '⚔', short: 'Coalitions', desc: 'Regional unrest, coalition recruitment and ultimatums' },
+  fortifications:  { icon: '⛨', short: 'Forts',      desc: 'Recorded fortifications and active siege works' },
+  physical_assets: { icon: '⚔', short: 'Assets',     desc: 'Verified physical custody and location of heirlooms and legal evidence' }
 };
 
 export function renderMapLensesHTML(activeLens) {

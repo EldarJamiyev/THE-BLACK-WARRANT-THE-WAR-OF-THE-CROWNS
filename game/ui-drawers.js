@@ -59,6 +59,7 @@ import { getGeminiBridgeStatus } from './gemini-bridge.js';
 import { esc } from './ui-chrome.js';
 import { renderRoyalCourtDashboardHTML } from './ui/court-dashboard.js';
 import { renderWorldChronicleDrawerHTML } from './ui/world-chronicle.js';
+import { renderCrownSystemsDrawerHTML } from './ui/crown-systems.js';
 import { selectLocationsBrowser, selectContinentalHousesAndInstitutions } from './selectors/world-intelligence.js';
 import {
   ALL_14_HERALDIC_BANNERS,
@@ -275,6 +276,10 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
 
   if (drawerId === 'court') {
     return renderRoyalCourtDashboardHTML(sim, uiFilters);
+  }
+
+  if (drawerId === 'statecraft') {
+    return renderCrownSystemsDrawerHTML(sim);
   }
 
   if (drawerId === 'realm') {
