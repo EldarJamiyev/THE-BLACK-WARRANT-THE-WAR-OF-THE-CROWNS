@@ -298,13 +298,30 @@ function captureDecisionEffectTargets(state, effects) {
 function effectDomains(effects) {
   const groups = {
     economic: ['treasurySM', 'grainStoresT', 'pendingGrainImportsT', 'settlementDelta', 'routeDelta'],
-    political: ['legality', 'honour', 'mercy', 'polityDelta', 'institutionDelta', 'boostElectorId', 'setsFlag', 'sealsEvidenceTag'],
+    political: ['legality', 'honour', 'dread', 'mercy', 'polityDelta', 'institutionDelta', 'boostElectorId', 'setsFlag', 'sealsEvidenceTag'],
     military: ['bannerMorale', 'militaryDelta', 'siegeDelta', 'spyBoost', 'delayParty'],
     npcAmbition: ['npcGoalDelta', 'npcDelta', 'personalConsequence']
   };
   return Object.entries(groups)
     .filter(([, keys]) => keys.some(key => Object.prototype.hasOwnProperty.call(effects || {}, key)))
     .map(([domain]) => domain);
+}
+
+function captureDecisionEffectTargetsByDomain(state, effects) {
+  const keysByDomain = {
+    economic: ['treasurySM', 'grainStoresT', 'pendingGrainImportsT', 'settlementDelta', 'routeDelta'],
+    political: ['honour', 'legality', 'dread', 'mercy', 'polityDelta', 'institutionDelta', 'boostElectorId', 'setsFlag', 'sealsEvidenceTag'],
+    military: ['bannerMorale', 'militaryDelta', 'siegeDelta', 'spyBoost', 'delayParty'],
+    npcAmbition: ['npcGoalDelta', 'npcDelta', 'personalConsequence']
+  };
+  const result = {};
+  for (const domain of effectDomains(effects)) {
+    const subset = Object.fromEntries(keysByDomain[domain]
+      .filter(key => Object.prototype.hasOwnProperty.call(effects || {}, key))
+      .map(key => [key, effects[key]]));
+    result[domain] = captureDecisionEffectTargets(state, subset);
+  }
+  return result;
 }
 
 function validateCampaignEventRetention(simulation) {
@@ -466,7 +483,7 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
 
   const decisionDay = numberOrZero(simulation.state.meta?.totalDaysElapsed) + 1;
   const effects = selected.choice.effects || {};
-  const targetStateBefore = captureDecisionEffectTargets(simulation.state, effects);
+  const targetStateBefore = captureDecisionEffectTargetsByDomain(simulation.state, effects);
   let arc = null;
   let recurringTemplate = null;
 
@@ -520,15 +537,19 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
   assert.equal(result?.status, 'applied',
     'Only an authoritative applied command counts as a resolved dilemma.');
 
-  const targetStateAfter = captureDecisionEffectTargets(simulation.state, effects);
+  const targetStateAfter = captureDecisionEffectTargetsByDomain(simulation.state, effects);
 
   if (campaignRecord) {
     campaignRecord.resolvedEventIds.add(active.id);
-    const actualTargetChanged = JSON.stringify(targetStateBefore) !== JSON.stringify(targetStateAfter);
     const affected = effectDomains(effects);
+    const changedDomains = [];
     for (const domain of affected) {
       campaignRecord.effectDomainCounts[domain]++;
-      if (actualTargetChanged) campaignRecord.causalDomainChanges[domain]++;
+      const changed = JSON.stringify(targetStateBefore[domain] || {}) !== JSON.stringify(targetStateAfter[domain] || {});
+      if (changed) {
+        campaignRecord.causalDomainChanges[domain]++;
+        changedDomains.push(domain);
+      }
     }
 
     if (active.campaignEngine && recurringTemplate) {
@@ -598,7 +619,8 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
       effects: selected.choice.effects || {},
       causalStateBefore: targetStateBefore,
       causalStateAfter: targetStateAfter,
-      causalTargetChanged: JSON.stringify(targetStateBefore) !== JSON.stringify(targetStateAfter),
+      causalTargetChanged: changedDomains.length > 0,
+      causalChangedDomains: changedDomains,
       postDecision: {
         treasurySM: numberOrZero(simulation.state.economy?.treasurySM),
         grainStoresT: numberOrZero(simulation.state.economy?.grainStoresT),
@@ -783,6 +805,12 @@ function runCampaign(seed, policy) {
   assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 472);
   assert.equal(AUTHORED_STORY_ARCS.length, 16);
   assert.equal(STORY_ARC_CHAINS.length, 20);
+  for (const chain of AUTHORED_STORY_ARCS) {
+    for (let stage = 1; stage <= 3; stage++) {
+      assert.ok(campaignRecord.arcStageOutcomes.has(chain.id + ':' + stage),
+        'Four-year live campaign must resolve and persist authored arc stage ' + chain.id + ':' + stage);
+    }
+  }
   const finalEventStats = {
     retainedHistory: simulation.state.eventEcosystem.history.length,
     historyLimit: CAMPAIGN_EVENT_HISTORY_LIMIT,
@@ -869,6 +897,86 @@ function comparePairedCampaigns(left, right) {
   };
 }
 
+function runAuthoredArcChoiceContrasts(seed) {
+  const results = [];
+
+  for (const chain of AUTHORED_STORY_ARCS) {
+    const stageOne = DILEMMA_EVENTS.find(event => event.id === chain.stages[0]);
+    assert.ok(stageOne, 'Every authored arc must resolve its real first-stage event: ' + chain.id);
+    assert.equal(stageOne.stage, 1);
+    assert.equal(stageOne.requiresFlag, null);
+
+    const runChoice = choice => {
+      const simulation = new GameSimulation({ seed });
+      simulation.state.politics.activeDilemma = stageOne;
+      const initialFingerprint = computeAuthoritativeStateFingerprint(simulation.state);
+      const treasury = numberOrZero(simulation.state.economy?.treasurySM);
+      const cost = numberOrZero(choice.effects?.treasurySM);
+      assert.ok(cost >= 0 || treasury + cost >= 0,
+        'Controlled contrast must use an affordable authored choice: ' + stageOne.id + '/' + choice.id);
+      const before = captureDecisionEffectTargetsByDomain(simulation.state, choice.effects || {});
+      const applied = simulation.executeCommand({
+        type: 'RESOLVE_DILEMMA',
+        eventId: stageOne.id,
+        choiceId: choice.id
+      });
+      const commandResult = simulation.getLastCommandResult();
+      assert.equal(applied, true, 'Real command path rejected controlled arc choice ' + stageOne.id + '/' + choice.id);
+      assert.equal(commandResult?.status, 'applied');
+      const after = captureDecisionEffectTargetsByDomain(simulation.state, choice.effects || {});
+      const outcome = simulation.state.politics.authoredEventOutcomes?.[chain.id]?.['1'];
+      assert.equal(outcome?.eventId, stageOne.id);
+      assert.equal(outcome?.choiceId, choice.id);
+      assert.ok(outcome?.observed);
+      assert.equal(simulation.state.politics.storyFlags[choice.setsFlag], true,
+        'Chosen first-stage branch must set the exact flag required by its own follow-up.');
+      const stageTwo = DILEMMA_EVENTS.find(event => event.id === chain.stages[1]);
+      assert.ok(stageTwo.requiresFlag.includes(choice.setsFlag),
+        'The actual selected choice must unlock its authored second stage.');
+      return {
+        initialFingerprint,
+        finalState: simulation.state,
+        finalFingerprint: computeAuthoritativeStateFingerprint(simulation.state),
+        before,
+        after,
+        choiceId: choice.id
+      };
+    };
+
+    const affordableChoices = stageOne.choices.filter(choice => {
+      const cost = numberOrZero(choice.effects?.treasurySM);
+      return cost >= 0 || numberOrZero(new GameSimulation({ seed }).state.economy?.treasurySM) + cost >= 0;
+    });
+    assert.ok(affordableChoices.length >= 2,
+      'Each authored first-stage event must offer at least two choices affordable in the canonical initial campaign: ' + stageOne.id);
+    const left = runChoice(affordableChoices[0]);
+    const right = runChoice(affordableChoices[affordableChoices.length - 1]);
+    assert.equal(left.initialFingerprint.fullHash, right.initialFingerprint.fullHash,
+      'Both authored branch alternatives must start from the same seed-derived state: ' + chain.id);
+    assert.notEqual(left.choiceId, right.choiceId);
+    assert.notEqual(left.finalFingerprint.fullHash, right.finalFingerprint.fullHash,
+      'Genuinely different choices must produce different full authoritative states: ' + chain.id);
+    const diff = diffAuthoritativeStates(left.finalState, right.finalState);
+    assert.equal(diff.identical, false);
+    const changedTargetDomains = effectDomains(affordableChoices[0].effects || {})
+      .filter(domain => JSON.stringify(left.after[domain] || {}) !== JSON.stringify(right.after[domain] || {}));
+    assert.ok(changedTargetDomains.length > 0,
+      'At least one directly affected real target must differ between authored choices: ' + chain.id);
+    assert.ok(changedTargetDomains.includes('npcAmbition'),
+      'Each controlled authored arc contrast must change its actual named NPC ambition/relationship target: ' + chain.id);
+    results.push({
+      seed,
+      chainId: chain.id,
+      stageOneEventId: stageOne.id,
+      choices: [left.choiceId, right.choiceId],
+      finalDivergentDomains: diff.divergentDomains,
+      firstDivergentPath: diff.firstDivergentPath,
+      directlyChangedDomains: changedTargetDomains
+    });
+  }
+  return results;
+}
+
 function writeEvidenceReport(report) {
   const requestedPath = process.env.FULL_CAMPAIGN_REPORT_PATH;
   const outputPath = requestedPath
@@ -882,6 +990,10 @@ function writeEvidenceReport(report) {
 test('Phase 2.2B: multi-year causal balance, event stress, paired outcomes and v4 replay parity', () => {
   const campaignResults = [];
   const pairedComparisons = [];
+  const controlledArcContrasts = runAuthoredArcChoiceContrasts(733173);
+
+  assert.equal(controlledArcContrasts.length, AUTHORED_STORY_ARCS.length,
+    'All 16 existing authored arcs must receive controlled real-choice contrasts.');
 
   for (const seed of SEEDS) {
     const paired = [];
@@ -930,7 +1042,7 @@ test('Phase 2.2B: multi-year causal balance, event stress, paired outcomes and v
   }
 
   const report = {
-    harness: 'Phase 2.2A deterministic multi-year campaign harness',
+    harness: 'Phase 2.2B deterministic multi-year causal balance harness',
     version: 1,
     campaignDays: CAMPAIGN_DAYS,
     engineCampaignYearDays: DAYS_PER_CAMPAIGN_YEAR,
@@ -940,6 +1052,7 @@ test('Phase 2.2B: multi-year causal balance, event stress, paired outcomes and v
     campaigns: campaignResults,
     aggregateDomainCounts,
     pairedComparisons,
+    controlledArcContrasts,
     acceptanceEvidence: {
       eventCount: DILEMMA_EVENTS.length,
       choiceCount: DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0),
@@ -950,7 +1063,7 @@ test('Phase 2.2B: multi-year causal balance, event stress, paired outcomes and v
   };
   const reportPath = writeEvidenceReport(report);
 
-  console.log('PHASE_2_2A_CAMPAIGN_EVIDENCE=' + JSON.stringify({
+  console.log('PHASE_2_2B_CAMPAIGN_EVIDENCE=' + JSON.stringify({
     reportPath,
     campaigns: campaignResults.map(campaign => ({
       seed: campaign.seed,
