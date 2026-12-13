@@ -105,8 +105,11 @@ All five scanner flags were inspected in full prose and rejected as unsupported 
 ## Validation
 
 - Exact source-heading counts: 68 + 59 + 50 + 60 = 237.
-- Matrix-to-prose heading reconciliation: 237/237 exact matches in authored order.
+- Matrix-to-prose heading reconciliation: 237/237 exact heading matches in authored order.
+- Original source blob SHA verification: all four source hashes in the ledgers match the original source blobs at base commit `eb965ab26f8024748d50aef828b2f186896e6c66`.
+- Opening/closing anchor verification: 237/237 scene-row anchor pairs match text within their corresponding original scene blocks.
 - Detailed scene ledgers: 4; one row per scene; seven separate findings per row.
+- Scanner-flag review: all five flagged passages (SRC-069-S21 and SRC-070-S06/S08/S23/S38) were checked against complete source prose; none establishes alternate private interior access.
 - Source prose modifications: 0.
 - Documentation files added: 5 including this dossier; README navigation/status updated separately.
 
