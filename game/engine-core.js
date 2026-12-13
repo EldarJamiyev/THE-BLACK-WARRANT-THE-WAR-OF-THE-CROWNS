@@ -11,6 +11,7 @@
 
 import { CANON_ANCHORS, CANON_SETTLEMENTS, SEVEN_ELECTORS, POLITIES, CANON_CHARACTERS, resolveLocationId } from './canon-data.js';
 import { createInitialPersistentNpcMemories, ensurePersistentNpcMemories } from './persistent-npc-memory.js';
+import { sealBilateralTreaty, tickActiveTreatiesDaily, breachTreaty } from './treaty-engine.js';
 import { CHRONICLE_BOOK_META, CHRONICLE_SURVEY_SECTORS, HISTORICAL_MILESTONES_CODEX } from './chronicle-book.js';
 import { createSeededRng } from './world-scale-manifest.js';
 import { ProvinceGraph, PARTY_MARCH_PROFILES } from './province-graph.js';
@@ -347,7 +348,11 @@ export class GameSimulation {
         lastResolvedBattleAftermath: null,
         cassianInquiry: createInitialCassianInquiryState(),
         veyraGrainCrisis: createInitialVeyraGrainCrisisState(),
-        veiledCourtExposed: false
+        veiledCourtExposed: false,
+        activeTreaties: [],
+        greybridgeRepaired: false,
+        watchStationsFortified: 0,
+        lastCipherSweepDay: 0
       },
       dynasty: createInitialDynastyState(),
       morality: {
@@ -700,6 +705,116 @@ export class GameSimulation {
           this.awardSkillXp('logistics', 12);
           recalculateBudgetProjection(s.economy, s.logistics);
         }
+        break;
+      }
+
+      case 'SEAL_TREATY': {
+        const res = sealBilateralTreaty(s, cmd.targetPolityId, cmd.clauses || [], {
+          sweetenerSM: cmd.sweetenerSM || 0,
+          durationDays: cmd.durationDays || 360
+        });
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        if (res.ok) {
+          this.logChronicle('Diplomacy', res.message);
+          this.awardSkillXp('diplomacy', 16);
+          recalculateBudgetProjection(s.economy, s.logistics);
+        }
+        break;
+      }
+
+      case 'BREACH_TREATY': {
+        const res = breachTreaty(s, cmd.treatyId, cmd.reason || 'Unilateral revocation');
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        if (res.ok) {
+          this.logChronicle('Diplomacy', res.message);
+        }
+        break;
+      }
+
+      case 'REPAIR_GREYBRIDGE': {
+        if (s.politics.greybridgeRepaired) {
+          commandApplied = false;
+          feedback = 'Greybridge western stone arch & oak span have already been reinforced.';
+          break;
+        }
+        const costSM = 1400;
+        if ((s.economy.treasurySM || 0) < costSM) {
+          commandApplied = false;
+          feedback = `Insufficient treasury (${Math.round(s.economy.treasurySM || 0).toLocaleString()} SM) for Greybridge repair (${costSM.toLocaleString()} SM).`;
+          break;
+        }
+        applyTreasuryDelta(s.economy, -costSM);
+        s.politics.greybridgeRepaired = true;
+        s.economy.tradeFlowMultiplier = Math.min(1.15, Number(((s.economy.tradeFlowMultiplier || 1) + 0.08).toFixed(3)));
+        for (const r of (s.livingRealm?.tradeRoutes || [])) {
+          if (Array.isArray(r.nodes) && (r.nodes.includes('greybridge') || r.nodes.includes('frostgate'))) {
+            r.currentFlowRatio = Math.min(1.0, Number(((r.currentFlowRatio ?? 0.8) + 0.25).toFixed(2)));
+            if (r.status === 'strained') r.status = 'open';
+          }
+        }
+        recalculateBudgetProjection(s.economy, s.logistics);
+        feedback = 'Greybridge Western Crossing reinforced (1,400 SM): western cart flow restored (+8% Domain trade flow).';
+        this.logChronicle('Engineering', feedback);
+        this.awardSkillXp('stewardship', 14);
+        break;
+      }
+
+      case 'FORTIFY_WATCH_STATION': {
+        const curFortified = Number(s.politics.watchStationsFortified || 0);
+        if (curFortified >= 31) {
+          commandApplied = false;
+          feedback = 'All 31 canonical frontier watch stations across the 7 surveyed sectors are already fortified.';
+          break;
+        }
+        const costSM = 850;
+        if ((s.economy.treasurySM || 0) < costSM) {
+          commandApplied = false;
+          feedback = `Insufficient treasury (${Math.round(s.economy.treasurySM || 0).toLocaleString()} SM) to fortify watch station #${curFortified + 1} (${costSM.toLocaleString()} SM).`;
+          break;
+        }
+        applyTreasuryDelta(s.economy, -costSM);
+        s.politics.watchStationsFortified = curFortified + 1;
+        s.morality.dread = Math.min(100, (s.morality.dread || 18) + 2);
+        s.morality.legality = Math.min(100, (s.morality.legality || 56) + 2);
+        const domPol = s.livingRealm?.polityPolitics?.garamov_domain;
+        if (domPol) domPol.conspiracyPressure = Math.max(0, (domPol.conspiracyPressure || 15) - 2);
+        feedback = `Frontier Watch Station #${s.politics.watchStationsFortified}/31 fortified (850 SM): beacon sightlines & 565 km border deterrence strengthened.`;
+        this.logChronicle('Frontier Watch', feedback);
+        this.awardSkillXp('logistics', 10);
+        break;
+      }
+
+      case 'RUN_CIPHER_SWEEP': {
+        const today = (s.meta.totalDaysElapsed || 0) + 1;
+        if (today - Number(s.politics.lastCipherSweepDay || 0) < 7 && Number(s.politics.lastCipherSweepDay || 0) > 0) {
+          commandApplied = false;
+          feedback = 'Odran Voss’s clerks are still auditing the last 7-day Frostgate cipher roll.';
+          break;
+        }
+        const costSM = 450;
+        if ((s.economy.treasurySM || 0) < costSM) {
+          commandApplied = false;
+          feedback = `Insufficient treasury (${Math.round(s.economy.treasurySM || 0).toLocaleString()} SM) for Odran Voss Cipher Sweep (${costSM} SM).`;
+          break;
+        }
+        applyTreasuryDelta(s.economy, -costSM);
+        s.politics.lastCipherSweepDay = today;
+        const domPol = s.livingRealm?.polityPolitics?.garamov_domain;
+        if (domPol) domPol.conspiracyPressure = Math.max(0, (domPol.conspiracyPressure || 15) - 6);
+        let surfaced = 0;
+        for (const a of (s.intelligence?.anomalies || [])) {
+          if (!a.detectedByOdran && a.status === 'flagged') {
+            a.detectedByOdran = true;
+            surfaced++;
+          }
+        }
+        feedback = surfaced > 0
+          ? `Odran Voss Cipher Sweep completed (450 SM): -6 conspiracy pressure and ${surfaced} hidden cipher lead(s) surfaced.`
+          : 'Odran Voss Cipher Sweep completed (450 SM): Upper Keep & Frostgate seal logs verified clean (-6 conspiracy pressure).';
+        this.logChronicle('Intelligence', feedback);
+        this.awardSkillXp('espionage', 14);
         break;
       }
 
@@ -2049,6 +2164,8 @@ export class GameSimulation {
         applyTreasuryDelta(s.economy, mintBonus);
       }
       for (const ev of ecoEvents) this.logChronicle('Economy', ev);
+      const treatyEvents = tickActiveTreatiesDaily(s);
+      for (const te of treatyEvents) this.logChronicle('Diplomacy', te);
 
       const siegeEvents = this.tickActiveSiegesDaily();
       for (const ev of siegeEvents) this.logChronicle('Siege Works', ev);
@@ -3032,7 +3149,13 @@ export class GameSimulation {
       lastResolvedBattleAftermath: hydratedLastAftermath,
       cassianInquiry: ensureCassianInquiryState(parsed),
       veyraGrainCrisis: ensureVeyraGrainCrisisState(parsed),
-      veiledCourtExposed: Boolean(parsed.politics?.veiledCourtExposed)
+      veiledCourtExposed: Boolean(parsed.politics?.veiledCourtExposed),
+      activeTreaties: Array.isArray(parsed.politics?.activeTreaties)
+        ? JSON.parse(JSON.stringify(parsed.politics.activeTreaties))
+        : [],
+      greybridgeRepaired: Boolean(parsed.politics?.greybridgeRepaired),
+      watchStationsFortified: Math.max(0, Math.min(31, Number(parsed.politics?.watchStationsFortified || 0))),
+      lastCipherSweepDay: Math.max(0, Number(parsed.politics?.lastCipherSweepDay || 0))
     };
     this.state.pendingBattleAftermath = hydratedPendingAftermath;
     this.state.lastResolvedBattleAftermath = hydratedLastAftermath;

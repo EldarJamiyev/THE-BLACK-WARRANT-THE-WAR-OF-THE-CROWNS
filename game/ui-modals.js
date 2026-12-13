@@ -31,6 +31,7 @@ import { selectLocationDossier, selectParleyContextCue } from './selectors/world
 import { renderHeraldicBannerHTML, getCharacterOrganizationBanner } from './heraldry.js';
 import { SOUNDTRACK_ALL, SOUNDSCAPE_PRESETS, SOUNDSCAPE_LAYER_SPECS } from './audio.js';
 import { COUNCIL_STANCES } from './war-council-engine.js';
+import { TREATY_CLAUSE_CATALOG, evaluateTreatyAcceptance } from './treaty-engine.js';
 
 export function renderSettlementHubHTML(settlement, activeTab, sim) {
   const pol = POLITIES.find(p => p.id === settlement.polityId) || POLITIES[0];
@@ -912,6 +913,85 @@ export function renderGreatGatheringSummitHTML(summitState, rollCallResult = nul
             ${rollCallResult.shifts?.length ? `<div style="margin-top:4px;color:var(--ink-muted)">Electoral shifts: ${rollCallResult.shifts.map(sh => `${esc(sh.name)} (${sh.delta > 0 ? '+' : ''}${sh.delta} → ${sh.newSupport}%)`).join(' · ')}</div>` : ''}
           </div>
         ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+export function renderTreatyDrafterHTML(sim, draft = {}) {
+  const targetPolityId = draft.targetPolityId || 'valedorn';
+  const selectedClauses = Array.isArray(draft.clauses) && draft.clauses.length ? draft.clauses : ['grain_import_quota', 'customs_toll_schedule'];
+  const sweetenerSM = Math.max(0, Math.round(Number(draft.sweetenerSM || 0)));
+  const evalRes = evaluateTreatyAcceptance(sim?.state, targetPolityId, selectedClauses, { sweetenerSM });
+  const foreignPolities = POLITIES.filter(p => p.id !== 'garamov_domain');
+  const activeTreaties = (sim?.state?.politics?.activeTreaties || []).filter(t => t.status === 'active');
+
+  return `
+    <div class="settlement-hub" role="dialog" aria-label="Multi-Clause Bilateral Treaty Drafter" style="max-width:920px" data-testid="treaty-drafter-modal">
+      <div class="settlement-banner">
+        <img src="${esc(formatArtUrl(ART_ASSETS.factions.sevenElectors))}" alt="Treaty & Compact Drafter">
+        <div class="settlement-banner-overlay">
+          <div>
+            <h2>Sovereign Chancery — Multi-Clause Treaty &amp; Compact Drafter</h2>
+            <small style="color:#d6ceb8">Combine economic, frontier, fiscal &amp; electoral clauses with transparent acceptance math</small>
+          </div>
+          <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
+        </div>
+      </div>
+      <div class="settlement-content" style="display:flex;flex-direction:column;gap:12px;padding:16px">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <label style="font-size:12px;color:var(--ink-muted)">Counterparty Polity:
+            <select id="treatyPolitySelect" style="margin-left:6px;padding:5px 8px;background:#0b0f17;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px">
+              ${foreignPolities.map(p => `<option value="${esc(p.id)}" ${p.id === targetPolityId ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+            </select>
+          </label>
+          <label style="font-size:12px;color:var(--ink-muted)">Silver Charter Gift:
+            <select id="treatySweetenerSelect" style="margin-left:6px;padding:5px 8px;background:#0b0f17;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px">
+              ${[0, 500, 1250, 2500, 4000].map(v => `<option value="${v}" ${v === sweetenerSM ? 'selected' : ''}>${v === 0 ? 'None (0 SM)' : `${v.toLocaleString()} SM`}</option>`).join('')}
+            </select>
+          </label>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:12px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <strong style="font-size:11.5px;color:var(--gold-bright);text-transform:uppercase">Select Combinable Clauses (${selectedClauses.length})</strong>
+            ${Object.values(TREATY_CLAUSE_CATALOG).map(cl => {
+              const checked = selectedClauses.includes(cl.id);
+              return `
+                <button type="button" class="cmd-btn ${checked ? 'gold' : ''}" style="text-align:left;padding:7px 9px;display:flex;flex-direction:column;gap:2px" data-action="toggle-treaty-clause" data-clause="${esc(cl.id)}">
+                  <div style="display:flex;justify-content:space-between;width:100%">
+                    <strong>${checked ? '☑' : '☐'} ${esc(cl.label)}</strong>
+                    <span class="tabular" style="font-size:11px">${cl.baseAcceptance >= 0 ? '+' : ''}${cl.baseAcceptance}</span>
+                  </div>
+                  <small style="color:var(--ink-muted);font-weight:400">${esc(cl.summary)}</small>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div style="padding:10px 12px;background:#0e131c;border:1px solid ${evalRes.willAccept ? 'rgba(87,178,120,0.5)' : 'rgba(214,95,95,0.45)'};border-radius:6px;display:flex;flex-direction:column;gap:8px" data-testid="treaty-acceptance-breakdown">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="color:${evalRes.willAccept ? 'var(--emerald)' : '#e69b8a'}">${evalRes.willAccept ? 'WILL ACCEPT' : 'WILL DECLINE'}</strong>
+              <span class="tabular" style="font-size:13px;font-weight:700;color:${evalRes.willAccept ? 'var(--emerald)' : '#e69b8a'}">${evalRes.totalScore >= 0 ? '+' : ''}${evalRes.totalScore} / +10</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;font-size:11.5px">
+              ${evalRes.factors.map(f => `
+                <div style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+                  <span style="color:var(--ink-muted)">${esc(f.label)}</span>
+                  <strong class="tabular" style="color:${f.delta >= 0 ? 'var(--emerald)' : '#e69b8a'}">${f.delta >= 0 ? '+' : ''}${f.delta}</strong>
+                </div>
+              `).join('')}
+            </div>
+            <small style="color:var(--ink-muted);line-height:1.35">${esc(evalRes.summary)}</small>
+            <button type="button" class="cmd-btn gold" data-action="seal-treaty-draft" ${evalRes.willAccept ? '' : 'disabled'}>Affix Black Warrant Seal &amp; Ratify</button>
+            ${activeTreaties.length ? `
+              <div style="margin-top:6px;padding-top:8px;border-top:1px solid var(--border-hairline)">
+                <strong style="display:block;font-size:11px;color:var(--gold);margin-bottom:4px">Active Ratified Treaties (${activeTreaties.length})</strong>
+                ${activeTreaties.slice(-3).map(t => `<div style="font-size:11px;color:var(--ink-muted);margin-bottom:3px">• ${esc(t.targetPolityName)} (${t.clauses.length} clauses · expires Day ${t.expiresDay})</div>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>
       </div>
     </div>
   `;

@@ -364,12 +364,12 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
   // Resupply from Domain stores whenever stationed at an unbesieged friendly depot with intact supply
   // (including when returning after >30 continuous field days!)
   if (atFriendlyDepot && (economy?.grainStoresT ?? 0) > 20) {
-    const grainTopUp = Math.min(24 - bb.carriedGrainT, Math.max(0, economy.grainStoresT - 200));
+    const grainTopUp = Math.min(24 - bb.carriedGrainT, Math.max(0, economy.grainStoresT - 60));
     if (grainTopUp > 0.1) {
       bb.carriedGrainT += grainTopUp;
       economy.grainStoresT -= grainTopUp;
     }
-    const fodderTopUp = Math.min(40 - bb.carriedFodderT, Math.max(0, economy.fodderStoresT - 200));
+    const fodderTopUp = Math.min(40 - bb.carriedFodderT, Math.max(0, economy.fodderStoresT - 80));
     if (fodderTopUp > 0.1) {
       bb.carriedFodderT += fodderTopUp;
       economy.fodderStoresT -= fodderTopUp;
@@ -391,8 +391,12 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
   if (bb.carriedGrainT <= 0.01) {
     pp.inSupply = false;
     pp.daysWithoutSupply = Math.max(pp.daysWithoutSupply || 0, 1);
-    bb.morale = Math.max(15, bb.morale - 6);
-    events.push('Supply shortage: Black Banner field rations depleted; morale dropping.');
+    const shortageDrop = atFriendlyDepot ? 2 : 6;
+    const moraleFloor = atFriendlyDepot ? 20 : 15;
+    bb.morale = Math.max(moraleFloor, bb.morale - shortageDrop);
+    events.push(atFriendlyDepot
+      ? 'Winter garrison rationing: Black Banner on short depot rations (-2 morale).'
+      : 'Supply shortage: Black Banner field rations depleted; morale dropping.');
   } else {
     pp.inSupply = true;
     if (pp.continuousFieldDays <= maxSafeFieldDays) {

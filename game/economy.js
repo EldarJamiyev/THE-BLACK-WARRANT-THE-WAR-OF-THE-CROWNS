@@ -1115,7 +1115,9 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng, state = null
       pop.satisfaction = Math.max(10, pop.satisfaction - satHit);
     }
     if (logistics?.blackBanner) {
-      logistics.blackBanner.morale = Math.max(10, (logistics.blackBanner.morale ?? 90) - 2);
+      const atKeepDepot = (state?.logistics?.playerParty?.locationId || 'blackthorne_keep') === 'blackthorne_keep';
+      const moraleFloor = atKeepDepot ? 20 : 12;
+      logistics.blackBanner.morale = Math.max(moraleFloor, (logistics.blackBanner.morale ?? 90) - (atKeepDepot ? 1 : 2));
     }
   } else if (economy.grainStoresT < 250) {
     economy.famineDays = Math.max(0, Number((economy.famineDays - 0.25).toFixed(2)));
@@ -1139,14 +1141,25 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng, state = null
 
   // Aliya's Auto-Grain Import Delegation (uses unified 30-day forecast & respects live corridor blockades via state)
   const fcAfterStep = compute30DayForecast(economy, logistics, isWinter);
+  const emergencyGrainThreshold = economy.grainStoresT < 700 || (fcAfterStep.daysUntilGrainDeficit !== null && fcAfterStep.daysUntilGrainDeficit <= 28);
+  const minWorkingCashSM = emergencyGrainThreshold ? 800 : 5000;
+  const targetOrderT = emergencyGrainThreshold ? 450 : 350;
   if (
     economy.delegations.aliyaAutoGrain &&
-    (economy.grainStoresT < 1350 || (fcAfterStep.daysUntilGrainDeficit !== null && fcAfterStep.daysUntilGrainDeficit <= 45)) &&
-    economy.pendingGrainImportsT < 100 &&
-    economy.treasurySM > 9000
+    (economy.grainStoresT < 1650 || (fcAfterStep.daysUntilGrainDeficit !== null && fcAfterStep.daysUntilGrainDeficit <= 50)) &&
+    economy.pendingGrainImportsT < 350 &&
+    economy.treasurySM > minWorkingCashSM
   ) {
-    const res = orderGrainImport(economy, 300, state);
+    const res = orderGrainImport(economy, targetOrderT, state);
     if (res.ok) events.push(`Grand Duchess Aliya executed standing granary contract: ${res.message}`);
+  } else if (
+    economy.delegations.aliyaAutoGrain &&
+    economy.grainStoresT < 120 &&
+    economy.fodderStoresT >= 320 &&
+    economy.pendingGrainImportsT < 120
+  ) {
+    const cull = executeEmergencyGrainOrder(economy, 'winter_herd_culling', state);
+    if (cull.ok) events.push(`Grand Duchess Aliya enacted emergency granary triage: ${cull.message}`);
   }
 
   // Update 8 active regional commodity market baskets by seasonal demand, corridor flow, scarcity & diplomatic pacts
@@ -1262,7 +1275,7 @@ export function tickEconomyMonthly(economy, logistics) {
     }
   }
   if ((economy.treasurySM < -5000 || economy.debtSM > 5000) && logistics?.blackBanner) {
-    logistics.blackBanner.morale = Math.max(12, (logistics.blackBanner.morale ?? 90) - 4);
+    logistics.blackBanner.morale = Math.max(20, (logistics.blackBanner.morale ?? 90) - 3);
   }
 
   const debtClause = economy.debtSM > 0 ? ` · Debt: ${economy.debtSM.toLocaleString()} SM (Interest -${interestSM.toLocaleString()} SM)` : '';

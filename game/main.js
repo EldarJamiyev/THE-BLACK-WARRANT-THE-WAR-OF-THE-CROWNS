@@ -65,6 +65,7 @@ import {
   renderDialogueStageHTML,
   renderWarCouncilHTML,
   renderGreatGatheringSummitHTML,
+  renderTreatyDrafterHTML,
   renderWritDrafterHTML,
   renderAISettingsModalHTML,
   renderMapLensesHTML,
@@ -1915,6 +1916,52 @@ class BlackWarrantApp {
       } else if (action === 'export-save') {
         triggerJsonExport(this.sim.exportSnapshot(), `black-warrant-day-${this.sim.state.meta.totalDaysElapsed + 1}.json`);
         this.showFeedback('Exported portable JSON chronicle file.');
+      } else if (action === 'open-treaty-drafter') {
+        audio.playClick();
+        this.treatyDraftState = { targetPolityId: actEl.dataset.polity || 'valedorn', clauses: ['grain_import_quota', 'customs_toll_schedule'], sweetenerSM: 0 };
+        this.openTreatyDrafterModal();
+      } else if (action === 'toggle-treaty-clause') {
+        audio.playClick();
+        const cl = actEl.dataset.clause;
+        if (!this.treatyDraftState) this.treatyDraftState = { targetPolityId: 'valedorn', clauses: [], sweetenerSM: 0 };
+        const polSel = document.getElementById('treatyPolitySelect');
+        const swSel = document.getElementById('treatySweetenerSelect');
+        if (polSel) this.treatyDraftState.targetPolityId = polSel.value;
+        if (swSel) this.treatyDraftState.sweetenerSM = Number(swSel.value) || 0;
+        const idx = this.treatyDraftState.clauses.indexOf(cl);
+        if (idx >= 0) this.treatyDraftState.clauses.splice(idx, 1);
+        else this.treatyDraftState.clauses.push(cl);
+        this.openTreatyDrafterModal();
+      } else if (action === 'seal-treaty-draft') {
+        audio.playSealStamp();
+        const polSel = document.getElementById('treatyPolitySelect');
+        const swSel = document.getElementById('treatySweetenerSelect');
+        const draft = this.treatyDraftState || { targetPolityId: 'valedorn', clauses: ['grain_import_quota'], sweetenerSM: 0 };
+        if (polSel) draft.targetPolityId = polSel.value;
+        if (swSel) draft.sweetenerSM = Number(swSel.value) || 0;
+        this.sim.enqueueCommand({
+          type: 'SEAL_TREATY',
+          targetPolityId: draft.targetPolityId,
+          clauses: [...draft.clauses],
+          sweetenerSM: draft.sweetenerSM
+        });
+        this.refreshHUD();
+        this.openTreatyDrafterModal();
+      } else if (action === 'repair-greybridge') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'REPAIR_GREYBRIDGE' });
+        this.refreshHUD();
+        this.renderDrawer();
+      } else if (action === 'fortify-watch-station') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'FORTIFY_WATCH_STATION' });
+        this.refreshHUD();
+        this.renderDrawer();
+      } else if (action === 'run-cipher-sweep') {
+        audio.playSealStamp();
+        this.sim.enqueueCommand({ type: 'RUN_CIPHER_SWEEP' });
+        this.refreshHUD();
+        this.renderDrawer();
       } else if (action === 'open-great-gathering') {
         audio.playWarHorn();
         this.openGreatGatheringModal();
@@ -2766,6 +2813,15 @@ class BlackWarrantApp {
     const summit = buildGreatGatheringSummitState(this.sim.state);
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderGreatGatheringSummitHTML(summit, null);
+    backdrop.classList.add('open');
+  }
+
+  openTreatyDrafterModal() {
+    this.activeSettlement = null;
+    this.activeParley = null;
+    this.closeDrawer();
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.innerHTML = renderTreatyDrafterHTML(this.sim, this.treatyDraftState || {});
     backdrop.classList.add('open');
   }
 

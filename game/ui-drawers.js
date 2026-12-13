@@ -711,6 +711,15 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           ? eco.constructionQueue.map(q => `<div class="kv-row"><span>${esc(q.name)}</span><strong>${q.daysRemaining}d left</strong></div>`).join('')
           : '<p style="margin:0;font-size:12px;color:var(--ink-muted)">No active charters under construction.</p>'}
       </div>
+      <div class="drawer-section" data-testid="frontier-engineering-works">
+        <h3>Frontier Engineering &amp; Surveyed Watchworks</h3>
+        <div class="kv-row"><span>Greybridge Western Arch Crossing</span><strong style="color:${s.politics?.greybridgeRepaired ? 'var(--emerald)' : 'var(--gold)'}">${s.politics?.greybridgeRepaired ? 'Reinforced (+8% Trade Flow)' : 'Needs Oak & Stone Reinforcement'}</strong></div>
+        <div class="kv-row"><span>Fortified Watch Stations (7 Surveyed Sectors)</span><strong>${Number(s.politics?.watchStationsFortified || 0)} / 31 Stations</strong></div>
+        <div class="action-row" style="margin-top:6px;gap:6px;flex-wrap:wrap">
+          <button type="button" class="cmd-btn gold" data-action="repair-greybridge" ${s.politics?.greybridgeRepaired ? 'disabled' : ''}>${s.politics?.greybridgeRepaired ? 'Greybridge Reinforced ✓' : 'Repair Greybridge (1,400 SM)'}</button>
+          <button type="button" class="cmd-btn" data-action="fortify-watch-station">Fortify Watch Station (850 SM)</button>
+        </div>
+      </div>
       <div class="drawer-section">
         <h3>Domain Works & Charter Projects</h3>
         ${BUILDING_CATALOG.map(b => {
@@ -817,8 +826,9 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             <span class="tabular" style="color:${votes >= 4 ? 'var(--emerald)' : 'var(--gold-bright)'}">${votes} / 4 Authenticated · Domain Legitimacy ${Math.round(s.livingRealm?.polityPolitics?.garamov_domain?.legitimacy ?? 84)}%</span>
           </div>
           <small style="color:var(--ink-muted)">Requires Elector Support ≥ 70% AND Domain Legitimacy ≥ 70%. Convoys, Grain Charters &amp; Embassies swing hesitant seats.</small>
-          <div class="action-row" style="margin-top:6px;gap:6px">
+          <div class="action-row" style="margin-top:6px;gap:6px;flex-wrap:wrap">
             <button type="button" class="cmd-btn gold" style="font-size:11px;padding:4px 9px" data-action="open-great-gathering">Convene Great Gathering Roll-Call (7 Electors)</button>
+            <button type="button" class="cmd-btn" style="font-size:11px;padding:4px 9px" data-action="open-treaty-drafter">Draft Multi-Clause Treaty</button>
           </div>
         </div>
         ${(() => {
@@ -967,6 +977,9 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       </div>
       <div class="drawer-section">
         <h3>Recorded Secrets &amp; Hooks</h3>
+        <div class="action-row" style="margin-top:0;margin-bottom:8px">
+          <button type="button" class="cmd-btn gold" data-action="run-cipher-sweep">Run Odran Cipher Sweep (450 SM · -6 Conspiracy)</button>
+        </div>
         ${s.roguery.hooks.map(h => `
           <div class="timer-item"><strong>${esc(h.target)} (${esc(h.strength)} Hook)</strong><small>${esc(h.detail)}</small></div>
         `).join('')}
