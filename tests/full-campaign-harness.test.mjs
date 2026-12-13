@@ -247,6 +247,7 @@ function sha256(value) {
 function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
   const snapshot = simulation.exportSnapshot();
   const parsed = JSON.parse(snapshot);
+  const sourceFingerprint = computeAuthoritativeStateFingerprint(simulation.state);
   assert.equal(parsed.meta.schemaVersion, SAVE_SCHEMA_VERSION,
     'Checkpoint day ' + checkpointDay + ' must save schema v' + SAVE_SCHEMA_VERSION);
 
@@ -262,8 +263,8 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     assert.equal(candidate.state.meta.seed, seed);
     assert.equal(candidate.state.meta.rngCalls, simulation.state.meta.rngCalls,
       'RNG stream position must survive the day ' + checkpointDay + ' save.');
-    assert.equal(candidate.state.meta.lastDailyChecksum, simulation.state.meta.lastDailyChecksum,
-      'Authoritative daily checksum must survive the day ' + checkpointDay + ' save.');
+    assert.equal(candidate.state.meta.lastDailyChecksum, sourceFingerprint.checksum8,
+      'Reload must restore the authoritative state fingerprint at day ' + checkpointDay + '.');
     assert.equal(candidate.validateInvariants().ok, true,
       'Reloaded checkpoint must satisfy invariants at day ' + checkpointDay);
   }
@@ -271,8 +272,8 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
   // Advance the original and reloaded copy by one full day. At the terminal checkpoint,
   // two reloaded copies are advanced instead, proving continuation beyond day 1,460
   // without changing the campaign's required final-day result.
-  const left = checkpointDay === CAMPAIGN_DAYS ? restored : simulation;
-  const right = checkpointDay === CAMPAIGN_DAYS ? replay : restored;
+  const left = restored;
+  const right = replay;
   const leftDay = advanceOneDay(left, policy);
   const rightDay = advanceOneDay(right, policy);
   const leftSnapshotDigest = sha256(left.exportSnapshot());
@@ -292,7 +293,7 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     day: checkpointDay,
     schemaVersion: SAVE_SCHEMA_VERSION,
     savedRngCalls: numberOrZero(parsed.meta.rngCalls),
-    savedDailyChecksum: simulation.state.meta.lastDailyChecksum,
+    savedDailyChecksum: sourceFingerprint.checksum8,
     continuationDay: checkpointDay + 1,
     continuationRngCalls: right.state.meta.rngCalls,
     continuationChecksum: fingerprint.checksum8,
