@@ -2996,6 +2996,11 @@ export class GameSimulation {
   }
 
   exportSnapshot() {
+    // Persist a checksum for the exact serialized state, not only the last midnight pulse.
+    // The fingerprint excludes these checksum metadata fields, so refreshing them is non-recursive.
+    const fingerprint = computeAuthoritativeStateFingerprint(this.state);
+    this.state.meta.lastDailyChecksum = fingerprint.checksum8;
+    this.state.meta.lastDomainFingerprints = fingerprint.domains;
     return JSON.stringify(this.state);
   }
 
@@ -3249,12 +3254,11 @@ export class GameSimulation {
       updateIntelligenceSightings(this.state, this.graph);
     }
     const loadedFp = computeAuthoritativeStateFingerprint(this.state);
-    if (!this.state.meta.lastDailyChecksum) {
-      this.state.meta.lastDailyChecksum = loadedFp.checksum8;
-    }
-    if (!this.state.meta.lastDomainFingerprints) {
-      this.state.meta.lastDomainFingerprints = loadedFp.domains;
-    }
+    // Re-derive persistence metadata after hydration/migration. Older snapshots may carry
+    // a valid but stale midnight checksum for a later-hour save; never trust it as the
+    // checksum of the state that was actually restored.
+    this.state.meta.lastDailyChecksum = loadedFp.checksum8;
+    this.state.meta.lastDomainFingerprints = loadedFp.domains;
     this.state.meta.lastInvariantStatus = this.validateInvariants();
 
     this.markDirty(DIRTY_ALL);

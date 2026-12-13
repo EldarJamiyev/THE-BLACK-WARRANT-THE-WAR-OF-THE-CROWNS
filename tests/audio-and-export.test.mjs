@@ -13,6 +13,7 @@ import {
   normalizeEnvironmentalAtmosphereId
 } from '../game/audio.js';
 import { GameSimulation } from '../game/engine-core.js';
+import { computeAuthoritativeStateFingerprint } from '../game/living-realm.js';
 import {
   buildChronologicalWarRecordEntries,
   buildChronologicalWarRecordMarkdown,
@@ -105,4 +106,39 @@ test('Chronological War Record PDF is a complete PDF 1.4 byte stream with campai
   assert.match(source, /The Blackthorne Council/);
   assert.match(source, /xref\n0 /);
   assert.ok(source.endsWith('%%EOF\n'), 'PDF must terminate with the EOF marker');
+});
+
+
+test('Save snapshots refresh authoritative checksums and reload repairs stale checksum metadata', () => {
+  const sim = new GameSimulation({ seed: 9042026 });
+  for (let hour = 0; hour < 5; hour++) sim.stepHour();
+
+  const sourceFingerprint = computeAuthoritativeStateFingerprint(sim.state);
+  const snapshot = sim.exportSnapshot();
+  const parsed = JSON.parse(snapshot);
+
+  assert.equal(parsed.meta.lastDailyChecksum, sourceFingerprint.checksum8,
+    'Serialized metadata must checksum the exact state at save time.');
+  assert.deepEqual(parsed.meta.lastDomainFingerprints, sourceFingerprint.domains,
+    'Serialized metadata must include the exact per-domain fingerprints.');
+  assert.equal(sim.state.meta.lastDailyChecksum, sourceFingerprint.checksum8,
+    'The live state and serialized save metadata must agree after export.');
+
+  const restored = new GameSimulation({ seed: 9042026 });
+  assert.ok(restored.loadFromSnapshot(snapshot));
+  const restoredFingerprint = computeAuthoritativeStateFingerprint(restored.state);
+  assert.equal(restoredFingerprint.fullHash, sourceFingerprint.fullHash);
+  assert.equal(restored.state.meta.lastDailyChecksum, sourceFingerprint.checksum8);
+  assert.deepEqual(restored.state.meta.lastDomainFingerprints, sourceFingerprint.domains);
+
+  const stale = JSON.parse(snapshot);
+  stale.meta.lastDailyChecksum = '00000000';
+  stale.meta.lastDomainFingerprints = { stale: true };
+  const repaired = new GameSimulation({ seed: 9042026 });
+  assert.ok(repaired.loadFromSnapshot(JSON.stringify(stale)));
+  const repairedFingerprint = computeAuthoritativeStateFingerprint(repaired.state);
+  assert.equal(repaired.state.meta.lastDailyChecksum, repairedFingerprint.checksum8,
+    'Load must replace stale persisted checksum metadata with the hydrated state fingerprint.');
+  assert.deepEqual(repaired.state.meta.lastDomainFingerprints, repairedFingerprint.domains,
+    'Load must rebuild the per-domain fingerprint metadata as well.');
 });
