@@ -17,6 +17,7 @@
     "test:multiyear": "node --test --test-concurrency=1 tests/full-campaign-harness.test.mjs tests/phase-2-2b-multiyear-audit.test.mjs tests/five-year-causal-ledger.test.mjs",
     "audit:phase22b": "node --test tests/phase-2-2b-causal-experiments.test.mjs tests/phase-2-2b-multiyear-audit.test.mjs",
     "verify:e2e": "node scripts/verify-playwright.mjs",
-    "test:gemini-smoke": "node scripts/test-gemini-smoke.mjs"
+    "test:gemini-smoke": "node scripts/test-gemini-smoke.mjs",
+    "test:historical-provenance": "node --test tests/historical-testimony-provenance.test.mjs"
   }
 }
