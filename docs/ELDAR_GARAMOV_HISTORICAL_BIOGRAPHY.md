@@ -204,7 +204,7 @@ The young Grand Duke's false-accusation experience took place in this first peri
 
 The sources also establish a controlled frontier and the practical importance of the Great Garamov Survey. Pillars mark surveyed points; they are not an unbroken wall. Cairns supplement the legal course. The fourteen district sheets and three authenticated register copies permit the House, Domain Legal Archive and Royal Archives at Rimegard to compare records. A damaged stone or altered marker does not independently change the boundary. This was the system Roderan had taught Eldar to inspect and Elira had taught him to enforce lawfully.
 
-His economic and administrative work grew from that same principle. A store ledger had to reconcile with the grain physically present. A mine's output had to be balanced against timber, labour and safety. A road had to be maintained in the season when it could be repaired, not merely described as open in a summer record. Taxation and property rights were legal duties, not a blank licence for confiscation. Eldar's later granary reform and audit of the frontier belong to this tradition, even though their exact dates are not known.
+His economic and administrative work grew from that same principle. A store ledger had to reconcile with the grain physically present. A mine's output had to be balanced against timber, labour and safety. A road had to be maintained in the season when it could be repaired, not merely described as open in a summer record. Taxation and property rights were legal duties, not a blank licence for confiscation. Eldar's Granary Reform occurred at twenty-six and the Audit of the Hundred Pillars at twenty-three; their dates and policy boundaries are fixed in the Complete Life Chronology.
 
 # Part VII — The Lost Brotherhood and the decision to build beyond it
 
@@ -272,7 +272,7 @@ The recorded scar is the knowledge that a mathematically defensible choice can s
 
 At twenty-four, Eldar led the Black Banner in the defence of Widow's Notch. The nineteen-kilometre track had been legally condemned and sealed for generations. Widow's Notch Sealfort controlled the narrow rock throat beneath Widow's Wall, near Pillar P-116. A warning sequence sounded from Widow's Wall Tower and then broke off.
 
-Eldar moved quickly. Two Banner field companies deployed along the Crowglass approaches. The Sealfort's outer timber gate had been broken inward, and a disciplined hostile force was pressing up the stone stair toward the frontier register room. Fourteen Domain Wardens held the inner archway with broken pikes. The attackers ignored the strongbox and concentrated on the survey chests and signal room. Their motive appeared to concern the frontier records, but their identity remained unknown.
+Eldar moved quickly. Two Banner field companies deployed along the Crowglass approaches. The Sealfort's outer timber gate had been broken inward, and a disciplined hostile force was pressing up the stone stair toward the frontier register room. Fourteen Domain Wardens held the inner archway with broken pikes. The attackers ignored the strongbox and concentrated on the survey chests and signal room. The identity chain is now fixed: Captain Arven Dask (“Veyr”), Lieutenant Kerren Voss (“Salk”), and their sponsor Malvek Dast, an Ashen Frontier Prefect seeking to test Domain readiness and obtain frontier-register material. No order by the Ashen Emperor is established.
 
 Eldar's orders divided the defence by role. Aldwin formed an infantry wedge. Oswin Fletcher's archers took the high slate ledge. Kael moved toward the left parapet. Seraphine secured the rear cistern to prevent the roof being fired. The Wardens had to be brought out alive and the frontier register protected.
 
@@ -532,7 +532,7 @@ Across the biography, Eldar's philosophy is demonstrated through decisions rathe
 
 1. Preserve the established event outcomes, names and casualty figures. Frostgate Relief, Frostwall and Shaft Nine are three different incidents.
 2. Keep unnamed actors unnamed unless a future primary source explicitly identifies them. Never assign the ten formative betrayal episodes to Aliya, Serella, Cedric, Lucien or sworn Black Banner members by implication.
-3. Do not invent a birth date, a full Garamov genealogy, Vane Garamov's biography, a list of the seven champions, names for the three clans, the identity of the Sunken Barge's royal owner, or an exact date for unplaced feats.
+3. Do not contradict the authorially fixed birth date, direct Garamov genealogy, Vane biography, seven captains, three clans, King Rovan III's Sunken Barge, or age placements in the Complete Life Chronology. Do not add unsupported details beyond those decisions.
 4. Do not create a hidden sponsor for Widow's Notch. The attackers' affiliation remains unidentified.
 5. Do not present the Graveglass confession as proof that a poison plot was completed. The disclosure was incomplete.
 6. Do not turn Whisper in the Fog into a literal supernatural event. The world is non-supernatural.
@@ -554,7 +554,7 @@ The scenes are newly authored additions and the authorial resolution of 14 Decem
 
 The literary treatment translates the full set of named inspirations into original motifs: disciplined vigilance, practical survival, honour under pressure, identity after betrayal, the moral injury of war, the movement away from vengeance, compassion alongside accountability, bodily endurance, professional restraint, grief held beneath public duty and persistence without supernatural mechanisms. The inspiration names are not inserted into the fictional setting.
 
-No new birth date, birth emergency, named betrayer, secret sponsor, casualty total for an unplaced event, completed poison plot, personal captivity episode, family death, direct descendant, resurrection or magical ability is established. The campaign endpoint remains Campaign Day 1, age thirty-two, at Blackthorne Keep, before Eldar receives physical confirmation of Aldric III's death.
+The authorial amendment fixes the birth date and difficult but survivable birth, names the established betrayers and event actors, and resolves the sponsors listed in the Complete Life Chronology. No additional casualty totals, completed poison plot, personal captivity episode, family death, direct descendant, resurrection or magical ability is added. The campaign endpoint remains Campaign Day 1, age thirty-two, at Blackthorne Keep, before Eldar receives physical confirmation of Aldric III's death.
 
 
 ### Childhood scene supplement

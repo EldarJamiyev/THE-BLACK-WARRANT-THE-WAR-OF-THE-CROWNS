@@ -15,7 +15,7 @@ The chronicle covers childhood and family foundations, adolescence and the ten f
 ## Canon hierarchy
 
 1. ELDAR_GARAMOV_CANON.md is binding for Eldar's characterization, fixed chronology, relationships, injuries, outcomes and the non-supernatural boundary.
-2. docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md tracks what is established, expanded, partial or unresolved and maps every inspiration to original themes.
+2. docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md tracks the twenty-two-part narrative architecture, established canon and remaining scene-development work, and maps each inspiration to original themes.
 3. docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md is the source-aware twenty-two-movement companion chronicle.
 4. WORLD_ATLAS_SEVEN_EMPIRES.md governs geography, routes, institutions, borders, settlement names and material constraints.
 5. This directory carries literary scenes. It may add connective scenes where requested, but it may not silently override the sources above.
@@ -41,7 +41,7 @@ The chronicle covers childhood and family foundations, adolescence and the ten f
 
 The named inspirations are authorial reference points only. Translate their themes into Eldar's original life: disciplined vigilance, practical survival, principled duty, brotherhood, betrayal, moral injury, grief, accountability, restraint, endurance, love and leadership. Never import their characters, universes, plot events, dialogue or supernatural abilities.
 
-The full inspiration crosswalk and thematic register are maintained in the biographical epic register. The seven-movement chronicle is one substantial installment in a larger life story; it is not a claim that every year, every open record or all twenty-two planned movements are complete.
+The full inspiration crosswalk and thematic register are maintained in the biographical epic register. The seven-movement chronicle is one substantial installment in a larger life story. The biographical facts are closed through Campaign Day 1, while the remaining twenty-two-part manuscript still requires full literary drafting.
 
 
 ## Childhood companion interlude
@@ -53,7 +53,7 @@ The interlude gives the age-zero-to-fourteen sequence, including the fixed birth
 
 ## Named adversaries
 
-- [../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md](../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md) — authoritative identity register for newly named perpetrators, principal opponents, operational aliases, commercial paymasters and unresolved cases. The names are also inserted into the relevant scenes of the main chronicle.
+- [../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md](../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md) — authoritative identity register for named perpetrators, principal opponents, operational aliases, commercial paymasters and their evidentiary limits. The names are also inserted into the relevant scenes of the main chronicle.
 
 
 ## Completed authorial life chronology
