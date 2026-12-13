@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "phase": "2.3C",
+  "title": "Evidence Acquisition and Canon Adjudication",
+  "adjudicationStatus": "completed_current_submission_rejected",
+  "auditedRepository": "EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS",
+  "repositorySnapshot": {
+    "ref": "main",
+    "commit": "6709689643bac2735295eac1ab7b2e0bb371abcc",
+    "storyCardCount": 1000
+  },
+  "auditDate": "2026-12-13",
+  "scope": "Eight proposed deceased historical speakers in legacy archive sections 13-20. The audit separates identity, chronology, event/knowledge, death status, source provenance and exact quotation attribution.",
+  "outcome": {
+    "subjectsReviewed": 8,
+    "characterSubmissionsApproved": 0,
+    "characterSubmissionsRejected": 8,
+    "quotationSubmissionsApproved": 0,
+    "quotationSubmissionsRejected": 8,
+    "runtimePromotions": 0,
+    "storyCardChanges": 0,
+    "runtimeCanonChanges": 0
+  },
+  "evidenceGrades": {
+    "E0": "Proposal only; no independent record.",
+    "E1": "Secondary reference without an inspectable originating record.",
+    "E2": "Specific surviving record located, but authorship, date or integrity remains unverified.",
+    "E3": "Authenticated primary source with author/recorder, dating, provenance and integrity assessed.",
+    "E4": "E3 source independently corroborated, with contradictions assessed."
+  },
+  "decisionPolicy": {
+    "currentSubmissionVerdict": "rejected_current_submission",
+    "meaning": "The current character submission and current direct-quotation attribution are rejected from canon promotion. This is not a permanent prohibition on a future evidence-backed resubmission.",
+    "proposalMaterialsAreIndependentEvidence": false,
+    "exactEditorialTextCanAuthenticateHistoricalAttribution": false,
+    "characterAndQuotationDecisionsAreIndependent": true,
+    "minimumPromotionGrade": "E4",
+    "requiredGates": [
+      "unique identity",
+      "life/death status and defensible chronology",
+      "established relevant event",
+      "credible personal knowledge or traceable report",
+      "retrievable source artifact",
+      "author/recorder and dating",
+      "repository/collection locator",
+      "custody and integrity assessment",
+      "independent corroboration",
+      "continuity approval"
+    ],
+    "noFabricationRule": "Do not invent records, archive names, folios, dates, death causes, family ties, offices, battles, encounters, casualty figures or source custody details."
+  },
+  "sourceInventory": [
+    {
+      "id": "P23C-SRC-01",
+      "path": "docs/ELDAR_GARAMOV_HISTORICAL_TESTIMONY_SPEAKER_REGISTER.md",
+      "class": "proposal_register",
+      "finding": "Names, proposed roles, quotation prerequisites and proposed source forms. Editorial proposal only; not independent identity or death evidence.",
+      "primaryArtifactLocated": false
+    },
+    {
+      "id": "P23C-SRC-02",
+      "path": "docs/ELDAR_GARAMOV_TWENTY_TESTIMONIES_LEGACY_ARCHIVE.md",
+      "class": "editorial_quote_archive",
+      "finding": "Contains the exact eight proposed quotation strings under review and labels the figures/events as proposed. It verifies the editorial copy, not attribution to historical speakers.",
+      "primaryArtifactLocated": false
+    },
+    {
+      "id": "P23C-SRC-03",
+      "path": "docs/ELDAR_GARAMOV_HISTORICAL_TESTIMONY_CHRONOLOGY_PROVENANCE_MATRIX.md",
+      "class": "prior_phase_audit",
+      "finding": "Defines E0-E4 grades, canonical chronology constraints, identity collisions and minimum source fields. It is an audit/control document, not a primary source.",
+      "primaryArtifactLocated": false
+    },
+    {
+      "id": "P23C-SRC-04",
+      "path": "docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md",
+      "class": "canon_chronicle",
+      "finding": "Provides age-anchored chronology and the pre-war narrative endpoint. None of the eight exact names appears; it supplies no speaker life, encounter or quotation record.",
+      "primaryArtifactLocated": false
+    },
+    {
+      "id": "P23C-SRC-05",
+      "path": "docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md",
+      "class": "canon_evidence_ledger",
+      "finding": "Records unresolved chronology and identity questions and controls against filling evidentiary gaps with invented events. No one of the eight is established.",
+      "primaryArtifactLocated": false
+    },
+    {
+      "id": "P23C-SRC-06",
+      "path": "docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md",
+      "class": "canonical_identity_register",
+      "finding": "Lists established named adversaries and deliberately unresolved identities. None of the eight proposed speakers is established there.",
+      "primaryArtifactLocated": false
+    },
+    {
+      "id": "P23C-SRC-07",
+      "path": "ELDAR_GARAMOV_CANON.md",
+      "class": "binding_character_canon",
+      "finding": "Defines binding Eldar and setting canon. None of the eight proposed names appears.",
+      "primaryArtifactLocated": false
+    },
+    {
+      "id": "P23C-SRC-08",
+      "path": "WORLD_ATLAS_SEVEN_EMPIRES.md",
+      "class": "political_world_canon",
+      "finding": "Defines the seven-empires and High Throne framework. No Emperor Theron IV or eighth polity is established.",
+      "primaryArtifactLocated": false
+    },
+    {
+      "id": "P23C-SRC-09",
+      "path": "adventure-USN2mtkSgpdm-story-cards-548.json",
+      "class": "extended_story_card_registry",
+      "finding": "Parsed the current JSON array: exactly 1,000 entries. None of the eight exact proposed names appears.",
+      "primaryArtifactLocated": false
+    },
+    {
+      "id": "P23C-SRC-10",
+      "path": "game/canon-data.js",
+      "class": "structured_runtime_canon",
+      "finding": "No exact proposed speaker identity appears in the structured runtime canon.",
+      "primaryArtifactLocated": false
+    },
+    {
+      "id": "P23C-SRC-11",
+      "path": "game/political-registry.js",
+      "class": "structured_political_registry",
+      "finding": "No exact proposed speaker identity, office or polity entry appears in the structured political registry.",
+      "primaryArtifactLocated": false
+    }
+  ],
+  "subjects": [
+    {
+      "id": "ser-arcturus-blackthorne",
+      "name": "Ser Arcturus Blackthorne",
+      "proposalSection": "Legacy archive §13",
+      "proposedSourceForm": "Final knightly testament; successor, chapter archive, or household preservation is only a proposal, not an identified artifact.",
+      "identityAssessment": {
+        "result": "not_established",
+        "evidenceGrade": "E0",
+        "chronologyResult": "unresolved",
+        "findings": [
+          "The name and former-royal-champion role occur in proposal material only.",
+          "No character card, runtime canon record, political-registry entry, appointment, service roll, lifespan, death record, or archival locator was found in the audited canonical sources.",
+          "Blackthorne Keep and Blackthorne Ward are existing place references; neither establishes a Blackthorne dynasty, ownership, ancestry, or kinship."
+        ],
+        "chronologyFinding": "No birth/death period, royal appointment tenure, or dated encounter with Eldar is established. The proposed speaker cannot yet be placed on the age-anchored chronology.",
+        "collisionControl": "Blackthorne Keep / Blackthorne Ward; no house, kinship, office or ownership inference is permitted.",
+        "actualRecordArtifact": null
+      },
+      "characterDecision": "rejected_current_submission",
+      "quotationAssessment": {
+        "text": "I have crossed blades with men who could split shields, men who could break formations, and men whose names emptied entire taverns. But I have never witnessed a warrior combine strength, discipline and judgment as Eldar Garamov does. If the sword has a living master in this age, it is he.",
+        "textStatus": "exact_editorial_copy_matches_legacy_archive",
+        "historicalAttributionStatus": "not_authenticated",
+        "evidenceGrade": "E0",
+        "proposedSourceForm": "Final knightly testament; successor, chapter archive, or household preservation is only a proposal, not an identified artifact.",
+        "actualSourceArtifact": null,
+        "findings": [
+          "The exact wording is present in the editorial archive; this verifies the submitted text, not the historical attribution.",
+          "The first-person claim that the speaker crossed blades with and witnessed Eldar is unsupported by an encounter record or credible report.",
+          "The comparative martial judgment has no authenticated authorial testament or contemporaneous copy."
+        ]
+      },
+      "quotationDecision": "rejected_current_submission",
+      "characterReopeningRequirements": [
+        "A unique identity and a verifiable royal-champion appointment or service record tied to an existing crown.",
+        "A dated or defensibly bounded encounter record showing how the speaker observed Eldar.",
+        "An identified testament with author/recorder, date, repository and collection locator, original/copy status, integrity assessment, and custody chain.",
+        "Independent corroboration for identity, service and any material chronology claim."
+      ],
+      "quotationReopeningRequirements": [
+        "The exact passage in an authenticated testament or faithful contemporary copy, with folio/page/entry locator.",
+        "A verified authorial hand or recorder, dating basis, textual integrity and transmission history.",
+        "Evidence supporting the claimed firsthand encounter; otherwise the wording must be submitted as a clearly labelled later paraphrase, not a direct quotation."
+      ]
+    },
+    {
+      "id": "general-valerius-draven",
+      "name": "General Valerius Draven",
+      "proposalSection": "Legacy archive §14",
+      "proposedSourceForm": "Final military memoir or deposition; no memoir, deposition, service record or army-archive locator has been identified.",
+      "identityAssessment": {
+        "result": "not_established",
+        "evidenceGrade": "E0",
+        "chronologyResult": "unresolved",
+        "findings": [
+          "The general's identity, imperial commission, campaign service and death occur only in proposal material.",
+          "No character card, runtime record, political entry, service roll, command appointment, campaign order, battle ledger, memoir or deposition was found in the audited canonical sources.",
+          "The proposed nine-battle epithet is not a verified campaign statistic. Existing Kael Draven is a separate established commander; the shared surname does not establish kinship or institutional connection."
+        ],
+        "chronologyFinding": "No commission date, campaign sequence, encounter with Eldar, lifespan or death date is established. The proposed nine battles cannot be used to construct a chronology.",
+        "collisionControl": "Kael Draven is established; no family, command succession or shared biography may be inferred.",
+        "actualRecordArtifact": null
+      },
+      "characterDecision": "rejected_current_submission",
+      "quotationAssessment": {
+        "text": "I conquered territories. Eldar commands loyalty. I defeated armies. Eldar understands how to preserve the people who stand behind his banners. I once believed victory was the highest achievement of a commander. I was wrong.",
+        "textStatus": "exact_editorial_copy_matches_legacy_archive",
+        "historicalAttributionStatus": "not_authenticated",
+        "evidenceGrade": "E0",
+        "proposedSourceForm": "Final military memoir or deposition; no memoir, deposition, service record or army-archive locator has been identified.",
+        "actualSourceArtifact": null,
+        "findings": [
+          "The exact wording is present in the editorial archive only.",
+          "The first-person conquest and army-defeat claims lack named campaigns, dates, orders, independent battle records or an authenticated memoir.",
+          "The claimed comparison with Eldar lacks a documented occasion on which the speaker observed Eldar or received traceable records."
+        ]
+      },
+      "quotationDecision": "rejected_current_submission",
+      "characterReopeningRequirements": [
+        "A dated military commission/service record establishing the identity and office.",
+        "Primary campaign records for each claimed battle, with dates and a supported basis for the nine-battle epithet.",
+        "A defensible lifespan/death chronology and evidence of a credible route to observe Eldar.",
+        "An authenticated memoir/deposition with repository, author, date and custody chain, independently corroborated where possible."
+      ],
+      "quotationReopeningRequirements": [
+        "The original memoir/deposition or a faithful dated copy and exact passage locator.",
+        "Independent campaign evidence for the first-person claims.",
+        "A traceable observation or report connecting the speaker to the specific conduct attributed to Eldar."
+      ]
+    },
+    {
+      "id": "master-odran-seven-blades",
+      "name": "Master Odran of the Seven Blades",
+      "proposalSection": "Legacy archive §15",
+      "proposedSourceForm": "Philosophical testament or treatise; no manuscript, catalogue entry, named school or archive locator has been identified.",
+      "identityAssessment": {
+        "result": "not_established",
+        "evidenceGrade": "E0",
+        "chronologyResult": "unresolved",
+        "findings": [
+          "The proposed sword-philosopher is not an established character or institution in the audited canonical records.",
+          "Master Odran Voss is an established living spymaster and is explicitly distinct. The proposed identity has no independent birth/lifespan/death or biographical record.",
+          "The meaning of Seven Blades (school, institution, epithet or later label) is unresolved."
+        ],
+        "chronologyFinding": "No date for the proposed treatise, speaker's lifespan/death, meeting, demonstration or report about Eldar is established.",
+        "collisionControl": "Odran Voss remains living spymaster. No alias, shared biography, kinship, mentorship, succession, or death transfer is permitted.",
+        "actualRecordArtifact": null
+      },
+      "characterDecision": "rejected_current_submission",
+      "quotationAssessment": {
+        "text": "A thousand men may learn to swing a sword. A hundred may learn to master it. Perhaps ten may understand the art behind it. But the rarest warrior understands when the sword must remain sheathed. In Eldar, I recognize that rarest understanding.",
+        "textStatus": "exact_editorial_copy_matches_legacy_archive",
+        "historicalAttributionStatus": "not_authenticated",
+        "evidenceGrade": "E0",
+        "proposedSourceForm": "Philosophical testament or treatise; no manuscript, catalogue entry, named school or archive locator has been identified.",
+        "actualSourceArtifact": null,
+        "findings": [
+          "The exact aphorism appears in the editorial archive, not in an identified treatise.",
+          "No authorial manuscript, dated copy, textual tradition or credible encounter/report supporting the final assessment is identified.",
+          "The language must not be presented as a recovered historical quotation or as proof of mentorship."
+        ]
+      },
+      "quotationDecision": "rejected_current_submission",
+      "characterReopeningRequirements": [
+        "Independent identity evidence demonstrating a person distinct from Odran Voss.",
+        "A contemporaneous record explaining what Seven Blades denotes and whether it is a formal institution.",
+        "A dated biography/death record and a documented meeting, demonstration or credible report about Eldar.",
+        "A retrievable, authenticated treatise/testament with author, dating, repository, integrity and copy-history evidence."
+      ],
+      "quotationReopeningRequirements": [
+        "The exact passage in the authenticated treatise/testament, with original-language and translation details where relevant.",
+        "Authorial attribution and dating evidence, plus a credible basis for the assessment of Eldar.",
+        "A separate canon decision before any mentorship or institutional relationship is asserted."
+      ]
+    },
+    {
+      "id": "emperor-theron-iv",
+      "name": "Emperor Theron IV",
+      "proposalSection": "Legacy archive §16",
+      "proposedSourceForm": "Final royal declaration; no polity, regnal list, declaration, royal archive or source locator has been identified.",
+      "identityAssessment": {
+        "result": "not_established",
+        "evidenceGrade": "E0",
+        "chronologyResult": "unresolved",
+        "findings": [
+          "No emperor, reign, royal house, polity, regnal sequence, character card or death record by this identity is established in the audited canon.",
+          "The setting's Seven Empires and High Throne constitutional order are binding. The legacy archive's 'imperial coalition' and the speaker register's 'separate imperial polity or coalition' do not define a lawful identity.",
+          "Approval cannot silently create an eighth empire, a rival continental sovereign office or a parallel High Throne."
+        ],
+        "chronologyFinding": "No polity, title basis, reign dates, regnal sequence, diplomatic encounter, abdication/death status or age is established.",
+        "collisionControl": "Seven Empires / High Throne of All Crowns; no eighth empire or rival sovereign office may be introduced by this proposal.",
+        "actualRecordArtifact": null
+      },
+      "characterDecision": "rejected_current_submission",
+      "quotationAssessment": {
+        "text": "I once feared that a man like Eldar would bring every crown beneath his sword. Now I understand that the greater danger is a world without men capable of standing between tyranny and the innocent. Should he ever seek the High Throne, let his deeds be examined before his enemies are permitted to judge him.",
+        "textStatus": "exact_editorial_copy_matches_legacy_archive",
+        "historicalAttributionStatus": "not_authenticated",
+        "evidenceGrade": "E0",
+        "proposedSourceForm": "Final royal declaration; no polity, regnal list, declaration, royal archive or source locator has been identified.",
+        "actualSourceArtifact": null,
+        "findings": [
+          "The exact declaration text is present in the editorial archive only.",
+          "No royal declaration, authenticated copy, authorial record, dating evidence or diplomatic/political encounter is identified.",
+          "The final sentence is not evidence that Eldar sought, claimed or held the High Throne."
+        ]
+      },
+      "quotationDecision": "rejected_current_submission",
+      "characterReopeningRequirements": [
+        "A documented mapping to an existing lawful polity or an explicit separately reviewed world-canon decision that does not violate the Seven Empires invariant.",
+        "A verified title, regnal sequence, reign dates and source-backed death/status chronology.",
+        "An authenticated appointment/regnal record and a documented encounter or political event connecting the speaker to Eldar.",
+        "A retrievable royal declaration with archive locator, author/recorder, date, integrity and custody chain."
+      ],
+      "quotationReopeningRequirements": [
+        "The original declaration or faithful contemporary copy, exact passage and archival locator.",
+        "Authentication of speaker/title and date, plus evidence of the political encounter that grounds the change of view.",
+        "A claim-by-claim check ensuring the quote is not used to assert an unestablished High Throne ambition."
+      ]
+    },
+    {
+      "id": "lady-ysandra-veyne",
+      "name": "Lady Ysandra Veyne",
+      "proposalSection": "Legacy archive §17",
+      "proposedSourceForm": "Final campaign diary or dispatch archive; no diary, dispatch set, office record or repository locator has been identified.",
+      "identityAssessment": {
+        "result": "not_established",
+        "evidenceGrade": "E0",
+        "chronologyResult": "unresolved",
+        "findings": [
+          "No character card, runtime identity, political-registry record, office appointment, command roll, biography or death record for Ysandra is present in the audited canonical sources.",
+          "The Northern Marches and its Marquess/Elector office are established, but Ysandra's status within that structure is not.",
+          "Lucien Veyne is an established character; the shared surname does not establish kinship, house membership or a family branch."
+        ],
+        "chronologyFinding": "No office tenure, lifespan/death period, named campaign, diplomatic exchange or mutual-defence event is dated or placed relative to Eldar's chronology.",
+        "collisionControl": "Lucien Veyne remains distinct; surname similarity does not establish kinship, house membership or shared biography.",
+        "actualRecordArtifact": null
+      },
+      "characterDecision": "rejected_current_submission",
+      "quotationAssessment": {
+        "text": "I have watched men abandon their soldiers to save their reputations. I have watched nobles sacrifice entire villages to preserve their estates. Eldar is not beyond error, but I believe he understands something those men never did: a ruler's greatness is measured by the lives he considers worth protecting.",
+        "textStatus": "exact_editorial_copy_matches_legacy_archive",
+        "historicalAttributionStatus": "not_authenticated",
+        "evidenceGrade": "E0",
+        "proposedSourceForm": "Final campaign diary or dispatch archive; no diary, dispatch set, office record or repository locator has been identified.",
+        "actualSourceArtifact": null,
+        "findings": [
+          "The exact wording is present in the editorial archive only.",
+          "The claimed observations of abandoned soldiers and sacrificed villages have no named event, date, diary entry, dispatch or independent record.",
+          "The assessment of Eldar lacks an established campaign or documented contact."
+        ]
+      },
+      "quotationDecision": "rejected_current_submission",
+      "characterReopeningRequirements": [
+        "An appointment, muster or service record placing Ysandra within the existing Northern Marches jurisdiction.",
+        "A dated campaign/dispatch record establishing the events she claims to have observed and a credible connection to Eldar.",
+        "A lifespan/death record and independently authenticated diary/dispatch collection with archive locator and custody chain.",
+        "A separate, evidence-backed decision for any relationship to Lucien Veyne."
+      ],
+      "quotationReopeningRequirements": [
+        "The exact diary/dispatch text with author, date, recipient, repository and collection/folio locator.",
+        "Independent records for each material event referenced in the quotation.",
+        "Evidence that the final assessment of Eldar derives from personal observation or a traceable report."
+      ]
+    },
+    {
+      "id": "archhistorian-magnus-edevane",
+      "name": "Archhistorian Magnus Edevane",
+      "proposalSection": "Legacy archive §18",
+      "proposedSourceForm": "Final historical annotation or chronicle preface; no institution, office, chronicle, manuscript or catalogue entry has been identified.",
+      "identityAssessment": {
+        "result": "not_established",
+        "evidenceGrade": "E0",
+        "chronologyResult": "unresolved",
+        "findings": [
+          "No archhistorian identity, appointment, archive office, institutional affiliation, character card or death record appears in audited canonical sources.",
+          "Imperial chronicles are a proposed source concept, not an identified repository or an existing source collection."
+        ],
+        "chronologyFinding": "No office dates, lifespan/death period, chronicle production dates, manuscript chronology or access period is established.",
+        "collisionControl": "No identified archive or institution may be invented and then cited as if it were an existing record.",
+        "actualRecordArtifact": null
+      },
+      "characterDecision": "rejected_current_submission",
+      "quotationAssessment": {
+        "text": "I have recorded the rise and fall of dynasties, the ambitions of conquerors, and the promises of kings. History is merciless toward those who mistake power for greatness. Eldar Garamov may yet become one of its greatest names, but it will not be his victories alone that decide it. It will be what survives him.",
+        "textStatus": "exact_editorial_copy_matches_legacy_archive",
+        "historicalAttributionStatus": "not_authenticated",
+        "evidenceGrade": "E0",
+        "proposedSourceForm": "Final historical annotation or chronicle preface; no institution, office, chronicle, manuscript or catalogue entry has been identified.",
+        "actualSourceArtifact": null,
+        "findings": [
+          "The exact wording is present in the editorial archive only.",
+          "The first-person claim to have recorded dynastic history is unsupported by an identified chronicle, office, manuscript or archival appointment.",
+          "No authenticated annotation/preface or evidence that the writer could access the claims summarized in the text is identified."
+        ]
+      },
+      "quotationDecision": "rejected_current_submission",
+      "characterReopeningRequirements": [
+        "A named historical institution and a verifiable appointment/office record.",
+        "An identifiable chronicle title and extant manuscript/catalogue/folio record with authorial hand and dating method.",
+        "Evidence of the speaker's lifespan/death chronology and institutional access to the cited records.",
+        "A documented custody chain and independent authentication of the chronicle."
+      ],
+      "quotationReopeningRequirements": [
+        "The exact annotation/preface passage in an authenticated manuscript or faithful copy.",
+        "Authorial attribution, manuscript dating, copyist/translation history and textual-integrity assessment.",
+        "A claim-level knowledge audit showing that the source does not attribute impossible access to private events."
+      ]
+    },
+    {
+      "id": "kharzug-iron-wolf",
+      "name": "Kharzug the Iron Wolf",
+      "proposalSection": "Legacy archive §19",
+      "proposedSourceForm": "Final captivity statement, court entry or neutral-witness record; no conflict, custody record, deposition or archive locator has been identified.",
+      "identityAssessment": {
+        "result": "not_established",
+        "evidenceGrade": "E0",
+        "chronologyResult": "unresolved",
+        "findings": [
+          "No warlord identity, polity, conflict, command record, captivity record, legal disposition, character card or death record is established.",
+          "The epithet Iron Wolf is proposal text only; it does not establish an Ashen affiliation or any existing adversary relationship.",
+          "The phrase 'half my kingdom' implies sovereignty but identifies no realm or lawful title."
+        ],
+        "chronologyFinding": "No conflict date, defeat, captivity period, speaker lifespan/death period or chain from captivity to the proposed statement is established.",
+        "collisionControl": "No Ashen faction, existing adversary role, kingdom or additional conflict may be assigned from the epithet alone.",
+        "actualRecordArtifact": null
+      },
+      "characterDecision": "rejected_current_submission",
+      "quotationAssessment": {
+        "text": "I hated his banners. I despised his name. I would have given half my kingdom to see him defeated. Yet when my own men abandoned me, he offered me the dignity of facing my fate without begging. I die his enemy, but I will not die a liar: Eldar Garamov is a greater man than I ever was.",
+        "textStatus": "exact_editorial_copy_matches_legacy_archive",
+        "historicalAttributionStatus": "not_authenticated",
+        "evidenceGrade": "E0",
+        "proposedSourceForm": "Final captivity statement, court entry or neutral-witness record; no conflict, custody record, deposition or archive locator has been identified.",
+        "actualSourceArtifact": null,
+        "findings": [
+          "The exact wording is present in the editorial archive only.",
+          "The quote depends on multiple unestablished events: an adversarial campaign, Kharzug's defeat, abandonment by his troops, Eldar's act of mercy and a final statement before death.",
+          "No contemporaneous transcription, captor/recorder identity, court record, neutral witness or custody chain is identified."
+        ]
+      },
+      "quotationDecision": "rejected_current_submission",
+      "characterReopeningRequirements": [
+        "A unique identity and documented polity/command status, with no inferred faction.",
+        "An authoritative campaign record establishing the conflict, defeat and relative dates.",
+        "A captivity/disposition record and a defensible death/status chronology.",
+        "Independent identity corroboration and an authenticated record with a known recorder and custody chain."
+      ],
+      "quotationReopeningRequirements": [
+        "The final statement as transcribed by an identified contemporaneous recorder, with date and custody context.",
+        "Independent evidence for captivity, troop abandonment and the specific mercy event.",
+        "Clear separation of original transcription from later recollection or editorial reconstruction."
+      ]
+    },
+    {
+      "id": "captain-edric-thornwall",
+      "name": "Captain Edric Thornwall",
+      "proposalSection": "Legacy archive §20",
+      "proposedSourceForm": "Soldier's deposition or testimony later copied into the Chronicle of Fallen Names; no service roll, memorial entry or deposition has been identified.",
+      "identityAssessment": {
+        "result": "not_established",
+        "evidenceGrade": "E0",
+        "chronologyResult": "unresolved",
+        "findings": [
+          "No captain identity, muster/service entry, brother, village incident, relief ledger, character card or death record is established.",
+          "The Chronicle of Fallen Names is an established memorial record for known service and remembrance; it is not a universal archive that independently proves this proposed testimony.",
+          "The given name Edric must not be confused with Prince Edric Aldricson. The Thornwall spelling does not establish affiliation with the Thornwald Empire."
+        ],
+        "chronologyFinding": "No service dates, rank tenure, brother's death, village fire, relief event, lifespan or death chronology is established.",
+        "collisionControl": "Keep distinct from Prince Edric Aldricson; do not infer citizenship, service or allegiance from the Thornwald/Thornwall spelling.",
+        "actualRecordArtifact": null
+      },
+      "characterDecision": "rejected_current_submission",
+      "quotationAssessment": {
+        "text": "I was no lord, no champion, and no man whose name would ever be carved into a throne. I was simply a soldier. Yet the Grand Duke knew the names of men like me. When my brother fell, his family received protection. When my village burned, it received aid. If the great men of this world are measured by how they treat the smallest among them, then Eldar Garamov is greater than they can comprehend.",
+        "textStatus": "exact_editorial_copy_matches_legacy_archive",
+        "historicalAttributionStatus": "not_authenticated",
+        "evidenceGrade": "E0",
+        "proposedSourceForm": "Soldier's deposition or testimony later copied into the Chronicle of Fallen Names; no service roll, memorial entry or deposition has been identified.",
+        "actualSourceArtifact": null,
+        "findings": [
+          "The exact wording is present in the editorial archive only.",
+          "The quote contains several distinct factual claims: Edric's service and personal contact with Eldar, his brother's death, a village fire, and protection/aid to the family and village.",
+          "No muster/service entry, casualty or burial record, village incident record, household/treasury aid ledger or authenticated Chronicle of Fallen Names entry is identified."
+        ]
+      },
+      "quotationDecision": "rejected_current_submission",
+      "characterReopeningRequirements": [
+        "A service/muster entry establishing rank, unit, service period and unique identity.",
+        "A separate record identifying the brother and the relevant casualty/burial event.",
+        "A named village incident record and contemporaneous household/treasury relief record.",
+        "A defensible lifespan/death chronology and authenticated testimony with original/recorder and copy-history evidence."
+      ],
+      "quotationReopeningRequirements": [
+        "The original deposition or a demonstrably faithful copy, including the exact quote span and memorial-entry locator.",
+        "Independent service, casualty, village-incident and aid records for each factual claim.",
+        "Evidence of the speaker's personal contact with Eldar; do not convert general awareness into a firsthand claim."
+      ]
+    }
+  ]
+}
