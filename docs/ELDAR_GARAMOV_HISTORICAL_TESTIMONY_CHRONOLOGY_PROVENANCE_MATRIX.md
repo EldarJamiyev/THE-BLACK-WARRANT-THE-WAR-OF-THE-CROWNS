@@ -28,12 +28,13 @@ Accordingly:
 Use sources in this order when deciding whether a historical claim is canon:
 
 1. Binding canon and explicit project invariants.
-2. The original six-part, eighteen-chapter pre-war manuscript for events it actually depicts.
-3. The canonical biographical chronicle and its evidence ledger for age-anchored facts, unresolved chronology and continuity corrections.
-4. Existing character, political, institutional and location records, including the current Story Card export and runtime registries.
-5. The Twenty Testimonies archive and the Phase 2.3A speaker register as **proposal records only**. They identify desired narrative functions and unresolved requirements; they do not corroborate their own claims.
+2. Explicit authorial canon amendments, including the 14 December 2026 Complete Life Chronology, for facts deliberately established by the project owner.
+3. The original six-part, eighteen-chapter pre-war manuscript for the events it actually depicts.
+4. The canonical biographical chronicle and its evidence ledger for scene detail, chronology and continuity.
+5. Existing character, political, institutional and location records, including the current Story Card export and runtime registries.
+6. The Twenty Testimonies archive and the Phase 2.3A speaker register as **proposal records only**. They identify desired narrative functions and unresolved requirements; they do not corroborate their own claims.
 
-Where a proposed quotation conflicts with or exceeds an authoritative source, preserve the authoritative source and keep the quotation unresolved. Do not repair the conflict by silently adding a new event.
+Where a proposed quotation conflicts with or exceeds an authoritative source, preserve the authoritative fact and keep the quotation unresolved. An authorially invented fact may be canon for the fictional setting, but it is not an authenticated primary source and cannot validate a proposed historical quotation or prove that a speaker witnessed an event.
 
 ### 2.2 Evidence grades for future review
 
@@ -53,22 +54,22 @@ The following are the usable chronology constraints for any future testimony int
 
 | Eldar age / period | Established event or boundary | What the record permits |
 |---|---|---|
-| Birth | Eldar is born into House Garamov; exact date and circumstances are absent. | No speaker can be placed at the birth or assigned a relationship from this record. |
+| Birth | Eldar is born on the seventeenth day of First Thaw in the East Family Chamber at Blackthorne Keep after a difficult but survivable sixteen-hour labour. Dema Holl and Alwen Rusk attend. | Birth details are authorially fixed; this does not establish that any proposed testimony speaker attended or witnessed the event. |
 | 0–11 | Childhood at Blackthorne Keep; the age-twelve Frostgate Watershed lesson is the next fixed childhood anchor. | No unrecorded childhood witness or family link may be added. |
 | 12 | Roderan's winter inspection lesson at Frostgate Citadel. | Age-fixed event; no proposed historical speaker is recorded as present. |
 | 15–17 | The Trusted Friend, Mentor's Betrayal and Stolen Achievement. | Several actors intentionally remain unnamed. Do not assign any proposed speaker to these roles. |
 | 18 | Frostgate Relief; The Abandoned Promise follows the inquiry. | Age-fixed rescue and inquiry; no proposed speaker is recorded as witness or participant. |
 | 20 | Roderan dies after a northern outpost inspection; Eldar inherits. | Death cause is winter illness, not battlefield assassination. No proposed speaker may be made responsible or inserted as a witness without primary evidence. |
-| 21 | The Lost Brotherhood fractures. | Its membership and structure are unresolved; it is distinct from the mature Black Banner. |
-| 22 | The Family Disappointment. | The family member remains unidentified. No proposed speaker may be used to fill that identity. |
+| 21 | The Lost Brotherhood fractures. | Its complete eleven-person organising core is named in the Complete Life Chronology; it remains distinct from the mature Black Banner. No proposed historical speaker is placed in the group. |
+| 22 | The Family Disappointment and Black Banner founding. | The relative was Lord Corvin Garamov; Eldar gave up the Crown Northern Liaison opportunity and guaranteed 7,800 crowns after Corvin's quarry contract failed. The Banner was founded with approximately 600 volunteers. No proposed speaker is inserted into either event. |
 | Early twenties | Black Banner founding and early institutional development. | Period-only placement; no exact year-by-year intake curve. |
-| Pre-Banner | Siege of Frostwall. | Relative placement only; exact age and date are unknown. |
-| Unplaced | Culling of the First Cadre and several feats/traumas. | Outcomes may be referenced only as recorded; no exact order or date is supplied. |
+| 16 | Siege of Frostwall, before the Banner. | Eldar chose to reach the larger civilian settlement first and reached Frostwall Watch at dawn. Kharven Sorn was the raider field commander. No proposed testimony speaker is recorded as present. |
+| 23 | Culling of the First Cadre at Low Ash; Forty-League Winter March; Audit of the Hundred Pillars. | The five Culling participants and disciplinary outcomes are fixed in the Complete Life Chronology. No proposed testimony speaker is identified as a participant or witness. |
 | 24 | Widow's Notch defence. | Age-fixed. Eleven Bannermen were killed and twenty-two wounded; the Chronicle of Fallen Names preserved the dead. No proposed speaker is identified among the participants or record keepers. |
 | 26 | The Unforgiven Mistake. | Age-fixed; do not invent an associated witness or confession. |
-| 27 | Elira's final fever, The Unanswered Call and her death. | Age-fixed. The person who did not answer Eldar remains unidentified. |
-| 28 | Greybridge Supply Operation. | Age-fixed, four-day operation. The evidence identifies the commercial motive and Odran Voss's investigative role; it does not establish a hidden sponsor. |
-| 31 | Eldar marries Aliya Jamiyeva. | Age-fixed. No proposed speaker is recorded as an officiant, witness or relative. |
+| 27 | Elira's final fever, The Unanswered Call, her death and the Frostgate coalition parley. | The recipient was Ser Caldus Verne; the note failed to reach him because the East Ridge relay was snowbound. The later recovered note establishes no deliberate refusal. No proposed testimony speaker is added to the private event. |
+| 28 | Greybridge Supply Operation. | Age-fixed, four-day operation. The authorial biography identifies the commercial actors already recorded in the canon; this does not establish the presence of any proposed historical testimony speaker. |
+| 31 | Eldar marries Aliya Jamiyeva. | Age-fixed. Their first meeting occurred at age twenty-nine at Frostgate Outer Hall. No proposed speaker is recorded as an officiant, witness or relative. |
 | 32 | Campaign Day 1 · Late Autumn · 06:00 at Blackthorne Keep, before Eldar receives confirmation of Aldric III's death. | Hard narrative endpoint for the pre-war novel and biography. Do not move testimony scenes into the post-opening campaign and call them pre-war history. |
 
 **Chronology rule:** A proposed speaker who comments on Eldar's conduct must have been alive, informed and in a credible position to observe or receive reliable evidence of the relevant conduct. The speaker register currently proves none of those prerequisites for the eight proposed figures.

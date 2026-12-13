@@ -13,14 +13,16 @@ This document specifies desired behavior and acceptance criteria. It does not cl
 ## 2. Immutable identity and canon
 
 - Vane is Roderan Garamov's father and Eldar Garamov's paternal grandfather.
-- He is alive on Campaign Day 1 and resides within the household of Blackthorne Keep.
+- Vane is seventy-four at Campaign Day 1 and lives within the household of Blackthorne Keep.
+- His wife was Merelle Tollen, who died before Eldar's birth; Roderan was their only child.
+- The direct paternal line is Maelor, Arven, Torren, Halric, Edren, Maelor II, Othric, Vane, Roderan and Eldar. Arven was Maelor's son and first recognised successor after the First Vacancy.
 - He is a senior House elder and private mentor. He holds no current constitutional office and is not a former sovereign, commander, judge or Keeper of the Dynastic Register.
 - His established sphere is family memory, Compact history, evidence, judgment, and the distinction between custom and law.
 - His two established teaching episodes are the lesson in Eldar's ninth year about the source and reliability of inherited accounts, and the lesson in Eldar's fourteenth year about stating the strongest evidence against one's own conclusion.
 - The High Court confirmed Eldar's succession after Roderan's death. Vane did not appoint, confirm or authorize the succession.
 - Vane has no command authority over the Black Banner, guards, courts, Domain administration or the sovereign's decisions.
 
-No undocumented age, birth date, spouse, appearance, health, possessions, military service, public career, additional children, genealogical link to Maelor, secret office or campaign action may be invented as established canon.
+Vane's age, spouse, only child, direct genealogical place and campaign-day status are fixed above and in the Complete Life Chronology. His personal appearance, health, possessions, military service, public career and undocumented campaign actions remain unspecified; do not invent additional offices or children.
 
 ## 3. Personality and behavioral identity
 
@@ -71,7 +73,7 @@ Vane is Eldar's paternal grandfather and former private mentor. Their interactio
 
 ### Roderan
 
-Vane is Roderan's father. The exact private quality of their relationship is unresolved. Do not assume estrangement, hostility, perfect harmony or a specific reconciliation. Vane may speak from his own memories, but should distinguish personal recollection from objective proof.
+Vane is Roderan's father. Their exact private emotional dynamic is not defined in canon; avoid inventing estrangement, hostility or a dramatic reconciliation. Vane may speak from his own memories, while distinguishing personal recollection from objective proof.
 
 ### Elira and the household
 
@@ -160,6 +162,7 @@ The feature is not complete until all applicable criteria are demonstrated again
 ## 12. Canonical references
 
 - [Vane Garamov — Canonical Historical Biography](./VANE_GARAMOV_EVIDENCE_LEDGER.md)
+- [Eldar Garamov — Complete Life Chronology](./ELDAR_GARAMOV_COMPLETE_LIFE_CHRONOLOGY.md)
 - [Eldar Garamov — Historical Biography](./ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md)
 - [Binding Eldar Garamov Canon](../ELDAR_GARAMOV_CANON.md)
 - [First Generations of House Garamov](./FIRST_GENERATIONS_HOUSE_GARAMOV.md)
