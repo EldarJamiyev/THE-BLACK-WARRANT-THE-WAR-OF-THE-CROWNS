@@ -167,10 +167,12 @@ export function computeCurvedEdgeControlPoints(a, b, edge = {}) {
   const len = Math.max(1, Math.hypot(dx, dy));
   const nx = -dy / len;
   const ny = dx / len;
-  // Phase 4.5 Bezier Clamp: strictly bound perpendicular offset <= 0.14 * chordLength so dense roads never overshoot or loop
-  const maxPerp = len * 0.14;
-  const rawBend = Number.isFinite(Number(edge.curveBend)) ? Number(edge.curveBend) : 0.11;
-  const bend = Math.max(-0.14, Math.min(0.14, rawBend));
+  const isWater = edge?.tier === 'sea' || edge?.tier === 'river';
+  // Phase 4.5 Bezier Clamp: strictly bound land-road perpendicular offset <= 0.14 * chordLength so dense roads never overshoot or loop,
+  // while preserving explicit coastal-clearance bends on sea/river routes.
+  const maxPerp = isWater ? len * 0.45 : len * 0.14;
+  const rawBend = Number.isFinite(Number(edge.curveBend)) ? Number(edge.curveBend) : (isWater ? 0.18 : 0.11);
+  const bend = isWater ? rawBend : Math.max(-0.14, Math.min(0.14, rawBend));
   const offset = Math.max(-maxPerp, Math.min(maxPerp, len * bend));
 
   const cp1 = {
@@ -183,7 +185,6 @@ export function computeCurvedEdgeControlPoints(a, b, edge = {}) {
   };
 
   // Highland / Mountain Contour Deflection for land roads: nudge control points down-gradient toward saddles
-  const isWater = edge?.tier === 'sea' || edge?.tier === 'river';
   if (!isWater && len >= 90) {
     const probeStep = Math.min(90, Math.max(28, len * 0.12));
     const maxShift = Math.min(80, maxPerp * 0.65);

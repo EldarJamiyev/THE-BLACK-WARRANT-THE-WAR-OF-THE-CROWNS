@@ -1,0 +1,26 @@
+{
+  "name": "The Black Warrant: The War of the Crowns",
+  "short_name": "Black Warrant",
+  "description": "Zero-dependency Pure-2D medieval political strategy RPG and living world simulation for House Garamov.",
+  "start_url": "./game.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "categories": ["games", "strategy", "role-playing"],
+  "icons": [
+    {
+      "src": "./assets/banners/thumb/garamov_domain.webp",
+      "sizes": "256x256",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/art/characters/eldar-garamov.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

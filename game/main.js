@@ -3662,3 +3662,23 @@ class BlackWarrantApp {
 
 window.__BLACK_WARRANT_APP__ = new BlackWarrantApp();
 window.blackWarrantApp = window.__BLACK_WARRANT_APP__;
+
+// Phase 5.0 Offline-First PWA Service Worker Registration (skipped cleanly in ?automation=1 / ?nosw=1)
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+  const sp = new URLSearchParams(window.location.search || '');
+  if (sp.get('automation') !== '1' && sp.get('nosw') !== '1') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              window.__BLACK_WARRANT_APP__?.showFeedback?.('New Chronicle Build Available — Reload to update offline cache.');
+            }
+          });
+        });
+      }).catch(() => {});
+    });
+  }
+}

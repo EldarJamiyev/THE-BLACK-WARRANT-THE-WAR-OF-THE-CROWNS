@@ -1,0 +1,85 @@
+/**
+ * Phase 5.0 Offline-First Tiered Service Worker (sw.js)
+ *
+ * Caching Policy:
+ *   - Network-Only (NEVER cached): /api/* (cognitive AI, TTS, loopback sim bridge)
+ *   - Precache (Install): game.html, game/game.css, manifest.webmanifest, Tier 0 boot SFX (48.3 KB)
+ *   - Network-First: game.html, game/*.js, game/*.css (fresh code online, seamless offline fallback)
+ *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
+ */
+
+const CACHE_VERSION = 'bw-gold-v5.0.0';
+const PRECACHE_URLS = [
+  './game.html',
+  './game/game.css',
+  './manifest.webmanifest',
+  './assets/audio/sfx/wax-seal.mp3',
+  './assets/audio/sfx/parchment-unfold.mp3',
+  './assets/audio/sfx/war-horn.mp3',
+  './assets/audio/sfx/marching-hooves.mp3',
+  './assets/audio/sfx/crossbow-volley.mp3',
+  './assets/audio/sfx/shieldwall-clash.mp3'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_VERSION)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+      .catch(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  // STRICT NETWORK-ONLY: Never cache /api/* responses or credentials
+  if (url.pathname.startsWith('/api/')) {
+    return;
+  }
+
+  // Network-First for HTML & ES6 application code
+  const isCodeOrHtml = url.pathname.endsWith('.html') || url.pathname.endsWith('.js') || url.pathname.endsWith('.css');
+  if (isCodeOrHtml) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_VERSION).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // Stale-While-Revalidate for Pure-2D art, WebP thumbs, seats, battlefields & audio
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      const networkFetch = fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_VERSION).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || networkFetch;
+    })
+  );
+});

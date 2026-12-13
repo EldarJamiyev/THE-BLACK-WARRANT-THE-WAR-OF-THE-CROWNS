@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
+import { auditMissingKeys } from '../game/i18n.js';
 
 const errors = [];
 const pass = (msg) => console.log(`✓ ${msg}`);
@@ -83,8 +84,34 @@ if (artExt.settlementCoverage?.illustratedCanonicalSettlements === 120) pass('Ca
 else fail('Canonical settlement art coverage is below 120/120.');
 
 const seats = JSON.parse(fs.readFileSync('assets/sprites/seats/manifest.json', 'utf8'));
-if (Object.keys(seats.seats || {}).length === 13) pass('Blender 5.3 bespoke named seat miniatures: 13/13 verified.');
-else fail('Expected 13 bespoke named seat miniatures.');
+if (Object.keys(seats.seats || {}).length === 13 && seats.resolutionPx === 512) pass('Blender 5.3 512px WebP named seat miniatures: 13/13 verified.');
+else fail('Expected 13 bespoke 512px WebP named seat miniatures.');
+
+if (Object.keys(seats.winterSeats || {}).length === 5) pass('Blender 5.3 northern winter snow-cap seats: 5/5 verified.');
+else fail('Expected 5 northern winter snow-cap seat variants.');
+
+const thumbCov = artExt.portraitThumbCoverage || {};
+if (thumbCov.totalWebpThumbsCovered === 106 && thumbCov.totalCanonicalCharacterPortraits === 106) {
+  pass('Canonical character portrait WebP thumbs: 106/106 verified (58 legacy + 48 extended).');
+} else {
+  fail(`Expected 106/106 canonical portrait WebP thumbs, found ${thumbCov.totalWebpThumbsCovered || 0}.`);
+}
+
+const i18nAudit = auditMissingKeys();
+if (i18nAudit.ok) pass(`i18n v2 completeness verified: 0 missing keys across all locales (${i18nAudit.checkedKeys} keys).`);
+else fail(`Missing i18n keys detected: ${JSON.stringify(i18nAudit.missingByLocale)}`);
+
+if (fs.existsSync('manifest.webmanifest') && fs.existsSync('sw.js')) {
+  const manifestJson = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
+  const swTxt = fs.readFileSync('sw.js', 'utf8');
+  if (manifestJson.display === 'standalone' && swTxt.includes("url.pathname.startsWith('/api/')")) {
+    pass('Offline-First PWA shell verified (manifest.webmanifest + tiered sw.js with /api/ network-only guard).');
+  } else {
+    fail('PWA manifest.webmanifest or sw.js /api/ network-only guard incomplete.');
+  }
+} else {
+  fail('Missing manifest.webmanifest or sw.js for Offline-First PWA.');
+}
 
 const bfs = JSON.parse(fs.readFileSync('assets/battlefields/manifest.json', 'utf8'));
 if (Object.keys(bfs.battlefields || {}).length === 7) pass('Blender 5.3 2K tactical battlefields: 7/7 verified.');
@@ -110,4 +137,4 @@ if (errors.length > 0) {
   console.error(`\nRelease preflight FAILED with ${errors.length} error(s).`);
   process.exit(1);
 }
-console.log('\n✓ Phase 4.0 Release Preflight Gate PASSED (all invariants green).');
+console.log('\n✓ Phase 5.0 Gold Master Release Preflight Gate PASSED (all invariants green).');
