@@ -326,3 +326,111 @@ a:focus-visible {
     top: 0 !important;
   }
 }
+
+/* ==========================================================================
+ * Phase 6.3 — Wood-and-Brass Labeled Left Statecraft Sidebar
+ * Matches `sidebar sections only.jpeg` on wide desktop (>= 1360px) while
+ * cleanly preserving compact icon rail on <= 1359px & Mobile (0 overlap!).
+ * ========================================================================== */
+.left-statecraft-rail {
+  background: var(--oak-surface-grad) !important;
+  border-right: 1.5px solid var(--brass-dark) !important;
+  box-shadow: var(--oak-bevel-shadow) !important;
+}
+
+.rail-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #2d231a 0%, #19130d 100%);
+  border: 1px solid rgba(196, 155, 78, 0.34);
+  color: var(--brass-bright);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.rail-btn-copy,
+.rail-wax-seal {
+  display: none;
+}
+
+@media (min-width: 1360px) {
+  .left-statecraft-rail {
+    width: 196px !important;
+    padding: 6px 6px 8px !important;
+    bottom: 84px !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+    gap: 4px !important;
+  }
+
+  .left-statecraft-rail .rail-btn {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 40px !important;
+    padding: 5px 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    text-align: left !important;
+    border-radius: 5px !important;
+    background: linear-gradient(180deg, #2a2017 0%, #1d1610 100%) !important;
+    border: 1px solid rgba(196, 155, 78, 0.24) !important;
+  }
+
+  .left-statecraft-rail .rail-btn.active {
+    background: linear-gradient(90deg, #5e441c 0%, #3a2912 72%, #2b1e0e 100%) !important;
+    border-color: var(--brass-bright) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 232, 168, 0.32), 0 0 10px rgba(201, 162, 85, 0.22) !important;
+  }
+
+  .rail-btn-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    line-height: 1.15;
+  }
+
+  .rail-btn-title {
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+  }
+
+  .left-statecraft-rail .rail-btn.active .rail-btn-title {
+    color: #fff2ce;
+  }
+
+  .rail-btn-sub {
+    font-family: var(--font-prose);
+    font-size: 10px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rail-wax-seal {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    font-size: 9px;
+    margin-left: auto;
+  }
+
+  .statecraft-drawer {
+    left: 202px !important;
+  }
+}
+

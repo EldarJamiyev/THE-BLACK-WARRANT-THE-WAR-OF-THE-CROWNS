@@ -1191,32 +1191,111 @@ export class WorldMapRenderer {
       }
       ctx.stroke();
 
-      // Engraved Royal Parchment Windrose Rhumb-Line Rays across open seas
-      if (isParchment) {
-        const roseCenters = [
-          { x: 1680, y: 6320, r: 2400 },
-          { x: 14780, y: 2040, r: 2200 },
-          { x: 8420, y: 7420, r: 1950 }
+      // Engraved Royal Parchment & Nautical Windrose Rhumb-Line Rays across open seas
+      const roseCenters = [
+        { x: 1680, y: 6320, r: 2400 },
+        { x: 14780, y: 2040, r: 2200 },
+        { x: 8420, y: 7420, r: 1950 }
+      ];
+      ctx.save();
+      ctx.strokeStyle = isParchment ? 'rgba(72, 54, 34, 0.16)' : 'rgba(214, 194, 146, 0.09)';
+      ctx.lineWidth = 0.95 / this.scale;
+      for (let rci = 0; rci < roseCenters.length; rci++) {
+        const rc = roseCenters[rci];
+        if (rc.x + rc.r < minWX || rc.x - rc.r > maxWX || rc.y + rc.r < minWY || rc.y - rc.r > maxWY) continue;
+        ctx.beginPath();
+        for (let ray = 0; ray < 16; ray++) {
+          const ang = (ray / 16) * Math.PI * 2;
+          ctx.moveTo(rc.x, rc.y);
+          ctx.lineTo(rc.x + Math.cos(ang) * rc.r, rc.y + Math.sin(ang) * rc.r);
+        }
+        ctx.stroke();
+        const medR = 76 / Math.max(0.22, this.scale * 2.2);
+        ctx.beginPath();
+        ctx.arc(rc.x, rc.y, medR, 0, Math.PI * 2);
+        ctx.arc(rc.x, rc.y, medR * 0.56, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Phase 6.2 Hand-Inked Maritime Cartographic Vignettes (Sailing Caravels & Northern Sea Serpent)
+      if (tier === 1 && (this.graphicsProfile?.id || 'balanced') !== 'low') {
+        const ships = [
+          { x: 3580, y: 1280, dir: 1, s: 1.0 },
+          { x: 2480, y: 6950, dir: 1, s: 1.05 },
+          { x: 12860, y: 6920, dir: -1, s: 0.98 },
+          { x: 13880, y: 2880, dir: -1, s: 0.92 }
         ];
         ctx.save();
-        ctx.strokeStyle = 'rgba(72, 54, 34, 0.15)';
-        ctx.lineWidth = 0.9 / this.scale;
-        for (let rci = 0; rci < roseCenters.length; rci++) {
-          const rc = roseCenters[rci];
-          if (rc.x + rc.r < minWX || rc.x - rc.r > maxWX || rc.y + rc.r < minWY || rc.y - rc.r > maxWY) continue;
+        for (const sh of ships) {
+          if (sh.x < minWX - 200 || sh.x > maxWX + 200 || sh.y < minWY - 200 || sh.y > maxWY + 200) continue;
+          const sc = (18 * sh.s) / this.scale;
+          const bob = Math.sin(this.animTime * 1.1 + sh.x * 0.01) * (1.2 / this.scale);
+          ctx.save();
+          ctx.translate(sh.x, sh.y + bob);
+          ctx.scale(sh.dir, 1);
+          // Sea wake ripples
+          ctx.strokeStyle = isParchment ? 'rgba(62, 50, 34, 0.34)' : 'rgba(180, 214, 228, 0.28)';
+          ctx.lineWidth = 1.2 / this.scale;
           ctx.beginPath();
-          for (let ray = 0; ray < 16; ray++) {
-            const ang = (ray / 16) * Math.PI * 2;
-            ctx.moveTo(rc.x, rc.y);
-            ctx.lineTo(rc.x + Math.cos(ang) * rc.r, rc.y + Math.sin(ang) * rc.r);
-          }
+          ctx.moveTo(-sc * 1.35, sc * 0.45);
+          ctx.quadraticCurveTo(0, sc * 0.68, sc * 1.35, sc * 0.45);
           ctx.stroke();
-          // Small engraved windrose medallion at hub
-          const medR = 76 / Math.max(0.22, this.scale * 2.2);
+          // Oak hull
+          ctx.fillStyle = '#5a3a22';
+          ctx.strokeStyle = '#1b120b';
+          ctx.lineWidth = 1.2 / this.scale;
           ctx.beginPath();
-          ctx.arc(rc.x, rc.y, medR, 0, Math.PI * 2);
-          ctx.arc(rc.x, rc.y, medR * 0.56, 0, Math.PI * 2);
+          ctx.moveTo(-sc * 0.95, 0);
+          ctx.lineTo(sc * 1.0, -sc * 0.12);
+          ctx.lineTo(sc * 0.68, sc * 0.42);
+          ctx.lineTo(-sc * 0.65, sc * 0.42);
+          ctx.closePath();
+          ctx.fill();
           ctx.stroke();
+          // Billowing parchment square sail
+          ctx.fillStyle = '#e8d7b2';
+          ctx.beginPath();
+          ctx.moveTo(-sc * 0.2, -sc * 1.05);
+          ctx.quadraticCurveTo(sc * 0.68, -sc * 0.62, sc * 0.45, -sc * 0.08);
+          ctx.lineTo(-sc * 0.42, -sc * 0.08);
+          ctx.quadraticCurveTo(-sc * 0.12, -sc * 0.58, -sc * 0.2, -sc * 1.05);
+          ctx.fill();
+          ctx.stroke();
+          // Mast & crimson pennant
+          ctx.beginPath();
+          ctx.moveTo(-sc * 0.05, 0);
+          ctx.lineTo(-sc * 0.05, -sc * 1.28);
+          ctx.stroke();
+          ctx.fillStyle = '#992427';
+          ctx.beginPath();
+          ctx.moveTo(-sc * 0.05, -sc * 1.28);
+          ctx.lineTo(sc * 0.42, -sc * 1.18);
+          ctx.lineTo(-sc * 0.05, -sc * 1.08);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+        // Decorative cartographic sea-serpent engraving in far northern open ocean
+        const sx = 9480;
+        const sy = 1040;
+        if (sx >= minWX - 300 && sx <= maxWX + 300 && sy >= minWY - 300 && sy <= maxWY + 300) {
+          const u = 16 / this.scale;
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.strokeStyle = isParchment ? 'rgba(54, 42, 28, 0.45)' : 'rgba(202, 214, 216, 0.36)';
+          ctx.fillStyle = isParchment ? 'rgba(92, 74, 52, 0.28)' : 'rgba(84, 110, 118, 0.42)';
+          ctx.lineWidth = 1.4 / this.scale;
+          ctx.beginPath();
+          ctx.moveTo(-u * 2.1, u * 0.2);
+          ctx.bezierCurveTo(-u * 1.4, -u * 1.1, -u * 0.6, u * 0.7, 0, -u * 0.45);
+          ctx.bezierCurveTo(u * 0.65, -u * 1.25, u * 1.3, u * 0.55, u * 2.1, -u * 0.1);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(-u * 1.9, -u * 0.15, u * 0.36, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
         }
         ctx.restore();
       }
@@ -2106,11 +2185,11 @@ export class WorldMapRenderer {
           });
 
           ctx.save();
-          ctx.fillStyle = isParchment ? 'rgba(240, 229, 198, 0.90)' : 'rgba(11, 14, 20, 0.86)';
-          ctx.strokeStyle = isSelected ? '#f7e1a0' : (pol.border || pol.color || '#8c7444');
-          ctx.lineWidth = (isSelected ? 1.6 : 1.0) / this.scale;
+          ctx.fillStyle = isParchment ? 'rgba(241, 229, 198, 0.94)' : 'rgba(26, 20, 14, 0.93)';
+          ctx.strokeStyle = isSelected ? '#f7e1a0' : (s.id === 'blackthorne_keep' || s.tier === 'capital' ? 'rgba(224, 190, 116, 0.85)' : (pol.border || pol.color || '#8f6c30'));
+          ctx.lineWidth = (isSelected || s.tier === 'capital' ? 1.5 : 1.05) / this.scale;
           ctx.beginPath();
-          ctx.roundRect(rx, ry, boxW, boxH, 3 / this.scale);
+          ctx.roundRect(rx, ry, boxW, boxH, 2.5 / this.scale);
           ctx.fill();
           ctx.stroke();
 

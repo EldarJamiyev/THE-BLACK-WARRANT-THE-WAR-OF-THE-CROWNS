@@ -45,6 +45,20 @@ export function renderLeftRailHTML(sim, activeDrawerId = null) {
     intrigue: activeHooks,
     diplomacy: unreadAlerts > 0 ? unreadAlerts : 0
   };
+  const railSubtitles = {
+    court: 'Briefing & Council',
+    realm: 'Laws & Compact',
+    dynasty: 'House & Regency',
+    diplomacy: `${sim?.getElectorSupportCount?.() ?? 1}/7 Electors`,
+    pops: 'Census: 31,600',
+    budget: 'Treasury & Mint',
+    production: '36 Commodities',
+    trade: 'Grain & Convoys',
+    construction: 'Works & Forts',
+    intrigue: 'Ciphers & Watch',
+    military: `${s.logistics?.blackBanner?.mobilizedStrength ?? 200}/1,000 Sworn`,
+    chronicle: 'Annals & Cards'
+  };
   let lastGroup = null;
   return LEFT_DRAWERS.map(d => {
     const divider = (lastGroup && lastGroup !== d.group)
@@ -53,10 +67,19 @@ export function renderLeftRailHTML(sim, activeDrawerId = null) {
     lastGroup = d.group;
     const b = badges[d.id];
     const badgeHtml = b ? `<span class="rail-badge">${esc(b)}</span>` : '';
+    const isActive = activeDrawerId === d.id;
     const localizedLabel = t(`ui.drawer.${d.id}`, null, d.label);
+    const shortTitle = localizedLabel.split('(')[0].trim();
+    const sub = railSubtitles[d.id] || '';
     return `${divider}
-      <button type="button" class="rail-btn ${activeDrawerId === d.id ? 'active' : ''}" data-drawer="${d.id}" data-bw-id="drawer-btn-${d.id}" data-testid="drawer-btn-${d.id}" data-group="${esc(d.group)}" data-tooltip="${esc(localizedLabel)} (${esc(d.hotkey)})" title="${esc(localizedLabel)} (${esc(d.hotkey)})" aria-label="${esc(localizedLabel)}">
-        ${d.icon}${badgeHtml}
+      <button type="button" class="rail-btn ${isActive ? 'active' : ''}" data-drawer="${d.id}" data-bw-id="drawer-btn-${d.id}" data-testid="drawer-btn-${d.id}" data-group="${esc(d.group)}" data-tooltip="${esc(localizedLabel)} (${esc(d.hotkey)})" title="${esc(localizedLabel)} (${esc(d.hotkey)})" aria-label="${esc(localizedLabel)}">
+        <span class="rail-btn-icon" aria-hidden="true">${d.icon}</span>
+        <span class="rail-btn-copy">
+          <span class="rail-btn-title">${esc(shortTitle)}</span>
+          ${sub ? `<span class="rail-btn-sub">${esc(sub)}</span>` : ''}
+        </span>
+        ${isActive ? '<span class="artisan-wax-seal rail-wax-seal" aria-hidden="true">✦</span>' : ''}
+        ${badgeHtml}
       </button>
     `;
   }).join('');
