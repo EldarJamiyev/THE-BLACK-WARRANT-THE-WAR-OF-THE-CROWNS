@@ -148,7 +148,7 @@ export const ELDAR_CHARACTER_MATRIX = Object.freeze({
   relics: 'The ancestral Garamov Signet Ring; Nightfall Greatsword; The First Compact Scroll.',
   rivals: 'Vhalzareth, Marshal Severan Korr, Duke Roderic Vael.',
   scars: 'Right shoulder bone ache after Widow’s Notch; scarred forearms from fever purges; lung sensitivity from Shaft Nine.',
-  mentors: 'Grandfather Vane Garamov; Master Armorer Thorgar.',
+  mentors: 'Grandfather Vane Garamov (paternal grandfather; living House elder and mentor in family memory, Compact history, evidence and judgment); Master Armorer Thorgar.',
   allies: 'Aliya Jamiyeva, Cedric Ravenshield, Serella, Aldwin Crowe.',
   enemies: 'Emperor Darius Varkhan, Master Severic Nhal, Veyra Sorn.',
   secrets: 'The hidden vault beneath the Map-Vault containing the true lineage records of the Ashen Crown.',
