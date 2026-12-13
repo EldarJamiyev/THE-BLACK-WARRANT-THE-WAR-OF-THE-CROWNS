@@ -6,7 +6,7 @@
 **Chronological endpoint:** The established pre-campaign identity of Eldar Garamov; the campaign itself remains open.  
 **Narrative rule:** Eldar is a mortal, non-magical human being whose presence and capabilities stand at the absolute peak of human potential. The story may be severe, but it may not make him supernatural, omniscient, immortal, or immune to consequence.
 
-This chronicle is written for Eldar's lifetime. It does not insert him into the ancient-era narrative of Part I, Chapter I. It dramatizes established events and adds connective scenes in the places where the project explicitly calls for childhood and relationship development. An age is stated only where the canon fixes one. The Siege of Frostwall, the Culling of the First Cadre, the Winter of the Sealed Granary, the Execution of the Boy-Scout, Collapse of Shaft Nine, Fever at the Timberline and Confessor of Graveglass remain unplaced in the chronology.
+This chronicle is written for Eldar's lifetime. It does not insert him into the ancient-era narrative of Part I, Chapter I. It dramatizes established events and adds connective scenes in the places where the project explicitly calls for childhood and relationship development. An age is stated only where the canon fixes one. The authorial amendment fixes Siege of Frostwall at age sixteen, Culling at twenty-three, Sealed Granary at twenty-five, Boy-Scout case at Eldar's age twenty-four, Shaft Nine at twenty-six, Fever at the Timberline at twenty-nine and Confessor of Graveglass at thirty. Their identities and causes are in the Complete Life Chronology.
 
 ---
 
@@ -300,7 +300,7 @@ Rain had made the stone stair wet and treacherous. The narrowness of the route p
 
 The right shoulder did not become an inconvenience that vanished when the next order was spoken. He carried the pain as he kept the stair-lip until the wounded Wardens and the sealed register cleared the rear postern. The work after the fighting would be different: blood to be cleaned, names entered, wounded placed in care and families told what had happened.
 
-The attackers broke contact without leaving a banner, royal mark or imperial insignia. The names “Veyr” and “Salk” were recorded as field aliases in Odran Voss's disputed investigation. Their legal identities, wider affiliation and sponsor remained unknown. No sponsor was established. The record does not authorize the story to assign the attack to the Veiled Court, a claimant, a current empire or remnants of the ancient Ashen Host.
+The attackers broke contact without leaving a banner, royal mark or imperial insignia. The field aliases are now authorially resolved: “Veyr” was Captain Arven Dask, “Salk” was Lieutenant Kerren Voss, and their sponsor was Ashen Frontier Prefect Malvek Dast. No order by the Ashen Emperor is established; no other hidden sponsor or affiliation is implied.
 
 The cost was fixed: eleven Bannermen killed, twenty-two wounded and fourteen Domain Wardens rescued. Eldar was treated by Mistress Elowen in Blackthorne's infirmary. The Chronicle of Fallen Names preserved the dead. Their families were not reduced to an entry in a military ledger. The wounded required treatment, time, reassignment and continuing obligation. The Banner had lost men whose experience could not be replaced by opening a recruitment ledger.
 

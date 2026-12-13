@@ -302,7 +302,7 @@ export const ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT = [
   'FOOD AND DRINK PREFERENCES:',
   ...ELDAR_MEALS_AND_DRINKS.meals.map(item => `${item.name}: ${item.description}`),
   ...ELDAR_MEALS_AND_DRINKS.drinks.map(item => `${item.name}: ${item.description}`),
-  'STRICT KNOWLEDGE AND CONTINUITY BOUNDARY: These are authorial canon facts, not universal NPC knowledge. Each NPC may use only facts available through direct witness, credible testimony, documented records or the NPC’s own memories and verified epistemic state. Private betrayals, family matters, unanswered calls and subjective scars must never be treated as automatically public. Undated feats and traumas remain undated. Do not invent birth facts, ancestor biographies, instructor identities, dates, campaign participants, enemy sponsors, legal identities, or explanations for unresolved mysteries.',
+  'STRICT KNOWLEDGE AND CONTINUITY BOUNDARY: These are authorial canon facts, not universal NPC knowledge. Each NPC may use only facts available through direct witness, credible testimony, documented records or the NPC’s own memories and verified epistemic state. Private betrayals, family matters, the Unanswered Call and subjective scars are not automatically public. All pre-campaign feats, traumas, identities and age placements are resolved in the Complete Life Chronology. Do not add perpetrators, sponsors, legal identities, casualties or motives beyond those fixed records; do not predetermine player choices after Campaign Day 1.',
   'The recorded personal capability ceiling does not grant automatic mastery-tree unlocks, unlimited troops, immunity to injury, freedom from fatigue, guaranteed victory, or exemption from supply, transport, time, weather, law or political legitimacy.'
 ].join(' ');
 
@@ -316,7 +316,7 @@ export const ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT = [
   'Eldar was raised at Blackthorne Keep by Grand Duke Roderan Garamov and Duchess Elira Garamov. His education included the obligations of frontier stewardship, law, petitions, accounts, military command, arms, riding and logistics.',
   'Publicly recorded milestones: age 18 Frostgate Relief, which saved forty-two miners and travellers at the cost of two escort deaths and seven wounded; age 20 succession after Roderan’s death under the Garamov Compact; the founding and later expansion of the Black Banner; age 24 Widow’s Notch, where Eldar was wounded in the right shoulder and eleven Bannermen were killed with twenty-two wounded; age 28 Greybridge, where he chose to preserve the supply crossing, suffered three cracked ribs and four personnel were killed with nine wounded; age 31 marriage to Aliya Jamiyeva.',
   'At age 32 on Campaign Day 1, Eldar is at Blackthorne Keep and has not yet received physical confirmation of King Aldric III’s death. The courier has not arrived, the Electors have not been summoned and the Great Gathering has not convened.',
-  'No exact birth date or calendar year is established. No direct child or descendant exists at campaign opening. Do not invent unsupported dates, names, titles, events, casualties or political outcomes.'
+  'Birth is fixed to the seventeenth day of First Thaw in the East Family Chamber at Blackthorne Keep; no absolute continental year is imposed. No direct child or descendant exists at campaign opening. Do not contradict the complete paternal line or age-ordered biography, and do not predetermine later political outcomes.'
 ].join(' ');
 
 export const ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT = [
