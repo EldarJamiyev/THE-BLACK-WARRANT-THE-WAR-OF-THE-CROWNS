@@ -11,13 +11,13 @@ This is a **complete-coverage source inventory with a mixed audit status**, not 
 | Source span | Matrix entries | Method | Current status |
 |---|---:|---|---|
 | SRC-001–018 | 207 | 18 prose files; 192 legacy candidates manually adjudicated and source-level corrections applied | 207 post-edit scene IDs reconciled to the legacy adjudication; boundary/POV corrections applied and checked |
-| SRC-019–066 | 1,846 | Authored `###` scene headings, source order, chronology cues and entry/exit evidence | All 1,846 require POV adjudication |
+| SRC-019–066 | 1,846 | Authored `###` scene headings, source order, chronology cues and entry/exit evidence | **ADJUDICATED:** all 1,846 have ordered scene-level findings for F/S/T/K/E/C/M; unresolved evidence retained explicitly |
 | SRC-067–096 | 1,502 | Authored `###` scene headings; installment-title character used as a working focalizer | 1,473 VERIFY; 29 FLAG for competing interior-access review |
-| **Total** | **3,555** | | **SRC-001–018 corrections applied; remaining scene ranges not yet manually adjudicated; no definitive CH identifiers assigned** |
+| **Total** | **3,555** | | **SRC-001–066 corrections/adjudication reconciled; SRC-067–096 still require their own manual review; no definitive CH identifiers assigned** |
 
 Current validation labels across the 3,555 current entries:
 
-- **1,846 REVIEW** — SRC-019–066; no final scene-level POV decision has been certified.
+- **1,846 ADJUDICATED** — SRC-019–066; all source-authored scenes have seven-dimension ledgers reconciled to original prose. Documented unresolved exceptions remain explicit; they are not missing rows.
 - **1,473 VERIFY** — SRC-067–096; no detected alternate marker is not proof of POV consistency.
 - **29 FLAG** — scanner-detected competing interior-access candidates listed in [POV-EXCEPTIONS.md](POV-EXCEPTIONS.md).
 - **207 APPLIED / RECONCILED** — SRC-001–018; the 192 original adjudication keys map to 207 current scene IDs after the documented split/merge pass.
@@ -50,6 +50,18 @@ Current validation labels across the 3,555 current entries:
 - [SRC-055–058](SRC-055-058.md)
 - [SRC-059–062](SRC-059-062.md)
 - [SRC-063–066](SRC-063-066.md)
+
+### Completed scene-level adjudication ledgers — SRC-019–066
+
+- [SRC-019–022](SRC-019-022-SCENE-ADJUDICATION.md) — 178 scenes across six physical source files
+- [SRC-023–030](SRC-023-030-SCENE-ADJUDICATION.md)
+- [SRC-031–038](SRC-031-038-SCENE-ADJUDICATION.md)
+- [SRC-039–042](SRC-039-042-SCENE-ADJUDICATION.md)
+- [SRC-043–046](SRC-043-046-SCENE-ADJUDICATION.md)
+- [SRC-047–050](SRC-047-050-SCENE-ADJUDICATION.md)
+- [SRC-051–058](SRC-051-SCENE-ADJUDICATION.md) through [SRC-058](SRC-058-SCENE-ADJUDICATION.md)
+- [SRC-059](SRC-059-SCENE-ADJUDICATION.md) through [SRC-066](SRC-066-SCENE-ADJUDICATION.md)
+- [SRC-019–066 completion and exception register](SRC-019-066-MANUAL-ADJUDICATION.md)
 
 ### Named-focalizer sources
 
@@ -114,14 +126,14 @@ The source chronology remains in the ancient-era narrative track and authored or
 
 ## Completion gate before restructuring
 
-1. Close every REVIEW / VERIFY / FLAG entry with direct full-scene POV and character-knowledge evidence.
-2. **Complete:** apply and verify the SRC-001–018 SPLIT, MERGE, CODA/MONTAGE and focalization decisions. The 192 legacy candidates now reconcile to 207 current scene IDs in the applied register; all original narrative material is retained.
-3. Resolve chronology at scene level, noting conflicts instead of smoothing them over.
-4. Verify repeated character identities and relationships where names recur across distant sources.
-5. Identify true repeated scenes versus deliberate later retellings from another viewpoint.
-6. Record scene-specific knowledge provenance, relationship changes, consequences and causal links.
-7. Cluster scenes by one stable third-person-limited focalizer, chronology and causal continuity.
-8. Establish final narrative-arc boundaries; only then assign definitive CH identifiers.
-9. Recalculate chapter word counts and the actual expansion requirement only after chapter assembly is approved.
+1. **Complete:** SRC-001–018 split/merge, CODA/MONTAGE and focalization corrections are applied and reconciled to 207 current scene IDs.
+2. **Complete:** SRC-019–066 are individually adjudicated and reconciled to all 1,846 original prose headings, with seven findings per scene and explicit unresolved exceptions where necessary.
+3. **Remaining:** close the 1,473 VERIFY and 29 FLAG entries in SRC-067–096 through direct full-scene focalization and character-knowledge review.
+4. Continue chronology, repeated-identity, retelling, knowledge-provenance and cross-source causal reconciliation through the remaining source range; preserve uncertainty rather than smoothing it away.
+5. Only after all required source-level scene reviews are complete may the narrative scenes be clustered by stable focalizer, chronology and causal continuity.
+6. Establish final narrative-arc boundaries; only then assign definitive CH identifiers.
+7. Recalculate chapter word counts and the actual expansion requirement only after chapter assembly is approved.
 
-Until these gates pass, this remains an audit baseline. Do not physically restructure the manuscript.
+**Next engineering milestone:** Phase 2.2B — Full Multi-Year Causal Balance & Stress Validation. Its runtime completion contract is documented in [PHASE_2_2_FULL_CAMPAIGN_CAUSAL_BALANCE_VALIDATION.md](../../../docs/PHASE_2_2_FULL_CAMPAIGN_CAUSAL_BALANCE_VALIDATION.md). This does not authorise chapter clustering or CH assignment.
+
+Until the remaining source-review and later structural gates pass, do not physically restructure the manuscript.
