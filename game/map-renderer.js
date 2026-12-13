@@ -1907,7 +1907,7 @@ export class WorldMapRenderer {
 
         const pol = polMap.get(s.polityId) || POLITIES[0];
         const spriteKind = resolveSettlementSpriteKind(s);
-        const archSprite = this.terrainBaker.getArchSprite(spriteKind);
+        const archSprite = this.terrainBaker.getNamedSeatSprite?.(s.id) || this.terrainBaker.getArchSprite(spriteKind);
         const isHeroLandmark = spriteKind === 'blackthorne-keep' || s.tier === 'capital' || s.id === 'hollow_crown_citadel';
         const basePx = isHeroLandmark
           ? (tier === 1 ? 38 : tier === 2 ? 48 : 64)

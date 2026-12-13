@@ -97,6 +97,22 @@ export const ARCH_SPRITE_PATHS = Object.freeze({
   'estate-village': './assets/sprites/architectural/estate-village.png'
 });
 
+export const NAMED_SEAT_SPRITE_PATHS = Object.freeze({
+  blackthorne_keep: './assets/sprites/seats/blackthorne-keep.png',
+  frostgate: './assets/sprites/seats/frostgate-citadel.png',
+  valedorn_city: './assets/sprites/seats/valedorn-city.png',
+  rimegard: './assets/sprites/seats/rimegard.png',
+  aurevannis: './assets/sprites/seats/aurevannis.png',
+  ordu_tengir: './assets/sprites/seats/ordu-tengir.png',
+  falcrest: './assets/sprites/seats/falcrest.png',
+  tiravel: './assets/sprites/seats/tiravel.png',
+  krakens_reach: './assets/sprites/seats/krakens-reach.png',
+  thornhall: './assets/sprites/seats/thornhall.png',
+  silvercross: './assets/sprites/seats/silvercross.png',
+  lumenhold: './assets/sprites/seats/lumenhold.png',
+  hollow_crown_citadel: './assets/sprites/seats/hollow-crown-citadel.png'
+});
+
 export const BATTLEFIELD_PLATE_PATHS = Object.freeze({
   frostgate_pass: './assets/battlefields/frostgate-pass.webp',
   blackfen_bridge: './assets/battlefields/blackfen-bridge.webp',
@@ -188,6 +204,7 @@ export class TerrainChunkBaker {
     this.microPatterns = {};
     this.sprites = {};
     this.archSprites = {};
+    this.namedSeatSprites = {};
     this.propSprites = {};
     this.battlePlates = {};
     this.reliefPlates = { 'relief-color': [], 'relief-shade': [] };
@@ -296,6 +313,12 @@ export class TerrainChunkBaker {
       img.src = url;
       this.archSprites[key] = img;
     }
+    for (const [seatId, url] of Object.entries(NAMED_SEAT_SPRITE_PATHS)) {
+      const img = new Image();
+      img.onload = () => this._notifyAssetLoad();
+      img.src = url;
+      this.namedSeatSprites[seatId] = img;
+    }
 
     for (const [key, url] of Object.entries(BATTLEFIELD_PLATE_PATHS)) {
       pending++;
@@ -331,6 +354,12 @@ export class TerrainChunkBaker {
 
   getArchSprite(key) {
     const img = this.archSprites[key];
+    if (img && img.complete && img.naturalWidth > 0) return img;
+    return null;
+  }
+
+  getNamedSeatSprite(seatId) {
+    const img = this.namedSeatSprites?.[seatId];
     if (img && img.complete && img.naturalWidth > 0) return img;
     return null;
   }

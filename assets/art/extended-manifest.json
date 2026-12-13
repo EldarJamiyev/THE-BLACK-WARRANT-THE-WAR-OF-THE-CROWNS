@@ -1,0 +1,18 @@
+{
+  "version": "3.4.0",
+  "note": "Additive Phase 3.4 visual factory extensions. All 238 original canonical JPG artworks in assets/art/manifest.json remain 100% unmodified and protected.",
+  "settlementCoverage": {
+    "totalCanonicalSettlements": 120,
+    "illustratedCanonicalSettlements": 120,
+    "missingDedicatedSettlementPlates": []
+  },
+  "extendedLocations": {
+    "saints_rest": {
+      "id": "saints_rest",
+      "title": "Saint's Rest Abbey — The Silent Scriptorium",
+      "path": "assets/art/extended/saints-rest.jpg"
+    }
+  },
+  "namedSeatMiniaturesManifest": "assets/sprites/seats/manifest.json",
+  "namedSeatMiniaturesCount": 13
+}

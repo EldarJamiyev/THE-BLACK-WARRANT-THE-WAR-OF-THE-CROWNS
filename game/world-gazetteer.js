@@ -3427,6 +3427,7 @@ export const GAZETTEER_LOCATIONS = [
       "medicine"
     ],
     "infrastructure": "Monastic Library, Infirmary, Sanctuary Walls",
+    "art": "assets/art/extended/saints-rest.jpg",
     "canonStatus": "NEW",
     "description": "Saint's Rest Abbey (The Silent Scriptorium) — Town in East Lumenhold. Pop 12,500, Garrison 550. Monastic Library, Infirmary, Sanctuary Walls."
   },

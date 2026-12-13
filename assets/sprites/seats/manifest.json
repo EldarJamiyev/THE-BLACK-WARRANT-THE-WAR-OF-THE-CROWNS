@@ -1,0 +1,83 @@
+{
+  "version": "3.4.0",
+  "seats": {
+    "blackthorne_keep": {
+      "id": "blackthorne_keep",
+      "slug": "blackthorne-keep",
+      "sprite": "assets/sprites/seats/blackthorne-keep.png",
+      "archetype": "citadel"
+    },
+    "frostgate": {
+      "id": "frostgate",
+      "slug": "frostgate-citadel",
+      "sprite": "assets/sprites/seats/frostgate-citadel.png",
+      "archetype": "gatehouse"
+    },
+    "valedorn_city": {
+      "id": "valedorn_city",
+      "slug": "valedorn-city",
+      "sprite": "assets/sprites/seats/valedorn-city.png",
+      "archetype": "royal_city"
+    },
+    "rimegard": {
+      "id": "rimegard",
+      "slug": "rimegard",
+      "sprite": "assets/sprites/seats/rimegard.png",
+      "archetype": "nordic_keep"
+    },
+    "aurevannis": {
+      "id": "aurevannis",
+      "slug": "aurevannis",
+      "sprite": "assets/sprites/seats/aurevannis.png",
+      "archetype": "imperial_dome"
+    },
+    "ordu_tengir": {
+      "id": "ordu_tengir",
+      "slug": "ordu-tengir",
+      "sprite": "assets/sprites/seats/ordu-tengir.png",
+      "archetype": "steppe_ordu"
+    },
+    "falcrest": {
+      "id": "falcrest",
+      "slug": "falcrest",
+      "sprite": "assets/sprites/seats/falcrest.png",
+      "archetype": "mountain_fort"
+    },
+    "tiravel": {
+      "id": "tiravel",
+      "slug": "tiravel",
+      "sprite": "assets/sprites/seats/tiravel.png",
+      "archetype": "river_citadel"
+    },
+    "krakens_reach": {
+      "id": "krakens_reach",
+      "slug": "krakens-reach",
+      "sprite": "assets/sprites/seats/krakens-reach.png",
+      "archetype": "sea_lighthouse"
+    },
+    "thornhall": {
+      "id": "thornhall",
+      "slug": "thornhall",
+      "sprite": "assets/sprites/seats/thornhall.png",
+      "archetype": "woodland_hall"
+    },
+    "silvercross": {
+      "id": "silvercross",
+      "slug": "silvercross",
+      "sprite": "assets/sprites/seats/silvercross.png",
+      "archetype": "vault_citadel"
+    },
+    "lumenhold": {
+      "id": "lumenhold",
+      "slug": "lumenhold",
+      "sprite": "assets/sprites/seats/lumenhold.png",
+      "archetype": "cathedral"
+    },
+    "hollow_crown_citadel": {
+      "id": "hollow_crown_citadel",
+      "slug": "hollow-crown-citadel",
+      "sprite": "assets/sprites/seats/hollow-crown-citadel.png",
+      "archetype": "ruined_crown"
+    }
+  }
+}

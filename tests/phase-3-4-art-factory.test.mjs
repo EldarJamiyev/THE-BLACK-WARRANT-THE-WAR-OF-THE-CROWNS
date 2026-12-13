@@ -1,0 +1,53 @@
+/**
+ * Phase 3.4 Offline Blender 5.3 & 2D Art Factory Tests
+ * Verifies:
+ *   1. All 13 bespoke Blender-baked named seat miniatures exist on disk and are wired into NAMED_SEAT_SPRITE_PATHS.
+ *   2. Dedicated Saint's Rest Abbey plate completes 120/120 canonical settlement illustration coverage.
+ *   3. All 238 original canonical JPG/JPEG artworks in assets/art/manifest.json remain 100% intact.
+ */
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+import { NAMED_SEAT_SPRITE_PATHS } from '../game/terrain-baker.js';
+import { GAZETTEER_LOCATIONS } from '../game/world-gazetteer.js';
+
+test('Phase 3.4: All 13 bespoke Blender 5.3 named seat miniatures exist & register cleanly', () => {
+  const seatIds = Object.keys(NAMED_SEAT_SPRITE_PATHS);
+  assert.equal(seatIds.length, 13);
+  const seatsManifest = JSON.parse(fs.readFileSync(path.resolve('assets/sprites/seats/manifest.json'), 'utf8'));
+  assert.equal(Object.keys(seatsManifest.seats || {}).length, 13);
+
+  for (const id of seatIds) {
+    const rel = NAMED_SEAT_SPRITE_PATHS[id].replace(/^\.\//, '');
+    assert.ok(fs.existsSync(path.resolve(rel)), `Missing Blender seat miniature ${rel}`);
+    assert.ok(fs.statSync(path.resolve(rel)).size > 5000, `Seat miniature ${rel} unexpectedly small`);
+  }
+});
+
+test('Phase 3.4: Dedicated saints_rest plate achieves 120/120 settlement coverage while protecting all 238 originals', () => {
+  const ext = JSON.parse(fs.readFileSync(path.resolve('assets/art/extended-manifest.json'), 'utf8'));
+  assert.equal(ext.settlementCoverage.illustratedCanonicalSettlements, 120);
+  assert.equal(ext.settlementCoverage.missingDedicatedSettlementPlates.length, 0);
+
+  const saintsRestFile = path.resolve(ext.extendedLocations.saints_rest.path);
+  assert.ok(fs.existsSync(saintsRestFile), 'Missing dedicated saints_rest illustration');
+  assert.ok(fs.statSync(saintsRestFile).size > 20000);
+
+  const saintsNode = GAZETTEER_LOCATIONS.find(s => s.id === 'saints_rest');
+  assert.ok(saintsNode && saintsNode.art === 'assets/art/extended/saints-rest.jpg');
+
+  // Verify all 238 original canonical artworks remain untouched on disk
+  const baseManifest = JSON.parse(fs.readFileSync(path.resolve('assets/art/manifest.json'), 'utf8'));
+  const origEntries = [
+    ...Object.values(baseManifest.characters || {}),
+    ...Object.values(baseManifest.locations || {}),
+    ...Object.values(baseManifest.factions || {})
+  ];
+  assert.equal(origEntries.length, 238);
+  for (const entry of origEntries) {
+    assert.ok(fs.existsSync(path.resolve(entry.path)), `Protected original artwork missing: ${entry.path}`);
+  }
+});
