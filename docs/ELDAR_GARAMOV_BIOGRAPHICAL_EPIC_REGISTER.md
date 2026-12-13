@@ -8,7 +8,7 @@
 
 - **ESTABLISHED — scene expansion:** the fact exists in authoritative repository material; expand it into scenes without changing the outcome.
 - **PARTIAL — deepen from evidence:** a foundation exists, but circumstances, dialogue, decisions or consequences are not fully dramatized.
-- **UNDATED — preserve order-neutrality:** the event is registered, but its age/date is not established. Do not force it into the timeline.
+- **UNDATED — legacy status only:** any former UNDATED entry for Eldar's life is superseded by the binding age placements in the Complete Life Chronology. Do not treat this old label as current.
 - **OPEN — historical register status:** entries marked OPEN in earlier source snapshots are superseded where a later binding authorial amendment resolves them. Do not treat this legacy label as current when the Complete Life Chronology provides a fixed decision.
 - **RECONCILED — aligned in this branch:** competing records have been brought into agreement, subject to test verification.
 - **SOURCE AUDIT — confirm before prose:** sources contain insufficient detail or conflicting names/claims; retain the uncertainty until resolved.
@@ -58,7 +58,7 @@ The labels describe repository evidence, not story quality. A fact may be establ
 
 ## 3. Adolescence and formative experiences
 
-The ten experiences below are already registered in the shared canon. Their narrative scenes require distinct causes, evidence, dialogue and consequences; do not make them ten copies of the same betrayal. Principal actors are now named in the Named Adversaries Register; identities outside that defined list remain unresolved.
+The ten experiences below are registered with distinct causes, evidence, dialogue and consequences. Principal actors and all identity decisions for the pre-campaign biography are fixed in the Named Adversaries Register and Complete Life Chronology; do not invent additional culprits or transfer blame to established family or Banner members.
 
 26. **The Trusted Friend, ages 15–16 — ESTABLISHED / SCENE EXPANSION.** Eldar publicly defends a close friend; **Soren Halvek** later spreads deliberate private lies. Eldar establishes the truth through corroborated statements and correspondence, without retaliatory falsehood.
 27. **The Mentor's Betrayal, age 16 — ESTABLISHED / SCENE EXPANSION.** **Master Othren Malrec**, an appointed instructor distinct from Ser Tristan Valehart and Hadrik Stonehand, undermines Eldar through altered recommendations and interference with an opportunity.
@@ -99,9 +99,9 @@ The ten experiences below are already registered in the shared canon. Their narr
 ## 6. The Black Banner — institutional history
 
 55. **Founding decision — PARTIAL.** The independent oath-bound brotherhood and its 600-volunteer founding cadre are established. Expand the documented institutional purpose; do not invent a single secret founding crisis.
-56. **Original cadre — ESTABLISHED / PARTIAL.** Approximately 600 experienced volunteers from varied backgrounds. Individual biographies not present in the source remain open.
+56. **Original cadre — AUTHORIALLY FIXED / AGGREGATE RECORD.** Approximately 600 experienced volunteers with prior field or garrison service formed the first sworn cadre. The founding is recorded as an institutional roll of 600, not as 600 individually authored biographies; no missing individual roster is required to complete Eldar's personal chronology.
 57. **Recruitment — ESTABLISHED.** Odran Voss and Aldwin Crowe are recorded in the founding/recruitment role.
-58. **Selection standards — PARTIAL.** Standards of honour, discipline and experience are present in the institutional record; exact admission tests and rejection counts are not established.
+58. **Selection standards — AUTHORIALLY FIXED.** Founding members were selected for prior field/garrison service, verified conduct and references from two unrelated officers or household authorities. Each accepted the Founding Oath, passed a practical arms-and-discipline assessment and agreed to the Banner's civilian-protection code. No historical rejection count is asserted.
 59. **Training process — SOURCE AUDIT.** The project references a prolonged 18–30-month training process. Verify the exact source language and how it applies to initial volunteers versus later recruits before dramatizing.
 60. **Founding Oath — ESTABLISHED.** Its principles are honour without vanity, strength without arrogance and loyalty without blindness. Expand its recorded meaning and institutional consequences.
 61. **Command structure — ESTABLISHED / PARTIAL.** Eldar commands; Cedric Ravenshield is second-in-command. Senior officers have recorded responsibilities; do not invent promotion dates.
@@ -120,11 +120,11 @@ The ten experiences below are already registered in the shared canon. Their narr
 74. **Black Banner Bastion — ESTABLISHED / PARTIAL.** The Bastion is part of Blackthorne's military institution; construction phases and dates require source evidence.
 75. **Command continuity — ESTABLISHED.** The Command Continuity Charter provides military continuity through Cedric Ravenshield; Aliya's Standing Regency Writ concerns civil regency and is distinct.
 
-**Key Banner episode — Culling of the First Cadre:** retain the recorded court-martial and execution of the ringleaders after elite vanguard members loot a neutral mountain hamlet against direct standing orders. Two principal ringleaders are now named as **Ser Jorik Vale** and **Ser Bastian Rell**; the complete perpetrator count, casualty totals, date and detailed legal record remain open.
+**Key Banner episode — Culling of the First Cadre:** at age twenty-three, five elite vanguard members looted Low Ash against direct orders. The five were Ser Jorik Vale, Ser Bastian Rell, Halen Dorr, Perrin Voss and Oric Vale. Jorik and Bastian were convicted as principal organisers and executed after court-martial; the other three were stripped of the oath and referred to civil justice. No additional casualty total is introduced.
 
 ## 7. Military history and ten recorded feats
 
-These ten feats are already in `ELDAR_FEATS_AND_MILESTONES`. They belong in the biography and dossier as undated achievement records unless an authoritative source supplies a date or age.
+These ten feats are in `ELDAR_FEATS_AND_MILESTONES` and are now age-placed in the Complete Life Chronology. The biography and dossier use those ages rather than former undated labels.
 
 - **Forty-League Winter March — AGE 23.** 1,200 infantry and baggage trains crossed Crest of Night in seven days during a blizzard.
 - **Audit of the Hundred Pillars — AGE 23.** Eldar rode the surveyed 565-km frontier in fourteen days, inspecting 121 pillars, 387 cairns and 31 watch stations.
@@ -143,16 +143,16 @@ For each literary scene, use the closed ages, identities, objective, terrain, kn
 
 These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another list of betrayals. Several have no age anchor.
 
-76. **Siege of Frostwall — UNDATED, PRE-BANNER.** A blizzard isolates Frostwall Watch and a Blackfang Ridge mining settlement simultaneously. Eldar chooses the larger civilian settlement; the garrison is found frozen at its posts when he reaches Frostwall at dawn. Preserve the impossible-choice burden.
+76. **Siege of Frostwall — AGE 16, PRE-BANNER.** A blizzard isolates Frostwall Watch and a Blackfang Ridge mining settlement simultaneously. Eldar chooses the larger civilian settlement; the garrison is found dead at their posts at dawn. Field commander Kharven Sorn is named. No extra casualty total is added.
 77. **Widow's Notch Aftermath — ESTABLISHED, AGE 24.** Eleven Banner dead and twenty-two wounded; Eldar helps carry fallen brothers down the icy stairs. The continuing ache is in his right shoulder.
-78. **Culling of the First Cadre — UNDATED.** Court-martial and execution of ringleaders after the neutral-hamlet looting. Do not invent names or exact date.
-79. **Winter of the Sealed Granary — UNDATED.** Famine, rationing by recorded calorie-work output, a riot and three deaths from exposure before relief. Full policy details and date require source evidence.
-80. **Execution of the Boy-Scout — UNDATED.** A fifteen-year-old courier is tried under Domain martial law for carrying encrypted Ashen dispatches. Eldar's regret is recorded; evidence, procedure, judgment wording and date require source confirmation.
-81. **Collapse of Shaft Nine — UNDATED.** Forty-two miners trapped in Blackfang Ridge; Eldar directs seventy-two hours of shoring and emerges half-crushed, with lung damage from sulphur gas and stone dust. This is not Frostgate Relief.
-82. **The Boy Who Wore His Cloak — UNDATED.** An orphaned enemy boy attempts to kill Eldar; Eldar disarms him without striking, feeds him and arranges safe monastery care with a stipend.
-83. **Confessor of Graveglass — UNDATED.** A captured Ashen inquisitor reveals an alleged imminent poison plot against Blackthorne Well and dies before finishing the confession. The captured inquisitor used the name **Vaust Renn**; independent identity verification and the complete evidence chain for the alleged plot remain unresolved.
-84. **Fever at the Timberline — UNDATED.** Eldar remains among sick troopers and assists their care; forearm scars are recorded. Keep this distinct from Elira's illness.
-85. **Whisper in the Fog — UNDATED.** On the night before the Black Warrant, Eldar experiences remembered/perceived voices of the fallen under exhaustion and grief. This is not a literal ghost or supernatural event.
+78. **Culling of the First Cadre — AGE 23.** The five Low Ash participants were Jorik Vale, Bastian Rell, Halen Dorr, Perrin Voss and Oric Vale; the two principals were executed after court-martial and the other three referred to civil justice.
+79. **Winter of the Sealed Granary — AGE 25.** Edrin Vask forged issue chits and spread a false closure order. Three exposure deaths remain fixed; minimum survival issues were protected, while work output governed supplementary rations only.
+80. **Execution of the Boy-Scout — ELDER AGE 24.** The courier was Neris Tal, fifteen; recruiter Sivren Dask paid him. A cipher strip, two relay logs and coded receipt supported a hearing with an advocate and no coerced confession.
+81. **Collapse of Shaft Nine — AGE 26.** Structural timber fatigue trapped 42 miners; 39 survived and three died during the 72-hour shoring rescue. The inspection interval had been extended during a supply shortage; no sabotage occurred.
+82. **The Boy Who Wore His Cloak — AGE 29.** The child was Orin Tallow, aged twelve; Eldar disarmed him without injury and arranged supervised monastery care and a stipend.
+83. **Confessor of Graveglass — AGE 30.** Vaust Renn was independently identified; Dervan Voss and Hesta Rill were intercepted before any contaminant entered Blackthorne Well.
+84. **Fever at the Timberline — AGE 29.** Spring melt contaminated an unprotected cistern; nineteen soldiers fell ill and all survived after source closure and water-system correction.
+85. **Whisper in the Fog — AGE 31.** On the night before the Black Warrant, Eldar experienced remembered/perceived voices of the fallen under exhaustion and grief; this was subjective memory, never supernatural contact.
 
 ## 9. Age 24 — Widow's Notch and aftermath
 
@@ -162,23 +162,23 @@ These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another 
 89. **Medical treatment and recovery — ESTABLISHED / PARTIAL.** Eldar is wounded through the right shoulder-lames, changes to his left-hand arming sword, and is treated by the recorded medical officer. Keep the side consistent.
 90. **Chronicle of Fallen Names — ESTABLISHED / SCENE EXPANSION.** Preserve the memorial record for the eleven Bannermen killed.
 91. **Wounded soldiers and families — PARTIAL.** Twenty-two wounded are recorded. Individual family histories require independent evidence.
-92. **Odran Voss investigation — PARTIAL.** Two field commanders are recorded under the operational aliases **“Veyr”** and **“Salk”**; their legal identities, wider affiliation and sponsor remain unknown.
+92. **Odran Voss investigation — RESOLVED.** “Veyr” was Captain Arven Dask, “Salk” was Lieutenant Kerren Voss, and their sponsor was Ashen Frontier Prefect Malvek Dast. No order by the Ashen Emperor is established.
 93. **Frontier military implications — PARTIAL.** The track remains condemned and sealed; expand only from registered policy and operational consequences.
 94. **Eldar and survivors — PARTIAL.** His debt to fallen and wounded Bannermen is recorded. Specific survivor dialogues and later lives need source support.
 
 ## 10. Ages 26–28 — failure, grief and responsibility
 
-95. **Original survey and route-transfer decision — ESTABLISHED / PARTIAL.** The best available survey and Eldar's route decision are established at a high level; exact survey wording remains open.
+95. **Original survey and route-transfer decision — AUTHORIALLY FIXED.** The last certified line stated: “The lower crossing bears ordinary foot carriage while frost binds the bank; no finding is given for a thaw-softened bank under a full household party.” Eldar made the decision and misjudged the rate of thaw.
 96. **Changing thaw — ESTABLISHED / SCENE EXPANSION.** A lower crossing weakens during thaw. Do not invent weather measurements or an exact forecast.
-97. **Exposure and loss — ESTABLISHED.** A household party suffers serious exposure and loss. Exact casualty numbers and identities are not established here.
+97. **Exposure and loss — AUTHORIALLY FIXED.** The seven-person household party suffered no fatalities; three members required treatment for serious exposure, a pack mule was lost, and stored provisions were spoiled. The party was led by Mara Venn.
 98. **Emergency recovery — ESTABLISHED.** Eldar stops movement and leads recovery.
 99. **Investigation and published review — ESTABLISHED.** He discloses the error and publishes the review.
 100. **Restitution — ESTABLISHED / PARTIAL.** Eldar pays restitution and accepts responsibility. Exact assessed amounts and recipients need records.
-101. **Refusal of reconciliation — ESTABLISHED.** One affected person does not forgive him. Identity remains unresolved.
+101. **Refusal of reconciliation — AUTHORIALLY FIXED.** Mara Venn, leader of the affected household party, declined reconciliation after recovery and restitution. Eldar respected her decision and did not retaliate.
 102. **Elira's five-week final illness — ESTABLISHED.** The source novel records the five-week fever/lung-sickness period and Eldar sitting with her after evening council duties. Do not convert this into an assassination plot.
 103. **Serella's presence — PARTIAL.** Serella's family role and Elira's final illness are established; exact scenes and actions must follow the manuscript source.
 104. **Elira's final counsel — ESTABLISHED / SCENE EXPANSION.** Use the recorded final counsel; do not invent additional last words.
-105. **Unanswered Call — ESTABLISHED / PRIVATE.** The request and silence are recorded; non-responder identity stays unknown.
+105. **Unanswered Call — AUTHORIALLY FIXED / PRIVATE.** The recipient was Ser Caldus Verne; a snowbound East Ridge relay prevented delivery, and a recovered sealed note confirmed there was no deliberate refusal.
 106. **Sealing the Family Vault — SOURCE AUDIT.** Preserve the recorded family-vault/lineage materials; confirm exact action and timing before expanding it.
 107. **Next-morning response — ESTABLISHED / SCENE EXPANSION.** Eldar's immediate granary and infirmary audits follow Elira's death.
 108. **Greybridge sabotage — ESTABLISHED.** Paid saboteurs **Teren Vask** and **Miraq Dorr** burn the southern timber apron; principal commercial paymasters are **Factor Osvan Pell** and **Factor Renna Vey**. Preserve the recorded commercial/strategic motive.
@@ -187,7 +187,7 @@ These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another 
 111. **Four-day operation — ESTABLISHED.** Preserve the four-day duration.
 112. **Eldar's cracked ribs — ESTABLISHED.** He suffers three cracked ribs while freeing a pinned sapper; retain the precise injury and action.
 113. **Casualties — ESTABLISHED.** Four personnel killed and nine wounded.
-114. **Grain delivery and winter survival — PARTIAL.** The strategic importance of keeping the crossing open is established; do not invent delivery tonnage.
+114. **Grain delivery and winter survival — AUTHORIALLY FIXED.** The repaired route carried twelve wagons with a combined eighteen-tonne grain delivery under inspected loads; this was a measured emergency delivery, not a permanent capacity guarantee.
 115. **Severan Korr's assessment — ESTABLISHED.** Preserve the recorded line, “He chose the bridge over the glory,” and its attribution.
 
 ## 11. Relationships and private life
@@ -196,7 +196,7 @@ These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another 
 117. **Duchess Elira — ESTABLISHED / EXPAND.** Mother, teacher in law, petitions, household administration and public duty.
 118. **Serella — ESTABLISHED / PARTIAL.** Elder sister, dynastic register responsibility and posthumous/regency-council role are recorded; personal relationship needs scene development.
 119. **Cassian — ESTABLISHED / PARTIAL.** Cousin and later Veiled Court compromise; preserve the distinction between earlier family ties and later knowledge/evidence.
-120. **Aliya — ESTABLISHED / EXPAND.** Wife from age 31, independent identity and judgement, rose garden, shared duties and the Standing Regency Writ. First meeting details remain unresolved until sourced.
+120. **Aliya — AUTHORIALLY FIXED / EXPAND.** Wife from age 31; first met Eldar at age 29 at Frostgate Outer Hall while representing a merchant-caravan consortium and correcting a duplicated cargo/toll receipt. Two years of correspondence and mutual counsel preceded marriage. Her independent identity, judgement, rose garden and Standing Regency Writ remain established.
 121. **Cedric Ravenshield — ESTABLISHED.** Captain-General, second-in-command and military continuity custodian.
 122. **Aldwin Crowe — ESTABLISHED / PARTIAL.** Founding recruiter and senior Banner commander; preserve recorded rank and responsibilities.
 123. **Lucien Veyne — ESTABLISHED / PARTIAL.** Senior strategist/diplomatic and intelligence figure; do not transfer other characters' offices to him.
@@ -291,8 +291,8 @@ No biographical fact between birth and Campaign Day 1 remains OPEN. Earlier OPEN
 
 191. **Nightfall craftsmanship — PARTIAL.** Masterwork greatsword; Hadrik's seven-month work is recorded in the source novel. Preserve material and construction details already documented.
 192. **Black Warrant Armor — PARTIAL.** The armour's identity and making are established; do not invent metal sources or magical properties.
-193. **Hadrik Stonehand — SOURCE AUDIT.** His documented craftsmanship remains distinct from unresolved Thorgar until confirmed.
-194. **Ancestral Garamov Signet — ESTABLISHED.** Personal and House symbol; specific undocumented origin stories remain open.
+193. **Hadrik Stonehand and Thorgar — RESOLVED.** Hadrik forged Nightfall and the Black Warrant armour; Thorgar is the separate Master Armorer responsible for fitting, inspection and maintenance.
+194. **Ancestral Garamov Signet — AUTHORIALLY FIXED.** The crowned-raven signet was commissioned for Maelor II from local black silver and passed through the direct inheriting line; it is not a Compact institutional seal.
 195. **First Compact Scroll — ESTABLISHED AS RELIC.** Its significance is tied to the Compact; do not invent text not preserved in the source.
 196. **Weapon selection and technical mastery — ESTABLISHED / PARTIAL.** Nightfall, hammer/pollaxe, alpine recurve, misericorde, boar spear and recorded methods appear in the shared registry. Do not imply all are carried simultaneously.
 197. **Post-battle maintenance — PARTIAL.** Maintenance and serviceability are real systems; add scenes only where the equipment records support them.
@@ -304,11 +304,11 @@ No biographical fact between birth and Campaign Day 1 remains OPEN. Earlier OPEN
 
 ## 16. Implementation priorities
 
-1. **Highest — chronological biography:** age 0–32, with explicit unknown periods and no invented date anchors.
+1. **Highest — chronological biography:** age 0–32, with all pre-campaign biographical gaps authorially resolved and the Day 1 campaign boundary preserved.
 2. **Highest — Black Banner history:** founding cadre, Founding Oath, command, training, doctrine, justice, growth, casualties and continuity.
 3. **High — major recorded events:** all ten feats, ten formative betrayals, ten additional traumas, Frostgate Relief, Widow's Notch, Shaft Nine, Greybridge and the other recorded operations.
 4. **High — relationships and political history:** Roderan, Elira, Serella, Cassian, Aliya, Cedric, Banner officers, Rovan III, claimants and Electors.
-5. **High — continuity and source reconciliation:** open decisions must stay visibly open; resolved contradictions must stay fixed across every layer.
+5. **High — continuity and source reconciliation:** all decisions resolved by the Complete Life Chronology must stay synchronised across every layer; preserve only genuine post-opening campaign uncertainty.
 6. **Further — private life and heritage:** routines, meals, places, equipment, animals, grief and family customs, integrated where they deepen rather than interrupt the historical narrative.
 
 ## 17. Recommended 22-part biographical chronicle architecture
@@ -317,7 +317,7 @@ This is the future literary structure, not a claim that all 22 parts already exi
 
 | Part | Title | Main material |
 |---|---|---|
-| I | House Garamov, Ancestry, Birth and Childhood | 1–12; ancestry and birth remain open until sourced |
+| I | House Garamov, Ancestry, Birth and Childhood | 1–12; birth, direct paternal line and childhood sequence fixed by authorial decision |
 | II | The Education of Blackthorne | 13–25 |
 | III | Adolescence, Friendships and Formative Betrayals | 26–35 |
 | IV | Frostgate Relief and the First Command | 36–43 |
@@ -326,9 +326,9 @@ This is the future literary structure, not a claim that all 22 parts already exi
 | VII | The Lost Brotherhood and the Making of the Black Banner | 32, 55–58 |
 | VIII | The Founding Oath and the Standard of the Six Hundred | 59–67 |
 | IX | The Ten Years of the Black Banner's Formation | 68–75 |
-| X | Frostwall and the Cost of Impossible Decisions | 76; keep age undated |
+| X | Frostwall and the Cost of Impossible Decisions | 76; age sixteen, pre-Banner |
 | XI | Widow's Notch and the Cost of the Eleven | 77, 86–94 |
-| XII | The Other Recorded Campaigns and Feats | Section 7; keep undated feats separate from timed events |
+| XII | The Other Recorded Campaigns and Feats | Section 7; all ten feats age-placed in the Complete Life Chronology |
 | XIII | Granaries, Justice and the Burdens of Sovereignty | 79–80, 83–84 and 137–150 where source-backed |
 | XIV | Shaft Nine, Graveglass and the Frontier | 81–85, 170–182; no supernatural explanations |
 | XV | The Unforgiven Mistake | 34, 95–101 |
@@ -382,18 +382,18 @@ This is the future literary structure, not a claim that all 22 parts already exi
 **New manuscript source:** [manuscript/eldar-garamov/the-making-of-the-unconquered.md](../manuscript/eldar-garamov/the-making-of-the-unconquered.md)  
 **Reading guide:** [manuscript/eldar-garamov/README.md](../manuscript/eldar-garamov/README.md)
 
-This seven-movement, 11,505-word literary chronicle expands the existing twenty-two-part biographical architecture through connected scenes, dialogue, lived institutional detail and consequences. It does not claim that all twenty-two movements of the full lifetime biography are complete. It is a substantial scene-expansion installment within the still-open pre-campaign life record.
+This seven-movement, 11,505-word literary chronicle expands selected parts of the existing twenty-two-part biographical architecture through connected scenes, dialogue, lived institutional detail and consequences. It does not claim that all twenty-two movements are already drafted at full chapter length. The biography's facts are now authorially resolved through the pre-campaign opening; remaining work is literary expansion rather than open canon.
 
 ### Scene coverage and canon status
 
 | Movement | Integrated material | Status and limits |
 |---|---|---|
-| I. The Keep That Taught Him to Listen | Blackthorne Keep and Ward, Roderan, Elira, Serella, Cassian, the Compact, petitioning, Frostgate Watershed, Frostgate Citadel, training and the age-12 inspection lesson | Childhood and family scenes expanded. Birth date and birth circumstances remain open; no family death is added. The twelve-year lesson and Roderan's “ink never feels cold” maxim remain fixed. |
+| I. The Keep That Taught Him to Listen | Blackthorne Keep and Ward, Roderan, Elira, Serella, Cassian, the Compact, petitioning, Frostgate Watershed, Frostgate Citadel, training and the age-12 inspection lesson | Birth, age-three first memory and age-zero-to-fourteen milestones are fixed; no childhood family death is added. |
 | II. The Years in Which Trust Was Tested | Trusted Friend, Mentor's Betrayal, Stolen Achievement, Frostgate Relief, Abandoned Promise, Loyalty Test, Roderan's death, False Accusation, Lost Brotherhood and Family Disappointment | Existing ages and outcomes retained. All unnamed actors and the age-22 relative remain unnamed. Frostgate Relief remains 42 rescued, two escorts killed and seven wounded; Roderan dies at 20. |
-| III. The Winters That Would Not Be Won | Siege of Frostwall, Black Banner founding, Culling of the First Cadre, Winter of the Sealed Granary and Execution of the Boy-Scout | The impossible choice, lawful discipline, famine and moral cost are dramatized. Exact event dates, unnamed perpetrators, the hamlet identity, ration formula and the Boy-Scout's detailed evidence/procedure remain open. |
+| III. The Winters That Would Not Be Won | Siege of Frostwall, Black Banner founding, Culling of the First Cadre, Winter of the Sealed Granary and Execution of the Boy-Scout | Ages, Low Ash perpetrators, Edrin Vask, Neris Tal, Sivren Dask and the legal evidence/policy limits are fixed in the Complete Life Chronology. |
 | IV. The Stone, the Dark and the Eleven | Shaft Nine, Fever at the Timberline, Confessor of Graveglass and age-24 Widow's Notch | The 72-hour shoring effort, lasting lung sensitivity, unplaced fever, incomplete confession and exact Widow's Notch totals are retained. Right shoulder only; eleven dead, twenty-two wounded, fourteen Wardens rescued. |
 | V. The Winter He Could Not Undo | Age-26 crossing error; Elira's five-week final illness, Unanswered Call and death at 27 | Eldar accepts responsibility, recovery and restitution; one affected person refuses reconciliation. Elira's cause remains prolonged fever/lung sickness; no poisoning or assassination is inferred. |
-| VI. The Bridge Over Glory | Age-28 Greybridge sabotage and four-day recovery; Kael's pursuit proposal; relationships with Cedric, Aldwin, Lucien, Kael, Odran and Harlan; age-31 marriage to Aliya | Three cracked ribs, four dead, nine wounded and the commercial/strategic sabotage motive remain fixed. Aliya's first meeting remains open; marriage, identity and Regency Writ boundaries remain unchanged. |
+| VI. The Bridge Over Glory | Age-28 Greybridge sabotage and four-day recovery; Kael's pursuit proposal; relationships with Cedric, Aldwin, Lucien, Kael, Odran and Harlan; age-31 marriage to Aliya | Greybridge outcomes remain fixed; Aliya's first meeting at age twenty-nine and the two-year relationship before marriage are authorially fixed. |
 | VII. The Black Warrant | Private grief, public composure, doctrine, command, sovereignty, law, conscience and legacy | Connects character and institutional identity without granting omniscience, literal divinity, invulnerability or campaign outcomes. |
 
 ### Inspiration translation crosswalk
@@ -462,7 +462,7 @@ The explicit authorial instruction to name previously unnamed perpetrators has b
 
 **Campaign identities:** Kharven Sorn (Frostwall raider commander); Ser Jorik Vale and Ser Bastian Rell (principal Culling ringleaders); “Veyr” and “Salk” (Widow's Notch field-command aliases); Teren Vask and Miraq Dorr (Greybridge saboteurs); Factor Osvan Pell and Factor Renna Vey (commercial paymasters); Vaust Renn (name used by the captured Confessor, not independently verified).
 
-The Unanswered Call recipient, Boy-Scout handlers, alleged poison conspirators, Widow's Notch sponsor and full affiliation, Sealed Granary riot instigator, and any other unsupported identity remain unresolved. Naming an actor does not prove allegations beyond the role expressly recorded.
+All pre-campaign identity questions listed in the earlier appendix are superseded by the Closed Identity and Event Resolutions section and the Complete Life Chronology. Ser Caldus Verne, Sivren Dask, Dervan Voss, Hesta Rill, Captain Arven Dask, Lieutenant Kerren Voss, Malvek Dast, Edrin Vask, Orin Tallow and the remaining named actors have their defined canonical roles. No guilt beyond those roles is implied.
 
 
 ## 21. Authorial resolution pointer
