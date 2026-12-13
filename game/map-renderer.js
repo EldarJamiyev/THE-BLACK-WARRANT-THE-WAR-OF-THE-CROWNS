@@ -35,6 +35,36 @@ import { ROUTE_EDGES, classifyRoadHierarchyTier, computeCurvedEdgeControlPoints,
 import { TerrainChunkBaker } from './terrain-baker.js';
 import { resolveEffectiveBannerUrl } from './heraldry.js';
 
+export const GRAPHICS_PROFILES = Object.freeze({
+  low: Object.freeze({
+    id: 'low',
+    maxDpr: 1.25,
+    maxWeatherParticles: 40,
+    enableCloudDrift: false,
+    enableContactShadows: false,
+    enableAtlasVignette: false,
+    seatSpriteScale: 0.94
+  }),
+  balanced: Object.freeze({
+    id: 'balanced',
+    maxDpr: 1.75,
+    maxWeatherParticles: 140,
+    enableCloudDrift: true,
+    enableContactShadows: true,
+    enableAtlasVignette: true,
+    seatSpriteScale: 1.0
+  }),
+  ultra: Object.freeze({
+    id: 'ultra',
+    maxDpr: 2.0,
+    maxWeatherParticles: 220,
+    enableCloudDrift: true,
+    enableContactShadows: true,
+    enableAtlasVignette: true,
+    seatSpriteScale: 1.08
+  })
+});
+
 export const MAP_LENSES = [
   { id: 'political',      label: 'Political',       key: 'Q' },
   { id: 'parchment_atlas',label: 'Parchment',       key: 'O' },
@@ -202,6 +232,12 @@ export class WorldMapRenderer {
 
     this.animTime = 0;
     this.lastFrameRenderMs = 0.8;
+    this.graphicsProfileMode = 'balanced';
+    this.effectiveGraphicsProfileId = 'balanced';
+    this._frameWindow = new Float32Array(60);
+    this._frameWindowIdx = 0;
+    this._frameWindowFilled = false;
+    this._weatherPoolCount = 220;
     this.lastPlacedLabels = [];
     this._labelBuckets = new Map();
     this.locationImageCache = new Map();
@@ -217,7 +253,6 @@ export class WorldMapRenderer {
     this._parchmentPattern = null;
     this._parchmentPatternImg = null;
     this._brazierHaloCanvas = null;
-    this._weatherPoolCount = 140;
     this._weatherPool = new Float32Array(this._weatherPoolCount * 4);
     for (let i = 0; i < this._weatherPoolCount; i++) {
       const off = i * 4;
@@ -1942,6 +1977,13 @@ export class WorldMapRenderer {
         }
 
         if (archSprite) {
+          const gfxCfg = this.getEffectiveGraphicsProfile();
+          if (gfxCfg.enableContactShadows) {
+            ctx.fillStyle = 'rgba(6, 8, 12, 0.34)';
+            ctx.beginPath();
+            ctx.ellipse(s.x, s.y + iconH * 0.16, iconW * 0.44, iconH * 0.18, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
           const flipHarborWest = (spriteKind === 'harbor-port' || spriteKind === 'river-port') && s.waterAngleDeg != null && Math.cos((s.waterAngleDeg * Math.PI) / 180) < -0.15;
           if (flipHarborWest) {
             ctx.save();
@@ -2795,9 +2837,66 @@ export class WorldMapRenderer {
       }
     }
 
+    // 16B. Grounded Cartographic Folio Vignette (Balanced / Ultra on Parchment Atlas or High-DPI)
+    const activeGfx = this.getEffectiveGraphicsProfile();
+    if (activeGfx.enableAtlasVignette && (this.lens === 'parchment_atlas' || activeGfx.id === 'ultra')) {
+      const vig = ctx.createRadialGradient(
+        viewW * 0.5, viewH * 0.5, Math.min(viewW, viewH) * 0.34,
+        viewW * 0.5, viewH * 0.5, Math.max(viewW, viewH) * 0.72
+      );
+      vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      vig.addColorStop(1, this.lens === 'parchment_atlas' ? 'rgba(34, 24, 14, 0.24)' : 'rgba(6, 9, 14, 0.18)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, viewW, viewH);
+    }
+
     ctx.restore();
     const tEnd = typeof performance !== 'undefined' ? performance.now() : Date.now();
     this.lastFrameRenderMs = Math.round((tEnd - tStart) * 100) / 100;
+    this.recordRenderTimingAndGovern(this.lastFrameRenderMs);
+  }
+
+  setGraphicsProfile(profile = 'balanced') {
+    const clean = String(profile || 'balanced').toLowerCase();
+    if (clean === 'auto') {
+      this.graphicsProfileMode = 'auto';
+      if (!GRAPHICS_PROFILES[this.effectiveGraphicsProfileId]) {
+        this.effectiveGraphicsProfileId = 'balanced';
+      }
+      return this.effectiveGraphicsProfileId;
+    }
+    const resolved = GRAPHICS_PROFILES[clean] ? clean : 'balanced';
+    this.graphicsProfileMode = resolved;
+    this.effectiveGraphicsProfileId = resolved;
+    return resolved;
+  }
+
+  getEffectiveGraphicsProfile() {
+    return GRAPHICS_PROFILES[this.effectiveGraphicsProfileId] || GRAPHICS_PROFILES.balanced;
+  }
+
+  recordRenderTimingAndGovern(drawMs) {
+    const ms = Number(drawMs);
+    if (!Number.isFinite(ms) || ms < 0) return this.effectiveGraphicsProfileId;
+    this._frameWindow[this._frameWindowIdx] = ms;
+    this._frameWindowIdx = (this._frameWindowIdx + 1) % this._frameWindow.length;
+    if (this._frameWindowIdx === 0) this._frameWindowFilled = true;
+    if (this.graphicsProfileMode !== 'auto' || !this._frameWindowFilled) {
+      return this.effectiveGraphicsProfileId;
+    }
+    const sorted = Array.from(this._frameWindow).sort((a, b) => a - b);
+    const p95 = sorted[Math.floor(sorted.length * 0.95)] || 0;
+    if (p95 > 12.0) {
+      if (this.effectiveGraphicsProfileId === 'ultra') this.effectiveGraphicsProfileId = 'balanced';
+      else if (this.effectiveGraphicsProfileId === 'balanced') this.effectiveGraphicsProfileId = 'low';
+      this._frameWindowFilled = false;
+      this._frameWindowIdx = 0;
+    } else if (p95 < 4.0 && this.effectiveGraphicsProfileId === 'low') {
+      this.effectiveGraphicsProfileId = 'balanced';
+      this._frameWindowFilled = false;
+      this._frameWindowIdx = 0;
+    }
+    return this.effectiveGraphicsProfileId;
   }
 
   /**

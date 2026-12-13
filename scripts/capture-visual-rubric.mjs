@@ -84,7 +84,8 @@ class SimpleCDP {
         if (msg.error) reject(new Error(msg.error.message || JSON.stringify(msg.error)));
         else resolve(msg.result);
       } else if (msg.method === 'Runtime.exceptionThrown') {
-        this.consoleErrors.push(msg.params?.exceptionDetails?.text || 'Uncaught exception');
+        const d = msg.params?.exceptionDetails;
+        this.consoleErrors.push(d?.exception?.description || d?.text || 'Uncaught exception');
       }
     });
   }

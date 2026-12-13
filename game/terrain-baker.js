@@ -314,8 +314,10 @@ export class TerrainChunkBaker {
       this.archSprites[key] = img;
     }
     for (const [seatId, url] of Object.entries(NAMED_SEAT_SPRITE_PATHS)) {
+      pending++;
       const img = new Image();
-      img.onload = () => this._notifyAssetLoad();
+      img.onload = onDone;
+      img.onerror = onDone;
       img.src = url;
       this.namedSeatSprites[seatId] = img;
     }
