@@ -1,14 +1,16 @@
 # Phase 2.2 — Manual Adjudication Dossier: SRC-019–066
 
-**Status: PARTIAL — NOT SIGNED OFF**
+**Status: COMPLETE — PHASE 2.2A SCENE-LEVEL RECONCILIATION PASSED**
 
-This dossier records findings established during the current prose-review pass. It is a working adjudication record, not a declaration that all 1,846 candidate scene entries have passed a complete manual review. The remaining scene-level work must be completed before this phase can be marked complete.
+This dossier is the source-level control register for the completed scene-by-scene adjudication of SRC-019–066. Dedicated ledgers account for all 1,846 source-authored scenes, in original heading order, with explicit findings in all seven review dimensions: F (focalization/interior access), S (scene boundary), T (chronology), K (knowledge/provenance), E (event identity), C (causality/cross-source links), and M (CODA/MONTAGE). Where the prose does not establish an identity, date, motive, or causal link, the ledger records that uncertainty instead of inventing a resolution.
+
+The detailed scene rows are held in the linked adjudication files in this directory: SRC-019–022 (six physical files), SRC-023–046, SRC-047–050, and individual source ledgers SRC-051–066.
 
 ## Scope and identity controls
 
 - Scope: source identifiers SRC-019 through SRC-066 (48 logical identifiers).
 - Physical source files: 50. SRC-021 and SRC-022 each have distinct A/B files; those suffixes are mandatory identity controls, not duplicate files to consolidate.
-- Existing matrix baseline: 1,846 candidate scene-heading entries in this range. This is the baseline count carried by the existing matrix; this pass does not claim a new independent recount.
+- Reconciled inventory: 1,846 authored `###` scene headings across the 50 physical source files in this range. The dedicated ledgers account for every heading one-to-one; the prose remains authoritative.
 - Authority: source prose is authoritative. Existing scanner/matrix focalizer labels are candidates only.
 - Original manuscript source files have not been edited, split, renamed, reordered, shortened, or renumbered.
 - No chapter clusters, final arc boundaries, or CH identifiers are assigned.
@@ -398,17 +400,33 @@ These controls are supported by the reviewed prose and should be preserved durin
 6. **Upper-post status:** a selected alignment, unfinished road, occupied post, lawful claim, individual departure, offer, and withdrawal are different facts. The upper road is not complete merely because plans or orders exist.
 7. **CODA/MONTAGE:** seasonal accounts, multi-location closings, institutional summaries, funeral registers, and public statement sequences need a separate structural tag. They must not be forced into ordinary scene-level POV labels.
 
-## Remaining work required before Phase 2.2 can be marked complete
+## Phase 2.2A completion record
 
-The current dossier is deliberately conservative. The following work remains mandatory:
+**Outcome:** the SRC-019–066 scene-level completion gate is satisfied. All 1,846 original prose scene headings have one source-matched ledger row and seven populated review dimensions. Explicit unresolved exceptions remain visible and are not treated as factual findings.
 
-- Re-open every source scene in SRC-019–066 and complete a scene-by-scene row for actual focalizer/interior access, including explicit external/none, multiple, or uncertain where justified.
-- Verify every boundary: continuous scenes, true cuts, composite scenes, false separators, document inserts, and unheaded end-block duplicates against full surrounding prose.
-- Build chronological transition notes for each scene, retaining flashbacks, time ellipses, simultaneous sequences, and relative-date anchors.
-- Record each character-knowledge claim with its source (witness, document, observation, inference, hearsay, or later confirmation) and the first point at which it becomes known.
-- Compare every apparent duplicate event against the earlier occurrence and record whether it is a deliberate retelling, changed account, new consequence, or actual repeated passage.
-- Complete the cross-source causal register without converting thematic parallels or suspicious coincidences into factual links.
-- Assign a separate CODA/MONTAGE field to each applicable scene and retain POV as an independent field.
-- Reconcile all 1,846 candidate entries to the final manual ledger and confirm no original manuscript source has been changed.
+| Source range | Scene rows | Reconciliation result |
+|---|---:|---|
+| SRC-019–022 | 178 | Six physical source files; A/B identities retained |
+| SRC-023–046 | 786 | Original headings and sequence reconciled |
+| SRC-047–050 | 194 | Original headings and sequence reconciled |
+| SRC-051–058 | 316 | Original headings and sequence reconciled |
+| SRC-059–066 | 372 | Original headings and sequence reconciled |
+| **Total** | **1,846** | **Complete** |
 
-**Completion gate:** Phase 2.2 may be marked complete only when every candidate scene has an explicit adjudication or a documented unresolved exception. This dossier does not meet that gate yet. No chapter restructuring, arc finalisation, or CH assignment should begin before that reconciliation is complete.
+### Verification controls
+
+- Each authored scene heading maps to exactly one ordered scene ID in its source ledger.
+- Each row contains findings for F, S, T, K, E, C, and M. Unresolved evidence is explicitly described inside the relevant field and/or block-level exception note.
+- Focalization and scene-boundary fields are independently populated; neither is inferred from the other.
+- Chronology conflicts, flashbacks, retrospective summaries, incomplete evidence chains, duplicate passages, and CODA/MONTAGE candidates are retained as exceptions where the source does not justify a final factual resolution.
+- Original manuscript prose and existing candidate matrix pages are unchanged. This change adds or updates Markdown adjudication documentation only.
+
+### Scope boundary
+
+Phase 2.2A does **not** assign chapter clusters, finalise narrative arcs, or create CH identifiers. It does not declare that unresolved story-world investigations have been resolved; it records their current evidentiary status.
+
+### Next milestone
+
+Proceed to **Phase 2.2B — Full Multi-Year Causal Balance & Stress Validation** under `docs/PHASE_2_2_FULL_CAMPAIGN_CAUSAL_BALANCE_VALIDATION.md`. That milestone is an implementation and runtime-validation task against the existing campaign simulation; it must not be represented as complete by this documentation merge.
+
+No chapter clustering, arc finalisation, or CH assignment has been performed.
