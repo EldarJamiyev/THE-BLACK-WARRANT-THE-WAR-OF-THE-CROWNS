@@ -1329,7 +1329,21 @@ export class MultiChannelAudioEngine {
     }
   }
 
-  playSteelClash() {
+  _connectSfxDestination(ctx, node, pan = 0) {
+    const dest = this.buses?.sfx || ctx.destination;
+    const clampedPan = Math.max(-0.85, Math.min(0.85, Number(pan) || 0));
+    if (Math.abs(clampedPan) > 0.02 && typeof ctx.createStereoPanner === 'function') {
+      const panner = ctx.createStereoPanner();
+      panner.pan.setValueAtTime(clampedPan, ctx.currentTime);
+      node.connect(panner);
+      panner.connect(dest);
+      return panner;
+    }
+    node.connect(dest);
+    return dest;
+  }
+
+  playSteelClash(pan = 0) {
     const synthFallback = () => {
       const ctx = this.ensureContext();
       if (!ctx) return;
@@ -1343,21 +1357,136 @@ export class MultiChannelAudioEngine {
       gain.gain.setValueAtTime(Math.max(0.001, vol), now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
       osc.connect(gain);
-      gain.connect(this.buses?.sfx || ctx.destination);
+      this._connectSfxDestination(ctx, gain, pan);
       osc.start(now);
       osc.stop(now + 0.11);
     };
+    if (Math.abs(Number(pan) || 0) > 0.15) {
+      synthFallback();
+      return;
+    }
     if (!this.playBakedFile(AUDIO_PACK.sfx['shieldwall-clash'], 'sfx', synthFallback, true)) {
       synthFallback();
     }
   }
 
-  playCrossbowVolley() {
-    this.playBakedFile(AUDIO_PACK.sfx['crossbow-volley'], 'sfx', () => this.playSteelClash(), true);
+  playCrossbowVolley(pan = 0) {
+    if (Math.abs(Number(pan) || 0) > 0.15) {
+      const ctx = this.ensureContext();
+      if (ctx) {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(190, now + 0.12);
+        gain.gain.setValueAtTime(Math.max(0.001, 0.045 * this.volumes.sfx), now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        osc.connect(gain);
+        this._connectSfxDestination(ctx, gain, pan);
+        osc.start(now);
+        osc.stop(now + 0.14);
+        return;
+      }
+    }
+    this.playBakedFile(AUDIO_PACK.sfx['crossbow-volley'], 'sfx', () => this.playSteelClash(pan), true);
   }
 
-  playMarchingHooves() {
+  playMarchingHooves(pan = 0) {
+    if (Math.abs(Number(pan) || 0) > 0.15) {
+      this.playSnowHooves(pan);
+      return;
+    }
     this.playBakedFile(AUDIO_PACK.sfx['marching-hooves'], 'sfx', () => this.playClick(), true);
+  }
+
+  playGateChains(pan = 0) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [0, 0.07, 0.15].forEach((delay, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220 + idx * 55, now + delay);
+      osc.frequency.exponentialRampToValueAtTime(120, now + delay + 0.09);
+      gain.gain.setValueAtTime(Math.max(0.001, 0.035 * this.volumes.sfx), now + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.1);
+      osc.connect(gain);
+      this._connectSfxDestination(ctx, gain, pan);
+      osc.start(now + delay);
+      osc.stop(now + delay + 0.11);
+    });
+  }
+
+  playRavenCall(pan = 0) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(780, now);
+    osc.frequency.exponentialRampToValueAtTime(420, now + 0.22);
+    gain.gain.setValueAtTime(Math.max(0.001, 0.028 * this.volumes.sfx), now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+    osc.connect(gain);
+    this._connectSfxDestination(ctx, gain, pan);
+    osc.start(now);
+    osc.stop(now + 0.25);
+  }
+
+  playSiegeImpact(pan = 0) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(115, now);
+    osc.frequency.exponentialRampToValueAtTime(34, now + 0.34);
+    gain.gain.setValueAtTime(Math.max(0.001, 0.08 * this.volumes.sfx), now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+    osc.connect(gain);
+    this._connectSfxDestination(ctx, gain, pan);
+    osc.start(now);
+    osc.stop(now + 0.38);
+  }
+
+  playQuillScratch() {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(1650, now);
+    osc.frequency.linearRampToValueAtTime(1120, now + 0.05);
+    gain.gain.setValueAtTime(Math.max(0.001, 0.018 * this.volumes.sfx), now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+    osc.connect(gain);
+    this._connectSfxDestination(ctx, gain, 0);
+    osc.start(now);
+    osc.stop(now + 0.07);
+  }
+
+  playSnowHooves(pan = 0) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [0, 0.08, 0.19].forEach((d) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(140, now + d);
+      osc.frequency.exponentialRampToValueAtTime(62, now + d + 0.06);
+      gain.gain.setValueAtTime(Math.max(0.001, 0.032 * this.volumes.sfx), now + d);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + d + 0.07);
+      osc.connect(gain);
+      this._connectSfxDestination(ctx, gain, pan);
+      osc.start(now + d);
+      osc.stop(now + d + 0.08);
+    });
   }
 
   /**

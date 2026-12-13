@@ -74,6 +74,30 @@ SEAT_SPECS = [
 ]
 
 
+WINTER_SEAT_SLUGS = {
+    'blackthorne-keep',
+    'frostgate-citadel',
+    'rimegard',
+    'falcrest',
+    'hollow-crown-citadel',
+}
+
+
+def make_snow_cap_mat(name='SnowCap'):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    bsdf = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    bsdf.inputs['Base Color'].default_value = (0.86, 0.90, 0.95, 1.0)
+    bsdf.inputs['Roughness'].default_value = 0.62
+    if 'Coat Weight' in bsdf.inputs:
+        bsdf.inputs['Coat Weight'].default_value = 0.18
+    nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
+    return mat
+
+
 def add_box(bm, loc, size, rot_z=0.0):
     ret = bmesh.ops.create_cube(bm, size=1.0)
     for v in ret['verts']:
@@ -118,7 +142,7 @@ def link_bm(name, bm, mat, bevel=True):
     return obj
 
 
-def build_seat_geometry(slug, primary_kind, roof_kind, banner_col, archetype):
+def build_seat_geometry(slug, primary_kind, roof_kind, banner_col, archetype, winter=False):
     stone = make_weathered_stone_mat(f'{slug}_Stone')
     basalt = make_dark_basalt_mat()
     obsidian = make_obsidian_ruin_mat()
@@ -130,7 +154,7 @@ def build_seat_geometry(slug, primary_kind, roof_kind, banner_col, archetype):
     banner = make_banner_cloth_mat(f'{slug}_Banner', base_col=banner_col, hi_col=tuple(min(1.0, c * 1.25) for c in banner_col[:3]) + (1.0,))
 
     main_mat = {'stone': stone, 'basalt': basalt, 'obsidian': obsidian, 'timber': timber}[primary_kind]
-    roof_mat = {'slate': slate, 'gold': gold, 'crimson': banner}[roof_kind]
+    roof_mat = make_snow_cap_mat(f'{slug}_SnowRoof') if winter else {'slate': slate, 'gold': gold, 'crimson': banner}[roof_kind]
 
     bm_m, bm_r, bm_t, bm_a, bm_b, bm_e = bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new()
 
@@ -235,49 +259,69 @@ def build_seat_geometry(slug, primary_kind, roof_kind, banner_col, archetype):
         link_bm(f'{slug}_Banner', bm_b, banner, bevel=False),
         link_bm(f'{slug}_Ember', bm_e, ember, bevel=False),
     ]
+    if winter:
+        bm_snow = bmesh.new()
+        add_box(bm_snow, (0, 0, 0.155), (1.94, 1.94, 0.04))
+        add_box(bm_snow, (0.35, -0.58, 0.19), (0.55, 0.42, 0.05))
+        add_box(bm_snow, (-0.48, 0.46, 0.19), (0.62, 0.46, 0.05))
+        objs.append(link_bm(f'{slug}_SnowDrift', bm_snow, make_snow_cap_mat(f'{slug}_SnowDriftMat'), bevel=False))
     return objs
 
 
 def main():
     t0 = time.time()
-    manifest = {'version': '3.4.0', 'seats': {}}
+    manifest = {'version': '4.5.0', 'resolutionPx': 512, 'format': 'webp', 'seats': {}, 'winterSeats': {}}
     rendered_slugs = []
 
     for slug, seat_id, primary_kind, roof_kind, banner_col, archetype in SEAT_SPECS:
-        clear_scene()
-        setup_agx_studio(samples=24, use_transparent=True, fmt='PNG', quality=92, contrast_look=True)
-        scene = bpy.context.scene
-        scene.render.resolution_x = 256
-        scene.render.resolution_y = 256
-        scene.render.resolution_percentage = 100
-        scene.render.image_settings.file_format = 'PNG'
-        scene.render.image_settings.color_mode = 'RGBA'
+        for is_winter in ([False, True] if slug in WINTER_SEAT_SLUGS else [False]):
+            clear_scene()
+            setup_agx_studio(samples=24, use_transparent=True, fmt='WEBP', quality=90, contrast_look=True)
+            scene = bpy.context.scene
+            scene.render.resolution_x = 512
+            scene.render.resolution_y = 512
+            scene.render.resolution_percentage = 100
+            scene.render.image_settings.file_format = 'WEBP'
+            scene.render.image_settings.quality = 90
+            scene.render.image_settings.color_mode = 'RGBA'
 
-        add_three_point_sprite_lights()
-        add_shadow_catcher_plane(size=8.0)
-        add_isometric_sprite_camera(ortho_scale=2.55, pitch_deg=38.0, yaw_deg=45.0, target_z=0.58)
+            add_three_point_sprite_lights()
+            add_shadow_catcher_plane(size=8.0)
+            add_isometric_sprite_camera(ortho_scale=2.55, pitch_deg=38.0, yaw_deg=45.0, target_z=0.58)
 
-        objs = build_seat_geometry(slug, primary_kind, roof_kind, banner_col, archetype)
-        normalize_and_ground_objects(objs, target_extent=1.68)
+            out_slug = f'{slug}-winter' if is_winter else slug
+            objs = build_seat_geometry(out_slug, primary_kind, roof_kind, banner_col, archetype, winter=is_winter)
+            normalize_and_ground_objects(objs, target_extent=1.68)
 
-        out_png = os.path.join(SEATS_DIR, f'{slug}.png')
-        scene.render.filepath = out_png
-        bpy.ops.render.render(write_still=True)
+            out_webp = os.path.join(SEATS_DIR, f'{out_slug}.webp')
+            scene.render.filepath = out_webp
+            bpy.ops.render.render(write_still=True)
 
-        manifest['seats'][seat_id] = {
-            'id': seat_id,
-            'slug': slug,
-            'sprite': f'assets/sprites/seats/{slug}.png',
-            'archetype': archetype
-        }
-        rendered_slugs.append(slug)
+            if is_winter:
+                manifest['winterSeats'][seat_id] = {
+                    'id': seat_id,
+                    'slug': out_slug,
+                    'sprite': f'assets/sprites/seats/{out_slug}.webp',
+                    'resolutionPx': 512,
+                    'archetype': archetype
+                }
+            else:
+                manifest['seats'][seat_id] = {
+                    'id': seat_id,
+                    'slug': slug,
+                    'sprite': f'assets/sprites/seats/{slug}.webp',
+                    'legacyPng': f'assets/sprites/seats/{slug}.png',
+                    'resolutionPx': 512,
+                    'archetype': archetype
+                }
+            rendered_slugs.append(out_slug)
 
     with open(os.path.join(SEATS_DIR, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(manifest, f, indent=2)
 
-    contact_path = os.path.join(SCRATCH_DIR, 'preview_13_seats_contact.png')
+    contact_path = os.path.join(SCRATCH_DIR, 'preview_512_seats_winter_contact.png')
     build_sprite_contact_sheet(SEATS_DIR, rendered_slugs, contact_path, cell_px=256)
-    print(f'Baked all {len(rendered_slugs)} bespoke Blender 5.3 seat miniatures in {time.time() - t0:.1f}s -> {contact_path}')
+    print(f'Baked all {len(rendered_slugs)} 512px WebP Blender 5.3 seats (13 base + 5 winter) in {time.time() - t0:.1f}s -> {contact_path}')
 
 
 if __name__ == '__main__':

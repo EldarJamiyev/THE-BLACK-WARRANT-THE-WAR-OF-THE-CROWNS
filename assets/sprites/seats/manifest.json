@@ -1,82 +1,147 @@
 {
-  "version": "3.4.0",
+  "version": "4.5.0",
+  "resolutionPx": 512,
+  "format": "webp",
   "seats": {
     "blackthorne_keep": {
       "id": "blackthorne_keep",
       "slug": "blackthorne-keep",
-      "sprite": "assets/sprites/seats/blackthorne-keep.png",
+      "sprite": "assets/sprites/seats/blackthorne-keep.webp",
+      "legacyPng": "assets/sprites/seats/blackthorne-keep.png",
+      "resolutionPx": 512,
       "archetype": "citadel"
     },
     "frostgate": {
       "id": "frostgate",
       "slug": "frostgate-citadel",
-      "sprite": "assets/sprites/seats/frostgate-citadel.png",
+      "sprite": "assets/sprites/seats/frostgate-citadel.webp",
+      "legacyPng": "assets/sprites/seats/frostgate-citadel.png",
+      "resolutionPx": 512,
       "archetype": "gatehouse"
     },
     "valedorn_city": {
       "id": "valedorn_city",
       "slug": "valedorn-city",
-      "sprite": "assets/sprites/seats/valedorn-city.png",
+      "sprite": "assets/sprites/seats/valedorn-city.webp",
+      "legacyPng": "assets/sprites/seats/valedorn-city.png",
+      "resolutionPx": 512,
       "archetype": "royal_city"
     },
     "rimegard": {
       "id": "rimegard",
       "slug": "rimegard",
-      "sprite": "assets/sprites/seats/rimegard.png",
+      "sprite": "assets/sprites/seats/rimegard.webp",
+      "legacyPng": "assets/sprites/seats/rimegard.png",
+      "resolutionPx": 512,
       "archetype": "nordic_keep"
     },
     "aurevannis": {
       "id": "aurevannis",
       "slug": "aurevannis",
-      "sprite": "assets/sprites/seats/aurevannis.png",
+      "sprite": "assets/sprites/seats/aurevannis.webp",
+      "legacyPng": "assets/sprites/seats/aurevannis.png",
+      "resolutionPx": 512,
       "archetype": "imperial_dome"
     },
     "ordu_tengir": {
       "id": "ordu_tengir",
       "slug": "ordu-tengir",
-      "sprite": "assets/sprites/seats/ordu-tengir.png",
+      "sprite": "assets/sprites/seats/ordu-tengir.webp",
+      "legacyPng": "assets/sprites/seats/ordu-tengir.png",
+      "resolutionPx": 512,
       "archetype": "steppe_ordu"
     },
     "falcrest": {
       "id": "falcrest",
       "slug": "falcrest",
-      "sprite": "assets/sprites/seats/falcrest.png",
+      "sprite": "assets/sprites/seats/falcrest.webp",
+      "legacyPng": "assets/sprites/seats/falcrest.png",
+      "resolutionPx": 512,
       "archetype": "mountain_fort"
     },
     "tiravel": {
       "id": "tiravel",
       "slug": "tiravel",
-      "sprite": "assets/sprites/seats/tiravel.png",
+      "sprite": "assets/sprites/seats/tiravel.webp",
+      "legacyPng": "assets/sprites/seats/tiravel.png",
+      "resolutionPx": 512,
       "archetype": "river_citadel"
     },
     "krakens_reach": {
       "id": "krakens_reach",
       "slug": "krakens-reach",
-      "sprite": "assets/sprites/seats/krakens-reach.png",
+      "sprite": "assets/sprites/seats/krakens-reach.webp",
+      "legacyPng": "assets/sprites/seats/krakens-reach.png",
+      "resolutionPx": 512,
       "archetype": "sea_lighthouse"
     },
     "thornhall": {
       "id": "thornhall",
       "slug": "thornhall",
-      "sprite": "assets/sprites/seats/thornhall.png",
+      "sprite": "assets/sprites/seats/thornhall.webp",
+      "legacyPng": "assets/sprites/seats/thornhall.png",
+      "resolutionPx": 512,
       "archetype": "woodland_hall"
     },
     "silvercross": {
       "id": "silvercross",
       "slug": "silvercross",
-      "sprite": "assets/sprites/seats/silvercross.png",
+      "sprite": "assets/sprites/seats/silvercross.webp",
+      "legacyPng": "assets/sprites/seats/silvercross.png",
+      "resolutionPx": 512,
       "archetype": "vault_citadel"
     },
     "lumenhold": {
       "id": "lumenhold",
       "slug": "lumenhold",
-      "sprite": "assets/sprites/seats/lumenhold.png",
+      "sprite": "assets/sprites/seats/lumenhold.webp",
+      "legacyPng": "assets/sprites/seats/lumenhold.png",
+      "resolutionPx": 512,
       "archetype": "cathedral"
     },
     "hollow_crown_citadel": {
       "id": "hollow_crown_citadel",
       "slug": "hollow-crown-citadel",
-      "sprite": "assets/sprites/seats/hollow-crown-citadel.png",
+      "sprite": "assets/sprites/seats/hollow-crown-citadel.webp",
+      "legacyPng": "assets/sprites/seats/hollow-crown-citadel.png",
+      "resolutionPx": 512,
+      "archetype": "ruined_crown"
+    }
+  },
+  "winterSeats": {
+    "blackthorne_keep": {
+      "id": "blackthorne_keep",
+      "slug": "blackthorne-keep-winter",
+      "sprite": "assets/sprites/seats/blackthorne-keep-winter.webp",
+      "resolutionPx": 512,
+      "archetype": "citadel"
+    },
+    "frostgate": {
+      "id": "frostgate",
+      "slug": "frostgate-citadel-winter",
+      "sprite": "assets/sprites/seats/frostgate-citadel-winter.webp",
+      "resolutionPx": 512,
+      "archetype": "gatehouse"
+    },
+    "rimegard": {
+      "id": "rimegard",
+      "slug": "rimegard-winter",
+      "sprite": "assets/sprites/seats/rimegard-winter.webp",
+      "resolutionPx": 512,
+      "archetype": "nordic_keep"
+    },
+    "falcrest": {
+      "id": "falcrest",
+      "slug": "falcrest-winter",
+      "sprite": "assets/sprites/seats/falcrest-winter.webp",
+      "resolutionPx": 512,
+      "archetype": "mountain_fort"
+    },
+    "hollow_crown_citadel": {
+      "id": "hollow_crown_citadel",
+      "slug": "hollow-crown-citadel-winter",
+      "sprite": "assets/sprites/seats/hollow-crown-citadel-winter.webp",
+      "resolutionPx": 512,
       "archetype": "ruined_crown"
     }
   }

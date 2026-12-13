@@ -1942,7 +1942,8 @@ export class WorldMapRenderer {
 
         const pol = polMap.get(s.polityId) || POLITIES[0];
         const spriteKind = resolveSettlementSpriteKind(s);
-        const archSprite = this.terrainBaker.getNamedSeatSprite?.(s.id) || this.terrainBaker.getArchSprite(spriteKind);
+        const isWinterMap = Boolean(this.sim.state.weather?.isWinter || String(this.sim.state.weather?.season || '').includes('Winter'));
+        const archSprite = this.terrainBaker.getNamedSeatSprite?.(s.id, isWinterMap) || this.terrainBaker.getArchSprite(spriteKind);
         const isHeroLandmark = spriteKind === 'blackthorne-keep' || s.tier === 'capital' || s.id === 'hollow_crown_citadel';
         const basePx = isHeroLandmark
           ? (tier === 1 ? 38 : tier === 2 ? 48 : 64)
@@ -2767,7 +2768,19 @@ export class WorldMapRenderer {
 
     ctx.restore(); // Exit World Coordinate Space
 
-    // 14C. Pre-Allocated 140-Particle Seasonal Weather Pool (Zero Per-Frame Allocations)
+    // 14C. Pre-Allocated 140-Particle Seasonal Weather Pool + 4-Season Atmospheric Wash (Zero Per-Frame Allocations)
+    const seasonName = String(this.sim.state.weather?.season || 'Late Autumn');
+    const isDeepWinter = seasonName === 'Deep Winter';
+    const isLateWinter = seasonName === 'Late Winter';
+    if (isDeepWinter || isLateWinter) {
+      ctx.save();
+      const snowGrad = ctx.createLinearGradient(0, 0, 0, viewH * 0.52);
+      snowGrad.addColorStop(0, isDeepWinter ? 'rgba(218, 234, 248, 0.16)' : 'rgba(202, 218, 232, 0.09)');
+      snowGrad.addColorStop(1, 'rgba(218, 234, 248, 0)');
+      ctx.fillStyle = snowGrad;
+      ctx.fillRect(0, 0, viewW, viewH * 0.52);
+      ctx.restore();
+    }
     if (tier >= 2 && this._weatherPool) {
       const pool = this._weatherPool;
       const isWinterWeather = Boolean(this.sim.state.weather?.isWinter || this.sim.state.weather?.season === 'Winter');

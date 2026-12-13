@@ -167,8 +167,11 @@ export function computeCurvedEdgeControlPoints(a, b, edge = {}) {
   const len = Math.max(1, Math.hypot(dx, dy));
   const nx = -dy / len;
   const ny = dx / len;
-  const bend = edge.curveBend ?? 0.18;
-  const offset = len * bend;
+  // Phase 4.5 Bezier Clamp: strictly bound perpendicular offset <= 0.14 * chordLength so dense roads never overshoot or loop
+  const maxPerp = len * 0.14;
+  const rawBend = Number.isFinite(Number(edge.curveBend)) ? Number(edge.curveBend) : 0.11;
+  const bend = Math.max(-0.14, Math.min(0.14, rawBend));
+  const offset = Math.max(-maxPerp, Math.min(maxPerp, len * bend));
 
   const cp1 = {
     x: a.x + dx * 0.33 + nx * offset,
@@ -182,9 +185,9 @@ export function computeCurvedEdgeControlPoints(a, b, edge = {}) {
   // Highland / Mountain Contour Deflection for land roads: nudge control points down-gradient toward saddles
   const isWater = edge?.tier === 'sea' || edge?.tier === 'river';
   if (!isWater && len >= 90) {
-    const probeStep = Math.min(110, Math.max(32, len * 0.14));
-    const maxShift = Math.min(130, Math.max(24, len * 0.18));
-    const deflectTowardSaddle = (pt) => {
+    const probeStep = Math.min(90, Math.max(28, len * 0.12));
+    const maxShift = Math.min(80, maxPerp * 0.65);
+    const deflectTowardSaddle = (pt, tFrac) => {
       const eCenter = sampleWorldElevation(pt.x, pt.y);
       if (eCenter < 0.32) return;
       const ePos = sampleWorldElevation(pt.x + nx * probeStep, pt.y + ny * probeStep);
@@ -203,17 +206,21 @@ export function computeCurvedEdgeControlPoints(a, b, edge = {}) {
         drop = eCenter - eNeg;
       }
       if (dir !== 0 && drop > 0.015) {
-        const shift = Math.min(maxShift, probeStep * (0.45 + Math.min(1.1, drop * 3.8)));
-        const candX = pt.x + nx * dir * shift;
-        const candY = pt.y + ny * dir * shift;
+        const shift = Math.min(maxShift, probeStep * (0.45 + Math.min(1.0, drop * 3.4)));
+        const baseX = a.x + dx * tFrac;
+        const baseY = a.y + dy * tFrac;
+        const curPerp = (pt.x - baseX) * nx + (pt.y - baseY) * ny;
+        const clampedPerp = Math.max(-maxPerp, Math.min(maxPerp, curPerp + dir * shift));
+        const candX = baseX + nx * clampedPerp;
+        const candY = baseY + ny * clampedPerp;
         if (sampleWorldElevation(candX, candY) >= 0.02) {
           pt.x = candX;
           pt.y = candY;
         }
       }
     };
-    deflectTowardSaddle(cp1);
-    deflectTowardSaddle(cp2);
+    deflectTowardSaddle(cp1, 0.33);
+    deflectTowardSaddle(cp2, 0.67);
   }
 
   return { cp1, cp2 };

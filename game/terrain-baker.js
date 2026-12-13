@@ -98,19 +98,27 @@ export const ARCH_SPRITE_PATHS = Object.freeze({
 });
 
 export const NAMED_SEAT_SPRITE_PATHS = Object.freeze({
-  blackthorne_keep: './assets/sprites/seats/blackthorne-keep.png',
-  frostgate: './assets/sprites/seats/frostgate-citadel.png',
-  valedorn_city: './assets/sprites/seats/valedorn-city.png',
-  rimegard: './assets/sprites/seats/rimegard.png',
-  aurevannis: './assets/sprites/seats/aurevannis.png',
-  ordu_tengir: './assets/sprites/seats/ordu-tengir.png',
-  falcrest: './assets/sprites/seats/falcrest.png',
-  tiravel: './assets/sprites/seats/tiravel.png',
-  krakens_reach: './assets/sprites/seats/krakens-reach.png',
-  thornhall: './assets/sprites/seats/thornhall.png',
-  silvercross: './assets/sprites/seats/silvercross.png',
-  lumenhold: './assets/sprites/seats/lumenhold.png',
-  hollow_crown_citadel: './assets/sprites/seats/hollow-crown-citadel.png'
+  blackthorne_keep: './assets/sprites/seats/blackthorne-keep.webp',
+  frostgate: './assets/sprites/seats/frostgate-citadel.webp',
+  valedorn_city: './assets/sprites/seats/valedorn-city.webp',
+  rimegard: './assets/sprites/seats/rimegard.webp',
+  aurevannis: './assets/sprites/seats/aurevannis.webp',
+  ordu_tengir: './assets/sprites/seats/ordu-tengir.webp',
+  falcrest: './assets/sprites/seats/falcrest.webp',
+  tiravel: './assets/sprites/seats/tiravel.webp',
+  krakens_reach: './assets/sprites/seats/krakens-reach.webp',
+  thornhall: './assets/sprites/seats/thornhall.webp',
+  silvercross: './assets/sprites/seats/silvercross.webp',
+  lumenhold: './assets/sprites/seats/lumenhold.webp',
+  hollow_crown_citadel: './assets/sprites/seats/hollow-crown-citadel.webp'
+});
+
+export const NAMED_SEAT_WINTER_SPRITE_PATHS = Object.freeze({
+  blackthorne_keep: './assets/sprites/seats/blackthorne-keep-winter.webp',
+  frostgate: './assets/sprites/seats/frostgate-citadel-winter.webp',
+  rimegard: './assets/sprites/seats/rimegard-winter.webp',
+  falcrest: './assets/sprites/seats/falcrest-winter.webp',
+  hollow_crown_citadel: './assets/sprites/seats/hollow-crown-citadel-winter.webp'
 });
 
 export const BATTLEFIELD_PLATE_PATHS = Object.freeze({
@@ -214,6 +222,7 @@ export class TerrainChunkBaker {
     this.sprites = {};
     this.archSprites = {};
     this.namedSeatSprites = {};
+    this.namedSeatWinterSprites = {};
     this.propSprites = {};
     this.battlePlates = {};
     this.unitSprites = {};
@@ -331,6 +340,14 @@ export class TerrainChunkBaker {
       img.src = url;
       this.namedSeatSprites[seatId] = img;
     }
+    for (const [seatId, url] of Object.entries(NAMED_SEAT_WINTER_SPRITE_PATHS)) {
+      pending++;
+      const img = new Image();
+      img.onload = onDone;
+      img.onerror = onDone;
+      img.src = url;
+      this.namedSeatWinterSprites[seatId] = img;
+    }
 
     for (const [key, url] of Object.entries(BATTLEFIELD_PLATE_PATHS)) {
       pending++;
@@ -379,7 +396,11 @@ export class TerrainChunkBaker {
     return null;
   }
 
-  getNamedSeatSprite(seatId) {
+  getNamedSeatSprite(seatId, isWinter = false) {
+    if (isWinter) {
+      const wImg = this.namedSeatWinterSprites?.[seatId];
+      if (wImg && wImg.complete && wImg.naturalWidth > 0) return wImg;
+    }
     const img = this.namedSeatSprites?.[seatId];
     if (img && img.complete && img.naturalWidth > 0) return img;
     return null;

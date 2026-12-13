@@ -2929,13 +2929,24 @@ export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img')
   if (tier === 1) {
     const isSmallThumb = cssClass.includes('thumb') || cssClass.includes('chip');
     const baseFile = character.art.replace('assets/art/characters/', '');
-    const hasWebpThumb = /^[a-z0-9-]+\.jpg$/.test(baseFile);
+    const hasLegacyWebpThumb = /^[a-z0-9-]+\.jpg$/.test(baseFile);
     const fullArtUrl = formatArtUrl(character.art);
-    const thumbSrc = (isSmallThumb && hasWebpThumb)
-      ? formatArtUrl(character.art.replace('assets/art/characters/', 'assets/art/thumbs/').replace(/\.jpg$/i, '.webp'))
-      : fullArtUrl;
+    let thumbSrc = fullArtUrl;
+    let usesDerivedThumb = false;
+    if (isSmallThumb && character.art.startsWith('assets/art/characters/')) {
+      if (hasLegacyWebpThumb) {
+        thumbSrc = formatArtUrl(character.art.replace('assets/art/characters/', 'assets/art/thumbs/').replace(/\.jpg$/i, '.webp'));
+        usesDerivedThumb = true;
+      } else {
+        const extSlug = baseFile.replace(/\.(?:jpg|jpeg)$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        if (extSlug) {
+          thumbSrc = formatArtUrl(`assets/art/thumbs-extended/${extSlug}.webp`);
+          usesDerivedThumb = true;
+        }
+      }
+    }
     const decoding = isSmallThumb ? 'sync' : 'async';
-    const onErr = (isSmallThumb && hasWebpThumb) ? ` onerror="this.onerror=null;this.src='${escAttr(fullArtUrl)}'"` : '';
+    const onErr = usesDerivedThumb ? ` onerror="this.onerror=null;this.src='${escAttr(fullArtUrl)}'"` : '';
     return `<img class="${escAttr(cssClass)}" data-portrait-tier="1" data-full-art="${escAttr(fullArtUrl)}" src="${escAttr(thumbSrc)}" alt="${safeName}" referrerPolicy="no-referrer" decoding="${decoding}"${onErr}>`;
   }
   if (tier === 2) {

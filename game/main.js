@@ -3059,10 +3059,11 @@ class BlackWarrantApp {
         weather: { ...this.sim.state.weather }
       },
       onBannerLoad: () => { this.battleDirty = true; },
-      onSoundEvent: (kind) => {
-        if (kind === 'volley') audio.playCrossbowVolley();
-        else if (kind === 'clash') audio.playSteelClash();
-        else if (kind === 'charge') audio.playMarchingHooves();
+      onSoundEvent: (kind, pan = 0) => {
+        if (kind === 'volley') audio.playCrossbowVolley(pan);
+        else if (kind === 'clash') audio.playSteelClash(pan);
+        else if (kind === 'charge') audio.playMarchingHooves(pan);
+        else if (kind === 'siege') audio.playSiegeImpact(pan);
       }
     });
     this.battleDirty = true;

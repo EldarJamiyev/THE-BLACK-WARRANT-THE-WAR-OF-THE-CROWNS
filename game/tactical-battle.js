@@ -1319,7 +1319,7 @@ export class TacticalBattleEngine {
           this._terrainCalloutCooldown[nearest.id] = nowSec;
           this.spawnParticle(nearest.x, nearest.y - 34, 0, -22, '#8ed3a8', 0.85, 'callout', { text: 'COVER -30%' });
         }
-        this.emitBattleSound('volley');
+        this.emitBattleSound('volley', u.x);
         this.spawnParticle(u.x, u.y, 0, 0, '#f3e1b6', 0.55, 'volley_arc', {
           sx: u.x, sy: u.y, tx: nearest.x, ty: nearest.y
         });
@@ -1375,7 +1375,7 @@ export class TacticalBattleEngine {
           this._terrainCalloutCooldown[u.id] = nowMeleeSec;
           this.spawnParticle(u.x, u.y - 36, 0, -22, '#f3d284', 0.85, 'callout', { text: 'HIGH GROUND +15%' });
         }
-        this.emitBattleSound(cavChargeBonus > 1.15 ? 'charge' : 'clash');
+        this.emitBattleSound(cavChargeBonus > 1.15 ? 'charge' : 'clash', (u.x + nearest.x) * 0.5);
         this.hitstop = 0.032;
         this.shakeTrauma = Math.min(0.65, this.shakeTrauma + 0.22);
         const mx = (u.x + nearest.x) * 0.5;
@@ -1396,14 +1396,15 @@ export class TacticalBattleEngine {
     }
   }
 
-  emitBattleSound(kind) {
+  emitBattleSound(kind, xPos = BATTLE_W * 0.5) {
     if (typeof this.onSoundEvent !== 'function') return;
     const now = this.elapsedSec || 0;
     const prev = this._lastSoundAt[kind] ?? -9;
     const minInterval = kind === 'clash' ? 0.45 : kind === 'volley' ? 0.65 : 1.1;
     if (now - prev < minInterval) return;
     this._lastSoundAt[kind] = now;
-    try { this.onSoundEvent(kind); } catch {}
+    const pan = Math.max(-0.8, Math.min(0.8, (((Number(xPos) || BATTLE_W * 0.5) / BATTLE_W) * 2 - 1) * 0.8));
+    try { this.onSoundEvent(kind, pan); } catch {}
   }
 
   applyCasualties(target, kills, byPlayer, extraMoraleShock = 0) {

@@ -1,5 +1,5 @@
 {
-  "version": "3.4.0",
+  "version": "4.5.0",
   "note": "Additive Phase 3.4 visual factory extensions. All 238 original canonical JPG artworks in assets/art/manifest.json remain 100% unmodified and protected.",
   "settlementCoverage": {
     "totalCanonicalSettlements": 120,
@@ -9,10 +9,67 @@
   "extendedLocations": {
     "saints_rest": {
       "id": "saints_rest",
-      "title": "Saint's Rest Abbey — The Silent Scriptorium",
+      "title": "Saint's Rest Abbey \u2014 The Silent Scriptorium",
       "path": "assets/art/extended/saints-rest.jpg"
     }
   },
   "namedSeatMiniaturesManifest": "assets/sprites/seats/manifest.json",
-  "namedSeatMiniaturesCount": 13
+  "namedSeatMiniaturesCount": 13,
+  "portraitThumbCoverage": {
+    "totalCanonicalCharacterPortraits": 106,
+    "legacyWebpThumbs": 58,
+    "extendedWebpThumbs": 48,
+    "totalWebpThumbsCovered": 106,
+    "extendedThumbMap": {
+      "assets/art/characters/Abbess Celeste Morn.jpg": "assets/art/thumbs-extended/abbess-celeste-morn.webp",
+      "assets/art/characters/Aga Baysal of the Wells.jpg": "assets/art/thumbs-extended/aga-baysal-of-the-wells.webp",
+      "assets/art/characters/Arch-Prelate Solon Vane \u2014 Senior Canonist of the Orthodox Lantern Wing \u00b7 Lumenhold.jpg": "assets/art/thumbs-extended/arch-prelate-solon-vane-senior-canonist-of-the-orthodox-lantern-wing-lumenhold.webp",
+      "assets/art/characters/Archivist Qadir al-Senn.jpg": "assets/art/thumbs-extended/archivist-qadir-al-senn.webp",
+      "assets/art/characters/Captain Astrid Kelp-Eye \u2014 Mist-Pilot \u00b7 Reefwatch Shoal Lighthouse.jpg": "assets/art/thumbs-extended/captain-astrid-kelp-eye-mist-pilot-reefwatch-shoal-lighthouse.webp",
+      "assets/art/characters/Captain Maeron Dusk \u2014 Commander of the Crown Guard \u00b7 Royal Palace Defence.jpg": "assets/art/thumbs-extended/captain-maeron-dusk-commander-of-the-crown-guard-royal-palace-defence.webp",
+      "assets/art/characters/Castellan Boren Kael.jpg": "assets/art/thumbs-extended/castellan-boren-kael.webp",
+      "assets/art/characters/Chancellor Lady Mira Solen \u2014 Imperial Chancellor of Avarra \u00b7 Chair of the Pass Council.jpg": "assets/art/thumbs-extended/chancellor-lady-mira-solen-imperial-chancellor-of-avarra-chair-of-the-pass-council.webp",
+      "assets/art/characters/Commander Sorin Blackwater.jpg": "assets/art/thumbs-extended/commander-sorin-blackwater.webp",
+      "assets/art/characters/Duchess-Consort Helena of Veyrmark \u2014 Mistress of the Neutrality Chancery \u00b7 Silvercross.jpeg": "assets/art/thumbs-extended/duchess-consort-helena-of-veyrmark-mistress-of-the-neutrality-chancery-silvercross.webp",
+      "assets/art/characters/Edrin Vale \u2014 Master of Heralds \u00b7 Keeper of Noble Charters.jpg": "assets/art/thumbs-extended/edrin-vale-master-of-heralds-keeper-of-noble-charters.webp",
+      "assets/art/characters/Edwyn Marr \u2014 The High Justiciar \u00b7 Senior Jurist of the High Throne.jpg": "assets/art/thumbs-extended/edwyn-marr-the-high-justiciar-senior-jurist-of-the-high-throne.webp",
+      "assets/art/characters/Foreman Varek Ironlung.jpg": "assets/art/thumbs-extended/foreman-varek-ironlung.webp",
+      "assets/art/characters/Guildmistress Verena Bargewell \u2014 Chair of the Five-Mouths Delta Syndicate.jpg": "assets/art/thumbs-extended/guildmistress-verena-bargewell-chair-of-the-five-mouths-delta-syndicate.webp",
+      "assets/art/characters/Harbormaster Torbjorn Saltbeard.jpg": "assets/art/thumbs-extended/harbormaster-torbjorn-saltbeard.webp",
+      "assets/art/characters/High Admiral Hakon Strom \u2014 Commander of the Iron-Boom Fleet \u00b7 Skeld Admiralty.jpg": "assets/art/thumbs-extended/high-admiral-hakon-strom-commander-of-the-iron-boom-fleet-skeld-admiralty.webp",
+      "assets/art/characters/High Steward Cassander Ordel \u2014 Imperial High Steward \u00b7 Brother to Empress Talia Ordel.jpeg": "assets/art/thumbs-extended/high-steward-cassander-ordel-imperial-high-steward-brother-to-empress-talia-ordel.webp",
+      "assets/art/characters/Jarl Torsten Frostmane.jpg": "assets/art/thumbs-extended/jarl-torsten-frostmane.webp",
+      "assets/art/characters/Jorin Vass \u2014 The River Marshal \u00b7 Commander of Ordel Flotillas.jpg": "assets/art/thumbs-extended/jorin-vass-the-river-marshal-commander-of-ordel-flotillas.webp",
+      "assets/art/characters/Lady Evelia Rosethorne \u2014 The Rose of Blackthorne.jpg": "assets/art/thumbs-extended/lady-evelia-rosethorne-the-rose-of-blackthorne.webp",
+      "assets/art/characters/Lady Eveline Rosenthal \u2014 The Silver Envoy.jpg": "assets/art/thumbs-extended/lady-eveline-rosenthal-the-silver-envoy.webp",
+      "assets/art/characters/Lady Lyra Vayne of High Crag \u2014 The Lady of the Mountain Crest.jpg": "assets/art/thumbs-extended/lady-lyra-vayne-of-high-crag-the-lady-of-the-mountain-crest.webp",
+      "assets/art/characters/Lady Mirena Vaust \u2014 The Queen's Master of Whispers \u00b7 Royal Intelligence Chief.jpg": "assets/art/thumbs-extended/lady-mirena-vaust-the-queen-s-master-of-whispers-royal-intelligence-chief.webp",
+      "assets/art/characters/Lock-Master Hesper Vane.jpg": "assets/art/thumbs-extended/lock-master-hesper-vane.webp",
+      "assets/art/characters/Lord Brennan Oakhart.jpg": "assets/art/thumbs-extended/lord-brennan-oakhart.webp",
+      "assets/art/characters/Lord Chamberlain Othric Pell \u2014 Master of the Valedorn Household.jpg": "assets/art/thumbs-extended/lord-chamberlain-othric-pell-master-of-the-valedorn-household.webp",
+      "assets/art/characters/MAGISTER LYSA QUILL ; Voice of the Chartered Cities \u00b7 Elector of Valedorn.jpg": "assets/art/thumbs-extended/magister-lysa-quill-voice-of-the-chartered-cities-elector-of-valedorn.webp",
+      "assets/art/characters/MARQUESS VALRIC THORNWALL ; Warden of the North.jpg": "assets/art/thumbs-extended/marquess-valric-thornwall-warden-of-the-north.webp",
+      "assets/art/characters/Master Banker Albrecht Silvermint \u2014 Senior Assayist of the Silvercross Banking Guild.jpg": "assets/art/thumbs-extended/master-banker-albrecht-silvermint-senior-assayist-of-the-silvercross-banking-guild.webp",
+      "assets/art/characters/Master Corvin Hale \u2014 The King's Last Physician \u00b7 Senior Scholar-Practitioner.jpg": "assets/art/thumbs-extended/master-corvin-hale-the-king-s-last-physician-senior-scholar-practitioner.webp",
+      "assets/art/characters/Master Severic Nhal \u2014 The Veiled Court's Hand \u00b7 Discreet Intermediary.jpg": "assets/art/thumbs-extended/master-severic-nhal-the-veiled-court-s-hand-discreet-intermediary.webp",
+      "assets/art/characters/Mina Pell \u2014 The Merchant's Ledger \u00b7 Heir of Ordel Transport Guilds.jpg": "assets/art/thumbs-extended/mina-pell-the-merchant-s-ledger-heir-of-ordel-transport-guilds.webp",
+      "assets/art/characters/Mistress Rowena Briar \u2014 Factor-General of the Thornwald Timber & Charcoal Guild.jpg": "assets/art/thumbs-extended/mistress-rowena-briar-factor-general-of-the-thornwald-timber-charcoal-guild.webp",
+      "assets/art/characters/Mortuus.jpg": "assets/art/thumbs-extended/mortuus.webp",
+      "assets/art/characters/NIGHTFALL AND THE BLACK WARRANT ARMOR ; The Weapons and Armour of the Black Warrant.jpg": "assets/art/thumbs-extended/nightfall-and-the-black-warrant-armor-the-weapons-and-armour-of-the-black-warrant.webp",
+      "assets/art/characters/Pass-Lord Davin Cragborn.jpg": "assets/art/thumbs-extended/pass-lord-davin-cragborn.webp",
+      "assets/art/characters/Prince Corin Avarenne \u2014 Highland Heir of Falcrest \u00b7 Warden of the Pass-Guard.jpg": "assets/art/thumbs-extended/prince-corin-avarenne-highland-heir-of-falcrest-warden-of-the-pass-guard.webp",
+      "assets/art/characters/Provost Aldric Bell.jpg": "assets/art/thumbs-extended/provost-aldric-bell.webp",
+      "assets/art/characters/Provost Gideon of the River Ford \u2014 Speaker of the Marcher Free Towns \u00b7 League Assembly.jpg": "assets/art/thumbs-extended/provost-gideon-of-the-river-ford-speaker-of-the-marcher-free-towns-league-assembly.webp",
+      "assets/art/characters/Renna Vale \u2014 The Engineer Who Opened the Pass \u00b7 Imperial Roadwright.jpg": "assets/art/thumbs-extended/renna-vale-the-engineer-who-opened-the-pass-imperial-roadwright.webp",
+      "assets/art/characters/Sela Fen \u2014 The Field Surgeon's Oath \u00b7 Thornwald Triage Surgeon.jpg": "assets/art/thumbs-extended/sela-fen-the-field-surgeon-s-oath-thornwald-triage-surgeon.webp",
+      "assets/art/characters/Shipwright-Matron Freya Skarsdottir \u2014 Master of the Saltspire Slipways \u00b7 Skeld Hull Guild.jpg": "assets/art/thumbs-extended/shipwright-matron-freya-skarsdottir-master-of-the-saltspire-slipways-skeld-hull-guild.webp",
+      "assets/art/characters/Stewardess Maren Coldwell \u2014 The Outer-Hall Clerk \u00b7 Frostgate Exterior Threshold.jpg": "assets/art/thumbs-extended/stewardess-maren-coldwell-the-outer-hall-clerk-frostgate-exterior-threshold.webp",
+      "assets/art/characters/Tumar Bek \u2014 The Unbowed Clan Lord \u00b7 Eastern Steppe Grazing League.jpg": "assets/art/thumbs-extended/tumar-bek-the-unbowed-clan-lord-eastern-steppe-grazing-league.webp",
+      "assets/art/characters/VOIVODE DRAGOMIR VUKOVI\u0106 ; The Warden of the River Marches.jpg": "assets/art/thumbs-extended/voivode-dragomir-vukovi-the-warden-of-the-river-marches.webp",
+      "assets/art/characters/Vargan.jpg": "assets/art/thumbs-extended/vargan.webp",
+      "assets/art/characters/Vizier Zahra al-Khalid \u2014 Grand Vizier of the Aurevannis Chancery \u00b7 Ashen Treasury.jpeg": "assets/art/thumbs-extended/vizier-zahra-al-khalid-grand-vizier-of-the-aurevannis-chancery-ashen-treasury.webp",
+      "assets/art/characters/Wardeness Brenna Moss \u2014 Keeper of the Hearth-Oath \u00b7 Thornwald Guest Wayhouse.jpg": "assets/art/thumbs-extended/wardeness-brenna-moss-keeper-of-the-hearth-oath-thornwald-guest-wayhouse.webp"
+    }
+  },
+  "winterSeatMiniaturesCount": 5
 }
