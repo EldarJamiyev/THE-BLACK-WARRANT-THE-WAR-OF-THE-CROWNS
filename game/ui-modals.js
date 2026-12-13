@@ -41,54 +41,54 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
 
   const locDossier = selectLocationDossier(sim, settlement.id);
   const tabs = [
-    { id: 'lords_hall', label: "Lord's Hall & Governance" },
-    { id: 'history', label: 'History & Chronicle' },
-    { id: 'garrison', label: 'Garrison & Muster' },
-    { id: 'market', label: 'Market & Winter Granary' },
-    { id: 'smithy', label: 'Smithy & 3-Outfit Forge' },
-    { id: 'construction', label: 'Fief Construction' },
-    { id: 'war_table', label: 'Tactical Skirmish Drill' }
+    { id: 'lords_hall', icon: '🏛', label: "Lord's Hall & Governance" },
+    { id: 'history', icon: '📖', label: 'History & Chronicle' },
+    { id: 'garrison', icon: '🛡', label: 'Garrison & Muster' },
+    { id: 'market', icon: '🌾', label: 'Market & Winter Granary' },
+    { id: 'smithy', icon: '⚒', label: 'Smithy & 3-Outfit Forge' },
+    { id: 'construction', icon: '🏰', label: 'Fief Construction' },
+    { id: 'war_table', icon: '⚔', label: 'Tactical Skirmish Drill' }
   ];
 
   const isPlayerHere = sim.state.logistics.playerParty.locationId === settlement.id;
+  const eco = sim.state.economy || {};
+  const bb = sim.state.logistics?.blackBanner || {};
+  const electorsCount = sim.getElectorSupportCount?.() ?? 1;
+  const dayNum = (sim.state.meta?.totalDaysElapsed || 0) + 1;
+  const seasonName = sim.state.weather?.season || 'Late Autumn';
+  const specBattle = mapLocationToTacticalSpec(settlement.id);
+
   let tabBody = '';
   if (activeTab === 'lords_hall') {
     tabBody = `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-        <h3 style="margin:0;font-family:var(--font-display);color:var(--gold-bright)">${esc(settlement.name)} — ${esc(settlement.kind)}</h3>
-        <button type="button" class="cmd-btn" style="padding:4px 9px;font-size:11px" data-action="read-text" data-label="${esc(settlement.name)}" data-read-text="${esc(`${settlement.name}, ${settlement.kind} of ${pol.name}. Population ${settlement.population.toLocaleString()}, Garrison ${settlement.garrison.toLocaleString()}. ${settlement.description}`)}">🔊 Read Dispatch</button>
-      </div>
-      <p style="margin:0 0 14px;color:#d6cfc0">${esc(settlement.description)}</p>
-      <div class="kv-row"><span>Sovereign Polity</span><strong>${esc(pol.name)}</strong></div>
-      ${settlement.region ? `<div class="kv-row"><span>Canon Region</span><strong>${esc(settlement.region)}</strong></div>` : ''}
-      ${settlement.infrastructure ? `<div class="kv-row"><span>Surveyed Works</span><strong>${esc(settlement.infrastructure)}</strong></div>` : ''}
-      <div class="kv-row"><span>Resident Population</span><strong>${settlement.population.toLocaleString()}</strong></div>
-      <div class="kv-row"><span>Garrison Strength</span><strong>${settlement.garrison.toLocaleString()}</strong></div>
-      <div class="kv-row"><span>Fortification Level</span><strong>Tier ${settlement.fortLevel} / 5</strong></div>
-      <div class="kv-row"><span>Frontier Legal Status</span><strong>${settlement.closedFrontier ? 'Closed Frontier (Eldar Writ Required)' : 'Continental Corridor'}</strong></div>
-      ${people.length ? `
-        <div style="margin-top:14px;padding:10px;background:#10141d;border:1px solid var(--border-hairline);border-radius:6px">
-          <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px">Court &amp; Figures Present (${people.length})</strong>
-          <div style="display:flex;flex-direction:column;gap:6px">
-            ${people.map(p => `
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 7px;background:rgba(255,255,255,0.03);border-radius:4px">
-                <div style="min-width:0">
-                  <button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(p.id)}" style="font-weight:600">${esc(p.name)}</button>
-                  <div style="font-size:11px;color:var(--ink-muted)">${esc(p.title || p.role || '')}</div>
-                </div>
-                <div style="display:flex;gap:5px;flex-shrink:0">
-                  <button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="open-dossier" data-id="${esc(p.id)}">Dossier</button>
-                  <button type="button" class="cmd-btn gold" style="padding:3px 8px;font-size:11px" data-action="open-parley" data-id="${esc(p.id)}">Parley</button>
-                </div>
-              </div>
-            `).join('')}
+      <div class="artisan-seat-showcase">
+        <div class="artisan-seat-plate-frame">
+          <img src="${esc(formatArtUrl(settlement.art || ART_ASSETS.locations.blackthorneKeep))}" alt="${esc(settlement.name)}" referrerPolicy="no-referrer">
+          <div class="artisan-seat-nameplate">
+            <strong>${esc(settlement.name.toUpperCase())}</strong>
+            <small>${esc(settlement.subtitle || settlement.kind)} · ${esc(pol.name)}</small>
           </div>
         </div>
-      ` : ''}
+        <div class="artisan-vellum-sheet artisan-seat-scroll">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+            <p style="margin:0;font-size:13px;line-height:1.5">${esc(settlement.description)}</p>
+            <button type="button" class="cmd-btn" style="padding:4px 8px;font-size:11px;flex-shrink:0" data-action="read-text" data-label="${esc(settlement.name)}" data-read-text="${esc(`${settlement.name}, ${settlement.kind} of ${pol.name}. Population ${settlement.population.toLocaleString()}, Garrison ${settlement.garrison.toLocaleString()}. ${settlement.description}`)}">🔊 Read</button>
+          </div>
+        </div>
+        <div class="artisan-seat-specs-grid">
+          <div class="artisan-spec-cell"><small>Sovereign Polity</small><strong>${esc(pol.name)}</strong></div>
+          <div class="artisan-spec-cell"><small>Canon Region</small><strong>${esc(settlement.region || pol.shortName)}</strong></div>
+          <div class="artisan-spec-cell"><small>Surveyed Works</small><strong>${esc(settlement.infrastructure || settlement.kind)}</strong></div>
+          <div class="artisan-spec-cell"><small>Resident Population</small><strong class="tabular">${settlement.population.toLocaleString()} Souls</strong></div>
+          <div class="artisan-spec-cell"><small>Garrison Strength</small><strong class="tabular">${settlement.garrison.toLocaleString()} Wardens</strong></div>
+          <div class="artisan-spec-cell"><small>Fortification Level</small><strong>Tier ${settlement.fortLevel} / 5</strong></div>
+          <div class="artisan-spec-cell" style="grid-column:1/-1"><small>Frontier Legal Status</small><strong>${settlement.closedFrontier ? 'Closed Frontier (Eldar Writ Required)' : 'Continental Corridor'}</strong></div>
+        </div>
+      </div>
       ${locDossier?.governance ? (() => {
         const gov = locDossier.governance;
         return `
-          <div style="margin-top:14px;padding:10px;background:#10141d;border:1px solid var(--border-hairline);border-radius:6px" data-testid="settlement-hub-governance">
+          <div class="artisan-gov-panel" data-testid="settlement-hub-governance">
             <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px">Civic Authority, Institutions &amp; Works (${esc(gov.authority.title)})</strong>
             <div class="kv-row"><span>Steward / Status</span><strong>${esc(gov.authority.governorName)} (${gov.authority.governorStatus === 'deputized' ? `Deputized: ${esc(gov.authority.actingDeputy)}` : 'On Station'})</strong></div>
             <div class="kv-row"><span>Roads / Granaries / Output</span><strong class="tabular">${Math.round(gov.infrastructure.roadRepairPct)}% · ${Math.round(gov.infrastructure.granaryConditionPct)}% · ${gov.localEconomy.outputEfficiencyPct}%</strong></div>
@@ -96,7 +96,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
               <div class="kv-row"><span>${esc(i.name)}</span><strong class="tabular" style="color:${i.pressureState === 'steady' ? 'var(--emerald)' : i.pressureState === 'strained' ? 'var(--gold)' : 'var(--crimson)'}">${i.healthPct}% (${esc(i.pressureState)})</strong></div>
             `).join('')}
             ${gov.activeCrises.length ? `
-              <div style="margin-top:6px;padding:6px 8px;border-left:2px solid var(--crimson);background:rgba(192,57,43,0.08)">
+              <div style="margin-top:6px;padding:6px 8px;border-left:2px solid var(--crimson);background:rgba(192,57,43,0.1)">
                 ${gov.activeCrises.map(c => `<div style="font-size:12px"><strong style="color:var(--crimson)">${esc(c.title)}</strong> (Sev ${c.severity}% · ${c.daysActive}d) — ${esc(c.source)}</div>`).join('')}
               </div>
             ` : ''}
@@ -106,7 +106,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
           </div>
         `;
       })() : ''}
-      <div class="action-row" style="margin-top:14px">
+      <div class="action-row" style="margin-top:10px;flex-wrap:wrap;gap:6px">
         ${isPlayerHere
           ? '<button type="button" class="cmd-btn gold" data-action="settlement-tab" data-tab="garrison">Stationed Here · Garrison & Muster</button>'
           : `<button type="button" class="cmd-btn gold" data-action="march-here" data-id="${settlement.id}">Order Eldar to March Here</button>`}
@@ -223,41 +223,82 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
   }
 
   return `
-    <div class="settlement-hub" role="dialog" aria-label="${esc(settlement.name)}">
-      <div class="settlement-hero">
-        <img src="${esc(formatArtUrl(settlement.art || ART_ASSETS.locations.blackthorneKeep))}" alt="${esc(settlement.name)}" referrerPolicy="no-referrer">
-        <div class="settlement-hero-content">
-          <div class="settlement-hero-top">
-            <div class="portrait-strip">
-              ${people.map(p => `
-                <div class="portrait-chip-group" style="display:inline-flex;align-items:center;gap:3px">
-                  <button type="button" class="portrait-chip" data-action="open-dossier" data-id="${p.id}" aria-label="Open Dossier for ${esc(p.name)}" title="Open ${esc(p.name)}'s Character Dossier">
-                    ${getCharacterPortraitMarkup(p, 'portrait-chip-img')}
-                    <span>${esc(p.name.split(' ')[0])}</span>
-                  </button>
-                  <button type="button" class="cmd-btn" style="padding:3px 6px;font-size:10px" data-action="open-parley" data-id="${p.id}" aria-label="Parley with ${esc(p.name)}" title="Open Parley with ${esc(p.name)}">Parley</button>
-                </div>
-              `).join('')}
-            </div>
-            <button type="button" class="cmd-btn" data-action="close-modal" aria-label="Close settlement">Close [Esc]</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:12px">
-            ${renderHeraldicBannerHTML(pol.id, { size: 'md', className: 'settlement-hero-banner' })}
-            <div>
-              <h2 style="margin:0;font-family:var(--font-display);font-size:24px;color:var(--gold-bright)">${esc(settlement.name)}</h2>
-              <small style="color:#d6cfc0">${esc(settlement.subtitle)} · ${esc(pol.name)}</small>
-            </div>
+    <div class="settlement-hub artisan-settlement-hub artisan-oak-frame" role="dialog" aria-label="${esc(settlement.name)}" data-testid="artisan-settlement-hub">
+      <div class="artisan-hub-topbar">
+        <div class="artisan-hub-stats">
+          <span><small>DAY ${dayNum}</small><strong>${esc(seasonName)}</strong></span>
+          <span><small>TREASURY</small><strong class="tabular">${Math.round(eco.treasurySM || 0).toLocaleString()} SM</strong></span>
+          <span><small>GRAIN STORES</small><strong class="tabular">${Math.round(eco.grainStoresT || 0).toLocaleString()} t</strong></span>
+          <span><small>BLACK BANNER</small><strong class="tabular">${bb.mobilizedStrength || 200} / ${bb.totalSworn || 1000}</strong></span>
+        </div>
+        <div class="artisan-hub-brand">
+          ${renderHeraldicBannerHTML(pol.id, { size: 'sm' })}
+          <div>
+            <h2>${esc(settlement.name.toUpperCase())}</h2>
+            <small>${esc(pol.name)}</small>
           </div>
         </div>
+        <div class="artisan-hub-stats right">
+          <span><small>GARRISON</small><strong class="tabular">${settlement.garrison.toLocaleString()}</strong></span>
+          <span><small>ELECTORS</small><strong class="tabular">${electorsCount} / 7</strong></span>
+          <button type="button" class="cmd-btn" data-action="close-modal" aria-label="Close settlement">Return [Esc]</button>
+        </div>
       </div>
-      <div class="settlement-body">
-        <nav class="settlement-menu" aria-label="Settlement districts">
-          ${tabs.map(t => `
-            <button type="button" class="${activeTab === t.id ? 'active' : ''}" data-action="settlement-tab" data-tab="${t.id}">${esc(t.label)}</button>
-          `).join('')}
+
+      <div class="artisan-hub-3col">
+        <nav class="artisan-hub-rail" aria-label="Settlement districts">
+          ${tabs.map(t => {
+            const isAct = activeTab === t.id;
+            return `
+              <button type="button" class="artisan-hub-tab ${isAct ? 'active' : ''}" data-action="settlement-tab" data-tab="${t.id}">
+                <span class="artisan-hub-tab-icon" aria-hidden="true">${t.icon}</span>
+                <span class="artisan-hub-tab-lbl">${esc(t.label)}</span>
+                ${isAct ? '<span class="artisan-wax-seal" aria-hidden="true">✦</span>' : ''}
+              </button>
+            `;
+          }).join('')}
         </nav>
-        <div class="settlement-content">${tabBody}</div>
+
+        <div class="artisan-hub-center">${tabBody}</div>
+
+        <aside class="artisan-hub-court" aria-label="Court and figures present">
+          <div class="artisan-hub-court-head">
+            <strong>COURT &amp; FIGURES PRESENT</strong>
+            <small>${people.length} Figure${people.length === 1 ? '' : 's'} at ${esc(settlement.name)}</small>
+          </div>
+          ${people.length ? `
+            <div class="artisan-court-grid">
+              ${people.map(p => `
+                <article class="artisan-court-card" data-character-id="${esc(p.id)}">
+                  <div class="artisan-court-portrait">
+                    ${getCharacterPortraitMarkup(p, 'portrait-img')}
+                  </div>
+                  <div class="artisan-court-meta">
+                    <strong>${esc(p.name)}</strong>
+                    <small>${esc(p.title || p.role || 'Household Figure')}</small>
+                  </div>
+                  <div class="artisan-court-actions">
+                    <button type="button" class="cmd-btn" data-action="open-dossier" data-id="${esc(p.id)}">Dossier</button>
+                    ${p.id !== 'eldar_garamov'
+                      ? `<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${esc(p.id)}">Parley</button>`
+                      : `<button type="button" class="cmd-btn gold" data-action="open-war-council">Council</button>`}
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          ` : `<div class="intel-empty" style="margin:10px">No named sovereign principals are currently stationed inside ${esc(settlement.name)}.</div>`}
+        </aside>
       </div>
+
+      <footer class="artisan-hub-footer">
+        <div class="artisan-hub-footer-actions">
+          <button type="button" class="cmd-btn gold" data-action="open-war-council">Convene War Council</button>
+          <button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="history">Read Dispatches</button>
+          <button type="button" class="cmd-btn" data-action="open-writ-drafter">Issue Sovereign Decree</button>
+          <button type="button" class="cmd-btn" data-action="launch-battle" data-scenario="${esc(specBattle.baseScenarioId || 'blackfen_bridge')}" data-location="${esc(settlement.id)}">Enter Tactical War Table</button>
+        </div>
+        <button type="button" class="cmd-btn" data-action="close-modal">Return to World Map (Esc)</button>
+      </footer>
     </div>
   `;
 }

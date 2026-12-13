@@ -434,3 +434,342 @@ a:focus-visible {
   }
 }
 
+/* ==========================================================================
+ * Phase 6.4 — Blackthorne Keep 3-Column Dark-Oak & Brass Settlement Hub
+ * ========================================================================== */
+.artisan-settlement-hub {
+  width: min(1240px, 96vw) !important;
+  max-width: 1240px !important;
+  max-height: 92vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  border-radius: 7px !important;
+}
+
+.artisan-hub-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  background: linear-gradient(180deg, #32261c 0%, #1d1610 100%);
+  border-bottom: 1.5px solid var(--brass-dark);
+  flex-wrap: wrap;
+}
+
+.artisan-hub-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.artisan-hub-stats span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.artisan-hub-stats small {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.artisan-hub-stats strong {
+  font-size: 12.5px;
+  color: var(--gold-bright);
+}
+
+.artisan-hub-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.artisan-hub-brand h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+}
+
+.artisan-hub-brand small {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.artisan-hub-3col {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1.25fr) 360px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.artisan-hub-rail {
+  background: linear-gradient(180deg, #251c14 0%, #18120d 100%);
+  border-right: 1.5px solid var(--brass-dark);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+}
+
+.artisan-hub-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #2b2118 0%, #1c150f 100%);
+  border: 1px solid rgba(196, 155, 78, 0.28);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.artisan-hub-tab.active {
+  background: linear-gradient(90deg, #684b1f 0%, #443014 75%, #2f210e 100%);
+  border-color: var(--brass-bright);
+  color: #fff4d2;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 180, 0.35);
+}
+
+.artisan-hub-tab-lbl {
+  flex: 1;
+  line-height: 1.25;
+}
+
+.artisan-hub-center {
+  padding: 14px 16px;
+  overflow-y: auto;
+  background: radial-gradient(circle at 50% 0%, rgba(74, 55, 35, 0.22), transparent 70%), #18130e;
+}
+
+.artisan-seat-plate-frame {
+  position: relative;
+  border: 1.5px solid var(--brass-mid);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+}
+
+.artisan-seat-plate-frame img {
+  display: block;
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+}
+
+.artisan-seat-nameplate {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  padding: 5px 18px;
+  background: linear-gradient(180deg, rgba(36, 27, 19, 0.96), rgba(20, 15, 11, 0.96));
+  border: 1px solid var(--brass-bright);
+  border-radius: 4px;
+  text-align: center;
+  white-space: nowrap;
+  max-width: 92%;
+}
+
+.artisan-seat-nameplate strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--gold-bright);
+}
+
+.artisan-seat-nameplate small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.artisan-seat-scroll {
+  padding: 10px 13px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.artisan-seat-specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.artisan-spec-cell {
+  padding: 7px 10px;
+  background: rgba(24, 18, 13, 0.9);
+  border: 1px solid rgba(196, 155, 78, 0.24);
+  border-radius: 4px;
+}
+
+.artisan-spec-cell small {
+  display: block;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.artisan-spec-cell strong {
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.artisan-gov-panel {
+  padding: 10px 12px;
+  background: rgba(22, 17, 12, 0.92);
+  border: 1px solid rgba(196, 155, 78, 0.28);
+  border-radius: 5px;
+}
+
+.artisan-hub-court {
+  background: linear-gradient(180deg, #211912 0%, #16110c 100%);
+  border-left: 1.5px solid var(--brass-dark);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.artisan-hub-court-head {
+  text-align: center;
+  padding: 6px 8px 9px;
+  border-bottom: 1px solid rgba(196, 155, 78, 0.32);
+  margin-bottom: 10px;
+}
+
+.artisan-hub-court-head strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+}
+
+.artisan-hub-court-head small {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.artisan-court-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.artisan-court-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #2a2017 0%, #19130d 100%);
+  border: 1.5px solid rgba(196, 155, 78, 0.42);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.52);
+}
+
+.artisan-court-portrait {
+  height: 118px;
+  background: #120e0a;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(196, 155, 78, 0.34);
+}
+
+.artisan-court-portrait img,
+.artisan-court-portrait svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+.artisan-court-meta {
+  padding: 6px 7px 5px;
+  text-align: center;
+  flex: 1;
+}
+
+.artisan-court-meta strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--gold-bright);
+  line-height: 1.2;
+}
+
+.artisan-court-meta small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+.artisan-court-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 0 6px 6px;
+}
+
+.artisan-court-actions .cmd-btn {
+  padding: 4px 4px;
+  font-size: 10px;
+  text-align: center;
+}
+
+.artisan-hub-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #291f16 0%, #17110c 100%);
+  border-top: 1.5px solid var(--brass-dark);
+  flex-wrap: wrap;
+}
+
+.artisan-hub-footer-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1040px) {
+  .artisan-hub-3col {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .artisan-hub-rail {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--brass-dark);
+  }
+  .artisan-hub-tab {
+    width: auto;
+    white-space: nowrap;
+  }
+  .artisan-hub-court {
+    border-left: 0;
+    border-top: 1px solid var(--brass-dark);
+  }
+}
+
+
