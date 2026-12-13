@@ -11,12 +11,14 @@
  */
 
 import { EN_MESSAGES } from './locales/en.js';
+import { TR_MESSAGES } from './locales/tr.js';
 import { buildPseudoCatalog, pseudolocalize } from './locales/pseudo.js';
 
 const PSEUDO_MESSAGES = buildPseudoCatalog(EN_MESSAGES);
 
 const CATALOGS = {
   en: EN_MESSAGES,
+  tr: TR_MESSAGES,
   pseudo: PSEUDO_MESSAGES,
   'pseudo-rtl': PSEUDO_MESSAGES
 };
@@ -32,6 +34,7 @@ let activeLocale = 'en';
 export function listLocales() {
   return [
     { code: 'en', label: 'English (Canonical)', dir: 'ltr' },
+    { code: 'tr', label: 'Türkçe (Turkish)', dir: 'ltr' },
     { code: 'pseudo', label: 'Pseudolocale (+35% QA)', dir: 'ltr' },
     { code: 'pseudo-rtl', label: 'Pseudolocale RTL (QA)', dir: 'rtl' }
   ];
@@ -52,8 +55,32 @@ export function setLocale(code) {
   } else {
     activeLocale = 'en';
   }
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem('bw_locale', activeLocale);
+  } catch {}
   applyDocumentLocale();
+  hydrateDocumentI18n();
   return activeLocale;
+}
+
+export function hydrateDocumentI18n(root = (typeof document !== 'undefined' ? document : null)) {
+  if (!root || typeof root.querySelectorAll !== 'function') return 0;
+  let updated = 0;
+  for (const el of root.querySelectorAll('[data-i18n]')) {
+    const key = el.getAttribute('data-i18n');
+    if (key) {
+      el.textContent = t(key, null, el.textContent);
+      updated++;
+    }
+  }
+  for (const el of root.querySelectorAll('[data-i18n-placeholder]')) {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (key) {
+      el.setAttribute('placeholder', t(key, null, el.getAttribute('placeholder') || ''));
+      updated++;
+    }
+  }
+  return updated;
 }
 
 export function applyDocumentLocale() {

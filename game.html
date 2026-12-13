@@ -66,16 +66,16 @@
         </div>
 
         <div class="title-cta-row">
-          <button type="button" id="startCampaignBtn" class="btn-primary-gold" data-start="true">
+          <button type="button" id="startCampaignBtn" class="btn-primary-gold" data-start="true" data-i18n="ui.title.start_btn">
             Begin Day 1 Campaign
           </button>
-          <button type="button" id="continueSaveBtn" class="btn-secondary-iron" style="display:none">
+          <button type="button" id="continueSaveBtn" class="btn-secondary-iron" style="display:none" data-i18n="ui.title.continue_btn">
             Continue Saved Chronicle
           </button>
-          <button type="button" id="openTitleBookBtn" class="btn-secondary-iron">
+          <button type="button" id="openTitleBookBtn" class="btn-secondary-iron" data-i18n="ui.title.novel_btn">
             Book I: Pre-War Novel
           </button>
-          <a href="./black_warrant_fandom_ultimate.html" class="btn-secondary-iron">
+          <a href="./black_warrant_fandom_ultimate.html" class="btn-secondary-iron" data-i18n="ui.title.archive_btn">
             Lore Archive ↗
           </a>
         </div>
@@ -101,7 +101,7 @@
           <button type="button" id="btnCenterCapital" class="topbar-crest" title="Center on Eldar's Company & Open Keep">
             <img class="topbar-crest-banner" src="./assets/banners/thumb/garamov_domain.webp" alt="House Garamov Banner" loading="eager" decoding="async" onerror="this.style.display='none'">
             <img src="./assets/art/characters/eldar-garamov.jpg" alt="" referrerPolicy="no-referrer">
-            <span>House Garamov</span>
+            <span data-i18n="ui.topbar.house_garamov">House Garamov</span>
           </button>
           <div id="topMetricsStrip" class="stat-strip"></div>
           <div id="topAlertRibbon" class="top-alert-ribbon" aria-label="Urgent sovereign alerts"></div>
@@ -113,15 +113,15 @@
           <button type="button" class="speed-btn" data-speed="1" aria-label="Normal speed">1×</button>
           <button type="button" class="speed-btn" data-speed="2" aria-label="Fast speed">2×</button>
           <button type="button" class="speed-btn" data-speed="3" aria-label="Maximum speed">3×</button>
-          <button type="button" id="btnCommandPalette" class="util-btn" title="Universal Search & Commands (Ctrl+Shift+K or /)" aria-label="Open Universal Command Palette">Search</button>
-          <button type="button" id="btnMobileAtlas" class="util-btn mobile-only-btn" aria-label="Open Atlas and Map Lenses">Atlas</button>
-          <button type="button" id="btnAISettings" class="util-btn" aria-label="Configure AI Engine">AI</button>
-          <button type="button" id="btnAutoVoice" class="util-btn" aria-pressed="true" title="Auto-Voice Neural Narration (ON)" aria-label="Toggle auto voice narration">Voice</button>
-          <button type="button" id="btnSoundscape" class="util-btn" aria-pressed="false" title="Toggle procedural Wind & Lute medieval soundscape" aria-label="Toggle procedural Wind and Lute soundscape">♪ Lute</button>
-          <button type="button" id="btnAudioMixer" class="util-btn" title="Open 5-Bus Audio Mixer, Real Biomes & 40-Track Soundtrack" aria-label="Open Audio Mixer and Jukebox">♪ Mixer</button>
-          <button type="button" id="btnMuteAudio" class="util-btn" aria-label="Toggle audio">Audio</button>
-          <button type="button" id="btnQuickSave" class="util-btn" title="Quick Save Chronicle (F5)" aria-label="Quick Save Chronicle">Save</button>
-          <button type="button" id="btnMenuPause" class="util-btn" aria-label="Open pause menu">Menu</button>
+          <button type="button" id="btnCommandPalette" class="util-btn" data-i18n="ui.topbar.search" title="Universal Search & Commands (Ctrl+Shift+K or /)" aria-label="Open Universal Command Palette">Search</button>
+          <button type="button" id="btnMobileAtlas" class="util-btn mobile-only-btn" data-i18n="ui.topbar.atlas" aria-label="Open Atlas and Map Lenses">Atlas</button>
+          <button type="button" id="btnAISettings" class="util-btn" data-i18n="ui.topbar.ai" aria-label="Configure AI Engine">AI</button>
+          <button type="button" id="btnAutoVoice" class="util-btn" data-i18n="ui.topbar.voice" aria-pressed="true" title="Auto-Voice Neural Narration (ON)" aria-label="Toggle auto voice narration">Voice</button>
+          <button type="button" id="btnSoundscape" class="util-btn" data-i18n="ui.topbar.lute" aria-pressed="false" title="Toggle procedural Wind & Lute medieval soundscape" aria-label="Toggle procedural Wind and Lute soundscape">♪ Lute</button>
+          <button type="button" id="btnAudioMixer" class="util-btn" data-i18n="ui.topbar.mixer" title="Open 5-Bus Audio Mixer, Real Biomes & 40-Track Soundtrack" aria-label="Open Audio Mixer and Jukebox">♪ Mixer</button>
+          <button type="button" id="btnMuteAudio" class="util-btn" data-i18n="ui.topbar.audio" aria-label="Toggle audio">Audio</button>
+          <button type="button" id="btnQuickSave" class="util-btn" data-i18n="ui.topbar.save" title="Quick Save Chronicle (F5)" aria-label="Quick Save Chronicle">Save</button>
+          <button type="button" id="btnMenuPause" class="util-btn" data-i18n="ui.topbar.menu" aria-label="Open pause menu">Menu</button>
         </div>
       </div>
 
@@ -132,7 +132,7 @@
       <aside id="statecraftDrawer" class="statecraft-drawer" aria-label="Active statecraft panel">
         <div class="drawer-header">
           <h2 id="drawerTitle">Statecraft</h2>
-          <button type="button" id="closeDrawerBtn" class="cmd-btn" aria-label="Close panel">Close</button>
+          <button type="button" id="closeDrawerBtn" class="cmd-btn" data-i18n="ui.drawer.close" aria-label="Close panel">Close</button>
         </div>
         <div id="drawerBody" class="drawer-body"></div>
       </aside>
@@ -140,17 +140,17 @@
       <!-- ZONE 3: Right Collapsible Outliner & 11 Map Lenses -->
       <aside id="rightOutliner" class="right-outliner" aria-label="Map lenses and outliner">
         <div class="outliner-head">
-          <strong>Atlas & Outliner</strong>
+          <strong data-i18n="ui.outliner.title">Atlas & Outliner</strong>
           <div style="display:flex;gap:4px;align-items:center">
             <button type="button" id="closeMobileAtlasBtn" class="cmd-btn mobile-only-btn" style="padding:3px 7px;font-size:11px" aria-label="Close mobile atlas">Done</button>
             <button type="button" id="toggleOutlinerBtn" class="cmd-btn" style="padding:3px 7px;font-size:11px" aria-label="Collapse or expand outliner">Toggle [Tab]</button>
           </div>
         </div>
         <div class="outliner-tabs" role="tablist" aria-label="Outliner sections">
-          <button type="button" class="outliner-tab-btn active" data-action="outliner-tab" data-tab="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="outliner-tab-btn" data-action="outliner-tab" data-tab="inspect" role="tab" aria-selected="false">Inspect</button>
-          <button type="button" class="outliner-tab-btn" data-action="outliner-tab" data-tab="lenses" role="tab" aria-selected="false">Lenses</button>
-          <button type="button" class="outliner-tab-btn" data-action="outliner-tab" data-tab="directory" role="tab" aria-selected="false">Directory</button>
+          <button type="button" class="outliner-tab-btn active" data-action="outliner-tab" data-tab="all" data-i18n="ui.outliner.all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="outliner-tab-btn" data-action="outliner-tab" data-tab="inspect" data-i18n="ui.outliner.inspect" role="tab" aria-selected="false">Inspect</button>
+          <button type="button" class="outliner-tab-btn" data-action="outliner-tab" data-tab="lenses" data-i18n="ui.outliner.lenses" role="tab" aria-selected="false">Lenses</button>
+          <button type="button" class="outliner-tab-btn" data-action="outliner-tab" data-tab="directory" data-i18n="ui.outliner.directory" role="tab" aria-selected="false">Directory</button>
         </div>
         <div class="outliner-body" data-active-tab="all">
           <form id="mapSearchForm" class="map-search-box" data-outliner-pane="inspect">
@@ -304,15 +304,15 @@
   <!-- Focused Pause Modal -->
   <div id="pauseModal" class="modal-backdrop">
     <div class="pause-card" role="dialog" aria-label="Campaign Paused" data-bw-id="pause-modal">
-      <h2>Campaign Paused</h2>
+      <h2 data-i18n="ui.menu.pause_title">Campaign Paused</h2>
       <div class="pause-stats">
         <div class="pause-stat-tile"><small>Day</small><strong id="pauseDays">1</strong></div>
-        <div class="pause-stat-tile"><small>Treasury</small><strong id="pauseTreasury">38,500 SM</strong></div>
-        <div class="pause-stat-tile"><small>Electors</small><strong id="pauseElectors">1 / 7</strong></div>
+        <div class="pause-stat-tile"><small data-i18n="ui.topbar.treasury">Treasury</small><strong id="pauseTreasury">38,500 SM</strong></div>
+        <div class="pause-stat-tile"><small data-i18n="ui.topbar.electors">Electors</small><strong id="pauseElectors">1 / 7</strong></div>
       </div>
       <div class="pause-settings-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;text-align:left">
         <label style="font-size:11px;color:var(--ink-muted);display:flex;flex-direction:column;gap:4px">
-          <span>Graphics Profile</span>
+          <span data-i18n="ui.graphics.profile">Graphics Profile</span>
           <select id="selectGraphicsProfile" data-bw-id="select-graphics-profile" class="cmd-btn" style="text-align:left">
             <option value="auto">Auto (Frame Governor)</option>
             <option value="low">Low (Mobile / Battery)</option>
@@ -321,19 +321,20 @@
           </select>
         </label>
         <label style="font-size:11px;color:var(--ink-muted);display:flex;flex-direction:column;gap:4px">
-          <span>Interface Locale</span>
+          <span data-i18n="ui.menu.locale_label">Interface Locale</span>
           <select id="selectUiLocale" data-bw-id="select-ui-locale" class="cmd-btn" style="text-align:left">
             <option value="en" selected>English (Canonical)</option>
+            <option value="tr">Türkçe (Turkish)</option>
             <option value="pseudo">Pseudolocale (+35% QA)</option>
             <option value="pseudo-rtl">Pseudolocale RTL (QA)</option>
           </select>
         </label>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <button type="button" id="btnResumeGame" data-bw-id="btn-resume-game" class="btn-primary-gold">Resume Campaign</button>
-        <button type="button" id="btnExportTelemetry" data-bw-id="btn-export-telemetry" class="btn-secondary-iron" style="justify-content:center">Export Playtest Telemetry (JSON)</button>
-        <button type="button" id="btnRestartGame" data-bw-id="btn-restart-game" class="btn-secondary-iron" style="justify-content:center">Restart Day 1</button>
-        <button type="button" id="btnReturnTitle" data-bw-id="btn-return-title" class="btn-secondary-iron" style="justify-content:center">Return to Title Screen</button>
+        <button type="button" id="btnResumeGame" data-bw-id="btn-resume-game" data-i18n="ui.menu.resume" class="btn-primary-gold">Resume Campaign</button>
+        <button type="button" id="btnExportTelemetry" data-bw-id="btn-export-telemetry" data-i18n="ui.menu.export_telemetry" class="btn-secondary-iron" style="justify-content:center">Export Playtest Telemetry (JSON)</button>
+        <button type="button" id="btnRestartGame" data-bw-id="btn-restart-game" data-i18n="ui.menu.restart" class="btn-secondary-iron" style="justify-content:center">Restart Day 1</button>
+        <button type="button" id="btnReturnTitle" data-bw-id="btn-return-title" data-i18n="ui.menu.return_title" class="btn-secondary-iron" style="justify-content:center">Return to Title Screen</button>
       </div>
     </div>
   </div>

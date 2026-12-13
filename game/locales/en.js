@@ -116,9 +116,18 @@ export const EN_MESSAGES = Object.freeze({
   'ui.graphics.low': 'Low (Mobile / Battery)',
   'ui.graphics.balanced': 'Balanced (Desktop)',
   'ui.graphics.ultra': 'Ultra (High-DPI Showcase)',
-  'ui.menu.pause_title': 'Chronicle & System Menu',
+  'ui.menu.pause_title': 'Campaign Paused',
+  'ui.menu.resume': 'Resume Campaign',
+  'ui.menu.restart': 'Restart Day 1',
+  'ui.menu.return_title': 'Return to Title Screen',
   'ui.menu.export_telemetry': 'Export Playtest Telemetry (JSON)',
   'ui.menu.locale_label': 'Interface Locale',
+
+  // Phase 4.3-4.7 Strategic Systems
+  'ui.summit.convene': 'Convene Great Gathering Roll-Call (7 Electors)',
+  'ui.treaty.draft': 'Draft Multi-Clause Treaty',
+  'ui.timelapse.open': 'Historical Map Timelapse',
+  'ui.annals.export': 'Export Sovereign Annals Book',
 
   // Tooltips & Ledger Math
   'ui.tooltip.daily_net': 'Net Daily Flow: {value}',
