@@ -100,7 +100,7 @@ test('Phase 6.8: Candlelit Sovereign Parley Stage preserves 7-axis gauges and wa
   assert.match(html, /artisan-evidence-seal/, 'Evidence cards render crimson wax seals');
 });
 
-test('Phase 6.8: Sovereign Audio Mixer renders 3-column acoustic console, brass sliders, 3 illustrated biomes & 40-track library', () => {
+test('Phase 6.8: Sovereign Audio Mixer renders 3-column acoustic console, brass sliders, 4 non-musical atmospheres & 40-track library', () => {
   const html = renderAudioMixerModalHTML(null, 'all');
   assert.match(html, /data-testid="audio-mixer-modal"/, 'Preserves audio-mixer-modal testid');
   assert.match(html, /artisan-mixer-grid/, 'Uses 3-column artisan acoustic grid');
@@ -108,8 +108,9 @@ test('Phase 6.8: Sovereign Audio Mixer renders 3-column acoustic console, brass 
   assert.match(html, /artisan-brass-slider/, 'Uses tactile metallic brass range sliders');
   assert.match(html, /data-testid="mixer-soundscape-layers"/, 'Preserves soundscape layer tuning testid');
   const biomeCards = html.match(/class="artisan-biome-card/g) || [];
-  assert.equal(biomeCards.length, 3, 'Renders all 3 illustrated Biome Ambience cards');
-  assert.match(html, /Mountain Blizzard/, 'Includes Mountain Blizzard biome card');
-  assert.match(html, /Blackfen Marsh/, 'Includes Blackfen Marsh biome card');
-  assert.match(html, /Great Hall Hearth/, 'Includes Great Hall Hearth biome card');
+  assert.equal(biomeCards.length, 4, 'Renders all 4 non-musical Environmental Atmosphere cards');
+  assert.match(html, /Mountain Wind &amp; Snow/, 'Includes Mountain Wind & Snow atmosphere card');
+  assert.match(html, /Marsh Rain &amp; Water/, 'Includes Marsh Rain & Water atmosphere card');
+  assert.match(html, /Great Hall Hearth Air/, 'Includes Great Hall Hearth Air atmosphere card');
+  assert.match(html, /Steppe Gale &amp; Dust/, 'Includes Steppe Gale & Dust atmosphere card');
 });

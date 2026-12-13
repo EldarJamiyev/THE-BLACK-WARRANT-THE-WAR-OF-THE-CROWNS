@@ -51,14 +51,22 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
       <div class="drawer-section" style="border-color:var(--gold-bright);background:rgba(212,179,110,0.12)">
         <h3 style="color:var(--gold-bright)">${esc(destiny.currentEnding.tier)} — ${esc(destiny.currentEnding.title)}</h3>
         <p style="margin:0 0 8px;font-size:12.5px;line-height:1.45">${esc(destiny.currentEnding.epilogue)}</p>
-        <button type="button" class="cmd-btn gold" data-action="export-illuminated-chronicle">Export Illuminated Chronicle (.html)</button>
+        <div class="action-row" style="margin-top:0;gap:6px;flex-wrap:wrap">
+          <button type="button" class="cmd-btn gold" data-action="export-illuminated-chronicle">Export Illuminated Chronicle (.html)</button>
+          <button type="button" class="cmd-btn" data-action="export-war-record-md">Export War Record (.md)</button>
+          <button type="button" class="cmd-btn" data-action="export-war-record-pdf">Export War Record (.pdf)</button>
+        </div>
       </div>
     ` : ''}
 
     <div class="drawer-section">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
         <h3 style="margin:0">Causal Campaign Chronicle Ledger</h3>
-        <span class="intel-meta-inline tabular">${feed.available ? `${feed.matchedCount} of ${feed.totalCount} records` : 'Unavailable'}</span>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="export-war-record-md">War Record (.md)</button>
+          <button type="button" class="cmd-btn gold" style="padding:3px 8px;font-size:11px" data-action="export-war-record-pdf">War Record (.pdf)</button>
+          <span class="intel-meta-inline tabular">${feed.available ? `${feed.matchedCount} of ${feed.totalCount} records` : 'Unavailable'}</span>
+        </div>
       </div>
 
       <div class="chronicle-search-bar">
@@ -172,9 +180,11 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
     <details class="intel-collapsible">
       <summary><span>Book I Pre-War Novel &amp; Campaign Destiny (${destiny.progress.length} Paths)</span></summary>
       <div class="intel-collapsible-body">
-        <div class="action-row" style="margin-top:0;margin-bottom:10px">
+        <div class="action-row" style="margin-top:0;margin-bottom:10px;flex-wrap:wrap">
           <button type="button" class="cmd-btn gold" data-action="open-chronicle-book" data-book-tab="novel">Read Book I (18 Chapters)</button>
           <button type="button" class="cmd-btn" data-action="export-illuminated-chronicle">Export Chronicle (.html)</button>
+          <button type="button" class="cmd-btn" data-action="export-war-record-md">Export War Record (.md)</button>
+          <button type="button" class="cmd-btn" data-action="export-war-record-pdf">Export War Record (.pdf)</button>
         </div>
         ${destiny.progress.map(ep => `
           <div class="kv-row">

@@ -74,19 +74,55 @@
       "id": "mountain-blizzard",
       "path": "assets/audio/ambience/mountain-blizzard.mp3",
       "source": "curated_new_songs_mp3",
+      "assetClass": "musical_composition",
+      "allowAlongsideMainSoundtrack": false,
       "line": "Jeremy Soule - Secunda (Winter Night Watch & Mountain Domain Ambience)"
     },
     "blackfen-marsh": {
       "id": "blackfen-marsh",
       "path": "assets/audio/ambience/blackfen-marsh.mp3",
       "source": "curated_new_songs_mp3",
+      "assetClass": "musical_composition",
+      "allowAlongsideMainSoundtrack": false,
       "line": "The Witcher 3 - Ladies of the Woods (Blackfen Marsh & Moorland Ambience)"
     },
     "great-hall-hearth": {
       "id": "great-hall-hearth",
       "path": "assets/audio/ambience/great-hall-hearth.mp3",
       "source": "curated_new_songs_mp3",
+      "assetClass": "musical_composition",
+      "allowAlongsideMainSoundtrack": false,
       "line": "The European Court (Great Hall Council & Hearth Ambience)"
+    }
+  },
+  "environmentalAtmospheres": {
+    "mountain_wind_snow": {
+      "id": "mountain_wind_snow",
+      "label": "Mountain Wind & Snow",
+      "subtitle": "Night's Crown High-Pass Gale (Non-Musical)",
+      "musicalContent": false,
+      "allowAlongsideMainSoundtrack": true
+    },
+    "marsh_rain_water": {
+      "id": "marsh_rain_water",
+      "label": "Marsh Rain & Water",
+      "subtitle": "Blackfen Reed Mist & Sluice Rain (Non-Musical)",
+      "musicalContent": false,
+      "allowAlongsideMainSoundtrack": true
+    },
+    "great_hall_hearth_air": {
+      "id": "great_hall_hearth_air",
+      "label": "Great Hall Hearth Air",
+      "subtitle": "Blackthorne Brazier Crackling & Stone Draft (Non-Musical)",
+      "musicalContent": false,
+      "allowAlongsideMainSoundtrack": true
+    },
+    "steppe_gale_dust": {
+      "id": "steppe_gale_dust",
+      "label": "Steppe Gale & Dust",
+      "subtitle": "Ordu-Tengir Dry Grass & Prairie Gusts (Non-Musical)",
+      "musicalContent": false,
+      "allowAlongsideMainSoundtrack": true
     }
   },
   "sfx": {

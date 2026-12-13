@@ -1955,11 +1955,13 @@ export class TacticalBattleEngine {
         const spriteImg = this.unitSpriteLookup ? this.unitSpriteLookup(spriteArch) : null;
         if (spriteImg && spriteImg.complete && spriteImg.naturalWidth >= 384) {
           const { state, frameIndex } = resolveUnitSpriteState(u);
+          const frameW = Math.max(64, Math.floor(spriteImg.naturalWidth / 6));
+          const frameH = Math.max(64, spriteImg.naturalHeight || 64);
           const bob = (state === 'march' || state === 'attack') ? Math.sin(this.elapsedSec * 9.5 + u.division) * 1.8 : 0;
-          const sprSize = Math.max(30, Math.min(form.w, form.h) * 0.96);
+          const sprSize = Math.max(38, Math.min(form.w, form.h) * 1.12);
           ctx.save();
           ctx.rotate(-u.facing);
-          ctx.drawImage(spriteImg, frameIndex * 64, 0, 64, 64, -sprSize * 0.5, -sprSize * 0.5 + bob, sprSize, sprSize);
+          ctx.drawImage(spriteImg, frameIndex * frameW, 0, frameW, frameH, -sprSize * 0.5, -sprSize * 0.5 + bob, sprSize, sprSize);
           ctx.restore();
         } else {
           this.drawMicroSoldiers(ctx, u, form, strokeBase);

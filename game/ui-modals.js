@@ -29,7 +29,13 @@ import { renderEntityChronicleHistoryHTML } from './ui/chronicle-history.js';
 import { renderDrawerContent } from './ui-drawers.js';
 import { selectLocationDossier, selectParleyContextCue } from './selectors/world-intelligence.js';
 import { renderHeraldicBannerHTML, getCharacterOrganizationBanner } from './heraldry.js';
-import { SOUNDTRACK_ALL, SOUNDSCAPE_PRESETS, SOUNDSCAPE_LAYER_SPECS } from './audio.js';
+import {
+  DEFAULT_AUDIO_VOLUMES,
+  ENVIRONMENTAL_ATMOSPHERES,
+  SOUNDTRACK_ALL,
+  SOUNDSCAPE_PRESETS,
+  SOUNDSCAPE_LAYER_SPECS
+} from './audio.js';
 import { COUNCIL_STANCES } from './war-council-engine.js';
 import { TREATY_CLAUSE_CATALOG, evaluateTreatyAcceptance } from './treaty-engine.js';
 
@@ -1515,8 +1521,10 @@ export function renderCampaignEndingModalHTML(sim, ending = null) {
             <strong class="tabular" style="font-size:16px;color:var(--gold-bright)">${Math.round(s.economy?.treasurySM || 0).toLocaleString()} SM</strong>
           </div>
         </div>
-        <div class="action-row" style="justify-content:flex-end;gap:10px;margin-top:4px">
+        <div class="action-row" style="justify-content:flex-end;gap:10px;margin-top:4px;flex-wrap:wrap">
           <button type="button" class="cmd-btn" data-action="ending-export-chronicle">Export Illuminated Chronicle</button>
+          <button type="button" class="cmd-btn" data-action="export-war-record-md">Export War Record (.md)</button>
+          <button type="button" class="cmd-btn" data-action="export-war-record-pdf">Export War Record (.pdf)</button>
           <button type="button" class="cmd-btn" data-action="ending-new-campaign">Begin New Campaign</button>
           <button type="button" class="cmd-btn gold" data-action="ending-continue-sandbox">Continue Sandbox Campaign</button>
         </div>
@@ -1576,44 +1584,43 @@ export function renderFrontierInterceptionModalHTML(interception, sim = null) {
 export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all') {
   const snap = audioEngine?.getStatusSnapshot ? audioEngine.getStatusSnapshot() : {
     muted: false,
+    playing: false,
+    paused: true,
+    activeSoundtrackCount: 0,
+    activeMusicalAmbienceCount: 0,
     shuffleEnabled: false,
+    repeatMode: 'all',
+    contextualMusicEnabled: false,
+    queuedTrackId: null,
+    atmosphereEnabled: false,
+    atmosphereId: null,
     soundscapeActive: false,
     soundscapePreset: 'wind-and-lute',
     soundscapePresetLabel: 'Wind & Lute',
     activeAmbienceId: null,
     activeTrack: SOUNDTRACK_ALL[0],
-    paused: true,
-    volumes: { master: 0.85, music: 0.42, ambience: 0.45, voice: 0.95, sfx: 0.8 }
+    volumes: { ...DEFAULT_AUDIO_VOLUMES }
   };
   const tracks = SOUNDTRACK_ALL.filter(t => activeMoodFilter === 'all' || t.mood === activeMoodFilter);
-  const vols = snap.volumes || {};
+  const vols = snap.volumes || DEFAULT_AUDIO_VOLUMES;
   const busList = [
     { key: 'master', label: 'Master Bus' },
     { key: 'music', label: 'Orchestral Music' },
-    { key: 'ambience', label: 'World Ambience' },
+    { key: 'ambience', label: 'Environmental Air' },
     { key: 'voice', label: 'Dialogue Voice' },
     { key: 'sfx', label: 'Tactical & Seal SFX' }
   ];
-  const ambList = [
-    {
-      id: 'mountain-blizzard',
-      title: 'Mountain Blizzard',
-      sub: '(Secunda)',
-      art: ART_ASSETS.locations.rimegard
-    },
-    {
-      id: 'blackfen-marsh',
-      title: 'Blackfen Marsh',
-      sub: '(Ladies of the Woods)',
-      art: ART_ASSETS.locations.blackfen
-    },
-    {
-      id: 'great-hall-hearth',
-      title: 'Great Hall Hearth',
-      sub: '(European Court)',
-      art: ART_ASSETS.factions.householdKeep || ART_ASSETS.locations.blackthorneKeep
-    }
-  ];
+  const envArtMap = {
+    rimegard: ART_ASSETS.locations.rimegard,
+    blackfen: ART_ASSETS.locations.blackfen,
+    blackthorneKeep: ART_ASSETS.factions.householdKeep || ART_ASSETS.locations.blackthorneKeep,
+    ordu_tengir: ART_ASSETS.locations.ordu_tengir || ART_ASSETS.locations.valedorn || ART_ASSETS.locations.rimegard
+  };
+  const ambList = ENVIRONMENTAL_ATMOSPHERES.map(env => ({
+    ...env,
+    art: envArtMap[env.artKey] || ART_ASSETS.locations.blackthorneKeep
+  }));
+  const repeatMode = String(snap.repeatMode || 'all').toUpperCase();
   const moodFilters = [
     { id: 'all', label: `All (${SOUNDTRACK_ALL.length})` },
     { id: 'world', label: 'World' },
@@ -1629,7 +1636,7 @@ export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all')
       <div class="drawer-header artisan-mixer-header">
         <div>
           <h2 class="artisan-mixer-title">Sovereign Audio Mixer &amp; 40-Track Chronicle</h2>
-          <small class="artisan-mixer-sub">5-Bus WebAudio Routing · -8 dB Voice Ducking · Real Ambient Biomes</small>
+          <small class="artisan-mixer-sub">Single-Soundtrack Guarantee · -8 dB Voice Ducking · Non-Musical Environmental Air</small>
         </div>
         <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
       </div>
@@ -1643,16 +1650,18 @@ export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all')
                   <img src="./assets/banners/thumb/garamov_domain.webp" alt="" onerror="this.style.display='none'">
                 </span>
                 <div style="min-width:0;flex:1">
-                  <small class="artisan-np-kicker">Now Playing</small>
+                  <small class="artisan-np-kicker">Now Playing · ${snap.activeSoundtrackCount ? '1 Active Soundtrack' : 'Idle'}</small>
                   <h3 class="artisan-np-title">${esc(snap.activeTrack?.title || 'None Selected')}</h3>
-                  <small class="artisan-np-meta">${esc(snap.activeTrack?.artist || '')} · ${esc(snap.activeTrack?.theme || '')}</small>
+                  <small class="artisan-np-meta">${esc(snap.activeTrack?.artist || '')} · ${esc(snap.activeTrack?.theme || '')}${snap.queuedTrackId ? ` · Next Queued: ${esc(snap.queuedTrackId)}` : ''}</small>
                 </div>
               </div>
-              <div class="artisan-np-controls">
+              <div class="artisan-np-controls" style="flex-wrap:wrap">
                 <button type="button" class="cmd-btn" data-action="mixer-prev-track">◀ Prev</button>
                 <button type="button" class="cmd-btn gold" data-action="mixer-toggle-play">${snap.paused ? '▶ Play' : '❚❚ Pause'}</button>
                 <button type="button" class="cmd-btn" data-action="mixer-next-track">Next ▶</button>
                 <button type="button" class="cmd-btn ${snap.shuffleEnabled ? 'gold' : ''}" data-action="mixer-toggle-shuffle">Shuffle: ${snap.shuffleEnabled ? 'ON' : 'OFF'}</button>
+                <button type="button" class="cmd-btn ${snap.repeatMode !== 'off' ? 'gold' : ''}" data-action="mixer-cycle-repeat">Repeat: ${repeatMode}</button>
+                <button type="button" class="cmd-btn ${snap.contextualMusicEnabled ? 'gold' : ''}" data-action="mixer-toggle-contextual">Scene Queue: ${snap.contextualMusicEnabled ? 'ON' : 'OFF'}</button>
               </div>
             </div>
 
@@ -1729,17 +1738,17 @@ export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all')
           <div class="artisan-mixer-col-right">
             <div class="mixer-card artisan-mixer-panel">
               <div class="artisan-mixer-card-head">
-                <h4>Biome Ambience Channels</h4>
+                <h4>Environmental Atmospheres (Non-Musical)</h4>
               </div>
               <div class="artisan-biome-stack">
                 ${ambList.map(a => {
-                  const isActive = snap.activeAmbienceId === a.id;
+                  const isActive = Boolean(snap.atmosphereEnabled && (snap.atmosphereId === a.id || snap.activeAmbienceId === a.id));
                   return `
-                    <button type="button" class="artisan-biome-card ${isActive ? 'active' : ''}" data-action="mixer-set-ambience" data-ambience="${a.id}">
-                      <img class="artisan-biome-bg" src="${esc(formatArtUrl(a.art))}" alt="${esc(a.title)}" loading="lazy" referrerpolicy="no-referrer">
+                    <button type="button" class="artisan-biome-card ${isActive ? 'active' : ''}" data-action="mixer-set-ambience" data-ambience="${esc(a.id)}">
+                      <img class="artisan-biome-bg" src="${esc(formatArtUrl(a.art))}" alt="${esc(a.label)}" loading="lazy" referrerpolicy="no-referrer">
                       <span class="artisan-biome-scrim"></span>
                       <span class="artisan-biome-copy">
-                        <strong>${esc(a.title)}</strong>
+                        <strong>${esc(a.label)}</strong>
                         <small>${esc(a.sub)}</small>
                       </span>
                       ${isActive ? '<span class="artisan-wax-seal artisan-biome-seal" aria-hidden="true">●</span>' : ''}
@@ -1759,7 +1768,7 @@ export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all')
 
               <div style="display:flex;gap:6px;margin-top:8px">
                 <button type="button" class="cmd-btn ${snap.soundscapeActive ? 'gold' : ''}" style="flex:1" data-action="mixer-toggle-synth">Procedural: ${esc(snap.soundscapePresetLabel || 'Wind & Lute')}</button>
-                <button type="button" class="cmd-btn" data-action="mixer-set-ambience" data-ambience="off">Stop Ambience</button>
+                <button type="button" class="cmd-btn" data-action="mixer-set-ambience" data-ambience="off">Stop Atmosphere</button>
               </div>
             </div>
           </div>

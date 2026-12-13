@@ -110,7 +110,14 @@ import {
   castGreatGatheringRollCall
 } from './war-council-engine.js';
 import { renderTimelapseCanvasFrame, ensureTimelapseState } from './timelapse.js';
-import { buildSovereignAnnalsHTML, buildSovereignAnnalsMarkdown, formatCampaignSeedCode } from './annals-exporter.js';
+import {
+  buildSovereignAnnalsHTML,
+  buildSovereignAnnalsMarkdown,
+  buildChronologicalWarRecordMarkdown,
+  buildChronologicalWarRecordPDF,
+  formatCampaignSeedCode,
+  parseCampaignSeedCode
+} from './annals-exporter.js';
 
 export const TUTORIAL_STEPS = [
   {
@@ -408,10 +415,60 @@ class BlackWarrantApp {
     const summaryEl = document.getElementById('startRulerSummary');
 
     const shortStartMeta = {
-      eldar_garamov: { name: 'Eldar Garamov', sub: 'Blackthorne Keep · Day 1' },
-      rovan_iii: { name: 'King Rovan III', sub: 'Rimegard · Garam Empire' },
-      isolde_valemont: { name: 'Queen Isolde', sub: 'Valedorn · Lion Crown' },
-      darius_varkhan: { name: 'Darius Varkhan', sub: 'Aurevannis · Ashen Empire' }
+      eldar_garamov: {
+        name: 'Eldar Garamov',
+        sub: 'Blackthorne Keep · Day 1',
+        cardName: 'ELDAR GARAMOV',
+        status: 'Grand Duke of House Garamov · 32 Winters',
+        forces: '1,000 Sworn Black Banner · 700 Domain Wardens',
+        territory: '18,240 km² Sovereign Domain · 565 km Closed Frontier',
+        base: "Blackthorne Keep, Night's Crown",
+        event: 'Late Autumn Dawn Watch · Day 1, 06:00 · The King has fallen.'
+      },
+      rovan_iii: {
+        name: 'King Rovan III',
+        sub: 'Rimegard · Garam Empire',
+        cardName: 'KING ROVAN III',
+        status: 'King of Garam · Northern Crownlands Sovereign',
+        forces: '26,000–32,000 Garam Imperial Army · Monolith Supply Trains',
+        territory: 'Rimegard High Realm · Northern Passes & Timber Sledge-Ramps',
+        base: 'Rimegard Citadel, Garam Empire',
+        event: 'Winter Grain Ledger Crisis · Monolith Convoys & Frontier Compact.'
+      },
+      isolde_valemont: {
+        name: 'Queen Isolde',
+        sub: 'Valedorn · Lion Crown',
+        cardName: 'QUEEN ISOLDE VALEMONT',
+        status: 'Queen Claimant of House Valemont · High Capital Regent',
+        forces: '12,000 Valedorn Crown Guard · Electoral Chancery Writs',
+        territory: 'Valedorn Capital · Lion Square & Crownlands Mint',
+        base: 'Valedorn High Palace, Central Crownlands',
+        event: 'Succession Interregnum · Assemble 4 of 7 Electors for Recognition.'
+      },
+      darius_varkhan: {
+        name: 'Darius Varkhan',
+        sub: 'Aurevannis · Ashen Empire',
+        cardName: 'EMPEROR DARIUS VARKHAN',
+        status: 'Emperor of the Ashen Empire · Sovereign of Aurevannis',
+        forces: '46,000 Standing Imperial Legion · Siege Foundry Cohorts',
+        territory: 'Aurevannis Metropolis · Quillspire Registry & Southern Roads',
+        base: 'Aurevannis Imperial Seat, Ashen Empire',
+        event: 'Continental Expansion & Steel Ledger · Seven-Empire Reckoning.'
+      }
+    };
+
+    const syncSelectedSovereignCard = (charObj) => {
+      const meta = shortStartMeta[charObj?.id] || shortStartMeta.eldar_garamov;
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt('sovCardName', meta.cardName || charObj?.name?.toUpperCase() || 'ELDAR GARAMOV');
+      setTxt('sovCardStatus', meta.status || charObj?.title || '');
+      setTxt('sovCardForces', meta.forces || '');
+      setTxt('sovCardTerritory', meta.territory || '');
+      setTxt('sovCardBase', meta.base || '');
+      setTxt('sovCardEvent', meta.event || '');
     };
 
     const renderRulers = () => {
@@ -429,6 +486,7 @@ class BlackWarrantApp {
       }).join('');
       const chosen = playable.find(c => c.id === this.selectedStartChar) || playable[0];
       summaryEl.textContent = chosen.startSummary;
+      syncSelectedSovereignCard(chosen);
     };
 
     renderRulers();
@@ -447,6 +505,43 @@ class BlackWarrantApp {
       audio.playClick();
       this.selectedToneMode = btn.dataset.tone;
       document.querySelectorAll('#toneSelector .tone-btn').forEach(b => b.classList.toggle('active', b === btn));
+    });
+
+    const syncTitleAudioChip = () => {
+      const btn = document.getElementById('titleAudioToggleBtn');
+      if (!btn) return;
+      btn.textContent = audio.muted ? 'AUDIO: OFF' : 'AUDIO: ON';
+      btn.setAttribute('aria-pressed', audio.muted ? 'false' : 'true');
+      const hudMute = document.getElementById('btnMuteAudio');
+      if (hudMute) {
+        hudMute.textContent = audio.muted ? 'Muted' : 'Audio';
+        hudMute.classList.toggle('active', audio.muted);
+      }
+    };
+    syncTitleAudioChip();
+
+    document.getElementById('titleAudioToggleBtn')?.addEventListener('click', () => {
+      const muted = audio.toggleMute();
+      if (muted) {
+        voiceNarrator.stop();
+        if (audio.isSoundscapeActive()) {
+          audio.stopSoundscape();
+          this._syncSoundscapeHUD?.();
+        }
+      } else {
+        audio.playClick();
+      }
+      syncTitleAudioChip();
+    });
+
+    document.getElementById('titleSettingsBtn')?.addEventListener('click', () => {
+      audio.playClick();
+      this.openAISettingsModal();
+    });
+
+    document.getElementById('titleVersionBtn')?.addEventListener('click', () => {
+      audio.playClick();
+      this.showFeedback('The Black Warrant v1.0.4 "VALEDORN" · Pure-2D Canvas2D · 1,010 Story Cards · 24,000 Survey Cells.');
     });
 
     document.getElementById('startCampaignBtn').addEventListener('click', (e) => {
@@ -485,9 +580,17 @@ class BlackWarrantApp {
 
   startCampaign() {
     audio.playSealStamp();
+    const rawSeed = document.getElementById('titleSeedInput')?.value || 'BW-424242';
+    const seed = parseCampaignSeedCode(rawSeed);
+    const ruleset = {
+      harshWinter: Boolean(document.getElementById('titleHarshWinterChk')?.checked),
+      ironmanSingleSlot: Boolean(document.getElementById('titleIronmanChk')?.checked)
+    };
     this.sim = new GameSimulation({
+      seed,
       startCharacterId: this.selectedStartChar,
-      toneMode: this.selectedToneMode
+      toneMode: this.selectedToneMode,
+      ruleset
     });
     this.roleplay = new RoleplayEngine(this.sim);
     this.mapRenderer.sim = this.sim;
@@ -510,13 +613,15 @@ class BlackWarrantApp {
     this.closeModal();
     this.mapWarmupUntil = performance.now() + 900;
     this.markMapDirty();
-    audio.playContextualMusic({ characterId: this.selectedStartChar, locationId: this.sim.state.logistics.playerParty.locationId });
-    audio.startAmbience(audio.resolveBiomeAmbience({
-      locationId: this.sim.state.logistics.playerParty.locationId,
-      polityId: startNode?.polityId || 'garamov_domain',
-      season: this.sim.state.weather?.season,
-      isWinter: Boolean(this.sim.state.weather?.isWinter)
-    }));
+    audio.ensureCampaignSoundtrack({ characterId: this.selectedStartChar, locationId: this.sim.state.logistics.playerParty.locationId });
+    if (audio.atmosphereEnabled) {
+      audio.startAmbience(audio.resolveBiomeAmbience({
+        locationId: this.sim.state.logistics.playerParty.locationId,
+        polityId: startNode?.polityId || 'garamov_domain',
+        season: this.sim.state.weather?.season,
+        isWinter: Boolean(this.sim.state.weather?.isWinter)
+      }));
+    }
     this.refreshHUD();
     this.renderTutorial();
   }
@@ -557,7 +662,7 @@ class BlackWarrantApp {
       }
       if (type === 'dilemma' && payload) {
         audio.playSealStamp();
-        audio.playContextualMusic({ eventId: 'dilemma' });
+        audio.requestContextualMusic({ eventId: 'dilemma' });
         this.openDilemmaModal(payload);
       }
       if (type === 'endingUnlocked' && payload) {
@@ -1836,6 +1941,14 @@ class BlackWarrantApp {
       } else if (action === 'mixer-toggle-shuffle') {
         audio.toggleShuffle();
         this.openAudioMixerModal();
+      } else if (action === 'mixer-cycle-repeat') {
+        audio.playClick();
+        audio.cycleRepeatMode();
+        this.openAudioMixerModal();
+      } else if (action === 'mixer-toggle-contextual') {
+        audio.playClick();
+        audio.setContextualMusicEnabled(!audio.contextualMusicEnabled);
+        this.openAudioMixerModal();
       } else if (action === 'mixer-set-ambience') {
         audio.playClick();
         const aid = actEl.dataset.ambience || 'off';
@@ -1944,6 +2057,30 @@ class BlackWarrantApp {
         a.click();
         URL.revokeObjectURL(url);
         this.showFeedback(`Exported Sovereign Annals Book (${isMd ? '.md' : '.html'}).`);
+      } else if (action === 'export-war-record-md') {
+        audio.playSealStamp();
+        const md = buildChronologicalWarRecordMarkdown(this.sim.state);
+        const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const seedCode = formatCampaignSeedCode(this.sim.state.meta?.seed || 424242);
+        a.download = `black-warrant-war-record-${seedCode}-day-${(this.sim.state.meta.totalDaysElapsed || 0) + 1}.md`;
+        a.click();
+        URL.revokeObjectURL(url);
+        this.showFeedback('Exported Chronological War Record (.md).');
+      } else if (action === 'export-war-record-pdf') {
+        audio.playSealStamp();
+        const pdfBytes = buildChronologicalWarRecordPDF(this.sim.state);
+        const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const seedCode = formatCampaignSeedCode(this.sim.state.meta?.seed || 424242);
+        a.download = `black-warrant-war-record-${seedCode}-day-${(this.sim.state.meta.totalDaysElapsed || 0) + 1}.pdf`;
+        a.click();
+        URL.revokeObjectURL(url);
+        this.showFeedback('Exported Chronological War Record (.pdf).');
       } else if (action === 'open-treaty-drafter') {
         audio.playClick();
         this.treatyDraftState = { targetPolityId: actEl.dataset.polity || 'valedorn', clauses: ['grain_import_quota', 'customs_toll_schedule'], sweetenerSM: 0 };
@@ -2627,8 +2764,10 @@ class BlackWarrantApp {
     this.activeSettlement = settlement;
     this.activeSettlementTab = 'lords_hall';
     this.activeParley = null;
-    audio.playContextualMusic({ locationId: settlement?.id, polityId: settlement?.polityId });
-    audio.startAmbience('great-hall-hearth');
+    audio.requestContextualMusic({ locationId: settlement?.id, polityId: settlement?.polityId });
+    if (audio.atmosphereEnabled) {
+      audio.startAmbience('great_hall_hearth_air');
+    }
     this.renderActiveSettlementHub();
   }
 
@@ -2644,8 +2783,10 @@ class BlackWarrantApp {
     this.activeParley = this.roleplay.openParley(charId);
     this.notifyOnboardingAction('open_parley');
     this.activeStance = 'sovereign_law';
-    audio.playContextualMusic({ characterId: charId, polityId: this.activeParley?.character?.polityId });
-    audio.startAmbience('great-hall-hearth');
+    audio.requestContextualMusic({ characterId: charId, polityId: this.activeParley?.character?.polityId });
+    if (audio.atmosphereEnabled) {
+      audio.startAmbience('great_hall_hearth_air');
+    }
     this.parleyTranscript = [{
       speaker: this.activeParley.character.name,
       text: this.activeParley.speech,
@@ -2827,7 +2968,7 @@ class BlackWarrantApp {
   openWarCouncilModal() {
     this.activeSettlement = null;
     this.activeParley = null;
-    audio.playContextualMusic({ eventId: 'war_council' });
+    audio.requestContextualMusic({ eventId: 'war_council' });
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderWarCouncilHTML(null, false);
     backdrop.classList.add('open');
@@ -2837,7 +2978,7 @@ class BlackWarrantApp {
     this.activeSettlement = null;
     this.activeParley = null;
     this.closeDrawer();
-    audio.playContextualMusic({ eventId: 'diplomacy' });
+    audio.requestContextualMusic({ eventId: 'diplomacy' });
     const summit = buildGreatGatheringSummitState(this.sim.state);
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderGreatGatheringSummitHTML(summit, null);
@@ -2903,7 +3044,7 @@ class BlackWarrantApp {
     if (!dilemma) return;
     this.activeSettlement = null;
     this.activeParley = null;
-    audio.playContextualMusic({ eventId: 'dilemma' });
+    audio.requestContextualMusic({ eventId: 'dilemma' });
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderDilemmaModalHTML(dilemma, this.sim);
     backdrop.classList.add('open');
@@ -2913,7 +3054,7 @@ class BlackWarrantApp {
     if (!aftermath) return;
     this.activeSettlement = null;
     this.activeParley = null;
-    audio.playContextualMusic({ eventId: 'battle_aftermath' });
+    audio.requestContextualMusic({ eventId: 'battle_aftermath' });
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderBattleAftermathModalHTML(aftermath, this.sim);
     backdrop.classList.add('open');
@@ -2924,7 +3065,7 @@ class BlackWarrantApp {
     const siege = this.sim.state.logistics.activeSieges?.[locId] || null;
     this.activeSettlement = null;
     this.activeParley = null;
-    audio.playContextualMusic({ eventId: 'overland_siege', locationId: locId });
+    audio.requestContextualMusic({ eventId: 'overland_siege', locationId: locId });
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderOverlandSiegeModalHTML(siege || { settlementId: locId }, this.sim);
     backdrop.classList.add('open');
@@ -2934,7 +3075,7 @@ class BlackWarrantApp {
     this.activeSettlement = null;
     this.activeParley = null;
     this.activeDossierCharId = null;
-    audio.playContextualMusic({ eventId: ending?.id === 'winter_famine_collapse' ? 'tragic_ending' : 'coronation' });
+    audio.requestContextualMusic({ eventId: ending?.id === 'winter_famine_collapse' ? 'tragic_ending' : 'coronation' });
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderCampaignEndingModalHTML(this.sim, ending);
     backdrop.classList.add('open');
@@ -2966,7 +3107,7 @@ class BlackWarrantApp {
   openWritDrafterModal() {
     this.activeSettlement = null;
     this.activeParley = null;
-    audio.playContextualMusic({ eventId: 'writ_drafter' });
+    audio.requestContextualMusic({ eventId: 'writ_drafter' });
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderWritDrafterHTML(this.sim);
     backdrop.classList.add('open');
@@ -2996,7 +3137,7 @@ class BlackWarrantApp {
       this.bookReaderState.query = '';
       this.bookReaderState.partId = 'all';
     }
-    audio.playContextualMusic({ eventId: 'book_reader' });
+    audio.requestContextualMusic({ eventId: 'book_reader' });
     this.renderActiveBookReader();
   }
 
@@ -3039,12 +3180,14 @@ class BlackWarrantApp {
     }
     this.updateHoverReadout(loc, -1);
     this.refreshOutlinerOnly();
-    audio.startAmbience(audio.resolveBiomeAmbience({
-      locationId: loc.id,
-      polityId: loc.polityId,
-      season: this.sim.state.weather?.season,
-      isWinter: Boolean(this.sim.state.weather?.isWinter)
-    }));
+    if (audio.atmosphereEnabled) {
+      audio.startAmbience(audio.resolveBiomeAmbience({
+        locationId: loc.id,
+        polityId: loc.polityId,
+        season: this.sim.state.weather?.season,
+        isWinter: Boolean(this.sim.state.weather?.isWinter)
+      }));
+    }
     this.showFeedback(`Focused Atlas on ${loc.name}.`);
     if (opts.openHub && loc.isCanonical !== false) this.openSettlementHub(loc);
   }
@@ -3097,13 +3240,15 @@ class BlackWarrantApp {
     this.sim.state.meta.paused = true;
     const resolvedBattleLoc = locationId ? resolveLocationId(locationId) : null;
     const activeSiege = resolvedBattleLoc ? (this.sim.state.logistics?.activeSieges?.[resolvedBattleLoc] || null) : null;
-    audio.playContextualMusic({ eventId: activeSiege ? 'siege_assault' : 'tactical_battle', locationId });
-    audio.startAmbience(audio.resolveBiomeAmbience({
-      locationId: locationId || scenarioId,
-      polityId: this.sim.state.logistics?.playerParty?.polityId,
-      season: this.sim.state.weather?.season,
-      isWinter: Boolean(this.sim.state.weather?.isWinter)
-    }));
+    audio.requestContextualMusic({ eventId: activeSiege ? 'siege_assault' : 'tactical_battle', locationId });
+    if (audio.atmosphereEnabled) {
+      audio.startAmbience(audio.resolveBiomeAmbience({
+        locationId: locationId || scenarioId,
+        polityId: this.sim.state.logistics?.playerParty?.polityId,
+        season: this.sim.state.weather?.season,
+        isWinter: Boolean(this.sim.state.weather?.isWinter)
+      }));
+    }
     const enemyPolity = locationId
       ? (CANON_SETTLEMENTS.find(s => s.id === resolveLocationId(locationId))?.polityId || 'valedorn')
       : 'valedorn';
@@ -3345,7 +3490,7 @@ class BlackWarrantApp {
       this.refreshHUD();
     }
     this.activeBattle = null;
-    audio.playContextualMusic({ locationId: this.sim.state.logistics.playerParty.locationId, isWinter: this.sim.state.weather?.isWinter });
+    audio.requestContextualMusic({ locationId: this.sim.state.logistics.playerParty.locationId, isWinter: this.sim.state.weather?.isWinter });
     document.getElementById('battleModalBackdrop').classList.remove('open');
     this.markMapDirty();
     if (concludedAftermath) {
@@ -3358,8 +3503,10 @@ class BlackWarrantApp {
     this.activeParley = null;
     this.activeDossierCharId = null;
     const partyLoc = this.sim.state.logistics.playerParty.locationId;
-    audio.playContextualMusic({ locationId: partyLoc, isWinter: this.sim.state.weather?.isWinter });
-    audio.startAmbience(audio.resolveBiomeAmbience({ locationId: partyLoc, isWinter: this.sim.state.weather?.isWinter }));
+    audio.requestContextualMusic({ locationId: partyLoc, isWinter: this.sim.state.weather?.isWinter });
+    if (audio.atmosphereEnabled) {
+      audio.startAmbience(audio.resolveBiomeAmbience({ locationId: partyLoc, isWinter: this.sim.state.weather?.isWinter }));
+    }
     document.getElementById('modalBackdrop').classList.remove('open');
     this.markMapDirty();
   }
@@ -3382,7 +3529,13 @@ class BlackWarrantApp {
   async refreshSaveList() {
     this.saveListCache = await listSaveSlots();
     const contBtn = document.getElementById('continueSaveBtn');
-    if (contBtn) contBtn.style.display = this.saveListCache.length ? 'inline-flex' : 'none';
+    if (contBtn) {
+      contBtn.style.display = 'inline-flex';
+      contBtn.classList.toggle('is-empty', this.saveListCache.length === 0);
+      contBtn.title = this.saveListCache.length
+        ? `Resume saved chronicle (${this.saveListCache[0]?.label || 'Autosave'})`
+        : 'No saved chronicle yet — begins a new Day 1 campaign';
+    }
   }
 
   showFeedback(msg) {

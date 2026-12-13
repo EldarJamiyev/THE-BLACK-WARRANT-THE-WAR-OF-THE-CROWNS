@@ -281,6 +281,10 @@ export class GameSimulation {
         seed: this.seed,
         rngCalls: this._rngCalls,
         toneMode,
+        ruleset: {
+          harshWinter: Boolean(options.ruleset?.harshWinter),
+          ironmanSingleSlot: Boolean(options.ruleset?.ironmanSingleSlot)
+        },
         playerCharacterId: startChar.id,
         playerPolityId: startChar.polityId,
         totalHoursElapsed: 0,

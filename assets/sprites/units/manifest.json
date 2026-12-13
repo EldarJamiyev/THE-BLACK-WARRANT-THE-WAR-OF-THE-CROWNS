@@ -1,7 +1,7 @@
 {
-  "version": "3.3.0",
-  "frameWidth": 64,
-  "frameHeight": 64,
+  "version": "6.1.0",
+  "frameWidth": 256,
+  "frameHeight": 256,
   "states": [
     "idle",
     "march",
@@ -14,9 +14,9 @@
     "black_banner": {
       "id": "black_banner",
       "name": "Black Banner Sworn Cadre",
-      "spriteSheet": "assets/sprites/units/black_banner.svg",
-      "frameWidth": 64,
-      "frameHeight": 64,
+      "spriteSheet": "assets/sprites/units/black_banner.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
       "frames": 6,
       "states": [
         "idle",
@@ -30,9 +30,9 @@
     "domain_wardens": {
       "id": "domain_wardens",
       "name": "Domain Permanent Wardens",
-      "spriteSheet": "assets/sprites/units/domain_wardens.svg",
-      "frameWidth": 64,
-      "frameHeight": 64,
+      "spriteSheet": "assets/sprites/units/domain_wardens.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
       "frames": 6,
       "states": [
         "idle",
@@ -46,9 +46,9 @@
     "steppe_horse_archers": {
       "id": "steppe_horse_archers",
       "name": "Steppe Horse Archers",
-      "spriteSheet": "assets/sprites/units/steppe_horse_archers.svg",
-      "frameWidth": 64,
-      "frameHeight": 64,
+      "spriteSheet": "assets/sprites/units/steppe_horse_archers.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
       "frames": 6,
       "states": [
         "idle",
@@ -62,9 +62,9 @@
     "avarran_lancers": {
       "id": "avarran_lancers",
       "name": "Avarran Pass-Knights",
-      "spriteSheet": "assets/sprites/units/avarran_lancers.svg",
-      "frameWidth": 64,
-      "frameHeight": 64,
+      "spriteSheet": "assets/sprites/units/avarran_lancers.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
       "frames": 6,
       "states": [
         "idle",
@@ -78,9 +78,9 @@
     "ordel_pikemen": {
       "id": "ordel_pikemen",
       "name": "Ordel River Pikemen",
-      "spriteSheet": "assets/sprites/units/ordel_pikemen.svg",
-      "frameWidth": 64,
-      "frameHeight": 64,
+      "spriteSheet": "assets/sprites/units/ordel_pikemen.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
       "frames": 6,
       "states": [
         "idle",
@@ -94,9 +94,9 @@
     "thornwald_vanguard": {
       "id": "thornwald_vanguard",
       "name": "Thornwald Heavy Infantry",
-      "spriteSheet": "assets/sprites/units/thornwald_vanguard.svg",
-      "frameWidth": 64,
-      "frameHeight": 64,
+      "spriteSheet": "assets/sprites/units/thornwald_vanguard.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
       "frames": 6,
       "states": [
         "idle",

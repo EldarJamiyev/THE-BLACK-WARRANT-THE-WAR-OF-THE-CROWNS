@@ -629,8 +629,10 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
       </div>
       <footer class="artisan-book-footer">
         <span>HOUSE GARAMOV ARCHIVAL LEDGER · SEALED BY THE BLACK WARRANT</span>
-        <div style="display:flex;gap:6px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="cmd-btn" data-action="export-annals-html">Export Chronicle</button>
+          <button type="button" class="cmd-btn" data-action="export-war-record-md">War Record (.md)</button>
+          <button type="button" class="cmd-btn gold" data-action="export-war-record-pdf">War Record (.pdf)</button>
           <button type="button" class="cmd-btn" data-action="close-modal">Close Ledger</button>
         </div>
       </footer>

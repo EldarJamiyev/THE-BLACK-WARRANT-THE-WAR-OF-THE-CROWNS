@@ -18,9 +18,7 @@
   <link rel="modulepreload" href="./game/terrain-baker.js">
   <link rel="modulepreload" href="./game/map-renderer.js">
   <link rel="modulepreload" href="./game/engine-core.js">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/fonts/typography.css">
   <link rel="stylesheet" href="./game/game.css">
   <link rel="stylesheet" href="./game/artisan-theme.css">
 </head>
@@ -30,76 +28,114 @@
        TITLE SCREEN (Illustrated Key-Art Stage)
        ========================== -->
   <section id="titleScreen" aria-label="Main Menu">
-    <div class="title-backdrop" aria-hidden="true">
-      <img src="./assets/art/factions/oath-of-the-crowns.jpg" alt="" referrerPolicy="no-referrer">
-    </div>
-
-    <div class="title-stage-left">
-      <div class="title-emblem-lockup">
-        <!-- Bespoke Inline SVG Heraldic Title Crest -->
-        <svg class="title-emblem-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M40 4L70 16V40C70 58 56 70 40 76C24 70 10 58 10 40V16L40 4Z" fill="#131721" stroke="#d4b36e" stroke-width="2.2"/>
-          <path d="M40 11L63 20V39C63 53 52 63 40 68C28 63 17 53 17 39V20L40 11Z" fill="none" stroke="#d4b36e" stroke-opacity="0.4" stroke-width="1"/>
-          <path d="M27 25H33V31H37V25H43V31H47V25H53V36H49V53H53V58H27V53H31V36H27V25Z" fill="#f1dfb2"/>
+    <!-- Top Bar -->
+    <header class="title-topbar">
+      <div class="title-topbar-brand">
+        <svg class="title-topbar-crest" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 3L58 13V35C58 51 46 62 32 68C18 62 6 51 6 35V13L32 3Z" fill="#141821" stroke="#d4b36e" stroke-width="2.5"/>
+          <path d="M32 9L52 17V34C52 47 42 56 32 61C22 56 12 47 12 34V17L32 9Z" fill="#1c222e" stroke="#d4b36e" stroke-opacity="0.4" stroke-width="1"/>
+          <path d="M22 25L27 18L31 24H33L37 18L42 25L44 37L37 46L32 51L27 46L20 37L22 25Z" fill="#d4b36e"/>
+          <path d="M26 30L29 33L26 34ZM38 30L35 33L38 34ZM29 41H35L32 45Z" fill="#12151d"/>
         </svg>
-        <h1 class="title-main-heading">
-          THE BLACK WARRANT
-          <span>THE WAR OF THE CROWNS</span>
-        </h1>
-        <p class="title-subtitle">
-          King Aldric III is dead. Hold the 565 km closed frontier of House Garamov, weigh the Seven Electors of Valedorn, and command the 1,000 sworn Black Banner across a 24,000-location pure-2D world.
-        </p>
+        <span class="title-topbar-name">THE BLACK WARRANT: THE WAR OF THE CROWNS</span>
       </div>
+      <div class="title-topbar-chips">
+        <span class="title-chip-static tabular">v1.0.4 &ldquo;VALEDORN&rdquo;</span>
+        <button type="button" id="titleAudioToggleBtn" class="title-chip-btn" aria-pressed="true">AUDIO: ON</button>
+        <a href="./black_warrant_fandom_ultimate.html" class="title-chip-link">WORLD ARCHIVE</a>
+        <button type="button" id="titleVersionBtn" class="title-chip-btn">CAMPAIGN VERSION</button>
+      </div>
+    </header>
 
-      <div class="title-setup-block">
-        <div>
-          <span class="title-field-label">Select Sovereign Start</span>
-          <div id="startRulerGrid" class="start-ruler-grid"></div>
-          <p id="startRulerSummary" style="margin:8px 0 0;font-size:13px;color:#bfb7a6"></p>
+    <!-- Main 2-Column Split: Left Carved Menu + Right Illustrated Showcase -->
+    <div class="title-main-grid">
+      <div class="title-stage-left">
+        <div class="title-emblem-lockup">
+          <h1 class="title-main-heading">
+            THE BLACK WARRANT
+            <span>THE WAR OF THE CROWNS</span>
+          </h1>
+          <div class="title-edition-kicker">THE VALEDORN CHRONICLE &middot; BOOK I</div>
+          <div class="title-king-plaque">KING ALDRIC III IS DEAD. THE HIGH THRONE IS VACANT.</div>
         </div>
 
-        <div>
-          <span class="title-field-label">Campaign Tone</span>
-          <div id="toneSelector" class="tone-segmented" role="group" aria-label="Campaign tone">
-            <button type="button" class="tone-btn active" data-tone="canon_grounded">Canon Grounded</button>
-            <button type="button" class="tone-btn" data-tone="unscripted_court">Court Intrigue</button>
-            <button type="button" class="tone-btn" data-tone="total_sandbox">Total Sandbox</button>
+        <div class="title-cta-stack">
+          <button type="button" id="startCampaignBtn" class="btn-primary-gold title-btn-begin" data-start="true" data-i18n="ui.title.start_btn">
+            BEGIN DAY 1 CAMPAIGN
+          </button>
+          <button type="button" id="continueSaveBtn" class="btn-secondary-iron title-btn-load" data-i18n="ui.title.continue_btn">
+            LOAD CAMPAIGN
+          </button>
+          <button type="button" id="openTitleBookBtn" class="btn-secondary-iron title-btn-row" data-i18n="ui.title.novel_btn">
+            THE VALEDORN CHRONICLE (BOOK I NOVEL)
+          </button>
+          <a href="./black_warrant_fandom_ultimate.html#worldmap" id="openTitleAtlasBtn" class="btn-secondary-iron title-btn-row" data-i18n="ui.title.archive_btn">
+            WORLD ATLAS &amp; ARCHIVE
+          </a>
+          <div class="title-utility-pair">
+            <button type="button" id="titleSettingsBtn" class="btn-secondary-iron title-btn-half">SETTINGS</button>
+            <a href="./index.html" class="btn-secondary-iron title-btn-half">PORTAL HUB</a>
           </div>
         </div>
 
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px">
-          <label style="font-size:11.5px;color:#bfb7a6;display:flex;align-items:center;gap:6px">
-            <span>Seed:</span>
-            <input id="titleSeedInput" type="text" value="BW-424242" maxlength="12" aria-label="Campaign Seed Code" style="width:104px;padding:4px 7px;background:#0d1017;color:var(--gold-bright);border:1px solid var(--border-hairline);border-radius:4px;font-family:monospace;font-size:12px">
-          </label>
-          <label style="font-size:11.5px;color:#bfb7a6;display:flex;align-items:center;gap:5px;cursor:pointer">
-            <input id="titleHarshWinterChk" type="checkbox"> Harsh Winter Logistics
-          </label>
-          <label style="font-size:11.5px;color:#bfb7a6;display:flex;align-items:center;gap:5px;cursor:pointer">
-            <input id="titleIronmanChk" type="checkbox"> Ironman Single-Slot
-          </label>
-        </div>
+        <div class="title-setup-block">
+          <div>
+            <span class="title-field-label">Select Sovereign Start</span>
+            <div id="startRulerGrid" class="start-ruler-grid"></div>
+            <p id="startRulerSummary" class="title-ruler-summary"></p>
+          </div>
 
-        <div class="title-cta-row">
-          <button type="button" id="startCampaignBtn" class="btn-primary-gold" data-start="true" data-i18n="ui.title.start_btn">
-            Begin Day 1 Campaign
-          </button>
-          <button type="button" id="continueSaveBtn" class="btn-secondary-iron" style="display:none" data-i18n="ui.title.continue_btn">
-            Continue Saved Chronicle
-          </button>
-          <button type="button" id="openTitleBookBtn" class="btn-secondary-iron" data-i18n="ui.title.novel_btn">
-            Book I: Pre-War Novel
-          </button>
-          <a href="./black_warrant_fandom_ultimate.html" class="btn-secondary-iron" data-i18n="ui.title.archive_btn">
-            Lore Archive ↗
-          </a>
+          <div>
+            <span class="title-field-label">Campaign Tone</span>
+            <div id="toneSelector" class="tone-segmented" role="group" aria-label="Campaign tone">
+              <button type="button" class="tone-btn active" data-tone="canon_grounded">CANON GROUNDED</button>
+              <button type="button" class="tone-btn" data-tone="unscripted_court">COURT INTRIGUE</button>
+              <button type="button" class="tone-btn" data-tone="total_sandbox">TOTAL SANDBOX</button>
+            </div>
+          </div>
+
+          <div class="title-ruleset-row">
+            <label class="title-seed-label">
+              <span>Seed:</span>
+              <input id="titleSeedInput" type="text" value="BW-424242" maxlength="12" aria-label="Campaign Seed Code" class="title-seed-input tabular">
+            </label>
+            <label class="title-chk-label">
+              <input id="titleHarshWinterChk" type="checkbox"> Harsh Winter Logistics
+            </label>
+            <label class="title-chk-label">
+              <input id="titleIronmanChk" type="checkbox"> Ironman Single-Slot
+            </label>
+          </div>
         </div>
       </div>
 
-      <div class="title-controls-hint">
-        Drag Pan · Scroll Zoom · Click Settlement · Space Pause · 1–3 Speed · Q–Y Map Lenses · F5 Save
+      <!-- Right Pure-2D Illustrated Key-Art Showcase + Live Selected Sovereign Card -->
+      <div class="title-stage-right">
+        <div class="title-backdrop">
+          <img src="./assets/art/main-menu-stage.webp" alt="Grand Duke Eldar Garamov standing before Blackthorne Keep with his wolf and the Black Banner" class="title-stage-art" referrerPolicy="no-referrer">
+          <div class="title-stage-vignette" aria-hidden="true"></div>
+        </div>
+
+        <aside id="selectedSovereignCard" class="selected-sovereign-card" aria-live="polite" aria-label="Selected Sovereign Overview">
+          <div class="sovereign-card-kicker">SELECTED SOVEREIGN OVERVIEW</div>
+          <h2 id="sovCardName" class="sovereign-card-name">ELDAR GARAMOV</h2>
+          <dl class="sovereign-card-specs">
+            <div><dt>Status:</dt><dd id="sovCardStatus">Grand Duke of House Garamov &middot; 32 Winters</dd></div>
+            <div><dt>Forces:</dt><dd id="sovCardForces">1,000 Sworn Black Banner &middot; 700 Domain Wardens</dd></div>
+            <div><dt>Territory:</dt><dd id="sovCardTerritory">18,240 km&sup2; Sovereign Domain &middot; 565 km Closed Frontier</dd></div>
+            <div><dt>Base:</dt><dd id="sovCardBase">Blackthorne Keep, Night&rsquo;s Crown</dd></div>
+            <div><dt>Starting Event:</dt><dd id="sovCardEvent">Late Autumn Dawn Watch &middot; Day 1, 06:00 &middot; The King has fallen.</dd></div>
+          </dl>
+        </aside>
       </div>
     </div>
+
+    <!-- Bottom Canonical Status Strip -->
+    <footer class="title-bottombar">
+      <span class="title-bottom-left">A GROUNDED MEDIEVAL POLITICAL STRATEGY RPG &middot; 24,000 LOCATIONS &middot; 7 EMPIRES &middot; 1,010 STORY CARDS</span>
+      <span class="title-controls-hint">Drag Pan &middot; Scroll Zoom &middot; Click Settlement &middot; Space Pause &middot; 1&ndash;3 Speed &middot; Q&ndash;Y Map Lenses &middot; F5 Save</span>
+      <span class="title-bottom-motto">HONOUR WITHOUT VANITY &middot; STRENGTH WITHOUT ARROGANCE &middot; LOYALTY WITHOUT BLINDNESS</span>
+    </footer>
   </section>
 
   <!-- ==========================

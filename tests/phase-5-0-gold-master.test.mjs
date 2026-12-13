@@ -20,7 +20,7 @@ test('Phase 5.0 — Offline-First PWA manifest.webmanifest and tiered sw.js sati
 
   const swTxt = fs.readFileSync(swPath, 'utf8');
   assert.ok(swTxt.includes("url.pathname.startsWith('/api/')"), 'sw.js must strictly exclude /api/* from caching');
-  assert.match(swTxt, /bw-(?:gold-v5|artisan-v6)\.0\.0/, 'sw.js must carry versioned release cache key');
+  assert.match(swTxt, /bw-(?:gold-v5|artisan-v6)\.\d+\.\d+/, 'sw.js must carry versioned release cache key');
   assert.ok(swTxt.includes('./assets/audio/sfx/wax-seal.mp3'), 'sw.js must precache Tier 0 boot SFX');
 
   const html = fs.readFileSync(path.join(ROOT, 'game.html'), 'utf8');

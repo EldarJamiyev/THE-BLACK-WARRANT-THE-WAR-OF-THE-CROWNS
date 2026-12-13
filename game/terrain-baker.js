@@ -132,12 +132,12 @@ export const BATTLEFIELD_PLATE_PATHS = Object.freeze({
 });
 
 export const UNIT_SPRITE_PATHS = Object.freeze({
-  black_banner: './assets/sprites/units/black_banner.svg',
-  domain_wardens: './assets/sprites/units/domain_wardens.svg',
-  steppe_horse_archers: './assets/sprites/units/steppe_horse_archers.svg',
-  avarran_lancers: './assets/sprites/units/avarran_lancers.svg',
-  ordel_pikemen: './assets/sprites/units/ordel_pikemen.svg',
-  thornwald_vanguard: './assets/sprites/units/thornwald_vanguard.svg'
+  black_banner: './assets/sprites/units/black_banner.png',
+  domain_wardens: './assets/sprites/units/domain_wardens.png',
+  steppe_horse_archers: './assets/sprites/units/steppe_horse_archers.png',
+  avarran_lancers: './assets/sprites/units/avarran_lancers.png',
+  ordel_pikemen: './assets/sprites/units/ordel_pikemen.png',
+  thornwald_vanguard: './assets/sprites/units/thornwald_vanguard.png'
 });
 
 // Keyed by stable polity string ID (zero fragile positional assumptions)

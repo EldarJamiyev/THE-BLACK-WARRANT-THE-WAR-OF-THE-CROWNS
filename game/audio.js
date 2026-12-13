@@ -12,6 +12,72 @@ export function dbToGain(db) {
   return Math.pow(10, Number(db || 0) / 20);
 }
 
+export const DEFAULT_AUDIO_VOLUMES = Object.freeze({
+  master: 0.85,
+  music: 0.42,
+  ambience: 0.12,
+  voice: 0.95,
+  sfx: 0.80
+});
+
+export const ENVIRONMENTAL_ATMOSPHERES = Object.freeze([
+  Object.freeze({
+    id: 'mountain_wind_snow',
+    label: 'Mountain Wind & Snow',
+    sub: "Night's Crown High-Pass Gale (Non-Musical)",
+    artKey: 'rimegard'
+  }),
+  Object.freeze({
+    id: 'marsh_rain_water',
+    label: 'Marsh Rain & Water',
+    sub: 'Blackfen Reed Mist & Sluice Rain (Non-Musical)',
+    artKey: 'blackfen'
+  }),
+  Object.freeze({
+    id: 'great_hall_hearth_air',
+    label: 'Great Hall Hearth Air',
+    sub: 'Blackthorne Brazier Crackling & Draft (Non-Musical)',
+    artKey: 'blackthorneKeep'
+  }),
+  Object.freeze({
+    id: 'steppe_gale_dust',
+    label: 'Steppe Gale & Dust',
+    sub: 'Ordu-Tengir Dry Grass & Prairie Gusts (Non-Musical)',
+    artKey: 'ordu_tengir'
+  })
+]);
+
+const ENVIRONMENTAL_ATMOSPHERE_ALIAS_MAP = new Map([
+  ['mountain_wind_snow', 'mountain_wind_snow'],
+  ['mountain-blizzard', 'mountain_wind_snow'],
+  ['mountain_blizzard', 'mountain_wind_snow'],
+  ['blizzard', 'mountain_wind_snow'],
+  ['marsh_rain_water', 'marsh_rain_water'],
+  ['blackfen-marsh', 'marsh_rain_water'],
+  ['blackfen_marsh', 'marsh_rain_water'],
+  ['marsh', 'marsh_rain_water'],
+  ['great_hall_hearth_air', 'great_hall_hearth_air'],
+  ['great-hall-hearth', 'great_hall_hearth_air'],
+  ['great_hall_hearth', 'great_hall_hearth_air'],
+  ['hearth', 'great_hall_hearth_air'],
+  ['steppe_gale_dust', 'steppe_gale_dust'],
+  ['steppe-gale', 'steppe_gale_dust'],
+  ['steppe_gale', 'steppe_gale_dust'],
+  ['steppe', 'steppe_gale_dust']
+]);
+
+export function normalizeEnvironmentalAtmosphereId(id) {
+  const clean = String(id || '').trim().toLowerCase();
+  if (!clean || clean === 'off' || clean === 'none') return 'mountain_wind_snow';
+  if (ENVIRONMENTAL_ATMOSPHERE_ALIAS_MAP.has(clean)) {
+    return ENVIRONMENTAL_ATMOSPHERE_ALIAS_MAP.get(clean);
+  }
+  if (clean.includes('marsh') || clean.includes('blackfen') || clean.includes('rain')) return 'marsh_rain_water';
+  if (clean.includes('hearth') || clean.includes('hall') || clean.includes('court')) return 'great_hall_hearth_air';
+  if (clean.includes('steppe') || clean.includes('dust') || clean.includes('ordu')) return 'steppe_gale_dust';
+  return 'mountain_wind_snow';
+}
+
 export const AUDIO_PACK = Object.freeze({
   voices: {
     'eldar-greeting': './assets/audio/voices/eldar-greeting.mp3',
@@ -548,15 +614,18 @@ export function resolveBiomeAmbience(context = {}) {
   const isWinter = Boolean(context.isWinter) || /winter|blizzard|freeze/i.test(String(context.season || ''));
 
   if (/parley|council|court|settlement|book_reader|dilemma|coronation/.test(scene) || /keep|ward|hall|rose_garden|valedorn|lumenhold/.test(loc)) {
-    return 'great-hall-hearth';
+    return 'great_hall_hearth_air';
   }
   if (/blackfen|ordel|thornwald|skeld|goldmere|sluice|marsh|swamp/.test(loc) || /ordel|thornwald|skeld|marcher/.test(pol)) {
-    return 'blackfen-marsh';
+    return 'marsh_rain_water';
+  }
+  if (/ordu|kara_kuduk|steppe|aurevannis|ashen/.test(loc) || /steppe|ashen/.test(pol)) {
+    return 'steppe_gale_dust';
   }
   if (isWinter || /frostgate|rimegard|grey_pass|falcrest|monolith|widows_notch|hollow_crown|garam/.test(loc) || /garamov_domain|garam|avarran/.test(pol)) {
-    return 'mountain-blizzard';
+    return 'mountain_wind_snow';
   }
-  return 'mountain-blizzard';
+  return 'mountain_wind_snow';
 }
 
 export function resolveContextualMusicTrack(context = {}, recentIds = []) {
@@ -672,16 +741,19 @@ export class MultiChannelAudioEngine {
     this.muted = false;
     this.isDucked = false;
     this.duckTimer = null;
-    this.volumes = {
-      master: 0.85,
-      music: 0.42,
-      ambience: 0.45,
-      voice: 0.95,
-      sfx: 0.8
-    };
+    this.volumes = { ...DEFAULT_AUDIO_VOLUMES };
     this.soundscapePreset = 'wind-and-lute';
     this.soundscapeLayers = clonePresetSoundscapeLayers(this.soundscapePreset);
-    this.loadMixerPreferences();
+    this.shuffleEnabled = false;
+    this.repeatMode = 'all'; // 'all' | 'one' | 'off'
+    this.contextualMusicEnabled = false;
+    this.queuedTrackId = null;
+    this.atmosphereEnabled = false;
+    this.atmosphereId = null;
+    this.atmosphereNodes = null;
+    this.atmosphereTimers = new Set();
+    this.atmosphereCrackleTimer = null;
+    this.atmosphereGen = 0;
     this.activeAmbienceId = null;
     this.activeAmbienceEl = null;
     this.ambiencePlaybackToken = 0;
@@ -689,9 +761,9 @@ export class MultiChannelAudioEngine {
     this.activeMusicTrack = null;
     this.activeMusicEl = null;
     this.recentMusicIds = [];
-    this.shuffleEnabled = false;
     this.activeVoiceEl = null;
     this.activeFormantVoices = new Set();
+    this.externalVoiceOwners = new Map();
     this.activeSfxElements = new Set();
     this.sfxLastPlayedAt = new Map();
     this.lastClickAt = 0;
@@ -709,6 +781,10 @@ export class MultiChannelAudioEngine {
     this.soundscapeLuteStep = 0;
     this.soundscapeVoices = new Set();
     this.soundscapeTimers = new Set();
+    this.loadMixerPreferences();
+    if (this.atmosphereEnabled && this.atmosphereId) {
+      this.activeAmbienceId = this.atmosphereId;
+    }
   }
 
   hasUserActivation() {
@@ -746,9 +822,6 @@ export class MultiChannelAudioEngine {
 
   syncBusGains() {
     const duckMult = this.isDucked ? dbToGain(-8) : 1.0;
-    if (this.activeAmbienceEl) {
-      this.activeAmbienceEl.volume = Math.max(0, Math.min(1, this.volumes.master * this.volumes.ambience * duckMult));
-    }
     if (this.activeMusicEl) {
       this.activeMusicEl.muted = this.muted;
       this.activeMusicEl.volume = Math.max(0, Math.min(1, (this.muted ? 0 : this.volumes.master) * this.volumes.music * duckMult));
@@ -782,7 +855,26 @@ export class MultiChannelAudioEngine {
     }
   }
 
+  registerExternalVoice(token, stopFn) {
+    if (token && typeof stopFn === 'function') {
+      this.externalVoiceOwners.set(token, stopFn);
+    }
+  }
+
+  unregisterExternalVoice(token) {
+    if (token) {
+      this.externalVoiceOwners.delete(token);
+    }
+  }
+
   stopAllVoices({ resetDuck = false } = {}) {
+    if (this.externalVoiceOwners.size > 0) {
+      const owners = [...this.externalVoiceOwners.values()];
+      this.externalVoiceOwners.clear();
+      for (const stopFn of owners) {
+        try { stopFn(); } catch {}
+      }
+    }
     if (this.activeVoiceEl) {
       try {
         this.activeVoiceEl.pause();
@@ -811,31 +903,45 @@ export class MultiChannelAudioEngine {
 
   toggleMute() {
     this.muted = !this.muted;
-    if (this.activeAmbienceEl) {
-      this.activeAmbienceEl.muted = this.muted;
-    }
     if (this.activeMusicEl) {
       this.activeMusicEl.muted = this.muted;
     }
     if (this.muted) {
       this.stopAllVoices({ resetDuck: true });
+      this._stopAtmosphereTexture(true);
+    } else if (this.atmosphereEnabled && this.atmosphereId) {
+      this._startAtmosphereTexture(this.atmosphereId);
     }
     this.syncBusGains();
+    this.saveMixerPreferences();
     return this.muted;
   }
 
   loadMixerPreferences() {
     try {
       if (typeof localStorage === 'undefined') return;
-      const raw = localStorage.getItem('bw_audio_mixer_v1');
+      const rawV2 = localStorage.getItem('bw_audio_mixer_v2');
+      const rawV1 = rawV2 ? null : localStorage.getItem('bw_audio_mixer_v1');
+      const raw = rawV2 || rawV1;
       if (!raw) return;
       const parsed = JSON.parse(raw);
       for (const ch of ['master', 'music', 'ambience', 'sfx', 'voice']) {
-        if (Number.isFinite(parsed[ch])) {
+        if (Number.isFinite(Number(parsed[ch]))) {
           this.volumes[ch] = Math.max(0, Math.min(1, Number(parsed[ch])));
         }
       }
+      if (!rawV2 && Math.abs(this.volumes.ambience - 0.45) < 0.001) {
+        this.volumes.ambience = DEFAULT_AUDIO_VOLUMES.ambience;
+      }
+      if (typeof parsed.muted === 'boolean') this.muted = parsed.muted;
       if (typeof parsed.shuffleEnabled === 'boolean') this.shuffleEnabled = parsed.shuffleEnabled;
+      if (['all', 'one', 'off'].includes(parsed.repeatMode)) this.repeatMode = parsed.repeatMode;
+      if (typeof parsed.contextualMusicEnabled === 'boolean') this.contextualMusicEnabled = parsed.contextualMusicEnabled;
+      if (typeof parsed.atmosphereEnabled === 'boolean') this.atmosphereEnabled = parsed.atmosphereEnabled;
+      if (typeof parsed.atmosphereId === 'string' && parsed.atmosphereId) {
+        this.atmosphereId = normalizeEnvironmentalAtmosphereId(parsed.atmosphereId);
+        if (this.atmosphereEnabled) this.activeAmbienceId = this.atmosphereId;
+      }
       if (typeof parsed.soundscapePreset === 'string') {
         this.soundscapePreset = normalizeSoundscapePreset(parsed.soundscapePreset);
         this.soundscapeLayers = clonePresetSoundscapeLayers(this.soundscapePreset);
@@ -855,15 +961,23 @@ export class MultiChannelAudioEngine {
           }
         }
       }
+      if (rawV1 && !rawV2) {
+        this.saveMixerPreferences();
+      }
     } catch {}
   }
 
   saveMixerPreferences() {
     try {
       if (typeof localStorage === 'undefined') return;
-      localStorage.setItem('bw_audio_mixer_v1', JSON.stringify({
+      localStorage.setItem('bw_audio_mixer_v2', JSON.stringify({
         ...this.volumes,
+        muted: Boolean(this.muted),
         shuffleEnabled: Boolean(this.shuffleEnabled),
+        repeatMode: this.repeatMode || 'all',
+        contextualMusicEnabled: Boolean(this.contextualMusicEnabled),
+        atmosphereEnabled: Boolean(this.atmosphereEnabled),
+        atmosphereId: this.atmosphereId || null,
         soundscapePreset: this.soundscapePreset,
         soundscapeLayers: this.getSoundscapeLayers()
       }));
@@ -885,6 +999,10 @@ export class MultiChannelAudioEngine {
 
   getTrackCatalog() {
     return SOUNDTRACK_ALL;
+  }
+
+  getEnvironmentalAtmospheres() {
+    return ENVIRONMENTAL_ATMOSPHERES;
   }
 
   getSoundscapePresets() {
@@ -969,10 +1087,45 @@ export class MultiChannelAudioEngine {
     return this.shuffleEnabled;
   }
 
+  setRepeatMode(mode = 'all') {
+    const clean = String(mode || '').trim().toLowerCase();
+    this.repeatMode = ['all', 'one', 'off'].includes(clean) ? clean : 'all';
+    this.saveMixerPreferences();
+    return this.repeatMode;
+  }
+
+  cycleRepeatMode() {
+    const order = ['all', 'one', 'off'];
+    const next = order[(order.indexOf(this.repeatMode) + 1) % order.length];
+    return this.setRepeatMode(next);
+  }
+
+  setContextualMusicEnabled(enabled) {
+    this.contextualMusicEnabled = Boolean(enabled);
+    if (!this.contextualMusicEnabled) {
+      this.queuedTrackId = null;
+    }
+    this.saveMixerPreferences();
+    return this.contextualMusicEnabled;
+  }
+
   getStatusSnapshot() {
+    const hasElPlaying = Boolean(this.activeMusicEl && !this.activeMusicEl.paused && !this.activeMusicEl.ended);
+    const hasSynthMusic = Boolean(this.musicTimer);
+    const playing = hasElPlaying || hasSynthMusic || Boolean(this.soundscapeActive);
+    const activeSoundtrackCount = hasElPlaying || hasSynthMusic ? 1 : 0;
     return {
       muted: this.muted,
+      playing,
+      paused: !playing,
+      activeSoundtrackCount,
+      activeMusicalAmbienceCount: 0,
       shuffleEnabled: this.shuffleEnabled,
+      repeatMode: this.repeatMode,
+      contextualMusicEnabled: this.contextualMusicEnabled,
+      queuedTrackId: this.queuedTrackId,
+      atmosphereEnabled: Boolean(this.atmosphereEnabled),
+      atmosphereId: this.atmosphereId || null,
       soundscapeActive: this.soundscapeActive,
       soundscapePreset: this.soundscapePreset,
       soundscapePresetLabel: this.getSoundscapePresetMeta(this.soundscapePreset).label,
@@ -980,7 +1133,6 @@ export class MultiChannelAudioEngine {
       activeAmbienceId: this.activeAmbienceId,
       activeTrack: this.activeMusicTrack || null,
       musicMood: this.musicMood,
-      paused: Boolean(this.activeMusicEl ? this.activeMusicEl.paused : false),
       volumes: { ...this.volumes },
       trackCount: SOUNDTRACK_ALL.length
     };
@@ -1099,53 +1251,161 @@ export class MultiChannelAudioEngine {
   }
 
   startAmbience(ambienceId) {
-    if (!ambienceId || ambienceId === 'off') {
+    if (!ambienceId || ambienceId === 'off' || ambienceId === 'none') {
       this.stopAmbience();
       return null;
     }
-    if (this.soundscapeActive) {
-      this.stopSoundscape();
-    }
-    if (this.activeAmbienceId === ambienceId && this.activeAmbienceEl && !this.activeAmbienceEl.paused) {
-      return ambienceId;
-    }
-    const token = ++this.ambiencePlaybackToken;
-    this.activeAmbienceId = ambienceId;
-    const prev = this.activeAmbienceEl;
+    const normId = normalizeEnvironmentalAtmosphereId(ambienceId);
+    this.ambiencePlaybackToken += 1;
+    this.atmosphereEnabled = true;
+    this.atmosphereId = normId;
+    this.activeAmbienceId = normId;
+    // Strict non-musical WebAudio environmental bed: never instantiate MP3 Audio elements for ambience
     this.activeAmbienceEl = null;
-    if (prev) {
-      try { prev.pause(); prev.currentTime = 0; } catch {}
-    }
-    const url = AUDIO_PACK.ambience[ambienceId];
-    if (!url || this.muted || !this.hasUserActivation() || typeof Audio === 'undefined') return ambienceId;
-    try {
-      const el = new Audio(url);
-      el.loop = true;
-      el.preload = 'auto';
-      const duckMult = this.isDucked ? dbToGain(-8) : 1.0;
-      el.volume = Math.max(0, Math.min(1, this.volumes.master * this.volumes.ambience * duckMult));
-      this.activeAmbienceEl = el;
-      el.addEventListener('playing', () => {
-        if (this.ambiencePlaybackToken !== token || this.activeAmbienceEl !== el) {
-          try { el.pause(); } catch {}
-        }
-      }, { once: true });
-      const p = el.play();
-      if (p && typeof p.catch === 'function') p.catch(() => {});
-    } catch {}
-    return ambienceId;
+    this._startAtmosphereTexture(normId);
+    this.saveMixerPreferences();
+    return normId;
   }
 
   stopAmbience() {
     this.ambiencePlaybackToken += 1;
+    this.atmosphereEnabled = false;
+    this.atmosphereId = null;
     this.activeAmbienceId = null;
-    if (this.activeAmbienceEl) {
-      try {
-        this.activeAmbienceEl.pause();
-        this.activeAmbienceEl.currentTime = 0;
-      } catch {}
-      this.activeAmbienceEl = null;
+    this.activeAmbienceEl = null;
+    this._stopAtmosphereTexture(false);
+    this.saveMixerPreferences();
+  }
+
+  _stopAtmosphereTexture(immediate = false) {
+    this.atmosphereGen += 1;
+    if (this.atmosphereCrackleTimer) {
+      clearInterval(this.atmosphereCrackleTimer);
+      this.atmosphereCrackleTimer = null;
     }
+    for (const tid of this.atmosphereTimers) {
+      clearTimeout(tid);
+    }
+    this.atmosphereTimers.clear();
+    const nodes = this.atmosphereNodes;
+    this.atmosphereNodes = null;
+    if (!nodes) return;
+    const teardown = () => {
+      try { nodes.noiseSrc.stop(); } catch {}
+      try { nodes.lfo.stop(); } catch {}
+      try { nodes.noiseSrc.disconnect(); } catch {}
+      try { nodes.gain.disconnect(); } catch {}
+    };
+    try {
+      if (this.ctx && nodes.gain) {
+        const now = this.ctx.currentTime;
+        nodes.gain.gain.cancelScheduledValues(now);
+        nodes.gain.gain.setTargetAtTime(0.0001, now, immediate ? 0.015 : 0.06);
+      }
+      if (immediate) {
+        teardown();
+      } else {
+        const tid = setTimeout(() => {
+          this.atmosphereTimers.delete(tid);
+          teardown();
+        }, 140);
+        this.atmosphereTimers.add(tid);
+      }
+    } catch {
+      teardown();
+    }
+  }
+
+  _startAtmosphereTexture(atmosphereId) {
+    this._stopAtmosphereTexture(true);
+    if (typeof window === 'undefined' || this.muted || !this.hasUserActivation()) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.buses?.ambience) return;
+
+    const gen = this.atmosphereGen;
+    try {
+      const len = Math.max(1, Math.floor(ctx.sampleRate * 3));
+      const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        lastOut = (lastOut + 0.032 * white) / 1.032;
+        data[i] = Math.max(-1, Math.min(1, lastOut * 2.8));
+      }
+
+      const noiseSrc = ctx.createBufferSource();
+      noiseSrc.buffer = buffer;
+      noiseSrc.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      const lfo = ctx.createOscillator();
+      const lfoDepth = ctx.createGain();
+      const gain = ctx.createGain();
+
+      let baseHz = 320;
+      let qVal = 1.2;
+      let lfoHz = 0.08;
+      let gainPeak = 0.22;
+      if (atmosphereId === 'marsh_rain_water') {
+        filter.type = 'bandpass';
+        baseHz = 950;
+        qVal = 0.7;
+        lfoHz = 0.14;
+        gainPeak = 0.18;
+      } else if (atmosphereId === 'great_hall_hearth_air') {
+        filter.type = 'lowpass';
+        baseHz = 260;
+        qVal = 0.8;
+        lfoHz = 0.18;
+        gainPeak = 0.16;
+      } else if (atmosphereId === 'steppe_gale_dust') {
+        filter.type = 'bandpass';
+        baseHz = 520;
+        qVal = 1.5;
+        lfoHz = 0.11;
+        gainPeak = 0.20;
+      } else {
+        filter.type = 'bandpass';
+        baseHz = 360;
+        qVal = 1.6;
+        lfoHz = 0.075;
+        gainPeak = 0.22;
+      }
+
+      filter.frequency.setValueAtTime(baseHz, ctx.currentTime);
+      filter.Q.setValueAtTime(qVal, ctx.currentTime);
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(lfoHz, ctx.currentTime);
+      lfoDepth.gain.setValueAtTime(Math.max(25, baseHz * 0.25), ctx.currentTime);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(gainPeak, ctx.currentTime + 0.6);
+
+      lfo.connect(lfoDepth);
+      lfoDepth.connect(filter.frequency);
+      noiseSrc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.buses.ambience);
+
+      if (this.atmosphereGen !== gen) {
+        try { noiseSrc.disconnect(); gain.disconnect(); } catch {}
+        return;
+      }
+
+      noiseSrc.start(ctx.currentTime);
+      lfo.start(ctx.currentTime);
+      this.atmosphereNodes = { gen, noiseSrc, lfo, lfoDepth, filter, gain };
+
+      if (atmosphereId === 'great_hall_hearth_air' || atmosphereId === 'marsh_rain_water') {
+        this.atmosphereCrackleTimer = setInterval(() => {
+          if (this.atmosphereGen !== gen || this.muted || !this.ctx || !this.buses?.ambience) return;
+          if (Math.random() < 0.45) {
+            const hz = atmosphereId === 'marsh_rain_water' ? 2100 : 1450;
+            this._strikeHearthCrackle(this.ctx, this.ctx.currentTime, 0.55, hz);
+          }
+        }, 520);
+      }
+    } catch {}
   }
 
   playVoice(voiceClipId) {
@@ -1500,6 +1760,28 @@ export class MultiChannelAudioEngine {
     return track;
   }
 
+  requestContextualMusic(context = {}) {
+    const hasPlaying = Boolean((this.activeMusicEl && !this.activeMusicEl.paused && !this.activeMusicEl.ended) || this.musicTimer || this.soundscapeActive);
+    const nextTrack = resolveContextualMusicTrack(context, this.recentMusicIds);
+    if (!nextTrack) return this.activeMusicTrack || null;
+    if (!hasPlaying) {
+      this.setMusicTrack(nextTrack.id);
+      return nextTrack;
+    }
+    if (this.contextualMusicEnabled && nextTrack.id !== this.activeMusicTrackId) {
+      this.queuedTrackId = nextTrack.id;
+    } else if (!this.contextualMusicEnabled) {
+      this.queuedTrackId = null;
+    }
+    return this.activeMusicTrack || nextTrack;
+  }
+
+  ensureCampaignSoundtrack(context = {}) {
+    const hasPlaying = Boolean((this.activeMusicEl && !this.activeMusicEl.paused && !this.activeMusicEl.ended) || this.musicTimer || this.soundscapeActive);
+    if (hasPlaying) return this.activeMusicTrack || null;
+    return this.playContextualMusic(context);
+  }
+
   setMusicTrack(trackId) {
     const track = SOUNDTRACK_ALL.find(t => t.id === trackId) || SOUNDTRACK_16[0];
     if (!track) return null;
@@ -1507,11 +1789,12 @@ export class MultiChannelAudioEngine {
       this.stopSoundscape();
     }
     this.musicMood = track.mood || 'world';
-    if (this.activeMusicTrackId === track.id && this.activeMusicEl && !this.activeMusicEl.paused) {
+    if (this.activeMusicTrackId === track.id && this.activeMusicEl && !this.activeMusicEl.paused && !this.activeMusicEl.ended) {
       return track;
     }
 
     const playbackToken = ++this.musicPlaybackToken;
+    this.queuedTrackId = null;
     this.activeMusicTrackId = track.id;
     this.activeMusicTrack = track;
     this.recentMusicIds = [track.id, ...this.recentMusicIds.filter(id => id !== track.id)].slice(0, 5);
@@ -1553,6 +1836,20 @@ export class MultiChannelAudioEngine {
       el.addEventListener('ended', () => {
         if (!isCurrentPlayback()) return;
         this.activeMusicEl = null;
+        if (this.queuedTrackId) {
+          const nextQueued = this.queuedTrackId;
+          this.queuedTrackId = null;
+          this.setMusicTrack(nextQueued);
+          return;
+        }
+        if (this.repeatMode === 'one') {
+          this.setMusicTrack(track.id);
+          return;
+        }
+        if (this.repeatMode === 'off') {
+          this.stopMusicScheduler();
+          return;
+        }
         if (this.shuffleEnabled) {
           this.playNextTrack(null);
           return;
@@ -1594,16 +1891,17 @@ export class MultiChannelAudioEngine {
     const next = ['world', 'parley', 'battle'].includes(mood) ? mood : 'world';
     this.musicMood = next;
     if (next === 'battle') {
-      this.playContextualMusic({ eventId: 'battle' });
+      this.requestContextualMusic({ eventId: 'battle' });
     } else if (next === 'parley' && (!this.activeMusicTrack || this.activeMusicTrack.mood === 'battle')) {
-      this.playContextualMusic({ eventId: 'diplomacy' });
+      this.requestContextualMusic({ eventId: 'diplomacy' });
     } else if (next === 'world' && (!this.activeMusicTrack || this.activeMusicTrack.mood !== 'world')) {
-      this.playContextualMusic({ eventId: 'world_default' });
+      this.requestContextualMusic({ eventId: 'world_default' });
     }
   }
 
   stopMusic() {
     this.musicPlaybackToken += 1;
+    this.queuedTrackId = null;
     const currentMusicEl = this.activeMusicEl;
     this.activeMusicEl = null;
     if (currentMusicEl) {

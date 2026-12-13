@@ -8,10 +8,11 @@
   <meta property="og:title" content="The Black Warrant: The War of the Crowns">
   <meta property="og:description" content="Explore 10 Story Cards, seven rival empires, Valedorn's contested Lion Crown, the surveyed Garamov Domain, and command the Black Banner in the pure-2D strategy RPG.">
   <title>The Black Warrant: The War of the Crowns</title>
+  <link rel="stylesheet" href="./assets/fonts/typography.css">
   <style>
     :root{color-scheme:dark;--bg:#0c0e12;--panel:#151820;--gold:#d4b36e;--ink:#f1eee7;--muted:#aaa9a7;--line:#ffffff18}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 16% -15%,#382027 0,transparent 45%),radial-gradient(ellipse at 95% 10%,#252536 0,transparent 36%),var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 16% -15%,#382027 0,transparent 45%),radial-gradient(ellipse at 95% 10%,#252536 0,transparent 36%),var(--bg);color:var(--ink);font:15px/1.7 var(--font-ui,system-ui,-apple-system,"Segoe UI",sans-serif)}
     main{width:min(900px,100%);padding:clamp(22px,5vw,52px);border:1px solid #d4b36e55;border-radius:14px;background:linear-gradient(135deg,#181a22f5,#111319f5);box-shadow:0 25px 80px #0008}
     .eyebrow-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
     .sigil{display:inline-flex;align-items:center;justify-content:center;font-size:44px;color:var(--gold);line-height:1;width:54px;height:54px;border-radius:8px;border:1px solid rgba(212,179,110,.28);background:radial-gradient(circle at 50% 42%,rgba(212,179,110,.16),rgba(20,23,32,.6) 72%);animation:sigilGoldenPulse 3.6s ease-in-out infinite;transition:transform 180ms cubic-bezier(.22,1,.36,1),filter 180ms ease,border-color 180ms ease;cursor:default;will-change:transform,filter}
@@ -21,17 +22,30 @@
       50%{transform:scale(1.035);filter:drop-shadow(0 0 14px rgba(235,204,132,.48))}
     }
     .eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:var(--gold);font-weight:750}
-    h1{margin:12px 0;font:clamp(34px,6.5vw,62px)/.98 Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em}
+    h1{margin:12px 0;font:clamp(34px,6.5vw,62px)/.98 var(--font-display,Georgia,"Times New Roman",serif);font-weight:600;letter-spacing:-.02em}
     h1 span{color:#f1dfb2}
-    .lede{color:#cfcbc2;font:clamp(16px,2.2vw,19px)/1.65 Georgia,"Times New Roman",serif;max-width:720px}
-    .realm-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:24px 0}
-    .realm{position:relative;display:block;width:100%;text-align:left;padding:11px 10px;border:1px solid var(--line);border-radius:6px;background:#ffffff04;color:inherit;font:inherit;cursor:pointer;transition:border-color 180ms cubic-bezier(.22,1,.36,1),background 180ms ease,transform 180ms cubic-bezier(.22,1,.36,1),box-shadow 180ms ease;will-change:transform}
-    .realm:hover{border-color:#e5c67d;background:linear-gradient(155deg,rgba(212,179,110,.15),rgba(24,28,38,.78));transform:translateY(-2px) scale(1.018);box-shadow:0 8px 22px rgba(0,0,0,.38),0 0 16px rgba(212,179,110,.18)}
+    .lede{color:#cfcbc2;font:clamp(16px,2.2vw,19px)/1.65 var(--font-prose,Georgia,"Times New Roman",serif);max-width:720px}
+    .realm-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0}
+    .realm{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;padding:10px 10px 11px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,#ffffff06,#0d101899);color:inherit;font:inherit;cursor:pointer;transition:border-color 180ms cubic-bezier(.22,1,.36,1),background 180ms ease,transform 180ms cubic-bezier(.22,1,.36,1),box-shadow 180ms ease;will-change:transform}
+    .realm:hover{border-color:#e5c67d;background:linear-gradient(155deg,rgba(212,179,110,.16),rgba(24,28,38,.82));transform:translateY(-2px) scale(1.018);box-shadow:0 8px 22px rgba(0,0,0,.38),0 0 16px rgba(212,179,110,.18)}
     .realm:active{transform:translateY(0) scale(.992)}
     .realm:focus-visible{outline:2px solid #f4dfa9;outline-offset:2px;transform:translateY(-1px) scale(1.01)}
-    .realm b{display:block;font:15px Georgia,"Times New Roman",serif;color:#f1dfb2;transition:color 160ms ease}
+    .realm-banner-svg{width:34px;height:44px;margin-bottom:6px;display:block;transform-origin:50% 4px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.55));animation:realmBannerSway 4.8s ease-in-out infinite;will-change:transform}
+    .realm:nth-child(2) .realm-banner-svg{animation-delay:-0.7s}
+    .realm:nth-child(3) .realm-banner-svg{animation-delay:-1.4s}
+    .realm:nth-child(4) .realm-banner-svg{animation-delay:-2.1s}
+    .realm:nth-child(5) .realm-banner-svg{animation-delay:-2.8s}
+    .realm:nth-child(6) .realm-banner-svg{animation-delay:-3.5s}
+    .realm:nth-child(7) .realm-banner-svg{animation-delay:-4.1s}
+    .realm:nth-child(8) .realm-banner-svg{animation-delay:-0.35s}
+    .realm:hover .realm-banner-svg{filter:drop-shadow(0 6px 14px rgba(212,179,110,.38));animation-duration:2.6s}
+    @keyframes realmBannerSway{
+      0%,100%{transform:rotate(-2.2deg) skewX(-1deg)}
+      50%{transform:rotate(2.4deg) skewX(1.2deg)}
+    }
+    .realm b{display:block;font:600 14.5px var(--font-display,Georgia,"Times New Roman",serif);color:#f1dfb2;transition:color 160ms ease}
     .realm:hover b{color:#fbf0d0}
-    .realm small{display:block;margin-top:4px;font-size:10px;color:var(--muted)}
+    .realm small{display:block;margin-top:3px;font-size:10.5px;color:var(--muted)}
     .rule{height:1px;background:linear-gradient(90deg,transparent,#d4b36e70,transparent);margin:20px 0}
     .meta{display:flex;flex-wrap:wrap;gap:9px;color:var(--muted);font-size:11px}
     .meta span{padding:5px 9px;border:1px solid var(--line);border-radius:4px}
@@ -173,8 +187,8 @@
     .lore-empty{padding:18px 12px;color:var(--muted);font-size:12.5px;text-align:center}
 
     @media (prefers-reduced-motion:reduce){
-      .sigil{animation:none}
-      .sigil,.realm,.faction-choice,.lore-drawer,a.primary,a.secondary,.btn-secondary,.btn-glossary-toggle{transition:none}
+      .sigil,.realm-banner-svg{animation:none}
+      .sigil,.realm,.realm-banner-svg,.faction-choice,.lore-drawer,a.primary,a.secondary,.btn-secondary,.btn-glossary-toggle{transition:none}
     }
 
     @media(max-width:760px){
@@ -239,14 +253,104 @@
     <h1>THE BLACK <span>WARRANT</span></h1>
     <p class="lede">Seven empires, seven champions, one contested Lion Crown—and an ancient fortress whose history may change every realm.</p>
     <div class="realm-strip" aria-label="The seven living empires (select any realm to inspect military bonuses and history)">
-      <button type="button" class="realm" data-faction-trigger="garam"><b>Direwolf</b><small>Garam · Winter and honour</small></button>
-      <button type="button" class="realm" data-faction-trigger="ashen"><b>Phoenix &amp; Quill</b><small>Ashen · Knowledge and conquest</small></button>
-      <button type="button" class="realm" data-faction-trigger="steppe"><b>Sun &amp; Spear</b><small>Steppe · Freedom and mobility</small></button>
-      <button type="button" class="realm" data-faction-trigger="avarran"><b>Falcon</b><small>Avarra · Mountain defence</small></button>
-      <button type="button" class="realm" data-faction-trigger="ordel"><b>Trout</b><small>Ordel · Rivers and trade</small></button>
-      <button type="button" class="realm" data-faction-trigger="skeld"><b>Kraken</b><small>Skeld · Seas and ships</small></button>
-      <button type="button" class="realm" data-faction-trigger="thornwald"><b>Stag</b><small>Thornwald · Forest warfare</small></button>
-      <button type="button" class="realm" data-faction-trigger="valedorn"><b>Lion Crown</b><small>Valedorn · Legitimacy</small></button>
+      <button type="button" class="realm" data-faction-trigger="garam">
+        <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
+          <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
+          <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
+          <line x1="5" y1="7" x2="31" y2="7" stroke="#d4b36e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M7 8 H29 V43 L18 35 L7 43 Z" fill="#182230" stroke="#d4b36e" stroke-width="1.2"/>
+          <path d="M10 10 H26 V37 L18 31 L10 37 Z" fill="#223247" opacity="0.72"/>
+          <path d="M18 14 L23 18 L22 25 L18 29 L14 25 L13 18 Z" fill="#d9e3ec"/>
+          <path d="M14.5 17 L13 13.5 L16.5 15.5 M21.5 17 L23 13.5 L19.5 15.5" stroke="#f1dfb2" stroke-width="1.2" fill="none"/>
+          <circle cx="16.4" cy="20" r="1" fill="#182230"/><circle cx="19.6" cy="20" r="1" fill="#182230"/>
+        </svg>
+        <b>Direwolf</b><small>Garam · Winter and honour</small>
+      </button>
+      <button type="button" class="realm" data-faction-trigger="ashen">
+        <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
+          <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
+          <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
+          <line x1="5" y1="7" x2="31" y2="7" stroke="#d4b36e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M7 8 H29 V43 L18 35 L7 43 Z" fill="#4f171b" stroke="#d4b36e" stroke-width="1.2"/>
+          <path d="M10 10 H26 V37 L18 31 L10 37 Z" fill="#702127" opacity="0.68"/>
+          <path d="M18 14 C21 16 24 20 22 24 C20 22 19 25 18 29 C17 25 16 22 14 24 C12 20 15 16 18 14 Z" fill="#f3c56b"/>
+          <line x1="13" y1="27" x2="23" y2="17" stroke="#f6e7c1" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <b>Phoenix &amp; Quill</b><small>Ashen · Knowledge and conquest</small>
+      </button>
+      <button type="button" class="realm" data-faction-trigger="steppe">
+        <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
+          <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
+          <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
+          <line x1="5" y1="7" x2="31" y2="7" stroke="#d4b36e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M7 8 H29 V43 L18 35 L7 43 Z" fill="#4a3110" stroke="#e4c57f" stroke-width="1.2"/>
+          <path d="M10 10 H26 V37 L18 31 L10 37 Z" fill="#6d4918" opacity="0.72"/>
+          <circle cx="18" cy="21" r="4.8" fill="#f2cf74" stroke="#fff0c2" stroke-width="0.9"/>
+          <line x1="11" y1="28" x2="25" y2="14" stroke="#f5e6bf" stroke-width="1.5" stroke-linecap="round"/>
+          <polygon points="26,13 24.8,17.2 21.8,14.2" fill="#f5e6bf"/>
+        </svg>
+        <b>Sun &amp; Spear</b><small>Steppe · Freedom and mobility</small>
+      </button>
+      <button type="button" class="realm" data-faction-trigger="avarran">
+        <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
+          <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
+          <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
+          <line x1="5" y1="7" x2="31" y2="7" stroke="#d4b36e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M7 8 H29 V43 L18 35 L7 43 Z" fill="#2a2d3a" stroke="#d4b36e" stroke-width="1.2"/>
+          <path d="M10 10 H26 V37 L18 31 L10 37 Z" fill="#3c4356" opacity="0.72"/>
+          <path d="M18 14 L24.5 18.5 L20.5 21 L22 28 L18 24.5 L14 28 L15.5 21 L11.5 18.5 Z" fill="#e8ddc0"/>
+        </svg>
+        <b>Falcon</b><small>Avarra · Mountain defence</small>
+      </button>
+      <button type="button" class="realm" data-faction-trigger="ordel">
+        <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
+          <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
+          <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
+          <line x1="5" y1="7" x2="31" y2="7" stroke="#d4b36e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M7 8 H29 V43 L18 35 L7 43 Z" fill="#173832" stroke="#d4b36e" stroke-width="1.2"/>
+          <path d="M10 10 H26 V37 L18 31 L10 37 Z" fill="#23574d" opacity="0.72"/>
+          <path d="M12 22 C15 17 21 17 24.5 21.5 C21 26 15 26 12 22 Z" fill="#b7e0d6"/>
+          <polygon points="12,22 9.5,19.5 9.5,24.5" fill="#b7e0d6"/>
+          <path d="M11 27 Q18 25 25 27" stroke="#d4b36e" stroke-width="1.1" fill="none"/>
+        </svg>
+        <b>Trout</b><small>Ordel · Rivers and trade</small>
+      </button>
+      <button type="button" class="realm" data-faction-trigger="skeld">
+        <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
+          <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
+          <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
+          <line x1="5" y1="7" x2="31" y2="7" stroke="#d4b36e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M7 8 H29 V43 L18 35 L7 43 Z" fill="#112238" stroke="#d4b36e" stroke-width="1.2"/>
+          <path d="M10 10 H26 V37 L18 31 L10 37 Z" fill="#1b3759" opacity="0.72"/>
+          <ellipse cx="18" cy="18" rx="4" ry="4.5" fill="#9bc9e6"/>
+          <path d="M15 21 C13 25 11.5 27 12.5 29 M18 22 V29.5 M21 21 C23 25 24.5 27 23.5 29" stroke="#9bc9e6" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <b>Kraken</b><small>Skeld · Seas and ships</small>
+      </button>
+      <button type="button" class="realm" data-faction-trigger="thornwald">
+        <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
+          <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
+          <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
+          <line x1="5" y1="7" x2="31" y2="7" stroke="#d4b36e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M7 8 H29 V43 L18 35 L7 43 Z" fill="#1a311d" stroke="#d4b36e" stroke-width="1.2"/>
+          <path d="M10 10 H26 V37 L18 31 L10 37 Z" fill="#284c2c" opacity="0.72"/>
+          <path d="M18 19 L20.5 23 L18 28.5 L15.5 23 Z" fill="#dfd2ad"/>
+          <path d="M16 19 C13 17 12 14.5 13.5 13 M14 16.5 L11.5 15.5 M20 19 C23 17 24 14.5 22.5 13 M22 16.5 L24.5 15.5" stroke="#f1dfb2" stroke-width="1.25" stroke-linecap="round" fill="none"/>
+        </svg>
+        <b>Stag</b><small>Thornwald · Forest warfare</small>
+      </button>
+      <button type="button" class="realm" data-faction-trigger="valedorn">
+        <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
+          <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
+          <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
+          <line x1="5" y1="7" x2="31" y2="7" stroke="#d4b36e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M7 8 H29 V43 L18 35 L7 43 Z" fill="#3a2811" stroke="#f1dfb2" stroke-width="1.3"/>
+          <path d="M10 10 H26 V37 L18 31 L10 37 Z" fill="#5c3f19" opacity="0.72"/>
+          <path d="M12 24 L13 17 L16.2 20.2 L18 15.2 L19.8 20.2 L23 17 L24 24 Z" fill="#f5d57c" stroke="#fff3cd" stroke-width="0.7"/>
+          <rect x="12" y="25" width="12" height="2.4" rx="0.8" fill="#f5d57c"/>
+        </svg>
+        <b>Lion Crown</b><small>Valedorn · Legitimacy</small>
+      </button>
     </div>
     <p class="lede">The High Throne of All Crowns stands in Valedorn, the High Capital. Seven constituent empires retain their local rulers beneath the Continental Compact. Launch the pure-2D strategy campaign from Blackthorne Keep or inspect every realm's military bonuses, characters, and imperial glossary first.</p>
     <div class="rule"></div>

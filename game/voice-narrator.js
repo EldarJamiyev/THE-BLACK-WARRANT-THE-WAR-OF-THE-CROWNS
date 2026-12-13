@@ -368,11 +368,24 @@ class CloudVoiceNarrator {
         const el = new Audio(fetched.url);
         el.volume = Math.max(0, Math.min(1, audio.volumes.master * audio.volumes.voice));
         this.currentAudio = el;
+        let settled = false;
         const done = (ok) => {
+          if (settled) return;
+          settled = true;
+          audio.unregisterExternalVoice?.(el);
           if (this.currentAudio === el) this.currentAudio = null;
           audio.duckUnderVoice(false, 0);
           resolve(ok);
         };
+        audio.registerExternalVoice?.(el, () => {
+          try {
+            el.pause();
+            el.currentTime = 0;
+          } catch {}
+          if (this.currentAudio === el) this.currentAudio = null;
+          settled = true;
+          resolve(true);
+        });
         el.__resolveNext = () => done(true);
         el.addEventListener('ended', () => done(true), { once: true });
         el.addEventListener('error', () => done(false), { once: true });
@@ -396,10 +409,26 @@ class CloudVoiceNarrator {
           this.activeVoice = utt.voice?.name ? utt.voice.name.split(' ')[0] : '';
           this.notify();
           utt.volume = Math.max(0, Math.min(1, audio.volumes.master * audio.volumes.voice));
-          const timer = setTimeout(() => { audio.duckUnderVoice(false, 0); resolve(); }, Math.min(20000, Math.max(2500, seg.text.length * 85)));
+          let settled = false;
+          let timer = null;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            if (timer) clearTimeout(timer);
+            audio.unregisterExternalVoice?.(utt);
+            audio.duckUnderVoice(false, 0);
+            resolve();
+          };
+          audio.registerExternalVoice?.(utt, () => {
+            if (timer) clearTimeout(timer);
+            try { window.speechSynthesis.cancel(); } catch {}
+            settled = true;
+            resolve();
+          });
+          timer = setTimeout(finish, Math.min(20000, Math.max(2500, seg.text.length * 85)));
           audio.duckUnderVoice(true, 20000);
-          utt.onend = () => { clearTimeout(timer); audio.duckUnderVoice(false, 0); resolve(); };
-          utt.onerror = () => { clearTimeout(timer); audio.duckUnderVoice(false, 0); resolve(); };
+          utt.onend = finish;
+          utt.onerror = finish;
           window.speechSynthesis.speak(utt);
         } catch {
           resolve();

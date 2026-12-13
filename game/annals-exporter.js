@@ -204,3 +204,350 @@ export function buildSovereignAnnalsHTML(state) {
 </body>
 </html>`;
 }
+
+function sanitizePdfAscii(text) {
+  return String(text == null ? '' : text)
+    .replace(/[—–]/g, '-')
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[·•◆]/g, '*')
+    .replace(/²/g, '^2')
+    .replace(/≥/g, '>=')
+    .replace(/≤/g, '<=')
+    .replace(/…/g, '...')
+    .replace(/→/g, '->')
+    .replace(/←/g, '<-')
+    .replace(/[^\x20-\x7E\n]/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .trim();
+}
+
+function escapePdfString(text) {
+  return sanitizePdfAscii(text)
+    .replace(/\\/g, '\\\\')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)');
+}
+
+function wrapPdfLines(text, maxChars = 88) {
+  const clean = sanitizePdfAscii(text).replace(/\n+/g, ' ');
+  if (!clean) return [''];
+  const words = clean.split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    if (!line) {
+      line = word.length > maxChars ? word.slice(0, maxChars) : word;
+      if (word.length > maxChars) {
+        let rest = word.slice(maxChars);
+        while (rest.length > 0) {
+          lines.push(line);
+          line = rest.slice(0, maxChars);
+          rest = rest.slice(maxChars);
+        }
+      }
+      continue;
+    }
+    if (line.length + 1 + word.length <= maxChars) {
+      line += ` ${word}`;
+    } else {
+      lines.push(line);
+      line = word;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/**
+ * Build a strictly ascending chronological war record list across Day 1 opening,
+ * chronicle events, battle aftermaths, bilateral treaties, and campaign ending.
+ */
+export function buildChronologicalWarRecordEntries(state) {
+  if (!state) return [];
+  const sovereignId = state.meta?.playerCharacterId || 'eldar_garamov';
+  const briefing = SOVEREIGN_START_BRIEFINGS[sovereignId] || SOVEREIGN_START_BRIEFINGS.eldar_garamov;
+  const currentDay = Math.max(1, Math.floor(Number(state.meta?.totalDaysElapsed || 0)) + 1);
+  const raw = [];
+  let seq = 0;
+
+  raw.push({
+    day: 1,
+    hour: 6,
+    category: 'Campaign Mandate',
+    title: `Dawn Watch Opening — ${briefing.seat}`,
+    text: briefing.summary,
+    _seq: seq++
+  });
+
+  for (const c of (state.chronicleLog || [])) {
+    const day = Math.max(1, Math.floor(Number(c?.day || 1)));
+    const hour = Math.max(0, Math.min(23, Math.floor(Number(c?.hour ?? 8))));
+    const category = String(c?.category || 'Chronicle');
+    const title = String(c?.title || `${category} Dispatch`);
+    const text = String(c?.text || c?.summary || '').trim();
+    if (!text && !c?.title) continue;
+    raw.push({ day, hour, category, title, text, _seq: seq++ });
+  }
+
+  for (const b of (state.battleAftermaths || [])) {
+    const day = Math.max(1, Math.floor(Number(b?.day || 1)));
+    const hour = Math.max(0, Math.min(23, Math.floor(Number(b?.hour ?? 15))));
+    const loc = b?.locationName || b?.locationId || 'Frontier Engagement';
+    const outcome = b?.outcome || 'Battle Concluded';
+    const pLoss = Number.isFinite(Number(b?.playerLosses)) ? Number(b.playerLosses) : 0;
+    const eLoss = Number.isFinite(Number(b?.enemyLosses)) ? Number(b.enemyLosses) : 0;
+    const summary = String(b?.summary || '').trim();
+    raw.push({
+      day,
+      hour,
+      category: 'Military Battle',
+      title: `${loc} — ${outcome}`,
+      text: `Losses: Friendly ${pLoss}, Enemy ${eLoss}.${summary ? ` ${summary}` : ''}`,
+      _seq: seq++
+    });
+  }
+
+  for (const t of (state.politics?.activeTreaties || [])) {
+    const day = Math.max(1, Math.floor(Number(t?.signedDay || 1)));
+    const clauses = (t?.clauses || []).map(cl => cl.label || cl.id).filter(Boolean).join(', ');
+    raw.push({
+      day,
+      hour: 12,
+      category: 'Treaty',
+      title: `Treaty Ratified — ${t?.targetPolityName || t?.targetPolityId || 'Foreign Realm'}`,
+      text: `Status: ${String(t?.status || 'active').toUpperCase()} (Day ${day}-${t?.expiresDay || day + 30}).${clauses ? ` Clauses: ${clauses}.` : ''}`,
+      _seq: seq++
+    });
+  }
+
+  if (state.meta?.ending) {
+    const end = state.meta.ending;
+    raw.push({
+      day: Math.max(1, Math.floor(Number(end.day || currentDay))),
+      hour: 23,
+      category: 'Campaign Epilogue',
+      title: `${end.tier || 'Climax'} — ${end.title || 'Resolution'}`,
+      text: String(end.epilogue || '').trim(),
+      _seq: seq++
+    });
+  }
+
+  raw.sort((a, b) => (a.day - b.day) || (a.hour - b.hour) || (a._seq - b._seq));
+  return raw.map(({ _seq, ...entry }) => entry);
+}
+
+/**
+ * Build a structured chronological Markdown War Record report.
+ */
+export function buildChronologicalWarRecordMarkdown(state) {
+  if (!state) return '# THE BLACK WARRANT: THE WAR OF THE CROWNS\n\nChronological War Record unavailable.\n';
+  const day = Math.max(1, Math.floor(Number(state.meta?.totalDaysElapsed || 0)) + 1);
+  const seedCode = formatCampaignSeedCode(state.meta?.seed || 424242);
+  const sovereignId = state.meta?.playerCharacterId || 'eldar_garamov';
+  const briefing = SOVEREIGN_START_BRIEFINGS[sovereignId] || SOVEREIGN_START_BRIEFINGS.eldar_garamov;
+  const eco = state.economy || {};
+  const bb = state.logistics?.blackBanner || {};
+  const quorum = computeAllElectorBreakdowns(state);
+  const treaties = state.politics?.activeTreaties || [];
+  const battles = state.battleAftermaths || [];
+  const entries = buildChronologicalWarRecordEntries(state);
+  const ending = state.meta?.ending || null;
+  const ruleset = state.meta?.ruleset || DEFAULT_CUSTOM_RULESET;
+
+  const lines = [
+    '# THE BLACK WARRANT: THE WAR OF THE CROWNS',
+    `## Chronological War Record — Campaign Day ${day}`,
+    '',
+    `- **Sovereign:** ${briefing.name} (${briefing.seat})`,
+    ...(sovereignId === 'eldar_garamov'
+      ? ['- **Canonical Rating:** 100 / 100 (Uncompromised Peak-Human Standard) — Honour 100/100 · Strategic Command 100/100 · Martial Mastery 100/100']
+      : []),
+    `- **Campaign Seed:** \`${seedCode}\``,
+    `- **Season & Ruleset:** ${state.weather?.season || 'Late Autumn'} · Harsh Winter = ${ruleset.harshWinter ? 'ON' : 'OFF'} · Ironman = ${ruleset.ironmanSingleSlot ? 'ON' : 'OFF'}`,
+    '',
+    '## Strategic Campaign Summary',
+    `- **Treasury / Debt:** ${formatCanonicalNumber(eco.treasurySM || 0)} SM / ${formatCanonicalNumber(eco.debtSM || 0)} SM`,
+    `- **Winter Granary:** ${formatCanonicalNumber(eco.grainStoresT || 0)} t / ${formatCanonicalNumber(eco.grainCapacityT || 2600)} t`,
+    `- **Black Banner Readiness:** ${formatCanonicalNumber(bb.mobilizedStrength || 200)} active / ${formatCanonicalNumber(bb.totalSworn || 1000)} sworn (Morale ${Math.round(bb.morale ?? 92)}%)`,
+    `- **Engagements Logged:** ${battles.length} recorded field actions · **Ratified Treaties:** ${treaties.length}`,
+    `- **Electoral Standing:** ${quorum.pledgedCount} / 7 Electors pledged (${quorum.quorumMet ? 'Quorum Met' : `${quorum.votesNeeded} more required for 4-of-7 recognition`})`,
+    '',
+    '## Campaign Conclusion & Epilogue',
+    ending
+      ? `- **${ending.tier || 'Outcome'} — ${ending.title || 'Resolved'} (Day ${ending.day || day}):** ${ending.epilogue || ''}`
+      : `- Campaign ongoing as of Day ${day}. Final High Throne succession and northern frontier settlement remain contested.`,
+    '',
+    '## The Seven Electors Roll Call',
+    ...quorum.electors.map(e => `- **${e.name}** (${e.holder}): ${e.support}% support · ${e.isPledged ? 'Pledged' : 'Unpledged'} · Priority: ${e.priorityDomain}`),
+    '',
+    '## Full Chronological War Record',
+    ...entries.flatMap(entry => [
+      `### Campaign Day ${entry.day} · ${String(entry.hour).padStart(2, '0')}:00 — ${entry.title}`,
+      `- **Category:** ${entry.category}`,
+      `- **Dispatch:** ${entry.text}`,
+      ''
+    ])
+  ];
+
+  return lines.join('\n');
+}
+
+/**
+ * Build a multi-page binary PDF 1.4 War Record report (zero dependencies, pure ASCII/Latin-1 PDF).
+ */
+export function buildChronologicalWarRecordPDF(state) {
+  const safeState = state || {};
+  const day = Math.max(1, Math.floor(Number(safeState.meta?.totalDaysElapsed || 0)) + 1);
+  const seedCode = formatCampaignSeedCode(safeState.meta?.seed || 424242);
+  const sovereignId = safeState.meta?.playerCharacterId || 'eldar_garamov';
+  const briefing = SOVEREIGN_START_BRIEFINGS[sovereignId] || SOVEREIGN_START_BRIEFINGS.eldar_garamov;
+  const eco = safeState.economy || {};
+  const bb = safeState.logistics?.blackBanner || {};
+  const quorum = computeAllElectorBreakdowns(safeState);
+  const entries = buildChronologicalWarRecordEntries(safeState);
+  const ending = safeState.meta?.ending || null;
+
+  // Build logical styled lines: { text, font: 'F1'|'F2', size, lead }
+  const docLines = [
+    { text: 'THE BLACK WARRANT: THE WAR OF THE CROWNS', font: 'F2', size: 14, lead: 20 },
+    { text: `Chronological War Record - Campaign Day ${day} (Seed ${seedCode})`, font: 'F2', size: 11, lead: 16 },
+    { text: `Sovereign: ${briefing.name} (${briefing.seat})`, font: 'F1', size: 10, lead: 14 }
+  ];
+
+  if (sovereignId === 'eldar_garamov') {
+    docLines.push({
+      text: 'Canonical Rating: 100 / 100 (Uncompromised Peak-Human Standard)',
+      font: 'F1',
+      size: 10,
+      lead: 14
+    });
+  }
+
+  docLines.push({ text: '', font: 'F1', size: 10, lead: 8 });
+  docLines.push({ text: 'STRATEGIC CAMPAIGN SUMMARY', font: 'F2', size: 11, lead: 16 });
+  docLines.push({
+    text: `Treasury: ${formatCanonicalNumber(eco.treasurySM || 0)} SM | Debt: ${formatCanonicalNumber(eco.debtSM || 0)} SM | Granary: ${formatCanonicalNumber(eco.grainStoresT || 0)} t / ${formatCanonicalNumber(eco.grainCapacityT || 2600)} t`,
+    font: 'F1',
+    size: 9.5,
+    lead: 13
+  });
+  docLines.push({
+    text: `Black Banner: ${formatCanonicalNumber(bb.mobilizedStrength || 200)} active / ${formatCanonicalNumber(bb.totalSworn || 1000)} sworn | Morale: ${Math.round(bb.morale ?? 92)}% | Elector Quorum: ${quorum.pledgedCount} / 7`,
+    font: 'F1',
+    size: 9.5,
+    lead: 13
+  });
+
+  docLines.push({ text: '', font: 'F1', size: 10, lead: 8 });
+  docLines.push({ text: 'CAMPAIGN CONCLUSION & EPILOGUE', font: 'F2', size: 11, lead: 16 });
+  const epilogueText = ending
+    ? `${ending.tier || 'Outcome'} - ${ending.title || 'Resolved'} (Day ${ending.day || day}): ${ending.epilogue || ''}`
+    : `Campaign active on Day ${day}. High Throne quorum and northern frontier dispositions remain in progress.`;
+  for (const wrapped of wrapPdfLines(epilogueText, 88)) {
+    docLines.push({ text: wrapped, font: 'F1', size: 9.5, lead: 13 });
+  }
+
+  docLines.push({ text: '', font: 'F1', size: 10, lead: 8 });
+  docLines.push({ text: 'THE SEVEN ELECTORS ROLL CALL', font: 'F2', size: 11, lead: 16 });
+  for (const e of quorum.electors) {
+    const line = `${e.name} (${e.holder}): ${e.support}% support - ${e.isPledged ? 'Pledged' : 'Unpledged'} [Priority: ${e.priorityDomain}]`;
+    for (const wrapped of wrapPdfLines(line, 88)) {
+      docLines.push({ text: wrapped, font: 'F1', size: 9.5, lead: 13 });
+    }
+  }
+
+  docLines.push({ text: '', font: 'F1', size: 10, lead: 8 });
+  docLines.push({ text: `FULL CHRONOLOGICAL WAR RECORD (${entries.length} ENTRIES)`, font: 'F2', size: 11, lead: 16 });
+
+  for (const entry of entries) {
+    const header = `Campaign Day ${entry.day} * ${String(entry.hour).padStart(2, '0')}:00 [${entry.category}] - ${entry.title}`;
+    for (const wrapped of wrapPdfLines(header, 84)) {
+      docLines.push({ text: wrapped, font: 'F2', size: 9.5, lead: 13 });
+    }
+    if (entry.text) {
+      for (const wrapped of wrapPdfLines(entry.text, 88)) {
+        docLines.push({ text: wrapped, font: 'F1', size: 9.5, lead: 13 });
+      }
+    }
+    docLines.push({ text: '', font: 'F1', size: 9.5, lead: 5 });
+  }
+
+  // Paginate onto US Letter 612 x 792 pt pages (top y=744, footer y=36, min body y=62)
+  const pages = [];
+  let current = [];
+  let y = 744;
+  for (const item of docLines) {
+    if (y - item.lead < 62 && current.length > 0) {
+      pages.push(current);
+      current = [];
+      y = 744;
+    }
+    current.push({ ...item, y });
+    y -= item.lead;
+  }
+  if (current.length > 0 || pages.length === 0) pages.push(current);
+
+  const totalPages = pages.length;
+  const objects = [];
+  const pageObjIds = [];
+
+  // 1: Catalog, 2: Pages, 3: Helvetica, 4: Helvetica-Bold
+  const kidsPlaceholderIdx = 1; // object id 2
+  objects.push('<< /Type /Catalog /Pages 2 0 R >>');
+  objects.push(''); // placeholder for object 2
+  objects.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+  objects.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
+
+  for (let i = 0; i < totalPages; i++) {
+    const pageObjId = objects.length + 1;
+    const streamObjId = pageObjId + 1;
+    pageObjIds.push(pageObjId);
+
+    const ops = ['BT'];
+    for (const row of pages[i]) {
+      if (!row.text) continue;
+      ops.push(`/${row.font} ${row.size} Tf`);
+      ops.push(`1 0 0 1 54 ${row.y} Tm`);
+      ops.push(`(${escapePdfString(row.text)}) Tj`);
+    }
+    const footerStr = `The Black Warrant * War Record (Day ${day}) - Page ${i + 1} of ${totalPages}`;
+    ops.push('/F1 8.5 Tf');
+    ops.push('1 0 0 1 54 34 Tm');
+    ops.push(`(${escapePdfString(footerStr)}) Tj`);
+    ops.push('ET');
+
+    const streamContent = `${ops.join('\n')}\n`;
+    objects.push(
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${streamObjId} 0 R >>`
+    );
+    objects.push(
+      `<< /Length ${streamContent.length} >>\nstream\n${streamContent}endstream`
+    );
+  }
+
+  objects[kidsPlaceholderIdx] = `<< /Type /Pages /Kids [${pageObjIds.map(id => `${id} 0 R`).join(' ')}] /Count ${totalPages} >>`;
+
+  // Assemble exact pure-ASCII PDF string and byte offsets
+  let pdf = '%PDF-1.4\n';
+  const offsets = [0];
+  for (let i = 0; i < objects.length; i++) {
+    offsets.push(pdf.length);
+    pdf += `${i + 1} 0 obj\n${objects[i]}\nendobj\n`;
+  }
+
+  const xrefOffset = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n`;
+  pdf += '0000000000 65535 f \n';
+  for (let id = 1; id <= objects.length; id++) {
+    pdf += `${String(offsets[id]).padStart(10, '0')} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+
+  const bytes = new Uint8Array(pdf.length);
+  for (let i = 0; i < pdf.length; i++) {
+    bytes[i] = pdf.charCodeAt(i) & 0xff;
+  }
+  return bytes;
+}
+

@@ -8237,13 +8237,13 @@ test('143. Real Ambience Audio, 40-Track Soundtrack Catalog, Biome Resolver & Mi
   }
 
   const engine = new MultiChannelAudioEngine();
-  assert.equal(engine.resolveBiomeAmbience({ locationId: 'frostgate' }), 'mountain-blizzard');
-  assert.equal(engine.resolveBiomeAmbience({ locationId: 'blackfen' }), 'blackfen-marsh');
-  assert.equal(engine.resolveBiomeAmbience({ locationId: 'valedorn' }), 'great-hall-hearth');
+  assert.equal(engine.resolveBiomeAmbience({ locationId: 'frostgate' }), 'mountain_wind_snow');
+  assert.equal(engine.resolveBiomeAmbience({ locationId: 'blackfen' }), 'marsh_rain_water');
+  assert.equal(engine.resolveBiomeAmbience({ locationId: 'valedorn' }), 'great_hall_hearth_air');
 
   const mixerHtml = renderAudioMixerModalHTML(engine, 'all');
   assert.ok(mixerHtml.includes('data-testid="audio-mixer-modal"') && mixerHtml.includes('mixer-track-list'), 'Mixer modal must render track catalog and volume buses');
-  assert.ok(mixerHtml.includes('Mountain Blizzard') && mixerHtml.includes('5-Bus Gain Mixer'), 'Mixer modal must include real ambient channels and 5-bus gain sliders');
+  assert.ok(mixerHtml.includes('Mountain Wind &amp; Snow') && mixerHtml.includes('5-Bus Gain Mixer'), 'Mixer modal must include real environmental atmosphere channels and 5-bus gain sliders');
 });
 
 test('144. Pure-2D Blender 5.3 Visual Assets Integrity (Relief Plates, 12 Miniatures, 11 Props, 4 Battlefields)', () => {

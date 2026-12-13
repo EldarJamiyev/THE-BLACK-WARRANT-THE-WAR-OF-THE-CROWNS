@@ -7,6 +7,10 @@
   --ink: #ece5d5;
   --ink-muted: #a6a39b;
   --crimson: #b84a4e;
+  --serif: var(--font-display, 'Cinzel', Georgia, serif);
+  --prose: var(--font-prose, 'Source Serif 4', Georgia, serif);
+  --sans: var(--font-ui, 'Source Sans 3', system-ui, sans-serif);
+  --mono: var(--font-mono, 'JetBrains Mono', monospace);
 }
 #worldmap .wm-intro{display:grid;grid-template-columns:70px minmax(0,1fr) auto;align-items:center;gap:18px;padding:22px;margin-bottom:18px;background:linear-gradient(125deg,#171a20,#13171a 65%,#1e2928);border:1px solid #d4b36e29;border-radius:12px}
 #worldmap .wm-intro-mark{width:62px;height:62px;display:grid;place-items:center;border:1px solid #c5a86c70;border-radius:50%;font-size:35px;color:var(--gold2);background:radial-gradient(circle,#5c45351a,#090e10)}

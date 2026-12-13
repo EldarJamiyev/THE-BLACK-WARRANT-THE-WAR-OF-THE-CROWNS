@@ -48,11 +48,28 @@ for (const f of runtimeFiles) {
 if (found3d.length === 0) pass(`Strictly Pure-2D runtime verified across ${runtimeFiles.length} runtime files (0 WebGL/3D/GLB imports).`);
 else fail(`Forbidden 3D/WebGL runtime import detected in: ${found3d.join(', ')}`);
 
-// 3. Git tracked .env & secret hygiene check
+// 3. Git tracked .env & secret hygiene check (with filesystem fallback if .git is absent)
 try {
-  const tracked = execSync('git ls-files', { encoding: 'utf8' }).split(/\r?\n/).filter(Boolean);
+  let tracked = [];
+  let sourceLabel = 'Git';
+  try {
+    tracked = execSync('git ls-files', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).split(/\r?\n/).filter(Boolean);
+  } catch {
+    sourceLabel = 'workspace';
+    const walkRepo = (dir) => {
+      const out = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.name === '.git' || entry.name === 'node_modules' || entry.name === '.playwright-cli') continue;
+        const rel = dir === '.' ? entry.name : path.posix.join(dir, entry.name);
+        if (entry.isDirectory()) out.push(...walkRepo(rel));
+        else out.push(rel);
+      }
+      return out;
+    };
+    tracked = walkRepo('.');
+  }
   const envTracked = tracked.filter(f => /^\.env(\.|$)/.test(path.basename(f)) && path.basename(f) !== '.env.example');
-  if (envTracked.length === 0) pass('Secrets hygiene: zero .env secret files tracked in Git.');
+  if (envTracked.length === 0) pass(`Secrets hygiene: zero .env secret files tracked in ${sourceLabel}.`);
   else fail(`Tracked .env secret file found: ${envTracked.join(', ')}`);
 
   const secretRe = /(?:hf_|sk-or-|gsk_|fal_sk_|r8_|pixl_|AIza|AQ\.)[A-Za-z0-9_-]{12,}/g;
@@ -67,10 +84,10 @@ try {
       : matches;
     if (realMatches.length > 0) leaked.push(f);
   }
-  if (leaked.length === 0) pass('Secrets scanner: zero credential patterns found across all tracked source files.');
+  if (leaked.length === 0) pass(`Secrets scanner: zero credential patterns found across all ${sourceLabel} source files.`);
   else fail(`Potential secret pattern found in: ${leaked.join(', ')}`);
 } catch (err) {
-  fail(`Git hygiene inspection failed: ${err.message}`);
+  fail(`Hygiene inspection failed: ${err.message}`);
 }
 
 // 4. Asset & Manifest Completeness + Boot Budget

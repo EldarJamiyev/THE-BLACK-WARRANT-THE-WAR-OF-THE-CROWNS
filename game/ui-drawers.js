@@ -1310,8 +1310,10 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             <button type="button" class="cmd-btn gold" data-action="save-slot" data-slot="${slot}">Save Slot ${i + 1}</button>
           `).join('')}
         </div>
-        <div class="action-row">
+        <div class="action-row" style="flex-wrap:wrap">
           <button type="button" class="cmd-btn" data-action="export-save">Export JSON File</button>
+          <button type="button" class="cmd-btn" data-action="export-war-record-md">Export War Record (.md)</button>
+          <button type="button" class="cmd-btn gold" data-action="export-war-record-pdf">Export War Record (.pdf)</button>
           <label class="cmd-btn" style="cursor:pointer">
             Import JSON File
             <input type="file" id="importSaveInput" accept=".json" style="display:none">

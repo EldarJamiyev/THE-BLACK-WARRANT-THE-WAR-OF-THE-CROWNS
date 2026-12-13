@@ -8,12 +8,26 @@
  *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
  */
 
-const CACHE_VERSION = 'bw-artisan-v6.0.0';
+const CACHE_VERSION = 'bw-artisan-v6.1.0';
 const PRECACHE_URLS = [
   './game.html',
+  './assets/fonts/typography.css',
+  './assets/fonts/cinzel/cinzel-normal-600-700.woff2',
+  './assets/fonts/source-serif-4/source-serif-4-normal-400-700.woff2',
+  './assets/fonts/source-serif-4/source-serif-4-italic-400-600.woff2',
+  './assets/fonts/source-sans-3/source-sans-3-normal-400-700.woff2',
+  './assets/fonts/jetbrains-mono/jetbrains-mono-normal-400-700.woff2',
   './game/game.css',
   './game/artisan-theme.css',
   './manifest.webmanifest',
+  './assets/art/main-menu-stage.webp',
+  './assets/audio/manifest.json',
+  './assets/sprites/units/black_banner.png',
+  './assets/sprites/units/domain_wardens.png',
+  './assets/sprites/units/steppe_horse_archers.png',
+  './assets/sprites/units/avarran_lancers.png',
+  './assets/sprites/units/ordel_pikemen.png',
+  './assets/sprites/units/thornwald_vanguard.png',
   './assets/audio/sfx/wax-seal.mp3',
   './assets/audio/sfx/parchment-unfold.mp3',
   './assets/audio/sfx/war-horn.mp3',
