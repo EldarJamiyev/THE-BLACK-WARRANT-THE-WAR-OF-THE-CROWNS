@@ -168,6 +168,22 @@ export function buildCrownCrisisLedgerModel(sim) {
     ? political.polities.filter(polity => Number(polity.warExhaustion || 0) >= 55)
     : [];
 
+  const autonomousHousehold = [
+    { id: "aliya_jamiyeva", name: "Aliya Jamiyeva", office: "Civil regency" },
+    { id: "serella_garamov", name: "Serella Garamov", office: "Dynastic counsel and register" },
+    { id: "cedric_ravenshield", name: "Cedric Ravenshield", office: "Black Banner command" }
+  ].map(person => {
+    const agent = s.livingRealm?.npcAgents?.[person.id] || null;
+    const history = Array.isArray(agent?.actionHistory) ? agent.actionHistory.slice(-3) : [];
+    return {
+      ...person,
+      hasAgent: Boolean(agent),
+      lastAction: agent?.lastAction ? String(agent.lastAction) : null,
+      lastActionType: agent?.lastActionType ? String(agent.lastActionType) : null,
+      lastActionDay: Number.isFinite(Number(agent?.lastActionDay)) && Number(agent.lastActionDay) > 0 ? Number(agent.lastActionDay) : null,
+      actionHistory: history.map(item => ({ actionType: String(item.actionType || ""), day: Number(item.day || 0) }))
+    };
+  });
   const ending = s.meta?.ending || null;
   const resolvedDecisions = (Array.isArray(s.eventEcosystem?.history) ? s.eventEcosystem.history : [])
     .filter(entry => entry && entry.status === "resolved" && entry.choiceId)
@@ -192,7 +208,7 @@ export function buildCrownCrisisLedgerModel(sim) {
         : "The death of Aldric III remains an open campaign question. " + inquiryEvidence + " inquiry evidence item(s) and " + anomalies + " unresolved intelligence anomaly/anomalies are currently recorded; neither rumours nor anomalies establish a cause on their own.",
       stake: "The legitimacy of the succession, the credibility of witnesses, and the reliability of the information reaching the court.",
       ignored: "Unexamined evidence remains unresolved; characters must not gain knowledge or certainty that the record does not support.",
-      actions: [action("Cipher & Evidence Desk", "drawer", "espionage"), action("Open Chronicle", "chronicle", "")]
+      actions: [action("Cipher & Evidence Desk", "drawer", "espionage"), action("Courier Dispatches", "court-tab", "dispatches"), action("Open Chronicle", "chronicle", "")]
     },
     {
       id: "sealed_letter",
@@ -204,7 +220,7 @@ export function buildCrownCrisisLedgerModel(sim) {
         : pendingDispatches + " dispatch(es) have no recorded response; " + inTransitDispatches + " courier dispatch(es) are marked in transit or awaiting arrival, among " + dispatchItems.length + " tracked records.",
       stake: "Who knows what, when they know it, and whether a report is confirmed, merely reported, or still an unverified rumour.",
       ignored: "Couriers continue to move according to the existing route and time simulation; an unanswered message can outlive the moment when a reply would have mattered.",
-      actions: [action("Courier Dispatches", "court-tab", "dispatches"), action("Inspect Intercepts", "drawer", "espionage")]
+      actions: [action("Courier Dispatches", "court-tab", "dispatches"), action("Inspect Intercepts", "drawer", "espionage"), action("Open Chronicle", "chronicle", "")]
     },
     {
       id: "seven_electors",
@@ -216,7 +232,7 @@ export function buildCrownCrisisLedgerModel(sim) {
         : "Current simulated alignment is " + electorSupport + " / " + electorTotal + "; four authenticated Elector recognitions are required. Alignment is not, by itself, proof that the required seals have been authenticated.",
       stake: "The lawful basis of the High Throne and the independence of the seven Elector offices.",
       ignored: "Other claimants and political institutions continue to pursue their interests while House Garamov leaves recognition unanswered.",
-      actions: [action("Diplomacy & Electors", "drawer", "diplomacy"), action("Convene War Council", "war-council", "")]
+      actions: [action("Diplomacy & Electors", "drawer", "diplomacy"), action("Convene War Council", "war-council", ""), action("Black Banner & Logistics", "drawer", "military")]
     },
     {
       id: "veiled_court",
@@ -228,7 +244,7 @@ export function buildCrownCrisisLedgerModel(sim) {
         : "The current state does not record a confirmed exposure. Cassian inquiry stage: " + (cassianStage || "none recorded") + ". Suspicion, private knowledge, and corroborated evidence remain separate.",
       stake: "Household trust, the security of communications, lawful accountability, and the danger of condemning a person without sufficient proof.",
       ignored: "Unresolved contacts and evidentiary gaps remain unresolved; no character should be treated as knowing concealed facts without a credible information path.",
-      actions: [action("Cipher & Espionage", "drawer", "espionage"), action("Cassian’s Dossier", "dossier", "cassian_garamov")]
+      actions: [action("Cipher & Espionage", "drawer", "espionage"), action("Cassian’s Dossier", "dossier", "cassian_garamov"), action("Open Chronicle", "chronicle", "")]
     },
     {
       id: "peoples_rising",
@@ -242,7 +258,7 @@ export function buildCrownCrisisLedgerModel(sim) {
         : activeCivicCrises + " active civic crisis record(s) and " + highUnrestPolities.length + " polity/ies with average canonical-settlement unrest of at least 35/100 are currently surfaced.",
       stake: "Public confidence, local livelihoods, lawful authority, food security, and whether grievances are heard before they become harder to settle.",
       ignored: "Existing unrest, scarcity, and institutional pressure continue to affect the living realm; no automatic uprising outcome is assumed.",
-      actions: [action("Governed Settlements", "drawer", "realm"), action("Trade & Relief", "drawer", "trade")]
+      actions: [action("Governed Settlements", "drawer", "realm"), action("Trade & Relief", "drawer", "trade"), action("Diplomacy & Electors", "drawer", "diplomacy")]
     },
     {
       id: "war_of_crowns",
@@ -252,7 +268,7 @@ export function buildCrownCrisisLedgerModel(sim) {
       happening: activeSieges.length + " active siege record(s) and " + highWarExhaustion.length + " polity/ies at war-exhaustion 55/100 or higher are currently visible in the campaign state. This is a pressure reading, not a claim that every realm is at war.",
       stake: "Supply, readiness, territorial security, civilian losses, military credibility, and the political terms on which a conflict can end.",
       ignored: "Active sieges, supply pressures, and recorded war exhaustion continue through the existing simulation; tactical victory alone does not settle the continental conflict.",
-      actions: [action("Black Banner & Logistics", "drawer", "military"), action("Diplomatic Terms", "drawer", "diplomacy")]
+      actions: [action("Black Banner & Logistics", "drawer", "military"), action("Diplomatic Terms", "drawer", "diplomacy"), action("Cipher & Intelligence", "drawer", "espionage")]
     },
     {
       id: "final_settlement",
@@ -264,7 +280,7 @@ export function buildCrownCrisisLedgerModel(sim) {
         : "No campaign ending is recorded. The political settlement remains a player-directed outcome; the game does not presume that Eldar must claim the High Throne.",
       stake: "The legitimacy of the next order, the terms of peace, the future of the Domain, and the obligations created by the player’s decisions.",
       ignored: "No final settlement is imposed by this ledger. The existing campaign continues until its actual ending conditions are met.",
-      actions: [action("Final Political Situation", "drawer", "diplomacy"), action("Open Full Chronicle", "chronicle", "")]
+      actions: [action("Final Political Situation", "drawer", "diplomacy"), action("Open Full Chronicle", "chronicle", ""), action("Convene War Council", "war-council", "")]
     }
   ];
 
@@ -272,6 +288,7 @@ export function buildCrownCrisisLedgerModel(sim) {
     campaignDay: Math.max(1, Number(s.meta?.totalDaysElapsed || 0) + 1),
     tracks,
     resolvedDecisions,
+    autonomousHousehold,
     currentEnding: ending ? String(ending.title || ending.id || "Ending recorded") : null
   };
 }
@@ -310,6 +327,19 @@ function renderCrownCrisisLedgerHTML(sim) {
     '</article>';
   }).join("");
 
+  const householdActionsHtml = model.autonomousHousehold.map(person => {
+    const status = person.lastAction
+      ? "Day " + person.lastActionDay + " · " + person.lastAction
+      : (person.hasAgent ? "No autonomous action recorded yet." : "No autonomous agent record exists.");
+    const history = person.actionHistory.length
+      ? person.actionHistory.map(item => "Day " + item.day + ": " + item.actionType).join(" · ")
+      : "No retained action history."; 
+    return '<div class="intel-row-item" data-testid="autonomous-action-' + esc(person.id) + '">' +
+      '<div class="intel-row-title"><strong>' + esc(person.name) + '</strong><span class="intel-meta-inline">' + esc(person.office) + '</span></div>' +
+      '<div class="intel-row-sub">' + esc(status) + '</div>' +
+      '<div class="intel-row-sub">Recent recorded actions: ' + esc(history) + '</div>' +
+    '</div>';
+  }).join("");
   const decisionsHtml = model.resolvedDecisions.length
     ? model.resolvedDecisions.map(record =>
         '<div class="intel-row-item" data-testid="campaign-decision-' + esc(record.id) + '">' +
@@ -329,6 +359,10 @@ function renderCrownCrisisLedgerHTML(sim) {
     '</div>' +
     '<p class="intel-note">Seven connected situation tracks, not seven mandatory missions. Status is calculated from the live simulation and existing evidence; this ledger does not invent quests, complete objectives, or preselect an ending.</p>' +
     trackHtml +
+    '<details class="intel-collapsible" open>' +
+      '<summary><span>Independent House &amp; Command Actions</span><span class="intel-meta-inline">Actual autonomous-agent records</span></summary>' +
+      '<div class="intel-collapsible-body">' + householdActionsHtml + '</div>' +
+    '</details>' +
     '<details class="intel-collapsible" open>' +
       '<summary><span>Recorded Decision History</span><span class="intel-meta-inline">' + model.resolvedDecisions.length + ' resolved campaign event(s) in retained history</span></summary>' +
       '<div class="intel-collapsible-body">' + decisionsHtml + '</div>' +

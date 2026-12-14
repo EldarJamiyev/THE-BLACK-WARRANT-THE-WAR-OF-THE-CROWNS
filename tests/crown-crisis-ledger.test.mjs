@@ -25,7 +25,7 @@ test('Crown Crisis Ledger exposes all seven parallel situation tracks from live 
     assert.ok(track.happening.length > 15);
     assert.ok(track.stake.length > 15);
     assert.ok(track.ignored.length > 15);
-    assert.ok(track.actions.length >= 2);
+    assert.ok(track.actions.length >= 3);
   }
   assert.equal(model.campaignDay, 1);
   assert.equal(model.currentEnding, null);
@@ -68,4 +68,23 @@ test('Crown Crisis Ledger renders the player-facing four questions and existing 
   assert.match(html, /If ignored:/);
   assert.match(html, /data-action="open-drawer" data-drawer="diplomacy"/);
   assert.match(html, /data-action="open-war-council"/);
+});
+
+test('Crown Crisis Ledger exposes real autonomous decisions by Aliya, Serella and Cedric', () => {
+  const sim = new GameSimulation({ seed: 20261217 });
+  const agent = sim.state.livingRealm.npcAgents.aliya_jamiyeva;
+  agent.lastAction = 'CIVIC_RELIEF_GRANT: directed local grain relief';
+  agent.lastActionType = 'CIVIC_RELIEF_GRANT';
+  agent.lastActionDay = 4;
+  agent.actionHistory = [{ actionType: 'CIVIC_RELIEF_GRANT', day: 4, score: 88 }];
+  const model = buildCrownCrisisLedgerModel(sim);
+  const aliya = model.autonomousHousehold.find(person => person.id === 'aliya_jamiyeva');
+  assert.equal(aliya.lastActionDay, 4);
+  assert.equal(aliya.lastActionType, 'CIVIC_RELIEF_GRANT');
+  assert.match(aliya.lastAction, /local grain relief/);
+  assert.deepEqual(aliya.actionHistory, [{ actionType: 'CIVIC_RELIEF_GRANT', day: 4 }]);
+  const html = renderRoyalCourtDashboardHTML(sim, { courtTab: 'campaign' });
+  assert.match(html, /Independent House &amp; Command Actions/);
+  assert.match(html, /data-testid="autonomous-action-aliya_jamiyeva"/);
+  assert.match(html, /CIVIC_RELIEF_GRANT/);
 });
