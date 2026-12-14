@@ -166,3 +166,33 @@ Regional leaders receive the same agency as central nobles. Minor characters do 
 ## Production rule
 
 Profiles in `game/character-literary-canon.js` are authoring guidance, not historical events. A completed arc requires scenes, dialogue, decisions, relationship consequences and continuity review. Completed chapters retain one POV, sustained third-person limited narration and at least 10,001 whitespace-separated words. Scene fragments must be labelled and excluded from the completed-chapter count.
+
+
+## Historical family arcs — Roderan, Elira and Vane
+
+### Grand Duke Roderan Garamov — The Practical Burden of Sovereignty
+**Established anchors:** Eldar’s father and Grand Duke; taught frontier inspections, fortification readiness, winter logistics, stores, route discipline and the practical burdens of sovereignty; died from winter illness/lung-fever after a northern outpost inspection when Eldar was twenty; the High Court confirmed Eldar’s succession under the Compact.
+
+**Central dramatic question:** How does a father teach a future ruler that authority is measured by the people who live with its decisions?
+
+**Arc direction:** show Roderan as a working sovereign and father through inspections, stores, routes, fortifications, hearings and family life; distinguish public duty from private affection; show the limits of the knowledge available to him; develop the final illness through established evidence and its effects on the household; show the transfer of responsibility through lawful succession rather than a simple inheritance speech.
+
+**Never:** replace winter illness with assassination or poisoning; invent an exact death date, unsupported final words or an unrecorded succession crisis; make Roderan a flawless symbol rather than a person with limited time and information.
+
+### Duchess Elira Garamov — The Human Measure of Law
+**Established anchors:** Eldar’s mother; taught petitions, household law, accounts, relief obligations and the duty to hear ordinary residents; died at Eldar’s age twenty-seven after five weeks of prolonged fever/lung sickness; no poisoning or assassination is established.
+
+**Central dramatic question:** How does a woman teach lawful responsibility while living in a household whose authority can make other people’s lives difficult?
+
+**Arc direction:** develop her civil education through petitions, boundary claims, household accounts and relief obligations; give her relationships and private life beyond teaching Eldar; show how she and Roderan can disagree while both remain responsible; make her final illness and death emotionally consequential without inventing a culprit or secret plot.
+
+**Never:** convert her illness into poisoning or assassination; invent unsupported dialogue as a historical quotation; reduce her to a source of wisdom whose only purpose is Eldar’s development.
+
+### Vane Garamov — The Elder Who Does Not Rule
+**Established anchors:** Roderan’s father and Eldar’s paternal grandfather; alive at Campaign Day 1 and resident within Blackthorne Keep; private mentor in family memory, Compact history, evidence and judgement; only the ninth-year and fourteenth-year lessons are established; no present constitutional office or former sovereign role.
+
+**Central dramatic question:** How can an elder preserve family memory while leaving the next generation free to judge it?
+
+**Arc direction:** use his two established lessons as the foundation of his relationship with Eldar; develop ordinary household presence and measured counsel; distinguish his personal recollections from authenticated history; let him disagree without taking authority from Eldar or the High Court.
+
+**Never:** invent his age, birth date, spouse, further children, eventual death, secret office, third lesson or genealogy to Maelor Garamov. Vane did not confirm Eldar’s succession.
