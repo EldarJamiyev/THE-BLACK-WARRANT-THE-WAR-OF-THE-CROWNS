@@ -250,7 +250,7 @@ export const CHARACTER_LITERARY_PROFILES = Object.freeze({
       'The High Court confirmed Eldar’s succession after Roderan’s death; Vane did not appoint or confirm it.'
     ]
   })
-};
+});
 
 export const CHARACTER_LITERARY_PROFILE_IDS = Object.freeze(Object.keys(CHARACTER_LITERARY_PROFILES));
 
