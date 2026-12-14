@@ -25,7 +25,7 @@ import {
   getAuthoritativeCharacter,
   getCharacterCapabilities
 } from '../npc-dossiers.js';
-import { getCharacterLiteraryProfile } from '../npc-dossiers.js';
+import { getCharacterLiteraryProfile } from '../character-literary-canon.js';
 import { ROUTE_EDGES } from '../province-graph.js';
 import { getDefaultExpandedWorld } from '../world-expansion.js';
 import {
