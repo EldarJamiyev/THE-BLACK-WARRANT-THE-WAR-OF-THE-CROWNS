@@ -187,6 +187,7 @@
           <button type="button" class="speed-btn" data-speed="1" aria-label="Normal speed">1×</button>
           <button type="button" class="speed-btn" data-speed="2" aria-label="Fast speed">2×</button>
           <button type="button" class="speed-btn" data-speed="3" aria-label="Maximum speed">3×</button>
+          <button type="button" id="btnAudienceBell" class="util-btn" style="display:none;border-color:var(--gold);color:var(--gold-bright)" title="Proactive NPC Audience Requests" aria-label="View proactive audience requests">🔔 Audience (0)</button>
           <button type="button" id="btnCommandPalette" class="util-btn" data-i18n="ui.topbar.search" title="Universal Search & Commands (Ctrl+Shift+K or /)" aria-label="Open Universal Command Palette">Search</button>
           <button type="button" id="btnMobileAtlas" class="util-btn mobile-only-btn" data-i18n="ui.topbar.atlas" aria-label="Open Atlas and Map Lenses">Atlas</button>
           <button type="button" id="btnAISettings" class="util-btn" data-i18n="ui.topbar.ai" aria-label="Configure AI Engine">AI</button>
@@ -377,6 +378,15 @@
             <button type="button" class="cmd-btn" data-battle-ability="volley">[E] Bolt Storm</button>
             <button type="button" class="cmd-btn" data-battle-ability="wedge">[R] Lancer Wedge</button>
             <button type="button" class="cmd-btn" data-battle-ability="sapper_charge" style="display:none">[T] Sapper Charge</button>
+          </div>
+        </div>
+        <div class="artisan-cmd-group">
+          <span class="artisan-cmd-group-label">Senior Officer Commands · Black Banner</span>
+          <div class="ability-bar" aria-label="Black Banner Officer Commands" data-testid="battle-officer-commands">
+            <button type="button" class="cmd-btn gold" data-officer-cmd="cedric_shieldwall_lock" title="Cedric Ravenshield — Lock Shieldwall (+45% Def, 10s)">Cedric: Shieldwall</button>
+            <button type="button" class="cmd-btn" data-officer-cmd="kael_rally_horns" title="Ser Kael Draven — Sound Banner Horns (+20 Morale)">Kael: Rally Horns</button>
+            <button type="button" class="cmd-btn" data-officer-cmd="aldwin_flank_screen" title="Ser Aldwin Crowe — Screen Flanks (+30% Flank Def)">Aldwin: Flank Screen</button>
+            <button type="button" class="cmd-btn" data-officer-cmd="torren_ordered_withdrawal" title="Captain Torren — Disciplined Withdrawal">Torren: Pullback</button>
           </div>
         </div>
         <div id="battleLogLine" style="width:100%;font-size:12px;color:var(--gold-bright);padding-top:4px;border-top:1px solid rgba(212,179,110,0.22)"></div>

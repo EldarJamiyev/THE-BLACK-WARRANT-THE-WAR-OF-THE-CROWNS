@@ -1492,10 +1492,51 @@ class BlackWarrantApp {
         this.renderDrawer();
       } else if (action === 'open-parley') {
         audio.playClick();
+        if (actEl.dataset.presenceSource === 'settlement-hub') {
+          telemetry.trackEvent(TELEMETRY_EVENTS.PRESENCE_CHARACTER_OPENED, { characterId: actEl.dataset.id, mode: 'parley' });
+        }
         this.entityNav.openParley(actEl.dataset.id);
       } else if (action === 'open-dossier') {
         audio.playClick();
+        if (actEl.dataset.presenceSource === 'settlement-hub') {
+          telemetry.trackEvent(TELEMETRY_EVENTS.PRESENCE_CHARACTER_OPENED, { characterId: actEl.dataset.id, mode: 'dossier' });
+        }
         this.entityNav.openCharacterDossier(actEl.dataset.id);
+      } else if (action === 'dispatch-scout-recon') {
+        audio.playClick();
+        const res = this.sim.enqueueCommand({ type: 'DISPATCH_SCOUT_RECON', targetNodeId: actEl.dataset.target || 'valedorn_city' });
+        if (res?.message) this.showFeedback(res.message);
+        this._drawerActionTaken = true;
+        this.renderDrawer();
+      } else if (action === 'plant-false-intel') {
+        audio.playClick();
+        const res = this.sim.enqueueCommand({ type: 'PLANT_FALSE_INTELLIGENCE', targetPolityId: actEl.dataset.polity || 'valedorn' });
+        if (res?.message) this.showFeedback(res.message);
+        this._drawerActionTaken = true;
+        this.renderDrawer();
+      } else if (action === 'siege-op') {
+        audio.playClick();
+        const res = this.sim.enqueueCommand({ type: 'SIEGE_OPERATION', settlementId: actEl.dataset.id, operationType: actEl.dataset.op });
+        if (res?.message) this.showFeedback(res.message);
+        this._drawerActionTaken = true;
+        this.renderDrawer();
+      } else if (action === 'adjudicate-captives') {
+        audio.playClick();
+        const res = this.sim.enqueueCommand({ type: 'ADJUDICATE_CAPTIVES', ruling: actEl.dataset.ruling });
+        if (res?.message) this.showFeedback(res.message);
+        this._drawerActionTaken = true;
+        this.renderDrawer();
+      } else if (action === 'export-playtest-telemetry') {
+        audio.playClick();
+        const bundle = telemetry.exportPlaytestBundle();
+        const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `black-warrant-playtest-telemetry-day${(this.sim?.state?.meta?.totalDaysElapsed || 0) + 1}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        this.showFeedback('Exported anonymized playtest friction & telemetry bundle (.json).');
       } else if (action === 'nav-back') {
         audio.playClick();
         this.entityNav.goBack();
@@ -2747,6 +2788,9 @@ class BlackWarrantApp {
 
   openDrawer(id) {
     this.activeDrawerId = id;
+    this._drawerOpenedAt = Date.now();
+    this._drawerActionTaken = false;
+    telemetry.trackEvent(TELEMETRY_EVENTS.DRAWER_OPENED, { drawer: id });
     document.body.classList.add('drawer-open');
     const drawer = document.getElementById('statecraftDrawer');
     drawer.classList.add('open');
@@ -2762,7 +2806,11 @@ class BlackWarrantApp {
   }
 
   closeDrawer() {
+    if (this.activeDrawerId && this._drawerOpenedAt && !this._drawerActionTaken && (Date.now() - this._drawerOpenedAt) < 4000) {
+      telemetry.trackEvent(TELEMETRY_EVENTS.DRAWER_ABANDONED, { drawer: this.activeDrawerId });
+    }
     this.activeDrawerId = null;
+    this._drawerOpenedAt = null;
     document.body.classList.remove('drawer-open');
     document.getElementById('statecraftDrawer').classList.remove('open');
     document.querySelectorAll('.rail-btn, .dock-btn').forEach(b => b.classList.remove('active'));
@@ -2808,7 +2856,7 @@ class BlackWarrantApp {
     this.activeParley = null;
     audio.requestContextualMusic({ locationId: settlement?.id, polityId: settlement?.polityId });
     if (audio.atmosphereEnabled) {
-      audio.startAmbience('great_hall_hearth_air');
+      audio.setRegionAmbience(this.activeSettlement?.polityId, this.activeSettlement?.terrain || this.activeSettlement?.kind, 'hub');
     }
     this.renderActiveSettlementHub();
   }
@@ -3491,6 +3539,45 @@ class BlackWarrantApp {
         }
       });
     });
+
+    document.querySelectorAll('[data-officer-cmd]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!this.activeBattle || this.activeBattle.phase !== 'active') {
+          this.showFeedback('Click Start Engagement before issuing Senior Officer Commands.');
+          return;
+        }
+        const res = this.activeBattle.triggerOfficerCommand(btn.dataset.officerCmd);
+        if (res?.ok) {
+          audio.playWarHorn();
+          this.showFeedback(`${res.command.officerName}: ${res.command.label} (${res.remainingUses} charge${res.remainingUses === 1 ? '' : 's'} left).`);
+          this.battleDirty = true;
+          this.updateBattleToolbar();
+        } else if (res?.reason) {
+          this.showFeedback(res.reason);
+        }
+      });
+    });
+
+    document.getElementById('btnAudienceBell')?.addEventListener('click', () => {
+      audio.playClick();
+      this.uiFilters.courtTab = 'briefing';
+      this.openDrawer('court');
+    });
+  }
+
+  updateAudienceBellUI() {
+    const btn = document.getElementById('btnAudienceBell');
+    if (!btn) return;
+    const list = Array.isArray(this.sim?.state?.livingRealm?.pendingAudiences)
+      ? this.sim.state.livingRealm.pendingAudiences
+      : [];
+    if (list.length > 0) {
+      btn.style.display = 'inline-flex';
+      btn.textContent = `🔔 Audience (${list.length})`;
+      btn.title = `${list[0].headline || 'Proactive Audience Request'}`;
+    } else {
+      btn.style.display = 'none';
+    }
   }
 
   updateBattleToolbar() {
@@ -3513,6 +3600,16 @@ class BlackWarrantApp {
       const isReady = b.phase === 'active' && st.ready;
       btn.classList.toggle('gold', isReady);
       btn.textContent = st.ready ? `[${st.key}] ${st.label}` : `[${st.key}] ${Math.ceil(st.cd)}s`;
+    });
+    document.querySelectorAll('[data-officer-cmd]').forEach(btn => {
+      const cmdId = btn.dataset.officerCmd;
+      const cd = Number(b.officerCommandCooldowns?.[cmdId] || 0);
+      const used = Number(b.officerCommandUses?.[cmdId] || 0);
+      const maxU = cmdId === 'torren_ordered_withdrawal' ? 1 : 2;
+      const rem = Math.max(0, maxU - used);
+      const ready = b.phase === 'active' && rem > 0 && cd <= 0.01;
+      btn.disabled = b.phase === 'active' && !ready;
+      btn.classList.toggle('gold', ready);
     });
     const statusEl = document.getElementById('battleLogLine');
     if (b.aftermath) {

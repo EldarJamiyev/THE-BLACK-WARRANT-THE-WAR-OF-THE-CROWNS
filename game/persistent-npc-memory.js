@@ -256,7 +256,7 @@ export const VANE_GARAMOV_CHARACTER = Object.freeze({
   gender: 'male',
   holdsConstitutionalOffice: false,
   hasCommandAuthority: false,
-  art: null,
+  art: 'assets/art/extended/vane-garamov.jpg',
   personality: Object.freeze({
     honour: 94,
     ambition: 12,

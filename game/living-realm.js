@@ -4940,6 +4940,7 @@ export function runLivingRealmDailyPasses(state, graph, rng, options = {}) {
   const causalEvents = runCausalConsequencePass(state, graph);
   tickCassianEspionageLoopDaily(state, graph);
   const proactiveAudiences = evaluateProactiveAudiences(state);
+  const newCoalition = runOffScreenRivalCoalitionPass(state);
 
   return runChronicleSnapshotPass(state, {
     disruptedCount: ecoPass.disruptedCount,
@@ -5500,8 +5501,62 @@ const AUTONOMOUS_TRAVEL_CIRCUITS = Object.freeze({
   othmar_veyrmark: { dest: 'valedorn_city', purpose: 'Compact neutrality arbitration session', minDay: 7, interval: 20 },
   mirelle_ashcombe: { dest: 'goldmere', purpose: 'Blackfen causeway escort coordination', minDay: 3, interval: 14 },
   oswin_ironholt: { dest: 'valedorn_city', purpose: 'Ironvale steel charter verification', minDay: 8, interval: 19 },
-  hadran_keld: { dest: 'the_monolith', purpose: 'Monolith winter garrison supply inspection', minDay: 4, interval: 15 }
+  hadran_keld: { dest: 'the_monolith', purpose: 'Monolith winter garrison supply inspection', minDay: 4, interval: 15 },
+  // Generation II Extended Inter-Keep Officer, Warden & Rival Claimant Circuits
+  kael_draven: { dest: 'greybridge', purpose: 'Black Banner western arch patrol & bridge watch inspection', minDay: 4, interval: 12 },
+  aldwin_crowe: { dest: 'widows_notch', purpose: 'Condemned sealfort perimeter security audit', minDay: 6, interval: 16 },
+  seraphine_ashford: { dest: 'rimewatch_fort', purpose: 'Alpine signal-beacon readiness inspection', minDay: 5, interval: 14 },
+  lucien_veyne: { dest: 'frostgate', purpose: 'Frontier envoy reception & Compact legal briefing', minDay: 7, interval: 15 },
+  odran_voss: { dest: 'frostgate_outer_hall', purpose: 'Courier seal verification & cipher ledger audit', minDay: 5, interval: 13 },
+  harlan_wycliffe: { dest: 'blackthorne_keep', purpose: 'Ironvein quarterly steel & winter-coal tally report', minDay: 9, interval: 18 },
+  hadrik_stonehand: { dest: 'grimwater', purpose: 'Grimwater mill grain-escort & crossing audit', minDay: 8, interval: 17 },
+  elsbeth_goldmere: { dest: 'blackfen', purpose: 'Goldmere grain convoy escort & causeway toll parley', minDay: 6, interval: 16 },
+  roderic_vael: { dest: 'ironholt', purpose: 'Iron-corridor military coalition muster', minDay: 7, interval: 18 },
+  severic_nhal: { dest: 'goldmere', purpose: 'Unmarked Veiled Court intermediary dispatch', minDay: 8, interval: 19 },
+  mahir_qadren: { dest: 'valedorn_city', purpose: 'Ashen Imperial customs delegation', minDay: 9, interval: 21 },
+  caelia_varden: { dest: 'silvercross', purpose: 'Avarran pass-toll arbitration', minDay: 10, interval: 20 },
+  haakon_greywake: { dest: 'tiravel', purpose: 'Skeld winter salt-fish harbour trade charter', minDay: 11, interval: 22 },
+  garran_veld: { dest: 'silvercross', purpose: 'Thornwald timber caravan escort', minDay: 10, interval: 19 }
 });
+
+/**
+ * Generation II — Off-Screen Rival Coalition & Factional Plotting Pass.
+ * Rival claimants and Veiled Court operators evaluate shared interests when co-located
+ * or allied, logging real geopolitical counter-blocs even without Eldar's presence.
+ */
+export function runOffScreenRivalCoalitionPass(state) {
+  const lr = state?.livingRealm;
+  if (!lr) return null;
+  const currentDay = Math.max(1, Number(state.meta?.totalDaysElapsed || 0) + 1);
+  if (currentDay % 10 !== 0) return null;
+  if (!Array.isArray(lr.rivalCoalitions)) lr.rivalCoalitions = [];
+  const valLegit = Number(lr.polityPolitics?.valedorn?.legitimacy ?? 52);
+  const eldarElectors = (state.politics?.electors || []).filter(e => e.leaning === 'eldar_garamov').length;
+
+  if (eldarElectors >= 2 && !lr.rivalCoalitions.some(c => c.id === 'coalition_iron_lion')) {
+    const entry = {
+      id: 'coalition_iron_lion',
+      day: currentDay,
+      members: ['roderic_vael', 'isolde_valemont'],
+      title: 'Iron-Lion Electoral Counter-Bloc',
+      summary: 'Alarmed by House Garamov’s growing Electoral momentum, Iron Duke Roderic Vael and Queen-Regent Isolde coordinate Valedorn chancery lobbying.'
+    };
+    lr.rivalCoalitions.unshift(entry);
+    return entry;
+  }
+  if (valLegit < 48 && !lr.rivalCoalitions.some(c => c.id === 'coalition_veiled_customs')) {
+    const entry = {
+      id: 'coalition_veiled_customs',
+      day: currentDay,
+      members: ['severic_nhal', 'darius_varkhan'],
+      title: 'Ashen–Veiled Customs Leverage Channel',
+      summary: 'Exploiting Valedorn’s low legitimacy, Veiled Court intermediaries and Aurevannis customs agents squeeze southern grain corridors.'
+    };
+    lr.rivalCoalitions.unshift(entry);
+    return entry;
+  }
+  return null;
+}
 
 export function runCharacterLifeDailyPass(state, graph, rng = null) {
   const lr = state?.livingRealm;

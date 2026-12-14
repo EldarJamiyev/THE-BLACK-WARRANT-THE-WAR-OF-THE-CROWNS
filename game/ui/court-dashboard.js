@@ -469,9 +469,17 @@ function renderCrownCrisisLedgerHTML(sim) {
     return '<button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="' + esc(item.target) + '">' + esc(item.label) + ' →</button>';
   };
 
+  const trackVignettes = {
+    fallen_king: 'assets/art/chronicle/the-fallen-king.jpg',
+    seven_electors: 'assets/art/chronicle/the-seven-electors.jpg',
+    veiled_court: 'assets/art/chronicle/the-veiled-court.jpg',
+    war_of_crowns: 'assets/art/chronicle/the-war-of-crowns.jpg'
+  };
   const trackHtml = model.tracks.map((track, index) => {
     const severityClass = track.tone === "high" ? "high" : track.tone === "med" ? "med" : "";
+    const vig = trackVignettes[track.id] || null;
     return '<article class="intel-row-item" data-testid="campaign-track-' + esc(track.id) + '">' +
+      (vig ? '<img src="' + esc(formatArtUrl(vig)) + '" alt="' + esc(track.title) + '" style="width:100%;height:78px;object-fit:cover;border-radius:4px;margin-bottom:6px;border:1px solid rgba(196,155,78,0.34)" loading="lazy" referrerpolicy="no-referrer">' : '') +
       '<div class="intel-row-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
         '<strong>' + (index + 1) + '. ' + esc(track.title) + '</strong>' +
         '<span class="intel-severity ' + severityClass + '">' + esc(track.status) + '</span>' +

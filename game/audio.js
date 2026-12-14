@@ -1250,6 +1250,36 @@ export class MultiChannelAudioEngine {
     return this.startAmbience(ambienceId);
   }
 
+  /**
+   * Generation II — Regional Soundscape Crossfade Resolver.
+   * Maps any polity/settlement terrain & context ('hub' | 'map' | 'battle') to the
+   * authentic non-musical Web Audio biome atmosphere, skipping redundant restarts.
+   */
+  resolveRegionAmbienceId(polityId = 'garamov_domain', terrainOrKind = '', context = 'hub') {
+    const t = String(terrainOrKind || '').toLowerCase();
+    const p = String(polityId || '').toLowerCase();
+    if (context === 'hub' && /keep|citadel|capital|cathedral|hall|fortress/.test(t)) {
+      return 'great_hall_hearth_air';
+    }
+    if (p === 'skeld' || p === 'ordel' || /harb|coast|sea|port|marsh|river|bridge|crossing|swamp/.test(t)) {
+      return 'marsh_rain_water';
+    }
+    if (p === 'steppe' || p === 'ashen' || /steppe|plain|grass/.test(t)) {
+      return 'steppe_gale_dust';
+    }
+    if (p === 'garamov_domain' || p === 'garam' || p === 'avarran' || /mount|alpine|pass|glacier|winter|frost/.test(t)) {
+      return 'mountain_wind_snow';
+    }
+    return 'great_hall_hearth_air';
+  }
+
+  setRegionAmbience(polityId = 'garamov_domain', terrainOrKind = '', context = 'hub') {
+    const targetId = this.resolveRegionAmbienceId(polityId, terrainOrKind, context);
+    if (!this.atmosphereEnabled) return targetId;
+    if (this.activeAmbienceId === targetId) return targetId;
+    return this.startAmbience(targetId);
+  }
+
   startAmbience(ambienceId) {
     if (!ambienceId || ambienceId === 'off' || ambienceId === 'none') {
       this.stopAmbience();

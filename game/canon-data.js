@@ -2906,7 +2906,12 @@ export function svgToDataUri(svgMarkup) {
 }
 
 export function getPortraitTier(character) {
-  if (character && typeof character.art === 'string' && character.art.startsWith('assets/art/characters/') && /\.(jpe?g)$/i.test(character.art)) {
+  if (
+    character &&
+    typeof character.art === 'string' &&
+    (character.art.startsWith('assets/art/characters/') || character.art.startsWith('assets/art/extended/')) &&
+    /\.(jpe?g|webp)$/i.test(character.art)
+  ) {
     return 1;
   }
   if (character && (character.cardId != null || character.portraitSvgId != null)) {

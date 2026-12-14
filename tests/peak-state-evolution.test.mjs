@@ -5,7 +5,6 @@ import { GameSimulation } from '../game/engine-core.js';
 import { CANON_SETTLEMENTS } from '../game/canon-data.js';
 import { ALL_COGNITIVE_NPCS, isDeceasedHistoricalCharacter } from '../game/npc-dossiers.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
-import { evaluateProactiveAudiences } from '../game/living-realm.js';
 import { synthesizeOfflineDialogue } from '../game/gemini-bridge.js';
 import {
   selectSettlementPresence,
@@ -14,7 +13,11 @@ import {
   selectContextualActionBar,
   selectCharacterDossier
 } from '../game/selectors/world-intelligence.js';
-import { renderSettlementHubHTML, renderDialogueStageHTML } from '../game/ui-modals.js';
+import { renderSettlementHubHTML, renderDialogueStageHTML, renderWritDrafterHTML, renderAISettingsModalHTML } from '../game/ui-modals.js';
+import { renderDrawerContent } from '../game/ui-drawers.js';
+import { VANE_GARAMOV_CHARACTER } from '../game/persistent-npc-memory.js';
+import { evaluateProactiveAudiences, runOffScreenRivalCoalitionPass } from '../game/living-realm.js';
+import { audio } from '../game/audio.js';
 import { buildCrownCrisisLedgerModel, renderRoyalCourtDashboardHTML } from '../game/ui/court-dashboard.js';
 import { renderWorldChronicleDrawerHTML } from '../game/ui/world-chronicle.js';
 import { evaluateGreatGatheringBargains } from '../game/war-council-engine.js';
@@ -220,4 +223,74 @@ test('Phase 6 & 7 — 3 New Nano Banana Tactical Plates, Officer Commands, Forec
   // Sanity check tactical location mapping
   const skeldSpec = mapLocationToTacticalSpec('krakens_reach');
   assert.equal(skeldSpec.terrainType, 'skeld_coastal_harbour');
+});
+
+test('Generation II — Vane Portrait, 4 Chronicle Vignettes, 4 Blender 5.3 Landmarks, HUD Forecasts, Operational Sieges, Counter-Intel, Captive Law & Regional Audio', () => {
+  const sim = new GameSimulation({ seed: 20261220 });
+
+  // 1. Vane Garamov portrait asset & wiring
+  assert.equal(VANE_GARAMOV_CHARACTER.art, 'assets/art/extended/vane-garamov.jpg');
+  assert.ok(fs.existsSync(new URL('../assets/art/extended/vane-garamov.jpg', import.meta.url)));
+  const btHtml = renderSettlementHubHTML(CANON_SETTLEMENTS.find(s => s.id === 'blackthorne_keep'), 'lords_hall', sim);
+  assert.match(btHtml, /vane-garamov\.jpg/);
+
+  // 2. All 4 Nano Banana 3 Chronicle vignettes exist & render in Crown Crisis Ledger
+  for (const f of ['the-fallen-king.jpg', 'the-seven-electors.jpg', 'the-veiled-court.jpg', 'the-war-of-crowns.jpg']) {
+    assert.ok(fs.existsSync(new URL(`../assets/art/chronicle/${f}`, import.meta.url)), `Missing chronicle vignette ${f}`);
+  }
+  const campaignHtml = renderRoyalCourtDashboardHTML(sim, { courtTab: 'campaign' });
+  assert.match(campaignHtml, /the-fallen-king\.jpg/);
+  assert.match(campaignHtml, /the-seven-electors\.jpg/);
+
+  // 3. All 4 Blender 5.3 Cycles AgX landmark WebP miniatures + manifest exist on disk
+  for (const f of ['greybridge-arch.webp', 'ironvein-redoubt.webp', 'goldmere-granary.webp', 'widows-notch-sealfort.webp', 'manifest.json']) {
+    assert.ok(fs.existsSync(new URL(`../assets/sprites/seats/landmarks/${f}`, import.meta.url)), `Missing Blender landmark ${f}`);
+  }
+
+  // 4. Last-mile HUD & PWA wiring: officer command buttons, Audience Bell, forecast previews, friction console, sw.js precache
+  const html = fs.readFileSync(new URL('../game.html', import.meta.url), 'utf8');
+  assert.match(html, /id="btnAudienceBell"/);
+  assert.match(html, /data-officer-cmd="cedric_shieldwall_lock"/);
+  assert.match(html, /data-officer-cmd="torren_ordered_withdrawal"/);
+  assert.match(renderWritDrafterHTML(sim), /decision-forecast-preview/);
+  assert.match(renderDrawerContent('trade', sim), /decision-forecast-preview/);
+  assert.match(renderDrawerContent('military', sim), /decision-forecast-preview/);
+  assert.match(renderAISettingsModalHTML(), /btn-export-playtest-telemetry/);
+  const swText = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  assert.match(swText, /vane-garamov\.jpg/);
+  assert.match(swText, /steppe-open-plains\.jpg/);
+  assert.match(swText, /skeld-coastal-harbour\.jpg/);
+
+  // 5. Operational Siege Theatre -> Tighten Investment -> Intercept Relief -> Negotiated Surrender -> Captive Jurisprudence
+  sim.enqueueCommand({ type: 'START_SIEGE', settlementId: 'blackfen' });
+  const invRes = sim.enqueueCommand({ type: 'SIEGE_OPERATION', settlementId: 'blackfen', operationType: 'tighten_investment' });
+  assert.equal(invRes.ok, true);
+  const relRes = sim.enqueueCommand({ type: 'SIEGE_OPERATION', settlementId: 'blackfen', operationType: 'intercept_relief' });
+  assert.equal(relRes.ok, true);
+  sim.state.logistics.activeSieges.blackfen.defenderGranaryDays = 6;
+  const surRes = sim.enqueueCommand({ type: 'SIEGE_OPERATION', settlementId: 'blackfen', operationType: 'negotiate_surrender' });
+  assert.equal(surRes.ok, true);
+  assert.ok(sim.state.logistics.captivesHeld >= 12);
+  new CognitiveNPCBrain(sim.state);
+  const jurRes = sim.enqueueCommand({ type: 'ADJUDICATE_CAPTIVES', ruling: 'parole_under_oath' });
+  assert.equal(jurRes.ok, true);
+  assert.equal(sim.state.logistics.captivesHeld, 0);
+
+  // 6. Odran Voss Scout Recon & Plant False Intelligence Counter-Intel
+  const reconRes = sim.enqueueCommand({ type: 'DISPATCH_SCOUT_RECON', targetNodeId: 'valedorn_city' });
+  assert.equal(reconRes.ok, true);
+  assert.equal(sim.state.intelligence.verifiedRecon.valedorn_city.status, 'CONFIRMED');
+  const baitRes = sim.enqueueCommand({ type: 'PLANT_FALSE_INTELLIGENCE', targetPolityId: 'valedorn' });
+  assert.equal(baitRes.ok, true);
+  assert.ok(sim.state.politics.cassianInquiry.collectedEvidence.length >= 1);
+
+  // 7. Off-screen rival coalition plotting & Regional Soundscape crossfade resolver
+  sim.state.meta.totalDaysElapsed = 9; // Day 10
+  sim.state.politics.electors[0].leaning = 'eldar_garamov';
+  sim.state.politics.electors[1].leaning = 'eldar_garamov';
+  const coal = runOffScreenRivalCoalitionPass(sim.state);
+  assert.equal(coal?.id, 'coalition_iron_lion');
+  assert.equal(audio.resolveRegionAmbienceId('skeld', 'harbour_coast', 'hub'), 'marsh_rain_water');
+  assert.equal(audio.resolveRegionAmbienceId('steppe', 'open_steppe', 'map'), 'steppe_gale_dust');
+  assert.equal(audio.resolveRegionAmbienceId('garamov_domain', 'mountain_pass', 'map'), 'mountain_wind_snow');
 });

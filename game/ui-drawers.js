@@ -60,6 +60,7 @@ import { esc } from './ui-chrome.js';
 import { renderRoyalCourtDashboardHTML } from './ui/court-dashboard.js';
 import { renderWorldChronicleDrawerHTML } from './ui/world-chronicle.js';
 import { selectLocationsBrowser, selectContinentalHousesAndInstitutions } from './selectors/world-intelligence.js';
+import { buildDecisionForecastPreview, renderDecisionForecastHTML } from './ui/tooltip-engine.js';
 import {
   ALL_14_HERALDIC_BANNERS,
   renderHeraldicBannerHTML
@@ -663,6 +664,17 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
               <button type="button" class="cmd-btn gold" data-action="import-grain" data-tonnes="350">${allGrainBlocked ? `Smuggle 120 t Grain (${est350Cost.toLocaleString()} SM)` : `Import 350 t Grain (${est350Cost.toLocaleString()} SM)`}</button>
               <button type="button" class="cmd-btn" data-action="import-grain" data-tonnes="700">${allGrainBlocked ? 'Emergency 120 t Bypass' : 'Emergency 700 t Convoy'}</button>
             </div>
+            <div style="margin-top:6px">
+              ${renderDecisionForecastHTML(buildDecisionForecastPreview({
+                title: 'Grain Convoy Projected Consequence',
+                costSM: est350Cost,
+                distanceKm: 220,
+                affectedActors: ['Goldmere Granary Exchange', 'Frostgate Weighbridge', 'Domain Winter Reserves'],
+                delayedRisk: allGrainBlocked
+                  ? 'Corridor blockade forces 1.65× smuggler tariff and reduced 120 t cap until roads clear.'
+                  : 'Convoys travel physically across Frostgate roads; winter snow reduces cart capacity.'
+              }, sim))}
+            </div>
             <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border-hairline)" data-testid="convoy-charter-desk">
               <strong style="display:block;font-size:11px;color:var(--gold);margin-bottom:6px">Dispatch Domain Merchant Convoys (Live ProvinceGraph Profit)</strong>
               <div class="action-row" style="margin:0;gap:6px;flex-wrap:wrap">
@@ -975,11 +987,19 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           `).join('');
         })()}
       </div>
-      <div class="drawer-section">
-        <h3>Recorded Secrets &amp; Hooks</h3>
-        <div class="action-row" style="margin-top:0;margin-bottom:8px">
-          <button type="button" class="cmd-btn gold" data-action="run-cipher-sweep">Run Odran Cipher Sweep (450 SM · -6 Conspiracy)</button>
+      <div class="drawer-section" data-testid="odran-counter-intel-desk">
+        <h3>Odran Voss Reconnaissance, Counter-Intelligence &amp; Hooks</h3>
+        <div class="action-row" style="margin-top:0;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+          <button type="button" class="cmd-btn gold" data-action="run-cipher-sweep">Cipher Sweep (450 SM · -6 Conspiracy)</button>
+          <button type="button" class="cmd-btn" data-action="dispatch-scout-recon" data-target="valedorn_city">Scout Recon: Valedorn (180 SM)</button>
+          <button type="button" class="cmd-btn" data-action="plant-false-intel" data-polity="valedorn">Plant Deceptive Dispatch (280 SM)</button>
         </div>
+        ${Object.values(s.intelligence?.verifiedRecon || {}).slice(0, 3).map(rc => `
+          <div class="timer-item"><strong>✓ CONFIRMED RECON: ${esc(rc.locationName)} (Day ${rc.verifiedDay})</strong><small>${esc(rc.doctrineNote)} · Est. Garrison ${Number(rc.garrisonEstimate || 0).toLocaleString()}</small></div>
+        `).join('')}
+        ${(s.intelligence?.deceptionOps || []).slice(0, 2).map(op => `
+          <div class="timer-item"><strong>🎭 DECEPTION OP (Day ${op.day}): ${esc(op.label)}</strong><small>Canary channel active · Corroborates Case Board leak evidence.</small></div>
+        `).join('')}
         ${s.roguery.hooks.map(h => `
           <div class="timer-item"><strong>${esc(h.target)} (${esc(h.strength)} Hook)</strong><small>${esc(h.detail)}</small></div>
         `).join('')}
@@ -1029,6 +1049,48 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="7d">7d Full Field (800)</button>
           <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="stand_down">Stand Down (200 Cadre)</button>
         </div>
+        <div style="margin-top:8px">
+          ${renderDecisionForecastHTML(buildDecisionForecastPreview({
+            title: 'Black Banner Muster Forecast',
+            requirements: `Sworn Cadre (${bb.mobilizedStrength} / ${bb.totalSworn}) · Supply Line ${supplyIntact ? 'Intact' : 'Severed'}`,
+            affectedActors: ['Black Banner Brotherhood', 'Domain Mines & Mills', 'Frontier Deterrence'],
+            etaDays: 1,
+            delayedRisk: laborPenaltyPct > 0
+              ? `Current reservist call-up reduces weekly mine/mill output by ${laborPenaltyPct}% (-${weeklyLaborLossSM.toLocaleString()} SM/wk) and raises winter grain draw.`
+              : 'Raising 420–800 arms increases grain burn and pulls sworn reservists off Domain mines until stand-down.'
+          }, sim))}
+        </div>
+        ${(() => {
+          const activeSiegeList = Object.values(log.activeSieges || {}).filter(sg => sg && sg.active);
+          const captivesHeld = Number(log.captivesHeld || 0);
+          return `
+            ${activeSiegeList.length ? `
+              <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border-hairline)" data-testid="operational-siege-theatre">
+                <strong style="display:block;font-size:11px;color:var(--gold);margin-bottom:6px">Operational Siege Theatre (${activeSiegeList.length} Active)</strong>
+                ${activeSiegeList.map(sg => `
+                  <div class="timer-item" style="margin-bottom:6px">
+                    <strong>${esc(sg.settlementName)} — Day ${sg.daysElapsed} · Walls ${sg.wallIntegrityPct}% · Granary ${sg.defenderGranaryDays}d · Morale ${sg.defenderMoralePct}%</strong>
+                    <div class="action-row" style="margin:6px 0 0;gap:5px;flex-wrap:wrap">
+                      <button type="button" class="cmd-btn" style="font-size:10.5px;padding:3px 7px" data-action="siege-op" data-id="${esc(sg.settlementId)}" data-op="tighten_investment">Tighten Investment (250 SM)</button>
+                      <button type="button" class="cmd-btn" style="font-size:10.5px;padding:3px 7px" data-action="siege-op" data-id="${esc(sg.settlementId)}" data-op="intercept_relief">Intercept Relief (320 SM)</button>
+                      <button type="button" class="cmd-btn gold" style="font-size:10.5px;padding:3px 7px" data-action="siege-op" data-id="${esc(sg.settlementId)}" data-op="negotiate_surrender">Offer Surrender Terms</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+            ${captivesHeld > 0 ? `
+              <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border-hairline)" data-testid="captive-jurisprudence-desk">
+                <strong style="display:block;font-size:11px;color:var(--gold-bright);margin-bottom:6px">Captive Jurisprudence Tribunal (${captivesHeld} Prisoner${captivesHeld === 1 ? '' : 's'} Held)</strong>
+                <div class="action-row" style="margin:0;gap:5px;flex-wrap:wrap">
+                  <button type="button" class="cmd-btn gold" style="font-size:10.5px;padding:4px 8px" data-action="adjudicate-captives" data-ruling="parole_under_oath">Parole Under Oath (+Honour)</button>
+                  <button type="button" class="cmd-btn" style="font-size:10.5px;padding:4px 8px" data-action="adjudicate-captives" data-ruling="ransom">Ransom Under Seal (+SM)</button>
+                  <button type="button" class="cmd-btn danger" style="font-size:10.5px;padding:4px 8px" data-action="adjudicate-captives" data-ruling="sovereign_law_trial">Trial Under Sovereign Law</button>
+                </div>
+              </div>
+            ` : ''}
+          `;
+        })()}
       </div>
       <div class="drawer-section">
         <h3>Domain Permanent Security (Separate from Banner & Garam)</h3>

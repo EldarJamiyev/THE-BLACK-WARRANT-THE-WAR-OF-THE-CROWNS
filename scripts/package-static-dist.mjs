@@ -1,0 +1,75 @@
+#!/usr/bin/env node
+/**
+ * Zero-Dependency Static Web Distribution Packager (Generation II — Phase 6.3)
+ *
+ * Packages a self-contained static web bundle into `dist/` suitable for
+ * GitHub Pages, itch.io, or zero-terminal local static serving—strictly excluding
+ * `.env`, secrets, node_modules, scratch files, and server-only keys.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = path.join(ROOT, 'dist');
+
+const INCLUDE_FILES = [
+  'index.html',
+  'game.html',
+  'black_warrant_fandom_ultimate.html',
+  'manifest.webmanifest',
+  'sw.js',
+  'archive-experience.js',
+  'chronicle-tools.js',
+  'chronicle-tools.css',
+  'world-map.js',
+  'world-map.css',
+  'adventure-USN2mtkSgpdm-story-cards-548.json'
+];
+
+const INCLUDE_DIRS = [
+  'game',
+  'assets'
+];
+
+function copyRecursive(src, dest) {
+  const stat = fs.statSync(src);
+  if (stat.isDirectory()) {
+    fs.mkdirSync(dest, { recursive: true });
+    for (const name of fs.readdirSync(src)) {
+      if (name.startsWith('.env') || name === '.git' || name === 'node_modules') continue;
+      copyRecursive(path.join(src, name), path.join(dest, name));
+    }
+  } else {
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(src, dest);
+  }
+}
+
+export function buildStaticDist() {
+  fs.rmSync(DIST, { recursive: true, force: true });
+  fs.mkdirSync(DIST, { recursive: true });
+  let filesCopied = 0;
+
+  for (const rel of INCLUDE_FILES) {
+    const src = path.join(ROOT, rel);
+    if (fs.existsSync(src)) {
+      copyRecursive(src, path.join(DIST, rel));
+      filesCopied++;
+    }
+  }
+  for (const rel of INCLUDE_DIRS) {
+    const src = path.join(ROOT, rel);
+    if (fs.existsSync(src)) {
+      copyRecursive(src, path.join(DIST, rel));
+      filesCopied++;
+    }
+  }
+  return { distDir: DIST, topEntriesCopied: filesCopied };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const res = buildStaticDist();
+  console.log(`Static web distribution bundle built at ${res.distDir} (${res.topEntriesCopied} root entries).`);
+}

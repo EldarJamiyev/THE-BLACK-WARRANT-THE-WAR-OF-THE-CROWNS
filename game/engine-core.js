@@ -157,7 +157,11 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   REVIEW_REGENCY_DECISION: DIRTY_DYNASTY | DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
   RESOLVE_VEYRA_CRISIS: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
   COMMISSION_CHANCERY_INQUIRY: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
-  GOVERN_SETTLEMENT_ACTION: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE | DIRTY_MAP
+  GOVERN_SETTLEMENT_ACTION: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE | DIRTY_MAP,
+  SIEGE_OPERATION: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP,
+  DISPATCH_SCOUT_RECON: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP,
+  PLANT_FALSE_INTELLIGENCE: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
+  ADJUDICATE_CAPTIVES: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE
 });
 
 export const CAMPAIGN_ENDINGS = Object.freeze([
@@ -1328,6 +1332,121 @@ export class GameSimulation {
         const res = this.liftOverlandSiege(cmd.settlementId || cmd.locationId || s.logistics.playerParty.locationId);
         commandApplied = Boolean(res.ok);
         feedback = res.message;
+        break;
+      }
+
+      case 'SIEGE_OPERATION': {
+        const res = this.executeSiegeOperation(
+          cmd.settlementId || cmd.locationId || s.logistics.activeSiege?.settlementId || s.logistics.playerParty.locationId,
+          cmd.operationType || 'tighten_investment'
+        );
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        break;
+      }
+
+      case 'DISPATCH_SCOUT_RECON': {
+        const targetId = cmd.targetNodeId || cmd.locationId || 'valedorn_city';
+        const costSM = 180;
+        if ((s.economy.treasurySM || 0) < costSM) {
+          commandApplied = false;
+          feedback = `Insufficient treasury (${costSM} SM required to dispatch mounted scout column).`;
+          break;
+        }
+        applyTreasuryDelta(s.economy, -costSM);
+        if (!s.intelligence) s.intelligence = {};
+        if (!s.intelligence.verifiedRecon) s.intelligence.verifiedRecon = {};
+        const node = this.graph.getNode(targetId) || CANON_SETTLEMENTS.find(x => x.id === targetId);
+        const day = (s.meta?.totalDaysElapsed || 0) + 1;
+        const speedKmDay = s.weather?.isWinter ? 52 : 70;
+        const nearbyParties = (s.parties || []).filter(p => p.locationId === targetId || p.targetNodeId === targetId);
+        s.intelligence.verifiedRecon[targetId] = {
+          locationId: targetId,
+          locationName: node?.name || targetId,
+          verifiedDay: day,
+          speedKmDay,
+          garrisonEstimate: node?.garrison || 400,
+          spottedForces: nearbyParties.length,
+          status: 'CONFIRMED',
+          doctrineNote: nearbyParties.length
+            ? `${nearbyParties.length} active column(s) verified along approaches.`
+            : 'No hostile vanguard columns hidden along surveyed road approaches.'
+        };
+        feedback = `Odran Voss dispatched mounted scouts (${speedKmDay} km/day) to ${node?.name || targetId}: Fog-of-War lifted (Confirmed garrison ~${(node?.garrison || 400).toLocaleString()}).`;
+        this.logChronicle('Reconnaissance', feedback);
+        this.awardSkillXp('espionage', 12);
+        break;
+      }
+
+      case 'PLANT_FALSE_INTELLIGENCE': {
+        const costSM = 280;
+        if ((s.economy.treasurySM || 0) < costSM) {
+          commandApplied = false;
+          feedback = `Insufficient treasury (${costSM} SM required for deceptive cipher operation).`;
+          break;
+        }
+        applyTreasuryDelta(s.economy, -costSM);
+        const day = (s.meta?.totalDaysElapsed || 0) + 1;
+        if (!s.intelligence) s.intelligence = {};
+        if (!Array.isArray(s.intelligence.deceptionOps)) s.intelligence.deceptionOps = [];
+        const baitId = `bait_canary_d${day}_${s.intelligence.deceptionOps.length + 1}`;
+        s.intelligence.deceptionOps.unshift({
+          id: baitId,
+          day,
+          targetPolityId: cmd.targetPolityId || 'valedorn',
+          label: cmd.label || 'Canary Winter Granary & Muster Ledger',
+          status: 'active',
+          leakedToVeiledCourt: true
+        });
+        if (!s.politics.cassianInquiry) s.politics.cassianInquiry = { stage: 'suspicion', collectedEvidence: [] };
+        if (!Array.isArray(s.politics.cassianInquiry.collectedEvidence)) s.politics.cassianInquiry.collectedEvidence = [];
+        if (!s.politics.cassianInquiry.collectedEvidence.includes(baitId)) {
+          s.politics.cassianInquiry.collectedEvidence.push(baitId);
+        }
+        const domPol = s.livingRealm?.polityPolitics?.garamov_domain;
+        if (domPol) domPol.conspiracyPressure = Math.max(0, (domPol.conspiracyPressure || 15) - 5);
+        feedback = `Deceptive canary dispatch planted through Upper Keep channels (280 SM): Odran Voss logged empirical leak telemetry (${s.politics.cassianInquiry.collectedEvidence.length} Case Board token(s) corroborated).`;
+        this.logChronicle('Counter-Intelligence', feedback);
+        this.awardSkillXp('espionage', 18);
+        break;
+      }
+
+      case 'ADJUDICATE_CAPTIVES': {
+        const ruling = String(cmd.ruling || 'parole_under_oath');
+        const held = Math.max(0, Number(s.logistics.captivesHeld ?? s.lastResolvedBattleAftermath?.prisonersCaptured ?? 0));
+        if (held <= 0) {
+          commandApplied = false;
+          feedback = 'No captured enemy commanders or soldiers are currently held for adjudication.';
+          break;
+        }
+        const day = (s.meta?.totalDaysElapsed || 0) + 1;
+        s.logistics.captivesHeld = 0;
+        if (!Array.isArray(s.politics.captiveRulings)) s.politics.captiveRulings = [];
+        if (ruling === 'ransom') {
+          const payout = Math.max(650, held * 120);
+          applyTreasuryDelta(s.economy, payout);
+          s.politics.captiveRulings.unshift({ day, ruling, captives: held, payoutSM: payout });
+          feedback = `Captive Jurisprudence (Ransom): ${held} captive(s) ransomed under sealed receipt (+${payout.toLocaleString()} SM).`;
+        } else if (ruling === 'sovereign_law_trial') {
+          const domPol = s.livingRealm?.polityPolitics?.garamov_domain;
+          if (domPol) {
+            domPol.legitimacy = Math.min(100, (domPol.legitimacy ?? 84) + 4);
+            domPol.conspiracyPressure = Math.max(0, (domPol.conspiracyPressure ?? 15) - 5);
+          }
+          s.politics.captiveRulings.unshift({ day, ruling, captives: held, legitimacyDelta: 4 });
+          feedback = `Captive Jurisprudence (Sovereign Law Trial): ${held} prisoner(s) tried publicly under First Compact statute (+4 Domain Legitimacy, -5 Conspiracy Pressure).`;
+        } else {
+          // parole_under_oath
+          const aurelian = s.npcMemories?.aurelian_ix;
+          if (aurelian) {
+            aurelian.respect = Math.min(100, (aurelian.respect ?? 60) + 5);
+            aurelian.trust = Math.min(100, (aurelian.trust ?? 55) + 3);
+          }
+          s.politics.captiveRulings.unshift({ day, ruling: 'parole_under_oath', captives: held, honourBonus: true });
+          feedback = `Captive Jurisprudence (Parole Under Oath): ${held} prisoner(s) paroled on sworn non-aggression bond (+5 Respect & +3 Trust with High Prelate Aurelian IX).`;
+        }
+        this.logChronicle('Sovereign Jurisprudence', feedback);
+        this.awardSkillXp('stewardship', 15);
         break;
       }
 
@@ -2823,6 +2942,71 @@ export class GameSimulation {
     this.logChronicle('Overland Siege', msg);
     this.emit('stateChanged', s);
     return { ok: true, message: msg };
+  }
+
+  executeSiegeOperation(settlementId, operationType = 'tighten_investment') {
+    const s = this.state;
+    const targetId = settlementId || s.logistics.activeSiege?.settlementId || s.logistics.playerParty.locationId;
+    const siege = s.logistics.activeSieges?.[targetId];
+    if (!siege || !siege.active) {
+      return { ok: false, message: 'No active overland siege at that settlement.' };
+    }
+
+    if (operationType === 'tighten_investment') {
+      const costSM = 250;
+      if ((s.economy.treasurySM || 0) < costSM) {
+        return { ok: false, message: `Tightening siege investment requires ${costSM} SM.` };
+      }
+      applyTreasuryDelta(s.economy, -costSM);
+      siege.investmentTightened = true;
+      siege.defenderGranaryDays = Math.max(0, (siege.defenderGranaryDays ?? 21) - 5);
+      siege.defenderMoralePct = Math.max(10, (siege.defenderMoralePct ?? 80) - 12);
+      const msg = `Investment tightened around ${siege.settlementName} (250 SM): defender granaries dropped to ${siege.defenderGranaryDays}d, morale to ${siege.defenderMoralePct}%.`;
+      this.logChronicle('Overland Siege', msg);
+      this.emit('stateChanged', s);
+      return { ok: true, message: msg, siege };
+    }
+
+    if (operationType === 'intercept_relief') {
+      const costSM = 320;
+      if ((s.economy.treasurySM || 0) < costSM) {
+        return { ok: false, message: `Intercepting approaching relief columns requires ${costSM} SM.` };
+      }
+      applyTreasuryDelta(s.economy, -costSM);
+      siege.reliefIntercepted = true;
+      siege.defenderMoralePct = Math.max(8, (siege.defenderMoralePct ?? 80) - 14);
+      const msg = `Black Banner outriders intercepted relief couriers approaching ${siege.settlementName} (320 SM): garrison morale fell to ${siege.defenderMoralePct}%.`;
+      this.logChronicle('Overland Siege', msg);
+      this.awardSkillXp('tactical_cmd', 16);
+      this.emit('stateChanged', s);
+      return { ok: true, message: msg, siege };
+    }
+
+    if (operationType === 'negotiate_surrender') {
+      const canSurrender = (siege.defenderGranaryDays ?? 24) <= 10
+        || (siege.wallIntegrityPct ?? 90) <= 55
+        || (siege.defenderMoralePct ?? 80) <= 45;
+      if (!canSurrender) {
+        siege.parleyAttempts = (siege.parleyAttempts || 0) + 1;
+        return {
+          ok: false,
+          message: `${siege.settlementName} garrison refuses surrender terms while walls (${siege.wallIntegrityPct}%), granary (${siege.defenderGranaryDays}d), and morale (${siege.defenderMoralePct}%) remain high.`
+        };
+      }
+      siege.status = 'negotiated_surrender';
+      siege.active = false;
+      delete s.logistics.activeSieges[targetId];
+      const remainingKeys = Object.keys(s.logistics.activeSieges || {});
+      s.logistics.activeSiege = remainingKeys.length ? s.logistics.activeSieges[remainingKeys[0]] : null;
+      s.logistics.captivesHeld = (s.logistics.captivesHeld || 0) + 12;
+      const msg = `${siege.settlementName} accepted Eldar Garamov's lawful surrender terms without street slaughter — walls preserved, 12 garrison officers taken into honourable custody.`;
+      this.logChronicle('Negotiated Surrender', msg);
+      this.awardSkillXp('diplomacy', 22);
+      this.emit('stateChanged', s);
+      return { ok: true, message: msg, surrendered: true };
+    }
+
+    return { ok: false, message: `Unknown siege operation "${operationType}".` };
   }
 
   tickActiveSiegesDaily() {

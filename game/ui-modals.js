@@ -28,6 +28,8 @@ import { esc } from './ui-chrome.js';
 import { renderEntityChronicleHistoryHTML } from './ui/chronicle-history.js';
 import { renderDrawerContent } from './ui-drawers.js';
 import { selectLocationDossier, selectParleyContextCue, selectSettlementPresence, selectSettlementCondition } from './selectors/world-intelligence.js';
+import { buildDecisionForecastPreview, renderDecisionForecastHTML } from './ui/tooltip-engine.js';
+import { telemetry } from './telemetry.js';
 import { renderHeraldicBannerHTML, getCharacterOrganizationBanner } from './heraldry.js';
 import {
   DEFAULT_AUDIO_VOLUMES,
@@ -296,12 +298,14 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
                   ${p.transitDetail ? `<div class="artisan-court-activity">${esc(p.transitDetail)}</div>` : (p.currentActivity ? `<div class="artisan-court-activity" title="${esc(p.currentActivity)}">${esc(String(p.currentActivity).slice(0, 52))}${String(p.currentActivity).length > 52 ? '…' : ''}</div>` : '')}
                 </div>
                 <div class="artisan-court-actions">
-                  <button type="button" class="cmd-btn" data-action="open-dossier" data-id="${esc(p.id)}">Dossier</button>
+                  <button type="button" class="cmd-btn" data-action="open-dossier" data-id="${esc(p.id)}" data-presence-source="settlement-hub">Dossier</button>
                   ${isMemorial
                     ? `<button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="history">Annals</button>`
-                    : (p.id !== 'eldar_garamov'
-                      ? `<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${esc(p.id)}">Parley</button>`
-                      : `<button type="button" class="cmd-btn gold" data-action="open-war-council">Council</button>`)}
+                    : (p.presenceStatus === 'in_transit' && p.locationId
+                      ? `<button type="button" class="cmd-btn" data-action="focus-location" data-id="${esc(p.locationId)}">Locate</button>`
+                      : (p.id !== 'eldar_garamov'
+                        ? `<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${esc(p.id)}" data-presence-source="settlement-hub">Parley</button>`
+                        : `<button type="button" class="cmd-btn gold" data-action="open-war-council">Council</button>`))}
                 </div>
               </article>
             `;
@@ -1181,6 +1185,15 @@ export function renderWritDrafterHTML(sim) {
               <input name="tariffPct" type="number" min="0" max="25" value="3" style="width:50%;padding:6px;background:#f8f3e6;color:#1c1610;border:1px solid #8c6d2f">
             </div>
           </label>
+          <div style="grid-column:1 / -1">
+            ${renderDecisionForecastHTML(buildDecisionForecastPreview({
+              title: 'Projected Frontier Writ Consequence',
+              requirements: 'Eldar Garamov Sovereign Seal · 565.0 km Closed Frontier Law',
+              affectedActors: ['Frontier Watch Stations', 'Recipient Polity', 'Black Banner Patrols'],
+              distanceKm: 110,
+              delayedRisk: 'Granting foreign passage eases diplomatic tension but exposes Domain corridors to unauthorized scouts; denial preserves closed-frontier security at minor standing cost.'
+            }, sim))}
+          </div>
           <div style="grid-column:1 / -1;display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
             <button type="submit" name="decision" value="deny" class="cmd-btn danger">Deny Entry (Enforce Closed Frontier)</button>
             <button type="submit" name="decision" value="grant" class="cmd-btn gold">Stamp Black Wax Seal (Grant Writ)</button>
@@ -1376,7 +1389,19 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
           <div style="grid-column:span 2;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <button type="submit" class="cmd-btn gold">Save &amp; Apply Engine</button>
             <button type="button" class="cmd-btn" data-action="test-ai-connection">Test Live AI &amp; Voice Connection</button>
+            <button type="button" class="cmd-btn" data-action="export-playtest-telemetry" data-testid="btn-export-playtest-telemetry">Export Playtest Friction Bundle (.json)</button>
           </div>
+          ${(() => {
+            const fr = telemetry.computePlaytestFrictionReport();
+            return `
+              <div style="grid-column:span 2;padding:7px 9px;background:#16100b;border:1px solid rgba(196,155,78,0.28);border-radius:4px;font-size:11px;display:flex;flex-wrap:wrap;gap:12px;color:var(--ink-muted)" data-testid="playtest-friction-readout">
+                <span>Onboarding: <strong style="color:var(--gold-bright)">${fr.onboardingCompletionPct}%</strong></span>
+                <span>1st Decision: <strong style="color:var(--ink)">${fr.timeToFirstDecisionMs !== null ? `${Math.round(fr.timeToFirstDecisionMs / 1000)}s` : 'Pending'}</strong></span>
+                <span>Drawer Abandon: <strong style="color:var(--ink)">${fr.drawerAbandonmentPct}%</strong></span>
+                <span>Presence Opens: <strong style="color:var(--ink)">${fr.presenceClicks}</strong></span>
+              </div>
+            `;
+          })()}
           ${testResult ? `
             <div data-testid="ai-diagnostic-readout" class="artisan-ai-diagnostics" style="border-color:${testResult.ok ? 'var(--emerald)' : '#e28d57'}">
               <strong style="display:block;color:${testResult.ok ? 'var(--emerald)' : '#e28d57'};margin-bottom:4px">${esc(testResult.message)}</strong>

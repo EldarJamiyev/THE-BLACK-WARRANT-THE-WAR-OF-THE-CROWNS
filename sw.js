@@ -8,7 +8,7 @@
  *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
  */
 
-const CACHE_VERSION = 'bw-artisan-v6.12.0';
+const CACHE_VERSION = 'bw-artisan-v6.13.0';
 const PRECACHE_URLS = [
   './game.html',
   './assets/fonts/typography.css',
@@ -16,6 +16,10 @@ const PRECACHE_URLS = [
   './game/artisan-theme.css',
   './manifest.webmanifest',
   './assets/art/main-menu-stage.webp',
+  './assets/art/extended/vane-garamov.jpg',
+  './assets/art/tactical/steppe-open-plains.jpg',
+  './assets/art/tactical/thornwald-deep-forest.jpg',
+  './assets/art/tactical/skeld-coastal-harbour.jpg',
   './assets/audio/manifest.json',
   './assets/sprites/units/black_banner.png',
   './assets/sprites/units/domain_wardens.png',
