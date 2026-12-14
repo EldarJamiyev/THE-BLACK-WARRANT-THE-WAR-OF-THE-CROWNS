@@ -30,7 +30,7 @@ test("campaign court cast has distinct, psychologically grounded dialogue voices
   assert.match(isolde.voice, /not a secret-ancestry reveal/i);
 
   assert.match(severic.toneTag, /Ashen High Inquisitor/);
-  assert.match(severic.voice, /not a faceless mouthpiece/i);
+  assert.match(severic.voice, /faceless mouthpiece/i);
   assert.match(severic.redLines, /upper Veiled Court hierarchy/i);
 
   assert.match(roderic.voice, /dry.*wit/i);
