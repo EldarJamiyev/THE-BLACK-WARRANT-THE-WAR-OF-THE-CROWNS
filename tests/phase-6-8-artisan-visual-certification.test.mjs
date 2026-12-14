@@ -14,7 +14,8 @@ import path from 'node:path';
 import {
   renderSettlementHubHTML,
   renderDialogueStageHTML,
-  renderAudioMixerModalHTML
+  renderAudioMixerModalHTML,
+  renderAISettingsModalHTML
 } from '../game/ui-modals.js';
 import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js';
 import { renderLeftRailHTML } from '../game/ui-chrome.js';
@@ -136,5 +137,24 @@ test('Phase 6.10: Artisan theme covers title screen, bottom dock, minimap, outli
   ];
   for (const sel of requiredSelectors) {
     assert.ok(css.includes(sel), `artisan-theme.css must style ${sel}`);
+  }
+});
+
+test('Phase 6.11: Cognitive Engine & Neural Portal Hub renders Artisan cards and sw.js precaches only existing assets', () => {
+  const html = renderAISettingsModalHTML();
+  assert.match(html, /artisan-ai-modal/, 'Cognitive Engine modal uses artisan-ai-modal');
+  assert.match(html, /COGNITIVE ENGINE &amp; NEURAL PORTAL HUB/, 'Renders AI Studio title');
+  assert.match(html, /artisan-engine-grid/, 'Renders 2-column Detected Engines status grid');
+  assert.match(html, /artisan-arch-grid/, 'Renders Cognitive Architecture preset card grid');
+  assert.match(html, /artisan-selected-ribbon/, 'Active preset card displays SELECTED corner ribbon');
+  assert.match(html, /id="aiSettingsForm"/, 'Preserves aiSettingsForm ID');
+
+  const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  const precacheSection = sw.slice(sw.indexOf('PRECACHE_URLS'), sw.indexOf('];'));
+  const urls = precacheSection.match(/'\.\/[^']+'/g) || [];
+  assert.ok(urls.length >= 10, 'sw.js must list core precache URLs');
+  for (const qUrl of urls) {
+    const relPath = qUrl.slice(3, -1);
+    assert.ok(fs.existsSync(path.join(ROOT, relPath)), `Missing precache asset: ${relPath}`);
   }
 });

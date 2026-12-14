@@ -199,7 +199,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
         <button type="button" class="cmd-btn gold" data-action="launch-battle" data-scenario="${esc(spec.baseScenarioId || 'blackfen_bridge')}" data-location="${esc(settlement.id)}">Open Pure-2D War-Table</button>
         <button type="button" class="cmd-btn" data-action="open-siege-modal" data-location="${esc(settlement.id)}">Open Overland Siege Command</button>
       </div>
-      <div style="padding:12px;background:#10141d;border:1px solid var(--border-hairline);border-radius:6px">
+      <div style="padding:12px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:6px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
           <strong style="color:var(--gold-bright);font-size:13px">Overland Fortress Siege Status (${esc(settlement.name)})</strong>
           <span style="font-size:11px;color:${siege ? (siege.assaultReady ? 'var(--emerald)' : 'var(--gold)') : 'var(--ink-muted)'}">
@@ -454,7 +454,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
             ${character.locationId ? `<button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="focus-location" data-id="${esc(character.locationId)}">Locate Seat</button>` : ''}
           </div>
         </div>
-        <div class="rel-human-summary" data-testid="parley-human-relationship-summary" style="padding:6px 8px;background:#0e121a;border:1px solid rgba(212,179,110,0.28);border-radius:4px;font-size:11px;line-height:1.38">
+        <div class="rel-human-summary" data-testid="parley-human-relationship-summary" style="padding:6px 8px;background:#16100b;border:1px solid rgba(212,179,110,0.28);border-radius:4px;font-size:11px;line-height:1.38">
           <strong style="display:block;color:var(--gold-bright);margin-bottom:2px">${esc(humanRelSummary.headline)}</strong>
           <small style="display:block;color:var(--ink-muted);font-size:10.5px">${esc(humanRelSummary.guidance)}</small>
         </div>
@@ -487,7 +487,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           </div>
         </details>
         ${topGoals.length ? `
-          <div style="padding:6px 7px;background:#0e121a;border:1px solid rgba(212,179,110,0.22);border-radius:4px;margin-bottom:6px;font-size:11px">
+          <div style="padding:6px 7px;background:#16100b;border:1px solid rgba(212,179,110,0.22);border-radius:4px;margin-bottom:6px;font-size:11px">
             <strong style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:3px">Active Ambitions${agentProfile?.leverageScore ? ` · Lev ${agentProfile.leverageScore}` : ''}</strong>
             ${topGoals.map(g => `<div style="color:var(--ink);margin-bottom:2px">▸ ${esc(g.label)}</div>`).join('')}
             ${agentProfile?.traitVector ? `<div style="color:var(--ink-muted);font-size:10px;margin-top:3px">Hon ${agentProfile.traitVector.honor} · Amb ${agentProfile.traitVector.ambition} · Prag ${agentProfile.traitVector.pragmatism} · Mar ${agentProfile.traitVector.martial}</div>` : ''}
@@ -508,7 +508,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
             deceased_historical: 'Historical'
           }[cLife.availability]) || String(cLife.availability || 'Available').replace(/_/g, ' ');
           return `
-            <div data-testid="parley-character-life" style="padding:6px 7px;background:#0e121a;border:1px solid rgba(212,179,110,0.2);border-radius:4px;margin-bottom:6px;font-size:10.5px;line-height:1.38">
+            <div data-testid="parley-character-life" style="padding:6px 7px;background:#16100b;border:1px solid rgba(212,179,110,0.2);border-radius:4px;margin-bottom:6px;font-size:10.5px;line-height:1.38">
               <strong style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:3px">Live Presence · ${esc(cLife.travelStatus === 'traveling' ? 'In Transit' : availLabel)}</strong>
               <div style="color:var(--ink);margin-bottom:2px">At <strong>${esc(locLabel)}</strong> · ${esc(cLife.currentActivity || 'Stewardship')}</div>
               ${cLife.interruptedBy?.reason ? `<div style="color:#e5a96e;font-size:10px">Interrupted: ${esc(cLife.interruptedBy.reason.slice(0, 88))}</div>` : ''}
@@ -516,7 +516,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           `;
         })()}
         ${character.cognitiveIdentity ? `
-          <div data-testid="parley-cognitive-profile" style="padding:6px 7px;background:#0e121a;border:1px solid rgba(212,179,110,0.2);border-radius:4px;margin-bottom:6px;font-size:10.5px;line-height:1.38">
+          <div data-testid="parley-cognitive-profile" style="padding:6px 7px;background:#16100b;border:1px solid rgba(212,179,110,0.2);border-radius:4px;margin-bottom:6px;font-size:10.5px;line-height:1.38">
             <strong style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:3px">Negotiation Profile · ${esc(character.cognitiveIdentity.archetype)}</strong>
             <div style="color:var(--ink);margin-bottom:2px">Style: <strong>${esc(String(character.cognitiveIdentity.negotiationStyle || '').replace(/_/g, ' '))}</strong>${character.cognitiveIdentity.skepticalOfFlattery ? ' · Skeptical of flattery' : ''}</div>
             ${character.cognitiveIdentity.moralBoundaries?.[0] ? `<div style="color:var(--ink-muted);font-size:10px">Red-line: ${esc(character.cognitiveIdentity.moralBoundaries[0].slice(0, 96))}</div>` : ''}
@@ -524,14 +524,14 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           </div>
         ` : ''}
         ${activeMods.length ? `
-          <div style="padding:6px 7px;background:#0e121a;border:1px solid rgba(255,255,255,0.07);border-radius:4px;margin-bottom:6px;font-size:10.5px">
+          <div style="padding:6px 7px;background:#16100b;border:1px solid rgba(255,255,255,0.07);border-radius:4px;margin-bottom:6px;font-size:10.5px">
             <strong style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:3px">Why They Judge You</strong>
             ${activeMods.map(mod => `<div style="display:flex;justify-content:space-between;gap:4px;color:var(--ink-muted);margin-bottom:2px"><span>${esc(mod.label)}</span><strong class="tabular" style="color:${mod.delta >= 0 ? 'var(--emerald)' : '#e27b7e'}">${mod.delta >= 0 ? '+' : ''}${mod.delta}</strong></div>`).join('')}
           </div>
         ` : ''}
         <button type="button" class="cmd-btn" data-action="read-intent" data-id="${character.id}">Read Inner Intent</button>
         ${thoughtInfo ? `
-          <div style="padding:8px;background:#0e121a;border:1px solid var(--gold);border-radius:4px;font-size:12px">
+          <div style="padding:8px;background:#16100b;border:1px solid var(--gold);border-radius:4px;font-size:12px">
             <strong style="display:block;color:var(--gold-bright);margin-bottom:3px">Hidden Inner Thought</strong>
             <em>"${esc(thoughtInfo.thought)}"</em>
             <small style="display:block;color:var(--ink-muted);margin-top:4px">${esc(thoughtInfo.vectorSummary)}</small>
@@ -687,7 +687,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
                     ${hasDetails ? `
                       <details style="margin-top:5px;font-size:11px;color:var(--ink-muted)">
                         <summary style="cursor:pointer;color:var(--gold)">Inspect Requirements, Risks &amp; Consequences</summary>
-                        <div style="margin-top:5px;padding:6px 8px;background:#0e131d;border-radius:4px;display:flex;flex-direction:column;gap:4px">
+                        <div style="margin-top:5px;padding:6px 8px;background:#16100b;border-radius:4px;display:flex;flex-direction:column;gap:4px">
                           ${prop.resourcesRequired?.length ? `<div><strong style="color:var(--ink)">Resources:</strong> ${esc(prop.resourcesRequired.join(' · '))}</div>` : ''}
                           ${prop.prerequisites?.length ? `<div><strong style="color:var(--ink)">Prerequisites:</strong> ${esc(prop.prerequisites.join('; '))}</div>` : ''}
                           ${prop.directEffects?.length ? `<div><strong style="color:#78c892">Direct Effects:</strong> ${esc(prop.directEffects.join('; '))}</div>` : ''}
@@ -834,7 +834,7 @@ export function renderWarCouncilHTML(councilData = null, isLoading = false) {
         ${isLoading ? `<div class="ai-typing-indicator">Council advisors are weighing the survey ledgers…</div>` : ''}
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;max-height:36vh;overflow-y:auto">
           ${responses.length ? responses.map((r, idx) => `
-            <div style="padding:10px;background:#10141d;border:1px solid var(--border-hairline);border-radius:6px;display:flex;flex-direction:column;gap:6px">
+            <div style="padding:10px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:6px;display:flex;flex-direction:column;gap:6px">
               <div style="display:flex;justify-content:space-between;align-items:center">
                 <strong style="color:var(--gold-bright);font-size:13px">${esc(r.name)}</strong>
                 <div style="display:flex;gap:5px;align-items:center">
@@ -870,11 +870,11 @@ export function renderWarCouncilHTML(councilData = null, isLoading = false) {
           `).join('') : '<p style="color:var(--ink-muted);margin:0">Ask any question above to hear contrasting counsel from Aliya, Cedric, Lucien, and Odran simultaneously, followed by Round 2 cross-rebuttals and your Round 3 Sovereign Arbitration.</p>'}
         </div>
         ${rebuttals.length ? `
-          <div style="padding:10px 12px;background:#0d1119;border:1px solid rgba(212,179,110,0.32);border-radius:6px" data-testid="war-council-rebuttals">
+          <div style="padding:10px 12px;background:#15100b;border:1px solid rgba(212,179,110,0.32);border-radius:6px" data-testid="war-council-rebuttals">
             <strong style="display:block;font-size:11.5px;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Round 2 — Adviser Cross-Rebuttals (${rebuttals.length})</strong>
             <div style="display:flex;flex-direction:column;gap:7px">
               ${rebuttals.map(rb => `
-                <div style="padding:7px 9px;background:#121722;border-left:2px solid var(--gold);border-radius:4px;font-size:12px">
+                <div style="padding:7px 9px;background:#1e1610;border-left:2px solid var(--gold);border-radius:4px;font-size:12px">
                   <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:2px">
                     <strong style="color:var(--gold-bright)">${esc(rb.speakerName)} → ${esc(rb.targetName)}</strong>
                     <span style="font-size:10.5px;color:var(--ink-muted)">${esc(rb.tension)}</span>
@@ -886,13 +886,13 @@ export function renderWarCouncilHTML(councilData = null, isLoading = false) {
           </div>
         ` : ''}
         ${responses.length ? `
-          <form id="warCouncilArbitrationForm" style="padding:10px 12px;background:#10151f;border:1px solid var(--border-hairline);border-radius:6px;display:flex;flex-direction:column;gap:8px" data-testid="war-council-arbitration">
+          <form id="warCouncilArbitrationForm" style="padding:10px 12px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:6px;display:flex;flex-direction:column;gap:8px" data-testid="war-council-arbitration">
             <strong style="font-size:11.5px;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.05em">Round 3 — Sovereign Arbitration (Eldar's Binding Decree)</strong>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <select id="councilStanceSelect" style="padding:6px 8px;background:#0b0f17;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;font-size:12px">
+              <select id="councilStanceSelect" style="padding:6px 8px;background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;font-size:12px">
                 ${COUNCIL_STANCES.map(st => `<option value="${esc(st.id)}">${esc(st.label)}</option>`).join('')}
               </select>
-              <input id="councilDecreeInput" type="text" placeholder="Record your binding Sovereign Decree for all present advisers to witness…" style="flex:1;min-width:220px;padding:6px 8px;background:#0b0f17;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;font-size:12px">
+              <input id="councilDecreeInput" type="text" placeholder="Record your binding Sovereign Decree for all present advisers to witness…" style="flex:1;min-width:220px;padding:6px 8px;background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;font-size:12px">
               <button type="submit" class="cmd-btn gold">Seal Sovereign Decree</button>
             </div>
             ${arbitration ? `<div style="font-size:11.5px;color:var(--emerald)">✓ ${esc(arbitration.chronicleLine)} (${arbitration.memoryWrites.length} persistent council memories recorded)</div>` : ''}
@@ -920,12 +920,12 @@ export function renderGreatGatheringSummitHTML(summitState, rollCallResult = nul
         </div>
       </div>
       <div class="settlement-content" style="display:flex;flex-direction:column;gap:12px;padding:16px">
-        <div style="padding:10px 12px;background:#0e131c;border:1px solid ${summitState.quorumMet ? 'rgba(87,178,120,0.55)' : 'rgba(212,179,110,0.35)'};border-radius:6px">
+        <div style="padding:10px 12px;background:#16100b;border:1px solid ${summitState.quorumMet ? 'rgba(87,178,120,0.55)' : 'rgba(212,179,110,0.35)'};border-radius:6px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px">
             <strong style="color:${summitState.quorumMet ? 'var(--emerald)' : 'var(--gold-bright)'}">Authenticated High Throne Quorum: ${summitState.authenticatedVotes} / 4 Needed (${summitState.pledgedCount} / 7 Pledged)</strong>
             <span class="tabular" style="font-size:11.5px;color:var(--ink-muted)">Day ${el.day} · ${el.atValedorn ? 'In Person at Valedorn' : 'Proxy Seal Chamber'}</span>
           </div>
-          <div style="height:7px;background:#1a2130;border-radius:4px;overflow:hidden;margin-bottom:6px">
+          <div style="height:7px;background:#2a2016;border-radius:4px;overflow:hidden;margin-bottom:6px">
             <div style="height:100%;width:${pct}%;background:${summitState.quorumMet ? '#57b278' : '#d4b36e'}"></div>
           </div>
           <small style="color:var(--ink-muted);display:block">${esc(el.statusNote)}</small>
@@ -933,7 +933,7 @@ export function renderGreatGatheringSummitHTML(summitState, rollCallResult = nul
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:9px;max-height:42vh;overflow-y:auto">
           ${summitState.seats.map(seat => `
-            <div style="padding:9px 10px;background:#10151f;border:1px solid ${seat.authenticated ? 'rgba(87,178,120,0.5)' : 'var(--border-hairline)'};border-radius:5px" data-testid="summit-elector-seat">
+            <div style="padding:9px 10px;background:#1b140e;border:1px solid ${seat.authenticated ? 'rgba(87,178,120,0.5)' : 'var(--border-hairline)'};border-radius:5px" data-testid="summit-elector-seat">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px">
                 <strong style="font-size:12px;color:var(--gold-bright)">${esc(seat.name)}</strong>
                 <span class="tabular" style="font-size:11px;color:${seat.authenticated ? 'var(--emerald)' : 'var(--gold)'}">${seat.authenticated ? '✓ SEAL AUTHENTICATED' : `${seat.support} / 70`}</span>
@@ -949,7 +949,7 @@ export function renderGreatGatheringSummitHTML(summitState, rollCallResult = nul
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:8px;border-top:1px solid var(--border-hairline)">
-          <select id="summitStanceSelect" style="padding:6px 8px;background:#0b0f17;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;font-size:12px">
+          <select id="summitStanceSelect" style="padding:6px 8px;background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;font-size:12px">
             ${COUNCIL_STANCES.map(st => `<option value="${esc(st.id)}">${esc(st.label)}</option>`).join('')}
           </select>
           <button type="button" class="cmd-btn gold" data-action="cast-summit-roll-call" ${el.canConveneFormalRollCall ? '' : 'disabled'} title="${esc(el.statusNote)}">
@@ -990,12 +990,12 @@ export function renderTreatyDrafterHTML(sim, draft = {}) {
       <div class="settlement-content" style="display:flex;flex-direction:column;gap:12px;padding:16px">
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
           <label style="font-size:12px;color:var(--ink-muted)">Counterparty Polity:
-            <select id="treatyPolitySelect" style="margin-left:6px;padding:5px 8px;background:#0b0f17;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px">
+            <select id="treatyPolitySelect" style="margin-left:6px;padding:5px 8px;background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px">
               ${foreignPolities.map(p => `<option value="${esc(p.id)}" ${p.id === targetPolityId ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
             </select>
           </label>
           <label style="font-size:12px;color:var(--ink-muted)">Silver Charter Gift:
-            <select id="treatySweetenerSelect" style="margin-left:6px;padding:5px 8px;background:#0b0f17;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px">
+            <select id="treatySweetenerSelect" style="margin-left:6px;padding:5px 8px;background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px">
               ${[0, 500, 1250, 2500, 4000].map(v => `<option value="${v}" ${v === sweetenerSM ? 'selected' : ''}>${v === 0 ? 'None (0 SM)' : `${v.toLocaleString()} SM`}</option>`).join('')}
             </select>
           </label>
@@ -1018,7 +1018,7 @@ export function renderTreatyDrafterHTML(sim, draft = {}) {
             }).join('')}
           </div>
 
-          <div style="padding:10px 12px;background:#0e131c;border:1px solid ${evalRes.willAccept ? 'rgba(87,178,120,0.5)' : 'rgba(214,95,95,0.45)'};border-radius:6px;display:flex;flex-direction:column;gap:8px" data-testid="treaty-acceptance-breakdown">
+          <div style="padding:10px 12px;background:#16100b;border:1px solid ${evalRes.willAccept ? 'rgba(87,178,120,0.5)' : 'rgba(214,95,95,0.45)'};border-radius:6px;display:flex;flex-direction:column;gap:8px" data-testid="treaty-acceptance-breakdown">
             <div style="display:flex;justify-content:space-between;align-items:center">
               <strong style="color:${evalRes.willAccept ? 'var(--emerald)' : '#e69b8a'}">${evalRes.willAccept ? 'WILL ACCEPT' : 'WILL DECLINE'}</strong>
               <span class="tabular" style="font-size:13px;font-weight:700;color:${evalRes.willAccept ? 'var(--emerald)' : '#e69b8a'}">${evalRes.totalScore >= 0 ? '+' : ''}${evalRes.totalScore} / +10</span>
@@ -1062,7 +1062,7 @@ export function renderTimelapseModalHTML(timelapseState) {
         </div>
       </div>
       <div class="settlement-content" style="display:flex;flex-direction:column;gap:10px;padding:14px">
-        <canvas id="timelapseCanvas" width="840" height="420" style="width:100%;height:auto;border-radius:6px;border:1px solid var(--border-hairline);background:#0d1119"></canvas>
+        <canvas id="timelapseCanvas" width="840" height="420" style="width:100%;height:auto;border-radius:6px;border:1px solid var(--border-hairline);background:#15100b"></canvas>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <button type="button" id="timelapsePlayBtn" class="cmd-btn gold" data-action="timelapse-toggle-play">▶ Play</button>
           <button type="button" class="cmd-btn" data-action="timelapse-speed" data-speed="1">1×</button>
@@ -1145,47 +1145,116 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
   const ttsProv = ttsState.providers || {};
   const ollamaTagList = Array.isArray(le.ollama?.models) && le.ollama.models.length ? le.ollama.models.join(', ') : 'none pulled yet';
 
+  const presetMeta = {
+    auto: { icon: '⚡', sub: 'Free Cloud + Local Auto-Failover' },
+    openrouter: { icon: '☁', sub: '$0 Free OpenRouter Pool' },
+    openrouter_roleplay: { icon: '✒', sub: 'Uncensored Roleplay Custom Slug' },
+    ollama: { icon: '🖥', sub: 'Unlimited PC Local (Port 11434)' },
+    locally_uncensored: { icon: '🛡', sub: 'Local Abliterated (Port 8129)' },
+    koboldcpp: { icon: '⚙', sub: 'Local GGML / KoboldCpp' },
+    groq: { icon: '⚔', sub: 'High-Speed Open Weights' },
+    mistral: { icon: '✦', sub: 'Mistral AI Cloud Backup' },
+    gemini: { icon: '❖', sub: 'Google Gemini Fallback' },
+    custom_openai: { icon: '🔌', sub: 'Custom OpenAI-Compatible API' },
+    offline: { icon: '📜', sub: '100% Built-In Offline Engine' }
+  };
+
   return `
-    <div class="settlement-hub" role="dialog" aria-label="AI Engine & Uncensored Model Settings" style="max-width:820px">
-      <div class="settlement-banner">
+    <div class="settlement-hub artisan-ai-modal artisan-oak-frame" role="dialog" aria-label="AI Engine & Uncensored Model Settings" style="max-width:860px">
+      <div class="settlement-banner artisan-ai-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.locations.blackthorneKeep))}" alt="Blackthorne Chancery">
-        <div class="settlement-banner-overlay">
+        <div class="settlement-banner-overlay artisan-ai-banner-overlay">
           <div>
-            <h2>AI Engine &amp; Easy Uncensored Setup</h2>
-            <small style="color:#d6ceb8">Active Mode: ${esc(status.label)} · Preferences saved locally; API keys stay in session memory only</small>
+            <span class="artisan-ai-kicker">THE BLACK WARRANT · CHANCERY COGNITION &amp; VOICE</span>
+            <h2>COGNITIVE ENGINE &amp; NEURAL PORTAL HUB</h2>
+            <small class="artisan-ai-sub">
+              <span class="artisan-ai-mode-badge">${esc(status.label)}</span>
+              Preferences saved locally; API keys stay in session memory only
+            </small>
           </div>
-          <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
+          <div class="artisan-ai-header-actions">
+            <button type="button" class="cmd-btn gold" data-action="test-ai-connection">Test All Connections</button>
+            <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
+          </div>
         </div>
       </div>
-      <div class="settlement-content" style="padding:16px;display:flex;flex-direction:column;gap:12px;max-height:76vh;overflow-y:auto">
-        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;padding:8px 10px;background:#0e121a;border:1px solid var(--border-hairline);border-radius:6px">
-          <strong style="color:var(--gold);margin-right:4px">Detected Engines:</strong>
-          <span class="ai-status-pill ${sp.openrouter ? 'live' : 'offline'}">OpenRouter Free: ${sp.openrouter ? 'Ready (.env)' : 'No Server Key'}</span>
-          <span class="ai-status-pill ${le.ollama?.running ? 'live' : 'offline'}" title="Models: ${esc(ollamaTagList)}">Ollama (11434): ${le.ollama?.running ? `Running (${esc((le.ollama.models || [])[0] || 'ready')})` : 'Stopped'}</span>
-          <span class="ai-status-pill ${le.locallyUncensored?.running ? 'live' : 'offline'}">Locally Uncensored (8129): ${le.locallyUncensored?.running ? 'Connected' : 'Stopped'}</span>
-          <span class="ai-status-pill ${userCfg.hasSessionApiKey ? 'live' : 'offline'}" title="Session keys are held in volatile browser memory only and cleared on reload.">Session Key: ${userCfg.hasSessionApiKey ? 'Loaded (Memory Only)' : 'None (Prefer Server .env)'}</span>
-        </div>
 
-        <div>
-          <span class="title-field-label" style="margin-bottom:6px">Step 1 · Pick How You Want to Play (1 Click)</span>
-          <div class="action-row" style="margin-top:0">
-            ${presetList.map(p => `
-              <button type="button" class="cmd-btn ${activePreset === p.id ? 'gold' : ''}" data-action="select-ai-preset" data-preset="${p.id}">
-                ${esc(p.label.split('(')[0].trim())}
-              </button>
-            `).join('')}
+      <div class="settlement-content artisan-ai-body">
+        <section class="artisan-ai-section">
+          <span class="artisan-ai-section-title">DETECTED ENGINES &amp; CORE STATUS</span>
+          <div class="artisan-engine-grid">
+            <div class="artisan-engine-card">
+              <span class="artisan-engine-icon" aria-hidden="true">📜</span>
+              <div class="artisan-engine-meta">
+                <strong>Offline Local Engine</strong>
+                <span class="ai-status-pill live">READY (BUILT-IN)</span>
+              </div>
+            </div>
+            <div class="artisan-engine-card" title="Models: ${esc(ollamaTagList)}">
+              <span class="artisan-engine-icon" aria-hidden="true">🖥</span>
+              <div class="artisan-engine-meta">
+                <strong>Ollama (Port 11434)</strong>
+                <span class="ai-status-pill ${le.ollama?.running ? 'live' : 'offline'}">${le.ollama?.running ? `RUNNING (${esc((le.ollama.models || [])[0] || 'ready')})` : 'STOPPED'}</span>
+              </div>
+            </div>
+            <div class="artisan-engine-card">
+              <span class="artisan-engine-icon" aria-hidden="true">🛡</span>
+              <div class="artisan-engine-meta">
+                <strong>Locally Uncensored (8129)</strong>
+                <span class="ai-status-pill ${le.locallyUncensored?.running ? 'live' : 'offline'}">${le.locallyUncensored?.running ? 'CONNECTED' : 'STOPPED'}</span>
+              </div>
+            </div>
+            <div class="artisan-engine-card">
+              <span class="artisan-engine-icon" aria-hidden="true">☁</span>
+              <div class="artisan-engine-meta">
+                <strong>OpenRouter API</strong>
+                <span class="ai-status-pill ${sp.openrouter ? 'live' : 'offline'}">${sp.openrouter ? 'READY (.ENV)' : 'NO SERVER KEY'}</span>
+              </div>
+            </div>
+            <div class="artisan-engine-card" title="Session keys are held in volatile browser memory only and cleared on reload.">
+              <span class="artisan-engine-icon" aria-hidden="true">🗝</span>
+              <div class="artisan-engine-meta">
+                <strong>Session Keys</strong>
+                <span class="ai-status-pill ${userCfg.hasSessionApiKey ? 'live' : 'offline'}">${userCfg.hasSessionApiKey ? 'LOADED (MEMORY ONLY)' : 'NONE (PREFER .ENV)'}</span>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <form id="aiSettingsForm" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#10141c;padding:12px;border:1px solid var(--border-hairline);border-radius:6px">
+        <section class="artisan-ai-section">
+          <span class="artisan-ai-section-title">STEP 1 — CHOOSE COGNITIVE ARCHITECTURE (1-CLICK SETUP)</span>
+          <div class="artisan-arch-grid">
+            ${presetList.map(p => {
+              const isSelected = activePreset === p.id;
+              const pm = presetMeta[p.id] || {};
+              const titleText = p.label.split('(')[0].trim();
+              const subText = pm.sub || (p.label.match(/\(([^)]+)\)/)?.[1] || 'Neural Engine Profile');
+              return `
+                <button type="button" class="artisan-arch-card ${isSelected ? 'active' : ''}" data-action="select-ai-preset" data-preset="${p.id}">
+                  ${isSelected ? '<span class="artisan-selected-ribbon">SELECTED</span>' : ''}
+                  <span class="artisan-arch-icon" aria-hidden="true">${pm.icon || '⚙'}</span>
+                  <span class="artisan-arch-copy">
+                    <strong>${esc(titleText)}</strong>
+                    <small>${esc(subText)}</small>
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <form id="aiSettingsForm" class="artisan-ai-form">
           <input type="hidden" id="aiPresetInput" name="preset" value="${esc(activePreset)}">
+          <div class="artisan-ai-form-head">
+            <span class="artisan-ai-section-title" style="margin:0">STEP 2 — ENDPOINT &amp; MODEL CONFIGURATION</span>
+          </div>
           <label style="font-size:12px;grid-column:span 2">
             <strong>OpenAI-Compatible Server URL</strong> <small style="color:var(--ink-muted)">(Leave blank for Auto / OpenRouter, or use localhost:11434/v1 · localhost:8129/v1 · https://api.featherless.ai/v1)</small>
-            <input id="aiBaseUrlInput" name="baseUrl" type="text" value="${esc(userCfg.baseUrl || '')}" placeholder="Blank = Auto · or http://localhost:11434/v1 / http://localhost:8129/v1" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
+            <input id="aiBaseUrlInput" name="baseUrl" type="text" value="${esc(userCfg.baseUrl || '')}" placeholder="Blank = Auto · or http://localhost:11434/v1 / http://localhost:8129/v1" class="artisan-ai-input">
           </label>
           <label style="font-size:12px">
             <strong>Active Model ID</strong>
-            <input id="aiModelInput" name="model" type="text" list="freeModelSuggestions" value="${esc(userCfg.model || 'nvidia/nemotron-3-ultra-550b-a55b:free')}" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
+            <input id="aiModelInput" name="model" type="text" list="freeModelSuggestions" value="${esc(userCfg.model || 'nvidia/nemotron-3-ultra-550b-a55b:free')}" class="artisan-ai-input">
             <datalist id="freeModelSuggestions">
               ${OPENROUTER_ROLEPLAY_MODEL_SUGGESTIONS.map(m => `<option value="${esc(m)}">`).join('')}
               <option value="dolphin-mistral:7b">
@@ -1197,23 +1266,24 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
           </label>
           <label style="font-size:12px">
             <strong>OR Roleplay / Custom Slug</strong> <small style="color:var(--ink-muted)">(Saved separately for 1-click RP)</small>
-            <input id="aiCustomOrModelInput" name="openrouterCustomModel" type="text" list="freeModelSuggestions" value="${esc(userCfg.openrouterCustomModel || 'cognitivecomputations/dolphin-mistral-24b-venice-edition')}" placeholder="e.g. cognitivecomputations/dolphin-mistral-24b-venice-edition" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
+            <input id="aiCustomOrModelInput" name="openrouterCustomModel" type="text" list="freeModelSuggestions" value="${esc(userCfg.openrouterCustomModel || 'cognitivecomputations/dolphin-mistral-24b-venice-edition')}" placeholder="e.g. cognitivecomputations/dolphin-mistral-24b-venice-edition" class="artisan-ai-input">
           </label>
           <label style="font-size:12px;grid-column:span 2">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
               <span><strong>Optional Session API Key / Local Token</strong> <small style="color:var(--ink-muted)">(Held in memory only for this session; never saved to localStorage — prefer server .env)</small></span>
               ${userCfg.hasSessionApiKey ? `<button type="button" class="rp-mini-btn" data-action="clear-ai-session-key">Clear Session Key</button>` : ''}
             </div>
-            <input id="aiApiKeyInput" name="apiKey" type="password" value="" autocomplete="off" spellcheck="false" placeholder="${userCfg.hasSessionApiKey ? 'Session key active in memory (leave blank to keep, or enter new key)' : 'Leave blank to use server .env keys automatically'}" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
+            <input id="aiApiKeyInput" name="apiKey" type="password" value="" autocomplete="off" spellcheck="false" placeholder="${userCfg.hasSessionApiKey ? 'Session key active in memory (leave blank to keep, or enter new key)' : 'Leave blank to use server .env keys automatically'}" class="artisan-ai-input">
           </label>
           <label style="font-size:12px;grid-column:span 2;display:flex;align-items:center;gap:8px;cursor:pointer">
             <input type="checkbox" name="strictEndpoint" ${userCfg.strictEndpoint ? 'checked' : ''}>
             <span>Lock strictly to this model/server (turn off automatic overflow backup)</span>
           </label>
-          <div style="grid-column:span 2;border-top:1px solid var(--border-hairline);padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end">
+
+          <div class="artisan-ai-voice-block">
             <label style="font-size:12px">
               <strong>Cloud Neural Voice Engine (Zero Desktop Apps)</strong>
-              <select id="ttsProviderSelect" name="ttsProvider" style="width:100%;margin-top:4px;padding:7px;background:#090c12;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px">
+              <select id="ttsProviderSelect" name="ttsProvider" class="artisan-ai-input">
                 ${TTS_PROVIDER_CHOICES.map(ch => `<option value="${ch.id}" ${voiceCfg.provider === ch.id ? 'selected' : ''}>${esc(ch.label)}</option>`).join('')}
               </select>
             </label>
@@ -1238,12 +1308,13 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
               <button type="button" class="rp-mini-btn" data-action="audition-voice" data-char="narrator">🔊 Audition Narrator</button>
             </div>
           </div>
+
           <div style="grid-column:span 2;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <button type="submit" class="cmd-btn gold">Save &amp; Apply Engine</button>
             <button type="button" class="cmd-btn" data-action="test-ai-connection">Test Live AI &amp; Voice Connection</button>
           </div>
           ${testResult ? `
-            <div data-testid="ai-diagnostic-readout" style="grid-column:span 2;padding:10px 12px;background:#0d1118;border:1px solid ${testResult.ok ? 'var(--emerald)' : '#e28d57'};border-radius:5px;font-size:12px;line-height:1.45">
+            <div data-testid="ai-diagnostic-readout" class="artisan-ai-diagnostics" style="border-color:${testResult.ok ? 'var(--emerald)' : '#e28d57'}">
               <strong style="display:block;color:${testResult.ok ? 'var(--emerald)' : '#e28d57'};margin-bottom:4px">${esc(testResult.message)}</strong>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">
                 <span>HTTP: <strong style="color:var(--ink)">${testResult.httpStatus ?? 0}</strong></span>
@@ -1256,7 +1327,7 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
           ` : ''}
         </form>
 
-        <div class="vellum-inlay" style="padding:10px 12px;font-size:12px;line-height:1.5;color:#231b13">
+        <div class="vellum-inlay artisan-vellum-sheet" style="padding:10px 12px;font-size:12px;line-height:1.5">
           <strong>Easy Player Guide (Zero Guesswork):</strong><br>
           • <strong>Fastest Free Cloud:</strong> Keep <em>Auto Rotation</em> — tries $0 OpenRouter free models first, then overflows cleanly.<br>
           • <strong>100% Unlimited &amp; Uncensored on Your PC:</strong> Click <em>Ollama Unlimited Local</em> (<code>dolphin-mistral:7b</code> on port <code>11434</code>) or open <em>Locally Uncensored</em> (<code>http://localhost:8129/v1</code>, turn Local API ON &amp; Think OFF — 3 min patient wait included automatically).<br>
@@ -1366,28 +1437,28 @@ export function renderBattleAftermathModalHTML(aftermathOrSim, maybeSim) {
       </div>
       <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
         <div class="aftermath-stat-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px">
-          <div style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+          <div style="padding:10px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px">
             <small style="display:block;color:var(--ink-muted);font-size:11px">Fallen Veterans (Permanent)</small>
             <strong class="tabular" style="font-size:16px;color:#e27b7e">${aftermath.fatalities} slain</strong>
             <small style="display:block;color:var(--ink-muted);font-size:10px">${bb.permanentDeaths || aftermath.fatalities} in ${bb.replacementPoolYear || 28}/yr pipeline</small>
           </div>
-          <div style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+          <div style="padding:10px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px">
             <small style="display:block;color:var(--ink-muted);font-size:11px">Infirmary Wounded</small>
             <strong class="tabular" style="font-size:16px;color:var(--gold-bright)">+${aftermath.woundedAdded} wounded</strong>
             <small style="display:block;color:var(--ink-muted);font-size:10px">${bb.wounded ?? aftermath.currentWounded} total in infirmary</small>
           </div>
-          <div style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+          <div style="padding:10px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px">
             <small style="display:block;color:var(--ink-muted);font-size:11px">Enemy Prisoners Captured</small>
             <strong class="tabular" style="font-size:16px;color:var(--emerald)">${aftermath.prisonersCaptured} captives</strong>
             <small style="display:block;color:var(--ink-muted);font-size:10px">${aftermath.nobleCaptives} noble bannerets · ${aftermath.enemyLosses} enemy casualties</small>
           </div>
-          <div style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+          <div style="padding:10px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px">
             <small style="display:block;color:var(--ink-muted);font-size:11px">Field Spoils &amp; Medicine</small>
             <strong class="tabular" style="font-size:16px;color:var(--gold-bright)">+${(aftermath.baseRansomCollectedSM || 0).toLocaleString()} SM</strong>
             <small style="display:block;color:var(--ink-muted);font-size:10px">${bb.medicineChests ?? 18} Medicine Chests ready</small>
           </div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;padding:8px 10px;background:#0e121a;border:1px solid rgba(212,179,110,0.22);border-radius:5px;font-size:11.5px;color:var(--ink-muted)">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;padding:8px 10px;background:#16100b;border:1px solid rgba(212,179,110,0.22);border-radius:5px;font-size:11.5px;color:var(--ink-muted)">
           <span>Arrows Expended: <strong class="tabular" style="color:var(--ink)">${(aftermath.arrowsUsed || 0).toLocaleString()}</strong></span>
           <span>Equipment Wear: <strong class="tabular" style="color:#e2a77b">-${aftermath.equipmentWearPct || 0}%</strong></span>
           <span>Op. Fatigue Added: <strong class="tabular" style="color:#e2a77b">+${aftermath.operationalFatigueDelta || 0}%</strong></span>
@@ -1504,19 +1575,19 @@ export function renderCampaignEndingModalHTML(sim, ending = null) {
           ${esc(end.epilogue || end.summary || 'The War of the Crowns has reached a decisive historical settlement.')}
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
-          <div style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+          <div style="padding:10px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px">
             <small style="display:block;color:var(--ink-muted);font-size:11px">Campaign Length</small>
             <strong class="tabular" style="font-size:16px;color:var(--gold-bright)">Day ${totalDays}</strong>
           </div>
-          <div style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+          <div style="padding:10px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px">
             <small style="display:block;color:var(--ink-muted);font-size:11px">Elector Recognition</small>
             <strong class="tabular" style="font-size:16px;color:var(--emerald)">${electorsBacked} / 7 Electors</strong>
           </div>
-          <div style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+          <div style="padding:10px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px">
             <small style="display:block;color:var(--ink-muted);font-size:11px">Black Banner Arms</small>
             <strong class="tabular" style="font-size:16px;color:var(--ink)">${bb.mobilizedStrength || 200} / ${bb.totalSworn || 1000}</strong>
           </div>
-          <div style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+          <div style="padding:10px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px">
             <small style="display:block;color:var(--ink-muted);font-size:11px">Sovereign Treasury</small>
             <strong class="tabular" style="font-size:16px;color:var(--gold-bright)">${Math.round(s.economy?.treasurySM || 0).toLocaleString()} SM</strong>
           </div>

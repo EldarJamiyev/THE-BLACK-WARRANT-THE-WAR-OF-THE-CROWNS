@@ -2184,6 +2184,387 @@ a:focus-visible {
   color: var(--brass-bright);
 }
 
+/* ==========================================================================
+ * PHASE 6.11 — COGNITIVE ENGINE & NEURAL PORTAL HUB + COURT / REALM /
+ * LAWS & ESTATES / DOSSIER / COUNCIL KEEPS ARTISAN POLISH
+ * ========================================================================== */
+
+/* Cognitive Engine & Neural Portal Hub */
+.artisan-ai-modal {
+  background: var(--oak-surface-grad) !important;
+  border: 2px solid var(--brass-mid) !important;
+  box-shadow: var(--oak-bevel-shadow), 0 28px 72px rgba(0, 0, 0, 0.9) !important;
+}
+
+.artisan-ai-banner {
+  border-bottom: 1.5px solid var(--brass-dark) !important;
+  background: linear-gradient(180deg, #2d2116 0%, #19120c 100%) !important;
+}
+
+.artisan-ai-banner-overlay {
+  background: linear-gradient(90deg, rgba(16, 11, 7, 0.92) 0%, rgba(22, 16, 10, 0.78) 65%, rgba(16, 11, 7, 0.88) 100%) !important;
+  gap: 12px;
+}
+
+.artisan-ai-kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--brass-mid);
+  margin-bottom: 2px;
+}
+
+.artisan-ai-banner-overlay h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  letter-spacing: 0.06em;
+  color: var(--brass-bright);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.artisan-ai-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: #d6c9ae;
+  font-size: 11px;
+}
+
+.artisan-ai-mode-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: rgba(77, 163, 114, 0.18);
+  border: 1px solid rgba(110, 210, 146, 0.45);
+  color: #9be4b7;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.artisan-ai-header-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.artisan-ai-body {
+  padding: 15px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 76vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #1b140e 0%, #130e0a 100%);
+}
+
+.artisan-ai-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.artisan-ai-section-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  border-bottom: 1px solid rgba(196, 155, 78, 0.24);
+  padding-bottom: 4px;
+}
+
+.artisan-engine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.artisan-engine-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  background: linear-gradient(180deg, #271e15 0%, #19130d 100%);
+  border: 1px solid rgba(196, 155, 78, 0.34);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(236, 206, 138, 0.14), 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.artisan-engine-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #3a2b1a 0%, #20170e 100%);
+  border: 1.5px solid var(--brass-mid);
+  color: var(--brass-bright);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.artisan-engine-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.artisan-engine-meta strong {
+  font-size: 11.5px;
+  color: var(--vellum-light);
+}
+
+.artisan-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.artisan-arch-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 11px;
+  text-align: left;
+  cursor: pointer;
+  background: linear-gradient(180deg, #281f16 0%, #1a130d 100%);
+  border: 1.5px solid rgba(196, 155, 78, 0.3);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(236, 206, 138, 0.12), 0 3px 10px rgba(0, 0, 0, 0.42);
+  transition: border-color 140ms ease, transform 120ms ease, background 140ms ease;
+}
+
+.artisan-arch-card:hover {
+  border-color: var(--brass-mid);
+  background: linear-gradient(180deg, #33271b 0%, #211810 100%);
+  transform: translateY(-1px);
+}
+
+.artisan-arch-card.active {
+  border: 2px solid var(--brass-bright);
+  background: linear-gradient(180deg, #42301a 0%, #261b0e 100%);
+  box-shadow: 0 0 16px rgba(230, 198, 124, 0.28), inset 0 0 0 1px rgba(255, 240, 198, 0.24);
+}
+
+.artisan-selected-ribbon {
+  position: absolute;
+  top: 7px;
+  right: -24px;
+  width: 86px;
+  text-align: center;
+  transform: rotate(35deg);
+  padding: 2px 0;
+  font-family: var(--font-display);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #1f140a;
+  background: linear-gradient(180deg, #f5dc93 0%, #c89d47 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.artisan-arch-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 11, 8, 0.72);
+  border: 1px solid rgba(196, 155, 78, 0.36);
+  color: var(--brass-bright);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.artisan-arch-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-right: 14px;
+}
+
+.artisan-arch-copy strong {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  color: var(--vellum-light);
+}
+
+.artisan-arch-copy small {
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+.artisan-ai-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 13px;
+  background: linear-gradient(180deg, #241b13 0%, #17110c 100%);
+  border: 1.5px solid rgba(196, 155, 78, 0.32);
+  border-radius: 6px;
+}
+
+.artisan-ai-form-head {
+  grid-column: span 2;
+}
+
+.artisan-ai-input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 9px;
+  background: #130e0a !important;
+  color: var(--ink) !important;
+  border: 1px solid rgba(196, 155, 78, 0.44) !important;
+  border-radius: 4px;
+}
+
+.artisan-ai-voice-block {
+  grid-column: span 2;
+  border-top: 1px solid rgba(196, 155, 78, 0.24);
+  padding-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: end;
+}
+
+.artisan-ai-diagnostics {
+  grid-column: span 2;
+  padding: 10px 12px;
+  background: #140f0b;
+  border: 1px solid rgba(196, 155, 78, 0.36);
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (max-width: 680px) {
+  .artisan-ai-form,
+  .artisan-ai-voice-block {
+    grid-template-columns: 1fr;
+  }
+  .artisan-ai-form-head,
+  .artisan-ai-voice-block,
+  .artisan-ai-diagnostics {
+    grid-column: span 1;
+  }
+}
+
+/* Court & Council, Realm, Laws & Estates, Heraldry, and Dossier Polish */
+.drawer-hero-banner {
+  border-bottom: 1.5px solid var(--brass-dark);
+}
+
+.drawer-section {
+  border-bottom: 1px solid rgba(196, 155, 78, 0.22);
+}
+
+.drawer-section h3 {
+  color: var(--brass-bright);
+  letter-spacing: 0.05em;
+}
+
+.kv-row {
+  border-bottom-color: rgba(196, 155, 78, 0.16);
+}
+
+.intel-segmented {
+  background: #15100b;
+  border: 1px solid rgba(196, 155, 78, 0.28);
+  border-radius: 5px;
+  padding: 3px;
+}
+
+.intel-seg-btn {
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 4px;
+}
+
+.intel-seg-btn:hover {
+  color: var(--ink);
+  background: rgba(45, 35, 26, 0.55);
+}
+
+.intel-seg-btn.active {
+  background: linear-gradient(180deg, #4b3719 0%, #2c200e 100%);
+  color: #fff2ce;
+  border: 1px solid rgba(230, 198, 124, 0.45);
+}
+
+.intel-summary-strip {
+  background: linear-gradient(180deg, #241b13 0%, #19120d 100%);
+  border: 1px solid rgba(196, 155, 78, 0.28);
+  border-radius: 5px;
+}
+
+.intel-stat {
+  background: rgba(17, 13, 9, 0.72);
+  border: 1px solid rgba(196, 155, 78, 0.2);
+}
+
+.intel-collapsible {
+  background: linear-gradient(180deg, #241b13 0%, #19120d 100%);
+  border: 1px solid rgba(196, 155, 78, 0.28);
+  border-radius: 5px;
+}
+
+.intel-collapsible summary {
+  background: linear-gradient(180deg, #2d2218 0%, #201810 100%);
+  color: var(--brass-bright);
+}
+
+.intel-collapsible[open] summary {
+  border-bottom: 1px solid rgba(196, 155, 78, 0.24);
+}
+
+.intel-row-item {
+  border-bottom: 1px solid rgba(196, 155, 78, 0.16);
+}
+
+.heraldry-header-strip,
+.heraldry-roll-card,
+.heraldry-polity-tile {
+  background: linear-gradient(180deg, #251c14 0%, #18120c 100%);
+  border: 1px solid rgba(196, 155, 78, 0.28);
+}
+
+.heraldry-polity-tile:hover {
+  border-color: var(--brass-bright);
+  background: linear-gradient(180deg, #34271b 0%, #211810 100%);
+}
+
+.dossier-companion-card {
+  background: rgba(25, 19, 13, 0.85);
+  border: 1px solid rgba(196, 155, 78, 0.3);
+}
+
+.dossier-dir-row {
+  border-bottom: 1px solid rgba(196, 155, 78, 0.2);
+}
+
+.enc-loc-card {
+  background: linear-gradient(180deg, #251c14 0%, #18120c 100%);
+  border: 1px solid rgba(196, 155, 78, 0.3);
+}
+
 
 
 

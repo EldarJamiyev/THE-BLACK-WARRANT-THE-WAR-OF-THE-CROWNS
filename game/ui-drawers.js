@@ -322,7 +322,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       <div class="drawer-section">
         <h3>Domain High Court Docket (Illuminated Vellum Rulings)</h3>
         ${s.politics.highCourtCases.map(k => `
-          <div class="${k.resolved ? 'vellum-inlay' : ''}" style="${k.resolved ? 'margin-bottom:8px' : 'padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:8px'}">
+          <div class="${k.resolved ? 'vellum-inlay' : ''}" style="${k.resolved ? 'margin-bottom:8px' : 'padding:10px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:8px'}">
             <strong style="display:block;color:${k.resolved ? '#231b13' : 'var(--gold-bright)'};font-size:13px">${esc(k.title)}</strong>
             <p style="margin:4px 0 8px;font-size:12px;color:${k.resolved ? '#4a3b2c' : 'var(--ink-muted)'}">${esc(k.summary)}</p>
             ${k.resolved
@@ -376,7 +376,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <div class="kv-row"><span>Banner Defensive Custody</span><strong>Cedric Ravenshield (60-Day Charter)</strong></div>
         <div class="kv-row"><span>Dynastic Legitimacy / Cohesion</span><strong>${dyn.dynasticLegitimacy || 84}% · ${dyn.familyCohesion || 82}%</strong></div>
         ${(dyn.regency?.stewardshipActionsLog || []).length ? `
-          <div style="margin:6px 0;padding:6px 8px;background:#0e121a;border:1px solid rgba(212,179,110,0.22);border-radius:4px;font-size:11px">
+          <div style="margin:6px 0;padding:6px 8px;background:#16100b;border:1px solid rgba(212,179,110,0.22);border-radius:4px;font-size:11px">
             <strong style="display:block;color:var(--gold);font-size:10px;text-transform:uppercase;margin-bottom:3px">Recent Regency Stewardship Ledger</strong>
             ${dyn.regency.stewardshipActionsLog.slice(0, 3).map(lg => `<div style="color:var(--ink-muted)">• Day ${lg.day}: ${esc(lg.text)}</div>`).join('')}
           </div>
@@ -397,7 +397,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             const isKinOrMinorLocked = !cand.romanceEligible || cand.kinLocked || cand.minorLocked || cand.age < 18;
             const charObj = CANON_CHARACTERS.find(c => c.id === cand.id) || { id: cand.id, name: cand.name, polityId: cand.polityId, role: 'noble', art: cand.art || null };
             return `
-              <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px">
+              <div style="padding:8px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px">
                 <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px">
                   <div class="portrait-list-thumb">
                     ${getCharacterPortraitMarkup(charObj, 'portrait-thumb')}
@@ -573,7 +573,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
               const primaryDriver = Array.isArray(b.drivers) && b.drivers.length ? b.drivers[0] : 'Balanced seasonal supply';
               const sparkCol = b.changePct > 10 ? '#e27b7e' : b.changePct < -3 ? '#5ab884' : '#d4b36e';
               return `
-              <div style="padding:6px 7px;background:#10141d;border:1px solid rgba(212,179,110,0.22);border-radius:4px">
+              <div style="padding:6px 7px;background:#1b140e;border:1px solid rgba(212,179,110,0.22);border-radius:4px">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><strong>${esc(b.label)}</strong><span class="tabular" style="color:var(--gold-bright)">${b.spotPrice} SM</span></div>
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px">
                   <small style="color:${b.changePct > 10 ? '#e27b7e' : 'var(--ink-muted)'}">Δ ${b.changePct >= 0 ? '+' : ''}${b.changePct}% · Sup ${b.supplyIndex}%</small>
@@ -588,7 +588,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>36 Grounded Commodities (Live Market Prices)</h3>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px">
           ${[...COMMODITIES.raw.slice(0, 10), ...COMMODITIES.crafted.slice(0, 10)].map(c => `
-            <div style="padding:5px 7px;background:#10141d;border:1px solid rgba(255,255,255,0.06);border-radius:4px;display:flex;justify-content:space-between">
+            <div style="padding:5px 7px;background:#1b140e;border:1px solid rgba(255,255,255,0.06);border-radius:4px;display:flex;justify-content:space-between">
               <span>${esc(c.name)}</span>
               <strong class="tabular">${eco.prices[c.id]} SM</strong>
             </div>
@@ -646,7 +646,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
                 <button type="button" class="cmd-btn" style="font-size:11px;padding:4px 8px" data-action="emergency-grain" data-mode="winter_herd_culling">Winter Herd Culling (+160 t)</button>
               </div>
             </div>
-            <div style="padding:7px 8px;margin-bottom:8px;background:#0e121a;border:1px solid ${allGrainBlocked ? '#a14348' : 'rgba(212,179,110,0.28)'};border-radius:4px;font-size:11px" data-testid="supply-chain-custody">
+            <div style="padding:7px 8px;margin-bottom:8px;background:#16100b;border:1px solid ${allGrainBlocked ? '#a14348' : 'rgba(212,179,110,0.28)'};border-radius:4px;font-size:11px" data-testid="supply-chain-custody">
               <strong style="display:block;color:var(--gold);font-size:10px;text-transform:uppercase;margin-bottom:3px">Supply Chain-of-Custody</strong>
               Treasury ${(eco.treasurySM || 0) >= 6000 ? '✓' : '⚠'} → Carts ${fc.effectiveCartsDay}/day → Corridors ${fc.corridorFlowPct}% ${roadOk ? '✓' : '⚠ Strained'} → Granary Space ${spaceLeft.toLocaleString()} t free${pendingT > 0 ? ` · <strong>${pendingT.toLocaleString()} t in transit</strong>` : ''}
               ${allGrainBlocked ? `<div style="margin-top:4px;color:#e27b7e"><strong>Blockade Tariff Active:</strong> All critical grain corridors are disrupted; convoys are capped at 120 t/order at 1.65× smuggler tariff.</div>` : ''}
@@ -679,7 +679,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <div class="drawer-section">
           <h3>Continental Trade Corridors (ProvinceGraph Flow)</h3>
           ${routes.map(r => `
-            <div style="padding:7px 8px;background:#10141c;border:1px solid ${r.status === 'blockaded' || r.status === 'disrupted' ? '#a14348' : 'var(--border-hairline)'};border-radius:4px;margin-bottom:6px">
+            <div style="padding:7px 8px;background:#1b140e;border:1px solid ${r.status === 'blockaded' || r.status === 'disrupted' ? '#a14348' : 'var(--border-hairline)'};border-radius:4px;margin-bottom:6px">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
                 <strong style="font-size:12px;color:var(--gold-bright)">${esc(r.name)}</strong>
                 <span class="tabular" style="font-size:11px;color:${r.status === 'open' ? 'var(--emerald)' : r.status === 'strained' ? 'var(--gold)' : '#e27b7e'}">${esc(r.status.toUpperCase())} · ${Math.round(r.currentFlowRatio * 100)}%</span>
@@ -726,7 +726,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           const done = eco.buildingsCompleted.includes(b.name);
           const queued = eco.constructionQueue.some(q => q.id === b.id);
           return `
-            <div style="padding:9px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:7px">
+            <div style="padding:9px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:7px">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
                 <strong style="font-size:13px;color:var(--gold-bright)">${esc(b.name)}</strong>
                 <span class="tabular" style="font-size:12px">${b.costSM.toLocaleString()} SM · ${b.buildDays}d</span>
@@ -804,7 +804,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           ${activePacts.length ? `
             <div style="margin-top:8px;display:flex;flex-direction:column;gap:5px">
               ${activePacts.map(p => `
-                <div style="padding:6px 8px;background:#10141c;border:1px solid ${p.type === 'war' || p.type === 'trade_embargo' || p.type === 'secret_conspiracy' ? '#a14348' : 'var(--border-hairline)'};border-radius:4px">
+                <div style="padding:6px 8px;background:#1b140e;border:1px solid ${p.type === 'war' || p.type === 'trade_embargo' || p.type === 'secret_conspiracy' ? '#a14348' : 'var(--border-hairline)'};border-radius:4px">
                   <div style="display:flex;justify-content:space-between;font-size:11px">
                     <strong style="color:var(--gold-bright)">${esc(p.type.replace(/_/g, ' ').toUpperCase())}</strong>
                     <span style="color:var(--ink-muted)">${esc(p.parties.join(' ↔ '))}</span>
@@ -820,7 +820,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>The Seven Electors of the High Throne (${votes} / 4 Needed)</h3>
         <img class="drawer-section-banner" src="${esc(formatArtUrl(ART_ASSETS.factions.sevenElectors))}" alt="The Seven Electors of the High Throne" referrerPolicy="no-referrer">
         <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Four of Seven Elector votes confer formal Recognition at Valedorn. Electors are distinct from the seven imperial rulers.</p>
-        <div style="padding:7px 9px;margin-bottom:8px;background:#0c1017;border:1px solid rgba(212,179,110,0.28);border-radius:5px;font-size:11.5px" data-testid="elector-path-forecast">
+        <div style="padding:7px 9px;margin-bottom:8px;background:#150f0a;border:1px solid rgba(212,179,110,0.28);border-radius:5px;font-size:11.5px" data-testid="elector-path-forecast">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
             <strong style="color:var(--gold)">Path to 4/7 High Throne Recognition</strong>
             <span class="tabular" style="color:${votes >= 4 ? 'var(--emerald)' : 'var(--gold-bright)'}">${votes} / 4 Authenticated · Domain Legitimacy ${Math.round(s.livingRealm?.polityPolitics?.garamov_domain?.legitimacy ?? 84)}%</span>
@@ -845,7 +845,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             ? (e.id === 'goldmere_elector' || e.id === 'ironvale_elector' ? 'grain_charter' : (e.id === 'northern_marches' || e.id === 'western_houses' ? 'pact' : 'embassy'))
             : 'embassy';
           return `
-          <div style="padding:8px;background:#10141c;border:1px solid ${inst?.isPledged ? 'rgba(87,178,120,0.45)' : 'var(--border-hairline)'};border-radius:5px;margin-bottom:6px" data-testid="elector-institutional-card" data-elector-id="${esc(e.id)}">
+          <div style="padding:8px;background:#1b140e;border:1px solid ${inst?.isPledged ? 'rgba(87,178,120,0.45)' : 'var(--border-hairline)'};border-radius:5px;margin-bottom:6px" data-testid="elector-institutional-card" data-elector-id="${esc(e.id)}">
             <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
               ${electorChar ? `<div class="portrait-list-thumb">${getCharacterPortraitMarkup(electorChar, 'portrait-thumb')}</div>` : ''}
               <div style="flex:1;min-width:0">
@@ -861,12 +861,12 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
               ${renderHeraldicBannerHTML(electorPolityId, { size: 'sm' })}
             </div>
             ${inst ? `
-              <div style="margin-bottom:6px;padding:5px 7px;background:#0b0f16;border:1px solid rgba(255,255,255,0.06);border-radius:4px;font-size:10.5px">
+              <div style="margin-bottom:6px;padding:5px 7px;background:#140f0a;border:1px solid rgba(255,255,255,0.06);border-radius:4px;font-size:10.5px">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
                   <span style="color:var(--ink-muted)">Seal Support Threshold</span>
                   <strong class="tabular" style="color:${supportPct >= 70 ? 'var(--emerald)' : 'var(--gold-bright)'}">${supportPct} / 70 · Legitimacy ${legitOk ? '✓' : '🔒 <70'}</strong>
                 </div>
-                <div style="height:5px;background:#1a2130;border-radius:3px;overflow:hidden;margin-bottom:5px">
+                <div style="height:5px;background:#2a2016;border-radius:3px;overflow:hidden;margin-bottom:5px">
                   <div style="height:100%;width:${Math.min(100, Math.round((supportPct / 70) * 100))}%;background:${supportPct >= 70 ? '#57b278' : '#d4b36e'}"></div>
                 </div>
                 ${inst.topBlockers.length
@@ -876,7 +876,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
               </div>
             ` : ''}
             ${breakdown ? `
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;font-size:10.5px;color:var(--ink-muted);padding:5px 6px;margin-bottom:6px;background:#0c1017;border-radius:4px">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;font-size:10.5px;color:var(--ink-muted);padding:5px 6px;margin-bottom:6px;background:#150f0a;border-radius:4px">
                 ${breakdown.factors.map(f => `<div style="display:flex;justify-content:space-between"><span>${esc(f.label)}</span><strong class="tabular" style="color:var(--ink)">${f.score}/${f.max}</strong></div>`).join('')}
                 <div style="grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.06);padding-top:3px;margin-top:2px">
                   <span>Private Leaning: ${esc(String(breakdown.privatePreference || 'undecided').replace(/_/g, ' '))}</span>
@@ -899,7 +899,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <img class="drawer-section-banner" src="${esc(formatArtUrl(ART_ASSETS.factions.otherClaimants))}" alt="Five Claims, One Throne" referrerPolicy="no-referrer">
         <div style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto;padding-right:2px">
           ${claimantsAndPeers.map(ch => `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:4px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:4px">
               <div style="display:flex;align-items:center;gap:8px;min-width:0">
                 <div class="portrait-list-thumb">
                   ${getCharacterPortraitMarkup(ch, 'portrait-thumb')}
@@ -919,7 +919,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <img class="drawer-section-banner" src="${esc(formatArtUrl(ART_ASSETS.factions.sevenChallengers))}" alt="The Seven Challengers" referrerPolicy="no-referrer">
         <div style="display:flex;flex-direction:column;gap:6px">
           ${challengers.map(ch => `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:4px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:4px">
               <div style="display:flex;align-items:center;gap:8px;min-width:0">
                 <div class="portrait-list-thumb">
                   ${getCharacterPortraitMarkup(ch, 'portrait-thumb')}
@@ -949,7 +949,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       <div class="drawer-section">
         <h3>Espionage, Ciphers & Leverage Hooks</h3>
         ${s.roguery.spyNetworks.map(n => `
-          <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:7px">
+          <div style="padding:8px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:7px">
             <div class="kv-row"><span>${esc(n.name)}</span><strong>${n.strength}%</strong></div>
             <button type="button" class="cmd-btn" data-action="spy-op" data-id="${n.targetId}">Expand Cipher Ring (800 SM)</button>
           </div>
@@ -963,7 +963,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             return `<p style="margin:0;font-size:12px;color:var(--ink-muted)">Odran Voss's Upper Keep watch reports no unsealed cipher anomalies currently pending intervention.</p>`;
           }
           return anomalies.map(a => `
-            <div style="padding:8px;background:#10141c;border:1px solid #a14348;border-radius:5px;margin-bottom:7px">
+            <div style="padding:8px;background:#1b140e;border:1px solid #a14348;border-radius:5px;margin-bottom:7px">
               <div class="kv-row"><span>${esc(a.cipherHash)} · Day ${a.day}</span><strong style="color:#e27b7e">${esc(a.routeHint)}</strong></div>
               <small style="display:block;color:var(--ink-muted);margin:4px 0 7px">${esc(a.summary)}</small>
               <div class="action-row" style="margin-top:0">
@@ -1086,7 +1086,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       <div class="drawer-section">
         <h3>1,000-Node Grounded Mastery Matrix (10 × 10 × 10)</h3>
         <div style="display:flex;gap:6px;margin-bottom:8px">
-          <input id="skillSearchInput" type="search" value="${esc(skillQuery)}" placeholder="Search 1,000 skill nodes (e.g., shieldwall, frostgate, grain)…" aria-label="Search 1,000 mastery nodes" style="flex:1;padding:6px 8px;background:#0d1017;border:1px solid var(--border-hairline);border-radius:4px;font-size:12px">
+          <input id="skillSearchInput" type="search" value="${esc(skillQuery)}" placeholder="Search 1,000 skill nodes (e.g., shieldwall, frostgate, grain)…" aria-label="Search 1,000 mastery nodes" style="flex:1;padding:6px 8px;background:#150f0b;border:1px solid var(--border-hairline);border-radius:4px;font-size:12px">
           <button type="button" class="cmd-btn ${onlyCapstones ? 'gold' : ''}" data-action="toggle-skill-capstones">Capstones Only</button>
         </div>
         <div class="action-row" style="margin-top:0;margin-bottom:8px">
@@ -1099,7 +1099,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           ${matchingNodes.map(node => {
             const isUnlocked = unlockedSet.has(node.id);
             return `
-              <div style="padding:7px 9px;background:#10141c;border:1px solid ${isUnlocked ? 'var(--gold-bright)' : 'var(--border-hairline)'};border-radius:5px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <div style="padding:7px 9px;background:#1b140e;border:1px solid ${isUnlocked ? 'var(--gold-bright)' : 'var(--border-hairline)'};border-radius:5px;display:flex;justify-content:space-between;align-items:center;gap:8px">
                 <div style="min-width:0">
                   <strong style="display:block;font-size:12px;color:${node.isCapstone ? 'var(--gold-bright)' : 'var(--ink)'}">
                     ${node.isCapstone ? '★ ' : ''}${esc(node.title)} <span class="tabular" style="font-size:10px;color:var(--ink-muted)">[${esc(node.id)}]</span>
@@ -1119,7 +1119,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>Active Mastery Modifiers & 220 Action-Earned Traits</h3>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px;font-size:11px">
           ${Object.entries(activeMods).slice(0, 6).map(([k, v]) => `
-            <div style="padding:4px 6px;background:#10141d;border:1px solid rgba(255,255,255,0.06);border-radius:4px;display:flex;justify-content:space-between">
+            <div style="padding:4px 6px;background:#1b140e;border:1px solid rgba(255,255,255,0.06);border-radius:4px;display:flex;justify-content:space-between">
               <span>${esc(k.replace(/_/g, ' '))}</span>
               <strong class="tabular" style="color:var(--gold-bright)">+${Number(v).toFixed(1)}</strong>
             </div>
@@ -1147,7 +1147,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>3-Outfit Sovereign Paper-Doll Loadout</h3>
         <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Switch outfits for combat, royal courts (+15% Elector standing), or Night's Crown winter marches (-50% cold attrition).</p>
         ${Object.values(OUTFITS).map(o => `
-          <div style="padding:10px;background:#10141c;border:1px solid ${activeId === o.id ? 'var(--gold-bright)' : 'var(--border-hairline)'};border-radius:5px;margin-bottom:8px">
+          <div style="padding:10px;background:#1b140e;border:1px solid ${activeId === o.id ? 'var(--gold-bright)' : 'var(--border-hairline)'};border-radius:5px;margin-bottom:8px">
             <div style="display:flex;justify-content:space-between;align-items:center">
               <strong style="color:var(--gold-bright);font-size:13px">${esc(o.name)}</strong>
               <span class="tabular" style="font-size:12px">Condition ${Math.round(log.equipment.durability[o.id])}%</span>
@@ -1158,7 +1158,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             </button>
           </div>
         `).join('')}
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;margin-bottom:8px;background:#0e121a;border:1px solid rgba(255,255,255,0.08);border-radius:4px;font-size:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;margin-bottom:8px;background:#16100b;border:1px solid rgba(255,255,255,0.08);border-radius:4px;font-size:12px">
           <span>Smelted Iron Repair Stock</span>
           <strong class="tabular" style="color:${(log.equipment.ironRepairStockT || 0) < 2 ? '#e27b7e' : 'var(--gold-bright)'}">${Number(log.equipment.ironRepairStockT || 0).toFixed(1)} t</strong>
         </div>
@@ -1207,8 +1207,8 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           </button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
-          <input id="encyclopediaLocationSearch" type="search" value="${esc(locQuery)}" placeholder="Search ${locBrowser.illustratedCount} illustrated locations…" aria-label="Search illustrated locations" style="padding:6px 8px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
-          <select id="encyclopediaLocationPolity" aria-label="Filter illustrated locations by empire" style="padding:6px 8px;background:#0d1017;border:1px solid var(--border-hairline);border-radius:4px;font-size:12px;color:var(--ink)">
+          <input id="encyclopediaLocationSearch" type="search" value="${esc(locQuery)}" placeholder="Search ${locBrowser.illustratedCount} illustrated locations…" aria-label="Search illustrated locations" style="padding:6px 8px;background:#150f0b;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
+          <select id="encyclopediaLocationPolity" aria-label="Filter illustrated locations by empire" style="padding:6px 8px;background:#150f0b;border:1px solid var(--border-hairline);border-radius:4px;font-size:12px;color:var(--ink)">
             <option value="all" ${locPolity === 'all' ? 'selected' : ''}>All Empires &amp; Realms</option>
             ${locBrowser.polities.map(p => `<option value="${esc(p.id)}" ${locPolity === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
           </select>
@@ -1238,7 +1238,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <div class="kv-row"><span>Constitutional Core</span><strong>10 Cards (Precedence Tier 1)</strong></div>
         <div class="kv-row"><span>Extended Survey Archive</span><strong style="color:var(--gold-bright)">${storyCardBridge.extendedCount || 1000} Cards Indexed</strong></div>
         <div style="margin:8px 0">
-          <input id="cardSearchInput" type="search" value="${esc(cardQuery)}" placeholder="Search 1,000 Story Cards (e.g., P-001, G-01, Rovan, Blackfen, Pillar)…" aria-label="Search 1,000 story cards" style="width:100%;padding:7px 9px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
+          <input id="cardSearchInput" type="search" value="${esc(cardQuery)}" placeholder="Search 1,000 Story Cards (e.g., P-001, G-01, Rovan, Blackfen, Pillar)…" aria-label="Search 1,000 story cards" style="width:100%;padding:7px 9px;background:#150f0b;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
         </div>
         <div class="action-row" style="margin-top:0;margin-bottom:8px">
           ${Object.entries(STORY_CARD_CATEGORY_LABELS).map(([catId, label]) => `
@@ -1268,7 +1268,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       <div class="drawer-section">
         <h3>10 Verified Constitutional Core Story Cards</h3>
         ${STORY_CARDS.map(c => `
-          <div style="padding:8px;background:#10141c;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:6px">
+          <div style="padding:8px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:6px">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
               <strong style="color:var(--gold-bright);font-size:12px">#${c.id}. ${esc(c.title)}</strong>
               <button type="button" class="rp-mini-btn" data-action="read-text" data-label="Story Card #${c.id}" data-read-text="${esc(`${c.title}. ${c.evidenceTag}. ${c.summary}`)}" aria-label="Read core card aloud">🔊 Read</button>
@@ -1324,7 +1324,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>Saved Chronicles (${saveList.length})</h3>
         ${saveList.length
           ? saveList.map(rec => `
-              <div data-testid="save-card" data-slot-id="${esc(rec.slotId)}" style="padding:10px;background:#10141c;border:1px solid var(--border-hairline);border-radius:6px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px">
+              <div data-testid="save-card" data-slot-id="${esc(rec.slotId)}" style="padding:10px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:6px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
                   <div>
                     <strong style="display:block;font-size:12.5px;color:var(--gold-bright)">${esc(rec.label || rec.slotId)}</strong>

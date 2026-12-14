@@ -8,15 +8,10 @@
  *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
  */
 
-const CACHE_VERSION = 'bw-artisan-v6.10.0';
+const CACHE_VERSION = 'bw-artisan-v6.11.0';
 const PRECACHE_URLS = [
   './game.html',
   './assets/fonts/typography.css',
-  './assets/fonts/cinzel/cinzel-normal-600-700.woff2',
-  './assets/fonts/source-serif-4/source-serif-4-normal-400-700.woff2',
-  './assets/fonts/source-serif-4/source-serif-4-italic-400-600.woff2',
-  './assets/fonts/source-sans-3/source-sans-3-normal-400-700.woff2',
-  './assets/fonts/jetbrains-mono/jetbrains-mono-normal-400-700.woff2',
   './game/game.css',
   './game/artisan-theme.css',
   './manifest.webmanifest',
