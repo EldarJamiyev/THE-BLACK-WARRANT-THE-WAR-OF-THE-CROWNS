@@ -28,12 +28,14 @@ function runWorkerTask(task, params) {
 
 test('Phase 2.2B Section 1.5: Long-horizon 5-year remaining-campaign save/load continuations (Days 90, 360, 720 -> 1,800)', async () => {
   const t0 = Date.now();
-  const bundlePath = getPhase22bReportPath('phase-2-2b-long-continuations-bundle.json');
+  const reportPath = getPhase22bReportPath();
   assert.ok(
-    fs.existsSync(bundlePath),
-    `Expected checkpoint bundle at ${bundlePath}; run tests/phase-2-2b-multiyear-audit.test.mjs first.`
+    fs.existsSync(reportPath),
+    `Expected shared Phase 2.2B report at ${reportPath}; run tests/phase-2-2b-multiyear-audit.test.mjs first.`
   );
-  const bundle = JSON.parse(fs.readFileSync(bundlePath, 'utf8'));
+  const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+  const bundle = report.longHorizonContinuationBundle;
+  assert.ok(bundle, 'The multiyear audit must persist its long-horizon continuation inputs.');
   assert.equal(bundle.campaignDays, CAMPAIGN_DAYS);
   assert.equal(bundle.tasks.length, 3);
 
@@ -52,9 +54,8 @@ test('Phase 2.2B Section 1.5: Long-horizon 5-year remaining-campaign save/load c
   }
 
   // Merge verified long-horizon continuations directly into the unified Phase 2.2B JSON audit report
-  const reportPath = getPhase22bReportPath();
-  if (fs.existsSync(reportPath)) {
-    const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+  delete report.longHorizonContinuationBundle;
+  {
     const existing = Array.isArray(report.remainingCampaignContinuations) ? report.remainingCampaignContinuations : [];
     const byKey = new Map();
     for (const r of [...longResults, ...existing]) {
