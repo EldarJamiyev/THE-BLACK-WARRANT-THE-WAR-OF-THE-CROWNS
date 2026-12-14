@@ -30,6 +30,7 @@ import {
   getCharacterById,
   getSettlementById
 } from '../selectors/world-intelligence.js';
+import { AUTHORED_EVENT_EXPANSION } from '../authored-event-expansion.js';
 
 function entityLinkButton(ref, label) {
   if (!ref || !ref.id) return esc(label);
@@ -184,6 +185,61 @@ export function buildCrownCrisisLedgerModel(sim) {
       actionHistory: history.map(item => ({ actionType: String(item.actionType || ""), day: Number(item.day || 0) }))
     };
   });
+  const campaignDay = Math.max(1, Number(s.meta?.totalDaysElapsed || 0) + 1);
+  const diplomaticChainId = "aurevannis_customs_passage";
+  const diplomaticChainOutcomes = politicsState.authoredEventOutcomes?.[diplomaticChainId] || {};
+  const activeDilemma = politicsState.activeDilemma || null;
+  const diplomaticSequence = AUTHORED_EVENT_EXPANSION
+    .filter(event => event.chainId === diplomaticChainId)
+    .sort((a, b) => a.stage - b.stage)
+    .map(event => {
+      const outcome = diplomaticChainOutcomes[String(event.stage)] || null;
+      const previousOutcome = event.stage > 1
+        ? diplomaticChainOutcomes[String(event.stage - 1)] || null
+        : null;
+      const active = activeDilemma?.id === event.id;
+      const prerequisitesSatisfied = !Array.isArray(event.requiresFlag)
+        || event.requiresFlag.some(flag => Boolean(politicsState.storyFlags?.[flag]));
+      let status;
+      let tone;
+      if (outcome) {
+        status = "Resolved · Day " + (Number(outcome.day) || "recorded");
+        tone = "low";
+      } else if (active) {
+        status = "Decision awaiting";
+        tone = "high";
+      } else if (event.stage > 1 && !previousOutcome) {
+        status = "Locked · stage " + (event.stage - 1) + " required";
+        tone = "med";
+      } else if (campaignDay < event.minDay) {
+        status = "Opens on Day " + event.minDay;
+        tone = "med";
+      } else if (!prerequisitesSatisfied) {
+        status = "Awaiting recorded prerequisite";
+        tone = "med";
+      } else {
+        status = "Eligible in authored dilemma queue";
+        tone = "low";
+      }
+      return {
+        id: event.id,
+        stage: event.stage,
+        title: event.title,
+        summary: active ? String(activeDilemma.summary || event.summary) : event.summary,
+        minDay: event.minDay,
+        status,
+        tone,
+        active,
+        resolved: Boolean(outcome),
+        previousChoiceLabel: previousOutcome?.choiceLabel ? String(previousOutcome.choiceLabel) : null,
+        resolvedChoiceLabel: outcome?.choiceLabel ? String(outcome.choiceLabel) : null,
+        resolvedDay: Number(outcome?.day) || null,
+        choices: event.choices.map(choice => ({ id: String(choice.id), label: String(choice.label) })),
+        activeChoices: active && Array.isArray(activeDilemma.choices)
+          ? activeDilemma.choices.map(choice => ({ id: String(choice.id), label: String(choice.label) }))
+          : []
+      };
+    });
   const ending = s.meta?.ending || null;
   const resolvedDecisions = (Array.isArray(s.eventEcosystem?.history) ? s.eventEcosystem.history : [])
     .filter(entry => entry && entry.status === "resolved" && entry.choiceId)
@@ -285,10 +341,11 @@ export function buildCrownCrisisLedgerModel(sim) {
   ];
 
   return {
-    campaignDay: Math.max(1, Number(s.meta?.totalDaysElapsed || 0) + 1),
+    campaignDay,
     tracks,
     resolvedDecisions,
     autonomousHousehold,
+    diplomaticSequence,
     currentEnding: ending ? String(ending.title || ending.id || "Ending recorded") : null
   };
 }
@@ -327,6 +384,31 @@ function renderCrownCrisisLedgerHTML(sim) {
     '</article>';
   }).join("");
 
+  const diplomaticSequenceHtml = model.diplomaticSequence.map(stage => {
+    const severityClass = stage.tone === "high" ? "high" : stage.tone === "med" ? "med" : "";
+    const statusLine = stage.resolvedChoiceLabel
+      ? "Recorded decision: " + stage.resolvedChoiceLabel
+      : (stage.previousChoiceLabel ? "Previous-stage decision: " + stage.previousChoiceLabel : "No prior-stage decision is recorded.");
+    const choices = stage.choices.map(choice =>
+      '<li data-choice-id="' + esc(choice.id) + '">' + esc(choice.label) + '</li>'
+    ).join("");
+    const activeNotice = stage.active
+      ? '<div class="intel-row-sub"><strong>Live decision:</strong> This stage is the active dilemma. Resolve it through the existing Royal Dilemma interface; the ledger does not create a second choice path.</div>'
+      : "";
+    return '<article class="intel-row-item" data-testid="aurevannis-chain-stage-' + stage.stage + '">' +
+      '<div class="intel-row-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+        '<strong>Stage ' + stage.stage + '. ' + esc(stage.title) + '</strong>' +
+        '<span class="intel-severity ' + severityClass + '">' + esc(stage.status) + '</span>' +
+      '</div>' +
+      '<div class="intel-row-sub">' + esc(stage.summary) + '</div>' +
+      '<div class="intel-row-sub">' + esc(statusLine) + '</div>' +
+      activeNotice +
+      '<details class="intel-collapsible"><summary><span>Recorded authored choices</span><span class="intel-meta-inline">' + stage.choices.length + ' choices</span></summary>' +
+        '<div class="intel-collapsible-body"><ol>' + choices + '</ol></div>' +
+      '</details>' +
+    '</article>';
+  }).join("");
+
   const householdActionsHtml = model.autonomousHousehold.map(person => {
     const status = person.lastAction
       ? "Day " + person.lastActionDay + " · " + person.lastAction
@@ -359,6 +441,10 @@ function renderCrownCrisisLedgerHTML(sim) {
     '</div>' +
     '<p class="intel-note">Seven connected situation tracks, not seven mandatory missions. Status is calculated from the live simulation and existing evidence; this ledger does not invent quests, complete objectives, or preselect an ending.</p>' +
     trackHtml +
+    '<details class="intel-collapsible" open>' +
+      '<summary><span>Aurevannis Customs Passage · Darius Varkhan</span><span class="intel-meta-inline">Existing three-stage diplomatic arc · ' + model.diplomaticSequence.filter(stage => stage.resolved).length + ' / 3 resolved</span></summary>' +
+      '<div class="intel-collapsible-body">' + diplomaticSequenceHtml + '</div>' +
+    '</details>' +
     '<details class="intel-collapsible" open>' +
       '<summary><span>Independent House &amp; Command Actions</span><span class="intel-meta-inline">Actual autonomous-agent records</span></summary>' +
       '<div class="intel-collapsible-body">' + householdActionsHtml + '</div>' +
