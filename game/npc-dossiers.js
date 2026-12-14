@@ -441,7 +441,7 @@ export const VOICE_PROFILES = Object.freeze({
   elsbeth_goldmere: {
     toneTag: 'The Barbed Harvest Countess',
     pitchHz: 184,
-    voice: 'Razor-sharp in speech, theatrical in wit and ruthless in pragmatism. Her jokes are a performance and a blade: she can flatter a crown, puncture a duke and expose a bad bargain in the same breath. She thinks in harvest margins, convoy risk, road access and the real price of promises. She is not a generic schemer or a merchant caricature; Goldmere\'s security and prosperity are her responsibilities, and any loyalty she offers must survive arithmetic.',
+    voice: 'Razor-sharp in speech, theatrical in wit, and defined by ruthless pragmatism. Her jokes are a performance and a blade: she can flatter a crown, puncture a duke and expose a bad bargain in the same breath. She thinks in harvest margins, convoy risk, road access and the real price of promises. She is not a generic schemer or a merchant caricature; Goldmere\'s security and prosperity are her responsibilities, and any loyalty she offers must survive arithmetic.',
     vocabulary: 'harvest weighhouse, barges, barley, convoy security, Goldmere, price, margin, Elector vote',
     openerAction: '*clicks shut a brass sample-case filled with golden northern barley, then opens Goldmere\'s freight tariff sheet like a theatre curtain*',
     openerLine: 'Your Majesty has a crown, Your Grace has an army, and I have the wagons. Which of you intends to make the road safe before the harvest spoils?',
