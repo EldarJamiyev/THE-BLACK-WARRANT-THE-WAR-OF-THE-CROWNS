@@ -3265,15 +3265,20 @@ export class GameSimulation {
     const storedDomains = this.state.meta.lastDomainFingerprints;
     const storedChecksum = this.state.meta.lastDailyChecksum;
     const storedDomainChecksum = computeDailyChecksumFromDomainFingerprints(storedDomains);
+    const domainsMatchLiveState = storedDomainChecksum !== null
+      && Object.keys(loadedFp.domains).every(key => storedDomains[key] === loadedFp.domains[key]);
+    const isDailyBoundary = Number(this.state.clock?.hour) === 0;
 
-    if (storedDomainChecksum === null) {
-      // Missing, malformed, incomplete or invalid domain metadata: rebuild a
-      // coherent checkpoint set from the now-hydrated state.
+    if (storedDomainChecksum === null || (isDailyBoundary && !domainsMatchLiveState)) {
+      // Missing/malformed diagnostics are rebuilt. At the daily boundary the
+      // stored domain hashes must also match the just-completed daily state;
+      // away from the boundary, an older but coherent daily checkpoint is valid.
       this.state.meta.lastDomainFingerprints = loadedFp.domains;
       this.state.meta.lastDailyChecksum = loadedFp.checksum8;
     } else if (!/^[0-9a-f]{8}$/i.test(String(storedChecksum || ''))
         || storedChecksum !== storedDomainChecksum) {
-      // Domain hashes are well-formed; repair only their stale aggregate checksum.
+      // Domain hashes are well-formed and valid for their checkpoint; repair
+      // only the stale aggregate checksum.
       this.state.meta.lastDailyChecksum = storedDomainChecksum;
     }
 
