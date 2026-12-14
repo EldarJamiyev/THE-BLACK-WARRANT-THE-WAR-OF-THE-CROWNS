@@ -72,6 +72,7 @@ This document converts the character programme into a connected narrative archit
 5. Show Cassian's intelligence work interacting with household trust without prewriting a betrayal.
 6. Establish the Regency Writ and Command Continuity Charter through a scene where their limits matter.
 7. Carry the effect of a decision into a later relationship scene.
+8. Preserve the already-canonical Cassian–Severic Nhal compromise: Aliya may have reasons to question or audit household contacts, but she must not be given knowledge of Cassian's concealed disclosures without an established evidence path.
 
 **Continuity:** marriage at age 31 remains fixed. Aliya retains her own name, agency and lawful remit.
 
