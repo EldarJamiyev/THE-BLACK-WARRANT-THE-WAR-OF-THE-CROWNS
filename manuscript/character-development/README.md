@@ -52,6 +52,10 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 - The Black Banner is elite and finite. The Domain's security force, reservists, Garam Imperial Army and Black Banner remain distinct institutions.
 - No character receives information merely because the reader has seen it. Knowledge must travel through a credible witness, record, message, observation or inference.
 
+## Completed manuscript work
+
+- [Aliya Jamiyeva — The Rose Against the Black Stone](./chapters/01-aliya-the-rose-against-the-black-stone.md): independent third-person-limited chapter, 10,029 whitespace-separated words. Its count and register entry are checked by `scripts/validate-character-chapters.mjs` during build/test.
+
 ## Programme sequence
 
 ### Workstream A — Garamov family
