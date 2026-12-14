@@ -4,6 +4,7 @@ import { GameSimulation } from '../game/engine-core.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue } from '../game/gemini-bridge.js';
 import { CHARACTER_LITERARY_PROFILE_IDS, getCharacterLiteraryProfile, formatCharacterLiteraryGuidance } from '../game/character-literary-canon.js';
+import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js';
 
 test('literary profiles cover the named principal and major cast with explicit canon boundaries', () => {
   assert.ok(CHARACTER_LITERARY_PROFILE_IDS.length >= 15);
@@ -59,4 +60,14 @@ test('Cassian literary guidance does not leak protected operational facts', () =
   assert.ok(packet.speaker.literaryProfile);
   assert.match(packet.speaker.coreSecret, /REDACTED/);
   assert.ok(!JSON.stringify(packet.speaker.literaryProfile).includes('Severic Nhal held'));
+});
+
+test('character dossier renders the selected character literary tensions and independent aims', () => {
+  const sim = new GameSimulation({ seed: 20261216 });
+  const html = renderCharacterDossierModalHTML(sim, 'aliya_jamiyeva');
+  const profile = getCharacterLiteraryProfile('aliya_jamiyeva');
+  assert.match(html, /data-testid="dossier-literary-profile"/);
+  assert.ok(html.includes(profile.centralTensions[0]));
+  assert.ok(html.includes(profile.independentAims[0]));
+  assert.ok(!html.includes('cassian_garamov'), 'The dossier must render only the selected character’s profile');
 });
