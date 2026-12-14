@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { GameSimulation } from '../game/engine-core.js';
-import { computeAuthoritativeStateFingerprint } from '../game/living-realm.js';
+import {
+  computeAuthoritativeStateFingerprint,
+  computeDailyChecksumFromDomainFingerprints
+} from '../game/living-realm.js';
 
 function rawOneDaySnapshot() {
   const simulation = new GameSimulation({ seed: 424242 });
@@ -17,36 +20,40 @@ function restore(snapshot) {
 }
 
 function normalizedSnapshot() {
-  // Import once to apply the same schema hydration and reconciliation used by
-  // a real load. Metadata produced from this normalized live state is valid.
+  // Apply actual schema hydration once so the fixture starts with a coherent
+  // six-domain checkpoint pair in the same form used by a real loaded save.
   const firstLoad = restore(rawOneDaySnapshot());
   return JSON.parse(firstLoad.exportSnapshot());
 }
 
-test('Snapshot import preserves valid checksum and domain diagnostics on normalized save state', () => {
+test('Snapshot import preserves a coherent valid daily checksum/domain checkpoint pair', () => {
   const snapshot = normalizedSnapshot();
   const storedChecksum = snapshot.meta.lastDailyChecksum;
   const storedDomains = structuredClone(snapshot.meta.lastDomainFingerprints);
 
+  // Move the campaign away from the daily boundary. The saved diagnostic pair
+  // remains the last daily checkpoint and must not be replaced by a live-state hash.
+  snapshot.clock.hour = (snapshot.clock.hour + 5) % 24;
   const restored = restore(snapshot);
+
+  assert.equal(computeDailyChecksumFromDomainFingerprints(storedDomains), storedChecksum);
   assert.equal(restored.state.meta.lastDailyChecksum, storedChecksum);
   assert.deepEqual(restored.state.meta.lastDomainFingerprints, storedDomains);
 });
 
-test('Snapshot import repairs a stale daily checksum without rewriting valid domain fingerprints', () => {
+test('Snapshot import repairs a stale daily aggregate checksum from valid stored domain hashes', () => {
   const snapshot = normalizedSnapshot();
   const storedDomains = structuredClone(snapshot.meta.lastDomainFingerprints);
-  snapshot.meta.lastDailyChecksum = 'stale-checksum';
+  const expectedChecksum = computeDailyChecksumFromDomainFingerprints(storedDomains);
+  snapshot.meta.lastDailyChecksum = '00000000';
 
   const restored = restore(snapshot);
-  const expected = computeAuthoritativeStateFingerprint(restored.state);
-  assert.equal(restored.state.meta.lastDailyChecksum, expected.checksum8);
+  assert.equal(restored.state.meta.lastDailyChecksum, expectedChecksum);
   assert.deepEqual(restored.state.meta.lastDomainFingerprints, storedDomains);
 });
 
-test('Snapshot import repairs stale domain fingerprints without rewriting a valid checksum', () => {
+test('Snapshot import repairs malformed/stale domain fingerprints and rebuilds a coherent pair', () => {
   const snapshot = normalizedSnapshot();
-  const storedChecksum = snapshot.meta.lastDailyChecksum;
   snapshot.meta.lastDomainFingerprints = {
     ...snapshot.meta.lastDomainFingerprints,
     economy: 'stale-domain-fingerprint'
@@ -54,8 +61,12 @@ test('Snapshot import repairs stale domain fingerprints without rewriting a vali
 
   const restored = restore(snapshot);
   const expected = computeAuthoritativeStateFingerprint(restored.state);
-  assert.equal(restored.state.meta.lastDailyChecksum, storedChecksum);
   assert.deepEqual(restored.state.meta.lastDomainFingerprints, expected.domains);
+  assert.equal(restored.state.meta.lastDailyChecksum, expected.checksum8);
+  assert.equal(
+    computeDailyChecksumFromDomainFingerprints(restored.state.meta.lastDomainFingerprints),
+    restored.state.meta.lastDailyChecksum
+  );
 });
 
 test('Snapshot import reconstructs absent diagnostic metadata after migration and reconciliation', () => {
@@ -67,4 +78,8 @@ test('Snapshot import reconstructs absent diagnostic metadata after migration an
   const expected = computeAuthoritativeStateFingerprint(restored.state);
   assert.equal(restored.state.meta.lastDailyChecksum, expected.checksum8);
   assert.deepEqual(restored.state.meta.lastDomainFingerprints, expected.domains);
+  assert.equal(
+    computeDailyChecksumFromDomainFingerprints(restored.state.meta.lastDomainFingerprints),
+    restored.state.meta.lastDailyChecksum
+  );
 });
