@@ -120,7 +120,7 @@ test('Chronicle HTML export includes campaign sections and escapes untrusted jou
   assert.ok(!html.includes('<script>alert("not executable")</script>'));
 });
 
-test('Campaign snapshot export remains parseable and deterministic regardless of object insertion order', () => {
+test('Campaign snapshot export preserves saved property order and remains parseable', () => {
   const first = new GameSimulation({ seed: 919191 });
   const second = new GameSimulation({ seed: 919191 });
   first.state.meta.serializationOrderProbe = { zeta: 2, alpha: 1 };
@@ -128,6 +128,12 @@ test('Campaign snapshot export remains parseable and deterministic regardless of
 
   const firstSnapshot = first.exportSnapshot();
   const secondSnapshot = second.exportSnapshot();
-  assert.equal(firstSnapshot, secondSnapshot);
+  const firstProbe = firstSnapshot.indexOf('"serializationOrderProbe":{');
+  const secondProbe = secondSnapshot.indexOf('"serializationOrderProbe":{');
+
+  assert.notEqual(firstSnapshot, secondSnapshot, 'Export must not reorder source state properties');
+  assert.ok(firstSnapshot.indexOf('"zeta":2', firstProbe) < firstSnapshot.indexOf('"alpha":1', firstProbe));
+  assert.ok(secondSnapshot.indexOf('"alpha":1', secondProbe) < secondSnapshot.indexOf('"zeta":2', secondProbe));
   assert.deepEqual(JSON.parse(firstSnapshot), first.state);
+  assert.deepEqual(JSON.parse(secondSnapshot), second.state);
 });
