@@ -69,5 +69,6 @@ test('character dossier renders the selected character literary tensions and ind
   assert.match(html, /data-testid="dossier-literary-profile"/);
   assert.ok(html.includes(profile.centralTensions[0]));
   assert.ok(html.includes(profile.independentAims[0]));
-  assert.ok(!html.includes('cassian_garamov'), 'The dossier must render only the selected character’s profile');
+  const cassianProfile = getCharacterLiteraryProfile('cassian_garamov');
+  assert.ok(!html.includes(cassianProfile.narrativeFunction), 'The dossier must render only the selected character’s literary profile');
 });
