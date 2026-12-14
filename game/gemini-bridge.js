@@ -836,7 +836,18 @@ export function buildCognitivePromptPacket({
       unwillingToReveal: [resolvedChar?.coreSecret, resolvedChar?.redLines].filter(Boolean),
       fears: resolvedChar?.fears || '',
       rivalries: resolvedChar?.rivalries || '',
-      literaryProfile: resolvedChar?.literaryProfile || null,
+      // Only send non-historical writing guidance to the dialogue model. The full
+      // established-anchor and canon-boundary record stays in the authoring/dossier layer.
+      literaryProfile: resolvedChar?.literaryProfile ? {
+        characterId: resolvedChar.literaryProfile.characterId,
+        name: resolvedChar.literaryProfile.name,
+        narrativeFunction: resolvedChar.literaryProfile.narrativeFunction,
+        centralTensions: resolvedChar.literaryProfile.centralTensions.slice(0, 2),
+        independentAims: resolvedChar.literaryProfile.independentAims.slice(0, 2),
+        dramaticQuestions: resolvedChar.literaryProfile.dramaticQuestions.slice(0, 2),
+        privateVoiceLines: resolvedChar.literaryProfile.privateVoiceLines.slice(0, 3),
+        dialogueRules: resolvedChar.literaryProfile.dialogueRules.slice(0, 3)
+      } : null,
       personality: resolvedChar?.personality || {},
       traitVector: agentProfile?.traitVector || null,
       voiceProfile: agentProfile?.voiceProfile || null,
