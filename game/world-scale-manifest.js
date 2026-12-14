@@ -1252,11 +1252,24 @@ export function generateWorldScaleManifest(seed = 8420914) {
     locSupply[i] = cls === LOCATION_CLASS.HABITABLE ? Math.floor(45 + rng() * 110) : cls === LOCATION_CLASS.CORRIDOR ? 35 : 10;
     locUnrest[i] = polityId === 'valedorn' ? Math.floor(18 + rng() * 28) : Math.floor(4 + rng() * 16);
     locWeather[i] = y < 2900 ? (rng() < 0.45 ? 2 : 0) : (rng() < 0.14 ? 1 : 0);
-
-    const cx = Math.min(CHUNKS_X - 1, Math.floor(x / CHUNK_SIZE));
-    const cy = Math.min(CHUNKS_Y - 1, Math.floor(y / CHUNK_SIZE));
-    chunkBuckets[cy * CHUNKS_X + cx].push(i);
   }
+
+  const resolveTerrainIndexFromSlug = (slug, polityId, x, y, elev, moisture) => {
+    const s = String(slug || '').toLowerCase();
+    if (s) {
+      if (s.includes('tundra') || s.includes('glacier') || s.includes('ice') || s.includes('snow')) return 0;
+      if (s.includes('alpine') || s.includes('peak') || s.includes('crag') || s.includes('mountain')) return 1;
+      if (s.includes('highland') || s.includes('pass') || s.includes('ridge') || s.includes('hill') || s.includes('gorge') || s.includes('foothill')) return 2;
+      if (s.includes('marsh') || s.includes('fen') || s.includes('bog') || s.includes('causeway') || s.includes('swamp')) return 4;
+      if (s.includes('forest') || s.includes('wood') || s.includes('timber') || s.includes('grove')) return 5;
+      if (s.includes('river') || s.includes('valley') || s.includes('delta') || s.includes('ford') || s.includes('bridge')) return 6;
+      if (s.includes('steppe') || s.includes('grassland') || s.includes('arid')) return 7;
+      if (s.includes('coast') || s.includes('sea') || s.includes('harbor') || s.includes('port') || s.includes('fjord') || s.includes('island') || s.includes('archipelago')) return 8;
+      if (s.includes('ruin') || s.includes('waste') || s.includes('hollow') || s.includes('ash') || s.includes('barren')) return 9;
+      if (s.includes('plain') || s.includes('farmland') || s.includes('meadow') || s.includes('fertile') || s.includes('heartland')) return 3;
+    }
+    return inferTerrainByPolityId(polityId, x, y, elev, moisture);
+  };
 
   // Embed Tier A Canonical Anchor Settlements into slots 0..119 for deterministic O(1) resolution
   const settlementByLocId = new Map();
@@ -1267,6 +1280,8 @@ export function generateWorldScaleManifest(seed = 8420914) {
   CANON_SETTLEMENTS.forEach((s, idx) => {
     const pIdx = getPolityIndexById(s.polityId);
     const h = expandedWorld.canonicalHierarchyById[s.id];
+    const elev = sampleWorldElevation(s.x, s.y);
+    const moisture = sampleWorldMoisture(s.x, s.y);
     locX[idx] = s.x;
     locY[idx] = s.y;
     locPolity[idx] = pIdx;
@@ -1275,20 +1290,22 @@ export function generateWorldScaleManifest(seed = 8420914) {
       locCounty[idx] = h.countyIndex;
     }
     locClass[idx] = LOCATION_CLASS.HABITABLE;
-    locElevationM[idx] = s.id === 'blackthorne_keep' ? 3240 : s.id === 'rimewatch_fort' ? 4120 : 420;
+    locTerrain[idx] = resolveTerrainIndexFromSlug(s.terrain, s.polityId, s.x, s.y, elev, moisture);
+    locElevationM[idx] = s.id === 'blackthorne_keep'
+      ? 3240
+      : s.id === 'rimewatch_fort'
+        ? 4120
+        : (Number.isFinite(s.elevationM) ? s.elevationM : Math.min(5460, Math.max(15, Math.round(Math.max(0.08, elev) * 5200))));
     locPop[idx] = s.population;
     locDev[idx] = s.tier === 'capital' ? 92 : s.tier === 'city' ? 76 : 58;
     locSupply[idx] = s.tier === 'capital' ? 220 : 150;
+    locUnrest[idx] = s.polityId === 'valedorn' ? 26 : (s.polityId === 'garamov_domain' ? 6 : 12);
+    locWeather[idx] = s.y < 2900 ? 2 : (moisture > 0.65 ? 1 : 0);
     settlementByLocId.set(idx, s);
     locIdBySettlementId.set(s.id, idx);
     const enrichedCanon = expandedWorld.navigableById.get(s.id) || s;
     strategicByLocId.set(idx, enrichedCanon);
     locIdByStrategicId.set(s.id, idx);
-
-    const cx = Math.min(CHUNKS_X - 1, Math.floor(s.x / CHUNK_SIZE));
-    const cy = Math.min(CHUNKS_Y - 1, Math.floor(s.y / CHUNK_SIZE));
-    const bucket = chunkBuckets[cy * CHUNKS_X + cx];
-    if (!bucket.includes(idx)) bucket.push(idx);
   });
 
   // Embed Tier B Deterministic Generated Navigable Strategic Locations into slots 120..120+N-1
@@ -1297,24 +1314,40 @@ export function generateWorldScaleManifest(seed = 8420914) {
     const idx = genBaseSlot + gi;
     if (idx >= TOTAL_LOCATIONS) return;
     const pIdx = getPolityIndexById(g.polityId);
+    const elev = sampleWorldElevation(g.x, g.y);
+    const moisture = sampleWorldMoisture(g.x, g.y);
     locX[idx] = g.x;
     locY[idx] = g.y;
     locPolity[idx] = pIdx;
     locRegion[idx] = g.regionIndex;
     locCounty[idx] = g.countyIndex;
     locClass[idx] = LOCATION_CLASS.HABITABLE;
+    locTerrain[idx] = resolveTerrainIndexFromSlug(g.terrain, g.polityId, g.x, g.y, elev, moisture);
     locElevationM[idx] = g.elevationM;
     locPop[idx] = g.population;
     locDev[idx] = g.tier === 'town' || g.tier === 'port' ? 54 : g.tier === 'fort' || g.tier === 'depot' ? 48 : 34;
     locSupply[idx] = Math.min(255, Math.max(45, Math.round((g.depotCapacityT || 100) * 0.5)));
+    locUnrest[idx] = g.polityId === 'valedorn' ? 24 : (g.polityId === 'garamov_domain' ? 7 : 11);
+    locWeather[idx] = g.y < 2900 ? 2 : (moisture > 0.65 ? 1 : 0);
     strategicByLocId.set(idx, g);
     locIdByStrategicId.set(g.id, idx);
-
-    const cx = Math.min(CHUNKS_X - 1, Math.floor(g.x / CHUNK_SIZE));
-    const cy = Math.min(CHUNKS_Y - 1, Math.floor(g.y / CHUNK_SIZE));
-    const bucket = chunkBuckets[cy * CHUNKS_X + cx];
-    if (!bucket.includes(idx)) bucket.push(idx);
   });
+
+  // Rebuild all 512 spatial chunk buckets strictly from final coordinates and recount final location classes
+  habCount = 0;
+  corCount = 0;
+  impCount = 0;
+  watCount = 0;
+  for (let i = 0; i < TOTAL_LOCATIONS; i++) {
+    const cx = Math.min(CHUNKS_X - 1, Math.max(0, Math.floor(locX[i] / CHUNK_SIZE)));
+    const cy = Math.min(CHUNKS_Y - 1, Math.max(0, Math.floor(locY[i] / CHUNK_SIZE)));
+    chunkBuckets[cy * CHUNKS_X + cx].push(i);
+    const cls = locClass[i];
+    if (cls === LOCATION_CLASS.HABITABLE) habCount++;
+    else if (cls === LOCATION_CLASS.CORRIDOR) corCount++;
+    else if (cls === LOCATION_CLASS.IMPASSABLE) impCount++;
+    else watCount++;
+  }
 
   const chunks = chunkBuckets.map(arr => Uint32Array.from(arr));
   const garamovSurvey = buildGaramovSurveyPerimeter();

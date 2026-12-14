@@ -195,10 +195,16 @@ export const CAMPAIGN_ENDINGS = Object.freeze([
 
 export class GameSimulation {
   constructor(options = {}) {
-    this.seed = options.seed || 8420914;
+    const opts = (typeof options === 'number' && Number.isFinite(options))
+      ? { seed: options }
+      : (options && typeof options === 'object' ? options : {});
+    const rawSeed = opts.seed;
+    this.seed = (rawSeed !== undefined && rawSeed !== null && rawSeed !== '' && Number.isFinite(Number(rawSeed)))
+      ? Number(rawSeed)
+      : 8420914;
     this._rngCalls = 0;
     this._initSeededRng(this.seed, 0);
-    this.graph = options.graph || new ProvinceGraph();
+    this.graph = opts.graph || new ProvinceGraph();
     this.commandQueue = [];
     this._commandSeq = 0;
     this.commandResults = new Map();
@@ -218,7 +224,7 @@ export class GameSimulation {
     };
     this.listeners = new Set();
 
-    this.state = this.createInitialState(options);
+    this.state = this.createInitialState(opts);
   }
 
   markDirty(mask = DIRTY_ALL) {
@@ -242,7 +248,9 @@ export class GameSimulation {
   }
 
   _initSeededRng(seed, fastForwardCalls = 0) {
-    this.seed = Number(seed) || 8420914;
+    this.seed = (seed !== undefined && seed !== null && seed !== '' && Number.isFinite(Number(seed)))
+      ? Number(seed)
+      : 8420914;
     const base = createSeededRng(this.seed);
     const skip = Math.max(0, Math.floor(Number(fastForwardCalls) || 0));
     for (let i = 0; i < skip; i++) base();

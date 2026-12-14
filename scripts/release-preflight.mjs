@@ -72,8 +72,8 @@ try {
   if (envTracked.length === 0) pass(`Secrets hygiene: zero .env secret files tracked in ${sourceLabel}.`);
   else fail(`Tracked .env secret file found: ${envTracked.join(', ')}`);
 
-  const secretRe = /(?:hf_|sk-or-|gsk_|fal_sk_|r8_|pixl_|AIza|AQ\.)[A-Za-z0-9_-]{12,}/g;
-  const testMockAllowRe = /(?:legacy-leaked-token|testplaceholder|dummy|example|fake)/i;
+  const secretRe = /\b(?:(?:hf_|sk-or-|gsk_|fal_sk_|r8_|pixl_|AIza|AQ\.)[A-Za-z0-9_-]{12,}|(?:sk-[A-Za-z0-9_-]{16,}|sk_[A-Za-z0-9_-]{16,}))/g;
+  const testMockAllowRe = /(?:legacy-leaked-token|test-session-only|testplaceholder|dummy|example|fake|mock[-_]?key)/i;
   const leaked = [];
   for (const f of tracked.filter(x => /\.(js|mjs|json|html|css|md|py|yml)$/.test(x))) {
     if (!fs.existsSync(f)) continue;
@@ -86,6 +86,16 @@ try {
   }
   if (leaked.length === 0) pass(`Secrets scanner: zero credential patterns found across all ${sourceLabel} source files.`);
   else fail(`Potential secret pattern found in: ${leaked.join(', ')}`);
+
+  if (fs.existsSync('index.html')) {
+    const idxHtml = fs.readFileSync('index.html', 'utf8');
+    const ogMatch = idxHtml.match(/<meta\s+property=["']og:description["']\s+content=["']([^"']+)["']/i);
+    if (ogMatch && /1,010\s+Story\s+Cards/i.test(ogMatch[1])) {
+      pass('Landing page OpenGraph metadata matches authoritative 1,010 Story Cards archive.');
+    } else {
+      fail('Landing page index.html og:description is stale or missing "1,010 Story Cards".');
+    }
+  }
 } catch (err) {
   fail(`Hygiene inspection failed: ${err.message}`);
 }

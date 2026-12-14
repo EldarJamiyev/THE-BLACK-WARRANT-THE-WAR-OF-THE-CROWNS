@@ -88,49 +88,213 @@ const MIME = {
   '.woff2': 'font/woff2'
 };
 
-// Sliding-window rate limiter (20 req/min per IP)
+// Bounded sliding-window rate limiter with stale-key eviction & max tracked client cap
+const MAX_RATE_BUCKETS = 2048;
 const rateBuckets = new Map();
-function allowRateLimit(ip, limit = 20, windowMs = 60000) {
-  const now = Date.now();
-  const list = (rateBuckets.get(ip) || []).filter(ts => now - ts < windowMs);
+
+function pruneRateMap(buckets, now, windowMs, maxSize = MAX_RATE_BUCKETS) {
+  for (const [key, timestamps] of buckets) {
+    const active = timestamps.filter(ts => now - ts < windowMs);
+    if (active.length === 0) {
+      buckets.delete(key);
+    } else if (active.length !== timestamps.length) {
+      buckets.set(key, active);
+    }
+  }
+  while (buckets.size > maxSize) {
+    const oldestKey = buckets.keys().next().value;
+    if (oldestKey === undefined) break;
+    buckets.delete(oldestKey);
+  }
+}
+
+function allowRateLimitInBucket(buckets, ip, limit = 20, windowMs = 60000, now = Date.now(), maxSize = MAX_RATE_BUCKETS) {
+  const key = String(ip || 'local').slice(0, 128);
+  if (buckets.size >= Math.max(64, Math.floor(maxSize * 0.75))) {
+    pruneRateMap(buckets, now, windowMs, maxSize);
+  }
+  const existing = buckets.get(key);
+  const list = existing ? existing.filter(ts => now - ts < windowMs) : [];
   if (list.length >= limit) {
-    rateBuckets.set(ip, list);
+    buckets.delete(key);
+    buckets.set(key, list);
     return false;
   }
   list.push(now);
-  rateBuckets.set(ip, list);
+  // Refresh insertion order for LRU eviction and enforce strict bucket ceiling
+  buckets.delete(key);
+  buckets.set(key, list);
+  if (buckets.size > maxSize) {
+    pruneRateMap(buckets, now, windowMs, maxSize);
+  }
   return true;
 }
 
+function allowRateLimit(ip, limit = 20, windowMs = 60000, now = Date.now(), maxSize = MAX_RATE_BUCKETS) {
+  return allowRateLimitInBucket(rateBuckets, ip, limit, windowMs, now, maxSize);
+}
+
+const ROOT_REALPATH = fs.realpathSync(__dirname);
+
+const PUBLIC_ROOT_FILES = new Set([
+  'game.html',
+  'index.html',
+  'black_warrant_fandom_ultimate.html',
+  'sw.js',
+  'manifest.webmanifest',
+  'adventure-USN2mtkSgpdm-story-cards-548.json',
+  'archive-experience.js',
+  'chronicle-tools.js',
+  'chronicle-tools.css',
+  'world-map.js',
+  'world-map.css',
+  'favicon.ico',
+  'ELDAR_GARAMOV_CANON.md',
+  'WORLD_ATLAS_SEVEN_EMPIRES.md',
+  'The_Black_Warrant_The_War_of_the_Crowns.docx'
+]);
+
+const PUBLIC_ROOT_DIRS = new Set([
+  'game',
+  'assets',
+  'public',
+  'manuscript',
+  'docs'
+]);
+
+function isPublicRelativePath(relPosix) {
+  if (!relPosix || relPosix === '.' || relPosix.startsWith('/') || relPosix.includes('\0')) return false;
+  const segments = relPosix.split('/');
+  for (const seg of segments) {
+    if (!seg || seg === '.' || seg === '..' || seg.startsWith('.')) {
+      return false;
+    }
+  }
+  if (segments.length === 1) {
+    return PUBLIC_ROOT_FILES.has(segments[0]);
+  }
+  return PUBLIC_ROOT_DIRS.has(segments[0]);
+}
+
 function safeResolve(urlPath) {
-  const clean = decodeURIComponent(urlPath.split('?')[0]);
+  if (typeof urlPath !== 'string' || !urlPath) {
+    return { ok: false, status: 400, filePath: null, reason: 'Bad Request' };
+  }
+  const rawPathname = urlPath.split(/[?#]/)[0];
+  let clean;
+  try {
+    clean = decodeURIComponent(rawPathname);
+  } catch {
+    return { ok: false, status: 400, filePath: null, reason: 'Malformed URL encoding' };
+  }
+  if (clean.includes('\0') || clean.includes('\\') || /[\x00-\x1f\x7f]/.test(clean)) {
+    return { ok: false, status: 400, filePath: null, reason: 'Invalid request path' };
+  }
   const target = clean === '/' ? '/game.html' : clean;
-  const resolved = path.resolve(__dirname, '.' + target);
-  if (!resolved.startsWith(__dirname)) return null;
-  return resolved;
+  const rawSegments = target.replace(/^\/+/, '').split('/');
+  for (const seg of rawSegments) {
+    if (seg === '..' || seg.startsWith('.')) {
+      return { ok: false, status: 403, filePath: null, reason: 'Forbidden' };
+    }
+  }
+
+  const candidate = path.resolve(ROOT_REALPATH, '.' + (target.startsWith('/') ? target : '/' + target));
+  const relCandidate = path.relative(ROOT_REALPATH, candidate);
+  if (!relCandidate || relCandidate === '..' || relCandidate.startsWith('..' + path.sep) || path.isAbsolute(relCandidate)) {
+    return { ok: false, status: 403, filePath: null, reason: 'Forbidden' };
+  }
+  const relPosix = relCandidate.split(path.sep).join('/');
+  if (!isPublicRelativePath(relPosix)) {
+    return { ok: false, status: 403, filePath: null, reason: 'Forbidden' };
+  }
+
+  let realTarget;
+  try {
+    realTarget = fs.realpathSync(candidate);
+  } catch (err) {
+    if (err && (err.code === 'ENOENT' || err.code === 'ENOTDIR')) {
+      return { ok: false, status: 404, filePath: null, reason: 'Not Found' };
+    }
+    return { ok: false, status: 403, filePath: null, reason: 'Forbidden' };
+  }
+
+  const relReal = path.relative(ROOT_REALPATH, realTarget);
+  if (!relReal || relReal === '..' || relReal.startsWith('..' + path.sep) || path.isAbsolute(relReal)) {
+    return { ok: false, status: 403, filePath: null, reason: 'Forbidden' };
+  }
+  const relRealPosix = relReal.split(path.sep).join('/');
+  if (!isPublicRelativePath(relRealPosix)) {
+    return { ok: false, status: 403, filePath: null, reason: 'Forbidden' };
+  }
+
+  return { ok: true, status: 200, filePath: realTarget, reason: 'OK' };
+}
+
+class HttpBodyError extends Error {
+  constructor(message, statusCode = 400) {
+    super(message);
+    this.name = 'HttpBodyError';
+    this.statusCode = statusCode;
+  }
 }
 
 function readJsonBody(req, maxBytes = 131072) {
   return new Promise((resolve, reject) => {
+    let settled = false;
     let total = 0;
     const chunks = [];
+
+    const fail = (err) => {
+      if (settled) return;
+      settled = true;
+      reject(err);
+    };
+
+    const finish = (val) => {
+      if (settled) return;
+      settled = true;
+      resolve(val);
+    };
+
+    const contentLength = Number(req.headers?.['content-length']);
+    if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+      req.resume();
+      fail(new HttpBodyError('Payload too large', 413));
+      return;
+    }
+
     req.on('data', (c) => {
+      if (settled) return;
       total += c.length;
       if (total > maxBytes) {
-        reject(new Error('Payload too large'));
-        req.destroy();
+        chunks.length = 0;
+        req.resume();
+        fail(new HttpBodyError('Payload too large', 413));
         return;
       }
       chunks.push(c);
     });
+    req.on('aborted', () => {
+      chunks.length = 0;
+      fail(new HttpBodyError('Request aborted', 400));
+    });
     req.on('end', () => {
+      if (settled) return;
+      const raw = Buffer.concat(chunks).toString('utf8');
+      if (!raw.trim()) {
+        finish({});
+        return;
+      }
       try {
-        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'));
+        finish(JSON.parse(raw));
       } catch {
-        reject(new Error('Invalid JSON'));
+        fail(new HttpBodyError('Invalid JSON', 400));
       }
     });
-    req.on('error', reject);
+    req.on('error', (err) => {
+      chunks.length = 0;
+      fail(new HttpBodyError(err?.message || 'Request stream error', 400));
+    });
   });
 }
 
@@ -1267,14 +1431,22 @@ function sendStaticCompressedOrRaw(req, res, filePath, stats, ext, baseHeaders) 
   });
 }
 
-const server = http.createServer(async (req, res) => {
+function sendJsonError(res, statusCode, payload, closeConnection = false) {
+  if (res.headersSent || res.writableEnded) return;
+  const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+  if (closeConnection) headers.Connection = 'close';
+  res.writeHead(statusCode, headers);
+  res.end(JSON.stringify(payload));
+}
+
+async function handleHttpRequest(req, res) {
   if (!req.url) {
-    res.writeHead(400);
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Bad Request');
     return;
   }
 
-  const reqPath = req.url.split('?')[0];
+  const reqPath = req.url.split(/[?#]/)[0];
 
   if (req.method === 'GET' && reqPath === '/api/health') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
@@ -1328,8 +1500,8 @@ const server = http.createServer(async (req, res) => {
         grainStoresT: Math.round(sim.state.economy.grainStoresT)
       }));
     } catch (err) {
-      res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ ok: false, error: err.message }));
+      const status = Number(err?.statusCode) || 400;
+      sendJsonError(res, status, { ok: false, error: err?.message || 'Bad Request' }, status === 413);
     }
     return;
   }
@@ -1376,8 +1548,8 @@ const server = http.createServer(async (req, res) => {
           invariantOk: entry.sim.validateInvariants().ok
         }));
       } catch (err) {
-        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ ok: false, error: err.message }));
+        const status = Number(err?.statusCode) || 400;
+        sendJsonError(res, status, { ok: false, error: err?.message || 'Bad Request' }, status === 413);
       }
       return;
     }
@@ -1418,23 +1590,17 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const clientIp = req.socket?.remoteAddress || 'local';
-    const now = Date.now();
-    const list = (ttsRateBuckets.get(clientIp) || []).filter(ts => now - ts < 60000);
-    if (list.length >= 45) {
-      res.writeHead(429, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ error: true, errorMessage: 'TTS rate limit exceeded temporarily.' }));
+    if (!allowRateLimitInBucket(ttsRateBuckets, clientIp, 45, 60000)) {
+      sendJsonError(res, 429, { error: true, errorCode: 429, errorMessage: 'TTS rate limit exceeded temporarily.' });
       return;
     }
-    list.push(now);
-    ttsRateBuckets.set(clientIp, list);
 
     try {
       const body = await readJsonBody(req);
       const out = await synthesizeSpeechWithFailover(body || {});
       if (!out || out.error) {
         const status = Number(out?.errorCode) || 503;
-        res.writeHead(status >= 400 ? status : 503, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ error: true, errorCode: status, errorMessage: out?.errorMessage || 'TTS unavailable' }));
+        sendJsonError(res, status >= 400 ? status : 503, { error: true, errorCode: status, errorMessage: out?.errorMessage || 'TTS unavailable' });
         return;
       }
       res.writeHead(200, {
@@ -1447,8 +1613,8 @@ const server = http.createServer(async (req, res) => {
       });
       res.end(out.buffer);
     } catch (err) {
-      res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ error: true, errorMessage: err.message }));
+      const status = Number(err?.statusCode) || 400;
+      sendJsonError(res, status, { error: true, errorCode: status, errorMessage: err?.message || 'Bad Request' }, status === 413);
     }
     return;
   }
@@ -1591,8 +1757,8 @@ const server = http.createServer(async (req, res) => {
         res.end();
       }
     } catch (err) {
-      res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ error: true, errorCode: 400, errorMessage: err.message, mode: 'LIVE_ERROR' }));
+      const status = Number(err?.statusCode) || 400;
+      sendJsonError(res, status, { error: true, errorCode: status, errorMessage: err?.message || 'Bad Request', mode: 'LIVE_ERROR' }, status === 413);
     }
     return;
   }
@@ -1606,17 +1772,21 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  const filePath = safeResolve(req.url);
-  if (!filePath) {
-    res.writeHead(403);
-    res.end('Forbidden');
+  const resolved = safeResolve(req.url);
+  if (!resolved.ok) {
+    res.writeHead(resolved.status, {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff'
+    });
+    res.end(resolved.reason);
     return;
   }
+  const filePath = resolved.filePath;
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Not Found: ' + req.url);
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
+      res.end('Not Found');
       return;
     }
     const ext = path.extname(filePath).toLowerCase();
@@ -1681,6 +1851,15 @@ const server = http.createServer(async (req, res) => {
       'Cache-Control': CACHEABLE_MEDIA_EXTS.has(ext) ? 'public, max-age=86400' : 'no-cache',
       'X-Content-Type-Options': 'nosniff'
     });
+  });
+}
+
+const server = http.createServer((req, res) => {
+  Promise.resolve(handleHttpRequest(req, res)).catch((err) => {
+    if (!res.headersSent && !res.writableEnded) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
+      res.end('Internal Server Error');
+    }
   });
 });
 
@@ -1751,4 +1930,16 @@ function startCliServer(initialPort = PORT) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   startCliServer(PORT);
 }
-export { server, loadLocalEnv };
+export {
+  server,
+  loadLocalEnv,
+  safeResolve,
+  allowRateLimit,
+  pruneRateMap,
+  readJsonBody,
+  HttpBodyError,
+  rateBuckets,
+  ttsRateBuckets,
+  API_AUTH_TOKEN,
+  MAX_RATE_BUCKETS
+};

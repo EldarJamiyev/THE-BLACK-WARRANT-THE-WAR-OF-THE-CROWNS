@@ -8,7 +8,7 @@
  *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
  */
 
-const CACHE_VERSION = 'bw-artisan-v6.1.0';
+const CACHE_VERSION = 'bw-artisan-v6.2.0';
 const PRECACHE_URLS = [
   './game.html',
   './assets/fonts/typography.css',
@@ -36,12 +36,36 @@ const PRECACHE_URLS = [
   './assets/audio/sfx/shieldwall-clash.mp3'
 ];
 
+function createOfflineUnavailableResponse() {
+  return new Response('Offline asset unavailable.', {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+  });
+}
+
+async function precacheTransactional(cacheName, urls) {
+  const cache = await caches.open(cacheName);
+  try {
+    for (const assetUrl of urls) {
+      const response = await fetch(assetUrl, { cache: 'reload' });
+      if (!response || !response.ok) {
+        throw new Error(`Precache failed for ${assetUrl} (HTTP ${response ? response.status : 'NETWORK_ERROR'})`);
+      }
+      await cache.put(assetUrl, response.clone());
+    }
+  } catch (err) {
+    try {
+      await caches.delete(cacheName);
+    } catch {}
+    throw err;
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+    precacheTransactional(CACHE_VERSION, PRECACHE_URLS)
       .then(() => self.skipWaiting())
-      .catch(() => self.skipWaiting())
   );
 });
 
@@ -73,11 +97,16 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
-            caches.open(CACHE_VERSION).then((c) => c.put(req, copy)).catch(() => {});
+            const writePromise = caches.open(CACHE_VERSION)
+              .then((c) => c.put(req, copy))
+              .catch(() => {});
+            if (typeof event.waitUntil === 'function') {
+              event.waitUntil(writePromise);
+            }
           }
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(() => caches.match(req).then((cached) => cached || createOfflineUnavailableResponse()))
     );
     return;
   }
@@ -85,16 +114,28 @@ self.addEventListener('fetch', (event) => {
   // Stale-While-Revalidate for Pure-2D art, WebP thumbs, seats, battlefields & audio
   event.respondWith(
     caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
+      const revalidatePromise = fetch(req)
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
-            caches.open(CACHE_VERSION).then((c) => c.put(req, copy)).catch(() => {});
+            return caches.open(CACHE_VERSION)
+              .then((c) => c.put(req, copy))
+              .catch(() => {})
+              .then(() => res);
           }
           return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
+        });
+
+      if (cached) {
+        if (typeof event.waitUntil === 'function') {
+          event.waitUntil(revalidatePromise.catch(() => {}));
+        } else {
+          revalidatePromise.catch(() => {});
+        }
+        return cached;
+      }
+
+      return revalidatePromise.catch(() => createOfflineUnavailableResponse());
     })
   );
 });

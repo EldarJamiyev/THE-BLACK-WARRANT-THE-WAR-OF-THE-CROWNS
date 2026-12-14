@@ -3436,7 +3436,7 @@ test('55. Priorities 9 & 10 Save/Load Quota & Parse Failure Handling + Extended 
       throw err;
     }
   };
-  const saveFailRes = await saveGameSlot('slot_1', 'Quota Test', '{"meta":{}}', { storageOverride: quotaMockStorage });
+  const saveFailRes = await saveGameSlot('slot_1', 'Quota Test', '{"meta":{},"economy":{},"logistics":{}}', { storageOverride: quotaMockStorage });
   assert.equal(saveFailRes.ok, false);
   assert.ok(saveFailRes.error.includes('QuotaExceededError'));
 
@@ -6688,8 +6688,9 @@ test('107. Storage Failure & Schema Hardening, 30-Day Forecast Parity & 90-Day L
   }));
   const futureSchemaRes = await loadGameSlot('future_schema', mockStore);
   assert.equal(futureSchemaRes.ok, false);
-  assert.equal(futureSchemaRes.corrupt, true);
-  assert.ok(futureSchemaRes.error.includes('Unsupported save schema version'));
+  assert.equal(futureSchemaRes.corrupt, false);
+  assert.equal(futureSchemaRes.unsupportedSchema, true);
+  assert.match(futureSchemaRes.error, /Unsupported.*save schema version/i);
 
   // 2) 30-day forecast parity against controlled open-season progression (auto-grain off to isolate pure forecast)
   const simFc = new GameSimulation({ seed: 10702 });
@@ -8783,7 +8784,7 @@ test('166. Unified 1,080 Strategic Map Registry, Architectural Sprite Coverage, 
   const { renderLocationDossierPanelHTML } = await import('../game/ui/atlas-overlays.js');
 
   const expanded = getDefaultExpandedWorld();
-  const sim = new GameSimulation(8420914);
+  const sim = new GameSimulation({ seed: 8420914 });
   const fakeCanvas = {
     clientWidth: 1440,
     clientHeight: 900,
@@ -8902,8 +8903,8 @@ test('168. Autonomous 13-Polity Strategic Utility AI: Real State-Driven Decision
   }
 
   // 2. Same seed produces byte-identical strategic decisions and polityActionLog
-  const simA = new GameSimulation(8420914);
-  const simB = new GameSimulation(8420914);
+  const simA = new GameSimulation({ seed: 8420914 });
+  const simB = new GameSimulation({ seed: 8420914 });
   for (let d = 0; d < 12; d++) {
     simA.stepDay(1);
     simB.stepDay(1);
@@ -8942,7 +8943,7 @@ test('168. Autonomous 13-Polity Strategic Utility AI: Real State-Driven Decision
 });
 
 test('169. Living-World Causal/Epistemic Propagation from Great-Power AI, Generated Site Loop & Save/Load Round-Trip', () => {
-  const sim = new GameSimulation(8420914);
+  const sim = new GameSimulation({ seed: 8420914 });
   for (let d = 0; d < 8; d++) sim.stepDay(1);
 
   // 1. Significant polity strategic actions propagate into Living Realm causal DAG & epistemic layer without leaking secrets
@@ -8959,7 +8960,7 @@ test('169. Living-World Causal/Epistemic Propagation from Great-Power AI, Genera
 
   // 3. Save/Load round-trip preserves factionPostures & polityActionLog + backward compatibility with legacy save lacking polityActionLog
   const serialized = sim.exportSnapshot();
-  const restored = new GameSimulation(8420914);
+  const restored = new GameSimulation({ seed: 8420914 });
   restored.loadFromSnapshot(serialized);
   assert.equal(restored.state.politics.polityActionLog.length, sim.state.politics.polityActionLog.length, 'Save/load must preserve polityActionLog');
   assert.equal(restored.state.politics.factionPostures.ashen.activeActionId, sim.state.politics.factionPostures.ashen.activeActionId, 'Save/load must preserve factionPostures');
@@ -8967,7 +8968,7 @@ test('169. Living-World Causal/Epistemic Propagation from Great-Power AI, Genera
   const legacyObj = JSON.parse(serialized);
   delete legacyObj.politics.polityActionLog;
   delete legacyObj.politics.factionPostures;
-  const legacySim = new GameSimulation(8420914);
+  const legacySim = new GameSimulation({ seed: 8420914 });
   legacySim.loadFromSnapshot(JSON.stringify(legacyObj));
   assert.ok(Array.isArray(legacySim.state.politics.polityActionLog), 'Legacy saves missing polityActionLog must hydrate cleanly');
   legacySim.stepDay(1);
@@ -9054,7 +9055,7 @@ test('Eldar Garamov expanded chronology preserves age anchors and unresolved per
 });
 
 test('170. Archetype-Distinct Cognitive Identity, Anti-Flattery Earned Trust, Multi-Turn Promise Recall & Epistemic Privacy', async () => {
-  const sim = new GameSimulation(42170);
+  const sim = new GameSimulation({ seed: 42170 });
   const rp = new RoleplayEngine(sim);
   configureGeminiBridge({ mode: 'offline_local', endpointUrl: '' });
 
@@ -9129,7 +9130,7 @@ test('170. Archetype-Distinct Cognitive Identity, Anti-Flattery Earned Trust, Mu
 });
 
 test('171. Autonomous Character Agency & 13-Polity Strategic Provenance with Cross-System Causality', () => {
-  const sim = new GameSimulation(42171);
+  const sim = new GameSimulation({ seed: 42171 });
   // Advance 14 days so both 13-polity utility AI and staggered 5-day autonomous NPC passes execute
   sim.stepDay(14);
 
@@ -9171,7 +9172,7 @@ test('172. Schema v4 Full Campaign Persistence Round-Trip, Continuation Determin
     removeItem: (k) => { memStoreMap.delete(k); }
   };
 
-  const simA = new GameSimulation(42172);
+  const simA = new GameSimulation({ seed: 42172 });
   const rpA = new RoleplayEngine(simA);
   configureGeminiBridge({ mode: 'offline_local', endpointUrl: '' });
 
@@ -9193,7 +9194,7 @@ test('172. Schema v4 Full Campaign Persistence Round-Trip, Continuation Determin
   assert.equal(loadedSlot.state.meta.schemaVersion, SAVE_SCHEMA_VERSION);
 
   // Reload into a brand-new simulation instance and compare full state
-  const simB = new GameSimulation(99999);
+  const simB = new GameSimulation({ seed: 99999 });
   simB.loadFromSnapshot(loadedSlot.data);
   assert.equal(simB.state.meta.totalDaysElapsed, simA.state.meta.totalDaysElapsed);
   assert.equal(simB.state.politics.polityActionLog.length, simA.state.politics.polityActionLog.length);
@@ -9231,8 +9232,9 @@ test('172. Schema v4 Full Campaign Persistence Round-Trip, Continuation Determin
   }));
   const futureCheck = await loadGameSlot('future_172', mockStorage);
   assert.equal(futureCheck.ok, false);
-  assert.equal(futureCheck.corrupt, true);
-  assert.match(futureCheck.error, /Unsupported save schema version/i);
+  assert.equal(futureCheck.corrupt, false);
+  assert.equal(futureCheck.unsupportedSchema, true);
+  assert.match(futureCheck.error, /Unsupported.*save schema version/i);
 });
 
 test('173. Character Dossier & Parley UI Clarity: Cognitive Identity, Commitments & Decision Provenance', async () => {
@@ -9240,7 +9242,7 @@ test('173. Character Dossier & Parley UI Clarity: Cognitive Identity, Commitment
   const { renderCharacterDossierModalHTML } = await import('../game/ui/character-dossier.js');
   const { renderDialogueStageHTML } = await import('../game/ui-modals.js');
 
-  const sim = new GameSimulation(42173);
+  const sim = new GameSimulation({ seed: 42173 });
   const rp = new RoleplayEngine(sim);
   configureGeminiBridge({ mode: 'offline_local', endpointUrl: '' });
 
@@ -9285,7 +9287,7 @@ test('175. Living World II: Full-Cast 99-Character Life Tiers, Individualized Sc
   const { ALL_COGNITIVE_NPCS, getFullCharacterProfile } = await import('../game/npc-dossiers.js');
   const { evaluateDynamicScheduleForCharacter } = await import('../game/living-realm.js');
 
-  const sim = new GameSimulation(20261212);
+  const sim = new GameSimulation({ seed: 20261212 });
   const lives = sim.state.livingRealm.characterLives;
   assert.ok(lives && typeof lives === 'object', 'characterLives must initialize on campaign creation');
   assert.equal(Object.keys(lives).length, ALL_COGNITIVE_NPCS.length, 'All 99 registered characters must have a life record');
@@ -9328,7 +9330,7 @@ test('175. Living World II: Full-Cast 99-Character Life Tiers, Individualized Sc
 
 test('176. Living World II: Route-Valid Physical Travel, Closed-Frontier Respect & Zero Teleportation', async () => {
   const { initiateCharacterTravel, advanceCharacterTravelDaily } = await import('../game/living-realm.js');
-  const sim = new GameSimulation(20261213);
+  const sim = new GameSimulation({ seed: 20261213 });
 
   // Refuse to autonomously travel Eldar or deceased monarchs
   assert.equal(initiateCharacterTravel(sim.state, sim.graph, 'eldar_garamov', 'valedorn_city').ok, false);
@@ -9367,7 +9369,7 @@ test('177. Living World II: Authentic NPC-to-NPC Social Intelligence, Epistemic 
   const { buildCognitivePromptPacket, synthesizeOfflineDialogue } = await import('../game/gemini-bridge.js');
   const { ALL_COGNITIVE_NPCS } = await import('../game/npc-dossiers.js');
 
-  const sim = new GameSimulation(20261214);
+  const sim = new GameSimulation({ seed: 20261214 });
   for (let d = 0; d < 6; d++) sim.stepDay(1);
 
   const encLog = sim.state.livingRealm.socialEncounterLog || [];
@@ -9416,8 +9418,8 @@ test('178. Living World II: 40-Day Determinism, 90-Day Bounded Soak, Persistence
   const { renderCharacterDossierModalHTML } = await import('../game/ui/character-dossier.js');
 
   // 40-day deterministic parity across two identical seeds
-  const simA = new GameSimulation(919191);
-  const simB = new GameSimulation(919191);
+  const simA = new GameSimulation({ seed: 919191 });
+  const simB = new GameSimulation({ seed: 919191 });
   const tStart = performance.now();
   for (let d = 0; d < 40; d++) {
     simA.stepDay(1);
@@ -9431,7 +9433,7 @@ test('178. Living World II: 40-Day Determinism, 90-Day Bounded Soak, Persistence
 
   // Save/load round-trip preserves characterLives & socialEncounterLog cleanly
   const snapshotJson = simA.exportSnapshot();
-  const restored = new GameSimulation(111111);
+  const restored = new GameSimulation({ seed: 111111 });
   restored.loadFromSnapshot(snapshotJson);
   const diffRestored = diffAuthoritativeStates(simA.state, restored.state);
   assert.equal(diffRestored.identical, true, `Save/load round-trip must preserve 6-domain parity: ${diffRestored.summary}`);
@@ -9465,7 +9467,7 @@ test('179. Governed Living Continent I: 120 Canonical Seats, ~960 Generated Hold
   const { resolveLocationGovernanceProfile } = await import('../game/governed-continent.js');
   const { CANON_SETTLEMENTS } = await import('../game/canon-data.js');
 
-  const sim = new GameSimulation(30179);
+  const sim = new GameSimulation({ seed: 30179 });
   const gc = sim.state.livingRealm.governedContinent;
   assert.ok(gc && typeof gc === 'object', 'governedContinent must initialize on campaign start');
   assert.equal(Object.keys(gc.settlementGovernance).length, CANON_SETTLEMENTS.length, 'All 120 canonical settlements must have governance state');
@@ -9500,7 +9502,7 @@ test('179. Governed Living Continent I: 120 Canonical Seats, ~960 Generated Hold
 test('180. Governed Living Continent II: Autonomous NPC Institutional Influence, County Coupling & Governor Deputization', async () => {
   const { applyNpcCivicDecision, resolveLocationGovernanceProfile } = await import('../game/governed-continent.js');
 
-  const sim = new GameSimulation(30180);
+  const sim = new GameSimulation({ seed: 30180 });
   const elsbethAgent = sim.state.livingRealm.npcAgents.elsbeth_goldmere;
   assert.ok(elsbethAgent);
 
@@ -9531,7 +9533,7 @@ test('181. Governed Living Continent III: Eldar Sovereign Orders, Jurisdiction G
   const { resolveLocationGovernanceProfile } = await import('../game/governed-continent.js');
   const { evaluateProposedAIActions } = await import('../game/ai-action-validator.js');
 
-  const sim = new GameSimulation(30181);
+  const sim = new GameSimulation({ seed: 30181 });
   const startTreasury = sim.state.economy.treasurySM;
   const startGrain = sim.state.economy.grainStoresT;
   const startIron = sim.state.logistics.equipment.ironRepairStockT;
@@ -9598,8 +9600,8 @@ test('182. Governed Living Continent IV: 40-Day Determinism, 90-Day Bounded Soak
   const { diffAuthoritativeStates, migrateSaveStateToV4, validateSimulationInvariants } = await import('../game/living-realm.js');
   const { GOVERNED_LOG_MAX, GOVERNED_GENERATED_OVERRIDES_MAX } = await import('../game/governed-continent.js');
 
-  const simA = new GameSimulation(77182);
-  const simB = new GameSimulation(77182);
+  const simA = new GameSimulation({ seed: 77182 });
+  const simB = new GameSimulation({ seed: 77182 });
   const t0 = performance.now();
   for (let d = 0; d < 40; d++) {
     simA.stepDay(1);
@@ -9637,7 +9639,7 @@ test('183. Governed Living Continent V: Selectors, Location Dossier, Settlement 
   const { CANON_SETTLEMENTS } = await import('../game/canon-data.js');
   const { ALL_COGNITIVE_NPCS } = await import('../game/npc-dossiers.js');
 
-  const sim = new GameSimulation(30183);
+  const sim = new GameSimulation({ seed: 30183 });
   const blackfenDossier = selectLocationDossier(sim, 'blackfen');
   assert.ok(blackfenDossier.governance, 'selectLocationDossier must include live governance');
   assert.ok(blackfenDossier.governance.activeCrises.some(c => c.type === 'bridge_work_strain'));

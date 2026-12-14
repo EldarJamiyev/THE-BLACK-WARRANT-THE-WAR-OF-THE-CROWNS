@@ -484,35 +484,65 @@ export class TerrainChunkBaker {
     return null;
   }
 
+  getCompositeReliefSurface(pass = 'relief-color') {
+    if (!this.hasReliefPlates(pass)) return null;
+    if (!this._compositeReliefCache) this._compositeReliefCache = new Map();
+    const cached = this._compositeReliefCache.get(pass);
+    if (cached) return cached;
+    const w = 2048;
+    const h = 1024;
+    const surf = create2DSurface(w, h);
+    if (!surf) return null;
+    const sctx = surf.getContext('2d');
+    const grid = this.reliefPlates[pass];
+    const tileW = w / RELIEF_PLATE_GRID.cols;
+    const tileH = h / RELIEF_PLATE_GRID.rows;
+    sctx.imageSmoothingEnabled = true;
+    sctx.imageSmoothingQuality = 'medium';
+    for (let r = 0; r < RELIEF_PLATE_GRID.rows; r++) {
+      for (let c = 0; c < RELIEF_PLATE_GRID.cols; c++) {
+        sctx.drawImage(grid[r][c], c * tileW, r * tileH, tileW + 0.5, tileH + 0.5);
+      }
+    }
+    this._compositeReliefCache.set(pass, surf);
+    return surf;
+  }
+
   /**
    * Draw visible 4K (4096x2048) Blender relief WebP plates directly in world space,
-   * then overlay lazily streamed 8K (8192x4096, 8x4) HD tiles when zoomed in (`scale >= 0.42`).
+   * using a single pre-composited 2048x1024 L1 continental surface when zoomed out,
+   * and lazily streamed 8K (8192x4096, 8x4) HD tiles when zoomed in (`scale >= 0.42`).
    */
   drawReliefPlates(ctx, pass = 'relief-color', minWX = 0, minWY = 0, maxWX = WORLD_WIDTH, maxWY = WORLD_HEIGHT, scale = 0.2) {
     if (!this.hasReliefPlates(pass)) return false;
+
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'medium';
+
+    // Fast path for continental L1 overview: single pre-composited 2048x1024 blit
+    if (scale <= 0.30) {
+      const comp = this.getCompositeReliefSurface(pass);
+      if (comp) {
+        ctx.drawImage(comp, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+        ctx.restore();
+        return true;
+      }
+    }
+
     const grid = this.reliefPlates[pass];
     const tileW = WORLD_WIDTH / RELIEF_PLATE_GRID.cols;
     const tileH = WORLD_HEIGHT / RELIEF_PLATE_GRID.rows;
 
-    ctx.save();
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    for (let r = 0; r < RELIEF_PLATE_GRID.rows; r++) {
-      const y0 = r * tileH;
-      if (y0 + tileH < minWY || y0 > maxWY) continue;
-      for (let c = 0; c < RELIEF_PLATE_GRID.cols; c++) {
-        const x0 = c * tileW;
-        if (x0 + tileW < minWX || x0 > maxWX) continue;
-        const img = grid[r][c];
-        // Slight 2-world-unit overlap on interior seams avoids sub-pixel alpha hairline gaps
-        ctx.drawImage(img, x0 - 1, y0 - 1, tileW + 2, tileH + 2);
-      }
-    }
-
-    // Lazily stream 8K (8x4) HD color plates inside viewport once zoomed past Continental view
+    // When zoomed in (`scale >= 0.42`) on relief-color, avoid double-drawing 4K tiles completely covered by loaded 8K HD tiles
     if (pass === 'relief-color' && scale >= 0.42) {
       const hdW = WORLD_WIDTH / HD_RELIEF_PLATE_GRID.cols;
       const hdH = WORLD_HEIGHT / HD_RELIEF_PLATE_GRID.rows;
+      const hdPerCol = HD_RELIEF_PLATE_GRID.cols / RELIEF_PLATE_GRID.cols;
+      const hdPerRow = HD_RELIEF_PLATE_GRID.rows / RELIEF_PLATE_GRID.rows;
+      const loadedHd = [];
+      let allVisibleHdReady = true;
+
       for (let r = 0; r < HD_RELIEF_PLATE_GRID.rows; r++) {
         const y0 = r * hdH;
         if (y0 + hdH < minWY || y0 > maxWY) continue;
@@ -521,9 +551,41 @@ export class TerrainChunkBaker {
           if (x0 + hdW < minWX || x0 > maxWX) continue;
           const hdImg = this.getOrRequestHdTile(r, c);
           if (hdImg) {
-            ctx.drawImage(hdImg, x0 - 1, y0 - 1, hdW + 2, hdH + 2);
+            loadedHd.push({ img: hdImg, x0, y0 });
+          } else {
+            allVisibleHdReady = false;
           }
         }
+      }
+
+      if (!allVisibleHdReady) {
+        for (let r = 0; r < RELIEF_PLATE_GRID.rows; r++) {
+          const y0 = r * tileH;
+          if (y0 + tileH < minWY || y0 > maxWY) continue;
+          for (let c = 0; c < RELIEF_PLATE_GRID.cols; c++) {
+            const x0 = c * tileW;
+            if (x0 + tileW < minWX || x0 > maxWX) continue;
+            ctx.drawImage(grid[r][c], x0 - 1, y0 - 1, tileW + 2, tileH + 2);
+          }
+        }
+      }
+
+      for (let i = 0; i < loadedHd.length; i++) {
+        const h = loadedHd[i];
+        ctx.drawImage(h.img, h.x0 - 1, h.y0 - 1, hdW + 2, hdH + 2);
+      }
+      ctx.restore();
+      return true;
+    }
+
+    for (let r = 0; r < RELIEF_PLATE_GRID.rows; r++) {
+      const y0 = r * tileH;
+      if (y0 + tileH < minWY || y0 > maxWY) continue;
+      for (let c = 0; c < RELIEF_PLATE_GRID.cols; c++) {
+        const x0 = c * tileW;
+        if (x0 + tileW < minWX || x0 > maxWX) continue;
+        const img = grid[r][c];
+        ctx.drawImage(img, x0 - 1, y0 - 1, tileW + 2, tileH + 2);
       }
     }
 
@@ -535,6 +597,7 @@ export class TerrainChunkBaker {
     this.chunkCache.clear();
     this.borderChunkCache.clear();
     if (this.microChunkCache) this.microChunkCache.clear();
+    if (this._compositeReliefCache) this._compositeReliefCache.clear();
     this.overviewKey = '';
     this.polityOverlayKey = '';
   }
@@ -1308,6 +1371,10 @@ export class TerrainChunkBaker {
     if (!surface) return null;
     const season = String(sim?.state?.weather?.season || 'Late Autumn');
     const isWinter = Boolean(sim?.state?.weather?.isWinter || /winter|freeze/i.test(season));
+    const isSpring = !isWinter && /spring|thaw/i.test(season);
+    if (!isWinter && !isSpring) {
+      return null;
+    }
     const key = `${season}:${isWinter ? 1 : 0}`;
     if (this.seasonalKey === key) return surface;
     this.seasonalKey = key;
@@ -1316,13 +1383,9 @@ export class TerrainChunkBaker {
     const w = surface.width;
     const h = surface.height;
     sctx.clearRect(0, 0, w, h);
-    if (!isWinter && !/spring|summer|early autumn/i.test(season)) {
-      return surface;
-    }
 
     const img = sctx.createImageData(w, h);
     const data = img.data;
-    const isSpring = !isWinter && /spring|thaw/i.test(season);
     for (let py = 0; py < h; py++) {
       const wy = (py / h) * WORLD_HEIGHT;
       const ny = py / h;

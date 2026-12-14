@@ -1081,7 +1081,7 @@ export class WorldMapRenderer {
       if (polOverlay) {
         ctx.save();
         ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
+        ctx.imageSmoothingQuality = 'medium';
         ctx.globalAlpha = this.scale >= 0.65 ? 0.52 : 1.0;
         if (this.scale >= 0.45 && polOverlay.width > 0 && polOverlay.height > 0) {
           const sx = (minWX / WORLD_WIDTH) * polOverlay.width;
@@ -1115,7 +1115,7 @@ export class WorldMapRenderer {
       if (polOverlay) {
         ctx.save();
         ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
+        ctx.imageSmoothingQuality = 'medium';
         // CK3/EU5 dynamic zoom-morph: full translucent political wash at Continental L1, fading out into sunlit terrain as camera zooms into L3-L4
         const morphAlpha = this.lens === 'political'
           ? (this.scale <= 0.24 ? 0.94 : this.scale >= 0.78 ? 0.14 : 0.94 - ((this.scale - 0.24) / 0.54) * 0.80)
@@ -1141,7 +1141,7 @@ export class WorldMapRenderer {
       if (overviewSurface) {
         ctx.save();
         ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
+        ctx.imageSmoothingQuality = 'medium';
         ctx.drawImage(overviewSurface, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
         ctx.restore();
       }
@@ -2839,7 +2839,7 @@ export class WorldMapRenderer {
       if (fogMask) {
         ctx.save();
         ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
+        ctx.imageSmoothingQuality = 'medium';
         ctx.drawImage(fogMask, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
         ctx.restore();
       }
@@ -3112,6 +3112,71 @@ export class WorldMapRenderer {
     ctx.restore();
   }
 
+  _getMinimapBaseSurface(w, h) {
+    const pass = this.lens === 'parchment_atlas' ? 'relief-shade' : 'relief-color';
+    const hasRelief = this.terrainBaker.hasReliefPlates(pass);
+    const key = `${w}:${h}:${pass}:${hasRelief ? 1 : 0}:${hasRelief ? '' : this.lens}`;
+    if (this._minimapBaseCanvas && this._minimapBaseKey === key) {
+      return this._minimapBaseCanvas;
+    }
+    const base = typeof OffscreenCanvas !== 'undefined'
+      ? new OffscreenCanvas(w, h)
+      : (typeof document !== 'undefined' ? Object.assign(document.createElement('canvas'), { width: w, height: h }) : null);
+    if (!base) return null;
+    const bctx = base.getContext('2d');
+    if (!bctx) return null;
+
+    bctx.fillStyle = '#0b1622';
+    bctx.fillRect(0, 0, w, h);
+
+    if (hasRelief) {
+      const comp = this.terrainBaker.getCompositeReliefSurface?.(pass);
+      if (comp) {
+        bctx.imageSmoothingEnabled = true;
+        bctx.drawImage(comp, 0, 0, w, h);
+      } else {
+        const tileW = w / 4;
+        const tileH = h / 2;
+        const grid = this.terrainBaker.reliefPlates[pass];
+        bctx.imageSmoothingEnabled = true;
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 4; c++) {
+            bctx.drawImage(grid[r][c], c * tileW, r * tileH, tileW + 0.5, tileH + 0.5);
+          }
+        }
+      }
+    } else {
+      const overview = this.terrainBaker.getOverviewSurface(this.lens, this.sim);
+      if (overview) {
+        bctx.drawImage(overview, 0, 0, w, h);
+      }
+    }
+
+    const sx = w / WORLD_WIDTH;
+    const sy = h / WORLD_HEIGHT;
+
+    const genLocs = this.world?.generatedLocations;
+    if (genLocs && genLocs.length) {
+      bctx.fillStyle = 'rgba(202, 188, 158, 0.30)';
+      for (let i = 0; i < genLocs.length; i++) {
+        const g = genLocs[i];
+        bctx.fillRect(g.x * sx - 0.45, g.y * sy - 0.45, 0.9, 0.9);
+      }
+    }
+
+    for (const s of CANON_SETTLEMENTS) {
+      bctx.fillStyle = s.isDomainInterior ? '#f4d58d' : (s.tier === 'capital' ? '#efe7d6' : 'rgba(224,214,194,0.68)');
+      const r = s.tier === 'capital' ? 2.2 : 1.3;
+      bctx.beginPath();
+      bctx.arc(s.x * sx, s.y * sy, r, 0, Math.PI * 2);
+      bctx.fill();
+    }
+
+    this._minimapBaseCanvas = base;
+    this._minimapBaseKey = key;
+    return base;
+  }
+
   /**
    * Render persistent interactive 220x110 corner Minimap HUD showing continent,
    * settlements, player company, and live camera viewport rectangle.
@@ -3123,47 +3188,16 @@ export class WorldMapRenderer {
     const mctx = minimapCanvas.getContext('2d');
     if (!mctx) return;
 
-    mctx.fillStyle = '#0b1622';
-    mctx.fillRect(0, 0, w, h);
-
-    const pass = this.lens === 'parchment_atlas' ? 'relief-shade' : 'relief-color';
-    if (this.terrainBaker.hasReliefPlates(pass)) {
-      const tileW = w / 4;
-      const tileH = h / 2;
-      const grid = this.terrainBaker.reliefPlates[pass];
-      mctx.imageSmoothingEnabled = true;
-      for (let r = 0; r < 2; r++) {
-        for (let c = 0; c < 4; c++) {
-          mctx.drawImage(grid[r][c], c * tileW, r * tileH, tileW + 0.5, tileH + 0.5);
-        }
-      }
+    const base = this._getMinimapBaseSurface(w, h);
+    if (base) {
+      mctx.drawImage(base, 0, 0);
     } else {
-      const overview = this.terrainBaker.getOverviewSurface(this.lens, this.sim);
-      if (overview) {
-        mctx.drawImage(overview, 0, 0, w, h);
-      }
+      mctx.fillStyle = '#0b1622';
+      mctx.fillRect(0, 0, w, h);
     }
 
     const sx = w / WORLD_WIDTH;
     const sy = h / WORLD_HEIGHT;
-
-    // Draw all 960 generated strategic holdings subtly, then all 120 canonical settlements prominently
-    const genLocs = this.world?.generatedLocations;
-    if (genLocs && genLocs.length) {
-      mctx.fillStyle = 'rgba(202, 188, 158, 0.30)';
-      for (let i = 0; i < genLocs.length; i++) {
-        const g = genLocs[i];
-        mctx.fillRect(g.x * sx - 0.45, g.y * sy - 0.45, 0.9, 0.9);
-      }
-    }
-
-    for (const s of CANON_SETTLEMENTS) {
-      mctx.fillStyle = s.isDomainInterior ? '#f4d58d' : (s.tier === 'capital' ? '#efe7d6' : 'rgba(224,214,194,0.68)');
-      const r = s.tier === 'capital' ? 2.2 : 1.3;
-      mctx.beginPath();
-      mctx.arc(s.x * sx, s.y * sy, r, 0, Math.PI * 2);
-      mctx.fill();
-    }
 
     // Active sieges (crimson alert beacon)
     const activeSieges = this.sim?.state?.logistics?.activeSieges || {};

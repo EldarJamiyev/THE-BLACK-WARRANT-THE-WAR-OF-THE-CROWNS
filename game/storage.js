@@ -53,6 +53,104 @@ function resolveStorageOverride(optionsOrStorage) {
   return null;
 }
 
+const MAX_SUPPORTED_SCHEMA_VERSION = 4;
+
+export function validateCampaignState(state) {
+  if (!state || typeof state !== 'object' || Array.isArray(state)) {
+    return { ok: false, corrupt: true, unsupportedSchema: false, error: 'Corrupted save data: campaign payload is not a valid object.' };
+  }
+  if (!state.meta || typeof state.meta !== 'object' || !state.economy || typeof state.economy !== 'object' || !state.logistics || typeof state.logistics !== 'object') {
+    return { ok: false, corrupt: true, unsupportedSchema: false, error: 'Saved campaign archive is incomplete or missing core headers (meta, economy, logistics).' };
+  }
+  if (state.meta.schemaVersion !== undefined && state.meta.schemaVersion !== null) {
+    const sv = Number(state.meta.schemaVersion);
+    if (!Number.isFinite(sv) || sv < 1) {
+      return {
+        ok: false,
+        corrupt: true,
+        unsupportedSchema: false,
+        error: `Corrupted save schema version (${state.meta.schemaVersion}); supported versions are 1–${MAX_SUPPORTED_SCHEMA_VERSION}.`
+      };
+    }
+    if (sv > MAX_SUPPORTED_SCHEMA_VERSION) {
+      return {
+        ok: false,
+        corrupt: false,
+        unsupportedSchema: true,
+        error: `Unsupported future save schema version (${state.meta.schemaVersion}); supported versions are 1–${MAX_SUPPORTED_SCHEMA_VERSION}.`
+      };
+    }
+  }
+  return { ok: true, corrupt: false, unsupportedSchema: false };
+}
+
+function decodeAndVerifyRecord(rec, slotId, sourceLabel = 'storage') {
+  if (!rec || typeof rec !== 'object') {
+    return { ok: false, slotId, record: null, corrupt: true, unsupportedSchema: false, error: `Corrupted save data in ${sourceLabel}: empty record.` };
+  }
+  const hasStateJson = typeof rec.stateJson === 'string';
+  const rawJson = hasStateJson
+    ? rec.stateJson
+    : (typeof rec.data === 'string' ? rec.data : null);
+
+  let unverifiedLegacy = false;
+  if (rawJson !== null) {
+    if (typeof rec.payloadDigest === 'string' && rec.payloadDigest.length > 0) {
+      const actualDigest = computePayloadDigest(rawJson);
+      if (actualDigest !== rec.payloadDigest) {
+        return {
+          ok: false,
+          slotId,
+          record: null,
+          corrupt: true,
+          digestMismatch: true,
+          unsupportedSchema: false,
+          error: `Corrupted save data in slot "${slotId}": payloadDigest mismatch (expected ${rec.payloadDigest}, computed ${actualDigest}).`
+        };
+      }
+    } else {
+      unverifiedLegacy = true;
+    }
+  } else {
+    unverifiedLegacy = true;
+  }
+
+  let state;
+  try {
+    state = rawJson !== null ? JSON.parse(rawJson) : rec.state;
+  } catch (parseErr) {
+    return {
+      ok: false,
+      slotId,
+      record: null,
+      corrupt: true,
+      unsupportedSchema: false,
+      error: `Corrupted save data in ${sourceLabel}: ${parseErr?.message || 'Invalid JSON'}`
+    };
+  }
+
+  const validation = validateCampaignState(state);
+  if (!validation.ok) {
+    return {
+      ok: false,
+      slotId,
+      record: null,
+      corrupt: validation.corrupt,
+      unsupportedSchema: validation.unsupportedSchema,
+      error: validation.error
+    };
+  }
+
+  const dataStr = rawJson !== null ? rawJson : JSON.stringify(state);
+  return {
+    ...rec,
+    ok: true,
+    state,
+    data: dataStr,
+    ...(unverifiedLegacy ? { unverifiedLegacy: true } : {})
+  };
+}
+
 export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStorage = null) {
   const storageOverride = resolveStorageOverride(optionsOrStorage);
   let simState = simStateOrJson;
@@ -63,12 +161,19 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
     try {
       simState = JSON.parse(simStateOrJson);
     } catch (err) {
-      return { ok: false, slotId, error: `Failed to parse campaign JSON string: ${err?.message || String(err)}` };
+      return { ok: false, slotId, corrupt: true, error: `Failed to parse campaign JSON string: ${err?.message || String(err)}` };
     }
   }
 
-  if (!simState || typeof simState !== 'object' || !simState.meta) {
-    return { ok: false, slotId, error: 'Invalid simulation state provided to saveGameSlot.' };
+  const validation = validateCampaignState(simState);
+  if (!validation.ok) {
+    return {
+      ok: false,
+      slotId,
+      corrupt: validation.corrupt,
+      unsupportedSchema: validation.unsupportedSchema,
+      error: validation.error
+    };
   }
 
   if (!stateJson) {
@@ -85,6 +190,7 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
   const locName = simState.logistics?.playerParty?.locationName || locId.replace(/_/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
   const nowIso = new Date().toISOString();
 
+  // Persist canonical stateJson once (avoid duplicate `data` copy that doubles storage quota usage)
   const record = {
     slotId,
     label: label || slotId,
@@ -104,8 +210,7 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
     dailyChecksum: simState.meta?.lastDailyChecksum || null,
     invariantOk: simState.meta?.lastInvariantStatus?.ok !== false,
     payloadDigest: computePayloadDigest(stateJson),
-    stateJson,
-    data: stateJson
+    stateJson
   };
 
   if (!storageOverride) {
@@ -119,7 +224,7 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
           tx.onerror = () => reject(tx.error || new Error('IndexedDB transaction failed'));
           tx.onabort = () => reject(tx.error || new Error('IndexedDB transaction aborted'));
         });
-        return { ok: true, slotId, timestamp: record.timestamp, backend: 'indexeddb' };
+        return { ok: true, slotId, timestamp: record.timestamp, backend: 'indexeddb', payloadDigest: record.payloadDigest };
       }
     } catch {
       // Fall through to localStorage fallback, which is strictly try/catch guarded below
@@ -151,28 +256,6 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
   }
 }
 
-const MAX_SUPPORTED_SCHEMA_VERSION = 4;
-
-function validateLoadedCampaignState(state) {
-  if (!state || typeof state !== 'object' || Array.isArray(state)) {
-    return { ok: false, corrupt: true, error: 'Corrupted save data: campaign payload is not a valid object.' };
-  }
-  if (!state.meta || typeof state.meta !== 'object' || !state.economy || typeof state.economy !== 'object' || !state.logistics || typeof state.logistics !== 'object') {
-    return { ok: false, corrupt: true, error: 'Saved campaign archive is incomplete or missing core headers (meta, economy, logistics).' };
-  }
-  if (state.meta.schemaVersion !== undefined && state.meta.schemaVersion !== null) {
-    const sv = Number(state.meta.schemaVersion);
-    if (!Number.isFinite(sv) || sv < 1 || sv > MAX_SUPPORTED_SCHEMA_VERSION) {
-      return {
-        ok: false,
-        corrupt: true,
-        error: `Unsupported save schema version (${state.meta.schemaVersion}); supported versions are 1–${MAX_SUPPORTED_SCHEMA_VERSION}.`
-      };
-    }
-  }
-  return { ok: true };
-}
-
 export async function loadGameSlot(slotId, optionsOrStorage = null) {
   const storageOverride = resolveStorageOverride(optionsOrStorage);
   if (!storageOverride) {
@@ -185,17 +268,8 @@ export async function loadGameSlot(slotId, optionsOrStorage = null) {
           req.onsuccess = () => resolve(req.result);
           req.onerror = () => reject(req.error);
         });
-        if (rec && typeof rec.stateJson === 'string') {
-          try {
-            const state = JSON.parse(rec.stateJson);
-            const validation = validateLoadedCampaignState(state);
-            if (!validation.ok) {
-              return { ok: false, slotId, record: null, corrupt: true, error: validation.error };
-            }
-            return { ...rec, ok: true, state, data: rec.stateJson };
-          } catch (parseErr) {
-            return { ok: false, slotId, record: null, corrupt: true, error: `Corrupted save data in IndexedDB: ${parseErr?.message || 'Invalid JSON'}` };
-          }
+        if (rec) {
+          return decodeAndVerifyRecord(rec, slotId, 'IndexedDB');
         }
       }
     } catch {
@@ -214,15 +288,9 @@ export async function loadGameSlot(slotId, optionsOrStorage = null) {
     if (raw) {
       try {
         const rec = JSON.parse(raw);
-        const state = typeof rec?.stateJson === 'string' ? JSON.parse(rec.stateJson) : rec?.state;
-        const validation = validateLoadedCampaignState(state);
-        if (!validation.ok) {
-          return { ok: false, slotId, record: null, corrupt: true, error: validation.error };
-        }
-        const dataStr = typeof rec?.stateJson === 'string' ? rec.stateJson : JSON.stringify(state);
-        return { ...rec, ok: true, state, data: dataStr };
+        return decodeAndVerifyRecord(rec, slotId, `slot "${slotId}"`);
       } catch (parseErr) {
-        return { ok: false, slotId, record: null, corrupt: true, error: `Corrupted save data in slot "${slotId}": ${parseErr?.message || 'Parse error'}` };
+        return { ok: false, slotId, record: null, corrupt: true, unsupportedSchema: false, error: `Corrupted save data in slot "${slotId}": ${parseErr?.message || 'Parse error'}` };
       }
     }
   }
@@ -342,22 +410,29 @@ export async function duplicateGameSlot(sourceSlotId, targetSlotId = null, newLa
   return saveGameSlot(copySlotId, copyLabel, loaded.data || loaded.state, optionsOrStorage);
 }
 
-export function exportSaveToJSONFile(simStateOrJson, filename = null) {
+export function exportSaveToJSONFile(simStateOrJson, filename = null, options = {}) {
   const payload = typeof simStateOrJson === 'string'
     ? simStateOrJson
     : JSON.stringify(simStateOrJson, null, 2);
-  const blob = new Blob([payload], { type: 'application/json' });
+  const mimeType = 'application/json';
+  const blob = new Blob([payload], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   const day = typeof simStateOrJson === 'object' && simStateOrJson?.meta
     ? (simStateOrJson.meta.totalDaysElapsed || 0) + 1
     : 1;
+  const resolvedName = filename || `black-warrant-day-${day}.json`;
   a.href = url;
-  a.download = filename || `black-warrant-day-${day}.json`;
+  a.download = resolvedName;
   document.body.appendChild(a);
   a.click();
   a.remove();
-  URL.revokeObjectURL(url);
+  // Defer revocation so browsers finish initiating the Blob download asynchronously
+  const revokeDelayMs = Number.isFinite(options?.revokeDelayMs) ? Math.max(0, options.revokeDelayMs) : 1000;
+  setTimeout(() => {
+    try { URL.revokeObjectURL(url); } catch {}
+  }, revokeDelayMs);
+  return { filename: resolvedName, mimeType, bytes: blob.size, url };
 }
 
 export const triggerJsonExport = exportSaveToJSONFile;

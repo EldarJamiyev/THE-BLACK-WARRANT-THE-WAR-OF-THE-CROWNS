@@ -685,8 +685,12 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     const restoredFingerprint = computeAuthoritativeStateFingerprint(candidate.state);
     assert.equal(restoredFingerprint.fullHash, sourceFingerprint.fullHash,
       'Every authoritative field must match immediately after reload at day ' + checkpointDay + '.');
-    assert.equal(candidate.state.meta.lastDailyChecksum, sourceFingerprint.checksum8,
-      'Reload must restore the authoritative state fingerprint at day ' + checkpointDay + '.');
+    assert.match(String(parsed.meta.lastDailyChecksum || ''), /^[0-9a-f]{8}$/,
+      'Saved checkpoint must record an 8-hex lastDailyChecksum at day ' + checkpointDay + '.');
+    assert.equal(candidate.state.meta.lastDailyChecksum, parsed.meta.lastDailyChecksum,
+      'Reload must preserve the last daily checkpoint checksum at day ' + checkpointDay + '.');
+    assert.deepEqual(candidate.state.meta.lastDomainFingerprints, parsed.meta.lastDomainFingerprints,
+      'Reload must preserve the last daily domain fingerprints at day ' + checkpointDay + '.');
     assert.equal(candidate.validateInvariants().ok, true,
       'Reloaded checkpoint must satisfy invariants at day ' + checkpointDay);
   }
@@ -720,6 +724,10 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     'Daily authoritative checksums must agree after reload continuation at checkpoint ' + checkpointDay);
   assert.equal(controlDay.checksum, leftDay.checksum,
     'The uninterrupted source instance and reloaded instance must continue identically at checkpoint ' + checkpointDay);
+  assert.equal(left.state.meta.lastDailyChecksum, controlContinuationState.meta.lastDailyChecksum,
+    'Reloaded continuation must produce the identical subsequent lastDailyChecksum at checkpoint ' + checkpointDay);
+  assert.equal(right.state.meta.lastDailyChecksum, controlContinuationState.meta.lastDailyChecksum,
+    'Independent reload continuation must produce the identical subsequent lastDailyChecksum at checkpoint ' + checkpointDay);
   const leftFingerprint = computeAuthoritativeStateFingerprint(left.state);
   const rightFingerprint = computeAuthoritativeStateFingerprint(right.state);
   assert.equal(controlContinuationFingerprint.fullHash, leftFingerprint.fullHash,

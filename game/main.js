@@ -566,6 +566,8 @@ class BlackWarrantApp {
       }
       this.startCampaign();
       this.sim.importSnapshot(rec.data);
+      this.refreshHUD(DIRTY_ALL);
+      this.markMapDirty();
       this.showFeedback(`Loaded chronicle: ${rec.label || rec.slotId}`);
     });
 
@@ -1164,19 +1166,28 @@ class BlackWarrantApp {
     this.canvas.addEventListener('touchend', () => { pinchDist = null; }, { passive: true });
   }
 
-  syncZoomTierButtons() {
+  syncZoomTierButtons(force = false) {
     const zt = this.mapRenderer.getZoomTier();
-    document.querySelectorAll('[data-zoom-tier]').forEach(btn => {
-      btn.classList.toggle('active', Number(btn.dataset.zoomTier) === zt.tier);
-    });
-    const lbl = document.getElementById('minimapTierLabel');
-    if (lbl) lbl.textContent = zt.name;
+    const scaleStr = this.mapRenderer.scale.toFixed(2);
+    const cardCount = storyCardBridge.extendedCount || 1000;
+    const syncKey = `${zt.tier}:${scaleStr}:${cardCount}`;
+    if (!force && this._lastZoomSyncKey === syncKey) return;
+    this._lastZoomSyncKey = syncKey;
+
+    if (this._lastSyncedZoomTier !== zt.tier || force) {
+      this._lastSyncedZoomTier = zt.tier;
+      document.querySelectorAll('[data-zoom-tier]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.zoomTier) === zt.tier);
+      });
+      const lbl = document.getElementById('minimapTierLabel');
+      if (lbl && lbl.textContent !== zt.name) lbl.textContent = zt.name;
+    }
     const zoomCard = document.querySelector('[data-testid="outliner-zoom-readout"]');
     if (zoomCard) {
       const strong = zoomCard.querySelector('strong');
       const small = zoomCard.querySelector('small');
       if (strong && strong.textContent !== zt.name) strong.textContent = zt.name;
-      const nextDetail = `Scale ${this.mapRenderer.scale.toFixed(2)}× · 24,000 locations · ${storyCardBridge.extendedCount || 1000} cards`;
+      const nextDetail = `Scale ${scaleStr}× · 24,000 locations · ${cardCount} cards`;
       if (small && small.textContent !== nextDetail) small.textContent = nextDetail;
     }
   }
@@ -3796,7 +3807,8 @@ class BlackWarrantApp {
             this.mapDirty = false;
             const drawStart = performance.now();
             this.mapRenderer.render(dt);
-            this.mapRenderer.renderMinimap(document.getElementById('minimapCanvas'));
+            if (!this._minimapCanvasEl) this._minimapCanvasEl = document.getElementById('minimapCanvas');
+            this.mapRenderer.renderMinimap(this._minimapCanvasEl);
             const drawMs = performance.now() - drawStart;
             telemetry.recordFrameSample(drawMs);
             if (now - this.lastTelemetryFlushAt >= 60000) {
