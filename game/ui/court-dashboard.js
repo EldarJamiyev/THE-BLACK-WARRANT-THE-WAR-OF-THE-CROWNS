@@ -290,7 +290,7 @@ export function buildCrownCrisisLedgerModel(sim) {
         : "The death of Aldric III remains an open campaign question. " + inquiryEvidence + " inquiry evidence item(s) and " + anomalies + " unresolved intelligence anomaly/anomalies are currently recorded; neither rumours nor anomalies establish a cause on their own.",
       stake: "The legitimacy of the succession, the credibility of witnesses, and the reliability of the information reaching the court.",
       ignored: "Unexamined evidence remains unresolved; characters must not gain knowledge or certainty that the record does not support.",
-      actions: [action("Cipher & Evidence Desk", "drawer", "espionage"), action("Courier Dispatches", "court-tab", "dispatches"), action("Open Chronicle", "chronicle", "")]
+      actions: [action("Cipher & Evidence Desk", "drawer", "intrigue"), action("Courier Dispatches", "court-tab", "dispatches"), action("Open Chronicle", "chronicle", "")]
     },
     {
       id: "sealed_letter",
@@ -302,7 +302,7 @@ export function buildCrownCrisisLedgerModel(sim) {
         : pendingDispatches + " dispatch(es) have no recorded response; " + inTransitDispatches + " courier dispatch(es) are marked in transit or awaiting arrival, among " + dispatchItems.length + " tracked records.",
       stake: "Who knows what, when they know it, and whether a report is confirmed, merely reported, or still an unverified rumour.",
       ignored: "Couriers continue to move according to the existing route and time simulation; an unanswered message can outlive the moment when a reply would have mattered.",
-      actions: [action("Courier Dispatches", "court-tab", "dispatches"), action("Inspect Intercepts", "drawer", "espionage"), action("Open Chronicle", "chronicle", "")]
+      actions: [action("Courier Dispatches", "court-tab", "dispatches"), action("Inspect Intercepts", "drawer", "intrigue"), action("Open Chronicle", "chronicle", "")]
     },
     {
       id: "seven_electors",
@@ -326,7 +326,7 @@ export function buildCrownCrisisLedgerModel(sim) {
         : "The current state does not record a confirmed exposure. Cassian inquiry stage: " + (cassianStage || "none recorded") + ". Suspicion, private knowledge, and corroborated evidence remain separate.",
       stake: "Household trust, the security of communications, lawful accountability, and the danger of condemning a person without sufficient proof.",
       ignored: "Unresolved contacts and evidentiary gaps remain unresolved; no character should be treated as knowing concealed facts without a credible information path.",
-      actions: [action("Cipher & Espionage", "drawer", "espionage"), action("Cassian’s Dossier", "dossier", "cassian_garamov"), action("Open Chronicle", "chronicle", "")]
+      actions: [action("Cipher & Espionage", "drawer", "intrigue"), action("Cassian’s Dossier", "dossier", "cassian_garamov"), action("Open Chronicle", "chronicle", "")]
     },
     {
       id: "peoples_rising",
@@ -350,7 +350,7 @@ export function buildCrownCrisisLedgerModel(sim) {
       happening: activeSieges.length + " active siege record(s) and " + highWarExhaustion.length + " polity/ies at war-exhaustion 55/100 or higher are currently visible in the campaign state. This is a pressure reading, not a claim that every realm is at war.",
       stake: "Supply, readiness, territorial security, civilian losses, military credibility, and the political terms on which a conflict can end.",
       ignored: "Active sieges, supply pressures, and recorded war exhaustion continue through the existing simulation; tactical victory alone does not settle the continental conflict.",
-      actions: [action("Black Banner & Logistics", "drawer", "military"), action("Diplomatic Terms", "drawer", "diplomacy"), action("Cipher & Intelligence", "drawer", "espionage")]
+      actions: [action("Black Banner & Logistics", "drawer", "military"), action("Diplomatic Terms", "drawer", "diplomacy"), action("Cipher & Intelligence", "drawer", "intrigue")]
     },
     {
       id: "final_settlement",
@@ -691,7 +691,7 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
       <div class="drawer-section">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
           <h3 style="margin:0">Royal Dispatches &amp; Courier Desk</h3>
-          <button type="button" class="intel-link" data-action="open-drawer" data-drawer="espionage">Cipher Desk →</button>
+          <button type="button" class="intel-link" data-action="open-drawer" data-drawer="intrigue">Cipher Desk →</button>
         </div>
         <p class="intel-note">Physical riders travel at ~55 km/day through Frostgate Outer Hall. Issue direct sovereign responses below—every order updates treasury, readiness, or verification status in the ledger.</p>
         ${dispatches.available ? dispatches.items.slice(0, 14).map(d => `
