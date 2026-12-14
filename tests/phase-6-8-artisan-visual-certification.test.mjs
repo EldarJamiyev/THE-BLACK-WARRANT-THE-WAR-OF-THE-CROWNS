@@ -114,3 +114,27 @@ test('Phase 6.8: Sovereign Audio Mixer renders 3-column acoustic console, brass 
   assert.match(html, /Great Hall Hearth Air/, 'Includes Great Hall Hearth Air atmosphere card');
   assert.match(html, /Steppe Gale &amp; Dust/, 'Includes Steppe Gale & Dust atmosphere card');
 });
+
+test('Phase 6.10: Artisan theme covers title screen, bottom dock, minimap, outliner, generic modals, command palette & tooltips', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
+  const requiredSelectors = [
+    '#titleScreen .artisan-ruler-card',
+    '#titleScreen #selectedSovereignCard.artisan-vellum-sheet',
+    '.bottom-rpg-dock',
+    '.selected-force-strip',
+    '.zoom-pill',
+    '.minimap-hud',
+    '.outliner-tabs',
+    '.lens-btn',
+    '.settlement-hub:not(.artisan-settlement-hub):not(.artisan-mixer-modal)',
+    '.dilemma-card',
+    '.pause-card',
+    '.cmd-palette-modal',
+    '.feedback-banner',
+    '.map-hover-tooltip',
+    '.ck-tooltip'
+  ];
+  for (const sel of requiredSelectors) {
+    assert.ok(css.includes(sel), `artisan-theme.css must style ${sel}`);
+  }
+});

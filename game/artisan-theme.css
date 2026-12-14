@@ -255,6 +255,7 @@ input[type="range"].artisan-brass-slider::-moz-range-thumb,
 
   .right-outliner {
     top: 88px !important;
+    max-height: calc(100vh - 336px);
   }
 }
 
@@ -430,7 +431,16 @@ a:focus-visible {
   }
 
   .statecraft-drawer {
-    left: 228px !important;
+    left: 238px !important;
+  }
+
+  .tutorial-toast {
+    left: 244px;
+  }
+
+  body.drawer-open .tutorial-toast {
+    left: calc(238px + min(440px, calc(100vw - 320px)) + 14px);
+    width: min(320px, calc(100vw - 740px));
   }
 }
 
@@ -1897,6 +1907,281 @@ a:focus-visible {
     width: auto;
     margin: 12px;
   }
+}
+
+/* ==========================================================================
+ * PHASE 6.10 — FULL-GAME ARTISAN OAK-BRASS-VELLUM INTEGRATION
+ * Covers Bottom Dock, Zoom/Minimap, Outliner Tabs & Lenses, Pause/Command
+ * Palette/Dilemma/War-Council/Treaty/AI Modals, Chronicle, Inputs & Tooltips.
+ * ========================================================================== */
+
+/* Bottom Command Stack, Selected Force Strip, Zoom Pills & Minimap */
+.bottom-rpg-dock,
+.selected-force-strip {
+  background: var(--oak-surface-grad);
+  border: 1.5px solid var(--brass-dark);
+  box-shadow: var(--oak-bevel-shadow);
+}
+
+.dock-btn {
+  background: rgba(24, 18, 13, 0.55);
+  border: 1px solid rgba(196, 155, 78, 0.2);
+  color: var(--ink);
+}
+
+.dock-btn kbd {
+  background: rgba(15, 11, 8, 0.82);
+  border-color: rgba(196, 155, 78, 0.34);
+  color: var(--brass-bright);
+}
+
+.dock-btn:hover,
+.dock-btn.active {
+  background: linear-gradient(180deg, #4b3719 0%, #2a1e0e 100%);
+  border-color: var(--brass-bright);
+  color: #fff2ce;
+}
+
+.zoom-pill {
+  background: var(--oak-surface-grad);
+  border: 1px solid var(--brass-dark);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.zoom-pill:hover,
+.zoom-pill.active {
+  background: linear-gradient(180deg, #5e441c 0%, #36260f 100%);
+  border-color: var(--brass-bright);
+  color: #fff2ce;
+}
+
+.minimap-hud {
+  background: #17120d;
+  border: 1.5px solid var(--brass-mid);
+  box-shadow: inset 0 0 0 1px rgba(230, 198, 124, 0.18), 0 8px 24px rgba(0, 0, 0, 0.72);
+}
+
+.minimap-tier-label {
+  background: rgba(21, 16, 11, 0.92);
+  border-top: 1px solid rgba(196, 155, 78, 0.32);
+  color: var(--brass-bright);
+}
+
+/* Right Outliner Tabs, Map Search & Lenses */
+.outliner-tabs {
+  background: #1a140e;
+  border-bottom: 1px solid rgba(196, 155, 78, 0.28);
+}
+
+.outliner-tab-btn {
+  background: transparent;
+  color: var(--ink-muted);
+  border-bottom: 2px solid transparent;
+}
+
+.outliner-tab-btn:hover {
+  color: var(--ink);
+  background: rgba(45, 35, 26, 0.55);
+}
+
+.outliner-tab-btn.active {
+  color: var(--brass-bright);
+  background: rgba(56, 42, 24, 0.65);
+  border-bottom-color: var(--brass-bright);
+}
+
+.lens-btn {
+  background: linear-gradient(180deg, #271e16 0%, #1a140e 100%);
+  border: 1px solid rgba(196, 155, 78, 0.28);
+  color: var(--ink);
+}
+
+.lens-btn:hover {
+  background: linear-gradient(180deg, #33271c 0%, #221912 100%);
+  border-color: var(--brass-mid);
+}
+
+.lens-btn.active {
+  background: linear-gradient(180deg, #4b3719 0%, #2d200f 100%);
+  border-color: var(--brass-bright);
+  color: #fff2ce;
+}
+
+.lens-key {
+  background: rgba(15, 11, 8, 0.84);
+  border-color: rgba(196, 155, 78, 0.34);
+  color: var(--brass-bright);
+}
+
+/* Global Oak-Brass Form Controls (HUD, Modals & Drawers) */
+.hud-layer input[type="text"],
+.hud-layer input[type="search"],
+.hud-layer input[type="number"],
+.hud-layer select,
+.hud-layer textarea,
+.modal-backdrop input[type="text"],
+.modal-backdrop input[type="search"],
+.modal-backdrop input[type="number"],
+.modal-backdrop input[type="password"],
+.modal-backdrop select,
+.modal-backdrop textarea {
+  background: #140f0b;
+  border: 1px solid rgba(196, 155, 78, 0.38);
+  color: var(--ink);
+  border-radius: 4px;
+}
+
+.hud-layer input:focus,
+.hud-layer select:focus,
+.hud-layer textarea:focus,
+.modal-backdrop input:focus,
+.modal-backdrop select:focus,
+.modal-backdrop textarea:focus {
+  border-color: var(--brass-bright);
+  outline: none;
+}
+
+/* All Generic Dialogs & Overlays (.settlement-hub, .dilemma-card, #pauseModal, Command Palette) */
+.modal-backdrop {
+  background: rgba(10, 8, 5, 0.88);
+}
+
+.settlement-hub:not(.artisan-settlement-hub):not(.artisan-mixer-modal) {
+  background: var(--oak-surface-grad);
+  border: 1.5px solid var(--brass-mid);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(236, 206, 138, 0.2);
+}
+
+.settlement-hub:not(.artisan-settlement-hub):not(.artisan-mixer-modal) .settlement-hero {
+  background: linear-gradient(180deg, #322519 0%, #1d150f 100%);
+  border-bottom: 1.5px solid var(--brass-dark);
+}
+
+.dilemma-card {
+  background: var(--oak-surface-grad);
+  border: 2px solid var(--brass-mid);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(236, 206, 138, 0.22);
+}
+
+.dilemma-banner {
+  background: linear-gradient(180deg, #302318 0%, #1c150f 100%);
+  border-bottom: 1.5px solid var(--brass-dark);
+}
+
+.dilemma-choice-btn {
+  background: linear-gradient(180deg, #291f16 0%, #1b140e 100%);
+  border: 1px solid rgba(196, 155, 78, 0.32);
+  color: var(--ink);
+}
+
+.dilemma-choice-btn:hover {
+  background: linear-gradient(180deg, #3f2f1b 0%, #271d10 100%);
+  border-color: var(--brass-bright);
+}
+
+.pause-card {
+  background: var(--oak-surface-grad);
+  border: 1.5px solid var(--brass-mid);
+  box-shadow: var(--oak-bevel-shadow), 0 24px 64px rgba(0, 0, 0, 0.86);
+}
+
+.pause-stat-tile {
+  background: rgba(18, 13, 9, 0.86);
+  border: 1px solid rgba(196, 155, 78, 0.3);
+}
+
+.cmd-palette-backdrop {
+  background: rgba(10, 8, 5, 0.78);
+}
+
+.cmd-palette-modal {
+  background: var(--oak-surface-grad);
+  border: 1.5px solid var(--brass-mid);
+  box-shadow: var(--oak-bevel-shadow), 0 22px 60px rgba(0, 0, 0, 0.84);
+}
+
+.cmd-palette-head {
+  background: linear-gradient(180deg, #302318 0%, #1e1610 100%);
+  border-bottom: 1px solid rgba(196, 155, 78, 0.32);
+}
+
+.cmd-palette-head input {
+  background: #140f0b;
+  border-color: rgba(196, 155, 78, 0.36);
+}
+
+.cmd-palette-prefixes {
+  background: #1a140e;
+  border-bottom: 1px solid rgba(196, 155, 78, 0.22);
+}
+
+.cmd-palette-item {
+  background: rgba(29, 22, 16, 0.78);
+  border: 1px solid rgba(196, 155, 78, 0.16);
+}
+
+.cmd-palette-item:hover,
+.cmd-palette-item.selected {
+  background: linear-gradient(180deg, #3e2e19 0%, #251b0f 100%);
+  border-color: var(--brass-bright);
+}
+
+.cmd-palette-kind {
+  background: rgba(15, 11, 8, 0.82);
+  border-color: rgba(196, 155, 78, 0.36);
+  color: var(--brass-bright);
+}
+
+/* Statecraft Drawer Cards, Chronicle Entries & Utility Badges */
+.intel-card,
+.intel-row,
+.chronicle-entry,
+.parley-proposal-card,
+.codex-art-card {
+  background: rgba(24, 18, 13, 0.84);
+  border-color: rgba(196, 155, 78, 0.28);
+}
+
+.chronicle-entry.highlighted {
+  border-color: var(--brass-bright);
+  box-shadow: 0 0 12px rgba(230, 198, 124, 0.22);
+}
+
+.intel-entity-btn,
+.rp-mini-btn {
+  background: linear-gradient(180deg, #2d231a 0%, #1b1510 100%);
+  border: 1px solid rgba(196, 155, 78, 0.34);
+  color: var(--ink);
+}
+
+.intel-entity-btn:hover,
+.rp-mini-btn:hover {
+  border-color: var(--brass-bright);
+  color: #fff2ce;
+}
+
+/* Feedback Banner, Voice Player, Map Hover Tooltip & CK3 Tooltip Engine */
+.feedback-banner,
+.voice-player-bar,
+.map-hover-tooltip,
+.ck-tooltip {
+  background: var(--oak-surface-grad);
+  border: 1.5px solid var(--brass-mid);
+  box-shadow: var(--oak-bevel-shadow);
+  color: var(--ink);
+}
+
+.ck-tt-head {
+  border-bottom-color: rgba(196, 155, 78, 0.28);
+}
+
+.ck-tt-badge,
+.ck-tt-link,
+.ck-tt-action {
+  background: rgba(33, 25, 17, 0.9);
+  border-color: rgba(196, 155, 78, 0.38);
+  color: var(--brass-bright);
 }
 
 
