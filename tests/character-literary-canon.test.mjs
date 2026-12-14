@@ -59,7 +59,10 @@ test('Cassian literary guidance does not leak protected operational facts', () =
   });
   assert.ok(packet.speaker.literaryProfile);
   assert.match(packet.speaker.coreSecret, /REDACTED/);
-  assert.ok(!JSON.stringify(packet.speaker.literaryProfile).includes('Severic Nhal held'));
+  const dialogueLiteraryProfile = JSON.stringify(packet.speaker.literaryProfile);
+  assert.doesNotMatch(dialogueLiteraryProfile, /establishedAnchors|Veiled Court|surety|Severic Nhal/i);
+  assert.ok(Array.isArray(packet.speaker.literaryProfile.privateVoiceLines));
+  assert.ok(!('canonBoundaries' in packet.speaker.literaryProfile));
 });
 
 test('character dossier renders the selected character literary tensions and independent aims', () => {
