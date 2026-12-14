@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { GameSimulation } from '../game/engine-core.js';
+import { CognitiveNPCBrain } from '../game/npc-brain.js';
+import { buildCognitivePromptPacket, synthesizeOfflineDialogue } from '../game/gemini-bridge.js';
+import { CHARACTER_LITERARY_PROFILE_IDS, getCharacterLiteraryProfile, formatCharacterLiteraryGuidance } from '../game/character-literary-canon.js';
+
+test('literary profiles cover the named principal and major cast with explicit canon boundaries', () => {
+  assert.ok(CHARACTER_LITERARY_PROFILE_IDS.length >= 15);
+  for (const id of CHARACTER_LITERARY_PROFILE_IDS) {
+    const p = getCharacterLiteraryProfile(id);
+    assert.equal(p.characterId, id);
+    assert.ok(p.narrativeFunction.length > 20);
+    assert.ok(p.establishedAnchors.length >= 2);
+    assert.ok(p.centralTensions.length >= 2);
+    assert.ok(p.independentAims.length >= 1);
+    assert.ok(p.dramaticQuestions.length >= 2);
+    assert.ok(p.privateVoiceLines.length >= 1);
+    assert.ok(p.dialogueRules.length >= 1);
+    assert.ok(p.canonBoundaries.length >= 1);
+    assert.ok(formatCharacterLiteraryGuidance(p).length > 30);
+  }
+  assert.equal(getCharacterLiteraryProfile('not_registered'), null);
+  const copy = getCharacterLiteraryProfile('aliya_jamiyeva');
+  copy.centralTensions.push('mutation');
+  assert.ok(!getCharacterLiteraryProfile('aliya_jamiyeva').centralTensions.includes('mutation'));
+});
+
+test('literary guidance reaches the actual cognitive packet and deterministic offline personal dialogue', () => {
+  const sim = new GameSimulation({ seed: 20261214 });
+  const brain = new CognitiveNPCBrain(sim.state);
+  const cedric = brain.getCharacter('cedric_ravenshield');
+  assert.equal(cedric.literaryProfile.characterId, 'cedric_ravenshield');
+
+  const packet = buildCognitivePromptPacket({
+    character: cedric,
+    simState: sim.state,
+    record: brain.getRecord('cedric_ravenshield'),
+    stanceId: 'private_candor',
+    playerPrompt: 'I want to know what loyalty costs you.'
+  });
+  assert.equal(packet.speaker.literaryProfile.characterId, 'cedric_ravenshield');
+  const reply = synthesizeOfflineDialogue(packet);
+  assert.equal(reply.isOfflineDeterministic, true);
+  assert.ok(packet.speaker.literaryProfile.privateVoiceLines.some(line => reply.reply_text.includes(line)));
+});
+
+test('Cassian literary guidance does not leak protected operational facts', () => {
+  const sim = new GameSimulation({ seed: 20261215 });
+  const brain = new CognitiveNPCBrain(sim.state);
+  const cassian = brain.getCharacter('cassian_garamov');
+  const packet = buildCognitivePromptPacket({
+    character: cassian,
+    simState: sim.state,
+    record: brain.getRecord('cassian_garamov'),
+    stanceId: 'private_candor',
+    playerPrompt: 'Speak honestly about your family.'
+  });
+  assert.ok(packet.speaker.literaryProfile);
+  assert.match(packet.speaker.coreSecret, /REDACTED/);
+  assert.ok(!JSON.stringify(packet.speaker.literaryProfile).includes('Severic Nhal held'));
+});
