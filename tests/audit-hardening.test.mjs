@@ -579,6 +579,52 @@ test('Audit 5: Service worker sw.js performs transactional precache, preserves o
   assert.equal(await activeCache.get(cachedKey).text(), `body:${cachedKey}`);
 });
 
+test('Persistence: snapshot export is canonical across nested object insertion order without mutating live state', () => {
+  const first = new GameSimulation({ seed: 919191 });
+  const second = new GameSimulation({ seed: 919191 });
+
+  first.state.meta.serializationOrderProbe = {
+    zeta: 2,
+    alpha: 1,
+    nested: { omega: 4, bravo: 3 }
+  };
+  second.state.meta.serializationOrderProbe = {
+    alpha: 1,
+    zeta: 2,
+    nested: { bravo: 3, omega: 4 }
+  };
+  first.state.meta.serializationArrayProbe = [
+    { id: 'first', zeta: 2, alpha: 1 },
+    { id: 'second', omega: 4, bravo: 3 }
+  ];
+  second.state.meta.serializationArrayProbe = [
+    { alpha: 1, id: 'first', zeta: 2 },
+    { bravo: 3, omega: 4, id: 'second' }
+  ];
+
+  const firstLiveStateBefore = JSON.stringify(first.state);
+  const secondLiveStateBefore = JSON.stringify(second.state);
+  const firstSnapshot = first.exportSnapshot();
+  const secondSnapshot = second.exportSnapshot();
+
+  assert.equal(firstSnapshot, secondSnapshot,
+    'Equivalent nested state must produce byte-identical snapshots regardless of key insertion order.');
+  assert.equal(JSON.stringify(first.state), firstLiveStateBefore,
+    'Canonical serialization must not reorder or mutate the live state.');
+  assert.equal(JSON.stringify(second.state), secondLiveStateBefore,
+    'Canonical serialization must not mutate the second live state.');
+
+  const parsed = JSON.parse(firstSnapshot);
+  assert.deepEqual(parsed.meta.serializationOrderProbe, {
+    alpha: 1,
+    nested: { bravo: 3, omega: 4 },
+    zeta: 2
+  });
+  assert.deepEqual(parsed.meta.serializationArrayProbe.map(item => item.id), ['first', 'second'],
+    'Canonicalization must preserve authored array order.');
+  assert.deepEqual(parsed, first.state);
+});
+
 test('Audit 10: GameSimulation preserves seed 0, diverges on different seeds, and restores RNG stream across reload', () => {
   const simZeroA = new GameSimulation({ seed: 0 });
   const simZeroB = new GameSimulation({ seed: 0 });
