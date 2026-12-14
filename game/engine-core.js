@@ -3257,12 +3257,27 @@ export class GameSimulation {
       updateIntelligenceSightings(this.state, this.graph);
     }
     const loadedFp = computeAuthoritativeStateFingerprint(this.state);
-    if (!this.state.meta.lastDailyChecksum) {
+
+    // Preserve sound diagnostics exactly as stored; repair only missing or stale values.
+    if (this.state.meta.lastDailyChecksum !== loadedFp.checksum8) {
       this.state.meta.lastDailyChecksum = loadedFp.checksum8;
     }
-    if (!this.state.meta.lastDomainFingerprints) {
-      this.state.meta.lastDomainFingerprints = loadedFp.domains;
+
+    const expectedDomains = loadedFp.domains;
+    const storedDomains = this.state.meta.lastDomainFingerprints;
+    const expectedDomainKeys = Object.keys(expectedDomains);
+    const storedDomainsValid = storedDomains
+      && typeof storedDomains === 'object'
+      && !Array.isArray(storedDomains)
+      && Object.keys(storedDomains).length === expectedDomainKeys.length
+      && expectedDomainKeys.every(key =>
+        Object.prototype.hasOwnProperty.call(storedDomains, key)
+        && storedDomains[key] === expectedDomains[key]
+      );
+    if (!storedDomainsValid) {
+      this.state.meta.lastDomainFingerprints = expectedDomains;
     }
+
     this.state.meta.lastInvariantStatus = this.validateInvariants();
 
     this.markDirty(DIRTY_ALL);
