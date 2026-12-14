@@ -149,11 +149,64 @@ def build_widows_notch_sealfort(mats):
     return objs
 
 
+def build_grimwater_mill(mats):
+    objs = []
+    objs.append(add_box('MillBase', (1.58, 1.18, 0.18), (0.0, 0.0, 0.09), mats['stone']))
+    objs.append(add_box('MillHall', (0.86, 0.72, 0.62), (-0.18, 0.08, 0.48), mats['stone']))
+    objs.append(add_cone_roof('MillRoof', 0.64, 0.34, (-0.18, 0.08, 0.96), mats['slate'], verts=4))
+    # Timber waterwheel & millrace sluice
+    objs.append(add_cyl('Waterwheel', 0.32, 0.14, (0.42, -0.06, 0.42), mats['timber'], verts=16))
+    objs.append(add_box('SluiceBox', (0.56, 0.24, 0.14), (0.42, -0.34, 0.22), mats['timber']))
+    objs.append(add_cyl('MillSilo', 0.20, 0.56, (-0.54, -0.30, 0.44), mats['stone'], verts=14))
+    objs.append(add_cone_roof('MillSiloCap', 0.23, 0.22, (-0.54, -0.30, 0.82), mats['slate'], verts=14))
+    return objs
+
+
+def build_rimewatch_fort(mats):
+    objs = []
+    objs.append(add_box('RidgeBase', (1.46, 1.32, 0.28), (0.0, 0.0, 0.14), mats['basalt']))
+    objs.append(add_box('KeepWall', (1.08, 0.96, 0.44), (0.0, 0.0, 0.48), mats['basalt']))
+    objs.append(add_box('SignalTower', (0.46, 0.46, 1.14), (0.14, 0.14, 0.86), mats['stone']))
+    objs.append(add_cyl('BeaconBowl', 0.14, 0.12, (0.14, 0.14, 1.48), mats['iron'], verts=12))
+    objs.append(add_cyl('BeaconFlame', 0.09, 0.10, (0.14, 0.14, 1.56), mats['ember'], verts=10, bevel_w=0))
+    objs.append(add_cone_roof('GateCap', 0.32, 0.26, (-0.32, -0.28, 0.84), mats['slate'], verts=4))
+    return objs
+
+
+def build_blackfen_towers(mats):
+    objs = []
+    objs.append(add_box('Causeway', (1.76, 0.46, 0.16), (0.0, 0.0, 0.28), mats['stone']))
+    objs.append(add_box('ArchPierW', (0.28, 0.52, 0.28), (-0.54, 0.0, 0.14), mats['basalt']))
+    objs.append(add_box('ArchPierE', (0.28, 0.52, 0.28), (0.54, 0.0, 0.14), mats['basalt']))
+    # Twin Basalt Watchtowers flanking Blackfen Bridge
+    for tx in (-0.42, 0.42):
+        objs.append(add_box(f'Tower_{tx}', (0.38, 0.44, 0.98), (tx, 0.24, 0.68), mats['basalt']))
+        objs.append(add_cone_roof(f'TowerRoof_{tx}', 0.30, 0.28, (tx, 0.24, 1.30), mats['slate'], verts=4))
+    objs.append(add_cyl('MarshLantern', 0.08, 0.10, (0.0, 0.18, 0.46), mats['ember'], verts=8, bevel_w=0))
+    return objs
+
+
+def build_ashen_stair_fort(mats):
+    objs = []
+    # Stepped eastern pass terraces rising left-to-right
+    objs.append(add_box('Step1', (0.58, 1.18, 0.26), (-0.54, 0.0, 0.13), mats['basalt']))
+    objs.append(add_box('Step2', (0.58, 1.12, 0.52), (0.0, 0.0, 0.26), mats['basalt']))
+    objs.append(add_box('Step3', (0.58, 1.06, 0.78), (0.54, 0.0, 0.39), mats['basalt']))
+    objs.append(add_box('Gatehouse', (0.48, 0.56, 0.68), (0.54, 0.0, 1.10), mats['stone']))
+    objs.append(add_cone_roof('GateRoof', 0.38, 0.30, (0.54, 0.0, 1.58), mats['slate'], verts=4))
+    objs.append(add_box('IronGate', (0.08, 0.28, 0.36), (0.28, 0.0, 0.96), mats['iron']))
+    return objs
+
+
 LANDMARKS = [
     ('greybridge-arch', 'greybridge', build_greybridge_arch),
     ('ironvein-redoubt', 'ironvein', build_ironvein_redoubt),
     ('goldmere-granary', 'goldmere', build_goldmere_granary),
     ('widows-notch-sealfort', 'widows_notch', build_widows_notch_sealfort),
+    ('grimwater-mill', 'grimwater', build_grimwater_mill),
+    ('rimewatch-fort', 'rimewatch_fort', build_rimewatch_fort),
+    ('blackfen-towers', 'blackfen', build_blackfen_towers),
+    ('ashen-stair-fort', 'ashen_stair', build_ashen_stair_fort),
 ]
 
 

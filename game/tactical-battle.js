@@ -1164,6 +1164,38 @@ export class TacticalBattleEngine {
     return { ok: true, command: spec, remainingUses: spec.maxUses - this.officerCommandUses[commandId] };
   }
 
+  /**
+   * Generation III — Grounded Officer-Fall & Flank-Break Morale Shock.
+   * When a formation drops below 30% strength or suffers an unscreened flank strike,
+   * nearby non-braced allied companies absorb morale shock unless shielded by Aldwin's Flank Screen.
+   */
+  applyFlankAndOfficerShock(targetUnit, isFlanked = false) {
+    if (!targetUnit || targetUnit.routed) return { shockedCount: 0, mitigated: false };
+    if (isFlanked && (targetUnit.flankGuardSec || 0) > 0) {
+      return { shockedCount: 0, mitigated: true, reason: 'Aldwin Flank Screen absorbed the shock.' };
+    }
+    const lowStrength = targetUnit.maxMen > 0 && (targetUnit.men / targetUnit.maxMen) < 0.30;
+    if (!isFlanked && !lowStrength) return { shockedCount: 0, mitigated: false };
+
+    const shockDelta = isFlanked ? 14 : 10;
+    targetUnit.morale = Math.max(0, (targetUnit.morale ?? 70) - shockDelta);
+    let shockedCount = 1;
+    for (const ally of this.units) {
+      if (!ally || ally === targetUnit || ally.side !== targetUnit.side || ally.routed || ally.men <= 0) continue;
+      const dist = Math.hypot((ally.x || 0) - (targetUnit.x || 0), (ally.y || 0) - (targetUnit.y || 0));
+      if (dist <= 220 && (ally.bracedSec || 0) <= 0) {
+        ally.morale = Math.max(0, (ally.morale ?? 70) - Math.round(shockDelta * 0.55));
+        shockedCount++;
+      }
+    }
+    this.battleLog.unshift(
+      isFlanked
+        ? `Flank shock struck ${targetUnit.name || 'formation'} (-${shockDelta} morale across ${shockedCount} unit(s))!`
+        : `Heavy officer casualties shook ${targetUnit.name || 'formation'} (-${shockDelta} morale)!`
+    );
+    return { shockedCount, mitigated: false, shockDelta };
+  }
+
   getAbilityStates() {
     return Object.values(this.abilities).map(a => ({ ...a, ready: a.cd <= 0.01 }));
   }

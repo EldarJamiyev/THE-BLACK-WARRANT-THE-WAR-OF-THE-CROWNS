@@ -2905,42 +2905,92 @@ export function svgToDataUri(svgMarkup) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svgMarkup)}`;
 }
 
-export function getPortraitTier(character) {
+export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
+  vane_garamov: 'assets/art/extended/vane-garamov.jpg',
+  torren_blackbanner: 'assets/art/extended/captain-torren.jpg',
+  captain_torren: 'assets/art/extended/captain-torren.jpg'
+});
+
+export const POLITY_STEWARD_PORTRAITS = Object.freeze({
+  garamov_domain: 'assets/art/characters/Castellan Boren Kael.jpg',
+  valedorn: 'assets/art/characters/Edrin Vale — Master of Heralds · Keeper of Noble Charters.jpg',
+  garam: 'assets/art/characters/Jarl Torsten Frostmane.jpg',
+  avarran: 'assets/art/characters/Chancellor Lady Mira Solen — Imperial Chancellor of Avarra · Chair of the Pass Council.jpg',
+  ashen: 'assets/art/extended/steward-ashen.jpg',
+  steppe: 'assets/art/extended/steward-steppe.jpg',
+  ordel: 'assets/art/characters/Lock-Master Hesper Vane.jpg',
+  thornwald: 'assets/art/characters/Lord Brennan Oakhart.jpg',
+  skeld: 'assets/art/characters/Harbormaster Torbjorn Saltbeard.jpg',
+  veyrmark: 'assets/art/characters/Master Banker Albrecht Silvermint — Senior Assayist of the Silvercross Banking Guild.jpg',
+  lumenhold: 'assets/art/characters/Abbess Celeste Morn.jpg',
+  hollow_crown: 'assets/art/characters/Commander Sorin Blackwater.jpg',
+  marcher: 'assets/art/characters/Foreman Varek Ironlung.jpg'
+});
+
+export function resolveCharacterIllustratedArt(character) {
+  if (!character || typeof character !== 'object') return null;
   if (
-    character &&
     typeof character.art === 'string' &&
     (character.art.startsWith('assets/art/characters/') || character.art.startsWith('assets/art/extended/')) &&
-    /\.(jpe?g|webp)$/i.test(character.art)
+    /\.(jpe?g|webp|png)$/i.test(character.art)
   ) {
-    return 1;
+    return character.art;
   }
-  if (character && (character.cardId != null || character.portraitSvgId != null)) {
-    return 2;
+  const cid = String(character.id || '').trim();
+  if (cid && EXTENDED_CHARACTER_PORTRAITS[cid]) {
+    return EXTENDED_CHARACTER_PORTRAITS[cid];
+  }
+  if (cid && cid.startsWith('steward_')) {
+    const sid = cid.slice('steward_'.length);
+    const st = CANON_SETTLEMENTS.find(s => s.id === sid);
+    const pid = character.polityId || st?.polityId || 'valedorn';
+    return POLITY_STEWARD_PORTRAITS[pid] || POLITY_STEWARD_PORTRAITS.valedorn;
+  }
+  if (character.isLocalAuthority) {
+    const pid = character.polityId || 'valedorn';
+    return POLITY_STEWARD_PORTRAITS[pid] || POLITY_STEWARD_PORTRAITS.valedorn;
+  }
+  if (cid || character.cardId != null || character.portraitSvgId != null || character.name) {
+    const match = CANON_CHARACTERS.find(c =>
+      (cid && c.id === cid) ||
+      (character.cardId != null && c.cardId === character.cardId) ||
+      (character.portraitSvgId != null && c.portraitSvgId === character.portraitSvgId) ||
+      (character.name && c.name === character.name)
+    );
+    if (match?.art && (match.art.startsWith('assets/art/characters/') || match.art.startsWith('assets/art/extended/'))) {
+      return match.art;
+    }
+  }
+  return null;
+}
+
+export function getPortraitTier(character) {
+  if (resolveCharacterIllustratedArt(character)) {
+    return 1;
   }
   return 3;
 }
 
 /**
- * 3-Tier Portrait Fallback Chain:
- *   Tier 1: Local `assets/art/characters/*.jpg|jpeg` if mapped
- *   Tier 2: `./assets/character-portraits/{cardId}.svg` if present on GitHub Pages
- *           (with automatic `onerror` swap to Tier 3 data-URI SVG so missing local SVGs never show broken icons)
- *   Tier 3: Deterministic `generateHeraldicPortraitSVG()` as final fallback
+ * Illustrated Portrait Resolution Chain (Zero Legacy `assets/character-portraits/*.svg` in Gameplay):
+ *   Tier 1: Illustrated artwork in `assets/art/characters/*` or `assets/art/extended/*`
+ *           (auto-resolving partial stubs, Vane Garamov, Captain Torren, and all 13 polity civic stewards)
+ *   Tier 3: Inline deterministic heraldic shield SVG only for unknown synthetic test objects
  */
 export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img') {
   const escAttr = (v) => String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const safeName = escAttr(character?.name || 'Envoy');
-  const tier = getPortraitTier(character);
-  if (tier === 1) {
+  const resolvedArt = resolveCharacterIllustratedArt(character);
+  if (resolvedArt) {
     const isSmallThumb = cssClass.includes('thumb') || cssClass.includes('chip');
-    const baseFile = character.art.replace('assets/art/characters/', '');
+    const baseFile = resolvedArt.replace('assets/art/characters/', '');
     const hasLegacyWebpThumb = /^[a-z0-9-]+\.jpg$/.test(baseFile);
-    const fullArtUrl = formatArtUrl(character.art);
+    const fullArtUrl = formatArtUrl(resolvedArt);
     let thumbSrc = fullArtUrl;
     let usesDerivedThumb = false;
-    if (isSmallThumb && character.art.startsWith('assets/art/characters/')) {
+    if (isSmallThumb && resolvedArt.startsWith('assets/art/characters/')) {
       if (hasLegacyWebpThumb) {
-        thumbSrc = formatArtUrl(character.art.replace('assets/art/characters/', 'assets/art/thumbs/').replace(/\.jpg$/i, '.webp'));
+        thumbSrc = formatArtUrl(resolvedArt.replace('assets/art/characters/', 'assets/art/thumbs/').replace(/\.jpg$/i, '.webp'));
         usesDerivedThumb = true;
       } else {
         const extSlug = baseFile.replace(/\.(?:jpg|jpeg)$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -2953,12 +3003,6 @@ export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img')
     const decoding = isSmallThumb ? 'sync' : 'async';
     const onErr = usesDerivedThumb ? ` onerror="this.onerror=null;this.src='${escAttr(fullArtUrl)}'"` : '';
     return `<img class="${escAttr(cssClass)}" data-portrait-tier="1" data-full-art="${escAttr(fullArtUrl)}" src="${escAttr(thumbSrc)}" alt="${safeName}" referrerPolicy="no-referrer" decoding="${decoding}"${onErr}>`;
-  }
-  if (tier === 2) {
-    const svgId = character.portraitSvgId ?? character.cardId;
-    const fallbackSvg = generateHeraldicPortraitSVG(character);
-    const fallbackUri = svgToDataUri(fallbackSvg);
-    return `<img class="${escAttr(cssClass)}" data-portrait-tier="2" src="./assets/character-portraits/${svgId}.svg" alt="${safeName}" referrerPolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.dataset.portraitTier='3';this.src='${fallbackUri}';">`;
   }
   return generateHeraldicPortraitSVG(character);
 }

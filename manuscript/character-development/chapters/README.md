@@ -6,6 +6,7 @@ This register tracks completed, independent character-viewpoint chapters authore
 |---|---|---:|---|
 | [01-aliya-the-rose-against-the-black-stone.md](./01-aliya-the-rose-against-the-black-stone.md) | Aliya Jamiyeva | 10,029 | complete |
 | [02-serella-the-keeper-of-the-register.md](./02-serella-the-keeper-of-the-register.md) | Serella Garamov | 13,235 | complete |
+| [03-eldar-the-weight-of-the-black-stone.md](./03-eldar-the-weight-of-the-black-stone.md) | Eldar Garamov | 15,591 | complete |
 
 ## Continuity and editorial notes
 
@@ -18,4 +19,6 @@ This register tracks completed, independent character-viewpoint chapters authore
 - The two chapters share established events from different viewpoints; each character's knowledge remains bounded by what she witnessed, received or could reasonably infer.
 - The Writ remains conditional. Aliya's civil authority is distinct from sovereignty and Black Banner command; Cedric's military continuity remains separate.
 - The Campaign Day 1 opening-state facts remain unchanged: no physical confirmation at Blackthorne of Aldric III's death, no Elector summons by Blackthorne and no convened Great Gathering.
+- Eldar's chapter uses a single third-person-limited viewpoint spanning late autumn at age thirty-two—from frontier inspections along Frostgate and Greybridge, Upper Solar counsel with Vane Garamov, and Chancery/granary audits with Master Garran Holt, Master Odran Voss, Lord Lucien Veyne and Cassian Garamov through the sealing of the Standing Regency Writ and Command Continuity Charter to Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch) on Blackthorne Keep's parapet.
+- Eldar's chapter preserves his 100/100 peak-human canon alongside strict mortal and evidentiary limits: Vane holds no constitutional office or command authority; Eldar observes southern factoring and ledger pressure without discovering Cassian's concealed communications with Master Severic Nhal; Aliya's civil regency remains conditional and separate from sovereignty and Cedric's military continuity; and Campaign Day 1 · 06:00 closes without physical confirmation of Aldric III's death, Elector summons or a convened Great Gathering.
 - This register is updated only after a complete chapter is saved and its word count is verified from the repository copy.

@@ -522,14 +522,13 @@ test('8. 3-Tier Portrait Fallback Chain (Local JPG -> GitHub Pages SVG with Fall
   assert.equal(getPortraitTier(evelia), 1);
   assert.ok(getCharacterPortraitMarkup(evelia).includes('Lady Evelia Rosethorne'));
 
-  // Tier 2: Unmapped character with cardId/portraitSvgId falls back cleanly with onerror Tier 3 SVG
+  // Generation III Zero-Legacy-SVG Contract: Partial character stub without .art auto-resolves to Tier-1 assets/art/characters/* (NEVER assets/character-portraits/*.svg)
   const unmappedWithCard = { ...evelia, art: null };
-  assert.equal(getPortraitTier(unmappedWithCard), 2);
-  const tier2Html = getCharacterPortraitMarkup(unmappedWithCard);
-  assert.ok(tier2Html.includes('./assets/character-portraits/28.svg'));
-  assert.ok(tier2Html.includes('data-portrait-tier="2"'));
-  assert.ok(tier2Html.includes('onerror='));
-  assert.ok(tier2Html.includes('data:image/svg+xml;utf8,'));
+  assert.equal(getPortraitTier(unmappedWithCard), 1);
+  const resolvedStubHtml = getCharacterPortraitMarkup(unmappedWithCard);
+  assert.ok(!resolvedStubHtml.includes('character-portraits'), 'Gameplay must never load legacy assets/character-portraits/*.svg');
+  assert.ok(resolvedStubHtml.includes('data-portrait-tier="1"'));
+  assert.ok(resolvedStubHtml.includes('Lady Evelia Rosethorne'));
 
   // Tier 3: Arbitrary procedural minor lord with no JPG and no cardId falls back directly to generateHeraldicPortraitSVG()
   const minor = { name: 'Captain Vorn of Greybridge', polityId: 'garamov' };

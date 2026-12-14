@@ -1526,6 +1526,20 @@ class BlackWarrantApp {
         if (res?.message) this.showFeedback(res.message);
         this._drawerActionTaken = true;
         this.renderDrawer();
+      } else if (action === 'defer-audience') {
+        audio.playClick();
+        const audId = actEl.dataset.id;
+        const lr = this.sim?.state?.livingRealm;
+        if (lr && Array.isArray(lr.pendingAudiences)) {
+          const target = lr.pendingAudiences.find(a => a.id === audId || a.characterId === audId);
+          lr.pendingAudiences = lr.pendingAudiences.filter(a => a.id !== audId && a.characterId !== audId);
+          if (target?.characterId && target.urgency >= 80 && this.sim?.state?.npcMemories?.[target.characterId]) {
+            this.sim.state.npcMemories[target.characterId].resentment = Math.min(100, (this.sim.state.npcMemories[target.characterId].resentment || 10) + 3);
+          }
+          this.showFeedback(`Deferred audience with ${target?.characterName || 'petitioner'} for 3 days.`);
+        }
+        this.updateAudienceBellUI();
+        this.renderDrawer();
       } else if (action === 'export-playtest-telemetry') {
         audio.playClick();
         const bundle = telemetry.exportPlaytestBundle();
@@ -3803,6 +3817,7 @@ class BlackWarrantApp {
     document.querySelectorAll('[data-speed]').forEach(btn => {
       btn.classList.toggle('active', !this.sim.state.meta.paused && Number(btn.dataset.speed) === this.sim.state.meta.speed);
     });
+    this.updateAudienceBellUI();
   }
 
   refreshOutlinerOnly(browserOnly = false, includeBrowser = true) {

@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { GameSimulation } from '../game/engine-core.js';
-import { CANON_SETTLEMENTS } from '../game/canon-data.js';
+import { CANON_SETTLEMENTS, POLITY_STEWARD_PORTRAITS, EXTENDED_CHARACTER_PORTRAITS, getCharacterPortraitMarkup, getPortraitTier } from '../game/canon-data.js';
+import { LANDMARK_SEAT_SPRITE_PATHS } from '../game/terrain-baker.js';
 import { ALL_COGNITIVE_NPCS, isDeceasedHistoricalCharacter } from '../game/npc-dossiers.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { synthesizeOfflineDialogue } from '../game/gemini-bridge.js';
@@ -293,4 +294,54 @@ test('Generation II — Vane Portrait, 4 Chronicle Vignettes, 4 Blender 5.3 Land
   assert.equal(audio.resolveRegionAmbienceId('skeld', 'harbour_coast', 'hub'), 'marsh_rain_water');
   assert.equal(audio.resolveRegionAmbienceId('steppe', 'open_steppe', 'map'), 'steppe_gale_dust');
   assert.equal(audio.resolveRegionAmbienceId('garamov_domain', 'mountain_pass', 'map'), 'mountain_wind_snow');
+});
+
+test('Generation III — Zero assets/character-portraits in Gameplay, 100% Manhwa Portrait Coverage, 8 Blender 5.3 Landmarks on Map, Officer Pips & Morale Shock', () => {
+  const sim = new GameSimulation({ seed: 20261221 });
+
+  // 1. Every extended portrait & all 13 polity steward portraits exist on disk
+  for (const [k, rel] of Object.entries({ ...EXTENDED_CHARACTER_PORTRAITS, ...POLITY_STEWARD_PORTRAITS })) {
+    assert.ok(fs.existsSync(new URL(`../${rel}`, import.meta.url)), `Missing Tier-1 portrait for ${k}: ${rel}`);
+  }
+
+  // 2. Render ALL 120 Settlement Hubs and ALL 99+1 Character portraits: ZERO occurrences of assets/character-portraits/*.svg!
+  for (const s of CANON_SETTLEMENTS) {
+    const hubHtml = renderSettlementHubHTML(s, 'lords_hall', sim);
+    assert.ok(!hubHtml.includes('character-portraits'), `Settlement hub ${s.id} must never reference assets/character-portraits`);
+  }
+  for (const c of ALL_COGNITIVE_NPCS) {
+    const markup = getCharacterPortraitMarkup(c);
+    assert.equal(getPortraitTier(c), 1, `${c.id} must resolve to Tier 1`);
+    assert.ok(!markup.includes('character-portraits'), `${c.id} must never reference assets/character-portraits`);
+  }
+  // Local civic authority for previously empty seat resolves to Tier-1 illustrated art
+  const gbSteward = new CognitiveNPCBrain(sim.state).getCharacter('steward_greybridge');
+  assert.equal(getPortraitTier(gbSteward), 1);
+  assert.ok(!getCharacterPortraitMarkup(gbSteward).includes('character-portraits'));
+
+  // 3. All 8 Blender 5.3 Cycles AgX landmarks exist on disk, are mapped in LANDMARK_SEAT_SPRITE_PATHS, and precached in sw.js
+  assert.equal(Object.keys(LANDMARK_SEAT_SPRITE_PATHS).length, 8);
+  const swText = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  for (const [sid, rel] of Object.entries(LANDMARK_SEAT_SPRITE_PATHS)) {
+    const cleanRel = rel.replace(/^\.\//, '');
+    assert.ok(fs.existsSync(new URL(`../${cleanRel}`, import.meta.url)), `Missing Blender 5.3 landmark ${sid}: ${cleanRel}`);
+    assert.ok(swText.includes(cleanRel), `sw.js must precache Blender landmark ${cleanRel}`);
+  }
+
+  // 4. Officer portrait pips on Battle HUD + Flank/Officer-Fall Morale Shock mitigated by Aldwin's Flank Screen
+  const html = fs.readFileSync(new URL('../game.html', import.meta.url), 'utf8');
+  assert.match(html, /officer-cmd-pip/);
+  assert.match(html, /captain-torren\.jpg/);
+
+  const engine = new TacticalBattleEngine({ scenarioId: 'thornwald_deep_forest' });
+  engine.phase = 'active';
+  engine.paused = false;
+  const target = engine.units.find(u => u.side === 'player');
+  const beforeMorale = target.morale;
+  const shock = engine.applyFlankAndOfficerShock(target, true);
+  assert.equal(shock.mitigated, false);
+  assert.ok(target.morale < beforeMorale);
+  engine.triggerOfficerCommand('aldwin_flank_screen');
+  const mitigatedShock = engine.applyFlankAndOfficerShock(target, true);
+  assert.equal(mitigatedShock.mitigated, true);
 });

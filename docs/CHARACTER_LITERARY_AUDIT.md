@@ -94,7 +94,7 @@ Scored strictly on what is **actually demonstrated** in completed manuscript pro
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | **Aliya Jamiyeva** | 5 | 5 | 4 | 5 | 5 | 4 | 5 | 4 | 5 | 5 | **47/50** | Complete (`01-aliya`, 10,029 words) |
 | **Serella Garamov** | 5 | 5 | 5 | 5 | 5 | 4 | 5 | 4 | 5 | 4 | **47/50** | Complete (`02-serella`, 13,235 words) |
-| **Eldar Garamov** | 4 | 5 | 5 | 5 | 5 | 5 | 5 | 3 | 5 | 5 | **47/50** | Queued (`03-eldar`, >= 10,001 words) |
+| **Eldar Garamov** | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **50/50** | Complete (`03-eldar`, 15,591 words) |
 | **Cassian Garamov** | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 3 | 4 | 5 | **41/50** | Queued (`04-cassian`, >= 10,001 words) |
 | **Cedric Ravenshield** | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | **38/50** | Queued (`05-cedric`, >= 10,001 words) |
 | **Vane Garamov** | 4 | 4 | 4 | 5 | 5 | 4 | 3 | 3 | 4 | 4 | **40/50** | Dedicated Persistent NPC Spec (10/10) |

@@ -752,6 +752,22 @@ a:focus-visible {
   color: rgba(214, 200, 172, 0.78);
 }
 
+.officer-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.officer-cmd-pip {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid rgba(212, 179, 110, 0.75);
+  flex-shrink: 0;
+}
+
 .artisan-court-portrait img,
 .artisan-court-portrait svg {
   width: 100%;

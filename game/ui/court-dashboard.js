@@ -742,7 +742,10 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
                   <span class="intel-severity ${c.category === 'Urgent' ? 'high' : 'med'}">${esc(c.category)}</span>
                   <strong>${esc(c.title)}</strong>
                 </div>
-                <button type="button" class="cmd-btn" style="padding:2px 8px;font-size:11px" data-action="${esc(c.actionType)}" ${c.actionTarget ? (c.actionType === 'open-parley' || c.actionType === 'open-dossier' ? `data-id="${esc(c.actionTarget)}"` : `data-drawer="${esc(c.actionTarget)}"`) : ''}>${esc(c.actionLabel)}</button>
+                <div style="display:flex;gap:4px;flex-shrink:0">
+                  <button type="button" class="cmd-btn" style="padding:2px 8px;font-size:11px" data-action="${esc(c.actionType)}" ${c.actionTarget ? (c.actionType === 'open-parley' || c.actionType === 'open-dossier' ? `data-id="${esc(c.actionTarget)}"` : `data-drawer="${esc(c.actionTarget)}"`) : ''}>${esc(c.actionLabel)}</button>
+                  ${c.category && /Audience/i.test(c.category) ? `<button type="button" class="cmd-btn" style="padding:2px 7px;font-size:10.5px" data-action="defer-audience" data-id="${esc(c.actionTarget)}">Defer 3d</button>` : ''}
+                </div>
               </div>
               <div class="intel-row-sub">${esc(c.summary)}</div>
               ${guidanceLevel !== 'expert' ? `<div style="font-size:11px;color:var(--gold-bright)">▸ Counsel: ${esc(c.recommendation)}</div>` : ''}

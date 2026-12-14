@@ -8,7 +8,7 @@
  *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
  */
 
-const CACHE_VERSION = 'bw-artisan-v6.13.0';
+const CACHE_VERSION = 'bw-artisan-v6.14.0';
 const PRECACHE_URLS = [
   './game.html',
   './assets/fonts/typography.css',
@@ -17,6 +17,21 @@ const PRECACHE_URLS = [
   './manifest.webmanifest',
   './assets/art/main-menu-stage.webp',
   './assets/art/extended/vane-garamov.jpg',
+  './assets/art/extended/captain-torren.jpg',
+  './assets/art/extended/steward-ashen.jpg',
+  './assets/art/extended/steward-steppe.jpg',
+  './assets/art/chronicle/the-fallen-king.jpg',
+  './assets/art/chronicle/the-seven-electors.jpg',
+  './assets/art/chronicle/the-veiled-court.jpg',
+  './assets/art/chronicle/the-war-of-crowns.jpg',
+  './assets/sprites/seats/landmarks/greybridge-arch.webp',
+  './assets/sprites/seats/landmarks/ironvein-redoubt.webp',
+  './assets/sprites/seats/landmarks/goldmere-granary.webp',
+  './assets/sprites/seats/landmarks/widows-notch-sealfort.webp',
+  './assets/sprites/seats/landmarks/grimwater-mill.webp',
+  './assets/sprites/seats/landmarks/rimewatch-fort.webp',
+  './assets/sprites/seats/landmarks/blackfen-towers.webp',
+  './assets/sprites/seats/landmarks/ashen-stair-fort.webp',
   './assets/art/tactical/steppe-open-plains.jpg',
   './assets/art/tactical/thornwald-deep-forest.jpg',
   './assets/art/tactical/skeld-coastal-harbour.jpg',

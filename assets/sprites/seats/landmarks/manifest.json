@@ -23,6 +23,26 @@
       "slug": "widows-notch-sealfort",
       "settlementId": "widows_notch",
       "path": "assets/sprites/seats/landmarks/widows-notch-sealfort.webp"
+    },
+    {
+      "slug": "grimwater-mill",
+      "settlementId": "grimwater",
+      "path": "assets/sprites/seats/landmarks/grimwater-mill.webp"
+    },
+    {
+      "slug": "rimewatch-fort",
+      "settlementId": "rimewatch_fort",
+      "path": "assets/sprites/seats/landmarks/rimewatch-fort.webp"
+    },
+    {
+      "slug": "blackfen-towers",
+      "settlementId": "blackfen",
+      "path": "assets/sprites/seats/landmarks/blackfen-towers.webp"
+    },
+    {
+      "slug": "ashen-stair-fort",
+      "settlementId": "ashen_stair",
+      "path": "assets/sprites/seats/landmarks/ashen-stair-fort.webp"
     }
   ]
 }

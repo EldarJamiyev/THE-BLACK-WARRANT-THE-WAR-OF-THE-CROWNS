@@ -12,7 +12,7 @@
  */
 
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from './npc-dossiers.js';
-import { CANON_SETTLEMENTS, POLITIES } from './canon-data.js';
+import { CANON_SETTLEMENTS, POLITIES, POLITY_STEWARD_PORTRAITS } from './canon-data.js';
 import {
   recordDirectedRelationshipDelta,
   writeNpcEpisodicMemory,
@@ -48,6 +48,7 @@ export function buildLocalAuthorityCharacter(charId, simState = null) {
     locationId: settlement.id,
     isLocalAuthority: true,
     settlementId: settlement.id,
+    art: POLITY_STEWARD_PORTRAITS[settlement.polityId] || POLITY_STEWARD_PORTRAITS.valedorn,
     gender: 'neutral',
     personality: {
       honour: settlement.isDomainInterior ? 82 : 66,

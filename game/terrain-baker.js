@@ -113,6 +113,17 @@ export const NAMED_SEAT_SPRITE_PATHS = Object.freeze({
   hollow_crown_citadel: './assets/sprites/seats/hollow-crown-citadel.webp'
 });
 
+export const LANDMARK_SEAT_SPRITE_PATHS = Object.freeze({
+  greybridge: './assets/sprites/seats/landmarks/greybridge-arch.webp',
+  ironvein: './assets/sprites/seats/landmarks/ironvein-redoubt.webp',
+  goldmere: './assets/sprites/seats/landmarks/goldmere-granary.webp',
+  widows_notch: './assets/sprites/seats/landmarks/widows-notch-sealfort.webp',
+  grimwater: './assets/sprites/seats/landmarks/grimwater-mill.webp',
+  rimewatch_fort: './assets/sprites/seats/landmarks/rimewatch-fort.webp',
+  blackfen: './assets/sprites/seats/landmarks/blackfen-towers.webp',
+  ashen_stair: './assets/sprites/seats/landmarks/ashen-stair-fort.webp'
+});
+
 export const NAMED_SEAT_WINTER_SPRITE_PATHS = Object.freeze({
   blackthorne_keep: './assets/sprites/seats/blackthorne-keep-winter.webp',
   frostgate: './assets/sprites/seats/frostgate-citadel-winter.webp',
@@ -332,7 +343,7 @@ export class TerrainChunkBaker {
       img.src = url;
       this.archSprites[key] = img;
     }
-    for (const [seatId, url] of Object.entries(NAMED_SEAT_SPRITE_PATHS)) {
+    for (const [seatId, url] of Object.entries({ ...NAMED_SEAT_SPRITE_PATHS, ...LANDMARK_SEAT_SPRITE_PATHS })) {
       pending++;
       const img = new Image();
       img.onload = onDone;

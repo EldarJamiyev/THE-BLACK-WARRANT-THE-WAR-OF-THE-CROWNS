@@ -229,6 +229,9 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
             <button type="button" class="cmd-btn ${siege.assaultReady ? 'gold' : ''}" data-action="launch-battle" data-scenario="walled_siege" data-location="${esc(settlement.id)}" ${siege.assaultReady ? '' : 'disabled'} title="${siege.assaultReady ? 'Walls or defender morale weakened — launch 2D Walled Siege assault!' : 'Weaken walls (<=65%) or defender morale (<=55%) or reach 50% siege-works first'}">
               ${siege.assaultReady ? 'Launch 2D Walled Siege Assault' : '2D Walled Siege (Awaiting Breach / Morale Drop)'}
             </button>
+            <button type="button" class="cmd-btn" data-action="siege-op" data-id="${esc(settlement.id)}" data-op="tighten_investment">Tighten Investment (250 SM)</button>
+            <button type="button" class="cmd-btn" data-action="siege-op" data-id="${esc(settlement.id)}" data-op="intercept_relief">Intercept Relief (320 SM)</button>
+            <button type="button" class="cmd-btn gold" data-action="siege-op" data-id="${esc(settlement.id)}" data-op="negotiate_surrender">Offer Surrender Terms</button>
             <button type="button" class="cmd-btn danger" data-action="lift-siege" data-location="${esc(settlement.id)}">Lift Siege</button>
           </div>
         ` : `
