@@ -16,6 +16,6 @@ test("completed character chapters are registered, single-viewpoint and at least
 
   assert.equal(chapters.get("01-aliya-the-rose-against-the-black-stone.md").viewpoint, "Aliya Jamiyeva");
   assert.equal(chapters.get("01-aliya-the-rose-against-the-black-stone.md").words, 10029);
-  assert.equal(chapters.get("02-serella-the-keeper-of-the-register.md").viewpoint, "Serella");
+  assert.equal(chapters.get("02-serella-the-keeper-of-the-register.md").viewpoint, "Serella Garamov");
   assert.equal(chapters.get("02-serella-the-keeper-of-the-register.md").words, 13235);
 });
