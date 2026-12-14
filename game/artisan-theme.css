@@ -318,8 +318,8 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* Strict Mobile Safe-Area & Topbar <= 96px Guarantee */
-@media (max-width: 768px) {
+/* Strict Mobile & Compact Desktop Safe-Area Guarantee */
+@media (max-width: 1179px) {
   .artisan-crown-banner {
     display: none !important;
   }
@@ -2283,8 +2283,14 @@ a:focus-visible {
 
 .artisan-engine-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .artisan-engine-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .artisan-engine-card {
@@ -2360,6 +2366,7 @@ a:focus-visible {
 }
 
 .artisan-selected-ribbon {
+  display: none;
   position: absolute;
   top: 7px;
   right: -24px;
@@ -2375,6 +2382,10 @@ a:focus-visible {
   background: linear-gradient(180deg, #f5dc93 0%, #c89d47 100%);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
   pointer-events: none;
+}
+
+.artisan-arch-card.active .artisan-selected-ribbon {
+  display: block;
 }
 
 .artisan-arch-icon {
@@ -2563,6 +2574,75 @@ a:focus-visible {
 .enc-loc-card {
   background: linear-gradient(180deg, #251c14 0%, #18120c 100%);
   border: 1px solid rgba(196, 155, 78, 0.3);
+}
+
+/* Unified Dark-Oak & Hammered-Brass Scrollbars Across All Artisan Panels */
+.artisan-ai-body,
+.artisan-book-cover,
+.artisan-book-page-left,
+.artisan-book-page-right,
+.artisan-seat-scroll,
+.artisan-mixer-body,
+.bottom-rpg-dock,
+.drawer-body,
+.outliner-body,
+.settlement-content,
+.dilemma-card {
+  scrollbar-width: thin;
+  scrollbar-color: #8c6a34 #15100b;
+}
+
+.artisan-ai-body::-webkit-scrollbar,
+.artisan-book-cover::-webkit-scrollbar,
+.artisan-book-page-left::-webkit-scrollbar,
+.artisan-book-page-right::-webkit-scrollbar,
+.artisan-seat-scroll::-webkit-scrollbar,
+.artisan-mixer-body::-webkit-scrollbar,
+.bottom-rpg-dock::-webkit-scrollbar,
+.drawer-body::-webkit-scrollbar,
+.outliner-body::-webkit-scrollbar,
+.settlement-content::-webkit-scrollbar,
+.dilemma-card::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.artisan-ai-body::-webkit-scrollbar-track,
+.artisan-book-cover::-webkit-scrollbar-track,
+.artisan-book-page-left::-webkit-scrollbar-track,
+.artisan-book-page-right::-webkit-scrollbar-track,
+.artisan-seat-scroll::-webkit-scrollbar-track,
+.artisan-mixer-body::-webkit-scrollbar-track,
+.bottom-rpg-dock::-webkit-scrollbar-track,
+.drawer-body::-webkit-scrollbar-track,
+.outliner-body::-webkit-scrollbar-track,
+.settlement-content::-webkit-scrollbar-track,
+.dilemma-card::-webkit-scrollbar-track {
+  background: #15100b;
+  border-radius: 4px;
+}
+
+.artisan-ai-body::-webkit-scrollbar-thumb,
+.artisan-book-cover::-webkit-scrollbar-thumb,
+.artisan-book-page-left::-webkit-scrollbar-thumb,
+.artisan-book-page-right::-webkit-scrollbar-thumb,
+.artisan-seat-scroll::-webkit-scrollbar-thumb,
+.artisan-mixer-body::-webkit-scrollbar-thumb,
+.bottom-rpg-dock::-webkit-scrollbar-thumb,
+.drawer-body::-webkit-scrollbar-thumb,
+.outliner-body::-webkit-scrollbar-thumb,
+.settlement-content::-webkit-scrollbar-thumb,
+.dilemma-card::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9c773d 0%, #6b4e23 100%);
+  border: 1px solid #2b2015;
+  border-radius: 4px;
+}
+
+.artisan-ai-body::-webkit-scrollbar-thumb:hover,
+.artisan-book-cover::-webkit-scrollbar-thumb:hover,
+.artisan-seat-scroll::-webkit-scrollbar-thumb:hover,
+.bottom-rpg-dock::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #c49b4e 0%, #8c6a34 100%);
 }
 
 

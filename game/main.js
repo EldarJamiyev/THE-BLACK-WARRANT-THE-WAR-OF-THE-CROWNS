@@ -1699,7 +1699,9 @@ class BlackWarrantApp {
           const customOrVal = document.getElementById('aiCustomOrModelInput')?.value?.trim();
           document.getElementById('aiModelInput').value = (p.id === 'openrouter_roleplay' && customOrVal) ? customOrVal : p.model;
           document.querySelectorAll('[data-action="select-ai-preset"]').forEach(btn => {
-            btn.classList.toggle('gold', btn.dataset.preset === p.id);
+            const isMatch = btn.dataset.preset === p.id;
+            btn.classList.toggle('active', isMatch);
+            btn.classList.toggle('gold', isMatch);
           });
         } else {
           saveAIEngineSettings({ preset: p.id, baseUrl: p.baseUrl, model: p.model });

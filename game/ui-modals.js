@@ -1231,7 +1231,7 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
               const subText = pm.sub || (p.label.match(/\(([^)]+)\)/)?.[1] || 'Neural Engine Profile');
               return `
                 <button type="button" class="artisan-arch-card ${isSelected ? 'active' : ''}" data-action="select-ai-preset" data-preset="${p.id}">
-                  ${isSelected ? '<span class="artisan-selected-ribbon">SELECTED</span>' : ''}
+                  <span class="artisan-selected-ribbon">SELECTED</span>
                   <span class="artisan-arch-icon" aria-hidden="true">${pm.icon || '⚙'}</span>
                   <span class="artisan-arch-copy">
                     <strong>${esc(titleText)}</strong>
