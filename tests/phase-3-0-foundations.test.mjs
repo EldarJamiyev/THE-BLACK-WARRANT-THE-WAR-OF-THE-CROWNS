@@ -163,16 +163,25 @@ test('Phase 3.0 automation bridge: strict loopback + opt-in gating & semantic AP
 });
 
 
-test('Phase 3.0 character locations: every registered character has a valid gazetteer seat', () => {
-  const validLocationIds = new Set(GAZETTEER_LOCATIONS.map(location => location.id));
+test('Phase 3.0 character locations: every registered character has a valid playable gazetteer seat', () => {
+  const playableLocationIds = new Set(CANON_SETTLEMENTS.map(location => location.id));
+  const gazetteerLocationIds = new Set(GAZETTEER_LOCATIONS.map(location => location.id));
   const characterIds = ALL_COGNITIVE_NPCS.map(character => character.id);
   const invalidAssignments = ALL_COGNITIVE_NPCS
-    .filter(character => !character.locationId || !validLocationIds.has(character.locationId))
+    .filter(character => !character.locationId
+      || !playableLocationIds.has(character.locationId)
+      || !gazetteerLocationIds.has(character.locationId))
     .map(character => ({ id: character.id, locationId: character.locationId }));
 
+  assert.equal(playableLocationIds.size, 120, 'The runtime canonical map must expose all 120 gazetteer locations.');
+  assert.deepEqual(
+    [...playableLocationIds].sort(),
+    [...gazetteerLocationIds].sort(),
+    'The playable canonical registry must include every gazetteer location exactly once.'
+  );
   assert.equal(characterIds.length, 99);
   assert.equal(new Set(characterIds).size, 99, 'Character registry must not duplicate character IDs.');
-  assert.deepEqual(invalidAssignments, [], 'Every character must be assigned to a real gazetteer location.');
+  assert.deepEqual(invalidAssignments, [], 'Every character must be assigned to a playable gazetteer location.');
 });
 
 test('Phase 3.0 character locations: Blackthorne court resolves all thirteen occupants and preserves curated order', () => {
@@ -249,4 +258,38 @@ test('Phase 3.0 character locations: deceased monarchs remain accessible as hist
 
   assert.ok(!roster.present.some(entry => entry.character.id === 'aldric_iii'));
   assert.ok(roster.historical.some(entry => entry.character.id === 'aldric_iii'));
+});
+
+
+test('Phase 3.0 character locations: the full cast appears exactly once across playable settlement hubs', () => {
+  const simState = {
+    logistics: { playerParty: { currentNodeId: 'blackthorne_keep' } },
+    livingRealm: { characterLives: {} }
+  };
+  const appearances = new Map();
+
+  for (const settlement of CANON_SETTLEMENTS) {
+    const roster = resolveSettlementCharacterRoster(settlement, simState, ALL_COGNITIVE_NPCS);
+    for (const [group, entries] of [
+      ['present', roster.present],
+      ['travelling', roster.travelling],
+      ['historical', roster.historical]
+    ]) {
+      for (const entry of entries) {
+        const existing = appearances.get(entry.character.id) || [];
+        existing.push({ locationId: settlement.id, group });
+        appearances.set(entry.character.id, existing);
+      }
+    }
+  }
+
+  assert.equal(appearances.size, 99, 'Every canonical character must be visible at a playable location.');
+  for (const character of ALL_COGNITIVE_NPCS) {
+    const placements = appearances.get(character.id) || [];
+    assert.equal(placements.length, 1, `${character.name} must appear at exactly one location.`);
+    const expectedLocation = character.id === 'eldar_garamov'
+      ? simState.logistics.playerParty.currentNodeId
+      : character.locationId;
+    assert.equal(placements[0].locationId, expectedLocation, `${character.name} must remain at their assigned location.`);
+  }
 });
