@@ -54,3 +54,10 @@ The interlude gives clearer stages for the early household years, small duties, 
 ## Named adversaries
 
 - [../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md](../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md) — authoritative identity register for newly named perpetrators, principal opponents, operational aliases, commercial paymasters and unresolved cases. The names are also inserted into the relevant scenes of the main chronicle.
+
+
+## Companion-scene development
+
+- [The Weight of the Writ — Aliya Jamiyeva](./companion-scenes/aliya-the-weight-of-the-writ.md) — a third-person-limited Campaign Day 1 development fragment. It is **not** a completed chapter and must not be counted toward the 10,001-word threshold until expanded and continuity-reviewed.
+
+Companion scenes are a workspace for character-centred development. Promote a scene into the completed manuscript sequence only after its POV, chronology, canon and minimum word-count gates pass.
