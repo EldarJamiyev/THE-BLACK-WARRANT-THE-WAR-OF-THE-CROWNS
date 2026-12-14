@@ -180,7 +180,10 @@ test('Phase 2.2B: Parallel 5-year (1,800-day) causal balance, 5-domain ledger, c
       buildContTask(c2, 720, CAMPAIGN_DAYS)
     ]
   };
-  writeJsonArtifact(getPhase22bReportPath('phase-2-2b-long-continuations-bundle.json'), longContinuationBundle);
+  // Store the continuation inputs in the canonical report itself. GitHub Actions runs each
+  // test file in an isolated Node test worker; a sidecar in a temp directory is not a reliable
+  // cross-file handoff. The report path is shared explicitly through PHASE_2_2B_REPORT_PATH.
+
 
   // Wave 2 (fast/medium continuations inside this suite): 1080->1800, 1440->1800, 1800->1800 terminal exact restore,
   // mid-season 150->360, and post-consequential-event mid-hour ->360!
@@ -259,11 +262,15 @@ test('Phase 2.2B: Parallel 5-year (1,800-day) causal balance, 5-domain ledger, c
     pairedPolicyComparisons,
     campaigns: compactCampaigns,
     remainingCampaignContinuations: continuationResults,
+    longHorizonContinuationBundle: longContinuationBundle,
     aggregateClassifications,
     experimentsAndIntegrityAudit: experimentsEvidence
   };
 
   const reportPath = writeJsonArtifact(getPhase22bReportPath(), report);
+  const persistedReport = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+  assert.equal(persistedReport.longHorizonContinuationBundle?.tasks?.length, 3,
+    'The three long-horizon continuation inputs must be persisted in the shared report.');
 
   console.log('PHASE_2_2B_FIVE_YEAR_SUMMARY=' + JSON.stringify({
     reportPath,
