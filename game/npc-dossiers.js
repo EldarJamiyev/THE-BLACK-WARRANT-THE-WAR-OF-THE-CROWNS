@@ -8,6 +8,7 @@
 import { CANON_CHARACTERS, EXTENDED_ART_ASSETS, CHARACTER_28_ART_ASSETS } from './canon-data.js';
 import { getCharacterPoliticalProfile } from './political-registry.js';
 import { applyEldarSovereignCanon, ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT } from './eldar-sovereign-canon.js';
+import { getCharacterLiteraryProfile } from './character-literary-canon.js';
 
 const PRIVATE_ELDAR_AUTHORED_PROFILE_FIELDS = new Set([
   'biography',
@@ -2559,6 +2560,7 @@ export function getFullCharacterProfile(character, simState = null) {
     redLines: custom.redLines || 'Refuses reckless vows that sacrifice sworn households without cause.',
     fears: custom.fears || 'Supply collapse or sudden betrayal during winter.',
     rivalries: custom.rivalries || 'Rival claimants and untrusted border agents.',
+    literaryProfile: getCharacterLiteraryProfile(character.id),
     cadence: p.ambition > 70 ? 'Assertive, strategic' : (p.paranoia > 65 ? 'Guarded, elliptical' : 'Measured, deliberate'),
     openingDisposition: character.polityId === 'garamov_domain' ? 'Sworn Ally' : 'Formal Protocol',
     homeLocationId: character.locationId || 'blackthorne_keep',
