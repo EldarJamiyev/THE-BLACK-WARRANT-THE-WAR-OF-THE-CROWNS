@@ -1,9 +1,6 @@
 ---
 name: blender-studio
-description: >
-  Offline Blender 5.3 studio baking rules for The Black Warrant Pure-2D assets:
-  procedural PBR node shaders, architectural beveling, AgX + OpenImageDenoise,
-  tilted isometric camera, and mandatory visual inspection gates.
+description: Offline Blender 5.3 Cycles AgX PBR baking for static Pure-2D plates, seats, and sprites.
 ---
 
 # Blender 5.3 Offline Studio Asset Baker Rules

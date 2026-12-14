@@ -1,11 +1,6 @@
 ---
 name: save-systems
-description: >
-  Engine-neutral save and load with Godot and Python code: what to serialize, slots and autosave,
-  atomic writes and versioned migration. Use for save/load or a continue button, or saves that
-  corrupt after a crash or break after a patch. Not for Roblox DataStores (`roblox-datastores`),
-  data assets (`godot-resources`, `unity-scriptableobjects`) or genre save screens (`rpg`,
-  `visual-novel`).
+description: Atomic IndexedDB/localStorage saves, schema v4 migrations, payload digests, and export.
 ---
 
 # Save systems

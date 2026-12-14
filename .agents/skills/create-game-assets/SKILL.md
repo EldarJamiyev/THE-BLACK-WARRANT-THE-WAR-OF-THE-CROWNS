@@ -1,11 +1,6 @@
 ---
 name: create-game-assets
-description: >
-  Plans, generates or sources, and validates consistent game art: style guides, sprites, pixel
-  art, tilesets, icons and textures, with QA and licence records. Use when making or AI-generating
-  game art, fixing fake transparency, or checking Steam AI disclosure. Not for engine import
-  (`godot-tilemap`, `godot-animation`, `unity-tilemap-2d`), UI layout (`game-ui-ux`) or sound
-  (`audio-design`).
+description: Pure-2D game art, WebP/PNG sprite manifests, and protection of 238 original artworks.
 ---
 
 # Create Game Assets

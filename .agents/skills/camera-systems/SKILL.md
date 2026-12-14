@@ -1,11 +1,6 @@
 ---
 name: camera-systems
-description: >
-  Builds and tunes game cameras, engine-neutral with Godot and Cinemachine 3 mappings: 2D follow
-  with deadzone and look-ahead, third-person orbit, first-person look and split-screen. Use when
-  the camera lags, jitters while following, shows past the level edge, clips through walls or
-  changes with frame rate. Not for shake (`game-feel`) or physics timestep jitter
-  (`physics-tuning`).
+description: 2D map camera damping, cursor-anchored zoom, fit-to-world math, and viewport clamping.
 ---
 
 # Camera systems

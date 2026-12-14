@@ -1,16 +1,17 @@
 ---
 name: autonomous-execution-loop
-description: >
-  End-to-end autonomous task execution protocol: auto-route minimal skills, resolve context via AI_CONTEXT_INDEX.md,
-  implement, verify, self-heal, and sync without repeated user prompting.
+description: Autonomous end-to-end delivery: auto-route, repo-map, edit, verify/self-heal, secret-scan, and sync origin main.
 ---
 
-# Autonomous Execution Loop
+# Autonomous Execution & GitHub Sync Loop
 
-Run this loop automatically on every non-trivial request without waiting for the user to ask for skills, routing, or tests:
+Execute automatically on every non-trivial task without waiting for user prompting:
 
-1. **Auto-Route (Zero Bloat):** Classify the task (domain + file targets) using `.agents/skills/black-warrant-router/SKILL.md` (or `npm run route:skills -- --task "..."`) and select **at most 3** active skills alongside passive `context-token-optimization`.
-2. **Targeted Retrieval:** Map domain -> minimal files in `AI_CONTEXT_INDEX.md`. Search exact symbols first; read targeted ranges only.
-3. **Plan & Execute:** Keep edits localized, preserve architecture and canon, and reuse existing helpers/styles/registries.
-4. **Verify & Self-Heal:** Run `npm run lint` + relevant `node --test` + `npm test` / `npm run build` as required. If a check fails, apply `systematic-debugging-tdd` to trace the root cause and fix once cleanly.
-5. **Auto-Sync & Report:** Complete the `github-autonomous-workflow` secret check, commit, and push to `origin main`, then report exact files changed and observed verification output.
+1. **Auto-Route:** Select 1–3 skills via `.agents/skills/black-warrant-router/SKILL.md` (or `npm run route:skills -- --task "..."`) alongside passive `context-token-optimization` + `repo-map`.
+2. **Map & Retrieve:** Locate exact symbols/lines with `npm run repo:map` and `AI_CONTEXT_INDEX.md`; read targeted ranges only.
+3. **Implement:** Make minimal, additive ES6/Canvas2D/CSS edits preserving existing architecture and canon.
+4. **Verify & Self-Heal:** Run `npm run lint` and `npm test` (plus `npm run build` for canon/HTML/Atlas/Story Cards, or `npm run release:check` for releases). If anything fails, trace root cause via `systematic-debugging-tdd` and fix cleanly.
+5. **Pre-Commit Safety & GitHub Auto-Sync:**
+   - Run `git status -s` and `git diff --stat`; verify `.env` is ignored and zero secret prefixes (`hf_`, `sk_`, `sk-or-`, `gsk_`, `fal_sk_`, `r8_`, `pixl_`, `AIza`, `AQ.`) appear in staged diffs.
+   - Confirm none of the 238 original JPG/JPEG artworks in `assets/art/` were deleted or overwritten.
+   - Commit with a Conventional Commit prefix (`feat:`, `fix:`, `chore:`, `docs:`, `art:`, `test:`) and push to `origin main`.

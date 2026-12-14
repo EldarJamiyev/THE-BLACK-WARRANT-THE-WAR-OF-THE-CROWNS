@@ -1,10 +1,6 @@
 ---
 name: performance-optimization
-description: >
-  Finds and fixes game frame-rate problems by measurement in Godot, Unity, Unreal or Roblox: CPU-
-  vs GPU-bound, then the biggest fix (draw calls, pooling, GC spikes). Use for low FPS, stutter, a
-  first-use hitch, or requests to optimize or profile. Not for build size (`unity-build-size`),
-  physics jitter (`physics-tuning`) or network lag (`roblox-networking`, `godot-multiplayer`).
+description: Canvas2D <4 ms frame budget, spatial chunk culling, OffscreenCanvas caching, and profiling.
 ---
 
 # Performance optimization

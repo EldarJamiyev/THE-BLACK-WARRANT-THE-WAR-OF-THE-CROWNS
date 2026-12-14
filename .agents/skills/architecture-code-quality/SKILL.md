@@ -1,8 +1,6 @@
 ---
 name: architecture-code-quality
-description: >
-  Modular ES6 Canvas2D/Node.js architecture, security hygiene, and zero-dependency engineering guardrails
-  adapted from obra/superpowers and anthropics/skills.
+description: Zero-dependency ES6 Canvas2D/Node.js architecture, modularity, and 127.0.0.1 security guardrails.
 ---
 
 # Architecture & Code Quality

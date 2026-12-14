@@ -6,12 +6,12 @@ Read and obey [AGENTS.md](./AGENTS.md) on every task.
 Read [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md) after AGENTS.md. Use its task-to-file map and targeted search workflow; do not scan or load the entire repository by default. AGENTS.md remains the binding authority.
 
 ## Automatic Skill Routing
-On every non-trivial task, automatically route via `.agents/skills/black-warrant-router/SKILL.md` (or `npm run route:skills -- --task "..."`) to apply passive `context-token-optimization` and select only the smallest **1–3** matching skills in `.agents/skills/`.
+On every non-trivial task, automatically route via `.agents/skills/black-warrant-router/SKILL.md` (or `npm run route:skills -- --task "..."`) to apply passive `context-token-optimization` + `repo-map` (`npm run repo:map`) and select only the smallest **1–3** matching skills in `.agents/skills/`.
 All skills are **strictly advisory and subordinate** to `AGENTS.md` invariants, canon rules, pure-2D Canvas2D/SVG zero-build architecture, and `npm run lint` / `npm test` / `npm run build` gates:
-- **Always-On Passive Rule**: `context-token-optimization` (progressive disclosure, line-range reads, observation masking)
-- **Core Domain Skills**: `router`, `game-ai`, `save-systems`, `game-ui-ux`, `camera-systems`, `performance-optimization`, `create-game-assets`, `blender-studio`
-- **Engineering, Narrative & Autonomous Skills**: `systematic-debugging-tdd`, `architecture-code-quality`, `narrative-lore-consistency`, `github-autonomous-workflow`, `autonomous-execution-loop`
-- **Conditional Opt-In Skills**: `ai-behavior-trees-utility-ai`, `dialogue-systems`, `rpg`, `game-docs`
+- **Always-On Passive Rules**: `context-token-optimization` (progressive disclosure, observation masking, Caveman Lite brevity), `repo-map` (zero-dependency JS/MJS symbol map)
+- **Core Domain Skills**: `game-ai`, `save-systems`, `game-ui-ux`, `camera-systems`, `performance-optimization`, `create-game-assets`, `blender-studio`
+- **Engineering, Narrative & Autonomous Skills**: `systematic-debugging-tdd`, `architecture-code-quality`, `narrative-lore-consistency`, `autonomous-execution-loop`
+- **Conditional Opt-In Skills**: `dialogue-systems`, `rpg`, `game-docs`
 
 ## Commands
 - Dev server: `npm run dev` (`http://localhost:3000`, also provides `POST /api/cognitive-dialogue` failover proxy when `.env` keys are present)

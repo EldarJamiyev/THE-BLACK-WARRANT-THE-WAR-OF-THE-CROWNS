@@ -7,11 +7,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DEFAULT_ROOT = path.resolve(__dirname, '..', '..', '..');
 
-const PASSIVE_SKILLS = Object.freeze(['context-token-optimization']);
+const PASSIVE_SKILLS = Object.freeze(['context-token-optimization', 'repo-map']);
+export const MAX_FRONTMATTER_DESC_CHARS = 140;
 
 /**
- * Domain routing catalog mapping task intents and file paths to the minimal
- * relevant skills, AI_CONTEXT_INDEX.md targets, and verification gates.
+ * Deduplicated domain routing catalog mapping task intents and file paths
+ * to the minimal 1-3 relevant skills, AI_CONTEXT_INDEX.md targets, and gates.
  */
 export const SKILL_CATALOG = Object.freeze([
   {
@@ -64,19 +65,11 @@ export const SKILL_CATALOG = Object.freeze([
   },
   {
     id: 'game-ai',
-    keywords: ['ai', 'polity', 'faction', 'pathfinding', 'astar', 'a*', 'route', 'courier', 'autonomous', 'simulation', 'sim', 'economy', 'logistics', 'grain', 'supply'],
+    keywords: ['ai', 'polity', 'faction', 'pathfinding', 'astar', 'a*', 'route', 'courier', 'simulation', 'sim', 'economy', 'logistics', 'grain', 'supply', 'behavior tree', 'utility curve', 'blackboard', 'flip-flop', 'decision score'],
     pathPatterns: [/^game\/engine-core\.js$/i, /^game\/economy\.js$/i, /^game\/logistics\.js$/i, /^game\/province-graph\.js$/i, /^game\/political-registry\.js$/i],
     contextFiles: ['game/engine-core.js', 'game/political-registry.js', 'game/province-graph.js'],
     gates: ['npm run lint', 'npm test'],
-    reason: '13-polity utility AI, A* pathfinding across 1,080 nodes, and living-world simulation'
-  },
-  {
-    id: 'ai-behavior-trees-utility-ai',
-    keywords: ['behavior tree', 'utility curve', 'blackboard', 'flip-flop', 'decision score'],
-    pathPatterns: [/^game\/engine-core\.js$/i],
-    contextFiles: ['game/engine-core.js'],
-    gates: ['npm run lint', 'npm test'],
-    reason: 'Behavior tree and utility response-curve design for NPC decisions'
+    reason: '13-polity Utility AI, Blackboard/response curves, A* pathfinding across 1,080 nodes'
   },
   {
     id: 'save-systems',
@@ -119,14 +112,6 @@ export const SKILL_CATALOG = Object.freeze([
     reason: 'Zero-dependency ES6 boundaries, 127.0.0.1 server security, and clean modular code'
   },
   {
-    id: 'github-autonomous-workflow',
-    keywords: ['git', 'github', 'commit', 'push', 'pull', 'branch', 'pr', 'release', 'ci', 'workflow', 'preflight', 'sync'],
-    pathPatterns: [/^\.github\//i, /^scripts\/release-preflight\.mjs$/i],
-    contextFiles: ['AGENTS.md', 'scripts/release-preflight.mjs'],
-    gates: ['npm run lint', 'npm test', 'npm run release:check'],
-    reason: 'Secret scanning, Conventional Commits, preflight validation, and origin main sync'
-  },
-  {
     id: 'game-docs',
     keywords: ['doc', 'docs', 'readme', 'spec', 'runbook', 'gdd', 'guide', 'index'],
     pathPatterns: [/^docs\//i, /^README\.md$/i, /^AI_CONTEXT_INDEX\.md$/i],
@@ -136,19 +121,27 @@ export const SKILL_CATALOG = Object.freeze([
   },
   {
     id: 'autonomous-execution-loop',
-    keywords: ['autonomous', 'auto', 'end-to-end', 'pipeline', 'orchestrate', 'skill router', 'router', 'workflow'],
-    pathPatterns: [/^\.agents\//i, /^AGENTS\.md$/i, /^GEMINI\.md$/i],
+    keywords: ['autonomous', 'auto', 'end-to-end', 'pipeline', 'orchestrate', 'skill router', 'router', 'workflow', 'git', 'github', 'commit', 'push', 'pull', 'branch', 'pr', 'release', 'ci', 'preflight', 'sync'],
+    pathPatterns: [/^\.agents\//i, /^\.github\//i, /^AGENTS\.md$/i, /^GEMINI\.md$/i, /^scripts\/release-preflight\.mjs$/i],
     contextFiles: ['AGENTS.md', 'AI_CONTEXT_INDEX.md', '.agents/skills/black-warrant-router/SKILL.md'],
     gates: ['npm run lint', 'npm test'],
-    reason: 'Automatic skill selection, targeted retrieval, self-healing verification, and git sync'
+    reason: 'Autonomous skill selection, repo-map retrieval, self-healing verification, secret-scan, and origin main sync'
   },
   {
     id: 'context-token-optimization',
-    keywords: ['token', 'context', 'budget', 'compress', 'compact', 'optimize', 'efficient', 'prompt'],
+    keywords: ['token', 'context', 'budget', 'compress', 'compact', 'optimize', 'efficient', 'prompt', 'caveman', 'terse'],
     pathPatterns: [/^AI_CONTEXT_INDEX\.md$/i, /^\.agents\/skills\/context-token-optimization\//i],
     contextFiles: ['AI_CONTEXT_INDEX.md', '.agents/skills/context-token-optimization/SKILL.md'],
     gates: ['npm run lint'],
-    reason: 'Progressive disclosure, line-range reads, observation masking, and token-budget control'
+    reason: 'Progressive disclosure, line-range reads, observation masking, and Caveman Lite output brevity'
+  },
+  {
+    id: 'repo-map',
+    keywords: ['repo map', 'repomap', 'symbol', 'locate', 'find function', 'find class', 'codebase map', 'navigate'],
+    pathPatterns: [/^\.agents\/skills\/repo-map\//i],
+    contextFiles: ['AI_CONTEXT_INDEX.md', '.agents/skills/repo-map/SKILL.md'],
+    gates: ['npm run lint'],
+    reason: 'Zero-dependency JS/MJS symbol and line-number map (read map first, open matching ranges)'
   }
 ]);
 
@@ -162,13 +155,13 @@ function parseFrontmatter(markdown) {
   const raw = match[1];
   const nameMatch = raw.match(/^name:\s*(.+)$/m);
   let description = '';
-  const descInline = raw.match(/^description:\s*([^|>].+)$/m);
-  if (descInline) {
-    description = descInline[1].trim();
+  const descBlock = raw.match(/^description:\s*[|>][-+]?\s*\r?\n((?:[ \t]+.+\r?\n?)+)/m);
+  if (descBlock) {
+    description = descBlock[1].replace(/^[ \t]+/gm, '').replace(/\r?\n/g, ' ').trim();
   } else {
-    const descBlock = raw.match(/^description:\s*[|>]\r?\n((?:[ \t]+.+\r?\n?)+)/m);
-    if (descBlock) {
-      description = descBlock[1].replace(/^[ \t]+/gm, '').replace(/\r?\n/g, ' ').trim();
+    const descInline = raw.match(/^description:\s*(.+)$/m);
+    if (descInline) {
+      description = descInline[1].trim().replace(/^['"]|['"]$/g, '');
     }
   }
   return {
@@ -236,8 +229,8 @@ function countFileHits(files, patterns) {
 }
 
 /**
- * Intelligently selects 1..maxSkills relevant skills while keeping context-token-optimization
- * active as a zero-slot passive rule and computing token savings.
+ * Intelligently selects 1..maxSkills relevant skills while keeping passive token-saving
+ * protocols (`context-token-optimization`, `repo-map`) active without consuming primary slots.
  */
 export function routeSkills({
   task = '',
@@ -276,7 +269,6 @@ export function routeSkills({
 
   scored.sort((a, b) => b.score - a.score || a.bodyTokens - b.bodyTokens || a.id.localeCompare(b.id));
 
-  // Exclude passive skill from consuming a primary slot unless explicitly matched with top score and no other skills matched.
   const activeCandidates = scored.filter(s => !PASSIVE_SKILLS.includes(s.id));
   let selectedSkills = activeCandidates.slice(0, cap);
 
@@ -309,16 +301,18 @@ export function routeSkills({
 
   const needsBuild = normalizedFiles.some(f => /\.(html|json|md)$/i.test(f))
     || /\b(canon|story card|atlas|html|manuscript|lore|eldar|sprite|artwork)\b/i.test(textLower);
+  const needsReleaseCheck = /\b(release|preflight)\b/i.test(textLower);
 
   const gateSet = new Set(['npm run lint']);
   for (const s of selectedSkills) {
     for (const g of s.gates) gateSet.add(g);
   }
   if (needsBuild) gateSet.add('npm run build');
+  if (needsReleaseCheck) gateSet.add('npm run release:check');
 
   const totalRegistryBodyTokens = installed.reduce((acc, s) => acc + s.bodyTokens, 0);
-  const loadedSkillTokens = selectedSkills.reduce((acc, s) => acc + s.bodyTokens, 0)
-    + (installedById.get('context-token-optimization')?.bodyTokens || 0);
+  const passiveTokens = PASSIVE_SKILLS.reduce((acc, id) => acc + (installedById.get(id)?.bodyTokens || 0), 0);
+  const loadedSkillTokens = selectedSkills.reduce((acc, s) => acc + s.bodyTokens, 0) + passiveTokens;
   const discoveryOverheadTokens = installed.reduce((acc, s) => acc + s.frontmatterTokens, 0);
   const tokenSavingsPct = totalRegistryBodyTokens > 0
     ? Number((((totalRegistryBodyTokens - loadedSkillTokens) / totalRegistryBodyTokens) * 100).toFixed(1))
@@ -346,7 +340,7 @@ export function routeSkills({
 }
 
 /**
- * Validates all installed skills and catalog mappings for valid YAML metadata and lean size.
+ * Validates all installed skills and catalog mappings for valid, lean YAML frontmatter.
  */
 export function validateSkillRegistry(rootDir = DEFAULT_ROOT) {
   const installed = listSkills(rootDir);
@@ -355,7 +349,11 @@ export function validateSkillRegistry(rootDir = DEFAULT_ROOT) {
 
   for (const skill of installed) {
     if (!skill.name) errors.push(`Missing YAML frontmatter name in ${skill.path}`);
-    if (!skill.description) errors.push(`Missing YAML frontmatter description in ${skill.path}`);
+    if (!skill.description || skill.description === '>' || skill.description === '|') {
+      errors.push(`Invalid YAML frontmatter description in ${skill.path}`);
+    } else if (skill.description.length > MAX_FRONTMATTER_DESC_CHARS) {
+      errors.push(`Frontmatter description too long (${skill.description.length} > ${MAX_FRONTMATTER_DESC_CHARS} chars) in ${skill.path}`);
+    }
   }
   for (const entry of SKILL_CATALOG) {
     if (!installedIds.has(entry.id)) {
@@ -367,6 +365,7 @@ export function validateSkillRegistry(rootDir = DEFAULT_ROOT) {
     ok: errors.length === 0,
     installedCount: installed.length,
     catalogCount: SKILL_CATALOG.length,
+    discoveryFrontmatterTokens: installed.reduce((acc, s) => acc + s.frontmatterTokens, 0),
     errors,
     skills: installed
   };
@@ -410,7 +409,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   if (opts.json) {
     console.log(JSON.stringify(plan, null, 2));
   } else {
-    console.log(`Black Warrant Skill Router (${plan.budget.installedSkillCount} installed, ${plan.budget.tokenSavingsPct}% token savings)`);
+    console.log(`Black Warrant Skill Router (${plan.budget.installedSkillCount} installed, ${plan.budget.discoveryFrontmatterTokens} startup frontmatter tok, ${plan.budget.tokenSavingsPct}% body token savings)`);
     console.log(`Passive: ${plan.passiveProtocol.map(p => p.id).join(', ')}`);
     console.log('Selected Skills:');
     for (const s of plan.selectedSkills) {

@@ -1,18 +1,20 @@
 ---
 name: context-token-optimization
-description: >
-  Token-saving and context-engineering skill adapted from Agent-Skills-for-Context-Engineering.
-  Enforces progressive disclosure, targeted line-range reads, observation masking, and cache-aligned searches.
+description: Input/output token discipline: repo-map first, targeted line reads, observation masking, and Caveman Lite brevity.
 ---
 
 # Context & Token Optimization (Black Warrant)
 
-Adapted from `muratcankoylan/Agent-Skills-for-Context-Engineering` (`context-compression`, `filesystem-context`, `memory-systems`) and `agentskills.io` progressive disclosure.
+Combines `muratcankoylan/Agent-Skills-for-Context-Engineering`, `Tomatio13/repo-map-skill`, and `JuliusBrussee/caveman` (Lite tier).
 
-## Non-Negotiable Rules
-1. **Locate Before Reading:** Always search symbols/labels (`Select-String` / `rg -n`) first; read only targeted line ranges (`<= 150` lines), never whole files over ~200 lines unless explicitly required.
-2. **Never Dump Large Data/Assets:** Never read `adventure-USN2mtkSgpdm-story-cards-548.json` (1,000 cards), bulk `manuscript/` chapters, or binary/SVG/WebP assets into context. Query specific IDs/keys via targeted scripts or line searches.
-3. **Progressive Skill Loading:** Load only the 1–3 skills routed for the current task. Read `SKILL.md` frontmatter first; skip `references/` unless a specific gap requires it.
-4. **Observation Masking:** Summarize verbose lint/test/build outputs to counts, failing assertions, and exact file:line citations instead of repeating logs.
-5. **Batch & Cache-Align:** Batch independent read/search tool calls in parallel; avoid re-reading unmodified lines already in context.
-6. **Filesystem Offloading:** For multi-step investigations or large generated artifacts, write structured intermediate notes to scratch/docs rather than keeping raw dumps in chat context.
+## Input Token Rules
+1. **Repo-Map First:** Run `npm run repo:map -- --symbol <Name>` or `Select-String` before reading files. Open only targeted line ranges (`<= 150` lines).
+2. **Never Dump Large Files:** Never load `adventure-USN2mtkSgpdm-story-cards-548.json` (1,000 cards), bulk `manuscript/`, or binary assets. Query specific IDs/lines only.
+3. **Progressive Skill Cap:** Load only the 1–3 active skills routed for the task; skip `references/` unless needed.
+4. **Observation Masking:** Summarize verbose lint/test/build logs to pass/fail counts, failing assertions, and exact `file:line` citations.
+5. **Batch & Cache-Align:** Batch independent read/search calls in parallel; never re-read unmodified lines already in context.
+
+## Output Token Rules (Caveman Lite)
+1. **Answer First, Zero Ceremony:** Skip greetings, hedging, restated prompts, and filler transitions.
+2. **Preserve Exactness:** Keep file paths, symbols, commands, test counts, and canonical literary prose verbatim—never degrade clarity or omit verification evidence.
+3. **Compact Reports:** Use tight bullets (`Changed`, `Verified`, `Blocked`) instead of repeating diff contents.

@@ -1,8 +1,6 @@
 ---
 name: narrative-lore-consistency
-description: >
-  Canon truth, literary voice, Eldar Garamov peak-human invariant, and manuscript continuity skill
-  adapted from jwynia/agent-skills and danjdewhurst/story-skills.
+description: Eldar Garamov 100/100 peak-human canon, 1,010 Story Cards, literary voice, and manuscript continuity.
 ---
 
 # Narrative, Lore & Canon Consistency

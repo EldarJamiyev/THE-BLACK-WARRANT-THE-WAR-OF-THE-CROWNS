@@ -1,8 +1,6 @@
 ---
 name: systematic-debugging-tdd
-description: >
-  Root-cause debugging, Red-Green-Refactor TDD, and evidence-gated verification adapted from obra/superpowers.
-  Use for bug fixes, regressions, test authoring, and post-edit verification.
+description: 4-phase root-cause debugging, Red-Green-Refactor node:test TDD, and evidence-gated verification.
 ---
 
 # Systematic Debugging & TDD
