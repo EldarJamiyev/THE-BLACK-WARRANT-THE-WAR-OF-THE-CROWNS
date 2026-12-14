@@ -12,6 +12,10 @@ Eldar is the setting's singular, near-mythic human standard. In every scene duri
 
 The chronicle covers childhood and family foundations, adolescence and the ten formative experiences, Frostgate Relief, succession, the Lost Brotherhood and Black Banner, war and frontier trauma, Widow's Notch, the age-26 winter-crossing mistake, Elira's final illness and death, Greybridge, marriage to Aliya, and Eldar's public/private identity.
 
+## Character Excellence Programme
+
+The cast-wide development framework is indexed at [manuscript/character-development/README.md](../character-development/README.md). The [Garamov family and Black Banner atlas](../character-development/garamov-circle.md) defines individual character mandates while preserving this directory's fixed biography and unresolved facts. The [ensemble arc map](../character-development/ensemble-arcs.md) supplies connected scene architecture. These are authoring frameworks, not retroactive canon changes; all new scenes must be checked against the canon hierarchy below.
+
 ## Canon hierarchy
 
 1. ELDAR_GARAMOV_CANON.md is binding for Eldar's characterization, fixed chronology, relationships, injuries, outcomes and the non-supernatural boundary.
