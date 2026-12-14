@@ -99,11 +99,16 @@ Do not dump entire directories, large JSON files, generated bundles, or artwork 
 
 ## 6. Skill routing
 
-Read [the router skill](./.agents/skills/black-warrant-router/SKILL.md), then load only the 1–3 skills needed for the current task. Examples:
+Automatically apply [the router skill](./.agents/skills/black-warrant-router/SKILL.md) (or `npm run route:skills -- --task "..."`) with passive [context-token-optimization](./.agents/skills/context-token-optimization/SKILL.md), then load only the 1–3 skills needed for the current task. Examples:
 - strategic NPC AI → `.agents/skills/game-ai/SKILL.md`
 - persistence → `.agents/skills/save-systems/SKILL.md`
 - interface / HUD → `.agents/skills/game-ui-ux/SKILL.md`
 - camera / zoom → `.agents/skills/camera-systems/SKILL.md`
+- bug fix / TDD / verification → `.agents/skills/systematic-debugging-tdd/SKILL.md`
+- architecture / security / refactor → `.agents/skills/architecture-code-quality/SKILL.md`
+- lore / Eldar canon / manuscript → `.agents/skills/narrative-lore-consistency/SKILL.md`
+- GitHub sync / release preflight → `.agents/skills/github-autonomous-workflow/SKILL.md`
+- end-to-end autonomous execution → `.agents/skills/autonomous-execution-loop/SKILL.md`
 - dialogue / parley → `.agents/skills/dialogue-systems/SKILL.md` (conditional)
 - RPG / combat math → `.agents/skills/rpg/SKILL.md` (conditional)
 - docs / canon specs → `.agents/skills/game-docs/SKILL.md` (conditional)
