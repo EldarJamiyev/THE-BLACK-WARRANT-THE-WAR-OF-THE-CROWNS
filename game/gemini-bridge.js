@@ -1227,6 +1227,29 @@ export function synthesizeOfflineDialogue(packet) {
   let dResentment = 0;
 
   let line = '';
+  if (speaker.isLocalAuthority) {
+    reactionIntent = 'local_steward_report';
+    emotionPrimary = hasThreat ? 'guarded_compliance' : 'dutiful_candor';
+    intensity = 0.62;
+    const epistemicTag = firstRumor ? 'HEARSAY' : 'WITNESSED';
+    const rumorClause = firstRumor
+      ? ` By unverified courier hearsay, travellers whisper that ${String(firstRumor.summary || 'southern roads are strained').slice(0, 100)} — though I have seen no sealed writ.`
+      : ` What I report stands witnessed in our own weighhouse ledger and watch-roll.`;
+    line = `${beat} "${speaker.openingSpeech || `Your Grace, our station holds orderly watch.`}${rumorClause} With ${grain.toLocaleString()} tonnes in Domain stores and ${season} pressing the approaches, state your lawful order and I will record it under seal."`;
+    return {
+      reply_text: line,
+      emotion: { primary: emotionPrimary, intensity },
+      reactionIntent,
+      epistemicTag,
+      relationship_deltas: { trust: hasDisrespect ? -3 : 1, standing: 1, deterrence: hasThreat ? 1 : 0, resentment: hasDisrespect ? 4 : 0 },
+      memory_write: null,
+      follow_up_hooks: [
+        'Inspect local granaries and bridge approaches',
+        'Ask what travellers and couriers brought along the road',
+        'Issue a Sovereign Relief or Engineering Writ'
+      ]
+    };
+  }
   if (isNarrate && rawPrompt) {
     reactionIntent = 'scene_reaction';
     emotionPrimary = 'startled_alert';

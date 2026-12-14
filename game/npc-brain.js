@@ -12,6 +12,7 @@
  */
 
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from './npc-dossiers.js';
+import { CANON_SETTLEMENTS, POLITIES } from './canon-data.js';
 import {
   recordDirectedRelationshipDelta,
   writeNpcEpisodicMemory,
@@ -22,6 +23,54 @@ import {
 
 import { VANE_GARAMOV_CHARACTER, ensurePersistentNpcMemories } from './persistent-npc-memory.js';
 import { getCharacterLiteraryProfile } from './character-literary-canon.js';
+
+export function buildLocalAuthorityCharacter(charId, simState = null) {
+  if (!charId || !String(charId).startsWith('steward_')) return null;
+  const settlementId = String(charId).slice('steward_'.length);
+  const settlement = CANON_SETTLEMENTS.find(s => s.id === settlementId);
+  if (!settlement) return null;
+  const pol = POLITIES.find(p => p.id === settlement.polityId) || POLITIES[0];
+  const gov = simState?.livingRealm?.governedContinent?.settlementGovernance?.[settlementId] || null;
+  const titleRole = gov?.authority?.title || (settlement.isDomainInterior ? 'Domain Warden-Reeve' : 'Resident Steward');
+  const displayName = `${titleRole} of ${settlement.name}`;
+  const activeCrisis = (gov?.activeCrises || []).find(c => c.status === 'active') || null;
+  const granaryPct = Math.round(gov?.infrastructure?.granaryConditionPct ?? 78);
+  const roadPct = Math.round(gov?.infrastructure?.roadRepairPct ?? 76);
+  const opener = activeCrisis
+    ? `Your Grace, ${settlement.name} stands at its post, though ${activeCrisis.title.toLowerCase()} presses our ledger (${activeCrisis.source}). Our granaries hold at ${granaryPct}% and roads at ${roadPct}%.`
+    : `Your Grace, ${settlement.name} holds orderly watch under ${pol.name}. Granary reserves stand at ${granaryPct}% and approach roads at ${roadPct}%; the station ledger is open to inspection.`;
+  return {
+    id: charId,
+    name: displayName,
+    title: `${titleRole} · ${pol.shortName || pol.name}`,
+    role: 'local_steward',
+    polityId: settlement.polityId,
+    locationId: settlement.id,
+    isLocalAuthority: true,
+    settlementId: settlement.id,
+    gender: 'neutral',
+    personality: {
+      honour: settlement.isDomainInterior ? 82 : 66,
+      ambition: 34,
+      paranoia: settlement.closedFrontier ? 58 : 38,
+      mercy: 64,
+      pragmatism: 84
+    },
+    initialRelation: {
+      trust: settlement.isDomainInterior ? 78 : 54,
+      standing: settlement.isDomainInterior ? 82 : 55,
+      deterrence: 68,
+      respect: 86,
+      loyalty: settlement.isDomainInterior ? 84 : 46,
+      affection: 45,
+      resentment: 8
+    },
+    voice: `Measured, practical ${pol.shortName || pol.name} civic official focused on local granary weights, bridge maintenance, watch rotations, and lawful writ compliance.`,
+    openingSpeech: opener,
+    bio: `Lawful resident ${titleRole.toLowerCase()} stationed at ${settlement.name} (${settlement.kind}, pop. ${settlement.population.toLocaleString()}, garrison ${settlement.garrison.toLocaleString()}) under ${pol.name}.`,
+    knownTopics: ['local_conditions', 'granary_audit', 'corridor_security', 'regional_rumors']
+  };
+}
 
 export class CognitiveNPCBrain {
   constructor(simState) {
@@ -163,6 +212,10 @@ export class CognitiveNPCBrain {
         literaryProfile: getCharacterLiteraryProfile('vane_garamov')
       };
     }
+    if (charId && String(charId).startsWith('steward_')) {
+      const localAuth = buildLocalAuthorityCharacter(charId, this.state);
+      if (localAuth) return localAuth;
+    }
     const base = ALL_COGNITIVE_NPCS.find(c => c.id === charId) || ALL_COGNITIVE_NPCS[1];
     return getFullCharacterProfile(base, this.state);
   }
@@ -200,6 +253,35 @@ export class CognitiveNPCBrain {
         };
       }
       return this.state.npcMemories.vane_garamov;
+    }
+    if (charId && String(charId).startsWith('steward_')) {
+      if (!this.state.npcMemories[charId]) {
+        const localAuth = buildLocalAuthorityCharacter(charId, this.state);
+        const initRel = localAuth?.initialRelation || { trust: 55, standing: 55, deterrence: 65, respect: 80, loyalty: 55, affection: 45, resentment: 8 };
+        this.state.npcMemories[charId] = {
+          id: charId,
+          trust: initRel.trust,
+          standing: initRel.standing,
+          deterrence: initRel.deterrence,
+          respect: initRel.respect,
+          loyalty: initRel.loyalty,
+          affection: initRel.affection,
+          fear: 18,
+          resentment: initRel.resentment,
+          opinionModifiers: [{ label: 'Lawful Station Duty', value: 12, decayPerMonth: 0 }],
+          memories: [`Stationed on active civic duty at ${(localAuth?.settlementId || 'station').replace(/_/g, ' ')}.`],
+          shortTerm: [],
+          episodic: [],
+          semanticMemories: [],
+          archiveLog: [],
+          archiveIndex: {},
+          longTermSummary: '',
+          turnCount: 0,
+          innerThoughtRevealed: false,
+          leverageHook: null
+        };
+      }
+      return this.state.npcMemories[charId];
     }
     return this.state.npcMemories[charId] || this.state.npcMemories.aliya_jamiyeva;
   }

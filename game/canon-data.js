@@ -897,7 +897,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.blackthorneKeep,
     hasIllustratedPlate: true,
     resources: ['iron_ore', 'silver', 'slate', 'timber'],
-    presentCharacters: ['eldar_garamov', 'aliya_jamiyeva', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt'],
+    presentCharacters: ['eldar_garamov', 'aliya_jamiyeva', 'vane_garamov', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt', 'lucien_veyne', 'odran_voss', 'kael_draven', 'aldwin_crowe', 'ysabet_marlowe', 'mistress_elowen', 'seraphine_ashford'],
     description: 'Eldar Garamov\'s ancestral fortress built of Graveglass Quarry stone and Slate Widow roofing above Blackthorne Ward (4,400 residents), housing the Great Survey Archive, Garamov Mint, Garamov Family Vault, Winter Reserve Granaries, Blackthorne Infirmary, Black Banner Bastion, and Aliya\'s Rose Garden.'
   },
   {
@@ -1087,7 +1087,7 @@ export const CANON_SETTLEMENTS = [
     art: LOCATION_50_ART_ASSETS.valedorn_city,
     hasIllustratedPlate: true,
     resources: ['silver', 'paper_ink', 'wool', 'grain'],
-    presentCharacters: ['isolde_valemont', 'edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'tomas_veyr', 'elenora_valemont', 'cedric_ashbourne', 'garrick_vane', 'lysa_quill', 'edwyn_marr', 'corvin_hale', 'mirena_vaust', 'maeron_dusk', 'othric_pell', 'edrin_vale', 'severic_nhal'],
+    presentCharacters: ['isolde_valemont', 'edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'tomas_veyr', 'elenora_valemont', 'cedric_ashbourne', 'garrick_vane', 'lysa_quill', 'edwyn_marr', 'corvin_hale', 'mirena_vaust', 'maeron_dusk', 'othric_pell', 'edrin_vale', 'severic_nhal', 'evelia_rosethorne'],
     description: 'High Capital of the known world—framing Lion Square, Redmill Market, the Cathedral of the First Light, and High Justiciar Edwyn Marr\'s Court of Heralds. Upon King Aldric III\'s death at Dawn Watch, five claimants contest the Lion Crown while the Seven Electors weigh Recognition.'
   },
   {

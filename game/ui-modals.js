@@ -27,7 +27,7 @@ import {
 import { esc } from './ui-chrome.js';
 import { renderEntityChronicleHistoryHTML } from './ui/chronicle-history.js';
 import { renderDrawerContent } from './ui-drawers.js';
-import { selectLocationDossier, selectParleyContextCue } from './selectors/world-intelligence.js';
+import { selectLocationDossier, selectParleyContextCue, selectSettlementPresence, selectSettlementCondition } from './selectors/world-intelligence.js';
 import { renderHeraldicBannerHTML, getCharacterOrganizationBanner } from './heraldry.js';
 import {
   DEFAULT_AUDIO_VOLUMES,
@@ -41,11 +41,11 @@ import { TREATY_CLAUSE_CATALOG, evaluateTreatyAcceptance } from './treaty-engine
 
 export function renderSettlementHubHTML(settlement, activeTab, sim) {
   const pol = POLITIES.find(p => p.id === settlement.polityId) || POLITIES[0];
-  const people = (settlement.presentCharacters || [])
-    .map(id => ALL_COGNITIVE_NPCS.find(c => c.id === id))
-    .filter(Boolean);
+  const presence = selectSettlementPresence(sim, settlement.id);
+  const people = [...presence.innerCircle, ...presence.officersAndCourt, ...presence.visiting, ...presence.localAuthorities];
 
   const locDossier = selectLocationDossier(sim, settlement.id);
+  const condition = selectSettlementCondition(sim, settlement.id);
   const tabs = [
     { id: 'lords_hall', icon: '🏛', label: "Lord's Hall & Governance" },
     { id: 'history', icon: '📖', label: 'History & Chronicle' },
@@ -90,6 +90,17 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
           <div class="artisan-spec-cell"><small>Fortification Level</small><strong>Tier ${settlement.fortLevel} / 5</strong></div>
           <div class="artisan-spec-cell" style="grid-column:1/-1"><small>Frontier Legal Status</small><strong>${settlement.closedFrontier ? 'Closed Frontier (Eldar Writ Required)' : 'Continental Corridor'}</strong></div>
         </div>
+        ${condition ? `
+          <div class="artisan-gov-panel" data-testid="settlement-dynamic-condition" data-condition-state="${esc(condition.stateKey)}" style="margin-top:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px">
+              <strong style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--${esc(condition.tone)})">Live Settlement State · ${esc(condition.label)}</strong>
+              <span class="tabular" style="font-size:10.5px;color:var(--ink-muted)">Stock ${Math.round(condition.merchantStockMult * 100)}% · Recruits ${condition.recruitReadinessPct}% · Prices ${condition.priceIndexPct}%</span>
+            </div>
+            <div style="font-size:11.5px;color:#e4dac6;margin-bottom:5px">${esc(condition.summary)}</div>
+            <div class="kv-row"><span>Watershed &amp; Trade</span><strong>${esc(condition.watershed)} · ${esc(condition.signatureTrade)}</strong></div>
+            <div class="kv-row"><span>Regional Law &amp; Custom</span><strong>${esc(condition.localLaw)}</strong></div>
+          </div>
+        ` : ''}
       </div>
       ${locDossier?.governance ? (() => {
         const gov = locDossier.governance;
@@ -267,32 +278,56 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
 
         <div class="artisan-hub-center">${tabBody}</div>
 
-        <aside class="artisan-hub-court" aria-label="Court and figures present">
+        <aside class="artisan-hub-court" aria-label="Court and figures present" data-testid="settlement-hub-presence">
           <div class="artisan-hub-court-head">
             <strong>COURT &amp; FIGURES PRESENT</strong>
-            <small>${people.length} Figure${people.length === 1 ? '' : 's'} at ${esc(settlement.name)}</small>
+            <small>${presence.totalPresentCount} Figure${presence.totalPresentCount === 1 ? '' : 's'} at ${esc(settlement.name)}${presence.inTransit.length ? ` · ${presence.inTransit.length} In Transit` : ''}</small>
           </div>
-          ${people.length ? `
-            <div class="artisan-court-grid">
-              ${people.map(p => `
-                <article class="artisan-court-card" data-character-id="${esc(p.id)}">
-                  <div class="artisan-court-portrait">
-                    ${getCharacterPortraitMarkup(p, 'portrait-img')}
-                  </div>
-                  <div class="artisan-court-meta">
-                    <strong>${esc(p.name)}</strong>
-                    <small>${esc(p.title || p.role || 'Household Figure')}</small>
-                  </div>
-                  <div class="artisan-court-actions">
-                    <button type="button" class="cmd-btn" data-action="open-dossier" data-id="${esc(p.id)}">Dossier</button>
-                    ${p.id !== 'eldar_garamov'
+          ${(() => {
+            const renderCourtCard = (p, isMemorial = false) => `
+              <article class="artisan-court-card" data-character-id="${esc(p.id)}" data-presence-status="${esc(p.presenceStatus || 'present')}">
+                <div class="artisan-court-portrait">
+                  ${getCharacterPortraitMarkup(p, 'portrait-img')}
+                  <span class="artisan-presence-badge status-${esc(p.presenceStatus || 'present')}">${esc(p.presenceLabel || 'Present')}</span>
+                </div>
+                <div class="artisan-court-meta">
+                  <strong>${esc(p.name)}</strong>
+                  <small>${esc(p.title || p.role || 'Household Figure')}</small>
+                  ${p.transitDetail ? `<div class="artisan-court-activity">${esc(p.transitDetail)}</div>` : (p.currentActivity ? `<div class="artisan-court-activity" title="${esc(p.currentActivity)}">${esc(String(p.currentActivity).slice(0, 52))}${String(p.currentActivity).length > 52 ? '…' : ''}</div>` : '')}
+                </div>
+                <div class="artisan-court-actions">
+                  <button type="button" class="cmd-btn" data-action="open-dossier" data-id="${esc(p.id)}">Dossier</button>
+                  ${isMemorial
+                    ? `<button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="history">Annals</button>`
+                    : (p.id !== 'eldar_garamov'
                       ? `<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${esc(p.id)}">Parley</button>`
-                      : `<button type="button" class="cmd-btn gold" data-action="open-war-council">Council</button>`}
-                  </div>
-                </article>
-              `).join('')}
-            </div>
-          ` : `<div class="intel-empty" style="margin:10px">No named sovereign principals are currently stationed inside ${esc(settlement.name)}.</div>`}
+                      : `<button type="button" class="cmd-btn gold" data-action="open-war-council">Council</button>`)}
+                </div>
+              </article>
+            `;
+            const sections = [];
+            if (presence.innerCircle.length) {
+              sections.push(`<div class="artisan-court-band-head"><span>${settlement.id === 'blackthorne_keep' ? 'Inner Circle &amp; House Garamov' : 'Sovereign Court &amp; Principals'}</span><em>${presence.innerCircle.length}</em></div><div class="artisan-court-grid">${presence.innerCircle.map(p => renderCourtCard(p)).join('')}</div>`);
+            }
+            if (presence.officersAndCourt.length) {
+              sections.push(`<div class="artisan-court-band-head"><span>Officers, Counsel &amp; Wardens</span><em>${presence.officersAndCourt.length}</em></div><div class="artisan-court-grid">${presence.officersAndCourt.map(p => renderCourtCard(p)).join('')}</div>`);
+            }
+            if (presence.visiting.length) {
+              sections.push(`<div class="artisan-court-band-head"><span>Visiting Envoys &amp; Guests</span><em>${presence.visiting.length}</em></div><div class="artisan-court-grid">${presence.visiting.map(p => renderCourtCard(p)).join('')}</div>`);
+            }
+            if (presence.localAuthorities.length) {
+              sections.push(`<div class="artisan-court-band-head"><span>Local Civic &amp; Garrison Office</span><em>${presence.localAuthorities.length}</em></div><div class="artisan-court-grid">${presence.localAuthorities.map(p => renderCourtCard(p)).join('')}</div>`);
+            }
+            if (presence.inTransit.length) {
+              sections.push(`<div class="artisan-court-band-head"><span>In Transit &amp; Away</span><em>${presence.inTransit.length}</em></div><div class="artisan-court-grid">${presence.inTransit.map(p => renderCourtCard(p)).join('')}</div>`);
+            }
+            if (presence.memorials.length) {
+              sections.push(`<div class="artisan-court-band-head"><span>Historical Memorials (Deceased)</span><em>${presence.memorials.length}</em></div><div class="artisan-court-grid">${presence.memorials.map(p => renderCourtCard(p, true)).join('')}</div>`);
+            }
+            return sections.length
+              ? sections.join('')
+              : `<div class="intel-empty" style="margin:10px">No named figures are currently stationed inside ${esc(settlement.name)}.</div>`;
+          })()}
         </aside>
       </div>
 
@@ -458,6 +493,35 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           <strong style="display:block;color:var(--gold-bright);margin-bottom:2px">${esc(humanRelSummary.headline)}</strong>
           <small style="display:block;color:var(--ink-muted);font-size:10.5px">${esc(humanRelSummary.guidance)}</small>
         </div>
+        ${(() => {
+          const witnessedChips = [
+            ...activeMods.map(m => ({ tag: 'WITNESSED', text: `${m.label || m.reason || 'Standing'} (${Number(m.value) >= 0 ? '+' : ''}${Math.round(Number(m.value || 0))})` })),
+            ...(epistemicView?.knownFacts || []).slice(0, 2).map(f => ({ tag: 'WITNESSED', text: String(f.summary || f.title || '').slice(0, 80) })),
+            ...semanticList.slice(0, 2).map(sm => ({ tag: 'WITNESSED', text: String(sm.summary || sm.belief || sm).slice(0, 80) }))
+          ].filter(c => c.text).slice(0, 3);
+          const hearsayChips = (epistemicView?.knownRumors || []).slice(0, 2).map(r => ({
+            tag: 'HEARSAY',
+            text: `${String(r.summary || '').slice(0, 74)} (${Math.round((r.confidence ?? 0.55) * 100)}%)`
+          })).filter(c => c.text);
+          const allChips = [...witnessedChips, ...hearsayChips];
+          if (!allChips.length && Array.isArray(record.memories) && record.memories.length) {
+            allChips.push({ tag: 'WITNESSED', text: String(record.memories[0]).slice(0, 80) });
+          }
+          if (!allChips.length) return '';
+          return `
+            <div data-testid="parley-negotiation-memory-tags" style="margin-top:6px;padding:6px 8px;background:#130e0a;border:1px solid rgba(196,155,78,0.22);border-radius:4px;font-size:10.5px">
+              <strong style="display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:4px">Negotiation Memory &amp; Epistemic Basis</strong>
+              <div style="display:flex;flex-direction:column;gap:3px">
+                ${allChips.map(ch => `
+                  <div style="display:flex;align-items:flex-start;gap:5px;line-height:1.3">
+                    <span class="intel-rel-tag ${ch.tag === 'WITNESSED' ? 'intel-rel-confirmed' : 'intel-rel-rumor'}" style="flex-shrink:0;font-size:8.5px;padding:1px 4px">${ch.tag}</span>
+                    <span style="color:#ded3bd">${esc(ch.text)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        })()}
         ${lastDelta ? `
           <div class="rel-delta-row" title="Latest conversation shifts">
             ${sevenAxes.map(ax => {

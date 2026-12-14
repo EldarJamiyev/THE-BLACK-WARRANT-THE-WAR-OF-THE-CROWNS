@@ -20,6 +20,98 @@ import { computeAllElectorBreakdowns } from './political-registry.js';
 import { recordPrincipalMemory, PERSISTENT_PRINCIPAL_IDS } from './persistent-npc-memory.js';
 import { storyCardBridge } from './story-card-bridge.js';
 
+export const ELECTOR_TREATY_DEMANDS = Object.freeze({
+  elsbeth_goldmere: {
+    electorId: 'elsbeth_goldmere',
+    demandTitle: 'Goldmere Grain Tariff & Weighbridge Charter',
+    clauseType: 'grain_tariff_compact',
+    summary: 'Demands audited Goldmere-to-Frostgate grain tariff parity and non-seizure of merchant convoys.',
+    breachRisk: 'Requisitioning merchant grain without compensation flips her ballot toward rival claimants.'
+  },
+  othmar_veyrmark: {
+    electorId: 'othmar_veyrmark',
+    demandTitle: 'Veyrmark Neutrality & Pass Guarantee',
+    clauseType: 'neutrality_guarantee',
+    summary: 'Demands binding assurance that Black Banner forces will not violate Veyrmark border passes.',
+    breachRisk: 'Unannounced troop marches near Veyrmark immediately revoke his pledge.'
+  },
+  aurelian_ix: {
+    electorId: 'aurelian_ix',
+    demandTitle: 'Lumenhold Truce & Cathedral Law',
+    clauseType: 'canonical_truce',
+    summary: 'Demands lawful restraint in succession tribunals and protection of Lumenhold winter pilgrim roads.',
+    breachRisk: 'Unlawful executions or broken truces collapse his ecclesiastical authentication.'
+  },
+  oswin_ironholt: {
+    electorId: 'oswin_ironholt',
+    demandTitle: 'Ironholt Foundry & Mine Security Accord',
+    clauseType: 'iron_corridor_accord',
+    summary: 'Demands joint iron-corridor patrol security and mutual foundry steel quotas.',
+    breachRisk: 'Corridor disruption or steel embargoes push Ironholt into Roderic Vael\'s camp.'
+  },
+  mirelle_ashcombe: {
+    electorId: 'mirelle_ashcombe',
+    demandTitle: 'Blackfen Causeway Toll & Maintenance Compact',
+    clauseType: 'causeway_charter',
+    summary: 'Demands imperial treasury contribution toward Blackfen marsh-bridge repair and watchtower pay.',
+    breachRisk: 'Leaving Blackfen infrastructure unaddressed drives Ashcombe into neutrality.'
+  },
+  valric_thornwall: {
+    electorId: 'valric_thornwall',
+    demandTitle: 'Northern Frontier Mutual Watch Pact',
+    clauseType: 'frontier_watch_pact',
+    summary: 'Demands clear separation of Garamov Domain watch stations from Garam Imperial garrison zones.',
+    breachRisk: 'Border encroachment breaks Garam frontier solidarity.'
+  },
+  tomas_veyr: {
+    electorId: 'tomas_veyr',
+    demandTitle: 'Valedorn Chancery Legal Audit & Seal Verification',
+    clauseType: 'legal_audit_warrant',
+    summary: 'Demands corroborated evidence on King Aldric III\'s final writ before authenticating any crown claim.',
+    breachRisk: 'Suppressing the Seals Inquiry blocks his chancery counter-seal.'
+  }
+});
+
+/**
+ * Evaluate live Great Gathering negotiation terms & vote-flip risk for all 7 Electors.
+ */
+export function evaluateGreatGatheringBargains(state) {
+  const rawBreakdowns = computeAllElectorBreakdowns(state);
+  const breakdowns = Array.isArray(rawBreakdowns)
+    ? rawBreakdowns
+    : (Array.isArray(rawBreakdowns?.electors) ? rawBreakdowns.electors : Object.values(rawBreakdowns || {}));
+  const pacts = Array.isArray(state?.livingRealm?.diplomaticPacts) ? state.livingRealm.diplomaticPacts : [];
+  const breachedPacts = pacts.filter(p => p.status === 'breached');
+  return breakdowns.map(b => {
+    const eid = b.electorId || b.id;
+    const spec = ELECTOR_TREATY_DEMANDS[eid] || {
+      electorId: eid,
+      demandTitle: 'Constitutional Compact Guarantee',
+      clauseType: 'compact_guarantee',
+      summary: 'Demands written adherence to lawful succession and Compact obligations.',
+      breachRisk: 'Breaking sworn pacts withdraws Electoral authentication.'
+    };
+    const mem = state?.npcMemories?.[eid] || null;
+    const hasBrokenPromise = Boolean(
+      breachedPacts.some(p => (p.parties || []).includes(b.polityId)) ||
+      (mem?.episodic || []).some(m => String(m.kind || '').toUpperCase() === 'BROKEN_PROMISE' && !m.resolved)
+    );
+    const activeTreaty = pacts.some(p => p.status === 'active' && ((p.parties || []).includes(b.polityId) || p.clauseType === spec.clauseType));
+    return {
+      electorId: eid,
+      electorName: b.name || b.electorName || eid,
+      authenticatedBallot: Boolean(b.authenticatedBallot),
+      formalCommitment: Boolean(b.formalCommitment),
+      supportScore: Math.round(Number(b.supportScore ?? b.score ?? 50)),
+      demandTitle: spec.demandTitle,
+      summary: spec.summary,
+      breachRisk: spec.breachRisk,
+      treatySatisfied: activeTreaty,
+      voteFlipRisk: hasBrokenPromise ? 'high' : (activeTreaty ? 'low' : 'moderate')
+    };
+  });
+}
+
 export const COUNCIL_STANCES = Object.freeze([
   { id: 'sovereign_law', label: 'Sovereign Law', summary: 'Invoke the First Compact, written jurisdiction, and lawful precedent.' },
   { id: 'black_warrant', label: 'Black Warrant', summary: 'Assert disciplined frontier deterrence and readiness without recklessness.' },
@@ -61,7 +153,7 @@ export function resolvePresentCouncilAdvisers(state, requestedIds = DEFAULT_COUN
     }
     const char = CANON_CHARACTERS.find(c => c.id === id);
     if (!char) continue;
-    const lifeLoc = state?.livingRealm?.characterLife?.[id]?.currentLocationId || char.locationId || 'blackthorne_keep';
+    const lifeLoc = state?.livingRealm?.characterLives?.[id]?.locationId || state?.livingRealm?.characterLife?.[id]?.currentLocationId || char.locationId || 'blackthorne_keep';
     const isCompanion = id === 'cedric_ravenshield' || id === 'aliya_jamiyeva';
     const isPresent = lifeLoc === playerLoc || (playerLoc === 'blackthorne_keep' && char.polityId === 'garamov_domain') || (isCompanion && playerLoc !== 'valedorn_city');
     if (isPresent) {

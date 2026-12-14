@@ -186,9 +186,21 @@ export const CAMPAIGN_ENDINGS = Object.freeze([
     epilogue: 'With Goldmere granaries full and treasury surpluses past 150,000 SM, southern monarchs accept Eldar\'s Compact weighbridges as the counterweight between Valedorn and Aurevannis.'
   },
   {
+    id: 'kingmaker_compact',
+    title: 'Kingmaker of the Reformed Compact',
+    tier: 'Sovereign Ending V',
+    epilogue: 'Refusing the Lion Crown himself, Eldar Garamov bound the Great Gathering to a ratified Continental Compact—securing Garamov autonomy while another sovereign assumed the High Throne under written law.'
+  },
+  {
+    id: 'eastern_vanguard',
+    title: 'Vanguard of the Northern Coalition',
+    tier: 'Sovereign Ending VI',
+    epilogue: 'Forging a sworn defensive coalition across the northern passes with an unbroken Black Banner and full granaries, Eldar Garamov held the continent together against foreign encroachment.'
+  },
+  {
     id: 'winter_famine_collapse',
     title: 'The Frozen Keep (Tragic Collapse)',
-    tier: 'Tragic Ending V',
+    tier: 'Tragic Ending VII',
     epilogue: 'Empty granaries, shattered coffers, and broken Black Banner morale forced Blackthorne Keep\'s winter gates to open to external receivership.'
   }
 ]);
@@ -2899,6 +2911,12 @@ export class GameSimulation {
     const rawDebt = Math.max(0, Number(s.economy.debtSM || 0));
     const netTreasury = rawTreasury < 0 ? -Math.max(Math.abs(rawTreasury), rawDebt) : (rawTreasury - rawDebt);
 
+    const activePacts = (s.livingRealm?.diplomaticPacts || []).filter(p => p && p.status === 'active');
+    const domainLegitimacy = Number(s.livingRealm?.polityPolitics?.garamov_domain?.legitimacy ?? 84);
+    const kingmakerMet = Boolean(s.politics?.backedClaimantId && s.politics.backedClaimantId !== 'eldar_garamov' && activePacts.length >= 3 && domainLegitimacy >= 80 && grain >= 1400);
+    const coalitionPacts = activePacts.filter(p => ['defensive_pact', 'military_alliance', 'coalition_accord', 'compact_guarantee'].includes(p.type));
+    const easternVanguardMet = Boolean(days >= 60 && coalitionPacts.length >= 2 && (s.logistics.blackBanner?.morale || 0) >= 85 && grain >= 1500 && netTreasury >= 0);
+
     let unlocked = null;
     if (grain <= 0 && (s.logistics.blackBanner.morale || 0) <= 18 && netTreasury < -15000) {
       unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'winter_famine_collapse');
@@ -2906,6 +2924,10 @@ export class GameSimulation {
       unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'crown_recognition');
     } else if (cassianExposed) {
       unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'shadow_reckoning');
+    } else if (kingmakerMet) {
+      unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'kingmaker_compact');
+    } else if (easternVanguardMet) {
+      unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'eastern_vanguard');
     } else if (netTreasury >= 150000 && grain >= 2200) {
       unlocked = CAMPAIGN_ENDINGS.find(e => e.id === 'velden_compact');
     } else if (days >= 90 && closedPermits && grain >= 1500 && netTreasury >= 0) {
@@ -2916,7 +2938,8 @@ export class GameSimulation {
       s.meta.ending = {
         ...unlocked,
         unlockedDay: days + 1,
-        electorVotes
+        electorVotes,
+        legacySummary: this.buildCampaignLegacyReport(unlocked)
       };
       this.logChronicle('Campaign Destiny', `${unlocked.title} — ${unlocked.epilogue}`);
       this.emit('endingUnlocked', s.meta.ending);
@@ -2925,13 +2948,39 @@ export class GameSimulation {
     const famineCollapsed = Boolean(s.meta.ending?.id === 'winter_famine_collapse' || (grain <= 0 && (s.logistics.blackBanner.morale || 0) <= 18 && netTreasury < -15000));
     return {
       currentEnding: s.meta.ending || null,
+      legacyReport: this.buildCampaignLegacyReport(s.meta.ending || unlocked),
       progress: [
         { id: 'crown_recognition', label: 'High Throne Recognition', status: `${electorVotes} / 4 Electors`, met: electorVotes >= 4 },
+        { id: 'kingmaker_compact', label: 'Kingmaker of the Reformed Compact', status: kingmakerMet ? 'Ratified' : `${activePacts.length} / 3 Pacts`, met: kingmakerMet },
+        { id: 'eastern_vanguard', label: 'Vanguard of the Northern Coalition', status: easternVanguardMet ? 'Coalition Sworn' : `${coalitionPacts.length} / 2 Coalitions`, met: easternVanguardMet },
         { id: 'northern_bastion', label: 'Northern Bastion (90d Compact)', status: `Day ${days + 1} / 90`, met: days >= 90 && closedPermits && grain >= 1500 && netTreasury >= 0 },
         { id: 'shadow_reckoning', label: 'Blood-Ledger Unmasked', status: cassianExposed ? 'Exposed' : 'Hidden', met: cassianExposed },
         { id: 'velden_compact', label: 'Sea-Trade Arbiter', status: `${Math.round(netTreasury).toLocaleString()} / 150,000 SM`, met: netTreasury >= 150000 && grain >= 2200 },
         { id: 'winter_famine_collapse', label: 'Winter Famine Risk', status: famineCollapsed ? 'Collapsed' : (grain <= 400 || netTreasury < 0 ? 'Critical' : grain > 1200 ? 'Secure' : 'Strained'), met: famineCollapsed }
       ]
+    };
+  }
+
+  buildCampaignLegacyReport(endingObj = null) {
+    const s = this.state;
+    const days = (s.meta?.totalDaysElapsed || 0) + 1;
+    const electorVotes = this.getElectorSupportCount();
+    const bb = s.logistics?.blackBanner || {};
+    const eco = s.economy || {};
+    const battlesWon = s.meta?.battlesWon || 0;
+    const battlesLost = s.meta?.battlesLost || 0;
+    const cassianStage = s.politics?.cassianInquiry?.stage || (s.politics?.veiledCourtExposed ? 'exposed' : 'unproven');
+    const sealsEvidence = Array.isArray(s.politics?.sealsInquiry?.evidenceTags) ? s.politics.sealsInquiry.evidenceTags.length : 0;
+    return {
+      day: days,
+      endingId: endingObj?.id || null,
+      endingTitle: endingObj?.title || 'Unsettled Interregnum',
+      highThroneVerdict: electorVotes >= 4
+        ? `Authenticated by ${electorVotes} of 7 Electors for High Throne Recognition.`
+        : (s.politics?.backedClaimantId ? `Backed ${s.politics.backedClaimantId} under Compact terms.` : `Interregnum open (${electorVotes} / 4 Elector seals).`),
+      domainVerdict: `Granary ${Math.round(eco.grainStoresT || 0).toLocaleString()} t · Treasury ${Math.round(eco.treasurySM || 0).toLocaleString()} SM · Closed Frontier ${(s.politics?.domainPermits || []).length === 0 ? 'Intact' : `${s.politics.domainPermits.length} Active Writ(s)`}.`,
+      blackBannerVerdict: `${bb.mobilizedStrength ?? 200} active / ${bb.totalSworn ?? 1000} sworn · Morale ${Math.round(bb.morale ?? 96)}% · Record ${battlesWon}W-${battlesLost}L.`,
+      inquiryVerdict: `Seven Seals Clues: ${sealsEvidence} · Veiled Court Inquiry: ${cassianStage}.`
     };
   }
 

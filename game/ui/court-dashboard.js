@@ -27,10 +27,12 @@ import {
   selectFilteredChronicle,
   selectContinentalHousesAndInstitutions,
   selectGovernedContinentSummary,
+  selectCourierAndIntelligenceLedger,
   getCharacterById,
   getSettlementById
 } from '../selectors/world-intelligence.js';
 import { AUTHORED_EVENT_EXPANSION } from '../authored-event-expansion.js';
+import { evaluateGreatGatheringBargains } from '../war-council-engine.js';
 
 function entityLinkButton(ref, label) {
   if (!ref || !ref.id) return esc(label);
@@ -97,6 +99,20 @@ export function buildSovereignBriefingCards(sim) {
       actionLabel: 'Inspect Cipher Desk →',
       actionType: 'open-drawer',
       actionTarget: 'intrigue'
+    });
+  }
+
+  const pendingAudiences = Array.isArray(s.livingRealm?.pendingAudiences) ? s.livingRealm.pendingAudiences : [];
+  if (pendingAudiences.length > 0) {
+    const aud = pendingAudiences[0];
+    cards.push({
+      category: aud.epistemicTag === 'HEARSAY' ? 'Hearsay Audience' : 'Proactive Audience',
+      title: aud.headline || `${aud.characterName} requests an audience`,
+      summary: `[${aud.epistemicTag || 'WITNESSED'}] ${aud.summary}`,
+      recommendation: `Meet ${aud.characterName} directly in Parley before resentment or rumor distorts their political alignment.`,
+      actionLabel: `Grant Audience (${aud.characterName}) →`,
+      actionType: 'open-parley',
+      actionTarget: aud.characterId
     });
   }
 
@@ -366,9 +382,65 @@ export function buildCrownCrisisLedgerModel(sim) {
     }
   ];
 
+  // Interactive Investigation Case Board (7-Step Loop: Surfaced -> Investigated -> Corroborated -> Warrant Ready -> Adjudicated)
+  const sealsTags = Array.isArray(inquiry.evidenceTags) ? inquiry.evidenceTags : [];
+  const cassianEv = Array.isArray(cassianInquiry.evidenceIds)
+    ? cassianInquiry.evidenceIds
+    : (Array.isArray(cassianInquiry.collectedEvidence) ? cassianInquiry.collectedEvidence : []);
+  const activeAnomalies = (s.intelligence?.anomalies || []).filter(item => item && item.status !== "resolved" && !item.resolved);
+  const caseBoard = [
+    {
+      id: "case_aldric_death",
+      title: "King Aldric III's Death & Succession Writ",
+      evidenceCount: sealsTags.length,
+      requiredEvidence: 2,
+      warrantReady: sealsTags.length >= 2,
+      adjudicated: Boolean(kingResolution),
+      stageLabel: kingResolution ? "Adjudicated" : (sealsTags.length >= 2 ? "Warrant Ready" : (sealsTags.length > 0 ? "Evidence Under Review" : "Surfaced · Awaiting Investigation")),
+      nextStep: sealsTags.length >= 2
+        ? "Present corroborated records at the Great Gathering or War Council."
+        : "Dispatch scouts or consult Valedorn dispatches & chancery clerks to collect 2+ Seals tokens."
+    },
+    {
+      id: "case_crimson_letter",
+      title: "The Crimson-Sealed Letter & Courier Delay",
+      evidenceCount: dispatchItems.filter(d => Boolean(d.response)).length,
+      requiredEvidence: 2,
+      warrantReady: dispatchItems.filter(d => Boolean(d.response)).length >= 2,
+      adjudicated: Boolean(politicsState.storyFlags?.crimson_letter_verified),
+      stageLabel: politicsState.storyFlags?.crimson_letter_verified ? "Verified" : (inTransitDispatches > 0 ? "Couriers En Route" : "Pending Seal Verification"),
+      nextStep: "Compare dispatch arrival delays (~55 km/day) and authenticate royal seals before committing troops."
+    },
+    {
+      id: "case_cassian_compromise",
+      title: "Cassian Garamov & The Veiled Court Channel",
+      evidenceCount: cassianEv.length + activeAnomalies.length,
+      requiredEvidence: 2,
+      warrantReady: cassianEv.length >= 2 || veiledCourtExposed,
+      adjudicated: Boolean(veiledCourtExposed || cassianStage === "judged"),
+      stageLabel: veiledCourtExposed ? "Exposed Under Sovereign Law" : (cassianEv.length >= 2 ? "Confrontation Unlocked" : (activeAnomalies.length > 0 ? "Cipher Anomalies Flagged" : "Unproven Suspicion")),
+      nextStep: cassianEv.length >= 2
+        ? "Open Parley with Cassian or convene Odran Voss's inquiry to confront him with proof."
+        : "Have Master Odran Voss audit Upper Keep cipher logs rather than accusing on rumor."
+    },
+    {
+      id: "case_seven_seals",
+      title: "The Seven Seals & Electoral Constitutionality",
+      evidenceCount: Number(electorSupport || 0),
+      requiredEvidence: 4,
+      warrantReady: Number(electorSupport || 0) >= 4,
+      adjudicated: Boolean(ending),
+      stageLabel: Number(electorSupport || 0) >= 4 ? "Conclave Quorum Met (4+ / 7)" : `${Number(electorSupport || 0)} / 4 Elector Seals`,
+      nextStep: "Satisfy Elector treaty compacts without breaching sworn terms to hold ballot authentication."
+    }
+  ];
+  const electorBargains = evaluateGreatGatheringBargains(s);
+
   return {
     campaignDay,
     tracks,
+    caseBoard,
+    electorBargains,
     resolvedDecisions,
     autonomousHousehold,
     diplomaticSequence,
@@ -489,6 +561,27 @@ function renderCrownCrisisLedgerHTML(sim) {
       ).join("")
     : '<div class="intel-empty">No resolved campaign-event decision is retained in the event history yet. Other chronicle and civic records remain available in the Chronicle drawer.</div>';
 
+  const caseBoardHtml = (model.caseBoard || []).map(cs => {
+    const toneClass = cs.adjudicated ? "" : (cs.warrantReady ? "med" : "high");
+    return '<article class="intel-row-item" data-testid="case-board-' + esc(cs.id) + '">' +
+      '<div class="intel-row-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+        '<strong>' + esc(cs.title) + '</strong>' +
+        '<span class="intel-severity ' + toneClass + '">' + esc(cs.stageLabel) + '</span>' +
+      '</div>' +
+      '<div class="intel-row-sub">Corroborated Tokens: <strong class="tabular">' + cs.evidenceCount + ' / ' + cs.requiredEvidence + '</strong> · ' + (cs.warrantReady ? '<strong style="color:var(--emerald)">Evidence-Gated Action Unlocked</strong>' : 'Gather evidence before formal accusation') + '</div>' +
+      '<div class="intel-row-sub">' + esc(cs.nextStep) + '</div>' +
+    '</article>';
+  }).join("");
+
+  const electorBargainsHtml = (model.electorBargains || []).map(eb => {
+    const flipColor = eb.voteFlipRisk === "high" ? "var(--crimson)" : (eb.treatySatisfied ? "var(--emerald)" : "var(--gold)");
+    return '<div class="intel-row-item" data-testid="elector-bargain-' + esc(eb.electorId) + '">' +
+      '<div class="intel-row-title"><strong>' + esc(eb.electorName) + '</strong><span class="intel-meta-inline" style="color:' + flipColor + '">' + (eb.authenticatedBallot ? 'Authenticated' : (eb.treatySatisfied ? 'Treaty Active' : 'Demand Open')) + ' · Flip Risk: ' + esc(eb.voteFlipRisk) + '</span></div>' +
+      '<div class="intel-row-sub"><strong>Demand:</strong> ' + esc(eb.demandTitle) + ' — ' + esc(eb.summary) + '</div>' +
+      '<div class="intel-row-sub" style="color:var(--ink-muted)"><em>Breach risk:</em> ' + esc(eb.breachRisk) + '</div>' +
+    '</div>';
+  }).join("");
+
   return '<section class="drawer-section" data-testid="campaign-crisis-ledger">' +
     '<div class="intel-summary-strip">' +
       '<div class="intel-stat"><small>Campaign Day</small><strong class="tabular">' + model.campaignDay + '</strong></div>' +
@@ -498,6 +591,14 @@ function renderCrownCrisisLedgerHTML(sim) {
     '</div>' +
     '<p class="intel-note">Seven connected situation tracks, not seven mandatory missions. Status is calculated from the live simulation and existing evidence; this ledger does not invent quests, complete objectives, or preselect an ending.</p>' +
     trackHtml +
+    '<details class="intel-collapsible" open data-testid="campaign-case-board">' +
+      '<summary><span>Realm Matters &amp; Investigation Case Board</span><span class="intel-meta-inline">' + model.caseBoard.filter(c => c.warrantReady).length + ' / ' + model.caseBoard.length + ' warrants ready</span></summary>' +
+      '<div class="intel-collapsible-body">' + caseBoardHtml + '</div>' +
+    '</details>' +
+    '<details class="intel-collapsible" data-testid="great-gathering-bargains">' +
+      '<summary><span>Great Gathering · 7-Elector Treaty Demands &amp; Ballot Flip Risks</span><span class="intel-meta-inline">' + model.electorBargains.filter(e => e.authenticatedBallot).length + ' / 7 authenticated</span></summary>' +
+      '<div class="intel-collapsible-body">' + electorBargainsHtml + '</div>' +
+    '</details>' +
     regionalPressureHtml +
     '<details class="intel-collapsible" open>' +
       '<summary><span>Aurevannis Customs Passage · Darius Varkhan</span><span class="intel-meta-inline">Existing three-stage diplomatic arc · ' + model.diplomaticSequence.filter(stage => stage.resolved).length + ' / 3 resolved</span></summary>' +
@@ -606,7 +707,7 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
                   <span class="intel-severity ${c.category === 'Urgent' ? 'high' : 'med'}">${esc(c.category)}</span>
                   <strong>${esc(c.title)}</strong>
                 </div>
-                <button type="button" class="cmd-btn" style="padding:2px 8px;font-size:11px" data-action="${esc(c.actionType)}" ${c.actionTarget ? `data-drawer="${esc(c.actionTarget)}"` : ''}>${esc(c.actionLabel)}</button>
+                <button type="button" class="cmd-btn" style="padding:2px 8px;font-size:11px" data-action="${esc(c.actionType)}" ${c.actionTarget ? (c.actionType === 'open-parley' || c.actionType === 'open-dossier' ? `data-id="${esc(c.actionTarget)}"` : `data-drawer="${esc(c.actionTarget)}"`) : ''}>${esc(c.actionLabel)}</button>
               </div>
               <div class="intel-row-sub">${esc(c.summary)}</div>
               ${guidanceLevel !== 'expert' ? `<div style="font-size:11px;color:var(--gold-bright)">▸ Counsel: ${esc(c.recommendation)}</div>` : ''}
@@ -687,7 +788,24 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
       </details>
     `;
   } else if (activeTab === 'dispatches') {
+    const courierLedger = selectCourierAndIntelligenceLedger(sim);
     bodyHTML = `
+      <div class="drawer-section" data-testid="raven-courier-ledger">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <h3 style="margin:0">Raven &amp; Courier Intelligence Ledger</h3>
+          <span class="intel-meta-inline tabular">${courierLedger.effectiveSpeedKmDay} km/day · ${courierLedger.verifiedCount} Verified · ${courierLedger.rumorCount} Rumor</span>
+        </div>
+        <p class="intel-note">${esc(courierLedger.weatherCondition)} — news travels physically along surveyed corridors; unverified whispers may lag or distort before a sealed writ arrives.</p>
+        ${courierLedger.entries.length ? courierLedger.entries.slice(0, 6).map(ent => `
+          <div class="intel-row-item">
+            <div class="intel-row-title">
+              <strong>${esc(ent.label)}</strong>
+              <span class="intel-rel-tag ${reliabilityToneClass(ent.reliability)}">${esc(ent.reliability)}</span>
+            </div>
+            <div class="intel-row-sub">${esc(ent.origin)} → ${esc(ent.destination)} · ${esc(ent.status)} · ${ent.speedKmDay} km/day · Interception Risk: ${esc(ent.interceptionRisk)}</div>
+          </div>
+        `).join('') : '<div class="intel-empty">No riders currently en route; dispatch couriers or inspect frontier stations to verify continental rumours.</div>'}
+      </div>
       <div class="drawer-section">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
           <h3 style="margin:0">Royal Dispatches &amp; Courier Desk</h3>

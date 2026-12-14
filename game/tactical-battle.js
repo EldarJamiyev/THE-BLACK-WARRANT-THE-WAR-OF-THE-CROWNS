@@ -98,6 +98,84 @@ export const SCENARIOS = Object.freeze({
     enemyName: 'Northern Ridge Assault Host',
     enemyEncircled: false,
     enemyCountScale: 1.6
+  },
+  steppe_open_plains: {
+    id: 'steppe_open_plains',
+    title: 'Steppe Open Plains — Ordu Tengir Expanse',
+    subtitle: 'Wind-swept dry grass ridges & caravan track · High-mobility horse-archer ground',
+    terrainType: 'steppe_open_plains',
+    platePath: 'assets/art/tactical/steppe-open-plains.jpg',
+    enemyName: 'Steppe Khanate Outrider Tumens',
+    enemyEncircled: false,
+    enemyCountScale: 1.65
+  },
+  thornwald_deep_forest: {
+    id: 'thornwald_deep_forest',
+    title: 'Thornwald Deep Forest Ambush',
+    subtitle: 'Dense northern pine canopy flanking a muddy corduroy supply road · Heavy cover',
+    terrainType: 'thornwald_deep_forest',
+    platePath: 'assets/art/tactical/thornwald-deep-forest.jpg',
+    enemyName: 'Thornwald Heavy Vanguard & Woodland Skirmishers',
+    enemyEncircled: false,
+    enemyCountScale: 1.55
+  },
+  skeld_coastal_harbour: {
+    id: 'skeld_coastal_harbour',
+    title: 'Skeld Coastal & Harbour Landing',
+    subtitle: 'Cold northern sea, pebble shoals & weathered stone quays · Chokepoint piers',
+    terrainType: 'skeld_coastal_harbour',
+    platePath: 'assets/art/tactical/skeld-coastal-harbour.jpg',
+    enemyName: 'Skeld Sea-Clan Landing Reavers',
+    enemyEncircled: false,
+    enemyCountScale: 1.6
+  }
+});
+
+export const UNIT_ARCHETYPE_DOCTRINES = Object.freeze({
+  black_banner: { id: 'black_banner', label: 'Black Banner Heavy Cadre', role: 'shock_discipline', defenseBonus: 1.18, moraleFloor: 35, speedMult: 1.0 },
+  domain_wardens: { id: 'domain_wardens', label: 'Domain Frontier Wardens', role: 'crossbow_anchor', rangeBonus: 1.15, defenseBonus: 1.08, speedMult: 0.96 },
+  steppe_horse_archers: { id: 'steppe_horse_archers', label: 'Steppe Horse Archers', role: 'mobile_skirmish', speedMult: 1.32, rangeBonus: 1.12, armorPenalty: 0.82 },
+  avarran_lancers: { id: 'avarran_lancers', label: 'Avarran Heavy Knights', role: 'heavy_shock', chargeBonus: 1.35, speedMult: 1.18, forestPenalty: 0.72 },
+  thornwald_vanguard: { id: 'thornwald_vanguard', label: 'Thornwald Heavy Infantry', role: 'forest_shieldwall', forestBonus: 1.22, defenseBonus: 1.14, speedMult: 0.92 },
+  skeld_raiders: { id: 'skeld_raiders', label: 'Skeld Marine Raiders', role: 'amphibious_assault', beachBonus: 1.18, attackBonus: 1.12, moraleFloor: 24 }
+});
+
+export const OFFICER_BATTLEFIELD_COMMANDS = Object.freeze({
+  cedric_shieldwall_lock: {
+    id: 'cedric_shieldwall_lock',
+    officerId: 'cedric_ravenshield',
+    officerName: 'Cedric Ravenshield',
+    label: 'Lock the Shieldwall',
+    cooldownSec: 28,
+    maxUses: 2,
+    summary: 'Braces all Black Banner ranks (+45% defense & anti-shock cohesion for 10s; grounded martial discipline).'
+  },
+  kael_rally_horns: {
+    id: 'kael_rally_horns',
+    officerId: 'kael_draven',
+    officerName: 'Ser Kael Draven',
+    label: 'Sound Black Banner Horns',
+    cooldownSec: 24,
+    maxUses: 2,
+    summary: 'Rallies wavering companies (+20 morale, steadies shaken flanks).'
+  },
+  aldwin_flank_screen: {
+    id: 'aldwin_flank_screen',
+    officerId: 'aldwin_crowe',
+    officerName: 'Ser Aldwin Crowe',
+    label: 'Screen the Flank',
+    cooldownSec: 26,
+    maxUses: 2,
+    summary: 'Hardens flank angles against cavalry charges (+30% flank defense & braced counter-spears for 9s).'
+  },
+  torren_ordered_withdrawal: {
+    id: 'torren_ordered_withdrawal',
+    officerId: 'torren_blackbanner',
+    officerName: 'Captain Torren',
+    label: 'Disciplined Withdrawal',
+    cooldownSec: 30,
+    maxUses: 1,
+    summary: 'Orders a clean, shield-covered pullback (+18% disengage speed without rout morale penalty).'
   }
 });
 
@@ -147,6 +225,24 @@ export function buildBattleTerrain(terrainType, siegeContext = null) {
         if (c >= 22 && c <= 24 && (r <= 8 || r >= 16)) tile = 4;
         else if (r <= 3 || r >= 21) tile = 5;
         else if (c >= 19 && c <= 21) tile = 1;
+      } else if (terrainType === 'steppe_open_plains') {
+        // Wide open cavalry steppe with shallow winding gravel creek & sparse scrub ridges
+        if (c === Math.round(21 + Math.sin(r * 0.35) * 2) && (r < 9 || r > 15)) tile = 1;
+        else if ((r <= 2 || r >= 22) && c >= 10 && c <= 30) tile = 5;
+      } else if (terrainType === 'thornwald_deep_forest') {
+        // Dense flanking northern timber with central muddy corduroy road (rows 10..14)
+        if (r <= 7 || r >= 17) tile = 5;
+        else if ((r === 8 || r === 9 || r === 15 || r === 16) && (c % 3 !== 0)) tile = 5;
+        else if (r >= 10 && r <= 14 && (c >= 16 && c <= 24)) tile = 1;
+      } else if (terrainType === 'skeld_coastal_harbour') {
+        // Cold northern sea on left (cols 0..9), stone piers at rows 7..9 & 15..17, pebble shoals (cols 10..13)
+        if (c <= 9) {
+          tile = ((r >= 7 && r <= 9) || (r >= 15 && r <= 17)) && c >= 4 ? 3 : 2;
+        } else if (c >= 10 && c <= 13) {
+          tile = ((r >= 7 && r <= 9) || (r >= 15 && r <= 17)) ? 3 : 1;
+        } else if (c >= 27 && (r <= 5 || r >= 19)) {
+          tile = 4;
+        }
       } else {
         if ((c >= 14 && c <= 17 && r >= 4 && r <= 7) || (c >= 22 && c <= 25 && r >= 17 && r <= 20)) tile = 5;
       }
@@ -177,6 +273,12 @@ export function buildBattleTerrainElevationCover(terrainType) {
         elev = c >= 24 ? 3.4 : 1.0;
       } else if (terrainType === 'greybridge_crossing' || terrainType === 'blackfen_bridge') {
         elev = tile === 2 ? 0.0 : (tile === 3 ? 1.6 : 1.1);
+      } else if (terrainType === 'skeld_coastal_harbour') {
+        elev = tile === 2 ? 0.0 : (c >= 24 ? 2.4 : (tile === 3 ? 1.5 : 0.7));
+      } else if (terrainType === 'thornwald_deep_forest') {
+        elev = (r <= 7 || r >= 17) ? 1.8 : 0.9;
+      } else if (terrainType === 'steppe_open_plains') {
+        elev = 1.0 + 0.55 * Math.cos((c - 20) * 0.14);
       } else {
         elev = 1.0 + 0.4 * Math.sin(c * 0.25) * Math.cos(r * 0.25);
       }
@@ -253,10 +355,18 @@ export const TERRAIN_TO_SCENARIO_ID = Object.freeze({
   valley_river: 'blackfen_bridge',
   river_crossing: 'blackfen_bridge',
   swamp_crossing: 'blackfen_bridge',
-  port_harbor: 'blackfen_bridge',
-  harbour_coast: 'blackfen_bridge',
-  coastal_city: 'blackfen_bridge',
-  sea_isle: 'blackfen_bridge',
+  port_harbor: 'skeld_coastal_harbour',
+  harbour_coast: 'skeld_coastal_harbour',
+  coastal_city: 'skeld_coastal_harbour',
+  sea_isle: 'skeld_coastal_harbour',
+  steppe: 'steppe_open_plains',
+  open_steppe: 'steppe_open_plains',
+  grassland: 'steppe_open_plains',
+  plains: 'steppe_open_plains',
+  forest: 'thornwald_deep_forest',
+  deep_forest: 'thornwald_deep_forest',
+  timber_road: 'thornwald_deep_forest',
+  woodland: 'thornwald_deep_forest',
   mountain_pass: 'frostgate_pass',
   cliff_pass: 'frostgate_pass',
   glacier_peak: 'frostgate_pass',
@@ -406,6 +516,13 @@ export class TacticalBattleEngine {
     this.hitstop = 0;
     this.shakeTrauma = 0;
     this.battlePlateImg = options.battlePlateImg || null;
+    if (!this.battlePlateImg && this.scenario?.platePath && typeof Image !== 'undefined') {
+      const img = new Image();
+      img.src = this.scenario.platePath;
+      this.battlePlateImg = img;
+    }
+    this.officerCommandCooldowns = {};
+    this.officerCommandUses = {};
     this.playerPolityId = options.playerPolityId || 'black_banner';
     const settleObj = this.locationId
       ? CANON_SETTLEMENTS.find(s => s.id === resolveLocationId(this.locationId))
@@ -997,6 +1114,51 @@ export class TacticalBattleEngine {
 
   setUnitSpriteLookup(fn) {
     this.unitSpriteLookup = typeof fn === 'function' ? fn : null;
+  }
+
+  triggerOfficerCommand(commandId) {
+    if (this.phase !== 'active' || this.paused) return { ok: false, reason: 'Battle is not active.' };
+    const spec = OFFICER_BATTLEFIELD_COMMANDS[commandId];
+    if (!spec) return { ok: false, reason: `Unknown officer command "${commandId}".` };
+    const used = this.officerCommandUses[commandId] || 0;
+    if (used >= spec.maxUses) return { ok: false, reason: `${spec.officerName}'s command charges are exhausted.` };
+    const cd = this.officerCommandCooldowns[commandId] || 0;
+    if (cd > 0.01) return { ok: false, reason: `Cooling down (${Math.ceil(cd)}s).` };
+    const players = this.units.filter(u => u.side === 'player' && u.men > 0 && !u.routed);
+    if (!players.length) return { ok: false, reason: 'No active player units remain.' };
+
+    this.officerCommandUses[commandId] = used + 1;
+    this.officerCommandCooldowns[commandId] = spec.cooldownSec;
+
+    if (commandId === 'cedric_shieldwall_lock') {
+      for (const u of players) {
+        u.formation = 'shieldwall';
+        u.bracedSec = Math.max(u.bracedSec || 0, 10.0);
+        this.spawnParticle(u.x, u.y - 24, 0, -20, '#9ec9f2', 0.9, 'callout', { text: 'CEDRIC: SHIELDWALL' });
+      }
+      this.battleLog.unshift(`${spec.officerName} locks the shieldwall (+45% Defense for 10s).`);
+    } else if (commandId === 'kael_rally_horns') {
+      for (const u of players) {
+        u.morale = Math.min(100, (u.morale || 70) + 20);
+        this.spawnParticle(u.x, u.y - 24, 0, -24, '#f5d284', 0.9, 'callout', { text: 'KAEL: +20 MORALE' });
+      }
+      this.battleLog.unshift(`${spec.officerName} sounds the Black Banner horns (+20 Morale).`);
+    } else if (commandId === 'aldwin_flank_screen') {
+      for (const u of players) {
+        u.bracedSec = Math.max(u.bracedSec || 0, 9.0);
+        u.flankGuardSec = 9.0;
+        this.spawnParticle(u.x, u.y - 24, 0, -20, '#b5e3c2', 0.9, 'callout', { text: 'ALDWIN: FLANK GUARD' });
+      }
+      this.battleLog.unshift(`${spec.officerName} sets a flank screen (+30% flank defense for 9s).`);
+    } else if (commandId === 'torren_ordered_withdrawal') {
+      for (const u of players) {
+        u.withdrawOrderSec = 8.0;
+        u.morale = Math.min(100, (u.morale || 70) + 8);
+        this.spawnParticle(u.x, u.y - 24, 0, -20, '#dfd4b8', 0.9, 'callout', { text: 'ORDERED PULLBACK' });
+      }
+      this.battleLog.unshift(`${spec.officerName} executes a disciplined shield-covered withdrawal.`);
+    }
+    return { ok: true, command: spec, remainingUses: spec.maxUses - this.officerCommandUses[commandId] };
   }
 
   getAbilityStates() {

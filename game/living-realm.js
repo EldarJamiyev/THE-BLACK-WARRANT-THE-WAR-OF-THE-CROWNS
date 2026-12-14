@@ -4939,6 +4939,7 @@ export function runLivingRealmDailyPasses(state, graph, rng, options = {}) {
   const governedPass = tickGovernedContinentDaily(state, graph, rng);
   const causalEvents = runCausalConsequencePass(state, graph);
   tickCassianEspionageLoopDaily(state, graph);
+  const proactiveAudiences = evaluateProactiveAudiences(state);
 
   return runChronicleSnapshotPass(state, {
     disruptedCount: ecoPass.disruptedCount,
@@ -4950,8 +4951,106 @@ export function runLivingRealmDailyPasses(state, graph, rng, options = {}) {
     characterLifeUpdates: lifePass.updatedCount,
     socialEncounters: socialPass.encountersCount,
     governedPass,
-    causalEvents
+    causalEvents,
+    proactiveAudiencesCount: proactiveAudiences.length
   });
+}
+
+/**
+ * Phase 3 — Proactive NPC-Initiated Audiences (Offline-Resilient Cast Agency).
+ * Scans living NPCs' grievances, trust fractures, overdue promises, rumor distortions,
+ * and severe local crises; queues grounded audience requests so characters seek Eldar out.
+ */
+export function evaluateProactiveAudiences(state) {
+  const lr = state?.livingRealm;
+  if (!lr) return [];
+  const currentDay = Math.max(1, Number(state.meta?.totalDaysElapsed || 0) + 1);
+  const memories = state.npcMemories || {};
+  const lives = lr.characterLives || {};
+  const audiences = [];
+
+  for (const ch of ALL_COGNITIVE_NPCS) {
+    if (ch.id === 'eldar_garamov' || isDeceasedHistoricalCharacter(ch)) continue;
+    const mem = memories[ch.id];
+    const life = lives[ch.id];
+    if (!mem || life?.tier === 'historical_record') continue;
+
+    const epistemic = getNpcEpistemicView(state, ch.id);
+    const overdue = (mem.episodic || []).find(ep =>
+      String(ep.kind || '').toUpperCase() === 'PROMISE' &&
+      !ep.resolved &&
+      Number.isFinite(Number(ep.dueDay)) &&
+      currentDay > Number(ep.dueDay)
+    );
+
+    if (overdue) {
+      audiences.push({
+        id: `aud_promise_${ch.id}_d${currentDay}`,
+        characterId: ch.id,
+        characterName: ch.name,
+        polityId: ch.polityId,
+        locationId: life?.locationId || ch.locationId || 'blackthorne_keep',
+        reasonType: 'overdue_pledge',
+        epistemicTag: 'WITNESSED',
+        urgency: 92,
+        day: currentDay,
+        headline: `${ch.name} demands answer on an overdue pledge`,
+        summary: `A sworn commitment ("${String(overdue.summary || 'Compact pledge').slice(0, 90)}") passed Day ${overdue.dueDay} unfulfilled.`
+      });
+      continue;
+    }
+
+    const resentment = Number(mem.resentment ?? 8);
+    const trust = Number(mem.trust ?? 50);
+    if (resentment >= 52) {
+      audiences.push({
+        id: `aud_grievance_${ch.id}_d${currentDay}`,
+        characterId: ch.id,
+        characterName: ch.name,
+        polityId: ch.polityId,
+        locationId: life?.locationId || ch.locationId || 'blackthorne_keep',
+        reasonType: 'grievance_redress',
+        epistemicTag: 'WITNESSED',
+        urgency: 75 + Math.min(20, Math.round(resentment - 52)),
+        day: currentDay,
+        headline: `${ch.name} seeks urgent audience over mounting grievance`,
+        summary: `Resentment reached ${Math.round(resentment)}/100; ${ch.name} warns that silence will cost political backing.`
+      });
+    } else if (trust <= 36 && (ch.polityId === 'garamov_domain' || ch.role === 'elector')) {
+      audiences.push({
+        id: `aud_trust_${ch.id}_d${currentDay}`,
+        characterId: ch.id,
+        characterName: ch.name,
+        polityId: ch.polityId,
+        locationId: life?.locationId || ch.locationId || 'blackthorne_keep',
+        reasonType: 'loyalty_clarification',
+        epistemicTag: 'WITNESSED',
+        urgency: 72,
+        day: currentDay,
+        headline: `${ch.name} requests private counsel on fractured trust`,
+        summary: `Trust fell to ${Math.round(trust)}/100; ${ch.name} asks for written assurances before committing further.`
+      });
+    } else if (epistemic?.knownRumors?.length > 0 && ch.polityId === 'garamov_domain') {
+      const r = epistemic.knownRumors[0];
+      audiences.push({
+        id: `aud_rumor_${ch.id}_d${currentDay}`,
+        characterId: ch.id,
+        characterName: ch.name,
+        polityId: ch.polityId,
+        locationId: life?.locationId || ch.locationId || 'blackthorne_keep',
+        reasonType: 'rumor_verification',
+        epistemicTag: 'HEARSAY',
+        urgency: 58,
+        day: currentDay,
+        headline: `${ch.name} brings an unverified courier rumor`,
+        summary: `Hearsay report (${Math.round((r.confidence ?? 0.55) * 100)}% certainty): ${String(r.summary || 'Unverified movement on the roads').slice(0, 110)}`
+      });
+    }
+  }
+
+  audiences.sort((a, b) => b.urgency - a.urgency || a.characterId.localeCompare(b.characterId));
+  lr.pendingAudiences = audiences.slice(0, 4);
+  return lr.pendingAudiences;
 }
 
 // ============================================================================

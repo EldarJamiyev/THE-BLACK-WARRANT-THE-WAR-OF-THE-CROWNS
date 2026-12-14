@@ -560,7 +560,7 @@ class BlackWarrantApp {
 
     document.getElementById('titleVersionBtn')?.addEventListener('click', () => {
       audio.playClick();
-      this.showFeedback('The Black Warrant v1.0.4 "VALEDORN" · Pure-2D Canvas2D · 1,010 Story Cards · 24,000 Survey Cells.');
+      this.showFeedback('The Black Warrant v1.0.4 "VALEDORN" · Pure-2D Canvas2D · 1,010 Story Cards · 1,080 Navigable Locations (24,000 Spatial Records).');
     });
 
     document.getElementById('startCampaignBtn').addEventListener('click', (e) => {
@@ -1216,7 +1216,7 @@ class BlackWarrantApp {
       const strong = zoomCard.querySelector('strong');
       const small = zoomCard.querySelector('small');
       if (strong && strong.textContent !== zt.name) strong.textContent = zt.name;
-      const nextDetail = `Scale ${scaleStr}× · 24,000 locations · ${cardCount} cards`;
+      const nextDetail = `Scale ${scaleStr}× · 1,080 locations (24,000 spatial records) · ${cardCount} cards`;
       if (small && small.textContent !== nextDetail) small.textContent = nextDetail;
     }
   }

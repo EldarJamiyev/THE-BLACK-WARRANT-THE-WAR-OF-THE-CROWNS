@@ -46,17 +46,61 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
     filters.verificationStatus !== 'all'
   );
 
+  // Build visible Causal Domino Chains from recorded livingRealm.causalEvents
+  const rawCausal = Array.isArray(s.livingRealm?.causalEvents) ? s.livingRealm.causalEvents : [];
+  const causalById = new Map(rawCausal.map(e => [e.id, e]));
+  const causalChains = [];
+  for (let i = rawCausal.length - 1; i >= 0 && causalChains.length < 4; i--) {
+    const leaf = rawCausal[i];
+    if (!leaf?.causeEventId || !causalById.has(leaf.causeEventId)) continue;
+    const chain = [leaf];
+    let cur = leaf;
+    const seen = new Set([leaf.id]);
+    while (cur?.causeEventId && causalById.has(cur.causeEventId) && !seen.has(cur.causeEventId) && chain.length < 5) {
+      cur = causalById.get(cur.causeEventId);
+      seen.add(cur.id);
+      chain.unshift(cur);
+    }
+    if (chain.length >= 2) causalChains.push(chain);
+  }
+
   return `
     ${destiny.currentEnding ? `
       <div class="drawer-section" style="border-color:var(--gold-bright);background:rgba(212,179,110,0.12)">
         <h3 style="color:var(--gold-bright)">${esc(destiny.currentEnding.tier)} — ${esc(destiny.currentEnding.title)}</h3>
         <p style="margin:0 0 8px;font-size:12.5px;line-height:1.45">${esc(destiny.currentEnding.epilogue)}</p>
+        ${destiny.legacyReport ? `
+          <div style="margin:0 0 8px;padding:6px 8px;background:rgba(15,12,9,0.55);border-radius:4px;font-size:11px;line-height:1.45">
+            <div><strong>High Throne:</strong> ${esc(destiny.legacyReport.highThroneVerdict)}</div>
+            <div><strong>Garamov Domain:</strong> ${esc(destiny.legacyReport.domainVerdict)}</div>
+            <div><strong>Black Banner:</strong> ${esc(destiny.legacyReport.blackBannerVerdict)}</div>
+            <div><strong>Inquiries:</strong> ${esc(destiny.legacyReport.inquiryVerdict)}</div>
+          </div>
+        ` : ''}
         <div class="action-row" style="margin-top:0;gap:6px;flex-wrap:wrap">
           <button type="button" class="cmd-btn gold" data-action="export-illuminated-chronicle">Export Illuminated Chronicle (.html)</button>
           <button type="button" class="cmd-btn" data-action="export-war-record-md">Export War Record (.md)</button>
           <button type="button" class="cmd-btn" data-action="export-war-record-pdf">Export War Record (.pdf)</button>
         </div>
       </div>
+    ` : ''}
+
+    ${causalChains.length ? `
+      <details class="intel-collapsible" open data-testid="chronicle-causal-chains" style="margin-bottom:10px">
+        <summary>
+          <span>Causal Domino Chains (${causalChains.length} Traced)</span>
+          <span class="intel-meta-inline">Decision → Delta → Ripple</span>
+        </summary>
+        <div class="intel-collapsible-body">
+          ${causalChains.map(chain => `
+            <div class="intel-row-item" style="font-size:11.5px;line-height:1.45">
+              ${chain.map((step, idx) => `
+                <span>${idx > 0 ? ' <strong style="color:var(--gold)">→</strong> ' : ''}<strong style="color:${idx === 0 ? 'var(--gold-bright)' : '#e6dcc8'}">Day ${step.day ?? 1}:</strong> ${esc(step.title || step.summary || step.type || step.id)}</span>
+              `).join('')}
+            </div>
+          `).join('')}
+        </div>
+      </details>
     ` : ''}
 
     <div class="drawer-section">

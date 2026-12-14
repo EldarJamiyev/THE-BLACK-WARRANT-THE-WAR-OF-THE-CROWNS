@@ -694,10 +694,62 @@ a:focus-visible {
 }
 
 .artisan-court-portrait {
-  height: 118px;
+  position: relative;
+  height: 112px;
   background: #120e0a;
   overflow: hidden;
   border-bottom: 1px solid rgba(196, 155, 78, 0.34);
+}
+
+.artisan-court-band-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 2px 5px;
+  padding: 3px 6px;
+  border-bottom: 1px solid rgba(196, 155, 78, 0.28);
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.artisan-court-band-head em {
+  font-style: normal;
+  color: var(--ink-muted);
+  font-family: var(--font-mono, monospace);
+}
+
+.artisan-presence-badge {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(15, 12, 9, 0.86);
+  border: 1px solid rgba(212, 179, 110, 0.48);
+  color: #f4e6c1;
+  pointer-events: none;
+}
+
+.artisan-presence-badge.status-present { border-color: rgba(88, 199, 134, 0.72); color: #bdf2cf; }
+.artisan-presence-badge.status-on_duty,
+.artisan-presence-badge.status-in_council { border-color: rgba(212, 179, 110, 0.75); color: #f6dc9b; }
+.artisan-presence-badge.status-visiting { border-color: rgba(114, 176, 232, 0.78); color: #c7e5ff; }
+.artisan-presence-badge.status-in_transit { border-color: rgba(230, 154, 72, 0.78); color: #ffd9aa; }
+.artisan-presence-badge.status-local_authority { border-color: rgba(168, 150, 122, 0.65); color: #e2d5be; }
+.artisan-presence-badge.status-memorial { border-color: rgba(154, 136, 128, 0.55); color: #b9aca3; }
+
+.artisan-court-activity {
+  margin-top: 3px;
+  font-size: 8.8px;
+  line-height: 1.2;
+  color: rgba(214, 200, 172, 0.78);
 }
 
 .artisan-court-portrait img,

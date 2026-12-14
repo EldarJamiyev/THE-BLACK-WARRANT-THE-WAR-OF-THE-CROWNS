@@ -56,6 +56,50 @@ const CANON_TERM_DEFINITIONS = {
   }
 };
 
+export function buildDecisionForecastPreview(actionSpec = {}, sim = null) {
+  const s = sim?.state || {};
+  const isWinter = Boolean(s.weather?.isWinter);
+  const courierSpeed = isWinter ? 38 : 55;
+  const distKm = Number(actionSpec.distanceKm || 0);
+  const courierEtaDays = distKm > 0 ? Math.max(1, Math.ceil(distKm / courierSpeed)) : (Number(actionSpec.etaDays) || 0);
+  const costSM = Number(actionSpec.costSM || 0);
+  const grainCostT = Number(actionSpec.grainCostT || 0);
+  const treasury = Number(s.economy?.treasurySM ?? 0);
+  const granary = Number(s.economy?.grainStoresT ?? 0);
+  const affordable = (!costSM || treasury >= costSM) && (!grainCostT || granary >= grainCostT);
+
+  return {
+    title: actionSpec.title || 'Projected Consequence Preview',
+    affordable,
+    requirements: actionSpec.requirements || (affordable ? 'All treasury & supply prerequisites met' : 'Insufficient treasury or granary reserve'),
+    immediateCost: [
+      costSM > 0 ? `${costSM.toLocaleString()} SM` : null,
+      grainCostT > 0 ? `${grainCostT.toLocaleString()} t grain` : null
+    ].filter(Boolean).join(' · ') || 'No immediate treasury outlay',
+    affectedActors: Array.isArray(actionSpec.affectedActors) && actionSpec.affectedActors.length
+      ? actionSpec.affectedActors
+      : ['House Garamov Chancery'],
+    courierEtaLabel: courierEtaDays > 0
+      ? `${courierEtaDays} day${courierEtaDays === 1 ? '' : 's'} (~${courierSpeed} km/day${isWinter ? ', winter drag' : ''})`
+      : 'Immediate at current station',
+    delayedRisk: actionSpec.delayedRisk || 'Recorded permanently in the Causal Chronicle and remembered by affected factions.'
+  };
+}
+
+export function renderDecisionForecastHTML(preview) {
+  if (!preview) return '';
+  return `
+    <div class="decision-forecast-card" data-testid="decision-forecast-preview" style="padding:7px 9px;background:#16100b;border:1px solid ${preview.affordable ? 'rgba(212,179,110,0.45)' : 'rgba(214,95,95,0.72)'};border-radius:5px;font-size:11px;line-height:1.4">
+      <strong style="display:block;color:var(--gold-bright);margin-bottom:4px">${esc(preview.title)}</strong>
+      <div><strong>Requirements:</strong> ${esc(preview.requirements)}</div>
+      <div><strong>Immediate Cost:</strong> ${esc(preview.immediateCost)}</div>
+      <div><strong>Affected Parties:</strong> ${esc((preview.affectedActors || []).join(', '))}</div>
+      <div><strong>Courier / Execution ETA:</strong> ${esc(preview.courierEtaLabel)}</div>
+      <div style="color:#e3b37a"><strong>Delayed Risk:</strong> ${esc(preview.delayedRisk)}</div>
+    </div>
+  `;
+}
+
 export function buildTooltipDataForTarget(sim, spec = {}) {
   if (!sim?.state) return null;
   const s = sim.state;

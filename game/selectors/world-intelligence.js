@@ -23,8 +23,11 @@ import {
   VOICE_PROFILES,
   buildCharacterCognitiveIdentity,
   getAuthoritativeCharacter,
-  getCharacterCapabilities
+  getCharacterCapabilities,
+  isDeceasedHistoricalCharacter
 } from '../npc-dossiers.js';
+import { VANE_GARAMOV_CHARACTER } from '../persistent-npc-memory.js';
+import { buildLocalAuthorityCharacter } from '../npc-brain.js';
 import { getCharacterLiteraryProfile } from '../character-literary-canon.js';
 import { ROUTE_EDGES } from '../province-graph.js';
 import { getDefaultExpandedWorld } from '../world-expansion.js';
@@ -1086,7 +1089,17 @@ export function selectMilitarySituation(sim) {
 export function selectCharacterDossier(sim, characterId) {
   return memoize(sim, 'characterDossier', String(characterId || ''), () => {
     const s = sim?.state;
-    const character = getAuthoritativeCharacter(characterId) || CHAR_BY_ID.get(characterId);
+    const character = characterId === 'vane_garamov'
+      ? {
+          ...VANE_GARAMOV_CHARACTER,
+          locationId: 'blackthorne_keep',
+          polityId: 'garamov_domain',
+          title: VANE_GARAMOV_CHARACTER.title || 'Elder of House Garamov · Grandfather of Eldar',
+          role: 'house_elder'
+        }
+      : (String(characterId || '').startsWith('steward_')
+          ? buildLocalAuthorityCharacter(characterId, s)
+          : (getAuthoritativeCharacter(characterId) || CHAR_BY_ID.get(characterId)));
     if (!character) return unavailable(`No registered record exists for character "${characterId}".`);
     const capabilities = getCharacterCapabilities(characterId, s);
 
@@ -1372,8 +1385,11 @@ export function selectCharacterDossier(sim, characterId) {
       }));
 
     const lifeSnap = getCharacterLifeSnapshot(sim?.state, character.id);
-    const currentLocNode = lifeSnap?.locationId
-      ? (SETTLEMENT_BY_ID.get(lifeSnap.locationId) || sim?.graph?.getNode?.(lifeSnap.locationId))
+    const liveLocationId = character.id === 'eldar_garamov'
+      ? (s?.logistics?.playerParty?.locationId || lifeSnap?.locationId || character.locationId || 'blackthorne_keep')
+      : (lifeSnap?.locationId || character.locationId || null);
+    const currentLocNode = liveLocationId
+      ? (SETTLEMENT_BY_ID.get(liveLocationId) || sim?.graph?.getNode?.(liveLocationId))
       : loc;
     const homeLocNode = lifeSnap?.homeLocationId
       ? (SETTLEMENT_BY_ID.get(lifeSnap.homeLocationId) || sim?.graph?.getNode?.(lifeSnap.homeLocationId))
@@ -1420,7 +1436,7 @@ export function selectCharacterDossier(sim, characterId) {
       polityId: character.polityId || null,
       polityName: pol?.name || 'Independent',
       polityColor: pol?.color || '#d4b36e',
-      locationId: lifeSnap?.locationId || character.locationId || null,
+      locationId: liveLocationId,
       locationName: currentLocNode?.name || loc?.name || 'Uncharted Seat',
       character,
       summary: summaryText,
@@ -1654,6 +1670,431 @@ export function selectAtlasLayerState(sim) {
   });
 }
 
+const INNER_CIRCLE_PRIORITY = new Set([
+  'eldar_garamov',
+  'aliya_jamiyeva',
+  'vane_garamov',
+  'serella_garamov',
+  'cassian_garamov',
+  'cedric_ravenshield',
+  'garran_holt'
+]);
+
+function formatAvailabilityBadge(life, isPlayerMoving = false) {
+  if (isPlayerMoving) return { status: 'in_transit', label: 'Marching' };
+  const travel = life?.travelStatus || 'stationary';
+  if (travel === 'in_transit' || travel === 'traveling') {
+    const remKm = Math.max(0, Number(life?.travelNextLegKm || 0) - Number(life?.travelProgressKm || 0));
+    const etaDays = Math.max(1, Math.ceil(remKm / 45));
+    return { status: 'in_transit', label: `In Transit · ~${etaDays}d` };
+  }
+  if (travel === 'visiting') return { status: 'visiting', label: 'Visiting' };
+  const avail = String(life?.availability || 'available');
+  if (avail === 'in_council' || avail === 'busy_council') return { status: 'in_council', label: 'In Council' };
+  if (avail === 'field_duty' || avail === 'on_patrol') return { status: 'on_duty', label: 'On Duty' };
+  if (avail === 'busy_audience_by_writ') return { status: 'on_duty', label: 'By Writ' };
+  return { status: 'present', label: 'Present' };
+}
+
+/**
+ * Live Settlement Presence Selector — Single Source of Truth for Court & Figures Present.
+ * Unifies:
+ *  - Live `characterLives` across all 99 cognitive NPCs (excluding deceased historical monarchs from living halls)
+ *  - Dynamic player position (`logistics.playerParty.locationId` / active march state)
+ *  - Grandfather Vane Garamov (`vane_garamov`) at Blackthorne Keep
+ *  - Resident Local Civic & Garrison Authorities (`steward_<settlementId>`) so all 120 canonical seats are inhabited
+ *  - In-Transit / Away tracking with ETA & Historical Memorial separation
+ */
+export function selectSettlementPresence(sim, locationId) {
+  return memoize(sim, 'settlementPresence', String(locationId || ''), () => {
+    const s = sim?.state;
+    const resolvedId = resolveLocationId(locationId) || locationId;
+    const settlement = SETTLEMENT_BY_ID.get(locationId) || SETTLEMENT_BY_ID.get(resolvedId) || sim?.graph?.getNode?.(locationId) || null;
+    if (!settlement) {
+      return {
+        settlementId: locationId,
+        present: [],
+        innerCircle: [],
+        officersAndCourt: [],
+        visiting: [],
+        localAuthorities: [],
+        inTransit: [],
+        memorials: [],
+        totalPresentCount: 0
+      };
+    }
+
+    const sid = settlement.id;
+    const lives = s?.livingRealm?.characterLives || {};
+    const playerParty = s?.logistics?.playerParty || null;
+    const playerLocId = playerParty?.locationId || 'blackthorne_keep';
+    const playerMoving = Boolean(playerParty && Array.isArray(playerParty.route) && playerParty.route.length > 0);
+    const playerTargetId = playerParty?.targetNodeId || (playerMoving ? playerParty.route[playerParty.route.length - 1] : null);
+
+    const present = [];
+    const innerCircle = [];
+    const officersAndCourt = [];
+    const visiting = [];
+    const inTransit = [];
+    const memorials = [];
+    const seenIds = new Set();
+
+    const pushLiving = (charObj, life, isVisiting = false, isPlayerHere = false) => {
+      if (!charObj || seenIds.has(charObj.id)) return;
+      seenIds.add(charObj.id);
+      const badge = isVisiting
+        ? { status: 'visiting', label: 'Visiting' }
+        : (isPlayerHere ? { status: 'present', label: 'Present · Sovereign' } : formatAvailabilityBadge(life, false));
+      const entry = {
+        ...charObj,
+        presenceStatus: badge.status,
+        presenceLabel: badge.label,
+        currentActivity: life?.currentActivity || charObj.title || charObj.role || 'At Station',
+        homeLocationId: life?.homeLocationId || charObj.locationId || sid,
+        locationId: sid,
+        isVisiting
+      };
+      present.push(entry);
+      if (isVisiting) {
+        visiting.push(entry);
+      } else if (INNER_CIRCLE_PRIORITY.has(charObj.id) || charObj.role === 'sovereign' || charObj.role === 'monarch' || charObj.role === 'claimant' || charObj.role === 'elector' || charObj.role === 'regent') {
+        innerCircle.push(entry);
+      } else {
+        officersAndCourt.push(entry);
+      }
+    };
+
+    // 1. Evaluate all 99 cognitive NPCs against live characterLives + player position
+    for (const c of ALL_COGNITIVE_NPCS) {
+      const life = lives[c.id] || null;
+      const deceased = isDeceasedHistoricalCharacter(c) || life?.tier === 'historical_record';
+      if (deceased) {
+        if ((c.locationId || life?.homeLocationId) === sid) {
+          memorials.push({
+            ...c,
+            presenceStatus: 'memorial',
+            presenceLabel: 'Historical Memorial',
+            currentActivity: 'Archived Reign & Dynastic Record'
+          });
+        }
+        continue;
+      }
+
+      if (c.id === 'eldar_garamov') {
+        if (playerLocId === sid && !playerMoving) {
+          pushLiving(c, life, sid !== 'blackthorne_keep', true);
+        } else if (playerMoving && playerTargetId === sid) {
+          inTransit.push({
+            ...c,
+            presenceStatus: 'in_transit',
+            presenceLabel: 'En Route Here',
+            transitDetail: `Marching toward ${settlement.name}`,
+            locationId: playerLocId
+          });
+        } else if (sid === 'blackthorne_keep' && (playerLocId !== sid || playerMoving)) {
+          const destName = SETTLEMENT_BY_ID.get(playerMoving ? playerTargetId : playerLocId)?.name || (playerLocId || 'the field').replace(/_/g, ' ');
+          inTransit.push({
+            ...c,
+            presenceStatus: 'in_transit',
+            presenceLabel: playerMoving ? 'Marching' : 'Away on Campaign',
+            transitDetail: playerMoving ? `En route to ${destName}` : `Stationed at ${destName}`,
+            locationId: playerLocId
+          });
+        }
+        continue;
+      }
+
+      const liveLoc = life?.locationId || c.locationId;
+      const homeLoc = life?.homeLocationId || c.locationId;
+      const isTraveling = life?.travelStatus === 'in_transit' || life?.travelStatus === 'traveling';
+      if (!isTraveling && liveLoc === sid) {
+        const isVisiting = Boolean((homeLoc && homeLoc !== sid) || life?.travelStatus === 'visiting');
+        pushLiving(c, life, isVisiting, false);
+      } else if (isTraveling && life?.intendedDestinationId === sid) {
+        const badge = formatAvailabilityBadge(life, false);
+        const fromName = SETTLEMENT_BY_ID.get(liveLoc)?.name || String(liveLoc || 'the road').replace(/_/g, ' ');
+        inTransit.push({
+          ...c,
+          presenceStatus: 'in_transit',
+          presenceLabel: badge.label,
+          transitDetail: `Arriving from ${fromName}`,
+          locationId: liveLoc
+        });
+      } else if (homeLoc === sid && (liveLoc !== sid || isTraveling)) {
+        const badge = formatAvailabilityBadge(life, false);
+        const targetLoc = isTraveling ? (life?.intendedDestinationId || liveLoc) : liveLoc;
+        const targetName = SETTLEMENT_BY_ID.get(targetLoc)?.name || String(targetLoc || 'mission').replace(/_/g, ' ');
+        inTransit.push({
+          ...c,
+          presenceStatus: 'in_transit',
+          presenceLabel: isTraveling ? badge.label : 'Away on Duty',
+          transitDetail: isTraveling ? `En route to ${targetName}` : `Visiting ${targetName}`,
+          locationId: liveLoc
+        });
+      }
+    }
+
+    // 2. Include Grandfather Vane Garamov cleanly at Blackthorne Keep
+    if (sid === 'blackthorne_keep') {
+      const vaneCard = {
+        ...VANE_GARAMOV_CHARACTER,
+        id: 'vane_garamov',
+        name: VANE_GARAMOV_CHARACTER.name || 'Vane Garamov',
+        title: VANE_GARAMOV_CHARACTER.title || 'Elder of House Garamov · Grandfather of Eldar',
+        role: 'house_elder',
+        polityId: 'garamov_domain',
+        locationId: 'blackthorne_keep'
+      };
+      pushLiving(vaneCard, {
+        availability: 'available',
+        currentActivity: 'Upper Solar & Courtyard — Household Elder Counsel',
+        homeLocationId: 'blackthorne_keep',
+        travelStatus: 'stationary'
+      }, false, false);
+    }
+
+    // 3. Ensure every canonical settlement has an interactive Local Civic/Garrison Authority
+    const localAuthorities = [];
+    if (settlement.isCanonical !== false && present.length === 0) {
+      const localAuth = buildLocalAuthorityCharacter(`steward_${sid}`, s);
+      if (localAuth) {
+        localAuthorities.push({
+          ...localAuth,
+          presenceStatus: 'local_authority',
+          presenceLabel: 'On Station · Local Office',
+          currentActivity: `Overseeing ${settlement.name} garrison, granaries & road ledger`
+        });
+      }
+    }
+
+    // Sort Inner Circle canonically (Eldar, Aliya, Vane, Cedric, Serella, Cassian, Garran first)
+    const orderRank = id => {
+      const idx = ['eldar_garamov', 'aliya_jamiyeva', 'vane_garamov', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt'].indexOf(id);
+      return idx >= 0 ? idx : 99;
+    };
+    innerCircle.sort((a, b) => orderRank(a.id) - orderRank(b.id) || a.name.localeCompare(b.name));
+    officersAndCourt.sort((a, b) => a.name.localeCompare(b.name));
+
+    const totalPresentCount = present.length + localAuthorities.length;
+    return {
+      settlementId: sid,
+      present,
+      innerCircle,
+      officersAndCourt,
+      visiting,
+      localAuthorities,
+      inTransit,
+      memorials,
+      totalPresentCount
+    };
+  });
+}
+
+const POLITY_REGIONAL_IDENTITY = Object.freeze({
+  garamov_domain: { watershed: 'Night\'s Crown Alpine & Grimwater Basin', custom: 'First Compact Closed-Frontier Law (Eldar Writ Required)', signatureTrade: 'Ironvale Steel, Slate & Highland Timber' },
+  valedorn: { watershed: 'Crownlands & Goldmere River Plain', custom: 'Lion Crown Chancery & Electoral Charter Law', signatureTrade: 'Goldmere Grain, Chancery Ink & Wool' },
+  garam: { watershed: 'Rimegard Northern Taiga & Glacial Fords', custom: 'Imperial Northern Frontier March Law', signatureTrade: 'Furs, Timber & Northern Iron' },
+  avarran: { watershed: 'Falcrest High Escarpment Passes', custom: 'Feudal Pass-Lord Toll & Chivalric Tenure', signatureTrade: 'Warhorses, Plate Steel & Mountain Silver' },
+  ashen: { watershed: 'Aurevannis Ashen-Basin & Imperial Highways', custom: 'Ashen Imperial Customs & Legionary Road Law', signatureTrade: 'Smelted Bronze, Silk & Customs Bullion' },
+  steppe: { watershed: 'Ordu Tengir Great Grass Sea', custom: 'Khanate Herd-Track & Clan Tribute Law', signatureTrade: 'Steppe Horses, Hides & Salt' },
+  ordel: { watershed: 'Tiravel River-Delta & Southern Counting Houses', custom: 'River-Guild Weighbridge & Contract Law', signatureTrade: 'Cloth, Spices & River-Barge Grain' },
+  thornwald: { watershed: 'Thornhall Deep-Timber Watershed', custom: 'Forest Barony Blood-Oath & Timber Law', signatureTrade: 'Heartwood Timber, Pitch & Stag Pelts' },
+  skeld: { watershed: 'Kraken\'s Reach Northern Sea-Lanes', custom: 'Sea-Clan Admiralty & Tidal Harbour Law', signatureTrade: 'Salt-Fish, Whale Oil & Coastal Timber' },
+  veyrmark: { watershed: 'Veyrmark Neutral Buffer Valley', custom: 'Sworn Neutrality & Passage Accord', signatureTrade: 'Wool, Cider & Transit Tolls' },
+  lumenhold: { watershed: 'Lumenhold Cathedral Highlands', custom: 'Ecclesiastical Sanctuary & Pilgrim Truce Law', signatureTrade: 'Parchment, Wax & Monastery Grain' },
+  hollow_crown: { watershed: 'Hollow Crown Border Marches', custom: 'Contested Marcher Garrison Law', signatureTrade: 'Quarry Stone & Frontier Livestock' },
+  marcher: { watershed: 'Borderland River Crossings', custom: 'Free-Crossing Toll Custom', signatureTrade: 'Hides, Timber & Waystation Fodder' }
+});
+
+/**
+ * Phase 4 — Dynamic Settlement Condition & Regional Identity Selector.
+ * Links live economy, granaries, unrest, sieges, and weather directly to settlement
+ * gameplay state (merchants, recruits, local prices, and regional watershed law).
+ */
+export function selectSettlementCondition(sim, settlementId) {
+  return memoize(sim, 'settlementCondition', String(settlementId || ''), () => {
+    const s = sim?.state;
+    const resolvedId = resolveLocationId(settlementId) || settlementId;
+    const settlement = SETTLEMENT_BY_ID.get(settlementId) || SETTLEMENT_BY_ID.get(resolvedId) || null;
+    if (!settlement) return null;
+
+    const liveSt = s?.livingRealm?.settlementStates?.[settlement.id] || {};
+    const gov = s?.livingRealm?.governedContinent?.settlementGovernance?.[settlement.id] || null;
+    const activeSiege = s?.logistics?.activeSieges?.[settlement.id] || null;
+    const isWinter = Boolean(s?.weather?.isWinter);
+
+    const scarcity = Math.round(Number(liveSt.scarcityLevel ?? 10));
+    const unrest = Math.round(Number(liveSt.unrest ?? 10));
+    const granaryPct = Math.round(Number(gov?.infrastructure?.granaryConditionPct ?? 78));
+    const roadPct = Math.round(Number(gov?.infrastructure?.roadRepairPct ?? 76));
+    const effPct = Math.round(Number(gov?.localEconomy?.outputEfficiencyPct ?? 82));
+    const priceIndexPct = Math.round(Number(gov?.localEconomy?.localPriceIndexPct ?? 100));
+
+    let stateKey = 'steady';
+    let label = 'Orderly & Steady';
+    let tone = 'emerald';
+    let merchantStockMult = 1.0;
+    let recruitReadinessPct = 90;
+    let summary = 'Markets, smithies, and watch rotations operate within normal seasonal tolerances.';
+
+    if (activeSiege && !['lifted', 'resolved'].includes(String(activeSiege.status || '').toLowerCase())) {
+      stateKey = 'besieged';
+      label = 'Besieged';
+      tone = 'crimson';
+      merchantStockMult = 0.25;
+      recruitReadinessPct = 35;
+      summary = `Under active siege (Day ${activeSiege.daysElapsed || 1}, walls ${activeSiege.wallIntegrityPct ?? 80}%); external caravans cut off.`;
+    } else if (scarcity >= 45 || granaryPct <= 40) {
+      stateKey = 'rationing_famine';
+      label = 'Rationing & Famine Strain';
+      tone = 'crimson';
+      merchantStockMult = 0.45;
+      recruitReadinessPct = 52;
+      summary = `Severe food scarcity (${scarcity}%) and depleted granaries (${granaryPct}%) restrict merchants and levy musters.`;
+    } else if (unrest >= 42) {
+      stateKey = 'unrest';
+      label = 'Civic Unrest & Strikes';
+      tone = 'crimson';
+      merchantStockMult = 0.6;
+      recruitReadinessPct = 58;
+      summary = `High unrest (${unrest}%) disrupts tax collection, guild workshops, and local recruiting.`;
+    } else if (scarcity >= 24 || unrest >= 24 || roadPct < 60) {
+      stateKey = 'strained';
+      label = 'Seasonally Strained';
+      tone = 'gold';
+      merchantStockMult = 0.78;
+      recruitReadinessPct = 76;
+      summary = `Tight supply margins (${scarcity}% scarcity) or road wear (${roadPct}%) elevate local prices.${isWinter ? ' Winter frost slows carts.' : ''}`;
+    } else if (effPct >= 88 && granaryPct >= 82 && unrest <= 14) {
+      stateKey = 'prosperous';
+      label = 'Prosperous Hub';
+      tone = 'emerald';
+      merchantStockMult = 1.22;
+      recruitReadinessPct = 100;
+      summary = `Full granaries (${granaryPct}%), sound roads (${roadPct}%), and brisk trade expand stock and ready recruits.`;
+    }
+
+    const identity = POLITY_REGIONAL_IDENTITY[settlement.polityId] || {
+      watershed: settlement.region || 'Continental Basin',
+      custom: 'Regional Charter Law',
+      signatureTrade: (settlement.resources || ['grain']).join(', ')
+    };
+
+    return {
+      settlementId: settlement.id,
+      stateKey,
+      label,
+      tone,
+      scarcity,
+      unrest,
+      granaryPct,
+      roadPct,
+      priceIndexPct,
+      merchantStockMult,
+      recruitReadinessPct,
+      watershed: identity.watershed,
+      localLaw: identity.custom,
+      signatureTrade: identity.signatureTrade,
+      activeCrisesCount: (gov?.activeCrises || []).filter(c => c.status === 'active').length,
+      summary
+    };
+  });
+}
+
+/**
+ * Phase 4 — Raven & Courier Intelligence Ledger Selector.
+ * Surfaces all physical couriers, ~55 km/day travel progress, weather delays,
+ * and Verified vs. Unverified Rumor reliability tags.
+ */
+export function selectCourierAndIntelligenceLedger(sim) {
+  return memoize(sim, 'courierLedger', 'all', () => {
+    const s = sim?.state || {};
+    const isWinter = Boolean(s.weather?.isWinter);
+    const weatherSpeedKmDay = isWinter ? 38 : 55;
+    const roadParties = (s.parties || []).filter(p => p && (p.archetype === 'courier' || p.role === 'courier' || /courier|envoy|messenger|scout/i.test(String(p.name || ''))));
+    const dispatches = selectRoyalDispatches(sim);
+    const inTransitDispatches = (dispatches.available ? dispatches.items : []).filter(d => /en route|delayed|arrives/i.test(String(d.status || '')) || d.delayed);
+    const verifiedCount = (dispatches.available ? dispatches.items : []).filter(d => d.reliability === 'Confirmed').length;
+    const rumorCount = (dispatches.available ? dispatches.items : []).filter(d => d.reliability === 'Unverified Rumor').length;
+    const activeEntries = [
+      ...roadParties.map(p => ({
+        id: p.id || p.name,
+        label: p.name || 'Dispatched Rider',
+        origin: SETTLEMENT_BY_ID.get(p.locationId)?.name || String(p.locationId || 'Corridor').replace(/_/g, ' '),
+        destination: SETTLEMENT_BY_ID.get(p.targetNodeId)?.name || String(p.targetNodeId || 'Destination').replace(/_/g, ' '),
+        speedKmDay: p.speedKmDay || weatherSpeedKmDay,
+        status: isWinter ? 'Winter Corridor Friction' : 'Active Relay',
+        reliability: p.verified === false ? 'Unverified Rumor' : 'Confirmed',
+        interceptionRisk: isWinter ? 'Elevated (Blizzard / Pass Hold)' : 'Moderate (Road Watch)'
+      })),
+      ...inTransitDispatches.slice(0, 6).map(d => ({
+        id: d.id,
+        label: d.title,
+        origin: d.originName || 'Origin',
+        destination: d.destinationName || 'Blackthorne Keep',
+        speedKmDay: weatherSpeedKmDay,
+        status: d.delayed ? `${d.status} (Delayed)` : d.status,
+        reliability: d.reliability || 'Reported',
+        interceptionRisk: d.delayed ? 'High (Weather / Checkpoint Delay)' : 'Standard'
+      }))
+    ];
+    return {
+      available: true,
+      effectiveSpeedKmDay: weatherSpeedKmDay,
+      weatherCondition: isWinter ? 'Winter Snow & Frost Drag' : (s.weather?.season || 'Late Autumn Roads'),
+      activeCount: activeEntries.length,
+      verifiedCount,
+      rumorCount,
+      entries: activeEntries
+    };
+  });
+}
+
+/**
+ * Phase 6 — Context-Sensitive Action Bar Selector (Progressive Disclosure).
+ * Highlights the 2–3 most relevant statecraft drawers and map lenses for the
+ * player's current crisis or selected settlement without hiding full access.
+ */
+export function selectContextualActionBar(sim, selectedLocationId = null) {
+  const s = sim?.state || {};
+  const eco = s.economy || {};
+  const prioritized = [];
+
+  if ((eco.grainStoresT ?? 1900) < 1350) {
+    prioritized.push({ drawer: 'trade', lens: 'trade', label: 'Granary & Trade', urgency: 'high', reason: `Grain reserve at ${Math.round(eco.grainStoresT || 0)} t` });
+  }
+  const activeSieges = Object.values(s.logistics?.activeSieges || {}).filter(sg => sg && !['lifted', 'resolved'].includes(String(sg.status || '').toLowerCase()));
+  if (activeSieges.length > 0) {
+    prioritized.push({ drawer: 'military', lens: 'military', label: 'Active Siege Command', urgency: 'high', reason: `${activeSieges.length} siege(s) underway` });
+  }
+  const pendingAudiences = Array.isArray(s.livingRealm?.pendingAudiences) ? s.livingRealm.pendingAudiences : [];
+  const anomalies = (s.intelligence?.anomalies || []).filter(a => a && a.status !== 'resolved' && !a.resolved);
+  if (anomalies.length > 0) {
+    prioritized.push({ drawer: 'intrigue', lens: 'political', label: 'Cipher & Case Board', urgency: 'high', reason: `${anomalies.length} unresolved anomaly` });
+  } else if (pendingAudiences.length > 0) {
+    prioritized.push({ drawer: 'court', lens: 'political', label: 'Proactive Audiences', urgency: 'med', reason: `${pendingAudiences.length} figure(s) seeking counsel` });
+  }
+  if (selectedLocationId) {
+    const cond = selectSettlementCondition(sim, selectedLocationId);
+    if (cond && (cond.stateKey === 'unrest' || cond.stateKey === 'rationing_famine')) {
+      prioritized.push({ drawer: 'pops', lens: 'unrest', label: `${selectedLocationId.replace(/_/g, ' ')} Relief`, urgency: 'high', reason: cond.label });
+    }
+  }
+  const defaults = [
+    { drawer: 'court', lens: 'political', label: 'Crown Crisis Ledger', urgency: 'low', reason: '7 parallel situation tracks' },
+    { drawer: 'diplomacy', lens: 'diplomacy', label: 'Seven Electors', urgency: 'low', reason: '4 of 7 seals for Recognition' },
+    { drawer: 'military', lens: 'military', label: 'Black Banner & Frontier', urgency: 'low', reason: '565 km closed frontier watch' }
+  ];
+  for (const d of defaults) {
+    if (prioritized.length >= 3) break;
+    if (!prioritized.some(p => p.drawer === d.drawer)) prioritized.push(d);
+  }
+  return {
+    recommended: prioritized.slice(0, 3),
+    selectedLocationId: selectedLocationId || null
+  };
+}
+
 /**
  * Priority 4B: Clickable Location Dossier Selector
  */
@@ -1733,17 +2174,14 @@ export function selectLocationDossier(sim, locationId) {
         flowPct: Math.round((r.currentFlowRatio ?? 1) * 100)
       }));
 
-    // Present canonical characters
-    const presentIds = new Set(settlement.presentCharacters || []);
-    if (isCanonical) {
-      for (const c of ALL_COGNITIVE_NPCS) {
-        if (c.locationId === settlement.id) presentIds.add(c.id);
-      }
-    }
-    const presentCharacters = [...presentIds]
-      .map(id => CHAR_BY_ID.get(id))
-      .filter(Boolean)
-      .map(c => ({ id: c.id, name: c.name, title: c.title || c.role || '' }));
+    // Live present characters (single source of truth matching Settlement Hub)
+    const livePresence = selectSettlementPresence(sim, settlement.id);
+    const presentCharacters = [...livePresence.present, ...livePresence.localAuthorities].map(c => ({
+      id: c.id,
+      name: c.name,
+      title: c.title || c.role || '',
+      presenceLabel: c.presenceLabel || 'Present'
+    }));
 
     // Active forces at this location
     const forces = [];
