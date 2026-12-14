@@ -319,6 +319,17 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
   const leftSnapshotDigest = sha256(left.exportSnapshot());
   const rightSnapshotDigest = sha256(right.exportSnapshot());
 
+  assert.equal(
+    controlSnapshotDigest,
+    leftSnapshotDigest,
+    'The uninterrupted and restored continuations must serialize identically after checkpoint ' + checkpointDay
+  );
+  assert.equal(
+    leftSnapshotDigest,
+    rightSnapshotDigest,
+    'Independent reload continuations must serialize identically after checkpoint ' + checkpointDay
+  );
+
   assert.equal(left.state.meta.totalDaysElapsed, checkpointDay + 1);
   assert.equal(right.state.meta.totalDaysElapsed, checkpointDay + 1);
   assert.equal(left.state.meta.rngCalls, right.state.meta.rngCalls,
