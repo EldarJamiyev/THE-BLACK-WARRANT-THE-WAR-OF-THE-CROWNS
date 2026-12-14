@@ -114,6 +114,19 @@ import {
 import { executePlayerGovernanceAction } from './governed-continent.js';
 import { captureAuthoredEventOutcome } from './authored-event-consequences.js';
 
+function canonicalizeSnapshotValue(value) {
+  if (Array.isArray(value)) return value.map(canonicalizeSnapshotValue);
+  if (!value || typeof value !== 'object') return value;
+
+  // Object key order is not authoritative save-state data. Normalize it so
+  // identical campaign states serialize to identical snapshot bytes.
+  const sorted = Object.create(null);
+  for (const key of Object.keys(value).sort()) {
+    sorted[key] = canonicalizeSnapshotValue(value[key]);
+  }
+  return sorted;
+}
+
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
 
 export const DIRTY_CLOCK     = 1 << 0;
@@ -3004,7 +3017,7 @@ export class GameSimulation {
   }
 
   exportSnapshot() {
-    return JSON.stringify(this.state);
+    return JSON.stringify(canonicalizeSnapshotValue(this.state));
   }
 
   toJSON() {
@@ -3257,12 +3270,27 @@ export class GameSimulation {
       updateIntelligenceSightings(this.state, this.graph);
     }
     const loadedFp = computeAuthoritativeStateFingerprint(this.state);
-    if (!this.state.meta.lastDailyChecksum) {
+
+    // Preserve sound diagnostics exactly as stored; repair only missing or stale values.
+    if (this.state.meta.lastDailyChecksum !== loadedFp.checksum8) {
       this.state.meta.lastDailyChecksum = loadedFp.checksum8;
     }
-    if (!this.state.meta.lastDomainFingerprints) {
-      this.state.meta.lastDomainFingerprints = loadedFp.domains;
+
+    const expectedDomains = loadedFp.domains;
+    const storedDomains = this.state.meta.lastDomainFingerprints;
+    const expectedDomainKeys = Object.keys(expectedDomains);
+    const storedDomainsValid = storedDomains
+      && typeof storedDomains === 'object'
+      && !Array.isArray(storedDomains)
+      && Object.keys(storedDomains).length === expectedDomainKeys.length
+      && expectedDomainKeys.every(key =>
+        Object.prototype.hasOwnProperty.call(storedDomains, key)
+        && storedDomains[key] === expectedDomains[key]
+      );
+    if (!storedDomainsValid) {
+      this.state.meta.lastDomainFingerprints = expectedDomains;
     }
+
     this.state.meta.lastInvariantStatus = this.validateInvariants();
 
     this.markDirty(DIRTY_ALL);
