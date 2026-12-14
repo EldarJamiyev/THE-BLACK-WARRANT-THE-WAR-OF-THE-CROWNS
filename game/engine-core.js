@@ -114,19 +114,6 @@ import {
 import { executePlayerGovernanceAction } from './governed-continent.js';
 import { captureAuthoredEventOutcome } from './authored-event-consequences.js';
 
-function canonicalizeSnapshotValue(value) {
-  if (Array.isArray(value)) return value.map(canonicalizeSnapshotValue);
-  if (!value || typeof value !== 'object') return value;
-
-  // Object key order is not authoritative save-state data. Normalize it so
-  // identical campaign states serialize to identical snapshot bytes.
-  const sorted = Object.create(null);
-  for (const key of Object.keys(value).sort()) {
-    sorted[key] = canonicalizeSnapshotValue(value[key]);
-  }
-  return sorted;
-}
-
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
 
 export const DIRTY_CLOCK     = 1 << 0;
@@ -3017,7 +3004,7 @@ export class GameSimulation {
   }
 
   exportSnapshot() {
-    return JSON.stringify(canonicalizeSnapshotValue(this.state));
+    return JSON.stringify(this.state);
   }
 
   toJSON() {
