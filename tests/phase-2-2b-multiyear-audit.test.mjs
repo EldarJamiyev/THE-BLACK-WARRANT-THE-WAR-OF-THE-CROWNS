@@ -164,6 +164,7 @@ test('Phase 2.2B: Parallel 5-year (1,800-day) causal balance, 5-domain ledger, c
       expectedRemainingCheckpoints: camp.checkpoints.filter(cp => cp.day > cpDay && cp.day <= targetDay),
       expectedFinalFingerprint: expectedFinalFp,
       expectedFinalSnapshotSha256: targetDay === CAMPAIGN_DAYS ? camp.finalSnapshotSha256 : null,
+      expectedFinalSnapshot: targetDay === CAMPAIGN_DAYS ? camp.finalSnapshot : null,
       isMidHourPostEvent: false
     };
   };
@@ -226,7 +227,7 @@ test('Phase 2.2B: Parallel 5-year (1,800-day) causal balance, 5-domain ledger, c
   }
 
   // Strip raw multi-MB snapshot strings before serializing JSON evidence artifact
-  const compactCampaigns = rawCampaigns.map(({ savedSnapshots, postConsequentialSnapshot, decisions, ...rest }) => ({
+  const compactCampaigns = rawCampaigns.map(({ savedSnapshots, postConsequentialSnapshot, decisions, finalSnapshot, ...rest }) => ({
     ...rest,
     postConsequentialCheckpointDay: postConsequentialSnapshot?.day ?? null,
     postConsequentialEventId: postConsequentialSnapshot?.eventId ?? null,
