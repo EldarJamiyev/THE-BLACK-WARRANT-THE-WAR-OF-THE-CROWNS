@@ -387,3 +387,232 @@ Aliya did not need the future to become easy in order to accept her place within
 The Keep had not softened. The work had not ended. But the household had become larger than the silence of one man carrying every burden.
 
 She went inside before the last light vanished from the courtyard.
+
+## VII. The First Dawn of the War
+
+Campaign Day 1 began before the household had received the fact that would define it.
+
+Aliya was awake for the ordinary work of the Keep. The hour belonged to the Dawn Watch, to the first review of the stores and to the people whose work began before the formal audience rooms filled. The season had narrowed the margin for error. Late autumn did not allow a household to postpone every decision until the weather improved. Grain had to be counted, fuel had to be assigned, salt had to remain available for its proper uses, and the routes that brought supplies toward Blackthorne had to be watched.
+
+She had read the grain summary before the first meeting. She read it again now.
+
+One thousand nine hundred tonnes. Sixteen weeks. Not the whole winter.
+
+She kept the words together because a large figure could be used to reassure a person who had not read the whole page. The Domain's population was 31,600. Its settlements and frontier stations were spread across an immense mountain jurisdiction. Food could not be moved by calling a store plentiful. It required roads that would bear the loads, contracts that were honored, wagons that could travel, receiving records that were kept and officials who did not confuse a promise with a delivery.
+
+Aliya had no intention of making the morning easier by shortening the truth.
+
+Ysabet Marlowe arrived with the treasury summary and the records that supported it. Mistress Elowen brought the infirmary inventory. Aliya asked them to place the documents in separate groups: what was physically present, what was already committed and what was expected from contracts or deliveries that had not yet been completed.
+
+The arrangement was familiar, but she wanted to see whether the record still made the distinction clear. A store could be counted as present and also be committed to a purpose. A delivery could be expected and also be absent. A contract could establish an obligation without proving that the goods had crossed the gate.
+
+Ysabet moved the papers. Elowen checked the infirmary list.
+
+Aliya asked whether the summary still stated the grain horizon beside the total. Ysabet confirmed that it did. Aliya asked whether any copy used the figure without the sixteen-week qualification. The treasurer checked the working records and found one brief summary that did not carry the full phrase.
+
+"Correct it before it is circulated," Aliya said. "The total is not wrong. The summary is incomplete."
+
+Ysabet agreed. She did not argue that the shorter wording was harmless. A person receiving the abbreviated version might make a decision on the assumption that the Domain possessed enough grain for a longer period than the records supported.
+
+Aliya asked that the correction be made in the copy, not merely explained in conversation. The same figure could pass through several offices and be copied again. If the qualification existed only in the memory of the person who had attended the meeting, it would be lost the next time the page moved.
+
+The infirmary inventory required a different review. Elowen distinguished what was present from what was fit for use and what was reserved for a purpose that could not be replaced at short notice. Aliya did not ask her to compress those categories into a general stock total.
+
+"Keep the condition beside the item," she said. "A chest that is present but cannot be used is not the same as a chest ready for use."
+
+Elowen inclined her head. She had no need for Aliya to explain medicine. She needed the civil record not to erase the information that made the medical list useful.
+
+They reviewed the outstanding entries. Some were complete. Some required a receipt from another office. Some were still waiting on a movement report. Aliya did not treat the open entries as evidence of failure. The record needed to show what remained unknown and where the next confirmation had to come from.
+
+The morning continued. No one in the room declared that the winter had been secured. No one called the stores empty. The figures were neither a triumph nor a catastrophe. They were the position from which the next decisions had to be made.
+
+## VIII. The Parish Fuel Record
+
+The fuel allocation was reviewed after the grain.
+
+Aliya asked that the parish fuel rations remain distinct from household stores and from military supplies. The people who needed warmth in the Domain were not all members of the garrison, and the garrison's readiness did not remove the civil obligation to maintain ordinary life. The categories might be discussed in the same meeting, but they could not be combined in a way that hid who was meant to receive what.
+
+Ysabet showed her the treasury entries. Harlan Wycliffe supplied the movement records. The quartermaster could confirm which loads had been assigned and dispatched through the established process. The receiving office had to confirm what had arrived. A local record could show the distribution. Those were separate stages.
+
+Aliya asked the clerk to read one of the summaries aloud. The wording made it sound as though the fuel had been delivered, but the record beside it showed only that the load had been dispatched.
+
+"Which office confirmed receipt?" she asked.
+
+The clerk checked the file. There was no receiving confirmation attached to the copy.
+
+"Then we do not write 'delivered'," Aliya said. "We write what the record proves."
+
+The clerk corrected the line.
+
+Harlan explained that a load might be delayed without being lost. Weather could change the condition of a road after the report had been written. A cart might have departed, reached a difficult section and waited for a safe opportunity to continue. A summary that said only "delayed" would not tell the household whether the problem was a closed route, a damaged vehicle or a missing receipt.
+
+Aliya asked him to preserve the last reliable observation. If the wagon had left, the record could say that. If the road had been reported unsafe, the source and time of that report should remain attached. If the receiving acknowledgement had not arrived, the file should say that receipt was unconfirmed rather than suggesting that the delivery had failed.
+
+Harlan agreed. He did not want his office blamed for a load that had been dispatched correctly and was still in movement. He also did not want a household summary to claim a delivery that the receiving office could not confirm.
+
+The discussion brought them to the difference between what the Domain could control and what it could only monitor. The household could maintain its accounts, set lawful allocations, preserve the controlled transfer process and request confirmation. It could not command the weather or guarantee that every road would bear every load.
+
+Aliya did not ask for the parish fuel allocation to be changed. She asked the offices to complete the record and identify any matter that required a civil decision. She would not make an additional promise before the current obligation had been verified.
+
+The clerk gathered the corrected papers. The fuel total had not changed. The household's knowledge had become more accurate.
+
+## IX. The Quartermaster's Road
+
+Harlan returned with a separate note about the movement conditions.
+
+Aliya read the report carefully. It described what had been observed by the people responsible for the route. It did not claim that every road and every approach was open. The mountains did not offer a single condition that could be summarized with one word. One section might be usable while another required caution. A road might bear a light cart and not a heavily loaded wagon. A route that had been passable yesterday might be unsafe after a change in weather.
+
+She asked whether the report supported an alteration to the current movement orders.
+
+Harlan said that it did not yet require a change to the standing arrangements. It did require the quartermaster's office to keep watching the relevant approaches and to report any condition that affected the planned movement of supplies.
+
+Aliya asked him to identify which statements came from direct observation and which were forecasts. Harlan separated them. The distinction mattered because a forecast could support planning but should not be written as a completed fact.
+
+"Do not make the road more reliable on paper than it is under a wagon," she said.
+
+Harlan answered that this was why the reports were separated by section. He could say what the patrol had observed. He could say what the route crew expected if the weather held. He could not guarantee that the weather would hold.
+
+Aliya accepted the limit.
+
+She did not order a convoy to move. She did not open a condemned track or change the frontier's controlled entry rules. She asked that the established reports continue and that the supply office not count a planned movement as a completed delivery.
+
+The distinction was not a lack of confidence in Harlan. It was respect for the work he actually performed. A quartermaster who reported a road as open when he had only received a prediction would be forced to answer for a certainty he did not possess. The household needed reliable information, not the appearance of confidence.
+
+Harlan took the amended reporting instruction to his office. Ysabet kept the treasury record open where a receipt remained outstanding. The receiving office would be asked for confirmation through the usual channel.
+
+Aliya returned to the grain summary. It still said sixteen weeks. The road report had not changed the amount in the granary, but it had changed the way the household would describe the supplies expected to arrive.
+
+She preferred a difficult truth to a convenient estimate.
+
+## X. The Exchange Yard
+
+The Exchange Yard's records came next.
+
+Aliya knew that the yard was not simply a gate through which merchants passed. It was a controlled interface. Cargo was declared, measured, inspected and transferred under defined procedures. The guards had to know what was authorized to cross. The clerks had to know what had been declared. The receiving office had to know what had actually been accepted.
+
+The yard's work connected the Domain's closed frontier to the trade that helped sustain it. If the records were unreliable, the household could not tell whether a delivery had been delayed, rejected, transferred or received.
+
+She asked to see the current summaries.
+
+A manifest described the cargo declared by a merchant. An inspection record described what had been measured and checked. A transfer record described what had passed through the controlled process. A receiving record described what the store had taken in. A contract might exist before any of these steps had been completed.
+
+Aliya asked that the summary retain the sequence.
+
+"Do not say the Domain has received what has only been inspected," she told the clerk. "And do not say the yard has accepted what remains outside the transfer."
+
+The clerk amended the draft.
+
+Harlan explained that some cargo could be held for inspection if the declaration did not match the observed measure. A difference did not prove fraud. It could result from an error in the manifest, a measurement issue or a misunderstanding about how the goods had been described. The discrepancy had to be investigated before anyone decided what it meant.
+
+Aliya asked that the report identify the difference and the next step, without assigning motive. If the merchant had made an honest mistake, the process should allow it to be corrected. If a deliberate falsehood were later established, the evidence should support the finding. The household did not need to call every discrepancy a conspiracy in order to take it seriously.
+
+Ysabet asked whether the cost of a delayed transfer would be recorded against the contract or the receiving account. Aliya asked her to preserve the existing accounting method and attach the movement information that explained the delay. The treasury should not hide a cost, but it also should not charge a party for an event the record did not attribute to them.
+
+The work was exacting because the yard joined several institutions. The merchant had a duty to declare. The inspector had a duty to measure. The guard had a duty to preserve the controlled boundary. The clerk had a duty to record. The receiving store had a duty to confirm what had arrived. Each office could perform its part correctly and still leave a gap between its record and the next office's knowledge.
+
+Aliya wanted that gap to be visible rather than concealed.
+
+The household did not create a new trade agreement that morning. It did not relax the frontier. It did not promise that every cargo would be accepted. It ensured that the existing process remained intelligible.
+
+## XI. The Correspondence from Valedorn
+
+The political letters arrived with the ordinary household correspondence.
+
+Aliya read them with Serella. The reports described King Aldric III's failing health and the preparations made by the claimants and their supporters. The claims were already known: Isolde held the palace, Edric's position rested on royal descent, Roderic Vael had military backing, Maerwynn Solmere relied on an older charter argument, and the wider imperial powers watched the contest for their own reasons.
+
+Aliya did not mistake a report about a claimant's preparations for a lawful recognition. Nor did she mistake the King's failing health for his death.
+
+One letter asked for a clarification of the Domain's position. The wording was courteous, but it reached toward a constitutional question. Aliya asked Serella to examine the Compact reference before a reply was drafted.
+
+Serella identified the clause that governed the matter and explained the limits of what could be confirmed. Aliya approved a response that acknowledged the request without altering the Domain's legal position or implying recognition of a claimant.
+
+The clerk asked whether the letter should be described as an answer to the succession question.
+
+"No," Aliya said. "It is an answer to the request that was made. The succession question remains with the proper institutions."
+
+She asked that the reply be clear about what it did and did not decide. The household would not use routine diplomacy to make a constitutional commitment that belonged to the sovereign and the lawful process.
+
+Serella entered the correspondence in the proper record. No Elector had been summoned by Blackthorne. The Great Gathering had not convened. The household had no authority to announce a result that had not been determined.
+
+Aliya knew that a cautious reply might be interpreted by some as hesitation and by others as refusal. She could not control every reading of the letter. She could ensure that the words themselves did not give away what they had not intended to grant.
+
+## XII. The Cousin's Report
+
+Cassian appeared at the household's political table later in the day.
+
+He was Eldar's cousin and had long moved among the conversations that shaped the southern courts. His knowledge of claimants, Elector incentives and merchant interests could be useful. Aliya did not assume that usefulness made every report complete, nor did she regard a polished manner as proof of dishonesty.
+
+Cassian offered an assessment of the political mood in Valedorn. He described which houses were speaking with one another and what each appeared to want. Aliya listened and asked which elements came from a direct report and which were inference.
+
+Cassian answered smoothly that court information was rarely delivered in a form that allowed such a clean separation.
+
+"Then we should mark the difference where we can," Aliya said. "An inference may be useful, but it must not enter the record as a witnessed fact."
+
+He gave more detail about the source of one part of the assessment. It was enough to let the household classify the report, but not enough to prove every conclusion. Serella asked whether the relevant correspondence could be authenticated. Cassian said that he would make the available material known through the proper channel.
+
+Aliya did not accuse him of concealing anything. She had no evidence that established a specific disclosure to the Veiled Court. She knew only that his political work brought him into contact with people beyond the Keep, and that the household had a duty to understand the sources of information on which it relied.
+
+After he left, Aliya asked Serella whether any of the material belonged in the Dynastic Register.
+
+"Not unless it concerns an authenticated House record or a legal instrument," Serella answered. "A report about political activity belongs in the correspondence and intelligence records with its source."
+
+Aliya agreed. A register was not a place to write down every suspicion. If the household entered an unverified claim as a fact, the record could later be used to justify a decision that had never been supported.
+
+She asked that Cassian's report remain attributed to its source and that any further evidence be added when received. She would not promote the report beyond what the source could sustain.
+
+The matter was left open. It did not become an accusation. It did not become a declaration of trust. It remained a report requiring its own evidence.
+
+## XIII. The Writ and the Work It Did Not Do
+
+The Standing Regency Writ was present in the household's records, but it did not govern an ordinary day simply because the people who signed it were nearby.
+
+Aliya read the instrument again. The conditions remained specific: confirmed incapacity, imprisonment, or absence and unreachability for fourteen consecutive days. The civil authority began only when the stated conditions were met and properly recognized. The Writ did not make Aliya a sovereign by marriage. It did not permit her to alter the Compact or succession. It did not transfer command of the Black Banner or authorize a new offensive Black Warrant in Eldar's name.
+
+She asked Serella to confirm that the working guidance still matched the authoritative copy. It did.
+
+She asked Cedric whether the military continuity office had received the correct version of the separate Command Continuity Charter. He confirmed that the Banner's defensive command remained under its established military arrangement. Aliya did not ask him to place the Banner under her direction.
+
+The distinction allowed the household to prepare for an emergency without pretending that an emergency had occurred. The Writ was a continuity instrument, not a second government that could be activated by convenience.
+
+Aliya signed the routine civil instructions that fell within her ordinary responsibility. She did not invoke the Writ. She did not issue an order that belonged to Eldar, Cedric or the High Throne.
+
+The Writ's value on that morning was partly that it remained unused. It existed for the conditions it described. The fact that the household could continue its work without activating it was not a weakness. It was the ordinary purpose of a system built to endure.
+
+## XIV. The Report Still Awaited
+
+As the day progressed, the household continued to receive correspondence. None provided physical confirmation at Blackthorne of Aldric III's death.
+
+Aliya asked whether a new dispatch had arrived from the King's household. The clerk checked the incoming record. Nothing changed the information already held.
+
+She told Serella to leave the Register unchanged.
+
+A king's failing health was serious. It demanded preparation. It did not authorize the household to record a death that had not been confirmed. If a courier arrived with a credible report, the offices would act on it through the proper process. Until then, the household would not anticipate a fact.
+
+The Electors had not been summoned. The Great Gathering had not convened. No claimant had been lawfully recognized by the household's action. The War of the Crowns had not yet reached Blackthorne as a confirmed event.
+
+Aliya looked at the day's civil work. The grain figure remained limited. The fuel receipt from Kettlefold still required confirmation. The Exchange Yard's records had been clarified. The political correspondence had been answered within its authority. Cassian's report remained attributed and unverified beyond its available source. The Writ remained in force as a document but not activated as a regency.
+
+She had done what the day allowed.
+
+The household did not need her to make the unknown certain. It needed her to keep the known in order.
+
+## XV. The Roses Before Evening
+
+Aliya passed the southern courtyard before returning to the household rooms.
+
+The roses had survived their first season. Their growth was not uniform. Some branches had taken the shelter well; others had needed more attention. The wall had not changed. The narrow path remained clear. The plants had taken root because they had been given the soil and attention the courtyard could provide.
+
+She did not think of the garden as an answer to the mountain. It was a small part of the Keep, and its value did not depend on becoming more than that.
+
+She thought of the household's work. The Domain could not control every weather change, every road condition or every report from the south. It could control whether its accounts were honest, whether its authority was clear, whether its offices knew their responsibilities and whether a person who came with a petition received an answer grounded in evidence.
+
+It could maintain a civil structure that continued when one person was absent. It could keep military command distinct from civil regency. It could protect the Compact without pretending that every political question had already been answered.
+
+Aliya had not come to Blackthorne to become an ornament beside Eldar. She had not come to claim his sovereignty, take Serella's Register or command Cedric's Banner. She had come to take her part in a household whose responsibilities were larger than any one person's daily attention.
+
+The work was unfinished. It would remain so tomorrow.
+
+She turned toward the Keep. The day remained open, and no message had yet changed what the household knew.
+
+
+She did not let uncertainty become an order. The Keep remained under its existing law; the Writ remained conditional, and Eldar remained the sovereign. Until reliable confirmation reached them, the record would say only what they knew, and the household would continue the work already entrusted to it.
