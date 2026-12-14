@@ -19,6 +19,8 @@ export const TELEMETRY_EVENTS = Object.freeze({
   ONBOARDING_STEP_COMPLETED: 'onboarding_step_completed',
   ONBOARDING_SKIPPED: 'onboarding_skipped',
   DRAWER_OPENED: 'drawer_opened',
+  DRAWER_ABANDONED: 'drawer_abandoned',
+  PRESENCE_CHARACTER_OPENED: 'presence_character_opened',
   LENS_CHANGED: 'lens_changed',
   DILEMMA_PRESENTED: 'dilemma_presented',
   DILEMMA_RESOLVED: 'dilemma_resolved',
@@ -204,12 +206,43 @@ export class TelemetryCollector {
     };
   }
 
+  computePlaytestFrictionReport() {
+    const campaignStart = this.events.find(e => e.event === TELEMETRY_EVENTS.CAMPAIGN_START);
+    const firstDecision = this.events.find(e =>
+      [TELEMETRY_EVENTS.DILEMMA_RESOLVED, TELEMETRY_EVENTS.PARLEY_OPENED, TELEMETRY_EVENTS.WAR_COUNCIL_CONVENED, TELEMETRY_EVENTS.BATTLE_STARTED].includes(e.event)
+    );
+    const startMs = campaignStart ? Date.parse(campaignStart.ts) : NaN;
+    const decMs = firstDecision ? Date.parse(firstDecision.ts) : NaN;
+    const timeToFirstDecisionMs = (Number.isFinite(startMs) && Number.isFinite(decMs) && decMs >= startMs)
+      ? Math.round(decMs - startMs)
+      : null;
+
+    const onboardingCompleted = new Set(
+      this.events.filter(e => e.event === TELEMETRY_EVENTS.ONBOARDING_STEP_COMPLETED).map(e => e.data?.beatId).filter(Boolean)
+    );
+    const onboardingSkipped = this.events.some(e => e.event === TELEMETRY_EVENTS.ONBOARDING_SKIPPED);
+    const drawerOpens = this.events.filter(e => e.event === TELEMETRY_EVENTS.DRAWER_OPENED).length;
+    const drawerAbandons = this.events.filter(e => e.event === TELEMETRY_EVENTS.DRAWER_ABANDONED).length;
+    const presenceClicks = this.events.filter(e => e.event === TELEMETRY_EVENTS.PRESENCE_CHARACTER_OPENED).length;
+
+    return {
+      timeToFirstDecisionMs,
+      onboardingCompletedCount: onboardingCompleted.size,
+      onboardingCompletionPct: Math.round((Math.min(5, onboardingCompleted.size) / 5) * 100),
+      onboardingSkipped,
+      drawerOpens,
+      drawerAbandonmentPct: drawerOpens > 0 ? Math.round((drawerAbandons / drawerOpens) * 100) : 0,
+      presenceClicks
+    };
+  }
+
   exportPlaytestBundle() {
     return {
       schemaVersion: TELEMETRY_SCHEMA_VERSION,
       exportedAt: new Date().toISOString(),
       privacyNotice: 'Anonymized local gameplay and performance telemetry; zero PII or dialogue text.',
       summary: this.getSummary(),
+      frictionReport: this.computePlaytestFrictionReport(),
       events: [...this.events]
     };
   }

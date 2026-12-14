@@ -926,8 +926,8 @@ test('23. Unified 13-Polity Registry, 1,010-Card Reconciliation & Bidirectional 
   assert.equal(resolveLocationId('loc_hollow_crown'), 'hollow_crown_citadel');
 });
 
-test('24. 120-Node Geography Tactical Sync, Mastery Stat Modifiers, Infirmary Recovery & 5 Campaign Endings', () => {
-  assert.equal(CAMPAIGN_ENDINGS.length, 5);
+test('24. 120-Node Geography Tactical Sync, Mastery Stat Modifiers, Infirmary Recovery & 7 Campaign Endings', () => {
+  assert.equal(CAMPAIGN_ENDINGS.length, 7);
   assert.equal(mapLocationToTacticalSpec('blackfen').terrainType, 'blackfen_bridge');
   assert.equal(mapLocationToTacticalSpec('frostgate').terrainType, 'frostgate_pass');
   assert.equal(mapLocationToTacticalSpec('aurevannis').terrainType, 'walled_siege');

@@ -39,8 +39,8 @@ test('Phase 4.1.1 — All 6 unit sprite sheets exist on disk and map across all 
   assert.equal(resolveUnitSpriteState({ routed: true, men: 40, maxMen: 100 }).state, 'routed');
 });
 
-test('Phase 4.1.1 — TacticalBattleEngine applies live terrain elevation/cover modifiers and supports all 7 battlefields', () => {
-  assert.equal(Object.keys(SCENARIOS).length, 7);
+test('Phase 4.1.1 — TacticalBattleEngine applies live terrain elevation/cover modifiers and supports all 10 battlefields', () => {
+  assert.equal(Object.keys(SCENARIOS).length, 10);
   const modHigh = computeTerrainCombatModifiers(2.0, 1.0, 0.0);
   assert.equal(modHigh.highGroundBonus, 1.15);
   assert.equal(modHigh.meleeDamageMult, 1.15);

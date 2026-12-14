@@ -28,9 +28,11 @@ import {
   selectContinentalHousesAndInstitutions,
   selectGovernedContinentSummary,
   selectCourierAndIntelligenceLedger,
+  selectContextualActionBar,
   getCharacterById,
   getSettlementById
 } from '../selectors/world-intelligence.js';
+import { getGuidedFirstWeekBriefing } from '../onboarding.js';
 import { AUTHORED_EVENT_EXPANSION } from '../authored-event-expansion.js';
 import { evaluateGreatGatheringBargains } from '../war-council-engine.js';
 
@@ -693,6 +695,31 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
           `).join('')}
         </div>
       </div>
+
+      ${(() => {
+        const ctxBar = selectContextualActionBar(sim, s.logistics?.playerParty?.locationId);
+        const dayNum = Math.max(1, (s.meta?.totalDaysElapsed || 0) + 1);
+        const guidedDay = dayNum <= 7 ? getGuidedFirstWeekBriefing(dayNum) : null;
+        return `
+          <div class="drawer-section" data-testid="contextual-action-bar" style="padding:8px 10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
+              <strong style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold)">Priority Context Bar</strong>
+              <span class="intel-meta-inline">Top 3 Crisis Actions</span>
+            </div>
+            <div class="action-row" style="margin:0;gap:5px;flex-wrap:wrap">
+              ${ctxBar.recommended.map(item => `
+                <button type="button" class="cmd-btn ${item.urgency === 'high' ? 'gold' : ''}" style="font-size:11px;padding:4px 8px" data-action="open-drawer" data-drawer="${esc(item.drawer)}" title="${esc(item.reason)}">${esc(item.label)} →</button>
+              `).join('')}
+            </div>
+            ${guidedDay && guidanceLevel !== 'expert' ? `
+              <div data-testid="guided-first-week-briefing" style="margin-top:7px;padding:6px 8px;background:#16100b;border-left:2px solid var(--gold);font-size:11px;line-height:1.4">
+                <strong style="color:var(--gold-bright)">${esc(guidedDay.title)}</strong> · <em>${esc(guidedDay.advisorName)}</em>
+                <div style="color:#ded3bd;margin-top:2px">${esc(guidedDay.brief)}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      })()}
 
       <details class="intel-collapsible" open data-testid="sovereign-briefing-assistant">
         <summary>

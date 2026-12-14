@@ -401,7 +401,10 @@ export function mapLocationToTacticalSpec(locationId, fallbackScenarioId = 'blac
         : settlement.id === 'frostwall' || settlement.id === 'blackfang_ridge'
           ? 'frostwall_breach'
           : (TERRAIN_TO_SCENARIO_ID[terrainKey]
-            || (terrainKey.includes('bridge') || terrainKey.includes('river') || terrainKey.includes('harb') || terrainKey.includes('swamp') || terrainKey.includes('marsh') ? 'blackfen_bridge'
+            || (terrainKey.includes('harb') || terrainKey.includes('coast') || terrainKey.includes('sea') || terrainKey.includes('port') ? 'skeld_coastal_harbour'
+            : terrainKey.includes('steppe') || terrainKey.includes('grass') ? 'steppe_open_plains'
+            : terrainKey.includes('forest') || terrainKey.includes('timber') || terrainKey.includes('wood') ? 'thornwald_deep_forest'
+            : terrainKey.includes('bridge') || terrainKey.includes('river') || terrainKey.includes('swamp') || terrainKey.includes('marsh') ? 'blackfen_bridge'
             : terrainKey.includes('mount') || terrainKey.includes('pass') || terrainKey.includes('glacier') || terrainKey.includes('cliff') ? 'frostgate_pass'
             : terrainKey.includes('wall') || terrainKey.includes('fort') || terrainKey.includes('citadel') || terrainKey.includes('keep') ? 'walled_siege'
             : 'valedorn_field'));
