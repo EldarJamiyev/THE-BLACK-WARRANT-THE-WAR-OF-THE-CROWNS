@@ -46,7 +46,7 @@ function renderSettlementCourtCharacterCard(entry, options = {}) {
   const life = entry.life;
   const historical = Boolean(options.historical);
   const travelling = Boolean(options.travelling);
-  const unconfirmed = character.role === 'ancient_threat' || /\\(unconfirmed\\)/i.test(String(character.name || ''));
+  const unconfirmed = character.role === 'ancient_threat' || /\(unconfirmed\)/i.test(String(character.name || ''));
   const statusLine = historical
     ? 'Historical record — not a living court figure'
     : unconfirmed

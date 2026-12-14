@@ -34,7 +34,7 @@ export function resolveSettlementCharacterRoster(settlement, simState, character
       || life?.travelStatus === 'archived'
       || character.role === 'historical_monarch'
       || character.alive === false
-      || /\\(deceased\\)/i.test(String(character.name || ''));
+      || /\(deceased\)/i.test(String(character.name || ''));
 
     const entry = { character, life, registryIndex };
     if (isHistorical) roster.historical.push(entry);
