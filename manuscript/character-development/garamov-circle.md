@@ -118,7 +118,7 @@ Do not assign Serella an unsupported betrayal, secret conspiracy or automatic ho
 
 ### Fixed identity
 
-Cassian is Eldar's cousin. He has Veiled Court ties and offers intelligence concerning Valedorn claimants, Elector incentives and court rumours. His current character record depicts him as ambitious, cynical, socially calculating and less attached to House loyalty than Eldar. Those are starting parameters, not a prewritten outcome.
+Cassian is Eldar's cousin. Before the campaign opening, he is already compromised by Master Severic Nhal, a Veiled Court intermediary who approaches through merchant-factors and obtains household schedules, household moods and grain-import timings under the pretext of protecting House Garamov. The original pre-war manuscript establishes this compromise. Cassian's character record depicts him as ambitious, cynical and socially calculating; these traits must be dramatized through his rationalizations and choices rather than used as a generic villain template.
 
 ### Dramatic engine
 
