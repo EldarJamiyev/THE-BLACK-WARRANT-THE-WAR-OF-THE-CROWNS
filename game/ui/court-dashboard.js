@@ -126,6 +126,216 @@ export function buildSovereignBriefingCards(sim) {
   return cards.slice(0, 4);
 }
 
+
+/**
+ * Seven-act campaign spine derived from the authoritative live simulation.
+ * This is a player-facing projection over existing state, not a second quest system:
+ * it creates no synthetic objectives, story flags, outcomes, or persistent records.
+ */
+export function buildCrownCrisisLedgerModel(sim) {
+  const s = sim?.state || {};
+  const politicsState = s.politics || {};
+  const political = selectPoliticalSituation(sim);
+  const dispatches = selectRoyalDispatches(sim);
+  const governed = selectGovernedContinentSummary(sim);
+
+  const inquiry = politicsState.sealsInquiry || {};
+  const inquiryEvidence = Array.isArray(inquiry.evidenceTags) ? inquiry.evidenceTags.length : 0;
+  const anomalies = (s.intelligence?.anomalies || [])
+    .filter(item => item && item.status !== "resolved" && !item.resolved).length;
+  const kingResolution = inquiry.resolution || null;
+
+  const dispatchItems = dispatches.available && Array.isArray(dispatches.items) ? dispatches.items : [];
+  const pendingDispatches = dispatchItems.filter(item => !item.response).length;
+  const inTransitDispatches = dispatchItems.filter(item =>
+    /en route|delayed|arrives/i.test(String(item.status || ""))
+  ).length;
+
+  const electorSupport = political.available ? Number(political.electorsForEldar || 0) : null;
+  const electorTotal = political.available ? Number(political.electorsTotal || 7) : 7;
+  const cassianInquiry = politicsState.cassianInquiry || {};
+  const veiledCourtExposed = politicsState.veiledCourtExposed === true;
+  const cassianStage = String(cassianInquiry.stage || "").trim();
+
+  const highUnrestPolities = political.available
+    ? political.polities.filter(polity => Number.isFinite(polity.avgUnrest) && polity.avgUnrest >= 35)
+    : [];
+  const activeCivicCrises = governed.available ? Number(governed.activeCrisisCount || 0) : null;
+  const siegeSource = s.logistics?.activeSieges;
+  const activeSieges = (Array.isArray(siegeSource) ? siegeSource : Object.values(siegeSource || {}))
+    .filter(siege => siege && !["lifted", "resolved"].includes(String(siege.status || "").toLowerCase()));
+  const highWarExhaustion = political.available
+    ? political.polities.filter(polity => Number(polity.warExhaustion || 0) >= 55)
+    : [];
+
+  const ending = s.meta?.ending || null;
+  const resolvedDecisions = (Array.isArray(s.eventEcosystem?.history) ? s.eventEcosystem.history : [])
+    .filter(entry => entry && entry.status === "resolved" && entry.choiceId)
+    .slice(0, 5)
+    .map(entry => ({
+      id: String(entry.id || entry.key || ""),
+      day: Number(entry.resolvedOnDay || entry.day || 0),
+      domain: String(entry.domain || "campaign"),
+      choiceId: String(entry.choiceId),
+      subjectId: entry.subjectId ? String(entry.subjectId) : null
+    }));
+
+  const action = (label, type, target = "") => ({ label, type, target });
+  const tracks = [
+    {
+      id: "fallen_king",
+      title: "The Fallen King",
+      status: kingResolution ? "Resolution recorded" : (inquiryEvidence || anomalies ? "Evidence under review" : "Unresolved"),
+      tone: kingResolution ? "low" : (inquiryEvidence || anomalies ? "med" : "high"),
+      happening: kingResolution
+        ? "The inquiry ledger contains a recorded resolution. Review its evidence trail before treating any account as authoritative."
+        : "The death of Aldric III remains an open campaign question. " + inquiryEvidence + " inquiry evidence item(s) and " + anomalies + " unresolved intelligence anomaly/anomalies are currently recorded; neither rumours nor anomalies establish a cause on their own.",
+      stake: "The legitimacy of the succession, the credibility of witnesses, and the reliability of the information reaching the court.",
+      ignored: "Unexamined evidence remains unresolved; characters must not gain knowledge or certainty that the record does not support.",
+      actions: [action("Cipher & Evidence Desk", "drawer", "espionage"), action("Open Chronicle", "chronicle", "")]
+    },
+    {
+      id: "sealed_letter",
+      title: "The Sealed Letter",
+      status: !dispatches.available ? "No dispatch record surfaced" : (pendingDispatches ? "Dispatches awaiting response" : "No unanswered dispatches"),
+      tone: pendingDispatches ? "med" : "low",
+      happening: !dispatches.available
+        ? dispatches.reason
+        : pendingDispatches + " dispatch(es) have no recorded response; " + inTransitDispatches + " courier dispatch(es) are marked in transit or awaiting arrival, among " + dispatchItems.length + " tracked records.",
+      stake: "Who knows what, when they know it, and whether a report is confirmed, merely reported, or still an unverified rumour.",
+      ignored: "Couriers continue to move according to the existing route and time simulation; an unanswered message can outlive the moment when a reply would have mattered.",
+      actions: [action("Courier Dispatches", "court-tab", "dispatches"), action("Inspect Intercepts", "drawer", "espionage")]
+    },
+    {
+      id: "seven_electors",
+      title: "The Seven Electors",
+      status: electorSupport == null ? "Political data unavailable" : (electorSupport >= 4 ? "Support threshold reached" : "Recognition contested"),
+      tone: electorSupport == null ? "med" : (electorSupport >= 4 ? "low" : "high"),
+      happening: electorSupport == null
+        ? "The current political selector has not returned an Elector alignment count."
+        : "Current simulated alignment is " + electorSupport + " / " + electorTotal + "; four authenticated Elector recognitions are required. Alignment is not, by itself, proof that the required seals have been authenticated.",
+      stake: "The lawful basis of the High Throne and the independence of the seven Elector offices.",
+      ignored: "Other claimants and political institutions continue to pursue their interests while House Garamov leaves recognition unanswered.",
+      actions: [action("Diplomacy & Electors", "drawer", "diplomacy"), action("Convene War Council", "war-council", "")]
+    },
+    {
+      id: "veiled_court",
+      title: "The Veiled Court",
+      status: veiledCourtExposed ? "Exposure recorded" : (cassianStage ? "Inquiry: " + cassianStage.replace(/_/g, " ") : "Exposure not established"),
+      tone: veiledCourtExposed ? "low" : "high",
+      happening: veiledCourtExposed
+        ? "The campaign state records the Veiled Court as exposed. Review the underlying evidence and the people who have actually received it."
+        : "The current state does not record a confirmed exposure. Cassian inquiry stage: " + (cassianStage || "none recorded") + ". Suspicion, private knowledge, and corroborated evidence remain separate.",
+      stake: "Household trust, the security of communications, lawful accountability, and the danger of condemning a person without sufficient proof.",
+      ignored: "Unresolved contacts and evidentiary gaps remain unresolved; no character should be treated as knowing concealed facts without a credible information path.",
+      actions: [action("Cipher & Espionage", "drawer", "espionage"), action("Cassian’s Dossier", "dossier", "cassian_garamov")]
+    },
+    {
+      id: "peoples_rising",
+      title: "The People’s Rising",
+      status: activeCivicCrises == null
+        ? "Civic ledger unavailable"
+        : (activeCivicCrises > 0 || highUnrestPolities.length ? "Civic pressure recorded" : "No qualifying crisis surfaced"),
+      tone: activeCivicCrises > 0 || highUnrestPolities.length ? "high" : "low",
+      happening: activeCivicCrises == null
+        ? "The governed-continent civic selector has not returned an active-crisis count."
+        : activeCivicCrises + " active civic crisis record(s) and " + highUnrestPolities.length + " polity/ies with average canonical-settlement unrest of at least 35/100 are currently surfaced.",
+      stake: "Public confidence, local livelihoods, lawful authority, food security, and whether grievances are heard before they become harder to settle.",
+      ignored: "Existing unrest, scarcity, and institutional pressure continue to affect the living realm; no automatic uprising outcome is assumed.",
+      actions: [action("Governed Settlements", "drawer", "realm"), action("Trade & Relief", "drawer", "trade")]
+    },
+    {
+      id: "war_of_crowns",
+      title: "The War of the Crowns",
+      status: activeSieges.length || highWarExhaustion.length ? "Military pressure recorded" : "Strategic contest developing",
+      tone: activeSieges.length || highWarExhaustion.length ? "high" : "med",
+      happening: activeSieges.length + " active siege record(s) and " + highWarExhaustion.length + " polity/ies at war-exhaustion 55/100 or higher are currently visible in the campaign state. This is a pressure reading, not a claim that every realm is at war.",
+      stake: "Supply, readiness, territorial security, civilian losses, military credibility, and the political terms on which a conflict can end.",
+      ignored: "Active sieges, supply pressures, and recorded war exhaustion continue through the existing simulation; tactical victory alone does not settle the continental conflict.",
+      actions: [action("Black Banner & Logistics", "drawer", "military"), action("Diplomatic Terms", "drawer", "diplomacy")]
+    },
+    {
+      id: "final_settlement",
+      title: "The Final Settlement",
+      status: ending ? "Campaign ending recorded" : "Not yet settled",
+      tone: ending ? "low" : "med",
+      happening: ending
+        ? "The campaign state records an ending" + (ending.title ? ": " + String(ending.title) : "") + ". Review the chronicle and outcome conditions before treating it as a complete account of the realm."
+        : "No campaign ending is recorded. The political settlement remains a player-directed outcome; the game does not presume that Eldar must claim the High Throne.",
+      stake: "The legitimacy of the next order, the terms of peace, the future of the Domain, and the obligations created by the player’s decisions.",
+      ignored: "No final settlement is imposed by this ledger. The existing campaign continues until its actual ending conditions are met.",
+      actions: [action("Final Political Situation", "drawer", "diplomacy"), action("Open Full Chronicle", "chronicle", "")]
+    }
+  ];
+
+  return {
+    campaignDay: Math.max(1, Number(s.meta?.totalDaysElapsed || 0) + 1),
+    tracks,
+    resolvedDecisions,
+    currentEnding: ending ? String(ending.title || ending.id || "Ending recorded") : null
+  };
+}
+
+function renderCrownCrisisLedgerHTML(sim) {
+  const model = buildCrownCrisisLedgerModel(sim);
+  const actionButton = item => {
+    if (item.type === "court-tab") {
+      return '<button type="button" class="cmd-btn" data-action="set-court-tab" data-tab="' + esc(item.target) + '">' + esc(item.label) + ' →</button>';
+    }
+    if (item.type === "war-council") {
+      return '<button type="button" class="cmd-btn" data-action="open-war-council">' + esc(item.label) + ' →</button>';
+    }
+    if (item.type === "dossier") {
+      return '<button type="button" class="cmd-btn" data-action="open-dossier" data-id="' + esc(item.target) + '">' + esc(item.label) + ' →</button>';
+    }
+    if (item.type === "chronicle") {
+      return '<button type="button" class="cmd-btn" data-action="open-chronicle-all">' + esc(item.label) + ' →</button>';
+    }
+    return '<button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="' + esc(item.target) + '">' + esc(item.label) + ' →</button>';
+  };
+
+  const trackHtml = model.tracks.map((track, index) => {
+    const severityClass = track.tone === "high" ? "high" : track.tone === "med" ? "med" : "";
+    return '<article class="intel-row-item" data-testid="campaign-track-' + esc(track.id) + '">' +
+      '<div class="intel-row-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+        '<strong>' + (index + 1) + '. ' + esc(track.title) + '</strong>' +
+        '<span class="intel-severity ' + severityClass + '">' + esc(track.status) + '</span>' +
+      '</div>' +
+      '<div class="intel-row-sub"><strong>What is happening?</strong> ' + esc(track.happening) + '</div>' +
+      '<div class="intel-row-sub"><strong>What is at stake?</strong> ' + esc(track.stake) + '</div>' +
+      '<div class="intel-row-sub"><strong>If ignored:</strong> ' + esc(track.ignored) + '</div>' +
+      '<div class="intel-dispatch-actions" style="margin-top:6px;flex-wrap:wrap">' +
+        track.actions.map(actionButton).join("") +
+      '</div>' +
+    '</article>';
+  }).join("");
+
+  const decisionsHtml = model.resolvedDecisions.length
+    ? model.resolvedDecisions.map(record =>
+        '<div class="intel-row-item" data-testid="campaign-decision-' + esc(record.id) + '">' +
+          '<div class="intel-row-title"><strong>Day ' + (record.day || "—") + ' · ' + esc(record.domain) + '</strong></div>' +
+          '<div class="intel-row-sub">Recorded choice: <code>' + esc(record.choiceId) + '</code>' +
+          (record.subjectId ? ' · Subject: ' + esc(record.subjectId) : '') + '</div>' +
+        '</div>'
+      ).join("")
+    : '<div class="intel-empty">No resolved campaign-event decision is retained in the event history yet. Other chronicle and civic records remain available in the Chronicle drawer.</div>';
+
+  return '<section class="drawer-section" data-testid="campaign-crisis-ledger">' +
+    '<div class="intel-summary-strip">' +
+      '<div class="intel-stat"><small>Campaign Day</small><strong class="tabular">' + model.campaignDay + '</strong></div>' +
+      '<div class="intel-stat"><small>Situation Tracks</small><strong class="tabular">' + model.tracks.length + '</strong></div>' +
+      '<div class="intel-stat"><small>Recorded Resolutions</small><strong class="tabular">' + model.resolvedDecisions.length + '</strong></div>' +
+      '<div class="intel-stat"><small>Final Outcome</small><strong>' + esc(model.currentEnding || "Undetermined") + '</strong></div>' +
+    '</div>' +
+    '<p class="intel-note">Seven connected situation tracks, not seven mandatory missions. Status is calculated from the live simulation and existing evidence; this ledger does not invent quests, complete objectives, or preselect an ending.</p>' +
+    trackHtml +
+    '<details class="intel-collapsible" open>' +
+      '<summary><span>Recorded Decision History</span><span class="intel-meta-inline">' + model.resolvedDecisions.length + ' resolved campaign event(s) in retained history</span></summary>' +
+      '<div class="intel-collapsible-body">' + decisionsHtml + '</div>' +
+    '</details>' +
+  '</section>';
+}
+
 export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
   const s = sim.state;
   const eco = s.economy;
@@ -156,12 +366,15 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
     { id: 'briefing', label: 'Briefing' },
     { id: 'dispatches', label: `Dispatches (${dispatchBadge})` },
     { id: 'realm_intel', label: 'Realm Intel' },
-    { id: 'council', label: `Council (${council.length})` }
+    { id: 'council', label: `Council (${council.length})` },
+    { id: 'campaign', label: 'Crown Crisis (7)' }
   ];
 
   let bodyHTML = '';
 
-  if (activeTab === 'briefing') {
+  if (activeTab === 'campaign') {
+    bodyHTML = renderCrownCrisisLedgerHTML(sim);
+  } else if (activeTab === 'briefing') {
     const tickRep = briefing.available && briefing.lastTickReport?.available !== false ? briefing.lastTickReport : null;
     bodyHTML = `
       <div class="intel-summary-strip">
