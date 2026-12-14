@@ -128,24 +128,6 @@ export const DIRTY_MAP       = 1 << 8;
 export const DIRTY_SELECTION = 1 << 9;
 export const DIRTY_ALL       = 0x3ff;
 
-function canonicalizeSnapshotValue(value, ancestors = new WeakSet()) {
-  if (value === null || typeof value !== 'object') return value;
-
-  const isArray = Array.isArray(value);
-  const prototype = Object.getPrototypeOf(value);
-  if (!isArray && prototype !== Object.prototype && prototype !== null) return value;
-  if (ancestors.has(value)) throw new TypeError('Cannot serialize circular simulation state.');
-
-  ancestors.add(value);
-  const canonical = isArray
-    ? value.map(item => canonicalizeSnapshotValue(item, ancestors))
-    : Object.fromEntries(
-      Object.keys(value).sort().map(key => [key, canonicalizeSnapshotValue(value[key], ancestors)])
-    );
-  ancestors.delete(value);
-  return canonical;
-}
-
 const COMMAND_DIRTY_MASK = Object.freeze({
   SET_TAX_RATE: DIRTY_ECONOMY,
   IMPORT_GRAIN: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_CHRONICLE,
@@ -3022,9 +3004,7 @@ export class GameSimulation {
   }
 
   exportSnapshot() {
-    // Canonicalize plain-object keys recursively while preserving array order and live state.
-    // This makes equivalent simulation states byte-identical across save/restore object lifecycles.
-    return JSON.stringify(canonicalizeSnapshotValue(this.state));
+    return JSON.stringify(this.state);
   }
 
   toJSON() {
