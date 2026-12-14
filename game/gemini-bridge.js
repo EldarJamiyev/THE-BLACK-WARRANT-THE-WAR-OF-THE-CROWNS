@@ -15,6 +15,7 @@ import { getChronicleContextForEntity } from './chronicle-book.js';
 import { ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT, ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT } from './eldar-sovereign-canon.js';
 import { evaluateDiplomaticThresholds } from './npc-brain.js';
 import { buildCharacterCognitiveIdentity } from './npc-dossiers.js';
+import { formatCharacterLiteraryGuidance } from './character-literary-canon.js';
 import {
   getDirectedRelationship,
   getNpcEpistemicView,
@@ -835,6 +836,18 @@ export function buildCognitivePromptPacket({
       unwillingToReveal: [resolvedChar?.coreSecret, resolvedChar?.redLines].filter(Boolean),
       fears: resolvedChar?.fears || '',
       rivalries: resolvedChar?.rivalries || '',
+      // Only send non-historical writing guidance to the dialogue model. The full
+      // established-anchor and canon-boundary record stays in the authoring/dossier layer.
+      literaryProfile: resolvedChar?.literaryProfile ? {
+        characterId: resolvedChar.literaryProfile.characterId,
+        name: resolvedChar.literaryProfile.name,
+        narrativeFunction: resolvedChar.literaryProfile.narrativeFunction,
+        centralTensions: resolvedChar.literaryProfile.centralTensions.slice(0, 2),
+        independentAims: resolvedChar.literaryProfile.independentAims.slice(0, 2),
+        dramaticQuestions: resolvedChar.literaryProfile.dramaticQuestions.slice(0, 2),
+        privateVoiceLines: resolvedChar.literaryProfile.privateVoiceLines.slice(0, 3),
+        dialogueRules: resolvedChar.literaryProfile.dialogueRules.slice(0, 3)
+      } : null,
       personality: resolvedChar?.personality || {},
       traitVector: agentProfile?.traitVector || null,
       voiceProfile: agentProfile?.voiceProfile || null,
@@ -1113,6 +1126,7 @@ export function synthesizeOfflineDialogue(packet) {
     fears: speaker.fears
   });
   const archetype = cogIdentity?.archetype || resolveSpeakerArchetype(speaker);
+  const literaryProfile = speaker.literaryProfile || null;
   const grain = worldContext.grainStoresT;
   const banner = worldContext.blackBannerReady;
   const season = worldContext.season;
@@ -1406,7 +1420,8 @@ export function synthesizeOfflineDialogue(packet) {
     emotionPrimary = p.mercy > 60 ? 'earnest' : 'candid';
     intensity = 0.68;
     dTrust += Number(relation?.trust ?? 50) >= 60 ? 3 : 2;
-    line = `${beat} "${isActionOnly ? 'I read your gesture plainly without scribes staring over my collar. ' : ''}Speaking openly past gilded ink: ${speaker.hiddenThought || speaker.publicStance} What keeps me awake across ${season} is simple—${speaker.fears || `keeping ${v0} unbroken`}."`;
+    const personalVoiceLine = literaryProfile?.privateVoiceLines?.length ? pick(literaryProfile.privateVoiceLines) : '';
+    line = `${beat} "${isActionOnly ? 'I read your gesture plainly without scribes staring over my collar. ' : ''}Speaking openly past gilded ink: ${speaker.hiddenThought || speaker.publicStance} ${personalVoiceLine} What keeps me awake across ${season} is simple—${speaker.fears || `keeping ${v0} unbroken`}."`;
   } else if (hasQuestion) {
     emotionPrimary = 'attentive';
     intensity = 0.60;
@@ -1617,7 +1632,7 @@ export async function generateCognitiveResponse(params) {
             body: JSON.stringify({
               model: status.model,
               messages: [
-                { role: 'system', content: `You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}. Reply in character with *action* and "dialogue". Return ONLY JSON with reply_text, emotional_state, hidden_thought, proposed_actions. If proposing an action, command MUST be one of [ISSUE_DIPLOMATIC_PERMIT, REVOKE_DIPLOMATIC_PERMIT, MUSTER_BANNER, ORDER_GRAIN_IMPORT, COURT_ELECTOR, SET_ORDINANCE, RESPOND_TO_PACT, DISPATCH_TRADE_CONVOY, COMMISSION_CHANCERY_INQUIRY] with valid params (or [] if none).` },
+                { role: 'system', content: [`You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}.`, packet.speaker.literaryProfile ? `Character-specific literary guidance: ${formatCharacterLiteraryGuidance(packet.speaker.literaryProfile)} Do not invent events, reveal protected knowledge, or override established canon.` : '', 'Reply in character with *action* and "dialogue". Return ONLY JSON with reply_text, emotional_state, hidden_thought, proposed_actions. If proposing an action, command MUST be one of [ISSUE_DIPLOMATIC_PERMIT, REVOKE_DIPLOMATIC_PERMIT, MUSTER_BANNER, ORDER_GRAIN_IMPORT, COURT_ELECTOR, SET_ORDINANCE, RESPOND_TO_PACT, DISPATCH_TRADE_CONVOY, COMMISSION_CHANCERY_INQUIRY] with valid params (or [] if none).'].filter(Boolean).join(' ') },
                 { role: 'user', content: packet.playerPrompt || 'Continue.' }
               ],
               max_tokens: isLocalTarget ? 420 : 680,

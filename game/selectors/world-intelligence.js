@@ -25,6 +25,7 @@ import {
   getAuthoritativeCharacter,
   getCharacterCapabilities
 } from '../npc-dossiers.js';
+import { getCharacterLiteraryProfile } from '../character-literary-canon.js';
 import { ROUTE_EDGES } from '../province-graph.js';
 import { getDefaultExpandedWorld } from '../world-expansion.js';
 import {
@@ -1427,6 +1428,7 @@ export function selectCharacterDossier(sim, characterId) {
       lifeChronology: character.lifeChronology || character.biography?.chronology || null,
       voiceProfile,
       cognitiveIdentity,
+      literaryProfile: getCharacterLiteraryProfile(character.id),
       characterLife,
       commitments: {
         activePromises,

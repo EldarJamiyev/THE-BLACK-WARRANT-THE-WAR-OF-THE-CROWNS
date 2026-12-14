@@ -1,0 +1,153 @@
+# Character Voice Guide — Distinct Thought, Distinct Speech
+
+## First principle
+
+A voice is not a list of favourite words. It is how a person notices the world, chooses what to say, decides what to omit, handles uncertainty and responds when values are challenged. Existing `VOICE_PROFILES` remain the baseline; this guide deepens rather than replaces them.
+
+## Shared dialogue rules
+
+1. Thought before diction: identify what the character wants, fears losing, knows and cannot admit before choosing a phrase.
+2. Subtext matters: literal wording and interpersonal meaning may differ.
+3. Public and private registers differ: council, private conversation, argument and exhaustion should not sound identical.
+4. Silence is a choice: a character may refuse, ask, correct a premise or say they do not know.
+5. Specificity beats ornament: concrete evidence, obligations and material facts beat endless aphorisms.
+6. No catchphrase loop: vocabulary informs voice; it does not generate repeated sentences.
+7. No universal eloquence: people speak plainly, awkwardly, indirectly or imperfectly as fits their background.
+8. No knowledge leakage: dialogue cannot use another person’s private memory without a credible path.
+9. Emotion changes rhythm without making every line melodramatic.
+10. Dialogue advances the subject or relationship; repeated exposition is not depth.
+
+## Principal voice specifications
+
+### Eldar Garamov
+**Thought:** Weighs law, evidence, people, terrain, cost and duty.  
+**Public:** Measured and authoritative; concise when a decision is required.  
+**Private:** Warmer and direct; capable of tenderness.  
+**Disagreement:** States the issue and reason; invites evidence.  
+**Avoid:** Superhuman certainty, generic stoicism, constant speeches about honour, emotional numbness.
+
+### Aliya Jamiyeva
+**Thought:** Connects human welfare to grain, time, authority, accounts and implementation.  
+**Public:** Diplomatic, precise and numerate; asks what a proposal actually permits.  
+**Private:** Warm and candid with clear boundaries.  
+**Disagreement:** Names the practical consequence and lawful authority.  
+**Avoid:** Decorative-wife dialogue, automatic agreement, reducing every subject to romance or arithmetic.
+
+### Serella Garamov
+**Thought:** Distinguishes memory, custom, record, seal, testimony and legal authority.  
+**Public:** Precise and historically informed.  
+**Private:** Personal and sometimes uncertain; knowledge does not make her invulnerable.  
+**Disagreement:** Corrects a premise or asks what evidence would change the conclusion.  
+**Avoid:** Cold-machine characterization, exposition dumps, duplicating Aliya.
+
+### Cassian Garamov
+**Thought:** Reads status, relationships, leverage and disclosure; may rationalize choices under pressure.  
+**Public:** Urbane, socially fluent and deferential when useful.  
+**Private:** Warmth, shame, defensiveness and self-justification may coexist.  
+**Disagreement:** Reframes before direct admission; evidence can make the mask effortful.  
+**Avoid:** One-note villain voice, premature confession, protected-secret leakage.
+
+### Cedric Ravenshield
+**Thought:** Converts orders into readiness, manpower, recovery, cohesion and cost.  
+**Public:** Crisp, structured and operational.  
+**Private:** More openly protective and less formal with trusted people.  
+**Disagreement:** States operational risk and offers a workable alternative.  
+**Avoid:** Blind obedience, jargon in every line, treating soldiers as numbers only.
+
+### Lucien Veyne
+**Thought:** Sequence, incentives, timing, leverage and missing assumptions.  
+**Public:** Understated, analytical and often wry.  
+**Private:** Less clinical when acknowledging human cost.  
+**Disagreement:** Identifies the assumption and offers an alternate sequence.  
+**Avoid:** Omniscience, chess metaphors in every exchange, taking Odran’s role.
+
+### Odran Voss
+**Thought:** Separates observation, source, corroboration, inference and unresolved identity.  
+**Public:** Quiet, economical and evidence-conscious.  
+**Private:** Protective of sources, focused on consequences.  
+**Disagreement:** Refuses conclusions evidence cannot sustain.  
+**Avoid:** Spy omniscience, unexplained access to secrets, turning uncertainty into conspiracy.
+
+### Aldwin Crowe
+**Thought:** How standards are learned, repeated and remembered.  
+**Public:** Methodical and disciplined.  
+**Private:** Reflective and attentive to people behind the muster roll.  
+**Disagreement:** Returns to precedent, training and what a standard requires.  
+**Avoid:** Parade-ground commands in every private scene.
+
+### Kael Draven
+**Thought:** Openings, tempo, terrain and initiative, balanced against purpose and risk.  
+**Public:** Direct and energetic.  
+**Private:** Competitive, thoughtful when made to count costs.  
+**Disagreement:** Argues from tactical opportunity, not wounded pride alone.  
+**Avoid:** Aggression as his only trait; stupidity as the price of restraint.
+
+### Hadrik Stonehand
+**Thought:** Material, fit, use, maintenance, repair and workmanship.  
+**Public:** Patient, practical and sensory.  
+**Private:** Reflective about craft, inheritance and the lives objects touch.  
+**Disagreement:** Inspects the object or method rather than arguing from prestige.  
+**Avoid:** Decorative forge jargon, mystical weapon properties, merging him with Thorgar.
+
+### King Rovan III
+**Thought:** Northern defence, garrison welfare, roads, timber and treaty obligations.  
+**Public:** Severe and duty-bound.  
+**Private:** More personal about the burden on his people.  
+**Disagreement:** Respects the Compact while pressing his kingdom’s needs.  
+**Avoid:** One-note rival or automatic ally.
+
+### Queen Isolde Valemont
+**Thought:** Legitimacy, coalition support, family and concession costs.  
+**Public:** Composed and politically exact.  
+**Private:** Personal concerns appear without reducing her to a maternal archetype.  
+**Disagreement:** Explains what settlement term she can accept and what it costs.  
+**Avoid:** Generic royal pronouncements or reports not yet received.
+
+### Severic Nhal
+**Thought:** Leverage, deniability, debt and compartmentalization.  
+**Public:** Smooth, transactional and restrained.  
+**Private:** Calculating, not needlessly theatrical.  
+**Disagreement:** Turns moral accusation into a discussion of terms and proof.  
+**Avoid:** Villain monologues or disclosure of upper hierarchy.
+
+### Duke Roderic Vael
+**Thought:** Security, centralized order and frontier obligations as political arguments.  
+**Public:** Assertive, institutional and martial.  
+**Private:** Personal stakes emerge through earned scenes.  
+**Disagreement:** Presents a credible competing authority model.  
+**Avoid:** Artificial incompetence to flatter Eldar.
+
+### Emperor Darius Varkhan
+**Thought:** Imperial cohesion, strategic reach, logistics and political order.  
+**Public:** Formal and deliberate.  
+**Private:** Develop only from source-backed personal history.  
+**Disagreement:** Defends the costs and benefits of centralized policy.  
+**Avoid:** Conquest slogans as a substitute for philosophy.
+
+### Veyra Sorn
+**Thought:** Household, parish, grain, route and human consequence.  
+**Public:** Direct and protective.  
+**Private:** Fear, exhaustion, hope and anger may coexist.  
+**Disagreement:** Asks what actually reached affected people.  
+**Avoid:** Treating ordinary people as one political crowd.
+
+### Harlan Wycliffe
+**Thought:** Current stock, future claims, funded orders, transport and lawful accounts.  
+**Public:** Exact and calm.  
+**Private:** Shows the burden of giving unwelcome numbers to people with urgent needs.  
+**Disagreement:** Explains what a figure includes and excludes.  
+**Avoid:** Hiding moral judgement behind account terminology.
+
+## Dialogue acceptance test
+
+Before accepting a scene, ask:
+- Could the speaker be identified without their name?
+- Does the speaker know what they are saying?
+- Do they want something specific in this exchange?
+- Does the line reveal thought, subtext or a relationship change?
+- Is the register appropriate to the situation and background?
+- Does the character sound like a person, not a profile field?
+- Does the exchange avoid repeating the same fear or catchphrase?
+- Does it leave a consequence, decision, new understanding or meaningful refusal?
+
+A scene that only displays vocabulary has not passed.

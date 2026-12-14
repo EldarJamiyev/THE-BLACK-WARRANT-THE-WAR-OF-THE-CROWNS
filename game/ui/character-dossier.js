@@ -127,6 +127,21 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
               </div>
             ` : ''}
 
+            ${dossier.literaryProfile ? `
+              <div class="dossier-literary-guidance" data-testid="dossier-literary-profile" style="margin:10px 0;padding:10px;border-left:2px solid var(--gold);background:rgba(0,0,0,.035)">
+                <div class="intel-subhead">Narrative Identity &amp; Independent Aims</div>
+                <p class="intel-note">${esc(dossier.literaryProfile.narrativeFunction)}</p>
+                <div class="intel-meta-line"><strong>Central tensions</strong></div>
+                <ul class="dossier-literary-list">
+                  ${dossier.literaryProfile.centralTensions.slice(0, 2).map(item => `<li>${esc(item)}</li>`).join('')}
+                </ul>
+                <div class="intel-meta-line"><strong>Independent aims</strong></div>
+                <ul class="dossier-literary-list">
+                  ${dossier.literaryProfile.independentAims.slice(0, 2).map(item => `<li>${esc(item)}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+
             <div class="intel-subhead">Established Trait Vector</div>
             ${Array.isArray(dossier.traits) ? `
               <div class="dossier-trait-grid tabular">

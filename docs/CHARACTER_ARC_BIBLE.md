@@ -1,0 +1,198 @@
+# Character Arc Bible — The Black Warrant
+
+**Status:** Living narrative architecture. Established anchors are separated from development targets. A proposed arc beat is not a canon event until written, source-reconciled and accepted into the chronology.
+
+## Shared character contract
+
+Every principal character needs an identity beyond their relationship to Eldar; source-backed history and explicit unknowns; an independent objective; competing values; a recognizable emotional range and dialogue method; relationships that change through events; consequential choices; and ordinary life between crises.
+
+A coherent arc may involve growth, deterioration, hardening, reconciliation, renewed purpose, refusal to change or conscious acceptance of cost. Movement—or deliberate resistance to movement—must be earned.
+
+## Tier I — Principal arcs
+
+### Eldar Garamov — The Unconquered
+**Established anchors:** Binding peak-human canon; Roderan and Elira’s influence; Serella and Cassian as family; Frostgate Relief at eighteen; succession at twenty; founding and growth of the Black Banner; Widow’s Notch at twenty-four; the age-26 crossing error and restitution; Elira’s death at twenty-seven; Greybridge at twenty-eight; marriage to Aliya at thirty-one; campaign opening at thirty-two.
+
+**Central question:** How does a man who accepts responsibility for thousands preserve a meaningful private life without taking away the agency of those he protects?
+
+**Arc:** lived childhood and family routines → distinct lessons from Roderan, Elira and Vane → education in law and material responsibility → formative experiences → first command and its costs → succession and earned authority → founding and stewardship of the Banner → command under injury and loss → accountability after the crossing mistake → grief and continuing duty → partnership with Aliya → campaign opening with private and public obligations in motion.
+
+**Required scenes:** family life; distinct parental and grandfather lessons; friendship and mentorship; Frostgate preparation, rescue and inquiry; legal succession; founding circle and oath; command aftermath; public review and restitution; Elira’s final illness; Greybridge choice; partnership and ordinary life with Aliya.
+
+**Never:** lower canonical capability or honour; add supernatural mechanics; make grief erase ability; invent personal captivity; convert incomplete Graveglass testimony into proof; assign betrayal to protected characters; pre-resolve player choices.
+
+### Aliya Jamiyeva — The Independent Grand Duchess
+**Established anchors:** Marriage at Eldar’s age thirty-one; retained name, identity and judgement; Grand Duchess by marriage; Standing Regency Writ; Rose Garden; household and civil responsibilities.
+
+**Central question:** How does she remain fully herself inside a marriage and household whose public responsibilities are larger than any one person?
+
+**Arc:** establish source-backed life before marriage without inventing her origins → demonstrate independent values in ordinary civil work → show the legal scope and limits of the Writ → develop relationships beyond Eldar → demonstrate partnership through work, disagreement and private tenderness → test her judgement through civil obligations → preserve her own identity at the campaign opening.
+
+**Required scenes:** ledgers and petitions; private reasoning before council; conversations with Serella and civil officers; a decision made under the Writ; an honest disagreement with Eldar; a private moment in the Rose Garden unrelated to political theatre.
+
+**Never:** invent her first meeting with Eldar; turn her into an agreeable accessory; give her military continuity authority; assign an unsupported betrayal.
+
+### Serella Garamov — The Keeper of Memory
+**Established anchors:** Eldar’s elder sister, four years older; dynastic and archival duties; constitutional knowledge; relations with Cassian and Aliya; role in House counsel.
+
+**Central question:** Can she preserve family truth without allowing duty to consume every other part of her identity?
+
+**Arc:** childhood as a sister with her own opinions → education in records and precedent → independent responsibility → family history under pressure → choices where evidence and affection pull in different directions → identity beyond archival office.
+
+**Required scenes:** sibling exchanges; moments where she is wrong and corrects herself; a disagreement with Aliya based on judgement; a difficult archival distinction; the cost of refusing an unsupported claim.
+
+**Never:** assign her a betrayal; make her a cold archive machine; retrospectively make early affection for Cassian false.
+
+### Cassian Garamov — The Man Between Affection and Leverage
+**Established anchors:** Eldar’s cousin; genuine early family relationship; later compromise involving Veiled Court influence and coercive surety-debt pressure connected to Severic Nhal; concealed information subject to evidence/exposure rules.
+
+**Central question:** When does the need to preserve oneself become a justification for choices that harm others?
+
+**Arc:** genuine family closeness → ambitions and desire for influence → gradual pressure and rationalization → compromise with distinct causes and costs → defensive behaviour and fractured trust → exposure only through credible evidence → accountability that does not demand instant forgiveness.
+
+**Required scenes:** early warmth that is not secretly false; personal ambition; a seemingly small compromise; cost to another person; confrontation distinguishing motive, coercion, evidence and responsibility; aftermath proportional to the actual judgement.
+
+**Never:** reveal protected facts without evidence; invent upper Veiled Court leaders; make him an uncomplicated villain; transfer his actions to protected characters or sworn Bannermen.
+
+### Cedric Ravenshield — The Burden of Brotherhood
+**Established anchors:** Eldar’s second-in-command and Captain-General; military continuity custodian; finite Banner membership, command structure and readiness requirements.
+
+**Central question:** What does loyalty demand when honest counsel may oppose the commander’s immediate preference?
+
+**Arc:** verified origins and service history → earned place in the Banner → responsibility for members and officers → command under readiness pressure → principled disagreement → institutional continuity and human care.
+
+**Required scenes:** command briefings with concrete trade-offs; private care for soldiers; honest disagreement with Eldar; a decision affecting readiness and recovery; mentorship; a private life beyond command.
+
+**Never:** equate loyalty with obedience; merge the military charter with Aliya’s civil Writ; invent casualties, ranks or betrayals.
+
+### Lucien Veyne — The Strategist Behind the Decisions
+**Established anchors:** Senior strategist and diplomatic/intelligence figure; distinct from Odran’s counter-intelligence and source-handling role.
+
+**Central question:** What happens when a beautiful strategic model omits human cost or assumes people will behave predictably?
+
+**Arc:** source-backed formation → strategic methods → independent judgement → a model meets missing information or human refusal → responsibility for the limits of his method.
+
+**Required scenes:** analysis that states uncertainty; lived knowledge that changes his view; diplomacy he cannot control; private life not expressed through endless chess metaphors.
+
+**Never:** make him omniscient; assign Odran’s office to him; turn every conversation into a strategic lecture.
+
+## Tier II — Major arcs
+
+### Odran Voss
+**Anchor:** Founding recruiter and senior intelligence figure; corroboration discipline; unresolved identities and incomplete Graveglass statement.
+
+**Arc:** source protection → urgent pressure to act before certainty → scrutiny of his own inference → accountability for secrecy’s human cost.
+
+**Question:** How does a protector act before certainty without turning uncertainty into guilt?
+
+### Aldwin Crowe
+**Anchor:** Founding recruiter and senior Banner leader; institutional memory and drill responsibilities.
+
+**Arc:** recruitment and standards → mentorship and fair discipline → remembering failures as carefully as victories → preserving a finite human brotherhood.
+
+**Question:** What must an institution remember to avoid repeating its worst decisions?
+
+### Kael Draven
+**Anchor:** Frostgate Watch/martial command environment; Greybridge proposal to pursue versus Eldar’s choice to protect the crossing.
+
+**Arc:** tactical initiative → frustration with restraint → learning to evaluate purpose and risk → mature judgement without losing energy.
+
+**Question:** Can he value restraint without feeling he has surrendered courage?
+
+### Hadrik Stonehand
+**Anchor:** Source novel’s smith; maker of practice swords, Nightfall and armour; Thorgar reference remains separate and unresolved.
+
+**Arc:** craft standards → objects that become symbols → mentorship and inspection → maintenance and material limits of celebrated objects.
+
+**Question:** What makes a work worthy of the people who rely on it?
+
+### King Rovan III
+**Anchor:** Visit to Eldar; respect for the Compact; northern levies, Monolith watch and frontier friction.
+
+**Arc:** alliance and recognition → resource pressure → lawful negotiation → settlement accounting for both populations.
+
+**Question:** How much can one crown ask of another before alliance becomes unlawful burden-shifting?
+
+### Queen Isolde Valemont
+**Anchor:** Valedorn succession and Electoral crisis; four of seven Electors required.
+
+**Arc:** legitimacy → coalition negotiation → personal and institutional obligations → claim tested by what people can live beneath.
+
+**Question:** What is legitimacy worth if it cannot protect the people asked to recognize it?
+
+## Tier III — Antagonistic and supporting arcs
+
+### Severic Nhal
+**Anchor:** Veiled Court agent; coercive surety leverage; upper hierarchy undisclosed.
+
+**Arc:** compartmentalized leverage → people refuse predictable compliance → evidence and exposure test deniability.
+
+**Question:** What happens when a system built on dependence meets genuine conviction?
+
+### Duke Roderic Vael
+**Anchor:** Political opponent and centralized-order claimant; Elector martial independence and continental security.
+
+**Arc:** coherent political model → costs to frontier communities → negotiation with opponents who share some concerns but reject his authority model.
+
+**Question:** Can centralized order survive without destroying the cooperation it needs?
+
+### Emperor Darius Varkhan
+**Anchor:** Ashen Emperor and major geopolitical figure; imperial strategic and logistical limits.
+
+**Arc:** political philosophy → centralization tested by regional consequences → limits of command and imperial capacity.
+
+**Question:** When does order become a justification for domination?
+
+### Veyra Sorn
+**Anchor:** Blackfen grain distress; concern with winter starvation and avoiding bloody reprisals.
+
+**Arc:** local needs through specific households and routes → challenge inadequate relief → distinguish verified causes from rumours → preserve community agency.
+
+**Question:** How long can people wait for lawful process when hunger is immediate?
+
+### Harlan Wycliffe
+**Anchor:** Chief Master of Coin and Granaries; audited reserves and separate accounts.
+
+**Arc:** fiscal accuracy → urgent demands → lawful alternatives → transparent accountability for forecasts and limits.
+
+**Question:** When does prudence become an excuse for refusing a necessary risk?
+
+## Wider 99-character coverage
+
+Every registered character must receive a proportionate identity record: verified biography and livelihood; a personal objective beyond pleasing/opposing Eldar; at least one relationship; distinct speech and social register; a daily-life concern affected by material conditions; credible reasons to agree, refuse, negotiate or remain neutral; explicit knowledge and chronology boundaries.
+
+Regional leaders receive the same agency as central nobles. Minor characters do not all need multi-volume biographies, but they must feel like people whose lives continue outside the player’s view.
+
+## Production rule
+
+Profiles in `game/character-literary-canon.js` are authoring guidance, not historical events. A completed arc requires scenes, dialogue, decisions, relationship consequences and continuity review. Completed chapters retain one POV, sustained third-person limited narration and at least 10,001 whitespace-separated words. Scene fragments must be labelled and excluded from the completed-chapter count.
+
+
+## Historical family arcs — Roderan, Elira and Vane
+
+### Grand Duke Roderan Garamov — The Practical Burden of Sovereignty
+**Established anchors:** Eldar’s father and Grand Duke; taught frontier inspections, fortification readiness, winter logistics, stores, route discipline and the practical burdens of sovereignty; died from winter illness/lung-fever after a northern outpost inspection when Eldar was twenty; the High Court confirmed Eldar’s succession under the Compact.
+
+**Central dramatic question:** How does a father teach a future ruler that authority is measured by the people who live with its decisions?
+
+**Arc direction:** show Roderan as a working sovereign and father through inspections, stores, routes, fortifications, hearings and family life; distinguish public duty from private affection; show the limits of the knowledge available to him; develop the final illness through established evidence and its effects on the household; show the transfer of responsibility through lawful succession rather than a simple inheritance speech.
+
+**Never:** replace winter illness with assassination or poisoning; invent an exact death date, unsupported final words or an unrecorded succession crisis; make Roderan a flawless symbol rather than a person with limited time and information.
+
+### Duchess Elira Garamov — The Human Measure of Law
+**Established anchors:** Eldar’s mother; taught petitions, household law, accounts, relief obligations and the duty to hear ordinary residents; died at Eldar’s age twenty-seven after five weeks of prolonged fever/lung sickness; no poisoning or assassination is established.
+
+**Central dramatic question:** How does a woman teach lawful responsibility while living in a household whose authority can make other people’s lives difficult?
+
+**Arc direction:** develop her civil education through petitions, boundary claims, household accounts and relief obligations; give her relationships and private life beyond teaching Eldar; show how she and Roderan can disagree while both remain responsible; make her final illness and death emotionally consequential without inventing a culprit or secret plot.
+
+**Never:** convert her illness into poisoning or assassination; invent unsupported dialogue as a historical quotation; reduce her to a source of wisdom whose only purpose is Eldar’s development.
+
+### Vane Garamov — The Elder Who Does Not Rule
+**Established anchors:** Roderan’s father and Eldar’s paternal grandfather; alive at Campaign Day 1 and resident within Blackthorne Keep; private mentor in family memory, Compact history, evidence and judgement; only the ninth-year and fourteenth-year lessons are established; no present constitutional office or former sovereign role.
+
+**Central dramatic question:** How can an elder preserve family memory while leaving the next generation free to judge it?
+
+**Arc direction:** use his two established lessons as the foundation of his relationship with Eldar; develop ordinary household presence and measured counsel; distinguish his personal recollections from authenticated history; let him disagree without taking authority from Eldar or the High Court.
+
+**Never:** invent his age, birth date, spouse, further children, eventual death, secret office, third lesson or genealogy to Maelor Garamov. Vane did not confirm Eldar’s succession.

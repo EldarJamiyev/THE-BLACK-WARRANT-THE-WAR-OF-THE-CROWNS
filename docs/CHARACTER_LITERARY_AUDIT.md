@@ -1,0 +1,87 @@
+# Character Literary Audit — Baseline and Execution Record
+
+**Baseline:** `main` at `f2acf8ea856b2c6a07175029675565fa1007fffe`  
+**Purpose:** Raise the literary quality of the cast using existing canon, manuscript and simulation architecture. This audit distinguishes infrastructure already present from story depth still to be earned in scenes.
+
+## Executive finding
+
+The project does not lack character infrastructure. It already contains a 99-character cognitive registry, named voice profiles, individual schedules and political goals, seven-axis relationship state, persistent NPC memory, a structured Eldar biography, a 22-movement biography architecture, a named-adversary register and two deliberately separate manuscript tracks.
+
+The central gap is converting that information into sustained literary behaviour. A profile can state a fear, voice and political goal without proving that a character has a coherent inner life across scenes. Relationship values can record affection or resentment without making the history behind them emotionally persuasive. A memory engine can retain an exchange without making the next conversation reveal a meaningful change in judgement.
+
+The development target is **narrative causality across a character’s life**: established history shapes present priorities; decisions reveal competing values; consequences alter relationships and future behaviour; later scenes acknowledge those consequences without repeating exposition.
+
+This is an initial evidence-based baseline, not a claim that every line of all 99 biographies or every manuscript scene has already received a complete literary edit.
+
+## Evidence inspected
+
+| Source | Verified foundation | Development implication |
+|---|---|---|
+| `game/npc-dossiers.js` — `VOICE_PROFILES`, `getFullCharacterProfile()` | Named characters already have different voices, vocabulary, openers, red lines, fears, rivalries and political goals. | Preserve the registry; attach an explicit literary arc lens instead of replacing voice data. |
+| `game/npc-dossiers.js` — `ALL_COGNITIVE_NPCS` | The cognitive cast is assembled from 87 canonical characters and 12 regional leaders. | Keep coverage across all 99; prioritize depth by narrative tier. |
+| `game/npc-brain.js` | Per-NPC short-term, episodic and semantic memories, promises, grievances and archive retrieval already exist. | Make remembered events affect interpretation and decisions, not merely storage. |
+| `game/persistent-npc-memory.js` | Vane has a separate persistent-NPC specification and provenance rules. | Preserve special NPC identity and knowledge boundaries. |
+| `game/gemini-bridge.js` — `buildCognitivePromptPacket()` | Dialogue packets already carry voice, red lines, fears, rivalries, personality and cognitive identity. | This is the correct path for literary guidance into model dialogue. |
+| `game/gemini-bridge.js` — `synthesizeOfflineDialogue()` | Offline dialogue already has specific branches for Aliya and Cassian and a generic personal-dialogue path. | Arc guidance must reach deterministic offline play too. |
+| `docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md` | Eldar’s history distinguishes established, partial, undated, open and source-audit facts. | Preserve uncertainty; never turn an open record into an invented fact. |
+| `docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md` | Eldar’s life has a 22-movement architecture and explicit chronology/relationship records. | The biography is substantial but the complete lifetime narrative remains unfinished. |
+| `manuscript/INDEX.md` | Ancient-era Part I and Eldar’s life are separate; completed chapters require one POV and at least 10,001 whitespace-separated words. | New POV scenes must remain separate and must not be called completed chapters below threshold. |
+| `ELDAR_GARAMOV_CANON.md`, `AGENTS.md` | Peak-human Eldar, non-supernatural setting, dependency-free runtime and strict canon rules. | Drama must come from stakes, uncertainty, choices and relationships, not canon violations. |
+
+## Strengths to preserve
+
+1. **Distinct voice foundations:** Aliya, Serella, Cassian, Cedric, Lucien, Odran, Kael and others already have different speech profiles and political goals.
+2. **Persistent social state:** directed relationships, episodic memories, semantic memories, archived exchanges, promises and grievances already exist.
+3. **Clear canon hierarchy:** biography, named adversaries and historical registers separate established facts from unresolved questions.
+4. **Institutional realism:** the Black Banner, Compact, treasury, granaries, frontier and civil/military authorities have material limits.
+5. **A protagonist with a substantive life record:** Eldar’s history includes family, formative betrayal, command, error and restitution, grief, marriage and public responsibilities.
+6. **Independent-character hooks:** Aliya’s Writ, Serella’s archive, Cassian’s compromise, Cedric’s command continuity and Odran’s evidence discipline already produce distinct dramatic possibilities.
+
+## Gaps to correct
+
+### 1. Profile detail is richer than dramatic execution
+Voice and personality fields describe how a character sounds or what they want. They do not consistently state the dramatic contradiction that makes a scene difficult. Principal characters now receive a structured guide covering verified anchors, tensions, independent aims, questions, voice rules and canon boundaries.
+
+### 2. Relationship metrics need narrative causes
+Trust, standing, deterrence, respect, loyalty, affection and resentment are not interchangeable. Every important change must trace to an event, the character’s own interpretation and a visible consequence. Two people may remember the same event differently.
+
+### 3. Agency must be distinct from player utility
+A character must not exist only to advise, praise, oppose or serve Eldar. Major characters need independent objectives consistent with canon. Agency must create meaningful choices without granting unsupported authority or resources.
+
+### 4. Dialogue needs subtext, not more vocabulary
+The existing voice profiles remain. The new layer governs thought patterns, omissions, uncertainty, disagreement, public/private register and what sits beneath the literal line. Catchphrases are not a substitute for personality.
+
+### 5. Manuscript and runtime must agree
+The same character cannot have one personality in prose, another in dossiers, a third in Story Cards and a fourth in generated dialogue. Public facts, private memory, secrets and authorial guidance must remain separate.
+
+### 6. The wider cast needs proportionate depth
+All 99 profiles need coverage. Principal characters receive full multi-stage arcs; major supporting characters receive personal history and consequential development; other cast members receive believable lives, priorities and distinct voices. Do not create 99 interchangeable mini-biographies.
+
+## Priority cast
+
+**Principal:** Eldar Garamov, Aliya Jamiyeva, Serella Garamov, Cassian Garamov, Cedric Ravenshield and Lucien Veyne.
+
+**Major:** Odran Voss, Aldwin Crowe, Kael Draven, Hadrik Stonehand, King Rovan III and Queen Isolde Valemont.
+
+**Major antagonistic/political:** Severic Nhal, Duke Roderic Vael and Emperor Darius Varkhan.
+
+**Major supporting:** Veyra Sorn and Harlan Wycliffe.
+
+Vane Garamov retains his dedicated persistent-NPC implementation and evidence ledger; a separate canon-bounded literary profile now attaches through his special NPC path without changing his memory or office boundaries. Do not assign him a new office, command or unsupported history.
+
+## Acceptance standard
+
+- Every major character has a distinct central tension and independent objective.
+- Every important relationship has a documented history, pressure points and plausible change conditions.
+- Dialogue reflects character values and knowledge, not only a voice label.
+- Consequential changes connect to events, evidence and visible aftermath.
+- Private facts remain private until a credible knowledge path exists.
+- No proposed development becomes canon until written and reconciled.
+- Literary guidance reaches dossiers, cognitive packets and offline dialogue.
+- All 99 characters remain discoverable and compatible with persistence.
+- Ancient-era Part I remains separate from Eldar’s lifetime narrative.
+- Completed chapters retain single-POV and 10,001-word minimum.
+
+## Initial implementation in this branch
+
+This branch adds `game/character-literary-canon.js`, attaches its profiles to NPC dossiers and cognitive dialogue packets, uses private-voice material in deterministic offline personal dialogue, and adds automated tests. The Arc Bible, Relationship Matrix and Voice Guide define the story work. Aliya’s first companion scene is deliberately marked as a development fragment, not a completed chapter.

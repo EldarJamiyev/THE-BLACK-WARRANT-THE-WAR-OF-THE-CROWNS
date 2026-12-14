@@ -58,3 +58,13 @@ The interlude gives clearer stages for the early household years, small duties, 
 ## Named adversaries
 
 - [../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md](../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md) — authoritative identity register for newly named perpetrators, principal opponents, operational aliases, commercial paymasters and unresolved cases. The names are also inserted into the relevant scenes of the main chronicle.
+
+## Companion-scene development
+
+- [The Weight of the Writ — Aliya Jamiyeva](./companion-scenes/aliya-the-weight-of-the-writ.md) — a third-person-limited Campaign Day 1 development fragment. It is **not** a completed chapter and must not be counted toward the 10,001-word threshold until expanded and continuity-reviewed.
+- [The Weight of a Record — Serella Garamov](./companion-scenes/serella-the-weight-of-record.md) — proposed Campaign Day 1 fragment about evidence, family memory and archival responsibility.
+- [The Names Beneath the Muster — Cedric Ravenshield](./companion-scenes/cedric-the-names-beneath-the-muster.md) — proposed Campaign Day 1 fragment about command, the finite Banner and the people behind the rolls.
+- [The Cost of a Bargain — Cassian Garamov](./companion-scenes/cassian-the-cost-of-a-bargain.md) — proposed Campaign Day 1 fragment about rationalization, coercive pressure and accountability, without adding new transactions or conspirators.
+- [The Shape of Uncertainty — Lucien Veyne](./companion-scenes/lucien-the-shape-of-uncertainty.md) — proposed Campaign Day 1 fragment about strategic reasoning, evidence and the limits of political prediction.
+
+Companion scenes are a workspace for character-centred development. Promote a scene into the completed manuscript sequence only after its POV, chronology, canon and minimum word-count gates pass.
