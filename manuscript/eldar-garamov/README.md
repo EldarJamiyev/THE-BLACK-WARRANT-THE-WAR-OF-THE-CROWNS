@@ -68,3 +68,10 @@ The interlude gives clearer stages for the early household years, small duties, 
 - [The Shape of Uncertainty — Lucien Veyne](./companion-scenes/lucien-the-shape-of-uncertainty.md) — proposed Campaign Day 1 fragment about strategic reasoning, evidence and the limits of political prediction.
 
 Companion scenes are a workspace for character-centred development. Promote a scene into the completed manuscript sequence only after its POV, chronology, canon and minimum word-count gates pass.
+
+## Campaign-era supporting cast
+
+- [The Crown in Pieces — Continental Court Character Arcs](./continental-court-character-arcs.md) — a campaign-era story guide for Isolde, Cassian, Master Severic Nhal and the Veiled Court, Roderic Vael, Cedric Ravenshield and Elsbeth of Goldmere.
+
+This is a supporting-cast reference, not a completed chapter or a claim that future campaign outcomes have already occurred. It preserves the Day 1 opening, the five competing claims, the four-of-seven Elector threshold, and the unresolved upper hierarchy of the Veiled Court.
+

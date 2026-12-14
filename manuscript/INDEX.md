@@ -7,7 +7,7 @@ This repository contains two deliberately separate narrative tracks. They must n
 ## Narrative tracks
 
 - **[Part I — The Straight Road Through Bone](./part-i/README.md):** the ancient-era Valedorn chronology. Its current 98 source installments are indexed with unique editorial IDs in the [source register](./part-i/CHAPTER-REGISTER.md), [architecture audit](./part-i/ARCHITECTURE-AUDIT.md) and [master outline](./part-i/MASTER-OUTLINE.md) and organized into candidate narrative movements in the [arc map](./part-i/ARCS.md).
-- **[Eldar Garamov: complete life](./eldar-garamov/README.md):** Eldar's lifetime narrative and canon requirements. This chronology is separate from the ancient-era Part I sequence.
+- **[Eldar Garamov: complete life](./eldar-garamov/README.md):** Eldar's lifetime narrative and canon requirements. This chronology is separate from the ancient-era Part I sequence. Its campaign-era supporting cast is documented in [The Crown in Pieces](./eldar-garamov/continental-court-character-arcs.md), a reference guide rather than a third chronology.
 
 ## Character development
 
