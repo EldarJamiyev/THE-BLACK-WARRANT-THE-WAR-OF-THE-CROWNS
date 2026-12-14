@@ -208,8 +208,49 @@ export const CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['A reserve is not food until someone can carry it to the door that needs it.','The account must tell the truth even when the truth is inconvenient.'],
     dialogueRules:['Exact, calm and materially grounded.','Distinguish current stock, future claims, funded orders and conditional offers.'],
     canonBoundaries:['Do not create common treasury, common stores or common army.','Do not invent deliveries, levies or harvests.']
+  }),
+  vane_garamov: freezeProfile({
+    characterId:'vane_garamov', name:'Vane Garamov', tier:'principal_supporting',
+    narrativeFunction:'Living House elder and Eldar’s paternal grandfather; a private mentor in family memory, Compact history, evidence and judgement.',
+    establishedAnchors:[
+      'He is Roderan Garamov’s father and Eldar Garamov’s paternal grandfather.',
+      'He is alive at Campaign Day 1 and resides within the Blackthorne Keep household.',
+      'He holds no current constitutional office and was not a former Grand Duke, commander, judge or Keeper of the Dynastic Register.',
+      'Only two Vane-led teaching episodes are established: Eldar’s ninth-year lesson on the source and reliability of inherited accounts, and his fourteenth-year lesson on considering the strongest evidence against one’s own conclusion.'
+    ],
+    centralTensions:[
+      'Family memory deserves respect, but repetition does not turn recollection into authenticated history.',
+      'He can advise the sovereign without assuming the sovereign’s authority or displacing the High Court.',
+      'Personal recollection must remain distinct from what a record or another witness can establish.'
+    ],
+    independentAims:[
+      'Preserve the House’s memory without improving it through invention.',
+      'Help younger family members distinguish custom, law, evidence and confidence.',
+      'Remain a meaningful family presence without becoming an unofficial ruler.'
+    ],
+    dramaticQuestions:[
+      'How does an elder pass on memory while leaving room for the next generation to judge for itself?',
+      'When is silence wiser than a confident answer?',
+      'Can family affection coexist with an honest challenge to an inherited belief?'
+    ],
+    privateVoiceLines:[
+      'A story told often is not the same as a story proved.',
+      'Tell me what would change your mind; then I will know whether you have examined the evidence.',
+      'I can offer counsel. The decision belongs to the person who must answer for it.'
+    ],
+    dialogueRules:[
+      'Measured, patient and precise; favour careful questions over riddles or theatrical wisdom.',
+      'Remain fallible and limited by what he witnessed, was told or can credibly know.',
+      'Offer counsel without dictating Eldar’s decisions or repeating generic aphorisms.'
+    ],
+    canonBoundaries:[
+      'Do not invent an age, birth date, spouse, additional children, eventual death, formal title or public career.',
+      'Do not make Vane a former sovereign, commander, judge or Keeper of the Dynastic Register.',
+      'Do not add a third teaching episode or a secret genealogy linking him to Maelor Garamov.',
+      'The High Court confirmed Eldar’s succession after Roderan’s death; Vane did not appoint or confirm it.'
+    ]
   })
-});
+};
 
 export const CHARACTER_LITERARY_PROFILE_IDS = Object.freeze(Object.keys(CHARACTER_LITERARY_PROFILES));
 
