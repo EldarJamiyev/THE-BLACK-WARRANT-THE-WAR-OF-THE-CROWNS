@@ -154,3 +154,27 @@ test('Crown Crisis Ledger exposes the existing Darius Varkhan three-stage diplom
   assert.match(html, /data-testid="aurevannis-chain-stage-3"/);
   assert.match(html, /Recorded decision:/);
 });
+
+
+test('Crown Crisis Ledger surfaces actual governance records for all 120 canonical settlements', () => {
+  const sim = new GameSimulation({ seed: 20261219 });
+  const model = buildCrownCrisisLedgerModel(sim);
+  assert.equal(model.regionalPressure.canonicalSeats, 120);
+  assert.ok(Array.isArray(model.regionalPressure.activeCrises));
+  assert.ok(Array.isArray(model.regionalPressure.strainedSettlements));
+  for (const crisis of model.regionalPressure.activeCrises) {
+    assert.ok(crisis.locationId);
+    assert.ok(crisis.locationName);
+    assert.ok(crisis.title);
+    assert.ok(Number.isFinite(crisis.severity));
+  }
+  for (const seat of model.regionalPressure.strainedSettlements) {
+    assert.ok(seat.id);
+    assert.ok(seat.name);
+    assert.ok(Number.isFinite(seat.avgInstitutionHealthPct));
+  }
+  const html = renderRoyalCourtDashboardHTML(sim, { courtTab: 'campaign' });
+  assert.match(html, /data-testid="campaign-regional-pressure"/);
+  assert.match(html, /120 canonical seats/);
+  assert.match(html, /data-action="focus-location"/);
+});

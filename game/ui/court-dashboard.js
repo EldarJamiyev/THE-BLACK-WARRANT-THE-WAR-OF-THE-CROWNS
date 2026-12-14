@@ -240,6 +240,32 @@ export function buildCrownCrisisLedgerModel(sim) {
           : []
       };
     });
+  const regionalPressure = governed.available ? {
+    canonicalSeats: Number(governed.totalCanonicalSeats || 0),
+    activeCrises: (governed.activeCrises || []).slice(0, 8).map(crisis => ({
+      id: String(crisis.id || ""),
+      locationId: String(crisis.locationId || ""),
+      locationName: String(crisis.locationName || crisis.locationId || ""),
+      title: String(crisis.title || crisis.type || "Recorded local crisis"),
+      severity: Number(crisis.severity || 0),
+      source: String(crisis.source || ""),
+      status: String(crisis.status || "active")
+    })),
+    strainedSettlements: (governed.strainedSettlements || []).slice(0, 8).map(settlement => ({
+      id: String(settlement.id || ""),
+      name: String(settlement.name || settlement.id || ""),
+      polityName: String(settlement.polityName || settlement.polityId || ""),
+      strainedInstitutions: Number(settlement.strainedInstitutions || 0),
+      avgInstitutionHealthPct: Number(settlement.avgInstitutionHealthPct || 0),
+      roadRepairPct: Number(settlement.roadRepairPct || 0),
+      outputEfficiencyPct: Number(settlement.outputEfficiencyPct || 0),
+      crisisCount: Number(settlement.crisisCount || 0)
+    }))
+  } : {
+    canonicalSeats: 0,
+    activeCrises: [],
+    strainedSettlements: []
+  };
   const ending = s.meta?.ending || null;
   const resolvedDecisions = (Array.isArray(s.eventEcosystem?.history) ? s.eventEcosystem.history : [])
     .filter(entry => entry && entry.status === "resolved" && entry.choiceId)
@@ -346,6 +372,7 @@ export function buildCrownCrisisLedgerModel(sim) {
     resolvedDecisions,
     autonomousHousehold,
     diplomaticSequence,
+    regionalPressure,
     currentEnding: ending ? String(ending.title || ending.id || "Ending recorded") : null
   };
 }
@@ -409,6 +436,36 @@ function renderCrownCrisisLedgerHTML(sim) {
     '</article>';
   }).join("");
 
+  const regionalCrisesHtml = model.regionalPressure.activeCrises.length
+    ? model.regionalPressure.activeCrises.map(crisis =>
+        '<div class="intel-row-item" data-testid="regional-crisis-' + esc(crisis.id || crisis.locationId) + '">' +
+          '<div class="intel-row-title"><strong>' + esc(crisis.title) + '</strong><span class="intel-meta-inline">Severity ' + crisis.severity + ' · ' + esc(crisis.status) + '</span></div>' +
+          '<div class="intel-row-sub">' + esc(crisis.source) + '</div>' +
+          '<button type="button" class="intel-link" data-action="focus-location" data-id="' + esc(crisis.locationId) + '">' + esc(crisis.locationName) + ' · Focus location</button>' +
+        '</div>'
+      ).join("")
+    : '<div class="intel-empty">No active local crisis is currently recorded by the governed-continent selector.</div>';
+
+  const strainedSeatsHtml = model.regionalPressure.strainedSettlements.length
+    ? model.regionalPressure.strainedSettlements.map(seat =>
+        '<div class="intel-row-item" data-testid="strained-settlement-' + esc(seat.id) + '">' +
+          '<div class="intel-row-title"><strong>' + esc(seat.name) + '</strong><span class="intel-meta-inline">' + esc(seat.polityName) + '</span></div>' +
+          '<div class="intel-row-sub">' + seat.strainedInstitutions + ' strained institution(s) · average institution health ' + seat.avgInstitutionHealthPct + '% · road repair ' + seat.roadRepairPct + '% · output efficiency ' + seat.outputEfficiencyPct + '%</div>' +
+          '<button type="button" class="intel-link" data-action="focus-location" data-id="' + esc(seat.id) + '">Focus settlement</button>' +
+        '</div>'
+      ).join("")
+    : '<div class="intel-empty">No settlement with strained institutions or an active crisis was returned by the governance selector.</div>';
+
+  const regionalPressureHtml =
+    '<details class="intel-collapsible" open data-testid="campaign-regional-pressure">' +
+      '<summary><span>Canonical Settlement Pressure</span><span class="intel-meta-inline">' + model.regionalPressure.canonicalSeats + ' canonical seats · ' + model.regionalPressure.activeCrises.length + ' surfaced crises</span></summary>' +
+      '<div class="intel-collapsible-body">' +
+        '<p class="intel-note">This panel reads the existing governed-continent state. It does not fabricate crisis records or add procedural locations.</p>' +
+        '<h3>Active local crises</h3>' + regionalCrisesHtml +
+        '<h3>Strained settlements</h3>' + strainedSeatsHtml +
+      '</div>' +
+    '</details>';
+
   const householdActionsHtml = model.autonomousHousehold.map(person => {
     const status = person.lastAction
       ? "Day " + person.lastActionDay + " · " + person.lastAction
@@ -441,6 +498,7 @@ function renderCrownCrisisLedgerHTML(sim) {
     '</div>' +
     '<p class="intel-note">Seven connected situation tracks, not seven mandatory missions. Status is calculated from the live simulation and existing evidence; this ledger does not invent quests, complete objectives, or preselect an ending.</p>' +
     trackHtml +
+    regionalPressureHtml +
     '<details class="intel-collapsible" open>' +
       '<summary><span>Aurevannis Customs Passage · Darius Varkhan</span><span class="intel-meta-inline">Existing three-stage diplomatic arc · ' + model.diplomaticSequence.filter(stage => stage.resolved).length + ' / 3 resolved</span></summary>' +
       '<div class="intel-collapsible-body">' + diplomaticSequenceHtml + '</div>' +
