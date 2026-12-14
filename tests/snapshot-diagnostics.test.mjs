@@ -19,6 +19,13 @@ function restore(snapshot) {
   return simulation;
 }
 
+function normalizedDailyBoundarySnapshot() {
+  const simulation = new GameSimulation({ seed: 424242 });
+  for (let hour = 0; hour < 18; hour++) simulation.stepHour();
+  const firstLoad = restore(JSON.parse(simulation.exportSnapshot()));
+  return JSON.parse(firstLoad.exportSnapshot());
+}
+
 function normalizedSnapshot() {
   // Apply actual schema hydration once so the fixture starts with a coherent
   // six-domain checkpoint pair in the same form used by a real loaded save.
@@ -69,6 +76,24 @@ test('Snapshot import repairs malformed/stale domain fingerprints and rebuilds a
     computeDailyChecksumFromDomainFingerprints(restored.state.meta.lastDomainFingerprints),
     restored.state.meta.lastDailyChecksum
   );
+});
+
+test('Snapshot import repairs a coherent-looking but stale domain set at the daily boundary', () => {
+  const snapshot = normalizedDailyBoundarySnapshot();
+  const staleDomains = {
+    ...snapshot.meta.lastDomainFingerprints,
+    economy: '0000000000000000'
+  };
+  snapshot.meta.lastDomainFingerprints = staleDomains;
+  // Keep the aggregate internally consistent to ensure the boundary-state
+  // comparison, rather than checksum-format validation, detects stale data.
+  snapshot.meta.lastDailyChecksum = computeDailyChecksumFromDomainFingerprints(staleDomains);
+
+  const restored = restore(snapshot);
+  const expected = computeAuthoritativeStateFingerprint(restored.state);
+  assert.equal(restored.state.clock.hour, 0);
+  assert.deepEqual(restored.state.meta.lastDomainFingerprints, expected.domains);
+  assert.equal(restored.state.meta.lastDailyChecksum, expected.checksum8);
 });
 
 test('Snapshot import reconstructs absent diagnostic metadata after migration and reconciliation', () => {
