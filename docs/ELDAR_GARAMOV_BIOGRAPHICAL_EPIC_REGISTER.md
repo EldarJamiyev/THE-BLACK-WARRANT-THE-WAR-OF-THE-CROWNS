@@ -464,3 +464,17 @@ The explicit authorial instruction to name previously unnamed perpetrators has b
 **Campaign identities:** Kharven Sorn (Frostwall raider commander); Ser Jorik Vale and Ser Bastian Rell (principal Culling ringleaders); “Veyr” and “Salk” (Widow's Notch field-command aliases); Teren Vask and Miraq Dorr (Greybridge saboteurs); Factor Osvan Pell and Factor Renna Vey (commercial paymasters); Vaust Renn (name used by the captured Confessor, not independently verified).
 
 The Unanswered Call recipient, Boy-Scout handlers, alleged poison conspirators, Widow's Notch sponsor and full affiliation, Sealed Granary riot instigator, and any other unsupported identity remain unresolved. Naming an actor does not prove allegations beyond the role expressly recorded.
+
+
+## 21. Campaign-era court character arcs — supporting cast integration
+
+The campaign-era supporting-cast guide is maintained in [The Crown in Pieces](../manuscript/eldar-garamov/continental-court-character-arcs.md). It expands the dramatic direction and dialogue identity of the following established characters without changing Eldar's fixed pre-campaign biography:
+
+- **Queen Isolde Valemont — identity, office and collapse:** her crisis is the tension between the woman and the public institution she has made her identity. Paranoia, cruelty and self-destructive schemes must develop through consequential choices; her political fall is not a secret-lineage reveal or a predetermined death.
+- **Cassian Garamov — affection, secrecy and self-destruction:** preserve his genuine early family bond with Eldar while giving his later Veiled Court collusion a psychologically credible progression through paranoia, leverage and escalating responsibility.
+- **Master Severic Nhal and the Veiled Court — personal agency and compartmentalization:** Nhal remains an Ashen High Inquisitor and a named Veiled operative. The Court's upper hierarchy and patrons remain unresolved; Nhal must not become an omniscient spokesperson for a faceless network.
+- **Duke Roderic Vael — contested law and centralization:** portray his uncompromising justice, dry wit and willingness to sacrifice his own position for what he believes is his legal right. His conviction is not proof that the claim is lawful.
+- **Cedric Ravenshield — command, humour and disciplined defiance:** add stubborn humour and field judgement without changing his trusted second-in-command role or turning battlefield resistance into mutiny. He is distinct from Cedric Ashbourne.
+- **Countess Elsbeth of Goldmere — theatrical pragmatism:** sharpen her tongue and scene presence while grounding every bargain in grain, convoy security, road access and her recorded Electoral leverage.
+
+These are authorial arc directions for the future campaign narrative, not completed historical events. The campaign opening remains Campaign Day 1 at Blackthorne Keep; the succession, Electoral result and each character's final outcome remain unresolved. The guide also records identity collision controls: Duke Roderic Vael is distinct from Lord Roderic Vale, and Cedric Ravenshield is distinct from Lord Paramount Cedric Ashbourne.
