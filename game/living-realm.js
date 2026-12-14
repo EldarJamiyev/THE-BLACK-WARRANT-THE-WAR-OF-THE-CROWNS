@@ -7238,6 +7238,33 @@ function fnv1a32Hex(str, seed = 0x811c9dc5) {
   return hash.toString(16).padStart(8, '0');
 }
 
+const DAILY_FINGERPRINT_DOMAIN_KEYS = Object.freeze([
+  'campaign',
+  'economy',
+  'military',
+  'politics',
+  'livingRealm',
+  'npcMemories'
+]);
+
+/**
+ * Rebuild the daily aggregate checksum from its stored per-domain checkpoint hashes.
+ * A save may be taken hours after the last daily boundary, so this must not be
+ * compared to a fresh fingerprint of the later live state.
+ */
+export function computeDailyChecksumFromDomainFingerprints(domains) {
+  if (!domains || typeof domains !== 'object' || Array.isArray(domains)) return null;
+  const keys = Object.keys(domains);
+  if (keys.length !== DAILY_FINGERPRINT_DOMAIN_KEYS.length
+      || !DAILY_FINGERPRINT_DOMAIN_KEYS.every(key =>
+        Object.prototype.hasOwnProperty.call(domains, key)
+        && /^[0-9a-f]{16}$/i.test(String(domains[key]))
+      )) return null;
+
+  const composite = DAILY_FINGERPRINT_DOMAIN_KEYS.map(key => domains[key]).join('|');
+  return fnv1a32Hex(composite);
+}
+
 function fnv1a64Hex(str) {
   const hi = fnv1a32Hex(str, 0x811c9dc5);
   const lo = fnv1a32Hex(str, 0x9e3779b1);

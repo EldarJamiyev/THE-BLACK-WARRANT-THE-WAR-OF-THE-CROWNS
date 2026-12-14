@@ -98,6 +98,7 @@ import {
   validateSimulationInvariants,
   computeDailyStateChecksum,
   computeAuthoritativeStateFingerprint,
+  computeDailyChecksumFromDomainFingerprints,
   updateIntelligenceSightings,
   resolveIntelligenceAnomaly,
   createInitialCassianInquiryState,
@@ -3257,12 +3258,25 @@ export class GameSimulation {
       updateIntelligenceSightings(this.state, this.graph);
     }
     const loadedFp = computeAuthoritativeStateFingerprint(this.state);
-    if (!this.state.meta.lastDailyChecksum) {
-      this.state.meta.lastDailyChecksum = loadedFp.checksum8;
-    }
-    if (!this.state.meta.lastDomainFingerprints) {
+
+    // The daily checksum describes the last completed daily boundary, not
+    // necessarily the later live state at save time. Validate the stored
+    // checksum against its six stored domain hashes before deciding to repair.
+    const storedDomains = this.state.meta.lastDomainFingerprints;
+    const storedChecksum = this.state.meta.lastDailyChecksum;
+    const storedDomainChecksum = computeDailyChecksumFromDomainFingerprints(storedDomains);
+
+    if (storedDomainChecksum === null) {
+      // Missing, malformed, incomplete or invalid domain metadata: rebuild a
+      // coherent checkpoint set from the now-hydrated state.
       this.state.meta.lastDomainFingerprints = loadedFp.domains;
+      this.state.meta.lastDailyChecksum = loadedFp.checksum8;
+    } else if (!/^[0-9a-f]{8}$/i.test(String(storedChecksum || ''))
+        || storedChecksum !== storedDomainChecksum) {
+      // Domain hashes are well-formed; repair only their stale aggregate checksum.
+      this.state.meta.lastDailyChecksum = storedDomainChecksum;
     }
+
     this.state.meta.lastInvariantStatus = this.validateInvariants();
 
     this.markDirty(DIRTY_ALL);
