@@ -67,7 +67,7 @@ All 99 profiles need coverage. Principal characters receive full multi-stage arc
 
 **Major supporting:** Veyra Sorn and Harlan Wycliffe.
 
-Vane Garamov remains governed by his dedicated persistent-NPC specification and must not be assigned a new office, command or unsupported history.
+Vane Garamov retains his dedicated persistent-NPC implementation and evidence ledger; a separate canon-bounded literary profile now attaches through his special NPC path without changing his memory or office boundaries. Do not assign him a new office, command or unsupported history.
 
 ## Acceptance standard
 
