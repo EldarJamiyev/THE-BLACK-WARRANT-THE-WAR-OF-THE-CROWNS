@@ -133,8 +133,9 @@ Cassian believes political outcomes are shaped by incentives, access, informatio
 5. Give him a private motive that is understandable without automatically excusing his methods.
 6. Put him in a scene with Serella where family memory is stronger than either character's public mask.
 7. Let him disagree with Eldar on method while recognizing the constitutional and moral limits of House authority.
+8. Dramatize the documented Severic Nhal contact chain accurately: merchant-factor letters, assurances of protecting the bloodline, requests for schedules, household moods and grain-import timings, and Cassian's self-justification that he is protecting the family from Eldar's uncompromising stance. Do not invent a further handler, a new disclosure, an exposed identity or a final outcome.
 
-Cassian must not become a copy of Littlefinger or Varys. His distinctiveness comes from being a Garamov cousin with access to the Veiled Court, a family stake and a particular theory of leverage. Do not prewrite a betrayal or decide his ultimate loyalty in this document.
+Cassian must not become a copy of Littlefinger or Varys. His distinctiveness comes from being a Garamov cousin whose already-canonical compromise grows from fear for the bloodline, political calculation and the desire to retain influence. His motives may be understandable without being exculpatory. Preserve the limits of what Serella, Aliya, Eldar and other characters actually know about his conduct at each point.
 
 ## 5. Roderan and Elira — The two educations
 
