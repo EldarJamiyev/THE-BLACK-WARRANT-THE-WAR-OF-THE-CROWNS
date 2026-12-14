@@ -19,6 +19,10 @@ This repository contains two deliberately separate narrative tracks. They must n
 
 These files are authoring frameworks and development targets, not automatic canon amendments or claims that the planned scenes have already been written.
 
+## Completed character chapters
+
+- **[Character chapter register](./character-development/chapters/README.md):** independent viewpoint chapters with verified word counts and continuity notes.
+
 ## Structural rules
 
 - Preserve all existing source text and historical revisions.
