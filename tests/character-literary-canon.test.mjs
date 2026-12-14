@@ -75,3 +75,17 @@ test('character dossier renders the selected character literary tensions and ind
   const cassianProfile = getCharacterLiteraryProfile('cassian_garamov');
   assert.ok(!html.includes(cassianProfile.narrativeFunction), 'The dossier must render only the selected character’s literary profile');
 });
+
+test('Vane literary profile respects the two established lessons and non-office role', () => {
+  const vane = getCharacterLiteraryProfile('vane_garamov');
+  assert.equal(vane.characterId, 'vane_garamov');
+  assert.ok(vane.establishedAnchors.some(line => /ninth-year lesson/.test(line)));
+  assert.ok(vane.establishedAnchors.some(line => /fourteenth-year lesson/.test(line)));
+  assert.ok(vane.canonBoundaries.some(line => /former sovereign, commander, judge/.test(line)));
+  assert.ok(vane.canonBoundaries.some(line => /third teaching episode/.test(line)));
+
+  const sim = new GameSimulation({ seed: 20261217 });
+  const brain = new CognitiveNPCBrain(sim.state);
+  const liveVane = brain.getCharacter('vane_garamov');
+  assert.equal(liveVane.literaryProfile.characterId, 'vane_garamov');
+});
