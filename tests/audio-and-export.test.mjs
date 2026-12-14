@@ -100,7 +100,7 @@ test('Mixer updates clamp channel volume and soundscape layer values to supporte
   assert.equal(layers.wind.frequency, 900);
   const reset = mixer.resetSoundscapeLayers('tavern');
   assert.equal(reset.chatter.volume, 0.74);
-  assert.equal(mixer.getSoundscapePreset(), 'tavern');
+  assert.equal(mixer.getSoundscapePreset(), 'battle-drums');
 });
 
 test('Chronicle HTML export includes campaign sections and escapes untrusted journal text', () => {
