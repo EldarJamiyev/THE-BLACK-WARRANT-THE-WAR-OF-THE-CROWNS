@@ -96,7 +96,7 @@ export function buildSovereignBriefingCards(sim) {
       recommendation: 'Confront the suspect privately or place the cipher channel under surveillance in the Espionage drawer.',
       actionLabel: 'Inspect Cipher Desk →',
       actionType: 'open-drawer',
-      actionTarget: 'espionage'
+      actionTarget: 'intrigue'
     });
   }
 
