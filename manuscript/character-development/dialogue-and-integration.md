@@ -1,0 +1,144 @@
+# Character Voice, Psychology and Runtime Integration Standard
+
+## 1. Voice is a pattern of attention
+
+A distinctive voice is not a list of catchphrases. It is what a person notices, the questions they ask, what they omit, how they argue, how they handle uncertainty and what they believe words can accomplish.
+
+Build a voice card for every principal character:
+
+- preferred level of formality;
+- sentence length and rhythm under calm conditions;
+- speech changes under pressure;
+- favourite kinds of evidence;
+- subjects the person avoids;
+- use of humour, irony and silence;
+- how the person asks for help;
+- how the person refuses;
+- how the person speaks to equals, subordinates, family and adversaries;
+- phrases or verbal habits to avoid because they sound like another character.
+
+### Initial voice direction
+
+| Character | Attention pattern | Speech behaviour to develop |
+|---|---|---|
+| Eldar | Evidence, duty, people affected, lawful authority, practical consequence | Precise and restrained; asks focused questions; does not need to proclaim his own virtue |
+| Aliya | Human cost, civil obligations, accounts, delivery and fairness | Clear, composed and practical; firm without borrowing Eldar's command voice |
+| Serella | Provenance, precedent, continuity, wording and institutional memory | Deliberate and exact; can expose an assumption by asking for its source |
+| Cassian | Incentives, access, timing, leverage, motive and what remains unsaid | Persuasive and layered; tests reactions without turning every line into a riddle |
+| Cedric | Readiness, chain of command, risk, equipment and the people who must execute an order | Direct, operational and candid; explains the cost of an impractical instruction |
+| Rovan III | Northern security, constitutional obligations, winter and the interests of his realm | Royal but pragmatic; speaks as a ruler who must answer to institutions and people |
+| Isolde | Continuity, recognition, public confidence and the capital's administrative reality | Controlled and politically aware; distinguishes possession of an office from legitimacy |
+| Edric | Inheritance, evidence, duty and the meaning of his father's will | Personal and questioning; does not speak only in the voice of his supporters |
+| Roderic Vael | Order, security, command and the consequences of delay | Decisive and forceful; his argument must remain intelligible even when rejected |
+| Maerwynn Solmere | Records, history, authentication and the difference between precedent and entitlement | Patient and exact; lets a document's wording do work before making a claim |
+| Darius Varkhan | Administrative capacity, infrastructure, military preparation and control | Analytical and controlled; treats systems as instruments with human consequences |
+| Arslan Temur | Water, movement, remounts, route knowledge and reciprocal obligation | Direct and culturally grounded; avoid generic “steppe warrior” phrases |
+| Yseld Avarenne | Coordination, mountain institutions, diplomacy and regional consent | Measured and diplomatic without becoming vague |
+| Talia Ordel | River operations, convoy movement, cargo, tolls and downstream effects | Concrete and operational; turns abstractions into delivery questions |
+| Ysra Hald | Navigation, sea lanes, crew readiness, island obligations and maritime leverage | Confident and practical; avoid reducing her to a pirate stereotype |
+
+These are starting directions. Final voice cards must be based on actual scenes and checked against each character's education, region, class, office and personal history.
+
+## 2. Dialogue must contain action
+
+A dialogue scene should do more than exchange information. At least one of the following should change during it:
+
+- the speaker's understanding;
+- the listener's understanding;
+- a relationship;
+- a decision;
+- a promise;
+- a boundary;
+- a political commitment;
+- the distribution of risk;
+- the information available to one side.
+
+Use subtext where the character has a reason not to say something directly. Do not make every exchange cryptic. People who trust one another can speak plainly. People under time pressure may skip ceremony. A courtier may be indirect because access and status matter. A commander may be blunt because an unclear order can cost lives.
+
+### Dialogue failure modes to remove
+
+- Every character sounding like the author.
+- Every character speaking in polished maxims.
+- Repeating the same exposition in multiple conversations.
+- Explaining a character's intelligence after they have already demonstrated it.
+- Confusing rudeness with strength or silence with depth.
+- Making political dialogue a sequence of convenient threats.
+- Giving a character knowledge they could not have acquired.
+- Letting dialogue override the legal authority of a character's office.
+
+## 3. Psychological depth without arbitrary flaws
+
+A psychologically rich character does not need a randomly assigned trauma or secret vice. Their psychology should be causally related to experience and current obligations.
+
+For each principal character, distinguish:
+- **need:** what would make their life or worldview more secure;
+- **want:** what they are actively pursuing;
+- **fear:** what they anticipate losing;
+- **belief:** what they think is true about people or institutions;
+- **blind spot:** what their belief makes difficult to see;
+- **boundary:** what they will not do;
+- **pressure:** what could test that boundary;
+- **defence:** how they protect themselves emotionally or politically;
+- **cost:** what their habitual method makes harder;
+- **change:** what could revise their understanding.
+
+These fields are authoring questions, not mandatory defects. Do not use a blind spot to lower Eldar's canonical intelligence. For Eldar, tension can arise from a correct analysis that still leaves competing duties, finite time or irreversible consequences.
+
+## 4. NPC memory and dialogue-context contract
+
+When the literary material is approved, game integration must preserve these distinctions:
+
+1. **Biographical canon:** stable facts about identity, chronology, family, education, offices and documented incidents.
+2. **Personal memory:** events the NPC personally witnessed, experienced or was credibly told.
+3. **Current belief:** the NPC's interpretation, which may be incomplete or mistaken.
+4. **Rumour:** information with uncertain provenance; never silently promote it to fact.
+5. **Current objective:** what the character wants now, separate from historical biography.
+6. **Relationship state:** trust, obligation, affection, conflict and boundaries grounded in prior interactions.
+7. **Speech style:** the voice rules supported by authored dialogue.
+8. **Knowledge boundary:** what the character could know at the current date, place and information state.
+
+Do not stuff entire biographies into every prompt. Retrieve only relevant, authorized context for the current character, scene, topic and remembered events. Preserve the existing prompt architecture and offline fallback. A live AI provider must not be able to rewrite canon, manufacture a historical event or grant an NPC knowledge they do not possess.
+
+## 5. Runtime integration order
+
+Do not change gameplay statistics merely to represent literary depth. Integrate in this order:
+
+1. Reconcile character identity, title, office, family and chronology across authoritative sources.
+2. Add structured literary references or compact context records only where the current architecture can consume them.
+3. Connect personal-memory retrieval to actual witnessed or reported events.
+4. Add voice guidance to dialogue context without replacing deterministic offline behaviour.
+5. Update archive dossiers to distinguish confirmed biography, current role, personal viewpoint and rumour.
+6. Add regression tests for knowledge limits, stable identity, relationship links and canon-preserving dialogue.
+7. Verify save/load and export parity if new persistent relationship or memory fields are introduced.
+
+Potential touchpoints in the existing project include `game/canon-data.js`, `game/political-registry.js`, `game/npc-brain.js`, `game/gemini-bridge.js`, the archive dossier components and relevant tests. These are inspection targets, not permission to redesign the runtime.
+
+## 6. Comparative evaluation protocol
+
+Use the 100-point framework in this directory. For each comparison with a major Westeros character, write a short evidence sheet:
+
+- the comparable craft dimension;
+- the exact Black Warrant scenes that demonstrate it;
+- the comparable Westeros scenes or source version being assessed;
+- what each character does especially well;
+- where the evidence is incomplete;
+- a conclusion limited to the dimension actually compared.
+
+Distinguish book canon from television adaptation. Do not mix different versions without labeling them. A duel winner is not automatically the better-written character. A political victory is not proof of psychological depth. A higher score is meaningful only when the underlying scenes justify it.
+
+## 7. Testable editorial checks
+
+A future validator or editorial test should be able to detect:
+
+- missing character IDs and broken manuscript links;
+- duplicate or conflicting identity records;
+- age, location, office and family contradictions;
+- ancient-era files containing Eldar-lifetime events;
+- unapproved changes to fixed casualty or injury records;
+- private events disclosed to characters without a plausible route;
+- a runtime persona that contradicts binding canon;
+- dialogue context that labels rumours as confirmed facts;
+- a chapter below the 10,001-word minimum;
+- a finished chapter with multiple controlling viewpoints.
+
+Automated checks can prove structure, references and declared data invariants. They cannot prove emotional impact, literary originality or a character's depth. Those require a scene-level human editorial review with citations to the actual manuscript.

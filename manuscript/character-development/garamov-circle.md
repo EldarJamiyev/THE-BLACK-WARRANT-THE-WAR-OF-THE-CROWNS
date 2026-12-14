@@ -1,0 +1,181 @@
+# Garamov Family and Black Banner — Character Development Atlas
+
+**Scope:** Eldar Garamov, Aliya Jamiyeva, Serella Garamov, Cassian Garamov, Roderan Garamov, Elira Garamov and the recurring Black Banner circle.
+
+This is a scene-development atlas, not a new canon biography. It separates fixed facts from literary questions and proposed scene work. A proposed emotional beat becomes story canon only when drafted in the appropriate lifetime period and checked against the binding sources.
+
+## 1. Eldar Garamov — The Black Warrant
+
+### Fixed identity
+
+Eldar is the sovereign Grand Duke of House Garamov and the Garamov Domain, the sworn head of the Black Banner, and the setting's singular absolute peak-human. His canonical virtues and capabilities are not a balancing dial. His extraordinary presence must be earned in prose through what he notices, how accurately he judges, how deliberately he acts, how others respond to witnessed conduct and what consequences follow.
+
+He is not omniscient. He can be given incomplete, delayed, contradictory or misleading evidence; his response must then demonstrate exceptional reasoning within those limits. He can be injured, grieve, accept responsibility and face material constraints without his canonical attributes being downgraded.
+
+### Dramatic engine
+
+Eldar's deepest narrative question is not whether he can defeat an opponent. It is how a person of exceptional capacity carries obligations that cannot all be satisfied at once, while remaining faithful to honour and to the people whose lives depend on his decisions.
+
+Build pressure from four recurring fronts:
+
+- **The public obligation:** law, sovereignty, security, food, roads, courts, wages, winter readiness and the safety of the Domain.
+- **The private obligation:** family, affection, grief, friendship, trust and the people who know him outside his title.
+- **The moral obligation:** evidence, proportionality, mercy, accountability and refusing to make another person pay for his pride.
+- **The strategic obligation:** finite time, finite information, geography, logistics and adversaries whose choices remain their own.
+
+These pressures should collide in specific scenes. Do not manufacture a flaw in Eldar's intelligence, honour or physical ability to create tension.
+
+### Chronological spine and required dramatic treatment
+
+| Anchor | Fixed event | Literary work required |
+|---|---|---|
+| Childhood | Raised by Roderan and Elira at Blackthorne Keep; Serella is four years older; Cassian is his cousin | Show ordinary household life, education, affection, discipline and the beginning of civic awareness without inventing a birth emergency or exact birth date |
+| Age 12 | Frostgate Watershed inspection with Roderan; Elira's civic teaching | Dramatize what Eldar observes about gateworks, stores, boots, petitions and the people behind the ledgers |
+| Ages 15–17 | Trusted Friend, Mentor's Betrayal, Stolen Achievement | Preserve the named perpetrators and exact limits in the adversary register; dramatize evidence, restraint and the long effect on trust without turning him into a paranoid or cynical caricature |
+| Age 18 | Frostgate Relief: 30 escorts; 42 miners/travellers rescued in 14 hours; 2 escorts killed and 7 wounded | Make command a human responsibility: preparation, decision points, rescue work, losses and the inquiry that follows |
+| Age 19 | Loyalty Test | Show the choice to protect the private secret despite betrayal; do not reward restraint with a convenient reconciliation |
+| Age 20 | Roderan's death, succession confirmed by High Court, false accusation disproved by records | Explore grief alongside immediate administration; preserve the evidence and limits on the administrator's fate |
+| Ages 21–22 | Lost Brotherhood turns against him; age-22 family sacrifice for Lord Corvin Garamov | Keep the Lost Brotherhood distinct from the Black Banner; the family crisis remains unspecified |
+| Early twenties onward | Black Banner founded with roughly 600 experienced volunteers, growing over a decade to 1,000 sworn | Show recruitment standards, oath, doctrine, company culture, training and the human relationships behind institutional cohesion |
+| Age 24 | Widow's Notch: right shoulder-lames wound; 11 Bannermen killed; 22 wounded; 14 Wardens rescued | Show the tactical problem, command decision, physical cost, recovery and effects on the survivors without changing the figures |
+| Age 26 | Thaw-weakened crossing misjudged using the best survey then available; recovery, public review, restitution; one person refuses reconciliation | This is a key accountability story. Do not blame a saboteur or make the harmed person forgive him |
+| Age 27 | Elira dies after prolonged fever/lung sickness; Unanswered Call remains unresolved | Write grief without converting uncertainty into accusation or poisoning |
+| Age 28 | Four-day Greybridge operation; 3 cracked ribs freeing a pinned sapper; 4 killed and 9 wounded | Make bridge security and reconstruction a human choice, not a victory montage |
+| Age 31 | Marriage to Aliya; Standing Regency Writ and Command Continuity Charter | Preserve consent, independent identity, distinct civil and military authority, trust and the private life of a sovereign |
+| Age 32 | Campaign Day 1, Late Autumn 06:00, Blackthorne Keep, before physical confirmation of Aldric III's death | Preserve the opening knowledge boundary; no premature courier or Great Gathering scene |
+
+### Voice and presence
+
+Eldar's speech should be precise, deliberate and proportionate. He does not need to announce his honour. He gives reasons, asks exact questions, distinguishes allegation from proof and makes the consequences of an order clear. Use silence when a response would be performative or when the scene belongs to another person's agency.
+
+Do not make every line a maxim. His private speech may be warmer, more economical, humorous or vulnerable than formal court speech, provided it remains consistent with the established person and scene.
+
+### Required relationships
+
+- **Roderan:** practical instruction in frontier readiness, logistics and sovereignty; show care through work and standards, not only admiration.
+- **Elira:** petitions, household law, accounts and relief obligations; her teaching should continue to inform decisions after her death.
+- **Serella:** sibling memory, dynastic responsibility and the right to disagree without manufactured betrayal.
+- **Cassian:** family familiarity alongside different methods of political reasoning; trust remains a developed question, not a prewritten treason.
+- **Aliya:** love and sovereign partnership between independent adults; neither spouse exists to validate the other.
+- **Cedric:** commander-to-commander trust, operational candour and the burden of continuity.
+- **Black Banner members:** individual histories and distinct reasons for keeping the oath.
+
+## 2. Aliya Jamiyeva — Grand Duchess and First Civil Regent
+
+### Fixed identity and responsibilities
+
+Aliya is Eldar's wife, retains her own name and independent judgement, and holds civil-regency authority under the Standing Regency Writ on its defined conditions. Her remit is not a military command substitute. Runtime canon connects her to civil ledgers, winter granary contracts and household continuity.
+
+Her earlier family genealogy, exact age, birth chronology and private formative incidents are not established by the sources inspected for this atlas. Do not invent them as settled facts. Develop them as deliberate new canon only after a continuity decision and source update.
+
+### Dramatic engine
+
+Aliya's story asks what it means to exercise authority responsibly when the public sees a title but the work consists of people, accounts, promises, shortages and imperfect institutions.
+
+Her independence must be visible in action:
+
+- she makes decisions within her lawful remit without waiting to be emotionally validated by Eldar;
+- she can disagree with Eldar and explain the evidence behind her position;
+- she understands that a civil decision has human consequences beyond its ledger entry;
+- she has relationships, interests and standards not reducible to marriage;
+- she can be correct, mistaken or uncertain without being framed as a proxy for the author.
+
+### Scene agenda
+
+1. **The ledger as a human record:** establish how she reads a household or granary account and asks what the numbers conceal about labour, delivery, waste, debt or access.
+2. **A petition with no painless answer:** create a documented, canon-compatible civil problem in which two legitimate claims compete. Define the problem and its consequences before deciding the outcome; do not silently alter starting grain, treasury or settlement baselines.
+3. **The Regency Writ in practice:** show the exact distinction between civil authority and military command. Do not grant her powers the writ does not contain.
+4. **Marriage without erasure:** use private conversation to show affection, disagreement, humour, confidence and the difference between the sovereign public role and the marriage.
+5. **The cost of an order:** carry a civil decision into later scenes through named people and institutional records.
+6. **A relationship of her own:** develop a meaningful bond with a household member, officer, official or resident only after the person's identity and chronology are established. Do not create a convenient confidante solely to deliver exposition.
+
+### Voice
+
+Aliya's speech should be attentive to consequences and practical particulars. She listens for missing costs, hidden assumptions and who bears the burden. Her calm should not mean passivity; her authority should not be written as imitation of Eldar's.
+
+## 3. Serella Garamov — Keeper of the Dynastic Register
+
+### Fixed identity
+
+Serella is Eldar's elder sister, four years older, and serves as Keeper of the Dynastic Register and House Adviser. She maintains authenticated Compact copies and chairs the Regency Council under the established registry. Her personality data currently gives her high ambition, cynicism and vigilance; those dimensions should be rendered as specific habits and history, not flattened into distrust.
+
+### Dramatic engine
+
+Serella understands continuity as a living obligation. A record can preserve justice, but it can also be used selectively. A succession rule can protect a house, but it can also become a weapon in a family dispute. Her work is to preserve the difference.
+
+### Scene agenda
+
+1. Childhood scenes showing how she and Eldar learned differently in the same household.
+2. A scene where she detects a discrepancy in a record and must distinguish error, negligence, ambiguity and deliberate alteration.
+3. A council scene where she states a position Eldar does not initially share and argues from documents and precedent.
+4. A scene with Aliya in which both women exercise their own authority rather than competing over the same role.
+5. A private scene with Cassian in which their family history complicates her assessment of his political contacts.
+6. An aftermath scene in which a correct record protects someone who may not like Serella personally.
+
+Do not assign Serella an unsupported betrayal, secret conspiracy or automatic hostility to Aliya. Her complexity should arise from judgement, duty, family memory and independent ambition.
+
+## 4. Cassian Garamov — The Envoy with Veiled Court Ties
+
+### Fixed identity
+
+Cassian is Eldar's cousin. Before the campaign opening, he is already compromised by Master Severic Nhal, a Veiled Court intermediary who approaches through merchant-factors and obtains household schedules, household moods and grain-import timings under the pretext of protecting House Garamov. The original pre-war manuscript establishes this compromise. Cassian's character record depicts him as ambitious, cynical and socially calculating; these traits must be dramatized through his rationalizations and choices rather than used as a generic villain template.
+
+### Dramatic engine
+
+Cassian believes political outcomes are shaped by incentives, access, information and leverage. His story must test both the power and limits of that belief. He should sometimes identify a real danger others have missed; he should also encounter the human and institutional costs of treating every relationship as a transaction.
+
+### Scene agenda
+
+1. Establish the family history that makes his proximity to Eldar and Serella meaningful; do not invent unsupported parentage.
+2. Show how he verifies a rumour before deciding whether it is useful.
+3. Show an intelligence success that saves time, money or lives through a credible information chain.
+4. Show a political calculation that creates a cost he did not fully price.
+5. Give him a private motive that is understandable without automatically excusing his methods.
+6. Put him in a scene with Serella where family memory is stronger than either character's public mask.
+7. Let him disagree with Eldar on method while recognizing the constitutional and moral limits of House authority.
+8. Dramatize the documented Severic Nhal contact chain accurately: merchant-factor letters, assurances of protecting the bloodline, requests for schedules, household moods and grain-import timings, and Cassian's self-justification that he is protecting the family from Eldar's uncompromising stance. Do not invent a further handler, a new disclosure, an exposed identity or a final outcome.
+
+Cassian must not become a copy of Littlefinger or Varys. His distinctiveness comes from being a Garamov cousin whose already-canonical compromise grows from fear for the bloodline, political calculation and the desire to retain influence. His motives may be understandable without being exculpatory. Preserve the limits of what Serella, Aliya, Eldar and other characters actually know about his conduct at each point.
+
+## 5. Roderan and Elira — The two educations
+
+Roderan's recorded teaching concerns frontier inspections, fortification readiness, winter logistics, stores, route discipline and the practical burdens of sovereignty. Elira's teaching concerns petitions, household law, accounts, relief obligations and the duty to hear ordinary residents.
+
+Do not turn them into one composite ideal parent. Their different disciplines should leave different traces in Eldar, Serella and the household.
+
+- Roderan scenes should show how a physical system works, what fails when it is neglected and how a ruler becomes accountable for maintenance.
+- Elira scenes should show how a rule or account reaches a household, a petitioner or a person with little leverage.
+- Family scenes should contain ordinary time: meals, interruption, study, weather, work, correction, affection and moments that are not historic.
+- Their deaths remain exactly where canon places them. No new death, secret crime or medical explanation is authorized here.
+
+## 6. Black Banner — Brotherhood as lived community
+
+The Black Banner is a finite, elite human brotherhood of 1,000 sworn members. Five companies have 160 billets each; 800 are field billets and 200 form the central cadre. Readiness is 420 within 24 hours, 650 within 72 hours and 800 within seven days. Cedric holds operational second command. These figures are institutional constraints, not decorations.
+
+### Character mandates
+
+| Character | Established role | Narrative mandate |
+|---|---|---|
+| Cedric Ravenshield | Second of the Black Banner | Show how he maintains readiness, gives difficult operational advice, protects the oath and bears responsibility for the people under his command |
+| Hadrik Stonehand | Master craftsman; maker of practice swords, Nightfall and armour | Give his craft a technical and human life: material selection, repair, fit, failure analysis, apprenticeship and the relationships attached to objects |
+| Lucien Veyne | Garamov household / Banner-linked senior character | Establish his exact offices and scenes from the authoritative character registry before expanding; make institutional knowledge specific |
+| Odran Voss | House Garamov senior character | Show the domain or command function he is actually assigned, not a generic “grim officer” role |
+| Kael Draven | Black Banner member under Cedric's patronage | Give him an individual professional method and relationships beyond obedience |
+| Aldwin Crowe | Black Banner member under Cedric's patronage | Develop his own voice, judgment and social presence; do not duplicate Kael |
+| Seraphine Ashford | Black Banner member | Give her specific expertise, relationships and consequential decisions without making gender itself her entire conflict |
+
+### Brotherhood scene bank
+
+- A meal after a long watch, where members speak differently from how they report to command.
+- A training correction that reveals professional pride without humiliating a less experienced member.
+- A readiness review where the roster exposes an actual trade-off between rest, horses, fodder, equipment and deployment.
+- A casualty or injury aftermath that follows established incident facts and does not add unapproved losses.
+- A disagreement over an order in which dissent is heard through the correct chain of command.
+- A repair scene in Hadrik's workshop where equipment history carries memory without becoming mystical.
+- A veteran explaining a doctrine to a recruit through an example, not a speech about legendary superiority.
+
+Do not fabricate a Banner betrayal to create internal conflict. Honest disagreement, fear, exhaustion, competing professional judgments, grief, command responsibility and the strain of finite readiness provide more credible material.
+
+## Required outcome
+
+The Garamov circle must read as a family and brotherhood of distinct people who share history but not identical minds. Every major relationship needs its own language, memories, boundaries and consequences. Their loyalty should be meaningful because it is chosen and tested through ordinary conduct, not because every character is written to admire Eldar.

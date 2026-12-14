@@ -9,6 +9,20 @@ This repository contains two deliberately separate narrative tracks. They must n
 - **[Part I — The Straight Road Through Bone](./part-i/README.md):** the ancient-era Valedorn chronology. Its current 98 source installments are indexed with unique editorial IDs in the [source register](./part-i/CHAPTER-REGISTER.md), [architecture audit](./part-i/ARCHITECTURE-AUDIT.md) and [master outline](./part-i/MASTER-OUTLINE.md) and organized into candidate narrative movements in the [arc map](./part-i/ARCS.md).
 - **[Eldar Garamov: complete life](./eldar-garamov/README.md):** Eldar's lifetime narrative and canon requirements. This chronology is separate from the ancient-era Part I sequence.
 
+## Character development
+
+- **[Character Excellence Programme](./character-development/README.md):** the cast-wide literary quality standard, canon guardrails and evidence-based comparison rubric.
+- **[Garamov family and Black Banner](./character-development/garamov-circle.md):** individual development mandates for Eldar, Aliya, Serella, Cassian, Roderan, Elira and the recurring brotherhood.
+- **[Crowns and claimants](./character-development/crowns-and-claimants.md):** distinct narrative foundations for the five claimants, imperial rulers, Electors and political operators.
+- **[Ensemble arc map](./character-development/ensemble-arcs.md):** connected story arcs, relationship threads, scene functions and chronology controls.
+- **[Dialogue and runtime integration](./character-development/dialogue-and-integration.md):** voice, psychology, NPC memory, dialogue context and comparative evaluation requirements.
+
+These files are authoring frameworks and development targets, not automatic canon amendments or claims that the planned scenes have already been written.
+
+## Completed character chapters
+
+- **[Character chapter register](./character-development/chapters/README.md):** independent viewpoint chapters with verified word counts and continuity notes.
+
 ## Structural rules
 
 - Preserve all existing source text and historical revisions.
