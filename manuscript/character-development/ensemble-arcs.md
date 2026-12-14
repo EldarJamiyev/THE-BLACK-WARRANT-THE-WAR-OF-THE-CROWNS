@@ -69,7 +69,7 @@ This document converts the character programme into a connected narrative archit
 2. Show a civil problem in Aliya's remit and let her reason independently.
 3. Show Eldar listening, disagreeing or supporting with a clear distinction between advice and command.
 4. Show Serella's dynastic role alongside Aliya's civil role without manufacturing a rivalry.
-5. Show Cassian's intelligence work interacting with household trust without prewriting a betrayal.
+5. Show Cassian's documented compromise with Master Severic Nhal interacting with household trust; preserve the established information chain and do not invent additional disclosures or give other characters knowledge without evidence.
 6. Establish the Regency Writ and Command Continuity Charter through a scene where their limits matter.
 7. Carry the effect of a decision into a later relationship scene.
 8. Preserve the already-canonical Cassian–Severic Nhal compromise: Aliya may have reasons to question or audit household contacts, but she must not be given knowledge of Cassian's concealed disclosures without an established evidence path.
