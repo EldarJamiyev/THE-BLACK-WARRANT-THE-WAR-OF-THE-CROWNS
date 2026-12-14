@@ -43,7 +43,7 @@ test("campaign court cast has distinct, psychologically grounded dialogue voices
   assert.match(cedric.openerLine, /four hundred twenty blades/i);
 
   assert.match(elsbeth.voice, /razor-sharp/i);
-  assert.match(elsbeth.voice, /theatrical wit/i);
+  assert.match(elsbeth.voice, /theatrical in wit/i);
   assert.match(elsbeth.voice, /ruthless pragmatism/i);
 
   assert.notEqual(cassian.voice, severic.voice);
