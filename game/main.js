@@ -417,8 +417,10 @@ class BlackWarrantApp {
     const shortStartMeta = {
       eldar_garamov: {
         name: 'Eldar Garamov',
-        sub: 'Blackthorne Keep · Day 1',
+        sub: 'Blackthorne Keep · D...',
         cardName: 'ELDAR GARAMOV',
+        subtitle: 'House Garamov · The Sovereign Enclave',
+        quote: '“Honour without vanity. Strength without arrogance. Loyalty without blindness.”',
         status: 'Grand Duke of House Garamov · 32 Winters',
         forces: '1,000 Sworn Black Banner · 700 Domain Wardens',
         territory: '18,240 km² Sovereign Domain · 565 km Closed Frontier',
@@ -427,8 +429,10 @@ class BlackWarrantApp {
       },
       rovan_iii: {
         name: 'King Rovan III',
-        sub: 'Rimegard · Garam Empire',
+        sub: 'Rimegard · Garam Em...',
         cardName: 'KING ROVAN III',
+        subtitle: 'House Garam · Northern Crownlands',
+        quote: '“The North remembers every oath—and every winter that tested it.”',
         status: 'King of Garam · Northern Crownlands Sovereign',
         forces: '26,000–32,000 Garam Imperial Army · Monolith Supply Trains',
         territory: 'Rimegard High Realm · Northern Passes & Timber Sledge-Ramps',
@@ -439,6 +443,8 @@ class BlackWarrantApp {
         name: 'Queen Isolde',
         sub: 'Valedorn · Lion Crown',
         cardName: 'QUEEN ISOLDE VALEMONT',
+        subtitle: 'House Valemont · Central Crownlands',
+        quote: '“A throne is not seized by steel alone; it is sealed by four electors’ ink.”',
         status: 'Queen Claimant of House Valemont · High Capital Regent',
         forces: '12,000 Valedorn Crown Guard · Electoral Chancery Writs',
         territory: 'Valedorn Capital · Lion Square & Crownlands Mint',
@@ -447,8 +453,10 @@ class BlackWarrantApp {
       },
       darius_varkhan: {
         name: 'Darius Varkhan',
-        sub: 'Aurevannis · Ashen Empire',
+        sub: 'Aurevannis · Ashen E...',
         cardName: 'EMPEROR DARIUS VARKHAN',
+        subtitle: 'Ashen Empire · Sovereign of Aurevannis',
+        quote: '“Order is forged in ash and ledger-iron, never in hesitation.”',
         status: 'Emperor of the Ashen Empire · Sovereign of Aurevannis',
         forces: '46,000 Standing Imperial Legion · Siege Foundry Cohorts',
         territory: 'Aurevannis Metropolis · Quillspire Registry & Southern Roads',
@@ -463,7 +471,14 @@ class BlackWarrantApp {
         const el = document.getElementById(id);
         if (el) el.textContent = val;
       };
+      const portraitEl = document.getElementById('sovCardPortrait');
+      if (portraitEl) {
+        portraitEl.src = formatArtUrl(charObj?.art || ART_ASSETS.characters.eldar);
+        portraitEl.alt = charObj?.name || 'Eldar Garamov';
+      }
       setTxt('sovCardName', meta.cardName || charObj?.name?.toUpperCase() || 'ELDAR GARAMOV');
+      setTxt('sovCardSubtitle', meta.subtitle || '');
+      setTxt('sovCardQuote', meta.quote || '');
       setTxt('sovCardStatus', meta.status || charObj?.title || '');
       setTxt('sovCardForces', meta.forces || '');
       setTxt('sovCardTerritory', meta.territory || '');
@@ -474,10 +489,14 @@ class BlackWarrantApp {
     const renderRulers = () => {
       grid.innerHTML = playable.map(c => {
         const meta = shortStartMeta[c.id] || { name: c.name, sub: c.title.split('·')[0].trim() };
+        const isActive = this.selectedStartChar === c.id;
         return `
-        <button type="button" class="ruler-choice ${this.selectedStartChar === c.id ? 'active' : ''}" data-start-char="${c.id}">
-          <img src="${formatArtUrl(c.art || ART_ASSETS.characters.eldar)}" alt="${c.name}" referrerPolicy="no-referrer">
-          <div style="min-width:0">
+        <button type="button" class="ruler-choice artisan-ruler-card ${isActive ? 'active' : ''}" data-start-char="${c.id}">
+          <div class="artisan-ruler-portrait-wrap">
+            <img src="${formatArtUrl(c.art || ART_ASSETS.characters.eldar)}" alt="${c.name}" referrerPolicy="no-referrer">
+            ${isActive ? '<span class="artisan-ruler-active-ribbon">ACTIVE</span>' : ''}
+          </div>
+          <div class="artisan-ruler-meta">
             <strong>${meta.name}</strong>
             <small>${meta.sub}</small>
           </div>
@@ -547,6 +566,16 @@ class BlackWarrantApp {
     document.getElementById('startCampaignBtn').addEventListener('click', (e) => {
       e.currentTarget.blur();
       this.startCampaign();
+    });
+
+    document.getElementById('launchCampaignBtn')?.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      this.startCampaign();
+    });
+
+    document.getElementById('customRulesBtn')?.addEventListener('click', () => {
+      audio.playClick();
+      this.openAISettingsModal();
     });
 
     document.getElementById('continueSaveBtn').addEventListener('click', async (e) => {

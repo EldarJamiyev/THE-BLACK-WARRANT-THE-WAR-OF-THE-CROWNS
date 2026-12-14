@@ -47,7 +47,7 @@
       </div>
     </header>
 
-    <!-- Main 2-Column Split: Left Carved Menu + Right Illustrated Showcase -->
+    <!-- Main 2-Column Split: Left Carved Oak Menu + Right Illustrated Showcase -->
     <div class="title-main-grid">
       <div class="title-stage-left">
         <div class="title-emblem-lockup">
@@ -61,64 +61,54 @@
 
         <div class="title-cta-stack">
           <button type="button" id="startCampaignBtn" class="btn-primary-gold title-btn-begin" data-start="true" data-i18n="ui.title.start_btn">
-            BEGIN DAY 1 CAMPAIGN
+            Begin Day 1 Campaign
           </button>
           <button type="button" id="continueSaveBtn" class="btn-secondary-iron title-btn-load" data-i18n="ui.title.continue_btn">
-            LOAD CAMPAIGN
+            Continue Saved Chronicle
           </button>
           <button type="button" id="openTitleBookBtn" class="btn-secondary-iron title-btn-row" data-i18n="ui.title.novel_btn">
-            THE VALEDORN CHRONICLE (BOOK I NOVEL)
+            Book I: Pre-War Novel
           </button>
           <a href="./black_warrant_fandom_ultimate.html#worldmap" id="openTitleAtlasBtn" class="btn-secondary-iron title-btn-row" data-i18n="ui.title.archive_btn">
-            WORLD ATLAS &amp; ARCHIVE
+            Lore Archive &#8599;
           </a>
           <div class="title-utility-pair">
-            <button type="button" id="titleSettingsBtn" class="btn-secondary-iron title-btn-half">SETTINGS</button>
-            <a href="./index.html" class="btn-secondary-iron title-btn-half">PORTAL HUB</a>
+            <button type="button" id="titleSettingsBtn" class="btn-secondary-iron title-btn-half">&#9881; SETTINGS</button>
+            <a href="./index.html" class="btn-secondary-iron title-btn-half">&#10070; PORTAL HUB</a>
           </div>
         </div>
 
         <div class="title-setup-block">
           <div>
-            <span class="title-field-label">Select Sovereign Start</span>
+            <span class="title-field-label" data-i18n="ui.title.select_sovereign">SELECT SOVEREIGN START</span>
             <div id="startRulerGrid" class="start-ruler-grid"></div>
             <p id="startRulerSummary" class="title-ruler-summary"></p>
-          </div>
-
-          <div>
-            <span class="title-field-label">Campaign Tone</span>
-            <div id="toneSelector" class="tone-segmented" role="group" aria-label="Campaign tone">
-              <button type="button" class="tone-btn active" data-tone="canon_grounded">CANON GROUNDED</button>
-              <button type="button" class="tone-btn" data-tone="unscripted_court">COURT INTRIGUE</button>
-              <button type="button" class="tone-btn" data-tone="total_sandbox">TOTAL SANDBOX</button>
-            </div>
-          </div>
-
-          <div class="title-ruleset-row">
-            <label class="title-seed-label">
-              <span>Seed:</span>
-              <input id="titleSeedInput" type="text" value="BW-424242" maxlength="12" aria-label="Campaign Seed Code" class="title-seed-input tabular">
-            </label>
-            <label class="title-chk-label">
-              <input id="titleHarshWinterChk" type="checkbox"> Harsh Winter Logistics
-            </label>
-            <label class="title-chk-label">
-              <input id="titleIronmanChk" type="checkbox"> Ironman Single-Slot
-            </label>
           </div>
         </div>
       </div>
 
-      <!-- Right Pure-2D Illustrated Key-Art Showcase + Live Selected Sovereign Card -->
+      <!-- Right Pure-2D Illustrated Key-Art Showcase + Live Selected Sovereign Vellum Card -->
       <div class="title-stage-right">
         <div class="title-backdrop">
           <img src="./assets/art/main-menu-stage.webp" alt="Grand Duke Eldar Garamov standing before Blackthorne Keep with his wolf and the Black Banner" class="title-stage-art" referrerPolicy="no-referrer">
           <div class="title-stage-vignette" aria-hidden="true"></div>
         </div>
 
-        <aside id="selectedSovereignCard" class="selected-sovereign-card" aria-live="polite" aria-label="Selected Sovereign Overview">
-          <div class="sovereign-card-kicker">SELECTED SOVEREIGN OVERVIEW</div>
-          <h2 id="sovCardName" class="sovereign-card-name">ELDAR GARAMOV</h2>
+        <aside id="selectedSovereignCard" class="selected-sovereign-card artisan-vellum-sheet" aria-live="polite" aria-label="Selected Sovereign Overview">
+          <div class="sovereign-card-header">
+            <span class="sovereign-card-kicker">SELECTED SOVEREIGN OVERVIEW</span>
+            <span class="artisan-wax-seal sovereign-card-seal" aria-hidden="true">&#9812;</span>
+          </div>
+
+          <div class="sovereign-card-hero">
+            <img id="sovCardPortrait" class="sovereign-card-portrait" src="./assets/art/characters/eldar-garamov.jpg" alt="Eldar Garamov" referrerPolicy="no-referrer">
+            <div class="sovereign-card-identity">
+              <h2 id="sovCardName" class="sovereign-card-name">ELDAR GARAMOV</h2>
+              <div id="sovCardSubtitle" class="sovereign-card-subtitle">House Garamov &middot; The Sovereign Enclave</div>
+              <blockquote id="sovCardQuote" class="sovereign-card-quote">&ldquo;Honour without vanity. Strength without arrogance. Loyalty without blindness.&rdquo;</blockquote>
+            </div>
+          </div>
+
           <dl class="sovereign-card-specs">
             <div><dt>Status:</dt><dd id="sovCardStatus">Grand Duke of House Garamov &middot; 32 Winters</dd></div>
             <div><dt>Forces:</dt><dd id="sovCardForces">1,000 Sworn Black Banner &middot; 700 Domain Wardens</dd></div>
@@ -126,6 +116,31 @@
             <div><dt>Base:</dt><dd id="sovCardBase">Blackthorne Keep, Night&rsquo;s Crown</dd></div>
             <div><dt>Starting Event:</dt><dd id="sovCardEvent">Late Autumn Dawn Watch &middot; Day 1, 06:00 &middot; The King has fallen.</dd></div>
           </dl>
+
+          <div class="sovereign-card-params">
+            <span class="sovereign-params-label" data-i18n="ui.title.campaign_tone">CAMPAIGN PARAMETERS</span>
+            <div id="toneSelector" class="tone-segmented" role="group" aria-label="Campaign tone">
+              <button type="button" class="tone-btn active" data-tone="canon_grounded">CANON GROUNDED</button>
+              <button type="button" class="tone-btn" data-tone="unscripted_court">COURT INTRIGUE</button>
+              <button type="button" class="tone-btn" data-tone="total_sandbox">TOTAL SANDBOX</button>
+            </div>
+            <div class="title-ruleset-row">
+              <label class="title-chk-label">
+                <input id="titleHarshWinterChk" type="checkbox"> Harsh Winter Logistics
+              </label>
+              <label class="title-chk-label">
+                <input id="titleIronmanChk" type="checkbox"> Ironman Single-Slot
+              </label>
+              <label class="title-seed-label">
+                <span>Seed:</span>
+                <input id="titleSeedInput" type="text" value="BW-424242" maxlength="12" aria-label="Campaign Seed Code" class="title-seed-input tabular">
+              </label>
+            </div>
+            <div class="sovereign-card-actions">
+              <button type="button" id="launchCampaignBtn" class="btn-primary-gold sovereign-launch-btn">LAUNCH CAMPAIGN</button>
+              <button type="button" id="customRulesBtn" class="btn-secondary-iron sovereign-rules-btn">CUSTOM RULES</button>
+            </div>
+          </div>
         </aside>
       </div>
     </div>
