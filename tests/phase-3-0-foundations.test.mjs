@@ -26,6 +26,10 @@ import { EN_MESSAGES } from '../game/locales/en.js';
 import { pseudolocalize } from '../game/locales/pseudo.js';
 import { TelemetryCollector, TELEMETRY_EVENTS } from '../game/telemetry.js';
 import { isAutomationEligible, createAutomationApi, installAutomationBridge } from '../game/automation-bridge.js';
+import { CANON_SETTLEMENTS } from '../game/canon-data.js';
+import { GAZETTEER_LOCATIONS } from '../game/world-gazetteer.js';
+import { ALL_COGNITIVE_NPCS } from '../game/npc-dossiers.js';
+import { resolveSettlementCharacterRoster } from '../game/character-location-roster.js';
 
 test('Phase 3.0 i18n: key audit, canonical number pinning, pseudolocalization & RTL', () => {
   const audit = auditMissingKeys(Object.keys(EN_MESSAGES));
@@ -156,4 +160,93 @@ test('Phase 3.0 automation bridge: strict loopback + opt-in gating & semantic AP
   const act = api.dispatchSemanticAction('open_drawer', { drawerId: 'court' });
   assert.equal(act.ok, true);
   assert.equal(dispatched[0].id, 'open_drawer');
+});
+
+
+test('Phase 3.0 character locations: every registered character has a valid gazetteer seat', () => {
+  const validLocationIds = new Set(GAZETTEER_LOCATIONS.map(location => location.id));
+  const characterIds = ALL_COGNITIVE_NPCS.map(character => character.id);
+  const invalidAssignments = ALL_COGNITIVE_NPCS
+    .filter(character => !character.locationId || !validLocationIds.has(character.locationId))
+    .map(character => ({ id: character.id, locationId: character.locationId }));
+
+  assert.equal(characterIds.length, 99);
+  assert.equal(new Set(characterIds).size, 99, 'Character registry must not duplicate character IDs.');
+  assert.deepEqual(invalidAssignments, [], 'Every character must be assigned to a real gazetteer location.');
+});
+
+test('Phase 3.0 character locations: Blackthorne court resolves all thirteen occupants and preserves curated order', () => {
+  const settlement = CANON_SETTLEMENTS.find(location => location.id === 'blackthorne_keep');
+  const simState = { logistics: { playerParty: { currentNodeId: 'blackthorne_keep' } }, livingRealm: { characterLives: {} } };
+  const roster = resolveSettlementCharacterRoster(settlement, simState, ALL_COGNITIVE_NPCS);
+  const ids = roster.present.map(entry => entry.character.id);
+
+  assert.equal(roster.present.length, 13);
+  assert.deepEqual(ids.slice(0, settlement.presentCharacters.length), settlement.presentCharacters);
+  for (const id of [
+    'ysabet_marlowe',
+    'mistress_elowen',
+    'lucien_veyne',
+    'odran_voss',
+    'kael_draven',
+    'aldwin_crowe',
+    'seraphine_ashford'
+  ]) {
+    assert.ok(ids.includes(id), `Blackthorne Keep must show ${id}.`);
+  }
+  assert.equal(new Set(ids).size, ids.length, 'A person must appear only once in a location roster.');
+});
+
+test('Phase 3.0 character locations: live position overrides home seat and travelling characters remain visible as in-transit', () => {
+  const blackthorne = CANON_SETTLEMENTS.find(location => location.id === 'blackthorne_keep');
+  const frostgate = CANON_SETTLEMENTS.find(location => location.id === 'frostgate');
+  const simState = {
+    logistics: { playerParty: { currentNodeId: 'blackthorne_keep' } },
+    livingRealm: {
+      characterLives: {
+        cedric_ravenshield: {
+          homeLocationId: 'blackthorne_keep',
+          locationId: 'frostgate',
+          lastKnownLocationId: 'frostgate',
+          travelStatus: 'visiting',
+          currentActivity: 'Frostgate garrison inspection'
+        },
+        hadrik_stonehand: {
+          homeLocationId: 'frostgate',
+          locationId: 'frostgate',
+          lastKnownLocationId: 'frostgate',
+          intendedDestinationId: 'blackthorne_keep',
+          travelStatus: 'traveling',
+          currentActivity: 'In Transit to Blackthorne Keep'
+        }
+      }
+    }
+  };
+  const keepRoster = resolveSettlementCharacterRoster(blackthorne, simState, ALL_COGNITIVE_NPCS);
+  const gateRoster = resolveSettlementCharacterRoster(frostgate, simState, ALL_COGNITIVE_NPCS);
+
+  assert.ok(!keepRoster.present.some(entry => entry.character.id === 'cedric_ravenshield'));
+  assert.ok(gateRoster.present.some(entry => entry.character.id === 'cedric_ravenshield'));
+  assert.ok(gateRoster.travelling.some(entry => entry.character.id === 'hadrik_stonehand'));
+  assert.ok(!gateRoster.present.some(entry => entry.character.id === 'hadrik_stonehand'));
+});
+
+test('Phase 3.0 character locations: deceased monarchs remain accessible as historical records, not living court figures', () => {
+  const valedorn = CANON_SETTLEMENTS.find(location => location.id === 'valedorn_city');
+  const simState = {
+    livingRealm: {
+      characterLives: {
+        aldric_iii: {
+          homeLocationId: 'valedorn_city',
+          locationId: 'valedorn_city',
+          tier: 'historical_record',
+          travelStatus: 'archived'
+        }
+      }
+    }
+  };
+  const roster = resolveSettlementCharacterRoster(valedorn, simState, ALL_COGNITIVE_NPCS);
+
+  assert.ok(!roster.present.some(entry => entry.character.id === 'aldric_iii'));
+  assert.ok(roster.historical.some(entry => entry.character.id === 'aldric_iii'));
 });

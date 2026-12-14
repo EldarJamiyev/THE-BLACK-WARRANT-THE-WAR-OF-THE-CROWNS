@@ -11,6 +11,7 @@ import {
   getCharacterPortraitMarkup
 } from './canon-data.js';
 import { ALL_COGNITIVE_NPCS } from './npc-dossiers.js';
+import { resolveSettlementCharacterRoster } from './character-location-roster.js';
 import { mapLocationToTacticalSpec } from './tactical-battle.js';
 import {
   AI_ENGINE_PRESETS,
@@ -39,11 +40,49 @@ import {
 import { COUNCIL_STANCES } from './war-council-engine.js';
 import { TREATY_CLAUSE_CATALOG, evaluateTreatyAcceptance } from './treaty-engine.js';
 
+
+function renderSettlementCourtCharacterCard(entry, options = {}) {
+  const character = entry.character;
+  const life = entry.life;
+  const historical = Boolean(options.historical);
+  const travelling = Boolean(options.travelling);
+  const unconfirmed = character.role === 'ancient_threat' || /\\(unconfirmed\\)/i.test(String(character.name || ''));
+  const statusLine = historical
+    ? 'Historical record — not a living court figure'
+    : unconfirmed
+      ? 'Unconfirmed / contested presence'
+      : travelling
+        ? (life?.currentActivity || 'Travelling between mapped locations')
+        : (life?.currentActivity || (life?.travelStatus === 'visiting' ? 'Visiting this location' : 'On station'));
+
+  return `
+    <article class="artisan-court-card" data-character-id="${esc(character.id)}" data-presence-state="${historical ? 'historical' : travelling ? 'travelling' : 'present'}">
+      <div class="artisan-court-portrait">
+        ${getCharacterPortraitMarkup(character, 'portrait-img')}
+      </div>
+      <div class="artisan-court-meta">
+        <strong>${esc(character.name)}</strong>
+        <small>${esc(character.title || character.role || 'Household Figure')}</small>
+        <small class="artisan-court-status">${esc(statusLine)}</small>
+      </div>
+      <div class="artisan-court-actions">
+        <button type="button" class="cmd-btn" data-action="open-dossier" data-id="${esc(character.id)}">Dossier</button>
+        ${historical
+          ? ''
+          : character.id !== 'eldar_garamov'
+            ? `<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${esc(character.id)}">Parley</button>`
+            : '<button type="button" class="cmd-btn gold" data-action="open-war-council">Council</button>'}
+      </div>
+    </article>
+  `;
+}
+
 export function renderSettlementHubHTML(settlement, activeTab, sim) {
   const pol = POLITIES.find(p => p.id === settlement.polityId) || POLITIES[0];
-  const people = (settlement.presentCharacters || [])
-    .map(id => ALL_COGNITIVE_NPCS.find(c => c.id === id))
-    .filter(Boolean);
+  const courtRoster = resolveSettlementCharacterRoster(settlement, sim?.state || sim, ALL_COGNITIVE_NPCS);
+  const people = courtRoster.present;
+  const travellingPeople = courtRoster.travelling;
+  const historicalPeople = courtRoster.historical;
 
   const locDossier = selectLocationDossier(sim, settlement.id);
   const tabs = [
@@ -267,32 +306,32 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
 
         <div class="artisan-hub-center">${tabBody}</div>
 
-        <aside class="artisan-hub-court" aria-label="Court and figures present">
+        <aside class="artisan-hub-court" aria-label="Court and figures at this location" data-testid="settlement-court-roster">
           <div class="artisan-hub-court-head">
             <strong>COURT &amp; FIGURES PRESENT</strong>
-            <small>${people.length} Figure${people.length === 1 ? '' : 's'} at ${esc(settlement.name)}</small>
+            <small>${people.length} Present · ${travellingPeople.length} In Transit · ${historicalPeople.length} Historical</small>
           </div>
           ${people.length ? `
             <div class="artisan-court-grid">
-              ${people.map(p => `
-                <article class="artisan-court-card" data-character-id="${esc(p.id)}">
-                  <div class="artisan-court-portrait">
-                    ${getCharacterPortraitMarkup(p, 'portrait-img')}
-                  </div>
-                  <div class="artisan-court-meta">
-                    <strong>${esc(p.name)}</strong>
-                    <small>${esc(p.title || p.role || 'Household Figure')}</small>
-                  </div>
-                  <div class="artisan-court-actions">
-                    <button type="button" class="cmd-btn" data-action="open-dossier" data-id="${esc(p.id)}">Dossier</button>
-                    ${p.id !== 'eldar_garamov'
-                      ? `<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${esc(p.id)}">Parley</button>`
-                      : `<button type="button" class="cmd-btn gold" data-action="open-war-council">Council</button>`}
-                  </div>
-                </article>
-              `).join('')}
+              ${people.map(entry => renderSettlementCourtCharacterCard(entry)).join('')}
             </div>
-          ` : `<div class="intel-empty" style="margin:10px">No named sovereign principals are currently stationed inside ${esc(settlement.name)}.</div>`}
+          ` : `<div class="intel-empty" style="margin:10px">No living characters are currently stationed at ${esc(settlement.name)}.</div>`}
+          ${travellingPeople.length ? `
+            <section class="artisan-court-section" aria-label="Characters travelling through this location">
+              <strong class="artisan-court-section-head">ON THE ROAD (${travellingPeople.length})</strong>
+              <div class="artisan-court-grid">
+                ${travellingPeople.map(entry => renderSettlementCourtCharacterCard(entry, { travelling: true })).join('')}
+              </div>
+            </section>
+          ` : ''}
+          ${historicalPeople.length ? `
+            <section class="artisan-court-section" aria-label="Historical figures associated with this location">
+              <strong class="artisan-court-section-head">HISTORICAL RECORDS (${historicalPeople.length})</strong>
+              <div class="artisan-court-grid">
+                ${historicalPeople.map(entry => renderSettlementCourtCharacterCard(entry, { historical: true })).join('')}
+              </div>
+            </section>
+          ` : ''}
         </aside>
       </div>
 

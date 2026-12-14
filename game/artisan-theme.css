@@ -667,6 +667,22 @@ a:focus-visible {
   color: var(--ink-muted);
 }
 
+.artisan-court-section {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(196, 155, 78, 0.24);
+}
+
+.artisan-court-section-head {
+  display: block;
+  margin: 0 0 7px;
+  padding: 0 2px;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
 .artisan-court-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -719,6 +735,12 @@ a:focus-visible {
   color: var(--ink-muted);
   margin-top: 2px;
   line-height: 1.25;
+}
+
+.artisan-court-meta .artisan-court-status {
+  color: var(--gold);
+  opacity: 0.88;
+  font-style: italic;
 }
 
 .artisan-court-actions {
