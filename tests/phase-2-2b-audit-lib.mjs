@@ -39,6 +39,82 @@ export const numberOrZero = value => Number.isFinite(Number(value)) ? Number(val
 export function sha256(value) {
   return crypto.createHash('sha256').update(String(value)).digest('hex');
 }
+function serializedValueSummary(value) {
+  if (value === null) return 'null';
+  if (Array.isArray(value)) return `Array(${value.length})`;
+  if (value && typeof value === 'object') return `Object(${Object.keys(value).length} keys)`;
+  const encoded = JSON.stringify(value);
+  return encoded.length > 160 ? encoded.slice(0, 157) + '...' : encoded;
+}
+
+export function compareSerializedSnapshots(expectedSnapshot, actualSnapshot, limit = 40) {
+  const expected = typeof expectedSnapshot === 'string' ? JSON.parse(expectedSnapshot) : expectedSnapshot;
+  const actual = typeof actualSnapshot === 'string' ? JSON.parse(actualSnapshot) : actualSnapshot;
+  let differenceCount = 0;
+  const differences = [];
+  const add = difference => {
+    differenceCount += 1;
+    if (differences.length < limit) differences.push(difference);
+  };
+  const childPath = (base, key) => /^[A-Za-z_$][\w$]*$/.test(key)
+    ? `${base}.${key}`
+    : `${base}[${JSON.stringify(key)}]`;
+
+  const visit = (left, right, at) => {
+    if (Object.is(left, right)) return;
+    const leftArray = Array.isArray(left);
+    const rightArray = Array.isArray(right);
+    if (leftArray || rightArray) {
+      if (!leftArray || !rightArray) {
+        add({ path: at, kind: 'type', expected: serializedValueSummary(left), actual: serializedValueSummary(right) });
+        return;
+      }
+      if (left.length !== right.length) {
+        add({ path: at, kind: 'array_length', expected: left.length, actual: right.length });
+      }
+      const length = Math.max(left.length, right.length);
+      for (let index = 0; index < length; index += 1) {
+        if (index >= left.length) add({ path: `${at}[${index}]`, kind: 'missing_expected_array_item', actual: serializedValueSummary(right[index]) });
+        else if (index >= right.length) add({ path: `${at}[${index}]`, kind: 'missing_actual_array_item', expected: serializedValueSummary(left[index]) });
+        else visit(left[index], right[index], `${at}[${index}]`);
+      }
+      return;
+    }
+
+    const leftObject = left !== null && typeof left === 'object';
+    const rightObject = right !== null && typeof right === 'object';
+    if (leftObject || rightObject) {
+      if (!leftObject || !rightObject) {
+        add({ path: at, kind: 'type', expected: serializedValueSummary(left), actual: serializedValueSummary(right) });
+        return;
+      }
+      const leftKeys = Object.keys(left);
+      const rightKeys = Object.keys(right);
+      const leftSet = new Set(leftKeys);
+      const rightSet = new Set(rightKeys);
+      if (leftKeys.length === rightKeys.length && leftKeys.some((key, index) => key !== rightKeys[index])
+          && leftKeys.every(key => rightSet.has(key))) {
+        add({ path: at, kind: 'object_key_order', expected: leftKeys, actual: rightKeys });
+      }
+      for (const key of leftKeys) {
+        if (!rightSet.has(key)) add({ path: childPath(at, key), kind: 'missing_actual_property', expected: serializedValueSummary(left[key]) });
+      }
+      for (const key of rightKeys) {
+        if (!leftSet.has(key)) add({ path: childPath(at, key), kind: 'unexpected_actual_property', actual: serializedValueSummary(right[key]) });
+      }
+      for (const key of leftKeys) {
+        if (rightSet.has(key)) visit(left[key], right[key], childPath(at, key));
+      }
+      return;
+    }
+
+    add({ path: at, kind: 'value', expected: serializedValueSummary(left), actual: serializedValueSummary(right) });
+  };
+
+  visit(expected, actual, '$');
+  return { differenceCount, differences };
+}
+
 
 export function stableHash(value) {
   let hash = 2166136261;
@@ -956,6 +1032,7 @@ export function runAuditedMultiYearCampaign({
     dailyChecksumSha256: sha256(dailyChecksums.join('\n')),
     finalFingerprint: finalObs.ecosystemAndPersistence.fingerprint,
     finalSnapshotSha256,
+    finalSnapshot,
     initialObservability: initialObs,
     finalObservability: finalObs,
     checkpoints,
@@ -977,6 +1054,7 @@ export function verifyRemainingCampaignContinuation({
   expectedRemainingCheckpoints,
   expectedFinalFingerprint,
   expectedFinalSnapshotSha256,
+  expectedFinalSnapshot = null,
   isMidHourPostEvent = false
 }) {
   const t0 = Date.now();
@@ -1066,7 +1144,11 @@ export function verifyRemainingCampaignContinuation({
   }
 
   const finalFp = computeAuthoritativeStateFingerprint(restored.state);
-  const finalSnapSha256 = sha256(restored.exportSnapshot());
+  const continuedFinalSnapshot = restored.exportSnapshot();
+  const finalSnapSha256 = sha256(continuedFinalSnapshot);
+  const serializedSnapshotDiff = expectedFinalSnapshot
+    ? compareSerializedSnapshots(expectedFinalSnapshot, continuedFinalSnapshot)
+    : null;
 
   const expectedSig = expectedDecisionsAfterCheckpoint.map(d => `${d.day}:${d.eventId}:${d.choiceId}`).join('|');
   const actualSig = continuedDecisions.map(d => `${d.day}:${d.eventId}:${d.choiceId}`).join('|');
@@ -1077,7 +1159,14 @@ export function verifyRemainingCampaignContinuation({
   } else if (expectedSig !== actualSig) {
     firstDivergence = `Decision transcript mismatch after checkpoint day ${checkpointDay}`;
   } else if (expectedFinalSnapshotSha256 && finalSnapSha256 !== expectedFinalSnapshotSha256) {
-    firstDivergence = `Serialized snapshot SHA-256 mismatch at day ${targetDay}`;
+    const firstDifference = serializedSnapshotDiff?.differences?.[0];
+    const detail = firstDifference
+      ? `; first serialized difference at ${firstDifference.path} (${firstDifference.kind}): expected=${JSON.stringify(firstDifference.expected)} actual=${JSON.stringify(firstDifference.actual)}`
+      : expectedFinalSnapshot
+        ? '; parsed snapshots are structurally equal, so the mismatch is in raw serialization/encoding'
+        : '';
+    const totalDifferences = serializedSnapshotDiff?.differenceCount ?? 'not compared';
+    firstDivergence = `Serialized snapshot SHA-256 mismatch at day ${targetDay} (structural differences: ${totalDifferences})${detail}`;
   }
 
   assert.equal(firstDivergence, null, firstDivergence || '');
@@ -1098,6 +1187,9 @@ export function verifyRemainingCampaignContinuation({
     finalSnapshotSha256Match: expectedFinalSnapshotSha256 ? finalSnapSha256 === expectedFinalSnapshotSha256 : true,
     finalFullHash: finalFp.fullHash,
     finalSnapshotSha256: finalSnapSha256,
+    serializedSnapshotDifferenceCount: serializedSnapshotDiff?.differenceCount ?? null,
+    firstSerializedSnapshotDifference: serializedSnapshotDiff?.differences?.[0] ?? null,
+    serializedSnapshotDifferences: serializedSnapshotDiff?.differences ?? [],
     firstDivergence
   };
 }
