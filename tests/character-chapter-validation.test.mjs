@@ -4,10 +4,18 @@ import { validateCharacterChapters } from "../scripts/validate-character-chapter
 
 test("completed character chapters are registered, single-viewpoint and at least 10,001 words", () => {
   const result = validateCharacterChapters();
-  assert.equal(result.chapter_count, 1);
+  const chapters = new Map(result.chapters.map((chapter) => [chapter.file, chapter]));
+
+  assert.equal(result.chapter_count, 2);
   assert.equal(result.minimum_words, 10001);
   assert.equal(result.all_chapters_meet_minimum, true);
-  assert.equal(result.chapters[0].file, "01-aliya-the-rose-against-the-black-stone.md");
-  assert.equal(result.chapters[0].viewpoint, "Aliya Jamiyeva");
-  assert.equal(result.chapters[0].words, 10029);
+  assert.deepEqual([...chapters.keys()].sort(), [
+    "01-aliya-the-rose-against-the-black-stone.md",
+    "02-serella-the-keeper-of-the-register.md"
+  ]);
+
+  assert.equal(chapters.get("01-aliya-the-rose-against-the-black-stone.md").viewpoint, "Aliya Jamiyeva");
+  assert.equal(chapters.get("01-aliya-the-rose-against-the-black-stone.md").words, 10029);
+  assert.equal(chapters.get("02-serella-the-keeper-of-the-register.md").viewpoint, "Serella");
+  assert.equal(chapters.get("02-serella-the-keeper-of-the-register.md").words, 13235);
 });
