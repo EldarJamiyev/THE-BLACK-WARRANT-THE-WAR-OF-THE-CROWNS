@@ -81,7 +81,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
           ${canGoBack ? '<button type="button" class="cmd-btn" data-action="nav-back">← Back</button>' : ''}
           ${dossier.id !== 'eldar_garamov' ? `<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${esc(dossier.id)}">Open Parley</button>` : ''}
           ${dossier.id !== 'eldar_garamov' ? `<button type="button" class="cmd-btn" data-action="open-writ-drafter">Draft Writ</button>` : ''}
-          ${dossier.id !== 'eldar_garamov' ? `<button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="espionage">Cipher Desk</button>` : ''}
+          ${dossier.id !== 'eldar_garamov' ? `<button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="intrigue">Cipher Desk</button>` : ''}
           ${dossier.locationId ? `<button type="button" class="cmd-btn" data-action="focus-location" data-id="${esc(dossier.locationId)}">Locate on Atlas</button>` : ''}
           <button type="button" class="cmd-btn" data-action="open-chronicle-character" data-id="${esc(dossier.id)}">Chronicle Mentions</button>
           <button type="button" class="cmd-btn" data-action="close-modal" aria-label="Close dossier">Close [Esc]</button>
@@ -124,6 +124,21 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                 <span>Register: ${esc(dossier.voiceProfile.register || 'Court')}</span>
                 <span aria-hidden="true">·</span>
                 <span>Cadence: ${esc(dossier.voiceProfile.cadence || '')}</span>
+              </div>
+            ` : ''}
+
+            ${dossier.literaryProfile ? `
+              <div class="dossier-literary-guidance" data-testid="dossier-literary-profile" style="margin:10px 0;padding:10px;border-left:2px solid var(--gold);background:rgba(0,0,0,.035)">
+                <div class="intel-subhead">Narrative Identity &amp; Independent Aims</div>
+                <p class="intel-note">${esc(dossier.literaryProfile.narrativeFunction)}</p>
+                <div class="intel-meta-line"><strong>Central tensions</strong></div>
+                <ul class="dossier-literary-list">
+                  ${dossier.literaryProfile.centralTensions.slice(0, 2).map(item => `<li>${esc(item)}</li>`).join('')}
+                </ul>
+                <div class="intel-meta-line"><strong>Independent aims</strong></div>
+                <ul class="dossier-literary-list">
+                  ${dossier.literaryProfile.independentAims.slice(0, 2).map(item => `<li>${esc(item)}</li>`).join('')}
+                </ul>
               </div>
             ` : ''}
 

@@ -2706,7 +2706,7 @@ test('45. Sprint 5B Actionable Intelligence: Dispatch Responses, Persistence, Sp
   const dispHtml = renderRoyalCourtDashboardHTML(sim2, { courtTab: 'dispatches' });
   assert.ok(dispHtml.includes('data-action="respond-dispatch"'));
   assert.ok(dispHtml.includes('dispatch-acted-stamp'));
-  assert.ok(dispHtml.includes('data-action="open-drawer" data-drawer="espionage"'));
+  assert.ok(dispHtml.includes('data-action="open-drawer" data-drawer="intrigue"'));
 
   const realmHtml = renderRoyalCourtDashboardHTML(sim2, { courtTab: 'realm_intel' });
   assert.ok(realmHtml.includes('data-action="import-grain"'));
@@ -2718,7 +2718,7 @@ test('45. Sprint 5B Actionable Intelligence: Dispatch Responses, Persistence, Sp
 
   const dossierHtml = renderCharacterDossierModalHTML(sim2, 'isolde_valemont');
   assert.ok(dossierHtml.includes('data-action="open-writ-drafter"'));
-  assert.ok(dossierHtml.includes('data-action="open-drawer" data-drawer="espionage"'));
+  assert.ok(dossierHtml.includes('data-action="open-drawer" data-drawer="intrigue"'));
 });
 
 test('46. All 112 Location JPEGs + 7 Anchors (119/120 Illustrated) Integrated 1-to-1 Across Canon DB, Gazetteer, Selectors & UI', async () => {

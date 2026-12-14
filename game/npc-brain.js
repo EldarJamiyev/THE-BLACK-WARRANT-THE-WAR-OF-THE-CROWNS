@@ -21,6 +21,7 @@ import {
 } from './living-realm.js';
 
 import { VANE_GARAMOV_CHARACTER, ensurePersistentNpcMemories } from './persistent-npc-memory.js';
+import { getCharacterLiteraryProfile } from './character-literary-canon.js';
 
 export class CognitiveNPCBrain {
   constructor(simState) {
@@ -158,7 +159,8 @@ export class CognitiveNPCBrain {
       return {
         ...VANE_GARAMOV_CHARACTER,
         personality: { ...VANE_GARAMOV_CHARACTER.personality },
-        initialRelation: { ...VANE_GARAMOV_CHARACTER.initialRelation }
+        initialRelation: { ...VANE_GARAMOV_CHARACTER.initialRelation },
+        literaryProfile: getCharacterLiteraryProfile('vane_garamov')
       };
     }
     const base = ALL_COGNITIVE_NPCS.find(c => c.id === charId) || ALL_COGNITIVE_NPCS[1];
