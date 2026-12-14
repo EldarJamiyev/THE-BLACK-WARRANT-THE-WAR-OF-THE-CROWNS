@@ -23,6 +23,9 @@ function normalizedSnapshot() {
   // Apply actual schema hydration once so the fixture starts with a coherent
   // six-domain checkpoint pair in the same form used by a real loaded save.
   const firstLoad = restore(rawOneDaySnapshot());
+  // Advance five real simulation hours after the daily boundary so the save
+  // contains live state newer than its still-valid daily diagnostic checkpoint.
+  for (let hour = 0; hour < 5; hour++) firstLoad.stepHour();
   return JSON.parse(firstLoad.exportSnapshot());
 }
 
@@ -31,9 +34,8 @@ test('Snapshot import preserves a coherent valid daily checksum/domain checkpoin
   const storedChecksum = snapshot.meta.lastDailyChecksum;
   const storedDomains = structuredClone(snapshot.meta.lastDomainFingerprints);
 
-  // Move the campaign away from the daily boundary. The saved diagnostic pair
-  // remains the last daily checkpoint and must not be replaced by a live-state hash.
-  snapshot.clock.hour = (snapshot.clock.hour + 5) % 24;
+  // This fixture is five real hours beyond the daily boundary. Its metadata
+  // still belongs to the last daily checkpoint and must remain unchanged.
   const restored = restore(snapshot);
 
   assert.equal(computeDailyChecksumFromDomainFingerprints(storedDomains), storedChecksum);
