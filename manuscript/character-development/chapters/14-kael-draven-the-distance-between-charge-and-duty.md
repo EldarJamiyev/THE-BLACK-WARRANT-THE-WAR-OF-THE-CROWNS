@@ -635,3 +635,289 @@ He could make sure he asked the right question.
 The distance between charge and duty was not the distance between courage and fear.
 
 It was the distance between wanting to act and knowing what the action was meant to protect.
+
+
+
+## XXI. The report that refused a simple victory
+
+The report did not describe a victory.
+
+It described a training session that had gone according to the revised plan, noted two signals that required clearer wording and recorded an instance in which an officer had mistaken an assumption for a confirmed condition. The exercise had ended without any incident that required a special entry. Its value lay in the corrections.
+
+Kael read the report twice.
+
+The first version had called the session successful. He crossed out the word. It was not false, but it was incomplete. The exercise had met its immediate purpose; the officers had not yet demonstrated that the lesson would survive a different situation. The report needed to describe what had been tested and what remained to be tested.
+
+He wrote a short instruction beneath the heading. The next session should vary the information presented, not merely repeat the same sequence. A person could learn the pattern of an exercise without learning how to reason when the pattern changed. The task was to examine the decision, not memorise the answer.
+
+The instructor asked whether the revised note made the work sound less impressive.
+
+Kael looked at him.
+
+"Do you need the report to impress you, or to tell you what to do next?"
+
+The instructor considered it and admitted that the second mattered more.
+
+Kael signed the amended record. He did not congratulate the officers with a speech. He told them which part of their reasoning had been sound and which part still needed work. He was careful not to praise the person who had moved fastest merely because speed was visible. He also did not punish the person who had paused when the pause had been used to confirm a necessary condition.
+
+The report would not become a legend. It would become the basis for the next exercise.
+
+Kael found that increasingly satisfying.
+
+## XXII. The man who wanted an answer
+
+A younger officer asked Kael whether Greybridge had taught him never to pursue.
+
+Kael disliked the question because it invited a false lesson.
+
+"No," he said.
+
+The officer waited.
+
+"Then what did it teach you?"
+
+"That the pursuit must serve something more important than the pleasure of pursuing."
+
+The officer frowned. "That sounds like a saying."
+
+"It is a condition. A saying would be easier."
+
+Kael asked the officer to describe a situation in which pursuit would be justified. The officer spoke about an opportunity to prevent a larger threat. Kael asked what would have to remain protected while the pursuit continued. The officer named the route, the support and the ability to return to the task. Kael asked what information would show that those conditions had failed.
+
+The officer struggled.
+
+Kael recognised the struggle. He had struggled with the same question because it required him to state the boundary before he knew whether he would ever reach it. A commander wanted to preserve freedom to act. A boundary could feel like a restriction. But a boundary that served the mission was not the enemy of initiative. It was what kept initiative from becoming self-directed.
+
+He did not give the officer a perfect answer. He told him to write the conditions and return with the proposal. The exercise would be examined on its reasoning.
+
+The officer left with more work than he had expected.
+
+Kael watched him go and thought about how often people wanted a simple lesson from a difficult event. A simple rule could be carried easily. It could also be misapplied. Greybridge had not taught that pursuit was wrong. It had taught that opportunity could not be separated from the duty that gave the operation its purpose.
+
+The answer was not easy.
+
+That was why it had to be learned.
+
+## XXIII. The silence after a briefing
+
+Kael had begun to notice the silence after a briefing.
+
+He watched whether officers left immediately, whether they remained to check a point, whether they spoke to one another or returned to the papers with a question. He did not treat any one behaviour as proof. A person might leave because the work was clear. Another might remain because a task had been misunderstood. The silence was something to examine, not a conclusion.
+
+After one briefing, he asked the officers to state the purpose of the next exercise without repeating the instruction word for word. Most gave a sound explanation. One officer described the immediate action but omitted the condition that governed when it should stop.
+
+Kael asked him to read the order again.
+
+The officer did so and recognised the missing part.
+
+"Why did you leave it out?" Kael asked.
+
+"I thought the first part was the purpose."
+
+"Then the order has not yet become clear to you."
+
+The officer nodded.
+
+Kael repeated the purpose and asked the officer to explain it back. The second attempt was better. He did not turn the moment into a public reprimand. He wanted the officer to learn before the exercise began, not to be embarrassed after it.
+
+He changed the briefing method. The instructor would ask for a restatement of the task and its stopping condition. The method would not be used as a ritual in which every person recited the same phrases. It would test whether the instruction had been understood.
+
+The next briefing took longer.
+
+Kael accepted the time.
+
+A minute spent clarifying a task was not necessarily a delay. It might be the reason the task could be carried out without confusion.
+
+## XXIV. The cost of a name
+
+Kael did not like having his proposal discussed without him.
+
+He recognised the vanity in that reaction. A tactical argument could be examined by people who had not been present when it was made. The record belonged to the institution, not to the person who had first spoken. He could not demand that every interpretation be delivered to him for approval.
+
+Still, he wanted the record to preserve the proposal fairly.
+
+He reviewed a summary that described his Greybridge suggestion as a desire to pursue for glory. The phrase was not supported by the original record. It reduced a tactical argument to a motive. Kael did not claim that his motives had been perfectly pure; he knew ambition had a place in his thinking. But the proposal had been made because he believed pursuit could serve the operation.
+
+He asked that the summary be corrected.
+
+The author was not trying to insult him. The writer had interpreted the outcome and compressed the disagreement into a simpler explanation. Kael did not accuse the person of malice. He showed the wording of the proposal and asked that it be described as a recommended pursuit based on the opportunity as it appeared to him at the time, declined by the sovereign in favour of protecting the crossing.
+
+The correction was made.
+
+Kael felt relief, then embarrassment at the relief. He had wanted the record to describe his reasoning accurately. He had also wanted to protect his reputation. The two desires had existed together. It would have been dishonest to pretend that he cared only about the first.
+
+He resolved to keep the record accurate even if the accurate version was not flattering. His proposal had been declined. The sovereign's decision had governed. The operation's established facts remained as recorded. The summary should say those things without inventing motive.
+
+He let the matter rest.
+
+A commander's name should not need a false history to remain worthy of respect.
+
+## XXV. Initiative under another man's command
+
+Kael considered what it meant to act under an order made by someone else.
+
+He did not want to become an officer who simply waited for the next instruction. A commander in the field had to observe, adapt and respond within the authority given. The sovereign could not decide every movement from a map room. Cedric could not be present at every training ground. The institution depended on officers capable of judgement.
+
+Yet initiative could not become a private authority.
+
+Kael reviewed an order that allowed officers to adjust the sequence according to the conditions they observed. The language was too broad. One reader might understand it as permission to change the task. Another might understand it as permission to change only the method. The ambiguity could lead to a dispute later, when the action had already been taken.
+
+He revised the proposal with a clear distinction. The purpose would remain fixed. The method could be adjusted within stated limits. A change to the purpose or a decision that affected a separate obligation required the appropriate authority. The order would identify the conditions that demanded a report.
+
+He asked Cedric to review the language.
+
+Cedric found one more ambiguity. Kael corrected it.
+
+The exchange reminded him that a good order did not eliminate field judgement. It gave field judgement a shape. The officer still had to act, but the action had to remain within the task's purpose and the authority granted.
+
+He had once thought that a clear boundary might limit initiative. He now saw that it could protect it. An officer who understood the limits could act more confidently within them. An officer who did not understand them might either hesitate unnecessarily or exceed the task.
+
+Kael preferred confidence that could be explained.
+
+## XXVI. The proposal that waited
+
+A proposal remained in Kael's folder longer than he liked.
+
+It was not rejected. It was not approved. It depended on a readiness condition that had not yet been confirmed. He had been asked to preserve the plan and return to it when the required information arrived.
+
+He read it every few days.
+
+At first, the waiting irritated him. The plan was ready. The reasoning was complete. He could identify the advantage and the limitations. The missing condition belonged to another office. He wanted the decision to move.
+
+Then he considered how he would have felt if another officer had urged him to accept a task while the same condition remained unknown. He would have demanded the information. He would have called the pressure careless. He would have been right.
+
+He placed the proposal back in the folder.
+
+The delay did not reduce the quality of the idea. It did not prove that the opportunity would remain available. It simply meant that the right to use the plan depended on a condition that had not yet been established.
+
+Kael did not turn the wait into a personal grievance. He continued with the work that could be completed. He reviewed other exercises, listened to reports and prepared the next training cycle. The proposal remained ready for examination, not ready for execution.
+
+When the condition was eventually confirmed, the plan would be reviewed again. It might still be appropriate. It might no longer fit. Kael would decide from the facts then available, not from the effort he had already invested.
+
+He began to see that a prepared plan was not a debt the world owed him.
+
+## XXVII. The value of a held position
+
+Kael had once considered a held position a temporary condition, something to endure until movement became possible.
+
+He no longer treated it that simply.
+
+Holding could be an active choice. It could preserve a crossing, protect an obligation, maintain a line of communication or keep a force available for the task it had been assigned. The choice required discipline. It could be the correct action even when it produced no visible advance.
+
+He examined the training records and found that the language used for defensive tasks often described them as waiting. The phrase suggested passivity. He changed the wording in the next exercise guide so that the objective was stated positively: preserve the designated point, maintain the ability to respond and report a change that altered the task.
+
+The change did not make a defensive duty glorious. It made its purpose clearer.
+
+An officer assigned to hold a position was not being asked to do nothing. He was being asked to protect something. The measure of his performance was not how far he advanced but whether the obligation remained intact.
+
+Kael thought of Greybridge. The sovereign had chosen to protect the crossing. The decision had been active, not passive. It had required the force to remain committed to the task even when another opportunity seemed to call.
+
+The memory had changed its shape.
+
+He still saw the turn where he had wanted to pursue. He now also saw the purpose that had made holding the crossing a meaningful choice.
+
+Both were part of his understanding.
+
+## XXVIII. The route no one owned
+
+Kael had been accustomed to thinking of a road in terms of what it allowed a force to do.
+
+A route could carry supplies, connect positions, shorten a movement or provide an approach that changed the tactical balance. The road was a resource in every plan. But it was not a military possession merely because the Banner could use it.
+
+A route inspection brought the distinction into focus. The proposed training movement was lawful within its stated limits, but the schedule assumed that ordinary traffic could yield whenever the exercise required. The local report did not support that assumption. The road served people whose work could not simply stop because a training officer had drawn a time on a page.
+
+Kael asked whether the exercise could be moved to a different period. The instructor said that this would disrupt the planned sequence. Kael asked how much of the disruption was unavoidable and how much came from a preference for the original schedule.
+
+The instructor considered the question.
+
+They reviewed the route options. One alternative was less direct but would avoid the busiest period. Another would require a different training arrangement. Neither was impossible. The original schedule had simply been easier to prepare.
+
+Kael chose the alternative that reduced the conflict with ordinary use. He did not claim that the Banner had no rights on the road. He required that those rights be exercised through the proper arrangement rather than treated as unlimited.
+
+The instructor was disappointed. The new route would take longer and would require a change to the exercise notes.
+
+Kael accepted the additional work.
+
+A force that claimed discipline had to demonstrate it outside the training ground. The people who used the road were not props in a military exercise. They had their own obligations, and the Banner's use of the route had to account for them.
+
+Kael had once seen terrain as the surface on which a decision was carried out. He now saw that the surface was part of a world that existed before the decision and would continue after it.
+
+The route did not belong to the commander.
+
+The responsibility for using it lawfully did.
+
+## XXIX. The first answer and the better answer
+
+Kael sometimes knew his answer before a question had finished.
+
+The habit made him quick. It also made him capable of listening only for the words that confirmed his first impression. He had noticed this most clearly when a junior officer described a concern about timing. Kael's first thought was that the officer was asking for more time because the officer did not want to act. The explanation showed something else: the instruction contained two different time references, and the officer had not known which one governed.
+
+Kael stopped himself from answering.
+
+He asked the officer to show him the wording. The discrepancy was present. It was not a question of courage or reluctance. The order needed correction.
+
+He amended the instruction and recorded why. The officer had not been rewarded for hesitation; he had been heard for identifying a genuine ambiguity. The distinction mattered. If every question about timing was treated as timidity, officers would learn to conceal the confusion and act on whichever interpretation seemed safest for their reputation.
+
+Kael understood how easily that could happen. He valued decisiveness and could unconsciously reward the person who sounded most confident. The confidence might be justified. It might also be a performance.
+
+He began to ask for the reason behind a recommendation before judging its speed. What did the officer know? What had been assumed? What would change the decision? Could the task still be completed if the information proved different?
+
+The questions slowed the first moments of the conversation and improved the final answer.
+
+He did not intend to become a commander who questioned everything. He wanted to question the right thing.
+
+The first answer was often the one that protected his own instinct.
+
+The better answer was the one that served the task.
+
+## XXX. The distance between charge and duty
+
+Kael's instinct for action remained.
+
+He still looked for the opening in a position. He still examined the terrain, considered timing and asked what could be gained before an opportunity disappeared. He still wanted to be the kind of commander who recognised the moment when action mattered. None of that had been removed by Greybridge.
+
+What changed was the distance he placed between the first impulse and the recommendation.
+
+He asked what the mission required. He stated what the evidence supported. He identified the resource and authority needed. He described the condition that would make the proposed course harmful or irrelevant. He accepted that the sovereign might choose another option. He remained ready to carry out the decision.
+
+He did not call restraint cowardice.
+
+He did not call aggression courage.
+
+The words had to be earned by the reasoning beneath them.
+
+The crossing remained protected in the record. The Greybridge operation remained four days, with the established injuries, deaths and wounded. Kael's proposal remained a proposal, and Eldar's decision remained the command that had been carried out. No new outcome was required to make the memory useful.
+
+Kael folded the training notes and placed them with the exercise record.
+
+He would continue to seek opportunities. He would continue to argue when he believed a course served the mission. He would continue to accept the authority that made the final decision. If he wanted other officers to speak honestly, he had to demonstrate that a declined proposal did not end their place in the command.
+
+A charge could be decisive.
+
+So could the decision to hold.
+
+He left the training room with the next exercise still to be reviewed. The work ahead would require judgement, not a copy of Greybridge. He would not know every answer before the moment came.
+
+He could make sure he asked the right question.
+
+The distance between charge and duty was not the distance between courage and fear.
+
+It was the distance between wanting to act and knowing what the action was meant to protect.
+
+## XXXI. The lesson that remained incomplete
+
+Kael had not finished learning from Greybridge.
+
+He disliked admitting it because the operation had passed into the record and the command had moved on. Yet the lesson could not be treated as a completed exercise. A future situation might present a different crossing, a different obligation, a different opportunity or a different cost. The old decision would inform the next one, not decide it in advance.
+
+He kept the training note open for revision. If an officer found a weakness in the exercise, the weakness would be recorded. If a later situation showed that the stopping condition was too narrow or too broad, the command would review it. Kael did not want a lesson to become another unquestioned rule.
+
+He thought about the people whose lives had been touched by Greybridge. The established record named the four personnel killed and the nine wounded. It recorded Eldar's three cracked ribs sustained while freeing a pinned sapper. Those facts did not need a new dramatic scene to retain their gravity. Kael's responsibility was to remember them accurately and not use them as instruments in an argument for his own reputation.
+
+He could not know whether a different order would have reduced the cost. No one could know from the record alone. To claim otherwise would be to use the dead and wounded to prove a counterfactual that had never occurred.
+
+He accepted the limits of the story.
+
+The memory would remain part of his judgement, not a verdict that ended thought.
+
+He closed the notebook only after adding a final line: **The next decision must be made from the next facts.**
