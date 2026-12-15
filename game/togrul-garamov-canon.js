@@ -61,6 +61,7 @@ export const TOGRUL_GARAMOV_CANON = Object.freeze({
     independentCommand: false,
     sovereigntyClaim: false,
     combatFunction: 'A named individual champion attached to Eldar’s immediate field presence and, when available, the existing heavy-infantry assault formation. He is not a division commander or general.',
+    formationContribution: Object.freeze({ attackBonusPct: 8, defenseBonusPct: 4, moraleBonus: 4 }),
     weapons: Object.freeze(['two-handed polehammer', 'poleaxe', 'warhammer', 'arming sword', 'sword and shield', 'dagger']),
     combatDisciplines: Object.freeze(['armoured combat', 'wrestling and grappling', 'close formation fighting', 'weapon retention and disarming', 'mounted fighting', 'breach and assault work']),
     supportingSkills: Object.freeze(['mountain warfare', 'tracking and terrain reading', 'ambush recognition', 'field survival', 'horsemanship', 'weapon care', 'wounded-person extraction', 'basic battlefield first aid'])
