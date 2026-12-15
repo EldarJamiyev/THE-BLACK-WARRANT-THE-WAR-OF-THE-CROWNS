@@ -70,6 +70,7 @@ test('Toğrul dossier resolves the official individual portrait and his exclusiv
   const html = renderCharacterDossierModalHTML(sim, TOGRUL_GARAMOV_ID);
   assert.match(html, /dossier-portrait-img/);
   assert.match(html, /data-portrait-tier="1"/);
+  assert.ok(html.includes('data-full-art="./assets/art/characters/To%C4%9Frul'), 'Dossier must resolve Toğrul to the exact official image');
   assert.match(html, /Toğrul Garamov/);
   assert.match(html, /The Black Thorn/);
 });
@@ -141,6 +142,9 @@ test('Book source and canon archive expose the same official portrait and consis
   assert.ok(novel.includes('Toğrul Garamov'));
   assert.ok(novel.includes('The Black Thorn'));
   assert.ok(novel.includes(TOGRUL_GARAMOV_PORTRAIT));
+  const togrulChapter = fs.readFileSync(path.resolve('manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md'), 'utf8');
+  assert.ok(togrulChapter.trim().split(/\\s+/).length >= 10001, 'Toğrul viewpoint chapter must meet the 10,001-word minimum');
+  assert.ok(fs.readFileSync(path.resolve('manuscript/character-development/chapters/README.md'), 'utf8').includes('19-togrul-garamov-the-black-thorn.md'));
   assert.ok(archive.includes(TOGRUL_GARAMOV_PORTRAIT));
   assert.ok(archive.includes('N.ALL_COGNITIVE_NPCS.length===100'));
   assert.ok(archive.includes('originalArtworks===239'));
