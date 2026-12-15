@@ -7,7 +7,7 @@ import { GameSimulation } from '../game/engine-core.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { getDirectedRelationship, recordDirectedRelationshipDelta } from '../game/living-realm.js';
 import { ALL_COGNITIVE_NPCS, VOICE_PROFILES } from '../game/npc-dossiers.js';
-import { CANON_CHARACTERS, CANON_TOTAL_STORY_CARD_COUNT, ART_ASSETS } from '../game/canon-data.js';
+import { CANON_CHARACTERS, CANON_TOTAL_STORY_CARD_COUNT, ART_ASSETS, STORY_CARDS } from '../game/canon-data.js';
 import { CHARACTER_LINEAGE_MAP } from '../game/political-registry.js';
 import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
 import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js';
@@ -29,6 +29,9 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.ok(fs.existsSync(path.resolve(TOGRUL_GARAMOV_PORTRAIT)), 'Official Toğrul JPG must exist in the repository');
   assert.equal(CANON_CHARACTERS.filter(character => character.id === TOGRUL_GARAMOV_ID).length, 1);
   assert.equal(CANON_TOTAL_STORY_CARD_COUNT, 1010);
+  const castCard = STORY_CARDS.find(card => card.id === 6);
+  assert.ok(castCard.text.includes('Toğrul Garamov'));
+  assert.ok(castCard.text.includes('not a Black Banner member'));
   assert.ok(CHARACTER_LINEAGE_MAP.eldar_garamov.siblings.includes(TOGRUL_GARAMOV_ID));
   assert.ok(CHARACTER_LINEAGE_MAP.serella_garamov.siblings.includes(TOGRUL_GARAMOV_ID));
   assert.deepEqual(CHARACTER_LINEAGE_MAP.togrul_garamov.parents, ['roderan_garamov', 'elira_garamov']);
@@ -91,6 +94,12 @@ test('Toğrul to Eldar loyalty stays 100/100 after a hostile relationship delta 
   assert.notEqual(reverse.fromId, TOGRUL_GARAMOV_ID);
   const sisterEdge = getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'serella_garamov');
   assert.equal(sisterEdge.loyalty, 42, 'Toğrul must not begin with 100/100 loyalty to anyone except Eldar');
+  const serellaFear = getDirectedRelationship(sim.state, 'serella_garamov', TOGRUL_GARAMOV_ID);
+  assert.equal(serellaFear.fear, TOGRUL_GARAMOV_CANON.reputation.firstContactFear, 'Everyone other than Eldar begins with fear of Toğrul’s reputation');
+  const cedricFear = getDirectedRelationship(sim.state, 'cedric_ravenshield', TOGRUL_GARAMOV_ID);
+  assert.equal(cedricFear.fear, 82);
+  const eldarFear = getDirectedRelationship(sim.state, 'eldar_garamov', TOGRUL_GARAMOV_ID);
+  assert.equal(eldarFear.fear, 0, 'Eldar is the sole exception to Toğrul’s fear reputation');
 });
 
 test('Toğrul loyalty survives NPC memory reset and negative adjustment', () => {
