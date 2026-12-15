@@ -730,3 +730,38 @@ When the first formal request arrived, Eldar did not take it from the messenger 
 The papers waited until he was ready to read them.
 
 For a short interval, the sovereign and the Grand Duchess had been two people sharing a room. It was not a lesser form of their partnership. It was part of what allowed the partnership to remain human.
+
+
+### The brother who waited for an order
+
+Toğrul appeared at the threshold without armour. He had not brought the polehammer into the room. Eldar noticed the omission before he noticed the damp edge of his brother’s hair. The weapon belonged in the yard or on its rack, not across a table where clerks were carrying messages and the household was trying to keep the morning ordinary.
+
+“You were training,” Eldar said.
+
+“I was.”
+
+“Then you should finish cooling down before you put the harness on.”
+
+Toğrul looked briefly toward the window. “I can be ready.”
+
+“I know. That is not the same as being ready for a task.”
+
+The younger man said nothing. Eldar remembered him at eight, waiting at the inner court while Roderan took the older boy toward Frostgate. He remembered the sixteen-year-old who had stood beside him after their father’s death, trying to find a way to be useful without being old enough to carry the House. The man before him was twenty-eight now, broad and powerful, but the family history had not disappeared beneath the armour.
+
+“You will remain in the Keep until I give you a specific assignment,” Eldar said. “Do not take a rumour as an order. Do not follow a messenger because he uses my name. If a message claims to come from me, have it confirmed.”
+
+Toğrul’s expression tightened at the instruction about waiting. It did not become defiance.
+
+“Understood.”
+
+“If I send you with Cedric, the task will be stated. He may direct that task. He does not inherit the right to command you in everything.”
+
+“I know who I answer to.”
+
+“I know you do. I am making sure everyone else understands the boundary.”
+
+Toğrul lowered his chin once. He wanted a task, not a speech. Eldar wanted him safe enough to be useful and controlled enough not to create a second danger beside the first. Neither pretended that the arrangement would be effortless.
+
+“Go and eat,” Eldar said. “Then return to the yard. I will call when I know what the day requires.”
+
+Toğrul turned at once. He did not ask whether the instruction was final. Eldar watched him leave and understood that the quiet obedience was not a small thing. It was a responsibility he must never treat casually.
