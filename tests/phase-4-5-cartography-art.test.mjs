@@ -109,7 +109,7 @@ test('Phase 4.5.4 — Eldar uses the official portrait in every standalone chara
 
   const fandomArchive = fs.readFileSync(path.join(ROOT, 'black_warrant_fandom_ultimate.html'), 'utf8');
   assert.ok(fandomArchive.includes(`filter(file=>file.path!=='assets/art/thumbs/eldar-garamov.webp')`), 'Do not display the stale thumbnail in the art browser');
-  assert.ok(fandomArchive.includes(`r.manifestId!=='eldar-garamov'`), 'Do not expose the stale derivative as Eldar's WebP portrait');
+  assert.ok(fandomArchive.includes(`r.manifestId!=='eldar-garamov'`), "Do not expose the stale derivative as Eldar's WebP portrait");
 
   const svg = fs.readFileSync(path.join(ROOT, 'assets/character-portraits/eldar_garamov.svg'), 'utf8');
   const svgRelativePortrait = '../art/characters/' + ELDAR_OFFICIAL_PORTRAIT.split('/').pop();
