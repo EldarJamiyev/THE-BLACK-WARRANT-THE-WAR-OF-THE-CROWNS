@@ -69,6 +69,18 @@ A promise creates an obligation only when its terms and conditions are understan
 
 The family relationship group is an ensemble, not a single chain of command. Toğrul's absolute loyalty to Eldar does not make Serella, Aliya or Cassian emotionally irrelevant. Each bond has its own history, access, trust and boundaries. A conflict involving Toğrul must record who witnessed the event, what was said, whether Eldar's instruction was authenticated, and whether the consequence belongs to family affection, professional coordination or operational authority.
 
+
+### Veyra Sorn — public advocacy, local authority and the households
+
+| Relationship | Established basis | Consequence and evidence contract |
+|---|---|---|
+| Veyra ↔ Mirelle Ashcombe | Political rivals around Blackfen, the causeway and local toll procedure. | Disagreement may be intense without assuming either woman is secretly corrupt. Use the toll book, courier register, witness statements and actual orders before assigning fault. |
+| Veyra → Eldar | A political advocate assessing a distant sovereign's response to scarcity and levies. | Her trust, respect, resentment or willingness to cooperate must respond to actions that reach her through credible channels. She is not automatically an enemy because she leads an insurgent coalition, nor an ally because her objectives include relief. |
+| Veyra ↔ Blackfen households | Leader and residents whose needs and risks differ. | The coalition does not speak with one mind. Separate households may disagree about redistribution, toll protest, negotiation, privacy and the level of risk they can accept. Veyra must not claim consent she has not received. |
+| Veyra ↔ parish wardens and relief clerks | Advocate challenging the rules and records through which relief is distributed. | Keep a procedural dispute distinct from proof of fraud. A duplicated mark, missing witness or anonymous petition requires verification and a visible path of appeal. |
+| Veyra ↔ the coalition council | Political leadership inside a decentralised organisation. | Members may support the cause but dispute tactics. Do not turn disagreement into automatic mutiny or give Veyra command over every irregular or marsh scout. |
+
+
 ## 4. The relationship triangles that create ensemble depth
 
 ### The household and sibling circle: Eldar, Aliya, Serella and Toğrul
@@ -147,3 +159,8 @@ The author may know a character's private thought. Another character may not rec
 ## Toğrul — restraint as a remembered relationship consequence
 
 The authored **The Black Thorn and the Order to Stop** chain is a concrete example of the relationship architecture in play. The event stages distinguish Toğrul's response to a training stop, Cedric's coordination role and Toğrul's own acceptance of a training boundary. The chain records participant-specific memories and branch-dependent follow-ups through the existing system. It changes only the relationship dimensions and consequences supported by the selected action; the Toğrul → Eldar loyalty invariant remains 100/100.
+
+
+## Veyra — public-interest consequence integration
+
+The [Veyra Sorn viewpoint chapter](./chapters/20-veyra-sorn-the-ashen-voice.md) expands the existing Blackfen Causeway Witnesses and Frostgate Parish Petitions story material. It distinguishes participant-specific memories: a household may remember relief received or withheld; a worker may remember an accusation that was not proven; a toll official may remember the order and records available at the time; Veyra may remember the political cost of refusing to repeat an unverified allegation. These perspectives must not collapse into a single generic "public opinion" value.

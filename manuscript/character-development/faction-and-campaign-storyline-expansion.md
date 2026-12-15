@@ -104,6 +104,15 @@ The twelve regional leaders should be able to create events from their own work,
 
 They must be permitted to refuse, negotiate, provide new evidence, delay an unsafe measure or propose a workable alternative. Such actions can change the campaign even when the person never enters a royal audience.
 
+
+### Veyra Sorn and the Insurgent Commoners Coalition
+
+Veyra Sorn leads the confirmed Insurgent Commoners Coalition from its Blackfen and outer-parish base. It opposes predatory levies, grain requisitioning and noble abuses; its decentralised council includes displaced villagers, tax-resisters and causeway irregulars. Its registered 2,500–4,000 strength describes an organisational range, not a single army under one tactical command and not the number present at any one demonstration.
+
+The faction's narrative must preserve three distinct pressures: winter relief is urgent; local stores, toll revenue and transport capacity remain finite; and the same residents who demand action can disagree about how much risk they will accept. Veyra's leadership is tested when she refuses to turn an unauthenticated petition, an incomplete delivery record or an untested store inventory into proof of conspiracy. This does not weaken her challenge to predatory policy. It makes her claims harder to dismiss.
+
+Her chapter, [Veyra Sorn — The Ashen Voice](./chapters/20-veyra-sorn-the-ashen-voice.md), gives the movement a specific point of view while leaving player-controlled policy decisions, coalition negotiations and royal outcomes open.
+
 ## 6. Campaign story spine
 
 The campaign opens at **Campaign Day 1 · Late Autumn · 06:00**. At Blackthorne Keep, the household has not yet received physical confirmation of King Aldric III's death. Only characters physically inside Valedorn can begin with direct confirmation. All other locations wait for couriers.

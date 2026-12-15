@@ -28,8 +28,9 @@ A chapter is registered as complete only when its current file exists on main, e
 | [17 — King Rovan III](./17-king-rovan-iii-the-crown-and-the-watch.md) | King Rovan III | 17,313 | complete |
 | [18 — Duke Roderic Vael — The Measure of Central Order](./18-roderic-vael-the-measure-of-central-order.md) | Duke Roderic Vael | 17,579 | complete |
 | [19 — Toğrul Garamov — The Black Thorn](./19-togrul-garamov-the-black-thorn.md) | Toğrul Garamov | 10,273 | complete |
+| [20 — Veyra Sorn — The Ashen Voice](./20-veyra-sorn-the-ashen-voice.md) | Veyra Sorn | 10,578 | complete |
 
-**Current register total:** 20/20 files meet the 10,001-word minimum; **266,163** whitespace-delimited words across the 20 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 21/21 files meet the 10,001-word minimum; **276,741** whitespace-delimited words across the 21 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 ## Canon and editorial controls
 
@@ -60,3 +61,5 @@ Maerwynn Solmere remains a canon-backed claimant with an archival and elder-line
 ## Counting method
 
 Counts use whitespace-separated tokens in the current Markdown files, including headings and front matter. This is the validator's structural measure and is not a substitute for literary review.
+
+**Veyra Sorn has a completed viewpoint chapter** ([10,578 words](./20-veyra-sorn-the-ashen-voice.md)) that complements her existing literary profile and campaign role. It develops her public advocacy, local evidence work and internal conflict without deciding player-controlled political outcomes.

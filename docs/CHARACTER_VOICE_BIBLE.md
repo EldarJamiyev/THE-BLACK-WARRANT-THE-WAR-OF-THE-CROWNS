@@ -76,3 +76,8 @@ The 10,273-word [Toğrul viewpoint chapter](../manuscript/character-development/
 ## Toğrul Garamov — authored arc voice guardrail
 
 The playable **The Black Thorn and the Order to Stop** arc must preserve the established low, blunt, economical voice. Toğrul's responses may show impatience, pride, anger or reluctant acceptance, but should not turn him into a political strategist or independent commander. His dialogue with Eldar retains familiar sibling shorthand and immediate obedience to clear authenticated orders. Dialogue with Cedric must respect their distinct offices and the requirement for Eldar's explicit task delegation.
+
+
+## Veyra Sorn — viewpoint dialogue guardrail
+
+[Veyra Sorn — The Ashen Voice](../manuscript/character-development/chapters/20-veyra-sorn-the-ashen-voice.md) grounds her urgent, fierce and bitingly eloquent voice in household consequences. She can speak with anger, but her dialogue must distinguish a verified store shortage from an expected delivery, a disputed mark from a proven forgery, and a political accusation from a legal finding. She must never speak for every poor household as though they share one mind.

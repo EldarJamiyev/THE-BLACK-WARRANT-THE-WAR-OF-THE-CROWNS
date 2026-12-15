@@ -54,7 +54,7 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 
 ## Completed manuscript work
 
-The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **20 of 20 viewpoint chapters at or above 10,001 words**, with the previously omitted Cassian chapter included and the three formerly short chapters expanded. The verified total is **266,163 whitespace-delimited words** across the 20 files.
+The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **21 of 21 viewpoint chapters at or above 10,001 words**, with the previously omitted Cassian chapter included and the three formerly short chapters expanded. The verified total is **276,741 whitespace-delimited words** across the 20 files.
 
 The three substantial catch-up expansions now in the chapter files are:
 - [Aldwin Crowe — The Memory That Must Serve](./chapters/15-aldwin-crowe-the-memory-that-must-serve.md) — 10,278 words. Adds evidence-bounded institutional memory, Cedric and Kael collaboration, recruitment history, service recognition and unresolved absence without inventing a roster or death.
@@ -155,12 +155,12 @@ The narrative architecture is now organised into three linked supplements:
 - [Factional Conflict and Main-Storyline Expansion](./faction-and-campaign-storyline-expansion.md) — faction constituencies, institutional limits, succession process, campaign movements and branch aftermath.
 - [Relationship Consequence Architecture](./relationship-consequence-architecture.md) — directed relationship changes, six ensemble triangles, ordinary-life scenes, repair and runtime memory requirements.
 
-The current viewpoint register is 20/20 above the existing word-count gate and includes 266,163 recorded words. That structural status does not certify every scene as finished literary work and does not claim that all 100 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
+The current viewpoint register is 21/21 above the existing word-count gate and includes 276,741 recorded words. That structural status does not certify every scene as finished literary work and does not claim that all 100 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
 
 
 ## Scene-level ensemble expansion — 15 December 2026
 
-In addition to the three catch-up chapter expansions, new viewpoint scenes have been added to Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. The scenes emphasise private life, humour, human-scale work, listening, disagreement, professional responsibility and the cost of authority. They are written within the existing pre-campaign viewpoint horizons and preserve the established continuity limits. The 20-file register now totals **266,163 words**.
+In addition to the three catch-up chapter expansions, new viewpoint scenes have been added to Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. The scenes emphasise private life, humour, human-scale work, listening, disagreement, professional responsibility and the cost of authority. They are written within the existing pre-campaign viewpoint horizons and preserve the established continuity limits. The 21-file register now totals **276,741 words**.
 
 
 The register review also normalised the second Aliya viewpoint chapter's metadata to the same explicit third-person-limited, chronology, continuity and manuscript-status fields used by the chapter validator. No validator requirement was relaxed.
@@ -174,3 +174,8 @@ The register review also normalised the second Aliya viewpoint chapter's metadat
 ## Toğrul Garamov — narrative and gameplay integration
 
 The [Toğrul Garamov viewpoint chapter](./chapters/19-togrul-garamov-the-black-thorn.md) is complete at 10,273 words. His story also has a three-stage playable chain, **The Black Thorn and the Order to Stop**, in the existing authored campaign event engine. Its branch-dependent choices establish training safety, the separation of household-champion duty from Banner command, and Toğrul's own bounded training arrangement. The arc writes to the existing NPC consequence and memory pipeline. It does not alter his 100/100 directed loyalty to Eldar or change any military roster.
+
+
+### Veyra Sorn — completed viewpoint chapter
+
+[Veyra Sorn — The Ashen Voice](./chapters/20-veyra-sorn-the-ashen-voice.md) is the twenty-first registered third-person-limited viewpoint chapter at **10,578 words**. It makes her Blackfen and border-parish advocacy concrete through disputed relief entries, an unauthenticated petition, a delayed relief cart, an incomplete store inspection and the difficulty of fair local hearings. It preserves her established aim of preventing winter starvation without bloody reprisals, her leadership of the decentralized Insurgent Commoners Coalition, and the independent agency of the households she represents. No hidden mastermind, invented coup, predetermined succession or player-controlled outcome is added.

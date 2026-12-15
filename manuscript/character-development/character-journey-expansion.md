@@ -214,6 +214,25 @@ A scene may establish a new fact only when the fact is source-compatible and the
 
 **Guardrails:** do not reduce him to a villain or make every centralising policy irrational. His doctrine must have real benefits and genuine risks.
 
+
+### Veyra Sorn — The Ashen Voice
+
+**Established foundation:** Veyra is the Ashen Voice and head of the confirmed Insurgent Commoners Coalition, rooted in Blackfen and outer Valedorn parishes. Her public cause opposes predatory war levies, grain requisitioning and noble abuses. Her defined aims are preventing winter starvation, addressing causes of distress rather than suppressing symptoms, and protecting the safety and dignity of affected people. Her coalition is decentralized; its registered strength is not a crowd that can be assumed present at every hearing.
+
+**Journey question:** Can a leader preserve the force of public anger while refusing to turn suspicion into proof or a population into a single political instrument?
+
+**Progression:** advocate who measures authority against empty household stores → confronted by disputed relief records and unequal parish procedures → refuses to let duplicated entries become automatic fraud accusations → challenges the causeway toll and its recordkeeping without deciding fault before evidence → discovers that a public movement can repeat the coercion it opposes → separates verified delays, disputed claims and untested allegations → submits a structured petition while preserving the coalition's right to disagree internally.
+
+**Psychological pressures:** Veyra is fierce, ambitious, pragmatic and suspicious. Her impatience is sometimes justified by immediate need, but it can tempt her to accept an accusation because it fits a pattern she already fears. She wants those who profit from scarcity to face consequences; she must still distinguish a proven abuse from a convenient target. She is not a saint, a secret mastermind or an uncomplicated populist heroine.
+
+**Required scene work:** one household that wants separate relief accounts without being declared divided; one worker who refuses to be used as the symbol of a petition he did not sign; witnesses who agree that a relief cart was stopped but disagree about whether an exemption notice had arrived; a store inspection that separates suspect stock from uncontested stock; a dispute with Mirelle Ashcombe that respects both the causeway's public function and the residents' grievances; an internal coalition meeting where members disagree about protest, negotiation and risk; an oral petition for someone unable to use the written process; a final statement that promises action but does not claim a grain delivery or royal outcome that has not occurred.
+
+**Relationship and agency contract:** Veyra is not merely an enemy or ally of Eldar. Her view of his rule must respond to specific decisions and their consequences. Her disputes with Mirelle are institutional and political, not proof of personal treachery. The people she represents retain distinct household interests, fears and consent. No household automatically supports her coalition, and no coalition member automatically agrees with every tactic.
+
+**Guardrails:** no Sealed Granary mastermind, no invented patron or secret lineage, no conflation of separate scarcity events, no unsupported massacre or casualty count, no universal claim that every noble or every insurgent acts alike, no premature confirmation of King Aldric III's death at Blackfen on Campaign Day 1, and no predetermined alliance or succession outcome.
+
+**Completed manuscript:** [Veyra Sorn — The Ashen Voice](./chapters/20-veyra-sorn-the-ashen-voice.md), 10,578 words.
+
 ### Duke Roderic Vael — The Measure of Central Order
 
 **Fixed foundation:** a canon-backed political opponent associated with a stronger central-order claim and tension around the martial independence of Electors.

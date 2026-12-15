@@ -131,7 +131,7 @@ The live chapter directory contained 19 Markdown viewpoint files, while the prio
 | Hadrik Stonehand | 5,161 | 10,088 | 4,927 |
 | King Rovan III | 4,289 | 10,191 | 5,902 |
 
-The corrected register contains 20 linked rows, including the previously omitted Cassian chapter, and records **266,163 words**. The register format is aligned with the regular expression and exact-file matching used by scripts/validate-character-chapters.mjs.
+The corrected register contains 21 linked rows, including the previously omitted Cassian chapter, and records **276,741 words**. The register format is aligned with the regular expression and exact-file matching used by scripts/validate-character-chapters.mjs.
 
 ### New narrative architecture
 
@@ -153,12 +153,17 @@ This record describes the exact authored changes. It does not claim that the rep
 
 ### Scene-level expansion update
 
-New single-viewpoint scenes have been added to thirteen principal manuscripts: Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. Their scene engines deliberately vary between domestic life, humour, professional disagreement, local knowledge, administrative power and ordinary human interaction. The current chapter register totals **266,163 words** across 20 viewpoint files, with 20/20 above the existing structural minimum. This remains a structural verification, not a claim that every character in the 100-NPC registry has a complete viewpoint arc or that emotional impact can be automated.
+New single-viewpoint scenes have been added to thirteen principal manuscripts: Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. Their scene engines deliberately vary between domestic life, humour, professional disagreement, local knowledge, administrative power and ordinary human interaction. The current chapter register totals **276,741 words** across 21 viewpoint files, with 21/21 above the existing structural minimum. This remains a structural verification, not a claim that every character in the 100-NPC registry has a complete viewpoint arc or that emotional impact can be automated.
 
 
-The second Aliya viewpoint chapter was normalised to the validator's explicit single-viewpoint, chronology, continuity and manuscript-status metadata rather than weakening the validation rule. Its verified registered length is 12,851 words. The corrected 20-chapter register now totals **266,163 words**.
+The second Aliya viewpoint chapter was normalised to the validator's explicit single-viewpoint, chronology, continuity and manuscript-status metadata rather than weakening the validation rule. Its verified registered length is 12,851 words. The corrected 21-chapter register now totals **276,741 words**.
 
 
 ### Toğrul Garamov viewpoint completion
 
-Toğrul Garamov is the 100th cognitive NPC and now has a completed 10,273-word third-person-limited viewpoint chapter, alongside his canon-bound reference biography. The new chapter develops childhood, family grief, training, restraint, material limits, household champion boundaries and Day 1 readiness without adding a battle, casualty, office or troop count. The 20-file chapter register totals **266,163 words** and all 20 files meet the 10,001-word minimum. The 100-character runtime registry remains distinct from viewpoint manuscript coverage.
+Toğrul Garamov is the 100th cognitive NPC and now has a completed 10,273-word third-person-limited viewpoint chapter, alongside his canon-bound reference biography. The new chapter develops childhood, family grief, training, restraint, material limits, household champion boundaries and Day 1 readiness without adding a battle, casualty, office or troop count. The 21-file chapter register totals **276,741 words** and all 20 files meet the 10,001-word minimum. The 100-character runtime registry remains distinct from viewpoint manuscript coverage.
+
+
+### Veyra Sorn viewpoint completion
+
+Veyra Sorn now has a 10,578-word third-person-limited viewpoint chapter, [Veyra Sorn — The Ashen Voice](../manuscript/character-development/chapters/20-veyra-sorn-the-ashen-voice.md). It expands her established Blackfen scarcity and border-parish role through independent household perspectives, contested evidence, procedural pressure and the moral risk of turning legitimate anger into collective accusation. The chapter does not invent a Sealed Granary mastermind, new battle, casualty count or political outcome. The 21-file chapter register now totals **276,741 words**, with all 21 files at or above 10,001 words.

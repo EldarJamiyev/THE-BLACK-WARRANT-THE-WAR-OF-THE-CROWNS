@@ -164,6 +164,8 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 
 **Question:** How long can people wait for lawful process when hunger is immediate?
 
+**Completed viewpoint manuscript:** [Veyra Sorn — The Ashen Voice](../manuscript/character-development/chapters/20-veyra-sorn-the-ashen-voice.md), 10,578 words. The chapter preserves her established role and unresolved choices while giving her local advocacy, evidence discipline, political impatience and concern for community dignity a fully dramatized point of view.
+
 ### Harlan Wycliffe
 **Anchor:** Chief Master of Coin and Granaries; audited reserves and separate accounts.
 

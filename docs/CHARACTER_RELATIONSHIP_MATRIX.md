@@ -124,3 +124,8 @@ The [Toğrul Garamov viewpoint chapter](../manuscript/character-development/chap
 ## Toğrul — gameplay consequence coverage
 
 The authored **The Black Thorn and the Order to Stop** chain converts the Toğrul relationship boundaries into three player-owned decisions. It records the actual selected branch and the relevant NPC participant through the existing memory pipeline. The 100/100 loyalty invariant remains strictly directed Toğrul → Eldar; it is not copied to Eldar → Toğrul or any other family or command relationship. Cedric's role remains coordination of Banner duties, not inherent personal command over Toğrul.
+
+
+## Veyra Sorn viewpoint synchronization
+
+The [Veyra Sorn chapter](../manuscript/character-development/chapters/20-veyra-sorn-the-ashen-voice.md) provides scene evidence for her existing major-supporting profile. Relationship changes must remain directed and event-based: Veyra's view of Eldar depends on policies and verified outcomes that reach Blackfen; her rivalry with Mirelle remains political and institutional; households represented by the coalition retain independent needs and consent.
