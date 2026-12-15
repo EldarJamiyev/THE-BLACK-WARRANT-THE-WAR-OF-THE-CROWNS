@@ -125,5 +125,5 @@ test('Book source and canon archive expose the same official portrait and consis
   assert.ok(novel.includes(TOGRUL_GARAMOV_PORTRAIT));
   assert.ok(archive.includes(TOGRUL_GARAMOV_PORTRAIT));
   assert.ok(archive.includes('N.ALL_COGNITIVE_NPCS.length===100'));
-  assert.ok(archive.includes('originalArtworks===239'));
+  assert.ok(archive.includes('originalArtworks===240'));
 });
