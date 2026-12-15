@@ -4,7 +4,7 @@ Extended, canon-bounded viewpoint manuscripts for the principal political, milit
 
 ## Saved-file completion register
 
-A chapter is counted as complete only when its current file exists on `main` and exceeds 10,000 whitespace-delimited words. Counts are recalculated from the current UTF-8 Markdown files fetched from GitHub during this audit.
+A chapter is counted as complete only when its current file exists on `main` and exceeds 10,000 whitespace-delimited words. Counts below are recalculated from the current UTF-8 Markdown files fetched from GitHub.
 
 | No. | Character / viewpoint | File | Saved words | Status |
 |---:|---|---|---:|---|
@@ -27,20 +27,20 @@ A chapter is counted as complete only when its current file exists on `main` and
 | 17 | King Rovan III | 17-king-rovan-iii-the-crown-and-the-watch.md | 4,289 | Below threshold |
 | 18 | Duke Roderic Vael — canon-backed political counterpart | 18-roderic-vael-the-measure-of-central-order.md | 17,078 | Complete |
 
-**Final audit:** 15/18 chapters meet the 10,001-word minimum; 3 are below threshold; 0 are missing. Total words in successfully fetched files: 201,595. Do not treat a chapter marked *Below threshold* or *Missing* as complete.
+**Latest audit:** 15/18 chapters meet the 10,001-word minimum; 3 are below threshold; 0 are missing. Total saved words across files successfully fetched: 201,595. Chapters marked *Below threshold* or *Missing* are not complete.
 
 ## Canon and editorial controls
 
 - Preserve `ELDAR_GARAMOV_CANON.md`, the character arc bible, relationship matrix and established manuscript chronology.
-- Keep each chapter in a distinct third-person limited viewpoint. A character may observe actions and read reports, but may not know another person's private thoughts without evidence.
-- No supernatural or magical explanations. Characters and events remain grounded and mortal.
-- Keep Aliya Jamiyeva's civil Regency Writ separate from Cedric Ravenshield's military continuity authority.
-- The Black Banner is a finite institution. Its founding body comprised approximately six hundred experienced volunteers; its later sworn strength is one thousand. Neither figure implies simultaneous availability for every duty.
-- Preserve the established Greybridge record: Kael Draven proposed pursuit; Eldar declined it in favour of protecting the crossing. Do not recast professional disagreement as betrayal or invent an alternate outcome.
-- Hadrik Stonehand's established commissions include Eldar's practice swords, Nightfall and Eldar's armour. Do not invent technical specifications, hidden makers or new artefacts. The Thorgar reference remains unresolved.
-- King Rovan III respects the Garamov Compact and carries the established northern responsibilities of the levies and the Monolith watch. Do not invent a new treaty, troop transfer or joint command.
+- Keep every chapter in a distinct third-person limited viewpoint. Characters may observe conduct and read reports, but may not know another person's private thoughts without evidence.
+- No supernatural or magical explanations. The setting and its people remain grounded and mortal.
+- Aliya Jamiyeva's civil Regency Writ remains distinct from Cedric Ravenshield's military continuity authority.
+- The Black Banner is finite. Its founding body comprised approximately six hundred experienced volunteers; its later sworn strength is one thousand. Neither number means all members are simultaneously available for every duty.
+- Preserve Greybridge: Kael Draven proposed pursuit; Eldar declined it in favour of protecting the crossing. Do not recast the professional disagreement as betrayal or invent another outcome.
+- Hadrik Stonehand's established commissions include Eldar's practice swords, Nightfall and Eldar's armour. Do not invent specifications, hidden makers or new artefacts. The Thorgar reference remains unresolved.
+- King Rovan III respects the Garamov Compact and carries the established northern duties of the levies and the Monolith watch. Do not invent a new treaty, troop transfer or joint command.
 - Aldwin Crowe's founding recruitment and annals role is distinct from Cedric's military command. The Lost Brotherhood remains separate from the Black Banner.
-- Preserve unresolved intelligence, political and relationship questions. Do not turn a hypothesis, inference or incomplete source into confirmed fact.
+- Preserve unresolved intelligence, political and relationship questions. Do not turn hypotheses, inferences or incomplete sources into confirmed facts.
 
 ## Maerwynn Solmere continuity note
 
@@ -48,4 +48,4 @@ Maerwynn Solmere appeared in the earlier comparison list, but the checked charac
 
 ## Counting method
 
-Word counts use whitespace-separated tokens in the fetched Markdown file, including headings and front matter. This is a consistent repository progress measure, not a substitute for literary review.
+Counts use whitespace-separated tokens in the fetched Markdown files, including headings and front matter. This is a consistent repository progress measure, not a substitute for literary review.
