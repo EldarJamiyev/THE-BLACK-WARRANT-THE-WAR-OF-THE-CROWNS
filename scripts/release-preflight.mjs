@@ -5,7 +5,7 @@
  *   1. Zero runtime npm dependencies in package.json.
  *   2. Strictly Pure-2D runtime (zero Three.js / WebGL / .glb / .gltf runtime imports in game/ or game.html).
  *   3. Zero hardcoded secret patterns or tracked .env files in Git.
- *   4. All 239 canonical artwork records intact, 120/120 settlements illustrated,
+ *   4. All 240 canonical artwork records intact, 120/120 settlements illustrated,
  *      13/13 Blender seat miniatures, 7/7 2K battlefields, 6/6 tactical unit sheets,
  *      and Tier 0 boot SFX strictly under 350 KB.
  */
@@ -103,8 +103,8 @@ try {
 // 4. Asset & Manifest Completeness + Boot Budget
 const artBase = JSON.parse(fs.readFileSync('assets/art/manifest.json', 'utf8'));
 const origCount = Object.keys(artBase.characters || {}).length + Object.keys(artBase.locations || {}).length + Object.keys(artBase.factions || {}).length;
-if (origCount === 239) pass('Protected artwork records verified: 239 (including alternate image paths).');
-else fail(`Expected 239 canonical artwork records, found ${origCount}.`);
+if (origCount === 240) pass('Protected artwork records verified: 240 (including alternate image paths).');
+else fail(`Expected 240 canonical artwork records, found ${origCount}.`);
 
 const artExt = JSON.parse(fs.readFileSync('assets/art/extended-manifest.json', 'utf8'));
 if (artExt.settlementCoverage?.illustratedCanonicalSettlements === 120) pass('Canonical settlement art coverage: 120/120 illustrated (incl. saints_rest).');
