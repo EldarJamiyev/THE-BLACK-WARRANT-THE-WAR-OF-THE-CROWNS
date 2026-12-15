@@ -35,6 +35,13 @@ A change needs a traceable event, the affected character’s interpretation and 
 | Cedric ↔ Kael | Military command environment; differing approaches to aggression/restraint. | Field initiative versus command cohesion. | Tactical disagreement without artificial incompetence. |
 | Aliya ↔ civil officers | Regency Writ and civil administration. | Authority, consultation, public welfare and limited stores. | Correct chain of authority and each officer’s responsibility. |
 
+| Toğrul → Eldar | Younger full brother; Toğrul is four years younger and his directed personal loyalty to Eldar is an immutable 100/100. | Intense protective attachment, aggression under threat and the difficult obligation to obey a direct order to stand down. | The fixed loyalty edge remains 100/100; other axes may change through witnessed interaction. No other person inherits Eldar’s inherent authority over Toğrul. |
+| Eldar → Toğrul | Eldar’s younger full brother and household front-line champion. | Affection and responsibility alongside the need to set boundaries and give him meaningful duties. | Eldar’s orders, witnessed family conduct and actual consequences; do not assume either brother’s unspoken thoughts.
+| Toğrul ↔ Serella | Younger brother and elder sister; family order is Serella, Eldar, Toğrul. | Serella’s archival and constitutional responsibilities versus Toğrul’s physical, immediate way of responding to danger. | Sibling familiarity and observed conduct; Serella is not automatically his commander.
+| Toğrul ↔ Aliya | Brother-in-law; recognizes Aliya as Eldar’s independent wife and Grand Duchess. | Protectiveness around Eldar must coexist with respect for Aliya’s independent judgement and civil authority. | Do not make Toğrul her subordinate by default or invent hostility between them.
+| Toğrul ↔ Cassian | Cousins within the same Garamov family circle through Eldar and Serella. | Family familiarity, political caution and Cassian’s established concealed compromise. | Do not invent an early feud or give Toğrul knowledge of Cassian’s private dealings without evidence.
+| Toğrul ↔ Cedric | Household champion and Black Banner Captain-General/second-in-command are distinct roles. | Cedric must preserve command cohesion while Toğrul remains outside Banner command. | Cedric can direct Toğrul only within a specific task explicitly delegated by Eldar; no general command transfer.
+
 ## Relationship progression record
 
 For each important relationship, record:
@@ -55,6 +62,7 @@ For each important relationship, record:
 - NPCs may disagree without becoming enemies.
 - Personal secrets require a legitimate knowledge path. Rumour is not proof.
 - Relationship state is directed; do not assume both parties feel the same about an event.
+- Toğrul’s directed loyalty to Eldar is the sole immutable 100/100 relationship axis for this character; do not clamp, decay, rewrite or transfer it through ordinary opinion simulation.
 - Never assign unsupported betrayal to Aliya, Serella, Cedric, Lucien or sworn Banner members.
 
 ## Game-system checks
@@ -64,7 +72,8 @@ Existing memory and relationship systems remain authoritative. New guidance must
 - episodic memory preserves source, day and confidence;
 - secrets respect visibility and evidence gates;
 - summaries do not contradict archived exchanges;
-- save/load preserves directed relationships, promises and grievances;
+- save/load preserves directed relationships
+- Toğrul → Eldar loyalty remains exactly 100 before and after memory migration, negative deltas, save/load and dialogue consequences; reverse or third-party edges are not silently rewritten., promises and grievances;
 - offline and live dialogue use the same boundaries;
 - NPCs do not know another character’s private interior state merely because the author does.
 
