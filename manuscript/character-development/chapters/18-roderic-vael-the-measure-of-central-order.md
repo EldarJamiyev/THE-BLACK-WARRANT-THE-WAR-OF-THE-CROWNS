@@ -1076,3 +1076,316 @@ Roderic placed the paper on the table.
 The argument would continue. The decision had not been made.
 
 That was where the record ended.
+
+
+---
+
+## XXXVI. The office that wanted a single answer
+
+The central office returned with a request for a single rule.
+
+Its officials had compared the local responses and wanted Roderic to decide which of the proposed approaches should become the general standard. They had prepared a table showing where the methods differed. They had also described the differences as inefficiencies that could be removed by selecting one procedure.
+
+Roderic examined the table.
+
+Several differences were unnecessary. They had survived because offices copied their predecessors without reviewing the original purpose. Other differences reflected real conditions: the responsibilities were not identical, the available support was not the same and the local authorities carried different obligations. A single rule might remove the first kind of difference. It might make the second kind more difficult to manage.
+
+He asked the office to identify which variations changed the result and which merely changed the sequence.
+
+The officials had not made that distinction. They had counted every variation as a deviation from the preferred form.
+
+Roderic asked them to repeat the analysis. A common standard should define the result that every jurisdiction had to achieve. The means could remain different where local conditions required it and where the method did not undermine the common purpose. If a local procedure failed to meet the standard, the centre could require correction. If the method achieved the standard, difference alone was not evidence of disobedience.
+
+An official worried that the approach would be harder to inspect.
+
+Roderic agreed. Inspection would have to examine outcomes and reasons, not merely whether every office had copied the same sequence. That demanded more competent review. It also reduced the incentive to follow a visibly uniform procedure that did not fit the actual task.
+
+The central office revised the proposal.
+
+Roderic had not given it the single rule it wanted. He had given it a common result and a defined way to judge variation.
+
+Order did not require every hand to move identically.
+
+It required every hand to know what the work was meant to accomplish.
+
+---
+
+## XXXVII. The council member who feared a weak centre
+
+A council member argued that the revised proposal would make the centre appear uncertain.
+
+The member wanted a clearer declaration of central supremacy. If the Electors were allowed to debate the limits of every directive, the centre might never be obeyed when obedience mattered. The member believed that authority had to be visible before a crisis, not negotiated during one.
+
+Roderic understood the concern.
+
+He asked what the member meant by supremacy. Did it mean that the centre could define a common objective? Could it issue binding instructions within a recognised legal scope? Could it take over a local command whenever the centre considered the situation important? The member answered yes to all three.
+
+Roderic separated the answers.
+
+The first two could be defined within a constitutional framework. The third required a condition and a review, or else it would make every local responsibility dependent on the centre's preference. The member insisted that a ruler who had to explain every order would become weak.
+
+Roderic asked whether a lawful limit weakened a power or defined it.
+
+The member replied that limits were useful only when the centre remained able to act.
+
+Roderic agreed. That was why the proposal had to state where the centre could act without waiting for every local approval. He did not want a system in which one Elector could prevent a common response by withholding agreement. He also did not want a system in which the centre could call every disagreement an emergency.
+
+The discussion remained unresolved.
+
+Roderic recorded the member's objection accurately. He did not treat it as a threat. The council needed to understand the fear that the revised framework might be too restrained. The Electors needed to understand the fear that a broad central power might become permanent.
+
+A constitutional decision would have to answer both fears.
+
+It could not simply declare one side foolish.
+
+---
+
+## XXXVIII. The official who had never seen the frontier
+
+The official had written a confident assessment of frontier implementation without having visited the jurisdictions concerned.
+
+Roderic asked how the official had arrived at the conclusion.
+
+The answer cited reports and summaries. That was not inherently inadequate; an official could make a sound decision from reliable records without personally visiting every place. But the assessment treated the summaries as complete and did not identify which local conditions had not been observed directly.
+
+Roderic asked for the source list.
+
+The same central report appeared repeatedly. Several later summaries relied upon it. The apparent number of confirmations was therefore misleading. The information had one origin, not several independent sources.
+
+He asked the official to correct the assessment and identify the source chain. The office would request a direct account from the responsible local authority where the missing information materially affected the decision.
+
+The official felt accused.
+
+Roderic explained that the point was not whether the official had travelled. It was whether the evidence had been represented accurately. A ruler could make decisions from reports. The centre had to know which reports were independent and which repeated the same source.
+
+The corrected assessment revealed that one local condition remained unknown. The central proposal could proceed in its general form, but the implementation plan needed a review before it was applied to that jurisdiction.
+
+Roderic accepted the result.
+
+He was reminded that a central authority could become detached without noticing. The distance between the capital and the frontier was not merely a matter of miles. It was the distance between the information held by one office and the life described by another.
+
+The centre could not solve that distance by speaking more confidently.
+
+It had to improve the way it listened.
+
+---
+
+## XXXIX. The private cost of being the man who says no
+
+Roderic found refusal easier when the proposal was plainly unlawful.
+
+The harder refusals involved proposals he believed might work, but whose conditions had not been established. A policy could be useful and still be premature. A central power could be justified in principle and still be drafted too broadly. A local objection could be incomplete and still contain a fact that changed the decision.
+
+He had to say no to some of the people whose support he needed.
+
+A supporter presented a request to move forward with the broadest version of the central authority. The supporter believed that a political moment existed and that delay would allow the Electors to organise opposition. Roderic knew that the timing might be favourable. He also knew that the draft still contained an undefined power.
+
+He refused to approve it in that form.
+
+The supporter accused him of sacrificing the opportunity to win.
+
+Roderic felt the force of the accusation. Political work required timing, and a careful proposal could lose support while the author continued to refine it. He did not pretend that caution was free. But if he accepted a power whose scope remained unclear, he might win the argument and lose control of what the argument created.
+
+He told the supporter that the proposal would proceed when its legal limits were sufficiently clear. He did not promise that every Elector would accept it. He did not claim that the next opportunity would be as favourable.
+
+The supporter left disappointed.
+
+Roderic remained at the table and considered whether he had been too cautious. He could not answer the question from the political mood alone. He returned to the draft and reviewed the unresolved authority.
+
+The gap remained.
+
+He had made the decision he could defend.
+
+---
+
+## XL. The appeal that changed nothing and still mattered
+
+An Elector appealed a central decision that had been properly authorised.
+
+The appeal did not identify an error of jurisdiction. It argued that the decision's cost had been underestimated and that the implementation sequence would damage a local obligation. Roderic read the appeal and saw that its legal argument was weak but its practical concern deserved examination.
+
+An adviser recommended dismissing it.
+
+Roderic asked whether the adviser had examined the local cost.
+
+The answer was that the central authority had already made the decision.
+
+"That tells me who decided. It does not tell me whether the cost was examined."
+
+The adviser reviewed the source papers. The cost had been mentioned but had not been quantified or compared with the alternatives. The local office had not supplied all the necessary information at the time. The central decision had been lawful, but the implementation detail remained open to improvement.
+
+Roderic did not overturn the central decision. He asked for the implementation plan to be reviewed and the local authority to supply the missing information. The decision's objective remained in force. The method could be adjusted if the evidence justified it.
+
+The Elector was not given the veto that had been requested.
+
+The central office was not permitted to ignore the appeal merely because it had already won the jurisdictional argument.
+
+Roderic thought the distinction important. A review did not always reverse a decision. Sometimes it confirmed the authority and improved the method. A process that only existed to overturn central orders would be unstable. A process that could never change anything would be decorative.
+
+The appeal had changed the implementation.
+
+That was enough to justify hearing it.
+
+---
+
+## XLI. The day the central office was wrong twice
+
+A central office issued a summary that contained two related errors.
+
+The first was a misclassification of a local obligation. The second was an incorrect statement about the authority under which the central office had acted. The first error had affected the recommendation. The second had affected the explanation given to the Elector.
+
+Roderic asked for the original decision file.
+
+The record showed that the office had treated a local duty as if it were subordinate to the proposed central measure. The legal authority did not support that description. The central measure could require coordination, but it did not automatically displace the local duty. The office had then used the mistaken description to claim that the local authority was refusing a valid instruction.
+
+Roderic was angry.
+
+He did not allow the anger to determine the correction. He asked the legal adviser to state precisely which part of the decision remained valid and which part required review. The objective could still be pursued through a different method. The central office had to withdraw the false statement about the local authority's refusal.
+
+The correction was issued.
+
+Roderic asked that the original summary remain in the file as superseded, that the Elector receive the corrected explanation and that the office review whether similar classifications had been used elsewhere. He did not order a general punishment before the cause had been examined.
+
+The official responsible argued that the error had been made in good faith.
+
+Roderic said that good faith mattered to the assessment of conduct. It did not make the statement accurate.
+
+The office corrected the file.
+
+Roderic understood that this would be used by opponents as evidence against centralisation. He would not hide it. A central authority that could not correct itself would confirm the very fears it asked the Electors to set aside.
+
+The centre had been wrong.
+
+It would say so.
+
+---
+
+## XLII. The difference between a concession and a correction
+
+A supporter described Roderic's latest revision as a concession to the Electors.
+
+Roderic objected to the term.
+
+A concession suggested that he had surrendered a sound argument to gain political support. The revision had changed because the original wording did not adequately distinguish the powers being proposed. It was a correction, not a bargaining gesture.
+
+The supporter insisted that the distinction was merely rhetorical.
+
+Roderic disagreed. If every correction were described as a concession, officials would become reluctant to amend their work. They would fear that admitting an error meant losing political ground. The centre would then protect its first wording even when the evidence showed that a better one was available.
+
+He asked the supporter to examine the revised clause.
+
+The central authority retained the ability to establish common priorities and issue binding directions within the defined scope. The revised wording clarified the method for review and the limits of emergency authority. It did not eliminate the central power. It made its use more defensible.
+
+The supporter read the clause again.
+
+"Some Electors will still oppose it."
+
+"Yes."
+
+"Then what has the revision gained?"
+
+"It has removed an objection that was justified by our wording."
+
+The supporter did not look fully persuaded.
+
+Roderic accepted that. A political measure could remain controversial after every avoidable error had been corrected. The purpose of revision was not to guarantee agreement. It was to ensure that the remaining disagreement concerned the actual principle rather than a defect that should never have been in the draft.
+
+He approved the clause for the next review.
+
+He would not call accuracy a concession.
+
+---
+
+## XLIII. The people who would implement the decree
+
+Roderic asked to see the implementation sequence, not only the constitutional text.
+
+The legal office had completed its work on authority. The administrative office had prepared the forms and instructions that would carry the decision into the jurisdictions. Roderic wanted to know whether the practical sequence matched the legal structure.
+
+The first draft assumed that every office could begin at once. The local reports showed that some would need to adjust existing procedures. The implementation plan did not identify who would provide guidance or what would happen if a local office found that a required resource was unavailable.
+
+Roderic asked the administrative director to walk through the first week of implementation.
+
+The director described the expected steps but could not answer what would happen if the central form did not fit a local record system. The legal office had defined the authority. The administrative office had not planned the exception process.
+
+Roderic asked for the two offices to work together.
+
+The revised sequence provided a period for local readiness checks, a channel for reporting a genuine implementation problem and a central review of requests that affected the common objective. The process did not allow every office to delay the measure indefinitely. It did allow the centre to distinguish between reluctance and inability.
+
+Roderic examined the revised plan.
+
+He understood that a constitutional power could look complete on paper and fail when the first official tried to use it. The people who implemented the measure were not an afterthought. They were the bridge between the law and its effect.
+
+He approved the sequence for further review.
+
+A central order had to be more than a sentence that could be signed.
+
+It had to be something another person could carry out.
+
+---
+
+## XLIV. The doctrine without a speech
+
+Roderic was asked to deliver a statement explaining why he supported centralisation.
+
+He prepared it, then set it aside.
+
+The draft was not inaccurate. It was simply too confident in its own summary. It described fragmentation as the central danger and coordination as the obvious answer. It made little room for the fact that local authority could solve problems the centre did not yet understand.
+
+He decided to answer questions instead.
+
+The council asked why the existing arrangement was insufficient. Roderic described the cases in which conflicting obligations had delayed a common response. He did not describe every disagreement as a refusal. He identified where central coordination had been needed and where local procedures had been sufficient.
+
+A member asked whether the centre should be able to override an Elector.
+
+Roderic said that the authority had to be defined by law, tied to a purpose and open to review. He did not conceal that the proposal would grant the centre more power. He did not claim that the transfer was harmless.
+
+Another member asked whether a central authority might become tyrannical.
+
+Roderic answered that any concentration of power carried that risk. The answer was not to deny the risk but to create boundaries and records that allowed the authority to be challenged when it exceeded its lawful scope.
+
+The questions were difficult.
+
+He preferred that to delivering a speech that made the debate sound settled. A political doctrine needed to be examined by the people whose authority it would affect. Roderic could defend his position. He could not make the question disappear by speaking more elegantly.
+
+The session ended without agreement.
+
+The record showed the questions and the answers.
+
+That was better than a declaration that everyone had understood.
+
+---
+
+## XLV. The measure of central order
+
+Roderic returned to the constitutional papers after the council session.
+
+The proposal still required a decision that had not yet been made. Some powers had been clarified. Some administrative problems had been addressed. The central issue of how far the centre could direct local military authority remained contested. The Electors had not agreed, and the centre had not withdrawn its position.
+
+Roderic understood the political cost.
+
+He still believed that the realm needed an authority capable of coordinating common security. He did not believe that every Elector would always act with the wider interest in mind. He also knew that a central authority could become careless when it stopped listening to the local consequences of its decisions.
+
+The work had changed his argument. It had not erased his conviction.
+
+He wanted a centre that could act without asking permission from every local office for every common priority. He also wanted a system that required the centre to explain its authority, preserve the record and accept review when its actions exceeded the purpose for which they had been authorised.
+
+He did not know whether the Electors would accept that balance.
+
+He did not know whether the central council would accept every limit.
+
+He could still make the case.
+
+Roderic signed the latest paper for continued consideration. He did not describe it as a final settlement. The constitutional debate remained open. No new war, treaty or military arrangement had been created by the document.
+
+He placed the papers beside the map.
+
+The map showed jurisdictions.
+
+The paper described the authority that might connect them.
+
+Neither was the realm itself. The realm was made of people who would live under the decisions and offices that would carry them out.
+
+Roderic believed in central order.
+
+He would have to keep proving that the order he sought could bear the weight of the authority he wanted to give it.
