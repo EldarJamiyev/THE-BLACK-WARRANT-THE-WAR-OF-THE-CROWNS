@@ -21,7 +21,7 @@ These files are authoring frameworks and development targets, not automatic cano
 
 ## Completed character chapters
 
-- **[Character chapter register](./character-development/chapters/README.md):** nineteen independent viewpoint chapters with verified word counts and continuity notes. Toğrul’s supporting biography is indexed separately and is not counted as a completed viewpoint chapter. Five additional chapters for Eldar, Cassian, Isolde, Caelia and Severic contribute 51,757 new manuscript words.
+- **[Character chapter register](./character-development/chapters/README.md):** twenty independent viewpoint chapters with verified word counts and continuity notes, including Toğrul’s completed 10,273-word third-person-limited chapter. His separate supporting biography remains a canon reference, not an additional viewpoint chapter. Five additional chapters for Eldar, Cassian, Isolde, Caelia and Severic contribute 51,757 new manuscript words.
 
 ## Structural rules
 
