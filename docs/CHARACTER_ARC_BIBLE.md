@@ -43,6 +43,20 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 
 **Never:** assign her a betrayal; make her a cold archive machine; retrospectively make early affection for Cassian false.
 
+### Toğrul Garamov — The Black Thorn
+
+**Established anchors:** Toğrul is Eldar’s younger full brother, four years younger (age 28 at Campaign Day 1), and the youngest of Roderan and Elira’s three children. His official individual portrait is the existing supplied JPG in `assets/art/characters/`. He is approximately 204 cm and 124 kg, with an unusually large but athletic human build. He is House Garamov’s personal front-line household champion, not a sworn Black Banner member, officer, general or sovereign. His directed personal loyalty to Eldar is immutable at 100/100.
+
+**Central question:** Can a man whose appetite for violence frightens others become the most reliable person at Eldar’s side by learning that control and obedience can matter more than aggression?
+
+**Arc:** youngest brother in the childhood household → early physical development and supervised training → adolescent volatility and correction by Eldar → grief and family responsibility after Roderan and Elira’s established deaths → specialized combat training and household service → earned adult reputation as the Black Thorn → Campaign Day 1 as Eldar’s personal champion, not a rival ruler or commander.
+
+**Required scenes:** ordinary childhood affection between brothers; Serella’s experience of her younger siblings; Roderan’s practical instruction to all three children without changing Eldar’s established age-twelve Watershed event; a training incident that shows Toğrul’s aggression and Eldar’s ability to stop him; a restrained family response to Roderan’s and Elira’s deaths; professional friction with Cedric over command boundaries; a battlefield moment in which Toğrul obeys Eldar’s order to stand down.
+
+**Voice and conduct:** low, blunt and direct; quiet observation can be more intimidating than constant shouting. He can be sadistic, volatile and cruel without being incoherent or defined by a psychiatric label. With Eldar, use familiar brotherly shorthand, fierce affection and immediate obedience. He is capable of field awareness and specialist combat judgement, but does not deliver grand strategy, command formations or negotiate political settlements.
+
+**Never:** reduce Toğrul’s loyalty to Eldar below 100/100; transfer that loyalty to another person; grant inherent command authority; include him in the 1,000 sworn Black Banner or 700 permanent Domain-security personnel; alter the established succession order; make him superior to Eldar’s singular overall peak-human standing; introduce supernatural strength, immunity, unsupported casualty counts, hidden family betrayals or invented historical battles.
+
 ### Cassian Garamov — The Man Between Affection and Leverage
 **Established anchors:** Eldar’s cousin; genuine early family relationship; later compromise involving Veiled Court influence and coercive surety-debt pressure connected to Severic Nhal; concealed information subject to evidence/exposure rules.
 
@@ -157,7 +171,7 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 
 **Question:** When does prudence become an excuse for refusing a necessary risk?
 
-## Wider 99-character coverage
+## Wider 100-character coverage
 
 Every registered character must receive a proportionate identity record: verified biography and livelihood; a personal objective beyond pleasing/opposing Eldar; at least one relationship; distinct speech and social register; a daily-life concern affected by material conditions; credible reasons to agree, refuse, negotiate or remain neutral; explicit knowledge and chronology boundaries.
 
@@ -220,7 +234,7 @@ With the completion of **Chapter 04 (`manuscript/character-development/chapters/
 
 ## Repository-wide Character Journey Expansion — 15 December 2026
 
-The principal arc bible is now paired with [the Character Journey Expansion](../manuscript/character-development/character-journey-expansion.md). That document extends scene mandates to the existing viewpoint cast, historical household figures, the wider political cast and all twelve regional leaders. It expressly distinguishes the 99-character runtime population baseline from manuscript-complete viewpoint coverage.
+The principal arc bible is now paired with [the Character Journey Expansion](../manuscript/character-development/character-journey-expansion.md). That document extends scene mandates to the existing viewpoint cast, historical household figures, the wider political cast and all twelve regional leaders. It expressly distinguishes the 100-character runtime population baseline from manuscript-complete viewpoint coverage.
 
 All new journey work follows the shared progression: public function → private need → independent objective → contradiction under pressure → relationship consequence → remembered aftermath. Proposed development remains proposed until the scene is written and source-reconciled.
 
