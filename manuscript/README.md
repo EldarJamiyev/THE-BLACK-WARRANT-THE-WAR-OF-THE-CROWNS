@@ -14,6 +14,8 @@ Continue through infancy, earliest memories, childhood and adolescence. Show his
 
 Do not compress childhood into a paragraph, montage or convenient exposition. Show distinct stages of development and the events that make those stages matter. Include ordinary days as well as defining crises: play, study, meals, work, celebrations, illness, discipline, family tensions, dangerous incidents, obligations, grief and recovery. Make the passage of time, his changing understanding and the consequences of experience clear.
 
+The Garamov family chronology includes Toğrul Garamov, Eldar’s younger full brother and the youngest of Roderan and Elira’s three children. Serella is four years older than Eldar; Toğrul is four years younger. At Eldar’s age twelve Toğrul is eight; at Roderan’s death when Eldar is twenty Toğrul is sixteen; at Elira’s death when Eldar is twenty-seven Toğrul is twenty-three; and at Campaign Day 1 he is twenty-eight. His supporting biography is linked from [the Eldar lifetime manuscript index](./eldar-garamov/README.md). Do not add him to scenes before his birth or use his existence to alter established events.
+
 ## 2. Cover his entire development, not only famous milestones
 
 Continue chronologically through education, training, adolescence, early adulthood, sovereignty, leadership, war, later life and every subsequent period established by canon. Account for the years between major events. Do not allow unexplained age gaps, abrupt transformations, contradictory dates or important experiences that exist only in a character profile.
@@ -252,6 +254,7 @@ Keep the full theme inventory in the biographical register active across the com
 - Eldar remains at absolute peak-human ability, honour, intelligence, courage, discipline and capability. Injuries, grief, errors and costs do not downgrade his canonical attributes.
 - The Black Banner remains a finite human brotherhood; logistics, casualties, weather, repair, training and lawful authority continue to matter.
 - The campaign opening remains age thirty-two, Campaign Day 1, at Blackthorne Keep, before physical confirmation of Aldric III's death and before the Great Gathering.
+- Toğrul is Eldar’s 28-year-old younger full brother at Campaign Day 1, the household’s personal front-line champion, and exclusively loyal to Eldar at 100/100. He is not a commander or sworn Black Banner member and does not alter any troop or succession totals.
 
 The seven-movement chronicle is a substantial expansion, not a declaration that the complete biography is finished. Continue the remaining age gaps, the full twenty-two-part architecture, the unresolved childhood-source questions and the campaign-prelude material without inventing answers to facts that canon deliberately leaves open.
 
