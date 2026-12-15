@@ -1,8 +1,8 @@
 /**
- * Module 5.1 & Stage 4 (v2.1): Cognitive NPC Engine (99 Unified Profiles · 7 Axes · 3-Tier Memory)
+ * Module 5.1 & Stage 4 (v2.1): Cognitive NPC Engine (100 Unified Profiles · 7 Axes · 3-Tier Memory)
  * Zero external API keys required for deterministic offline play; seamlessly pairs
  * with live multi-provider AI when running locally.
- *   - Supports all 87 Canonical Characters + 12 Regional Leaders (99 unified cognitive NPCs)
+ *   - Supports all 88 Canonical Characters + 12 Regional Leaders (100 unified cognitive NPCs)
  *   - Isolated Per-NPC 3-Tier Memory:
  *       1. Short-Term Buffer (last 8 verbatim exchanges)
  *       2. Episodic Promise, Grievance & Event Ledger (promises, deadlines, betrayals, evidence)
@@ -690,7 +690,7 @@ export class CognitiveNPCBrain {
     const base = ALL_COGNITIVE_NPCS.find(c => c.id === charId);
     const initRel = base?.initialRelation || { trust: 50, standing: 50, deterrence: 50 };
     const defaultRespect = initRel.respect ?? Math.round((initRel.trust + initRel.standing) * 0.5);
-    const defaultLoyalty = initRel.loyalty ?? (base?.polityId === 'garamov_domain' ? 78 : 42);
+    const defaultLoyalty = charId === 'togrul_garamov' ? 100 : (initRel.loyalty ?? (base?.polityId === 'garamov_domain' ? 78 : 42));
     const defaultAffection = initRel.affection ?? (charId === 'aliya_jamiyeva' ? 86 : 45);
     const defaultFear = initRel.fear ?? Math.round((initRel.deterrence ?? 50) * 0.5);
     const defaultResentment = initRel.resentment ?? 8;
