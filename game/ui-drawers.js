@@ -264,6 +264,19 @@ export const ALL_238_CANON_JPG_CODEX = [
   ...NEW_62_LOCATION_ART_CODEX
 ];
 
+export const TOGRUL_GARAMOV_ART_CODEX = Object.freeze([{
+  id: 'togrul_garamov_black_thorn',
+  characterId: 'togrul_garamov',
+  path: ART_ASSETS.characters.togrul,
+  title: 'Toğrul Garamov — The Black Thorn · House Garamov Household Champion',
+  category: 'Characters',
+  caption: 'Eldar’s younger full brother and personal front-line household champion; exclusive 100/100 loyalty to Eldar, outside Black Banner command and strength accounting.'
+}]);
+
+// Preserve the legacy 238-item export for callers that explicitly need the former catalogue;
+// the live codex uses this complete set with Toğrul’s official repository portrait.
+export const ALL_239_CANON_JPG_CODEX = [...ALL_238_CANON_JPG_CODEX, ...TOGRUL_GARAMOV_ART_CODEX];
+
 /**
  * Render content for any of the 12 Paradox Statecraft Drawers + Bannerlord RPG Drawers.
  */
@@ -1356,10 +1369,10 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         `).join('')}
       </div>
       <div class="drawer-section">
-        <h3>Complete ${ALL_238_CANON_JPG_CODEX.length}-Artwork Illustrated Canon Codex</h3>
+        <h3>Complete ${ALL_239_CANON_JPG_CODEX.length}-Artwork Illustrated Canon Codex</h3>
         <p style="margin:0 0 8px;font-size:11.5px;color:var(--ink-muted)">97-Artwork Illustrated Canon Codex + 28 Regional/Political/Companion Plates, 1 Imperial Faction Seat &amp; 112 Continental Location Plates.</p>
         <div class="codex-art-grid">
-          ${ALL_238_CANON_JPG_CODEX.map(art => {
+          ${ALL_239_CANON_JPG_CODEX.map(art => {
             const frameClass = (art.category === 'Characters' || art.category === 'Artifacts') ? 'is-portrait' : 'is-location';
             return `
             <figure class="codex-art-card ${frameClass}">
