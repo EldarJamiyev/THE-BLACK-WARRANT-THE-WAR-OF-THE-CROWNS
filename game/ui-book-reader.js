@@ -129,6 +129,7 @@ export function renderChronicleBookModalHTML(bookState = {}) {
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px">
                 ${grp.entries.map(e => `
                   <div style="padding:10px 12px;background:#141923;border:1px solid var(--border-hairline);border-radius:5px">
+                    ${e.art ? `<img src="./${esc(e.art)}" alt="${esc(e.name)} official portrait" loading="lazy" style="display:block;width:100%;max-width:190px;max-height:250px;object-fit:contain;object-position:left center;margin:0 0 8px;border-radius:4px">` : ''}
                     <strong style="display:block;color:var(--gold-bright);font-size:13px;margin-bottom:4px">${esc(e.name)}</strong>
                     <p style="font-size:12.5px;line-height:1.48;color:#d6cfc0">${esc(e.summary)}</p>
                   </div>
