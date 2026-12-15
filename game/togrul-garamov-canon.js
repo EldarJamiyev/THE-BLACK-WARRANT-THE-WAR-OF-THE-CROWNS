@@ -42,8 +42,8 @@ export const TOGRUL_GARAMOV_CANON = Object.freeze({
     pragmatism: 58
   }),
   initialRelation: Object.freeze({
-    trust: 100, standing: 100, deterrence: 100, respect: 100,
-    loyalty: 100, affection: 100, fear: 0, resentment: 0
+    trust: 50, standing: 50, deterrence: 50, respect: 50,
+    loyalty: 42, affection: 42, fear: 0, resentment: 10
   }),
   loyalty: Object.freeze({
     targetId: 'eldar_garamov',
