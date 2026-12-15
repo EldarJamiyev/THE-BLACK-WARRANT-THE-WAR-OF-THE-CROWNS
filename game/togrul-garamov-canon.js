@@ -45,6 +45,13 @@ export const TOGRUL_GARAMOV_CANON = Object.freeze({
     trust: 50, standing: 50, deterrence: 50, respect: 50,
     loyalty: 42, affection: 42, fear: 0, resentment: 10
   }),
+  reputation: Object.freeze({
+    fearedByOthers: true,
+    firstContactFear: 82,
+    deterrence: 92,
+    cause: 'A widely witnessed and credibly reported reputation for sadistic violence, volatile aggression and extreme commitment in close combat.',
+    boundary: 'Fear is a starting reputation for other characters, not mind control. It can change through direct evidence, familiarity, restraint, friendship or witnessed conduct. Eldar is the sole exception and is not afraid of Toğrul.'
+  }),
   loyalty: Object.freeze({
     targetId: 'eldar_garamov',
     value: 100,
