@@ -610,6 +610,7 @@ export class RoleplayEngine {
       toneTag: character.toneTag || 'Compact Envoy',
       archetype: character.cognitiveIdentity?.archetype || aiOut.archetype || 'diplomat',
       reactionIntent: reaction.intent,
+      reactionNote: reaction.reactionNote || '',
       flatteryRejected: reaction.flatteryRejected,
       recordedPromise,
       conditionalOffer: aiOut.conditionalOffer || null,
