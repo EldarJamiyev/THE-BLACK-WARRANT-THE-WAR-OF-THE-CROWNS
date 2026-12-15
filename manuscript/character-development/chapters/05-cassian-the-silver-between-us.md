@@ -1070,3 +1070,31 @@ He could not decide what he would be after the review. He could not promise that
 He picked up the market summaries.
 
 The work was still waiting.
+
+### The cousin who did not want a seat
+
+Cassian saw Toğrul in the passage below the western gallery. The younger Garamov had come from the yard and was speaking with a household attendant about a strap that needed to be replaced. He did not raise his voice. The attendant nevertheless stood with the careful posture of a man who wanted the conversation to end without becoming an incident.
+
+“Good afternoon,” Cassian said.
+
+Toğrul turned. “Cousin.”
+
+There was no warmth in the single word, but neither was there an accusation. They had grown up in the same family circle. Cassian remembered a boy who sometimes lost interest in a conversation before its point had arrived, and a young man whose strength had begun to make other people revise their expectations. He did not know what Toğrul thought of his private affairs. He had no evidence that the younger man knew anything of the concealed compromise. Suspicion could not be made into knowledge merely because a relative had a frightening reputation.
+
+“Are you waiting for Eldar?” Cassian asked.
+
+“When he needs me.”
+
+“That sounds like a short answer.”
+
+“It is a short question.”
+
+Cassian almost smiled. “Do you never want to know what is being discussed?”
+
+“I know what I am asked to know.”
+
+It was not a boast. Toğrul did not appear to want a place at the table, a document to sign or a voice in the family’s political direction. His attention was fixed on the work for which Eldar might call him. Cassian found the simplicity uncomfortable. He had spent too much of his own life wanting to be included, wanting to be considered indispensable, wanting to keep a place that he feared could be withdrawn.
+
+Toğrul had no such appetite for Cassian’s kind of influence. He wanted to remain beside his brother. That did not make him harmless, and it did not make him wise in every matter. It did make his purpose unusually clear.
+
+The attendant returned with the repaired strap. Toğrul checked the stitching, thanked him with a nod and moved toward the yard. Cassian let him pass. He did not try to turn the encounter into a test. The family had enough of those already.
