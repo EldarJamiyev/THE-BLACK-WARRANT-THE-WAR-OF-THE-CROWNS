@@ -249,13 +249,13 @@ test('offline parley turns Toğrul insults and threats into persistent directed 
   configureGeminiBridge({ mode: 'offline_local', endpointUrl: null });
   const sim = new GameSimulation({ seed: 20261220 });
   const roleplay = new RoleplayEngine(sim);
-  const before = getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov');
+  const before = { ...getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov') };
 
   const insult = await roleplay.submitPlayerMessage(
     TOGRUL_GARAMOV_ID,
     'You are a coward. Kneel.'
   );
-  const afterInsult = getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov');
+  const afterInsult = { ...getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov') };
 
   assert.equal(insult.mode, 'OFFLINE_FALLBACK');
   assert.equal(insult.reactionIntent, 'disrespect');
@@ -273,7 +273,7 @@ test('offline parley turns Toğrul insults and threats into persistent directed 
     TOGRUL_GARAMOV_ID,
     'I will execute you if you disobey.'
   );
-  const afterThreat = getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov');
+  const afterThreat = { ...getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov') };
 
   assert.equal(threat.mode, 'OFFLINE_FALLBACK');
   assert.equal(threat.reactionIntent, 'threat');
