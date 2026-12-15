@@ -1534,3 +1534,174 @@ He returned the paper to the archive.
 The measure of central order was not how much authority the centre could gather.
 
 It was whether the authority it gathered could be used without losing the reason it had been created.
+
+
+---
+
+## LI. The jurist who would not endorse the conclusion
+
+A jurist returned the central draft with a qualification Roderic had not expected.
+
+The legal office agreed that the centre could coordinate certain common obligations. It did not agree that the proposed wording already authorised every binding direction the draft described. Some of those powers required a constitutional basis beyond the general responsibility to maintain common security.
+
+Roderic read the opinion carefully.
+
+He had expected legal scrutiny. He had not expected the conclusion to be so narrow. His first instinct was to ask whether the jurist had considered the practical danger of a delayed response. He stopped himself and asked which parts of the draft the opinion accepted and which it rejected.
+
+The jurist distinguished the power to establish common priorities from the power to displace a local command. The first could be supported by the existing framework in defined circumstances. The second required a clearer legal basis. The opinion did not say that the centre could never hold such a power. It said that the current draft had not established it.
+
+Roderic asked the jurist to prepare a version that preserved the supported powers and identified what would require a constitutional decision. The revised paper would be less comprehensive. It would also be lawful as written.
+
+An adviser argued that the jurist had reduced the proposal to a weak form.
+
+Roderic asked whether the adviser preferred a stronger claim that could not survive legal review.
+
+The adviser fell silent.
+
+Roderic remained committed to the centralising principle. He would have to argue for the additional authority through the proper process rather than write it into the draft as if it already existed.
+
+The legal opinion did not end the political debate.
+
+It established where the current authority stopped.
+
+---
+
+## LII. The question of a common burden
+
+An Elector argued that centralisation would allow the centre to distribute burdens unfairly.
+
+Roderic asked for the concern to be explained in practical terms. The Elector said that a central authority could direct a jurisdiction to provide resources for a common purpose while protecting another jurisdiction from the same demand. The centre might call the difference efficient. The affected people might call it unequal.
+
+Roderic did not dismiss the argument.
+
+He believed that a common obligation could require different contributions from different jurisdictions. Geography, capacity and existing responsibilities were not identical. Equal treatment did not necessarily mean identical assignments. But a difference had to be justified by a real condition, not by the political influence of the authority receiving the benefit.
+
+He asked for the allocation procedure to state the criteria used to compare burdens. The central office would identify the objective, the resources available, the existing obligations and the reason one jurisdiction was assigned more of the task. The affected authority could challenge an inaccurate account through the review process.
+
+The Elector asked whether the centre would accept the challenge.
+
+Roderic said that the process would have to be judged by how it handled evidence, not by whether every challenge succeeded. The centre could retain its authority and still be required to explain an unequal burden.
+
+The draft was amended.
+
+Roderic knew that no formula would settle every political argument. The decision would still require judgement. But a common burden should not be allocated by instinct or convenience and then defended as if the numbers had produced an inevitable result.
+
+The centre wanted contribution.
+
+It had to justify the distribution.
+
+---
+
+## LIII. The adviser who mistook speed for strength
+
+An adviser praised a central decision because it had been issued quickly.
+
+Roderic asked whether the result had been achieved.
+
+The adviser said that implementation was still underway, but the centre had demonstrated that it could act without prolonged consultation.
+
+Roderic understood the political value of speed. It could show that the central authority was not helpless. It could also conceal whether the decision had been correct.
+
+He asked for the basis of the decision and the information that had been omitted to meet the deadline. The adviser explained that a local assessment had not been obtained. The central office had assumed that the conditions were similar to those in another jurisdiction.
+
+Roderic asked whether that assumption had been recorded.
+
+It had not.
+
+He ordered the assessment to be completed and the result compared with the original decision. The central office would not automatically withdraw the measure. It would examine whether the missing local information changed the implementation. If it did, the plan would be amended. If it did not, the record would show that the assumption had been tested.
+
+The adviser said that this would make the original decision appear careless.
+
+Roderic replied that the decision had been made quickly by choice. The centre could not claim credit for speed and refuse responsibility for the conditions it had not examined.
+
+The local assessment arrived. It revealed a difference that required an adjustment but did not invalidate the objective.
+
+Roderic approved the revised method.
+
+Speed had value.
+
+Strength required the capacity to correct what speed had overlooked.
+
+---
+
+## LIV. The Elector who wanted a guarantee
+
+An Elector asked Roderic to guarantee that the proposed central powers would never be used against a local responsibility without cause.
+
+Roderic could not give the guarantee.
+
+He could state the intended limits and support a review process. He could argue that the centre should act within the law. He could not promise that every future ruler or office would act wisely. A guarantee based on his own intention would not bind the people who came after him unless it were made part of the law.
+
+He explained that the purpose of the framework was to make misuse harder to justify and easier to challenge. The Elector wanted a stronger assurance.
+
+"Then the law must carry it," Roderic said. "My word cannot substitute for the boundary."
+
+The Elector asked whether Roderic trusted the centre.
+
+Roderic answered that trust was not the same as the absence of safeguards. A person could trust an office and still require it to keep a record. A ruler could believe in the common authority and still want its limits written clearly.
+
+The Elector did not accept the answer as sufficient.
+
+Roderic understood. The proposal asked local authorities to accept a change in their relationship with the centre. They would not all be reassured by the person who wanted the change. They needed a structure that could outlast him.
+
+He asked the legal office to identify which safeguards could be placed directly in the constitutional text. The rest would remain political commitments, not guarantees.
+
+The distinction remained difficult.
+
+It was also honest.
+
+---
+
+## LV. The centre that had to hear its own opposition
+
+Roderic asked for the central council's objections to be recorded with the same care as the Electors' objections.
+
+A supporter of the proposal questioned the request. The council was the body responsible for advancing the measure; its internal disagreements did not need to be preserved in the public record.
+
+Roderic asked whether the disagreements had affected the wording.
+
+They had. One member had warned that the emergency provision was too broad. Another had argued that the review process would be too slow. A third had questioned whether the centre possessed enough administrative capacity to carry the new responsibilities.
+
+Roderic considered the objections.
+
+They were not all correct. They were not all compatible. They were still material to the proposal. A central authority that could preserve the objections of its opponents but not the objections of its own members would appear to be managing the story rather than examining the measure.
+
+He asked the clerk to include the council's principal concerns in the supporting record and identify how the draft had responded to them. The final decision would remain the council's responsibility. The record would show that the measure had been tested internally.
+
+The supporter warned that critics might use the objections to weaken the proposal.
+
+Roderic replied that critics could use an inaccurate summary more easily than a complete argument. The centre had to be able to defend the decision without pretending that no serious question had been raised.
+
+The record was amended.
+
+The proposal remained alive.
+
+Its own supporters had helped make it more precise.
+
+---
+
+## LVI. The measure of central order
+
+Roderic read the revised constitutional paper once more.
+
+The legal office had separated powers already supported by the current framework from those that required a further constitutional decision. The administrative plan identified the people who would carry out the policy. The local burden criteria had been made explicit. The centre's own objections were preserved. The Electors' objections remained visible. No one had been promised an outcome that the draft could not guarantee.
+
+Roderic still wanted a strong central authority.
+
+He still believed that the realm could not rely on separate jurisdictions to resolve every common danger through voluntary agreement. A centre that could not establish priorities or direct a lawful response would be a symbol rather than a governing institution.
+
+But the proposal had to be judged by the power it actually created, not by the power Roderic hoped it might one day hold. The law had to state the boundary. The implementation plan had to show who carried the burden. The record had to preserve the objections and the corrections.
+
+He did not know whether the Electors would accept the revised framework. He did not know whether the constitutional process would authorise the additional powers. He did not claim that the disagreement had been resolved.
+
+He signed the paper for the next stage of consideration.
+
+The central office would continue its work. The political argument would continue as well. Roderic would defend the proposal and accept that parts of it might need to change under scrutiny.
+
+He placed the file beside the map.
+
+The centre needed authority.
+
+It needed the discipline to use that authority without making every disagreement a test of loyalty.
+
+That was the measure he would continue to defend.
