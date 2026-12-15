@@ -73,7 +73,7 @@ export const TOGRUL_GARAMOV_CANON = Object.freeze({
   }),
   chronology: Object.freeze([
     Object.freeze({ anchor: 'Eldar age 12', togrulAge: 8, fact: 'Toğrul is the eight-year-old younger brother in the Blackthorne household; he is a child, not yet a trained adult fighter.' }),
-    Object.freeze({ anchor: 'Eldar age 20', togrulAge: 16, fact: 'Roderan dies after the established northern outpost inspection; Toğrul is twelve. Eldar’s succession and the cause of Roderan’s death remain unchanged.' }),
+    Object.freeze({ anchor: 'Eldar age 20', togrulAge: 16, fact: 'Roderan dies after the established northern outpost inspection; Toğrul is sixteen. Eldar’s succession and the cause of Roderan’s death remain unchanged.' }),
     Object.freeze({ anchor: 'Eldar age 27', togrulAge: 23, fact: 'Duchess Elira dies after the established prolonged fever and lung sickness; Toğrul is nineteen. No poisoning or assassination is implied.' }),
     Object.freeze({ anchor: 'Campaign Day 1', togrulAge: 28, fact: 'Toğrul is an established adult household champion at Blackthorne Keep. Eldar is thirty-two.' })
   ]),
