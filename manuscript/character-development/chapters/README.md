@@ -46,9 +46,11 @@ A chapter is registered as complete only when its current file exists on main, e
 - Preserve Cassian's confidential-inquiry gate: initial secret holders are only Cassian and Severic; Eldar, Aliya, Serella, Odran and others do not gain the protected debt dossier without the verified evidence, confession or formal exposure paths specified in the runtime contract.
 - Do not assign unsupported betrayal to Aliya, Serella, Cedric, Lucien or sworn Black Banner members. Do not turn hypotheses, inferences or incomplete sources into confirmed facts.
 
+**Toğrul Garamov’s biography is maintained as a separate supporting document** at `manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md`. It is intentionally not a twentieth viewpoint chapter and does not enter this register or its 10,001-word threshold. His presence is integrated into existing family, sovereign and command viewpoints where the chronology and point of view permit.
+
 ## Editorial interpretation
 
-A word-count pass is a structural gate, not a literary-quality certificate. Every chapter still requires scene-level review for interiority, agency, distinct voice, relationship change, moral pressure, material consequences and continuity. The 99-character registry is the population baseline; it does not imply that all 99 have equal manuscript coverage or completed viewpoint arcs.
+A word-count pass is a structural gate, not a literary-quality certificate. Every chapter still requires scene-level review for interiority, agency, distinct voice, relationship change, moral pressure, material consequences and continuity. The 100-character registry is the population baseline; it does not imply that all 100 have equal manuscript coverage or completed viewpoint arcs.
 
 ## Maerwynn Solmere continuity note
 
