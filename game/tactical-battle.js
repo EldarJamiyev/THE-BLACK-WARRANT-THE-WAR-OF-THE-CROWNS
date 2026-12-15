@@ -902,8 +902,9 @@ export class TacticalBattleEngine {
         formation: 'shieldwall', attack: Math.round(26 * atkMult), defense: Math.round(30 * defMult * gabionDefMult), speed: Math.round(58 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
-        id: 'p_2', side: 'player', division: 2, name: '2nd Nightfall Breach',
+        id: 'p_2', side: 'player', division: 2, name: '2nd Nightfall Breach · Toğrul Garamov attached',
         type: 'heavy_infantry', men: inf2, x: 420, y: 570, facing: 0,
+        namedChampionId: 'togrul_garamov', namedChampionPortrait: 'assets/art/characters/Toğrul Garamov — The Black Thorn ; HOUSE GARAMOV · THE YOUNGER BROTHER OF ELDAR · THE SOVEREIGN\'S PERSONAL CHAMPION.jpg', namedChampionRosterExcluded: true,
         formation: 'close', attack: Math.round(32 * atkMult), defense: Math.round(26 * defMult * gabionDefMult), speed: Math.round(56 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
