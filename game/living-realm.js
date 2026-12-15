@@ -1282,7 +1282,9 @@ export function getDirectedRelationship(state, fromId, toId) {
     fromId,
     toId,
     trust: baseTrust,
-    loyalty: (fromId === 'togrul_garamov' && toId === 'eldar_garamov') ? 100 : (mem?.loyalty ?? (ch?.polityId === 'garamov_domain' ? 76 : 42)),
+    loyalty: fromId === 'togrul_garamov'
+      ? (toId === 'eldar_garamov' ? 100 : (mem?.loyalty ?? 42))
+      : (mem?.loyalty ?? (ch?.polityId === 'garamov_domain' ? 76 : 42)),
     affection: mem?.affection ?? (fromId === 'aliya_jamiyeva' ? 90 : 42),
     respect: mem?.respect ?? Math.round((baseTrust + baseStanding) * 0.5),
     fear: mem?.fear ?? Math.round(baseDet * 0.55),
