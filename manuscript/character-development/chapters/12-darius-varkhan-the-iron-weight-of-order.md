@@ -1412,3 +1412,236 @@ It was measured by whether the obligations created by those commands could be ca
 The decree remained on the table.
 
 The road still had to be built.
+
+
+---
+
+## XLI. The administrator who brought no recommendation
+
+An administrator brought Darius a report without a recommendation.
+
+The absence was unusual. Most officials knew that a report reaching the imperial office was expected to suggest a course. This one contained observations, source records and an account of the obligations involved, but it ended by stating that the evidence did not yet support a preference.
+
+Darius read it carefully.
+
+The administrator had identified two options. Each served a legitimate purpose. One preserved the existing schedule. The other reduced a local burden but required the centre to change the sequence of another obligation. The report showed the cost of both and identified one piece of information that might change the comparison.
+
+Darius asked why the administrator had not selected a course.
+
+"Because the missing information may reverse the recommendation."
+
+The adviser beside him called the report incomplete.
+
+Darius disagreed. It was incomplete as a final decision, but complete in its description of what remained unknown. The administrator had not hidden uncertainty beneath a confident recommendation.
+
+He asked the office to obtain the missing information. The current arrangement would remain until the comparison could be completed. He did not order the administrator to choose merely to make the paper look finished.
+
+The adviser warned that this could create a habit of sending unresolved questions upward.
+
+Darius said that an office should resolve what belonged within its authority. It should refer a question only when the decision required authority or information it did not possess. The administrator had done the work of identifying that boundary. The centre now had to decide whether the missing information could be obtained or whether the choice belonged to the Emperor.
+
+The information arrived. The report was updated, and the administrator made a recommendation. Darius accepted it after reviewing the new evidence.
+
+He remembered the first paper.
+
+An official who knew when not to recommend was sometimes more useful than one who always had an answer.
+
+---
+
+## XLII. The clerk who remembered the reason
+
+A clerk asked Darius whether the reason for an old instruction still had to appear when the instruction was repeated.
+
+The question concerned a routine order that had been copied into several later documents. The clerk believed that the reason was already well known. Darius asked whether every person who received the new version would have access to the earlier paper.
+
+The answer was no.
+
+He asked the clerk to explain the risk.
+
+If the instruction were copied without its reason, a later office might apply it to a different condition. The wording would remain familiar, but the purpose could be lost. An order that had once solved a specific problem might then be treated as a permanent rule.
+
+Darius asked for the purpose to be stated in the current guidance, with a reference to the earlier decision. He did not want every routine document to become a history book. He wanted enough context to prevent a method from being separated from the problem it had been designed to solve.
+
+The clerk revised the paper.
+
+Darius reviewed it and found the explanation concise. The current requirement came first. The reason followed. The earlier source was identified. The instruction could now be used without forcing the reader to search through unrelated records.
+
+He thought about how institutions preserved their own memory. A policy could survive long after the people who had designed it were gone. If the reason disappeared, the surviving words could acquire a power that their authors had never intended.
+
+The clerk had asked a small question.
+
+It had protected a larger responsibility.
+
+---
+
+## XLIII. The distinction between obedience and understanding
+
+Darius reviewed a report showing that an office had followed an instruction exactly.
+
+The task had not achieved the result intended.
+
+The office had complied with the written sequence, but the conditions had changed before the final step. The responsible official had believed that altering the sequence would exceed the authority granted. The report described the failure as a lack of initiative.
+
+Darius asked to see the order.
+
+The order had been clear about the steps but unclear about what to do if the underlying condition changed. The official had chosen literal compliance because the centre had not described the limits of discretion.
+
+Darius did not want the office to ignore instructions whenever it believed a better method existed. That would make common administration impossible. But an order that demanded obedience without giving an officer a way to report a changed condition could turn a responsible official into a passive executor.
+
+He asked the office to separate two questions: whether the original instruction had been followed, and whether the result remained appropriate under the new conditions. The answer to the first was yes. The second required review.
+
+He ordered the guidance amended to state when the method could be adjusted and when the authority had to be consulted. The official's conduct would be assessed under the instruction as it had existed, not under the revised language created afterward.
+
+An adviser suggested that such a distinction would encourage excuses.
+
+Darius replied that accountability depended on distinguishing a mistake from a gap in the order. If the centre punished every official who followed an ambiguous instruction, the next official would hide uncertainty and improvise privately.
+
+The report was corrected.
+
+Obedience was necessary.
+
+Understanding made obedience useful.
+
+---
+
+## XLIV. The provincial voice in the imperial room
+
+A provincial representative was invited to explain a report to the central office.
+
+The representative spoke without the formality that the court preferred. The account was direct and practical. It described the burden of the proposal and the local procedure that would have to change. Several officials interrupted to translate the words into the categories used by Aurevannis.
+
+Darius allowed the representative to continue.
+
+He wanted the central staff to ask questions, not replace the explanation before it was understood. The representative was not expected to know every imperial form. The centre was expected to understand the information it had requested.
+
+When the account was complete, Darius asked the representative to confirm the two most important concerns. The person did so and identified one point that had been misunderstood during the interruptions.
+
+The central office revised its summary in the room.
+
+Darius asked the representative to read the revised version and identify any remaining distortion. The representative found one. The central writer corrected it.
+
+The process took longer than a written submission.
+
+It also prevented the centre from making a decision from a summary that had lost the original meaning.
+
+Darius understood that the representative did not speak for every person in the province. The account was one source, not a complete portrait. The centre would still need the records and the views of the responsible offices. But a direct explanation had revealed a weakness in the paper that the standard summaries had not exposed.
+
+He asked that the corrected account be attached to the decision file.
+
+The representative left without receiving a promise that every concern would be accepted. The person had been heard and the record had been corrected. That was the proper beginning of a decision, not its guaranteed outcome.
+
+---
+
+## XLV. The authority that had to explain itself
+
+Darius asked an office to explain why it had used a particular authority.
+
+The response cited the central directive and repeated the conclusion that the directive permitted the action. Darius asked for the underlying legal basis.
+
+The official pointed to a clause about common administration.
+
+Darius asked whether the clause authorised the specific measure or merely established the general responsibility of the office. The official had not considered the distinction.
+
+The legal adviser examined the text. The clause gave the office authority to coordinate the relevant work. It did not necessarily permit the office to displace every local procedure. The measure might still be authorised under another provision, but the report had not identified it.
+
+Darius asked for a legal opinion before the action continued.
+
+The office was frustrated. It had believed that the central directive was sufficient. Darius explained that a directive could not create a power that the law had not granted. The centre had to identify the authority it was using, not rely on the fact that the Emperor had approved the objective.
+
+The legal review found a narrower authority that supported part of the measure. Another part required a different process. The office revised its instruction accordingly.
+
+Darius approved the revised version.
+
+He knew that authority could become opaque when offices cited one another. A local office might say the centre had ordered it. The centre might say the instruction was merely administrative. The person affected would be left without a clear account of who had decided.
+
+He required the decision record to name the responsible authority.
+
+An order was strongest when the person receiving it could understand where it came from and what it authorised.
+
+---
+
+## XLVI. The policy that arrived too late to be useful
+
+A policy paper arrived after the condition it addressed had changed.
+
+The central office had spent a long time refining the proposal. It had sought expert opinions, compared jurisdictions and produced a detailed recommendation. The work was thoughtful. The situation described in the first report was no longer current.
+
+Darius read the paper and asked whether the office had checked the conditions again.
+
+The author said that the analysis was based on the original submission.
+
+"Then it is an analysis of the old condition."
+
+The author explained that repeating the assessment would delay the decision further.
+
+Darius asked which parts of the work remained useful. The legal analysis still applied. The local cost comparison required updating. The resource estimate had changed. The proposed sequence no longer fit the current arrangement.
+
+He asked the office to preserve the completed work and update only the parts affected by the change. He did not want months of analysis discarded. He also did not want the Empire to make a decision from a report that described a situation that no longer existed.
+
+The revised assessment arrived sooner than a full restart would have required. It identified which facts had changed and which conclusions remained valid.
+
+Darius approved the next stage.
+
+He reflected on the difference between thoroughness and timeliness. A perfect analysis of an outdated condition was not a perfect basis for action. The centre needed a process that kept the evidence current while preserving the useful work already completed.
+
+The policy had not been wasted.
+
+It had to be brought back into contact with the present.
+
+---
+
+## XLVII. The decision that did not end disagreement
+
+Darius made a decision after hearing two offices that preferred different outcomes.
+
+The decision was lawful and supported by the evidence. It required one office to accept a delay so that another obligation could be met first. The affected office objected. It believed its own task was more urgent and argued that the centre had underestimated its consequences.
+
+Darius read the objection.
+
+He did not reverse the decision simply because the office remained dissatisfied. He also did not treat dissatisfaction as proof of disloyalty. The office had a right to state the practical consequences through the proper channel. The central authority had a responsibility to consider them and decide.
+
+He asked for the objection to be attached to the order.
+
+An adviser warned that retaining the objection would make the decision appear contested.
+
+"It is contested."
+
+The adviser said that a clear order should not carry uncertainty.
+
+Darius replied that the authority of the order did not depend on everyone agreeing with it. The record should show that the objection had been heard and the reason the centre had chosen the other priority. If the consequences later differed from the assessment, the office would have a basis for review.
+
+He issued the order with the supporting explanation.
+
+The affected office complied. It did not become a supporter of the decision. Darius did not expect that result.
+
+He understood that a central system would sometimes require a choice between duties that were both legitimate. The centre could make the decision and still acknowledge that the people bearing the cost had not agreed.
+
+Order did not mean that disagreement vanished.
+
+It meant that the disagreement had a lawful place and did not become an excuse to conceal the cost.
+
+---
+
+## XLVIII. The iron weight of order
+
+Darius returned to the records after the decision.
+
+The original reports remained. The corrections were attached. The provincial account had been preserved in its own words. The legal basis had been identified. The order described the responsibility and the consequence of the choice. The dissenting office's objection remained in the file.
+
+He saw no reason to make the record appear cleaner than the decision had been.
+
+He believed in central order because the Empire could not rely on every jurisdiction independently arriving at the same priority. Shared obligations required a common authority. But the central authority needed to know when it was acting from law, when it was acting from evidence and when it was making a choice between competing duties.
+
+He had no desire to make the centre helpless. He wanted it capable of action. He also wanted it to remain answerable.
+
+The offices would continue their work. Some would agree with the decision. Others would comply while preserving their objection. The next report might reveal that a condition had changed. Darius would have to examine it then.
+
+He did not claim that one decree could make the Empire just in every circumstance. He claimed only that order was worth building when it helped people understand their responsibilities and gave the centre a way to resolve conflicts without hiding its own part in them.
+
+He closed the file.
+
+The paper had weight.
+
+So did the lives that would carry the order.
+
+A ruler who remembered only the weight of the seal would never understand the weight of the command.
