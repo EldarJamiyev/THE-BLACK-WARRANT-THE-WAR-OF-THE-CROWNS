@@ -13,7 +13,7 @@ import { CANON_CHARACTERS, POLITIES } from '../game/canon-data.js';
 import { FEMALE_CHARACTER_IDS, VOICE_PROFILES } from '../game/npc-dossiers.js';
 
 const OUT_DIR = 'assets/character-portraits';
-const ELDAR_OFFICIAL_PORTRAIT = '../art/characters/assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg';
+const ELDAR_OFFICIAL_PORTRAIT = '../art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg';
 
 const PALETTES = {
   garamov_domain: { bg1: '#0e161d', bg2: '#1a2833', halo: '#4c7185', cloth1: '#1d2d39', cloth2: '#121d26', trim: '#d5b26b', trimHi: '#f4dfad', gem: '#9e2b33', herald: 'wolf' },

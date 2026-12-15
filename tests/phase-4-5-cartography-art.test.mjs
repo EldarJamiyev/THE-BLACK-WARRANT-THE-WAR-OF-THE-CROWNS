@@ -106,8 +106,9 @@ test('Phase 4.5.4 — Eldar uses the official portrait in every standalone chara
   assert.equal(manifest.characters['eldar-garamov'].webp, undefined, 'Do not advertise the stale legacy WebP derivative');
 
   const svg = fs.readFileSync(path.join(ROOT, 'assets/character-portraits/eldar_garamov.svg'), 'utf8');
-  assert.ok(svg.includes(encodeURI('../' + ELDAR_OFFICIAL_PORTRAIT)));
+  const svgRelativePortrait = '../art/characters/' + ELDAR_OFFICIAL_PORTRAIT.split('/').pop();
+  assert.ok(svg.includes(encodeURI(svgRelativePortrait)));
   const baker = fs.readFileSync(path.join(ROOT, 'scripts/bake-character-svgs.mjs'), 'utf8');
   assert.ok(baker.includes("if (id === 'eldar_garamov')"));
-  assert.ok(baker.includes(ELDAR_OFFICIAL_PORTRAIT));
+  assert.ok(baker.includes(svgRelativePortrait));
 });
