@@ -250,19 +250,22 @@ test('offline parley turns Toğrul insults and threats into persistent directed 
   const sim = new GameSimulation({ seed: 20261220 });
   const roleplay = new RoleplayEngine(sim);
   const before = { ...getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov') };
+  const beforeMemory = { ...sim.state.npcMemories[TOGRUL_GARAMOV_ID] };
 
   const insult = await roleplay.submitPlayerMessage(
     TOGRUL_GARAMOV_ID,
     'You are a coward. Kneel.'
   );
   const afterInsult = { ...getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov') };
+  const afterInsultMemory = { ...sim.state.npcMemories[TOGRUL_GARAMOV_ID] };
 
   assert.equal(insult.mode, 'OFFLINE_FALLBACK');
   assert.equal(insult.reactionIntent, 'disrespect');
   assert.match(insult.reactionNote, /volatile aggression/i);
   assert.match(insult.reply, /I heard you, brother/i);
   assert.ok(afterInsult.trust < before.trust);
-  assert.ok(afterInsult.resentment > (before.resentment ?? before.rivalry ?? 10));
+  assert.ok(afterInsult.rivalry > before.rivalry, 'Directed relationship hostility must increase');
+  assert.ok(afterInsultMemory.resentment > beforeMemory.resentment, 'NPC memory resentment must increase');
   assert.equal(afterInsult.loyalty, 100);
   assert.ok(
     sim.state.npcMemories[TOGRUL_GARAMOV_ID].conversationThread.unresolvedGrievances
@@ -275,12 +278,14 @@ test('offline parley turns Toğrul insults and threats into persistent directed 
     'I will execute you if you disobey.'
   );
   const afterThreat = { ...getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov') };
+  const afterThreatMemory = { ...sim.state.npcMemories[TOGRUL_GARAMOV_ID] };
 
   assert.equal(threat.mode, 'OFFLINE_FALLBACK');
   assert.equal(threat.reactionIntent, 'threat');
   assert.match(threat.reactionNote, /difficult to intimidate/i);
   assert.match(threat.reply, /Threats do not make me step back, brother/i);
   assert.ok(afterThreat.trust < afterInsult.trust);
-  assert.ok(afterThreat.resentment > afterInsult.resentment);
+  assert.ok(afterThreat.rivalry > afterInsult.rivalry, 'Second hostile interaction must increase directed rivalry again');
+  assert.ok(afterThreatMemory.resentment > afterInsultMemory.resentment, 'Second hostile interaction must increase persistent resentment again');
   assert.equal(afterThreat.loyalty, 100);
 });
