@@ -34,6 +34,10 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.deepEqual(CHARACTER_LINEAGE_MAP.togrul_garamov.siblings, ['eldar_garamov', 'serella_garamov']);
   const artManifest = JSON.parse(fs.readFileSync(path.resolve('assets/art/manifest.json'), 'utf8'));
   assert.equal(artManifest.characters['togrul-garamov-the-black-thorn'].path, TOGRUL_GARAMOV_PORTRAIT);
+  assert.equal(artManifest.totals.originalArtworks, 239);
+  assert.equal(artManifest.totals.jpg, 240);
+  assert.equal(artManifest.totals.characters, 107);
+  assert.ok(artManifest.characters['eldar-garamov'].alternatePaths.includes('assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg'));
 });
 
 test('Toğrul is a 100th cognitive NPC with principal literary guidance and a non-command voice profile', () => {
@@ -81,6 +85,8 @@ test('Toğrul to Eldar loyalty stays 100/100 after a hostile relationship delta 
   assert.equal(sim.state.npcMemories[TOGRUL_GARAMOV_ID].loyalty, 100);
   const reverse = getDirectedRelationship(sim.state, 'eldar_garamov', TOGRUL_GARAMOV_ID);
   assert.notEqual(reverse.fromId, TOGRUL_GARAMOV_ID);
+  const sisterEdge = getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'serella_garamov');
+  assert.equal(sisterEdge.loyalty, 42, 'Toğrul must not begin with 100/100 loyalty to anyone except Eldar');
 });
 
 test('Toğrul is a real assault-formation attachment without adding manpower, and his image is loaded for battle rendering', () => {
