@@ -17,6 +17,52 @@ His moral profile is principled rather than self-serving: honour, mercy, loyalty
 ## Grounded-world boundary
 Eldar is not supernatural, magical, immortal, omniscient, or exempt from causality. "Godlike" describes the awe, excellence, stature, and impact of the greatest conceivable human being. He remains subject to human biology, finite information, time, terrain, logistics, political law, uncertainty, and consequences. Challenges must come from worthy opposition, difficult trade-offs, incomplete information, scale, and moral cost—not from arbitrarily making Eldar incompetent or dishonourable.
 
+## Toğrul Garamov — binding family and character canon
+
+**Toğrul Garamov, The Black Thorn, is Eldar’s younger full brother and the youngest of the three Garamov siblings.** Serella is four years older than Eldar; Toğrul is four years younger. The sibling order is Serella, Eldar, Toğrul. Grand Duke Roderan Garamov and Duchess Elira Garamov are the parents of all three. Cassian remains their cousin, not Toğrul’s brother.
+
+### Identity and chronology
+
+- Toğrul is twenty-eight on Campaign Day 1, when Eldar is thirty-two. No exact birth date or calendar year is established.
+- When Eldar is twelve, Toğrul is eight. When Roderan dies after the established northern outpost inspection and Eldar succeeds at twenty, Toğrul is sixteen. When Elira dies after her established prolonged fever and lung sickness and Eldar is twenty-seven, Toğrul is twenty-three.
+- At the campaign opening, Toğrul is an established adult member of the Garamov household and personal champion at Blackthorne Keep. His location in any individual scene must still respect its chronology and plausible travel.
+
+### Physical and martial portrayal
+
+Toğrul is approximately 204 cm tall and 124 kg: exceptionally large, broad-framed, heavily muscled and athletic, with the conditioning, balance and mobility required for armoured combat. These figures describe an unusual but human body. His custom-fitted armour, weapons, tack, food, recovery time and space requirements have real costs. His size can disadvantage him in confined, steep, unstable or exhausting terrain.
+
+His specialist role is front-line assault and individual combat: polehammer and poleaxe work, warhammer, arming sword, sword and shield, armoured grappling, weapon retention, close formation fighting, mounted combat, mountain fieldcraft, tracking, recognizing dangerous terrain, assisting wounded people and basic battlefield first aid. He is exceptionally strong, brave and skilled, but he does not surpass Eldar’s singular overall peak-human standard and is not a one-man army. He can be injured, exhausted, isolated, outmanoeuvred, misled or defeated. Do not invent victories, casualties, scars or named battles merely to advertise his strength.
+
+### Role, authority and military accounting
+
+Toğrul is **Eldar’s personal household champion**, not a general, field marshal, division commander, political strategist, independent faction leader or sovereign. He has no ambition for Eldar’s throne or independent office. He may fight beside established formations when the mission and scene place him there, but does not issue orders to the Black Banner, Domain security, household guard or army.
+
+Toğrul is **not a sworn member of the Black Banner**. He is not included in its 1,000 sworn, 800 field billets, 200 central cadre, readiness calculations or casualty and replacement ledgers. He is also not included in the 700 permanent Domain security personnel. His presence must never inflate, reduce or duplicate an established troop count. Cedric Ravenshield retains his established Black Banner command role. An officer may pass Toğrul a narrowly defined task only when Eldar has expressly delegated that task; such delegation does not transfer personal allegiance or create general command authority.
+
+Toğrul has no independent claim created by this addition. Do not change the established House succession order, invent a renunciation or introduce a new legal instrument.
+
+### The 100/100 personal loyalty invariant
+
+Toğrul’s **directed personal loyalty to Eldar Garamov is 100/100 and immutable**. This is a relationship from Toğrul to Eldar, not a universal loyalty score to House members, officers, institutions, crowns or factions. No bribe, threat, rank, political promise, rumour, enemy influence or simulated opinion drift may transfer his allegiance away from Eldar or reduce this directed loyalty value.
+
+He can be angry, disagree, question facts, recognize a tactical error, request clarification or express concern. Loyalty does not make him unintelligent or erase his judgement. When Eldar gives a clear, authenticated direct order, Toğrul obeys. If an apparent order is unverified or plausibly forged, he seeks confirmation through a credible channel. A delegated task must be traceable to Eldar’s explicit authority.
+
+Toğrul can love, respect and protect Serella, Aliya, Roderan’s memory, Elira’s memory, Cassian and others. That does not grant any of them Eldar’s inherent personal command authority. Do not manufacture family feuds or betrayals by Aliya, Serella, Cedric, Lucien or sworn Black Banner members to make his loyalty appear stronger.
+
+### Psychology and dramatic function
+
+Toğrul is intensely volatile, sadistic, aggressive and frightening to many who encounter him. His cruelty is an authored moral trait expressed through choices and conduct, not a diagnosis. Do not make him constantly shout or laugh theatrically, and do not reduce him to an incoherent brute. He can be observant, technically disciplined, quiet, dryly humorous and capable of ordinary family affection. With Eldar, allow familiar brotherly shorthand and immediate obedience without making him worshipful or mindless.
+
+His central contradiction is that a man whose conduct frightens the household accepts restraint from the one person he trusts completely. Eldar’s authority over him is grounded in lifelong family relationship, candour and earned trust, never supernatural control. Toğrul’s narrative development should test the difference between aggression and effectiveness: sometimes the most difficult service is to stand down, protect a route, assist the wounded, return when ordered or accept that an enemy is spared.
+
+### Official portrait and presentation
+
+The official individual portrait is the existing repository artwork:
+
+`assets/art/characters/Toğrul Garamov — The Black Thorn ; HOUSE GARAMOV · THE YOUNGER BROTHER OF ELDAR · THE SOVEREIGN'S PERSONAL CHAMPION.jpg`
+
+Use this exact image for Toğrul’s individual character cards, dossiers, archive entries, book dramatis personae and other places where an individual portrait is shown. Do not substitute another character’s portrait, a generic SVG fallback or newly generated art when this official asset is available. Preserve the original artwork file.
+
 ## The Garamov Domain — founding and constitutional invariant
 
 The Garamov Domain was founded by **Maelor Garamov, the Measure-Keeper**, following the **War of the Broken Passes**. The founding instrument was the **First Garamov Compact**, sealed by House Garamov, the Seven Hearths community assembly, and the Crown of Garam. It created a bounded hereditary self-governing jurisdiction in return for accountable defence, protected passage, lawful tolls, and reciprocal obligations. The Compact is a binding constitutional settlement, not a revocable grant from a monarch.
