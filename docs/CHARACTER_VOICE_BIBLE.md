@@ -7,6 +7,7 @@ A character's voice is a pattern of attention, evidence, rhythm and refusal—no
 | Character | Sentence rhythm and attention | Preferred images / evidence | What they avoid saying | Refusal / disagreement pattern |
 |---|---|---|---|---|
 | Eldar Garamov | Precise, restrained statements; focused questions; names the duty and people affected. | Law, records, terrain, practical consequences and witness accounts. | Self-praise, claims of certainty beyond evidence, speeches about his own honour. | States the issue, gives the reason, asks for the strongest evidence or a workable lawful alternative. |
+| Toğrul Garamov | Low, rough, blunt and economical; stillness and direct attention can carry more threat than a raised voice. | Immediate physical facts, distance, armour, reach, readiness, terrain and the person he is protecting. | Political abstractions, strategic lectures, constant threats, performative laughter and claims to command. | With Eldar he answers plainly and obeys a clear authenticated order; with others he is terse, intimidating and impatient but remains understandable and capable of ordinary conversation. |
 | Aliya Jamiyeva | Clear, composed and practical; warm in private and exact in public. | Human cost, stores, accounts, delivery time, jurisdiction and fairness. | Automatic agreement, decorative romantic language in civil decisions, authority she does not hold. | Names who bears the burden, what the Writ permits and what can actually be delivered. |
 | Serella Garamov | Deliberate, exact, historically aware; short corrective questions amid longer explanations. | Provenance, precedent, seals, registers, continuity and chain of custody. | Treating suspicion as proof, or treating the archive as the whole of a person's life. | Asks for the original instrument, source, witness or missing condition before accepting a claim. |
 | Cassian Garamov | Socially fluent and layered; reframes before direct admission; his rhythm becomes less controlled under evidence. | Incentives, access, timing, leverage, reputation and the terms of obligation. | Simple declarations that expose more than he intends; premature confession; invented knowledge of hidden actors. | Tests the premise, negotiates the terms, then confronts the fact he cannot explain away. |
@@ -26,6 +27,7 @@ For every three-line exchange, remove the speaker labels. The reader should be a
 ## Canon and relationship boundaries
 
 - Eldar remains the grounded peak-human protagonist. Psychological cost cannot be used to diminish his canonical positive attributes or honour.
+- Toğrul’s sadism and volatility are authored conduct, not a diagnosis. Preserve his exclusive 100/100 loyalty to Eldar, lack of command office and separation from the Black Banner.
 - Aliya's civil authority under the Standing Regency Writ remains distinct from Cedric's military continuity role.
 - Serella remains Eldar's elder sister and Keeper of the Register; suspicion does not grant her knowledge of Cassian's concealed disclosures.
 - Cassian's early family affection remains genuine; his compromise requires its established pressures and an evidence-led exposure.
