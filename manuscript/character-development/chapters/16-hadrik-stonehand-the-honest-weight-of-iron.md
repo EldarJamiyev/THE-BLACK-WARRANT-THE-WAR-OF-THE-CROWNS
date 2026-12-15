@@ -483,3 +483,505 @@ A master smith had to know the difference between the weight of the object and t
 Hadrik closed the workshop door.
 
 Tomorrow, the work would begin again.
+
+ 
+## XVIII. The blade that came back before its owner
+
+The practice sword arrived wrapped in a strip of old cloth.
+
+Hadrik did not recognise the hand that had tied the knot. The wrapping was serviceable, not careful. One end had been folded twice and secured beneath the other. The person who had carried it had wanted the object protected from the walk through the yard. That was enough for Hadrik to begin.
+
+He did not ask who had used it. The request attached to the sword described a damaged edge and a loosened fitting. It did not give a name, and a name was not required for the first inspection.
+
+He removed the cloth and turned the sword slowly beneath the workshop light. The damage was ordinary. A practice blade took repeated contact. Its surface could show the history of use without revealing every moment that had produced it. The fitting had shifted slightly. The edge was not in the condition described by the note, but the difference was not proof that someone had hidden a more serious defect. The note might have been written quickly. The object might have been handled after it was inspected. The person who delivered it might not have known the proper terms.
+
+Hadrik set the sword on the bench and took out the repair record.
+
+A young worker stood nearby, waiting to learn what the master intended. He had already arranged the tools that the request seemed to require. Hadrik stopped him before he began.
+
+"Read the object first," Hadrik said.
+
+"I have read the note."
+
+"That is not the object."
+
+The worker looked again.
+
+Hadrik pointed to the fitting. "What do you see?"
+
+"It has moved."
+
+"How far?"
+
+"Not enough to make it unusable."
+
+"That is not the question."
+
+The worker took a moment. "Enough that the person holding it may compensate without noticing. The next contact could make the movement worse."
+
+"Better. What can you say about the edge?"
+
+"It has wear. I do not see a fracture."
+
+"Can you prove that from the surface?"
+
+"No. I can say that no fracture is visible under this inspection."
+
+Hadrik nodded. He had not wanted the young worker to repeat a phrase. He wanted him to understand the limit of his claim. A craftsman who described an object too confidently could create danger in the person who relied on the description.
+
+They examined the fitting again. Hadrik showed the worker how to distinguish movement from an appearance of movement, how to check a repair without forcing the object, and how to record the condition before altering it. The repair itself did not require a grand technique. It required patience, an appropriate tool and a final inspection.
+
+The worker asked whether the sword could be ready before the next exercise.
+
+"If the inspection supports it."
+
+"That is likely."
+
+"Likely is not a condition report."
+
+The young man looked down. Hadrik did not correct him for asking. He corrected the habit of turning a reasonable expectation into a promise.
+
+When the repair was complete, they checked the fitting again. The worker made the first inspection. Hadrik repeated it, not because he expected the young man to be wrong, but because the workshop could not use trust as a substitute for checking the work. The second examination confirmed the first.
+
+Hadrik entered the repaired condition, the work performed and the limits of the inspection. He did not write that the sword was incapable of failing. He did not write that the user would be safe in every circumstance. He recorded what the workshop had done and what the object had shown.
+
+The sword was wrapped again in clean cloth.
+
+"Who is collecting it?" the worker asked.
+
+"The person responsible for the return."
+
+"Should we ask their name?"
+
+"If it is needed for the handover record. Not because we want a story."
+
+The worker carried the sword to the designated place and waited for the correct receipt. Hadrik watched him complete the transfer. The object had come in with a damaged fitting and would leave with a repair. That was the whole story of the work. It did not need an invented owner or a heroic account of how the damage had occurred.
+
+## XIX. The commission and the person who would carry it
+
+The name Nightfall had made the workshop familiar to people who had never entered it.
+
+Some arrived expecting the sword to be treated as a relic. Others assumed that a famous commission meant every other task could be arranged around it. A few asked questions about its construction that Hadrik could not answer from a reliable record. He had learned to distinguish interest from entitlement.
+
+Nightfall was an established commission. So was the armour made for Eldar. The practice swords had their own place in the work. The objects were known because the person who used them mattered to the public. Hadrik did not confuse that public attention with a complete technical history.
+
+He kept the relevant records together. The pages described what had been commissioned, what had been inspected and what had been delivered within the workshop's responsibility. They did not claim knowledge of every later use. The user, the armourer, the officers who maintained the equipment and the conditions of the field all had separate duties.
+
+A visitor once asked whether Nightfall could withstand any weapon brought against it.
+
+Hadrik had not liked the question.
+
+"No object can answer for every force, every angle and every condition," he said.
+
+"But it is made for the Grand Duke."
+
+"That tells you who commissioned it. It does not change the nature of material."
+
+The visitor looked disappointed. Hadrik did not try to restore the visitor's excitement. A sword could be admired without being made into a promise. Armour could be excellent without making the person inside it invulnerable. A famous owner did not turn metal into a moral or physical guarantee.
+
+He showed the visitor the inspection record. The visitor did not know what to do with it. Hadrik explained that the record mattered because it gave the next person a basis for maintenance. A symbol could be remembered. A working object had to be examined.
+
+Later that day, he reviewed the armour. The work was not ceremonial. He checked the condition of the fittings, the points where repeated movement placed pressure on the construction, and the places where ordinary maintenance could preserve use. He did not invent measurements in the record. The relevant specifications remained in the authoritative commission documents. His task at the bench was to examine the object before him.
+
+A worker asked whether the armour should be polished for a public appearance.
+
+"First we finish the inspection."
+
+"The appearance is tomorrow."
+
+"The inspection is today."
+
+The worker hesitated. "They will notice the surface."
+
+"They should notice that the work is sound."
+
+Hadrik did not dismiss presentation. An object worn before the court carried a public meaning. But a polished surface could conceal a maintenance problem if the sequence of work was wrong. He had no wish to send an object out looking finished when the inspection had not been completed.
+
+He checked the next item.
+
+The workshop's reputation had been built on work that did not ask to be admired. A hinge had to move. A fitting had to hold. A practice sword had to remain serviceable for the task for which it was issued. Armour had to be inspected again after use. None of those duties became less important because a famous object was waiting on the bench.
+
+Hadrik returned to the record. Nightfall would be maintained because the sword had to remain a sword, not because it carried a name.
+
+## XX. The request to hurry
+
+The request arrived in the language of urgency.
+
+A representative wanted several pieces of work completed before a stated occasion. The papers described the desired finish and the time in which it should be delivered. They did not establish that every item was equally necessary, nor did they explain which ordinary repairs could be displaced without consequence.
+
+Hadrik read the request twice.
+
+The worker who had brought it wanted to know whether the workshop could accept it. The answer was not a matter of pride. It depended on what was already underway, what materials were available, which inspections could not be postponed and whether the proposed deadline would make the finished work less reliable.
+
+"Can we do it?" the worker asked.
+
+"Which part?"
+
+"The whole order."
+
+"That is not one question."
+
+Hadrik separated the items into the order in which they could be examined. One required a measurement against an existing record. Another required a material check. A third was decorative and could wait. A fourth was a repair that had already been promised for a working object. The papers had placed them together because they came from the same requester. The workshop could not treat them as one task.
+
+He explained the distinction.
+
+The worker frowned. "The requester will say the whole order is urgent."
+
+"Then the requester should say why each part is urgent."
+
+"Could we work later?"
+
+"Working longer does not create more certainty. It can reduce the attention available to the inspection."
+
+The worker did not argue. Hadrik saw that he was disappointed by an answer that made the workshop sound less accommodating than its reputation. He knew the feeling. A master craftsman wanted to be useful. The difficulty was that usefulness could be confused with agreeing to every deadline.
+
+They checked the current work. The promised repair could be completed without delay. The decorative item could be rescheduled. The material check needed another examination. The measurement required the original record. Hadrik wrote a reply that accepted the work the workshop could properly undertake and identified the conditions for the rest.
+
+The representative returned with a request for an exception.
+
+Hadrik heard the argument and did not treat it as an insult. The person had a public obligation and a deadline. The workshop had its own obligations. Both could be genuine.
+
+"Can you put the decorative work first?" the representative asked.
+
+"I can put it first if you accept that the repair will be delayed."
+
+"That repair is for a working object."
+
+"Then you have the reason."
+
+The representative considered the papers. "The occasion matters."
+
+"So does the work that has already been promised."
+
+"Could the repair be delegated?"
+
+"Only to a person who is authorised, equipped and able to inspect it. I will not call an incomplete handover a finished repair."
+
+The representative looked toward the bench, then back at Hadrik. The request changed. The decorative item was moved to a later date. The repair remained in its place. No one called it a victory. The workshop had made a decision about sequence and responsibility. The requester had accepted the cost.
+
+Hadrik did not enjoy refusing a deadline. He disliked the thought that a person might leave believing he had refused because the work was beneath him. He had no interest in that interpretation. He simply would not make one obligation appear fulfilled by neglecting another.
+
+After the representative left, the worker asked whether the answer had been too severe.
+
+"Was it false?"
+
+"No."
+
+"Was it wider than our responsibility?"
+
+"No."
+
+"Then severity is not the question. Write what was agreed and make sure the next person knows what remains."
+
+## XXI. The worker who found a mistake
+
+The worker returned the next morning with a corrected note.
+
+He had noticed that an earlier inspection entry referred to an item by the wrong workshop category. The object itself was correctly identified. The task was correctly described. The category could cause a later clerk to retrieve the wrong maintenance schedule.
+
+Hadrik read the note.
+
+"How did you find it?"
+
+"I was checking the next inspection against the older record."
+
+"Why were you checking that record?"
+
+"Because the first note used a category that did not match the current work."
+
+Hadrik looked at the worker. He had not been asked to perform a retrospective check. He had done so because he understood that records were part of the work and could create errors long after an object had left the workshop.
+
+"Have you changed the entry?" Hadrik asked.
+
+"No. I wrote a correction note and brought both records."
+
+"Good."
+
+The worker placed the papers side by side. They examined the original, the later note and the category used by the clerk. The mistake was small. It could still have caused confusion.
+
+Hadrik asked him to prepare the correction under the existing process. The original entry was not erased. The correction would show who had made it, why it was necessary and which record it changed. The worker hesitated before signing.
+
+"Will I be blamed for the first entry?"
+
+"Did you write it?"
+
+"No."
+
+"Then your name belongs on the correction, not the original mistake."
+
+"But I could have noticed it earlier."
+
+"Did you have the record earlier?"
+
+"No."
+
+"Then do not claim responsibility for information you did not possess."
+
+The worker signed.
+
+Hadrik had wanted to tell him that the discovery was good work. He did so, but he also made clear that the correction did not make the original clerk dishonest. The error had been administrative. It had been found. The record now needed to show the path by which it was repaired.
+
+The worker asked whether Hadrik would mention the correction to the other workshop staff.
+
+"Yes. We should explain the category change."
+
+"Will you name me?"
+
+"Only where the correction requires it."
+
+The worker appeared relieved. He did not want praise. He wanted the mistake fixed and the next inspection to use the correct schedule.
+
+Hadrik understood. He had once thought that a good workshop was one in which the master knew everything. Experience had taught him that a good workshop was one in which people could identify a mistake, report it and correct it without being punished for protecting the truth.
+
+He placed the corrected file beside the other records.
+
+## XXII. The difference between a maker and an owner
+
+A visitor asked Hadrik whether he ever regretted that the objects he made became associated with other people.
+
+The question had been asked as if a master smith should feel ownership of every object that left his bench. Hadrik considered it carefully.
+
+"No," he said. "I am responsible for the work I undertake. I am not the person who lives with every later decision made about the object."
+
+"But the name of the maker remains."
+
+"Sometimes. The work matters whether the name remains or not."
+
+The visitor asked whether a weapon could be judged by the person who carried it.
+
+"It can be judged by its condition, its purpose and the way it is used. Those are not the same question."
+
+The visitor looked toward the armoury door. Hadrik understood the attraction of a famous object. People wanted to connect the hand that made a thing with the hand that used it. The connection could be meaningful. It could also become a way of avoiding responsibility.
+
+A maker could not excuse poor workmanship by saying that the user had failed to maintain the object. A user could not excuse needless harm by saying the maker had supplied an excellent weapon. The object was part of a chain of responsibility. Each person had a different role.
+
+Hadrik explained the workshop's limits. He could state the work completed and the inspections performed. He could describe what he had found in the material. He could give guidance on maintenance. He could not promise what would happen in a future encounter. He could not know what a user would choose. He could not replace the judgement of a commander or the responsibility of a sovereign.
+
+The visitor appeared less impressed than before. Hadrik accepted that.
+
+He preferred a person to leave with a truthful understanding of a crafted object rather than a grand story about it. A sword was not a promise. Armour was not a moral shield. The workshop's work could help a person perform a duty; it could not make the duty disappear.
+
+## XXIII. The bench after the important work
+
+The workshop did not become quiet when the famous commissions were finished for the day.
+
+There were tools to return, surfaces to clean, records to compare and ordinary requests that would not wait merely because the more visible work had received attention. Hadrik went from one bench to another. A cart fitting needed inspection. A broken handle required replacement. A small hinge had been brought in with no note at all, only a request that someone look at it before the next market day.
+
+He began with the hinge.
+
+The person who had delivered it had not known how to describe the defect. Hadrik did not expect a market worker to use a craftsperson's language. He asked what had changed. The answer was that the door had begun to drag. It had not always done so. The person had tried to lift it and made the movement worse.
+
+Hadrik examined the hinge. The fastening had shifted, and the wood around it required attention. A replacement hinge alone would not solve the problem. The door needed to be supported while the fastening was corrected.
+
+He explained this to the worker who would perform the task.
+
+"Do we have to replace the wood?" the worker asked.
+
+"Not until we know what remains sound."
+
+"Would a new hinge be faster?"
+
+"Only if it is the right repair."
+
+They supported the door and examined the affected area. The repair was straightforward once the cause was understood. Hadrik did not describe it as a triumph. The door would open properly again. The owner would be told what work had been performed and what to watch for if the movement changed.
+
+The market worker asked how much longer the hinge should last.
+
+Hadrik gave the answer the evidence supported. He did not claim that it would never loosen again. He explained that repeated use and the condition of the surrounding wood would matter.
+
+The person thanked him and returned to the market.
+
+Hadrik watched the door close without dragging. Then he returned to his bench. The famous objects could command attention, but the ordinary work gave the workshop its purpose. The person who needed a door repaired did not care whether the master had made an object used by a sovereign. The person needed the door to function.
+
+Hadrik liked that.
+
+He had no wish to be known only through Nightfall or the armour. He had a responsibility to the work that came through the door, whatever its public value. That responsibility did not make every task equal in urgency or complexity. It did mean that no request was beneath an honest examination.
+
+He cleaned the tool and returned it to its place.
+
+## XXIV. The measure of a promise
+
+A younger worker asked whether a master should always guarantee his work.
+
+Hadrik asked what the worker meant by guarantee.
+
+"That it will hold."
+
+"Under what conditions?"
+
+The worker thought.
+
+"Under the conditions for which it is made."
+
+"Which are?"
+
+"Those in the specification."
+
+"Who records them?"
+
+"The workshop."
+
+"Who confirms them?"
+
+"The person responsible for inspection."
+
+"And what happens when the conditions change?"
+
+The worker did not answer.
+
+Hadrik placed a piece of practice equipment on the bench. It had been used and returned. The work order described the task, but the condition had changed since the first inspection. The worker could not repair it properly by relying on the old note.
+
+"An honest promise must have a boundary," Hadrik said. "If you tell a person that an object will hold forever, you have not given them confidence. You have given them a reason to stop looking."
+
+The worker examined the equipment.
+
+"Then what do we promise?"
+
+"We promise the work we can prove. We promise to record what we inspected. We promise to say when we do not know. We do not promise that the world will remain as it was when we finished."
+
+The worker nodded slowly.
+
+Hadrik knew the lesson would return in a different form when the young man worked without supervision. It would be tested by a hurried commission, by a demanding customer, by the wish to please a famous owner or by the embarrassment of reporting a defect after a delivery.
+
+He wanted the worker to remember it.
+
+A maker's pride was useful when it made the craftsperson unwilling to accept careless work. It became dangerous when it made the craftsperson unable to admit a limit. A master did not become a master by pretending to be certain. He became one by knowing what should be examined again.
+
+Hadrik added a note to the work order and returned the equipment to the inspection rack. No object left the workshop on the strength of a comforting phrase.
+
+## XXV. The honest weight of iron
+
+At the end of the day, Hadrik walked through the workshop once more.
+
+The benches were clear enough for the next shift. The tools were in their places. The completed work had been recorded. The repairs that remained had been listed with their conditions. There was no grand conclusion to the day's work.
+
+He stopped before the armour and looked at it without ceremony. It was an object made for a person who carried a public responsibility. That fact gave it significance. It did not make it a living thing, nor did it transfer the owner's responsibilities to the maker.
+
+He thought of Nightfall, the practice swords and the smaller pieces of equipment that had passed through the workshop. Some would be remembered. Others would be repaired until no one could identify the first maker. The work did not become less valuable because its name was forgotten.
+
+He had no reliable basis for claiming a hidden workshop lineage or an inherited secret. He knew the work he had undertaken and the records he could support. Where the history of an object remained unresolved, he left it unresolved. The mention of Thorgar remained separate from his established commissions. He would not claim a connection simply because someone expected a more interesting story.
+
+He closed the register.
+
+Tomorrow, the work would begin again with the first object that needed attention. It might be a famous commission, a practice sword, a hinge or a repair that had been described badly. He would look at the object before he looked at the reputation attached to it.
+
+That was the honest weight of iron: not the grandeur of what it represented, but the obligation to understand what it could and could not do.
+
+## Continuity note
+
+These scenes deepen Hadrik's craft philosophy, his teaching relationship with an unnamed workshop worker and his ordinary service beyond famous commissions. They add no new weapon, material specification, hidden maker, family history, named apprentice, technical capability or battle outcome. Nightfall and Eldar's armour remain the established commissions. Thorgar remains unresolved and separate. The scenes do not alter the properties or combat statistics of any object.
+
+
+## XXVI. The inspection that had to be repeated
+
+The next object on the bench had already been inspected once. Hadrik could see the mark on its record, the date of the examination and the initials of the person who had performed it. The entry was not missing. It was not enough.
+
+The object had been handled since the inspection. Its condition might be unchanged, or it might have altered through use and transport. The record could not answer that question because the person who wrote it had described the condition at the earlier moment. Hadrik asked the worker to examine it again.
+
+"Is that not repeating the same work?" the worker asked.
+
+"No. It is examining the object as it exists now."
+
+"But the record says it passed."
+
+"The record says it passed then."
+
+The worker looked at the mark. Hadrik did not explain further. He wanted the young man to see the difference. A record was not an eternal description. It was evidence attached to a point in time. A person who used it later had to understand what had happened between the inspection and the present examination.
+
+They checked the object. The condition remained acceptable for its intended use, but one fitting had picked up a new mark. It did not require immediate replacement. It did require a note and a future inspection point. The worker wrote the condition in plain language.
+
+"Would you use the word safe?" he asked.
+
+"For what?"
+
+"For the report."
+
+"Write what you found. Let the responsible officer decide whether it is fit for the assigned task."
+
+The worker wrote again. Hadrik approved the note, then placed the object in the correct return area. He wanted the worker to learn that a craftsperson's report could inform a decision without taking the decision away from the person who held the relevant authority.
+
+## XXVII. The customer who wanted the maker's name
+
+A merchant arrived with a small piece of hardware and a request that Hadrik sign the work personally. The object was not unusual. The repair was straightforward. The merchant said that his buyer would pay more if the master smith's name appeared beside the work.
+
+Hadrik asked what the buyer needed to know.
+
+"That the work is yours."
+
+"That does not tell the buyer what was done."
+
+"The name is respected."
+
+"A name cannot replace a description."
+
+The merchant smiled as if the answer were a familiar joke. Hadrik did not smile back. He had no objection to being credited where the workshop had performed the work. He did object to a signature being used as a substitute for the record.
+
+He wrote the repair details, the inspection and the date. He signed the work order as the responsible master. The merchant asked whether he could add a phrase saying that the object would never fail.
+
+"No."
+
+"Not even as a customary assurance?"
+
+"Especially not as a customary assurance."
+
+The merchant read the record. It was accurate, though less flattering than the statement he wanted. He asked whether the buyer would accept it.
+
+"That is the buyer's decision."
+
+The merchant took the object and the signed work order. Hadrik watched him leave. He did not resent the desire to attach a respected name to a product. Reputation could help people identify skilled work. The danger came when reputation was allowed to promise more than the work could establish.
+
+## XXVIII. The bench shared without ceremony
+
+The workshop worker stayed after the ordinary tasks had ended. He had a question about the order in which repairs should be examined when several objects arrived together.
+
+Hadrik asked him to explain how he had been choosing.
+
+"I start with the most damaged item."
+
+"Why?"
+
+"Because it may be the most dangerous."
+
+"May be?"
+
+"It might be the most urgent. But the report may show that another object is needed sooner."
+
+"Then what should you do?"
+
+"Read the purpose, inspect the condition and ask the responsible office about the deadline."
+
+Hadrik nodded. The worker had moved beyond the simple rule. He was learning to distinguish visible damage from operational urgency. A badly worn object might be safely removed from service. A small defect in an object needed for a specific duty could matter more. A repair queue required judgement, not a contest in which the most dramatic defect always won.
+
+The young man asked whether Hadrik had always worked that way.
+
+"No."
+
+"What changed?"
+
+"I made mistakes when I thought the visible problem was the whole problem."
+
+The worker waited for more.
+
+Hadrik did not provide a dramatic account. Some of his early mistakes had been corrected before they caused wider harm. Some had required a second inspection and an honest admission. He did not need to turn every lesson into a story about himself.
+
+"Keep the records," he said. "When you learn that a method is incomplete, write down what changed. The next person should not have to make the same mistake to understand why."
+
+The worker looked at the benches. "And when I disagree with your method?"
+
+"Show me the object."
+
+The answer pleased neither of them as a grand declaration. It was practical. Hadrik preferred it that way.
+
+## XXIX. The door at the end of the shift
+
+When the workshop had closed, Hadrik remained long enough to hear the sounds from the yard diminish. He had no need to turn the silence into a meditation. He counted the tools, checked that the records were secured and left the next day's work in a condition the morning crew could understand.
+
+He noticed that one bench had been left clear. The worker had prepared it for an inspection that would begin before the ordinary requests were opened. Hadrik approved the arrangement.
+
+He thought of the people who would use the objects that passed through the workshop. He did not know all of them. He did not need to invent private histories for them in order to respect their lives. A repair could matter to someone whose name would never appear in a chronicle. A properly fitted hinge could keep a door in service. A maintained piece of equipment could prevent a small defect from becoming an avoidable emergency.
+
+The workshop's public reputation would continue to gather around its famous commissions. Hadrik accepted that. He also knew that the reputation would mean little if the ordinary work was neglected.
+
+He closed the door.
+
+The next morning, he would begin again with what was actually on the bench.

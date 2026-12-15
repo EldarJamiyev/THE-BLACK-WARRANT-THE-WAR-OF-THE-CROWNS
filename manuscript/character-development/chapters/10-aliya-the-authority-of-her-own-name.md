@@ -2,6 +2,14 @@
 
 *Independent viewpoint chapter · Third-person limited · Late Autumn, during the weeks preceding Campaign Day 1 · An independent civil and household viewpoint*
 
+### Third-person limited viewpoint: Aliya Jamiyeva
+
+### Chronology: Late Autumn, during the weeks preceding Campaign Day 1; no calendar date supplied
+
+### Continuity: Aliya exercises only the civil responsibilities and limits established by the Standing Regency Writ; Eldar retains sovereign authority and Cedric retains separate military continuity authority. No campaign outcome, private secret or unsupported household event is added.
+
+**Manuscript status:** Canon-bounded independent viewpoint expansion of Aliya's civil judgement, personal identity, relationships and work under the Standing Regency Writ. It preserves the Writ's conditions and limits, Aliya's independent identity and all established Day 1 knowledge boundaries.
+
 Aliya learned that a room could be full of people and still be waiting for one woman to speak.
 
 The civil chamber had been prepared for petitions, not ceremony. Its windows were narrow, its benches practical, and the table bore the marks of years of maps, ledgers and ink. The people who had gathered there were not an audience. They were claimants, witnesses, clerks and officers whose responsibilities crossed without always agreeing. They had been told that the Grand Duchess would hear the matter under the Standing Regency Writ. Some expected Eldar to arrive behind her. Others expected the Writ to be read aloud as a formality before a decision was sent to the sovereign.
@@ -990,3 +998,50 @@ And when she finally left the chamber, she carried the same name with which she 
 
 She had authority, and she had limits. She had a marriage, and she had a life beyond it. She had work to do, and she had the right to close the ledger when the work was complete for the day.
 
+
+ 
+## XXI. The bench outside the audience room
+
+Aliya found Mistress Elowen outside the infirmary store with a folded cloth over one arm.
+
+The inventory had been completed. The jars had been checked, the linen counted and the outstanding requests entered for the next review. Elowen was waiting for the corridor to clear before carrying the cloth inside.
+
+"Is anything missing?" Aliya asked.
+
+"Nothing from the list."
+
+"That sounds like a good answer."
+
+"It is a good answer to the list."
+
+Aliya heard the distinction. "And the other answer?"
+
+Elowen glanced at the cloth. "One of the new bundles is fit for use, but it is not as soft as the older linen. It will serve. I would not use it where a patient is already sore."
+
+The note had not contained that detail. It was not a missing quantity. It was the knowledge of someone who used the material.
+
+"Can we record that distinction?"
+
+"We can. But I do not want the clerk to mark the whole bundle unsuitable."
+
+"Then we should record the use it can serve."
+
+Elowen nodded.
+
+They sat on the bench while Aliya wrote the note. The matter was small enough that it would never reach a council. It was also important to the person who would receive the cloth. Aliya asked Elowen how long she had been waiting. Elowen said she had not been waiting long, only long enough for the corridor to clear.
+
+"Do you ever stop when the list is finished?" Aliya asked.
+
+Elowen looked at her. "When the work is finished."
+
+"That is not the same thing."
+
+"No," Elowen said. "It is not."
+
+Aliya folded the note. She had wanted to make the distinction between inventory and use. Elowen had made a different one between finishing a list and finishing the work. Neither had corrected the other. They had both added something the record could not have supplied on its own.
+
+Aliya asked whether Elowen would take the cloth inside now or rest a little longer. Elowen chose to sit until the corridor cleared.
+
+Aliya did not turn the choice into an instruction. The infirmary would continue to function. The list would still be there when they returned.
+
+For a short while, the two women sat without being needed by the next person who passed.

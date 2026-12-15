@@ -650,6 +650,63 @@ She opened the door and returned to the work.
 
 ---
 
+
+ 
+## XXIV. The audience after the chamber emptied
+
+The last petitioner had left the chamber, but Isolde remained seated.
+
+The clerk who had carried the petitions had not yet departed. She stood near the side table with the bundle held against her chest, waiting for permission to put the papers away.
+
+"You may sit," Isolde said.
+
+The clerk looked uncertain. "I am still on duty, Your Majesty."
+
+"So am I. That is not a reason to stand until your knees hurt."
+
+The clerk sat on the edge of the chair.
+
+Isolde asked which petition had been hardest to read. The clerk named the one concerning the lower ward granary. It had not been the largest request or the most politically important. It had been the one whose copies disagreed about the amount delivered. The clerk had been worried that the discrepancy would be treated as theft before the second cart's arrival could be checked.
+
+"You were right to worry," Isolde said.
+
+The clerk looked down. "I did not want to delay the Queen."
+
+"You did not delay me. You prevented me from making a decision on a number that was not yet complete."
+
+The clerk did not seem convinced that this was praise. Isolde understood that the court often rewarded speed more visibly than accuracy. She had done so herself at times. The temptation was not to become cruel. It was to treat the person who brought incomplete information as the source of the inconvenience.
+
+"What would you have done if I had ordered the storekeeper removed?" Isolde asked.
+
+"I would have entered the order."
+
+"Would you have agreed with it?"
+
+The clerk hesitated. "No, Your Majesty."
+
+The answer was quiet, but it held.
+
+Isolde felt the familiar impulse to defend the crown's authority. She did not indulge it. The clerk had not refused an order. She had answered a question honestly.
+
+"Then it is fortunate I did not ask you to agree," Isolde said. "I asked you what you saw."
+
+The clerk looked up.
+
+Isolde asked her to leave the petition in the review bundle until the second receipt arrived. The clerk placed it there and gathered the remaining papers.
+
+At the door, she paused. "May I ask something?"
+
+"Yes."
+
+"Will the Queen remember that the first report was incomplete?"
+
+"I will remember that it was incomplete, and why. I will also remember that it was brought to me before I acted."
+
+The clerk bowed and left.
+
+Isolde sat alone. The crown had not become lighter. The room had become clearer. She could preserve the authority of the office without requiring every person in it to flatter her judgement. That did not mean every correction would be welcome or every disagreement lawful. It meant she would know the difference before she punished anyone for it.
+
+
 ## Continuity note
 
 Isolde remains the incumbent claimant holding the Valedorn capital apparatus, royal household and palace seals. Four of seven Electors are required for formal High Throne recognition. Her identity conflict concerns the woman, the Queen and the claimant; no secret ancestry is introduced. Her political opponents retain independent claims and motives. The chapter does not add a child, confirm an heir relationship beyond the authoritative registry, settle the succession, establish a new alliance or depict a final fall. Her transformation is an ongoing change in how she understands continuity and coalition, not a completed political outcome.

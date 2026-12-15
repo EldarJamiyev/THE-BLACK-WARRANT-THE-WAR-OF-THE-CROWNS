@@ -90,3 +90,18 @@ With Chapters 01–04 (`Aliya`, `Serella`, `Eldar`, `Cassian`), the four new Eld
 If Eldar resolves Cassian's compromise during campaign play through **private sealed household judgement** (`stage === 'judged'` with `secretProtected === true`), directed relationship updates must remain strictly **compartmentalized**:
 - Eldar, Cassian, and explicitly admitted inquiry holders update trust, affection, respect, and obligation proportionally to the chosen judgement (without automatic forgiveness).
 - Unadmitted household members (e.g., Aliya if not formally briefed, or external envoys like Roderic Vael and Elsbeth) must **never** absorb secret resentment or reference Cassian's debt unless public tribunal exposure (`secretProtected === false`) actually occurs in-world.
+
+
+## Expanded Ensemble Relationship Architecture
+
+The [Relationship Consequence Architecture](../manuscript/character-development/relationship-consequence-architecture.md) extends the matrix through directed relationship journeys and ensemble triangles. The existing seven axes remain authoritative: trust, standing, deterrence, respect, loyalty, affection and resentment. No new relationship score or substitute state model is introduced.
+
+The major scene engines are now explicitly grouped around:
+- the household triangle of Eldar, Aliya and Serella;
+- the family triangle of Eldar, Serella and Cassian;
+- the command triangle of Cedric, Kael and Aldwin;
+- the information triangle of Odran, Lucien and Severic;
+- the constitutional triangle of Eldar, Darius and Roderic;
+- the capital triangle of Isolde, Edric and the seven Electors.
+
+Every change must follow a traceable trigger, character-specific knowledge, interpretation, choice, response, memory and later behaviour. A single event may create opposite effects for two people or improve respect while worsening affection. Reconciliation is never automatic. Cassian confidentiality and Day 1 courier restrictions remain unchanged.

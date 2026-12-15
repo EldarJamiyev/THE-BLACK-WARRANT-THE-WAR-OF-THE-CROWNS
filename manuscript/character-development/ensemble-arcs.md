@@ -204,3 +204,23 @@ All subsequent ensemble arcs (**Arcs E, F, G, and H**) and post-Day-1 campaign e
    - Equally, **Master Severic Nhal's** upper Veiled Court hierarchy remains strictly undisclosed; opposition agency is earned through concrete debt leverage, credit tightening (such as choking Factor Hollen's northern wool silver), and timing pressure—never omniscient shadow cabals.
 4. **Proportional, Unscripted Accountability:**
    - Cassian's post-Day-1 trajectory remains genuinely open across campaign causality: voluntary confession before the thirty-day promissory window matures, Odran Voss's corroborated two-source exposure, private sealed household judgement (`secretProtected === true` preventing unauthorized leakage), or formal High Court reckoning. In every branch, remorse and coercion are weighed honestly without ever guaranteeing automatic forgiveness or erasing the real institutional risk imposed on Blackthorne Keep's **1,900-tonne** winter grain horizon.
+
+
+## Expanded Cross-Arc Causality and Character Journeys
+
+The dedicated [Character Journey Expansion](./character-journey-expansion.md), [Faction and Campaign Storyline Expansion](./faction-and-campaign-storyline-expansion.md) and [Relationship Consequence Architecture](./relationship-consequence-architecture.md) now extend the original A–H arc structure.
+
+The arcs should collide through cause and consequence, not through an omniscient mastermind. The Valedorn succession should affect the Domain through lawful recognition, credit, trade, courier timing and political obligations. The Domain's winter work should continue while the capital argues. Regional offices should be able to refuse an unsafe order, produce evidence, delay a route, or propose a workable alternative based on their actual responsibilities.
+
+Every cross-arc event must preserve:
+- which character initiated it and who actually witnessed it;
+- the information available at the time;
+- the lawful authority for the chosen action;
+- resources actually spent or committed;
+- the people and constituencies affected;
+- directed relationship changes and the evidence behind them;
+- promises and their fulfilment conditions;
+- what each character believes, including unresolved or mistaken interpretations;
+- the later scene, event or memory that carries the consequence forward.
+
+The seven Electors remain seven separate offices with distinct constituencies. Four-of-seven recognition remains the existing threshold. The Day 1 courier horizon, Cassian secret-visibility rules, the Garamov Compact and all protected relationship boundaries remain binding. Campaign outcomes remain open to player decisions.

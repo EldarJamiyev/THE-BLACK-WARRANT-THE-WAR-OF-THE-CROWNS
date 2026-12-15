@@ -689,3 +689,274 @@ The memory of the Banner had to remain strong enough to guide its members and ho
 Aldwin extinguished the lamp.
 
 Tomorrow, the work of remembering would begin again.
+
+ 
+## XXIII. The man whose name did not become a lesson
+
+The register had a space where a name should have been.
+
+Aldwin had not left it blank through carelessness. The entry concerned a man whose service had been recorded under the proper unit and whose later status had not been confirmed by the office that held the relevant return. A name could be written from memory, but the register was not a place to make memory carry more weight than it could bear. He had written the verified service, entered the last confirmed location, and left the rest open.
+
+The empty space irritated him more than a wrong entry would have done. A wrong entry could be corrected when its source was found. An empty space invited the reader to supply a conclusion. Some would call the man dead. Others would say he had deserted. A third person might insist that he had chosen a private life and should not be troubled by the Banner's records. None of those statements was yet established.
+
+Aldwin put down the pen. He knew what the blank might do to the people who came after the page. A young recruit might read it as a warning that service ended in disappearance. A veteran might take it as proof that the institution had forgotten someone. A commander might treat the uncertainty as a problem to be closed because a complete register looked better than an honest one with gaps.
+
+He had spent too many years resisting that final temptation.
+
+Cedric arrived while the lamp was still lit. He carried the next muster summary and a separate note about recovery intervals. The papers were arranged in the order in which he wanted them examined. Aldwin could tell that the Captain-General had already found a discrepancy.
+
+"How many?" Aldwin asked.
+
+"Not a number that can be used yet," Cedric said. "The first return counts everyone assigned to the exercise. The second removes the men committed to watch, recovery and equipment inspection. The third includes those who can be called, but only after the stated relief interval."
+
+"Then the first number is not a strength."
+
+"It is an attendance total."
+
+Aldwin turned the sheet around. "Someone will quote it as strength."
+
+"Then we should make the distinction impossible to miss."
+
+Aldwin looked at him. "You want the correction in the heading?"
+
+"In the heading, in the margin and in the spoken report. I would rather repeat it three times than let a commander plan on men who are not available."
+
+"That will make the return look less impressive."
+
+"It will make it useful."
+
+Aldwin let the answer stand. He had known commanders who preferred a clean figure to a reliable one. Cedric was not one of them. The difference mattered, but it did not make his work simple. Every time the roster was corrected, some officer lost a convenient reserve. Every time the recovery interval was respected, someone had to accept a narrower schedule. The truth of the count could create an argument even when no one disputed the arithmetic.
+
+Aldwin returned to the blank space.
+
+"Do not close this entry," he said.
+
+Cedric followed his gaze. "The missing return?"
+
+"Until we have a source. Put the last confirmed service where it belongs. Put the uncertainty in the same hand. If a family asks, we tell them what is known and what remains unknown. Do not use an old oath to answer a question the record cannot answer."
+
+Cedric placed the muster sheet beside the register. "I will add a separate field for the status of the return."
+
+"Do not let the field become a verdict."
+
+"It will not."
+
+The exchange was brief. Aldwin knew it would not remain brief once the rule reached the companies. A clerk would ask which office could close the entry. A commander would ask whether the absence affected readiness. A family might ask why the institution had kept the name at all. Each question deserved a different answer.
+
+He did not ask Cedric to promise that the matter would end cleanly. They had both learned that a request for certainty could become a demand to invent it.
+
+## XXIV. The oath in the training yard
+
+Kael Draven was already on the training ground when Aldwin went down.
+
+The exercise had been arranged to test a change in the order of movement rather than to produce a display. Several men had asked whether the revised sequence meant that a faster first engagement would be favoured over the protection of the position behind it. Kael had said that the exercise would answer the question more honestly than a speech.
+
+He did not begin by shouting. He watched the first formation move, stopped it at the point where the supporting file had lost sight of the front, and asked the men in the rear what they had been able to see. Their answers differed. One had watched the banner. Another had watched the nearest shoulder. A third had looked toward the path because the ground was uneven.
+
+Kael heard all three.
+
+"Then the order is not clear enough," he said. "Again."
+
+Aldwin stood at the edge of the yard. He saw no need to interrupt. The exercise was not a test of whether the men could repeat a command. It was a test of whether the order could survive the conditions under which it would be used.
+
+When the formation had finished its second run, Kael came over.
+
+"You have a question," he said.
+
+"I have several. Only one is about the drill."
+
+"Ask that one first."
+
+Aldwin nodded toward the rear file. "What did they learn?"
+
+"That an order can be understood by the person who gives it and still fail the people who receive it."
+
+"That is a useful answer."
+
+"It is not the answer I wanted."
+
+"Why?"
+
+"Because I wanted the first attempt to work."
+
+Aldwin understood. Kael's instinct was to find the action that moved the problem. His strength was energy directed toward a purpose. His risk was that a good opening could become the measure of the whole plan.
+
+"Do you remember Greybridge?" Aldwin asked.
+
+Kael's expression did not change immediately. Then he looked beyond Aldwin toward the western wall of the yard.
+
+"I remember the proposal."
+
+"You remember that it was declined."
+
+"I remember why."
+
+"Do you still think the pursuit was worth considering?"
+
+"Yes."
+
+Aldwin waited.
+
+Kael added, "I do not think it was worth carrying out after the decision had been made and the information was weighed. The proposal was not shameful. Refusing to revise it would have been."
+
+Aldwin looked at the men resetting their places. "That distinction is difficult to teach."
+
+"It is difficult to accept when the order goes another way."
+
+"That is why an oath cannot make a person stop thinking."
+
+Kael glanced at him. "You say that as if you are correcting the wording."
+
+"I am correcting what men sometimes make of it. They repeat the oath until they believe obedience is the only proof of loyalty. Then a young officer sees a danger and says nothing. Or he sees an error and hides it because the person who gave the instruction is important to him."
+
+"That is not the Banner I serve."
+
+"No. But it is a possibility in any institution that becomes proud of itself."
+
+Kael looked again at the formation. "I can teach them to speak before the order is final. After that, they must know when to act."
+
+"And when to stop."
+
+"Yes."
+
+Aldwin had no wish to make Kael smaller. The man's initiative was valuable. It had to remain connected to the lives behind the formation. The oath did not exist to make the Banner an extension of one man's temper. It existed to give trained people a shared standard by which they could act together.
+
+"Run the exercise once more," Aldwin said. "Let the rear file describe the order before they move. If they cannot state what they are protecting, they are not ready to execute it."
+
+Kael accepted the suggestion without pretending it had been his own. He returned to the yard and called the formation together.
+
+Aldwin watched the next attempt. It was slower. It was also clearer. He did not mark the slowness as failure. A drill that exposed a weakness before the field did its work was worth the time it consumed.
+
+## XXV. The founder's account of the six hundred
+
+A later clerk asked Aldwin whether the first six hundred had been better than the thousand now recorded.
+
+The question was asked without disrespect. The clerk had been preparing a short history for new members. He wanted a sentence that could give the institution a beginning. A sentence was easier to remember than a page of qualifications.
+
+Aldwin disliked the form of the question.
+
+"Better at what?" he asked.
+
+"Discipline. Loyalty. The old standard."
+
+"The first volunteers had different experience. They came from different obligations, and they did not arrive with the same understanding of what the Banner would become."
+
+"But they founded it."
+
+"That does not make every one of their choices right."
+
+The clerk lowered his pen. He had expected a story about a difficult beginning, perhaps a line about the men who had stood together when the House needed them. Aldwin could have supplied one. There were moments when the founding body had been required to work through uncertainty, fatigue and disagreement. Those memories were not false. They were also not a reason to treat the first generation as a finished ideal.
+
+Aldwin opened the early register.
+
+"Six hundred was not a miracle," he said. "It was a number of people who agreed to be trained, examined and bound to a duty. Some were better at one task than another. Some needed instruction. Some were quiet. Some argued. Some had skills that mattered only when the weather changed or when a supply road failed. The number told us how many names entered the founding record. It did not tell us what each person was."
+
+"How should I write it?"
+
+"Write what can be established. The founding body was approximately six hundred experienced volunteers. They were not all identical, and they did not all agree about every method. The Banner grew because people carried its responsibilities beyond the first gathering. Do not say that the first six hundred were perfect. Do not say the thousand are weaker because they came later."
+
+The clerk considered the page.
+
+"Should I include the standards?"
+
+"Yes. Explain why they existed. A standard that has no reason becomes a ceremony. A standard that is never reviewed becomes a habit that can outlive its usefulness."
+
+The clerk wrote again.
+
+Aldwin watched him choose his words. He wanted the young man to understand that an institution could honour its founders without demanding that every later member imitate their lives. The people who served now had their own bodies, families, debts, convictions and limits. Some would become excellent officers. Others would be reliable specialists. Some would eventually leave. Their service would not become worthless because they did not remain forever.
+
+"Will the first members be named?" the clerk asked.
+
+"Only where the register supports it and the person has the proper place in the history. Do not make a complete roll from memory."
+
+"That leaves a short list."
+
+"It leaves an honest one."
+
+The clerk did not seem fully satisfied. Aldwin understood why. A complete list looked like respect. A partial list could look like exclusion. The difficulty was that respect did not permit a false entry.
+
+"Keep a separate record of the names that still need verification," Aldwin said. "Do not mix them with the confirmed list. That way the absence is visible without becoming an accusation."
+
+The clerk nodded.
+
+Aldwin returned the first register to its place. It had been handled often. Its binding had softened where hands had lifted it, and several pages had been repaired. It was not sacred. It was useful. The people whose service it described had lived beyond its lines.
+
+## XXVI. The member who did not wish to be praised
+
+A member approached Aldwin after the afternoon duty report. The man did not ask for a special audience. He waited until the room had emptied, then asked whether the record of his latest work could be kept without a public commendation.
+
+Aldwin did not ask why immediately.
+
+"Is there a concern about the accuracy of the record?" he said.
+
+"No. The work was done. The report is true."
+
+"Then the question is about publication."
+
+"About what people will make of it."
+
+Aldwin motioned to the chair. The man remained standing.
+
+"I do not want to be made into an example," he said. "The work was my duty. If the record says I did it, that is enough."
+
+"Some people want recognition."
+
+"I do not object to recognition. I object to being used as an answer to questions I did not ask."
+
+Aldwin understood more than the man had said. A public account could turn a practical act into a symbol. Once that happened, others might expect the person to repeat the act in different circumstances, even where it was not safe or appropriate. A member could become trapped by praise as easily as by criticism.
+
+"What would you have us preserve?" Aldwin asked.
+
+"The fact that the task was completed. The method. The assistance I received. The people who were responsible for the work alongside me. Do not make it sound as though one man carried it alone."
+
+"That can be done."
+
+"And do not remove the parts that were difficult."
+
+Aldwin nodded. "A record that removes the conditions is not an account of the work."
+
+The man sat at last. He spoke about the task without asking for his own conduct to be celebrated. He wanted the record to show where the instruction had been unclear, which part of the process had worked, and what could be improved before the next duty. Aldwin listened. The account did not make a legend. It made a better procedure possible.
+
+When the man had finished, Aldwin asked whether he wanted his name included in the working record.
+
+"Yes."
+
+"And the public commendation?"
+
+"No."
+
+Aldwin did not treat the refusal as false modesty. Some people liked being praised. Others did not. The institution had a duty to recognise service, but recognition did not have to take one form.
+
+"I will record the work and the people who took part," Aldwin said. "I will not publish a commendation without your agreement."
+
+"Thank you."
+
+The man left without ceremony.
+
+Aldwin wrote the account that evening. He did not remove the man's name from the private service record, because the work belonged to him and the people who had carried it out. He did not publish a flattering summary. He wrote the conditions, the assistance, the limitation and the improvement needed.
+
+A record could honour a person by refusing to make the person into a story they had not chosen.
+
+## XXVII. The memory that had to remain unfinished
+
+At the end of the day, Aldwin returned to the register with the blank space.
+
+The entry had not changed. The correct offices had been asked for their returns. Until those returns arrived, the person's status remained unresolved.
+
+He read the pages around it. There were names of men and women whose service had been confirmed. There were notes about duty, recovery, transfer and training. There were entries that had been corrected after a second examination. He could see the shape of the institution in the differences between the pages.
+
+A new member might look at the register and think it was a book of certainty. Aldwin knew better. The register was a record of what the institution had been able to establish and preserve. It was also a record of what it had not yet learned.
+
+He considered the temptation to add a note from his own memory. He could remember a voice, a manner of standing, a question asked during an exercise. He could not place the person beyond the evidence already recorded. If he wrote more than he knew, a later clerk might copy it as a fact. A future commander might rely upon it. A family might be told something that no one had ever established.
+
+He closed the book without filling the space.
+
+Tomorrow, he would ask again for the missing return. If it arrived, the entry would be updated with its source. If it did not, the uncertainty would remain. That was not satisfying. It was still the correct work.
+
+Aldwin extinguished the lamp.
+
+The Banner did not need him to remember everything. It needed him to help the next person remember honestly.
+
+## Continuity note
+
+These additional scenes deepen Aldwin's present professional life, his collaboration with Cedric and Kael, and his philosophy of institutional memory. They do not create a new named recruit, a new death, a new campaign, a new company, a new founding roster or a new command appointment. The approximate founding body of six hundred experienced volunteers and the later sworn strength of one thousand remain unchanged. The Lost Brotherhood remains separate from the Black Banner. The file's unresolved entries remain unresolved unless authoritative returns establish otherwise.

@@ -579,3 +579,66 @@ Serella was not the House's memory, though she kept part of it. She was not the 
 She went from the records room without asking the pages to remember her.
 
 The Register would preserve the House's lawful continuity. Her life would be lived beyond its margins.
+
+ 
+## XIX. The afternoon in which the Register remained closed
+
+Aliya found Serella in the Rose Garden with a small pair of shears and a basket that had not yet been filled.
+
+Serella had brought no ledger. That alone made Aliya pause.
+
+"Have I interrupted something?" Aliya asked.
+
+"Only a branch that refuses to grow in the direction I expected."
+
+Aliya looked at the rose. "Perhaps it has its own plan."
+
+"That is an unhelpful answer from a woman who spends her days asking people to explain their plans."
+
+"It is an excellent answer from a woman who has spent the morning reading other people's plans."
+
+Serella laughed before she could stop herself. The sound surprised them both. For a moment the garden held no office and no petition. Aliya placed her gloves on the bench and looked at the basket. There were a few cut stems inside, none of them arranged.
+
+"Do you want help?" she asked.
+
+"Only if you know where to cut."
+
+"I know where I would cut. I do not know whether the rose agrees."
+
+"Then you understand why I brought the shears."
+
+Aliya sat beside her. She had come to ask about a copied instrument whose language seemed to extend beyond the authority it cited. She could have raised the question immediately. Instead, she let the silence remain for a little longer. Serella had chosen to spend part of the day away from the Register. Aliya did not want every conversation between them to become an exchange of responsibilities.
+
+Serella noticed the restraint.
+
+"You came with a question."
+
+"I did."
+
+"And you are waiting."
+
+"I thought you might wish to finish what you were doing."
+
+Serella set the shears down. "I am not required to be useful every moment."
+
+"Neither am I."
+
+They looked at each other. There was no triumph in the admission. It was simply a boundary neither woman had previously needed to state.
+
+Aliya explained the instrument. Serella listened, then asked whether the copy was being used as a temporary notice or as a permanent record. Aliya had not separated those possibilities. The distinction changed the immediate answer. A temporary notice could preserve a petitioner's position while the original was sought; a permanent entry required a different level of authentication.
+
+"Then I can protect the time without pretending the copy is the original," Aliya said.
+
+"Yes. And I can record that the temporary protection was granted under the civil authority you actually hold."
+
+Aliya smiled. "That sounds like a compromise."
+
+"It is a division of work."
+
+"It can be both."
+
+Serella returned the shears to the basket. The instrument would wait until the two of them were back inside. For now, they remained in the garden. Aliya asked how the roses were doing. Serella described the branches that had survived the colder part of the season and the ones that required attention. She did not claim that every plant would recover.
+
+Aliya understood more about her in that small conversation than she had learned from several formal meetings. Serella took care of things that could not be forced to flourish. She also knew when to stop cutting.
+
+When they eventually returned to the Keep, neither treated the afternoon as wasted. The Register had remained closed for a while. The House had not become less secure.

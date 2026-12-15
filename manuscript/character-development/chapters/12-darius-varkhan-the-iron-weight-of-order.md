@@ -2031,3 +2031,54 @@ He closed the record.
 The command had been issued.
 
 The responsibility remained.
+
+ 
+## LXIII. The petition that did not praise the centre
+
+The petition had been prepared by a provincial office whose name appeared in the lower corner rather than the heading.
+
+Darius noticed that immediately. The central summary had been written in a confident hand. The original petition was shorter and less polished. It asked the imperial administration to delay a standardised reporting requirement until the local office could obtain the equipment and trained staff required to fulfil it.
+
+The summary described the request as resistance.
+
+Darius read the original again.
+
+A clerk explained that the office had missed two reporting dates and had asked for an extension. The central department believed that the delay was deliberate.
+
+"Does the petition say that the office rejects the standard?" Darius asked.
+
+"No."
+
+"Does it say the office cannot meet the standard permanently?"
+
+"No. It asks for a period of preparation."
+
+"Then why does the summary call it resistance?"
+
+The clerk hesitated. "The department believes the delay weakens central authority."
+
+"Does the department have evidence that the office can comply now?"
+
+"Not in the packet."
+
+Darius placed the summary aside. "Bring the equipment return and the staffing record."
+
+The records arrived. They showed that the office had fewer trained clerks than the central standard assumed and that the equipment allocation had not arrived. The local report had not concealed the deficiency. It had asked for a practical path to compliance.
+
+Darius felt irritation, first at the department that had labelled the petition and then at himself for finding the label plausible. The centre had a legitimate interest in standard records. Without them, it could not compare capacity or identify failures across the Empire. But a standard that could only be met by offices that already possessed the required resources would turn administrative equality into a fiction.
+
+He asked the clerk to prepare a conditional response. The local office would receive a revised implementation schedule under the existing authority. It would report what it could already produce, identify what required equipment, and provide a progress record. The department would not be permitted to describe the petition as disloyalty without evidence.
+
+"Should the standard be changed?" the clerk asked.
+
+"Not because one office cannot meet it today. We should determine whether the standard is sound and whether the implementation is properly funded."
+
+"That may take time."
+
+"Then the time belongs in the plan."
+
+The clerk took the papers. Darius watched him leave and looked again at the original petition. It had not praised the Empire. It had not attacked it. It had asked for the conditions under which an instruction could be fulfilled.
+
+He respected that more than a flattering report. He also understood that the answer would not satisfy every department. Some would see an exception. Others would see an overdue correction. The provincial staff would still have to do the work.
+
+The Emperor signed the reply. The centre had not surrendered its standard. It had been required to explain how the standard could be met.

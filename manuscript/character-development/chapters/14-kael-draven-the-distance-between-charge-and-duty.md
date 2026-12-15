@@ -921,3 +921,56 @@ He accepted the limits of the story.
 The memory would remain part of his judgement, not a verdict that ended thought.
 
 He closed the notebook only after adding a final line: **The next decision must be made from the next facts.**
+
+ 
+## XXXII. The officer who asked him to wait
+
+The junior officer caught Kael near the training ground after the second exercise.
+
+"Ser, may I ask why you stopped the first movement?"
+
+"Because it failed."
+
+"It reached the marker."
+
+"It lost the rear file."
+
+The officer looked toward the field. "The front did what you asked."
+
+"That is why I stopped it."
+
+The answer came more sharply than Kael intended. He saw the officer stiffen and eased his tone.
+
+"Tell me what you saw from the rear."
+
+The officer described the movement. He had watched the front standard and then tried to follow the nearest shoulder. The turn had hidden the next signal. He had moved because he thought the file ahead had moved. The order had not told him what to do when sight was lost.
+
+Kael listened. He had been impatient with the first report because the exercise had seemed simple from where he stood. The officer had not been at fault for failing to see what the order did not show him.
+
+"Would you have stopped?" Kael asked.
+
+"I thought I should keep the line moving."
+
+"Why?"
+
+"Because I did not want to be the person who caused the delay."
+
+Kael looked at him. The answer was too familiar. He had once believed that initiative meant refusing to be the person who made a formation wait.
+
+"An unnecessary delay can cost people," he said. "So can moving when you do not know what the next person can see."
+
+The officer nodded.
+
+"Next time, call the uncertainty before you move. If the order does not tell you what to do, say so. Do not invent a signal to protect your pride."
+
+The officer looked relieved, though he tried not to show it.
+
+Kael returned to the field. He thought of Greybridge, of the proposal he had made and the order Eldar had chosen. He no longer needed to pretend that his first instinct had been worthless. The proposal had been worth considering. It had not been the right action under the conditions that were finally weighed.
+
+The same principle applied to the exercise. Initiative was useful until it required another person to guess.
+
+He asked the officer to lead the next attempt. The young man described the signal, named the point at which he would stop and waited for the rear file to confirm. The movement was slower. Everyone could see it.
+
+Kael did not call it a victory. He told the officer what had improved and what still needed practice.
+
+The next decision would require the next facts. This time, the men would know when they were allowed to ask for them.

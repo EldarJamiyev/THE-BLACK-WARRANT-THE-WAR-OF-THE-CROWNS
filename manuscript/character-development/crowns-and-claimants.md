@@ -158,3 +158,25 @@ Prefer scenes where policy and personality cannot be separated:
 ## Completion standard
 
 The reader must be able to explain why each claimant wants the High Throne, what constitutional argument they rely upon, who supports them, who fears them, what they are good at, what their preferred method would cost and what might make them reconsider. The reader must be able to understand the political position of a ruler without being required to agree with it.
+
+
+## 7. Factional Conflict and Campaign Storyline Expansion
+
+The dedicated [Factional Conflict and Main-Storyline Expansion](./faction-and-campaign-storyline-expansion.md) now gives each existing institution a public purpose, constituency, operational limits, internal disagreement and narrative pressure. It does not add a polity, resolve the succession or turn every disagreement into a secret conspiracy.
+
+The central campaign progression is:
+1. Day 1 preparation under incomplete news and physical courier delay.
+2. Valedorn custody, witness, authority and recognition disputes.
+3. The Garamov Domain's continuing winter, civil, legal and military obligations.
+4. Coalition bargaining through guarantees that can be funded and implemented.
+5. Regional consequences in rivers, passes, steppe water, timber, foundries, ports and neutral finance.
+6. Military escalation only when cause, authority, readiness, routes, supply and objectives are established.
+7. Long-term accountability in which victory does not guarantee reconciliation or erase material cost.
+
+The seven Electors remain distinct offices. Their votes must emerge from their actual constituencies, evidence and obligations. The four-of-seven threshold remains unchanged. The claimant outcomes remain open. A central-order doctrine can have practical benefits and constitutional dangers; local resistance can be principled or self-interested; both need to be demonstrated rather than assumed.
+
+## 8. Local Agency and Faction Limits
+
+Regional leaders and minor offices must be able to create campaign movement through their actual work. A lock-master can affect a river schedule; a harbour authority can report that a ship is not ready; a foundry foreman can explain the labour and fuel required for output; a frontier clerk can reject an invalid writ; a water-keeper can hold parties to an existing share. These actions can have political consequences without giving the supporting character an invented royal office or secret network.
+
+Do not equate a faction's nominal capacity with deployable capacity. Grain, money, credit, crew, troops, timber, road access, river levels, courier time and legal authority remain separate constraints. The registry and existing simulation remain the authoritative sources for numeric capacities.

@@ -1705,3 +1705,52 @@ The centre needed authority.
 It needed the discipline to use that authority without making every disagreement a test of loyalty.
 
 That was the measure he would continue to defend.
+
+ 
+## XLI. The official who would not accept the centre's clock
+
+The provincial official had arrived with a timetable that did not match the central schedule.
+
+Roderic read it without comment. The official had identified the stages of the proposed reporting standard and listed the offices that would be required to comply. The central schedule assumed that each office could begin the same week. The provincial timetable began later because the local authority had a different sequence of obligations.
+
+"Are you refusing the standard?" Roderic asked.
+
+"No."
+
+"Are you refusing the date?"
+
+"I am saying the date cannot be met without suspending work that is already required by law."
+
+Roderic looked again at the table. The official had not asked for an exemption. The request was for an order of implementation that allowed the local office to complete its existing duties before accepting the additional reporting burden.
+
+"Which duty would be displaced?" Roderic asked.
+
+The official identified it. The work was not politically important to the central office. It concerned a local administrative obligation that had to be completed before the next review.
+
+"Could another office perform it?"
+
+"Not under the current authority."
+
+"Could it be delayed?"
+
+"Only if the affected households accept the delay. They have not been consulted."
+
+Roderic put down the paper. The official had not tried to make the request sound dramatic. He had described a limit.
+
+The adviser beside Roderic said that the centre could not allow every province to set its own calendar. The adviser was right about the danger. If every office could disregard a common schedule without reason, the central standard would become optional.
+
+Roderic asked the official what evidence would demonstrate that the later date was necessary.
+
+The official offered the existing work schedule, the legal deadline and the staffing return. He did not promise that the delay would solve every difficulty. He asked for a review after the first stage.
+
+Roderic read the documents again. The central schedule was efficient when viewed from the centre. The provincial schedule was lawful when viewed from the people who had to carry it out. Neither was complete by itself.
+
+He agreed to a limited adjustment, subject to a recorded review and a clear requirement that the standard still be met. The decision did not grant every province a general right to ignore the timetable. It established that implementation would be based on a reasoned exception rather than a presumption of disloyalty.
+
+The adviser objected that the centre would appear weaker.
+
+Roderic answered, "A central authority that cannot explain its own calendar is not strong. It is merely distant."
+
+The official accepted the conditions. He did not thank Roderic as if a favour had been granted. He took the decision as a responsibility that his office would have to meet.
+
+Roderic watched him leave. The timetable had changed, but the argument had not ended. He would still defend coordination. He would also have to defend the fact that coordination sometimes required the centre to listen.

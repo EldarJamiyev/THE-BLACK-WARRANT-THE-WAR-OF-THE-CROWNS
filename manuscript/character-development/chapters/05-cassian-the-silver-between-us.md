@@ -760,6 +760,55 @@ He closed the folder and left the signet on the table.
 
 ---
 
+
+ 
+## XX. The joke that did not need a defence
+
+Cassian had a talent for making an ordinary mistake sound as though it had been committed by a person of considerable imagination.
+
+A household clerk brought him a small stack of market copies. Two had been folded together and the corner of one had caught the ink from the other. The figures remained legible, but the papers looked as if they had been in an argument.
+
+"Have they reconciled?" Cassian asked.
+
+The clerk looked down. "I am not sure, my lord."
+
+"Then we must not announce a settlement."
+
+The clerk smiled despite himself. Cassian separated the sheets and found the original copy. The mismatch came from the folding, not from a change in the amount. He corrected the filing order and returned the papers.
+
+The clerk began to apologise. Cassian lifted one hand.
+
+"Do not spend an apology on a fold. Show me how it happened and we can keep it from happening again."
+
+"It was my fault."
+
+"It was a piece of paper. You are permitted to remain a person."
+
+The clerk laughed quietly. Cassian did too. For once the humour did not hide a debt, test a reaction or turn a question aside. It made the room easier for two people who had work to finish.
+
+When the clerk left, Cassian stayed with the market copies. He found a discrepancy in a margin note and marked it for review. It was ordinary work. He did not feel diminished by doing it. He felt, briefly, like the cousin he had been before every household conversation began to resemble a negotiation.
+
+Serella passed the open door.
+
+"You are smiling at a ledger," she said.
+
+"It has finally learned to behave."
+
+"Then you should keep it. The others are difficult."
+
+He held up the corrected copy. "This one only needed to be unfolded."
+
+Serella looked at the papers. "Most things are less simple."
+
+"I know."
+
+The words came without performance. Serella did not ask him what he meant. Cassian did not volunteer what he could not yet say. She remained at the doorway for another moment, then continued along the corridor.
+
+He returned to the market figures. The small exchange did not restore an old relationship or resolve a private matter. It reminded him that the family had contained laughter before it contained fear. He did not want every memory of it to become evidence for a future defence.
+
+He wrote the correction in his own hand and left the original copy attached.
+
+
 ## Continuity note
 
 Cassian remains Eldar's cousin. Their early family relationship and affection are genuine, not retroactively false. His later compromise remains connected to Veiled Court influence, coercive surety-debt pressure and Severic Nhal. Cassian's private knowledge is not transferred to Serella, Aliya, Cedric, Lucien or other characters without a credible evidence route. Severic's upper hierarchy and direct patrons remain undisclosed. This chapter does not fix an eventual exposure, confession, verdict, exile, reconciliation or final relationship state. Pressure explains the circumstances but does not remove Cassian's agency or responsibility.

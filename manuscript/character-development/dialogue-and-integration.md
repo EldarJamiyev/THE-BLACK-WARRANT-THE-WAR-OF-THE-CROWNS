@@ -176,3 +176,37 @@ Following a full forensic audit of the live dialogue and realm simulation (`game
    - Characters at **Blackthorne Keep** (Eldar, Aliya, Serella, Cassian, Cedric, Odran, Lucien, Kael, Aldwin, Vane), **Rimegard** (King Rovan III), **Aurevannis** (Darius Varkhan), and all other non-Valedorn seats initialize with grounded late-autumn readiness memories awaiting physical couriers over mountain passes and river roads—never instantaneous Dawn Watch news of Aldric III's death.
 3. **Consistency Across Offline, Live, and Manuscript Registers:**
    - Chapter 03 (`03-eldar-the-weight-of-the-black-stone.md`), Chapter 04 (`04-cassian-the-price-of-a-secret.md`), the four Eldar companion scenes, and the live runtime state now enforce the exact same Day 1 epistemic horizon—guaranteeing that dialogue, dossiers, chronicles, and automated regression tests (`tests/cassian-knowledge-boundaries.test.mjs`) speak with a single, airtight voice.
+
+
+## 9. Scene-to-Runtime Character Consequence Contract
+
+The [Relationship Consequence Architecture](./relationship-consequence-architecture.md) expands the existing directed relationship model without creating a parallel score system. Use the current dimensions and memory systems. A scene must not manufacture a relationship delta simply because the protagonist selected a dialogue response.
+
+A consequential dialogue or event should expose a causal sequence:
+- **Trigger:** what happened in the world;
+- **Knowledge:** what this character actually witnessed, heard or proved;
+- **Interpretation:** the character's own explanation, which may be incomplete;
+- **Choice:** what the character says or does;
+- **Response:** how the other person reacts based on their own knowledge;
+- **Memory:** which parts are salient, and with what confidence and provenance;
+- **Later behaviour:** a changed habit, willingness, access, promise, refusal or boundary;
+- **Aftermath:** repair, continued damage, or deliberate non-resolution.
+
+The same event may change each participant differently. Respect may increase while affection falls; trust may improve while resentment remains; public standing may rise while private access is withdrawn. No apology or confession forces forgiveness.
+
+## 10. Anti-Homogenisation Scene Grammar
+
+Do not use one default scene pattern for the whole cast. A council report and an audit may suit Serella, Odran or Lucien, but the same structure must not dominate Eldar, Aliya, Cassian, Hadrik, Caelia, Kael or Isolde. For each major chapter, deliberately vary:
+- setting (home, workshop, road, market, household meal, watch post, infirmary, council);
+- immediate want (comfort, recognition, time, safety, money, companionship, a finished task, a withheld answer);
+- scene method (action, conversation, observation, interruption, negotiation, memory, refusal, repair);
+- emotional register (humour, embarrassment, anger, grief, tenderness, impatience, relief);
+- outcome (decision, new evidence, changed relationship, refused request, fulfilled obligation, unresolved question).
+
+A scene should not end merely because the author has summarised its principle. It should end when a person has done something that changes the next moment or has consciously chosen not to act.
+
+## 11. Integration Guardrails
+
+The three new narrative architecture documents are authoring guidance. They do not request a second relationship store, new event engine or alternative NPC identity registry. Any later runtime integration must reuse the existing NPC dossier, political registry, persistent memory, campaign event engine and story-flag structures. Changes to runtime schemas require save/load, offline/live dialogue and regression parity tests.
+
+All existing Day 1 Cassian confidentiality and physical courier rules remain unchanged. No private authorial viewpoint may leak into another NPC's dialogue packet. Rumour remains rumour. Event consequences must have valid actors, actual resource changes, traceable memory provenance and later behavior that can be observed.
