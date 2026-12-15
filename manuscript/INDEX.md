@@ -21,7 +21,7 @@ These files are authoring frameworks and development targets, not automatic cano
 
 ## Completed character chapters
 
-- **[Character chapter register](./character-development/chapters/README.md):** independent viewpoint chapters with verified word counts and continuity notes.
+- **[Character chapter register](./character-development/chapters/README.md):** eight independent viewpoint chapters with verified word counts and continuity notes. Five additional chapters for Eldar, Cassian, Isolde, Caelia and Severic contribute 51,757 new manuscript words.
 
 ## Structural rules
 
