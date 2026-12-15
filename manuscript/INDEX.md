@@ -12,7 +12,7 @@ This repository contains two deliberately separate narrative tracks. They must n
 ## Character development
 
 - **[Character Excellence Programme](./character-development/README.md):** the cast-wide literary quality standard, canon guardrails and evidence-based comparison rubric.
-- **[Garamov family and Black Banner](./character-development/garamov-circle.md):** individual development mandates for Eldar, Aliya, Serella, Cassian, Roderan, Elira and the recurring brotherhood.
+- **[Garamov family and Black Banner](./character-development/garamov-circle.md):** individual development mandates for Eldar, Toğrul, Aliya, Serella, Cassian, Roderan, Elira and the recurring brotherhood.
 - **[Crowns and claimants](./character-development/crowns-and-claimants.md):** distinct narrative foundations for the five claimants, imperial rulers, Electors and political operators.
 - **[Ensemble arc map](./character-development/ensemble-arcs.md):** connected story arcs, relationship threads, scene functions and chronology controls.
 - **[Dialogue and runtime integration](./character-development/dialogue-and-integration.md):** voice, psychology, NPC memory, dialogue context and comparative evaluation requirements.
@@ -21,7 +21,7 @@ These files are authoring frameworks and development targets, not automatic cano
 
 ## Completed character chapters
 
-- **[Character chapter register](./character-development/chapters/README.md):** eight independent viewpoint chapters with verified word counts and continuity notes. Five additional chapters for Eldar, Cassian, Isolde, Caelia and Severic contribute 51,757 new manuscript words.
+- **[Character chapter register](./character-development/chapters/README.md):** nineteen independent viewpoint chapters with verified word counts and continuity notes. Toğrul’s supporting biography is indexed separately and is not counted as a completed viewpoint chapter. Five additional chapters for Eldar, Cassian, Isolde, Caelia and Severic contribute 51,757 new manuscript words.
 
 ## Structural rules
 
