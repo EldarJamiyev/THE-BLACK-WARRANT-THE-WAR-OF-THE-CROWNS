@@ -13,6 +13,7 @@ import { CANON_CHARACTERS, POLITIES } from '../game/canon-data.js';
 import { FEMALE_CHARACTER_IDS, VOICE_PROFILES } from '../game/npc-dossiers.js';
 
 const OUT_DIR = 'assets/character-portraits';
+const ELDAR_OFFICIAL_PORTRAIT = '../art/characters/assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg';
 
 const PALETTES = {
   garamov_domain: { bg1: '#0e161d', bg2: '#1a2833', halo: '#4c7185', cloth1: '#1d2d39', cloth2: '#121d26', trim: '#d5b26b', trimHi: '#f4dfad', gem: '#9e2b33', herald: 'wolf' },
@@ -102,6 +103,9 @@ function renderHeraldicWatermark(kind, stroke, glow) {
 export function generateRichIllustratedSVG(key, existingAriaLabel = '') {
   const { char, displayLabel, plateTag } = resolveCharacterMeta(key, existingAriaLabel);
   const id = char.id;
+  if (id === 'eldar_garamov') {
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg viewBox="0 0 180 220" width="360" height="440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Official portrait of Eldar Garamov">\n  <title>His Sovereign Highness, Eldar Garamov — Official Portrait</title>\n  <image href="${encodeURI(ELDAR_OFFICIAL_PORTRAIT)}" x="0" y="0" width="180" height="220" preserveAspectRatio="xMidYMid meet"/>\n</svg>\n`;
+  }
   const isEvelia = id === 'evelia_rosethorne' || key === '28' || key === 'evelia_rosethorne';
   const isFemale = isEvelia || FEMALE_CHARACTER_IDS.has(id);
   const palBase = PALETTES[char.polityId] || PALETTES.garamov_domain;

@@ -191,7 +191,7 @@ function portrait(c){
 }
 function escapeHTML(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const ARCHIVE_CHAR_ART = [
- ['eldar garamov', 'assets/art/characters/eldar-garamov.jpg'],
+ ['eldar garamov', 'assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg'],
  ['aliya jamiyeva', 'assets/art/characters/aliya-jamiyeva.jpg'],
  ['cedric ravenshield', 'assets/art/characters/cedric-ravenshield.jpg'],
  ['king rovan', 'assets/art/characters/king-rovan-iii.jpg'],
@@ -261,7 +261,8 @@ function portraitHTML(c,cls){
  const validArt=rawArt.startsWith('assets/art/characters/')&&!rawArt.includes('..')&&/\.(?:jpe?g|png|webp)$/i.test(rawArt);
  const jpgSrc=validArt?'./'+rawArt:matchArchivePortrait(c);
  const isFullDossier=String(cls||'').includes('portrait-dossier');
- const preferredSrc=(!isFullDossier && jpgSrc && /\.jpg$/i.test(jpgSrc))
+ const hasKnownLegacyThumb=jpgSrc && /\/[a-z0-9-]+\.jpg$/i.test(jpgSrc);
+ const preferredSrc=(!isFullDossier && hasKnownLegacyThumb)
   ? jpgSrc.replace(/\.jpg$/i, '.webp')
   : jpgSrc;
  const alt=escapeHTML('Archive illustration: '+String(c.title||'Unnamed character'));

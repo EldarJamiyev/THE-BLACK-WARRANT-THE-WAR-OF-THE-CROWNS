@@ -5,7 +5,7 @@ import path from 'node:path';
 
 import { computeCurvedEdgeControlPoints } from '../game/province-graph.js';
 import { NAMED_SEAT_SPRITE_PATHS, NAMED_SEAT_WINTER_SPRITE_PATHS } from '../game/terrain-baker.js';
-import { getCharacterPortraitMarkup } from '../game/canon-data.js';
+import { ART_ASSETS, CANON_CHARACTERS, getCharacterPortraitMarkup } from '../game/canon-data.js';
 import { audio } from '../game/audio.js';
 
 const ROOT = process.cwd();
@@ -67,4 +67,47 @@ test('Phase 4.5.3 — Grounded spatialized battle & world procedural foley cues 
   assert.equal(typeof audio.playSiegeImpact, 'function');
   assert.equal(typeof audio.playQuillScratch, 'function');
   assert.equal(typeof audio.playSnowHooves, 'function');
+});
+
+const ELDAR_OFFICIAL_PORTRAIT = 'assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg';
+const ELDAR_LEGACY_PORTRAIT = 'assets/art/characters/' + 'eldar-garamov.jpg';
+
+test('Phase 4.5.4 — Eldar uses the official portrait in every standalone character portrait surface', () => {
+  const eldar = CANON_CHARACTERS.find(character => character.id === 'eldar_garamov');
+  assert.ok(eldar, 'Canonical Eldar record missing');
+  assert.equal(ART_ASSETS.characters.eldar, ELDAR_OFFICIAL_PORTRAIT);
+  assert.equal(eldar.art, ELDAR_OFFICIAL_PORTRAIT);
+
+  const encodedPortrait = './' + encodeURI(ELDAR_OFFICIAL_PORTRAIT);
+  for (const cssClass of ['portrait-img', 'portrait-thumb', 'portrait-chip', 'portrait-dossier']) {
+    const markup = getCharacterPortraitMarkup(eldar, cssClass);
+    assert.ok(markup.includes(`src="${encodedPortrait}"`), `Expected official Eldar portrait for ${cssClass}: ${markup}`);
+    assert.ok(!markup.includes('assets/art/thumbs/eldar-garamov.webp'), 'Stale Eldar thumbnail must not override the official portrait');
+    assert.ok(!markup.includes('assets/art/thumbs-extended/'), 'Eldar must not resolve to an unbaked extended thumbnail');
+  }
+
+  const officialPath = path.join(ROOT, ELDAR_OFFICIAL_PORTRAIT);
+  const legacyPath = path.join(ROOT, ELDAR_LEGACY_PORTRAIT);
+  assert.deepEqual(fs.readFileSync(legacyPath), fs.readFileSync(officialPath), 'Legacy compatibility JPG must remain byte-identical to the official source');
+
+  const gameHtml = fs.readFileSync(path.join(ROOT, 'game.html'), 'utf8');
+  assert.ok(gameHtml.includes(ELDAR_OFFICIAL_PORTRAIT));
+  assert.ok(!gameHtml.includes(ELDAR_LEGACY_PORTRAIT));
+
+  const archive = fs.readFileSync(path.join(ROOT, 'archive-experience.js'), 'utf8');
+  assert.ok(archive.includes(ELDAR_OFFICIAL_PORTRAIT));
+  assert.ok(!archive.includes(ELDAR_LEGACY_PORTRAIT));
+
+  const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  assert.ok(readme.includes(ELDAR_OFFICIAL_PORTRAIT));
+  assert.ok(!readme.includes(ELDAR_LEGACY_PORTRAIT));
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/art/manifest.json'), 'utf8'));
+  assert.equal(manifest.characters['eldar-garamov'].webp, undefined, 'Do not advertise the stale legacy WebP derivative');
+
+  const svg = fs.readFileSync(path.join(ROOT, 'assets/character-portraits/eldar_garamov.svg'), 'utf8');
+  assert.ok(svg.includes(encodeURI('../' + ELDAR_OFFICIAL_PORTRAIT)));
+  const baker = fs.readFileSync(path.join(ROOT, 'scripts/bake-character-svgs.mjs'), 'utf8');
+  assert.ok(baker.includes("if (id === 'eldar_garamov')"));
+  assert.ok(baker.includes(ELDAR_OFFICIAL_PORTRAIT));
 });

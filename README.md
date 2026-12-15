@@ -488,7 +488,7 @@ The Crown is not automatically Eldar's destiny. The player's choices determine w
 
 <div align="center">
   <img src="./assets/art/locations/blackthorne-keep.webp" alt="Blackthorne Keep, ancestral seat of House Garamov" width="48%">
-  <img src="./assets/art/characters/eldar-garamov.jpg" alt="Eldar Garamov" width="24%">
+  <img src="./assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg" alt="Eldar Garamov" width="24%">
   <img src="./assets/art/characters/aliya-jamiyeva.jpg" alt="Aliya Jamiyeva" width="24%">
 </div>
 

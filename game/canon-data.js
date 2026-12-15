@@ -13,7 +13,7 @@ export { TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 
 export const ART_ASSETS = {
   characters: {
-    eldar: 'assets/art/characters/eldar-garamov.jpg',
+    eldar: 'assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg',
     togrul: TOGRUL_GARAMOV_PORTRAIT,
     aliya: 'assets/art/characters/aliya-jamiyeva.jpg',
     cedric: 'assets/art/characters/cedric-ravenshield.jpg',
@@ -2987,12 +2987,13 @@ export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img')
   const resolvedArt = resolveCharacterIllustratedArt(character);
   if (resolvedArt) {
     const isSmallThumb = cssClass.includes('thumb') || cssClass.includes('chip');
+    const isEldarOfficialPortrait = resolvedArt === ART_ASSETS.characters.eldar;
     const baseFile = resolvedArt.replace('assets/art/characters/', '');
     const hasLegacyWebpThumb = /^[a-z0-9-]+\.jpg$/.test(baseFile);
     const fullArtUrl = formatArtUrl(resolvedArt);
     let thumbSrc = fullArtUrl;
     let usesDerivedThumb = false;
-    if (isSmallThumb && resolvedArt.startsWith('assets/art/characters/')) {
+    if (isSmallThumb && !isEldarOfficialPortrait && resolvedArt.startsWith('assets/art/characters/')) {
       if (hasLegacyWebpThumb) {
         thumbSrc = formatArtUrl(resolvedArt.replace('assets/art/characters/', 'assets/art/thumbs/').replace(/\.jpg$/i, '.webp'));
         usesDerivedThumb = true;
