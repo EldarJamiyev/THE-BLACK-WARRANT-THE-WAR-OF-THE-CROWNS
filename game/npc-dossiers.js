@@ -1,6 +1,6 @@
 /**
- * Module 5.1B: Authoritative 99-Character Cognitive Identity & Capability Registry
- * Unifies all 87 Canonical Characters + 12 Regional Leaders (99 total, zero overlap),
+ * Module 5.1B: Authoritative 100-Character Cognitive Identity & Capability Registry
+ * Unifies all 88 Canonical Characters + 12 Regional Leaders (100 total, zero overlap),
  * defining explicit capability flags, speaking cadence, vocabulary, moral red lines,
  * rivalries, secrets, and hourly district schedules.
  */
@@ -197,6 +197,18 @@ export const VOICE_PROFILES = Object.freeze({
     fears: 'A fragmented winter famine breaking Blackthorne.',
     rivalries: 'King Rovan III (frontier friction), Queen Isolde (presumptive summons)',
     politicalGoal: 'Preserve Garamov sovereignty while forcing a lawful continental settlement.'
+  },
+  togrul_garamov: {
+    toneTag: 'The Black Thorn · Eldar’s Household Champion',
+    pitchHz: 92,
+    voice: 'Low, rough, direct and unnervingly unhurried. Toğrul speaks in short statements, rarely explains himself, and does not need to shout to intimidate. His sadism and volatility are real, but he can distinguish an order, a threat, a surrender and a protected person. He is not a commander, strategist or political negotiator. With Eldar, his register becomes familiar and immediate: he answers plainly, accepts correction and obeys direct orders without bargaining. His absolute 100/100 personal loyalty is directed only to Eldar; do not let fear, bribery or another person’s rank transfer it.',
+    vocabulary: 'brother, front, reach, weight, polehammer, armour, return, stand down, ready',
+    openerAction: '*sets the polehammer against the stone wall, watches the room without moving, then looks directly to Eldar*',
+    openerLine: 'I am here, brother. Tell me where you need me.',
+    redLines: 'Never betrays Eldar, transfers personal allegiance or claims the sovereign’s authority. He does not command the Black Banner or household guard.',
+    fears: 'Losing Eldar; being ordered away when his brother is in danger; allowing rage to make him fail a task Eldar entrusted to him.',
+    rivalries: 'No automatic family feud. He is suspicious of threats to Eldar and impatient with political theatre.',
+    politicalGoal: 'None. He has no ambition for office, independent command or sovereignty; his chosen role is Eldar’s front-line personal champion.'
   },
   aliya_jamiyeva: {
     toneTag: 'Velvet Stewardess',
@@ -1605,13 +1617,14 @@ function inferCognitiveArchetype(character = {}, custom = {}) {
   if (/\b(bank|syndic|merchant|treasur|guild|tariff|coin|bursar|ledger|factor|goldmere|ironvale)\b/.test(hay)) return 'mercantile';
   if (/\b(pontiff|archimandrite|prelate|canon|synod|shrine|cleric|ecclesia|abbot|confessor|priest|sister)\b/.test(hay)) return 'ecclesiastical';
   if (/\b(spy|cipher|whisper|informant|intelligenc|shadow|agent|veiled|spymaster|broker)\b/.test(hay)) return 'spymaster';
-  if (/\b(marshal|captain|commander|warden|general|vanguard|hetman|banner|kagan|khan|constable)\b/.test(hay)) return 'martial';
+  if (/\b(marshal|captain|commander|warden|general|vanguard|hetman|banner|kagan|khan|constable|champion|warrior|assault)\b/.test(hay)) return 'martial';
   if (/\b(grand duchess|steward|chancellor|regent|castellan|mistress|healer|seneschal)\b/.test(hay) && character.polityId === 'garamov_domain') return 'steward';
   if (/\b(queen|king|regent|emperor|empress|elector|claimant|duke|duchess|archduke|prince|sovereign|jarl)\b/.test(hay)) return 'sovereign';
   return 'diplomat';
 }
 
 const CHARACTER_CONFLICTING_OBLIGATIONS = Object.freeze({
+  togrul_garamov: 'Absolute personal loyalty to Eldar is non-negotiable; his appetite for close violence must remain subordinate to Eldar’s orders, the mission and the safety of others. He holds no command office and must not be used as an independent commander.',
   aliya_jamiyeva: 'Balancing unconditional partnership with Eldar against independent stewardship of the Garamov Domain and granaries during his absences.',
   cassian_garamov: 'Torn between House Garamov kinship and coercive Valedorn surety debts exploited by Severic Nhal.',
   cedric_ravenshield: 'Unflinching loyalty to Eldar\'s Black Banner oath weighed against keeping a 200-man winter cadre unbroken across 565 km of frontier.',
@@ -1740,6 +1753,48 @@ const NAMED_CHARACTER_SCHEDULES = Object.freeze({
       availability: 'player_controlled',
       obligation: 'House Garamov dynastic continuity',
       interruptionTriggers: ['frontier_alert', 'war_crisis']
+    }
+  ],
+  togrul_garamov: [
+    {
+      timeBlock: 'dawn', hours: '06:00–11:59',
+      activity: 'Household Champion Conditioning & Armoured Weapons Practice',
+      locationId: 'blackthorne_keep',
+      purpose: 'Maintain strength, mobility, balance and polehammer/poleaxe technique under supervised household training.',
+      participants: ['hadrik_stonehand', 'eldar_garamov'],
+      availability: 'available',
+      obligation: 'Remain physically ready to protect Eldar without assuming command of the guard or Banner.',
+      interruptionTriggers: ['frontier_alert', 'war_crisis', 'eldar_direct_order']
+    },
+    {
+      timeBlock: 'midday', hours: '12:00–16:59',
+      activity: 'Sovereign Escort & Household Readiness',
+      locationId: 'blackthorne_keep',
+      purpose: 'Remain near Eldar when requested, inspect personal equipment and assist with practical extraction or protection duties.',
+      participants: ['eldar_garamov', 'cedric_ravenshield'],
+      availability: 'field_duty',
+      obligation: 'Personal loyalty to Eldar; Cedric directs only tasks explicitly delegated by Eldar.',
+      interruptionTriggers: ['eldar_direct_order', 'frontier_alert', 'war_crisis']
+    },
+    {
+      timeBlock: 'dusk', hours: '17:00–20:59',
+      activity: 'Controlled Sparring & Combat Skill Maintenance',
+      locationId: 'blackthorne_keep',
+      purpose: 'Train in armoured grappling, weapon retention, close formation movement and restraint under the supervision of the household master-at-arms.',
+      participants: ['eldar_garamov', 'hadrik_stonehand'],
+      availability: 'available',
+      obligation: 'Improve precision and control; never turn practice into punishment or uncontrolled injury.',
+      interruptionTriggers: ['eldar_direct_order', 'frontier_alert']
+    },
+    {
+      timeBlock: 'night', hours: '21:00–05:59',
+      activity: 'Private Quarters & Sovereign Household Vigil',
+      locationId: 'blackthorne_keep',
+      purpose: 'Rest, recover and remain available for a direct message from Eldar; no self-appointed command of night watches.',
+      participants: ['eldar_garamov'],
+      availability: 'private',
+      obligation: 'Personal allegiance to Eldar, not an independent security command.',
+      interruptionTriggers: ['eldar_direct_order', 'frontier_alert', 'war_crisis']
     }
   ],
   aliya_jamiyeva: [
