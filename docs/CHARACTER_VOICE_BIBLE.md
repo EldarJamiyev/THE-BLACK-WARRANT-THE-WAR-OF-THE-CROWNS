@@ -66,3 +66,8 @@ A future dialogue scene passes only when:
 6. no narrator's private knowledge is silently granted to another character.
 
 Do not make every character deliver polished maxims, request an audit or end with an abstract reflection. Use interruption, humour, impatience, evasive answers, affection, silence, embarrassment and ordinary disagreement where appropriate to the established person and context. This is a craft direction, not permission to invent new canon facts.
+
+
+## Toğrul Garamov viewpoint manuscript
+
+The 10,273-word [Toğrul viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is the scene-level companion to his established low, rough, direct voice profile. Its dialogue preserves familiar brotherly shorthand with Eldar, terse but intelligible speech with others, ordinary humour, and obedience to clear authenticated orders. It does not give Toğrul political or command authority.

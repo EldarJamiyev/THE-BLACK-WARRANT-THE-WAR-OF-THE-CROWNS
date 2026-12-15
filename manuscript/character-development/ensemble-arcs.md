@@ -224,3 +224,12 @@ Every cross-arc event must preserve:
 - the later scene, event or memory that carries the consequence forward.
 
 The seven Electors remain seven separate offices with distinct constituencies. Four-of-seven recognition remains the existing threshold. The Day 1 courier horizon, Cassian secret-visibility rules, the Garamov Compact and all protected relationship boundaries remain binding. Campaign outcomes remain open to player decisions.
+
+
+## Toğrul Garamov — the household champion within the ensemble
+
+Toğrul adds a distinct physical and emotional presence to the Garamov circle without creating a new command tier. His story collides with the family, Banner and sovereign plots through boundaries: he is Eldar's younger brother, an individually assigned household champion and a man whose temperament can create both protection and risk.
+
+The ensemble should show Eldar's authority as an earned sibling bond and authenticated command relationship, never supernatural control; Serella's ability to challenge her younger brother without becoming his commander; Aliya's independent civil authority and right to define her own relationship with Toğrul; Cassian's genuine family familiarity without granting Toğrul unearned access to the hidden debt inquiry; Cedric's need to keep military command clear while recognising Toğrul's distinct household assignment; and Hadrik's equipment work and the material limits of Toğrul's exceptional physical frame.
+
+A strong Toğrul scene allows him to want to continue after an exercise has ended, hear Eldar's order to stop and obey while the anger remains. The character does not become a universal solution. He cannot command the Black Banner, hold every approach, replace a formation or settle a political dispute. His role becomes more compelling when the story demonstrates what he cannot decide as clearly as what he can do.

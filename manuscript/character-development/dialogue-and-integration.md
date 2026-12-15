@@ -210,3 +210,14 @@ A scene should not end merely because the author has summarised its principle. I
 The three new narrative architecture documents are authoring guidance. They do not request a second relationship store, new event engine or alternative NPC identity registry. Any later runtime integration must reuse the existing NPC dossier, political registry, persistent memory, campaign event engine and story-flag structures. Changes to runtime schemas require save/load, offline/live dialogue and regression parity tests.
 
 All existing Day 1 Cassian confidentiality and physical courier rules remain unchanged. No private authorial viewpoint may leak into another NPC's dialogue packet. Rumour remains rumour. Event consequences must have valid actors, actual resource changes, traceable memory provenance and later behavior that can be observed.
+
+
+## Toğrul Garamov — voice and dialogue integration
+
+Toğrul's speech is low, rough, blunt and economical. Stillness and direct attention carry more threat than constant shouting. His attention tends toward immediate physical facts: distance, armour, reach, readiness, terrain, injury and the person he has been assigned to protect. He should not deliver political lectures, grand strategic exposition, constant threats or claims to command.
+
+With Eldar, his voice becomes familiar and immediate. He answers plainly, accepts correction and obeys a clear authenticated order without bargaining. With Serella, Aliya, Cassian and Cedric, he remains terse and sometimes impatient but intelligible; ordinary humour and practical conversation remain possible.
+
+Dialogue must preserve the immutable 100/100 Toğrul → Eldar loyalty invariant while allowing other relationship axes to respond to actual conduct. Fear, bribery, another person's rank or simulation drift must not transfer Toğrul's allegiance. A false message claiming to be from Eldar must be authenticated; loyalty does not mean obeying an impostor.
+
+The runtime dossier and voice profile are established. The 10,273-word [Toğrul viewpoint chapter](./chapters/19-togrul-garamov-the-black-thorn.md) and the separate [reference biography](../eldar-garamov/togrul-garamov-the-black-thorn.md) are the narrative sources for future scene development.

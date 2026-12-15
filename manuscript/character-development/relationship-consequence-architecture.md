@@ -55,11 +55,25 @@ A promise creates an obligation only when its terms and conditions are understan
 | Maelin ↔ Brennan / Rowena | Forest rule and timber households | Show the human cost of extraction, not only the price of timber or the ruler's authority. |
 | Veyrmark ↔ Silvercross | Neutrality and financial clearing | A neutral institution can refuse both claimants; refusal has a cost but does not make it secretly hostile. |
 
+
+### Toğrul Garamov — family, command and the Black Thorn boundary
+
+| Directed relationship | Established basis | Consequence and evidence contract |
+|---|---|---|
+| Toğrul → Eldar | Younger full brother; Toğrul's personal allegiance is exclusively to Eldar. | Loyalty is an immutable 100/100 directed invariant through negative opinion deltas, save/load and simulation drift. Trust, affection and other axes remain evidence-driven; the fixed loyalty must not be copied onto reverse relationships. |
+| Eldar → Toğrul | Younger brother and household champion. | Eldar's affection and trust do not remove his duty to correct Toğrul's conduct. Praise, discipline, task assignment and refusal each need their own cause. |
+| Toğrul ↔ Serella | Younger brother and elder sister; family order is Serella, Eldar, Toğrul. | Familiarity, irritation and care may coexist. Serella is not his commander and does not inherit Eldar's inherent personal authority. |
+| Toğrul ↔ Aliya | Brother-in-law; Aliya is Eldar's independent wife and Grand Duchess. | Toğrul's protectiveness must not erase Aliya's civil authority or agency. Respect is not submission, and no hidden hostility is presumed. |
+| Toğrul ↔ Cassian | Cousins within the Garamov family circle. | Preserve genuine family familiarity. Toğrul does not know Cassian's concealed compromise through kinship, observation or the reader's access to private scenes. |
+| Toğrul ↔ Cedric | Household champion versus Black Banner Captain-General. | Cedric does not possess inherent personal command over Toğrul. A narrow operational instruction is valid only when Eldar explicitly delegates that particular task; delegation does not transfer allegiance. |
+
+The family relationship group is an ensemble, not a single chain of command. Toğrul's absolute loyalty to Eldar does not make Serella, Aliya or Cassian emotionally irrelevant. Each bond has its own history, access, trust and boundaries. A conflict involving Toğrul must record who witnessed the event, what was said, whether Eldar's instruction was authenticated, and whether the consequence belongs to family affection, professional coordination or operational authority.
+
 ## 4. The relationship triangles that create ensemble depth
 
-### The household triangle: Eldar, Aliya and Serella
+### The household and sibling circle: Eldar, Aliya, Serella and Toğrul
 
-Each protects the House through a different source of authority: sovereignty, civil administration and dynastic memory. Their disagreements should be concrete. A civil office may need an answer before the archive has authenticated a source; an archival caution may preserve law but delay a practical relief measure; a sovereign may have to choose which lawful process begins first. No member should be made foolish to create a scene.
+Each protects or serves the House through a different position: Eldar's sovereignty, Aliya's civil administration, Serella's dynastic memory and Toğrul's bounded personal-champion role. Toğrul's loyalty to Eldar remains absolute without making him a commander or rendering the others subordinate to him. Their disagreements should be concrete. A civil office may need an answer before the archive has authenticated a source; an archival caution may preserve law but delay a practical relief measure; a sovereign may have to choose which lawful process begins first. No member should be made foolish to create a scene.
 
 ### The family triangle: Eldar, Serella and Cassian
 

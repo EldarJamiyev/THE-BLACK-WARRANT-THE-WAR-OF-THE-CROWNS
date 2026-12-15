@@ -1,6 +1,6 @@
 # Character Journey Expansion — The Black Warrant
 
-**Status:** Canon-bounded expansion of the existing 99-character cognitive registry and principal viewpoint manuscripts. This document adds scene architecture, independent objectives, emotional progression, relationship pressure and consequences. It does not silently create historical facts, decide player-controlled outcomes, change character attributes or replace authoritative registries.
+**Status:** Canon-bounded expansion of the existing 100-character cognitive registry and principal viewpoint manuscripts. This document adds scene architecture, independent objectives, emotional progression, relationship pressure and consequences. It does not silently create historical facts, decide player-controlled outcomes, change character attributes or replace authoritative registries.
 
 **Primary rule:** A character journey is a chain of choices that changes what the person wants, what they are willing to risk, whom they trust, what they remember and what they can no longer pretend. A list of traits is not a journey. A chapter count is not a journey. Each stage below is a scene-development mandate until written and reconciled with the source chronology.
 
@@ -44,6 +44,25 @@ A scene may establish a new fact only when the fact is source-compatible and the
 **Scene mandates:** a petitioner whose desired remedy exceeds the evidence; a dispute with Serella over the order in which a document should be handled; a private conversation with Eldar in which neither person reduces the other to office; a civil officer who disagrees for a defensible operational reason; a household moment in which Aliya chooses not to attend a council and the world continues without treating the choice as disloyalty.
 
 **Guardrails:** no invented betrayal, no military authority, no automatic agreement with Eldar and no unsupported ancestry or first-meeting history. Her kindness must not make her administratively careless; her authority must not make her emotionally inaccessible.
+
+
+### Toğrul Garamov — The Black Thorn
+
+**Fixed foundation:** youngest full sibling of Serella and Eldar; four years younger than Eldar and twenty-eight at Campaign Day 1; son of Roderan and Elira; House Garamov's personal household champion. His supplied portrait, physical profile, immutable 100/100 Toğrul → Eldar loyalty, command boundary and human limits are established by \`game/togrul-garamov-canon.js\`, the canonical NPC registry and the supporting biography.
+
+**Journey question:** Can a man who takes satisfaction in dominance and close violence become dependable by learning that restraint, delegated duty and the ability to stop are greater tests of strength than the ability to continue?
+
+**Progression:** youngest child seeking to follow Eldar; supervised development and the Frostgate Watershed exclusion at age eight; physical growth and the consequences of uncontrolled strength; Roderan's death when Toğrul is sixteen; the effort to become useful without inheriting Eldar's sovereign role; Elira's death when Toğrul is twenty-three; specialist combat, fieldcraft and equipment discipline; definition as a household champion outside the Black Banner; the adult reputation of the Black Thorn; Campaign Day 1 readiness under Eldar's authority.
+
+**Required emotional scenes:** ordinary childhood affection with Eldar; a sibling disagreement with Serella that ends in practical cooperation rather than obedience; Roderan's absence as a permanent family change, not a hidden conspiracy; Elira's illness and the limits of what Toğrul can do; a conversation with Hadrik about equipment that cannot promise invulnerability; professional friction with Cedric over command boundaries; a family meal in which Toğrul is simply the youngest brother; a moment when he wants to continue after an exercise has ended but obeys Eldar's order to stop; a Day 1 scene in which waiting for authenticated instruction is an active duty.
+
+**Psychological progression:** Toğrul does not become gentle or lose his sadistic and volatile traits. He learns to distinguish fear from evidence, physical superiority from moral permission, personal loyalty from institutional command, and protective intent from the right to control another person. His cruelty must have consequences; his ordinary affection must remain visible; correction must not be treated as a cure or a single completed redemption.
+
+**Relationship map:** Eldar is the sole target of his immutable 100/100 directed personal loyalty. Serella remains his elder sister and cannot inherit Eldar's inherent authority. Aliya remains Eldar's independent wife and Grand Duchess, not Toğrul's subordinate. Cassian is a cousin whose private compromise is not automatically known to Toğrul. Cedric remains Captain-General of the Black Banner; any instruction to Toğrul is bounded by a specific task Eldar has explicitly delegated. No other relationship axis is automatically set to 100.
+
+**Guardrails:** no independent command, sovereign office, political ambition, succession claim, Black Banner enrolment, Domain-security billet, extra troop strength, supernatural ability, invulnerability, unrecorded battle, invented casualty, exact birthday or unsupported cause of either parent's death. He is exceptional in his specialist physical and combat role, while Eldar remains the singular overall peak-human standard.
+
+**Completed manuscript:** [Toğrul Garamov — The Black Thorn](./chapters/19-togrul-garamov-the-black-thorn.md), 10,273 words. The separate reference biography remains a canon companion, not a substitute for the viewpoint chapter.
 
 ### Serella Garamov — The Keeper of the Register
 
@@ -291,7 +310,7 @@ The strongest arcs cross one another without collapsing into a single conspiracy
 
 ## 7. Arc coverage for the remaining cognitive registry
 
-The 99-character registry is the existing population baseline, not a claim that all 99 currently have equal manuscript depth. The remaining canonical cast must be developed by the same evidence-based sequence:
+The 100-character registry is the existing population baseline, not a claim that all 100 currently have equal manuscript depth. The remaining canonical cast must be developed by the same evidence-based sequence:
 
 - establish identity, office, location, family status and knowledge limits from the registry;
 - give the person a goal tied to their actual work or constituency;

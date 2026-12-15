@@ -5,7 +5,7 @@
 
 ## Executive finding
 
-The project does not lack character infrastructure. It already contains a 99-character cognitive registry, named voice profiles, individual schedules and political goals, seven-axis relationship state, persistent NPC memory, a structured Eldar biography, a 22-movement biography architecture, a named-adversary register and two deliberately separate manuscript tracks.
+The project does not lack character infrastructure. It already contains a 100-character cognitive registry, named voice profiles, individual schedules and political goals, seven-axis relationship state, persistent NPC memory, a structured Eldar biography, a 22-movement biography architecture, a named-adversary register and two deliberately separate manuscript tracks.
 
 The central gap is converting that information into sustained literary behaviour. A profile can state a fear, voice and political goal without proving that a character has a coherent inner life across scenes. Relationship values can record affection or resentment without making the history behind them emotionally persuasive. A memory engine can retain an exchange without making the next conversation reveal a meaningful change in judgement.
 
@@ -131,7 +131,7 @@ The live chapter directory contained 19 Markdown viewpoint files, while the prio
 | Hadrik Stonehand | 5,161 | 10,088 | 4,927 |
 | King Rovan III | 4,289 | 10,191 | 5,902 |
 
-The corrected register contains 19 linked rows, including the previously omitted Cassian chapter, and records **236,941 words**. The register format is aligned with the regular expression and exact-file matching used by scripts/validate-character-chapters.mjs.
+The corrected register contains 20 linked rows, including the previously omitted Cassian chapter, and records **266,163 words**. The register format is aligned with the regular expression and exact-file matching used by scripts/validate-character-chapters.mjs.
 
 ### New narrative architecture
 
@@ -153,7 +153,12 @@ This record describes the exact authored changes. It does not claim that the rep
 
 ### Scene-level expansion update
 
-New single-viewpoint scenes have been added to thirteen principal manuscripts: Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. Their scene engines deliberately vary between domestic life, humour, professional disagreement, local knowledge, administrative power and ordinary human interaction. The current chapter register totals **236,941 words** across 19 viewpoint files, with 19/19 above the existing structural minimum. This remains a structural verification, not a claim that every character in the 99-NPC registry has a complete viewpoint arc or that emotional impact can be automated.
+New single-viewpoint scenes have been added to thirteen principal manuscripts: Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. Their scene engines deliberately vary between domestic life, humour, professional disagreement, local knowledge, administrative power and ordinary human interaction. The current chapter register totals **266,163 words** across 20 viewpoint files, with 20/20 above the existing structural minimum. This remains a structural verification, not a claim that every character in the 100-NPC registry has a complete viewpoint arc or that emotional impact can be automated.
 
 
-The second Aliya viewpoint chapter was normalised to the validator's explicit single-viewpoint, chronology, continuity and manuscript-status metadata rather than weakening the validation rule. Its revised registered length is 12,808 words. The corrected 19-chapter register now totals **236,941 words**.
+The second Aliya viewpoint chapter was normalised to the validator's explicit single-viewpoint, chronology, continuity and manuscript-status metadata rather than weakening the validation rule. Its revised registered length is 12,808 words. The corrected 19-chapter register now totals **266,163 words**.
+
+
+### Toğrul Garamov viewpoint completion
+
+Toğrul Garamov is the 100th cognitive NPC and now has a completed 10,273-word third-person-limited viewpoint chapter, alongside his canon-bound reference biography. The new chapter develops childhood, family grief, training, restraint, material limits, household champion boundaries and Day 1 readiness without adding a battle, casualty, office or troop count. The 20-file chapter register totals **266,163 words** and all 20 files meet the 10,001-word minimum. The 100-character runtime registry remains distinct from viewpoint manuscript coverage.

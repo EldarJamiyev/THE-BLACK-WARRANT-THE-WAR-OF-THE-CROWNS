@@ -54,7 +54,7 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 
 ## Completed manuscript work
 
-The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **19 of 19 viewpoint chapters at or above 10,001 words**, with the previously omitted Cassian chapter included and the three formerly short chapters expanded. The verified total is **236,941 whitespace-delimited words** across the 19 files.
+The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **20 of 20 viewpoint chapters at or above 10,001 words**, with the previously omitted Cassian chapter included and the three formerly short chapters expanded. The verified total is **266,163 whitespace-delimited words** across the 20 files.
 
 The three substantial catch-up expansions now in the chapter files are:
 - [Aldwin Crowe — The Memory That Must Serve](./chapters/15-aldwin-crowe-the-memory-that-must-serve.md) — 10,278 words. Adds evidence-bounded institutional memory, Cedric and Kael collaboration, recruitment history, service recognition and unresolved absence without inventing a roster or death.
@@ -62,7 +62,7 @@ The three substantial catch-up expansions now in the chapter files are:
 - [King Rovan III — The Crown and the Watch](./chapters/17-king-rovan-iii-the-crown-and-the-watch.md) — 10,191 words. Adds northern governance, readiness and courier limits, respect for the Compact, administrative correction and the distinction between correspondence and agreement.
 
 Three new, linked narrative architecture documents extend the existing work:
-- [Character Journey Expansion](./character-journey-expansion.md) — 16 principal viewpoint journeys, historical household figures, wider political cast, regional leaders and an editorial completion test.
+- [Character Journey Expansion](./character-journey-expansion.md) — 17 principal viewpoint journeys, historical household figures, wider political cast, regional leaders and an editorial completion test.
 - [Factional Conflict and Main-Storyline Expansion](./faction-and-campaign-storyline-expansion.md) — faction interests and limits, the Valedorn succession chain, regional pressure and seven campaign movements, preserving open player outcomes.
 - [Relationship Consequence Architecture](./relationship-consequence-architecture.md) — directed relationship consequences, ensemble triangles, ordinary-life scenes, repair and memory continuity.
 
@@ -155,12 +155,17 @@ The narrative architecture is now organised into three linked supplements:
 - [Factional Conflict and Main-Storyline Expansion](./faction-and-campaign-storyline-expansion.md) — faction constituencies, institutional limits, succession process, campaign movements and branch aftermath.
 - [Relationship Consequence Architecture](./relationship-consequence-architecture.md) — directed relationship changes, six ensemble triangles, ordinary-life scenes, repair and runtime memory requirements.
 
-The current viewpoint register is 19/19 above the existing word-count gate and includes 236,941 recorded words. That structural status does not certify every scene as finished literary work and does not claim that all 99 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
+The current viewpoint register is 20/20 above the existing word-count gate and includes 266,163 recorded words. That structural status does not certify every scene as finished literary work and does not claim that all 100 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
 
 
 ## Scene-level ensemble expansion — 15 December 2026
 
-In addition to the three catch-up chapter expansions, new viewpoint scenes have been added to Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. The scenes emphasise private life, humour, human-scale work, listening, disagreement, professional responsibility and the cost of authority. They are written within the existing pre-campaign viewpoint horizons and preserve the established continuity limits. The 19-file register now totals **236,941 words**.
+In addition to the three catch-up chapter expansions, new viewpoint scenes have been added to Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. The scenes emphasise private life, humour, human-scale work, listening, disagreement, professional responsibility and the cost of authority. They are written within the existing pre-campaign viewpoint horizons and preserve the established continuity limits. The 20-file register now totals **266,163 words**.
 
 
 The register review also normalised the second Aliya viewpoint chapter's metadata to the same explicit third-person-limited, chronology, continuity and manuscript-status fields used by the chapter validator. No validator requirement was relaxed.
+
+
+### Toğrul Garamov — completed viewpoint manuscript
+
+[Toğrul Garamov — The Black Thorn](./chapters/19-togrul-garamov-the-black-thorn.md) is now the twentieth registered third-person-limited viewpoint chapter at **10,273 words**. It complements rather than replaces the separate [canon-bound reference biography](../eldar-garamov/togrul-garamov-the-black-thorn.md). The manuscript preserves his age chronology, youngest-sibling position, immutable Toğrul → Eldar loyalty, household-champion role, lack of command authority and exclusion from all troop totals.

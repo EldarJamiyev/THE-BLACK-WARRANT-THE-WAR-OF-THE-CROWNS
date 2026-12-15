@@ -114,3 +114,8 @@ The major scene engines are now explicitly grouped around:
 - the capital triangle of Isolde, Edric and the seven Electors.
 
 Every change must follow a traceable trigger, character-specific knowledge, interpretation, choice, response, memory and later behaviour. A single event may create opposite effects for two people or improve respect while worsening affection. Reconciliation is never automatic. Cassian confidentiality and Day 1 courier restrictions remain unchanged.
+
+
+## Toğrul viewpoint synchronization
+
+The [Toğrul Garamov viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) expands the existing Toğrul relationship rows into scenes. The directed 100/100 loyalty edge remains Toğrul → Eldar only. Do not infer the same loyalty value in the reverse direction or copy it to Toğrul's relationships with Serella, Aliya, Cassian or Cedric. The scene and save/load contract remains the same as the existing integration tests.

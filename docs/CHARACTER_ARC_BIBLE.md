@@ -239,3 +239,8 @@ The principal arc bible is now paired with [the Character Journey Expansion](../
 All new journey work follows the shared progression: public function → private need → independent objective → contradiction under pressure → relationship consequence → remembered aftermath. Proposed development remains proposed until the scene is written and source-reconciled.
 
 **Execution update:** the previously under-threshold Aldwin Crowe, Hadrik Stonehand and King Rovan III viewpoint chapters have been expanded beyond the existing 10,001-word structural gate. Their new scenes focus on institutional memory, craft responsibility, northern governance and distinct human interactions without creating unsupported biographies, treaties, rosters or campaign outcomes. The corrected chapter register now includes the previously omitted Cassian viewpoint file and is the validator-facing source of truth.
+
+
+## Toğrul Garamov — viewpoint manuscript completion
+
+Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is complete at **10,273 words**. His separate [canon-bound reference biography](../manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md) remains the companion source. The chapter and biography preserve the 100/100 Toğrul → Eldar loyalty invariant, his household-champion role, and all limits on command, Black Banner enrolment, troop totals, succession and knowledge.

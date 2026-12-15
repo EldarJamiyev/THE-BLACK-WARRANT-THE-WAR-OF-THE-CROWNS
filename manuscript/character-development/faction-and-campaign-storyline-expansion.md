@@ -1,6 +1,6 @@
 # Factional Conflict and Main-Storyline Expansion
 
-**Status:** Canon-bounded narrative architecture for the existing political registry, 13-polity world, 99-character cognitive cast and event-driven campaign. It strengthens faction motives, competing interests, regional agency and campaign causality. It does not decide the succession, start an unrecorded war, add a polity, rewrite the Garamov Compact or resolve player choices.
+**Status:** Canon-bounded narrative architecture for the existing political registry, 13-polity world, 100-character cognitive cast and event-driven campaign. It strengthens faction motives, competing interests, regional agency and campaign causality. It does not decide the succession, start an unrecorded war, add a polity, rewrite the Garamov Compact or resolve player choices.
 
 ## 1. Story principle
 
@@ -33,6 +33,12 @@ The Domain's institutions must remain distinct: House sovereign authority, High 
 The Banner is a finite, mortal military brotherhood with an established sworn strength and readiness limits. It is not the Domain security force, the Garam Imperial Army or the Lost Brotherhood.
 
 Its internal story should concern the tension between elite standards and human sustainability: rest, equipment, injury, training, recruitment, veteran support, command succession and the meaning of an oath. Its exceptional reputation is preserved by showing how the institution manages limits, not by pretending limits do not exist.
+
+
+ 
+### The household champion as an individual, not a force multiplier
+
+Toğrul Garamov is the named House Garamov household champion attached to Eldar's immediate presence and, when assigned, the existing heavy-infantry assault formation. He is not a Black Banner enrollee, a Domain-security billet, a commander or a separate troop unit. His tactical contribution is represented as an individual attachment to an existing formation; manpower totals remain unchanged. The story may explore the political and personal implications of Eldar's younger brother serving so close to the sovereign, but it must not invent a new military faction or transfer Cedric's authority.
 
 ## 3. The Valedorn succession crisis
 
