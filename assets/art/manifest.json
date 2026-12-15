@@ -1,10 +1,10 @@
 {
   "version": "4.0.0",
-  "description": "Complete artwork manifest for The Black Warrant: The War of the Crowns (239 catalogued original JPG/JPEG plates: 107 characters & fauna, 123 locations & scenes, 9 factions; plus 77 derived WebP variants: 58 character portrait thumbs, 11 location WebPs, 8 faction WebPs; 119/120 canonical settlements illustrated, saints_rest uses fallback plate).",
+  "description": "Complete artwork manifest for The Black Warrant: The War of the Crowns (240 catalogued original JPG/JPEG plates: 108 characters & fauna, 123 locations & scenes, 9 factions; plus 77 derived WebP variants: 58 character portrait thumbs, 11 location WebPs, 8 faction WebPs; 119/120 canonical settlements illustrated, saints_rest uses fallback plate).",
   "totals": {
-    "originalArtworks": 239,
-    "jpg": 239,
-    "characters": 107,
+    "originalArtworks": 240,
+    "jpg": 240,
+    "characters": 108,
     "locations": 123,
     "factions": 9,
     "derivedWebpTotal": 77,
@@ -504,6 +504,10 @@
     "togrul-garamov-the-black-thorn": {
       "title": "Toğrul Garamov — The Black Thorn · House Garamov Household Champion",
       "path": "assets/art/characters/Toğrul Garamov — The Black Thorn ; HOUSE GARAMOV · THE YOUNGER BROTHER OF ELDAR · THE SOVEREIGN'S PERSONAL CHAMPION.jpg"
+    },
+    "eldar-garamov-principal-claim": {
+      "title": "His Sovereign Highness Eldar Garamov — Grand Duke of the Garamov Domain and Principal Claim",
+      "path": "assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg"
     }
   },
   "locations": {
