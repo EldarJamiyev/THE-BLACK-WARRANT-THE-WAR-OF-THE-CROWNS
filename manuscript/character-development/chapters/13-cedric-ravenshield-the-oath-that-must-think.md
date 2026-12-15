@@ -669,3 +669,240 @@ Cedric extinguished the lamp and left the room.
 The oath did not end when the order was signed.
 
 It began again when the next decision had to be made.
+
+
+---
+
+## XXI. The report of the quiet member
+
+The member had not complained.
+
+That was the first difficulty.
+
+A training note described an exercise as completed without objection. The officer who had prepared it took the absence of complaint as evidence that the task had been understood. Cedric was less certain. A quiet room could mean agreement, fatigue, uncertainty or the belief that speaking would make no difference. Silence was not a measurement of confidence.
+
+He asked whether anyone had been invited to identify a point of confusion.
+
+The officer said that the members had been asked whether they understood the instruction.
+
+"That is not the same question."
+
+The officer looked puzzled.
+
+"Someone who does not understand may not know which part to question," Cedric said. "Ask them to explain the task in their own words. Then you will know what they heard."
+
+The officer agreed to repeat the review.
+
+The next account showed that most members had understood the purpose. One group had interpreted a boundary differently. The error had not changed the result of the exercise, but it could have mattered if the same wording were used under different conditions. The members had not raised the issue because they believed the officer had already explained it.
+
+Cedric asked for the instruction to be clarified and the exercise note amended. He did not label the members careless. They had followed the wording they had been given. The command had to learn whether its communication was working.
+
+He considered the temptation to judge a unit by the absence of friction. A quiet briefing looked efficient. A difficult question could consume time. But the purpose of a briefing was not to produce a room in which nobody spoke. It was to give the people receiving the order a shared understanding of what they were expected to do.
+
+He asked the officer to use the explanation method again in a later exercise, not as a test designed to catch someone out but as a way to identify unclear words before they became orders in a consequential situation.
+
+The member who had raised the confusion was thanked through the proper channel. Cedric did not make a public example of the person. He wanted the next person to understand that a useful correction was part of service, not an act of defiance.
+
+The report of a quiet member could carry as much value as the loudest objection.
+
+---
+
+## XXII. The argument that did not become disloyalty
+
+Kael was not pleased with Cedric's revision.
+
+He said so plainly.
+
+The training proposal still allowed initiative, but the revised boundary required an officer to confirm that the mission's purpose remained intact before continuing a pursuit. Kael believed the boundary could make a commander hesitate at the moment speed mattered most. Cedric believed that the proposal had to distinguish speed from aim.
+
+They met over the exercise notes.
+
+Kael explained the tactical value of a rapid decision. A delay could surrender the advantage. An officer in the field might see an opportunity that the person reviewing the plan could not anticipate. Cedric agreed with much of the argument. He had no wish to make every field decision wait for a distant approval.
+
+"Then why add the check?" Kael asked.
+
+"Because the check is not a request for permission in every circumstance. It is a reminder of the condition that makes your initiative useful."
+
+Kael shook his head. "A man who thinks about the condition may lose the moment."
+
+"A man who forgets the condition may win the moment and lose the task."
+
+The disagreement remained sharp.
+
+Cedric did not attempt to end it by invoking rank. He asked Kael to show the point in the sequence where the proposed pursuit might cease to serve the crossing. Kael identified one possibility, then argued that the officer should retain discretion. Cedric agreed that discretion mattered, but the order had to provide the purpose and limits that made discretion responsible.
+
+They revised the exercise together. One version tested rapid initiative while the mission remained intact. Another introduced a condition that required the officer to stop and reassess. The officers would be judged not by whether they always advanced or always held position but by whether their reasoning served the objective.
+
+Kael remained unconvinced that the revision was ideal.
+
+Cedric did not need him to pretend otherwise. The proposal had been heard, the disagreement had improved the exercise and the final method would be tested. Kael's willingness to argue was useful. Cedric's duty was to keep the argument within the purpose of command.
+
+A disagreement could remain unresolved in feeling and still produce a sound order.
+
+---
+
+## XXIII. The weight of an empty place
+
+Cedric stood before the board after the evening review.
+
+The empty spaces were not a single category. Some marked duty elsewhere. Some marked rest. Some marked a task not yet assigned. The board had once placed them under one heading. The corrected version gave each its own line.
+
+He knew the difference mattered because the command could otherwise begin to plan against an imaginary reserve. A unit might appear uncommitted while carrying another responsibility. A member could appear absent from a roster while still serving the Banner in a way that prevented reassignment. The people behind the categories were not interchangeable.
+
+He looked at the totals and thought of the institution's growth. The Banner had been founded by approximately six hundred experienced volunteers and had grown to one thousand sworn members. The growth represented years of recruitment and service. It did not mean the Banner could double its strength by doubling its orders. Every new member required instruction, equipment, trust and time to become part of the whole.
+
+The empty spaces were a reminder of that cost.
+
+He asked the adjutant whether the next report would use the corrected categories. The answer was yes. Cedric asked him to check the references as well. The new format would be useful only if the older entries did not quietly return under a different name.
+
+The adjutant promised to review them.
+
+Cedric did not demand a perfect board by morning. He required the next report to show what had been checked and what remained incomplete. He would rather read an honest open item than a false total.
+
+He left the room with the board in view.
+
+A force could be strong without being infinitely available. Its limits were not a disgrace. They were part of the commander's duty to understand.
+
+---
+
+## XXIV. The correction that cost him authority
+
+Cedric's own instruction had once been used as the basis for a report he did not agree with.
+
+The report described a readiness state as approved by the Captain-General. The underlying note showed that Cedric had approved the inspection sequence, not the resulting readiness status. The distinction was clear in his memory and less clear in the written record.
+
+He read the papers again.
+
+The original instruction had been too brief. It had allowed a clerk to interpret approval of the process as approval of the result. The clerk had not invented the meaning; the document had failed to separate the two.
+
+Cedric could have issued a correction that described the problem as a clerical misreading. That would have preserved his own reputation. It would also have concealed the part of the error that belonged to him.
+
+He wrote a direct amendment. The previous wording had not clearly distinguished the inspection process from the readiness finding. The status would remain pending until the responsible officers completed the checks. The original record would be retained.
+
+The adjutant warned that the correction might be read as a withdrawal of Cedric's earlier approval.
+
+"It is," Cedric said, "of a conclusion I did not make."
+
+The distinction mattered to him more than the appearance of consistency. A commander who claimed to have approved something he had not approved could not demand precision from others. He had to accept that his own words had created the confusion.
+
+The corrected report went to the same offices that had received the first version. Cedric answered the question when it was raised. He did not blame the clerk, and he did not pretend that the earlier document had been clear.
+
+He lost a little of the appearance of certainty.
+
+He gained a record he could defend.
+
+---
+
+## XXV. The oath beyond the walls
+
+The Black Banner's oath did not exist only in the training ground.
+
+Cedric saw its meaning in the way the institution handled ordinary obligations. The oath required discipline when nobody was watching. It required the accurate return of equipment, a report that included a mistake, a duty completed without display and a commander's willingness to hear when an instruction had been misunderstood.
+
+It also required restraint in the use of authority.
+
+A sworn member did not gain permission to treat every civilian as a problem to be managed. A commander did not gain permission to use the Banner's reputation as a substitute for lawful authority. A man who wore the insignia still had to understand the limits of his task.
+
+Cedric reviewed a proposed orientation note that explained the relation between the Banner and the civil life around it. The note was too defensive. It seemed written to answer an accusation that had not been made. It described the Banner's discipline but said little about the obligations that prevented the institution from exceeding its role.
+
+He changed the order.
+
+The note would begin with the purpose and limits of service. It would describe how the sworn members supported the House under lawful command, how military responsibility remained distinct from civil administration and how the Banner's presence did not replace the rights or duties of the people around it.
+
+A clerk suggested that the language might make the Banner seem less formidable.
+
+Cedric answered that the Banner did not need to seem formidable to people whose lawful business had nothing to do with the military. Its strength was not a licence to occupy every space.
+
+He knew that the statement was easy to approve in a quiet room. It would be tested under pressure, when a command had to act quickly and an ordinary boundary became inconvenient. The orientation note could not guarantee that every member would make the right choice. It could make the standard clear and give the command a basis for correction.
+
+He approved the revised text.
+
+The oath was not a promise to become more powerful than the law.
+
+It was a promise to serve within it.
+
+---
+
+## XXVI. A quiet evening with the records
+
+Cedric returned to the command record after the day's meetings.
+
+He wanted to check the final references before the next handover. The work was not urgent, but he preferred to leave the next officer a record that could be followed without guessing. A handover was not an invitation to pass confusion to someone else.
+
+He checked the muster correction, the training schedule, the readiness report and the note on the revised instruction. Each entry had a date or the relevant sequence marker, an author and a reason for the change. The private information that did not belong in the wider command record remained restricted. The original wording was preserved where a later reader might need to understand why the correction had occurred.
+
+The record was longer than the old one.
+
+Cedric was not troubled by that. It contained the information that the old form had omitted.
+
+He considered the people who would read it. The next officer would not have been present for the conversation with Kael. The adjutant might have moved to another task. A later reviewer might know the final readiness status but not the assumption that had been corrected. The record had to preserve enough context for a person who had not been in the room.
+
+He added a final line stating that the next review should confirm whether the revised training format had been used and whether the categories on the muster board remained distinct. He did not call the changes permanent before they had been tested in use.
+
+The work ended without ceremony.
+
+Cedric set the pen down and read the first page once more. The purpose was visible. The unresolved matters were visible. The chain of responsibility was visible. He could leave the room without asking the next officer to rely on his memory.
+
+He extinguished the lamp.
+
+The institution would continue.
+
+That was the point of keeping the record.
+
+---
+
+## XXVII. The oath that must think
+
+Cedric had once thought that an oath was strongest when it was repeated without hesitation.
+
+He had come to understand that the words mattered most when they required thought.
+
+A man could obey a clear and lawful order without hesitation. A commander could act decisively when the conditions were established. But the institution needed members who could recognise an unclear instruction, report a risk and distinguish the mission from the easiest interpretation of the order. It needed officers who could disagree with a proposal and still support the lawful decision. It needed commanders who could accept that a mistake in their own wording had to be corrected.
+
+The Banner's strength did not come from the absence of questions. It came from the discipline with which the questions were asked and answered.
+
+Cedric considered Eldar's trust. It was not a gift that relieved him of responsibility. It was the reason he had to give honest counsel even when counsel was unwelcome. He considered Aliya's Writ and his own charter. Their separate authorities were not competing claims. They were boundaries that protected the House from confusion. He considered Aldwin's records, which preserved the institution's history without making every inherited method sacred. He considered Kael's initiative, which could be valuable when governed by the objective it served.
+
+He considered the members whose names appeared on the muster board. Their lives were larger than their service status. They had to be commanded with that truth in mind.
+
+He did not need to make the oath sound grander. He needed to make the work worthy of it.
+
+The next day would bring another schedule, another report or another disagreement. Cedric would examine the facts, state the limits, make the recommendation and carry out the lawful decision. He would make room for correction. He would not promise that every choice would be painless.
+
+He would insist that the cost be seen.
+
+The oath did not end when the order was signed.
+
+It began again when the next decision had to be made.
+
+---
+
+## XXVIII. The handover
+
+The handover was the final test of the day's work.
+
+Cedric met the officer who would receive the next command review and placed the folders on the table. He did not begin with a summary of what he had achieved. He began with the matters that remained open.
+
+The revised readiness categories had to be used in the next report. The equipment inspection had not yet been completed. The training format had been amended but not yet assessed. The exercise's remaining requirement had been moved to a later review, not cancelled. The order clarification had been circulated, and the earlier versions remained in the record. The command continuity documents were unchanged.
+
+The receiving officer read each note.
+
+"Anything that requires immediate action?" he asked.
+
+"Nothing outside the obligations already assigned. The next review should confirm the inspection result before anyone treats the provisional category as available."
+
+The officer repeated the condition.
+
+Cedric nodded.
+
+He asked the officer to identify the first report that would show whether the new format was working. The officer named it. Cedric asked where the original would be kept and who would update the status if the inspection were delayed. The answers were correct.
+
+The handover was complete.
+
+Cedric felt the small satisfaction of leaving behind a record that did not depend on his presence. A command institution could not be healthy if every useful judgement lived only in the head of the person who made it. A good handover gave the next officer the facts, the limits, the authority and the unresolved questions. It did not require the next officer to agree with every judgement. It required them to know what had been decided and why.
+
+He left the table.
+
+The Banner would continue under its chain of command. Cedric's duty was not to make himself indispensable. It was to preserve the institution's ability to act well when he was not in the room.
+
+That, too, was part of the oath.
