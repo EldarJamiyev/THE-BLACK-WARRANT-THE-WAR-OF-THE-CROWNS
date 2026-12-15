@@ -1,11 +1,12 @@
 /**
  * UI Drawers: All 12 Paradox Statecraft Drawers, 1,000-Node Mastery Matrix,
- * 1,010-Card Survey Encyclopedia, and 77-Artwork Canon Codex.
+ * 1,010-Card Survey Encyclopedia, and complete 240-Artwork Canon Codex.
  */
 
 import {
   ART_ASSETS,
   EXTENDED_ART_ASSETS,
+  EXTENDED_CHARACTER_PORTRAITS,
   CHARACTER_28_ART_ASSETS,
   COMPANION_ANIMALS,
   FACTION_NEW_ART_ASSETS,
@@ -276,6 +277,17 @@ export const TOGRUL_GARAMOV_ART_CODEX = Object.freeze([{
 // Preserve the legacy 238-item export for callers that explicitly need the former catalogue;
 // the live codex uses this complete set with Toğrul’s official repository portrait.
 export const ALL_239_CANON_JPG_CODEX = [...ALL_238_CANON_JPG_CODEX, ...TOGRUL_GARAMOV_ART_CODEX];
+export const ALL_240_CANON_JPG_CODEX = Object.freeze([
+  ...ALL_239_CANON_JPG_CODEX,
+  Object.freeze({
+    id: 'vane_garamov_senior_patriarch',
+    characterId: 'vane_garamov',
+    path: EXTENDED_CHARACTER_PORTRAITS.vane_garamov,
+    title: 'Vane Garamov — Senior Patriarch of House Garamov',
+    category: 'Characters',
+    caption: 'Eldar Garamov’s grandfather; senior family patriarch and historical household mentor.'
+  })
+]);
 
 /**
  * Render content for any of the 12 Paradox Statecraft Drawers + Bannerlord RPG Drawers.
@@ -1369,10 +1381,10 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         `).join('')}
       </div>
       <div class="drawer-section">
-        <h3>Complete ${ALL_239_CANON_JPG_CODEX.length}-Artwork Illustrated Canon Codex</h3>
+        <h3>Complete ${ALL_240_CANON_JPG_CODEX.length}-Artwork Illustrated Canon Codex</h3>
         <p style="margin:0 0 8px;font-size:11.5px;color:var(--ink-muted)">97-Artwork Illustrated Canon Codex + 28 Regional/Political/Companion Plates, 1 Imperial Faction Seat &amp; 112 Continental Location Plates.</p>
         <div class="codex-art-grid">
-          ${ALL_239_CANON_JPG_CODEX.map(art => {
+          ${ALL_240_CANON_JPG_CODEX.map(art => {
             const frameClass = (art.category === 'Characters' || art.category === 'Artifacts') ? 'is-portrait' : 'is-location';
             return `
             <figure class="codex-art-card ${frameClass}">

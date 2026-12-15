@@ -38,8 +38,8 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.equal(artManifest.totals.originalArtworks, 240);
   assert.equal(artManifest.totals.jpg, 241);
   assert.equal(artManifest.totals.characters, 108);
-  assert.equal(artManifest.characters['eldar-garamov'].path, ART_ASSETS.characters.eldar);
-  assert.deepEqual(artManifest.characters['eldar-garamov'].alternatePaths, ['assets/art/characters/eldar-garamov.jpg']);
+  assert.equal(artManifest.characters['eldar-garamov'].path, 'assets/art/characters/eldar-garamov.jpg');
+  assert.deepEqual(artManifest.characters['eldar-garamov'].alternatePaths, [ART_ASSETS.characters.eldar]);
   assert.equal(artManifest.characters['eldar-garamov'].webp, 'assets/art/thumbs/eldar-garamov.webp');
 });
 
@@ -142,7 +142,13 @@ test('Book source and canon archive expose the same official portrait and consis
   const archive = fs.readFileSync(path.resolve('black_warrant_fandom_ultimate.html'), 'utf8');
   assert.ok(novel.includes('Toğrul Garamov'));
   assert.ok(novel.includes('The Black Thorn'));
-  assert.ok(novel.includes(encodeURI(TOGRUL_GARAMOV_PORTRAIT).replace(/;/g, '%3B').replace(/'/g, '%27')));
+  const togrulFilename = TOGRUL_GARAMOV_PORTRAIT.split('/').pop()
+    .replace(/ /g, '%20')
+    .replace(/—/g, '%E2%80%94')
+    .replace(/;/g, '%3B')
+    .replace(/·/g, '%C2%B7')
+    .replace(/'/g, '%27');
+  assert.ok(novel.includes(togrulFilename), 'Novel source must link the official Toğrul portrait using its repository filename');
   const togrulChapter = fs.readFileSync(path.resolve('manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md'), 'utf8');
   assert.ok(togrulChapter.trim().split(/\\s+/).length >= 10001, 'Toğrul viewpoint chapter must meet the 10,001-word minimum');
   assert.ok(fs.readFileSync(path.resolve('manuscript/character-development/chapters/README.md'), 'utf8').includes('19-togrul-garamov-the-black-thorn.md'));

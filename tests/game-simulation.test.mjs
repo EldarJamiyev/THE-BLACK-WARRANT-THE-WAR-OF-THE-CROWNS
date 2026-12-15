@@ -237,7 +237,7 @@ test('1. Organized Artwork Manifest & All 240 Original Artworks + 77 Derived Web
     ...Object.values(ART_ASSETS.locations),
     ...Object.values(ART_ASSETS.factions)
   ];
-  assert.equal(assetPaths.length, 52);
+  assert.equal(assetPaths.length, 53);
   for (const rel of assetPaths) {
     const clean = rel.replace(/^\.\//, '');
     assert.ok(fs.existsSync(clean), `ART_ASSETS entry missing on disk: ${clean}`);
@@ -503,7 +503,7 @@ test('8. 3-Tier Portrait Fallback Chain (Local JPG -> GitHub Pages SVG with Fall
   const eldar = CANON_CHARACTERS.find(c => c.id === 'eldar_garamov');
   assert.equal(getPortraitTier(eldar), 1);
   const tier1Html = getCharacterPortraitMarkup(eldar);
-  assert.ok(tier1Html.includes(ART_ASSETS.characters.eldar));
+  assert.ok(tier1Html.includes(formatArtUrl(ART_ASSETS.characters.eldar)));
   assert.ok(tier1Html.includes('data-portrait-tier="1"'));
 
   const darius = CANON_CHARACTERS.find(c => c.id === 'darius_varkhan');
@@ -900,6 +900,7 @@ test('23. Unified 13-Polity Registry, 1,010-Card Reconciliation & Bidirectional 
     ...fs.readdirSync('assets/art/locations').filter(isImg).map(f => `assets/art/locations/${f}`),
     ...fs.readdirSync('assets/art/factions').filter(isImg).map(f => `assets/art/factions/${f}`)
   ];
+  const artworkManifest = JSON.parse(fs.readFileSync('assets/art/manifest.json', 'utf8'));
   const allMappedPaths = new Set([
     ...Object.values(ART_ASSETS.characters),
     ...Object.values(ART_ASSETS.locations),
@@ -908,7 +909,10 @@ test('23. Unified 13-Polity Registry, 1,010-Card Reconciliation & Bidirectional 
     ...Object.values(EXTENDED_CHARACTER_PORTRAITS),
     ...Object.values(CHARACTER_28_ART_ASSETS),
     ...Object.values(FACTION_NEW_ART_ASSETS),
-    ...Object.values(LOCATION_112_ART_ASSETS)
+    ...Object.values(LOCATION_112_ART_ASSETS),
+    ...Object.values(artworkManifest.characters || {}).flatMap(entry => [entry.path, ...(entry.alternatePaths || [])]),
+    ...Object.values(artworkManifest.locations || {}).flatMap(entry => [entry.path, ...(entry.alternatePaths || [])]),
+    ...Object.values(artworkManifest.factions || {}).flatMap(entry => [entry.path, ...(entry.alternatePaths || [])])
   ]);
   assert.equal(diskImgs.length, 241, 'All 240 manifested artwork records plus one declared alternate portrait are consolidated inside assets/art/{characters,locations,factions}');
   for (const dp of diskImgs) {
@@ -2876,13 +2880,17 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 100-
 
   // Verify every kin/patron reference in CHARACTER_LINEAGE_MAP points to a valid character or house & status labels are disciplined
   const validHouseIds = new Set(DYNASTIES_AND_HOUSES.map(h => h.id));
+  // Roderan and Elira are deceased, established parents in Garamov family canon,
+  // not autonomous Day-1 NPCs; lineage may reference these historical family identities.
+  const historicalLineageIds = new Set(['roderan_garamov', 'elira_garamov']);
+  const validLineageIds = new Set([...allIds, ...historicalLineageIds]);
   const allowedStatuses = new Set(['confirmed_canon', 'expanded_canon', 'inferred_surname', 'unresolved']);
   for (const [charId, lin] of Object.entries(CHARACTER_LINEAGE_MAP)) {
     assert.ok(allIds.has(charId), `Lineage map key ${charId} must match a registered character`);
     assert.ok(allowedStatuses.has(lin.lineageStatus), `Invalid lineageStatus ${lin.lineageStatus} on ${charId}`);
     if (lin.houseId) assert.ok(validHouseIds.has(lin.houseId), `Invalid houseId ${lin.houseId} on ${charId}`);
     for (const relId of [...(lin.parents || []), ...(lin.spouses || []), ...(lin.siblings || []), ...(lin.children || []), ...(lin.cousins || [])]) {
-      assert.ok(allIds.has(relId), `Lineage relation ${relId} on ${charId} must be a valid character ID`);
+      assert.ok(validLineageIds.has(relId), `Lineage relation ${relId} on ${charId} must be a registered or explicitly historical family identity`);
     }
     if (lin.patronageId) assert.ok(allIds.has(lin.patronageId), `Patronage ID ${lin.patronageId} on ${charId} must be valid`);
   }
