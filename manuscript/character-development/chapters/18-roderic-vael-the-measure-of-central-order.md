@@ -1389,3 +1389,148 @@ Neither was the realm itself. The realm was made of people who would live under 
 Roderic believed in central order.
 
 He would have to keep proving that the order he sought could bear the weight of the authority he wanted to give it.
+
+
+---
+
+## XLVI. The council that asked him to choose a side
+
+The council wanted Roderic to say plainly whether he stood with the centre or with the Electors.
+
+He disliked the question because it treated the constitutional dispute as a contest of allegiance. His position was not neutral. He supported a stronger central authority. But he did not believe that every central proposal deserved support, and he did not believe that every Elector's objection was an act of resistance.
+
+He told the council that he supported a common authority capable of resolving shared security problems. He also supported a clear statement of the limits under which that authority would act. The two parts belonged together. Removing the first would leave the realm vulnerable to fragmented decisions. Removing the second would make the centre's power difficult to defend.
+
+A member said that the answer sounded like a refusal to choose.
+
+Roderic asked which part of his position the member disputed. The member wanted the centre to have the right to override an Elector whenever the common interest required it. Roderic asked who would determine that the common interest had been affected and how the decision would be reviewed. The member said that the central authority should decide.
+
+Roderic asked whether the member would accept the same arrangement if a future central authority used it against the member's own jurisdiction.
+
+The room became quiet.
+
+He did not expect the question to settle the debate. He wanted the council to see that a constitutional power could not be judged only by the person who hoped to use it first. It would pass to people who might not share the same intentions.
+
+Roderic restated his position. The centre should be able to act within defined powers. The Electors should retain responsibilities that had not lawfully been transferred. The review process should be strong enough to identify an excess without making every decision impossible.
+
+The council did not reach agreement.
+
+Roderic left with his position intact and the dispute still open.
+
+He had chosen a side: the side of a central authority that had to be strong and accountable at once.
+
+---
+
+## XLVII. The official who feared being overruled
+
+A local official explained that the proposed framework would make it harder to plan.
+
+The official did not object to common objectives. The concern was that the centre might alter local priorities after the local office had committed resources. The office would remain responsible for the consequences even if the central direction changed.
+
+Roderic asked for a concrete example.
+
+The official described a procedure in which a local authority had prepared for one obligation, then received a central instruction that required the same staff and resources. The local office had complied with the central direction but had fallen behind on its original responsibility. The centre had later criticised the delay without acknowledging that it had caused the conflict.
+
+Roderic asked for the records.
+
+They confirmed that the central office had issued the second instruction without reviewing the first obligation. The local authority had raised the conflict, but its report had not reached the person who approved the change.
+
+Roderic asked the central office to amend its procedure. A directive that displaced an existing local obligation would have to identify the displaced duty, the authority that approved the change and the consequence for the original schedule. The local authority would not be entitled to ignore the new order. It would be entitled to a record showing that the centre had knowingly changed its priorities.
+
+The official asked whether this would protect the local office from blame.
+
+"It will show who made the decision. It will not make the local office free of its own duties."
+
+Roderic believed the answer was fair. A central authority could change priorities, but it had to accept the fact that it had changed them. Otherwise it would be able to demand the benefits of central power while leaving every cost with the local official.
+
+He added the rule to the working draft.
+
+Authority had to carry responsibility with it.
+
+---
+
+## XLVIII. The proposal that could not be made universal
+
+A proposal had worked in one jurisdiction and was now being presented as a universal model.
+
+Roderic examined the evidence. The original implementation had been successful. The local authority had adapted its own procedure to support the common objective. The central report praised the method and recommended that all jurisdictions adopt it.
+
+Roderic asked whether the report had examined the conditions that made the method successful.
+
+The author had not. The success had been attributed to the method itself. The local authority's existing capacity, experience and administrative arrangement had not been included in the comparison.
+
+Roderic asked for a second assessment. The central office compared the conditions across jurisdictions and found that the method would be suitable in some places, require adjustment in others and create unnecessary work in a few. The common objective remained appropriate. The universal method did not.
+
+An adviser worried that the centre would appear unable to standardise its own policy.
+
+Roderic said that standardisation had to serve the objective. A method that worked under one set of conditions could be a useful model, but its success did not prove that it would work everywhere. The centre could establish minimum requirements and review outcomes without demanding that every office repeat the same sequence.
+
+The revised policy included a common result, a baseline process and a limited route for justified local variation. The variation had to be recorded and reviewed. It could not be used as a private exemption.
+
+Roderic approved the proposal for further review.
+
+The centre would gain a standard that could be applied.
+
+It would not gain a ritual that could only be copied.
+
+---
+
+## XLIX. The political cost of admitting the local account
+
+Roderic's supporters objected when a revised report included the local authority's criticism of the central plan.
+
+They believed the criticism would be repeated by other Electors and used to weaken the proposal. Roderic understood the political risk. The report did not need to reproduce every argument made in every jurisdiction. It did need to preserve the evidence that materially affected the decision.
+
+He asked the supporters whether the local criticism was accurate.
+
+One said that it was partly accurate. Another said that the local authority had exaggerated the burden. A third argued that the criticism should remain in the private papers rather than the central assessment.
+
+Roderic asked what the public assessment would then be based on.
+
+The answer was that the centre's own review would be sufficient.
+
+"Then it will not be a review of the dispute. It will be a statement of our preference."
+
+The supporters did not agree.
+
+Roderic directed that the local account be included with an assessment of its evidence. The report would identify which claims were verified, which were contested and which remained unknown. It would not present the local authority's account as automatically correct. It would not conceal it either.
+
+The political cost was real. Some supporters would describe the decision as weakness. Some opponents would use the inclusion of the criticism as proof that the centre had not justified its proposal.
+
+Roderic accepted both possibilities.
+
+The centre could not ask the Electors to trust its process if the process only preserved arguments that supported the central position. A report that included a challenge was not a concession to the challenger. It was a record of what the decision-maker had been required to consider.
+
+He approved the paper.
+
+The political argument would continue.
+
+The evidence would remain visible.
+
+---
+
+## L. The measure of central order
+
+Roderic read the revised framework without the counsel of the people who had written it.
+
+He wanted to see what the text actually said. The centre could coordinate common priorities, issue binding directions within a defined legal scope and establish a review process where local obligations were affected. The Electors would retain their existing responsibilities except where a lawful arrangement provided otherwise. Emergency authority remained a separate question requiring its own trigger and review. No new treaty or military arrangement had been created.
+
+The framework still left room for disagreement.
+
+Roderic believed that was inevitable. The Electors would not all accept the same balance between central direction and martial independence. The centre would not want to surrender powers it believed necessary. A constitutional system could provide a method for deciding the disagreement, but it could not guarantee that every side would be satisfied.
+
+He considered his own position.
+
+He still wanted a strong centre. He still believed that a realm which could not coordinate across jurisdictions would be vulnerable to delay and competing priorities. He had not become an advocate of local independence simply because he had learned to describe its strongest argument. He remained convinced that common security required a common authority.
+
+But he no longer treated central authority as a solution that justified itself. It had to be defined, supported by law, connected to a real purpose and answerable for its consequences. The centre had to listen to local evidence even when that evidence made the proposal more difficult. It had to be willing to correct its own reports and decisions.
+
+Roderic signed the framework for continued constitutional consideration.
+
+He did not describe the document as a final victory. The question remained open. The signature advanced the proposal; it did not make the Electors agree.
+
+He returned the paper to the archive.
+
+The measure of central order was not how much authority the centre could gather.
+
+It was whether the authority it gathered could be used without losing the reason it had been created.
