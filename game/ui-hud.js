@@ -28,6 +28,7 @@ export {
   NEW_62_LOCATION_ART_CODEX,
   ALL_238_CANON_JPG_CODEX,
   ALL_239_CANON_JPG_CODEX,
+  ALL_240_CANON_JPG_CODEX,
   renderDrawerContent
 } from './ui-drawers.js';
 
