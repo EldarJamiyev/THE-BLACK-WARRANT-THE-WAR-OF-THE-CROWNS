@@ -1,10 +1,10 @@
 {
   "version": "4.0.0",
-  "description": "Complete artwork manifest for The Black Warrant: The War of the Crowns (239 catalogued character/location/faction artwork records, covering 240 original JPG/JPEG files including an alternate Eldar portrait: 107 characters & fauna, 123 locations & scenes, 9 factions; plus 77 derived WebP variants: 58 character portrait thumbs, 11 location WebPs, 8 faction WebPs; 119/120 canonical settlements illustrated, saints_rest uses fallback plate).",
+  "description": "Complete artwork manifest for The Black Warrant: The War of the Crowns (239 catalogued character/location/faction artwork records, covering 240 original JPG/JPEG files including an alternate Eldar portrait: 108 characters & fauna, 123 locations & scenes, 9 factions; plus 77 derived WebP variants: 58 character portrait thumbs, 11 location WebPs, 8 faction WebPs; 119/120 canonical settlements illustrated, saints_rest uses fallback plate).",
   "totals": {
-    "originalArtworks": 239,
-    "jpg": 240,
-    "characters": 107,
+    "originalArtworks": 240,
+    "jpg": 241,
+    "characters": 108,
     "locations": 123,
     "factions": 9,
     "derivedWebpTotal": 77,
@@ -507,6 +507,10 @@
     "togrul-garamov-the-black-thorn": {
       "title": "Toğrul Garamov — The Black Thorn · House Garamov Household Champion",
       "path": "assets/art/characters/Toğrul Garamov — The Black Thorn ; HOUSE GARAMOV · THE YOUNGER BROTHER OF ELDAR · THE SOVEREIGN'S PERSONAL CHAMPION.jpg"
+    },
+    "vane-garamov-senior-patriarch": {
+      "title": "Vane Garamov — Senior Patriarch of House Garamov · Eldar’s Grandfather",
+      "path": "assets/art/characters/VANE GARAMOV — Senior Patriarch of House Garamov, Grandfather of Eldar Garamov..jpg"
     }
   },
   "locations": {
