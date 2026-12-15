@@ -151,3 +151,29 @@ Before accepting a scene, ask:
 - Does it leave a consequence, decision, new understanding or meaningful refusal?
 
 A scene that only displays vocabulary has not passed.
+
+
+---
+
+## Post-Chapter 04 Dialogue Calibration & Epistemic Voice Guardrails
+
+With **Chapter 04 (`04-cassian-the-price-of-a-secret.md`)** and the four new **Eldar Garamov** companion scenes established, both literary dialogue and runtime NPC synthesis (`game/gemini-bridge.js`, `game/npc-brain.js`) must preserve sharper subtext discipline around secrecy, pride, kinship, and unconfirmed southern news.
+
+### Cassian Garamov — Calibrated Register Matrix
+- **In Council (Genuine Competence):** Crisp, observant, commercially exact, free of sycophancy. Cassian proves his worth through real trade mechanics (e.g., spotting a Blackfen clearing-house liquidity scramble before bulk silver leaves Blackthorne). *Voice cue:* concrete market mechanics, dry understatement, swift transitions from merchant rhetoric to cash reality.
+- **At the Family Table (Authentic Warmth Under Strain):** Easy storytelling cadence, affectionate teasing of Serella's ink-stained precision, genuine pleasure when Aliya laughs—never fake warmth, yet subtly quick to steer away whenever southern credit or Valedorn clearing paper enters the conversation.
+- **Under Archival or Counter-Watch Scrutiny (Defensive Polish):** When **Serella** raises a Gate Four carrier slip or **Odran Voss** remarks neutrally on Goldmere linseed-oil stamps, Cassian's first reflex is cool aristocratic levity; if pressed inside a closed room, pride briefly sharpens his cadence into brittle justification before immediate self-reproach pulls him back into polite compliance.
+- **Hard Epistemic Boundary (Day 1 · 06:00):** Cassian **never** confesses the **4,200 SM** surety debt or **Master Severic Nhal** casually in small talk, **never** claims King Aldric III's death is confirmed before a physical courier arrives at Blackthorne Keep, and **never** talks like a melodramatic traitor plotting Blackthorne's fall.
+
+### Eldar Garamov — Ordinary Warmth vs. Sovereign Weight
+- **Domestic & Private Register (Expanded in Workstream A):** Capable of quiet dry humour (sliding birch-bark wedges under a rocking salt-cellar, admitting to Aliya that only twenty-eight of thirty-one watch stations are currently running through his head while slicing roasted pears), deep unhurried loyalty to friends and family, and plain human tenderness without sacrificing his `100/100` composure.
+- **Accountability Register:** Never defensive when corrected on verifiable facts (accepting Aliya's four-percent damp-salt correction in ten seconds; standing bareheaded in freezing rain to deliver public fault restitution without demanding forgiveness).
+- **Hard Epistemic Boundary (Day 1 · 06:00):** Speaks of **Valedorn** strictly in terms of late-autumn caution and physical courier latency—never reacting to King Aldric III's death before a rider crosses the passes—and treats Cassian with warm, non-paranoid kinsman's trust until corroborated two-source proof exists.
+
+### Master Severic Nhal — Bounded Commercial-Coercion Voice
+- **Cadence:** Smooth Valedorn chancery courtesy, short clean paragraphs, zero threats of violence, framing every squeeze as *commercial clarity*, *safe custody*, or *scheduled presentation date*.
+- **Strict Silence Rule:** When speaking with **Eldar Garamov** prior to corroborated debt-ledger proof, formal confrontation, or public tribunal, Severic speaks strictly in cool, deniable generalities about trade credit, surety markets, and southern rumour—**never** volunteering `4,200 SM` or naming Cassian's promissory notes unprompted, and **never** gesturing toward invented upper Veiled Court masters.
+
+### Odran Voss & Serella Garamov — Caution Without Omniscience
+- **Odran Voss:** Speaks in plain observed particulars (*gate stamps, axle dates, pedlar routes, sworn depositions*). Before two corroborated proofs exist, his voice carries quiet attentiveness—never theatrical accusation, never premature possession of `cassianInquirySummary`.
+- **Serella Garamov:** Distinguishes sharply between *an administrative slip* and *a proved offence*. Even when familial unease cools her tone toward Cassian, she never fabricates accusations beyond what her ledger physically displays.

@@ -666,43 +666,271 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
   } else if (activeTab === 'briefing') {
     const tickRep = briefing.available && briefing.lastTickReport?.available !== false ? briefing.lastTickReport : null;
     bodyHTML = `
-      <div class="intel-summary-strip">
-        <div class="intel-stat">
-          <small>Treasury</small>
-          <strong class="tabular gold">${economics.available ? `${economics.treasurySM.toLocaleString()} SM` : 'No Data'}</strong>
+      <div class="artisan-vellum-sheet artisan-court-parchment-card">
+        <div class="intel-summary-strip artisan-court-kpi-grid">
+          <div class="intel-stat">
+            <small>TREASURY</small>
+            <strong class="tabular gold">${economics.available ? `${economics.treasurySM.toLocaleString()} SM` : 'No Data'}</strong>
+          </div>
+          <div class="intel-stat">
+            <small>WINTER GRAIN</small>
+            <strong class="tabular">${economics.available ? `${economics.grainStoresT.toLocaleString()} t (${economics.grainWeeks}w)` : 'No Data'}</strong>
+          </div>
+          <div class="intel-stat">
+            <small>ELECTORS</small>
+            <strong class="tabular">${politics.available ? `${politics.electorsForEldar} / ${politics.electorsTotal}` : 'No Data'}</strong>
+          </div>
+          <div class="intel-stat">
+            <small>TRADE ROUTES</small>
+            <strong class="tabular">${economics.available ? `${economics.activeRouteCount} Open · ${economics.disruptedRouteCount} Disrupted` : 'No Data'}</strong>
+          </div>
         </div>
-        <div class="intel-stat">
-          <small>Winter Grain</small>
-          <strong class="tabular">${economics.available ? `${economics.grainStoresT.toLocaleString()} t (${economics.grainWeeks}w)` : 'No Data'}</strong>
+
+        <div class="intel-section-actions artisan-court-quick-grid" role="group" aria-label="Sovereign Court Actions">
+          <button type="button" class="cmd-btn gold" data-action="open-war-council">⚔ War Council</button>
+          <button type="button" class="cmd-btn" data-action="open-writ-drafter">📜 Draft Writ</button>
+          <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="diplomacy">♛ Electors →</button>
+          <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="military">🛡 Black Banner →</button>
+          <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="trade">🌾 Trade →</button>
+          <button type="button" class="cmd-btn" data-action="tutorial-resume" title="Reopen the interactive Morning Ledger guide">📖 Morning Guide</button>
         </div>
-        <div class="intel-stat">
-          <small>Electors</small>
-          <strong class="tabular">${politics.available ? `${politics.electorsForEldar} / ${politics.electorsTotal}` : 'No Data'}</strong>
-        </div>
-        <div class="intel-stat">
-          <small>Trade Routes</small>
-          <strong class="tabular">${economics.available ? `${economics.activeRouteCount} Open · ${economics.disruptedRouteCount} Disrupted` : 'No Data'}</strong>
+
+        <div class="artisan-court-guidance-row" role="group" aria-label="Advisory Guidance Level">
+          <span class="artisan-court-guidance-lbl">Guidance:</span>
+          <div class="artisan-court-guidance-btns">
+            ${['guided', 'standard', 'expert'].map(lvl => `
+              <button type="button" class="cmd-btn ${guidanceLevel === lvl ? 'gold' : ''}" data-action="set-guidance-level" data-level="${lvl}">
+                ${lvl.charAt(0).toUpperCase() + lvl.slice(1)}
+              </button>
+            `).join('')}
+          </div>
         </div>
       </div>
 
-      <div class="intel-section-actions" role="group" aria-label="Sovereign Court Actions" style="justify-content:space-between;flex-wrap:wrap">
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="cmd-btn gold" data-action="open-war-council">War Council</button>
-          <button type="button" class="cmd-btn" data-action="open-writ-drafter">Draft Writ</button>
-          <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="diplomacy">Electors →</button>
-          <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="military">Black Banner →</button>
-          <button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="trade">Trade →</button>
-          <button type="button" class="cmd-btn" data-action="tutorial-resume" title="Reopen the interactive Morning Ledger guide">Morning Guide</button>
-        </div>
-        <div style="display:flex;align-items:center;gap:4px;font-size:11px" role="group" aria-label="Advisory Guidance Level">
-          <span style="color:var(--ink-muted)">Guidance:</span>
-          ${['guided', 'standard', 'expert'].map(lvl => `
-            <button type="button" class="cmd-btn ${guidanceLevel === lvl ? 'gold' : ''}" style="padding:2px 7px;font-size:10.5px" data-action="set-guidance-level" data-level="${lvl}">
-              ${lvl.charAt(0).toUpperCase() + lvl.slice(1)}
-            </button>
-          `).join('')}
-        </div>
-      </div>
+      ${(() => {
+        const ctxBar = selectContextualActionBar(sim, s.logistics?.playerParty?.locationId);
+        const dayNum = Math.max(1, (s.meta?.totalDaysElapsed || 0) + 1);
+        const guidedDay = dayNum <= 7 ? getGuidedFirstWeekBriefing(dayNum) : null;
+        return `
+          <div class="drawer-section" data-testid="contextual-action-bar" style="padding:8px 10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
+              <strong style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold)">Priority Context Bar</strong>
+              <span class="intel-meta-inline">Top 3 Crisis Actions</span>
+            </div>
+            <div class="action-row" style="margin:0;gap:5px;flex-wrap:wrap">
+              ${ctxBar.recommended.map(item => `
+                <button type="button" class="cmd-btn ${item.urgency === 'high' ? 'gold' : ''}" style="font-size:11px;padding:4px 8px" data-action="open-drawer" data-drawer="${esc(item.drawer)}" title="${esc(item.reason)}">${esc(item.label)} →</button>
+              `).join('')}
+            </div>
+            ${guidedDay && guidanceLevel !== 'expert' ? `
+              <div data-testid="guided-first-week-briefing" style="margin-top:7px;padding:6px 8px;background:#16100b;border-left:2px solid var(--gold);font-size:11px;line-height:1.4">
+                <strong style="color:var(--gold-bright)">${esc(guidedDay.title)}</strong> · <em>${esc(guidedDay.advisorName)}</em>
+                <div style="color:#ded3bd;margin-top:2px">${esc(guidedDay.brief)}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      })()}
+
+      ${(() => {
+        const ctxBar = selectContextualActionBar(sim, s.logistics?.playerParty?.locationId);
+        const dayNum = Math.max(1, (s.meta?.totalDaysElapsed || 0) + 1);
+        const guidedDay = dayNum <= 7 ? getGuidedFirstWeekBriefing(dayNum) : null;
+        return `
+          <div class="drawer-section" data-testid="contextual-action-bar" style="padding:8px 10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
+              <strong style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold)">Priority Context Bar</strong>
+              <span class="intel-meta-inline">Top 3 Crisis Actions</span>
+            </div>
+            <div class="action-row" style="margin:0;gap:5px;flex-wrap:wrap">
+              ${ctxBar.recommended.map(item => `
+                <button type="button" class="cmd-btn ${item.urgency === 'high' ? 'gold' : ''}" style="font-size:11px;padding:4px 8px" data-action="open-drawer" data-drawer="${esc(item.drawer)}" title="${esc(item.reason)}">${esc(item.label)} →</button>
+              `).join('')}
+            </div>
+            ${guidedDay && guidanceLevel !== 'expert' ? `
+              <div data-testid="guided-first-week-briefing" style="margin-top:7px;padding:6px 8px;background:#16100b;border-left:2px solid var(--gold);font-size:11px;line-height:1.4">
+                <strong style="color:var(--gold-bright)">${esc(guidedDay.title)}</strong> · <em>${esc(guidedDay.advisorName)}</em>
+                <div style="color:#ded3bd;margin-top:2px">${esc(guidedDay.brief)}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      })()}
+
+      ${(() => {
+        const ctxBar = selectContextualActionBar(sim, s.logistics?.playerParty?.locationId);
+        const dayNum = Math.max(1, (s.meta?.totalDaysElapsed || 0) + 1);
+        const guidedDay = dayNum <= 7 ? getGuidedFirstWeekBriefing(dayNum) : null;
+        return `
+          <div class="drawer-section" data-testid="contextual-action-bar" style="padding:8px 10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
+              <strong style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold)">Priority Context Bar</strong>
+              <span class="intel-meta-inline">Top 3 Crisis Actions</span>
+            </div>
+            <div class="action-row" style="margin:0;gap:5px;flex-wrap:wrap">
+              ${ctxBar.recommended.map(item => `
+                <button type="button" class="cmd-btn ${item.urgency === 'high' ? 'gold' : ''}" style="font-size:11px;padding:4px 8px" data-action="open-drawer" data-drawer="${esc(item.drawer)}" title="${esc(item.reason)}">${esc(item.label)} →</button>
+              `).join('')}
+            </div>
+            ${guidedDay && guidanceLevel !== 'expert' ? `
+              <div data-testid="guided-first-week-briefing" style="margin-top:7px;padding:6px 8px;background:#16100b;border-left:2px solid var(--gold);font-size:11px;line-height:1.4">
+                <strong style="color:var(--gold-bright)">${esc(guidedDay.title)}</strong> · <em>${esc(guidedDay.advisorName)}</em>
+                <div style="color:#ded3bd;margin-top:2px">${esc(guidedDay.brief)}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      })()}
+
+      ${(() => {
+        const ctxBar = selectContextualActionBar(sim, s.logistics?.playerParty?.locationId);
+        const dayNum = Math.max(1, (s.meta?.totalDaysElapsed || 0) + 1);
+        const guidedDay = dayNum <= 7 ? getGuidedFirstWeekBriefing(dayNum) : null;
+        return `
+          <div class="drawer-section" data-testid="contextual-action-bar" style="padding:8px 10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
+              <strong style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold)">Priority Context Bar</strong>
+              <span class="intel-meta-inline">Top 3 Crisis Actions</span>
+            </div>
+            <div class="action-row" style="margin:0;gap:5px;flex-wrap:wrap">
+              ${ctxBar.recommended.map(item => `
+                <button type="button" class="cmd-btn ${item.urgency === 'high' ? 'gold' : ''}" style="font-size:11px;padding:4px 8px" data-action="open-drawer" data-drawer="${esc(item.drawer)}" title="${esc(item.reason)}">${esc(item.label)} →</button>
+              `).join('')}
+            </div>
+            ${guidedDay && guidanceLevel !== 'expert' ? `
+              <div data-testid="guided-first-week-briefing" style="margin-top:7px;padding:6px 8px;background:#16100b;border-left:2px solid var(--gold);font-size:11px;line-height:1.4">
+                <strong style="color:var(--gold-bright)">${esc(guidedDay.title)}</strong> · <em>${esc(guidedDay.advisorName)}</em>
+                <div style="color:#ded3bd;margin-top:2px">${esc(guidedDay.brief)}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      })()}
+
+      ${(() => {
+        const ctxBar = selectContextualActionBar(sim, s.logistics?.playerParty?.locationId);
+        const dayNum = Math.max(1, (s.meta?.totalDaysElapsed || 0) + 1);
+        const guidedDay = dayNum <= 7 ? getGuidedFirstWeekBriefing(dayNum) : null;
+        return `
+          <div class="drawer-section" data-testid="contextual-action-bar" style="padding:8px 10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
+              <strong style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold)">Priority Context Bar</strong>
+              <span class="intel-meta-inline">Top 3 Crisis Actions</span>
+            </div>
+            <div class="action-row" style="margin:0;gap:5px;flex-wrap:wrap">
+              ${ctxBar.recommended.map(item => `
+                <button type="button" class="cmd-btn ${item.urgency === 'high' ? 'gold' : ''}" style="font-size:11px;padding:4px 8px" data-action="open-drawer" data-drawer="${esc(item.drawer)}" title="${esc(item.reason)}">${esc(item.label)} →</button>
+              `).join('')}
+            </div>
+            ${guidedDay && guidanceLevel !== 'expert' ? `
+              <div data-testid="guided-first-week-briefing" style="margin-top:7px;padding:6px 8px;background:#16100b;border-left:2px solid var(--gold);font-size:11px;line-height:1.4">
+                <strong style="color:var(--gold-bright)">${esc(guidedDay.title)}</strong> · <em>${esc(guidedDay.advisorName)}</em>
+                <div style="color:#ded3bd;margin-top:2px">${esc(guidedDay.brief)}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      })()}
+
+      ${(() => {
+        const ctxBar = selectContextualActionBar(sim, s.logistics?.playerParty?.locationId);
+        const dayNum = Math.max(1, (s.meta?.totalDaysElapsed || 0) + 1);
+        const guidedDay = dayNum <= 7 ? getGuidedFirstWeekBriefing(dayNum) : null;
+        return `
+          <div class="drawer-section" data-testid="contextual-action-bar" style="padding:8px 10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
+              <strong style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold)">Priority Context Bar</strong>
+              <span class="intel-meta-inline">Top 3 Crisis Actions</span>
+            </div>
+            <div class="action-row" style="margin:0;gap:5px;flex-wrap:wrap">
+              ${ctxBar.recommended.map(item => `
+                <button type="button" class="cmd-btn ${item.urgency === 'high' ? 'gold' : ''}" style="font-size:11px;padding:4px 8px" data-action="open-drawer" data-drawer="${esc(item.drawer)}" title="${esc(item.reason)}">${esc(item.label)} →</button>
+              `).join('')}
+            </div>
+            ${guidedDay && guidanceLevel !== 'expert' ? `
+              <div data-testid="guided-first-week-briefing" style="margin-top:7px;padding:6px 8px;background:#16100b;border-left:2px solid var(--gold);font-size:11px;line-height:1.4">
+                <strong style="color:var(--gold-bright)">${esc(guidedDay.title)}</strong> · <em>${esc(guidedDay.advisorName)}</em>
+                <div style="color:#ded3bd;margin-top:2px">${esc(guidedDay.brief)}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      })()}
+
+      ${(() => {
+        const ctxBar = selectContextualActionBar(sim, s.logistics?.playerParty?.locationId);
+        const dayNum = Math.max(1, (s.meta?.totalDaysElapsed || 0) + 1);
+        const guidedDay = dayNum <= 7 ? getGuidedFirstWeekBriefing(dayNum) : null;
+        return `
+          <div class="drawer-section" data-testid="contextual-action-bar" style="padding:8px 10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
+              <strong style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold)">Priority Context Bar</strong>
+              <span class="intel-meta-inline">Top 3 Crisis Actions</span>
+            </div>
+            <div class="action-row" style="margin:0;gap:5px;flex-wrap:wrap">
+              ${ctxBar.recommended.map(item => `
+                <button type="button" class="cmd-btn ${item.urgency === 'high' ? 'gold' : ''}" style="font-size:11px;padding:4px 8px" data-action="open-drawer" data-drawer="${esc(item.drawer)}" title="${esc(item.reason)}">${esc(item.label)} →</button>
+              `).join('')}
+            </div>
+            ${guidedDay && guidanceLevel !== 'expert' ? `
+              <div data-testid="guided-first-week-briefing" style="margin-top:7px;padding:6px 8px;background:#16100b;border-left:2px solid var(--gold);font-size:11px;line-height:1.4">
+                <strong style="color:var(--gold-bright)">${esc(guidedDay.title)}</strong> · <em>${esc(guidedDay.advisorName)}</em>
+                <div style="color:#ded3bd;margin-top:2px">${esc(guidedDay.brief)}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      })()}
+
+      ${(() => {
+        const ctxBar = selectContextualActionBar(sim, s.logistics?.playerParty?.locationId);
+        const dayNum = Math.max(1, (s.meta?.totalDaysElapsed || 0) + 1);
+        const guidedDay = dayNum <= 7 ? getGuidedFirstWeekBriefing(dayNum) : null;
+        return `
+          <div class="drawer-section" data-testid="contextual-action-bar" style="padding:8px 10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
+              <strong style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold)">Priority Context Bar</strong>
+              <span class="intel-meta-inline">Top 3 Crisis Actions</span>
+            </div>
+            <div class="action-row" style="margin:0;gap:5px;flex-wrap:wrap">
+              ${ctxBar.recommended.map(item => `
+                <button type="button" class="cmd-btn ${item.urgency === 'high' ? 'gold' : ''}" style="font-size:11px;padding:4px 8px" data-action="open-drawer" data-drawer="${esc(item.drawer)}" title="${esc(item.reason)}">${esc(item.label)} →</button>
+              `).join('')}
+            </div>
+            ${guidedDay && guidanceLevel !== 'expert' ? `
+              <div data-testid="guided-first-week-briefing" style="margin-top:7px;padding:6px 8px;background:#16100b;border-left:2px solid var(--gold);font-size:11px;line-height:1.4">
+                <strong style="color:var(--gold-bright)">${esc(guidedDay.title)}</strong> · <em>${esc(guidedDay.advisorName)}</em>
+                <div style="color:#ded3bd;margin-top:2px">${esc(guidedDay.brief)}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      })()}
+
+      ${(() => {
+        const ctxBar = selectContextualActionBar(sim, s.logistics?.playerParty?.locationId);
+        const dayNum = Math.max(1, (s.meta?.totalDaysElapsed || 0) + 1);
+        const guidedDay = dayNum <= 7 ? getGuidedFirstWeekBriefing(dayNum) : null;
+        return `
+          <div class="drawer-section" data-testid="contextual-action-bar" style="padding:8px 10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
+              <strong style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold)">Priority Context Bar</strong>
+              <span class="intel-meta-inline">Top 3 Crisis Actions</span>
+            </div>
+            <div class="action-row" style="margin:0;gap:5px;flex-wrap:wrap">
+              ${ctxBar.recommended.map(item => `
+                <button type="button" class="cmd-btn ${item.urgency === 'high' ? 'gold' : ''}" style="font-size:11px;padding:4px 8px" data-action="open-drawer" data-drawer="${esc(item.drawer)}" title="${esc(item.reason)}">${esc(item.label)} →</button>
+              `).join('')}
+            </div>
+            ${guidedDay && guidanceLevel !== 'expert' ? `
+              <div data-testid="guided-first-week-briefing" style="margin-top:7px;padding:6px 8px;background:#16100b;border-left:2px solid var(--gold);font-size:11px;line-height:1.4">
+                <strong style="color:var(--gold-bright)">${esc(guidedDay.title)}</strong> · <em>${esc(guidedDay.advisorName)}</em>
+                <div style="color:#ded3bd;margin-top:2px">${esc(guidedDay.brief)}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      })()}
 
       ${(() => {
         const ctxBar = selectContextualActionBar(sim, s.logistics?.playerParty?.locationId);

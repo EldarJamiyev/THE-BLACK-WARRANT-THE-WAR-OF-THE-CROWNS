@@ -142,3 +142,37 @@ A future validator or editorial test should be able to detect:
 - a finished chapter with multiple controlling viewpoints.
 
 Automated checks can prove structure, references and declared data invariants. They cannot prove emotional impact, literary originality or a character's depth. Those require a scene-level human editorial review with citations to the actual manuscript.
+
+
+---
+
+## 8. Runtime Knowledge-Boundary & Courier Enforcement Contract (Post-Audit Update)
+
+Following a full forensic audit of the live dialogue and realm simulation (`game/gemini-bridge.js`, `game/living-realm.js`, `game/npc-brain.js`, verified by `tests/cassian-knowledge-boundaries.test.mjs`), the following strict technical and literary contracts now bind both live LLM prompts and deterministic offline dialogue synthesis:
+
+### 8.1 Cassian Confidential-Inquiry Gating (`game/living-realm.js` & `game/gemini-bridge.js`)
+
+1. **Initial Campaign Day 1 Holder Set:**
+   - `createInitialCassianInquiryState()` authorizes **only** `['cassian_garamov', 'severic_nhal']` on Campaign Day 1 · 06:00.
+   - `eldar_garamov` is explicitly **excluded** from initial `authorizedSecretHolders` and may never receive the confidential Cassian dossier until physical campaign investigation earns corroborated proof.
+2. **Zero Character-ID or Keyword Bypasses:**
+   - Dialogue prompt builders (`buildDialogueSystemPrompt()`, `buildDialogueContextPacket()`) must **never** grant `cassianInquirySummary` by hardcoded character ID (`odran_voss`, `aliya_jamiyeva`, `serella_garamov`) or by fuzzy string matching (`knownSecretsText.includes('cassian')`).
+   - Every non-originator speaker receives `cassianInquirySummary: null` unless one of three verifiable runtime conditions holds:
+     - the speaker is explicitly recorded in `authorizedSecretHolders` after verified evidentiary acquisition (`verified === true`, `confidence >= 0.72`),
+     - the speaker holds an explicit epistemic secret record (`secret_cassian_veiled` or `secret_cassian_proved_*`), or
+     - formal public High Court exposure has explicitly lifted secrecy (`secretProtected === false`).
+3. **Two-Source Corroboration Rule (`evaluateCassianEvidence()`):**
+   - Unverified single-source rumours (`verified: false` or confidence `< 0.72`) never authorize any household member—not even Odran Voss or Eldar Garamov—to access confidential inquiry summaries.
+   - Only when verified evidence from a specific provenance (for example, `Odran Voss Counter-Watch`) enters the state does that verified collector gain scoped holder access; Eldar Garamov gains authorized dossier visibility only when **at least two distinct verified evidence kinds** satisfy the corroboration threshold (or when explicit authorized transfer/confession occurs).
+4. **Private Household Judgment & Severic Nhal Restraint:**
+   - When Eldar resolves Cassian's case via **private household judgment** (`stage === 'judged'` with `secretProtected === true`), unauthorized third parties (such as Aliya, Serella if not explicitly admitted, or external envoys) continue receiving `cassianInquirySummary: null`—preventing sealed domestic accountability from leaking across the court.
+   - In both live context packets and offline dialogue (`synthesizeOfflineDialogue()`), **Master Severic Nhal** receives only his restricted commercial-leverage framing and **never** discloses `4,200 SM` or Cassian's Valedorn promissory notes unprompted to Eldar before Eldar has acquired debt-ledger proof, initiated confrontation, or opened public proceedings (`compelledByDebtSM` remains `null` until proved).
+
+### 8.2 Day 1 · 06:00 Physical Courier Propagation Rule (`game/npc-brain.js` & `game/living-realm.js`)
+
+1. **Valedorn-Local Confirmation Only at Dawn Watch:**
+   - At **Campaign Day 1 · Late Autumn · 06:00**, only characters physically located inside **Valedorn** (`valedorn` / `valedorn_city`) initialize with confirmed episodic memory of **King Aldric III's** death.
+2. **Non-Valedorn Courier Wait State:**
+   - Characters at **Blackthorne Keep** (Eldar, Aliya, Serella, Cassian, Cedric, Odran, Lucien, Kael, Aldwin, Vane), **Rimegard** (King Rovan III), **Aurevannis** (Darius Varkhan), and all other non-Valedorn seats initialize with grounded late-autumn readiness memories awaiting physical couriers over mountain passes and river roads—never instantaneous Dawn Watch news of Aldric III's death.
+3. **Consistency Across Offline, Live, and Manuscript Registers:**
+   - Chapter 03 (`03-eldar-the-weight-of-the-black-stone.md`), Chapter 04 (`04-cassian-the-price-of-a-secret.md`), the four Eldar companion scenes, and the live runtime state now enforce the exact same Day 1 epistemic horizon—guaranteeing that dialogue, dossiers, chronicles, and automated regression tests (`tests/cassian-knowledge-boundaries.test.mjs`) speak with a single, airtight voice.

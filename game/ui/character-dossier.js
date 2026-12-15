@@ -69,13 +69,23 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
 
   const canGoBack = Boolean(navMeta.canGoBack);
   const orgBanner = getCharacterOrganizationBanner(dossier.id);
+  const campaignDay = (sim?.state?.meta?.totalDaysElapsed || 0) + 1;
+  const memoryPlates = [
+    { img: 'assets/art/locations/blackthorne-keep.jpg', caption: 'Blackthorne Keep · Night’s Crown' },
+    { img: 'assets/art/locations/rimegard.jpg', caption: 'Rimegard Citadel · Northern Pass' },
+    { img: 'assets/art/factions/black-banner.jpg', caption: 'The Black Banner Sworn Cadre' },
+    { img: 'assets/art/locations/garamov-domain.jpg', caption: '565 km Surveyed Frontier' }
+  ];
 
   return `
     <div class="dossier-modal artisan-book-dossier artisan-oak-frame" role="dialog" aria-label="Character Dossier: ${esc(dossier.name)}" data-testid="character-dossier-modal">
       <div class="artisan-book-topbar">
-        <div class="artisan-book-topbar-title">
-          <strong>SOVEREIGN ARCHIVE · CHARACTER DOSSIER · ${esc(dossier.name.toUpperCase())}</strong>
-          <small>${esc(dossier.polityName)} · ${esc(dossier.locationName)} · Campaign Day ${(sim?.state?.meta?.totalDaysElapsed || 0) + 1}</small>
+        <div class="artisan-book-topbar-brand">
+          <img class="artisan-book-topbar-crest" src="./assets/banners/thumb/${esc(dossier.polityId || 'garamov_domain')}.webp" alt="" onerror="this.style.display='none'">
+          <div class="artisan-book-topbar-title">
+            <strong>SOVEREIGN ARCHIVE · CHARACTER DOSSIER · ${esc(dossier.name.toUpperCase())}</strong>
+            <small>${esc(dossier.polityName)} · ${esc(dossier.locationName)} · Campaign Day ${campaignDay}</small>
+          </div>
         </div>
         <div class="dossier-header-actions">
           ${canGoBack ? '<button type="button" class="cmd-btn" data-action="nav-back">← Back</button>' : ''}
@@ -84,38 +94,47 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
           ${dossier.id !== 'eldar_garamov' ? `<button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="intrigue">Cipher Desk</button>` : ''}
           ${dossier.locationId ? `<button type="button" class="cmd-btn" data-action="focus-location" data-id="${esc(dossier.locationId)}">Locate on Atlas</button>` : ''}
           <button type="button" class="cmd-btn" data-action="open-chronicle-character" data-id="${esc(dossier.id)}">Chronicle Mentions</button>
-          <button type="button" class="cmd-btn" data-action="close-modal" aria-label="Close dossier">Close [Esc]</button>
+          <button type="button" class="cmd-btn danger" data-action="close-modal" aria-label="Close dossier">Close Dossier [Esc]</button>
         </div>
       </div>
 
       <div class="artisan-book-cover">
-        <div class="dossier-header artisan-book-hero">
-          <div class="dossier-identity">
-            <div class="dossier-portrait-wrap artisan-book-portrait">
-              ${getCharacterPortraitMarkup(dossier.character, 'dossier-portrait-img')}
-            </div>
-            <div style="min-width:0;flex:1">
-              <div class="dossier-kicker">
-                <button type="button" class="intel-link" data-action="focus-polity" data-id="${esc(dossier.polityId || 'garamov_domain')}">${esc(dossier.polityName)}</button>
-                <span aria-hidden="true">·</span>
-                ${dossier.locationId
-                  ? `<button type="button" class="intel-link" data-action="focus-location" data-id="${esc(dossier.locationId)}">${esc(dossier.locationName)}</button>`
-                  : esc(dossier.locationName)}
-                ${dossier.leverageScore != null ? `<span aria-hidden="true">·</span><span class="tabular">Political Leverage ${dossier.leverageScore}%</span>` : ''}
-              </div>
-              <h2 class="dossier-name">${esc(dossier.name.toUpperCase())}</h2>
-              <div class="dossier-title">${esc(dossier.title)}</div>
-              <div class="dossier-heraldry-row">
-                ${renderHeraldicBannerHTML(dossier.polityId || 'garamov_domain', { size: 'sm' })}
-                ${orgBanner ? renderHeraldicBannerHTML(orgBanner.id, { size: 'sm' }) : ''}
-                <span class="artisan-wax-seal artisan-wax-seal--lg" title="Authenticated House Garamov Archival Seal" aria-hidden="true">♛</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <span class="artisan-book-clasp tl" aria-hidden="true"></span>
+        <span class="artisan-book-clasp tr" aria-hidden="true"></span>
+        <span class="artisan-book-clasp bl" aria-hidden="true"></span>
+        <span class="artisan-book-clasp br" aria-hidden="true"></span>
 
         <div class="dossier-grid artisan-book-spread">
           <section class="dossier-col artisan-book-page-left artisan-vellum-sheet">
+            <div class="dossier-header artisan-book-hero">
+              <div class="dossier-identity">
+                <div class="dossier-portrait-wrap artisan-book-portrait">
+                  ${getCharacterPortraitMarkup(dossier.character, 'dossier-portrait-img')}
+                </div>
+                <div style="min-width:0;flex:1">
+                  <div class="dossier-kicker">
+                    <button type="button" class="intel-link" data-action="focus-polity" data-id="${esc(dossier.polityId || 'garamov_domain')}">${esc(dossier.polityName)}</button>
+                    <span aria-hidden="true">·</span>
+                    ${dossier.locationId
+                      ? `<button type="button" class="intel-link" data-action="focus-location" data-id="${esc(dossier.locationId)}">${esc(dossier.locationName)}</button>`
+                      : esc(dossier.locationName)}
+                  </div>
+                  <h2 class="dossier-name">${esc(dossier.name.toUpperCase())}</h2>
+                  <div class="dossier-title">${esc(dossier.title)}</div>
+                  <div class="dossier-heraldry-row">
+                    ${renderHeraldicBannerHTML(dossier.polityId || 'garamov_domain', { size: 'sm' })}
+                    ${orgBanner ? renderHeraldicBannerHTML(orgBanner.id, { size: 'sm' }) : ''}
+                    ${dossier.leverageScore != null ? `<span class="artisan-book-leverage-badge tabular">Leverage ${dossier.leverageScore}%</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="artisan-book-hero-ribbon">
+                <span>Seat: <strong>${esc(dossier.locationName)}</strong></span>
+                <span>Polity: <strong>${esc(dossier.polityName)}</strong></span>
+                <span>Day <strong>${campaignDay}</strong></span>
+              </div>
+            </div>
+
             <div class="dossier-section" data-dossier-section="biography-personality">
               <h3 class="artisan-book-ribbon">I. Biography &amp; Personality</h3>
               <p class="dossier-prose artisan-dropcap">${esc(dossier.storySections?.biography?.summary || dossier.summary || 'No extended biographical entry is archived for this figure yet.')}</p>
@@ -532,41 +551,42 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
           </div>
         </section>
 
-          <section class="dossier-col artisan-book-page-right">
-            <div class="dossier-section artisan-book-dark-card" data-dossier-section="secrets-intelligence">
-              <h3 class="artisan-book-ribbon dark">II. Secrets &amp; Intelligence (Epistemic Separation)</h3>
-            <p class="intel-note">Strictly distinguishes verified knowledge from subjective convictions and unconfirmed rumors held by ${esc(dossier.name)}.</p>
+          <section class="dossier-col artisan-book-page-right artisan-vellum-sheet">
+            <div class="dossier-section artisan-epistemic-vellum-section" data-dossier-section="secrets-intelligence">
+              <h3 class="artisan-book-ribbon">II. Secrets &amp; Intelligence (Epistemic Separation)</h3>
+              <p class="intel-note">Strictly distinguishes verified knowledge from subjective convictions and unconfirmed rumors held by ${esc(dossier.name)}.</p>
 
-            <div class="epistemic-group">
-              <div class="epistemic-heading confirmed">Established Facts</div>
-              ${Array.isArray(dossier.epistemic.establishedFacts) ? dossier.epistemic.establishedFacts.map(f => `
-                <div class="intel-row-item">
-                  <div class="intel-row-sub" style="color:var(--ink)">${esc(f.summary)}</div>
-                  <div class="intel-meta-line tabular">Day ${f.day} · ${esc(f.source)} · Confidence ${f.confidence}%</div>
-                </div>
-              `).join('') : `<div class="intel-empty">${esc(dossier.epistemic.establishedFacts.reason)}</div>`}
-            </div>
+              <div class="epistemic-group artisan-epistemic-sealed-card">
+                <span class="artisan-wax-seal artisan-wax-seal--lg artisan-facts-wax-seal" title="Verified Chancery Record" aria-hidden="true">♛</span>
+                <div class="epistemic-heading confirmed">Established Facts</div>
+                ${Array.isArray(dossier.epistemic.establishedFacts) ? dossier.epistemic.establishedFacts.map(f => `
+                  <div class="intel-row-item">
+                    <div class="intel-row-sub">${esc(f.summary)}</div>
+                    <div class="intel-meta-line tabular">Day ${f.day} · ${esc(f.source)} · Confidence ${f.confidence}%</div>
+                  </div>
+                `).join('') : `<div class="intel-empty">${esc(dossier.epistemic.establishedFacts.reason)}</div>`}
+              </div>
 
-            <div class="epistemic-group">
-              <div class="epistemic-heading belief">Character Beliefs</div>
-              ${Array.isArray(dossier.epistemic.characterBeliefs) ? dossier.epistemic.characterBeliefs.map(b => `
-                <div class="intel-row-item">
-                  <div class="intel-row-sub" style="color:var(--ink)">${esc(b.summary)}</div>
-                  <div class="intel-meta-line">${esc(b.basis)}</div>
-                </div>
-              `).join('') : `<div class="intel-empty">${esc(dossier.epistemic.characterBeliefs.reason)}</div>`}
-            </div>
+              <div class="epistemic-group artisan-epistemic-vellum-card">
+                <div class="epistemic-heading belief">Character Beliefs</div>
+                ${Array.isArray(dossier.epistemic.characterBeliefs) ? dossier.epistemic.characterBeliefs.map(b => `
+                  <div class="intel-row-item">
+                    <div class="intel-row-sub">${esc(b.summary)}</div>
+                    <div class="intel-meta-line">${esc(b.basis)}</div>
+                  </div>
+                `).join('') : `<div class="intel-empty">${esc(dossier.epistemic.characterBeliefs.reason)}</div>`}
+              </div>
 
-            <div class="epistemic-group">
-              <div class="epistemic-heading rumor">Rumors / Unverified Intelligence</div>
-              ${Array.isArray(dossier.epistemic.rumors) ? dossier.epistemic.rumors.map(r => `
-                <div class="intel-row-item">
-                  <div class="intel-row-sub" style="color:var(--ink)">${esc(r.summary)}</div>
-                  <div class="intel-meta-line tabular">Day ${r.day} · ${esc(r.source)} · Unverified (${r.confidence}%)</div>
-                </div>
-              `).join('') : `<div class="intel-empty">${esc(dossier.epistemic.rumors.reason)}</div>`}
+              <div class="epistemic-group artisan-epistemic-vellum-card">
+                <div class="epistemic-heading rumor">Rumors / Unverified Intelligence</div>
+                ${Array.isArray(dossier.epistemic.rumors) ? dossier.epistemic.rumors.map(r => `
+                  <div class="intel-row-item">
+                    <div class="intel-row-sub">${esc(r.summary)}</div>
+                    <div class="intel-meta-line tabular">Day ${r.day} · ${esc(r.source)} · Unverified (${r.confidence}%)</div>
+                  </div>
+                `).join('') : `<div class="intel-empty">${esc(dossier.epistemic.rumors.reason)}</div>`}
+              </div>
             </div>
-          </div>
 
           ${(() => {
             const provLedger = getVisibleProvenanceLedger(sim?.state, dossier.id);
@@ -615,11 +635,19 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
           })()}
 
           <div class="dossier-section" data-dossier-section="personal-chronicle" data-testid="dossier-personal-chronicle">
-            <h3>5. Personal Chronicle &amp; Story Cards (${dossier.matchedCards.length})</h3>
+            <h3 class="artisan-book-ribbon">5. Personal Chronicle &amp; Story Cards (${dossier.matchedCards.length})</h3>
             <div class="intel-subhead">Long-Term Salient Memories</div>
+            <div class="artisan-memory-plates-strip" aria-label="Illustrated archival plates">
+              ${memoryPlates.map(mp => `
+                <figure class="artisan-memory-plate">
+                  <img src="${esc(formatArtUrl(mp.img))}" alt="${esc(mp.caption)}" loading="lazy" referrerPolicy="no-referrer">
+                  <figcaption>${esc(mp.caption)}</figcaption>
+                </figure>
+              `).join('')}
+            </div>
             ${Array.isArray(dossier.memories.semantic) ? dossier.memories.semantic.map(m => `
               <div class="intel-row-item">
-                <div class="intel-row-sub" style="color:var(--gold-bright)">◆ ${esc(m.summary)}</div>
+                <div class="intel-row-sub">◆ ${esc(m.summary)}</div>
                 ${m.day ? `<div class="intel-meta-line tabular">Day ${m.day} · Salience ${m.salience ?? '—'}</div>` : ''}
               </div>
             `).join('') : `<div class="intel-empty">${esc(dossier.memories.semantic.reason)}</div>`}
@@ -643,12 +671,15 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
       </div>
       </div>
       <footer class="artisan-book-footer">
-        <span>HOUSE GARAMOV ARCHIVAL LEDGER · SEALED BY THE BLACK WARRANT</span>
+        <div class="artisan-book-footer-brand">
+          <span class="artisan-wax-seal" aria-hidden="true">♛</span>
+          <span>HOUSE GARAMOV ARCHIVAL LEDGER · SEALED BY THE BLACK WARRANT</span>
+        </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="cmd-btn" data-action="export-annals-html">Export Chronicle</button>
           <button type="button" class="cmd-btn" data-action="export-war-record-md">War Record (.md)</button>
           <button type="button" class="cmd-btn gold" data-action="export-war-record-pdf">War Record (.pdf)</button>
-          <button type="button" class="cmd-btn" data-action="close-modal">Close Ledger</button>
+          <button type="button" class="cmd-btn danger" data-action="close-modal">Close Ledger (Esc)</button>
         </div>
       </footer>
     </div>

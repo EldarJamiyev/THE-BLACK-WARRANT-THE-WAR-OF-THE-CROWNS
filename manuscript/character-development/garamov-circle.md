@@ -179,3 +179,29 @@ Do not fabricate a Banner betrayal to create internal conflict. Honest disagreem
 ## Required outcome
 
 The Garamov circle must read as a family and brotherhood of distinct people who share history but not identical minds. Every major relationship needs its own language, memories, boundaries and consequences. Their loyalty should be meaningful because it is chosen and tested through ordinary conduct, not because every character is written to admire Eldar.
+
+
+---
+
+## 7. Synchronized Post-Chapter 04 House Garamov Architecture (Cassian & Eldar Updates)
+
+With the completion of **Chapter 04 (`04-cassian-the-price-of-a-secret.md`)**, the four new **Eldar Garamov** emotional companion scenes (`eldar-the-quiet-winter-table.md`, `eldar-the-brothers-who-walked-away.md`, `eldar-the-ledger-of-restitution.md`, `eldar-hearth-before-dawn.md`), and the political legacy treatise (`docs/ELDAR_GARAMOV_POLITICAL_LEGACY.md`), the Garamov inner circle now operates on four fully dramatized, mutually synchronized viewpoint tracks (**Aliya**, **Serella**, **Eldar**, and **Cassian**) converging on **Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)**.
+
+### 7.1 Cassian Garamov — Completed Pre-Campaign Psychology & Kinship Reality
+
+Chapter 04 establishes Cassian's lived interiority across five interlocking anchors that all future scenes, campaign dilemmas, and dialogue packets must honour:
+1. **Verified Kinship & Authentic Early Affection:** Cassian is **Eldar and Serella's cousin**—never Eldar's brother—whose remembered boyhood warmth at Uncle Roderan and Aunt Elira's winter table (the chipped pewter salt-cellar, split roasted apples, and five-week bedside vigil during Aunt Elira's lung fever) is wholly genuine. He was never born treacherous.
+2. **Demonstrated Commercial Intelligence Without Structural Authority:** Cassian's July council analysis exposing **Factor Merrin's** Blackfen clearing-house liquidity crisis saves Blackthorne Keep twelve thousand Silver Marks and helps protect the **1,900-tonne** autumn winter grain reserve. His tragedy is not incompetence; it is possessing genuine social and commercial acumen while standing outside every formal key of continuity (**Aliya's** civil-only **Standing Regency Writ**, **Cedric's** military-only **Command Continuity Charter**, **Serella's** **Dynastic Register**, and **Odran's** Counter-Watch).
+3. **The Exact Mechanics of Coercive Leverage (`4,200 SM`):** Cassian's compromise originates in a prideful, unexamined Valedorn joint-and-several surety clause (**4,200 SM**—equal to 84% of the Domain's **+5,000 SM** annual net fiscal margin) bought cleanly at face value by **Master Severic Nhal**. When Cassian attempts to raise hard northern coin via his forty-two bales of highland wool through **Factor Hollen** of Rimegate, southern credit tightening ensures the debt functions as an ongoing visibility leash rather than an ordinary loan—without ever inventing an upper Veiled Court council or additional handlers.
+4. **Coordinated Cross-Chapter Friction Without Knowledge Leaks:**
+   - **With Serella:** Her archive alcove inquiry over a Goldmere carrier invoking Cassian's surname at Gate Four reflects pure archival caution and familial unease—strictly **zero proof** of Severic Nhal or the 4,200 SM debt.
+   - **With Aliya:** Her clean, ungrudging respect for Cassian's July commercial counsel and ordinary supper warmth—paired with **zero secret suspicion**—sharpens Cassian's private shame far more deeply than hostility could.
+   - **With Odran Voss:** Odran logs Gate Four linseed-oil cover stamps and Rimegate pedlar movements methodically without accusing Cassian or breaking Eldar's two-source corroborated proof standard.
+   - **With Eldar:** Eldar's unconditioned offer of private personal estate silver during the late-autumn wool squeeze exposes the exact gap between Eldar's quiet mercy and Cassian's prideful terror of shrinking in his cousin's eyes.
+5. **Unresolved Dawn-Watch Threshold:** At **Campaign Day 1 · 06:00**, Cassian has burned Nhal's thirty-day demand (touching the first **2,100 SM** presentation window) and left his reply sheet blank—neither absolved nor yet caught, facing looming accountability with **no guaranteed forgiveness**.
+
+### 7.2 Eldar Garamov's Emotional & Institutional Synchronization
+
+The expanded emotional chronicle (`the-making-of-the-unconquered.md`, Part II) and the four companion scenes establish concrete domestic touchstones that balance Eldar's immutable `100/100` peak-human canon (`ELDAR_GARAMOV_CANON.md`) with mortal, grounded weight:
+- Ordinary domestic evenings with **Roderan**, **Elira**, **Serella** (elder sister, four years senior), **Cassian** (cousin), and **Grandfather Vane** (strictly two lessons at ages 9 and 14; zero constitutional office).
+- Personal losses that never sour into cynicism: **Tavian Merrow's** goat-hide saddlebag (age 18), **Ilyan Sorell's** kept confidence (age 19), the departure of the boyhood **Lost Brotherhood** (**Merek Thorn, Dain Corven, Orric Fen**, age 21—strictly separate from the Black Banner), **Lord Corvin Garamov's** private dismissal (age 22), **Widow's Notch** recovery (age 24), the published age-26 winter-crossing review and unaccepted reconciliation, **Duchess Elira's** five-week lung fever and the **Unanswered Call** (age 27), **Greybridge** (declining **Ser Kael Draven's** wooded-gorge pursuit to hold the span against **Teren Vask** and **Miraq Dorr**, age 28), and equal domestic partnership with **Aliya Jamiyeva** (ages 31–32).

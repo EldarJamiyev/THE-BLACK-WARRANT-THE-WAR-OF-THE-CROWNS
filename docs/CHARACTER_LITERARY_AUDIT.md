@@ -94,8 +94,8 @@ Scored strictly on what is **actually demonstrated** in completed manuscript pro
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | **Aliya Jamiyeva** | 5 | 5 | 4 | 5 | 5 | 4 | 5 | 4 | 5 | 5 | **47/50** | Complete (`01-aliya`, 10,029 words) |
 | **Serella Garamov** | 5 | 5 | 5 | 5 | 5 | 4 | 5 | 4 | 5 | 4 | **47/50** | Complete (`02-serella`, 13,235 words) |
-| **Eldar Garamov** | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **50/50** | Complete (`03-eldar`, 15,591 words) |
-| **Cassian Garamov** | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 3 | 4 | 5 | **41/50** | Queued (`04-cassian`, >= 10,001 words) |
+| **Eldar Garamov** | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **50/50** | Complete (`03-eldar`, 15,591 words; + Part II chronicle & 4 companion scenes + Political Legacy treatise) |
+| **Cassian Garamov** | 5 | 4 | 4 | 5 | 5 | 5 | 4 | 5 | 5 | 5 | **47/50** | Complete (`04-cassian`, 15,724 words; runtime epistemic isolation & two-source gate verified) |
 | **Cedric Ravenshield** | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | **38/50** | Queued (`05-cedric`, >= 10,001 words) |
 | **Vane Garamov** | 4 | 4 | 4 | 5 | 5 | 4 | 3 | 3 | 4 | 4 | **40/50** | Dedicated Persistent NPC Spec (10/10) |
 | **Odran Voss** | 3 | 4 | 3 | 3 | 4 | 4 | 4 | 2 | 4 | 4 | **35/50** | Queued (`06-odran`, >= 10,001 words) |
@@ -105,7 +105,15 @@ Scored strictly on what is **actually demonstrated** in completed manuscript pro
 | **King Rovan III** | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 2 | 4 | 4 | **37/50** | Queued (`08-rovan`, Imperial Arc) |
 | **Queen Isolde Valemont** | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 2 | 4 | 4 | **36/50** | Queued (Valedorn Claimant Arc) |
 | **Emperor Darius Varkhan** | 3 | 4 | 3 | 3 | 4 | 4 | 4 | 3 | 4 | 4 | **36/50** | 3-Stage Customs Chain Live |
-| **Master Severic Nhal** | 3 | 4 | 2 | 3 | 4 | 4 | 4 | 2 | 4 | 5 | **35/50** | Queued (Veiled Court Antagonist Arc) |
+| **Master Severic Nhal** | 4 | 4 | 2 | 3 | 4 | 4 | 4 | 2 | 5 | 5 | **37/50** | Demonstrated in `04-cassian` + runtime 4,200 SM non-disclosure gate; dedicated chapter queued |
 
 > **Editorial Integrity Rule:** No chapter is registered in `manuscript/character-development/chapters/README.md` until written at full third-person-limited literary quality (`>= 10,001` words) and verified by `npm run validate:character-chapters`.
+
+## Peak-State Evolution Verification Record (Eldar & Cassian Deliverables)
+
+- **Runtime Knowledge-Boundary & Courier Fixes (`game/living-realm.js`, `game/gemini-bridge.js`, `game/npc-brain.js`, `tests/cassian-knowledge-boundaries.test.mjs`):** Removed Eldar from initial Day 1 `authorizedSecretHolders`, removed hardcoded character-ID and keyword bypasses, enforced strict two-source verified evidence gating (`evaluateCassianEvidence()`), sealed private household judgement when `secretProtected === true`, blocked unprompted `4,200 SM` disclosure by Severic Nhal, and restricted Day 1 · 06:00 confirmation of King Aldric III's death strictly to Valedorn-local characters.
+- **Workstream A — Eldar Garamov Emotional Journey (+24,208 net-new words):** Expanded `manuscript/eldar-garamov/the-making-of-the-unconquered.md` (+10,828 net-new words) and authored four grounded emotional companion scenes (`eldar-the-quiet-winter-table.md`, `eldar-the-brothers-who-walked-away.md`, `eldar-the-ledger-of-restitution.md`, `eldar-hearth-before-dawn.md`).
+- **Workstream B — Eldar Garamov Political Legacy (+18,343 net-new words):** Authored `docs/ELDAR_GARAMOV_POLITICAL_LEGACY.md`, separating Maelor Garamov's founding settlement from Eldar's constitutional stewardship and stratifying all claims into Established History, Source-Supported Interpretation, Unresolved Matters, and Proposed Literary Development.
+- **Workstream C — Cassian Garamov Character Development (+19,419 net-new words):** Completed single-POV Chapter 04 (`04-cassian-the-price-of-a-secret.md`, 15,724 exact words) and synchronized `garamov-circle.md`, `ensemble-arcs.md`, `dialogue-and-integration.md`, `CHARACTER_ARC_BIBLE.md`, `CHARACTER_RELATIONSHIP_MATRIX.md`, and `CHARACTER_VOICE_GUIDE.md`.
+
 

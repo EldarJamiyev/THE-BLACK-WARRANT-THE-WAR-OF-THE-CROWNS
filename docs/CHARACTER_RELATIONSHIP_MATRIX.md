@@ -67,3 +67,26 @@ Existing memory and relationship systems remain authoritative. New guidance must
 - save/load preserves directed relationships, promises and grievances;
 - offline and live dialogue use the same boundaries;
 - NPCs do not know another character’s private interior state merely because the author does.
+
+
+---
+
+## Synchronized Post-Chapter 04 Directed Relationship Audit (Campaign Day 1 · 06:00)
+
+With Chapters 01–04 (`Aliya`, `Serella`, `Eldar`, `Cassian`), the four new Eldar emotional companion scenes, and the runtime knowledge-boundary fixes (`tests/cassian-knowledge-boundaries.test.mjs`) all in place, the directed relationship matrix around **Cassian Garamov** and **Blackthorne Keep** must preserve the exact asymmetrical knowledge states verified at **Campaign Day 1 · Late Autumn · 06:00**:
+
+| Directed Edge | Day 1 Asymmetrical State (Verified) | Active Narrative Tension | Runtime & Literary Gate |
+|---|---|---|---|
+| **Cassian → Eldar** | Deep genuine affection tangled with prideful dread, acute shame after declining Eldar's unconditioned private-silver offer, and clear recognition that Eldar's continuity writs were right. | Wants Eldar's respect as an independent equal; terrified of shrinking into a permanent cautionary footnote beside Merek Thorn and Lord Corvin. | Knows the **4,200 SM** debt and burned Nhal's 30-day ultimatum; holds zero guarantee of Eldar's forgiveness if exposed. |
+| **Eldar → Cassian** | Warm familial trust and genuine respect for Cassian's July commercial counsel; mild, non-suspicious concern over Cassian's recent fatigue and wool-sale squeeze. | Honours Duchess Elira's dying request to watch over Cassian as kinsman rather than warden; zero paranoia, zero secret dossier. | **Strictly excluded** from `authorizedSecretHolders` at Day 1; unlocks inquiry visibility only after `>= 2` verified distinct evidence kinds or voluntary confession. |
+| **Serella ↔ Cassian** | Shared childhood warmth now strained by one hair's breadth of archival distance following the Gate Four carrier-waiver meeting (`I thought I did`). | Serella trusts records over charm yet genuinely hopes her cousin is merely strained by southern wool credit; Cassian fears her sworn custody of the **Dynastic Register**. | Serella holds **zero proof** of Severic Nhal or the 4,200 SM notes on Day 1; never grant her unauthorized dossier leaks. |
+| **Aliya ↔ Cassian** | Clean, ungrudging civil respect from Aliya (crediting Cassian openly for saving 12,000 SM on Merrin's clearing-house); intense private guilt from Cassian because Aliya holds zero suspicion against him. | Aliya's civil-only **Standing Regency Writ** represents the institutional authority Cassian lacked—and the exact target Nhal wants named. | Aliya holds **zero secret knowledge** on Day 1 and remains **100% loyal**; never transfer betrayal or suspicious spy tropes to her. |
+| **Odran Voss ↔ Cassian** | Flat, methodical watchfulness from Odran after logging recurring Goldmere linseed-oil stamps at Gate Four and the Rimegate pedlar; controlled outward poise masking cold alarm from Cassian. | Odran follows Eldar's Widow's Notch evidentiary discipline—never accusing without two corroborated sources, never discarding dull slips. | Odran receives `cassianInquirySummary: null` on Day 1 until verified physical evidence (`verified: true`, `confidence >= 0.72`) enters his provenance. |
+| **Severic Nhal ↔ Cassian** | Pure coercive asymmetry disguised in civilized Valedorn chancery manners; Nhal blocked northern wool liquidity to keep the **4,200 SM** leash taut and issued a 30-day notice on **2,100 SM**. | Nhal treats Cassian as a compartmentalized visibility asset ahead of Valedorn's succession; Cassian has stopped pretending the notes are harmless and left his last reply blank. | Only `cassian_garamov` and `severic_nhal` know the secret at Day 1 · 06:00; Severic never leaks `4,200 SM` unprompted to Eldar before proof/confrontation. |
+| **Eldar ↔ Ser Kael Draven** | Proven wartime brotherhood anchored by Greybridge (age 28), where loyal Black Banner assault commander **Ser Kael Draven** proposed pursuing paid saboteurs **Teren Vask** and **Miraq Dorr** into the wooded gorge and accepted Eldar's disciplined refusal to hold the span. | High-tempo tactical boldness balanced against strategic preservation of civilian infrastructure. | **Ser Kael Draven** is strictly a loyal Black Banner commander—never an enemy raider, never a traitor. |
+
+### Sealed Private-Judgment Rule (Post-Exposure Relationship Integrity)
+
+If Eldar resolves Cassian's compromise during campaign play through **private sealed household judgement** (`stage === 'judged'` with `secretProtected === true`), directed relationship updates must remain strictly **compartmentalized**:
+- Eldar, Cassian, and explicitly admitted inquiry holders update trust, affection, respect, and obligation proportionally to the chosen judgement (without automatic forgiveness).
+- Unadmitted household members (e.g., Aliya if not formally briefed, or external envoys like Roderic Vael and Elsbeth) must **never** absorb secret resentment or reference Cassian's debt unless public tribunal exposure (`secretProtected === false`) actually occurs in-world.

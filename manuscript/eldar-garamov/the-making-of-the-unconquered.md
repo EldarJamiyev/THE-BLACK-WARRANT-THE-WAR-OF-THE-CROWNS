@@ -476,3 +476,459 @@ These themes are embodied in the scenes above, not used as decorative labels.
 | VII. The Black Warrant | Sovereignty, legitimacy, law, conscience, power, mercy, vengeance, legacy, discipline, humanity |
 
 **Continuity boundary:** Principal interpersonal betrayers and documented campaign perpetrators are named in the canonical Named Adversaries Register. The Unanswered Call recipient, Boy-Scout handlers, alleged poison conspirators, Widow's Notch sponsor and the legal identities behind “Veyr” and “Salk” remain unresolved. No betrayal is attributed to Serella, Aliya, Cassian, Cedric, Lucien, the sworn Black Banner or any previously established principal character. No birth date, new family death, child or descendant, supernatural power, resurrection or immortality is added.
+
+
+---
+
+# PART II — THE PRIVATE LEDGER
+## Ordinary Days, Unspoken Costs, and the Quiet Weight of Command
+
+*The seven movements above establish the public and chronological spine of Eldar Garamov's life before Campaign Day 1. The movements that follow enter the rooms behind those events: the ordinary suppers, the corridors after a council rose, the private reckonings after betrayal, the long seasons of recovery, and the domestic quiet that sustained the man beneath the Black Warrant. Every fixed date, casualty count, named adversary, and evidentiary boundary remains unchanged.*
+
+---
+
+# MOVEMENT VIII — THE WEIGHT OF ORDINARY ROOMS
+## Family affection, quiet disagreements, and the first fractures of trust
+
+History remembered Blackthorne Keep as a fortress of slate and dark basalt, cold under the shoulder of Night's Crown. To Eldar, before any chronicle ever wrote his name beside a battle or a writ, it had been a house with particular smells at particular hours of the day.
+
+In the morning, the upper gallery smelled of cedar oil from the archive chests and wet wool drying near the stair braziers. At midday, the scent of barley soup and roasted turnip rose through the stone vents from the lower kitchens, sharp enough to make clerks in the outer counting room hurry their tallies. After dusk, when the great iron shutters were bolted against the wind off the watershed, the family solar smelled of beeswax, peat smoke, leather bindings, and the faint iron tang that clung to Roderan Garamov's cloak whenever he returned from inspecting a gatehouse or a mine road.
+
+Those ordinary hours did more to form Eldar's character than any formal sermon on sovereignty.
+
+Roderan was not an unkind father, nor was he a soft one. His affection appeared in practical, unsentimental forms: a woollen hood checked at the seams before a winter ride; a hand laid briefly between Eldar's shoulder blades when the boy stood too close to an icy parapet; the habit of saving the clearest seat near the hearth for Elira and the second-clearest for whichever of his children had spent the afternoon in the rain. When Eldar was eleven, after a full day following road-surveyors down toward Blackthorne Ward in sleet that soaked through three layers of felt, Roderan did not send him straight to the map table. He poured two mugs of hot cider spiced with dried ginger, set one beside Eldar's elbow, and pulled off his own sodden riding boots before asking a single question about the timber culverts.
+
+"Your fingers are stiff," Roderan observed, glancing once at the boy's knuckles as Eldar lifted the mug. "Drink first. A man who gives a report while shivering exaggerates either the cold or his own endurance."
+
+"The roadmaster said the ditch held," Eldar answered after three slow swallows, feeling warmth return to his jaw. "It did not hold on the western curve. Water was cutting under the kerbstone."
+
+"Did you tell him?"
+
+"No, Father. I was not sure whether it was my place to contradict him in front of his men."
+
+Roderan set his own mug down on the slate hearth-ledge and looked at his son with that steady, measuring attention that never felt like impatience. "If you correct a working craftsman in front of his crew to prove you have sharp eyes, you will make an enemy and gain nothing. If you walk past a failing kerbstone because you dislike awkwardness, the winter thaw will carry away half a wagon track and break an axle in February. You draw the roadmaster three paces aside, point to the water, and ask him what timber he needs. Pride is loud. Stewardship is quiet."
+
+Across the room, Duchess Elira looked up from a stack of district petitions without setting down her quill. "And when you draw him aside," she added, her voice dry and clear, "make certain you know whether the kerbstone sits on Domain road-margin or on Widow Harra's lower pasture. Roderan remembers every culvert in the valley, Eldar, and occasionally forgets that the ditch beside it belongs to a household that pays rent for every square yard."
+
+Roderan let out a short, genuine laugh—the low, unguarded sound Eldar heard only inside the family rooms, never in the hall below. "She has been winning that argument since before you could walk, boy. Listen to her. I build the wall; your mother ensures the people behind it still have a legal reason to want it standing."
+
+"You build the wall," Elira replied, a faint smile touching the corner of her mouth as she blotted a signature, "and then you look surprised when the quarrymen petition for dry boots and a clean tally of hours. Come here, Eldar. Read the third paragraph of this complaint from the fullers' yard and tell me what is missing."
+
+That was the rhythm of Eldar's private education: two formidable parents who loved each other deeply and disagreed openly without turning disagreement into bitterness. Roderan taught him the physical grammar of the mountain country—gradient, axle load, masonry joints, watch rotations, the exact weight a pack-mule could carry over black ice before its hocks gave out. Elira taught him the civic grammar of the people who lived inside those boundaries—leases, water-shares, customary grazing rights, the difference between a lawful levy and a lazy officer's shortcut, and the quiet dignity owed to a petitioner who had walked nine miles through sleet to ask a court for an honest hearing.
+
+Between them stood Serella and Cassian, neither of whom existed merely as an echo of Eldar's future duties.
+
+Serella, four years older, carried her own sharp, private ambition long before anyone called her Keeper of the Dynastic Register. She had an eye for sequence and contradiction that could unsettle clerks twice her age. On damp afternoons when the rain kept them indoors, she and Eldar often sat on opposite sides of the long oak reading table in the Upper Library, Serella comparing charter copies while Eldar studied old frontier road-books. She did not indulge him merely because he was the heir. Once, when Eldar was thirteen and summarized a boundary dispute from memory with effortless fluency—recalling every pillar number and elevation without opening the roll—Serella did not praise his memory.
+
+"You missed the third marginal note," she said, turning the heavy ledger around so it faced him. "You remembered the pillar distances accurately, Eldar. Everyone knows you can hold a whole survey map in your head. That is why you are in danger of trusting your memory when the ink on the margin actually changed the easement forty years ago."
+
+Eldar leaned forward, read the cramped marginalia in faded iron-gall ink, and sat back slowly. "I skimmed past the addendum because the main text looked complete."
+
+"Never skim an addendum," Serella said, her tone softening just enough to let affection show through her exactness. "The main text is what men wanted the hall to applaud. The addendum is where the argument actually ended. Here—keep my brass ruler. If you lay it beneath each line, even your eyes will stop racing ahead of the scribe."
+
+He kept that brass ruler on his desk for years. He did not resent her correction; he loved her for it. Even as a boy, Eldar sensed how lonely it could become when everyone outside the family rooms began to defer to his capabilities too quickly. Serella never flattered him. When she praised a judgment he had reached, the praise had weight precisely because she would have torn it apart had it been sloppy.
+
+Cassian brought a different warmth into those same rooms—quick, observant, effortlessly social, and genuinely fond of his cousins. Where Eldar measured terrain and Serella weighed provenance, Cassian read rooms. At fourteen and fifteen, he could watch a visiting grain factor from Goldmere take two sips of spiced wine and tell Serella afterward, with uncanny accuracy, whether the merchant intended to bargain down the barley weight or was quietly terrified that a southern rival had undercut his freight.
+
+"Watch his left thumb," Cassian whispered once from the gallery window above the Exchange courtyard while Eldar stood beside him watching a delegation of wool brokers unload panniers. "When a man is lying about his own price, he taps the rim of his belt-pouch. When he is lying about another man's solvency, he folds his thumbs inside his palms so he looks pious."
+
+Eldar watched the broker below and saw the man fold both thumbs cleanly inside his sleeves as he spoke to the weighmaster. A quiet laugh escaped Eldar's throat. "You spend too much time watching merchants' hands, Cassian."
+
+"And you spend too much time watching their wagon axles," Cassian shot back, grinning without a trace of malice. "Somebody in this house has to notice what people are hiding behind their coats while you and Serella are busy measuring the axles and checking the wax."
+
+Eldar clapped a hand on his cousin's shoulder, easy and unguarded. "Then stay beside us when the autumn contracts come due. You catch things before anyone else hears the tone shift."
+
+In those years, there was no hidden shadow behind Cassian's grin. He helped Serella carry heavy charter chests up the narrow archive stair when her wrists ached from winter damp. He rode out with Eldar to test new hill-ponies on the lower meadow above Blackthorne Ward, laughing openly when a stubborn mare splashed freezing creek water across his boots. He admired Eldar's natural mastery in the training yard without yet feeling crushed by it—though even then, on rare evenings after visiting noblemen from the south had spent an entire supper talking only to Roderan and Eldar while treating Cassian as an agreeable ornament, Eldar sometimes noticed his cousin grow unusually quiet beside the fire, turning a silver mark over and over between his fingers until the edge left a pale groove in his thumb.
+
+Eldar noticed, and because he loved his cousin, he made a point of drawing Cassian back into the conversation—asking his view on a southern envoy's manner or sharing the last heel of roasted bread across the table. He did not know then that quiet pride, when left beside ambition and later squeezed by debt, could one day turn a cousin's gift for reading rooms into a habit of concealing what was in his own. To pretend Eldar foresaw that from boyhood would have been a lie. In childhood, Cassian was simply kin—bright, witty, restless, and loved.
+
+Grandfather Vane Garamov moved through Blackthorne Keep with a quieter cadence altogether. He held no constitutional office, sat on no tribunal bench, and issued no orders to the watch. When Roderan and Elira were occupied with state business, Vane sat in the high south window of the upper study where late sunlight fell across a worn oak desk, mending the binding of an old watershed almanac or drinking weak meadowsweet tea. He never tried to turn himself into an unofficial Grand Duke behind Roderan's back. His gift to Eldar was patience and the discipline of honest inquiry—anchored in those two quiet reckonings that shaped Eldar's mind for life: at age nine, when Vane insisted that a family story repeated beside a hearth was not the same as authenticated evidence; and at age fourteen, when Vane asked Eldar to state the strongest argument against his own conclusion and name what evidence would force him to change his mind.
+
+Between those two formal lessons, Vane was simply a grandfather who remembered how Roderan had been stubborn at twelve, who liked dry oatcakes dipped in salt butter, and who could sit beside Eldar in silence for half an hour while snow hissed against the leaded glass without demanding that the boy perform maturity beyond his years.
+
+"Your father thinks every quiet hour is wasted unless a hinge is oiled," Vane remarked one November afternoon when Eldar was fourteen, his voice mild and amused as he set down his teacup. "Your mother thinks every quiet hour is an opportunity to audit a parish tithe-roll. Both are admirable people. Neither remembers how loud the world gets once the seal sits on your finger. Sit still for ten minutes, Eldar. Watch the snow drift off the east gable. You will need to know how to hold quiet inside your own head when everyone around you is shouting."
+
+Eldar sat still and watched the snow slip off the black slate. He did not know how heavily he would rely on that discipline within the very next year.
+
+---
+
+### The First Fractures: Soren Halvek, Othren Malrec, and Dacien Rhyve (Ages 15–17)
+
+The first betrayal that left a permanent mark on Eldar's private judgement did not arrive from a foreign empire or an armed raider on the ridge. It arrived from a boy whose meals he had shared.
+
+At fifteen and sixteen, Soren Halvek was one of the few companions of Eldar's own age in Blackthorne Ward and the outer household who spoke to him without stiffness. Soren was quick-tongued, lively on the riding track, and clumsy with accounts—the sort of youth who drew sharp scolding from older stewards because he spoke before checking his figures. When two junior clerks accused Soren of deliberately falsifying a fodder tally to cover an afternoon spent absent from the stables, Eldar examined the tally himself, found that the error matched Soren's usual sloppy arithmetic rather than theft, and stood up publicly in the steward's hall to defend his friend's name.
+
+Eldar did not merely whisper to the steward afterward. He stood beside Soren in plain sight of the yard officers and bore the cool disapproval of men who thought the heir was excusing slackness out of fondness.
+
+Three weeks later, a corroborated pair of letters and the reluctant testimony of two grooms reached Eldar's hands. Soren, embarrassed by having needed the heir's protection and eager to curry favour with older retainers who resented Roderan's strict household rules, had been telling private circles in the Ward that Eldar had only defended him to bind him into personal debt—that the young lord liked collecting grateful creatures so no one would dare question him later.
+
+Eldar read the second letter twice in his narrow study above the inner yard. The afternoon light lay pale across the floorboards. He felt no theatrical surge of fury; what struck him was a cold, hollow drop in the chest—the sudden, unfamiliar sensation of looking back at twenty shared conversations and wondering which laugh had been real and which had been calculation.
+
+He did not storm down to the Ward. He did not summon guards or fabricate a charge against Soren to ruin him. Worse—he remembered two private confidences Soren had trusted him with months earlier about his father's old debt to a tanner. A single careless remark in the right hall would have humiliated Soren in an afternoon. Eldar folded the letters neatly, placed them in his desk drawer, and kept Soren's private confidences locked behind his teeth.
+
+When they met two days later near the armoury steps, Soren offered his usual easy greeting, though his eyes flicked once—too quickly—to Eldar's face.
+
+"I saw the letters you sent to Master Keld's nephew," Eldar said quietly. His voice carried no shouting, no mockery, only the clear, unsparing gravity that already made older men pause when he spoke. "And I spoke with the two grooms who heard you at the saddle-maker's bench."
+
+Soren's colour drained along his jaw. He opened his mouth, hesitated, and tried to smile. "Eldar, you know how people twist tavern talk—"
+
+"I checked the wording against two independent witnesses before I spoke to you," Eldar interrupted gently, without raising his pitch. "If you disliked owing me thanks, you could have told me to my face in the yard. Turning a defence into a lie behind my back was your choice."
+
+"Are you going to tell your father? Have me turned off the estate?"
+
+"No," Eldar said. "I will not ruin your household over wounded pride, and I will not repeat what you once told me in confidence. You are safe from my tongue, Soren. You are simply no longer my friend."
+
+He walked away down the stone steps with his shoulders straight and his stride even. Nobody watching from the gallery saw anything except a composed young lord concluding a brief word with an acquaintance. Only later that night, sitting alone on the edge of his bed with his boots unlaced and the candle burning low, did Eldar let himself sit with the quiet ache of it. He had learned two things at once: that generosity could be resented by the very person it rescued, and that keeping his own honour clean did not stop the hurt from staying in the room after the liar left.
+
+The second lesson came before the year turned, at sixteen, from a man old enough to have known better: **Master Othren Malrec**.
+
+Malrec was an appointed tutor brought in to instruct the senior household youths in continental court protocol, treaty precedent, and rhetorical disputation—a man wholly distinct from Ser Tristan Valehart's martial discipline and Hadrik Stonehand's quiet integrity at the forge. In the lecture room, Malrec praised Eldar's grasp of legal texts with polished, flattering precision. In private, threatened by a sixteen-year-old whose memory, analytical speed, and composure already outstripped his own twenty years of scholarship, Malrec quietly altered two formal recommendations and interfered with Eldar's scheduled attendance at an autumn boundary-commission conference in the lower marches, insinuating to senior officials that the heir was headstrong and unready for delicate legal work.
+
+Eldar uncovered the interference not through paranoia, but because the dates on the commission's reply did not match the courier log Serella kept in the chancery. Together, brother and sister laid the original draft beside the revised dispatch. The hand was unmistakably Malrec's.
+
+"He smiled at you across the table yesterday," Serella said, her fingers tight on the parchment edge, her anger sharper and more immediate than Eldar's. "He praised your summary of the Seven Hearths clause while his ink was already drying on a letter telling the commissioners to keep you out of the room."
+
+Eldar looked at the altered sheet for a long silence. His jaw did not clench; his eyes moved calmly over the graceful, cowardly phrasing. What stung was not the lost seat at a single conference—there would be a hundred councils in his life. What stung was realizing that excellence itself could provoke quiet malice in a teacher who was supposed to rejoice in a student's growth.
+
+"Tell Father," Serella urged. "Show him the draft."
+
+"I will show Father the corrected record so the commissioners know the delay was not Domain negligence," Eldar said. "I will not turn it into a crusade against every scholar in the Keep. One envious master does not make learning false, Serella. It only teaches me to read the final copy before my name rides under another man's wax."
+
+That quiet restraint—refusing to let one man's envy sour him against mentors like Ser Tristan, Hadrik Stonehand, or Grandfather Vane—became one of the defining habits of Eldar's adulthood. Yet something subtly changed in his posture whenever a stranger praised him too smoothly. He listened to the praise, thanked the speaker courteously, and waited to see what the man did when the door closed.
+
+At seventeen came **Captain-Major Dacien Rhyve**.
+
+Rhyve was a seasoned officer with a handsome beard, a commanding laugh, and an instinct for standing beside whichever lord held the inkpot. During a late-winter supply exercise across the upper Frostgate approaches, Eldar produced a complete route-and-relay plan—calculating mule-team rest intervals, forage caches, gradient ice-times, and staggered lantern signals so grain sledges could cross in poor visibility without jamming the narrow switchbacks. Rhyve praised the young lord warmly, asked to copy the charts for field distribution, and presented the scheme to the senior garrison council under his own name. Worse: believing himself cleverer than a seventeen-year-old, Rhyve cut two relay stations to save wagon-hire and shortened the forage margin.
+
+When a sudden gale struck the upper turn and two supply sledges bogged down half a day short of shelter, Rhyve smoothly told the senior captains that the route-plan had been "young Garamov's ambitious design" and that he had merely attempted to execute the heir's figures.
+
+Eldar walked into the council room the next morning carrying his original dated working sheets, the mule-master's initialled weight-slips, and the two relay specifications Rhyve had crossed out in red chalk. He laid them flat on the timber table without raising his voice.
+
+"The route geometry was mine," Eldar said clearly, meeting every officer's gaze in turn. "Where my figures stand on this sheet, I answer for every yard and every bushel. The two stations struck out in red ink were not struck out by my hand, and the reduced forage margin was not written by me. I will answer fully for what I planned. I will not carry blame for alterations made after my back was turned, nor will I ask for credit that belongs to the teamsters who pulled those sledges out of the drift."
+
+The room went dead quiet. An older captain exhaled slowly through his teeth. Roderan, seated at the head of the table, said nothing for ten seconds; he simply looked from the red chalk marks to Rhyve's flushed neck and then to his son's calm, steady face.
+
+After the council dispersed, Eldar stood alone in the cold passage outside the armoury, letting the winter air cool his face. He was seventeen, already taller and broader in the shoulder than half the veteran men-at-arms, already possessing a presence that made noisy rooms settle when he entered. Yet as he leaned one gloved hand against the damp basalt wall, he felt the keen, private fatigue of realizing that competence alone did not shield a man from dishonest men—and that the higher one rose, the more carefully one had to protect the truth on paper so innocent teamsters and junior clerks would not be crushed between someone else's vanity and cowardice.
+
+---
+
+# MOVEMENT IX — THE EMPTY CHAIR AND THE SEAL
+## Frostgate Relief, the Loyalty Test, Roderan's death, and the forging of the Black Banner
+
+At eighteen, winter stopped being an exercise.
+
+The Frostgate Relief operation lasted fourteen hours in blinding wind and knee-deep drift along the upper passes. Thirty mounted escorts rode under Eldar's hand to pull forty-two trapped miners and travellers out of an ice-choked cutting where nightfall would have killed them all. Eldar rode at the point where the wind hit hardest, dismounted twice to haul an overturned sled-runner clear of buried scree with his own hands, rotated riders off the windward flank before frostbite could take their fingers, and brought all forty-two civilians down alive through Frostgate Citadel's lower arch.
+
+Two of his thirty escorts did not come down alive. Seven more came down with frost-seared hands, bruised ribs, and torn ligaments.
+
+The public chronicle recorded the triumph first—forty-two lives pulled out of whiteout in fourteen hours—and only then added the casualty line beneath it. Eldar read the tally in the opposite order. Before he changed out of his ice-crusted coat or touched hot broth, he went to the Frostgate infirmary, sat beside each of the seven wounded escorts, and then stood in the cold store-vault where the two dead riders had been laid under clean grey wool.
+
+He knew both men's voices. One had laughed three days earlier about a stubborn roan gelding. The other had a younger sister apprenticed to a candle-maker in Blackthorne Ward.
+
+Three days later, when the formal inquiry opened over the losses—whether the approach should have been delayed, whether the outer flank had been exposed too long while clearing the cutting—**Tavian Merrow** was not in his chair.
+
+Tavian had ridden in the middle section of the relief column. Before the inquiry convened, sitting beside a charcoal brazier in the Frostgate barracks with warm mugs between them, Tavian had gripped Eldar's forearm and promised plainly that he would testify to the exact wind-shift, the collapsing cornice above the miners' shelter, and the fact that waiting another two hours would have buried all forty-two civilians under the drift.
+
+When the clerk called Tavian's name, an empty oak stool sat beside the witness rail. A junior steward whispered that Master Merrow had departed south on urgent family errands the previous evening and left no signed deposition.
+
+Eldar felt the silence in the chamber press against his ribs. Several older observers watched his face, waiting to see whether an eighteen-year-old heir would snap, denounce the missing witness, or scramble to shift the tactical timing onto his dead flank-leader.
+
+Eldar did neither. He rose, placed his palms flat on the rail, and spoke with quiet, crystal precision.
+
+"I commanded the relief column," Eldar said. "I set the departure hour, I selected the cutting approach, and I ordered the windward screen held while the last six miners were lifted onto spare horses. Two good riders died carrying out my orders. Seven were hurt. Forty-two people are warm in their beds tonight because those thirty men rode into the teeth of that wind. If the inquiry finds fault with the timing or the flank spacing, the fault is mine—not the men's, and not anyone who is absent from this room."
+
+The inquiry cleared him without dissent; the rescued miners themselves crowded the corridor outside to testify that the upper drift had buried their shelter thirty minutes after Eldar's last horse cleared the bend. Yet that night, walking back up the long stone stair toward the Upper Keep with snow dusting his shoulders, Eldar felt a deeper chill than anything on the pass. He had not needed Tavian Merrow to save his skin. He had trusted Tavian's hand on his forearm and discovered that some men's loyalty lasted only as long as the fire was warm and no clerk held a pen.
+
+From that evening forward, Eldar never took a verbal promise at face value without noticing how the speaker stood when the wind turned cold.
+
+At nineteen came **Ilyan Sorell** and the Loyalty Test.
+
+Ilyan had been a close companion during Eldar's late teens—bright, restless, burdened by a private family matter that would have shamed his household had it reached the gossip of the Ward. Ilyan had confided that secret to Eldar in a moment of genuine distress, and Eldar had given his word to keep it. Months later, after a sharp disagreement over a garrison supply appointment where Eldar refused to favour Ilyan's brother-in-law over a more qualified watchman, the friendship chilled.
+
+Instead of arguing the appointment on merit, Ilyan took private griefs and moments of vulnerability Eldar had shared in friendship—his quiet dread of losing his father before he was ready, the sleepless nights after Frostgate Relief when he still heard the wind in the cutting—and repeated them in distorted, mocking fragments to rivals who wanted leverage over the young heir.
+
+Serella brought word of it to Eldar in the lower cloister, her face pale with indignation. "Tell me you are going to answer him," she said sharply. "You know enough about his own house to silence him in ten minutes."
+
+Eldar stood looking out through the pointed arch at the rain dripping off the smithy eaves. His hand rested quietly on the stone sill. Inside, the betrayal burned—not like vanity wounded, but like clean linen dragged through ash. To share one's private grief with a friend and watch it sold for petty influence was an ugly, intimate wound.
+
+"No," Eldar said evenly.
+
+"Eldar—"
+
+"I gave my word that his secret would not leave my mouth," Eldar replied, turning his eyes to his sister's face. "I did not add a clause saying my word expired if Ilyan proved smaller than I hoped. If I break my oath because he broke his, then his dishonour decides my character. I will not hand him that power."
+
+Serella stared at him for a long moment, then let out a slow breath and stepped forward to rest her hand lightly on his sleeve. "You make it very hard to stay furious on your behalf."
+
+"Stay furious if you like," Eldar answered, a faint, sad smile touching his mouth. "Just do not ask me to become him in order to punish him."
+
+He never revealed Ilyan Sorell's secret—not then, not a decade later when Eldar's word could move whole marches. Yet something subtle settled inside him: a firmer inner door. He still loved, still listened, still cared deeply for the people in his keeping—but private grief no longer spilled easily to anyone who had not earned years of proven silence.
+
+---
+
+### The Year the Weight Fell: Roderan's Death and Succession (Age 20)
+
+Roderan Garamov died at Eldar's age twenty, after returning from a northern outpost inspection in bitter weather.
+
+There was no battlefield speech, no dramatic last charge, no enemy assassin behind a curtain. There was a strong, weathered man who had spent forty winters checking culverts, watchtowers, and frontier stones until his chest rattled in the cold and his heart stopped answering the morning bell.
+
+Eldar sat beside his father's bed during the final night while Elira held Roderan's left hand and Serella kept a small bowl of warm vinegar water near the hearth. Even in his last hours, Roderan's mind stayed practical and grounded. His eyes, cloudy with exhaustion yet unmistakably sharp, found Eldar's face in the lamplight.
+
+"The Frostgate south sluice," Roderan murmured, his voice thin as dry snow over slate. "The masonry settled an inch last spring. Do not let them patch it with cheap mortar."
+
+"I will inspect it myself before the thaw, Father," Eldar said steadily, wrapping his warm, strong hand around his father's cold wrist.
+
+"Good," Roderan whispered. He looked across to Elira, his gaze softening with thirty years of quiet devotion, and then back to his son. "Do not let the crown—or any lord in Valedorn—teach you to forget what the people in the lower Ward pay for every proud speech."
+
+"I won't."
+
+When Roderan stopped breathing before dawn, Eldar did not collapse, and he did not turn to stone. He closed his father's eyes with steady fingers, helped Elira rise from the bedside chair when her knees trembled, and held his mother quietly against his shoulder while she wept into the wool of his coat. Only after the physicians and vault-keepers had taken charge, and after Serella had entered the date cleanly into the Dynastic Register with tears drying on her cheekbones, did Eldar walk down to the empty stables before sunrise, press his forehead briefly against Mortuus's warm black neck, and allow himself five minutes of unguarded grief where no steward could measure his composure.
+
+He was twenty years old.
+
+The Domain High Court convened under the Garamov Compact and formally confirmed Eldar's lawful succession—not by Grandfather Vane's private appointment, for Vane held no constitutional office, and not by royal patent from Garam, for the Domain was no revocable royal estate, but by the constitutional procedure Maelor Garamov and the Seven Hearths had sealed generations before.
+
+Before the wax on the succession rolls had even hardened, the world tested whether the twenty-year-old Grand Duke could be pushed.
+
+First came the False Accusation: an unauthorized grain-and-timber requisition in the southern marches for which **Steward Pellor Dain** was actually responsible, quietly shielded from full public disgrace by his patron **Lord Arcten Varr**. Rumours were steered straight at Eldar's new seal, hoping an inexperienced young Duke would panic, lash out unlawfully, or accept an informal "settlement" that put him in Varr's debt.
+
+Eldar did not panic. He ordered the original dated orders, weighhouse receipts, and counter-signatures brought straight into open session. The ink cleared him beyond argument. Even when Lord Arcten Varr used his patronage to shield Dain from the full public reckoning Dain deserved, Eldar refused to manufacture a counter-charge or violate court procedure to force vengeance. He stood up from that table with a clearer understanding of governance than ten tutors could have taught him: innocence alone was never enough unless every seal, receipt, and store issue left a clean, unforgeable paper trail.
+
+Then came King Rovan III with two hundred Direwolf lancers halting outside Frostgate Outer Hall, one pace short of the surveyed boundary. Eldar met the northern monarch without theatrical defiance and without yielding half an inch of Compact law. He offered every courtesy owed to a crowned neighbour—warm braziers at the Outer Hall, safe conduct for envoys, honest weights at the Exchange Yard—while citing the 121 principal pillars and keeping Rovan's lancers cleanly on the Garam side of the stones. When Rovan turned his horse south again, there was genuine, severe respect in the King's eyes.
+
+Between those great public tests sat the quiet evenings at Blackthorne Keep when Roderan's chair at the head of the family table stood vacant. For the first month, Eldar refused to sit in it at private supper, taking his old place beside Serella until Elira gently reached across the bread-board one evening and touched his wrist.
+
+"Sit at the head, Eldar," she told him softly. "Leaving it empty does not bring him back. It only reminds the servants every night that the roof has no weight on it. Sit there—not to replace him, but so we can keep eating together as a house."
+
+He moved to his father's chair the next evening. The oak arms felt too wide for a week, and then slowly they began to fit.
+
+---
+
+### The Lost Brotherhood, Lord Corvin, and the Birth of the Black Banner (Ages 21–22)
+
+At twenty-one, the early circle of frontier volunteers and young officers remembered as the **Lost Brotherhood** broke apart.
+
+Eldar had ridden beside many of those men through cold passes and rough watch-rotations before his father's death. They had shared salt beef over damp fires and laughed in rain-soaked cloaks. When he inherited the Domain, several of them—organised along distinct strands of withdrawal and active opposition by **Merek Thorn, Dain Corven, and Orric Fen**—expected the new young Grand Duke to reward old comradeship with quiet exemptions: softer customs scrutiny on kinsmen's timber carts, unexamined appointments at toll-gates, and a looser hand when frontier patrols requisitioned supplies from outlying farms.
+
+Eldar refused—plainly, in open daylight, without mocking them.
+
+"If I let men who rode with me bend the Compact for private favour," Eldar told Merek Thorn across the timber table of the lower barracks, "then every farmer in the valley learns that Blackthorne law only applies to people who never drank beside the Duke. I will pay you honestly. I will equip you well. I will stand beside you in snow and steel. I will not buy your friendship with someone else's pasture."
+
+Thorn's jaw hardened. Within two months, the circle fractured cleanly. Some withdrew in bitter silence; others—led by Thorn, Corven, and Fen—actively spread resentment among border levies, portraying Eldar's refusal to play patronage politics as cold arrogance.
+
+It hurt far more than Eldar let the garrison see. He was twenty-one, his father was barely a year in the Family Vault, and men he had trusted to stand at his elbow had walked away because his honour would not bend to make their lives easier. Yet he never confused that pre-Banner circle with the brotherhood he would build next.
+
+At twenty-two came a quieter wound from inside his own bloodline. **Lord Corvin Garamov**, a collateral cousin in the wider House, fell into a serious private crisis—a matter whose exact details Eldar kept locked in strict confidence even afterward. To pull Corvin safely through it, Eldar set aside a substantial personal ambition and diplomatic advancement opportunity of his own, absorbing the cost quietly without asking for public applause. Months later, once the storm had passed and Corvin stood safely back on his feet, the cousin waved away any mention of the sacrifice in a careless aside over winter wine, remarking that it had been nothing more than ordinary family obligation requiring no special thanks.
+
+Eldar did not raise his voice at the table. He refilled his water glass calmly and changed the subject so neither Elira nor Serella had to sit through a petty quarrel. Later, standing alone on the cold upper balcony watching sleet slant across the Ward roofs, he felt the dull sting settle beside the older scars of Soren Halvek and Tavian Merrow. Duty had cost him something real, and the kinsman for whom he had paid it had treated the price as air. Still, Eldar refused to turn family love into a merchant's ledger of owed favours. He simply learned that a man must do what honour demands because it is right—never because gratitude is guaranteed.
+
+Out of those hard lessons, from his early twenties onward, Eldar forged the **Black Banner**.
+
+He did not build it from sycophants or patronage-seekers. With **Odran Voss** and **Aldwin Crowe** helping screen every candidate's record, discipline, and temperament, Eldar gathered approximately six hundred experienced volunteers from varied backgrounds—veterans, mountaineers, former watch-sergeants, engineers, and border riders who wanted an oath that bound the commander as strictly as the newest recruit. Over the decade that followed, that founding cadre grew steadily to **one thousand sworn members**—finite, mortal, legally separate from the seven hundred permanent Domain Wardens and wholly independent of the Garam Imperial Army.
+
+Beside him stood **Cedric Ravenshield**, a commander who never flattered Eldar and never flinched from telling him when a march table was too tight or a company needed three extra days to mend boots and harness. On the night the six hundred first stood in formation in the sleet-slick yard beneath Blackthorne Keep, torches hissing against the mountain wind, Eldar did not give a grand speech about conquest or glory.
+
+He stepped out in front of the ranks in plain dark wool and cold steel, his voice carrying cleanly to the farthest stone wall without shouting:
+
+"I will never promise you an easy winter, and I will never promise that every man who rides out comes home whole. I promise you three things under this black cloth: your work will be measured honestly, no officer will spend your lives for his own vanity, and the oath you swear tonight protects the hearth behind you as strictly as the brother beside you. Honour without vanity. Strength without arrogance. Loyalty without blindness. If any man wants softer terms, leave the yard before the ink dries—with my thanks for his honesty."
+
+Not one of the six hundred left the yard. That night, sitting alone in the Upper Library with ink on his thumb and the first muster roll open before him, Eldar felt for the first time since his father's death that the weight on his shoulders was no longer merely an inherited burden. It had become an institution worthy of the people who lived beneath Night's Crown.
+
+---
+
+# MOVEMENT X — THE SHOULDER, THE CROSSING, AND THE FIVE WEEKS
+## Widow's Notch, the winter-crossing restitution, and the death of Duchess Elira
+
+At twenty-four, the closed frontier bled.
+
+**Widow's Notch** was not a place built for banners or songs. It was a narrow, wind-bitten throat of slate and ice where a condemned mountain track dropped toward the western cliffs, guarded by the stark stone bulk of Widow's Notch Sealfort. When hostile forces moving under two field commanders recorded only under the operational aliases **"Veyr"** and **"Salk"** struck the approach and trapped fourteen Domain Wardens against the cliff shelves, Eldar led the Black Banner relief straight into the gorge.
+
+The fighting was close, freezing, and merciless—steel against stone in half-light where a slipped boot meant a forty-foot drop onto scree. Eldar moved through the crush with the lethal, economical precision that had already begun to turn his name into a northern legend, breaking the encirclement around the trapped Wardens and holding the stone stair until every surviving defender was pulled behind the sealfort gate.
+
+Near the upper bend of the stair, a thrust punched cleanly through the **right shoulder-lames** of his armour, driving deep into the deltoid and tearing muscle down toward the collarbone.
+
+Eldar did not drop his blade and did not yield the step. With his right arm running hot inside his vambrace and blood freezing black along the leather lacing, he drove the attacker back with a short shield-edge strike, finished clearing the stairhead, and stayed on his feet until the fourteenth Warden cleared the iron grate. Only when Cedric Ravenshield physically caught his left elbow inside the courtyard and ordered the gate barred did Eldar let his knees touch the cold flagstone.
+
+Eleven sworn Bannermen lay dead in the snow of Widow's Notch. Twenty-two more came back wounded. Fourteen Domain Wardens lived because those men had held the stair.
+
+The official investigation left hard, unanswered questions: "Veyr" and "Salk" were operational aliases, not legal identities, and neither their ultimate sponsor nor their wider affiliation could be proved beyond speculation. Eldar refused to fabricate a culprit to satisfy angry voices in the Ward. He sealed the condemned track permanently, strengthened the sealfort watches, and wrote eleven letters by hand—using his left hand clumsily for the first week until the right shoulder could bear a quill again—to the families of the eleven dead Bannermen.
+
+Those weeks of physical recovery taught Eldar a quieter kind of courage than combat.
+
+He was used to a body that obeyed every demand instantly—peak human speed, endurance, strength, and balance honed through relentless training. For six weeks after Widow's Notch, lifting a stoneware pitcher with his right arm sent a white, tearing jolt from shoulder to ribs. Hadrik Stonehand came up to inspect the pierced shoulder-lames in silence, tracing the bent steel lip with a scarred thumb before taking the plate back to his forge without offering false comfort. Duchess Elira sat beside Eldar's chair in the evening, reading aloud the Ward court rolls while he worked his right fingers methodically around a linen-wrapped dowel to keep the tendons from seizing.
+
+"You are pushing it too fast," Elira said quietly one night when she saw a bead of sweat slip past his temple as he raised his arm level with his collarbone. "The surgeon said forty days before full weight."
+
+"Today is day thirty-four," Eldar answered, lowering the dowel smoothly, his breath steady even though his shirt clung damply to his spine. "And the pass snows are coming early. If the shoulder stiffens now, I lose two inches of overhead guard."
+
+"You are not made of quarried basalt, Eldar," she murmured, leaning over to wipe the salt from his brow with a cool linen cloth—a mother's gesture he had outgrown in public ten years before, yet accepted in that quiet room without pulling away. "Even the strongest iron cracks if you hammer it before it cools. Let it mend cleanly. The eleven men who died at that stair did not die so you could ruin yourself trying to outrun grief."
+
+He stilled his hand on the arm of the chair and looked up at her. For a single unguarded second, the formidable Grand Duke whose name made border captains lower their voices looked simply like a twenty-four-year-old son carrying eleven fresh names in his chest.
+
+"I knew every one of them, Mother," he said very softly. "I signed their oaths."
+
+"I know you did," Elira whispered, resting her cheek briefly against his dark hair. "And you will carry them honestly for the rest of your life. Just do not mistake hurting yourself for honouring them."
+
+He rested the full forty days. When he returned to the training yard at dawn on the forty-first morning and drew Nightfall cleanly overhead without a tremor, his strength and mastery were wholly restored—yet the damp cold of late autumn never stopped reminding his right shoulder of the stair at Widow's Notch.
+
+---
+
+### The Winter He Could Not Undo (Age 26)
+
+If Widow's Notch proved that Eldar could endure wounds and loss without breaking, the winter of his twenty-sixth year proved something harder: that even the sharpest mind in the north could make a terrible, irreversible mistake—and that true honour was measured by what a man did when he could not blame anyone else.
+
+During a winter movement emergency, Eldar reviewed the best crossing survey available and approved a route-transfer order for a household party moving across a lower valley span. His analytical judgement was formidable, his intentions wholly protective—yet he misjudged how swiftly an unseasonable mid-afternoon thaw would undercut the packed ice and gravel approaches of the lower crossing.
+
+The crossing gave way before the final sledges cleared. The household party was stranded far longer than planned in wet sleet and rising dusk, suffering serious exposure and loss.
+
+The moment the distress flare reached the watchtower, Eldar halted every other movement on the road, rode straight into the slush himself, and led the recovery through the freezing dark until every survivor was carried to dry beds and heated stone. He did not sleep for thirty hours.
+
+The harder test began two days later, in a warm, well-lit room.
+
+A junior clerk nervously suggested that the original crossing surveyor had failed to note an underground warm spring two hundred yards upstream—an easy technicality that would have shifted half the blame away from the Grand Duke's seal. Eldar stopped him with one raised hand.
+
+"The surveyor gave me the exact measurements available on the morning I signed the order," Eldar said quietly. "He did not sign the transfer writ. I did. I had the weather tables, I knew the noon temperature had risen three degrees above the ridge mean, and I chose to move them across the lower ford instead of holding them overnight at the wayhouse. Do not write one syllable that lays my misjudgement on a surveyor's back."
+
+He published the complete review in open chancery record, entered his own signed admission of error without softening a single line, reformed the Domain's thaw-crossing protocol so no winter convoy could move without a dual-station ice gauge, and paid the full assessed restitution directly from House funds.
+
+Then he rode alone, without escort or herald, to the cottage of the affected family who had suffered the sharpest loss.
+
+He stood on the swept stone doorstep with his wool cap in his hands—the Grand Duke of House Garamov, the Unconquered, standing in plain grey cloth like any neighbour answering for a broken fence. The householder—a weathered, sharp-eyed woman whose hands were chapped from winter wool-washing—opened the door three inches, recognized him instantly, and did not invite him across the threshold.
+
+"The silver arrived yesterday, Your Grace," she said, her voice flat and clear. "Every mark counted cleanly, and the steward left a copy of your published review on my bench."
+
+"I did not come to check the receipt," Eldar said gently, meeting her eyes without flinching and without trying to force warmth into the cold air between them. "I came to tell you to your face that the order was mine, that I judged the thaw wrongly, and that no coin puts right what that night took from your house."
+
+She studied his face for a long, unblinking ten seconds. She saw no arrogance there, no excuse, no performance of royal humility designed to extract easy tears. She saw a man carrying the full weight of his own error.
+
+"I believe you mean every word," she said quietly. "And I believe you are a just lord. That does not mean I can sit across a table from you and forgive you, Your Grace. I do not want your visits. Keep the road safe for the next family—that is all I ask."
+
+Eldar bowed his head once, deeply and cleanly. "You have my word I will not press upon your door again. If your household ever has need of timber, medicine, or lawful redress, the chancery desk will answer without my name standing in your sight."
+
+He turned and walked back down the slushy lane to where Mortuus waited by the willow gate. His chest felt tight and bruised—far worse than a sword-cut. He had done every right thing a mortal man could do after a fatal misjudgement: stopped the harm, led the rescue, told the unvarnished truth, paid full restitution, changed the law. And still, one injured person retained the absolute human right not to forgive him.
+
+Eldar never resented her for it. He respected her refusal for the rest of his life—and whenever younger officers later spoke too smoothly about "acceptable margins" on winter marches, Eldar looked down at the map, remembered that swept stone doorstep, and ordered an extra day's ration and a second ice-check before signing his name.
+
+---
+
+### Five Weeks of Fever and the Silence That Never Answered (Age 27)
+
+Nothing in the north prepared Eldar for the five weeks in which Duchess Elira Garamov died.
+
+He was twenty-seven. He could break a shield-wall, out-read veteran diplomats, ride fifty miles through black frost without faltering, and hold a room of rival lords silent with three measured sentences. None of it could cool his mother's brow by half a degree.
+
+It began as a stubborn late-autumn cough after a week spent reviewing damp tenement petitions in the lower Ward and visiting the infirmary during a cold rain. Within ten days, prolonged fever and lung sickness had confined her to the high west chamber overlooking Blackthorn Vale. Physicians came from Blackthorne Ward and Rimegard; poultices of pine resin, willow bark, and warm salt vapour were tried with meticulous care. There was no poison, no secret blade, no sinister foreign agent slipping vials into her broth—only the austere, mortal cruelty of inflamed lungs and a fever that refused to break.
+
+For five weeks, Eldar divided his hours between the minimum lawful business of the Domain and the narrow wooden chair beside her bed.
+
+Serella managed the household petitions and kept the Dynastic Register clean so no administrative collapse added to their mother's worry, coming up every evening with swollen eyes hidden behind fierce composure to sit the second watch beside Eldar. Cassian came often during the first three weeks—bringing quiet broths from the kitchens, reading aloud short passages from old coastal travel books to distract Elira when the coughing subsided, and sitting silently with his cousins when words ran dry. His grief in those weeks was genuine and unforced.
+
+It was during the fourth week—the darkest, loneliest stretch of Eldar's life, when the fever climbed past every remedy and Elira sometimes drifted between waking and memory—that Eldar wrote a private letter to someone he had trusted deeply and asked them plainly to stand with him.
+
+He did not ask for troops, silver, or political favours. He asked simply for presence in the worst hour of his life.
+
+He sent the message by a reliable hand and waited. Days passed. The snow thickened on the window-sill. The fifth week closed. No answer came—not a rider, not a note of regret, not even a belated explanation after the funeral vault was sealed. To Campaign Day 1, the identity of that recipient and the reason behind the silence remained unresolved. Eldar never turned an unanswered letter into a fabricated trial of treason; silence alone did not prove malice. Yet in the quiet hours of winter, that silence sat heavier in his memory than any open enemy's blade.
+
+On the last afternoon, Elira woke clear-eyed for half an hour while pale winter light fell across the patchwork coverlet. She looked first at Serella, touching her daughter's ink-stained fingers with a faint smile, and then turned her gaze to Eldar.
+
+"Do not turn hard," she whispered, her breathing shallow and careful. "You are already strong enough to frighten half a continent without raising your voice. Keep room in this Keep for someone who will laugh at you when you grow too solemn."
+
+"I am never too solemn," Eldar murmured, his voice catching—just once—as he pressed her thin hand against his cheek.
+
+"You have been solemn since you were nine years old," Elira breathed, the barest ghost of humour lighting her grey eyes. "Look after Serella. Do not let her bury herself alive in old parchment. And look after your own heart, Eldar. A house of stone cannot warm itself."
+
+She died before midnight.
+
+At the funeral in the Garamov Family Vault, Eldar stood straight as pine timber beneath the freezing drizzle, his cloak unmoving in the wind, receiving the condolences of guild-masters, village elders, and Banner captains with faultless dignity. Many who watched him whispered afterward that the Grand Duke seemed carved from Night's Crown itself—unshaken, almost beyond human sorrow.
+
+They did not see him an hour after the vault doors closed, sitting alone at the long table in the empty Hall of Petitions where Elira had taught him to listen to widow leases and boundary claims, resting his elbows on the cold oak and covering his face with both hands in the dark until Serella quietly set a single lit candle beside him and sat down across the table without speaking a word.
+
+---
+
+# MOVEMENT XI — THE BRIDGE, THE ROSE, AND THE DAWN WATCH
+## Greybridge at twenty-eight, Aliya Jamiyeva at thirty-one, and the threshold of Campaign Day 1
+
+A year after Elira's death, at twenty-eight, **Greybridge** tested whether grief had narrowed Eldar's judgement or clarified it.
+
+Paid saboteurs—**Teren Vask** and **Miraq Dorr**, financed by the southern commercial factors **Factor Osvan Pell** and **Factor Renna Vey** to squeeze northern winter trade—struck the critical western river crossing during four brutal days of freezing rain and rising current. The sabotage damaged the load-bearing pier approaches while hostile skirmishers tried to draw the Black Banner defenders off the span into a broken-ground pursuit along the wooded southern ridge.
+
+Standing in ankle-deep mud beside the groaning river timbers while icy spray lashed their visors, **Ser Kael Draven** pointed his gauntleted hand toward the retreating enemy flank.
+
+"They're strung out on the clay rise, my lord!" Kael shouted over the roar of the swollen river, his eyes bright with tactical hunger. "Give me sixty lancers—we can break their rear before they reach the treeline and end their raid in one hour!"
+
+Eldar looked at the clay rise—and saw instantly that Kael was right about the tactical opening. Sixty Black Banner lancers under Eldar's or Kael's hand would have crushed that retreating wing and won a dazzling skirmish victory that ballads would have repeated from Rimegard to Goldmere.
+
+Then Eldar turned his eyes back to the dark, surging water slamming against the cracked third pier of Greybridge, where two dozen Domain engineers and sappers were waist-deep in freezing current driving iron dogs into splitting oak beams.
+
+"And if a second party hits the west abutment while sixty lancers are two miles up the ridge—or if that pier goes while we are chasing applause—every grain wagon from the western farms stops dead before midwinter," Eldar answered evenly. "We hold the bridge, Kael. Pull your men back into a tight screen on the west bank and put spare ropes in the engineers' hands."
+
+Kael stared at him for two heartbeats, frustration flaring sharp across his face—then exhaled, nodded once, and wheeled his horse back toward the abutment.
+
+For four days, Eldar stayed on that bridge. He stood in the mud beside timber-wrights, hauled hawser cables alongside Bannermen, and when a shattered bracing beam collapsed under a sudden surge of driftwood and pinned a young Domain sapper against the stone cutwater, Eldar vaulted straight down onto the slick ledge without waiting for ropes. Bracing his shoulder and ribs against the wet oak baulk, he heaved the soaked timber high enough for two engineers to drag the trapped man clear.
+
+The beam slammed back across his left side as the current kicked it loose, cracking three ribs cleanly.
+
+Eldar climbed back up the embankment with blood on his lip and grey pallor under his jaw, refused to leave the bank until the temporary truss was bolted solid and the first test-wagon rolled safely across the planks, and only then let the surgeon bind his chest tightly with linen straps. Four personnel died during those four days at Greybridge. Nine more were wounded. The bridge stood. The winter supply artery stayed open.
+
+On the fifth morning, as Kael Draven stood beside him watching the first double-team barley carts roll steadily across the repaired span, Kael looked down at his own gauntlets and spoke more quietly than usual.
+
+"If you had let me chase them up that ridge, my lord," Kael admitted, "we might have hung twenty enemy banners in Blackthorne Hall and watched half the Ward go hungry in January."
+
+"Banners don't mill flour, Kael," Eldar replied, wincing only faintly as he took a shallow breath against the tight rib-bindings. "You saw a clean opening—that is good eye-work. Just never forget what the enemy wanted you to look at, and what they hoped you would leave unguarded behind your back."
+
+That four-day decision at Greybridge crystallized what the Garamov Domain—and half the continent—came to understand about Eldar Garamov. He was the most dangerous warrior on any field he entered, yet he never fought for vanity. Every bruise, every cracked rib, every refusal of cheap glory served the ordinary households who needed an unbroken bridge before snow closed the valley.
+
+---
+
+### The Rose Against the Black Stone (Age 31)
+
+For three years after Greybridge, Blackthorne Keep functioned with clockwork precision—and a quiet, austere emptiness at its private centre. Serella guarded the archives and kept her brother's company at supper; Cedric kept the Banner honed; Odran watched the passes; Grandfather Vane poured his afternoon tea in the south window. Eldar ruled cleanly, justly, and with astonishing stamina. Yet the hearth Elira had spoken of on her final afternoon remained cool at the edges.
+
+At thirty-one, Eldar married **Aliya Jamiyeva**.
+
+The canon leaves the exact circumstances of their first meeting open, and this chronicle invents no staged romance to fill that silence. What history and the lived household both confirm is what their marriage actually was: not the absorption of a quiet wife into a towering sovereign's shadow, but the union of two whole, formidable, independent minds.
+
+Aliya retained her own name—Jamiyeva—and her own clear, numerate, unapologetic judgement. She did not arrive at Blackthorne Keep to praise every decree Eldar signed or soften every hard truth with courtly flattery. Within her first spring, she was walking the Ward granaries with Master Garran Holt, questioning why three hillside hamlets paid higher cartage rates on winter salt, planting climbing mountain roses against the sheltered south stone where everyone told her the late frosts would kill them, and sitting across from Eldar at the evening supper table telling him plainly when she thought a council memorandum had missed the human cost of a toll rule.
+
+Eldar did not merely tolerate her candour. He loved it—with a deep, steady, unguarded tenderness that astonished people who only knew the stern Grand Duke of the outer hall.
+
+On ordinary autumn evenings when the last clerk had gone down the stair and rain drummed against the leaded panes of the Upper Solar, the man who could freeze a room of Electors with a glance sat in his shirtsleeves beside the fire, peeling a winter pear with a small bone-handled knife and handing half across to Aliya while she checked household linen tallies on her knee.
+
+"You are smiling at a grain-shrinkage table," Eldar noted mildly one evening, watching the firelight catch the dark hair tucked behind her ear.
+
+"I am smiling because Master Holt thought I would not notice he hid twelve extra sacks of dry oats in the east cellar in case the hill shepherds came short in February," Aliya replied without looking up, her pen hovering over the column. "He acts as if mercy has to be smuggled past the Grand Duke like contraband."
+
+"Holt learned caution during the bad winters," Eldar said, his expression softening into quiet warmth. "Tell him tomorrow that the twelve sacks are entered openly as winter shepherd reserve, and add ten more from the contingency purse. And tell him you caught his arithmetic in four minutes—he respects people who actually add the column."
+
+Aliya looked up then, studying his face in the amber light—the fine lines around his eyes from years of mountain wind, the faint stiffness in his right shoulder when damp weather settled in, the deep, quiet steadiness of a man who carried thirty-one thousand lives without ever boasting of the weight.
+
+"You missed supper in the hall again," she said gently.
+
+"The Frostgate watch rotation needed signing before the courier left."
+
+"And the soup is cold unless you eat it now." She set her ledger aside, rose, and placed a warm trencher of mutton broth and dark rye bread squarely in front of him, resting one palm briefly against the back of his neck where the tension gathered after long councils. "You cannot protect thirty-one thousand people by starving the one man whose signature keeps the passes lawful, Eldar."
+
+He caught her wrist lightly, kissed the inside of her palm—simple, unhurried, wholly free of court performance—and reached for the spoon. "My mother told me before she died to keep room in this Keep for someone who would laugh at me when I grew too solemn."
+
+"I rarely laugh at you," Aliya answered, sitting back down beside him with a dry glint in her dark eyes. "Mostly I audit you. Though if you keep skipping midday meals, I may start laughing out loud in front of Cedric."
+
+"Do not give Cedric ammunition," Eldar said, a low, genuine laugh rising in his chest. "He already thinks I sleep too little."
+
+Out of that mutual respect—not romantic sentiment alone, nor political convenience—grew the constitutional architecture of Eldar's thirty-second year: the **Standing Regency Writ** granting Aliya lawful, conditional civil authority over Blackthorne's courts, granaries, and domestic administration whenever sovereign absence placed him beyond courier reach, paired cleanly with the separate **Command Continuity Charter** entrusting military succession of the Black Banner to Cedric Ravenshield.
+
+Eldar did not draft those two instruments because he doubted Aliya's courage or Cedric's loyalty. He drafted them precisely because he respected both of them too deeply to blur civil law into military command, or to leave the Domain vulnerable to chaos if winter weather or southern war severed the mountain roads. When Aliya argued over two clauses of the Writ—insisting that her emergency relief authority must rest on audited thresholds rather than vague royal discretion, and that her signature must never be mistaken for a transfer of his sovereignty—Eldar listened to every word, amended the draft in his own hand, and sealed it cleanly beside her mark.
+
+---
+
+### The Threshold of Dawn Watch (Age 32 · Campaign Day 1)
+
+By late autumn of his thirty-second year, Eldar Garamov stood at the absolute summit of human capability and earned authority—yet remained entirely, recognizably human.
+
+He knew the exact creak of every outer stair in Blackthorne Keep. He knew which watch-sergeants at the thirty-one frontier stations had new children born since spring, and which mule-tracks above Greybridge needed fresh gravel before snow sealed the ditches. He knew the quiet pride in Serella's posture when she closed the Dynastic Register after an honest day's work; the watchful loyalty behind Cedric's blunt morning briefings; the restless, charming intelligence of his cousin Cassian—still kin at the supper table, still observant of southern grain factors, his concealed correspondence with Master Severic Nhal wholly unknown to Eldar because no corroborated evidence had yet crossed the sovereign's desk.
+
+And he knew the quiet peace of waking before dawn beside Aliya, pulling on his dark wool tunic and leather belt without waking her, stepping out onto the cold basalt battlements as Night's Crown caught the first pale grey light above the eastern ridges.
+
+On **Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)**, Eldar stood upon that parapet with two hundred active Black Banner cadre on station below (of the one thousand sworn across the Domain's watches and reserves), one thousand nine hundred tonnes of winter grain sealed dry in the stone granaries, and five hundred sixty-five kilometres of closed frontier standing quiet under early frost.
+
+Far to the south, in Valedorn, bells were tolling for a dead king—though no physical courier had yet ridden up through the mist of the Frostgate approach to place that sealed dispatch in Eldar's hands. No Electors had been summoned by Blackthorne. No Great Gathering had convened.
+
+Eldar breathed the cold mountain air slowly, felt the faint familiar echo of Widow's Notch in his right shoulder, remembered his father's voice saying *ink never feels cold*, remembered his mother's quiet warning not to turn hard, and turned his eyes south along the misty passes. Whatever rode up those stones in the days ahead would not meet a myth carved out of legend. It would meet a man—tested by betrayal, chastened by his own acknowledged mistake, deepened by grief, steadied by love, and utterly unbroken in the principles that had made him sovereign.

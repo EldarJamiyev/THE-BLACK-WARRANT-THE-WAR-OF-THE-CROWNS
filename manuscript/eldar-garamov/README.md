@@ -8,9 +8,9 @@ Eldar is the setting's singular, near-mythic human standard. In every scene duri
 
 ## Current manuscript
 
-1. [the-making-of-the-unconquered.md](./the-making-of-the-unconquered.md) — seven-movement chronicle, 11,505 whitespace-separated words.
+1. [the-making-of-the-unconquered.md](./the-making-of-the-unconquered.md) — expanded lifetime chronicle (Movements I–VII plus Part II — The Private Ledger, Movements VIII–XI), 22,434 whitespace-separated words.
 
-The chronicle covers childhood and family foundations, adolescence and the ten formative experiences, Frostgate Relief, succession, the Lost Brotherhood and Black Banner, war and frontier trauma, Widow's Notch, the age-26 winter-crossing mistake, Elira's final illness and death, Greybridge, marriage to Aliya, and Eldar's public/private identity.
+The chronicle covers childhood and family foundations, adolescence and the ten formative experiences, Frostgate Relief, succession, the Lost Brotherhood and Black Banner, war and frontier trauma, Widow's Notch, the age-26 winter-crossing mistake, Elira's final illness and death, Greybridge, marriage to Aliya, and Eldar's public/private emotional interiority.
 
 ## Character Excellence Programme
 
@@ -21,8 +21,9 @@ The cast-wide development framework is indexed at [manuscript/character-developm
 1. ELDAR_GARAMOV_CANON.md is binding for Eldar's characterization, fixed chronology, relationships, injuries, outcomes and the non-supernatural boundary.
 2. docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md tracks what is established, expanded, partial or unresolved and maps every inspiration to original themes.
 3. docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md is the source-aware twenty-two-movement companion chronicle.
-4. WORLD_ATLAS_SEVEN_EMPIRES.md governs geography, routes, institutions, borders, settlement names and material constraints.
-5. This directory carries literary scenes. It may add connective scenes where requested, but it may not silently override the sources above.
+4. docs/ELDAR_GARAMOV_POLITICAL_LEGACY.md is the complete political, constitutional, fiscal, and institutional stewardship treatise (18,343 words) explicitly separating Established History, Source-Supported Interpretation, Unresolved Matters, and Proposed Literary Development.
+5. WORLD_ATLAS_SEVEN_EMPIRES.md governs geography, routes, institutions, borders, settlement names and material constraints.
+6. This directory carries literary scenes. It may add connective scenes where requested, but it may not silently override the sources above.
 
 ## Editorial rules
 
@@ -61,13 +62,17 @@ The interlude gives clearer stages for the early household years, small duties, 
 
 ## Companion-scene development
 
+- [The Quiet Winter Table — Eldar Garamov (Ages 14–16)](./companion-scenes/eldar-the-quiet-winter-table.md) — Eldar emotional companion scene (3,686 words) dramatizing ordinary winter domestic life with Roderan, Elira, Serella, Cassian, and Grandfather Vane after his second and final lesson, alongside Soren Halvek and Master Othren Malrec.
+- [The Brothers Who Walked Away — Eldar Garamov (Ages 18–22)](./companion-scenes/eldar-the-brothers-who-walked-away.md) — Eldar emotional companion scene (3,498 words) dramatizing Tavian Merrow's aftermath, Ilyan Sorell's kept confidence, Roderan's empty chair, the fracture of the Lost Brotherhood (distinct from the Black Banner), Lord Corvin's private dismissal, and the ~600-strong founding muster of the Black Banner.
+- [The Ledger of Restitution — Eldar Garamov (Ages 24–27)](./companion-scenes/eldar-the-ledger-of-restitution.md) — Eldar emotional companion scene (3,403 words) dramatizing the 40-day Widow's Notch convalescence, the age-26 winter-crossing review and doorstep refusal of reconciliation, Duchess Elira's five-week fatal lung fever, and the Unanswered Call.
+- [Hearth Before Dawn — Eldar Garamov (Ages 28–32)](./companion-scenes/eldar-hearth-before-dawn.md) — Eldar emotional companion scene (2,793 words) dramatizing Greybridge's four-day defence (declining Ser Kael Draven's pursuit to save the span), equal private partnership with Aliya Jamiyeva, sealing the Standing Regency Writ and Command Continuity Charter, and the private twenty minutes before Campaign Day 1 · 06:00 Dawn Watch.
 - [The Weight of the Writ — Aliya Jamiyeva](./companion-scenes/aliya-the-weight-of-the-writ.md) — a third-person-limited Campaign Day 1 development fragment. It is **not** a completed chapter and must not be counted toward the 10,001-word threshold until expanded and continuity-reviewed.
 - [The Weight of a Record — Serella Garamov](./companion-scenes/serella-the-weight-of-record.md) — proposed Campaign Day 1 fragment about evidence, family memory and archival responsibility.
 - [The Names Beneath the Muster — Cedric Ravenshield](./companion-scenes/cedric-the-names-beneath-the-muster.md) — proposed Campaign Day 1 fragment about command, the finite Banner and the people behind the rolls.
-- [The Cost of a Bargain — Cassian Garamov](./companion-scenes/cassian-the-cost-of-a-bargain.md) — proposed Campaign Day 1 fragment about rationalization, coercive pressure and accountability, without adding new transactions or conspirators.
+- [The Cost of a Bargain — Cassian Garamov](./companion-scenes/cassian-the-cost-of-a-bargain.md) — Campaign Day 1 development fragment about rationalization, coercive pressure and accountability (now expanded into completed Chapter 04: `manuscript/character-development/chapters/04-cassian-the-price-of-a-secret.md`).
 - [The Shape of Uncertainty — Lucien Veyne](./companion-scenes/lucien-the-shape-of-uncertainty.md) — proposed Campaign Day 1 fragment about strategic reasoning, evidence and the limits of political prediction.
 
-Companion scenes are a workspace for character-centred development. Promote a scene into the completed manuscript sequence only after its POV, chronology, canon and minimum word-count gates pass.
+Companion scenes are a workspace for character-centred development and emotional depth; they remain separate from the 10,001-word standalone completed-chapter register in `manuscript/character-development/chapters/README.md`.
 
 ## Campaign-era supporting cast
 

@@ -100,9 +100,7 @@ export class CognitiveNPCBrain {
             { label: 'Garamov Compact Standing', value: c.polityId === 'garamov_domain' ? 20 : 8, decayPerMonth: 0 }
           ],
           memories: [
-            c.polityId === 'garamov_domain'
-              ? 'Sworn to House Garamov at Blackthorne Keep.'
-              : 'Received initial reports of King Aldric III\'s death in Valedorn.'
+            this._buildInitialMemoryLine(c)
           ],
           shortTerm: [],
           episodic: [],
@@ -135,6 +133,23 @@ export class CognitiveNPCBrain {
         this.state.resolvedTopics[c.id] = [];
       }
     }
+  }
+
+  _buildInitialMemoryLine(character) {
+    const polityId = character?.polityId || '';
+    const locationId = character?.locationId || '';
+    const currentDay = (this.state?.meta?.totalDaysElapsed || 0) + 1;
+    if (polityId === 'garamov_domain') {
+      return 'Sworn to House Garamov at Blackthorne Keep.';
+    }
+    if (polityId === 'valedorn' || locationId === 'valedorn_city' || locationId === 'valedorn') {
+      return 'Present in Valedorn at Dawn Watch as palace bells toll the death of King Aldric III.';
+    }
+    if (currentDay >= 4) {
+      return 'Received courier reports of King Aldric III\'s death in Valedorn.';
+    }
+    const seatLabel = locationId ? locationId.replace(/_/g, ' ') : 'their regional seat';
+    return `Standing late-autumn watch at ${seatLabel}; awaiting sealed couriers from Valedorn.`;
   }
 
   _normalizeArchiveToken(raw) {
@@ -684,9 +699,7 @@ export class CognitiveNPCBrain {
       fear: defaultFear,
       resentment: defaultResentment,
       memories: [
-        base?.polityId === 'garamov_domain'
-          ? 'Sworn to House Garamov at Blackthorne Keep.'
-          : 'Received initial reports of King Aldric III\'s death in Valedorn.'
+        this._buildInitialMemoryLine(base)
       ],
       shortTerm: [],
       episodic: [],

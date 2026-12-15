@@ -1045,8 +1045,14 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
           eventId: 'ev_canon_dawn_watch',
           summary: prof.polityId === 'garamov_domain'
             ? 'Campaign Day 1 Dawn Watch: Eldar Garamov holds Blackthorne Keep with 200 active Black Banner cadre and 1,900 t winter grain.'
-            : 'King Aldric III has died in Valedorn; four of seven Elector votes are required for High Throne recognition.',
-          source: prof.polityId === 'garamov_domain' ? 'Blackthorne Keep Ledger' : 'Continental Herald',
+            : (prof.polityId === 'valedorn' || prof.locationId === 'valedorn_city' || prof.locationId === 'valedorn')
+              ? 'King Aldric III has died in Valedorn at Dawn Watch; four of seven Elector votes are required for High Throne recognition.'
+              : `Campaign Day 1 Dawn Watch at ${String(prof.locationId || prof.polityId || 'regional seat').replace(/_/g, ' ')}; awaiting sealed couriers from Valedorn and the continental roads.`,
+          source: prof.polityId === 'garamov_domain'
+            ? 'Blackthorne Keep Ledger'
+            : (prof.polityId === 'valedorn' || prof.locationId === 'valedorn_city' || prof.locationId === 'valedorn')
+              ? 'Valedorn Palace Watch'
+              : 'Local Seat Ledger',
           tick: 0,
           day: 1,
           confidence: 0.98,
@@ -1163,15 +1169,23 @@ export function ensureNpcEpistemicRecord(state, npcId) {
   if (!lr || !npcId) return null;
   if (!lr.epistemicKnowledge[npcId]) {
     const ch = getAuthoritativeCharacter(npcId);
+    const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
+    const atValedorn = ch?.polityId === 'valedorn' || ch?.locationId === 'valedorn_city' || ch?.locationId === 'valedorn';
+    const isDomain = ch?.polityId === 'garamov_domain';
+    const knowsAldricYet = atValedorn || currentDay >= 4;
     lr.epistemicKnowledge[npcId] = {
       knownFacts: [
         {
           id: `fact_init_${npcId}`,
           eventId: 'ev_canon_dawn_watch',
-          summary: 'King Aldric III is dead; Valedorn’s High Throne awaits four of seven Elector votes.',
-          source: 'Regional Herald',
+          summary: knowsAldricYet
+            ? 'King Aldric III is dead; Valedorn’s High Throne awaits four of seven Elector votes.'
+            : isDomain
+              ? 'Campaign Day 1 Dawn Watch at Blackthorne Keep: the 565 km closed frontier holds and no courier from Valedorn has yet reached Frostgate.'
+              : `Standing late-autumn watch at ${String(ch?.locationId || 'regional seat').replace(/_/g, ' ')}; awaiting sealed couriers from Valedorn.`,
+          source: atValedorn ? 'Valedorn Palace Watch' : (knowsAldricYet ? 'Regional Herald' : 'Local Watch Ledger'),
           tick: lr.tickCounter || 0,
-          day: (state.meta?.totalDaysElapsed || 0) + 1,
+          day: currentDay,
           confidence: 0.9,
           originNodeId: ch?.locationId || 'valedorn_city',
           tags: ['succession']
@@ -5137,12 +5151,14 @@ export function createInitialCharacterLivesState(graph, npcAgents = {}) {
           {
             id: `ph_open_${ch.id}`,
             day: 1,
-            epistemicKind: ch.polityId === 'valedorn' ? 'direct_experience' : 'verified_knowledge',
+            epistemicKind: (ch.polityId === 'valedorn' || homeLocationId === 'valedorn_city' || homeLocationId === 'valedorn') ? 'direct_experience' : 'direct_experience',
             category: 'world_turning_point',
             summary: ch.polityId === 'garamov_domain'
-              ? `Stood watch at ${homeLocationId.replace(/_/g, ' ')} on Dawn Watch as word arrived of King Aldric III's death.`
-              : `Received official notice of King Aldric III's death and the High Throne interregnum.`,
-            source: ch.polityId === 'valedorn' ? 'Witnessed at Valedorn' : 'Chancery Dispatch',
+              ? `Stood Dawn Watch at ${homeLocationId.replace(/_/g, ' ')} under the closed 565 km frontier before southern couriers reached Frostgate.`
+              : (ch.polityId === 'valedorn' || homeLocationId === 'valedorn_city' || homeLocationId === 'valedorn')
+                ? `Witnessed the Dawn Watch bells in Valedorn announcing King Aldric III's death and the High Throne vacancy.`
+                : `Kept late-autumn duties at ${homeLocationId.replace(/_/g, ' ')}, awaiting sealed couriers from Valedorn.`,
+            source: (ch.polityId === 'valedorn' || homeLocationId === 'valedorn_city' || homeLocationId === 'valedorn') ? 'Witnessed at Valedorn' : 'Local Seat Watch',
             involvedIds: []
           }
         ],
@@ -5887,7 +5903,7 @@ export function createInitialCassianInquiryState() {
     verifiedEvidenceCount: 0,
     rumorOnlyAccusations: 0,
     secretProtected: true,
-    authorizedSecretHolders: ['cassian_garamov', 'severic_nhal', 'eldar_garamov'],
+    authorizedSecretHolders: ['cassian_garamov', 'severic_nhal'],
     confrontations: [],
     judgment: null
   };
@@ -6220,6 +6236,24 @@ export function addCassianEvidencePiece(state, spec = {}) {
   const distinctVerifiedKinds = new Set(inq.evidence.filter(e => e.verified && e.confidence >= 0.72).map(e => e.kind));
   inq.verifiedEvidenceCount = inq.evidence.filter(e => e.verified && e.confidence >= 0.72).length;
   inq.corroborationScore = distinctVerifiedKinds.size + (inq.verifiedEvidenceCount >= 2 ? 1 : 0);
+  if (piece.verified && piece.confidence >= 0.72) {
+    const newHolders = new Set(Array.isArray(inq.authorizedSecretHolders) ? inq.authorizedSecretHolders : ['cassian_garamov', 'severic_nhal']);
+    if (/\bodran\b/i.test(piece.provenance) || piece.acquiredVia === 'counter_intelligence' || piece.acquiredVia === 'cipher_interception') {
+      newHolders.add('odran_voss');
+    }
+    if (spec.acquiredBy && typeof spec.acquiredBy === 'string') {
+      newHolders.add(spec.acquiredBy);
+    }
+    if (Array.isArray(spec.authorizedHolderIds)) {
+      for (const hid of spec.authorizedHolderIds) {
+        if (hid && typeof hid === 'string') newHolders.add(hid);
+      }
+    }
+    if (distinctVerifiedKinds.size >= 2 && inq.verifiedEvidenceCount >= 2) {
+      newHolders.add('eldar_garamov');
+    }
+    inq.authorizedSecretHolders = [...newHolders];
+  }
   if (inq.stage === 'latent' || inq.stage === 'leak_active' || inq.stage === 'human_cost_realized') {
     inq.stage = 'evidence_gathering';
   }

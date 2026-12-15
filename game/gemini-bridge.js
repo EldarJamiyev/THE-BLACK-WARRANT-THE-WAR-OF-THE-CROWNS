@@ -557,10 +557,18 @@ export function buildCognitivePromptPacket({
     if (vis === 'domain_confidential') {
       return canSeeDomainInternals;
     }
-    // secret_inquiry: only visible to Garamov inner circle, or via explicit NPC knownSecrets or attached Parley Evidence cards
+    // secret_inquiry: Cassian inquiry flags require explicit authorization or public exposure; other domain secrets allow Garamov inner circle or verified secret provenance
+    const isCassianInquiryFlag = /cassian|veiled_leak/i.test(flagKey);
+    const cassianStateForFlag = simState?.politics?.cassianInquiry || null;
+    if (isCassianInquiryFlag && cassianStateForFlag?.secretProtected !== false) {
+      const holders = Array.isArray(cassianStateForFlag?.authorizedSecretHolders) ? cassianStateForFlag.authorizedSecretHolders : [];
+      const hasSecretRec = (epistemicView.knownSecrets || []).some(s => s && (s.id === 'secret_cassian_veiled' || String(s.id || '').startsWith('secret_cassian_proved_')));
+      return speakerId === 'cassian_garamov' || holders.includes(speakerId) || hasSecretRec;
+    }
     if (isGaramovInner) return true;
     const keyWords = flagKey.replace(/^flag_/, '').split('_').filter(w => w.length >= 4);
-    const matchesSecret = knownSecretsText.length > 0 && keyWords.some(w => knownSecretsText.includes(w));
+    const pureSecretsText = (epistemicView.knownSecrets || []).map(s => `${s.eventId || ''} ${s.summary || ''}`).join(' ').toLowerCase();
+    const matchesSecret = pureSecretsText.length > 0 && keyWords.some(w => pureSecretsText.includes(w));
     const playerPresentedEvidence = evidenceText.length > 0 && keyWords.some(w => evidenceText.includes(w));
     return matchesSecret || playerPresentedEvidence;
   };
@@ -761,22 +769,32 @@ export function buildCognitivePromptPacket({
   const cassianInq = simState?.politics?.cassianInquiry || null;
   const cassianEval = cassianInq ? evaluateCassianEvidence(simState) : null;
   const authorizedHolders = Array.isArray(cassianInq?.authorizedSecretHolders) ? cassianInq.authorizedSecretHolders : [];
-  const knowsCassianDomainDossier = Boolean(
-    cassianInq && (
-      speakerId === 'cassian_garamov'
-      || speakerId === 'odran_voss'
-      || speakerId === 'aliya_jamiyeva'
-      || speakerId === 'serella_garamov'
-      || authorizedHolders.includes(speakerId)
-      || !cassianInq.secretProtected
-      || cassianInq.stage === 'judged'
-      || knownSecretsText.includes('cassian')
+  const hasVerifiedCassianSecretRecord = (epistemicView.knownSecrets || []).some(s =>
+    s && (
+      s.id === 'secret_cassian_veiled'
+      || String(s.id || '').startsWith('secret_cassian_proved_')
+      || (Array.isArray(s.tags) && s.tags.includes('cassian') && (s.tags.includes('corroborated') || s.tags.includes('secret')))
     )
+  );
+  const isCassianPubliclyExposed = Boolean(cassianInq && !cassianInq.secretProtected);
+  const knowsCassianDomainDossier = Boolean(
+    cassianInq && speakerId !== 'severic_nhal' && (
+      speakerId === 'cassian_garamov'
+      || authorizedHolders.includes(speakerId)
+      || hasVerifiedCassianSecretRecord
+      || isCassianPubliclyExposed
+    )
+  );
+  const debtAmountVerified = Boolean(
+    speakerId === 'cassian_garamov'
+    || cassianInq?.stage === 'confronted'
+    || isCassianPubliclyExposed
+    || (Array.isArray(cassianInq?.evidence) && cassianInq.evidence.some(e => e && e.verified && Number(e.confidence || 0) >= 0.72 && (e.kind === 'debt_ledger' || e.kind === 'payment_ledger')))
   );
   const cassianInquirySummary = cassianInq && knowsCassianDomainDossier
     ? {
         stage: cassianInq.stage,
-        compelledByDebtSM: cassianInq.compelledByDebtSM || 4200,
+        compelledByDebtSM: debtAmountVerified ? (cassianInq.compelledByDebtSM || 4200) : null,
         distinctVerifiedCount: cassianEval?.distinctVerifiedKinds?.length || 0,
         hasSufficientEvidence: Boolean(cassianEval?.hasSufficientEvidence),
         leaksCount: cassianInq.leaksCount || 0,
@@ -786,10 +804,11 @@ export function buildCognitivePromptPacket({
       }
     : (cassianInq && speakerId === 'severic_nhal'
         ? {
-            stage: cassianInq.stage === 'judged' ? 'judged' : 'leverage_active',
+            stage: cassianInq.stage === 'judged' ? 'judged' : (cassianInq.stage === 'confronted' ? 'confronted' : 'leverage_active'),
             compelledByDebtSM: cassianInq.compelledByDebtSM || 4200,
+            eldarKnowsSecret: Boolean(authorizedHolders.includes('eldar_garamov') || !cassianInq.secretProtected || cassianInq.stage === 'confronted' || cassianInq.stage === 'judged'),
             judgment: cassianInq.stage === 'judged' ? (cassianInq.judgment?.disposition || 'settled') : null,
-            secretProtected: true
+            secretProtected: Boolean(cassianInq.secretProtected)
           }
         : null);
 
@@ -1363,11 +1382,12 @@ export function synthesizeOfflineDialogue(packet) {
       line = `${beat} "Count sacks, not parchment flourishes, Eldar. Domain reserves stand at ${grain.toLocaleString()} tonnes (${veyraCtx.distressLevel}/100 distress)—audit the factors before cold snaps the mill-races."`;
     }
   } else if (speaker.id === 'severic_nhal') {
-    const knownFactCount = packet?.epistemicContext?.verifiedFacts?.length || 0;
-    const asksUnknown = hasSecretOrBetray && knownFactCount === 0 && !cassianSum;
+    const canReferenceCassianNote = Boolean(
+      cassianSum && (cassianSum.eldarKnowsSecret || cassianSum.stage === 'confronted' || cassianSum.stage === 'judged' || !cassianSum.secretProtected)
+    );
     emotionPrimary = 'silken_calculus';
     intensity = 0.68;
-    line = asksUnknown
+    line = !canReferenceCassianNote
       ? `${beat} "Rumours fly faster than sledges across Night's Crown, Grand Duke, and I never buy gossip I haven't priced in coin. Bring signed surety or authenticated Valedorn bills if you wish to trade with Master Severic Nhal."`
       : `${beat} "Sentimental loyalty never cleared a single bill of exchange in Lion Square, Grand Duke. A note for ${(cassianSum?.compelledByDebtSM || 4200).toLocaleString()} silver marks is quiet arithmetic—tell me plainly what coin or neutrality Blackthorne buys before spring."`;
   } else if (speaker.id === 'roderic_vael' && (hasThreat || hasCrownOrElector || hasQuestion)) {

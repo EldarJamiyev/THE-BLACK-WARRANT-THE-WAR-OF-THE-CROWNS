@@ -176,3 +176,31 @@ A relationship must not jump from distrust to devotion, or from disagreement to 
 ## Arc completion
 
 An arc is not complete because its planned scene list exists. It is complete only when drafted scenes demonstrate the movement, preserve continuity, and carry consequences into later chapters. The chapter register must then be updated with final POV, chronology, source lineage and actual whitespace-separated word count.
+
+
+---
+
+## Completed Pre-Campaign Viewpoint Quartet (Synchronization Record)
+
+With the completion of **Chapter 04 (`04-cassian-the-price-of-a-secret.md`)**, four full-length single-viewpoint chapters now anchor the Garamov inner circle's movement toward **Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)**:
+1. **Chapter 01 — Aliya Jamiyeva (`01-aliya-the-rose-against-the-black-stone.md`):** Establishes civil agency, single-ledger granary scrutiny (**1,900 tonnes**), independent marital partnership, and acceptance of the civil-only **Standing Regency Writ**.
+2. **Chapter 02 — Serella Garamov (`02-serella-the-keeper-of-the-register.md`):** Establishes archival custodianship of the **Dynastic Register**, boundary pillar legality (`P-001`–`P-121`), familial affection weighed against statutory rigour, and cautious unease over gate-slip anomalies without unsupported accusation.
+3. **Chapter 03 — Eldar Garamov (`03-eldar-the-weight-of-the-black-stone.md`):** Establishes peak-human, strictly mortal sovereign stewardship across Frostgate, Greybridge, the sealing of the continuity instruments, and Dawn Watch prior to physical courier arrival from Valedorn.
+4. **Chapter 04 — Cassian Garamov (`04-cassian-the-price-of-a-secret.md`):** Completes the domestic pressure arc—dramatizing genuine remembered family warmth, sharp commercial judgement (exposing **Factor Merrin's** Blackfen liquidity trap), the coercive **4,200 SM** Valedorn surety squeeze held by **Master Severic Nhal**, the gradual erosion of easy kinship under secrecy, the sting of witnessing Aliya's civil writ and Cedric's military charter from the margin, and the unresolved Dawn Watch reckoning without guaranteed forgiveness.
+
+### Cross-Arc Continuity & Epistemic Synchronization Rules
+
+All subsequent ensemble arcs (**Arcs E, F, G, and H**) and post-Day-1 campaign expansions must preserve four synchronized continuity locks established across Chapters 01–04 and verified in runtime simulation (`game/living-realm.js`, `game/gemini-bridge.js`, `game/npc-brain.js`):
+
+1. **Strict Two-Holder Isolation of Cassian's Secret at Day 1 · 06:00:**
+   - Only **Cassian Garamov** and **Master Severic Nhal** know the **4,200 SM** Valedorn promissory notes and the concealed merchant-factor correspondence on Campaign Day 1.
+   - **Eldar Garamov** is **not** an initial secret holder. Neither **Aliya Jamiyeva**, **Serella Garamov**, **Cedric Ravenshield**, nor **Odran Voss** possesses the confidential Cassian dossier at 06:00.
+   - Disclosure in any future scene or campaign branch requires **physical, corroborated evidence** (`evaluateCassianEvidence()` two-source proof rule) acquired through real investigative provenance—never an intuitive leap, a single rumour, or an authorial shortcut.
+2. **Physical Courier Latency Across All Seven Political Worlds:**
+   - At **Campaign Day 1 · Late Autumn · 06:00**, only characters physically inside **Valedorn** possess direct confirmation of **King Aldric III's** death.
+   - Characters at **Blackthorne Keep**, **Rimegard** (**King Rovan III**), **Aurevannis** (**Emperor Darius Varkhan**), **Thornhall**, **Silvercross**, **Lumenhold**, and distant regional seats operate solely on autumn rumours of failing health until physical couriers cross the passes and rivers.
+3. **Protection of Loyal Ensemble Characters:**
+   - No future scene in **Arc H (The Opponent's Account)** or the Valedorn succession sequence may transfer Cassian's covert compromise to **Aliya Jamiyeva**, **Serella Garamov**, **Cedric Ravenshield**, **Lucien Veyne**, **Ser Kael Draven**, **Aldwin Crowe**, **Odran Voss**, or sworn Black Bannermen.
+   - Equally, **Master Severic Nhal's** upper Veiled Court hierarchy remains strictly undisclosed; opposition agency is earned through concrete debt leverage, credit tightening (such as choking Factor Hollen's northern wool silver), and timing pressure—never omniscient shadow cabals.
+4. **Proportional, Unscripted Accountability:**
+   - Cassian's post-Day-1 trajectory remains genuinely open across campaign causality: voluntary confession before the thirty-day promissory window matures, Odran Voss's corroborated two-source exposure, private sealed household judgement (`secretProtected === true` preventing unauthorized leakage), or formal High Court reckoning. In every branch, remorse and coercion are weighed honestly without ever guaranteeing automatic forgiveness or erasing the real institutional risk imposed on Blackthorne Keep's **1,900-tonne** winter grain horizon.

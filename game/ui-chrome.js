@@ -60,7 +60,8 @@ export function renderLeftRailHTML(sim, activeDrawerId = null) {
     chronicle: 'Annals & Cards'
   };
   let lastGroup = null;
-  return LEFT_DRAWERS.map(d => {
+  const headerHtml = `<div class="rail-section-banner" aria-hidden="true"><span>DOMINION &amp; COURT</span></div>`;
+  return headerHtml + LEFT_DRAWERS.map(d => {
     const divider = (lastGroup && lastGroup !== d.group)
       ? `<div class="rail-divider" role="separator" data-group="${esc(d.group)}"></div>`
       : '';

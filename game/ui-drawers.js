@@ -281,24 +281,29 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
   if (drawerId === 'realm') {
     const expandedCounts = sim.graph?.expandedWorld?.counts || null;
     return `
-      <div class="drawer-hero-banner">
+      <div class="artisan-realm-subtabs" role="navigation" aria-label="Realm sections">
+        <a href="#realmSurveySec" class="artisan-realm-tab active">Realm</a>
+        <a href="#realmPermitsSec" class="artisan-realm-tab">Laws &amp; Permits</a>
+        <a href="#realmEstatesSec" class="artisan-realm-tab">High Court &amp; Estates</a>
+      </div>
+      <div class="drawer-hero-banner artisan-realm-hero" id="realmSurveySec">
         <img src="${esc(formatArtUrl(ART_ASSETS.factions.worldPremise))}" alt="The Garamov Domain — Night's Crown" referrerPolicy="no-referrer">
         <div class="drawer-hero-caption">
           <strong>The Surveyed Garamov Domain</strong>
           <small>18,240 km² · 565.0 km Closed Perimeter · 121 Principal Pillars · 387 Cairns</small>
         </div>
       </div>
-      <div class="drawer-section">
+      <div class="drawer-section artisan-enclave-callout">
         <div class="heraldry-header-strip" data-testid="realm-domain-heraldry">
           ${renderHeraldicBannerHTML('garamov_domain', { size: 'lg' })}
           <div style="min-width:0;flex:1">
-            <h3 style="margin:0 0 4px">Garamov Domain — Sovereign Enclave</h3>
+            <h3 style="margin:0 0 4px">GARAMOV DOMAIN — SOVEREIGN ENCLAVE</h3>
             <p style="margin:0;font-size:12px;color:var(--ink-muted)">Autonomous northern sovereignty of House Garamov, legally distinct from both the Garam Empire and the independent Black Banner brotherhood.</p>
           </div>
         </div>
       </div>
-      <div class="drawer-section">
-        <h3>Great Survey Canon Anchors${expandedCounts ? ` &amp; Continental Atlas (${expandedCounts.totalNavigableLocations.toLocaleString()} Sites)` : ''}</h3>
+      <div class="drawer-section artisan-survey-ledger">
+        <h3>Great Survey Canon Anchors${expandedCounts ? ` (${expandedCounts.totalNavigableLocations.toLocaleString()} Sites)` : ''}</h3>
         <div class="kv-row"><span>Surveyed Area</span><strong>${CANON_ANCHORS.domainAreaKm2.toLocaleString()} km²</strong></div>
         <div class="kv-row"><span>Closed Frontier Perimeter</span><strong>${CANON_ANCHORS.domainFrontierKm.toFixed(1)} km (7 sectors)</strong></div>
         <div class="kv-row"><span>Boundary Markers</span><strong>${CANON_ANCHORS.principalPillars} Pillars (P-001–P-121) · ${CANON_ANCHORS.subsidiaryCairns} Cairns</strong></div>
@@ -307,7 +312,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <div class="kv-row"><span>Defences</span><strong>7 Forts · 31 Watch Stations · 14 Gateways (G-01–G-14)</strong></div>
         <div class="kv-row"><span>Active Roads / Condemned</span><strong>8 Roads (488 km) · Widow's Notch Sealed</strong></div>
       </div>
-      <div class="drawer-section">
+      <div class="drawer-section" id="realmPermitsSec">
         <h3>Closed-Frontier Entry Permits</h3>
         <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">No outsider—including King Rovan III—may lawfully cross Frostgate or Greybridge without Eldar's signed writ.</p>
         <div class="action-row">
@@ -320,7 +325,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           }).join('')}
         </div>
       </div>
-      <div class="drawer-section">
+      <div class="drawer-section" id="realmEstatesSec">
         <h3>Domain High Court Docket (Illuminated Vellum Rulings)</h3>
         ${s.politics.highCourtCases.map(k => `
           <div class="${k.resolved ? 'vellum-inlay' : ''}" style="${k.resolved ? 'margin-bottom:8px' : 'padding:10px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:8px'}">
