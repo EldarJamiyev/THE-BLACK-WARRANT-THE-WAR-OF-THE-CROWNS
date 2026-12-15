@@ -6,6 +6,7 @@
 **Viewpoint status:** Reference biography, not a completed third-person-limited viewpoint chapter.  
 **Word-count status:** Supporting biography; it is not registered as one of the 10,001-word completed character chapters.  
 **Official portrait:** `assets/art/characters/Toğrul Garamov — The Black Thorn ; HOUSE GARAMOV · THE YOUNGER BROTHER OF ELDAR · THE SOVEREIGN'S PERSONAL CHAMPION.jpg`
+![Toğrul Garamov — The Black Thorn](../../assets/art/characters/Toğrul%20Garamov%20%E2%80%94%20The%20Black%20Thorn%20%3B%20HOUSE%20GARAMOV%20%C2%B7%20THE%20YOUNGER%20BROTHER%20OF%20ELDAR%20%C2%B7%20THE%20SOVEREIGN'S%20PERSONAL%20CHAMPION.jpg)
 
 ---
 
