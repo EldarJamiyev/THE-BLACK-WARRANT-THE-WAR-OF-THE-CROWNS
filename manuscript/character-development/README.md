@@ -54,7 +54,15 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 
 ## Completed manuscript work
 
-- [Aliya Jamiyeva — The Rose Against the Black Stone](./chapters/01-aliya-the-rose-against-the-black-stone.md): independent third-person-limited chapter, 10,029 whitespace-separated words. Its count and register entry are checked by `scripts/validate-character-chapters.mjs` during build/test.
+The [character chapter register](./chapters/README.md) is the authoritative list of complete viewpoint chapters, including their verified whitespace-separated word counts. The original Aliya, Serella and Eldar chapters remain intact. Five additional chapters have now been completed, adding **51,757 new words**:
+
+- [Eldar Garamov — The Measure of What Remains](./chapters/04-eldar-the-measure-of-what-remains.md) — 11,433 words: emotional history, grief, accountability, family and constitutional legacy.
+- [Cassian Garamov — The Silver Between Us](./chapters/05-cassian-the-silver-between-us.md) — 10,081 words: genuine family affection, ambition, leverage, wit, coercion and responsibility.
+- [Isolde Valemont — The Lion Under the Crown](./chapters/06-isolde-the-lion-under-the-crown.md) — 10,092 words: divided identity, royal administration, Electoral politics, relationships and the limits of continuity.
+- [Caelia Varden — The Falcon at the Final Switchback](./chapters/07-caelia-the-falcon-at-the-final-switchback.md) — 10,049 words: Avarran identity, wounded-care oath, Pass Council politics, reform and professional rivalry.
+- [Severic Nhal — The Debt of Silence](./chapters/08-severic-the-debt-of-silence.md) — 10,102 words: antagonist intelligence, debt leverage, compartmentalisation, rival operators, personal ambition and operational limits.
+
+Each new chapter has one controlling third-person-limited viewpoint and preserves its character's established knowledge boundaries. The new manuscripts do not, by themselves, alter structured game canon or resolve open campaign outcomes.
 
 ## Programme sequence
 
