@@ -380,7 +380,7 @@ His father, Grand Duke Roderan Garamov, despised ornamental lordship. When Eldar
 
 From his mother, Duchess Elira Garamov, Eldar absorbed the quieter, harder half of the Domain. Twice every week she sat in the Hall of Petitions and High Court down in Blackthorne Ward—a deliberate step down from the fortress ridge into the seat-town of four thousand four hundred residents—hearing boundary quarrels from Thornwell, timber-lot petitions from Pinefall, charcoal-quota complaints from Emberfall, and widow-lease appeals from Grimwater.
 
-Beside Elira sat Eldar’s elder sister, Lady Serella—four years older, dark-blond hair braided tightly back, steel-blue eyes already cool enough to make a dishonest bailiff forget his prepared speech—and their cousin, Lord Cassian Garamov, polite, attentive, always listening carefully to how foreign merchants spoke of House Garamov outside the Frostgate Exchange Yard.
+Beside Elira sat Eldar’s elder sister, Lady Serella—four years older, dark-blond hair braided tightly back, steel-blue eyes already cool enough to make a dishonest bailiff forget his prepared speech—and their cousin, Lord Cassian Garamov, polite, attentive, always listening carefully to how foreign merchants spoke of House Garamov outside the Frostgate Exchange Yard. The youngest of the Garamov children, Toğrul, was eight, four years younger than Eldar. He was still a boy, not yet the towering household champion he would become. He had been left a small task near the family table, where he could watch the adults without being asked to understand matters beyond his years. When Eldar noticed him waiting for attention, he made room beside him and asked what he had copied from the clerk’s slate. The answer was imperfect, but the effort pleased Eldar more than a perfect copy would have.
 
 “Remember the distinction between rule and possession,” Elira told Eldar one evening while Mistress Elowen, the sharp-eyed healer of Blackthorne Infirmary, checked dried willow-bark and linen rolls beside them. “Under the Compact, you hold the courts, coinage, roads, and defence of these eighteen thousand two hundred and forty square kilometres. You do not personally own a miner’s cottage in Orestead or a shepherd’s flock in High Shepherds. Forget that your people hold lawful rights of their own, and you become no better than the tyrants our ancestors broke at Elyrath.”
 
@@ -830,6 +830,8 @@ Eldar did not yet know that King Aldric III was dead.
 
 No exhausted courier from the Royal Messenger Relay had yet spurred up to Frostgate Outer Hall bearing a crimson-sealed letter stamped with the late King’s personal Lion signet. The Seven Electors had not yet been summoned to ballot. The Great Gathering of Crowns had not yet convened. The High Throne of All Crowns stood empty in the south, and every road across the seven empires lay poised on the edge of unwritten history.
 
+At Blackthorne Keep, his younger brother Toğrul was already awake. Twenty-eight years old, broad and powerfully built, he had the stillness of a man who did not need to announce his readiness. His custom-fitted armour and polehammer were kept for the occasions when Eldar assigned him to the front line; he was not a Banner officer and did not command the household watch. He waited for his brother’s instruction rather than assuming what the morning required. Toğrul had no knowledge of the final events in Valedorn beyond what had reached Blackthorne by a credible message. He stood with the family, not ahead of the sovereign’s decisions.
+
 Eldar fastened his dark crimson-lined cloak smoothly across his shoulders, rested one steady hand for a quiet second beside Nightfall on its iron rack, and turned to meet the morning.
 
 Campaign Day 1 had begun.
@@ -845,6 +847,8 @@ His Sovereign Highness, Eldar Garamov — Age 32; Sovereign Grand Duke of the Ga
 Grand Duchess Aliya Jamiyeva — Eldar’s established wife and Grand Duchess by marriage; retains her own name and independent judgment; first civil Regent under the Standing Regency Writ.
 
 Lady Serella Garamov — Age 36; Eldar’s elder sister, Keeper of the Dynastic Register, and chair of the posthumous Regency Council.
+
+Toğrul Garamov — Age 28 at Campaign Day 1; Eldar’s younger full brother, youngest child of Roderan and Elira, and House Garamov’s personal front-line household champion. His exclusive personal loyalty to Eldar is 100/100. He has no command office, independent sovereignty ambition or Black Banner membership; he is distinct from Ser Kael Draven’s Banner champion and assault-command role. Official portrait: [Toğrul Garamov — The Black Thorn](../../assets/art/characters/Toğrul%20Garamov%20%E2%80%94%20The%20Black%20Thorn%20%3B%20HOUSE%20GARAMOV%20%C2%B7%20THE%20YOUNGER%20BROTHER%20OF%20ELDAR%20%C2%B7%20THE%20SOVEREIGN%27S%20PERSONAL%20CHAMPION.jpg).
 
 Lord Cassian Garamov — Eldar’s cousin; publicly loyal within Blackthorne’s inner circle, secretly compromised by Master Severic Nhal of the Veiled Court.
 
