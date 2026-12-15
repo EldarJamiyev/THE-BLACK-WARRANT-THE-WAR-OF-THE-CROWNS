@@ -2784,7 +2784,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
   }
 ];
 
-export const TOGRUL_GARAMOV_CHARACTER = TOGRUL_GARAMOV_CANON;
+export const TOGRUL_GARAMOV_CHARACTER = { ...TOGRUL_GARAMOV_CANON };
 export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15];
 
 // Attach canonical house/family/institution metadata onto every character record
