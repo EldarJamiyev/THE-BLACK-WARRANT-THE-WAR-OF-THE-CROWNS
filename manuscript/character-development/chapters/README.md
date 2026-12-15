@@ -4,7 +4,7 @@ Extended, canon-bounded viewpoint manuscripts for the principal political, milit
 
 ## Saved-file completion register
 
-A chapter is complete only when its current file exists on `main` and exceeds 10,000 whitespace-delimited words. Counts are recalculated from the current UTF-8 Markdown files fetched from GitHub.
+A chapter is counted as complete only when its current file exists on `main` and exceeds 10,000 whitespace-delimited words. Counts are recalculated from the current UTF-8 Markdown files fetched from GitHub during this audit.
 
 | No. | Character / viewpoint | File | Saved words | Status |
 |---:|---|---|---:|---|
@@ -25,9 +25,9 @@ A chapter is complete only when its current file exists on `main` and exceeds 10
 | 15 | Aldwin Crowe | 15-aldwin-crowe-the-memory-that-must-serve.md | 7,396 | Below threshold |
 | 16 | Hadrik Stonehand | 16-hadrik-stonehand-the-honest-weight-of-iron.md | 5,161 | Below threshold |
 | 17 | King Rovan III | 17-king-rovan-iii-the-crown-and-the-watch.md | 4,289 | Below threshold |
-| 18 | Duke Roderic Vael — canon-backed political counterpart | 18-roderic-vael-the-measure-of-central-order.md | 15,408 | Complete |
+| 18 | Duke Roderic Vael — canon-backed political counterpart | 18-roderic-vael-the-measure-of-central-order.md | 17,078 | Complete |
 
-**Audit result:** 15/18 chapters meet the 10,001-word minimum. Total words in fetched files: 199,925. Entries below the threshold or missing are explicitly left incomplete.
+**Final audit:** 15/18 chapters meet the 10,001-word minimum; 3 are below threshold; 0 are missing. Total words in successfully fetched files: 201,595. Do not treat a chapter marked *Below threshold* or *Missing* as complete.
 
 ## Canon and editorial controls
 
