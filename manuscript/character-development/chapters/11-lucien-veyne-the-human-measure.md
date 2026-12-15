@@ -511,3 +511,316 @@ He left the office with the latest memorandum filed and the map still marked. Th
 The work did not offer the comfort of a final prediction.
 
 It offered the chance to make the next decision more honest.
+
+
+---
+
+## XVIII. The forecast requested by a tired clerk
+
+The clerk asked for a date.
+
+Lucien understood why. The work had accumulated, the same question had appeared in three separate papers, and each answer had referred to another office. The clerk wanted to know when the issue would be settled so that he could stop keeping a place open in the register.
+
+Lucien looked at the papers. "Which issue?"
+
+"The route assessment."
+
+"That is not one issue."
+
+"The capacity review."
+
+"That is closer. What do you need the date for?"
+
+The clerk hesitated. "To know when I can close the entry."
+
+Lucien looked at the register. The entry had been left open because the capacity review had not been completed. The clerk was not trying to manufacture certainty. He was trying to finish a task. The temptation was to supply a date that would make the work tidy.
+
+"I cannot give you a date that the responsible office has not given me," Lucien said.
+
+"Then the entry stays open."
+
+"Yes."
+
+The clerk's shoulders tightened. "It will look unfinished."
+
+"It is unfinished."
+
+The answer was blunt. Lucien heard it after he had spoken and saw the clerk's expression. He had answered the paper rather than the person. The clerk was not asking him to lie. He was asking how to manage a recurring uncertainty in the register.
+
+Lucien pulled the entry toward him. "We can make the status useful. Write the date of the request, the office responsible for the review, the information supplied so far and the condition that will allow closure. Then the entry is current, even though the review is not complete."
+
+The clerk read the note and nodded. "That I can do."
+
+Lucien asked him to bring the revised entry before the next review. He did not promise that the question would be settled by then. The clerk left with a method that did not rely on a false date.
+
+The exchange troubled Lucien more than the technical question. He had been impatient with the clerk's desire for closure. It was easy for a strategist to say that a matter should remain open when the strategist did not carry the register through the day. The clerk had to preserve continuity across every unresolved item. Lucien had to make his advice usable to the people doing that work.
+
+He added a note to his own method: an unresolved question still needs an administrative status, an owner and a next review condition. Leaving it open is not the same as leaving it unattended.
+
+The note did not make him more certain. It made the next conversation less likely to end with a person being asked to wait without knowing what waiting meant.
+
+---
+
+## XIX. A report that was useful because it was wrong
+
+A report arrived with a conclusion Lucien did not accept.
+
+He did not reject the entire document. The route measurements were clear, the dates were consistent, and the author had identified the conditions under which the observations were made. The conclusion went further than the facts. It treated a delay as evidence that an intended movement had been abandoned.
+
+Lucien could not see how the conclusion followed.
+
+He marked the relevant lines and asked for the author to explain the transition from fact to inference. The answer came with a second sheet. It showed the reasoning more clearly, but it did not resolve the problem. The author had assumed that a movement delayed beyond the expected period would no longer be possible. The route information did not support that assumption. It showed delay, not impossibility.
+
+Lucien considered whether to return the report without further comment. That would have been efficient. It would not have helped the author understand the error.
+
+He wrote a separate note. The report's observations were retained. The conclusion was revised to say that the movement had been delayed and that its present status remained unconfirmed. The note explained what additional information would be required to establish abandonment.
+
+The author returned later and asked whether the report had failed.
+
+Lucien looked at the first page. "The report has given us a useful observation. The conclusion was not supported."
+
+"Then it was wrong."
+
+"Part of it was."
+
+"Does that distinction matter?"
+
+"It matters to the next person who needs the observation. If we throw away the whole report, we lose information that may still be accurate. If we keep the conclusion, we preserve an error."
+
+The author considered this. Lucien could tell that the answer had not satisfied him completely. It was not meant to. The author had done a piece of work, and the correction made the limits of that work visible. A report could be partially useful without being wholly correct. That was not a loophole. It was a necessary part of reviewing information.
+
+Lucien did not praise the author for accepting the correction. He did not want to make the exchange sound like a test of character. The author had been willing to explain the reasoning, and the record would now show the revised conclusion. That was enough.
+
+He kept the observation and discarded the unsupported inference.
+
+The exercise reminded him that a strategist did not need reports that agreed with him. He needed reports that could survive examination. A disagreement was useful if it revealed where the reasoning had gone too far.
+
+---
+
+## XX. The route measured twice
+
+Lucien went to the inspection point because the written description did not answer the question.
+
+He was not an engineer and did not pretend to be one. He had asked for a route review, and the person responsible for the assessment had explained that the narrow section needed to be seen in relation to the proposed load. Lucien wanted to understand what the measurement meant for the decision, not to take over the measurement.
+
+The air was colder than it had been in the office. The ground had hardened in places and softened in others. The route did not look dangerous in a dramatic sense. It looked like a road that had been used, maintained and exposed to the ordinary changes of weather. The narrow section was obvious once he reached it. On paper, it had been a line with a width. In person, it was a turn that required a driver to slow and judge the approach.
+
+The inspector showed him the points that had been measured. Lucien listened while the measurements were explained. He asked how much variation could be expected between a dry surface and one affected by sustained cold. The inspector answered within his competence and identified the part that needed a further check.
+
+Lucien did not offer a technical opinion.
+
+He watched a cart pass through the section. It moved slowly and did not meet another vehicle. The observation proved that the cart could pass under the conditions that existed at that moment. It did not prove that two carts could pass, that a heavier load could use the road, or that the same movement would be possible after the weather changed.
+
+He wrote those distinctions down.
+
+The inspector looked at the page. "You are making a great deal of the limitations."
+
+"They are what the decision depends on."
+
+"The road works for ordinary traffic."
+
+"Then that is what we should say."
+
+The inspector nodded. He had no reason to exaggerate the route's condition. He wanted the work to be understood correctly.
+
+They walked back without turning the inspection into a ceremony. Lucien had no interest in appearing as a strategist who had personally discovered the road. The inspector had the responsibility and skill to describe its physical condition. Lucien had learned what the condition meant for the model.
+
+On the return journey, he thought about how often a person could see a line on a page and imagine that the world beneath it had already been measured. The map was a useful representation. It was not an authority over the road.
+
+When he revised the plan, the route remained an option, but its capacity was marked as conditional. The decision could be made when the relevant assessment was complete. Until then, the model would not pretend to know.
+
+---
+
+## XXI. The political weight of a word
+
+Lucien reviewed a draft that used the word *guarantee*.
+
+The word appeared in a sentence about the duration of a supply position. The figure beneath it was based on current quantities and a stated rate. The calculation was sound under its assumptions. The word was not.
+
+A forecast could provide a reasonable expectation. A guarantee required a different kind of authority and a different relationship to future events. No one could guarantee that weather would remain stable, that every route would remain open, that no new obligation would arise or that the rate of consumption would never change.
+
+Lucien crossed out the word.
+
+The author objected that the revised sentence sounded weak. "We need people to understand that the House is prepared."
+
+"Prepared is not the same as guaranteed."
+
+"Then what are we telling them?"
+
+"That the stores have been measured, the current forecast is sixteen weeks at the stated rate and the position is being reviewed."
+
+"That does not sound reassuring."
+
+"It is not meant to reassure by exaggeration."
+
+The author looked at the paper for a long moment. Lucien did not rush to fill the silence. He knew that a public statement could have effects beyond its literal wording. A phrase that sounded cautious to an official might sound alarming to a resident. A phrase that sounded strong to a court might create expectations that the stores could not meet.
+
+He asked what the audience needed to know. The answer was that the House wanted people to understand that the position had been assessed and that decisions would be made from current records. Lucien revised the sentence to say that plainly. It offered confidence in the process without promising control over every condition.
+
+The author accepted the revision.
+
+Lucien understood that there was a political cost to exact wording. Some people wanted a simple declaration of strength. Others wanted a promise that would remove their fear. A ruler might be tempted to offer the promise because the immediate response would be grateful. But a promise that could not be kept would damage the trust it was meant to build.
+
+He did not believe that every public statement needed to expose every uncertainty. A statement could be clear without listing every adverse case. The question was whether the omission changed the meaning. If it did, the omission was misleading. If it did not, the details could remain in the technical record.
+
+He returned the draft with the revised sentence.
+
+The word *guarantee* did not appear again.
+
+---
+
+## XXII. The danger of being the cleverest voice
+
+Lucien disliked rooms in which his own answer was accepted too quickly.
+
+It was flattering, and therefore dangerous. A room that agreed without testing a recommendation could be signalling respect, fatigue, fear or a lack of time. The strategist could not know which without asking. If he allowed the silence to become approval, he might carry a weak plan into a decision simply because nobody had challenged him.
+
+He began to invite a contrary reading.
+
+At the next review, he presented the expected case and asked one of the participants to identify the strongest reason it might fail. The person hesitated. Lucien did not immediately answer the question himself. He waited until the participant identified the dependency on the route assessment.
+
+Another person raised a different point: the order of obligations had been assumed rather than verified. Lucien wrote it down. A third person asked whether the timing left room for a later review if conditions changed.
+
+The discussion improved the recommendation.
+
+Lucien had to resist the urge to defend each part of the original model. Some challenges were not fully supported. Others were useful. The point was not to give every objection equal weight. It was to discover which objections changed the decision.
+
+He sorted the comments into three groups: matters that required a factual check, matters that changed the strategic comparison and matters that were preferences rather than evidence. He did not dismiss preferences; they could matter to a political choice. He did not call them facts.
+
+The revised recommendation was longer by a page and clearer by several degrees. It did not require Lucien to be less competent. It required him to stop treating his competence as a reason to end the discussion.
+
+He had once thought that authority was strengthened when the adviser had the last word. He now believed that authority was strengthened when the adviser could make room for a better question.
+
+---
+
+## XXIII. The room outside the work
+
+Lucien left the office before the lamps were lit.
+
+He had finished the memorandum and sent it through the appropriate channel. Nothing useful would be gained by sitting at the table merely to watch the light fade. He walked through a part of the Keep where he was less likely to meet someone carrying another question. He did not hurry.
+
+The corridor opened toward a courtyard. The stone held the day's remaining warmth in the sheltered corners. A servant was sweeping leaves from the path. A guard stood at a post, watching the entrance without appearing to expect anything unusual. Somewhere nearby, a door closed and a voice answered from the other side.
+
+Lucien stopped long enough to watch the servant work.
+
+The leaves would return. The path would have to be swept again. The task was ordinary and temporary. It was also necessary. The Keep's life was not made only of decisions that appeared in council records. It depended on repeated work that did not become important enough to be discussed unless it was neglected.
+
+He considered whether he had ever treated ordinary work as an invisible resource in one of his plans. He probably had. It was easy to draw a schedule that assumed cleaning, repairs, stores, messages and maintenance would simply happen. The people performing them had hours, limits and other duties.
+
+He could not put every ordinary task into every strategic model. He could, however, stop pretending that the tasks had no cost.
+
+He returned to his room and read for a while. The book did not provide a decision. He did not ask it to.
+
+---
+
+## XXIV. A better question for the next day
+
+Before sleeping, Lucien wrote a question on a blank sheet.
+
+It was not a forecast. It did not propose a diplomatic phrase or compare two routes. It asked: **What would make this advice wrong?**
+
+He wanted the question to be the first thing he saw before presenting the next recommendation. He had learned to ask what supported a model, what the model omitted and who had the authority to act. Now he wanted to begin with the possibility that his own preferred answer could be mistaken.
+
+The question would not make him free of error. It would make error easier to recognise.
+
+He folded the page and placed it with the working notes. The next morning he would review the current documents, hear the reports and draw another sequence. He would still have to make difficult recommendations. He would still have to distinguish a verified fact from a reasonable inference. He would still have to leave some questions unanswered.
+
+He did not consider this a failure of strategy.
+
+A strategist who pretended to know the future would be selling certainty. A strategist who refused to advise until every uncertainty vanished would be avoiding responsibility. His task was to make the most honest recommendation the available information allowed, then revise it when the world supplied better information.
+
+The sheet remained on his desk.
+
+Lucien left the room with the question unanswered, and for once he did not feel compelled to solve it before morning.
+
+---
+
+## XXV. The office as a place of service
+
+Lucien had to remind himself that an office existed to serve a purpose beyond the satisfaction of the person who held it.
+
+He liked the work. He liked the moment when several separate reports could be arranged into a sequence that made a decision clearer. He liked the discipline of writing a recommendation that did not conceal its assumptions. He liked being asked a difficult question by someone who intended to use the answer. None of those satisfactions was wrong. They became dangerous when they made him forget who would carry the consequences.
+
+He reviewed the strategic office's recurring tasks and considered whether the order of work was serving the people who depended on it. Some reports arrived too late to influence a decision. Others were prepared at length when a short status note would have been enough. A few documents were copied into several registers without a clear reason. The work was diligent, but diligence did not automatically mean usefulness.
+
+He asked the clerks which tasks caused the most unnecessary repetition. Their answers were practical. A figure was entered in one place, copied elsewhere, then rechecked because the second copy did not identify the first. A route note was filed under the route and under the proposed movement, but the second file did not show where the original could be found. A draft letter was revised in one office while another office continued to work from an earlier version.
+
+Lucien listened without correcting their language.
+
+He had been thinking of these as minor administrative issues. The people who dealt with them every day experienced them as time taken away from other work. He asked the clerks to show him where a clearer reference would prevent a duplicate check. They demonstrated. He approved a revised index format within the limits of his office.
+
+The change did not create a new department or grant him control over the other offices. It made the documents easier to trace. He asked that the revised method be reviewed after it had been used, because a format that looked good in a meeting could still create difficulty when the work became busy.
+
+He did not call the improvement a strategic reform. It was a practical adjustment. The distinction mattered. A small useful change did not need a grand title.
+
+The next time a clerk brought a document, Lucien asked whether the reference was clear. The clerk said it was. Lucien checked and found that it was. He thanked him and moved to the next item.
+
+The satisfaction was different from the satisfaction of winning an argument. It was quieter. The office had become a little easier to use.
+
+---
+
+## XXVI. Advice without ownership
+
+A recommendation could become a form of possession.
+
+The person who wrote it might begin to speak of the proposed course as *my plan*. The phrase could be harmless. It could also make the adviser feel personally challenged when the responsible authority chose another path. Lucien had to prevent his own work from becoming something he defended for its own sake.
+
+He began to describe recommendations as instruments prepared for a decision, not as plans that belonged to him.
+
+This did not make him indifferent to quality. He still cared whether the figures were right, whether the sequence was coherent and whether the risks had been fairly presented. He still argued when he believed an important consequence had been overlooked. But after the decision was made, he had to support the lawful course chosen rather than continue trying to win the argument.
+
+There were limits. If new evidence changed the situation, he had to bring it forward. If a chosen course contradicted a fact in the record, he had to say so. If the authority asked him to describe a decision falsely, he had to refuse. Support did not mean surrendering judgement or participating in deception.
+
+The distinction was not always comfortable.
+
+He thought of the time he had spent on a model that had been set aside. He had believed the model was the better option. The responsible authority had chosen another path for reasons that were real, even if Lucien did not rank them in the same way. He could still make the next review useful. He could examine the chosen path, identify the point at which its assumptions might fail and prepare the information that would help the authority reconsider if circumstances changed.
+
+He could not keep presenting the original plan as though the decision had never been made.
+
+That was the work of an adviser: to contribute judgement without claiming ownership of the authority that used it.
+
+He wrote the principle in the margin of his notes and then removed the word *principle*. It did not need to be a slogan. It needed to be visible in his conduct.
+
+---
+
+## XXVII. The question that belongs to the listener
+
+Lucien had become better at asking what a person needed from a conversation.
+
+He had once begun too many meetings by presenting the information he believed most important. That approach was efficient when the decision had already been defined. It was poor when the other person was still trying to understand what decision they faced.
+
+He changed the order.
+
+Before presenting the model, he asked the listener to state the question. Sometimes the question was different from the one he had prepared to answer. A person might not need a complete comparison of all available choices. They might need to know whether a single condition had been verified. Another might need to understand who held authority to approve a step. A third might need a range rather than one central estimate.
+
+The question changed the shape of the answer.
+
+He did not allow the listener to dictate the facts. If a person asked for certainty where none existed, he said so. If they wanted a recommendation without the assumptions, he explained why the assumptions mattered. Listening was not the same as agreeing. It was a way of identifying the task before doing it.
+
+In one conversation, a member of the staff asked whether a particular resource could be counted as available. Lucien could have answered by repeating the figure from the table. Instead, he asked what the person intended to do with it. The intended use required a different condition from the one the table measured. The resource existed, but its timing and obligations made it unsuitable for the proposed step at that moment.
+
+The answer was not the one the person had expected. It was the answer the decision required.
+
+Lucien revised the note so that the distinction would be visible to the next reader. He did not blame the person for asking. The table had invited the question by using a broad label.
+
+He had learned that some errors began not in the data but in the question the data had been asked to answer.
+
+---
+
+## XXVIII. The human measure
+
+When Lucien returned to the map, he no longer looked for the cleanest line first.
+
+He looked for the point at which the line met the lives of people who would have to use it. He looked for the condition that made the route possible, the authority that made the decision lawful, the resource that made the movement sustainable and the information that would show when the plan needed to change.
+
+He still preferred clarity. He still liked a well-ordered table and a precise sentence. He still believed that strategy could reduce waste, expose false choices and give a ruler a better view of consequences. He had not become uncertain about everything. He had become more exact about the things he could know.
+
+The final memorandum stated the grain figure, the forecast and the conditions that supported it. It distinguished ordinary route use from the capacity required for a planned movement. It left readiness in Cedric's command responsibility, source protection with Odran's office and public authority with the people who held it. It described diplomatic options without inventing agreement. It gave the sovereign a recommendation without pretending to issue an order.
+
+Lucien placed the papers in their folders.
+
+He could arrange the sequence. He could make a comparison. He could warn that a plan depended on an unverified condition. He could recommend a course and explain why he believed it preferable. He could not make a person accept, a road remain open, a store replenish itself or a political authority surrender its judgement.
+
+His work had never truly been about making the future obey a page.
+
+It was about making the next decision more honest for the people who would have to live with it.
