@@ -12,6 +12,7 @@
  */
 
 import { CANON_ANCHORS, CANON_SETTLEMENTS, POLITIES, CANON_CHARACTERS } from './canon-data.js';
+import { TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 import {
   REGIONAL_LEADERS_12,
   ALL_COGNITIVE_NPCS,
@@ -1287,7 +1288,9 @@ export function getDirectedRelationship(state, fromId, toId) {
       : (mem?.loyalty ?? (ch?.polityId === 'garamov_domain' ? 76 : 42)),
     affection: mem?.affection ?? (fromId === 'aliya_jamiyeva' ? 90 : 42),
     respect: mem?.respect ?? Math.round((baseTrust + baseStanding) * 0.5),
-    fear: mem?.fear ?? Math.round(baseDet * 0.55),
+    fear: toId === 'togrul_garamov'
+      ? (fromId === 'eldar_garamov' ? 0 : TOGRUL_GARAMOV_CANON.reputation.firstContactFear)
+      : (mem?.fear ?? Math.round(baseDet * 0.55)),
     rivalry: Math.max(0, Math.min(100, 60 - Math.round(baseTrust * 0.6))),
     bondType: ch?.polityId === 'garamov_domain' ? 'sworn_household' : 'diplomatic_peer',
     activeModifiers: [
