@@ -38,6 +38,8 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.equal(artManifest.totals.jpg, 240);
   assert.equal(artManifest.totals.characters, 107);
   assert.ok(artManifest.characters['eldar-garamov'].alternatePaths.includes('assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg'));
+  assert.equal(artManifest.characters['eldar-garamov'].path, 'assets/art/characters/eldar-garamov.jpg');
+  assert.equal(artManifest.characters['eldar-garamov'].webp, 'assets/art/thumbs/eldar-garamov.webp');
 });
 
 test('Toğrul is a 100th cognitive NPC with principal literary guidance and a non-command voice profile', () => {
