@@ -32,3 +32,20 @@ For every three-line exchange, remove the speaker labels. The reader should be a
 - Cedric, Lucien, Aliya, Serella and sworn Banner members do not receive invented betrayal arcs.
 - Lucien does not take Odran Voss's intelligence source/provenance function.
 - The setting remains non-supernatural. Metaphor, memory and rumour never become objective magic.
+
+## Additional viewpoint-derived voice notes
+
+The following notes consolidate what the completed viewpoint chapters demonstrate. They are guidance for future scenes, not replacements for the characters' authoritative dossiers.
+
+| Character | Attention, cadence and conversational method | Pressure response and limits |
+|---|---|---|
+| Isolde Valemont | Regal, theatrical and carefully paced; notices office, procedure, public confidence and what a promise will bind. Uses ceremony to organise a room, then tests whether the written terms can survive beyond it. | Fear of losing the Lion Seat can make ordinary disagreement feel personal. Her strongest scenes preserve her ambition while showing her learning that constitutional resistance is not automatically disloyalty. Do not make her fall or succession outcome predetermined. |
+| Caelia Varden | Crisp, steady and operational; sees routes, maintenance, supply, watch rotations and the people who must cross or defend a pass. Questions a statement by asking what work, authority and evidence support it. | Keeps the wounded inside the plan and refuses to turn readiness into a flattering number. Can recognise useful analysis from Mahir without accepting Ashen political assumptions. No invented rank or family history. |
+| Severic Nhal | Low, velvet-smooth and personal; remembers exact phrasing, obligation terms, testimony, provenance and the gap between a stated promise and later conduct. Prefers measured verbal duels to theatrical threats. | His discipline and compartmentalisation create leverage, but also blind spots when separate records are assembled by rivals. He can be outplayed; he is not the upper Veiled Court, and must never speak as though he knows its full hierarchy or direct patrons. |
+
+### Dialogue boundaries demonstrated in the new chapters
+
+- Cassian's wit remains recognisably his and is not reduced to a permanent mask; his early affection remains genuine even as his later bargaining damages trust.
+- Isolde can use ceremony without every line becoming a proclamation. In private, the woman beneath the office remains present without losing her ambition.
+- Caelia's sternness is grounded in responsibility and route knowledge, not generic hostility. Her professional rivalry is not automatically personal hatred.
+- Severic's threat comes from exact, coercive procedure and the way he reads incentives; do not write him as an omniscient narrator for an organisation whose upper structure is deliberately opaque.
