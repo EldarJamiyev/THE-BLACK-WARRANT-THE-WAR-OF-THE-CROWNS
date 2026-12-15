@@ -1271,7 +1271,7 @@ export function getDirectedRelationship(state, fromId, toId) {
     return lr.directedRelationships[key];
   }
 
-  // Lazily derive from authoritative 99-character registry without overwriting reverse direction
+  // Lazily derive from authoritative 100-character registry without overwriting reverse direction
   const ch = getAuthoritativeCharacter(fromId);
   const mem = toId === 'eldar_garamov' ? state.npcMemories?.[fromId] : null;
   const baseTrust = mem?.trust ?? ch?.initialRelation?.trust ?? 50;
