@@ -166,6 +166,10 @@ const manifestPaths = new Set();
 for (const a of artEntries) {
   if (!fs.existsSync(a.path)) fail("Missing organized artwork file: " + a.path);
   manifestPaths.add(a.path);
+  for (const alternatePath of (Array.isArray(a.alternatePaths) ? a.alternatePaths : [])) {
+    if (!fs.existsSync(alternatePath)) fail("Missing alternate artwork file: " + alternatePath);
+    manifestPaths.add(alternatePath);
+  }
   if (a.webp) {
     if (!fs.existsSync(a.webp)) fail("Missing compressed WebP artwork variant: " + a.webp);
     webpCount++;
