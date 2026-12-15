@@ -1645,3 +1645,216 @@ The paper had weight.
 So did the lives that would carry the order.
 
 A ruler who remembered only the weight of the seal would never understand the weight of the command.
+
+
+---
+
+## XLIX. The office that wanted the Emperor to decide its method
+
+An office asked Darius to approve the method by which it would fulfil a lawful obligation.
+
+The request appeared deferential. The office wanted the Emperor's approval before proceeding because several members feared that a different method would later be criticised. Darius read the papers and found that the objective and authority were already clear. The method belonged to the office within the limits of the instruction.
+
+He asked why the office had not acted.
+
+The director said that no one wished to assume responsibility for a choice that might be judged incorrect.
+
+Darius understood the fear. A central administration could create it by correcting officials harshly when a reasonable judgement produced an imperfect result. People then began to request approval for every detail, even when the law had already assigned them authority. The Emperor became a bottleneck, and the offices became dependent on his personal attention.
+
+He told the director to proceed within the existing authority and to record the reasoning. If a later review showed that the method had been unsound, the office would examine the decision and correct it. The request for approval would not be treated as misconduct, but it would not become the normal path for a decision already delegated.
+
+The director asked whether the Emperor would protect the office if the result were challenged.
+
+Darius replied that he would review the decision on its merits. He would not promise that every choice would be upheld. He would ensure that the official was judged against the authority and information available at the time, not against facts learned afterward.
+
+The director accepted the instruction.
+
+Darius recognised that central order required confidence at more than one level. The centre could not demand initiative from offices while making every independent judgement appear dangerous. Delegation had to mean something.
+
+He returned the paper.
+
+The office had authority.
+
+It also had to use it.
+
+---
+
+## L. The minister who measured success by silence
+
+A minister reported that the new procedure had produced no objections.
+
+He presented the absence of complaint as proof that the measure was working. Darius asked whether the office had checked the actual result or merely counted the replies.
+
+The minister said that no jurisdiction had submitted a formal protest.
+
+"Did they understand the procedure?"
+
+The minister believed so.
+
+"Did you ask them to demonstrate that understanding?"
+
+The minister had not.
+
+Darius asked for a review of implementation. It would examine whether the offices could apply the procedure, whether reports arrived in the required form and whether any local duty had been displaced. The review would not assume failure. It would establish whether the absence of complaint reflected success, acceptance or a lack of a usable channel for raising a problem.
+
+The minister warned that the review could create objections where none existed.
+
+Darius said that the purpose was not to invite dissatisfaction. It was to learn whether the procedure worked. A system that treated every question as an accusation would eventually hear only silence. Silence could be genuine satisfaction. It could also mean that people did not believe an answer would change anything.
+
+The review found that most offices had adapted successfully. One had misunderstood a reporting category and another had not known how to request clarification. Neither had filed a protest. The procedure was amended and the offices were given a clear contact path.
+
+The minister accepted the findings.
+
+Darius did not call the original report dishonest. It had described the absence of formal objections accurately. The conclusion that the measure was therefore successful had gone beyond the evidence.
+
+A quiet administration was not necessarily a healthy one.
+
+---
+
+## LI. The decision that needed a public reason
+
+A decision affecting several jurisdictions required a public explanation.
+
+The first draft described the Emperor's authority and repeated the order. It did not explain why one duty had been prioritised over another. Darius asked for the reasoning to be included.
+
+An adviser said that the explanation could encourage debate about a decision that had already been made.
+
+Darius replied that the decision had been made under authority, but the people expected to carry it still needed to understand its purpose. The explanation would not reopen the entire question. It would show what had been considered and why the chosen duty had priority under the circumstances.
+
+The revised statement identified the two obligations, the evidence available, the resource limit and the reason for the sequence. It also stated that the delayed duty remained in force and would be reviewed at the stated point. It did not promise that no further change would be necessary.
+
+Darius read the text aloud.
+
+The adviser objected that it showed too much of the difficulty.
+
+"The difficulty exists whether we describe it or not."
+
+The statement was issued through the proper channel.
+
+Darius knew that some people would still disagree. They might believe the delayed duty should have been given priority. The explanation could not guarantee agreement. It could prevent the decision from appearing arbitrary.
+
+A ruler could require compliance.
+
+A ruler should still explain the reason when the cost fell on people who had no part in making the choice.
+
+---
+
+## LII. The cost of a central appointment
+
+A central office asked Darius to approve a change in the person responsible for a regional process.
+
+The proposal emphasised the need for consistency. The new appointee was familiar with the central procedure and had experience in administration. The outgoing official possessed local knowledge that the proposal did not mention.
+
+Darius asked whether the local knowledge had been assessed as part of the transition.
+
+The answer was no. The central office considered the role primarily administrative.
+
+Darius asked the authors to describe the practical decisions the office made and which of those depended on local knowledge. The review showed that the role involved more than transmitting instructions. The official had to interpret local reports, identify conflicts and explain the consequences of central decisions.
+
+The proposed change might still be appropriate. It would require a transition plan that preserved the information the outgoing official held. Darius did not reject the appointment. He asked that the office identify which knowledge had to be transferred and who would verify that the transition was complete.
+
+The central office revised the proposal. The new appointee would receive the existing records and a formal handover. The outgoing official's observations would be preserved as source material, not treated as a substitute for the new official's judgement.
+
+Darius approved the arrangement.
+
+He did not invent a personal relationship between the two officials. The issue was institutional. A central appointment could change the way information travelled, and the centre needed to understand that consequence.
+
+Consistency was valuable.
+
+Continuity of knowledge was also valuable.
+
+---
+
+## LIII. The cost hidden in a successful report
+
+A report described a central directive as successfully implemented.
+
+The stated objective had been achieved. The central office used this result to recommend expanding the procedure. Darius asked for the implementation costs to be reviewed before the recommendation proceeded.
+
+The office said that the costs had been ordinary.
+
+He asked what ordinary meant.
+
+The authors had not counted the additional work carried by local staff because it had been completed within existing hours. They had not recorded tasks that were delayed to make room for the new procedure. The objective had been achieved, but part of the cost had been moved into work that did not appear in the central total.
+
+Darius asked for the local offices to provide a full account. The measure might still be worth expanding. The centre needed to know whether the success depended on hidden effort that could not be repeated across every jurisdiction.
+
+The revised assessment showed that the procedure worked well where the local office had enough capacity and caused delays where the same staff carried several competing duties. The central office proposed a phased expansion with a readiness review.
+
+Darius approved the revised recommendation for further examination.
+
+He did not deny the success. He refused to let success become a reason to ignore the cost.
+
+An empire could make a policy look efficient by moving its burden out of the report.
+
+A ruler had to ask where the work had gone.
+
+---
+
+## LIV. The instruction that should not be copied
+
+An official proposed copying a successful instruction into another jurisdiction.
+
+The first implementation had worked. The author believed the same wording would produce the same result elsewhere. Darius asked whether the conditions were comparable.
+
+The author cited the shared objective.
+
+Darius asked about the local authority, existing procedures and available capacity. The author had not examined them. The proposal assumed that a common purpose meant a common starting point.
+
+Darius asked for a comparison before approval. The central office discovered that one jurisdiction had an existing procedure that already achieved the objective, while another lacked the support needed for the proposed sequence. Copying the instruction without adjustment would either duplicate work or create an obligation that the local office could not fulfil.
+
+The office revised its plan. It retained the common objective and identified two lawful methods that could achieve it under different conditions. It also established the information required for the centre to compare results.
+
+Darius approved the approach.
+
+He did not want every jurisdiction to invent its own rule. The common objective remained binding. But copying the same method merely because it had worked once was not a reliable substitute for understanding the new conditions.
+
+A good instruction could travel.
+
+It could not travel without being understood.
+
+---
+
+## LV. The order and the person who carried it
+
+Darius read a report about an official who had been criticised for implementing an order exactly as written.
+
+The criticism came after the result proved unsatisfactory. The review had judged the official against what the centre now knew, not what the official had known at the time. The order contained no clause that allowed the official to change the method under the condition that had occurred.
+
+Darius asked for the original decision record.
+
+The official had followed the authorised steps. The result was not what the centre intended, but the record did not show that the official had concealed information or acted outside the instruction. The failure appeared to have arisen from the gap between the written procedure and the changed condition.
+
+Darius ordered a review of the instruction and the official's conduct separately. The instruction required correction. The conduct required an assessment based on the authority and evidence available at the time.
+
+The reviewing office found no basis for treating the official's action as deliberate disobedience. It recommended further guidance and a clearer escalation condition.
+
+Darius accepted the conclusion.
+
+He did not make the official a hero. The person had performed the assigned duty within the information provided. The institution had to learn from the result without turning an imperfect order into the fault of the person who had been required to carry it.
+
+An order had weight.
+
+The person who carried it should not be made to bear responsibility for every defect in the order's design.
+
+---
+
+## LVI. The iron weight of order
+
+Darius returned to the central records.
+
+The Empire's order depended on more than the Emperor's ability to sign a decree. It depended on offices that understood their authority, local officials who could report what was actually happening and a record that preserved the reason for decisions. It depended on the centre's willingness to distinguish a legal command from an administrative preference and a confirmed fact from an assumption.
+
+He believed in central authority. He did not want the provinces or jurisdictions to become a collection of isolated powers that acted only when their own interests aligned. He wanted a common purpose that could be carried through a lawful system.
+
+He also knew that the centre could fail. It could issue conflicting instructions, overlook a local burden, misread a report or use a successful result to hide the extra work required to achieve it. The Emperor could not prevent every failure by demanding more obedience. Sometimes the centre had to correct itself.
+
+Darius did not regard that as a weakness in the imperial order. It was the condition that made order durable. Authority that could not explain or correct itself would eventually depend on fear. It might obtain compliance. It would lose the information that made good decisions possible.
+
+He closed the file.
+
+The central seal could authorise a duty.
+
+It could not perform that duty for the people who received it.
+
+The iron weight of order lay in the responsibility that followed the seal, and in the willingness to carry that responsibility when the report was difficult to read.
