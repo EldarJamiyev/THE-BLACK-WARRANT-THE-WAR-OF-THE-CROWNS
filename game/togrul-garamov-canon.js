@@ -1,0 +1,91 @@
+/**
+ * Binding, non-supernatural canon for Toğrul Garamov — The Black Thorn.
+ * This module is the single structured source for his identity, portrait, traits and limits.
+ */
+export const TOGRUL_GARAMOV_ID = 'togrul_garamov';
+export const TOGRUL_GARAMOV_PORTRAIT = "assets/art/characters/Toğrul Garamov — The Black Thorn ; HOUSE GARAMOV · THE YOUNGER BROTHER OF ELDAR · THE SOVEREIGN'S PERSONAL CHAMPION.jpg";
+
+export const TOGRUL_GARAMOV_CANON = Object.freeze({
+  id: TOGRUL_GARAMOV_ID,
+  name: 'Toğrul Garamov',
+  title: 'The Black Thorn · House Garamov Household Champion · Eldar’s Younger Brother',
+  epithet: 'The Black Thorn',
+  gender: 'male',
+  ageAtCampaignStart: 28,
+  ageDifferenceFromEldar: -4,
+  birthOrder: 'Youngest of the three Garamov siblings: Serella, Eldar, Toğrul.',
+  parentage: Object.freeze(['Roderan Garamov', 'Duchess Elira Garamov']),
+  siblingIds: Object.freeze(['serella_garamov', 'eldar_garamov']),
+  polityId: 'garamov_domain',
+  locationId: 'blackthorne_keep',
+  role: 'personal_champion',
+  alive: true,
+  art: TOGRUL_GARAMOV_PORTRAIT,
+  physicalProfile: Object.freeze({
+    heightCm: 204,
+    massKg: 124,
+    build: 'Exceptionally large, broad-framed, heavily muscled and athletic; conditioned for movement, balance, endurance and armoured fighting rather than show-muscle alone.',
+    appearance: 'Dark, thick hair; deep-set eyes; a weathered, severe expression; large scarred hands; old, earned training and battlefield marks. Use the supplied official portrait as the visual source of truth.',
+    groundedLimits: 'An unusually large but human body. Custom-fitted armour, weapons, tack and furniture are practical necessities. His mass increases food, recovery and equipment demands and can disadvantage him in confined, steep or unstable terrain.'
+  }),
+  attributes: Object.freeze({
+    strength: 99, courage: 99, fearlessness: 100, combatMastery: 98,
+    weaponMastery: 98, armouredCombat: 99, grappling: 98, endurance: 94,
+    resilience: 94, speed: 87, agility: 82, tacticalJudgement: 84,
+    battlefieldAwareness: 86, fieldcraft: 85, horsemanship: 82, survival: 85,
+    discipline: 72, restraint: 24, intelligence: 70, strategicIntelligence: 64,
+    leadership: 18, command: 0, diplomacy: 18
+  }),
+  personality: Object.freeze({
+    honour: 55, ambition: 0, cynicism: 82, paranoia: 48, mercy: 8,
+    greed: 0, compactLoyalty: 58, courage: 100, cruelty: 96, sadism: 96,
+    pragmatism: 58
+  }),
+  initialRelation: Object.freeze({
+    trust: 100, standing: 100, deterrence: 100, respect: 100,
+    loyalty: 100, affection: 100, fear: 0, resentment: 0
+  }),
+  loyalty: Object.freeze({
+    targetId: 'eldar_garamov',
+    value: 100,
+    invariant: true,
+    authorityId: 'eldar_garamov',
+    statement: 'Toğrul’s personal allegiance and inherent obedience are exclusively to Eldar. This is a directed relationship invariant, not a claim that he cannot respect, love or protect other family members.',
+    commandBoundary: 'No other person has inherent personal command authority over Toğrul. He may follow a narrow operational instruction only when Eldar has explicitly delegated that specific task to an established officer. A delegated task does not transfer Toğrul’s allegiance or create independent command authority.'
+  }),
+  militaryRole: Object.freeze({
+    title: 'Household Champion and front-line assault specialist',
+    affiliation: 'House Garamov household; not a sworn Black Banner member.',
+    rosterAccounting: 'Not included in the 1,000 sworn Black Banner, 800 field billets, 200 central cadre or 700 permanent Domain security personnel. Do not add, remove or duplicate troop strength to represent him.',
+    commandAuthority: 'none',
+    independentCommand: false,
+    sovereigntyClaim: false,
+    combatFunction: 'A named individual champion attached to Eldar’s immediate field presence and, when available, the existing heavy-infantry assault formation. He is not a division commander or general.',
+    weapons: Object.freeze(['two-handed polehammer', 'poleaxe', 'warhammer', 'arming sword', 'sword and shield', 'dagger']),
+    combatDisciplines: Object.freeze(['armoured combat', 'wrestling and grappling', 'close formation fighting', 'weapon retention and disarming', 'mounted fighting', 'breach and assault work']),
+    supportingSkills: Object.freeze(['mountain warfare', 'tracking and terrain reading', 'ambush recognition', 'field survival', 'horsemanship', 'weapon care', 'wounded-person extraction', 'basic battlefield first aid'])
+  }),
+  narrative: Object.freeze({
+    core: 'A physically exceptional, sadistic, volatile and frightening front-line warrior whose absolute personal allegiance is to his older brother Eldar. He is neither a ruler nor a commander and has no ambition for the throne.',
+    dramaticContradiction: 'The man who is hardest for the household to restrain is the brother who stops when Eldar tells him to stop. Eldar’s authority over him rests on lifelong trust, candour and family bond, never supernatural control or physical domination.',
+    humanLimits: 'Toğrul can be injured, exhausted, frightened for Eldar, outmanoeuvred, misled, isolated and defeated. He is not invulnerable, omniscient, tireless or a one-man army.',
+    psychologicalBoundary: 'Sadism, volatility and extreme conduct are authored traits, not a psychiatric diagnosis. Do not use a diagnosis as shorthand for evil or unpredictability.'
+  }),
+  chronology: Object.freeze([
+    Object.freeze({ anchor: 'Eldar age 12', togrulAge: 8, fact: 'Toğrul is the eight-year-old younger brother in the Blackthorne household; he is a child, not yet a trained adult fighter.' }),
+    Object.freeze({ anchor: 'Eldar age 20', togrulAge: 16, fact: 'Roderan dies after the established northern outpost inspection; Toğrul is twelve. Eldar’s succession and the cause of Roderan’s death remain unchanged.' }),
+    Object.freeze({ anchor: 'Eldar age 27', togrulAge: 23, fact: 'Duchess Elira dies after the established prolonged fever and lung sickness; Toğrul is nineteen. No poisoning or assassination is implied.' }),
+    Object.freeze({ anchor: 'Campaign Day 1', togrulAge: 28, fact: 'Toğrul is an established adult household champion at Blackthorne Keep. Eldar is thirty-two.' })
+  ]),
+  canonBoundaries: Object.freeze([
+    'Eldar is four years older; Serella is four years older than Eldar. The sibling order is Serella, Eldar, Toğrul.',
+    'Roderan and Elira are Toğrul’s parents. Do not invent birth complications, exact birthdays, calendar years or unsupported childhood tragedies.',
+    'Toğrul is not a commander, sovereign, political operator, independent military leader or claimant by ambition.',
+    'Do not alter the House succession order or infer a legal renunciation. Toğrul has no independent ambition for sovereignty; existing legal succession provisions remain untouched.',
+    'Toğrul is not enrolled in the Black Banner and must not alter any military, household-security or readiness totals.',
+    'His loyalty to Eldar is 100/100 and must remain so in the directed NPC relationship and memory state, including after negative opinion deltas.',
+    'The official portrait is the exact existing JPG named by TOGRUL_GARAMOV_PORTRAIT. Do not substitute generated, SVG-fallback or unrelated family artwork where his individual portrait is required.',
+    'Eldar remains the setting’s singular absolute peak-human standard. Toğrul’s exceptional specialist attributes do not equal or exceed Eldar’s overall canon.',
+    'No supernatural powers, magic, immortality, impossible strength or guaranteed victories.'
+  ])
+});
