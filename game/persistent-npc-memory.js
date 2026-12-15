@@ -256,7 +256,7 @@ export const VANE_GARAMOV_CHARACTER = Object.freeze({
   gender: 'male',
   holdsConstitutionalOffice: false,
   hasCommandAuthority: false,
-  art: 'assets/art/extended/vane-garamov.jpg',
+  art: 'assets/art/characters/VANE GARAMOV — Senior Patriarch of House Garamov, Grandfather of Eldar Garamov..jpg',
   personality: Object.freeze({
     honour: 94,
     ambition: 12,

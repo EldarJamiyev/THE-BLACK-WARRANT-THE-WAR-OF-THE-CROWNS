@@ -2910,7 +2910,7 @@ export function svgToDataUri(svgMarkup) {
 }
 
 export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
-  vane_garamov: 'assets/art/extended/vane-garamov.jpg',
+  vane_garamov: 'assets/art/characters/VANE GARAMOV — Senior Patriarch of House Garamov, Grandfather of Eldar Garamov..jpg',
   torren_blackbanner: 'assets/art/extended/captain-torren.jpg',
   captain_torren: 'assets/art/extended/captain-torren.jpg'
 });

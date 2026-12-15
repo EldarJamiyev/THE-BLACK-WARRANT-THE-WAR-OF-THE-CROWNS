@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { GameSimulation } from '../game/engine-core.js';
-import { CANON_SETTLEMENTS } from '../game/canon-data.js';
+import { CANON_SETTLEMENTS, EXTENDED_CHARACTER_PORTRAITS, resolveCharacterIllustratedArt } from '../game/canon-data.js';
 import { RoleplayEngine } from '../game/roleplay-engine.js';
 import { renderSettlementHubHTML } from '../game/ui-modals.js';
 import {
@@ -33,6 +33,13 @@ test('Phase 3.2 Vane Garamov (Criteria 1–3): Discoverable at Blackthorne Keep,
   assert.equal(char.locationId, 'blackthorne_keep');
   assert.equal(char.holdsConstitutionalOffice, false);
   assert.equal(char.hasCommandAuthority, false);
+
+  // The runtime NPC and fallback portrait registry must both resolve to the official Vane portrait.
+  const expectedPortrait = 'assets/art/characters/VANE GARAMOV — Senior Patriarch of House Garamov, Grandfather of Eldar Garamov..jpg';
+  assert.equal(VANE_GARAMOV_CHARACTER.art, expectedPortrait);
+  assert.equal(EXTENDED_CHARACTER_PORTRAITS.vane_garamov, expectedPortrait);
+  assert.equal(char.art, expectedPortrait);
+  assert.equal(resolveCharacterIllustratedArt(char), expectedPortrait);
 
   const mem = ensurePersistentNpcMemories(sim.state);
   assert.equal(mem.coreIdentity.relationToEldar, 'paternal_grandfather');
