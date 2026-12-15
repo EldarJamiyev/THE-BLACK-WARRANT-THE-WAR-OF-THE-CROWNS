@@ -1146,6 +1146,15 @@ export function synthesizeOfflineDialogue(packet) {
   });
   const archetype = cogIdentity?.archetype || resolveSpeakerArchetype(speaker);
   const literaryProfile = speaker.literaryProfile || null;
+  const violentTemperament = cogIdentity?.violentTemperament || {};
+  const isTogrul = speaker.id === 'togrul_garamov';
+  const togrulVolatile = isTogrul
+    && Number(violentTemperament.sadism ?? p.sadism ?? 0) >= 90
+    && Number(violentTemperament.cruelty ?? p.cruelty ?? 0) >= 90
+    && Number(violentTemperament.restraint ?? 100) <= 30;
+  const togrulFearless = isTogrul
+    && Number(violentTemperament.courage ?? p.courage ?? 0) >= 95
+    && Number(violentTemperament.fearlessness ?? 0) >= 95;
   const grain = worldContext.grainStoresT;
   const banner = worldContext.blackBannerReady;
   const season = worldContext.season;
@@ -1221,7 +1230,13 @@ export function synthesizeOfflineDialogue(packet) {
         : `*tilts their chin slightly, weighing the shifting tone across the table*`,
     `*taps two fingers softly against their ink-stained signet, mulling the exact phrasing of your words*`
   ];
-  const beat = isContinue ? pick(altBeats) : (hasThreat ? `*tenses along the jaw, resting a steady palm closer to their pommel*` : pick(altBeats));
+  const beat = isContinue
+    ? pick(altBeats)
+    : hasThreat
+      ? (isTogrul ? `*his jaw tightens; one hand closes around the polehammer haft, then stills beneath your gaze*` : `*tenses along the jaw, resting a steady palm closer to their pommel*`)
+      : (togrulVolatile && hasDisrespect
+          ? `*his jaw locks; his fingers tighten once around the haft, then release*`
+          : pick(altBeats));
 
   let emotionPrimary = 'measured';
   let intensity = 0.55;
@@ -1282,12 +1297,14 @@ export function synthesizeOfflineDialogue(packet) {
   } else if (hasDisrespect) {
     reactionIntent = 'disrespect_rebuke';
     const trig = cogIdentity?.reactionTriggers?.disrespect || { trust: -4, standing: -3, resentment: 5 };
-    emotionPrimary = archetype === 'spymaster' ? 'icy_composure' : 'offended_steel';
-    intensity = 0.85;
+    emotionPrimary = togrulVolatile ? 'contained_fury' : (archetype === 'spymaster' ? 'icy_composure' : 'offended_steel');
+    intensity = togrulVolatile ? 0.9 : 0.85;
     dTrust = trig.trust;
     dStanding = trig.standing;
     dResentment = trig.resentment;
-    const rebukeByArchetype = archetype === 'mercantile'
+    const rebukeByArchetype = togrulVolatile
+      ? `I heard you, brother. I will not raise a hand against you, but I will not pretend the words did not land. Tell me what you need of me, or leave the anger where it is.`
+      : archetype === 'mercantile'
       ? `Contempt never cleared a single invoice on ${v0}, Grand Duke. Keep that tone and every ledger in my counting-house closes until you pay double surety.`
       : archetype === 'ecclesiastical'
         ? `Even the Black Warrant does not excuse scorn toward lawful office. Weigh your tongue before speaking of ${v0} in this chamber again.`
@@ -1421,12 +1438,16 @@ export function synthesizeOfflineDialogue(packet) {
     dDeterrence += Math.max(2, trig.deterrence + 2);
     dTrust += trig.trust;
     dResentment += trig.resentment;
-    const threatCounter = archetype === 'ecclesiastical'
-      ? `Iron at the gate cannot coerce canonical witness on ${v0}. Withdraw the threat if you wish lawful accord.`
-      : archetype === 'mercantile'
-        ? `Threaten my wagons on ${v0} and winter grain prices double overnight across three marches. Price steel carefully against bread.`
-        : `${speaker.rivalries ? `I already watch ${speaker.rivalries.split(',')[0].trim()}` : `force alone buys fragile compliance`}—test my patience carelessly and you trigger what neither of us wants: ${speaker.redLines || 'a closed road across midwinter'}.`;
-    line = `${beat} "${banner >= 400 ? `${banner} armed Black Banner veterans earn anyone's cold calculation.` : `Two hundred central cadre still guard frost passes cleanly, I know.`} Even so, hear ${name}'s counter-weight before shouting at ${v0}: ${threatCounter}"`;
+    const threatCounter = togrulFearless
+      ? `Threats do not make me step back, brother. If you want me to stand down, give me the order plainly. I will obey it.`
+      : archetype === 'ecclesiastical'
+        ? `Iron at the gate cannot coerce canonical witness on ${v0}. Withdraw the threat if you wish lawful accord.`
+        : archetype === 'mercantile'
+          ? `Threaten my wagons on ${v0} and winter grain prices double overnight across three marches. Price steel carefully against bread.`
+          : `${speaker.rivalries ? `I already watch ${speaker.rivalries.split(',')[0].trim()}` : `force alone buys fragile compliance`}—test my patience carelessly and you trigger what neither of us wants: ${speaker.redLines || 'a closed road across midwinter'}.`;
+    line = togrulFearless
+      ? `${beat} "${threatCounter}"`
+      : `${beat} "${banner >= 400 ? `${banner} armed Black Banner veterans earn anyone's cold calculation.` : `Two hundred central cadre still guard frost passes cleanly, I know.`} Even so, hear ${name}'s counter-weight before shouting at ${v0}: ${threatCounter}"`;
   } else if (hasGrainTrade) {
     reactionIntent = 'conditional_trade_counteroffer';
     emotionPrimary = 'calculating';
