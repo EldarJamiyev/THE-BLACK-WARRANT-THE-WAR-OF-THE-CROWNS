@@ -3,7 +3,7 @@
  * Verifies:
  *   1. All 13 bespoke Blender-baked named seat miniatures exist on disk and are wired into NAMED_SEAT_SPRITE_PATHS.
  *   2. Dedicated Saint's Rest Abbey plate completes 120/120 canonical settlement illustration coverage.
- *   3. All 238 original canonical JPG/JPEG artworks in assets/art/manifest.json remain 100% intact.
+ *   3. All 240 original canonical JPG/JPEG artworks in assets/art/manifest.json remain 100% intact.
  */
 
 import test from 'node:test';
@@ -27,7 +27,7 @@ test('Phase 3.4: All 13 bespoke Blender 5.3 named seat miniatures exist & regist
   }
 });
 
-test('Phase 3.4: Dedicated saints_rest plate achieves 120/120 settlement coverage while protecting all 238 originals', () => {
+test('Phase 3.4: Dedicated saints_rest plate achieves 120/120 settlement coverage while protecting all 240 originals', () => {
   const ext = JSON.parse(fs.readFileSync(path.resolve('assets/art/extended-manifest.json'), 'utf8'));
   assert.equal(ext.settlementCoverage.illustratedCanonicalSettlements, 120);
   assert.equal(ext.settlementCoverage.missingDedicatedSettlementPlates.length, 0);
@@ -46,7 +46,7 @@ test('Phase 3.4: Dedicated saints_rest plate achieves 120/120 settlement coverag
     ...Object.values(baseManifest.locations || {}),
     ...Object.values(baseManifest.factions || {})
   ];
-  assert.equal(origEntries.length, 238);
+  assert.equal(origEntries.length, 240);
   for (const entry of origEntries) {
     assert.ok(fs.existsSync(path.resolve(entry.path)), `Protected original artwork missing: ${entry.path}`);
   }

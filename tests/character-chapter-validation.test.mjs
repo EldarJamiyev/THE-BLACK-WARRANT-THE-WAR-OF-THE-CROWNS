@@ -6,7 +6,7 @@ test("completed character chapters are registered, single-viewpoint and at least
   const result = validateCharacterChapters();
   const chapters = new Map(result.chapters.map((chapter) => [chapter.file, chapter]));
 
-  assert.equal(result.chapter_count, 19);
+  assert.equal(result.chapter_count, 20);
   assert.equal(result.minimum_words, 10001);
   assert.equal(result.all_chapters_meet_minimum, true);
   assert.deepEqual([...chapters.keys()].sort(), [
@@ -28,16 +28,17 @@ test("completed character chapters are registered, single-viewpoint and at least
     "15-aldwin-crowe-the-memory-that-must-serve.md",
     "16-hadrik-stonehand-the-honest-weight-of-iron.md",
     "17-king-rovan-iii-the-crown-and-the-watch.md",
-    "18-roderic-vael-the-measure-of-central-order.md"
+    "18-roderic-vael-the-measure-of-central-order.md",
+    "19-togrul-garamov-the-black-thorn.md"
   ]);
 
   const expected = [
     ["01-aliya-the-rose-against-the-black-stone.md", "Aliya Jamiyeva", 10029],
-    ["02-serella-the-keeper-of-the-register.md", "Serella Garamov", 13788],
-    ["03-eldar-the-weight-of-the-black-stone.md", "Eldar Garamov", 16086],
+    ["02-serella-the-keeper-of-the-register.md", "Serella Garamov", 14171],
+    ["03-eldar-the-weight-of-the-black-stone.md", "Eldar Garamov", 16468],
     ["04-cassian-the-price-of-a-secret.md", "Cassian Garamov", 15724],
     ["04-eldar-the-measure-of-what-remains.md", "Eldar Garamov", 11433],
-    ["05-cassian-the-silver-between-us.md", "Cassian Garamov", 10503],
+    ["05-cassian-the-silver-between-us.md", "Cassian Garamov", 10874],
     ["06-isolde-the-lion-under-the-crown.md", "Queen Isolde Valemont", 10558],
     ["07-caelia-the-falcon-at-the-final-switchback.md", "Caelia Varden", 10526],
     ["08-severic-the-debt-of-silence.md", "Severic Nhal", 10513],
@@ -45,12 +46,13 @@ test("completed character chapters are registered, single-viewpoint and at least
     ["10-aliya-the-authority-of-her-own-name.md", "Aliya Jamiyeva", 12851],
     ["11-lucien-veyne-the-human-measure.md", "Lucien Veyne", 10888],
     ["12-darius-varkhan-the-iron-weight-of-order.md", "Emperor Darius Varkhan", 21916],
-    ["13-cedric-ravenshield-the-oath-that-must-think.md", "Cedric Ravenshield", 12458],
+    ["13-cedric-ravenshield-the-oath-that-must-think.md", "Cedric Ravenshield", 12814],
     ["14-kael-draven-the-distance-between-charge-and-duty.md", "Kael Draven", 10703],
     ["15-aldwin-crowe-the-memory-that-must-serve.md", "Aldwin Crowe", 14279],
     ["16-hadrik-stonehand-the-honest-weight-of-iron.md", "Hadrik Stonehand", 16379],
     ["17-king-rovan-iii-the-crown-and-the-watch.md", "King Rovan III", 17313],
-    ["18-roderic-vael-the-measure-of-central-order.md", "Duke Roderic Vael", 17579]
+    ["18-roderic-vael-the-measure-of-central-order.md", "Duke Roderic Vael", 17579],
+    ["19-togrul-garamov-the-black-thorn.md", "Toğrul Garamov", 10273]
   ];
 
   for (const [file, viewpoint, words] of expected) {

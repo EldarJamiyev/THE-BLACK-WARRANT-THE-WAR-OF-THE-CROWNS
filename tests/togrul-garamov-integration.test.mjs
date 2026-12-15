@@ -13,6 +13,7 @@ import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js
 import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js';
 import { CHRONICLE_DRAMATIS_PERSONAE } from '../game/chronicle-book.js';
 import { renderChronicleBookModalHTML } from '../game/ui-book-reader.js';
+import { esc } from '../game/ui-chrome.js';
 import { TacticalBattleEngine } from '../game/tactical-battle.js';
 import { TOGRUL_GARAMOV_CANON, TOGRUL_GARAMOV_ID, TOGRUL_GARAMOV_PORTRAIT } from '../game/togrul-garamov-canon.js';
 
@@ -34,9 +35,9 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.deepEqual(CHARACTER_LINEAGE_MAP.togrul_garamov.siblings, ['eldar_garamov', 'serella_garamov']);
   const artManifest = JSON.parse(fs.readFileSync(path.resolve('assets/art/manifest.json'), 'utf8'));
   assert.equal(artManifest.characters['togrul-garamov-the-black-thorn'].path, TOGRUL_GARAMOV_PORTRAIT);
-  assert.equal(artManifest.totals.originalArtworks, 239);
-  assert.equal(artManifest.totals.jpg, 240);
-  assert.equal(artManifest.totals.characters, 107);
+  assert.equal(artManifest.totals.originalArtworks, 240);
+  assert.equal(artManifest.totals.jpg, 241);
+  assert.equal(artManifest.totals.characters, 108);
   assert.equal(artManifest.characters['eldar-garamov'].path, ART_ASSETS.characters.eldar);
   assert.deepEqual(artManifest.characters['eldar-garamov'].alternatePaths, ['assets/art/characters/eldar-garamov.jpg']);
   assert.equal(artManifest.characters['eldar-garamov'].webp, 'assets/art/thumbs/eldar-garamov.webp');
@@ -57,7 +58,7 @@ test('Toğrul is a 100th cognitive NPC with principal literary guidance and a no
   assert.ok(entry);
   assert.equal(entry.art, TOGRUL_GARAMOV_PORTRAIT);
   const bookHtml = renderChronicleBookModalHTML({ tab: 'dramatis' });
-  assert.ok(bookHtml.includes('src="./' + TOGRUL_GARAMOV_PORTRAIT + '"'));
+  assert.ok(bookHtml.includes('src="./' + esc(TOGRUL_GARAMOV_PORTRAIT) + '"'));
   assert.ok(bookHtml.includes('Toğrul Garamov — The Black Thorn official portrait'));
 });
 
@@ -141,11 +142,11 @@ test('Book source and canon archive expose the same official portrait and consis
   const archive = fs.readFileSync(path.resolve('black_warrant_fandom_ultimate.html'), 'utf8');
   assert.ok(novel.includes('Toğrul Garamov'));
   assert.ok(novel.includes('The Black Thorn'));
-  assert.ok(novel.includes(TOGRUL_GARAMOV_PORTRAIT));
+  assert.ok(novel.includes(encodeURI(TOGRUL_GARAMOV_PORTRAIT).replace(/;/g, '%3B').replace(/'/g, '%27')));
   const togrulChapter = fs.readFileSync(path.resolve('manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md'), 'utf8');
   assert.ok(togrulChapter.trim().split(/\\s+/).length >= 10001, 'Toğrul viewpoint chapter must meet the 10,001-word minimum');
   assert.ok(fs.readFileSync(path.resolve('manuscript/character-development/chapters/README.md'), 'utf8').includes('19-togrul-garamov-the-black-thorn.md'));
   assert.ok(archive.includes(TOGRUL_GARAMOV_PORTRAIT));
   assert.ok(archive.includes('N.ALL_COGNITIVE_NPCS.length===100'));
-  assert.ok(archive.includes('originalArtworks===239'));
+  assert.ok(archive.includes('originalArtworks===240'));
 });

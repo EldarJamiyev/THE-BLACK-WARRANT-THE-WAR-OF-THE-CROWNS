@@ -40,22 +40,22 @@ test('Phase 0 — Canonical scale copy accurately reports 1,080 navigable locati
   assert.doesNotMatch(html, /&middot;\s*24,000 LOCATIONS\s*&middot;/);
 });
 
-test('Phase 1 — Universal Character Presence: 14 Day-1 Blackthorne figures, 120/120 inhabited seats, dynamic travel & local stewards', () => {
+test('Phase 1 — Universal Character Presence: 15 Day-1 Blackthorne figures, 120/120 inhabited seats, dynamic travel & local stewards', () => {
   const sim = new GameSimulation({ seed: 20261215 });
 
-  // Blackthorne Keep surfaces all 14 Day-1 living figures
+  // Blackthorne Keep surfaces all 15 Day-1 living figures
   const btPresence = selectSettlementPresence(sim, 'blackthorne_keep');
-  assert.equal(btPresence.totalPresentCount, 14);
+  assert.equal(btPresence.totalPresentCount, 15);
   for (const id of [
     'eldar_garamov', 'aliya_jamiyeva', 'vane_garamov', 'cedric_ravenshield',
-    'serella_garamov', 'cassian_garamov', 'garran_holt', 'lucien_veyne',
+    'serella_garamov', 'togrul_garamov', 'cassian_garamov', 'garran_holt', 'lucien_veyne',
     'odran_voss', 'kael_draven', 'aldwin_crowe', 'ysabet_marlowe',
     'mistress_elowen', 'seraphine_ashford'
   ]) {
     assert.ok(btPresence.present.some(p => p.id === id), `Blackthorne Keep must present ${id}`);
   }
   const btHtml = renderSettlementHubHTML(CANON_SETTLEMENTS.find(s => s.id === 'blackthorne_keep'), 'lords_hall', sim);
-  assert.match(btHtml, /14 Figures at Blackthorne Keep/);
+  assert.match(btHtml, /15 Figures at Blackthorne Keep/);
   assert.match(btHtml, /Lord Lucien Veyne/);
   assert.match(btHtml, /Master Odran Voss/);
   assert.match(btHtml, /Vane Garamov/);
@@ -230,10 +230,10 @@ test('Generation II — Vane Portrait, 4 Chronicle Vignettes, 4 Blender 5.3 Land
   const sim = new GameSimulation({ seed: 20261220 });
 
   // 1. Vane Garamov portrait asset & wiring
-  assert.equal(VANE_GARAMOV_CHARACTER.art, 'assets/art/extended/vane-garamov.jpg');
-  assert.ok(fs.existsSync(new URL('../assets/art/extended/vane-garamov.jpg', import.meta.url)));
+  assert.equal(VANE_GARAMOV_CHARACTER.art, EXTENDED_CHARACTER_PORTRAITS.vane_garamov);
+  assert.ok(fs.existsSync(new URL('../' + VANE_GARAMOV_CHARACTER.art, import.meta.url)));
   const btHtml = renderSettlementHubHTML(CANON_SETTLEMENTS.find(s => s.id === 'blackthorne_keep'), 'lords_hall', sim);
-  assert.match(btHtml, /vane-garamov\.jpg/);
+  assert.ok(btHtml.includes(encodeURI(VANE_GARAMOV_CHARACTER.art).replace(/'/g, '%27')) || btHtml.includes(VANE_GARAMOV_CHARACTER.art));
 
   // 2. All 4 Nano Banana 3 Chronicle vignettes exist & render in Crown Crisis Ledger
   for (const f of ['the-fallen-king.jpg', 'the-seven-electors.jpg', 'the-veiled-court.jpg', 'the-war-of-crowns.jpg']) {
@@ -258,7 +258,7 @@ test('Generation II — Vane Portrait, 4 Chronicle Vignettes, 4 Blender 5.3 Land
   assert.match(renderDrawerContent('military', sim), /decision-forecast-preview/);
   assert.match(renderAISettingsModalHTML(), /btn-export-playtest-telemetry/);
   const swText = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-  assert.match(swText, /vane-garamov\.jpg/);
+  assert.ok(swText.includes("'./" + VANE_GARAMOV_CHARACTER.art + "'"), 'Service worker must precache Vane\'s current official portrait');
   assert.match(swText, /steppe-open-plains\.jpg/);
   assert.match(swText, /skeld-coastal-harbour\.jpg/);
 
