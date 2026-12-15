@@ -150,7 +150,7 @@ test('Book source and canon archive expose the same official portrait and consis
     .replace(/'/g, '%27');
   assert.ok(novel.includes(togrulFilename), 'Novel source must link the official Toğrul portrait using its repository filename');
   const togrulChapter = fs.readFileSync(path.resolve('manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md'), 'utf8');
-  assert.ok(togrulChapter.trim().split(/\\s+/).length >= 10001, 'Toğrul viewpoint chapter must meet the 10,001-word minimum');
+  assert.ok(togrulChapter.trim().split(/\s+/).length >= 10001, 'Toğrul viewpoint chapter must meet the 10,001-word minimum');
   assert.ok(fs.readFileSync(path.resolve('manuscript/character-development/chapters/README.md'), 'utf8').includes('19-togrul-garamov-the-black-thorn.md'));
   assert.ok(archive.includes(TOGRUL_GARAMOV_PORTRAIT));
   assert.ok(archive.includes('N.ALL_COGNITIVE_NPCS.length===100'));
