@@ -18,7 +18,8 @@
  *     Backspace Tactical Radar, F1–F9 Mount & Blade controls, and -45% Encircled Starvation Debuff.
  */
 
-import { CANON_SETTLEMENTS, POLITIES, resolveLocationId } from './canon-data.js';
+import { CANON_SETTLEMENTS, POLITIES, formatArtUrl, resolveLocationId } from './canon-data.js';
+import { TOGRUL_GARAMOV_CANON, TOGRUL_GARAMOV_PORTRAIT } from './togrul-garamov-canon.js';
 import { resolveEffectiveBannerUrl } from './heraldry.js';
 import { getPeakWorldPresence } from './eldar-sovereign-canon.js';
 
@@ -519,6 +520,12 @@ export class TacticalBattleEngine {
     this.hitstop = 0;
     this.shakeTrauma = 0;
     this.battlePlateImg = options.battlePlateImg || null;
+    this.togrulChampionPortrait = null;
+    if (typeof Image !== 'undefined') {
+      const portrait = new Image();
+      portrait.src = formatArtUrl(TOGRUL_GARAMOV_PORTRAIT);
+      this.togrulChampionPortrait = portrait;
+    }
     if (!this.battlePlateImg && this.scenario?.platePath && typeof Image !== 'undefined') {
       const img = new Image();
       img.src = this.scenario.platePath;
@@ -587,6 +594,7 @@ export class TacticalBattleEngine {
     if (this.abilities.sapper_charge) siegeNotes.push('5th Siege Order unlocked: [T] Sapper Charge / Breaching Ram.');
     this.battleLog = [
       `Deployment Phase at ${this.scenario.title}. Click to position divisions on the west flank or press Start Engagement.`,
+      ...this.units.filter(unit => unit.namedChampionId === TOGRUL_GARAMOV_CANON.id).map(() => `Toğrul Garamov · The Black Thorn is attached to 2nd Nightfall Breach: +8% assault, +4% defence and +4 starting morale. Unit manpower is unchanged.`),
       ...siegeNotes,
       this.enemyEncircled
         ? 'Intelligence confirmed: enemy road line cut! Enemy host suffers -45% encircled starvation penalty & shaken morale.'
@@ -955,8 +963,17 @@ export class TacticalBattleEngine {
   }
 
   makeUnit(cfg) {
+    const isTogrulAttachment = cfg.namedChampionId === TOGRUL_GARAMOV_CANON.id;
+    const contribution = isTogrulAttachment ? TOGRUL_GARAMOV_CANON.militaryRole.formationContribution : null;
+    const attack = Number(cfg.attack) || 0;
+    const defense = Number(cfg.defense) || 0;
+    const morale = Number(cfg.morale) || 0;
     return {
       ...cfg,
+      attack: contribution ? Math.round(attack * (1 + contribution.attackBonusPct / 100)) : attack,
+      defense: contribution ? Math.round(defense * (1 + contribution.defenseBonusPct / 100)) : defense,
+      morale: contribution ? Math.min(100, morale + contribution.moraleBonus) : morale,
+      namedChampionContribution: contribution ? { ...contribution } : null,
       maxMen: cfg.men,
       order: 'hold',
       targetX: cfg.x,
@@ -2186,6 +2203,28 @@ export class TacticalBattleEngine {
         ctx.fillStyle = '#f29c9c';
         ctx.fillText('ROUTED', 0, -form.h / 2 - 19);
       }
+      ctx.restore();
+    }
+
+    // Toğrul's official portrait is shown beside the existing assault formation; this is one individual, not extra men.
+    const togrulUnit = this.units.find(unit => unit.namedChampionId === TOGRUL_GARAMOV_CANON.id && unit.men > 0);
+    if (togrulUnit && this.togrulChampionPortrait?.complete && this.togrulChampionPortrait.naturalWidth > 0) {
+      const portraitW = 42;
+      const portraitH = 58;
+      const portraitX = Math.max(28, Math.min(BATTLE_W - portraitW - 28, togrulUnit.x + 42));
+      const portraitY = Math.max(92, togrulUnit.y - portraitH - 32);
+      ctx.save();
+      ctx.fillStyle = 'rgba(10, 13, 19, 0.92)';
+      ctx.strokeStyle = '#d4b36e';
+      ctx.lineWidth = 2;
+      ctx.fillRect(portraitX - 4, portraitY - 4, portraitW + 8, portraitH + 24);
+      ctx.strokeRect(portraitX - 4, portraitY - 4, portraitW + 8, portraitH + 24);
+      ctx.drawImage(this.togrulChampionPortrait, portraitX, portraitY, portraitW, portraitH);
+      ctx.fillStyle = '#f4dfaa';
+      ctx.font = '700 9px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('TOĞRUL', portraitX + portraitW / 2, portraitY + portraitH + 12);
       ctx.restore();
     }
 
