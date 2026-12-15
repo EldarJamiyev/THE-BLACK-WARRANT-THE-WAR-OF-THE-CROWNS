@@ -12,6 +12,7 @@ import { CHARACTER_LINEAGE_MAP } from '../game/political-registry.js';
 import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
 import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js';
 import { CHRONICLE_DRAMATIS_PERSONAE } from '../game/chronicle-book.js';
+import { renderChronicleBookModalHTML } from '../game/ui-book-reader.js';
 import { TacticalBattleEngine } from '../game/tactical-battle.js';
 import { TOGRUL_GARAMOV_CANON, TOGRUL_GARAMOV_ID, TOGRUL_GARAMOV_PORTRAIT } from '../game/togrul-garamov-canon.js';
 
@@ -49,6 +50,9 @@ test('Toğrul is a 100th cognitive NPC with principal literary guidance and a no
   const entry = personae.find(person => person.id === TOGRUL_GARAMOV_ID);
   assert.ok(entry);
   assert.equal(entry.art, TOGRUL_GARAMOV_PORTRAIT);
+  const bookHtml = renderChronicleBookModalHTML({ tab: 'dramatis' });
+  assert.ok(bookHtml.includes('src="./' + TOGRUL_GARAMOV_PORTRAIT + '"'));
+  assert.ok(bookHtml.includes('Toğrul Garamov — The Black Thorn official portrait'));
 });
 
 test('Toğrul dossier resolves the official individual portrait and his exclusive Eldar loyalty', () => {
