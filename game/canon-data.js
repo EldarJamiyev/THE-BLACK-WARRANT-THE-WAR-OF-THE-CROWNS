@@ -195,8 +195,8 @@ export const STORY_CARDS = Object.freeze([
     type: 'Character Register',
     evidenceTag: 'Imperial Heraldic & Champion Rolls',
     art: ART_ASSETS.factions.sevenChallengers,
-    summary: 'The Seven Challengers: Torvan Keld, Mahir Qadren, Khasar Tegin, Dame Caelia Varden, Dain Orrow, Haakon Greywake, Garran Veld — plus court figures.',
-    text: 'The Seven Challengers: Torvan Keld (Garam), Mahir Qadren (Ashen), Khasar Tegin (Steppe), Dame Caelia Varden (Avarran), Dain Orrow (Ordel), Haakon Greywake (Skeld), Garran Veld (Thornwald). Court figures include Isolde Valemont, Edric Aldricson, Roderic Vael, Maerwynn Solmere, Hadran Keld, Seraphine Varkhan, Nadir Varkhan, Vaelora Varkhan, Ser Garrick Vane, and Edwyn Marr.'
+    summary: 'The Seven Challengers: Torvan Keld, Mahir Qadren, Khasar Tegin, Dame Caelia Varden, Dain Orrow, Haakon Greywake, Garran Veld — plus court figures and Toğrul Garamov, Eldar’s feared household champion.',
+    text: 'The Seven Challengers: Torvan Keld (Garam), Mahir Qadren (Ashen), Khasar Tegin (Steppe), Dame Caelia Varden (Avarran), Dain Orrow (Ordel), Haakon Greywake (Skeld), Garran Veld (Thornwald). Court figures include Isolde Valemont, Edric Aldricson, Roderic Vael, Maerwynn Solmere, Hadran Keld, Seraphine Varkhan, Nadir Varkhan, Vaelora Varkhan, Ser Garrick Vane, and Edwyn Marr. Toğrul Garamov is the Black Thorn: Eldar’s younger full brother and household front-line champion. His loyalty is 100/100 to Eldar alone; other characters begin with high fear of his violent reputation, but fear can change through witnessed conduct. Toğrul is not a Black Banner member, officer, challenger or commander.'
   },
   {
     id: 7,
