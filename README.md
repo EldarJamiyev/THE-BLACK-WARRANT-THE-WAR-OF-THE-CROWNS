@@ -50,7 +50,7 @@ The entire setting is strictly non-supernatural: magic, curses, divine intervent
 | **Every task** | [AGENTS.md](./AGENTS.md) · [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md) |
 | **Eldar / Black Banner / House Garamov** | [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) · [game/eldar-sovereign-canon.js](./game/eldar-sovereign-canon.js) |
 | **World / empires / capitals / political geography** | [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [game/world-gazetteer.js](./game/world-gazetteer.js) |
-| **Characters / dynasties / factions** | [game/canon-data.js](./game/canon-data.js) · [game/political-registry.js](./game/political-registry.js) |
+| **Characters / dynasties / factions** | [game/canon-data.js](./game/canon-data.js) · [game/political-registry.js](./game/political-registry.js) · [game/togrul-garamov-canon.js](./game/togrul-garamov-canon.js) |
 | **NPC AI / dialogue** | [AGENTS.md](./AGENTS.md) · [game/eldar-sovereign-canon.js](./game/eldar-sovereign-canon.js) · then search prompt builders and callers |
 | **Map / routes / terrain / scale** | [game/world-scale-manifest.js](./game/world-scale-manifest.js) · [game/world-gazetteer.js](./game/world-gazetteer.js) · [world-map.js](./world-map.js) |
 | **Story Cards / archive** | [game/story-card-bridge.js](./game/story-card-bridge.js) · [adventure-USN2mtkSgpdm-story-cards-548.json](./adventure-USN2mtkSgpdm-story-cards-548.json) |
@@ -500,6 +500,10 @@ Eldar is renowned as the Black Warrant and the Crown of Steel. **He stands at th
 
 The player controls Eldar. The game must not decide his words, actions, thoughts, feelings, or final political choice on the player's behalf.
 
+### Toğrul Garamov — The Black Thorn
+
+Toğrul is Eldar’s younger full brother, four years younger and twenty-eight at Campaign Day 1; he is the youngest child of Roderan and Elira, after Serella and Eldar. He is House Garamov’s exceptionally large, athletic front-line household champion, approximately 204 cm and 124 kg, with specialist polehammer, poleaxe and armoured-combat skill. His personal loyalty to Eldar is immutable at 100/100. He is not a commander, sovereign, claimant by ambition or sworn Black Banner member, and he does not change the Banner’s 1,000 sworn or the Domain’s 700 permanent security personnel. His official portrait is [The Black Thorn](./assets/art/characters/To%C4%9Frul%20Garamov%20%E2%80%94%20The%20Black%20Thorn%20%3B%20HOUSE%20GARAMOV%20%C2%B7%20THE%20YOUNGER%20BROTHER%20OF%20ELDAR%20%C2%B7%20THE%20SOVEREIGN%27S%20PERSONAL%20CHAMPION.jpg); his detailed canon is in [the Toğrul character registry](./game/togrul-garamov-canon.js) and [supporting manuscript biography](./manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md).
+
 ## The Garamov Domain
 
 <blockquote>
@@ -594,6 +598,7 @@ The story contains rulers, claimants, electors, generals, household officers, cl
 | **Eldar Garamov** | Sovereign Grand Duke, player character, and commander of the Black Banner. |
 | **Grand Duchess Aliya Jamiyeva** | Eldar's established wife; independent civil authority under the Standing Regency Writ. |
 | **Lady Serella Garamov** | Eldar's elder sister, dynastic register keeper, and senior family adviser. |
+| **Toğrul Garamov — The Black Thorn** | Eldar's younger full brother; the household's front-line personal champion, with exclusive 100/100 loyalty to Eldar and no command or Black Banner membership. |
 | **Lord Cassian Garamov** | Eldar's cousin, publicly within the household, privately compromised by the Veiled Court. |
 | **Cedric Ravenshield** | Captain-General of the Black Banner and military continuity custodian under defined conditions. |
 | **Mortuus** | Eldar's great black destrier. |
@@ -1346,7 +1351,7 @@ The character programme now has a dedicated, canon-bounded authoring home in [ma
 - [Factional Conflict and Main-Storyline Expansion](./manuscript/character-development/faction-and-campaign-storyline-expansion.md) — institutional interests, internal tensions, regional agency and a player-led campaign spine that preserves unresolved outcomes.
 - [Relationship Consequence Architecture](./manuscript/character-development/relationship-consequence-architecture.md) — directed relationship change, ensemble triangles, memory, repair and long-term aftermath.
 
-The cognitive identity registry contains **100 characters** (88 canonical characters plus 12 regional leaders), including Toğrul Garamov as a named household champion. The viewpoint register in [the character chapter index](./manuscript/character-development/chapters/README.md) currently records **19 chapters and 236,941 whitespace-delimited words**, all meeting the repository's 10,001-word structural minimum. This is a manuscript register, not a claim that all 99 runtime characters have equal viewpoint coverage or that word count alone proves literary quality. The character documents preserve established canon, the Day 1 knowledge horizon, physical courier latency, faction and jurisdiction limits, and player-controlled campaign outcomes.
+The cognitive identity registry contains **100 characters** (88 canonical characters plus 12 regional leaders), including Toğrul Garamov as a named household champion. The viewpoint register in [the character chapter index](./manuscript/character-development/chapters/README.md) currently records **19 chapters and 236,941 whitespace-delimited words**, all meeting the repository's 10,001-word structural minimum. This is a manuscript register, not a claim that all 100 runtime characters have equal viewpoint coverage or that word count alone proves literary quality. The character documents preserve established canon, the Day 1 knowledge horizon, physical courier latency, faction and jurisdiction limits, and player-controlled campaign outcomes.
 
 
 ---
