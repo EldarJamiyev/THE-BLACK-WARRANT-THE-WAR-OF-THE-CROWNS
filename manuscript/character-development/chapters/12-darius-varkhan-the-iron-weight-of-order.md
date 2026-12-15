@@ -1031,3 +1031,384 @@ He rose from the table. The day's decisions were recorded. The questions not yet
 He would have to listen to them.
 
 Not because the centre was weak, but because an order that could not hear the world it governed would eventually command only its own reflections.
+
+
+---
+
+## XXIX. The jurisdiction that answered in its own words
+
+A report from a distant jurisdiction arrived with language that the central office considered imprecise.
+
+The author had described the local condition in plain terms. The summary writer had replaced those words with a familiar administrative phrase. The result was shorter, more formal and less useful. It made the condition sound like a routine delay when the original report described a conflict between two duties.
+
+Darius asked to see the source.
+
+He read the original twice. The local officer had not asked to be excused from the imperial obligation. The officer had explained that fulfilling it in the requested sequence would cause another obligation to be missed. The local report did not decide which duty should take priority. It asked the centre to recognise that the two could not be performed simultaneously with the resources available.
+
+Darius looked at the summary writer.
+
+"Why did you replace the local wording?"
+
+"It did not follow the standard form."
+
+"Does the standard form permit the reader to understand the conflict?"
+
+The writer hesitated.
+
+"Then the form is incomplete."
+
+Darius ordered the original statement preserved and the summary revised. The local officer's words would not become the final decision, but they had to remain visible as the evidence on which the decision depended. The centre could ask for clarification. It could reject the local assessment if other facts contradicted it. It could not erase the report merely because it did not sound like Aurevannis.
+
+He recognised a danger in the habit. The capital could gradually train every jurisdiction to speak in a common language and then confuse that common language with common understanding. Local words were not always precise. Central words were not always accurate. The point of a reporting standard was to make information comparable, not to strip it of the conditions that gave it meaning.
+
+The revised summary included both the standard category and the source description. Darius approved it.
+
+The Empire needed a common language for decisions.
+
+It also needed the centre to hear the people who did not naturally speak in that language.
+
+---
+
+## XXX. The cost of a number
+
+Darius looked again at a table that placed resources in adjacent columns.
+
+The table was mathematically sound. The trouble was that a reader could add the columns and assume the result was available for a new purpose. One represented what had been recorded. The other represented what could be issued under existing authority. Their sum did not describe a reserve.
+
+He asked the clerk who prepared it to explain the intended reading.
+
+The clerk said that the columns were separate but had been placed together for convenience.
+
+"Convenience for whom?"
+
+The clerk admitted that the layout had made it easier to compare the figures but might encourage a reader to combine them.
+
+Darius did not blame the clerk for the layout. The person had tried to make the document readable. The problem was that the document's visual arrangement carried an implication its labels did not prevent.
+
+He directed that the figures be separated and the relationship explained. The summary would distinguish gross records, existing commitments, confirmed availability and unresolved status. Where a category could not be combined with another, the paper would say so.
+
+An adviser argued that the additional columns made the table difficult to scan.
+
+Darius asked which difficulty mattered more: reading a longer table or making a decision from a false total.
+
+The adviser did not answer.
+
+He knew that a number could acquire authority simply by appearing in a report. People might repeat it without repeating its qualification. The figure could then travel through the court until the original meaning was lost. By the time an error became visible, several decisions might depend upon it.
+
+He wanted a table that resisted misuse.
+
+The new format was not beautiful. It was clear enough to show what each figure meant and what it did not mean. Darius approved it and asked the clerk to review similar reports for the same weakness.
+
+He did not call this a reform of the Empire. It was a correction to a table.
+
+The number was important.
+
+The meaning attached to it was more important.
+
+---
+
+## XXXI. The official who wanted a clean record
+
+An official asked whether the centre should remove an earlier report after a corrected version had been issued.
+
+The earlier report contained an error. The later one corrected it. The official believed that retaining both could confuse future readers and expose the office to criticism.
+
+Darius asked whether anyone had relied on the earlier report.
+
+The official said that it had been circulated.
+
+"Then it is part of the history of the decision."
+
+"But the corrected version is now authoritative."
+
+"Then mark it as superseded. Do not pretend it was never used."
+
+The official explained that the older paper might lead a later reviewer to question the office's competence. Darius understood the concern. He also knew that an office which erased its own mistakes would eventually become unable to learn from them. The record had to show what information was available at the time, what decision had been made from it and what later evidence caused a correction.
+
+He ordered the older report retained with a supersession note and a reference to the correction. The later version would be the one used for current decisions. The earlier one would remain available for audit.
+
+The official asked whether the person who prepared the original report would be disciplined.
+
+Darius said that the conduct had to be examined separately. A mistaken report was not automatically a dishonest report. The reviewer had to identify whether the error resulted from negligence, ambiguity, an incomplete source or deliberate misrepresentation. The outcome would follow the evidence.
+
+He did not want the correction to become a shield for the author. Nor did he want it to become a punishment simply because the error was embarrassing.
+
+The two reports were filed together.
+
+The record was less tidy.
+
+It was more truthful.
+
+---
+
+## XXXII. The adviser who spoke for the provinces
+
+A senior adviser argued that the provincial offices would never accept the burden of a stronger central order.
+
+Darius asked whether the adviser had spoken to them.
+
+The answer was no. The adviser had based the conclusion on earlier disputes and the general tendency of local authorities to defend their powers.
+
+"Then you are predicting their answer."
+
+"I am assessing their interests."
+
+"That is not the same thing."
+
+Darius asked for the local offices to be consulted on the practical requirements of the proposed measure. The consultation would not give them a veto. It would gather information that the centre did not possess. The adviser warned that the exercise could allow local authorities to delay the proposal by raising objections.
+
+Darius accepted that risk. A consultation process needed a scope and a deadline. It also needed a distinction between evidence about implementation and a constitutional objection to the transfer of authority. The centre could examine the first without pretending that the second had disappeared.
+
+The replies arrived in different forms. Some supported the proposal. Others objected. A few identified practical issues that the central draft had overlooked. Several were incomplete.
+
+Darius asked that the responses be grouped by substance rather than by whether they favoured the measure. He wanted to see which objections were about authority, which about capacity and which about the timing of implementation.
+
+The adviser returned with a more complicated picture.
+
+Darius read it carefully. He could still see reasons to strengthen central authority. But he could no longer describe the provinces as a single body resisting change. They had different concerns, and some of those concerns were compatible with the central objective.
+
+He asked for a revised recommendation.
+
+The adviser did not look pleased, but he began the work.
+
+Darius had not surrendered the initiative. He had prevented the centre from mistaking an assumption about provincial opinion for evidence of provincial opinion.
+
+---
+
+## XXXIII. The ruler who inherited the rule
+
+Darius considered a law that had been written before his current administration.
+
+The rule had a legitimate purpose. It had been designed to make a particular obligation predictable and to prevent a local office from avoiding it. Over time, the conditions under which the rule operated had changed. The law remained in force, but its application had begun to create a burden that its authors might not have anticipated.
+
+An adviser suggested leaving the rule untouched. Changing it could be seen as weakness.
+
+Darius asked whether the rule still served its purpose.
+
+The adviser said that it did, but the method could be improved.
+
+"Then what are we preserving by refusing to improve it?"
+
+The adviser answered that consistency was valuable.
+
+Darius agreed. Consistency was valuable when it preserved the rule's purpose. It was not valuable when it preserved an avoidable defect. The law could be amended through the proper authority without pretending that the earlier rule had been foolish. It had answered the conditions for which it had been written. The new conditions required a review.
+
+He asked for a comparison between the old method and the proposed revision. The authors would explain what remained unchanged and what would be different. The amendment would state whether it applied prospectively and how existing cases would be handled.
+
+The revision was prepared.
+
+Darius examined it and found that it preserved the central obligation while changing the administrative sequence. The local office would still have to comply. It would no longer be required to repeat a step that did not contribute to the purpose.
+
+He approved the draft for the next legal review.
+
+He did not need the law to bear his name.
+
+He needed it to remain fit for the work.
+
+---
+
+## XXXIV. The frontier official who refused the wording
+
+The frontier official refused to sign a summary.
+
+The refusal was reported to Darius as a challenge to central authority. The original correspondence showed something narrower. The official agreed with the facts but objected to the conclusion the summary attached to them. The central writer had described the local condition as resolved. The official believed that a part of the issue remained open.
+
+Darius called for both versions.
+
+He read them without speaking.
+
+The central summary treated completion of a formal step as completion of the entire obligation. The local officer distinguished between the completed step and the unresolved practical condition. Both statements were true, but they answered different questions.
+
+Darius asked the central writer why the broader conclusion had been used.
+
+"It was the natural result of the procedure."
+
+"Was it the result of the facts?"
+
+The writer admitted that the distinction had not been examined.
+
+Darius directed that the summary be revised. The completed step would be recorded as complete. The wider condition would remain open until the responsible office had examined it. The frontier official would be asked to confirm the revised wording, not because the official held a veto over the centre but because the document had to represent the evidence accurately.
+
+The adviser who had reported the refusal asked whether the official should be disciplined for withholding a signature.
+
+Darius asked whether the official had refused the obligation or refused an unsupported conclusion.
+
+The adviser could not maintain the original description.
+
+The matter was corrected. The official signed the revised report.
+
+Darius did not praise the refusal as an act of courage. It had been a professional objection that turned out to be justified. He wanted the next official to use the proper channel and provide the evidence. He did not want every disagreement to become a dramatic confrontation.
+
+A clear report had been restored.
+
+The centre had retained its authority.
+
+---
+
+## XXXV. The difference between the centre and the throne
+
+Darius distinguished the imperial centre from his own person.
+
+The distinction was necessary even when the two were closely associated. The centre was an institution with offices, records and responsibilities. The throne was the authority through which certain decisions were made. The Emperor's preferences were not automatically the same as the law or the interests of every office.
+
+He reviewed a statement drafted in the first person. It described a central administrative requirement as though it had been created solely by his personal will. The wording might strengthen the image of command. It also made the institution dependent on his reputation.
+
+Darius asked for the statement to identify the legal authority and the office responsible for implementation. His approval would be recorded where required. The process would not be described as a personal favour from the Emperor.
+
+An adviser argued that the people should see the ruler's hand in the decision.
+
+"They should see who is responsible," Darius replied. "They should also know which office must carry it."
+
+He did not seek to disappear from the record. He wanted the responsibility to be accurately assigned. If a decision was his, it should be said. If a task belonged to an office, the office should not hide behind his name. The centre needed a life beyond the current Emperor if it was to function as a state rather than a circle of people waiting for one man's attention.
+
+He signed the document and returned it.
+
+The throne would remain visible.
+
+The institutions would remain accountable.
+
+---
+
+## XXXVI. The question of coercion
+
+Roderic had raised the question of central limits in a political memorandum that reached Aurevannis through the proper channel. Darius read the argument carefully.
+
+The duke's concern was that a central authority could use the language of common security to take powers beyond the purpose for which they had been granted. Darius did not accept every implication. He also could not dismiss the danger.
+
+He asked his advisers what coercive authority the proposed framework required.
+
+One adviser described the ability to compel compliance with a lawful central decision. Another described the ability to override a local command when the wider security required it. A third warned that the second power could become an excuse to displace the Electors' own duties.
+
+Darius asked them to distinguish a refusal to obey a valid order from a dispute over whether the order was within the centre's authority. The first might justify enforcement. The second required a legal review. If the centre could decide both questions without constraint, the proposed limitation would have little meaning.
+
+The advisers debated the point.
+
+Darius listened and then asked for the legal office to draft separate procedures. The first would apply when the authority was clear and the obligation had been refused. The second would apply when the jurisdiction or scope of the order was contested. The process would not prevent urgent action where law permitted it, but it would require the basis for the action to be recorded.
+
+An adviser said that the procedure might be used to obstruct the centre.
+
+"It may," Darius said. "The possibility of misuse does not make the distinction false."
+
+He wanted an instrument that could enforce the law without claiming that every central preference was law.
+
+The work returned to the legal office.
+
+He had not abandoned coercive authority.
+
+He had made its justification part of the record.
+
+---
+
+## XXXVII. The burden of maintaining a common purpose
+
+A common purpose did not remain common simply because the centre named it.
+
+People had to recognise that the obligation was real, that the costs were not always shifted to the same jurisdictions and that the authority directing them was willing to explain its decisions. If the centre demanded sacrifice from one province while protecting another from an equivalent burden without a reason, the language of common purpose would become difficult to believe.
+
+Darius reviewed an allocation proposal that concentrated the burden in one jurisdiction. The central office had chosen it because the location made the operation more convenient. It had not compared the effect on other jurisdictions or considered whether a different arrangement could distribute the burden more fairly.
+
+He asked for the comparison.
+
+The revised report did not produce a perfect distribution. The geography and existing obligations made some options more difficult than others. But the comparison showed that the first proposal was not the only practical one. A different sequence could reduce the burden in the most affected jurisdiction without defeating the objective.
+
+Darius approved the revised sequence for further review.
+
+He knew that some cost would remain. Common purpose did not mean that every person carried exactly the same burden. It meant that the burden had to be justified by the objective, assigned through a lawful process and reviewed when circumstances changed.
+
+He thought about the temptation to call the most convenient choice the necessary one. Convenience often appeared in a report as a neutral fact. It was not neutral to the people who bore its consequences.
+
+He returned the allocation paper with the comparative assessment attached.
+
+The centre could ask for sacrifice.
+
+It had to understand why it was asking and who would pay.
+
+---
+
+## XXXVIII. The order that could be corrected
+
+Darius signed an order and then received new information that changed one of its assumptions.
+
+He could have left the order in place and asked the offices to adapt around the new condition. He could also have treated the new information as an embarrassment and waited until someone else raised the issue. Neither option was acceptable.
+
+He asked for the original paper and the new report.
+
+The first order had been reasonable on the facts available at the time. The new report did not prove that the original assessment had been careless. It showed that a condition had changed. The order's purpose remained valid, but one part of the schedule no longer fit.
+
+Darius issued an amendment through the proper authority. It identified the changed condition and the part of the original order that was being revised. The remaining provisions stayed in force. The offices would preserve both versions so that the record showed why the change had been made.
+
+An adviser suggested that the Emperor's correction should be described as a clarification rather than an amendment.
+
+Darius rejected the suggestion.
+
+"It changes the order."
+
+The adviser warned that the word might imply error.
+
+"Then let the record show whether there was error. I will not choose a softer word to protect an appearance."
+
+He signed the amendment.
+
+He knew that an order needed stability. Constant revision would make administration impossible. But stability did not mean refusing to respond to new evidence. A ruler who could not amend an order would be forced to choose between ignoring the world and pretending the world had not changed.
+
+Darius wanted neither.
+
+He wanted the order to remain authoritative and the correction to remain visible.
+
+---
+
+## XXXIX. The central authority's own audit
+
+Darius asked for a review of the decisions made by the central offices.
+
+The request surprised the advisers. They were accustomed to reviewing provincial performance. The Emperor explained that the centre could not demand accurate reports from others while refusing to examine its own work.
+
+The review would not become a general accusation. It would select a small set of decisions and compare the original evidence, the summary, the approval and the later result. The aim was to identify whether the centre had preserved uncertainty, understood local costs and assigned responsibility correctly.
+
+The first findings were mixed.
+
+Some decisions had been supported by strong evidence and carried out as intended. Others had relied on summaries that omitted a material condition. One had assigned a cost to a local office without identifying who would review the effect. Another had been amended after new information arrived, but the original record had not been properly marked as superseded.
+
+Darius read the findings.
+
+He did not like seeing the errors in one place. That was not a reason to reject the review. The central offices had done important work. Their mistakes were not proof that the system should be abandoned. They were proof that the centre needed the same discipline it expected from the provinces.
+
+He asked for each finding to be assigned to the responsible office with a correction and a review date. He did not issue a blanket punishment. The causes differed and needed different responses. He also asked that the summary include the successful decisions, not to praise the centre but to preserve the practices that had worked.
+
+The review was filed.
+
+Aurevannis had examined itself.
+
+The Empire's authority did not become smaller because the centre admitted that it needed correction. It became more credible.
+
+---
+
+## XL. The weight of order
+
+Darius returned to the original decree that had begun the review.
+
+The first version had been short, confident and incomplete. The revised documents were longer. They distinguished central authority from local implementation, legal power from administrative convenience, readiness from recorded strength and an order from the conditions required to execute it.
+
+He still believed in a strong centre. He still believed that the Empire needed a common way to coordinate responsibilities that crossed jurisdictions. He still believed that local independence could become a danger when it prevented a timely response to a shared problem.
+
+He also understood that the centre could become the danger it was meant to prevent. It could transfer costs without recognising them, treat a question as disobedience, turn an estimate into a fact or use a broad security phrase to justify a power that had not been defined.
+
+The answer was not to abandon order.
+
+The answer was to make order answerable.
+
+He approved the revised decree through the appropriate authority. It did not establish a new treaty or settle the entire constitutional question. It directed the specific administrative duty within the powers already recognised and preserved the conditions that required further review.
+
+Darius placed the papers beside the map.
+
+A decree could coordinate the Empire. It could not make every road passable, every harvest abundant, every office competent or every ruler wise. It could establish the responsibilities by which people worked together. It could also become an instrument of harm if the centre forgot that the people governed were not merely entries on a page.
+
+He had chosen central order because he feared fragmentation and believed in the common good. He would continue to defend that choice. He would also continue to examine the weight it placed on others.
+
+The strength of an empire was not measured only by the commands it could issue.
+
+It was measured by whether the obligations created by those commands could be carried, reviewed and corrected.
+
+The decree remained on the table.
+
+The road still had to be built.
