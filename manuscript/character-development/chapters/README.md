@@ -9,11 +9,11 @@ A chapter is registered as complete only when its current file exists on main, e
 | Character / viewpoint | Controlling viewpoint | Saved words | Status |
 |---|---|---:|---|
 | [01 — Aliya Jamiyeva](./01-aliya-the-rose-against-the-black-stone.md) | Aliya Jamiyeva | 10,029 | complete |
-| [02 — Serella Garamov](./02-serella-the-keeper-of-the-register.md) | Serella Garamov | 13,788 | complete |
-| [03 — Eldar Garamov — The Weight of the Black Stone](./03-eldar-the-weight-of-the-black-stone.md) | Eldar Garamov | 16,086 | complete |
+| [02 — Serella Garamov](./02-serella-the-keeper-of-the-register.md) | Serella Garamov | 14,171 | complete |
+| [03 — Eldar Garamov — The Weight of the Black Stone](./03-eldar-the-weight-of-the-black-stone.md) | Eldar Garamov | 16,468 | complete |
 | [04A — Cassian Garamov — The Price of a Secret](./04-cassian-the-price-of-a-secret.md) | Cassian Garamov | 15,724 | complete |
 | [04B — Eldar Garamov — The Measure of What Remains](./04-eldar-the-measure-of-what-remains.md) | Eldar Garamov | 11,433 | complete |
-| [05 — Cassian Garamov — The Silver Between Us](./05-cassian-the-silver-between-us.md) | Cassian Garamov | 10,503 | complete |
+| [05 — Cassian Garamov — The Silver Between Us](./05-cassian-the-silver-between-us.md) | Cassian Garamov | 10,874 | complete |
 | [06 — Queen Isolde Valemont](./06-isolde-the-lion-under-the-crown.md) | Queen Isolde Valemont | 10,558 | complete |
 | [07 — Caelia Varden](./07-caelia-the-falcon-at-the-final-switchback.md) | Caelia Varden | 10,526 | complete |
 | [08 — Severic Nhal](./08-severic-the-debt-of-silence.md) | Severic Nhal | 10,513 | complete |
@@ -21,14 +21,14 @@ A chapter is registered as complete only when its current file exists on main, e
 | [10 — Aliya Jamiyeva — The Authority of Her Own Name](./10-aliya-the-authority-of-her-own-name.md) | Aliya Jamiyeva | 12,851 | complete |
 | [11 — Lucien Veyne](./11-lucien-veyne-the-human-measure.md) | Lucien Veyne | 10,888 | complete |
 | [12 — Emperor Darius Varkhan](./12-darius-varkhan-the-iron-weight-of-order.md) | Emperor Darius Varkhan | 21,916 | complete |
-| [13 — Cedric Ravenshield](./13-cedric-ravenshield-the-oath-that-must-think.md) | Cedric Ravenshield | 12,458 | complete |
+| [13 — Cedric Ravenshield](./13-cedric-ravenshield-the-oath-that-must-think.md) | Cedric Ravenshield | 12,814 | complete |
 | [14 — Kael Draven](./14-kael-draven-the-distance-between-charge-and-duty.md) | Kael Draven | 10,703 | complete |
 | [15 — Aldwin Crowe](./15-aldwin-crowe-the-memory-that-must-serve.md) | Aldwin Crowe | 14,279 | complete |
 | [16 — Hadrik Stonehand](./16-hadrik-stonehand-the-honest-weight-of-iron.md) | Hadrik Stonehand | 16,379 | complete |
 | [17 — King Rovan III](./17-king-rovan-iii-the-crown-and-the-watch.md) | King Rovan III | 17,313 | complete |
 | [18 — Duke Roderic Vael — The Measure of Central Order](./18-roderic-vael-the-measure-of-central-order.md) | Duke Roderic Vael | 17,579 | complete |
 
-**Current register total:** 19/19 files meet the 10,001-word minimum; **254,398** whitespace-delimited words across the 19 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 19/19 files meet the 10,001-word minimum; **255,890** whitespace-delimited words across the 19 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 ## Canon and editorial controls
 
