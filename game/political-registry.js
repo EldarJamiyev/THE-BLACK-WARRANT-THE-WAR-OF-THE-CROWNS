@@ -18,7 +18,7 @@ export const DYNASTIES_AND_HOUSES = Object.freeze([
     headId: 'eldar_garamov',
     heirId: 'serella_garamov',
     canonStatus: 'confirmed',
-    members: ['eldar_garamov', 'aliya_jamiyeva', 'serella_garamov', 'cassian_garamov'],
+    members: ['eldar_garamov', 'aliya_jamiyeva', 'serella_garamov', 'togrul_garamov', 'cassian_garamov'],
     successionRule: 'Standing Regency Writ (Aliya civil regent); succession via descendants, Serella\'s line, Cassian\'s line, then High Court-confirmed adult dynast.',
     landsSummary: '18,240 km² surveyed Compact Domain; 565.0 km closed frontier (121 pillars, 387 cairns, 31 watch stations); 31,600 residents.',
     wealthTier: 'Sovereign Silver Reserve (38,500 SM reserve; 137,000 SM annual receipts)',
@@ -823,10 +823,11 @@ export const POLITY_INSTITUTIONS = Object.freeze({
  */
 export const CHARACTER_LINEAGE_MAP = Object.freeze({
   // Garamov Domain
-  eldar_garamov: { houseId: 'house_garamov', familyId: 'fam_garamov', institutionId: 'garamov_domain', parents: [], spouses: ['aliya_jamiyeva'], siblings: ['serella_garamov'], children: [], cousins: ['cassian_garamov'], allegianceHouseIds: ['house_garamov', 'black_banner_brotherhood'], patronageId: null, lineageStatus: 'confirmed_canon' },
+  eldar_garamov: { houseId: 'house_garamov', familyId: 'fam_garamov', institutionId: 'garamov_domain', parents: [], spouses: ['aliya_jamiyeva'], siblings: ['serella_garamov', 'togrul_garamov'], children: [], cousins: ['cassian_garamov'], allegianceHouseIds: ['house_garamov', 'black_banner_brotherhood'], patronageId: null, lineageStatus: 'confirmed_canon' },
   aliya_jamiyeva: { houseId: 'house_garamov', familyId: 'fam_garamov', institutionId: 'garamov_domain', parents: [], spouses: ['eldar_garamov'], siblings: [], children: [], allegianceHouseIds: ['house_garamov'], patronageId: null, lineageStatus: 'confirmed_canon' },
-  serella_garamov: { houseId: 'house_garamov', familyId: 'fam_garamov', institutionId: 'garamov_domain', parents: [], spouses: [], siblings: ['eldar_garamov'], children: [], cousins: ['cassian_garamov'], allegianceHouseIds: ['house_garamov'], patronageId: 'eldar_garamov', lineageStatus: 'confirmed_canon' },
+  serella_garamov: { houseId: 'house_garamov', familyId: 'fam_garamov', institutionId: 'garamov_domain', parents: [], spouses: [], siblings: ['eldar_garamov', 'togrul_garamov'], children: [], cousins: ['cassian_garamov'], allegianceHouseIds: ['house_garamov'], patronageId: 'eldar_garamov', lineageStatus: 'confirmed_canon' },
   cassian_garamov: { houseId: 'house_garamov', familyId: 'fam_garamov', institutionId: 'garamov_domain', parents: [], spouses: [], siblings: [], children: [], cousins: ['eldar_garamov', 'serella_garamov'], allegianceHouseIds: ['house_garamov', 'veiled_court_circle'], patronageId: 'severic_nhal', lineageStatus: 'confirmed_canon' },
+  togrul_garamov: { houseId: 'house_garamov', familyId: 'fam_garamov', institutionId: 'garamov_domain', parents: ['roderan_garamov', 'elira_garamov'], spouses: [], siblings: ['eldar_garamov', 'serella_garamov'], children: [], cousins: ['cassian_garamov'], allegianceHouseIds: ['house_garamov'], patronageId: 'eldar_garamov', lineageStatus: 'confirmed_canon' },
   cedric_ravenshield: { houseId: 'black_banner_brotherhood', familyId: 'fam_ravenshield', institutionId: 'garamov_domain', parents: [], spouses: [], siblings: [], children: [], allegianceHouseIds: ['black_banner_brotherhood', 'house_garamov'], patronageId: 'eldar_garamov', lineageStatus: 'confirmed_canon' },
   hadrik_stonehand: { houseId: 'black_banner_brotherhood', familyId: 'fam_stonehand', institutionId: 'garamov_domain', parents: [], spouses: [], siblings: [], children: [], allegianceHouseIds: ['black_banner_brotherhood', 'house_garamov'], patronageId: 'eldar_garamov', lineageStatus: 'confirmed_canon' },
   garran_holt: { houseId: 'house_garamov', familyId: 'fam_holt', institutionId: 'garamov_domain', parents: [], spouses: [], siblings: [], children: [], allegianceHouseIds: ['house_garamov'], patronageId: 'eldar_garamov', lineageStatus: 'confirmed_canon' },

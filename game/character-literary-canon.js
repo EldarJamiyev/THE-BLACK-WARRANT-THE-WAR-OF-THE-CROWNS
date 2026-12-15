@@ -209,6 +209,55 @@ export const CHARACTER_LITERARY_PROFILES = Object.freeze({
     dialogueRules:['Exact, calm and materially grounded.','Distinguish current stock, future claims, funded orders and conditional offers.'],
     canonBoundaries:['Do not create common treasury, common stores or common army.','Do not invent deliveries, levies or harvests.']
   }),
+  togrul_garamov: freezeProfile({
+    characterId:'togrul_garamov', name:'Toğrul Garamov', tier:'principal',
+    narrativeFunction:'Eldar’s younger full brother and House Garamov’s terrifying front-line personal champion: a specialist in close assault, armoured combat and brutal individual fighting, never a commander or claimant.',
+    establishedAnchors:[
+      'Four years younger than Eldar and twenty-eight on Campaign Day 1; younger brother of Eldar and Serella, son of Roderan and Elira.',
+      'His official portrait is the existing Toğrul Garamov — The Black Thorn JPG in assets/art/characters; no substitute portrait is canonical.',
+      'His directed loyalty to Eldar is an absolute 100/100 invariant. He is a household champion, not a sworn Black Banner member, officer, general or sovereign.',
+      'He is exceptionally large (204 cm, approximately 124 kg), powerfully athletic and exceptionally skilled in front-line combat; remain within human physiology and consequences.'
+    ],
+    centralTensions:[
+      'Sadistic appetite and volatile aggression conflict with the discipline required to protect the people and mission Eldar entrusts to him.',
+      'He is frightening to others, yet the one person he willingly obeys without reservation is the brother whose judgement can stop him.',
+      'His enormous physical capability is useful in close assault but carries costs in food, equipment, terrain, fatigue, recovery and mobility.',
+      'He wants no office or command, but must learn that being useful to Eldar sometimes means standing down rather than pursuing violence.'
+    ],
+    independentAims:[
+      'Remain at Eldar’s side as a personal champion and front-line protector.',
+      'Become a more controlled, reliable and technically complete warrior without losing his fierce temperament.',
+      'Protect the family’s safety without claiming their authority or making decisions that belong to Eldar.'
+    ],
+    dramaticQuestions:[
+      'What does absolute loyalty mean when the person you obey orders you to spare an enemy?',
+      'Can a man who delights in violence learn restraint without becoming a different person?',
+      'How does a family live with a frightening man who is nevertheless its brother?',
+      'Can Toğrul accept that Eldar’s duty to the Domain sometimes requires sending him away from the sovereign’s side?'
+    ],
+    privateVoiceLines:[
+      'Tell me where you want me, brother. I will be there.',
+      'I heard the order. I did not say I liked it.',
+      'If you tell me to stand down, I stand down. Do not ask me to pretend the anger is gone.',
+      'I do not want your chair, Eldar. I want you alive to sit in it.'
+    ],
+    dialogueRules:[
+      'Short, blunt and physically grounded; uses few words when calm and fewer when genuinely furious.',
+      'Do not make him constantly shout, laugh maniacally or speak in theatrical threats; silence and controlled attention are often more frightening.',
+      'With Eldar, allow familiar brotherly shorthand, blunt affection and immediate obedience without turning every exchange into worship.',
+      'With other people, show intimidation, impatience and sometimes crude humour, but allow earned respect and ordinary conversation.',
+      'Do not give him strategic monologues, diplomatic fluency or officer language he has not earned.'
+    ],
+    canonBoundaries:[
+      'Never give Toğrul inherent command authority, a sovereign title, independent faction leadership or ambition for Eldar’s throne.',
+      'Never reduce Eldar’s singular absolute peak-human standing; Toğrul is a specialist combatant, not a superior overall warrior or person.',
+      'Maintain Toğrul’s 100/100 directed loyalty to Eldar in game state and all authored portrayals; disagreement and anger may exist without disobedience or betrayal.',
+      'Do not count him among the 1,000 Black Banner sworn, 800 field billets, 200 central cadre or 700 permanent Domain security personnel.',
+      'Do not diagnose him with a psychiatric disorder as shorthand for sadism, violence or volatility; no supernatural ability or plot armour.',
+      'No invented birth trauma, exact birthday, calendar year, secret conspiracy, betrayal by a protected family member, or unsupported battle casualties.',
+      'The existing House succession order remains unchanged; Toğrul has no independent succession ambition and no legal amendment is implied.'
+    ]
+  }),
   vane_garamov: freezeProfile({
     characterId:'vane_garamov', name:'Vane Garamov', tier:'principal_supporting',
     narrativeFunction:'Living House elder and Eldar’s paternal grandfather; a private mentor in family memory, Compact history, evidence and judgement.',

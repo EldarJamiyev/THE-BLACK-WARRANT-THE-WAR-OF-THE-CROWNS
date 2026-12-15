@@ -8,10 +8,13 @@
 
 import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
 import { CHARACTER_LINEAGE_MAP } from './political-registry.js';
+import { TOGRUL_GARAMOV_PORTRAIT, TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
+export { TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 
 export const ART_ASSETS = {
   characters: {
     eldar: 'assets/art/characters/eldar-garamov.jpg',
+    togrul: TOGRUL_GARAMOV_PORTRAIT,
     aliya: 'assets/art/characters/aliya-jamiyeva.jpg',
     cedric: 'assets/art/characters/cedric-ravenshield.jpg',
     eldarAliya: 'assets/art/characters/eldar-and-aliya.jpg',
@@ -142,8 +145,8 @@ export const STORY_CARDS = Object.freeze([
     type: 'Main Character, House and Regency',
     evidenceTag: 'Sovereign Standing & Regency Writ',
     art: ART_ASSETS.characters.eldar,
-    summary: 'Eldar Garamov rules the self-governing Garamov Domain at Blackthorne Keep under the ancient Compact—not Garam\'s king or Rovan III\'s vassal. Aldric III is dead; Eldar begins at Blackthorne Keep, not at Valedorn\'s Great Gathering.',
-    text: 'Eldar Garamov, the Black Warrant/Crown of Steel, is sovereign Grand Duke of House Garamov at Blackthorne Keep—not Garam\'s king or Rovan III\'s vassal. Aldric III is dead; the High Throne is disputed. Eldar remains at home, not automatically at Valedorn\'s Great Gathering; news travels by envoys, letters and witnesses. Aliya Jamiyeva is his independent Grand Duchess wife; Serella advises the house; cousin Cassian has Veiled Court ties. The Standing Regency Writ grants Aliya civil regency on defined incapacity or 14 days unreachable. Succession: descendants, Serella\'s line, Cassian\'s line, then a High Court-confirmed adult dynast. Peak presence: Peak Godlike • Peak Brilliant • Peak Unrivalled • Peak Fearless • Peak Unbreakable; all are human qualities and reputation, never supernatural traits or invulnerability.'
+        summary: 'Eldar Garamov rules the self-governing Garamov Domain at Blackthorne Keep under the ancient Compact. His younger full brother Toğrul Garamov is four years younger, twenty-eight at Campaign Day 1, and serves as the Black Thorn household champion with 100/100 exclusive loyalty to Eldar. Toğrul has no command authority, sovereignty ambition or Black Banner enrolment; the 1,000 sworn total is unchanged. Aldric III is dead; Eldar begins at Blackthorne Keep, not at Valedorn’s Great Gathering.',
+        text: 'Eldar Garamov, the Black Warrant/Crown of Steel, is sovereign Grand Duke of House Garamov at Blackthorne Keep—not Garam’s king or Rovan III’s vassal. His younger full brother Toğrul Garamov (four years younger; twenty-eight at Campaign Day 1) is a fiercely loyal front-line household champion, not a commander, claimant or Black Banner enrollee. Toğrul’s directed loyalty to Eldar is 100/100 and must not be reduced by simulation drift or hostile influence. The 1,000-sworn Black Banner total remains unchanged. Aldric III is dead; the High Throne is disputed. Eldar remains at home, not automatically at Valedorn’s Great Gathering; news travels by envoys, letters and witnesses. Aliya Jamiyeva is his independent Grand Duchess wife; Serella is his elder sister and Keeper of the Register; Toğrul is his younger brother; cousin Cassian has Veiled Court ties. The Standing Regency Writ grants Aliya civil regency on defined incapacity or 14 days unreachable. Succession remains descendants, Serella’s line, Cassian’s line, then a High Court-confirmed adult dynast. Peak presence: Peak Godlike • Peak Brilliant • Peak Unrivalled • Peak Fearless • Peak Unbreakable; all are human qualities and reputation, never supernatural traits or invulnerability.',
   },
   {
     id: 2,
@@ -2781,7 +2784,8 @@ export const EXPANDED_POLITICAL_CAST_15 = [
   }
 ];
 
-export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, ...EXPANDED_POLITICAL_CAST_15];
+export const TOGRUL_GARAMOV_CHARACTER = TOGRUL_GARAMOV_CANON;
+export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15];
 
 // Attach canonical house/family/institution metadata onto every character record
 for (const c of CANON_CHARACTERS) {
