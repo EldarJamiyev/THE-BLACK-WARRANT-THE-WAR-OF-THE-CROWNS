@@ -91,6 +91,16 @@ test('Toğrul to Eldar loyalty stays 100/100 after a hostile relationship delta 
   assert.equal(sisterEdge.loyalty, 42, 'Toğrul must not begin with 100/100 loyalty to anyone except Eldar');
 });
 
+test('Toğrul loyalty survives NPC memory reset and negative adjustment', () => {
+  const sim = new GameSimulation({ seed: 20261217 });
+  const brain = new CognitiveNPCBrain(sim.state);
+  brain.adjustRelations(TOGRUL_GARAMOV_ID, { trust: -12, loyalty: -100, affection: -10 }, 'Regression probe');
+  assert.equal(brain.getRecord(TOGRUL_GARAMOV_ID).loyalty, 100);
+  brain.clearCharacterMemory(TOGRUL_GARAMOV_ID, { scope: 'full_reset' });
+  assert.equal(brain.getRecord(TOGRUL_GARAMOV_ID).loyalty, 100);
+  assert.equal(getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov').loyalty, 100);
+});
+
 test('Toğrul is a real assault-formation attachment without adding manpower, and his image is loaded for battle rendering', () => {
   const previousImage = globalThis.Image;
   class ImageStub {
