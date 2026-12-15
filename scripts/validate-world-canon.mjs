@@ -158,8 +158,8 @@ const charEntries = Object.values(artManifest.characters || {});
 const locEntries = Object.values(artManifest.locations || {});
 const facEntries = Object.values(artManifest.factions || {});
 const artEntries = [...charEntries, ...locEntries, ...facEntries];
-if (charEntries.length !== 106 || locEntries.length !== 123 || facEntries.length !== 9 || artEntries.length !== 238) {
-  fail(`Expected 238 original artworks (106 char + 123 loc + 9 fac) in assets/art/manifest.json; found ${charEntries.length}/${locEntries.length}/${facEntries.length}`);
+if (charEntries.length !== 107 || locEntries.length !== 123 || facEntries.length !== 9 || artEntries.length !== 239) {
+  fail(`Expected 239 original artworks (107 char + 123 loc + 9 fac) in assets/art/manifest.json; found ${charEntries.length}/${locEntries.length}/${facEntries.length}`);
 }
 let webpCount = 0;
 const manifestPaths = new Set();
@@ -531,6 +531,6 @@ for (let r = 0; r < 4; r++) {
 
 pass("Exactly 10 Core Story Cards (game/canon-data.js) + 1,000 Extended Story Cards = 1,010 verified cards (normalized types, SC-001..SC-1000 indexed).");
 pass("Unified 13-Polity registry, website open links, retrieval index, map, Atlas anchors, README, landing page, survey plate and CI are synchronized.");
-pass("238 original JPG/JPEG artworks (106 char + 123 loc + 9 fac) + 77 derived WebP variants, 95+ rich SVG portraits, 20 unique MPEG Layer III MP3s, and all pure-2D modules passed.");
+pass("239 original JPG/JPEG artworks (107 char + 123 loc + 9 fac) + 77 derived WebP variants, 95+ rich SVG portraits, 20 unique MPEG Layer III MP3s, and all pure-2D modules passed.");
 pass(`World partition verified: Steppe > Ashen > Garam > Ordel > Thornwald > Avarran, 12/12 required adjacencies, 0 Skeld mainland borders, ${GAZETTEER_LOCATIONS.length}/${GAZETTEER_LOCATIONS.length} settlements contained.`);
 pass(`Geographic & Blender plate CI gate passed: 0 open-water settlements, 0 dry ports, 0 riverless bridges, 0 invalid land/sea routes across ${allLocations1080.length} nodes & ${allRoutes2110.length} routes, ${MAJOR_RIVERS.length} rivers, 17 sprites, 32 HD plates.`);

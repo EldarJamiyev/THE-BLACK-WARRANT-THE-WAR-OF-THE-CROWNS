@@ -1070,7 +1070,7 @@ The repository includes locally hosted character, location, faction, battlefield
   <img src="./assets/art/characters/queen-isolde-valemont.jpg" alt="Queen Isolde Valemont" width="32%">
 </div>
 
-The organized art manifest (`assets/art/manifest.json`) indexes all **238 original JPG/JPEG artworks** (**106** characters and companions, **123** locations, and **9** factions), separately tracking **77 derived WebP variants** (58 portrait thumbnails, 11 location WebPs, and 8 faction WebPs) alongside generated SVG portrait files. Across the 120 canonical settlements, **119** have dedicated location plates (`saints_rest` currently uses a fallback scene plate).
+The organized art manifest (`assets/art/manifest.json`) indexes all **239 original JPG/JPEG artworks** (**106** characters and companions, **123** locations, and **9** factions), separately tracking **77 derived WebP variants** (58 portrait thumbnails, 11 location WebPs, and 8 faction WebPs) alongside generated SVG portrait files. Across the 120 canonical settlements, **119** have dedicated location plates (`saints_rest` currently uses a fallback scene plate).
 
 Character portraits use a multi-tier local fallback strategy:
 
@@ -1346,7 +1346,7 @@ The character programme now has a dedicated, canon-bounded authoring home in [ma
 - [Factional Conflict and Main-Storyline Expansion](./manuscript/character-development/faction-and-campaign-storyline-expansion.md) — institutional interests, internal tensions, regional agency and a player-led campaign spine that preserves unresolved outcomes.
 - [Relationship Consequence Architecture](./manuscript/character-development/relationship-consequence-architecture.md) — directed relationship change, ensemble triangles, memory, repair and long-term aftermath.
 
-The viewpoint register in [the character chapter index](./manuscript/character-development/chapters/README.md) currently records **19 chapters and 236,941 whitespace-delimited words**, all meeting the repository's 10,001-word structural minimum. This is a manuscript register, not a claim that all 99 runtime characters have equal viewpoint coverage or that word count alone proves literary quality. The character documents preserve established canon, the Day 1 knowledge horizon, physical courier latency, faction and jurisdiction limits, and player-controlled campaign outcomes.
+The cognitive identity registry contains **100 characters** (88 canonical characters plus 12 regional leaders), including Toğrul Garamov as a named household champion. The viewpoint register in [the character chapter index](./manuscript/character-development/chapters/README.md) currently records **19 chapters and 236,941 whitespace-delimited words**, all meeting the repository's 10,001-word structural minimum. This is a manuscript register, not a claim that all 99 runtime characters have equal viewpoint coverage or that word count alone proves literary quality. The character documents preserve established canon, the Day 1 knowledge horizon, physical courier latency, faction and jurisdiction limits, and player-controlled campaign outcomes.
 
 
 ---

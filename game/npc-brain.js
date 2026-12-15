@@ -950,7 +950,7 @@ export class CognitiveNPCBrain {
     rec.standing = clamp(rec.standing + standing);
     rec.deterrence = clamp(rec.deterrence + deterrence);
     rec.respect = clamp((rec.respect ?? 50) + resolvedRespect);
-    rec.loyalty = clamp((rec.loyalty ?? 50) + loyalty);
+    rec.loyalty = charId === 'togrul_garamov' ? 100 : clamp((rec.loyalty ?? 50) + loyalty);
     rec.affection = clamp((rec.affection ?? 45) + affection);
     rec.fear = clamp((rec.fear ?? Math.round((rec.deterrence ?? 50) * 0.5)) + resolvedFear);
     rec.resentment = clamp((rec.resentment ?? 10) + resentment);
