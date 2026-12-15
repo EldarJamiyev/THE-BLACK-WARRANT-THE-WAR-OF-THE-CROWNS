@@ -504,6 +504,9 @@ export const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
 ]);
 
 export const INITIAL_DIRECTED_EDGES = Object.freeze([
+  // Toğrul’s 100/100 loyalty is an immutable directed edge toward Eldar only.
+  { fromId: 'togrul_garamov', toId: 'eldar_garamov', trust: 100, loyalty: 100, affection: 100, respect: 100, fear: 0, rivalry: 0, bondType: 'blood_brotherhood', reason: 'Younger full brother; exclusive personal allegiance to Eldar Garamov' },
+  { fromId: 'eldar_garamov', toId: 'togrul_garamov', trust: 100, loyalty: 100, affection: 100, respect: 100, fear: 0, rivalry: 0, bondType: 'blood_brotherhood', reason: 'Younger brother and household champion; trusted personal bond' },
   // Eldar <-> Core Domain & Foreign Actors (directed A -> B independent of B -> A)
   { fromId: 'aliya_jamiyeva', toId: 'eldar_garamov', trust: 92, loyalty: 95, affection: 90, respect: 90, fear: 6, rivalry: 4, bondType: 'sovereign_spouse', reason: 'Joint Pillars of Blackthorne Keep & Standing Regency Writ' },
   { fromId: 'eldar_garamov', toId: 'aliya_jamiyeva', trust: 94, loyalty: 96, affection: 92, respect: 94, fear: 4, rivalry: 2, bondType: 'sovereign_spouse', reason: 'Entrusted Great Seal and Winter Granary Ledger' },
@@ -1263,7 +1266,10 @@ export function getDirectedRelationship(state, fromId, toId) {
   const lr = state?.livingRealm;
   if (!lr || !fromId || !toId) return null;
   const key = makeDirectedEdgeKey(fromId, toId);
-  if (lr.directedRelationships[key]) return lr.directedRelationships[key];
+  if (lr.directedRelationships[key]) {
+    if (fromId === 'togrul_garamov' && toId === 'eldar_garamov') lr.directedRelationships[key].loyalty = 100;
+    return lr.directedRelationships[key];
+  }
 
   // Lazily derive from authoritative 99-character registry without overwriting reverse direction
   const ch = getAuthoritativeCharacter(fromId);
@@ -1276,7 +1282,7 @@ export function getDirectedRelationship(state, fromId, toId) {
     fromId,
     toId,
     trust: baseTrust,
-    loyalty: mem?.loyalty ?? (ch?.polityId === 'garamov_domain' ? 76 : 42),
+    loyalty: (fromId === 'togrul_garamov' && toId === 'eldar_garamov') ? 100 : (mem?.loyalty ?? (ch?.polityId === 'garamov_domain' ? 76 : 42)),
     affection: mem?.affection ?? (fromId === 'aliya_jamiyeva' ? 90 : 42),
     respect: mem?.respect ?? Math.round((baseTrust + baseStanding) * 0.5),
     fear: mem?.fear ?? Math.round(baseDet * 0.55),
@@ -1378,6 +1384,10 @@ export function recordDirectedRelationshipDelta(state, fromId, toId, deltas = {}
     if (Number.isFinite(effectiveDeltas[ax]) && effectiveDeltas[ax] !== 0) {
       edge[ax] = clamp(Math.round(edge[ax] + effectiveDeltas[ax]), 0, 100);
     }
+  }
+  if (fromId === 'togrul_garamov' && toId === 'eldar_garamov') {
+    edge.loyalty = 100;
+    if (rec) rec.loyalty = 100;
   }
   if (Number.isFinite(deltas.resentment) && deltas.resentment !== 0) {
     edge.resentment = clamp(Math.round((edge.resentment ?? edge.rivalry ?? 10) + deltas.resentment), 0, 100);
