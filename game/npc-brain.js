@@ -129,6 +129,10 @@ export class CognitiveNPCBrain {
         if (rec.fear == null) rec.fear = Math.round((rec.deterrence ?? 50) * 0.5);
         if (rec.resentment == null) rec.resentment = 10;
       }
+      if (c.id === 'togrul_garamov') {
+        // Canonical directed loyalty to Eldar is immutable, including migrated save memories.
+        this.state.npcMemories[c.id].loyalty = 100;
+      }
       if (!this.state.resolvedTopics[c.id]) {
         this.state.resolvedTopics[c.id] = [];
       }
@@ -136,6 +140,9 @@ export class CognitiveNPCBrain {
   }
 
   _buildInitialMemoryLine(character) {
+    if (character?.id === 'togrul_garamov') {
+      return 'Younger full brother of Eldar Garamov; household champion with exclusive personal loyalty to Eldar. Not a Black Banner member, officer or commander.';
+    }
     const polityId = character?.polityId || '';
     const locationId = character?.locationId || '';
     const currentDay = (this.state?.meta?.totalDaysElapsed || 0) + 1;
