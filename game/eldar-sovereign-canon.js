@@ -26,13 +26,13 @@ export const ELDAR_GARAMOV_BIOGRAPHY = Object.freeze({
   identity: 'Eldar Garamov, sovereign Grand Duke of House Garamov and the Garamov Domain; The Black Warrant / Crown of Steel.',
   physicalProfile: 'Approximately 7 feet 5 inches and 250 pounds; powerful, conditioned build, long pale-blond hair, steel-blue eyes and visible battle scars.',
   seat: 'Blackthorne Keep, ancestral seat of House Garamov and sovereign residence within the self-governing Garamov Domain.',
-  summary: 'Eldar Garamov is the sovereign Grand Duke of House Garamov, a peerless peak-human commander and the sworn head of the Black Banner. Raised at Blackthorne Keep by Grand Duke Roderan and Duchess Elira, he learned that sovereignty means protecting people, law, stores, roads and livelihoods as well as defending borders. He combines the practical education of a frontier ruler with exceptional martial mastery, strategic intelligence, command, composure and moral discipline. His record includes the Frostgate Relief at eighteen, the succession to his father at twenty, the founding and growth of the Black Banner, the defence of Widow’s Notch at twenty-four, the accepted error and restitution of the winter crossing at twenty-six, his mother’s death at twenty-seven, the Greybridge operation at twenty-eight, and his marriage to Aliya Jamiyeva at thirty-one. On Campaign Day 1, aged thirty-two, he is at Blackthorne Keep; he has not yet received physical confirmation of King Aldric III’s death, and the Great Gathering has not convened.',
+  summary: 'Eldar Garamov is the sovereign Grand Duke of House Garamov, a peerless peak-human commander and the sworn head of the Black Banner. Raised at Blackthorne Keep by Grand Duke Roderan and Duchess Elira, he learned that sovereignty means protecting people, law, stores, roads and livelihoods as well as defending borders. He combines the practical education of a frontier ruler with exceptional martial mastery, strategic intelligence, command, composure and moral discipline. His record includes the Frostgate Relief at eighteen, the succession to his father at twenty, the founding and growth of the Black Banner, the defence of Widow’s Notch at twenty-four, the accepted error and restitution of the winter crossing at twenty-six, his mother’s death at twenty-seven, the Greybridge operation at twenty-eight, and his marriage to Aliya Jamiyeva at thirty-one. His younger full brother Toğrul Garamov is four years younger, twenty-eight at Campaign Day 1, and serves as House Garamov’s front-line household champion with absolute 100/100 personal loyalty to Eldar; he holds no command office and is not a Black Banner enrollee. On Campaign Day 1, aged thirty-two, Eldar is at Blackthorne Keep; he has not yet received physical confirmation of King Aldric III’s death, and the Great Gathering has not convened.',
   upbringing: Object.freeze([
     'Grand Duke Roderan Garamov taught frontier inspections, fortification readiness, winter logistics, stores, route discipline and the practical burdens of sovereignty.',
     'Duchess Elira Garamov taught petitions, household law, accounts, relief obligations and the duty to hear ordinary residents.',
     'At twelve, Eldar accompanied Roderan to the Frostgate Watershed to inspect timber gateworks, salt-barrels and winter boots; civic observation was joined to hands-on military and logistical education.',
     'His training included swordsmanship, mounted combat, formation command, reconnaissance, siegecraft, route planning and the limits of supply. Ser Tristan Valehart is recorded as a mounted-training instructor; Master Hadrik Stonehand made lengthened practice swords and later forged Nightfall and the armour.',
-    'Serella is Eldar’s elder sister, four years older. Cassian is his cousin. Their family roles must not be reassigned or conflated.'
+    'Serella is Eldar’s elder sister, four years older; Toğrul is his younger full brother, four years younger. The sibling order is Serella, Eldar, Toğrul. Roderan and Elira are the parents of all three. Cassian is their cousin. Their family roles must not be reassigned or conflated.'
   ]),
   chronology: Object.freeze([
     Object.freeze({ age:'12', title:'The Watershed Lessons', record:'Roderan takes Eldar to inspect the Frostgate Watershed’s timber gateworks, salt stores and winter equipment. Elira’s instruction in petitions, law, accounts and relief obligations gives the young heir a practical understanding of the people behind the ledgers.' }),
@@ -149,7 +149,7 @@ export const ELDAR_CHARACTER_MATRIX = Object.freeze({
   rivals: 'Vhalzareth, Marshal Severan Korr, Duke Roderic Vael.',
   scars: 'Right shoulder bone ache after Widow’s Notch; scarred forearms from fever purges; lung sensitivity from Shaft Nine.',
   mentors: 'Grandfather Vane Garamov (paternal grandfather; living House elder and mentor in family memory, Compact history, evidence and judgment); Master Armorer Thorgar.',
-  allies: 'Aliya Jamiyeva, Cedric Ravenshield, Serella, Aldwin Crowe.',
+  allies: 'Aliya Jamiyeva, Cedric Ravenshield, Serella, Toğrul Garamov, Aldwin Crowe.',
   enemies: 'Emperor Darius Varkhan, Master Severic Nhal, Veyra Sorn.',
   secrets: 'The hidden vault beneath the Map-Vault containing the true lineage records of the Ashen Crown.',
   vows: '"While a single hearth burns in Garamov, no enemy shall tread unpunished."',
@@ -179,7 +179,8 @@ export const ELDAR_VALUED_PEOPLE = Object.freeze([
   Object.freeze({ id: 'kael_draven', name: 'Kael Draven', title: 'Captain of Frostgate Watch', note: 'Reliable gate warden enforcing compact law.' }),
   Object.freeze({ id: 'harlan_wycliffe', name: 'Harlan Wycliffe', title: 'Chief Master of Coin & Granaries', note: 'Prudent auditor of domain stores and grain reserves.' }),
   Object.freeze({ id: 'garrick_vane', name: 'Garrick Vane', title: 'Master Armourer & Smith', note: 'Master craftsman forging steel for the Black Banner.' }),
-  Object.freeze({ id: 'rovan_iii', name: 'Crown Heir Rovan III', title: 'Royal Ally & Envoy', note: 'Honourable imperial prince maintaining alliance ties.' })
+  Object.freeze({ id: 'rovan_iii', name: 'Crown Heir Rovan III', title: 'Royal Ally & Envoy', note: 'Honourable imperial prince maintaining alliance ties.' }),
+  Object.freeze({ id: 'togrul_garamov', name: 'Toğrul Garamov', title: 'Younger Brother & Household Champion', note: 'Eldar’s younger full brother and a formidable front-line household champion; his exclusive personal loyalty to Eldar is absolute (100/100), without command or sovereignty ambition.' })
 ]);
 
 export const ELDAR_ENEMIES_AND_RIVALS = Object.freeze([
@@ -285,7 +286,7 @@ export const ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT = [
   ELDAR_GARAMOV_BIOGRAPHY.identity,
   ELDAR_GARAMOV_BIOGRAPHY.physicalProfile,
   ELDAR_GARAMOV_BIOGRAPHY.seat,
-  'Eldar was raised at Blackthorne Keep by Grand Duke Roderan Garamov and Duchess Elira Garamov. His education included the obligations of frontier stewardship, law, petitions, accounts, military command, arms, riding and logistics.',
+  'Eldar was raised at Blackthorne Keep by Grand Duke Roderan Garamov and Duchess Elira Garamov. His elder sister Serella is four years older; his younger full brother Toğrul Garamov is four years younger and is twenty-eight at Campaign Day 1. Toğrul serves as Eldar’s personal front-line household champion, with absolute 100/100 personal loyalty to Eldar; he is neither a commander nor a sworn Black Banner member. His education included the obligations of frontier stewardship, law, petitions, accounts, military command, arms, riding and logistics.',
   'Publicly recorded milestones: age 18 Frostgate Relief, which saved forty-two miners and travellers at the cost of two escort deaths and seven wounded; age 20 succession after Roderan’s death under the Garamov Compact; the founding and later expansion of the Black Banner; age 24 Widow’s Notch, where Eldar was wounded in the right shoulder and eleven Bannermen were killed with twenty-two wounded; age 28 Greybridge, where he chose to preserve the supply crossing, suffered three cracked ribs and four personnel were killed with nine wounded; age 31 marriage to Aliya Jamiyeva.',
   'At age 32 on Campaign Day 1, Eldar is at Blackthorne Keep and has not yet received physical confirmation of King Aldric III’s death. The courier has not arrived, the Electors have not been summoned and the Great Gathering has not convened.',
   'No exact birth date or calendar year is established. No direct child or descendant exists at campaign opening. Do not invent unsupported dates, names, titles, events, casualties or political outcomes.'
