@@ -1653,12 +1653,18 @@ export function buildCharacterCognitiveIdentity(character = {}, custom = {}) {
   const ambition = Number(p.ambition ?? 55);
   const pragmatism = Number(p.pragmatism ?? 60);
 
+  const isTogrul = character.id === 'togrul_garamov';
+  const sadism = Number(p.sadism ?? 0);
+  const cruelty = Number(p.cruelty ?? 0);
+  const courage = Number(p.courage ?? 65);
+  const restraint = Number(character.attributes?.restraint ?? 50);
   const moralBoundaries = [
     custom.redLines || 'Refuses reckless vows that sacrifice sworn households without cause.',
     honour >= 75 ? 'Rejects treacherous ambushes and unsigned secret assassinations.' : null,
     cynicism >= 72 ? 'Refuses uncollateralized trust built solely on courtly sentiment.' : null,
-    character.polityId === 'garamov_domain' ? 'Never concedes Garamov Domain frontier sovereignty without Eldar\'s seal.' : null
-  ].filter(Boolean).slice(0, 3);
+    character.polityId === 'garamov_domain' ? 'Never concedes Garamov Domain frontier sovereignty without Eldar\'s seal.' : null,
+    isTogrul && sadism >= 90 ? 'He takes satisfaction in dominating hostile opponents; this impulse must remain subordinate to Eldar’s direct orders, mission boundaries and the safety of protected people.' : null
+  ].filter(Boolean).slice(0, 4);
 
   const persuasionHooks = [...base.persuasionHooks];
   if (honour >= 75 && !persuasionHooks.includes('open_oath_accountability')) {
@@ -1676,12 +1682,30 @@ export function buildCharacterCognitiveIdentity(character = {}, custom = {}) {
     disrespect: { ...base.triggers.disrespect },
     threat: {
       ...base.triggers.threat,
-      deterrence: Number(p.courage ?? 65) >= 75 ? Math.max(1, base.triggers.threat.deterrence - 1) : base.triggers.threat.deterrence
+      deterrence: courage >= 75 ? Math.max(1, base.triggers.threat.deterrence - 1) : base.triggers.threat.deterrence
     },
     betrayal: { ...base.triggers.betrayal },
     evidence: { ...base.triggers.evidence },
     promise: { ...base.triggers.promise }
   };
+  if (isTogrul) {
+    reactionTriggers.disrespect = {
+      ...base.triggers.disrespect,
+      trust: Math.min(-8, base.triggers.disrespect.trust),
+      standing: Math.min(-6, base.triggers.disrespect.standing),
+      deterrence: Math.min(0, base.triggers.disrespect.deterrence),
+      resentment: Math.max(9, base.triggers.disrespect.resentment),
+      note: 'An insult can provoke rapid, disproportionate hostility; Toğrul’s volatile aggression is real, but it never grants command authority or overrides a clear order from Eldar.'
+    };
+    reactionTriggers.threat = {
+      ...base.triggers.threat,
+      trust: Math.min(-5, base.triggers.threat.trust),
+      standing: Math.min(-2, base.triggers.threat.standing),
+      deterrence: 1,
+      resentment: Math.max(7, base.triggers.threat.resentment),
+      note: 'Toğrul is extremely difficult to intimidate and may answer threats with immediate aggression; intimidation does not transfer his allegiance or authority away from Eldar.'
+    };
+  }
 
   const conflictingObligations = CHARACTER_CONFLICTING_OBLIGATIONS[character.id]
     || (ambition >= 75
@@ -1690,9 +1714,10 @@ export function buildCharacterCognitiveIdentity(character = {}, custom = {}) {
 
   return {
     archetype,
-    ideology: base.ideology,
+    ideology: isTogrul ? 'Personal allegiance to Eldar alone; physical courage, close-combat dominance and fierce protection matter more to him than office, command or political gain.' : base.ideology,
     negotiationStyle: base.negotiationStyle,
-    authorityStance: base.authorityStance,
+    authorityStance: isTogrul ? 'Eldar Garamov alone holds inherent personal command authority over Toğrul. He may follow a narrow task explicitly delegated by Eldar, but no other rank, crown, officer or faction can independently command him.' : base.authorityStance,
+    violentTemperament: isTogrul ? Object.freeze({ sadism, cruelty, courage, restraint, fearlessness: Number(character.attributes?.fearlessness ?? 0), escalation: 'high', intimidationResistance: 'extreme', restraintAuthorityId: 'eldar_garamov' }) : null,
     communicationStyle: custom.voice || base.communicationStyle,
     persuasionHooks: persuasionHooks.slice(0, 4),
     moralBoundaries,
