@@ -1132,3 +1132,36 @@ Cedric did not answer immediately. The possibility was not new, but he did not e
 Aldwin returned the register to its shelf. He had no need to praise Cedric for the answer. The work of making an institution understandable was already visible in the corrected roster.
 
 They left the room together. The muster had become smaller. The Banner had not become less disciplined. It had become more honest about what it could ask of the people who served.
+
+
+### The man outside the roll
+
+Cedric found Toğrul beside the equipment racks, examining the binding on a polehammer haft. The weapon was large enough that a careless movement could have struck the next rack. Toğrul kept it close to his body while he checked the leather. He was not careless with equipment. His impatience was more often directed at people than at tools.
+
+“The quartermaster has recorded the replacement strap,” Cedric said.
+
+Toğrul looked up. “Good.”
+
+“You are not on the Banner roll.”
+
+“I know.”
+
+“Then I want the distinction understood before anyone makes a mistake. You may be attached to a formation for a task Eldar assigns. You are not one of its sworn members, and you do not take a company’s place in the count.”
+
+“I did not ask to be counted.”
+
+Cedric believed him. Toğrul had no visible desire for a command, a title or the privileges that came with the Black Banner. His purpose was personal and direct. That did not remove the need for a clear boundary. A roster was not ceremonial paper. It governed readiness, pay, replacements, rotation and the responsibility Cedric owed to every sworn member.
+
+“If Eldar sends you with the second breach formation,” Cedric continued, “I can direct the formation around you and give you the task he has delegated. I cannot invent a wider order on his behalf.”
+
+Toğrul’s expression remained severe. “Then do not.”
+
+Cedric almost laughed. “That is the simplest agreement I have made today.”
+
+“Was it difficult?”
+
+“Keeping a thousand names accurate is difficult. Keeping one more name outside the roll is easy, provided no one pretends otherwise.”
+
+Toğrul returned his attention to the haft. Cedric checked the equipment register and left the sworn strength unchanged. The younger Garamov could stand with the Banner when Eldar assigned him, but he was not a Banner recruit, officer or commander. Kael’s established assault role remained his own. The House champion and the Banner champion did different work under different obligations.
+
+Cedric left the racks with the numbers intact. He had no need to like Toğrul’s temper to understand the value of a clear boundary.
