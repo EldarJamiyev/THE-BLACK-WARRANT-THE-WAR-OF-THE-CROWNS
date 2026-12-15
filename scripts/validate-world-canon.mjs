@@ -158,8 +158,8 @@ const charEntries = Object.values(artManifest.characters || {});
 const locEntries = Object.values(artManifest.locations || {});
 const facEntries = Object.values(artManifest.factions || {});
 const artEntries = [...charEntries, ...locEntries, ...facEntries];
-if (charEntries.length !== 107 || locEntries.length !== 123 || facEntries.length !== 9 || artEntries.length !== 239) {
-  fail(`Expected 239 original artworks (107 char + 123 loc + 9 fac) in assets/art/manifest.json; found ${charEntries.length}/${locEntries.length}/${facEntries.length}`);
+if (charEntries.length !== 108 || locEntries.length !== 123 || facEntries.length !== 9 || artEntries.length !== 240) {
+  fail(`Expected 240 original artworks (108 char + 123 loc + 9 fac) in assets/art/manifest.json; found ${charEntries.length}/${locEntries.length}/${facEntries.length}`);
 }
 let webpCount = 0;
 const manifestPaths = new Set();
