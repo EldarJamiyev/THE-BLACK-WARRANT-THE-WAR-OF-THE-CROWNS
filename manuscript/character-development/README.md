@@ -169,3 +169,8 @@ The register review also normalised the second Aliya viewpoint chapter's metadat
 ### Toğrul Garamov — completed viewpoint manuscript
 
 [Toğrul Garamov — The Black Thorn](./chapters/19-togrul-garamov-the-black-thorn.md) is now the twentieth registered third-person-limited viewpoint chapter at **10,273 words**. It complements rather than replaces the separate [canon-bound reference biography](../eldar-garamov/togrul-garamov-the-black-thorn.md). The manuscript preserves his age chronology, youngest-sibling position, immutable Toğrul → Eldar loyalty, household-champion role, lack of command authority and exclusion from all troop totals.
+
+
+## Toğrul Garamov — narrative and gameplay integration
+
+The [Toğrul Garamov viewpoint chapter](./chapters/19-togrul-garamov-the-black-thorn.md) is complete at 10,273 words. His story also has a three-stage playable chain, **The Black Thorn and the Order to Stop**, in the existing authored campaign event engine. Its branch-dependent choices establish training safety, the separation of household-champion duty from Banner command, and Toğrul's own bounded training arrangement. The arc writes to the existing NPC consequence and memory pipeline. It does not alter his 100/100 directed loyalty to Eldar or change any military roster.

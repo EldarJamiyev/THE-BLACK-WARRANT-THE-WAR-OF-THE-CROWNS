@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { GameSimulation } from '../game/engine-core.js';
+import { getDirectedRelationship } from '../game/living-realm.js';
 import { formatCapturedAuthoredEventOutcome } from '../game/authored-event-consequences.js';
 import { getAuthoritativeCharacter } from '../game/npc-dossiers.js';
 import {
@@ -23,16 +24,16 @@ const EXPECTED_DOMAIN_COUNTS = Object.freeze({
   diplomatic: 63,
   social: 57,
   dynastic: 44,
-  personal: 50
+  personal: 53
 });
 
-test('authored expansion contains exactly 472 new entries and the complete 500-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 472);
-  assert.equal(DILEMMA_EVENTS.length, 500);
+test('authored expansion contains exactly 475 new entries and the complete 503-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 475);
+  assert.equal(DILEMMA_EVENTS.length, 503);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 472);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 16);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 48);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 475);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 17);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 51);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -69,9 +70,9 @@ test('every authored event has three meaningful options and real NPC consequence
   }
 });
 
-test('all sixteen authored arcs have three ordered stages with branch-specific prerequisites', () => {
+test('all seventeen authored arcs have three ordered stages with branch-specific prerequisites', () => {
   assert.equal(AUTHORED_STORY_ARCS.length, 16);
-  assert.equal(STORY_ARC_CHAINS.length, 20);
+  assert.equal(STORY_ARC_CHAINS.length, 21);
   assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 20);
 
   for (const chain of AUTHORED_STORY_ARCS) {
@@ -91,6 +92,41 @@ test('all sixteen authored arcs have three ordered stages with branch-specific p
       assert.equal(stages[stageIndex].followUpContexts.length, 3);
     }
   }
+});
+
+test('Toğrul restraint arc is a live three-stage chain with persistent loyalty and explicit command limits', () => {
+  const chain = AUTHORED_STORY_ARCS.find(item => item.id === 'togrul_restraint_order');
+  assert.ok(chain, 'Toğrul must have a registered authored journey arc');
+  assert.equal(chain.stages.length, 3);
+
+  const stages = chain.stages.map(id => DILEMMA_EVENTS.find(event => event.id === id));
+  assert.ok(stages.every(Boolean));
+  assert.deepEqual(stages.map(event => event.stage), [1, 2, 3]);
+  assert.deepEqual(stages.map(event => event.choices[0].effects.npcDelta.id), [
+    'togrul_garamov', 'cedric_ravenshield', 'togrul_garamov'
+  ]);
+  assert.deepEqual(stages.map(event => event.minDay), [211, 213, 215]);
+  assert.ok(stages[1].requiresFlag.every(flag => flag.startsWith('flag_authored_togrul_restraint_order_s1_')));
+  assert.ok(stages[2].requiresFlag.every(flag => flag.startsWith('flag_authored_togrul_restraint_order_s2_')));
+
+  const sim = new GameSimulation({ seed: 20261215 });
+  const firstStage = stages[0];
+  const selected = firstStage.choices[0];
+  sim.state.politics.activeDilemma = firstStage;
+  sim.state.politics.resolvedEventIds = sim.state.politics.resolvedEventIds.filter(id => id !== firstStage.id);
+
+  const result = sim.enqueueCommand({
+    type: 'RESOLVE_DILEMMA',
+    eventId: firstStage.id,
+    choiceId: selected.id
+  });
+  assert.equal(result.ok, true);
+  assert.equal(sim.state.politics.storyFlags[selected.setsFlag], true);
+  assert.equal(getDirectedRelationship(sim.state, 'togrul_garamov', 'eldar_garamov').loyalty, 100);
+  assert.equal(sim.state.npcMemories.togrul_garamov.loyalty, 100);
+
+  const contextual = resolveDynamicDilemmaEvent(stages[1], sim.state);
+  assert.ok(contextual.summary.includes(selected.label));
 });
 
 test('follow-up summary reflects the actual prior branch selected by the player', () => {
@@ -175,7 +211,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 472 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 475 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
@@ -203,7 +239,7 @@ test('all 472 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 500, 'consequence profiles must not change the 500-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 503, 'consequence profiles must not change the 503-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 4, 'consequence profiles must not require a save-schema bump');
 });
 

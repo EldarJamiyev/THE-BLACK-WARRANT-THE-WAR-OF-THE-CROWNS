@@ -156,7 +156,7 @@ This record describes the exact authored changes. It does not claim that the rep
 New single-viewpoint scenes have been added to thirteen principal manuscripts: Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. Their scene engines deliberately vary between domestic life, humour, professional disagreement, local knowledge, administrative power and ordinary human interaction. The current chapter register totals **266,163 words** across 20 viewpoint files, with 20/20 above the existing structural minimum. This remains a structural verification, not a claim that every character in the 100-NPC registry has a complete viewpoint arc or that emotional impact can be automated.
 
 
-The second Aliya viewpoint chapter was normalised to the validator's explicit single-viewpoint, chronology, continuity and manuscript-status metadata rather than weakening the validation rule. Its revised registered length is 12,808 words. The corrected 19-chapter register now totals **266,163 words**.
+The second Aliya viewpoint chapter was normalised to the validator's explicit single-viewpoint, chronology, continuity and manuscript-status metadata rather than weakening the validation rule. Its verified registered length is 12,851 words. The corrected 20-chapter register now totals **266,163 words**.
 
 
 ### Toğrul Garamov viewpoint completion

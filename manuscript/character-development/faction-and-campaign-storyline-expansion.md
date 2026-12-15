@@ -174,3 +174,8 @@ Do not create a parallel story-state system. Use the existing campaign event eng
 There is no authorially fixed winner of the succession, no predetermined fall of a claimant, no guaranteed war, and no universal reconciliation. Endings should emerge from the player's accumulated decisions, institutional conditions and faction responses. A conclusion is only credible when the implementation matches the law, the supply ledger, the military capacity, the courier record and the relationships that have actually changed.
 
 The strongest ending is not necessarily the largest battle or the highest throne. It is one where the reader can trace how people arrived there and can see who must live with the result.
+
+
+### The Black Thorn and the Order to Stop
+
+Toğrul's three-stage authored campaign arc makes restraint, training safety and the household/Banner command boundary consequential without creating a new command tier. The player's first choice defines how a yielded sparring exchange is stopped; the second sets how household training coordinates with Banner training without transferring authority; the third lets Toğrul accept a bounded training arrangement. The arc uses real branch prerequisites and persistent NPC consequences. His 100/100 loyalty to Eldar, exclusion from Black Banner strength and lack of independent command remain fixed.

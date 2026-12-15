@@ -119,3 +119,8 @@ Every change must follow a traceable trigger, character-specific knowledge, inte
 ## Toğrul viewpoint synchronization
 
 The [Toğrul Garamov viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) expands the existing Toğrul relationship rows into scenes. The directed 100/100 loyalty edge remains Toğrul → Eldar only. Do not infer the same loyalty value in the reverse direction or copy it to Toğrul's relationships with Serella, Aliya, Cassian or Cedric. The scene and save/load contract remains the same as the existing integration tests.
+
+
+## Toğrul — gameplay consequence coverage
+
+The authored **The Black Thorn and the Order to Stop** chain converts the Toğrul relationship boundaries into three player-owned decisions. It records the actual selected branch and the relevant NPC participant through the existing memory pipeline. The 100/100 loyalty invariant remains strictly directed Toğrul → Eldar; it is not copied to Eldar → Toğrul or any other family or command relationship. Cedric's role remains coordination of Banner duties, not inherent personal command over Toğrul.

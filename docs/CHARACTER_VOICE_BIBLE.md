@@ -71,3 +71,8 @@ Do not make every character deliver polished maxims, request an audit or end wit
 ## Toğrul Garamov viewpoint manuscript
 
 The 10,273-word [Toğrul viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is the scene-level companion to his established low, rough, direct voice profile. Its dialogue preserves familiar brotherly shorthand with Eldar, terse but intelligible speech with others, ordinary humour, and obedience to clear authenticated orders. It does not give Toğrul political or command authority.
+
+
+## Toğrul Garamov — authored arc voice guardrail
+
+The playable **The Black Thorn and the Order to Stop** arc must preserve the established low, blunt, economical voice. Toğrul's responses may show impatience, pride, anger or reluctant acceptance, but should not turn him into a political strategist or independent commander. His dialogue with Eldar retains familiar sibling shorthand and immediate obedience to clear authenticated orders. Dialogue with Cedric must respect their distinct offices and the requirement for Eldar's explicit task delegation.

@@ -244,3 +244,8 @@ All new journey work follows the shared progression: public function → private
 ## Toğrul Garamov — viewpoint manuscript completion
 
 Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is complete at **10,273 words**. His separate [canon-bound reference biography](../manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md) remains the companion source. The chapter and biography preserve the 100/100 Toğrul → Eldar loyalty invariant, his household-champion role, and all limits on command, Black Banner enrolment, troop totals, succession and knowledge.
+
+
+## Toğrul Garamov — authored campaign arc
+
+**The Black Thorn and the Order to Stop** is a live three-stage, branch-dependent authored arc. Its first stage asks how a yielded sparring exchange is stopped; its second sets the safety and coordination boundary for shared household/Banner training without transferring command; its third lets Toğrul choose a training arrangement that respects those limits. The stages use the existing event-flag and persistent NPC-consequence systems. The arc preserves Toğrul's immutable 100/100 directed loyalty to Eldar, his household-champion role, and his exclusion from Black Banner and Domain-security troop totals.

@@ -142,3 +142,8 @@ For every runtime relationship change, preserve:
 - save/load and offline/live dialogue parity.
 
 The author may know a character's private thought. Another character may not receive that thought unless the character communicates it or a credible evidence path exists.
+
+
+## Toğrul — restraint as a remembered relationship consequence
+
+The authored **The Black Thorn and the Order to Stop** chain is a concrete example of the relationship architecture in play. The event stages distinguish Toğrul's response to a training stop, Cedric's coordination role and Toğrul's own acceptance of a training boundary. The chain records participant-specific memories and branch-dependent follow-ups through the existing system. It changes only the relationship dimensions and consequences supported by the selected action; the Toğrul → Eldar loyalty invariant remains 100/100.

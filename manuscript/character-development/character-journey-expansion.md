@@ -336,3 +336,8 @@ A character journey is not accepted because it contains a dramatic title or a lo
 8. one independent objective that survives the current storyline.
 
 If any item is absent, the gap remains visible in the character register. Do not disguise a development target as a completed event.
+
+
+### Toğrul’s authored campaign journey — The Black Thorn and the Order to Stop
+
+The three-stage authored event arc turns Toğrul's restraint and household-champion boundaries into player-driven campaign consequences. It begins with a supervised sparring session and the need for an explicit yield-and-stop rule; continues with Cedric's request to distinguish training safety coordination from personal command; and ends with Toğrul choosing an appropriate training arrangement. Each follow-up is unlocked by the actual branch chosen in the prior stage. The arc uses the existing event flags, authored consequence profiles and persistent NPC-memory pipeline. It cannot lower Toğrul's immutable 100/100 directed loyalty to Eldar or grant Cedric general command over him.

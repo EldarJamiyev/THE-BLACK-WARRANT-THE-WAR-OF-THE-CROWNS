@@ -213,7 +213,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
 }
 
 function buildAuthoredEvent(seed, expansionIndex) {
-  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0] = seed.row;
+  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null] = seed.row;
   const domain = seed.domain;
   const config = DOMAIN_CONFIG[domain];
   if (!config) throw new Error(`Unknown authored event domain: ${domain}`);
@@ -221,6 +221,10 @@ function buildAuthoredEvent(seed, expansionIndex) {
     throw new Error(`Malformed authored event seed in ${domain} at index ${seed.index}`);
   }
   const scale = Math.max(1, Math.min(5, Number(rawScale) || 1));
+  const minDay = rawMinDay == null ? 29 + expansionIndex * 2 : Number(rawMinDay);
+  if (!Number.isInteger(minDay) || minDay < 29) {
+    throw new Error(`Invalid authored event minimum day in ${domain} at index ${seed.index}: ${rawMinDay}`);
+  }
   const id = eventIdFor(domain, seed.index);
   const stage = arcId ? Number(rawStage) : 0;
   const priorStage = arcId && stage > 1 ? chains.get(arcId)?.stages.get(stage - 1) : null;
@@ -245,7 +249,7 @@ function buildAuthoredEvent(seed, expansionIndex) {
     title,
     category: config.label,
     art: config.art,
-    minDay: 29 + expansionIndex * 2,
+    minDay,
     summary: `${summary} The matter unfolds at ${location}.`,
     location,
     authoredDomain: domain,
