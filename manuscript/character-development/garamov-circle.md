@@ -1,6 +1,6 @@
 # Garamov Family and Black Banner — Character Development Atlas
 
-**Scope:** Eldar Garamov, Aliya Jamiyeva, Serella Garamov, Cassian Garamov, Roderan Garamov, Elira Garamov and the recurring Black Banner circle.
+**Scope:** Eldar Garamov, Toğrul Garamov, Aliya Jamiyeva, Serella Garamov, Cassian Garamov, Roderan Garamov, Elira Garamov and the recurring Black Banner circle.
 
 This is a scene-development atlas, not a new canon biography. It separates fixed facts from literary questions and proposed scene work. A proposed emotional beat becomes story canon only when drafted in the appropriate lifetime period and checked against the binding sources.
 
@@ -137,7 +137,34 @@ Cassian believes political outcomes are shaped by incentives, access, informatio
 
 Cassian must not become a copy of Littlefinger or Varys. His distinctiveness comes from being a Garamov cousin whose already-canonical compromise grows from fear for the bloodline, political calculation and the desire to retain influence. His motives may be understandable without being exculpatory. Preserve the limits of what Serella, Aliya, Eldar and other characters actually know about his conduct at each point.
 
-## 5. Roderan and Elira — The two educations
+## 5. Toğrul Garamov — The Black Thorn
+
+### Fixed identity
+
+Toğrul is the youngest of Roderan and Elira’s three children: Serella is four years older than Eldar, and Toğrul is four years younger than Eldar. He is twenty-eight on Campaign Day 1. He is Eldar’s younger full brother and the House’s personal front-line champion. His official individual portrait is the existing Toğrul Garamov — The Black Thorn JPG in `assets/art/characters/`.
+
+He is approximately 204 cm and 124 kg, with an unusually large, heavily muscled but athletic human build. His physical strengths are specialist strengths: close assault, armoured combat, polehammer and poleaxe work, grappling, weapon retention and front-line fieldcraft. His size creates practical costs in armour, tack, food, recovery and difficult terrain. He is powerful, not supernatural or invulnerable.
+
+His personal loyalty to Eldar is 100/100 and immutable. He has no ambition for the throne, no independent command authority and no political leadership role. He is not a sworn Black Banner member and is not included in the 1,000 sworn, 800 field billets, 200 central cadre or 700 permanent Domain-security personnel. Cedric remains the Banner’s Captain-General and second-in-command. Toğrul may carry out an explicit task delegated by Eldar, but that does not make Cedric or another officer his general commander.
+
+### Dramatic engine
+
+Toğrul’s central contradiction is not that he is secretly gentle or secretly ambitious. He can be genuinely sadistic, volatile and frightening. The tension is that the one person whose judgement he accepts without bargaining is the brother who sometimes orders him to restrain himself. His loyalty is a conscious family bond, not mind control. He can question evidence and judge immediate battlefield conditions while still obeying Eldar’s clear, authenticated order.
+
+Build his arc through the difference between raw aggression and dependable service: training, waiting, escorting, protecting a route, extracting the wounded, accepting a spared enemy, and returning when called. Give him ordinary family habits and moments of affection without sanitizing his cruelty or making him a one-note monster.
+
+### Required relationships and limits
+
+- **Eldar:** younger brother, sole inherent personal authority, exclusive 100/100 loyalty. No betrayal or rivalry for the throne.
+- **Serella:** elder sister; affection, irritation and sibling familiarity without her automatically commanding him.
+- **Aliya:** sister-in-law; respects her independent place beside Eldar and her civil authority.
+- **Cassian:** cousin; no invented childhood feud and no automatic knowledge of Cassian’s hidden compromise.
+- **Cedric:** professional distinction between a household champion and the Banner’s second-in-command; temporary task delegation must come from Eldar.
+- **Black Banner:** Toğrul may train or fight alongside its members without appearing on its sworn roll or replacing Kael Draven’s established role.
+
+Do not use a psychiatric label as shorthand for violence, invent supernatural ability, alter House succession, create unsupported battle casualties or give him victories without a written event and consequence.
+
+## 6. Roderan and Elira — The two educations
 
 Roderan's recorded teaching concerns frontier inspections, fortification readiness, winter logistics, stores, route discipline and the practical burdens of sovereignty. Elira's teaching concerns petitions, household law, accounts, relief obligations and the duty to hear ordinary residents.
 
@@ -148,7 +175,7 @@ Do not turn them into one composite ideal parent. Their different disciplines sh
 - Family scenes should contain ordinary time: meals, interruption, study, weather, work, correction, affection and moments that are not historic.
 - Their deaths remain exactly where canon places them. No new death, secret crime or medical explanation is authorized here.
 
-## 6. Black Banner — Brotherhood as lived community
+## 7. Black Banner — Brotherhood as lived community
 
 The Black Banner is a finite, elite human brotherhood of 1,000 sworn members. Five companies have 160 billets each; 800 are field billets and 200 form the central cadre. Readiness is 420 within 24 hours, 650 within 72 hours and 800 within seven days. Cedric holds operational second command. These figures are institutional constraints, not decorations.
 
@@ -183,7 +210,7 @@ The Garamov circle must read as a family and brotherhood of distinct people who 
 
 ---
 
-## 7. Synchronized Post-Chapter 04 House Garamov Architecture (Cassian & Eldar Updates)
+## 8. Synchronized Post-Chapter 04 House Garamov Architecture (Cassian & Eldar Updates)
 
 With the completion of **Chapter 04 (`04-cassian-the-price-of-a-secret.md`)**, the four new **Eldar Garamov** emotional companion scenes (`eldar-the-quiet-winter-table.md`, `eldar-the-brothers-who-walked-away.md`, `eldar-the-ledger-of-restitution.md`, `eldar-hearth-before-dawn.md`), and the political legacy treatise (`docs/ELDAR_GARAMOV_POLITICAL_LEGACY.md`), the Garamov inner circle now operates on four fully dramatized, mutually synchronized viewpoint tracks (**Aliya**, **Serella**, **Eldar**, and **Cassian**) converging on **Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)**.
 
@@ -203,11 +230,11 @@ Chapter 04 establishes Cassian's lived interiority across five interlocking anch
 ### 7.2 Eldar Garamov's Emotional & Institutional Synchronization
 
 The expanded emotional chronicle (`the-making-of-the-unconquered.md`, Part II) and the four companion scenes establish concrete domestic touchstones that balance Eldar's immutable `100/100` peak-human canon (`ELDAR_GARAMOV_CANON.md`) with mortal, grounded weight:
-- Ordinary domestic evenings with **Roderan**, **Elira**, **Serella** (elder sister, four years senior), **Cassian** (cousin), and **Grandfather Vane** (strictly two lessons at ages 9 and 14; zero constitutional office).
+- Ordinary domestic evenings with **Roderan**, **Elira**, **Serella** (elder sister, four years senior), **Eldar**, **Toğrul** (younger full brother, four years junior), **Cassian** (cousin), and **Grandfather Vane** (strictly two lessons at ages 9 and 14; zero constitutional office).
 - Personal losses that never sour into cynicism: **Tavian Merrow's** goat-hide saddlebag (age 18), **Ilyan Sorell's** kept confidence (age 19), the departure of the boyhood **Lost Brotherhood** (**Merek Thorn, Dain Corven, Orric Fen**, age 21—strictly separate from the Black Banner), **Lord Corvin Garamov's** private dismissal (age 22), **Widow's Notch** recovery (age 24), the published age-26 winter-crossing review and unaccepted reconciliation, **Duchess Elira's** five-week lung fever and the **Unanswered Call** (age 27), **Greybridge** (declining **Ser Kael Draven's** wooded-gorge pursuit to hold the span against **Teren Vask** and **Miraq Dorr**, age 28), and equal domestic partnership with **Aliya Jamiyeva** (ages 31–32).
 
 
-## 8. House and Black Banner Relationship Development — Expanded
+## 9. House and Black Banner Relationship Development — Expanded
 
 The household must be shown outside formal councils as well as within them. Eldar and Aliya need ordinary shared time that can be interrupted and consciously recovered; Eldar and Serella need sibling memories that persist beneath the sovereign and Keeper roles; Serella and Aliya need disagreements in which civil practicality and archival caution can each protect a different person; Cassian's childhood warmth must remain genuine even while later accountability becomes unavoidable.
 
@@ -224,7 +251,7 @@ The Black Banner is a community of individuals, not a single loyalty statistic. 
 
 The Aldwin and Hadrik chapter expansions now add grounded scenes about memory, inspection, craft mentorship and daily responsibility. They introduce no new named recruit, founding roster, weapon specification or hidden lineage. The Rovan expansion adds practical work with established northern command and courier limits without changing the Compact.
 
-## 9. Household and Brotherhood Scene Review
+## 10. Household and Brotherhood Scene Review
 
 A major scene in this circle should include at least one private, one institutional and one relational fact. For example, an argument about a record may reveal the speaker's fear of being forgotten, the lawful authority of the Register and the change in trust between cousins. The scene should not merely re-state the record.
 
