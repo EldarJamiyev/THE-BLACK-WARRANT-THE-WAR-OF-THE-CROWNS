@@ -610,7 +610,269 @@ The book and the training ground served different purposes. Neither could replac
 
 ---
 
-## XX. The temptation to preserve a voice
+## XX. Two founders over a winter vetting
+
+Rain tapped the shuttered lancet as late-autumn dusk settled over Blackthorne Keep. An iron brazier ticked near the hearthstone, warming the scent of charred birch and damp ink. On the oak table before Aldwin lay the current vetting slate beside the older leather-bound register.
+
+Odran Voss entered without ceremony, shaking rain from his cloak before latching the door. He carried one unsealed slip of parchment between two dry fingers.
+
+"The outer watch relief came in an hour ago," Odran said, setting the slip beside the inkhorn rather than on the register. "The northern track is turning to slate mud above the tree line."
+
+"Sit," Aldwin replied, wiping his nib on linen. "You did not climb two stairs in wet boots for the weather."
+
+Odran took the stool opposite him. Years had passed since the founding work had brought both men to the same vetting tables, when approximately six hundred experienced volunteers had bound themselves to a common oath under scarce light and urgent deadlines. Since then, their offices had kept clean boundaries: Aldwin held recruitment standards, orientation notes and institutional memory; Odran held counter-intelligence, source assessment and the patient labour of separating fact from rumour.
+
+"The border watchman," Odran said, nodding toward the slate. "The one you interviewed before noon."
+
+Aldwin turned the page back. "Experienced. Long service on rough postings without a recorded breach of order. Two senior witnesses corroborated his conduct in hard seasons."
+
+"And the gap?"
+
+"An unaccounted stretch mid-service," Aldwin said. "He stated he guarded river-crossing freight after his local post contracted. No signed ledger came down with him, only a factor's name."
+
+Odran's gaze stayed level. "A second-hand report reached my desk last evening. A trader from that crossing claimed the man once shared quarters with former members of the Lost Brotherhood."
+
+Aldwin kept his hand flat on the margin. "Does the trader know what the Lost Brotherhood actually is, or does he attach the name to every disbanded watch he passes on a wet road?"
+
+"Almost certainly the latter," Odran said at once. "The source is uncorroborated and fond of dramatic phrasing. I do not treat it as proof, and I am not bringing it to merge the Lost Brotherhood with our roll. Both institutions are distinct; tavern talk does not make them kin."
+
+"Then why carry the slip up two stairs?"
+
+Odran rested his forearms on the oak edge. In the lamplight his face held only deliberate attention. "I watched your hand at noon when winter rotation counts were read. Two hundred sworn men hold the central cadre at Blackthorne Keep, while the rest of the thousand stand posted across frontier watches and support duties. We need seasoned hands before frost locks the passes. Yet when you named this man's gap, you closed his file quickly."
+
+Aldwin listened to the rain strike the sill. Odran never claimed to read a man's thoughts; he simply noticed the half-second a pen stopped moving.
+
+"An unverified gap is an unverified gap," Aldwin said quietly. "If I wave a candidate past the standard because late autumn turns cold, the standard becomes seasonal."
+
+"True," Odran answered. "And if you defer an honest man indefinitely because an uncorroborated rumour made your desk feel safer, caution becomes fear."
+
+Silence held while the brazier cracked. Aldwin looked at his ink: *service gap requires confirmation before oath*, accurate enough, yet underlined with the heavy stroke he drew when expecting a file to sleep until spring.
+
+"You think I welcomed the excuse to hold him back," Aldwin said.
+
+"I think," Odran replied evenly, "that you remember what rushed vetting cost when six hundred volunteers had to be measured in too few weeks. That memory protects the Banner. It can also make a neat refusal look safer than verification."
+
+Aldwin leaned back, feeling stiffness across his shoulders. "What can your desk check before the lower road freezes?"
+
+"Not the rumour," Odran said. "I will not spend a rider chasing Lost Brotherhood gossip. I can query the river tollhouse tally to learn whether freight wages were paid under his name during that stretch. A ledger question, not an inquisition."
+
+"And until the tally returns?"
+
+"He waits outside the oath," Odran said, "without a mark of suspicion beside his name. My note stays in my archive as uncorroborated hearsay; it does not enter your register as character evidence."
+
+Aldwin studied his fellow founder across the lamp's narrow pool. Years of separate duty had sharpened Odran's reserve, yet the discipline beneath held firm: suspicion never passed for proof.
+
+"Send the tollhouse query tonight," Aldwin said, dipping his quill. "Tomorrow I will tell the applicant plainly what remains unconfirmed—no whisper of a rumour he cannot answer, and no promise that the reply admits him."
+
+"Fair," Odran said, rising with his slip so it would not linger among the Banner's permanent sheets. At the latch he paused. "We survived our founding by asking hard questions before a man swore. We hold through the next decade only if we still admit him when the evidence stands."
+
+When the door shut, Aldwin rewrote his margin note in level strokes: *river-freight stretch awaiting tollhouse verification; conduct otherwise corroborated; decision deferred without prejudice.* He left the Lost Brotherhood unnamed. Memory had guarded him against haste; a colleague's eye had guarded him against hiding behind memory.
+
+---
+
+## XXI. The winter ledger and the boundary of the seal
+
+Frost stiffened the cartway mud before sunrise. In the vaulted supply annex beneath the main hall of Blackthorne Keep, damp grain sacking, cold tallow and oiled harness scented the chill air. Three lanterns swung from timber pegs above tally slates awaiting the morning mule-string.
+
+Aldwin stood at the pine table with his coat buttoned to the throat, checking the late-autumn rotation annex before snow sealed the high tracks. Across from him stood a young quartermaster's clerk whose ink-stained knuckles trembled from cold and haste. Between them lay a freshly drafted requisition sheet.
+
+Aldwin set a finger on the third column. "Read the heading above these winter rye sacks."
+
+"Consolidated Blackthorne relief consignment, sir," the clerk recited quickly. "Part for the upper ridge watches, part for the central cadre cellar, the remainder held at the east storehouse for winter issue."
+
+"And where does the grain originate?"
+
+"From the household reserve ledger, sir—the domain winter grain tally." The clerk leaned forward before Aldwin could speak. "Frost came early on the north spur. The mules are already harnessed in the yard. If I split the consignment into separate vouchers and wait for the civil office to countersign its share, the string loses half a day of light and reaches the ford after dark. When snow closes the road, the keep eats from one cellar and serves one house."
+
+"Does it?" a dry voice asked from the doorway.
+
+Cedric Ravenshield stepped inside, frost dusting the hem of his dark cloak. He tucked his leather gauntlets through his belt and walked to the table, cold air clinging to his shoulders from the yard pickets.
+
+The clerk straightened. "Captain-General. I only meant to prevent a missed crossing before the ridge freezes."
+
+Cedric tilted the requisition sheet toward the lantern and read every column without skipping a numeral. Aldwin watched the line along Cedric's jaw harden—the vigilance of a commander who had seen urgent convenience bend lawful boundaries before.
+
+"Under whose legal authority," Cedric asked, setting the sheet flat, "is the domain's winter grain held?"
+
+The clerk hesitated. "House Garamov's civil administration, sir. Lady Aliya Jamiyeva holds the Standing Regency Writ for civil continuity."
+
+"And what does my Command Continuity Charter govern?"
+
+"Military continuity and the operational readiness of the Black Banner, Captain-General."
+
+"Then explain," Cedric said evenly, "by what right a Banner quartermaster's sheet absorbs civil winter grain without Lady Aliya's countersignature."
+
+The clerk's ears flushed red. "Sir, the men on the ridge defend the villages that grain feeds. If their mules miss the ford, they eat short rations for a fortnight. Nobody is stealing a measure. It is all for the Domain."
+
+Aldwin heard plain distress beneath the boy's words. He was cold, hurried and worried about watchmen waiting on a wind-cut spur. That was how charters frayed—not through villains plotting in cellars, but through diligent servants trying to save half a day in bad weather.
+
+"Listen to an earlier hard winter," Aldwin said quietly. "A relief consignment went up a frozen track under one hurried tally. Household barley and Banner stores rode the same sledges because nobody wished to hold the mules an hour. Nobody stole a handful. Yet when a late thaw delayed spring carts and rations tightened below the valley, elders asked who had emptied their reserve without notice. Neither steward nor watch commander could prove on paper which sacks belonged to which office. Three months of bitter meetings were needed to mend trust that half an hour of clean bookkeeping would have preserved."
+
+The clerk looked down at the merged columns. "I thought the Banner's oath meant looking after the men first."
+
+"It means looking after them without cheating the households that sustain them," Cedric said, his tone steady without turning cruel. "Our stores are finite, and the domain's winter grain horizon is finite. Every sack lifted off the civil ledger without consent is a choice taken from the office charged with feeding thirty-one thousand residents through the frost. I will not run readiness on an unlawful sheet, nor leave Lady Aliya to discover missing stores after the mules clear the gate."
+
+"Then the string waits?" the clerk asked, shoulders dropping.
+
+"Twenty minutes," Cedric said, drawing a clean leaf toward himself and picking up a spare quill. "We separate the columns now. The Banner's cellar allotment rides on the first mules under my seal. The supplementary request goes straight to Lady Aliya's civil office with an honest account of the weather and the exact measure needed. If she approves the transfer under her writ, the second string follows before noon; if civil reserves need those sacks elsewhere, we adjust from our own stores."
+
+Aldwin pulled the second slate close and copied the Banner's tally beside Cedric while the clerk fetched fresh wax and twine. For ten minutes only quills and stamping mules outside broke the quiet. Aldwin noted Cedric's frost-reddened fingers checking not only barley weights and salt-meat, but spare dry stockings and tallow tins for the outermost watch posts.
+
+"The muster roll counts the absent," Cedric murmured as he initialled the military sheet. "The households remember who kept faith with their stores."
+
+When the clerk hurried upstairs with the separated civil voucher, Aldwin blotted the archive duplicate.
+
+"He meant well," Aldwin said.
+
+"Most men who bend a charter mean well," Cedric answered, taking his gauntlets from his belt. "Which is why we keep a recruiter who remembers the winters nobody boasts about."
+
+"And a Captain-General who sits twenty minutes in a cold cellar rather than sign a shortcut."
+
+Cedric gave a brief nod and stepped back into the grey yard. Aldwin closed the ledger, pressing his thumb along its damp spine. Brotherhood was not an exemption from law; it was the discipline to honour every seal standing beside one's own.
+
+---
+
+## XXII. The entry that could not be softened
+
+By mid-afternoon rain thinned to cold mist along the battlements of Blackthorne Keep. In the high archive gallery, pale grey light fell across two sheets laid side by side on a trestle table.
+
+The left leaf was an older working record, its ink faded walnut brown along the folds. The right was a fresh fair copy meant to replace the fraying page in the Banner's operational annals before winter damp weakened the binding. Beside the table stood the senior scribe—a white-haired veteran whose steady hand had kept clean margins longer than most junior officers had worn steel.
+
+"You changed three lines in the crossing entry," Aldwin said.
+
+The scribe clasped his ink-stained hands behind his back. "Only for cadence, Master Crowe. The original wording was blunt—written in haste when the settlement closed."
+
+"The original states plainly that the crossing judgement was mistaken, that men paid for the error, and that full restitution was made," Aldwin replied. "Your copy blames sudden river rise, poor visibility and partial scouting, and tucks restitution into a closing phrase as generosity."
+
+"The river was high," the scribe said quietly, meeting Aldwin's eyes without insolence. "The scouts brought partial reports. And no other lord on the northern marches would have answered for such a day from his own hand and treasury as Lord Eldar did."
+
+"Every word of that praise is true," Aldwin said. "It still does not authorise us to move fault off the command ledger and onto the rain."
+
+"Look at the season ahead, Aldwin." The scribe glanced toward the wet window overlooking grey valley roads where couriers moved slowly between autumn squalls. "Passes are tightening and southern dispatches arrive late. Young sworn men read these annals in winter barracks. They look to Lord Eldar's name as a pillar that holds. Why hand a young watchman a harsh sentence from years ago when a clean copy can keep the lesson without leaving a scar beside his name?"
+
+Measured footsteps sounded on the stone stair—unhurried, unmistakable before the oak door swung inward.
+
+Eldar Garamov entered alone in plain dark wool belted with weathered leather, a folded readiness digest beneath one arm. No herald announced him, yet the gallery settled into sharper order the instant he crossed the sill. Aldwin and the scribe rose. What struck Aldwin, as always, was never display, but the quiet totality of Eldar's composure: clear, undivided attention, unbroken bearing, the discipline of a man needing neither volume nor ornament to steady a room.
+
+"Keep your seats," Eldar said, laying the digest beside the lamp. "Cedric tells me the amended training extracts are ready for winter issue, and southern couriers remain slowed by rain along the river roads. I came to inspect the final sheets before dusk."
+
+His gaze dropped to the paired leaves of the crossing entry. Even across the trestle, his eye caught the struck-through line and fresh margin note. "Something held up the binding?"
+
+Aldwin turned both sheets toward him. "A disagreement over transcription, my lord. The fair copy softens the original wording of the crossing error and restitution. I declined to sign it."
+
+Eldar read the older leaf first, then the fair copy, in silence. Aldwin watched the stillness of his hands and exact concentration—an intellect holding terrain, law and consequence without missing a shift in wording. Setting the fair copy down, Eldar looked directly at the scribe.
+
+"You wrote this out of loyalty," Eldar said gently.
+
+The scribe inclined his head. "I did, my lord. Younger men need certainty when winter closes the tracks. Your honour is the foundation of the Banner's trust."
+
+"Then do not weaken it by pretending I have never paid for a mistake," Eldar replied, no anger in his voice—only bedrock clarity leaving no shelter for flattery. "A pillar requiring a dishonest scribe to stay upright is already cracked. The crossing error happened. Men bore real cost because my judgement that day was incomplete against hard ground. Restitution mattered because the fault was named plainly and answered in full. Blame the river for what belonged to my decision, and you steal the lesson that keeps the next officer from repeating it."
+
+The scribe stood rigid. "I intended no dishonour, my lord."
+
+"I know you did not," Eldar said, mercy as steady as refusal. "Your years at this desk remain respected. Burn the smoothed copy in the brazier, restore the original wording verbatim, and set the restitution record beside it. Keep this operational volume distinct from my sister Serella's Dynastic Register—House archives keep constitutional record, while the Banner's annals teach sworn soldiers what command costs."
+
+"Yes, my lord," the scribe murmured, lifting the copy toward the hearth.
+
+Eldar rested his fingertips on the worn leather spine of the register, meeting Aldwin's gaze with quiet precision. "You held the line on the wording. That is why the annals belong in your keeping."
+
+"It is the duty, my lord."
+
+"It is," Eldar said, holding Aldwin's eye a heartbeat longer. "Tell me plainly, Aldwin. When I entered, you had not struck through his copy. Were you still explaining the principle, or hesitating because correcting an old companion hurts when devotion slips into flattery?"
+
+The question found the exact seam beneath the ink.
+
+"Both," Aldwin admitted. "He has kept honest books for years. Telling an older brother his care has become a disservice is harder than correcting a recruit."
+
+"It always is," Eldar said, brief warmth touching his mouth. "Do not stop on my account. Especially not on mine. The day the Banner's memory protects my pride instead of instructing my successors is the day the oath begins to decay."
+
+He checked the winter extracts, noted patiently that no assumption should rest on overdue road dispatches before physical couriers reached the gate, and departed down the stair as quietly as he had come—leaving the room steadier for his presence.
+
+Aldwin watched the fair copy curl to grey ash in the brazier, then drew a fresh leaf beneath his lamp and transcribed the original entry word for word. Serving an extraordinary man did not mean sheltering his name behind polite ink; it meant trusting his stature enough to leave truth unvarnished.
+
+---
+
+## XXIII. The lantern on the wet stone
+
+Twilight arrived early beneath slate clouds. Rain eased into cold drizzle beading on iron sconces and slicking the cobbles of the lower yard.
+
+Aldwin descended the archive steps with his cloak pulled tight, bound for hot broth before evening notes. Beneath the timber eaves of the armoury porch, two lanterns cast wet amber across stacked shields, oiled pack-frames and a bench holding a whetstone and tallow rag.
+
+Sharp voices checked his stride three paces from the arch.
+
+"I did not ask for a sermon on waxed stitching," a hoarse voice snapped. "I marched winter pickets before you could buckle a greave. Tie the strap, stow the pack, and stop treating a relief watch like a tailor's shop."
+
+Inside the lantern light stood two sworn Bannermen. The older man had grey in his beard and weather-grooves beside his mouth; not one of the founding six hundred, yet Aldwin remembered swearing him in years back as a steady frontier watchman. Tonight his left boot rested off its heel, weight leaned subtly onto his right hip.
+
+Opposite him stood a younger member of the central cadre detailed to kit inspection, holding a frayed pack-strap and a rolled spare tunic of dry wool. His jaw stayed clenched, eyes flicking once toward the doorway as if measuring whether to answer back.
+
+"The manual requires dry wool and sound harness before leaving the gate," the younger man said stiffly. "If that strap parts on the ridge switchback, the file halts in the dark."
+
+"The manual was written beside warm braziers," the veteran growled, reaching to yank the pack back. "In the old Banner we mended leather with a knife and kept moving. You youngsters tick columns because nobody taught you to endure wet stone."
+
+Aldwin stepped into the lantern glow before the veteran's hand reached the frame. "Hold a moment."
+
+Both men stopped. The veteran's shoulders tightened; the younger man straightened as his grip eased on the strap. Aldwin claimed none of Cedric's command authority—rosters and discipline belonged to the Captain-General and his officers. He simply flexed the frayed leather beneath the lantern until three dry cracks opened beside the buckle-hole.
+
+"This strap will not hold a frozen descent," Aldwin said evenly, returning the pack to the younger Bannerman. "Your inspection was sound. Replace the leather from the bin, log the exchange on the kit slate, and wrap the wool in oiled cloth. Dry fingers keep a ridge watch alive."
+
+"Yes, Master Crowe," the younger man said. Glancing once without triumph at the veteran, he carried the pack inside to finish the tally.
+
+Rain dripped from the cedar eaves onto flagstones.
+
+"Go on, then," the veteran muttered, staring into the dark yard. "Tell me I barked at a brother doing his duty. Send a note to Cedric."
+
+"I am not your duty officer," Aldwin said quietly, stepping beside him under the overhang rather than facing him like a magistrate. "If I meant to report a rough temper, I would not stand here in the mist."
+
+The veteran breathed a short plume of vapour. His left hand dropped toward his thigh, checked halfway, and returned to his belt.
+
+"You came off the upper circuit yesterday," Aldwin observed. "How long has the knee been locking in the wet?"
+
+"I finished the march," the veteran clipped out. "Nobody carried my pack."
+
+"I did not ask whether you finished. I asked how long."
+
+Silence stretched while a stable boy led a blanketed mule across the cobbles.
+
+"Since the second frost," the veteran said at last, the bluster gone. "It loosens on flat road. Going downhill under a full pack is another matter."
+
+"And when he pointed at your worn strap," Aldwin said gently, "you heard him pointing at everything else that has worn thin."
+
+The veteran let out a dry half-laugh. "I have worn black cloth half my life, Aldwin. I am no scribe and no steward. If I tell Cedric's readiness room my leg slows a winter column on icy rock, they pull me off the outer circuit. Next I am counting brooms in a storeroom while boys half my age smile at the old hound."
+
+Aldwin looked at the veteran's frost-scarred knuckles—hands that had kept the oath where no annalist ever watched.
+
+"You invoked the old Banner," Aldwin said softly. "Those six hundred experienced volunteers did not swear to pretend their bones were iron until they snapped on a cliff path. They swore to keep the line intact. When a man hides a failing joint out of pride and goes down on frozen stone, who pays?"
+
+The veteran stared at the cobbles.
+
+"The man behind him on the rope," Aldwin said. "And the young soldier who just learned from your anger to feel ashamed of careful work."
+
+"So I hand in my cloak?" the veteran asked, voice raw.
+
+"No," Aldwin said firmly. "Tomorrow you walk to Cedric's readiness table and report your knee plainly—neither hiding nor dramatising it. What posting he assigns belongs to his authority, not mine. Look around this keep: two hundred active men hold the central cadre while the rest of the thousand hold frontier watches. Half our younger members have never walked a true freeze above the tree line. Who teaches them to read black ice in the dark, pack dry wool without chafing, and tell fatigue from fear? A boy with a manual, or a veteran who tells the truth about his own body?"
+
+The veteran turned slowly, his eyes guarded, tired, and finally still enough to listen.
+
+"You think they listen to an older watchman no longer leading the point?"
+
+"They listen to a man who respects their duty," Aldwin replied. "And tomorrow, give that inspector a plain word for snapping over a cracked strap. That teaches more about brotherhood than ten lectures."
+
+Rigidity eased from the veteran's shoulders; he leaned naturally against the timber post instead of forcing the stiff knee straight.
+
+"Will you be near the readiness table after dawn watch?" he asked offhand.
+
+"I bring the rotation extracts every morning," Aldwin said. "Walk beside me if you want company."
+
+"Fair enough." With one gruff nod, the veteran pushed off the post—favouring the left leg without disguising it—and crossed toward the barracks door.
+
+Aldwin lingered beneath the porch as chalk scratched inside the armoury. Upstairs, the annals held six hundred founders, a sworn thousand and the honest record of past error; down here on wet stone, memory walked beside living men—firm enough to hold the standard, humane enough to keep a loyal servant from breaking against his pride.
+
+Aldwin climbed back to his lamp and his register.
+
+---
+
+## XXIV. The temptation to preserve a voice
 
 Aldwin had been asked to write a first-person account of the founding.
 
@@ -638,7 +900,7 @@ The distinction mattered.
 
 ---
 
-## XXI. What a thousand must not forget
+## XXV. What a thousand must not forget
 
 The thousand sworn members of the Banner did not inherit six hundred perfect lives.
 
@@ -664,7 +926,7 @@ The living had to take care of what it could not hold.
 
 ---
 
-## XXII. The memory that must serve
+## XXVI. The memory that must serve
 
 Aldwin returned the register to its shelf.
 

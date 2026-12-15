@@ -161,7 +161,9 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   SIEGE_OPERATION: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP,
   DISPATCH_SCOUT_RECON: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP,
   PLANT_FALSE_INTELLIGENCE: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
-  ADJUDICATE_CAPTIVES: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE
+  ADJUDICATE_CAPTIVES: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
+  INTERDICT_SUPPLY_CORRIDOR: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP,
+  CROSS_REFERENCE_EVIDENCE: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE
 });
 
 export const CAMPAIGN_ENDINGS = Object.freeze([
@@ -546,13 +548,39 @@ export class GameSimulation {
     return this.lastCommandResult;
   }
 
-  logChronicle(category, text) {
+  logChronicle(category, text, causalChain = null) {
     const watch = WATCH_NAMES[Math.floor(this.state.clock.hour / 6) % 4];
+    let rootCauses = Array.isArray(causalChain) ? causalChain.filter(Boolean) : [];
+    if (!rootCauses.length && category) {
+      const eco = this.state.economy || {};
+      const bb = this.state.logistics?.blackBanner || {};
+      const cat = String(category);
+      if (/Granary|Trade|Economy|Tax/i.test(cat)) {
+        rootCauses = [
+          `Decree (${cat})`,
+          `Domain Stock ${Math.round(eco.grainStoresT || 0).toLocaleString()} t · Treasury ${Math.round(eco.treasurySM || 0).toLocaleString()} SM`,
+          `Downstream: Local market prices, winter survival margin & guild trust`
+        ];
+      } else if (/Black Banner|Military|Siege|Domain Defence|War/i.test(cat)) {
+        rootCauses = [
+          `Command (${cat})`,
+          `Banner ${bb.mobilizedStrength || 200}/${bb.totalSworn || 1000} · Morale ${bb.morale ?? 92}%`,
+          `Downstream: Frontier deterrence, mine labor draw & Elector threat balance`
+        ];
+      } else if (/Recon|Counter-Intelligence|Diplomacy|Elector|Jurisprudence|Investigation/i.test(cat)) {
+        rootCauses = [
+          `Statecraft (${cat})`,
+          `Elector Quorum ${this.getElectorSupportCount?.() ?? 1}/7 · Epistemic Record Updated`,
+          `Downstream: NPC negotiation memory, Veiled Court leverage & ballot alignment`
+        ];
+      }
+    }
     this.state.chronicleLog.unshift({
       day: this.state.meta.totalDaysElapsed + 1,
       watch,
       category,
-      text
+      text,
+      rootCauses
     });
     if (this.state.chronicleLog.length > 140) {
       this.state.chronicleLog.length = 140;
@@ -1408,6 +1436,71 @@ export class GameSimulation {
         feedback = `Deceptive canary dispatch planted through Upper Keep channels (280 SM): Odran Voss logged empirical leak telemetry (${s.politics.cassianInquiry.collectedEvidence.length} Case Board token(s) corroborated).`;
         this.logChronicle('Counter-Intelligence', feedback);
         this.awardSkillXp('espionage', 18);
+        break;
+      }
+
+      case 'INTERDICT_SUPPLY_CORRIDOR': {
+        const targetId = cmd.targetNodeId || cmd.settlementId || 'valedorn_city';
+        const costSM = 220;
+        if ((s.economy.treasurySM || 0) < costSM) {
+          commandApplied = false;
+          feedback = `Insufficient treasury (${costSM} SM required to dispatch outrider supply-interdiction detachment).`;
+          break;
+        }
+        applyTreasuryDelta(s.economy, -costSM);
+        const day = (s.meta?.totalDaysElapsed || 0) + 1;
+        if (!Array.isArray(s.logistics.supplyInterdictions)) s.logistics.supplyInterdictions = [];
+        const node = this.graph.getNode(targetId) || CANON_SETTLEMENTS.find(x => x.id === targetId);
+        const siege = s.logistics.activeSieges?.[targetId];
+        if (siege && siege.active) {
+          siege.defenderGranaryDays = Math.max(0, (siege.defenderGranaryDays || 14) - 5);
+          siege.defenderMoralePct = Math.max(15, (siege.defenderMoralePct || 70) - 9);
+        }
+        s.logistics.supplyInterdictions.unshift({
+          id: `interdict_${targetId}_d${day}`,
+          day,
+          targetNodeId: targetId,
+          targetName: node?.name || targetId,
+          daysRemaining: 10
+        });
+        if (s.logistics.supplyInterdictions.length > 12) s.logistics.supplyInterdictions.length = 12;
+        feedback = `Black Banner outriders interdicted supply corridors feeding ${node?.name || targetId} (-220 SM · 10-day convoy cut${siege?.active ? ', -5d defender granary & -9% morale' : ''}).`;
+        this.logChronicle('Military Logistics', feedback, [
+          `Decree: Supply-Corridor Interdiction (${node?.name || targetId})`,
+          `Immediate: -220 SM · 10-day corridor blockade`,
+          `Downstream: Starves hostile garrisons & shifts siege surrender leverage`
+        ]);
+        this.awardSkillXp('warfare', 14);
+        break;
+      }
+
+      case 'CROSS_REFERENCE_EVIDENCE': {
+        const day = (s.meta?.totalDaysElapsed || 0) + 1;
+        const reconCount = Object.keys(s.intelligence?.verifiedRecon || {}).length;
+        const deceptionCount = (s.intelligence?.deceptionOps || []).length;
+        const caseTokens = (s.politics?.cassianInquiry?.collectedEvidence || []).length;
+        const totalCorroborated = reconCount + deceptionCount + caseTokens;
+        if (totalCorroborated < 1) {
+          commandApplied = false;
+          feedback = 'No verified scout recon or cipher tokens yet — dispatch Odran Voss scouts or run a cipher sweep first.';
+          break;
+        }
+        if (!s.politics.verifiedWarrants) s.politics.verifiedWarrants = [];
+        const warrantId = `warrant_case_d${day}_${s.politics.verifiedWarrants.length + 1}`;
+        s.politics.verifiedWarrants.unshift({
+          id: warrantId,
+          day,
+          corroboratedSources: totalCorroborated,
+          summary: `Corroborated ${totalCorroborated} epistemic source(s) (Recon: ${reconCount}, Cipher/Canary: ${deceptionCount}, Case Tokens: ${caseTokens})`
+        });
+        s.politics.legitimacy = Math.min(100, (s.politics.legitimacy || 72) + 2);
+        feedback = `Evidence Cross-Referenced: Sealed Verified Chancery Warrant (${totalCorroborated} corroborated source(s) · +2 Legitimacy · Unlocks stronger Parley & Elector leverage).`;
+        this.logChronicle('Investigation', feedback, [
+          `Investigation: Cross-Referenced ${totalCorroborated} Epistemic Token(s)`,
+          `Immediate: +2 Legitimacy · Sealed Verified Warrant`,
+          `Downstream: Strengthens evidence-gated Parley confrontations & Electoral standing`
+        ]);
+        this.awardSkillXp('espionage', 16);
         break;
       }
 

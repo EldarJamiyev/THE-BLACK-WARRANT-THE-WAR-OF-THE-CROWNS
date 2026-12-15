@@ -2595,8 +2595,20 @@ a:focus-visible {
 }
 
 .intel-stat {
-  background: rgba(17, 13, 9, 0.72);
-  border: 1px solid rgba(196, 155, 78, 0.2);
+  background: rgba(17, 13, 9, 0.86);
+  border: 1px solid rgba(196, 155, 78, 0.28);
+}
+
+.artisan-vellum-sheet .intel-stat small {
+  color: #cbb894;
+}
+
+.artisan-vellum-sheet .intel-stat strong {
+  color: #f4e9d3;
+}
+
+.artisan-vellum-sheet .intel-stat strong.gold {
+  color: #f5d384;
 }
 
 .intel-collapsible {

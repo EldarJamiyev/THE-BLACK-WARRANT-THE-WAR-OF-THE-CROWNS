@@ -41,7 +41,9 @@ import {
 import { COUNCIL_STANCES } from './war-council-engine.js';
 import { TREATY_CLAUSE_CATALOG, evaluateTreatyAcceptance } from './treaty-engine.js';
 
-export function renderSettlementHubHTML(settlement, activeTab, sim) {
+export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}) {
+  const isSovereignSeatView = options?.viewMode === 'sovereign_seat' && settlement.id === 'blackthorne_keep';
+  const supportsL5Grounds = settlement.id === 'blackthorne_keep' || settlement.id === 'frostgate';
   const pol = POLITIES.find(p => p.id === settlement.polityId) || POLITIES[0];
   const presence = selectSettlementPresence(sim, settlement.id);
   const people = [...presence.innerCircle, ...presence.officersAndCourt, ...presence.visiting, ...presence.localAuthorities];
@@ -50,6 +52,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
   const condition = selectSettlementCondition(sim, settlement.id);
   const tabs = [
     { id: 'lords_hall', icon: '🏛', label: "Lord's Hall & Governance" },
+    ...(supportsL5Grounds ? [{ id: 'living_grounds', icon: '🧭', label: settlement.id === 'blackthorne_keep' ? 'Keep Grounds [L5]' : 'Frostgate Yard [L5]' }] : []),
     { id: 'history', icon: '📖', label: 'History & Chronicle' },
     { id: 'garrison', icon: '🛡', label: 'Garrison & Muster' },
     { id: 'market', icon: '🌾', label: 'Market & Winter Granary' },
@@ -58,7 +61,14 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
     { id: 'war_table', icon: '⚔', label: 'Tactical Skirmish Drill' }
   ];
 
-  const isPlayerHere = sim.state.logistics.playerParty.locationId === settlement.id;
+  const playerLocId = sim.state.logistics.playerParty.locationId || 'blackthorne_keep';
+  const isPlayerHere = playerLocId === settlement.id;
+  const playerLocNode = sim.graph?.getNode?.(playerLocId) || CANON_SETTLEMENTS.find(s => s.id === playerLocId);
+  const courierDistKm = (!isPlayerHere && playerLocNode && settlement)
+    ? Math.max(25, Math.round(Math.hypot((playerLocNode.x || 0) - (settlement.x || 0), (playerLocNode.y || 0) - (settlement.y || 0)) * 0.22))
+    : 0;
+  const courierSpeed = sim.state.weather?.isWinter ? 42 : 55;
+  const courierEtaDays = courierDistKm > 0 ? Math.max(1, Math.ceil(courierDistKm / courierSpeed)) : 0;
   const eco = sim.state.economy || {};
   const bb = sim.state.logistics?.blackBanner || {};
   const electorsCount = sim.getElectorSupportCount?.() ?? 1;
@@ -67,7 +77,32 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
   const specBattle = mapLocationToTacticalSpec(settlement.id);
 
   let tabBody = '';
-  if (activeTab === 'lords_hall') {
+  if (activeTab === 'living_grounds' && supportsL5Grounds) {
+    tabBody = `
+      <div class="l5-grounds-shell" data-testid="l5-living-settlement-shell" data-l5-settlement="${esc(settlement.id)}">
+        <div class="l5-grounds-toolbar">
+          <div>
+            <strong style="color:var(--gold-bright);font-family:var(--font-display);font-size:14px">${esc(settlement.name)} — L5 Living Grounds (Pure-2D)</strong>
+            <small style="display:block;color:var(--ink-muted);font-size:11px">Real scheduled figures (${presence.totalPresentCount} present) · Live grain (${Math.round(eco.grainStoresT || 0).toLocaleString()} t) &amp; Banner (${bb.mobilizedStrength || 200} sworn) · Click NPC to Parley · WASD / Click ground to walk · Desire paths wear organically</small>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <span class="l5-fps-pill tabular" id="l5PerfBadge">Pure-2D · Ready</span>
+            <button type="button" class="cmd-btn" data-action="l5-center-eldar" title="Center camera on Eldar">Center</button>
+            <button type="button" class="cmd-btn" data-action="l5-toggle-paths" title="Toggle organic foot-traffic desire path overlay">Desire Paths: ON</button>
+            <button type="button" class="cmd-btn gold" data-action="settlement-tab" data-tab="lords_hall">Hall View</button>
+          </div>
+        </div>
+        <div class="l5-canvas-wrap">
+          <canvas id="l5SettlementCanvas" data-testid="l5-settlement-canvas" data-settlement-id="${esc(settlement.id)}" width="1280" height="800" aria-label="Pure-2D Living Settlement Grounds for ${esc(settlement.name)}"></canvas>
+          <div id="l5HoverHud" class="l5-hover-hud" aria-live="polite"></div>
+        </div>
+        <div class="l5-legend-strip">
+          <span><strong>Live Logistics:</strong> Grain Wagons ${Math.max(1, Math.min(8, Math.round((eco.grainStoresT || 1900) / 320)))} · Active Patrols ${Math.max(2, Math.min(12, Math.round((bb.mobilizedStrength || 200) / 60)))} · Condition: ${esc(condition?.label || 'Steady')}</span>
+          <span><strong>Controls:</strong> Click NPC → Parley · Click District → Jump Tab · WASD / Click Ground → Walk Eldar</span>
+        </div>
+      </div>
+    `;
+  } else if (activeTab === 'lords_hall') {
     tabBody = `
       <div class="artisan-seat-showcase">
         <div class="artisan-seat-plate-frame">
@@ -101,6 +136,8 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
             <div style="font-size:11.5px;color:#e4dac6;margin-bottom:5px">${esc(condition.summary)}</div>
             <div class="kv-row"><span>Watershed &amp; Trade</span><strong>${esc(condition.watershed)} · ${esc(condition.signatureTrade)}</strong></div>
             <div class="kv-row"><span>Regional Law &amp; Custom</span><strong>${esc(condition.localLaw)}</strong></div>
+            ${condition.localCrises?.length ? `<div class="kv-row"><span>Persistent Local Crises</span><strong>${esc(condition.localCrises.join(' · '))}</strong></div>` : ''}
+            ${condition.corridorFriction ? `<div class="kv-row"><span>Wilderness &amp; Courier Friction</span><strong>${esc(condition.corridorFriction)}</strong></div>` : ''}
           </div>
         ` : ''}
       </div>
@@ -245,7 +282,12 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
   }
 
   return `
-    <div class="settlement-hub artisan-settlement-hub artisan-oak-frame" role="dialog" aria-label="${esc(settlement.name)}" data-testid="artisan-settlement-hub">
+    <div class="settlement-hub artisan-settlement-hub artisan-oak-frame ${isSovereignSeatView ? 'is-sovereign-seat-fullscreen' : ''}" role="${isSovereignSeatView ? 'region' : 'dialog'}" aria-label="${esc(settlement.name)}" data-testid="${isSovereignSeatView ? 'sovereign-seat-shell' : 'artisan-settlement-hub'}">
+      ${isSovereignSeatView && !isPlayerHere ? `
+        <div class="seat-remote-regency-banner" data-testid="seat-remote-regency-banner">
+          <strong>Permanent Sovereign Seat · Civil Regency Active</strong> — Eldar's company is physically stationed at <em>${esc(playerLocNode?.name || playerLocId)}</em> (Courier ETA: ~${courierEtaDays}d at ${courierSpeed} km/day). First Civil Regent Aliya Jamiyeva &amp; Castellan Master Garran Holt govern Blackthorne Keep in your absence.
+        </div>
+      ` : ''}
       <div class="artisan-hub-topbar">
         <div class="artisan-hub-stats">
           <span><small>DAY ${dayNum}</small><strong>${esc(seasonName)}</strong></span>
@@ -256,14 +298,16 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
         <div class="artisan-hub-brand">
           ${renderHeraldicBannerHTML(pol.id, { size: 'sm' })}
           <div>
-            <h2>${esc(settlement.name.toUpperCase())}</h2>
-            <small>${esc(pol.name)}</small>
+            <h2>${esc(settlement.name.toUpperCase())}${isSovereignSeatView ? ' · SOVEREIGN SEAT' : ''}</h2>
+            <small>${esc(pol.name)}${isSovereignSeatView ? ' · Permanent Home Seat' : ''}</small>
           </div>
         </div>
         <div class="artisan-hub-stats right">
           <span><small>GARRISON</small><strong class="tabular">${settlement.garrison.toLocaleString()}</strong></span>
           <span><small>ELECTORS</small><strong class="tabular">${electorsCount} / 7</strong></span>
-          <button type="button" class="cmd-btn" data-action="close-modal" aria-label="Close settlement">Return [Esc]</button>
+          ${isSovereignSeatView
+            ? '<button type="button" class="cmd-btn gold" data-action="exit-sovereign-seat" aria-label="Return to World Atlas">◫ World Atlas [V]</button>'
+            : '<button type="button" class="cmd-btn" data-action="close-modal" aria-label="Close settlement">Return [Esc]</button>'}
         </div>
       </div>
 
@@ -343,9 +387,12 @@ export function renderSettlementHubHTML(settlement, activeTab, sim) {
           <button type="button" class="cmd-btn gold" data-action="open-war-council">Convene War Council</button>
           <button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="history">Read Dispatches</button>
           <button type="button" class="cmd-btn" data-action="open-writ-drafter">Issue Sovereign Decree</button>
+          ${supportsL5Grounds ? `<button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="living_grounds">🧭 Walk ${settlement.id === 'blackthorne_keep' ? 'Keep Grounds' : 'Frostgate Yard'} [L5]</button>` : ''}
           <button type="button" class="cmd-btn" data-action="launch-battle" data-scenario="${esc(specBattle.baseScenarioId || 'blackfen_bridge')}" data-location="${esc(settlement.id)}">Enter Tactical War Table</button>
         </div>
-        <button type="button" class="cmd-btn" data-action="close-modal">Return to World Map (Esc)</button>
+        ${isSovereignSeatView
+          ? '<button type="button" class="cmd-btn gold" data-action="exit-sovereign-seat">◫ Return to World Atlas [V]</button>'
+          : '<button type="button" class="cmd-btn" data-action="close-modal">Return to World Map (Esc)</button>'}
       </footer>
     </div>
   `;

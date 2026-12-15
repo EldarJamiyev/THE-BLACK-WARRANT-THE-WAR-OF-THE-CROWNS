@@ -2912,19 +2912,19 @@ export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
 });
 
 export const POLITY_STEWARD_PORTRAITS = Object.freeze({
-  garamov_domain: 'assets/art/characters/Castellan Boren Kael.jpg',
-  valedorn: 'assets/art/characters/Edrin Vale — Master of Heralds · Keeper of Noble Charters.jpg',
-  garam: 'assets/art/characters/Jarl Torsten Frostmane.jpg',
-  avarran: 'assets/art/characters/Chancellor Lady Mira Solen — Imperial Chancellor of Avarra · Chair of the Pass Council.jpg',
+  garamov_domain: 'assets/art/extended/steward-garamov-domain.jpg',
+  valedorn: 'assets/art/extended/steward-valedorn.jpg',
+  garam: 'assets/art/extended/steward-garam.jpg',
+  avarran: 'assets/art/extended/steward-avarran.jpg',
   ashen: 'assets/art/extended/steward-ashen.jpg',
   steppe: 'assets/art/extended/steward-steppe.jpg',
-  ordel: 'assets/art/characters/Lock-Master Hesper Vane.jpg',
-  thornwald: 'assets/art/characters/Lord Brennan Oakhart.jpg',
-  skeld: 'assets/art/characters/Harbormaster Torbjorn Saltbeard.jpg',
+  ordel: 'assets/art/extended/steward-ordel.jpg',
+  thornwald: 'assets/art/extended/steward-thornwald.jpg',
+  skeld: 'assets/art/extended/steward-skeld.jpg',
   veyrmark: 'assets/art/characters/Master Banker Albrecht Silvermint — Senior Assayist of the Silvercross Banking Guild.jpg',
-  lumenhold: 'assets/art/characters/Abbess Celeste Morn.jpg',
-  hollow_crown: 'assets/art/characters/Commander Sorin Blackwater.jpg',
-  marcher: 'assets/art/characters/Foreman Varek Ironlung.jpg'
+  lumenhold: 'assets/art/extended/steward-lumenhold.jpg',
+  hollow_crown: 'assets/art/extended/steward-hollow-crown.jpg',
+  marcher: 'assets/art/extended/steward-marcher.jpg'
 });
 
 export function resolveCharacterIllustratedArt(character) {

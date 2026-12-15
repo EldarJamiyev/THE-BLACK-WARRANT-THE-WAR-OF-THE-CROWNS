@@ -1,4 +1,9 @@
 # Aliya Jamiyeva — The Authority of Her Own Name
+### Third-person limited viewpoint: Aliya Jamiyeva
+### Chronology: Late Autumn, during the weeks preceding Campaign Day 1
+### Continuity: Independent civil and household viewpoint under the Standing Regency Writ, aligned with Book I and ELDAR_GARAMOV_CANON.md
+
+**Manuscript status:** Complete independent character chapter (third-person limited).
 
 *Independent viewpoint chapter · Third-person limited · Late Autumn, during the weeks preceding Campaign Day 1 · An independent civil and household viewpoint*
 

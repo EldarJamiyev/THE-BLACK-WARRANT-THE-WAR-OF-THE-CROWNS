@@ -16,18 +16,18 @@ export function esc(v) {
 }
 
 export const LEFT_DRAWERS = [
-  { id: 'court',        group: 'governance', icon: '♛', label: 'Court & Council',        hotkey: 'Shift+1' },
-  { id: 'realm',        group: 'governance', icon: '⚖', label: 'Realm, Laws & Estates',  hotkey: 'Shift+2' },
-  { id: 'dynasty',      group: 'governance', icon: '♜', label: 'Dynasty & Regency',      hotkey: 'Shift+3' },
-  { id: 'diplomacy',    group: 'governance', icon: '✦', label: 'High Throne & Electors', hotkey: 'Shift+9' },
-  { id: 'pops',         group: 'domain',     icon: '❖', label: 'POPs & Census (31,600)', hotkey: 'Shift+4' },
-  { id: 'budget',       group: 'domain',     icon: '¤', label: 'Budget & Minting',       hotkey: 'Shift+5' },
-  { id: 'production',   group: 'domain',     icon: '⚒', label: 'Production & 36 Goods',  hotkey: 'Shift+6' },
-  { id: 'trade',        group: 'domain',     icon: '⇄', label: 'Trade & Caravans',       hotkey: 'Shift+7' },
-  { id: 'construction', group: 'domain',     icon: '⌂', label: 'Fief Construction',      hotkey: 'Shift+8' },
-  { id: 'intrigue',     group: 'operations', icon: '◈', label: 'Intelligence & Roguery', hotkey: 'Shift+0' },
-  { id: 'military',     group: 'operations', icon: '⚔', label: 'Black Banner & Logistics', hotkey: 'F11' },
-  { id: 'chronicle',    group: 'operations', icon: '▤', label: 'Chronicle & Decrees',    hotkey: 'F12' }
+  { id: 'court',        group: 'governance', icon: '♛', label: 'Court & Council',        hotkey: 'Alt+1' },
+  { id: 'realm',        group: 'governance', icon: '⚖', label: 'Realm, Laws & Estates',  hotkey: 'Alt+2' },
+  { id: 'dynasty',      group: 'governance', icon: '♜', label: 'Dynasty & Regency',      hotkey: 'Alt+3' },
+  { id: 'diplomacy',    group: 'governance', icon: '✦', label: 'High Throne & Electors', hotkey: 'Alt+9' },
+  { id: 'pops',         group: 'domain',     icon: '❖', label: 'POPs & Census (31,600)', hotkey: 'Alt+4' },
+  { id: 'budget',       group: 'domain',     icon: '¤', label: 'Budget & Minting',       hotkey: 'Alt+5' },
+  { id: 'production',   group: 'domain',     icon: '⚒', label: 'Production & 36 Goods',  hotkey: 'Alt+6' },
+  { id: 'trade',        group: 'domain',     icon: '⇄', label: 'Trade & Caravans',       hotkey: 'Alt+7' },
+  { id: 'construction', group: 'domain',     icon: '⌂', label: 'Fief Construction',      hotkey: 'Alt+8' },
+  { id: 'intrigue',     group: 'operations', icon: '◈', label: 'Intelligence & Roguery', hotkey: 'Alt+0' },
+  { id: 'military',     group: 'operations', icon: '⚔', label: 'Black Banner & Logistics', hotkey: 'Alt+-' },
+  { id: 'chronicle',    group: 'operations', icon: '▤', label: 'Chronicle & Decrees',    hotkey: 'Alt+=' }
 ];
 
 export function renderLeftRailHTML(sim, activeDrawerId = null) {
@@ -308,7 +308,7 @@ export function renderOutlinerTimers(sim, mapRenderer) {
   items.push({
     id: 'zoom',
     title: mapRenderer.getZoomTier().name,
-    detail: `Scale ${mapRenderer.scale.toFixed(2)}× · 24,000 locations · ${storyCardBridge.extendedCount || 1000} cards`
+    detail: `Scale ${mapRenderer.scale.toFixed(2)}× · 1,080 navigable locations (24,000 records) · ${formatCanonicalNumber((storyCardBridge.coreCount || 10) + (storyCardBridge.extendedCount || 1000))} cards`
   });
 
   return items.map(it => `

@@ -159,6 +159,7 @@
   <div id="gameShell">
     <canvas id="worldCanvas" data-testid="world-map-canvas" aria-label="Interactive 2D world strategy map of the Seven Empires and Garamov Domain"></canvas>
     <div id="mapHoverTooltip" class="map-hover-tooltip" role="tooltip" aria-hidden="true"></div>
+    <section id="sovereignSeatView" class="sovereign-seat-view" aria-label="Sovereign Seat — Blackthorne Keep" data-testid="sovereign-seat-view" hidden></section>
 
     <div class="hud-layer">
       <!-- ZONE 0: Desktop Carved-Oak Ornamental Crown Header -->
@@ -177,6 +178,7 @@
             <img src="./assets/art/characters/eldar-garamov.jpg" alt="" referrerPolicy="no-referrer">
             <span data-i18n="ui.topbar.house_garamov">House Garamov</span>
           </button>
+          <button type="button" id="btnToggleSeatView" class="util-btn seat-view-toggle" data-action="toggle-seat-view" data-testid="btn-toggle-seat-view" title="Switch between Realm Atlas and permanent Sovereign Seat — Blackthorne Keep [V]" aria-label="Enter Sovereign Seat Blackthorne Keep">♜ Enter Seat</button>
           <div id="topMetricsStrip" class="stat-strip"></div>
           <div id="topAlertRibbon" class="top-alert-ribbon" aria-label="Urgent sovereign alerts"></div>
         </div>
@@ -218,7 +220,7 @@
           <strong data-i18n="ui.outliner.title">Atlas & Outliner</strong>
           <div style="display:flex;gap:4px;align-items:center">
             <button type="button" id="closeMobileAtlasBtn" class="cmd-btn mobile-only-btn" style="padding:3px 7px;font-size:11px" aria-label="Close mobile atlas">Done</button>
-            <button type="button" id="toggleOutlinerBtn" class="cmd-btn" style="padding:3px 7px;font-size:11px" aria-label="Collapse or expand outliner">Toggle [Tab]</button>
+            <button type="button" id="toggleOutlinerBtn" class="cmd-btn" style="padding:3px 7px;font-size:11px" aria-label="Collapse or expand outliner">Toggle [`]</button>
           </div>
         </div>
         <div class="outliner-tabs" role="tablist" aria-label="Outliner sections">
@@ -383,10 +385,10 @@
         <div class="artisan-cmd-group">
           <span class="artisan-cmd-group-label">Senior Officer Commands · Black Banner</span>
           <div class="ability-bar" aria-label="Black Banner Officer Commands" data-testid="battle-officer-commands">
-            <button type="button" class="cmd-btn gold officer-cmd-btn" data-officer-cmd="cedric_shieldwall_lock" title="Cedric Ravenshield — Lock Shieldwall (+45% Def, 10s)"><img class="officer-cmd-pip" src="./assets/art/characters/cedric-ravenshield.jpg" alt="" referrerpolicy="no-referrer">Cedric: Shieldwall</button>
-            <button type="button" class="cmd-btn officer-cmd-btn" data-officer-cmd="kael_rally_horns" title="Ser Kael Draven — Sound Banner Horns (+20 Morale)"><img class="officer-cmd-pip" src="./assets/art/characters/kael-draven.jpg" alt="" referrerpolicy="no-referrer">Kael: Rally Horns</button>
-            <button type="button" class="cmd-btn officer-cmd-btn" data-officer-cmd="aldwin_flank_screen" title="Ser Aldwin Crowe — Screen Flanks (+30% Flank Def)"><img class="officer-cmd-pip" src="./assets/art/characters/aldwin-crowe.jpg" alt="" referrerpolicy="no-referrer">Aldwin: Flank Screen</button>
-            <button type="button" class="cmd-btn officer-cmd-btn" data-officer-cmd="torren_ordered_withdrawal" title="Captain Torren — Disciplined Withdrawal"><img class="officer-cmd-pip" src="./assets/art/extended/captain-torren.jpg" alt="" referrerpolicy="no-referrer">Torren: Pullback</button>
+            <button type="button" class="cmd-btn gold officer-cmd-btn" data-officer-cmd="cedric_shieldwall_lock" title="Cedric Ravenshield [Z] — Lock Shieldwall (+45% Def, 10s)"><img class="officer-cmd-pip" src="./assets/art/characters/cedric-ravenshield.jpg" alt="" referrerpolicy="no-referrer">[Z] Cedric: Shieldwall</button>
+            <button type="button" class="cmd-btn officer-cmd-btn" data-officer-cmd="kael_rally_horns" title="Ser Kael Draven [X] — Sound Banner Horns (+20 Morale)"><img class="officer-cmd-pip" src="./assets/art/characters/kael-draven.jpg" alt="" referrerpolicy="no-referrer">[X] Kael: Rally Horns</button>
+            <button type="button" class="cmd-btn officer-cmd-btn" data-officer-cmd="aldwin_flank_screen" title="Ser Aldwin Crowe [V] — Screen Flanks (+30% Flank Def)"><img class="officer-cmd-pip" src="./assets/art/characters/aldwin-crowe.jpg" alt="" referrerpolicy="no-referrer">[V] Aldwin: Flank Screen</button>
+            <button type="button" class="cmd-btn officer-cmd-btn" data-officer-cmd="torren_ordered_withdrawal" title="Captain Torren [G] — Disciplined Withdrawal"><img class="officer-cmd-pip" src="./assets/art/extended/captain-torren.jpg" alt="" referrerpolicy="no-referrer">[G] Torren: Pullback</button>
           </div>
         </div>
         <div id="battleLogLine" style="width:100%;font-size:12px;color:var(--gold-bright);padding-top:4px;border-top:1px solid rgba(212,179,110,0.22)"></div>

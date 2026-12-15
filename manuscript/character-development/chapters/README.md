@@ -6,28 +6,29 @@ Extended, canon-bounded viewpoint manuscripts for the principal political, milit
 
 A chapter is counted as complete only when its current file exists on `main` and exceeds 10,000 whitespace-delimited words. Counts below are recalculated from the current UTF-8 Markdown files fetched from GitHub.
 
-| No. | Character / viewpoint | File | Saved words | Status |
-|---:|---|---|---:|---|
-| 01 | Aliya Jamiyeva | 01-aliya-the-rose-against-the-black-stone.md | 10,029 | Complete |
-| 02 | Serella Garamov | 02-serella-the-keeper-of-the-register.md | 13,235 | Complete |
-| 03 | Eldar Garamov — The Weight of the Black Stone | 03-eldar-the-weight-of-the-black-stone.md | 15,591 | Complete |
-| 04 | Eldar Garamov — The Measure of What Remains | 04-eldar-the-measure-of-what-remains.md | 11,433 | Complete |
-| 05 | Cassian Garamov | 05-cassian-the-silver-between-us.md | 10,081 | Complete |
-| 06 | Queen Isolde Valemont | 06-isolde-the-lion-under-the-crown.md | 10,092 | Complete |
-| 07 | Caelia Varden | 07-caelia-the-falcon-at-the-final-switchback.md | 10,049 | Complete |
-| 08 | Severic Nhal | 08-severic-the-debt-of-silence.md | 10,102 | Complete |
-| 09 | Odran Voss | 09-odran-voss-the-cost-of-knowing.md | 10,500 | Complete |
-| 10 | Aliya Jamiyeva — The Authority of Her Own Name | 10-aliya-the-authority-of-her-own-name.md | 12,328 | Complete |
-| 11 | Lucien Veyne | 11-lucien-veyne-the-human-measure.md | 10,501 | Complete |
-| 12 | Emperor Darius Varkhan | 12-darius-varkhan-the-iron-weight-of-order.md | 21,415 | Complete |
-| 13 | Cedric Ravenshield | 13-cedric-ravenshield-the-oath-that-must-think.md | 12,057 | Complete |
-| 14 | Kael Draven | 14-kael-draven-the-distance-between-charge-and-duty.md | 10,258 | Complete |
-| 15 | Aldwin Crowe | 15-aldwin-crowe-the-memory-that-must-serve.md | 7,396 | Below threshold |
-| 16 | Hadrik Stonehand | 16-hadrik-stonehand-the-honest-weight-of-iron.md | 5,161 | Below threshold |
-| 17 | King Rovan III | 17-king-rovan-iii-the-crown-and-the-watch.md | 4,289 | Below threshold |
-| 18 | Duke Roderic Vael — canon-backed political counterpart | 18-roderic-vael-the-measure-of-central-order.md | 17,078 | Complete |
+| Chapter | Viewpoint | Words | Status |
+|---|---|---:|---|
+| [THE ROSE AGAINST THE BLACK STONE](./01-aliya-the-rose-against-the-black-stone.md) | Aliya Jamiyeva | 10,029 | complete |
+| [THE KEEPER OF THE REGISTER](./02-serella-the-keeper-of-the-register.md) | Serella Garamov | 13,235 | complete |
+| [THE WEIGHT OF THE BLACK STONE](./03-eldar-the-weight-of-the-black-stone.md) | Eldar Garamov | 15,591 | complete |
+| [THE PRICE OF A SECRET](./04-cassian-the-price-of-a-secret.md) | Cassian Garamov | 15,724 | complete |
+| [THE MEASURE OF WHAT REMAINS](./04-eldar-the-measure-of-what-remains.md) | Eldar Garamov | 11,433 | complete |
+| [THE SILVER BETWEEN US](./05-cassian-the-silver-between-us.md) | Cassian Garamov | 10,081 | complete |
+| [THE LION UNDER THE CROWN](./06-isolde-the-lion-under-the-crown.md) | Isolde Valemont | 10,092 | complete |
+| [THE FALCON AT THE FINAL SWITCHBACK](./07-caelia-the-falcon-at-the-final-switchback.md) | Caelia Varden | 10,049 | complete |
+| [THE DEBT OF SILENCE](./08-severic-the-debt-of-silence.md) | Severic Nhal | 10,102 | complete |
+| [THE COST OF KNOWING](./09-odran-voss-the-cost-of-knowing.md) | Odran Voss | 10,500 | complete |
+| [Aliya Jamiyeva — The Authority of Her Own Name](./10-aliya-the-authority-of-her-own-name.md) | Aliya Jamiyeva | 12,371 | complete |
+| [THE HUMAN MEASURE](./11-lucien-veyne-the-human-measure.md) | Lucien Veyne | 10,501 | complete |
+| [THE IRON WEIGHT OF ORDER](./12-darius-varkhan-the-iron-weight-of-order.md) | Darius Varkhan | 21,415 | complete |
+| [THE OATH THAT MUST THINK](./13-cedric-ravenshield-the-oath-that-must-think.md) | Cedric Ravenshield | 12,057 | complete |
+| [THE DISTANCE BETWEEN CHARGE AND DUTY](./14-kael-draven-the-distance-between-charge-and-duty.md) | Kael Draven | 10,258 | complete |
+| [THE MEMORY THAT MUST SERVE](./15-aldwin-crowe-the-memory-that-must-serve.md) | Aldwin Crowe | 11,397 | complete |
+| [THE HONEST WEIGHT OF IRON](./16-hadrik-stonehand-the-honest-weight-of-iron.md) | Hadrik Stonehand | 11,452 | complete |
+| [THE CROWN AND THE WATCH](./17-king-rovan-iii-the-crown-and-the-watch.md) | King Rovan III | 11,411 | complete |
+| [THE MEASURE OF CENTRAL ORDER](./18-roderic-vael-the-measure-of-central-order.md) | Duke Roderic Vael | 17,078 | complete |
 
-**Latest audit:** 15/18 chapters meet the 10,001-word minimum; 3 are below threshold; 0 are missing. Total saved words across files successfully fetched: 201,595. Chapters marked *Below threshold* or *Missing* are not complete.
+**Latest audit:** 19/19 chapters meet the 10,001-word minimum; 0 are below threshold; 0 are missing. Total saved words across all 19 verified character chapters: 234,776.
 
 ## Canon and editorial controls
 

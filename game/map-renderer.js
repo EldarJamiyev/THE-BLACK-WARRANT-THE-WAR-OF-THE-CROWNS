@@ -73,10 +73,10 @@ export const MAP_LENSES = [
   { id: 'trade',          label: 'Trade',           key: 'R' },
   { id: 'supply',         label: 'Supply',          key: 'T' },
   { id: 'pops_unrest',    label: 'POPs / Unrest',   key: 'Y' },
-  { id: 'electors',       label: 'Electors',        key: '' },
-  { id: 'terrain',        label: 'Terrain',         key: '' },
-  { id: 'weather',        label: 'Weather',         key: '' },
-  { id: 'fog_of_war',     label: 'Fog of War',      key: '' }
+  { id: 'electors',       label: 'Electors',        key: 'U' },
+  { id: 'terrain',        label: 'Terrain',         key: 'H' },
+  { id: 'weather',        label: 'Weather',         key: 'K' },
+  { id: 'fog_of_war',     label: 'Fog of War',      key: 'F' }
 ];
 
 /**

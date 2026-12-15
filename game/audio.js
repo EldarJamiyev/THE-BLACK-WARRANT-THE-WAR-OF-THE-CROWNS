@@ -1795,7 +1795,21 @@ export class MultiChannelAudioEngine {
     const nextTrack = resolveContextualMusicTrack(context, this.recentMusicIds);
     if (!nextTrack) return this.activeMusicTrack || null;
     if (!hasPlaying) {
-      this.setMusicTrack(nextTrack.id);
+      if (this._pendingTrackTimer) {
+        clearTimeout(this._pendingTrackTimer);
+        this._pendingTrackTimer = null;
+      }
+      const now = Date.now();
+      if (this._lastTrackStartMs && (now - this._lastTrackStartMs) < 350) {
+        this._pendingTrackTimer = setTimeout(() => {
+          this._pendingTrackTimer = null;
+          this._lastTrackStartMs = Date.now();
+          this.setMusicTrack(nextTrack.id);
+        }, 350);
+      } else {
+        this._lastTrackStartMs = now;
+        this.setMusicTrack(nextTrack.id);
+      }
       return nextTrack;
     }
     if (this.contextualMusicEnabled && nextTrack.id !== this.activeMusicTrackId) {

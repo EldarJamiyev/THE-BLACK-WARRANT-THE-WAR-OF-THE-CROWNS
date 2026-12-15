@@ -89,13 +89,13 @@ export function buildDecisionForecastPreview(actionSpec = {}, sim = null) {
 export function renderDecisionForecastHTML(preview) {
   if (!preview) return '';
   return `
-    <div class="decision-forecast-card" data-testid="decision-forecast-preview" style="padding:7px 9px;background:#16100b;border:1px solid ${preview.affordable ? 'rgba(212,179,110,0.45)' : 'rgba(214,95,95,0.72)'};border-radius:5px;font-size:11px;line-height:1.4">
-      <strong style="display:block;color:var(--gold-bright);margin-bottom:4px">${esc(preview.title)}</strong>
-      <div><strong>Requirements:</strong> ${esc(preview.requirements)}</div>
-      <div><strong>Immediate Cost:</strong> ${esc(preview.immediateCost)}</div>
-      <div><strong>Affected Parties:</strong> ${esc((preview.affectedActors || []).join(', '))}</div>
-      <div><strong>Courier / Execution ETA:</strong> ${esc(preview.courierEtaLabel)}</div>
-      <div style="color:#e3b37a"><strong>Delayed Risk:</strong> ${esc(preview.delayedRisk)}</div>
+    <div class="decision-forecast-card" data-testid="decision-forecast-preview" style="padding:8px 10px;background:#16100b;color:#f3e8d2;border:1px solid ${preview.affordable ? 'rgba(212,179,110,0.55)' : 'rgba(214,95,95,0.78)'};border-radius:5px;font-size:11.5px;line-height:1.45">
+      <strong style="display:block;color:#f7d996;margin-bottom:4px">${esc(preview.title)}</strong>
+      <div style="color:#f3e8d2"><strong style="color:#e9c77f">Requirements:</strong> ${esc(preview.requirements)}</div>
+      <div style="color:#f3e8d2"><strong style="color:#e9c77f">Immediate Cost:</strong> ${esc(preview.immediateCost)}</div>
+      <div style="color:#f3e8d2"><strong style="color:#e9c77f">Affected Parties:</strong> ${esc((preview.affectedActors || []).join(', '))}</div>
+      <div style="color:#f3e8d2"><strong style="color:#e9c77f">Courier / Execution ETA:</strong> ${esc(preview.courierEtaLabel)}</div>
+      <div style="color:#f0c38e;margin-top:2px"><strong style="color:#f7d996">Delayed Risk:</strong> ${esc(preview.delayedRisk)}</div>
     </div>
   `;
 }

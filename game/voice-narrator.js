@@ -238,8 +238,10 @@ class CloudVoiceNarrator {
     if (typeof window === 'undefined' || typeof fetch !== 'function') return null;
     const host = window.location?.hostname || '';
     if (host !== 'localhost' && host !== '127.0.0.1') return null;
+    if (this._serverTtsBackoffUntil && Date.now() < this._serverTtsBackoffUntil) return null;
     if (this.serverTtsInfo === null) await this.probeTtsStatus();
     if (this.serverTtsInfo?.activeProvider === 'browser' && !cfg.baseUrl && !cfg.apiKey) return null;
+    if (this.serverTtsInfo?.ready === false && !cfg.baseUrl && !cfg.apiKey) return null;
 
     const cacheKey = `${cfg.provider}|${seg.characterId}|${seg.gender || ''}|${seg.voiceRole}|${seg.text}`;
     if (this.blobUrlCache.has(cacheKey)) {
@@ -269,7 +271,12 @@ class CloudVoiceNarrator {
         }),
         signal
       });
-      if (!res.ok) return null;
+      if (!res.ok) {
+        if (res.status === 0 || res.status === 502 || res.status === 503 || res.status === 404) {
+          this._serverTtsBackoffUntil = Date.now() + 90_000;
+        }
+        return null;
+      }
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       const entry = {
@@ -280,7 +287,10 @@ class CloudVoiceNarrator {
       };
       this.blobUrlCache.set(cacheKey, entry, entry.sizeBytes);
       return entry;
-    } catch {
+    } catch (err) {
+      if (err?.name !== 'AbortError') {
+        this._serverTtsBackoffUntil = Date.now() + 90_000;
+      }
       return null;
     }
   }

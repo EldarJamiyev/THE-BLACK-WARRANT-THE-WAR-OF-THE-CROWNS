@@ -1891,19 +1891,97 @@ export function selectSettlementPresence(sim, locationId) {
 }
 
 const POLITY_REGIONAL_IDENTITY = Object.freeze({
-  garamov_domain: { watershed: 'Night\'s Crown Alpine & Grimwater Basin', custom: 'First Compact Closed-Frontier Law (Eldar Writ Required)', signatureTrade: 'Ironvale Steel, Slate & Highland Timber' },
-  valedorn: { watershed: 'Crownlands & Goldmere River Plain', custom: 'Lion Crown Chancery & Electoral Charter Law', signatureTrade: 'Goldmere Grain, Chancery Ink & Wool' },
-  garam: { watershed: 'Rimegard Northern Taiga & Glacial Fords', custom: 'Imperial Northern Frontier March Law', signatureTrade: 'Furs, Timber & Northern Iron' },
-  avarran: { watershed: 'Falcrest High Escarpment Passes', custom: 'Feudal Pass-Lord Toll & Chivalric Tenure', signatureTrade: 'Warhorses, Plate Steel & Mountain Silver' },
-  ashen: { watershed: 'Aurevannis Ashen-Basin & Imperial Highways', custom: 'Ashen Imperial Customs & Legionary Road Law', signatureTrade: 'Smelted Bronze, Silk & Customs Bullion' },
-  steppe: { watershed: 'Ordu Tengir Great Grass Sea', custom: 'Khanate Herd-Track & Clan Tribute Law', signatureTrade: 'Steppe Horses, Hides & Salt' },
-  ordel: { watershed: 'Tiravel River-Delta & Southern Counting Houses', custom: 'River-Guild Weighbridge & Contract Law', signatureTrade: 'Cloth, Spices & River-Barge Grain' },
-  thornwald: { watershed: 'Thornhall Deep-Timber Watershed', custom: 'Forest Barony Blood-Oath & Timber Law', signatureTrade: 'Heartwood Timber, Pitch & Stag Pelts' },
-  skeld: { watershed: 'Kraken\'s Reach Northern Sea-Lanes', custom: 'Sea-Clan Admiralty & Tidal Harbour Law', signatureTrade: 'Salt-Fish, Whale Oil & Coastal Timber' },
-  veyrmark: { watershed: 'Veyrmark Neutral Buffer Valley', custom: 'Sworn Neutrality & Passage Accord', signatureTrade: 'Wool, Cider & Transit Tolls' },
-  lumenhold: { watershed: 'Lumenhold Cathedral Highlands', custom: 'Ecclesiastical Sanctuary & Pilgrim Truce Law', signatureTrade: 'Parchment, Wax & Monastery Grain' },
-  hollow_crown: { watershed: 'Hollow Crown Border Marches', custom: 'Contested Marcher Garrison Law', signatureTrade: 'Quarry Stone & Frontier Livestock' },
-  marcher: { watershed: 'Borderland River Crossings', custom: 'Free-Crossing Toll Custom', signatureTrade: 'Hides, Timber & Waystation Fodder' }
+  garamov_domain: {
+    watershed: 'Night\'s Crown Alpine & Grimwater Basin',
+    custom: 'First Compact Closed-Frontier Law (Eldar Writ Required)',
+    signatureTrade: 'Ironvale Steel, Slate & Highland Timber',
+    localCrises: ['Winter Granary Margin & Convoy Timing', 'Closed-Frontier Pillar & Watchtower Encroachments'],
+    corridorFriction: 'Alpine frost & mountain pass drifts reduce unescorted winter convoys by 24% speed'
+  },
+  valedorn: {
+    watershed: 'Crownlands & Goldmere River Plain',
+    custom: 'Lion Crown Chancery & Electoral Charter Law',
+    signatureTrade: 'Goldmere Grain, Chancery Ink & Wool',
+    localCrises: ['Post-Aldric III Succession Deadlock', 'Goldmere River Grain Speculation & Guild Riots'],
+    corridorFriction: 'Imperial customs patrols & electoral checkpoints delay unsealed envoys'
+  },
+  garam: {
+    watershed: 'Rimegard Northern Taiga & Glacial Fords',
+    custom: 'Imperial Northern Frontier March Law',
+    signatureTrade: 'Furs, Timber & Northern Iron',
+    localCrises: ['Monolith Watch Winter Levy Exhaustion', 'Rimegard Taiga Timber & Sledge-Road Freeze'],
+    corridorFriction: 'Deep northern snowdrifts & frozen ford crossings impose heavy baggage attrition'
+  },
+  avarran: {
+    watershed: 'Falcrest High Escarpment Passes',
+    custom: 'Feudal Pass-Lord Toll & Chivalric Tenure',
+    signatureTrade: 'Warhorses, Plate Steel & Mountain Silver',
+    localCrises: ['Pass-Lord Toll Escalation on Silver Caravans', 'Highland Garrison Forage Shortages'],
+    corridorFriction: 'Narrow rock-cut switchbacks invite ambush & toll seizure'
+  },
+  ashen: {
+    watershed: 'Aurevannis Ashen-Basin & Imperial Highways',
+    custom: 'Ashen Imperial Customs & Legionary Road Law',
+    signatureTrade: 'Smelted Bronze, Silk & Customs Bullion',
+    localCrises: ['Aurevannis Customs Tariff Squeezes', 'Eastern Frontier Legion Supply Requisitions'],
+    corridorFriction: 'Dense imperial customs garrisons inspect every foreign pouch and freight seal'
+  },
+  steppe: {
+    watershed: 'Ordu Tengir Great Grass Sea',
+    custom: 'Khanate Herd-Track & Clan Tribute Law',
+    signatureTrade: 'Steppe Horses, Hides & Salt',
+    localCrises: ['Late-Autumn Pasture Migration Disputes', 'Clan Tribute Raiding on Eastern Salt Roads'],
+    corridorFriction: 'Open steppe exposure & long waterless marches require outrider escort'
+  },
+  ordel: {
+    watershed: 'Tiravel River-Delta & Southern Counting Houses',
+    custom: 'River-Guild Weighbridge & Contract Law',
+    signatureTrade: 'Cloth, Spices & River-Barge Grain',
+    localCrises: ['Five-Channel Delta Barge-Lock Strikes', 'Counting-House Silver Credit Tightening'],
+    corridorFriction: 'Flooded delta channels & weighbridge strikes stall grain barges'
+  },
+  thornwald: {
+    watershed: 'Thornhall Deep-Timber Watershed',
+    custom: 'Forest Barony Blood-Oath & Timber Law',
+    signatureTrade: 'Heartwood Timber, Pitch & Stag Pelts',
+    localCrises: ['Heartwood Logging Charter Feuds', 'Deep-Canopy Poacher & Outlaw Bands'],
+    corridorFriction: 'Dense forest canopy obscures scouting sightlines and slows heavy wagons'
+  },
+  skeld: {
+    watershed: 'Kraken\'s Reach Northern Sea-Lanes',
+    custom: 'Sea-Clan Admiralty & Tidal Harbour Law',
+    signatureTrade: 'Salt-Fish, Whale Oil & Coastal Timber',
+    localCrises: ['Autumn Gale Sea-Lane Disruptions', 'Harbour Admiralty Privateering Letters'],
+    corridorFriction: 'Storm-lashed fjords & tidal straits delay maritime dispatches'
+  },
+  veyrmark: {
+    watershed: 'Veyrmark Neutral Buffer Valley',
+    custom: 'Sworn Neutrality & Passage Accord',
+    signatureTrade: 'Wool, Cider & Transit Tolls',
+    localCrises: ['Belligerent Transit Violation Pressure', 'Borderland Wool Market Depressions'],
+    corridorFriction: 'Strict neutrality cordons inspect armed columns at valley bridges'
+  },
+  lumenhold: {
+    watershed: 'Lumenhold Cathedral Highlands',
+    custom: 'Ecclesiastical Sanctuary & Pilgrim Truce Law',
+    signatureTrade: 'Parchment, Wax & Monastery Grain',
+    localCrises: ['Cathedral Tithe & Monastery Almonry Strain', 'Sanctuary Jurisdiction Clashes with Crown Bailiffs'],
+    corridorFriction: 'Pilgrim road congestion & sanctuary truces restrict military movement'
+  },
+  hollow_crown: {
+    watershed: 'Hollow Crown Border Marches',
+    custom: 'Contested Marcher Garrison Law',
+    signatureTrade: 'Quarry Stone & Frontier Livestock',
+    localCrises: ['Contested Bannerman Fealty Oaths', 'Borderland Livestock Requisition Shortfalls'],
+    corridorFriction: 'Broken border roads & rival scouts threaten isolated couriers'
+  },
+  marcher: {
+    watershed: 'Borderland River Crossings',
+    custom: 'Free-Crossing Toll Custom',
+    signatureTrade: 'Hides, Timber & Waystation Fodder',
+    localCrises: ['Bridge-Toll Charter Disputes', 'Waystation Fodder & Remount Deficits'],
+    corridorFriction: 'Unpaved crossing approaches flood in late autumn rains'
+  }
 });
 
 /**
@@ -1977,7 +2055,9 @@ export function selectSettlementCondition(sim, settlementId) {
     const identity = POLITY_REGIONAL_IDENTITY[settlement.polityId] || {
       watershed: settlement.region || 'Continental Basin',
       custom: 'Regional Charter Law',
-      signatureTrade: (settlement.resources || ['grain']).join(', ')
+      signatureTrade: (settlement.resources || ['grain']).join(', '),
+      localCrises: ['Seasonal Supply Margin', 'Regional Toll Disputes'],
+      corridorFriction: 'Standard 55 km/day courier & convoy transit conditions'
     };
 
     return {
@@ -1995,6 +2075,8 @@ export function selectSettlementCondition(sim, settlementId) {
       watershed: identity.watershed,
       localLaw: identity.custom,
       signatureTrade: identity.signatureTrade,
+      localCrises: identity.localCrises || [],
+      corridorFriction: identity.corridorFriction || '',
       activeCrisesCount: (gov?.activeCrises || []).filter(c => c.status === 'active').length,
       summary
     };

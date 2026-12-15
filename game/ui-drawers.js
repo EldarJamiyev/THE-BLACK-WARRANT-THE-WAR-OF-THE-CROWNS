@@ -1053,6 +1053,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="72h">72h Force (650)</button>
           <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="7d">7d Full Field (800)</button>
           <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="stand_down">Stand Down (200 Cadre)</button>
+          <button type="button" class="cmd-btn" data-action="interdict-supply" data-target="valedorn_city" title="Dispatch Black Banner outriders to sever hostile supply corridors (-220 SM)">Interdict Supply Corridor (220 SM)</button>
         </div>
         <div style="margin-top:8px">
           ${renderDecisionForecastHTML(buildDecisionForecastPreview({
@@ -1087,6 +1088,15 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             ${captivesHeld > 0 ? `
               <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border-hairline)" data-testid="captive-jurisprudence-desk">
                 <strong style="display:block;font-size:11px;color:var(--gold-bright);margin-bottom:6px">Captive Jurisprudence Tribunal (${captivesHeld} Prisoner${captivesHeld === 1 ? '' : 's'} Held)</strong>
+                <div style="margin-bottom:6px">
+                  ${renderDecisionForecastHTML(buildDecisionForecastPreview({
+                    title: 'Captive Jurisprudence Forecast',
+                    requirements: `Eldar Garamov Sovereign Seal · ${captivesHeld} Detained Combatant${captivesHeld === 1 ? '' : 's'}`,
+                    affectedActors: ['Rival Polity Courts', 'Electoral Houses', 'Black Banner Discipline'],
+                    etaDays: 0,
+                    delayedRisk: 'Parole strengthens honourable standing (+Legitimacy/Trust), Ransom replenishes Silver Marks, while Sovereign Law Trial deters raiders but hardens rival vendettas.'
+                  }, sim))}
+                </div>
                 <div class="action-row" style="margin:0;gap:5px;flex-wrap:wrap">
                   <button type="button" class="cmd-btn gold" style="font-size:10.5px;padding:4px 8px" data-action="adjudicate-captives" data-ruling="parole_under_oath">Parole Under Oath (+Honour)</button>
                   <button type="button" class="cmd-btn" style="font-size:10.5px;padding:4px 8px" data-action="adjudicate-captives" data-ruling="ransom">Ransom Under Seal (+SM)</button>
