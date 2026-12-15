@@ -15,6 +15,9 @@ import { CHRONICLE_DRAMATIS_PERSONAE } from '../game/chronicle-book.js';
 import { renderChronicleBookModalHTML } from '../game/ui-book-reader.js';
 import { esc } from '../game/ui-chrome.js';
 import { TacticalBattleEngine } from '../game/tactical-battle.js';
+import { evaluateProposedAIActions, resolveActorAuthority } from '../game/ai-action-validator.js';
+import { RoleplayEngine } from '../game/roleplay-engine.js';
+import { configureGeminiBridge } from '../game/gemini-bridge.js';
 import { TOGRUL_GARAMOV_CANON, TOGRUL_GARAMOV_ID, TOGRUL_GARAMOV_PORTRAIT } from '../game/togrul-garamov-canon.js';
 
 test('Toğrul is one canonical Garamov sibling with the supplied official portrait', () => {
@@ -164,4 +167,118 @@ test('Book source and canon archive expose the same official portrait and consis
   assert.ok(archive.includes(TOGRUL_GARAMOV_PORTRAIT));
   assert.ok(archive.includes('N.ALL_COGNITIVE_NPCS.length===100'));
   assert.ok(archive.includes('originalArtworks===240'));
+});
+
+
+test('Toğrul cognitive identity carries his actual volatile temperament and Eldar-only restraint authority', () => {
+  const sim = new GameSimulation({ seed: 20261218 });
+  const brain = new CognitiveNPCBrain(sim.state);
+  const character = brain.getCharacter(TOGRUL_GARAMOV_ID);
+  const identity = character.cognitiveIdentity;
+
+  assert.equal(identity.violentTemperament.sadism, 96);
+  assert.equal(identity.violentTemperament.cruelty, 96);
+  assert.equal(identity.violentTemperament.courage, 100);
+  assert.equal(identity.violentTemperament.fearlessness, 100);
+  assert.equal(identity.violentTemperament.restraint, 24);
+  assert.equal(identity.violentTemperament.restraintAuthorityId, 'eldar_garamov');
+  assert.match(identity.authorityStance, /Eldar Garamov alone/);
+
+  const insult = brain.evaluateReactionToUtterance(TOGRUL_GARAMOV_ID, 'You are a coward. Kneel.', {
+    stanceId: 'sovereign_law',
+    currentDay: 1
+  });
+  assert.equal(insult.intent, 'disrespect');
+  assert.ok(insult.deltas.trust <= -8);
+  assert.ok(insult.deltas.standing <= -6);
+  assert.ok(insult.deltas.resentment >= 9);
+  assert.match(insult.reactionNote, /volatile aggression/i);
+
+  const threat = brain.evaluateReactionToUtterance(TOGRUL_GARAMOV_ID, 'I will execute you if you disobey.', {
+    stanceId: 'sovereign_law',
+    currentDay: 1
+  });
+  assert.equal(threat.intent, 'threat');
+  assert.ok(threat.deltas.trust <= -5);
+  assert.ok(threat.deltas.deterrence <= 1);
+  assert.ok(threat.deltas.resentment >= 7);
+  assert.match(threat.reactionNote, /difficult to intimidate/i);
+});
+
+test('Toğrul has no command or ratification authority, even when a caller requests adviser mode', () => {
+  const sim = new GameSimulation({ seed: 20261219 });
+  const stringAuthority = resolveActorAuthority(sim, TOGRUL_GARAMOV_ID);
+  const objectAuthority = resolveActorAuthority(sim, {
+    actorId: TOGRUL_GARAMOV_ID,
+    actorPolityId: 'garamov_domain',
+    recommendOnly: true
+  });
+
+  for (const authority of [stringAuthority, objectAuthority]) {
+    assert.equal(authority.valid, true);
+    assert.equal(authority.authorityLevel, 'personal_champion');
+    assert.equal(authority.recommendOnly, false);
+  }
+
+  const beforeMusterStage = sim.state.logistics.blackBanner.musterStage;
+  const evaluation = evaluateProposedAIActions(sim, [
+    { command: 'MUSTER_BANNER', params: { tier: '7d' } }
+  ], {
+    actorId: TOGRUL_GARAMOV_ID,
+    actorPolityId: 'garamov_domain',
+    recommendOnly: true
+  });
+
+  assert.equal(evaluation.pendingConfirmation.length, 0);
+  assert.equal(evaluation.recommendations.length, 0);
+  assert.equal(evaluation.rejected.length, 1);
+  assert.equal(evaluation.rejected[0].actorId, TOGRUL_GARAMOV_ID);
+  assert.equal(evaluation.rejected[0].authorized, false);
+  assert.equal(evaluation.rejected[0].canPlayerConfirm, false);
+  assert.equal(evaluation.rejected[0].isRecommendation, false);
+  assert.equal(sim.state.logistics.blackBanner.musterStage, beforeMusterStage);
+
+  const eldarAuthority = resolveActorAuthority(sim, {
+    actorId: 'eldar_garamov',
+    actorPolityId: 'garamov_domain'
+  });
+  assert.equal(eldarAuthority.authorityLevel, 'player_sovereign');
+});
+
+test('offline parley turns Toğrul insults and threats into persistent directed relationship changes without breaking loyalty', async () => {
+  configureGeminiBridge({ mode: 'offline_local', endpointUrl: null });
+  const sim = new GameSimulation({ seed: 20261220 });
+  const roleplay = new RoleplayEngine(sim);
+  const before = getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov');
+
+  const insult = await roleplay.submitPlayerMessage(
+    TOGRUL_GARAMOV_ID,
+    'You are a coward. Kneel.'
+  );
+  const afterInsult = getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov');
+
+  assert.equal(insult.mode, 'OFFLINE_FALLBACK');
+  assert.equal(insult.reactionIntent, 'disrespect');
+  assert.match(insult.reply, /I heard you, brother/i);
+  assert.ok(afterInsult.trust < before.trust);
+  assert.ok(afterInsult.resentment > before.resentment);
+  assert.equal(afterInsult.loyalty, 100);
+  assert.ok(
+    sim.state.npcMemories[TOGRUL_GARAMOV_ID].conversationThread.unresolvedGrievances
+      .some(item => /open disrespect/i.test(item.note)),
+    'Insult must be retained in Toğrul’s persistent conversation grievance record'
+  );
+
+  const threat = await roleplay.submitPlayerMessage(
+    TOGRUL_GARAMOV_ID,
+    'I will execute you if you disobey.'
+  );
+  const afterThreat = getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov');
+
+  assert.equal(threat.mode, 'OFFLINE_FALLBACK');
+  assert.equal(threat.reactionIntent, 'threat');
+  assert.match(threat.reply, /Threats do not make me step back, brother/i);
+  assert.ok(afterThreat.trust < afterInsult.trust);
+  assert.ok(afterThreat.resentment > afterInsult.resentment);
+  assert.equal(afterThreat.loyalty, 100);
 });
