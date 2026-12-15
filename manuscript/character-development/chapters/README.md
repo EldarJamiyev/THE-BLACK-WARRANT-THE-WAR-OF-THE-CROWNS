@@ -1,52 +1,59 @@
 # Character Development Chapters
 
-Extended, canon-bounded viewpoint manuscripts for the principal political, military, and institutional figures of **The Black Warrant: The War of the Crowns**.
+Extended, canon-bounded viewpoint manuscripts for the principal political, military, household and institutional figures of **The Black Warrant: The War of the Crowns**.
 
 ## Saved-file completion register
 
-A chapter is counted as complete only when its current file exists on `main` and exceeds 10,000 whitespace-delimited words. Counts below are recalculated from the current UTF-8 Markdown files fetched from GitHub.
+A chapter is registered as complete only when its current file exists on main, exceeds the existing **10,001 whitespace-delimited word minimum**, includes a single controlling third-person-limited viewpoint, chronology and continuity metadata, and has been checked against the authoritative canon. The register uses the linked four-column form consumed by scripts/validate-character-chapters.mjs.
 
-| Chapter | Viewpoint | Words | Status |
+| Character / viewpoint | Controlling viewpoint | Saved words | Status |
 |---|---|---:|---|
-| [THE ROSE AGAINST THE BLACK STONE](./01-aliya-the-rose-against-the-black-stone.md) | Aliya Jamiyeva | 10,029 | complete |
-| [THE KEEPER OF THE REGISTER](./02-serella-the-keeper-of-the-register.md) | Serella Garamov | 13,235 | complete |
-| [THE WEIGHT OF THE BLACK STONE](./03-eldar-the-weight-of-the-black-stone.md) | Eldar Garamov | 15,591 | complete |
-| [THE PRICE OF A SECRET](./04-cassian-the-price-of-a-secret.md) | Cassian Garamov | 15,724 | complete |
-| [THE MEASURE OF WHAT REMAINS](./04-eldar-the-measure-of-what-remains.md) | Eldar Garamov | 11,433 | complete |
-| [THE SILVER BETWEEN US](./05-cassian-the-silver-between-us.md) | Cassian Garamov | 10,081 | complete |
-| [THE LION UNDER THE CROWN](./06-isolde-the-lion-under-the-crown.md) | Isolde Valemont | 10,092 | complete |
-| [THE FALCON AT THE FINAL SWITCHBACK](./07-caelia-the-falcon-at-the-final-switchback.md) | Caelia Varden | 10,049 | complete |
-| [THE DEBT OF SILENCE](./08-severic-the-debt-of-silence.md) | Severic Nhal | 10,102 | complete |
-| [THE COST OF KNOWING](./09-odran-voss-the-cost-of-knowing.md) | Odran Voss | 10,500 | complete |
-| [Aliya Jamiyeva — The Authority of Her Own Name](./10-aliya-the-authority-of-her-own-name.md) | Aliya Jamiyeva | 12,371 | complete |
-| [THE HUMAN MEASURE](./11-lucien-veyne-the-human-measure.md) | Lucien Veyne | 10,501 | complete |
-| [THE IRON WEIGHT OF ORDER](./12-darius-varkhan-the-iron-weight-of-order.md) | Darius Varkhan | 21,415 | complete |
-| [THE OATH THAT MUST THINK](./13-cedric-ravenshield-the-oath-that-must-think.md) | Cedric Ravenshield | 12,057 | complete |
-| [THE DISTANCE BETWEEN CHARGE AND DUTY](./14-kael-draven-the-distance-between-charge-and-duty.md) | Kael Draven | 10,258 | complete |
-| [THE MEMORY THAT MUST SERVE](./15-aldwin-crowe-the-memory-that-must-serve.md) | Aldwin Crowe | 11,397 | complete |
-| [THE HONEST WEIGHT OF IRON](./16-hadrik-stonehand-the-honest-weight-of-iron.md) | Hadrik Stonehand | 11,452 | complete |
-| [THE CROWN AND THE WATCH](./17-king-rovan-iii-the-crown-and-the-watch.md) | King Rovan III | 11,411 | complete |
-| [THE MEASURE OF CENTRAL ORDER](./18-roderic-vael-the-measure-of-central-order.md) | Duke Roderic Vael | 17,078 | complete |
+| [01 — Aliya Jamiyeva](./01-aliya-the-rose-against-the-black-stone.md) | Aliya Jamiyeva | 10,029 | complete |
+| [02 — Serella Garamov](./02-serella-the-keeper-of-the-register.md) | Serella Garamov | 13,788 | complete |
+| [03 — Eldar Garamov — The Weight of the Black Stone](./03-eldar-the-weight-of-the-black-stone.md) | Eldar Garamov | 16,086 | complete |
+| [04A — Cassian Garamov — The Price of a Secret](./04-cassian-the-price-of-a-secret.md) | Cassian Garamov | 15,724 | complete |
+| [04B — Eldar Garamov — The Measure of What Remains](./04-eldar-the-measure-of-what-remains.md) | Eldar Garamov | 11,433 | complete |
+| [05 — Cassian Garamov — The Silver Between Us](./05-cassian-the-silver-between-us.md) | Cassian Garamov | 10,503 | complete |
+| [06 — Queen Isolde Valemont](./06-isolde-the-lion-under-the-crown.md) | Queen Isolde Valemont | 10,558 | complete |
+| [07 — Caelia Varden](./07-caelia-the-falcon-at-the-final-switchback.md) | Caelia Varden | 10,526 | complete |
+| [08 — Severic Nhal](./08-severic-the-debt-of-silence.md) | Severic Nhal | 10,513 | complete |
+| [09 — Odran Voss](./09-odran-voss-the-cost-of-knowing.md) | Odran Voss | 10,872 | complete |
+| [10 — Aliya Jamiyeva — The Authority of Her Own Name](./10-aliya-the-authority-of-her-own-name.md) | Aliya Jamiyeva | 12,851 | complete |
+| [11 — Lucien Veyne](./11-lucien-veyne-the-human-measure.md) | Lucien Veyne | 10,888 | complete |
+| [12 — Emperor Darius Varkhan](./12-darius-varkhan-the-iron-weight-of-order.md) | Emperor Darius Varkhan | 21,916 | complete |
+| [13 — Cedric Ravenshield](./13-cedric-ravenshield-the-oath-that-must-think.md) | Cedric Ravenshield | 12,458 | complete |
+| [14 — Kael Draven](./14-kael-draven-the-distance-between-charge-and-duty.md) | Kael Draven | 10,703 | complete |
+| [15 — Aldwin Crowe](./15-aldwin-crowe-the-memory-that-must-serve.md) | Aldwin Crowe | 14,279 | complete |
+| [16 — Hadrik Stonehand](./16-hadrik-stonehand-the-honest-weight-of-iron.md) | Hadrik Stonehand | 16,379 | complete |
+| [17 — King Rovan III](./17-king-rovan-iii-the-crown-and-the-watch.md) | King Rovan III | 17,313 | complete |
+| [18 — Duke Roderic Vael — The Measure of Central Order](./18-roderic-vael-the-measure-of-central-order.md) | Duke Roderic Vael | 17,579 | complete |
 
-**Latest audit:** 19/19 chapters meet the 10,001-word minimum; 0 are below threshold; 0 are missing. Total saved words across all 19 verified character chapters: 234,776.
+**Current register total:** 19/19 files meet the 10,001-word minimum; **254,398** whitespace-delimited words across the 19 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 ## Canon and editorial controls
 
-- Preserve `ELDAR_GARAMOV_CANON.md`, the character arc bible, relationship matrix and established manuscript chronology.
-- Keep every chapter in a distinct third-person limited viewpoint. Characters may observe conduct and read reports, but may not know another person's private thoughts without evidence.
+- Preserve ELDAR_GARAMOV_CANON.md, the character arc bible, relationship matrix, political registry, authoritative chronology and established manuscript boundaries.
+- Keep every chapter in a distinct third-person-limited viewpoint. Characters may observe conduct and read reports, but may not know another person's private thoughts without evidence.
 - No supernatural or magical explanations. The setting and its people remain grounded and mortal.
+- Eldar remains the singular peak-human standard. Do not weaken his honour, ability, courage, judgement, discipline or resolve to manufacture tension.
 - Aliya Jamiyeva's civil Regency Writ remains distinct from Cedric Ravenshield's military continuity authority.
 - The Black Banner is finite. Its founding body comprised approximately six hundred experienced volunteers; its later sworn strength is one thousand. Neither number means all members are simultaneously available for every duty.
 - Preserve Greybridge: Kael Draven proposed pursuit; Eldar declined it in favour of protecting the crossing. Do not recast the professional disagreement as betrayal or invent another outcome.
 - Hadrik Stonehand's established commissions include Eldar's practice swords, Nightfall and Eldar's armour. Do not invent specifications, hidden makers or new artefacts. The Thorgar reference remains unresolved.
 - King Rovan III respects the Garamov Compact and carries the established northern duties of the levies and the Monolith watch. Do not invent a new treaty, troop transfer or joint command.
-- Aldwin Crowe's founding recruitment and annals role is distinct from Cedric's military command. The Lost Brotherhood remains separate from the Black Banner.
-- Preserve unresolved intelligence, political and relationship questions. Do not turn hypotheses, inferences or incomplete sources into confirmed facts.
+- Aldwin Crowe's founding recruitment and annals role is distinct from Cedric's military command. The Lost Brotherhood remains a separate institution.
+- Preserve the exact Campaign Day 1 · Late Autumn · 06:00 knowledge horizon. Only characters physically in Valedorn have direct confirmation of King Aldric III's death at that point; all other locations await physical couriers.
+- Preserve Cassian's confidential-inquiry gate: initial secret holders are only Cassian and Severic; Eldar, Aliya, Serella, Odran and others do not gain the protected debt dossier without the verified evidence, confession or formal exposure paths specified in the runtime contract.
+- Do not assign unsupported betrayal to Aliya, Serella, Cedric, Lucien or sworn Black Banner members. Do not turn hypotheses, inferences or incomplete sources into confirmed facts.
+
+## Editorial interpretation
+
+A word-count pass is a structural gate, not a literary-quality certificate. Every chapter still requires scene-level review for interiority, agency, distinct voice, relationship change, moral pressure, material consequences and continuity. The 99-character registry is the population baseline; it does not imply that all 99 have equal manuscript coverage or completed viewpoint arcs.
 
 ## Maerwynn Solmere continuity note
 
-Maerwynn Solmere appeared in the earlier comparison list, but the checked character canon and character-development references did not establish a sufficiently grounded identity, biography, role or relationship arc for a canonical 10,000-word viewpoint chapter. No invented Maerwynn chapter is registered. Duke Roderic Vael is included as a canon-backed political-centralisation counterpart; he is an editorial substitute for the missing canon evidence, not an alias or equivalent identity for Maerwynn.
+Maerwynn Solmere remains a canon-backed claimant with an archival and elder-line argument, but the checked character-development references do not yet support an invented private biography or a complete viewpoint chapter. No new personal history, family tie, office, secret or outcome is created by this expansion.
 
 ## Counting method
 
-Counts use whitespace-separated tokens in the fetched Markdown files, including headings and front matter. This is a consistent repository progress measure, not a substitute for literary review.
+Counts use whitespace-separated tokens in the current Markdown files, including headings and front matter. This is the validator's structural measure and is not a substitute for literary review.

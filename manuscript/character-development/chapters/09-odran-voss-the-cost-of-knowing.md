@@ -701,3 +701,50 @@ When he left the room, the file remained on the shelf. Its two covers were visib
 Odran closed the door and went to meet the next question.
 
 He knew that the work would not end. He did not need it to end. He needed it to remain honest.
+
+ 
+## XIX. The hour when no one asked for a conclusion
+
+Lucien found Odran in the courtyard after the last report had been placed in its file.
+
+Odran was not carrying a document. He stood beside the water trough, watching a groom lift a bucket and pour it slowly so that the water did not spill over the rim.
+
+"You are not working," Lucien said.
+
+"I am looking."
+
+"That is usually where your work begins."
+
+"Not always."
+
+Lucien rested one hand on the stone rail. For a while they watched the yard. A horse shifted, shook its mane and moved away from the trough. The groom refilled the bucket.
+
+"Do you ever walk without measuring the distance?" Lucien asked.
+
+Odran turned his head. "Do you ever look at a road without imagining where it could lead?"
+
+"Rarely."
+
+"Then we are both poor companions for an afternoon."
+
+Lucien laughed. The answer had been dry enough to be kind.
+
+He asked whether Odran had eaten. Odran said he had. Lucien did not ask what the report had contained. The report was not theirs to discuss merely because they both worked near its subject.
+
+They spoke instead about the cold and the way the yard changed when the wind came through the gate. Lucien complained about a chair in the council room that made a person feel as though they were being interviewed by the furniture. Odran said that the chair was at least honest about its purpose.
+
+For a few minutes, they were not the strategist and the intelligence master. They were two men who had completed their immediate work and had not yet been summoned to the next task.
+
+A servant called Odran's name from the doorway. He turned, then paused.
+
+"Thank you," he said.
+
+"For what?"
+
+"For not asking."
+
+Lucien understood. He did not ask again.
+
+Odran went inside. Lucien remained by the rail a little longer. He had not learned anything about the report. He had learned that friendship could sometimes mean refusing to turn another person's silence into an opportunity.
+
+When he returned to his papers, he left a blank space beneath the next estimate. There was no need to fill it with a conclusion before the missing information arrived.

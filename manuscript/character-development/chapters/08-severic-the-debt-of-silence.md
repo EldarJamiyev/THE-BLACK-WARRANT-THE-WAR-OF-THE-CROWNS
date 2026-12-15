@@ -882,6 +882,49 @@ The lamps were extinguished.
 
 ---
 
+
+ 
+## XXVI. The account that did not belong to him
+
+A junior clerk had placed the correspondence in the wrong folder.
+
+Severic noticed because the wax colour did not match the category. He did not immediately call the clerk back. He read the outside notation first, then the receipt entry, then the copy attached to the folder. The error was ordinary. The paper concerned a lawful commercial dispute, not the political account with which it had been grouped.
+
+He could have left it. The mistake might have made the clerk appear more careless and the office more dependent on his intervention. Instead, he moved the sheet to the correct folder and left a note explaining the classification.
+
+When the clerk returned, Severic handed him the receipt.
+
+"You filed this under the wrong heading."
+
+The clerk went pale.
+
+"Why?"
+
+"I thought it was part of the same account."
+
+"That is an explanation. It is not a correction."
+
+The clerk looked at the note. "I will move it."
+
+"It has been moved."
+
+The clerk hesitated, then thanked him. Severic did not answer.
+
+The exchange left him with an irritation he could not place. He had not gained leverage. He had not learned anything useful about the clerk's loyalties. He had not even been required to threaten a consequence. A small error had been corrected, and the office had continued.
+
+He sat alone after the clerk left. There was a moment when he considered whether the note should be destroyed. It might be useful later to demonstrate that a clerk had made a mistake. The thought came naturally. That was precisely what made him pause.
+
+A record could be preserved for its proper purpose or retained as a weapon. The paper was not changed by the intention of the person keeping it. The person was changed by the habit of treating every correction as future leverage.
+
+Severic placed the note in the ordinary administrative file, where it belonged. It would not become a secret account.
+
+He returned to the correspondence from Lady Mirena Vaust. Her questions remained inconvenient. Her methods remained lawful. He did not have to like either fact to recognise that she was not a person he could reduce to a single dependency.
+
+The next decision would concern the matter before him, not the clerk's mistake.
+
+For a moment, the office contained nothing he could use against anyone. Severic found the emptiness unpleasant. He did not know what to do with it.
+
+
 ## Continuity note
 
 Severic remains an Ashen High Inquisitor and Veiled Agent. His authority and operational access do not establish command of the whole Veiled Court or knowledge of its upper hierarchy and direct patrons. His goal remains to keep noble houses indebted and divided through compartmentalised leverage while preserving his freedom of action and avoiding traceable seals. His established rivals remain Lady Mirena Vaust and Master Odran Voss; his professional opposition to Albrecht Silvermint remains lawful banking versus shadow credit. His established leverage over Cassian Garamov remains tied to Upper Keep promissory notes and unsigned communications. The chapter does not resolve the Cassian inquiry, expose the upper Court, establish a direct patron, invent a family history or make Severic responsible for every Valedorn event.

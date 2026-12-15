@@ -49,3 +49,18 @@ The following notes consolidate what the completed viewpoint chapters demonstrat
 - Isolde can use ceremony without every line becoming a proclamation. In private, the woman beneath the office remains present without losing her ambition.
 - Caelia's sternness is grounded in responsibility and route knowledge, not generic hostility. Her professional rivalry is not automatically personal hatred.
 - Severic's threat comes from exact, coercive procedure and the way he reads incentives; do not write him as an omniscient narrator for an organisation whose upper structure is deliberately opaque.
+
+
+## Additional dialogue differentiation and scene acceptance
+
+The expanded journey work uses different scene engines so that the ensemble does not collapse into one professional register. Eldar's scenes are built around decisive judgement and the human weight of sovereign choices; Aliya's around clear civil advocacy and private agency; Serella's around memory, kinship and the burden of authenticated records; Cassian's around social fluency, humour and the cost of rationalisation; Cedric's around operational clarity and care for finite people; Kael's around initiative and disciplined reassessment; Aldwin's around institutional memory; Hadrik's around concrete sensory inspection and craft; Rovan's around practical royal responsibility; Isolde's around ceremony, legitimacy and private uncertainty; Darius's around administrative power and its consequences; Roderic's around doctrine and constitutional limits; Odran's around provenance; Lucien's around sequence and assumptions; Severic's around precise coercive language; Caelia's around routes, passage and wounded-care obligations.
+
+A future dialogue scene passes only when:
+1. the speaker wants something specific beyond explaining lore;
+2. the listener can plausibly know the information;
+3. at least one relationship, decision, boundary, promise or understanding changes;
+4. a speaker's cadence and attention are distinguishable without catchphrases;
+5. the scene leaves a trace that can be remembered or intentionally forgotten;
+6. no narrator's private knowledge is silently granted to another character.
+
+Do not make every character deliver polished maxims, request an audit or end with an abstract reflection. Use interruption, humour, impatience, evasive answers, affection, silence, embarrassment and ordinary disagreement where appropriate to the established person and context. This is a craft direction, not permission to invent new canon facts.

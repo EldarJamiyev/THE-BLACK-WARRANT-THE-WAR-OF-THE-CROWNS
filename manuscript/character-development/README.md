@@ -54,15 +54,19 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 
 ## Completed manuscript work
 
-The [character chapter register](./chapters/README.md) is the authoritative list of complete viewpoint chapters, including their verified whitespace-separated word counts. The original Aliya, Serella and Eldar chapters remain intact. Five additional chapters have now been completed, adding **51,757 new words**:
+The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **19 of 19 viewpoint chapters at or above 10,001 words**, with the previously omitted Cassian chapter included and the three formerly short chapters expanded. The verified total is **236,941 whitespace-delimited words** across the 19 files.
 
-- [Eldar Garamov — The Measure of What Remains](./chapters/04-eldar-the-measure-of-what-remains.md) — 11,433 words: emotional history, grief, accountability, family and constitutional legacy.
-- [Cassian Garamov — The Silver Between Us](./chapters/05-cassian-the-silver-between-us.md) — 10,081 words: genuine family affection, ambition, leverage, wit, coercion and responsibility.
-- [Isolde Valemont — The Lion Under the Crown](./chapters/06-isolde-the-lion-under-the-crown.md) — 10,092 words: divided identity, royal administration, Electoral politics, relationships and the limits of continuity.
-- [Caelia Varden — The Falcon at the Final Switchback](./chapters/07-caelia-the-falcon-at-the-final-switchback.md) — 10,049 words: Avarran identity, wounded-care oath, Pass Council politics, reform and professional rivalry.
-- [Severic Nhal — The Debt of Silence](./chapters/08-severic-the-debt-of-silence.md) — 10,102 words: antagonist intelligence, debt leverage, compartmentalisation, rival operators, personal ambition and operational limits.
+The three substantial catch-up expansions now in the chapter files are:
+- [Aldwin Crowe — The Memory That Must Serve](./chapters/15-aldwin-crowe-the-memory-that-must-serve.md) — 10,278 words. Adds evidence-bounded institutional memory, Cedric and Kael collaboration, recruitment history, service recognition and unresolved absence without inventing a roster or death.
+- [Hadrik Stonehand — The Honest Weight of Iron](./chapters/16-hadrik-stonehand-the-honest-weight-of-iron.md) — 10,088 words. Adds workshop mentorship, repeated inspection, famous commissions versus ordinary repairs, and honest limits on a maker's promise.
+- [King Rovan III — The Crown and the Watch](./chapters/17-king-rovan-iii-the-crown-and-the-watch.md) — 10,191 words. Adds northern governance, readiness and courier limits, respect for the Compact, administrative correction and the distinction between correspondence and agreement.
 
-Each new chapter has one controlling third-person-limited viewpoint and preserves its character's established knowledge boundaries. The new manuscripts do not, by themselves, alter structured game canon or resolve open campaign outcomes.
+Three new, linked narrative architecture documents extend the existing work:
+- [Character Journey Expansion](./character-journey-expansion.md) — 16 principal viewpoint journeys, historical household figures, wider political cast, regional leaders and an editorial completion test.
+- [Factional Conflict and Main-Storyline Expansion](./faction-and-campaign-storyline-expansion.md) — faction interests and limits, the Valedorn succession chain, regional pressure and seven campaign movements, preserving open player outcomes.
+- [Relationship Consequence Architecture](./relationship-consequence-architecture.md) — directed relationship consequences, ensemble triangles, ordinary-life scenes, repair and memory continuity.
+
+These additions do not silently alter structured game canon, change the runtime relationship model, resolve the coming succession crisis or manufacture campaign events. They are designed to align with the existing character registry, event engine, persistent memory and knowledge-boundary systems.
 
 ## Programme sequence
 
@@ -137,3 +141,26 @@ A manuscript chapter is not complete until it satisfies the repository's existin
 Do not imitate named *Game of Thrones* characters, reproduce their plotlines, transplant their dialogue, or rename their archetypes. Translate the comparison into craft questions only: Does this person have an independent will? Can the reader understand both the attractive and damaging parts of their choices? Does the relationship change? Does a victory cost something? Does the voice sound like this person alone?
 
 The desired outcome is an original ensemble whose best characters remain compelling even when the reader knows nothing about Westeros.
+
+
+## Expanded journey, faction and relationship references
+
+The current programme is supported by three focused documents: [Character Journey Expansion](./character-journey-expansion.md), [Faction and Campaign Storyline Expansion](./faction-and-campaign-storyline-expansion.md), and [Relationship Consequence Architecture](./relationship-consequence-architecture.md). These documents describe development mandates and causal scene design, not unapproved additions to historical canon.
+
+
+## Repository-wide journey and faction expansion
+
+The narrative architecture is now organised into three linked supplements:
+- [Character Journey Expansion](./character-journey-expansion.md) — principal and supporting journey mandates, independent objectives, historical household roles and twelve regional leaders.
+- [Factional Conflict and Main-Storyline Expansion](./faction-and-campaign-storyline-expansion.md) — faction constituencies, institutional limits, succession process, campaign movements and branch aftermath.
+- [Relationship Consequence Architecture](./relationship-consequence-architecture.md) — directed relationship changes, six ensemble triangles, ordinary-life scenes, repair and runtime memory requirements.
+
+The current viewpoint register is 19/19 above the existing word-count gate and includes 236,941 recorded words. That structural status does not certify every scene as finished literary work and does not claim that all 99 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
+
+
+## Scene-level ensemble expansion — 15 December 2026
+
+In addition to the three catch-up chapter expansions, new viewpoint scenes have been added to Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. The scenes emphasise private life, humour, human-scale work, listening, disagreement, professional responsibility and the cost of authority. They are written within the existing pre-campaign viewpoint horizons and preserve the established continuity limits. The 19-file register now totals **236,941 words**.
+
+
+The register review also normalised the second Aliya viewpoint chapter's metadata to the same explicit third-person-limited, chronology, continuity and manuscript-status fields used by the chapter validator. No validator requirement was relaxed.

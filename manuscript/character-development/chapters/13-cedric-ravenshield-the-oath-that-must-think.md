@@ -1083,3 +1083,52 @@ The work remained.
 That was not a failure of the oath.
 
 It was the reason the oath had to be kept.
+
+ 
+## XXXV. The room after the muster
+
+Cedric found Aldwin in the equipment room with the last training register open.
+
+The exercise had ended. The men had returned their equipment, and the order of the next watch had been confirmed. One junior officer had asked to be removed from the next field rotation because the recovery interval had not been completed. The request was lawful. It also left the roster narrower than the first summary had suggested.
+
+Cedric had approved the change.
+
+Aldwin looked at the register. "The number is smaller."
+
+"The number is honest."
+
+"Some will call it a weakness."
+
+"Some already have."
+
+Aldwin closed the book. "And what will you tell them?"
+
+"That a man who has not recovered is not a reserve. He is a responsibility."
+
+Aldwin nodded. He had heard the phrase before, but Cedric did not deliver it as a maxim. He looked tired. His attention had been on the roster for most of the day, and he had spent the last hour answering questions from officers who wanted to know whether the next exercise would be delayed.
+
+"Do you ever wish," Aldwin asked, "that the Banner could simply be a thousand people who always said yes?"
+
+Cedric gave a brief laugh. "That would be a poor thousand."
+
+"Why?"
+
+"Because the first time the order was wrong, none of them would tell us."
+
+Aldwin leaned against the table. "The founders argued."
+
+"They were allowed to. The oath did not remove their judgement."
+
+"And the present members?"
+
+"Must be allowed to understand what they have sworn. Otherwise we are asking for obedience without explaining the duty."
+
+Aldwin looked toward the doorway. "There will be a time when you are not the person who signs the order."
+
+Cedric did not answer immediately. The possibility was not new, but he did not enjoy discussing it as though a handover were simply another form to complete.
+
+"Then someone else must know why the order is written as it is," he said. "Not only which words to copy."
+
+Aldwin returned the register to its shelf. He had no need to praise Cedric for the answer. The work of making an institution understandable was already visible in the corrected roster.
+
+They left the room together. The muster had become smaller. The Banner had not become less disciplined. It had become more honest about what it could ask of the people who served.

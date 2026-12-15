@@ -824,3 +824,58 @@ He could arrange the sequence. He could make a comparison. He could warn that a 
 His work had never truly been about making the future obey a page.
 
 It was about making the next decision more honest for the people who would have to live with it.
+
+ 
+## XXIX. The meal that did not become a model
+
+A junior adviser brought Lucien a forecast during the late meal.
+
+Lucien read the first page, then folded it and placed it beside his plate.
+
+"Is there a problem?" the adviser asked.
+
+"Several."
+
+"Should I return with a corrected estimate?"
+
+"After you have eaten."
+
+The adviser looked at him as though he had been asked to postpone the work indefinitely.
+
+Lucien moved the bread toward him. "The forecast will not become more accurate because you stand beside it."
+
+The young man sat. He was anxious to make a good impression and kept looking toward the folded pages. Lucien recognised the habit. He had once believed that a person who could answer immediately must have understood the problem most completely. Time had corrected that assumption.
+
+The adviser asked what Lucien had found wrong.
+
+"The arithmetic is sound. One of the delivery assumptions is not supported by the route report."
+
+"Could we use the previous route?"
+
+"Possibly. We do not know whether it remains available under the current weather."
+
+"Then should we wait?"
+
+"We should ask the people who inspected it."
+
+The adviser looked disappointed. "I thought you would decide."
+
+"I can recommend. I cannot make a road passable by choosing a number."
+
+The answer was not severe. Lucien broke the bread and offered him another piece. The adviser accepted.
+
+They ate for a while without discussing the forecast. The young man spoke about the difficulty of remembering which office used which form. Lucien asked whether he had made a list. He had. Lucien suggested that he keep it, but add the reason for each difference rather than only the title of the form.
+
+"Will that make it easier?" the adviser asked.
+
+"It will make it easier to understand when the form changes."
+
+The adviser smiled. "You make everything sound like a lesson."
+
+"I am afraid that is a professional hazard."
+
+Lucien unfolded the forecast after the meal. Together they marked the unsupported assumption and prepared a request for the route office. He did not rewrite the numbers. He wrote the question that the numbers could not answer.
+
+The adviser left with a smaller task and a better understanding of why it mattered.
+
+Lucien returned to the table. The forecast was still incomplete. The meal had not been wasted.

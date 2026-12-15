@@ -216,3 +216,12 @@ With the completion of **Chapter 04 (`manuscript/character-development/chapters/
 ### Synchronized Guardrails for Eldar Garamov & Severic Nhal
 - **Eldar Garamov (`ELDAR_GARAMOV_CANON.md` + `docs/ELDAR_GARAMOV_POLITICAL_LEGACY.md`):** Eldar's peak-human `100/100` judgement is **never** compromised by failing to detect Cassian's secret on Day 1; rather, refusing to run a paranoid spy network against his own kin—and honouring his mother's dying charge to treat Cassian as a kinsman rather than a prisoner—explains cleanly why Eldar awaits **Odran Voss's** corroborated two-source evidence before accusing blood kin.
 - **Master Severic Nhal:** Remains strictly bounded as a smooth, compartmentalized Valedorn commercial-intelligence operator. Never reveal uninvented upper Veiled Court masters, never add extra Blackthorne spies, and never permit Severic to disclose `4,200 SM` unprompted before Eldar holds verified debt-ledger proof or confronts him directly.
+
+
+## Repository-wide Character Journey Expansion — 15 December 2026
+
+The principal arc bible is now paired with [the Character Journey Expansion](../manuscript/character-development/character-journey-expansion.md). That document extends scene mandates to the existing viewpoint cast, historical household figures, the wider political cast and all twelve regional leaders. It expressly distinguishes the 99-character runtime population baseline from manuscript-complete viewpoint coverage.
+
+All new journey work follows the shared progression: public function → private need → independent objective → contradiction under pressure → relationship consequence → remembered aftermath. Proposed development remains proposed until the scene is written and source-reconciled.
+
+**Execution update:** the previously under-threshold Aldwin Crowe, Hadrik Stonehand and King Rovan III viewpoint chapters have been expanded beyond the existing 10,001-word structural gate. Their new scenes focus on institutional memory, craft responsibility, northern governance and distinct human interactions without creating unsupported biographies, treaties, rosters or campaign outcomes. The corrected chapter register now includes the previously omitted Cassian viewpoint file and is the validator-facing source of truth.

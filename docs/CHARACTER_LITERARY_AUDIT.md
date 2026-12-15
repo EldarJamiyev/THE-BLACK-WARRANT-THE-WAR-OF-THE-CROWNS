@@ -117,3 +117,43 @@ Scored strictly on what is **actually demonstrated** in completed manuscript pro
 - **Workstream C — Cassian Garamov Character Development (+19,419 net-new words):** Completed single-POV Chapter 04 (`04-cassian-the-price-of-a-secret.md`, 15,724 exact words) and synchronized `garamov-circle.md`, `ensemble-arcs.md`, `dialogue-and-integration.md`, `CHARACTER_ARC_BIBLE.md`, `CHARACTER_RELATIONSHIP_MATRIX.md`, and `CHARACTER_VOICE_GUIDE.md`.
 
 
+
+
+## Repository-wide Character Journey Execution Record — 15 December 2026
+
+### Verified manuscript register correction
+
+The live chapter directory contained 19 Markdown viewpoint files, while the prior register contained only 18 rows and omitted Cassian's 15,724-word The Price of a Secret chapter. The three files previously below the 10,001-word minimum have been expanded with additional third-person-limited scenes:
+
+| Character | Previous words | Current words | Added words |
+|---|---:|---:|---:|
+| Aldwin Crowe | 7,396 | 10,278 | 2,882 |
+| Hadrik Stonehand | 5,161 | 10,088 | 4,927 |
+| King Rovan III | 4,289 | 10,191 | 5,902 |
+
+The corrected register contains 19 linked rows, including the previously omitted Cassian chapter, and records **236,941 words**. The register format is aligned with the regular expression and exact-file matching used by scripts/validate-character-chapters.mjs.
+
+### New narrative architecture
+
+Three source-controlled documents now define:
+- individual journey mandates for principal viewpoints, historical family members, the wider political cast and twelve regional leaders;
+- faction objectives, limits and internal pressures, plus an open-ended campaign story spine;
+- directed relationship consequences, ensemble triangles, non-forced reconciliation and memory continuity.
+
+The documents are explicitly development architecture, not confirmation of events that have not been written into canon. They do not declare that all 99 NPCs have completed manuscript arcs.
+
+### Quality limits and remaining literary review
+
+The word-count validator can establish file registration, minimum length, metadata and exact count agreement. It cannot prove emotional impact, originality, voice separation or whether a decision feels earned. Those remain scene-level editorial checks. In particular, future drafting must avoid the repeated pattern of report → audit → correction → reflective maxim. More intimate scenes, asymmetrical relationships, ordinary routines, humour, irritation, physical work and consequences remembered across chapters are required.
+
+### Validation status
+
+This record describes the exact authored changes. It does not claim that the repository's full Node build, Playwright run, campaign simulation suite or live provider tests have passed. Those must be executed against the committed tree before a release-quality claim is made.
+
+
+### Scene-level expansion update
+
+New single-viewpoint scenes have been added to thirteen principal manuscripts: Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. Their scene engines deliberately vary between domestic life, humour, professional disagreement, local knowledge, administrative power and ordinary human interaction. The current chapter register totals **236,941 words** across 19 viewpoint files, with 19/19 above the existing structural minimum. This remains a structural verification, not a claim that every character in the 99-NPC registry has a complete viewpoint arc or that emotional impact can be automated.
+
+
+The second Aliya viewpoint chapter was normalised to the validator's explicit single-viewpoint, chronology, continuity and manuscript-status metadata rather than weakening the validation rule. Its revised registered length is 12,808 words. The corrected 19-chapter register now totals **236,941 words**.

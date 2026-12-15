@@ -1040,6 +1040,59 @@ She took the dispatch case and left the office.
 
 ---
 
+
+ 
+## XXIX. The handler at the lower turn
+
+The mule handler waited until the last animal had passed before speaking to Caelia.
+
+"The new marker is too high," he said.
+
+Caelia looked at the stone post. The painted line could be seen from the upper approach, but the load animals came from below. A person walking upright could read it. A handler leaning beside a mule could not.
+
+"How high should it be?"
+
+"Low enough to see from the animal's shoulder. Not so low that snow covers it first."
+
+Caelia looked along the route. The map had shown the marker in the correct place. The roadwright had placed it according to the drawing. Neither had considered the angle from which a handler approached while watching the animal's feet.
+
+"Why did you not say so at the inspection?" she asked.
+
+"I did. The clerk wrote that the marker was visible."
+
+"That is not the same thing."
+
+"No."
+
+Caelia crouched beside the stone. The handler showed her where the painted line disappeared behind the slope as the animal moved around the turn. She asked him to demonstrate again. He did. The problem was not the marker's colour or the clarity of its wording. The problem was the way the route was used by people who could not stop looking at the ground.
+
+"How many loads have passed since it was placed?" she asked.
+
+"Three."
+
+"Did any handler miss the turn?"
+
+"No. We know the route."
+
+"Then the marker has not yet caused an incident. That does not make it good."
+
+The handler nodded.
+
+Caelia sent for the roadwright and asked that the placement be reviewed with a handler present. She did not order the marker moved before the position was examined. The change might be simple. It still needed to be correct.
+
+The roadwright arrived with the plan. He began by explaining the survey. Caelia let him finish, then asked him to stand where the mule handler had stood. The line disappeared from his view.
+
+He frowned. "The drawing did not show that."
+
+"The drawing was not wrong. It was incomplete."
+
+The handler shifted his weight. He was not used to being asked to demonstrate a problem in front of a person with authority. Caelia thanked him and recorded his observation as an operational fact, not as a complaint against the roadwright.
+
+The three of them agreed to test a lower position after checking snow accumulation and drainage. No one claimed that the matter had been solved by the conversation. The marker remained in place until the inspection could be completed.
+
+Caelia left with a clearer understanding of why the pass remained safe only when the people who used it could speak to the people who designed it. The oath protected the wounded and the travellers. It also required her to listen before a preventable error became a casualty.
+
+
 ## Continuity note
 
 Caelia's established identity remains limited to the Avarran records: she belongs to House Avarenne's institution, has family identifier fam_varden, is under Empress Yseld Avarenne's patronage, and has no parents, spouse, siblings or children recorded in the political registry. Her voice remains stern, crisp and steady; her stated red line remains that she will not abandon wounded comrades on a mountain pass; her established rivalry is Mahir Qadren; her political aim remains keeping Avarran shields undefeated on steep ground. The chapter does not assign an additional rank, create a new family, resolve the pass-toll dispute, define the outcome of the Blackthorne assessment or turn the rivalry into betrayal.

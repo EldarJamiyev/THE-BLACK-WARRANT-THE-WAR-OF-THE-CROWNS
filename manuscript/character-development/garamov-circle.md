@@ -205,3 +205,27 @@ Chapter 04 establishes Cassian's lived interiority across five interlocking anch
 The expanded emotional chronicle (`the-making-of-the-unconquered.md`, Part II) and the four companion scenes establish concrete domestic touchstones that balance Eldar's immutable `100/100` peak-human canon (`ELDAR_GARAMOV_CANON.md`) with mortal, grounded weight:
 - Ordinary domestic evenings with **Roderan**, **Elira**, **Serella** (elder sister, four years senior), **Cassian** (cousin), and **Grandfather Vane** (strictly two lessons at ages 9 and 14; zero constitutional office).
 - Personal losses that never sour into cynicism: **Tavian Merrow's** goat-hide saddlebag (age 18), **Ilyan Sorell's** kept confidence (age 19), the departure of the boyhood **Lost Brotherhood** (**Merek Thorn, Dain Corven, Orric Fen**, age 21—strictly separate from the Black Banner), **Lord Corvin Garamov's** private dismissal (age 22), **Widow's Notch** recovery (age 24), the published age-26 winter-crossing review and unaccepted reconciliation, **Duchess Elira's** five-week lung fever and the **Unanswered Call** (age 27), **Greybridge** (declining **Ser Kael Draven's** wooded-gorge pursuit to hold the span against **Teren Vask** and **Miraq Dorr**, age 28), and equal domestic partnership with **Aliya Jamiyeva** (ages 31–32).
+
+
+## 8. House and Black Banner Relationship Development — Expanded
+
+The household must be shown outside formal councils as well as within them. Eldar and Aliya need ordinary shared time that can be interrupted and consciously recovered; Eldar and Serella need sibling memories that persist beneath the sovereign and Keeper roles; Serella and Aliya need disagreements in which civil practicality and archival caution can each protect a different person; Cassian's childhood warmth must remain genuine even while later accountability becomes unavoidable.
+
+For each relationship, separate:
+- what both people know;
+- what only one person knows;
+- what each person believes happened;
+- what has actually been established;
+- what each person wants from the relationship now;
+- which boundary or obligation has changed;
+- which ordinary habit remains despite the conflict.
+
+The Black Banner is a community of individuals, not a single loyalty statistic. Its members can have different temperaments, professional strengths, family obligations, private humour, physical recovery needs, ambitions and views of the oath. Service can remain loyal while an officer disputes a method. A veteran may ask for a different form of recognition. A recruit may question an old practice without rejecting the institution. A member may need time away from duty without becoming less committed.
+
+The Aldwin and Hadrik chapter expansions now add grounded scenes about memory, inspection, craft mentorship and daily responsibility. They introduce no new named recruit, founding roster, weapon specification or hidden lineage. The Rovan expansion adds practical work with established northern command and courier limits without changing the Compact.
+
+## 9. Household and Brotherhood Scene Review
+
+A major scene in this circle should include at least one private, one institutional and one relational fact. For example, an argument about a record may reveal the speaker's fear of being forgotten, the lawful authority of the Register and the change in trust between cousins. The scene should not merely re-state the record.
+
+Keep the sealed Cassian inquiry boundaries exact. Day 1 household members do not acquire confidential debt information by intuition. Private judgement does not create public knowledge. The Lost Brotherhood remains distinct from the Black Banner. No protected household member or sworn Bannerman receives an invented betrayal arc.

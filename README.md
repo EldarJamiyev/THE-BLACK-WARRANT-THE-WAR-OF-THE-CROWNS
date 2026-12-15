@@ -1338,6 +1338,17 @@ The authoritative detail remains in [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CAN
 
 A useful addition should create meaningful interactions or world consequences. It should not add a new empire, noble family, military unit, or historical event solely to increase a counter.
 
+## Character journeys and narrative architecture
+
+The character programme now has a dedicated, canon-bounded authoring home in [manuscript/character-development](./manuscript/character-development/README.md). Its supporting references cover:
+
+- [Character Journey Expansion](./manuscript/character-development/character-journey-expansion.md) — independent objectives, psychological progression and scene mandates for principal viewpoints, historical household figures, the wider political cast and the twelve regional leaders.
+- [Factional Conflict and Main-Storyline Expansion](./manuscript/character-development/faction-and-campaign-storyline-expansion.md) — institutional interests, internal tensions, regional agency and a player-led campaign spine that preserves unresolved outcomes.
+- [Relationship Consequence Architecture](./manuscript/character-development/relationship-consequence-architecture.md) — directed relationship change, ensemble triangles, memory, repair and long-term aftermath.
+
+The viewpoint register in [the character chapter index](./manuscript/character-development/chapters/README.md) currently records **19 chapters and 236,941 whitespace-delimited words**, all meeting the repository's 10,001-word structural minimum. This is a manuscript register, not a claim that all 99 runtime characters have equal viewpoint coverage or that word count alone proves literary quality. The character documents preserve established canon, the Day 1 knowledge horizon, physical courier latency, faction and jurisdiction limits, and player-controlled campaign outcomes.
+
+
 ---
 
 <div align="center">

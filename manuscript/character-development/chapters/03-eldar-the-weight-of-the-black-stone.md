@@ -673,3 +673,60 @@ Eldar listened without tensing, reading the cadence instantly: two measured brea
 Not yet.
 
 The sun broke cleanly over the eastern ridge, pouring pale, honest winter gold across the black battlements of Blackthorne Keep and down across the waking roofs of the Ward. Below in the courtyard, Cedric glanced upward once, saw Eldar standing at the northern parapet, and lifted two fingers in quiet morning acknowledgment. Eldar returned the gesture, turned his eyes once more toward the bright southern pass where the road disappeared into the cold blue distance, and waited—unhurried, watchful, and ready for whatever messenger crossed the stone next.
+
+ 
+## VI. The room before the first message
+
+Aliya had left the upper chamber before the household was called to its first formal duty. Eldar found her near the inner window with a cup that had gone cold.
+
+"You have not touched it," he said.
+
+"I was waiting to see whether it would become warmer through patience."
+
+"Has it?"
+
+"No."
+
+He moved the cup away from the edge. She watched him do it and smiled.
+
+There were papers in his hand. He did not place them on the table. The hour had not yet become a council, and he knew that Aliya had made a deliberate choice to be there without a ledger.
+
+"Is something wrong?" he asked.
+
+"Nothing that requires a writ."
+
+"Then I may ask a different question?"
+
+"You may."
+
+He considered her face rather than the papers. "What have you wanted to do this week that the household has made difficult?"
+
+Aliya looked at him for a moment. She had expected a question about stores or the Regency Writ. The answer came more slowly.
+
+"Finish a meal without someone waiting beyond the door."
+
+"I can arrange that."
+
+"I do not want you to arrange it as an order."
+
+He accepted the correction without offence. "Then I will ask the household to keep one evening free and ask you whether you want it."
+
+"That is better."
+
+He sat opposite her. They did not speak about the Writ. They spoke about the garden, about the hour when the kitchens began their work, about a small household matter that had no place in a formal record. Eldar listened without turning every observation into a decision. When he did speak, he did not try to conclude the conversation with a promise that everything would change.
+
+Aliya knew the responsibilities waiting beyond the room. She did not mistake the quiet for an escape from them. She wanted the marriage to contain something that belonged to neither the chancery nor the military command.
+
+"Do you ever wish the House would forget what hour it is?" she asked.
+
+"Sometimes I wish it would remember that I also eat."
+
+She laughed. The answer was not a complaint against the people who depended on him. It was a small admission that duty could occupy a room even when no one had entered it.
+
+The cup remained cold. Aliya set it aside.
+
+When the first formal request arrived, Eldar did not take it from the messenger until he had asked whether Aliya wished to remain. She chose to leave. He did not ask her to stay because the subject might be relevant to her office. She had made her decision, and it was not disloyal.
+
+The papers waited until he was ready to read them.
+
+For a short interval, the sovereign and the Grand Duchess had been two people sharing a room. It was not a lesser form of their partnership. It was part of what allowed the partnership to remain human.
