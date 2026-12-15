@@ -1,0 +1,655 @@
+# THE MEASURE OF CENTRAL ORDER
+## A character chapter for Duke Roderic Vael
+### Third-person limited viewpoint: Duke Roderic Vael
+### Chronology: undated political deliberation before the campaign's outcome is known; no invented accession date or private family history
+### Continuity: canon-backed duke and political opponent associated with a centralised-order claim; the constitutional tension concerns continental security and the martial independence of Electors; no new war, treaty, succession, family conspiracy or legal settlement is invented
+
+**Manuscript status:** Canon-bounded expansion of Roderic's political doctrine, strategic anxiety, relationship to lawful authority, understanding of frontier costs and capacity to examine the consequences of centralisation. He is a serious political opponent with a coherent argument, not a caricature of tyranny. The chapter does not create a private dynasty, hidden sponsor, new battle, secret alliance or a resolved constitutional settlement.
+
+**Viewpoint boundary:** Roderic is the sole interior viewpoint. He knows his own position and the arguments presented to him. He can infer another person's intentions only from their words and conduct. He does not know Eldar's private thoughts, does not claim knowledge held by Odran and does not decide matters beyond the authority established in canon. The argument remains political and constitutional; no new war or treaty occurs.
+
+---
+
+## I. The argument that looked simple on the page
+
+Roderic Vael disliked a proposal that made a difficult problem look easy.
+
+The paper had been prepared in the language of security. It described a common threat, a fragmented response and the inefficiency that followed when separate authorities acted according to separate priorities. Its conclusion was familiar: the central authority should be strengthened so that the realm could respond as one.
+
+Roderic agreed with the diagnosis.
+
+He did not yet accept that the proposed remedy had been explained.
+
+He read the final paragraph again. It assumed that a central command could coordinate the obligations of the Electors without changing the character of those obligations. The writer had treated the transfer of decision-making as a procedural adjustment. Roderic knew that it would be a constitutional change. The distinction could not be left to a footnote.
+
+He placed the paper on the table.
+
+"Who holds the authority that this proposal would move?" he asked.
+
+The adviser identified the relevant offices.
+
+"And who would carry the cost if the centre made a decision that those offices were required to execute?"
+
+The adviser said that the central authority would coordinate the necessary resources.
+
+"That is not an answer."
+
+The room fell silent.
+
+Roderic did not ask the question because he opposed coordination. He asked because he believed in it strongly enough to want the structure to survive. An authority that took responsibility without understanding the cost would eventually rely on coercion to conceal its mistakes. A system that centralised the decision but left the local authority to bear the consequences would create obedience without shared responsibility.
+
+He wanted a common strategic direction. He wanted to know what that meant in law, in administration and in the lives of people who would be required to carry it.
+
+The adviser offered to revise the paper.
+
+Roderic agreed.
+
+The proposal remained on the table.
+
+The argument had not yet begun.
+
+---
+
+## II. The meaning of order
+
+Roderic believed that order was a political achievement.
+
+It was not the absence of disagreement. A realm could be quiet because its people trusted the rules, because its authorities had resolved competing claims or because no one dared to speak. Those conditions were not equivalent. A ruler who treated silence as proof of order would mistake fear for stability.
+
+He preferred a structure in which responsibilities were known, decisions could be enforced and a dispute had a lawful path toward resolution. Such a structure could allow different jurisdictions to retain their identities while contributing to a common purpose. It could also prevent a local authority from ignoring a danger simply because the cost of addressing it fell beyond its own boundary.
+
+That was the argument he made for centralisation.
+
+He had seen the weakness in a collection of authorities that could coordinate only when every one of them happened to agree. A threat did not necessarily respect jurisdictional borders. A route could connect several territories. A military danger could affect one Elector first and the wider realm later. If each authority waited for the others to act, the response might arrive after the opportunity had passed.
+
+A common centre could impose direction.
+
+Roderic believed the power was necessary.
+
+The question was how to prevent the centre from confusing direction with ownership of every local decision. The purpose of order was not to make every authority identical. It was to make their different responsibilities coherent.
+
+He did not always find the boundary easy to define. A central authority that could only request action might be ignored. One that could direct every detail might suffocate the local knowledge on which its own decisions depended. Between those conditions lay a question of law, trust and practical capacity.
+
+He would not resolve it with a slogan.
+
+---
+
+## III. The Electors and the cost of independence
+
+Roderic understood why the Electors defended their martial independence.
+
+An authority that held responsibility for the security of its own territory needed the ability to act. It had to understand its people, obligations, routes and local conditions. It could not wait for a distant centre to recognise every danger. Martial independence was not merely pride in a title. It was also a claim that the people closest to a risk should retain the ability to respond to it.
+
+Roderic did not dismiss that argument.
+
+He believed it incomplete.
+
+An Elector's decision could affect the security of other jurisdictions. A force held for local protection could be needed elsewhere. A route secured for one authority could be essential to another. A local choice might preserve a boundary while leaving a wider weakness exposed. Independence could become a justification for neglecting obligations beyond the territory a ruler directly controlled.
+
+He wanted the Electors to recognise that their authority existed within a wider political reality.
+
+He also had to recognise that the centre could use the same argument to take more power than the problem required.
+
+He reviewed a memorandum that described martial independence as a source of instability. The wording treated local autonomy as a defect in itself. Roderic rejected that description. The existence of separate authorities was not proof that they were incapable of cooperation. The problem was the absence of a reliable method for resolving conflicts between legitimate duties.
+
+He asked the writer to distinguish between a refusal to cooperate, a disagreement over priority and a genuine limit of capacity. Those were different conditions and required different responses.
+
+The revised paper became less accusatory.
+
+Roderic read it again. It still supported stronger central coordination. It now did so without pretending that local authority was inherently disloyal.
+
+He signed the review note.
+
+He wanted the argument for order to be strong enough to survive an honest account of the other side.
+
+---
+
+## IV. The danger of a centre without limits
+
+A central authority could solve a coordination problem.
+
+It could also create a concentration of error.
+
+Roderic did not regard that danger as a reason to abandon centralisation. It was a reason to define its limits before power was used. If the centre made a decision that crossed several jurisdictions, the people affected needed to know who had authorised it, which obligations remained with local authorities and how an error could be challenged.
+
+He asked for the draft constitutional framework to identify the powers being proposed and the powers that would remain local.
+
+The first version described the new central authority in broad terms. It used phrases such as "general security" and "common necessity" without defining how a particular decision would be classified. Roderic marked the passages.
+
+"Who decides that a matter is general?" he asked.
+
+The adviser said that the central authority would.
+
+"Who reviews the decision if the local authority disputes the classification?"
+
+The adviser paused.
+
+Roderic understood that the framework would be difficult to write. A rule that attempted to name every possible circumstance would become unwieldy. A rule that named none would grant the centre discretion without a meaningful boundary.
+
+He asked the legal advisers to identify the essential powers, the trigger that allowed them to be used and the record required when they were invoked. The exact form would require further work. The principle was clear: central authority needed to be strong enough to act and bounded enough to be accountable.
+
+An adviser suggested that review could delay urgent action.
+
+Roderic agreed that urgent action might require a different process. He did not agree that urgency should make the authority permanent. A temporary measure and a continuing transfer of power were different things. The record had to identify which one had been authorised.
+
+He kept the proposal open.
+
+The centre needed power.
+
+The centre also needed a boundary it could not redraw merely because the boundary had become inconvenient.
+
+---
+
+## V. The cost of waiting
+
+Roderic did not believe that caution was always wise.
+
+A decision delayed could become a decision made too late. If the realm faced a problem that crossed jurisdictions, the cost of waiting for complete agreement could be greater than the cost of acting with incomplete information. He had no interest in building a constitutional structure that made action impossible.
+
+He reviewed a report describing a conflict between two local priorities. Each authority had a reasonable explanation for its position. The disagreement affected a shared strategic concern. The report recommended another round of consultation.
+
+Roderic asked what the consultation would establish.
+
+The adviser said that it might produce agreement.
+
+"How likely is that?"
+
+The adviser could not say.
+
+"What happens if agreement does not arrive?"
+
+The paper did not answer.
+
+Roderic asked for the consequences of waiting to be stated alongside the consequences of acting. He wanted the central authority to have a lawful method for resolving a genuine conflict, but he did not want to use the existence of disagreement as a blank permission to impose any preferred outcome.
+
+The next assessment showed that the two authorities were not arguing about the same question. One was concerned with the immediate duty. The other was concerned with the effect on a wider obligation. Their statements had sounded opposed because each described a different part of the problem.
+
+Roderic asked for a single comparison that showed both duties and the cost of each option.
+
+The matter did not produce an instant settlement.
+
+It did produce a better question.
+
+He saw again why central coordination was necessary. A common authority could require the separate offices to present their obligations together. Yet the answer still depended on the law and the evidence. A centre that acted before understanding the conflict might simply impose the wrong cost on the weaker jurisdiction.
+
+He was willing to accept urgency.
+
+He was not willing to use urgency as a substitute for thought.
+
+---
+
+## VI. The border that did not belong to one map
+
+A map could make a border appear complete.
+
+Roderic had seen maps in which the line was crisp, the territories shaded and the responsibilities arranged into a neat legend. The political reality was less tidy. A road might cross several jurisdictions. A river could be a boundary in one place and a route in another. A frontier community might depend on services supplied by more than one authority.
+
+The map showed who claimed responsibility.
+
+It did not always show who carried the consequence.
+
+He reviewed a proposal that treated a frontier concern as a matter for one Elector alone. The proposal might have been legally defensible. The supporting record showed that the effect extended beyond the territory named in the heading.
+
+Roderic asked for the neighbouring obligations to be included.
+
+The author protested that the local authority had made the request and should therefore remain responsible for it.
+
+Roderic agreed that the originating authority remained responsible for its own submission. He did not accept that this made the consequences exclusively local. The central authority needed to understand when a decision could affect another jurisdiction.
+
+He asked the staff to separate three things: the jurisdiction where the matter originated, the authority legally responsible for the immediate decision and the other authorities affected by the result. The distinctions would make the paper longer. They would also prevent the centre from assuming that the location of a problem defined the full range of its consequences.
+
+He thought about frontier communities.
+
+Their lives did not become simpler because a map had divided the area into political colours. They might depend on a route that crossed a border, a service organised by one authority and a security obligation held by another. A central policy could improve their position. It could also disrupt it if the people who designed the policy ignored the local arrangement.
+
+Roderic wanted the centre to coordinate the border.
+
+He did not want it to imagine that the border was empty.
+
+---
+
+## VII. The adviser who called disagreement disloyalty
+
+An adviser described a dissenting Elector as unwilling to serve the common good.
+
+Roderic asked what evidence supported the claim.
+
+The adviser cited the Elector's refusal to accept the proposed method. Roderic asked whether the Elector had rejected the objective, the authority or the procedure. The adviser could not distinguish them.
+
+Roderic returned the report.
+
+A political opponent could be wrong. An opponent could also be defending a legitimate boundary. The word *disloyal* was not a substitute for explaining which duty had been refused.
+
+He asked for the Elector's stated objection to be placed beside the central proposal. The comparison showed that the Elector accepted the need for coordination but objected to an unbounded transfer of local command authority. The disagreement was serious. It was not a refusal to consider the wider security problem.
+
+Roderic did not adopt the Elector's position. He still believed that the central authority needed more power. But he could not justify that position by describing every objection as disloyalty.
+
+He asked the adviser to revise the assessment.
+
+The adviser warned that such language might embolden other Electors to resist.
+
+Roderic replied that a clear objection was easier to address than a hidden one. If the central plan depended on a power the law did not grant, the resistance would not disappear because the report used a harsher word. It would become harder to understand.
+
+He wanted the centre to be able to distinguish principled resistance from evasion. That required the centre to examine the argument.
+
+He read the revised report and kept the disagreement visible.
+
+The political case for central order would have to stand on its merits.
+
+---
+
+## VIII. The sovereign he could not reduce to a symbol
+
+Eldar Garamov represented a political position Roderic found difficult to accept in full.
+
+The Garamov sovereign held authority within his own Domain. His standing was reinforced by a history of duty, a respected military institution and the legal framework that governed the House. Roderic understood why such a ruler would defend martial independence. He also understood how a sovereign could see centralisation as a threat to a structure that had been built to preserve local responsibility.
+
+He did not know Eldar's private reasoning.
+
+He had seen enough of the public position to understand that it was not simply a desire to resist. The argument concerned sovereignty, constitutional authority and the danger that a central power might take decisions without carrying the consequences. Roderic could disagree with the conclusion while recognising the logic beneath it.
+
+He examined a paper that described Eldar as an obstacle to continental order. The phrase was politically convenient. It made the debate personal and reduced the constitutional question to a single ruler's temperament.
+
+Roderic crossed it out.
+
+"Describe the position," he said. "Do not substitute a judgement of character."
+
+The writer asked whether the paper should still note that Eldar opposed the proposed centralisation.
+
+"Yes. State the opposition and the reason given. Then assess the consequence."
+
+Roderic wanted to understand the limits of Garamov's position. If martial independence prevented a necessary common action, the central proposal had a real argument. If centralisation claimed authority beyond the threat it was intended to address, the Garamov objection had a real argument too.
+
+He would not settle the matter by inventing a motive for Eldar.
+
+A political opponent was still a sovereign with a reasoned position.
+
+That fact made the debate harder.
+
+It also made it worth having.
+
+---
+
+## IX. The temptation of an easy victory
+
+Roderic sometimes wanted the argument to be simpler than it was.
+
+A strong central authority could coordinate the realm. It could prevent local authorities from holding resources for narrow purposes while a wider need went unmet. It could establish clear priorities and require action when delay threatened the common security.
+
+If those points were the whole argument, the decision would be easy.
+
+But the Electors' martial independence was not a decorative privilege. It was connected to their ability to meet responsibilities in their own territories. The people who lived in those territories might be the first to bear the consequence of a central decision. If the centre moved resources away, changed priorities or issued an order without understanding local capacity, the local authority would still have to answer for the result.
+
+Roderic did not want to ignore that problem.
+
+He reviewed a proposed central allocation and asked who would report if it damaged a local duty. The paper named the central office responsible for authorising the allocation. It did not identify the process through which the affected authority could report an unintended consequence or request a review.
+
+Roderic asked for that process to be added.
+
+An adviser said that the local authority could simply appeal.
+
+"To whom?"
+
+"To the centre."
+
+"Which part of the centre?"
+
+The adviser had no answer.
+
+Roderic required the draft to identify the reviewing authority and the information needed for a review. He did not make the appeal an automatic veto. He wanted the centre to be able to act and the local authority to have a path to show that the action had created a serious problem.
+
+The change made the central plan more difficult to administer.
+
+It also made it more defensible.
+
+Roderic would rather carry a difficult procedure than build a system whose authority could not be questioned when it caused harm.
+
+---
+
+## X. A law that could not depend on a good man
+
+Roderic had met rulers who believed their intentions were enough.
+
+A ruler might be wise, disciplined and committed to the common good. That did not make every future ruler equally capable or equally restrained. A constitutional arrangement that worked only when the person at its centre was unusually virtuous was not a durable arrangement.
+
+He considered this while reading a draft that justified central authority by describing the qualities expected of the person who would exercise it. The text spoke of prudence, courage and fairness. Roderic did not reject those qualities. He rejected the suggestion that they could replace rules.
+
+A good man might make a wise decision.
+
+A bad successor might use the same power for a different purpose.
+
+The law had to survive both.
+
+He asked the legal advisers to examine what would happen if a central order exceeded its lawful scope. The draft contained no clear answer. It assumed that the ruler would recognise the error and correct it.
+
+Roderic returned the paper.
+
+He wanted an accountable process, not an argument that the central authority could be trusted because the current people intended to use it well. The process had to identify the authority, preserve the record and provide a way to review a contested action. It did not need to prevent every mistake. It needed to make a mistake visible and correctable.
+
+An adviser warned that the procedure would constrain the centre.
+
+"That is the purpose of a limit," Roderic said.
+
+He knew that his own political position could be used in the same way. If he supported a structure that concentrated power, he had to accept that the structure might later be used by someone whose judgement he did not share.
+
+He would not create a power that required a perfect ruler.
+
+No realm had the right to assume that perfection would endure.
+
+---
+
+## XI. The frontier in the report
+
+A report from a frontier jurisdiction described a practical concern in a single sentence.
+
+The sentence said that the proposed central measure would be difficult to implement locally. It did not state why. The central office had classified the concern as resistance to reform.
+
+Roderic asked for the original submission.
+
+The local authority had identified three conditions: the people responsible for implementation were already carrying another obligation; the proposed timing conflicted with a local requirement; and the measure assumed a resource that had not been confirmed. The local office had not rejected the objective. It had asked for a review of the means.
+
+Roderic read the account carefully.
+
+He did not assume the local authority was right. An office could overstate its burden to avoid a difficult task. But the central summary had removed the reasons that would allow the claim to be tested. It had converted a practical objection into a political label.
+
+He asked for a joint assessment of the obligations and the resource. The local office would identify its existing commitments. The central office would state the purpose and deadline. The comparison would show whether the timing could be changed or whether another priority had to be displaced.
+
+The adviser objected that this would let local authorities delay central policy by making every concern look unique.
+
+Roderic understood the risk. A system that permitted unlimited exceptions could become a system without a common rule. But an exception process could require evidence, defined conditions and review. The answer to misuse was a better process, not the refusal to hear a genuine limit.
+
+The assessment was returned. It showed that part of the local concern was supported and part required further confirmation. The proposal was revised to address the established problem and left one matter open.
+
+Roderic approved the revised approach.
+
+He did not call the local office correct in everything. He called the report more accurate.
+
+---
+
+## XII. The cost of being consistent
+
+Roderic valued consistency.
+
+A common standard protected people from the uncertainty of arbitrary decisions. It made obligations predictable and prevented an official from treating similar cases differently without a reason. But consistency could become a shield for injustice if it required the same method in conditions that were materially different.
+
+He examined a policy that imposed one timing requirement across several jurisdictions. The policy had been designed to simplify administration. It had achieved that purpose in the central office. It had also created different consequences in different places.
+
+The author defended the policy by saying that the standard was uniform.
+
+Roderic asked whether the conditions were uniform.
+
+They were not.
+
+He did not want to abandon a common standard. He wanted to know which parts of the requirement had to be identical and which parts could be adapted through a lawful process. A rule could maintain a common objective while allowing a documented difference in timing where the evidence supported it.
+
+The author worried that the process would be abused.
+
+Roderic agreed that it could be. The procedure needed a record, a reason and a review. An exception should not become an informal favour granted to whoever had the strongest voice at court.
+
+He revised the policy.
+
+The central standard would remain. The method could be adjusted under specified conditions, and the reason would be recorded. The responsible authority would review the exception after implementation.
+
+The change was not a triumph for local autonomy. It was an effort to make a common rule work without pretending that the same method had the same effect everywhere.
+
+Roderic understood that consistency could be a virtue.
+
+It could also become a refusal to look.
+
+---
+
+## XIII. The conversation that remained open
+
+Roderic did not finish every political conversation with agreement.
+
+An adviser challenged the revised approach. The adviser believed the centre needed greater discretion than the new wording allowed. Roderic listened. The argument was thoughtful. It identified a situation in which a rigid limit might delay a necessary response.
+
+Roderic asked how the adviser would prevent the discretion from becoming permanent.
+
+The adviser proposed a time-limited authorisation and a review of the decision afterwards.
+
+Roderic considered the idea. It had merit. He asked what would happen if the review did not occur or if the central office failed to return the authority to its ordinary scope. The adviser had no complete answer.
+
+They discussed possible safeguards. None resolved every problem. The conversation ended with a proposal for further drafting, not a settlement.
+
+Roderic was comfortable leaving it open.
+
+A ruler who needed every discussion to end with a complete answer would begin to accept weak answers. Some political questions required more than one meeting. The aim was not to preserve the debate forever. It was to avoid declaring a solution before the important conditions had been examined.
+
+He noted the unresolved point in the paper.
+
+The central authority still needed sufficient power to coordinate the realm. The Electors still needed a defensible sphere of martial independence. The people in frontier jurisdictions still needed a way to have local costs recognised. A constitutional arrangement had to connect those interests without pretending that they were always aligned.
+
+Roderic returned the paper to the clerk.
+
+The next draft would need to answer the question he had raised.
+
+Until then, the question would remain open.
+
+---
+
+## XIV. The measure of a political opponent
+
+Roderic had learned that a political opponent could be useful.
+
+The person who disagreed with him might reveal a cost he had overlooked. The person might also defend a privilege that benefited their own authority. Those possibilities could exist together. He did not need to treat every disagreement as noble or every argument as self-serving.
+
+He reviewed an assessment of the Electors' objections. The summary had arranged them by the strength of their resistance rather than by the substance of their arguments. Roderic changed the order. The concerns would be grouped by legal authority, capacity, strategic priority and local consequence.
+
+The new form revealed that several objections had different causes. Some concerned the principle of centralisation. Others concerned the proposed method. A few involved practical limitations that might be resolved through a revised schedule. The old summary had made them appear like one political front.
+
+Roderic did not conclude that the Electors would agree if their objections were separated. He concluded that the centre needed to know what it was answering.
+
+The adviser who prepared the first version asked whether this would weaken the political case for stronger central authority.
+
+Roderic said that the case should not depend on making the opposition look simpler than it was.
+
+He knew the phrase could be used against him. If he wanted the centre to be taken seriously, it had to demonstrate the capacity to understand the positions it sought to change.
+
+He approved the new structure.
+
+The opponents remained opponents.
+
+The argument had become more honest.
+
+---
+
+## XV. The burden that followed the policy
+
+Roderic considered the people who would live under a central decision.
+
+He did not have a complete account of their lives. A political office could not know every household or every private reason. It could, however, identify the types of burdens a policy would create and ask the responsible authorities to report the effects.
+
+A proposed measure promised to make a common process more efficient. The summary described the benefit in terms of administration and security. It did not state what work would be transferred to local officials or what duties might be displaced.
+
+Roderic asked for an impact assessment.
+
+The author said that the measure had been designed to reduce complexity.
+
+"At which desk?"
+
+The author hesitated.
+
+The central office would have less work. The local offices would have more. The policy might still produce a net benefit, but the paper had treated the burden as if it disappeared rather than moved.
+
+Roderic asked for the local work to be counted and compared with the benefit. The assessment would also identify who had authority to approve the new workload and which existing duties might be affected.
+
+He did not reject the measure. It could be worthwhile. He refused to call it efficient until the full cost had been examined.
+
+The revised paper changed the proposed implementation. Some work could be standardised centrally. Some had to remain local because the people there held the necessary information. The policy was still a central initiative, but it no longer pretended that the centre performed every part of it.
+
+Roderic read the conclusion.
+
+The measure would require more coordination than the first draft admitted. It would also be more likely to work.
+
+He approved it for the next stage of review.
+
+A political decision could be justified by the common good.
+
+It still had to identify who would carry the burden.
+
+---
+
+## XVI. The fear behind centralisation
+
+Roderic did not deny that fear influenced his political judgement.
+
+The prospect of a fragmented response troubled him. He could imagine a realm in which each authority protected its own resources and waited for another to act. He could imagine a common danger becoming harder to meet because the institutions responsible for addressing it had no reliable way to coordinate.
+
+He believed that centralisation could reduce that risk.
+
+He also had to ask whether the fear of fragmentation was making him too ready to grant power to the centre. Fear could reveal a genuine danger. It could also make a person accept a remedy whose consequences had not been considered.
+
+He reviewed a draft that used the possibility of future instability to justify broad central powers. The document did not identify a current condition that required every power it proposed. It argued that the powers might be useful if circumstances changed.
+
+Roderic marked the paragraph.
+
+A power should be connected to a purpose and a condition. If the centre needed to respond to a defined emergency, the law should explain how the authority was activated and reviewed. If the centre wanted a permanent transfer of power, the justification had to be broader than a general fear that something might one day happen.
+
+He asked the writer to separate the emergency provision from the permanent structure.
+
+The revision took longer.
+
+Roderic recognised that his fear of fragmentation had shaped the first draft more than he had intended. He did not abandon the centralising argument. He made it narrower and more precise.
+
+A political doctrine should not become an excuse to make every possible danger justify the same answer.
+
+---
+
+## XVII. The limit of the map
+
+Roderic studied the map again.
+
+The territories looked orderly. The central authority was marked in one place. The Electors' jurisdictions were represented around it. Routes connected them. The map suggested that a political system could be designed by assigning each area a colour and each responsibility a line.
+
+He knew that the map could not show the full life of the realm.
+
+It could show the boundary of a jurisdiction. It could not show every person who crossed it. It could show a route. It could not show every obligation that depended on that route. It could show a command centre. It could not show whether the people who received the command possessed the means to carry it out.
+
+He placed the map beside the constitutional draft.
+
+The draft was the more dangerous document because its words could turn a line into a power. A broad phrase could authorise a decision that changed the relationship between rulers. A narrow phrase could prevent a necessary response. The wording had to be examined with the same care as the map.
+
+Roderic asked the legal office to compare each proposed central power with the local responsibility it affected. The comparison would not answer every political objection. It would show where the draft had failed to define a boundary.
+
+The work was slow.
+
+He accepted the time.
+
+The centre could not claim that it understood the realm simply because it had drawn the realm on a page.
+
+---
+
+## XVIII. The opponent who did not need to be hated
+
+Roderic was often described as an opponent of Eldar's political position.
+
+He accepted the description. He did not accept that opposition required hatred.
+
+Eldar's position defended Garamov sovereignty and the independence attached to the House's established responsibilities. Roderic's position placed greater weight on central coordination and common authority. The disagreement was real. It could shape the future of the realm. It did not require Roderic to invent a personal grievance or to reduce Eldar to an obstacle.
+
+He read a political brief that suggested the central authority should make an example of the Garamov sovereign if he refused a future directive. Roderic rejected the phrase. No such directive had been issued in the material before him, and no new conflict had been established. The brief had moved from a constitutional argument to a hypothetical punitive action without identifying the legal basis.
+
+He asked the author to remove it.
+
+The author protested that the language showed resolve.
+
+"Resolve about what?" Roderic asked. "A decision that has not been made?"
+
+The brief was revised to describe the actual disagreement. It could argue that central authority needed stronger powers and explain why the Garamov position presented a challenge to the proposal. It could not invent a future confrontation as though it were already part of the record.
+
+Roderic did not want his political doctrine to depend on an enemy he had created in a document.
+
+A strong argument did not need a villain.
+
+It needed a reason.
+
+---
+
+## XIX. The law after the author
+
+Roderic asked the legal office to read the proposed framework as though he were no longer present.
+
+The exercise was simple. The advisers had to explain how the powers would work if another person occupied the central office, someone who did not share Roderic's intentions or restraint. They were not to assume that the next ruler would interpret the words in the same spirit.
+
+The first reading exposed gaps.
+
+A power intended for coordination could be used to control a local decision. A temporary authority could continue because the draft did not define a review point. A local objection could be delayed by the very office whose decision was challenged. Each problem could be defended as an unintended consequence. Each could also become a method of domination if a future ruler chose to use it.
+
+Roderic listened.
+
+He had wanted a stronger centre because he believed that the realm needed the capacity to act together. The exercise showed him how easily the same structure could become a means of concentrating power without accountability.
+
+He did not abandon the project.
+
+He asked for the limits to be made more explicit. The framework would identify the purpose of the power, the condition that permitted its use, the records required, the duration where relevant and the route for review. The legal advisers would test the language against cases in which the central authority might be wrong.
+
+An adviser asked whether this would make the framework too complicated.
+
+Roderic said that the complexity already existed. The draft had merely hidden it.
+
+He wanted the law to outlast the person who wrote it.
+
+A central order should not depend on the ruler's good intentions to remain lawful.
+
+---
+
+## XX. The political cost of restraint
+
+Roderic understood that a narrower proposal might be easier to defend and harder to sell.
+
+Supporters of centralisation wanted a clear statement of power. They wanted to know that the centre could act. They might see the safeguards as concessions to the Electors. The people who defended martial independence might still object because the proposal gave the centre more authority than they were willing to accept.
+
+A careful compromise could satisfy neither side.
+
+Roderic considered the political cost.
+
+He could present the stronger version and argue that urgency demanded it. He could leave the limits for a later discussion. That might produce a stronger immediate position. It might also create a dispute over the meaning of the authority before the system had even been used.
+
+He chose the narrower draft for the next review.
+
+He did not describe the decision as a retreat. The proposal still strengthened central coordination and defined a common process for conflicts between jurisdictions. It did not transfer every local military decision to the centre. It left the martial independence question visible rather than pretending it had been settled.
+
+An adviser warned that the opposing Electors would use the limits to weaken the measure.
+
+"They may," Roderic said. "Then they will have to argue against the powers as written."
+
+The adviser did not look convinced.
+
+Roderic accepted that. He could not control the political response. He could make sure that his own proposal did not depend on ambiguity.
+
+He sent the revised draft forward.
+
+The political cost would be paid in argument rather than concealed in the law.
+
+---
+
+## XXI. The measure of central order
+
+Roderic returned to the opening paper.
+
+Its first version had made the problem look simple. The revised version was longer, more cautious and more difficult to summarise. It identified the need for central coordination, the authority being proposed, the duties that remained local and the process for reviewing a disputed decision. It did not settle every constitutional question. It did not create a new war, treaty or command arrangement. It offered a framework for further deliberation.
+
+Roderic read the final section.
+
+He still believed that the realm needed a stronger common authority. He still believed that the Electors' martial independence could become a danger if no institution could coordinate a response to a common threat. He still believed that security required more than each ruler protecting the nearest boundary.
+
+But he no longer wanted the centralising argument to depend on the claim that local authority was inherently selfish or incapable. He had seen that the same local knowledge which complicated central direction could also make it effective. He had seen that a central authority could coordinate, but also shift costs and conceal errors. He had seen that a law written for a good ruler could become dangerous under another.
+
+His position remained.
+
+Its limits had become more visible.
+
+He signed the revised paper for the next stage of review. The signature did not make the proposal law. It did not bind the Electors or decide the future of the realm. It authorised the argument to proceed in a form that could be examined.
+
+Roderic set the paper down.
+
+He did not consider the work complete. He considered it more honest.
+
+Central order had to be strong enough to act, clear enough to be understood and limited enough to remain accountable. It had to coordinate authority without pretending that the people who lived under it were merely entries on a map.
+
+He had not abandoned centralisation.
+
+He had made it answer a harder question.
+
+Who would carry its weight?
