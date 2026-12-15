@@ -756,7 +756,7 @@ function datasets(tab){
   wrap({title:x.title,path:x.path,wordCount:x.wordCount,contentLength:x.content.length},
    'Committed Markdown manuscript installment',x.path,{fullText:x.content}));
  if(tab==='art'){
-  return (cache.assetIndex.assets||[]).map(file=>{
+  return (cache.assetIndex.assets||[]).filter(file=>file.path!=='assets/art/thumbs/eldar-garamov.webp').map(file=>{
    const manifestRecord={...file};
    if(file.category==='art'){
     for(const group of ['characters','locations','factions']){
@@ -923,7 +923,7 @@ function renderArt(){
     :'<div style="padding:18px 12px 8px;color:var(--gold2);font:22px var(--serif)">◈ <span style="font:10px var(--sans);color:var(--muted)">'+esc(ext.toUpperCase()||'FILE')+'</span></div>';
   const audioMarkup=isAudio?'<audio class="ca-audio" controls preload="none" src="./'+safePath+'"></audio>':'';
   const size=(Number(r.sizeBytes)||0).toLocaleString()+' bytes';
-  const webp=r.manifestRecord&&r.manifestRecord.webp&&r.manifestRecord.webp!==path
+  const webp=r.manifestId!=='eldar-garamov'&&r.manifestRecord&&r.manifestRecord.webp&&r.manifestRecord.webp!==path
    ?'<a class="ca-source-link" href="./'+esc(r.manifestRecord.webp)+'" target="_blank" rel="noopener">WebP derivative ↗</a>':'';
   return '<article class="ca-art-card">'+preview+'<div class="ca-art-copy"><b>'+label+'</b><small>'+esc(x.source)+' · '+size+'</small><div><a class="ca-source-link" href="./'+safePath+'" target="_blank" rel="noopener">Open actual file ↗</a>'+webp+'</div>'+audioMarkup+'</div></article>';
  }).join('');
