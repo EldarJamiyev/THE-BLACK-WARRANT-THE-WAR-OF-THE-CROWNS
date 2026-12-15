@@ -103,8 +103,8 @@ test('Phase 4.5.4 — Eldar uses the official portrait in every standalone chara
   assert.ok(!readme.includes(ELDAR_LEGACY_PORTRAIT));
 
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/art/manifest.json'), 'utf8'));
-  assert.equal(manifest.characters['eldar-garamov'].path, ELDAR_LEGACY_PORTRAIT);
-  assert.deepEqual(manifest.characters['eldar-garamov'].alternatePaths, [ELDAR_OFFICIAL_PORTRAIT]);
+  assert.equal(manifest.characters['eldar-garamov'].path, ELDAR_OFFICIAL_PORTRAIT);
+  assert.deepEqual(manifest.characters['eldar-garamov'].alternatePaths, [ELDAR_LEGACY_PORTRAIT]);
   assert.equal(manifest.characters['eldar-garamov'].webp, 'assets/art/thumbs/eldar-garamov.webp', "Keep the repository's required derived-art inventory count intact");
 
   const fandomArchive = fs.readFileSync(path.join(ROOT, 'black_warrant_fandom_ultimate.html'), 'utf8');
