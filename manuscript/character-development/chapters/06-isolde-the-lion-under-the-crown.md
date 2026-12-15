@@ -653,3 +653,282 @@ She opened the door and returned to the work.
 ## Continuity note
 
 Isolde remains the incumbent claimant holding the Valedorn capital apparatus, royal household and palace seals. Four of seven Electors are required for formal High Throne recognition. Her identity conflict concerns the woman, the Queen and the claimant; no secret ancestry is introduced. Her political opponents retain independent claims and motives. The chapter does not add a child, confirm an heir relationship beyond the authoritative registry, settle the succession, establish a new alliance or depict a final fall. Her transformation is an ongoing change in how she understands continuity and coalition, not a completed political outcome.
+
+## XVI. The audience without applause
+
+The public audience began before the musicians finished their first passage.
+
+The court had requested a display of continuity. The city needed to see the Queen receive petitions, hear the officers and remain present while the palace worked. Isolde understood the purpose. A ruler who disappeared during an interregnum allowed other people to decide what her absence meant. She would not give them that opportunity.
+
+The first petition concerned an unpaid wage. The second concerned a gate toll that had been collected twice. The third asked for a review of a ward boundary. None involved the High Throne. All belonged to the business of governing.
+
+Isolde listened to each petitioner and asked for the relevant record. She did not pretend that the palace could settle a boundary by listening to one side. She did not order the wage paid without checking the obligation. She instructed the toll clerk to preserve the receipts and return with the duplicate entry. The petitioners were not asked to praise her for hearing them.
+
+A courtier leaned close after the third petition.
+
+"Your Majesty, the audience is growing long."
+
+"It is meant to be an audience."
+
+"Some of the visiting houses are waiting."
+
+"They can wait until the petition has been entered."
+
+The courtier withdrew.
+
+She had once regarded the length of an audience as a measure of her control. A ruler who could end a meeting at will looked powerful. But a petition was not an inconvenience that became less legitimate because another guest had arrived. She could not hear every case personally, and she should not. The offices existed to perform that work. The audience had to show that the offices were accessible, not that the Queen could personally answer everything.
+
+When the final petitioner left, there was no applause. One man looked relieved. Another looked uncertain. A woman gathered her papers and asked the clerk to repeat the time of the next hearing. Isolde watched them leave and understood that the audience had produced no simple verdict on her character.
+
+The courtier returned.
+
+"Will Your Majesty receive the western envoys now?"
+
+"Yes. Tell them the audience has ended because the petitions have been entered, not because the hour has become inconvenient."
+
+"Of course."
+
+The envoys entered. The court resumed its formal shape. Isolde greeted them with the cadence expected of the Queen. Beneath it, she kept the memory of the petitions: a government could not ask for recognition while treating the daily work of its own offices as secondary.
+
+## XVII. The western houses and the price of confidence
+
+The Western Houses wanted assurances about the capital's security and the continuity of their own jurisdictions.
+
+Cedric Ashbourne had not offered an unconditional endorsement. He had asked what the palace would require of the western banners and what the banners would receive in return. His position was sensible. An Elector who committed his constituency without limits would have little left to negotiate when the next crisis arrived.
+
+Isolde met the western representatives with the relevant military and legal papers before her.
+
+"The palace needs a clear commitment," one representative said.
+
+"The palace needs an honest one."
+
+"Can you guarantee that the Western Houses will retain their local courts?"
+
+"Under the existing instruments, yes, subject to the terms of those instruments and the jurisdiction of the lawful courts."
+
+"And the garrisons?"
+
+"The capital requires a security arrangement. It does not require the permanent transfer of every western levy."
+
+"Would you accept a rotation?"
+
+"I would examine one."
+
+The representative glanced at Cedric Ashbourne's written position. "That is not a commitment."
+
+"It is a commitment to examine a proposal that has not yet been defined."
+
+The man looked dissatisfied.
+
+Isolde understood why. A claimant who could promise more would appear more decisive. But a promise without a funded plan would become a debt that the next government would either break or satisfy at the expense of something else.
+
+She asked for a draft rotation, the number of days required, the supply responsibility and the authority under which each unit would serve. The representatives could return with a proposal. The palace would answer it.
+
+The meeting did not bring her the four recognitions. It did produce a clearer description of what the Western Houses wanted to defend.
+
+She realised that her strongest negotiating position did not always come from offering the most generous term. It came from knowing which term the institution could actually sustain.
+
+The courtier who had advised a more confident promise remained silent until the representatives had left.
+
+"Would a stronger assurance have helped?" he asked.
+
+"It would have helped the room."
+
+"And the Houses?"
+
+"That is what we have yet to learn."
+
+She did not enjoy saying it. She had spent years learning to command a room. She was learning that a room's response was not the same as a constituency's consent.
+
+## XVIII. The letter from the rival's side
+
+A letter bearing Edric Aldricson's name reached the palace through a formal channel.
+
+Isolde did not open it alone. She asked that the seal, sender and delivery be logged. The contents were brief. Edric's side requested that a copy of the relevant testamentary record be made available for review under a recognised procedure. The letter did not contain a personal insult. It did not claim that Isolde was incapable of governing. It asked for access to evidence.
+
+She read it twice.
+
+The first reaction was irritation. The request was another reminder that the palace's authority did not end the constitutional dispute. The second reaction was more useful: the request could be answered without granting Edric the outcome he sought.
+
+She called the chamberlain.
+
+"Can the copy be prepared from the authenticated source?"
+
+"Yes, Your Majesty, if the archive confirms the reference."
+
+"Then ask the archive to confirm it."
+
+"Would you like the answer sent through the royal chancery?"
+
+"Through the same channel by which the request arrived."
+
+The chamberlain paused. "That may make the correspondence appear less formal."
+
+"It is formal enough."
+
+The letter was placed in the outgoing file.
+
+She wondered whether Edric would interpret the answer as a concession. She could not know. She could only make the action clear. A request for the record was not a surrender of the Lion Seat, and providing access to an authenticated copy did not certify the rival's interpretation.
+
+She thought of the name Aldric III. The uncertainty around the King's condition and the succession remained. The palace did not have physical confirmation of his death. The court could not turn a report into a final fact simply because the claimants were preparing their arguments. She would not let the urgency of the contest dictate the language of the record.
+
+A ruler who needed the evidence to agree with her before she allowed anyone to read it was not protecting the Crown. She was protecting her fear.
+
+## XIX. The hard line and the unnecessary wound
+
+A palace adviser proposed a public warning to the undecided Electors.
+
+The draft called refusal to recognise the incumbent claimant a threat to the continuity of Valedorn. It implied that offices which withheld recognition might be treated as disloyal to the realm. The words were forceful. They would make a strong impression. They would also turn constitutional disagreement into a loyalty test.
+
+Isolde read the draft.
+
+"Who wrote this?" she asked.
+
+The adviser identified the office.
+
+"Did the Electors agree that their recognition was a duty owed to the incumbent?"
+
+"They are required to decide the succession."
+
+"That was not my question."
+
+The adviser chose his words carefully. "The draft is intended to make the cost of delay clear."
+
+"Then it should describe the cost of delay, not threaten the people who must decide."
+
+"Your Majesty, the palace cannot appear weak."
+
+"The palace appears weak when it uses a threat because it cannot make an argument."
+
+The adviser bowed, but Isolde could see that he remained unconvinced.
+
+She ordered the draft rewritten. It would state the administrative risks of prolonged uncertainty, the need for lawful recognition and the current limits of the palace's authority. It would not declare that every Elector who withheld a vote was disloyal.
+
+The decision cost her a useful instrument of pressure. It also prevented the palace from making a constitutional claim that could later be used against it.
+
+She was not free of the desire to punish those who made her wait. A part of her wanted to make the cost of refusal personal. The impulse felt decisive. She had learned that a decisive action could still be self-destructive.
+
+She could be cruel. She could also refuse to let cruelty become a substitute for strategy.
+
+The distinction was not a victory over fear. It was a choice made while fear remained.
+
+## XX. The room after the council
+
+The council ended with no new recognitions.
+
+Isolde remained seated after the others had left. The table still held the seven devices. The four recognitions required for the High Throne remained a number she could not command. The Western Houses wanted a security arrangement. Goldmere wanted a credible account of its grain and payment obligations. Veyrmark wanted its neutrality understood. Ironvale required guarantees that would not undermine contracts and labour. The Chartered Cities wanted the charters protected. The Church wanted lawful succession and a record that could survive scrutiny. The Northern Marches wanted autonomy and frontier security.
+
+Each demand was inconvenient in a different way. Together, they were the actual shape of the realm she sought to govern.
+
+She had been tempted to think of the Electors as people who needed to be persuaded to recognise what was already obvious. But what was obvious to her was not necessarily obvious to the office-holder who would have to answer for the consequences. A vote was not proof that the voter loved her. It was a decision that the settlement could be defended.
+
+The thought disturbed her because it made political legitimacy less personal than she wanted it to be.
+
+She wanted to be chosen. She wanted the Lion Seat to remain hers. She wanted the public rituals to confirm that the woman beneath the crown had not spent her life preparing to be discarded. But the realm could not be reduced to that desire. It required institutions that would continue even if a different claimant prevailed.
+
+That possibility frightened her.
+
+She looked at the seven devices. She did not move any of them.
+
+The next council would meet. The next petitions would arrive. The archives would examine the record. The wards would need food. The guards would need relief. The household would need its accounts. The palace could either treat those obligations as evidence of its fitness to govern or neglect them while demanding that people applaud the crown.
+
+Isolde rose.
+
+She had not renounced the Lion Seat. She had not agreed to an outcome she did not believe lawful. She had not become suddenly forgiving toward rivals or careless about threats. Her transformation was narrower and harder: she had begun to understand that continuity could not be manufactured by making everyone else dependent on her certainty.
+
+She would have to earn it in the work.
+
+## XXI. The woman who takes off the crown
+
+The crown was removed only after the last dispatch had been sealed.
+
+Isolde placed it on the stand and waited until the chamberlain had closed the door. She did not ask anyone to witness the moment. There was no need to turn the private act into a ceremony.
+
+Without the crown, the room became quiet. The papers remained. The letters remained. The next day's schedule remained. The person who had made the decisions remained too.
+
+She had spent so much effort preserving the office that she had nearly allowed herself to believe that the office was the whole of her identity. The fear had made her protective. It had also made her suspicious. She could see how a ruler might become trapped in the need to prove that every refusal was an attack, every concession a humiliation and every question a challenge to the crown.
+
+That path remained possible. It would not arrive as madness. It would arrive through choices that felt practical at the time: a harsher order to prevent a delay, a threat to force a vote, a private punishment to discourage dissent, a refusal to hear an inconvenient report. Each could be explained. Together they could make a ruler unable to hear the realm.
+
+She had not yet taken that path to its end. She was not certain she would never take it. The knowledge of the danger did not make her immune.
+
+She sat and looked at the blank space beside the next day's agenda. The room was neither a sanctuary nor a prison. It was where she worked.
+
+She wrote a note for the morning council: the Electoral replies were to be assessed by their actual terms, not by the tone in which they arrived. She added that any report alleging disloyalty must identify the action and evidence supporting the allegation. The instruction would not prevent every misuse of authority. It would establish a standard the offices could be asked to follow.
+
+She signed it and left the crown on its stand.
+
+The woman beneath it was not free of ambition. She was not free of fear. She was still the claimant. But she could recognise that another person's refusal did not erase her own existence, and that the Crown would mean little if it survived only by making the realm afraid to speak.
+
+She extinguished the lamp.
+
+## XXII. The first answer after the pause
+
+The reply to the neutral-procedure proposal arrived before the next council.
+
+It accepted a meeting in principle and requested that the agenda include the status of the palace seals, the authority of the Electoral offices and the records available to every claimant. The wording was cautious. It did not promise support. It did not make the meeting a public recognition of Isolde's authority.
+
+The chamberlain called it a useful opening.
+
+Isolde read it once, then asked for the original message and the delivery record. She did not want the palace to celebrate a paraphrase. The words mattered. The other party had accepted a meeting, not the claim.
+
+"Shall we announce it?" the chamberlain asked.
+
+"No."
+
+"Would it not reassure the court?"
+
+"It may reassure the court that we have a meeting. It may also persuade the city that we have a settlement. We have neither."
+
+The chamberlain bowed.
+
+Isolde drafted an acknowledgement. It confirmed the time and scope of the meeting and stated that the palace would bring the authenticated records within its custody. It did not imply that every issue could be resolved there.
+
+She asked the clerk to prepare a separate list of documents that the palace did not hold. The distinction would prevent a later argument that a missing record had been withheld when it had never been in the archive's custody. She also asked that the other party be invited to identify any additional documents they wished to submit.
+
+"That gives them room to introduce material we have not seen," the clerk said.
+
+"It gives us notice of what they intend to introduce."
+
+"And if the material is damaging?"
+
+"Then we will examine it."
+
+She signed the reply.
+
+When the clerk had left, Isolde remained at the table. The pause before the answer had felt long. She had wanted to control it. Instead, she had allowed it to reveal what the other side needed and what the palace would have to prepare.
+
+This was not submission. It was preparation.
+
+She thought about the difference between being obeyed and being believed. Obedience could be secured by the guards at the gate. Belief required more: a record that could be examined, a procedure that did not punish disagreement, an office that remained credible when its current holder was challenged. She wanted both, but she could not obtain the second by multiplying the first.
+
+The Lion Seat remained hers to defend. It was not hers to define without the realm.
+
+She closed the folder and summoned the next report.
+
+## XXIII. The silence after the royal answer
+
+The next public statement was shorter than the court had requested.
+
+It confirmed that the palace would continue to discharge its lawful administrative duties, that the Electoral process remained open and that the Queen would receive authenticated records through the recognised channels. It did not list the names of undecided Electors. It did not imply that a vote had been secured. It did not accuse any rival of delaying the realm for private gain.
+
+A courtier advised her that the statement lacked grandeur.
+
+"Then it is fortunate that it is a statement, not a coronation," Isolde replied.
+
+The courtier lowered his head. She saw that he had wanted a phrase he could repeat. She had wanted a sentence that could be defended.
+
+The response from the city was mixed. Some found the statement reassuring because it did not claim an outcome. Others thought it too cautious. A few wanted a stronger assertion of the palace's authority. Isolde read the summaries without asking the clerks to combine them into one public mood.
+
+There was no single public mood.
+
+She had once found that uncertainty intolerable. Now she understood that a realm was not a room to be quieted by a single voice. People could hold different opinions and still obey the lawful offices. The Queen could hear criticism without making it a personal wound. She could also defend the authority she held without pretending that it answered every question.
+
+She signed the last copy and returned it to the chancery.
+
+The crown remained on her head until the day's work ended. It felt heavier than it had in the morning. She did not mistake the sensation for an omen. It was only the pressure of metal, the fatigue of a long day and the weight of a decision that had not been settled.
+
+She would return to the council in the morning. The four recognitions remained necessary. The palace seals remained in her custody. The realm had not chosen its next sovereign.
+
+She could live with an unfinished answer for another day.
+
