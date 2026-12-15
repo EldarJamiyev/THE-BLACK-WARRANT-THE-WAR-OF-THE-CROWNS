@@ -763,3 +763,261 @@ He closed the folder and left the signet on the table.
 ## Continuity note
 
 Cassian remains Eldar's cousin. Their early family relationship and affection are genuine, not retroactively false. His later compromise remains connected to Veiled Court influence, coercive surety-debt pressure and Severic Nhal. Cassian's private knowledge is not transferred to Serella, Aliya, Cedric, Lucien or other characters without a credible evidence route. Severic's upper hierarchy and direct patrons remain undisclosed. This chapter does not fix an eventual exposure, confession, verdict, exile, reconciliation or final relationship state. Pressure explains the circumstances but does not remove Cassian's agency or responsibility.
+
+## XV. Lucien's arithmetic
+
+Lucien Veyne did not treat a conversation as a contest to be won.
+
+Cassian had once found that infuriating. It was easier to argue with a man who wanted the last word. Lucien wanted the missing premise. He could let a silence remain unfinished while he considered whether the question beneath it had been stated correctly.
+
+They met over a set of commercial schedules. Lucien had not asked to see the protected correspondence. He had asked for the public obligations, the delivery estimates and the terms that could be verified without trespassing into another person's private record. Cassian understood the distinction. It did not make the meeting comfortable.
+
+"You have divided the obligations by counterparty," Lucien said.
+
+"That is the ordinary way to do it."
+
+"Not always. Some entries are divided by the place where the payment is collected. Others by who guarantees the delivery."
+
+"Then the account is not a single account."
+
+"It is several accounts that refer to the same obligation."
+
+"That is why the clerk needs a good table."
+
+"And a table that does not hide the overlap."
+
+Cassian smiled. "You and Serella should share a room."
+
+"We would disagree about the best way to label the shelves."
+
+"At last, a civil war with a limited objective."
+
+Lucien did not laugh immediately. He traced one line with a finger. "This figure is a promised amount, not a funded amount."
+
+"Yes."
+
+"And this one is a possible extension."
+
+"Conditional."
+
+"Not approved."
+
+"Not approved."
+
+"Then it should not be included in the amount available to the House."
+
+Cassian looked at him. "It is included in the projected position."
+
+"That is not the same thing."
+
+"No. It is a projection."
+
+"Then write projection."
+
+Cassian felt irritation rise, partly because Lucien was right. He had been accustomed to making a statement more favourable by presenting the best possible outcome beside the current position. It was not necessarily false. A forecast could be useful. But the person reading it needed to know which figure could actually be spent.
+
+He corrected the note.
+
+Lucien watched him do it. "You do understand why the distinction matters."
+
+"Of course."
+
+"Then why was it not made?"
+
+"Because the projection was useful."
+
+"To whom?"
+
+Cassian glanced up. "You ask that as though the answer is always a confession."
+
+"No. I ask because a useful figure can be useful to one person and misleading to another."
+
+Cassian set down the pen. "You think I have arranged the account to favour my position."
+
+"I think the account favours the conclusion that its author has chosen to present. I am asking what would change the conclusion."
+
+The answer was annoying in its restraint. Lucien had not claimed a secret. He had not accused Cassian. He had identified the way a document might conceal its own assumptions.
+
+"What would change it," Cassian said, "is confirmation that the conditional extension is available."
+
+"Then the account should state that the extension is conditional and name the document that would make it available."
+
+Cassian nodded.
+
+Lucien turned to the next page. "I am not asking you to tell me what you cannot properly disclose."
+
+"How considerate."
+
+"I am asking you not to use the part you can disclose to imply a certainty you do not have."
+
+Cassian looked at the figures. He could have turned the moment into a joke. Instead, he amended the page.
+
+The meeting taught him something uncomfortable. A person could challenge his method without knowing the secret he was trying to protect. The ordinary discipline of clear accounting could make his private arrangements harder to defend. He could not solve that problem by declaring the other person suspicious. Lucien was doing his work. Cassian was responsible for the figures he placed before him.
+
+When the meeting ended, Lucien gathered the papers.
+
+"Do you believe I have made the account less useful?" Cassian asked.
+
+"No."
+
+"Only less convenient?"
+
+"More useful to someone who has to make a decision."
+
+Cassian smiled. "A very severe compliment."
+
+"It was not intended as one."
+
+"That is why it will be remembered."
+
+Lucien left without pressing for another answer. Cassian stayed with the corrected figures. He had lost a small advantage in presentation and gained a clearer account of what was actually available. He could not decide whether to be pleased.
+
+## XVI. The counting-house door
+
+The counting-house sent a clerk with the certified copy and a note explaining which records were still being located.
+
+Cassian received them in a side room, away from the main family offices. He had requested the copy through the proper channel. The seal was intact. The clerk's explanation was narrow. It did not answer every question, and it did not claim to do so.
+
+"Has the original been found?" Cassian asked.
+
+"The archive clerk has confirmed the receiving office. The original is still being retrieved from the bound correspondence."
+
+"Who has custody?"
+
+"The receiving office has custody of the bound volume. The loose instrument was entered against it."
+
+"Was the entry made at the same time?"
+
+"The index says so. The original must be examined before I can confirm the hand and the exact place."
+
+Cassian studied the man's face. "You have been instructed to avoid answering questions."
+
+"I have been instructed not to claim more than I can prove."
+
+"That is a distinction often used by people who dislike answering."
+
+The clerk hesitated. "I would rather return with the correct answer than give you one that fails when checked."
+
+Cassian let the silence rest. There was no reason to punish a clerk for doing the work correctly. He had spent too long treating incomplete information as an inconvenience imposed on him by other people's caution. Now he could see how easily his own impatience might produce another false certainty.
+
+"Then return with the correct answer," he said. "Bring the original's reference and the chain of custody. If the document cannot be found, state that plainly."
+
+"Yes, my lord."
+
+The clerk bowed and left.
+
+Cassian opened the certified copy again. The wording was formal. The terms appeared straightforward. The copy did not contain everything he wanted it to contain. He could imagine how the missing original might complicate the picture. He could also imagine how a reader might treat the absence itself as evidence of concealment. Neither possibility was established.
+
+He disliked the feeling of being unable to control what the next person would infer. He had built much of his self-image around the skill of shaping an interpretation before anyone else could shape it. The counting-house clerk had offered him no dramatic opposition. He had simply refused to make the evidence cleaner than it was.
+
+The ordinary world was becoming difficult to manage.
+
+That afternoon, Cassian walked through a corridor he had known for years. He passed servants carrying folded linen, a messenger waiting for a seal and two officers discussing a route inspection. Everyone seemed to have a task with a beginning, a middle and an end. He knew that this was an illusion. Their work was subject to delay, interruption and error, just as his was. But their obligations were visible. The route officer could point to the road. The messenger could point to the sealed dispatch. The servants could count the linen.
+
+Cassian had wanted a private sphere where his actions could be understood only by him. He had mistaken that privacy for freedom. Now each concealed detail created another person whose answer he needed to control.
+
+He returned to his room and wrote a note to the counting-house thanking the clerk for the distinction between the index and the original. The note felt absurdly formal. He sent it anyway.
+
+## XVII. The usefulness of an honest disadvantage
+
+Cassian had never been afraid of a difficult bargain.
+
+He had been afraid of one in which the other party knew more than he did and could choose when to reveal it. His pride had made that fear worse. He disliked the thought that someone might regard him as a man who could be managed by a debt. He disliked even more the possibility that they were right.
+
+The surety pressure had narrowed his choices. It had not removed them. The distinction remained the hardest one in the chapter of his life he had not yet learned how to read without defending himself.
+
+He thought about the first agreement and the reasons he had accepted it. He had wanted independent influence. He had believed that a private channel could serve the family while establishing his own standing. He had expected that his skill with negotiation would allow him to control the risks. He had underestimated how a counterparty could use information and timing against him. He had treated secrecy as a tool and then discovered that the tool had a handle on both sides.
+
+There was no single moment in which he had become a different person. There had been small decisions, each with a plausible explanation. He had waited for a document. He had permitted a wording to remain vague. He had accepted a promise where a receipt was required. He had answered one question with a joke. He had delayed a conversation because he did not want to hear the next question. Each action had seemed survivable. Together they had made his position harder to defend.
+
+He did not want a moral lesson that made him simple. He had been clever and frightened. He had been affectionate and ambitious. He had been coerced and had chosen. He had been capable of real kindness while arranging an obligation that could harm others. Those contradictions were not an excuse to avoid judgement. They were the shape of the person who would have to answer for what he had done.
+
+He considered what a better use of his ability might look like. He could still negotiate a trade agreement. He could still identify a weak clause. He could still see where a promise exceeded the available coin. He could still make a room laugh. None of those skills required secrecy without limit. A person could be influential without becoming indispensable. He could seek responsibility that others could inspect.
+
+That would mean accepting a loss of control. It might also mean recovering a kind of respect that could not be bought through access.
+
+The thought did not make him eager. He had not yet proved that he could live by it.
+
+He opened a clean sheet and drafted a list of outstanding questions. He separated what had been confirmed from what had merely been reported. He marked the copy as certified but not original. He recorded that the chain of custody remained pending. He did not omit the pressure on the obligation, and he did not describe it as a complete defence. The page was not an apology. It was a piece of work.
+
+At the bottom he wrote: My responsibility for entering the arrangement remains separate from the counterparty's responsibility for the pressure now being applied.
+
+He read the sentence slowly. It did not say that both parties were equally responsible. It did not absolve him. It did not deny that he had been pressured. It preserved the distinction.
+
+He placed the page with the other documents.
+
+There was no audience to reward him for it. No one had seen the work. No relationship had been repaired by the act of writing it. The value of the document lay in what it could later establish.
+
+For once, Cassian did not mind that.
+
+## XVIII. The last word withheld
+
+When he next saw Eldar, the sovereign was speaking with a clerk about the northern report. Cassian waited until the clerk had left.
+
+"The counting-house has sent the certified copy," he said. "The original is being retrieved. I have recorded the distinction."
+
+Eldar looked at him. "Thank you."
+
+"It is not a complete answer."
+
+"No. It is the answer available now."
+
+Cassian almost smiled. "You make patience sound like a constitutional office."
+
+"It is not."
+
+"Then it should be."
+
+Eldar's expression remained steady. "The original matters."
+
+"I know."
+
+"Bring it when it arrives."
+
+"I will."
+
+Cassian had prepared another sentence. It concerned the family, and the fact that he did not want to lose the old relationship. He had rehearsed it until it sounded both polished and false. Now, standing before Eldar, he realised he could not ask for the relationship to be restored by saying that he valued it. The words would be another attempt to secure an outcome before the evidence had been examined.
+
+He withheld them.
+
+Eldar turned back to the northern report. Cassian left the room without the reassurance he had wanted.
+
+The absence of a final word was not a victory. It was the first honest thing he had done in a conversation where a better joke would have been easier.
+
+He still wanted influence. He still wanted the family to remember him with affection. He still feared the consequences of disclosure. He did not know how the matter would be judged. What he knew was that the next document would arrive, and the next conversation would be about what it established.
+
+He would have to answer.
+
+## XIX. A habit worth keeping
+
+The next morning, Cassian opened the correspondence book before he opened the market summaries. He wanted to begin with the question that could be answered, not the one he most feared.
+
+He entered the date as recorded by the clerk, identified the copy as certified, and left the original's field blank pending delivery. He did not write that the missing instrument had been lost. He did not write that its absence proved concealment. He wrote only that the receiving office had confirmed the volume in which it was held and that retrieval remained in progress.
+
+The entry looked painfully ordinary.
+
+He remembered how often he had once admired an elegant ledger. A good ledger could make a complicated business seem simple. It could show an obligation, a payment and a balance with such neatness that the people represented by the figures disappeared. He now understood that neatness was not always clarity. Sometimes the most honest page was the one that admitted what it could not yet say.
+
+A clerk came to collect the book. Cassian watched him check the entry and initial the margin.
+
+"Is something wrong?" Cassian asked.
+
+"No, my lord. I was confirming that the original is still outstanding."
+
+"That is correct."
+
+The clerk closed the cover. "Then I will leave the request open."
+
+"Yes."
+
+The clerk hesitated. "It may be useful to keep the copy beside the request rather than in the completed instruments."
+
+"That is sensible."
+
+The man took the book away. Cassian remained alone with the sense that an institution had done its work without needing him to control it. It was a small thing, but he felt its weight.
+
+He could not decide what he would be after the review. He could not promise that he would never again choose convenience over candour. A declaration of permanent improvement would have been another performance. What he could do was make the next entry honestly, the next answer carefully and the next joke for the pleasure of the room rather than to escape its question.
+
+He picked up the market summaries.
+
+The work was still waiting.
