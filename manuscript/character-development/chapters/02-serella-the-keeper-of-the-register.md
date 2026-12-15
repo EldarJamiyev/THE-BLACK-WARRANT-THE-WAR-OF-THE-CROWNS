@@ -642,3 +642,36 @@ Serella returned the shears to the basket. The instrument would wait until the t
 Aliya understood more about her in that small conversation than she had learned from several formal meetings. Serella took care of things that could not be forced to flourish. She also knew when to stop cutting.
 
 When they eventually returned to the Keep, neither treated the afternoon as wasted. The Register had remained closed for a while. The House had not become less secure.
+
+
+### The youngest brother and the closed Register
+
+Later, when the garden had emptied and the afternoon light reached the inner arcade, Serella heard the familiar weight of a boot on the flagstones. Toğrul had come from the training yard. He wore no armour, only a dark practice coat with the sleeves pushed back, and his hair was still damp at the temples. At twenty-eight he was no longer the boy who had followed Eldar from room to room, but he had kept the habit of looking first for his brother whenever he entered a space that mattered to him.
+
+“Have you seen Eldar?” he asked.
+
+“He is with the papers that arrived before the last bell.”
+
+“Is he expecting me?”
+
+“I do not know.”
+
+Toğrul accepted the answer without asking her to make it different. Serella watched the restraint, because it was not always easy for him. His strength was obvious even when he was standing still; the difficulty was deciding what to do with it when no one had asked him to act.
+
+“You may wait here,” she said. “But I will not send you into his room because you are impatient.”
+
+“I did not ask you to.”
+
+“No. You asked whether he was expecting you.”
+
+He glanced toward the passage that led to the sovereign’s chambers. “If he wants me, he will call.”
+
+Serella heard no resentment in it. Toğrul did not treat her as a rival for authority, nor did he pretend that her office gave her the right to command him. She was his sister. She could disagree with him, remind him of a family obligation or refuse to smooth the way for his impatience. The order he waited for belonged to Eldar.
+
+“Then sit,” she said. “You are making the household guards nervous by standing in the middle of the passage.”
+
+A brief smile moved across his face. “They were nervous before I arrived.”
+
+“That is not a reason to help them remain so.”
+
+He sat. Serella returned to the closed Register. The youngest Garamov did not need a place in the record merely to prove he belonged to the House. His name would be entered where the law and the evidence required it. For the moment, he was simply her brother, waiting for the other one.
