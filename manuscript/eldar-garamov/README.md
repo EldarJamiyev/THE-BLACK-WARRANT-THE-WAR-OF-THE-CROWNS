@@ -8,9 +8,9 @@ Eldar is the setting's singular, near-mythic human standard. In every scene duri
 
 ## Current manuscript
 
-1. [the-making-of-the-unconquered.md](./the-making-of-the-unconquered.md) — expanded lifetime chronicle (Movements I–VII plus Part II — The Private Ledger, Movements VIII–XI), 22,434 whitespace-separated words.
+1. [the-making-of-the-unconquered.md](./the-making-of-the-unconquered.md) — expanded lifetime chronicle (Movements I–VII plus Part II — The Private Ledger, Movements VIII–XI), 22,776 whitespace-separated words.
 
-The chronicle covers childhood and family foundations, adolescence and the ten formative experiences, Frostgate Relief, succession, the Lost Brotherhood and Black Banner, war and frontier trauma, Widow's Notch, the age-26 winter-crossing mistake, Elira's final illness and death, Greybridge, marriage to Aliya, and Eldar's public/private emotional interiority.
+The chronicle covers childhood and family foundations, including Toğrul as Eldar’s four-years-younger full brother, adolescence and the ten formative experiences, Frostgate Relief, succession, the Lost Brotherhood and Black Banner, war and frontier trauma, Widow's Notch, the age-26 winter-crossing mistake, Elira's final illness and death, Greybridge, marriage to Aliya, and Eldar's public/private emotional interiority. Toğrul’s companion biography separately develops the youngest Garamov sibling and household champion without turning him into a commander or Black Banner enrollee.
 
 ## Character Excellence Programme
 
@@ -51,10 +51,16 @@ The full inspiration crosswalk and thematic register are maintained in the biogr
 
 ## Childhood companion interlude
 
-- [childhood-before-the-watershed.md](./childhood-before-the-watershed.md) — 2,638 words of additional childhood scenes, from infancy/early household life through age fourteen, complementing Movement I.
+- [childhood-before-the-watershed.md](./childhood-before-the-watershed.md) — 2,840 words of additional childhood scenes, from infancy/early household life through age fourteen, complementing Movement I.
 
-The interlude gives clearer stages for the early household years, small duties, Serella and Cassian, Blackthorne Ward, Elira's legal teaching, Roderan's practical instruction, age-12 Frostgate Citadel and the threshold of adolescence. It does not invent a birth date or birth emergency. Read it before the seven-movement chronicle for the most detailed childhood sequence.
+The interlude gives clearer stages for the early household years, small duties, Serella, Toğrul and Cassian, Blackthorne Ward, Elira's legal teaching, Roderan's practical instruction, age-12 Frostgate Citadel (when Toğrul is eight) and the threshold of adolescence. It does not invent a birth date or birth emergency. Read it before the seven-movement chronicle for the most detailed childhood sequence.
 
+
+## Toğrul Garamov — character biography companion
+
+- [togrul-garamov-the-black-thorn.md](./togrul-garamov-the-black-thorn.md) — 3,628-word canon-bound biography of Eldar’s younger full brother, age twenty-eight at Campaign Day 1. It records his official portrait, physical and combat profile, temperament, 100/100 exclusive loyalty to Eldar, family relationships, command boundaries and grounded gameplay role.
+
+This is a supporting biography, not a numbered viewpoint chapter and not part of the 10,001-word completed-chapter register. It does not alter the established House succession order or the Black Banner’s 1,000-sworn strength.
 
 ## Named adversaries
 
