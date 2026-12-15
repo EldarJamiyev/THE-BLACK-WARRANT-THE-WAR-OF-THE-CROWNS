@@ -906,3 +906,180 @@ He left the table.
 The Banner would continue under its chain of command. Cedric's duty was not to make himself indispensable. It was to preserve the institution's ability to act well when he was not in the room.
 
 That, too, was part of the oath.
+
+
+---
+
+## XXIX. The authority to stop
+
+A commander had to know when a task should not continue.
+
+Cedric had spent much of his service considering what made an order executable. He had paid attention to readiness, personnel, equipment, the meaning of the mission and the authority under which the work was assigned. He now paid more attention to the point at which the original instruction ceased to be safe or meaningful.
+
+He reviewed an exercise plan that described how to begin and how to complete the task. It did not describe what the officer should do if the condition on which the task depended changed. The plan assumed that the original objective would remain available for the whole exercise.
+
+Cedric asked the author what would happen if it did not.
+
+The author said that the officer would use judgement.
+
+"On what authority?"
+
+The answer was incomplete.
+
+Cedric did not want every field decision to become a request for permission. That would create delay and deny an officer the ability to act within the responsibility entrusted to them. But the plan had to distinguish an authorised adjustment from a change to the mission. The first could be made under the stated discretion. The second required the appropriate command decision.
+
+He asked the author to define the condition that would trigger reassessment and the person responsible for receiving the report. The exercise would remain flexible, but its flexibility would have a purpose and a boundary.
+
+The author returned with a revised plan. Cedric examined it and found the stopping condition clearer. He approved it for the existing training process.
+
+The officer asked whether this was a lesson taken from Greybridge.
+
+Cedric said that Greybridge was one example, not the only reason. The duty existed in every task where conditions could change. A commander who knew only how to begin would be unprepared when continuing became the wrong decision.
+
+The ability to stop was not a surrender of initiative.
+
+It was part of command.
+
+---
+
+## XXX. The record that survived the handover
+
+Cedric reviewed the handover notes after the next officer had used them.
+
+The new commander had followed the status of the equipment inspection, kept the readiness categories separate and returned the training report with the unresolved issue clearly stated. The record had worked without Cedric having to explain it again.
+
+He was satisfied.
+
+One item had been interpreted differently. The next officer had thought that the provisional status could be used for planning, provided that it was not treated as final. Cedric had intended that it be used only for preliminary discussion. The distinction had not been written clearly enough.
+
+He asked the officer to show him the sentence.
+
+The officer did.
+
+Cedric saw the ambiguity. He amended the handover note and asked that the corrected version replace the one in the current file, while the original remained in the record with its supersession note. He did not blame the new commander for following a reasonable reading.
+
+A handover was not successful merely because the next person completed the assigned work. It also had to reveal where the previous commander's language had been incomplete. A record that survived the handover without questions might be excellent; it might also be too thin to invite the next person to examine it.
+
+Cedric asked the officer what else had been unclear. The answer concerned a reference to an earlier training schedule. The old title had been retained, but the schedule itself had been amended. Cedric added the current reference and linked the two versions.
+
+The officer thanked him.
+
+Cedric considered the exchange useful. The next commander had not simply inherited a set of instructions. The officer had tested them against the work and found where the record needed improvement.
+
+Cedric could not make himself indispensable by being the only person who understood his own decisions.
+
+He could make the command stronger by ensuring that another person could understand, question and carry them forward.
+
+---
+
+## XXXI. The order that belonged to the sovereign
+
+A request came to Cedric asking for a military commitment that had not yet been authorised by the sovereign.
+
+The request was framed as a matter of urgency. It came from a person who had a legitimate concern and wanted the Banner's support. Cedric understood why the request had been made. He also understood that the military charter did not give him the right to commit the Banner to any purpose he considered worthy.
+
+He asked what authority the request relied upon.
+
+The messenger referred to the importance of the situation.
+
+"That is a reason for consideration. It is not the authority."
+
+The messenger argued that the sovereign would likely approve.
+
+Cedric refused to treat a predicted approval as an actual order. He prepared the military assessment, stated what support would require and identified the duties that would be affected. He sent the request to the proper authority.
+
+The messenger was disappointed.
+
+"You could save time by acting now."
+
+"I could create a problem by acting without the authority."
+
+Cedric did not use the charter as an excuse to avoid a difficult decision. He completed the assessment promptly and made sure that the sovereign would have the information needed to decide. He did not hold the request back. He did not make the commitment himself.
+
+The answer came through the proper channel. The sovereign directed the course. Cedric prepared the execution within the order.
+
+He did not need to know every political consideration that had shaped the decision. His task was to understand the instruction and ensure that the Banner could carry it out within its capacity.
+
+The moment reinforced a boundary he had always known but still had to practise. A Captain-General could give advice and exercise the authority entrusted to him. He could not turn his own judgement into the sovereign's command.
+
+The Banner's loyalty depended on that distinction.
+
+---
+
+## XXXII. The man who did not need to be first
+
+Cedric watched a training review in which a junior officer received credit for identifying a problem before the senior staff had noticed it.
+
+The officer's observation was correct. The exercise notes were amended, and the instructor thanked the member. Cedric did not intervene to place his own name beside the correction. He had seen the issue only after the junior officer reported it.
+
+The moment was small. It mattered to him.
+
+A commander could become attached to being the person who saw the problem first. The attachment might make him dismiss a useful observation because it came from a subordinate. It might lead him to repeat a correct insight as though he had produced it. Either response weakened the command.
+
+Cedric wanted the Banner to recognise accurate work without making recognition a contest.
+
+He asked the instructor to make sure the correction was attributed to the person who had raised it. The record would show who had observed the problem and who had authorised the change. The two responsibilities were different, and both deserved accurate description.
+
+The instructor accepted the direction.
+
+Cedric thought about Eldar. The sovereign's authority did not require every good idea to originate with him. Cedric's command did not require every improvement to originate with him. A leader who had to be first in every matter would eventually surround himself with people who waited for his answer.
+
+The Banner needed initiative at every level.
+
+It needed the chain of command to make that initiative accountable, not invisible.
+
+Cedric returned to the readiness board.
+
+The corrected figure remained in place. The next task belonged to the officer assigned to it. The command would proceed without needing to turn every useful act into a personal victory.
+
+He was content with that.
+
+---
+
+## XXXIII. The oath in the next man's hands
+
+Cedric had spent years maintaining a chain of command. He knew that the chain would one day pass through another hand.
+
+He did not know who would hold every future duty. He did not need to invent a successor or assign a new appointment to understand the responsibility. The institution had to be prepared for continuity beyond the present group of officers.
+
+He reviewed the command notes and asked whether the standards could be understood by someone who had not participated in the earlier discussions. The first answer was that the written orders were sufficient. Cedric asked the officer to explain one of the decisions without relying on memory. The explanation exposed a missing reason.
+
+He asked for the record to be amended.
+
+The new note identified the purpose, the authority, the trade-off and the condition that would require review. It did not turn the decision into a permanent rule. It stated why the decision had been made under the circumstances then known.
+
+Cedric wanted future officers to inherit the ability to judge, not a set of outcomes they were forbidden to question. The oath would bind them to the Banner's purpose and standards. It would not require them to repeat every method without considering whether the conditions remained the same.
+
+He thought of Aldwin's founding records. They preserved the original practice and the later correction. He thought of Kael's exercise, which taught initiative and the condition for stopping. He thought of Eldar's authority, which required honest counsel and lawful execution. Each example pointed to the same duty: preserve what is essential, examine what is contingent and record why a decision has changed.
+
+The oath would pass to the next member.
+
+Cedric's task was to ensure that the institution remained worthy of it.
+
+---
+
+## XXXIV. The oath that must think
+
+Cedric returned to the command room after the last review.
+
+The muster board was accurate as far as the latest checks established. The outstanding inspection remained pending. The training exercise had a clear objective and a defined stopping condition. The handover record had been corrected. The military charter and the civil Writ remained separate. The sovereign's authority remained the source of the commitments that required it.
+
+He did not mistake an orderly room for a completed duty.
+
+Tomorrow could bring a new report, a change in readiness or a request that tested the boundaries of the command. He would have to examine the facts, state the implications and make the recommendation. The people under his authority would need clear orders and the room to exercise responsible judgement. The sovereign would need honest counsel. The institution would need a record that could be checked.
+
+Cedric had once thought the oath was strongest when its words were repeated without hesitation. He now understood that the words mattered most when they required the person who had sworn them to think.
+
+An oath that did not think could become a reflex. A command that did not think could become a danger. Loyalty that did not think could become a demand for silence. Discipline that did not think could turn a standard into an excuse.
+
+The Banner needed something better.
+
+It needed members who understood the promise, officers who could explain the order and commanders who accepted the limits of their authority. It needed the courage to report a mistake and the restraint to avoid making one worse. It needed a memory that could guide without imprisoning the present.
+
+Cedric placed the final note in the file.
+
+The work remained.
+
+That was not a failure of the oath.
+
+It was the reason the oath had to be kept.
