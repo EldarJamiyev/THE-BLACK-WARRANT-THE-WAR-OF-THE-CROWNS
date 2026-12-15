@@ -278,6 +278,7 @@ function makeUnauthorized(actorId = 'unknown', actorPolityId = 'unknown', reason
  * Authority levels:
  *  - 'player_sovereign': Grand Duke Eldar Garamov ('eldar_garamov' or direct 'garamov_domain' player context)
  *  - 'delegated_officer': Sworn Garamov Domain NPC (checked against live delegation toggles per command)
+ *  - 'personal_champion': Household combatant with no sovereign, officer, or adviser command authority
  *  - 'domain_adviser': Sworn Garamov Domain NPC in recommendOnly mode (can recommend, cannot execute unilaterally)
  *  - 'foreign_polity': External ruler, envoy, or polity (can only respond to pacts addressed to their own polity)
  *  - 'unauthorized': Unknown, malformed, or contradictory identity (denied all execution)
@@ -338,6 +339,16 @@ export function resolveActorAuthority(sim, actorContext) {
       }
 
       const effectivePolity = canonicalPolity || rawPolityId;
+      if (npc.role === 'personal_champion') {
+        return {
+          actorId: npc.id,
+          actorPolityId: effectivePolity,
+          authorityLevel: 'personal_champion',
+          recommendOnly: false,
+          valid: true,
+          reason: null
+        };
+      }
       if (effectivePolity === 'garamov_domain') {
         return {
           actorId: npc.id,
@@ -397,6 +408,16 @@ export function resolveActorAuthority(sim, actorContext) {
         actorId: 'eldar_garamov',
         actorPolityId: 'garamov_domain',
         authorityLevel: 'player_sovereign',
+        recommendOnly: false,
+        valid: true,
+        reason: null
+      };
+    }
+    if (npc.role === 'personal_champion') {
+      return {
+        actorId: npc.id,
+        actorPolityId: npc.polityId || 'garamov_domain',
+        authorityLevel: 'personal_champion',
         recommendOnly: false,
         valid: true,
         reason: null
@@ -468,6 +489,15 @@ function checkCommandPermission(sim, cmd, params, auth) {
       isRecommendation: false,
       canPlayerRatify: false,
       reason: auth?.reason || 'Unauthorized actor identity.'
+    };
+  }
+
+  if (auth.authorityLevel === 'personal_champion' || auth.actorId === 'togrul_garamov') {
+    return {
+      allowed: false,
+      isRecommendation: false,
+      canPlayerRatify: false,
+      reason: `Personal champion "${auth.actorId}" has no command or delegated-officer authority; Garamov Domain actions require Eldar's sovereign seal.`
     };
   }
 
