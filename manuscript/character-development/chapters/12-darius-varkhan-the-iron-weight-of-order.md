@@ -1858,3 +1858,176 @@ The central seal could authorise a duty.
 It could not perform that duty for the people who received it.
 
 The iron weight of order lay in the responsibility that followed the seal, and in the willingness to carry that responsibility when the report was difficult to read.
+
+
+---
+
+## LVII. The official who counted only what the centre could see
+
+A central office submitted a review of provincial compliance. Its measures were clear, its figures consistent and its conclusion confident. Darius asked whether the review included obligations that the centre could not directly observe.
+
+The director said that the review measured what had been formally reported. Darius asked what happened to a duty that had been completed locally but had not been entered in the central register. The director replied that it could not be counted until it was reported.
+
+"Then the review measures our knowledge of the work as well as the work itself."
+
+The director considered the point.
+
+Darius did not suggest that unreported work should automatically be counted. A central authority needed evidence. He did want the report to distinguish between noncompliance and missing information. An office that had failed to perform a duty was different from an office whose report had not yet arrived. Both could produce an empty field. The causes and remedies were not the same.
+
+He asked for the review to use separate categories: confirmed completion, confirmed failure, pending verification and no report received. The central office would examine the reporting process where information was missing. It would not assume that every empty field meant that the local authority had failed.
+
+The revised review revealed that some jurisdictions had completed duties whose records were still in transit. Other entries represented genuine delay. The centre could now address each problem appropriately.
+
+Darius approved the correction.
+
+The Empire could govern only what it could understand. It could not confuse the limits of its own information with the limits of the work performed elsewhere.
+
+---
+
+## LVIII. The meeting that required no decree
+
+Two offices disagreed over the interpretation of an administrative instruction.
+
+One wanted the centre to issue a new decree. The other believed that the existing instruction already allowed the proposed method. Both had prepared legal arguments. Neither had asked whether the dispute could be resolved by clarifying the procedure.
+
+Darius read the papers and called for a joint explanation.
+
+The officials described their positions. One was concerned that an informal interpretation might later be treated as a permanent change. The other was concerned that a new decree would make a routine matter unnecessarily difficult. Both concerns were legitimate.
+
+Darius asked whether the existing authority was in dispute or only the way the offices understood it.
+
+After discussion, the officials agreed that the authority itself was clear. The disagreement concerned the sequence and documentation required for a particular case. The central legal office confirmed that the existing instruction permitted the method, provided that the responsible office recorded the reason.
+
+Darius did not issue a new decree.
+
+He asked for a clarification to be circulated through the proper channel and for the original instruction to remain unchanged. The clarification would explain the current interpretation without pretending that a new legal power had been created.
+
+The officials accepted the result.
+
+Darius considered this a useful outcome. A ruler who answered every disagreement with a new decree would create a system in which the written law grew faster than the institutions could understand it. Some disputes required new authority. Others required a careful explanation of the authority already held.
+
+He returned the papers to the legal office.
+
+Not every question required the weight of the seal.
+
+---
+
+## LIX. The report that praised the Emperor and hid the cost
+
+A report described a central measure as successful and praised Darius for having authorised it.
+
+The document contained the result but not the cost. Darius asked the director to explain the omission.
+
+The director said the report had been prepared to show the effect of the imperial decision. The implementation costs were held in separate local records. The director had believed that those records were not relevant to the summary.
+
+Darius disagreed. If the central measure had required local offices to carry additional work, the cost was relevant to the result. It did not necessarily make the measure wrong. It had to be visible if the centre intended to repeat the method.
+
+He asked for the local records to be included in the assessment. The revised report showed that the measure had achieved its main purpose but required more local coordination than originally expected. The central office had saved time while several local offices had spent additional time adapting their procedures.
+
+Darius asked whether the net result still justified the measure.
+
+The director said that it did, provided the next stage included clearer guidance and a realistic implementation schedule.
+
+Darius approved that conclusion.
+
+He asked the writer to remove the personal praise. The report was about the policy, not the Emperor's reputation. If the decision had succeeded, the evidence would show it. If it had imposed costs, those costs belonged in the same account.
+
+The final report was more balanced.
+
+Darius preferred a document that made the policy look complicated to one that made the Emperor look flawless.
+
+---
+
+## LX. The difference between a ruler's intention and a policy's effect
+
+Darius had intended a central instruction to reduce inconsistency.
+
+The review showed that it had produced a different problem in one jurisdiction. The office had interpreted the common requirement correctly but had applied it to a local procedure that served another obligation. The result was not unlawful, but it had created duplication.
+
+Darius read the explanation and felt the discomfort of seeing a reasonable intention produce an avoidable burden.
+
+He asked whether the duplication had been anticipated.
+
+It had not. The original assessment had focused on inconsistency between offices. It had not considered what would happen where a local procedure already achieved the same objective through a different path.
+
+Darius asked the central office to revise the guidance. The common result would remain required. The local procedure could be accepted where the responsible authority demonstrated that it met the standard and preserved the necessary record. The centre would review the evidence rather than insist on a second process.
+
+An adviser worried that this would reduce consistency.
+
+Darius asked whether the purpose was to achieve the same result or to make every office perform the same unnecessary step.
+
+The adviser conceded the distinction.
+
+The guidance was amended. The local office retained its existing procedure under a documented review. Other jurisdictions could request the same consideration if they supplied comparable evidence.
+
+Darius did not describe the revision as a victory for local autonomy. It was a correction to a policy whose first design had been too narrow.
+
+A ruler's intention mattered.
+
+The effect of the policy mattered more to the people who had to live under it.
+
+---
+
+## LXI. The centre that had to hear refusal
+
+An office refused to certify that a task was complete.
+
+The central instruction required the task to be performed, and the office had completed the stated steps. The certification, however, required the official to confirm a result that the available inspection did not establish. The official refused to sign.
+
+The centre's first reaction was that the official had failed to comply.
+
+Darius asked to see the report.
+
+The steps were complete. The result remained uncertain. The official had explained the difference and asked for further examination. The refusal to certify did not mean the office had refused the task. It meant that the official would not attest to a conclusion beyond the evidence.
+
+Darius asked whether the certification wording had been approved by the legal office.
+
+It had.
+
+He asked whether the legal office had considered the distinction between completion of the steps and confirmation of the result.
+
+It had not.
+
+Darius ordered the certification reviewed. The office would report that the steps had been completed and that the result remained under examination. The central authority would receive the information without requiring the official to state what had not been established.
+
+The legal office amended the form.
+
+The official signed the corrected certification.
+
+Darius considered the incident important. A central system needed people willing to refuse a false statement even when the refusal appeared to challenge an instruction. The centre had to distinguish between a refusal to obey and a refusal to misrepresent.
+
+He did not praise the official publicly. He corrected the system that had created the problem.
+
+The centre had heard a refusal.
+
+It had learned what the refusal meant.
+
+---
+
+## LXII. The iron weight of order
+
+Darius looked again at the imperial seal.
+
+It represented authority. It did not represent omniscience, and it did not make every instruction self-executing. A decree required offices that understood it, officials who could carry it out and people who would bear its consequences. The Empire was not made orderly by the Emperor's confidence alone.
+
+He had spent much of his attention on the centre because he believed the centre had to coordinate what no single jurisdiction could manage alone. That belief remained. He had also learned that the centre could become careless when it treated its own summaries as complete and its own intentions as proof of success.
+
+He wanted an Empire in which a report could carry an unwelcome fact without being turned into an act of disloyalty. He wanted local offices to know the limits of their authority and to use the authority they held. He wanted central directives to identify the responsibility they created and the cost they displaced. He wanted the record to preserve corrections rather than erase them.
+
+Those standards did not make the Empire perfect.
+
+They made its failures easier to find and its decisions easier to understand.
+
+Darius placed the seal beside the current report. The decision had been made. The review had identified one correction. The office had amended its process. The original and revised records were both preserved.
+
+He signed the close of the review.
+
+Order had been maintained through the correction, not through the denial that a correction was necessary.
+
+The iron weight of the Empire rested on the work of thousands of people who would never hold the seal. Darius could direct their obligations. He could not carry every task in their place.
+
+He closed the record.
+
+The command had been issued.
+
+The responsibility remained.
