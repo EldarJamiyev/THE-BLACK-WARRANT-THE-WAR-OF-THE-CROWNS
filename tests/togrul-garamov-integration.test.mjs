@@ -259,9 +259,10 @@ test('offline parley turns Toğrul insults and threats into persistent directed 
 
   assert.equal(insult.mode, 'OFFLINE_FALLBACK');
   assert.equal(insult.reactionIntent, 'disrespect');
+  assert.match(insult.reactionNote, /volatile aggression/i);
   assert.match(insult.reply, /I heard you, brother/i);
   assert.ok(afterInsult.trust < before.trust);
-  assert.ok(afterInsult.resentment > before.resentment);
+  assert.ok(afterInsult.resentment > (before.resentment ?? before.rivalry ?? 10));
   assert.equal(afterInsult.loyalty, 100);
   assert.ok(
     sim.state.npcMemories[TOGRUL_GARAMOV_ID].conversationThread.unresolvedGrievances
@@ -277,6 +278,7 @@ test('offline parley turns Toğrul insults and threats into persistent directed 
 
   assert.equal(threat.mode, 'OFFLINE_FALLBACK');
   assert.equal(threat.reactionIntent, 'threat');
+  assert.match(threat.reactionNote, /difficult to intimidate/i);
   assert.match(threat.reply, /Threats do not make me step back, brother/i);
   assert.ok(afterThreat.trust < afterInsult.trust);
   assert.ok(afterThreat.resentment > afterInsult.resentment);
