@@ -1,0 +1,671 @@
+# THE OATH THAT MUST THINK
+## A character chapter for Cedric Ravenshield
+### Third-person limited viewpoint: Cedric Ravenshield
+### Chronology: late-autumn pre-campaign period; no personal age or unsupported service dates supplied
+### Continuity: Eldar's second-in-command and Captain-General; military continuity remains separate from Aliya's civil Regency Writ; the Black Banner is a finite, mortal brotherhood of sworn members; no new battle, casualty, company roster or betrayal is introduced
+
+**Manuscript status:** Canon-bounded expansion of Cedric's command philosophy, institutional duty, relationship with Eldar, care for the sworn Banner, professional standards, private contradictions and independent judgement. His loyalty is demonstrated through honest service rather than automatic agreement. The chapter does not invent his family history, unrecorded campaigns, ranks below him, company names, casualties, promotions or private betrayals.
+
+**Viewpoint boundary:** Cedric is the sole interior viewpoint. He knows his own orders, duties and observations. He may infer what another officer thinks only from conduct or speech. He does not know private information held by Odran, does not resolve Cassian's concealed matters, and does not possess knowledge of events that have not reached him. The Black Banner's finite manpower, readiness and supply limits remain real.
+
+---
+
+## I. The muster that did not begin with a number
+
+Cedric Ravenshield began with the absences.
+
+The muster board showed the men recorded for duty, the men assigned to other obligations and the men who could not be counted for the proposed exercise. The first version had arranged the figures into a single total. It was a clean number. It was also a poor way to begin a command decision.
+
+He read the list again.
+
+A man assigned to a watch was not available for a field exercise simply because he was not on the exercise roster. A man recovering from illness was not idle. A man undergoing equipment inspection was not free to be placed elsewhere. A man who had completed a long duty required rest, even if he had not been formally excused from service. The list contained several kinds of absence, and each had a different meaning.
+
+Cedric placed the first sheet beside the corrected board.
+
+"Who prepared the total?" he asked.
+
+The adjutant identified the clerk.
+
+"Bring him."
+
+The clerk entered with the careful expression of someone who expected a reprimand. Cedric did not begin with blame.
+
+"Show me how you reached this number."
+
+The clerk explained. The total had been calculated from the men not assigned to the specific exercise. The clerk had not included personnel on a different watch because that duty was not part of the exercise. The arithmetic was correct. The category was not.
+
+Cedric tapped the board.
+
+"Not assigned here is not the same as available."
+
+The clerk looked at the figures again.
+
+"I understand, Captain-General."
+
+"Then correct the board. Keep the first version with the review note. I want to know how the category became broad enough to mislead the next reader."
+
+The clerk nodded and began the correction.
+
+Cedric watched him for a moment. It would have been easy to make the error a lesson in personal carelessness. The more useful lesson was that the system had invited a false total. If the board allowed a person to combine incompatible categories, another clerk would make the same mistake when the pressure was greater.
+
+He returned to the readiness papers.
+
+The Black Banner was finite. Its strength came from discipline, mastery, coordination and the trust that bound its sworn members. None of those qualities made a man available in two places at once. None removed the need for food, rest, equipment, transport and clear orders. The Banner had grown from its founding body to a thousand sworn members, but a thousand was not an answer to every question. It was a count of people with duties, limitations and lives.
+
+Cedric had been entrusted with military continuity. He would not preserve the institution by treating its members as a number that could be spent without remainder.
+
+---
+
+## II. The second authority
+
+The Command Continuity Charter lay open beside a copy of the Standing Regency Writ.
+
+Cedric did not need the documents to remind him of the distinction. He needed them because people occasionally spoke of the two instruments as though they were parts of one office. They were related to the stability of the House, but they did not grant the same authority.
+
+Aliya's Writ governed civil continuity within its stated scope. Cedric's charter preserved the military chain of command and the continuity of Banner operations. Neither instrument erased the sovereign's authority. Neither gave the civil regent command of the sworn Banner. Neither allowed the Captain-General to make civil decisions because they affected military readiness.
+
+He checked the text and the accompanying instructions.
+
+The distinction was not a question of pride. It was a safeguard. If military continuity were treated as a civil office, the chain of command would become ambiguous. If civil authority were absorbed by a military commander, the law would be displaced by convenience. A crisis could create pressure to combine responsibilities. Cedric's duty was to resist the combination when it was not lawfully authorised.
+
+An officer entered with a question about stores.
+
+"The civil office has asked for a readiness figure," the officer said.
+
+"Then provide the readiness figure."
+
+"They may need to know which men can be reassigned."
+
+"That is not the same question."
+
+The officer glanced at the documents.
+
+Cedric explained that the civil authority could request information relevant to its work, but the military decision remained with the proper command. If an action required military support, the sovereign's authority and the charter would govern it. Aliya's Writ did not make her the commander of the Banner. Nor did Cedric's responsibility permit him to decide a civil allocation.
+
+"Should I refuse the request?" the officer asked.
+
+"No. Give the information within the request's proper scope. Do not add a decision they have not asked you to make, and do not pretend that a civil request is a military order."
+
+The officer left with a clearer instruction.
+
+Cedric returned to the two documents. The House had not written them to create a contest. They existed because different responsibilities required separate custody. He respected Aliya's authority because it was real, limited and lawful. He respected his own because it was also real, limited and lawful. He did not need to enlarge either to make the distinction meaningful.
+
+A command was strongest when the person exercising it knew where it ended.
+
+---
+
+## III. The order that asked too much
+
+The proposed schedule was possible.
+
+Cedric did not doubt that. The question was what it would consume.
+
+The schedule placed a training exercise beside existing readiness obligations and required the same pool of experienced members to support both. The exercise had a legitimate purpose. The readiness obligations were also real. The paper treated them as though the men could complete the first and remain unchanged for the second.
+
+Cedric studied the intervals.
+
+A person could finish a demanding drill and still need inspection, recovery and time to restore equipment. A unit could complete a task and still be unavailable for immediate redeployment. The schedule did not include those distinctions. It counted the end of one duty as the beginning of another.
+
+He sent for the officers responsible for the exercise and readiness records. They arrived with the current papers.
+
+"Can the schedule be executed?" Cedric asked.
+
+The senior officer said yes.
+
+"Can it be executed without reducing the readiness standard?"
+
+The answer took longer.
+
+"Not as written."
+
+Cedric waited.
+
+The officer explained that the exercise could proceed if the recovery interval were shortened, but the shortened interval would affect the readiness assessment. Another option would reduce the exercise's scope. A third would move it to a later period, which would preserve the standard but delay the training objective.
+
+Cedric asked each officer to state the cost of the option they preferred. He did not want the most senior person to dominate the discussion. The exercise officer valued continuity and momentum. The readiness officer valued the condition of the force after the exercise. Both were responsible for real things.
+
+Cedric chose a reduced scope for the present schedule and directed that the remaining training requirement be placed into the next appropriate period, subject to a new readiness review. He did not invent a date. The unit's actual condition would determine when the next phase could proceed.
+
+The exercise officer looked disappointed.
+
+"We lose the full programme."
+
+"We do not lose it. We refuse to pretend that the same men can complete two demands at once."
+
+"The delay may affect the standard."
+
+"Then show me the part of the standard the reduced exercise cannot meet. We will address that part separately."
+
+The officer considered the answer and nodded.
+
+Cedric signed the revised schedule.
+
+He knew that some people would read the decision as restraint and others as a lack of ambition. Neither description was complete. He had chosen the largest exercise that the available readiness conditions could support without making the next duty a fiction.
+
+The Banner's reputation did not need a schedule that looked impressive.
+
+It needed men who could carry out the task assigned to them.
+
+---
+
+## IV. The commander who argues
+
+Cedric had learned not to fear disagreement from a subordinate.
+
+A subordinate who could never disagree might be loyal. He might also be frightened, inexperienced or convinced that the commander did not want the truth. None of those conditions was useful when a decision could affect the lives of the people under command.
+
+He insisted that officers present the strongest reason against their own recommendation. It was not a test of rhetoric. He wanted them to understand that a plan had a cost even when they believed it was the right plan.
+
+At a review, an officer proposed a more aggressive training sequence. The proposal was not foolish. It would test speed and coordination, and it would reveal gaps that a slower exercise might miss. Cedric asked what the exercise would sacrifice.
+
+The officer gave an answer about fatigue.
+
+"Who bears it?"
+
+"The members assigned to the exercise."
+
+"Who has asked them whether the recovery interval is workable?"
+
+The officer had not asked. He had assumed that the schedule could be managed.
+
+Cedric did not reject the proposal outright. He asked for the officer to speak with the people who maintained the recovery and equipment records. The exercise would be reviewed again. If the conditions supported it, the sequence could proceed. If not, the scope would change.
+
+The officer appeared frustrated.
+
+"Do you believe I have not considered the men?"
+
+"I believe you have considered the task. I am asking whether you have considered the people carrying it."
+
+The distinction mattered. Cedric did not accuse the officer of indifference. He wanted the officer to see that a good commander could become too attached to an objective and begin to think of the people as the means by which it would be achieved.
+
+The review was postponed until the required information arrived.
+
+Cedric knew that his insistence created work. He accepted that. The alternative was to make a decision with a missing part and then call the consequence unavoidable.
+
+He had spent enough time with the Banner to know that the difficult conversation before an order was often less costly than the difficult conversation after it.
+
+---
+
+## V. The second-in-command
+
+Eldar Garamov did not need another person to praise his authority.
+
+Cedric knew that. Their relationship had been built around command, judgement and the ability to speak plainly when a decision required it. Eldar held sovereignty and the supreme command. Cedric held the responsibility entrusted to the Captain-General. He did not confuse the two.
+
+There were times when the sovereign's preferred course was not the course Cedric would have chosen. The fact did not make the sovereign careless. It meant that the two men were approaching a problem from different positions of responsibility.
+
+Cedric had to make sure that his disagreement was honest and useful.
+
+In one review, the question concerned the readiness implications of a proposed commitment. Eldar considered the strategic importance of the task. Cedric considered what the commitment would require from the Banner and what it would leave unavailable elsewhere. He presented the current numbers, the obligations already assigned and the recovery requirements.
+
+Eldar listened without interruption.
+
+Cedric did not tell him that the proposed action was impossible. The evidence did not support that. He said that it was possible only if another obligation were reduced or if the decision accepted a lower readiness margin for a defined period. The choice belonged to the sovereign. The military consequences had to be understood before it was made.
+
+Eldar asked which obligation Cedric would reduce.
+
+Cedric answered directly. He explained the reason and the cost. He did not conceal the fact that the recommendation favoured preserving one readiness requirement over another. He did not present his preference as a legal command.
+
+The sovereign considered the options.
+
+The final decision did not follow every part of Cedric's preferred course. It did preserve the essential readiness boundary and made the trade-off explicit. Cedric accepted the decision and prepared the command record.
+
+He did not take the difference personally.
+
+A second-in-command who needed every recommendation accepted would not be serving the commander. He would be asking the commander to serve his pride. Cedric's duty was to provide the strongest honest counsel he could, then carry out the lawful decision.
+
+He could disagree without withdrawing loyalty.
+
+He could obey without pretending that every cost had vanished.
+
+---
+
+## VI. The names behind the muster
+
+The muster roll was not a memorial.
+
+Cedric would not allow anyone to confuse the two.
+
+The roll listed the members, their service status and the obligations relevant to command. It had to remain accurate. It was not designed to tell the full story of each man's life. A person did not become a complete human being because a clerk had entered a name and status.
+
+Cedric reviewed the records because an error could cause a practical failure. A member might be listed under the wrong status. A duty could be duplicated. A required inspection might be missed. A man might be assumed to be free for an assignment when another command had already claimed his time.
+
+He asked the adjutant to trace several discrepancies.
+
+The first was an old category that had been copied into a newer register. It was no longer appropriate, but nobody had removed it because the original record had not been formally amended. The second was a duplicated reference. The third concerned an equipment check that had been recorded as complete when the inspection was still scheduled.
+
+None of the errors proved misconduct. Each needed correction.
+
+Cedric insisted that the original entries remain visible with their corrections. A record that concealed its own changes might look clean, but it would not tell the next officer how the status had been established.
+
+The adjutant asked whether every change needed to be written in full.
+
+"Every change that affects a command decision."
+
+"That will make the register longer."
+
+"Then the register will be longer."
+
+Cedric understood the burden. He did not demand detail for its own sake. He wanted enough information to prevent the same error being repeated and to make the command decision traceable.
+
+He looked at the names on the board.
+
+Some belonged to men he knew well. Others were names he encountered mainly through reports. He did not assume that familiarity made his judgement more accurate. A known soldier could still be assigned beyond his capacity. An unfamiliar member could still have a sound reason for a request. Command required fairness, not personal preference.
+
+He could not know every private concern. He could make sure that the system did not erase the practical facts that a member's life imposed on service.
+
+The roll was a tool.
+
+The people were not.
+
+---
+
+## VII. The recovery interval
+
+The training ground was empty when Cedric arrived.
+
+The exercise had ended earlier. The ground carried the signs of use: disturbed earth, a few marks where equipment had been set down and the narrow paths worn by repeated movement. The men were elsewhere, completing their ordinary tasks or recovering according to the schedule.
+
+Cedric walked the length of the training space and considered the difference between a successful exercise and a useful one.
+
+Success could be measured by completion. A useful exercise also had to produce information that improved future performance. If the men were pushed beyond the point at which they could learn, the exercise might demonstrate endurance but fail to improve judgement. If the recovery interval was treated as an inconvenience, the next exercise could begin with an unrecorded cost.
+
+He asked the training officer for the after-action notes.
+
+The officer presented them. The notes described what had been completed and where the sequence had slowed. They also identified equipment checks that had taken longer than expected. Cedric asked whether the delay came from the procedure or from a shortage of available equipment. The record did not settle it.
+
+"Then leave it open," he said. "Do not decide that the procedure failed until we know what caused the delay."
+
+The officer agreed.
+
+Cedric asked what the men had reported about the exercise. The officer had collected the observations, but the summary had not yet distinguished direct comments from his own interpretation. Cedric returned it for revision. The observations mattered. So did the difference between what had been said and what the officer believed the remarks meant.
+
+He did not ask for complaints to be manufactured. He asked for useful feedback. A member should be able to state that a task had been unclear or that a sequence had been impractical without being labelled weak. At the same time, a complaint did not automatically establish that the exercise was wrong. The purpose was to identify the issue and test it.
+
+The next training plan would reflect the result.
+
+Cedric left the ground with no dramatic conclusion. He had seen an ordinary exercise, a few unresolved questions and a process that could be improved. That was enough. The Banner did not become better through a succession of speeches. It became better when the next exercise corrected what the last one had revealed.
+
+---
+
+## VIII. The duty after the order
+
+Cedric believed an order remained the commander's responsibility after it had been issued.
+
+The person who delivered the instruction did not carry every consequence alone. The commander remained responsible for the purpose, the clarity and the conditions under which the task was assigned. A subordinate could make a mistake. The command system still had to examine whether the order had made the mistake more likely.
+
+He reviewed an instruction that had been interpreted differently by two officers. The wording was not false. It lacked a clear boundary between the task's objective and the discretion allowed in execution.
+
+The first officer had followed the narrow interpretation. The second had followed the broader one. Neither had acted in defiance. The difference had created a reporting discrepancy.
+
+Cedric asked each officer to explain the interpretation they had used. He did not begin by telling them which one he preferred. He wanted to know whether the order had been clear enough for both to understand.
+
+The first officer had believed that the instruction prohibited any variation. The second had believed that the commander expected adaptation to local conditions. Both could point to words in the order.
+
+Cedric read it again.
+
+The ambiguity was his responsibility.
+
+He had allowed a phrase to carry more than one meaning because he had wanted the order to remain brief. He could have added a sentence describing the limit of discretion. He had not.
+
+He corrected the instruction and recorded the reason. The new version would apply to future tasks. The two earlier actions would be assessed according to the facts and the wording available at the time, not by pretending the revised instruction had always existed.
+
+He did not blame the officers for failing to read his intention.
+
+A command could not rely on an intention that existed only in the commander's mind.
+
+He took the corrected order to the next briefing and explained the difference. The officers listened. The matter did not need a public humiliation. It needed a clear record and a better instruction.
+
+Cedric returned to the command room with the uncomfortable knowledge that his own standards had to apply to his orders as well as to other people's conduct.
+
+---
+
+## IX. The cost of a perfect formation
+
+The formation looked perfect.
+
+Cedric watched the line and knew that it was not enough.
+
+A formation could be aligned, timed and disciplined while the people in it were not prepared for the next task. An exercise could produce a clean appearance and hide uncertainty about communication, recovery or the conditions under which the formation would have to change. He wanted a Banner that could adapt without losing cohesion, not a Banner that looked impressive only when the ground and timing were controlled.
+
+He asked the training officer to run through the sequence with a change in the stated condition. The officer did so. The formation adjusted, but the change revealed that one signal was not understood consistently.
+
+Cedric stopped the exercise.
+
+The officer was irritated. He had wanted to complete the sequence before making the correction. Cedric explained that the point of the exercise was to find the weakness while there was still time to examine it. Completing the sequence after the signal had failed would produce a misleading record.
+
+The officer asked whether the formation had failed.
+
+"It has shown us a gap."
+
+"That is not the same thing."
+
+"No. It is why we are training."
+
+Cedric did not want failure to become a permanent label attached to the people who revealed it. If a member reported uncertainty and the command treated the report as disgrace, the next member would conceal the uncertainty. The Banner needed standards that were strict enough to matter and fair enough to allow correction.
+
+They repeated the sequence after the signal had been clarified. The formation improved. The exercise record included the first attempt and the correction. It did not call the first attempt a success. It did not treat the corrected attempt as proof that the problem had never existed.
+
+Cedric signed the note.
+
+He knew that the Banner's reputation depended on excellence. It also depended on an institution that could learn without falsifying its own record.
+
+The perfect formation was not the one that never exposed a weakness.
+
+It was the one whose leaders refused to hide the weakness once it had been found.
+
+---
+
+## X. Aldwin's ledger
+
+Aldwin Crowe brought the recruitment record to Cedric.
+
+The founding recruiter's notes were not a roster of every man who had ever served. They were a working account of the standards and institutional decisions that had shaped the Banner. Aldwin had preserved the distinction between the founding body and the later force. The Banner had begun with approximately six hundred experienced volunteers and grown over the following years to one thousand sworn members. The numbers were significant, but they did not tell the whole story.
+
+Cedric looked through the pages.
+
+Aldwin had recorded the reason for several standards and the changes made after they had been tested. Some entries described what the Banner had chosen to preserve. Others explained why a practice had been altered. The notes did not present the founding period as a golden age in which every decision had been perfect.
+
+Cedric respected that.
+
+He asked why one of the old recruitment descriptions had been retained in its original wording.
+
+"Because it shows what we believed then," Aldwin said. "The later note shows what we learned."
+
+"Does the old wording mislead anyone?"
+
+"Not when they read the correction beside it."
+
+Cedric turned the page. "Then make sure the correction is not separated."
+
+Aldwin nodded.
+
+The two men discussed how the Banner's standards should be taught to newer members. Cedric wanted the practical reason behind each standard included. Aldwin wanted the record to preserve the founding intent, even where the method had changed. Neither position was unreasonable. A standard without its reason could become a habit. A history without its corrections could become an excuse to resist improvement.
+
+They agreed that the training notes should present the current standard first, then identify the historical reason and any significant amendment. The format would not invent a new oath or new company structure. It would make the existing institution easier to understand.
+
+Cedric asked Aldwin whether the record contained any gap that should remain open.
+
+Aldwin pointed to one entry that had been copied from an earlier account but did not identify the source. He had marked it for verification rather than treating it as established.
+
+Cedric approved the mark.
+
+The Banner could preserve tradition without pretending that every inherited line was equally reliable.
+
+---
+
+## XI. Kael's proposal
+
+Kael Draven preferred the moment when a decision became movement.
+
+Cedric knew that quality in him. Kael's instinct was to identify the point at which initiative could change a situation. He argued from timing, terrain and the chance to act before an opponent recovered. Cedric did not consider those instincts a defect. A commander who waited for certainty at every turn might lose the opportunity to protect the people and position entrusted to him.
+
+But initiative needed purpose.
+
+The memory of Greybridge returned to Cedric through the reports and the subsequent command discussions. Kael had proposed a pursuit that promised to turn the situation into an opportunity for decisive action. Eldar had rejected the glory-chase and chosen to protect the crossing. The bridge had been the essential objective. The recorded operation remained distinct: four days, three cracked ribs sustained by Eldar while freeing a pinned sapper, four personnel killed and nine wounded. Cedric would not alter those facts to make the argument more dramatic.
+
+He remembered Kael's frustration more clearly than any exact sentence. The younger commander had believed that the enemy's movement created a moment that should be seized. The sovereign had believed that the crossing mattered more than pursuit. Both had been reasoning from the situation. The choice had been Eldar's.
+
+Cedric did not use the memory to diminish Kael. He used it to ask what the command had learned. The purpose of initiative was not to win an argument. It was to serve the mission. A pursuit that abandoned the crossing could have turned the apparent opportunity into a strategic loss.
+
+Kael's proposal had not been a betrayal. It had been a tactical judgement that the sovereign had declined. The distinction mattered. Officers had to be able to propose a course honestly without fearing that disagreement would permanently stain their loyalty.
+
+Cedric wanted Kael to keep his initiative and improve the judgement that governed it.
+
+He did not need Kael to become a copy of himself.
+
+---
+
+## XII. The private cost of command
+
+Cedric had few illusions about command.
+
+It was possible to care for the people under one's authority and still make a decision that imposed a cost on them. It was possible to preserve readiness and still disappoint the person whose request had been refused. It was possible to maintain a standard and still discover that the standard had been applied unfairly in one case. Command did not remove contradiction. It gave the commander responsibility for what followed.
+
+He did not speak often about the private burden. He disliked turning duty into a performance of suffering. A commander who constantly described his own sacrifice could make the people under him feel that their own burdens were being used to decorate his reputation.
+
+He tried to show care through ordinary actions.
+
+He checked whether the recovery schedule had been recorded. He asked whether an equipment problem had been corrected. He read a report that seemed too brief. He wanted a junior officer to explain the reasoning behind an order rather than repeat the words. He remembered which question had been left unresolved and returned to it when the information arrived.
+
+These things were not grand. They were the work.
+
+There were times when he wanted to be free of the responsibility. The thought did not make him unfit for command. It reminded him that he was a person and not an instrument. He did not allow the feeling to become an excuse to neglect the work. He also did not pretend that command required the absence of private fatigue.
+
+He learned to stop when his attention had become unreliable. He asked for a second review when a decision depended on a point he could no longer examine clearly. He delegated within the structure that already existed. He did not treat rest as a weakness that could be overcome through stubbornness.
+
+The Banner's members needed a commander who could think.
+
+They did not need a commander who performed exhaustion as proof of loyalty.
+
+---
+
+## XIII. The family that the roll cannot record
+
+Cedric's work brought him into contact with the practical consequences of service, but he did not have a complete account of every private life behind the names.
+
+He knew that a member could have obligations outside the Banner. He knew that a household might depend upon a man's return. He knew that a period of illness, a family responsibility or a private loss could change what a person could carry. He did not invent details about those lives to make his concern appear more personal.
+
+Instead, he required that the command process allow relevant information to reach the proper officers. A member should not have to reveal every private fact to explain a legitimate constraint. The officer receiving the information had to distinguish what was necessary for the decision from what was merely interesting.
+
+Cedric reviewed a request for an adjustment to a duty schedule. The first note had been marked as a personal preference. The supporting explanation showed that the matter was more serious, but the details were not required for the command decision. Cedric asked that the record preserve the approved adjustment and the operational reason without circulating the private circumstances beyond those who needed to know.
+
+The officer who had prepared the first note admitted that he had not known how to classify the request.
+
+Cedric explained that a person did not have to prove devotion by revealing every private difficulty. The command needed enough information to understand the effect on duty. It did not need to turn a member's life into a public record.
+
+He did not promise that every request would be granted. A legitimate need could still conflict with another duty. The commander had to compare the obligations and decide fairly. But the decision should not depend on whether the person had made a persuasive display of private suffering.
+
+Cedric returned the document with a corrected description.
+
+The roll would show the service status. It would not claim to contain the person's whole life.
+
+---
+
+## XIV. The temptation to make loyalty simple
+
+Loyalty was easier to command when it was defined as agreement.
+
+Cedric did not believe that definition.
+
+He had served Eldar long enough to know that honest disagreement could strengthen command. A subordinate who pointed out a missing condition was not disloyal. A commander who listened to the warning was not weak. The danger lay in treating every disagreement as a challenge to the person rather than an argument about the decision.
+
+He was not free from the temptation.
+
+When a junior officer questioned a schedule, Cedric first heard the challenge as a question about whether his own judgement had been careful. He felt irritation before he understood the concern. The officer had noticed that the schedule depended on equipment that had not yet completed its check. Cedric had expected the inspection to finish before the exercise began. The assumption was reasonable, but it was still an assumption.
+
+He could have told the officer to follow the schedule and allow the inspection to proceed. Instead, he asked when the equipment could be confirmed and whether another exercise could proceed without it.
+
+The officer gave the information.
+
+Cedric revised the schedule.
+
+Later, he considered the moment of irritation. The officer had not accused him of incompetence. He had reported a condition. Cedric's reaction had come from the pressure of command, not from the content of the warning.
+
+He did not apologise with a speech. He thanked the officer and made the correction visible in the record. The next briefing included the updated condition.
+
+Loyalty did not require Cedric to be right on the first attempt.
+
+It required him to preserve the institution and its people by correcting the decision when the evidence changed.
+
+---
+
+## XV. The oath and its interpretation
+
+Cedric had read the Banner's oath enough times to know that its words could not carry themselves.
+
+An oath was a promise made by a person. It became meaningful through conduct: the order accepted, the standard maintained, the confidence honoured, the comrade protected and the responsibility carried when doing so became inconvenient. A person could recite the words perfectly and still fail to understand the duty.
+
+He did not believe that a commander could force sincerity. He could set the conditions of service, explain the obligations and judge conduct. The inner meaning belonged to the person who had sworn.
+
+He considered this when reviewing an orientation note for newer members. The note described the oath in formal language but did not explain how its standards applied to routine duties. It spoke of courage and discipline in broad terms. It said little about an ordinary report, a corrected mistake or a refusal to exaggerate a readiness figure.
+
+Cedric asked that practical examples be added. They would not become new historical events or new sections of the oath. They would explain how the existing obligations appeared in daily service.
+
+An instructor suggested that examples might reduce the grandeur of the oath.
+
+Cedric disagreed.
+
+"An oath that only works in a ceremony will not hold when the ceremony is over."
+
+The instructor considered that.
+
+Cedric wanted the members to understand that courage could include reporting an error; discipline could require refusing an impossible schedule; loyalty could require honest counsel; honour could require giving accurate credit; and brotherhood could demand care for a person whose usefulness had temporarily diminished. None of these principles made the Banner soft. They made its strength depend on something deeper than appearance.
+
+The oath remained unchanged. The explanation became more useful.
+
+---
+
+## XVI. The day the numbers were questioned
+
+The readiness report arrived with a total that was technically defensible.
+
+Cedric still rejected it.
+
+The count had been created by adding several categories that could not be combined for the question being asked. It included members assigned to separate standing duties, members undergoing scheduled inspection and members whose next task had not yet been confirmed. The number was not fabricated. It was simply answering a different question from the one the council needed answered.
+
+The adjutant explained that the report had followed the existing format.
+
+Cedric asked whether the format had been designed for the current decision.
+
+The adjutant could not say.
+
+Cedric instructed him to produce three separate figures: the sworn membership; those assigned to the specific obligation; and those who could be considered for a proposed task after command review. The last figure would remain provisional until readiness had been checked. The report would not combine them into one.
+
+The adjutant worried that the council might interpret the lower figure as a sign of weakness.
+
+Cedric answered that the council needed the true figure, not the most impressive one. The Banner's reputation was not protected by exaggeration. It was protected by the quality of the decisions it could carry out.
+
+He brought the revised report to the appropriate command review.
+
+The numbers were smaller in the category that mattered. The actual institution had not become smaller. The paper had become more exact. The council could now see what the proposed task would require and which obligations would have to be changed if the task were accepted.
+
+Cedric did not pretend that the report decided the policy. It informed the authority responsible for the decision. He explained the military implications and waited for the lawful direction.
+
+The decision could still require sacrifice. At least the sacrifice would be recognised before it was assigned.
+
+---
+
+## XVII. The argument with Aldwin
+
+Aldwin Crowe believed that the Banner's institutional memory needed a stronger place in routine training.
+
+Cedric agreed with the purpose and questioned the proposed form.
+
+Aldwin wanted the historical record to be read at regular intervals. Cedric worried that a long reading would become a performance that members endured without understanding. The issue was not whether the history mattered. It was how the history should be carried into daily practice.
+
+Aldwin asked whether Cedric wanted the younger members to forget the founding.
+
+"No," Cedric said. "I want them to understand what they are being asked to preserve."
+
+"Then they must hear the record."
+
+"They must hear the record and know what it means when they stand a watch, correct a count or report an error."
+
+Aldwin considered the answer.
+
+They reviewed the existing training sequence. Some sessions could include a short historical passage followed by a practical question. Other sessions could use a case from the institutional record to explain a standard. The complete history would remain available, but it would not be forced into every exercise.
+
+Aldwin still preferred more direct reading. Cedric preferred a more varied method. Neither persuaded the other entirely.
+
+They agreed to test the arrangement within the training already scheduled and review whether members could explain the relevant standards afterwards. No new force structure or company was created. The discussion remained a question of instruction.
+
+Cedric appreciated that Aldwin could disagree without treating the difference as a threat to tradition. The founding recruiter had preserved the institution's memory. The Captain-General had to maintain its present readiness. Their duties overlapped. They did not need to become identical.
+
+The Banner's history would be useful only if the living members could carry it.
+
+---
+
+## XVIII. Kael and the meaning of restraint
+
+Kael brought Cedric a training proposal built around initiative.
+
+It contained a sound tactical question: how could an officer exploit a changing situation without losing command cohesion? Cedric read the proposed exercise and saw why Kael wanted it. The plan would test the ability to recognise an opportunity and act before it disappeared.
+
+He also saw the missing boundary. The proposal rewarded speed but did not define the point at which an officer should stop pursuing an opportunity because the task's purpose had changed.
+
+Cedric asked Kael to identify the mission condition that would make the pursuit no longer useful.
+
+Kael answered quickly. He named the loss of the route and the separation of the unit from its support. Cedric asked how the officer would know that the condition had been reached. The answer was less clear.
+
+They worked through the sequence.
+
+Kael wanted the officer to retain discretion. Cedric agreed that the officer needed room to judge. The exercise still required a shared understanding of the mission. Without it, one officer's initiative could become another unit's confusion.
+
+Cedric asked Kael to add a point at which the commander would reassess the objective. The exercise could still reward initiative, but it would also test whether the officer understood what the initiative was meant to achieve.
+
+Kael objected that the added check might slow the action.
+
+"It may," Cedric said. "That is part of what you are testing."
+
+Kael looked at him for a moment, then returned to the page.
+
+Cedric respected the officer's energy. He did not want to suppress it through habit or caution. He wanted it tied to purpose. Greybridge had shown why the distinction mattered. The chance to pursue had not outweighed the duty to protect the crossing. Eldar had made the decision. Kael's proposal had been a professional disagreement, not a betrayal.
+
+Cedric wanted the next generation of command to learn how to argue, act and stop for a reason.
+
+---
+
+## XIX. The commander who signs the order
+
+Cedric signed the final readiness report after checking the categories.
+
+He did not sign because he liked the number. He signed because the number answered the question being asked and its limitations were visible.
+
+The report distinguished the Banner's sworn total from those assigned to the specific obligation and those who might be made available after a command assessment. It identified the existing duties that could not be displaced without another decision. It described the recovery and equipment conditions that governed the exercise. It did not claim that all members were ready for every task.
+
+The clerk asked whether the report should be simplified for the council.
+
+Cedric said no.
+
+"Will they understand it?"
+
+"They must."
+
+The clerk hesitated. "It is longer than the earlier version."
+
+"It is shorter than explaining why the earlier one was misleading."
+
+The clerk smiled faintly and returned the paper.
+
+Cedric signed it.
+
+He knew that the report might be used to argue for a different course. That was acceptable. His responsibility was not to make the council choose his preferred option. It was to ensure that the decision rested on a truthful account of the force.
+
+He placed the copy in the command record and sent the authorised summary to the relevant office. Aliya's civil authority would receive the information within its proper scope. The sovereign would receive the military assessment. The Banner's internal command details would remain under the appropriate custody.
+
+The boundaries were clear.
+
+The obligation remained.
+
+---
+
+## XX. The man after the muster
+
+Cedric remained in the command room after the others had left.
+
+The day had been full of numbers, corrections and decisions that would not appear in a song. He had reviewed readiness, amended an order, spoken with Aldwin, challenged Kael's exercise and explained the limits of the charter. None of it had required a dramatic speech. All of it mattered.
+
+He removed the commander's outer coat and placed it over the chair. The room was quieter now. A lamp needed attention. The ink had dried on the last report. The adjutant had left the corrected board in its proper place.
+
+Cedric read the final line once more.
+
+He thought of Eldar. The sovereign carried responsibilities that Cedric did not hold. Their relationship depended on trust, and trust required the ability to tell the sovereign when a plan would impose a cost on the Banner. Cedric did not need to be liked in every meeting. He needed to be accurate and loyal to the duty he had accepted.
+
+He thought of Aliya. Her civil role was not a lesser form of authority, and the military charter did not absorb it. The House needed both instruments to remain distinct. He would provide what her office required without pretending that a request and an order were the same thing.
+
+He thought of Aldwin and the years of institutional memory. A brotherhood could become proud of its founding and forget the ordinary labour that kept it worthy. Cedric would not allow the oath to become a phrase recited without thought.
+
+He thought of Kael. Initiative mattered. So did knowing when to stop. A commander should not be punished for presenting a reasoned alternative. The command had to test the argument and choose.
+
+He did not know every private concern of the members whose names appeared on the roll. He did not need to invent those concerns to care about their lives. He needed to ensure that a man was not treated as an unlimited resource, that an error could be corrected, that an order was clear and that readiness meant something more than a number.
+
+He folded the report.
+
+The muster board would be used again tomorrow. Its categories would have to remain clear. The men would return to their duties. The Banner would continue to be a finite institution, strengthened not by claims of invulnerability but by discipline, trust, training and honest command.
+
+Cedric extinguished the lamp and left the room.
+
+The oath did not end when the order was signed.
+
+It began again when the next decision had to be made.
