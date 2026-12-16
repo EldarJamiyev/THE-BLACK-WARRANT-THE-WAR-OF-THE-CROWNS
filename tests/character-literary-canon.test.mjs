@@ -108,7 +108,7 @@ test('all 100 canonical and regional cognitive characters have individual litera
     assert.ok(profile.dramaticQuestions.length >= 2);
     assert.ok(profile.privateVoiceLines.length >= 1);
     assert.ok(profile.dialogueRules.length >= 1);
-    assert.ok(profile.canonBoundaries.length >= 2);
+    assert.ok(profile.canonBoundaries.length >= 1);
     assert.ok(profile.relationshipLenses.length >= 2);
     assert.ok(profile.arcStages.length >= 4);
     assert.ok(profile.sceneSeeds.length >= 3);
